@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral representatives of points of projective space over `ZMod p`
+# Integral representatives of points of projective space over {forward_lean}`ZMod p`
 
-A point of the projective space `ℙ(𝔽_p^ι)` is often given as the class of the reduction modulo `p`
-of an integral vector `v : ι → ℤ`. This file compares two such representatives.
+A point of the projective space $`\mathbb{P}(\mathbb{F}_p^{\iota})` is often given as the class of
+the reduction modulo $`p` of an integral vector $`v : \iota \to \mathbb{Z}`. This file compares two
+such representatives.
 
 ## Main results
 
-* `Projectivization.exists_dvd_sub_mul_of_mk_eq_mk`: integral vectors whose reductions modulo `p`
-  span the same line are congruent modulo `p` up to an integer multiple.
+* {forward}`Projectivization.exists_dvd_sub_mul_of_mk_eq_mk`: integral vectors whose reductions
+  modulo $`p` span the same line are congruent modulo $`p` up to an integer multiple.
 -/
 
 public section
 
 namespace Projectivization
 
-/-- If the reductions modulo a prime `p` of two integral vectors `v` and `w` span the same line,
-then `v ≡ m w (mod p)` for some integer `m`. -/
+/-- If the reductions modulo a prime {lean}`p` of two integral vectors {lean}`v` and {lean}`w` span
+the same line, then $`v \equiv m(w, \operatorname{mod}(p))` for some integer $`m`. -/
 theorem exists_dvd_sub_mul_of_mk_eq_mk {ι : Type*} {p : ℕ} [Fact p.Prime] {v w : ι → ℤ}
     (hv : (Int.cast ∘ v : ι → ZMod p) ≠ 0) (hw : (Int.cast ∘ w : ι → ZMod p) ≠ 0)
     (h : mk (ZMod p) _ hv = mk (ZMod p) _ hw) : ∃ m : ℤ, ∀ j, (p : ℤ) ∣ v j - m * w j := by

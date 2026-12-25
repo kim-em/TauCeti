@@ -7,37 +7,44 @@ module
 
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.Vec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectorized matrices: linear structure and Kronecker quadratic forms
 
-Column-stacking vectorization `Matrix.vec` is a linear equivalence between `m × n` matrices and
-functions on `n × m`, whose inverse puts `v (j, i)` at entry `(i, j)`.
+Column-stacking vectorization {name}`Matrix.vec` is a linear equivalence between $`m \times n`
+matrices and functions on $`n \times m`, whose inverse puts $`v(j, i)` at entry $`(i, j)`.
 
-The quadratic form of a Kronecker product `V ⊗ₖ U` on column-stacked matrices is a trace, and its
-range consists of the column-stacked matrices `U * X * Vᵀ`.
-For positive semidefinite `U` and `V`, this makes `trace (Tᵀ * U * T * V)` nonnegative, and for
-positive definite `U` and `V` and nonzero `T`, `trace (Tᴴ * U * T * V)` is positive.
+The quadratic form of a Kronecker product $`V \otimes_k U` on column-stacked matrices is a trace,
+and its range consists of the column-stacked matrices $`U \cdot X \cdot V^T`. For positive
+semidefinite $`U` and $`V`, this makes $`\operatorname{trace}(T^T \cdot U \cdot T \cdot V)`
+nonnegative, and for positive definite $`U` and $`V` and nonzero $`T`,
+$`\operatorname{trace}(T^H \cdot U \cdot T \cdot V)` is positive.
 
 ## Main results
 
-* `Matrix.vecLinearEquiv`: vectorization as a linear equivalence.
-* `Matrix.vec_dotProduct_kronecker_mulVec_vec`: the trace formula for the bilinear form of
-  `V ⊗ₖ U` on vectorized matrices.
-* `Matrix.IsSymm.vec_dotProduct_kronecker_mulVec_vec`: the same formula for symmetric `V`,
+* {forward}`Matrix.vecLinearEquiv`: vectorization as a linear equivalence.
+* {forward}`Matrix.vec_dotProduct_kronecker_mulVec_vec`: the trace formula for the bilinear form of
+  $`V \otimes_k U` on vectorized matrices.
+* {forward}`Matrix.IsSymm.vec_dotProduct_kronecker_mulVec_vec`: the same formula for symmetric $`V`,
   without the transpose.
-* `Matrix.range_kronecker_mulVec`: the range of `B ⊗ₖ A` on vectorized matrices consists of the
-  vectorizations of `A * X * Bᵀ`.
-* `Matrix.IsSymm.vec_sub_mem_range_kronecker_mulVec_iff`: for symmetric `V`, `vec (X - M)` lies in
-  the range of `V ⊗ₖ U` exactly when `X` lies in the affine set `{M + U * B * V}`.
-* `Matrix.IsSymm.toLp_vec_mem_mk'_range_toEuclideanLin_kronecker_iff`: the same in Euclidean
-  coordinates, for the affine subspace through `vec M` with direction the range of `V ⊗ₖ U`.
-* `Matrix.PosSemidef.trace_transpose_mul_mul_mul_nonneg`: nonnegativity of
-  `trace (Tᵀ * U * T * V)` for positive semidefinite `U` and `V`.
-* `Matrix.PosDef.trace_conjTranspose_mul_mul_mul_pos`: positivity of `trace (Tᴴ * U * T * V)` for
-  positive definite `U` and `V` and nonzero `T`.
-* `Matrix.eq_of_star_vec_dotProduct_mulVec_vec`: a matrix acting on column-stacked matrices is
-  determined by its sesquilinear form on column-stacked matrices.
+* {forward}`Matrix.range_kronecker_mulVec`: the range of $`B \otimes_k A` on vectorized matrices
+  consists of the vectorizations of $`A \cdot X \cdot B^T`.
+* {forward}`Matrix.IsSymm.vec_sub_mem_range_kronecker_mulVec_iff`: for symmetric $`V`,
+  $`\operatorname{vec}(X - M)` lies in the range of $`V \otimes_k U` exactly when $`X` lies in the
+  affine set $`\{M + U \cdot B \cdot V\}`.
+* {forward}`Matrix.IsSymm.toLp_vec_mem_mk'_range_toEuclideanLin_kronecker_iff`: the same in
+  Euclidean coordinates, for the affine subspace through {forward_lean (ns := Matrix.IsSymm)}`vec M`
+  with direction the range of $`V \otimes_k U`.
+* {forward}`Matrix.PosSemidef.trace_transpose_mul_mul_mul_nonneg`: nonnegativity of
+  $`\operatorname{trace}(T^T \cdot U \cdot T \cdot V)` for positive semidefinite $`U` and $`V`.
+* {forward}`Matrix.PosDef.trace_conjTranspose_mul_mul_mul_pos`: positivity of
+  $`\operatorname{trace}(T^H \cdot U \cdot T \cdot V)` for positive definite $`U` and $`V` and
+  nonzero $`T`.
+* {forward}`Matrix.eq_of_star_vec_dotProduct_mulVec_vec`: a matrix acting on column-stacked matrices
+  is determined by its sesquilinear form on column-stacked matrices.
 -/
 
 public section
@@ -61,8 +68,8 @@ section LinearEquiv
 
 variable {R m n : Type*} (S : Type*) [Semiring S] [AddCommMonoid R] [Module S R]
 
-/-- Column-stacking vectorization `Matrix.vec` as a linear equivalence. Its inverse puts the
-coordinate `v (j, i)` at the entry `(i, j)`. -/
+/-- Column-stacking vectorization {name}`Matrix.vec` as a linear equivalence. Its inverse puts the
+coordinate $`v(j, i)` at the entry $`(i, j)`. -/
 def vecLinearEquiv : Matrix m n R ≃ₗ[S] (n × m → R) where
   toFun := vec
   invFun v := of fun i j ↦ v (j, i)
@@ -89,23 +96,23 @@ end LinearEquiv
 variable {R l m n p : Type*} [Fintype l] [Fintype m] [Fintype n] [Fintype p]
 
 /-- The quadratic form of a Kronecker product on column-stacked matrices is a trace:
-`vec A ⬝ᵥ (V ⊗ₖ U) *ᵥ vec B = trace (Aᵀ * U * B * Vᵀ)`. -/
+{lean}`vec A ⬝ᵥ (V ⊗ₖ U) *ᵥ vec B = trace (Aᵀ * U * B * Vᵀ)`. -/
 theorem vec_dotProduct_kronecker_mulVec_vec [NonUnitalCommSemiring R]
     (A : Matrix l p R) (U : Matrix l m R) (B : Matrix m n R) (V : Matrix p n R) :
     A.vec ⬝ᵥ (V ⊗ₖ U) *ᵥ B.vec = (Aᵀ * U * B * Vᵀ).trace := by
   rw [Matrix.kronecker_mulVec_vec, Matrix.vec_dotProduct_vec]
   simp only [Matrix.mul_assoc]
 
-/-- For symmetric `V`, the Kronecker quadratic form on column-stacked matrices is
-`vec A ⬝ᵥ (V ⊗ₖ U) *ᵥ vec B = trace (Aᵀ * U * B * V)`. -/
+/-- For symmetric {lean}`V`, the Kronecker quadratic form on column-stacked matrices is
+{lean}`vec A ⬝ᵥ (V ⊗ₖ U) *ᵥ vec B = trace (Aᵀ * U * B * V)`. -/
 theorem IsSymm.vec_dotProduct_kronecker_mulVec_vec [NonUnitalCommSemiring R]
     {V : Matrix n n R} (hV : V.IsSymm) (A : Matrix l n R) (U : Matrix l m R)
     (B : Matrix m n R) : A.vec ⬝ᵥ (V ⊗ₖ U) *ᵥ B.vec = (Aᵀ * U * B * V).trace := by
   rw [Matrix.vec_dotProduct_kronecker_mulVec_vec, hV.eq]
 
 omit [Fintype l] [Fintype p] in
-/-- The range of a Kronecker product `B ⊗ₖ A` acting on vectors indexed by `n × m` consists of the
-column-stacked matrices `A * X * Bᵀ`. -/
+/-- The range of a Kronecker product {lean}`B ⊗ₖ A` acting on vectors indexed by $`n \times m`
+consists of the column-stacked matrices $`A \cdot X \cdot B^T`. -/
 theorem range_kronecker_mulVec [NonUnitalCommSemiring R] (A : Matrix l m R) (B : Matrix p n R) :
     Set.range (fun v : n × m → R ↦ (B ⊗ₖ A) *ᵥ v) =
       Set.range fun X : Matrix m n R ↦ (A * X * Bᵀ).vec := by
@@ -113,8 +120,8 @@ theorem range_kronecker_mulVec [NonUnitalCommSemiring R] (A : Matrix l m R) (B :
   exact congrArg Set.range (funext fun X ↦ kronecker_mulVec_vec A X B)
 
 omit [Fintype l] [Fintype p] in
-/-- For symmetric `V`, the difference `X - M` vectorizes into the range of `V ⊗ₖ U` exactly when
-`X` lies in the affine set `{M + U * B * V}`. -/
+/-- For symmetric {lean}`V`, the difference $`X - M` vectorizes into the range of {lean}`V ⊗ₖ U`
+exactly when {lean}`X` lies in the affine set $`\{M + U \cdot B \cdot V\}`. -/
 theorem IsSymm.vec_sub_mem_range_kronecker_mulVec_iff [NonUnitalCommRing R] {V : Matrix n n R}
     (hV : V.IsSymm) (U : Matrix m m R) (M X : Matrix m n R) :
     (X - M).vec ∈ Set.range (fun v : n × m → R ↦ (V ⊗ₖ U) *ᵥ v) ↔
@@ -122,9 +129,9 @@ theorem IsSymm.vec_sub_mem_range_kronecker_mulVec_iff [NonUnitalCommRing R] {V :
   rw [range_kronecker_mulVec, hV.eq]
   simp [eq_sub_iff_add_eq', ← vec_add, vec_inj]
 
-/-- For symmetric `V`, the Euclidean column-stacking of `X` lies in the affine subspace through
-the column-stacking of `M` with direction the range of `V ⊗ₖ U` exactly when `X` lies in the
-affine set `{M + U * B * V}`. -/
+/-- For symmetric {lean}`V`, the Euclidean column-stacking of {lean}`X` lies in the affine subspace
+through the column-stacking of {lean}`M` with direction the range of {lean}`V ⊗ₖ U` exactly when
+{lean}`X` lies in the affine set $`\{M + U \cdot B \cdot V\}`. -/
 theorem IsSymm.toLp_vec_mem_mk'_range_toEuclideanLin_kronecker_iff {𝕜 : Type*} [RCLike 𝕜]
     [DecidableEq m] [DecidableEq n] {V : Matrix n n 𝕜} (hV : V.IsSymm) (U : Matrix m m 𝕜)
     (M X : Matrix m n 𝕜) :
@@ -137,16 +144,18 @@ theorem IsSymm.toLp_vec_mem_mk'_range_toEuclideanLin_kronecker_iff {𝕜 : Type*
   -- Both sides quantify over the same vector, once in its Euclidean copy.
   exact ⟨fun ⟨y, hy⟩ ↦ ⟨y.ofLp, hy⟩, fun ⟨y, hy⟩ ↦ ⟨WithLp.toLp 2 y, hy⟩⟩
 
-/-- For positive semidefinite `U` and `V`, the covariance quadratic form
-`trace (Tᵀ * U * T * V)` is nonnegative. It is the quadratic form of `V ⊗ₖ U` at `vec T`. -/
+/-- For positive semidefinite {lean}`U` and {lean}`V`, the covariance quadratic form
+{lean}`trace (Tᵀ * U * T * V)` is nonnegative. It is the quadratic form of {lean}`V ⊗ₖ U` at
+{lean}`vec T`. -/
 theorem PosSemidef.trace_transpose_mul_mul_mul_nonneg {U : Matrix m m ℝ}
     {V : Matrix n n ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) (T : Matrix m n ℝ) :
     0 ≤ (Tᵀ * U * T * V).trace := by
   simpa only [star_trivial, hV.isHermitian.isSymm.vec_dotProduct_kronecker_mulVec_vec] using
     (hV.kronecker hU).dotProduct_mulVec_nonneg T.vec
 
-/-- For positive definite `U` and `V` and nonzero `T`, the weighted trace form
-`trace (Tᴴ * U * T * V)` is positive. It is the quadratic form of `Vᵀ ⊗ₖ U` at `vec T`. -/
+/-- For positive definite {lean}`U` and {lean}`V` and nonzero {lean}`T`, the weighted trace form
+{lean}`trace (Tᴴ * U * T * V)` is positive. It is the quadratic form of {lean}`Vᵀ ⊗ₖ U` at
+{lean}`vec T`. -/
 theorem PosDef.trace_conjTranspose_mul_mul_mul_pos {𝕜 : Type*} [RCLike 𝕜] {U : Matrix m m 𝕜}
     {V : Matrix n n 𝕜} (hU : U.PosDef) (hV : V.PosDef) {T : Matrix m n 𝕜} (hT : T ≠ 0) :
     0 < (Tᴴ * U * T * V).trace := by

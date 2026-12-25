@@ -7,28 +7,32 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent for finite-dimensional coordinate images
 
-Let `φ : V →ₗ[L] (ι → L)` have finite-dimensional image, stable under coordinatewise
-application of a family `a : G → L → L` of maps fixing zero and one. Then vectors whose
-coordinates are fixed by every `a g` span `V`. If `V` is finite-dimensional, these vectors
-contain a basis. Neither index type needs to be finite, and `φ` need not be injective.
+Let an $`L`-linear map $`\varphi` from $`V` to $`\iota \to L` have finite-dimensional image, stable
+under coordinatewise application of a family $`a : G \to L \to L` of maps fixing zero and one. Then
+vectors whose coordinates are fixed by every $`a(g)` span $`V`. If $`V` is finite-dimensional, these
+vectors contain a basis. Neither index type needs to be finite, and $`\varphi` need not be
+injective.
 
 ## Main results
 
-* `LinearMap.span_setOf_forall_apply_eq_eq_top`: vectors with fixed coordinates span.
-* `LinearMap.exists_basis_forall_apply_eq`: a basis with fixed coordinates.
+* {forward}`LinearMap.span_setOf_forall_apply_eq_eq_top`: vectors with fixed coordinates span.
+* {forward}`LinearMap.exists_basis_forall_apply_eq`: a basis with fixed coordinates.
 
 ## Proof
 
-Apply `Module.Dual.exists_bijective_pi_of_iInf_ker_eq_bot` to the image of `φ` to select
-coordinates identifying it with a finite power of `L`. Pull back the standard basis.
-Stability supplies a preimage `w` of each coordinatewise transformed basis function. Since
-`a g` fixes zero and one, agreement on the selected coordinates forces `w` to equal the
-original basis vector. Finally, `Submodule.span_preimage_eq` lifts spanning to `V`, including
-the kernel, whose coordinates are zero.
+Apply {name}`Module.Dual.exists_bijective_pi_of_iInf_ker_eq_bot` to the image of $`\varphi` to
+select coordinates identifying it with a finite power of $`L`. Pull back the standard basis.
+Stability supplies a preimage $`w` of each coordinatewise transformed basis function. Since $`a(g)`
+fixes zero and one, agreement on the selected coordinates forces $`w` to equal the original basis
+vector. Finally, {name}`Submodule.span_preimage_eq` lifts spanning to $`V`, including the kernel,
+whose coordinates are zero.
 -/
 
 public section
@@ -43,9 +47,9 @@ section Span
 
 variable [AddCommMonoid V] [Module L V]
 
-/-- **Coordinatewise descent, spanning form.** If the finite-dimensional image of `φ` is
-stable under coordinatewise application of maps `a g` fixing zero and one, then vectors
-whose coordinates are fixed by every `a g` span the source. -/
+/-- *Coordinatewise descent, spanning form.* If the finite-dimensional image of {lean}`φ` is
+stable under coordinatewise application of maps $`a(g)` fixing zero and one, then vectors
+whose coordinates are fixed by every $`a(g)` span the source. -/
 theorem span_setOf_forall_apply_eq_eq_top (φ : V →ₗ[L] ι → L)
     [FiniteDimensional L (range φ)] (a : G → L → L)
     (h0 : ∀ g, a g 0 = 0) (h1 : ∀ g, a g 1 = 1)
@@ -87,9 +91,9 @@ end Span
 
 variable [AddCommGroup V] [Module L V]
 
-/-- **Coordinatewise descent.** A finite-dimensional space whose coordinate image under `φ`
-is stable under coordinatewise application of maps `a g` fixing zero and one has a basis
-whose coordinates are fixed by every `a g`. -/
+/-- *Coordinatewise descent.* A finite-dimensional space whose coordinate image under {lean}`φ`
+is stable under coordinatewise application of maps $`a(g)` fixing zero and one has a basis
+whose coordinates are fixed by every $`a(g)`. -/
 theorem exists_basis_forall_apply_eq (φ : V →ₗ[L] ι → L) [FiniteDimensional L V]
     (a : G → L → L) (h0 : ∀ g, a g 0 = 0) (h1 : ∀ g, a g 1 = 1)
     (hG : ∀ (g : G) (v : V), ∃ w, φ w = fun i ↦ a g (φ v i)) :

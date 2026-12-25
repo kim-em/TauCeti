@@ -14,47 +14,50 @@ import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.QuadraticForm.UInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular quadratic forms over finite fields
 
-Over a finite field `K` in which two is invertible, a regular quadratic form is determined up to
+Over a finite field $`K` in which two is invertible, a regular quadratic form is determined up to
 isometry by its rank and its discriminant. A finite field is a Henselian local ring with finite
 residue field, so this is the field case of the classification of unimodular diagonal forms in
-`TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Henselian`.
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Henselian`.
 
-Two consequences describe the Witt decomposition `x = m ℍ + a` over `K`. The square class group
-of `K` has two elements, and a binary class is isotropic exactly when its discriminant is the
-class of `-1`; hence all anisotropic classes of rank two coincide. Since every form of dimension
-three over `K` is isotropic, the anisotropic part has rank at most two. A class of even rank is
+Two consequences describe the Witt decomposition $`x = m \mathbb{H} + a` over $`K`. The square class
+group of $`K` has two elements, and a binary class is isotropic exactly when its discriminant is the
+class of $`-1`; hence all anisotropic classes of rank two coincide. Since every form of dimension
+three over $`K` is isotropic, the anisotropic part has rank at most two. A class of even rank is
 therefore determined by its rank and its Witt index.
 
-Scaling a form by a unit `c` multiplies its discriminant by `c` to the power of the rank. In odd
+Scaling a form by a unit $`c` multiplies its discriminant by $`c` to the power of the rank. In odd
 rank the scalar can be chosen to match any two discriminants, so any two regular forms of the same
-odd dimension over `K` are similar, that is, isometric after scaling one of them. Splitting off
+odd dimension over $`K` are similar, that is, isometric after scaling one of them. Splitting off
 the radical extends this to degenerate forms of the same dimension and the same odd rank.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.eq_iff_rank_eq_and_discr_eq_of_finite`: classes over a finite field
-  are equal exactly when their ranks and discriminants agree.
-* `TauCeti.RegularFormClass.eq_of_anisotropic_of_rank_eq_two_of_finite`: there is at most one
-  anisotropic class of rank two.
-* `TauCeti.RegularFormClass.rank_anisotropicPart_le_two_of_finite`: the anisotropic part of a
-  class has rank at most two.
-* `TauCeti.RegularFormClass.eq_iff_rank_eq_and_wittIndex_eq_of_finite`: classes of even rank are
-  equal exactly when their ranks and Witt indices agree.
-* `QuadraticForm.equivalent_iff_discr_eq_of_finite`: regular forms of the same dimension are
-  isometric exactly when their discriminants agree.
-* `QuadraticForm.exists_units_smul_equivalent_of_odd_finrank`: regular forms of the same odd
-  dimension are similar.
-* `QuadraticForm.exists_units_smul_equivalent_of_finrank_radical_eq`: more generally, forms of
-  the same dimension and the same odd rank are similar; this holds over every finite field,
+* {forward}`TauCeti.RegularFormClass.eq_iff_rank_eq_and_discr_eq_of_finite`: classes over a finite
+  field are equal exactly when their ranks and discriminants agree.
+* {forward}`TauCeti.RegularFormClass.eq_of_anisotropic_of_rank_eq_two_of_finite`: there is at most
+  one anisotropic class of rank two.
+* {forward}`TauCeti.RegularFormClass.rank_anisotropicPart_le_two_of_finite`: the anisotropic part of
+  a class has rank at most two.
+* {forward}`TauCeti.RegularFormClass.eq_iff_rank_eq_and_wittIndex_eq_of_finite`: classes of even
+  rank are equal exactly when their ranks and Witt indices agree.
+* {forward}`QuadraticForm.equivalent_iff_discr_eq_of_finite`: regular forms of the same dimension
+  are isometric exactly when their discriminants agree.
+* {forward}`QuadraticForm.exists_units_smul_equivalent_of_odd_finrank`: regular forms of the same
+  odd dimension are similar.
+* {forward}`QuadraticForm.exists_units_smul_equivalent_of_finrank_radical_eq`: more generally, forms
+  of the same dimension and the same odd rank are similar; this holds over every finite field,
   including in characteristic two.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter II, §3, (3.5).
 -/
 
@@ -70,7 +73,7 @@ universe u
 
 variable {K : Type u} [Field K] [Finite K] [Invertible (2 : K)]
 
-/-- **Classification over a finite field** (Lam II.3.5): two regular-form classes over a finite
+/-- *Classification over a finite field* (Lam II.3.5): two regular-form classes over a finite
 field in which two is invertible are equal exactly when they have the same rank and the same
 discriminant. -/
 theorem eq_iff_rank_eq_and_discr_eq_of_finite {x y : RegularFormClass K} :
@@ -90,7 +93,7 @@ theorem eq_iff_rank_eq_and_discr_eq_of_finite {x y : RegularFormClass K} :
     (isUnit_of_invertible 2) w v).mpr hd
 
 /-- Over a finite field, all anisotropic regular-form classes of rank two are equal: their
-discriminants both differ from the class of `-1`, and the square class group has two elements. -/
+discriminants both differ from the class of $`-1`, and the square class group has two elements. -/
 theorem eq_of_anisotropic_of_rank_eq_two_of_finite {x y : RegularFormClass K}
     (hx : x.Anisotropic) (hy : y.Anisotropic) (hxr : x.rank = 2) (hyr : y.rank = 2) : x = y := by
   refine eq_iff_rank_eq_and_discr_eq_of_finite.mpr ⟨hxr.trans hyr.symm, ?_⟩
@@ -118,9 +121,10 @@ theorem rank_anisotropicPart_le_two_of_finite (x : RegularFormClass K) :
   rw [uInvariant_of_finite] at h
   exact_mod_cast h
 
-/-- **Classification in even rank over a finite field**: two regular-form classes of the same even
-rank over a finite field are equal exactly when they have the same Witt index. The parity
-hypothesis cannot be dropped: `⟨1⟩` and `⟨ε⟩` with `ε` a nonsquare both have Witt index zero. -/
+/-- *Classification in even rank over a finite field*: two regular-form classes of the same even
+rank over a finite field are equal exactly when they have the same Witt index. The parity hypothesis
+cannot be dropped: $`\langle1\rangle` and $`\langle\varepsilon\rangle` with $`\varepsilon` a
+nonsquare both have Witt index zero. -/
 theorem eq_iff_rank_eq_and_wittIndex_eq_of_finite {x y : RegularFormClass K} (hx : Even x.rank) :
     x = y ↔ x.rank = y.rank ∧ x.wittIndex = y.wittIndex := by
   refine ⟨fun h ↦ h ▸ ⟨rfl, rfl⟩, fun ⟨hr, hw⟩ ↦ ?_⟩
@@ -158,7 +162,7 @@ section Invertible
 
 variable [Invertible (2 : K)]
 
-/-- **Classification of regular forms over a finite field** (Lam II.3.5): two regular quadratic
+/-- *Classification of regular forms over a finite field* (Lam II.3.5): two regular quadratic
 forms on spaces of the same finite dimension over a finite field in which two is invertible are
 isometric exactly when they have the same discriminant. -/
 theorem equivalent_iff_discr_eq_of_finite (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -170,10 +174,10 @@ theorem equivalent_iff_discr_eq_of_finite (Q : QuadraticForm K V) (hQ : Q.Nondeg
     rank_formClass, rank_formClass]
   exact and_iff_right hdim
 
-/-- **Regular forms of odd dimension over a finite field are similar**: if `Q` and `R` are regular
-quadratic forms on spaces of the same odd dimension over a finite field in which two is invertible,
-then `c • Q` is isometric to `R` for some unit `c`. Scaling by `c` multiplies the discriminant by
-`c` to the odd power `dim V`, which is `c` modulo squares. -/
+/-- *Regular forms of odd dimension over a finite field are similar*: if {lean}`Q` and {lean}`R` are
+regular quadratic forms on spaces of the same odd dimension over a finite field in which two is
+invertible, then $`c \cdot Q` is isometric to {lean}`R` for some unit $`c`. Scaling by $`c`
+multiplies the discriminant by $`c` to the odd power $`\dim V`, which is $`c` modulo squares. -/
 theorem exists_units_smul_equivalent_of_odd_finrank (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     {R : QuadraticForm K W} (hR : R.Nondegenerate)
     (hdim : Module.finrank K V = Module.finrank K W) (hodd : Odd (Module.finrank K V)) :
@@ -189,9 +193,9 @@ theorem exists_units_smul_equivalent_of_odd_finrank (Q : QuadraticForm K V) (hQ 
     RegularFormClass.discr_mk_rankOne_mul_of_odd _ (by rwa [rank_formClass]), hu, hv,
     squareClass_mul, add_right_comm, ZModModule.add_self, zero_add]
 
-/-- The case of `QuadraticForm.exists_units_smul_equivalent_of_finrank_radical_eq` in which two is
-invertible. Each form is the zero form on its radical plus a regular form of the odd rank
-`dim V - dim (radical Q)`, and the regular summands are similar. -/
+/-- The case of {forward}`QuadraticForm.exists_units_smul_equivalent_of_finrank_radical_eq` in which
+two is invertible. Each form is the zero form on its radical plus a regular form of the odd rank
+$`\dim V - \dim(\operatorname{radical}(Q))`, and the regular summands are similar. -/
 private theorem exists_units_smul_equivalent_of_finrank_radical_eq_of_invertible
     (Q : QuadraticForm K V)
     (R : QuadraticForm K W) (hdim : Module.finrank K V = Module.finrank K W)
@@ -213,12 +217,12 @@ private theorem exists_units_smul_equivalent_of_finrank_radical_eq_of_invertible
 
 end Invertible
 
-/-- **Forms of odd rank over a finite field are similar**: if `Q` and `R` are quadratic forms on
-spaces of the same finite dimension over a finite field, of any characteristic, whose radicals
-have the same dimension and whose rank `dim V - dim (radical Q)` is odd, then `c • Q` is isometric
-to `R` for some unit `c`. When two is invertible the regular parts are similar by the
-discriminant; in characteristic two the forms are even isometric
-(`QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`). -/
+/-- *Forms of odd rank over a finite field are similar*: if {lean}`Q` and {lean}`R` are quadratic
+forms on spaces of the same finite dimension over a finite field, of any characteristic, whose
+radicals have the same dimension and whose rank $`\dim V - \dim(\operatorname{radical}(Q))` is odd,
+then $`c \cdot Q` is isometric to {lean}`R` for some unit $`c`. When two is invertible the regular
+parts are similar by the discriminant; in characteristic two the forms are even isometric
+({name}`QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`). -/
 theorem exists_units_smul_equivalent_of_finrank_radical_eq (Q : QuadraticForm K V)
     (R : QuadraticForm K W) (hdim : Module.finrank K V = Module.finrank K W)
     (hrad : Module.finrank K Q.radical = Module.finrank K R.radical)

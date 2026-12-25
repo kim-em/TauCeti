@@ -7,27 +7,32 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct simple roots pair nonpositively
 
-Let `b` be a base of a root pairing over a partially ordered commutative ring in which addition
-is monotone and `0 ≤ 1`. For distinct simple roots `αᵢ` and `αⱼ`, the root
-`sⱼ αᵢ = αᵢ - ⟨αᵢ, αⱼ^∨⟩ αⱼ` is a combination of simple roots whose coefficients all have one
-sign. Its coefficient on `αᵢ` is `1`, so its coefficient `-⟨αᵢ, αⱼ^∨⟩`
-on `αⱼ` is nonnegative: `⟨αᵢ, αⱼ^∨⟩ ≤ 0` (`RootPairing.Base.pairing_le_zero_of_ne`).
+Let $`b` be a base of a root pairing over a partially ordered commutative ring in which addition is
+monotone and $`0 \le 1`. For distinct simple roots $`\alpha_i` and $`\alpha_j`, the root
+$`s_j(\alpha_i) = \alpha_i - \langle \alpha_i, \alpha_j^\vee \rangle \alpha_j` is a combination of
+simple roots whose coefficients all have one sign. Its coefficient on $`\alpha_i` is $`1`, so its
+coefficient $`-\langle \alpha_i, \alpha_j^\vee \rangle` on $`\alpha_j` is nonnegative:
+$`\langle \alpha_i, \alpha_j^\vee \rangle \le 0`
+({forward}`RootPairing.Base.pairing_le_zero_of_ne`).
 
-Mathlib's `RootPairing.Base.pairingIn_le_zero_of_ne` is the integral form of this for a finite
+Mathlib's {name}`RootPairing.Base.pairingIn_le_zero_of_ne` is the integral form of this for a finite
 crystallographic root pairing over a domain. Here the root pairing need be neither finite nor
 crystallographic.
 
 ## Main results
 
-* `RootPairing.Base.pairing_le_zero_of_ne`: distinct simple roots pair nonpositively.
+* {forward}`RootPairing.Base.pairing_le_zero_of_ne`: distinct simple roots pair nonpositively.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Springer
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Springer
   (1972), §10.1.
 -/
 
@@ -39,9 +44,10 @@ variable {ι R M N : Type*} [CommRing R] [PartialOrder R] [IsOrderedAddMonoid R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {P : RootPairing ι R M N}
   (b : P.Base)
 
-/-- **Distinct simple roots pair nonpositively.** The root `sⱼ αᵢ = αᵢ - ⟨αᵢ, αⱼ^∨⟩ αⱼ` is a
-combination of simple roots with coefficients all of one sign; its coefficient on `αᵢ` is `1`, so
-its coefficient `-⟨αᵢ, αⱼ^∨⟩` on `αⱼ` is nonnegative. -/
+/-- *Distinct simple roots pair nonpositively.* The root
+$`s_j(\alpha_i) = \alpha_i - \langle \alpha_i, \alpha_j^\vee \rangle \alpha_j` is a combination of
+simple roots with coefficients all of one sign; its coefficient on $`\alpha_i` is $`1`, so its
+coefficient $`-\langle \alpha_i, \alpha_j^\vee \rangle` on $`\alpha_j` is nonnegative. -/
 theorem pairing_le_zero_of_ne {i j : ι} (hij : i ≠ j) (hi : i ∈ b.support) (hj : j ∈ b.support) :
     P.pairing i j ≤ 0 := by
   classical

@@ -14,58 +14,62 @@ import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Nonsingular
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy and scalar representation of quadratic forms over finite fields
 
-Over any finite field `K` (of arbitrary characteristic, including characteristic two), every
-quadratic form on a vector space of dimension at least three is isotropic, because finite fields
-are `C₁` by the Chevalley–Warning theorem (`TauCeti.isCi_one_of_finite`). Conversely, the norm
-form of a quadratic field extension of `K` defines an anisotropic quadratic form on `Fin 2 → K` in
-every characteristic.
+Over any finite field $`K` (of arbitrary characteristic, including characteristic two), every
+quadratic form on a vector space of dimension at least three is isotropic, because finite fields are
+$`C_1` by the Chevalley–Warning theorem ({name}`TauCeti.isCi_one_of_finite`). Conversely, the norm
+form of a quadratic field extension of $`K` defines an anisotropic quadratic form on
+{forward_lean}`Fin 2 → K` in every characteristic.
 
 Combining three-dimensional isotropy with the scalar-representation criterion for forms of trivial
-quadratic radical (`QuadraticMap.mem_unitValueSet_iff_not_anisotropic_prod_of_radical_eq_bot`)
+quadratic radical ({name}`QuadraticMap.mem_unitValueSet_iff_not_anisotropic_prod_of_radical_eq_bot`)
 shows that every quadratic form with trivial radical (in particular, every nondegenerate form) on a
-space of dimension at least two over `K` represents every scalar in `K`, again in arbitrary
-characteristic. Every diagonal binary form with unit weights `⟨a, b⟩` is likewise universal over
-`K`: in characteristic different from two it is nondegenerate, while in characteristic two every
-scalar is already a square.
+space of dimension at least two over $`K` represents every scalar in $`K`, again in arbitrary
+characteristic. Every diagonal binary form with unit weights $`\langle a, b\rangle` is likewise
+universal over $`K`: in characteristic different from two it is nondegenerate, while in
+characteristic two every scalar is already a square.
 
 In characteristic two, isotropy also classifies the forms of odd regular rank. By the Witt
-decomposition a form of dimension `2 * m + 1` with trivial radical is `m ℍ ⊥ A` with `A`
-anisotropic; isotropy in dimension three bounds the dimension of `A` by two, parity makes it one,
-and since every scalar is a square, `A ≅ ⟨1⟩`. Splitting off the radical, any two forms with the
-same dimension and the same odd regular rank are isometric. When two is invertible the analogous
-statement holds only up to similarity.
+decomposition a form of dimension $`2 \cdot m + 1` with trivial radical is $`m \mathbb{H} \bot A`
+with $`A` anisotropic; isotropy in dimension three bounds the dimension of $`A` by two, parity makes
+it one, and since every scalar is a square, $`A \cong \langle1\rangle`. Splitting off the radical,
+any two forms with the same dimension and the same odd regular rank are isometric. When two is
+invertible the analogous statement holds only up to similarity.
 
 ## Main results
 
-* `QuadraticForm.not_anisotropic_of_finite`: every quadratic form on a space of dimension at least
-  three over a finite field is isotropic (valid in all characteristics).
-* `QuadraticForm.exists_anisotropic_fin_two_of_finite`: over every finite field there exists an
-  anisotropic quadratic form on `Fin 2 → K` (valid in all characteristics).
-* `QuadraticForm.represents_of_radical_eq_bot_of_two_le_finrank_of_finite` and
-  `QuadraticForm.represents_of_two_le_finrank_of_finite`: every quadratic form with trivial radical
-  (or nondegenerate) in dimension at least two over a finite field represents every scalar.
-* `QuadraticForm.unitValueSet_eq_top_of_radical_eq_bot_of_two_le_finrank_of_finite` and
-  `QuadraticForm.unitValueSet_eq_top_of_two_le_finrank_of_finite`: its represented-unit value set is
-  `⊤`.
-* `QuadraticForm.represents_weightedSumSquares_two_of_finite` and
-  `QuadraticForm.unitValueSet_weightedSumSquares_two_of_finite`: every binary diagonal form with
-  unit weights over a finite field represents every scalar.
-* `QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_prod_sq_of_finite_of_charTwo`: in
-  characteristic two, a form of dimension `2 * m + 1` with trivial radical is `m ℍ ⊥ ⟨1⟩`.
-* `QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`: in characteristic two, two
-  forms of the same dimension, with radicals of the same dimension and regular parts of odd rank,
-  are isometric.
+* {forward}`QuadraticForm.not_anisotropic_of_finite`: every quadratic form on a space of dimension
+  at least three over a finite field is isotropic (valid in all characteristics).
+* {forward}`QuadraticForm.exists_anisotropic_fin_two_of_finite`: over every finite field there
+  exists an anisotropic quadratic form on {forward_lean}`Fin 2 → K` (valid in all characteristics).
+* {forward}`QuadraticForm.represents_of_radical_eq_bot_of_two_le_finrank_of_finite` and
+  {forward}`QuadraticForm.represents_of_two_le_finrank_of_finite`: every quadratic form with trivial
+  radical (or nondegenerate) in dimension at least two over a finite field represents every scalar.
+* {forward}`QuadraticForm.unitValueSet_eq_top_of_radical_eq_bot_of_two_le_finrank_of_finite` and
+  {forward}`QuadraticForm.unitValueSet_eq_top_of_two_le_finrank_of_finite`: its represented-unit
+  value set is $`\top`.
+* {forward}`QuadraticForm.represents_weightedSumSquares_two_of_finite` and
+  {forward}`QuadraticForm.unitValueSet_weightedSumSquares_two_of_finite`: every binary diagonal form
+  with unit weights over a finite field represents every scalar.
+* {forward}`QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_prod_sq_of_finite_of_charTwo`: in
+  characteristic two, a form of dimension $`2 \cdot m + 1` with trivial radical is
+  $`m \mathbb{H} \bot \langle1\rangle`.
+* {forward}`QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`: in characteristic
+  two, two forms of the same dimension, with radicals of the same dimension and regular parts of odd
+  rank, are isometric.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter I, §2.2, Corollary 2 (Chevalley–Warning).
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter II, §3, Theorem 3.3 and
+* J.-P. Serre, _A Course in Arithmetic_, Chapter I, §2.2, Corollary 2 (Chevalley–Warning).
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter II, §3, Theorem 3.3 and
   Chapter XI, §6, Example 6.2 (2).
-* R. Elman, N. Karpenko, A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   Example 7.21 (characteristic-free isotropy and binary norm forms) and Theorem 8.5 (Witt
   decomposition in every characteristic).
 -/
@@ -83,9 +87,10 @@ theorem not_anisotropic_of_finite
     (Q : QuadraticForm K W) (h : 3 ≤ Module.finrank K W) : ¬ Q.Anisotropic :=
   (TauCeti.isCi_one_of_finite K).not_anisotropic Q (by omega)
 
-/-- Over every finite field `K` (of arbitrary characteristic), there exists an anisotropic
-quadratic form on `Fin 2 → K`, realized as the norm form `x₀² + Tr(θ) x₀ x₁ + N(θ) x₁²` of a
-quadratic field extension of `K`. -/
+/-- Over every finite field {lean}`K` (of arbitrary characteristic), there exists an anisotropic
+quadratic form on {lean}`Fin 2 → K`, realized as the norm form
+$`x_0^2 + \operatorname{Tr}(\theta) x_0 x_1 + N(\theta) x_1^2` of a quadratic field extension of
+{lean}`K`. -/
 theorem exists_anisotropic_fin_two_of_finite (K : Type*) [Field K] [Finite K] :
     ∃ Q : QuadraticForm K (Fin 2 → K), Q.Anisotropic := by
   have : Fact (ringChar K).Prime := ⟨CharP.char_is_prime K (ringChar K)⟩
@@ -128,7 +133,8 @@ theorem exists_anisotropic_fin_two_of_finite (K : Type*) [Field K] [Finite K] :
 
 /-- Over a finite field (of arbitrary characteristic), every quadratic form with trivial quadratic
 radical on a space of dimension at least two represents every scalar: adjoining the negative line
-produces a form in dimension at least three, which is isotropic by `not_anisotropic_of_finite`. -/
+produces a form in dimension at least three, which is isotropic by
+{name}`not_anisotropic_of_finite`. -/
 theorem represents_of_radical_eq_bot_of_two_le_finrank_of_finite
     {K W : Type*} [Field K] [Finite K] [AddCommGroup W] [Module K W]
     (Q : QuadraticForm K W) (hQ : Q.radical = ⊥) (h : 2 ≤ Module.finrank K W) (c : K) :
@@ -145,7 +151,7 @@ theorem represents_of_radical_eq_bot_of_two_le_finrank_of_finite
   omega
 
 /-- Over a finite field (of arbitrary characteristic), the represented-unit value set of any
-quadratic form with trivial radical in dimension at least two is all of `Kˣ`. -/
+quadratic form with trivial radical in dimension at least two is all of $`K^x`. -/
 @[simp]
 theorem unitValueSet_eq_top_of_radical_eq_bot_of_two_le_finrank_of_finite
     {K W : Type*} [Field K] [Finite K] [AddCommGroup W] [Module K W]
@@ -163,7 +169,7 @@ theorem represents_of_two_le_finrank_of_finite
   Q.represents_of_radical_eq_bot_of_two_le_finrank_of_finite hQ.radical_eq_bot h c
 
 /-- Over a finite field (of arbitrary characteristic), the represented-unit value set of any
-nondegenerate quadratic form in dimension at least two is all of `Kˣ`. -/
+nondegenerate quadratic form in dimension at least two is all of $`K^x`. -/
 @[simp]
 theorem unitValueSet_eq_top_of_two_le_finrank_of_finite
     {K W : Type*} [Field K] [Finite K] [AddCommGroup W] [Module K W]
@@ -171,8 +177,8 @@ theorem unitValueSet_eq_top_of_two_le_finrank_of_finite
     Q.unitValueSet = ⊤ :=
   Q.unitValueSet_eq_top_of_radical_eq_bot_of_two_le_finrank_of_finite hQ.radical_eq_bot h
 
-/-- Over a finite field (of arbitrary characteristic), every binary diagonal form `⟨a, b⟩` with
-unit weights represents every scalar in `K`. -/
+/-- Over a finite field (of arbitrary characteristic), every binary diagonal form
+$`\langle a, b\rangle` with unit weights represents every scalar in {lean}`K`. -/
 theorem represents_weightedSumSquares_two_of_finite
     {K : Type*} [Field K] [Finite K] (a b : Kˣ) (c : K) :
     Represents (weightedSumSquares K ![(a : K), (b : K)]) c := by
@@ -193,7 +199,7 @@ theorem represents_weightedSumSquares_two_of_finite
     exact represents_of_two_le_finrank_of_finite _ hnd (by simp) c
 
 /-- Over a finite field (of arbitrary characteristic), the represented-unit value set of a binary
-diagonal form `⟨a, b⟩` with unit weights is all of `Kˣ`. -/
+diagonal form $`\langle a, b\rangle` with unit weights is all of $`K^x`. -/
 @[simp]
 theorem unitValueSet_weightedSumSquares_two_of_finite
     {K : Type*} [Field K] [Finite K] (a b : Kˣ) :
@@ -206,9 +212,9 @@ section CharTwo
 variable {K V V₁ V₂ : Type*} [Field K] [Finite K] [CharP K 2]
   [AddCommGroup V] [Module K V] [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
 
-/-- **Odd-dimensional forms over a finite field of characteristic two.** A quadratic form of
-dimension `2 * m + 1` with trivial radical is isometric to the orthogonal sum of `m` hyperbolic
-planes `[0, 0]` and the square `t ↦ t ^ 2` on a line. -/
+/-- *Odd-dimensional forms over a finite field of characteristic two.* A quadratic form of dimension
+$`2 \cdot m + 1` with trivial radical is isometric to the orthogonal sum of {lean}`m` hyperbolic
+planes $`[0, 0]` and the square $`t \mapsto t^2` on a line. -/
 theorem equivalent_pi_binaryQuadraticForm_zero_prod_sq_of_finite_of_charTwo [FiniteDimensional K V]
     {Q : QuadraticForm K V} (hQ : Q.radical = ⊥) {m : ℕ}
     (hdim : Module.finrank K V = 2 * m + 1) :
@@ -241,12 +247,13 @@ theorem equivalent_pi_binaryQuadraticForm_zero_prod_sq_of_finite_of_charTwo [Fin
   exact e.trans ((QuadraticMap.Equivalent.refl _).prod
     (hrep.equivalent_of_finrank_eq (by rw [Module.finrank_self, hW₁])).symm)
 
-/-- **Forms of odd regular rank over a finite field of characteristic two.** Two quadratic forms on
+/-- *Forms of odd regular rank over a finite field of characteristic two.* Two quadratic forms on
 spaces of the same dimension, whose radicals have the same dimension and whose regular parts have
 odd rank, are isometric: each is the zero form on its radical plus the normal form of
-`QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_prod_sq_of_finite_of_charTwo`. When two is
-invertible the forms are only similar
-(`QuadraticForm.exists_units_smul_equivalent_of_finrank_radical_eq`). -/
+{name}`QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_prod_sq_of_finite_of_charTwo`. When two
+is invertible the forms are only similar
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.FiniteField")}`QuadraticForm.exists_units_smul_equivalent_of_finrank_radical_eq`).
+-/
 theorem equivalent_of_finrank_radical_eq_of_finite_of_charTwo [FiniteDimensional K V₁]
     [FiniteDimensional K V₂] (Q₁ : QuadraticForm K V₁) (Q₂ : QuadraticForm K V₂)
     (hdim : Module.finrank K V₁ = Module.finrank K V₂)

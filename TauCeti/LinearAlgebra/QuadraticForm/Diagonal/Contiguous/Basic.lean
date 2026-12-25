@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.WittChain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contiguous orthogonal bases and diagonal chains
@@ -16,21 +19,21 @@ leaves isometric diagonal forms on the complements, so Witt's chain theorem conn
 coefficients when the original rank is at least three. Adjoining the common coefficient lifts
 this to a diagonal chain that keeps the common line fixed throughout.
 
-`Module.Basis.diagonalChain_tail_of_isOrtho_of_apply_eq` gives this comparison with the common
-vector specified by its two indices. The coefficient families are supplied as units with their
-evaluation equations, so the statement needs no separate nondegeneracy hypothesis. The theorem
-compares a contiguous step with diagonal chains. The connectivity theorem for orthogonal bases
-of a regular form in rank at least three is in
-`TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Contiguous.Connected`.
+{forward}`Module.Basis.diagonalChain_tail_of_isOrtho_of_apply_eq` gives this comparison with the
+common vector specified by its two indices. The coefficient families are supplied as units with
+their evaluation equations, so the statement needs no separate nondegeneracy hypothesis. The theorem
+compares a contiguous step with diagonal chains. The connectivity theorem for orthogonal bases of a
+regular form in rank at least three is in
+{module -checked}`TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Contiguous.Connected`.
 
 The rank bound matters even for contiguous bases: rescaling the other vector of a rank-two
 basis changes its coefficient by a square, whereas a rank-one diagonal chain requires equality.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer (1973),
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer (1973),
   Chapter IV, §1.3, Definition 6 and Theorem 2; §2.1, Theorem 5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter I, Theorem 5.2.
 -/
 
@@ -67,10 +70,10 @@ end Semiring
 variable {K V : Type*} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V}
 
-/-- If two orthogonal bases have a vector in common, their unit coefficient families are joined
-by a diagonal chain on its complement after swapping that vector to the head of each basis.
-Thus the common coefficient may be kept fixed when lifting this chain with `DiagonalChain.cons`.
-The rank is at least three because the complement must have rank at least two. -/
+/-- If two orthogonal bases have a vector in common, their unit coefficient families are joined by a
+diagonal chain on its complement after swapping that vector to the head of each basis. Thus the
+common coefficient may be kept fixed when lifting this chain with {name}`DiagonalChain.cons`. The
+rank is at least three because the complement must have rank at least two. -/
 theorem diagonalChain_tail_of_isOrtho_of_apply_eq {n : ℕ}
     (b b' : Basis (Fin (n + 3)) K V)
     (hb : Q.associated.IsOrthoᵢ b) (hb' : Q.associated.IsOrthoᵢ b')

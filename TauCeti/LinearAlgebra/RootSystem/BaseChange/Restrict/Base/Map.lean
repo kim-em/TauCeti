@@ -7,22 +7,27 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Base.Basic
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence transport of restricted bases under scalar restriction
 
-This file proves that restricting a base `b` of a balanced root pairing to a subfield `K`
-(`RootPairing.Base.restrictScalars'`) commutes with transporting `b` along an equivalence of root
-pairings (`RootPairing.Base.map` and `RootPairing.Equiv.restrictScalars'`).
+This file proves that restricting a base $`b` of a balanced root pairing to a subfield $`K`
+({name}`RootPairing.Base.restrictScalars'`) commutes with transporting $`b` along an equivalence of
+root pairings ({name}`RootPairing.Base.map` and {name}`RootPairing.Equiv.restrictScalars'`).
 
 ## Main results
 
-* `RootPairing.Base.restrictScalars'_map`: `Base.restrictScalars'` commutes with `Base.map`.
+* {forward}`RootPairing.Base.restrictScalars'_map`:
+  {name (full := RootPairing.Base.restrictScalars')}`Base.restrictScalars'` commutes with
+  {name (full := RootPairing.Base.map)}`Base.map`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §§1, 6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §§1, 6.
 -/
 
 public section
@@ -34,7 +39,7 @@ variable {ι L M N : Type*} [Field L] [AddCommGroup M] [AddCommGroup N] [Module 
   [Module K M] [Module K N] [IsScalarTower K L M] [IsScalarTower K L N]
   [P.IsBalanced] [P.IsValuedIn K] (b : P.Base)
 
-/-- `Base.restrictScalars'` commutes with transporting a base along an equivalence. -/
+/-- {name}`Base.restrictScalars'` commutes with transporting a base along an equivalence. -/
 @[simp]
 theorem Base.restrictScalars'_map {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [AddCommGroup N₂]
     [Module L M₂] [Module L N₂] {Q : RootPairing ι₂ L M₂ N₂} [Module K M₂] [Module K N₂]

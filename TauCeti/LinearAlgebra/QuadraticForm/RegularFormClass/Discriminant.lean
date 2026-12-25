@@ -11,82 +11,89 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Semiring
 import TauCeti.LinearAlgebra.QuadraticForm.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant and the signed discriminant of a regular quadratic form
 
 Over a field in which two is invertible, a regular quadratic form is diagonalizable, and the
 product of the weights of a diagonalization is well defined modulo squares. That square class is
-the **discriminant** `d(q)`; correcting it by the sign `(-1)^{m(m-1)/2}` in rank `m` gives the
-**signed discriminant** `d±(q)`, the variant that vanishes on a hyperbolic plane and is unchanged
+the *discriminant* $`d(q)`; correcting it by the sign $`(-1)^{m(m-1)/2}` in rank $`m` gives the
+*signed discriminant* $`d\pm(q)`, the variant that vanishes on a hyperbolic plane and is unchanged
 by adding one.
 
-Both invariants are defined on `TauCeti.RegularFormClass`, the carrier of isometry classes of
+Both invariants are defined on {name}`TauCeti.RegularFormClass`, the carrier of isometry classes of
 regular forms, so they are invariants of a form up to isometry by construction. Well-definedness
 is a Gram-determinant computation: the Gram matrix of a diagonal presentation in the standard
 basis is the diagonal matrix of its weights, and an isometry of the coordinate spaces changes that
 matrix by a congruence, hence changes its determinant — the product of the weights — by the square
 of a unit.
 
-The sign is recorded as `m.choose 2` rather than as the truncated quotient `m * (m - 1) / 2`; the
-two agree by `Nat.choose_two_right`, and only the parity matters, because the square-class group
-is killed by two.
+The sign is recorded as {name}`Nat.choose` applied to $`m` and $`2` rather than as the truncated
+quotient $`m \cdot (m - 1) / 2`; the two agree by {name}`Nat.choose_two_right`, and only the parity
+matters, because the square-class group is killed by two.
 
 ## Main definitions
 
-* `TauCeti.RegularFormClass.discr` and `TauCeti.RegularFormClass.discrHom`: the discriminant of an
-  isometry class, and its packaging as an additive homomorphism for the orthogonal sum.
-* `TauCeti.RegularFormClass.signedDiscr`: the signed discriminant.
+* {forward}`TauCeti.RegularFormClass.discr` and {forward}`TauCeti.RegularFormClass.discrHom`: the
+  discriminant of an isometry class, and its packaging as an additive homomorphism for the
+  orthogonal sum.
+* {forward}`TauCeti.RegularFormClass.signedDiscr`: the signed discriminant.
 
 ## Main results
 
-* `TauCeti.squareClass_prod_eq_of_equivalent`: isometric diagonal presentations have weight
+* {forward}`TauCeti.squareClass_prod_eq_of_equivalent`: isometric diagonal presentations have weight
   products in the same square class.
-* `TauCeti.equivalent_presentedForm_hyperbolicPlane_of_squareClass_prod_eq_neg_one`: a binary
-  presentation whose weight product has square class `[-1]` presents a hyperbolic plane.
-* `TauCeti.RegularFormClass.discr_add` and `TauCeti.RegularFormClass.discr_mul`: the discriminant
-  of an orthogonal sum is the sum of the discriminants, and the discriminant of a tensor product
-  of classes of ranks `m` and `n` is `d(q)^n d(r)^m`.
-* `TauCeti.RegularFormClass.signedDiscr_add` and `TauCeti.RegularFormClass.signedDiscr_mul`: the
-  signed discriminant of an orthogonal sum picks up the sign `(-1)^{mn}`, and that of a tensor
-  product is `(-1)^{mn(mn-1)/2} d(q)^n d(r)^m`.
-* `TauCeti.discr_formClass_eq_squareClass`: the discriminant of a regular form is the square
-  class of its Gram determinant in any basis.
-* `QuadraticForm.discr_formClass_eq_squareClass_of_eq_bilin_div_two`: for a quadratic form
-  `Q x = B x x / 2` with `B` symmetric, its discriminant is the square class of the Gram
-  determinant of `B` divided by `2` to the rank.
-* `TauCeti.RegularFormClass.discr_mk_rankOne_mul` and
-  `TauCeti.RegularFormClass.signedDiscr_mk_rankOne_mul`: scaling by `a` adds
-  `m • squareClass a` to the (signed) discriminant of a class of rank `m`.
-* `TauCeti.RegularFormClass.discr_mk_rankOne_mul_of_even` and
-  `TauCeti.RegularFormClass.signedDiscr_mk_rankOne_mul_of_even`: scaling a class of even rank
-  leaves its (signed) discriminant unchanged.
-* `TauCeti.RegularFormClass.discr_mk_rankOne_mul_of_odd`: scaling a class of odd rank by `a`
-  adds `squareClass a` to its discriminant.
-* `TauCeti.RegularFormClass.discr_mk_rankOne_add`: adjoining the line `⟨a⟩` adds
-  `squareClass a` to the discriminant.
-* `TauCeti.RegularFormClass.eq_one_of_rank_eq_one_of_discr_eq_zero`: a rank-one class of trivial
-  discriminant is `⟨1⟩`.
-* `TauCeti.RegularFormClass.mk_rankOne_mul_self`: scaling twice by the same unit is the identity,
-  `⟨a⟩ ⊗ ⟨a⟩ ≅ ⟨1⟩`.
-* `TauCeti.RegularFormClass.exists_eq_mk_neg_neg_mul`: a rank-three class with trivial
-  discriminant has a presentation `⟨-a, -b, ab⟩`.
-* `TauCeti.RegularFormClass.signedDiscr_mk_rankOne`: `d±⟨a⟩ = squareClass a`.
-* `TauCeti.RegularFormClass.discr_natCast` and `TauCeti.RegularFormClass.signedDiscr_natCast`:
-  the sum of `n` squares `n⟨1⟩` has trivial discriminant and signed discriminant
-  `C(n,2) • squareClass (-1)`.
-* `TauCeti.RegularFormClass.discr_hyperbolicClass` and
-  `TauCeti.RegularFormClass.signedDiscr_hyperbolicClass`: the discriminant of a hyperbolic plane
-  is the class of `-1`, and its signed discriminant is trivial.
-* `TauCeti.RegularFormClass.signedDiscr_add_hyperbolicClass`: adding a hyperbolic plane leaves the
-  signed discriminant unchanged.
-* `TauCeti.RegularFormClass.eq_hyperbolicClass_of_rank_eq_two_of_discr_eq_neg_one`: a binary
-  class of discriminant `[-1]` is the hyperbolic class.
+* {forward}`TauCeti.equivalent_presentedForm_hyperbolicPlane_of_squareClass_prod_eq_neg_one`: a
+  binary presentation whose weight product has square class $`[-1]` presents a hyperbolic plane.
+* {forward}`TauCeti.RegularFormClass.discr_add` and {forward}`TauCeti.RegularFormClass.discr_mul`:
+  the discriminant of an orthogonal sum is the sum of the discriminants, and the discriminant of a
+  tensor product of classes of ranks $`m` and $`n` is $`d(q)^n d(r)^m`.
+* {forward}`TauCeti.RegularFormClass.signedDiscr_add` and
+  {forward}`TauCeti.RegularFormClass.signedDiscr_mul`: the signed discriminant of an orthogonal sum
+  picks up the sign $`(-1)^{mn}`, and that of a tensor product is
+  $`(-1)^{mn(mn-1)/2} d(q)^n d(r)^m`.
+* {forward}`TauCeti.discr_formClass_eq_squareClass`: the discriminant of a regular form is the
+  square class of its Gram determinant in any basis.
+* {forward}`QuadraticForm.discr_formClass_eq_squareClass_of_eq_bilin_div_two`: for a quadratic form
+  $`Q(x) = B(x, x) / 2` with $`B` symmetric, its discriminant is the square class of the Gram
+  determinant of $`B` divided by $`2` to the rank.
+* {forward}`TauCeti.RegularFormClass.discr_mk_rankOne_mul` and
+  {forward}`TauCeti.RegularFormClass.signedDiscr_mk_rankOne_mul`: scaling by $`a` adds
+  $`m \cdot \operatorname{squareClass}(a)` to the (signed) discriminant of a class of rank $`m`.
+* {forward}`TauCeti.RegularFormClass.discr_mk_rankOne_mul_of_even` and
+  {forward}`TauCeti.RegularFormClass.signedDiscr_mk_rankOne_mul_of_even`: scaling a class of even
+  rank leaves its (signed) discriminant unchanged.
+* {forward}`TauCeti.RegularFormClass.discr_mk_rankOne_mul_of_odd`: scaling a class of odd rank by
+  $`a` adds $`\operatorname{squareClass}(a)` to its discriminant.
+* {forward}`TauCeti.RegularFormClass.discr_mk_rankOne_add`: adjoining the line $`\langle a\rangle`
+  adds $`\operatorname{squareClass}(a)` to the discriminant.
+* {forward}`TauCeti.RegularFormClass.eq_one_of_rank_eq_one_of_discr_eq_zero`: a rank-one class of
+  trivial discriminant is $`\langle1\rangle`.
+* {forward}`TauCeti.RegularFormClass.mk_rankOne_mul_self`: scaling twice by the same unit is the
+  identity, $`\langle a\rangle \otimes \langle a\rangle \cong \langle1\rangle`.
+* {forward}`TauCeti.RegularFormClass.exists_eq_mk_neg_neg_mul`: a rank-three class with trivial
+  discriminant has a presentation $`\langle-a, -b, ab\rangle`.
+* {forward}`TauCeti.RegularFormClass.signedDiscr_mk_rankOne`:
+  $`d\pm\langle a\rangle = \operatorname{squareClass}(a)`.
+* {forward}`TauCeti.RegularFormClass.discr_natCast` and
+  {forward}`TauCeti.RegularFormClass.signedDiscr_natCast`: the sum of $`n` squares
+  $`n\langle1\rangle` has trivial discriminant and signed discriminant
+  $`C(n,2) \cdot \operatorname{squareClass}(-1)`.
+* {forward}`TauCeti.RegularFormClass.discr_hyperbolicClass` and
+  {forward}`TauCeti.RegularFormClass.signedDiscr_hyperbolicClass`: the discriminant of a hyperbolic
+  plane is the class of $`-1`, and its signed discriminant is trivial.
+* {forward}`TauCeti.RegularFormClass.signedDiscr_add_hyperbolicClass`: adding a hyperbolic plane
+  leaves the signed discriminant unchanged.
+* {forward}`TauCeti.RegularFormClass.eq_hyperbolicClass_of_rank_eq_two_of_discr_eq_neg_one`: a
+  binary class of discriminant $`[-1]` is the hyperbolic class.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §2.
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1973), §58.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1973), §58.
 -/
 
 public section
@@ -112,7 +119,7 @@ theorem squareClass_prod_eq_of_equivalent {p q : RegularFormPresentation K}
   rw [presentedForm_eq_weightedSumSquares, presentedForm_eq_weightedSumSquares] at h
   exact (squareClass_eq_iff_isSquare_mul _ _).mpr (isSquare_prod_mul_prod_of_equivalent h)
 
-/-- A binary regular-form presentation whose weight product has square class `[-1]` presents a
+/-- A binary regular-form presentation whose weight product has square class $`[-1]` presents a
 hyperbolic plane. -/
 theorem equivalent_presentedForm_hyperbolicPlane_of_squareClass_prod_eq_neg_one
     (w : Fin 2 → Kˣ) (h : squareClass (w 0 * w 1) = squareClass (-1 : Kˣ)) :
@@ -127,7 +134,7 @@ namespace RegularFormClass
 
 /-! ### The discriminant -/
 
-/-- **The discriminant of an isometry class of regular quadratic forms**: the product of the
+/-- *The discriminant of an isometry class of regular quadratic forms*: the product of the
 weights of any diagonalization of the form, taken modulo squares. -/
 def discr : RegularFormClass K → SquareClassGroup K :=
   Quotient.lift (fun p => squareClass (∏ i, p.2 i)) fun _ _ h =>
@@ -145,8 +152,8 @@ theorem discr_zero : discr (0 : RegularFormClass K) = 0 := by
   rw [RegularFormClass.zero_def, discr_mk]
   simp
 
-/-- **The discriminant of an orthogonal sum is the sum of the discriminants**:
-`d(q ⊥ r) = d(q) + d(r)` in the additively written square-class group. -/
+/-- *The discriminant of an orthogonal sum is the sum of the discriminants*:
+$`d(q \bot r) = d(q) + d(r)` in the additively written square-class group. -/
 @[simp]
 theorem discr_add (x y : RegularFormClass K) : discr (x + y) = discr x + discr y := by
   refine Quotient.inductionOn₂ x y fun p q => ?_
@@ -165,29 +172,30 @@ theorem discrHom_apply (x : RegularFormClass K) : discrHom x = discr x :=
 
 -- Not `@[simp]`: `RegularFormClass K` is a semiring in downstream modules, where
 -- `nsmul_eq_mul` rewrites the left-hand side and makes this declaration fail `simpNF`.
-/-- The discriminant of the orthogonal sum of `n` copies of a class is `n` times its
+/-- The discriminant of the orthogonal sum of {lean}`n` copies of a class is {lean}`n` times its
 discriminant. -/
 theorem discr_nsmul (n : ℕ) (x : RegularFormClass K) : discr (n • x) = n • discr x :=
   map_nsmul discrHom n x
 
-/-- The multiplicative unit `⟨1⟩` has trivial discriminant. -/
+/-- The multiplicative unit $`\langle1\rangle` has trivial discriminant. -/
 @[simp]
 theorem discr_one : discr (1 : RegularFormClass K) = 0 := by
   rw [RegularFormClass.one_def, discr_mk]
   simp
 
-/-- The sum of `n` squares `n⟨1⟩` has trivial discriminant. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has trivial discriminant. -/
 @[simp]
 theorem discr_natCast (n : ℕ) : discr (n : RegularFormClass K) = 0 := by
   rw [← nsmul_one, discr_nsmul, discr_one, nsmul_zero]
 
-/-- The sum of `n` squares `n⟨1⟩` has trivial discriminant, for a numeral `n ≥ 2`. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has trivial discriminant, for a numeral
+$`n \ge 2`. -/
 @[simp]
 theorem discr_ofNat (n : ℕ) [n.AtLeastTwo] : discr (ofNat(n) : RegularFormClass K) = 0 :=
   discr_natCast n
 
-/-- **The discriminant of a tensor product**: `d(q ⊗ r) = n • d(q) + m • d(r)` for `q` of
-rank `m` and `r` of rank `n`, in the additively written square-class group. -/
+/-- *The discriminant of a tensor product*: $`d(q \otimes r) = n \cdot d(q) + m \cdot d(r)` for $`q`
+of rank $`m` and $`r` of rank $`n`, in the additively written square-class group. -/
 @[simp]
 theorem discr_mul (x y : RegularFormClass K) :
     discr (x * y) = rank y • discr x + rank x • discr y := by
@@ -196,14 +204,15 @@ theorem discr_mul (x y : RegularFormClass K) :
     ← squareClass_pow, ← squareClass_pow, ← squareClass_mul,
     RegularFormPresentation.prod_tmul]
 
-/-- **Scaling by a unit**: `d(⟨a⟩ ⊗ q) = m • squareClass a + d(q)` for `q` of rank `m`,
-where scaling by `a` is multiplication by the rank-one class `⟨a⟩`. -/
+/-- *Scaling by a unit*:
+$`d(\langle a\rangle \otimes q) = m \cdot \operatorname{squareClass}(a) + d(q)` for $`q` of rank
+$`m`, where scaling by {lean}`a` is multiplication by the rank-one class $`\langle a\rangle`. -/
 theorem discr_mk_rankOne_mul (a : Kˣ) (x : RegularFormClass K) :
     discr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * x) =
       rank x • squareClass a + discr x := by
   rw [discr_mul, rank_mk, one_nsmul, discr_mk, Fin.prod_univ_one]
 
-/-- **Scaling a class of even rank** by a unit does not change its discriminant. -/
+/-- *Scaling a class of even rank* by a unit does not change its discriminant. -/
 theorem discr_mk_rankOne_mul_of_even (a : Kˣ) {x : RegularFormClass K}
     (hx : Even x.rank) :
     discr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * x) = discr x := by
@@ -212,7 +221,8 @@ theorem discr_mk_rankOne_mul_of_even (a : Kˣ) {x : RegularFormClass K}
     ZModModule.char_nsmul_eq_zero 2 (k • squareClass a)]
   exact zero_add (discr x)
 
-/-- **Scaling a class of odd rank** by a unit `a` adds `squareClass a` to its discriminant. -/
+/-- *Scaling a class of odd rank* by a unit {lean}`a` adds {lean}`squareClass a` to its
+discriminant. -/
 theorem discr_mk_rankOne_mul_of_odd (a : Kˣ) {x : RegularFormClass K}
     (hx : Odd x.rank) :
     discr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * x) = squareClass a + discr x := by
@@ -221,13 +231,13 @@ theorem discr_mk_rankOne_mul_of_odd (a : Kˣ) {x : RegularFormClass K}
     ZModModule.char_nsmul_eq_zero 2 (k • squareClass a), one_nsmul]
   exact congrArg (· + discr x) (zero_add (squareClass a))
 
-/-- **Adjoining a line**: `d(⟨a⟩ ⊥ q) = squareClass a + d(q)`. -/
+/-- *Adjoining a line*: $`d(\langle a\rangle \bot q) = \operatorname{squareClass}(a) + d(q)`. -/
 theorem discr_mk_rankOne_add (a : Kˣ) (x : RegularFormClass K) :
     discr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ + x) = squareClass a + discr x := by
   rw [discr_add, discr_mk, Fin.prod_univ_one]
 
-/-- A class of rank one and trivial discriminant is the class `⟨1⟩`: in rank one the discriminant
-is a complete invariant. -/
+/-- A class of rank one and trivial discriminant is the class $`\langle1\rangle`: in rank one the
+discriminant is a complete invariant. -/
 theorem eq_one_of_rank_eq_one_of_discr_eq_zero {x : RegularFormClass K}
     (hr : x.rank = 1) (hd : discr x = 0) : x = 1 := by
   induction x using Quotient.inductionOn with
@@ -245,7 +255,8 @@ theorem eq_one_of_rank_eq_one_of_discr_eq_zero {x : RegularFormClass K}
     fin_cases i
     simp [ht, pow_two]
 
-/-- **Scaling by a unit is an involution up to isometry**: `⟨a⟩ ⊗ ⟨a⟩ ≅ ⟨a²⟩ ≅ ⟨1⟩`. -/
+/-- *Scaling by a unit is an involution up to isometry*:
+$`\langle a\rangle \otimes \langle a\rangle \cong \langle a^2\rangle \cong \langle1\rangle`. -/
 @[simp 1100]
 theorem mk_rankOne_mul_self (a : Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ *
@@ -254,8 +265,9 @@ theorem mk_rankOne_mul_self (a : Kˣ) :
   rw [discr_mk_rankOne_mul, rank_mk, discr_mk, Fin.prod_univ_one, one_nsmul, ← two_nsmul,
     ZModModule.char_nsmul_eq_zero 2]
 
-/-- **A ternary form of trivial discriminant is a pure quaternion norm form**: a class of rank
-three and trivial discriminant is the class of `⟨-a, -b, ab⟩` for some units `a` and `b`. -/
+/-- *A ternary form of trivial discriminant is a pure quaternion norm form*: a class of rank three
+and trivial discriminant is the class of $`\langle-a, -b, ab\rangle` for some units $`a` and $`b`.
+-/
 theorem exists_eq_mk_neg_neg_mul {x : RegularFormClass K} (hr : x.rank = 3) (hd : discr x = 0) :
     ∃ a b : Kˣ, x = Quotient.mk (regularFormSetoid K) ⟨3, ![-a, -b, a * b]⟩ := by
   induction x using Quotient.inductionOn with
@@ -282,9 +294,10 @@ theorem exists_eq_mk_neg_neg_mul {x : RegularFormClass K} (hr : x.rank = 3) (hd 
 
 /-! ### The signed discriminant -/
 
-/-- **The signed discriminant** `d±(q) = m.choose 2 • squareClass (-1) + d(q)` of a class of
-rank `m`, in the additively written square-class group. The exponent is recorded as `m.choose 2`,
-which equals `m * (m - 1) / 2` by `Nat.choose_two_right`. -/
+/-- *The signed discriminant*
+$`d_{\pm}(q) = \binom{m}{2} \cdot \operatorname{squareClass}(-1) + d(q)` of a class of rank $`m`, in
+the additively written square-class group. The exponent is recorded as {name}`Nat.choose` applied to
+$`m` and $`2`, which equals $`m \cdot (m - 1) / 2` by {name}`Nat.choose_two_right`. -/
 def signedDiscr (x : RegularFormClass K) : SquareClassGroup K :=
   (rank x).choose 2 • squareClass (-1 : Kˣ) + discr x
 
@@ -319,37 +332,37 @@ theorem signedDiscr_eq_discr_of_rank_le_one {x : RegularFormClass K} (hx : rank 
 theorem signedDiscr_zero : signedDiscr (0 : RegularFormClass K) = 0 := by
   rw [signedDiscr_eq_discr_of_rank_le_one (by rw [rank_zero]; omega), discr_zero]
 
-/-- The multiplicative unit `⟨1⟩` has trivial signed discriminant: in rank one the signed
-discriminant agrees with the discriminant. -/
+/-- The multiplicative unit $`\langle1\rangle` has trivial signed discriminant: in rank one the
+signed discriminant agrees with the discriminant. -/
 @[simp]
 theorem signedDiscr_one : signedDiscr (1 : RegularFormClass K) = 0 := by
   rw [signedDiscr_eq_discr_of_rank_le_one rank_one.le, discr_one]
 
-/-- **The signed discriminant of a rank-one class** `⟨a⟩` is the class of `a`. -/
+/-- *The signed discriminant of a rank-one class* $`\langle a\rangle` is the class of {lean}`a`. -/
 theorem signedDiscr_mk_rankOne (a : Kˣ) :
     signedDiscr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) = squareClass a := by
   rw [signedDiscr_eq_discr_of_rank_le_one (by rw [rank_mk]), discr_mk, Fin.prod_univ_one]
 
-/-- The sum of `n` squares `n⟨1⟩` has signed discriminant `C(n,2) • squareClass (-1)`: only the
-sign correction survives. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has signed discriminant
+$`C(n,2) \cdot \operatorname{squareClass}(-1)`: only the sign correction survives. -/
 @[simp]
 theorem signedDiscr_natCast (n : ℕ) :
     signedDiscr (n : RegularFormClass K) = n.choose 2 • squareClass (-1 : Kˣ) := by
   rw [signedDiscr_eq_sign_add_discr, rank_natCast, discr_natCast]
   exact add_zero (n.choose 2 • squareClass (-1 : Kˣ))
 
-/-- The sum of `n` squares `n⟨1⟩` has signed discriminant `C(n,2) • squareClass (-1)`, for a
-numeral `n ≥ 2`. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has signed discriminant
+$`C(n,2) \cdot \operatorname{squareClass}(-1)`, for a numeral $`n \ge 2`. -/
 @[simp]
 theorem signedDiscr_ofNat (n : ℕ) [n.AtLeastTwo] :
     signedDiscr (ofNat(n) : RegularFormClass K) =
       (ofNat(n) : ℕ).choose 2 • squareClass (-1 : Kˣ) :=
   signedDiscr_natCast n
 
-/-- **The signed discriminant of an orthogonal sum**:
-`d±(q ⊥ r) = mn • squareClass (-1) + d±(q) + d±(r)` for `q` of rank `m` and `r` of rank
-`n`, in the additively written square-class group. The cross term is what the unsigned
-discriminant misses. -/
+/-- *The signed discriminant of an orthogonal sum*:
+$`d\pm(q \bot r) = mn \cdot \operatorname{squareClass}(-1) + d\pm(q) + d\pm(r)` for $`q` of rank
+$`m` and $`r` of rank $`n`, in the additively written square-class group. The cross term is what the
+unsigned discriminant misses. -/
 @[simp]
 theorem signedDiscr_add (x y : RegularFormClass K) :
     signedDiscr (x + y) =
@@ -358,9 +371,9 @@ theorem signedDiscr_add (x y : RegularFormClass K) :
     signedDiscr_eq_sign_add_discr, discr_add, rank_add, Nat.add_choose_two, add_nsmul, add_nsmul]
   abel
 
-/-- **The signed discriminant of a tensor product**:
-`d±(q ⊗ r) = (mn).choose 2 • squareClass (-1) + n • d(q) + m • d(r)` for `q` of rank `m`
-and `r` of rank `n`, in the additively written square-class group. -/
+/-- *The signed discriminant of a tensor product*:
+$`d_{\pm}(q \otimes r) = \binom{mn}{2} \cdot \operatorname{squareClass}(-1) + n \cdot d(q) + m \cdot d(r)`
+for $`q` of rank $`m` and $`r` of rank $`n`, in the additively written square-class group. -/
 @[simp]
 theorem signedDiscr_mul (x y : RegularFormClass K) :
     signedDiscr (x * y) =
@@ -368,8 +381,10 @@ theorem signedDiscr_mul (x y : RegularFormClass K) :
         (rank y • discr x + rank x • discr y) := by
   rw [signedDiscr_eq_sign_add_discr, discr_mul, rank_mul]
 
-/-- **Scaling by a unit**: `d±(⟨a⟩ ⊗ q) = m • squareClass a + d±(q)` for `q` of rank
-`m`, where scaling by `a` is multiplication by the rank-one class `⟨a⟩`. -/
+/-- *Scaling by a unit*:
+$`d\pm(\langle a\rangle \otimes q) = m \cdot \operatorname{squareClass}(a) + d\pm(q)` for $`q` of
+rank $`m`, where scaling by {lean}`a` is multiplication by the rank-one class $`\langle a\rangle`.
+-/
 theorem signedDiscr_mk_rankOne_mul (a : Kˣ) (x : RegularFormClass K) :
     signedDiscr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * x) =
       rank x • squareClass a + signedDiscr x := by
@@ -377,7 +392,7 @@ theorem signedDiscr_mk_rankOne_mul (a : Kˣ) (x : RegularFormClass K) :
     signedDiscr_eq_sign_add_discr]
   abel
 
-/-- **Scaling a class of even rank** by a unit does not change its signed discriminant. -/
+/-- *Scaling a class of even rank* by a unit does not change its signed discriminant. -/
 theorem signedDiscr_mk_rankOne_mul_of_even (a : Kˣ) {x : RegularFormClass K}
     (hx : Even x.rank) :
     signedDiscr (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * x) = signedDiscr x := by
@@ -407,9 +422,9 @@ theorem discr_formClass_weightedSumSquares {n : ℕ} (w : Fin n → Kˣ)
   rw [presentedForm_eq_weightedSumSquares_coe]
   exact QuadraticMap.Equivalent.refl _
 
-/-- **The discriminant is the Gram determinant modulo squares**: the discriminant of a regular
-form is the square class of the determinant `QuadraticForm.discr b Q` of its Gram matrix in any
-basis `b`. -/
+/-- *The discriminant is the Gram determinant modulo squares*: the discriminant of a regular form is
+the square class of the determinant {lean}`QuadraticForm.discr b Q` of its Gram matrix in any basis
+{lean}`b`. -/
 theorem discr_formClass_eq_squareClass {V : Type v} [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] {ι : Type*} [Fintype ι] [DecidableEq ι] (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (b : Module.Basis ι K V) {u : Kˣ} (hu : (u : K) = Q.discr b) :
@@ -437,8 +452,8 @@ theorem discr_formClass_eq_squareClass {V : Type v} [AddCommGroup V] [Module K V
   simp only [Units.val_mul, Units.coe_prod, Units.val_mk0, hdiscr]
   ring
 
-/-- If `Q x = B x x / 2` for a symmetric pairing `B`, the discriminant of the regular
-form `Q` is the square class of the Gram determinant of `B` divided by `2` to the rank. -/
+/-- If $`Q(x) = B(x, x) / 2` for a symmetric pairing {lean}`B`, the discriminant of the regular form
+{lean}`Q` is the square class of the Gram determinant of {lean}`B` divided by $`2` to the rank. -/
 theorem _root_.QuadraticForm.discr_formClass_eq_squareClass_of_eq_bilin_div_two
     {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -463,7 +478,7 @@ theorem signedDiscr_formClass {V : Type v} [AddCommGroup V] [Module K V]
       p.1.choose 2 • squareClass (-1 : Kˣ) + squareClass (∏ i, p.2 i) := by
   rw [formClass_mk Q hQ p hp, RegularFormClass.signedDiscr_mk]
 
-/-- The discriminant of the hyperbolic class is the class of `-1`. -/
+/-- The discriminant of the hyperbolic class is the class of $`-1`. -/
 @[simp]
 theorem RegularFormClass.discr_hyperbolicClass :
     RegularFormClass.discr (hyperbolicClass K) = squareClass (-1 : Kˣ) := by
@@ -472,7 +487,7 @@ theorem RegularFormClass.discr_hyperbolicClass :
       (by rw [presentedForm_one_neg_one]; exact QuadraticMap.Equivalent.refl _)]
   simp [Fin.prod_univ_two]
 
-/-- A class of rank two whose discriminant is the class of `-1` is the hyperbolic class: in rank
+/-- A class of rank two whose discriminant is the class of $`-1` is the hyperbolic class: in rank
 two the discriminant is a complete invariant of hyperbolicity. -/
 theorem RegularFormClass.eq_hyperbolicClass_of_rank_eq_two_of_discr_eq_neg_one
     {x : RegularFormClass K}
@@ -489,8 +504,8 @@ theorem RegularFormClass.eq_hyperbolicClass_of_rank_eq_two_of_discr_eq_neg_one
       (equivalent_presentedForm_hyperbolicPlane_of_squareClass_prod_eq_neg_one
         ![1, -1] (by simp)).symm
 
-/-- **The signed discriminant of the hyperbolic class is trivial.** The unsigned discriminant is
-the class of `-1`, which is nontrivial precisely when `-1` is not a square. -/
+/-- *The signed discriminant of the hyperbolic class is trivial.* The unsigned discriminant is
+the class of $`-1`, which is nontrivial precisely when $`-1` is not a square. -/
 @[simp]
 theorem RegularFormClass.signedDiscr_hyperbolicClass :
     RegularFormClass.signedDiscr (hyperbolicClass K) = 0 := by
@@ -498,9 +513,9 @@ theorem RegularFormClass.signedDiscr_hyperbolicClass :
     rank_hyperbolicClass, Nat.choose_self, one_nsmul, ← squareClass_mul]
   simp
 
-/-- **Adding a hyperbolic plane leaves the signed discriminant unchanged.** The cross term of
-`TauCeti.RegularFormClass.signedDiscr_add` is an even multiple of the class of `-1`, so it
-vanishes. The unsigned discriminant instead picks up the class of `-1` each time. -/
+/-- *Adding a hyperbolic plane leaves the signed discriminant unchanged.* The cross term of
+{name}`TauCeti.RegularFormClass.signedDiscr_add` is an even multiple of the class of $`-1`, so it
+vanishes. The unsigned discriminant instead picks up the class of $`-1` each time. -/
 theorem RegularFormClass.signedDiscr_add_hyperbolicClass (x : RegularFormClass K) :
     RegularFormClass.signedDiscr (x + hyperbolicClass K) = RegularFormClass.signedDiscr x := by
   rw [RegularFormClass.signedDiscr_add, RegularFormClass.signedDiscr_hyperbolicClass,
@@ -528,9 +543,9 @@ namespace RingHom
 
 variable {K L : Type*} [Field K] [Field L] [Invertible (2 : L)]
 
-/-- A regular form over an extension `L` of `K`, whose discriminant is induced by the square class
-of a unit `d` of `K`, is equivalent to a diagonal form whose coefficient product differs from the
-image of `d` by a square. -/
+/-- A regular form over an extension {lean}`L` of {lean}`K`, whose discriminant is induced by the
+square class of a unit {lean}`d` of {lean}`K`, is equivalent to a diagonal form whose coefficient
+product differs from the image of {lean}`d` by a square. -/
 theorem exists_equivalent_weightedSumSquares_isSquare_div_prod {n : ℕ} (φ : K →+* L) (d : Kˣ)
     (Q : _root_.QuadraticForm L (Fin n → L)) (hQ : Q.Nondegenerate)
     (hd : TauCeti.RegularFormClass.discr (TauCeti.formClass Q hQ) =

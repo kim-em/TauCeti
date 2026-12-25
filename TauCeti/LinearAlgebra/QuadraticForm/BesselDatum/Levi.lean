@@ -10,58 +10,75 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.HyperbolicPair
 import Mathlib.GroupTheory.NoncommCoprod
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flag stabilizer and Levi subgroup of an orthogonal Bessel datum
 
-Let `D` be an orthogonal Bessel datum of index `ℓ` for a quadratic form `Q` on `V`, with isotropic
-vectors `e₁, …, e_ℓ`, dual vectors `e₋₁, …, e₋ℓ` and middle space
-`V_ℓ = ⟨e₋ℓ, …, e₋₁, e₁, …, e_ℓ⟩^⊥`. Forgetting the anisotropic vector `w`, the datum still
-determines
+Let $`D` be an orthogonal Bessel datum of index $`\mathcal{l}` for a quadratic form $`Q` on $`V`,
+with isotropic vectors $`e_1, \ldots, e_{\mathcal{l}}`, dual vectors
+$`e_{-1}, \ldots, e_-\mathcal{l}` and middle space
+$`V_\ell = \langle e_{-\ell}, \ldots, e_{-1}, e_1, \ldots, e_\ell\rangle^\perp`. Forgetting the
+anisotropic vector $`w`, the datum still determines
 
-* the stabilizer in `SO(V)` of the isotropic flag `⟨e₁⟩ ⊂ ⟨e₁, e₂⟩ ⊂ ⋯ ⊂ ⟨e₁, …, e_ℓ⟩`, the
-  complete-flag parabolic subgroup, whose unipotent radical carries the Bessel character;
-* inside it, the Levi subgroup `GL₁^ℓ × SO(V_ℓ)` of the transformations mapping every line `⟨eᵢ⟩`
-  and every line `⟨e₋ᵢ⟩` into itself.
+* the stabilizer in $`\operatorname{SO}(V)` of the isotropic flag
+  $`\langle e_1\rangle \subset \langle e_1, e_2\rangle \subset \cdots \subset \langle e_1, \ldots, e_{\mathcal{l}}\rangle`,
+  the complete-flag parabolic subgroup, whose unipotent radical carries the Bessel character;
+* inside it, the Levi subgroup
+  $`\operatorname{GL}_1^{\mathcal{l}} \times \operatorname{SO}(V_{\mathcal{l}})` of the
+  transformations mapping every line $`\langle e_i\rangle` and every line $`\langle e_{-i}\rangle`
+  into itself.
 
-The factor `GL₁^ℓ` is the split torus `t ↦ diag(t₁, …, t_ℓ, t_ℓ⁻¹, …, t₁⁻¹)`, acting on `eᵢ` by
-`tᵢ`, on `e₋ᵢ` by `tᵢ⁻¹` and trivially on `V_ℓ`; it is the torus of the hyperbolic family
-`(eᵢ, ⅟2 • e₋ᵢ)`. The factor `SO(V_ℓ)` acts by extension by the identity of the span of the
-`e±ᵢ`. Over a field, in finite dimension, the two factors commute and together make up the Levi
-subgroup.
+The factor $`\operatorname{GL}_1^{\mathcal{l}}` is the split torus
+$`t \mapsto \operatorname{diag}(t_1, \ldots, t_\ell, t_\ell^{-1}, \ldots, t_1^{-1})`, acting on
+$`e_i` by $`t_i`, on $`e_{-i}` by $`t_i^{-1}` and trivially on $`V_{\mathcal{l}}`; it is the torus
+of the hyperbolic family $`(e_i, 2^{-1} \cdot e_{-i})`. The factor
+$`\operatorname{SO}(V_{\mathcal{l}})` acts by extension by the identity of the span of the
+$`e_{\pm i}`. Over a field, in finite dimension, the two factors commute and together make up the
+Levi subgroup.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalBesselDatum.flagStabilizer`: the stabilizer in `SO(V)` of the isotropic flag.
-* `TauCeti.OrthogonalBesselDatum.leviSubgroup`: the special orthogonal transformations mapping
-  every line `⟨eᵢ⟩` and every line `⟨e₋ᵢ⟩` into itself.
-* `TauCeti.OrthogonalBesselDatum.leviUnits`: the homomorphism `L →* (Fin ℓ → Rˣ)` reading off the
-  scalars by which an element of the Levi subgroup acts on the `eᵢ`.
-* `TauCeti.OrthogonalBesselDatum.leviTorus`: the split torus `(Fin ℓ → Rˣ) →* L`.
-* `TauCeti.OrthogonalBesselDatum.leviMiddle`: over a field, in finite dimension, the factor
-  `SO(V_ℓ) →* L`, extending by the identity of the span of the `e±ᵢ`.
-* `TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv`: over a field, in finite dimension, the
-  isomorphism `(Fin ℓ → Kˣ) × SO(V_ℓ) ≃* L`.
+* {forward}`TauCeti.OrthogonalBesselDatum.flagStabilizer`: the stabilizer in $`\operatorname{SO}(V)`
+  of the isotropic flag.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviSubgroup`: the special orthogonal transformations
+  mapping every line $`\langle e_i\rangle` and every line $`\langle e_{-i}\rangle` into itself.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviUnits`: the homomorphism from $`L` to
+  $`\operatorname{Fin}(\ell) \to R^\times` reading off the scalars by which an element of the Levi
+  subgroup acts on the $`e_i`.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviTorus`: the split torus (a monoid homomorphism from
+  $`\operatorname{Fin}(\ell) \to R^\times` to $`L`).
+* {forward}`TauCeti.OrthogonalBesselDatum.leviMiddle`: over a field, in finite dimension, the factor
+  (a monoid homomorphism from $`\operatorname{SO}(V_\ell)` to $`L`), extending by the identity of
+  the span of the $`e_{\pm i}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv`: over a field, in finite dimension, the
+  isomorphism
+  $`(\operatorname{Fin}(\ell) \to K^\times) \times \operatorname{SO}(V_\ell) \simeq_{*} L` of
+  groups.
 
 ## Main results
 
-* `TauCeti.OrthogonalBesselDatum.leviSubgroup_le_flagStabilizer`: the Levi subgroup stabilizes the
-  flag.
-* `TauCeti.OrthogonalBesselDatum.besselSubgroup_le_leviSubgroup`: the Bessel subgroup lies in the
-  Levi subgroup.
-* `TauCeti.OrthogonalBesselDatum.apply_e_eq_leviUnits_smul`,
-  `TauCeti.OrthogonalBesselDatum.apply_f_eq_leviUnits_inv_smul`: an element of the Levi subgroup
-  scales `eᵢ` by a unit `tᵢ` and `e₋ᵢ` by `tᵢ⁻¹`.
-* `TauCeti.OrthogonalBesselDatum.leviUnits_leviTorus`: the torus is a section of `leviUnits`.
-* `TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv_apply`: the Levi decomposition sends `(t, h)`
-  to `leviTorus t * leviMiddle h`.
-* `TauCeti.OrthogonalBesselDatum.leviUnits_leviSubgroupEquiv`,
-  `TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv_apply_coe`: the element of the Levi subgroup
-  attached to `(t, h)` scales `eᵢ` by `tᵢ` and acts as `h` on the middle space.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviSubgroup_le_flagStabilizer`: the Levi subgroup
+  stabilizes the flag.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselSubgroup_le_leviSubgroup`: the Bessel subgroup lies
+  in the Levi subgroup.
+* {forward}`TauCeti.OrthogonalBesselDatum.apply_e_eq_leviUnits_smul`,
+  {forward}`TauCeti.OrthogonalBesselDatum.apply_f_eq_leviUnits_inv_smul`: an element of the Levi
+  subgroup scales $`e_i` by a unit $`t_i` and $`e_{-i}` by $`t_i^{-1}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviUnits_leviTorus`: the torus is a section of
+  {forward (full := TauCeti.OrthogonalBesselDatum.leviUnits)}`leviUnits`.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv_apply`: the Levi decomposition sends
+  $`(t, h)` to {forward (full := TauCeti.OrthogonalBesselDatum.leviTorus)}`leviTorus` $`t` times
+  {forward (full := TauCeti.OrthogonalBesselDatum.leviMiddle)}`leviMiddle` $`h`.
+* {forward}`TauCeti.OrthogonalBesselDatum.leviUnits_leviSubgroupEquiv`,
+  {forward}`TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv_apply_coe`: the element of the Levi
+  subgroup attached to $`(t, h)` scales $`e_i` by $`t_i` and acts as $`h` on the middle space.
 
 ## References
 
-* D. Jiang, L. Zhang, *Arthur parameters and cuspidal automorphic modules of classical groups*,
+* D. Jiang, L. Zhang, _Arthur parameters and cuspidal automorphic modules of classical groups_,
   Ann. of Math. 191 (2020), §2.1 (the basis (2.1), the Gram matrix (2.2) and the parabolic
   subgroups of isotropic flags) and §2.4 (the unipotent group of the Bessel coefficient and its
   normalizer).
@@ -84,8 +101,9 @@ variable {R M : Type*} [CommRing R] [Invertible (2 : R)] [AddCommGroup M] [Modul
 
 /-! ### The flag stabilizer -/
 
-/-- The stabilizer in `SO(Q)` of the isotropic flag `⟨e₁⟩ ⊂ ⟨e₁, e₂⟩ ⊂ ⋯ ⊂ ⟨e₁, …, e_ℓ⟩` of a
-Bessel datum: the complete-flag parabolic subgroup. -/
+/-- The stabilizer in $`\operatorname{SO}(Q)` of the isotropic flag
+$`\langle e_1\rangle \subset \langle e_1, e_2\rangle \subset \cdots \subset \langle e_1, \ldots, e_{\mathcal{l}}\rangle`
+of a Bessel datum: the complete-flag parabolic subgroup. -/
 noncomputable def flagStabilizer : Subgroup (specialOrthogonalGroup Q) :=
   ⨅ j, MulAction.stabilizer (specialOrthogonalGroup Q) (spanFlag R D.e j)
 
@@ -107,20 +125,21 @@ section Lines
 
 variable {D} {g : M ≃ₗ[R] M} {i : Fin ℓ}
 
-/-- A map sending `eᵢ` into the line `⟨eᵢ⟩` scales it by `B(e₋ᵢ, g eᵢ)`. -/
+/-- A map sending $`e_i` into the line $`\langle e_i\rangle` scales it by $`B(e_{-i}, g e_i)`. -/
 private theorem apply_e_eq_smul (he : g (D.e i) ∈ R ∙ D.e i) :
     g (D.e i) = associated Q (D.f i) (g (D.e i)) • D.e i := by
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp he
   simp [← ha]
 
-/-- A map sending `e₋ᵢ` into the line `⟨e₋ᵢ⟩` scales it by `B(eᵢ, g e₋ᵢ)`. -/
+/-- A map sending $`e_{-i}` into the line $`\langle e_{-i}\rangle` scales it by $`B(e_i, g e_{-i})`.
+-/
 private theorem apply_f_eq_smul (hf : g (D.f i) ∈ R ∙ D.f i) :
     g (D.f i) = associated Q (D.e i) (g (D.f i)) • D.f i := by
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hf
   simp [← ha]
 
-/-- An orthogonal map scaling `eᵢ` and `e₋ᵢ` scales them by mutually inverse scalars, since it
-preserves `B(eᵢ, e₋ᵢ) = 1`. -/
+/-- An orthogonal map scaling $`e_i` and $`e_{-i}` scales them by mutually inverse scalars, since it
+preserves $`B(e_i, e_{-i}) = 1`. -/
 private theorem associated_apply_e_mul_associated_apply_f (hg : g ∈ orthogonalGroup Q)
     (he : g (D.e i) ∈ R ∙ D.e i) (hf : g (D.f i) ∈ R ∙ D.f i) :
     associated Q (D.f i) (g (D.e i)) * associated Q (D.e i) (g (D.f i)) = 1 := by
@@ -130,14 +149,14 @@ private theorem associated_apply_e_mul_associated_apply_f (hg : g ∈ orthogonal
   rw [apply_e_eq_smul he, apply_f_eq_smul hf] at h
   simpa [mul_comm] using h
 
-/-- If an orthogonal map scales `eᵢ` and `e₋ᵢ`, its inverse scales `eᵢ`. -/
+/-- If an orthogonal map scales $`e_i` and $`e_{-i}`, its inverse scales $`e_i`. -/
 private theorem symm_apply_e_mem (hg : g ∈ orthogonalGroup Q) (he : g (D.e i) ∈ R ∙ D.e i)
     (hf : g (D.f i) ∈ R ∙ D.f i) : g.symm (D.e i) ∈ R ∙ D.e i := by
   refine Submodule.mem_span_singleton.mpr ⟨associated Q (D.e i) (g (D.f i)), ?_⟩
   rw [eq_comm, LinearEquiv.symm_apply_eq, map_smul, apply_e_eq_smul he, smul_smul, mul_comm,
     associated_apply_e_mul_associated_apply_f hg he hf, one_smul]
 
-/-- If an orthogonal map scales `eᵢ` and `e₋ᵢ`, its inverse scales `e₋ᵢ`. -/
+/-- If an orthogonal map scales $`e_i` and $`e_{-i}`, its inverse scales $`e_{-i}`. -/
 private theorem symm_apply_f_mem (hg : g ∈ orthogonalGroup Q) (he : g (D.e i) ∈ R ∙ D.e i)
     (hf : g (D.f i) ∈ R ∙ D.f i) : g.symm (D.f i) ∈ R ∙ D.f i := by
   refine Submodule.mem_span_singleton.mpr ⟨associated Q (D.f i) (g (D.e i)), ?_⟩
@@ -146,12 +165,14 @@ private theorem symm_apply_f_mem (hg : g ∈ orthogonalGroup Q) (he : g (D.e i) 
 
 end Lines
 
-/-- The *Levi subgroup* `GL₁^ℓ × SO(V_ℓ)` of the flag stabilizer of a Bessel datum: the special
-orthogonal transformations mapping every line `⟨eᵢ⟩` and every line `⟨e₋ᵢ⟩` into itself. Such a
-transformation scales `eᵢ` by a unit `tᵢ` and `e₋ᵢ` by `tᵢ⁻¹`
-(`apply_e_eq_leviUnits_smul`, `apply_f_eq_leviUnits_inv_smul`), and over a field, in finite
-dimension, it is the product of a torus element and an element of `SO(V_ℓ)`
-(`leviSubgroupEquiv`). -/
+/-- The _Levi subgroup_
+$`\operatorname{GL}_1^{\mathcal{l}} \times \operatorname{SO}(V_{\mathcal{l}})` of the flag
+stabilizer of a Bessel datum: the special orthogonal transformations mapping every line
+$`\langle e_i\rangle` and every line $`\langle e_{-i}\rangle` into itself. Such a transformation
+scales $`e_i` by a unit $`t_i` and $`e_{-i}` by $`t_i^{-1}` ({forward}`apply_e_eq_leviUnits_smul`,
+{forward}`apply_f_eq_leviUnits_inv_smul`), and over a field, in finite dimension, it is the product
+of a torus element and an element of $`\operatorname{SO}(V_{\mathcal{l}})`
+({forward}`leviSubgroupEquiv`). -/
 noncomputable def leviSubgroup : Subgroup (specialOrthogonalGroup Q) where
   carrier := {g | ∀ i, (g : M ≃ₗ[R] M) (D.e i) ∈ R ∙ D.e i ∧ (g : M ≃ₗ[R] M) (D.f i) ∈ R ∙ D.f i}
   mul_mem' {g h} hg hh i := by
@@ -172,15 +193,16 @@ theorem mem_leviSubgroup_iff {g : specialOrthogonalGroup Q} :
       ∀ i, (g : M ≃ₗ[R] M) (D.e i) ∈ R ∙ D.e i ∧ (g : M ≃ₗ[R] M) (D.f i) ∈ R ∙ D.f i :=
   Iff.rfl
 
-/-- The Bessel subgroup, which fixes every `eᵢ` and every `e₋ᵢ`, lies in the Levi subgroup. -/
+/-- The Bessel subgroup, which fixes every $`e_i` and every $`e_{-i}`, lies in the Levi subgroup. -/
 theorem besselSubgroup_le_leviSubgroup : D.besselSubgroup ≤ D.leviSubgroup := fun g hg i ↦ by
   obtain ⟨he, hf, -⟩ := D.mem_besselSubgroup_iff.mp hg
   rw [he, hf]
   exact ⟨Submodule.mem_span_singleton_self _, Submodule.mem_span_singleton_self _⟩
 
-/-- The scalars by which an element of the Levi subgroup acts on the vectors `eᵢ`, as a
-homomorphism to `GL₁^ℓ`: `g eᵢ = tᵢ • eᵢ` (`apply_e_eq_leviUnits_smul`) and
-`g e₋ᵢ = tᵢ⁻¹ • e₋ᵢ` (`apply_f_eq_leviUnits_inv_smul`). -/
+/-- The scalars by which an element of the Levi subgroup acts on the vectors $`e_i`, as a
+homomorphism to $`\operatorname{GL}_1^{\mathcal{l}}`: $`g e_i = t_i \cdot e_i`
+({forward}`apply_e_eq_leviUnits_smul`) and $`g e_{-i} = t_i^{-1} \cdot e_{-i}`
+({forward}`apply_f_eq_leviUnits_inv_smul`). -/
 noncomputable def leviUnits : D.leviSubgroup →* (Fin ℓ → Rˣ) where
   toFun g i :=
     { val := associated Q (D.f i) (((g : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.e i))
@@ -214,20 +236,20 @@ theorem coe_inv_leviUnits_apply (g : D.leviSubgroup) (i : Fin ℓ) :
       associated Q (D.e i) (((g : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.f i)) :=
   (rfl)
 
-/-- An element of the Levi subgroup scales `eᵢ` by the unit `tᵢ`. -/
+/-- An element of the Levi subgroup scales $`e_i` by the unit $`t_i`. -/
 @[simp]
 theorem apply_e_eq_leviUnits_smul (g : D.leviSubgroup) (i : Fin ℓ) :
     ((g : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.e i) = (D.leviUnits g i : R) • D.e i :=
   apply_e_eq_smul (g.property i).1
 
-/-- An element of the Levi subgroup scales `e₋ᵢ` by the unit `tᵢ⁻¹`. -/
+/-- An element of the Levi subgroup scales $`e_{-i}` by the unit $`t_i^{-1}`. -/
 @[simp]
 theorem apply_f_eq_leviUnits_inv_smul (g : D.leviSubgroup) (i : Fin ℓ) :
     ((g : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.f i) =
       (((D.leviUnits g i)⁻¹ : Rˣ) : R) • D.f i :=
   apply_f_eq_smul (g.property i).2
 
-/-- An element of the Levi subgroup maps the span of the `eᵢ` and `e₋ᵢ` into itself. -/
+/-- An element of the Levi subgroup maps the span of the $`e_i` and $`e_{-i}` into itself. -/
 private theorem apply_mem_span_of_mem_leviSubgroup (g : D.leviSubgroup) {x : M}
     (hx : x ∈ Submodule.span R (Set.range D.e ∪ Set.range D.f)) :
     ((g : specialOrthogonalGroup Q) : M ≃ₗ[R] M) x ∈
@@ -257,8 +279,8 @@ theorem leviSubgroup_le_flagStabilizer : D.leviSubgroup ≤ D.flagStabilizer := 
 
 /-! ### The split torus of the Levi subgroup -/
 
-/-- The pairs `(eᵢ, ⅟2 • e₋ᵢ)` of a Bessel datum form a hyperbolic family: the polar form
-`polar Q = 2 • B` pairs them to `δᵢₖ`. -/
+/-- The pairs $`(e_i, 2^{-1} \cdot e_{-i})` of a Bessel datum form a hyperbolic family: the polar
+form $`\operatorname{polar}(Q) = 2 \cdot B` pairs them to $`\delta_{ik}`. -/
 theorem isHyperbolicFamily : IsHyperbolicFamily Q D.e fun i ↦ (⅟2 : R) • D.f i where
   left_isotropic := D.apply_e
   right_isotropic i := by simp [QuadraticMap.map_smul]
@@ -269,7 +291,8 @@ theorem isHyperbolicFamily : IsHyperbolicFamily Q D.e fun i ↦ (⅟2 : R) • D
   polar_right_right _ _ _ := by
     simp [polar_eq_two_nsmul_associated]
 
-/-- The torus of the hyperbolic family `(eᵢ, ⅟2 • e₋ᵢ)` scales `e₋ᵢ` by `tᵢ⁻¹`. -/
+/-- The torus of the hyperbolic family $`(e_i, 2^{-1} \cdot e_{-i})` scales $`e_{-i}` by
+$`t_i^{-1}`. -/
 private theorem specialTorus_apply_f (t : Fin ℓ → Rˣ) (i : Fin ℓ) :
     (D.isHyperbolicFamily.specialTorus t : M ≃ₗ[R] M) (D.f i) =
       (((t i)⁻¹ : Rˣ) : R) • D.f i := by
@@ -277,8 +300,8 @@ private theorem specialTorus_apply_f (t : Fin ℓ → Rˣ) (i : Fin ℓ) :
   simp only [map_smul, smul_invOf_smul] at h
   rwa [smul_comm (2 : R) (((t i)⁻¹ : Rˣ) : R), smul_invOf_smul] at h
 
-/-- The split torus `GL₁^ℓ` of the Levi subgroup: `t` acts on `eᵢ` by `tᵢ`, on `e₋ᵢ` by `tᵢ⁻¹`,
-and trivially on the middle space. -/
+/-- The split torus $`\operatorname{GL}_1^{\mathcal{l}}` of the Levi subgroup: $`t` acts on $`e_i`
+by $`t_i`, on $`e_{-i}` by $`t_i^{-1}`, and trivially on the middle space. -/
 noncomputable def leviTorus : (Fin ℓ → Rˣ) →* D.leviSubgroup :=
   D.isHyperbolicFamily.specialTorus.codRestrict D.leviSubgroup fun t ↦
     D.mem_leviSubgroup_iff.mpr fun i ↦ by
@@ -286,18 +309,19 @@ noncomputable def leviTorus : (Fin ℓ → Rˣ) →* D.leviSubgroup :=
     exact ⟨Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _),
       Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)⟩
 
-/-- The torus of the Levi subgroup is the torus of the hyperbolic family `(eᵢ, ⅟2 • e₋ᵢ)`. -/
+/-- The torus of the Levi subgroup is the torus of the hyperbolic family
+$`(e_i, 2^{-1} \cdot e_{-i})`. -/
 private theorem coe_leviTorus (t : Fin ℓ → Rˣ) :
     (D.leviTorus t : specialOrthogonalGroup Q) = D.isHyperbolicFamily.specialTorus t := by
   rw [leviTorus, MonoidHom.codRestrict_apply]
 
-/-- The torus element `t` scales `eᵢ` by `tᵢ`. -/
+/-- The torus element {lean}`t` scales $`e_i` by $`t_i`. -/
 theorem leviTorus_apply_e (t : Fin ℓ → Rˣ) (i : Fin ℓ) :
     ((D.leviTorus t : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.e i) = (t i : R) • D.e i := by
   rw [coe_leviTorus]
   exact D.isHyperbolicFamily.specialTorus_apply_left t i
 
-/-- The torus element `t` scales `e₋ᵢ` by `tᵢ⁻¹`. -/
+/-- The torus element {lean}`t` scales $`e_{-i}` by $`t_i^{-1}`. -/
 theorem leviTorus_apply_f (t : Fin ℓ → Rˣ) (i : Fin ℓ) :
     ((D.leviTorus t : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.f i) =
       (((t i)⁻¹ : Rˣ) : R) • D.f i := by
@@ -313,7 +337,8 @@ theorem leviTorus_apply_of_mem_middleSpace (t : Fin ℓ → Rˣ) {x : M} (hx : x
   · rw [polar_comm, polar_eq_two_nsmul_associated, he i, smul_zero]
   · rw [polar_comm, polar_smul_left, polar_eq_two_nsmul_associated, hf i, smul_zero, smul_zero]
 
-/-- The torus is a section of `leviUnits`: the torus element `t` scales `eᵢ` by `tᵢ`. -/
+/-- The torus is a section of {name}`leviUnits`: the torus element {lean}`t` scales $`e_i` by
+$`t_i`. -/
 @[simp]
 theorem leviUnits_leviTorus (t : Fin ℓ → Rˣ) : D.leviUnits (D.leviTorus t) = t := by
   funext i
@@ -331,7 +356,7 @@ variable {K V : Type*} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K
   [FiniteDimensional K V] {Q : QuadraticForm K V} {ℓ : ℕ} (D : OrthogonalBesselDatum Q ℓ)
 
 omit [FiniteDimensional K V] in
-/-- The middle space is polar-orthogonal to the span of the `e±ᵢ`. -/
+/-- The middle space is polar-orthogonal to the span of the $`e_{\pm i}`. -/
 private theorem polar_eq_zero_of_mem_middleSpace :
     ∀ u ∈ D.middleSpace, ∀ c ∈ Submodule.span K (Set.range D.e ∪ Set.range D.f),
       polar Q u c = 0 := fun u hu c hc ↦ by
@@ -339,10 +364,10 @@ private theorem polar_eq_zero_of_mem_middleSpace :
   rw [polar_comm, ← polarBilin_apply_apply]
   exact hu c hc
 
-/-- The factor `SO(V_ℓ)` of the Levi subgroup: extension by the identity of the span of the
-`e±ᵢ`. The element `leviMiddle h` fixes every `eᵢ` and every `e₋ᵢ` (`leviMiddle_apply_e`,
-`leviMiddle_apply_f`) and acts as `h` on the middle space
-(`leviMiddle_apply_of_mem_middleSpace`). -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` of the Levi subgroup: extension by the identity
+of the span of the $`e_{\pm i}`. The element {forward}`leviMiddle` $`h` fixes every $`e_i` and every
+$`e_{-i}` ({forward}`leviMiddle_apply_e`, {forward}`leviMiddle_apply_f`) and acts as $`h` on the
+middle space ({forward}`leviMiddle_apply_of_mem_middleSpace`). -/
 noncomputable def leviMiddle :
     specialOrthogonalGroup (Q.restrict D.middleSpace) →* D.leviSubgroup :=
   (specialOrthogonalGroupExtendOfIsCompl D.isCompl_span_middleSpace.symm
@@ -353,20 +378,22 @@ noncomputable def leviMiddle :
       _ _ _ (Submodule.subset_span (Or.inr ⟨i, rfl⟩))]
     exact ⟨Submodule.mem_span_singleton_self _, Submodule.mem_span_singleton_self _⟩
 
-/-- The factor `SO(V_ℓ)` is the extension by the identity of the span of the `e±ᵢ`. -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` is the extension by the identity of the span of
+the $`e_{\pm i}`. -/
 private theorem coe_leviMiddle (h : specialOrthogonalGroup (Q.restrict D.middleSpace)) :
     (D.leviMiddle h : specialOrthogonalGroup Q) = specialOrthogonalGroupExtendOfIsCompl
       D.isCompl_span_middleSpace.symm D.polar_eq_zero_of_mem_middleSpace h := by
   rw [leviMiddle, MonoidHom.codRestrict_apply]
 
-/-- The factor `SO(V_ℓ)` fixes the span of the `e±ᵢ` pointwise. -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` fixes the span of the $`e_{\pm i}` pointwise.
+-/
 theorem leviMiddle_apply_of_mem_span (h : specialOrthogonalGroup (Q.restrict D.middleSpace))
     {x : V} (hx : x ∈ Submodule.span K (Set.range D.e ∪ Set.range D.f)) :
     ((D.leviMiddle h : specialOrthogonalGroup Q) : V ≃ₗ[K] V) x = x := by
   rw [coe_leviMiddle]
   exact specialOrthogonalGroupExtendOfIsCompl_apply_of_mem _ _ h hx
 
-/-- The factor `SO(V_ℓ)` acts as `h` on the middle space. -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` acts as {lean}`h` on the middle space. -/
 theorem leviMiddle_apply_of_mem_middleSpace
     (h : specialOrthogonalGroup (Q.restrict D.middleSpace)) {x : V} (hx : x ∈ D.middleSpace) :
     ((D.leviMiddle h : specialOrthogonalGroup Q) : V ≃ₗ[K] V) x =
@@ -374,17 +401,17 @@ theorem leviMiddle_apply_of_mem_middleSpace
   rw [coe_leviMiddle]
   exact specialOrthogonalGroupExtendOfIsCompl_apply_coe _ _ h ⟨x, hx⟩
 
-/-- The factor `SO(V_ℓ)` fixes every `eᵢ`. -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` fixes every $`e_i`. -/
 theorem leviMiddle_apply_e (h : specialOrthogonalGroup (Q.restrict D.middleSpace)) (i : Fin ℓ) :
     ((D.leviMiddle h : specialOrthogonalGroup Q) : V ≃ₗ[K] V) (D.e i) = D.e i :=
   D.leviMiddle_apply_of_mem_span h (Submodule.subset_span (Or.inl ⟨i, rfl⟩))
 
-/-- The factor `SO(V_ℓ)` fixes every `e₋ᵢ`. -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` fixes every $`e_{-i}`. -/
 theorem leviMiddle_apply_f (h : specialOrthogonalGroup (Q.restrict D.middleSpace)) (i : Fin ℓ) :
     ((D.leviMiddle h : specialOrthogonalGroup Q) : V ≃ₗ[K] V) (D.f i) = D.f i :=
   D.leviMiddle_apply_of_mem_span h (Submodule.subset_span (Or.inr ⟨i, rfl⟩))
 
-/-- The factor `SO(V_ℓ)` lies in the kernel of `leviUnits`. -/
+/-- The factor $`\operatorname{SO}(V_{\mathcal{l}})` lies in the kernel of {name}`leviUnits`. -/
 @[simp]
 theorem leviUnits_leviMiddle (h : specialOrthogonalGroup (Q.restrict D.middleSpace)) :
     D.leviUnits (D.leviMiddle h) = 1 := by
@@ -393,8 +420,9 @@ theorem leviUnits_leviMiddle (h : specialOrthogonalGroup (Q.restrict D.middleSpa
   rw [coe_leviUnits_apply, leviMiddle_apply_e]
   simp
 
-/-- The torus and the factor `SO(V_ℓ)` of the Levi subgroup commute: on `V = ⟨e±ᵢ⟩ ⊕ V_ℓ` the
-torus preserves the first summand and fixes the second, and `SO(V_ℓ)` the other way round. -/
+/-- The torus and the factor $`\operatorname{SO}(V_{\mathcal{l}})` of the Levi subgroup commute: on
+$`V = \langle e_{\pm i}\rangle \oplus V_\ell` the torus preserves the first summand and fixes the
+second, and $`\operatorname{SO}(V_{\mathcal{l}})` the other way round. -/
 private theorem commute_leviTorus_leviMiddle (t : Fin ℓ → Kˣ)
     (h : specialOrthogonalGroup (Q.restrict D.middleSpace)) :
     Commute (D.leviTorus t) (D.leviMiddle h) := by
@@ -442,31 +470,33 @@ private theorem surjective_noncommCoprod_leviTorus_leviMiddle :
   rw [MonoidHom.noncommCoprod_apply, Subtype.ext ((D.coe_leviMiddle h).trans hh), hk,
     mul_inv_cancel_left]
 
-/-- **The Levi decomposition.** Over a field, in finite dimension, the Levi subgroup of a Bessel
-datum is the direct product `GL₁^ℓ × SO(V_ℓ)`: the pair `(t, h)` corresponds to the transformation
-scaling `eᵢ` by `tᵢ` and `e₋ᵢ` by `tᵢ⁻¹` and acting as `h` on the middle space
-(`leviUnits_leviSubgroupEquiv`, `leviSubgroupEquiv_apply_coe`). -/
+/-- *The Levi decomposition.* Over a field, in finite dimension, the Levi subgroup of a Bessel datum
+is the direct product
+$`\operatorname{GL}_1^{\mathcal{l}} \times \operatorname{SO}(V_{\mathcal{l}})`: the pair $`(t, h)`
+corresponds to the transformation scaling $`e_i` by $`t_i` and $`e_{-i}` by $`t_i^{-1}` and acting
+as $`h` on the middle space ({forward}`leviUnits_leviSubgroupEquiv`,
+{forward}`leviSubgroupEquiv_apply_coe`). -/
 noncomputable def leviSubgroupEquiv :
     (Fin ℓ → Kˣ) × specialOrthogonalGroup (Q.restrict D.middleSpace) ≃* D.leviSubgroup :=
   MulEquiv.ofBijective (D.leviTorus.noncommCoprod D.leviMiddle D.commute_leviTorus_leviMiddle)
     ⟨D.injective_noncommCoprod_leviTorus_leviMiddle,
       D.surjective_noncommCoprod_leviTorus_leviMiddle⟩
 
-/-- The Levi decomposition sends `(t, h)` to the product of the torus element `t` and the element
-`h` of the factor `SO(V_ℓ)`. -/
+/-- The Levi decomposition sends $`(t, h)` to the product of the torus element $`t` and the element
+$`h` of the factor $`\operatorname{SO}(V_{\mathcal{l}})`. -/
 theorem leviSubgroupEquiv_apply
     (p : (Fin ℓ → Kˣ) × specialOrthogonalGroup (Q.restrict D.middleSpace)) :
     D.leviSubgroupEquiv p = D.leviTorus p.1 * D.leviMiddle p.2 :=
   (MulEquiv.ofBijective_apply _ _ p).trans (MonoidHom.noncommCoprod_apply _ _ _ p)
 
-/-- The element of the Levi subgroup attached to `(t, h)` scales the `eᵢ` by the `tᵢ`. -/
+/-- The element of the Levi subgroup attached to $`(t, h)` scales the $`e_i` by the $`t_i`. -/
 @[simp]
 theorem leviUnits_leviSubgroupEquiv
     (p : (Fin ℓ → Kˣ) × specialOrthogonalGroup (Q.restrict D.middleSpace)) :
     D.leviUnits (D.leviSubgroupEquiv p) = p.1 := by
   rw [leviSubgroupEquiv_apply, map_mul, leviUnits_leviTorus, leviUnits_leviMiddle, mul_one]
 
-/-- The element of the Levi subgroup attached to `(t, h)` acts as `h` on the middle space. -/
+/-- The element of the Levi subgroup attached to $`(t, h)` acts as $`h` on the middle space. -/
 @[simp]
 theorem leviSubgroupEquiv_apply_coe
     (p : (Fin ℓ → Kˣ) × specialOrthogonalGroup (Q.restrict D.middleSpace)) (u : D.middleSpace) :
@@ -476,14 +506,15 @@ theorem leviSubgroupEquiv_apply_coe
     D.leviMiddle_apply_of_mem_middleSpace p.2 u.property,
     D.leviTorus_apply_of_mem_middleSpace _ (Submodule.coe_mem _)]
 
-/-- The first component of the inverse of `leviSubgroupEquiv` reads off the scalars on the `eᵢ`. -/
+/-- The first component of the inverse of {name}`leviSubgroupEquiv` reads off the scalars on the
+$`e_i`. -/
 @[simp]
 theorem leviSubgroupEquiv_symm_apply_fst (g : D.leviSubgroup) :
     (D.leviSubgroupEquiv.symm g).1 = D.leviUnits g := by
   rw [← D.leviUnits_leviSubgroupEquiv, MulEquiv.apply_symm_apply]
 
-/-- The second component of the inverse of `leviSubgroupEquiv` is the restriction to the middle
-space. -/
+/-- The second component of the inverse of {name}`leviSubgroupEquiv` is the restriction to the
+middle space. -/
 @[simp]
 theorem coe_leviSubgroupEquiv_symm_apply_snd_apply (g : D.leviSubgroup) (u : D.middleSpace) :
     (((D.leviSubgroupEquiv.symm g).2 : D.middleSpace ≃ₗ[K] D.middleSpace) u : V) =

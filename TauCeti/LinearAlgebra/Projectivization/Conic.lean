@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.FinThree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conic matrix of vectors of `R³`
+# The conic matrix of vectors of $`R^3`
 
-For vectors `u i` of `R³` over a commutative semiring `R`, the conic matrix has row `i` equal to
-the six quadratic monomials `x², y², z², xy, xz, yz` at `u i`. A coefficient vector `c` is in
-its kernel exactly when the quadratic form `QuadraticMap.ternary c` vanishes at each `u i`.
-Over an integral domain, six vectors lie on the zero set of a nonzero quadratic form exactly when
-the determinant of their conic matrix is zero. The form can be degenerate, for example the
-product of two linear forms, whose zero set is a union of two lines.
+For vectors $`u(i)` of $`R^3` over a commutative semiring $`R`, the conic matrix has row $`i` equal
+to the six quadratic monomials $`x^2, y^2, z^2, xy, xz, yz` at $`u(i)`. A coefficient vector $`c` is
+in its kernel exactly when the quadratic form {name}`QuadraticMap.ternary` $`c` vanishes at each
+$`u(i)`. Over an integral domain, six vectors lie on the zero set of a nonzero quadratic form
+exactly when the determinant of their conic matrix is zero. The form can be degenerate, for example
+the product of two linear forms, whose zero set is a union of two lines.
 
 ## Main definitions
 
-* `TauCeti.conicMatrix`: the matrix of the six quadratic monomials at a family of vectors.
+* {forward}`TauCeti.conicMatrix`: the matrix of the six quadratic monomials at a family of vectors.
 
 ## Main statements
 
-* `TauCeti.conicMatrix_mulVec_apply`: entry `i` of `conicMatrix u *ᵥ c` is `ternary c (u i)`.
-* `TauCeti.conicMatrix_smul`: a rescaling of the vectors by `a i` multiplies the conic matrix on
-  the left by the diagonal matrix of the `a i ^ 2`.
-* `TauCeti.exists_quadraticForm_ne_zero_iff_det_conicMatrix_eq_zero`: six vectors lie on the
-  zero set of a nonzero quadratic form exactly when the determinant of their conic matrix is
+* {forward}`TauCeti.conicMatrix_mulVec_apply`: entry $`i` of
+  $`\operatorname{conicMatrix}(u) \cdot c` is $`\operatorname{ternary}(c, u(i))`.
+* {forward}`TauCeti.conicMatrix_smul`: a rescaling of the vectors by $`a(i)` multiplies the conic
+  matrix on the left by the diagonal matrix of the $`a i^2`.
+* {forward}`TauCeti.exists_quadraticForm_ne_zero_iff_det_conicMatrix_eq_zero`: six vectors lie on
+  the zero set of a nonzero quadratic form exactly when the determinant of their conic matrix is
   zero.
 -/
 
@@ -41,8 +45,8 @@ section CommSemiring
 
 variable {R ι : Type*} [CommSemiring R]
 
-/-- The conic matrix of vectors `u i` of `R³`: row `i` lists the six quadratic monomials
-`x², y², z², xy, xz, yz` at `u i`. -/
+/-- The conic matrix of vectors $`u(i)` of $`R^3`: row $`i` lists the six quadratic monomials
+$`x^2, y^2, z^2, xy, xz, yz` at $`u(i)`. -/
 def conicMatrix (u : ι → Fin 3 → R) : Matrix ι (Fin 6) R :=
   of fun i => ![u i 0 ^ 2, u i 1 ^ 2, u i 2 ^ 2, u i 0 * u i 1, u i 0 * u i 2, u i 1 * u i 2]
 
@@ -52,8 +56,8 @@ theorem conicMatrix_apply (u : ι → Fin 3 → R) (i : ι) (k : Fin 6) :
       ![u i 0 ^ 2, u i 1 ^ 2, u i 2 ^ 2, u i 0 * u i 1, u i 0 * u i 2, u i 1 * u i 2] k := by
   rw [conicMatrix, of_apply]
 
-/-- Entry `i` of `conicMatrix u *ᵥ c` is the quadratic form with coefficient vector `c` at
-`u i`. -/
+/-- Entry {lean}`i` of {lean}`conicMatrix u *ᵥ c` is the quadratic form with coefficient vector
+{lean}`c` at {lean}`u i`. -/
 @[simp]
 theorem conicMatrix_mulVec_apply (u : ι → Fin 3 → R) (c : Fin 6 → R) (i : ι) :
     (conicMatrix u *ᵥ c) i = QuadraticMap.ternary c (u i) := by
@@ -62,8 +66,8 @@ theorem conicMatrix_mulVec_apply (u : ι → Fin 3 → R) (c : Fin 6 → R) (i :
     Function.comp_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, Fin.reduceSucc, add_zero]
   ring
 
-/-- A rescaling of each vector `u i` by `a i` multiplies the conic matrix on the left by the
-diagonal matrix of the squares `a i ^ 2`. -/
+/-- A rescaling of each vector $`u(i)` by $`a(i)` multiplies the conic matrix on the left by the
+diagonal matrix of the squares $`a i^2`. -/
 theorem conicMatrix_smul [Fintype ι] [DecidableEq ι] (a : ι → R) (u : ι → Fin 3 → R) :
     conicMatrix (fun i => a i • u i) = diagonal (fun i => a i ^ 2) * conicMatrix u := by
   ext i k
@@ -77,7 +81,7 @@ end CommSemiring
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- Six vectors of `R³` lie on the zero set of a nonzero quadratic form exactly when the
+/-- Six vectors of $`R^3` lie on the zero set of a nonzero quadratic form exactly when the
 determinant of their conic matrix is zero. -/
 theorem exists_quadraticForm_ne_zero_iff_det_conicMatrix_eq_zero (u : Fin 6 → Fin 3 → R) :
     (∃ Q : QuadraticForm R (Fin 3 → R), Q ≠ 0 ∧ ∀ i, Q (u i) = 0) ↔

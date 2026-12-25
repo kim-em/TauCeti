@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semiring of regular-form classes
@@ -20,14 +23,14 @@ composition.
 
 ## Main results
 
-* `TauCeti.instCommSemiringRegularFormClass`: the commutative semiring structure.
-* `TauCeti.RegularFormClass.rankHom`: rank as a semiring homomorphism to `ℕ`.
-* `TauCeti.RegularFormClass.mk_const_one`: the diagonal form `⟨1, …, 1⟩` of rank `n` is the
-  image `n⟨1⟩` of `n` in the semiring.
+* {forward}`TauCeti.instCommSemiringRegularFormClass`: the commutative semiring structure.
+* {forward}`TauCeti.RegularFormClass.rankHom`: rank as a semiring homomorphism to $`\mathbb{N}`.
+* {forward}`TauCeti.RegularFormClass.mk_const_one`: the diagonal form $`\langle1, \ldots, 1\rangle`
+  of rank $`n` is the image $`n\langle1\rangle` of $`n` in the semiring.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §1.
 -/
 
 public section
@@ -118,12 +121,13 @@ def RegularFormClass.rankHom : RegularFormClass K →+* ℕ where
 theorem RegularFormClass.rankHom_apply (x : RegularFormClass K) :
     RegularFormClass.rankHom x = x.rank := (rfl)
 
-/-- The sum of `n` squares `n⟨1⟩` has rank `n`. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has rank {lean}`n`. -/
 @[simp]
 theorem RegularFormClass.rank_natCast (n : ℕ) : (n : RegularFormClass K).rank = n := by
   rw [← RegularFormClass.rankHom_apply, map_natCast, Nat.cast_id]
 
-/-- The sum of `n` squares `n⟨1⟩` has rank `n`, for a numeral `n ≥ 2`. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has rank {lean}`n`, for a numeral $`n \ge 2`.
+-/
 @[simp]
 theorem RegularFormClass.rank_ofNat (n : ℕ) [n.AtLeastTwo] :
     (ofNat(n) : RegularFormClass K).rank = ofNat(n) :=
@@ -131,7 +135,8 @@ theorem RegularFormClass.rank_ofNat (n : ℕ) [n.AtLeastTwo] :
 
 /-! ### Sums of squares -/
 
-/-- The diagonal form `⟨1, …, 1⟩` of rank `n` is the sum of `n` squares `n⟨1⟩`. -/
+/-- The diagonal form $`\langle1, \ldots, 1\rangle` of rank {lean}`n` is the sum of {lean}`n`
+squares $`n\langle1\rangle`. -/
 @[simp]
 theorem RegularFormClass.mk_const_one (n : ℕ) :
     Quotient.mk (regularFormSetoid K) ⟨n, fun _ => 1⟩ = (n : RegularFormClass K) := by

@@ -9,95 +9,100 @@ public import Mathlib.Analysis.Convex.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Affine.CartanMatrix
 public import TauCeti.LinearAlgebra.RootSystem.Chamber
 public import TauCeti.LinearAlgebra.RootSystem.CoweightLattice.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental alcove of a base
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root pairing `P` over a
-linearly ordered coefficient ring, with simple roots `αᵢ` and highest root `θ`. The roots are
-functionals `α(x) = ⟨α, x⟩` on the coweight space `N`, and the affine root hyperplanes
-`H_{α,k} = {x | α(x) = k}`, for `α` a root and `k` an integer, cut `N` into the *alcoves*. The
-**fundamental alcove** is
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root pairing $`P` over a
+linearly ordered coefficient ring, with simple roots $`\alpha_i` and highest root $`\theta`. The
+roots are functionals $`\alpha(x) = \langle\alpha, x\rangle` on the coweight space $`N`, and the
+affine root hyperplanes $`H_{\alpha,k} = \{x \mid \alpha(x) = k\}`, for $`\alpha` a root and $`k` an
+integer, cut $`N` into the _alcoves_. The *fundamental alcove* is
 
-`A = {x ∈ N | αᵢ(x) > 0 for every simple root αᵢ, and θ(x) < 1}`,
+$`A = \{x \in N \mid \alpha_i(x) > 0 \text{ for every simple root } \alpha_i, \text{ and } \theta(x) < 1\}`,
 
-the part of the open dominant chamber below the affine wall `θ = 1`. Its walls are the zero sets
-of the affine functions `αᵢ` and `1 - θ`; classically the reflections in these walls generate the
-affine Weyl group, and the affine Cartan matrix `RootPairing.Base.affineCartanMatrix` records how
-the walls meet.
+the part of the open dominant chamber below the affine wall $`\theta = 1`. Its walls are the zero
+sets of the affine functions $`\alpha_i` and $`1 - \theta`; classically the reflections in these
+walls generate the affine Weyl group, and the affine Cartan matrix
+{name}`RootPairing.Base.affineCartanMatrix` records how the walls meet.
 
-The main theorem identifies `A` with the set of points where every positive root takes a value
-strictly between `0` and `1`. One inclusion is the definition, as the simple roots and `θ` are
-positive. For the other, a positive root `α` is a nonnegative combination of the simple roots, so
-`α(x) > 0` on `A` (`RootPairing.root'_pos_of_isPos`), and `θ - α` lies in the positive root cone
-`Q⁺` (`RootPairing.Base.root_highestRoot_sub_mem_posRootCone`), so `α(x) ≤ θ(x) < 1`
-(`RootPairing.root'_le_root'_highestRoot`). Consequently every root, positive or negative, takes
-values in an open interval between consecutive integers on `A`, and this interval depends only on
-the sign of the root. So `A` meets none of the hyperplanes `H_{α,k}`, and a point lies in `A`
-exactly when it lies on the same side as `A` of every one of them: `A` is one of the alcoves, a
-cell of the affine root-hyperplane arrangement.
+The main theorem identifies $`A` with the set of points where every positive root takes a value
+strictly between $`0` and $`1`. One inclusion is the definition, as the simple roots and $`\theta`
+are positive. For the other, a positive root $`\alpha` is a nonnegative combination of the simple
+roots, so $`\alpha(x) > 0` on $`A` ({name}`RootPairing.root'_pos_of_isPos`), and $`\theta - \alpha`
+lies in the positive root cone $`Q^+`
+({name}`RootPairing.Base.root_highestRoot_sub_mem_posRootCone`), so $`\alpha(x) \le \theta(x) < 1`
+({name}`RootPairing.root'_le_root'_highestRoot`). Consequently every root, positive or negative,
+takes values in an open interval between consecutive integers on $`A`, and this interval depends
+only on the sign of the root. So $`A` meets none of the hyperplanes $`H_{\alpha,k}`, and a point
+lies in $`A` exactly when it lies on the same side as $`A` of every one of them: $`A` is one of the
+alcoves, a cell of the affine root-hyperplane arrangement.
 
 The alcove is convex, as an intersection of open half-spaces. Over a linearly ordered field it is
-nonempty: the simple roots take arbitrary prescribed values at some point of `N`
-(`RootPairing.Base.exists_forall_root'_eq`), and the point at which each of them takes the value
-`1 / (ht(θ) + 1)` lies in `A`.
+nonempty: the simple roots take arbitrary prescribed values at some point of $`N`
+({name}`RootPairing.Base.exists_forall_root'_eq`), and the point at which each of them takes the
+value $`1 / (ht(\theta) + 1)` lies in $`A`.
 
 The alcove lives on the coweight space because the roots act on it, as in the classical setting
-where `N = Hom(ℤΦ, ℝ)` contains the coroot lattice. Over the same space the dominant chamber is the
-open dominant chamber of the flipped pairing `P.flip`, which contains `A`.
+where $`N = \operatorname{Hom}(\mathbb{Z}\Phi, \mathbb{R})` contains the coroot lattice. Over the
+same space the dominant chamber is the open dominant chamber of the flipped pairing
+{name}`RootPairing.flip` of $`P`, which contains $`A`.
 
 ## Main definitions
 
-* `RootPairing.fundamentalAlcove`: the open fundamental alcove of a base.
-* `RootPairing.closedFundamentalAlcove`: the closed fundamental alcove, cut out by the
+* {forward}`RootPairing.fundamentalAlcove`: the open fundamental alcove of a base.
+* {forward}`RootPairing.closedFundamentalAlcove`: the closed fundamental alcove, cut out by the
   non-strict inequalities.
-* `RootPairing.separatingAffineRoots`: the affine roots `αⱼ - k` positive at one point and negative
-  at another; for a reduced pairing over a linearly ordered field, one for each affine root
-  hyperplane separating the two points.
-* `RootPairing.Base.affineSimpleRoot`: the affine simple roots `a₀ = 1 - θ` and `aᵢ = αᵢ`,
-  indexed by the nodes of the affine Dynkin diagram, whose zero sets are the walls of the
-  fundamental alcove.
+* {forward}`RootPairing.separatingAffineRoots`: the affine roots $`\alpha_j - k` positive at one
+  point and negative at another; for a reduced pairing over a linearly ordered field, one for each
+  affine root hyperplane separating the two points.
+* {forward}`RootPairing.Base.affineSimpleRoot`: the affine simple roots $`a_0 = 1 - \theta` and
+  $`a_i = \alpha_i`, indexed by the nodes of the affine Dynkin diagram, whose zero sets are the
+  walls of the fundamental alcove.
 
 ## Main results
 
-* `RootPairing.fundamentalAlcove_subset_openDominantChamber`: the fundamental alcove lies in the
-  open dominant chamber of `P.flip`.
-* `RootPairing.mem_fundamentalAlcove_iff_forall_isPos`: **the fundamental alcove is the set of
-  points where every positive root takes a value in the open interval `(0, 1)`.**
-* `RootPairing.exists_intCast_lt_root'_lt`: on the fundamental alcove each root takes its values in
-  a fixed open interval `(n, n + 1)` with `n` an integer.
-* `RootPairing.root'_ne_intCast_of_mem_fundamentalAlcove`: the fundamental alcove meets no affine
-  root hyperplane.
-* `RootPairing.mem_fundamentalAlcove_iff_of_mem`: **the fundamental alcove is a cell of the affine
-  root-hyperplane arrangement**: a point lies in it exactly when it lies on no affine root
+* {forward}`RootPairing.fundamentalAlcove_subset_openDominantChamber`: the fundamental alcove lies
+  in the open dominant chamber of the flipped pairing ({name}`RootPairing.flip`).
+* {forward}`RootPairing.mem_fundamentalAlcove_iff_forall_isPos`: *the fundamental alcove is the set
+  of points where every positive root takes a value in the open interval $`(0, 1)`.*
+* {forward}`RootPairing.exists_intCast_lt_root'_lt`: on the fundamental alcove each root takes its
+  values in a fixed open interval $`(n, n + 1)` with $`n` an integer.
+* {forward}`RootPairing.root'_ne_intCast_of_mem_fundamentalAlcove`: the fundamental alcove meets no
+  affine root hyperplane.
+* {forward}`RootPairing.mem_fundamentalAlcove_iff_of_mem`: *the fundamental alcove is a cell of the
+  affine root-hyperplane arrangement*: a point lies in it exactly when it lies on no affine root
   hyperplane and on the same side as a given point of the alcove of each of them.
-* `RootPairing.mem_fundamentalAlcove_iff_mem_closedFundamentalAlcove`: the fundamental alcove is
-  the part of the closed fundamental alcove lying on no affine root hyperplane.
-* `RootPairing.separatingAffineRoots_eq_empty_of_mem_closedFundamentalAlcove`: no affine root
-  separates two points of the closed fundamental alcove.
-* `RootPairing.convex_fundamentalAlcove`: the fundamental alcove is convex.
-* `RootPairing.mem_fundamentalAlcove_iff_forall_affineSimpleRoot_pos`: the fundamental alcove is
-  the set of points at which every affine simple root is positive.
-* `RootPairing.mem_closedFundamentalAlcove_iff_forall_affineSimpleRoot_nonneg`: the closed
+* {forward}`RootPairing.mem_fundamentalAlcove_iff_mem_closedFundamentalAlcove`: the fundamental
+  alcove is the part of the closed fundamental alcove lying on no affine root hyperplane.
+* {forward}`RootPairing.separatingAffineRoots_eq_empty_of_mem_closedFundamentalAlcove`: no affine
+  root separates two points of the closed fundamental alcove.
+* {forward}`RootPairing.convex_fundamentalAlcove`: the fundamental alcove is convex.
+* {forward}`RootPairing.mem_fundamentalAlcove_iff_forall_affineSimpleRoot_pos`: the fundamental
+  alcove is the set of points at which every affine simple root is positive.
+* {forward}`RootPairing.mem_closedFundamentalAlcove_iff_forall_affineSimpleRoot_nonneg`: the closed
   fundamental alcove is the set of points at which every affine simple root is nonnegative.
-* `RootPairing.Base.sum_affineMarks_mul_affineSimpleRoot`: the null-root relation `∑ₖ mₖ aₖ = 1`,
-  where the marks `mₖ` are the coefficients of `θ` and `m₀ = 1`.
-* `RootPairing.Base.exists_affineSimpleRoot_eq_of_height_eq_one`: an affine root `α + n` of height
-  `ht(α) + n (ht(θ) + 1) = 1` is an affine simple root.
-* `RootPairing.Base.affineSimpleRoot_fundamentalCoweightBasis_of_mem_specialNodes` and
-  `RootPairing.Base.exists_mem_coweightLattice_affineSimpleRoot_eq`: at a special node `k` the
-  closed fundamental alcove has a vertex in the coweight lattice, the origin for `k = 0` and the
-  fundamental coweight `ϖⱼ` for `k = j`.
-* `RootPairing.exists_mem_fundamentalAlcove_root'_eq_height_div`: over a linearly ordered field
-  the fundamental alcove contains a point at which every root `α` takes the value
-  `ht(α) / (ht(θ) + 1)`.
-* `RootPairing.fundamentalAlcove_nonempty`: so the fundamental alcove is nonempty.
+* {forward}`RootPairing.Base.sum_affineMarks_mul_affineSimpleRoot`: the null-root relation
+  $`\sum_k m_k a_k = 1`, where the marks $`m_k` are the coefficients of $`\theta` and $`m_0 = 1`.
+* {forward}`RootPairing.Base.exists_affineSimpleRoot_eq_of_height_eq_one`: an affine root
+  $`\alpha + n` of height $`ht(\alpha) + n (ht(\theta) + 1) = 1` is an affine simple root.
+* {forward}`RootPairing.Base.affineSimpleRoot_fundamentalCoweightBasis_of_mem_specialNodes` and
+  {forward}`RootPairing.Base.exists_mem_coweightLattice_affineSimpleRoot_eq`: at a special node $`k`
+  the closed fundamental alcove has a vertex in the coweight lattice, the origin for $`k = 0` and
+  the fundamental coweight $`\varpi_j` for $`k = j`.
+* {forward}`RootPairing.exists_mem_fundamentalAlcove_root'_eq_height_div`: over a linearly ordered
+  field the fundamental alcove contains a point at which every root $`\alpha` takes the value
+  $`ht(\alpha) / (ht(\theta) + 1)`.
+* {forward}`RootPairing.fundamentalAlcove_nonempty`: so the fundamental alcove is nonempty.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. V, §1–§3 (alcoves of an affine
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. V, §1–§3 (alcoves of an affine
   hyperplane arrangement) and Ch. VI, §2.2 (the fundamental alcove of an irreducible root system).
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29, Chapter 4, §4.3 (alcoves).
 -/
 
@@ -116,12 +121,13 @@ section Definition
 
 variable [CharZero R] [Finite ι] [Nonempty ι] [Preorder R]
 
-/-- The **open fundamental alcove** of a base `b`: the points of the coweight space at which every
-simple root is positive and the highest root `θ = b.highestRoot` is less than `1`.
+/-- The *open fundamental alcove* of a base {lean}`b`: the points of the coweight space at which
+every simple root is positive and the highest root $`\theta =` {lean}`b.highestRoot` is less than
+$`1`.
 
-When `P` is reduced and irreducible, so that `θ` is the highest root rather than merely a root of
-maximal height, it is a cell of the affine root-hyperplane arrangement
-(`RootPairing.mem_fundamentalAlcove_iff_of_mem`). -/
+When {lean}`P` is reduced and irreducible, so that $`\theta` is the highest root rather than merely
+a root of maximal height, it is a cell of the affine root-hyperplane arrangement
+({forward}`RootPairing.mem_fundamentalAlcove_iff_of_mem`). -/
 def fundamentalAlcove : Set N :=
   {x | (∀ i ∈ b.support, 0 < P.root' i x) ∧ P.root' b.highestRoot x < 1}
 
@@ -138,11 +144,12 @@ lemma fundamentalAlcove_subset_openDominantChamber :
     fundamentalAlcove P b ⊆ openDominantChamber P.flip b.flip := fun x hx ↦
   (mem_openDominantChamber P.flip b.flip x).mpr fun i hi ↦ by simpa using hx.1 i (by simpa using hi)
 
-/-- The **closed fundamental alcove** of a base `b`: the points of the coweight space at which every
-simple root is nonnegative and the highest root `θ = b.highestRoot` is at most `1`. For a real root
-system it is the closure of `RootPairing.fundamentalAlcove`. Over an archimedean ring the affine
-Weyl group carries every point into it
-(`RootPairing.exists_mem_affineWeylGroup_apply_mem_closedFundamentalAlcove`). -/
+/-- The *closed fundamental alcove* of a base {lean}`b`: the points of the coweight space at which
+every simple root is nonnegative and the highest root $`\theta =` {lean}`b.highestRoot` is at most
+$`1`. For a real root system it is the closure of {name}`RootPairing.fundamentalAlcove`. Over an
+archimedean ring the affine Weyl group carries every point into it
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Alcove")}`RootPairing.exists_mem_affineWeylGroup_apply_mem_closedFundamentalAlcove`).
+-/
 def closedFundamentalAlcove : Set N :=
   {x | (∀ i ∈ b.support, 0 ≤ P.root' i x) ∧ P.root' b.highestRoot x ≤ 1}
 
@@ -177,18 +184,18 @@ theorem convex_fundamentalAlcove : Convex R (fundamentalAlcove P b) := by
     (convex_halfSpace_lt (P.root' _).isLinear 1)
 
 /-- The origin lies in the closed fundamental alcove: it is the vertex of the alcove opposite the
-wall `θ = 1`. -/
+wall $`\theta = 1`. -/
 theorem zero_mem_closedFundamentalAlcove : (0 : N) ∈ closedFundamentalAlcove P b :=
   ⟨fun _ _ ↦ by simp, by simp⟩
 
 variable [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
 
-/-- Every root is less than `1` on the fundamental alcove. -/
+/-- Every root is less than $`1` on the fundamental alcove. -/
 theorem root'_lt_one_of_mem_fundamentalAlcove (hx : x ∈ fundamentalAlcove P b) (j : ι) :
     P.root' j x < 1 :=
   (root'_le_root'_highestRoot (fun i hi ↦ (hx.1 i hi).le) j).trans_lt hx.2
 
-/-- Every root is greater than `-1` on the fundamental alcove. -/
+/-- Every root is greater than $`-1` on the fundamental alcove. -/
 theorem neg_one_lt_root'_of_mem_fundamentalAlcove (hx : x ∈ fundamentalAlcove P b) (j : ι) :
     -1 < P.root' j x := by
   let := P.indexNeg
@@ -197,22 +204,22 @@ theorem neg_one_lt_root'_of_mem_fundamentalAlcove (hx : x ∈ fundamentalAlcove 
   linarith
 
 /-- Every root is bounded below by an integer at a point of the fundamental alcove: it is greater
-than `-1` there. -/
+than $`-1` there. -/
 theorem exists_intCast_lt_root'_of_mem_fundamentalAlcove (hx : x ∈ fundamentalAlcove P b)
     (j : ι) : ∃ n : ℤ, (n : R) < P.root' j x :=
   ⟨-1, by simpa using neg_one_lt_root'_of_mem_fundamentalAlcove hx j⟩
 
-/-- **The fundamental alcove is the set of points where every positive root takes a value in the
-open interval `(0, 1)`.** -/
+/-- *The fundamental alcove is the set of points where every positive root takes a value in the
+open interval $`(0, 1)`.* -/
 theorem mem_fundamentalAlcove_iff_forall_isPos :
     x ∈ fundamentalAlcove P b ↔ ∀ j, b.IsPos j → 0 < P.root' j x ∧ P.root' j x < 1 :=
   ⟨fun hx _ hj ↦ ⟨root'_pos_of_isPos hx.1 hj,
       root'_lt_one_of_mem_fundamentalAlcove hx _⟩,
     fun h ↦ ⟨fun i hi ↦ (h i (b.isPos_of_mem_support hi)).1, (h _ b.isPos_highestRoot).2⟩⟩
 
-/-- **On the fundamental alcove every root stays between two consecutive integers**: for each
-root there is an integer `n`, namely `0` for a positive root and `-1` for a negative one, such
-that the root takes its values in the open interval `(n, n + 1)` on the whole alcove. -/
+/-- *On the fundamental alcove every root stays between two consecutive integers*: for each
+root there is an integer $`n`, namely $`0` for a positive root and $`-1` for a negative one, such
+that the root takes its values in the open interval $`(n, n + 1)` on the whole alcove. -/
 theorem exists_intCast_lt_root'_lt (j : ι) :
     ∃ n : ℤ, ∀ x ∈ fundamentalAlcove P b, (n : R) < P.root' j x ∧ P.root' j x < n + 1 := by
   by_cases hj : b.IsPos j
@@ -221,7 +228,7 @@ theorem exists_intCast_lt_root'_lt (j : ι) :
   · exact ⟨-1, fun x hx ↦ by simpa using ⟨neg_one_lt_root'_of_mem_fundamentalAlcove hx j,
       root'_neg_of_not_isPos hx.1 hj⟩⟩
 
-/-- **The fundamental alcove meets no affine root hyperplane**: no root takes an integer value on
+/-- *The fundamental alcove meets no affine root hyperplane*: no root takes an integer value on
 it. -/
 theorem root'_ne_intCast_of_mem_fundamentalAlcove (hx : x ∈ fundamentalAlcove P b) (j : ι)
     (k : ℤ) : P.root' j x ≠ k := by
@@ -233,9 +240,10 @@ theorem root'_ne_intCast_of_mem_fundamentalAlcove (hx : x ∈ fundamentalAlcove 
   have h₂' : k < n + 1 := by exact_mod_cast h₂
   omega
 
-/-- **The fundamental alcove is a cell of the affine root-hyperplane arrangement.** Given a point
-`x` of the alcove, a point `y` lies in the alcove exactly when, for every root `α` and every
-integer `k`, it does not lie on the hyperplane `α = k` and lies on the same side of it as `x`. -/
+/-- *The fundamental alcove is a cell of the affine root-hyperplane arrangement.* Given a point
+{lean}`x` of the alcove, a point {lean}`y` lies in the alcove exactly when, for every root $`\alpha`
+and every integer $`k`, it does not lie on the hyperplane $`\alpha = k` and lies on the same side of
+it as {lean}`x`. -/
 theorem mem_fundamentalAlcove_iff_of_mem (hx : x ∈ fundamentalAlcove P b) :
     y ∈ fundamentalAlcove P b ↔
       ∀ j (k : ℤ), ((k : R) < P.root' j y ↔ (k : R) < P.root' j x) ∧ P.root' j y ≠ k := by
@@ -252,8 +260,8 @@ theorem mem_fundamentalAlcove_iff_of_mem (hx : x ∈ fundamentalAlcove P b) :
       push_cast at h₁ h₂
       exact lt_of_le_of_ne (not_lt.mp fun h' ↦ hx.2.not_gt (h₁.mp h')) h₂
 
-/-- **The fundamental alcove is the part of the closed fundamental alcove lying on no affine root
-hyperplane.** -/
+/-- *The fundamental alcove is the part of the closed fundamental alcove lying on no affine root
+hyperplane.* -/
 theorem mem_fundamentalAlcove_iff_mem_closedFundamentalAlcove :
     x ∈ fundamentalAlcove P b ↔
       x ∈ closedFundamentalAlcove P b ∧ ∀ j (k : ℤ), P.root' j x ≠ k := by
@@ -270,14 +278,15 @@ section SeparatingAffineRoots
 
 variable [Preorder R]
 
-/-- The **affine roots separating `x` from `y`**: the affine roots `αⱼ - k`, encoded as pairs
-`(j, k)` of a root index and an integer, that are positive at `x` and negative at `y`. The
-definition only needs a preorder on `R`. Over a linearly ordered field, each affine root
-hyperplane `αⱼ = k` strictly separating `x` from `y` gives one of them, `(j, k)` or `(-j, -k)`
-according to the side on which `x` lies. The set counts indexed affine roots rather than
-hyperplanes: in a nonreduced pairing, where `2αⱼ` may also be a root, the affine roots `αⱼ - k`
-and `2αⱼ - 2k` have the same hyperplane. When `R` is a linearly ordered field and `P` is reduced,
-the set has exactly one element for each separating hyperplane. -/
+/-- The *affine roots separating {lean}`x` from {lean}`y`*: the affine roots $`\alpha_j - k`,
+encoded as pairs $`(j, k)` of a root index and an integer, that are positive at {lean}`x` and
+negative at {lean}`y`. The definition only needs a preorder on {lean}`R`. Over a linearly ordered
+field, each affine root hyperplane $`\alpha_j = k` strictly separating {lean}`x` from {lean}`y`
+gives one of them, $`(j, k)` or $`(-j, -k)` according to the side on which {lean}`x` lies. The set
+counts indexed affine roots rather than hyperplanes: in a nonreduced pairing, where $`2\alpha_j` may
+also be a root, the affine roots $`\alpha_j - k` and $`2\alpha_j - 2k` have the same hyperplane.
+When {lean}`R` is a linearly ordered field and {lean}`P` is reduced, the set has exactly one element
+for each separating hyperplane. -/
 def separatingAffineRoots (x y : N) : Set (ι × ℤ) :=
   {p | (p.2 : R) < P.root' p.1 x ∧ P.root' p.1 y < p.2}
 
@@ -298,7 +307,7 @@ section SeparatingAffineRootsAlcove
 variable [LinearOrder R] [IsStrictOrderedRing R] [Finite ι] [Nonempty ι] [P.IsCrystallographic]
   [P.IsReduced] [P.IsIrreducible] {P b}
 
-/-- **No affine root separates two points of the closed fundamental alcove**, even when the two
+/-- *No affine root separates two points of the closed fundamental alcove*, even when the two
 points lie on its walls. -/
 theorem separatingAffineRoots_eq_empty_of_mem_closedFundamentalAlcove {x y : N}
     (hx : x ∈ closedFundamentalAlcove P b) (hy : y ∈ closedFundamentalAlcove P b) :
@@ -343,10 +352,10 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 namespace Base
 
-/-- The **affine simple roots** of a base `b`: the affine functions `a₀ = 1 - θ` at the affine node
-`none`, and `aᵢ = αᵢ` at the node of a simple root `αᵢ`, where `θ = b.highestRoot`. Their zero sets
-are the walls of the fundamental alcove
-(`RootPairing.mem_fundamentalAlcove_iff_forall_affineSimpleRoot_pos`). -/
+/-- The *affine simple roots* of a base {lean}`b`: the affine functions $`a_0 = 1 - \theta` at the
+affine node {name}`none`, and $`a_i = \alpha_i` at the node of a simple root $`\alpha_i`, where
+$`\theta =` {lean}`b.highestRoot`. Their zero sets are the walls of the fundamental alcove
+({forward}`RootPairing.mem_fundamentalAlcove_iff_forall_affineSimpleRoot_pos`). -/
 noncomputable def affineSimpleRoot : Option b.support → N → R
   | none, x => 1 - P.root' b.highestRoot x
   | some i, x => P.root' i x
@@ -360,8 +369,8 @@ lemma affineSimpleRoot_none (x : N) :
 lemma affineSimpleRoot_some (i : b.support) (x : N) : b.affineSimpleRoot (some i) x = P.root' i x :=
   (rfl)
 
-/-- An affine simple root is the root functional of `RootPairing.Base.affineSimpleRootIndex` plus
-its value at `0`. -/
+/-- An affine simple root is the root functional of {name}`RootPairing.Base.affineSimpleRootIndex`
+plus its value at $`0`. -/
 lemma affineSimpleRoot_eq_root'_add (k : Option b.support) (x : N) :
     b.affineSimpleRoot k x = P.root' (b.affineSimpleRootIndex k) x + b.affineSimpleRoot k 0 := by
   rcases k with _ | i <;> simp [root'_reflectionPerm_self, sub_eq_neg_add]
@@ -376,8 +385,8 @@ lemma affineSimpleRoot_injective : Function.Injective b.affineSimpleRoot := by
       P.toPerfPair.injective <| LinearMap.ext fun x ↦ by simpa using congrFun h x
     exact congrArg some (Subtype.ext (P.root.injective this))
 
-/-- **The null-root relation**: `∑ₖ mₖ aₖ = 1`, where the marks `mₖ` are the coefficients of the
-highest root `θ = ∑ mᵢ αᵢ` and `m₀ = 1`. -/
+/-- *The null-root relation*: $`\sum_k m_k a_k = 1`, where the marks $`m_k` are the coefficients of
+the highest root $`\theta = \sum_i m_i \alpha_i` and $`m_0 = 1`. -/
 theorem sum_affineMarks_mul_affineSimpleRoot (x : N) :
     ∑ k, (b.affineMarks k : R) * b.affineSimpleRoot k x = 1 := by
   have h : P.root' b.highestRoot x =
@@ -389,8 +398,8 @@ theorem sum_affineMarks_mul_affineSimpleRoot (x : N) :
     affineSimpleRoot_some, h]
   ring
 
-/-- **An affine root `α + n` of height `ht(α) + n (ht(θ) + 1) = 1` is an affine simple root**: it
-is `αᵢ` (with `n = 0`) or `1 - θ` (with `n = 1`). -/
+/-- *An affine root $`\alpha + n` of height $`ht(\alpha) + n (ht(\theta) + 1) = 1` is an affine
+simple root*: it is $`\alpha_i` (with $`n = 0`) or $`1 - \theta` (with $`n = 1`). -/
 lemma exists_affineSimpleRoot_eq_of_height_eq_one [IsDomain R] [P.IsCrystallographic]
     [P.IsReduced] [P.IsIrreducible] {j : ι} {n : ℤ}
     (h : b.height j + n * (b.height b.highestRoot + 1) = 1) :
@@ -412,8 +421,8 @@ lemma exists_affineSimpleRoot_eq_of_height_eq_one [IsDomain R] [P.IsCrystallogra
 
 end Base
 
-/-- **The fundamental alcove is the set of points at which every affine simple root is
-positive.** -/
+/-- *The fundamental alcove is the set of points at which every affine simple root is
+positive.* -/
 theorem mem_fundamentalAlcove_iff_forall_affineSimpleRoot_pos [PartialOrder R]
     [IsOrderedAddMonoid R] {x : N} :
     x ∈ fundamentalAlcove P b ↔ ∀ k, 0 < b.affineSimpleRoot k x := by
@@ -421,8 +430,8 @@ theorem mem_fundamentalAlcove_iff_forall_affineSimpleRoot_pos [PartialOrder R]
     Base.affineSimpleRoot_some, Subtype.forall]
   tauto
 
-/-- **The closed fundamental alcove is the set of points at which every affine simple root is
-nonnegative.** -/
+/-- *The closed fundamental alcove is the set of points at which every affine simple root is
+nonnegative.* -/
 theorem mem_closedFundamentalAlcove_iff_forall_affineSimpleRoot_nonneg [PartialOrder R]
     [IsOrderedAddMonoid R] {x : N} :
     x ∈ closedFundamentalAlcove P b ↔ ∀ k, 0 ≤ b.affineSimpleRoot k x := by
@@ -434,9 +443,10 @@ theorem mem_closedFundamentalAlcove_iff_forall_affineSimpleRoot_nonneg [PartialO
 
 variable [P.IsRootSystem]
 
-/-- **At a special node `j`, the fundamental coweight `ϖⱼ` is the vertex of the closed fundamental
-alcove opposite the wall `αⱼ = 0`**: the affine simple root `aₖ` takes the value `1` at `ϖⱼ` for
-`k = j` and vanishes for every other `k`, since `θ(ϖⱼ) = mⱼ = 1`. -/
+/-- *At a special node {lean}`j`, the fundamental coweight $`\varpi_j` is the vertex of the closed
+fundamental alcove opposite the wall $`\alpha_j = 0`*: the affine simple root $`a_k` takes the value
+$`1` at $`\varpi_j` for $`k = j` and vanishes for every other {lean}`k`, since
+$`\theta(\varpi_j) = m_j = 1`. -/
 theorem Base.affineSimpleRoot_fundamentalCoweightBasis_of_mem_specialNodes
     [DecidableEq ι] {j : b.support} (hj : some j ∈ b.specialNodes) (k : Option b.support) :
     b.affineSimpleRoot k (b.fundamentalCoweightBasis j) = if k = some j then 1 else 0 := by
@@ -451,10 +461,10 @@ theorem Base.affineSimpleRoot_fundamentalCoweightBasis_of_mem_specialNodes
     exact add_eq_right.mp h
   · simp
 
-/-- **At a special node `k` the closed fundamental alcove has a vertex in the coweight lattice**:
-a point at which `aₖ = 1` and every other affine simple root vanishes. For `k = 0` it is the
-origin, and for a simple root `αⱼ` it is the fundamental coweight `ϖⱼ`
-(`RootPairing.Base.affineSimpleRoot_fundamentalCoweightBasis_of_mem_specialNodes`). -/
+/-- *At a special node {lean}`k` the closed fundamental alcove has a vertex in the coweight
+lattice*: a point at which $`a_k = 1` and every other affine simple root vanishes. For $`k = 0` it
+is the origin, and for a simple root $`\alpha_j` it is the fundamental coweight $`\varpi_j`
+({name}`RootPairing.Base.affineSimpleRoot_fundamentalCoweightBasis_of_mem_specialNodes`). -/
 theorem Base.exists_mem_coweightLattice_affineSimpleRoot_eq {k : Option b.support}
     (hk : k ∈ b.specialNodes) :
     ∃ x ∈ P.coweightLattice,
@@ -480,8 +490,9 @@ variable {ι R M N : Type*} [Field R] [AddCommGroup M] [Module R M] [AddCommGrou
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The point `x₀` at which every simple root takes the value `1 / h`, with `h = ht(θ) + 1`, lies in
-the fundamental alcove, and every root `α` takes the value `ht(α) / h` there. -/
+/-- The point $`x_0` at which every simple root takes the value $`1 / h`, with
+$`h = ht(\theta) + 1`, lies in the fundamental alcove, and every root $`\alpha` takes the value
+$`ht(\alpha) / h` there. -/
 lemma exists_mem_fundamentalAlcove_root'_eq_height_div [Finite ι] [Nonempty ι] :
     ∃ x₀ ∈ fundamentalAlcove P b,
       ∀ j, P.root' j x₀ = b.height j / ((b.height b.highestRoot : R) + 1) := by
@@ -500,7 +511,7 @@ lemma exists_mem_fundamentalAlcove_root'_eq_height_div [Finite ι] [Nonempty ι]
     simpa using hD
 
 /-- Over a linearly ordered field the fundamental alcove is nonempty: it contains the point at which
-every simple root takes the value `1 / (ht(θ) + 1)`. -/
+every simple root takes the value $`1 / (ht(\theta) + 1)`. -/
 theorem fundamentalAlcove_nonempty [Finite ι] [Nonempty ι] :
     (fundamentalAlcove P b).Nonempty :=
   let ⟨x₀, hx₀, _⟩ := exists_mem_fundamentalAlcove_root'_eq_height_div b

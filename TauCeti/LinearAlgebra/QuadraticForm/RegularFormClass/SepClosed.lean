@@ -7,19 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.SepClosed
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular quadratic forms over separably closed fields
 
-Over a separably closed field with two invertible, any two regular quadratic forms of the
-same rank are isometric. Thus rank completely determines a `RegularFormClass`.
+Over a separably closed field with two invertible, any two regular quadratic forms of the same rank
+are isometric. Thus rank completely determines a
+{forward_lean (ns := TauCeti.RegularFormClass)}`RegularFormClass`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter II, §3.
-* `QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed` supplies the classification of regular
-  forms by dimension; Mathlib's analogous algebraically closed classification is
-  `QuadraticForm.equivalent_of_isAlgClosed`.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter II, §3.
+* {name}`QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed` supplies the classification of
+  regular forms by dimension; Mathlib's analogous algebraically closed classification is
+  {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.AlgClosed")}`QuadraticForm.equivalent_of_isAlgClosed`.
 -/
 
 public section

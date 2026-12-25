@@ -16,9 +16,11 @@ set_option doc.verso true
 
 For rings with involution $`A` and $`B` and a matrix $`M` over $`A \times B`, an invertible matrix
 over $`A \times B` preserves the form of $`M` exactly when its two components preserve the forms of
-the two components of $`M`: through `TauCeti.prodEquivGL : GL_n(A × B) ≃* GL_n(A) × GL_n(B)`, the
-group {name}`Matrix.unitaryGroupOf` of $`M` is the product of `Matrix.unitaryGroupOf (M.map Prod.fst)` and
-{name}`Matrix.unitaryGroupOf` of the matrix obtained from $`M` by applying {name}`Prod.snd` entrywise ({name}`Matrix.map`).
+the two components of $`M`: through {name}`TauCeti.prodEquivGL`, the multiplicative equivalence
+$`\mathrm{GL}_n(A \times B) \simeq_* \mathrm{GL}_n(A) \times \mathrm{GL}_n(B)`, the group
+{name}`Matrix.unitaryGroupOf` of $`M` is the product of the groups {name}`Matrix.unitaryGroupOf` of
+the matrices obtained from $`M` by applying {name}`Prod.fst` and {name}`Prod.snd` entrywise
+({name}`Matrix.map`).
 
 ## Main results
 

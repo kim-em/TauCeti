@@ -10,55 +10,68 @@ public import TauCeti.LinearAlgebra.QuadraticForm.BesselDatum
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bessel unipotent subgroup and the Bessel character
 
-Let `D` be an orthogonal Bessel datum of index `ℓ` for a quadratic form `Q` over a ring in which
-`2` is invertible, with isotropic vectors `e₁, …, e_ℓ`, dual vectors `e₋₁, …, e₋ℓ` and anisotropic
-vector `w`, and write `B = QuadraticMap.associated Q` and `X = ⟨e₁, …, e_ℓ⟩`. The Bessel
-coefficient attached to `D` integrates an automorphic form over the unipotent group `N_ℓ` of
-special orthogonal transformations acting trivially on the successive quotients of the flag
-`0 ⊂ ⟨e₁⟩ ⊂ ⋯ ⊂ X` and on `X^⊥ / X`, against the character
+Let $`D` be an orthogonal Bessel datum of index $`\mathcal{l}` for a quadratic form $`Q` over a ring
+in which $`2` is invertible, with isotropic vectors $`e_1, \ldots, e_{\mathcal{l}}`, dual vectors
+$`e_{-1}, \ldots, e_-\mathcal{l}` and anisotropic vector $`w`, and write $`B` =
+{name}`QuadraticMap.associated` $`Q` and $`X = \langle e_1, \ldots, e_{\mathcal{l}}\rangle`. The
+Bessel coefficient attached to $`D` integrates an automorphic form over the unipotent group
+$`N_{\mathcal{l}}` of special orthogonal transformations acting trivially on the successive
+quotients of the flag $`0 \subset \langle e_1\rangle \subset \cdots \subset X` and on
+$`X^\perp / X`, against the character
 
-`n ↦ ψ (B (n e₂) e₋₁ + ⋯ + B (n e_ℓ) e₋₍ℓ₋₁₎ + B (n w) e₋ℓ)`
+$`n \mapsto \psi(B(n(e_2), e_{-1}) + \cdots + B(n(e_{\mathcal{l}}), e_{-(\mathcal{l}-1)}) + B(n(w), e_{-\mathcal{l}}))`
 
-built from the adjacent flag coordinates and the pairing of `w` with the last dual vector. This
-file defines `N_ℓ` and the additive homomorphism inside `ψ`, and proves the properties of this
-character that the Bessel coefficient relies on.
+built from the adjacent flag coordinates and the pairing of $`w` with the last dual vector. This
+file defines $`N_{\mathcal{l}}` and the additive homomorphism inside $`\psi`, and proves the
+properties of this character that the Bessel coefficient relies on.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalBesselDatum.besselUnipotent`: the subgroup `N_ℓ` of `SO(Q)`.
-* `TauCeti.OrthogonalBesselDatum.characterVector`: the vectors `e₂, …, e_ℓ, w` whose images under
-  `n` are paired with `e₋₁, …, e₋ℓ` in the character.
-* `TauCeti.OrthogonalBesselDatum.besselCoordinate`: the homomorphism
-  `n ↦ ∑ᵢ B (n (characterVector i)) e₋ᵢ` from `N_ℓ` to the additive group of scalars.
-* `TauCeti.OrthogonalBesselDatum.besselCharacter`: its composite with an additive character `ψ`.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselUnipotent`: the subgroup $`N_{\mathcal{l}}` of
+  $`\operatorname{SO}(Q)`.
+* {forward}`TauCeti.OrthogonalBesselDatum.characterVector`: the vectors
+  $`e_2, \ldots, e_{\mathcal{l}}, w` whose images under $`n` are paired with
+  $`e_{-1}, \ldots, e_-\mathcal{l}` in the character.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselCoordinate`: the homomorphism
+  $`n \mapsto \sum_i B(n(\operatorname{characterVector}(i)), e_{-i})` from $`N_{\mathcal{l}}` to the
+  additive group of scalars.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselCharacter`: its composite with an additive character
+  $`\psi`.
 
 ## Main results
 
-* `TauCeti.OrthogonalBesselDatum.besselUnipotent_eq_bot`: for `ℓ = 0` the group `N₀` is trivial.
-* `TauCeti.OrthogonalBesselDatum.map_spanFlag_of_mem_besselUnipotent`: `N_ℓ` stabilizes the flag.
-* `TauCeti.OrthogonalBesselDatum.mul_mul_inv_mem_besselUnipotent`: every special orthogonal
-  transformation stabilizing the flag normalizes `N_ℓ`.
-* `TauCeti.OrthogonalBesselDatum.besselCoordinate_mul_mul_inv`: conjugation by a special
-  orthogonal transformation fixing every `eᵢ`, every `e₋ᵢ` and `w` preserves the character.
-* `TauCeti.OrthogonalBesselDatum.besselUnipotent_map_isometryEquiv`,
-  `TauCeti.OrthogonalBesselDatum.besselCoordinate_map_isometryEquiv`: transporting the datum along
-  an isometric equivalence transports `N_ℓ` and the character by conjugation.
-* `TauCeti.OrthogonalBesselDatum.transvection_mem_besselUnipotent`,
-  `TauCeti.OrthogonalBesselDatum.besselCoordinate_transvection`: for `x` orthogonal to every
-  `eᵢ`, the Eichler transvections `E_{eᵢ, x}` lie in `N_ℓ`, and `E_{e_ℓ, x}` has coordinate
-  `-polar Q w x`.
-* `TauCeti.OrthogonalBesselDatum.besselCoordinate_surjective`,
-  `TauCeti.OrthogonalBesselDatum.besselCharacter_eq_one_iff`: when `ℓ ≠ 0` and `Q w` is a unit,
-  the coordinate is surjective, so the Bessel character is trivial only for trivial `ψ`.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselUnipotent_eq_bot`: for $`\mathcal{l} = 0` the group
+  $`N_0` is trivial.
+* {forward}`TauCeti.OrthogonalBesselDatum.map_spanFlag_of_mem_besselUnipotent`: $`N_{\mathcal{l}}`
+  stabilizes the flag.
+* {forward}`TauCeti.OrthogonalBesselDatum.mul_mul_inv_mem_besselUnipotent`: every special orthogonal
+  transformation stabilizing the flag normalizes $`N_{\mathcal{l}}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselCoordinate_mul_mul_inv`: conjugation by a special
+  orthogonal transformation fixing every $`e_i`, every $`e_{-i}` and $`w` preserves the character.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselUnipotent_map_isometryEquiv`,
+  {forward}`TauCeti.OrthogonalBesselDatum.besselCoordinate_map_isometryEquiv`: transporting the
+  datum along an isometric equivalence transports $`N_{\mathcal{l}}` and the character by
+  conjugation.
+* {forward}`TauCeti.OrthogonalBesselDatum.transvection_mem_besselUnipotent`,
+  {forward}`TauCeti.OrthogonalBesselDatum.besselCoordinate_transvection`: for $`x` orthogonal to
+  every $`e_i`, the Eichler transvections $`E_{e_i, x}` lie in $`N_{\mathcal{l}}`, and
+  $`E_{e_{\mathcal{l}}, x}` has coordinate $`-\operatorname{polar}(Q, w, x)`.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselCoordinate_surjective`,
+  {forward}`TauCeti.OrthogonalBesselDatum.besselCharacter_eq_one_iff`: when $`\mathcal{l} \ne 0` and
+  $`Q(w)` is a unit, the coordinate is surjective, so the Bessel character is trivial only for
+  trivial $`\psi`.
 
 ## References
 
-* D. Jiang, L. Zhang, *Arthur parameters and cuspidal automorphic modules of classical groups*,
-  Ann. of Math. 191 (2020), §2.4 (the unipotent group `N_ℓ` and its character).
+* D. Jiang, L. Zhang, _Arthur parameters and cuspidal automorphic modules of classical groups_,
+  Ann. of Math. 191 (2020), §2.4 (the unipotent group $`N_{\mathcal{l}}` and its character).
 -/
 
 public section
@@ -77,15 +90,15 @@ variable {R : Type u} {M : Type v} {N : Type w} [CommRing R] [Invertible (2 : R)
 
 /-! ### Vectors orthogonal to the flag -/
 
-/-- A vector orthogonal to every `eᵢ` is orthogonal to the whole flag. -/
+/-- A vector orthogonal to every $`e_i` is orthogonal to the whole flag. -/
 theorem associated_eq_zero_of_mem_spanFlag {v : M} (hv : ∀ i, associated Q (D.e i) v = 0) {j : ℕ}
     {x : M} (hx : x ∈ spanFlag R D.e j) : associated Q x v = 0 := by
   have hle : spanFlag R D.e j ≤ LinearMap.ker ((associated Q).flip v) :=
     spanFlag_le_iff.mpr fun i _ ↦ by simpa using hv i
   simpa using hle hx
 
-/-- The dual vector `e₋ᵢ` is orthogonal to `⟨e₁, …, e_{i-1}⟩`, the `i`-th subspace of the flag
-(counting `i : Fin ℓ` from `0`). -/
+/-- The dual vector $`e_{-i}` is orthogonal to $`\langle e_1, \ldots, e_{i-1}\rangle`, the
+{lean}`i`-th subspace of the flag (counting {lean}`i : Fin ℓ` from $`0`). -/
 theorem associated_f_eq_zero_of_mem_spanFlag {i : Fin ℓ} {x : M} (hx : x ∈ spanFlag R D.e i) :
     associated Q x (D.f i) = 0 := by
   have hle : spanFlag R D.e i ≤ LinearMap.ker ((associated Q).flip (D.f i)) :=
@@ -94,12 +107,14 @@ theorem associated_f_eq_zero_of_mem_spanFlag {i : Fin ℓ} {x : M} (hx : x ∈ s
 
 /-! ### The Bessel unipotent subgroup -/
 
-/-- The *Bessel unipotent subgroup* `N_ℓ` of a Bessel datum: the special orthogonal
-transformations `n` with `n eᵢ - eᵢ ∈ ⟨e₁, …, e_{i-1}⟩` for every `i` (that is,
-`n (D.e i) - D.e i ∈ spanFlag R D.e i` for `i : Fin ℓ`), and `n v - v ∈ X = ⟨e₁, …, e_ℓ⟩` for
-every `v` orthogonal to all of the `eᵢ`. These conditions say that `n` acts trivially on the
-successive quotients of the flag `0 ⊂ ⟨e₁⟩ ⊂ ⋯ ⊂ X` and on `X^⊥ / X`; they describe the unipotent
-radical of the stabilizer of the flag. -/
+/-- The _Bessel unipotent subgroup_ $`N_{\mathcal{l}}` of a Bessel datum: the special orthogonal
+transformations $`n` with $`n e_i - e_i \in \langle e_1, \ldots, e_{i-1}\rangle` for every $`i`
+(that is,
+{lean}`∀ (n : specialOrthogonalGroup Q) (i : Fin ℓ), (n : M ≃ₗ[R] M) (D.e i) - D.e i ∈ spanFlag R D.e i`
+for $`i` of type {lean}`Fin ℓ`), and $`n v - v \in X = \langle e_1, \ldots, e_{\mathcal{l}}\rangle`
+for every $`v` orthogonal to all of the $`e_i`. These conditions say that $`n` acts trivially on the
+successive quotients of the flag $`0 \subset \langle e_1\rangle \subset \cdots \subset X` and on
+$`X^\perp / X`; they describe the unipotent radical of the stabilizer of the flag. -/
 def besselUnipotent : Subgroup (specialOrthogonalGroup Q) where
   carrier := {n | (∀ i : Fin ℓ, (n : M ≃ₗ[R] M) (D.e i) - D.e i ∈ spanFlag R D.e i) ∧
     ∀ v, (∀ i, associated Q (D.e i) v = 0) → (n : M ≃ₗ[R] M) v - v ∈ spanFlag R D.e ℓ}
@@ -130,14 +145,14 @@ theorem mem_besselUnipotent_iff {n : specialOrthogonalGroup Q} :
       ∀ v, (∀ i, associated Q (D.e i) v = 0) → (n : M ≃ₗ[R] M) v - v ∈ spanFlag R D.e ℓ :=
   Iff.rfl
 
-/-- An element of `N_ℓ` moves every vector of the `(j + 1)`-st subspace of the flag only within the
-`j`-th one. -/
+/-- An element of $`N_{\mathcal{l}}` moves every vector of the $`(j + 1)`-st subspace of the flag
+only within the {lean}`j`-th one. -/
 theorem apply_sub_mem_spanFlag_of_mem_besselUnipotent {n : specialOrthogonalGroup Q}
     (hn : n ∈ D.besselUnipotent) {j : ℕ} {x : M} (hx : x ∈ spanFlag R D.e (j + 1)) :
     (n : M ≃ₗ[R] M) x - x ∈ spanFlag R D.e j :=
   apply_sub_mem_spanFlag (g := (n : M ≃ₗ[R] M).toLinearMap) (fun i _ ↦ hn.1 i) hx
 
-/-- The group `N_ℓ` stabilizes every subspace of the flag. -/
+/-- The group $`N_{\mathcal{l}}` stabilizes every subspace of the flag. -/
 theorem map_spanFlag_of_mem_besselUnipotent {n : specialOrthogonalGroup Q}
     (hn : n ∈ D.besselUnipotent) (j : ℕ) :
     (spanFlag R D.e j).map ((n : M ≃ₗ[R] M) : M →ₗ[R] M) = spanFlag R D.e j := by
@@ -145,7 +160,7 @@ theorem map_spanFlag_of_mem_besselUnipotent {n : specialOrthogonalGroup Q}
     apply_mem_spanFlag_of_sub_mem (g := (n : M ≃ₗ[R] M).toLinearMap) (fun i _ ↦ hn.1 i) hx)
     fun x hx ↦ ⟨(n : M ≃ₗ[R] M).symm x, symm_apply_mem_spanFlag hn.1 hx, by simp⟩
 
-/-- For a Bessel datum of index `0` the group `N₀` is trivial. -/
+/-- For a Bessel datum of index $`0` the group $`N_0` is trivial. -/
 @[simp]
 theorem besselUnipotent_eq_bot (D : OrthogonalBesselDatum Q 0) : D.besselUnipotent = ⊥ := by
   refine eq_bot_iff.mpr fun n hn ↦ ?_
@@ -154,7 +169,7 @@ theorem besselUnipotent_eq_bot (D : OrthogonalBesselDatum Q 0) : D.besselUnipote
   exact Subgroup.mem_bot.mpr (Subtype.ext (LinearEquiv.ext h))
 
 /-- Every special orthogonal transformation stabilizing each subspace of the flag normalizes the
-group `N_ℓ`. -/
+group $`N_{\mathcal{l}}`. -/
 theorem mul_mul_inv_mem_besselUnipotent {g n : specialOrthogonalGroup Q}
     (hg : ∀ j, (spanFlag R D.e j).map ((g : M ≃ₗ[R] M) : M →ₗ[R] M) = spanFlag R D.e j)
     (hn : n ∈ D.besselUnipotent) : g * n * g⁻¹ ∈ D.besselUnipotent := by
@@ -184,9 +199,10 @@ theorem mul_mul_inv_mem_besselUnipotent {g n : specialOrthogonalGroup Q}
 
 /-! ### The Bessel character -/
 
-/-- The vectors paired with the dual vectors in the Bessel character: `characterVector i` is the
-next vector `D.e (i + 1)` of the flag when `i + 1 < ℓ`, and the anisotropic vector `D.w` for the
-last index. In the usual numbering these are `e₂, …, e_ℓ, w`. -/
+/-- The vectors paired with the dual vectors in the Bessel character: {lean}`D.characterVector i` is
+the next vector $`e_{i+1}` of the flag when $`i + 1 < \mathcal{l}`, and the anisotropic vector
+{lean}`D.w` for the last index. In the usual numbering these are $`e_2, \ldots, e_{\mathcal{l}}, w`.
+-/
 def characterVector (i : Fin ℓ) : M :=
   if h : (i : ℕ) + 1 < ℓ then D.e ⟨i + 1, h⟩ else D.w
 
@@ -200,7 +216,7 @@ theorem characterVector_of_add_one_eq {i : Fin ℓ} (h : (i : ℕ) + 1 = ℓ) :
     D.characterVector i = D.w := by
   simp [characterVector, h]
 
-/-- `characterVector i` is orthogonal to the dual vector it is paired with. -/
+/-- {lean}`D.characterVector i` is orthogonal to the dual vector it is paired with. -/
 @[simp]
 theorem associated_characterVector_f (i : Fin ℓ) :
     associated Q (D.characterVector i) (D.f i) = 0 := by
@@ -215,8 +231,8 @@ theorem characterVector_map {Q' : QuadraticForm R N} (φ : Q →qᵢ Q') (i : Fi
   simp only [characterVector]
   split_ifs <;> simp
 
-/-- An element of `N_ℓ` moves `characterVector i` only within the `(i + 1)`-st subspace of the
-flag. -/
+/-- An element of $`N_{\mathcal{l}}` moves {lean}`D.characterVector i` only within the $`(i + 1)`-st
+subspace of the flag. -/
 theorem apply_characterVector_sub_mem_spanFlag {n : specialOrthogonalGroup Q}
     (hn : n ∈ D.besselUnipotent) (i : Fin ℓ) :
     (n : M ≃ₗ[R] M) (D.characterVector i) - D.characterVector i ∈ spanFlag R D.e (i + 1) := by
@@ -227,7 +243,7 @@ theorem apply_characterVector_sub_mem_spanFlag {n : specialOrthogonalGroup Q}
     rw [D.characterVector_of_add_one_eq h', h']
     exact hn.2 _ D.associated_e_w
 
-/-- Each term of the Bessel character is additive on `N_ℓ`. -/
+/-- Each term of the Bessel character is additive on $`N_{\mathcal{l}}`. -/
 private theorem associated_mul_apply_characterVector {n m : specialOrthogonalGroup Q}
     (hn : n ∈ D.besselUnipotent) (hm : m ∈ D.besselUnipotent) (i : Fin ℓ) :
     associated Q (((n * m : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.characterVector i))
@@ -249,10 +265,11 @@ private theorem associated_mul_apply_characterVector {n m : specialOrthogonalGro
   simp only [map_add, LinearMap.add_apply, D.associated_f_eq_zero_of_mem_spanFlag hx]
   simp [v]
 
-/-- The *Bessel coordinate* of a Bessel datum: the homomorphism
-`n ↦ ∑ᵢ B (n (characterVector i)) e₋ᵢ` from `N_ℓ` to the additive group of scalars, that is,
-`n ↦ B (n e₂) e₋₁ + ⋯ + B (n e_ℓ) e₋₍ℓ₋₁₎ + B (n w) e₋ℓ`. The Bessel character is its composite
-with an additive character (`besselCharacter`). -/
+/-- The _Bessel coordinate_ of a Bessel datum: the homomorphism
+$`n \mapsto \sum_i B(n(\operatorname{characterVector}(i)), e_{-i})` from $`N_{\mathcal{l}}` to the
+additive group of scalars, that is,
+$`n \mapsto B(n(e_2), e_{-1}) + \cdots + B(n(e_{\mathcal{l}}), e_{-(\mathcal{l}-1)}) + B(n(w), e_{-\mathcal{l}})`.
+The Bessel character is its composite with an additive character ({forward}`besselCharacter`). -/
 noncomputable def besselCoordinate : D.besselUnipotent →* Multiplicative R where
   toFun n := Multiplicative.ofAdd
     (∑ i, associated Q (((n : specialOrthogonalGroup Q) : M ≃ₗ[R] M) (D.characterVector i))
@@ -271,8 +288,9 @@ theorem toAdd_besselCoordinate (n : D.besselUnipotent) :
         (D.f i) :=
   (rfl)
 
-/-- The *Bessel character* of a Bessel datum attached to an additive character `ψ`:
-`n ↦ ψ (B (n e₂) e₋₁ + ⋯ + B (n e_ℓ) e₋₍ℓ₋₁₎ + B (n w) e₋ℓ)` on `N_ℓ`. -/
+/-- The _Bessel character_ of a Bessel datum attached to an additive character {lean}`ψ`:
+$`n \mapsto \psi(B(n(e_2), e_{-1}) + \cdots + B(n(e_{\mathcal{l}}), e_{-(\mathcal{l}-1)}) + B(n(w), e_{-\mathcal{l}}))`
+on $`N_{\mathcal{l}}`. -/
 noncomputable def besselCharacter {A : Type*} [CommMonoid A] (ψ : AddChar R A) :
     D.besselUnipotent →* A :=
   ψ.toMonoidHom.comp D.besselCoordinate
@@ -285,9 +303,10 @@ theorem besselCharacter_apply {A : Type*} [CommMonoid A] (ψ : AddChar R A)
         (D.f i)) :=
   (rfl)
 
-/-- Conjugation by a special orthogonal transformation fixing every `eᵢ`, every `e₋ᵢ` and `w`
-preserves the Bessel coordinate. Such a transformation stabilizes the flag
-(`TauCeti.map_spanFlag_of_apply_eq`), so it normalizes `N_ℓ` (`mul_mul_inv_mem_besselUnipotent`). -/
+/-- Conjugation by a special orthogonal transformation fixing every $`e_i`, every $`e_{-i}` and
+{name}`w` preserves the Bessel coordinate. Such a transformation stabilizes the flag
+({name}`TauCeti.map_spanFlag_of_apply_eq`), so it normalizes $`N_{\mathcal{l}}`
+({name}`mul_mul_inv_mem_besselUnipotent`). -/
 theorem besselCoordinate_mul_mul_inv {g n : specialOrthogonalGroup Q}
     (he : ∀ i, (g : M ≃ₗ[R] M) (D.e i) = D.e i) (hf : ∀ i, (g : M ≃ₗ[R] M) (D.f i) = D.f i)
     (hw : (g : M ≃ₗ[R] M) D.w = D.w) (hn : n ∈ D.besselUnipotent) :
@@ -315,8 +334,8 @@ section Transport
 
 variable {Q' : QuadraticForm R N} (φ : Q.IsometryEquiv Q')
 
-/-- Transporting a Bessel datum along an isometric equivalence `φ` transports `N_ℓ` by
-conjugation with `φ`. -/
+/-- Transporting a Bessel datum along an isometric equivalence {lean}`φ` transports
+$`N_{\mathcal{l}}` by conjugation with {lean}`φ`. -/
 theorem besselUnipotent_map_isometryEquiv :
     (D.map φ.toIsometry).besselUnipotent =
       D.besselUnipotent.map φ.specialOrthogonalGroupCongr.toMonoidHom := by
@@ -336,8 +355,9 @@ theorem besselUnipotent_map_isometryEquiv :
   · obtain ⟨u, rfl⟩ := φ.surjective v
     simpa using h u fun i ↦ (φ.toIsometry.associated_apply (D.e i) u).symm.trans (hv i)
 
-/-- Transporting a Bessel datum along an isometric equivalence `φ` transports its Bessel
-coordinate: the coordinate of `φ n φ⁻¹` for the transported datum is the coordinate of `n`. -/
+/-- Transporting a Bessel datum along an isometric equivalence {lean}`φ` transports its Bessel
+coordinate: the coordinate of $`\varphi n \varphi^{-1}` for the transported datum is the coordinate
+of {lean}`n`. -/
 theorem besselCoordinate_map_isometryEquiv {n : specialOrthogonalGroup Q}
     (hn : n ∈ D.besselUnipotent) :
     (D.map φ.toIsometry).besselCoordinate
@@ -354,9 +374,9 @@ section Transvection
 
 variable {x : M}
 
-/-- For a flag vector `eᵢ` and a vector `x` orthogonal to every `eₖ`, the Eichler transvection
-`E_{eᵢ, x}` lies in `N_ℓ`: it fixes every `eₖ` and moves each `v` orthogonal to the `eₖ` by a
-multiple of `eᵢ`. -/
+/-- For a flag vector $`e_i` and a vector {lean}`x` orthogonal to every $`e_k`, the Eichler
+transvection $`E_{e_i, x}` lies in $`N_{\mathcal{l}}`: it fixes every $`e_k` and moves each $`v`
+orthogonal to the $`e_k` by a multiple of $`e_i`. -/
 theorem transvection_mem_besselUnipotent (i : Fin ℓ) (hx : ∀ k, polar Q (D.e k) x = 0) :
     (⟨transvection Q (D.apply_e i) (hx i), transvection_mem_specialOrthogonalGroup _ _⟩ :
       specialOrthogonalGroup Q) ∈ D.besselUnipotent := by
@@ -370,8 +390,8 @@ theorem transvection_mem_besselUnipotent (i : Fin ℓ) (hx : ∀ k, polar Q (D.e
       neg_mem (Submodule.smul_mem _ (polar Q v x)
         (apply_mem_spanFlag (R := R) (x := D.e) (j := ℓ) i.isLt))
 
-/-- The Bessel coordinate of the Eichler transvection `E_{e_ℓ, x}` attached to the last flag
-vector, for `x` orthogonal to every `eᵢ`, is `-polar Q w x`. -/
+/-- The Bessel coordinate of the Eichler transvection $`E_{e_{\mathcal{l}}, x}` attached to the last
+flag vector, for {lean}`x` orthogonal to every $`e_i`, is $`-\operatorname{polar}(Q, w, x)`. -/
 theorem besselCoordinate_transvection {i : Fin ℓ} (hi : (i : ℕ) + 1 = ℓ)
     (hx : ∀ k, polar Q (D.e k) x = 0) :
     D.besselCoordinate ⟨_, D.transvection_mem_besselUnipotent i hx⟩ =
@@ -390,8 +410,8 @@ theorem besselCoordinate_transvection {i : Fin ℓ} (hi : (i : ℕ) + 1 = ℓ)
     simp [D.characterVector_of_lt hk', h₁, hx, Fin.ext_iff]
   · simp
 
-/-- When `ℓ ≠ 0` and `Q w` is a unit (for instance over a field), the Bessel coordinate is
-surjective. -/
+/-- When $`\mathcal{l} \ne 0` and $`Q(w)` is a unit (for instance over a field), the Bessel
+coordinate is surjective. -/
 theorem besselCoordinate_surjective (hℓ : ℓ ≠ 0) (hw : IsUnit (Q D.w)) :
     Function.Surjective D.besselCoordinate := by
   intro r
@@ -407,8 +427,8 @@ theorem besselCoordinate_surjective (hℓ : ℓ ≠ 0) (hw : IsUnit (Q D.w)) :
   calc -(c * (2 * Q D.w)) = r * (⅟2 * 2) * (↑hw.unit⁻¹ * Q D.w) := by simp only [c]; ring
     _ = r := by simp
 
-/-- When `ℓ ≠ 0` and `Q w` is a unit, the Bessel character attached to `ψ` is trivial only when
-`ψ` is. -/
+/-- When $`\mathcal{l} \ne 0` and $`Q(w)` is a unit, the Bessel character attached to {lean}`ψ` is
+trivial only when {lean}`ψ` is. -/
 theorem besselCharacter_eq_one_iff {A : Type*} [CommMonoid A] (ψ : AddChar R A) (hℓ : ℓ ≠ 0)
     (hw : IsUnit (Q D.w)) : D.besselCharacter ψ = 1 ↔ ψ = 1 := by
   refine ⟨fun h ↦ AddChar.eq_one_iff.mpr fun r ↦ ?_, fun h ↦ ?_⟩

@@ -11,55 +11,63 @@ public import Mathlib.LinearAlgebra.RootSystem.Chain
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 public import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of a root pairing carried by the standard lattices
 
-An integral root datum carries its roots and coroots on the standard lattices `κ → ℤ`, paired by
-the dot product. The constructions which build a Lie algebra out of a root system — Serre's
-presentation, and Geck's construction — instead want a root system over a field of characteristic
-zero. This file moves such a pairing along an injective algebra map, expressed by
-`[FaithfulSMul R S]`, applying the structure map entrywise to every root and coroot and keeping the
-same reflection permutation.
+An integral root datum carries its roots and coroots on the standard lattices
+$`\kappa \to \mathbb{Z}`, paired by the dot product. The constructions which build a Lie algebra out
+of a root system — Serre's presentation, and Geck's construction — instead want a root system over a
+field of characteristic zero. This file moves such a pairing along an injective algebra map,
+expressed by the instance {name}`FaithfulSMul` of $`R` on $`S`, applying the structure map entrywise
+to every root and coroot and keeping the same reflection permutation.
 
-Only the target pairing is chosen here: it is again the dot product, which is perfect on `κ → S` for
-every commutative ring `S` by `TauCeti.dotProductBilin_isPerfPair`. So the construction asks the
-source pairing to be the dot product too, and every axiom of `RootPairing` then transports along
-`Pi.algebraMap`, entrywise application of `algebraMap R S`. The extension of scalars of an
-arbitrary root pairing, on `S ⊗[R] M` and `S ⊗[R] N`, is `RootPairing.baseChange` in
-`TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic`; this file instead stays in the coordinates
-`κ → S`, so that no tensor product appears.
+Only the target pairing is chosen here: it is again the dot product, which is perfect on
+$`\kappa \to S` for every commutative ring $`S` by {name}`TauCeti.dotProductBilin_isPerfPair`. So
+the construction asks the source pairing to be the dot product too, and every axiom of
+{name}`RootPairing` then transports along {name}`Pi.algebraMap`, entrywise application of
+{name}`algebraMap` from $`R` to $`S`. The extension of scalars of an arbitrary root pairing, on
+$`S \otimes_{R} M` and $`S \otimes_{R} N`, is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic")}`RootPairing.baseChange` in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic`; this file instead stays in the
+coordinates $`\kappa \to S`, so that no tensor product appears.
 
 The properties a downstream Lie-theoretic consumer needs are transported separately, each under its
 own hypotheses: being crystallographic, being reduced, spanning, carrying a base with a prescribed
 Cartan matrix, and the root-string coefficients. Irreducibility is deliberately absent, because it
-is *false* over `ℤ`: the sublattice `2 • (κ → ℤ)` is invariant under every reflection. It has to be
-proved over the new base ring rather than transported.
+is _false_ over $`\mathbb{Z}`: the sublattice $`2 \cdot (\kappa \to \mathbb{Z})` is invariant under
+every reflection. It has to be proved over the new base ring rather than transported.
 
 ## Main definitions
 
-* `TauCeti.rootPairingBaseChange`: the base change of a dot-product root pairing along an injective
-  algebra map `R → S`, expressed by `[FaithfulSMul R S]`.
-* `TauCeti.rootPairingBaseChangeBase`: the base of the base change attached to a base of the
-  original pairing, supported on the same indices.
+* {forward}`TauCeti.rootPairingBaseChange`: the base change of a dot-product root pairing along an
+  injective algebra map $`R \to S`, expressed by {name}`FaithfulSMul` for $`R` and $`S`.
+* {forward}`TauCeti.rootPairingBaseChangeBase`: the base of the base change attached to a base of
+  the original pairing, supported on the same indices.
 
 ## Main results
 
-* `TauCeti.isCrystallographic_rootPairingBaseChange`: base change preserves being crystallographic.
-* `TauCeti.isReduced_rootPairingBaseChange`: base change preserves being reduced.
-* `TauCeti.span_range_root_rootPairingBaseChange_eq_top` and
-  `TauCeti.span_range_coroot_rootPairingBaseChange_eq_top`: a spanning family of roots or coroots
-  stays spanning.
-* `TauCeti.isRootSystem_rootPairingBaseChange`: base change preserves being a root system.
-* `TauCeti.pairingIn_rootPairingBaseChange`: the integral pairings, hence the Cartan matrix of a
-  base, are unchanged.
-* `TauCeti.chainTopCoeff_rootPairingBaseChange` and `TauCeti.chainBotCoeff_rootPairingBaseChange`:
-  the root-string coefficients are unchanged.
+* {forward}`TauCeti.isCrystallographic_rootPairingBaseChange`: base change preserves being
+  crystallographic.
+* {forward}`TauCeti.isReduced_rootPairingBaseChange`: base change preserves being reduced.
+* {forward}`TauCeti.span_range_root_rootPairingBaseChange_eq_top` and
+  {forward}`TauCeti.span_range_coroot_rootPairingBaseChange_eq_top`: a spanning family of roots or
+  coroots stays spanning.
+* {forward}`TauCeti.isRootSystem_rootPairingBaseChange`: base change preserves being a root system.
+* {forward}`TauCeti.pairingIn_rootPairingBaseChange`: the integral pairings, hence the Cartan matrix
+  of a base, are unchanged.
+* {forward}`TauCeti.chainTopCoeff_rootPairingBaseChange` and
+  {forward}`TauCeti.chainBotCoeff_rootPairingBaseChange`: the root-string coefficients are
+  unchanged.
 
 ## References
 
-The construction is the standard passage from a root datum over `ℤ` to the root system over `ℚ`
-that it determines; see N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+The construction is the standard passage from a root datum over $`\mathbb{Z}` to the root system
+over $`\mathbb{Q}` that it determines; see N. Bourbaki, _Lie Groups and Lie Algebras, Chapters
+4--6_, Ch. VI, §1.
 -/
 
 public section
@@ -117,10 +125,10 @@ variable {ι κ R : Type*} (S : Type*) [Fintype κ] [CommRing R] [CommRing S] [A
 
 variable [FaithfulSMul R S]
 
-/-- **Base change of a root pairing on the standard lattices.** The roots and coroots of
-`P : RootPairing ι R (κ → R) (κ → R)`, whose pairing is the dot product, are pushed entrywise
-along the injective map `algebraMap R S`, with injectivity supplied by `[FaithfulSMul R S]`, and
-paired again by the dot product on `κ → S`. -/
+/-- *Base change of a root pairing on the standard lattices.* The roots and coroots of
+{lean}`P : RootPairing ι R (κ → R) (κ → R)`, whose pairing is the dot product, are pushed entrywise
+along the injective map {lean}`algebraMap R S`, with injectivity supplied by
+{lean}`[FaithfulSMul R S]`, and paired again by the dot product on $`\kappa \to S`. -/
 def rootPairingBaseChange : RootPairing ι S (κ → S) (κ → S) where
   toLinearMap := dotProductBilin S S
   root := ⟨fun i => Pi.algebraMap κ R S (P.root i),
@@ -239,8 +247,8 @@ variable {ι κ R : Type*} (S : Type*) [Fintype κ] [CommRing R] [CommRing S] [A
   (P : RootPairing ι R (κ → R) (κ → R)) (hP : ∀ x y, P.toLinearMap x y = x ⬝ᵥ y)
   [FaithfulSMul R S] [IsDomain S] (b : P.Base)
 
-/-- **The base change of a base.** A base of `P` is a base of the base-changed pairing, supported
-on the same indices. -/
+/-- *The base change of a base.* A base of {lean}`P` is a base of the base-changed pairing,
+supported on the same indices. -/
 def rootPairingBaseChangeBase : (rootPairingBaseChange S P hP).Base where
   support := b.support
   linearIndepOn_root :=

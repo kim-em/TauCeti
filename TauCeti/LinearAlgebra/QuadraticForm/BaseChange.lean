@@ -17,28 +17,31 @@ import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of quadratic forms
 
 This file supplies the functorial API for extending quadratic spaces along a commutative algebra.
-The pure-tensor map also restricts to the polar kernel of a vector, so orthogonal parameters can
-be extended before passing to quotient spaces.
-It lifts isometries and isometric equivalences by extending their underlying linear maps, records
-the interaction with the additive operations on forms, compares direct and successive extension
-through a scalar tower, and proves that, over a ring in which `2` is invertible, nondegenerate
-forms remain nondegenerate under any free scalar extension (in particular over a field extension in
-characteristic not two), with no finiteness assumption. It also
-identifies the base change of a diagonal form with the diagonal form obtained by mapping its
-coefficients into the target algebra, extends orthogonal and special orthogonal automorphisms so a
-quadratic space's rational symmetries act on each scalar extension, and shows that extending scalars
-carries the reflection in a vector `v` to the reflection in `1 ⊗ₜ v`, so that a reflection
-factorization `τ_{v₀} ⋯ τ_{vₙ₋₁}` extends to the factorization `τ_{1 ⊗ v₀} ⋯ τ_{1 ⊗ vₙ₋₁}`. Base
-change also distributes over orthogonal sums, so an isometric equivalence with an orthogonal sum
-extends to one between the base changes. Finally, extending scalars carries a totally isotropic
-submodule to a totally isotropic submodule (`QuadraticMap.IsTotallyIsotropic.baseChange`).
+The pure-tensor map also restricts to the polar kernel of a vector, so orthogonal parameters can be
+extended before passing to quotient spaces. It lifts isometries and isometric equivalences by
+extending their underlying linear maps, records the interaction with the additive operations on
+forms, compares direct and successive extension through a scalar tower, and proves that, over a ring
+in which $`2` is invertible, nondegenerate forms remain nondegenerate under any free scalar
+extension (in particular over a field extension in characteristic not two), with no finiteness
+assumption. It also identifies the base change of a diagonal form with the diagonal form obtained by
+mapping its coefficients into the target algebra, extends orthogonal and special orthogonal
+automorphisms so a quadratic space's rational symmetries act on each scalar extension, and shows
+that extending scalars carries the reflection in a vector $`v` to the reflection in $`1 \otimes v`,
+so that a reflection factorization $`\tau_{v_0} \cdots \tau_{v_{n-1}}` extends to the factorization
+$`\tau_{1 \otimes v_0} \cdots \tau_{1 \otimes v_{n-1}}`. Base change also distributes over
+orthogonal sums, so an isometric equivalence with an orthogonal sum extends to one between the base
+changes. Finally, extending scalars carries a totally isotropic submodule to a totally isotropic
+submodule ({forward}`QuadraticMap.IsTotallyIsotropic.baseChange`).
 
-These results complement Mathlib's construction `QuadraticForm.baseChange` and its pure-tensor
+These results complement Mathlib's construction {name}`QuadraticForm.baseChange` and its pure-tensor
 evaluation theorem.  They allow localizations of a quadratic space to inherit maps, injective
 representations, isotropy, and regularity from the original space without choosing bases in each
 completion.
@@ -53,8 +56,8 @@ universe uR uA uM uN uP
 
 section CommSemiring
 
-/-- Two quadratic isometries out of `A ⊗[R] M` are equal if they agree on every pure tensor
-`1 ⊗ₜ[R] x`. -/
+/-- Two quadratic isometries out of $`A \otimes_{R} M` are equal if they agree on every pure tensor
+$`1 \otimes_{R} x`. -/
 theorem QuadraticMap.Isometry.baseChange_ext
     {R : Type uR} {A : Type uA} {M : Type uM} {N : Type uN} {P : Type uP}
     [CommSemiring R] [CommSemiring A] [Algebra R A]
@@ -81,8 +84,8 @@ variable {Q₃ : QuadraticForm R P}
 
 /-- Base change of an isometry of quadratic forms.
 
-Unlike `QuadraticMap.Isometry.tmul`, this construction is heterobasic: the original forms are
-over `R`, while their base changes are over the possibly different algebra `A`. -/
+Unlike the tensor product of isometries, this construction is heterobasic: the original forms are
+over {lean}`R`, while their base changes are over the possibly different algebra {lean}`A`. -/
 def QuadraticMap.Isometry.baseChange (f : Q₁ →qᵢ Q₂) (A : Type uA)
     [CommRing A] [Algebra R A] :
     Q₁.baseChange A →qᵢ Q₂.baseChange A where
@@ -238,14 +241,14 @@ theorem QuadraticMap.Represents.baseChange {Q : QuadraticForm R M} {a : R}
 
 namespace QuadraticForm
 
-/-- Extending scalars evaluates a quadratic form at `1 ⊗ₜ v` by applying the algebra map to
-its value at `v`. -/
+/-- Extending scalars evaluates a quadratic form at $`1 \otimes v` by applying the algebra map to
+its value at {lean}`v`. -/
 theorem baseChange_one_tmul (Q : QuadraticForm R M) (v : M) :
     Q.baseChange A (1 ⊗ₜ v) = algebraMap R A (Q v) := by
   rw [baseChange_tmul, mul_one, Algebra.smul_def, mul_one]
 
-/-- Extending scalars evaluates a quadratic form at the base change `1 ⊗ₜ b i` of a basis vector
-by applying the algebra map to its value at `b i`. -/
+/-- Extending scalars evaluates a quadratic form at the base change {lean}`(1 : A) ⊗ₜ[R] b i` of a
+basis vector by applying the algebra map to its value at {lean}`b i`. -/
 theorem baseChange_apply_basis_baseChange (Q : QuadraticForm R M) {ι : Type*}
     (b : Module.Basis ι R M) (i : ι) :
     Q.baseChange A (b.baseChange A i) = algebraMap R A (Q (b i)) := by
@@ -340,9 +343,9 @@ theorem baseChangeProd_symm_tmul (Q : QuadraticForm R M)
 
 end QuadraticForm
 
-/-- An isometric equivalence of `Q₃` with an orthogonal sum `Q₁.prod Q₂` extends to an isometric
-equivalence of the base change of `Q₃` with the orthogonal sum of the base changes: the base
-change of the equivalence, followed by `QuadraticForm.baseChangeProd`. -/
+/-- An isometric equivalence of {lean}`Q₃` with an orthogonal sum {lean}`Q₁.prod Q₂` extends to an
+isometric equivalence of the base change of {lean}`Q₃` with the orthogonal sum of the base changes:
+the base change of the equivalence, followed by {name}`QuadraticForm.baseChangeProd`. -/
 def QuadraticMap.IsometryEquiv.baseChangeProd (f : Q₃.IsometryEquiv (Q₁.prod Q₂))
     (A : Type uA) [CommRing A] [Algebra R A] :
     (Q₃.baseChange A).IsometryEquiv ((Q₁.baseChange A).prod (Q₂.baseChange A)) :=
@@ -394,7 +397,7 @@ theorem baseChange_smul (r : R) (Q : QuadraticForm R M) :
 
 /-- A quadratic form vanishes after a faithful scalar extension exactly when it vanishes.
 This is the quadratic-form analogue of Mathlib's
-`LinearMap.BilinForm.baseChange_eq_zero_iff`. -/
+{name}`LinearMap.BilinForm.baseChange_eq_zero_iff`. -/
 @[simp]
 theorem baseChange_eq_zero_iff [FaithfulSMul R A] {Q : QuadraticForm R M} :
     Q.baseChange A = 0 ↔ Q = 0 := by
@@ -415,8 +418,9 @@ theorem not_anisotropic_baseChange [FaithfulSMul R A] [Module.Flat R M]
   apply Module.Flat.tensorProduct_mk_injective R M A
   simpa using hzero
 
-/-- Extending scalars carries a totally isotropic submodule `W` to the totally isotropic submodule
-`W.baseChange A`, the `A`-span of the pure tensors `1 ⊗ₜ w` for `w ∈ W`. -/
+/-- Extending scalars carries a totally isotropic submodule {lean}`W` to the totally isotropic
+submodule {lean}`W.baseChange A`, the {lean}`A`-span of the pure tensors $`1 \otimes w` for
+$`w \in W`. -/
 theorem _root_.QuadraticMap.IsTotallyIsotropic.baseChange {Q : QuadraticForm R M}
     {W : Submodule R M} (hW : Q.IsTotallyIsotropic W) :
     (Q.baseChange A).IsTotallyIsotropic (W.baseChange A) := by
@@ -434,7 +438,7 @@ theorem exists_isUnit_baseChange {Q : QuadraticForm R M} (hQ : ∃ v, IsUnit (Q 
   hQ.imp' (1 ⊗ₜ ·) fun _ hv ↦ by
     simpa [baseChange_tmul, Algebra.smul_def] using hv.map (algebraMap R A)
 
-/-- Over a ring in which `2` is invertible, a nondegenerate quadratic form stays nondegenerate
+/-- Over a ring in which $`2` is invertible, a nondegenerate quadratic form stays nondegenerate
 after any free scalar extension, with no finiteness assumption on the module; in particular after
 any extension of a base field of characteristic not two. -/
 theorem Nondegenerate.baseChange [Module.Free R A] {Q : QuadraticForm R M}
@@ -467,11 +471,11 @@ section OrthogonalGroup
 
 open TauCeti.QuadraticMap
 
-/-! ### Orthogonal groups -/
+/-! ## Orthogonal groups -/
 
-/-- Extending scalars carries an orthogonal automorphism of `Q` to an orthogonal automorphism of
-`Q.baseChange A`.  Over a field extension this is the map that compares the rational and local
-orthogonal groups. -/
+/-- Extending scalars carries an orthogonal automorphism of {lean}`Q` to an orthogonal automorphism
+of {lean}`Q.baseChange A`. Over a field extension this is the map that compares the rational and
+local orthogonal groups. -/
 noncomputable def TauCeti.QuadraticMap.orthogonalGroupBaseChange (Q : QuadraticForm R M) :
     orthogonalGroup Q →* orthogonalGroup (Q.baseChange A) where
   toFun g := ⟨LinearEquiv.baseChange R A M M (g : M ≃ₗ[R] M), by
@@ -499,7 +503,8 @@ theorem TauCeti.QuadraticMap.coe_orthogonalGroupBaseChange (Q : QuadraticForm R 
 
 /-- The identification of quadratic and polar-bilinear orthogonal groups commutes with scalar
 extension. The equality is stated on the underlying linear equivalences because
-`QuadraticForm.polarBilin_baseChange` identifies the two target bilinear forms propositionally. -/
+{name}`QuadraticForm.polarBilin_baseChange` identifies the two target bilinear forms
+propositionally. -/
 theorem TauCeti.QuadraticMap.coe_orthogonalGroupEquivIsometryGroupPolarBilin_baseChange
     (Q : QuadraticForm R M) (g : orthogonalGroup Q) :
     letI : Invertible (2 : A) :=
@@ -608,7 +613,8 @@ theorem TauCeti.QuadraticMap.specialOrthogonalGroupBaseChange_to_orthogonalGroup
         (Subgroup.inclusion (specialOrthogonalGroup_le_orthogonalGroup Q) g) := by
   rfl
 
-/-- Base change commutes with the inclusion `SO(Q) →* O(Q)`. -/
+/-- Base change commutes with the inclusion of $`\operatorname{SO}(Q)` into $`\operatorname{O}(Q)`.
+-/
 @[simp]
 theorem TauCeti.QuadraticMap.specialOrthogonalToOrthogonal_specialOrthogonalGroupBaseChange
     [Module.Free R M] [Module.Finite R M] (Q : QuadraticForm R M) (g : specialOrthogonalGroup Q) :
@@ -674,16 +680,16 @@ theorem TauCeti.QuadraticMap.specialOrthogonalGroupBaseChange_injective [Faithfu
   apply Subtype.ext
   exact congrArg (fun x : orthogonalGroup Q => (x : M ≃ₗ[R] M)) hO
 
-/-- If `Q v` is invertible, then so is the value `algebraMap R A (Q v)` of `Q.baseChange A` at
-`1 ⊗ₜ v`. -/
+/-- If {lean}`Q v` is invertible, then so is the value {lean}`algebraMap R A (Q v)` of
+{lean}`Q.baseChange A` at $`1 \otimes v`. -/
 instance TauCeti.QuadraticMap.invertibleBaseChangeOneTmul (Q : QuadraticForm R M) (v : M)
     [Invertible (Q v)] :
     Invertible (Q.baseChange A (1 ⊗ₜ v)) :=
   (Invertible.map (algebraMap R A) (Q v)).copy _ (by
     rw [Q.baseChange_one_tmul])
 
-/-- Extending scalars carries the reflection in `v` to the reflection in `1 ⊗ₜ v`: the base change
-of `τ_v` is `τ_{1 ⊗ v}` for `Q.baseChange A`. -/
+/-- Extending scalars carries the reflection in {lean}`v` to the reflection in $`1 \otimes v`: the
+base change of $`\tau_v` is $`\tau_{1 \otimes v}` for {lean}`Q.baseChange A`. -/
 theorem TauCeti.QuadraticMap.reflection_baseChange (Q : QuadraticForm R M) (v : M)
     [Invertible (Q v)] [Invertible (Q.baseChange A (1 ⊗ₜ v))] :
     reflection (Q.baseChange A) (1 ⊗ₜ v) = LinearEquiv.baseChange R A M M (reflection Q v) := by
@@ -699,8 +705,8 @@ theorem TauCeti.QuadraticMap.reflection_baseChange (Q : QuadraticForm R M) (v : 
     simp [TensorProduct.tmul_sub, TensorProduct.smul_tmul', Algebra.smul_def, mul_assoc]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- Extending scalars carries the orthogonal reflection in `v` to the orthogonal reflection in
-`1 ⊗ₜ v`, as elements of the orthogonal group of `Q.baseChange A`. -/
+/-- Extending scalars carries the orthogonal reflection in {lean}`v` to the orthogonal reflection in
+$`1 \otimes v`, as elements of the orthogonal group of {lean}`Q.baseChange A`. -/
 @[simp]
 theorem TauCeti.QuadraticMap.orthogonalGroupBaseChange_reflectionOrthogonal
     (Q : QuadraticForm R M) (v : M) [Invertible (Q v)] :
@@ -710,10 +716,10 @@ theorem TauCeti.QuadraticMap.orthogonalGroupBaseChange_reflectionOrthogonal
     rw [coe_orthogonalGroupBaseChange, coe_reflectionOrthogonal, coe_reflectionOrthogonal,
       reflection_baseChange]
 
-/-- **Reflection factorizations extend scalars.** If `g = τ_{v₀} ⋯ τ_{vₙ₋₁}` is a product of
-reflections of `Q`, then its scalar extension is the product of the reflections of
-`Q.baseChange A` in the vectors `1 ⊗ₜ vᵢ`, in the same order. Applied to the completions of a
-number field, a global reflection factorization localizes to one at every place. -/
+/-- *Reflection factorizations extend scalars.* If $`g = \tau_{v_0} \cdots \tau_{v_{n-1}}` is a
+product of reflections of {lean}`Q`, then its scalar extension is the product of the reflections of
+{lean}`Q.baseChange A` in the vectors $`1 \otimes v_i`, in the same order. Applied to the
+completions of a number field, a global reflection factorization localizes to one at every place. -/
 theorem TauCeti.QuadraticMap.orthogonalGroupBaseChange_prod_ofFn_reflectionOrthogonal
     (Q : QuadraticForm R M) {n : ℕ} (v : Fin n → M) [∀ i, Invertible (Q (v i))] :
     orthogonalGroupBaseChange (A := A) Q (List.ofFn fun i ↦ reflectionOrthogonal Q (v i)).prod =
@@ -738,7 +744,7 @@ namespace QuadraticForm
 /-- Direct base change through a scalar tower is isometric to successive base change.
 
 The underlying linear equivalence is the inverse of Mathlib's canonical cancellation
-`B ⊗[A] (A ⊗[R] M) ≃ B ⊗[R] M`. -/
+$`B \otimes_{A} (A \otimes_{R} M) \simeq B \otimes_{R} M`. -/
 def baseChangeBaseChange (Q : QuadraticForm R M) :
     letI : Invertible (2 : A) :=
       (Invertible.map (algebraMap R A) 2).copy 2 (map_ofNat _ _).symm
@@ -868,9 +874,10 @@ theorem Nondegenerate.of_baseChange [Invertible (2 : K)]
   exact LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange L
     (QuadraticMap.associated Q) (Module.Free.chooseBasis K V) h
 
-/-- On a space of dimension at most one, a quadratic form is anisotropic exactly when its
-extension to a nontrivial ring without zero divisors is anisotropic.  Dimension one is sharp:
-`⟨1, 1⟩` over `ℚ` is anisotropic, while its extension to `ℂ` is not. -/
+/-- On a space of dimension at most one, a quadratic form is anisotropic exactly when its extension
+to a nontrivial ring without zero divisors is anisotropic. Dimension one is sharp:
+$`\langle1, 1\rangle` over $`\mathbb{Q}` is anisotropic, while its extension to $`\mathbb{C}` is
+not. -/
 @[simp]
 theorem anisotropic_baseChange_iff_of_finrank_le_one [Invertible (2 : K)]
     {A : Type*} [CommRing A] [Nontrivial A] [NoZeroDivisors A] [Algebra K A]
@@ -900,7 +907,7 @@ open QuadraticMap TauCeti.QuadraticMap
 variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M] [Invertible (2 : R)]
 
-/-- Pure tensors carry the orthogonal kernel of `u` into that of `1 ⊗ u`. -/
+/-- Pure tensors carry the orthogonal kernel of {lean}`u` into that of $`1 \otimes u`. -/
 def TauCeti.QuadraticMap.polarKernelBaseChange (Q : QuadraticForm R M) (u : M) :
     LinearMap.ker (Q.polarBilin u) →ₛₗ[algebraMap R A]
       LinearMap.ker ((Q.baseChange A).polarBilin (1 ⊗ₜ[R] u)) where

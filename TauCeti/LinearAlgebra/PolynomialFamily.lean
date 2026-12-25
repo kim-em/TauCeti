@@ -10,53 +10,56 @@ public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.RingTheory.Polynomial.ContentIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of vectors and operators depending polynomially on a parameter
 
-A family `c ↦ ∑ m < d, c ^ m • u m` of vectors of a module, or of linear maps between modules, is
-the general shape of a family depending polynomially on a scalar parameter. This file proves the
-two statements such a family is used through.
+A family $`c \mapsto \sum_{m < d} c^m \cdot u(m)` of vectors of a module, or of linear maps between
+modules, is the general shape of a family depending polynomially on a scalar parameter. This file
+proves the two statements such a family is used through.
 
-*Recovering the coefficients.* Let `R` be an infinite integral domain and `M` a torsion-free
-`R`-module. Then the coefficients of a power sum in `M` are determined by its values: if
-`∑ m < d, c ^ m • u m = 0` for every `c : R`, then `u m = 0` for every `m < d`
-(`TauCeti.eq_zero_of_forall_sum_range_pow_smul_eq_zero`), and two power sums of the same length
-that agree at every `c : R` have the same coefficients below that length
-(`TauCeti.eq_of_forall_sum_range_pow_smul_eq`). Neither hypothesis can be dropped. Over the
-finite field `𝔽₂` the functions `c ↦ c` and `c ↦ c ^ 2` agree. In the `ℤ`-module `ℤ/2`, which
-has torsion, `c ↦ c • 1` and `c ↦ c ^ 2 • 1` agree.
-Over an arbitrary commutative ring the values still determine the coefficients up to the
-Vandermonde determinant of the evaluation points, by Cramer's rule
-(`TauCeti.det_vandermonde_smul_eq_sum_adjugate_smul`). For instance, if the points and the values
-lie in a subring `S`, then the determinant times each coefficient lies in `S`. If the pairwise
-differences of the points are units, so is the determinant, and the values at the points of a
-polynomial of smaller degree generate its content ideal, the ideal of its coefficients
-(`Polynomial.span_eval_eq_contentIdeal_of_natDegree_lt`).
+_Recovering the coefficients._ Let $`R` be an infinite integral domain and $`M` a torsion-free
+$`R`-module. Then the coefficients of a power sum in $`M` are determined by its values: if
+$`\sum_{m < d} c^m \cdot u(m) = 0` for every $`c : R`, then $`u(m) = 0` for every $`m < d`
+({forward}`TauCeti.eq_zero_of_forall_sum_range_pow_smul_eq_zero`), and two power sums of the same
+length that agree at every $`c : R` have the same coefficients below that length
+({forward}`TauCeti.eq_of_forall_sum_range_pow_smul_eq`). Neither hypothesis can be dropped. Over the
+finite field $`\mathbb{F}_2` the functions $`c \mapsto c` and $`c \mapsto c^2` agree. In the
+$`\mathbb{Z}`-module $`\mathbb{Z}/2`, which has torsion, $`c \mapsto c \cdot 1` and
+$`c \mapsto c^2 \cdot 1` agree. Over an arbitrary commutative ring the values still determine the
+coefficients up to the Vandermonde determinant of the evaluation points, by Cramer's rule
+({forward}`TauCeti.det_vandermonde_smul_eq_sum_adjugate_smul`). For instance, if the points and the
+values lie in a subring $`S`, then the determinant times each coefficient lies in $`S`. If the
+pairwise differences of the points are units, so is the determinant, and the values at the points of
+a polynomial of smaller degree generate its content ideal, the ideal of its coefficients
+({forward}`Polynomial.span_eval_eq_contentIdeal_of_natDegree_lt`).
 
-*Producing the coefficients.* Conversely, let `K` be a commutative semiring and `f c` a family
-of `K`-linear maps between modules with finite bases. If every matrix entry of `f c` against
-these bases is a fixed polynomial evaluated at `c`, then `f` is such a power sum: there are a
-length `d` and linear maps `A m` with `f c = ∑ m < d, c ^ m • A m` for every `c : K`
-(`Module.Basis.exists_forall_eq_sum_pow_smul_of_toMatrix_eq_eval`).
+_Producing the coefficients._ Conversely, let $`K` be a commutative semiring and $`f(c)` a family
+of $`K`-linear maps between modules with finite bases. If every matrix entry of $`f(c)` against
+these bases is a fixed polynomial evaluated at $`c`, then $`f` is such a power sum: there are a
+length $`d` and linear maps $`A(m)` with $`f(c) = \sum_{m < d} c^m \cdot A(m)` for every $`c : K`
+({forward}`Module.Basis.exists_forall_eq_sum_pow_smul_of_toMatrix_eq_eval`).
 
 Together they are how a representation of a matrix group whose matrix entries are polynomial
 functions is expanded along a one-parameter subgroup and its terms then identified.
 
 ## Main results
 
-* `TauCeti.det_vandermonde_smul_eq_sum_adjugate_smul`: over any commutative ring, the
-  Vandermonde determinant of `d` points times a coefficient of a power sum of length `d` is a
+* {forward}`TauCeti.det_vandermonde_smul_eq_sum_adjugate_smul`: over any commutative ring, the
+  Vandermonde determinant of $`d` points times a coefficient of a power sum of length $`d` is a
   linear combination of the values of the power sum at the points.
-* `Polynomial.span_eval_eq_contentIdeal_of_natDegree_lt`: the values of a polynomial at more points
-  than its degree, with unit pairwise differences, generate its content ideal.
-* `TauCeti.eq_zero_of_forall_sum_range_pow_smul_eq_zero`: the coefficients below `d` of an
-  identically vanishing power sum `∑ m < d, c ^ m • u m` are zero.
-* `TauCeti.eq_of_forall_sum_range_pow_smul_eq`: two power sums of length `d` agreeing at every
-  point have the same coefficients below `d`.
-* `TauCeti.mem_of_forall_sum_range_pow_smul_mem`: over a field, a subspace containing the values
-  of a power sum of length `d` at `d` distinct points contains its coefficients.
-* `Module.Basis.exists_forall_eq_sum_pow_smul_of_toMatrix_eq_eval`: a family of linear maps
+* {forward}`Polynomial.span_eval_eq_contentIdeal_of_natDegree_lt`: the values of a polynomial at
+  more points than its degree, with unit pairwise differences, generate its content ideal.
+* {forward}`TauCeti.eq_zero_of_forall_sum_range_pow_smul_eq_zero`: the coefficients below $`d` of an
+  identically vanishing power sum $`\sum_{m < d} c^m \cdot u(m)` are zero.
+* {forward}`TauCeti.eq_of_forall_sum_range_pow_smul_eq`: two power sums of length $`d` agreeing at
+  every point have the same coefficients below $`d`.
+* {forward}`TauCeti.mem_of_forall_sum_range_pow_smul_mem`: over a field, a subspace containing the
+  values of a power sum of length $`d` at $`d` distinct points contains its coefficients.
+* {forward}`Module.Basis.exists_forall_eq_sum_pow_smul_of_toMatrix_eq_eval`: a family of linear maps
   with polynomial matrix entries is a finite power sum of fixed linear maps.
 -/
 
@@ -70,10 +73,10 @@ namespace TauCeti
 
 section Coefficients
 
-/-- **Cramer's rule for power sums.** Over any commutative ring, the Vandermonde determinant of
-`d` points `x i` times a coefficient `u m` of a power sum `c ↦ ∑ k < d, c ^ k • u k` is a fixed
-linear combination of the values of the power sum at the points, with coefficients the entries of
-the adjugate of the Vandermonde matrix. -/
+/-- *Cramer's rule for power sums.* Over any commutative ring, the Vandermonde determinant of
+{lean}`d` points $`x(i)` times a coefficient {lean}`u m` of a power sum
+$`c \mapsto \sum_{k < d} c^k \cdot u(k)` is a fixed linear combination of the values of the power
+sum at the points, with coefficients the entries of the adjugate of the Vandermonde matrix. -/
 theorem det_vandermonde_smul_eq_sum_adjugate_smul {R : Type u} [CommRing R] {M : Type v}
     [AddCommMonoid M] [Module R M] {d : ℕ} (x : Fin d → R) (u : ℕ → M) (m : Fin d) :
     (Matrix.vandermonde x).det • u m = ∑ i, (Matrix.vandermonde x).adjugate m i •
@@ -90,9 +93,9 @@ theorem det_vandermonde_smul_eq_sum_adjugate_smul {R : Type u} [CommRing R] {M :
 variable {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {M : Type v} [AddCommMonoid M]
   [Module R M] [Module.IsTorsionFree R M]
 
-/-- **A power sum with vector coefficients that vanishes identically has zero coefficients.**
-Let `R` be an infinite integral domain and `M` a torsion-free `R`-module. If
-`∑ m < d, c ^ m • u m = 0` for every `c : R`, then `u m = 0` for every `m < d`. -/
+/-- *A power sum with vector coefficients that vanishes identically has zero coefficients.*
+Let {lean}`R` be an infinite integral domain and {lean}`M` a torsion-free {lean}`R`-module. If
+$`\sum_{m < d} c^m \cdot u(m) = 0` for every $`c : R`, then {lean}`u m = 0` for every $`m < d`. -/
 theorem eq_zero_of_forall_sum_range_pow_smul_eq_zero {d : ℕ} {u : ℕ → M}
     (h : ∀ c : R, ∑ m ∈ Finset.range d, c ^ m • u m = 0) {m : ℕ} (hm : m < d) : u m = 0 := by
   -- Evaluating at `d` distinct points and applying Cramer's rule gives `det V • u m = 0` for
@@ -103,10 +106,10 @@ theorem eq_zero_of_forall_sum_range_pow_smul_eq_zero {d : ℕ} {u : ℕ → M}
   rw [← smul_eq_zero_iff_right hV]
   simpa [x, h] using det_vandermonde_smul_eq_sum_adjugate_smul x u ⟨m, hm⟩
 
-/-- **Two power sums with vector coefficients that agree at every point have the same
-coefficients.** Let `R` be an infinite integral domain and `M` a torsion-free `R`-module. If
-`∑ m < d, c ^ m • u m = ∑ m < d, c ^ m • v m` for every `c : R`, then `u m = v m` for every
-`m < d`. -/
+/-- *Two power sums with vector coefficients that agree at every point have the same coefficients.*
+Let {lean}`R` be an infinite integral domain and {lean}`M` a torsion-free {lean}`R`-module. If
+$`\sum_{m < d} c^m \cdot u(m) = \sum_{m < d} c^m \cdot v(m)` for every $`c : R`, then
+{lean}`u m = v m` for every $`m < d`. -/
 theorem eq_of_forall_sum_range_pow_smul_eq {d : ℕ} {u v : ℕ → M}
     (h : ∀ c : R, ∑ m ∈ Finset.range d, c ^ m • u m = ∑ m ∈ Finset.range d, c ^ m • v m)
     {m : ℕ} (hm : m < d) : u m = v m := by
@@ -119,11 +122,11 @@ theorem eq_of_forall_sum_range_pow_smul_eq {d : ℕ} {u v : ℕ → M}
     det_vandermonde_smul_eq_sum_adjugate_smul x v ⟨m, hm⟩]
   simp only [h]
 
-/-- **The coefficients of a power sum lie in every subspace containing enough of its values.**
-Over a field `K`, if the values `∑ k < d, x i ^ k • u k` of a power sum at `d` distinct points
-`x i` lie in a subspace `W`, then so does every coefficient `u m` with `m < d`. Unlike
-`TauCeti.eq_zero_of_forall_sum_range_pow_smul_eq_zero`, only `d` values are used, so this applies
-over a finite field with at least `d` elements. -/
+/-- *The coefficients of a power sum lie in every subspace containing enough of its values.* Over a
+field {lean}`K`, if the values $`\sum_{k < d} x(i)^k \cdot u(k)` of a power sum at {lean}`d`
+distinct points $`x(i)` lie in a subspace {lean}`W`, then so does every coefficient {lean}`u m` with
+$`m < d`. Unlike {name}`TauCeti.eq_zero_of_forall_sum_range_pow_smul_eq_zero`, only {lean}`d` values
+are used, so this applies over a finite field with at least {lean}`d` elements. -/
 theorem mem_of_forall_sum_range_pow_smul_mem {K : Type u} [Field K] {M : Type v}
     [AddCommGroup M] [Module K M] (W : Submodule K M) {d : ℕ} {x : Fin d → K}
     (hx : Function.Injective x) {u : ℕ → M}
@@ -141,9 +144,9 @@ end TauCeti
 -- through dot notation.
 namespace Polynomial
 
-/-- If a polynomial `P` has degree less than `N`, and `N` points `x i` have pairwise differences
-that are units, then the values `P (x i)` generate the content ideal of `P`, the ideal generated
-by its coefficients. -/
+/-- If a polynomial {lean}`P` has degree less than {lean}`N`, and {lean}`N` points $`x(i)` have
+pairwise differences that are units, then the values $`P(x(i))` generate the content ideal of
+{lean}`P`, the ideal generated by its coefficients. -/
 theorem span_eval_eq_contentIdeal_of_natDegree_lt {R : Type u} [CommRing R] (P : R[X]) {N : ℕ}
     (hP : P.natDegree < N) {x : Fin N → R} (hx : Pairwise fun i j ↦ IsUnit (x i - x j)) :
     Ideal.span (Set.range fun i ↦ P.eval (x i)) = P.contentIdeal := by
@@ -173,11 +176,12 @@ end Polynomial
 -- through dot notation.
 namespace Module.Basis
 
-/-- **A family of linear maps whose matrix entries are polynomial in the parameter is a finite
-power sum of fixed linear maps.** Let `K` be a commutative semiring, `b` and `b'` finite bases of
-`V` and `W`, and `f : K → V →ₗ[K] W`. If the matrix of `f c` against `b` and `b'` has entries
-`(Q a a').eval c` for every `c : K`, then there are `d : ℕ` and linear maps `A m : V →ₗ[K] W`
-with `f c = ∑ m < d, c ^ m • A m` for every `c : K`. -/
+/-- *A family of linear maps whose matrix entries are polynomial in the parameter is a finite power
+sum of fixed linear maps.* Let {lean}`K` be a commutative semiring, {lean}`b` and {lean}`b'` finite
+bases of {lean}`V` and {lean}`W`, and {lean}`f : K → V →ₗ[K] W`. If the matrix of $`f(c)` against
+{lean}`b` and {lean}`b'` has entries {name}`Polynomial.eval` of $`Q(a, a')` at $`c` for every
+$`c : K`, then there are $`d : \mathbb{N}` and linear maps $`A(m)` in {lean}`V →ₗ[K] W` with
+$`f(c) = \sum_{m < d} c^m \cdot A(m)` for every $`c : K`. -/
 theorem exists_forall_eq_sum_pow_smul_of_toMatrix_eq_eval {K : Type u} [CommSemiring K]
     {V : Type v} {W : Type v'} [AddCommMonoid V] [Module K V] [AddCommMonoid W] [Module K W]
     {ι : Type w} {κ : Type w'} [Fintype ι] [Finite κ] [DecidableEq ι]

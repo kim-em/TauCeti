@@ -19,69 +19,76 @@ import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Nonsingular
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
 import TauCeti.RingTheory.Finite.ArtinSchreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Lagrangians and the absolute-trace Arf invariant over a finite field
 
-Let `k` be a finite field of characteristic two, viewed as an algebra over `ZMod 2`, and let `Q` be
-a finite-dimensional quadratic form over `k` with nondegenerate polar form. The absolute-trace Arf
-invariant `QuadraticMap.traceArf` detects quadratic Lagrangians: `Q` vanishes on a subspace of half
-the dimension of `V` exactly when `Q.traceArf = 0`. One direction is the Gauss-sum computation for
-a sum of hyperbolic planes. For the other, if `aᵢ = Q eᵢ` and `bᵢ = Q fᵢ` in a symplectic basis
-with some `a₀ = Q e₀ ≠ 0`, write `aᵢ = a₀ μᵢ ^ 2` and choose `z ^ 2 + z = ∑ aᵢ bᵢ` by the
-Artin--Schreier criterion `TauCeti.exists_sq_add_self_eq_iff_trace_eq_zero`; then the vectors
-`∑ Eᵢ eᵢ + t ∑ μᵢ fᵢ` with `∑ μᵢ Eᵢ = t z / a₀` form such a subspace. Applied to an orthogonal
-sum, two forms have equal invariants exactly when their orthogonal sum has such a quadratic
-Lagrangian.
+Let $`k` be a finite field of characteristic two, viewed as an algebra over {lean}`ZMod 2`, and let
+$`Q` be a finite-dimensional quadratic form over $`k` with nondegenerate polar form. The
+absolute-trace Arf invariant {name}`QuadraticMap.traceArf` detects quadratic Lagrangians: $`Q`
+vanishes on a subspace of half the dimension of $`V` exactly when $`\operatorname{traceArf}(Q) = 0`.
+One direction is the Gauss-sum computation for a sum of hyperbolic planes. For the other, if
+$`a_i = Q e_i` and $`b_i = Q f_i` in a symplectic basis with some $`a_0 = Q e_0 \ne 0`, write
+$`a_i = a_0 \mu_i^2` and choose $`z^2 + z = \sum_i a_i b_i` by the Artin--Schreier criterion
+{name}`TauCeti.exists_sq_add_self_eq_iff_trace_eq_zero`; then the vectors
+$`\sum_i E_i e_i + t \sum_i \mu_i f_i` with $`\sum_i \mu_i E_i = t z / a_0` form such a subspace.
+Applied to an orthogonal sum, two forms have equal invariants exactly when their orthogonal sum has
+such a quadratic Lagrangian.
 
 Forms with nondegenerate polar forms are classified by their dimension and Arf invariant (Arf's
-theorem): if `Q₁` and `Q₂` have the same invariant, then `Q₂ ⊥ Q₁` and `Q₂ ⊥ Q₂` are both sums of
-hyperbolic planes, and Witt cancellation removes `Q₂`. The odd-dimensional case, where there is no
-invariant, is `QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`.
+theorem): if $`Q_1` and $`Q_2` have the same invariant, then $`Q_2 \bot Q_1` and $`Q_2 \bot Q_2` are
+both sums of hyperbolic planes, and Witt cancellation removes $`Q_2`. The odd-dimensional case,
+where there is no invariant, is
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.FiniteField")}`QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`.
 
 The classification gives normal forms. A finite-dimensional form with nondegenerate polar form and
-trace Arf invariant `0` is isometric to an orthogonal sum of hyperbolic planes. Fix `a`, `b` with
-`Tr (a * b) = 1`. A form of dimension `2 * (m + 1)` has invariant `1` exactly when it is isometric
-to the plane `[a, b]` plus exactly `m` hyperbolic planes: the two forms have the same dimension and
-the same invariant, so Arf's theorem applies. Thus each finite-dimensional form with
-nondegenerate polar form is an orthogonal sum of hyperbolic planes and at most one anisotropic
-plane `[1, c]`.
+trace Arf invariant $`0` is isometric to an orthogonal sum of hyperbolic planes. Fix $`a`, $`b` with
+$`\operatorname{Tr} (a \cdot b) = 1`. A form of dimension $`2 \cdot (m + 1)` has invariant $`1`
+exactly when it is isometric to the plane $`[a, b]` plus exactly $`m` hyperbolic planes: the two
+forms have the same dimension and the same invariant, so Arf's theorem applies. Thus each
+finite-dimensional form with nondegenerate polar form is an orthogonal sum of hyperbolic planes and
+at most one anisotropic plane $`[1, c]`.
 
 ## Main results
 
-* `TauCeti.exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero`: an
-  orthogonal sum of binary forms `[aᵢ, bᵢ]` with `Tr (∑ aᵢ bᵢ) = 0` has a quadratic Lagrangian.
-* `QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq`:
-  `Q.traceArf = 0` exactly when `Q` vanishes on a subspace of half the dimension.
-* `QuadraticMap.traceArf_eq_zero_iff_equivalent_pi_binaryQuadraticForm_zero`,
-  `QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_finrank_eq`,
-  `QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_orthogonal_eq`: equivalently, `Q`
-  is a sum of hyperbolic planes, or has a totally isotropic subspace of dimension `m` in dimension
-  `2 * m`, or one equal to its own polar orthogonal complement.
-* `QuadraticMap.traceArf_eq_traceArf_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod`,
-  `QuadraticMap.trace_sum_mul_eq_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod`: two forms
-  have equal invariants, equivalently equal absolute traces of their symplectic-basis sums, exactly
-  when `Q₁.prod Q₂` vanishes on a subspace of half the dimension of `V₁ × V₂`.
-* `QuadraticMap.equivalent_iff_finrank_eq_and_traceArf_eq`: **Arf's theorem** over a finite field,
-  forms with nondegenerate polar forms are isometric exactly when they have the same dimension and
-  the same invariant.
-* `QuadraticMap.traceArf_eq_one_iff_equivalent_binaryQuadraticForm_prod_pi`: a form of
-  dimension `2 * (m + 1)` has invariant `1` exactly when it is isometric to `[a, b]` plus `m`
-  hyperbolic planes, for any `a`, `b` with `Tr (a * b) = 1`.
-* `QuadraticMap.exists_equivalent_pi_binaryQuadraticForm_zero_or_anisotropic_prod_pi`: a
-  nonsingular form is isometric to a sum of hyperbolic planes, or to an anisotropic plane `[1, c]`
+* {forward}`TauCeti.exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero`:
+  an orthogonal sum of binary forms $`[a_i, b_i]` with $`\operatorname{Tr}(\sum_i a_i b_i) = 0` has
+  a quadratic Lagrangian.
+* {forward}`QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq`:
+  $`\operatorname{traceArf}(Q) = 0` exactly when $`Q` vanishes on a subspace of half the dimension.
+* {forward}`QuadraticMap.traceArf_eq_zero_iff_equivalent_pi_binaryQuadraticForm_zero`,
+  {forward}`QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_finrank_eq`,
+  {forward}`QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_orthogonal_eq`:
+  equivalently, $`Q` is a sum of hyperbolic planes, or has a totally isotropic subspace of dimension
+  $`m` in dimension $`2 \cdot m`, or one equal to its own polar orthogonal complement.
+* {forward}`QuadraticMap.traceArf_eq_traceArf_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod`,
+  {forward}`QuadraticMap.trace_sum_mul_eq_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod`:
+  two forms have equal invariants, equivalently equal absolute traces of their symplectic-basis
+  sums, exactly when the product form {name}`QuadraticMap.prod` of $`Q_1` and $`Q_2` vanishes on a
+  subspace of half the dimension of $`V_1 \times V_2`.
+* {forward}`QuadraticMap.equivalent_iff_finrank_eq_and_traceArf_eq`: *Arf's theorem* over a finite
+  field, forms with nondegenerate polar forms are isometric exactly when they have the same
+  dimension and the same invariant.
+* {forward}`QuadraticMap.traceArf_eq_one_iff_equivalent_binaryQuadraticForm_prod_pi`: a form of
+  dimension $`2 \cdot (m + 1)` has invariant $`1` exactly when it is isometric to $`[a, b]` plus
+  $`m` hyperbolic planes, for any $`a`, $`b` with $`\operatorname{Tr} (a \cdot b) = 1`.
+* {forward}`QuadraticMap.exists_equivalent_pi_binaryQuadraticForm_zero_or_anisotropic_prod_pi`: a
+  nonsingular form is isometric to a sum of hyperbolic planes, or to an anisotropic plane $`[1, c]`
   plus hyperbolic planes.
 
 ## References
 
-* C. Arf, *Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)*, J.
-  Reine Angew. Math. **183** (1941), 148--167.
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* C. Arf, _Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)_, J.
+  Reine Angew. Math. *183* (1941), 148--167.
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §13.
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
   W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck--Witt groups of
   rings*, arXiv:2009.07225v4, Corollary 2.3.10 and Examples 2.3.13--2.3.14.
-* P. J. Cameron, *Projective and Polar Spaces*, second edition, Chapter 6, Theorem 6.7.
+* P. J. Cameron, _Projective and Polar Spaces_, second edition, Chapter 6, Theorem 6.7.
 -/
 
 public section
@@ -96,9 +103,10 @@ variable {k : Type*} [Field k] [Algebra (ZMod 2) k]
 
 omit [Algebra (ZMod 2) k] in
 /-- The vanishing behind the quadratic Lagrangian of
-`TauCeti.exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero`: if
-`a i = a₀ μ i ^ 2` and `z ^ 2 + z = ∑ i, a i * b i`, then the binary forms `[a i, b i]` vanish in
-total on the coordinates `(E i, t μ i)` whenever `∑ i, μ i * E i = t z / a₀`. -/
+{forward}`TauCeti.exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero`: if
+$`a i = a_0 \mu i^2` and {lean}`z ^ 2 + z = ∑ i, a i * b i`, then the binary forms $`[a(i), b(i)]`
+vanish in total on the coordinates $`(E i, t \mu i)` whenever {lean}`∑ i, μ i * E i = t * z / a₀`.
+-/
 private theorem sum_binaryQuadraticForm_eq_zero [CharP k 2] {ι : Type*} [Fintype ι]
     {a b μ E : ι → k} {a₀ t z : k} (ha₀ : a₀ ≠ 0) (hμ : ∀ i, a i = a₀ * μ i ^ 2)
     (hz : z ^ 2 + z = ∑ i, a i * b i) (hS : ∑ i, μ i * E i = t * (z / a₀)) :
@@ -121,10 +129,10 @@ private theorem sum_binaryQuadraticForm_eq_zero [CharP k 2] {ι : Type*} [Fintyp
         linear_combination (t ^ 2 * z ^ 2 * a₀⁻¹) * mul_inv_cancel₀ ha₀ +
           (t ^ 2 * (z ^ 2 + z) * a₀⁻¹) * CharTwo.two_eq_zero (R := k)
 
-/-- The case `a i₀ ≠ 0` of
-`TauCeti.exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero`. Writing
-`a i = a i₀ * μ i ^ 2` and `z ^ 2 + z = ∑ i, a i * b i`, the Lagrangian consists of the vectors
-with coordinates `(E i, t μ i)` such that `∑ i, μ i * E i = t z / a i₀`. -/
+/-- The case {lean}`a i₀ ≠ 0` of
+{forward}`TauCeti.exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero`.
+Writing $`a(i) = a(i_0) \cdot \mu(i)^2` and $`z^2 + z = \sum_i a(i) b(i)`, the Lagrangian consists
+of the vectors with coordinates $`(E i, t \mu i)` such that $`\sum_i \mu(i) E(i) = t z / a(i_0)`. -/
 private theorem exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_ne_zero [Finite k]
     {ι : Type*} [Fintype ι] (a b : ι → k)
     (h : Algebra.trace (ZMod 2) k (∑ i, a i * b i) = 0) {i₀ : ι} (ha₀ : a i₀ ≠ 0) :
@@ -170,9 +178,10 @@ private theorem exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_n
     rw [(Submodule.equivMapOfInjective g hg _).symm.finrank_eq]
     omega
 
-/-- **Quadratic Lagrangians of a sum of binary forms.** Over a finite field `k` of characteristic
-two, if the absolute trace of `∑ i, a i * b i` vanishes, then the orthogonal sum of the binary
-forms `binaryQuadraticForm k (a i) (b i)` vanishes on a subspace of dimension `Fintype.card ι`. -/
+/-- *Quadratic Lagrangians of a sum of binary forms.* Over a finite field {lean}`k` of
+characteristic two, if the absolute trace of {lean}`∑ i, a i * b i` vanishes, then the orthogonal
+sum of the binary forms $`\operatorname{binaryQuadraticForm}(k, a(i), b(i))` vanishes on a subspace
+of dimension {lean}`Fintype.card ι`. -/
 theorem exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_of_trace_eq_zero [Finite k]
     {ι : Type*} [Fintype ι] (a b : ι → k)
     (h : Algebra.trace (ZMod 2) k (∑ i, a i * b i) = 0) :
@@ -197,9 +206,10 @@ variable {k : Type*} [Field k] [Finite k] [Algebra (ZMod 2) k]
   {V V₁ V₂ : Type*} [AddCommGroup V] [Module k V]
   [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂] [Module k V₂]
 
-/-- **The absolute-trace Arf invariant detects quadratic Lagrangians.** Over a finite field `k` of
-characteristic two, a finite-dimensional quadratic form `Q` with nondegenerate polar form has
-`Q.traceArf = 0` if and only if `Q` vanishes on a subspace of half the dimension of `V`. -/
+/-- *The absolute-trace Arf invariant detects quadratic Lagrangians.* Over a finite field {lean}`k`
+of characteristic two, a finite-dimensional quadratic form {lean}`Q` with nondegenerate polar form
+has {lean}`Q.traceArf = 0` if and only if {lean}`Q` vanishes on a subspace of half the dimension of
+{lean}`V`. -/
 theorem traceArf_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq [FiniteDimensional k V]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) :
     Q.traceArf = 0 ↔
@@ -222,10 +232,10 @@ theorem traceArf_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq [Finit
         hQ hdim).mpr ⟨U, hU, hU2⟩
     exact hequiv.traceArf_eq.trans traceArf_pi_binaryQuadraticForm_zero
 
-/-- **Hyperbolic normal form (`Q.traceArf = 0`).** Over a finite field `k` of characteristic two,
-a finite-dimensional quadratic form `Q` of dimension `2 * m` with nondegenerate polar form has
-`Q.traceArf = 0` if and only if it is isometric to the orthogonal sum of `m` hyperbolic planes
-`binaryQuadraticForm k 0 0`. -/
+/-- *Hyperbolic normal form ({lean}`Q.traceArf = 0`).* Over a finite field {lean}`k` of
+characteristic two, a finite-dimensional quadratic form {lean}`Q` of dimension $`2 \cdot m` with
+nondegenerate polar form has {lean}`Q.traceArf = 0` if and only if it is isometric to the orthogonal
+sum of {lean}`m` hyperbolic planes {lean}`binaryQuadraticForm k 0 0`. -/
 theorem traceArf_eq_zero_iff_equivalent_pi_binaryQuadraticForm_zero [FiniteDimensional k V]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ}
     (hdim : Module.finrank k V = 2 * m) :
@@ -235,10 +245,10 @@ theorem traceArf_eq_zero_iff_equivalent_pi_binaryQuadraticForm_zero [FiniteDimen
     equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq hQ
       hdim]
 
-/-- **Quadratic Lagrangian criterion for `Q.traceArf = 0` (fixed half-dimension `m`).** Over a
-finite field `k` of characteristic two, a finite-dimensional quadratic form `Q` of dimension
-`2 * m` with nondegenerate polar form has `Q.traceArf = 0` if and only if `V` contains an
-`m`-dimensional `Q`-totally-isotropic subspace. -/
+/-- *Quadratic Lagrangian criterion for {lean}`Q.traceArf = 0` (fixed half-dimension {lean}`m`).*
+Over a finite field {lean}`k` of characteristic two, a finite-dimensional quadratic form {lean}`Q`
+of dimension $`2 \cdot m` with nondegenerate polar form has {lean}`Q.traceArf = 0` if and only if
+{lean}`V` contains an {lean}`m`-dimensional {lean}`Q`-totally-isotropic subspace. -/
 theorem traceArf_eq_zero_iff_exists_isTotallyIsotropic_finrank_eq [FiniteDimensional k V]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ}
     (hdim : Module.finrank k V = 2 * m) :
@@ -247,10 +257,10 @@ theorem traceArf_eq_zero_iff_exists_isTotallyIsotropic_finrank_eq [FiniteDimensi
   rw [traceArf_eq_zero_iff_equivalent_pi_binaryQuadraticForm_zero hQ hdim,
     equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_finrank_eq hQ hdim]
 
-/-- **Quadratic Lagrangian criterion for `Q.traceArf = 0` (self-orthogonal form).** Over a finite
-field `k` of characteristic two, a finite-dimensional quadratic form `Q` with nondegenerate polar
-form has `Q.traceArf = 0` if and only if `V` contains a `Q`-totally-isotropic subspace equal to its
-own `Q.polarBilin`-orthogonal complement. -/
+/-- *Quadratic Lagrangian criterion for {lean}`Q.traceArf = 0` (self-orthogonal form).* Over a
+finite field {lean}`k` of characteristic two, a finite-dimensional quadratic form {lean}`Q` with
+nondegenerate polar form has {lean}`Q.traceArf = 0` if and only if {lean}`V` contains a
+{lean}`Q`-totally-isotropic subspace equal to its own {lean}`Q.polarBilin`-orthogonal complement. -/
 theorem traceArf_eq_zero_iff_exists_isTotallyIsotropic_orthogonal_eq [FiniteDimensional k V]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) :
     Q.traceArf = 0 ↔
@@ -261,10 +271,10 @@ theorem traceArf_eq_zero_iff_exists_isTotallyIsotropic_orthogonal_eq [FiniteDime
   rw [traceArf_eq_zero_iff_equivalent_pi_binaryQuadraticForm_zero hQ hdim,
     equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_orthogonal_eq hQ hdim]
 
-/-- **Classification by the absolute-trace Arf invariant.** Over a finite field `k` of
+/-- *Classification by the absolute-trace Arf invariant.* Over a finite field {lean}`k` of
 characteristic two, two finite-dimensional quadratic forms with nondegenerate polar forms have the
-same absolute-trace Arf invariant if and only if their orthogonal sum `Q₁.prod Q₂` vanishes on a
-subspace of half the dimension of `V₁ × V₂`. -/
+same absolute-trace Arf invariant if and only if their orthogonal sum {lean}`Q₁.prod Q₂` vanishes on
+a subspace of half the dimension of $`V_1 \times V_2`. -/
 theorem traceArf_eq_traceArf_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod
     [FiniteDimensional k V₁] [FiniteDimensional k V₂]
     {Q₁ : QuadraticForm k V₁} {Q₂ : QuadraticForm k V₂}
@@ -276,13 +286,14 @@ theorem traceArf_eq_traceArf_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_pr
       (nondegenerate_polarBilin_prod_iff.mpr ⟨hQ₁, hQ₂⟩),
     traceArf_prod hQ₁ hQ₂, add_eq_zero_iff_eq_neg, CharTwo.neg_eq]
 
-/-- **Arf trace classification in symplectic bases.** Let `k` be a finite field of characteristic
-two, and let `Q₁`, `Q₂` be quadratic forms with symplectic bases `b₁`, `b₂` of their polar forms,
-of `Fintype.card ι` and `Fintype.card κ` pairs. The absolute traces of the symplectic-basis sums
-`∑ i, Q₁ (b₁ (Sum.inl i)) * Q₁ (b₁ (Sum.inr i))` and
-`∑ j, Q₂ (b₂ (Sum.inl j)) * Q₂ (b₂ (Sum.inr j))` agree if and only if `Q₁.prod Q₂` vanishes on
-a subspace `L` with
-`2 * Module.finrank k L = Module.finrank k (V₁ × V₂)`. -/
+/-- *Arf trace classification in symplectic bases.* Let {lean}`k` be a finite field of
+characteristic two, and let {lean}`Q₁`, {lean}`Q₂` be quadratic forms with symplectic bases
+{lean}`b₁`, {lean}`b₂` of their polar forms, of {lean}`Fintype.card ι` and {lean}`Fintype.card κ`
+pairs. The absolute traces of the symplectic-basis sums
+{lean}`∑ i, Q₁ (b₁ (Sum.inl i)) * Q₁ (b₁ (Sum.inr i))` and
+{lean}`∑ j, Q₂ (b₂ (Sum.inl j)) * Q₂ (b₂ (Sum.inr j))` agree if and only if {lean}`Q₁.prod Q₂`
+vanishes on a subspace $`L` with
+$`2 \cdot \operatorname{finrank}_k(L) = \operatorname{finrank}_k(V_1 \times V_2)`. -/
 theorem trace_sum_mul_eq_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (Q₁ : QuadraticForm k V₁) (Q₂ : QuadraticForm k V₂)
@@ -301,10 +312,11 @@ theorem trace_sum_mul_eq_iff_exists_isTotallyIsotropic_two_mul_finrank_eq_prod
     (LinearMap.BilinForm.nondegenerate_of_toMatrix_eq_J hb₁)
     (LinearMap.BilinForm.nondegenerate_of_toMatrix_eq_J hb₂)
 
-/-- **Arf's theorem over a finite field.** Over a finite field `k` of characteristic two, two
+/-- *Arf's theorem over a finite field.* Over a finite field {lean}`k` of characteristic two, two
 finite-dimensional quadratic forms with nondegenerate polar forms are isometric if and only if they
-have the same dimension and the same absolute-trace Arf invariant. Over `ZMod 2` this is
-`QuadraticMap.equivalent_iff_finrank_eq_and_arf_eq`. -/
+have the same dimension and the same absolute-trace Arf invariant. Over {lean}`ZMod 2` this is
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Arf.Classification")}`QuadraticMap.equivalent_iff_finrank_eq_and_arf_eq`.
+-/
 theorem equivalent_iff_finrank_eq_and_traceArf_eq [FiniteDimensional k V₁]
     [FiniteDimensional k V₂] {Q₁ : QuadraticForm k V₁} {Q₂ : QuadraticForm k V₂}
     (hQ₁ : Q₁.polarBilin.Nondegenerate) (hQ₂ : Q₂.polarBilin.Nondegenerate) :
@@ -326,10 +338,10 @@ section NormalForm
 variable {k : Type*} [Field k] [Algebra (ZMod 2) k]
   {V : Type*} [AddCommGroup V] [Module k V]
 
-/-- Over a field `k` of characteristic two, fix `a b : k` with `Tr (a * b) = 1`; such `a`, `b`
-exist only when `k` is finite. A quadratic form on a space of dimension `2 * (m + 1)` has
-absolute-trace Arf invariant `1` if and only if it is isometric to the plane `[a, b]` plus `m`
-hyperbolic planes. -/
+/-- Over a field {lean}`k` of characteristic two, fix {lean}`a`, {lean}`b` in {lean}`k` with
+$`\operatorname{Tr} (a \cdot b) = 1`; such {lean}`a`, {lean}`b` exist only when {lean}`k` is finite.
+A quadratic form on a space of dimension $`2 \cdot (m + 1)` has absolute-trace Arf invariant $`1` if
+and only if it is isometric to the plane $`[a, b]` plus {lean}`m` hyperbolic planes. -/
 theorem traceArf_eq_one_iff_equivalent_binaryQuadraticForm_prod_pi
     {Q : QuadraticForm k V} {m : ℕ} (hdim : Module.finrank k V = 2 * (m + 1)) {a b : k}
     (hab : Algebra.trace (ZMod 2) k (a * b) = 1) :
@@ -356,9 +368,9 @@ theorem traceArf_eq_one_iff_equivalent_binaryQuadraticForm_prod_pi
     (n := m * 2) (by rw [rank_fun_eq_lift_mul, rank_fin_fun]; simp)]
   ring
 
-/-- **Hyperbolic planes and at most one anisotropic plane.** Over a finite field `k` of
+/-- *Hyperbolic planes and at most one anisotropic plane.* Over a finite field {lean}`k` of
 characteristic two, a finite-dimensional quadratic form with nondegenerate polar form is
-isometric to a sum of hyperbolic planes, or to an anisotropic plane `[1, c]` plus hyperbolic
+isometric to a sum of hyperbolic planes, or to an anisotropic plane $`[1, c]` plus hyperbolic
 planes. -/
 theorem exists_equivalent_pi_binaryQuadraticForm_zero_or_anisotropic_prod_pi [Finite k]
     [FiniteDimensional k V] {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) :

@@ -11,61 +11,66 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 import TauCeti.LinearAlgebra.SesquilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization of curvature-type tensors
 
-Let `T(x, y, z, w)` be a quadrilinear map from a module `M` to a module `N` which is
+Let $`T(x, y, z, w)` be a quadrilinear map from a module $`M` to a module $`N` which is
 antisymmetric in its first pair and in its last pair of arguments and satisfies the first Bianchi
-identity `T(x, y, z, w) + T(y, z, x, w) + T(z, x, y, w) = 0`. These are the algebraic symmetries
-of a Riemann curvature tensor `Rm(x, y, z, w) = ⟨R(x, y)z, w⟩`. The values `T(x, y, y, x)`, which
-for a Riemann curvature tensor are the numerators of the sectional curvatures, determine `6 • T`,
-and hence `T` itself whenever multiplication by `6` is injective on `N`. Explicitly,
-writing `k(x, y) = T(x, y, y, x)`,
+identity $`T(x, y, z, w) + T(y, z, x, w) + T(z, x, y, w) = 0`. These are the algebraic symmetries of
+a Riemann curvature tensor $`\operatorname{Rm}(x, y, z, w) = \langle R(x, y)z, w \rangle`. The
+values $`T(x, y, y, x)`, which for a Riemann curvature tensor are the numerators of the sectional
+curvatures, determine $`6 \cdot T`, and hence $`T` itself whenever multiplication by $`6` is
+injective on $`N`. Explicitly, writing $`k(x, y) = T(x, y, y, x)`,
 
-`6 • T(x, y, z, w) = k(x + w, y + z) - k(x + z, y + w) - k(x, y + z) - k(w, y + z)`
-`    + k(x, y + w) + k(z, y + w) - k(x + w, y) + k(x + z, y) - k(x + w, z) + k(x + z, w)`
-`    + k(w, y) - k(z, y) + k(x, z) - k(x, w)`.
+$`6 \cdot T(x, y, z, w) = k(x + w, y + z) - k(x + z, y + w) - k(x, y + z) - k(w, y + z)`
+$`+ k(x, y + w) + k(z, y + w) - k(x + w, y) + k(x + z, y) - k(x + w, z) + k(x + z, w)`
+$`+ k(w, y) - k(z, y) + k(x, z) - k(x, w)`.
 
-This identity holds over every commutative semiring of scalars and for values in every module
-that is an additive group. When multiplication by `6` is injective on the values, it can be
-cancelled, so two such tensors with the same values `T(x, y, y, x)` are equal. When `6 ≠ 0` in
-the scalars and unequal scalars act differently on every nonzero value, as over an integral domain
-with torsion-free values, it is enough to compare these values on linearly independent pairs, since
-both sides vanish on dependent pairs by `LinearMap.IsAlt.eq_zero_of_not_linearIndependent`. Over
-a field, the linearly independent pairs are the pairs spanning a plane, and this is how the
-sectional curvatures of a Riemannian manifold determine its curvature tensor.
+This identity holds over every commutative semiring of scalars and for values in every module that
+is an additive group. When multiplication by $`6` is injective on the values, it can be cancelled,
+so two such tensors with the same values $`T(x, y, y, x)` are equal. When $`6 \ne 0` in the scalars
+and unequal scalars act differently on every nonzero value, as over an integral domain with
+torsion-free values, it is enough to compare these values on linearly independent pairs, since both
+sides vanish on dependent pairs by {name}`LinearMap.IsAlt.eq_zero_of_not_linearIndependent`. Over a
+field, the linearly independent pairs are the pairs spanning a plane, and this is how the sectional
+curvatures of a Riemannian manifold determine its curvature tensor.
 
 There is also a mixed-difference formula requiring no division. With
-`B(x, w; y, z) = k(x + w, y + z) - k(x + w, y - z)`
-`    - k(x - w, y + z) + k(x - w, y - z)`, it reads
-`24 • T(x, y, z, w) = B(x, w; y, z) - B(y, w; x, z)`.
-It holds in the same generality, now with `M` an additive group so that the differences make
-sense, including when `2` or `3` is a zero divisor on the values.
+$`B(x, w; y, z) = k(x + w, y + z) - k(x + w, y - z)`
+$`- k(x - w, y + z) + k(x - w, y - z)`, it reads
+$`24 \cdot T(x, y, z, w) = B(x, w; y, z) - B(y, w; x, z)`.
+It holds in the same generality, now with $`M` an additive group so that the differences make
+sense, including when $`2` or $`3` is a zero divisor on the values.
 
 ## Main declarations
 
-* `LinearMap.six_nsmul_apply_eq_of_cyclic_eq_zero`: the polarization identity, expressing `6 • T`
-  through the values `T(x, y, y, x)`.
-* `LinearMap.twentyFour_nsmul_apply_eq_of_cyclic_eq_zero`: the mixed-difference polarization,
-  expressing `24 • T` through eight such values.
-* `LinearMap.eq_of_apply_self_eq`: two curvature-type tensors with the same values
-  `T(x, y, y, x)` are equal when multiplication by `6` is injective on the values.
-* `LinearMap.eq_of_apply_self_eq_of_linearIndependent`: two curvature-type tensors agreeing on
-  `T(x, y, y, x)` for linearly independent pairs are equal, provided `6 ≠ 0` and unequal scalars
-  act differently on every nonzero value.
+* {forward}`LinearMap.six_nsmul_apply_eq_of_cyclic_eq_zero`: the polarization identity, expressing
+  $`6 \cdot T` through the values $`T(x, y, y, x)`.
+* {forward}`LinearMap.twentyFour_nsmul_apply_eq_of_cyclic_eq_zero`: the mixed-difference
+  polarization, expressing $`24 \cdot T` through eight such values.
+* {forward}`LinearMap.eq_of_apply_self_eq`: two curvature-type tensors with the same values
+  $`T(x, y, y, x)` are equal when multiplication by $`6` is injective on the values.
+* {forward}`LinearMap.eq_of_apply_self_eq_of_linearIndependent`: two curvature-type tensors agreeing
+  on $`T(x, y, y, x)` for linearly independent pairs are equal, provided $`6 \ne 0` and unequal
+  scalars act differently on every nonzero value.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 8, Proposition 8.31.
-* B. Andrews, *Lectures on Differential Geometry*,
+* B. Andrews, _Lectures on Differential Geometry_,
   [Lecture 16: Curvature](https://maths-people.anu.edu.au/andrews/DG/DG_chap16.pdf),
   Proposition 16.2.1, p. 154.
-  The mixed-difference formula uses `T(x, y, y, x)` rather than Andrews's slot order
-  `T(x, y, x, y)` for the sectional-curvature numerator.
-* The module-valued statements with natural-number multiples `6 •` and `24 •` follow Mathlib's
-  `QuadraticMap` API, where `QuadraticMap.polar_self` states `polar Q x x = 2 • Q x`.
+  The mixed-difference formula uses $`T(x, y, y, x)` rather than Andrews's slot order
+  $`T(x, y, x, y)` for the sectional-curvature numerator.
+* The module-valued statements with natural-number multiples $`6 \cdot` and $`24 \cdot` follow
+  Mathlib's {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap` API, where
+  {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.polar_self` states
+  $`\operatorname{polar}(Q, x, x) = 2 \cdot Q(x)`.
 -/
 
 public section
@@ -82,11 +87,11 @@ section AddCommMonoid
 
 variable [AddCommMonoid M] [Module R M]
 
-/-- The polarization identity for curvature-type tensors: for a quadrilinear map `T`
+/-- The polarization identity for curvature-type tensors: for a quadrilinear map {lean}`T`
 antisymmetric in its first and in its last pair of arguments and satisfying the first Bianchi
-identity, `6 • T(x, y, z, w)` is an explicit combination of values `T(a, b, b, a)`. When
-multiplication by `6` is injective on the values, it can be cancelled to recover `T`, see
-`LinearMap.eq_of_apply_self_eq`. -/
+identity, $`6 \cdot T(x, y, z, w)` is an explicit combination of values $`T(a, b, b, a)`. When
+multiplication by $`6` is injective on the values, it can be cancelled to recover {lean}`T`, see
+{forward}`LinearMap.eq_of_apply_self_eq`. -/
 theorem six_nsmul_apply_eq_of_cyclic_eq_zero (T : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N)
     (h₁ : ∀ x y z w, T x y z w = -T y x z w) (h₂ : ∀ x y z w, T x y z w = -T x y w z)
     (h₃ : ∀ x y z w, T x y z w + T y z x w + T z x y w = 0) (x y z w : M) :
@@ -106,8 +111,8 @@ theorem six_nsmul_apply_eq_of_cyclic_eq_zero (T : M →ₗ[R] M →ₗ[R] M →�
     h₂ z w x y - h₂ z w z w
 
 /-- Two quadrilinear maps antisymmetric in their first and in their last pair of arguments and
-satisfying the first Bianchi identity are equal as soon as `T₁(x, y, y, x) = T₂(x, y, y, x)` for
-all `x, y`, provided multiplication by `6` is injective on the values. -/
+satisfying the first Bianchi identity are equal as soon as $`T_1(x, y, y, x) = T_2(x, y, y, x)` for
+all $`x, y`, provided multiplication by $`6` is injective on the values. -/
 theorem eq_of_apply_self_eq (T₁ : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N)
     {T₂ : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N} (h6 : IsSMulRegular N (6 : ℕ))
     (h₁ : ∀ x y z w, T₁ x y z w = -T₁ y x z w) (h₂ : ∀ x y z w, T₁ x y z w = -T₁ x y w z)
@@ -121,8 +126,8 @@ theorem eq_of_apply_self_eq (T₁ : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ
     T₂.six_nsmul_apply_eq_of_cyclic_eq_zero h₁' h₂' h₃', hT]
 
 /-- Two quadrilinear maps antisymmetric in their first and in their last pair of arguments and
-satisfying the first Bianchi identity are equal as soon as `T₁(x, y, y, x) = T₂(x, y, y, x)` for
-every linearly independent pair `x, y`, provided `6 ≠ 0` and unequal scalars act differently on
+satisfying the first Bianchi identity are equal as soon as $`T_1(x, y, y, x) = T_2(x, y, y, x)` for
+every linearly independent pair $`x, y`, provided $`6 \ne 0` and unequal scalars act differently on
 every nonzero value. Over a field these pairs are the bases of the two-dimensional subspaces. -/
 theorem eq_of_apply_self_eq_of_linearIndependent (T₁ : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N)
     {T₂ : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N}
@@ -155,13 +160,13 @@ end AddCommMonoid
 variable [AddCommGroup M] [Module R M]
 
 /-- The mixed-difference polarization identity for a curvature-type quadrilinear map.
-Writing `Q(a, b) = T(a, b, b, a)` and
-`B(x, w; y, z) = Q(x + w, y + z) - Q(x + w, y - z)`
-`    - Q(x - w, y + z) + Q(x - w, y - z)`, the identity is
-`24 • T(x, y, z, w) = B(x, w; y, z) - B(y, w; x, z)`.
+Writing $`Q(a, b) = T(a, b, b, a)` and
+$`B(x, w; y, z) = Q(x + w, y + z) - Q(x + w, y - z)`
+$`- Q(x - w, y + z) + Q(x - w, y - z)`, the identity is
+$`24 \cdot T(x, y, z, w) = B(x, w; y, z) - B(y, w; x, z)`.
 
 Only the two skew symmetries and the first Bianchi identity are needed. In particular this
-formula holds without cancelling `2`, `3`, or `24`, and all its arguments may be dependent. -/
+formula holds without cancelling $`2`, $`3`, or $`24`, and all its arguments may be dependent. -/
 theorem twentyFour_nsmul_apply_eq_of_cyclic_eq_zero (T : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N)
     (h₁ : ∀ x y z w, T x y z w = -T y x z w) (h₂ : ∀ x y z w, T x y z w = -T x y w z)
     (h₃ : ∀ x y z w, T x y z w + T y z x w + T z x y w = 0) (x y z w : M) :

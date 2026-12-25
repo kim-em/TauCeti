@@ -11,6 +11,9 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representation by quadratic forms
@@ -20,46 +23,50 @@ quadratic map by another through an injective isometry.  It gives the latter rel
 reflexivity, transitivity, and equivalence-invariance API, from which anisotropy is read off as
 an isometry invariant.
 
-For scalar values, it defines the represented-unit value set, proves its square-class invariance
-and unit-scaling equivariance (`mem_unitValueSet_smul_iff`) together with the invariance of
-`Represents` under simultaneous unit scaling of form and target (`represents_smul_same_iff`),
-and gives the criterion that, for a form with trivial radical,
-representing a unit is equivalent to isotropy after adjoining the one-dimensional form with that
-unit as its negative coefficient. A nondegenerate form has trivial radical by Mathlib's
-`radical_eq_bot` theorem. A form over a field with trivial radical pairs every nonzero isotropic
-vector with an isotropic partner of polar pairing one, so an isotropic form with trivial radical
-contains such a pair, and then every vector outside the kernel of the polar form, isotropic or
-not, has an isotropic partner of polar pairing one
-(`QuadraticMap.exists_isotropic_polar_eq_one_of_polarBilin_ne_zero`). If the orthogonal sum of a
-form with trivial radical and an anisotropic form
-on a nonzero space is isotropic, the two summands therefore share a nonzero opposite value; for two
-nondegenerate summands, the first with some unit value and the second on a nonzero space, isotropy
-of the sum is equivalent to such a shared opposite unit value. These results provide the basic
-bridge from value questions to isotropy questions, following Lam, *Introduction to Quadratic Forms
-over Fields*, I.2.3 and I.3.5.
+For scalar values, it defines the represented-unit value set, proves its square-class invariance and
+unit-scaling equivariance
+({forward (full := QuadraticMap.mem_unitValueSet_smul_iff)}`mem_unitValueSet_smul_iff`) together
+with the invariance of {forward (full := QuadraticMap.Represents)}`Represents` under simultaneous
+unit scaling of form and target
+({forward (full := QuadraticMap.represents_smul_same_iff)}`represents_smul_same_iff`), and gives the
+criterion that, for a form with trivial radical, representing a unit is equivalent to isotropy after
+adjoining the one-dimensional form with that unit as its negative coefficient. A nondegenerate form
+has trivial radical by Mathlib's
+{name (full := QuadraticMap.Nondegenerate.radical_eq_bot)}`radical_eq_bot` theorem. A form over a
+field with trivial radical pairs every nonzero isotropic vector with an isotropic partner of polar
+pairing one, so an isotropic form with trivial radical contains such a pair, and then every vector
+outside the kernel of the polar form, isotropic or not, has an isotropic partner of polar pairing
+one ({forward}`QuadraticMap.exists_isotropic_polar_eq_one_of_polarBilin_ne_zero`). If the orthogonal
+sum of a form with trivial radical and an anisotropic form on a nonzero space is isotropic, the two
+summands therefore share a nonzero opposite value; for two nondegenerate summands, the first with
+some unit value and the second on a nonzero space, isotropy of the sum is equivalent to such a
+shared opposite unit value. These results provide the basic bridge from value questions to isotropy
+questions, following Lam, *Introduction to Quadratic Forms over Fields*, I.2.3 and I.3.5.
 
-A nonzero polar form admits a pair `e, f` with `Q e ≠ 0` and `polar Q e f = 1`
-(`QuadraticMap.exists_apply_ne_zero_and_polar_eq_one`). In dimension at least five,
-`QuadraticMap.exists_apply_ne_zero_and_polar_eq_one_of_four_lt_rank` finds such a pair
-orthogonal to a hyperbolic plane for the nondegenerate polar form and any extra vector.
-For a nondegenerate polar form,
-`QuadraticMap.exists_isotropic_forall_polar_eq` constructs an isotropic vector with prescribed
-pairings against a finite independent family. The family must contain an isotropic member
-orthogonal to the whole family whose prescribed pairing is nonzero. Taking the values `1, 0`
-gives `QuadraticMap.exists_isotropic_polar_eq_one_and_polar_eq_zero`. In rank at least five,
-`QuadraticMap.exists_isotropic_polar_eq_one_and_polar_eq_zero_and_polar_ne_zero` also
+A nonzero polar form admits a pair $`e, f` with $`Q e \ne 0` and
+$`\operatorname{polar}(Q, e, f) = 1`
+({forward}`QuadraticMap.exists_apply_ne_zero_and_polar_eq_one`). In dimension at least five,
+{forward}`QuadraticMap.exists_apply_ne_zero_and_polar_eq_one_of_four_lt_rank` finds such a pair
+orthogonal to a hyperbolic plane for the nondegenerate polar form and any extra vector. For a
+nondegenerate polar form, {forward}`QuadraticMap.exists_isotropic_forall_polar_eq` constructs an
+isotropic vector with prescribed pairings against a finite independent family. The family must
+contain an isotropic member orthogonal to the whole family whose prescribed pairing is nonzero.
+Taking the values $`1, 0` gives
+{forward}`QuadraticMap.exists_isotropic_polar_eq_one_and_polar_eq_zero`. In rank at least five,
+{forward}`QuadraticMap.exists_isotropic_polar_eq_one_and_polar_eq_zero_and_polar_ne_zero` also
 allows the partner to avoid a prescribed polar hyperplane. For two isotropic family members
-orthogonal to the whole family,
-`QuadraticMap.exists_hyperbolic_partners` gives mutually orthogonal isotropic partners.
+orthogonal to the whole family, {forward}`QuadraticMap.exists_hyperbolic_partners` gives mutually
+orthogonal isotropic partners.
 
-An injective isometry identifies its source with the restriction of the target to its image.
-In equal finite dimensions over a field, `QuadraticMap.IsRepresentedBy.equivalent_of_finrank_eq`
-upgrades representation to equivalence via `LinearEquiv.ofInjectiveOfFinrankEq`. Over a field
-in which `2` is invertible a finite-dimensional regular form splits off along any
-isometry as an orthogonal summand, with regular complement when the ambient form is regular.
-Representation is compatible with orthogonal sums, a zero orthogonal summand of the ambient form
-does not help to represent a form with trivial radical, and over a domain the line `⟨a⟩` for
-`a ≠ 0` is represented exactly when the scalar `a` is.
+An injective isometry identifies its source with the restriction of the target to its image. In
+equal finite dimensions over a field,
+{forward}`QuadraticMap.IsRepresentedBy.equivalent_of_finrank_eq` upgrades representation to
+equivalence via {name}`LinearEquiv.ofInjectiveOfFinrankEq`. Over a field in which $`2` is invertible
+a finite-dimensional regular form splits off along any isometry as an orthogonal summand, with
+regular complement when the ambient form is regular. Representation is compatible with orthogonal
+sums, a zero orthogonal summand of the ambient form does not help to represent a form with trivial
+radical, and over a domain the line $`\langle a\rangle` for $`a \ne 0` is represented exactly when
+the scalar $`a` is.
 -/
 
 public section
@@ -71,7 +78,7 @@ namespace QuadraticMap
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- A value `a : N` is represented by a quadratic map if it is the value of the map at a vector. -/
+/-- A value $`a : N` is represented by a quadratic map if it is the value of the map at a vector. -/
 def Represents (Q : QuadraticMap R M N) (a : N) : Prop := ∃ v, Q v = a
 
 /-- A quadratic map is represented by another if it admits an injective isometry into it. -/
@@ -235,12 +242,12 @@ theorem represents_iff (Q : QuadraticMap R M N) (a : N) :
 
 /-- The set of represented units of a scalar-valued quadratic map.
 
-This is the classical value set `D(Q)` over a field; over a general commutative semiring it is
-the set of units represented by `Q`, rather than the full value set. -/
+This is the classical value set $`D(Q)` over a field; over a general commutative semiring it is
+the set of units represented by {lean}`Q`, rather than the full value set. -/
 def unitValueSet (Q : QuadraticMap R M R) : Set Rˣ :=
   {a | Represents Q (a : R)}
 
-/-- Membership in `unitValueSet` is representation of the underlying scalar. -/
+/-- Membership in {name}`unitValueSet` is representation of the underlying scalar. -/
 @[simp]
 theorem mem_unitValueSet {Q : QuadraticMap R M R} {a : Rˣ} :
     a ∈ unitValueSet Q ↔ Represents Q (a : R) :=
@@ -270,8 +277,8 @@ theorem Equivalent.unitValueSet_eq
   rw [mem_unitValueSet, mem_unitValueSet]
   exact e.represents_iff a
 
-/-- A quadratic map that represents `1` represents each of its similarity factors: if
-`c • Q ≅ Q`, then `Q` represents `c`. -/
+/-- A quadratic map that represents $`1` represents each of its similarity factors: if
+$`c \cdot Q \cong Q`, then {lean}`Q` represents {lean}`c`. -/
 theorem represents_of_smul_equivalent {Q : QuadraticMap R M R} (h₁ : Represents Q 1) {c : R}
     (h : (c • Q).Equivalent Q) : Represents Q c := by
   obtain ⟨e⟩ := h
@@ -290,7 +297,7 @@ theorem Represents.prod
   obtain ⟨w, hw⟩ := h₂
   exact ⟨(v, w), by simp [QuadraticMap.prod_apply, hv, hw]⟩
 
-/-- If one factor represents a nonzero value `a` and the other represents `-a`, then their
+/-- If one factor represents a nonzero value {lean}`a` and the other represents $`-a`, then their
 orthogonal product is isotropic. -/
 theorem not_anisotropic_prod_of_represents_neg
     {M₁ M₂ P : Type*} [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommGroup P]
@@ -330,7 +337,7 @@ theorem Represents.smul_mul_self
   simpa [smul_eq_mul, pow_two, mul_comm] using
     (represents_smul_mul_self_iff Q a b)
 
-/-- Membership in `unitValueSet` is invariant under multiplication by a unit square. -/
+/-- Membership in {name}`unitValueSet` is invariant under multiplication by a unit square. -/
 theorem mem_unitValueSet_mul_sq_iff (Q : QuadraticMap R M R) (a b : Rˣ) :
     (a * b ^ 2) ∈ unitValueSet Q ↔ a ∈ unitValueSet Q := by
   simpa only [mem_unitValueSet, Units.val_mul, Units.val_pow_eq_pow_val] using
@@ -353,16 +360,16 @@ theorem represents_smul_same_iff {S M N : Type*} [Monoid S] [AddCommMonoid M] [M
     Represents (c • Q) (c • a) ↔ Represents Q a := by
   simp only [Represents, smul_apply, hc.smul_left_cancel]
 
-/-- Scaling a scalar-valued quadratic map by a unit `c` shifts its represented-unit value set by
-multiplication by `c`. -/
+/-- Scaling a scalar-valued quadratic map by a unit {lean}`c` shifts its represented-unit value set
+by multiplication by {lean}`c`. -/
 theorem mem_unitValueSet_smul_iff (Q : QuadraticMap R M R) (c a : Rˣ) :
     a ∈ unitValueSet ((c : R) • Q) ↔ c⁻¹ * a ∈ unitValueSet Q := by
   have ha : (a : R) = (c : R) • ((c⁻¹ * a : Rˣ) : R) := by simp [smul_eq_mul]
   rw [mem_unitValueSet, mem_unitValueSet, ha]
   exact represents_smul_same_iff c.isUnit Q _
 
-/-- Over a semifield, scaling a quadratic form by a nonzero scalar `c` represents `a` if and only
-if the unscaled form represents `c⁻¹ * a`. -/
+/-- Over a semifield, scaling a quadratic form by a nonzero scalar {lean}`c` represents {lean}`a` if
+and only if the unscaled form represents $`c^{-1} \cdot a`. -/
 theorem represents_smul_iff {K V : Type*} [Semifield K] [AddCommMonoid V]
     [Module K V] {Q : QuadraticForm K V} {c : K} (hc : c ≠ 0) (a : K) :
     Represents (c • Q) a ↔ Represents Q (c⁻¹ * a) := by
@@ -370,8 +377,8 @@ theorem represents_smul_iff {K V : Type*} [Semifield K] [AddCommMonoid V]
   conv_lhs => rw [ha]
   exact represents_smul_same_iff hc.isUnit Q (c⁻¹ * a)
 
-/-- Over a semifield, a quadratic form representing a nonzero scalar `a` represents every `b` for
-which `b / a` is a square. -/
+/-- Over a semifield, a quadratic form representing a nonzero scalar {lean}`a` represents every
+{lean}`b` for which $`b / a` is a square. -/
 theorem Represents.of_isSquare_div {K V : Type*} [Semifield K] [AddCommMonoid V]
     [Module K V] {Q : QuadraticForm K V} {a b : K}
     (h : Represents Q a) (ha : a ≠ 0) (hab : IsSquare (b / a)) : Represents Q b := by
@@ -379,7 +386,7 @@ theorem Represents.of_isSquare_div {K V : Type*} [Semifield K] [AddCommMonoid V]
   simpa only [← hr, smul_eq_mul, div_mul_cancel₀ b ha] using h.smul_mul_self r
 
 /-- A zero orthogonal summand does not help to represent a form with trivial radical: such a
-form represented by `Q ⊥ 0` is already represented by `Q`. -/
+form represented by $`Q \bot 0` is already represented by {lean}`Q`. -/
 theorem IsRepresentedBy.of_prod_zero {R M₁ M₂ M₃ P : Type*} [CommRing R] [AddCommGroup M₁]
     [Module R M₁] [AddCommGroup M₂] [Module R M₂] [AddCommGroup M₃] [Module R M₃]
     [AddCommGroup P] [Module R P] {Q₁ : QuadraticMap R M₁ P} {Q : QuadraticMap R M₂ P}
@@ -389,8 +396,8 @@ theorem IsRepresentedBy.of_prod_zero {R M₁ M₂ M₃ P : Type*} [CommRing R] [
   exact ⟨(Isometry.fst M₃ Q).comp f,
     ((Isometry.fst M₃ Q).comp f).injective_of_radical_eq_bot hQ₁⟩
 
-/-- The line `⟨a⟩`, the form `t ↦ a t²` on `R`, is represented by a quadratic form over a domain
-exactly when the form represents the nonzero scalar `a`. -/
+/-- The line $`\langle a\rangle`, the form $`t \mapsto a t^2` on {lean}`R`, is represented by a
+quadratic form over a domain exactly when the form represents the nonzero scalar {lean}`a`. -/
 theorem isRepresentedBy_smul_sq_iff {R V : Type*} [CommRing R] [IsDomain R] [AddCommGroup V]
     [Module R V] (Q : QuadraticForm R V) {a : R} (ha : a ≠ 0) :
     (a • sq : QuadraticForm R R).IsRepresentedBy Q ↔ Represents Q a := by
@@ -402,9 +409,10 @@ theorem isRepresentedBy_smul_sq_iff {R V : Type*} [CommRing R] [IsDomain R] [Add
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- **A finite-dimensional regular form splits off along an isometry.** Over a field in which `2`
-is invertible, if `f` is an isometry from a finite-dimensional regular form `Q₁` into `Q`, then
-`Q ≅ Q₁ ⊥ Q|_P`, where `P` is the orthogonal complement of the image of `f`. -/
+/-- *A finite-dimensional regular form splits off along an isometry.* Over a field in which $`2` is
+invertible, if {lean}`f` is an isometry from a finite-dimensional regular form {lean}`Q₁` into
+{lean}`Q`, then $`Q \cong Q_1 \bot Q|_P`, where $`P` is the orthogonal complement of the image of
+{lean}`f`. -/
 theorem Isometry.equivalent_prod_restrict_orthogonal [Invertible (2 : K)]
     {V₁ : Type*} [AddCommGroup V₁] [Module K V₁] [FiniteDimensional K V₁]
     {Q : QuadraticForm K V} {Q₁ : QuadraticForm K V₁} (f : Q₁ →qᵢ Q) (hQ₁ : Q₁.Nondegenerate) :
@@ -415,10 +423,10 @@ theorem Isometry.equivalent_prod_restrict_orthogonal [Invertible (2 : K)]
     (e.nondegenerate_iff.mp hQ₁).isCompl_orthogonal).symm.trans
       (e.symm.prod (IsometryEquiv.refl _))⟩
 
-/-- **A represented finite-dimensional regular form splits off.** Over a field in which `2` is
-invertible, if a finite-dimensional regular form `Q₁` is represented by a regular form `Q`, then
-`Q ≅ Q₁ ⊥ Q|_P` for a subspace `P` on which `Q` is regular, namely the orthogonal complement of
-the image of `Q₁`. -/
+/-- *A represented finite-dimensional regular form splits off.* Over a field in which $`2` is
+invertible, if a finite-dimensional regular form {lean}`Q₁` is represented by a regular form
+{lean}`Q`, then $`Q \cong Q_1 \bot Q|_P` for a subspace $`P` on which {lean}`Q` is regular, namely
+the orthogonal complement of the image of {lean}`Q₁`. -/
 theorem IsRepresentedBy.exists_equivalent_prod [Invertible (2 : K)]
     {V₁ : Type*} [AddCommGroup V₁] [Module K V₁] [FiniteDimensional K V₁]
     {Q : QuadraticForm K V} {Q₁ : QuadraticForm K V₁} (h : Q₁.IsRepresentedBy Q)
@@ -429,8 +437,9 @@ theorem IsRepresentedBy.exists_equivalent_prod [Invertible (2 : K)]
   exact ⟨_, hQ.nondegenerate_restrict_orthogonal (e.nondegenerate_iff.mp hQ₁),
     f.equivalent_prod_restrict_orthogonal hQ₁⟩
 
-/-- For a quadratic form with trivial radical, every nonzero isotropic vector `x` has an
-isotropic partner `y` with `polar Q x y = 1`, so that `x, y` is a hyperbolic pair. -/
+/-- For a quadratic form with trivial radical, every nonzero isotropic vector {lean}`x` has an
+isotropic partner $`y` with $`\operatorname{polar}(Q, x, y) = 1`, so that $`x, y` is a hyperbolic
+pair. -/
 theorem exists_isotropic_polar_eq_one_of_radical_eq_bot
     {Q : QuadraticForm K V} (hQ : Q.radical = ⊥) {x : V} (hx : x ≠ 0) (hxQ : Q x = 0) :
     ∃ y : V, Q y = 0 ∧ polar Q x y = 1 := by
@@ -464,10 +473,10 @@ theorem exists_apply_ne_zero_and_polar_eq_one {Q : QuadraticForm K V} (hB : Q.po
     · exact ⟨y, x, hQy, by rw [polar_comm, hxy]⟩
   · exact ⟨x, y, hQx, hxy⟩
 
-/-- In dimension greater than four, suppose the polar form is nondegenerate and
-`x` is self-orthogonal but not orthogonal to `y`. In the common orthogonal complement
-of `x`, `y` and any third vector `u`, there is a pair with polar pairing one whose first
-member is nonsingular. No finite-dimensionality or characteristic assumption is needed. -/
+/-- In dimension greater than four, suppose the polar form is nondegenerate and {lean}`x` is
+self-orthogonal but not orthogonal to {lean}`y`. In the common orthogonal complement of {lean}`x`,
+{lean}`y` and any third vector {lean}`u`, there is a pair with polar pairing one whose first member
+is nonsingular. No finite-dimensionality or characteristic assumption is needed. -/
 theorem exists_apply_ne_zero_and_polar_eq_one_of_four_lt_rank {Q : QuadraticForm K V}
     (hQ : Q.polarBilin.Nondegenerate) (hV : 4 < Module.rank K V) (u : V) {x y : V}
     (hxx : polar Q x x = 0) (hxy : polar Q x y ≠ 0) :
@@ -520,9 +529,9 @@ theorem exists_apply_ne_zero_and_polar_eq_one_of_four_lt_rank {Q : QuadraticForm
     polarBilin_apply_apply] at hab
   exact ⟨a, b, hua, hub, hxa, hxb, hya, hyb, ha, hab⟩
 
-/-- **Prescribed polar pairings for an isotropic vector.** Suppose the polar form is
-nondegenerate and `v` is a finite independent family. If `v i` is isotropic and orthogonal to
-the family, any prescribed pairings that are nonzero at `i` are realized by an isotropic vector. -/
+/-- *Prescribed polar pairings for an isotropic vector.* Suppose the polar form is nondegenerate and
+{lean}`v` is a finite independent family. If {lean}`v i` is isotropic and orthogonal to the family,
+any prescribed pairings that are nonzero at {lean}`i` are realized by an isotropic vector. -/
 theorem exists_isotropic_forall_polar_eq {Q : QuadraticForm K V} (hB : Q.polarBilin.Nondegenerate)
     {ι : Type*} [Finite ι] {v : ι → V} (hv : LinearIndependent K v) (i : ι) (hi : Q (v i) = 0)
     (hp : ∀ j, polar Q (v j) (v i) = 0) (c : ι → K) (hc : c i ≠ 0) :
@@ -557,9 +566,9 @@ theorem exists_hyperbolic_partners {Q : QuadraticForm K V} (hB : Q.polarBilin.No
   · simp [polar_sub_right, polar_smul_right, polar_comm Q x (v i), hx]
   · simp [polar_sub_right, polar_smul_right, hpi, hy]
 
-/-- **A singular partner orthogonal to a given vector.** Let the polar form `B` of `Q` be
-nondegenerate, let `u` be singular, and let `x` be orthogonal to `u` and linearly independent of
-it. Then some singular vector `s` satisfies `B u s = 1` and `B x s = 0`. -/
+/-- *A singular partner orthogonal to a given vector.* Let the polar form $`B` of {lean}`Q` be
+nondegenerate, let {lean}`u` be singular, and let {lean}`x` be orthogonal to {lean}`u` and linearly
+independent of it. Then some singular vector $`s` satisfies $`B(u, s) = 1` and $`B(x, s) = 0`. -/
 theorem exists_isotropic_polar_eq_one_and_polar_eq_zero {Q : QuadraticForm K V}
     (hQ : (polarBilin Q).Nondegenerate) {u x : V} (hu : Q u = 0) (hux : polar Q u x = 0)
     (hli : LinearIndependent K ![u, x]) :
@@ -569,10 +578,11 @@ theorem exists_isotropic_polar_eq_one_and_polar_eq_zero {Q : QuadraticForm K V}
     fin_cases j <;> simp [polar_self, hu, polar_comm Q x u, hux]) ![1, 0] (by simp)
   exact ⟨s, hs, by simpa [Fin.forall_fin_succ] using h⟩
 
-/-- **A singular partner avoiding a second polar hyperplane.** Suppose the polar form is
-nondegenerate and the rank exceeds four. Let `x` be singular and orthogonal to `u`.
-If neither `x` nor `y` is a multiple of `u`, then `x` has a singular partner orthogonal to `u`
-but not to `y`. The vector `u` may be zero, and `y` need not be singular or orthogonal to `u`. -/
+/-- *A singular partner avoiding a second polar hyperplane.* Suppose the polar form is nondegenerate
+and the rank exceeds four. Let {lean}`x` be singular and orthogonal to {lean}`u`. If neither
+{lean}`x` nor {lean}`y` is a multiple of {lean}`u`, then {lean}`x` has a singular partner orthogonal
+to {lean}`u` but not to {lean}`y`. The vector {lean}`u` may be zero, and {lean}`y` need not be
+singular or orthogonal to {lean}`u`. -/
 theorem exists_isotropic_polar_eq_one_and_polar_eq_zero_and_polar_ne_zero
     {Q : QuadraticForm K V} (hQ : Q.polarBilin.Nondegenerate) (hV : 4 < Module.rank K V)
     {u x y : V} (hx : Q x = 0) (hux : polar Q u x = 0) (hxu : x ∉ K ∙ u) (hyu : y ∉ K ∙ u) :
@@ -621,8 +631,9 @@ theorem exists_isotropic_pair_of_radical_eq_bot
   obtain ⟨y, hyQ, hxy⟩ := exists_isotropic_polar_eq_one_of_radical_eq_bot hQ hx hxQ
   exact ⟨x, y, hx, hxQ, hyQ, hxy⟩
 
-/-- For an isotropic quadratic form with trivial radical, every vector `x` outside the kernel of
-the polar form, isotropic or not, has an isotropic partner `y` with `polar Q x y = 1`. -/
+/-- For an isotropic quadratic form with trivial radical, every vector {lean}`x` outside the kernel
+of the polar form, isotropic or not, has an isotropic partner $`y` with
+$`\operatorname{polar}(Q, x, y) = 1`. -/
 theorem exists_isotropic_polar_eq_one_of_polarBilin_ne_zero
     {Q : QuadraticForm K V} (hQ : Q.radical = ⊥) (hiso : ¬Q.Anisotropic) {x : V}
     (hx : Q.polarBilin x ≠ 0) : ∃ y : V, Q y = 0 ∧ polar Q x y = 1 := by
@@ -659,9 +670,9 @@ theorem represents_of_nondegenerate_of_not_anisotropic
     Represents Q a :=
   represents_of_radical_eq_bot_of_not_anisotropic Q hQ.radical_eq_bot hiso a
 
-/-- Over a field, a quadratic form `Q` with trivial radical represents `-c` as soon as, if `Q` is
-anisotropic, `c` lies in the square class of some nonzero `c₀` that is the negative of a value
-of `Q`. -/
+/-- Over a field, a quadratic form {lean}`Q` with trivial radical represents $`-c` as soon as, if
+{lean}`Q` is anisotropic, {lean}`c` lies in the square class of some nonzero $`c_0` that is the
+negative of a value of {lean}`Q`. -/
 theorem _root_.QuadraticForm.represents_neg_of_forall_anisotropic (Q : QuadraticForm K V)
     (hQ : Q.radical = ⊥) (c : K)
     (h : Q.Anisotropic → ∃ c₀ y, c₀ ≠ 0 ∧ c₀ = -Q y ∧ IsSquare (c / c₀)) :
@@ -676,7 +687,7 @@ theorem _root_.QuadraticForm.represents_neg_of_forall_anisotropic (Q : Quadratic
 
 /-- If the orthogonal sum of a form with trivial radical and an anisotropic form on a nonzero
 space is isotropic, then some nonzero value of the first form is the negative of a value of the
-second (O'Meara, *Introduction to Quadratic Forms*, 66:1). -/
+second (O'Meara, _Introduction to Quadratic Forms_, 66:1). -/
 theorem Anisotropic.exists_ne_zero_eq_neg_of_not_anisotropic_prod
     {V' : Type*} [AddCommGroup V'] [Module K V'] [Nontrivial V']
     {U : QuadraticForm K V} {W : QuadraticForm K V'} (hW : W.Anisotropic)
@@ -698,8 +709,8 @@ theorem Anisotropic.exists_ne_zero_eq_neg_of_not_anisotropic_prod
 /-- A unit is represented exactly when adjoining its negative line makes the form isotropic, under
 triviality of the quadratic radical.
 
-The added line is the one-dimensional form `x ↦ -a * x²`, written as a scalar multiple of
-`QuadraticMap.sq`. -/
+The added line is the one-dimensional form $`x \mapsto -a \cdot x^2`, written as a scalar multiple
+of {name}`QuadraticMap.sq`. -/
 theorem mem_unitValueSet_iff_not_anisotropic_prod_of_radical_eq_bot
     (Q : QuadraticForm K V) (hQ : Q.radical = ⊥) (a : Kˣ) :
     a ∈ unitValueSet Q ↔
@@ -738,9 +749,9 @@ theorem mem_unitValueSet_iff_not_anisotropic_prod
       ¬(Q.prod ((-(a : K)) • (QuadraticMap.sq : QuadraticForm K K))).Anisotropic :=
   mem_unitValueSet_iff_not_anisotropic_prod_of_radical_eq_bot Q hQ.radical_eq_bot a
 
-/-- The orthogonal sum of a form `Q₁` with trivial radical and some unit value and a form `Q₂`
-with trivial radical on a nonzero space is isotropic exactly when some unit value `x` of `Q₁` has
-`-x` a value of `Q₂`. -/
+/-- The orthogonal sum of a form {lean}`Q₁` with trivial radical and some unit value and a form
+{lean}`Q₂` with trivial radical on a nonzero space is isotropic exactly when some unit value $`x` of
+{lean}`Q₁` has $`-x` a value of {lean}`Q₂`. -/
 theorem not_anisotropic_prod_iff_exists_mem_unitValueSet_neg_mem
     {V' : Type*} [AddCommGroup V'] [Module K V'] [Nontrivial V']
     {Q₁ : QuadraticForm K V} {Q₂ : QuadraticForm K V'} (hQ₁ : Q₁.radical = ⊥)

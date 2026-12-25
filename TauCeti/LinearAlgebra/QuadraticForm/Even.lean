@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Int.Even
 public import TauCeti.LinearAlgebra.BilinearForm.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Even bilinear forms and integer quadratic forms
 

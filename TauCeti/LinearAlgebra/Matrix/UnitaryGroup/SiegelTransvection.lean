@@ -10,50 +10,57 @@ public import TauCeti.LinearAlgebra.Matrix.SiegelTransvection
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
 import Mathlib.Algebra.Ring.Invertible
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel (Eichler) transformations in the unitary group of a hermitian form
 
-Let `R` be a commutative ring with an involution `star`, `J` a hermitian matrix over `R`, and
-`h(v, w) = star v ⬝ᵥ J *ᵥ w` its sesquilinear form. For an isotropic vector `x`, a vector `w`
-with `h(x, w) = 0` and a scalar `c` with `c + star c + h(w, w) = 0`, the Siegel transformation
-(or Eichler transformation)
+Let $`R` be a commutative ring with an involution {name}`star`, $`J` a hermitian matrix over $`R`,
+and $`h(v, w) = \operatorname{star}(v) \cdot_v (J *_v w)` its sesquilinear form. For an isotropic
+vector $`x`, a vector $`w` with $`h(x, w) = 0` and a scalar $`c` with
+$`c + \operatorname{star}(c) + h(w, w) = 0`, the Siegel transformation (or Eichler transformation)
 
-```text
+```
 S(x, w, c) : v ↦ v + h(x, v) (w + c x) - h(w, v) x
 ```
 
-of `Matrix.siegelTransvection` (for the involution `starRingEnd R` and the sign `1`) preserves
-`h` (`Matrix.star_siegelTransvection_mul_mul_self`), so it is an element of the unitary group
-`Matrix.unitaryGroupOf J`, with inverse `S(x, -w, star c)`
-(`Matrix.unitaryGroupOf.siegelTransvection`). Nothing is assumed of `R` beyond commutativity, and
-`J` need not be invertible; this is the generality in which these transformations, with integral
-data, serve for Witt's theorem over rings such as the integral finite adeles of a CM field.
+of {name}`Matrix.siegelTransvection` (for the involution $`\operatorname{starRingEnd}(R)` and the
+sign $`1`) preserves $`h` ({forward}`Matrix.star_siegelTransvection_mul_mul_self`), so it is an
+element of the unitary group {name}`Matrix.unitaryGroupOf` of $`J`, with inverse
+$`S(x, -w, \operatorname{star}(c))` ({forward}`Matrix.unitaryGroupOf.siegelTransvection`). Nothing
+is assumed of $`R` beyond commutativity, and $`J` need not be invertible; this is the generality in
+which these transformations, with integral data, serve for Witt's theorem over rings such as the
+integral finite adeles of a CM field.
 
-With `w = -u` and `c = -ς`, `S(x, w, c)` is the Eichler map
-`v ↦ v + h(u, v) x - h(x, v) (u + ς x)`, and the condition on `c` becomes `ς + star ς = h(u, u)`.
+With $`w = -u` and $`c = -\varsigma`, $`S(x, w, c)` is the Eichler map
+$`v \mapsto v + h(u, v) x - h(x, v) (u + \varsigma x)`, and the condition on $`c` becomes
+$`\varsigma + \operatorname{star}(\varsigma) = h(u, u)`.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.siegelTransvection`: for hermitian `J`, isotropic `x`, `h(x, w) = 0` and
-  `c + star c + h(w, w) = 0`, the Siegel transformation `S(x, w, c)` as an element of
-  `unitaryGroupOf J`.
+* {forward}`Matrix.unitaryGroupOf.siegelTransvection`: for hermitian $`J`, isotropic $`x`,
+  $`h(x, w) = 0` and $`c + \operatorname{star}(c) + h(w, w) = 0`, the Siegel transformation
+  $`S(x, w, c)` as an element of $`\operatorname{unitaryGroupOf}(J)`.
 
 ## Main results
 
-* `Matrix.star_siegelTransvection_mul_mul_self`: `star S J S = J` under the same hypotheses.
+* {forward}`Matrix.star_siegelTransvection_mul_mul_self`: $`\operatorname{star}(S, J, S) = J` under
+  the same hypotheses.
 
 ## Attribution
 
-Placing the Eichler map in the unitary group of `J` follows `New.exists_unitary_eq_eichlerMap`
-from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-file `src/Lib/Adelic/Witt/WittTheorem.lean`.
+Placing the Eichler map in the unitary group of $`J` follows the source's lemma placing the Eichler
+map in a unitary group from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), file
+[src/Lib/Adelic/Witt/WittTheorem.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Witt/WittTheorem.lean).
 
 ## References
 
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Grundlehren der mathematischen
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Grundlehren der mathematischen
   Wissenschaften 63, Springer (1952).
-* A. J. Hahn and O. T. O'Meara, *The Classical Groups and K-Theory*, Grundlehren der
+* A. J. Hahn and O. T. O'Meara, _The Classical Groups and K-Theory_, Grundlehren der
   mathematischen Wissenschaften 291, Springer (1989).
 -/
 
@@ -64,9 +71,10 @@ namespace Matrix
 variable {R n : Type*} [CommRing R] [StarRing R] [Fintype n] [DecidableEq n]
   {J : Matrix n n R} {x w : n → R} {c : R}
 
-/-- **Admissible Siegel transformations preserve a hermitian form.** For hermitian `J`, an
-isotropic `x` with `h(x, w) = 0` and `c + star c + h(w, w) = 0`, the Siegel transformation
-`S(x, w, c)` for the involution `star` satisfies `star S J S = J`. -/
+/-- *Admissible Siegel transformations preserve a hermitian form.* For hermitian {lean}`J`, an
+isotropic {lean}`x` with $`h(x, w) = 0` and $`c + \operatorname{star}(c) + h(w, w) = 0`, the Siegel
+transformation $`S(x, w, c)` for the involution {name}`star` satisfies
+$`\operatorname{star}(S, J, S) = J`. -/
 theorem star_siegelTransvection_mul_mul_self (hJ : J.IsHermitian) (hx : star x ⬝ᵥ J *ᵥ x = 0)
     (hxw : star x ⬝ᵥ J *ᵥ w = 0) (hc : c + star c + star w ⬝ᵥ J *ᵥ w = 0) :
     star (J.siegelTransvection (starRingEnd R) 1 x w c) * J *
@@ -79,7 +87,7 @@ theorem star_siegelTransvection_mul_mul_self (hJ : J.IsHermitian) (hx : star x �
     (by rwa [one_mul, one_mul])
 
 omit [DecidableEq n] in
-/-- For a Hermitian form with invertible `2`, minus half the norm is an admissible
+/-- For a Hermitian form with invertible $`2`, minus half the norm is an admissible
 scalar parameter for a Siegel transformation. -/
 theorem IsHermitian.neg_half_norm_add_star_add_norm [Invertible (2 : R)]
     (hJ : J.IsHermitian) (w : n → R) :
@@ -91,10 +99,11 @@ theorem IsHermitian.neg_half_norm_add_star_add_norm [Invertible (2 : R)]
 
 namespace unitaryGroupOf
 
-/-- **The Siegel (Eichler) transformation as an element of the unitary group.** For hermitian `J`,
-an isotropic `x` with `h(x, w) = 0` and `c + star c + h(w, w) = 0`, the Siegel transformation
-`S(x, w, c) : v ↦ v + h(x, v) (w + c x) - h(w, v) x` is an element of `unitaryGroupOf J`, with
-inverse `S(x, -w, star c)`. -/
+/-- *The Siegel (Eichler) transformation as an element of the unitary group.* For hermitian
+{lean}`J`, an isotropic {lean}`x` with $`h(x, w) = 0` and
+$`c + \operatorname{star}(c) + h(w, w) = 0`, the Siegel transformation
+$`S(x, w, c) : v \mapsto v + h(x, v) (w + c x) - h(w, v) x` is an element of
+{lean}`unitaryGroupOf J`, with inverse $`S(x, -w, \operatorname{star}(c))`. -/
 def siegelTransvection (hJ : J.IsHermitian) (hx : star x ⬝ᵥ J *ᵥ x = 0)
     (hxw : star x ⬝ᵥ J *ᵥ w = 0) (hc : c + star c + star w ⬝ᵥ J *ᵥ w = 0) :
     unitaryGroupOf J :=
@@ -109,7 +118,7 @@ def siegelTransvection (hJ : J.IsHermitian) (hx : star x ⬝ᵥ J *ᵥ x = 0)
       J.siegelTransvection (starRingEnd R) 1 x (-w) (star c), hinv, mul_eq_one_comm.mp hinv⟩,
     mem_unitaryGroupOf_iff.2 (star_siegelTransvection_mul_mul_self hJ hx hxw hc)⟩
 
-/-- The matrix of the Siegel transformation in the unitary group is `S(x, w, c)`. -/
+/-- The matrix of the Siegel transformation in the unitary group is $`S(x, w, c)`. -/
 @[simp]
 theorem val_siegelTransvection (hJ : J.IsHermitian) (hx : star x ⬝ᵥ J *ᵥ x = 0)
     (hxw : star x ⬝ᵥ J *ᵥ w = 0) (hc : c + star c + star w ⬝ᵥ J *ᵥ w = 0) :
@@ -118,8 +127,8 @@ theorem val_siegelTransvection (hJ : J.IsHermitian) (hx : star x ⬝ᵥ J *ᵥ x
   (rfl)
 
 /-- The matrix of the inverse of the Siegel transformation in the unitary group is
-`S(x, -w, star c)`. This is not a simp lemma: simp rewrites the left-hand side to the matrix
-inverse of `S(x, w, c)` through `val_siegelTransvection`. -/
+$`S(x, -w, \operatorname{star}(c))`. This is not a simp lemma: simp rewrites the left-hand side to
+the matrix inverse of $`S(x, w, c)` through {name}`val_siegelTransvection`. -/
 theorem val_inv_siegelTransvection (hJ : J.IsHermitian) (hx : star x ⬝ᵥ J *ᵥ x = 0)
     (hxw : star x ⬝ᵥ J *ᵥ w = 0) (hc : c + star c + star w ⬝ᵥ J *ᵥ w = 0) :
     ((((siegelTransvection hJ hx hxw hc)⁻¹ : unitaryGroupOf J) : GL n R) : Matrix n n R) =

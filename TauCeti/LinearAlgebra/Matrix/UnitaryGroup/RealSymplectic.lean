@@ -9,22 +9,29 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.SymplecticGroup
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real matrices of determinant one in the unitary group of `c • J`, in rank two
+# Real matrices of determinant one in the unitary group of $`c \cdot J`, in rank two
 
-Let `J = Matrix.J l ℂ` be the standard symplectic form on `l ⊕ l`, with `l` a singleton, and let
-`c : ℂ`. A real `2 × 2` matrix `M` satisfies `Mᵀ J M = det M • J`, and for a real matrix
-`Mᴴ = Mᵀ`. So a real matrix of determinant one, read over `ℂ`, preserves the sesquilinear form of
-Gram matrix `c • J`. Conversely, for `c ≠ 0`, an element of `Matrix.unitaryGroupOf (c • J)` of
-determinant one is a real matrix.
+Let $`J =` {forward_lean}`Matrix.J l ℂ` be the standard symplectic form on $`l \oplus l`, with $`l`
+a singleton, and let $`c : \mathbb{C}`. A real $`2 \times 2` matrix $`M` satisfies
+$`M^T J M = \det M \cdot J`, and for a real matrix $`M^{H} = M^{T}`. So a real matrix of determinant
+one, read over $`\mathbb{C}`, preserves the sesquilinear form of Gram matrix $`c \cdot J`.
+Conversely, for $`c \ne 0`, an element of
+{forward_lean (ns := Matrix)}`Matrix.unitaryGroupOf ((c : ℂ) • J (l := Unit) ℂ)` of determinant one
+is a real matrix.
 
 ## Main statements
 
-* `Matrix.SpecialLinearGroup.toGL_map_mem_unitaryGroupOf_smul_J`: a real matrix of determinant
-  one on `l ⊕ l`, with `l` a singleton, lies in `Matrix.unitaryGroupOf (c • J l ℂ)`.
-* `Matrix.exists_toGL_map_eq_of_mem_unitaryGroupOf_smul_J`: for `c ≠ 0`, an element of
-  `Matrix.unitaryGroupOf (c • J l ℂ)` of determinant one is a real matrix of determinant one.
+* {forward}`Matrix.SpecialLinearGroup.toGL_map_mem_unitaryGroupOf_smul_J`: a real matrix of
+  determinant one on $`l \oplus l`, with $`l` a singleton, lies in
+  {forward_lean (ns := Matrix)}`Matrix.unitaryGroupOf ((c : ℂ) • J (l := Unit) ℂ)`.
+* {forward}`Matrix.exists_toGL_map_eq_of_mem_unitaryGroupOf_smul_J`: for $`c \ne 0`, an element of
+  {forward_lean (ns := Matrix)}`Matrix.unitaryGroupOf ((c : ℂ) • J (l := Unit) ℂ)` of determinant
+  one is a real matrix of determinant one.
 -/
 
 public section
@@ -35,8 +42,9 @@ namespace Matrix
 
 variable {l : Type*} [Fintype l] [Unique l] [DecidableEq l]
 
-/-- A real matrix of determinant one on `l ⊕ l`, for a singleton `l`, read over `ℂ`, lies in
-the unitary group of the sesquilinear form of Gram matrix `c • J`, for every `c : ℂ`. -/
+/-- A real matrix of determinant one on $`l \oplus l`, for a singleton {lean}`l`, read over
+$`\mathbb{C}`, lies in the unitary group of the sesquilinear form of Gram matrix $`c \cdot J`, for
+every $`c : \mathbb{C}`. -/
 theorem SpecialLinearGroup.toGL_map_mem_unitaryGroupOf_smul_J (c : ℂ)
     (N : SpecialLinearGroup (l ⊕ l) ℝ) :
     SpecialLinearGroup.toGL (SpecialLinearGroup.map (algebraMap ℝ ℂ) N) ∈
@@ -52,8 +60,9 @@ theorem SpecialLinearGroup.toGL_map_mem_unitaryGroupOf_smul_J (c : ℂ)
     SpecialLinearGroup.map_apply_coe, hstar, Matrix.mul_smul, Matrix.smul_mul]
   rw [transpose_mul_J_mul_eq_det_smul, hdet, one_smul]
 
-/-- **An element of `unitaryGroupOf (c • J)` of determinant one is real**: for `c ≠ 0` and a
-singleton `l`, such an element is the image of a real matrix of determinant one. -/
+/-- *An element of $`\operatorname{unitaryGroupOf}(c \cdot J)` of determinant one is real*: for
+$`c \ne 0` and a singleton {lean}`l`, such an element is the image of a real matrix of determinant
+one. -/
 theorem exists_toGL_map_eq_of_mem_unitaryGroupOf_smul_J {c : ℂ} (hc : c ≠ 0)
     {h : GL (l ⊕ l) ℂ} (hh : h ∈ unitaryGroupOf (c • J l ℂ))
     (hdet : (h : Matrix (l ⊕ l) (l ⊕ l) ℂ).det = 1) :

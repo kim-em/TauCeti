@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant-one part of an orthogonal subgroup
 
-For any subgroup `U` of the orthogonal group of a nondegenerate form, its determinant-one
-part has index one or two in `U`. The index is two exactly when `U` contains an isometry
+For any subgroup $`U` of the orthogonal group of a nondegenerate form, its determinant-one
+part has index one or two in $`U`. The index is two exactly when $`U` contains an isometry
 of determinant minus one. This applies to lattice stabilizers as well as to the full
 orthogonal group, without assuming that either group is finite.
 
 The results are stated for finite free modules over integral domains. Left separation
 of the polar form is the nondegeneracy hypothesis needed for the determinant to square
-to one; no reflection in `U` is assumed. Only the index-two criterion excludes
+to one; no reflection in $`U` is assumed. Only the index-two criterion excludes
 characteristic two, where the two determinant signs coincide.
 
-If `U` contains an isometry of determinant minus one, every isometry becomes proper after right
-multiplication by an element of `U` (`Subgroup.exists_mem_mul_mem_specialOrthogonalWithin`).
+If $`U` contains an isometry of determinant minus one, every isometry becomes proper after right
+multiplication by an element of $`U`
+({forward}`Subgroup.exists_mem_mul_mem_specialOrthogonalWithin`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §102A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §102A.
 -/
 
 public section
@@ -82,9 +86,9 @@ theorem relIndex_specialOrthogonalWithin_eq_two_iff [NeZero (2 : R)]
         simpa only [one_add_one_eq_two] using neg_eq_iff_add_eq_zero.mp this)).elim
     · exact hi
 
-/-- **`O = SO · U` as soon as `U` is improper**: if the subgroup `U` of the orthogonal group
-contains an isometry of determinant `-1`, then every isometry `g` becomes proper after right
-multiplication by an element of `U`. -/
+/-- *$`O = \operatorname{SO} \cdot U` as soon as {lean}`U` is improper*: if the subgroup {lean}`U`
+of the orthogonal group contains an isometry of determinant $`-1`, then every isometry {lean}`g`
+becomes proper after right multiplication by an element of {lean}`U`. -/
 theorem exists_mem_mul_mem_specialOrthogonalWithin (U : Subgroup (orthogonalGroup Q))
     (hQ : Q.polarBilin.SeparatingLeft) (hU : ∃ k ∈ U, orthogonalDet Q k = -1)
     (g : orthogonalGroup Q) : ∃ k ∈ U, g * k ∈ specialOrthogonalWithin Q := by

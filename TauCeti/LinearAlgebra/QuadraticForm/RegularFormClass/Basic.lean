@@ -11,22 +11,27 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Prod
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 import TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometry classes of regular quadratic forms
 
-Over a field in which `2` is invertible, every nondegenerate quadratic form on a
-finite-dimensional space is isometric to a weighted sum of squares whose weights are units. This
-file turns that diagonalization into a carrier for the isometry classes themselves: a *diagonal
-presentation* is a rank `n` together with a tuple `w : Fin n → Kˣ`, presenting the form
-`⟨w 0, …, w (n - 1)⟩`, and `TauCeti.RegularFormClass K` is the quotient of the presentations by
-isometry of the forms they present.
+Over a field in which $`2` is invertible, every nondegenerate quadratic form on a finite-dimensional
+space is isometric to a weighted sum of squares whose weights are units. This file turns that
+diagonalization into a carrier for the isometry classes themselves: a *diagonal presentation* is a
+rank $`n` together with a tuple
+{forward_lean (ns := TauCeti)}`fun (K : Type) [Field K] (n : ℕ) (w : Fin n → Kˣ) => w`, presenting
+the form $`\langle w 0, \ldots, w (n - 1)\rangle`, and
+{forward_lean (ns := TauCeti)}`fun (K : Type) [Field K] [Invertible (2 : K)] => RegularFormClass K`
+is the quotient of the presentations by isometry of the forms they present.
 
 Presenting classes by tuples of units, rather than by quotienting quadratic forms on arbitrary
 finite-dimensional spaces, keeps the carrier in a single universe and makes the type a plain
-`Quotient` of a sigma type. Mathlib's `QuadraticMap.Equivalent` already compares forms living on
-different spaces, so nothing is lost: two regular forms are isometric exactly when their classes
-agree, and only presentations of equal rank are ever related.
+{name}`Quotient` of a sigma type. Mathlib's {name}`QuadraticMap.Equivalent` already compares forms
+living on different spaces, so nothing is lost: two regular forms are isometric exactly when their
+classes agree, and only presentations of equal rank are ever related.
 
 Concatenating weight tuples presents the orthogonal sum of the presented forms, which makes the
 classes an additive commutative monoid whose zero is the class of the empty presentation and whose
@@ -34,59 +39,70 @@ rank is additive.
 
 ## Main definitions
 
-* `TauCeti.RegularFormPresentation`: a rank together with a tuple of unit weights.
-* `TauCeti.presentedForm`: the weighted sum of squares a presentation stands for.
-* `TauCeti.RegularFormClass`: isometry classes of regular finite-dimensional quadratic forms.
-* `TauCeti.RegularFormClass.rank`: the common rank of the presentations in a class.
-* `TauCeti.RegularFormPresentation.append`: concatenation of presentations.
-* `TauCeti.formClass`: the class of a regular form on a finite-dimensional space.
+* {forward}`TauCeti.RegularFormPresentation`: a rank together with a tuple of unit weights.
+* {forward}`TauCeti.presentedForm`: the weighted sum of squares a presentation stands for.
+* {forward}`TauCeti.RegularFormClass`: isometry classes of regular finite-dimensional quadratic
+  forms.
+* {forward}`TauCeti.RegularFormClass.rank`: the common rank of the presentations in a class.
+* {forward}`TauCeti.RegularFormPresentation.append`: concatenation of presentations.
+* {forward}`TauCeti.formClass`: the class of a regular form on a finite-dimensional space.
 
 ## Main results
 
-* `TauCeti.RegularFormPresentation.ext`: presentations with the same rank and weights agree.
-* `TauCeti.nondegenerate_presentedForm`: a presented form is nondegenerate.
-* `QuadraticForm.orthogonalPairIsometryEquiv`: two orthogonal anisotropic vectors identify their
-  span with the corresponding diagonal plane.
-* `TauCeti.exists_presentedForm_equivalent`: every regular form has a diagonal presentation.
-* `TauCeti.formClass_mk`: the class of a form is computed by any of its diagonalizations.
-* `TauCeti.formClass_eq_iff`: two regular forms are isometric exactly when their classes agree.
-* `TauCeti.formClass_eq_zero_iff`: a regular form has zero class exactly when its space has
+* {forward}`TauCeti.RegularFormPresentation.ext`: presentations with the same rank and weights
+  agree.
+* {forward}`TauCeti.nondegenerate_presentedForm`: a presented form is nondegenerate.
+* {forward}`QuadraticForm.orthogonalPairIsometryEquiv`: two orthogonal anisotropic vectors identify
+  their span with the corresponding diagonal plane.
+* {forward}`TauCeti.exists_presentedForm_equivalent`: every regular form has a diagonal
+  presentation.
+* {forward}`TauCeti.formClass_mk`: the class of a form is computed by any of its diagonalizations.
+* {forward}`TauCeti.formClass_eq_iff`: two regular forms are isometric exactly when their classes
+  agree.
+* {forward}`TauCeti.formClass_eq_zero_iff`: a regular form has zero class exactly when its space has
   dimension zero.
-* `TauCeti.formClass_lift_radical_eq_of_equivalent`: equivalent forms have equal regular quotient
-  classes.
-* `TauCeti.formClass_lift_radical_eq`: a zero-plus-regular splitting computes the regular quotient
-  class.
-* `TauCeti.RegularFormPresentation.prod_append`: concatenation multiplies the weight products.
-* `TauCeti.presentedFormAppendIsometryEquiv`: concatenating weights presents the orthogonal sum.
-* `TauCeti.presentedFormConsIsometryEquiv`: peeling the first weight off presents the form as a
-  line orthogonal to the presentation of the remaining weights.
-* `TauCeti.presentedForm_tail_isRepresentedBy`: the tail of a diagonal presentation is
+* {forward}`TauCeti.formClass_lift_radical_eq_of_equivalent`: equivalent forms have equal regular
+  quotient classes.
+* {forward}`TauCeti.formClass_lift_radical_eq`: a zero-plus-regular splitting computes the regular
+  quotient class.
+* {forward}`TauCeti.RegularFormPresentation.prod_append`: concatenation multiplies the weight
+  products.
+* {forward}`TauCeti.presentedFormAppendIsometryEquiv`: concatenating weights presents the orthogonal
+  sum.
+* {forward}`TauCeti.presentedFormConsIsometryEquiv`: peeling the first weight off presents the form
+  as a line orthogonal to the presentation of the remaining weights.
+* {forward}`TauCeti.presentedForm_tail_isRepresentedBy`: the tail of a diagonal presentation is
   represented by the full form.
-* `QuadraticMap.IsRepresentedBy.exists_formClass_eq_add`: a represented regular form splits off
-  as a summand of the class.
-* `TauCeti.formClass_prod`: the class of an orthogonal product is the sum of the classes.
-* `QuadraticForm.formClass_restrict_add_formClass_restrict_orthogonal`: a regular subspace
+* {forward}`QuadraticMap.IsRepresentedBy.exists_formClass_eq_add`: a represented regular form splits
+  off as a summand of the class.
+* {forward}`TauCeti.formClass_prod`: the class of an orthogonal product is the sum of the classes.
+* {forward}`QuadraticForm.formClass_restrict_add_formClass_restrict_orthogonal`: a regular subspace
   splits the class of a regular space as its own class plus the class of its orthogonal
   complement.
-* `QuadraticForm.formClass_eq_mk_rankOne_add`: a vector of nonzero value splits off its line
-  `⟨Q v⟩`.
-* `TauCeti.RegularFormClass.mk_succ_eq_mk_rankOne_add`: the class of a presentation of positive
-  rank is the rank-one class of its first weight plus the class of the remaining weights.
-* `TauCeti.RegularFormClass.mk_rankOne_inv`: `⟨a⁻¹⟩ ≅ ⟨a⟩`.
-* `TauCeti.RegularFormClass.mk_const`: the form `⟨a, …, a⟩` of rank `n` is `n • ⟨a⟩`.
-* `TauCeti.RegularFormClass.mk_snoc_const`: the form `⟨a, …, a, b⟩` with `n` copies of `a` is
-  `n • ⟨a⟩ + ⟨b⟩`.
-* `TauCeti.RegularFormClass.mk_binary`: the binary form `⟨a, b⟩` is `⟨a⟩ + ⟨b⟩`.
-* `TauCeti.RegularFormClass.mem_unitValueSet_of_mk_add_mk_eq`: if `⟨a⟩ + ⟨b⟩ = ⟨c⟩ + ⟨d⟩`, then
-  `⟨c, d⟩` represents `a`.
-* `TauCeti.RegularFormClass.induction_on_rankOne`: every class is a sum of rank-one classes.
-* `TauCeti.RegularFormClass.exists_eq_add_mk_rankOne` and
-  `TauCeti.RegularFormClass.exists_eq_mk_binary_add`: a class of positive rank splits off a line,
-  and one of rank at least two splits off a binary plane.
+* {forward}`QuadraticForm.formClass_eq_mk_rankOne_add`: a vector of nonzero value splits off its
+  line $`\langle Q v\rangle`.
+* {forward}`TauCeti.RegularFormClass.mk_succ_eq_mk_rankOne_add`: the class of a presentation of
+  positive rank is the rank-one class of its first weight plus the class of the remaining weights.
+* {forward}`TauCeti.RegularFormClass.mk_rankOne_inv`:
+  $`\langle a^{-1}\rangle \cong \langle a\rangle`.
+* {forward}`TauCeti.RegularFormClass.mk_const`: the form $`\langle a, \ldots, a\rangle` of rank $`n`
+  is $`n \cdot \langle a\rangle`.
+* {forward}`TauCeti.RegularFormClass.mk_snoc_const`: the form $`\langle a, \ldots, a, b\rangle` with
+  $`n` copies of $`a` is $`n \cdot \langle a\rangle + \langle b\rangle`.
+* {forward}`TauCeti.RegularFormClass.mk_binary`: the binary form $`\langle a, b\rangle` is
+  $`\langle a\rangle + \langle b\rangle`.
+* {forward}`TauCeti.RegularFormClass.mem_unitValueSet_of_mk_add_mk_eq`: if
+  $`\langle a\rangle + \langle b\rangle = \langle c\rangle + \langle d\rangle`, then
+  $`\langle c, d\rangle` represents $`a`.
+* {forward}`TauCeti.RegularFormClass.induction_on_rankOne`: every class is a sum of rank-one
+  classes.
+* {forward}`TauCeti.RegularFormClass.exists_eq_add_mk_rankOne` and
+  {forward}`TauCeti.RegularFormClass.exists_eq_mk_binary_add`: a class of positive rank splits off a
+  line, and one of rank at least two splits off a binary plane.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I §2 and §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I §2 and §5.
 -/
 
 public section
@@ -101,10 +117,10 @@ variable {K : Type u} [Field K]
 
 /-! ### Diagonal presentations -/
 
-/-- A diagonal presentation: a rank `n` together with a tuple of units, read as the diagonal
-form `⟨w 0, …, w (n - 1)⟩`. The presented form is regular when `2` is invertible in `K`
-(`TauCeti.nondegenerate_presentedForm`); in characteristic two its polar form vanishes, so it need
-not be nondegenerate. -/
+/-- A diagonal presentation: a rank $`n` together with a tuple of units, read as the diagonal form
+$`\langle w 0, \ldots, w (n - 1)\rangle`. The presented form is regular when $`2` is invertible in
+{lean}`K` ({forward}`TauCeti.nondegenerate_presentedForm`); in characteristic two its polar form
+vanishes, so it need not be nondegenerate. -/
 abbrev RegularFormPresentation (K : Type u) [Field K] : Type u := Σ n : ℕ, Fin n → Kˣ
 
 /-- Two presentations agree as soon as they have the same rank and, at every index read through
@@ -118,7 +134,7 @@ theorem RegularFormPresentation.ext {p q : RegularFormPresentation K} (hrank : p
   have hj : j = Fin.cast hrank i := Fin.ext ((Fin.heq_ext_iff hrank).mp hij).symm
   exact heq_of_eq (hj ▸ hweight i)
 
-/-- The form presented by `(n, w)`, namely the weighted sum of squares with weights `w`. -/
+/-- The form presented by $`(n, w)`, namely the weighted sum of squares with weights $`w`. -/
 def presentedForm (p : RegularFormPresentation K) : QuadraticForm K (Fin p.1 → K) :=
   weightedSumSquares K fun i => ((p.2 i : K))
 
@@ -128,8 +144,9 @@ theorem presentedForm_apply (p : RegularFormPresentation K) (x : Fin p.1 → K) 
     presentedForm p x = ∑ i, (p.2 i : K) * (x i * x i) := by
   simp [presentedForm, weightedSumSquares_apply]
 
-/-- The presented form is Mathlib's weighted sum of squares taken with the `Kˣ`-action, which is
-the shape produced by `QuadraticForm.equivalent_weightedSumSquares_units_of_nondegenerate'`. -/
+/-- The presented form is Mathlib's weighted sum of squares taken with the $`K^x`-action, which is
+the shape produced by {name}`QuadraticForm.equivalent_weightedSumSquares_units_of_nondegenerate'`.
+-/
 theorem presentedForm_eq_weightedSumSquares (p : RegularFormPresentation K) :
     presentedForm p = weightedSumSquares K p.2 := by
   ext x
@@ -143,8 +160,9 @@ theorem presentedForm_eq_weightedSumSquares_coe {n : ℕ} (w : Fin n → Kˣ) :
   ext x
   simp only [weightedSumSquares_apply, Units.smul_def, smul_eq_mul]
 
-/-- A binary presented form `⟨w₀, w₁⟩` is the weighted sum of squares with the two coerced weights
-`w₀`, `w₁`, which is the shape in which the binary value and classification criteria are stated. -/
+/-- A binary presented form $`\langle w_0, w_1\rangle` is the weighted sum of squares with the two
+coerced weights $`w_0`, $`w_1`, which is the shape in which the binary value and classification
+criteria are stated. -/
 theorem presentedForm_two (w : Fin 2 → Kˣ) :
     presentedForm ⟨2, w⟩ = weightedSumSquares K ![(w 0 : K), (w 1 : K)] := by
   rw [presentedForm_eq_weightedSumSquares_coe]
@@ -163,7 +181,8 @@ theorem nondegenerate_presentedForm [Invertible (2 : K)] (p : RegularFormPresent
   funext i
   exact hv i (by simp [Units.ne_zero])
 
-/-- Two orthogonal anisotropic vectors span a copy of the diagonal plane `⟨Q x, Q y⟩`. -/
+/-- Two orthogonal anisotropic vectors span a copy of the diagonal plane $`\langle Q x, Q y\rangle`.
+-/
 noncomputable def _root_.QuadraticForm.orthogonalPairIsometryEquiv
     {V : Type v} [AddCommGroup V] [Module K V] [Invertible (2 : K)]
     (Q : QuadraticForm K V) {x y : V} (a b : Kˣ) (hx : Q x = a) (hy : Q y = b)
@@ -200,9 +219,9 @@ noncomputable def _root_.QuadraticForm.orthogonalPairIsometryEquiv
 /-! ### The carrier -/
 
 /-- Two presentations are related when the forms they present are isometric. Mathlib's
-`QuadraticMap.Equivalent` already compares forms on different spaces, so presentations of
-different ranks may be compared; `TauCeti.fst_eq_of_presentedForm_equivalent` shows that only
-presentations of equal rank are ever related. -/
+{name}`QuadraticMap.Equivalent` already compares forms on different spaces, so presentations of
+different ranks may be compared; {forward}`TauCeti.fst_eq_of_presentedForm_equivalent` shows that
+only presentations of equal rank are ever related. -/
 instance regularFormSetoid (K : Type u) [Field K] : Setoid (RegularFormPresentation K) where
   r p q := (presentedForm p).Equivalent (presentedForm q)
   iseqv :=
@@ -215,7 +234,7 @@ instance regularFormSetoid (K : Type u) [Field K] : Setoid (RegularFormPresentat
 theorem regularFormSetoid_iff {p q : RegularFormPresentation K} :
     p ≈ q ↔ (presentedForm p).Equivalent (presentedForm q) := Iff.rfl
 
-/-- Isometry classes of diagonal presentations. When `2` is invertible in `K` every presented
+/-- Isometry classes of diagonal presentations. When $`2` is invertible in {lean}`K` every presented
 form is regular and every regular form on a finite-dimensional space is presented, so this is
 exactly the set of isometry classes of regular finite-dimensional quadratic forms; over a field
 of characteristic two it is only the quotient of the diagonal presentations by isometry. -/
@@ -244,8 +263,9 @@ def RegularFormClass.rank : RegularFormClass K → ℕ :=
 theorem RegularFormClass.rank_mk (p : RegularFormPresentation K) :
     RegularFormClass.rank (Quotient.mk (regularFormSetoid K) p) = p.1 := (rfl)
 
-/-- **A rank-one class is the class of its inverse weight**: `⟨a⁻¹⟩ ≅ ⟨a⟩`, since `a⁻¹` and `a`
-differ by the square `a⁻¹ * a⁻¹`. The isometry is multiplication by `a⁻¹`, so this holds in every
+/-- *A rank-one class is the class of its inverse weight*:
+$`\langle a^{-1}\rangle \cong \langle a\rangle`, since $`a^{-1}` and {lean}`a` differ by the square
+$`a^{-1} \cdot a^{-1}`. The isometry is multiplication by $`a^{-1}`, so this holds in every
 characteristic. -/
 @[simp]
 theorem RegularFormClass.mk_rankOne_inv (a : Kˣ) :
@@ -336,7 +356,7 @@ def presentedFormAppendIsometryEquiv (p q : RegularFormPresentation K) :
       (LinearEquiv.sumArrowLequivProdArrow (Fin p.1) (Fin q.1) K K)
   map_app' x := prod_apply_split p.2 q.2 x
 
-/-- The forward map of `TauCeti.presentedFormAppendIsometryEquiv` splits the coordinates into
+/-- The forward map of {name}`TauCeti.presentedFormAppendIsometryEquiv` splits the coordinates into
 the two concatenated halves. -/
 @[simp]
 theorem presentedFormAppendIsometryEquiv_apply (p q : RegularFormPresentation K)
@@ -354,8 +374,8 @@ theorem presentedFormAppendIsometryEquiv_apply (p q : RegularFormPresentation K)
     (LinearEquiv.sumArrowLequivProdArrow (Fin m) (Fin n) K K)) x = _
   ext <;> rfl
 
-/-- The inverse map of `TauCeti.presentedFormAppendIsometryEquiv` concatenates the two coordinate
-tuples. -/
+/-- The inverse map of {name}`TauCeti.presentedFormAppendIsometryEquiv` concatenates the two
+coordinate tuples. -/
 @[simp]
 theorem presentedFormAppendIsometryEquiv_symm_apply (p q : RegularFormPresentation K)
     (x : (Fin p.1 → K) × (Fin q.1 → K)) :
@@ -380,15 +400,15 @@ theorem equivalent_presentedForm_append_prod (p q : RegularFormPresentation K) :
       ((presentedForm p).prod (presentedForm q)) :=
   ⟨presentedFormAppendIsometryEquiv p q⟩
 
-/-- A presentation of rank `m + n` is the concatenation of its first `m` and its last `n`
-weights. -/
+/-- A presentation of rank $`m + n` is the concatenation of its first {lean}`m` and its last
+{lean}`n` weights. -/
 theorem RegularFormPresentation.append_castAdd_natAdd {m n : ℕ} (w : Fin (m + n) → Kˣ) :
     RegularFormPresentation.append ⟨m, fun i => w (Fin.castAdd n i)⟩
       ⟨n, fun i => w (Fin.natAdd m i)⟩ = ⟨m + n, w⟩ := by
   rw [RegularFormPresentation.append_def, Fin.append_castAdd_natAdd]
 
-/-- The form presented by `m + n` weights is isometric to the orthogonal sum of the forms
-presented by its first `m` and by its last `n` weights. -/
+/-- The form presented by $`m + n` weights is isometric to the orthogonal sum of the forms
+presented by its first {lean}`m` and by its last {lean}`n` weights. -/
 theorem equivalent_presentedForm_prod_castAdd_natAdd {m n : ℕ} (w : Fin (m + n) → Kˣ) :
     (presentedForm ⟨m + n, w⟩).Equivalent
       ((presentedForm ⟨m, fun i => w (Fin.castAdd n i)⟩).prod
@@ -396,10 +416,11 @@ theorem equivalent_presentedForm_prod_castAdd_natAdd {m n : ℕ} (w : Fin (m + n
   rw [← RegularFormPresentation.append_castAdd_natAdd]
   exact equivalent_presentedForm_append_prod _ _
 
-/-- Peeling the first weight off a presentation of positive rank exhibits the presented form as
-the orthogonal sum of the line `⟨w 0⟩` and the presentation of the remaining weights:
-`⟨w 0⟩ ⊥ ⟨w 1, …, w n⟩ ≅ ⟨w 0, …, w n⟩`. The first factor is carried by `K` itself rather than by
-`Fin 1 → K`, which is what makes it a line spanned by `1`. -/
+/-- Peeling the first weight off a presentation of positive rank exhibits the presented form as the
+orthogonal sum of the line $`\langle w 0\rangle` and the presentation of the remaining weights:
+$`\langle w 0\rangle \bot \langle w 1, \ldots, w n\rangle \cong \langle w 0, \ldots, w n\rangle`.
+The first factor is carried by {lean}`K` itself rather than by {lean}`Fin 1 → K`, which is what
+makes it a line spanned by $`1`. -/
 def presentedFormConsIsometryEquiv {n : ℕ} (w : Fin (n + 1) → Kˣ) :
     (((w 0 : K) • (QuadraticMap.sq : QuadraticForm K K)).prod
         (presentedForm ⟨n, fun i => w i.succ⟩)).IsometryEquiv (presentedForm ⟨n + 1, w⟩) where
@@ -417,8 +438,8 @@ theorem presentedForm_tail_isRepresentedBy {n : ℕ} (w : Fin (n + 1) → Kˣ) :
   (QuadraticMap.isRepresentedBy_prod_right _ _).trans
     (QuadraticMap.Equivalent.isRepresentedBy ⟨presentedFormConsIsometryEquiv w⟩)
 
-/-- A diagonal form `⟨w₀, w₁, …, wₙ⟩` is isotropic exactly when `⟨w₁, …, wₙ⟩` represents
-`-w₀`. -/
+/-- A diagonal form $`\langle w_0, w_1, \ldots, w_n\rangle` is isotropic exactly when
+$`\langle w_1, \ldots, w_n\rangle` represents $`-w_0`. -/
 theorem not_anisotropic_presentedForm_succ_iff [Invertible (2 : K)] {n : ℕ}
     (w : Fin (n + 1) → Kˣ) :
     ¬(presentedForm ⟨n + 1, w⟩).Anisotropic ↔
@@ -428,9 +449,10 @@ theorem not_anisotropic_presentedForm_succ_iff [Invertible (2 : K)] {n : ℕ}
     ← QuadraticMap.Equivalent.anisotropic_iff ⟨QuadraticMap.IsometryEquiv.prodComm _ _⟩]
   simp
 
-/-- A diagonal form `⟨w₀, w₁, w₂, …⟩` of rank `2 + n` with `n ≠ 0` is isotropic exactly when some
-unit value `x` of its binary head `⟨w₀, w₁⟩` has `-x` a value of its tail `⟨w₂, …⟩`. The head is
-stated as a weighted sum of squares, the shape in which the binary value criteria are stated. -/
+/-- A diagonal form $`\langle w_0, w_1, w_2, \ldots\rangle` of rank $`2 + n` with $`n \ne 0` is
+isotropic exactly when some unit value $`x` of its binary head $`\langle w_0, w_1\rangle` has $`-x`
+a value of its tail $`\langle w_2, \ldots\rangle`. The head is stated as a weighted sum of squares,
+the shape in which the binary value criteria are stated. -/
 theorem not_anisotropic_presentedForm_two_add_iff [Invertible (2 : K)] {n : ℕ} [NeZero n]
     (w : Fin (2 + n) → Kˣ) :
     ¬(presentedForm ⟨2 + n, w⟩).Anisotropic ↔
@@ -454,7 +476,8 @@ private theorem presentedFormConsIsometryEquiv_toLinearEquiv {n : ℕ} (w : Fin 
     (presentedFormConsIsometryEquiv w).toLinearEquiv =
       Fin.consLinearEquiv K (fun _ : Fin (n + 1) ↦ K) := rfl
 
-/-- The forward map of `TauCeti.presentedFormConsIsometryEquiv` prepends the line coordinate. -/
+/-- The forward map of {name}`TauCeti.presentedFormConsIsometryEquiv` prepends the line coordinate.
+-/
 @[simp]
 theorem presentedFormConsIsometryEquiv_apply {n : ℕ} (w : Fin (n + 1) → Kˣ)
     (x : K × (Fin n → K)) :
@@ -463,7 +486,7 @@ theorem presentedFormConsIsometryEquiv_apply {n : ℕ} (w : Fin (n + 1) → Kˣ)
   ext i
   exact Fin.consLinearEquiv_apply K (fun _ : Fin (n + 1) ↦ K) x i
 
-/-- The inverse map of `TauCeti.presentedFormConsIsometryEquiv` separates the first coordinate
+/-- The inverse map of {name}`TauCeti.presentedFormConsIsometryEquiv` separates the first coordinate
 from the remaining coordinates. -/
 @[simp]
 theorem presentedFormConsIsometryEquiv_symm_apply {n : ℕ} (w : Fin (n + 1) → Kˣ)
@@ -568,7 +591,7 @@ theorem RegularFormClass.rank_zero : RegularFormClass.rank (0 : RegularFormClass
 
 -- Not `@[simp]`: `RegularFormClass K` is a semiring in downstream modules, where
 -- `nsmul_eq_mul` rewrites the left-hand side and makes this declaration fail `simpNF`.
-/-- The orthogonal sum of `n` copies of a class has `n` times its rank. -/
+/-- The orthogonal sum of {lean}`n` copies of a class has {lean}`n` times its rank. -/
 theorem RegularFormClass.rank_nsmul (n : ℕ) (x : RegularFormClass K) :
     (n • x).rank = n * x.rank := by
   induction n with
@@ -604,7 +627,7 @@ private theorem RegularFormClass.mk_succ {n : ℕ} (w : Fin (n + 1) → Kˣ) :
   exact congrArg (Quotient.mk (regularFormSetoid K)) (congrArg (Sigma.mk (n + 1)) hw.symm)
 
 /-- Peeling the first weight off a presentation of positive rank splits its class as the
-rank-one class `⟨w 0⟩` plus the class of the remaining weights. -/
+rank-one class $`\langle w 0\rangle` plus the class of the remaining weights. -/
 theorem RegularFormClass.mk_succ_eq_mk_rankOne_add {n : ℕ} (w : Fin (n + 1) → Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨n + 1, w⟩ =
       Quotient.mk (regularFormSetoid K) ⟨1, fun _ => w 0⟩ +
@@ -616,9 +639,9 @@ theorem RegularFormClass.mk_succ_eq_mk_rankOne_add {n : ℕ} (w : Fin (n + 1) �
     Fin.cast_cast, Fin.cast_eq_self]
   exact (congrFun (Fin.cons_self_tail w) i).symm
 
-/-- The diagonal form `⟨a, …, a⟩` with `n` equal weights is the orthogonal sum of `n` copies
-of the line `⟨a⟩`. This is not a `simp` lemma: at `n = 1` its right side contains its left
-side, so `simp` would loop. -/
+/-- The diagonal form $`\langle a, \ldots, a\rangle` with {lean}`n` equal weights is the orthogonal
+sum of {lean}`n` copies of the line $`\langle a\rangle`. This is not a {tactic}`simp` lemma: at
+$`n = 1` its right side contains its left side, so {tactic}`simp` would loop. -/
 theorem RegularFormClass.mk_const (n : ℕ) (a : Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨n, fun _ => a⟩ =
       n • Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ := by
@@ -629,7 +652,8 @@ theorem RegularFormClass.mk_const (n : ℕ) (a : Kˣ) :
       (RegularFormPresentation.ext rfl fun i => i.elim0)
   | succ n ih => rw [RegularFormClass.mk_succ_eq_mk_rankOne_add, ih, succ_nsmul']
 
-/-- The diagonal form `⟨a, …, a, b⟩` with `n` copies of `a` is `n • ⟨a⟩ + ⟨b⟩`. -/
+/-- The diagonal form $`\langle a, \ldots, a, b\rangle` with {lean}`n` copies of {lean}`a` is
+$`n \cdot \langle a\rangle + \langle b\rangle`. -/
 theorem RegularFormClass.mk_snoc_const (n : ℕ) (a b : Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨n + 1, Fin.snoc (fun _ : Fin n => a) b⟩ =
       n • Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ +
@@ -637,7 +661,8 @@ theorem RegularFormClass.mk_snoc_const (n : ℕ) (a b : Kˣ) :
   rw [RegularFormClass.mk_succ, ← RegularFormClass.mk_const]
   simp only [Fin.init_snoc, Fin.snoc_last]
 
-/-- The binary diagonal form `⟨a, b⟩` is the orthogonal sum of the lines `⟨a⟩` and `⟨b⟩`. -/
+/-- The binary diagonal form $`\langle a, b\rangle` is the orthogonal sum of the lines
+$`\langle a\rangle` and $`\langle b\rangle`. -/
 theorem RegularFormClass.mk_binary (a b : Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩ =
       Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ +
@@ -645,7 +670,8 @@ theorem RegularFormClass.mk_binary (a b : Kˣ) :
   rw [RegularFormClass.mk_succ_eq_mk_rankOne_add]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_fin_one]
 
-/-- If `⟨a⟩ + ⟨b⟩ = ⟨c⟩ + ⟨d⟩`, then the binary form `⟨c, d⟩` represents `a`. -/
+/-- If $`\langle a\rangle + \langle b\rangle = \langle c\rangle + \langle d\rangle`, then the binary
+form $`\langle c, d\rangle` represents {lean}`a`. -/
 theorem RegularFormClass.mem_unitValueSet_of_mk_add_mk_eq {a b c d : Kˣ}
     (h : Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ +
         Quotient.mk (regularFormSetoid K) ⟨1, fun _ => b⟩ =
@@ -678,8 +704,8 @@ theorem RegularFormClass.induction_on_rankOne {motive : RegularFormClass K → P
       exact zero
     | succ n ih => exact RegularFormClass.mk_succ w ▸ add_rankOne _ _ (ih (Fin.init w))
 
-/-- **A class of positive rank splits off a line**: it is `y + ⟨a⟩` for some unit `a` and a
-class `y` of rank one less. -/
+/-- *A class of positive rank splits off a line*: it is $`y + \langle a\rangle` for some unit $`a`
+and a class $`y` of rank one less. -/
 theorem RegularFormClass.exists_eq_add_mk_rankOne {x : RegularFormClass K} (hx : 1 ≤ x.rank) :
     ∃ (a : Kˣ) (y : RegularFormClass K), y.rank + 1 = x.rank ∧
       x = y + Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ := by
@@ -690,8 +716,8 @@ theorem RegularFormClass.exists_eq_add_mk_rankOne {x : RegularFormClass K} (hx :
     exact ⟨w 0, Quotient.mk _ ⟨n, fun i => w i.succ⟩, by simp,
       (mk_succ_eq_mk_rankOne_add w).trans (add_comm _ _)⟩
 
-/-- **A class of rank at least two splits off a binary plane**: it is `⟨a, b⟩ + y` for some
-units `a, b` and a class `y` of rank two less. -/
+/-- *A class of rank at least two splits off a binary plane*: it is $`\langle a, b\rangle + y` for
+some units $`a, b` and a class $`y` of rank two less. -/
 theorem RegularFormClass.exists_eq_mk_binary_add {x : RegularFormClass K} (hx : 2 ≤ x.rank) :
     ∃ (a b : Kˣ) (y : RegularFormClass K), y.rank + 2 = x.rank ∧
       x = Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩ + y := by
@@ -746,8 +772,8 @@ theorem formClass_lift_radical_eq_of_equivalent {Q : QuadraticForm K V} {R : Qua
       formClass (R.lift R.radical le_rfl) R.nondegenerate_lift_radical :=
   (formClass_eq_iff _ _ _ _).2 h.lift_radical
 
-/-- The class of the regular part of `Q` is the class of the regular summand in any splitting of
-`Q` as the orthogonal sum of a zero form and a regular form. -/
+/-- The class of the regular part of {lean}`Q` is the class of the regular summand in any splitting
+of {lean}`Q` as the orthogonal sum of a zero form and a regular form. -/
 theorem formClass_lift_radical_eq {T : Type*} [AddCommGroup T] [Module K T]
     {Q : QuadraticForm K V} {R : QuadraticForm K W} (hR : R.Nondegenerate)
     (h : Q.Equivalent ((0 : QuadraticForm K T).prod R)) :
@@ -798,8 +824,8 @@ theorem _root_.QuadraticMap.IsRepresentedBy.exists_formClass_eq_add
   rw [← formClass_prod, formClass_eq_iff]
   exact hsplit
 
-/-- **Orthogonal splitting.** A regular subspace `U` of a regular space splits the class of the
-space as the class of `U` plus the class of its orthogonal complement. -/
+/-- *Orthogonal splitting.* A regular subspace {lean}`U` of a regular space splits the class of the
+space as the class of {lean}`U` plus the class of its orthogonal complement. -/
 theorem _root_.QuadraticForm.formClass_restrict_add_formClass_restrict_orthogonal
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) {U : Submodule K V}
     (hU : (Q.restrict U).Nondegenerate) :
@@ -810,7 +836,8 @@ theorem _root_.QuadraticForm.formClass_restrict_add_formClass_restrict_orthogona
   exact ⟨IsometryEquiv.prodRestrictOrthogonal Q U hU.isCompl_orthogonal⟩
 
 omit [FiniteDimensional K V] in
-/-- The line spanned by a vector `v` with `Q v ≠ 0` has the rank-one class `⟨Q v⟩`. -/
+/-- The line spanned by a vector {lean}`v` with {lean}`Q v ≠ 0` has the rank-one class
+$`\langle Q v\rangle`. -/
 theorem _root_.QuadraticForm.formClass_restrict_span_singleton (Q : QuadraticForm K V) {v : V}
     (hv : Q v ≠ 0) :
     formClass (Q.restrict (K ∙ v)) (nondegenerate_restrict_span_singleton (.of_ne_zero hv)) =
@@ -822,8 +849,8 @@ theorem _root_.QuadraticForm.formClass_restrict_span_singleton (Q : QuadraticFor
   rw [presentedForm_apply]
   simp [QuadraticMap.map_smul, mul_comm]
 
-/-- **Splitting off a line.** A vector `v` with `Q v ≠ 0` splits the class of a regular form as
-the line `⟨Q v⟩` plus the class of the orthogonal complement of `v`. -/
+/-- *Splitting off a line.* A vector {lean}`v` with {lean}`Q v ≠ 0` splits the class of a regular
+form as the line $`\langle Q v\rangle` plus the class of the orthogonal complement of {lean}`v`. -/
 theorem _root_.QuadraticForm.formClass_eq_mk_rankOne_add (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) {v : V} (hv : Q v ≠ 0) :
     formClass Q hQ = Quotient.mk (regularFormSetoid K) ⟨1, fun _ => Units.mk0 (Q v) hv⟩ +

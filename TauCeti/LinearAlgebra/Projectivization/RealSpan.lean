@@ -8,12 +8,14 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Real spans of complex lines
 
 A line in the complexification of a real vector space determines a real subspace: the image
-of its underlying real vector space under real part. For any nonzero representative `z`,
-this is the span of the real and imaginary parts of `z`. Defining it directly on the line
+of its underlying real vector space under real part. For any nonzero representative $`z`,
+this is the span of the real and imaginary parts of $`z`. Defining it directly on the line
 makes independence of the representative automatic. On an isotropic positive line this
 subspace is the positive real plane used in the description of period domains.
 -/

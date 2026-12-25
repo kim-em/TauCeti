@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Real projective classes of unit vectors
 

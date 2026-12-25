@@ -12,27 +12,32 @@ public import Mathlib.RingTheory.IsTensorProduct
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and quadratic forms
 
 This file shows that tensor products preserve isometric equivalences and equivalence of quadratic
 forms, including Mathlib's heterobasic tensor products whose left factor is a form over an
-`R`-algebra `A`. It complements Mathlib's tensor product of quadratic-form isometries.
+$`R`-algebra $`A`. It complements Mathlib's tensor product of quadratic-form isometries.
 It also characterizes the pullback of a quadratic map to a scalar extension by its values
 on pure tensors with first factor one.
 
 ## Main definitions
 
-* `QuadraticMap.IsometryEquiv.tmul`: the tensor product of two isometric equivalences.
-* `QuadraticMap.Equivalent.tmul`: tensor products preserve equivalence of quadratic forms.
-* `QuadraticForm.smul_tmul`: scaling the left form scales the tensor product.
-* `QuadraticMap.rankOneTensorIsometry`: tensoring with `a • sq` scales the other form by `a`.
-* `QuadraticForm.IsometryEquiv.tmulProd`: tensor product distributes over orthogonal product.
-* `QuadraticForm.basisRepr_tmul_tensorProduct`: in the tensor product of orthogonal bases, the
-  tensor product of two quadratic forms is the diagonal form of the products of their values.
-* `QuadraticForm.tmul_weightedSumSquares_equivalent`: the tensor product of two weighted sums of
-  squares is the weighted sum of squares with the product weights.
+* {forward}`QuadraticMap.IsometryEquiv.tmul`: the tensor product of two isometric equivalences.
+* {forward}`QuadraticMap.Equivalent.tmul`: tensor products preserve equivalence of quadratic forms.
+* {forward}`QuadraticForm.smul_tmul`: scaling the left form scales the tensor product.
+* {forward}`QuadraticMap.rankOneTensorIsometry`: tensoring with $`a \cdot sq` scales the other form
+  by $`a`.
+* {forward}`QuadraticForm.IsometryEquiv.tmulProd`: tensor product distributes over orthogonal
+  product.
+* {forward}`QuadraticForm.basisRepr_tmul_tensorProduct`: in the tensor product of orthogonal bases,
+  the tensor product of two quadratic forms is the diagonal form of the products of their values.
+* {forward}`QuadraticForm.tmul_weightedSumSquares_equivalent`: the tensor product of two weighted
+  sums of squares is the weighted sum of squares with the product weights.
 -/
 
 public section
@@ -42,7 +47,7 @@ namespace TauCeti
 open scoped TensorProduct
 open QuadraticMap
 
-/-- Pullback along the base-change equivalence is determined by the values on `1 ⊗ₜ x`. -/
+/-- Pullback along the base-change equivalence is determined by the values on $`1 \otimes x`. -/
 theorem _root_.IsBaseChange.eq_comp_quadraticMap_iff
     {R A M U D : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
     [AddCommMonoid M] [Module R M] [AddCommMonoid U] [Module R U] [Module A U]
@@ -68,7 +73,7 @@ theorem _root_.QuadraticForm.smul_tmul
     QuadraticForm.tmul (a • Q₁) Q₂ = a • QuadraticForm.tmul Q₁ Q₂ := by
   rw [← map_smul, TensorProduct.smul_tmul']
 
-/-- Tensoring a form with the quadratic line `a • sq` is isometric to scaling by `a`.
+/-- Tensoring a form with the quadratic line $`a \cdot sq` is isometric to scaling by {lean}`a`.
 The isometry is the left unit equivalence of the tensor product. -/
 def _root_.QuadraticMap.rankOneTensorIsometry
     {V : Type*} [AddCommGroup V] [Module R V] (Q : QuadraticForm R V) (a : R) :
@@ -90,8 +95,8 @@ theorem _root_.QuadraticMap.rankOneTensorIsometry_symm_apply
     (rankOneTensorIsometry Q a).symm v = (1 : R) ⊗ₜ[R] v :=
   TensorProduct.lid_symm_apply v
 
-/-- Tensor product of isometric equivalences of quadratic forms. As for `QuadraticForm.tmul`, the
-left factors may be forms over an `R`-algebra `A`. -/
+/-- Tensor product of isometric equivalences of quadratic forms. As for {name}`QuadraticForm.tmul`,
+the left factors may be forms over an {lean}`R`-algebra {lean}`A`. -/
 def _root_.QuadraticMap.IsometryEquiv.tmul
     {A M₁ M₂ N₁ N₂ : Type*} [CommRing A] [Algebra R A]
     [AddCommGroup M₁] [Module R M₁] [Module A M₁] [IsScalarTower R A M₁]

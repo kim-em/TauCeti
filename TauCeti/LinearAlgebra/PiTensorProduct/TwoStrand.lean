@@ -11,34 +11,41 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 -- `Matrix.sum_sum_smul_congruence`, the scalar regrouping behind the congruence below.
 import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure tensors on two strands
 
-Calculations on a tensor square index their pure tensors by `Fin 2`, and repeatedly need the same
-three pieces of bookkeeping: a sum over the functions `Fin 2 → ι` is a double sum, a pure tensor
-indexed by `Fin 2` may be rewritten in `![·, ·]` form, and pushing a matrix through both strands
-re-expands a basis pure tensor in the standard basis. None of them says anything about what the
-tensor square is being used for, so they live here rather than in any one consumer.
+Calculations on a tensor square index their pure tensors by {lean}`Fin 2`, and repeatedly need the
+same three pieces of bookkeeping: a sum over the functions {forward_lean}`Fin 2 → ι` is a double
+sum, a pure tensor indexed by {lean}`Fin 2` may be rewritten in {syntax term}`![·, ·]` form, and
+pushing a matrix through both strands re-expands a basis pure tensor in the standard basis. None of
+them says anything about what the tensor square is being used for, so they live here rather than in
+any one consumer.
 
 ## Main results
 
-* `TauCeti.sum_pi_fin_two`: a sum over `Fin 2 → ι` is a double sum over `ι`.
-* `TauCeti.tprod_fin_two`: a pure tensor on two strands is `⨂ₜ ![v 0, v 1]`.
-* `Matrix.piTensorProductMap_tprod_single`: applying a matrix in both strands re-expands a basis
-  pure tensor in the standard basis. Use it whenever a two-strand pure tensor of standard basis
-  vectors is pushed through `PiTensorProduct.map` and the result is wanted coefficientwise.
-* `Matrix.piTensorProductMap_bivector`: the same for a whole bivector `∑ x y, K x y • ⨂ₜ`, which
-  becomes the bivector of the congruate `A * K * Aᵀ`. `A` may be rectangular, so the result is
-  indexed by its row type. The scalar regrouping behind it is `Matrix.sum_sum_smul_congruence`,
-  which has no tensor content and lives in `TauCeti/LinearAlgebra/Matrix/Congruence.lean`.
+* {forward}`TauCeti.sum_pi_fin_two`: a sum over {forward_lean}`Fin 2 → ι` is a double sum over
+  $`\iota`.
+* {forward}`TauCeti.tprod_fin_two`: a pure tensor on two strands is $`\bigotimes_t [v(0), v(1)]`.
+* {forward}`Matrix.piTensorProductMap_tprod_single`: applying a matrix in both strands re-expands a
+  basis pure tensor in the standard basis. Use it whenever a two-strand pure tensor of standard
+  basis vectors is pushed through {name}`PiTensorProduct.map` and the result is wanted
+  coefficientwise.
+* {forward}`Matrix.piTensorProductMap_bivector`: the same for a whole bivector
+  $`\sum_{x, y} K(x, y) \cdot \bigotimes_t (\ldots)`, which becomes the bivector of the congruate
+  $`A \cdot K \cdot A^T`. $`A` may be rectangular, so the result is indexed by its row type. The
+  scalar regrouping behind it is {name}`Matrix.sum_sum_smul_congruence`, which has no tensor content
+  and lives in {module}`TauCeti.LinearAlgebra.Matrix.Congruence`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A sum over the functions `Fin 2 → ι` is a double sum. -/
+/-- A sum over the functions {lean}`Fin 2 → ι` is a double sum. -/
 theorem sum_pi_fin_two {ι M : Type*} [Fintype ι] [AddCommMonoid M] (f : ι → ι → M) :
     ∑ r : Fin 2 → ι, f (r 0) (r 1) = ∑ p : ι, ∑ q : ι, f p q :=
   Eq.trans
@@ -46,7 +53,7 @@ theorem sum_pi_fin_two {ι M : Type*} [Fintype ι] [AddCommMonoid M] (f : ι →
       (fun pq : ι × ι => f pq.1 pq.2) fun _ => rfl)
     (Fintype.sum_prod_type' f)
 
-/-- A pure tensor on two strands, written in `![·, ·]` form. -/
+/-- A pure tensor on two strands, written in {syntax term}`![·, ·]` form. -/
 theorem tprod_fin_two {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     (v : Fin 2 → M) :
     PiTensorProduct.tprod R v = PiTensorProduct.tprod R ![v 0, v 1] := by
@@ -58,8 +65,9 @@ end TauCeti
 
 namespace Matrix
 
-/-- Applying a matrix `A` in both strands re-expands a pure tensor of standard basis vectors back
-in the standard basis: the coefficient of `Pi.single p 1 ⊗ Pi.single q 1` is `A p x * A q y`. -/
+/-- Applying a matrix {lean}`A` in both strands re-expands a pure tensor of standard basis vectors
+back in the standard basis: the coefficient of
+$`\operatorname{single}(p, 1) \otimes \operatorname{single}(q, 1)` is $`A(p, x) \cdot A(q, y)`. -/
 theorem piTensorProductMap_tprod_single {ι κ R : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] [CommSemiring R] (A : Matrix κ ι R) (x y : ι) :
     PiTensorProduct.map (fun _ : Fin 2 => Matrix.mulVecLin A)
@@ -87,8 +95,9 @@ theorem piTensorProductMap_tprod_single {ι κ R : Type*} [Fintype ι] [Decidabl
   rw [MultilinearMap.map_smul_univ, hr, Fin.prod_univ_two]
   simp
 
-/-- Applying a matrix `A` in both tensor factors turns the bivector of `K` into the bivector of the
-congruate `A * K * Aᵀ`. It is the computation behind the invariance of the Brauer cup. -/
+/-- Applying a matrix {lean}`A` in both tensor factors turns the bivector of {lean}`K` into the
+bivector of the congruate $`A \cdot K \cdot A^T`. It is the computation behind the invariance of the
+Brauer cup. -/
 theorem piTensorProductMap_bivector {ι κ R : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] [CommSemiring R] (A : Matrix κ ι R) (K : Matrix ι ι R) :
     PiTensorProduct.map (fun _ : Fin 2 => Matrix.mulVecLin A)

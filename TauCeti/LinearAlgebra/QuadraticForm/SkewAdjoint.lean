@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of the orthogonal Lie algebra along an isometry
 
-The orthogonal Lie algebra of a quadratic form `Q` is Mathlib's Lie subalgebra
-`skewAdjointLieSubalgebra (QuadraticMap.polarBilin Q)` of the endomorphisms that are skew-adjoint
-for the polar form. An isometric equivalence `e : Q₁.IsometryEquiv Q₂` preserves the polar form,
-so conjugation `f ↦ e ∘ f ∘ e⁻¹` identifies the two orthogonal Lie algebras. This is the
-infinitesimal counterpart of `QuadraticMap.IsometryEquiv.orthogonalGroupCongr`.
+The orthogonal Lie algebra of a quadratic form $`Q` is Mathlib's Lie subalgebra
+{name}`skewAdjointLieSubalgebra` of {name}`QuadraticMap.polarBilin` applied to $`Q`, of the
+endomorphisms that are skew-adjoint for the polar form. An isometric equivalence $`e`, a
+{name}`QuadraticMap.IsometryEquiv` from $`Q_1` to $`Q_2` preserves the polar form, so
+conjugation $`f \mapsto e \circ f \circ e^{-1}` identifies the two
+orthogonal Lie algebras. This is the infinitesimal counterpart of
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic")}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr`.
 
-The equivalence is assembled from Mathlib's `skewAdjointLieSubalgebraEquiv`, which transports the
-skew-adjoint endomorphisms of a bilinear form `B` along a linear equivalence `e` from those of
-`B.compl₁₂ e e`.
+The equivalence is assembled from Mathlib's {name}`skewAdjointLieSubalgebraEquiv`, which transports
+the skew-adjoint endomorphisms of a bilinear form $`B` along a linear equivalence $`e` from those of
+{name}`LinearMap.compl₁₂` applied to $`B`, $`e` and $`e`.
 
 ## Main definitions
 
-* `QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr`: the Lie algebra equivalence of
-  orthogonal Lie algebras induced by an isometric equivalence.
+* {forward}`QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr`: the Lie algebra equivalence
+  of orthogonal Lie algebras induced by an isometric equivalence.
 
 ## Main results
 
-* `QuadraticMap.IsometryEquiv.coe_skewAdjointLieSubalgebraCongr_apply`: it acts by conjugation.
-* `QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr_refl`,
-  `QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr_symm` and
-  `QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr_trans`: it is functorial.
+* {forward}`QuadraticMap.IsometryEquiv.coe_skewAdjointLieSubalgebraCongr_apply`: it acts by
+  conjugation.
+* {forward}`QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr_refl`,
+  {forward}`QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr_symm` and
+  {forward}`QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr_trans`: it is functorial.
 -/
 
 public section
@@ -47,15 +53,15 @@ variable {R : Type u} {M₁ M₂ M₃ : Type*} [CommRing R]
   [AddCommGroup M₃] [Module R M₃]
   {Q₁ : QuadraticForm R M₁} {Q₂ : QuadraticForm R M₂} {Q₃ : QuadraticForm R M₃}
 
-/-- **The orthogonal Lie algebras of isometric quadratic forms are isomorphic.** Conjugation by an
-isometric equivalence `e : Q₁.IsometryEquiv Q₂` carries the endomorphisms skew-adjoint for the
-polar form of `Q₁` onto those skew-adjoint for the polar form of `Q₂`. -/
+/-- *The orthogonal Lie algebras of isometric quadratic forms are isomorphic.* Conjugation by an
+isometric equivalence {lean}`e : Q₁.IsometryEquiv Q₂` carries the endomorphisms skew-adjoint for the
+polar form of {lean}`Q₁` onto those skew-adjoint for the polar form of {lean}`Q₂`. -/
 def skewAdjointLieSubalgebraCongr (e : Q₁.IsometryEquiv Q₂) :
     skewAdjointLieSubalgebra (polarBilin Q₁) ≃ₗ⁅R⁆ skewAdjointLieSubalgebra (polarBilin Q₂) :=
   (LieEquiv.ofEq _ _ (by rw [e.polarBilin_compl₁₂])).trans
     (skewAdjointLieSubalgebraEquiv (polarBilin Q₂) e.toLinearEquiv)
 
-/-- The transported endomorphism is the conjugate `e ∘ f ∘ e⁻¹`. -/
+/-- The transported endomorphism is the conjugate $`e \circ f \circ e^{-1}`. -/
 @[simp]
 theorem coe_skewAdjointLieSubalgebraCongr_apply (e : Q₁.IsometryEquiv Q₂)
     (f : skewAdjointLieSubalgebra (polarBilin Q₁)) (m : M₂) :

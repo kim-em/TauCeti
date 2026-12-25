@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Nonsingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt decomposition for degenerate forms
@@ -18,27 +21,29 @@ Witt decomposition to the nondegenerate summand.
 
 Over any field, the zero summand, the number of hyperbolic planes, and the isometry class of
 the anisotropic summand classify the form. This is Elman, Karpenko and Merkurjev,
-*The Algebraic and Geometric Theory of Quadratic Forms*, Chapter II, Theorem 8.5.
+_The Algebraic and Geometric Theory of Quadratic Forms_, Chapter II, Theorem 8.5.
 
 For invertible two, the complement argument follows Lam,
-*Introduction to Quadratic Forms over Fields*, Chapter I, §4.
+_Introduction to Quadratic Forms over Fields_, Chapter I, §4.
 
-All three summands of a decomposition `Q ≅ 0 ⊥ m ℍ ⊥ A` are determined by `Q`: the zero summand
-lives on a copy of the radical
-(`QuadraticMap.nonempty_linearEquiv_radical_of_equivalent_zero_prod`), and `m` and the class of `A`
-are the Witt index and the anisotropic part of the class of the regular part
-`Q.lift Q.radical le_rfl`.
+All three summands of a decomposition $`Q \cong 0 \bot m \mathbb{H} \bot A` are determined by $`Q`:
+the zero summand lives on a copy of the radical
+({name}`QuadraticMap.nonempty_linearEquiv_radical_of_equivalent_zero_prod`), and $`m` and the class
+of $`A` are the Witt index and the anisotropic part of the class of the regular part
+{name}`QuadraticMap.lift` applied to $`Q`, its radical {name}`QuadraticMap.radical` and
+{name}`le_rfl`.
 
 ## Main results
 
-* `QuadraticForm.exists_equivalent_zero_prod_pi_binaryQuadraticForm_zero_prod` and
-  `TauCeti.equivalent_zero_prod_pi_binaryQuadraticForm_zero_prod_iff`: existence and uniqueness
-  of the decomposition in every characteristic.
-* `QuadraticForm.exists_equivalent_zero_radical_wittDecomposition`: **Witt decomposition** of a
-  possibly degenerate form, `Q ≅ 0 ⊥ m ℍ ⊥ A` with the zero form on the radical.
-* `TauCeti.wittIndex_formClass_lift_radical_eq`,
-  `TauCeti.anisotropicPart_formClass_lift_radical_eq`: uniqueness of the hyperbolic and anisotropic
-  summands of a decomposition of a possibly degenerate form.
+* {forward}`QuadraticForm.exists_equivalent_zero_prod_pi_binaryQuadraticForm_zero_prod` and
+  {forward}`TauCeti.equivalent_zero_prod_pi_binaryQuadraticForm_zero_prod_iff`: existence and
+  uniqueness of the decomposition in every characteristic.
+* {forward}`QuadraticForm.exists_equivalent_zero_radical_wittDecomposition`: *Witt decomposition* of
+  a possibly degenerate form, $`Q \cong 0 \bot m \mathbb{H} \bot A` with the zero form on the
+  radical.
+* {forward}`TauCeti.wittIndex_formClass_lift_radical_eq`,
+  {forward}`TauCeti.anisotropicPart_formClass_lift_radical_eq`: uniqueness of the hyperbolic and
+  anisotropic summands of a decomposition of a possibly degenerate form.
 -/
 
 public section
@@ -54,7 +59,7 @@ variable {K : Type u} [Field K] [Invertible (2 : K)]
 
 /-- A possibly degenerate finite-dimensional quadratic form is a zero form on its radical,
 orthogonally summed with the usual Witt decomposition of a nondegenerate complement. The integer
-`m` is the Witt index of that complement and `p` is its anisotropic diagonal part. -/
+$`m` is the Witt index of that complement and $`p` is its anisotropic diagonal part. -/
 theorem exists_equivalent_zero_radical_wittDecomposition (Q : QuadraticForm K V) :
     ∃ (C : Submodule K V) (m : ℕ) (p : RegularFormPresentation K),
       IsCompl Q.radical C ∧ (presentedForm p).Anisotropic ∧
@@ -98,9 +103,9 @@ private theorem formClass_lift_radical_eq_nsmul_hyperbolicClass_add {Q : Quadrat
     formClass_prod _ (nondegenerate_presentedForm _) _ hA.nondegenerate, formClass_presentedForm,
     mk_hyperbolicPresentation]
 
-/-- **Uniqueness of the Witt index** in a Witt decomposition of a possibly degenerate form: in any
-decomposition `Q ≅ 0 ⊥ m ℍ ⊥ A` with `A` anisotropic, `m` is the Witt index of the regular part
-of `Q`. -/
+/-- *Uniqueness of the Witt index* in a Witt decomposition of a possibly degenerate form: in any
+decomposition $`Q \cong 0 \bot m \mathbb{H} \bot A` with {lean}`A` anisotropic, {lean}`m` is the
+Witt index of the regular part of {lean}`Q`. -/
 theorem wittIndex_formClass_lift_radical_eq {Q : QuadraticForm K V}
     {m : ℕ} {A : QuadraticForm K W} (hA : A.Anisotropic)
     (h : Q.Equivalent ((0 : QuadraticForm K T).prod
@@ -109,9 +114,9 @@ theorem wittIndex_formClass_lift_radical_eq {Q : QuadraticForm K V}
   RegularFormClass.wittIndex_eq ((A.anisotropic_formClass hA.nondegenerate).mpr hA)
     (formClass_lift_radical_eq_nsmul_hyperbolicClass_add hA h)
 
-/-- **Uniqueness of the anisotropic part** in a Witt decomposition of a possibly degenerate form:
-in any decomposition `Q ≅ 0 ⊥ m ℍ ⊥ A` with `A` anisotropic, the class of `A` is the anisotropic
-part of the regular part of `Q`. -/
+/-- *Uniqueness of the anisotropic part* in a Witt decomposition of a possibly degenerate form: in
+any decomposition $`Q \cong 0 \bot m \mathbb{H} \bot A` with {lean}`A` anisotropic, the class of
+{lean}`A` is the anisotropic part of the regular part of {lean}`Q`. -/
 theorem anisotropicPart_formClass_lift_radical_eq {Q : QuadraticForm K V}
     {m : ℕ} {A : QuadraticForm K W} (hA : A.Anisotropic)
     (h : Q.Equivalent ((0 : QuadraticForm K T).prod
@@ -131,7 +136,7 @@ namespace QuadraticForm
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- **Witt decomposition** in every characteristic. The zero summand is carried by the
+/-- *Witt decomposition* in every characteristic. The zero summand is carried by the
 quadratic radical and the anisotropic summand is the restriction to an ambient subspace. -/
 theorem exists_equivalent_zero_prod_pi_binaryQuadraticForm_zero_prod [FiniteDimensional K V]
     (Q : QuadraticForm K V) :
@@ -158,7 +163,7 @@ variable {K : Type*} [Field K]
   {T U V W : Type*} [AddCommGroup T] [Module K T] [AddCommGroup U] [Module K U]
   [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- **Uniqueness of Witt decomposition** for possibly singular forms. The space of the zero
+/-- *Uniqueness of Witt decomposition* for possibly singular forms. The space of the zero
 summand, the Witt index and the anisotropic form together classify the orthogonal sum. -/
 theorem equivalent_zero_prod_pi_binaryQuadraticForm_zero_prod_iff
     {A : QuadraticForm K V} {B : QuadraticForm K W} (hA : A.Anisotropic) (hB : B.Anisotropic)

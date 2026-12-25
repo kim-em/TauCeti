@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Analysis.Normed.Lp.WithLp
 public import TauCeti.LinearAlgebra.Orientation.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetry and associativity of product orientations on `WithLp`
+# Symmetry and associativity of product orientations on {name}`WithLp`
 
-Lifts `Orientation.map_prodComm_prod` and `Orientation.map_prodAssoc_prod` from bare Cartesian
-products to `WithLp p`, with no metric or seminorm assumptions on the summands.
+Lifts {name}`Orientation.map_prodComm_prod` and {name}`Orientation.map_prodAssoc_prod` from bare
+Cartesian products to {forward_lean}`WithLp p`, with no metric or seminorm assumptions on the
+summands.
 
 ## Main results
 
-* `Orientation.map_withLpProdComm_prod`: swapping `WithLp p (E × F)` and `WithLp p (F × E)` along
-  `(LinearEquiv.prodComm R E F).withLpCongr p` multiplies the product orientation by
-  `(-1) ^ (m * n)`.
-* `Orientation.map_withLpProdComm_prod_of_even`: when `Even (m * n)`, the `WithLp` swap preserves
-  the ordered product orientation.
-* `Orientation.map_withLpProdAssoc_prod`: `LinearEquiv.withLpProdAssoc p R E F G` carries the
-  left-associated `WithLp` product orientation to the right-associated one.
+* {forward}`Orientation.map_withLpProdComm_prod`: swapping {forward_lean}`WithLp p (E × F)` and
+  {forward_lean}`WithLp p (F × E)` along {name}`LinearEquiv.withLpCongr` of
+  {name}`LinearEquiv.prodComm` (for $`R`, $`E`, $`F`) at exponent $`p` multiplies the product
+  orientation by $`(-1)^{m \cdot n}`.
+* {forward}`Orientation.map_withLpProdComm_prod_of_even`: when {forward_lean}`Even ((m : ℕ) * n)`,
+  the {name}`WithLp` swap preserves the ordered product orientation.
+* {forward}`Orientation.map_withLpProdAssoc_prod`: {name}`LinearEquiv.withLpProdAssoc` (for $`p`,
+  $`R`, $`E`, $`F`, $`G`) carries the left-associated {name}`WithLp` product orientation to the
+  right-associated one.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {p : ℝ≥0∞} {R E F G : Type*} [CommRing R] [LinearOrder R] [IsStri
   [AddCommGroup F] [Module R F] [Module.Free R F] [Module.Finite R F]
   {m n : ℕ}
 
-/-- Exchanging the factors of `WithLp p (E × F)` multiplies the ordered product orientation by
-`(-1) ^ (m * n)`. -/
+/-- Exchanging the factors of {lean}`WithLp p (E × F)` multiplies the ordered product orientation by
+$`(-1)^{m \cdot n}`. -/
 theorem map_withLpProdComm_prod (o₁ : Orientation R E (Fin m)) (o₂ : Orientation R F (Fin n))
     (hm : Module.finrank R E = m) (hn : Module.finrank R F = n) :
     ((o₁.prod o₂ hm hn).map (Fin (m + n)) (WithLp.linearEquiv p R (E × F)).symm).map (Fin (m + n))
@@ -54,8 +60,8 @@ theorem map_withLpProdComm_prod (o₁ : Orientation R E (Fin m)) (o₂ : Orienta
   rw [← Orientation.map_trans, heq, Orientation.map_trans,
     Orientation.map_prodComm_prod o₁ o₂ hm hn, Orientation.map_units_smul, Orientation.map_reindex]
 
-/-- Whenever `Even (m * n)`, exchanging the factors of `WithLp p (E × F)` preserves the ordered
-product orientation. -/
+/-- Whenever {lean}`Even (m * n)`, exchanging the factors of {lean}`WithLp p (E × F)` preserves the
+ordered product orientation. -/
 theorem map_withLpProdComm_prod_of_even (o₁ : Orientation R E (Fin m))
     (o₂ : Orientation R F (Fin n)) (hm : Module.finrank R E = m) (hn : Module.finrank R F = n)
     (h : Even (m * n)) :
@@ -65,10 +71,11 @@ theorem map_withLpProdComm_prod_of_even (o₁ : Orientation R E (Fin m))
         ((o₂.prod o₁ hn hm).map (Fin (n + m)) (WithLp.linearEquiv p R (F × E)).symm) := by
   rw [map_withLpProdComm_prod, h.neg_one_pow, one_smul]
 
-/-- **Associativity of `WithLp` product orientations.** `LinearEquiv.withLpProdAssoc` carries the
-left-associated product orientation `((o₁ × o₂) × o₃)` on `WithLp p (WithLp p (E × F) × G)` to the
-right-associated product orientation `(o₁ × (o₂ × o₃))` on `WithLp p (E × WithLp p (F × G))`,
-reindexed along `add_assoc`. -/
+/-- *Associativity of {name}`WithLp` product orientations.* {name}`LinearEquiv.withLpProdAssoc`
+carries the left-associated product orientation $`((o_1 \times o_2) \times o_3)` on
+{lean}`WithLp p (WithLp p (E × F) × G)` to the right-associated product orientation
+$`(o_1 \times (o_2 \times o_3))` on {lean}`WithLp p (E × WithLp p (F × G))`, reindexed along
+{name}`add_assoc`. -/
 theorem map_withLpProdAssoc_prod [AddCommGroup G] [Module R G] [Module.Free R G] [Module.Finite R G]
     {k : ℕ} (o₁ : Orientation R E (Fin k)) (o₂ : Orientation R F (Fin m))
     (o₃ : Orientation R G (Fin n)) (hk : Module.finrank R E = k) (hm : Module.finrank R F = m)

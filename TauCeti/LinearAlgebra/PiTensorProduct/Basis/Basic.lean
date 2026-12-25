@@ -11,31 +11,36 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.LinearAlgebra.PiTensorProduct.TensorProduct
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product bases of tensor products: coordinates and dimension
 
-For a basis `b` of `M`, the product basis `Basis.piTensorProduct fun _ ↦ b` of a finite indexed
-tensor product `⨂[R] _ : ι, M` is indexed by words `w : ι → κ`. Reindexing the factors along an
-equivalence `e : ι ≃ ι₂` reindexes these coordinates: the coordinate of `reindex e t` at `w` is the
-coordinate of `t` at `w ∘ e`. For a binary tensor product of product bases, reindexing one
-block acts on its word coordinate, and regrouping splits a word of pairs into two words.
-Counting the product basis of a tensor product of finite free modules
-shows that its dimension is the product of their dimensions.
+For a basis $`b` of $`M`, the product basis {name}`Basis.piTensorProduct` of the constant family
+$`b` on a finite indexed tensor product $`\bigotimes[R]\ \_ : \iota,\ M` is indexed by words
+$`w : \iota \to \kappa`.
+Reindexing the factors along an equivalence $`e : \iota \simeq \iota_2` reindexes these coordinates:
+the coordinate of $`\operatorname{reindex}(e, t)` at $`w` is the coordinate of $`t` at $`w \circ e`.
+For a binary tensor product of product bases, reindexing one block acts on its word coordinate, and
+regrouping splits a word of pairs into two words. Counting the product basis of a tensor product of
+finite free modules shows that its dimension is the product of their dimensions.
 
 ## Main declarations
 
-* `Basis.piTensorProduct_repr_reindex`: reindexing the factors of a tensor reindexes its
+* {forward}`Basis.piTensorProduct_repr_reindex`: reindexing the factors of a tensor reindexes its
   coordinates in a product basis.
-* `Basis.tensorProduct_repr_lTensor_reindex`: reindexing the right block reindexes its word
-  coordinate in the tensor product basis.
-* `Basis.tensorProduct_repr_tensorDistribEquiv`: regrouping a tensor of pairs splits its
-  word coordinate into the two block coordinates.
-* `TauCeti.piTensorProduct_unitsSMul`: rescaling individual basis vectors scales a tensor basis
-  vector by the product of its factors’ units.
-* `Basis.piTensorProduct_unitsSMul_const_repr`: coordinates of any tensor in a uniformly
+* {forward (full := Module.Basis.tensorProduct_repr_lTensor_reindex)}`Basis.tensorProduct_repr_lTensor_reindex`:
+  reindexing the right block reindexes its word coordinate in the tensor product basis.
+* {forward (full := Module.Basis.tensorProduct_repr_tensorDistribEquiv)}`Basis.tensorProduct_repr_tensorDistribEquiv`:
+  regrouping a tensor of pairs splits its word coordinate into the two block coordinates.
+* {forward}`TauCeti.piTensorProduct_unitsSMul`: rescaling individual basis vectors scales a tensor
+  basis vector by the product of its factors’ units.
+* {forward}`Basis.piTensorProduct_unitsSMul_const_repr`: coordinates of any tensor in a uniformly
   rescaled product basis.
-* `Module.finrank_piTensorProduct`: the dimension of `⨂[R] i, M i` is `∏ i, finrank R (M i)`.
+* {forward}`Module.finrank_piTensorProduct`: the dimension of $`\bigotimes[R] i, M i` is
+  $`\prod_i \operatorname{finrank}(R, M(i))`.
 -/
 
 public section
@@ -45,8 +50,9 @@ open scoped TensorProduct
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- Reindexing the factors of a tensor along `e : ι ≃ ι₂` reindexes its coordinates in a product
-basis: the coordinate of `reindex e t` at the word `w` is the coordinate of `t` at `w ∘ e`. -/
+/-- Reindexing the factors of a tensor along $`e : \iota \simeq \iota_2` reindexes its coordinates
+in a product basis: the coordinate of $`\operatorname{reindex}(e, t)` at the word {lean}`w` is the
+coordinate of {lean}`t` at $`w \circ e`. -/
 @[simp]
 theorem Basis.piTensorProduct_repr_reindex {ι ι₂ κ : Type*} [Finite ι] [Finite ι₂]
     (b : Basis κ R M) (e : ι ≃ ι₂) (t : ⨂[R] _ : ι, M) (w : ι₂ → κ) :

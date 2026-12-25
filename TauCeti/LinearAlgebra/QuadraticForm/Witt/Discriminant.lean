@@ -7,56 +7,67 @@ module
 
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Pfister.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The signed discriminant on the Witt ring and `I/I² ≅ Kˣ/(Kˣ)²`
+# The signed discriminant on the Witt ring and $`I/I^2 \cong K^x/(K^x)^2`
 
-Adding a hyperbolic plane does not change the signed discriminant `d±`, so `d±` is a well-defined
-function on the Witt ring `W(K)`. It need not be additive on all of `W(K)`: `d±(q ⊥ r)` picks up the
-sign `(-1)^{mn}` in ranks `m` and `n`. That sign disappears as soon as one summand has even rank.
-So `d±` restricts to an additive map on the fundamental ideal `I(K)`, and this is where the
-*signed* discriminant, rather than the plain one, is forced.
+Adding a hyperbolic plane does not change the signed discriminant $`d\pm`, so $`d\pm` is a
+well-defined function on the Witt ring $`W(K)`. It need not be additive on all of $`W(K)`:
+$`d\pm(q \bot r)` picks up the sign $`(-1)^{mn}` in ranks $`m` and $`n`. That sign disappears as
+soon as one summand has even rank. So $`d\pm` restricts to an additive map on the fundamental ideal
+$`I(K)`, and this is where the _signed_ discriminant, rather than the plain one, is forced.
 
-On a one-fold Pfister class `d±⟨⟨a⟩⟩` is the square class of `a`. The two-fold Pfister classes lie
-in its kernel, and they additively generate `I(K)²`, so `d±` vanishes on `I(K)²`. Conversely, the
-identity `⟨⟨a⟩⟩ + ⟨⟨b⟩⟩ = ⟨⟨ab⟩⟩ + ⟨⟨a, b⟩⟩` shows that every element of `I(K)` is congruent
-modulo `I(K)²` to a single one-fold Pfister class `⟨⟨a⟩⟩`, with `a` in the square class
-`d±(x)`. Together these describe `I(K)²` as the classes of the even-dimensional forms of
-trivial signed discriminant, and give the isomorphism
-`I(K)/I(K)² ≅ Kˣ/(Kˣ)²`.
+On a one-fold Pfister class $`d\pm\langle\langle a\rangle\rangle` is the square class of $`a`. The
+two-fold Pfister classes lie in its kernel, and they additively generate $`I(K)^2`, so $`d\pm`
+vanishes on $`I(K)^2`. Conversely, the identity
+$`\langle\langle a\rangle\rangle + \langle\langle b\rangle\rangle = \langle\langle ab\rangle\rangle + \langle\langle a, b\rangle\rangle`
+shows that every element of $`I(K)` is congruent modulo $`I(K)^2` to a single one-fold Pfister class
+$`\langle\langle a\rangle\rangle`, with $`a` in the square class $`d\pm(x)`. Together these describe
+$`I(K)^2` as the classes of the even-dimensional forms of trivial signed discriminant, and give the
+isomorphism $`I(K)/I(K)^2 \cong K^x/(K^x)^2`.
 
-The quotient `I/I²` is Mathlib's `Ideal.Cotangent`. The square-class group is
-`TauCeti.SquareClassGroup K`, written additively.
+The quotient $`I/I^2` is Mathlib's {name}`Ideal.Cotangent`. The square-class group is
+{name}`TauCeti.SquareClassGroup` of $`K`, written additively.
 
 ## Main definitions
 
-* `TauCeti.WittRing.signedDiscr`: the signed discriminant of a Witt class.
-* `TauCeti.signedDiscrHom`: its restriction to `I(K)`. This map is semilinear along the
-  dimension-mod-two map `W(K) → ZMod 2`.
-* `TauCeti.fundamentalIdealCotangentEquiv`: the isomorphism `I(K)/I(K)² ≃+ Kˣ/(Kˣ)²`.
+* {forward}`TauCeti.WittRing.signedDiscr`: the signed discriminant of a Witt class.
+* {forward}`TauCeti.signedDiscrHom`: its restriction to $`I(K)`. This map is semilinear along the
+  dimension-mod-two map $`W(K) \to \operatorname{ZMod}(2)`.
+* {forward}`TauCeti.fundamentalIdealCotangentEquiv`: the isomorphism
+  $`I(K)/I(K)^2 \simeq_{+} K^\times/(K^\times)^2`.
 
 ## Main results
 
-* `TauCeti.WittRing.signedDiscr_wittClass`: `d±` of the Witt class of a form is `d±` of the form.
-* `TauCeti.WittRing.signedDiscr_add`: the correction term for `d±` of a sum of Witt classes.
-* `TauCeti.WittRing.signedDiscr_add_of_mem_fundamentalIdeal`: the correction term vanishes once
-  one summand lies in `I(K)`.
-* `TauCeti.WittRing.signedDiscr_oneFoldPfisterClass`: `d±⟨⟨a⟩⟩` is the square class of `a`.
-* `TauCeti.mem_fundamentalIdeal_sq_iff`: `I(K)²` consists of the classes in `I(K)` with trivial
-  signed discriminant.
-* `TauCeti.wittClass_mem_fundamentalIdeal_sq_iff`: a form has Witt class in `I(K)²` exactly when
-  it has even rank and trivial signed discriminant.
-* `TauCeti.oneFoldPfisterClass_eq_zero_iff`: `⟨⟨a⟩⟩ = 0` in `W(K)` exactly when `a` is a square.
-* `TauCeti.oneFoldPfisterClass_eq_oneFoldPfisterClass_iff`: `⟨⟨a⟩⟩ = ⟨⟨b⟩⟩` exactly when `a` and
-  `b` have the same square class.
-* `TauCeti.wittClass_rankOne_eq_one_iff`: `⟨a⟩ = ⟨1⟩` in `W(K)` exactly when `a` is a square.
-* `TauCeti.signedDiscrHom_surjective` and `TauCeti.signedDiscrHom_eq_zero_iff`: `d±` maps `I(K)`
-  onto the square-class group with kernel `I(K)²`.
+* {forward}`TauCeti.WittRing.signedDiscr_wittClass`: $`d\pm` of the Witt class of a form is $`d\pm`
+  of the form.
+* {forward}`TauCeti.WittRing.signedDiscr_add`: the correction term for $`d\pm` of a sum of Witt
+  classes.
+* {forward}`TauCeti.WittRing.signedDiscr_add_of_mem_fundamentalIdeal`: the correction term vanishes
+  once one summand lies in $`I(K)`.
+* {forward}`TauCeti.WittRing.signedDiscr_oneFoldPfisterClass`: $`d\pm\langle\langle a\rangle\rangle`
+  is the square class of $`a`.
+* {forward}`TauCeti.mem_fundamentalIdeal_sq_iff`: $`I(K)^2` consists of the classes in $`I(K)` with
+  trivial signed discriminant.
+* {forward}`TauCeti.wittClass_mem_fundamentalIdeal_sq_iff`: a form has Witt class in $`I(K)^2`
+  exactly when it has even rank and trivial signed discriminant.
+* {forward}`TauCeti.oneFoldPfisterClass_eq_zero_iff`: $`\langle\langle a\rangle\rangle = 0` in
+  $`W(K)` exactly when $`a` is a square.
+* {forward}`TauCeti.oneFoldPfisterClass_eq_oneFoldPfisterClass_iff`:
+  $`\langle\langle a\rangle\rangle = \langle\langle b\rangle\rangle` exactly when $`a` and $`b` have
+  the same square class.
+* {forward}`TauCeti.wittClass_rankOne_eq_one_iff`: $`\langle a\rangle = \langle1\rangle` in $`W(K)`
+  exactly when $`a` is a square.
+* {forward}`TauCeti.signedDiscrHom_surjective` and {forward}`TauCeti.signedDiscrHom_eq_zero_iff`:
+  $`d\pm` maps $`I(K)` onto the square-class group with kernel $`I(K)^2`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §2, where the
-  signed discriminant is shown to induce `I/I² ≅ Kˣ/(Kˣ)²`.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §2, where the
+  signed discriminant is shown to induce $`I/I^2 \cong K^x/(K^x)^2`.
 -/
 
 public section
@@ -73,9 +84,9 @@ variable {K : Type u} [Field K] [Invertible (2 : K)]
 
 namespace WittRing
 
-/-- **The signed discriminant of a Witt class**: `d±` of any form representing it. This is well
-defined because adding a hyperbolic plane does not change `d±`; see
-`TauCeti.WittRing.signedDiscr_wittClass`. -/
+/-- *The signed discriminant of a Witt class*: $`d\pm` of any form representing it. This is well
+defined because adding a hyperbolic plane does not change $`d\pm`; see
+{forward}`TauCeti.WittRing.signedDiscr_wittClass`. -/
 noncomputable def signedDiscr (x : WittRing K) : SquareClassGroup K :=
   RegularFormClass.signedDiscr (Function.surjInv wittClass_surjective x)
 
@@ -93,13 +104,13 @@ theorem signedDiscr_wittClass (x : RegularFormClass K) :
 theorem signedDiscr_zero : signedDiscr (0 : WittRing K) = 0 := by
   rw [← map_zero (wittClass (K := K)), signedDiscr_wittClass, RegularFormClass.signedDiscr_zero]
 
-/-- The Witt class of `⟨1⟩` has trivial signed discriminant. -/
+/-- The Witt class of $`\langle1\rangle` has trivial signed discriminant. -/
 @[simp]
 theorem signedDiscr_one : signedDiscr (1 : WittRing K) = 0 := by
   rw [← map_one (wittClass (K := K)), signedDiscr_wittClass, RegularFormClass.signedDiscr_one]
 
-/-- **The signed discriminant of a sum of Witt classes**: the correction term is the product of
-their dimensions modulo two, times the square class of `-1`. -/
+/-- *The signed discriminant of a sum of Witt classes*: the correction term is the product of
+their dimensions modulo two, times the square class of $`-1`. -/
 theorem signedDiscr_add (x y : WittRing K) :
     signedDiscr (x + y) =
       (dimMod2 x * dimMod2 y) • squareClass (-1 : Kˣ) + signedDiscr x + signedDiscr y := by
@@ -109,8 +120,8 @@ theorem signedDiscr_add (x y : WittRing K) :
     RegularFormClass.signedDiscr_add, dimMod2_wittClass, dimMod2_wittClass, ← Nat.cast_mul,
     Nat.cast_smul_eq_nsmul]
 
-/-- **The signed discriminant is additive on the fundamental ideal**:
-`d±(x + y) = d±(x) + d±(y)` as soon as `x` has even dimension. -/
+/-- *The signed discriminant is additive on the fundamental ideal*:
+$`d\pm(x + y) = d\pm(x) + d\pm(y)` as soon as {lean}`x` has even dimension. -/
 @[simp]
 theorem signedDiscr_add_of_mem_fundamentalIdeal {x : WittRing K} (hx : x ∈ fundamentalIdeal K)
     (y : WittRing K) : signedDiscr (x + y) = signedDiscr x + signedDiscr y := by
@@ -136,8 +147,8 @@ theorem signedDiscr_nsmul_of_mem_fundamentalIdeal (n : ℕ) {x : WittRing K}
     rw [succ_nsmul, add_comm, signedDiscr_add_of_mem_fundamentalIdeal hx, ih, succ_nsmul,
       add_comm]
 
-/-- **The signed discriminant of a one-fold Pfister class**: `d±⟨⟨a⟩⟩ = d±⟨1, -a⟩` is the square
-class of `a`. -/
+/-- *The signed discriminant of a one-fold Pfister class*:
+$`d\pm\langle\langle a\rangle\rangle = d\pm\langle1, -a\rangle` is the square class of {lean}`a`. -/
 @[simp]
 theorem signedDiscr_oneFoldPfisterClass (a : Kˣ) :
     signedDiscr (oneFoldPfisterClass a) = squareClass a := by
@@ -148,7 +159,8 @@ theorem signedDiscr_oneFoldPfisterClass (a : Kˣ) :
     add_zero (M := SquareClassGroup K),
     ← squareClass_mul, neg_one_mul, neg_neg]
 
-/-- The signed discriminant of a two-fold Pfister class `⟨⟨a, b⟩⟩` is trivial. -/
+/-- The signed discriminant of a two-fold Pfister class $`\langle\langle a, b\rangle\rangle` is
+trivial. -/
 theorem signedDiscr_oneFoldPfisterClass_mul (a b : Kˣ) :
     signedDiscr (oneFoldPfisterClass a * oneFoldPfisterClass b) = 0 := by
   have hab : oneFoldPfisterClass a * oneFoldPfisterClass b =
@@ -162,8 +174,8 @@ theorem signedDiscr_oneFoldPfisterClass_mul (a b : Kˣ) :
     signedDiscr_oneFoldPfisterClass, signedDiscr_oneFoldPfisterClass, squareClass_mul,
     ZModModule.add_self (squareClass a + squareClass b)]
 
-/-- **The signed discriminant vanishes on `I(K)²`.** The two-fold Pfister classes additively
-generate `I(K)²` and have trivial signed discriminant, and `d±` is additive on `I(K)`. -/
+/-- *The signed discriminant vanishes on $`I(K)^2`.* The two-fold Pfister classes additively
+generate $`I(K)^2` and have trivial signed discriminant, and $`d\pm` is additive on $`I(K)`. -/
 theorem signedDiscr_eq_zero_of_mem_fundamentalIdeal_sq {x : WittRing K}
     (hx : x ∈ fundamentalIdeal K ^ 2) : signedDiscr x = 0 := by
   have hI : ∀ z ∈ AddSubgroup.closure (Set.range (pfisterClass (K := K) (n := 2))),
@@ -184,8 +196,8 @@ theorem signedDiscr_eq_zero_of_mem_fundamentalIdeal_sq {x : WittRing K}
       add_zero (M := SquareClassGroup K)]
   | neg x hx ih => rw [signedDiscr_neg_of_mem_fundamentalIdeal (hI x hx), ih]
 
-/-- **The signed discriminant is semilinear on the fundamental ideal**: for `x ∈ I(K)`,
-`d±(w x) = dim(w) • d±(x)`, with the dimension of `w` read modulo two. -/
+/-- *The signed discriminant is semilinear on the fundamental ideal*: for $`x \in I(K)`,
+$`d\pm(w x) = \dim(w) \cdot d\pm(x)`, with the dimension of {lean}`w` read modulo two. -/
 @[simp]
 theorem signedDiscr_mul_of_mem_fundamentalIdeal (w : WittRing K) {x : WittRing K}
     (hx : x ∈ fundamentalIdeal K) :
@@ -206,9 +218,10 @@ theorem signedDiscr_mul_of_mem_fundamentalIdeal (w : WittRing K) {x : WittRing K
 
 end WittRing
 
-/-! ### `I(K)²` is the kernel of the signed discriminant -/
+/-! ### $`I(K)^2` is the kernel of the signed discriminant -/
 
-/-- **`⟨⟨a⟩⟩ = ⟨1, -a⟩` vanishes in the Witt ring exactly when `a` is a square.** -/
+/-- *$`\langle\langle a\rangle\rangle = \langle1, -a\rangle` vanishes in the Witt ring exactly when
+{lean}`a` is a square.* -/
 @[simp]
 theorem oneFoldPfisterClass_eq_zero_iff {a : Kˣ} : oneFoldPfisterClass a = 0 ↔ IsSquare a := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -224,8 +237,9 @@ theorem oneFoldPfisterClass_eq_zero_iff {a : Kˣ} : oneFoldPfisterClass a = 0 �
     rw [oneFoldPfisterClass_eq, ← map_one (wittClass (K := K)), ← map_add, hhyp,
       wittClass_hyperbolicClass]
 
-/-- **`⟨⟨a⟩⟩` depends exactly on the square class of `a`**: `⟨⟨a⟩⟩ = ⟨⟨b⟩⟩` in the Witt ring if
-and only if `a` and `b` have the same square class. -/
+/-- *$`\langle\langle a\rangle\rangle` depends exactly on the square class of {lean}`a`*:
+$`\langle\langle a\rangle\rangle = \langle\langle b\rangle\rangle` in the Witt ring if and only if
+{lean}`a` and {lean}`b` have the same square class. -/
 @[simp]
 theorem oneFoldPfisterClass_eq_oneFoldPfisterClass_iff {a b : Kˣ} :
     oneFoldPfisterClass a = oneFoldPfisterClass b ↔ squareClass a = squareClass b := by
@@ -238,16 +252,16 @@ theorem oneFoldPfisterClass_eq_oneFoldPfisterClass_iff {a b : Kˣ} :
     rw [← mul_inv_cancel_left a b, oneFoldPfisterClass_mul, oneFoldPfisterClass_eq_zero_iff.mpr hs,
       mul_zero, add_zero, sub_zero]
 
-/-- **A line has the Witt class of `⟨1⟩` exactly when its coefficient is a square**, since
-`⟨1⟩ - ⟨a⟩ = ⟨⟨a⟩⟩` in the Witt ring. -/
+/-- *A line has the Witt class of $`\langle1\rangle` exactly when its coefficient is a square*,
+since $`\langle1\rangle - \langle a\rangle = \langle\langle a\rangle\rangle` in the Witt ring. -/
 @[simp]
 theorem wittClass_rankOne_eq_one_iff {a : Kˣ} :
     wittClass (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) = 1 ↔ IsSquare a := by
   rw [← oneFoldPfisterClass_eq_zero_iff, oneFoldPfisterClass_eq, wittClass_rankOne_neg,
     ← sub_eq_add_neg, sub_eq_zero, eq_comm]
 
-/-- Every element of `I(K)` is congruent modulo `I(K)²` to a one-fold Pfister class `⟨⟨a⟩⟩`, with
-`a` in the square class of its signed discriminant. -/
+/-- Every element of $`I(K)` is congruent modulo $`I(K)^2` to a one-fold Pfister class
+$`\langle\langle a\rangle\rangle`, with $`a` in the square class of its signed discriminant. -/
 private theorem exists_sub_oneFoldPfisterClass_mem_sq {x : WittRing K}
     (hx : x ∈ fundamentalIdeal K) :
     ∃ a : Kˣ, squareClass a = WittRing.signedDiscr x ∧
@@ -297,8 +311,8 @@ private theorem exists_sub_oneFoldPfisterClass_mem_sq {x : WittRing K}
     rw [hdecomp]
     exact sub_mem (neg_mem hxa) (hprod (-1) a)
 
-/-- **The description of `I(K)²` by the signed discriminant**: a Witt class lies in `I(K)²`
-exactly when it lies in `I(K)` and has trivial signed discriminant. -/
+/-- *The description of $`I(K)^2` by the signed discriminant*: a Witt class lies in $`I(K)^2`
+exactly when it lies in $`I(K)` and has trivial signed discriminant. -/
 @[simp]
 theorem mem_fundamentalIdeal_sq_iff {x : WittRing K} :
     x ∈ fundamentalIdeal K ^ 2 ↔
@@ -309,41 +323,41 @@ theorem mem_fundamentalIdeal_sq_iff {x : WittRing K} :
   rw [hd, squareClass_eq_zero_iff, ← oneFoldPfisterClass_eq_zero_iff] at ha
   rwa [ha, sub_zero] at hxa
 
-/-- **A form has Witt class in `I(K)²` exactly when it has even rank and trivial signed
-discriminant.** -/
+/-- *A form has Witt class in $`I(K)^2` exactly when it has even rank and trivial signed
+discriminant.* -/
 theorem wittClass_mem_fundamentalIdeal_sq_iff (q : RegularFormClass K) :
     wittClass q ∈ fundamentalIdeal K ^ 2 ↔
       Even (RegularFormClass.rank q) ∧ RegularFormClass.signedDiscr q = 0 := by
   rw [mem_fundamentalIdeal_sq_iff, wittClass_mem_fundamentalIdeal_iff,
     WittRing.signedDiscr_wittClass]
 
-/-- A one-fold Pfister class `⟨⟨a⟩⟩` lies in `I(K)²` exactly when `a` is a square, in which case
-it is already zero. -/
+/-- A one-fold Pfister class $`\langle\langle a\rangle\rangle` lies in $`I(K)^2` exactly when
+{lean}`a` is a square, in which case it is already zero. -/
 theorem oneFoldPfisterClass_mem_fundamentalIdeal_sq_iff {a : Kˣ} :
     oneFoldPfisterClass a ∈ fundamentalIdeal K ^ 2 ↔ IsSquare a := by
   rw [mem_fundamentalIdeal_sq_iff, WittRing.signedDiscr_oneFoldPfisterClass,
     squareClass_eq_zero_iff, and_iff_right (oneFoldPfisterClass_mem_fundamentalIdeal a)]
 
-/-! ### The isomorphism `I(K)/I(K)² ≅ Kˣ/(Kˣ)²` -/
+/-! ### The isomorphism $`I(K)/I(K)^2 \cong K^x/(K^x)^2` -/
 
-/-- **The signed discriminant on the fundamental ideal**, as a map `I(K) → Kˣ/(Kˣ)²` that is
-semilinear along the dimension-mod-two map `W(K) → ZMod 2`. Its kernel is `I(K)²`, by
-`TauCeti.signedDiscrHom_eq_zero_iff`, and it is surjective, by
-`TauCeti.signedDiscrHom_surjective`. -/
+/-- *The signed discriminant on the fundamental ideal*, as a map $`I(K) \to K^x/(K^x)^2` that is
+semilinear along the dimension-mod-two map $`W(K) \to \operatorname{ZMod}(2)`. Its kernel is
+$`I(K)^2`, by {forward}`TauCeti.signedDiscrHom_eq_zero_iff`, and it is surjective, by
+{forward}`TauCeti.signedDiscrHom_surjective`. -/
 noncomputable def signedDiscrHom :
     fundamentalIdeal K →ₛₗ[WittRing.dimMod2 (K := K)] SquareClassGroup K where
   toFun x := WittRing.signedDiscr (x : WittRing K)
   map_add' x y := WittRing.signedDiscr_add_of_mem_fundamentalIdeal x.property y
   map_smul' w x := WittRing.signedDiscr_mul_of_mem_fundamentalIdeal w x.property
 
-/-- `signedDiscrHom` evaluates the signed discriminant. -/
+/-- {name}`signedDiscrHom` evaluates the signed discriminant. -/
 @[simp]
 theorem signedDiscrHom_apply (x : fundamentalIdeal K) :
     signedDiscrHom x = WittRing.signedDiscr (x : WittRing K) :=
   (rfl)
 
-/-- The signed discriminant maps the one-fold Pfister class `⟨⟨a⟩⟩` to the square class of `a`;
-in particular it maps `I(K)` onto the square-class group. -/
+/-- The signed discriminant maps the one-fold Pfister class $`\langle\langle a\rangle\rangle` to the
+square class of $`a`; in particular it maps $`I(K)` onto the square-class group. -/
 theorem signedDiscrHom_surjective : Function.Surjective (signedDiscrHom (K := K)) := by
   intro s
   induction s using QuotientAddGroup.induction_on with
@@ -353,12 +367,12 @@ theorem signedDiscrHom_surjective : Function.Surjective (signedDiscrHom (K := K)
     rw [signedDiscrHom_apply, WittRing.signedDiscr_oneFoldPfisterClass, squareClass_def,
       ofMul_toMul]
 
-/-- **The kernel of the signed discriminant on `I(K)` is `I(K)²`.** -/
+/-- *The kernel of the signed discriminant on $`I(K)` is $`I(K)^2`.* -/
 theorem signedDiscrHom_eq_zero_iff (x : fundamentalIdeal K) :
     signedDiscrHom x = 0 ↔ (x : WittRing K) ∈ fundamentalIdeal K ^ 2 := by
   rw [signedDiscrHom_apply, mem_fundamentalIdeal_sq_iff, and_iff_right x.property]
 
-/-- The signed discriminant, descended to the cotangent space `I(K)/I(K)²`. -/
+/-- The signed discriminant, descended to the cotangent space $`I(K)/I(K)^2`. -/
 private noncomputable def cotangentSignedDiscr :
     (fundamentalIdeal K).Cotangent →ₛₗ[WittRing.dimMod2 (K := K)] SquareClassGroup K :=
   Submodule.liftQ _ signedDiscrHom fun x hx => by
@@ -374,8 +388,8 @@ private theorem cotangentSignedDiscr_toCotangent (x : fundamentalIdeal K) :
   rw [cotangentSignedDiscr, Ideal.toCotangent_apply]
   exact Submodule.liftQ_apply _ _ _
 
-/-- **`I(K)/I(K)² ≅ Kˣ/(Kˣ)²`**: the signed discriminant induces an isomorphism from the cotangent
-space `I(K)/I(K)²` of the fundamental ideal onto the square-class group. -/
+/-- *$`I(K)/I(K)^2 \cong K^x/(K^x)^2`*: the signed discriminant induces an isomorphism from the
+cotangent space $`I(K)/I(K)^2` of the fundamental ideal onto the square-class group. -/
 noncomputable def fundamentalIdealCotangentEquiv :
     (fundamentalIdeal K).Cotangent ≃+ SquareClassGroup K :=
   AddEquiv.ofBijective (cotangentSignedDiscr (K := K)).toAddMonoidHom
@@ -390,15 +404,16 @@ noncomputable def fundamentalIdealCotangentEquiv :
         rw [LinearMap.toAddMonoidHom_coe, cotangentSignedDiscr_toCotangent,
           signedDiscrHom_apply]⟩⟩
 
-/-- The isomorphism `I(K)/I(K)² ≅ Kˣ/(Kˣ)²` sends the class of `x ∈ I(K)` to `d±(x)`. -/
+/-- The isomorphism $`I(K)/I(K)^2 \cong K^x/(K^x)^2` sends the class of $`x \in I(K)` to $`d\pm(x)`.
+-/
 @[simp]
 theorem fundamentalIdealCotangentEquiv_toCotangent (x : fundamentalIdeal K) :
     fundamentalIdealCotangentEquiv ((fundamentalIdeal K).toCotangent x) =
       WittRing.signedDiscr (x : WittRing K) := by
   exact (AddEquiv.ofBijective_apply _ _ _).trans (cotangentSignedDiscr_toCotangent x)
 
-/-- The inverse isomorphism `Kˣ/(Kˣ)² ≅ I(K)/I(K)²` sends the square class of `a` to the class
-of the one-fold Pfister form `⟨⟨a⟩⟩`. -/
+/-- The inverse isomorphism $`K^x/(K^x)^2 \cong I(K)/I(K)^2` sends the square class of {lean}`a` to
+the class of the one-fold Pfister form $`\langle\langle a\rangle\rangle`. -/
 @[simp]
 theorem fundamentalIdealCotangentEquiv_symm_squareClass (a : Kˣ) :
     fundamentalIdealCotangentEquiv.symm (squareClass a) =

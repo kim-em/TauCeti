@@ -11,38 +11,43 @@ public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 import TauCeti.Algebra.Group.Submonoid.Closure
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classical root datum of type `Dₙ` on `ℤⁿ`
+# The classical root datum of type $`D_n` on $`\mathbb{Z}^n`
 
-The vectors `±e_a ± e_b` (`a ≠ b`) of `ℤⁿ`, the integral vectors of squared length two
-(`TauCeti.DynkinType.TypeDRoot`), form a root datum on `ℤⁿ × ℤⁿ` paired by the dot product, each
-root being its own coroot. It is the root datum of the split special orthogonal group `SO_{2n}`
-relative to its diagonal torus `diag(t₁, …, tₙ, tₙ⁻¹, …, t₁⁻¹)`. It is defined for every `n`: it
-has no roots for `n ≤ 1`, it is of type `A₁ × A₁` for `n = 2` and of type `A₃` for `n = 3`.
-It is the root pairing of the norm-two shell (`Matrix.PosDef.normTwoShellRootPairing`) of the
-identity matrix over `ℤ`, reindexed by `TauCeti.DynkinType.TypeDRoot`.
+The vectors $`\pm e_a \pm e_b` ($`a \ne b`) of $`\mathbb{Z}^n`, the integral vectors of squared
+length two ({name}`TauCeti.DynkinType.TypeDRoot`), form a root datum on
+$`\mathbb{Z}^n \times \mathbb{Z}^n` paired by the dot product, each root being its own coroot. It is
+the root datum of the split special orthogonal group $`\operatorname{SO}_{2n}` relative to its
+diagonal torus $`\operatorname{diag}(t_1, \ldots, t_n, t_n^{-1}, \ldots, t_1^{-1})`. It is defined
+for every $`n`: it has no roots for $`n \le 1`, it is of type $`A_1 \times A_1` for $`n = 2` and of
+type $`A_3` for $`n = 3`. It is the root pairing of the norm-two shell
+({name}`Matrix.PosDef.normTwoShellRootPairing`) of the identity matrix over $`\mathbb{Z}`, reindexed
+by {name}`TauCeti.DynkinType.TypeDRoot`.
 
-For `2 ≤ n` the Bourbaki simple roots `e_i - e_{i+1}` and `e_{n-2} + e_{n-1}`, numbered as in
-`CartanMatrix.D n` (`TauCeti.DynkinType.typeDSimpleRoot`), form a base, by the expansion of every
-root in them with coefficients of one sign
-(`TauCeti.DynkinType.typeDSimpleRootCoordinates_nonneg_or_nonpos`); for `n = 2` and `n = 3` it is
-a base of type `A₁ × A₁` and `A₃`.
+For $`2 \le n` the Bourbaki simple roots $`e_i - e_{i+1}` and $`e_{n-2} + e_{n-1}`, numbered as in
+{forward_lean}`CartanMatrix.D n` ({name}`TauCeti.DynkinType.typeDSimpleRoot`), form a base, by the
+expansion of every root in them with coefficients of one sign
+({name}`TauCeti.DynkinType.typeDSimpleRootCoordinates_nonneg_or_nonpos`); for $`n = 2` and $`n = 3`
+it is a base of type $`A_1 \times A_1` and $`A_3`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.typeDClassicalRootDatum`: the root datum.
-* `TauCeti.DynkinType.flip_typeDClassicalRootDatum`: it is its own dual.
-* `TauCeti.DynkinType.typeDClassicalRootDatum_reflection_apply`: the reflection in a root `x` is
-  `y ↦ y - (y ⬝ᵥ x) x`.
-* `TauCeti.DynkinType.dotProduct_self_typeDClassicalRootDatum_reflection`: the reflections preserve
-  the dot product.
-* `TauCeti.DynkinType.typeDClassicalBase`: the Bourbaki base for `2 ≤ n`.
+* {forward}`TauCeti.DynkinType.typeDClassicalRootDatum`: the root datum.
+* {forward}`TauCeti.DynkinType.flip_typeDClassicalRootDatum`: it is its own dual.
+* {forward}`TauCeti.DynkinType.typeDClassicalRootDatum_reflection_apply`: the reflection in a root
+  $`x` is $`y \mapsto y - (y \cdot x)\, x`.
+* {forward}`TauCeti.DynkinType.dotProduct_self_typeDClassicalRootDatum_reflection`: the reflections
+  preserve the dot product.
+* {forward}`TauCeti.DynkinType.typeDClassicalBase`: the Bourbaki base for $`2 \le n`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §27.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §27.
 -/
 
 public section
@@ -57,10 +62,10 @@ variable (n : ℕ)
 private def normTwoShellOneEquiv : (1 : Matrix (Fin n) (Fin n) ℤ).normTwoShell ≃ TypeDRoot n :=
   Equiv.subtypeEquivRight fun x => by rw [mem_normTwoShell, one_mulVec]
 
-/-- **The classical root datum of type `Dₙ`**: the roots and coroots are the integral vectors
-`±e_a ± e_b` of squared length two in `ℤⁿ`, paired by the dot product. It is the root datum of
-`SO_{2n}` with its diagonal torus, defined as the root pairing of the norm-two shell of the identity
-matrix. -/
+/-- *The classical root datum of type $`D_n`*: the roots and coroots are the integral vectors
+$`\pm e_a \pm e_b` of squared length two in $`\mathbb{Z}^n`, paired by the dot product. It is the
+root datum of $`\operatorname{SO}_{2n}` with its diagonal torus, defined as the root pairing of the
+norm-two shell of the identity matrix. -/
 noncomputable def typeDClassicalRootDatum : RootDatum (TypeDRoot n) (Fin n → ℤ) (Fin n → ℤ) :=
   (PosDef.one.normTwoShellRootPairing ℤ).map (normTwoShellOneEquiv n) (LinearEquiv.refl ℤ _)
     (LinearEquiv.refl ℤ _)
@@ -82,14 +87,14 @@ theorem typeDClassicalRootDatum_toLinearMap_apply (x y : Fin n → ℤ) :
     (typeDClassicalRootDatum n).toLinearMap x y = x ⬝ᵥ y := by
   simp [typeDClassicalRootDatum, RootPairing.map]
 
-/-- The Cartan integers of the classical root datum of type `Dₙ` are dot products. -/
+/-- The Cartan integers of the classical root datum of type $`D_n` are dot products. -/
 @[simp]
 theorem typeDClassicalRootDatum_pairing (x y : TypeDRoot n) :
     (typeDClassicalRootDatum n).pairing x y = x.val ⬝ᵥ y.val := by
   rw [← RootPairing.root_coroot_eq_pairing, typeDClassicalRootDatum_toLinearMap_apply,
     typeDClassicalRootDatum_root, typeDClassicalRootDatum_coroot]
 
-/-- **The classical root datum of type `Dₙ` is its own dual.** -/
+/-- *The classical root datum of type $`D_n` is its own dual.* -/
 theorem flip_typeDClassicalRootDatum :
     (typeDClassicalRootDatum n).flip = typeDClassicalRootDatum n := by
   apply RootPairing.ext
@@ -102,12 +107,13 @@ theorem flip_typeDClassicalRootDatum :
   · exact congrArg Set.range (funext fun x => by
       rw [RootPairing.flip_coroot, typeDClassicalRootDatum_root, typeDClassicalRootDatum_coroot])
 
-/-- The reflection of the type `Dₙ` root datum in a root `x` is `y ↦ y - (y ⬝ᵥ x) x`. -/
+/-- The reflection of the type $`D_n` root datum in a root {lean}`x` is
+$`y \mapsto y - (y \cdot x)\, x`. -/
 theorem typeDClassicalRootDatum_reflection_apply (x : TypeDRoot n) (y : Fin n → ℤ) :
     (typeDClassicalRootDatum n).reflection x y = y - (y ⬝ᵥ x.val) • x.val := by
   simp [RootPairing.reflection_apply]
 
-/-- The reflections of the type `Dₙ` root datum preserve the dot product: the Weyl group is
+/-- The reflections of the type $`D_n` root datum preserve the dot product: the Weyl group is
 orthogonal. -/
 @[simp]
 theorem dotProduct_self_typeDClassicalRootDatum_reflection (x : TypeDRoot n) (y : Fin n → ℤ) :
@@ -121,17 +127,18 @@ section Base
 
 variable (hn : 2 ≤ n)
 
-/-- The roots of the classical root datum of type `Dₙ`, as a function. -/
+/-- The roots of the classical root datum of type $`D_n`, as a function. -/
 private theorem coe_typeDClassicalRootDatum_root :
     ⇑(typeDClassicalRootDatum n).root = Subtype.val :=
   funext typeDClassicalRootDatum_root
 
-/-- The coroots of the classical root datum of type `Dₙ`, as a function, are the roots. -/
+/-- The coroots of the classical root datum of type $`D_n`, as a function, are the roots. -/
 private theorem coe_typeDClassicalRootDatum_coroot :
     ⇑(typeDClassicalRootDatum n).coroot = Subtype.val :=
   funext typeDClassicalRootDatum_coroot
 
-/-- The `i`-th simple root of type `Dₙ`, numbered as in `CartanMatrix.D n`, as a root. -/
+/-- The {lean}`i`-th simple root of type $`D_n`, numbered as in {lean}`CartanMatrix.D n`, as a root.
+-/
 def typeDClassicalSimpleIndex (i : Fin n) : TypeDRoot n :=
   ⟨typeDSimpleRoot n hn i, by simp⟩
 
@@ -154,8 +161,8 @@ private theorem mem_or_neg_mem_closure (x : TypeDRoot n) :
   rw [image_simpleSupport, ← sum_smul_typeDSimpleRootCoordinates hn (even_sum_typeDRoot x)]
   exact sum_smul_mem_or_neg_mem_closure _ _ (typeDSimpleRootCoordinates_nonneg_or_nonpos hn x)
 
-/-- **The Bourbaki base of the classical root datum of type `Dₙ`**, for `2 ≤ n`: the simple roots
-`e_i - e_{i+1}` and `e_{n-2} + e_{n-1}`. -/
+/-- *The Bourbaki base of the classical root datum of type $`D_n`*, for $`2 \le n`: the simple roots
+$`e_i - e_{i+1}` and $`e_{n-2} + e_{n-1}`. -/
 noncomputable def typeDClassicalBase : (typeDClassicalRootDatum n).Base where
   support := simpleSupport (typeDClassicalSimpleIndex_injective hn)
   linearIndepOn_root := by
@@ -176,7 +183,7 @@ theorem mem_typeDClassicalBase_support {x : TypeDRoot n} :
     x ∈ (typeDClassicalBase hn).support ↔ ∃ i, typeDClassicalSimpleIndex hn i = x :=
   mem_simpleSupport _
 
-/-- The Bourbaki base of type `Dₙ` has `n` simple roots. -/
+/-- The Bourbaki base of type $`D_n` has {lean}`n` simple roots. -/
 @[simp]
 theorem card_typeDClassicalBase_support : (typeDClassicalBase hn).support.card = n := by
   simp [typeDClassicalBase]

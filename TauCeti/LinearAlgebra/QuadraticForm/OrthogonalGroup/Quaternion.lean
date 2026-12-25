@@ -13,6 +13,9 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.CartanDieudonne
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Kernel
 import TauCeti.Algebra.Quaternion.CentralSimple
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion units and ternary special orthogonal groups
@@ -23,23 +26,23 @@ group and its kernel consists exactly of the nonzero scalars. Transport through 
 model therefore identifies the special orthogonal group with quaternion units modulo scalars.
 The quaternion algebra may be nonsplit, and the norms of its units need not be squares.
 
-The action consumes `CliffordAlgebra.unitsMap_even_mem_lipschitzGroup_of_finrank_eq_three`;
+The action consumes {name}`CliffordAlgebra.unitsMap_even_mem_lipschitzGroup_of_finrank_eq_three`;
 surjectivity and the scalar kernel use the existing Lipschitz action and Cartan–Dieudonné.
 
 ## Main results
 
-* `CliffordAlgebra.evenUnitsToSpecialOrthogonal` and
-  `CliffordAlgebra.quaternionUnitsToSpecialOrthogonal` are the conjugation actions, with
+* {forward}`CliffordAlgebra.evenUnitsToSpecialOrthogonal` and
+  {forward}`CliffordAlgebra.quaternionUnitsToSpecialOrthogonal` are the conjugation actions, with
   surjectivity and scalar-kernel theorems for each.
-* `CliffordAlgebra.quaternionUnitsQuotientCenterEquivSpecialOrthogonal` identifies quaternion
-  units modulo their center with the ternary special orthogonal group; its evaluation and
+* {forward}`CliffordAlgebra.quaternionUnitsQuotientCenterEquivSpecialOrthogonal` identifies
+  quaternion units modulo their center with the ternary special orthogonal group; its evaluation and
   inverse evaluation equations characterize the equivalence.
-* `CliffordAlgebra.exists_quaternionUnitsQuotientCenterEquivSpecialOrthogonal_of_finrank_eq_three`
+* {forward}`CliffordAlgebra.exists_quaternionUnitsQuotientCenterEquivSpecialOrthogonal_of_finrank_eq_three`
   supplies such a quaternion description for every regular ternary quadratic form.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section

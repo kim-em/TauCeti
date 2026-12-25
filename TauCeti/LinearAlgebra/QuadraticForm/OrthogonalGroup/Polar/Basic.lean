@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal groups and polar bilinear forms
@@ -16,10 +19,10 @@ records the underlying-linear-map equations in both directions and identifies th
 homomorphisms.
 
 The equivalence lets quadratic-space constructions use the bilinear isometry-group API without
-changing their automorphisms. In particular, it is the field-level bridge to bilinear-first
-integral lattices, where division by two need not be available. For the quadratic form
-`x ↦ B x x` of a symmetric bilinear form `B`, the orthogonal group is the isometry group of `B`
-itself (`TauCeti.QuadraticMap.orthogonalGroup_toQuadraticMap_eq_isometryGroup`).
+changing their automorphisms. In particular, it is the field-level bridge to bilinear-first integral
+lattices, where division by two need not be available. For the quadratic form $`x \mapsto B x x` of
+a symmetric bilinear form $`B`, the orthogonal group is the isometry group of $`B` itself
+({forward}`TauCeti.QuadraticMap.orthogonalGroup_toQuadraticMap_eq_isometryGroup`).
 -/
 
 public section
@@ -33,7 +36,7 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 /-- The canonical group isomorphism between the orthogonal group of a quadratic form and the
 isometry group of its polar bilinear form.
 
-The regularity hypothesis on `2` is necessary: in characteristic two the polar form need not
+The regularity hypothesis on $`2` is necessary: in characteristic two the polar form need not
 determine the quadratic form. -/
 noncomputable def orthogonalGroupEquivIsometryGroupPolarBilin
     (Q : QuadraticForm R M) (h2 : IsSMulRegular R (2 : R)) :
@@ -57,8 +60,9 @@ theorem coe_orthogonalGroupEquivIsometryGroupPolarBilin_symm_apply
     ((orthogonalGroupEquivIsometryGroupPolarBilin Q h2).symm g : M ≃ₗ[R] M) = g := by
   simp [orthogonalGroupEquivIsometryGroupPolarBilin]
 
-/-- **The orthogonal group of `x ↦ B x x` is the isometry group of `B`** for a symmetric bilinear
-form `B`, as soon as `2` is a regular scalar: the polar form of `x ↦ B x x` is `2 • B`. -/
+/-- *The orthogonal group of $`x \mapsto B x x` is the isometry group of {lean}`B`* for a symmetric
+bilinear form {lean}`B`, as soon as $`2` is a regular scalar: the polar form of $`x \mapsto B x x`
+is $`2 \cdot B`. -/
 theorem orthogonalGroup_toQuadraticMap_eq_isometryGroup (h2 : IsSMulRegular R (2 : R))
     {B : LinearMap.BilinForm R M} (hB : B.IsSymm) :
     orthogonalGroup B.toQuadraticMap = B.isometryGroup := by

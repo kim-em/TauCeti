@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.TotallyIsotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternary quadratic forms
@@ -16,14 +19,14 @@ is invertible.
 
 ## Main results
 
-* `QuadraticMap.Nondegenerate.equivalent_hyperbolicPlane_prod_self`: a regular isotropic
+* {forward}`QuadraticMap.Nondegenerate.equivalent_hyperbolicPlane_prod_self`: a regular isotropic
   quaternary form with square discriminant is the orthogonal sum of two hyperbolic planes.
-* `QuadraticMap.Nondegenerate.exists_isTotallyIsotropic_finrank_eq_two_iff_wittIndex_eq_two`: a
-  regular quaternary form has a totally isotropic plane exactly when its Witt index is two.
+* {forward}`QuadraticMap.Nondegenerate.exists_isTotallyIsotropic_finrank_eq_two_iff_wittIndex_eq_two`:
+  a regular quaternary form has a totally isotropic plane exactly when its Witt index is two.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer, 1963, §42:12.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer, 1963, §42:12.
 -/
 
 public section

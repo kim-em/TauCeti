@@ -7,25 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product equivalences for submodules
 
-Mathlib's `Submodule.prodEquivOfIsCompl` identifies `p × q` with `E` when `q` is a complement of
-`p`. This file records that it carries the horizontal subspace of `p × q`, the kernel of the second
-projection, onto `p`, and that in finite dimension every subspace is carried onto the horizontal
-subspace of a product `P × Q` of the complementary dimensions. Disjoint submodules also admit a
-product equivalence onto their supremum.
+Mathlib's {name}`Submodule.prodEquivOfIsCompl` identifies $`p \times q` with $`E` when $`q` is a
+complement of $`p`. This file records that it carries the horizontal subspace of $`p \times q`, the
+kernel of the second projection, onto $`p`, and that in finite dimension every subspace is carried
+onto the horizontal subspace of a product $`P \times Q` of the complementary dimensions. Disjoint
+submodules also admit a product equivalence onto their supremum.
 
 ## Main results
 
-* `Submodule.prodEquivSupOfDisjoint`: addition identifies the product with the supremum.
+* {forward}`Submodule.prodEquivSupOfDisjoint`: addition identifies the product with the supremum.
 
-* `Submodule.map_ker_snd_prodEquivOfIsCompl`: the splitting carries the kernel of the second
-  projection onto `p`.
-* `Submodule.exists_linearEquiv_map_eq_ker_snd`: a subspace of a finite-dimensional space is the
-  preimage of the horizontal subspace `P × {0}` under a linear equivalence onto `P × Q`, as soon
-  as `P` has its dimension and `P × Q` that of the space.
+* {forward}`Submodule.map_ker_snd_prodEquivOfIsCompl`: the splitting carries the kernel of the
+  second projection onto $`p`.
+* {forward}`Submodule.exists_linearEquiv_map_eq_ker_snd`: a subspace of a finite-dimensional space
+  is the preimage of the horizontal subspace $`P \times \{0\}` under a linear equivalence onto
+  $`P \times Q`, as soon as $`P` has its dimension and $`P \times Q` that of the space.
 -/
 
 public section
@@ -34,16 +37,17 @@ namespace Submodule
 
 variable {R E : Type*} [Ring R] [AddCommGroup E] [Module R E]
 
-/-- The splitting of `E` along a complement of `p` carries the kernel of the second projection of
-`p × q` onto `p`. -/
+/-- The splitting of {lean}`E` along a complement of {lean}`p` carries the kernel of the second
+projection of $`p \times q` onto {lean}`p`. -/
 theorem map_ker_snd_prodEquivOfIsCompl (p q : Submodule R E) (h : IsCompl p q) :
     (LinearMap.ker (LinearMap.snd R p q)).map (prodEquivOfIsCompl p q h).toLinearMap = p := by
   ext v
   simp
 
-/-- A subspace `p` of a finite-dimensional space `V` is carried onto the horizontal subspace
-`P × {0}`, the kernel of the second projection, by some linear equivalence `V ≃ P × Q`, as soon as
-`P` has the dimension of `p` and `P × Q` that of `V`. -/
+/-- A subspace {lean}`p` of a finite-dimensional space {lean}`V` is carried onto the horizontal
+subspace $`P \times \{0\}`, the kernel of the second projection, by some linear equivalence
+$`V \simeq P \times Q`, as soon as {lean}`P` has the dimension of {lean}`p` and $`P \times Q` that
+of {lean}`V`. -/
 theorem exists_linearEquiv_map_eq_ker_snd {K V P Q : Type*} [DivisionRing K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] [AddCommGroup P] [Module K P] [FiniteDimensional K P]
     [AddCommGroup Q] [Module K Q] [FiniteDimensional K Q] (p : Submodule K V)

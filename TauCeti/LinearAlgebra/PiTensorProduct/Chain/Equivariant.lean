@@ -7,38 +7,46 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Chain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-equivariant chains of lifts
 
-Let `G j` be monoids acting on the stages `M j` by representations `ρ j`, and let `G j × G (j + 1)`
-act on the data `S j` by representations `ω j`. Bilinear steps `b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)`
-are *equivariant* if `ρ (j + 1) g' ∘ₗ b j s = b j (ω j (g, g') s) ∘ₗ ρ j g`, as for a theta lift
-with its Weil action on data. Then the chain of lifts `TauCeti.TensorChain.lift b` is equivariant:
-moving the factor `i` of a tensor by `ω i (a i, a (i + 1))` and the starting vector by `ρ 0 (a 0)`
-moves the value of the chain of length `m` by `ρ m (a m)`; this is
-`TauCeti.TensorChain.lift_intertwine` applied to the representations.
+Let $`G j` be monoids acting on the stages $`M j` by representations $`\rho j`, and let
+$`G j \times G (j + 1)` act on the data $`S j` by representations $`\omega j`. Bilinear steps
+$`b j`, each an $`R`-linear map from $`S j` to the $`R`-linear maps from $`M j` to $`M (j + 1)`, are
+_equivariant_ if $`\rho (j + 1) g' \circ b j s = b j (\omega j (g, g') s) \circ \rho j g`, as for a
+theta lift with its Weil action on data. Then the chain of lifts {name}`TauCeti.TensorChain.lift` of
+$`b` is equivariant: moving the factor $`i` of a tensor by $`\omega i (a i, a (i + 1))` and the
+starting vector by $`\rho 0 (a 0)` moves the value of the chain of length $`m` by $`\rho m (a m)`;
+this is {name}`TauCeti.TensorChain.lift_intertwine` applied to the representations.
 
-Let `j < m`, let the steps up to `j` be equivariant, let `ω i (z i, z (i + 1)) = 1` for
-all `i ≤ j`, and let the tensor be fixed by `ω j (1, z (j + 1))` acting on its factor `j` alone.
-Then the chain takes the same value at `x` and at `ρ 0 (z 0) x`
-(`TauCeti.TensorChain.lift_rep_apply_eq_of_map_eq`): an element of the first monoid can be moved
-through the chain to a stage where it fixes the data. No inverses are needed, since
-`ω j (z j, 1) * ω j (1, z (j + 1)) = 1`.
+Let $`j < m`, let the steps up to $`j` be equivariant, let $`\omega i (z i, z (i + 1)) = 1` for all
+$`i \le j`, and let the tensor be fixed by $`\omega j (1, z (j + 1))` acting on its factor $`j`
+alone. Then the chain takes the same value at $`x` and at $`\rho 0 (z 0) x`
+({forward}`TauCeti.TensorChain.lift_rep_apply_eq_of_map_eq`): an element of the first monoid can be
+moved through the chain to a stage where it fixes the data. No inverses are needed, since
+$`\omega(j, (z(j), 1)) \cdot \omega(j, (1, z(j + 1))) = 1`.
 
 ## Main results
 
-* `TauCeti.TensorChain.lift_rep_apply_eq_of_map_eq`: moving an element to the source of the chain.
+* {forward}`TauCeti.TensorChain.lift_rep_apply_eq_of_map_eq`: moving an element to the source of the
+  chain.
 
 ## Provenance
 
-Adapted from `New.TensorChain.lift_kernelLift_map_omega` and
-`New.TensorChain.lift_algFormRep_of_map_eq` in `grh/src/New/UpperBound/Objects/LiftChains.lean` of
-[lsernau/grh-lean][short-proof] (Apache 2.0, Copyright 2026 Anthropic PBC). There the steps are the
-lifts of theta kernels between algebraic modular forms on definite unitary groups, with the right
-translation and the Weil action; here they are any equivariant bilinear steps.
+Adapted from the source's lemma on the lift of kernel lifts under the Weil action and
+the source's lemma on the lift under the algebraic form representation in
+[grh/src/New/UpperBound/Objects/LiftChains.lean][LiftChains] of [lsernau/grh-lean][short-proof]
+(Apache 2.0, Copyright 2026 Anthropic PBC). There the steps are the lifts of theta kernels between
+algebraic modular forms on definite unitary groups, with the right translation and the Weil action;
+here they are any equivariant bilinear steps.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
 -/
 
 public section
@@ -57,10 +65,11 @@ section Monoid
 variable {G : ℕ → Type*} [∀ j, Monoid (G j)] (ρ : ∀ j : ℕ, Representation R (G j) (M j))
   (ω : ∀ j : ℕ, Representation R (G j × G (j + 1)) (S j))
 
-/-- **Moving an element to the source of a chain.** Let `j < m`, let the steps `b i` with `i ≤ j`
-intertwine `ω i` and `ρ`, and let `z i ∈ G i` with `ω i (z i, z (i + 1)) = 1` for every `i ≤ j`. If
-`ω j (1, z (j + 1))`, acting alone on the factor `j`, fixes the tensor `t`, then the chain of length
-`m` with data `t` takes the same value at `ρ 0 (z 0) x` and at `x`. -/
+/-- *Moving an element to the source of a chain.* Let $`j < m`, let the steps $`b i` with $`i \le j`
+intertwine $`\omega i` and {lean}`ρ`, and let $`z i \in G i` with $`\omega i (z i, z (i + 1)) = 1`
+for every $`i \le j`. If {lean}`ω j (1, z (j + 1))`, acting alone on the factor {lean}`j`, fixes the
+tensor {lean}`t`, then the chain of length {lean}`m` with data {lean}`t` takes the same value at
+{lean}`ρ 0 (z 0) x` and at {lean}`x`. -/
 theorem lift_rep_apply_eq_of_map_eq {m j : ℕ} (hj : j < m)
     (hb : ∀ i ≤ j, ∀ (g : G i) (g' : G (i + 1)) (s : S i),
       ρ (i + 1) g' ∘ₗ b i s = b i (ω i (g, g') s) ∘ₗ ρ i g)

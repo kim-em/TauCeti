@@ -10,63 +10,75 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.PiLex
 public import TauCeti.Algebra.BigOperators.Pi
 public import TauCeti.LinearAlgebra.Projectivization.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Veronese map of projective space
 
-The monomials of degree `d` in `N` variables are indexed by the exponent vectors
-`α : Fin N → ℕ` with `∑ i, α i = d`. Enumerating them in lexicographic order identifies them
-with `Fin (veroneseDim N d)`, and the vector `veroneseMonomials d v` of all degree-`d`
-monomials `∏ i, v i ^ α i` of a vector `v : Fin N → K` defines, over any field `K`, the
-**Veronese map**
+The monomials of degree $`d` in $`N` variables are indexed by the exponent vectors
+{forward_lean}`(α : Fin N → ℕ)` with {forward_lean}`∑ i, (α : Fin N → ℕ) i = (d : ℕ)`. Enumerating
+them in lexicographic order identifies them with
+{forward_lean (ns := TauCeti)}`Fin (veroneseDim N d)`, and the vector
+{forward}`TauCeti.veroneseMonomials` (of $`d` and $`v`) of all degree-$`d` monomials
+$`\prod_i v(i)^{\alpha(i)}` of a vector {forward_lean}`(v : Fin N → K)` defines, over any field
+$`K`, the *Veronese map*
 
-`Projectivization.veronese K d : ℙ K (Fin N → K) → ℙ K (Fin (veroneseDim N d) → K)`.
+{forward}`Projectivization.veronese` (of $`K` and $`d`) $`: \mathbb{P}(K^N) \to \mathbb{P}(K^M)`,
+where $`M` is {forward_lean (ns := TauCeti)}`veroneseDim N d`.
 
-For `d ≠ 0` it is injective. Over `ℂ`, its image is the common zero locus of the quadratic
-binomials `y_α y_β - y_γ y_δ` with `α + β = γ + δ`: the image is cut out by these equations as a
-reduced zero set.
+For $`d \ne 0` it is injective. Over $`\mathbb{C}`, its image is the common zero locus of the
+quadratic binomials $`y_{\alpha} y_{\beta} - y_{\gamma} y_{\delta}` with
+$`\alpha + \beta = \gamma + \delta`: the image is cut out by these equations as a reduced zero set.
 
-A homogeneous polynomial `p` of degree `d` is the linear form `veroneseLinearForm d p` in the
-degree-`d` monomials, with the coefficients of `p` as coefficients. Hence the Veronese map pulls
-the hyperplane cut out by this linear form back to the hypersurface `p = 0`, and the zero locus
-of a family of degree-`d` equations is the preimage of a linear section of the image.
+A homogeneous polynomial $`p` of degree $`d` is the linear form
+{forward}`TauCeti.veroneseLinearForm` of $`d` and $`p` in the degree-$`d` monomials, with the
+coefficients of $`p` as coefficients. Hence the Veronese map pulls the hyperplane cut out by this
+linear form back to the hypersurface $`p = 0`, and the zero locus of a family of degree-$`d`
+equations is the preimage of a linear section of the image.
 
 ## Main definitions
 
-* `TauCeti.veroneseDim N d`: the number of monomials of degree `d` in `N` variables.
-* `TauCeti.veroneseExponent N d k`: the `k`-th exponent vector of degree `d`, in lexicographic
-  order.
-* `TauCeti.veroneseMonomials d v`: the vector of degree-`d` monomials of `v`.
-* `Projectivization.veronese K d`: the degree-`d` Veronese map.
-* `TauCeti.veroneseRelation R N d q`: the quadratic binomial `y_a y_b - y_c y_e` attached to a
-  quadruple `q = ((a, b), (c, e))` of indices of exponent vectors with `α_a + α_b = α_c + α_e`.
-* `TauCeti.veroneseLinearForm d p`: a polynomial of degree `d` as a linear form in the monomials.
-* `TauCeti.veroneseLocalInverse K d i`: the coordinates `y_(d e_i + e_j)` of a vector indexed by
-  the monomials of degree `d + 1`, a local inverse of the Veronese map in homogeneous coordinates.
+* {forward_lean}`TauCeti.veroneseDim N d`: the number of monomials of degree $`d` in $`N` variables.
+* {forward_lean}`TauCeti.veroneseExponent N d k`: the $`k`-th exponent vector of degree $`d`, in
+  lexicographic order.
+* {forward}`TauCeti.veroneseMonomials` (of $`d` and $`v`): the vector of degree-$`d` monomials of
+  $`v`.
+* {forward}`Projectivization.veronese` (of $`K` and $`d`): the degree-$`d` Veronese map.
+* {forward}`TauCeti.veroneseRelation` (of $`R`, $`N`, $`d` and $`q`): the quadratic binomial
+  $`y_a y_b - y_c y_e` attached to a quadruple $`q = ((a, b), (c, e))` of indices of exponent
+  vectors with $`\alpha_a + \alpha_b = \alpha_c + \alpha_e`.
+* {forward}`TauCeti.veroneseLinearForm` (of $`d` and $`p`): a polynomial of degree $`d` as a linear
+  form in the monomials.
+* {forward}`TauCeti.veroneseLocalInverse` (of $`K`, $`d` and $`i`): the coordinates
+  $`y_{d e_i + e_j}` of a vector indexed by the monomials of degree $`d + 1`, a local inverse of the
+  Veronese map in homogeneous coordinates.
 
 ## Main results
 
-* `TauCeti.veroneseExponent_strictMono`: the exponent vectors are enumerated in lexicographic
-  order.
-* `Projectivization.veronese_mk`: the Veronese map in homogeneous coordinates.
-* `TauCeti.eval_veroneseRelation`, `TauCeti.eval_veroneseLinearForm`,
-  `TauCeti.coeff_single_veroneseLinearForm`: evaluating the quadratic binomials and the linear
-  forms, and the coefficients of the linear forms.
-* `TauCeti.veroneseLocalInverse_veroneseMonomials`: the local inverse recovers `v i ^ d • v`
-  from the monomials of degree `d + 1` of `v`.
-* `Projectivization.leftInvOn_linearProjection_veroneseLocalInverse`: on the affine open at `i`,
-  the induced map `[w] ↦ [veroneseLocalInverse K e i (g w)]` inverts the Veronese map of degree
-  `e + 1` read through an injective linear map with linear left inverse `g`.
-* `Projectivization.veronese_injective`: the Veronese map of positive degree is injective.
-* `Projectivization.range_veronese`: over `ℂ`, the image of the Veronese map of positive degree is
-  the zero locus of the quadratic binomials.
-* `Projectivization.preimage_veronese_complexProjectiveZeroLocus_veroneseLinearForm`: the
-  Veronese map pulls back the linear sections `veroneseLinearForm d (p i) = 0` to the zero locus
-  of the homogeneous degree-`d` equations `p i`.
+* {forward}`TauCeti.veroneseExponent_strictMono`: the exponent vectors are enumerated in
+  lexicographic order.
+* {forward}`Projectivization.veronese_mk`: the Veronese map in homogeneous coordinates.
+* {forward}`TauCeti.eval_veroneseRelation`, {forward}`TauCeti.eval_veroneseLinearForm`,
+  {forward}`TauCeti.coeff_single_veroneseLinearForm`: evaluating the quadratic binomials and the
+  linear forms, and the coefficients of the linear forms.
+* {forward}`TauCeti.veroneseLocalInverse_veroneseMonomials`: the local inverse recovers
+  $`v i^d \cdot v` from the monomials of degree $`d + 1` of $`v`.
+* {forward}`Projectivization.leftInvOn_linearProjection_veroneseLocalInverse`: on the affine open at
+  $`i`, the induced map $`[w] \mapsto [\operatorname{veroneseLocalInverse}(K, e, i, g(w))]` inverts
+  the Veronese map of degree $`e + 1` read through an injective linear map with linear left inverse
+  $`g`.
+* {forward}`Projectivization.veronese_injective`: the Veronese map of positive degree is injective.
+* {forward}`Projectivization.range_veronese`: over $`\mathbb{C}`, the image of the Veronese map of
+  positive degree is the zero locus of the quadratic binomials.
+* {forward}`Projectivization.preimage_veronese_complexProjectiveZeroLocus_veroneseLinearForm`: the
+  Veronese map pulls back the linear sections $`\operatorname{veroneseLinearForm}(d, p(i)) = 0` to
+  the zero locus of the homogeneous degree-$`d` equations $`p(i)`.
 
 ## References
 
-* J. Harris, *Algebraic Geometry: A First Course*, Graduate Texts in Mathematics 133, Springer,
+* J. Harris, _Algebraic Geometry: A First Course_, Graduate Texts in Mathematics 133, Springer,
   1992, Lecture 2, Example 2.4 (Veronese maps and the quadrics cutting out their images).
 -/
 
@@ -79,15 +91,16 @@ namespace TauCeti
 
 variable {N : ℕ}
 
-/-! ### Exponent vectors of degree `d` -/
+/-! ### Exponent vectors of degree $`d` -/
 
-/-- The number of monomials of degree `d` in `N` variables, that is the number of exponent
-vectors `α : Fin N → ℕ` with `∑ i, α i = d`. -/
+/-- The number of monomials of degree {lean}`d` in {lean}`N` variables, that is the number of
+exponent vectors {forward_lean}`(α : Fin N → ℕ)` with
+{forward_lean}`∑ i, (α : Fin N → ℕ) i = (d : ℕ)`. -/
 def veroneseDim (N d : ℕ) : ℕ :=
   (Nat.antidiagonalTuple N d).card
 
-/-- The exponent vectors of degree `d` in `N` variables, enumerated in increasing lexicographic
-order. -/
+/-- The exponent vectors of degree {lean}`d` in {lean}`N` variables, enumerated in increasing
+lexicographic order. -/
 noncomputable def veroneseExponentEquiv (N d : ℕ) :
     Fin (veroneseDim N d) ≃ {α : Fin N → ℕ // ∑ i, α i = d} :=
   (((Nat.antidiagonalTuple N d).map toLex.toEmbedding).orderIsoOfFin
@@ -99,24 +112,25 @@ noncomputable def veroneseExponentEquiv (N d : ℕ) :
       left_inv _ := rfl
       right_inv _ := rfl }
 
-/-- The `k`-th exponent vector of degree `d` in `N` variables, in lexicographic order. -/
+/-- The {lean}`k`-th exponent vector of degree {lean}`d` in {lean}`N` variables, in lexicographic
+order. -/
 noncomputable def veroneseExponent (N d : ℕ) (k : Fin (veroneseDim N d)) : Fin N → ℕ :=
   (veroneseExponentEquiv N d k).val
 
-/-- The exponent vector enumerated by `veroneseExponentEquiv` is `veroneseExponent`. -/
+/-- The exponent vector enumerated by {name}`veroneseExponentEquiv` is {name}`veroneseExponent`. -/
 @[simp]
 theorem veroneseExponentEquiv_apply {d : ℕ} (k : Fin (veroneseDim N d)) :
     (veroneseExponentEquiv N d k : Fin N → ℕ) = veroneseExponent N d k :=
   (rfl)
 
-/-- Every enumerated exponent vector has degree `d`. -/
+/-- Every enumerated exponent vector has degree {lean}`d`. -/
 @[simp]
 theorem sum_veroneseExponent (d : ℕ) (k : Fin (veroneseDim N d)) :
     ∑ i, veroneseExponent N d k i = d :=
   (veroneseExponentEquiv N d k).property
 
-/-- In a positive number of variables there are monomials of every degree `d`, for instance the
-pure powers. -/
+/-- In a positive number of variables there are monomials of every degree {lean}`d`, for instance
+the pure powers. -/
 instance instNeZeroVeroneseDim [NeZero N] (d : ℕ) : NeZero (veroneseDim N d) :=
   ⟨Fin.pos_iff_nonempty.2 ⟨(veroneseExponentEquiv N d).symm
     ⟨Pi.single 0 d, Fintype.sum_pi_single' 0 d⟩⟩ |>.ne'⟩
@@ -125,7 +139,8 @@ instance instNeZeroVeroneseDim [NeZero N] (d : ℕ) : NeZero (veroneseDim N d) :
 theorem veroneseExponent_injective (d : ℕ) : Function.Injective (veroneseExponent N d) :=
   Subtype.val_injective.comp (veroneseExponentEquiv N d).injective
 
-/-- The index of an exponent vector of degree `d` is recovered by `veroneseExponentEquiv`. -/
+/-- The index of an exponent vector of degree {lean}`d` is recovered by
+{name}`veroneseExponentEquiv`. -/
 @[simp]
 theorem veroneseExponent_veroneseExponentEquiv_symm {d : ℕ}
     (α : {α : Fin N → ℕ // ∑ i, α i = d}) :
@@ -144,8 +159,8 @@ section Monomials
 
 variable {K : Type*} [CommSemiring K]
 
-/-- The vector of all monomials `∏ i, v i ^ α i` of degree `d` in the coordinates of `v`,
-indexed by the exponent vectors in lexicographic order. -/
+/-- The vector of all monomials $`\prod_i v(i)^{\alpha(i)}` of degree {lean}`d` in the coordinates
+of {lean}`v`, indexed by the exponent vectors in lexicographic order. -/
 noncomputable def veroneseMonomials (d : ℕ) (v : Fin N → K) : Fin (veroneseDim N d) → K :=
   fun k ↦ ∏ i, v i ^ veroneseExponent N d k i
 
@@ -154,7 +169,7 @@ theorem veroneseMonomials_apply (d : ℕ) (v : Fin N → K) (k : Fin (veroneseDi
     veroneseMonomials d v k = ∏ i, v i ^ veroneseExponent N d k i :=
   (rfl)
 
-/-- The vector of monomials of degree `d` is homogeneous of degree `d`. -/
+/-- The vector of monomials of degree {lean}`d` is homogeneous of degree {lean}`d`. -/
 theorem veroneseMonomials_smul (d : ℕ) (c : K) (v : Fin N → K) :
     veroneseMonomials d (c • v) = c ^ d • veroneseMonomials d v := by
   ext k
@@ -162,8 +177,8 @@ theorem veroneseMonomials_smul (d : ℕ) (c : K) (v : Fin N → K) :
 
 end Monomials
 
-/-- The vector of monomials of degree `d` of a nonzero vector is nonzero: it contains the pure
-powers `v i ^ d`. -/
+/-- The vector of monomials of degree {lean}`d` of a nonzero vector is nonzero: it contains the pure
+powers $`v i^d`. -/
 theorem veroneseMonomials_ne_zero {K : Type*} [CommSemiring K] [NoZeroDivisors K] (d : ℕ)
     {v : Fin N → K} (hv : v ≠ 0) : veroneseMonomials d v ≠ 0 := by
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
@@ -177,10 +192,12 @@ section LocalInverse
 
 variable (K : Type*) [CommSemiring K]
 
-/-- The coordinates `y_(d e_i + e_j)`, for `j : Fin N`, of a vector `y` indexed by the monomials of
-degree `d + 1`. On the vector of monomials of `v` they are the coordinates of `v i ^ d • v`
-(`TauCeti.veroneseLocalInverse_veroneseMonomials`), so in homogeneous coordinates this linear map
-inverts the Veronese map on the affine open where the `i`-th coordinate is nonzero. -/
+/-- The coordinates $`y_{d e_i + e_j}`, for {forward_lean}`(j : Fin N)`, of a vector $`y` indexed by
+the monomials of degree $`d + 1`. On the vector of monomials of $`v` they are the coordinates of
+$`v i^d \cdot v` ({forward}`TauCeti.veroneseLocalInverse_veroneseMonomials`), so in homogeneous
+coordinates this linear map inverts the Veronese map on the affine open where the {lean}`i`-th
+coordinate is nonzero.
+-/
 noncomputable def veroneseLocalInverse (d : ℕ) (i : Fin N) :
     (Fin (veroneseDim N (d + 1)) → K) →ₗ[K] Fin N → K :=
   LinearMap.funLeft K K fun j ↦ (veroneseExponentEquiv N (d + 1)).symm
@@ -195,8 +212,8 @@ theorem veroneseLocalInverse_apply (d : ℕ) (i : Fin N) (y : Fin (veroneseDim N
       ⟨Pi.single i d + Pi.single j 1, by simp [sum_add_distrib]⟩) :=
   (rfl)
 
-/-- The coordinates `y_(d e_i + e_j)` of the vector of monomials of degree `d + 1` of `v` are the
-monomials `v i ^ d * v j`. -/
+/-- The coordinates $`y_{d e_i + e_j}` of the vector of monomials of degree $`d + 1` of {lean}`v`
+are the monomials $`v(i)^d \cdot v(j)`. -/
 @[simp]
 theorem veroneseLocalInverse_veroneseMonomials (d : ℕ) (i : Fin N) (v : Fin N → K) :
     veroneseLocalInverse K d i (veroneseMonomials (d + 1) v) = v i ^ d • v := by
@@ -207,17 +224,18 @@ end LocalInverse
 
 /-! ### Relations among monomials -/
 
-/-- The quadruples `((a, b), (c, e))` of indices of exponent vectors of degree `d` with
-`α_a + α_b = α_c + α_e`, indexing the quadratic relations among the monomials. -/
+/-- The quadruples $`((a, b), (c, e))` of indices of exponent vectors of degree {lean}`d` with
+$`\alpha_a + \alpha_b = \alpha_c + \alpha_e`, indexing the quadratic relations among the monomials.
+-/
 abbrev VeroneseRelationIndex (N d : ℕ) : Type :=
   {q : (Fin (veroneseDim N d) × Fin (veroneseDim N d)) ×
       (Fin (veroneseDim N d) × Fin (veroneseDim N d)) //
     veroneseExponent N d q.1.1 + veroneseExponent N d q.1.2 =
       veroneseExponent N d q.2.1 + veroneseExponent N d q.2.2}
 
-/-- The quadratic binomial `y_a y_b - y_c y_e` for a quadruple `((a, b), (c, e))` of indices of
-exponent vectors of degree `d` with `α_a + α_b = α_c + α_e`. These binomials vanish on the vector
-of monomials of degree `d` of every vector. -/
+/-- The quadratic binomial $`y_a y_b - y_c y_e` for a quadruple $`((a, b), (c, e))` of indices of
+exponent vectors of degree {lean}`d` with $`\alpha_a + \alpha_b = \alpha_c + \alpha_e`. These
+binomials vanish on the vector of monomials of degree {lean}`d` of every vector. -/
 noncomputable def veroneseRelation (R : Type*) [CommRing R] (N d : ℕ)
     (q : VeroneseRelationIndex N d) : MvPolynomial (Fin (veroneseDim N d)) R :=
   X q.val.1.1 * X q.val.1.2 - X q.val.2.1 * X q.val.2.2
@@ -228,14 +246,14 @@ theorem isHomogeneous_veroneseRelation (R : Type*) [CommRing R] (N d : ℕ)
   ((isHomogeneous_X R _).mul (isHomogeneous_X R _)).sub
     ((isHomogeneous_X R _).mul (isHomogeneous_X R _))
 
-/-- The value of the binomial `y_a y_b - y_c y_e` at a point `y`. -/
+/-- The value of the binomial $`y_a y_b - y_c y_e` at a point {lean}`y`. -/
 @[simp]
 theorem eval_veroneseRelation {R : Type*} [CommRing R] {d : ℕ} (q : VeroneseRelationIndex N d)
     (y : Fin (veroneseDim N d) → R) :
     eval y (veroneseRelation R N d q) = y q.val.1.1 * y q.val.1.2 - y q.val.2.1 * y q.val.2.2 := by
   simp [veroneseRelation]
 
-/-- The relations among the monomials vanish on the vector of monomials of degree `d`. -/
+/-- The relations among the monomials vanish on the vector of monomials of degree {lean}`d`. -/
 @[simp high]
 theorem eval_veroneseMonomials_veroneseRelation {R : Type*} [CommRing R] {d : ℕ}
     (q : VeroneseRelationIndex N d) (v : Fin N → R) :
@@ -243,8 +261,8 @@ theorem eval_veroneseMonomials_veroneseRelation {R : Type*} [CommRing R] {d : �
   simp only [eval_veroneseRelation, veroneseMonomials_apply,
     ← prod_mul_distrib, ← pow_add, ← Pi.add_apply, q.property, sub_self]
 
-/-- From a nonzero coordinate `Y α` with `0 < α i`, the binomial relations reach a nonzero
-pure power `Y (d e_i)`. -/
+/-- From a nonzero coordinate {lean}`Y α` with {lean}`0 < α i`, the binomial relations reach a
+nonzero pure power $`Y(d e_i)`. -/
 private theorem apply_single_ne_zero {K : Type*} [Field K] {d : ℕ} {Y : (Fin N → ℕ) → K}
     (hY : ∀ α β γ δ : Fin N → ℕ, ∑ j, α j = d → ∑ j, β j = d → ∑ j, γ j = d →
       ∑ j, δ j = d → α + β = γ + δ → Y α * Y β = Y γ * Y δ)
@@ -265,8 +283,9 @@ private theorem apply_single_ne_zero {K : Type*} [Field K] {d : ℕ} {Y : (Fin N
   refine ih (fun h ↦ hYβ ?_) (by simp)
   rw [← mul_self_eq_zero, hrel, h, zero_mul]
 
-/-- For `d ≠ 0`, the binomial relations express every coordinate `Y α` through the coordinates
-`m j = Y ((d - 1) e_i + e_j)`: `Y (d e_i) ^ (d - 1) * Y α = ∏ j, m j ^ α j`. -/
+/-- For $`d \ne 0`, the binomial relations express every coordinate {lean}`Y α` through the
+coordinates $`m j = Y ((d - 1) e_i + e_j)`:
+$`Y(d e_i)^{d - 1} \cdot Y(\alpha) = \prod_j m(j)^{\alpha(j)}`. -/
 private theorem pow_mul_apply_eq_prod {K : Type*} [Field K] {d : ℕ} (hd : d ≠ 0)
     {Y : (Fin N → ℕ) → K}
     (hY : ∀ α β γ δ : Fin N → ℕ, ∑ j, α j = d → ∑ j, β j = d → ∑ j, γ j = d →
@@ -301,15 +320,16 @@ section LinearForm
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A polynomial `p` in `N` variables as a linear form in the monomials of degree `d`: the
-coefficient of the `k`-th monomial is the coefficient of `p` at the `k`-th exponent vector.
-For `p` homogeneous of degree `d`, its value on the vector of monomials of `v` is `p(v)`. -/
+/-- A polynomial {lean}`p` in {lean}`N` variables as a linear form in the monomials of degree
+{lean}`d`: the coefficient of the $`k`-th monomial is the coefficient of {lean}`p` at the $`k`-th
+exponent vector. For {lean}`p` homogeneous of degree {lean}`d`, its value on the vector of monomials
+of $`v` is $`p(v)`. -/
 noncomputable def veroneseLinearForm (d : ℕ) (p : MvPolynomial (Fin N) R) :
     MvPolynomial (Fin (veroneseDim N d)) R :=
   ∑ k, C (p.coeff (Finsupp.equivFunOnFinite.symm (veroneseExponent N d k))) * X k
 
-/-- The coefficient of the `k`-th monomial in the linear form of `p` is the coefficient of `p` at
-the `k`-th exponent vector. -/
+/-- The coefficient of the {lean}`k`-th monomial in the linear form of {lean}`p` is the coefficient
+of {lean}`p` at the {lean}`k`-th exponent vector. -/
 @[simp]
 theorem coeff_single_veroneseLinearForm (d : ℕ) (p : MvPolynomial (Fin N) R)
     (k : Fin (veroneseDim N d)) :
@@ -317,7 +337,7 @@ theorem coeff_single_veroneseLinearForm (d : ℕ) (p : MvPolynomial (Fin N) R)
       p.coeff (Finsupp.equivFunOnFinite.symm (veroneseExponent N d k)) := by
   simp [veroneseLinearForm, coeff_X, Finsupp.single_left_inj]
 
-/-- The value of the linear form of `p` at a point `y`. -/
+/-- The value of the linear form of {lean}`p` at a point {lean}`y`. -/
 @[simp]
 theorem eval_veroneseLinearForm (d : ℕ) (p : MvPolynomial (Fin N) R)
     (y : Fin (veroneseDim N d) → R) :
@@ -330,8 +350,8 @@ theorem isHomogeneous_veroneseLinearForm (d : ℕ) (p : MvPolynomial (Fin N) R) 
     (veroneseLinearForm d p).IsHomogeneous 1 :=
   IsHomogeneous.sum _ _ _ fun k _ ↦ isHomogeneous_C_mul_X _ k
 
-/-- A homogeneous polynomial of degree `d` evaluated at `v` is its linear form in the monomials
-evaluated at the vector of monomials of `v`. -/
+/-- A homogeneous polynomial of degree {lean}`d` evaluated at {lean}`v` is its linear form in the
+monomials evaluated at the vector of monomials of {lean}`v`. -/
 @[simp high]
 theorem eval_veroneseMonomials_veroneseLinearForm {d : ℕ} {p : MvPolynomial (Fin N) R}
     (hp : p.IsHomogeneous d) (v : Fin N → R) :
@@ -374,8 +394,9 @@ section Field
 
 variable (K : Type*) [Field K]
 
-/-- The **Veronese map** of degree `d`, sending the point `[v]` of `ℙ K (Fin N → K)` to the point
-`[(∏ i, v i ^ α i)_α]` whose homogeneous coordinates are the monomials of degree `d` in `v`. -/
+/-- The *Veronese map* of degree {lean}`d`, sending the point $`[v]` of {lean}`ℙ K (Fin N → K)` to
+the point $`[(\prod_i v(i)^{\alpha(i)})_\alpha]` whose homogeneous coordinates are the monomials of
+degree {lean}`d` in $`v`. -/
 noncomputable def veronese (d : ℕ) : ℙ K (Fin N → K) → ℙ K (Fin (veroneseDim N d) → K) :=
   Projectivization.lift
     (fun v ↦ mk K (veroneseMonomials d v.val) (veroneseMonomials_ne_zero d v.property))
@@ -435,10 +456,10 @@ private theorem veroneseLocalInverse_comp_apply_veroneseMonomials (hg : g ∘ₗ
   rw [LinearMap.comp_apply, ← LinearMap.comp_apply g, hg, LinearMap.id_apply,
     veroneseLocalInverse_veroneseMonomials]
 
-/-- The Veronese map of degree `e + 1` read through an injective linear map `f` sends the affine
-open at `i` into the domain of its local left inverse
-`Projectivization.linearProjection (veroneseLocalInverse K e i ∘ₗ g)`, for a linear left inverse
-`g` of `f`. -/
+/-- The Veronese map of degree $`e + 1` read through an injective linear map {lean}`f` sends the
+affine open at {lean}`i` into the domain of its local left inverse
+{lean}`Projectivization.linearProjection (veroneseLocalInverse K e i ∘ₗ g)`, for a linear left
+inverse {lean}`g` of {lean}`f`. -/
 theorem mapsTo_map_comp_veronese_linearProjectionDomain (hf : Function.Injective f)
     (hg : g ∘ₗ f = LinearMap.id) (i : Fin (m + 1)) :
     Set.MapsTo (map f hf ∘ veronese K (e + 1)) (affineOpen i)
@@ -450,9 +471,10 @@ theorem mapsTo_map_comp_veronese_linearProjectionDomain (hf : Function.Injective
     veroneseLocalInverse_comp_apply_veroneseMonomials hg]
   exact smul_ne_zero (pow_ne_zero e hy) hv
 
-/-- **Local inverses of the Veronese map.** On the affine open at `i`, the map
-`[w] ↦ [veroneseLocalInverse K e i (g w)]` is a left inverse of the Veronese map of degree `e + 1`
-read through an injective linear map `f`, for a linear left inverse `g` of `f`. -/
+/-- *Local inverses of the Veronese map.* On the affine open at {lean}`i`, the map
+$`[w] \mapsto [\operatorname{veroneseLocalInverse}(K, e, i, g(w))]` is a left inverse of the
+Veronese map of degree $`e + 1` read through an injective linear map {lean}`f`, for a linear left
+inverse {lean}`g` of {lean}`f`. -/
 theorem leftInvOn_linearProjection_veroneseLocalInverse (hf : Function.Injective f)
     (hg : g ∘ₗ f = LinearMap.id) (i : Fin (m + 1)) :
     Set.LeftInvOn (linearProjection (veroneseLocalInverse K e i ∘ₗ g))
@@ -470,8 +492,9 @@ end LocalLeftInverse
 
 end Field
 
-/-- Over `ℂ`, the image of the Veronese map of positive degree is the common zero locus of the
-quadratic binomials `y_α y_β - y_γ y_δ` with `α + β = γ + δ`. -/
+/-- Over $`\mathbb{C}`, the image of the Veronese map of positive degree is the common zero locus of
+the quadratic binomials $`y_{\alpha} y_{\beta} - y_{\gamma} y_{\delta}` with
+$`\alpha + \beta = \gamma + \delta`. -/
 theorem range_veronese {d : ℕ} (hd : d ≠ 0) :
     Set.range (veronese (N := N) ℂ d) = complexProjectiveZeroLocus (veroneseRelation ℂ N d) := by
   refine (Set.range_subset_iff.mpr fun x ↦ ?_).antisymm fun y hy ↦ ?_
@@ -511,8 +534,9 @@ theorem range_veronese {d : ℕ} (hd : d ≠ 0) :
   rw [Pi.smul_apply, smul_eq_mul, ← hYk, veroneseMonomials_apply,
     pow_mul_apply_eq_prod hd hY hYi (sum_veroneseExponent d k)]
 
-/-- The Veronese map pulls back the linear sections `veroneseLinearForm d (p i) = 0` of the
-target projective space to the zero locus of the homogeneous degree-`d` equations `p i`. -/
+/-- The Veronese map pulls back the linear sections
+$`\operatorname{veroneseLinearForm}(d, p(i)) = 0` of the target projective space to the zero locus
+of the homogeneous degree-{lean}`d` equations $`p(i)`. -/
 theorem preimage_veronese_complexProjectiveZeroLocus_veroneseLinearForm {ι : Type*} {d : ℕ}
     {p : ι → MvPolynomial (Fin N) ℂ} (hp : ∀ i, (p i).IsHomogeneous d) :
     veronese ℂ d ⁻¹' complexProjectiveZeroLocus (fun i ↦ veroneseLinearForm d (p i)) =

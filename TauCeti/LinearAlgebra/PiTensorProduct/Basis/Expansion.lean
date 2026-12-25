@@ -13,31 +13,34 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 -- `Matrix.sum_sum_smul_congruence`, the scalar regrouping behind the congruence below.
 import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expanding two slots of a pure tensor in the standard basis
 
-A pure tensor `⨂ₜ u` over a constant family `ν → R` is multilinear in its slots, so plugging a
-vector into one slot and expanding that vector along the standard basis `Pi.single a 1` turns the
-tensor into a sum (`MultilinearMap.map_update_sum`). Doing this at *two* distinct slots at once is
-the bookkeeping recorded here: the pure tensor whose slots `i` and `j` carry `x` and `y` is the
-double sum over the standard basis with coefficients the products `x a * y b` of the coordinates.
-The two slots have to be distinct for the two `Function.update`s to be independent; that is where
-`Function.update_comm` enters.
+A pure tensor $`\bigotimes_{t} u` over a constant family $`\nu \to R` is multilinear in its slots,
+so plugging a vector into one slot and expanding that vector along the standard basis
+{name}`Pi.single` $`a` $`1` turns the tensor into a sum ({name}`MultilinearMap.map_update_sum`).
+Doing this at _two_ distinct slots at once is the bookkeeping recorded here: the pure tensor whose
+slots $`i` and $`j` carry $`x` and $`y` is the double sum over the standard basis with coefficients
+the products $`x(a) \cdot y(b)` of the coordinates. The two slots have to be distinct for the two
+{name}`Function.update`s to be independent; that is where {name}`Function.update_comm` enters.
 
 This is the shape that a diagonal expansion at two slots of a tensor power — a Brauer cup, say —
 is read through when one wants its coefficients, so it is stated here rather than in any one
-consumer. Pushing a matrix `A` through those two slots of a weighted sum of basis pure tensors is
+consumer. Pushing a matrix $`A` through those two slots of a weighted sum of basis pure tensors is
 the immediate consequence recorded next to it: the weight matrix is replaced by its congruate
-`A * K * Aᵀ`, which is what makes a copairing at two slots invariant under the matrices
+$`A \cdot K \cdot A^T`, which is what makes a copairing at two slots invariant under the matrices
 preserving it.
 
 ## Main results
 
-* `TauCeti.tprod_update_pair_expand`: a pure tensor whose slots `i` and `j` carry arbitrary vectors
-  of `ν → R` is the standard-basis expansion of those two slots.
-* `TauCeti.sum_sum_smul_tprod_update_pair_mulVec`: pushing a matrix `A` through the slots `i` and
-  `j` of a weighted sum of basis pure tensors congruates the weight matrix.
+* {forward}`TauCeti.tprod_update_pair_expand`: a pure tensor whose slots $`i` and $`j` carry
+  arbitrary vectors of $`\nu \to R` is the standard-basis expansion of those two slots.
+* {forward}`TauCeti.sum_sum_smul_tprod_update_pair_mulVec`: pushing a matrix $`A` through the slots
+  $`i` and $`j` of a weighted sum of basis pure tensors congruates the weight matrix.
 -/
 
 public section
@@ -46,9 +49,10 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- **The bilinear expansion at two slots**: a pure tensor over the constant family `ν → R` whose
-slots `i` and `j` carry arbitrary vectors is the standard-basis expansion of those two slots, with
-the product `x a * y b` of the two coordinates as the coefficient of the `(a, b)` term. -/
+/-- *The bilinear expansion at two slots*: a pure tensor over the constant family $`\nu \to R` whose
+slots {lean}`i` and {lean}`j` carry arbitrary vectors is the standard-basis expansion of those two
+slots, with the product $`x(a) \cdot y(b)` of the two coordinates as the coefficient of the
+$`(a, b)` term. -/
 theorem tprod_update_pair_expand {ι ν R : Type*} [DecidableEq ι] [Fintype ν] [DecidableEq ν]
     [CommSemiring R] {i j : ι} (hij : i ≠ j) (u : ι → (ν → R)) (x y : ν → R) :
     PiTensorProduct.tprod R (Function.update (Function.update u i x) j y) =
@@ -71,12 +75,14 @@ theorem tprod_update_pair_expand {ι ν R : Type*} [DecidableEq ι] [Fintype ν]
         simp only [RingHom.id_apply]
     _ = _ := Finset.sum_comm
 
-/-- **Congruence at two slots.** Pushing a matrix `A` through the slots `i` and `j` of the weighted
-sum `∑ x y, K x y • ⨂ₜ` of pure tensors of standard basis vectors re-expands it in the standard
-basis with the congruate `A * K * Aᵀ` as its weight. The matrix may be rectangular, so the two
-slots end up indexed by its row type. This is the general-slot form of
-`Matrix.piTensorProductMap_bivector`, which is the same statement on a tensor square; a copairing
-`K` at two slots is invariant under exactly the matrices with `A * K * Aᵀ = K`. -/
+/-- *Congruence at two slots.* Pushing a matrix {lean}`A` through the slots {lean}`i` and {lean}`j`
+of the weighted sum $`\sum_{x, y} K(x, y) \cdot \bigotimes_{t}` of pure tensors of standard basis
+vectors re-expands it in the standard basis with the congruate $`A \cdot K \cdot A^T` as its weight.
+The matrix may be rectangular, so the two slots end up indexed by its row type. This is the
+general-slot form of
+{name (scope := "TauCeti.LinearAlgebra.PiTensorProduct.TwoStrand")}`Matrix.piTensorProductMap_bivector`,
+which is the same statement on a tensor square; a copairing {lean}`K` at two slots is invariant
+under exactly the matrices with $`A \cdot K \cdot A^T = K`. -/
 theorem sum_sum_smul_tprod_update_pair_mulVec {ι ν κ R : Type*} [DecidableEq ι] [Fintype ν]
     [DecidableEq ν] [Fintype κ] [DecidableEq κ] [CommSemiring R] (A : Matrix κ ν R)
     (K : Matrix ν ν R) {i j : ι} (hij : i ≠ j) (u : ι → (κ → R)) :

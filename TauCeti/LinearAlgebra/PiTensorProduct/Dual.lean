@@ -7,25 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure tensors of nonzero vectors
 
 Over a nontrivial commutative semiring without zero divisors, such as an integral domain, a pure
-tensor `⨂ₜ i, v i` of nonzero vectors of finitely many projective modules, for instance of vector
-spaces over a field, is nonzero. Each `v i` is detected by a linear form
-`f i` with `f i (v i) ≠ 0`, and the product form `PiTensorProduct.dualDistrib (⨂ₜ i, f i)` takes
-the value `∏ i, f i (v i) ≠ 0` on the pure tensor.
+tensor $`\bigotimes_{i} v(i)` of nonzero vectors of finitely many projective modules, for instance
+of vector spaces over a field, is nonzero. Each $`v(i)` is detected by a linear form $`f(i)` with
+$`f(i)(v(i)) \neq 0`, and the product form, {name}`PiTensorProduct.dualDistrib` applied to
+$`\bigotimes_{i} f(i)`, takes the value $`\prod_{i} f(i)(v(i)) \neq 0` on the pure tensor.
 
-Over a ring with zero divisors this fails: over `ℤ/4`, the tensor square of `ℤ/4` is `ℤ/4`, and
-`2 ⊗ 2 = 4 = 0` although `2 ≠ 0`.
+Over a ring with zero divisors this fails: over $`\mathbb{Z}/4`, the tensor square of
+$`\mathbb{Z}/4` is $`\mathbb{Z}/4`, and $`2 \otimes 2 = 4 = 0` although $`2 \ne 0`.
 
 ## Main results
 
-* `PiTensorProduct.tprod_ne_zero`: a pure tensor of nonzero vectors of finitely many projective
-  modules over a nontrivial commutative semiring without zero divisors is nonzero.
-* `PiTensorProduct.tprod_eq_zero_iff`: such a pure tensor vanishes exactly when one of its factors
-  does.
+* {forward}`PiTensorProduct.tprod_ne_zero`: a pure tensor of nonzero vectors of finitely many
+  projective modules over a nontrivial commutative semiring without zero divisors is nonzero.
+* {forward}`PiTensorProduct.tprod_eq_zero_iff`: such a pure tensor vanishes exactly when one of its
+  factors does.
 -/
 
 public section
@@ -37,7 +40,7 @@ open Module
 variable {ι R : Type*} [Finite ι] [CommSemiring R] [NoZeroDivisors R] [Nontrivial R]
   {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [∀ i, Projective R (M i)]
 
-/-- **A pure tensor of nonzero vectors is nonzero**, for a finite family of projective modules over
+/-- *A pure tensor of nonzero vectors is nonzero*, for a finite family of projective modules over
 a nontrivial commutative semiring without zero divisors, such as an integral domain. -/
 theorem tprod_ne_zero {v : ∀ i, M i} (hv : ∀ i, v i ≠ 0) : tprod R v ≠ 0 := by
   have := Fintype.ofFinite ι

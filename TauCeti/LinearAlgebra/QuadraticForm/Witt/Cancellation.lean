@@ -7,15 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt cancellation
 
-Over a field in which `2` is invertible, a regular summand may be cancelled from an orthogonal
-sum: if `q ⊥ q₁` and `q ⊥ q₂` are isometric and `q` is regular and finite dimensional, then `q₁`
-and `q₂` are isometric. This is Witt's cancellation theorem, and it is what makes the isometry
-classes of regular forms cancellative under orthogonal sum, hence a monoid that embeds into its
-Grothendieck group.
+Over a field in which $`2` is invertible, a regular summand may be cancelled from an orthogonal sum:
+if $`q \bot q_1` and $`q \bot q_2` are isometric and $`q` is regular and finite dimensional, then
+$`q_1` and $`q_2` are isometric. This is Witt's cancellation theorem, and it is what makes the
+isometry classes of regular forms cancellative under orthogonal sum, hence a monoid that embeds into
+its Grothendieck group.
 
 The file also provides cancellation interfaces for a summand fixed pointwise and for a form on a
 space spanned by one vector of nonzero value. The proof of the general theorem follows Lam
@@ -23,22 +26,23 @@ I.4.5–I.4.7.
 
 ## Main definitions
 
-* `TauCeti.prodCancelIsometryEquiv`: the isometry obtained by cancelling a regular summand that an
-  isometry of orthogonal sums fixes pointwise.
+* {forward}`TauCeti.prodCancelIsometryEquiv`: the isometry obtained by cancelling a regular summand
+  that an isometry of orthogonal sums fixes pointwise.
 
 ## Main results
 
-* `TauCeti.equivalent_of_equivalent_prod_of_span_singleton_eq_top`: cancellation of a summand
-  carried by a line spanned by a vector of nonzero value.
-* `TauCeti.equivalent_of_equivalent_prod`: **Witt cancellation** for a regular finite-dimensional
-  summand, and `TauCeti.equivalent_of_equivalent_prod_right` on the other side.
-* `TauCeti.isRepresentedBy_of_isRepresentedBy_prod`: the same cancellation for representation of
-  orthogonal sums.
-* `TauCeti.RegularFormClass` is cancellative under orthogonal sum.
+* {forward}`TauCeti.equivalent_of_equivalent_prod_of_span_singleton_eq_top`: cancellation of a
+  summand carried by a line spanned by a vector of nonzero value.
+* {forward}`TauCeti.equivalent_of_equivalent_prod`: *Witt cancellation* for a regular
+  finite-dimensional summand, and {forward}`TauCeti.equivalent_of_equivalent_prod_right` on the
+  other side.
+* {forward}`TauCeti.isRepresentedBy_of_isRepresentedBy_prod`: the same cancellation for
+  representation of orthogonal sums.
+* {name}`TauCeti.RegularFormClass` is cancellative under orthogonal sum.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §4.
 -/
 
 public section
@@ -89,7 +93,7 @@ theorem isometryEquiv_prod_fst_eq_zero (hQ₀ : Q₀.Nondegenerate)
   simpa using hmem
 
 /-- Cancel the first summand of an orthogonal sum along an isometry that fixes it pointwise: the
-second component of `e (0, ·)` is an isometry of the second summands. -/
+second component of $`e (0, \cdot)` is an isometry of the second summands. -/
 def prodCancelIsometryEquiv (hQ₀ : Q₀.Nondegenerate)
     (e : (Q₀.prod Q₁).IsometryEquiv (Q₀.prod Q₂)) (he : ∀ u : V₀, e (u, 0) = (u, 0)) :
     Q₁.IsometryEquiv Q₂ where
@@ -117,7 +121,7 @@ theorem prodCancelIsometryEquiv_apply (hQ₀ : Q₀.Nondegenerate)
     (e : (Q₀.prod Q₁).IsometryEquiv (Q₀.prod Q₂)) (he : ∀ u : V₀, e (u, 0) = (u, 0)) (v : V₁) :
     prodCancelIsometryEquiv hQ₀ e he v = (e (0, v)).2 := (rfl)
 
-/-- The inverse cancellation isometry is the second component of `e.symm` on the second
+/-- The inverse cancellation isometry is the second component of {lean}`e.symm` on the second
 summand. -/
 @[simp]
 theorem prodCancelIsometryEquiv_symm_apply (hQ₀ : Q₀.Nondegenerate)
@@ -135,7 +139,7 @@ variable {K : Type u} [Field K] [Invertible (2 : K)]
   {V₁ : Type v₁} [AddCommGroup V₁] [Module K V₁]
   {V₂ : Type v₂} [AddCommGroup V₂] [Module K V₂]
 
-/-- **Witt cancellation** for a summand carried by a line: a form on a space spanned by a single
+/-- *Witt cancellation* for a summand carried by a line: a form on a space spanned by a single
 vector of nonzero value cancels from an orthogonal sum. -/
 theorem equivalent_of_equivalent_prod_of_span_singleton_eq_top {Q₀ : QuadraticForm K V₀} {v₀ : V₀}
     (hspan : Submodule.span K {v₀} = ⊤) (hv₀ : Q₀ v₀ ≠ 0) {Q₁ : QuadraticForm K V₁}
@@ -194,7 +198,7 @@ private theorem equivalent_of_equivalent_presentedForm_prod {Q₁ : QuadraticFor
     exact ih (fun i => w i.succ)
       (equivalent_of_equivalent_prod_of_span_singleton_eq_top hspan (by simp [ha]) key)
 
-/-- **Witt cancellation** (Lam I.4.2): a regular finite-dimensional summand cancels from an
+/-- *Witt cancellation* (Lam I.4.2): a regular finite-dimensional summand cancels from an
 orthogonal sum. -/
 theorem equivalent_of_equivalent_prod [FiniteDimensional K V₀] {Q₀ : QuadraticForm K V₀}
     (hQ₀ : Q₀.Nondegenerate) {Q₁ : QuadraticForm K V₁} {Q₂ : QuadraticForm K V₂}
@@ -204,7 +208,7 @@ theorem equivalent_of_equivalent_prod [FiniteDimensional K V₀] {Q₀ : Quadrat
     (((hp.symm.prod (QuadraticMap.Equivalent.refl Q₁)).trans h).trans
       (hp.prod (QuadraticMap.Equivalent.refl Q₂)))
 
-/-- **Witt cancellation**, cancelling the summand on the right. -/
+/-- *Witt cancellation*, cancelling the summand on the right. -/
 theorem equivalent_of_equivalent_prod_right [FiniteDimensional K V₀] {Q₀ : QuadraticForm K V₀}
     (hQ₀ : Q₀.Nondegenerate) {Q₁ : QuadraticForm K V₁} {Q₂ : QuadraticForm K V₂}
     (h : (Q₁.prod Q₀).Equivalent (Q₂.prod Q₀)) : Q₁.Equivalent Q₂ := by
@@ -214,9 +218,9 @@ theorem equivalent_of_equivalent_prod_right [FiniteDimensional K V₀] {Q₀ : Q
     ⟨QuadraticMap.IsometryEquiv.prodComm Q₂ Q₀⟩
   exact equivalent_of_equivalent_prod hQ₀ (hcomm₁.trans (h.trans hcomm₂))
 
-/-- **Witt cancellation for representation**: over a field in which `2` is invertible, a regular
-finite-dimensional summand cancels from a representation of orthogonal sums. If `Q₀ ⊥ Q₁` is
-represented by `Q₀ ⊥ Q₂`, then `Q₁` is represented by `Q₂`. -/
+/-- *Witt cancellation for representation*: over a field in which $`2` is invertible, a regular
+finite-dimensional summand cancels from a representation of orthogonal sums. If $`Q_0 \bot Q_1` is
+represented by $`Q_0 \bot Q_2`, then {lean}`Q₁` is represented by {lean}`Q₂`. -/
 theorem isRepresentedBy_of_isRepresentedBy_prod [FiniteDimensional K V₀] {Q₀ : QuadraticForm K V₀}
     (hQ₀ : Q₀.Nondegenerate) {Q₁ : QuadraticForm K V₁} {Q₂ : QuadraticForm K V₂}
     (h : (Q₀.prod Q₁).IsRepresentedBy (Q₀.prod Q₂)) : Q₁.IsRepresentedBy Q₂ := by
@@ -254,8 +258,8 @@ private theorem isLeftCancelAdd_regularFormClass : IsLeftCancelAdd (RegularFormC
         (h.trans (equivalent_presentedForm_append_prod p r)))
 
 /-- Orthogonal sum is cancellative on the isometry classes of regular forms: this is Witt
-cancellation read on `TauCeti.RegularFormClass`, and it is what makes the canonical map from the
-monoid of isometry classes into the Witt-Grothendieck ring injective. -/
+cancellation read on {name}`TauCeti.RegularFormClass`, and it is what makes the canonical map from
+the monoid of isometry classes into the Witt-Grothendieck ring injective. -/
 instance : IsCancelAdd (RegularFormClass K) :=
   have := isLeftCancelAdd_regularFormClass (K := K)
   AddCommMagma.IsLeftCancelAdd.toIsCancelAdd _

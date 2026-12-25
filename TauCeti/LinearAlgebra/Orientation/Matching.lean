@@ -8,74 +8,81 @@ module
 public import TauCeti.LinearAlgebra.Orientation.LinearMapSign
 public import TauCeti.LinearAlgebra.Orientation.Prod
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matching map of two constraints and its sign
 
-Let `a : U → V` and `b : S → V` be linear maps. The **matching map** of `a` and `b`
-(`LinearMap.matchingMap a b`) is
+Let $`a : U \to V` and $`b : S \to V` be linear maps. The *matching map* of $`a` and $`b`
+($`\operatorname{matchingMap}(a, b)`) is
 
-`U × V × S → V × V`, `(u, v, s) ↦ (a u - v, v - b s)`.
+$`U \times V \times S \to V \times V`, $`(u, v, s) \mapsto (a u - v, v - b s)`.
 
-It compares a point `v` of `V` with a point of `U` and a point of `S` through the two constraints
-`a u = v` and `v = b s`, in this order. Its kernel is the set of triples with `a u = v = b s`
-(`LinearMap.mem_ker_matchingMap_iff`), equivalent to the kernel of `a.coprod b : U × S → V`
-through `(u, v, s) ↦ (u, -s)` (`LinearMap.kerMatchingMapEquiv`), and its range consists of the
-pairs whose sum lies in the range of `a.coprod b` (`LinearMap.mem_range_matchingMap_iff`). So it
-is injective, surjective or an isomorphism exactly when `a.coprod b` is
-(`LinearMap.injective_matchingMap_iff`, `LinearMap.surjective_matchingMap_iff`,
-`LinearMap.bijective_matchingMap_iff`). For the inclusions of two submodules `p` and `q` of `V`,
-the kernel is `p ⊓ q` (`Submodule.kerMatchingMapEquiv`), the range is the pairs whose sum lies in
-`p ⊔ q`, and the matching map is injective, surjective or an isomorphism exactly when `p` and `q`
-are disjoint, codisjoint or complementary (`Submodule.bijective_matchingMap_iff`).
+It compares a point $`v` of $`V` with a point of $`U` and a point of $`S` through the two
+constraints $`a(u) = v` and $`v = b(s)`, in this order. Its kernel is the set of triples with
+$`a(u) = v = b(s)` ({forward}`LinearMap.mem_ker_matchingMap_iff`), equivalent to the kernel of
+$`\operatorname{coprod}(a, b) : U \times S \to V` through $`(u, v, s) \mapsto (u, -s)`
+({forward}`LinearMap.kerMatchingMapEquiv`), and its range consists of the pairs whose sum lies in
+the range of $`\operatorname{coprod}(a, b)` ({forward}`LinearMap.mem_range_matchingMap_iff`). So it
+is injective, surjective or an isomorphism exactly when {name}`LinearMap.coprod` of $`a` and $`b` is
+({forward}`LinearMap.injective_matchingMap_iff`, {forward}`LinearMap.surjective_matchingMap_iff`,
+{forward}`LinearMap.bijective_matchingMap_iff`). For the inclusions of two submodules $`p` and $`q`
+of $`V`, the kernel is $`p \sqcap q` ({forward}`Submodule.kerMatchingMapEquiv`), the range is the
+pairs whose sum lies in $`p \sqcup q`, and the matching map is injective, surjective or an
+isomorphism exactly when $`p` and $`q` are disjoint, codisjoint or complementary
+({forward}`Submodule.bijective_matchingMap_iff`).
 
-Over a linearly ordered field, for orientations of finite-dimensional `U`, `S` and `V`, of
-dimensions `k`, `l` and `k + l`, the sign of the matching
-map, from the product orientation `[U][V][S]` to `[V][V]`, is `(-1) ^ (k l)` times the sign of
-`a.coprod b`, from `[U][S]` to `[V]` (`Orientation.linearMapSign_matchingMap`). When `V` is
-even-dimensional, `k l` has the parity of `k`, so the sign is `(-1) ^ k` times that of
-`a.coprod b` (`Orientation.linearMapSign_matchingMap_of_even`).
+Over a linearly ordered field, for orientations of finite-dimensional $`U`, $`S` and $`V`, of
+dimensions $`k`, $`l` and $`k + l`, the sign of the matching map, from the product orientation
+$`[U][V][S]` to $`[V][V]`, is $`(-1)^{k l}` times the sign of $`\operatorname{coprod}(a, b)`, from
+$`[U][S]` to $`[V]` ({forward}`Orientation.linearMapSign_matchingMap`). When $`V` is
+even-dimensional, $`k l` has the parity of $`k`, so the sign is $`(-1)^k` times that of
+$`\operatorname{coprod}(a, b)` ({forward}`Orientation.linearMapSign_matchingMap_of_even`).
 
 This is the linear algebra of the constant-core face of the Morse inverse family of the
-Piunikhin–Salamon–Schwarz maps. There a constant map at a critical point `p` of a Morse function
-on a symplectic manifold of dimension `2n` meets the unstable manifold of `p` at one pole and the
-stable manifold of `p` at the other. The linearized constraints are the matching map of the
-inclusions of the unstable tangent space `U = T_p W^u(p)`, of dimension `k = ind(p)`, and the
-stable tangent space `S = T_p W^s(p)` into `V = T_p X`. Its kernel is `U ⊓ S`, and it is an
-isomorphism exactly when `U` and `S` are complementary, the transversality of `W^u(p)` and
-`W^s(p)` that makes the constant core an isolated, regular solution. Then, when `V` is
-oriented as `[U][S]`, the matching map of the constant core has sign `(-1) ^ k`, in every index `k`.
-The stable-first orientation `[S][U]` of `V` differs from `[U][S]` by the same sign `(-1) ^ (k l)`
-(`Orientation.map_prodComm_prod`).
+Piunikhin–Salamon–Schwarz maps. There a constant map at a critical point $`p` of a Morse function on
+a symplectic manifold of dimension $`2n` meets the unstable manifold of $`p` at one pole and the
+stable manifold of $`p` at the other. The linearized constraints are the matching map of the
+inclusions of the unstable tangent space $`U = T_p W^u(p)`, of dimension
+$`k = \operatorname{ind}(p)`, and the stable tangent space $`S = T_p W^s(p)` into $`V = T_p X`. Its
+kernel is $`U \sqcap S`, and it is an isomorphism exactly when $`U` and $`S` are complementary, the
+transversality of $`W^u(p)` and $`W^s(p)` that makes the constant core an isolated, regular
+solution. Then, when $`V` is oriented as $`[U][S]`, the matching map of the constant core has sign
+$`(-1)^k`, in every index $`k`. The stable-first orientation $`[S][U]` of $`V` differs from
+$`[U][S]` by the same sign $`(-1)^{k l}` ({name}`Orientation.map_prodComm_prod`).
 
 ## Main definitions
 
-* `LinearMap.matchingMap a b`: the map `(u, v, s) ↦ (a u - v, v - b s)`.
-* `LinearMap.kerMatchingMapEquiv`: the kernel of the matching map is that of `a.coprod b`.
-* `Submodule.kerMatchingMapEquiv`: for two submodules `p` and `q`, it is `p ⊓ q`.
+* {name}`LinearMap.matchingMap` of $`a` and $`b`: the map $`(u, v, s) \mapsto (a u - v, v - b s)`.
+* {forward}`LinearMap.kerMatchingMapEquiv`: the kernel of the matching map is that of
+  $`\operatorname{coprod}(a, b)`.
+* {forward}`Submodule.kerMatchingMapEquiv`: for two submodules $`p` and $`q`, it is $`p \sqcap q`.
 
 ## Main results
 
-* `LinearMap.mem_range_matchingMap_iff`: the range of the matching map is the pairs whose sum lies
-  in the range of `a.coprod b`, and in `p ⊔ q` for two submodules
-  (`Submodule.mem_range_matchingMap_iff`).
-* `LinearMap.injective_matchingMap_iff`, `LinearMap.surjective_matchingMap_iff`,
-  `LinearMap.bijective_matchingMap_iff`: the matching map is injective, surjective or an
-  isomorphism exactly when `a.coprod b` is.
-* `Submodule.injective_matchingMap_iff`, `Submodule.surjective_matchingMap_iff`,
-  `Submodule.bijective_matchingMap_iff`: for two submodules `p` and `q`, exactly when they are
-  disjoint, codisjoint or complementary.
-* `Orientation.map_matchingMap`: if `e : U × S ≃ V` carries `[U][S]` to `[V]`, the matching map
-  of the restrictions of `e` to `U` and `S` carries `[U][V][S]` to `(-1) ^ (k l) [V][V]`.
-* `Orientation.linearMapSign_matchingMap`: the sign of the matching map is `(-1) ^ (k l)` times
-  the sign of `a.coprod b`, whether or not they are isomorphisms.
-* `Orientation.linearMapSign_matchingMap_of_even`: for even-dimensional `V`, the sign is
-  `(-1) ^ k` times the sign of `a.coprod b`.
+* {forward}`LinearMap.mem_range_matchingMap_iff`: the range of the matching map is the pairs whose
+  sum lies in the range of $`\operatorname{coprod}(a, b)`, and in $`p \sqcup q` for two submodules
+  ({forward}`Submodule.mem_range_matchingMap_iff`).
+* {forward}`LinearMap.injective_matchingMap_iff`, {forward}`LinearMap.surjective_matchingMap_iff`,
+  {forward}`LinearMap.bijective_matchingMap_iff`: the matching map is injective, surjective or an
+  isomorphism exactly when {name}`LinearMap.coprod` of $`a` and $`b` is.
+* {forward}`Submodule.injective_matchingMap_iff`, {forward}`Submodule.surjective_matchingMap_iff`,
+  {forward}`Submodule.bijective_matchingMap_iff`: for two submodules $`p` and $`q`, exactly when
+  they are disjoint, codisjoint or complementary.
+* {forward}`Orientation.map_matchingMap`: if $`e : U \times S \simeq V` carries $`[U][S]` to $`[V]`,
+  the matching map of the restrictions of $`e` to $`U` and $`S` carries $`[U][V][S]` to
+  $`(-1)^{k l} [V][V]`.
+* {forward}`Orientation.linearMapSign_matchingMap`: the sign of the matching map is $`(-1)^{k l}`
+  times the sign of $`\operatorname{coprod}(a, b)`, whether or not they are isomorphisms.
+* {forward}`Orientation.linearMapSign_matchingMap_of_even`: for even-dimensional $`V`, the sign is
+  $`(-1)^k` times the sign of $`\operatorname{coprod}(a, b)`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, §4,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, §4,
   for the Morse inverse of the PSS maps and its constant-map end.
 -/
 
@@ -89,9 +96,9 @@ namespace LinearMap
 
 variable {R : Type*} [Semiring R] [Module R U] [Module R S] [Module R V]
 
-/-- The **matching map** `(u, v, s) ↦ (a u - v, v - b s)` of two linear maps `a : U → V` and
-`b : S → V`. It compares a point `v` of `V` with a point of `U` and a point of `S` through the
-constraints `a u = v` and `v = b s`, in this order. -/
+/-- The *matching map* $`(u, v, s) \mapsto (a u - v, v - b s)` of two linear maps $`a : U \to V` and
+$`b : S \to V`. It compares a point $`v` of {lean}`V` with a point of {lean}`U` and a point of
+{lean}`S` through the constraints $`a(u) = v` and $`v = b(s)`, in this order. -/
 def matchingMap (a : U →ₗ[R] V) (b : S →ₗ[R] V) : U × V × S →ₗ[R] V × V :=
   (a ∘ₗ fst R U (V × S) - fst R V S ∘ₗ snd R U (V × S)).prod
     (fst R V S ∘ₗ snd R U (V × S) - b ∘ₗ snd R V S ∘ₗ snd R U (V × S))
@@ -101,13 +108,14 @@ theorem matchingMap_apply (a : U →ₗ[R] V) (b : S →ₗ[R] V) (x : U × V ×
     matchingMap a b x = (a x.1 - x.2.1, x.2.1 - b x.2.2) :=
   (rfl)
 
-/-- The kernel of the matching map consists of the triples `(u, v, s)` with `a u = v = b s`. -/
+/-- The kernel of the matching map consists of the triples $`(u, v, s)` with $`a(u) = v = b(s)`. -/
 theorem mem_ker_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) (x : U × V × S) :
     x ∈ ker (matchingMap a b) ↔ a x.1 = x.2.1 ∧ x.2.1 = b x.2.2 := by
   simp [sub_eq_zero]
 
-/-- **The kernel of the matching map is that of `a.coprod b`**, through `(u, v, s) ↦ (u, -s)`:
-a matched triple is `(u, a u, s)` with `a u = b s`, so it is determined by `u` and `s`. -/
+/-- *The kernel of the matching map is that of {lean}`a.coprod b`*, through
+$`(u, v, s) \mapsto (u, -s)`: a matched triple is $`(u, a(u), s)` with $`a(u) = b(s)`, so it is
+determined by $`u` and $`s`. -/
 def kerMatchingMapEquiv (a : U →ₗ[R] V) (b : S →ₗ[R] V) :
     ker (matchingMap a b) ≃ₗ[R] ker (a.coprod b) where
   toFun x := ⟨(x.val.1, -x.val.2.2), by
@@ -135,9 +143,9 @@ theorem coe_kerMatchingMapEquiv_symm_apply (a : U →ₗ[R] V) (b : S →ₗ[R] 
     ((kerMatchingMapEquiv a b).symm y : U × V × S) = (y.val.1, a y.val.1, -y.val.2) :=
   (rfl)
 
-/-- **The range of the matching map** consists of the pairs `(y, z)` with `y + z` in the range of
-`a.coprod b`: the sum of `a u - v` and `v - b s` is `a u + b (-s)`, and conversely
-`y + z = a u + b s` is matched by `(u, a u - y, -s)`. -/
+/-- *The range of the matching map* consists of the pairs $`(y, z)` with $`y + z` in the range of
+{lean}`a.coprod b`: the sum of $`a(u) - v` and $`v - b(s)` is $`a(u) + b(-s)`, and conversely
+$`y + z = a(u) + b(s)` is matched by $`(u, a(u) - y, -s)`. -/
 theorem mem_range_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) (y : V × V) :
     y ∈ range (matchingMap a b) ↔ y.1 + y.2 ∈ range (a.coprod b) := by
   constructor
@@ -151,7 +159,8 @@ theorem mem_range_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) (y : V
       rw [sub_add_eq_add_sub, hz]
       abel
 
-/-- The matching map of `a` and `b` is injective exactly when `a.coprod b : U × S → V` is. -/
+/-- The matching map of {lean}`a` and {lean}`b` is injective exactly when
+{lean}`a.coprod b : U × S → V` is. -/
 @[simp]
 theorem injective_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) :
     Injective (matchingMap a b) ↔ Injective (a.coprod b) := by
@@ -159,7 +168,8 @@ theorem injective_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) :
     ← Submodule.subsingleton_iff_eq_bot,
     ← Submodule.subsingleton_iff_eq_bot, (kerMatchingMapEquiv a b).subsingleton_congr]
 
-/-- The matching map of `a` and `b` is surjective exactly when `a.coprod b : U × S → V` is. -/
+/-- The matching map of {lean}`a` and {lean}`b` is surjective exactly when
+{lean}`a.coprod b : U × S → V` is. -/
 @[simp]
 theorem surjective_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) :
     Surjective (matchingMap a b) ↔ Surjective (a.coprod b) := by
@@ -169,8 +179,9 @@ theorem surjective_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) :
   · intro h y
     exact mem_range.1 ((mem_range_matchingMap_iff a b y).2 (mem_range.2 (h _)))
 
-/-- The matching map of `a` and `b` is an isomorphism exactly when `a.coprod b : U × S → V` is:
-when `V` is the direct sum of the images of `a` and `b`, and both are injective. -/
+/-- The matching map of {lean}`a` and {lean}`b` is an isomorphism exactly when
+{lean}`a.coprod b : U × S → V` is: when {lean}`V` is the direct sum of the images of {lean}`a` and
+{lean}`b`, and both are injective. -/
 @[simp]
 theorem bijective_matchingMap_iff (a : U →ₗ[R] V) (b : S →ₗ[R] V) :
     Bijective (matchingMap a b) ↔ Bijective (a.coprod b) :=
@@ -182,9 +193,9 @@ namespace Submodule
 
 variable {R : Type*} [Ring R] [Module R V] (p q : Submodule R V)
 
-/-- **The kernel of the matching map of two submodules is their intersection**: a matched triple
-of the inclusions of `p` and `q` is `(v, v, v)` for a vector `v` of both, read off from its middle
-vector. -/
+/-- *The kernel of the matching map of two submodules is their intersection*: a matched triple of
+the inclusions of {lean}`p` and {lean}`q` is $`(v, v, v)` for a vector $`v` of both, read off from
+its middle vector. -/
 def kerMatchingMapEquiv :
     LinearMap.ker (LinearMap.matchingMap p.subtype q.subtype) ≃ₗ[R] ↥(p ⊓ q) where
   toFun x := ⟨x.val.2.1, by
@@ -213,8 +224,8 @@ theorem coe_kerMatchingMapEquiv_symm_apply (v : ↥(p ⊓ q)) :
       ((⟨v, (mem_inf.mp v.property).1⟩ : p), (v : V), (⟨v, (mem_inf.mp v.property).2⟩ : q)) :=
   (rfl)
 
-/-- **The range of the matching map of two submodules** consists of the pairs `(y, z)` with
-`y + z ∈ p ⊔ q`. -/
+/-- *The range of the matching map of two submodules* consists of the pairs $`(y, z)` with
+$`y + z \in p \sqcup q`. -/
 theorem mem_range_matchingMap_iff (y : V × V) :
     y ∈ LinearMap.range (LinearMap.matchingMap p.subtype q.subtype) ↔ y.1 + y.2 ∈ p ⊔ q := by
   rw [LinearMap.mem_range_matchingMap_iff, sup_eq_range]
@@ -229,15 +240,15 @@ theorem injective_matchingMap_iff :
   rw [← LinearMap.ker_eq_bot, disjoint_iff, ← subsingleton_iff_eq_bot (p := p ⊓ q),
     ← (p.kerMatchingMapEquiv q).subsingleton_congr, subsingleton_iff_eq_bot]
 
-/-- The matching map of two submodules is surjective exactly when they span `V`. -/
+/-- The matching map of two submodules is surjective exactly when they span {lean}`V`. -/
 @[simp high]
 theorem surjective_matchingMap_iff :
     Surjective (LinearMap.matchingMap p.subtype q.subtype) ↔ Codisjoint p q := by
   rw [LinearMap.surjective_matchingMap_iff, ← LinearMap.range_eq_top, ← sup_eq_range,
     codisjoint_iff]
 
-/-- **The matching map of two submodules is an isomorphism exactly when they are
-complementary.** For the unstable and stable tangent spaces of a critical point, this is the
+/-- *The matching map of two submodules is an isomorphism exactly when they are
+complementary.* For the unstable and stable tangent spaces of a critical point, this is the
 transversality of the unstable and stable manifolds. -/
 @[simp high]
 theorem bijective_matchingMap_iff :
@@ -251,11 +262,11 @@ namespace Orientation
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Module K U] [Module K S]
   [Module K V] [FiniteDimensional K U] [FiniteDimensional K S] [FiniteDimensional K V] {k l : ℕ}
 
-/-- **The matching map carries `[U][V][S]` to `(-1) ^ (k l) [V][V]`.** Let `e : U × S ≃ V` be a
-linear equivalence carrying the product orientation `[U][S]` of orientations of dimensions `k` and
-`l` to an orientation `oV`, and let `M` be a linear equivalence agreeing with the matching map
-`(u, v, s) ↦ (e (u, 0) - v, v - e (0, s))`. Then `M` carries `[U][V][S]` to `(-1) ^ (k l)` times
-`[V][V]`. -/
+/-- *The matching map carries $`[U][V][S]` to $`(-1)^{k l} [V][V]`.* Let $`e : U \times S \simeq V`
+be a linear equivalence carrying the product orientation $`[U][S]` of orientations of dimensions
+{lean}`k` and {lean}`l` to an orientation {lean}`oV`, and let {lean}`M` be a linear equivalence
+agreeing with the matching map $`(u, v, s) \mapsto (e (u, 0) - v, v - e (0, s))`. Then {lean}`M`
+carries $`[U][V][S]` to $`(-1)^{k l}` times $`[V][V]`. -/
 theorem map_matchingMap (oU : Orientation K U (Fin k)) (oS : Orientation K S (Fin l))
     (oV : Orientation K V (Fin (k + l))) (hU : finrank K U = k) (hS : finrank K S = l)
     (hV : finrank K V = k + l) (e : (U × S) ≃ₗ[K] V)
@@ -313,11 +324,11 @@ theorem map_matchingMap (oU : Orientation K U (Fin k)) (oS : Orientation K S (Fi
     pow_add, pow_add, (Nat.even_mul_succ_self k).neg_one_pow, (even_two_mul l).neg_one_pow, one_mul,
     mul_one]
 
-/-- **The sign of the matching map.** For orientations `oU`, `oS` and `oV` of dimensions `k`, `l`
-and `k + l`, the sign of the matching map `(u, v, s) ↦ (a u - v, v - b s)`, from the product
-orientation `[U][V][S]` to `[V][V]`, is `(-1) ^ (k l)` times the sign of
-`a.coprod b : U × S → V`, from `[U][S]` to `[V]`. Both signs are `0` when the maps are not
-isomorphisms (`LinearMap.bijective_matchingMap_iff`). -/
+/-- *The sign of the matching map.* For orientations {lean}`oU`, {lean}`oS` and {lean}`oV` of
+dimensions {lean}`k`, {lean}`l` and $`k + l`, the sign of the matching map
+$`(u, v, s) \mapsto (a u - v, v - b s)`, from the product orientation $`[U][V][S]` to $`[V][V]`, is
+$`(-1)^{k l}` times the sign of {lean}`a.coprod b : U × S → V`, from $`[U][S]` to $`[V]`. Both signs
+are $`0` when the maps are not isomorphisms ({name}`LinearMap.bijective_matchingMap_iff`). -/
 theorem linearMapSign_matchingMap (oU : Orientation K U (Fin k)) (oS : Orientation K S (Fin l))
     (oV : Orientation K V (Fin (k + l))) (hU : finrank K U = k) (hS : finrank K S = l)
     (hV : finrank K V = k + l) (a : U →ₗ[K] V) (b : S →ₗ[K] V) :
@@ -349,12 +360,12 @@ theorem linearMapSign_matchingMap (oU : Orientation K U (Fin k)) (oS : Orientati
   · rw [linearMapSign_of_not_bijective h, linearMapSign_of_not_bijective
       (mt (LinearMap.bijective_matchingMap_iff a b).1 h), mul_zero]
 
-/-- **The sign of the matching map in even dimension.** When `V` has even dimension `k + l`, the
-sign of the matching map `(u, v, s) ↦ (a u - v, v - b s)`, from `[U][V][S]` to `[V][V]`, is
-`(-1) ^ k` times the sign of `a.coprod b`, from `[U][S]` to `[V]`: then `k l` has the parity of
-`k`. For complementary unstable and stable tangent spaces of a Morse critical point of index `k`
-in a symplectic manifold, oriented as `[V] = [U][S]`, this is the sign `(-1) ^ k` of the
-constant-core face, in every index `k`. -/
+/-- *The sign of the matching map in even dimension.* When {lean}`V` has even dimension $`k + l`,
+the sign of the matching map $`(u, v, s) \mapsto (a u - v, v - b s)`, from $`[U][V][S]` to
+$`[V][V]`, is $`(-1)^k` times the sign of {lean}`a.coprod b`, from $`[U][S]` to $`[V]`: then $`k l`
+has the parity of {lean}`k`. For complementary unstable and stable tangent spaces of a Morse
+critical point of index {lean}`k` in a symplectic manifold, oriented as $`[V] = [U][S]`, this is the
+sign $`(-1)^k` of the constant-core face, in every index {lean}`k`. -/
 theorem linearMapSign_matchingMap_of_even (oU : Orientation K U (Fin k))
     (oS : Orientation K S (Fin l)) (oV : Orientation K V (Fin (k + l))) (hU : finrank K U = k)
     (hS : finrank K S = l) (hV : finrank K V = k + l) (a : U →ₗ[K] V) (b : S →ₗ[K] V)

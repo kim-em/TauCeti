@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Pfister.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Pfister classes
@@ -15,11 +18,11 @@ Scalar extension carries a Pfister class to the class with mapped parameters.
 
 ## Main result
 
-* `TauCeti.WittRing.baseChange_pfisterClass`: compatibility with Pfister generators.
+* {forward}`TauCeti.WittRing.baseChange_pfisterClass`: compatibility with Pfister generators.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §1.
 -/
 
 public section

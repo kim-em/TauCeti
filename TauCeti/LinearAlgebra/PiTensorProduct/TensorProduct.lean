@@ -9,39 +9,44 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 import Mathlib.Data.Fintype.Option
 import TauCeti.LinearAlgebra.PiTensorProduct.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexed tensor products of binary tensor products
 
-For a finite index type `ι` and families of modules `M i` and `N i`, the indexed tensor product
-of the binary tensor products is the binary tensor product of the indexed tensor products:
+For a finite index type $`\iota` and families of modules $`M_i` and $`N_i`, the indexed tensor
+product of the binary tensor products is the binary tensor product of the indexed tensor products:
 
-```text
+```
 ⨂ᵢ (Mᵢ ⊗ Nᵢ) ≃ (⨂ᵢ Mᵢ) ⊗ (⨂ᵢ Nᵢ),     ⨂ₜ (mᵢ ⊗ₜ nᵢ) ↦ (⨂ₜ mᵢ) ⊗ₜ (⨂ₜ nᵢ).
 ```
 
-The equivalence `PiTensorProduct.tensorDistribEquiv` is fixed by this formula on pure tensors.
-Its inverse is Mathlib's `PiTensorProduct.map₂` applied to the factorwise tensor maps. It
-commutes with factorwise linear maps and with reindexing the factors, so it is equivariant for
-every action built from these two operations; in particular, it shows that tensor induction of
+The equivalence {forward}`PiTensorProduct.tensorDistribEquiv` is fixed by this formula on pure
+tensors. Its inverse is Mathlib's {name}`PiTensorProduct.map₂` applied to the factorwise tensor
+maps. It commutes with factorwise linear maps and with reindexing the factors, so it is equivariant
+for every action built from these two operations; in particular, it shows that tensor induction of
 representations takes tensor products to tensor products.
 
-Finiteness of `ι` is needed: over an infinite index type, a multilinear map out of
-`∏ᵢ (Mᵢ ⊗ Nᵢ)` would have to expand infinitely many sums at once.
+Finiteness of $`\iota` is needed: over an infinite index type, a multilinear map out of
+$`\prod_i (M_i \otimes N_i)` would have to expand infinitely many sums at once.
 
 ## Main definitions
 
-* `PiTensorProduct.tensorDistribEquiv`: the equivalence `⨂ᵢ (Mᵢ ⊗ Nᵢ) ≃ (⨂ᵢ Mᵢ) ⊗ (⨂ᵢ Nᵢ)`.
+* {forward}`PiTensorProduct.tensorDistribEquiv`: the equivalence
+  $`\bigotimes_i (M_i \otimes N_i) \simeq (\bigotimes_i M_i) \otimes (\bigotimes_i N_i)`.
 
 ## Main results
 
-* `PiTensorProduct.tensorDistribEquiv_tprod`: the defining formula on pure tensors.
-* `PiTensorProduct.tensorDistribEquiv_symm_toLinearMap`: the inverse is `map₂` of the
-  factorwise tensor maps.
-* `PiTensorProduct.ext_tprod_tmul`: linear maps out of `⨂ᵢ (Mᵢ ⊗ Nᵢ)` are determined on the
-  tensors `⨂ₜ (mᵢ ⊗ₜ nᵢ)`.
-* `PiTensorProduct.tensorDistribEquiv_map` and `PiTensorProduct.tensorDistribEquiv_reindex`:
-  compatibility with factorwise linear maps and with reindexing.
+* {forward}`PiTensorProduct.tensorDistribEquiv_tprod`: the defining formula on pure tensors.
+* {forward}`PiTensorProduct.tensorDistribEquiv_symm_toLinearMap`: the inverse is
+  {name}`PiTensorProduct.map₂` of the factorwise tensor maps.
+* {forward}`PiTensorProduct.ext_tprod_tmul`: linear maps out of $`\bigotimes_i (M_i \otimes N_i)`
+  are determined on the tensors $`\bigotimes_i (m_i \otimes n_i)`.
+* {forward}`PiTensorProduct.tensorDistribEquiv_map` and
+  {forward}`PiTensorProduct.tensorDistribEquiv_reindex`: compatibility with factorwise linear maps
+  and with reindexing.
 -/
 
 public section
@@ -96,8 +101,10 @@ variable {ι : Type x} [Finite ι]
   {N : ι → Type w} [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
 variable (R M N) in
-/-- An indexed tensor product of binary tensor products is the binary tensor product of the
-indexed tensor products: `⨂ᵢ (Mᵢ ⊗ Nᵢ) ≃ (⨂ᵢ Mᵢ) ⊗ (⨂ᵢ Nᵢ)`. The index type must be finite. -/
+/-- An indexed tensor product of binary tensor products is the binary tensor product of the indexed
+tensor products:
+$`\bigotimes_i (M_i \otimes N_i) \simeq (\bigotimes_i M_i) \otimes (\bigotimes_i N_i)`. The index
+type must be finite. -/
 noncomputable def tensorDistribEquiv :
     (⨂[R] i, M i ⊗[R] N i) ≃ₗ[R] (⨂[R] i, M i) ⊗[R] (⨂[R] i, N i) :=
   (exists_tensorDistribEquiv (R := R) ι M N).choose
@@ -114,7 +121,7 @@ theorem tensorDistribEquiv_symm_tmul (m : ∀ i, M i) (n : ∀ i, N i) :
     (tensorDistribEquiv R M N).symm (tprod R m ⊗ₜ tprod R n) = tprod R fun i ↦ m i ⊗ₜ n i := by
   rw [LinearEquiv.symm_apply_eq, tensorDistribEquiv_tprod]
 
-/-- The inverse distributivity equivalence is `map₂` of the factorwise tensor maps. -/
+/-- The inverse distributivity equivalence is {name}`map₂` of the factorwise tensor maps. -/
 theorem tensorDistribEquiv_symm_toLinearMap :
     (tensorDistribEquiv R M N).symm.toLinearMap =
       TensorProduct.lift (map₂ fun i ↦ TensorProduct.mk R (M i) (N i)) := by
@@ -123,7 +130,8 @@ theorem tensorDistribEquiv_symm_toLinearMap :
   ext m n
   simp [map₂_tprod_tprod]
 
-/-- Linear maps out of `⨂ᵢ (Mᵢ ⊗ Nᵢ)` agree once they agree on the tensors `⨂ₜ (mᵢ ⊗ₜ nᵢ)`. -/
+/-- Linear maps out of $`\bigotimes_i (M_i \otimes N_i)` agree once they agree on the tensors
+$`\bigotimes_i (m_i \otimes n_i)`. -/
 theorem ext_tprod_tmul {P : Type y} [AddCommMonoid P] [Module R P]
     {f g : (⨂[R] i, M i ⊗[R] N i) →ₗ[R] P}
     (h : ∀ (m : ∀ i, M i) (n : ∀ i, N i),

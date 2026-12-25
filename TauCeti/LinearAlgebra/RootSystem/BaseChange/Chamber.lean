@@ -8,23 +8,28 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Base
 public import TauCeti.LinearAlgebra.RootSystem.Chamber
 public import TauCeti.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dominant chamber under extension of scalars to `ℚ`
+# The dominant chamber under extension of scalars to $`\mathbb{Q}`
 
-Extending the scalars of a root datum `P` over `ℤ` to `ℚ` keeps the simple roots of a base `b`
-(`RootPairing.Base.support_baseChange`), and a coroot takes the value `a ⟨x, α^∨⟩` on a pure tensor
-`a ⊗ x` (`RootPairing.baseChange_coroot'_tmul`). So for `a > 0` the weight `a ⊗ x` is dominant for
-the extended base exactly when `x` is dominant for `b`.
+Extending the scalars of a root datum $`P` over $`\mathbb{Z}` to $`\mathbb{Q}` keeps the simple
+roots of a base $`b` ({name}`RootPairing.Base.support_baseChange`), and a coroot takes the value
+$`a \langle x, \alpha^\vee \rangle` on a pure tensor $`a \otimes x`
+({name}`RootPairing.baseChange_coroot'_tmul`). So for $`a > 0` the weight $`a \otimes x` is dominant
+for the extended base exactly when $`x` is dominant for $`b`.
 
 ## Main results
 
-* `RootPairing.tmul_mem_dominantChamber_baseChange_iff`: for `a > 0`, the weight `a ⊗ x` is
-  dominant for `b.baseChange ℚ` exactly when `x` is dominant for `b`.
+* {forward}`RootPairing.tmul_mem_dominantChamber_baseChange_iff`: for $`a > 0`, the weight
+  $`a \otimes x` is dominant for {name}`RootPairing.Base.baseChange` of $`b` to ℚ exactly when $`x`
+  is dominant for $`b`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace RootPairing
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι ℤ M N)
   [Module.Free ℤ N] [Module.Finite ℤ N] (b : P.Base)
 
-/-- **Dominance under extension of scalars to `ℚ`**: for `a > 0`, the weight `a ⊗ x` is dominant
-for the extended base exactly when `x` is dominant for `b`. -/
+/-- *Dominance under extension of scalars to $`\mathbb{Q}`*: for $`a > 0`, the weight $`a \otimes x`
+is dominant for the extended base exactly when {lean}`x` is dominant for {lean}`b`. -/
 theorem tmul_mem_dominantChamber_baseChange_iff {a : ℚ} (ha : 0 < a) (x : M) :
     a ⊗ₜ[ℤ] x ∈ dominantChamber (P.baseChange ℚ) (b.baseChange ℚ) ↔
       x ∈ dominantChamber P b := by

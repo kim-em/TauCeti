@@ -10,49 +10,56 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Order.Preorder.Finite
 import Mathlib.RingTheory.SimpleRing.DivisionRing
 import TauCeti.Algebra.GroupWithZero.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors in the same ray: partitions, sums, finite orbits, and durations of segments
 
-Mathlib's `SameRay.trans` chains two ray relations `SameRay R x y` and `SameRay R y z` into
-`SameRay R x z`, provided the middle vector `y` vanishes only when `x` or `z` does.
-`TauCeti.sameRay_of_partition` iterates this step along a finite ordered partition of an interval
-in a linear order: if a map `w` into an ordered scalar module lies, on each piece of the
-partition, on the ray of its value at the end of that piece, and `w` vanishes at a point of the
-interval only if it vanishes at every earlier point, then every value of `w` lies on the ray of
-the final value. The explicit-partition induction follows the pattern of the Apache-2.0
-[`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-formalization, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`, as used in
-`TauCeti/Geometry/Manifold/Riemannian/EDistComparison.lean`.
+Mathlib's {name}`SameRay.trans` chains two ray relations $`\operatorname{SameRay}(R, x, y)` and
+$`\operatorname{SameRay}(R, y, z)` into $`\operatorname{SameRay}(R, x, z)`, provided the middle
+vector $`y` vanishes only when $`x` or $`z` does. {forward}`TauCeti.sameRay_of_partition` iterates
+this step along a finite ordered partition of an interval in a linear order: if a map $`w` into an
+ordered scalar module lies, on each piece of the partition, on the ray of its value at the end of
+that piece, and $`w` vanishes at a point of the interval only if it vanishes at every earlier point,
+then every value of $`w` lies on the ray of the final value. The explicit-partition induction
+follows the pattern of the Apache-2.0
+[frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) formalization,
+revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4], as used in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.EDistComparison`.
 
-Tensor products of vectors on the same rays lie on the same ray (`SameRay.tmul`).
+Tensor products of vectors on the same rays lie on the same ray ({forward}`SameRay.tmul`).
 
-Negating a ray twice gives it back (`Module.Ray.neg_neg`), in a form that `rw` and `simp` find on
-orientations. Scaling a ray by a unit commutes with negating it (`Module.Ray.units_smul_neg`),
-complementing Mathlib's `Module.Ray.neg_units_smul`, and with transporting it along a linear
-equivalence (`Module.Ray.map_units_smul`). Transporting a ray along a composite of linear
-equivalences is transporting it along each in turn (`Module.Ray.map_trans`). The sign comparing
-two signed copies `(-1) ^ m • x` and `(-1) ^ n • x` of a ray is `(-1) ^ m * (-1) ^ n`
-(`Module.Ray.ite_neg_one_pow_smul_eq`, `Module.Ray.ite_neg_one_pow_smul_eq_self`). Over a
-linearly ordered ring, any map of rays commuting with negation also commutes with scaling by units
-(`Module.Ray.units_smul_of_map_neg`).
-Over a linearly ordered field, the chosen vector of a ray is a positive multiple of any nonzero
-vector representing it (`Module.Ray.exists_pos_someVector_eq_smul`), and that of `-x` a positive
-multiple of minus that of `x` (`Module.Ray.exists_pos_someVector_neg_eq_smul`).
+Negating a ray twice gives it back ({forward}`Module.Ray.neg_neg`), in a form that {tactic}`rw` and
+{tactic}`simp` find on orientations. Scaling a ray by a unit commutes with negating it
+({forward}`Module.Ray.units_smul_neg`), complementing Mathlib's {name}`Module.Ray.neg_units_smul`,
+and with transporting it along a linear equivalence ({forward}`Module.Ray.map_units_smul`).
+Transporting a ray along a composite of linear equivalences is transporting it along each in turn
+({forward}`Module.Ray.map_trans`). The sign comparing two signed copies $`(-1)^m \cdot x` and
+$`(-1)^n \cdot x` of a ray is $`(-1)^m \cdot (-1)^n` ({forward}`Module.Ray.ite_neg_one_pow_smul_eq`,
+{forward}`Module.Ray.ite_neg_one_pow_smul_eq_self`). Over a linearly ordered ring, any map of rays
+commuting with negation also commutes with scaling by units
+({forward}`Module.Ray.units_smul_of_map_neg`). Over a linearly ordered field, the chosen vector of a
+ray is a positive multiple of any nonzero vector representing it
+({forward}`Module.Ray.exists_pos_someVector_eq_smul`), and that of $`-x` a positive multiple of
+minus that of $`x` ({forward}`Module.Ray.exists_pos_someVector_neg_eq_smul`).
 
 Two nonzero vectors in the same ray cannot cancel: their sum is again nonzero. This is the
 non-degeneracy needed to merge adjacent segments of a piecewise-linear path that point in the same
 direction. A vector lies in the same ray as such a sum exactly when it lies in the same ray as the
-summands, since `SameRay` is transitive through a nonzero vector.
+summands, since {name}`SameRay` is transitive through a nonzero vector.
 
 Two distinct points of a finite orbit of a linear group action never lie in the same ray. This is
 what makes the velocity of each segment of a path with velocities in a Weyl orbit recoverable from
-the segment alone: if no two distinct points of a set `S ∌ 0` lie in the same ray, a segment `v`
-traversed in a positive time `d` at a velocity `d⁻¹ • v ∈ S` determines `d`
-(`Set.Pairwise.eq_of_snd_eq_of_inv_smul_mem`), and a list of such segments determines its list
-of durations (`Set.Pairwise.eq_of_map_snd_eq_of_inv_smul_mem`). Two pairs `(d, v)` and `(e, w)`
-of positive durations lie in the same ray exactly when they have the same velocity
-(`Prod.sameRay_iff_inv_fst_smul_snd_eq`).
+the segment alone: if no two distinct points of a set $`S \not\ni 0` lie in the same ray, a segment
+$`v` traversed in a positive time $`d` at a velocity $`d^{-1} \cdot v \in S` determines $`d`
+({forward}`Set.Pairwise.eq_of_snd_eq_of_inv_smul_mem`), and a list of such segments determines its
+list of durations ({forward}`Set.Pairwise.eq_of_map_snd_eq_of_inv_smul_mem`). Two pairs $`(d, v)`
+and $`(e, w)` of positive durations lie in the same ray exactly when they have the same velocity
+({forward}`Prod.sameRay_iff_inv_fst_smul_snd_eq`).
+
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -64,7 +71,7 @@ section Semiring
 variable {R M : Type*} [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
   [AddCommMonoid M] [Module R M] {x y z : M}
 
-/-- `SameRay` is transitive through a nonzero vector. -/
+/-- {name}`SameRay` is transitive through a nonzero vector. -/
 theorem SameRay.trans_of_ne_zero (hxy : SameRay R x y) (hyz : SameRay R y z) (hy : y ≠ 0) :
     SameRay R x z :=
   hxy.trans hyz fun h ↦ absurd h hy
@@ -84,7 +91,7 @@ theorem Module.Ray.map_trans {N P : Type*} [AddCommMonoid N] [Module R N] [AddCo
     Module.Ray.map (e₁.trans e₂) v = Module.Ray.map e₂ (Module.Ray.map e₁ v) := by
   induction v using Module.Ray.ind with | h v hv => rfl
 
-/-- **Tensor products of vectors on the same rays lie on the same ray.** -/
+/-- *Tensor products of vectors on the same rays lie on the same ray.* -/
 theorem SameRay.tmul {N : Type*} [AddCommMonoid N] [Module R N] {x₀ : M} {y y₀ : N}
     (hx : SameRay R x x₀) (hy : SameRay R y y₀) : SameRay R (x ⊗ₜ[R] y) (x₀ ⊗ₜ y₀) := by
   rcases hx with rfl | rfl | ⟨r₁, r₂, hr₁, hr₂, h⟩
@@ -133,10 +140,10 @@ namespace TauCeti
 variable {R α M : Type*} [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
   [LinearOrder α] [AddCommMonoid M] [Module R M] {w : α → M}
 
-/-- **Rays chain through a partition.** If a map `w` into an ordered scalar module lies, on each
-piece of an ordered partition, on the ray of its value at the end of that piece, and `w` vanishes
-at a point of the interval only if it vanishes at every earlier point of the interval, then every
-value lies on the ray of the final value. -/
+/-- *Rays chain through a partition.* If a map {lean}`w` into an ordered scalar module lies, on each
+piece of an ordered partition, on the ray of its value at the end of that piece, and {lean}`w`
+vanishes at a point of the interval only if it vanishes at every earlier point of the interval, then
+every value lies on the ray of the final value. -/
 theorem sameRay_of_partition {k : ℕ} (τ : Fin (k + 2) → α)
     (hτ : ∀ i : Fin (k + 1), τ i.castSucc ≤ τ i.succ)
     (hpiece : ∀ i : Fin (k + 1), ∀ t ∈ Icc (τ i.castSucc) (τ i.succ),
@@ -175,9 +182,9 @@ section Neg
 variable {R M : Type*} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M]
 
-/-- Negating a ray twice produces the original ray. This is Mathlib's `neg_neg` stated with the
-instance `Neg (Module.Ray R M)`, so that `rw` and `simp` also find it on orientations, where the
-generic lemma does not match. -/
+/-- Negating a ray twice produces the original ray. This is Mathlib's {name}`neg_neg` stated with
+the instance {lean}`Neg (Module.Ray R M)`, so that {tactic}`rw` and {tactic}`simp` also find it on
+orientations, where the generic lemma does not match. -/
 theorem Module.Ray.neg_neg (v : Module.Ray R M) : - -v = v :=
   _root_.neg_neg v
 
@@ -187,8 +194,8 @@ theorem Module.Ray.units_smul_neg (u : Rˣ) (v : Module.Ray R M) : u • -v = -(
     simp only [neg_rayOfNeZero, smul_rayOfNeZero, Units.smul_def, smul_neg]
 
 open Classical in
-/-- The sign comparing two signed copies `(-1) ^ m • x` and `(-1) ^ n • x` of a ray is
-`(-1) ^ m * (-1) ^ n`. -/
+/-- The sign comparing two signed copies $`(-1)^m \cdot x` and $`(-1)^n \cdot x` of a ray is
+$`(-1)^m \cdot (-1)^n`. -/
 theorem Module.Ray.ite_neg_one_pow_smul_eq [IsDomain R] [IsTorsionFree R M] (x : Module.Ray R M)
     (m n : ℕ) :
     (if (-1 : Rˣ) ^ m • x = (-1 : Rˣ) ^ n • x then (1 : ℤ) else -1) = (-1) ^ m * (-1) ^ n := by
@@ -197,7 +204,7 @@ theorem Module.Ray.ite_neg_one_pow_smul_eq [IsDomain R] [IsTorsionFree R M] (x :
       (Module.Ray.ne_neg_self x).symm]
 
 open Classical in
-/-- The sign comparing a signed copy `(-1) ^ n • x` of a ray with `x` is `(-1) ^ n`. -/
+/-- The sign comparing a signed copy $`(-1)^n \cdot x` of a ray with {lean}`x` is $`(-1)^n`. -/
 theorem Module.Ray.ite_neg_one_pow_smul_eq_self [IsDomain R] [IsTorsionFree R M]
     (x : Module.Ray R M) (n : ℕ) :
     (if (-1 : Rˣ) ^ n • x = x then (1 : ℤ) else -1) = (-1) ^ n := by
@@ -251,8 +258,8 @@ theorem SameRay.add_ne_zero (h : SameRay R x y) (hx : x ≠ 0) : x + y ≠ 0 := 
   rw [add_eq_zero_iff_eq_neg'] at hxy
   exact hx (eq_zero_of_sameRay_self_neg (hxy ▸ h))
 
-/-- If `x` and `y` lie in the same ray and `y` is nonzero, then a vector lies in the same ray as
-`x + y` exactly when it lies in the same ray as `y`. -/
+/-- If {lean}`x` and {lean}`y` lie in the same ray and {lean}`y` is nonzero, then a vector lies in
+the same ray as $`x + y` exactly when it lies in the same ray as {lean}`y`. -/
 theorem SameRay.sameRay_add_left_iff (h : SameRay R x y) (hy : y ≠ 0) :
     SameRay R (x + y) z ↔ SameRay R y z := by
   have hxy : SameRay R (x + y) y := h.add_left SameRay.rfl
@@ -264,10 +271,10 @@ section Orbit
 variable {R M G : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] [Group G] [MulAction G M] [SMulCommClass G R M] {x y z : M}
 
-/-- Two points of a finite orbit of a group acting by maps commuting with scalar multiplication
-are equal as soon as they lie in the same ray. If `g` moved a nonzero point `y` of the orbit to
-`r • y` with `0 < r`, the powers of `g` would move `y` to the points `r ^ n • y` of the orbit, which
-are pairwise distinct unless `r = 1`. -/
+/-- Two points of a finite orbit of a group acting by maps commuting with scalar multiplication are
+equal as soon as they lie in the same ray. If $`g` moved a nonzero point {lean}`y` of the orbit to
+$`r \cdot y` with $`0 < r`, the powers of $`g` would move {lean}`y` to the points $`r^n \cdot y` of
+the orbit, which are pairwise distinct unless $`r = 1`. -/
 theorem SameRay.eq_of_mem_orbit (h : SameRay R y z) (hy : y ∈ MulAction.orbit G x)
     (hz : z ∈ MulAction.orbit G x) (hfin : (MulAction.orbit G x).Finite) : y = z := by
   obtain ⟨g, rfl⟩ := hy
@@ -303,9 +310,9 @@ section Duration
 variable {R M : Type*} [Field R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] {S : Set M}
 
-/-- If no two distinct points of a set `S ∌ 0` lie in the same ray, a pair `(d, v)` with `0 < d`
-and `d⁻¹ • v ∈ S` is determined by `v`: a segment traversed at a velocity in `S` determines its
-duration. -/
+/-- If no two distinct points of a set $`S \not\ni 0` lie in the same ray, a pair $`(d, v)` with
+$`0 < d` and $`d^{-1} \cdot v \in S` is determined by $`v`: a segment traversed at a velocity in
+{lean}`S` determines its duration. -/
 theorem Set.Pairwise.eq_of_snd_eq_of_inv_smul_mem (hS : S.Pairwise fun u v ↦ ¬ SameRay R u v)
     (h0 : (0 : M) ∉ S) {x y : R × M} (hx : 0 < x.1 ∧ x.1⁻¹ • x.2 ∈ S)
     (hy : 0 < y.1 ∧ y.1⁻¹ • y.2 ∈ S) (h : x.2 = y.2) : x = y := by
@@ -324,9 +331,9 @@ theorem Set.Pairwise.eq_of_snd_eq_of_inv_smul_mem (hS : S.Pairwise fun u v ↦ �
     rw [smul_inv_smul₀ hx.1.ne', smul_inv_smul₀ hy.1.ne']
   rw [inv_inj.1 (smul_left_injective R hv hde)]
 
-/-- If no two distinct points of a set `S ∌ 0` lie in the same ray, a list of pairs `(d, v)` with
-`0 < d` and `d⁻¹ • v ∈ S` is determined by its second components: segments traversed at velocities
-in `S` determine their durations. -/
+/-- If no two distinct points of a set $`S \not\ni 0` lie in the same ray, a list of pairs $`(d, v)`
+with $`0 < d` and $`d^{-1} \cdot v \in S` is determined by its second components: segments traversed
+at velocities in {lean}`S` determine their durations. -/
 theorem Set.Pairwise.eq_of_map_snd_eq_of_inv_smul_mem
     (hS : S.Pairwise fun u v ↦ ¬ SameRay R u v) (h0 : (0 : M) ∉ S) {p q : List (R × M)}
     (hp : ∀ x ∈ p, 0 < x.1 ∧ x.1⁻¹ • x.2 ∈ S) (hq : ∀ x ∈ q, 0 < x.1 ∧ x.1⁻¹ • x.2 ∈ S)
@@ -348,8 +355,8 @@ section Velocity
 variable {R M : Type*} [Semifield R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommMonoid M]
   [Module R M]
 
-/-- Two pairs `(d, v)` and `(e, w)` with `0 < d` and `0 < e` lie in the same ray exactly when they
-have the same velocity, `d⁻¹ • v = e⁻¹ • w`. -/
+/-- Two pairs $`(d, v)` and $`(e, w)` with $`0 < d` and $`0 < e` lie in the same ray exactly when
+they have the same velocity, $`d^{-1} \cdot v = e^{-1} \cdot w`. -/
 theorem Prod.sameRay_iff_inv_fst_smul_snd_eq {y z : R × M} (hy : 0 < y.1) (hz : 0 < z.1) :
     SameRay R y z ↔ y.1⁻¹ • y.2 = z.1⁻¹ • z.2 := by
   constructor

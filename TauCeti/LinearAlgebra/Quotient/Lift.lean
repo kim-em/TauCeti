@@ -8,19 +8,23 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Algebra.Module.Projective
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting maps of subspaces and quotients
 
-Over a division ring, a map `B → A` between subspaces together with a map `W ⧸ B → V ⧸ A` between
-the quotients is induced by a single linear map `W → V` taking `B` into `A`
-(`Submodule.exists_restrict_eq_and_mapQ_eq`): extend the first map to `W`, lift the second
-through `V → V ⧸ A`, and add.
+Over a division ring, a map $`B \to A` between subspaces together with a map $`W / B \to V / A`
+between the quotients is induced by a single linear map $`W \to V` taking $`B` into $`A`
+({forward}`Submodule.exists_restrict_eq_and_mapQ_eq`): extend the first map to $`W`, lift the second
+through $`V \to V / A`, and add.
 
 ## References
 
-* Adapted from `New.Hall.exists_restrict_eq_and_mapQ_eq` of `src/Lib/LocalGL/Green/HallAlgebra.lean`
-  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from the source's lemma on restrictions and quotient maps of the file
+  src/Lib/LocalGL/Green/HallAlgebra.lean in grh-lean (https://github.com/lsernau/grh-lean, Apache
+  2.0, Copyright 2026 Anthropic PBC).
 -/
 
 public section
@@ -28,8 +32,8 @@ public section
 variable {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup W]
   [Module K W]
 
-/-- Any maps `B → A` and `W ⧸ B → V ⧸ A` are induced by one map `W → V` that takes `B` into
-`A`. -/
+/-- Any maps $`B \to A` and $`W / B \to V / A` are induced by one map $`W \to V` that takes
+{lean}`B` into {lean}`A`. -/
 theorem Submodule.exists_restrict_eq_and_mapQ_eq {A : Submodule K V} {B : Submodule K W}
     (α : B →ₗ[K] A) (β : W ⧸ B →ₗ[K] V ⧸ A) :
     ∃ (y : W →ₗ[K] V) (hy : B ≤ A.comap y), y.restrict hy = α ∧ B.mapQ A y hy = β := by

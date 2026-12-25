@@ -8,72 +8,78 @@ module
 public import Mathlib.GroupTheory.Coxeter.Basic
 public import TauCeti.LinearAlgebra.Reflection
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a product of two simple reflections
 
-The product of the reflections in two roots `αᵢ`, `αⱼ` changes every weight by an element of the
-span of the two roots. When `3 ≠ 0` and `4 ≠ 0`, its order is read off the Cartan product
-`c = ⟨αᵢ, αⱼ^∨⟩⟨αⱼ, αᵢ^∨⟩`: the values `1`, `2`, `3` give the orders `3`, `4`, `6`. This file proves
-the corresponding upper bounds over an arbitrary commutative ring and these exact orders when `3`
-and `4` are nonzero. It then proves — for two simple roots of a base of a finite crystallographic
-pairing over a characteristic-zero domain, where `c = 0` is the remaining possibility and gives the
-order `2` — that the entries of
-`TauCeti.coxeterMatrixOfBase` really are the orders they are named for, so that the braid relations
-of the Coxeter presentation of a Weyl group hold in the Weyl group.
+The product of the reflections in two roots $`\alpha_i`, $`\alpha_j` changes every weight by an
+element of the span of the two roots. When $`3 \ne 0` and $`4 \ne 0`, its order is read off the
+Cartan product
+$`c = \langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_i^\vee \rangle`: the values
+$`1`, $`2`, $`3` give the orders $`3`, $`4`, $`6`. This file proves the corresponding upper bounds
+over an arbitrary commutative ring and these exact orders when $`3` and $`4` are nonzero. It then
+proves — for two simple roots of a base of a finite crystallographic pairing over a
+characteristic-zero domain, where $`c = 0` is the remaining possibility and gives the order $`2` —
+that the entries of {name}`TauCeti.coxeterMatrixOfBase` really are the orders they are named for, so
+that the braid relations of the Coxeter presentation of a Weyl group hold in the Weyl group.
 
 The iterates of the product are supplied by Mathlib's
-`Module.reflection_mul_reflection_pow_apply` and `Module.reflection_mul_reflection_pow_apply_self`,
-which express `(r₁r₂)ⁿ` over an arbitrary commutative ring through the Chebyshev `S`-polynomials
-(`Polynomial.Chebyshev.S`) evaluated at `t = c - 2`;
-`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul` and
-`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul_root` are those formulas for a product of
-two reflections of a root pairing, read as elements of the Weyl group. Substituting `c = 1, 2, 3`,
-that is `t = -1, 0, 1`, makes the two Chebyshev coefficients of the general formula vanish at the
-exponents `3`, `4`, `6`, which gives `g³ = 1`, `g⁴ = 1`, `g⁶ = 1`, the root-pairing case of
-`Module.reflection_mul_reflection_pow_three_eq_one` and its siblings; the remaining value `c = 0` is
-the orthogonal case, already settled in `TauCeti.LinearAlgebra.RootSystem.Coxeter.Matrix`, where the
-two reflections commute, and where the order is pinned to `2` only for two distinct simple roots of
-a base.
+{name}`Module.reflection_mul_reflection_pow_apply` and
+{name}`Module.reflection_mul_reflection_pow_apply_self`, which express $`(r_1r_2)^n` over an
+arbitrary commutative ring through the Chebyshev $`S`-polynomials ({name}`Polynomial.Chebyshev.S`)
+evaluated at $`t = c - 2`; {forward}`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul` and
+{forward}`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul_root` are those formulas for a product of
+two reflections of a root pairing, read as elements of the Weyl group. Substituting $`c = 1, 2, 3`,
+that is $`t = -1, 0, 1`, makes the two Chebyshev coefficients of the general formula vanish at the
+exponents $`3`, $`4`, $`6`, which gives $`g^3 = 1`, $`g^4 = 1`, $`g^6 = 1`, the root-pairing case of
+{name}`Module.reflection_mul_reflection_pow_three_eq_one` and its siblings; the remaining value
+$`c = 0` is the orthogonal case, already settled in
+{module}`TauCeti.LinearAlgebra.RootSystem.Coxeter.Matrix`, where the two reflections commute, and
+where the order is pinned to $`2` only for two distinct simple roots of a base.
 
-That the order is no smaller is `Module.orderOf_reflection_mul_reflection_eq_three` and its
-siblings, read in the Weyl group: the `αᵢ^∨`-coordinate of `gⁿ • αᵢ` is again a Chebyshev expression
-in `c`, and for the relevant powers that expression avoids the value `⟨αᵢ, αᵢ^∨⟩ = 2`.
+That the order is no smaller is {name}`Module.orderOf_reflection_mul_reflection_eq_three` and its
+siblings, read in the Weyl group: the $`\alpha_i^\vee`-coordinate of $`g^n \cdot \alpha_i` is again
+a Chebyshev expression in $`c`, and for the relevant powers that expression avoids the value
+$`\langle \alpha_i, \alpha_i^\vee \rangle = 2`.
 
 The iterate formulas and upper bounds are stated over an arbitrary commutative ring. The exact-order
-results add `3 ≠ 0` and `4 ≠ 0`, but still concern an arbitrary pair of roots of an arbitrary root
-pairing, the Cartan product entering only as a hypothesis on `RootPairing.pairing`; no finiteness,
-crystallographic or reducedness assumption is used there. The last section specialises to a pair of
-simple roots of a base, where `TauCeti.cartanMatrix_mul_cartanMatrix_mem_of_ne` confines the Cartan
-product to `{0, 1, 2, 3}` and the case analysis closes.
+results add $`3 \ne 0` and $`4 \ne 0`, but still concern an arbitrary pair of roots of an arbitrary
+root pairing, the Cartan product entering only as a hypothesis on {name}`RootPairing.pairing`; no
+finiteness, crystallographic or reducedness assumption is used there. The last section specialises
+to a pair of simple roots of a base, where {name}`TauCeti.cartanMatrix_mul_cartanMatrix_mem_of_ne`
+confines the Cartan product to $`\{0, 1, 2, 3\}` and the case analysis closes.
 
 ## Main results
 
-* `RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul` and
-  `RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul_root`: the iterates of a product of two
+* {forward}`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul` and
+  {forward}`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul_root`: the iterates of a product of two
   reflections, acting on a weight and on the first of the two roots.
-* `RootPairing.weylGroup.pow_three_ofIdx_mul_ofIdx_eq_one`,
-  `RootPairing.weylGroup.pow_four_ofIdx_mul_ofIdx_eq_one`,
-  `RootPairing.weylGroup.pow_six_ofIdx_mul_ofIdx_eq_one`: the braid relations at Cartan
-  product `1`, `2`, `3`, in braid form `RootPairing.weylGroup.ofIdx_braid_three`,
-  `RootPairing.weylGroup.ofIdx_braid_four` and `RootPairing.weylGroup.ofIdx_braid_six`, and
-  `RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_three`,
-  `RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_four`,
-  `RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_six`: the matching exact orders when `3` and
-  `4` are nonzero.
-* `RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_coxeterMatrixOfBase`: **the entries of
+* {forward}`RootPairing.weylGroup.pow_three_ofIdx_mul_ofIdx_eq_one`,
+  {forward}`RootPairing.weylGroup.pow_four_ofIdx_mul_ofIdx_eq_one`,
+  {forward}`RootPairing.weylGroup.pow_six_ofIdx_mul_ofIdx_eq_one`: the braid relations at Cartan
+  product $`1`, $`2`, $`3`, in braid form {forward}`RootPairing.weylGroup.ofIdx_braid_three`,
+  {forward}`RootPairing.weylGroup.ofIdx_braid_four` and
+  {forward}`RootPairing.weylGroup.ofIdx_braid_six`, and
+  {forward}`RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_three`,
+  {forward}`RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_four`,
+  {forward}`RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_six`: the matching exact orders when
+  $`3` and $`4` are nonzero.
+* {forward}`RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_coxeterMatrixOfBase`: *the entries of
   the Coxeter matrix of a base are the orders of the products of the corresponding simple
-  reflections.**
-* `RootPairing.weylGroup.pow_coxeterMatrixOfBase_ofIdx_mul_ofIdx_eq_one`: the braid
+  reflections.*
+* {forward}`RootPairing.weylGroup.pow_coxeterMatrixOfBase_ofIdx_mul_ofIdx_eq_one`: the braid
   relations of that Coxeter matrix hold in the Weyl group.
-* `RootPairing.Base.prod_map_braidWord_eq_of_rankTwo`: any family of monoid elements indexed by the
-  roots that satisfies the rank-two braid relations satisfies the braid relations of the Coxeter
-  matrix of a base.
+* {forward}`RootPairing.Base.prod_map_braidWord_eq_of_rankTwo`: any family of monoid elements
+  indexed by the roots that satisfies the rank-two braid relations satisfies the braid relations of
+  the Coxeter matrix of a base.
 
 ## References
 
-The rank-two computation is Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Ch. VI, §1.3,
-and Humphreys, *Introduction to Lie Algebras and Representation Theory*, §9.
+The rank-two computation is Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Ch. VI, §1.3,
+and Humphreys, _Introduction to Lie Algebras and Representation Theory_, §9.
 -/
 
 public section
@@ -107,16 +113,18 @@ private lemma pow_ofIdx_mul_ofIdx_smul_eq (n : ℕ) (x : M) :
     simp [_root_.RootPairing.reflection_apply]
 
 /-- The Cartan product of the two roots, in the form in which it enters the linear reflections
-`Module.reflection (P.coroot_root_two i)` and `Module.reflection (P.coroot_root_two j)`. -/
+{lean}`Module.reflection (P.coroot_root_two i)` and {lean}`Module.reflection (P.coroot_root_two j)`.
+-/
 private lemma coroot_root_mul_coroot_root :
     P.toLinearMap.flip (P.coroot i) (P.root j) * P.toLinearMap.flip (P.coroot j) (P.root i) =
       P.pairing i j * P.pairing j i := by
   rw [P.coroot_root_eq_pairing, P.coroot_root_eq_pairing, mul_comm]
 
-/-- **The iterates of a product of two reflections.** This is Mathlib's
-`Module.reflection_mul_reflection_pow_apply` for the reflections in two roots `αᵢ`, `αⱼ` of a root
-pairing, read in the Weyl group; its Chebyshev polynomials are evaluated at the Cartan product
-shifted by `2`, that is at `t = ⟨αᵢ, αⱼ^∨⟩⟨αⱼ, αᵢ^∨⟩ - 2`. -/
+/-- *The iterates of a product of two reflections.* This is Mathlib's
+{name}`Module.reflection_mul_reflection_pow_apply` for the reflections in two roots $`\alpha_i`,
+$`\alpha_j` of a root pairing, read in the Weyl group; its Chebyshev polynomials are evaluated at
+the Cartan product shifted by $`2`, that is at
+$`t = \langle \alpha_i, \alpha_j^\vee \rangle \langle \alpha_j, \alpha_i^\vee \rangle - 2`. -/
 theorem pow_ofIdx_mul_ofIdx_smul (n : ℕ) (x : M)
     (t : R := P.pairing i j * P.pairing j i - 2)
     (ht : t = P.pairing i j * P.pairing j i - 2 := by rfl) :
@@ -132,9 +140,9 @@ theorem pow_ofIdx_mul_ofIdx_smul (n : ℕ) (x : M)
   exact Module.reflection_mul_reflection_pow_apply (P.coroot_root_two i) (P.coroot_root_two j) n x t
     (by rw [ht, RootPairing.weylGroup.coroot_root_mul_coroot_root])
 
-/-- **The iterates of a product of two reflections on the first of the two roots.** This is
-Mathlib's `Module.reflection_mul_reflection_pow_apply_self` read in the Weyl group; it is the case
-`x = αᵢ` of `RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul`, in a form where the two
+/-- *The iterates of a product of two reflections on the first of the two roots.* This is Mathlib's
+{name}`Module.reflection_mul_reflection_pow_apply_self` read in the Weyl group; it is the case
+$`x = \alpha_i` of {name}`RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul`, in a form where the two
 coefficients are single Chebyshev values. -/
 theorem pow_ofIdx_mul_ofIdx_smul_root (n : ℕ)
     (t : R := P.pairing i j * P.pairing j i - 2)
@@ -163,8 +171,8 @@ lemma pow_ofIdx_mul_ofIdx_eq_one_iff (n : ℕ) :
   · rw [RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_smul_eq, h]
     simp
 
-/-- **The braid relation at Cartan product `1`**: the product of the two reflections has order
-dividing `3`, the `A₂` configuration. -/
+/-- *The braid relation at Cartan product $`1`*: the product of the two reflections has order
+dividing $`3`, the $`A_2` configuration. -/
 @[simp, grind =]
 theorem pow_three_ofIdx_mul_ofIdx_eq_one
     (h : P.pairing i j * P.pairing j i = 1) :
@@ -174,8 +182,8 @@ theorem pow_three_ofIdx_mul_ofIdx_eq_one
     (Module.reflection_mul_reflection_pow_three_eq_one (P.coroot_root_two i) (P.coroot_root_two j)
       ((RootPairing.weylGroup.coroot_root_mul_coroot_root P i j).trans h))
 
-/-- **The braid relation at Cartan product `2`**: the product of the two reflections has order
-dividing `4`, the `B₂` configuration. -/
+/-- *The braid relation at Cartan product $`2`*: the product of the two reflections has order
+dividing $`4`, the $`B_2` configuration. -/
 @[simp, grind =]
 theorem pow_four_ofIdx_mul_ofIdx_eq_one
     (h : P.pairing i j * P.pairing j i = 2) :
@@ -185,8 +193,8 @@ theorem pow_four_ofIdx_mul_ofIdx_eq_one
     (Module.reflection_mul_reflection_pow_four_eq_one (P.coroot_root_two i) (P.coroot_root_two j)
       ((RootPairing.weylGroup.coroot_root_mul_coroot_root P i j).trans h))
 
-/-- **The braid relation at Cartan product `3`**: the product of the two reflections has order
-dividing `6`, the `G₂` configuration. -/
+/-- *The braid relation at Cartan product $`3`*: the product of the two reflections has order
+dividing $`6`, the $`G_2` configuration. -/
 @[simp, grind =]
 theorem pow_six_ofIdx_mul_ofIdx_eq_one
     (h : P.pairing i j * P.pairing j i = 3) :
@@ -196,8 +204,8 @@ theorem pow_six_ofIdx_mul_ofIdx_eq_one
     (Module.reflection_mul_reflection_pow_six_eq_one (P.coroot_root_two i) (P.coroot_root_two j)
       ((RootPairing.weylGroup.coroot_root_mul_coroot_root P i j).trans h))
 
-/-- **The braid relation of length three** in the Weyl group, at Cartan product `1`:
-`sᵢ sⱼ sᵢ = sⱼ sᵢ sⱼ`. -/
+/-- *The braid relation of length three* in the Weyl group, at Cartan product $`1`:
+$`s_i s_j s_i = s_j s_i s_j`. -/
 theorem ofIdx_braid_three (h : P.pairing i j * P.pairing j i = 1) :
     _root_.RootPairing.weylGroup.ofIdx P i * _root_.RootPairing.weylGroup.ofIdx P j *
         _root_.RootPairing.weylGroup.ofIdx P i =
@@ -206,8 +214,8 @@ theorem ofIdx_braid_three (h : P.pairing i j * P.pairing j i = 1) :
   rw [← mul_inv_eq_one]
   simpa [mul_assoc, pow_succ] using RootPairing.weylGroup.pow_three_ofIdx_mul_ofIdx_eq_one P i j h
 
-/-- **The braid relation of length four** in the Weyl group, at Cartan product `2`:
-`sᵢ sⱼ sᵢ sⱼ = sⱼ sᵢ sⱼ sᵢ`. -/
+/-- *The braid relation of length four* in the Weyl group, at Cartan product $`2`:
+$`s_i s_j s_i s_j = s_j s_i s_j s_i`. -/
 theorem ofIdx_braid_four (h : P.pairing i j * P.pairing j i = 2) :
     _root_.RootPairing.weylGroup.ofIdx P i * _root_.RootPairing.weylGroup.ofIdx P j *
         _root_.RootPairing.weylGroup.ofIdx P i * _root_.RootPairing.weylGroup.ofIdx P j =
@@ -216,8 +224,8 @@ theorem ofIdx_braid_four (h : P.pairing i j * P.pairing j i = 2) :
   rw [← mul_inv_eq_one]
   simpa [mul_assoc, pow_succ] using RootPairing.weylGroup.pow_four_ofIdx_mul_ofIdx_eq_one P i j h
 
-/-- **The braid relation of length six** in the Weyl group, at Cartan product `3`:
-`(sᵢ sⱼ)³ = (sⱼ sᵢ)³`. -/
+/-- *The braid relation of length six* in the Weyl group, at Cartan product $`3`:
+$`(s_i s_j)^3 = (s_j s_i)^3`. -/
 theorem ofIdx_braid_six (h : P.pairing i j * P.pairing j i = 3) :
     _root_.RootPairing.weylGroup.ofIdx P i * _root_.RootPairing.weylGroup.ofIdx P j *
         _root_.RootPairing.weylGroup.ofIdx P i * _root_.RootPairing.weylGroup.ofIdx P j *
@@ -231,8 +239,9 @@ theorem ofIdx_braid_six (h : P.pairing i j * P.pairing j i = 3) :
 /-! ## The order is no smaller
 
 The exact orders are those of the two linear reflections, computed in
-`Module.orderOf_reflection_mul_reflection_eq_three` and its siblings from the `αᵢ^∨`-coordinate of
-`gⁿ • αᵢ`, which avoids the value `⟨αᵢ, αᵢ^∨⟩ = 2`. -/
+{name}`Module.orderOf_reflection_mul_reflection_eq_three` and its siblings from the
+$`\alpha_i^\vee`-coordinate of $`g^n \cdot \alpha_i`, which avoids the value
+$`\langle \alpha_i, \alpha_i^\vee \rangle = 2`. -/
 
 /-- The product of the two reflections has the same order in the Weyl group as the product of the
 two linear reflections. -/
@@ -241,8 +250,8 @@ lemma orderOf_ofIdx_mul_ofIdx :
       _root_.RootPairing.weylGroup.ofIdx P j) = orderOf (P.reflection i * P.reflection j) :=
   orderOf_eq_orderOf_iff.mpr (RootPairing.weylGroup.pow_ofIdx_mul_ofIdx_eq_one_iff P i j)
 
-/-- **At Cartan product `1` the product of the two reflections has order exactly `3`**, provided
-`3 ≠ 0`. -/
+/-- *At Cartan product $`1` the product of the two reflections has order exactly $`3`*, provided
+$`3 \ne 0`. -/
 @[simp, grind =]
 theorem orderOf_ofIdx_mul_ofIdx_eq_three
     (h : P.pairing i j * P.pairing j i = 1) (h3 : (3 : R) ≠ 0) :
@@ -253,8 +262,8 @@ theorem orderOf_ofIdx_mul_ofIdx_eq_three
     (hg := P.coroot_root_two j)
     ((RootPairing.weylGroup.coroot_root_mul_coroot_root P i j).trans h) h3
 
-/-- **At Cartan product `2` the product of the two reflections has order exactly `4`**, provided
-`4 ≠ 0`. -/
+/-- *At Cartan product $`2` the product of the two reflections has order exactly $`4`*, provided
+$`4 \ne 0`. -/
 @[simp, grind =]
 theorem orderOf_ofIdx_mul_ofIdx_eq_four
     (h : P.pairing i j * P.pairing j i = 2) (h4 : (4 : R) ≠ 0) :
@@ -265,8 +274,8 @@ theorem orderOf_ofIdx_mul_ofIdx_eq_four
     (hg := P.coroot_root_two j)
     ((RootPairing.weylGroup.coroot_root_mul_coroot_root P i j).trans h) h4
 
-/-- **At Cartan product `3` the product of the two reflections has order exactly `6`**, provided
-`3 ≠ 0` and `4 ≠ 0`. -/
+/-- *At Cartan product $`3` the product of the two reflections has order exactly $`6`*, provided
+$`3 \ne 0` and $`4 \ne 0`. -/
 @[simp, grind =]
 theorem orderOf_ofIdx_mul_ofIdx_eq_six
     (h : P.pairing i j * P.pairing j i = 3) (h3 : (3 : R) ≠ 0) (h4 : (4 : R) ≠ 0) :
@@ -292,10 +301,10 @@ private lemma pairing_mul_pairing_eq_cast (k l : b.support) :
   push_cast
   rw [hk, hk]
 
-/-- **The entries of the Coxeter matrix of a base are the orders of the products of the
-corresponding simple reflections.** On the diagonal both sides are `1`, a simple reflection being
-an involution; off the diagonal the four Cartan products `0`, `1`, `2`, `3` give the four dihedral
-orders `2`, `3`, `4`, `6`. -/
+/-- *The entries of the Coxeter matrix of a base are the orders of the products of the corresponding
+simple reflections.* On the diagonal both sides are $`1`, a simple reflection being an involution;
+off the diagonal the four Cartan products $`0`, $`1`, $`2`, $`3` give the four dihedral orders $`2`,
+$`3`, $`4`, $`6`. -/
 @[simp, grind =]
 theorem orderOf_ofIdx_mul_ofIdx_eq_coxeterMatrixOfBase
     (k l : b.support) :
@@ -320,10 +329,10 @@ theorem orderOf_ofIdx_mul_ofIdx_eq_coxeterMatrixOfBase
     exact RootPairing.weylGroup.orderOf_ofIdx_mul_ofIdx_eq_six P _ _ hcast (by norm_num)
       (by norm_num)
 
-/-- **The braid relations of the Coxeter matrix of a base hold in the Weyl group.** This is the
-relation half of the Coxeter presentation of the Weyl group. It is not a `simp` lemma: its
-left-hand side is not in simp normal form, because the exponent `coxeterMatrixOfBase P b k l` is
-itself rewritten by `TauCeti.coxeterMatrixOfBase_apply`. -/
+/-- *The braid relations of the Coxeter matrix of a base hold in the Weyl group.* This is the
+relation half of the Coxeter presentation of the Weyl group. It is not a {tactic}`simp` lemma: its
+left-hand side is not in simp normal form, because the exponent {lean}`coxeterMatrixOfBase P b k l`
+is itself rewritten by {name}`TauCeti.coxeterMatrixOfBase_apply`. -/
 @[grind =]
 theorem pow_coxeterMatrixOfBase_ofIdx_mul_ofIdx_eq_one
     (k l : b.support) :
@@ -346,11 +355,12 @@ variable {ι R M N : Type*} [CommRing R] [CharZero R] [IsDomain R] [AddCommGroup
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic]
   (b : P.Base)
 
-/-- **The braid relations of the Coxeter matrix of a base, from the rank-two relations.** Let
-`F` assign to each root an element of a monoid such that, for simple roots, the values commute on
-orthogonal roots and satisfy the alternating relations of length `3`, `4`, `6` at Cartan entries
-`(-1, -1)`, `(-1, -2)`, `(-1, -3)`. Then for simple roots `αₖ`, `αₗ` with Coxeter entry `m`, the
-two alternating products of `F k` and `F l` of length `m` agree. -/
+/-- *The braid relations of the Coxeter matrix of a base, from the rank-two relations.* Let
+{lean}`F` assign to each root an element of a monoid such that, for simple roots, the values commute
+on orthogonal roots and satisfy the alternating relations of length $`3`, $`4`, $`6` at Cartan
+entries $`(-1, -1)`, $`(-1, -2)`, $`(-1, -3)`. Then for simple roots $`\alpha_k`, $`\alpha_l` with
+Coxeter entry $`m`, the two alternating products of {lean}`F k` and {lean}`F l` of length $`m`
+agree. -/
 theorem prod_map_braidWord_eq_of_rankTwo {A : Type*} [Monoid A] (F : ι → A)
     (h₀ : ∀ i j : b.support, P.IsOrthogonal i j → Commute (F i) (F j))
     (h₃ : ∀ i j : b.support, P.pairing i j = -1 → P.pairing j i = -1 →

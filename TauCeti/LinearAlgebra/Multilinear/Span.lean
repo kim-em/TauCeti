@@ -9,34 +9,39 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of a multilinear map on spans
 
 A multilinear map is linear in each argument separately, so its value at a family of arguments
-drawn from the spans of sets `s i` is a linear combination of its values at families drawn from
-the sets `s i` themselves. This needs finitely many arguments: either the index type is finite, or
-all but finitely many arguments already lie in the sets `s i`. This is the multilinear analogue of
-`Submodule.map₂_span_span` for bilinear maps. It reduces statements about all values of a
+drawn from the spans of sets $`s(i)` is a linear combination of its values at families drawn from
+the sets $`s(i)` themselves. This needs finitely many arguments: either the index type is finite, or
+all but finitely many arguments already lie in the sets $`s(i)`. This is the multilinear analogue of
+{name}`Submodule.map₂_span_span` for bilinear maps. It reduces statements about all values of a
 determinant-like expression to its values on generators.
 
 For an alternating map, over any semiring and with any index type, this shows that the value
-vanishes when more than `k` of the arguments lie in the span of `k` vectors. No domain or
+vanishes when more than $`k` of the arguments lie in the span of $`k` vectors. No domain or
 torsion-freeness assumption is needed. Over a commutative domain and with a torsion-free codomain
-this also follows from `AlternatingMap.map_linearDependent`, but over a general semiring no
+this also follows from {name}`AlternatingMap.map_linearDependent`, but over a general semiring no
 cancellation is available.
 
 ## Main results
 
-* `MultilinearMap.map_mem_span_image_pi_of_finset`: if `m i ∈ span R (s i)` for `i` in a finset
-  `t` and `m i ∈ s i` for `i ∉ t`, then `f m` lies in the span of the values of `f` on
-  `Set.univ.pi s`.
-* `MultilinearMap.map_mem_span_image_pi`: for a finite index type, if `m i ∈ span R (s i)` for
-  every `i`, then `f m` lies in the span of the values of `f` on `Set.univ.pi s`.
-* `MultilinearMap.ext_of_decomposition`: two multilinear maps in finitely many arguments with
-  decomposed argument modules agreeing on homogeneous arguments are equal.
-* `AlternatingMap.map_eq_zero_of_mem_span`: an alternating map vanishes when more than `k` of
-  its arguments lie in the span of `k` vectors, over any semiring.
+* {forward}`MultilinearMap.map_mem_span_image_pi_of_finset`: if
+  $`m(i) \in \operatorname{span}(R, s(i))` for $`i` in a finset $`t` and $`m i \in s i` for
+  $`i \notin t`, then $`f(m)` lies in the span of the values of $`f` on
+  {forward_lean}`Set.univ.pi s`.
+* {forward}`MultilinearMap.map_mem_span_image_pi`: for a finite index type, if
+  $`m(i) \in \operatorname{span}(R, s(i))` for every $`i`, then $`f(m)` lies in the span of the
+  values of $`f` on {forward_lean}`Set.univ.pi s`.
+* {forward}`MultilinearMap.ext_of_decomposition`: two multilinear maps in finitely many arguments
+  with decomposed argument modules agreeing on homogeneous arguments are equal.
+* {forward}`AlternatingMap.map_eq_zero_of_mem_span`: an alternating map vanishes when more than $`k`
+  of its arguments lie in the span of $`k` vectors, over any semiring.
 -/
 
 public section
@@ -46,10 +51,10 @@ namespace MultilinearMap
 variable {R S ι N : Type*} {M : ι → Type*} [Semiring R] [Semiring S] {σ : R →+* S}
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [AddCommMonoid N] [Module S N]
 
-/-- The value of a `σ`-multisemilinear map at a family whose arguments indexed by a finset `t` lie
-in the `R`-spans of sets `s i`, and whose other arguments lie in the sets `s i` themselves, lies in
-the `S`-span of its values at arguments drawn from the sets `s i`. The index type may be
-infinite. -/
+/-- The value of a {lean}`σ`-multisemilinear map at a family whose arguments indexed by a finset
+{lean}`t` lie in the {lean}`R`-spans of sets $`s(i)`, and whose other arguments lie in the sets
+$`s(i)` themselves, lies in the {lean}`S`-span of its values at arguments drawn from the sets
+$`s(i)`. The index type may be infinite. -/
 theorem map_mem_span_image_pi_of_finset (f : (Π i, M i) →ₘₛₗ[σ] N) (s : ∀ i, Set (M i))
     (t : Finset ι) {m : ∀ i, M i} (hm : ∀ i ∈ t, m i ∈ Submodule.span R (s i))
     (hmt : ∀ i ∉ t, m i ∈ s i) : f m ∈ Submodule.span S (f '' Set.univ.pi s) := by
@@ -70,8 +75,9 @@ theorem map_mem_span_image_pi_of_finset (f : (Π i, M i) →ₘₛₗ[σ] N) (s 
         · simpa [hia] using hmt i (by simp [hia, hi])
     simpa using key ⟨m a, hm a (Finset.mem_insert_self a t), rfl⟩
 
-/-- The value of a `σ`-multisemilinear map in finitely many arguments drawn from the `R`-spans of
-sets `s i` lies in the `S`-span of its values at arguments drawn from the sets `s i`. -/
+/-- The value of a {lean}`σ`-multisemilinear map in finitely many arguments drawn from the
+{lean}`R`-spans of sets $`s(i)` lies in the {lean}`S`-span of its values at arguments drawn from the
+sets $`s(i)`. -/
 theorem map_mem_span_image_pi [Finite ι] (f : (Π i, M i) →ₘₛₗ[σ] N)
     (s : ∀ i, Set (M i)) {m : ∀ i, M i} (hm : ∀ i, m i ∈ Submodule.span R (s i)) :
     f m ∈ Submodule.span S (f '' Set.univ.pi s) := by
@@ -86,10 +92,10 @@ namespace MultilinearMap
 variable {R ι N : Type*} {M : ι → Type*} [CommSemiring R] [∀ i, AddCommMonoid (M i)]
   [∀ i, Module R (M i)] [AddCommMonoid N] [Module R N]
 
-/-- **Multilinear maps on decomposed modules are determined by their homogeneous values.** Two
+/-- *Multilinear maps on decomposed modules are determined by their homogeneous values.* Two
 multilinear maps in finitely many arguments, each argument module carrying a direct sum
 decomposition, are equal when they agree on the families of homogeneous arguments: homogeneous
-elements span, so this is `MultilinearMap.ext_of_span_eq_top`. -/
+elements span, so this is {name}`MultilinearMap.ext_of_span_eq_top`. -/
 theorem ext_of_decomposition [Finite ι] {κ : Type*} [DecidableEq κ]
     {𝒜 : ∀ i, κ → Submodule R (M i)} [∀ i, DirectSum.Decomposition (𝒜 i)]
     {f g : (Π i, M i) →ₘₗ[R] N} (h : ∀ m : Π i, M i, (∀ i, ∃ p, m i ∈ 𝒜 i p) → f m = g m) :
@@ -107,11 +113,11 @@ namespace AlternatingMap
 variable {ι R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N]
 
-/-- **An alternating map vanishes when too many arguments lie in a small span.** If more than `k`
-of the arguments lie in the span of `k` vectors, then the value is zero. This holds over any
-semiring, without a domain or torsion-freeness assumption, and the index type may be infinite. Over
-a commutative domain and with a torsion-free codomain it also follows from
-`AlternatingMap.map_linearDependent`. -/
+/-- *An alternating map vanishes when too many arguments lie in a small span.* If more than
+{lean}`k` of the arguments lie in the span of {lean}`k` vectors, then the value is zero. This holds
+over any semiring, without a domain or torsion-freeness assumption, and the index type may be
+infinite. Over a commutative domain and with a torsion-free codomain it also follows from
+{name}`AlternatingMap.map_linearDependent`. -/
 theorem map_eq_zero_of_mem_span (f : M [⋀^ι]→ₗ[R] N) {v : ι → M} {t : Finset ι}
     {k : ℕ} (c : Fin k → M) (ht : k < t.card)
     (hv : ∀ i ∈ t, v i ∈ Submodule.span R (Set.range c)) : f v = 0 := by

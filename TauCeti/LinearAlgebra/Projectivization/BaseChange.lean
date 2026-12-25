@@ -7,11 +7,13 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 
+set_option doc.verso true
+
 /-!
 # Change of field for projective coordinates
 
 A field embedding acts on projective coordinates by applying it to each entry. The resulting
-map is Mathlib's `Projectivization.map` for the coordinatewise semilinear map. This supplies a
+map is Mathlib's {name}`Projectivization.map` for the coordinatewise semilinear map. This supplies a
 common target for compatibility statements between projective coordinate maps over different
 fields, without choosing affine charts or representatives.
 -/

@@ -7,29 +7,33 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the functional in Scharlau transfer
 
-Multiplying the input of a transfer functional by `a` has the same effect as tensoring the
-original form with the quadratic line `⟨a⟩` before transfer. The identification uses the
-canonical equivalence `L ⊗[L] V ≃ₗ[L] V`, so it works for every scalar `a`, including zero.
-For a finite field extension, every pair of nonzero functionals differs in this way by a unit.
+Multiplying the input of a transfer functional by $`a` has the same effect as tensoring the original
+form with the quadratic line $`\langle a\rangle` before transfer. The identification uses the
+canonical $`L`-linear equivalence {name}`TensorProduct.lid` from $`L \otimes_L V` to $`V`, so it
+works for every scalar $`a`, including zero. For a finite field extension, every pair of nonzero
+functionals differs in this way by a unit.
 
 This change-of-functional formula controls the dependence on the functional when transfer is
 descended to Witt classes.
-The explicit isometry `QuadraticForm.scharlauTransferCompMul` identifies the
+The explicit isometry {forward}`QuadraticForm.scharlauTransferCompMul` identifies the
 underlying linear equivalence as the inverse tensor left unit map.
 
 ## Main definitions
 
-* `QuadraticForm.scharlauTransferCompMul`: the change-of-functional isometry, together with its
-  forward and inverse application rules.
+* {forward}`QuadraticForm.scharlauTransferCompMul`: the change-of-functional isometry, together with
+  its forward and inverse application rules.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -42,10 +46,10 @@ variable {K L V : Type*} [CommSemiring K] [CommRing L] [Algebra K L]
   [AddCommGroup V] [Module L V] [Module K V] [IsScalarTower K L V]
   [Invertible (2 : L)]
 
-/-- **Change of functional for Scharlau transfer.** Transfer of `Q` along the functional
-`x ↦ s (a * x)` is isometric to transfer along `s` after tensoring `Q` with `⟨a⟩`.
-The statement also holds for `a = 0`; applications comparing nonzero functionals take `a` to
-be the unique unit relating them. -/
+/-- *Change of functional for Scharlau transfer.* Transfer of {lean}`Q` along the functional
+{lean}`fun x => s (a * x)` is isometric to transfer along {lean}`s` after tensoring {lean}`Q` with
+$`\langle a\rangle`. The statement also holds for $`a = 0`; applications comparing nonzero
+functionals take {lean}`a` to be the unique unit relating them. -/
 def scharlauTransferCompMul (Q : QuadraticForm L V) (s : L →ₗ[K] K) (a : L) :
     (Q.scharlauTransfer (s.comp (LinearMap.mul K L a))).IsometryEquiv
       ((QuadraticForm.tmul (a • (QuadraticMap.sq : QuadraticForm L L)) Q).scharlauTransfer s) :=
@@ -55,7 +59,7 @@ def scharlauTransferCompMul (Q : QuadraticForm L V) (s : L →ₗ[K] K) (a : L) 
       rw [QuadraticMap.scharlauTransfer_comp_mul]
       exact e.map_app v }
 
-/-- The change-of-functional isometry sends `v` to `1 ⊗ v`. -/
+/-- The change-of-functional isometry sends {lean}`v` to $`1 \otimes v`. -/
 @[simp]
 theorem scharlauTransferCompMul_apply (Q : QuadraticForm L V)
     (s : L →ₗ[K] K) (a : L) (v : V) :

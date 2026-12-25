@@ -9,32 +9,40 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl element `!![0, -1; 1, 0]` and the big cell of `2 × 2` matrices
+# The Weyl element {lean}`!![0, -1; 1, 0]` and the big cell of $`2 \times 2` matrices
 
-The Weyl element `!![0, -1; 1, 0]` of the Bruhat decomposition of `2 × 2` matrices is invertible
-over every ring (`TauCeti.isUnit_weylElement_fin_two`). Over a division ring, every `2 × 2` matrix
-whose lower left entry is nonzero is an upper triangular matrix times the Weyl element times a
-unipotent upper triangular matrix (`TauCeti.eq_upper_mul_weylElement_mul_upper_fin_two`).
+The Weyl element {lean}`!![0, -1; 1, 0]` of the Bruhat decomposition of $`2 \times 2` matrices is
+invertible over every ring ({forward}`TauCeti.isUnit_weylElement_fin_two`). Over a division ring,
+every $`2 \times 2` matrix whose lower left entry is nonzero is an upper triangular matrix times the
+Weyl element times a unipotent upper triangular matrix
+({forward}`TauCeti.eq_upper_mul_weylElement_mul_upper_fin_two`).
 
-This matrix is the underlying matrix of `TauCeti.transvectionWeylElement` for the indices `1, 0`,
-the three-factor transvection word. The permutation matrix `!![0, 1; 1, 0]`
-(`TauCeti.GL2WeylElement`) represents the same element of the Weyl group but differs by a sign.
+This matrix is the underlying matrix of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection")}`TauCeti.transvectionWeylElement`
+for the indices $`1, 0`, the three-factor transvection word. The permutation matrix
+{lean}`!![0, 1; 1, 0]`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Bruhat")}`TauCeti.GL2WeylElement`)
+represents the same element of the Weyl group but differs by a sign.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Weyl element `!![0, -1; 1, 0]` is invertible, with inverse `!![0, 1; -1, 0]`. -/
+/-- The Weyl element {lean}`!![0, -1; 1, 0]` is invertible, with inverse {lean}`!![0, 1; -1, 0]`. -/
 theorem isUnit_weylElement_fin_two (R : Type*) [Ring R] :
     IsUnit (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) R) := by
   refine ⟨⟨!![0, -1; 1, 0], !![0, 1; -1, 0], ?_, ?_⟩, rfl⟩ <;>
     ext i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
-/-- Over a division ring, a `2 × 2` matrix with nonzero lower left entry is an upper triangular
-matrix times the Weyl element `!![0, -1; 1, 0]` times a unipotent upper triangular matrix. -/
+/-- Over a division ring, a $`2 \times 2` matrix with nonzero lower left entry is an upper
+triangular matrix times the Weyl element {lean}`!![0, -1; 1, 0]` times a unipotent upper triangular
+matrix. -/
 theorem eq_upper_mul_weylElement_mul_upper_fin_two {D : Type*} [DivisionRing D]
     (M : Matrix (Fin 2) (Fin 2) D) (hc : M 1 0 ≠ 0) :
     M = !![M 0 0 * (M 1 0)⁻¹ * M 1 1 - M 0 1, M 0 0; 0, M 1 0] * !![0, -1; 1, 0] *

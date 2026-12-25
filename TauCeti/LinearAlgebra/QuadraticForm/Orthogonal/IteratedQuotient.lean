@@ -8,18 +8,20 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Orthogonal.Quotient
 import TauCeti.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Iterated orthogonal quotients
 
-For totally isotropic submodules `X ≤ Y`, passing from `Yᗮ / Y` to the quotient in two
-steps sends the class of `v` to the class of `v + X` modulo `Y / X`. This is a quadratic
-isometry over any commutative ring. It identifies the two images of *every* submodule,
-not just submodules containing `Y`. This distinction matters for reduction of a varying
+For totally isotropic submodules $`X \le Y`, passing from $`Y^{\perp} / Y` to the quotient in two
+steps sends the class of $`v` to the class of $`v + X` modulo $`Y / X`. This is a quadratic
+isometry over any commutative ring. It identifies the two images of _every_ submodule,
+not just submodules containing $`Y`. This distinction matters for reduction of a varying
 maximal isotropic subspace along a flag.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), §2.1, Remark 2.4.
 -/
 
@@ -32,8 +34,8 @@ open Submodule
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
   {Q : QuadraticForm R V} {X Y : Submodule R V} (hY : Q.IsTotallyIsotropic Y) (hXY : X ≤ Y)
 
-/-- A representative in `Xᗮ` is orthogonal to `Y / X` modulo `X` exactly when it is
-orthogonal to `Y` in the original space. -/
+/-- A representative in $`X^{\perp}` is orthogonal to $`Y / X` modulo {lean}`X` exactly when it is
+orthogonal to {lean}`Y` in the original space. -/
 theorem mk_mem_orthogonalBilin_symplecticNormalSubmodule_iff (v : X.orthogonalBilin Q.polarBilin) :
     Submodule.Quotient.mk v ∈ (Q.polarBilin.symplecticNormalSubmodule X Y).orthogonalBilin
       (Q.orthogonalQuotientForm X (hY.mono hXY)).polarBilin ↔
@@ -43,7 +45,7 @@ theorem mk_mem_orthogonalBilin_symplecticNormalSubmodule_iff (v : X.orthogonalBi
   rw [hY.map_comap_symplecticNormalSubmodule_of_le hXY] at h
   simpa only [mem_comap, mkQ_apply, subtype_apply] using SetLike.ext_iff.mp h v
 
-/-- Projection from `Yᗮ` onto the orthogonal of `Y / X` in the first quotient. -/
+/-- Projection from $`Y^{\perp}` onto the orthogonal of $`Y / X` in the first quotient. -/
 noncomputable def orthogonalQuotientProjection : Y.orthogonalBilin Q.polarBilin →ₗ[R]
     (Q.polarBilin.symplecticNormalSubmodule X Y).orthogonalBilin
       (Q.orthogonalQuotientForm X (hY.mono hXY)).polarBilin :=
@@ -52,13 +54,13 @@ noncomputable def orthogonalQuotientProjection : Y.orthogonalBilin Q.polarBilin 
       (inclusion (orthogonalBilin_le (B := Q.polarBilin) hXY)))
     fun v ↦ (hY.mk_mem_orthogonalBilin_symplecticNormalSubmodule_iff hXY _).mpr v.property
 
-/-- The projection takes the class modulo `X`. -/
+/-- The projection takes the class modulo {lean}`X`. -/
 @[simp]
 theorem coe_orthogonalQuotientProjection (v : Y.orthogonalBilin Q.polarBilin) :
     (hY.orthogonalQuotientProjection hXY v : Q.polarBilin.SymplecticNormal X) =
       Submodule.Quotient.mk (inclusion (orthogonalBilin_le hXY) v) := (rfl)
 
-/-- Every vector orthogonal to `Y / X` has a representative in `Yᗮ`. -/
+/-- Every vector orthogonal to $`Y / X` has a representative in $`Y^{\perp}`. -/
 theorem orthogonalQuotientProjection_surjective :
     Function.Surjective (hY.orthogonalQuotientProjection hXY) := by
   rintro ⟨u, hu⟩
@@ -67,7 +69,7 @@ theorem orthogonalQuotientProjection_surjective :
     refine ⟨⟨v, (hY.mk_mem_orthogonalBilin_symplecticNormalSubmodule_iff hXY v).mp hu⟩, ?_⟩
     exact Subtype.ext (hY.coe_orthogonalQuotientProjection hXY _)
 
-/-- The preimage of `Y / X` under the projection from `Yᗮ` is `Y`. -/
+/-- The preimage of $`Y / X` under the projection from $`Y^{\perp}` is {lean}`Y`. -/
 @[simp]
 theorem comap_orthogonalQuotientProjection :
     ((Q.polarBilin.symplecticNormalSubmodule X Y).comap
@@ -80,7 +82,8 @@ theorem comap_orthogonalQuotientProjection :
     LinearMap.mk_mem_symplecticNormalSubmodule_iff_of_le (hY.mono hXY).le_orthogonal_polarBilin,
     sup_eq_left.mpr hXY, coe_inclusion]
 
-/-- The canonical isometry from `Yᗮ / Y` to the orthogonal quotient by `Y / X` in `Xᗮ / X`. -/
+/-- The canonical isometry from $`Y^{\perp} / Y` to the orthogonal quotient by $`Y / X` in
+$`X^{\perp} / X`. -/
 noncomputable def orthogonalQuotientTowerIsometry :
     (Q.orthogonalQuotientForm Y hY).IsometryEquiv
       ((Q.orthogonalQuotientForm X (hY.mono hXY)).orthogonalQuotientForm _
@@ -103,7 +106,8 @@ theorem orthogonalQuotientTowerIsometry_mk (v : Y.orthogonalBilin Q.polarBilin) 
     hY.orthogonalQuotientTowerIsometry hXY (Submodule.Quotient.mk v) =
       Submodule.Quotient.mk (hY.orthogonalQuotientProjection hXY v) := (rfl)
 
-/-- The inverse isometry sends a doubly projected representative back to its class modulo `Y`. -/
+/-- The inverse isometry sends a doubly projected representative back to its class modulo {lean}`Y`.
+-/
 @[simp]
 theorem orthogonalQuotientTowerIsometry_symm_mk (v : Y.orthogonalBilin Q.polarBilin) :
     (hY.orthogonalQuotientTowerIsometry hXY).symm
@@ -111,8 +115,8 @@ theorem orthogonalQuotientTowerIsometry_symm_mk (v : Y.orthogonalBilin Q.polarBi
         Submodule.Quotient.mk v := by
   rw [← hY.orthogonalQuotientTowerIsometry_mk hXY, IsometryEquiv.symm_apply_apply]
 
-/-- The tower isometry carries the image of `W ∩ Yᗮ` to the successive images of `W`
-under orthogonal reduction by `X` and `Y / X`. -/
+/-- The tower isometry carries the image of $`W \cap Y^{\perp}` to the successive images of
+{lean}`W` under orthogonal reduction by {lean}`X` and $`Y / X`. -/
 theorem map_orthogonalQuotientTowerIsometry_symplecticNormalSubmodule (W : Submodule R V) :
     (Q.polarBilin.symplecticNormalSubmodule Y W).map
       (hY.orthogonalQuotientTowerIsometry hXY).toLinearMap =

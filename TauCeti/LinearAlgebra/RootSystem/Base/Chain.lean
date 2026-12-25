@@ -7,21 +7,25 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
 import TauCeti.LinearAlgebra.RootSystem.Positive.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root strings through simple roots
 
-Let `b` be a base of a finite crystallographic root pairing `P`. Mathlib computes the root string
-of one simple root through another (`RootPairing.Base.chainTopCoeff_eq_of_ne`). This file draws two
-consequences for sums of simple roots.
+Let $`b` be a base of a finite crystallographic root pairing $`P`. Mathlib computes the root string
+of one simple root through another ({name}`RootPairing.Base.chainTopCoeff_eq_of_ne`). This file
+draws two consequences for sums of simple roots.
 
 ## Main results
 
-* `RootPairing.Base.root_add_two_smul_notMem_range_root`: if `⟨α_v, α_u∨⟩ = -1` for distinct
-  simple roots, then `α_v + 2 α_u` is not a root.
-* `RootPairing.Base.root_add_notMem_range_root_of_pairingIn_eq_zero`: if `αₜ = αₐ + α_c` for
-  distinct simple roots and a third simple root `αⱼ` is orthogonal to `αₜ`, then `αₜ + αⱼ` is not a
-  root.
+* {forward}`RootPairing.Base.root_add_two_smul_notMem_range_root`: if
+  $`\langle\alpha_v, \alpha_u\lor\rangle = -1` for distinct simple roots, then
+  $`\alpha_v + 2 \alpha_u` is not a root.
+* {forward}`RootPairing.Base.root_add_notMem_range_root_of_pairingIn_eq_zero`: if
+  $`\alpha_t = \alpha_a + \alpha_c` for distinct simple roots and a third simple root $`\alpha_j` is
+  orthogonal to $`\alpha_t`, then $`\alpha_t + \alpha_j` is not a root.
 -/
 
 public section
@@ -33,7 +37,8 @@ open Set
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [Finite ι] [P.IsCrystallographic] (b : P.Base)
 
-/-- If `⟨α_v, α_u∨⟩ = -1` for distinct simple roots, then `α_v + 2 α_u` is not a root. -/
+/-- If $`\langle\alpha_v, \alpha_u\lor\rangle = -1` for distinct simple roots, then
+$`\alpha_v + 2 \alpha_u` is not a root. -/
 theorem root_add_two_smul_notMem_range_root [CharZero R] [IsDomain R] {u v : ι}
     (hu : u ∈ b.support) (hv : v ∈ b.support) (huv : u ≠ v) (hvu : P.pairingIn ℤ v u = -1) :
     P.root v + 2 • P.root u ∉ range P.root := by
@@ -44,8 +49,8 @@ theorem root_add_two_smul_notMem_range_root [CharZero R] [IsDomain R] {u v : ι}
   simp only at h ⊢
   omega
 
-/-- If `αₜ = αₐ + α_c` for distinct simple roots and a third simple root `αⱼ` is orthogonal to
-`αₜ`, then `αₜ + αⱼ` is not a root. -/
+/-- If $`\alpha_t = \alpha_a + \alpha_c` for distinct simple roots and a third simple root
+$`\alpha_j` is orthogonal to $`\alpha_t`, then $`\alpha_t + \alpha_j` is not a root. -/
 theorem root_add_notMem_range_root_of_pairingIn_eq_zero [LinearOrder R] [IsStrictOrderedRing R]
     [P.IsReduced] [P.IsRootSystem] {a c j t : ι} (ha : a ∈ b.support) (hc : c ∈ b.support)
     (hj : j ∈ b.support) (hne : a ≠ c) (hja : j ≠ a) (hjc : j ≠ c)

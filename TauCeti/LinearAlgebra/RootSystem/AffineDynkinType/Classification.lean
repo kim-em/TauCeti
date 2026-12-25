@@ -7,42 +7,47 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.IntegralNullVector
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Recognition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral matrices with a positive null vector are negative affine Cartan matrices
 
-Let `M` be a symmetric integral matrix on a nonempty finite index set with diagonal entries `-2`,
-nonnegative off-diagonal entries and connected graph of positive entries, and let `m` be a vector
-with positive entries and coordinate gcd one such that `M m = 0`. Then, after a simultaneous
-reindexing, `M` is the negative generalized Cartan matrix of a valid affine simply-laced diagram
-and `m` is its vector of marks. Such matrices arise as the intersection matrices of the reducible
-fibres of relatively minimal genus-one fibrations, whose components are `(-2)`-curves, with `m` the
-primitive vector of multiplicities; the theorem is the combinatorial part of Kodaira's
+Let $`M` be a symmetric integral matrix on a nonempty finite index set with diagonal entries $`-2`,
+nonnegative off-diagonal entries and connected graph of positive entries, and let $`m` be a vector
+with positive entries and coordinate gcd one such that $`M m = 0`. Then, after a simultaneous
+reindexing, $`M` is the negative generalized Cartan matrix of a valid affine simply-laced diagram
+and $`m` is its vector of marks. Such matrices arise as the intersection matrices of the reducible
+fibres of relatively minimal genus-one fibrations, whose components are $`(-2)`-curves, with $`m`
+the primitive vector of multiplicities; the theorem is the combinatorial part of Kodaira's
 classification of these fibres.
 
-The proof first bounds the off-diagonal entries by the row identity `∑_{j ≠ i} Mᵢⱼ mⱼ = 2 mᵢ`:
-two indices give `Mᵢⱼ mⱼ ≤ 2 mᵢ` and `Mᵢⱼ mᵢ ≤ 2 mⱼ`, so `Mᵢⱼ ≤ 2`. An entry `2` uses up both
-rows, so its two indices are all of them, and the matrix is that of `Ã₁`. Otherwise every
-off-diagonal entry is `0` or `1`, `M` is `A - 2I` for the adjacency matrix `A` of a connected
-simple graph, and `m` is a nonzero additive function on that graph; the recognition theorem
-`SimpleGraph.Connected.exists_sum_eq_two_mul_iff_existsUnique_affineDynkinType_iso` identifies the
-graph, and `SimpleGraph.Iso.eq_gcd_smul_marks_comp` identifies `m` with the marks.
+The proof first bounds the off-diagonal entries by the row identity
+$`\sum_{j \ne i} M_{ij} m_j = 2 m_i`: two indices give $`M_{ij} m_j \le 2 m_i` and
+$`M_{ij} m_i \le 2 m_j`, so $`M_{ij} \le 2`. An entry $`2` uses up both rows, so its two indices are
+all of them, and the matrix is that of {forward_lean}`Ã₁`. Otherwise every off-diagonal entry is
+$`0` or $`1`, $`M` is $`A - 2I` for the adjacency matrix $`A` of a connected simple graph, and $`m`
+is a nonzero additive function on that graph; the recognition theorem
+{name}`SimpleGraph.Connected.exists_sum_eq_two_mul_iff_existsUnique_affineDynkinType_iso` identifies
+the graph, and {name}`SimpleGraph.Iso.eq_gcd_smul_marks_comp` identifies $`m` with the marks.
 
 ## Main results
 
-* `Matrix.exists_affineDynkinType_of_mulVec_eq_zero`: **the affine matrix classification**.
-* `Matrix.exists_affineDynkinType_gcd_mul_marks_of_mulVec_eq_zero`: the same for a positive null
-  vector `m` that need not be primitive, which is then the gcd of its coordinates times the marks.
-* `Matrix.exists_affineDynkinType_D_or_E_of_mulVec_eq_zero`: if moreover the off-diagonal entries
-  are at most `1` and the diagram of the matrix has no cycle, the diagram is of type `Dₙ`, `E₆`,
-  `E₇` or `E₈`. These are the trees among the affine diagrams; the cycles `Aₙ`, `n ≥ 2`, and the
-  double edge `A₁` are excluded.
+* {forward}`Matrix.exists_affineDynkinType_of_mulVec_eq_zero`: *the affine matrix classification*.
+* {forward}`Matrix.exists_affineDynkinType_gcd_mul_marks_of_mulVec_eq_zero`: the same for a positive
+  null vector $`m` that need not be primitive, which is then the gcd of its coordinates times the
+  marks.
+* {forward}`Matrix.exists_affineDynkinType_D_or_E_of_mulVec_eq_zero`: if moreover the off-diagonal
+  entries are at most $`1` and the diagram of the matrix has no cycle, the diagram is of type
+  $`D_n`, $`E_6`, $`E_7` or $`E_8`. These are the trees among the affine diagrams; the cycles
+  $`A_n`, $`n \ge 2`, and the double edge $`A_1` are excluded.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4, Theorems 4.3 and 4.8 and
+* V. G. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4, Theorems 4.3 and 4.8 and
   Table Aff 1.
-* S. Schröer, *There is no Enriques surface over the integers*, arXiv:2004.07025v3, §3.
+* S. Schröer, _There is no Enriques surface over the integers_, arXiv:2004.07025v3, §3.
 -/
 
 public section
@@ -53,8 +58,8 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] {M : Matrix ι ι ℤ} {m : ι → ℤ}
 
-/-- The row identity of a null vector of a matrix with diagonal `-2`: the off-diagonal terms of
-row `i` add up to `2 mᵢ`. -/
+/-- The row identity of a null vector of a matrix with diagonal $`-2`: the off-diagonal terms of
+row {lean}`i` add up to $`2 m_i`. -/
 private theorem sum_erase_mul_eq_two_mul [DecidableEq ι] (hdiag : ∀ i, M i i = -2)
     (hnull : M *ᵥ m = 0) (i : ι) :
     ∑ j ∈ univ.erase i, M i j * m j = 2 * m i := by
@@ -63,7 +68,7 @@ private theorem sum_erase_mul_eq_two_mul [DecidableEq ι] (hdiag : ∀ i, M i i 
   simp only [Pi.zero_apply] at h
   linarith
 
-/-- A single off-diagonal term of row `i` is at most `2 mᵢ`. -/
+/-- A single off-diagonal term of row {lean}`i` is at most $`2 m_i`. -/
 private theorem mul_le_two_mul (hdiag : ∀ i, M i i = -2) (hoff : ∀ i j, i ≠ j → 0 ≤ M i j)
     (hpos : ∀ i, 0 < m i) (hnull : M *ᵥ m = 0) {i j : ι} (hij : i ≠ j) :
     M i j * m j ≤ 2 * m i := by
@@ -72,7 +77,7 @@ private theorem mul_le_two_mul (hdiag : ∀ i, M i i = -2) (hoff : ∀ i j, i �
   exact single_le_sum (fun k hk ↦ mul_nonneg (hoff i k (ne_of_mem_erase hk).symm) (hpos k).le)
     (mem_erase.2 ⟨hij.symm, mem_univ j⟩)
 
-/-- The off-diagonal entries are at most `2`. -/
+/-- The off-diagonal entries are at most $`2`. -/
 private theorem le_two (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = -2)
     (hoff : ∀ i j, i ≠ j → 0 ≤ M i j) (hpos : ∀ i, 0 < m i) (hnull : M *ᵥ m = 0) {i j : ι}
     (hij : i ≠ j) : M i j ≤ 2 := by
@@ -85,7 +90,7 @@ private theorem le_two (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = 
   by_contra! h
   nlinarith [mul_le_mul h₁ h₂ (mul_nonneg h₀ hi.le) (by linarith)]
 
-/-- An entry `2` uses up its row: every other off-diagonal entry of that row vanishes, and the
+/-- An entry $`2` uses up its row: every other off-diagonal entry of that row vanishes, and the
 null vector takes the same value at the two indices. -/
 private theorem eq_zero_of_eq_two (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = -2)
     (hoff : ∀ i j, i ≠ j → 0 ≤ M i j) (hpos : ∀ i, 0 < m i) (hnull : M *ᵥ m = 0) {i j : ι}
@@ -108,7 +113,8 @@ private theorem eq_zero_of_eq_two (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ 
   have hzero := (sum_eq_zero_iff_of_nonneg hnonneg).1 hrest k hk
   exact (mul_eq_zero.1 hzero).resolve_right (hpos k).ne'
 
-/-- The case of an entry `2`: the two indices are all of them, and the pair is that of `Ã₁`. -/
+/-- The case of an entry $`2`: the two indices are all of them, and the pair is that of
+{forward_lean}`Ã₁`. -/
 private theorem exists_eq_A_one (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = -2)
     (hoff : ∀ i j, i ≠ j → 0 ≤ M i j)
     (hconn : ∀ i j, Relation.ReflTransGen (fun a b ↦ a ≠ b ∧ 0 < M a b) i j)
@@ -159,7 +165,7 @@ private theorem exists_eq_A_one (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i,
     · exact hm1
     · rw [← hm, hm1]
 
-/-- The case of off-diagonal entries `0` and `1`: they are the adjacency matrix of a connected
+/-- The case of off-diagonal entries $`0` and $`1`: they are the adjacency matrix of a connected
 simple graph carrying the null vector as a nonzero additive function, so the recognition theorem
 identifies the pair with that of a graphical affine diagram. -/
 private theorem exists_isGraphical [Nonempty ι] (hsymm : ∀ i j, M i j = M j i)
@@ -210,16 +216,16 @@ private theorem exists_isGraphical [Nonempty ι] (hsymm : ∀ i j, M i j = M j i
     simp only [a, hprim, Nat.cast_one, one_smul] at h
     rw [← hcast, h, Function.comp_apply, RelIso.coe_fn_toEquiv]
 
-/-- **The affine matrix classification.** A symmetric integral matrix on a nonempty finite index
-set, with diagonal entries `-2`, nonnegative off-diagonal entries and connected graph of positive
-entries, which kills a vector `m` with positive entries and coordinate gcd one, is the negative
-generalized Cartan matrix of a valid affine simply-laced diagram under a simultaneous reindexing,
-and the same reindexing sends `m` to the marks of the diagram.
+/-- *The affine matrix classification.* A symmetric integral matrix on a nonempty finite index set,
+with diagonal entries $`-2`, nonnegative off-diagonal entries and connected graph of positive
+entries, which kills a vector {lean}`m` with positive entries and coordinate gcd one, is the
+negative generalized Cartan matrix of a valid affine simply-laced diagram under a simultaneous
+reindexing, and the same reindexing sends {lean}`m` to the marks of the diagram.
 
-For the intersection matrix of the components of a fibre of a relatively minimal genus-one
-fibration with all components `(-2)`-curves, and `m` its primitive vector of multiplicities, this
-says that the dual graph is an affine `ADE` diagram whose marks are the multiplicities. A single
-index is excluded by the hypotheses: `[-2]` kills no positive vector. -/
+For the intersection matrix of the components of a fibre of a relatively minimal genus-one fibration
+with all components $`(-2)`-curves, and {lean}`m` its primitive vector of multiplicities, this says
+that the dual graph is an affine ADE diagram whose marks are the multiplicities. A single index is
+excluded by the hypotheses: $`[-2]` kills no positive vector. -/
 theorem exists_affineDynkinType_of_mulVec_eq_zero [Nonempty ι]
     (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = -2)
     (hoff : ∀ i j, i ≠ j → 0 ≤ M i j)
@@ -241,9 +247,10 @@ theorem exists_affineDynkinType_of_mulVec_eq_zero [Nonempty ι]
   have := h2 i j hij
   omega
 
-/-- **The affine matrix classification for a positive null vector.** In the situation of
-`Matrix.exists_affineDynkinType_of_mulVec_eq_zero`, drop the assumption that the null vector `m` is
-primitive. Then `m` is the greatest common divisor of its coordinates times the vector of marks. -/
+/-- *The affine matrix classification for a positive null vector.* In the situation of
+{name}`Matrix.exists_affineDynkinType_of_mulVec_eq_zero`, drop the assumption that the null vector
+{lean}`m` is primitive. Then {lean}`m` is the greatest common divisor of its coordinates times the
+vector of marks. -/
 theorem exists_affineDynkinType_gcd_mul_marks_of_mulVec_eq_zero [Nonempty ι]
     (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = -2)
     (hoff : ∀ i j, i ≠ j → 0 ≤ M i j)
@@ -272,14 +279,14 @@ theorem exists_affineDynkinType_gcd_mul_marks_of_mulVec_eq_zero [Nonempty ι]
     hnull'
   exact ⟨t, ht, e, hM, fun i ↦ by rw [hm i, hma i]⟩
 
-/-- **Tree-shaped affine matrices.** In the situation of
-`Matrix.exists_affineDynkinType_gcd_mul_marks_of_mulVec_eq_zero`, suppose moreover that the
-off-diagonal entries are at most `1` and that the diagram of `M` (`TauCeti.diagramGraph`, the graph
-of its nonzero off-diagonal entries) has no cycle. Then the affine diagram is of type `Dₙ` with
-`n ≥ 4`, or `E₆`, `E₇` or `E₈`: the diagram of `Aₙ` with `n ≥ 2` is a cycle, and `A₁` has an
-off-diagonal entry `2`.
+/-- *Tree-shaped affine matrices.* In the situation of
+{name}`Matrix.exists_affineDynkinType_gcd_mul_marks_of_mulVec_eq_zero`, suppose moreover that the
+off-diagonal entries are at most $`1` and that the diagram of {lean}`M`
+({name}`TauCeti.diagramGraph`, the graph of its nonzero off-diagonal entries) has no cycle. Then the
+affine diagram is of type $`D_n` with $`n \ge 4`, or $`E_6`, $`E_7` or $`E_8`: the diagram of $`A_n`
+with $`n \ge 2` is a cycle, and $`A_1` has an off-diagonal entry $`2`.
 
-For the intersection matrix of a configuration of `(-2)`-curves, such as the components of a fibre
+For the intersection matrix of a configuration of $`(-2)`-curves, such as the components of a fibre
 of a genus-one fibration, these are the configurations whose curves pairwise meet with
 intersection number at most one and whose dual graph is a tree. -/
 theorem exists_affineDynkinType_D_or_E_of_mulVec_eq_zero [Nonempty ι]

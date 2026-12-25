@@ -8,23 +8,29 @@ module
 public import TauCeti.LinearAlgebra.Orientation.Breaking
 public import TauCeti.LinearAlgebra.Orientation.LinearMapSign
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel line of a map out of `K × U`
+# The kernel line of a map out of $`K \times U`
 
-Let `C : K × U → W` be a linear map, over a linearly ordered field `K`, whose restriction
-`L : U → W`, `u ↦ C (0, u)`, to the second factor is an isomorphism. Then `C` is onto and its kernel
-is a line, the graph of `t ↦ -t • L⁻¹ (C (1, 0))` over the first factor. Orient `K × U` as
-`[K][U]`, the standard orientation of `K` followed by an orientation `oU` of `U`, and let `oW` be an
-orientation of `W`. The subspace-first orientation of the kernel (`Orientation.shortExactLeft`),
-the one for which `[ker C]` followed by lifts of `[W]` is `[K][U]`, is read by the first coordinate
-and the sign `ε = Orientation.linearMapSign oU oW L`: a vector `v` spanning the kernel is positive
-exactly when `ε v.1 > 0` (`Orientation.basis_orientation_eq_shortExactLeft_ker_prod_iff`). So the
-kernel is oriented towards increasing first coordinate exactly when `L` carries `oU` to `oW`.
+Let $`C : K \times U \to W` be a linear map, over a linearly ordered field $`K`, whose restriction
+$`L : U \to W`, $`u \mapsto C (0, u)`, to the second factor is an isomorphism. Then $`C` is onto and
+its kernel is a line, the graph of $`t \mapsto -t \cdot L^{-1} (C (1, 0))` over the first factor.
+Orient $`K \times U` as $`[K][U]`, the standard orientation of $`K` followed by an orientation $`oU`
+of $`U`, and let $`oW` be an orientation of $`W`. The subspace-first orientation of the kernel
+({name}`Orientation.shortExactLeft`), the one for which $`[\ker C]` followed by lifts of $`[W]` is
+$`[K][U]`, is read by the first coordinate and the sign $`\varepsilon`, given by
+{name}`Orientation.linearMapSign` of $`oU`, $`oW` and $`L`: a vector $`v` spanning the kernel is
+positive exactly when $`\varepsilon v_1 > 0`
+({forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_prod_iff`). So the kernel is oriented
+towards increasing first coordinate exactly when $`L` carries $`oU` to $`oW`.
 
-The isomorphism `(t, u) ↦ (t, C (t, u))` of `K × U` with `K × W` carries `[K][oU]` to `ε [K][oW]`,
-so this is the case of `Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff` in which
-the comparison isomorphism keeps the first coordinate.
+The isomorphism $`(t, u) \mapsto (t, C (t, u))` of $`K \times U` with $`K \times W` carries
+$`[K][oU]` to $`\varepsilon [K][oW]`, so this is the case of
+{name}`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff` in which the comparison
+isomorphism keeps the first coordinate.
 
 This is the orientation of a one-parameter family of transverse intersections at a parameter
 where the intersection is already transverse without the parameter direction: the tangent line of
@@ -44,13 +50,14 @@ variable {K U W : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup U] [Module K U] [AddCommGroup W] [Module K W]
   [FiniteDimensional K U] [FiniteDimensional K W]
 
-/-- **The orientation of the kernel line of a map out of `K × U`.** Let `C : K × U → W` have
-restriction `L = C ∘ inr : U → W` an isomorphism, so that `C` is onto and `ker C` is a line, and
-let `b` be a basis of `ker C`. For orientations `oU` of `U` and `oW` of `W`, `b` is positive for
-the orientation of `ker C` which, followed by lifts of `oW`, induces the orientation `[K][oU]` of
-`K × U` exactly when the product of the sign `Orientation.linearMapSign oU oW L` with the first
-coordinate of the vector of `b` is positive. The equation `e` between the dimensions of the two
-sides recasts the index types. -/
+/-- *The orientation of the kernel line of a map out of $`K \times U`.* Let $`C : K \times U \to W`
+have restriction $`L = C \circ \operatorname{inr} : U \to W` an isomorphism, so that {lean}`C` is
+onto and $`\ker C` is a line, and let {lean}`b` be a basis of $`\ker C`. For orientations {lean}`oU`
+of {lean}`U` and {lean}`oW` of {lean}`W`, {lean}`b` is positive for the orientation of $`\ker C`
+which, followed by lifts of {lean}`oW`, induces the orientation $`[K][oU]` of $`K \times U` exactly
+when the product of the sign {name}`Orientation.linearMapSign` of {lean}`oU`, {lean}`oW` and $`L`
+with the first coordinate of the vector of {lean}`b` is positive. The equation {lean}`e` between the
+dimensions of the two sides recasts the index types. -/
 theorem basis_orientation_eq_shortExactLeft_ker_prod_iff {n c : ℕ} {C : K × U →ₗ[K] W}
     (hL : Bijective (C ∘ₗ LinearMap.inr K K U)) (h1 : finrank K (LinearMap.ker C) = 1)
     (hn : finrank K U = n) (hc : finrank K W = c) (e : 1 + n = 1 + c)

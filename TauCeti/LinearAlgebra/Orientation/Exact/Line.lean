@@ -7,84 +7,92 @@ module
 
 public import TauCeti.LinearAlgebra.Orientation.Line
 public import TauCeti.LinearAlgebra.Orientation.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient transports of orientation lines along short exact sequences
 
-Let `0 → U → V → W → 0` be a short exact sequence of finite-dimensional vector spaces over a
-linearly ordered field, with maps `f : U → V` and `g : V → W`. Orientations of `U` and `W` orient
-`V` subspace first (`Orientation.shortExact`), and orientations of `V` and `W` orient `U`
-(`Orientation.shortExactLeft`). When the orientations are not chosen, as for the negative bundle
-`ν⁻_C` of a critical submanifold of a Morse–Bott function, which need not be orientable, these
-conventions are maps of *orientation lines*, the rank-one coefficient modules `o(V)` of the
-functions on the orientations of `V` changing sign with the orientation
-(`TauCeti.orientationLine`). This file constructs these maps and transports the laws of
+Let $`0 \to U \to V \to W \to 0` be a short exact sequence of finite-dimensional vector spaces over
+a linearly ordered field, with maps $`f : U \to V` and $`g : V \to W`. Orientations of $`U` and $`W`
+orient $`V` subspace first ({name}`Orientation.shortExact`), and orientations of $`V` and $`W`
+orient $`U` ({name}`Orientation.shortExactLeft`). When the orientations are not chosen, as for the
+negative bundle $`\nu^-_C` of a critical submanifold of a Morse–Bott function, which need not be
+orientable, these conventions are maps of _orientation lines_, the rank-one coefficient modules
+$`o(V)` of the functions on the orientations of $`V` changing sign with the orientation
+({name}`TauCeti.orientationLine`). This file constructs these maps and transports the laws of
 subspace-first orientations to them.
 
-**The transports.** For a commutative ring `R`, the bilinear map
-(`TauCeti.orientationLineShortExact`)
+*The transports.* For a commutative ring $`R`, the bilinear map
+({forward}`TauCeti.orientationLineShortExact`)
 
-`o(U) × o(W) → o(V)`
+$`o(U) \times o(W) \to o(V)`
 
-sends `(k, l)` to the function whose value at the subspace-first orientation of `o` and `p` is
-`k o * l p` (`TauCeti.orientationLineShortExact_apply_shortExact`). It is well defined because
-reversing `o` or `p` reverses both sides. For instance, the unstable manifold of a critical
-submanifold `C` is oriented fibre first, `[T W^u(C)] = [ν⁻_C][TC]`, and this map is the
-coefficient form of that convention, `o(ν⁻_C) ⊗ o(TC) → o(T W^u(C))`. In the other direction, the
-bilinear map (`TauCeti.orientationLineShortExactLeft`)
+sends $`(k, l)` to the function whose value at the subspace-first orientation of $`o` and $`p` is
+$`k(o) \cdot l(p)` ({forward}`TauCeti.orientationLineShortExact_apply_shortExact`). It is well
+defined because reversing $`o` or $`p` reverses both sides. For instance, the unstable manifold of a
+critical submanifold $`C` is oriented fibre first, $`[T W^u(C)] = [\nu^-_C][TC]`, and this map is
+the coefficient form of that convention, $`o(\nu^-_C) \otimes o(TC) \to o(T W^u(C))`. In the other
+direction, the bilinear map ({forward}`TauCeti.orientationLineShortExactLeft`)
 
-`o(V) × o(W) → o(U)`
+$`o(V) \times o(W) \to o(U)`
 
-sends `(G, l)` to the function whose value at `o` is `G (shortExact o p) * l p` for any orientation
-`p` of `W` (`TauCeti.orientationLineShortExactLeft_apply`). The quotient enters through `o(W)`
-rather than its dual, through the identification `o(W)^∨ ≅ o(W)` given by the pairing
-`(l, l') ↦ l p * l' p`, which does not depend on `p`; the two transports are inverse to each other
-up to this pairing (`TauCeti.orientationLineShortExactLeft_orientationLineShortExact`,
-`TauCeti.orientationLineShortExact_orientationLineShortExactLeft`). It is the coefficient form
-of the orientation of a trajectory space cut out of an unstable manifold, such as the orientation
-of `T𝓜(C, E)` by `[T W^u(C)] = [T𝓜(C, E)][ℝ_flow][ν⁻_E]` in
-`TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic`.
+sends $`(G, l)` to the function whose value at $`o` is
+$`G(\operatorname{shortExact}(o, p)) \cdot l(p)` for any orientation $`p` of $`W`
+({forward}`TauCeti.orientationLineShortExactLeft_apply`). The quotient enters through $`o(W)` rather
+than its dual, through the identification $`o(W)^\vee \cong o(W)` given by the pairing
+$`(l, l') \mapsto l(p) \cdot l'(p)`, which does not depend on $`p`; the two transports are inverse
+to each other up to this pairing
+({forward}`TauCeti.orientationLineShortExactLeft_orientationLineShortExact`,
+{forward}`TauCeti.orientationLineShortExact_orientationLineShortExactLeft`). It is the coefficient
+form of the orientation of a trajectory space cut out of an unstable manifold, such as the
+orientation of $`T\mathcal{M}(C, E)` by
+$`[T W^u(C)] = [T\mathcal{M}(C, E)][\mathbb{R}_{\mathrm{flow}}][\nu^-_E]` in
+{module -checked}`TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic`.
 
-**The laws.** Transporting orientation lines along linear isomorphisms
-(`LinearEquiv.orientationLineCongr`) and reindexings (`TauCeti.orientationLineCongrOfMap` for
-`Orientation.reindex`), the laws of `TauCeti.LinearAlgebra.Orientation.ShortExact` become
-identities of coefficient transports:
+*The laws.* Transporting orientation lines along linear isomorphisms
+({name}`LinearEquiv.orientationLineCongr`) and reindexings
+({name}`TauCeti.orientationLineCongrOfMap` for {name}`Orientation.reindex`), the laws of
+{module}`TauCeti.LinearAlgebra.Orientation.ShortExact` become identities of coefficient transports:
 
 * the transport is natural for isomorphisms of short exact sequences
-  (`TauCeti.orientationLineCongr_orientationLineShortExact`);
-* for the split sequence `0 → U → U × W → W → 0` it is the coefficient form of the product
-  orientation (`TauCeti.orientationLineShortExact_inl_snd_apply_prod`);
-* it composes along towers `U' ⊆ U ⊆ V`, the quotients `B = U / U'` and `A = V / U` entering as
-  the product `[B][A]` (`TauCeti.orientationLineShortExact_orientationLineShortExact`).
+  ({forward}`TauCeti.orientationLineCongr_orientationLineShortExact`);
+* for the split sequence $`0 \to U \to U \times W \to W \to 0` it is the coefficient form of the
+  product orientation ({forward}`TauCeti.orientationLineShortExact_inl_snd_apply_prod`);
+* it composes along towers $`U' \subseteq U \subseteq V`, the quotients $`B = U / U'` and
+  $`A = V / U` entering as the product $`[B][A]`
+  ({forward}`TauCeti.orientationLineShortExact_orientationLineShortExact`).
 
 The compatibility of these transports with the coefficient transport of transverse fibre products
-is proved in `TauCeti.LinearAlgebra.Orientation.FiberProduct.Line`.
+is proved in {module -checked}`TauCeti.LinearAlgebra.Orientation.FiberProduct.Line`.
 
 ## Main definitions
 
-* `TauCeti.orientationLineShortExact`: the coefficient transport `o(U) × o(W) → o(V)` of a short
-  exact sequence.
-* `TauCeti.orientationLineShortExactLeft`: the coefficient transport `o(V) × o(W) → o(U)`.
+* {forward}`TauCeti.orientationLineShortExact`: the coefficient transport
+  $`o(U) \times o(W) \to o(V)` of a short exact sequence.
+* {forward}`TauCeti.orientationLineShortExactLeft`: the coefficient transport
+  $`o(V) \times o(W) \to o(U)`.
 
 ## Main results
 
-* `TauCeti.orientationLineShortExact_apply_shortExact`,
-  `TauCeti.orientationLineShortExactLeft_apply`: the values of the transports.
-* `TauCeti.orientationLineShortExact_eq_orientationLineEquiv_symm_one`: generators go to a
+* {forward}`TauCeti.orientationLineShortExact_apply_shortExact`,
+  {forward}`TauCeti.orientationLineShortExactLeft_apply`: the values of the transports.
+* {forward}`TauCeti.orientationLineShortExact_eq_orientationLineEquiv_symm_one`: generators go to a
   generator.
-* `TauCeti.orientationLineShortExactLeft_orientationLineShortExact`,
-  `TauCeti.orientationLineShortExact_orientationLineShortExactLeft`: the two transports are
-  inverse up to the pairing of `o(W)` with itself.
-* `TauCeti.orientationLineCongr_orientationLineShortExact`: naturality.
-* `TauCeti.orientationLineShortExact_orientationLineShortExact`: composition along towers.
+* {forward}`TauCeti.orientationLineShortExactLeft_orientationLineShortExact`,
+  {forward}`TauCeti.orientationLineShortExact_orientationLineShortExactLeft`: the two transports are
+  inverse up to the pairing of $`o(W)` with itself.
+* {forward}`TauCeti.orientationLineCongr_orientationLineShortExact`: naturality.
+* {forward}`TauCeti.orientationLineShortExact_orientationLineShortExact`: composition along towers.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (the orientation local systems of the negative
   bundles of a Morse–Bott function, and the orientations of its trajectory spaces).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 -/
 
 public section
@@ -109,11 +117,11 @@ private theorem card_fin_add_eq_finrank (hf : Function.Injective f) (hfg : Funct
   rw [Fintype.card_fin, hfg.finrank_eq_add hf hg, ha, hc]
 
 variable (R) in
-/-- **The coefficient transport of a short exact sequence.** For a short exact sequence
-`0 → U → V → W → 0`, the bilinear map `o(U) × o(W) → o(V)` of orientation lines sending `(k, l)`
-to the function whose value at the subspace-first orientation of `o` and `p`
-(`Orientation.shortExact`) is `k o * l p`
-(`TauCeti.orientationLineShortExact_apply_shortExact`). -/
+/-- *The coefficient transport of a short exact sequence.* For a short exact sequence
+$`0 \to U \to V \to W \to 0`, the bilinear map $`o(U) \times o(W) \to o(V)` of orientation lines
+sending $`(k, l)` to the function whose value at the subspace-first orientation of $`o` and $`p`
+({name}`Orientation.shortExact`) is $`k(o) \cdot l(p)`
+({forward}`TauCeti.orientationLineShortExact_apply_shortExact`). -/
 noncomputable def orientationLineShortExact (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g) (ha : finrank K U = a)
     (hc : finrank K W = c) :
@@ -135,8 +143,8 @@ noncomputable def orientationLineShortExact (hf : Function.Injective f)
 variable (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g)
   (ha : finrank K U = a) (hc : finrank K W = c)
 
-/-- **The coefficient transport at a subspace-first orientation**: the transport of `(k, l)`
-takes the value `k o * l p` at the subspace-first orientation of `o` and `p`. -/
+/-- *The coefficient transport at a subspace-first orientation*: the transport of $`(k, l)`
+takes the value $`k(o) \cdot l(p)` at the subspace-first orientation of {lean}`o` and {lean}`p`. -/
 @[simp]
 theorem orientationLineShortExact_apply_shortExact (k : orientationLine R K U (Fin a))
     (l : orientationLine R K W (Fin c)) (o : Orientation K U (Fin a))
@@ -150,8 +158,9 @@ theorem orientationLineShortExact_apply_shortExact (k : orientationLine R K U (F
   rcases (finBasisOfFinrankEq K W hc).orientation_eq_or_eq_neg p with rfl | rfl <;>
   simp [orientationLineShortExact]
 
-/-- **The coefficient transport sends generators to a generator**: the elements with value `1` at
-`o` and `p` go to the element with value `1` at the subspace-first orientation of `o` and `p`. -/
+/-- *The coefficient transport sends generators to a generator*: the elements with value $`1` at
+{lean}`o` and {lean}`p` go to the element with value $`1` at the subspace-first orientation of
+{lean}`o` and {lean}`p`. -/
 theorem orientationLineShortExact_eq_orientationLineEquiv_symm_one (o : Orientation K U (Fin a))
     (p : Orientation K W (Fin c)) :
     orientationLineShortExact R hf hfg hg ha hc
@@ -164,12 +173,14 @@ theorem orientationLineShortExact_eq_orientationLineEquiv_symm_one (o : Orientat
     (Orientation.shortExact hf hfg hg o p ha hc) (by simp)
 
 variable (R) in
-/-- **The coefficient transport to the subspace of a short exact sequence.** For a short exact
-sequence `0 → U → V → W → 0`, the bilinear map `o(V) × o(W) → o(U)` of orientation lines sending
-`(G, l)` to the function whose value at `o` is `G (shortExact o p) * l p`, for any orientation `p`
-of `W` (`TauCeti.orientationLineShortExactLeft_apply`); equivalently, its value at the orientation
-of `U` induced by orientations `ov` of `V` and `p` of `W` (`Orientation.shortExactLeft`) is
-`G ov * l p` (`TauCeti.orientationLineShortExactLeft_apply_shortExactLeft`). -/
+/-- *The coefficient transport to the subspace of a short exact sequence.* For a short exact
+sequence $`0 \to U \to V \to W \to 0`, the bilinear map $`o(V) \times o(W) \to o(U)` of orientation
+lines sending $`(G, l)` to the function whose value at $`o` is
+$`G(\operatorname{shortExact}(o, p)) \cdot l(p)`, for any orientation $`p` of {lean}`W`
+({forward}`TauCeti.orientationLineShortExactLeft_apply`); equivalently, its value at the orientation
+of {lean}`U` induced by orientations $`\mathit{ov}` of {lean}`V` and $`p` of {lean}`W`
+({name}`Orientation.shortExactLeft`) is $`G(\mathit{ov}) \cdot l(p)`
+({forward}`TauCeti.orientationLineShortExactLeft_apply_shortExactLeft`). -/
 noncomputable def orientationLineShortExactLeft :
     orientationLine R K V (Fin (a + c)) →ₗ[R] orientationLine R K W (Fin c) →ₗ[R]
       orientationLine R K U (Fin a) :=
@@ -186,8 +197,9 @@ noncomputable def orientationLineShortExactLeft :
     (fun _ _ _ ↦ by simp [mul_add, add_smul])
     (fun _ _ _ ↦ by simp [mul_left_comm, mul_smul])
 
-/-- **The coefficient transport to the subspace**: the transport of `(G, l)` takes the value
-`G (shortExact o p) * l p` at `o`, for every orientation `p` of the quotient. -/
+/-- *The coefficient transport to the subspace*: the transport of $`(G, l)` takes the value
+$`G(\operatorname{shortExact}(o, p)) \cdot l(p)` at {lean}`o`, for every orientation {lean}`p` of
+the quotient. -/
 theorem orientationLineShortExactLeft_apply (G : orientationLine R K V (Fin (a + c)))
     (l : orientationLine R K W (Fin c)) (o : Orientation K U (Fin a))
     (p : Orientation K W (Fin c)) :
@@ -198,8 +210,9 @@ theorem orientationLineShortExactLeft_apply (G : orientationLine R K V (Fin (a +
   rcases (finBasisOfFinrankEq K W hc).orientation_eq_or_eq_neg p with rfl | rfl <;>
   simp [orientationLineShortExactLeft]
 
-/-- **The coefficient transport at an induced subspace orientation**: the transport of `(G, l)`
-takes the value `G ov * l p` at the orientation of `U` induced by `ov` and `p`. -/
+/-- *The coefficient transport at an induced subspace orientation*: the transport of $`(G, l)` takes
+the value $`G(\mathit{ov}) \cdot l(p)` at the orientation of {lean}`U` induced by {lean}`ov` and
+{lean}`p`. -/
 @[simp]
 theorem orientationLineShortExactLeft_apply_shortExactLeft
     (G : orientationLine R K V (Fin (a + c))) (l : orientationLine R K W (Fin c))
@@ -210,9 +223,9 @@ theorem orientationLineShortExactLeft_apply_shortExactLeft
   rw [orientationLineShortExactLeft_apply hf hfg hg ha hc G l _ p,
     Orientation.shortExact_shortExactLeft]
 
-/-- **Transporting to the subspace undoes transporting to the middle term**, up to the pairing
-`(l, l') ↦ l p * l' p` of the orientation line of the quotient with itself, which does not depend
-on the orientation `p`. -/
+/-- *Transporting to the subspace undoes transporting to the middle term*, up to the pairing
+$`(l, l') \mapsto l(p) \cdot l'(p)` of the orientation line of the quotient with itself, which does
+not depend on the orientation {lean}`p`. -/
 theorem orientationLineShortExactLeft_orientationLineShortExact
     (k : orientationLine R K U (Fin a)) (l l' : orientationLine R K W (Fin c))
     (p : Orientation K W (Fin c)) :
@@ -226,9 +239,9 @@ theorem orientationLineShortExactLeft_orientationLineShortExact
   simp only [SetLike.val_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **Transporting to the middle term undoes transporting to the subspace**, up to the pairing
-`(l, l') ↦ l p * l' p` of the orientation line of the quotient with itself, which does not depend
-on the orientation `p`. -/
+/-- *Transporting to the middle term undoes transporting to the subspace*, up to the pairing
+$`(l, l') \mapsto l(p) \cdot l'(p)` of the orientation line of the quotient with itself, which does
+not depend on the orientation {lean}`p`. -/
 theorem orientationLineShortExact_orientationLineShortExactLeft
     (G : orientationLine R K V (Fin (a + c))) (l l' : orientationLine R K W (Fin c))
     (p : Orientation K W (Fin c)) :
@@ -243,10 +256,10 @@ theorem orientationLineShortExact_orientationLineShortExactLeft
   simp only [SetLike.val_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **Naturality of the coefficient transport.** If linear equivalences `U ≃ U'`, `V ≃ V'` and
-`W ≃ W'` commute with the maps of two short exact sequences, then transporting along `V ≃ V'` the
-coefficient transport of `(k, l)` gives the coefficient transport of the transports of `k` and `l`
-(`Orientation.map_shortExact`). -/
+/-- *Naturality of the coefficient transport.* If linear equivalences $`U \simeq U'`, $`V \simeq V'`
+and $`W \simeq W'` commute with the maps of two short exact sequences, then transporting along
+$`V \simeq V'` the coefficient transport of $`(k, l)` gives the coefficient transport of the
+transports of {lean}`k` and {lean}`l` ({name}`Orientation.map_shortExact`). -/
 theorem orientationLineCongr_orientationLineShortExact {U' V' W' : Type*} [AddCommGroup U']
     [Module K U'] [AddCommGroup V'] [Module K V'] [AddCommGroup W'] [Module K W']
     [FiniteDimensional K U'] [FiniteDimensional K W'] {f' : U' →ₗ[K] V'} {g' : V' →ₗ[K] W'}
@@ -268,9 +281,10 @@ theorem orientationLineCongr_orientationLineShortExact {U' V' W' : Type*} [AddCo
     orientationLineShortExact_apply_shortExact, LinearEquiv.orientationLineCongr_apply_map,
     LinearEquiv.orientationLineCongr_apply_map]
 
-/-- **The coefficient transport of a split sequence**: for `0 → U → U × W → W → 0`, the transport
-of `(k, l)` takes the value `k o * l p` at the product orientation of `o` and `p`
-(`Orientation.shortExact_inl_snd`). It is the coefficient form of the product orientation. -/
+/-- *The coefficient transport of a split sequence*: for $`0 \to U \to U \times W \to W \to 0`, the
+transport of $`(k, l)` takes the value $`k(o) \cdot l(p)` at the product orientation of {lean}`o`
+and {lean}`p` ({name}`Orientation.shortExact_inl_snd`). It is the coefficient form of the product
+orientation. -/
 @[simp]
 theorem orientationLineShortExact_inl_snd_apply_prod (k : orientationLine R K U (Fin a))
     (l : orientationLine R K W (Fin c)) (o : Orientation K U (Fin a))
@@ -295,12 +309,13 @@ variable {R : Type*} [CommRing R] {K U' U V B A : Type*} [Field K] [LinearOrder 
   {f' : U' →ₗ[K] U} {g' : U →ₗ[K] B} {f : U →ₗ[K] V} {g : V →ₗ[K] A} {h : V →ₗ[K] B}
   {a b c : ℕ}
 
-/-- **The coefficient transports compose along towers.** Let `0 → U' → U → B → 0` and
-`0 → U → V → A → 0` be short exact, and let `h : V → B` extend `g' : U → B` along `f`, so that
-`0 → U' → V → B × A → 0` is short exact with quotient map `v ↦ (h v, g v)`. Transporting
-`(k, l)` to `U` and then `(·, m)` to `V` gives, up to the reindexing of `a + b + c` as
-`a + (b + c)`, the transport of `k` and of the product transport of `(l, m)` along the collapsed
-sequence (`Orientation.shortExact_shortExact`). -/
+/-- *The coefficient transports compose along towers.* Let $`0 \to U' \to U \to B \to 0` and
+$`0 \to U \to V \to A \to 0` be short exact, and let $`h : V \to B` extend $`g' : U \to B` along
+{lean}`f`, so that $`0 \to U' \to V \to B \times A \to 0` is short exact with quotient map
+$`v \mapsto (h v, g v)`. Transporting $`(k, l)` to {lean}`U` and then $`(\cdot, m)` to {lean}`V`
+gives, up to the reindexing of $`a + b + c` as $`a + (b + c)`, the transport of {lean}`k` and of the
+product transport of $`(l, m)` along the collapsed sequence
+({name}`Orientation.shortExact_shortExact`). -/
 theorem orientationLineShortExact_orientationLineShortExact (hf' : Function.Injective f')
     (hfg' : Function.Exact f' g') (hg' : Function.Surjective g') (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g) (hhf : h ∘ₗ f = g')

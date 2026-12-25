@@ -11,32 +11,39 @@ public import Mathlib.LinearAlgebra.Multilinear.Basic
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing multilinear maps valued in linear maps along a split of the inputs
 
-For multilinear maps `G` in `j` arguments valued in linear maps `N → P` and `F` in `i` arguments
-valued in linear maps `M → N`, and `i + j = n`, the map
-`(a₁, …, aₙ) ↦ G (aᵢ₊₁, …, aₙ) ∘ F (a₁, …, aᵢ)` is multilinear in `n` arguments
-(`MultilinearMap.compSplit`). Such composites are the terms of the composition of morphisms of
-`A∞` modules, and of their relations. Likewise, for multilinear maps `F` in `i` arguments and `G`
-in `j` arguments valued in matrices, `(a₁, …, aₙ) ↦ F (a₁, …, aᵢ) * G (aᵢ₊₁, …, aₙ)` is multilinear
-in `n` arguments (`MultilinearMap.mulSplit`). Such products are the terms of composites of
-homomorphisms of type `DA` bimodules.
+For multilinear maps $`G` in $`j` arguments valued in linear maps $`N \to P` and $`F` in $`i`
+arguments valued in linear maps $`M \to N`, and $`i + j = n`, the map
+$`(a_1, \ldots, a_n) \mapsto G (a_{i+1}, \ldots, a_n) \circ F (a_1, \ldots, a_i)` is multilinear in
+$`n` arguments ({forward}`MultilinearMap.compSplit`). Such composites are the terms of the
+composition of morphisms of $`A_\infty` modules, and of their relations. Likewise, for multilinear
+maps $`F` in $`i` arguments and $`G` in $`j` arguments valued in matrices,
+$`(a_1, \ldots, a_n) \mapsto F (a_1, \ldots, a_i) \cdot G (a_{i+1}, \ldots, a_n)` is multilinear in
+$`n` arguments ({forward}`MultilinearMap.mulSplit`). Such products are the terms of composites of
+homomorphisms of type $`DA` bimodules.
 
-Along matrices `F₁, …, Fᵢ` and `G₁, …, Gⱼ` indexed by a finite type `X`, applying `G` along the
-paths `y₀ → ⋯ → yⱼ = z` in `X` to the sum of `F` along the paths ending at `y₀` is applying the
-composite along the paths of length `i + j` ending at `z`, since a path of length `i + j` is a path
-of length `i` followed by one of length `j` (`MultilinearMap.sum_ite_apply_sum_ite_eq_sum`). This
-is how operations of `A∞` modules compose on matrix modules and on box tensor products.
+Along matrices $`F_1, \ldots, F_i` and $`G_1, \ldots, G_j` indexed by a finite type $`X`, applying
+$`G` along the paths $`y_0 \to \cdots \to y_j = z` in $`X` to the sum of $`F` along the paths ending
+at $`y_0` is applying the composite along the paths of length $`i + j` ending at $`z`, since a path
+of length $`i + j` is a path of length $`i` followed by one of length $`j`
+({forward}`MultilinearMap.sum_ite_apply_sum_ite_eq_sum`). This is how operations of $`A_\infty`
+modules compose on matrix modules and on box tensor products.
 
 ## Main definitions and results
 
-* `MultilinearMap.compSplit`: `(a₁, …, aₙ) ↦ G (aᵢ₊₁, …, aₙ) ∘ F (a₁, …, aᵢ)`, and
-  `MultilinearMap.compSplitₗ`, the same composite as a bilinear map in `G` and `F`.
-* `MultilinearMap.mulSplit`: `(a₁, …, aₙ) ↦ F (a₁, …, aᵢ) * G (aᵢ₊₁, …, aₙ)` for matrices.
-* `MultilinearMap.sum_ite_apply_sum_ite_eq_sum`: composing two path sums of multilinear maps
-  along matrices.
+* {forward}`MultilinearMap.compSplit`:
+  $`(a_1, \ldots, a_n) \mapsto G (a_{i+1}, \ldots, a_n) \circ F (a_1, \ldots, a_i)`, and
+  {forward}`MultilinearMap.compSplitₗ`, the same composite as a bilinear map in $`G` and $`F`.
+* {forward}`MultilinearMap.mulSplit`:
+  $`(a_1, \ldots, a_n) \mapsto F (a_1, \ldots, a_i) \cdot G (a_{i+1}, \ldots, a_n)` for matrices.
+* {forward}`MultilinearMap.sum_ite_apply_sum_ite_eq_sum`: composing two path sums of multilinear
+  maps along matrices.
 -/
 
 public section
@@ -48,8 +55,8 @@ namespace MultilinearMap
 variable {R A M N P : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid M]
   [Module R M] [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
 
-/-- The composite of `G` after `F` along the split of `n = i + j` inputs after the `i`-th:
-`(a₁, …, aₙ) ↦ G (aᵢ₊₁, …, aₙ) ∘ F (a₁, …, aᵢ)`. -/
+/-- The composite of {lean}`G` after {lean}`F` along the split of $`n = i + j` inputs after the
+{lean}`i`-th: $`(a_1, \ldots, a_n) \mapsto G (a_{i+1}, \ldots, a_n) \circ F (a_1, \ldots, a_i)`. -/
 noncomputable def compSplit {i j n : ℕ}
     (G : MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (N →ₗ[R] P))
     (F : MultilinearMap (RingHom.id R) (fun _ : Fin i => A) (M →ₗ[R] N)) (h : i + j = n) :
@@ -57,8 +64,8 @@ noncomputable def compSplit {i j n : ℕ}
   ((TensorProduct.lift (LinearMap.llcomp R M N P)).compMultilinearMap
     (G.domCoprod F)).domDomCongr ((Equiv.sumComm _ _).trans (finSumFinEquiv.trans (finCongr h)))
 
-/-- `G.compSplit F h` applied to `(a₁, …, aₙ)` and `m` is
-`G (aᵢ₊₁, …, aₙ) (F (a₁, …, aᵢ) m)`. -/
+/-- {lean}`G.compSplit F h` applied to $`(a_1, \ldots, a_n)` and {lean}`m` is
+$`G (a_{i+1}, \ldots, a_n) (F (a_1, \ldots, a_i) m)`. -/
 @[simp]
 theorem compSplit_apply {i j n : ℕ}
     (G : MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (N →ₗ[R] P))
@@ -74,7 +81,7 @@ theorem compSplit_apply {i j n : ℕ}
   -- `⟨l, _⟩` by definition.
   rfl
 
-/-- `MultilinearMap.compSplit` as a bilinear map in `G` and `F`. -/
+/-- {name}`MultilinearMap.compSplit` as a bilinear map in $`G` and $`F`. -/
 noncomputable def compSplitₗ {i j n : ℕ} (h : i + j = n) :
     MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (N →ₗ[R] P) →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin i => A) (M →ₗ[R] N) →ₗ[R]
@@ -95,8 +102,9 @@ section Matrix
 variable {B l m o : Type*} [NonUnitalNonAssocSemiring B] [Module R B] [SMulCommClass R B B]
   [IsScalarTower R B B] [Fintype m]
 
-/-- The product of `F` and `G` along the split of `n = i + j` inputs after the `i`-th:
-`(a₁, …, aₙ) ↦ F (a₁, …, aᵢ) * G (aᵢ₊₁, …, aₙ)`, for multilinear maps valued in matrices. -/
+/-- The product of {lean}`F` and {lean}`G` along the split of $`n = i + j` inputs after the
+{lean}`i`-th: $`(a_1, \ldots, a_n) \mapsto F (a_1, \ldots, a_i) \cdot G (a_{i+1}, \ldots, a_n)`, for
+multilinear maps valued in matrices. -/
 noncomputable def mulSplit {i j n : ℕ}
     (F : MultilinearMap (RingHom.id R) (fun _ : Fin i => A) (Matrix l m B))
     (G : MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (Matrix m o B)) (h : i + j = n) :
@@ -104,7 +112,8 @@ noncomputable def mulSplit {i j n : ℕ}
   ((TensorProduct.lift (_root_.mulLinearMap R)).compMultilinearMap
     (F.domCoprod G)).domDomCongr (finSumFinEquiv.trans (finCongr h))
 
-/-- `F.mulSplit G h` applied to `(a₁, …, aₙ)` is `F (a₁, …, aᵢ) * G (aᵢ₊₁, …, aₙ)`. -/
+/-- {lean}`F.mulSplit G h` applied to $`(a_1, \ldots, a_n)` is
+$`F(a_1, \ldots, a_i) \cdot G(a_{i+1}, \ldots, a_n)`. -/
 @[simp]
 theorem mulSplit_apply {i j n : ℕ}
     (F : MultilinearMap (RingHom.id R) (fun _ : Fin i => A) (Matrix l m B))
@@ -121,9 +130,10 @@ theorem mulSplit_apply {i j n : ℕ}
 
 end Matrix
 
-/-- **Composing path sums.** For multilinear maps `ψ` and `φ`, applying `ψ` along the paths
-`y₀ → ⋯ → yⱼ = z` to the sum of `φ` over the paths ending at `y₀` gives the sum over the paths
-`w₀ → ⋯ → wᵢ₊ⱼ = z` of `ψ(G₁ wᵢ wᵢ₊₁, …)(φ(F₁ w₀ w₁, …)(v w₀))`. -/
+/-- *Composing path sums.* For multilinear maps {lean}`ψ` and {lean}`φ`, applying {lean}`ψ` along
+the paths $`y_0 \to \cdots \to y_j = z` to the sum of {lean}`φ` over the paths ending at $`y_0`
+gives the sum over the paths $`w_0 \to \cdots \to w_{i+j} = z` of
+$`\psi(G_1 w_i w_{i+1}, \ldots)(\varphi(F_1 w_0 w_1, \ldots)(v w_0))`. -/
 theorem sum_ite_apply_sum_ite_eq_sum {X : Type*} [Fintype X] [DecidableEq X] {i j n : ℕ}
     (h : i + j = n) (ψ : MultilinearMap (RingHom.id R) (fun _ : Fin j => A) (N →ₗ[R] P))
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin i => A) (M →ₗ[R] N))

@@ -10,33 +10,39 @@ public import TauCeti.LinearAlgebra.Matrix.Block.FractionalLinear
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The block equations of the quasi-split unitary group `U(n, n)`
+# The block equations of the quasi-split unitary group $`U(n, n)`
 
-The unitary group `U(n, n)` of the skew-hermitian form with Gram matrix
-`Matrix.J n R = [[0, -1], [1, 0]]` is `Matrix.unitaryGroupOf (Matrix.J n R)`. A block matrix
-`[[A, B], [C, D]]` lies in it exactly when `Cᴴ A = Aᴴ C`, `Dᴴ B = Bᴴ D` and `Aᴴ D - Cᴴ B = 1`
-(`Matrix.mem_unitaryGroupOf_J_iff`). The fourth block equation `Dᴴ A - Bᴴ C = 1` is the conjugate
-transpose of the third (`Matrix.conjTranspose_mul_sub_conjTranspose_mul_eq_one_comm`).
+The unitary group $`U(n, n)` of the skew-hermitian form with Gram matrix {name}`Matrix.J` (for $`n`
+and $`R`) $`= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` is {name}`Matrix.unitaryGroupOf` of
+{name}`Matrix.J` (for $`n` and $`R`). A block matrix $`[[A, B], [C, D]]` lies in it exactly when
+$`C^H A = A^H C`, $`D^H B = B^H D` and $`A^H D - C^H B = 1`
+({forward}`Matrix.mem_unitaryGroupOf_J_iff`). The fourth block equation $`D^H A - B^H C = 1` is the
+conjugate transpose of the third
+({forward}`Matrix.conjTranspose_mul_sub_conjTranspose_mul_eq_one_comm`).
 
-From these equations, the numerator `A z + B` (`Matrix.blockNum`) and the automorphy factor
-`J(g, z) = C z + D` (`Matrix.blockDenom`) of `g ∈ U(n, n)` satisfy
-`J(g, z)ᴴ (A w + B) - (A z + B)ᴴ J(g, w) = w - zᴴ`. This identity is what makes `U(n, n)` act on the
-hermitian upper half space through `Matrix.blockFractionalLinear`, with the two automorphy factors
-satisfying the cocycle relation; that action is developed over `ℂ` in
-`TauCeti.Analysis.Complex.HermitianUpperHalfSpace`.
+From these equations, the numerator $`A z + B` ({name}`Matrix.blockNum`) and the automorphy factor
+$`J(g, z) = C z + D` ({name}`Matrix.blockDenom`) of $`g \in U(n, n)` satisfy
+$`J(g, z)^H (A w + B) - (A z + B)^H J(g, w) = w - z^H`. This identity is what makes $`U(n, n)` act
+on the hermitian upper half space through {name}`Matrix.blockFractionalLinear`, with the two
+automorphy factors satisfying the cocycle relation; that action is developed over $`\mathbb{C}` in
+{module -checked}`TauCeti.Analysis.Complex.HermitianUpperHalfSpace`.
 
 ## Main results
 
-* `Matrix.star_mul_J_mul_eq_J_iff`: the block equations of `star M * J * M = J`.
-* `Matrix.mem_unitaryGroupOf_J_iff`: the block equations of `U(n, n)`.
-* `Matrix.conjTranspose_blockDenom_mul_blockNum_sub`: for `g ∈ U(n, n)`,
-  `J(g, z)ᴴ (A w + B) - (A z + B)ᴴ J(g, w) = w - zᴴ`.
-* `Matrix.conjTranspose_blockFractionalLinear_sub`: for `g ∈ U(n, n)` with `J(g, z)` invertible,
-  `(g · z)ᴴ - g · z = J(g, z)⁻ᴴ (zᴴ - z) J(g, z)⁻¹`.
-* `Matrix.blockDenom_mem_unitaryGroup_of_blockNum_eq_mul`: if `g ∈ U(n, n)` fixes `w` and
-  `w - wᴴ` is a nonzero scalar, then `J(g, w)` is unitary.
+* {forward}`Matrix.star_mul_J_mul_eq_J_iff`: the block equations of
+  $`\operatorname{star}(M) \cdot J \cdot M = J`.
+* {forward}`Matrix.mem_unitaryGroupOf_J_iff`: the block equations of $`U(n, n)`.
+* {forward}`Matrix.conjTranspose_blockDenom_mul_blockNum_sub`: for $`g \in U(n, n)`,
+  $`J(g, z)^H (A w + B) - (A z + B)^H J(g, w) = w - z^H`.
+* {forward}`Matrix.conjTranspose_blockFractionalLinear_sub`: for $`g \in U(n, n)` with $`J(g, z)`
+  invertible, $`(g \cdot z)^H - g \cdot z = J(g, z)^{-H} (z^H - z) J(g, z)^{-1}`.
+* {forward}`Matrix.blockDenom_mem_unitaryGroup_of_blockNum_eq_mul`: if $`g \in U(n, n)` fixes $`w`
+  and $`w - w^H` is a nonzero scalar, then $`J(g, w)` is unitary.
 -/
 
 public section
@@ -45,7 +51,8 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n]
 
-/-- The equation `Aᴴ D - Cᴴ B = 1` is equivalent to its conjugate transpose `Dᴴ A - Bᴴ C = 1`. -/
+/-- The equation $`A^H D - C^H B = 1` is equivalent to its conjugate transpose $`D^H A - B^H C = 1`.
+-/
 theorem conjTranspose_mul_sub_conjTranspose_mul_eq_one_comm [DecidableEq n] [Ring R] [StarRing R]
     {A B C D : Matrix n n R} : Aᴴ * D - Cᴴ * B = 1 ↔ Dᴴ * A - Bᴴ * C = 1 := by
   constructor <;> intro h <;>
@@ -53,9 +60,11 @@ theorem conjTranspose_mul_sub_conjTranspose_mul_eq_one_comm [DecidableEq n] [Rin
 
 variable [CommRing R] [StarRing R] [DecidableEq n]
 
-/-- **The block equations of `U(n, n)`.** A block matrix `M = [[A, B], [C, D]]` preserves the
-skew-hermitian form of Gram matrix `Matrix.J n R = [[0, -1], [1, 0]]`, that is
-`star M * J * M = J`, exactly when `Cᴴ A = Aᴴ C`, `Dᴴ B = Bᴴ D` and `Aᴴ D - Cᴴ B = 1`. -/
+/-- *The block equations of $`U(n, n)`.* A block matrix $`M = [[A, B], [C, D]]` preserves the
+skew-hermitian form of Gram matrix {lean}`Matrix.J n R`
+$`= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`, that is
+$`\operatorname{star}(M) \cdot J \cdot M = J`, exactly when $`C^H A = A^H C`, $`D^H B = B^H D` and
+$`A^H D - C^H B = 1`. -/
 theorem star_mul_J_mul_eq_J_iff (M : Matrix (n ⊕ n) (n ⊕ n) R) :
     star M * J n R * M = J n R ↔
       M.toBlocks₂₁ᴴ * M.toBlocks₁₁ = M.toBlocks₁₁ᴴ * M.toBlocks₂₁ ∧
@@ -83,9 +92,9 @@ theorem star_mul_J_mul_eq_J_iff (M : Matrix (n ⊕ n) (n ⊕ n) R) :
     · rw [← conjTranspose_mul_sub_conjTranspose_mul_eq_one_comm.1 h₃]
       abel
 
-/-- **The block equations of `U(n, n)`.** An invertible block matrix `g = [[A, B], [C, D]]` lies in
-the unitary group of `Matrix.J n R = [[0, -1], [1, 0]]` exactly when `Cᴴ A = Aᴴ C`, `Dᴴ B = Bᴴ D`
-and `Aᴴ D - Cᴴ B = 1`. -/
+/-- *The block equations of $`U(n, n)`.* An invertible block matrix $`g = [[A, B], [C, D]]` lies in
+the unitary group of {lean}`Matrix.J n R` $`= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` exactly
+when $`C^H A = A^H C`, $`D^H B = B^H D` and $`A^H D - C^H B = 1`. -/
 theorem mem_unitaryGroupOf_J_iff {g : GL (n ⊕ n) R} :
     g ∈ unitaryGroupOf (J n R) ↔
       (g : Matrix (n ⊕ n) (n ⊕ n) R).toBlocks₂₁ᴴ * (g : Matrix (n ⊕ n) (n ⊕ n) R).toBlocks₁₁ =
@@ -99,13 +108,13 @@ theorem mem_unitaryGroupOf_J_iff {g : GL (n ⊕ n) R} :
             (g : Matrix (n ⊕ n) (n ⊕ n) R).toBlocks₁₂ = 1 := by
   rw [mem_unitaryGroupOf_iff, star_mul_J_mul_eq_J_iff]
 
-/-! ### The fractional linear maps of `U(n, n)` -/
+/-! ### The fractional linear maps of $`U(n, n)` -/
 
 variable {g : GL (n ⊕ n) R}
 
-/-- **The fundamental identity of `U(n, n)`.** For `g = [[A, B], [C, D]]` in the unitary group of
-`[[0, -1], [1, 0]]` and square matrices `z`, `w`,
-`J(g, z)ᴴ (A w + B) - (A z + B)ᴴ J(g, w) = w - zᴴ`. -/
+/-- *The fundamental identity of $`U(n, n)`.* For $`g = [[A, B], [C, D]]` in the unitary group of
+$`[[0, -1], [1, 0]]` and square matrices {lean}`z`, {lean}`w`,
+$`J(g, z)^H (A w + B) - (A z + B)^H J(g, w) = w - z^H`. -/
 theorem conjTranspose_blockDenom_mul_blockNum_sub (hg : g ∈ unitaryGroupOf (J n R))
     (z w : Matrix n n R) :
     (blockDenom (g : Matrix (n ⊕ n) (n ⊕ n) R) z)ᴴ * blockNum (g : Matrix (n ⊕ n) (n ⊕ n) R) w -
@@ -126,15 +135,16 @@ theorem conjTranspose_blockDenom_mul_blockNum_sub (hg : g ∈ unitaryGroupOf (J 
         rw [h₁, h₂, h₃, h₄, sub_self, sub_self]
         noncomm_ring
 
-/-- If `J(g, z)` kills a vector `v`, then `v` is isotropic for `z - zᴴ`, for `g ∈ U(n, n)`. -/
+/-- If $`J(g, z)` kills a vector {lean}`v`, then {lean}`v` is isotropic for {lean}`z - zᴴ`, for
+$`g \in U(n, n)`. -/
 theorem dotProduct_sub_conjTranspose_mulVec_eq_zero (hg : g ∈ unitaryGroupOf (J n R))
     {z : Matrix n n R} {v : n → R} (hv : blockDenom (g : Matrix (n ⊕ n) (n ⊕ n) R) z *ᵥ v = 0) :
     star v ⬝ᵥ ((z - zᴴ) *ᵥ v) = 0 := by
   rw [← conjTranspose_blockDenom_mul_blockNum_sub hg z z]
   simp [sub_mulVec, ← mulVec_mulVec, hv, dotProduct_mulVec, ← star_mulVec]
 
-/-- If `g ∈ U(n, n)` fixes `w` in the sense `A w + B = w J(g, w)`, then `J(g, w)` preserves the
-form `w - wᴴ`: `J(g, w)ᴴ (w - wᴴ) J(g, w) = w - wᴴ`. -/
+/-- If $`g \in U(n, n)` fixes {lean}`w` in the sense $`A w + B = w J(g, w)`, then $`J(g, w)`
+preserves the form {lean}`w - wᴴ`: $`J(g, w)^H (w - w^H) J(g, w) = w - w^H`. -/
 theorem conjTranspose_blockDenom_mul_sub_mul_blockDenom (hg : g ∈ unitaryGroupOf (J n R))
     {w : Matrix n n R}
     (hw : blockNum (g : Matrix (n ⊕ n) (n ⊕ n) R) w =
@@ -147,8 +157,8 @@ theorem conjTranspose_blockDenom_mul_sub_mul_blockDenom (hg : g ∈ unitaryGroup
   refine Eq.trans ?_ h
   noncomm_ring
 
-/-- If `g ∈ U(n, n)` fixes `w` in the sense `A w + B = w J(g, w)`, and `w - wᴴ = c • 1` for a
-nonzero scalar `c`, then `J(g, w)` is unitary. -/
+/-- If $`g \in U(n, n)` fixes {lean}`w` in the sense $`A w + B = w J(g, w)`, and
+{lean}`w - wᴴ = c • 1` for a nonzero scalar {lean}`c`, then $`J(g, w)` is unitary. -/
 theorem blockDenom_mem_unitaryGroup_of_blockNum_eq_mul [NoZeroDivisors R]
     (hg : g ∈ unitaryGroupOf (J n R)) {w : Matrix n n R} {c : R}
     (hw : blockNum (g : Matrix (n ⊕ n) (n ⊕ n) R) w =
@@ -158,8 +168,8 @@ theorem blockDenom_mem_unitaryGroup_of_blockNum_eq_mul [NoZeroDivisors R]
   mem_unitaryGroup_of_conjTranspose_mul_smul_one_mul hc
     (hwc ▸ conjTranspose_blockDenom_mul_sub_mul_blockDenom hg hw)
 
-/-- If `g ∈ U(n, n)` fixes `z` in the sense `A z + B = z J(g, z)`, with `J(g, z)` invertible, then
-it fixes `zᴴ` in the same sense. -/
+/-- If $`g \in U(n, n)` fixes {lean}`z` in the sense $`A z + B = z J(g, z)`, with $`J(g, z)`
+invertible, then it fixes {lean}`zᴴ` in the same sense. -/
 theorem blockNum_conjTranspose_eq_mul (hg : g ∈ unitaryGroupOf (J n R)) {z : Matrix n n R}
     (hz : IsUnit (blockDenom (g : Matrix (n ⊕ n) (n ⊕ n) R) z).det)
     (hfix : blockNum (g : Matrix (n ⊕ n) (n ⊕ n) R) z =
@@ -174,8 +184,8 @@ theorem blockNum_conjTranspose_eq_mul (hg : g ∈ unitaryGroupOf (J n R)) {z : M
     exact hz.star
   exact sub_eq_zero.1 (hz'.mul_left_cancel h)
 
-/-- **The imaginary part of the fractional linear map.** For `g ∈ U(n, n)` with `J(g, z)`
-invertible, `(g · z)ᴴ - g · z = J(g, z)⁻ᴴ (zᴴ - z) J(g, z)⁻¹`. -/
+/-- *The imaginary part of the fractional linear map.* For $`g \in U(n, n)` with $`J(g, z)`
+invertible, $`(g \cdot z)^H - g \cdot z = J(g, z)^{-H} (z^H - z) J(g, z)^{-1}`. -/
 theorem conjTranspose_blockFractionalLinear_sub (hg : g ∈ unitaryGroupOf (J n R))
     {z : Matrix n n R} (hz : IsUnit (blockDenom (g : Matrix (n ⊕ n) (n ⊕ n) R) z).det) :
     (blockFractionalLinear (g : Matrix (n ⊕ n) (n ⊕ n) R) z)ᴴ -
@@ -192,7 +202,8 @@ theorem conjTranspose_blockFractionalLinear_sub (hg : g ∈ unitaryGroupOf (J n 
   simp only [Matrix.mul_assoc]
   rw [mul_nonsing_inv _ hz, Matrix.mul_one, nonsing_inv_mul_cancel_left _ _ hQh]
 
-/-- For `g ∈ U(n, n)` with `J(g, z)` and `J(g, zᴴ)` invertible, `g · zᴴ = (g · z)ᴴ`. -/
+/-- For $`g \in U(n, n)` with $`J(g, z)` and $`J(g, z^H)` invertible,
+$`g \cdot z^H = (g \cdot z)^H`. -/
 theorem blockFractionalLinear_conjTranspose (hg : g ∈ unitaryGroupOf (J n R)) {z : Matrix n n R}
     (hz : IsUnit (blockDenom (g : Matrix (n ⊕ n) (n ⊕ n) R) z).det)
     (hz' : IsUnit (blockDenom (g : Matrix (n ⊕ n) (n ⊕ n) R) zᴴ).det) :

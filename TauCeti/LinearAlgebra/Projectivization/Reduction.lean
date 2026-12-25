@@ -9,45 +9,50 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of projective points modulo the maximal ideal of a valuation ring
 
-Let `R` be a valuation ring with fraction field `K` and residue field `k`, and let `ι` be a finite
-index type. Every point `P` of the projective space `ℙ(K^ι)` has a *primitive integral
-representative*: a vector `y : ι → R` with a unit coordinate whose image in `K^ι` represents `P`.
-To find one, divide a representative by a coordinate of largest valuation. Two such
-representatives of the same point differ by a unit of `R`, so the residues of their coordinates
-define the same point of `ℙ(k^ι)`. This is the reduction map `ℙ(K^ι) → ℙ(k^ι)`, which is
-surjective.
+Let $`R` be a valuation ring with fraction field $`K` and residue field $`k`, and let $`\iota` be a
+finite index type. Every point $`P` of the projective space $`\mathbb{P}(K^{\iota})` has a
+*primitive integral representative*: a vector $`y : \iota \to R` with a unit coordinate whose image
+in $`K^{\iota}` represents $`P`. To find one, divide a representative by a coordinate of largest
+valuation. Two such representatives of the same point differ by a unit of $`R`, so the residues of
+their coordinates define the same point of $`\mathbb{P}(k^{\iota})`. This is the reduction map
+$`\mathbb{P}(K^{\iota}) \to \mathbb{P}(k^{\iota})`, which is surjective.
 
-For the projective line `ℙ¹(K) = ℙ(K²)`, with affine points `[x : 1]` and `∞ = [1 : 0]`, the
-point at infinity reduces to `∞`, an integral affine point `[a : 1]` reduces to `[ā : 1]`, and an
-affine point `[x : 1]` reduces to `∞` exactly when `x` is not integral. Reduction of points is
-what compares the dynamics of a rational map with good reduction over `K` to that of its
-reduction over `k`.
+For the projective line $`\mathbb{P}^1(K) = \mathbb{P}(K^2)`, with affine points $`[x : 1]` and
+$`\infty = [1 : 0]`, the point at infinity reduces to $`\infty`, an integral affine point $`[a : 1]`
+reduces to {forward_lean}`[ā : 1]`, and an affine point $`[x : 1]` reduces to $`\infty` exactly when
+$`x` is not integral. Reduction of points is what compares the dynamics of a rational map with good
+reduction over $`K` to that of its reduction over $`k`.
 
 ## Main definitions
 
-* `Projectivization.reduction R`: the reduction map `ℙ(K^ι) → ℙ(k^ι)`.
+* {forward}`Projectivization.reduction` applied to $`R`: the reduction map
+  $`\mathbb{P}(K^{\iota}) \to \mathbb{P}(k^{\iota})`.
 
 ## Main results
 
-* `Projectivization.exists_isUnit_mk_algebraMap_comp_eq`: every point of `ℙ(K^ι)` has a primitive
-  integral representative.
-* `Projectivization.mk_algebraMap_comp_eq_mk_iff`: two primitive integral representatives define
-  the same point exactly when they differ by a unit of `R`.
-* `Projectivization.reduction_mk`: a point with primitive integral representative `y` reduces to
-  the point defined by the residues of `y`.
-* `Projectivization.reduction_surjective`: reduction is surjective.
-* `Projectivization.reduction_mk_one_zero`, `Projectivization.reduction_mk_algebraMap_one` and
-  `Projectivization.reduction_mk_one_eq_mk_one_zero_iff`: reduction on the projective line.
+* {forward}`Projectivization.exists_isUnit_mk_algebraMap_comp_eq`: every point of
+  $`\mathbb{P}(K^{\iota})` has a primitive integral representative.
+* {forward}`Projectivization.mk_algebraMap_comp_eq_mk_iff`: two primitive integral representatives
+  define the same point exactly when they differ by a unit of $`R`.
+* {forward}`Projectivization.reduction_mk`: a point with primitive integral representative $`y`
+  reduces to the point defined by the residues of $`y`.
+* {forward}`Projectivization.reduction_surjective`: reduction is surjective.
+* {forward}`Projectivization.reduction_mk_one_zero`,
+  {forward}`Projectivization.reduction_mk_algebraMap_one` and
+  {forward}`Projectivization.reduction_mk_one_eq_mk_one_zero_iff`: reduction on the projective line.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Dynamical Systems*, Graduate Texts in Mathematics 241,
+* J. H. Silverman, _The Arithmetic of Dynamical Systems_, Graduate Texts in Mathematics 241,
   Springer (2007), §2.3.
-* J. H. Silverman, *Lecture Notes on Arithmetic Dynamics*, Arizona Winter School (2010), §6.
+* J. H. Silverman, _Lecture Notes on Arithmetic Dynamics_, Arizona Winter School (2010), §6.
 -/
 
 public section
@@ -68,9 +73,9 @@ theorem IsUnit.residue_comp_ne_zero {R ι : Type*} [CommRing R] [IsLocalRing R] 
 
 namespace Projectivization
 
-/-- **Primitive integral representatives are unique up to a unit.** Two vectors over `R`, each
-with a unit coordinate, define the same point of `ℙ(K^ι)` exactly when they differ by a unit
-of `R`. -/
+/-- *Primitive integral representatives are unique up to a unit.* Two vectors over {lean}`R`, each
+with a unit coordinate, define the same point of $`\mathbb{P}(K^{\iota})` exactly when they differ
+by a unit of {lean}`R`. -/
 theorem mk_algebraMap_comp_eq_mk_iff {R K ι : Type*} [CommRing R] [Nontrivial R] [Field K]
     [Algebra R K] [FaithfulSMul R K] {y y' : ι → R} {i i' : ι} (hi : IsUnit (y i))
     (hi' : IsUnit (y' i')) :
@@ -99,9 +104,9 @@ theorem mk_algebraMap_comp_eq_mk_iff {R K ι : Type*} [CommRing R] [Nontrivial R
 variable {R K ι : Type*} [CommRing R] [IsDomain R] [ValuationRing R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- **Primitive integral representatives.** Every point of `ℙ(K^ι)` is represented by the image of
-a vector `y : ι → R` with a unit coordinate: divide any representative by a coordinate of largest
-valuation. -/
+/-- *Primitive integral representatives.* Every point of $`\mathbb{P}(K^{\iota})` is represented by
+the image of a vector $`y : \iota \to R` with a unit coordinate: divide any representative by a
+coordinate of largest valuation. -/
 theorem exists_isUnit_mk_algebraMap_comp_eq [Finite ι] (P : ℙ K (ι → K)) :
     ∃ (y : ι → R) (i : ι) (hi : IsUnit (y i)),
       mk K (algebraMap R K ∘ y) (hi.algebraMap_comp_ne_zero) = P := by
@@ -124,17 +129,18 @@ theorem exists_isUnit_mk_algebraMap_comp_eq [Finite ι] (P : ℙ K (ι → K)) :
   exact ⟨(x i)⁻¹, hyx.symm⟩
 
 variable (R) in
-/-- **Reduction of projective points.** The point of `ℙ(k^ι)`, for `k` the residue field of `R`,
-defined by the residues of a primitive integral representative of `P : ℙ(K^ι)`. It does not
-depend on the representative (`Projectivization.reduction_mk`). -/
+/-- *Reduction of projective points.* The point of $`\mathbb{P}(k^{\iota})`, for $`k` the residue
+field of {lean}`R`, defined by the residues of a primitive integral representative of
+$`P : \mathbb{P}(K^{\iota})`. It does not depend on the representative
+({forward}`Projectivization.reduction_mk`). -/
 noncomputable def reduction [Finite ι] (P : ℙ K (ι → K)) :
     ℙ (ResidueField R) (ι → ResidueField R) :=
   mk _ (residue R ∘ (exists_isUnit_mk_algebraMap_comp_eq (R := R) P).choose)
     (IsUnit.residue_comp_ne_zero
       (exists_isUnit_mk_algebraMap_comp_eq (R := R) P).choose_spec.choose_spec.choose)
 
-/-- A point with a primitive integral representative `y` reduces to the point defined by the
-residues of the coordinates of `y`. -/
+/-- A point with a primitive integral representative {lean}`y` reduces to the point defined by the
+residues of the coordinates of {lean}`y`. -/
 theorem reduction_mk [Finite ι] {y : ι → R} {i : ι} (hi : IsUnit (y i)) :
     reduction R (mk K (algebraMap R K ∘ y) (hi.algebraMap_comp_ne_zero)) =
       mk _ (residue R ∘ y) hi.residue_comp_ne_zero := by
@@ -145,8 +151,8 @@ theorem reduction_mk [Finite ι] {y : ι → R} {i : ι} (hi : IsUnit (y i)) :
   refine ⟨Units.map (residue R : R →* ResidueField R) u, funext fun l ↦ ?_⟩
   simp [← hu, Units.smul_def]
 
-/-- A variant of `Projectivization.reduction_mk` for a representative `x` that equals the image
-of a primitive integral vector `y`. -/
+/-- A variant of {name}`Projectivization.reduction_mk` for a representative {lean}`x` that equals
+the image of a primitive integral vector {lean}`y`. -/
 theorem reduction_mk_of_eq [Finite ι] {x : ι → K} (hx : x ≠ 0) {y : ι → R} {i : ι}
     (hi : IsUnit (y i)) (h : algebraMap R K ∘ y = x) :
     reduction R (mk K x hx) = mk _ (residue R ∘ y) hi.residue_comp_ne_zero := by
@@ -169,7 +175,7 @@ theorem reduction_surjective [Finite ι] :
 
 /-! ### The projective line -/
 
-/-- The point at infinity `[1 : 0]` reduces to the point at infinity. -/
+/-- The point at infinity $`[1 : 0]` reduces to the point at infinity. -/
 @[simp]
 theorem reduction_mk_one_zero :
     reduction R (mk K ![1, 0] (by simp)) = mk (ResidueField R) ![1, 0] (by simp) := by
@@ -178,7 +184,7 @@ theorem reduction_mk_one_zero :
   ext l
   fin_cases l <;> simp
 
-/-- An integral affine point `[a : 1]` reduces to `[ā : 1]`. -/
+/-- An integral affine point $`[a : 1]` reduces to {forward_lean}`[ā : 1]`. -/
 @[simp]
 theorem reduction_mk_algebraMap_one (a : R) :
     reduction R (mk K ![algebraMap R K a, 1] (by simp)) =
@@ -188,7 +194,7 @@ theorem reduction_mk_algebraMap_one (a : R) :
   ext l
   fin_cases l <;> simp
 
-/-- An affine point `[x : 1]` reduces to the point at infinity exactly when `x` is not
+/-- An affine point $`[x : 1]` reduces to the point at infinity exactly when {lean}`x` is not
 integral. -/
 theorem reduction_mk_one_eq_mk_one_zero_iff (x : K) :
     reduction R (mk K ![x, 1] (by simp)) = mk (ResidueField R) ![1, 0] (by simp) ↔

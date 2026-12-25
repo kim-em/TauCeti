@@ -8,30 +8,36 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Alcove
 import TauCeti.LinearAlgebra.LinearIndependent.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A realization of the affine Cartan matrix
 
-Let `b` be a base of a finite crystallographic root pairing `P` over a field `R` of characteristic
-zero. This file realizes the affine Cartan matrix `RootPairing.Base.affineCartanMatrix` on
-`H = M × R × R`, in the sense of `TauCeti.CartanRealization`. The coroot at a node `k` of the
-affine Dynkin diagram is the affine simple root `aₖ = αₖ + aₖ(0)`
-(`RootPairing.Base.affineSimpleRoot`), homogenized as `(αₖ, aₖ(0), 0)`, and the root at `l` is the
-coroot `αₗ^∨` (with `α₀^∨ = -θ^∨`), as the functional `(m, s, t) ↦ ⟨m, αₗ^∨⟩ + aₗ(0) t`. The two
-extra coordinates make both families linearly independent, although the vectors `αₖ` and the
-coroots `αₗ^∨` are not.
+Let $`b` be a base of a finite crystallographic root pairing $`P` over a field $`R` of
+characteristic zero. This file realizes the affine Cartan matrix
+{name}`RootPairing.Base.affineCartanMatrix` on $`H = M \times R \times R`, in the sense of
+{name}`TauCeti.CartanRealization`. The coroot at a node $`k` of the affine Dynkin diagram is the
+affine simple root $`a_k = \alpha_k + a_k(0)` ({name}`RootPairing.Base.affineSimpleRoot`),
+homogenized as $`(\alpha_k, a_k(0), 0)`, and the root at $`l` is the coroot $`\alpha_l^\vee` (with
+$`\alpha_0^\vee = -\theta^\vee`), as the functional
+$`(m, s, t) \mapsto \langle m, \alpha_l^\vee \rangle + a_l(0)\, t`. The two extra coordinates make
+both families linearly independent, although the vectors $`\alpha_k` and the coroots
+$`\alpha_l^\vee` are not.
 
-This realization is the one through which the affine Weyl group is identified with the Weyl group
-of a realization, and hence shown to be a Coxeter group
-(`RootPairing.Base.affineWeylCoxeterSystem`).
+This realization is the one through which the affine Weyl group is identified with the Weyl group of
+a realization, and hence shown to be a Coxeter group
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Affine.Coxeter")}`RootPairing.Base.affineWeylCoxeterSystem`).
 
 ## Main definitions
 
-* `RootPairing.Base.affineRealization`: a realization of the affine Cartan matrix on `M × R × R`.
+* {forward}`RootPairing.Base.affineRealization`: a realization of the affine Cartan matrix on
+  $`M \times R \times R`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §1.1.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §1.1.
 -/
 
 public section
@@ -51,14 +57,15 @@ variable [Field R] [Module R M] [Module R N]
 variable [CharZero R] {P : RootPairing ι R M N} [P.IsCrystallographic] [Finite ι] [Nonempty ι]
   (b : P.Base)
 
-/-- **The affine realization of a base.** A realization of the affine Cartan matrix
-`RootPairing.Base.affineCartanMatrix` on `H = M × R × R`. In the convention of
-`TauCeti.CartanRealization`, where the matrix entry `A k l` is the value of the root at `l` on the
-coroot at `k`, the coroot at a node `k` is the affine simple root `aₖ = αₖ + aₖ(0)`, homogenized
-as `(αₖ, aₖ(0), 0)`, and the root at `l` is the coroot `αₗ^∨` (with `α₀^∨ = -θ^∨`), as the
-functional `(m, s, t) ↦ ⟨m, αₗ^∨⟩ + aₗ(0) t`. The last coordinate makes the roots linearly
-independent although the coroots `αₗ^∨` are not, and the middle one does the same for the
-coroots. -/
+/-- *The affine realization of a base.* A realization of the affine Cartan matrix
+{name}`RootPairing.Base.affineCartanMatrix` on $`H = M \times R \times R`. In the convention of
+{name}`TauCeti.CartanRealization`, where the matrix entry $`A(k, l)` is the value of the root at
+$`l` on the coroot at $`k`, the coroot at a node $`k` is the affine simple root
+$`a_k = \alpha_k + a_k(0)`, homogenized as $`(\alpha_k, a_k(0), 0)`, and the root at $`l` is the
+coroot $`\alpha_l^\vee` (with $`\alpha_0^\vee = -\theta^\vee`), as the functional
+$`(m, s, t) \mapsto \langle m, \alpha_l^\vee \rangle + a_l(0)\, t`. The last coordinate makes the
+roots linearly independent although the coroots $`\alpha_l^\vee` are not, and the middle one does
+the same for the coroots. -/
 noncomputable def affineRealization :
     CartanRealization (b.affineCartanMatrix.map (Int.cast : ℤ → R)) (M × R × R) where
   coroot k := (P.root (b.affineSimpleRootIndex k), b.affineSimpleRoot k 0, 0)

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening a split coordinate kernel
@@ -24,11 +27,12 @@ namespace LinearMap
 
 variable {B : Type*} [CommRing B] {N q : ℕ}
 
-/-- The automorphism behind `exists_linearEquiv_forall_eq_zero_iff`, built from bijections
-`τ : Sᶜ ≃ Fin q` and `ρ : S ≃ Tᶜ`, where `T` contains the coordinates `σ i` and `ρ` fixes the
-coordinates in `U`. With the section `s u = ∑ uᵢ e_(σ i)` of `ψ` and the projection `π = 1 - s ψ`
-onto `ker ψ`, the automorphism has coordinates `ψ v (τ i)` for `i ∉ S` and `π v (ρ i)` for
-`i ∈ S`. -/
+/-- The automorphism behind {forward}`exists_linearEquiv_forall_eq_zero_iff`, built from bijections
+$`\tau : S^c \simeq \operatorname{Fin} q` and $`\rho : S \simeq T^c`, where {lean}`T` contains the
+coordinates $`\sigma i` and {lean}`ρ` fixes the coordinates in {lean}`U`. With the section
+$`s(u) = \sum_i u_i e_{\sigma(i)}` of {lean}`ψ` and the projection $`\pi = 1 - s \psi` onto
+{lean}`ker ψ`, the automorphism has coordinates $`\psi(v)(\tau(i))` for $`i \notin S` and
+$`\pi(v)(\rho(i))` for $`i \in S`. -/
 private theorem exists_linearEquiv_forall_eq_zero_iff_of_equiv {S T U : Finset (Fin N)}
     (hUS : U ⊆ S) (σ : Fin q → Fin N) (hσ : ∀ l, σ l ∈ T) (τ : {i // i ∉ S} ≃ Fin q)
     (ρ : {i // i ∈ S} ≃ ↥(Tᶜ)) (hρ : ∀ i (hi : i ∈ U), (ρ ⟨i, hUS hi⟩ : Fin N) = i)
@@ -83,11 +87,12 @@ private theorem exists_linearEquiv_forall_eq_zero_iff_of_equiv {S T U : Finset (
         rw [Pi.single_eq_of_ne hρi, Pi.single_eq_of_ne hij]
     · rw [hψU j hj, Pi.zero_apply, Pi.single_eq_of_ne fun h : i = j ↦ hi (h ▸ hUS hj)]
 
-/-- **The linear algebra of a chart.** Let `ψ : Bᴺ → B^q` be a linear map sending the standard
-basis vectors `e_(σ i)` to the standard basis vectors `e_i`, and let `S` be a set of coordinates
-whose complement has `q` elements. Let `U ⊆ S` be a set of coordinates with `e_j ∈ ker ψ` for
-`j ∈ U`. Then some automorphism `k` of `Bᴺ` carries the kernel of
-`ψ` onto the coordinate subspace of the vectors supported on `S`, and fixes `e_j` for `j ∈ U`. -/
+/-- *The linear algebra of a chart.* Let $`\psi : B^N \to B^q` be a linear map sending the standard
+basis vectors $`e_{\sigma i}` to the standard basis vectors $`e_i`, and let {lean}`S` be a set of
+coordinates whose complement has {lean}`q` elements. Let $`U \subseteq S` be a set of coordinates
+with $`e_j \in \ker \psi` for $`j \in U`. Then some automorphism $`k` of $`B^N` carries the kernel
+of {lean}`ψ` onto the coordinate subspace of the vectors supported on {lean}`S`, and fixes $`e_j`
+for $`j \in U`. -/
 theorem exists_linearEquiv_forall_eq_zero_iff (S U : Finset (Fin N)) (hUS : U ⊆ S)
     (hq : Sᶜ.card = q) (σ : Fin q → Fin N)
     (ψ : (Fin N → B) →ₗ[B] (Fin q → B)) (hψ : ∀ i, ψ (Pi.single (σ i) 1) = Pi.single i 1)

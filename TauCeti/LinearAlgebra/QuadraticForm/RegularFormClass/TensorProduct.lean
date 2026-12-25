@@ -9,37 +9,41 @@ public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
 
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of regular-form classes
 
-The tensor product of diagonal forms is diagonal: if `p` has weights `a i` and `q` has weights
-`b j`, their tensor product has weights `a i * b j`. This file packages that operation on
-`TauCeti.RegularFormPresentation`, proves that it presents Mathlib's
-`QuadraticForm.tmul`, and descends it to isometry classes.
+The tensor product of diagonal forms is diagonal: if $`p` has weights $`a(i)` and $`q` has weights
+$`b(j)`, their tensor product has weights $`a(i) \cdot b(j)`. This file packages that operation on
+{name}`TauCeti.RegularFormPresentation`, proves that it presents Mathlib's
+{name}`QuadraticForm.tmul`, and descends it to isometry classes.
 
-Tensor product makes `TauCeti.RegularFormClass K` a commutative monoid. Together with the
-orthogonal-sum structure from `TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic`, this
-is the multiplicative half of the semiring whose additive group completion underlies the
-Witt--Grothendieck ring.
+Tensor product makes {name}`TauCeti.RegularFormClass` over $`K` a commutative monoid. Together with
+the orthogonal-sum structure from
+{module}`TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic`, this is the multiplicative
+half of the semiring whose additive group completion underlies the Witt--Grothendieck ring.
 
 ## Main definitions
 
-* `TauCeti.RegularFormPresentation.tmul`: the diagonal presentation of a tensor product.
-* `TauCeti.presentedFormTensorIsometryEquiv`: its comparison with `QuadraticForm.tmul`.
+* {forward}`TauCeti.RegularFormPresentation.tmul`: the diagonal presentation of a tensor product.
+* {forward}`TauCeti.presentedFormTensorIsometryEquiv`: its comparison with
+  {name}`QuadraticForm.tmul`.
 
 ## Main results
 
-* `TauCeti.RegularFormPresentation.prod_tmul`: the weight product of a tensor presentation.
-* `TauCeti.RegularFormClass.mk_mul_mk`: multiplication computes by tensoring presentations.
-* `TauCeti.formClass_tmul`: the class of a tensor product is the product of the classes.
-* `TauCeti.formClass_smul`: the class of a scalar multiple by a unit is a product with a
+* {forward}`TauCeti.RegularFormPresentation.prod_tmul`: the weight product of a tensor presentation.
+* {forward}`TauCeti.RegularFormClass.mk_mul_mk`: multiplication computes by tensoring presentations.
+* {forward}`TauCeti.formClass_tmul`: the class of a tensor product is the product of the classes.
+* {forward}`TauCeti.formClass_smul`: the class of a scalar multiple by a unit is a product with a
   rank-one class.
-* `TauCeti.RegularFormClass.rank_mul`: rank is multiplicative.
+* {forward}`TauCeti.RegularFormClass.rank_mul`: rank is multiplicative.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §1.
 -/
 
 public section
@@ -341,7 +345,8 @@ theorem RegularFormClass.mk_rankOne_one :
   exact congrArg (Quotient.mk (regularFormSetoid K))
     (RegularFormPresentation.ext RegularFormPresentation.fst_one.symm fun _ => by simp)
 
-/-- The tensor product of rank-one classes: `⟨a⟩ ⊗ ⟨b⟩ = ⟨ab⟩`. -/
+/-- The tensor product of rank-one classes:
+$`\langle a\rangle \otimes \langle b\rangle = \langle ab\rangle`. -/
 theorem RegularFormClass.mk_rankOne_mul_mk_rankOne (a b : Kˣ) :
     Quotient.mk (regularFormSetoid K) (⟨1, fun _ => a⟩ : RegularFormPresentation K) *
         Quotient.mk (regularFormSetoid K) ⟨1, fun _ => b⟩ =
@@ -412,8 +417,8 @@ theorem formClass_tmul (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     formClass_mk _ _ (p.tmul q)
       ((hp.tmul hq).trans (equivalent_presentedForm_tmul p q).symm)]
 
-/-- The class of the scalar multiple `a • Q` of a regular form by a unit `a` is the product of
-the class of `Q` with the rank-one class `⟨a⟩`. -/
+/-- The class of the scalar multiple $`a \cdot Q` of a regular form by a unit {lean}`a` is the
+product of the class of {lean}`Q` with the rank-one class $`\langle a\rangle`. -/
 theorem formClass_smul (a : Kˣ) (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     formClass ((a : K) • Q) ((QuadraticMap.nondegenerate_smul_iff a.isUnit Q).mpr hQ) =
       Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * formClass Q hQ := by

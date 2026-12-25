@@ -9,69 +9,82 @@ public import TauCeti.Analysis.MvPolynomial.Jacobian
 public import TauCeti.LinearAlgebra.Projectivization.ZeroLocus
 
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The K3 cover of an Enriques surface by three diagonal quadrics
 
-Write `tᵢ = i + 1` for `i : Fin 6`. The three diagonal quadrics
+Write $`t_i = i + 1` for {forward_lean (ns := TauCeti)}`(i : Fin 6)`. The three diagonal quadrics
 
-`qⱼ(z) = ∑ᵢ tᵢ ^ j zᵢ²`, `j = 0, 1, 2`
+$`q_j(z) = \sum_i t_i^j z_i^2`, $`j = 0, 1, 2`
 
-(`TauCeti.enriquesQuadric`) cut out a surface `Y ⊆ ℂℙ⁵`, the common zero locus
-`TauCeti.enriquesZeroSet` in native complex projective space. The linear sign change `σ` negating
-the first three coordinates (`TauCeti.enriquesInvolutionLinear`) preserves each quadric, so its
-projectivization (`TauCeti.enriquesProjectiveInvolution`) is an involution of `ℂℙ⁵` mapping `Y` to
-itself. This is the classical model of the K3 cover of an Enriques surface, the quotient of `Y` by
-this involution. This file proves the two polynomial facts on which that construction rests.
+({forward}`TauCeti.enriquesQuadric`) cut out a surface $`Y \subseteq \mathbb{C}\mathbb{P}^5`, the
+common zero locus {forward}`TauCeti.enriquesZeroSet` in native complex projective space. The linear
+sign change $`\sigma` negating the first three coordinates
+({forward}`TauCeti.enriquesInvolutionLinear`) preserves each quadric, so its projectivization
+({forward}`TauCeti.enriquesProjectiveInvolution`) is an involution of $`\mathbb{C}\mathbb{P}^5`
+mapping $`Y` to itself. This is the classical model of the K3 cover of an Enriques surface, the
+quotient of $`Y` by this involution. This file proves the two polynomial facts on which that
+construction rests.
 
-* **Regularity**: at every nonzero common zero `v` of the three quadrics the cone Jacobian, with
-  rows `(2 tᵢ ^ j vᵢ)ᵢ`, is surjective (`TauCeti.mulVec_surjective_jacobiMatrixAt_enriquesQuadric`
-  and `TauCeti.enriquesQuadricJacobian_surjective`). This is the smoothness hypothesis under which
-  `TauCeti.complexProjectiveZeroLocusChartedSpace` makes `Y` a complex surface.
-* **Freeness**: the projective involution has no fixed point on `Y`
-  (`TauCeti.enriquesProjectiveInvolution_no_fixed_point`).
+* *Regularity*: at every nonzero common zero $`v` of the three quadrics the cone Jacobian, with rows
+  $`(2 t_i^j v_i)_i`, is surjective
+  ({forward}`TauCeti.mulVec_surjective_jacobiMatrixAt_enriquesQuadric` and
+  {forward}`TauCeti.enriquesQuadricJacobian_surjective`). This is the smoothness hypothesis under
+  which
+  {name (scope := "TauCeti.Geometry.Manifold.Projectivization.ZeroLocus")}`TauCeti.complexProjectiveZeroLocusChartedSpace`
+  makes $`Y` a complex surface.
+* *Freeness*: the projective involution has no fixed point on $`Y`
+  ({forward}`TauCeti.enriquesProjectiveInvolution_no_fixed_point`).
 
-Both follow from one observation: a common zero `v` with at most three nonzero coordinates is
-zero (`TauCeti.eq_zero_of_forall_eval_enriquesQuadric_eq_zero_of_card_le_three`). Indeed the
-squares `vᵢ²` of its coordinates on a set `s` of at most three indices satisfy
-`∑_{i ∈ s} tᵢ ^ j vᵢ² = 0` for `j < #s`, a Vandermonde system with distinct nodes `tᵢ` and hence
-only the trivial solution
-(`TauCeti.exists_lt_card_sum_mul_pow_ne_zero`). So a nonzero common zero has at least four nonzero
-coordinates. Three of them have distinct nodes, so the corresponding columns
-`2 vᵢ (1, tᵢ, tᵢ²)` of the Jacobian are independent and the Jacobian is onto. A line fixed by the
-sign change lies in one of its two eigenspaces, each spanned by three coordinate vectors, so it
-cannot meet `Y`.
+Both follow from one observation: a common zero $`v` with at most three nonzero coordinates is zero
+({forward}`TauCeti.eq_zero_of_forall_eval_enriquesQuadric_eq_zero_of_card_le_three`). Indeed the
+squares $`v_i^2` of its coordinates on a set $`s` of at most three indices satisfy
+$`\sum_{i \in s} t_i^j v_i^2 = 0` for $`j < \#s`, a Vandermonde system with distinct nodes $`t_i`
+and hence only the trivial solution ({name}`TauCeti.exists_lt_card_sum_mul_pow_ne_zero`). So a
+nonzero common zero has at least four nonzero coordinates. Three of them have distinct nodes, so the
+corresponding columns $`2 v_i (1, t_i, t_i^2)` of the Jacobian are independent and the Jacobian is
+onto. A line fixed by the sign change lies in one of its two eigenspaces, each spanned by three
+coordinate vectors, so it cannot meet $`Y`.
 
 The equations cannot be dropped from these statements. The class of the first coordinate vector
-`e₀` is fixed by the involution, but the quadrics take the values `(1, 1, 1)` there, so it does not
-lie on `Y`; the Jacobian at `e₀` has rank one, so its surjectivity uses the equations.
+$`e_0` is fixed by the involution, but the quadrics take the values $`(1, 1, 1)` there, so it does
+not lie on $`Y`; the Jacobian at $`e_0` has rank one, so its surjectivity uses the equations.
 
 ## Main definitions
 
-* `TauCeti.enriquesQuadric`: the quadric `∑ᵢ (i + 1) ^ j zᵢ²`, for `j : Fin 3`.
-* `TauCeti.enriquesZeroSet`: their common zero locus in `ℙ ℂ (Fin 6 → ℂ)`.
-* `TauCeti.enriquesInvolutionLinear`: the linear involution negating the first three coordinates.
-* `TauCeti.enriquesProjectiveInvolution`: the induced involution of `ℙ ℂ (Fin 6 → ℂ)`.
+* {forward}`TauCeti.enriquesQuadric`: the quadric $`\sum_i (i + 1)^j z_i^2`, for
+  {forward_lean (ns := TauCeti)}`(j : Fin 3)`.
+* {forward}`TauCeti.enriquesZeroSet`: their common zero locus in
+  $`\mathbb{P}(\operatorname{Fin}(6) \to \mathbb{C})`.
+* {forward}`TauCeti.enriquesInvolutionLinear`: the linear involution negating the first three
+  coordinates.
+* {forward}`TauCeti.enriquesProjectiveInvolution`: the induced involution of
+  $`\mathbb{P}(\operatorname{Fin}(6) \to \mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.mk_mem_enriquesZeroSet_iff`: a nonzero vector spans a line of `Y` exactly when it is a
-  common zero of the three quadrics.
-* `TauCeti.eq_zero_of_forall_eval_enriquesQuadric_eq_zero_of_card_le_three`: a common zero
+* {forward}`TauCeti.mk_mem_enriquesZeroSet_iff`: a nonzero vector spans a line of $`Y` exactly when
+  it is a common zero of the three quadrics.
+* {forward}`TauCeti.eq_zero_of_forall_eval_enriquesQuadric_eq_zero_of_card_le_three`: a common zero
   supported on at most three coordinates is zero.
-* `TauCeti.mulVec_surjective_jacobiMatrixAt_enriquesQuadric` and
-  `TauCeti.enriquesQuadricJacobian_surjective`: the cone Jacobian is onto away from the vertex of
-  the cone.
-* `TauCeti.mulVec_surjective_jacobiMatrixAt_rep_of_mem_enriquesZeroSet`: the same at the chosen
-  representative of every point of `Y`, the form in which the zero-locus atlas consumes it.
-* `TauCeti.enriquesProjectiveInvolution_involutive` and
-  `TauCeti.mapsTo_enriquesProjectiveInvolution`: the sign change is an involution preserving `Y`.
-* `TauCeti.enriquesProjectiveInvolution_no_fixed_point`: it acts on `Y` without fixed points.
+* {forward}`TauCeti.mulVec_surjective_jacobiMatrixAt_enriquesQuadric` and
+  {forward}`TauCeti.enriquesQuadricJacobian_surjective`: the cone Jacobian is onto away from the
+  vertex of the cone.
+* {forward}`TauCeti.mulVec_surjective_jacobiMatrixAt_rep_of_mem_enriquesZeroSet`: the same at the
+  chosen representative of every point of $`Y`, the form in which the zero-locus atlas consumes it.
+* {forward}`TauCeti.enriquesProjectiveInvolution_involutive` and
+  {forward}`TauCeti.mapsTo_enriquesProjectiveInvolution`: the sign change is an involution
+  preserving $`Y`.
+* {forward}`TauCeti.enriquesProjectiveInvolution_no_fixed_point`: it acts on $`Y` without fixed
+  points.
 
 ## References
 
-* I. Dolgachev, *A brief introduction to Enriques surfaces*, arXiv:1412.7744v2, §3, pp. 8–9
-  (the K3 cover of an Enriques surface as an intersection of three quadrics in `ℙ⁵` invariant
+* I. Dolgachev, _A brief introduction to Enriques surfaces_, arXiv:1412.7744v2, §3, pp. 8–9 (the K3
+  cover of an Enriques surface as an intersection of three quadrics in $`\mathbb{P}^5` invariant
   under the change of sign of three coordinates).
 -/
 
@@ -84,31 +97,31 @@ namespace TauCeti
 
 /-! ### The three quadrics -/
 
-/-- **The quadrics of the Enriques K3 cover**: `qⱼ = ∑ᵢ (i + 1) ^ j Xᵢ²` for `j = 0, 1, 2`, the
+/-- *The quadrics of the Enriques K3 cover*: $`q_j = \sum_i (i + 1)^j X_i^2` for $`j = 0, 1, 2`, the
 diagonal quadrics in six variables whose coefficient vectors are the rows of the Vandermonde
-matrix of the nodes `1, …, 6`. -/
+matrix of the nodes $`1, \ldots, 6`. -/
 noncomputable def enriquesQuadric (j : Fin 3) : MvPolynomial (Fin 6) ℂ :=
   ∑ i : Fin 6, ((i.val + 1 : ℂ) ^ j.val) • X i ^ 2
 
-/-- The value of the quadric `qⱼ` at a vector `v` is `∑ᵢ (i + 1) ^ j vᵢ²`. -/
+/-- The value of the quadric $`q_j` at a vector {lean}`v` is $`\sum_i (i + 1)^j v_i^2`. -/
 @[simp]
 theorem eval_enriquesQuadric (v : Fin 6 → ℂ) (j : Fin 3) :
     eval v (enriquesQuadric j) = ∑ i : Fin 6, ((i.val + 1 : ℂ) ^ j.val) * v i ^ 2 := by
   simp [enriquesQuadric]
 
-/-- Each quadric `qⱼ` is homogeneous of degree two. -/
+/-- Each quadric $`q_j` is homogeneous of degree two. -/
 theorem isHomogeneous_enriquesQuadric (j : Fin 3) : (enriquesQuadric j).IsHomogeneous 2 :=
   IsHomogeneous.sum _ _ _ fun i _ ↦ by
     rw [smul_eq_C_mul]
     exact ((isHomogeneous_X ℂ i).pow 2).C_mul _
 
-/-- Rescaling a vector by `c` rescales the value of each quadric by `c²`. -/
+/-- Rescaling a vector by {lean}`c` rescales the value of each quadric by $`c^2`. -/
 theorem eval_smul_enriquesQuadric (c : ℂ) (v : Fin 6 → ℂ) (j : Fin 3) :
     eval (c • v) (enriquesQuadric j) = c ^ 2 * eval v (enriquesQuadric j) :=
   (isHomogeneous_enriquesQuadric j).eval_smul c v
 
 /-- The partial derivatives of the quadrics, the entries of their cone Jacobian:
-`∂qⱼ/∂zᵢ (v) = (i + 1) ^ j (2 vᵢ)`. -/
+$`\partial q_j/\partial z_i (v) = (i + 1)^j (2 v_i)`. -/
 @[simp]
 theorem eval_pderiv_enriquesQuadric (v : Fin 6 → ℂ) (j : Fin 3) (i : Fin 6) :
     eval v (pderiv i (enriquesQuadric j)) = (i.val + 1 : ℂ) ^ j.val * (2 * v i) := by
@@ -116,9 +129,9 @@ theorem eval_pderiv_enriquesQuadric (v : Fin 6 → ℂ) (j : Fin 3) (i : Fin 6) 
 
 /-! ### The zero set -/
 
-/-- **The Enriques K3 cover**: the common zero locus of the three quadrics `enriquesQuadric` in
-complex projective five-space, the set of lines in `ℂ⁶` on every vector of which all three
-quadrics vanish. -/
+/-- *The Enriques K3 cover*: the common zero locus of the three quadrics {name}`enriquesQuadric` in
+complex projective five-space, the set of lines in $`\mathbb{C}^6` on every vector of which all
+three quadrics vanish. -/
 noncomputable def enriquesZeroSet : Set (ℙ ℂ (Fin 6 → ℂ)) :=
   complexProjectiveZeroLocus enriquesQuadric
 
@@ -133,8 +146,8 @@ theorem mem_enriquesZeroSet {L : ℙ ℂ (Fin 6 → ℂ)} :
   rw [enriquesZeroSet_eq, mem_complexProjectiveZeroLocus]
   exact ⟨fun h v hv j ↦ h j v hv, fun h j v hv ↦ h v hv j⟩
 
-/-- The line spanned by a nonzero vector `v` belongs to the Enriques K3 cover exactly when `v` is a
-common zero of the three quadrics. -/
+/-- The line spanned by a nonzero vector {lean}`v` belongs to the Enriques K3 cover exactly when
+{lean}`v` is a common zero of the three quadrics. -/
 theorem mk_mem_enriquesZeroSet_iff (v : Fin 6 → ℂ) (hv : v ≠ 0) :
     Projectivization.mk ℂ v hv ∈ enriquesZeroSet ↔ ∀ j, eval v (enriquesQuadric j) = 0 :=
   complexProjectiveZeroLocus_mk_iff isHomogeneous_enriquesQuadric v hv
@@ -144,13 +157,14 @@ theorem mem_enriquesZeroSet_iff_eval_rep (L : ℙ ℂ (Fin 6 → ℂ)) :
     L ∈ enriquesZeroSet ↔ ∀ j, eval L.rep (enriquesQuadric j) = 0 :=
   mem_complexProjectiveZeroLocus_iff_eval_rep isHomogeneous_enriquesQuadric L
 
-/-- The nodes `i ↦ i + 1` of the quadrics are distinct. -/
+/-- The nodes $`i \mapsto i + 1` of the quadrics are distinct. -/
 private theorem enriquesNode_injective : Function.Injective fun i : Fin 6 ↦ (i.val + 1 : ℂ) :=
   (add_left_injective 1).comp (Nat.cast_injective.comp Fin.val_injective)
 
-/-- **Common zeros with small support vanish.** A common zero of the three quadrics whose nonzero
-coordinates lie in a set `s` of at most three indices is zero: the squares of its coordinates
-solve the Vandermonde system `∑_{i ∈ s} (i + 1) ^ j vᵢ² = 0`, `j < #s`, with distinct nodes. -/
+/-- *Common zeros with small support vanish.* A common zero of the three quadrics whose nonzero
+coordinates lie in a set {lean}`s` of at most three indices is zero: the squares of its coordinates
+solve the Vandermonde system $`\sum_{i \in s} (i + 1)^j v_i^2 = 0`, {forward_lean}`j < #s`, with
+distinct nodes. -/
 theorem eq_zero_of_forall_eval_enriquesQuadric_eq_zero_of_card_le_three {v : Fin 6 → ℂ}
     (hv : ∀ j, eval v (enriquesQuadric j) = 0) {s : Finset (Fin 6)} (hs : #s ≤ 3)
     (hvs : ∀ i ∉ s, v i = 0) : v = 0 := by
@@ -174,8 +188,8 @@ theorem four_le_card_filter_ne_zero_of_forall_eval_enriquesQuadric_eq_zero {v : 
 
 /-! ### Regularity -/
 
-/-- **The Enriques K3 cover is smooth: the cone Jacobian is onto.** At every nonzero common zero
-`v` of the three quadrics, the Jacobian matrix `(2 (i + 1) ^ j vᵢ)` has rank three. -/
+/-- *The Enriques K3 cover is smooth: the cone Jacobian is onto.* At every nonzero common zero
+{lean}`v` of the three quadrics, the Jacobian matrix $`(2 (i + 1)^j v_i)` has rank three. -/
 theorem mulVec_surjective_jacobiMatrixAt_enriquesQuadric {v : Fin 6 → ℂ} (hv0 : v ≠ 0)
     (hv : ∀ j, eval v (enriquesQuadric j) = 0) :
     (jacobiMatrixAt enriquesQuadric v).mulVec.Surjective := by
@@ -199,9 +213,10 @@ theorem mulVec_surjective_jacobiMatrixAt_enriquesQuadric {v : Fin 6 → ℂ} (hv
     exact sum_congr rfl fun j _ ↦ by ring
   exact (mul_eq_zero.mp h').resolve_left (mul_ne_zero two_ne_zero (hve k))
 
-/-- **Regularity in derivative form.** At every nonzero common zero `v` of the three quadrics, the
-derivative of the map `w ↦ (q₀(w), q₁(w), q₂(w))` from `ℂ⁶` to `ℂ³` is surjective. The equations
-are needed: at the first coordinate vector the derivative has rank one. -/
+/-- *Regularity in derivative form.* At every nonzero common zero {lean}`v` of the three quadrics,
+the derivative of the map $`w \mapsto (q_0(w), q_1(w), q_2(w))` from $`\mathbb{C}^6` to
+$`\mathbb{C}^3` is surjective. The equations are needed: at the first coordinate vector the
+derivative has rank one. -/
 theorem enriquesQuadricJacobian_surjective (v : Fin 6 → ℂ) (hv : v ≠ 0)
     (hz : ∀ j : Fin 3, eval v (enriquesQuadric j) = 0) :
     Function.Surjective
@@ -219,7 +234,7 @@ theorem mulVec_surjective_jacobiMatrixAt_rep_of_mem_enriquesZeroSet {L : ℙ ℂ
 
 /-! ### The sign involution -/
 
-/-- **The Enriques sign change**: the linear involution of `ℂ⁶` negating the first three
+/-- *The Enriques sign change*: the linear involution of $`\mathbb{C}^6` negating the first three
 coordinates and fixing the last three. -/
 def enriquesInvolutionLinear : (Fin 6 → ℂ) ≃ₗ[ℂ] (Fin 6 → ℂ) where
   toFun v i := if i.val < 3 then -v i else v i
@@ -252,8 +267,8 @@ theorem eval_enriquesInvolutionLinear_enriquesQuadric (v : Fin 6 → ℂ) (j : F
   simp only [eval_enriquesQuadric, enriquesInvolutionLinear_apply]
   exact sum_congr rfl fun i _ ↦ by split_ifs <;> simp
 
-/-- **The Enriques involution** of complex projective five-space: the projectivization of the sign
-change `enriquesInvolutionLinear`. -/
+/-- *The Enriques involution* of complex projective five-space: the projectivization of the sign
+change {name}`enriquesInvolutionLinear`. -/
 noncomputable def enriquesProjectiveInvolution :
     ℙ ℂ (Fin 6 → ℂ) → ℙ ℂ (Fin 6 → ℂ) :=
   Projectivization.map enriquesInvolutionLinear.toLinearMap enriquesInvolutionLinear.injective
@@ -285,7 +300,7 @@ theorem mapsTo_enriquesProjectiveInvolution :
     rw [enriquesProjectiveInvolution_mk, mk_mem_enriquesZeroSet_iff]
     simpa only [eval_enriquesInvolutionLinear_enriquesQuadric, mk_mem_enriquesZeroSet_iff] using hL
 
-/-- **The Enriques involution acts freely on the K3 cover.** A line fixed by the sign change lies
+/-- *The Enriques involution acts freely on the K3 cover.* A line fixed by the sign change lies
 in one of its two eigenspaces, each spanned by three coordinate vectors, and the only common zero
 of the three quadrics supported on three coordinates is zero. -/
 theorem enriquesProjectiveInvolution_no_fixed_point

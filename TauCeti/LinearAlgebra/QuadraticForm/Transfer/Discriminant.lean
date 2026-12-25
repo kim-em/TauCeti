@@ -9,17 +9,20 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Class
 public import TauCeti.RingTheory.Norm.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of a transferred line
 
-Let `L/K` be a finite extension and `s : L → K` a `K`-linear functional. The Scharlau transfer
-of the line `⟨a⟩` over `L` is the form `x ↦ s(a x²)` on `L` regarded as a `K`-space, with Gram
-matrix `(s(a bᵢ bⱼ))ᵢⱼ` in a basis `b`. Since `s(a bᵢ bⱼ) = s(bᵢ · a bⱼ)`, that matrix is the
-Gram matrix of `s_*⟨1⟩` multiplied by the matrix of multiplication by `a`, whose determinant is
-the norm of `a`. Hence
+Let $`L/K` be a finite extension and $`s : L \to K` a $`K`-linear functional. The Scharlau transfer
+of the line $`\langle a\rangle` over $`L` is the form $`x \mapsto s(a x^2)` on $`L` regarded as a
+$`K`-space, with Gram matrix $`(s(a b_i b_j))_{ij}` in a basis $`b`. Since
+$`s(a b_i b_j) = s(b_i \cdot a b_j)`, that matrix is the Gram matrix of $`s_*\langle 1\rangle`
+multiplied by the matrix of multiplication by $`a`, whose determinant is the norm of $`a`. Hence
 
-```text
+```
 d(s_*⟨a⟩) = d(s_*⟨1⟩) · N_{L/K}(a)   modulo squares.
 ```
 
@@ -28,16 +31,16 @@ Stiefel–Whitney formula for the transfer.
 
 ## Main results
 
-* `QuadraticMap.discr_scharlauTransfer_smul_sq`: the Gram determinant of `s_*⟨a⟩` in any basis
-  is `N_{L/K}(a)` times that of `s_*⟨1⟩`.
-* `TauCeti.discr_formClass_scharlauTransfer_smul_sq`: the discriminant of `s_*⟨a⟩` is that of
-  `s_*⟨1⟩` plus the square class of `N_{L/K}(a)`.
-* `TauCeti.RegularFormClass.discr_scharlauTransfer_mk_rankOne`: the same identity on isometry
-  classes, for the class-level transfer of the class `⟨a⟩`.
+* {forward}`QuadraticMap.discr_scharlauTransfer_smul_sq`: the Gram determinant of
+  $`s_*\langle a\rangle` in any basis is $`N_{L/K}(a)` times that of $`s_*\langle 1\rangle`.
+* {forward}`TauCeti.discr_formClass_scharlauTransfer_smul_sq`: the discriminant of
+  $`s_*\langle a\rangle` is that of $`s_*\langle 1\rangle` plus the square class of $`N_{L/K}(a)`.
+* {forward}`TauCeti.RegularFormClass.discr_scharlauTransfer_mk_rankOne`: the same identity on
+  isometry classes, for the class-level transfer of the class $`\langle a\rangle`.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
   réelles*, Invent. Math. 78 (1984), 223–256, Théorème 2.
 -/
@@ -53,8 +56,9 @@ namespace QuadraticMap
 variable {K L : Type*} [CommRing K] [CommRing L] [Algebra K L] [Invertible (2 : K)]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The Gram determinant of a transferred line**: in any basis of `L` over `K`, the Gram
-determinant of `x ↦ s(a x²)` is `N_{L/K}(a)` times the Gram determinant of `x ↦ s(x²)`. -/
+/-- *The Gram determinant of a transferred line*: in any basis of {lean}`L` over {lean}`K`, the Gram
+determinant of $`x \mapsto s(a x^2)` is $`N_{L/K}(a)` times the Gram determinant of
+$`x \mapsto s(x^2)`. -/
 theorem discr_scharlauTransfer_smul_sq (b : Module.Basis ι K L) (s : L →ₗ[K] K) (a : L) :
     ((a • QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).discr b =
       Algebra.norm K a * ((QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).discr b := by
@@ -93,9 +97,10 @@ namespace TauCeti
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   [Invertible (2 : K)]
 
-/-- **The discriminant of a transferred line**: `d(s_*⟨a⟩) = d(s_*⟨1⟩) + [N_{L/K}(a)]` in the
-additively written square-class group of `K`, for the transferred forms `x ↦ s(a x²)` and
-`x ↦ s(x²)` on `L` regarded as a `K`-space. -/
+/-- *The discriminant of a transferred line*:
+$`d(s_*\langle a\rangle) = d(s_*\langle 1\rangle) + [N_{L/K}(a)]` in the additively written
+square-class group of {lean}`K`, for the transferred forms $`x \mapsto s(a x^2)` and
+$`x \mapsto s(x^2)` on {lean}`L` regarded as a {lean}`K`-space. -/
 theorem discr_formClass_scharlauTransfer_smul_sq (s : L →ₗ[K] K) (a : Lˣ)
     (ha : (((a : L) • QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).Nondegenerate)
     (h1 : ((QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).Nondegenerate) :
@@ -111,8 +116,8 @@ theorem discr_formClass_scharlauTransfer_smul_sq (s : L →ₗ[K] K) (a : Lˣ)
         QuadraticMap.discr_scharlauTransfer_smul_sq]),
     squareClass_mul, add_comm]
 
-/-- The transfer of the class `⟨a⟩` is the class of the transferred form `x ↦ s(a x²)` on `L`
-itself, together with the nondegeneracy of that form. -/
+/-- The transfer of the class $`\langle a\rangle` is the class of the transferred form
+$`x \mapsto s(a x^2)` on {lean}`L` itself, together with the nondegeneracy of that form. -/
 private theorem exists_scharlauTransfer_mk_rankOne_eq_formClass (s : L →ₗ[K] K) (hs : s ≠ 0)
     (a : Lˣ) :
     ∃ h : (((a : L) • QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).Nondegenerate,
@@ -132,8 +137,8 @@ private theorem exists_scharlauTransfer_mk_rankOne_eq_formClass (s : L →ₗ[K]
   rw [RegularFormClass.scharlauTransfer_mk, formClass_eq_iff]
   exact ⟨e.scharlauTransfer s⟩
 
-/-- **The discriminant of the transfer of `⟨a⟩`**: `d(s_*⟨a⟩) = d(s_*⟨1⟩) + [N_{L/K}(a)]` on
-isometry classes. -/
+/-- *The discriminant of the transfer of $`\langle a\rangle`*:
+$`d(s_*\langle a\rangle) = d(s_*\langle 1\rangle) + [N_{L/K}(a)]` on isometry classes. -/
 theorem RegularFormClass.discr_scharlauTransfer_mk_rankOne (s : L →ₗ[K] K) (hs : s ≠ 0)
     (a : Lˣ) :
     discr (scharlauTransfer s hs (Quotient.mk (regularFormSetoid L) ⟨1, fun _ => a⟩)) =

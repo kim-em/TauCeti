@@ -10,26 +10,32 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.QuadraticForm.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal diagonalization of a real quadratic form
 
-The Gram matrix `A` of the polar form `B_Q (x, y) = Q (x + y) - Q x - Q y` of a quadratic form `Q`
-on `R^ι` is symmetric (`QuadraticMap.isHermitian_toMatrix'_polarBilin`). Over `ℝ` the spectral
-theorem then diagonalizes `Q` by an orthogonal change of variables: in the orthonormal eigenbasis
-`U` of `A`, `Q (U x) = ∑ (λᵢ / 2) xᵢ²`, where `λᵢ` are the eigenvalues of `A`
-(`QuadraticMap.comp_mulVecLin_eigenvectorUnitary`). When `B_Q` is nondegenerate no eigenvalue
-vanishes (`QuadraticMap.eigenvalues_toMatrix'_polarBilin_ne_zero`), so `Q` is orthogonally
-equivalent to a diagonal form with nonzero coefficients
-(`QuadraticMap.exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares`).
+The Gram matrix $`A` of the polar form $`B_Q (x, y) = Q (x + y) - Q x - Q y` of a quadratic form
+$`Q` on $`R^{\iota}` is symmetric ({name}`QuadraticMap.isHermitian_toMatrix'_polarBilin`). Over
+$`\mathbb{R}` the spectral theorem then diagonalizes $`Q` by an orthogonal change of variables: in
+the orthonormal eigenbasis $`U` of $`A`, $`Q(U x) = \sum_i (\lambda_i / 2) x_i^2`, where
+$`\lambda_i` are the eigenvalues of $`A`
+({forward}`QuadraticMap.comp_mulVecLin_eigenvectorUnitary`). When $`B_Q` is nondegenerate no
+eigenvalue vanishes ({forward}`QuadraticMap.eigenvalues_toMatrix'_polarBilin_ne_zero`), so $`Q` is
+orthogonally equivalent to a diagonal form with nonzero coefficients
+({forward}`QuadraticMap.exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares`).
 
 ## Main results
 
-* `QuadraticMap.comp_mulVecLin_eigenvectorUnitary`: `Q (U x) = ∑ (λᵢ / 2) xᵢ²`.
-* `QuadraticMap.eigenvalues_toMatrix'_polarBilin_ne_zero`: for nondegenerate `B_Q`, no eigenvalue
-  of `A` is zero.
-* `QuadraticMap.exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares`: a nondegenerate
-  real form becomes `∑ wᵢ xᵢ²`, with every `wᵢ ≠ 0`, after an orthogonal change of variables.
+* {forward}`QuadraticMap.comp_mulVecLin_eigenvectorUnitary`:
+  $`Q(U x) = \sum_i (\lambda_i / 2) x_i^2`.
+* {forward}`QuadraticMap.eigenvalues_toMatrix'_polarBilin_ne_zero`: for nondegenerate $`B_Q`, no
+  eigenvalue of $`A` is zero.
+* {forward}`QuadraticMap.exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares`: a
+  nondegenerate real form becomes $`\sum_i w_i x_i^2`, with every $`w_i \ne 0`, after an orthogonal
+  change of variables.
 -/
 
 public section
@@ -40,9 +46,9 @@ namespace QuadraticMap
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Orthogonal diagonalization of a real quadratic form.** If `A` is the (symmetric) Gram matrix
-of the polar form of a real quadratic form `Q`, then in the orthonormal eigenbasis of `A`,
-`Q (U x) = ∑ (λᵢ / 2) xᵢ²`, where `λᵢ` are the eigenvalues of `A`. -/
+/-- *Orthogonal diagonalization of a real quadratic form.* If $`A` is the (symmetric) Gram matrix
+of the polar form of a real quadratic form {lean}`Q`, then in the orthonormal eigenbasis of $`A`,
+$`Q(U x) = \sum_i (\lambda_i / 2) x_i^2`, where $`\lambda_i` are the eigenvalues of $`A`. -/
 theorem comp_mulVecLin_eigenvectorUnitary (Q : QuadraticMap ℝ (ι → ℝ) ℝ)
     (hA : (LinearMap.BilinForm.toMatrix' (polarBilin Q)).IsHermitian) :
     Q.comp (hA.eigenvectorUnitary : Matrix ι ι ℝ).mulVecLin =
@@ -67,7 +73,7 @@ theorem comp_mulVecLin_eigenvectorUnitary (Q : QuadraticMap ℝ (ι → ℝ) ℝ
   simp only [Matrix.mulVec_diagonal, smul_eq_mul]
   ring
 
-/-- If the polar form of a real quadratic form `Q` is nondegenerate, no eigenvalue of its Gram
+/-- If the polar form of a real quadratic form {lean}`Q` is nondegenerate, no eigenvalue of its Gram
 matrix vanishes. -/
 theorem eigenvalues_toMatrix'_polarBilin_ne_zero {Q : QuadraticMap ℝ (ι → ℝ) ℝ}
     (hQ : (polarBilin Q).Nondegenerate) (i : ι) :
@@ -76,9 +82,9 @@ theorem eigenvalues_toMatrix'_polarBilin_ne_zero {Q : QuadraticMap ℝ (ι → �
   rw [(isHermitian_toMatrix'_polarBilin Q).det_eq_prod_eigenvalues] at hdet
   simpa using Finset.prod_ne_zero_iff.mp hdet i (Finset.mem_univ i)
 
-/-- A real quadratic form with nondegenerate polar form becomes a diagonal form `∑ wᵢ xᵢ²` with no
-zero coefficient after an orthogonal change of variables: take for `U` the orthonormal eigenbasis
-of the polar Gram matrix and `wᵢ = λᵢ / 2`. -/
+/-- A real quadratic form with nondegenerate polar form becomes a diagonal form $`\sum_i w_i x_i^2`
+with no zero coefficient after an orthogonal change of variables: take for $`U` the orthonormal
+eigenbasis of the polar Gram matrix and $`w_i = \lambda_i / 2`. -/
 theorem exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares
     {Q : QuadraticMap ℝ (ι → ℝ) ℝ} (hQ : (polarBilin Q).Nondegenerate) :
     ∃ U ∈ orthogonalGroup ι ℝ, ∃ w : ι → ℝ, (∀ i, w i ≠ 0) ∧

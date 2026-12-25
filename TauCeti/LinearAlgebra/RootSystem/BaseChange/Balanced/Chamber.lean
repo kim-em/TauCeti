@@ -7,24 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Chamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular weights and dominant chambers under root-span projection
 
-For a balanced root pairing `P`, projecting onto `P.rootSpan R` via `P.rootSpanProj` preserves and
-reflects weight regularity and membership in the closed and open dominant chambers.
+For a balanced root pairing $`P`, projecting onto {name}`RootPairing.rootSpan` of $`P` over $`R` via
+{name}`RootPairing.rootSpanProj` of $`P` preserves and reflects weight regularity and membership in
+the closed and open dominant chambers.
 
 ## Main results
 
-* `RootPairing.isRegularWeight_coe_rootSpanProj_iff`,
-  `RootPairing.coe_rootSpanProj_mem_dominantChamber_iff`, and
-  `RootPairing.coe_rootSpanProj_mem_openDominantChamber_iff`: `rootSpanProj` preserves and reflects
-  regularity and membership in the closed and open dominant chambers.
+* {forward}`RootPairing.isRegularWeight_coe_rootSpanProj_iff`,
+  {forward}`RootPairing.coe_rootSpanProj_mem_dominantChamber_iff`, and
+  {forward}`RootPairing.coe_rootSpanProj_mem_openDominantChamber_iff`:
+  {name}`RootPairing.rootSpanProj` preserves and reflects regularity and membership in the closed
+  and open dominant chambers.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §§1, 6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §§1, 6.
 -/
 
 public section

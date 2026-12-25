@@ -9,21 +9,26 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.RingTheory.Valuation.Basic
 
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation-diagonally dominant matrices
 
-Over a ring `R` with a valuation `v : Valuation R Γ₀`, a matrix `A : Matrix n n R` is **strictly
-row-diagonally dominant** if `v (A i j) < v (A i i)` for all `i ≠ j`. At a maximizing index `p` of
-`v (x j)`, ultrametric dominance yields `v ((A *ᵥ x) p) = v (A p p) * v (x p)`
-(`Valuation.map_mulVec_of_forall_lt_diag`) and uniform bounds
-(`Valuation.mul_le_of_forall_map_mulVec_le`). For `z • 1 + u` with `v (u i j) < v z`, this gives
-shifted-scalar integrality descent (`Valuation.map_mul_le_of_map_mul_add_mulVec_le`,
-`Valuation.map_le_one_of_map_mul_add_mulVec_le_one`, and
-`Valuation.forall_map_le_one_of_map_mul_add_mulVec_le_one`).
+Over a ring $`R` with a valuation $`v : \operatorname{Valuation}(R, \Gamma_0)`, a matrix
+$`A : \operatorname{Matrix}(n, n, R)` is *strictly row-diagonally dominant* if
+$`v(A(i, j)) < v(A(i, i))` for all $`i \ne j`. At a maximizing index $`p` of $`v(x(j))`, ultrametric
+dominance yields $`v((A x)(p)) = v(A(p, p)) \cdot v(x(p))`
+({forward}`Valuation.map_mulVec_of_forall_lt_diag`) and uniform bounds
+({forward}`Valuation.mul_le_of_forall_map_mulVec_le`). For $`z \cdot 1 + u` with
+$`v(u(i, j)) < v(z)`, this gives shifted-scalar integrality descent
+({forward}`Valuation.map_mul_le_of_map_mul_add_mulVec_le`,
+{forward}`Valuation.map_le_one_of_map_mul_add_mulVec_le_one`, and
+{forward}`Valuation.forall_map_le_one_of_map_mul_add_mulVec_le_one`).
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), `src/Lib/GaloisRep/Main/ThetaLift.lean` (`mem_Ô_of_mul_add_sum_mem_Ô`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), the file src/Lib/GaloisRep/Main/ThetaLift.lean (the source's lemma on membership in Ô).
 -/
 
 public section
@@ -36,12 +41,14 @@ section ShiftDiag
 
 variable {R Γ₀ n : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] [DecidableEq n]
 
-/-- If `v (u i i) < v z`, then the `(i, i)` entry of `z • 1 + u` has valuation `v z`. -/
+/-- If {lean}`v (u i i) < v z`, then the $`(i, i)` entry of $`z \cdot 1 + u` has valuation
+{lean}`v z`. -/
 theorem map_smul_one_add_diag (v : Valuation R Γ₀) {z : R} {u : Matrix n n R} {i : n}
     (hu : v (u i i) < v z) : v ((z • (1 : Matrix n n R) + u) i i) = v z := by
   simpa [Matrix.one_apply] using v.map_add_eq_of_lt_left hu
 
-/-- If `v (u i j) < v z` for all `i, j`, then `z • 1 + u` is strictly row-diagonally dominant. -/
+/-- If {lean}`v (u i j) < v z` for all $`i, j`, then $`z \cdot 1 + u` is strictly row-diagonally
+dominant. -/
 theorem map_smul_one_add_lt_diag (v : Valuation R Γ₀) {z : R} {u : Matrix n n R}
     (hu : ∀ i j, v (u i j) < v z) {i j : n} (hij : i ≠ j) :
     v ((z • (1 : Matrix n n R) + u) i j) < v ((z • (1 : Matrix n n R) + u) i i) := by
@@ -53,8 +60,8 @@ section Ring
 
 variable {R Γ₀ n : Type*} [Ring R] [LinearOrderedCommGroupWithZero Γ₀] [Fintype n]
 
-/-- At a row `p` where `A` is strictly diagonally dominant and `x` attains its maximum valuation,
-`v ((A *ᵥ x) p) = v (A p p) * v (x p)`. -/
+/-- At a row {lean}`p` where {lean}`A` is strictly diagonally dominant and {lean}`x` attains its
+maximum valuation, {lean}`v ((A *ᵥ x) p) = v (A p p) * v (x p)`. -/
 theorem map_mulVec_of_forall_lt_diag (v : Valuation R Γ₀) {A : Matrix n n R} {x : n → R} {p : n}
     (hdom : ∀ j, j ≠ p → v (A p j) < v (A p p)) (hmax : ∀ j, v (x j) ≤ v (x p)) :
     v ((A *ᵥ x) p) = v (A p p) * v (x p) := by
@@ -69,8 +76,8 @@ theorem map_mulVec_of_forall_lt_diag (v : Valuation R Γ₀) {A : Matrix n n R} 
     exact (mul_le_mul_right (hmax j) _).trans_lt
       (mul_lt_mul_of_pos_right (hdom j (by simpa using hj)) (pos_iff_ne_zero.mpr hxp))
 
-/-- If `A` is strictly row-diagonally dominant with `c ≤ v (A i i)` for all `i` and
-`v ((A *ᵥ x) i) ≤ b` for all `i`, then `c * v (x i) ≤ b` for all `i`. -/
+/-- If {lean}`A` is strictly row-diagonally dominant with {lean}`c ≤ v (A i i)` for all {lean}`i`
+and {lean}`v ((A *ᵥ x) i) ≤ b` for all {lean}`i`, then {lean}`c * v (x i) ≤ b` for all {lean}`i`. -/
 theorem mul_le_of_forall_map_mulVec_le (v : Valuation R Γ₀) {A : Matrix n n R} {x : n → R}
     {c b : Γ₀} (hdom : ∀ i j, i ≠ j → v (A i j) < v (A i i)) (hc : ∀ i, c ≤ v (A i i))
     (hb : ∀ i, v ((A *ᵥ x) i) ≤ b) (i : n) : c * v (x i) ≤ b := by
@@ -79,8 +86,8 @@ theorem mul_le_of_forall_map_mulVec_le (v : Valuation R Γ₀) {A : Matrix n n R
     ((v.map_mulVec_of_forall_lt_diag (fun j hj ↦ hdom p j hj.symm)
       (fun j ↦ hp j (Finset.mem_univ j))).symm.trans_le (hb p))
 
-/-- If `v (u i j) < v z` for all `i, j` and `v (z * x i + (u *ᵥ x) i) ≤ b` for all `i`, then
-`v (z * x i) ≤ b` for all `i`. -/
+/-- If $`v(u(i, j)) < v(z)` for all $`i, j` and {lean}`v (z * x i + (u *ᵥ x) i) ≤ b` for all
+{lean}`i`, then {lean}`v (z * x i) ≤ b` for all {lean}`i`. -/
 theorem map_mul_le_of_map_mul_add_mulVec_le (v : Valuation R Γ₀) {z : R} {u : Matrix n n R}
     {x : n → R} {b : Γ₀} (hu : ∀ i j, v (u i j) < v z)
     (hb : ∀ i, v (z * x i + (u *ᵥ x) i) ≤ b) (i : n) : v (z * x i) ≤ b := by
@@ -91,8 +98,9 @@ theorem map_mul_le_of_map_mul_add_mulVec_le (v : Valuation R Γ₀) {z : R} {u :
     (fun j ↦ (v.map_smul_one_add_diag (hu j j)).ge)
     (fun j ↦ by simpa [add_mulVec, smul_mulVec, one_mulVec] using hb j) i
 
-/-- If `1 < v z`, `v (u i j) ≤ 1` for all `i, j`, and `v (z * x i + (u *ᵥ x) i) ≤ 1` for all `i`,
-then `v (x i) ≤ 1` for all `i`. -/
+/-- If {lean}`1 < v z`, $`v(u(i, j)) \le 1` for all $`i, j`, and
+{lean}`v (z * x i + (u *ᵥ x) i) ≤ 1` for all {lean}`i`, then {lean}`v (x i) ≤ 1` for all {lean}`i`.
+-/
 theorem map_le_one_of_map_mul_add_mulVec_le_one (v : Valuation R Γ₀) {z : R} {u : Matrix n n R}
     {x : n → R} (hz : 1 < v z) (hu : ∀ i j, v (u i j) ≤ 1)
     (hb : ∀ i, v (z * x i + (u *ᵥ x) i) ≤ 1) (i : n) : v (x i) ≤ 1 :=
@@ -100,8 +108,9 @@ theorem map_le_one_of_map_mul_add_mulVec_le_one (v : Valuation R Γ₀) {z : R} 
     ((map_mul v z (x i)).symm.trans_le
       (v.map_mul_le_of_map_mul_add_mulVec_le (fun j k ↦ (hu j k).trans_lt hz) hb i))
 
-/-- Family-of-valuations integrality descent: if `v w (x i) ≤ 1` whenever `v w z ≤ 1`, and at every
-`w` both `u` and `z * x i + (u *ᵥ x) i` have valuation `≤ 1`, then `v w (x i) ≤ 1` everywhere. -/
+/-- Family-of-valuations integrality descent: if {lean}`v w (x i) ≤ 1` whenever {lean}`v w z ≤ 1`,
+and at every {lean}`w` both {lean}`u` and {lean}`z * x i + (u *ᵥ x) i` have valuation $`\le 1`, then
+{lean}`v w (x i) ≤ 1` everywhere. -/
 theorem forall_map_le_one_of_map_mul_add_mulVec_le_one {ι : Type*} (v : ι → Valuation R Γ₀) {z : R}
     {u : Matrix n n R} {x : n → R} (hsmall : ∀ w, v w z ≤ 1 → ∀ i, v w (x i) ≤ 1)
     (hu : ∀ w i j, v w (u i j) ≤ 1) (hb : ∀ w i, v w (z * x i + (u *ᵥ x) i) ≤ 1)

@@ -9,40 +9,49 @@ public import Mathlib.Basic.Real.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Clifford.Basic
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.RealClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford invariant of a real sum of squares
 
-Over any field in which two is invertible, the sum of `n` squares `n⟨1⟩ = ⟨1, …, 1⟩` has Clifford
-invariant `[(-1,-1)]^C(n+1,4)` (`TauCeti.RegularFormClass.cliffordInvariant_natCast`). Over `ℝ`
-the class `[(-1,-1)]` of Hamilton's quaternions has order two in the Brauer group, so the
-invariant is trivial exactly when `C(n+1,4)` is even. Specializing the general real-closed
-signature formula (`TauCeti.RegularFormClass.cliffordInvariant_eq_ite_signature`) to `n⟨1⟩` of
-signature `n`, the invariant is periodic of period eight in `n`: it is trivial for
-`n ≡ 0, 1, 2, 7 (mod 8)` and is the class of `ℍ` for `n ≡ 3, 4, 5, 6 (mod 8)`.
+Over any field in which two is invertible, the sum of $`n` squares
+$`n\langle1\rangle = \langle1, \ldots, 1\rangle` has Clifford invariant $`[(-1,-1)]^C(n+1,4)`
+({name}`TauCeti.RegularFormClass.cliffordInvariant_natCast`). Over $`\mathbb{R}` the class
+$`[(-1,-1)]` of Hamilton's quaternions has order two in the Brauer group, so the invariant is
+trivial exactly when $`C(n+1,4)` is even. Specializing the general real-closed signature formula
+({name}`TauCeti.RegularFormClass.cliffordInvariant_eq_ite_signature`) to $`n\langle1\rangle` of
+signature $`n`, the invariant is periodic of period eight in $`n`: it is trivial for
+$`n \equiv 0, 1, 2, 7 (\operatorname{mod}(8))` and is the class of $`\mathbb{H}` for
+$`n \equiv 3, 4, 5, 6 (\operatorname{mod}(8))`.
 
-For `n = 1, …, 8` this is the list `1, 1, [ℍ], [ℍ], [ℍ], [ℍ], 1, 1` of Brauer classes of the
-algebras `ℝ`, `M₂(ℝ)`, `ℍ`, `M₂(ℍ)`, `M₂(ℍ)`, `M₄(ℍ)`, `M₈(ℝ)`, `M₁₆(ℝ)`: the even Clifford
-algebra of `n⟨1⟩` in odd rank and its Clifford algebra in even rank. Since the Hasse invariant and
-the discriminant of `n⟨1⟩` are trivial, these values test only the second correction exponent
-`C(n+1,4)` of Lam's comparison of the Clifford and Hasse invariants. The worked example at the end
-of the file tests the first one on `⟨-1,-1,-1⟩`.
+For $`n = 1, \ldots, 8` this is the list
+$`1, 1, [\mathbb{H}], [\mathbb{H}], [\mathbb{H}], [\mathbb{H}], 1, 1` of Brauer classes of the
+algebras $`\mathbb{R}`, $`M_2(\mathbb{R})`, $`\mathbb{H}`, $`M_2(\mathbb{H})`, $`M_2(\mathbb{H})`,
+$`M_4(\mathbb{H})`, $`M_8(\mathbb{R})`, $`M_{16}(\mathbb{R})`: the even Clifford algebra of
+$`n\langle1\rangle` in odd rank and its Clifford algebra in even rank. Since the Hasse invariant and
+the discriminant of $`n\langle1\rangle` are trivial, these values test only the second correction
+exponent $`C(n+1,4)` of Lam's comparison of the Clifford and Hasse invariants. The worked example at
+the end of the file tests the first one on $`\langle-1,-1,-1\rangle`.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.cliffordInvariant_natCast_eq_one_iff_real`: over `ℝ`, `c(n⟨1⟩)` is
-  trivial exactly when `n ≡ 0, 1, 2, 7 (mod 8)`.
-* `TauCeti.RegularFormClass.cliffordInvariant_natCast_eq_quaternionClass_iff_real`: over `ℝ`,
-  `c(n⟨1⟩) = [(-1,-1)]` exactly when `n ≡ 3, 4, 5, 6 (mod 8)`.
-* `TauCeti.RegularFormClass.cliffordInvariant_natCast_eq_pow_iff_real`: over `ℝ`,
-  `c(n⟨1⟩) = [(-1,-1)]^k` exactly when `⌊(n+1)/4⌋ ≡ k (mod 2)`.
-* `TauCeti.RegularFormClass.cliffordInvariant_ofNat_eq_one_iff_real` and
-  `TauCeti.RegularFormClass.cliffordInvariant_ofNat_eq_quaternionClass_iff_real`: the same
-  criteria on numerals `n ≥ 2`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_natCast_eq_one_iff_real`: over $`\mathbb{R}`,
+  $`c(n\langle1\rangle)` is trivial exactly when $`n \equiv 0, 1, 2, 7 (\operatorname{mod}(8))`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_natCast_eq_quaternionClass_iff_real`: over
+  $`\mathbb{R}`, $`c(n\langle1\rangle) = [(-1,-1)]` exactly when
+  $`n \equiv 3, 4, 5, 6 (\operatorname{mod}(8))`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_natCast_eq_pow_iff_real`: over $`\mathbb{R}`,
+  $`c(n\langle1\rangle) = [(-1,-1)]^k` exactly when
+  $`\lfloor(n+1)/4\rfloor \equiv k(\operatorname{mod}(2))`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_ofNat_eq_one_iff_real` and
+  {forward}`TauCeti.RegularFormClass.cliffordInvariant_ofNat_eq_quaternionClass_iff_real`: the same
+  criteria on numerals $`n \ge 2`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter V, Theorem 2.4, Definition 3.12 and Theorem 3.20.
 -/
 
@@ -54,16 +63,16 @@ namespace RegularFormClass
 
 open BrauerGroup
 
-/-- **The Clifford invariant of a real sum of squares is trivial exactly when
-`n ≡ 0, 1, 2, 7 (mod 8)`.** -/
+/-- *The Clifford invariant of a real sum of squares is trivial exactly when
+$`n \equiv 0, 1, 2, 7 (\operatorname{mod}(8))`.* -/
 theorem cliffordInvariant_natCast_eq_one_iff_real (n : ℕ) :
     cliffordInvariant (n : RegularFormClass ℝ) = 1 ↔ n % 8 ∈ ({0, 1, 2, 7} : Finset ℕ) := by
   rw [cliffordInvariant_eq_one_iff_signature, signature_natCast]
   simp only [Finset.mem_insert, Finset.mem_singleton]
   omega
 
-/-- **The Clifford invariant of a real sum of squares is the class of `ℍ` exactly when
-`n ≡ 3, 4, 5, 6 (mod 8)`.** -/
+/-- *The Clifford invariant of a real sum of squares is the class of $`\mathbb{H}` exactly when
+$`n \equiv 3, 4, 5, 6 (\operatorname{mod}(8))`.* -/
 theorem cliffordInvariant_natCast_eq_quaternionClass_iff_real (n : ℕ) :
     cliffordInvariant (n : RegularFormClass ℝ) = quaternionClass (-1) (-1) ↔
       n % 8 ∈ ({3, 4, 5, 6} : Finset ℕ) := by
@@ -71,7 +80,8 @@ theorem cliffordInvariant_natCast_eq_quaternionClass_iff_real (n : ℕ) :
   simp only [Finset.mem_insert, Finset.mem_singleton]
   omega
 
-/-- Over `ℝ`, `c(n⟨1⟩) = [(-1,-1)]^k` exactly when `⌊(n+1)/4⌋ ≡ k (mod 2)`. -/
+/-- Over $`\mathbb{R}`, $`c(n\langle1\rangle) = [(-1,-1)]^k` exactly when
+$`\lfloor(n+1)/4\rfloor \equiv k(\operatorname{mod}(2))`. -/
 theorem cliffordInvariant_natCast_eq_pow_iff_real (n k : ℕ) :
     cliffordInvariant (n : RegularFormClass ℝ) = quaternionClass (-1) (-1) ^ k ↔
       (n + 1) / 4 ≡ k [MOD 2] := by
@@ -85,15 +95,15 @@ theorem cliffordInvariant_natCast_eq_pow_iff_real (n k : ℕ) :
     simp only [Finset.mem_insert, Finset.mem_singleton]
     omega
 
-/-- **The Clifford invariant of a real sum of squares is trivial exactly when
-`n ≡ 0, 1, 2, 7 (mod 8)`**, for a numeral `n ≥ 2`. -/
+/-- *The Clifford invariant of a real sum of squares is trivial exactly when
+$`n \equiv 0, 1, 2, 7 (\operatorname{mod}(8))`*, for a numeral $`n \ge 2`. -/
 theorem cliffordInvariant_ofNat_eq_one_iff_real (n : ℕ) [n.AtLeastTwo] :
     cliffordInvariant (ofNat(n) : RegularFormClass ℝ) = 1 ↔
       (ofNat(n) : ℕ) % 8 ∈ ({0, 1, 2, 7} : Finset ℕ) :=
   cliffordInvariant_natCast_eq_one_iff_real n
 
-/-- **The Clifford invariant of a real sum of squares is the class of `ℍ` exactly when
-`n ≡ 3, 4, 5, 6 (mod 8)`**, for a numeral `n ≥ 2`. -/
+/-- *The Clifford invariant of a real sum of squares is the class of $`\mathbb{H}` exactly when
+$`n \equiv 3, 4, 5, 6 (\operatorname{mod}(8))`*, for a numeral $`n \ge 2`. -/
 theorem cliffordInvariant_ofNat_eq_quaternionClass_iff_real (n : ℕ) [n.AtLeastTwo] :
     cliffordInvariant (ofNat(n) : RegularFormClass ℝ) = quaternionClass (-1) (-1) ↔
       (ofNat(n) : ℕ) % 8 ∈ ({3, 4, 5, 6} : Finset ℕ) :=
@@ -109,7 +119,7 @@ example : cliffordInvariant (3 : RegularFormClass ℝ) = quaternionClass (-1) (-
 example : cliffordInvariant (8 : RegularFormClass ℝ) = 1 :=
   (cliffordInvariant_ofNat_eq_one_iff_real 8).2 (by decide)
 
-/-- **The first correction exponent of Lam's comparison.** The even Clifford algebra of
+/-- *The first correction exponent of Lam's comparison.* The even Clifford algebra of
 `⟨-1,-1,-1⟩` over `ℝ` is `ℍ`, so its Clifford invariant is `[ℍ]`. Its Hasse invariant is
 `[ℍ]³ = [ℍ]` and its discriminant is `[-1]`, so Lam's formula
 `c = s · [(-1, d)]^C(2,2) · [(-1,-1)]^C(4,4)` gives `[ℍ] · [ℍ] · [ℍ] = [ℍ]`; with the factor

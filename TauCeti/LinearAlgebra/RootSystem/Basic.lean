@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about root systems
@@ -18,25 +21,26 @@ theory.
 
 ## Main definitions
 
-* `RootPairing.corootKer`: the central kernel `⨅ i, LinearMap.ker (P.coroot' i)` of a root
-  pairing.
+* {forward}`RootPairing.corootKer`: the central kernel $`\inf_i \ker(P.\operatorname{coroot'}(i))`
+  of a root pairing.
 
 ## Main results
 
-* `RootPairing.nonempty_of_isRootSystem`: a root system on a nontrivial module has a root.
-* `RootPairing.finite_weight_of_isRootSystem`: the weight module of a finite root system is finitely
-  generated.
-* `RootPairing.not_isOfFinAddOrder_root`: in characteristic zero, a root has infinite additive
-  order.
-* `RootPairing.ne_of_pairing_eq_neg_one`: roots with `⟨αᵢ, αⱼ^∨⟩ = -1` are distinct when `3 ≠ 0`.
-* `RootPairing.eq_reflectionPerm_self_of_equiv_fin_two`: if there are exactly two roots, they are
-  opposite.
-* `RootPairing.reflection_apply_eq_self_of_mem_corootKer`: every root reflection fixes `P.corootKer`
-  pointwise.
-* `RootPairing.toLinearMap_coreflection_of_mem_corootKer`: every coreflection preserves the
-  pairing with an element of `P.corootKer`.
-* `RootPairing.reflection_apply_eq_self_iff`: when `2` is not a zero divisor, a root reflection
-  fixes a weight exactly when its coroot vanishes on it.
+* {forward}`RootPairing.nonempty_of_isRootSystem`: a root system on a nontrivial module has a root.
+* {forward}`RootPairing.finite_weight_of_isRootSystem`: the weight module of a finite root system is
+  finitely generated.
+* {forward}`RootPairing.not_isOfFinAddOrder_root`: in characteristic zero, a root has infinite
+  additive order.
+* {forward}`RootPairing.ne_of_pairing_eq_neg_one`: roots with
+  $`\langle \alpha_i, \alpha_j^\vee \rangle = -1` are distinct when $`3 \ne 0`.
+* {forward}`RootPairing.eq_reflectionPerm_self_of_equiv_fin_two`: if there are exactly two roots,
+  they are opposite.
+* {forward}`RootPairing.reflection_apply_eq_self_of_mem_corootKer`: every root reflection fixes
+  {forward}`RootPairing.corootKer` of $`P` pointwise.
+* {forward}`RootPairing.toLinearMap_coreflection_of_mem_corootKer`: every coreflection preserves the
+  pairing with an element of {forward}`RootPairing.corootKer` of $`P`.
+* {forward}`RootPairing.reflection_apply_eq_self_iff`: when $`2` is not a zero divisor, a root
+  reflection fixes a weight exactly when its coroot vanishes on it.
 -/
 
 public section
@@ -61,8 +65,8 @@ theorem finite_weight_of_isRootSystem (P : RootPairing ι R M N) [Finite ι] [P.
   Module.finite_def.mpr
     (IsRootSystem.span_root_eq_top (P := P) ▸ Submodule.fg_span (Set.finite_range P.root))
 
-/-- **A root has infinite additive order** in characteristic zero: `n • α = 0` pairs with `α^∨`
-to `2 n = 0`. -/
+/-- *A root has infinite additive order* in characteristic zero: $`n \cdot \alpha = 0` pairs with
+$`\alpha^\vee` to $`2 n = 0`. -/
 theorem not_isOfFinAddOrder_root [CharZero R] (P : RootPairing ι R M N) (i : ι) :
     ¬IsOfFinAddOrder (P.root i) := by
   rw [isOfFinAddOrder_iff_nsmul_eq_zero]
@@ -73,8 +77,8 @@ theorem not_isOfFinAddOrder_root [CharZero R] (P : RootPairing ι R M N) (i : ι
   rw [Nat.cast_eq_zero] at h'
   omega
 
-/-- **Roots with pairing `-1` are distinct**: a root pairs to `2` with its own coroot, and
-`2 ≠ -1` when `3 ≠ 0`. -/
+/-- *Roots with pairing $`-1` are distinct*: a root pairs to $`2` with its own coroot, and
+$`2 \ne -1` when $`3 \ne 0`. -/
 theorem ne_of_pairing_eq_neg_one [NeZero (3 : R)] {P : RootPairing ι R M N} {i j : ι}
     (h : P.pairing i j = -1) : i ≠ j := by
   rintro rfl
@@ -85,7 +89,7 @@ section CorootKer
 
 variable (P : RootPairing ι R M N)
 
-/-- If a root pairing over a domain with `2 ≠ 0` has exactly two roots, they are opposite. -/
+/-- If a root pairing over a domain with $`2 \ne 0` has exactly two roots, they are opposite. -/
 theorem eq_reflectionPerm_self_of_equiv_fin_two [NeZero (2 : R)] [IsDomain R] (s : Fin 2 ≃ ι) :
     s 0 = P.reflectionPerm (s 1) (s 1) := by
   obtain ⟨j, hj⟩ := s.surjective (P.reflectionPerm (s 1) (s 1))
@@ -94,12 +98,12 @@ theorem eq_reflectionPerm_self_of_equiv_fin_two [NeZero (2 : R)] [IsDomain R] (s
   · let _ := P.indexNeg
     exact (P.ne_neg (s 1) hj).elim
 
-/-- The **central kernel** of a root pairing: the common kernel of all coroot functionals
-`P.coroot' i`. -/
+/-- The *central kernel* of a root pairing: the common kernel of all coroot functionals
+{lean}`P.coroot'` at each $`i`. -/
 def corootKer : Submodule R M :=
   ⨅ i, LinearMap.ker (P.coroot' i)
 
-/-- The defining equation of `RootPairing.corootKer` as an infimum of kernels. -/
+/-- The defining equation of {name}`RootPairing.corootKer` as an infimum of kernels. -/
 theorem corootKer_def : P.corootKer = ⨅ i, LinearMap.ker (P.coroot' i) :=
   (rfl)
 
@@ -111,12 +115,12 @@ theorem mem_corootKer {x : M} : x ∈ P.corootKer ↔ ∀ i, P.coroot' i x = 0 :
 
 variable {P}
 
-/-- Every root reflection fixes `P.corootKer` pointwise. -/
+/-- Every root reflection fixes {lean}`P.corootKer` pointwise. -/
 theorem reflection_apply_eq_self_of_mem_corootKer {x : M} (hx : x ∈ P.corootKer) (i : ι) :
     P.reflection i x = x := by
   rw [reflection_apply, mem_corootKer.mp hx i, zero_smul, sub_zero]
 
-/-- Every coreflection preserves the pairing with an element of `P.corootKer`. -/
+/-- Every coreflection preserves the pairing with an element of {lean}`P.corootKer`. -/
 theorem toLinearMap_coreflection_of_mem_corootKer {x : M} (hx : x ∈ P.corootKer) (i : ι)
     (y : N) : P.toLinearMap x (P.coreflection i y) = P.toLinearMap x y := by
   have h := mem_corootKer.mp hx i
@@ -127,9 +131,10 @@ end CorootKer
 
 variable {P : RootPairing ι R M N}
 
-/-- **A root reflection fixes a weight exactly when its coroot vanishes on it.** The vanishing is
-in general stronger than the fixed-point condition, which says only that `⟨x, α^∨⟩ • α = 0`; the
-two agree when `2` is not a zero divisor, as pairing with `α^∨` gives `2 ⟨x, α^∨⟩ = 0`. -/
+/-- *A root reflection fixes a weight exactly when its coroot vanishes on it.* The vanishing is in
+general stronger than the fixed-point condition, which says only that
+$`\langle x, \alpha^\vee \rangle \cdot \alpha = 0`; the two agree when $`2` is not a zero divisor,
+as pairing with $`\alpha^\vee` gives $`2 \langle x, \alpha^\vee \rangle = 0`. -/
 theorem reflection_apply_eq_self_iff [NeZero (2 : R)] [NoZeroDivisors R] {i : ι} {x : M} :
     P.reflection i x = x ↔ P.coroot' i x = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [reflection_apply, h, zero_smul, sub_zero]⟩

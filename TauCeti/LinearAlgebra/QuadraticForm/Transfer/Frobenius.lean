@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Basic
 
+set_option doc.verso true
+
 /-!
 # Frobenius reciprocity for Scharlau transfer
 
@@ -16,15 +18,15 @@ quadratic form over an extension with a scalar-extended form from the base is is
 tensor product of the transferred form with the original base form.  The isometry is the
 canonical cancellation
 
-`V ⊗[L] (L ⊗[K] W) ≃ V ⊗[K] W`.
+$`V \otimes_{L} (L \otimes_{K} W) \simeq V \otimes_{K} W`.
 
 This is the form-level Frobenius reciprocity needed to make transfer on Witt groups linear over
 the Witt ring of the base field.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -95,10 +97,10 @@ theorem scharlauTransfer_tmul_baseChange_comp_cancelBaseChange
                     QuadraticForm.associated_baseChange, associated_scharlauTransfer]
                   ring_nf
 
-/-- **Frobenius reciprocity for Scharlau transfer.**  Transferring `Q` tensored with the
-scalar extension of `R` is isometric to the tensor product of the transfer of `Q` with `R`.
-The underlying isometry is the canonical cancellation
-`V ⊗[L] (L ⊗[K] W) ≃ V ⊗[K] W`. -/
+/-- *Frobenius reciprocity for Scharlau transfer.* Transferring {lean}`Q` tensored with the scalar
+extension of {lean}`R` is isometric to the tensor product of the transfer of {lean}`Q` with
+{lean}`R`. The underlying isometry is the canonical cancellation
+$`V \otimes_{L} (L \otimes_{K} W) \simeq V \otimes_{K} W`. -/
 def IsometryEquiv.scharlauTransferTmulBaseChange
     (Q : QuadraticForm L V) (R : QuadraticForm K W) (s : L →ₗ[K] K) :
     letI : Invertible (2 : L) :=

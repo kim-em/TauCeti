@@ -8,12 +8,16 @@ module
 public import TauCeti.Algebra.Module.LocalizedModule.Submodule
 public import TauCeti.LinearAlgebra.QuadraticForm.IntegralLattice.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of integral quadratic lattices
 
-`IntegralQuadraticLattice.eq_comp_isBaseChange_subtype_iff` characterizes the pullback of
-the generic form to the scalar extension of the lattice carrier to the total ring of fractions.
+{forward (full := TauCeti.IntegralQuadraticLattice.eq_comp_isBaseChange_subtype_iff)}`IntegralQuadraticLattice.eq_comp_isBaseChange_subtype_iff`
+characterizes the pullback of the generic form to the scalar extension of the lattice carrier to the
+total ring of fractions.
 -/
 
 public section

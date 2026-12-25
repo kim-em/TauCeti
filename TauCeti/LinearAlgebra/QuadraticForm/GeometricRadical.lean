@@ -8,14 +8,16 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.FreeBaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 
+set_option doc.verso true
+
 /-!
 # The geometric radical of a quadratic form
 
 A quadratic form over a field is nondegenerate exactly when its radical vanishes after
 extension to a perfect field, such as an algebraic closure. Testing the radical over the
 ground field can miss singular vectors. Over an imperfect field of characteristic two,
-`x² + t y²` has trivial radical when `t` is a nonsquare, but acquires a radical line
-after adjoining a square root of `t`.
+$`x^2 + t y^2` has trivial radical when $`t` is a nonsquare, but acquires a radical line
+after adjoining a square root of $`t`.
 
 ## References
 

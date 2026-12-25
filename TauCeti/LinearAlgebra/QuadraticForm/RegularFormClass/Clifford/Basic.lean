@@ -21,109 +21,119 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Scaling
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.CliffordAlgebra.QuaternionPlane
 import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Semiring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford invariant of a regular quadratic form
 
-Over a field `K` in which two is invertible, a regular quadratic form `q` of rank `n` on a
-finite-dimensional space determines a central simple `K`-algebra: its Clifford algebra `C(q)` when
-`n` is even, and its even Clifford algebra `C₀(q)` when `n` is odd. The **Clifford invariant**
-(or Witt invariant) `c(q)` is the Brauer class of that algebra (Lam V.3.12).
+Over a field $`K` in which two is invertible, a regular quadratic form $`q` of rank $`n` on a
+finite-dimensional space determines a central simple $`K`-algebra: its Clifford algebra $`C(q)` when
+$`n` is even, and its even Clifford algebra $`C_0(q)` when $`n` is odd. The *Clifford invariant*
+(or Witt invariant) $`c(q)` is the Brauer class of that algebra (Lam V.3.12).
 
-The invariant is defined on `TauCeti.RegularFormClass`, through the Clifford algebra of a diagonal
-presentation. It does not depend on the presentation, because an isometry of quadratic forms
-induces an isomorphism of Clifford algebras and of their even subalgebras. Its value on the class
-of an arbitrary regular form is the Brauer class of any central simple algebra isomorphic to the
-Clifford algebra, or the even Clifford algebra, of that form
-(`TauCeti.RegularFormClass.cliffordInvariant_formClass_eq_mk` and
-`TauCeti.RegularFormClass.cliffordInvariant_formClass_of_odd`).
+The invariant is defined on {name}`TauCeti.RegularFormClass`, through the Clifford algebra of a
+diagonal presentation. It does not depend on the presentation, because an isometry of quadratic
+forms induces an isomorphism of Clifford algebras and of their even subalgebras. Its value on the
+class of an arbitrary regular form is the Brauer class of any central simple algebra isomorphic to
+the Clifford algebra, or the even Clifford algebra, of that form
+({forward}`TauCeti.RegularFormClass.cliffordInvariant_formClass_eq_mk` and
+{forward}`TauCeti.RegularFormClass.cliffordInvariant_formClass_of_odd`).
 
-Every Clifford invariant is `2`-torsion, because the reversion of a Clifford algebra identifies it
+Every Clifford invariant is $`2`-torsion, because the reversion of a Clifford algebra identifies it
 with its opposite algebra, and in odd rank the even Clifford algebra is itself a Clifford algebra in
 one lower rank. In ranks at most two the Clifford and Hasse invariants agree: the Clifford algebra
-of `⟨a, b⟩` is the quaternion algebra `ℍ[K, a, b]`, while in ranks `0` and `1` the algebra is `K`.
-In rank three the even Clifford algebra is the quaternion algebra `(-a/c,-b/c)`. Expanding that
-symbol gives the first nontrivial case of Lam's comparison with the Hasse invariant, including
-both correction terms.
+of $`\langle a, b\rangle` is the quaternion algebra $`\mathbb{H}[K, a, b]`, while in ranks $`0` and
+$`1` the algebra is $`K`. In rank three the even Clifford algebra is the quaternion algebra
+$`(-a/c,-b/c)`. Expanding that symbol gives the first nontrivial case of Lam's comparison with the
+Hasse invariant, including both correction terms.
 
 Two recurrences reduce the invariant of any diagonal form to quaternion symbols. Splitting off a
-binary plane, the Clifford algebra of `⟨a, b⟩ ⊥ q` is `ℍ[K, a, b] ⊗ C(-a⁻¹b⁻¹ · q)`, so
-`c(⟨a, b⟩ ⊥ x) = [(a, b)] · c(⟨-ab⟩ ⊗ x)` when `x` has even rank. Splitting off a line, the even
-Clifford algebra of `q ⊥ ⟨a⟩` is `C(-a⁻¹ · q)`, so `c(x ⊥ ⟨a⟩) = c(⟨-a⟩ ⊗ x)` when `x` has even
-rank. In rank four the first gives `c⟨a, b, c, d⟩ = [(a, b)] · [(-abc, -abd)]`.
+binary plane, the Clifford algebra of $`\langle a, b\rangle \bot q` is
+$`\mathbb{H}[K, a, b] \otimes C(-a^{-1}b^{-1} \cdot q)`, so
+$`c(\langle a, b\rangle \bot x) = [(a, b)] \cdot c(\langle-ab\rangle \otimes x)` when $`x` has even
+rank. Splitting off a line, the even Clifford algebra of $`q \bot \langle a\rangle` is
+$`C(-a^{-1} \cdot q)`, so $`c(x \bot \langle a\rangle) = c(\langle-a\rangle \otimes x)` when $`x`
+has even rank. In rank four the first gives
+$`c\langle a, b, c, d\rangle = [(a, b)] \cdot [(-abc, -abd)]`.
 
 Together with the orthogonal-sum and scaling formulas for the Hasse invariant, these recurrences
-give **Lam's comparison** (Lam V.3.20) in every rank: for a class of rank `n` and discriminant `d`,
-`c(q) = s(q) · [(-1, d)]^C(n-1,2) · [(-1,-1)]^C(n+1,4)`. Since every quaternion symbol is
-`2`-torsion, only the parities of the binomial exponents matter. On the sum of `n` squares,
+give *Lam's comparison* (Lam V.3.20) in every rank: for a class of rank $`n` and discriminant $`d`,
+$`c(q) = s(q) \cdot [(-1, d)]^C(n-1,2) \cdot [(-1,-1)]^C(n+1,4)`. Since every quaternion symbol is
+$`2`-torsion, only the parities of the binomial exponents matter. On the sum of $`n` squares,
 whose Hasse invariant and discriminant are trivial, the formula reads
-`c(n⟨1⟩) = [(-1,-1)]^C(n+1,4)`. On a class of rank `2m` with
+$`c(n\langle1\rangle) = [(-1,-1)]^C(n+1,4)`. On a class of rank $`2m` with
 trivial signed discriminant, which is a class whose Witt class lies in the square of the
-fundamental ideal, the formula becomes `c(q) = s(q) · [(-1,-1)]^C(m,2)`. Lam (p. 120) cautions
+fundamental ideal, the formula becomes $`c(q) = s(q) \cdot [(-1,-1)]^C(m,2)`. Lam (p. 120) cautions
 that the version of this formula published by C. T. C. Wall is incorrect.
 
-On such a class `x` the Clifford invariant is additive: `c(x ⊥ y) = c(x) · c(y)` for every class
-`y`. This follows by induction on the rank of `y` from the two recurrences, since rescaling `x`
-does not change `c(x)`. In particular adding a hyperbolic plane does not change the Clifford
-invariant, so it depends only on the Witt class. Over any semireal field `K`, even adjoining the
-Clifford invariant to `(rank, discr, hasseInvariant)` does not classify regular forms:
-`⟨1, 1, 1, 1⟩` and `⟨-1, -1, -1, -1⟩` share all four invariants `(4, 0, 1, [(-1, -1)])` while
-remaining non-isometric.
+On such a class $`x` the Clifford invariant is additive: $`c(x \bot y) = c(x) \cdot c(y)` for every
+class $`y`. This follows by induction on the rank of $`y` from the two recurrences, since rescaling
+$`x` does not change $`c(x)`. In particular adding a hyperbolic plane does not change the Clifford
+invariant, so it depends only on the Witt class. Over any semireal field $`K`, even adjoining the
+Clifford invariant to ({name}`TauCeti.RegularFormClass.rank`,
+{name}`TauCeti.RegularFormClass.discr`, {name}`TauCeti.RegularFormClass.hasseInvariant`) does not
+classify regular forms: $`\langle1, 1, 1, 1\rangle` and $`\langle-1, -1, -1, -1\rangle` share all
+four invariants $`(4, 0, 1, [(-1, -1)])` while remaining non-isometric.
 
 ## Main definitions
 
-* `TauCeti.RegularFormClass.cliffordInvariant`: the Clifford invariant of an isometry class of
-  regular quadratic forms.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant`: the Clifford invariant of an isometry class
+  of regular quadratic forms.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.cliffordInvariant_mk_of_even`,
-  `TauCeti.RegularFormClass.cliffordInvariant_mk_of_odd`: its value on a diagonal presentation.
-* `TauCeti.RegularFormClass.cliffordInvariant_formClass_eq_mk`,
-  `TauCeti.RegularFormClass.cliffordInvariant_formClass_of_odd`: its value on the class of a
-  regular form on any finite-dimensional space.
-* `TauCeti.BrauerGroup.inv_mk_eq_mk_of_algEquiv_cliffordAlgebra`: a central simple algebra
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_of_even`,
+  {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_of_odd`: its value on a diagonal
+  presentation.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_formClass_eq_mk`,
+  {forward}`TauCeti.RegularFormClass.cliffordInvariant_formClass_of_odd`: its value on the class of
+  a regular form on any finite-dimensional space.
+* {name}`TauCeti.BrauerGroup.inv_mk_eq_mk_of_algEquiv_cliffordAlgebra`: a central simple algebra
   isomorphic to a Clifford algebra has a self-inverse Brauer class.
-* `TauCeti.RegularFormClass.cliffordInvariant_sq`: the invariant is `2`-torsion.
-* `TauCeti.RegularFormClass.cliffordInvariant_eq_one_of_rank_le_one`: it is trivial in ranks `0`
-  and `1`.
-* `TauCeti.RegularFormClass.cliffordInvariant_mk_binary`: `c⟨a, b⟩ = [(a, b)]`.
-* `TauCeti.RegularFormClass.cliffordInvariant_mk_binary_add`: splitting a binary plane off the
-  Clifford invariant of a class of even rank.
-* `TauCeti.RegularFormClass.cliffordInvariant_add_mk_rankOne`: the Clifford invariant of a class of
-  odd rank, through the rescaled class of even rank obtained by splitting off a line.
-* `TauCeti.RegularFormClass.cliffordInvariant_mk_quaternary`: the Clifford invariant of a
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_sq`: the invariant is $`2`-torsion.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_eq_one_of_rank_le_one`: it is trivial in
+  ranks $`0` and $`1`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_binary`:
+  $`c\langle a, b\rangle = [(a, b)]`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_binary_add`: splitting a binary plane off
+  the Clifford invariant of a class of even rank.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_add_mk_rankOne`: the Clifford invariant of a
+  class of odd rank, through the rescaled class of even rank obtained by splitting off a line.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_quaternary`: the Clifford invariant of a
   four-dimensional diagonal form as a product of two quaternion symbols.
-* `TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_of_rank_le_two`: in ranks at most
-  two the Clifford invariant is the Hasse invariant; in particular the hyperbolic plane has trivial
-  invariant (`TauCeti.RegularFormClass.cliffordInvariant_hyperbolicClass`).
-* `TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul_of_rank_eq_three`: in rank
-  three the Clifford invariant is the Hasse invariant times the discriminant and constant sign
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_of_rank_le_two`: in ranks
+  at most two the Clifford invariant is the Hasse invariant; in particular the hyperbolic plane has
+  trivial invariant ({forward}`TauCeti.RegularFormClass.cliffordInvariant_hyperbolicClass`).
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul_of_rank_eq_three`: in
+  rank three the Clifford invariant is the Hasse invariant times the discriminant and constant sign
   corrections from Lam V.3.20.
-* `TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`: Lam's comparison of the
-  Clifford and Hasse invariants in every rank.
-* `TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul_of_signedDiscr_eq_zero`: its
-  form `c = s · [(-1,-1)]^C(m,2)` in rank `2m` with trivial signed discriminant.
-* `TauCeti.RegularFormClass.cliffordInvariant_natCast`: the sum of `n` squares has Clifford
-  invariant `[(-1,-1)]^C(n+1,4)`.
-* `TauCeti.RegularFormClass.cliffordInvariant_mk_rankOne_mul_of_odd`: in odd rank the Clifford
-  invariant is unchanged by scaling.
-* `TauCeti.RegularFormClass.cliffordInvariant_mk_rankOne_mul_of_signedDiscr_eq_zero`: on a class
-  with trivial signed discriminant the Clifford invariant is unchanged by scaling.
-* `TauCeti.RegularFormClass.cliffordInvariant_add_of_signedDiscr_eq_zero`: `c(x ⊥ y) = c(x) · c(y)`
-  when `x` has even rank and trivial signed discriminant.
-* `TauCeti.RegularFormClass.cliffordInvariant_nsmul_hyperbolicClass_add`: adding hyperbolic planes
-  does not change the Clifford invariant.
-* `TauCeti.RegularFormClass.cliffordInvariant_baseChange`: the Clifford invariant of a scalar
-  extension is the scalar extension of the Clifford invariant.
-* `TauCeti.RegularFormClass.cliffordInvariant_four_nsmul_mk_rankOne`: any four-fold multiple
-  `4 • ⟨a⟩ = ⟨a, a, a, a⟩` has Clifford invariant `[(-1, -1)]`, so `⟨1, 1, 1, 1⟩` and
-  `⟨-1, -1, -1, -1⟩` also share their Clifford invariant (cf.
-  `TauCeti.RegularFormClass.four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one`).
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`: Lam's comparison of
+  the Clifford and Hasse invariants in every rank.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul_of_signedDiscr_eq_zero`:
+  its form $`c = s \cdot [(-1,-1)]^C(m,2)` in rank $`2m` with trivial signed discriminant.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_natCast`: the sum of $`n` squares has
+  Clifford invariant $`[(-1,-1)]^C(n+1,4)`.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_rankOne_mul_of_odd`: in odd rank the
+  Clifford invariant is unchanged by scaling.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_mk_rankOne_mul_of_signedDiscr_eq_zero`: on a
+  class with trivial signed discriminant the Clifford invariant is unchanged by scaling.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_add_of_signedDiscr_eq_zero`:
+  $`c(x \bot y) = c(x) \cdot c(y)` when $`x` has even rank and trivial signed discriminant.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_nsmul_hyperbolicClass_add`: adding hyperbolic
+  planes does not change the Clifford invariant.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_baseChange`: the Clifford invariant of a
+  scalar extension is the scalar extension of the Clifford invariant.
+* {forward}`TauCeti.RegularFormClass.cliffordInvariant_four_nsmul_mk_rankOne`: any four-fold
+  multiple $`4 \cdot \langle a\rangle = \langle a, a, a, a\rangle` has Clifford invariant
+  $`[(-1, -1)]`, so $`\langle1, 1, 1, 1\rangle` and $`\langle-1, -1, -1, -1\rangle` also share their
+  Clifford invariant (cf.
+  {name}`TauCeti.RegularFormClass.four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one`).
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter V, §2 (Theorems 2.4 and 2.5), Definition 3.12,
   Theorem 3.20, and the Caution on p. 120.
 -/
@@ -181,9 +191,9 @@ private theorem presentationCliffordClass_eq_of_equiv {p q : RegularFormPresenta
 
 /-! ### The Clifford invariant -/
 
-/-- **The Clifford invariant of an isometry class of regular quadratic forms**: for a diagonal
-presentation `q` of rank `n`, the Brauer class of the Clifford algebra `C(q)` when `n` is even and
-of the even Clifford algebra `C₀(q)` when `n` is odd (Lam V.3.12). It does not depend on the
+/-- *The Clifford invariant of an isometry class of regular quadratic forms*: for a diagonal
+presentation $`q` of rank $`n`, the Brauer class of the Clifford algebra $`C(q)` when $`n` is even
+and of the even Clifford algebra $`C_0(q)` when $`n` is odd (Lam V.3.12). It does not depend on the
 presentation. -/
 noncomputable def cliffordInvariant : RegularFormClass K → BrauerGroup K :=
   Quotient.lift presentationCliffordClass fun _ _ => presentationCliffordClass_eq_of_equiv
@@ -209,7 +219,7 @@ section formClass
 
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The Clifford invariant of a regular form** is the Brauer class of any central simple algebra
+/-- *The Clifford invariant of a regular form* is the Brauer class of any central simple algebra
 isomorphic to its Clifford algebra. Such an algebra exists only in even dimension, because the
 Clifford algebra is not central in odd dimension. -/
 theorem cliffordInvariant_formClass_eq_mk (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -226,7 +236,7 @@ theorem cliffordInvariant_formClass_eq_mk (Q : QuadraticForm K V) (hQ : Q.Nondeg
   exact cliffordInvariant_mk_of_even p (hp ▸ h) A
     ((CliffordAlgebra.equivOfIsometry f.symm).trans e)
 
-/-- **The Clifford invariant of a regular form of odd dimension** is the Brauer class of any
+/-- *The Clifford invariant of a regular form of odd dimension* is the Brauer class of any
 central simple algebra isomorphic to its even Clifford algebra. -/
 theorem cliffordInvariant_formClass_of_odd (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (h : Odd (finrank K V)) (A : CSA.{u, u} K) (e : CliffordAlgebra.even Q ≃ₐ[K] A) :
@@ -241,7 +251,7 @@ end formClass
 
 /-! ### Two-torsion -/
 
-/-- **The Clifford invariant is `2`-torsion.** -/
+/-- *The Clifford invariant is $`2`-torsion.* -/
 theorem cliffordInvariant_sq (x : RegularFormClass K) : cliffordInvariant x ^ 2 = 1 := by
   suffices h : (cliffordInvariant x)⁻¹ = cliffordInvariant x by
     rw [_root_.sq, ← inv_mul_cancel (cliffordInvariant x), h]
@@ -259,7 +269,8 @@ theorem cliffordInvariant_sq (x : RegularFormClass K) : cliffordInvariant x ^ 2 
 
 /-! ### Low rank -/
 
-/-- The Clifford invariant is trivial in ranks `0` and `1`, where the selected algebra is `K`. -/
+/-- The Clifford invariant is trivial in ranks $`0` and $`1`, where the selected algebra is
+{lean}`K`. -/
 theorem cliffordInvariant_eq_one_of_rank_le_one {x : RegularFormClass K} (hx : x.rank ≤ 1) :
     cliffordInvariant x = 1 := by
   induction x using Quotient.inductionOn with
@@ -278,21 +289,23 @@ theorem cliffordInvariant_eq_one_of_rank_le_one {x : RegularFormClass K} (hx : x
 theorem cliffordInvariant_zero : cliffordInvariant (0 : RegularFormClass K) = 1 :=
   cliffordInvariant_eq_one_of_rank_le_one (by simp)
 
-/-- The unit class `⟨1⟩` has trivial Clifford invariant. -/
+/-- The unit class $`\langle1\rangle` has trivial Clifford invariant. -/
 @[simp]
 theorem cliffordInvariant_one : cliffordInvariant (1 : RegularFormClass K) = 1 :=
   cliffordInvariant_eq_one_of_rank_le_one rank_one.le
 
-/-- The binary presented form `⟨a, b⟩` is Mathlib's quaternion plane
-`CliffordAlgebraQuaternion.Q a b`, whose Clifford algebra is `ℍ[K, a, b]`: the shared isometry
-`QuaternionAlgebra.weightedSumSquaresIsometryEquivQ`, transported along `presentedForm_two`. -/
+/-- The binary presented form $`\langle a, b\rangle` is Mathlib's quaternion plane
+{lean}`CliffordAlgebraQuaternion.Q (a : K) b`, whose Clifford algebra is $`\mathbb{H}[K, a, b]`: the
+shared isometry {name}`QuaternionAlgebra.weightedSumSquaresIsometryEquivQ`, transported along
+{name}`presentedForm_two`. -/
 private def binaryIsometryEquiv (a b : Kˣ) :
     (presentedForm (⟨2, ![a, b]⟩ : RegularFormPresentation K)).IsometryEquiv
       (CliffordAlgebraQuaternion.Q (a : K) b) :=
   presentedForm_two ![a, b] ▸ QuaternionAlgebra.weightedSumSquaresIsometryEquivQ _
 
-/-- **The Clifford invariant of a binary form `⟨a, b⟩` is the quaternion symbol `[(a, b)]`**: the
-Clifford algebra of `⟨a, b⟩` is the quaternion algebra `ℍ[K, a, b]`. -/
+/-- *The Clifford invariant of a binary form $`\langle a, b\rangle` is the quaternion symbol
+$`[(a, b)]`*: the Clifford algebra of $`\langle a, b\rangle` is the quaternion algebra
+$`\mathbb{H}[K, a, b]`. -/
 @[simp]
 theorem cliffordInvariant_mk_binary (a b : Kˣ) :
     cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩) =
@@ -302,8 +315,8 @@ theorem cliffordInvariant_mk_binary (a b : Kˣ) :
     ((CliffordAlgebra.equivOfIsometry (binaryIsometryEquiv a b)).trans
       CliffordAlgebraQuaternion.equiv)
 
-/-- **The Clifford invariant of a ternary form** is the quaternion symbol
-`[(-a/c, -b/c)]`. -/
+/-- *The Clifford invariant of a ternary form* is the quaternion symbol
+$`[(-a/c, -b/c)]`. -/
 @[simp]
 theorem cliffordInvariant_mk_ternary (a b c : Kˣ) :
     cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨3, ![a, b, c]⟩) =
@@ -318,15 +331,19 @@ theorem cliffordInvariant_mk_ternary (a b c : Kˣ) :
 
 /-! ### Splitting off a binary plane and a line -/
 
-/-- Scaling every weight of a presentation by `c` presents the scalar multiple `c • q`. -/
+/-- Scaling every weight of a presentation by {lean}`c` presents the scalar multiple $`c \cdot q`.
+-/
 private def scaleIsometryEquiv (c : Kˣ) (p : RegularFormPresentation K) :
     ((c : K) • presentedForm p).IsometryEquiv
       (presentedForm (⟨p.1, fun i => c * p.2 i⟩ : RegularFormPresentation K)) :=
   ⟨LinearEquiv.refl K _, fun x => by simp [Finset.mul_sum, mul_assoc]⟩
 
-/-- **Splitting a binary plane off the Clifford invariant** (Lam, Chapter V, §2): for a class `x`
-of even rank, `c(⟨a, b⟩ ⊥ x) = [(a, b)] · c(⟨-ab⟩ ⊗ x)`. Indeed the Clifford algebra of
-`⟨a, b⟩ ⊥ q` is `ℍ[K, a, b] ⊗ C(-a⁻¹b⁻¹ · q)`, and `-a⁻¹b⁻¹` and `-ab` differ by a square. -/
+/-- *Splitting a binary plane off the Clifford invariant* (Lam, Chapter V, §2): for a class
+{lean}`x` of even rank,
+$`c(\langle a, b\rangle \bot x) = [(a, b)] \cdot c(\langle-ab\rangle \otimes x)`. Indeed the
+Clifford algebra of $`\langle a, b\rangle \bot q` is
+$`\mathbb{H}[K, a, b] \otimes C(-a^{-1}b^{-1} \cdot q)`, and $`-a^{-1}b^{-1}` and $`-ab` differ by a
+square. -/
 theorem cliffordInvariant_mk_binary_add (a b : Kˣ) {x : RegularFormClass K} (hx : Even x.rank) :
     cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩ + x) =
       BrauerGroup.quaternionClass a b *
@@ -350,9 +367,10 @@ theorem cliffordInvariant_mk_binary_add (a b : Kˣ) {x : RegularFormClass K} (hx
       Algebra.TensorProduct.congr AlgEquiv.refl
         (CliffordAlgebra.equivOfIsometry (scaleIsometryEquiv (-(a⁻¹ * b⁻¹)) p))
 
-/-- **Splitting a line off the Clifford invariant**: for a class `x` of even rank,
-`c(x ⊥ ⟨a⟩) = c(⟨-a⟩ ⊗ x)`. The even Clifford algebra of `q ⊥ ⟨a⟩` is the Clifford algebra of
-`-a⁻¹ · q`, and `-a⁻¹` and `-a` differ by a square. -/
+/-- *Splitting a line off the Clifford invariant*: for a class {lean}`x` of even rank,
+$`c(x \bot \langle a\rangle) = c(\langle-a\rangle \otimes x)`. The even Clifford algebra of
+$`q \bot \langle a\rangle` is the Clifford algebra of $`-a^{-1} \cdot q`, and $`-a^{-1}` and $`-a`
+differ by a square. -/
 theorem cliffordInvariant_add_mk_rankOne (a : Kˣ) {x : RegularFormClass K} (hx : Even x.rank) :
     cliffordInvariant (x + Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) =
       cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => -a⟩ * x) := by
@@ -378,8 +396,8 @@ theorem cliffordInvariant_add_mk_rankOne (a : Kˣ) {x : RegularFormClass K} (hx 
       (TauCeti.CliffordAlgebra.evenProdSMulSqEquiv (presentedForm p) a).trans <|
       CliffordAlgebra.equivOfIsometry (scaleIsometryEquiv (-a⁻¹) p)
 
-/-- **The Clifford invariant of a quaternary form** is the product of quaternion symbols
-`[(a, b)] · [(-abc, -abd)]`, by splitting off the plane `⟨a, b⟩`. -/
+/-- *The Clifford invariant of a quaternary form* is the product of quaternion symbols
+$`[(a, b)] \cdot [(-abc, -abd)]`, by splitting off the plane $`\langle a, b\rangle`. -/
 @[simp]
 theorem cliffordInvariant_mk_quaternary (a b c d : Kˣ) :
     cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨4, ![a, b, c, d]⟩) =
@@ -395,8 +413,8 @@ theorem cliffordInvariant_mk_quaternary (a b c d : Kˣ) :
   rw [h4, cliffordInvariant_mk_binary_add a b (by simp), mk_mul_mk,
     RegularFormPresentation.rankOne_tmul, hw, cliffordInvariant_mk_binary]
 
-/-- **In ranks at most two the Clifford invariant is the Hasse invariant.** This is the low-rank
-case of Lam V.3.20, whose correction terms vanish for `n ≤ 2`. -/
+/-- *In ranks at most two the Clifford invariant is the Hasse invariant.* This is the low-rank
+case of Lam V.3.20, whose correction terms vanish for $`n \le 2`. -/
 theorem cliffordInvariant_eq_hasseInvariant_of_rank_le_two {x : RegularFormClass K}
     (hx : x.rank ≤ 2) : cliffordInvariant x = hasseInvariant x := by
   rcases Nat.lt_or_ge x.rank 2 with h | h
@@ -409,8 +427,8 @@ theorem cliffordInvariant_eq_hasseInvariant_of_rank_le_two {x : RegularFormClass
       have hw : w = ![w 0, w 1] := by ext i; fin_cases i <;> rfl
       rw [hw, cliffordInvariant_mk_binary, hasseInvariant_mk_binary]
 
-/-- **Lam's Clifford--Hasse comparison in rank three.** For `q = ⟨a,b,c⟩`,
-`c(q) = s(q) · [(-1,abc)] · [(-1,-1)]`. These are exactly the two correction terms in
+/-- *Lam's Clifford--Hasse comparison in rank three.* For $`q = \langle a,b,c\rangle`,
+$`c(q) = s(q) \cdot [(-1,abc)] \cdot [(-1,-1)]`. These are exactly the two correction terms in
 Lam V.3.20, since both relevant binomial exponents are one in rank three. -/
 theorem cliffordInvariant_mk_ternary_eq_hasseInvariant_mul (a b c : Kˣ) :
     cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨3, ![a, b, c]⟩) =
@@ -424,9 +442,9 @@ theorem cliffordInvariant_mk_ternary_eq_hasseInvariant_mul (a b c : Kˣ) :
     simp [Fin.prod_univ_succ, mul_assoc]
   rw [cliffordInvariant_mk_ternary, hexp, BrauerGroup.quaternionClass_neg_inv_mul_neg_inv_mul]
 
-/-- **Lam's Clifford--Hasse comparison for every rank-three regular-form class.** The second
-correction pairs `-1` with the discriminant, while the last is the constant symbol
-`[(-1,-1)]`. -/
+/-- *Lam's Clifford--Hasse comparison for every rank-three regular-form class.* The second
+correction pairs $`-1` with the discriminant, while the last is the constant symbol
+$`[(-1,-1)]`. -/
 theorem cliffordInvariant_eq_hasseInvariant_mul_of_rank_eq_three {x : RegularFormClass K}
     (hx : x.rank = 3) :
     cliffordInvariant x = hasseInvariant x *
@@ -451,7 +469,7 @@ section Lam
 
 open BrauerGroup
 
-/-- The statement of Lam's comparison for a class `x`. -/
+/-- The statement of Lam's comparison for a class {lean}`x`. -/
 private def LamFormula (x : RegularFormClass K) : Prop :=
   cliffordInvariant x = hasseInvariant x *
     quaternionClassOnSquareClasses (squareClass (-1 : Kˣ)) (discr x) ^ (rank x - 1).choose 2 *
@@ -575,9 +593,9 @@ private theorem lamFormula_of_rank_eq_two_mul (m : ℕ) :
     exact lamFormula_mk_binary_add a b ⟨m, by omega⟩ (by omega)
       (ih _ (by rw [rank_mul, rank_mk, one_mul]; omega))
 
-/-- **Lam's comparison of the Clifford and Hasse invariants** (Lam V.3.20). For a class of
-rank `n` with discriminant `d`, `c(q) = s(q) · [(-1, d)]^C(n-1,2) · [(-1,-1)]^C(n+1,4)`, where
-`C(n-1,2) = (n-1)(n-2)/2` and `C(n+1,4) = (n+1)n(n-1)(n-2)/24`. -/
+/-- *Lam's comparison of the Clifford and Hasse invariants* (Lam V.3.20). For a class of rank $`n`
+with discriminant $`d`, $`c(q) = s(q) \cdot [(-1, d)]^C(n-1,2) \cdot [(-1,-1)]^C(n+1,4)`, where
+$`C(n-1,2) = (n-1)(n-2)/2` and $`C(n+1,4) = (n+1)n(n-1)(n-2)/24`. -/
 theorem cliffordInvariant_eq_hasseInvariant_mul (x : RegularFormClass K) :
     cliffordInvariant x = hasseInvariant x *
       quaternionClassOnSquareClasses (squareClass (-1 : Kˣ)) (discr x) ^
@@ -601,8 +619,8 @@ theorem cliffordInvariant_mem_quaternionSubgroup (x : RegularFormClass K) :
     (pow_mem (quaternionClassOnSquareClasses_mem_quaternionSubgroup K _ _) _))
     (pow_mem (quaternionClass_mem_quaternionSubgroup K _ _) _)
 
-/-- With trivial signed discriminant the discriminant is the sign `C(n,2) • [-1]`, so a quaternion
-symbol against it is a power of the symbol against `-1`. -/
+/-- With trivial signed discriminant the discriminant is the sign $`C(n,2) \cdot [-1]`, so a
+quaternion symbol against it is a power of the symbol against $`-1`. -/
 private theorem quaternionClassOnSquareClasses_discr_of_signedDiscr_eq_zero (u : Kˣ)
     {x : RegularFormClass K} (hd : signedDiscr x = 0) :
     quaternionClassOnSquareClasses (squareClass u) (discr x) =
@@ -610,11 +628,12 @@ private theorem quaternionClassOnSquareClasses_discr_of_signedDiscr_eq_zero (u :
   rw [discr_eq_sign_add_signedDiscr, hd, add_zero (M := SquareClassGroup K), ← squareClass_pow,
     quaternionClassOnSquareClasses_squareClass, quaternionClass_pow_right]
 
-/-- **Lam's comparison on the square of the fundamental ideal.** For a class of rank `2m` with
-trivial signed discriminant, `c(q) = s(q) · [(-1,-1)]^C(m,2)`: the discriminant correction in
-`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul` cancels. These are the classes
-whose Witt class lies in the square of the fundamental ideal
-(`TauCeti.wittClass_mem_fundamentalIdeal_sq_iff`). -/
+/-- *Lam's comparison on the square of the fundamental ideal.* For a class of rank $`2m` with
+trivial signed discriminant, $`c(q) = s(q) \cdot [(-1,-1)]^C(m,2)`: the discriminant correction in
+{name}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul` cancels. These are the
+classes whose Witt class lies in the square of the fundamental ideal
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Witt.Discriminant")}`TauCeti.wittClass_mem_fundamentalIdeal_sq_iff`).
+-/
 theorem cliffordInvariant_eq_hasseInvariant_mul_of_signedDiscr_eq_zero {x : RegularFormClass K}
     {m : ℕ} (hx : x.rank = 2 * m) (hd : signedDiscr x = 0) :
     cliffordInvariant x = hasseInvariant x * quaternionClass (-1) (-1) ^ m.choose 2 :=
@@ -630,24 +649,25 @@ theorem cliffordInvariant_eq_hasseInvariant_mul_of_signedDiscr_eq_zero {x : Regu
 
 end Lam
 
-/-- **The Clifford invariant of a sum of squares**: the form `n⟨1⟩ = ⟨1, …, 1⟩` has Clifford
-invariant `[(-1,-1)]^C(n+1,4)`. Its Hasse invariant and its discriminant are trivial, so of Lam's
-comparison only the constant correction `[(-1,-1)]^C(n+1,4)` survives. -/
+/-- *The Clifford invariant of a sum of squares*: the form
+$`n\langle1\rangle = \langle1, \ldots, 1\rangle` has Clifford invariant $`[(-1,-1)]^C(n+1,4)`. Its
+Hasse invariant and its discriminant are trivial, so of Lam's comparison only the constant
+correction $`[(-1,-1)]^C(n+1,4)` survives. -/
 @[simp]
 theorem cliffordInvariant_natCast (n : ℕ) :
     cliffordInvariant (n : RegularFormClass K) =
       BrauerGroup.quaternionClass (-1) (-1) ^ (n + 1).choose 4 := by
   simp [cliffordInvariant_eq_hasseInvariant_mul]
 
-/-- **The Clifford invariant of a sum of squares**, for a numeral `n ≥ 2`. -/
+/-- *The Clifford invariant of a sum of squares*, for a numeral $`n \ge 2`. -/
 @[simp]
 theorem cliffordInvariant_ofNat (n : ℕ) [n.AtLeastTwo] :
     cliffordInvariant (ofNat(n) : RegularFormClass K) =
       BrauerGroup.quaternionClass (-1) (-1) ^ ((ofNat(n) : ℕ) + 1).choose 4 :=
   cliffordInvariant_natCast n
 
-/-- The hyperbolic plane has trivial Clifford invariant: its Clifford algebra `ℍ[K, 1, -1]` is
-split. -/
+/-- The hyperbolic plane has trivial Clifford invariant: its Clifford algebra
+$`\mathbb{H}[K, 1, -1]` is split. -/
 @[simp]
 theorem cliffordInvariant_hyperbolicClass : cliffordInvariant (hyperbolicClass K) = 1 := by
   rw [hyperbolicClass_def, cliffordInvariant_mk_binary, BrauerGroup.quaternionClass_one_left]
@@ -675,10 +695,10 @@ theorem cliffordInvariant_mk_rankOne_mul_of_odd (t : Kˣ) {x : RegularFormClass 
     rw [hform]
     exact (CliffordAlgebra.evenEquivEvenSMul (presentedForm p) t).symm
 
-/-- **Scaling preserves the Clifford invariant of a class with trivial signed discriminant**:
-for a class `x` with trivial signed discriminant, `c(⟨t⟩ ⊗ x) = c(x)`. In even rank this says
-that the Witt class lies in the square of the fundamental ideal; in odd rank it is
-`cliffordInvariant_mk_rankOne_mul_of_odd`. -/
+/-- *Scaling preserves the Clifford invariant of a class with trivial signed discriminant*: for a
+class {lean}`x` with trivial signed discriminant, $`c(\langle t\rangle \otimes x) = c(x)`. In even
+rank this says that the Witt class lies in the square of the fundamental ideal; in odd rank it is
+{name}`cliffordInvariant_mk_rankOne_mul_of_odd`. -/
 theorem cliffordInvariant_mk_rankOne_mul_of_signedDiscr_eq_zero (t : Kˣ)
     {x : RegularFormClass K} (hd : signedDiscr x = 0) :
     cliffordInvariant (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => t⟩ * x) =
@@ -712,11 +732,12 @@ theorem cliffordInvariant_mk_rankOne_mul_of_signedDiscr_eq_zero (t : Kˣ)
     _ = cliffordInvariant x :=
         (cliffordInvariant_eq_hasseInvariant_mul_of_signedDiscr_eq_zero hm2 hd).symm
 
-/-- **Additivity of the Clifford invariant on the square of the fundamental ideal**: if `x` has
-even rank and trivial signed discriminant, that is if its Witt class lies in `I(K)²`
-(`TauCeti.wittClass_mem_fundamentalIdeal_sq_iff`), then `c(x ⊥ y) = c(x) · c(y)` for every class
-`y`. The identity fails for a general pair: for `x = y = ⟨-1⟩` the left side is
-`c⟨-1, -1⟩ = [(-1, -1)]`, which is nontrivial over `ℝ`, while `c⟨-1⟩ = 1` in rank one. -/
+/-- *Additivity of the Clifford invariant on the square of the fundamental ideal*: if {lean}`x` has
+even rank and trivial signed discriminant, that is if its Witt class lies in $`I(K)^2`
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Witt.Discriminant")}`TauCeti.wittClass_mem_fundamentalIdeal_sq_iff`),
+then $`c(x \bot y) = c(x) \cdot c(y)` for every class {lean}`y`. The identity fails for a general
+pair: for $`x = y = \langle-1\rangle` the left side is $`c\langle-1, -1\rangle = [(-1, -1)]`, which
+is nontrivial over $`\mathbb{R}`, while $`c\langle-1\rangle = 1` in rank one. -/
 theorem cliffordInvariant_add_of_signedDiscr_eq_zero {x : RegularFormClass K} (hx : Even x.rank)
     (hd : signedDiscr x = 0) (y : RegularFormClass K) :
     cliffordInvariant (x + y) = cliffordInvariant x * cliffordInvariant y := by
@@ -765,8 +786,8 @@ section BaseChange
 
 variable {L : Type u} [Field L] [Algebra K L] [Invertible (2 : L)]
 
-/-- **The Clifford invariant commutes with scalar extension**: the Clifford invariant of the
-extension of a class to `L` is the image of its Clifford invariant in the Brauer group of `L`. -/
+/-- *The Clifford invariant commutes with scalar extension*: the Clifford invariant of the extension
+of a class to {lean}`L` is the image of its Clifford invariant in the Brauer group of {lean}`L`. -/
 @[simp]
 theorem cliffordInvariant_baseChange (x : RegularFormClass K) :
     cliffordInvariant (baseChange L x) = BrauerGroup.baseChange K L (cliffordInvariant x) := by
@@ -777,15 +798,18 @@ end BaseChange
 
 /-! ### Four-fold multiples of a line -/
 
-/-- Any four-fold multiple `4 • ⟨a⟩ = ⟨a, a, a, a⟩` of a rank-one class has Clifford invariant
-`[(-1, -1)]`: `4 = ⟨1, 1, 1, 1⟩` has trivial signed discriminant (`C(4, 2) = 6` is even), so scaling
-it by `⟨a⟩` preserves its Clifford invariant `[(-1, -1)]^C(5, 4) = [(-1, -1)]`.
+/-- Any four-fold multiple $`4 \cdot \langle a\rangle = \langle a, a, a, a\rangle` of a rank-one
+class has Clifford invariant $`[(-1, -1)]`: $`4 = \langle1, 1, 1, 1\rangle` has trivial signed
+discriminant ($`C(4, 2) = 6` is even), so scaling it by $`\langle a\rangle` preserves its Clifford
+invariant $`[(-1, -1)]^C(5, 4) = [(-1, -1)]`.
 
-In particular, `4 • 1 = ⟨1, 1, 1, 1⟩` (`a = 1`, via `mk_rankOne_one`) and
-`4 • ⟨-1⟩ = ⟨-1, -1, -1, -1⟩` (`a = -1`) share their Clifford invariant `[(-1, -1)]`; combined with
-`TauCeti.RegularFormClass.four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one`, this shows that over
-any semireal field, `(rank, discr, hasseInvariant, cliffordInvariant)` does not classify regular
-forms. -/
+In particular, $`4 \cdot 1 = \langle1, 1, 1, 1\rangle` ($`a = 1`, via {name}`mk_rankOne_one`) and
+$`4 \cdot \langle-1\rangle = \langle-1, -1, -1, -1\rangle` ($`a = -1`) share their Clifford
+invariant $`[(-1, -1)]`; combined with
+{name}`TauCeti.RegularFormClass.four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one`, this shows that
+over any semireal field, ({name}`TauCeti.RegularFormClass.rank`,
+{name}`TauCeti.RegularFormClass.discr`, {name}`TauCeti.RegularFormClass.hasseInvariant`,
+{name}`TauCeti.RegularFormClass.cliffordInvariant`) does not classify regular forms. -/
 theorem cliffordInvariant_four_nsmul_mk_rankOne (a : Kˣ) :
     cliffordInvariant (4 • Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) =
       BrauerGroup.quaternionClass (-1 : Kˣ) (-1) := by

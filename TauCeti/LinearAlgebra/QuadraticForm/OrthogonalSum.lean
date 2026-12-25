@@ -10,29 +10,35 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of quadratic maps on coordinate spaces
 
-For quadratic maps `Q` on `ι → M` and `Q'` on `ι' → M`, their orthogonal sum is the quadratic map
-`x ↦ Q (x ∘ inl) + Q' (x ∘ inr)` on `ι ⊕ ι' → M` (`QuadraticMap.orthogonalSum`): Mathlib's
-`QuadraticMap.prod` transported along `LinearEquiv.sumArrowLequivProdArrow`
-(`QuadraticMap.orthogonalSum_eq_comp`). Its polar form is the sum of the two polar forms
-(`QuadraticMap.polar_orthogonalSum`), so it is nondegenerate exactly when both polar forms are
-(`QuadraticMap.nondegenerate_polarBilin_orthogonalSum_iff`). For quadratic forms on `ι → R`, the
-Gram matrix of the polar form of the sum is the block diagonal matrix of the two Gram matrices
-(`QuadraticMap.toMatrix'_polarBilin_orthogonalSum`).
+For quadratic maps $`Q` on $`\iota \to M` and $`Q'` on $`\iota' \to M`, their orthogonal sum is the
+quadratic map $`x \mapsto Q(x \circ \operatorname{inl}) + Q'(x \circ \operatorname{inr})` on
+$`\iota \oplus \iota' \to M` ({forward}`QuadraticMap.orthogonalSum`): Mathlib's
+{name}`QuadraticMap.prod` transported along {name}`LinearEquiv.sumArrowLequivProdArrow`
+({forward}`QuadraticMap.orthogonalSum_eq_comp`). Its polar form is the sum of the two polar forms
+({forward}`QuadraticMap.polar_orthogonalSum`), so it is nondegenerate exactly when both polar forms
+are ({forward}`QuadraticMap.nondegenerate_polarBilin_orthogonalSum_iff`). For quadratic forms on
+$`\iota \to R`, the Gram matrix of the polar form of the sum is the block diagonal matrix of the two
+Gram matrices ({forward}`QuadraticMap.toMatrix'_polarBilin_orthogonalSum`).
 
 ## Main definitions
 
-* `QuadraticMap.orthogonalSum Q Q'`: the orthogonal sum of `Q` and `Q'` on `ι ⊕ ι' → M`.
+* {forward}`QuadraticMap.orthogonalSum` $`Q` $`Q'`: the orthogonal sum of $`Q` and $`Q'` on
+  $`\iota \oplus \iota' \to M`.
 
 ## Main results
 
-* `QuadraticMap.toMatrix'_polarBilin_orthogonalSum`: the polar Gram matrix of `Q.orthogonalSum Q'`
-  is `fromBlocks A 0 0 A'`.
-* `QuadraticMap.nondegenerate_polarBilin_orthogonalSum_iff`: the polar form of `Q.orthogonalSum Q'`
-  is nondegenerate if and only if those of `Q` and `Q'` are.
+* {forward}`QuadraticMap.toMatrix'_polarBilin_orthogonalSum`: the polar Gram matrix of
+  {forward}`QuadraticMap.orthogonalSum` $`Q` $`Q'` is $`\operatorname{fromBlocks}(A, 0, 0, A')`.
+* {forward}`QuadraticMap.nondegenerate_polarBilin_orthogonalSum_iff`: the polar form of
+  {forward}`QuadraticMap.orthogonalSum` $`Q` $`Q'` is nondegenerate if and only if those of $`Q`
+  and $`Q'` are.
 -/
 
 public section
@@ -45,8 +51,9 @@ section Semiring
 
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
 
-/-- The orthogonal sum `x ↦ Q (x ∘ inl) + Q' (x ∘ inr)` of quadratic maps on `ι → M` and `ι' → M`,
-as a quadratic map on `ι ⊕ ι' → M`. -/
+/-- The orthogonal sum $`x \mapsto Q(x \circ \operatorname{inl}) + Q'(x \circ \operatorname{inr})`
+of quadratic maps on $`\iota \to M` and $`\iota' \to M`, as a quadratic map on
+$`\iota \oplus \iota' \to M`. -/
 noncomputable def orthogonalSum (Q : QuadraticMap R (ι → M) N) (Q' : QuadraticMap R (ι' → M) N) :
     QuadraticMap R (ι ⊕ ι' → M) N :=
   (Q.prod Q').comp (LinearEquiv.sumArrowLequivProdArrow ι ι' R M).toLinearMap
@@ -58,8 +65,8 @@ theorem orthogonalSum_apply (Q : QuadraticMap R (ι → M) N) (Q' : QuadraticMap
     Q.orthogonalSum Q' x = Q (fun i ↦ x (.inl i)) + Q' (fun i ↦ x (.inr i)) :=
   (rfl)
 
-/-- An orthogonal sum is `QuadraticMap.prod` pulled back along
-`LinearEquiv.sumArrowLequivProdArrow`. -/
+/-- An orthogonal sum is {name}`QuadraticMap.prod` pulled back along
+{name}`LinearEquiv.sumArrowLequivProdArrow`. -/
 theorem orthogonalSum_eq_comp (Q : QuadraticMap R (ι → M) N) (Q' : QuadraticMap R (ι' → M) N) :
     Q.orthogonalSum Q' =
       (Q.prod Q').comp (LinearEquiv.sumArrowLequivProdArrow ι ι' R M).toLinearMap :=
@@ -85,9 +92,9 @@ theorem polar_orthogonalSum (Q : QuadraticMap R (ι → M) N) (Q' : QuadraticMap
 
 /-- The polar form of an orthogonal sum on vectors given by their two halves.
 
-This is not `@[simp]`, since `simp` proves it from `polar_orthogonalSum`; rewriting with it first
-keeps a zero half as `0` rather than `fun _ ↦ 0`, so that `polar_zero_left` and `polar_zero_right`
-apply. -/
+This is not {attr}`@[simp]`, since {tactic}`simp` proves it from {name}`polar_orthogonalSum`;
+rewriting with it first keeps a zero half as $`0` rather than {lean}`fun _ ↦ 0`, so that
+{name}`polar_zero_left` and {name}`polar_zero_right` apply. -/
 theorem polar_orthogonalSum_elim (Q : QuadraticMap R (ι → M) N) (Q' : QuadraticMap R (ι' → M) N)
     (x y : ι → M) (x' y' : ι' → M) :
     polar (Q.orthogonalSum Q') (Sum.elim x x') (Sum.elim y y') = polar Q x y + polar Q' x' y' :=

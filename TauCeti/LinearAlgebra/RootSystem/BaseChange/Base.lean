@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic
 public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
 
+set_option doc.verso true
+
 /-!
 # Extension of scalars of a base
 
@@ -17,16 +19,17 @@ heights and Cartan matrices are preserved. No spanning hypothesis is imposed on 
 coroots: in particular this construction applies to integral reductive root data with central
 directions in their character and cocharacter lattices.
 
-For an integral datum, `b.baseChange ℚ` gives its chosen base over the rationals. One can then
-restrict to the rational root and coroot spans using `Base.restrictScalars'` and decompose into
-based irreducible components.
+For an integral datum, the base change of $`b` to $`\mathbb{Q}` gives its chosen base over the
+rationals. One can then restrict to the rational root and coroot spans using
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Base.Basic")}`RootPairing.Base.restrictScalars'`
+and decompose into based irreducible components.
 
-The root pairing itself is `RootPairing.baseChange`; preservation of linear independence uses
-Mathlib's `Module.Flat.linearIndependent_one_tmul`.
+The root pairing itself is {name}`RootPairing.baseChange`; preservation of linear independence uses
+Mathlib's {name}`Module.Flat.linearIndependent_one_tmul`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section

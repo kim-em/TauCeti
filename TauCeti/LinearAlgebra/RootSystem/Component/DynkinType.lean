@@ -21,13 +21,16 @@ import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.CartanType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynkin types of the irreducible components of an integral root datum
 
 Each irreducible component of a based finite reduced integral root datum has a unique valid Dynkin
-type `t`, and its root indices are identified with those of the pinned simply connected root datum
-of type `t`, matching simple roots and all integer root-coroot pairings. The identification is one
+type $`t`, and its root indices are identified with those of the pinned simply connected root datum
+of type $`t`, matching simple roots and all integer root-coroot pairings. The identification is one
 of root indices only: the roots and coroots of the component may span sublattices that are not
 direct summands of the ambient lattices, and the ambient datum may have central directions.
 
@@ -36,22 +39,23 @@ root system to which the Cartan-Killing classification applies.
 
 ## Main definitions
 
-* `RootPairing.Base.componentDynkinType`: the Dynkin type of an irreducible component.
-* `RootPairing.Base.componentIndexEquiv`: a bijection from the roots of the component to the roots
-  of the pinned simply connected root datum of that type.
+* {forward}`RootPairing.Base.componentDynkinType`: the Dynkin type of an irreducible component.
+* {forward}`RootPairing.Base.componentIndexEquiv`: a bijection from the roots of the component to
+  the roots of the pinned simply connected root datum of that type.
 
 ## Main results
 
-* `RootPairing.Base.pairing_componentIndexEquiv`: the bijection preserves the integer pairings.
-* `RootPairing.Base.componentIndexEquiv_mem_support_iff`: it matches the simple roots.
-* `RootPairing.Base.componentDynkinType_eq_of_equiv`: the integer pairings of the component
+* {forward}`RootPairing.Base.pairing_componentIndexEquiv`: the bijection preserves the integer
+  pairings.
+* {forward}`RootPairing.Base.componentIndexEquiv_mem_support_iff`: it matches the simple roots.
+* {forward}`RootPairing.Base.componentDynkinType_eq_of_equiv`: the integer pairings of the component
   determine its type.
-* `RootPairing.Base.componentDynkinType_eq_componentDynkinType`: the type does not depend on the
-  base.
+* {forward}`RootPairing.Base.componentDynkinType_eq_componentDynkinType`: the type does not depend
+  on the base.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1 and §4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1 and §4.
 -/
 
 public section
@@ -103,8 +107,8 @@ private theorem exists_dynkinType_equiv (b : P.Base) (C : P.Component) :
     exact (b'.indexEquivOfCartanMatrixEq_mem_support_iff _ s hs _).trans
       (b.mem_support_rationalComponentBase C i)
 
-/-- The **Dynkin type of an irreducible component** of a based finite reduced integral root
-datum. It is characterized by `RootPairing.Base.componentDynkinType_eq_of_equiv`. -/
+/-- The *Dynkin type of an irreducible component* of a based finite reduced integral root
+datum. It is characterized by {forward}`RootPairing.Base.componentDynkinType_eq_of_equiv`. -/
 noncomputable def componentDynkinType (b : P.Base) (C : P.Component) : DynkinType :=
   (b.exists_dynkinType_equiv C).choose
 
@@ -115,34 +119,34 @@ theorem valid_componentDynkinType (b : P.Base) (C : P.Component) :
 
 /-- A bijection from the roots of an irreducible component to the roots of the pinned simply
 connected root datum of its Dynkin type. It preserves integer pairings
-(`RootPairing.Base.pairing_componentIndexEquiv`) and matches the simple roots
-(`RootPairing.Base.componentIndexEquiv_mem_support_iff`). -/
+({forward}`RootPairing.Base.pairing_componentIndexEquiv`) and matches the simple roots
+({forward}`RootPairing.Base.componentIndexEquiv_mem_support_iff`). -/
 noncomputable def componentIndexEquiv (b : P.Base) (C : P.Component) :
     C.supp ≃ Fin (b.componentDynkinType C).numRoots :=
   (b.exists_dynkinType_equiv C).choose_spec.choose_spec.choose
 
-/-- `RootPairing.Base.componentIndexEquiv` preserves the integer root-coroot pairings. -/
+/-- {name}`RootPairing.Base.componentIndexEquiv` preserves the integer root-coroot pairings. -/
 @[simp]
 theorem pairing_componentIndexEquiv (b : P.Base) (C : P.Component) (i j : C.supp) :
     ((b.componentDynkinType C).simplyConnectedRootDatum (b.valid_componentDynkinType C)).pairing
       (b.componentIndexEquiv C i) (b.componentIndexEquiv C j) = P.pairing i j :=
   (b.exists_dynkinType_equiv C).choose_spec.choose_spec.choose_spec.1 i j
 
-/-- `RootPairing.Base.componentIndexEquiv` matches the simple roots of the component with those of
-the pinned base. -/
+/-- {name}`RootPairing.Base.componentIndexEquiv` matches the simple roots of the component with
+those of the pinned base. -/
 theorem componentIndexEquiv_mem_support_iff (b : P.Base) (C : P.Component) (i : C.supp) :
     b.componentIndexEquiv C i ∈ ((b.componentDynkinType C).simplyConnectedBase
       (b.valid_componentDynkinType C)).support ↔ (i : ι) ∈ b.support :=
   (b.exists_dynkinType_equiv C).choose_spec.choose_spec.choose_spec.2 i
 
-/-- The simp-normal form of `RootPairing.Base.componentIndexEquiv_mem_support_iff`: the simple roots
-of the component are those whose index in the pinned root datum is less than the rank. -/
+/-- The simp-normal form of {name}`RootPairing.Base.componentIndexEquiv_mem_support_iff`: the simple
+roots of the component are those whose index in the pinned root datum is less than the rank. -/
 @[simp]
 theorem componentIndexEquiv_lt_rank_iff (b : P.Base) (C : P.Component) (i : C.supp) :
     (b.componentIndexEquiv C i : ℕ) < (b.componentDynkinType C).rank ↔ (i : ι) ∈ b.support := by
   rw [← b.componentIndexEquiv_mem_support_iff C i, DynkinType.mem_support_simplyConnectedBase]
 
-/-- **Uniqueness of the Dynkin type of a component.** A valid type whose pinned simply connected
+/-- *Uniqueness of the Dynkin type of a component.* A valid type whose pinned simply connected
 root datum matches the roots of the component with their integer pairings is the Dynkin type of the
 component. -/
 theorem componentDynkinType_eq_of_equiv (b : P.Base) (C : P.Component) {t : DynkinType}
@@ -158,7 +162,7 @@ theorem componentDynkinType_eq_of_equiv (b : P.Base) (C : P.Component) {t : Dynk
   exact (h.of_base (t.simplyConnectedBase ht)).eq_of_valid
     (t.hasCartanType_simplyConnectedRootDatum ht) ht' ht
 
-/-- **The Dynkin type of a component does not depend on the base.** -/
+/-- *The Dynkin type of a component does not depend on the base.* -/
 theorem componentDynkinType_eq_componentDynkinType (b b' : P.Base) (C : P.Component) :
     b.componentDynkinType C = b'.componentDynkinType C :=
   b.componentDynkinType_eq_of_equiv C (b'.valid_componentDynkinType C) (b'.componentIndexEquiv C)

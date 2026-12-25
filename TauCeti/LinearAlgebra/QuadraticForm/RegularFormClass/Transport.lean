@@ -7,59 +7,66 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of regular-form isometry classes along field isomorphisms
 
-A ring isomorphism `e : K ≃+* L` of fields, in any two universes, maps a diagonal presentation
-over `K` to the presentation over `L` of the same rank whose weights are the images of the
-original weights under `e`, with inverse given by `e.symm`. When `2` is invertible in both fields,
-scalar extension along `e` and along `e.symm` are mutually inverse semiring homomorphisms on
-isometry classes, packaged as `TauCeti.RegularFormClass.mapRingEquiv e`.
+A ring isomorphism $`e : K \simeq_{+*} L` of fields, in any two universes, maps a diagonal
+presentation over $`K` to the presentation over $`L` of the same rank whose weights are the images
+of the original weights under $`e`, with inverse given by {name}`RingEquiv.symm` of $`e`. When $`2`
+is invertible in both fields, scalar extension along $`e` and along {name}`RingEquiv.symm` of $`e`
+are mutually inverse semiring homomorphisms on isometry classes, packaged as
+{forward}`TauCeti.RegularFormClass.mapRingEquiv` applied to $`e`.
 
-Unlike `TauCeti.RegularFormClass.baseChange`, this equivalence takes the isomorphism explicitly and
-needs no ambient `Algebra K L` instance, which makes it usable directly along completion
-isomorphisms such as `adicCompletionCongr`.
+Unlike {name}`TauCeti.RegularFormClass.baseChange`, this equivalence takes the isomorphism
+explicitly and needs no ambient {name}`Algebra` $`K` $`L` instance, which makes it usable directly
+along completion isomorphisms such as the adic-completion congruence isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.RegularFormPresentation.equivOfRingEquiv`: the equivalence of diagonal presentations
-  induced by a ring isomorphism of fields.
-* `TauCeti.RegularFormPresentation.coordEquivOfRingEquiv`: the coordinate semilinear equivalence
-  induced by a ring isomorphism of fields on a diagonal presentation.
-* `TauCeti.RegularFormClass.mapRingEquiv`: the semiring isomorphism of regular-form isometry
-  classes induced by a ring isomorphism of fields in which `2` is invertible.
+* {forward}`TauCeti.RegularFormPresentation.equivOfRingEquiv`: the equivalence of diagonal
+  presentations induced by a ring isomorphism of fields.
+* {forward}`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv`: the coordinate semilinear
+  equivalence induced by a ring isomorphism of fields on a diagonal presentation.
+* {forward}`TauCeti.RegularFormClass.mapRingEquiv`: the semiring isomorphism of regular-form
+  isometry classes induced by a ring isomorphism of fields in which $`2` is invertible.
 
 ## Main results
 
-* `TauCeti.RegularFormPresentation.equivOfRingEquiv_mk`: transport of an explicit diagonal
-  presentation `⟨n, a⟩`.
-* `TauCeti.presentedForm_equivOfRingEquiv`: evaluation of a transported presented form along
-  `TauCeti.RegularFormPresentation.coordEquivOfRingEquiv`.
-* `TauCeti.presentedForm_equivOfRingEquiv_eq_transport`: the form presented by a transported
-  presentation is `QuadraticMap.transport` along `coordEquivOfRingEquiv`.
-* `TauCeti.equivalent_presentedForm_equivOfRingEquiv_iff`: presentation transport preserves and
-  reflects isometry of the presented forms, without assuming `2` is invertible.
-* `TauCeti.RegularFormPresentation.equivOfRingEquiv_refl`,
-  `TauCeti.RegularFormPresentation.equivOfRingEquiv_symm`,
-  `TauCeti.RegularFormPresentation.equivOfRingEquiv_trans`: identity, inverse, and composition
-  laws on presentations.
-* `TauCeti.RegularFormPresentation.equivOfRingEquiv_baseChange`: naturality with respect to
+* {forward}`TauCeti.RegularFormPresentation.equivOfRingEquiv_mk`: transport of an explicit diagonal
+  presentation $`\langle n, a\rangle`.
+* {forward}`TauCeti.presentedForm_equivOfRingEquiv`: evaluation of a transported presented form
+  along {forward}`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv`.
+* {forward}`TauCeti.presentedForm_equivOfRingEquiv_eq_transport`: the form presented by a
+  transported presentation is {name}`QuadraticMap.transport` along
+  {forward (full := TauCeti.RegularFormPresentation.coordEquivOfRingEquiv)}`coordEquivOfRingEquiv`.
+* {forward}`TauCeti.equivalent_presentedForm_equivOfRingEquiv_iff`: presentation transport preserves
+  and reflects isometry of the presented forms, without assuming $`2` is invertible.
+* {forward}`TauCeti.RegularFormPresentation.equivOfRingEquiv_refl`,
+  {forward}`TauCeti.RegularFormPresentation.equivOfRingEquiv_symm`,
+  {forward}`TauCeti.RegularFormPresentation.equivOfRingEquiv_trans`: identity, inverse, and
+  composition laws on presentations.
+* {forward}`TauCeti.RegularFormPresentation.equivOfRingEquiv_baseChange`: naturality with respect to
   scalar extension in a commutative square of field homomorphisms.
-* `TauCeti.RegularFormClass.mapRingEquiv_refl`, `TauCeti.RegularFormClass.mapRingEquiv_symm`,
-  `TauCeti.RegularFormClass.mapRingEquiv_trans`: identity, inverse, and composition laws on
+* {forward}`TauCeti.RegularFormClass.mapRingEquiv_refl`,
+  {forward}`TauCeti.RegularFormClass.mapRingEquiv_symm`,
+  {forward}`TauCeti.RegularFormClass.mapRingEquiv_trans`: identity, inverse, and composition laws on
   classes.
-* `TauCeti.RegularFormClass.rank_mapRingEquiv`,
-  `TauCeti.RegularFormClass.mapRingEquiv_hyperbolicClass`,
-  `TauCeti.RegularFormClass.discr_mapRingEquiv`,
-  `TauCeti.RegularFormClass.signedDiscr_mapRingEquiv`: behaviour of rank, the hyperbolic plane,
-  and the plain and signed discriminants under transport.
-* `TauCeti.RegularFormClass.mapRingEquiv_baseChange`: naturality of class transport with respect to
-  scalar extension in a commutative square of field homomorphisms.
-* `TauCeti.formClass_eq_mapRingEquiv_of_semilinearEquiv`, `TauCeti.formClass_transport`,
-  `TauCeti.discr_formClass_eq_squareClassMap_of_semilinearEquiv`,
-  `TauCeti.signedDiscr_formClass_eq_squareClassMap_of_semilinearEquiv`: the isometry class and
-  discriminants of a regular form transported along a semilinear equivalence over a field
+* {forward}`TauCeti.RegularFormClass.rank_mapRingEquiv`,
+  {forward}`TauCeti.RegularFormClass.mapRingEquiv_hyperbolicClass`,
+  {forward}`TauCeti.RegularFormClass.discr_mapRingEquiv`,
+  {forward}`TauCeti.RegularFormClass.signedDiscr_mapRingEquiv`: behaviour of rank, the hyperbolic
+  plane, and the plain and signed discriminants under transport.
+* {forward}`TauCeti.RegularFormClass.mapRingEquiv_baseChange`: naturality of class transport with
+  respect to scalar extension in a commutative square of field homomorphisms.
+* {forward}`TauCeti.formClass_eq_mapRingEquiv_of_semilinearEquiv`,
+  {forward}`TauCeti.formClass_transport`,
+  {forward}`TauCeti.discr_formClass_eq_squareClassMap_of_semilinearEquiv`,
+  {forward}`TauCeti.signedDiscr_formClass_eq_squareClassMap_of_semilinearEquiv`: the isometry class
+  and discriminants of a regular form transported along a semilinear equivalence over a field
   isomorphism.
 -/
 
@@ -76,13 +83,14 @@ section Presentation
 
 variable {K : Type u} {L : Type v} {M : Type w} [Field K] [Field L] [Field M]
 
-/-- The equivalence of diagonal presentations induced by a ring isomorphism `e : K ≃+* L`, mapping
-every weight by `Units.map e` and preserving the rank. -/
+/-- The equivalence of diagonal presentations induced by a ring isomorphism {lean}`e : K ≃+* L`,
+mapping every weight by {lean}`Units.map (e : K →* L)` and preserving the rank. -/
 def RegularFormPresentation.equivOfRingEquiv (e : K ≃+* L) :
     RegularFormPresentation K ≃ RegularFormPresentation L :=
   Equiv.sigmaCongrRight fun _ ↦ Equiv.piCongrRight fun _ ↦ (Units.mapEquiv e.toMulEquiv).toEquiv
 
-/-- Transporting a presentation along `e` keeps its rank and maps its weights by `Units.map e`. -/
+/-- Transporting a presentation along {lean}`e` keeps its rank and maps its weights by
+{lean}`Units.map (e : K →* L)`. -/
 theorem RegularFormPresentation.equivOfRingEquiv_def (e : K ≃+* L)
     (p : RegularFormPresentation K) :
     RegularFormPresentation.equivOfRingEquiv e p =
@@ -94,23 +102,24 @@ theorem RegularFormPresentation.equivOfRingEquiv_def (e : K ≃+* L)
   apply Units.ext
   simp
 
-/-- Transporting an explicit diagonal presentation `⟨n, a⟩` along `e` keeps its rank and maps its
-weights by `Units.map e`. -/
+/-- Transporting an explicit diagonal presentation $`\langle n, a\rangle` along {lean}`e` keeps its
+rank and maps its weights by {lean}`Units.map (e : K →* L)`. -/
 @[simp]
 theorem RegularFormPresentation.equivOfRingEquiv_mk (e : K ≃+* L) (n : ℕ) (a : Fin n → Kˣ) :
     RegularFormPresentation.equivOfRingEquiv e ⟨n, a⟩ =
       ⟨n, fun i ↦ Units.map (e : K →* L) (a i)⟩ :=
   RegularFormPresentation.equivOfRingEquiv_def e ⟨n, a⟩
 
-/-- Transporting a presentation along `e` leaves its rank unchanged. -/
+/-- Transporting a presentation along {lean}`e` leaves its rank unchanged. -/
 @[simp]
 theorem RegularFormPresentation.fst_equivOfRingEquiv (e : K ≃+* L)
     (p : RegularFormPresentation K) :
     (RegularFormPresentation.equivOfRingEquiv e p).1 = p.1 := by
   simp [RegularFormPresentation.equivOfRingEquiv]
 
-/-- Each weight of the transported presentation is the image under `e` of the weight of `p` at the
-same index, read through `TauCeti.RegularFormPresentation.fst_equivOfRingEquiv`. -/
+/-- Each weight of the transported presentation is the image under {lean}`e` of the weight of
+{lean}`p` at the same index, read through
+{name}`TauCeti.RegularFormPresentation.fst_equivOfRingEquiv`. -/
 @[simp]
 theorem RegularFormPresentation.equivOfRingEquiv_apply (e : K ≃+* L)
     (p : RegularFormPresentation K)
@@ -126,8 +135,8 @@ theorem RegularFormPresentation.equivOfRingEquiv_apply (e : K ≃+* L)
     simp
   exact h _ (RegularFormPresentation.equivOfRingEquiv_def e p) i
 
-/-- The coordinate semilinear equivalence induced by a ring isomorphism `e : K ≃+* L` on a
-diagonal presentation `p`. -/
+/-- The coordinate semilinear equivalence induced by a ring isomorphism {lean}`e : K ≃+* L` on a
+diagonal presentation {lean}`p`. -/
 def RegularFormPresentation.coordEquivOfRingEquiv (p : RegularFormPresentation K)
     (e : K ≃+* L) :
     haveI := RingHomInvPair.of_ringEquiv e
@@ -145,8 +154,8 @@ def RegularFormPresentation.coordEquivOfRingEquiv (p : RegularFormPresentation K
     map_add' := fun x y ↦ by ext i; simp
     map_smul' := fun c x ↦ by ext i; simp }
 
-/-- Evaluating `TauCeti.RegularFormPresentation.coordEquivOfRingEquiv` applies `e`
-coordinatewise through `TauCeti.RegularFormPresentation.fst_equivOfRingEquiv`. -/
+/-- Evaluating {name}`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv` applies {lean}`e`
+coordinatewise through {name}`TauCeti.RegularFormPresentation.fst_equivOfRingEquiv`. -/
 @[simp]
 theorem RegularFormPresentation.coordEquivOfRingEquiv_apply (p : RegularFormPresentation K)
     (e : K ≃+* L) (x : Fin p.1 → K)
@@ -154,8 +163,9 @@ theorem RegularFormPresentation.coordEquivOfRingEquiv_apply (p : RegularFormPres
     p.coordEquivOfRingEquiv e x i =
       e (x (Fin.cast (RegularFormPresentation.fst_equivOfRingEquiv e p) i)) := (rfl)
 
-/-- The inverse of `TauCeti.RegularFormPresentation.coordEquivOfRingEquiv` applies `e.symm`
-coordinatewise through `TauCeti.RegularFormPresentation.fst_equivOfRingEquiv`. -/
+/-- The inverse of {name}`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv` applies
+{lean}`e.symm` coordinatewise through {name}`TauCeti.RegularFormPresentation.fst_equivOfRingEquiv`.
+-/
 @[simp]
 theorem RegularFormPresentation.coordEquivOfRingEquiv_symm_apply
     (p : RegularFormPresentation K) (e : K ≃+* L)
@@ -163,8 +173,9 @@ theorem RegularFormPresentation.coordEquivOfRingEquiv_symm_apply
     (p.coordEquivOfRingEquiv e).symm y i =
       e.symm (y (Fin.cast (RegularFormPresentation.fst_equivOfRingEquiv e p).symm i)) := (rfl)
 
-/-- Evaluating the form presented by `RegularFormPresentation.equivOfRingEquiv e p` on
-`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv` gives `e (presentedForm p x)`. -/
+/-- Evaluating the form presented by {lean}`RegularFormPresentation.equivOfRingEquiv e p` on
+{name}`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv` gives {lean}`e (presentedForm p x)`.
+-/
 @[simp↓ 1100]
 theorem presentedForm_equivOfRingEquiv (p : RegularFormPresentation K) (e : K ≃+* L)
     (x : Fin p.1 → K) :
@@ -176,8 +187,8 @@ theorem presentedForm_equivOfRingEquiv (p : RegularFormPresentation K) (e : K �
     fun i ↦ ?_
   simp [RegularFormPresentation.equivOfRingEquiv_apply]
 
-/-- The form presented by a transported presentation is the `QuadraticMap.transport` of the
-original presented form along `TauCeti.RegularFormPresentation.coordEquivOfRingEquiv`. -/
+/-- The form presented by a transported presentation is the {name}`QuadraticMap.transport` of the
+original presented form along {name}`TauCeti.RegularFormPresentation.coordEquivOfRingEquiv`. -/
 theorem presentedForm_equivOfRingEquiv_eq_transport (p : RegularFormPresentation K)
     (e : K ≃+* L) :
     haveI := RingHomInvPair.of_ringEquiv e
@@ -192,7 +203,7 @@ theorem presentedForm_equivOfRingEquiv_eq_transport (p : RegularFormPresentation
   exact presentedForm_equivOfRingEquiv p e x
 
 /-- Presentation transport along a ring isomorphism preserves and reflects isometry of the
-presented forms, without assuming `2` is invertible. -/
+presented forms, without assuming $`2` is invertible. -/
 @[simp↓]
 theorem equivalent_presentedForm_equivOfRingEquiv_iff (p q : RegularFormPresentation K)
     (e : K ≃+* L) :
@@ -206,8 +217,8 @@ theorem equivalent_presentedForm_equivOfRingEquiv_iff (p q : RegularFormPresenta
   exact QuadraticMap.equivalent_transport_iff (p.coordEquivOfRingEquiv e)
     (q.coordEquivOfRingEquiv e)
 
-/-- When an `Algebra K L` structure agrees with `e`, presentation transport agrees with
-`RegularFormPresentation.baseChange`. -/
+/-- When an {lean}`Algebra K L` structure agrees with {lean}`e`, presentation transport agrees with
+{name}`RegularFormPresentation.baseChange`. -/
 theorem RegularFormPresentation.equivOfRingEquiv_eq_baseChange [Algebra K L] (e : K ≃+* L)
     (he : ∀ x, algebraMap K L x = e x) (p : RegularFormPresentation K) :
     RegularFormPresentation.equivOfRingEquiv e p = RegularFormPresentation.baseChange L p := by
@@ -302,8 +313,8 @@ theorem RegularFormPresentation.equivOfRingEquiv_tmul (e : K ≃+* L)
     (fun _ ↦ by simp [RingHom.algebraMap_toAlgebra])]
   exact RegularFormPresentation.baseChange_tmul L p q
 
-/-- In a commutative square of field homomorphisms with horizontal isomorphisms `e` and `e'`,
-presentation transport commutes with scalar extension. -/
+/-- In a commutative square of field homomorphisms with horizontal isomorphisms {lean}`e` and
+{lean}`e'`, presentation transport commutes with scalar extension. -/
 theorem RegularFormPresentation.equivOfRingEquiv_baseChange
     {K' L' : Type*} [Field K'] [Field L'] [Algebra K K'] [Algebra L L']
     (e : K ≃+* L) (e' : K' ≃+* L')
@@ -327,7 +338,7 @@ variable {K : Type u} {L : Type v} {M : Type w} [Field K] [Field L] [Field M]
 
 variable [Invertible (2 : K)] [Invertible (2 : L)]
 
-/-- **Transport of regular-form isometry classes along a ring isomorphism of fields**, as an
+/-- *Transport of regular-form isometry classes along a ring isomorphism of fields*, as an
 isomorphism of commutative semirings. -/
 def RegularFormClass.mapRingEquiv (e : K ≃+* L) :
     RegularFormClass K ≃+* RegularFormClass L :=
@@ -343,7 +354,7 @@ def RegularFormClass.mapRingEquiv (e : K ≃+* L) :
     (by rw [RegularFormClass.baseChangeHom_comp, RegularFormClass.baseChangeHom_self])
 
 /-- Class transport is computed on diagonal presentations by
-`TauCeti.RegularFormPresentation.equivOfRingEquiv`. -/
+{name}`TauCeti.RegularFormPresentation.equivOfRingEquiv`. -/
 @[simp]
 theorem RegularFormClass.mapRingEquiv_mk (e : K ≃+* L) (p : RegularFormPresentation K) :
     RegularFormClass.mapRingEquiv e (Quotient.mk (regularFormSetoid K) p) =
@@ -354,8 +365,8 @@ theorem RegularFormClass.mapRingEquiv_mk (e : K ≃+* L) (p : RegularFormPresent
     ← RegularFormPresentation.equivOfRingEquiv_eq_baseChange e
       (fun _ ↦ by simp [RingHom.algebraMap_toAlgebra])]
 
-/-- When an `Algebra K L` structure agrees with `e`, `RegularFormClass.mapRingEquiv e` agrees with
-`RegularFormClass.baseChange L`. -/
+/-- When an {lean}`Algebra K L` structure agrees with {lean}`e`,
+{lean}`RegularFormClass.mapRingEquiv e` agrees with {name}`RegularFormClass.baseChange` to $`L`. -/
 theorem RegularFormClass.mapRingEquiv_eq_baseChange [Algebra K L] (e : K ≃+* L)
     (he : ∀ x, algebraMap K L x = e x) (x : RegularFormClass K) :
     RegularFormClass.mapRingEquiv e x = RegularFormClass.baseChange L x := by
@@ -416,8 +427,8 @@ theorem RegularFormClass.mapRingEquiv_hyperbolicClass (e : K ≃+* L) :
     (fun _ ↦ by simp [RingHom.algebraMap_toAlgebra])]
   exact RegularFormClass.baseChange_hyperbolicClass
 
-/-- **The discriminant commutes with transport along a field isomorphism**: transporting a class
-along `e` pushes its discriminant forward along `(e : K →+* L).squareClassMap`. -/
+/-- *The discriminant commutes with transport along a field isomorphism*: transporting a class
+along {lean}`e` pushes its discriminant forward along {lean}`(e : K →+* L).squareClassMap`. -/
 @[simp↓]
 theorem RegularFormClass.discr_mapRingEquiv (e : K ≃+* L) (x : RegularFormClass K) :
     RegularFormClass.discr (RegularFormClass.mapRingEquiv e x) =
@@ -427,8 +438,9 @@ theorem RegularFormClass.discr_mapRingEquiv (e : K ≃+* L) (x : RegularFormClas
     (fun _ ↦ by simp [RingHom.algebraMap_toAlgebra]),
     RegularFormClass.discr_baseChange, RingHom.algebraMap_toAlgebra, RingEquiv.toRingHom_eq_coe]
 
-/-- **The signed discriminant commutes with transport along a field isomorphism**: transporting a
-class along `e` pushes its signed discriminant forward along `(e : K →+* L).squareClassMap`. -/
+/-- *The signed discriminant commutes with transport along a field isomorphism*: transporting a
+class along {lean}`e` pushes its signed discriminant forward along
+{lean}`(e : K →+* L).squareClassMap`. -/
 @[simp↓]
 theorem RegularFormClass.signedDiscr_mapRingEquiv (e : K ≃+* L) (x : RegularFormClass K) :
     RegularFormClass.signedDiscr (RegularFormClass.mapRingEquiv e x) =
@@ -439,8 +451,8 @@ theorem RegularFormClass.signedDiscr_mapRingEquiv (e : K ≃+* L) (x : RegularFo
     RegularFormClass.signedDiscr_baseChange, RingHom.algebraMap_toAlgebra,
     RingEquiv.toRingHom_eq_coe]
 
-/-- In a commutative square of field homomorphisms with horizontal isomorphisms `e : K ≃+* L` and
-`e' : K' ≃+* L'`, class transport commutes with scalar extension. -/
+/-- In a commutative square of field homomorphisms with horizontal isomorphisms {lean}`e : K ≃+* L`
+and {lean}`e' : K' ≃+* L'`, class transport commutes with scalar extension. -/
 theorem RegularFormClass.mapRingEquiv_baseChange
     {K' L' : Type*} [Field K'] [Field L'] [Algebra K K'] [Algebra L L']
     [Invertible (2 : K')] [Invertible (2 : L')]
@@ -466,9 +478,9 @@ variable [Invertible (2 : K)] [Invertible (2 : L)]
 variable {V : Type*} {W : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module L W] [FiniteDimensional L W]
 
-/-- If `f : V ≃ₛₗ[σ] W` intertwines two regular quadratic forms `Q` and `Q'` via
-`Q' (f v) = σ (Q v)`, then the isometry class of `Q'` is the transport along
-`RingHomInvPair.toRingEquiv σ σ'` of the isometry class of `Q`. -/
+/-- If {lean}`f : V ≃ₛₗ[σ] W` intertwines two regular quadratic forms {lean}`Q` and {lean}`Q'` via
+{lean}`∀ v, Q' (f v) = σ (Q v)`, then the isometry class of {lean}`Q'` is the transport along
+{lean}`RingHomInvPair.toRingEquiv σ σ'` of the isometry class of {lean}`Q`. -/
 theorem formClass_eq_mapRingEquiv_of_semilinearEquiv
     {Q : QuadraticForm K V} {Q' : QuadraticForm L W}
     (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate)
@@ -492,8 +504,8 @@ theorem formClass_eq_mapRingEquiv_of_semilinearEquiv
   rw [formClass_mk Q hQ p ⟨g⟩, RegularFormClass.mapRingEquiv_mk,
     formClass_mk Q' hQ' _ hEquiv]
 
-/-- The isometry class of `Q.transport f` is the transport along
-`RingHomInvPair.toRingEquiv σ σ'` of the isometry class of `Q`. -/
+/-- The isometry class of {lean}`Q.transport f` is the transport along
+{lean}`RingHomInvPair.toRingEquiv σ σ'` of the isometry class of {lean}`Q`. -/
 @[simp]
 theorem formClass_transport {Q : QuadraticForm K V} {f : V ≃ₛₗ[σ] W}
     (h : (Q.transport f).Nondegenerate) :
@@ -502,9 +514,9 @@ theorem formClass_transport {Q : QuadraticForm K V} {f : V ≃ₛₗ[σ] W}
         (formClass Q ((QuadraticMap.nondegenerate_transport_iff f Q).mp h)) :=
   formClass_eq_mapRingEquiv_of_semilinearEquiv _ h f (QuadraticMap.transport_apply_apply f Q)
 
-/-- If `f : V ≃ₛₗ[σ] W` intertwines two regular quadratic forms `Q` and `Q'` via
-`Q' (f v) = σ (Q v)`, then the discriminant of `Q'` is the image under `σ` of the discriminant of
-`Q`. -/
+/-- If {lean}`f : V ≃ₛₗ[σ] W` intertwines two regular quadratic forms {lean}`Q` and {lean}`Q'` via
+{lean}`∀ v, Q' (f v) = σ (Q v)`, then the discriminant of {lean}`Q'` is the image under {lean}`σ` of
+the discriminant of {lean}`Q`. -/
 theorem discr_formClass_eq_squareClassMap_of_semilinearEquiv
     {Q : QuadraticForm K V} {Q' : QuadraticForm L W}
     (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate)
@@ -514,9 +526,9 @@ theorem discr_formClass_eq_squareClassMap_of_semilinearEquiv
   rw [formClass_eq_mapRingEquiv_of_semilinearEquiv hQ hQ' f hf, RegularFormClass.discr_mapRingEquiv,
     RingHomInvPair.toRingEquiv, RingEquiv.toRingHom_ofRingHom]
 
-/-- If `f : V ≃ₛₗ[σ] W` intertwines two regular quadratic forms `Q` and `Q'` via
-`Q' (f v) = σ (Q v)`, then the signed discriminant of `Q'` is the image under `σ` of the signed
-discriminant of `Q`. -/
+/-- If {lean}`f : V ≃ₛₗ[σ] W` intertwines two regular quadratic forms {lean}`Q` and {lean}`Q'` via
+{lean}`∀ v, Q' (f v) = σ (Q v)`, then the signed discriminant of {lean}`Q'` is the image under
+{lean}`σ` of the signed discriminant of {lean}`Q`. -/
 theorem signedDiscr_formClass_eq_squareClassMap_of_semilinearEquiv
     {Q : QuadraticForm K V} {Q' : QuadraticForm L W}
     (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate)

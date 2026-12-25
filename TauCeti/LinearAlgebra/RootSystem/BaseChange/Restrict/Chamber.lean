@@ -7,31 +7,39 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Base.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Chamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular weights and dominant chambers under scalar restriction
 
-Under scalar restriction of a balanced root pairing `P` to a subfield `K`, weight regularity in
-`P.restrictScalars' K` agrees unconditionally with weight regularity in `P`. When `K` and `L` carry
-preorders such that `algebraMap K L` preserves and reflects nonnegativity (resp. strict positivity)
-— and in particular when `K = L` — membership in the closed (resp. open) dominant chamber also
-agrees.
+Under scalar restriction of a balanced root pairing $`P` to a subfield $`K`, weight regularity in
+{name}`RootPairing.restrictScalars'` applied to $`P` and $`K` agrees unconditionally with weight
+regularity in $`P`. When $`K` and $`L` carry preorders such that the map {name}`algebraMap` from
+$`K` to $`L` (written $`\operatorname{algebraMap}(K, L)`) preserves and reflects nonnegativity
+(resp. strict positivity) — and in particular when $`K = L` — membership in the closed (resp. open)
+dominant chamber also agrees.
 
 ## Main results
 
-* `RootPairing.isRegularWeight_restrictScalars'_iff`: weight regularity in `P.restrictScalars' K`
-  agrees unconditionally with that in `P`.
-* `RootPairing.mem_dominantChamber_restrictScalars'_iff_of_nonneg_iff`: closed dominant chamber
-  membership agrees when `algebraMap K L` preserves and reflects nonnegativity.
-* `RootPairing.mem_openDominantChamber_restrictScalars'_iff_of_pos_iff`: open dominant chamber
-  membership agrees when `algebraMap K L` preserves and reflects strict positivity.
-* `RootPairing.mem_dominantChamber_restrictScalars'_self_iff` and
-  `RootPairing.mem_openDominantChamber_restrictScalars'_self_iff`: the `K = L` specialization.
+* {forward}`RootPairing.isRegularWeight_restrictScalars'_iff`: weight regularity in
+  {name}`RootPairing.restrictScalars'` applied to $`P` and $`K` agrees unconditionally with that in
+  $`P`.
+* {forward}`RootPairing.mem_dominantChamber_restrictScalars'_iff_of_nonneg_iff`: closed dominant
+  chamber membership agrees when the map {name}`algebraMap` from $`K` to $`L` (written
+  $`\operatorname{algebraMap}(K, L)`) preserves and reflects nonnegativity.
+* {forward}`RootPairing.mem_openDominantChamber_restrictScalars'_iff_of_pos_iff`: open dominant
+  chamber membership agrees when the map {name}`algebraMap` from $`K` to $`L` (written
+  $`\operatorname{algebraMap}(K, L)`) preserves and reflects strict positivity.
+* {forward}`RootPairing.mem_dominantChamber_restrictScalars'_self_iff` and
+  {forward}`RootPairing.mem_openDominantChamber_restrictScalars'_self_iff`: the $`K = L`
+  specialization.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §§1, 6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §§1, 6.
 -/
 
 public section
@@ -47,16 +55,17 @@ variable {ι L M N : Type*} [Field L] [AddCommGroup M] [AddCommGroup N] [Module 
   [Module K M] [Module K N] [IsScalarTower K L M] [IsScalarTower K L N]
   [P.IsBalanced] [P.IsValuedIn K]
 
-/-- Weight regularity in `P.restrictScalars' K` agrees with weight regularity in `P`. -/
+/-- Weight regularity in {lean}`P.restrictScalars' K` agrees with weight regularity in {lean}`P`. -/
 @[simp]
 theorem isRegularWeight_restrictScalars'_iff (x : span K (range P.root)) :
     (P.restrictScalars' K).IsRegularWeight x ↔ P.IsRegularWeight (x : M) := by
   simp only [isRegularWeight_iff, ← P.algebraMap_coroot'_restrictScalars' K, ne_eq,
     FaithfulSMul.algebraMap_eq_zero_iff]
 
-/-- When `algebraMap K L` preserves and reflects nonnegativity (for example when `K` and `L` are
-linearly ordered fields and `algebraMap K L` is order-preserving, or when `K = L`), membership in
-the closed dominant chamber of `P.restrictScalars' K` agrees with that in `P`. -/
+/-- When {lean}`algebraMap K L` preserves and reflects nonnegativity (for example when {lean}`K` and
+{lean}`L` are linearly ordered fields and {lean}`algebraMap K L` is order-preserving, or when
+$`K = L`), membership in the closed dominant chamber of {lean}`P.restrictScalars' K` agrees with
+that in {lean}`P`. -/
 theorem mem_dominantChamber_restrictScalars'_iff_of_nonneg_iff [Preorder K] [Preorder L]
     (h : ∀ a : K, 0 ≤ algebraMap K L a ↔ 0 ≤ a) (b : P.Base) (x : span K (range P.root)) :
     x ∈ dominantChamber (P.restrictScalars' K) (b.restrictScalars' K) ↔
@@ -67,8 +76,8 @@ theorem mem_dominantChamber_restrictScalars'_iff_of_nonneg_iff [Preorder K] [Pre
     rw [restrictScalars_toLinearMap_apply_apply, restrictScalars_coe_coroot]
   simp only [mem_dominantChamber, Base.support_restrictScalars', ← hcoroot, h]
 
-/-- When `algebraMap K L` preserves and reflects strict positivity, membership in the open dominant
-chamber of `P.restrictScalars' K` agrees with that in `P`. -/
+/-- When {lean}`algebraMap K L` preserves and reflects strict positivity, membership in the open
+dominant chamber of {lean}`P.restrictScalars' K` agrees with that in {lean}`P`. -/
 theorem mem_openDominantChamber_restrictScalars'_iff_of_pos_iff [Preorder K] [Preorder L]
     (h : ∀ a : K, 0 < algebraMap K L a ↔ 0 < a) (b : P.Base) (x : span K (range P.root)) :
     x ∈ openDominantChamber (P.restrictScalars' K) (b.restrictScalars' K) ↔
@@ -88,7 +97,8 @@ variable {ι L M N : Type*} [Field L] [AddCommGroup M] [AddCommGroup N] [Module 
 
 -- Not `@[simp]`: `mem_dominantChamber` and `Base.support_restrictScalars'` are `@[simp]`, so the
 -- LHS simplifies and is not in simp-normal form (`simpNF`).
-/-- Membership in the closed dominant chamber of `P.restrictScalars' L` agrees with that in `P`. -/
+/-- Membership in the closed dominant chamber of {lean}`P.restrictScalars' L` agrees with that in
+{lean}`P`. -/
 theorem mem_dominantChamber_restrictScalars'_self_iff [Preorder L] (x : span L (range P.root)) :
     x ∈ dominantChamber (P.restrictScalars' L) (b.restrictScalars' L) ↔
       (x : M) ∈ dominantChamber P b :=
@@ -96,7 +106,8 @@ theorem mem_dominantChamber_restrictScalars'_self_iff [Preorder L] (x : span L (
 
 -- Not `@[simp]`: `mem_openDominantChamber` and `Base.support_restrictScalars'` are `@[simp]`, so
 -- the LHS simplifies and is not in simp-normal form (`simpNF`).
-/-- Membership in the open dominant chamber of `P.restrictScalars' L` agrees with that in `P`. -/
+/-- Membership in the open dominant chamber of {lean}`P.restrictScalars' L` agrees with that in
+{lean}`P`. -/
 theorem mem_openDominantChamber_restrictScalars'_self_iff [Preorder L]
     (x : span L (range P.root)) :
     x ∈ openDominantChamber (P.restrictScalars' L) (b.restrictScalars' L) ↔

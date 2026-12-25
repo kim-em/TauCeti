@@ -8,17 +8,23 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import TauCeti.LinearAlgebra.QuadraticForm.IntegralLattice.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison with symmetric integer lattices
 
-`IntegralQuadraticLattice.toIntegralLattice` equips the same carrier with the polar pairing
-of its quadratic form, which is integral on the carrier by
-`IntegralQuadraticLattice.algebraMap_polar_integralForm`.
+{forward (full := TauCeti.IntegralQuadraticLattice.toIntegralLattice)}`IntegralQuadraticLattice.toIntegralLattice`
+equips the same carrier with the polar pairing of its quadratic form, which is integral on the
+carrier by
+{name (full := TauCeti.IntegralQuadraticLattice.algebraMap_polar_integralForm)}`IntegralQuadraticLattice.algebraMap_polar_integralForm`.
 
-`IntegralLattice.toIntegralQuadraticLattice` equips the carrier with its quadratic norm
-`IntegralLattice.norm`. Converting back preserves the carrier and doubles the pairing, as
-stated in `IntegralLattice.toIntegralQuadraticLattice_toIntegralLattice`.
+{forward (full := TauCeti.IntegralLattice.toIntegralQuadraticLattice)}`IntegralLattice.toIntegralQuadraticLattice`
+equips the carrier with its quadratic norm
+{name (full := TauCeti.IntegralLattice.norm)}`IntegralLattice.norm`. Converting back preserves the
+carrier and doubles the pairing, as stated in
+{forward (full := TauCeti.IntegralLattice.toIntegralQuadraticLattice_toIntegralLattice)}`IntegralLattice.toIntegralQuadraticLattice_toIntegralLattice`.
 -/
 
 public section
@@ -47,7 +53,7 @@ theorem toIntegralLattice_carrier (L : IntegralQuadraticLattice ℤ Q) :
     L.toIntegralLattice.carrier = L.carrier :=
   IntegralLattice.ofSubmodule_carrier ..
 
-/-- The converted lattice carries the polar pairing of the original quadratic form `Q`. -/
+/-- The converted lattice carries the polar pairing of the original quadratic form {lean}`Q`. -/
 @[simp]
 theorem toIntegralLattice_form (L : IntegralQuadraticLattice ℤ Q) :
     L.toIntegralLattice.form = Q.polarBilin :=
@@ -58,7 +64,7 @@ end IntegralQuadraticLattice
 namespace IntegralLattice
 
 /-- Regard the carrier of a symmetric lattice as an integral quadratic lattice for its
-quadratic norm `L.norm`, without changing the embedded integer carrier. -/
+quadratic norm {lean}`L.norm`, without changing the embedded integer carrier. -/
 def toIntegralQuadraticLattice (L : IntegralLattice V) : IntegralQuadraticLattice ℤ L.norm :=
   IntegralQuadraticLattice.ofCarrier L.carrier fun x hx ↦
     ⟨L.integralNorm ⟨x, hx⟩, L.integralNorm_cast ⟨x, hx⟩⟩

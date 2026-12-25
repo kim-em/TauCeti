@@ -8,36 +8,39 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's chain theorem for diagonal quadratic forms
 
 Witt's chain theorem connects two isometric diagonal forms by finitely many changes of two
-coefficients at a time. This file proves the converse to `TauCeti.DiagonalChain.equivalent` for
-forms of rank at least two. The key intermediate result says that a represented unit can be made
+coefficients at a time. This file proves the converse to {name}`TauCeti.DiagonalChain.equivalent`
+for forms of rank at least two. The key intermediate result says that a represented unit can be made
 the first diagonal coefficient by such a chain. Witt cancellation then reduces the remaining
 coefficients by induction.
 
 The lower bound on the rank is necessary for the relation defined in
-`TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic`: a binary step requires two distinct
-coordinates, so in rank one a diagonal chain is equality of coefficients, whereas isometry only
-determines their square classes. That boundary is recorded there by
-`TauCeti.diagonalChain_fin_one_iff_eq`.
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic`: a binary step requires two
+distinct coordinates, so in rank one a diagonal chain is equality of coefficients, whereas isometry
+only determines their square classes. That boundary is recorded there by
+{name}`TauCeti.diagonalChain_fin_one_iff_eq`.
 
 ## Main results
 
-* `TauCeti.exists_diagonalChain_first_eq_of_mem_unitValueSet`: a represented unit can be moved
-  into the first coefficient of a diagonal form of rank at least two.
-* `TauCeti.diagonalChain_iff_equivalent`: Witt's chain theorem in rank at least two.
-* `TauCeti.diagonalChain_iff_equivalent_of_two_le`: the same statement in inequality form.
-* `TauCeti.equivalent_weightedSumSquares_tail_of_head_eq`: cancel a common first coefficient
-  from isometric diagonal forms.
-* `TauCeti.RegularFormClass.exists_eq_mk_rankOne_add_of_mem_unitValueSet`: a represented unit
-  splits off the class of a diagonal form of rank at least two as a rank-one summand.
+* {forward}`TauCeti.exists_diagonalChain_first_eq_of_mem_unitValueSet`: a represented unit can be
+  moved into the first coefficient of a diagonal form of rank at least two.
+* {forward}`TauCeti.diagonalChain_iff_equivalent`: Witt's chain theorem in rank at least two.
+* {forward}`TauCeti.diagonalChain_iff_equivalent_of_two_le`: the same statement in inequality form.
+* {forward}`TauCeti.equivalent_weightedSumSquares_tail_of_head_eq`: cancel a common first
+  coefficient from isometric diagonal forms.
+* {forward}`TauCeti.RegularFormClass.exists_eq_mk_rankOne_add_of_mem_unitValueSet`: a represented
+  unit splits off the class of a diagonal form of rank at least two as a rank-one summand.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter I, Theorem 5.2.
 -/
 
@@ -51,8 +54,8 @@ universe u
 
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 
-/-- Replace the first two coefficients of `w` by the binary normal form whose first coefficient
-is the represented unit `c`. -/
+/-- Replace the first two coefficients of {lean}`w` by the binary normal form whose first
+coefficient is the represented unit {lean}`c`. -/
 private def replaceHeadPair {n : ℕ} (w : Fin (n + 2) → Kˣ) (c : Kˣ) :
     Fin (n + 2) → Kˣ :=
   Fin.cons c (Fin.cons (w 0 * w 1 * c) (Fin.tail (Fin.tail w)))
@@ -85,8 +88,9 @@ omit [Invertible (2 : K)] in
 /-- A represented unit can be made the first coefficient of a diagonal form of rank at least two
 by a diagonal chain.
 
-This alignment of the leading coefficient is what lets `TauCeti.diagonalChain_iff_equivalent`
-cancel a common line and induct on the remaining coefficients. -/
+This alignment of the leading coefficient is what lets
+{forward}`TauCeti.diagonalChain_iff_equivalent` cancel a common line and induct on the remaining
+coefficients. -/
 theorem exists_diagonalChain_first_eq_of_mem_unitValueSet {n : ℕ}
     (w : Fin (n + 2) → Kˣ) (c : Kˣ)
     (hc : c ∈ unitValueSet (weightedSumSquares K fun i ↦ (w i : K))) :
@@ -162,7 +166,7 @@ theorem equivalent_weightedSumSquares_tail_of_head_eq {n : ℕ}
     (hleft.trans (hpresented.trans hright.symm))
   simpa only [presentedForm_eq_weightedSumSquares_coe] using htail
 
-/-- **Witt's chain theorem** in its nontrivial range: two diagonal forms of rank at least two are
+/-- *Witt's chain theorem* in its nontrivial range: two diagonal forms of rank at least two are
 isometric if and only if their coefficient families are connected by a diagonal chain. -/
 @[simp]
 theorem diagonalChain_iff_equivalent {n : ℕ} {w w' : Fin (n + 2) → Kˣ} :
@@ -218,7 +222,7 @@ theorem diagonalChain_iff_equivalent_of_two_le {n : ℕ} (hn : 2 ≤ n)
 
 omit [Invertible (2 : K)] in
 /-- A unit represented by a diagonal form of rank at least two splits off as a line: the class
-of the form is the rank-one class `⟨a⟩` plus a class of rank one less. -/
+of the form is the rank-one class $`\langle a\rangle` plus a class of rank one less. -/
 theorem RegularFormClass.exists_eq_mk_rankOne_add_of_mem_unitValueSet {n : ℕ}
     (w : Fin (n + 2) → Kˣ) (a : Kˣ) (ha : a ∈ unitValueSet (presentedForm ⟨n + 2, w⟩)) :
     ∃ y : RegularFormClass K, y.rank = n + 1 ∧

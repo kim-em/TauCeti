@@ -7,47 +7,56 @@ module
 
 public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.LinearAlgebra.Projectivization.Projector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of projective spaces
 
-A multiprojective space `(i : ι) → ℙ K (κ i → K)` is a product of projective spaces over a field
-(or division ring) `K`. To apply affine coordinate methods—such as multivariate polynomials,
-semialgebraic sets and affine charts—to such a product, we work with the flattened punctured
-multicone `TauCeti.piConeDomain` and `TauCeti.piConePreimage` in `(Σ i, κ i) → K`, flatten
-standard product affine chart coordinates via `(Equiv.piCurry _).symm`, and flatten families of
-projectors `(i : ι) → Matrix (κ i) (κ i) K` to `(Σ i, κ i × κ i) → K` via
-`TauCeti.piMatrixLinearEquiv`.
+A multiprojective space $`\prod_{i : \iota} \mathbb{P}_K(\kappa i \to K)` is a product of projective
+spaces over a field (or division ring) $`K`. To apply affine coordinate methods—such as multivariate
+polynomials, semialgebraic sets and affine charts—to such a product, we work with the flattened
+punctured multicone {forward}`TauCeti.piConeDomain` and {forward}`TauCeti.piConePreimage` in
+$`(\Sigma i, \kappa i) \to K`, flatten standard product affine chart coordinates via
+{lean}`(Equiv.piCurry _).symm`, and flatten families of projectors
+$`\prod_{i : \iota} \operatorname{Matrix}(\kappa i, \kappa i, K)` to
+$`(\Sigma i, \kappa i \times \kappa i) \to K` via {name}`TauCeti.piMatrixLinearEquiv`.
 
-For `κ i = Fin (n i + 1)`, each choice of coordinate indices `I : ∀ i, Fin (n i + 1)` picks out the
-standard product affine open `Projectivization.piAffineOpen I = {p | ∀ i, p i ∈ affineOpen (I i)}`
-and the standard product affine chart `Projectivization.piAffineChart I`, a partial equivalence onto
-the flattened affine coordinate space `(Σ i, Fin (n i)) → K`. These opens cover the product,
-including in the empty product case (`IsEmpty ι`).
+For $`\kappa i = \operatorname{Fin}(n i + 1)`, each choice of coordinate indices
+$`I : \forall i, \operatorname{Fin}(n i + 1)` picks out the standard product affine open
+{forward}`Projectivization.piAffineOpen`
+$`I = \{p \mid \forall i,\ p(i) \in \operatorname{affineOpen}(I(i))\}` and the standard product
+affine chart {forward}`Projectivization.piAffineChart` $`I`, a partial equivalence onto the
+flattened affine coordinate space $`(\Sigma i, \operatorname{Fin}(n i)) \to K`. These opens cover
+the product, including in the empty product case ({forward_lean}`IsEmpty ι`).
 
-Factorwise application of `Projectivization.projector` gives the product projector map
-`Projectivization.piProjector` into `(i : ι) → Matrix (κ i) (κ i) K` and its flattened entry form
-`Projectivization.piProjectorCoords` into `(Σ i, κ i × κ i) → K`. Over an ordered field it is a
-bijection onto the product projector locus `TauCeti.piProjectorLocus`, recovers each factor from any
-row with nonzero diagonal entry (`Projectivization.mk_piProjectorCoords_row_eq`), transports
-complements as relative complements inside that locus, and expresses every standard product affine
-chart in terms of ratios of matrix entries.
+Factorwise application of {name}`Projectivization.projector` gives the product projector map
+{forward}`Projectivization.piProjector` into
+$`\prod_{i : \iota} \operatorname{Matrix}(\kappa i, \kappa i, K)` and its flattened entry form
+{forward}`Projectivization.piProjectorCoords` into $`(\Sigma i, \kappa i \times \kappa i) \to K`.
+Over an ordered field it is a bijection onto the product projector locus
+{forward}`TauCeti.piProjectorLocus`, recovers each factor from any row with nonzero diagonal entry
+({forward}`Projectivization.mk_piProjectorCoords_row_eq`), transports complements as relative
+complements inside that locus, and expresses every standard product affine chart in terms of ratios
+of matrix entries.
 
 ## Main declarations
 
-* `Projectivization.piAffineOpen` and `Projectivization.piAffineChart`: the standard product affine
-  opens and flattened standard product affine charts of `(i : ι) → ℙ K (Fin (n i + 1) → K)`.
-* `TauCeti.piConeDomain` and `TauCeti.piConePreimage`: the flattened punctured multicone and
-  preimage of a multiprojective subset in `(Σ i, κ i) → K`.
-* `TauCeti.piProjectorLocus`, `Projectivization.piProjector` and
-  `Projectivization.piProjectorCoords`: the product projector locus and the factorwise and
+* {forward}`Projectivization.piAffineOpen` and {forward}`Projectivization.piAffineChart`: the
+  standard product affine opens and flattened standard product affine charts of
+  $`\prod_{i : \iota} \mathbb{P}_K(\operatorname{Fin}(n i + 1) \to K)`.
+* {forward}`TauCeti.piConeDomain` and {forward}`TauCeti.piConePreimage`: the flattened punctured
+  multicone and preimage of a multiprojective subset in $`(\Sigma i, \kappa i) \to K`.
+* {forward}`TauCeti.piProjectorLocus`, {forward}`Projectivization.piProjector` and
+  {forward}`Projectivization.piProjectorCoords`: the product projector locus and the factorwise and
   flattened product projector maps.
-* `Projectivization.mk_piProjectorCoords_row_eq`: factor recovery from a nonzero-diagonal row of
-  `piProjectorCoords`.
+* {forward}`Projectivization.mk_piProjectorCoords_row_eq`: factor recovery from a nonzero-diagonal
+  row of {forward (full := Projectivization.piProjectorCoords)}`piProjectorCoords`.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §3, p. 464.
 -/
 
@@ -64,9 +73,9 @@ section PiAffineOpen
 
 variable {K : Type*} [DivisionRing K] {ι : Type*} {κ : ι → Type*}
 
-/-- The standard product affine open of `(i : ι) → ℙ K (κ i → K)` determined by a choice of
-coordinate index `I i : κ i` in each factor: the points `p` whose `i`-th factor lies in
-`affineOpen (I i)` for every `i`. -/
+/-- The standard product affine open of {lean}`(i : ι) → ℙ K (κ i → K)` determined by a choice of
+coordinate index $`I i : \kappa i` in each factor: the points $`p` whose $`i`-th factor lies in
+$`\operatorname{affineOpen}(I(i))` for every $`i`. -/
 def piAffineOpen (I : ∀ i, κ i) : Set ((i : ι) → ℙ K (κ i → K)) :=
   univ.pi fun i ↦ affineOpen (I i)
 
@@ -88,8 +97,8 @@ theorem exists_mem_piAffineOpen (p : (i : ι) → ℙ K (κ i → K)) :
   ⟨fun i ↦ (exists_mem_affineOpen (p i)).choose,
     mem_piAffineOpen_iff.2 fun i ↦ (exists_mem_affineOpen (p i)).choose_spec⟩
 
-/-- The standard product affine opens cover `(i : ι) → ℙ K (κ i → K)`, including when `ι` is
-empty. -/
+/-- The standard product affine opens cover {lean}`(i : ι) → ℙ K (κ i → K)`, including when
+{lean}`ι` is empty. -/
 theorem iUnion_piAffineOpen : ⋃ I : ∀ i, κ i, piAffineOpen (K := K) I = univ :=
   eq_univ_of_forall fun p ↦ mem_iUnion.2 (exists_mem_piAffineOpen p)
 
@@ -104,10 +113,11 @@ section PiAffineChart
 
 variable {K : Type*} [Field K] {ι : Type*} {n : ι → ℕ}
 
-/-- The standard product affine chart of `(i : ι) → ℙ K (Fin (n i + 1) → K)` at
-`I : ∀ i, Fin (n i + 1)`, flattened to a partial equivalence onto `(Σ i, Fin (n i)) → K`. On
-`piAffineOpen I` it sends `p` to `⟨i, k⟩ ↦ affineChart (I i) (p i) k`, and its inverse sends `z` to
-`i ↦ (affineChart (I i)).symm (fun k ↦ z ⟨i, k⟩)`. -/
+/-- The standard product affine chart of {lean}`(i : ι) → ℙ K (Fin (n i + 1) → K)` at
+{lean}`I : ∀ i, Fin (n i + 1)`, flattened to a partial equivalence onto
+{lean}`(Σ i, Fin (n i)) → K`. On {lean}`piAffineOpen (K := K) I` it sends $`p` to
+$`\langle i, k\rangle \mapsto \operatorname{affineChart}(I(i))(p(i))(k)`, and its inverse sends $`z`
+to {lean}`fun z : (Σ i, Fin (n i)) → K ↦ fun i ↦ (affineChart (I i)).symm (fun k ↦ z ⟨i, k⟩)`. -/
 noncomputable def piAffineChart (I : ∀ i, Fin (n i + 1)) :
     PartialEquiv ((i : ι) → ℙ K (Fin (n i + 1) → K)) ((Σ i, Fin (n i)) → K) :=
   (PartialEquiv.pi fun i ↦ affineChart (I i)).transEquiv
@@ -158,8 +168,9 @@ open Projectivization
 
 variable {ι : Type*} {κ : ι → Type*}
 
-/-- The flattened punctured-cone domain of `(i : ι) → ℙ K (κ i → K)`: tuples
-`v : (Σ i, κ i) → K` whose `i`-th block `j ↦ v ⟨i, j⟩` is nonzero for every `i`. -/
+/-- The flattened punctured-cone domain of $`\prod_{i : \iota} \mathbb{P}_K(\kappa i \to K)`: tuples
+$`v : (\Sigma i, \kappa i) \to K` whose $`i`-th block $`j \mapsto v \langle i, j\rangle` is nonzero
+for every $`i`. -/
 def piConeDomain (κ : ι → Type*) (K : Type*) [Zero K] : Set ((Σ i, κ i) → K) :=
   {v | ∀ i, (fun j ↦ v ⟨i, j⟩) ≠ 0}
 
@@ -174,8 +185,8 @@ section DivisionRing
 
 variable {K : Type*} [DivisionRing K]
 
-/-- The preimage of a subset `S` of `(i : ι) → ℙ K (κ i → K)` under the product of punctured-vector
-quotient maps, viewed in the flattened coordinate space `(Σ i, κ i) → K`. -/
+/-- The preimage of a subset {lean}`S` of {lean}`(i : ι) → ℙ K (κ i → K)` under the product of
+punctured-vector quotient maps, viewed in the flattened coordinate space {lean}`(Σ i, κ i) → K`. -/
 def piConePreimage (S : Set ((i : ι) → ℙ K (κ i → K))) : Set ((Σ i, κ i) → K) :=
   {v | ∃ hv : ∀ i, (fun j ↦ v ⟨i, j⟩) ≠ 0, (fun i ↦ mk K (fun j ↦ v ⟨i, j⟩) (hv i)) ∈ S}
 
@@ -276,9 +287,9 @@ end Cone
 
 /-! ### Product projector locus -/
 
-/-- The *product projector locus*: families of matrices `(A i)` in which every factor `A i` is a
+/-- The _product projector locus_: families of matrices $`(A_i)` in which every factor $`A_i` is a
 symmetric idempotent matrix of trace one. Over an ordered field this is the exact range of
-`Projectivization.piProjector`. -/
+{forward}`Projectivization.piProjector`. -/
 def piProjectorLocus {ι : Type*} (κ : ι → Type*) (K : Type*) [∀ i, Fintype (κ i)] [Field K] :
     Set ((i : ι) → Matrix (κ i) (κ i) K) :=
   univ.pi fun i ↦ projectorLocus (κ i) K
@@ -304,8 +315,8 @@ section PiProjector
 
 variable {ι : Type*} {κ : ι → Type*} {K : Type*} [∀ i, Fintype (κ i)] [Field K]
 
-/-- The factorwise projector map on a product of projective spaces, sending `p` to the family of
-rank-one projectors `i ↦ projector (p i)`. -/
+/-- The factorwise projector map on a product of projective spaces, sending $`p` to the family of
+rank-one projectors {lean}`fun p : (i : ι) → ℙ K (κ i → K) ↦ fun i ↦ projector (p i)`. -/
 def piProjector : ((i : ι) → ℙ K (κ i → K)) → (i : ι) → Matrix (κ i) (κ i) K :=
   Pi.map fun _ ↦ projector
 
@@ -323,7 +334,7 @@ theorem piProjector_mk (v : ∀ i, κ i → K) (hv : ∀ i, v i ≠ 0) :
     piProjector (fun i ↦ mk K (v i) (hv i)) = fun i ↦ rankOneProjector (v i) := by
   ext i j k; simp [piProjector]
 
-/-- The product projector map read in flattened matrix coordinates `(Σ i, κ i × κ i) → K`. -/
+/-- The product projector map read in flattened matrix coordinates {lean}`(Σ i, κ i × κ i) → K`. -/
 def piProjectorCoords (p : (i : ι) → ℙ K (κ i → K)) : (Σ i, κ i × κ i) → K :=
   piMatrixLinearEquiv K κ κ K (piProjector p)
 
@@ -370,14 +381,14 @@ theorem piProjectorCoords_injective :
     Function.Injective (piProjectorCoords : ((i : ι) → ℙ K (κ i → K)) → (Σ i, κ i × κ i) → K) :=
   (piMatrixLinearEquiv K κ κ K).injective.comp piProjector_injective
 
-/-- Over an ordered field, the range of `piProjector` is `piProjectorLocus`. -/
+/-- Over an ordered field, the range of {name}`piProjector` is {name}`piProjectorLocus`. -/
 @[simp]
 theorem range_piProjector :
     range (piProjector : ((i : ι) → ℙ K (κ i → K)) → (i : ι) → Matrix (κ i) (κ i) K) =
       piProjectorLocus κ K := by
   rw [piProjector_def, Set.range_piMap]; simp [piProjectorLocus, range_projector]
 
-/-- Over an ordered field, the range of `piProjectorCoords` is the flattened product projector
+/-- Over an ordered field, the range of {name}`piProjectorCoords` is the flattened product projector
 locus. -/
 @[simp]
 theorem range_piProjectorCoords :
@@ -385,32 +396,33 @@ theorem range_piProjectorCoords :
       piMatrixLinearEquiv K κ κ K '' piProjectorLocus κ K := by
   rw [piProjectorCoords_def, range_comp, range_piProjector]
 
-/-- **Complement transport in the product projector locus.** Because `piProjector` is a bijection
-onto `piProjectorLocus`, the image of `Sᶜ` is the relative complement of `piProjector '' S` inside
-`piProjectorLocus`. -/
+/-- *Complement transport in the product projector locus.* Because {name}`piProjector` is a
+bijection onto {name}`piProjectorLocus`, the image of $`S^c` is the relative complement of
+{lean}`piProjector '' S` inside {name}`piProjectorLocus`. -/
 theorem image_piProjector_compl (S : Set ((i : ι) → ℙ K (κ i → K))) :
     piProjector '' Sᶜ = piProjectorLocus κ K \ (piProjector '' S) := by
   rw [Set.image_compl_eq_range_sdiff_image piProjector_injective, range_piProjector]
 
-/-- **Complement transport in flattened matrix coordinates.** The image of `Sᶜ` under
-`piProjectorCoords` is the relative complement of `piProjectorCoords '' S` inside the flattened
-product projector locus. -/
+/-- *Complement transport in flattened matrix coordinates.* The image of $`S^c` under
+{name}`piProjectorCoords` is the relative complement of {lean}`piProjectorCoords '' S` inside the
+flattened product projector locus. -/
 theorem image_piProjectorCoords_compl (S : Set ((i : ι) → ℙ K (κ i → K))) :
     piProjectorCoords '' Sᶜ =
       (piMatrixLinearEquiv K κ κ K '' piProjectorLocus κ K) \ (piProjectorCoords '' S) := by
   rw [Set.image_compl_eq_range_sdiff_image piProjectorCoords_injective, range_piProjectorCoords]
 
-/-- The image of a standard product affine open `piAffineOpen I` under `piProjector` consists of
-the matrices in `piProjectorLocus` whose `(I i, I i)`-diagonal entry is nonzero for every `i`. -/
+/-- The image of a standard product affine open {lean}`piAffineOpen (K := K) I` under
+{name}`piProjector` consists of the matrices in {name}`piProjectorLocus` whose
+$`(I(i), I(i))`-diagonal entry is nonzero for every $`i`. -/
 theorem image_piProjector_piAffineOpen (I : ∀ i, κ i) :
     piProjector '' piAffineOpen (K := K) I =
       {A ∈ piProjectorLocus κ K | ∀ i, A i (I i) (I i) ≠ 0} := by
   rw [piProjector_def, piAffineOpen_def, Set.piMap_image_univ_pi]
   ext A; simp [image_projector_affineOpen, mem_piProjectorLocus, forall_and]
 
-/-- The image of a standard product affine open `piAffineOpen I` under `piProjectorCoords` consists
-of the points of the flattened product projector locus whose `(i, I i, I i)`-entry is nonzero for
-every `i`. -/
+/-- The image of a standard product affine open {lean}`piAffineOpen (K := K) I` under
+{name}`piProjectorCoords` consists of the points of the flattened product projector locus whose
+$`(i, I(i), I(i))`-entry is nonzero for every $`i`. -/
 theorem image_piProjectorCoords_piAffineOpen (I : ∀ i, κ i) :
     piProjectorCoords '' piAffineOpen (K := K) I =
       {a ∈ piMatrixLinearEquiv K κ κ K '' piProjectorLocus κ K | ∀ i, a ⟨i, I i, I i⟩ ≠ 0} := by
@@ -420,8 +432,8 @@ theorem image_piProjectorCoords_piAffineOpen (I : ∀ i, κ i) :
   · rintro ⟨A, ⟨hA, hdiag⟩, rfl⟩; exact ⟨⟨A, hA, rfl⟩, fun i ↦ by simpa using hdiag i⟩
   · rintro ⟨⟨A, hA, rfl⟩, hdiag⟩; exact ⟨A, ⟨hA, fun i ↦ by simpa using hdiag i⟩, rfl⟩
 
-/-- Recovering the `i`-th projective factor from a row of `piProjectorCoords p` whose diagonal
-entry is nonzero. -/
+/-- Recovering the {lean}`i`-th projective factor from a row of {lean}`piProjectorCoords p` whose
+diagonal entry is nonzero. -/
 theorem mk_piProjectorCoords_row_eq {i : ι} (p : (i : ι) → ℙ K (κ i → K)) {r : κ i}
     (hr : projector (p i) r r ≠ 0) (hv : (fun j ↦ piProjectorCoords p ⟨i, r, j⟩) ≠ 0) :
     mk K (fun j ↦ piProjectorCoords p ⟨i, r, j⟩) hv = p i := by
@@ -430,8 +442,9 @@ theorem mk_piProjectorCoords_row_eq {i : ι} (p : (i : ι) → ℙ K (κ i → K
   simpa only [hrow] using mk_projector_row (p i) hr (hrow ▸ hv)
 
 omit [∀ i, Fintype (κ i)] in
-/-- The standard product affine chart `piAffineChart I` reads off the coordinates of `p` from its
-product projector entries as the ratios `A ⟨i, (I i).succAbove k, I i⟩ / A ⟨i, I i, I i⟩`. -/
+/-- The standard product affine chart {lean}`piAffineChart (K := K) I` reads off the coordinates of
+{lean}`p` from its product projector entries as the ratios
+$`A\langle i, \operatorname{succAbove}(I(i), k), I(i)\rangle / A\langle i, I(i), I(i)\rangle`. -/
 theorem piAffineChart_eq_piProjectorCoords_div {n : ι → ℕ} (I : ∀ i, Fin (n i + 1))
     (p : (i : ι) → ℙ K (Fin (n i + 1) → K)) :
     piAffineChart I p = fun q ↦

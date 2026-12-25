@@ -7,22 +7,25 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness of the Weyl group permutation action for balanced root pairings
 
-This file proves that for any balanced root pairing `P`, the permutation action
-`P.weylGroupToPerm` of the Weyl group on root indices is faithful.
+This file proves that for any balanced root pairing $`P`, the permutation action
+$`\operatorname{weylGroupToPerm}(P)` of the Weyl group on root indices is faithful.
 
 ## Main results
 
-* `RootPairing.weylGroupToPerm_injective_of_isBalanced`: `P.weylGroupToPerm` is injective for any
-  balanced root pairing.
+* {forward}`RootPairing.weylGroupToPerm_injective_of_isBalanced`:
+  {name}`RootPairing.weylGroupToPerm` of $`P` is injective for any balanced root pairing.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §1.
 -/
 
 public section

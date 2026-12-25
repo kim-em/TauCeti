@@ -12,43 +12,52 @@ public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.TensorProduct.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of quadratic forms on free modules
 
-Mathlib's `QuadraticForm.baseChange` extends a quadratic form `Q` on an `R`-module `M` to
-`A ⊗[R] M` through the symmetric bilinear form `QuadraticMap.associated Q`, so it requires `2` to
-be invertible in `R`. On a free module no such hypothesis is needed. There `Q` is
-`B.toQuadraticMap` for a (generally nonsymmetric) bilinear form `B`
-(`LinearMap.BilinMap.toQuadraticMap_surjective`), and the quadratic form of `B.baseChange A`
-extends `Q`. It does not depend on the choice of `B`, because a quadratic map on `A ⊗[R] M` is
-determined by its values on the pure tensors `1 ⊗ₜ m` (`QuadraticForm.baseChange_ext`).
+Mathlib's {name}`QuadraticForm.baseChange` extends a quadratic form $`Q` on an $`R`-module $`M` to
+$`A \otimes_{R} M` through the symmetric bilinear form {name}`QuadraticMap.associated` of $`Q`, so
+it requires $`2` to be invertible in $`R`. On a free module no such hypothesis is needed. There $`Q`
+is {name}`LinearMap.BilinMap.toQuadraticMap` of $`B` for a (generally nonsymmetric) bilinear form
+$`B` ({name}`LinearMap.BilinMap.toQuadraticMap_surjective`), and the quadratic form of
+{name}`LinearMap.BilinForm.baseChange` of $`B` to $`A` extends $`Q`. It does not depend on the
+choice of $`B`, because a quadratic map on
+$`A \otimes_{R} M` is determined by its values on the pure tensors $`1 \otimes m`
+({name (scope := "Mathlib.LinearAlgebra.QuadraticForm.TensorProduct")}`QuadraticForm.baseChange_ext`).
 
-This is the scalar extension of quadratic forms available in characteristic two and over rings
-such as the `2`-adic integers, where a quadratic form carries more information than its polar
-form: over `ZMod 2` the planes `x * y` and `x ^ 2 + x * y + y ^ 2` have the same polar form but
-are not isometric.
+This is the scalar extension of quadratic forms available in characteristic two and over rings such
+as the $`2`-adic integers, where a quadratic form carries more information than its polar form: over
+{lean}`ZMod 2` the planes $`x \cdot y` and $`x^2 + x \cdot y + y^2` have the same polar form but are
+not isometric.
 
 ## Main definitions
 
-* `QuadraticForm.freeBaseChange A Q`: the extension of a quadratic form `Q` on a free `R`-module
-  `M` to the quadratic form on `A ⊗[R] M` with `Q.freeBaseChange A (a ⊗ₜ m) = Q m • (a * a)`.
-* `QuadraticMap.IsometryEquiv.freeBaseChange`: the extension of an isometric equivalence.
+* {forward}`QuadraticForm.freeBaseChange` applied to $`A` and $`Q`: the extension of a quadratic
+  form $`Q` on a free $`R`-module $`M` to the quadratic form on $`A \otimes_{R} M` with
+  $`\operatorname{freeBaseChange}_A(Q)(a \otimes m) = Q(m) \cdot (a a)`.
+* {forward}`QuadraticMap.IsometryEquiv.freeBaseChange`: the extension of an isometric equivalence.
 
 ## Main results
 
-* `QuadraticForm.eq_freeBaseChange_iff`: `Q.freeBaseChange A` is the unique quadratic form on
-  `A ⊗[R] M` taking the value `algebraMap R A (Q m)` at `1 ⊗ₜ m` for every `m`.
-* `LinearMap.BilinForm.toQuadraticMap_baseChange`: the quadratic form of the base change of a
-  bilinear form `B` is the base change of `B.toQuadraticMap`.
-* `QuadraticForm.freeBaseChange_eq_baseChange`: when `2` is invertible, `Q.freeBaseChange A` is
-  Mathlib's `Q.baseChange A`.
-* `QuadraticForm.polarBilin_freeBaseChange`: the polar form of `Q.freeBaseChange A` is the base
-  change of the polar form of `Q`.
-* `QuadraticForm.nondegenerate_polarBilin_freeBaseChange_iff`: on a finite free module, along an
-  injective map of integral domains, base change preserves and reflects nondegeneracy of the
-  polar form.
-* `QuadraticForm.nondegenerate_freeBaseChange_iff`: over a field, extension to a nonzero
+* {forward}`QuadraticForm.eq_freeBaseChange_iff`: {forward}`QuadraticForm.freeBaseChange` of $`Q` to
+  $`A` is the unique quadratic form on $`A \otimes_{R} M` taking the value {name}`algebraMap` from
+  $`R` to $`A` applied to $`Q(m)` at $`1 \otimes m` for every $`m`.
+* {forward}`LinearMap.BilinForm.toQuadraticMap_baseChange`: the quadratic form of the base change of
+  a bilinear form $`B` is the base change of {name}`LinearMap.BilinMap.toQuadraticMap` of $`B`.
+* {forward}`QuadraticForm.freeBaseChange_eq_baseChange`: when $`2` is invertible,
+  {forward}`QuadraticForm.freeBaseChange` of $`Q` to $`A` is Mathlib's
+  {name}`QuadraticForm.baseChange` of $`Q` to $`A`.
+* {forward}`QuadraticForm.polarBilin_freeBaseChange`: the polar form of
+  {forward}`QuadraticForm.freeBaseChange` of $`Q` to $`A` is the base change of the polar form of
+  $`Q`.
+* {forward}`QuadraticForm.nondegenerate_polarBilin_freeBaseChange_iff`: on a finite free module,
+  along an injective map of integral domains, base change preserves and reflects nondegeneracy of
+  the polar form.
+* {forward}`QuadraticForm.nondegenerate_freeBaseChange_iff`: over a field, extension to a nonzero
   reduced algebra preserves and reflects nondegeneracy of the quadratic form.
 -/
 
@@ -68,18 +77,21 @@ section Free
 variable [Module.Free R M]
 
 variable (A) in
-/-- The **base change** of a quadratic form `Q` on a free `R`-module `M` to an `R`-algebra `A`:
-the quadratic form on `A ⊗[R] M` with `Q.freeBaseChange A (a ⊗ₜ m) = Q m • (a * a)`
-(`QuadraticForm.freeBaseChange_tmul`). It is the quadratic form of the base change of any
-bilinear form `B` with `B.toQuadraticMap = Q` (`LinearMap.BilinForm.toQuadraticMap_baseChange`).
+/-- The *base change* of a quadratic form {lean}`Q` on a free {lean}`R`-module {lean}`M` to an
+{lean}`R`-algebra {lean}`A`: the quadratic form on $`A \otimes_{R} M` with
+$`\operatorname{freeBaseChange}_A(Q)(a \otimes m) = Q(m) \cdot (a a)`
+({forward}`QuadraticForm.freeBaseChange_tmul`). It is the quadratic form of the base change of any
+bilinear form $`B` with {name}`LinearMap.BilinMap.toQuadraticMap` of $`B` equal to $`Q`
+({forward}`LinearMap.BilinForm.toQuadraticMap_baseChange`).
 
-Unlike `QuadraticForm.baseChange`, this does not need `2` to be invertible in `R`; the two agree
-when it is (`QuadraticForm.freeBaseChange_eq_baseChange`). -/
+Unlike {name}`QuadraticForm.baseChange`, this does not need $`2` to be invertible in {lean}`R`; the
+two agree when it is ({forward}`QuadraticForm.freeBaseChange_eq_baseChange`). -/
 def freeBaseChange (Q : QuadraticForm R M) : QuadraticForm A (A ⊗[R] M) :=
   (LinearMap.BilinForm.baseChange A
     (LinearMap.BilinMap.toQuadraticMap_surjective Q).choose).toQuadraticMap
 
-/-- The base change of `Q` evaluated on a pure tensor `a ⊗ₜ m` is `Q m • (a * a)`. -/
+/-- The base change of {lean}`Q` evaluated on a pure tensor {lean}`a ⊗ₜ[R] m` is
+{lean}`Q m • (a * a)`. -/
 @[simp]
 theorem freeBaseChange_tmul (Q : QuadraticForm R M) (a : A) (m : M) :
     Q.freeBaseChange A (a ⊗ₜ m) = Q m • (a * a) := by
@@ -87,20 +99,21 @@ theorem freeBaseChange_tmul (Q : QuadraticForm R M) (a : A) (m : M) :
     LinearMap.BilinForm.baseChange_tmul, ← LinearMap.BilinMap.toQuadraticMap_apply,
     (LinearMap.BilinMap.toQuadraticMap_surjective Q).choose_spec]
 
-/-- The base change of `Q` takes the value `algebraMap R A (Q m)` at `1 ⊗ₜ m`. -/
+/-- The base change of {lean}`Q` takes the value {lean}`algebraMap R A (Q m)` at $`1 \otimes m`. -/
 theorem freeBaseChange_one_tmul (Q : QuadraticForm R M) (m : M) :
     Q.freeBaseChange A (1 ⊗ₜ m) = algebraMap R A (Q m) := by
   rw [freeBaseChange_tmul, mul_one, Algebra.smul_def, mul_one]
 
-/-- The base change of `Q` takes the value `algebraMap R A (Q (b i))` on the base change of a
-basis vector `b i`. -/
+/-- The base change of {lean}`Q` takes the value {lean}`algebraMap R A (Q (b i))` on the base change
+of a basis vector {lean}`b i`. -/
 theorem freeBaseChange_basis_baseChange (Q : QuadraticForm R M) {ι : Type*}
     (b : Module.Basis ι R M) (i : ι) :
     Q.freeBaseChange A (b.baseChange A i) = algebraMap R A (Q (b i)) := by
   rw [Module.Basis.baseChange_apply, freeBaseChange_one_tmul]
 
-/-- **Uniqueness of base change.** A quadratic form on `A ⊗[R] M` is the base change of `Q` if
-and only if it takes the value `algebraMap R A (Q m)` at `1 ⊗ₜ m` for every `m`. -/
+/-- *Uniqueness of base change.* A quadratic form on $`A \otimes_{R} M` is the base change of
+{lean}`Q` if and only if it takes the value {name}`algebraMap` from $`R` to $`A` applied to $`Q(m)`
+at $`1 \otimes m` for every $`m`. -/
 theorem eq_freeBaseChange_iff {Q : QuadraticForm R M} {Q' : QuadraticForm A (A ⊗[R] M)} :
     Q' = Q.freeBaseChange A ↔ ∀ m, Q' (1 ⊗ₜ m) = algebraMap R A (Q m) := by
   refine ⟨fun h m ↦ h ▸ freeBaseChange_one_tmul Q m, fun h ↦ baseChange_ext fun m ↦ ?_⟩
@@ -108,8 +121,8 @@ theorem eq_freeBaseChange_iff {Q : QuadraticForm R M} {Q' : QuadraticForm A (A �
 
 end Free
 
-/-- The quadratic form of the base change of a bilinear form `B` on a free module is the base
-change of the quadratic form of `B`. -/
+/-- The quadratic form of the base change of a bilinear form {lean}`B` on a free module is the base
+change of the quadratic form of {lean}`B`. -/
 theorem _root_.LinearMap.BilinForm.toQuadraticMap_baseChange [Module.Free R M]
     (B : LinearMap.BilinForm R M) :
     (B.baseChange A).toQuadraticMap = freeBaseChange A B.toQuadraticMap :=
@@ -117,8 +130,8 @@ theorem _root_.LinearMap.BilinForm.toQuadraticMap_baseChange [Module.Free R M]
     rw [LinearMap.BilinMap.toQuadraticMap_apply, LinearMap.BilinForm.baseChange_tmul, mul_one,
       Algebra.smul_def, mul_one, LinearMap.BilinMap.toQuadraticMap_apply]
 
-/-- When `2` is invertible, `QuadraticForm.freeBaseChange` agrees with Mathlib's
-`QuadraticForm.baseChange`. -/
+/-- When $`2` is invertible, {name}`QuadraticForm.freeBaseChange` agrees with Mathlib's
+{name}`QuadraticForm.baseChange`. -/
 theorem freeBaseChange_eq_baseChange [Module.Free R M] [Invertible (2 : R)]
     (Q : QuadraticForm R M) : Q.freeBaseChange A = Q.baseChange A :=
   (eq_freeBaseChange_iff.mpr fun m ↦ by
@@ -141,7 +154,8 @@ theorem freeBaseChange_add (Q₁ Q₂ : QuadraticForm R M) :
   (eq_freeBaseChange_iff.mpr fun m ↦ by
     simp only [add_apply, freeBaseChange_one_tmul, map_add]).symm
 
-/-- Base change carries the scalar multiple `r • Q` to `algebraMap R A r • Q.freeBaseChange A`. -/
+/-- Base change carries the scalar multiple $`r \cdot Q` to
+{lean}`algebraMap R A r • Q.freeBaseChange A`. -/
 @[simp]
 theorem freeBaseChange_smul (r : R) (Q : QuadraticForm R M) :
     (r • Q).freeBaseChange A = algebraMap R A r • Q.freeBaseChange A :=
@@ -158,7 +172,8 @@ theorem polar_freeBaseChange_tmul (Q : QuadraticForm R M) (a a' : A) (m m' : M) 
     LinearMap.BilinMap.polar_toQuadraticMap, LinearMap.BilinForm.baseChange_tmul,
     LinearMap.BilinForm.baseChange_tmul, mul_comm a' a, add_smul]
 
-/-- The polar form of the base change of `Q` is the base change of the polar form of `Q`. -/
+/-- The polar form of the base change of {lean}`Q` is the base change of the polar form of
+{lean}`Q`. -/
 @[simp]
 theorem polarBilin_freeBaseChange (Q : QuadraticForm R M) :
     (Q.freeBaseChange A).polarBilin = LinearMap.BilinForm.baseChange A Q.polarBilin := by

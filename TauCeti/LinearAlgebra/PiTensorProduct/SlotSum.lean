@@ -14,109 +14,117 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Map
 import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slot sums on tensor products and contractions in characteristic two
 
-For a finite family of modules `M i` and endomorphisms `d i`, the **slot sum** is the
-endomorphism of `⨂[R] i, M i` applying `d i` in one tensor factor at a time and adding the
-results. The naturality, reindexing, square-zero, and total-degree results below apply to
-dependent families. For a constant family they describe tensor powers. In that case:
+For a finite family of modules $`M(i)` and endomorphisms $`d(i)`, the *slot sum* is the endomorphism
+of $`\bigotimes[R] i, M i` applying $`d(i)` in one tensor factor at a time and adding the results.
+The naturality, reindexing, square-zero, and total-degree results below apply to dependent families.
+For a constant family they describe tensor powers. In that case:
 
-```text
+```
 D (⨂ₜ i, m i) = ∑ i, m₁ ⊗ ⋯ ⊗ d (m i) ⊗ ⋯ ⊗ mₗ.
 ```
 
 Over a general ring the differential of a tensor product of complexes carries Koszul signs, which
-depend on an ordering of the factors and are permuted by reindexing. In characteristic two the
-signs disappear, so `D` does not depend on any ordering of `ι`: it commutes with reindexing the
-factors and with every family of factorwise maps commuting with `d`
-(`TauCeti.PiTensorProduct.slotSum_comp_reindex`, `TauCeti.PiTensorProduct.slotSum_comp_map`), and
-it squares to zero when `d` does (`TauCeti.PiTensorProduct.slotSum_comp_slotSum`). This is what
-makes the tensor power of a complex a complex on which a symmetric group, and hence a wreath
-product, acts without signs.
+depend on an ordering of the factors and are permuted by reindexing. In characteristic two the signs
+disappear, so $`D` does not depend on any ordering of $`\iota`: it commutes with reindexing the
+factors and with every family of factorwise maps commuting with $`d`
+({forward}`TauCeti.PiTensorProduct.slotSum_comp_reindex`,
+{forward}`TauCeti.PiTensorProduct.slotSum_comp_map`), and it squares to zero when $`d` does
+({forward}`TauCeti.PiTensorProduct.slotSum_comp_slotSum`). This is what makes the tensor power of a
+complex a complex on which a symmetric group, and hence a wreath product, acts without signs.
 
 Characteristic two is needed only of the module, not of the scalars: the identities below assume
-that every element of `M` is its own additive inverse, which holds over a ring of characteristic two
-(`TauCeti.add_self_eq_zero_of_charTwo`) and also, for instance, for a module of `𝔽₂`-valued
-cochains regarded over `ℤ`. A tensor power with at least one factor then inherits the property,
-since `2` annihilates it (`PiTensorProduct.smul_eq_zero_of_forall_smul_eq_zero`), so terms
-appearing twice cancel.
+that every element of $`M` is its own additive inverse, which holds over a ring of characteristic
+two ({name (scope := "TauCeti.Algebra.CharP.Two")}`TauCeti.add_self_eq_zero_of_charTwo`) and also,
+for instance, for a module of $`\mathbb{F}_2`-valued cochains regarded over $`\mathbb{Z}`. A tensor
+power with at least one factor then inherits the property, since $`2` annihilates it
+({name}`PiTensorProduct.smul_eq_zero_of_forall_smul_eq_zero`), so terms appearing twice cancel.
 
-Contractions also pass to a tensor product of a dependent family. If each `h i` is a homotopy
-with `d i * h i + h i * d i = 1 - e i`, where `e i` commutes with `d i` (typically the composite
-of an augmentation and a retraction), then for a linear order on `ι` the **slot homotopy**
+Contractions also pass to a tensor product of a dependent family. If each $`h(i)` is a homotopy with
+$`d(i) \cdot h(i) + h(i) \cdot d(i) = 1 - e(i)`, where $`e(i)` commutes with $`d(i)` (typically the
+composite of an augmentation and a retraction), then for a linear order on $`\iota` the *slot
+homotopy*
 
-```text
+```
 H = ∑ i, e ⊗ ⋯ ⊗ e ⊗ h ⊗ 1 ⊗ ⋯ ⊗ 1        (`e` before the slot `i`, `h` at `i`, `1` after it)
 ```
 
-satisfies `D H + H D = 1 - e ⊗ ⋯ ⊗ e` (`TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`):
-cross terms appear twice and cancel, and the diagonal terms telescope. This is the sign-free,
-characteristic-two form of the tensor trick, whose Koszul-signed version on words of every length
-is formalized in `TauCeti/Algebra/Homology/Contraction/TensorTrick.lean`. The homotopy depends on
-the ordering, but it need not be equivariant for anything. Like the slot sum, it is natural in
-factorwise maps intertwining the data `e` and `h` (`TauCeti.PiTensorProduct.slotHomotopy_comp_map`).
-Dependent factors arise when tensor induction is regrouped by double cosets: each orbit contributes
-its own tensor-induced resolution.
+satisfies $`D H + H D = 1 - e \otimes \cdots \otimes e`
+({forward}`TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`): cross terms appear twice and
+cancel, and the diagonal terms telescope. This is the sign-free, characteristic-two form of the
+tensor trick, whose Koszul-signed version on words of every length is formalized in
+{module -checked}`TauCeti.Algebra.Homology.Contraction.TensorTrick`. The homotopy depends on the
+ordering, but it need not be equivariant for anything. Like the slot sum, it is natural in
+factorwise maps intertwining the data $`e` and $`h`
+({forward}`TauCeti.PiTensorProduct.slotHomotopy_comp_map`). Dependent factors arise when tensor
+induction is regrouped by double cosets: each orbit contributes its own tensor-induced resolution.
 
-Finally, gradings `ℳ i` of the factors `M i` induce the total-degree grading of `⨂[R] i, M i`
-(`TauCeti.PiTensorProduct.totalDegreePiece`), spanned by pure tensors of homogeneous factors whose
-degrees add up to the given degree. Factorwise maps of degrees `a i` shift total degree by
-`∑ i, a i`, while the slot sum of a family `f i` of common degree `a` shifts total degree by `a`.
-When all the `h i` have the same degree, the slot homotopy shifts total degree by that degree.
-For a grading without negative pieces, the total-degree grading has no negative pieces either,
-and the tensor product of retractions vanishing in positive degrees vanishes in positive total
-degree. The slot homotopy of homotopies vanishing in degree
-zero vanishes in total degree zero.
+Finally, gradings $`\mathcal{M} i` of the factors $`M(i)` induce the total-degree grading of
+$`\bigotimes[R] i, M i` ({forward}`TauCeti.PiTensorProduct.totalDegreePiece`), spanned by pure
+tensors of homogeneous factors whose degrees add up to the given degree. Factorwise maps of degrees
+$`a(i)` shift total degree by $`\sum_i a(i)`, while the slot sum of a family $`f(i)` of common
+degree $`a` shifts total degree by $`a`. When all the $`h(i)` have the same degree, the slot
+homotopy shifts total degree by that degree. For a grading without negative pieces, the total-degree
+grading has no negative pieces either, and the tensor product of retractions vanishing in positive
+degrees vanishes in positive total degree. The slot homotopy of homotopies vanishing in degree zero
+vanishes in total degree zero.
 
 These are the data with which a tensor power of the total coinduced resolution, with its
-contraction by evaluation at `1`, is again a contracted resolution: the input of Evens'
+contraction by evaluation at $`1`, is again a contracted resolution: the input of Evens'
 multiplicative transfer, where the norm of a class is the class of the tensor power of a
 representing cocycle in the tensor-induced resolution.
 
 ## Main definitions
 
-* `TauCeti.PiTensorProduct.slotSum`: the sign-free extension of a family of endomorphisms `f i`
-  to `⨂[R] i, M i`.
-* `TauCeti.PiTensorProduct.slotHomotopy`: the ordered homotopy built from `e` and `h`.
-* `TauCeti.PiTensorProduct.totalDegreePiece`: the total-degree grading of `⨂[R] i, M i` induced
-  by gradings `ℳ i`.
+* {forward}`TauCeti.PiTensorProduct.slotSum`: the sign-free extension of a family of endomorphisms
+  $`f(i)` to $`\bigotimes[R] i, M i`.
+* {forward}`TauCeti.PiTensorProduct.slotHomotopy`: the ordered homotopy built from $`e` and $`h`.
+* {forward}`TauCeti.PiTensorProduct.totalDegreePiece`: the total-degree grading of
+  $`\bigotimes[R] i, M i` induced by gradings $`\mathcal{M} i`.
 
 ## Main results
 
-* `TauCeti.PiTensorProduct.slotSum_comp_slotSum`: if every element of each `M i` is its own
-  additive inverse, the slot sum of a family of square-zero endomorphisms `f i` squares to zero.
-* `TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`: if every element of each factor is its
-  own additive inverse, the slot homotopy contracts the tensor product,
-  `D H + H D = 1 - ⨂ i, e i`.
-* `TauCeti.PiTensorProduct.slotSum_comp_map` and `TauCeti.PiTensorProduct.slotSum_comp_reindex`:
-  the slot sum commutes with factorwise maps and with reindexing.
-* `TauCeti.PiTensorProduct.subsingletonEquiv_slotSum`,
-  `TauCeti.PiTensorProduct.isHomogeneous_subsingletonEquiv` and
-  `TauCeti.PiTensorProduct.subsingletonEquiv_symm_mem_totalDegreePiece`: on a tensor product with a
-  single factor, the slot sum is the endomorphism of that factor, and identifying the tensor
-  product with that factor preserves the degree in both directions.
-* `TauCeti.PiTensorProduct.isHomogeneous_slotSum`, `TauCeti.PiTensorProduct.isHomogeneous_map`,
-  `TauCeti.PiTensorProduct.isHomogeneous_map_update`,
-  `TauCeti.PiTensorProduct.isHomogeneous_reindex` and
-  `TauCeti.PiTensorProduct.isHomogeneous_slotHomotopy`: the degrees of these maps for the
+* {forward}`TauCeti.PiTensorProduct.slotSum_comp_slotSum`: if every element of each $`M(i)` is its
+  own additive inverse, the slot sum of a family of square-zero endomorphisms $`f(i)` squares to
+  zero.
+* {forward}`TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`: if every element of each factor
+  is its own additive inverse, the slot homotopy contracts the tensor product,
+  $`D H + H D = 1 - \bigotimes i, e i`.
+* {forward}`TauCeti.PiTensorProduct.slotSum_comp_map` and
+  {forward}`TauCeti.PiTensorProduct.slotSum_comp_reindex`: the slot sum commutes with factorwise
+  maps and with reindexing.
+* {forward}`TauCeti.PiTensorProduct.subsingletonEquiv_slotSum`,
+  {forward}`TauCeti.PiTensorProduct.isHomogeneous_subsingletonEquiv` and
+  {forward}`TauCeti.PiTensorProduct.subsingletonEquiv_symm_mem_totalDegreePiece`: on a tensor
+  product with a single factor, the slot sum is the endomorphism of that factor, and identifying the
+  tensor product with that factor preserves the degree in both directions.
+* {forward}`TauCeti.PiTensorProduct.isHomogeneous_slotSum`,
+  {forward}`TauCeti.PiTensorProduct.isHomogeneous_map`,
+  {forward}`TauCeti.PiTensorProduct.isHomogeneous_map_update`,
+  {forward}`TauCeti.PiTensorProduct.isHomogeneous_reindex` and
+  {forward}`TauCeti.PiTensorProduct.isHomogeneous_slotHomotopy`: the degrees of these maps for the
   total-degree grading.
-* `TauCeti.PiTensorProduct.totalDegreePiece_eq_bot_of_neg`: gradings without negative pieces
-  induce a total-degree grading without negative pieces.
-* `TauCeti.PiTensorProduct.map_mem_totalDegreePiece_zero`,
-  `TauCeti.PiTensorProduct.map_eq_zero_of_mem_totalDegreePiece_of_pos` and
-  `TauCeti.PiTensorProduct.slotHomotopy_eq_zero_of_mem_totalDegreePiece_zero`: the tensor powers of
-  an augmentation and a retraction, and the slot homotopy, respect the extreme degrees.
+* {forward}`TauCeti.PiTensorProduct.totalDegreePiece_eq_bot_of_neg`: gradings without negative
+  pieces induce a total-degree grading without negative pieces.
+* {forward}`TauCeti.PiTensorProduct.map_mem_totalDegreePiece_zero`,
+  {forward}`TauCeti.PiTensorProduct.map_eq_zero_of_mem_totalDegreePiece_of_pos` and
+  {forward}`TauCeti.PiTensorProduct.slotHomotopy_eq_zero_of_mem_totalDegreePiece_zero`: the tensor
+  powers of an augmentation and a retraction, and the slot homotopy, respect the extreme degrees.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §§2–5, for tensor powers of resolutions.
 * V. K. A. M. Gugenheim, L. A. Lambe, and J. D. Stasheff, *Perturbation theory in differential
   homological algebra II*, Illinois Journal of Mathematics 35 (1991), 357--373, for the tensor
   trick.
-* J. Huebschmann and T. Kadeishvili, *Small models for chain algebras*, Mathematische Zeitschrift
+* J. Huebschmann and T. Kadeishvili, _Small models for chain algebras_, Mathematische Zeitschrift
   207 (1991), 245--280, for the tensor trick.
 -/
 
@@ -143,13 +151,13 @@ variable [Fintype ι] [DecidableEq ι]
   [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
 variable (ι) in
-/-- The **slot sum** of a family of endomorphisms: the endomorphism of `⨂[R] i, M i`
-applying `f i` in one tensor factor at a time, summed over the factors. In characteristic two
+/-- The *slot sum* of a family of endomorphisms: the endomorphism of {lean}`⨂[R] i, M i`
+applying $`f(i)` in one tensor factor at a time, summed over the factors. In characteristic two
 it is the differential of the tensor product of complexes. -/
 noncomputable def slotSum (f : ∀ i, Module.End R (M i)) : Module.End R (⨂[R] i, M i) :=
   ∑ i, PiTensorProduct.map (update (fun _ ↦ LinearMap.id) i (f i))
 
-/-- On a pure tensor, the slot sum applies `f` to each factor in turn. -/
+/-- On a pure tensor, the slot sum applies {lean}`f` to each factor in turn. -/
 @[simp]
 theorem slotSum_tprod (f : ∀ i, Module.End R (M i)) (m : ∀ i, M i) :
     slotSum ι f (PiTensorProduct.tprod R m) =
@@ -174,7 +182,7 @@ theorem slotSum_smul (c : R) (f : ∀ i, Module.End R (M i)) :
     slotSum ι (c • f) = c • slotSum ι f := by
   simp only [slotSum, Pi.smul_apply, PiTensorProduct.map_update_smul, Finset.smul_sum]
 
-/-- **Naturality of the slot sum**: a family of factorwise maps intertwining `f'` with `f`
+/-- *Naturality of the slot sum*: a family of factorwise maps intertwining {lean}`f'` with {lean}`f`
 intertwines their slot sums. -/
 theorem slotSum_comp_map {f : ∀ i, Module.End R (M i)} {f' : ∀ i, Module.End R (N i)}
     (g : ∀ i, N i →ₗ[R] M i) (hg : ∀ i, f i ∘ₗ g i = g i ∘ₗ f' i) :
@@ -215,10 +223,10 @@ theorem slotSum_comp_reindex [Fintype κ] [DecidableEq κ]
   · have hji : σ.symm j ≠ i := fun h ↦ hj (by simpa using congrArg σ h)
     simp only [update_of_ne hj, update_of_ne hji]
 
-/-- In characteristic two, **the slot sum of a square-zero endomorphism squares to zero**. Applying
-`f` twice in one factor gives zero, and applying it in two distinct factors gives the same term in
-either order, so these terms cancel in pairs. Characteristic two is asked only of `M`: every
-element of each `M i` is its own additive inverse. -/
+/-- In characteristic two, *the slot sum of a square-zero endomorphism squares to zero*. Applying
+{lean}`f` twice in one factor gives zero, and applying it in two distinct factors gives the same
+term in either order, so these terms cancel in pairs. Characteristic two is asked only of {lean}`M`:
+every element of each $`M(i)` is its own additive inverse. -/
 theorem slotSum_comp_slotSum (hM : ∀ i (m : M i), m + m = 0)
     {f : ∀ i, Module.End R (M i)} (hf : ∀ i, f i ∘ₗ f i = 0) :
     slotSum ι f ∘ₗ slotSum ι f = 0 := by
@@ -246,8 +254,8 @@ theorem slotSum_tprod_eq_zero (f : ∀ i, Module.End R (M i))
     rw [hm i]
     exact (PiTensorProduct.tprod R).map_update_zero m i
 
-/-- On a tensor product with a single factor `i₀`, the slot sum is the endomorphism `f i₀` of that
-factor, read through `PiTensorProduct.subsingletonEquiv`. -/
+/-- On a tensor product with a single factor {lean}`i₀`, the slot sum is the endomorphism
+{lean}`f i₀` of that factor, read through {name}`PiTensorProduct.subsingletonEquiv`. -/
 @[simp]
 theorem subsingletonEquiv_slotSum [Subsingleton ι] (i₀ : ι) (f : ∀ i, Module.End R (M i))
     (x : ⨂[R] i, M i) :
@@ -269,9 +277,9 @@ variable [AddCommMonoid A] [Fintype ι]
   [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
 variable (ι) in
-/-- The **total-degree grading** of a tensor product: the degree-`n` piece of `⨂[R] i, M i` is
-spanned by pure tensors `⨂ₜ i, m i` with `m i` in the degree-`p i` piece of `ℳ i` and
-`∑ i, p i = n`. -/
+/-- The *total-degree grading* of a tensor product: the degree-{lean}`n` piece of
+{lean}`⨂[R] i, M i` is spanned by pure tensors $`\bigotimes_i m(i)` with $`m(i)` in the
+degree-$`p(i)` piece of $`\mathcal{M} i` and $`\sum_i p(i) = n`. -/
 def totalDegreePiece (ℳ : ∀ i, A → Submodule R (M i)) (n : A) :
     Submodule R (⨂[R] i, M i) :=
   Submodule.span R
@@ -292,8 +300,8 @@ theorem tprod_mem_totalDegreePiece_const (q : A) {m : ∀ i, M i}
     PiTensorProduct.tprod R m ∈ totalDegreePiece ι ℳ (Fintype.card ι • q) := by
   simpa using tprod_mem_totalDegreePiece (p := fun _ ↦ q) hm
 
-/-- A submodule contains the degree-`n` piece of the total-degree grading exactly when it contains
-every pure tensor of homogeneous factors of total degree `n`. -/
+/-- A submodule contains the degree-{lean}`n` piece of the total-degree grading exactly when it
+contains every pure tensor of homogeneous factors of total degree {lean}`n`. -/
 theorem totalDegreePiece_le_iff {n : A} {P : Submodule R (⨂[R] i, M i)} :
     totalDegreePiece ι ℳ n ≤ P ↔
       ∀ (p : ι → A) (m : ∀ i, M i), (∀ i, m i ∈ ℳ i (p i)) → ∑ i, p i = n →
@@ -321,7 +329,7 @@ theorem totalDegreePiece_eq_iSup (n : A) :
     subst n
     exact tprod_mem_totalDegreePiece fun i ↦ (m i).property
 
-/-- Factorwise maps of degrees `a i` shift the total degree by `∑ i, a i`. -/
+/-- Factorwise maps of degrees $`a(i)` shift the total degree by {lean}`∑ i, a i`. -/
 theorem isHomogeneous_map {𝒩 : ∀ i, A → Submodule R (N i)} {g : ∀ i, N i →ₗ[R] M i}
     {a : ι → A} (hg : ∀ i, LinearMap.IsHomogeneous (g i) (𝒩 i) (ℳ i) (a i)) :
     LinearMap.IsHomogeneous (PiTensorProduct.map g) (totalDegreePiece ι 𝒩)
@@ -372,8 +380,8 @@ theorem reindex_mem_totalDegreePiece_iff [Fintype κ]
   · intro hz
     simpa only [LinearEquiv.coe_toLinearMap, add_zero] using (isHomogeneous_reindex σ).map_mem hz
 
-/-- A factorwise map of degree zero in every factor but one, where it has degree `a`, shifts the
-total degree by `a`. -/
+/-- A factorwise map of degree zero in every factor but one, where it has degree {lean}`a`, shifts
+the total degree by {lean}`a`. -/
 theorem isHomogeneous_map_update [DecidableEq ι]
     {𝒩 : ∀ i, A → Submodule R (N i)} {g : ∀ i, N i →ₗ[R] M i} {a : A}
     (i : ι) {f : N i →ₗ[R] M i}
@@ -400,7 +408,8 @@ theorem map_mem_totalDegreePiece_zero {g : ∀ i, N i →ₗ[R] M i}
     exact Submodule.smul_mem _ r this
   | add x y hx hy => rw [map_add]; exact add_mem hx hy
 
-/-- The slot sum of a homogeneous endomorphism of degree `a` raises the total degree by `a`. -/
+/-- The slot sum of a homogeneous endomorphism of degree {lean}`a` raises the total degree by
+{lean}`a`. -/
 theorem isHomogeneous_slotSum [DecidableEq ι] {f : ∀ i, Module.End R (M i)} {a : A}
     (hf : ∀ i, LinearMap.IsHomogeneous (f i) (ℳ i) (ℳ i) a) :
     LinearMap.IsHomogeneous (slotSum ι f) (totalDegreePiece ι ℳ) (totalDegreePiece ι ℳ) a :=
@@ -434,8 +443,8 @@ theorem totalDegreePiece_eq_bot_of_neg [LinearOrder A] [IsOrderedAddMonoid A]
   have hmi : m i = 0 := by simpa [hneg i _ hi] using hm i
   rw [Submodule.mem_bot, (PiTensorProduct.tprod R).map_coord_zero i hmi]
 
-/-- On a tensor product with a single factor `i₀`, the identification
-`PiTensorProduct.subsingletonEquiv` with that factor preserves the degree. -/
+/-- On a tensor product with a single factor {lean}`i₀`, the identification
+{name}`PiTensorProduct.subsingletonEquiv` with that factor preserves the degree. -/
 theorem isHomogeneous_subsingletonEquiv [Subsingleton ι] (i₀ : ι) :
     LinearMap.IsHomogeneous (PiTensorProduct.subsingletonEquiv (R := R) (s := M) i₀).toLinearMap
       (totalDegreePiece ι ℳ) (ℳ i₀) 0 := by
@@ -448,8 +457,8 @@ theorem isHomogeneous_subsingletonEquiv [Subsingleton ι] (i₀ : ι) :
     add_zero, Fintype.sum_subsingleton _ i₀]
   exact hm i₀
 
-/-- On a tensor product with a single factor `i₀`, the inverse of the identification
-`PiTensorProduct.subsingletonEquiv` with that factor preserves the degree. -/
+/-- On a tensor product with a single factor {lean}`i₀`, the inverse of the identification
+{name}`PiTensorProduct.subsingletonEquiv` with that factor preserves the degree. -/
 theorem subsingletonEquiv_symm_mem_totalDegreePiece [Subsingleton ι] (i₀ : ι) {n : A} {x : M i₀}
     (hx : x ∈ ℳ i₀ n) :
     (PiTensorProduct.subsingletonEquiv (R := R) i₀).symm x ∈ totalDegreePiece ι ℳ n := by
@@ -468,17 +477,17 @@ variable [Fintype ι] [LinearOrder ι]
   [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
 variable (ι) in
-/-- The **slot homotopy** of a family of homotopies `h` relative to endomorphisms `e`, for a linear
-order on the index type: the sum over the slots `i` of the tensor map applying `e j` in the factors
-`j < i`, `h i` in the factor `i` and the identity after it. When `d h + h d = 1 - e` and `e`
-commutes with `d` in every factor, it contracts the tensor product in characteristic two
-(`TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`). -/
+/-- The *slot homotopy* of a family of homotopies {lean}`h` relative to endomorphisms {lean}`e`, for
+a linear order on the index type: the sum over the slots $`i` of the tensor map applying $`e(j)` in
+the factors $`j < i`, $`h(i)` in the factor $`i` and the identity after it. When
+$`d h + h d = 1 - e` and {lean}`e` commutes with $`d` in every factor, it contracts the tensor
+product in characteristic two ({forward}`TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`). -/
 noncomputable def slotHomotopy (e h : ∀ i, Module.End R (M i)) :
     Module.End R (⨂[R] i, M i) :=
   ∑ i, PiTensorProduct.map (update (fun j ↦ if j < i then e j else LinearMap.id) i (h i))
 
-/-- On a pure tensor, the slot homotopy applies `e` before the slot, `h` at it and the identity
-after it. -/
+/-- On a pure tensor, the slot homotopy applies {lean}`e` before the slot, {lean}`h` at it and the
+identity after it. -/
 @[simp]
 theorem slotHomotopy_tprod (e h : ∀ i, Module.End R (M i)) (m : ∀ i, M i) :
     slotHomotopy ι e h (PiTensorProduct.tprod R m) =
@@ -491,8 +500,8 @@ theorem slotHomotopy_tprod (e h : ∀ i, Module.End R (M i)) (m : ∀ i, M i) :
   · simp only [update_of_ne hj]
     split_ifs <;> rfl
 
-/-- **Naturality of the slot homotopy**: a family of factorwise maps intertwining `e'` with `e`
-and `h'` with `h` intertwines their slot homotopies. -/
+/-- *Naturality of the slot homotopy*: a family of factorwise maps intertwining {lean}`e'` with
+{lean}`e` and {lean}`h'` with {lean}`h` intertwines their slot homotopies. -/
 theorem slotHomotopy_comp_map {e h : ∀ i, Module.End R (M i)} {e' h' : ∀ i, Module.End R (N i)}
     (g : ∀ i, N i →ₗ[R] M i) (he : ∀ i, e i ∘ₗ g i = g i ∘ₗ e' i)
     (hh : ∀ i, h i ∘ₗ g i = g i ∘ₗ h' i) :
@@ -511,8 +520,8 @@ theorem slotHomotopy_comp_map {e h : ∀ i, Module.End R (M i)} {e' h' : ∀ i, 
 
 variable [AddCommMonoid A] {ℳ : ∀ i, A → Submodule R (M i)}
 
-/-- A family of homotopies of common degree `a`, relative to endomorphisms of degree zero,
-gives a slot homotopy shifting the total degree by `a`. -/
+/-- A family of homotopies of common degree {lean}`a`, relative to endomorphisms of degree zero,
+gives a slot homotopy shifting the total degree by {lean}`a`. -/
 theorem isHomogeneous_slotHomotopy {e h : ∀ i, Module.End R (M i)} {a : A}
     (he : ∀ i, LinearMap.IsHomogeneous (e i) (ℳ i) (ℳ i) 0)
     (hh : ∀ i, LinearMap.IsHomogeneous (h i) (ℳ i) (ℳ i) a) :
@@ -556,9 +565,9 @@ variable [CommRing R] {M : ι → Type uM} [∀ i, AddCommGroup (M i)] [∀ i, M
   [Fintype ι] [LinearOrder ι]
 
 omit [Fintype ι] in
-/-- Off the diagonal, applying `d` in the slot `k` commutes with the summand of the slot homotopy
-at another slot `i`, since `d` commutes with `e` in every factor; so in characteristic two the two
-composites cancel. -/
+/-- Off the diagonal, applying {lean}`d` in the slot {lean}`k` commutes with the summand of the slot
+homotopy at another slot {lean}`i`, since {lean}`d` commutes with {lean}`e` in every factor; so in
+characteristic two the two composites cancel. -/
 private theorem slotSum_slotHomotopy_cross (hM : ∀ i (m : M i), m + m = 0)
     {d e h : ∀ i, Module.End R (M i)} (hde : ∀ i, d i ∘ₗ e i = e i ∘ₗ d i)
     {i k : ι} (hki : k ≠ i) :
@@ -579,8 +588,9 @@ private theorem slotSum_slotHomotopy_cross (hM : ∀ i (m : M i), m + m = 0)
   · rcases eq_or_ne j i with rfl | hji <;> simp [*, Module.End.mul_eq_comp]
 
 omit [Fintype ι] in
-/-- On the diagonal, applying `d` and the summand of the slot homotopy at the same slot `i` in
-both orders replaces `h` in the slot `i` by `d h + h d = 1 - e`: one step of the telescope. -/
+/-- On the diagonal, applying {lean}`d` and the summand of the slot homotopy at the same slot
+{lean}`i` in both orders replaces {lean}`h` in the slot {lean}`i` by $`d h + h d = 1 - e`: one step
+of the telescope. -/
 private theorem slotSum_slotHomotopy_diag {d e h : ∀ i, Module.End R (M i)}
     (hdh : ∀ i, d i ∘ₗ h i + h i ∘ₗ d i = LinearMap.id - e i) (i : ι) :
     PiTensorProduct.map (update (fun _ ↦ LinearMap.id) i (d i)) *
@@ -597,13 +607,12 @@ private theorem slotSum_slotHomotopy_diag {d e h : ∀ i, Module.End R (M i)}
   · simpa [Module.End.mul_eq_comp] using hdh j
   · simp [hj, Module.End.mul_eq_comp]
 
-/-- In characteristic two, **the slot homotopy contracts the tensor product**: if each `h i` is a
-homotopy from the identity to an endomorphism `e i` commuting with `d i`, in the sense
-`d i * h i + h i * d i = 1 - e i`, then `D H + H D = 1 - ⨂ i, e i` for the slot sum `D` of `d`
-and the slot homotopy `H`.
-Characteristic two is asked only of the factors: every element of each `M i` is its own additive
-inverse. The family may be empty; then the differential and homotopy are zero and the tensor of
-the endomorphisms is the identity. -/
+/-- In characteristic two, *the slot homotopy contracts the tensor product*: if each $`h(i)` is a
+homotopy from the identity to an endomorphism $`e(i)` commuting with $`d(i)`, in the sense
+$`d(i) \cdot h(i) + h(i) \cdot d(i) = 1 - e(i)`, then $`D H + H D = 1 - \bigotimes i, e i` for the
+slot sum $`D` of {lean}`d` and the slot homotopy $`H`. Characteristic two is asked only of the
+factors: every element of each $`M(i)` is its own additive inverse. The family may be empty; then
+the differential and homotopy are zero and the tensor of the endomorphisms is the identity. -/
 theorem slotSum_comp_slotHomotopy_add (hM : ∀ i (m : M i), m + m = 0)
     {d e h : ∀ i, Module.End R (M i)} (hde : ∀ i, d i ∘ₗ e i = e i ∘ₗ d i)
     (hdh : ∀ i, d i ∘ₗ h i + h i ∘ₗ d i = LinearMap.id - e i) :
@@ -634,8 +643,8 @@ theorem slotSum_comp_slotHomotopy_add (hM : ∀ i (m : M i), m + m = 0)
 
 end Ring
 
-/-! The scalars need not have characteristic two. Over `ℤ`, the slot sum of a square-zero
-endomorphism of a module of `𝔽₂`-vectors squares to zero, since the vectors are their own
+/-! The scalars need not have characteristic two. Over $`\mathbb{Z}`, the slot sum of a square-zero
+endomorphism of a module of $`\mathbb{F}_2`-vectors squares to zero, since the vectors are their own
 additive inverses. -/
 example (f : Module.End ℤ (ZMod 2 × ZMod 2)) (hf : f ∘ₗ f = 0) :
     slotSum (Fin 3) (fun _ ↦ f) ∘ₗ slotSum (Fin 3) (fun _ ↦ f) = 0 :=

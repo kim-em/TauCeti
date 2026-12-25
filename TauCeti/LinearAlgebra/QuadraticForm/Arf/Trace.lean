@@ -18,61 +18,72 @@ import TauCeti.LinearAlgebra.Dimension.Basis
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute-trace Gauss sum and Arf invariant over a finite field of characteristic two
 
-Let `k` be a finite field of characteristic two, viewed as an algebra over `ZMod 2`. A
-finite-dimensional quadratic form `Q` over `k` whose polar form is nondegenerate has a symplectic
-basis `(eᵢ, fᵢ)`, and its Arf invariant is the class of `∑ i, Q eᵢ * Q fᵢ` modulo the
-Artin--Schreier subgroup `{z ^ 2 + z}` of `k`. Over a finite field this subgroup is exactly the
-kernel of the absolute trace `Algebra.trace (ZMod 2) k`, so the Arf invariant is the element
-`QuadraticMap.traceArf Q = Tr (∑ i, Q eᵢ * Q fᵢ)` of `ZMod 2`.
+Let $`k` be a finite field of characteristic two, viewed as an algebra over {lean}`ZMod 2`. A
+finite-dimensional quadratic form $`Q` over $`k` whose polar form is nondegenerate has a symplectic
+basis $`(e_i, f_i)`, and its Arf invariant is the class of $`\sum_i Q(e_i) \cdot Q(f_i)` modulo the
+Artin--Schreier subgroup $`\{z^2 + z\}` of $`k`. Over a finite field this subgroup is exactly the
+kernel of the absolute trace {name}`Algebra.trace` from $`k` to {lean}`ZMod 2`, so the Arf invariant
+is the element
+$`\operatorname{traceArf}(Q) = \operatorname{Tr}\left(\sum_i Q(e_i) \cdot Q(f_i)\right)` of
+{lean}`ZMod 2`.
 
-Basis independence comes from a Gauss sum, the integer sum
-`QuadraticMap.traceGaussSum Q = ∑ v, (-1) ^ Tr (Q v)` of the additive character
-`AddChar.traceChar` along `Q`. It is invariant under isometry and multiplicative on orthogonal
-sums. On a binary form `a x ^ 2 + x y + b y ^ 2` it evaluates to `(-1) ^ Tr (a b) * #k`: writing
-`b = β ^ 2`, the Frobenius invariance of the trace turns the sum over `y` into a character sum
-that vanishes unless `x = β`. Decomposing `Q` along a symplectic basis then gives
-`Q.traceGaussSum = (-1) ^ Q.traceArf.val * #k ^ m` in dimension `2 * m`, so the invariant is read
-off from the Gauss sum.
+Basis independence comes from a Gauss sum, the integer sum {forward}`QuadraticMap.traceGaussSum`
+$`(Q) = \sum_v (-1)^{\operatorname{Tr}(Q(v))}` of the additive character {name}`AddChar.traceChar`
+along $`Q`. It is invariant under isometry and multiplicative on orthogonal sums. On a binary form
+$`a x^2 + x y + b y^2` it evaluates to $`(-1)^{\operatorname{Tr}(a b)} \cdot \#k`: writing
+$`b = \beta^2`, the Frobenius invariance of the trace turns the sum over $`y` into a character sum
+that vanishes unless $`x = \beta`. Decomposing $`Q` along a symplectic basis then gives
+$`\operatorname{traceGaussSum}(Q) = (-1)^{\operatorname{val}(\operatorname{traceArf}(Q))} \cdot \#k^m`
+in dimension $`2 \cdot m`, so the invariant is read off from the Gauss sum.
 
-Over `k = ZMod 2` the trace is the identity, and this development specializes to the Gauss sum
-`QuadraticMap.gaussSum` and Arf invariant `QuadraticMap.arf` of
-`TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic`, whose basic API is derived from the one here.
+Over {forward_lean}`k = ZMod 2` the trace is the identity, and this development specializes to the
+Gauss sum {name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic")}`QuadraticMap.gaussSum`
+and Arf invariant
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic")}`QuadraticMap.arf` of
+{module -checked}`TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic`, whose basic API is derived from
+the one here.
 
 ## Main definitions
 
-* `QuadraticMap.traceGaussSum`: the integer Gauss sum `∑ v, (-1) ^ (Tr (Q v)).val` of a quadratic
-  form over a commutative `ZMod 2`-algebra.
-* `QuadraticMap.traceArf`: the absolute-trace Arf invariant in `ZMod 2` (defined as `0` when `V`
-  is infinite-dimensional or `Q.polarBilin` is degenerate).
+* {forward}`QuadraticMap.traceGaussSum`: the integer Gauss sum
+  $`\sum_v (-1)^{\operatorname{val}(\operatorname{Tr}(Q(v)))}` of a quadratic form over a
+  commutative {lean}`ZMod 2`-algebra.
+* {forward}`QuadraticMap.traceArf`: the absolute-trace Arf invariant in {lean}`ZMod 2` (defined as
+  $`0` when $`V` is infinite-dimensional or {name}`QuadraticMap.polarBilin` of $`Q` is degenerate).
 
 ## Main results
 
-* `TauCeti.traceGaussSum_binaryQuadraticForm`: the Gauss sum of `[a, b]` is
-  `(-1) ^ (Tr (a * b)).val * #k`.
-* `QuadraticMap.trace_sum_mul_eq_of_toMatrix_polarBilin_eq_J`: the absolute trace of the
+* {forward}`TauCeti.traceGaussSum_binaryQuadraticForm`: the Gauss sum of $`[a, b]` is
+  $`(-1)^{\operatorname{val}(\operatorname{Tr}(a \cdot b))} \cdot \#k`.
+* {forward}`QuadraticMap.trace_sum_mul_eq_of_toMatrix_polarBilin_eq_J`: the absolute trace of the
   symplectic-basis sum is independent of the symplectic basis.
-* `QuadraticMap.traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J`: `Q.traceArf` is that trace in
-  every symplectic basis.
-* `QuadraticMap.traceGaussSum_smul`: scaling by a nonzero scalar preserves the trace Gauss sum.
-* `QuadraticMap.traceGaussSum_eq_of_finrank_eq`, `QuadraticMap.traceArf_eq_of_traceGaussSum_eq`:
-  `Q.traceGaussSum = (-1) ^ Q.traceArf.val * #k ^ m` in dimension `2 * m`, which determines
-  `Q.traceArf`.
-* `QuadraticMap.IsometryEquiv.traceArf_eq`, `QuadraticMap.traceArf_prod`,
-  `QuadraticMap.traceArf_pi`, `TauCeti.traceArf_binaryQuadraticForm`,
-  `TauCeti.traceArf_pi_binaryQuadraticForm_zero`: isometry invariance, additivity on
-  orthogonal sums, the value on binary forms, and the value `0` on sums of hyperbolic planes.
+* {forward}`QuadraticMap.traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J`:
+  {forward}`QuadraticMap.traceArf` of $`Q` is that trace in every symplectic basis.
+* {forward}`QuadraticMap.traceGaussSum_smul`: scaling by a nonzero scalar preserves the trace Gauss
+  sum.
+* {forward}`QuadraticMap.traceGaussSum_eq_of_finrank_eq`,
+  {forward}`QuadraticMap.traceArf_eq_of_traceGaussSum_eq`:
+  $`\operatorname{traceGaussSum}(Q) = (-1)^{\operatorname{val}(\operatorname{traceArf}(Q))} \cdot \#k^m`
+  in dimension $`2 \cdot m`, which determines {forward}`QuadraticMap.traceArf` of $`Q`.
+* {forward}`QuadraticMap.IsometryEquiv.traceArf_eq`, {forward}`QuadraticMap.traceArf_prod`,
+  {forward}`QuadraticMap.traceArf_pi`, {forward}`TauCeti.traceArf_binaryQuadraticForm`,
+  {forward}`TauCeti.traceArf_pi_binaryQuadraticForm_zero`: isometry invariance, additivity on
+  orthogonal sums, the value on binary forms, and the value $`0` on sums of hyperbolic planes.
 
 ## References
 
-* C. Arf, *Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)*, J.
-  Reine Angew. Math. **183** (1941), 148--167.
-* E. H. Brown Jr., *Generalizations of the Kervaire invariant*, Ann. of Math. (2) **95** (1972),
+* C. Arf, _Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)_, J.
+  Reine Angew. Math. *183* (1941), 148--167.
+* E. H. Brown Jr., _Generalizations of the Kervaire invariant_, Ann. of Math. (2) *95* (1972),
   368--383.
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §13.
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
   W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck--Witt groups of
@@ -95,30 +106,32 @@ variable {k : Type*} [CommRing k] [Algebra (ZMod 2) k]
   {V V₁ V₂ : Type*} [AddCommGroup V] [Module k V]
   [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂] [Module k V₂]
 
-/-- The integer Gauss sum `∑ v : V, (-1) ^ (Tr (Q v)).val` of a quadratic form `Q` on a finite
-module over a commutative `ZMod 2`-algebra `k`, where `Tr` is the absolute trace
-`Algebra.trace (ZMod 2) k`. Over `k = ZMod 2` it is `QuadraticMap.gaussSum`. -/
+/-- The integer Gauss sum $`\sum_{v \in V} (-1)^{\operatorname{val}(\operatorname{Tr}(Q(v)))}` of a
+quadratic form {lean}`Q` on a finite module over a commutative {lean}`ZMod 2`-algebra {lean}`k`,
+where $`\operatorname{Tr}` is the absolute trace {lean}`Algebra.trace (ZMod 2) k`. Over
+{forward_lean}`k = ZMod 2` it is
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic")}`QuadraticMap.gaussSum`. -/
 noncomputable def traceGaussSum [Fintype V] (Q : QuadraticForm k V) : ℤ :=
   ∑ v : V, (-1 : ℤ) ^ (Algebra.trace (ZMod 2) k (Q v)).val
 
-/-- Unfolds `QuadraticMap.traceGaussSum`. -/
+/-- Unfolds {name}`QuadraticMap.traceGaussSum`. -/
 theorem traceGaussSum_def [Fintype V] (Q : QuadraticForm k V) :
     Q.traceGaussSum = ∑ v : V, (-1 : ℤ) ^ (Algebra.trace (ZMod 2) k (Q v)).val :=
   (rfl)
 
-/-- The trace Gauss sum is independent of the `Fintype` instance on `V`. -/
+/-- The trace Gauss sum is independent of the {name}`Fintype` instance on {lean}`V`. -/
 @[congr]
 theorem traceGaussSum_congr (Q : QuadraticForm k V) (inst₁ inst₂ : Fintype V) :
     @traceGaussSum k _ _ V _ _ inst₁ Q = @traceGaussSum k _ _ V _ _ inst₂ Q := by
   rw [Subsingleton.elim inst₁ inst₂]
 
-/-- The trace Gauss sum of the zero quadratic form on `V` is `Fintype.card V`. -/
+/-- The trace Gauss sum of the zero quadratic form on {lean}`V` is {lean}`Fintype.card V`. -/
 @[simp]
 theorem traceGaussSum_zero [Fintype V] :
     (0 : QuadraticForm k V).traceGaussSum = Fintype.card V := by
   simp [traceGaussSum_def]
 
-/-- On a subsingleton space, every quadratic form has trace Gauss sum `1`. -/
+/-- On a subsingleton space, every quadratic form has trace Gauss sum $`1`. -/
 @[simp]
 theorem traceGaussSum_subsingleton [Fintype V] [Subsingleton V] (Q : QuadraticForm k V) :
     Q.traceGaussSum = 1 := by
@@ -151,7 +164,7 @@ theorem traceGaussSum_prod [Fintype V₁] [Fintype V₂]
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [Finset.mul_sum]
 
-/-- The trace Gauss sum is multiplicative on finite orthogonal sums `QuadraticMap.pi`. -/
+/-- The trace Gauss sum is multiplicative on finite orthogonal sums {name}`QuadraticMap.pi`. -/
 @[simp]
 theorem traceGaussSum_pi {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module k (M i)] [∀ i, Fintype (M i)]
@@ -170,8 +183,9 @@ namespace TauCeti
 
 variable {k : Type*} [Field k] [Algebra (ZMod 2) k]
 
-/-- Over a finite field `k` of characteristic two, the trace Gauss sum of the binary form
-`binaryQuadraticForm k a b` (`a x ^ 2 + x y + b y ^ 2`) is `(-1) ^ (Tr (a * b)).val * #k`. -/
+/-- Over a finite field {lean}`k` of characteristic two, the trace Gauss sum of the binary form
+{lean}`binaryQuadraticForm k a b` ($`a x^2 + x y + b y^2`) is
+$`(-1)^{\operatorname{val}(\operatorname{Tr}(a \cdot b))} \cdot \#k`. -/
 @[simp]
 theorem traceGaussSum_binaryQuadraticForm [Fintype k] (a b : k) :
     (binaryQuadraticForm k a b).traceGaussSum =
@@ -210,9 +224,10 @@ section SymplecticTraceGaussSum
 
 variable {k : Type*} [Field k] [Algebra (ZMod 2) k] {V : Type*} [AddCommGroup V] [Module k V]
 
-/-- In any basis `b : Module.Basis (ι ⊕ ι) k V` in which `Q.polarBilin` has matrix `Matrix.J ι k`,
-the trace Gauss sum of `Q` is `(-1) ^ (Tr (∑ i, Q (b (inl i)) * Q (b (inr i)))).val` times
-`#k ^ Fintype.card ι`. -/
+/-- In any basis {lean}`b : Module.Basis (ι ⊕ ι) k V` in which {lean}`Q.polarBilin` has matrix
+{lean}`Matrix.J ι k`, the trace Gauss sum of {lean}`Q` is
+$`(-1)^{\operatorname{val}\left(\operatorname{Tr}\left(\sum_i Q(b(\operatorname{inl}(i))) \cdot Q(b(\operatorname{inr}(i)))\right)\right)}`
+times {lean}`(Fintype.card k : ℤ) ^ Fintype.card ι`. -/
 theorem traceGaussSum_eq_of_toMatrix_polarBilin_eq_J [Fintype k] [Fintype V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (Q : QuadraticForm k V)
     {b : Module.Basis (ι ⊕ ι) k V}
@@ -225,10 +240,10 @@ theorem traceGaussSum_eq_of_toMatrix_polarBilin_eq_J [Fintype k] [Fintype V]
     Finset.card_univ, map_sum, ← coe_neg_one_uzpow, ← Units.coe_prod,
     ← Finset.prod_uzpow_eq_uzpow_sum]
 
-/-- **Basis independence of the absolute trace of the symplectic-basis sum.** Over a finite field
-`k` of characteristic two, any two symplectic bases of `Q.polarBilin` give sums
-`∑ i, Q (b (Sum.inl i)) * Q (b (Sum.inr i))` with the same absolute trace. The sums themselves
-can differ by an element `z ^ 2 + z`. -/
+/-- *Basis independence of the absolute trace of the symplectic-basis sum.* Over a finite field
+{lean}`k` of characteristic two, any two symplectic bases of {lean}`Q.polarBilin` give sums
+{lean}`∑ i, Q (b (Sum.inl i)) * Q (b (Sum.inr i))` with the same absolute trace. The sums themselves
+can differ by an element $`z^2 + z`. -/
 theorem trace_sum_mul_eq_of_toMatrix_polarBilin_eq_J [Finite k]
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (Q : QuadraticForm k V)
@@ -260,14 +275,16 @@ variable {k : Type*} [Field k] [Algebra (ZMod 2) k]
   {V V₁ V₂ : Type*} [AddCommGroup V] [Module k V]
   [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂] [Module k V₂]
 
-/-- The **absolute-trace Arf invariant** of a quadratic form `Q` over a field `k` of characteristic
-two, in `ZMod 2`.
+/-- The *absolute-trace Arf invariant* of a quadratic form {lean}`Q` over a field {lean}`k` of
+characteristic two, in {lean}`ZMod 2`.
 
-When `V` is finite-dimensional and `Q.polarBilin` is nondegenerate, it is the absolute trace
-`Algebra.trace (ZMod 2) k (∑ i, Q (b (Sum.inl i)) * Q (b (Sum.inr i)))` of the symplectic-basis
-sum in a chosen symplectic basis `b` of `Q.polarBilin`; for finite `k` this does not depend on the
-choice (`QuadraticMap.traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J`). Outside that regime it
-is `0`. -/
+When {lean}`V` is finite-dimensional and {lean}`Q.polarBilin` is nondegenerate, it is the absolute
+trace ({name}`Algebra.trace` from {lean}`k` to {lean}`ZMod 2`)
+$`\operatorname{Tr}_{k/\mathbb{F}_2}\left(\sum_i Q(b(\operatorname{inl} i)) \, Q(b(\operatorname{inr} i))\right)`
+of the symplectic-basis sum in a chosen symplectic basis $`b` of {lean}`Q.polarBilin`; for
+finite {lean}`k` this does not depend on the choice
+({forward}`QuadraticMap.traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J`). Outside that regime it
+is $`0`. -/
 noncomputable def traceArf (Q : QuadraticForm k V) : ZMod 2 :=
   open scoped Classical in
   if h : FiniteDimensional k V ∧ Q.polarBilin.Nondegenerate then
@@ -277,19 +294,19 @@ noncomputable def traceArf (Q : QuadraticForm k V) : ZMod 2 :=
     Algebra.trace (ZMod 2) k (∑ i : Fin spec.choose, Q (b (Sum.inl i)) * Q (b (Sum.inr i)))
   else 0
 
-/-- Outside finite dimension, `Q.traceArf` takes the default value `0`. -/
+/-- Outside finite dimension, {lean}`Q.traceArf` takes the default value $`0`. -/
 @[simp]
 theorem traceArf_of_not_finiteDimensional (Q : QuadraticForm k V)
     (h : ¬FiniteDimensional k V) : Q.traceArf = 0 := by
   simp [traceArf, h]
 
-/-- When `Q.polarBilin` is degenerate, `Q.traceArf` takes the default value `0`. -/
+/-- When {lean}`Q.polarBilin` is degenerate, {lean}`Q.traceArf` takes the default value $`0`. -/
 @[simp]
 theorem traceArf_of_not_nondegenerate_polarBilin (Q : QuadraticForm k V)
     (h : ¬Q.polarBilin.Nondegenerate) : Q.traceArf = 0 := by
   simp [traceArf, h]
 
-/-- On a subsingleton space, `Q.traceArf = 0`. -/
+/-- On a subsingleton space, {lean}`Q.traceArf = 0`. -/
 @[simp]
 theorem traceArf_subsingleton [Subsingleton V] (Q : QuadraticForm k V) : Q.traceArf = 0 := by
   simp [traceArf, Subsingleton.elim _ (0 : V)]
@@ -299,9 +316,10 @@ theorem traceArf_subsingleton [Subsingleton V] (Q : QuadraticForm k V) : Q.trace
 theorem traceArf_zero : (0 : QuadraticForm k V).traceArf = 0 := by
   simp [traceArf]
 
-/-- Over a finite field `k` of characteristic two, in any finite basis
-`b : Module.Basis (ι ⊕ ι) k V` putting `Q.polarBilin` in standard symplectic form, `Q.traceArf`
-is the absolute trace of `∑ i : ι, Q (b (Sum.inl i)) * Q (b (Sum.inr i))`. -/
+/-- Over a finite field {lean}`k` of characteristic two, in any finite basis
+{lean}`b : Module.Basis (ι ⊕ ι) k V` putting {lean}`Q.polarBilin` in standard symplectic form,
+{lean}`Q.traceArf` is the absolute trace of {lean}`∑ i : ι, Q (b (Sum.inl i)) * Q (b (Sum.inr i))`.
+-/
 theorem traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J [Finite k]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (Q : QuadraticForm k V)
     {b : Module.Basis (ι ⊕ ι) k V}
@@ -313,8 +331,8 @@ theorem traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J [Finite k]
   exact Q.trace_sum_mul_eq_of_toMatrix_polarBilin_eq_J
     (Q.exists_basis_toMatrix_polarBilin_eq_J hnd).choose_spec.choose_spec hb
 
-/-- Over a finite field `k` of characteristic two, scaling a quadratic form by a nonzero scalar
-does not change its trace Gauss sum. -/
+/-- Over a finite field {lean}`k` of characteristic two, scaling a quadratic form by a nonzero
+scalar does not change its trace Gauss sum. -/
 @[simp]
 theorem traceGaussSum_smul [Finite k] [Fintype V] {c : k} (hc : c ≠ 0) (Q : QuadraticForm k V) :
     (c • Q).traceGaussSum = Q.traceGaussSum := by
@@ -325,9 +343,11 @@ theorem traceGaussSum_smul [Finite k] [Fintype V] {c : k} (hc : c ≠ 0) (Q : Qu
   refine Fintype.sum_bijective _ (LinearEquiv.smulOfNeZero k V d hd0).bijective _ _ fun v ↦ ?_
   rw [LinearEquiv.smulOfNeZero_apply, QuadraticMap.map_smul, smul_apply]
 
-/-- **Gauss-sum formula for the absolute-trace Arf invariant.** For a quadratic form `Q` on a
-space `V` of dimension `2 * m` over a finite field `k` of characteristic two, with nondegenerate
-polar form, `Q.traceGaussSum = (-1) ^ Q.traceArf.val * #k ^ m`. -/
+/-- *Gauss-sum formula for the absolute-trace Arf invariant.* For a quadratic form {lean}`Q` on a
+space {lean}`V` of dimension $`2 \cdot m` over a finite field {lean}`k` of characteristic two, with
+nondegenerate polar form,
+$`\operatorname{traceGaussSum}(Q) = (-1)^{\operatorname{val}(\operatorname{traceArf}(Q))} \cdot \#k^m`.
+-/
 theorem traceGaussSum_eq_of_finrank_eq [Fintype k] [Fintype V] {Q : QuadraticForm k V}
     (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hdim : Module.finrank k V = 2 * m) :
     Q.traceGaussSum = (-1 : ℤ) ^ Q.traceArf.val * (Fintype.card k : ℤ) ^ m := by
@@ -336,9 +356,11 @@ theorem traceGaussSum_eq_of_finrank_eq [Fintype k] [Fintype V] {Q : QuadraticFor
   rw [Q.traceArf_eq_trace_sum_of_toMatrix_polarBilin_eq_J hb,
     Q.traceGaussSum_eq_of_toMatrix_polarBilin_eq_J hb, Fintype.card_fin]
 
-/-- **Extracting the absolute-trace Arf invariant from a Gauss sum.** For a quadratic form `Q` on a
-space `V` of dimension `2 * m` over a finite field `k` of characteristic two, with nondegenerate
-polar form, if `Q.traceGaussSum = (-1) ^ a.val * #k ^ m`, then `Q.traceArf = a`. -/
+/-- *Extracting the absolute-trace Arf invariant from a Gauss sum.* For a quadratic form {lean}`Q`
+on a space {lean}`V` of dimension $`2 \cdot m` over a finite field {lean}`k` of characteristic two,
+with nondegenerate polar form, if
+{lean}`Q.traceGaussSum = (-1 : ℤ) ^ a.val * (Fintype.card k : ℤ) ^ m`, then {lean}`Q.traceArf = a`.
+-/
 theorem traceArf_eq_of_traceGaussSum_eq [Fintype k] [Fintype V] {Q : QuadraticForm k V}
     (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hdim : Module.finrank k V = 2 * m)
     {a : ZMod 2} (hg : Q.traceGaussSum = (-1 : ℤ) ^ a.val * (Fintype.card k : ℤ) ^ m) :
@@ -347,9 +369,9 @@ theorem traceArf_eq_of_traceGaussSum_eq [Fintype k] [Fintype V] {Q : QuadraticFo
   exact eq_of_neg_one_pow_val_mul_eq
     (mt CharZero.eq_neg_self_iff.mp (pow_ne_zero m (Nat.cast_ne_zero.mpr Fintype.card_ne_zero))) hg
 
-/-- The sign of the trace Gauss sum is `(-1) ^ Q.traceArf.val`: over a finite field, the trace
-Gauss sum of a form with nondegenerate polar form is nonzero and equals `(-1) ^ Q.traceArf.val`
-times its absolute value. -/
+/-- The sign of the trace Gauss sum is {lean}`(-1) ^ Q.traceArf.val`: over a finite field, the trace
+Gauss sum of a form with nondegenerate polar form is nonzero and equals
+{lean}`(-1) ^ Q.traceArf.val` times its absolute value. -/
 private theorem traceGaussSum_eq_neg_one_pow_mul_abs [Finite k] [Fintype V]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) :
     Q.traceGaussSum ≠ 0 ∧ Q.traceGaussSum = (-1 : ℤ) ^ Q.traceArf.val * |Q.traceGaussSum| := by
@@ -361,7 +383,8 @@ private theorem traceGaussSum_eq_neg_one_pow_mul_abs [Finite k] [Fintype V]
     (pow_ne_zero m (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)), ?_⟩
   simp [abs_mul, abs_pow]
 
-/-- `Q.traceArf = a` as soon as the trace Gauss sum is `(-1) ^ a.val` times its absolute value. -/
+/-- {lean}`Q.traceArf = a` as soon as the trace Gauss sum is {lean}`(-1) ^ a.val` times its absolute
+value. -/
 private theorem traceArf_eq_of_traceGaussSum_eq_neg_one_pow_mul_abs [Finite k] [Fintype V]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) {a : ZMod 2}
     (hg : Q.traceGaussSum = (-1 : ℤ) ^ a.val * |Q.traceGaussSum|) : Q.traceArf = a :=
@@ -393,7 +416,7 @@ theorem Equivalent.traceArf_eq [Finite k] {Q₁ : QuadraticForm k V₁} {Q₂ : 
   obtain ⟨e⟩ := h
   exact e.traceArf_eq
 
-/-- **Additivity of the absolute-trace Arf invariant on orthogonal products.** -/
+/-- *Additivity of the absolute-trace Arf invariant on orthogonal products.* -/
 @[simp]
 theorem traceArf_prod [Finite k] [FiniteDimensional k V₁] [FiniteDimensional k V₂]
     {Q₁ : QuadraticForm k V₁} {Q₂ : QuadraticForm k V₂}
@@ -409,8 +432,8 @@ theorem traceArf_prod [Finite k] [FiniteDimensional k V₁] [FiniteDimensional k
     coe_neg_one_uzpow, coe_neg_one_uzpow]
   linear_combination Q₂.traceGaussSum * h₁ + (-1 : ℤ) ^ Q₁.traceArf.val * |Q₁.traceGaussSum| * h₂
 
-/-- The absolute-trace Arf invariant of `Q.prod Q` vanishes for every quadratic form `Q` over a
-finite field of characteristic two. -/
+/-- The absolute-trace Arf invariant of {lean}`Q.prod Q` vanishes for every quadratic form {lean}`Q`
+over a finite field of characteristic two. -/
 @[simp]
 theorem traceArf_prod_self [Finite k] (Q : QuadraticForm k V) : (Q.prod Q).traceArf = 0 := by
   by_cases h : FiniteDimensional k V ∧ Q.polarBilin.Nondegenerate
@@ -422,7 +445,7 @@ theorem traceArf_prod_self [Finite k] (Q : QuadraticForm k V) : (Q.prod Q).trace
         (nondegenerate_polarBilin_prod_iff.mp hnd).1⟩
     simp only [traceArf, hprod, ↓reduceDIte]
 
-/-- **Additivity of the absolute-trace Arf invariant on finite orthogonal sums.** -/
+/-- *Additivity of the absolute-trace Arf invariant on finite orthogonal sums.* -/
 @[simp]
 theorem traceArf_pi [Finite k] {ι : Type*} [Fintype ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module k (M i)] [∀ i, FiniteDimensional k (M i)]
@@ -446,9 +469,9 @@ namespace TauCeti
 
 variable {k : Type*} [Field k] [Algebra (ZMod 2) k]
 
-/-- Over a finite field `k` of characteristic two, the absolute-trace Arf invariant of the binary
-form `binaryQuadraticForm k a b` is `Tr (a * b)`. In particular the hyperbolic plane
-`binaryQuadraticForm k 0 0` has invariant `0`. -/
+/-- Over a finite field {lean}`k` of characteristic two, the absolute-trace Arf invariant of the
+binary form {lean}`binaryQuadraticForm k a b` is $`\operatorname{Tr} (a \cdot b)`. In particular the
+hyperbolic plane {lean}`binaryQuadraticForm k 0 0` has invariant $`0`. -/
 @[simp]
 theorem traceArf_binaryQuadraticForm [Finite k] (a b : k) :
     (binaryQuadraticForm k a b).traceArf = Algebra.trace (ZMod 2) k (a * b) := by
@@ -456,9 +479,9 @@ theorem traceArf_binaryQuadraticForm [Finite k] (a b : k) :
   exact (binaryQuadraticForm k a b).traceArf_eq_of_traceGaussSum_eq
     (nondegenerate_polarBilin_binaryQuadraticForm a b) (m := 1) (by simp) (by simp)
 
-/-- Over a field `k` of characteristic two, an orthogonal sum of hyperbolic planes
-`binaryQuadraticForm k 0 0` has absolute-trace Arf invariant `0`. For an infinite `k` the
-absolute trace `Algebra.trace (ZMod 2) k` is zero. -/
+/-- Over a field {lean}`k` of characteristic two, an orthogonal sum of hyperbolic planes
+{lean}`binaryQuadraticForm k 0 0` has absolute-trace Arf invariant $`0`. For an infinite {lean}`k`
+the absolute trace {lean}`Algebra.trace (ZMod 2) k` is zero. -/
 @[simp]
 theorem traceArf_pi_binaryQuadraticForm_zero {ι : Type*} [Fintype ι] :
     (QuadraticMap.pi fun _ : ι ↦ binaryQuadraticForm k 0 0).traceArf = 0 := by

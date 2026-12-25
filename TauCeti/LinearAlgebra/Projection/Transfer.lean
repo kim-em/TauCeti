@@ -8,19 +8,23 @@ module
 public import TauCeti.LinearAlgebra.Dimension.RankNullity
 public import TauCeti.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Projection along a transfer
 
-Let `push : V →ₗ[K] W` and `transfer : W →ₗ[K] V` satisfy `push (transfer y) = q • y`
-with `q ≠ 0`.
-An endomorphism commuting with `transfer ∘ₗ push` maps the kernel of `push` onto
-the intersection of its range with `ker push`.
+Let $`\operatorname{push}`, a $`K`-linear map from $`V` to $`W`, and $`\operatorname{transfer}`, a
+$`K`-linear map from $`W` to $`V`, satisfy {tactic}`push (transfer y) = q • y` with $`q \ne 0`. An
+endomorphism commuting with $`\operatorname{transfer} \circ \operatorname{push}` maps the kernel of
+{tactic}`push` onto the intersection of its range with $`\ker(\operatorname{push})`.
 
-Suppose `push` sends the vectors `u i` to multiples of `w`, and `transfer w` is their
-sum. Their span meets the range of `transfer` in the span of this sum.
-Over a field, `id - q⁻¹ • (transfer ∘ₗ push)` maps their span onto its intersection
-with the kernel of `push`. If the vectors are independent, this image has dimension
-`Fintype.card ι - 1`. These last two conclusions only need the degree identity at `w`.
+Suppose {tactic}`push` sends the vectors $`u(i)` to multiples of $`w`, and
+$`\operatorname{transfer}(w)` is their sum. Their span meets the range of $`\operatorname{transfer}`
+in the span of this sum. Over a field,
+$`\operatorname{id} - q^{-1} \cdot (\operatorname{transfer} \circ \operatorname{push})` maps their
+span onto its intersection with the kernel of {tactic}`push`. If the vectors are independent, this
+image has dimension $`\operatorname{card}(\iota) - 1`. These last two conclusions only need the
+degree identity at $`w`.
 -/
 
 public section
@@ -71,7 +75,7 @@ variable (push) [Fintype ι] (u : ι → V) {w : W} {d : ι → K}
 
 /-- Independent vectors mapping to multiples of one class lose one dimension
 on intersecting their span with the kernel, provided their sum transfers that
-class with nonzero degree. Only the degree identity at `w` is required. -/
+class with nonzero degree. Only the degree identity at {lean}`w` is required. -/
 theorem finrank_span_inf_ker_of_transfer (hli : LinearIndependent K u)
     (hp : ∀ i, push (u i) = d i • w) (ht : transfer w = ∑ i, u i)
     (hq : q ≠ 0) (hdeg : push (transfer w) = q • w) :
@@ -119,7 +123,7 @@ variable {K V W ι : Type*} [Field K] [AddCommGroup V] [Module K V]
   {transfer : W →ₗ[K] V} {q : K} {w : W} {d : ι → K}
 
 /-- Subtracting the normalized transfer of the pushforward projects the span
-of the lifted classes onto its intersection with the kernel of `push`. -/
+of the lifted classes onto its intersection with the kernel of {lean}`push`. -/
 theorem map_id_sub_inv_smul_comp_span_of_transfer
     (hp : ∀ i, push (u i) = d i • w) (ht : transfer w = ∑ i, u i)
     (hq : q ≠ 0) (hdeg : push (transfer w) = q • w) :
@@ -142,7 +146,7 @@ theorem map_id_sub_inv_smul_comp_span_of_transfer
   rintro x ⟨hx, h⟩
   exact ⟨x, hx, by simp [mem_ker.mp h]⟩
 
-/-- Independent lifts lose one dimension on projection to the kernel of `push`.
+/-- Independent lifts lose one dimension on projection to the kernel of {lean}`push`.
 No pairing or nonzero individual degrees are needed. -/
 theorem finrank_map_id_sub_inv_smul_comp_span_of_transfer
     (hli : LinearIndependent K u)

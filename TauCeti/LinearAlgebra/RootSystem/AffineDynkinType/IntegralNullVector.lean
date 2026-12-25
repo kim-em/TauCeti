@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.SimpleGraph.IntegralNullVector
 public import TauCeti.Combinatorics.SimpleGraph.Finite
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral null vectors and affine marks
 
@@ -19,7 +21,7 @@ primitive integral null vector is the transported native marks. This comparison 
 assume that a chosen vertex of the original graph has mark one. As a consequence, every graph
 automorphism of an affine diagram preserves its marks.
 
-See Kac, *Infinite dimensional Lie algebras*, 3rd edition, Chapter 4, for affine marks and
+See Kac, _Infinite dimensional Lie algebras_, 3rd edition, Chapter 4, for affine marks and
 positive additive functions.
 -/
 
@@ -78,7 +80,7 @@ theorem Iso.eq_gcd_smul_marks_comp (e : G ≃g t.graph) (ht : t.Valid) (hg : t.I
   rw [hi, Nat.cast_mul, hcast]
 
 open TauCeti.AffineDynkinType in
-/-- **Graph automorphisms of an affine diagram preserve its marks.** For a valid graphical diagram
+/-- *Graph automorphisms of an affine diagram preserve its marks.* For a valid graphical diagram
 the marks are the unique primitive positive null vector, and away from that range they are
 constant. -/
 theorem Iso.marks_comp (σ : t.graph ≃g t.graph) : t.marks ∘ σ = t.marks := by

@@ -8,12 +8,15 @@ module
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear maps on quotient modules
 
 A multilinear map on finitely many modules descends to their quotients if it vanishes
-whenever one argument belongs to the submodule being divided out. `MultilinearMap.liftQ`
+whenever one argument belongs to the submodule being divided out. {forward}`MultilinearMap.liftQ`
 constructs the descended map, characterized by evaluation on quotient classes.
 This permits tensor constructions with different quotient modules in different slots.
 -/
@@ -102,8 +105,8 @@ theorem liftQ_unique (f : MultilinearMap (RingHom.id R) M P) (N : ∀ i, Submodu
     congrArg (fun h ↦ h m) hg
 
 
-/-- Updating one coordinate of `f` by an element of `I • ⊤` lands in
-`I • Submodule.span R (Set.range f)`. -/
+/-- Updating one coordinate of {lean}`f` by an element of $`I \cdot \top` lands in
+{lean}`I • Submodule.span R (Set.range f)`. -/
 theorem apply_update_mem_smul_span_range {R ι : Type*} [CommSemiring R] [DecidableEq ι]
     {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
     {P : Type*} [AddCommMonoid P] [Module R P]
@@ -116,7 +119,8 @@ theorem apply_update_mem_smul_span_range {R ι : Type*} [CommSemiring R] [Decida
   · rw [f.map_update_add]
     exact Submodule.add_mem _ hy hz
 
-/-- If `a i - b i ∈ I • ⊤` for every `i`, then `f a - f b ∈ I • Submodule.span R (Set.range f)`. -/
+/-- If $`a i - b i \in I \cdot \top` for every $`i`, then
+{lean}`f a - f b ∈ I • Submodule.span R (Set.range f)`. -/
 theorem sub_mem_smul_span_range_of_sub_mem {R ι : Type*} [CommRing R] [Finite ι]
     {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
     {P : Type*} [AddCommGroup P] [Module R P]

@@ -10,27 +10,31 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.SesquilinearForm.SymplecticNormal
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # Orthogonal quotients of quadratic spaces
 
-Write `Xᗮ` for the orthogonal of a submodule `X` under the polar form of `Q`. When
-`Q` vanishes on `X`, it induces a quadratic form on `Xᗮ / X` with the same values on
-representatives, including in characteristic two. A submodule `W` reduces to the image
-of `W ∩ Xᗮ` under the quotient projection. Reduction preserves total isotropy, and so does
-pulling a submodule of `Xᗮ / X` back to the original space.
+Write $`X^{\perp}` for the orthogonal of a submodule $`X` under the polar form of $`Q`. When $`Q`
+vanishes on $`X`, it induces a quadratic form on $`X^{\perp} / X` with the same values on
+representatives, including in characteristic two. A submodule $`W` reduces to the image of
+$`W \cap X^{\perp}` under the quotient projection. Reduction preserves total isotropy, and so does
+pulling a submodule of $`X^{\perp} / X` back to the original space.
 
-For any `X`, the quotient carrier is `LinearMap.SymplecticNormal Q.polarBilin X`, namely
-`Xᗮ / (X ∩ Xᗮ)`. When `X ≤ Xᗮ`, this is `Xᗮ / X`, and the restriction of `Q` descends
-exactly when `Q` vanishes on `X`. Over a field, reduction by a finite-dimensional totally
-isotropic `X` has nondegenerate polar form exactly when `X` contains the ambient polar kernel.
-In particular, reduction preserves polar nondegeneracy.
+For any $`X`, the quotient carrier is {name}`LinearMap.SymplecticNormal` of the polar form
+{name}`QuadraticMap.polarBilin` (written Q.polarBilin) and $`X`, namely
+$`X^{\perp} / (X \cap X^{\perp})`. When $`X \le X^{\perp}`, this is $`X^{\perp} / X`, and the
+restriction of $`Q` descends exactly when $`Q` vanishes on $`X`. Over a field, reduction by a
+finite-dimensional totally isotropic $`X` has nondegenerate polar form exactly when $`X` contains
+the ambient polar kernel. In particular, reduction preserves polar nondegeneracy.
 
-The quotient quadratic form uses Mathlib's `QuadraticMap.lift`. Its polar form is Tau Ceti's
-`LinearMap.IsRefl.symplecticNormalForm`, with kernel given by `QuadraticMap.ker_polarBilin_lift`.
+The quotient quadratic form uses Mathlib's {name}`QuadraticMap.lift`. Its polar form is Tau Ceti's
+{name}`LinearMap.IsRefl.symplecticNormalForm`, with kernel given by
+{name}`QuadraticMap.ker_polarBilin_lift`.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), §2.1, Remark 2.4.
 -/
 
@@ -67,7 +71,7 @@ theorem orthogonalQuotientForm_mk (hX : Q.IsTotallyIsotropic X)
     Q.orthogonalQuotientForm X hX (Submodule.Quotient.mk x) = Q x := by
   rw [orthogonalQuotientForm, lift_mk, restrict_apply]
 
-/-- Pulling the quotient form back along the projection recovers the restriction to `Xᗮ`. -/
+/-- Pulling the quotient form back along the projection recovers the restriction to $`X^{\perp}`. -/
 @[simp]
 theorem orthogonalQuotientForm_comp_mkQ (hX : Q.IsTotallyIsotropic X) :
     (Q.orthogonalQuotientForm X hX).comp (X.comap (X.orthogonalBilin Q.polarBilin).subtype).mkQ =
@@ -75,7 +79,7 @@ theorem orthogonalQuotientForm_comp_mkQ (hX : Q.IsTotallyIsotropic X) :
   ext v
   rw [comp_apply, Submodule.mkQ_apply, orthogonalQuotientForm_mk, restrict_apply]
 
-/-- A quadratic form on the orthogonal quotient is determined by its pullback to `Xᗮ`. -/
+/-- A quadratic form on the orthogonal quotient is determined by its pullback to $`X^{\perp}`. -/
 theorem eq_orthogonalQuotientForm_of_comp_mkQ_eq (hX : Q.IsTotallyIsotropic X)
     {P : QuadraticForm R (Q.polarBilin.SymplecticNormal X)}
     (hP : P.comp (X.comap (X.orthogonalBilin Q.polarBilin).subtype).mkQ =
@@ -86,8 +90,8 @@ theorem eq_orthogonalQuotientForm_of_comp_mkQ_eq (hX : Q.IsTotallyIsotropic X)
   rw [← Q.orthogonalQuotientForm_comp_mkQ X hX] at hP
   exact DFunLike.congr_fun hP x
 
-/-- If `X ≤ Xᗮ`, the restriction to `Xᗮ` descends to its quotient by `X` exactly when
-the quadratic form vanishes on `X`. -/
+/-- If $`X \le X^{\perp}`, the restriction to $`X^{\perp}` descends to its quotient by {lean}`X`
+exactly when the quadratic form vanishes on {lean}`X`. -/
 theorem exists_comp_mkQ_eq_restrict_iff_isTotallyIsotropic
     (hX : X ≤ X.orthogonalBilin Q.polarBilin) :
     (∃ P : QuadraticForm R (Q.polarBilin.SymplecticNormal X),
@@ -132,7 +136,8 @@ theorem polar_orthogonalQuotientForm_mk (hX : Q.IsTotallyIsotropic X)
   rw [orthogonalQuotientForm, polar_lift_mk]
   simp only [polar, restrict_apply, Submodule.coe_add]
 
-/-- For a totally isotropic `W` containing `X`, the preimage of its reduction is `W`. -/
+/-- For a totally isotropic {lean}`W` containing {lean}`X`, the preimage of its reduction is
+{lean}`W`. -/
 theorem IsTotallyIsotropic.map_comap_symplecticNormalSubmodule_of_le
     {Q : QuadraticForm R V} {X W : Submodule R V} (hW : Q.IsTotallyIsotropic W) (hXW : X ≤ W) :
     ((Q.polarBilin.symplecticNormalSubmodule X W).comap

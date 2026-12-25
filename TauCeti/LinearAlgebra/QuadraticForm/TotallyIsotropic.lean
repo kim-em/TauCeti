@@ -9,54 +9,59 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally isotropic submodules
 
-A submodule `W` of `M` is *totally isotropic* for a quadratic map `Q` when `Q` vanishes on every
-vector of `W`, that is, when the restriction of `Q` to `W` is zero.
+A submodule $`W` of $`M` is _totally isotropic_ for a quadratic map $`Q` when $`Q` vanishes on every
+vector of $`W`, that is, when the restriction of $`Q` to $`W` is zero.
 
 ## Main definitions
 
-* `QuadraticMap.IsTotallyIsotropic`: a submodule on which a quadratic map vanishes.
+* {forward}`QuadraticMap.IsTotallyIsotropic`: a submodule on which a quadratic map vanishes.
 
 ## Main results
 
-* `QuadraticMap.isTotallyIsotropic_iff_restrict_eq_zero`: total isotropy is the vanishing of the
-  restricted form.
-* `QuadraticMap.isTotallyIsotropic_comp_iff`, `QuadraticMap.Isometry.isTotallyIsotropic_map_iff`,
-  and `QuadraticMap.IsTotallyIsotropic.map_isometryEquiv`: total isotropy under linear maps and
+* {forward}`QuadraticMap.isTotallyIsotropic_iff_restrict_eq_zero`: total isotropy is the vanishing
+  of the restricted form.
+* {forward}`QuadraticMap.isTotallyIsotropic_comp_iff`,
+  {forward}`QuadraticMap.Isometry.isTotallyIsotropic_map_iff`, and
+  {forward}`QuadraticMap.IsTotallyIsotropic.map_isometryEquiv`: total isotropy under linear maps and
   quadratic isometries.
-* `QuadraticMap.isTotallyIsotropic_smul_iff`,
-  `QuadraticMap.Equivalent.exists_isTotallyIsotropic_finrank_eq_iff` and
-  `QuadraticMap.Equivalent.exists_isTotallyIsotropic_finrank_eq_iff_of_smul`: total isotropy is
-  preserved by scaling with a unit, and the ranks of totally isotropic submodules by isometry and
-  by similarity.
-* `QuadraticMap.maximal_isTotallyIsotropic_bot_iff`: the zero submodule is maximal totally
+* {forward}`QuadraticMap.isTotallyIsotropic_smul_iff`,
+  {forward}`QuadraticMap.Equivalent.exists_isTotallyIsotropic_finrank_eq_iff` and
+  {forward}`QuadraticMap.Equivalent.exists_isTotallyIsotropic_finrank_eq_iff_of_smul`: total
+  isotropy is preserved by scaling with a unit, and the ranks of totally isotropic submodules by
+  isometry and by similarity.
+* {forward}`QuadraticMap.maximal_isTotallyIsotropic_bot_iff`: the zero submodule is maximal totally
   isotropic exactly when the form is anisotropic.
-* `QuadraticMap.isTotallyIsotropic_span_iff`: a span is totally isotropic exactly when the form
-  vanishes on its generators and the polar form vanishes on pairs of them.
-* `QuadraticMap.IsTotallyIsotropic.eq_zero_of_polar_eq_zero`: for a form with trivial radical and
-  `W ⊔ W' = ⊤` with `W'` totally isotropic, a vector of `W'` which is polar-orthogonal to `W`
-  vanishes.
-* `QuadraticMap.IsTotallyIsotropic.finrank_eq_of_codisjoint`: two totally isotropic subspaces
-  spanning a quadratic space with trivial radical have the same `finrank` (the dimension when
-  finite, and `0` for both otherwise).
-* `QuadraticMap.IsTotallyIsotropic.le_orthogonal_polarBilin`,
-  `QuadraticMap.IsTotallyIsotropic.two_mul_finrank_le_finrank`,
-  `QuadraticMap.IsTotallyIsotropic.orthogonal_polarBilin_eq_self_iff`: a totally isotropic subspace
-  lies in its polar orthogonal complement, has at most half the ambient dimension when `Q` has
-  trivial radical, and then equals its polar orthogonal complement precisely at half the ambient
+* {forward}`QuadraticMap.isTotallyIsotropic_span_iff`: a span is totally isotropic exactly when the
+  form vanishes on its generators and the polar form vanishes on pairs of them.
+* {forward}`QuadraticMap.IsTotallyIsotropic.eq_zero_of_polar_eq_zero`: for a form with trivial
+  radical and $`W \sqcup W' = \top` with $`W'` totally isotropic, a vector of $`W'` which is
+  polar-orthogonal to $`W` vanishes.
+* {forward}`QuadraticMap.IsTotallyIsotropic.finrank_eq_of_codisjoint`: two totally isotropic
+  subspaces spanning a quadratic space with trivial radical have the same {name}`Module.finrank`
+  (the dimension when finite, and $`0` for both otherwise).
+* {forward}`QuadraticMap.IsTotallyIsotropic.le_orthogonal_polarBilin`,
+  {forward}`QuadraticMap.IsTotallyIsotropic.two_mul_finrank_le_finrank`,
+  {forward}`QuadraticMap.IsTotallyIsotropic.orthogonal_polarBilin_eq_self_iff`: a totally isotropic
+  subspace lies in its polar orthogonal complement, has at most half the ambient dimension when $`Q`
+  has trivial radical, and then equals its polar orthogonal complement precisely at half the ambient
   dimension.
-* `QuadraticMap.IsTotallyIsotropic.singular_induction`: when a quadratic form over a field
+* {forward}`QuadraticMap.IsTotallyIsotropic.singular_induction`: when a quadratic form over a field
   vanishes on a plane, induction over the nonzero singular vectors along orthogonal linearly
   independent pairs.
 
-The only nondegeneracy hypothesis these results need is `Q.radical = ⊥`. Both `Q.Nondegenerate`
-and the nondegeneracy of `Q.polarBilin` imply it.
+The only nondegeneracy hypothesis these results need is {name}`QuadraticMap.radical` of $`Q` equal
+to $`\bot`. Both {name}`QuadraticMap.Nondegenerate` for $`Q` and the nondegeneracy of
+its polar bilinear form {name}`QuadraticMap.polarBilin` imply it.
 
 The Witt-index comparison for maximal totally isotropic subspaces (Lam I.4.4) is in
-`TauCeti.LinearAlgebra.QuadraticForm.Witt.TotallyIsotropic`.
+{module -checked}`TauCeti.LinearAlgebra.QuadraticForm.Witt.TotallyIsotropic`.
 -/
 
 public section
@@ -69,12 +74,12 @@ variable {R M M' N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid M'] [Module R M'] [AddCommMonoid N] [Module R N] {Q : QuadraticMap R M N}
   {W W' : Submodule R M}
 
-/-- A submodule `W` is *totally isotropic* for a quadratic map `Q` when `Q` vanishes on every
-vector of `W`. -/
+/-- A submodule {lean}`W` is _totally isotropic_ for a quadratic map {lean}`Q` when {lean}`Q`
+vanishes on every vector of {lean}`W`. -/
 def IsTotallyIsotropic (Q : QuadraticMap R M N) (W : Submodule R M) : Prop :=
   ∀ v ∈ W, Q v = 0
 
-/-- Unfolds `QuadraticMap.IsTotallyIsotropic`. -/
+/-- Unfolds {name}`QuadraticMap.IsTotallyIsotropic`. -/
 theorem isTotallyIsotropic_iff : Q.IsTotallyIsotropic W ↔ ∀ v ∈ W, Q v = 0 := Iff.rfl
 
 /-- A quadratic map vanishes on each vector of a totally isotropic submodule. -/
@@ -87,8 +92,8 @@ theorem isTotallyIsotropic_iff_restrict_eq_zero : Q.IsTotallyIsotropic W ↔ Q.r
   ⟨fun h ↦ QuadraticMap.ext fun v ↦ h v v.property, fun h v hv ↦ by
     simpa using congr($h ⟨v, hv⟩)⟩
 
-/-- A submodule is totally isotropic for `Q.comp f` exactly when its image under `f` is totally
-isotropic for `Q`. -/
+/-- A submodule is totally isotropic for {lean}`Q.comp f` exactly when its image under {lean}`f` is
+totally isotropic for {lean}`Q`. -/
 theorem isTotallyIsotropic_comp_iff {f : M' →ₗ[R] M} {T : Submodule R M'} :
     (Q.comp f).IsTotallyIsotropic T ↔ Q.IsTotallyIsotropic (T.map f) := by
   simp only [isTotallyIsotropic_iff, Submodule.mem_map, forall_exists_index, and_imp,
@@ -103,27 +108,27 @@ theorem Isometry.isTotallyIsotropic_map_iff {Q₁ : QuadraticMap R M' N}
   have hcomp : Q.comp f.toLinearMap = Q₁ := QuadraticMap.ext f.map_app
   rw [← isTotallyIsotropic_comp_iff, hcomp]
 
-/-- The image of a totally isotropic submodule under an isometric equivalence `e : Q ≃ Q'` is
-totally isotropic for `Q'`. -/
+/-- The image of a totally isotropic submodule under an isometric equivalence $`e : Q \simeq Q'` is
+totally isotropic for {lean}`Q'`. -/
 theorem IsTotallyIsotropic.map_isometryEquiv {Q' : QuadraticMap R M' N}
     (hW : Q.IsTotallyIsotropic W) (e : Q.IsometryEquiv Q') :
     Q'.IsTotallyIsotropic (W.map e.toLinearEquiv.toLinearMap) :=
   e.toIsometry.isTotallyIsotropic_map_iff.mpr hW
 
-/-- The preimage of a totally isotropic submodule under a linear map `f` is totally isotropic
-for `Q.comp f`. -/
+/-- The preimage of a totally isotropic submodule under a linear map {lean}`f` is totally isotropic
+for {lean}`Q.comp f`. -/
 theorem IsTotallyIsotropic.comap (hW : Q.IsTotallyIsotropic W) (f : M' →ₗ[R] M) :
     (Q.comp f).IsTotallyIsotropic (W.comap f) :=
   fun _ hv ↦ hW _ hv
 
-/-- A submodule of `U` is totally isotropic for the restriction of `Q` to `U` exactly when it is
-totally isotropic for `Q` as a submodule of `M`. -/
+/-- A submodule of {lean}`U` is totally isotropic for the restriction of {lean}`Q` to {lean}`U`
+exactly when it is totally isotropic for {lean}`Q` as a submodule of {lean}`M`. -/
 theorem isTotallyIsotropic_restrict_iff {U : Submodule R M} {T : Submodule R U} :
     (Q.restrict U).IsTotallyIsotropic T ↔ Q.IsTotallyIsotropic (T.map U.subtype) :=
   isTotallyIsotropic_comp_iff (Q := Q) (f := U.subtype)
 
-/-- The vectors of `U` lying in a totally isotropic submodule `W` form a totally isotropic
-submodule for the restriction of `Q` to `U`. -/
+/-- The vectors of {lean}`U` lying in a totally isotropic submodule {lean}`W` form a totally
+isotropic submodule for the restriction of {lean}`Q` to {lean}`U`. -/
 theorem IsTotallyIsotropic.restrict (hW : Q.IsTotallyIsotropic W) (U : Submodule R M) :
     (Q.restrict U).IsTotallyIsotropic (W.comap U.subtype) :=
   hW.comap U.subtype
@@ -176,9 +181,9 @@ theorem Equivalent.exists_isTotallyIsotropic_finrank_eq_iff {Q' : QuadraticMap R
     exact ⟨W.map e.symm.toLinearEquiv.toLinearMap, hW.map_isometryEquiv e.symm,
       e.symm.toLinearEquiv.finrank_map_eq W⟩
 
-/-- Similar quadratic maps have totally isotropic submodules of the same ranks: if `c • Q` is
-isometric to `Q'` for a unit `c`, then `Q` and `Q'` have totally isotropic submodules of the same
-ranks. -/
+/-- Similar quadratic maps have totally isotropic submodules of the same ranks: if $`c \cdot Q` is
+isometric to {lean}`Q'` for a unit {lean}`c`, then {lean}`Q` and {lean}`Q'` have totally isotropic
+submodules of the same ranks. -/
 theorem Equivalent.exists_isTotallyIsotropic_finrank_eq_iff_of_smul {Q' : QuadraticMap R M' N}
     {c : Rˣ} (h : ((c : R) • Q).Equivalent Q') (k : ℕ) :
     (∃ W : Submodule R M, Q.IsTotallyIsotropic W ∧ Module.finrank R W = k) ↔
@@ -205,8 +210,9 @@ section Ring
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {Q : QuadraticMap R M N} {W W' : Submodule R M}
 
-/-- **Total isotropy of a span.** The span of a set `s` is totally isotropic for `Q` exactly when
-`Q` vanishes on `s` and the polar form of `Q` vanishes on pairs of vectors of `s`. -/
+/-- *Total isotropy of a span.* The span of a set {lean}`s` is totally isotropic for {lean}`Q`
+exactly when {lean}`Q` vanishes on {lean}`s` and the polar form of {lean}`Q` vanishes on pairs of
+vectors of {lean}`s`. -/
 theorem isTotallyIsotropic_span_iff {s : Set M} :
     Q.IsTotallyIsotropic (Submodule.span R s) ↔
       (∀ v ∈ s, Q v = 0) ∧ ∀ v ∈ s, ∀ w ∈ s, polar Q v w = 0 := by
@@ -224,9 +230,9 @@ theorem isTotallyIsotropic_span_iff {s : Set M} :
     rwa [polar, hQx, hQy, sub_zero, sub_zero] at h
   | smul a x _ hQx => rw [QuadraticMap.map_smul, hQx, smul_zero]
 
-/-- For `Q` with trivial radical, if `W ⊔ W' = ⊤` with `W'` totally isotropic, a vector of `W'`
-which is polar-orthogonal to `W` vanishes: it is then polar-orthogonal to all of `M = W + W'`,
-hence lies in the radical. -/
+/-- For {lean}`Q` with trivial radical, if $`W \sqcup W' = \top` with {lean}`W'` totally isotropic,
+a vector of {lean}`W'` which is polar-orthogonal to {lean}`W` vanishes: it is then polar-orthogonal
+to all of $`M = W + W'`, hence lies in the radical. -/
 theorem IsTotallyIsotropic.eq_zero_of_polar_eq_zero (hW' : Q.IsTotallyIsotropic W')
     (hQ : Q.radical = ⊥) (hWW' : Codisjoint W W') {y : M} (hy : y ∈ W')
     (hyW : ∀ x ∈ W, polar Q x y = 0) : y = 0 := by
@@ -237,8 +243,8 @@ theorem IsTotallyIsotropic.eq_zero_of_polar_eq_zero (hW' : Q.IsTotallyIsotropic 
   have hrad : y ∈ Q.radical := ⟨hW'.apply_eq_zero hy, LinearMap.ext hpolar⟩
   simpa [hQ] using hrad
 
-/-- For `Q` with trivial radical and `W ⊔ W' = ⊤` with `W'` totally isotropic, the polar pairing
-of `W'` with `W` is injective in the `W'` variable. -/
+/-- For {lean}`Q` with trivial radical and $`W \sqcup W' = \top` with {lean}`W'` totally isotropic,
+the polar pairing of {lean}`W'` with {lean}`W` is injective in the {lean}`W'` variable. -/
 theorem IsTotallyIsotropic.polarBilin_compl₁₂_flip_injective (hW' : Q.IsTotallyIsotropic W')
     (hQ : Q.radical = ⊥) (hWW' : Codisjoint W W') :
     Function.Injective ((polarBilin Q).compl₁₂ W.subtype W'.subtype).flip := by
@@ -246,7 +252,7 @@ theorem IsTotallyIsotropic.polarBilin_compl₁₂_flip_injective (hW' : Q.IsTota
   refine hW'.eq_zero_of_polar_eq_zero hQ hWW' y.property fun x hx => ?_
   simpa using LinearMap.congr_fun hy ⟨x, hx⟩
 
-/-- A submodule on which `Q` vanishes is polar-orthogonal to itself. -/
+/-- A submodule on which {lean}`Q` vanishes is polar-orthogonal to itself. -/
 theorem IsTotallyIsotropic.le_orthogonal_polarBilin {Q : QuadraticForm R M}
     (hW : Q.IsTotallyIsotropic W) :
     W ≤ LinearMap.BilinForm.orthogonal Q.polarBilin W :=
@@ -259,16 +265,17 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {W W' : Submodule K V}
 
-/-- If `W` is finite-dimensional and `W ⊔ W' = ⊤` with `W'` totally isotropic for `Q` with trivial
-radical, then `W'` is finite-dimensional: the polar pairing embeds `W'` into the dual of `W`. -/
+/-- If {lean}`W` is finite-dimensional and $`W \sqcup W' = \top` with {lean}`W'` totally isotropic
+for {lean}`Q` with trivial radical, then {lean}`W'` is finite-dimensional: the polar pairing embeds
+{lean}`W'` into the dual of {lean}`W`. -/
 theorem IsTotallyIsotropic.finiteDimensional_of_codisjoint (hW' : Q.IsTotallyIsotropic W')
     (hQ : Q.radical = ⊥) (hWW' : Codisjoint W W') [FiniteDimensional K W] :
     FiniteDimensional K W' :=
   Module.Finite.of_injective _ (hW'.polarBilin_compl₁₂_flip_injective hQ hWW')
 
-/-- If `W` is finite-dimensional and `W ⊔ W' = ⊤` with `W'` totally isotropic for `Q` with trivial
-radical, then `W'` has dimension at most that of `W`: the polar pairing embeds `W'` into the dual
-of `W`. -/
+/-- If {lean}`W` is finite-dimensional and $`W \sqcup W' = \top` with {lean}`W'` totally isotropic
+for {lean}`Q` with trivial radical, then {lean}`W'` has dimension at most that of {lean}`W`: the
+polar pairing embeds {lean}`W'` into the dual of {lean}`W`. -/
 theorem IsTotallyIsotropic.finrank_le_of_codisjoint (hW' : Q.IsTotallyIsotropic W')
     (hQ : Q.radical = ⊥) (hWW' : Codisjoint W W') [FiniteDimensional K W] :
     Module.finrank K W' ≤ Module.finrank K W := by
@@ -276,8 +283,9 @@ theorem IsTotallyIsotropic.finrank_le_of_codisjoint (hW' : Q.IsTotallyIsotropic 
     LinearMap.finrank_le_finrank_of_injective (hW'.polarBilin_compl₁₂_flip_injective hQ hWW')
 
 /-- Two totally isotropic subspaces spanning a quadratic space with trivial radical have the same
-`Module.finrank`: the polar pairing embeds each into the dual of the other.  This is the equality
-of their dimensions when they are finite-dimensional, and otherwise both `finrank`s are `0`. -/
+{name}`Module.finrank`: the polar pairing embeds each into the dual of the other. This is the
+equality of their dimensions when they are finite-dimensional, and otherwise both
+{name}`Module.finrank`s are $`0`. -/
 theorem IsTotallyIsotropic.finrank_eq_of_codisjoint (hW : Q.IsTotallyIsotropic W)
     (hW' : Q.IsTotallyIsotropic W') (hQ : Q.radical = ⊥) (hWW' : Codisjoint W W') :
     Module.finrank K W' = Module.finrank K W := by
@@ -289,9 +297,9 @@ theorem IsTotallyIsotropic.finrank_eq_of_codisjoint (hW : Q.IsTotallyIsotropic W
     · exact absurd (hW.finiteDimensional_of_codisjoint hQ hWW'.symm) hfW
     · rw [Module.finrank_of_not_finite hfW, Module.finrank_of_not_finite hfW']
 
-/-- For `Q` with trivial radical, a `Q`-totally-isotropic subspace `W` meets the kernel of the
-polar form trivially (a vector there lies in the radical), so `W` and its polar orthogonal
-complement have complementary dimensions. -/
+/-- For {lean}`Q` with trivial radical, a {lean}`Q`-totally-isotropic subspace {lean}`W` meets the
+kernel of the polar form trivially (a vector there lies in the radical), so {lean}`W` and its polar
+orthogonal complement have complementary dimensions. -/
 private theorem IsTotallyIsotropic.finrank_add_finrank_orthogonal_polarBilin
     [FiniteDimensional K V] (hW : Q.IsTotallyIsotropic W) (hQ : Q.radical = ⊥) :
     Module.finrank K W + Module.finrank K (LinearMap.BilinForm.orthogonal Q.polarBilin W) =
@@ -301,8 +309,8 @@ private theorem IsTotallyIsotropic.finrank_add_finrank_orthogonal_polarBilin
   have h := LinearMap.BilinForm.finrank_add_finrank_orthogonal' (B := Q.polarBilin) W
   rwa [hker, finrank_bot, add_zero] at h
 
-/-- In a finite-dimensional quadratic space with trivial radical, a `Q`-totally-isotropic subspace
-has at most half the ambient dimension. -/
+/-- In a finite-dimensional quadratic space with trivial radical, a {lean}`Q`-totally-isotropic
+subspace has at most half the ambient dimension. -/
 theorem IsTotallyIsotropic.two_mul_finrank_le_finrank [FiniteDimensional K V]
     (hW : Q.IsTotallyIsotropic W) (hQ : Q.radical = ⊥) :
     2 * Module.finrank K W ≤ Module.finrank K V := by
@@ -310,8 +318,8 @@ theorem IsTotallyIsotropic.two_mul_finrank_le_finrank [FiniteDimensional K V]
   have hmono := Submodule.finrank_mono hW.le_orthogonal_polarBilin
   omega
 
-/-- In a finite-dimensional quadratic space with trivial radical, a `Q`-totally-isotropic subspace
-equals its own polar orthogonal complement if and only if its dimension is half the ambient
+/-- In a finite-dimensional quadratic space with trivial radical, a {lean}`Q`-totally-isotropic
+subspace equals its own polar orthogonal complement if and only if its dimension is half the ambient
 dimension. -/
 theorem IsTotallyIsotropic.orthogonal_polarBilin_eq_self_iff [FiniteDimensional K V]
     (hW : Q.IsTotallyIsotropic W) (hQ : Q.radical = ⊥) :
@@ -323,14 +331,16 @@ theorem IsTotallyIsotropic.orthogonal_polarBilin_eq_self_iff [FiniteDimensional 
     omega
   · exact (Submodule.eq_of_le_of_finrank_eq hW.le_orthogonal_polarBilin (by omega)).symm
 
-/-- **Induction along orthogonal singular vectors.** Let `Q` vanish on a plane `⟨e, e'⟩`. A
-property of vectors that holds for `e`, and that passes from a singular vector to every singular
-vector orthogonal to it and linearly independent of it, holds for all nonzero singular vectors.
+/-- *Induction along orthogonal singular vectors.* Let {lean}`Q` vanish on a plane
+$`\langle e, e'\rangle`. A property of vectors that holds for {lean}`e`, and that passes from a
+singular vector to every singular vector orthogonal to it and linearly independent of it, holds for
+all nonzero singular vectors.
 
-In other words, joining orthogonal linearly independent singular vectors makes the nonzero
-singular vectors into a connected graph. A nonzero singular `u` orthogonal to `e` is joined to
-`e` directly or, if it is a multiple of `e`, through `e'`; if `polar Q e u ≠ 0`, the vector
-`e' - (polar Q e' u / polar Q e u) • e` of the plane is orthogonal to both `e` and `u`. -/
+In other words, joining orthogonal linearly independent singular vectors makes the nonzero singular
+vectors into a connected graph. A nonzero singular {lean}`u` orthogonal to {lean}`e` is joined to
+{lean}`e` directly or, if it is a multiple of {lean}`e`, through {lean}`e'`; if
+{lean}`polar Q e u ≠ 0`, the vector {lean}`e' - (polar Q e' u / polar Q e u) • e` of the plane is
+orthogonal to both {lean}`e` and {lean}`u`. -/
 theorem IsTotallyIsotropic.singular_induction (hW : Q.IsTotallyIsotropic W)
     {e e' : V} (he : e ∈ W) (he' : e' ∈ W) (hee' : LinearIndependent K ![e, e']) {P : V → Prop}
     (base : P e)

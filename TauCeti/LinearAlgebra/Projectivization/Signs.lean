@@ -7,22 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Action
 public import TauCeti.LinearAlgebra.Projectivization.AffineChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign changes of the homogeneous coordinates
 
-The group `ι → ℤˣ` of sign changes of the coordinates acts on `ι → K` commuting with the scalars
-(`TauCeti.instSMulCommClassSigns`), so it acts on the projective space `ℙ K (ι → K)` through
-Mathlib's `Projectivization.instMulAction`. The sign changes preserve the standard affine opens
-(`TauCeti.signs_smul_mem_affineOpen_iff`), and in the affine chart at `k` the sign change `ε`
-changes the signs of the affine coordinates by `TauCeti.chartSigns ε k`
-(`TauCeti.affineChart_signs_smul`). The reflection `Pi.mulSingle b (-1)` changes the signs of all
-of them when `b = k` (`TauCeti.chartSigns_mulSingle_neg_one_self`) and of exactly one otherwise
-(`TauCeti.prod_chartSigns_mulSingle_neg_one_of_ne`). The sign changes fix the coordinate points
-`[eₖ]` (`TauCeti.signs_smul_mk_single`), and, away from characteristic two, the only fixed point
-of the reflection `Pi.mulSingle k (-1)` negating the `k`-th coordinate in the affine open at `k` is
-`[eₖ]` (`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`): the other fixed points form the
-hyperplane `v k = 0`.
+The group $`\iota \to \mathbb{Z}^x` of sign changes of the coordinates acts on $`\iota \to K`
+commuting with the scalars ({forward}`TauCeti.instSMulCommClassSigns`), so it acts on the projective
+space $`\mathbb{P} K (\iota \to K)` through Mathlib's {name}`Projectivization.instMulAction`. The
+sign changes preserve the standard affine opens ({forward}`TauCeti.signs_smul_mem_affineOpen_iff`),
+and in the affine chart at $`k` the sign change $`\varepsilon` changes the signs of the affine
+coordinates by {forward_lean}`TauCeti.chartSigns ε k` ({forward}`TauCeti.affineChart_signs_smul`).
+The reflection {name}`Pi.mulSingle` applied to $`b` and $`-1` changes the signs of all of them when
+$`b = k` ({forward}`TauCeti.chartSigns_mulSingle_neg_one_self`) and of exactly one otherwise
+({forward}`TauCeti.prod_chartSigns_mulSingle_neg_one_of_ne`). The sign changes fix the coordinate
+points $`[e_k]` ({forward}`TauCeti.signs_smul_mk_single`), and, away from characteristic two, the
+only fixed point of the reflection {name}`Pi.mulSingle` applied to $`k` and $`-1` negating the
+$`k`-th coordinate in the affine open at $`k` is $`[e_k]`
+({forward}`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`): the other fixed points form the
+hyperplane $`v(k) = 0`.
 -/
 
 public section
@@ -33,7 +38,7 @@ open scoped LinearAlgebra.Projectivization
 namespace TauCeti
 
 /-- The sign changes of the coordinates commute with scalars, so they act on projective space
-(`Projectivization.instMulAction`). -/
+({name}`Projectivization.instMulAction`). -/
 instance instSMulCommClassSigns {ι K : Type*} [Ring K] : SMulCommClass (ι → ℤˣ) K (ι → K) :=
   SMulCommClass.symm _ _ _
 
@@ -45,16 +50,16 @@ theorem signs_smul_mem_affineOpen_iff {ι K : Type*} [DivisionRing K] (ε : ι �
   rw [smul_mk, mk_mem_affineOpen_iff, mk_mem_affineOpen_iff, Pi.smul_apply',
     smul_ne_zero_iff_ne]
 
-/-- **The sign changes fix the coordinate points.** -/
+/-- *The sign changes fix the coordinate points.* -/
 theorem signs_smul_mk_single {ι K : Type*} [DecidableEq ι] [DivisionRing K] (ε : ι → ℤˣ) (k : ι) :
     ε • mk K ((Pi.single k 1 : ι → K)) (by simp) = mk K ((Pi.single k 1 : ι → K)) (by simp) := by
   rw [smul_mk, mk_eq_mk_iff']
   refine ⟨((ε k : ℤ) : K), funext fun i ↦ ?_⟩
   rcases eq_or_ne i k with rfl | hi <;> simp [Units.smul_def, *]
 
-/-- **Fixed points of a reflection.** Away from characteristic two, a point of the affine open at
-`k` fixed by the reflection `Pi.mulSingle k (-1)`, which negates the `k`-th homogeneous
-coordinate, is the coordinate point `[eₖ]`. -/
+/-- *Fixed points of a reflection.* Away from characteristic two, a point of the affine open at
+{lean}`k` fixed by the reflection {name}`Pi.mulSingle` applied to $`k` and $`-1`, which negates the
+{lean}`k`-th homogeneous coordinate, is the coordinate point $`[e_k]`. -/
 theorem eq_mk_single_of_mulSingle_neg_one_smul_eq {ι K : Type*} [DecidableEq ι] [Field K]
     [NeZero (2 : K)] {k : ι} {x : ℙ K (ι → K)} (h : (Pi.mulSingle k (-1) : ι → ℤˣ) • x = x)
     (hx : x ∈ affineOpen k) : x = mk K ((Pi.single k 1 : ι → K)) (by simp) := by
@@ -79,10 +84,10 @@ theorem eq_mk_single_of_mulSingle_neg_one_smul_eq {ι K : Type*} [DecidableEq ι
   rw [mk_eq_mk_iff']
   exact ⟨v k, hv'.symm⟩
 
-/-- **The hyperplane `v k = 0` is fixed by the reflection negating the `k`-th coordinate.** A point
-outside the affine open at `k` is fixed by `Pi.mulSingle k (-1)`. Together with
-`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`, the fixed points of this reflection are the
-points of the hyperplane and `[eₖ]`. -/
+/-- *The hyperplane $`v(k) = 0` is fixed by the reflection negating the {lean}`k`-th coordinate.* A
+point outside the affine open at {lean}`k` is fixed by {name}`Pi.mulSingle` applied to $`k` and
+$`-1`. Together with {name}`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`, the fixed points of
+this reflection are the points of the hyperplane and $`[e_k]`. -/
 theorem mulSingle_neg_one_smul_eq_of_notMem_affineOpen {ι K : Type*} [DecidableEq ι]
     [DivisionRing K] {k : ι} {x : ℙ K (ι → K)} (hx : x ∉ affineOpen k) :
     (Pi.mulSingle k (-1) : ι → ℤˣ) • x = x := by
@@ -94,27 +99,28 @@ theorem mulSingle_neg_one_smul_eq_of_notMem_affineOpen {ι K : Type*} [Decidable
 
 variable {n : ℕ}
 
-/-- The signs by which a sign change `ε` acts on the affine coordinates of the chart at `k`:
-the ratio `v (k.succAbove j) / v k` is multiplied by `ε (k.succAbove j) * ε k`. -/
+/-- The signs by which a sign change {lean}`ε` acts on the affine coordinates of the chart at
+{lean}`k`: the ratio $`v(\operatorname{succAbove}(k, j)) / v(k)` is multiplied by
+$`\varepsilon(\operatorname{succAbove}(k, j)) \cdot \varepsilon(k)`. -/
 def chartSigns (ε : Fin (n + 1) → ℤˣ) (k : Fin (n + 1)) : Fin n → ℤˣ :=
   fun j ↦ ε (k.succAbove j) * ε k
 
-/-- The `j`-th sign of `chartSigns ε k` is `ε (k.succAbove j) * ε k`. -/
+/-- The {lean}`j`-th sign of {lean}`chartSigns ε k` is {lean}`ε (k.succAbove j) * ε k`. -/
 @[simp]
 theorem chartSigns_apply (ε : Fin (n + 1) → ℤˣ) (k : Fin (n + 1)) (j : Fin n) :
     chartSigns ε k j = ε (k.succAbove j) * ε k :=
   (rfl)
 
-/-- In the affine chart at `k`, the reflection negating the `k`-th coordinate changes the sign of
-every affine coordinate. -/
+/-- In the affine chart at {lean}`k`, the reflection negating the {lean}`k`-th coordinate changes
+the sign of every affine coordinate. -/
 @[simp]
 theorem chartSigns_mulSingle_neg_one_self (k : Fin (n + 1)) :
     chartSigns (Pi.mulSingle k (-1) : Fin (n + 1) → ℤˣ) k = -1 := by
   ext j
   simp
 
-/-- In the affine chart at `a`, the reflection negating another coordinate `b` changes the sign of
-exactly one affine coordinate, so the product of its signs is `-1`. -/
+/-- In the affine chart at {lean}`a`, the reflection negating another coordinate {lean}`b` changes
+the sign of exactly one affine coordinate, so the product of its signs is $`-1`. -/
 theorem prod_chartSigns_mulSingle_neg_one_of_ne {a b : Fin (n + 1)} (hab : a ≠ b) :
     ∏ j, chartSigns (Pi.mulSingle b (-1) : Fin (n + 1) → ℤˣ) a j = -1 := by
   have h := Fin.prod_univ_succAbove (Pi.mulSingle b (-1) : Fin (n + 1) → ℤˣ) a
@@ -122,8 +128,8 @@ theorem prod_chartSigns_mulSingle_neg_one_of_ne {a b : Fin (n + 1)} (hab : a ≠
     one_mul] at h
   simp [Pi.mulSingle_eq_of_ne hab, ← h]
 
-/-- In the affine chart at `k`, the sign change `ε` changes the signs of the coordinates by
-`chartSigns ε k`. -/
+/-- In the affine chart at {lean}`k`, the sign change {lean}`ε` changes the signs of the coordinates
+by {lean}`chartSigns ε k`. -/
 theorem affineChart_signs_smul {K : Type*} [Field K] (ε : Fin (n + 1) → ℤˣ) (k : Fin (n + 1))
     (x : ℙ K (Fin (n + 1) → K)) :
     affineChart k (ε • x) = chartSigns ε k • affineChart k x := by

@@ -8,20 +8,23 @@ module
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.PiTensorProduct.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tensor products of flat modules are flat
 
-The tensor product `⨂[R] i, M i` of a finite family of flat `R`-modules is flat. For a family
-indexed by `Fin n` this follows by induction on `n` from the flatness of binary tensor products,
-splitting off the last factor with `PiTensorProduct.finSnocEquiv`; a general finite index type is
-reindexed to `Fin n`. In particular every tensor power `⨂[R]^n M` of a flat module is flat, which
-is what keeps the Hochschild chains `M ⊗[k] A^{⊗n}` exact in the coefficients when the algebra `A`
-is flat over `k`.
+The tensor product $`\bigotimes[R] i, M i` of a finite family of flat $`R`-modules is flat. For a
+family indexed by {forward_lean}`Fin n` this follows by induction on $`n` from the flatness of
+binary tensor products, splitting off the last factor with {name}`PiTensorProduct.finSnocEquiv`; a
+general finite index type is reindexed to {forward_lean}`Fin n`. In particular every tensor power
+$`\bigotimes[R]^n M` of a flat module is flat, which is what keeps the Hochschild chains
+$`M \otimes_{k} A^{\otimes n}` exact in the coefficients when the algebra $`A` is flat over $`k`.
 
 ## Main results
 
-* `Module.Flat.piTensorProduct`: a finite tensor product of flat modules is flat.
+* {forward}`Module.Flat.piTensorProduct`: a finite tensor product of flat modules is flat.
 -/
 
 public section
@@ -37,7 +40,7 @@ instance piTensorProduct_of_isEmpty {ι : Type*} [IsEmpty ι] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] : Flat R (⨂[R] i, M i) :=
   of_linearEquiv (PiTensorProduct.isEmptyEquiv ι)
 
-/-- A tensor product of flat modules indexed by `Fin n` is flat. -/
+/-- A tensor product of flat modules indexed by {lean}`Fin n` is flat. -/
 private theorem piTensorProduct_fin :
     ∀ (n : ℕ) (M : Fin n → Type*) [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
       [∀ i, Flat R (M i)], Flat R (⨂[R] i, M i)

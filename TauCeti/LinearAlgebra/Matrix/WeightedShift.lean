@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Weighted forward shifts
 
-The forward shift with wrap entry `v` has `s`-th power equal to the scalar matrix of `v`,
-including over a noncommutative semiring. For positive `s` over a nontrivial commutative ring,
-the forward shift itself represents multiplication by the root of `X ^ s - C v` in its
+The forward shift with wrap entry $`v` has $`s`-th power equal to the scalar matrix of $`v`,
+including over a noncommutative semiring. For positive $`s` over a nontrivial commutative ring,
+the forward shift itself represents multiplication by the root of $`X^s - C v` in its
 power basis.
 -/
 
@@ -23,7 +25,7 @@ open Polynomial
 
 namespace Matrix
 
-/-- For positive size `s`, the forward shift has ones on the first subdiagonal, `v` at
+/-- For positive size {lean}`s`, the forward shift has ones on the first subdiagonal, {lean}`v` at
 the top right, and all remaining entries zero. For size zero, it is the empty matrix. -/
 def weightedShift {A : Type*} [Zero A] [One A] (s : ℕ) (v : A) :
     Matrix (Fin s) (Fin s) A :=
@@ -38,7 +40,7 @@ theorem weightedShift_apply {A : Type*} [Zero A] [One A] (s : ℕ) (v : A)
       if (i : ℕ) = 0 ∧ (j : ℕ) + 1 = s then v else 0 := by rfl
 
 /-- For positive size over a nontrivial commutative ring, the weighted shift itself
-represents multiplication by the root of `X ^ s - C v` in its power basis. -/
+represents multiplication by the root of {lean}`X ^ s - C v` in its power basis. -/
 theorem weightedShift_eq_toMatrix {R : Type*} [CommRing R] [Nontrivial R]
     (s : ℕ) [NeZero s] (v : R) :
     weightedShift s v = LinearMap.toMatrixAlgEquiv (AdjoinRoot.basisXPowSubC s v)
@@ -76,7 +78,8 @@ theorem weightedShift_mul_single {A : Type*} [Semiring A] (s : ℕ)
   · rw [Matrix.mul_single_apply_of_ne _ _ _ _ _ hl]
     simp [Matrix.single, Ne.symm hl]
 
-/-- Right multiplication by the weighted shift moves support from column `j + 1` to column `j`. -/
+/-- Right multiplication by the weighted shift moves support from column $`j + 1` to column
+{lean}`j`. -/
 theorem single_mul_weightedShift {A : Type*} [Semiring A] (s : ℕ)
     (v : A) (i j : Fin s) (h : (j : ℕ) + 1 < s) :
     Matrix.single i ⟨j + 1, h⟩ 1 * weightedShift s v = Matrix.single i j 1 := by

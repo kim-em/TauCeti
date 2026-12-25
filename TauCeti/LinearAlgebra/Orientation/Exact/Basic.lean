@@ -8,74 +8,86 @@ module
 public import TauCeti.LinearAlgebra.Basis.Exact
 public import TauCeti.LinearAlgebra.Orientation.Prod
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of short exact sequences
 
-Let `0 → A → B → C → 0` be a short exact sequence of finite free modules over a linearly ordered
-commutative ring, given by an injective linear map `f : A →ₗ[R] B` and a surjective linear map
-`g : B →ₗ[R] C` with `Function.Exact f g`, and let `m = dim A` and `n = dim C`. Orientations `o` of
-`A` and `p` of `C` induce an orientation `Orientation.ofExact hf hfg hg o p` of `B`, with the
-subspace first: for bases `a` of `A` and `c` of `C`, the orientation of `a` and `c` gives the
-orientation of the basis `f a₁, …, f aₘ, s₁, …, sₙ` of `B`, where `sⱼ` is any lift of `cⱼ` through
-`g` (`Orientation.ofExact_orientation`). This is the orientation form of the determinant-line
-identity `det B ≅ det A ⊗ det C` (`TauCeti.detLineShortExactEquiv`), and it does not depend on the
-lifts, since two choices of lifts differ by vectors of `range f`, so the change of basis is block
-upper triangular with identity diagonal blocks (`Module.Basis.ofExactLift_det_ofExactLift`).
+Let $`0 \to A \to B \to C \to 0` be a short exact sequence of finite free modules over a linearly
+ordered commutative ring, given by an injective linear map $`f : A \to B` over $`R` and a surjective
+linear map $`g : B \to C` over $`R` that are exact at $`B` ({name}`Function.Exact`), and let
+$`m = \dim A` and $`n = \dim C`. Orientations $`o` of $`A` and $`p` of $`C` induce an orientation
+{forward}`Orientation.ofExact` of $`B`, with the subspace first: for bases $`a` of $`A` and
+$`c` of $`C`, the orientation of $`a` and $`c` gives the orientation of the basis
+$`f a_1, \ldots, f a_m, s_1, \ldots, s_n` of $`B`, where $`s_j` is any lift of $`c_j` through $`g`
+({forward}`Orientation.ofExact_orientation`). This is the orientation form of the determinant-line
+identity $`\det B \cong \det A \otimes \det C`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.Exact")}`TauCeti.detLineShortExactEquiv`), and
+it does not depend on the lifts, since two choices of lifts differ by vectors of
+$`\operatorname{range}(f)`, so the change of basis is block upper triangular with identity diagonal
+blocks ({name}`Module.Basis.ofExactLift_det_ofExactLift`).
 
-Reversing either orientation reverses the induced one (`Orientation.ofExact_neg_left`,
-`Orientation.ofExact_neg_right`), so each of the three orientations is determined by the other
-two. This gives the *kernel orientation* `Orientation.kerOfExact` of `A` from orientations of `B`
-and `C`, and the *cokernel orientation* `Orientation.cokerOfExact` of `C` from orientations of `A`
-and `B`, each characterized by `ofExact` (`Orientation.kerOfExact_eq_iff`,
-`Orientation.cokerOfExact_eq_iff`).
+Reversing either orientation reverses the induced one ({forward}`Orientation.ofExact_neg_left`,
+{forward}`Orientation.ofExact_neg_right`), so each of the three orientations is determined by the
+other two. This gives the _kernel orientation_ {forward}`Orientation.kerOfExact` of $`A` from
+orientations of $`B` and $`C`, and the _cokernel orientation_ {forward}`Orientation.cokerOfExact` of
+$`C` from orientations of $`A` and $`B`, each characterized by
+{forward (full := Orientation.ofExact)}`ofExact` ({forward}`Orientation.kerOfExact_eq_iff`,
+{forward}`Orientation.cokerOfExact_eq_iff`).
 
-The construction is natural: an isomorphism of short exact sequences carries the induced
-orientation to the induced orientation of the transported orientations
-(`Orientation.map_ofExact`), and likewise for the kernel and cokernel orientations
-(`Orientation.map_kerOfExact`, `Orientation.map_cokerOfExact`). For the split sequence
-`A → A × C → C` it is the product orientation (`Orientation.ofExact_inl_snd`).
+The construction is natural: an isomorphism of short exact sequences carries the induced orientation
+to the induced orientation of the transported orientations ({forward}`Orientation.map_ofExact`), and
+likewise for the kernel and cokernel orientations ({forward}`Orientation.map_kerOfExact`,
+{forward}`Orientation.map_cokerOfExact`). For the split sequence $`A \to A \times C \to C` it is the
+product orientation ({forward}`Orientation.ofExact_inl_snd`).
 
-This is how intersections of unstable and stable manifolds in Morse theory are oriented. At a
-point `x` of a negative gradient trajectory from `p` to `q`, with the unstable manifold `W^u(p)`
-and the stable manifold `W^s(q)` meeting transversally, the sequence
-`0 → T_x (W^u(p) ∩ W^s(q)) → T_x W^u(p) → T_x M ⧸ T_x W^s(q) → 0` is exact. Orientations of
-`T_x W^u(p)` and of the normal space `T_x M ⧸ T_x W^s(q)`, which transport along the trajectory
-identifies with the tangent space of `W^u(q)` at `q`, then orient `T_x (W^u(p) ∩ W^s(q))` as a
-kernel orientation, with the factors in the order `T W^u(p) = T (W^u(p) ∩ W^s(q)) ⊕ T W^u(q)`.
-Naturality carries these orientations along the flow.
+This is how intersections of unstable and stable manifolds in Morse theory are oriented. At a point
+$`x` of a negative gradient trajectory from $`p` to $`q`, with the unstable manifold $`W^u(p)` and
+the stable manifold $`W^s(q)` meeting transversally, the sequence
+$`0 \to T_x (W^u(p) \cap W^s(q)) \to T_x W^u(p) \to T_x M / T_x W^s(q) \to 0` is exact. Orientations
+of $`T_x W^u(p)` and of the normal space $`T_x M / T_x W^s(q)`, which transport along the trajectory
+identifies with the tangent space of $`W^u(q)` at $`q`, then orient $`T_x (W^u(p) \cap W^s(q))` as a
+kernel orientation, with the factors in the order
+$`T W^u(p) = T (W^u(p) \cap W^s(q)) \oplus T W^u(q)`. Naturality carries these orientations along
+the flow.
 
 ## Main definitions
 
-* `Orientation.ofExact`: the orientation of the middle term induced by orientations of the outer
-  terms, subspace first.
-* `Orientation.kerOfExact`: the orientation of the subspace induced by orientations of the middle
-  term and of the quotient.
-* `Orientation.cokerOfExact`: the orientation of the quotient induced by orientations of the
-  subspace and of the middle term.
+* {forward}`Orientation.ofExact`: the orientation of the middle term induced by orientations of the
+  outer terms, subspace first.
+* {forward}`Orientation.kerOfExact`: the orientation of the subspace induced by orientations of the
+  middle term and of the quotient.
+* {forward}`Orientation.cokerOfExact`: the orientation of the quotient induced by orientations of
+  the subspace and of the middle term.
 
 ## Main results
 
-* `Orientation.ofExact_orientation`: the orientation of a basis made of the image of a basis of
-  `A` followed by lifts of a basis of `C` is induced by the orientations of these two bases.
-* `Orientation.ofExact_neg_left`, `Orientation.ofExact_neg_right`: reversal laws.
-* `Orientation.kerOfExact_eq_iff`, `Orientation.cokerOfExact_eq_iff`: the characterizations of
-  the kernel and cokernel orientations.
-* `Orientation.signBasis_ofExact`: the sign of such a basis relative to the induced orientation.
-* `Orientation.map_ofExact`, `Orientation.map_kerOfExact`, `Orientation.map_cokerOfExact`:
-  naturality under isomorphisms of short exact sequences.
-* `Orientation.map_ofExact_of_pos`: an isomorphism of the middle terms which rescales the two maps
-  by positive scalars preserves the induced orientation.
-* `Orientation.ofExact_inl_snd`: for a product, the induced orientation is the product
+* {forward}`Orientation.ofExact_orientation`: the orientation of a basis made of the image of a
+  basis of $`A` followed by lifts of a basis of $`C` is induced by the orientations of these two
+  bases.
+* {forward}`Orientation.ofExact_neg_left`, {forward}`Orientation.ofExact_neg_right`: reversal laws.
+* {forward}`Orientation.kerOfExact_eq_iff`, {forward}`Orientation.cokerOfExact_eq_iff`: the
+  characterizations of the kernel and cokernel orientations.
+* {forward}`Orientation.signBasis_ofExact`: the sign of such a basis relative to the induced
   orientation.
-* `Orientation.ofExact_eq_map_prod`: the induced orientation read in a splitting of the sequence.
-* `Orientation.ofExact_comm`: two complementary short exact sequences `A → B → C` and
-  `C → B → A` that split each other induce orientations differing by `(-1) ^ (dim A * dim C)`.
+* {forward}`Orientation.map_ofExact`, {forward}`Orientation.map_kerOfExact`,
+  {forward}`Orientation.map_cokerOfExact`: naturality under isomorphisms of short exact sequences.
+* {forward}`Orientation.map_ofExact_of_pos`: an isomorphism of the middle terms which rescales the
+  two maps by positive scalars preserves the induced orientation.
+* {forward}`Orientation.ofExact_inl_snd`: for a product, the induced orientation is the product
+  orientation.
+* {forward}`Orientation.ofExact_eq_map_prod`: the induced orientation read in a splitting of the
+  sequence.
+* {forward}`Orientation.ofExact_comm`: two complementary short exact sequences $`A \to B \to C` and
+  $`C \to B \to A` that split each other induce orientations differing by
+  $`(-1)^{\dim A \cdot \dim C}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 2 (orientations of the spaces of flow lines).
 -/
@@ -94,14 +106,15 @@ variable {R A B C : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 variable [Module.Free R A] [Module.Finite R A] [Module.Free R C] [Module.Finite R C]
 
-/-- The orientation of the middle term `B` of a short exact sequence `0 → A → B → C → 0` induced
-by orientations `o` of `A` and `p` of `C`, with the subspace first: a basis of `B` made of the
-image of a basis of `A` followed by lifts of a basis of `C` is positive exactly when the two
-bases are both positive or both negative (`Orientation.ofExact_orientation`). It is the product
-orientation `Orientation.prod o p` carried to `B` by a splitting `B ≃ₗ[R] A × C` chosen from a
-section of `g`, which exists since `C` is free; by `Orientation.ofExact_orientation` the result
-does not depend on this choice. Both signs of each factor are retained, including in dimension
-zero. -/
+/-- The orientation of the middle term {lean}`B` of a short exact sequence
+$`0 \to A \to B \to C \to 0` induced by orientations {lean}`o` of {lean}`A` and {lean}`p` of
+{lean}`C`, with the subspace first: a basis of {lean}`B` made of the image of a basis of {lean}`A`
+followed by lifts of a basis of {lean}`C` is positive exactly when the two bases are both positive
+or both negative ({forward}`Orientation.ofExact_orientation`). It is the product orientation
+{lean}`Orientation.prod o p` carried to {lean}`B` by a splitting {lean}`B ≃ₗ[R] A × C` chosen from a
+section of {lean}`g`, which exists since {lean}`C` is free; by
+{forward}`Orientation.ofExact_orientation` the result does not depend on this choice. Both signs of
+each factor are retained, including in dimension zero. -/
 def ofExact (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) : Orientation R B (Fin (m + n)) :=
   Orientation.map (Fin (m + n))
@@ -109,9 +122,10 @@ def ofExact (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
       ⟨_, (Module.projective_lifting_property g .id hg).choose_spec⟩).val.symm
     (prod o p hm hn)
 
-/-- **The orientation of a short exact sequence in bases.** If the first `m` vectors of a basis
-`b` of `B` are the image of a basis `a` of `A` and its last `n` vectors lift a basis `c` of `C`,
-the orientations of `a` and `c` induce the orientation of `b`. -/
+/-- *The orientation of a short exact sequence in bases.* If the first {lean}`m` vectors of a basis
+{lean}`b` of {lean}`B` are the image of a basis {lean}`a` of {lean}`A` and its last {lean}`n`
+vectors lift a basis {lean}`c` of {lean}`C`, the orientations of {lean}`a` and {lean}`c` induce the
+orientation of {lean}`b`. -/
 theorem ofExact_orientation (a : Basis (Fin m) R A) (c : Basis (Fin n) R C)
     (b : Basis (Fin (m + n)) R B) (hb : ∀ i, b (Fin.castAdd n i) = f (a i))
     (hb' : ∀ j, g (b (Fin.natAdd m j)) = c j) (hm : finrank R A = m)
@@ -158,9 +172,9 @@ theorem ofExact_neg_neg (o : Orientation R A (Fin m)) (p : Orientation R C (Fin 
   rw [ofExact_neg_left, ofExact_neg_right]
   exact neg_neg (ofExact hf hfg hg o p hm hn)
 
-/-- The sign of an arbitrary basis made of the image of a basis `a` of `A` followed by lifts of
-a basis `c` of `C`, relative to the induced orientation, is the product of the signs of `a` and
-`c`. -/
+/-- The sign of an arbitrary basis made of the image of a basis {lean}`a` of {lean}`A` followed by
+lifts of a basis {lean}`c` of {lean}`C`, relative to the induced orientation, is the product of the
+signs of {lean}`a` and {lean}`c`. -/
 theorem signBasis_ofExact (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) (a : Basis (Fin m) R A)
     (c : Basis (Fin n) R C) (b : Basis (Fin (m + n)) R B)
@@ -170,7 +184,8 @@ theorem signBasis_ofExact (o : Orientation R A (Fin m)) (p : Orientation R C (Fi
     rcases c.orientation_eq_or_eq_neg p with rfl | rfl <;>
     simp [ofExact_orientation hf hfg hg a c b hb hb' hm hn]
 
-/-- An orientation of `B` is either the one induced by `o` and `p` or its reverse. -/
+/-- An orientation of {lean}`B` is either the one induced by {lean}`o` and {lean}`p` or its reverse.
+-/
 theorem eq_ofExact_or_eq_neg_ofExact (q : Orientation R B (Fin (m + n)))
     (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n)) (hm : finrank R A = m)
     (hn : finrank R C = n) :
@@ -219,16 +234,17 @@ theorem ofExact_right_injective (o : Orientation R A (Fin m)) (hm : finrank R A 
 /-! ### The kernel orientation -/
 
 open Classical in
-/-- The **kernel orientation**: the orientation of the subspace `A` of a short exact sequence
-`0 → A → B → C → 0` induced by orientations `q` of `B` and `p` of `C`. It is the unique
-orientation of `A` that, followed by `p`, induces `q` (`Orientation.kerOfExact_eq_iff`). -/
+/-- The *kernel orientation*: the orientation of the subspace {lean}`A` of a short exact sequence
+$`0 \to A \to B \to C \to 0` induced by orientations {lean}`q` of {lean}`B` and {lean}`p` of
+{lean}`C`. It is the unique orientation of {lean}`A` that, followed by {lean}`p`, induces {lean}`q`
+({forward}`Orientation.kerOfExact_eq_iff`). -/
 def kerOfExact (q : Orientation R B (Fin (m + n))) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) : Orientation R A (Fin m) :=
   if ofExact hf hfg hg (finBasisOfFinrankEq R A hm).orientation p hm hn = q then
     (finBasisOfFinrankEq R A hm).orientation
   else -(finBasisOfFinrankEq R A hm).orientation
 
-/-- The kernel orientation followed by `p` induces `q`. -/
+/-- The kernel orientation followed by {lean}`p` induces {lean}`q`. -/
 @[simp]
 theorem ofExact_kerOfExact (q : Orientation R B (Fin (m + n))) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) :
@@ -240,14 +256,14 @@ theorem ofExact_kerOfExact (q : Orientation R B (Fin (m + n))) (p : Orientation 
   · rw [ite_eq_right (Module.Ray.ne_neg_self
       (ofExact hf hfg hg (finBasisOfFinrankEq R A hm).orientation p hm hn)), ofExact_neg_left]
 
-/-- The kernel orientation of the orientation induced by `o` and `p` is `o`. -/
+/-- The kernel orientation of the orientation induced by {lean}`o` and {lean}`p` is {lean}`o`. -/
 @[simp]
 theorem kerOfExact_ofExact (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) :
     kerOfExact hf hfg hg (ofExact hf hfg hg o p hm hn) p hm hn = o :=
   ofExact_left_injective hf hfg hg p hm hn (ofExact_kerOfExact hf hfg hg _ p hm hn)
 
-/-- **Characterization of the kernel orientation.** -/
+/-- *Characterization of the kernel orientation.* -/
 theorem kerOfExact_eq_iff (q : Orientation R B (Fin (m + n))) (o : Orientation R A (Fin m))
     (p : Orientation R C (Fin n)) (hm : finrank R A = m) (hn : finrank R C = n) :
     kerOfExact hf hfg hg q p hm hn = o ↔ ofExact hf hfg hg o p hm hn = q := by
@@ -274,16 +290,17 @@ theorem kerOfExact_neg_right (q : Orientation R B (Fin (m + n))) (p : Orientatio
 /-! ### The cokernel orientation -/
 
 open Classical in
-/-- The **cokernel orientation**: the orientation of the quotient `C` of a short exact sequence
-`0 → A → B → C → 0` induced by orientations `o` of `A` and `q` of `B`. It is the unique
-orientation of `C` that, preceded by `o`, induces `q` (`Orientation.cokerOfExact_eq_iff`). -/
+/-- The *cokernel orientation*: the orientation of the quotient {lean}`C` of a short exact sequence
+$`0 \to A \to B \to C \to 0` induced by orientations {lean}`o` of {lean}`A` and {lean}`q` of
+{lean}`B`. It is the unique orientation of {lean}`C` that, preceded by {lean}`o`, induces {lean}`q`
+({forward}`Orientation.cokerOfExact_eq_iff`). -/
 def cokerOfExact (o : Orientation R A (Fin m)) (q : Orientation R B (Fin (m + n)))
     (hm : finrank R A = m) (hn : finrank R C = n) : Orientation R C (Fin n) :=
   if ofExact hf hfg hg o (finBasisOfFinrankEq R C hn).orientation hm hn = q then
     (finBasisOfFinrankEq R C hn).orientation
   else -(finBasisOfFinrankEq R C hn).orientation
 
-/-- The orientation `o` followed by the cokernel orientation induces `q`. -/
+/-- The orientation {lean}`o` followed by the cokernel orientation induces {lean}`q`. -/
 @[simp]
 theorem ofExact_cokerOfExact (o : Orientation R A (Fin m)) (q : Orientation R B (Fin (m + n)))
     (hm : finrank R A = m) (hn : finrank R C = n) :
@@ -295,14 +312,14 @@ theorem ofExact_cokerOfExact (o : Orientation R A (Fin m)) (q : Orientation R B 
   · rw [ite_eq_right (Module.Ray.ne_neg_self
       (ofExact hf hfg hg o (finBasisOfFinrankEq R C hn).orientation hm hn)), ofExact_neg_right]
 
-/-- The cokernel orientation of the orientation induced by `o` and `p` is `p`. -/
+/-- The cokernel orientation of the orientation induced by {lean}`o` and {lean}`p` is {lean}`p`. -/
 @[simp]
 theorem cokerOfExact_ofExact (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) :
     cokerOfExact hf hfg hg o (ofExact hf hfg hg o p hm hn) hm hn = p :=
   ofExact_right_injective hf hfg hg o hm hn (ofExact_cokerOfExact hf hfg hg o _ hm hn)
 
-/-- **Characterization of the cokernel orientation.** -/
+/-- *Characterization of the cokernel orientation.* -/
 theorem cokerOfExact_eq_iff (o : Orientation R A (Fin m)) (q : Orientation R B (Fin (m + n)))
     (p : Orientation R C (Fin n)) (hm : finrank R A = m) (hn : finrank R C = n) :
     cokerOfExact hf hfg hg o q hm hn = p ↔ ofExact hf hfg hg o p hm hn = q := by
@@ -335,9 +352,10 @@ variable {A' B' C' : Type*} [AddCommGroup A'] [Module R A'] [AddCommGroup B'] [M
   [Module.Finite R C'] {f' : A' →ₗ[R] B'} {g' : B' →ₗ[R] C'}
   (hf' : Function.Injective f') (hfg' : Function.Exact f' g') (hg' : Function.Surjective g')
 
-/-- **Naturality of the induced orientation.** An isomorphism of short exact sequences, given by
-linear equivalences `eA`, `eB`, `eC` of the three terms commuting with the maps, carries the
-orientation induced by `o` and `p` to the orientation induced by their transports. -/
+/-- *Naturality of the induced orientation.* An isomorphism of short exact sequences, given by
+linear equivalences {lean}`eA`, {lean}`eB`, {lean}`eC` of the three terms commuting with the maps,
+carries the orientation induced by {lean}`o` and {lean}`p` to the orientation induced by their
+transports. -/
 theorem map_ofExact (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃ₗ[R] C')
     (hfe : ∀ x, eB (f x) = f' (eA x)) (hge : ∀ y, eC (g y) = g' (eB y))
     (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n)) (hm : finrank R A = m)
@@ -364,7 +382,7 @@ theorem map_ofExact (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃ₗ[R
     rcases c.orientation_eq_or_eq_neg p with rfl | rfl <;>
     simp only [ofExact_neg_left, ofExact_neg_right, Orientation.map_neg, hbase]
 
-/-- **Naturality of the kernel orientation** under isomorphisms of short exact sequences. -/
+/-- *Naturality of the kernel orientation* under isomorphisms of short exact sequences. -/
 theorem map_kerOfExact (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃ₗ[R] C')
     (hfe : ∀ x, eB (f x) = f' (eA x)) (hge : ∀ y, eC (g y) = g' (eB y))
     (q : Orientation R B (Fin (m + n))) (p : Orientation R C (Fin n)) (hm : finrank R A = m)
@@ -376,7 +394,7 @@ theorem map_kerOfExact (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃�
   rw [eq_comm, kerOfExact_eq_iff,
     ← map_ofExact hf hfg hg hf' hfg' hg' eA eB eC hfe hge _ _ hm hn, ofExact_kerOfExact]
 
-/-- **Naturality of the cokernel orientation** under isomorphisms of short exact sequences. -/
+/-- *Naturality of the cokernel orientation* under isomorphisms of short exact sequences. -/
 theorem map_cokerOfExact (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃ₗ[R] C')
     (hfe : ∀ x, eB (f x) = f' (eA x)) (hge : ∀ y, eC (g y) = g' (eB y))
     (o : Orientation R A (Fin m)) (q : Orientation R B (Fin (m + n))) (hm : finrank R A = m)
@@ -390,7 +408,7 @@ theorem map_cokerOfExact (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃
 
 end Map
 
-/-- For the split exact sequence `A → A × C → C`, the induced orientation is the product
+/-- For the split exact sequence $`A \to A \times C \to C`, the induced orientation is the product
 orientation. -/
 theorem ofExact_inl_snd (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
     (hm : finrank R A = m) (hn : finrank R C = n) :
@@ -408,10 +426,11 @@ theorem ofExact_inl_snd (o : Orientation R A (Fin m)) (p : Orientation R C (Fin 
     rcases c.orientation_eq_or_eq_neg p with rfl | rfl <;>
     simp only [ofExact_neg_left, ofExact_neg_right, prod_neg_left, prod_neg_right, hbase]
 
-/-- **The induced orientation in a splitting.** Let `G : A₀ × C ≃ B` split the sequence
-`0 → A → B → C → 0` through an isomorphism `e : A ≃ A₀`, in the sense that `G (e x, 0) = f x` and
-`g (G z) = z.2`. Then the orientation of `B` induced by `o` and `p` is the image under `G` of the
-product orientation of `e o` and `p`. -/
+/-- *The induced orientation in a splitting.* Let $`G : A_0 \times C \simeq B` split the sequence
+$`0 \to A \to B \to C \to 0` through an isomorphism $`e : A \simeq A_0`, in the sense that
+{lean}`∀ x, G (e x, 0) = f x` and {lean}`∀ z, g (G z) = z.2`. Then the orientation of {lean}`B`
+induced by {lean}`o` and {lean}`p` is the image under {lean}`G` of the product orientation of
+{lean}`Orientation.map _ e o` and {lean}`p`. -/
 theorem ofExact_eq_map_prod {A₀ : Type*} [AddCommGroup A₀] [Module R A₀] [Module.Free R A₀]
     [Module.Finite R A₀] (e : A ≃ₗ[R] A₀) (G : (A₀ × C) ≃ₗ[R] B)
     (hGf : ∀ x, G (e x, 0) = f x) (hGg : ∀ z, g (G z) = z.2) (o : Orientation R A (Fin m))
@@ -426,11 +445,12 @@ theorem ofExact_eq_map_prod {A₀ : Type*} [AddCommGroup A₀] [Module R A₀] [
   rw [map_refl, Equiv.refl_apply, ofExact_inl_snd] at h
   rw [← h, ← map_trans, LinearEquiv.symm_trans_self, map_refl, Equiv.refl_apply]
 
-/-- **Exchanging two complementary short exact sequences.** Let `0 → A → B → C → 0`, by `f` and
-`g`, and `0 → C → B → A → 0`, by `f'` and `g'`, split each other: `g' ∘ f` and `g ∘ f'` are the
-identities, so `B = f A ⊕ f' C`. Then the orientation of `B` induced by `p` and `o` through the
-second sequence is `(-1) ^ (m * n)` times the one induced by `o` and `p` through the first, the
-index types being identified through `m + n = n + m`. -/
+/-- *Exchanging two complementary short exact sequences.* Let $`0 \to A \to B \to C \to 0`, by
+{lean}`f` and {lean}`g`, and $`0 \to C \to B \to A \to 0`, by {lean}`f'` and {lean}`g'`, split each
+other: $`g' \circ f` and $`g \circ f'` are the identities, so $`B = f A \oplus f' C`. Then the
+orientation of {lean}`B` induced by {lean}`p` and {lean}`o` through the second sequence is
+$`(-1)^{m \cdot n}` times the one induced by {lean}`o` and {lean}`p` through the first, the index
+types being identified through $`m + n = n + m`. -/
 theorem ofExact_comm {f' : C →ₗ[R] B} {g' : B →ₗ[R] A} (hf' : Function.Injective f')
     (hfg' : Function.Exact f' g') (hg' : Function.Surjective g') (hgf : ∀ x, g' (f x) = x)
     (hgf' : ∀ z, g (f' z) = z) (o : Orientation R A (Fin m)) (p : Orientation R C (Fin n))
@@ -453,10 +473,11 @@ theorem ofExact_comm {f' : C →ₗ[R] B} {g' : B →ₗ[R] A} (hf' : Function.I
 
 section Positive
 
-/-- **Positive rescalings of a short exact sequence.** If an isomorphism `eB` of the middle terms
-of two short exact sequences with the same outer terms carries `f` to a positive multiple of `f'`,
-and `g'` after it is a positive multiple of `g`, then it carries the orientation induced by `o` and
-`p` on one sequence to the orientation they induce on the other. -/
+/-- *Positive rescalings of a short exact sequence.* If an isomorphism {lean}`eB` of the middle
+terms of two short exact sequences with the same outer terms carries {lean}`f` to a positive
+multiple of {lean}`f'`, and {lean}`g'` after it is a positive multiple of {lean}`g`, then it carries
+the orientation induced by {lean}`o` and {lean}`p` on one sequence to the orientation they induce on
+the other. -/
 theorem map_ofExact_of_pos {R A B B' C : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup B'] [Module R B']
     [AddCommGroup C] [Module R C] [FiniteDimensional R A] [FiniteDimensional R C]

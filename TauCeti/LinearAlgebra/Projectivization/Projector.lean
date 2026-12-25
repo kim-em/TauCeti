@@ -14,72 +14,79 @@ public import TauCeti.LinearAlgebra.Projectivization.AffineChart
 public import TauCeti.LinearAlgebra.Trace.Idempotent
 
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one projector of a line
 
-For a vector `x : ι → K` over a field `K`, `TauCeti.rankOneProjector x` is the matrix
-`x xᵀ / (xᵀ x)`, with entries `x i * x j / ∑ k, x k ^ 2`. When `xᵀ x ≠ 0` it is the orthogonal
-projector onto the line spanned by `x`. It is unchanged when `x` is rescaled, so it descends to a
-map `Projectivization.projector : ℙ K (ι → K) → Matrix ι ι K`.
+For a vector $`x : \iota \to K` over a field $`K`, {forward}`TauCeti.rankOneProjector` $`x` is the
+matrix $`x x^T / (x^T x)`, with entries $`x_i x_j / \sum_k x_k^2`. When $`x^T x \ne 0` it is the
+orthogonal projector onto the line spanned by $`x`. It is unchanged when $`x` is rescaled, so it
+descends to a map {forward}`Projectivization.projector` from $`\mathbb{P} K (\iota \to K)` to
+$`\operatorname{Matrix} \iota \iota K`.
 
-The *projector locus* `TauCeti.projectorLocus ι K` consists of the symmetric idempotent matrices of
-trace one. In characteristic zero, a matrix of the locus is the rank-one projector of each of its
-rows with nonzero diagonal entry (`TauCeti.rankOneProjector_row_eq_self`): these rows recover the
-line, and give the inverse of the projector map on the standard affine charts. Over an ordered
-field `xᵀ x ≠ 0` for every nonzero `x`, and the projector map is a bijection from `ℙ K (ι → K)`
-onto the projector locus. Since the locus is cut out by polynomial equations in the entries, this
-realizes projective space as an algebraic set of matrices. Over `ℝ` this is the standard embedding
-of real projective space as a compact real algebraic set; its topological properties are in
-`TauCeti.Topology.Algebra.Projectivization.Projector` and its semialgebraic and Nash properties
-are in `TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`.
+The _projector locus_ {forward}`TauCeti.projectorLocus` ι K consists of the symmetric idempotent
+matrices of trace one. In characteristic zero, a matrix of the locus is the rank-one projector of
+each of its rows with nonzero diagonal entry ({forward}`TauCeti.rankOneProjector_row_eq_self`):
+these rows recover the line, and give the inverse of the projector map on the standard affine
+charts. Over an ordered field $`x^T x \ne 0` for every nonzero $`x`, and the projector map is a
+bijection from $`\mathbb{P} K (\iota \to K)` onto the projector locus. Since the locus is cut out by
+polynomial equations in the entries, this realizes projective space as an algebraic set of matrices.
+Over $`\mathbb{R}` this is the standard embedding of real projective space as a compact real
+algebraic set; its topological properties are in
+{module -checked}`TauCeti.Topology.Algebra.Projectivization.Projector` and its semialgebraic and
+Nash properties are in {module -checked}`TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`.
 
 ## Main declarations
 
-* `TauCeti.rankOneProjector x`: the matrix `x xᵀ / (xᵀ x)`.
-* `TauCeti.projectorLocus ι K`: the symmetric idempotent matrices of trace one.
-* `Projectivization.projector`: the rank-one projector of a line of `ι → K`.
+* {forward}`TauCeti.rankOneProjector` $`x`: the matrix $`x x^T / (x^T x)`.
+* {forward}`TauCeti.projectorLocus` ι K: the symmetric idempotent matrices of trace one.
+* {forward}`Projectivization.projector`: the rank-one projector of a line of $`\iota \to K`.
 
 ## Main results
 
-* `TauCeti.rankOneProjector_mem_projectorLocus`: the projector of a vector with `xᵀ x ≠ 0` lies
-  in the locus.
-* `TauCeti.rank_rankOneProjector` and
-  `TauCeti.rankOneProjector_mul_rankOneProjector_eq_zero_of_dotProduct_eq_zero`: the projector of
-  a vector with `xᵀ x ≠ 0` has rank one, and the projectors of two orthogonal vectors multiply to
-  zero. These are the pieces of spectral decompositions with known eigenvectors.
-* `TauCeti.rankOneProjector_row_eq_self`: a matrix in the locus is the projector of each of its
-  rows with nonzero diagonal entry. Its proof uses two matrix facts:
-  `Matrix.IsSymm.mulVec_row_of_isIdempotentElem` (a symmetric idempotent fixes its rows) and
-  `Matrix.IsIdempotentElem.trace_eq_zero_iff` (in characteristic zero an idempotent of trace zero
-  vanishes).
-* `Projectivization.projector_apply_eq_one`: on a subsingleton coordinate type, every entry of the
-  projector is `1`.
-* `Projectivization.mk_projector_row`: a line is recovered from any row of its projector with
-  nonzero diagonal entry.
-* `Projectivization.projector_injective` and `Projectivization.range_projector`: the projector
-  map is a bijection from `ℙ K (ι → K)` onto the projector locus.
-* `Projectivization.image_projector_affineOpen` and `Projectivization.affineChart_eq_projector_div`:
-  the projector map sends the standard affine open `{x_i ≠ 0}` onto the matrices of the locus with
-  nonzero `i`-th diagonal entry, and the standard affine chart at `i` reads the coordinates of a
-  line off its projector `A` as the ratios `A (i.succAbove k) i / A i i`.
-* `Projectivization.projector_apply_self_nonneg` and
-  `Projectivization.projector_apply_self_pos_iff`: the diagonal entries of a projector are
-  nonnegative, and the `i`-th one is positive exactly on the standard affine open `{x_i ≠ 0}`.
-* `Projectivization.exists_projector_eq_vecMulVec`: the projector of a real line is the outer
-  product `x xᵀ` of a unit vector.
+* {forward}`TauCeti.rankOneProjector_mem_projectorLocus`: the projector of a vector with
+  $`x^T x \ne 0` lies in the locus.
+* {forward}`TauCeti.rank_rankOneProjector` and
+  {forward}`TauCeti.rankOneProjector_mul_rankOneProjector_eq_zero_of_dotProduct_eq_zero`: the
+  projector of a vector with $`x^T x \ne 0` has rank one, and the projectors of two orthogonal
+  vectors multiply to zero. These are the pieces of spectral decompositions with known eigenvectors.
+* {forward}`TauCeti.rankOneProjector_row_eq_self`: a matrix in the locus is the projector of each of
+  its rows with nonzero diagonal entry. Its proof uses two matrix facts:
+  {name}`Matrix.IsSymm.mulVec_row_of_isIdempotentElem` (a symmetric idempotent fixes its rows) and
+  {name}`Matrix.IsIdempotentElem.trace_eq_zero_iff` (in characteristic zero an idempotent of trace
+  zero vanishes).
+* {forward}`Projectivization.projector_apply_eq_one`: on a subsingleton coordinate type, every entry
+  of the projector is $`1`.
+* {forward}`Projectivization.mk_projector_row`: a line is recovered from any row of its projector
+  with nonzero diagonal entry.
+* {forward}`Projectivization.projector_injective` and {forward}`Projectivization.range_projector`:
+  the projector map is a bijection from $`\mathbb{P} K (\iota \to K)` onto the projector locus.
+* {forward}`Projectivization.image_projector_affineOpen` and
+  {forward}`Projectivization.affineChart_eq_projector_div`: the projector map sends the standard
+  affine open $`\{x_i \ne 0\}` onto the matrices of the locus with nonzero $`i`-th diagonal entry,
+  and the standard affine chart at $`i` reads the coordinates of a line off its projector $`A` as
+  the ratios $`A(\operatorname{succAbove}(i, k), i) / A(i, i)`.
+* {forward}`Projectivization.projector_apply_self_nonneg` and
+  {forward}`Projectivization.projector_apply_self_pos_iff`: the diagonal entries of a projector are
+  nonnegative, and the $`i`-th one is positive exactly on the standard affine open $`\{x_i \ne 0\}`.
+* {forward}`Projectivization.exists_projector_eq_vecMulVec`: the projector of a real line is the
+  outer product $`x x^T` of a unit vector.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di Pisa
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di Pisa
 (3) 18 (1964), 449–474, §3, p. 464, for the use of this embedding to reduce triangulation of
 real projective spaces to the affine case. The formula here uses all homogeneous coordinates; the
 printed formula omits one of them.
 
-The affine-chart lemmas `Projectivization.projector_apply_self_eq_zero_iff`,
-`Projectivization.image_projector_affineOpen` and `Projectivization.affineChart_eq_projector_div`
-are adapted from the corresponding Hermitian projector lemmas in
-`TauCeti.LinearAlgebra.Projectivization.HermitianProjector`.
+The affine-chart lemmas {forward}`Projectivization.projector_apply_self_eq_zero_iff`,
+{forward}`Projectivization.image_projector_affineOpen` and
+{forward}`Projectivization.affineChart_eq_projector_div` are adapted from the corresponding
+Hermitian projector lemmas in
+{module -checked}`TauCeti.LinearAlgebra.Projectivization.HermitianProjector`.
 -/
 
 public section
@@ -91,9 +98,9 @@ namespace TauCeti
 
 variable {ι K : Type*} [Fintype ι] [Field K]
 
-/-- The rank-one projector `x xᵀ / (xᵀ x)` of a vector `x : ι → K`. When `xᵀ x ≠ 0` it is the
-orthogonal projector onto the line spanned by `x`; when `xᵀ x = 0`, for instance for `x = 0`, it
-is the zero matrix. -/
+/-- The rank-one projector $`x x^T / (x^T x)` of a vector $`x : \iota \to K`. When $`x^T x \ne 0` it
+is the orthogonal projector onto the line spanned by {lean}`x`; when $`x^T x = 0`, for instance for
+$`x = 0`, it is the zero matrix. -/
 def rankOneProjector (x : ι → K) : Matrix ι ι K :=
   (x ⬝ᵥ x)⁻¹ • vecMulVec x x
 
@@ -127,9 +134,9 @@ theorem isSymm_rankOneProjector (x : ι → K) : (rankOneProjector x).IsSymm := 
   simp [IsSymm, rankOneProjector, transpose_smul, transpose_vecMulVec]
 
 variable (ι K) in
-/-- The *projector locus*: the symmetric idempotent matrices of trace one. Over an ordered field
+/-- The _projector locus_: the symmetric idempotent matrices of trace one. Over an ordered field
 these are exactly the rank-one projectors of nonzero vectors
-(`Projectivization.range_projector`). -/
+({forward}`Projectivization.range_projector`). -/
 def projectorLocus : Set (Matrix ι ι K) :=
   {A | A.IsSymm ∧ IsIdempotentElem A ∧ A.trace = 1}
 
@@ -138,7 +145,7 @@ theorem mem_projectorLocus {A : Matrix ι ι K} :
     A ∈ projectorLocus ι K ↔ A.IsSymm ∧ IsIdempotentElem A ∧ A.trace = 1 :=
   Iff.rfl
 
-/-- The rank-one projector of a vector `x` with `xᵀ x ≠ 0` fixes `x`. -/
+/-- The rank-one projector of a vector {lean}`x` with $`x^T x \ne 0` fixes {lean}`x`. -/
 theorem rankOneProjector_mulVec_self {x : ι → K} (hx : x ⬝ᵥ x ≠ 0) :
     rankOneProjector x *ᵥ x = x := by
   rw [rankOneProjector_mulVec, div_self hx, one_smul]
@@ -154,7 +161,7 @@ theorem trace_rankOneProjector {x : ι → K} (hx : x ⬝ᵥ x ≠ 0) :
     (rankOneProjector x).trace = 1 := by
   rw [rankOneProjector, trace_smul, trace_vecMulVec, smul_eq_mul, inv_mul_cancel₀ hx]
 
-/-- The rank-one projector of a vector `x` with `xᵀ x ≠ 0` has rank one. -/
+/-- The rank-one projector of a vector {lean}`x` with $`x^T x \ne 0` has rank one. -/
 theorem rank_rankOneProjector {x : ι → K} (hx : x ⬝ᵥ x ≠ 0) : (rankOneProjector x).rank = 1 := by
   obtain ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
     by_contra! h
@@ -170,8 +177,8 @@ theorem rankOneProjector_mul_rankOneProjector_eq_zero_of_dotProduct_eq_zero {x y
   rw [rankOneProjector_def, rankOneProjector_def, smul_mul_smul, vecMulVec_mul_vecMulVec, h,
     zero_smul, vecMulVec_zero, smul_zero]
 
-/-- A vector `x` with `xᵀ x ≠ 0` has the same rank-one projector as `y` if and only if `x` and
-`y` span the same line. -/
+/-- A vector {lean}`x` with $`x^T x \ne 0` has the same rank-one projector as {lean}`y` if and only
+if {lean}`x` and {lean}`y` span the same line. -/
 theorem rankOneProjector_eq_rankOneProjector_iff {x y : ι → K} (hx : x ⬝ᵥ x ≠ 0) :
     rankOneProjector x = rankOneProjector y ↔ ∃ c : K, c • y = x := by
   refine ⟨fun h ↦ ⟨(y ⬝ᵥ x) / (y ⬝ᵥ y), ?_⟩, ?_⟩
@@ -179,7 +186,7 @@ theorem rankOneProjector_eq_rankOneProjector_iff {x y : ι → K} (hx : x ⬝ᵥ
   · rintro ⟨c, rfl⟩
     exact rankOneProjector_smul (by rintro rfl; simp at hx) y
 
-/-- The rank-one projector of a vector with `xᵀ x ≠ 0` lies in the projector locus. -/
+/-- The rank-one projector of a vector with $`x^T x \ne 0` lies in the projector locus. -/
 theorem rankOneProjector_mem_projectorLocus {x : ι → K} (hx : x ⬝ᵥ x ≠ 0) :
     rankOneProjector x ∈ projectorLocus ι K :=
   ⟨isSymm_rankOneProjector x, isIdempotentElem_rankOneProjector x, trace_rankOneProjector hx⟩
@@ -226,8 +233,8 @@ open TauCeti
 
 variable {ι K : Type*} [Fintype ι] [Field K]
 
-/-- The rank-one projector of a line of `ι → K`: the matrix `x xᵀ / (xᵀ x)` for any nonzero
-vector `x` spanning the line. -/
+/-- The rank-one projector of a line of $`\iota \to K`: the matrix $`x x^T / (x^T x)` for any
+nonzero vector $`x` spanning the line. -/
 def projector (p : ℙ K (ι → K)) : Matrix ι ι K :=
   p.lift (fun x ↦ rankOneProjector x.val) fun x y c h ↦ by
     rw [h, rankOneProjector_smul]
@@ -238,7 +245,7 @@ def projector (p : ℙ K (ι → K)) : Matrix ι ι K :=
 theorem projector_mk (x : ι → K) (hx : x ≠ 0) : projector (mk K x hx) = rankOneProjector x :=
   Projectivization.lift_mk _ _ x hx
 
-/-- Over a subsingleton coordinate type, every entry of `projector p` equals `1`. -/
+/-- Over a subsingleton coordinate type, every entry of {lean}`projector p` equals $`1`. -/
 @[simp]
 theorem projector_apply_eq_one [Subsingleton ι] (p : ℙ K (ι → K)) (i j : ι) :
     projector p i j = 1 := by
@@ -260,8 +267,8 @@ theorem projector_mem_projectorLocus (p : ℙ K (ι → K)) : projector p ∈ pr
   induction p using ind with
   | h x hx => exact rankOneProjector_mem_projectorLocus (dotProduct_self_eq_zero.not.mpr hx)
 
-/-- Over an ordered field the projector map is injective: distinct lines of `ι → K` have distinct
-projectors. -/
+/-- Over an ordered field the projector map is injective: distinct lines of $`\iota \to K` have
+distinct projectors. -/
 theorem projector_injective : Function.Injective (projector : ℙ K (ι → K) → Matrix ι ι K) := by
   intro p q h
   induction p using ind with | h x hx =>
@@ -285,15 +292,16 @@ theorem range_projector :
   obtain ⟨x, hx, rfl⟩ := exists_rankOneProjector_eq_of_mem_projectorLocus hA
   exact ⟨mk K x hx, projector_mk x hx⟩
 
-/-- Over an ordered field the `i`-th diagonal entry of the projector of a line, `x_i² / ‖x‖²`,
-vanishes exactly when the line lies outside the standard affine open `{x_i ≠ 0}`. -/
+/-- Over an ordered field the {lean}`i`-th diagonal entry of the projector of a line,
+$`x_i^2 / \|x\|^2`, vanishes exactly when the line lies outside the standard affine open
+$`\{x_i \ne 0\}`. -/
 @[simp]
 theorem projector_apply_self_eq_zero_iff {p : ℙ K (ι → K)} {i : ι} :
     projector p i i = 0 ↔ p ∉ affineOpen i := by
   induction p using ind with
   | h x hx => simp [rankOneProjector_apply, dotProduct_self_eq_zero.not.mpr hx]
 
-/-- Over an ordered field the diagonal entries `x_i² / ‖x‖²` of the projector of a line are
+/-- Over an ordered field the diagonal entries $`x_i^2 / \|x\|^2` of the projector of a line are
 nonnegative. -/
 theorem projector_apply_self_nonneg (p : ℙ K (ι → K)) (i : ι) : 0 ≤ projector p i i := by
   induction p using ind with
@@ -301,15 +309,15 @@ theorem projector_apply_self_nonneg (p : ℙ K (ι → K)) (i : ι) : 0 ≤ proj
     rw [projector_mk, rankOneProjector_apply]
     exact div_nonneg (mul_self_nonneg _) (dotProduct_self_nonneg x)
 
-/-- Over an ordered field the `i`-th diagonal entry `x_i² / ‖x‖²` of the projector of a line is
-positive exactly when the line lies in the standard affine open `{x_i ≠ 0}`. -/
+/-- Over an ordered field the {lean}`i`-th diagonal entry $`x_i^2 / \|x\|^2` of the projector of a
+line is positive exactly when the line lies in the standard affine open $`\{x_i \ne 0\}`. -/
 @[simp]
 theorem projector_apply_self_pos_iff {p : ℙ K (ι → K)} {i : ι} :
     0 < projector p i i ↔ p ∈ affineOpen i := by
   rw [(projector_apply_self_nonneg p i).lt_iff_ne', Ne, projector_apply_self_eq_zero_iff, not_not]
 
-/-- Over an ordered field the projector map sends the standard affine open `{x_i ≠ 0}` onto the
-matrices of the projector locus with nonzero `i`-th diagonal entry. -/
+/-- Over an ordered field the projector map sends the standard affine open $`\{x_i \ne 0\}` onto the
+matrices of the projector locus with nonzero {lean}`i`-th diagonal entry. -/
 theorem image_projector_affineOpen (i : ι) :
     projector '' affineOpen i = projectorLocus ι K ∩ {A | A i i ≠ 0} := by
   ext A
@@ -320,10 +328,10 @@ theorem image_projector_affineOpen (i : ι) :
     obtain ⟨p, rfl⟩ := range_projector.symm.subset hA
     exact ⟨p, not_not.mp (mt projector_apply_self_eq_zero_iff.mpr hAi), rfl⟩
 
-/-- **The standard affine charts in the projector model.** Over an ordered field the standard
-affine chart at `i` reads the coordinates of a line off its projector `A`: the `k`-th coordinate is
-the ratio `A (i.succAbove k) i / A i i` of two entries of the `i`-th column. Outside the chart
-domain both sides are `0`. -/
+/-- *The standard affine charts in the projector model.* Over an ordered field the standard affine
+chart at {lean}`i` reads the coordinates of a line off its projector $`A`: the $`k`-th coordinate is
+the ratio $`A(\operatorname{succAbove}(i, k), i) / A(i, i)` of two entries of the {lean}`i`-th
+column. Outside the chart domain both sides are $`0`. -/
 theorem affineChart_eq_projector_div {n : ℕ} (i : Fin (n + 1)) (p : ℙ K (Fin (n + 1) → K)) :
     affineChart i p = fun k ↦ projector p (i.succAbove k) i / projector p i i := by
   induction p using ind with
@@ -335,8 +343,8 @@ theorem affineChart_eq_projector_div {n : ℕ} (i : Fin (n + 1)) (p : ℙ K (Fin
     · simp [hi]
     · field_simp
 
-/-- The projector of a real line is the outer product `x xᵀ` of some vector `x` with
-`x ⬝ᵥ x = 1`. -/
+/-- The projector of a real line is the outer product $`x x^T` of some vector $`x` with
+$`x \cdot x = 1`. -/
 theorem exists_projector_eq_vecMulVec (p : ℙ ℝ (ι → ℝ)) :
     ∃ x : ι → ℝ, x ⬝ᵥ x = 1 ∧ projector p = Matrix.vecMulVec x x := by
   induction p using Projectivization.ind with | h v hv => ?_

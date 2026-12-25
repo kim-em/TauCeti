@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Topology.Compactification.OnePoint.MultipleTransitivity
 import TauCeti.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Triple transitivity of `GL(2, K)` on the projective line in column coordinates
+# Triple transitivity of $`\operatorname{GL}(2, K)` on the projective line in column coordinates
 
-Let `K` be a field. Write the points of the projective line `ℙ K (Fin 2 → K)` in column
-coordinates: `x = [1 : x]` for `x : K`, `0 = [1 : 0]` and `∞ = [0 : 1]`, with `GL(2, K)` acting by
-left multiplication on columns. Transporting the sharp triple transitivity of Möbius
-transformations on `OnePoint K` along Mathlib's identification `OnePoint.equivProjectivization`,
-this file shows that `GL(2, K)` carries any three pairwise distinct points of the projective line
-to `0`, `∞`, `1`, that it acts `3`-transitively, and that the stabilizer of an ordered triple of
-pairwise distinct points is the centre of `GL(2, K)`.
+Let $`K` be a field. Write the points of the projective line
+$`\mathbb{P}(\operatorname{Fin}(2) \to K)`, the {name}`Projectivization` of
+$`\operatorname{Fin}(2) \to K` over $`K` in column coordinates: $`x = [1 : x]` for $`x : K`,
+$`0 = [1 : 0]` and $`\infty = [0 : 1]`, with $`\operatorname{GL}(2, K)` acting by left
+multiplication on columns. Transporting the sharp triple transitivity of Möbius transformations on
+{forward_lean}`OnePoint K` along Mathlib's identification {name}`OnePoint.equivProjectivization`,
+this file shows that $`\operatorname{GL}(2, K)` carries any three pairwise distinct points of the
+projective line to $`0`, $`\infty`, $`1`, that it acts $`3`-transitively, and that the stabilizer of
+an ordered triple of pairwise distinct points is the centre of $`\operatorname{GL}(2, K)`.
 
 ## Main results
 
-* `Projectivization.exists_smul_eq_zero_infty_one`: three pairwise distinct points are carried to
-  `0`, `∞`, `1`, and `Projectivization.exists_smul_eq_zero_infty_one_of_injective`: the same for
-  three entries of an injective family.
-* `Projectivization.instIsMultiplyPretransitiveGLThree`: `GL(2, K)` acts `3`-transitively on the
-  projective line.
-* `Projectivization.stabilizer_eq_center`: the stabilizer of an ordered triple of pairwise
-  distinct points is the centre of `GL(2, K)`.
+* {forward}`Projectivization.exists_smul_eq_zero_infty_one`: three pairwise distinct points are
+  carried to $`0`, $`\infty`, $`1`, and
+  {forward}`Projectivization.exists_smul_eq_zero_infty_one_of_injective`: the same for three entries
+  of an injective family.
+* {forward}`Projectivization.instIsMultiplyPretransitiveGLThree`: $`\operatorname{GL}(2, K)` acts
+  $`3`-transitively on the projective line.
+* {forward}`Projectivization.stabilizer_eq_center`: the stabilizer of an ordered triple of pairwise
+  distinct points is the centre of $`\operatorname{GL}(2, K)`.
 -/
 
 public section
@@ -39,7 +45,7 @@ namespace Projectivization
 
 variable {K : Type*} [Field K]
 
-/-- **`GL(2, K)` carries three pairwise distinct points to `0`, `∞`, `1`.** -/
+/-- *$`\operatorname{GL}(2, K)` carries three pairwise distinct points to $`0`, $`\infty`, $`1`.* -/
 theorem exists_smul_eq_zero_infty_one {a b c : ℙ K (Fin 2 → K)} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) :
     ∃ g : GL (Fin 2) K, g • a = mk K ![1, 0] (by simp) ∧ g • b = mk K ![0, 1] (by simp) ∧
@@ -55,9 +61,10 @@ theorem exists_smul_eq_zero_infty_one {a b c : ℙ K (Fin 2 → K)} (hab : a ≠
   exact ⟨h⁻¹, by simpa [e] using key a ∞ hinf, by simpa [e] using key b _ h0,
     by simpa [e] using key c _ h1⟩
 
-/-- **`GL(2, K)` carries three entries of an injective family to `0`, `∞`, `1`.** For an injective
-family `s` and pairwise distinct indices `i`, `j`, `k`, some invertible matrix carries `s i`, `s j`,
-`s k` to `0`, `∞`, `1`. The distinctness of numeral indices is discharged by `decide`. -/
+/-- *$`\operatorname{GL}(2, K)` carries three entries of an injective family to $`0`, $`\infty`,
+$`1`.* For an injective family {lean}`s` and pairwise distinct indices {lean}`i`, {lean}`j`,
+{lean}`k`, some invertible matrix carries {lean}`s i`, {lean}`s j`, {lean}`s k` to $`0`, $`\infty`,
+$`1`. The distinctness of numeral indices is discharged by {name}`decide`. -/
 theorem exists_smul_eq_zero_infty_one_of_injective {ι : Type*} {s : ι → ℙ K (Fin 2 → K)}
     (hs : Injective s) (i j k : ι) (hij : i ≠ j := by decide) (hik : i ≠ k := by decide)
     (hjk : j ≠ k := by decide) :
@@ -65,8 +72,8 @@ theorem exists_smul_eq_zero_infty_one_of_injective {ι : Type*} {s : ι → ℙ 
       g • s k = mk K ![1, 1] (by simp) :=
   exists_smul_eq_zero_infty_one (hs.ne hij) (hs.ne hik) (hs.ne hjk)
 
-/-- **`GL(2, K)` acts `3`-transitively on the projective line**: any ordered triple of pairwise
-distinct points is carried to any other by an invertible matrix. -/
+/-- *$`\operatorname{GL}(2, K)` acts $`3`-transitively on the projective line*: any ordered triple
+of pairwise distinct points is carried to any other by an invertible matrix. -/
 instance instIsMultiplyPretransitiveGLThree :
     MulAction.IsMultiplyPretransitive (GL (Fin 2) K) (ℙ K (Fin 2 → K)) 3 where
   exists_smul_eq a b := by
@@ -80,7 +87,7 @@ instance instIsMultiplyPretransitiveGLThree :
     · exact ha.2.1.trans hb.2.1.symm
     · exact ha.2.2.trans hb.2.2.symm
 
-/-- **The stabilizer of three distinct points is the centre**: an invertible matrix fixes an
+/-- *The stabilizer of three distinct points is the centre*: an invertible matrix fixes an
 ordered triple of pairwise distinct points of the projective line exactly when it is scalar. -/
 theorem stabilizer_eq_center (p : Fin 3 ↪ ℙ K (Fin 2 → K)) :
     MulAction.stabilizer (GL (Fin 2) K) p = Subgroup.center (GL (Fin 2) K) := by

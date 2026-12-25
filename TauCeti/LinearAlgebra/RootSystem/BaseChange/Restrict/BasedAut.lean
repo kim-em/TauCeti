@@ -8,21 +8,25 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Base.Basic
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Hom
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.BasedAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based automorphisms under scalar restriction
 
-This file proves that an automorphism of a balanced root pairing `P` is based for a base `b` if
-and only if its scalar restriction to `P.restrictScalars' K` is based for `b.restrictScalars' K`.
+This file proves that an automorphism of a balanced root pairing $`P` is based for a base $`b` if
+and only if its scalar restriction to {name}`RootPairing.restrictScalars'` of $`P` to $`K` is based
+for {name}`RootPairing.Base.restrictScalars'` of $`b` to $`K`.
 
 ## Main results
 
-* `RootPairing.Base.mem_basedAut_restrictScalars'_iff`: an automorphism is based if and only if
-  its scalar restriction is based.
+* {forward}`RootPairing.Base.mem_basedAut_restrictScalars'_iff`: an automorphism is based if and
+  only if its scalar restriction is based.
 
 ## References
 
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §§1, 6.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §§1, 6.
 -/
 
 public section
@@ -34,8 +38,8 @@ variable {ι L M N : Type*} [Field L] [AddCommGroup M] [AddCommGroup N] [Module 
   [Module K M] [Module K N] [IsScalarTower K L M] [IsScalarTower K L N]
   [P.IsBalanced] [P.IsValuedIn K] (b : P.Base)
 
-/-- An automorphism of `P` is based for `b` if and only if its restriction to
-`P.restrictScalars' K` is based for `b.restrictScalars' K`. -/
+/-- An automorphism of {lean}`P` is based for {lean}`b` if and only if its restriction to
+{lean}`P.restrictScalars' K` is based for {lean}`b.restrictScalars' K`. -/
 theorem mem_basedAut_restrictScalars'_iff {g : P.Aut} :
     Equiv.restrictScalars'Hom P K g ∈ (b.restrictScalars' K).basedAut ↔ g ∈ b.basedAut := by
   simp only [Base.mem_basedAut_iff, Base.support_restrictScalars',

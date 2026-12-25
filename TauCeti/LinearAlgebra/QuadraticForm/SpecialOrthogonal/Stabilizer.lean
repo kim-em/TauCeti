@@ -7,16 +7,20 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last-vector stabilizer in a special orthogonal group
 
-Let `Q` be a quadratic form on a finite free module `M`. Extending an element of `SO(Q)` by the
-identity on a rank-one summand embeds it into `SO(Q.prod QuadraticMap.sq)`. If two acts regularly on
-the base ring, its image is exactly the stabilizer of the last basis vector `(0, 1)`.
+Let $`Q` be a quadratic form on a finite free module $`M`. Extending an element of
+$`\operatorname{SO}(Q)` by the identity on a rank-one summand embeds it into $`\operatorname{SO}` of
+{name}`QuadraticMap.prod` of $`Q` and {name}`QuadraticMap.sq`. If two acts regularly on the base
+ring, its image is exactly the stabilizer of the last basis vector $`(0, 1)`.
 
 The inverse map restricts a stabilizer element to the first summand. Orthogonality and fixation of
-`(0, 1)` force that summand to be preserved: polarizing the image of `(m, 0)` against `(0, 1)`
+$`(0, 1)` force that summand to be preserved: polarizing the image of $`(m, 0)` against $`(0, 1)`
 shows that twice its last coordinate vanishes. The determinant-one condition then descends because
 the original map is the product of its restriction with the identity of the last summand.
 
@@ -26,13 +30,14 @@ transformation.
 
 ## Main definitions
 
-* `specialOrthogonalGroupProdLastInclusion`: extend a special orthogonal transformation by the
-  identity on the square line.
-* `specialOrthogonalGroupProdLastInclusionToStabilizer`: the same extension, codrestricted to the
-  last-vector stabilizer.
-* `specialOrthogonalGroupProdLastStabilizer`: the subgroup fixing `(0, 1)`.
-* `specialOrthogonalGroupEquivProdLastStabilizer`: the extension-restriction equivalence between
-  `SO(Q)` and that stabilizer.
+* {forward (full := QuadraticMap.specialOrthogonalGroupProdLastInclusion)}`specialOrthogonalGroupProdLastInclusion`:
+  extend a special orthogonal transformation by the identity on the square line.
+* {forward (full := QuadraticMap.specialOrthogonalGroupProdLastInclusionToStabilizer)}`specialOrthogonalGroupProdLastInclusionToStabilizer`:
+  the same extension, codrestricted to the last-vector stabilizer.
+* {forward (full := QuadraticMap.specialOrthogonalGroupProdLastStabilizer)}`specialOrthogonalGroupProdLastStabilizer`:
+  the subgroup fixing $`(0, 1)`.
+* {forward (full := QuadraticMap.specialOrthogonalGroupEquivProdLastStabilizer)}`specialOrthogonalGroupEquivProdLastStabilizer`:
+  the extension-restriction equivalence between $`\operatorname{SO}(Q)` and that stabilizer.
 -/
 
 public section
@@ -82,8 +87,8 @@ theorem specialOrthogonalGroupProdLastInclusion_injective (Q : QuadraticForm R M
       (((k : (M × R) ≃ₗ[R] (M × R)) (m, 0)).1)) h
   simpa using h'
 
-/-- The stabilizer of the last basis vector `(0, 1)` in the special orthogonal group of
-`Q.prod QuadraticMap.sq`. -/
+/-- The stabilizer of the last basis vector $`(0, 1)` in the special orthogonal group of
+{lean}`Q.prod QuadraticMap.sq`. -/
 def specialOrthogonalGroupProdLastStabilizer (Q : QuadraticForm R M) :
     Subgroup (specialOrthogonalGroup
       (Q.prod (QuadraticMap.sq (R := R) (A := R)))) :=
@@ -92,7 +97,7 @@ def specialOrthogonalGroupProdLastStabilizer (Q : QuadraticForm R M) :
     ((0 : M), (1 : R))
 
 /-- Membership in the last-vector stabilizer means exactly that the underlying linear
-transformation fixes `(0, 1)`. -/
+transformation fixes $`(0, 1)`. -/
 @[simp]
 theorem mem_specialOrthogonalGroupProdLastStabilizer_iff
     (Q : QuadraticForm R M)
@@ -237,11 +242,11 @@ private def specialOrthogonalProdLastRestriction
     change (g.val.val (h.val.val (m, 0))).1 = (g.val.val ((h.val.val (m, 0)).1, 0)).1
     rw [hpair]
 
-/-- Extension by the identity identifies `SO(Q)` with the last-vector stabilizer in
-`SO(Q.prod QuadraticMap.sq)`.
+/-- Extension by the identity identifies $`\operatorname{SO}(Q)` with the last-vector stabilizer in
+$`\operatorname{SO}` of {name}`QuadraticMap.prod` of $`Q` and {name}`QuadraticMap.sq`.
 
-The inverse sends a stabilizer element `g` to its restriction `m ↦ (g (m, 0)).1`. Regularity of
-`2` ensures that fixation of `(0, 1)` forces `g` to preserve the first summand. -/
+The inverse sends a stabilizer element $`g` to its restriction $`m \mapsto (g(m, 0))_1`. Regularity
+of $`2` ensures that fixation of $`(0, 1)` forces $`g` to preserve the first summand. -/
 def specialOrthogonalGroupEquivProdLastStabilizer
     (Q : QuadraticForm R M) (h2 : IsRegular (2 : R))
     [Module.Free R M] [Module.Finite R M] :
@@ -265,7 +270,7 @@ def specialOrthogonalGroupEquivProdLastStabilizer
         (specialOrthogonalProdLast_eq_prodCongr_restriction Q h2 g)
       simpa [specialOrthogonalProdLastRestriction] using h.symm)
 
-/-- The stabilizer equivalence sends `f` to its extension by the identity. -/
+/-- The stabilizer equivalence sends {lean}`f` to its extension by the identity. -/
 @[simp]
 theorem coe_specialOrthogonalGroupEquivProdLastStabilizer_apply
     (Q : QuadraticForm R M) (h2 : IsRegular (2 : R))

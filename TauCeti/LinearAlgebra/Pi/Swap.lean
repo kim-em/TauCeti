@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Logic.Equiv.Basic
 import Mathlib.Algebra.Group.Action.Defs
 
+set_option doc.verso true
+
 /-!
 # Coordinate transpositions
 
@@ -29,7 +31,7 @@ theorem comp_swap_eq_self_iff {ι α : Sort*} [DecidableEq ι] {x : ι → α} {
   simpa using congrFun h j
 
 /-- The difference between a vector and its transposition is the coordinate difference
-times `eᵢ - eⱼ`. -/
+times $`e_i - e_j`. -/
 theorem sub_comp_swap {ι R : Type*} [DecidableEq ι] [NonAssocRing R] (x : ι → R) (i j : ι) :
     x - x ∘ Equiv.swap i j = (x i - x j) • (Pi.single i 1 - Pi.single j 1) := by
   rcases eq_or_ne i j with rfl | hij

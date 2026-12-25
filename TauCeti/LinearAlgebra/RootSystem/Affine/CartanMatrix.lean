@@ -11,106 +11,120 @@ public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 import TauCeti.LinearAlgebra.RootSystem.HomInvariance
 import TauCeti.LinearAlgebra.RootSystem.IsValuedIn
 import TauCeti.LinearAlgebra.RootSystem.Isomorphism.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The untwisted affine Cartan matrix of a base
 
-Let `b` be a base of a finite crystallographic root pairing `P`, with simple roots `αᵢ` and highest
-root `θ` (`RootPairing.Base.highestRoot`; when `P` is not reduced and irreducible this is only a
-root of maximal height, and the construction below is the affine Cartan matrix only in the reduced
-irreducible case). Adjoining the *affine simple root* `α₀ = -θ`, with
-coroot `α₀^∨ = -θ^∨`, to the simple roots gives the *untwisted affine Cartan matrix*
-`A = (⟨αₖ, αₗ^∨⟩)` indexed by `Option b.support`, where `none` is the affine node `0`:
+Let $`b` be a base of a finite crystallographic root pairing $`P`, with simple roots $`\alpha_i` and
+highest root $`\theta` ({name}`RootPairing.Base.highestRoot`; when $`P` is not reduced and
+irreducible this is only a root of maximal height, and the construction below is the affine Cartan
+matrix only in the reduced irreducible case). Adjoining the _affine simple root_
+$`\alpha_0 = -\theta`, with coroot $`\alpha_0^\vee = -\theta^\vee`, to the simple roots gives the
+_untwisted affine Cartan matrix_ $`A = (\langle \alpha_k, \alpha_l^\vee \rangle)` indexed by
+{name}`Option` of the {name}`RootPairing.Base.support` of $`b`, where {name}`none` is the affine
+node $`0`:
 
-* `A 0 0 = 2`, `A 0 j = -⟨θ, αⱼ^∨⟩`, `A i 0 = -⟨αᵢ, θ^∨⟩`, and `A i j = ⟨αᵢ, αⱼ^∨⟩` is the finite
-  Cartan matrix `RootPairing.Base.cartanMatrix`.
+* $`A(0, 0) = 2`, $`A(0, j) = -\langle \theta, \alpha_j^\vee \rangle`,
+  $`A(i, 0) = -\langle \alpha_i, \theta^\vee \rangle`, and
+  $`A(i, j) = \langle \alpha_i, \alpha_j^\vee \rangle` is the finite Cartan matrix
+  {name}`RootPairing.Base.cartanMatrix`.
 
 This is the matrix of the extended Dynkin diagram; it governs the affine Weyl group, whose simple
-reflections are the reflections in the walls of the fundamental alcove, and the walls of the
-alcove `{x | αᵢ(x) > 0, θ(x) < 1}` are the zero sets of the affine functions `αᵢ` and `1 - θ`.
+reflections are the reflections in the walls of the fundamental alcove, and the walls of the alcove
+$`\{x \mid \alpha_i(x) > 0, \theta(x) < 1\}` are the zero sets of the affine functions $`\alpha_i`
+and $`1 - \theta`.
 
-Writing `θ = ∑ mᵢ αᵢ` and setting `m₀ = 1`, the *marks* `mₖ` (`RootPairing.Base.affineMarks`)
-satisfy `∑ₖ mₖ αₖ = 0` with `α₀ = -θ`. This is the finite projection of the affine *null-root
-relation*: in an affine realization `α₀ = δ - θ`, the null root `δ = ∑ₖ mₖ αₖ` pairs to zero with
-every coroot. This file proves that `A` is a generalized Cartan matrix (diagonal `2`, nonpositive
-off-diagonal entries, symmetric zero pattern) and that it is singular. For a root system its left
-kernel is exactly the line spanned by the marks, so `A` has corank one, and the marks are positive
-when the root system is reduced and irreducible. The nodes with mark `1` are the *special nodes*
-(`RootPairing.Base.specialNodes`), among them the affine node.
+Writing $`\theta = \sum m_i \alpha_i` and setting $`m_0 = 1`, the _marks_ $`m_k`
+({forward}`RootPairing.Base.affineMarks`) satisfy $`\sum_k m_k \alpha_k = 0` with
+$`\alpha_0 = -\theta`. This is the finite projection of the affine *null-root relation*: in an
+affine realization $`\alpha_0 = \delta - \theta`, the null root $`\delta = \sum_k m_k \alpha_k`
+pairs to zero with every coroot. This file proves that $`A` is a generalized Cartan matrix (diagonal
+$`2`, nonpositive off-diagonal entries, symmetric zero pattern) and that it is singular. For a root
+system its left kernel is exactly the line spanned by the marks, so $`A` has corank one, and the
+marks are positive when the root system is reduced and irreducible. The nodes with mark $`1` are the
+_special nodes_ ({forward}`RootPairing.Base.specialNodes`), among them the affine node.
 
-A *symmetry* of `A` is a permutation `σ` of the nodes with `A (σ k) (σ l) = A k l`, an element of
-`TauCeti.matrixSymmetryGroup A`; these are the automorphisms of the extended Dynkin diagram, and
-they may move the affine node. Such a `σ` carries the left null vector `m` to the left null vector
-`m ∘ σ`, which is therefore `c • m` for a scalar `c`. Summing over the nodes, `∑ₖ mₖ` is
-`ht(θ) + 1` (`RootPairing.Base.sum_affineMarks`), which is positive, and it is unchanged by `σ`,
-so `c = 1`: every symmetry of `A` preserves the marks, and hence permutes the special nodes. In
+A _symmetry_ of $`A` is a permutation $`\sigma` of the nodes with
+$`A(\sigma(k), \sigma(l)) = A(k, l)`, an element of {forward_lean}`TauCeti.matrixSymmetryGroup A`;
+these are the automorphisms of the extended Dynkin diagram, and they may move the affine node. Such
+a $`\sigma` carries the left null vector $`m` to the left null vector $`m \circ \sigma`, which is
+therefore $`c \cdot m` for a scalar $`c`. Summing over the nodes, $`\sum_k m_k` is $`ht(\theta) + 1`
+({forward}`RootPairing.Base.sum_affineMarks`), which is positive, and it is unchanged by $`\sigma`,
+so $`c = 1`: every symmetry of $`A` preserves the marks, and hence permutes the special nodes. In
 particular a symmetry sends the affine node to a special node. Classically, the stabilizer of the
-fundamental alcove in the extended affine Weyl group acts simply transitively on the special
-nodes, so composing with one of its elements turns any symmetry of `A` into one fixing the affine
-node, that is, into a symmetry of the finite Dynkin diagram.
+fundamental alcove in the extended affine Weyl group acts simply transitively on the special nodes,
+so composing with one of its elements turns any symmetry of $`A` into one fixing the affine node,
+that is, into a symmetry of the finite Dynkin diagram.
 
-Conversely, every symmetry `τ` of the finite Cartan matrix extends to a symmetry of `A` fixing the
-affine node. The symmetries of the finite Cartan matrix are the automorphisms of the based root
+Conversely, every symmetry $`\tau` of the finite Cartan matrix extends to a symmetry of $`A` fixing
+the affine node. The symmetries of the finite Cartan matrix are the automorphisms of the based root
 system as a diagram: permutations of the simple roots preserving every oriented Cartan integer,
-hence the root lengths, without reference to a weight lattice. Since a root system is determined
-by its Cartan matrix (Mathlib's `RootPairing.Base.equivOfCartanMatrixEq`), `τ` lifts to an
-automorphism of the root system permuting the simple roots as `τ` does. Such an automorphism
+hence the root lengths, without reference to a weight lattice. Since a root system is determined by
+its Cartan matrix (Mathlib's {name}`RootPairing.Base.equivOfCartanMatrixEq`), $`\tau` lifts to an
+automorphism of the root system permuting the simple roots as $`\tau` does. Such an automorphism
 preserves heights, so it fixes the highest root, the only root of maximal height, and with it every
-Cartan integer `⟨θ, αⱼ^∨⟩` and `⟨αᵢ, θ^∨⟩` of the row and the column of the affine node. This
-needs the root system to be reduced and irreducible: for `A₁ × A₁` the swap of the two simple roots
-moves the only simple root joined to the affine node. Thus the stabilizer of the affine node in the
-symmetry group of `A` is identified with the symmetry group of the finite Cartan matrix, by
-restriction to the simple nodes and extension by fixing the affine node.
+Cartan integer $`\langle \theta, \alpha_j^\vee \rangle` and $`\langle \alpha_i, \theta^\vee \rangle`
+of the row and the column of the affine node. This needs the root system to be reduced and
+irreducible: for $`A_1 \times A_1` the swap of the two simple roots moves the only simple root
+joined to the affine node. Thus the stabilizer of the affine node in the symmetry group of $`A` is
+identified with the symmetry group of the finite Cartan matrix, by restriction to the simple nodes
+and extension by fixing the affine node.
 
 ## Main definitions
 
-* `RootPairing.Base.affineCartanMatrix`: the untwisted affine Cartan matrix.
-* `RootPairing.Base.affineSimpleRootIndex`: the root index of the simple root at each node, with
-  `α₀ = -θ` at the affine node.
-* `RootPairing.Base.affineMarks`: the marks, the coefficients of the null-root relation.
-* `RootPairing.Base.specialNodes`: the special nodes, those with mark `1`.
-* `RootPairing.Base.affineExtension`: the extension of the symmetries of the finite Cartan matrix
-  to symmetries of `A` fixing the affine node.
-* `RootPairing.Base.affineNodeStabilizerEquiv`: the stabilizer of the affine node in the symmetry
-  group of `A` is the symmetry group of the finite Cartan matrix.
+* {forward}`RootPairing.Base.affineCartanMatrix`: the untwisted affine Cartan matrix.
+* {forward}`RootPairing.Base.affineSimpleRootIndex`: the root index of the simple root at each node,
+  with $`\alpha_0 = -\theta` at the affine node.
+* {forward}`RootPairing.Base.affineMarks`: the marks, the coefficients of the null-root relation.
+* {forward}`RootPairing.Base.specialNodes`: the special nodes, those with mark $`1`.
+* {forward}`RootPairing.Base.affineExtension`: the extension of the symmetries of the finite Cartan
+  matrix to symmetries of $`A` fixing the affine node.
+* {forward}`RootPairing.Base.affineNodeStabilizerEquiv`: the stabilizer of the affine node in the
+  symmetry group of $`A` is the symmetry group of the finite Cartan matrix.
 
 ## Main results
 
-* `RootPairing.Base.affineCartanMatrix_apply`: `A k l = ⟨αₖ, αₗ^∨⟩` for the simple roots at the
-  nodes, with `α₀ = -θ`.
-* `RootPairing.Base.submatrix_affineCartanMatrix_some`: deleting the affine node recovers the
-  finite Cartan matrix.
-* `RootPairing.Base.affineCartanMatrix_apply_same`,
-  `RootPairing.Base.affineCartanMatrix_le_zero_of_ne` and
-  `RootPairing.Base.affineCartanMatrix_apply_eq_zero_iff_symm`: `A` is a generalized Cartan matrix.
-* `RootPairing.Base.root_highestRoot_eq_sum_affineMarks` and
-  `RootPairing.Base.affineMarks_some_eq_of_root_highestRoot_eq_sum`: the marks are the
+* {forward}`RootPairing.Base.affineCartanMatrix_apply`:
+  $`A(k, l) = \langle \alpha_k, \alpha_l^\vee \rangle` for the simple roots at the nodes, with
+  $`\alpha_0 = -\theta`.
+* {forward}`RootPairing.Base.submatrix_affineCartanMatrix_some`: deleting the affine node recovers
+  the finite Cartan matrix.
+* {forward}`RootPairing.Base.affineCartanMatrix_apply_same`,
+  {forward}`RootPairing.Base.affineCartanMatrix_le_zero_of_ne` and
+  {forward}`RootPairing.Base.affineCartanMatrix_apply_eq_zero_iff_symm`: $`A` is a generalized
+  Cartan matrix.
+* {forward}`RootPairing.Base.root_highestRoot_eq_sum_affineMarks` and
+  {forward}`RootPairing.Base.affineMarks_some_eq_of_root_highestRoot_eq_sum`: the marks are the
   coefficients of the highest root in the simple roots.
-* `RootPairing.Base.affineMarks_vecMul_affineCartanMatrix`: the marks are a left null vector of
-  `A`.
-* `RootPairing.Base.vecMul_affineCartanMatrix_eq_zero_iff`: for a root system, every left null
-  vector of `A` is a multiple of the marks.
-* `RootPairing.Base.det_affineCartanMatrix`: `A` is singular.
-* `RootPairing.Base.affineMarks_pos`: for a reduced irreducible root pairing, all marks are
+* {forward}`RootPairing.Base.affineMarks_vecMul_affineCartanMatrix`: the marks are a left null
+  vector of $`A`.
+* {forward}`RootPairing.Base.vecMul_affineCartanMatrix_eq_zero_iff`: for a root system, every left
+  null vector of $`A` is a multiple of the marks.
+* {forward}`RootPairing.Base.det_affineCartanMatrix`: $`A` is singular.
+* {forward}`RootPairing.Base.affineMarks_pos`: for a reduced irreducible root pairing, all marks are
   positive.
-* `RootPairing.Base.sum_affineMarks`: the marks sum to `ht(θ) + 1`.
-* `RootPairing.Base.affineMarks_apply_of_mem_matrixSymmetryGroup`: **for a root system, every
-  symmetry of `A` preserves the marks**, and `RootPairing.Base.apply_mem_specialNodes_iff`: it
-  permutes the special nodes.
-* `RootPairing.Base.pairingIn_highestRoot_apply_of_mem_matrixSymmetryGroup` and
-  `RootPairing.Base.pairingIn_apply_highestRoot_of_mem_matrixSymmetryGroup`: for a reduced
+* {forward}`RootPairing.Base.sum_affineMarks`: the marks sum to $`ht(\theta) + 1`.
+* {forward}`RootPairing.Base.affineMarks_apply_of_mem_matrixSymmetryGroup`: *for a root system,
+  every symmetry of $`A` preserves the marks*, and
+  {forward}`RootPairing.Base.apply_mem_specialNodes_iff`: it permutes the special nodes.
+* {forward}`RootPairing.Base.pairingIn_highestRoot_apply_of_mem_matrixSymmetryGroup` and
+  {forward}`RootPairing.Base.pairingIn_apply_highestRoot_of_mem_matrixSymmetryGroup`: for a reduced
   irreducible root system, a symmetry of the finite Cartan matrix preserves the Cartan integers
   involving the highest root, and
-  `RootPairing.Base.affineMarks_some_apply_of_mem_matrixSymmetryGroup`: it preserves the marks.
-* `RootPairing.Base.optionCongr_mem_matrixSymmetryGroup_affineCartanMatrix`: **a symmetry of the
-  finite Cartan matrix extends to a symmetry of `A` fixing the affine node**, and
-  `RootPairing.Base.range_affineExtension`: these are all the symmetries of `A` fixing it.
+  {forward}`RootPairing.Base.affineMarks_some_apply_of_mem_matrixSymmetryGroup`: it preserves the
+  marks.
+* {forward}`RootPairing.Base.optionCongr_mem_matrixSymmetryGroup_affineCartanMatrix`: *a symmetry of
+  the finite Cartan matrix extends to a symmetry of $`A` fixing the affine node*, and
+  {forward}`RootPairing.Base.range_affineExtension`: these are all the symmetries of $`A` fixing it.
 
 ## References
 
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, third edition, Cambridge University Press, 1990,
   §6.1 and Chapter 4 (Tables Aff 1).
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §4.3 and Plates I–IX.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §4.3 and Plates I–IX.
 -/
 
 public section
@@ -124,10 +138,11 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 /-! ### The marks -/
 
-/-- **The marks** of the affine Cartan matrix: `1` at the affine node and, at a simple root `αᵢ`,
-the coefficient of `αᵢ` in the expansion `θ = ∑ mᵢ αᵢ` of the highest root. These are the
-coefficients of the relation `∑ₖ mₖ αₖ = 0` with `α₀ = -θ`, the finite projection of the affine
-null-root relation `δ = ∑ₖ mₖ αₖ`. -/
+/-- *The marks* of the affine Cartan matrix: $`1` at the affine node and, at a simple root
+$`\alpha_i`, the coefficient of $`\alpha_i` in the expansion $`\theta = \sum m_i \alpha_i` of the
+highest root. These are the coefficients of the relation $`\sum_k m_k \alpha_k = 0` with
+$`\alpha_0 = -\theta`, the finite projection of the affine null-root relation
+$`\delta = \sum_k m_k \alpha_k`. -/
 noncomputable def affineMarks : Option b.support → ℤ
   | none => 1
   | some i => b.toWeightBasisInt.repr (P.rootSpanMem ℤ b.highestRoot) i
@@ -141,7 +156,7 @@ theorem root_highestRoot_eq_sum_affineMarks :
   have h := congrArg Subtype.val (b.toWeightBasisInt.sum_repr (P.rootSpanMem ℤ b.highestRoot))
   simpa [affineMarks, eq_comm] using h
 
-/-- The marks are the *only* coefficients expressing the highest root in the simple roots. -/
+/-- The marks are the _only_ coefficients expressing the highest root in the simple roots. -/
 theorem affineMarks_some_eq_of_root_highestRoot_eq_sum {f : b.support → ℤ}
     (hf : P.root b.highestRoot = ∑ i : b.support, f i • P.root i) (i : b.support) :
     b.affineMarks (some i) = f i := by
@@ -150,16 +165,16 @@ theorem affineMarks_some_eq_of_root_highestRoot_eq_sum {f : b.support → ℤ}
   rw [affineMarks, h, b.toWeightBasisInt.repr_sum_self]
 
 open scoped Classical in
-/-- The expansion `RootPairing.Base.root_highestRoot_eq_sum_affineMarks` as a sum over the simple
-roots indexed in `ι`, with the marks extended by zero off the base: the shape consumed by
-`RootPairing.Base.height_eq_sum`. -/
+/-- The expansion {name}`RootPairing.Base.root_highestRoot_eq_sum_affineMarks` as a sum over the
+simple roots indexed in {lean}`ι`, with the marks extended by zero off the base: the shape consumed
+by {name}`RootPairing.Base.height_eq_sum`. -/
 private theorem root_highestRoot_eq_sum_dite :
     P.root b.highestRoot = ∑ k ∈ b.support,
       (if h : k ∈ b.support then b.affineMarks (some ⟨k, h⟩) else 0) • P.root k := by
   rw [b.root_highestRoot_eq_sum_affineMarks, ← Finset.sum_coe_sort b.support]
   simp
 
-/-- **The sum of the marks** is one more than the height of the highest root. For a reduced
+/-- *The sum of the marks* is one more than the height of the highest root. For a reduced
 irreducible root system this is the Coxeter number. -/
 theorem sum_affineMarks : ∑ k, b.affineMarks k = b.height b.highestRoot + 1 := by
   classical
@@ -173,8 +188,8 @@ theorem sum_affineMarks_pos : 0 < ∑ k, b.affineMarks k := by
   rw [sum_affineMarks]
   omega
 
-/-- The **special nodes** of the affine Dynkin diagram: the nodes whose mark is `1`, that is, the
-affine node together with the simple roots whose coefficient in the highest root is `1`. -/
+/-- The *special nodes* of the affine Dynkin diagram: the nodes whose mark is $`1`, that is, the
+affine node together with the simple roots whose coefficient in the highest root is $`1`. -/
 def specialNodes : Set (Option b.support) :=
   {k | b.affineMarks k = 1}
 
@@ -186,8 +201,8 @@ theorem mem_specialNodes {k : Option b.support} : k ∈ b.specialNodes ↔ b.aff
 theorem none_mem_specialNodes : none ∈ b.specialNodes :=
   b.affineMarks_none
 
-/-- **The marks are positive** for a reduced irreducible crystallographic root pairing: the highest
-root has a positive coefficient along every simple root, and the affine node has mark `1`. -/
+/-- *The marks are positive* for a reduced irreducible crystallographic root pairing: the highest
+root has a positive coefficient along every simple root, and the affine node has mark $`1`. -/
 theorem affineMarks_pos [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
     (k : Option b.support) : 0 < b.affineMarks k := by
   rcases k with _ | i
@@ -200,9 +215,9 @@ theorem affineMarks_pos [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [P.IsI
 
 /-! ### The affine Cartan matrix -/
 
-/-- The root index of the simple root at a node of the affine Dynkin diagram: the simple root `αᵢ`
-at a node `i`, and the affine simple root `α₀ = -θ`, the root of index
-`P.reflectionPerm θ θ`, at the affine node. -/
+/-- The root index of the simple root at a node of the affine Dynkin diagram: the simple root
+$`\alpha_i` at a node $`i`, and the affine simple root $`\alpha_0 = -\theta`, the root of index
+$`\operatorname{reflectionPerm}_P(\theta, \theta)`, at the affine node. -/
 noncomputable def affineSimpleRootIndex : Option b.support → ι
   | none => P.reflectionPerm b.highestRoot b.highestRoot
   | some i => i
@@ -216,14 +231,15 @@ theorem affineSimpleRootIndex_some (i : b.support) : b.affineSimpleRootIndex (so
 
 variable [P.IsCrystallographic]
 
-/-- **The untwisted affine Cartan matrix** of a base `b`: the matrix `(⟨αₖ, αₗ^∨⟩)` of the simple
-roots together with the affine simple root `α₀ = -θ`, where `θ = b.highestRoot` and the affine
-node `0` is `none`.
+/-- *The untwisted affine Cartan matrix* of a base {lean}`b`: the matrix
+$`(\langle \alpha_k, \alpha_l^\vee \rangle)` of the simple roots together with the affine simple
+root $`\alpha_0 = -\theta`, where $`\theta` = {lean}`b.highestRoot` and the affine node $`0` is
+{name}`none`.
 
-For a reduced irreducible root pairing `θ` is the highest root and this is the untwisted affine
-Cartan matrix of the extended Dynkin diagram. For a reducible one `θ` is only a root of maximal
-height, lying in a single irreducible component, and the matrix adjoins one affine node to that
-component alone. -/
+For a reduced irreducible root pairing $`\theta` is the highest root and this is the untwisted
+affine Cartan matrix of the extended Dynkin diagram. For a reducible one $`\theta` is only a root of
+maximal height, lying in a single irreducible component, and the matrix adjoins one affine node to
+that component alone. -/
 noncomputable def affineCartanMatrix : Matrix (Option b.support) (Option b.support) ℤ :=
   .of fun
     | none, none => 2
@@ -250,15 +266,16 @@ theorem submatrix_affineCartanMatrix_some :
   ext i j
   simp [cartanMatrixIn_def]
 
-/-- The diagonal entries of the affine Cartan matrix are `2`. -/
+/-- The diagonal entries of the affine Cartan matrix are $`2`. -/
 @[simp]
 theorem affineCartanMatrix_apply_same (k : Option b.support) : b.affineCartanMatrix k k = 2 := by
   cases k with
   | none => rfl
   | some i => simp
 
-/-- **The affine Cartan matrix is the matrix of Cartan integers of the affine simple roots**:
-`A k l = ⟨αₖ, αₗ^∨⟩`, with `α₀ = -θ` at the affine node. -/
+/-- *The affine Cartan matrix is the matrix of Cartan integers of the affine simple roots*:
+$`A(k, l) = \langle \alpha_k, \alpha_l^\vee \rangle`, with $`\alpha_0 = -\theta` at the affine node.
+-/
 theorem affineCartanMatrix_apply (k l : Option b.support) :
     b.affineCartanMatrix k l =
       P.pairingIn ℤ (b.affineSimpleRootIndex k) (b.affineSimpleRootIndex l) := by
@@ -297,9 +314,10 @@ private theorem pairingIn_highestRoot_eq_sum_affineMarks (l : ι) :
       ∑ i : b.support, b.affineMarks (some i) * P.pairingIn ℤ i l :=
   pairingIn_eq_sum_of_root_eq_sum b.root_highestRoot_eq_sum_affineMarks l
 
-/-- **The null-root relation**: the marks are a left null vector of the affine Cartan matrix,
-since `∑ₖ mₖ αₖ = 0` with `α₀ = -θ`. In an affine realization, where `α₀ = δ - θ`, this says that
-the null root `δ = ∑ₖ mₖ αₖ` pairs to zero with every coroot. -/
+/-- *The null-root relation*: the marks are a left null vector of the affine Cartan matrix, since
+$`\sum_k m_k \alpha_k = 0` with $`\alpha_0 = -\theta`. In an affine realization, where
+$`\alpha_0 = \delta - \theta`, this says that the null root $`\delta = \sum_k m_k \alpha_k` pairs to
+zero with every coroot. -/
 @[simp]
 theorem affineMarks_vecMul_affineCartanMatrix :
     b.affineMarks ᵥ* b.affineCartanMatrix = 0 := by
@@ -312,16 +330,16 @@ theorem affineMarks_vecMul_affineCartanMatrix :
   · norm_num
   · simp
 
-/-- **The affine Cartan matrix is singular**: its marks are a nonzero left null vector. -/
+/-- *The affine Cartan matrix is singular*: its marks are a nonzero left null vector. -/
 @[simp]
 theorem det_affineCartanMatrix [DecidableEq ι] : b.affineCartanMatrix.det = 0 :=
   exists_vecMul_eq_zero_iff.mp
     ⟨b.affineMarks, fun h ↦ by simpa using congrFun h none,
       b.affineMarks_vecMul_affineCartanMatrix⟩
 
-/-- **The left kernel of the affine Cartan matrix is spanned by the marks**: for a root system, a
-vector `v` with `v ᵥ* A = 0` is `v 0` times the marks. Together with
-`RootPairing.Base.affineMarks_vecMul_affineCartanMatrix`, the affine Cartan matrix has corank
+/-- *The left kernel of the affine Cartan matrix is spanned by the marks*: for a root system, a
+vector {lean}`v` with $`v A = 0` is $`v(0)` times the marks. Together with
+{name}`RootPairing.Base.affineMarks_vecMul_affineCartanMatrix`, the affine Cartan matrix has corank
 one. -/
 theorem vecMul_affineCartanMatrix_eq_zero_iff [IsDomain R] [P.IsRootSystem]
     {v : Option b.support → ℤ} :
@@ -348,9 +366,10 @@ theorem vecMul_affineCartanMatrix_eq_zero_iff [IsDomain R] [P.IsRootSystem]
 
 /-! ### Symmetries of the affine Cartan matrix -/
 
-/-- **A symmetry of the affine Cartan matrix preserves the marks**: if a permutation `σ` of the
-nodes satisfies `A (σ k) (σ l) = A k l`, then `m (σ k) = m k` for every node `k`. Here `σ` may
-move the affine node, and the root system need not be reduced or irreducible. -/
+/-- *A symmetry of the affine Cartan matrix preserves the marks*: if a permutation {lean}`σ` of the
+nodes satisfies $`A(\sigma(k), \sigma(l)) = A(k, l)`, then $`m(\sigma(k)) = m(k)` for every node
+{lean}`k`. Here {lean}`σ` may move the affine node, and the root system need not be reduced or
+irreducible. -/
 theorem affineMarks_apply_of_mem_matrixSymmetryGroup [IsDomain R] [P.IsRootSystem]
     {σ : Equiv.Perm (Option b.support)}
     (hσ : σ ∈ TauCeti.matrixSymmetryGroup b.affineCartanMatrix) (k : Option b.support) :
@@ -369,7 +388,7 @@ theorem affineMarks_apply_of_mem_matrixSymmetryGroup [IsDomain R] [P.IsRootSyste
     exact Finset.sum_congr rfl fun k _ ↦ (hc k).symm
   rw [hc, mul_right_cancel₀ b.sum_affineMarks_pos.ne' hsum, one_mul]
 
-/-- **A symmetry of the affine Cartan matrix permutes the special nodes.** In particular it sends
+/-- *A symmetry of the affine Cartan matrix permutes the special nodes.* In particular it sends
 the affine node to a special node. -/
 theorem apply_mem_specialNodes_iff [IsDomain R] [P.IsRootSystem]
     {σ : Equiv.Perm (Option b.support)}
@@ -384,9 +403,10 @@ section Extension
 variable [IsDomain R] [P.IsRootSystem] [P.IsReduced] [P.IsIrreducible]
   {τ : Equiv.Perm b.support}
 
-/-- A symmetry `τ` of the finite Cartan matrix lifts to an automorphism of the root system
-carrying each simple root `αᵢ` to `α_{τ i}` (Mathlib's `RootPairing.Base.equivOfCartanMatrixEq`).
-That automorphism permutes the simple roots, so it fixes the highest root. -/
+/-- A symmetry {lean}`τ` of the finite Cartan matrix lifts to an automorphism of the root system
+carrying each simple root $`\alpha_i` to $`\alpha_{\tau i}` (Mathlib's
+{name}`RootPairing.Base.equivOfCartanMatrixEq`). That automorphism permutes the simple roots, so it
+fixes the highest root. -/
 private theorem exists_aut_of_mem_matrixSymmetryGroup
     (hτ : τ ∈ TauCeti.matrixSymmetryGroup b.cartanMatrix) :
     ∃ u : P.Aut, u.indexEquiv b.highestRoot = b.highestRoot ∧
@@ -398,8 +418,9 @@ private theorem exists_aut_of_mem_matrixSymmetryGroup
     TauCeti.equivOfCartanMatrixEq_indexEquiv_apply b b τ he k
   exact ⟨u, b.indexEquiv_highestRoot u fun k hk ↦ hu ⟨k, hk⟩ ▸ (τ ⟨k, hk⟩).property, hu⟩
 
-/-- **A symmetry of the finite Cartan matrix preserves the pairings of the highest root with the
-simple coroots**, `⟨θ, α_{τ j}^∨⟩ = ⟨θ, αⱼ^∨⟩`. -/
+/-- *A symmetry of the finite Cartan matrix preserves the pairings of the highest root with the
+simple coroots*,
+$`\langle \theta, \alpha_{\tau(j)}^\vee \rangle = \langle \theta, \alpha_j^\vee \rangle`. -/
 theorem pairingIn_highestRoot_apply_of_mem_matrixSymmetryGroup
     (hτ : τ ∈ TauCeti.matrixSymmetryGroup b.cartanMatrix)
     (j : b.support) :
@@ -407,8 +428,9 @@ theorem pairingIn_highestRoot_apply_of_mem_matrixSymmetryGroup
   obtain ⟨u, hθ, hu⟩ := b.exists_aut_of_mem_matrixSymmetryGroup hτ
   simpa [hθ, hu] using u.toHom.pairingIn_indexEquiv ℤ b.highestRoot j
 
-/-- **A symmetry of the finite Cartan matrix preserves the pairings of the simple roots with the
-coroot of the highest root**, `⟨α_{τ i}, θ^∨⟩ = ⟨αᵢ, θ^∨⟩`. -/
+/-- *A symmetry of the finite Cartan matrix preserves the pairings of the simple roots with the
+coroot of the highest root*,
+$`\langle \alpha_{\tau(i)}, \theta^\vee \rangle = \langle \alpha_i, \theta^\vee \rangle`. -/
 theorem pairingIn_apply_highestRoot_of_mem_matrixSymmetryGroup
     (hτ : τ ∈ TauCeti.matrixSymmetryGroup b.cartanMatrix)
     (i : b.support) :
@@ -416,7 +438,7 @@ theorem pairingIn_apply_highestRoot_of_mem_matrixSymmetryGroup
   obtain ⟨u, hθ, hu⟩ := b.exists_aut_of_mem_matrixSymmetryGroup hτ
   simpa [hθ, hu] using u.toHom.pairingIn_indexEquiv ℤ i b.highestRoot
 
-/-- **A symmetry of the finite Cartan matrix extends to the affine node**: fixing the affine node,
+/-- *A symmetry of the finite Cartan matrix extends to the affine node*: fixing the affine node,
 it is a symmetry of the affine Cartan matrix. -/
 theorem optionCongr_mem_matrixSymmetryGroup_affineCartanMatrix
     (hτ : τ ∈ TauCeti.matrixSymmetryGroup b.cartanMatrix) :
@@ -428,7 +450,7 @@ theorem optionCongr_mem_matrixSymmetryGroup_affineCartanMatrix
   · simp [b.pairingIn_apply_highestRoot_of_mem_matrixSymmetryGroup hτ i]
   · simpa [cartanMatrixIn_def] using congrFun₂ (TauCeti.mem_matrixSymmetryGroup_iff.mp hτ) i j
 
-/-- **A symmetry of the finite Cartan matrix preserves the marks**: the coefficients of the highest
+/-- *A symmetry of the finite Cartan matrix preserves the marks*: the coefficients of the highest
 root in the simple roots are constant along the orbits of every diagram symmetry. -/
 theorem affineMarks_some_apply_of_mem_matrixSymmetryGroup
     (hτ : τ ∈ TauCeti.matrixSymmetryGroup b.cartanMatrix)
@@ -436,11 +458,11 @@ theorem affineMarks_some_apply_of_mem_matrixSymmetryGroup
   simpa using b.affineMarks_apply_of_mem_matrixSymmetryGroup
     (b.optionCongr_mem_matrixSymmetryGroup_affineCartanMatrix hτ) (some i)
 
-/-- **The extension of the symmetries of the finite Cartan matrix to the affine Cartan matrix.**
-The symmetry group of the finite Cartan matrix is the group `Γ` of automorphisms of the based root
+/-- *The extension of the symmetries of the finite Cartan matrix to the affine Cartan matrix.* The
+symmetry group of the finite Cartan matrix is the group $`\Gamma` of automorphisms of the based root
 system as a diagram: the permutations of the simple roots preserving every oriented Cartan integer,
-hence the root lengths, with no reference to a weight lattice. Each of them extends to a symmetry
-of the affine Cartan matrix by fixing the affine node. -/
+hence the root lengths, with no reference to a weight lattice. Each of them extends to a symmetry of
+the affine Cartan matrix by fixing the affine node. -/
 def affineExtension :
     TauCeti.matrixSymmetryGroup b.cartanMatrix →* TauCeti.matrixSymmetryGroup b.affineCartanMatrix
     where
@@ -458,8 +480,8 @@ theorem coe_affineExtension (τ : TauCeti.matrixSymmetryGroup b.cartanMatrix) :
 theorem affineExtension_injective : Function.Injective b.affineExtension := fun _ _ h ↦
   Subtype.ext <| Equiv.optionCongr_injective congr(($h : Equiv.Perm (Option b.support)))
 
-/-- **The extended symmetries are exactly the symmetries of the affine Cartan matrix fixing the
-affine node.** A symmetry of the affine Cartan matrix fixing the affine node restricts to a
+/-- *The extended symmetries are exactly the symmetries of the affine Cartan matrix fixing the
+affine node.* A symmetry of the affine Cartan matrix fixing the affine node restricts to a
 symmetry of the finite Cartan matrix, since deleting the affine node recovers it. -/
 theorem range_affineExtension :
     b.affineExtension.range =
@@ -482,9 +504,9 @@ theorem range_affineExtension :
     simpa [cartanMatrixIn_def] using h
   exact ⟨⟨τ, hτ⟩, Subtype.ext hσ'⟩
 
-/-- **The stabilizer of the affine node in the symmetry group of the affine Cartan matrix is the
-symmetry group of the finite Cartan matrix**, by restriction to the simple nodes. Its inverse is
-`RootPairing.Base.affineExtension`. -/
+/-- *The stabilizer of the affine node in the symmetry group of the affine Cartan matrix is the
+symmetry group of the finite Cartan matrix*, by restriction to the simple nodes. Its inverse is
+{name}`RootPairing.Base.affineExtension`. -/
 noncomputable def affineNodeStabilizerEquiv :
     MulAction.stabilizer (TauCeti.matrixSymmetryGroup b.affineCartanMatrix)
         (none : Option b.support) ≃*
@@ -498,8 +520,8 @@ theorem coe_affineNodeStabilizerEquiv_symm_apply (τ : TauCeti.matrixSymmetryGro
       Equiv.Perm (Option b.support)) = (τ : Equiv.Perm b.support).optionCongr :=
   (rfl)
 
-/-- The symmetry of the finite Cartan matrix attached to a symmetry `σ` of the affine Cartan matrix
-fixing the affine node is the restriction of `σ` to the simple nodes. -/
+/-- The symmetry of the finite Cartan matrix attached to a symmetry {lean}`σ` of the affine Cartan
+matrix fixing the affine node is the restriction of {lean}`σ` to the simple nodes. -/
 theorem some_affineNodeStabilizerEquiv_apply
     (σ : MulAction.stabilizer (TauCeti.matrixSymmetryGroup b.affineCartanMatrix)
         (none : Option b.support))

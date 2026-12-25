@@ -15,21 +15,24 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 public import TauCeti.LinearAlgebra.QuadraticForm.UInvariant
 import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of real quadratic forms by their signature
 
-Mathlib proves the two halves of Sylvester's law of inertia separately: every real quadratic form
-on a finite-dimensional space is equivalent to a weighted sum of squares with weights `1`, `0`
-and `-1`, and the numbers of positive and of negative weights are the invariants `sigPos` and
-`sigNeg`.  This file combines them into the classification itself: two real quadratic forms are
-isometric exactly when their dimensions and their two indices of inertia agree.  For a
-nondegenerate form the two indices already determine the dimension, so a regular real form is
-classified by its signature alone.
+Mathlib proves the two halves of Sylvester's law of inertia separately: every real quadratic form on
+a finite-dimensional space is equivalent to a weighted sum of squares with weights $`1`, $`0` and
+$`-1`, and the numbers of positive and of negative weights are the invariants {name}`sigPos` and
+{name}`sigNeg`. This file combines them into the classification itself: two real quadratic forms are
+isometric exactly when their dimensions and their two indices of inertia agree. For a nondegenerate
+form the two indices already determine the dimension, so a regular real form is classified by its
+signature alone.
 
-The file also supplies the normal form realizing a prescribed signature, the orthogonal sum of
-`p` copies of `⟨1⟩` and `q` copies of `⟨-1⟩`, and shows that every regular real form is isometric
-to the normal form of its own signature.
+The file also supplies the normal form realizing a prescribed signature, the orthogonal sum of $`p`
+copies of $`\langle1\rangle` and $`q` copies of $`\langle-1\rangle`, and shows that every regular
+real form is isometric to the normal form of its own signature.
 
 Without any finite-dimensionality assumption, a real quadratic form is anisotropic exactly when
 it is positive or negative definite. This identifies the algebraic condition used in compactness
@@ -37,52 +40,54 @@ criteria for real orthogonal groups with the usual order-theoretic notion of def
 
 ## Main results
 
-* `QuadraticForm.anisotropic_iff_posDef_or_negDef`: real anisotropic forms are exactly the
+* {forward}`QuadraticForm.anisotropic_iff_posDef_or_negDef`: real anisotropic forms are exactly the
   positive and negative definite forms, including forms on the zero space.
-* `QuadraticMap.Anisotropic.isSquare_inv_mul_inv`: for an anisotropic real form, the product of
-  the inverse values of two vectors is a real square.
-* `QuadraticForm.anisotropic_iff_sigNeg_eq_zero_or_sigPos_eq_zero`: a real form with trivial
-  radical on a finite-dimensional space is anisotropic exactly when one of its two indices of
-  inertia vanishes.
-* `QuadraticMap.anisotropic_weightedSumSquares_iff`: a real diagonal form is anisotropic exactly
-  when its coefficients are all positive or all negative.
-* `QuadraticMap.sqrt_map_smul`: `v ↦ √(Q v)` is absolutely homogeneous.
-* `QuadraticMap.map_inv_sqrt_smul_eq_one`: a vector of positive quadratic value can be
+* {forward}`QuadraticMap.Anisotropic.isSquare_inv_mul_inv`: for an anisotropic real form, the
+  product of the inverse values of two vectors is a real square.
+* {forward}`QuadraticForm.anisotropic_iff_sigNeg_eq_zero_or_sigPos_eq_zero`: a real form with
+  trivial radical on a finite-dimensional space is anisotropic exactly when one of its two indices
+  of inertia vanishes.
+* {forward}`QuadraticMap.anisotropic_weightedSumSquares_iff`: a real diagonal form is anisotropic
+  exactly when its coefficients are all positive or all negative.
+* {forward}`QuadraticMap.sqrt_map_smul`: $`v \mapsto \sqrt{Q v}` is absolutely homogeneous.
+* {forward}`QuadraticMap.map_inv_sqrt_smul_eq_one`: a vector of positive quadratic value can be
   normalized to value one by inverse-square-root scaling. This normalization feeds the
   reflection-pair construction for compact real Clifford forms.
-* `QuadraticMap.map_inv_sqrt_abs_smul_eq_one_or_neg_one`: a vector of nonzero quadratic value can
-  be normalized to value `1` or `-1`.
-* `QuadraticMap.exists_isOrtho_of_mul_pos`: two orthogonal vectors whose values are nonzero of the
-  same sign rescale to orthogonal vectors with the same value `1` or `-1`.
-* `QuadraticForm.sigPos_weightedSumSquares_signType` and
-  `QuadraticForm.sigNeg_weightedSumSquares_signType`: the two indices of inertia of a
-  sign-weighted sum of squares count the weights `1` and the weights `-1`.
-* `QuadraticForm.equivalent_iff_finrank_eq_and_sigPos_eq_and_sigNeg_eq`: two real quadratic forms
-  on finite-dimensional spaces are isometric exactly when their dimensions and both indices of
+* {forward}`QuadraticMap.map_inv_sqrt_abs_smul_eq_one_or_neg_one`: a vector of nonzero quadratic
+  value can be normalized to value $`1` or $`-1`.
+* {forward}`QuadraticMap.exists_isOrtho_of_mul_pos`: two orthogonal vectors whose values are nonzero
+  of the same sign rescale to orthogonal vectors with the same value $`1` or $`-1`.
+* {forward}`QuadraticForm.sigPos_weightedSumSquares_signType` and
+  {forward}`QuadraticForm.sigNeg_weightedSumSquares_signType`: the two indices of inertia of a
+  sign-weighted sum of squares count the weights $`1` and the weights $`-1`.
+* {forward}`QuadraticForm.equivalent_iff_finrank_eq_and_sigPos_eq_and_sigNeg_eq`: two real quadratic
+  forms on finite-dimensional spaces are isometric exactly when their dimensions and both indices of
   inertia agree.
-* `QuadraticForm.equivalent_iff_sigPos_eq_and_sigNeg_eq`: two nondegenerate real quadratic forms
-  are isometric exactly when their signatures agree.
-* `QuadraticForm.realSignatureForm`: the normal form of signature `(p, q)`.
-* `QuadraticForm.sigPos_realSignatureForm`, `QuadraticForm.sigNeg_realSignatureForm` and
-  `QuadraticForm.nondegenerate_realSignatureForm`: every signature is realized by a regular form.
-* `QuadraticForm.equivalent_realSignatureForm`: a regular real quadratic form is isometric to the
-  normal form of its signature.
-* `QuadraticForm.equivalent_weightedSumSquares_ite_lt_sigNeg`: the same normal form on the
-  coordinate space, with the `sigNeg Q` negative squares first.
-* `QuadraticForm.exists_nondegenerate_and_sigPos_eq_and_sigNeg_eq`: every signature `(p, n - p)` is
-  realized by a regular form on the coordinate space `ℝⁿ`.
-* `LinearMap.BilinForm.exists_basis_toMatrix_eq_diagonal_ite_lt_sigNeg`: a symmetric nondegenerate
-  real bilinear form has a basis in which its Gram matrix is `diag(-1, …, -1, 1, …, 1)`, with
-  `sigNeg` entries `-1`.
-* `QuadraticForm.equivalent_realSignatureForm_iff_sigPos_eq_and_sigNeg_eq`: a regular real form is
-  isometric to a prescribed normal form exactly when it has the prescribed signature.
-* `QuadraticForm.equivalent_realSignatureForm_iff`: distinct signatures give non-isometric normal
-  forms.
-* `TauCeti.uInvariant_real`: `u(ℝ) = ⊤`.
+* {forward}`QuadraticForm.equivalent_iff_sigPos_eq_and_sigNeg_eq`: two nondegenerate real quadratic
+  forms are isometric exactly when their signatures agree.
+* {forward}`QuadraticForm.realSignatureForm`: the normal form of signature $`(p, q)`.
+* {forward}`QuadraticForm.sigPos_realSignatureForm`,
+  {forward}`QuadraticForm.sigNeg_realSignatureForm` and
+  {forward}`QuadraticForm.nondegenerate_realSignatureForm`: every signature is realized by a regular
+  form.
+* {forward}`QuadraticForm.equivalent_realSignatureForm`: a regular real quadratic form is isometric
+  to the normal form of its signature.
+* {forward}`QuadraticForm.equivalent_weightedSumSquares_ite_lt_sigNeg`: the same normal form on the
+  coordinate space, with the $`\operatorname{sigNeg}(Q)` negative squares first.
+* {forward}`QuadraticForm.exists_nondegenerate_and_sigPos_eq_and_sigNeg_eq`: every signature
+  $`(p, n - p)` is realized by a regular form on the coordinate space $`\mathbb{R}^n`.
+* {forward}`LinearMap.BilinForm.exists_basis_toMatrix_eq_diagonal_ite_lt_sigNeg`: a symmetric
+  nondegenerate real bilinear form has a basis in which its Gram matrix is
+  $`\operatorname{diag}(-1, \ldots, -1, 1, \ldots, 1)`, with {name}`sigNeg` entries $`-1`.
+* {forward}`QuadraticForm.equivalent_realSignatureForm_iff_sigPos_eq_and_sigNeg_eq`: a regular real
+  form is isometric to a prescribed normal form exactly when it has the prescribed signature.
+* {forward}`QuadraticForm.equivalent_realSignatureForm_iff`: distinct signatures give non-isometric
+  normal forms.
+* {forward}`TauCeti.uInvariant_real`: $`u(\mathbb{R}) = \top`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -96,7 +101,7 @@ section AddCommMonoid
 
 variable {M : Type*} [AddCommMonoid M] [Module ℝ M]
 
-/-- Homogeneity of `v ↦ √(Q v)`: `√(Q (a • v)) = |a| √(Q v)`. -/
+/-- Homogeneity of $`v \mapsto \sqrt{Q v}`: $`\sqrt{Q(a \cdot v)} = |a| \sqrt{Q(v)}`. -/
 theorem sqrt_map_smul (Q : QuadraticForm ℝ M) (a : ℝ) (v : M) :
     √(Q (a • v)) = |a| * √(Q v) := by
   rw [QuadraticMap.map_smul, smul_eq_mul, Real.sqrt_mul (mul_self_nonneg a),
@@ -115,14 +120,14 @@ theorem map_inv_sqrt_smul_eq_one {Q : QuadraticForm ℝ M} {v : M} (hpos : 0 < Q
     _ = 1 := inv_mul_cancel₀ hpos.ne'
 
 /-- Scaling a vector by the inverse square root of the absolute value of its quadratic value gives
-value `Q v / |Q v|`, which is `1`, `-1` or `0` according to the sign of `Q v`. -/
+value {lean}`Q v / |Q v|`, which is $`1`, $`-1` or $`0` according to the sign of {lean}`Q v`. -/
 theorem map_inv_sqrt_abs_smul (Q : QuadraticForm ℝ M) (v : M) :
     Q ((√|Q v|)⁻¹ • v) = Q v / |Q v| := by
   rw [QuadraticMap.map_smul, smul_eq_mul, ← mul_inv, Real.mul_self_sqrt (abs_nonneg _),
     div_eq_inv_mul]
 
 /-- Scaling a vector of nonzero quadratic value by the inverse square root of the absolute value
-of that quadratic value gives value `1` or `-1`. -/
+of that quadratic value gives value $`1` or $`-1`. -/
 theorem map_inv_sqrt_abs_smul_eq_one_or_neg_one {Q : QuadraticForm ℝ M} {v : M} (hv : Q v ≠ 0) :
     Q ((√|Q v|)⁻¹ • v) = 1 ∨ Q ((√|Q v|)⁻¹ • v) = -1 := by
   rw [map_inv_sqrt_abs_smul]
@@ -137,7 +142,7 @@ section AddCommGroup
 variable {M : Type*} [AddCommGroup M] [Module ℝ M]
 
 /-- Two orthogonal vectors whose quadratic values are nonzero of the same sign rescale to two
-orthogonal vectors with the same quadratic value `1` or `-1`. -/
+orthogonal vectors with the same quadratic value $`1` or $`-1`. -/
 theorem exists_isOrtho_of_mul_pos {Q : QuadraticForm ℝ M} {e f : M} (hef : Q.IsOrtho e f)
     (h : 0 < Q e * Q f) :
     ∃ e' f' : M, (Q e' = 1 ∨ Q e' = -1) ∧ Q f' = Q e' ∧ Q.IsOrtho e' f' := by
@@ -221,9 +226,9 @@ theorem anisotropic_iff_sigNeg_eq_zero_or_sigPos_eq_zero [FiniteDimensional ℝ 
     posDef_iff_sigNeg_eq_zero_and_radical_eq_bot, sigNeg_neg, radical_neg]
   simp [hQ]
 
-/-- A real diagonal form `⟨b₁, …, bₙ⟩` is anisotropic exactly when its coefficients are all
-positive or all negative. No nonvanishing hypothesis is needed: a zero coefficient makes the
-corresponding basis vector isotropic and rules out both alternatives. -/
+/-- A real diagonal form $`\langle b_1, \ldots, b_n\rangle` is anisotropic exactly when its
+coefficients are all positive or all negative. No nonvanishing hypothesis is needed: a zero
+coefficient makes the corresponding basis vector isotropic and rules out both alternatives. -/
 theorem _root_.QuadraticMap.anisotropic_weightedSumSquares_iff {ι : Type*} [Fintype ι]
     (b : ι → ℝ) : (weightedSumSquares ℝ b).Anisotropic ↔ (∀ i, 0 < b i) ∨ ∀ i, b i < 0 := by
   rw [anisotropic_iff_posDef_or_negDef, neg_weightedSumSquares, posDef_weightedSumSquares_iff,
@@ -236,7 +241,7 @@ section Fibers
 
 variable {ι ι' : Type*} [Fintype ι] [Fintype ι']
 
-/-- The positive index of inertia of a sign-weighted sum of squares counts the weights `1`. -/
+/-- The positive index of inertia of a sign-weighted sum of squares counts the weights $`1`. -/
 theorem sigPos_weightedSumSquares_signType (u : ι → SignType) :
     sigPos (weightedSumSquares ℝ fun i ↦ ((u i : ℝ))) = {i | u i = 1}.ncard := by
   rw [sigPos_weightedSumSquares]
@@ -244,7 +249,7 @@ theorem sigPos_weightedSumSquares_signType (u : ι → SignType) :
   ext i
   cases h : u i <;> simp [h]
 
-/-- The negative index of inertia of a sign-weighted sum of squares counts the weights `-1`. -/
+/-- The negative index of inertia of a sign-weighted sum of squares counts the weights $`-1`. -/
 theorem sigNeg_weightedSumSquares_signType (u : ι → SignType) :
     sigNeg (weightedSumSquares ℝ fun i ↦ ((u i : ℝ))) = {i | u i = -1}.ncard := by
   rw [sigNeg_weightedSumSquares]
@@ -271,7 +276,7 @@ end Fibers
 variable {M M' : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup M'] [Module ℝ M']
   [FiniteDimensional ℝ M] [FiniteDimensional ℝ M']
 
-/-- **Sylvester's law of inertia**, classification form: two real quadratic forms on
+/-- *Sylvester's law of inertia*, classification form: two real quadratic forms on
 finite-dimensional spaces are isometric exactly when their dimensions agree and both indices of
 inertia agree.  The dimension is a genuine third condition: it records the number of zero weights
 in a diagonalization, which the two indices do not see. -/
@@ -302,7 +307,7 @@ theorem equivalent_iff_finrank_eq_and_sigPos_eq_and_sigNeg_eq (Q : _root_.Quadra
     · exact hnegFiber
     · exact hposFiber
 
-/-- **Sylvester's law of inertia** for regular forms: two nondegenerate real quadratic forms are
+/-- *Sylvester's law of inertia* for regular forms: two nondegenerate real quadratic forms are
 isometric exactly when their signatures agree. -/
 theorem equivalent_iff_sigPos_eq_and_sigNeg_eq {Q : _root_.QuadraticForm ℝ M}
     {Q' : _root_.QuadraticForm ℝ M'} (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate) :
@@ -312,12 +317,13 @@ theorem equivalent_iff_sigPos_eq_and_sigNeg_eq {Q : _root_.QuadraticForm ℝ M}
   rw [← sigPos_add_sigNeg_of_nondegenerate Q hQ, ← sigPos_add_sigNeg_of_nondegenerate Q' hQ',
     h.1, h.2]
 
-/-- The normal form of signature `(p, q)`: the orthogonal sum of `p` copies of `⟨1⟩` and `q`
-copies of `⟨-1⟩`. -/
+/-- The normal form of signature $`(p, q)`: the orthogonal sum of {lean}`p` copies of
+$`\langle1\rangle` and {lean}`q` copies of $`\langle-1\rangle`. -/
 def realSignatureForm (p q : ℕ) : _root_.QuadraticForm ℝ (Fin p ⊕ Fin q → ℝ) :=
   weightedSumSquares ℝ (Sum.elim (fun _ ↦ (1 : ℝ)) fun _ ↦ -1)
 
-/-- The normal form is the weighted sum of squares with `p` positive and `q` negative weights. -/
+/-- The normal form is the weighted sum of squares with {lean}`p` positive and {lean}`q` negative
+weights. -/
 theorem realSignatureForm_def (p q : ℕ) :
     realSignatureForm p q =
       weightedSumSquares ℝ (Sum.elim (fun _ ↦ (1 : ℝ)) fun _ ↦ -1) := (rfl)
@@ -329,7 +335,7 @@ theorem realSignatureForm_apply (p q : ℕ) (x : Fin p ⊕ Fin q → ℝ) :
   simp [realSignatureForm, weightedSumSquares_apply, Fintype.sum_sum_type, _root_.sq,
     sub_eq_add_neg]
 
-/-- The positive index of inertia of the normal form `realSignatureForm p q` is `p`. -/
+/-- The positive index of inertia of the normal form {lean}`realSignatureForm p q` is {lean}`p`. -/
 @[simp]
 theorem sigPos_realSignatureForm (p q : ℕ) : sigPos (realSignatureForm p q) = p := by
   have hset : {x : Fin p ⊕ Fin q | 0 < Sum.elim (fun _ ↦ (1 : ℝ)) (fun _ ↦ -1) x} =
@@ -340,7 +346,7 @@ theorem sigPos_realSignatureForm (p q : ℕ) : sigPos (realSignatureForm p q) = 
     Set.ncard_image_of_injective _ Sum.inl_injective, Set.ncard_univ, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- The negative index of inertia of the normal form `realSignatureForm p q` is `q`. -/
+/-- The negative index of inertia of the normal form {lean}`realSignatureForm p q` is {lean}`q`. -/
 @[simp]
 theorem sigNeg_realSignatureForm (p q : ℕ) : sigNeg (realSignatureForm p q) = q := by
   have hset : {x : Fin p ⊕ Fin q | Sum.elim (fun _ ↦ (1 : ℝ)) (fun _ ↦ -1) x < 0} =
@@ -351,7 +357,7 @@ theorem sigNeg_realSignatureForm (p q : ℕ) : sigNeg (realSignatureForm p q) = 
     Set.ncard_image_of_injective _ Sum.inr_injective, Set.ncard_univ, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- The normal form of signature `(p, q)` is regular, so every signature is realized by a regular
+/-- The normal form of signature $`(p, q)` is regular, so every signature is realized by a regular
 real quadratic form. -/
 @[simp]
 theorem nondegenerate_realSignatureForm (p q : ℕ) : (realSignatureForm p q).Nondegenerate := by
@@ -362,8 +368,8 @@ theorem nondegenerate_realSignatureForm (p q : ℕ) : (realSignatureForm p q).No
   have hdim : Module.finrank ℝ (Fin p ⊕ Fin q → ℝ) = p + q := by simp
   omega
 
-/-- A regular real quadratic form is isometric to the normal form of signature `(p, q)` exactly
-when its positive and negative indices are `p` and `q`. -/
+/-- A regular real quadratic form is isometric to the normal form of signature $`(p, q)` exactly
+when its positive and negative indices are {lean}`p` and {lean}`q`. -/
 @[simp]
 theorem equivalent_realSignatureForm_iff_sigPos_eq_and_sigNeg_eq
     {Q : _root_.QuadraticForm ℝ M} (hQ : Q.Nondegenerate) (p q : ℕ) :
@@ -384,10 +390,11 @@ theorem equivalent_realSignatureForm (Q : _root_.QuadraticForm ℝ M) (hQ : Q.No
     Q.Equivalent (realSignatureForm (sigPos Q) (sigNeg Q)) :=
   (equivalent_realSignatureForm_iff_sigPos_eq_and_sigNeg_eq hQ _ _).mpr ⟨rfl, rfl⟩
 
-/-- **Sylvester's normal form with the negative squares first.** A regular real quadratic form
-`Q` on an `n`-dimensional space is isometric to the diagonal form
-`-x₀² - ⋯ - x_{q-1}² + x_q² + ⋯ + x_{n-1}²` on `Fin n → ℝ`, where `q = sigNeg Q`. This is the
-coordinate order of Morse charts, in which the negative directions of a Hessian come first. -/
+/-- *Sylvester's normal form with the negative squares first.* A regular real quadratic form
+{lean}`Q` on an $`n`-dimensional space is isometric to the diagonal form
+$`-x_0^2 - \cdots - x_{q-1}^2 + x_q^2 + \cdots + x_{n-1}^2` on {forward_lean}`Fin n → ℝ`, where
+$`q = \operatorname{sigNeg}(Q)`. This is the coordinate order of Morse charts, in which the negative
+directions of a Hessian come first. -/
 theorem equivalent_weightedSumSquares_ite_lt_sigNeg (Q : _root_.QuadraticForm ℝ M)
     (hQ : Q.Nondegenerate) :
     Q.Equivalent (weightedSumSquares ℝ fun i : Fin (Module.finrank ℝ M) ↦
@@ -409,9 +416,9 @@ theorem equivalent_weightedSumSquares_ite_lt_sigNeg (Q : _root_.QuadraticForm �
   exact (equivalent_weightedSumSquares_of_comp_eq e fun i ↦
     congrArg (· • (1 : ℝ)) (congrFun hweight i)).symm
 
-/-- Every signature `(p, n - p)` with `p ≤ n` is the signature of a regular quadratic form on the
-coordinate space `ℝⁿ`: the normal form `realSignatureForm p (n - p)` transported along a bijection
-of its index type with `Fin n`. -/
+/-- Every signature $`(p, n - p)` with $`p \le n` is the signature of a regular quadratic form on
+the coordinate space $`\mathbb{R}^n`: the normal form {lean}`realSignatureForm p (n - p)`
+transported along a bijection of its index type with {lean}`Fin n`. -/
 theorem exists_nondegenerate_and_sigPos_eq_and_sigNeg_eq {n p : ℕ} (h : p ≤ n) :
     ∃ Q : _root_.QuadraticForm ℝ (Fin n → ℝ),
       Q.Nondegenerate ∧ sigPos Q = p ∧ sigNeg Q = n - p := by
@@ -432,9 +439,9 @@ namespace LinearMap.BilinForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   {B : LinearMap.BilinForm ℝ V}
 
-/-- **Sylvester's normal form in a basis.** A symmetric nondegenerate real bilinear form has a
-basis `e` in which `B (e i) (e j)` is `0` for `i ≠ j`, `-1` for the first `sigNeg` indices `i = j`,
-and `1` for the others. -/
+/-- *Sylvester's normal form in a basis.* A symmetric nondegenerate real bilinear form has a basis
+$`e` in which $`B(e(i), e(j))` is $`0` for $`i \ne j`, $`-1` for the first {name}`sigNeg` indices
+$`i = j`, and $`1` for the others. -/
 theorem exists_basis_toMatrix_eq_diagonal_ite_lt_sigNeg (hB : B.IsSymm) (hnd : B.Nondegenerate) :
     ∃ e : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V, B.toMatrix e =
       Matrix.diagonal fun i ↦ if i.val < sigNeg B.toQuadraticMap then -1 else 1 := by
@@ -485,8 +492,8 @@ theorem nonempty_isometryEquiv_toQuadraticForm'_one_of_posDef (hQ : Q.PosDef) :
   rw [hstandard] at e
   exact ⟨e⟩
 
-/-- The `u`-invariant of `ℝ` is infinite: the standard sum of squares is anisotropic in every
-dimension. -/
+/-- The $`u`-invariant of $`\mathbb{R}` is infinite: the standard sum of squares is anisotropic in
+every dimension. -/
 @[simp]
 theorem uInvariant_real : uInvariant ℝ = ⊤ :=
   uInvariant_eq_top_of_isStrictOrderedRing ℝ

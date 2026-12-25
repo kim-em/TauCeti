@@ -14,6 +14,8 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.RingTheory.MvPolynomial.Quotient.Fiber
 
+set_option doc.verso true
+
 /-!
 # The Jacobian criterion for a projective quadric
 
@@ -95,7 +97,7 @@ theorem forall_nondegenerate_extendScalars_residueField_iff
 
 /-- On each standard affine chart of a fibrewise nondegenerate quadric over a ring,
 the dehomogenized coordinate ring is locally standard smooth of relative dimension
-`n - 1`, where the form has `n + 1` variables. -/
+$`n - 1`, where the form has $`n + 1` variables. -/
 theorem locally_isStandardSmoothOfRelativeDimension_dehomogenize
     (Q : QuadraticForm R (Fin (n + 1) → R))
     (hQ : ∀ p : PrimeSpectrum R, (Q.extendScalars p.asIdeal.ResidueField).Nondegenerate)

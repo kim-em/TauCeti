@@ -10,14 +10,16 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.LinearAlgebra.Matrix.CharP
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
 
+set_option doc.verso true
+
 /-!
 # Upper-unitriangular groups in prime characteristic
 
-Let `R` be a ring of prime characteristic `p` and `m` a finite linearly ordered index type. For an
-upper-unitriangular matrix `M`, the matrix `M - 1` is strictly upper triangular, so its
-`Fintype.card m`th power vanishes; since `1` commutes with `M - 1`, the Frobenius identity then
-gives `M ^ p ^ Fintype.card m = 1`. Hence the upper-unitriangular group
-`TauCeti.upperUnitriangularGroup m R` is a `p`-group.
+Let $`R` be a ring of prime characteristic $`p` and $`m` a finite linearly ordered index type. For
+an upper-unitriangular matrix $`M`, the matrix $`M - 1` is strictly upper triangular, so its
+$`\operatorname{card}(m)`th power vanishes; since $`1` commutes with $`M - 1`, the Frobenius
+identity then gives $`M^{p^{\operatorname{card}(m)}} = 1`. Hence the upper-unitriangular group
+{forward}`TauCeti.upperUnitriangularGroup` of $`m` and $`R` is a $`p`-group.
 -/
 
 public section
@@ -26,8 +28,8 @@ namespace Matrix
 
 variable {m R : Type*} [Fintype m] [LinearOrder m]
 
-/-- An upper-unitriangular `m × m` matrix over a ring of prime characteristic `p` has order
-dividing `p ^ Fintype.card m`. -/
+/-- An upper-unitriangular $`m \times m` matrix over a ring of prime characteristic {lean}`p` has
+order dividing {lean}`p ^ Fintype.card m`. -/
 theorem IsUpperUnitriangular.pow_eq_one [Ring R] {p : ℕ} [hp : Fact p.Prime] [CharP R p]
     {M : Matrix m m R} (hM : M.IsUpperUnitriangular) : M ^ p ^ Fintype.card m = 1 := by
   -- the characteristic of the matrix ring is only available over a nonempty index type
@@ -46,7 +48,8 @@ namespace TauCeti
 
 variable {m R : Type*} [Fintype m] [LinearOrder m]
 
-/-- Over a ring of prime characteristic `p`, the upper-unitriangular group is a `p`-group. -/
+/-- Over a ring of prime characteristic {lean}`p`, the upper-unitriangular group is a
+{lean}`p`-group. -/
 theorem isPGroup_upperUnitriangularGroup [Ring R] {p : ℕ} [Fact p.Prime] [CharP R p] :
     IsPGroup p (upperUnitriangularGroup m R) := fun g ↦
   ⟨Fintype.card m, Subtype.ext (Units.ext (by

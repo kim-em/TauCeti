@@ -9,74 +9,87 @@ public import TauCeti.Algebra.BigOperators.Finset.Pairs
 public import TauCeti.Data.Fin.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise products along diagonal chains
 
-Several invariants of a diagonal quadratic form `⟨a₁, …, aₙ⟩` are products over the pairs of
-distinct coefficients, `∏_{i<j} F aᵢ aⱼ`, for a pairing `F` of units with values in a commutative
-monoid: the Hasse invariant `∏_{i<j} [(aᵢ, aⱼ)]` in the Brauer group, the local Hasse invariant
-built from the `{±1}`-valued Hilbert symbol, and the second Stiefel–Whitney class. By Witt's chain
-theorem, such a product is an invariant of the isometry class of the form as soon as it is
-unchanged by the two kinds of elementary steps of a diagonal chain. This file proves that
-invariance once, for an abstract pairing:
+Several invariants of a diagonal quadratic form $`\langle a_1, \ldots, a_n\rangle` are products over
+the pairs of distinct coefficients, $`\prod_{i<j} F a_i a_j`, for a pairing $`F` of units with
+values in a commutative monoid: the Hasse invariant $`\prod_{i<j} [(a_i, a_j)]` in the Brauer group,
+the local Hasse invariant built from the $`\{\pm 1\}`-valued Hilbert symbol, and the second
+Stiefel–Whitney class. By Witt's chain theorem, such a product is an invariant of the isometry class
+of the form as soon as it is unchanged by the two kinds of elementary steps of a diagonal chain.
+This file proves that invariance once, for an abstract pairing:
 
-* a permutation step does not change the product when `F` is symmetric;
-* a binary step does not change the product when `F` is multiplicative in its first argument and
+* a permutation step does not change the product when $`F` is symmetric;
+* a binary step does not change the product when $`F` is multiplicative in its first argument and
   takes equal values on the coefficients of isometric binary forms.
 
-The second hypothesis already forces symmetry, because `⟨a, b⟩ ≅ ⟨b, a⟩`. It also forces
-`F (a * b) x = F (c * d) x` whenever `⟨a, b⟩ ≅ ⟨c, d⟩`, because their discriminants differ by a
-square, so rescaling the first coordinate gives `⟨a * b, x⟩ ≅ ⟨c * d, x⟩`. Together with
-multiplicativity, this makes the cross terms between the changed pair and the unchanged
-coefficients agree.
+The second hypothesis already forces symmetry, because
+$`\langle a, b\rangle \cong \langle b, a\rangle`. It also forces
+$`F(a \cdot b, x) = F(c \cdot d, x)` whenever $`\langle a, b\rangle \cong \langle c, d\rangle`,
+because their discriminants differ by a square, so rescaling the first coordinate gives
+$`\langle a \cdot b, x\rangle \cong \langle c \cdot d, x\rangle`. Together with multiplicativity,
+this makes the cross terms between the changed pair and the unchanged coefficients agree.
 
 ## Main results
 
-* `TauCeti.PermutationStep.prod_prod_Ioi_eq`: invariance under a permutation step.
-* `TauCeti.BinaryStep.prod_prod_Ioi_eq`: invariance under a binary step.
+* {forward}`TauCeti.PermutationStep.prod_prod_Ioi_eq`: invariance under a permutation step.
+* {forward}`TauCeti.BinaryStep.prod_prod_Ioi_eq`: invariance under a binary step.
 
 ## Which invariant each source means
 
-The sources give the name *Hasse invariant* to two different products of symbols, and the name
-*Witt invariant* to a third invariant that is not a pairwise product at all. Below,
-`q ≅ ⟨a₁, …, aₙ⟩` and `(a, b)` is a symbol: the quaternion algebra up to isomorphism, its class
-in the Brauer group, or the `{±1}`-valued Hilbert symbol over a local field.
+The sources give the name _Hasse invariant_ to two different products of symbols, and the name _Witt
+invariant_ to a third invariant that is not a pairwise product at all. Below,
+$`q \cong \langle a_1, \ldots, a_n\rangle` and $`(a, b)` is a symbol: the quaternion algebra up to
+isomorphism, its class in the Brauer group, or the $`\{\pm 1\}`-valued Hilbert symbol over a local
+field.
 
-* **Lam's `s`** (Lam V.3.17) is `∏_{i<j} (aᵢ, aⱼ)`, the product over pairs of distinct indices
-  treated in this file, with the empty product in ranks `0` and `1`. The Hasse invariants of
-  Tau Ceti follow this convention: `TauCeti.RegularFormClass.hasseInvariant` with values in the
-  Brauer group, and `TauCeti.RegularFormClass.localHasse` with Hilbert symbols over a
-  nonarchimedean local field.
-* **Serre's `ε`** (Serre, *A Course in Arithmetic*, IV.2.1) is the same product
-  `∏_{i<j} (aᵢ, aⱼ)` of Hilbert symbols over `ℚ_p` or `ℝ`, so it agrees with Lam's `s`; over
-  `ℚ_p` it is `localHasse`. It has nothing to do with Serre's sign `ε(u) = (u - 1)/2 mod 2` of
-  a unit `u` of `ℤ_2` (Serre II.3.3), which is `TauCeti.serreEps`.
-* **O'Meara's Hasse symbol**, the invariant of his classification over local fields
-  (O'Meara 63:20), is `∏_{i≤j} (aᵢ, aⱼ)`, which also takes the diagonal pairs. Since
-  `(a, a) = (a, -1)`, it is Lam's `s(q)` times `(d, -1)`, where `d = a₁ ⋯ aₙ` is the unsigned
-  discriminant (`TauCeti.RegularFormClass.omearaHasseSymbol_eq` and
-  `TauCeti.RegularFormClass.omearaLocalHasseSymbol_eq`). The two conventions differ already in
-  rank one: for `⟨-1⟩` over `ℝ`, Lam's `s` is the empty product `1`, while O'Meara's symbol is
-  `(-1, -1) = -1`.
-* **Lam's `c`**, the Witt invariant (Lam V.3.12), is the class of the Clifford algebra of `q`
-  when `n` is even, and of its even Clifford algebra when `n` is odd
-  (`TauCeti.RegularFormClass.cliffordInvariant`). It is not a product over pairs, but Lam V.3.20
-  expresses it through `s(q)`, the discriminant and the rank
-  (`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`).
+* *Lam's $`s`* (Lam V.3.17) is $`\prod_{i<j} (a_i, a_j)`, the product over pairs of distinct indices
+  treated in this file, with the empty product in ranks $`0` and $`1`. The Hasse invariants of Tau
+  Ceti follow this convention:
+  {name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Hasse.Basic")}`TauCeti.RegularFormClass.hasseInvariant`
+  with values in the Brauer group, and
+  {name (scope := "TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse")}`TauCeti.RegularFormClass.localHasse`
+  with Hilbert symbols over a nonarchimedean local field.
+* *Serre's $`\varepsilon`* (Serre, _A Course in Arithmetic_, IV.2.1) is the same product
+  $`\prod_{i<j} (a_i, a_j)` of Hilbert symbols over $`\mathbb{Q}_p` or $`\mathbb{R}`, so it agrees
+  with Lam's $`s`; over $`\mathbb{Q}_p` it is
+  {name (scope := "TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse")}`TauCeti.RegularFormClass.localHasse`.
+  It has nothing to do with Serre's sign $`\varepsilon(u) = (u - 1)/2 \bmod 2` of a unit $`u` of
+  $`\mathbb{Z}_2` (Serre II.3.3), which is
+  {name (scope := "TauCeti.NumberTheory.Padics.SerreSigns")}`TauCeti.serreEps`.
+* *O'Meara's Hasse symbol*, the invariant of his classification over local fields (O'Meara 63:20),
+  is $`\prod_{i\le j} (a_i, a_j)`, which also takes the diagonal pairs. Since $`(a, a) = (a, -1)`,
+  it is Lam's $`s(q)` times $`(d, -1)`, where $`d = a_1 \cdots a_n` is the unsigned discriminant
+  ({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Hasse.Basic")}`TauCeti.RegularFormClass.omearaHasseSymbol_eq`
+  and
+  {name (scope := "TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse")}`TauCeti.RegularFormClass.omearaLocalHasseSymbol_eq`).
+  The two conventions differ already in rank one: for $`\langle-1\rangle` over $`\mathbb{R}`, Lam's
+  $`s` is the empty product $`1`, while O'Meara's symbol is $`(-1, -1) = -1`.
+* *Lam's $`c`*, the Witt invariant (Lam V.3.12), is the class of the Clifford algebra of $`q` when
+  $`n` is even, and of its even Clifford algebra when $`n` is odd
+  ({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Clifford.Basic")}`TauCeti.RegularFormClass.cliffordInvariant`).
+  It is not a product over pairs, but Lam V.3.20 expresses it through $`s(q)`, the discriminant and
+  the rank
+  ({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Clifford.Basic")}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`).
 
-⚠ Lam (p. 120, Caution) records that the formula relating `c` and `s` published by
-C. T. C. Wall is incorrect; `TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`
+⚠ Lam (p. 120, Caution) records that the formula relating $`c` and $`s` published by C. T. C. Wall
+is incorrect;
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Clifford.Basic")}`TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`
 is Lam's formula, so a comparison with another source should start from it.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter I, Theorem 5.2, and Chapter V, §3, in particular
   3.12, 3.17, 3.18, 3.20 and the Caution on p. 120.
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer (1973),
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer (1973),
   Chapter II, §3.3, and Chapter IV, §2.1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), §63:20.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), §63:20.
 -/
 
 public section
@@ -89,8 +102,8 @@ universe u v
 
 variable {R : Type u} {M : Type v} [CommMonoid M] {n : ℕ}
 
-/-- **Pairwise products are invariant under a permutation step.** For a symmetric pairing `F`,
-reordering the coefficients does not change `∏_{i<j} F (w i) (w j)`. -/
+/-- *Pairwise products are invariant under a permutation step.* For a symmetric pairing {lean}`F`,
+reordering the coefficients does not change $`\prod_{i<j} F(w(i), w(j))`. -/
 theorem PermutationStep.prod_prod_Ioi_eq [CommSemiring R] {F : Rˣ → Rˣ → M}
     (hF : ∀ a b, F a b = F b a) {w w' : Fin n → Rˣ} (h : PermutationStep w w') :
     ∏ i, ∏ j ∈ Ioi i, F (w i) (w j) = ∏ i, ∏ j ∈ Ioi i, F (w' i) (w' j) := by
@@ -103,10 +116,10 @@ section Binary
 
 variable [CommRing R] [Invertible (2 : R)] {F : Rˣ → Rˣ → M}
 
-/-- **Pairwise products are invariant under a binary step.** Let `F` be multiplicative in its first
-argument and take equal values on the coefficients of isometric binary forms. Then replacing two
-coefficients of a diagonal form by the coefficients of an isometric binary form does not change
-`∏_{i<j} F (w i) (w j)`. -/
+/-- *Pairwise products are invariant under a binary step.* Let {lean}`F` be multiplicative in its
+first argument and take equal values on the coefficients of isometric binary forms. Then replacing
+two coefficients of a diagonal form by the coefficients of an isometric binary form does not change
+$`\prod_{i<j} F(w(i), w(j))`. -/
 theorem BinaryStep.prod_prod_Ioi_eq (hmul : ∀ a b c, F (a * b) c = F a c * F b c)
     (hF : ∀ a b c d : Rˣ, (weightedSumSquares R ![(a : R), (b : R)]).Equivalent
       (weightedSumSquares R ![(c : R), (d : R)]) → F a b = F c d)

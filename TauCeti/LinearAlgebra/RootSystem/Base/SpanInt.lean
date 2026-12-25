@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots in the integral span of a base, for pairings sharing the reflections
 
-Mathlib's `RootPairing.Base.root_mem_span_int` says that every root of `P` lies in the `ℤ`-span of
-the simple roots of a base `b` of `P`. This file extends the statement to any crystallographic
-root pairing `Q` on the same root indices whose reflections permute them as those of `P` do, with
-the simple indices of `b` (a rescaling of `P`, or its flip, for instance), under the hypotheses of
-Mathlib's `RootPairing.Base.induction_reflect` on `P`.
+Mathlib's {name}`RootPairing.Base.root_mem_span_int` says that every root of $`P` lies in the
+$`\mathbb{Z}`-span of the simple roots of a base $`b` of $`P`. This file extends the statement to
+any crystallographic root pairing $`Q` on the same root indices whose reflections permute them as
+those of $`P` do, with the simple indices of $`b` (a rescaling of $`P`, or its flip, for instance),
+under the hypotheses of Mathlib's {name}`RootPairing.Base.induction_reflect` on $`P`.
 
 ## Main results
 
-* `RootPairing.Base.root_mem_span_int_of_reflectionPerm_eq`: the roots of `Q` lie in the `ℤ`-span
-  of `{Q.root i : i ∈ b.support}`.
+* {forward}`RootPairing.Base.root_mem_span_int_of_reflectionPerm_eq`: the roots of $`Q` lie in the
+  $`\mathbb{Z}`-span of $`\{\operatorname{root}_Q(i) : i \in \operatorname{support}(b)\}`.
 -/
 
 public section
 
 namespace RootPairing
 
-/-- **The roots of a crystallographic pairing with the reflection permutations of `P` lie in the
-`ℤ`-span of its simple roots for a base of `P`.** This extends Mathlib's
-`RootPairing.Base.root_mem_span_int` to pairings `Q` sharing the reflection permutations of `P`,
-under the hypotheses of `RootPairing.Base.induction_reflect`. -/
+/-- *The roots of a crystallographic pairing with the reflection permutations of {lean}`P` lie in
+the $`\mathbb{Z}`-span of its simple roots for a base of {lean}`P`.* This extends Mathlib's
+{name}`RootPairing.Base.root_mem_span_int` to pairings {lean}`Q` sharing the reflection permutations
+of {lean}`P`, under the hypotheses of {name}`RootPairing.Base.induction_reflect`. -/
 theorem Base.root_mem_span_int_of_reflectionPerm_eq {ι R M N : Type*} [CommRing R] [CharZero R]
     [IsDomain R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Finite ι]
     {P : RootPairing ι R M N} [P.IsCrystallographic] [P.IsReduced] (b : P.Base)

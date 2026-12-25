@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded power torsion in quotients
 
@@ -25,8 +27,9 @@ public section
 
 namespace Submodule
 
-/-- If `S ≤ ker h`, bounds on power torsion in `ker h / S` and in `range h` give a bound
-in the quotient by `S`. Annihilation of the whole kernel quotient is not required. -/
+/-- If $`S \le \ker h`, bounds on power torsion in $`\ker h / S` and in {lean}`LinearMap.range h`
+give a bound in the quotient by {lean}`S`. Annihilation of the whole kernel quotient is not
+required. -/
 theorem pow_smul_quotient_eq_zero_of_le_ker_of_bounded_torsion_of_pow_smul_eq_zero
     {R : Type*} [Ring R] {r : R} {k l : ℕ}
     {N P : Type*} [AddCommGroup N] [Module R N] [AddCommMonoid P] [Module R P]

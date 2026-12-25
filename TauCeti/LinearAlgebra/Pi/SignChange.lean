@@ -8,22 +8,28 @@ module
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate sign changes and functions changing sign on a two-element orbit
 
-`TauCeti.piSignChange` negates the coordinates selected by an arbitrary decidable predicate
+{forward}`TauCeti.piSignChange` negates the coordinates selected by an arbitrary decidable predicate
 as an involutive linear equivalence, over any semiring acting on an additive commutative group.
 
-Let `σ` be a map without fixed points on a type `α` whose elements are `a` and `σ a`. A function
-`α → R` that changes sign under `σ` (`g (σ a') = -g a'`) is determined by its value at `a`, and
-that value can be any element of `R`. So evaluation at `a` is a bijection from the functions
-changing sign under `σ` onto `R` (`TauCeti.eval_bijective_of_mem_iff_apply_eq_neg`), stated for
-any submodule of `α → R` with exactly these functions as elements.
+Let $`\sigma` be a map without fixed points on a type $`\alpha` whose elements are $`a` and
+$`\sigma a`. A function $`\alpha \to R` that changes sign under $`\sigma`
+($`g(\sigma(a')) = -g(a')`) is determined by its value at $`a`, and that value can be any element of
+$`R`. So evaluation at $`a` is a bijection from the functions changing sign under $`\sigma` onto
+$`R` ({forward}`TauCeti.eval_bijective_of_mem_iff_apply_eq_neg`), stated for any submodule of
+$`\alpha \to R` with exactly these functions as elements.
 
 This is the common rank-one argument behind the sign module of a fibre of a double cover
-(`TauCeti.signFiberEquiv`, with `σ` the deck involution) and the orientation line of a vector
-space (`Orientation.orientationLineEquiv`, with `σ` the negation of orientations).
+({name (scope := "TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Basic")}`TauCeti.signFiberEquiv`,
+with $`\sigma` the deck involution) and the orientation line of a vector space
+({name (scope := "TauCeti.LinearAlgebra.Orientation.Line")}`Orientation.orientationLineEquiv`, with
+$`\sigma` the negation of orientations).
 -/
 
 public section
@@ -32,9 +38,9 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R] {α : Type*}
 
-/-- Let `σ` have no fixed points on a type whose elements are `a` and `σ a`. On a submodule of the
-functions `α → R` whose elements are exactly the functions changing sign under `σ`, evaluation at
-`a` is bijective. -/
+/-- Let {lean}`σ` have no fixed points on a type whose elements are {lean}`a` and {lean}`σ a`. On a
+submodule of the functions $`\alpha \to R` whose elements are exactly the functions changing sign
+under {lean}`σ`, evaluation at {lean}`a` is bijective. -/
 theorem eval_bijective_of_mem_iff_apply_eq_neg {σ : α → α} (hfix : ∀ a', σ a' ≠ a') {a : α}
     (hcases : ∀ a', a' = a ∨ a' = σ a) {S : Submodule R (α → R)}
     (hS : ∀ g, g ∈ S ↔ ∀ a', g (σ a') = -g a') :

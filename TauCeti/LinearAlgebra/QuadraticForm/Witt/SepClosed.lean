@@ -8,16 +8,18 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.SepClosed
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.BaseChange
 
+set_option doc.verso true
+
 /-!
 # The Witt ring of a separably closed field
 
 Over a separably closed field of characteristic different from two, rank classifies regular
 quadratic forms. A hyperbolic plane has rank two, so rank modulo two classifies their Witt classes.
-In particular, the Witt ring of `ℂ` is `ZMod 2`.
+In particular, the Witt ring of $`\mathbb{C}` is {lean}`ZMod 2`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter II, §3.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter II, §3.
 -/
 
 public section

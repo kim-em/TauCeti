@@ -7,39 +7,42 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.QuadraticExtension
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternary descent
 
-Let `F` be a field of characteristic not two and `Q` a regular quadratic form of dimension four
-over `F` whose discriminant is the square class of a nonsquare `d`. Let `E = F(√d)`, a quadratic
-field extension of `F`. Then `Q` is isotropic over `F` exactly when its scalar extension to `E` is
-isotropic (O'Meara 58:7).
+Let $`F` be a field of characteristic not two and $`Q` a regular quadratic form of dimension four
+over $`F` whose discriminant is the square class of a nonsquare $`d`. Let $`E = F(\sqrt{d})`, a
+quadratic field extension of $`F`. Then $`Q` is isotropic over $`F` exactly when its scalar
+extension to $`E` is isotropic (O'Meara 58:7).
 
 This is what makes a quaternary form accessible to arguments over the discriminant field: over
-`E` the discriminant of `Q` becomes a square, and the theorem descends isotropy back to `F`.
+$`E` the discriminant of $`Q` becomes a square, and the theorem descends isotropy back to $`F`.
 
 The hypotheses have the following roles.
 
-* The dimension is exactly four. Over `F = ℚ(i)`, the binary form `⟨1, 2⟩` has discriminant `[2]`
-  and is anisotropic, as `-2` is not a square in `ℚ(i)`, but it becomes isotropic over `F(√2)`,
-  where `-2 = (i√2)²`.
-* The discriminant is the plain discriminant `TauCeti.RegularFormClass.discr`; in dimension four
-  the signed discriminant differs from it by the class of `-1`.
-* `E` is a quadratic extension of `F` containing a square root `s` of the nonsquare `d`, which
-  pins it down as `F(s)`. A larger field containing a square root of `d`, such as `F(√d, √e)`, is
-  not covered.
+* The dimension is exactly four. Over $`F = \mathbb{Q}(i)`, the binary form $`\langle1, 2\rangle`
+  has discriminant $`[2]` and is anisotropic, as $`-2` is not a square in $`\mathbb{Q}(i)`, but it
+  becomes isotropic over $`F(\sqrt{2})`, where $`-2 = (i\sqrt{2})^2`.
+* The discriminant is the plain discriminant {name}`TauCeti.RegularFormClass.discr`; in dimension
+  four the signed discriminant differs from it by the class of $`-1`.
+* $`E` is a quadratic extension of $`F` containing a square root $`s` of the nonsquare $`d`, which
+  pins it down as $`F(s)`. A larger field containing a square root of $`d`, such as
+  $`F(\sqrt{d}, \sqrt{e})`, is not covered.
 
 ## Main results
 
-* `QuadraticForm.not_anisotropic_of_not_anisotropic_baseChange_quaternary`: quaternary descent of
-  isotropy from `F(√d)` to `F`.
-* `QuadraticForm.anisotropic_baseChange_iff_quaternary`: a quaternary form of nonsquare discriminant
-  `d` is anisotropic over `F(√d)` exactly when it is anisotropic over `F`.
+* {forward}`QuadraticForm.not_anisotropic_of_not_anisotropic_baseChange_quaternary`: quaternary
+  descent of isotropy from $`F(\sqrt{d})` to $`F`.
+* {forward}`QuadraticForm.anisotropic_baseChange_iff_quaternary`: a quaternary form of nonsquare
+  discriminant $`d` is anisotropic over $`F(\sqrt{d})` exactly when it is anisotropic over $`F`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), 58:7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), 58:7.
 -/
 
 public section
@@ -56,9 +59,9 @@ section OrthogonalPair
 
 variable [Invertible (2 : F)] [FiniteDimensional F V]
 
-/-- The descent step: in a regular quaternary space of discriminant `[d]`, an orthogonal pair
-`x, y` with `Q x = -d Q y ≠ 0` forces isotropy, because its orthogonal complement is a plane of
-discriminant `[-1]`. -/
+/-- The descent step: in a regular quaternary space of discriminant $`[d]`, an orthogonal pair
+$`x, y` with $`Q x = -d Q y \ne 0` forces isotropy, because its orthogonal complement is a plane of
+discriminant $`[-1]`. -/
 private theorem not_anisotropic_of_orthogonal_pair (Q : QuadraticForm F V) (hQ : Q.Nondegenerate)
     (hdim : Module.finrank F V = 4) (d : Fˣ)
     (hd : RegularFormClass.discr (formClass Q hQ) = squareClass d) {x y : V} (e : Fˣ)
@@ -110,10 +113,11 @@ end OrthogonalPair
 variable [Invertible (2 : F)] [FiniteDimensional F V]
   {E : Type w} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- **Quaternary descent** (O'Meara 58:7). Let `Q` be a regular quadratic form of dimension four
-over a field `F` of characteristic not two, whose discriminant is the square class of a nonsquare
-`d`, and let `E` be a field of degree two over `F` containing a square root `s` of `d`, so that
-`E = F(s)`. If `Q` is isotropic over `E`, then it is isotropic over `F`. -/
+/-- *Quaternary descent* (O'Meara 58:7). Let {lean}`Q` be a regular quadratic form of dimension four
+over a field {lean}`F` of characteristic not two, whose discriminant is the square class of a
+nonsquare {lean}`d`, and let {lean}`E` be a field of degree two over {lean}`F` containing a square
+root {lean}`s` of {lean}`d`, so that $`E = F(s)`. If {lean}`Q` is isotropic over {lean}`E`, then it
+is isotropic over {lean}`F`. -/
 theorem _root_.QuadraticForm.not_anisotropic_of_not_anisotropic_baseChange_quaternary
     (Q : QuadraticForm F V)
     (hQ : Q.Nondegenerate) (hdim : Module.finrank F V = 4) (d : Fˣ)
@@ -134,9 +138,9 @@ theorem _root_.QuadraticForm.not_anisotropic_of_not_anisotropic_baseChange_quate
   simp only [Units.val_mul, Units.val_neg, Units.val_mk0]
   linear_combination hxy
 
-/-- **Quaternary descent**, as an equivalence: a regular quaternary form whose discriminant is the
-square class of a nonsquare `d` is anisotropic over `F(√d)` exactly when it is anisotropic over
-`F`. -/
+/-- *Quaternary descent*, as an equivalence: a regular quaternary form whose discriminant is the
+square class of a nonsquare {lean}`d` is anisotropic over $`F(\sqrt{d})` exactly when it is
+anisotropic over {lean}`F`. -/
 theorem _root_.QuadraticForm.anisotropic_baseChange_iff_quaternary
     (Q : QuadraticForm F V) (hQ : Q.Nondegenerate)
     (hdim : Module.finrank F V = 4) (d : Fˣ)

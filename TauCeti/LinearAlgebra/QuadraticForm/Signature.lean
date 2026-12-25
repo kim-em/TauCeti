@@ -21,6 +21,9 @@ import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Definiteness and the signature of a quadratic form
@@ -28,7 +31,7 @@ import TauCeti.LinearAlgebra.QuadraticForm.Prod
 This file characterizes positive and negative semidefiniteness by the vanishing of the
 opposite index of inertia. It also characterizes positive-definiteness by the negative
 index and the radical. These are convenient consequences of Sylvester's law of inertia which
-complement Mathlib's definitions of `QuadraticMap.PosDef`, `sigPos`, and `sigNeg`.
+complement Mathlib's definitions of {name}`QuadraticMap.PosDef`, {name}`sigPos`, and {name}`sigNeg`.
 
 It also proves that restriction to a subspace cannot increase either index of inertia, that an
 orthogonal family of vectors of positive (or negative) square bounds the corresponding index, that
@@ -36,94 +39,100 @@ quotienting a quadratic form by its radical preserves both indices, and that mul
 positive scalar preserves both indices while multiplication by a negative scalar exchanges them; a
 form which a linear automorphism negates has equal indices.
 Finally, both indices are additive under orthogonal products and over complementary
-polar-orthogonal subspaces (in particular over `W` and `W^⊥` when a reflexive bilinear form is
-nondegenerate on `W`), restriction to a subspace of codimension `c` lowers each index by at most
-`c`, and an orthogonal family of vectors of positive (negative) square has at most as many members
+polar-orthogonal subspaces (in particular over $`W` and $`W^\perp` when a reflexive bilinear form is
+nondegenerate on $`W`), restriction to a subspace of codimension $`c` lowers each index by at most
+$`c`, and an orthogonal family of vectors of positive (negative) square has at most as many members
 as the positive (negative) index.
 
 ## Main results
 
-* `QuadraticForm.forall_nonneg_iff_sigNeg_eq_zero`: nonnegativity is characterized by
+* {forward}`QuadraticForm.forall_nonneg_iff_sigNeg_eq_zero`: nonnegativity is characterized by
   vanishing negative index of inertia.
-* `QuadraticForm.forall_nonpos_iff_sigPos_eq_zero`: nonpositivity is characterized by
+* {forward}`QuadraticForm.forall_nonpos_iff_sigPos_eq_zero`: nonpositivity is characterized by
   vanishing positive index of inertia.
-* `QuadraticForm.exists_submodule_finrank_eq_sigPos_and_posDef` and
-  `QuadraticForm.exists_submodule_finrank_eq_sigNeg_and_negDef`: a definite subspace of dimension
-  the corresponding index of inertia exists, without finite-dimensionality.
-* `QuadraticForm.sigPos_eq_zero_of_not_finite` and `QuadraticForm.sigNeg_eq_zero_of_not_finite`:
-  both indices of inertia vanish when the space is not finite.
-* `QuadraticForm.sigPos_restrict_le`: restriction to a subspace cannot increase the
+* {forward}`QuadraticForm.exists_submodule_finrank_eq_sigPos_and_posDef` and
+  {forward}`QuadraticForm.exists_submodule_finrank_eq_sigNeg_and_negDef`: a definite subspace of
+  dimension the corresponding index of inertia exists, without finite-dimensionality.
+* {forward}`QuadraticForm.sigPos_eq_zero_of_not_finite` and
+  {forward}`QuadraticForm.sigNeg_eq_zero_of_not_finite`: both indices of inertia vanish when the
+  space is not finite.
+* {forward}`QuadraticForm.sigPos_restrict_le`: restriction to a subspace cannot increase the
   positive index of inertia.
-* `QuadraticForm.sigNeg_restrict_le`: restriction to a subspace cannot increase the
+* {forward}`QuadraticForm.sigNeg_restrict_le`: restriction to a subspace cannot increase the
   negative index of inertia.
-* `QuadraticForm.card_le_sigPos_of_isOrthoᵢ` and `QuadraticForm.card_le_sigNeg_of_isOrthoᵢ`: a
-  family of pairwise orthogonal vectors of positive (resp. negative) square bounds the positive
-  (resp. negative) index of inertia from below.
-* `QuadraticForm.sigPos_smul_of_pos` and `QuadraticForm.sigNeg_smul_of_pos`: positive scaling
-  preserves both indices.
-* `QuadraticForm.sigPos_smul_of_neg` and `QuadraticForm.sigNeg_smul_of_neg`: negative scaling
-  exchanges the two indices.
-* `QuadraticForm.sigNeg_eq_sigPos_of_comp_eq_neg`: a form negated by a linear automorphism has
-  equal indices of inertia.
-* `QuadraticForm.sigNeg_eq_sigPos_of_isCompl`: a form vanishing on two complementary submodules
+* {forward}`QuadraticForm.card_le_sigPos_of_isOrthoᵢ` and
+  {forward}`QuadraticForm.card_le_sigNeg_of_isOrthoᵢ`: a family of pairwise orthogonal vectors of
+  positive (resp. negative) square bounds the positive (resp. negative) index of inertia from below.
+* {forward}`QuadraticForm.sigPos_smul_of_pos` and {forward}`QuadraticForm.sigNeg_smul_of_pos`:
+  positive scaling preserves both indices.
+* {forward}`QuadraticForm.sigPos_smul_of_neg` and {forward}`QuadraticForm.sigNeg_smul_of_neg`:
+  negative scaling exchanges the two indices.
+* {forward}`QuadraticForm.sigNeg_eq_sigPos_of_comp_eq_neg`: a form negated by a linear automorphism
   has equal indices of inertia.
-* `QuadraticForm.sigPos_lift_radical`: quotienting by the radical preserves the positive
+* {forward}`QuadraticForm.sigNeg_eq_sigPos_of_isCompl`: a form vanishing on two complementary
+  submodules has equal indices of inertia.
+* {forward}`QuadraticForm.sigPos_lift_radical`: quotienting by the radical preserves the positive
   index of inertia.
-* `QuadraticForm.sigNeg_lift_radical`: quotienting by the radical preserves the negative
+* {forward}`QuadraticForm.sigNeg_lift_radical`: quotienting by the radical preserves the negative
   index of inertia.
-* `QuadraticForm.sigPos_lift` and `QuadraticForm.sigNeg_lift`: more generally, quotienting by any
-  subspace of the radical preserves both indices of inertia.
-* `QuadraticForm.sigPos_comp_of_surjective` and `QuadraticForm.sigNeg_comp_of_surjective`: pulling
-  a form back along a surjective linear map preserves both indices of inertia.
-* `QuadraticForm.sigPos_prod` and `QuadraticForm.sigNeg_prod`: the indices of
+* {forward}`QuadraticForm.sigPos_lift` and {forward}`QuadraticForm.sigNeg_lift`: more generally,
+  quotienting by any subspace of the radical preserves both indices of inertia.
+* {forward}`QuadraticForm.sigPos_comp_of_surjective` and
+  {forward}`QuadraticForm.sigNeg_comp_of_surjective`: pulling a form back along a surjective linear
+  map preserves both indices of inertia.
+* {forward}`QuadraticForm.sigPos_prod` and {forward}`QuadraticForm.sigNeg_prod`: the indices of
   inertia are additive under orthogonal products.
-* `QuadraticForm.posDef_of_sigPos_eq_finrank`: in finite dimension, a positive index equal
+* {forward}`QuadraticForm.posDef_of_sigPos_eq_finrank`: in finite dimension, a positive index equal
   to the dimension implies positive-definiteness.
-* `QuadraticForm.posDef_iff_sigNeg_eq_zero_and_radical_eq_bot`: positive-definiteness
+* {forward}`QuadraticForm.posDef_iff_sigNeg_eq_zero_and_radical_eq_bot`: positive-definiteness
   is characterized by vanishing negative index and trivial radical.
-* `QuadraticForm.posDef_iff_sigPos_sub_sigNeg_eq_finrank`: in finite dimension, the positive
-  index minus the negative index equals the dimension exactly for positive-definite forms.
-* `QuadraticForm.sigPos_add_sigNeg_of_nondegenerate`: the two indices of inertia of a
+* {forward}`QuadraticForm.posDef_iff_sigPos_sub_sigNeg_eq_finrank`: in finite dimension, the
+  positive index minus the negative index equals the dimension exactly for positive-definite forms.
+* {forward}`QuadraticForm.sigPos_add_sigNeg_of_nondegenerate`: the two indices of inertia of a
   nondegenerate quadratic form add up to the dimension.
-* `Matrix.sigPos_add_sigNeg_toQuadraticForm'`: the two indices of inertia of the quadratic form
-  of a symmetric matrix add up to its rank.
-* `QuadraticForm.sigPos_eq_finrank_of_posDef` and `QuadraticForm.sigNeg_eq_zero_of_posDef`: a
-  positive-definite form has positive index of inertia the dimension and negative index `0`.
-* `QuadraticForm.sigPos_eq_finrank_of_isCompl` and `QuadraticForm.sigNeg_eq_finrank_of_isCompl`:
-  a nondegenerate form vanishing on two complementary subspaces `A` and `B` has both indices of
-  inertia equal to `dim A`.
-* `QuadraticForm.sigPos_eq_finrank_of_isCompl_of_posDef` and
-  `QuadraticForm.sigNeg_eq_finrank_of_isCompl_of_negDef`: a form which is positive (negative)
-  definite on `A` and negative (positive) semidefinite on a complement of `A` has positive
-  (negative) index of inertia `dim A`.
-* `QuadraticForm.sigNeg_eq_finrank_of_injective`: the same for a form which is negative definite
-  and nonnegative on the preimages, under an injective map, of two independent subspaces of its
-  range whose dimensions add up to `dim M`.
-* `QuadraticForm.sigPos_le_sigPos_restrict_add` and `QuadraticForm.sigNeg_le_sigNeg_restrict_add`:
-  restriction to a subspace of codimension `c` lowers each index of inertia by at most `c`.
-* `QuadraticForm.sigPos_eq_add_of_isCompl` and `QuadraticForm.sigNeg_eq_add_of_isCompl`: the
-  indices of inertia are additive over two complementary polar-orthogonal subspaces.
-* `LinearMap.BilinForm.sigPos_toQuadraticMap_eq_add_restrict_orthogonal` and
-  `LinearMap.BilinForm.sigNeg_toQuadraticMap_eq_add_restrict_orthogonal`: for a reflexive form
-  nondegenerate on `W`, the indices of inertia of `W` and `W^⊥` add up.
-* `LinearMap.BilinForm.sigPos_sigNeg_restrict_span_of_neg` and
-  `LinearMap.BilinForm.sigPos_sigNeg_restrict_span_of_pos`: the indices of inertia of a line
-  spanned by a vector of negative or positive square.
-* `LinearMap.BilinForm.card_le_sigPos_toQuadraticMap_of_iIsOrtho` and
-  `LinearMap.BilinForm.card_le_sigNeg_toQuadraticMap_of_iIsOrtho`: an orthogonal family of
-  vectors of positive (negative) square has at most `sigPos` (`sigNeg`) members.
-* `LinearMap.BilinForm.sigPos_eq_ncard_of_toMatrix_eq_diagonal` and
-  `LinearMap.BilinForm.sigNeg_eq_ncard_of_toMatrix_eq_diagonal`: a form whose Gram matrix in some
-  basis is `diagonal w` has as many positive (negative) squares as `w` has positive (negative)
-  entries.
-* `QuadraticForm.sigNeg_weightedSumSquares_ite_lt`: the Morse normal form
-  `-x₀² - ⋯ - x_{r-1}² + x_r² + ⋯ + x_{r+q-1}²` has negative index of inertia `r`.
-* `LinearMap.BilinForm.sign_det_toMatrix_eq_neg_one_pow_sigNeg`: over a linearly ordered field,
-  the Gram determinant of a symmetric nondegenerate form has sign `(-1) ^ sigNeg` in every basis.
+* {forward}`Matrix.sigPos_add_sigNeg_toQuadraticForm'`: the two indices of inertia of the quadratic
+  form of a symmetric matrix add up to its rank.
+* {forward}`QuadraticForm.sigPos_eq_finrank_of_posDef` and
+  {forward}`QuadraticForm.sigNeg_eq_zero_of_posDef`: a positive-definite form has positive index of
+  inertia the dimension and negative index $`0`.
+* {forward}`QuadraticForm.sigPos_eq_finrank_of_isCompl` and
+  {forward}`QuadraticForm.sigNeg_eq_finrank_of_isCompl`: a nondegenerate form vanishing on two
+  complementary subspaces $`A` and $`B` has both indices of inertia equal to $`\dim A`.
+* {forward}`QuadraticForm.sigPos_eq_finrank_of_isCompl_of_posDef` and
+  {forward}`QuadraticForm.sigNeg_eq_finrank_of_isCompl_of_negDef`: a form which is positive
+  (negative) definite on $`A` and negative (positive) semidefinite on a complement of $`A` has
+  positive (negative) index of inertia $`\dim A`.
+* {forward}`QuadraticForm.sigNeg_eq_finrank_of_injective`: the same for a form which is negative
+  definite and nonnegative on the preimages, under an injective map, of two independent subspaces of
+  its range whose dimensions add up to $`\dim M`.
+* {forward}`QuadraticForm.sigPos_le_sigPos_restrict_add` and
+  {forward}`QuadraticForm.sigNeg_le_sigNeg_restrict_add`: restriction to a subspace of codimension
+  $`c` lowers each index of inertia by at most $`c`.
+* {forward}`QuadraticForm.sigPos_eq_add_of_isCompl` and
+  {forward}`QuadraticForm.sigNeg_eq_add_of_isCompl`: the indices of inertia are additive over two
+  complementary polar-orthogonal subspaces.
+* {forward}`LinearMap.BilinForm.sigPos_toQuadraticMap_eq_add_restrict_orthogonal` and
+  {forward}`LinearMap.BilinForm.sigNeg_toQuadraticMap_eq_add_restrict_orthogonal`: for a reflexive
+  form nondegenerate on $`W`, the indices of inertia of $`W` and $`W^\perp` add up.
+* {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_span_of_neg` and
+  {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_span_of_pos`: the indices of inertia of a
+  line spanned by a vector of negative or positive square.
+* {forward}`LinearMap.BilinForm.card_le_sigPos_toQuadraticMap_of_iIsOrtho` and
+  {forward}`LinearMap.BilinForm.card_le_sigNeg_toQuadraticMap_of_iIsOrtho`: an orthogonal family of
+  vectors of positive (negative) square has at most {name}`sigPos` ({name}`sigNeg`) members.
+* {forward}`LinearMap.BilinForm.sigPos_eq_ncard_of_toMatrix_eq_diagonal` and
+  {forward}`LinearMap.BilinForm.sigNeg_eq_ncard_of_toMatrix_eq_diagonal`: a form whose Gram matrix
+  in some basis is $`\operatorname{diagonal}(w)` has as many positive (negative) squares as $`w` has
+  positive (negative) entries.
+* {forward}`QuadraticForm.sigNeg_weightedSumSquares_ite_lt`: the Morse normal form
+  $`-x_0^2 - \cdots - x_{r-1}^2 + x_r^2 + \cdots + x_{r+q-1}^2` has negative index of inertia $`r`.
+* {forward}`LinearMap.BilinForm.sign_det_toMatrix_eq_neg_one_pow_sigNeg`: over a linearly ordered
+  field, the Gram determinant of a symmetric nondegenerate form has sign
+  $`(-1)^{\operatorname{sigNeg}}` in every basis.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -136,17 +145,17 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [LinearOrder R] [AddCommGroup M] [Module R M]
 
-/-- If a linear automorphism `e` negates a quadratic form, `Q (e v) = -Q v`, then `Q` and `-Q` are
-equivalent, so the two indices of inertia of `Q` agree. For example, the real part of a complex
-quadratic form is negated by multiplication by `I`. -/
+/-- If a linear automorphism {lean}`e` negates a quadratic form, {lean}`∀ v, Q (e v) = -Q v`, then
+{lean}`Q` and $`-Q` are equivalent, so the two indices of inertia of {lean}`Q` agree. For example,
+the real part of a complex quadratic form is negated by multiplication by $`I`. -/
 theorem sigNeg_eq_sigPos_of_comp_eq_neg (Q : _root_.QuadraticForm R M) (e : M ≃ₗ[R] M)
     (he : ∀ v, Q (e v) = -Q v) : sigNeg Q = sigPos Q := by
   rw [← sigPos_neg]
   exact (QuadraticMap.Equivalent.sigPos_eq ⟨⟨e, fun v ↦ by simp [he]⟩⟩).symm
 
-/-- A quadratic form vanishing on two complementary submodules `A` and `B` has equal indices of
-inertia: the automorphism `a + b ↦ a - b` negates it, since `Q (a + b)` is the polar pairing of
-`a` and `b`. -/
+/-- A quadratic form vanishing on two complementary submodules {lean}`A` and {lean}`B` has equal
+indices of inertia: the automorphism $`a + b \mapsto a - b` negates it, since $`Q(a + b)` is the
+polar pairing of $`a` and $`b`. -/
 theorem sigNeg_eq_sigPos_of_isCompl (Q : _root_.QuadraticForm R M) {A B : Submodule R M}
     (hAB : IsCompl A B) (hA : Q.IsTotallyIsotropic A) (hB : Q.IsTotallyIsotropic B) :
     sigNeg Q = sigPos Q := by
@@ -159,8 +168,9 @@ theorem sigNeg_eq_sigPos_of_isCompl (Q : _root_.QuadraticForm R M) {A B : Submod
   rw [QuadraticMap.map_add Q, QuadraticMap.map_add Q, QuadraticMap.map_neg, polar_neg_right]
   simp [hA.apply_eq_zero a.property, hB.apply_eq_zero b.property]
 
-/-- **A positive-definite subspace of dimension the positive index of inertia exists.** This is
-Mathlib's `exists_finrank_eq_sigPos_and_posDef` without the finite-dimensionality assumption. -/
+/-- *A positive-definite subspace of dimension the positive index of inertia exists.* This is
+Mathlib's {name}`exists_finrank_eq_sigPos_and_posDef` without the finite-dimensionality assumption.
+-/
 theorem exists_submodule_finrank_eq_sigPos_and_posDef (Q : _root_.QuadraticForm R M) :
     ∃ V : Submodule R M, Module.finrank R V = sigPos Q ∧ (Q.restrict V).PosDef := by
   classical
@@ -168,17 +178,17 @@ theorem exists_submodule_finrank_eq_sigPos_and_posDef (Q : _root_.QuadraticForm 
   generalize_proofs h
   exact (Finset.mem_filter.mp (Finset.max'_mem _ h)).2
 
-/-- **A negative-definite subspace of dimension the negative index of inertia exists.** -/
+/-- *A negative-definite subspace of dimension the negative index of inertia exists.* -/
 theorem exists_submodule_finrank_eq_sigNeg_and_negDef (Q : _root_.QuadraticForm R M) :
     ∃ V : Submodule R M, Module.finrank R V = sigNeg Q ∧ ((-Q).restrict V).PosDef :=
   exists_submodule_finrank_eq_sigPos_and_posDef (-Q)
 
-/-- On a zero-dimensional space the positive index of inertia is `0`. -/
+/-- On a zero-dimensional space the positive index of inertia is $`0`. -/
 theorem sigPos_eq_zero_of_finrank_eq_zero (Q : _root_.QuadraticForm R M)
     (h : Module.finrank R M = 0) : sigPos Q = 0 :=
   Nat.le_zero.mp ((sigPos_le_finrank Q).trans_eq h)
 
-/-- On a zero-dimensional space the negative index of inertia is `0`. -/
+/-- On a zero-dimensional space the negative index of inertia is $`0`. -/
 theorem sigNeg_eq_zero_of_finrank_eq_zero (Q : _root_.QuadraticForm R M)
     (h : Module.finrank R M = 0) : sigNeg Q = 0 :=
   sigPos_eq_zero_of_finrank_eq_zero (-Q) h
@@ -234,13 +244,13 @@ section Field
 
 variable {K M : Type*} [Field K] [LinearOrder K] [AddCommGroup M] [Module K M]
 
-/-- In a space that is not finite, the positive index of inertia is `0`, since it is at most the
-dimension, which is `0` by convention. -/
+/-- In a space that is not finite, the positive index of inertia is $`0`, since it is at most the
+dimension, which is $`0` by convention. -/
 theorem sigPos_eq_zero_of_not_finite (Q : _root_.QuadraticForm K M)
     (h : ¬Module.Finite K M) : sigPos Q = 0 :=
   Nat.le_zero.mp ((sigPos_le_finrank Q).trans_eq (Module.finrank_of_not_finite h))
 
-/-- In a space that is not finite, the negative index of inertia is `0`. -/
+/-- In a space that is not finite, the negative index of inertia is $`0`. -/
 theorem sigNeg_eq_zero_of_not_finite (Q : _root_.QuadraticForm K M)
     (h : ¬Module.Finite K M) : sigNeg Q = 0 :=
   sigPos_eq_zero_of_not_finite (-Q) h
@@ -317,8 +327,8 @@ theorem sigNeg_restrict_le (Q : _root_.QuadraticForm K M) (W : Subspace K M) :
   simpa only [hneg, sigPos_neg] using sigPos_restrict_le (-Q) W
 
 omit [IsStrictOrderedRing K] in
-/-- Restricting a quadratic form to a subspace `W` lowers its positive index by at most the
-codimension of `W`. -/
+/-- Restricting a quadratic form to a subspace {lean}`W` lowers its positive index by at most the
+codimension of {lean}`W`. -/
 theorem sigPos_le_sigPos_restrict_add (Q : _root_.QuadraticForm K M) (W : Submodule K M) :
     sigPos Q ≤ sigPos (Q.restrict W) + (Module.finrank K M - Module.finrank K W) := by
   obtain ⟨P, hPdim, hP⟩ := exists_finrank_eq_sigPos_and_posDef Q
@@ -334,8 +344,8 @@ theorem sigPos_le_sigPos_restrict_add (Q : _root_.QuadraticForm K M) (W : Submod
   omega
 
 omit [IsStrictOrderedRing K] in
-/-- Restricting a quadratic form to a subspace `W` lowers its negative index by at most the
-codimension of `W`. -/
+/-- Restricting a quadratic form to a subspace {lean}`W` lowers its negative index by at most the
+codimension of {lean}`W`. -/
 theorem sigNeg_le_sigNeg_restrict_add (Q : _root_.QuadraticForm K M) (W : Submodule K M) :
     sigNeg Q ≤ sigNeg (Q.restrict W) + (Module.finrank K M - Module.finrank K W) := by
   have hneg : (-Q).restrict W = -(Q.restrict W) := by
@@ -561,7 +571,7 @@ theorem posDef_iff_sigNeg_eq_zero_and_radical_eq_bot (Q : _root_.QuadraticForm K
 
 omit [FiniteDimensional K M] in
 /-- The positive and negative indices of inertia of a nondegenerate quadratic form add up to the
-dimension of the space. For a space that is not finite both sides are `0` by convention. -/
+dimension of the space. For a space that is not finite both sides are $`0` by convention. -/
 theorem sigPos_add_sigNeg_of_nondegenerate (Q : _root_.QuadraticForm K M) (hQ : Q.Nondegenerate) :
     sigPos Q + sigNeg Q = Module.finrank K M := by
   by_cases hM : Module.Finite K M
@@ -604,12 +614,13 @@ theorem posDef_iff_sigPos_sub_sigNeg_eq_finrank (Q : _root_.QuadraticForm K M) :
     have hb := sigPos_le_finrank Q
     exact posDef_of_sigPos_eq_finrank (by omega)
 
-/-- A nondegenerate quadratic form vanishing on two complementary subspaces `A` and `B` has
-positive index of inertia `dim A`; swapping the roles gives `dim A = dim B`. For example, the real
-intersection form on `H²(S¹ × Y)`, for a closed oriented three-manifold `Y`, vanishes on `p*H²(Y)`
-and on `[ds] ∪ p*H¹(Y)`, which Poincaré duality pairs perfectly, so its positive index is
-`dim H²(Y) = b₁(Y)`. Combine with `QuadraticMap.nondegenerate_of_isCompl` when nondegeneracy
-comes from a perfect pairing of `A` with `B`. -/
+/-- A nondegenerate quadratic form vanishing on two complementary subspaces {lean}`A` and {lean}`B`
+has positive index of inertia $`\dim A`; swapping the roles gives $`\dim A = \dim B`. For example,
+the real intersection form on $`H^2(S^1 \times Y)`, for a closed oriented three-manifold $`Y`,
+vanishes on $`p\cdot H^2(Y)` and on $`[ds] \cup p\cdot H^1(Y)`, which Poincaré duality pairs
+perfectly, so its positive index is $`\dim H^2(Y) = b_1(Y)`. Combine with
+{name}`QuadraticMap.nondegenerate_of_isCompl` when nondegeneracy comes from a perfect pairing of
+{lean}`A` with {lean}`B`. -/
 theorem sigPos_eq_finrank_of_isCompl (Q : _root_.QuadraticForm K M) (hQ : Q.Nondegenerate)
     {A B : Subspace K M} (hAB : IsCompl A B) (hA : Q.IsTotallyIsotropic A)
     (hB : Q.IsTotallyIsotropic B) :
@@ -621,8 +632,8 @@ theorem sigPos_eq_finrank_of_isCompl (Q : _root_.QuadraticForm K M) (hQ : Q.Nond
   have hleB := sigPos_add_finrank_le_of_nonpos (V := B) fun _ hx ↦ (hB.apply_eq_zero hx).le
   omega
 
-/-- A nondegenerate quadratic form vanishing on two complementary subspaces `A` and `B` has
-negative index of inertia `dim A`. -/
+/-- A nondegenerate quadratic form vanishing on two complementary subspaces {lean}`A` and {lean}`B`
+has negative index of inertia $`\dim A`. -/
 theorem sigNeg_eq_finrank_of_isCompl (Q : _root_.QuadraticForm K M) (hQ : Q.Nondegenerate)
     {A B : Subspace K M} (hAB : IsCompl A B) (hA : Q.IsTotallyIsotropic A)
     (hB : Q.IsTotallyIsotropic B) :
@@ -630,9 +641,9 @@ theorem sigNeg_eq_finrank_of_isCompl (Q : _root_.QuadraticForm K M) (hQ : Q.Nond
   rw [sigNeg_eq_sigPos_of_isCompl Q hAB hA hB, sigPos_eq_finrank_of_isCompl Q hQ hAB hA hB]
 
 omit [IsStrictOrderedRing K] in
-/-- **Sylvester's law of inertia for a definite splitting.** If a quadratic form is positive
-definite on a subspace `A` and negative semidefinite on a complement `B`, its positive index of
-inertia is `dim A`. -/
+/-- *Sylvester's law of inertia for a definite splitting.* If a quadratic form is positive definite
+on a subspace {lean}`A` and negative semidefinite on a complement {lean}`B`, its positive index of
+inertia is $`\dim A`. -/
 theorem sigPos_eq_finrank_of_isCompl_of_posDef (Q : _root_.QuadraticForm K M)
     {A B : Subspace K M} (hAB : IsCompl A B) (hA : (Q.restrict A).PosDef)
     (hB : ∀ x ∈ B, Q x ≤ 0) :
@@ -642,9 +653,9 @@ theorem sigPos_eq_finrank_of_isCompl_of_posDef (Q : _root_.QuadraticForm K M)
   have hleB := sigPos_add_finrank_le_of_nonpos hB
   omega
 
-/-- **Sylvester's law of inertia for a definite splitting.** If a quadratic form is negative
-definite on a subspace `A` and positive semidefinite on a complement `B`, its negative index of
-inertia is `dim A`. -/
+/-- *Sylvester's law of inertia for a definite splitting.* If a quadratic form is negative definite
+on a subspace {lean}`A` and positive semidefinite on a complement {lean}`B`, its negative index of
+inertia is $`\dim A`. -/
 theorem sigNeg_eq_finrank_of_isCompl_of_negDef (Q : _root_.QuadraticForm K M)
     {A B : Subspace K M} (hAB : IsCompl A B) (hA : ((-Q).restrict A).PosDef)
     (hB : ∀ x ∈ B, 0 ≤ Q x) :
@@ -653,10 +664,10 @@ theorem sigNeg_eq_finrank_of_isCompl_of_negDef (Q : _root_.QuadraticForm K M)
   exact sigPos_eq_finrank_of_isCompl_of_posDef (-Q) hAB hA fun x hx ↦
     neg_nonpos.mpr (hB x hx)
 
-/-- **Sylvester's law of inertia through an embedding.** Let `U : M → N` be injective and let
-`R₋`, `R₊` be independent subspaces of its range whose dimensions add up to that of `M`. If a
-quadratic form on `M` is negative definite on the vectors sent into `R₋` and nonnegative on those
-sent into `R₊`, its negative index is the dimension of `R₋`. -/
+/-- *Sylvester's law of inertia through an embedding.* Let $`U : M \to N` be injective and let
+$`R_-`, $`R_+` be independent subspaces of its range whose dimensions add up to that of {lean}`M`.
+If a quadratic form on {lean}`M` is negative definite on the vectors sent into $`R_-` and
+nonnegative on those sent into $`R_+`, its negative index is the dimension of $`R_-`. -/
 theorem sigNeg_eq_finrank_of_injective {N : Type*} [AddCommGroup N] [Module K N]
     (Q : _root_.QuadraticForm K M) {U : M →ₗ[K] N} (hU : Function.Injective U)
     {Rm Rp : Submodule K N} [FiniteDimensional K Rm] [FiniteDimensional K Rp]
@@ -686,9 +697,10 @@ theorem sigNeg_eq_finrank_of_injective {N : Type*} [AddCommGroup N] [Module K N]
     linarith
   rw [sigNeg_eq_finrank_of_isCompl_of_negDef Q hcompl hnegA hpos, hfA]
 
-/-- The diagonal form `-x₀² - ⋯ - x_{r-1}² + x_r² + ⋯ + x_{r+q-1}²` on `Fin (r + q) → K`, the
-normal form of a Morse chart of index `r`, has negative index of inertia `r`: its negative definite
-subspaces have dimension at most `r`, and one of dimension `r` exists. -/
+/-- The diagonal form $`-x_0^2 - \cdots - x_{r-1}^2 + x_r^2 + \cdots + x_{r+q-1}^2` on
+{lean}`Fin (r + q) → K`, the normal form of a Morse chart of index {lean}`r`, has negative index of
+inertia {lean}`r`: its negative definite subspaces have dimension at most {lean}`r`, and one of
+dimension {lean}`r` exists. -/
 @[simp]
 theorem sigNeg_weightedSumSquares_ite_lt (r q : ℕ) :
     sigNeg (weightedSumSquares K fun i : Fin (r + q) ↦ if i.val < r then (-1 : K) else 1) = r := by
@@ -730,8 +742,8 @@ theorem sigNeg_toMatrix {R M I : Type*} [CommRing R] [LinearOrder R] [AddCommGro
     _root_.sigNeg ((B.toMatrix b).toQuadraticForm') = _root_.sigNeg B.toQuadraticMap :=
   (equivalent_toQuadraticForm'_toMatrix b B).sigNeg_eq
 
-/-- A bilinear form whose Gram matrix in some basis is `diagonal w` has as many positive squares as
-`w` has positive entries. -/
+/-- A bilinear form whose Gram matrix in some basis is $`\operatorname{diagonal}(w)` has as many
+positive squares as {lean}`w` has positive entries. -/
 theorem sigPos_eq_ncard_of_toMatrix_eq_diagonal {K M I : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [AddCommGroup M] [Module K M] [Fintype I] [DecidableEq I]
     (b : Module.Basis I K M) {B : LinearMap.BilinForm K M} {w : I → K}
@@ -740,8 +752,8 @@ theorem sigPos_eq_ncard_of_toMatrix_eq_diagonal {K M I : Type*} [Field K] [Linea
   rw [← sigPos_toMatrix b, h, Matrix.toQuadraticForm'_diagonal,
     QuadraticForm.sigPos_weightedSumSquares]
 
-/-- A bilinear form whose Gram matrix in some basis is `diagonal w` has as many negative squares as
-`w` has negative entries. -/
+/-- A bilinear form whose Gram matrix in some basis is $`\operatorname{diagonal}(w)` has as many
+negative squares as {lean}`w` has negative entries. -/
 theorem sigNeg_eq_ncard_of_toMatrix_eq_diagonal {K M I : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [AddCommGroup M] [Module K M] [Fintype I] [DecidableEq I]
     (b : Module.Basis I K M) {B : LinearMap.BilinForm K M} {w : I → K}
@@ -796,8 +808,8 @@ theorem card_le_sigNeg_toQuadraticMap_of_iIsOrtho {ι : Type*} [Fintype ι]
     fun i ↦ by simpa using hneg i
   rwa [LinearMap.BilinMap.toQuadraticMap_neg, sigPos_neg] at h
 
-/-- For a reflexive form whose restriction to `W` is nondegenerate, the positive indices of `W`
-and of `W^⊥` add up to that of the whole space. -/
+/-- For a reflexive form whose restriction to {lean}`W` is nondegenerate, the positive indices of
+{lean}`W` and of $`W^\perp` add up to that of the whole space. -/
 theorem sigPos_toQuadraticMap_eq_add_restrict_orthogonal {B : LinearMap.BilinForm K M}
     (hB : B.IsRefl) {W : Submodule K M} (hW : (B.restrict W).Nondegenerate) :
     _root_.sigPos B.toQuadraticMap = _root_.sigPos (B.restrict W).toQuadraticMap +
@@ -805,8 +817,8 @@ theorem sigPos_toQuadraticMap_eq_add_restrict_orthogonal {B : LinearMap.BilinFor
   QuadraticForm.sigPos_eq_add_of_isCompl _ (B.isCompl_orthogonal_of_restrict_nondegenerate hB hW)
     fun _ ha _ hc ↦ hB.polar_toQuadraticMap_eq_zero_of_mem_orthogonal ha hc
 
-/-- For a reflexive form whose restriction to `W` is nondegenerate, the negative indices of `W`
-and of `W^⊥` add up to that of the whole space. -/
+/-- For a reflexive form whose restriction to {lean}`W` is nondegenerate, the negative indices of
+{lean}`W` and of $`W^\perp` add up to that of the whole space. -/
 theorem sigNeg_toQuadraticMap_eq_add_restrict_orthogonal {B : LinearMap.BilinForm K M}
     (hB : B.IsRefl) {W : Submodule K M} (hW : (B.restrict W).Nondegenerate) :
     _root_.sigNeg B.toQuadraticMap = _root_.sigNeg (B.restrict W).toQuadraticMap +
@@ -862,10 +874,11 @@ theorem posDef_toQuadraticMap_iff_finrank_ker_eq_zero_and_sigNeg_eq_zero
     Submodule.finrank_eq_zero, and_comm]
 
 omit [FiniteDimensional K M] in
-/-- **The sign of the Gram determinant.** Over a linearly ordered field, the determinant of the
-Gram matrix of a symmetric nondegenerate bilinear form, in any basis, has sign `(-1) ^ sigNeg`:
-in an orthogonal basis the Gram matrix is diagonal with `sigNeg` negative entries, and a change of
-basis multiplies the determinant by a positive square. -/
+/-- *The sign of the Gram determinant.* Over a linearly ordered field, the determinant of the Gram
+matrix of a symmetric nondegenerate bilinear form, in any basis, has sign
+$`(-1)^{\operatorname{sigNeg}}`: in an orthogonal basis the Gram matrix is diagonal with
+{name}`sigNeg` negative entries, and a change of basis multiplies the determinant by a positive
+square. -/
 theorem sign_det_toMatrix_eq_neg_one_pow_sigNeg {B : LinearMap.BilinForm K M} {ι : Type*}
     [Fintype ι] [DecidableEq ι] (e : Module.Basis ι K M) (hB : B.IsSymm)
     (hnd : B.Nondegenerate) :
@@ -905,8 +918,9 @@ end LinearMap.BilinForm
 
 namespace Matrix
 
-/-- The two indices of inertia of the quadratic form `x ↦ xᵀ A x` of a symmetric matrix `A` over
-an ordered field add up to the rank of `A`: the radical of the form is the kernel of `A`. -/
+/-- The two indices of inertia of the quadratic form $`x \mapsto x^T A x` of a symmetric matrix
+{lean}`A` over an ordered field add up to the rank of {lean}`A`: the radical of the form is the
+kernel of {lean}`A`. -/
 theorem sigPos_add_sigNeg_toQuadraticForm' {K n : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [Fintype n] [DecidableEq n] {A : Matrix n n K} (hA : A.IsSymm) :
     _root_.sigPos A.toQuadraticForm' + _root_.sigNeg A.toQuadraticForm' = A.rank := by

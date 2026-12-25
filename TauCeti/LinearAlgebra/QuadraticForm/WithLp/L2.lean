@@ -7,35 +7,38 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Negative-norm-squared formulas on `L²` products and subsingleton spaces
+# Negative-norm-squared formulas on $`L^2` products and subsingleton spaces
 
-Records `QuadraticForm.withLpProd_eq_neg_norm_sq`, showing that an orthogonal-sum quadratic form
-`Q (v, w) = Q₁ v + Q₂ w` on `WithLp 2 (V × W)` equals `-‖x‖ ^ 2` when `Q₁` and `Q₂` do, and
-`QuadraticForm.eq_neg_norm_sq_of_subsingleton`, showing that any quadratic form on a subsingleton
-seminormed real module equals `-‖u‖ ^ 2`.
+Records {forward}`QuadraticForm.withLpProd_eq_neg_norm_sq`, showing that an orthogonal-sum quadratic
+form $`Q (v, w) = Q_1 v + Q_2 w` on {forward_lean}`WithLp 2 (V × W)` equals $`-\|x\|^2` when $`Q_1`
+and $`Q_2` do, and {forward}`QuadraticForm.eq_neg_norm_sq_of_subsingleton`, showing that any
+quadratic form on a subsingleton seminormed real module equals $`-\|u\|^2`.
 
 ## Main results
 
-* `QuadraticForm.withLpProd_eq_neg_norm_sq`: `L²` negative-norm-squared formula on
-  `WithLp 2 (V × W)`.
-* `QuadraticForm.eq_neg_norm_sq_of_subsingleton`: any quadratic form on a subsingleton seminormed
-  real module satisfies `Q u = -‖u‖ ^ 2`.
+* {forward}`QuadraticForm.withLpProd_eq_neg_norm_sq`: $`L^2` negative-norm-squared formula on
+  {forward_lean}`WithLp 2 (V × W)`.
+* {forward}`QuadraticForm.eq_neg_norm_sq_of_subsingleton`: any quadratic form on a subsingleton
+  seminormed real module satisfies $`Q u = -\|u\|^2`.
 -/
 
 public section
 
 namespace QuadraticForm
 
-/-- Any quadratic form on a subsingleton seminormed real module satisfies `Q u = -‖u‖ ^ 2`. -/
+/-- Any quadratic form on a subsingleton seminormed real module satisfies {lean}`Q u = -‖u‖ ^ 2`. -/
 theorem eq_neg_norm_sq_of_subsingleton
     {U : Type*} [SeminormedAddCommGroup U] [Module ℝ U] [Subsingleton U]
     (Q : QuadraticForm ℝ U) (u : U) : Q u = -‖u‖ ^ 2 := by
   simp [Subsingleton.elim u 0]
 
-/-- If `Q` on `WithLp 2 (V × W)` decomposes as `Q (v, w) = Q₁ v + Q₂ w` with `Q₁ v = -‖v‖ ^ 2`
-and `Q₂ w = -‖w‖ ^ 2`, then `Q x = -‖x‖ ^ 2`. -/
+/-- If {lean}`Q` on {lean}`WithLp 2 (V × W)` decomposes as $`Q (v, w) = Q_1 v + Q_2 w` with
+$`Q_1 v = -\|v\|^2` and $`Q_2 w = -\|w\|^2`, then {lean}`Q x = -‖x‖ ^ 2`. -/
 theorem withLpProd_eq_neg_norm_sq
     {V W : Type*} [SeminormedAddCommGroup V] [Module ℝ V]
     [SeminormedAddCommGroup W] [Module ℝ W]

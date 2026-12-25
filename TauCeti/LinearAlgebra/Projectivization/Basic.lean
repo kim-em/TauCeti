@@ -10,69 +10,82 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.LinearAlgebra.Projectivization.Subspace
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized representatives of projective points
 
-A projective point represented by a tuple can be normalized at any nonzero coordinate.
-The resulting representative has that coordinate equal to `1`, and its other coordinates
-are the corresponding left ratios `(x i)⁻¹ * x j`, that is the ratios `x j / x i` over a field
-(`Projectivization.exists_rep_apply_eq_one_of_ne_zero`). These ratios do not depend on the
-representative (`TauCeti.projectivization_inv_rep_mul_rep_mk`, and
-`Projectivization.rep_div_rep_mk` over a field), nor do the ratios of two linear forms over a field
-(`Projectivization.map_rep_div_map_rep_mk`). This gives affine coordinates without a
-finiteness assumption on the index type.
+A projective point represented by a tuple can be normalized at any nonzero coordinate. The resulting
+representative has that coordinate equal to $`1`, and its other coordinates are the corresponding
+left ratios $`(x(i))^{-1} \cdot x(j)`, that is the ratios $`x(j) / x(i)` over a field
+({forward}`Projectivization.exists_rep_apply_eq_one_of_ne_zero`). These ratios do not depend on the
+representative ({forward}`TauCeti.projectivization_inv_rep_mul_rep_mk`, and
+{forward}`Projectivization.rep_div_rep_mk` over a field), nor do the ratios of two linear forms over
+a field ({forward}`Projectivization.map_rep_div_map_rep_mk`). This gives affine coordinates without
+a finiteness assumption on the index type.
 
 Two nonzero vectors give the same point exactly when the first lies on the line spanned by the
-second (`Projectivization.mk_eq_mk_iff_mem_span`), and equal nonzero vectors give the same point
-whatever the proofs that they are nonzero (`Projectivization.mk_eq_mk_of_eq`).
+second ({forward}`Projectivization.mk_eq_mk_iff_mem_span`), and equal nonzero vectors give the same
+point whatever the proofs that they are nonzero ({forward}`Projectivization.mk_eq_mk_of_eq`).
 
-A linear map `G : V →ₗ[K] W` induces the map `Projectivization.linearProjection G`, sending
-`[v]` to `[G v]` on the set `Projectivization.linearProjectionDomain G` of points where `G` does
-not vanish (`Projectivization.linearProjection_mk`); for injective `G` it is the map
-`Projectivization.map G` (`Projectivization.linearProjection_eq_map`).
+A linear map $`G` from $`V` to $`W` over $`K` induces the map
+{forward}`Projectivization.linearProjection` of $`G`, sending $`[v]` to $`[G(v)]` on the set
+{forward}`Projectivization.linearProjectionDomain` of $`G` of points where $`G` does not vanish
+({forward}`Projectivization.linearProjection_mk`); for injective $`G` it is the map
+{name}`Projectivization.map` induced by $`G` ({forward}`Projectivization.linearProjection_eq_map`).
 
-For a linear form `f`, the representative `(f x.rep)⁻¹ • x.rep` of a point `x`
-(`Projectivization.normalizedRep f x`) is, where `f` does not vanish at `x`, the unique vector of
-the line `x` on which `f` takes the value `1` (`Projectivization.apply_normalizedRep`,
-`Projectivization.eq_normalizedRep_of_mem_submodule`); in homogeneous coordinates it is
-`(f v)⁻¹ • v` (`Projectivization.normalizedRep_mk`), and it vanishes exactly where `f` does
-(`Projectivization.normalizedRep_eq_zero_iff`). For `V = K^{n+1}` and `f` a coordinate form this
-is the representative of the standard affine chart whose coordinate is `1`.
+For a linear form $`f`, the representative
+$`f(\operatorname{rep}(x))^{-1} \cdot \operatorname{rep}(x)` of a point $`x`
+({forward}`Projectivization.normalizedRep` of $`f` and $`x`) is, where $`f` does not vanish at $`x`,
+the unique vector of the line $`x` on which $`f` takes the value $`1`
+({forward}`Projectivization.apply_normalizedRep`,
+{forward}`Projectivization.eq_normalizedRep_of_mem_submodule`); in homogeneous coordinates it is
+$`(f v)^{-1} \cdot v` ({forward}`Projectivization.normalizedRep_mk`), and it vanishes exactly where
+$`f` does ({forward}`Projectivization.normalizedRep_eq_zero_iff`). For $`V = K^{n+1}` and $`f` a
+coordinate form this is the representative of the standard affine chart whose coordinate is $`1`.
 
-The projectivization of a vector space has at most one point exactly when the space has dimension
-at most one, as for `Projectivization K (Fin 1 → K)`
-(`TauCeti.projectivization_subsingleton_iff_rank_le_one`), and two nonzero vectors of a subspace of
-dimension at most one give the same point (`Projectivization.mk_eq_mk_of_mem_of_rank_le_one`).
-In particular a linear map on `K²` which is not injective sends all vectors at which it does not
-vanish to the same point (`Projectivization.mk_eq_mk_of_not_injective`). So a nonzero singular
-`2 × 2` matrix has rank one: it kills exactly the vectors of one line and sends every other vector
-into a single line (`Projectivization.exists_mk_eq_and_mk_mulVec_eq_of_det_eq_zero`).
+The projectivization of a vector space has at most one point exactly when the space has dimension at
+most one, as for $`\operatorname{Projectivization}(K, \operatorname{Fin}(1) \to K)`
+({forward}`TauCeti.projectivization_subsingleton_iff_rank_le_one`), and two nonzero vectors of a
+subspace of dimension at most one give the same point
+({forward}`Projectivization.mk_eq_mk_of_mem_of_rank_le_one`). In particular a linear map on $`K^2`
+which is not injective sends all vectors at which it does not vanish to the same point
+({forward}`Projectivization.mk_eq_mk_of_not_injective`). So a nonzero singular $`2 \times 2` matrix
+has rank one: it kills exactly the vectors of one line and sends every other vector into a single
+line ({forward}`Projectivization.exists_mk_eq_and_mk_mulVec_eq_of_det_eq_zero`).
 
-The file also records `Projectivization.submodule_map`: the line of the image of a projective point
-under an injective semilinear map is the image of its line. So the image of the induced map consists
-of the points whose lines lie in the range (`Projectivization.mem_range_map_iff`), that is, it is
-the projectivization of the range (`Projectivization.range_map`), and two injective
-semilinear maps induce maps with the same image exactly when they have the same range
-(`Projectivization.range_map_eq_range_map_iff`). The line of a nonzero vector lies in a submodule
-exactly when the vector does (`Projectivization.submodule_mk_le_iff`). A semilinear equivalence
-induces a bijection of projective spaces (`LinearEquiv.mapProjectivization`), and a vector lies on
-the line of a point exactly when it is zero or spans that point
-(`Projectivization.mem_submodule_iff`). Rescaling an injective semilinear map by a nonzero scalar
-does not change the map it induces on projective spaces (`Projectivization.map_smul_eq_map`), and a
-point lies in the projectivization of a submodule exactly when its representative lies in the
-submodule (`Submodule.mem_projectivization_iff_rep_mem`).
-Over a field, `Projectivization.mk_eq_mk_iff_forall_mul_eq` characterizes equality of projective
-points by vanishing of all their `2 × 2` homogeneous minors; on the projective line this is the
-vanishing of a single determinant (`Projectivization.mk_eq_mk_iff_det_eq_zero`). In column
-coordinates, the points `[1 : x]` and `[1 : y]` coincide exactly when `x = y`
-(`Projectivization.mk_one_eq_mk_one_iff`), none of them is `[0 : 1]`
-(`Projectivization.mk_one_ne_mk_zero_one`), and every other point is one of them
-(`Projectivization.exists_eq_mk_one_of_ne`).
+The file also records {forward}`Projectivization.submodule_map`: the line of the image of a
+projective point under an injective semilinear map is the image of its line. So the image of the
+induced map consists of the points whose lines lie in the range
+({forward}`Projectivization.mem_range_map_iff`), that is, it is the projectivization of the range
+({forward}`Projectivization.range_map`), and two injective semilinear maps induce maps with the same
+image exactly when they have the same range
+({forward}`Projectivization.range_map_eq_range_map_iff`). The line of a nonzero vector lies in a
+submodule exactly when the vector does ({forward}`Projectivization.submodule_mk_le_iff`). A
+semilinear equivalence induces a bijection of projective spaces
+({forward}`LinearEquiv.mapProjectivization`), and a vector lies on the line of a point exactly when
+it is zero or spans that point ({forward}`Projectivization.mem_submodule_iff`). Rescaling an
+injective semilinear map by a nonzero scalar does not change the map it induces on projective spaces
+({forward}`Projectivization.map_smul_eq_map`), and a point lies in the projectivization of a
+submodule exactly when its representative lies in the submodule
+({forward}`Submodule.mem_projectivization_iff_rep_mem`). Over a field,
+{forward}`Projectivization.mk_eq_mk_iff_forall_mul_eq` characterizes equality of projective points
+by vanishing of all their $`2 \times 2` homogeneous minors; on the projective line this is the
+vanishing of a single determinant ({forward}`Projectivization.mk_eq_mk_iff_det_eq_zero`). In column
+coordinates, the points $`[1 : x]` and $`[1 : y]` coincide exactly when $`x = y`
+({forward}`Projectivization.mk_one_eq_mk_one_iff`), none of them is $`[0 : 1]`
+({forward}`Projectivization.mk_one_ne_mk_zero_one`), and every other point is one of them
+({forward}`Projectivization.exists_eq_mk_one_of_ne`).
 
-The normalization lemmas are adapted from Ralf Stephan's `ArithmeticHeights/Northcott.lean` in
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean),
-commit `e443c2479e19f7665b31d8e94e2317c8ced1ca06` (Apache 2.0).
+The normalization lemmas are adapted from Ralf Stephan's
+[ArithmeticHeights/Northcott.lean][Northcott] in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean),
+commit [e443c2479e19f7665b31d8e94e2317c8ced1ca06][SubspaceTheorems-e443c24] (Apache 2.0).
+
+[Northcott]: https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean
+[SubspaceTheorems-e443c24]: https://github.com/rwst/Subspace-Theorems/tree/e443c2479e19f7665b31d8e94e2317c8ced1ca06
 -/
 
 public section
@@ -136,9 +149,9 @@ theorem mk_eq_mk_of_mem_of_rank_le_one {S : Submodule K V} (hS : Module.rank K S
   simpa [map_mk] using congrArg (map S.subtype S.injective_subtype) h
 
 variable {K} in
-/-- **A non-injective linear map on `K²` has a single projective value.** If `A : K² → V` is not
-injective, its range has dimension at most one, so any two vectors at which `A` does not vanish
-are sent to the same point of `ℙ(V)`. -/
+/-- *A non-injective linear map on $`K^2` has a single projective value.* If $`A : K^2 \to V` is not
+injective, its range has dimension at most one, so any two vectors at which {lean}`A` does not
+vanish are sent to the same point of $`\mathbb{P}(V)`. -/
 theorem mk_eq_mk_of_not_injective {A : (Fin 2 → K) →ₗ[K] V} (hA : ¬Function.Injective A)
     {t t' : Fin 2 → K} (ht : A t ≠ 0) (ht' : A t' ≠ 0) : mk K (A t) ht = mk K (A t') ht' := by
   -- By rank-nullity, the nonzero kernel leaves the range of dimension at most one.
@@ -152,7 +165,7 @@ theorem mk_eq_mk_of_not_injective {A : (Fin 2 → K) →ₗ[K] V} (hA : ¬Functi
   exact_mod_cast (by omega : Module.finrank K (LinearMap.range A) ≤ 1)
 
 variable {K} in
-/-- The line of a nonzero vector `v` lies in a submodule exactly when `v` does. -/
+/-- The line of a nonzero vector {lean}`v` lies in a submodule exactly when {lean}`v` does. -/
 theorem submodule_mk_le_iff {v : V} (hv : v ≠ 0) {S : Submodule K V} :
     (mk K v hv).submodule ≤ S ↔ v ∈ S := by
   rw [submodule_mk, Submodule.span_singleton_le_iff_mem]
@@ -160,8 +173,9 @@ theorem submodule_mk_le_iff {v : V} (hv : v ≠ 0) {S : Submodule K V} :
 end DivisionRing
 
 open scoped Matrix in
-/-- A nonzero `2 × 2` matrix `B` of determinant zero has rank one: there are lines `a` and `b`
-such that `B` kills exactly the vectors of `a`, and sends every other vector into `b`. -/
+/-- A nonzero $`2 \times 2` matrix {lean}`B` of determinant zero has rank one: there are lines $`a`
+and $`b` such that {lean}`B` kills exactly the vectors of $`a`, and sends every other vector into
+$`b`. -/
 theorem exists_mk_eq_and_mk_mulVec_eq_of_det_eq_zero {K : Type*} [Field K]
     {B : Matrix (Fin 2) (Fin 2) K} (hB : B ≠ 0) (hdet : B.det = 0) :
     ∃ a b : Projectivization K (Fin 2 → K), (∀ w (hw : w ≠ 0), B *ᵥ w = 0 ↔ mk K w hw = a) ∧
@@ -195,33 +209,36 @@ section LinearProjection
 variable {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup W]
   [Module K W]
 
-/-- The points `[v]` of `ℙ K V` with `G v ≠ 0`, for a linear map `G : V →ₗ[K] W`: the complement
-of the projectivized kernel of `G`, on which `G` induces the map
-`Projectivization.linearProjection G`. -/
+/-- The points $`[v]` of $`\mathbb{P} K V` with $`G v \ne 0`, for a linear map
+{lean}`G : V →ₗ[K] W`: the complement of the projectivized kernel of {lean}`G`, on which {lean}`G`
+induces the map {forward}`Projectivization.linearProjection` of $`G`. -/
 def linearProjectionDomain (G : V →ₗ[K] W) : Set (Projectivization K V) :=
   ((LinearMap.ker G).projectivization : Set (Projectivization K V))ᶜ
 
-/-- The point `[v]` lies in the domain of `Projectivization.linearProjection G` iff `G v ≠ 0`. -/
+/-- The point $`[v]` lies in {lean}`linearProjectionDomain G`, the domain of
+{forward}`Projectivization.linearProjection` of $`G`, iff {lean}`G v ≠ 0`. -/
 @[simp]
 theorem mk_mem_linearProjectionDomain_iff (G : V →ₗ[K] W) {v : V} (hv : v ≠ 0) :
     mk K v hv ∈ linearProjectionDomain G ↔ G v ≠ 0 := by
   simp [linearProjectionDomain, LinearMap.mem_ker]
 
-/-- A point lies in the domain of `Projectivization.linearProjection G` iff `G` does not vanish
-on its representative. -/
+/-- A point lies in {lean}`linearProjectionDomain G`, the domain of
+{forward}`Projectivization.linearProjection` of $`G`, iff {lean}`G` does not vanish on its
+representative. -/
 theorem mem_linearProjectionDomain_iff (G : V →ₗ[K] W) {y : Projectivization K V} :
     y ∈ linearProjectionDomain G ↔ G y.rep ≠ 0 := by
   simpa only [mk_rep] using mk_mem_linearProjectionDomain_iff G y.rep_ne_zero
 
-/-- The map `[v] ↦ [G v]` of projective spaces induced by a linear map `G`, on the set
-`Projectivization.linearProjectionDomain G` of points where `G` does not vanish; it sends the
-projectivized kernel of `G` to an arbitrary point. For surjective `G` it is the projection from
-the projectivized kernel. -/
+/-- The map $`[v] \mapsto [G v]` of projective spaces induced by a linear map {lean}`G`, on the set
+{lean}`Projectivization.linearProjectionDomain G` of points where {lean}`G` does not vanish; it
+sends the projectivized kernel of {lean}`G` to an arbitrary point. For surjective {lean}`G` it is
+the projection from the projectivized kernel. -/
 noncomputable def linearProjection [Nonempty (Projectivization K W)] (G : V →ₗ[K] W) :
     Projectivization K V → Projectivization K W :=
   open Classical in fun y ↦ if h : G y.rep = 0 then Classical.arbitrary _ else mk K (G y.rep) h
 
-/-- The map induced by a linear map `G` in homogeneous coordinates, where `G` does not vanish. -/
+/-- The map induced by a linear map {lean}`G` in homogeneous coordinates, where {lean}`G` does not
+vanish. -/
 @[simp]
 theorem linearProjection_mk [Nonempty (Projectivization K W)] (G : V →ₗ[K] W) {v : V}
     (hv : v ≠ 0) (h : G v ≠ 0) : linearProjection G (mk K v hv) = mk K (G v) h := by
@@ -230,8 +247,9 @@ theorem linearProjection_mk [Nonempty (Projectivization K W)] (G : V →ₗ[K] W
   simp only [linearProjection, h', ↓reduceDIte]
   exact (mk_eq_mk_iff K _ _ _ _).2 ⟨a, by simp [← ha, Units.smul_def]⟩
 
-/-- For an injective linear map `G`, which vanishes nowhere off `0`, the map
-`Projectivization.linearProjection G` is the map `Projectivization.map G` induced by `G`. -/
+/-- For an injective linear map {lean}`G`, which vanishes nowhere off $`0`, the map
+{lean}`Projectivization.linearProjection G` is the map {lean}`Projectivization.map G` induced by
+{lean}`G`. -/
 theorem linearProjection_eq_map [Nonempty (Projectivization K W)] (G : V →ₗ[K] W)
     (hG : Function.Injective G) : linearProjection G = map G hG := by
   funext x
@@ -244,9 +262,10 @@ section Normalization
 
 variable {K : Type*} [DivisionRing K] {ι : Type*}
 
-/-- At any nonzero coordinate of a projective point, there is a representative normalized
-to `1`, whose coordinates are the left ratios `(x.rep i)⁻¹ * x.rep j` of the chosen
-representative's coordinates. Over a field these are the ratios `x.rep j / x.rep i`. -/
+/-- At any nonzero coordinate of a projective point, there is a representative normalized to $`1`,
+whose coordinates are the left ratios {lean}`fun j : ι => (x.rep i)⁻¹ * x.rep j` of the chosen
+representative's coordinates. Over a field these are the ratios
+{lean}`fun j : ι => x.rep j / x.rep i`. -/
 lemma exists_rep_apply_eq_one_of_ne_zero (x : Projectivization K (ι → K)) {i : ι}
     (hi : x.rep i ≠ 0) :
     ∃ (v : ι → K) (hv : v ≠ 0), v i = 1 ∧ (∀ j, v j = (x.rep i)⁻¹ * x.rep j) ∧
@@ -257,7 +276,7 @@ lemma exists_rep_apply_eq_one_of_ne_zero (x : Projectivization K (ι → K)) {i 
   conv_rhs => rw [← x.mk_rep]
   exact (mk_eq_mk_iff' K _ _ _ x.rep_ne_zero).mpr ⟨_, rfl⟩
 
-/-- Every projective point has a representative with some coordinate equal to `1`,
+/-- Every projective point has a representative with some coordinate equal to $`1`,
 and its coordinates are the left ratios at that coordinate. -/
 lemma exists_rep_apply_eq_one (x : Projectivization K (ι → K)) :
     ∃ (v : ι → K) (hv : v ≠ 0) (i : ι), v i = 1 ∧ (∀ j, v j = (x.rep i)⁻¹ * x.rep j) ∧
@@ -266,9 +285,10 @@ lemma exists_rep_apply_eq_one (x : Projectivization K (ι → K)) :
   obtain ⟨v, hv, h1, hratio, hmk⟩ := exists_rep_apply_eq_one_of_ne_zero x hi
   exact ⟨v, hv, i, h1, hratio, hmk⟩
 
-/-- The left ratio `(v i)⁻¹ * v j` of two coordinates does not depend on the representative: for
-the chosen representative of `[v]` it is the left ratio of the same coordinates of `v`, including
-the value `0` when `v i` vanishes. Over a field this is the ratio `v j / v i`. -/
+/-- The left ratio {lean}`(v i)⁻¹ * v j` of two coordinates does not depend on the representative:
+for the chosen representative of $`[v]` it is the left ratio of the same coordinates of {lean}`v`,
+including the value $`0` when {lean}`v i` vanishes. Over a field this is the ratio
+{lean}`v j / v i`. -/
 @[simp]
 theorem _root_.TauCeti.projectivization_inv_rep_mul_rep_mk (v : ι → K) (hv : v ≠ 0) (i j : ι) :
     ((mk K v hv).rep i)⁻¹ * (mk K v hv).rep j = (v i)⁻¹ * v j := by
@@ -279,16 +299,16 @@ end Normalization
 
 variable {K : Type*} [Field K] {ι : Type*}
 
-/-- Over a field, the ratio `v j / v i` of two coordinates does not depend on the representative:
-for the chosen representative of `[v]` it is the ratio of the same coordinates of `v`, including
-the value `0` when `v i` vanishes. Over a division ring only the left ratio is invariant
-(`TauCeti.projectivization_inv_rep_mul_rep_mk`). -/
+/-- Over a field, the ratio {lean}`v j / v i` of two coordinates does not depend on the
+representative: for the chosen representative of $`[v]` it is the ratio of the same coordinates of
+{lean}`v`, including the value $`0` when {lean}`v i` vanishes. Over a division ring only the left
+ratio is invariant ({name}`TauCeti.projectivization_inv_rep_mul_rep_mk`). -/
 @[simp]
 theorem rep_div_rep_mk (v : ι → K) (hv : v ≠ 0) (i j : ι) :
     (mk K v hv).rep j / (mk K v hv).rep i = v j / v i := by
   simp only [div_eq_inv_mul, TauCeti.projectivization_inv_rep_mul_rep_mk]
 
-/-- The ratio `φ v / γ v` of two linear forms at a point `[v]`, computed on the chosen
+/-- The ratio {lean}`φ v / γ v` of two linear forms at a point $`[v]`, computed on the chosen
 representative, does not depend on the representative: both forms scale by the same factor. -/
 @[simp]
 theorem map_rep_div_map_rep_mk {V : Type*} [AddCommGroup V] [Module K V] (φ γ : V →ₗ[K] K)
@@ -298,7 +318,7 @@ theorem map_rep_div_map_rep_mk {V : Type*} [AddCommGroup V] [Module K V] (φ γ 
     mul_div_mul_left _ _ a.ne_zero]
 
 /-- Two nonzero coordinate vectors over a field span the same line if and only if all their
-`2 × 2` homogeneous minors vanish. -/
+$`2 \times 2` homogeneous minors vanish. -/
 theorem mk_eq_mk_iff_forall_mul_eq {x y : ι → K} (hx : x ≠ 0) (hy : y ≠ 0) :
     mk K x hx = mk K y hy ↔ ∀ i j : ι, x i * y j = x j * y i := by
   rw [mk_eq_mk_iff']
@@ -312,8 +332,8 @@ theorem mk_eq_mk_iff_forall_mul_eq {x y : ι → K} (hx : x ≠ 0) (hy : y ≠ 0
     simp only [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, div_eq_iff hj₀]
     exact (h i j₀).symm
 
-/-- Two nonzero vectors of `K²` span the same line if and only if the `2 × 2` matrix with rows
-these vectors has determinant zero. -/
+/-- Two nonzero vectors of $`K^2` span the same line if and only if the $`2 \times 2` matrix with
+rows these vectors has determinant zero. -/
 theorem mk_eq_mk_iff_det_eq_zero {x y : Fin 2 → K} (hx : x ≠ 0) (hy : y ≠ 0) :
     mk K x hx = mk K y hy ↔ (Matrix.of ![x, y]).det = 0 := by
   rw [mk_eq_mk_iff_forall_mul_eq, Matrix.det_fin_two]
@@ -322,25 +342,25 @@ theorem mk_eq_mk_iff_det_eq_zero {x y : Fin 2 → K} (hx : x ≠ 0) (hy : y ≠ 
   fin_cases i <;> fin_cases j
   exacts [rfl, h, h.symm, rfl]
 
-/-- The point `[1 : x]` of the projective line is never the point `[0 : 1]`. -/
+/-- The point $`[1 : x]` of the projective line is never the point $`[0 : 1]`. -/
 @[simp]
 theorem mk_one_ne_mk_zero_one (x : K) :
     mk K ![1, x] (by simp) ≠ mk K ![0, 1] (by simp) := by
   simp [mk_eq_mk_iff_det_eq_zero, Matrix.det_fin_two]
 
-/-- The point `[0 : 1]` of the projective line is never a point `[1 : x]`. -/
+/-- The point $`[0 : 1]` of the projective line is never a point $`[1 : x]`. -/
 @[simp]
 theorem mk_zero_one_ne_mk_one (x : K) :
     mk K ![0, 1] (by simp) ≠ mk K ![1, x] (by simp) :=
   (mk_one_ne_mk_zero_one x).symm
 
-/-- Two points `[1 : x]` and `[1 : y]` of the projective line coincide exactly when `x = y`. -/
+/-- Two points $`[1 : x]` and $`[1 : y]` of the projective line coincide exactly when $`x = y`. -/
 @[simp]
 theorem mk_one_eq_mk_one_iff {x y : K} :
     mk K ![1, x] (by simp) = mk K ![1, y] (by simp) ↔ x = y := by
   simp [mk_eq_mk_iff_det_eq_zero, Matrix.det_fin_two, sub_eq_zero, eq_comm]
 
-/-- Every point of the projective line other than `[0 : 1]` is `[1 : y]` for some `y`. -/
+/-- Every point of the projective line other than $`[0 : 1]` is $`[1 : y]` for some $`y`. -/
 theorem exists_eq_mk_one_of_ne {p : Projectivization K (Fin 2 → K)}
     (hp : p ≠ mk K ![0, 1] (by simp)) : ∃ y : K, p = mk K ![1, y] (by simp) := by
   induction p using ind with | h v hv =>
@@ -367,8 +387,8 @@ variable {D D' E V U W : Type*} [DivisionRing D] [DivisionRing D'] [DivisionRing
   [AddCommGroup V] [Module D V] [AddCommGroup U] [Module D' U] [AddCommGroup W] [Module E W]
   {σ : D →+* E} [RingHomSurjective σ] {τ : D' →+* E} [RingHomSurjective τ]
 
-/-- **The points of the image of an injective semilinear map** `f` are the lines contained in the
-range of `f`. -/
+/-- *The points of the image of an injective semilinear map* {lean}`f` are the lines contained in
+the range of {lean}`f`. -/
 theorem mem_range_map_iff {f : V →ₛₗ[σ] W} (hf : Function.Injective f) (p : Projectivization E W) :
     p ∈ Set.range (map f hf) ↔ p.submodule ≤ LinearMap.range f := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -382,8 +402,8 @@ theorem mem_range_map_iff {f : V →ₛₗ[σ] W} (hf : Function.Injective f) (p
     exact hw (map_zero f)
   exact ⟨mk D v hv, map_mk f hf v hv⟩
 
-/-- **The image of an injective semilinear map** `f` on projective spaces is the projectivization
-of the range of `f`. -/
+/-- *The image of an injective semilinear map* {lean}`f` on projective spaces is the
+projectivization of the range of {lean}`f`. -/
 theorem range_map {f : V →ₛₗ[σ] W} (hf : Function.Injective f) :
     Set.range (map f hf) = (LinearMap.range f).projectivization := by
   ext p
@@ -413,8 +433,8 @@ variable {K L M V W U : Type*} [DivisionRing K] [DivisionRing L] [DivisionRing M
   [AddCommGroup V] [Module K V] [AddCommGroup W] [Module L W] [AddCommGroup U] [Module M U]
   {σ : K →+* L} {σ' : L →+* K} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- A semilinear equivalence `f : V ≃ₛₗ[σ] W` induces a bijection of projective spaces, sending
-the line of `v` to the line of `f v`. -/
+/-- A semilinear equivalence {lean}`f : V ≃ₛₗ[σ] W` induces a bijection of projective spaces,
+sending the line of $`v` to the line of $`f(v)`. -/
 def mapProjectivization (f : V ≃ₛₗ[σ] W) : Projectivization K V ≃ Projectivization L W where
   toFun := map (f : V →ₛₗ[σ] W) f.injective
   invFun := map (f.symm : W →ₛₗ[σ'] V) f.symm.injective
@@ -423,19 +443,19 @@ def mapProjectivization (f : V ≃ₛₗ[σ] W) : Projectivization K V ≃ Proje
   right_inv x := by
     induction x using ind with | h v hv => simp [map_mk]
 
-/-- `mapProjectivization f` is `Projectivization.map f`. -/
+/-- {lean}`mapProjectivization f` is {name}`Projectivization.map` applied to {lean}`f`. -/
 theorem mapProjectivization_apply (f : V ≃ₛₗ[σ] W) (x : Projectivization K V) :
     mapProjectivization f x = map (f : V →ₛₗ[σ] W) f.injective x :=
   (rfl)
 
-/-- `mapProjectivization f` sends the line of `v` to the line of `f v`. -/
+/-- {lean}`mapProjectivization f` sends the line of {lean}`v` to the line of {lean}`f v`. -/
 @[simp]
 theorem mapProjectivization_mk (f : V ≃ₛₗ[σ] W) (v : V) (hv : v ≠ 0) :
     mapProjectivization f (Projectivization.mk K v hv) =
       Projectivization.mk L (f v) (by simpa using hv) :=
   (rfl)
 
-/-- The inverse of `mapProjectivization f` is induced by the inverse of `f`. -/
+/-- The inverse of {lean}`mapProjectivization f` is induced by the inverse of {lean}`f`. -/
 @[simp]
 theorem mapProjectivization_symm (f : V ≃ₛₗ[σ] W) :
     (mapProjectivization f).symm = mapProjectivization f.symm :=
@@ -454,8 +474,8 @@ variable {τ : L →+* M} {τ' : M →+* L} [RingHomInvPair τ τ'] [RingHomInvP
   {ρ : K →+* M} {ρ' : M →+* K} [RingHomCompTriple σ τ ρ] [RingHomCompTriple τ' σ' ρ']
   [RingHomInvPair ρ ρ'] [RingHomInvPair ρ' ρ]
 
-/-- Applying the projective maps of `f` and `g` successively is applying the projective map
-of their composite `f.trans g`. -/
+/-- Applying the projective maps of {lean}`f` and {lean}`g` successively is applying the projective
+map of their composite {lean}`f.trans g`. -/
 @[simp]
 theorem mapProjectivization_mapProjectivization (f : V ≃ₛₗ[σ] W) (g : W ≃ₛₗ[τ] U)
     (x : Projectivization K V) :
@@ -471,7 +491,8 @@ theorem mapProjectivization_trans (f : V ≃ₛₗ[σ] W) (g : W ≃ₛₗ[τ] U
 
 end Trans
 
-/-- The line of the image of a point under `mapProjectivization f` is the image of its line. -/
+/-- The line of the image of a point under {lean}`mapProjectivization f` is the image of its line.
+-/
 @[simp]
 theorem submodule_mapProjectivization (f : V ≃ₛₗ[σ] W) (x : Projectivization K V) :
     (mapProjectivization f x).submodule = x.submodule.map (f : V →ₛₗ[σ] W) :=
@@ -509,14 +530,15 @@ theorem map_smul_eq_map {K L V W : Type*} [DivisionRing K] [Field L] [AddCommGro
   rw [map_mk, map_mk, mk_eq_mk_iff']
   exact ⟨c, by simp⟩
 
-/-! ### Representatives normalized by a linear form -/
+/-! ## Representatives normalized by a linear form -/
 
 section NormalizedRep
 
-/-- The representative `(f x.rep)⁻¹ • x.rep` of a point `x` of `ℙ K V` normalized by a linear
-form `f`. Where `f` does not vanish at `x` it is the unique vector of the line `x` on which `f`
-takes the value `1` (`Projectivization.eq_normalizedRep_of_mem_submodule`); elsewhere it is `0`
-(`Projectivization.normalizedRep_eq_zero_iff`). -/
+/-- The representative {lean}`(f x.rep)⁻¹ • x.rep` of a point {lean}`x` of $`\mathbb{P} K V`
+normalized by a linear form {lean}`f`. Where {lean}`f` does not vanish at {lean}`x` it is the unique
+vector of the line {lean}`x` on which {lean}`f` takes the value $`1`
+({forward}`Projectivization.eq_normalizedRep_of_mem_submodule`); elsewhere it is $`0`
+({forward}`Projectivization.normalizedRep_eq_zero_iff`). -/
 noncomputable def normalizedRep (f : V →ₗ[K] K) (x : Projectivization K V) : V :=
   (f x.rep)⁻¹ • x.rep
 
@@ -524,8 +546,8 @@ theorem normalizedRep_def (f : V →ₗ[K] K) (x : Projectivization K V) :
     normalizedRep f x = (f x.rep)⁻¹ • x.rep :=
   (rfl)
 
-/-- In homogeneous coordinates the normalized representative of `[v]` is `(f v)⁻¹ • v`, whatever
-the representative `v`. -/
+/-- In homogeneous coordinates the normalized representative of $`[v]` is {lean}`(f v)⁻¹ • v`,
+whatever the representative {lean}`v`. -/
 @[simp]
 theorem normalizedRep_mk (f : V →ₗ[K] K) {v : V} (hv : v ≠ 0) :
     normalizedRep f (mk K v hv) = (f v)⁻¹ • v := by
@@ -533,13 +555,13 @@ theorem normalizedRep_mk (f : V →ₗ[K] K) {v : V} (hv : v ≠ 0) :
   rw [normalizedRep_def, ← ha]
   simp [Units.smul_def, mul_smul]
 
-/-- The normalized representative vanishes exactly off the set where `f` does not vanish. -/
+/-- The normalized representative vanishes exactly off the set where {lean}`f` does not vanish. -/
 @[simp]
 theorem normalizedRep_eq_zero_iff {f : V →ₗ[K] K} {x : Projectivization K V} :
     normalizedRep f x = 0 ↔ x ∉ linearProjectionDomain f := by
   simp [normalizedRep_def, mem_linearProjectionDomain_iff, x.rep_ne_zero]
 
-/-- Where `f` vanishes, the normalized representative is `0`. -/
+/-- Where {lean}`f` vanishes, the normalized representative is $`0`. -/
 theorem normalizedRep_of_notMem {f : V →ₗ[K] K} {x : Projectivization K V}
     (hx : x ∉ linearProjectionDomain f) : normalizedRep f x = 0 :=
   normalizedRep_eq_zero_iff.2 hx
@@ -551,32 +573,32 @@ theorem normalizedRep_mem_submodule (f : V →ₗ[K] K) (x : Projectivization K 
   rw [normalizedRep_mk, submodule_mk]
   exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self v)
 
-/-- Where `f` does not vanish, it takes the value `1` on the normalized representative. -/
+/-- Where {lean}`f` does not vanish, it takes the value $`1` on the normalized representative. -/
 theorem apply_normalizedRep {f : V →ₗ[K] K} {x : Projectivization K V}
     (hx : x ∈ linearProjectionDomain f) : f (normalizedRep f x) = 1 := by
   rw [mem_linearProjectionDomain_iff] at hx
   rw [normalizedRep_def, map_smul, smul_eq_mul, inv_mul_cancel₀ hx]
 
-/-- Where `f` does not vanish, the normalized representative is nonzero. -/
+/-- Where {lean}`f` does not vanish, the normalized representative is nonzero. -/
 theorem normalizedRep_ne_zero {f : V →ₗ[K] K} {x : Projectivization K V}
     (hx : x ∈ linearProjectionDomain f) : normalizedRep f x ≠ 0 :=
   fun h ↦ normalizedRep_eq_zero_iff.1 h hx
 
-/-- Where `f` does not vanish, the normalized representative represents the point. -/
+/-- Where {lean}`f` does not vanish, the normalized representative represents the point. -/
 @[simp]
 theorem mk_normalizedRep {f : V →ₗ[K] K} {x : Projectivization K V}
     (hx : x ∈ linearProjectionDomain f) :
     mk K (normalizedRep f x) (normalizedRep_ne_zero hx) = x :=
   mem_submodule_iff.1 (normalizedRep_mem_submodule f x) _
 
-/-- Where `f` does not vanish, the normalized representative spans the line of the point. -/
+/-- Where {lean}`f` does not vanish, the normalized representative spans the line of the point. -/
 theorem span_singleton_normalizedRep {f : V →ₗ[K] K} {x : Projectivization K V}
     (hx : x ∈ linearProjectionDomain f) : K ∙ normalizedRep f x = x.submodule := by
   conv_rhs => rw [← mk_normalizedRep hx]
   rw [submodule_mk]
 
-/-- **The normalized representative is unique**: a vector of the line `x` on which `f` takes the
-value `1` is the normalized representative of `x`. -/
+/-- *The normalized representative is unique*: a vector of the line {lean}`x` on which {lean}`f`
+takes the value $`1` is the normalized representative of {lean}`x`. -/
 theorem eq_normalizedRep_of_mem_submodule {f : V →ₗ[K] K} {x : Projectivization K V} {v : V}
     (hv : v ∈ x.submodule) (hfv : f v = 1) : v = normalizedRep f x := by
   induction x using ind with | h w hw =>

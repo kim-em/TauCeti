@@ -38,8 +38,8 @@ needed: neither hermitian symmetry nor nondegeneracy.
 * {forward}`Matrix.unitaryGroupOf.equivIsometryGroup_apply`: the isometry of
   $`g \in \operatorname{unitaryGroupOf}(A)` is $`x \mapsto g \ast_{v} x`.
 * {forward}`Matrix.unitaryGroupOf.coe_equivIsometryGroup_symm`: over a commutative ring, the
-  invertible matrix of an isometry $`e` is its matrix `(Pi.basisFun R n).toGL e` in the standard
-  basis.
+  invertible matrix of an isometry $`e` is its matrix in the standard basis {name}`Pi.basisFun`,
+  given by {name}`Module.Basis.toGL`.
 -/
 
 public section

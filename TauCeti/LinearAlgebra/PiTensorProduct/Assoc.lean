@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Sigma
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Regrouping finite tensor powers
 
@@ -16,10 +18,10 @@ An iterated tensor power with finite outer index can be flattened to the tensor 
 the product of the two index types. The characteristic equation on tensors of pure tensors fixes
 this equivalence and makes it compatible with factorwise linear maps.
 
-This regrouping is used for transitivity of tensor induction. It is the constant-fibre case of
-the dependent-sum regrouping `PiTensorProduct.sigmaEquiv`, transported along
-`Equiv.sigmaEquivProd`. Finiteness of the outer index permits expansion of tensors of sums in the
-inner tensor powers; the inner index need not be finite.
+This regrouping is used for transitivity of tensor induction. It is the constant-fibre case of the
+dependent-sum regrouping {name}`PiTensorProduct.sigmaEquiv`, transported along
+{name}`Equiv.sigmaEquivProd`. Finiteness of the outer index permits expansion of tensors of sums in
+the inner tensor powers; the inner index need not be finite.
 -/
 
 public section

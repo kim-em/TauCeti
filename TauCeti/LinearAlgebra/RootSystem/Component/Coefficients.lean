@@ -7,20 +7,24 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.CoefficientReflection
 public import TauCeti.LinearAlgebra.RootSystem.Component.Base
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-root coefficients and irreducible components
 
-For a base `b` of a finite root system over a field of characteristic zero, the simple-root
-coefficients of a root of an irreducible component `C` in the component base `b.componentBase C`
-are its coefficients in `b`, and its coefficients at the simple roots outside `C` vanish.
+For a base $`b` of a finite root system over a field of characteristic zero, the simple-root
+coefficients of a root of an irreducible component $`C` in the component base
+{name}`RootPairing.Base.componentBase` of $`b` and $`C` are its coefficients in $`b`, and its
+coefficients at the simple roots outside $`C` vanish.
 
 ## Main results
 
-* `RootPairing.Base.rootCoefficients_componentBase`: coefficients in the component base are the
-  coefficients in `b`.
-* `RootPairing.Base.rootCoefficients_eq_zero_of_componentOf_ne`: a root has zero coefficient at
-  every simple root of a different irreducible component.
+* {forward}`RootPairing.Base.rootCoefficients_componentBase`: coefficients in the component base are
+  the coefficients in $`b`.
+* {forward}`RootPairing.Base.rootCoefficients_eq_zero_of_componentOf_ne`: a root has zero
+  coefficient at every simple root of a different irreducible component.
 -/
 
 public section

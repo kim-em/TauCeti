@@ -8,34 +8,41 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients by products of submodules
 
 The quotient by a product submodule is the product of the two quotients:
 
-`(M × N) ⧸ p.prod q ≃ₗ (M ⧸ p) × (N ⧸ q)`.
+the linear equivalence $`(M \times N) / (p \times q) \simeq_{\ell} (M / p) \times (N / q)`.
 
-Mathlib has the additive-group form of this statement,
-`QuotientAddGroup.prodAddEquiv`; `quotientProdEquiv` below records the analogous scalar-compatible
-equivalence, which is the form module-theoretic consumers need. There is no submodule form upstream.
+Mathlib has the additive-group form of this statement, {name}`QuotientAddGroup.prodAddEquiv`;
+{forward (full := Submodule.quotientProdEquiv)}`quotientProdEquiv` below records the analogous
+scalar-compatible equivalence, which is the form module-theoretic consumers need. There is no
+submodule form upstream.
 
 ## Main declarations
 
-* `Submodule.quotientProdEquiv`: `(M × N) ⧸ p.prod q ≃ₗ (M ⧸ p) × (N ⧸ q)`.
-* `Submodule.finrank_quotient_prod`: the ranks of the quotients add.
-* `LinearMap.cokerProdMapEquiv`: the cokernel of `f.prodMap g` is the product of the cokernels
-  of `f` and `g`.
-* `LinearMap.cokerProdMapEquivOfSurjective`: for surjective `f`, the cokernel of `f.prodMap g` is
-  the cokernel of `g`.
-* `LinearMap.finite_quotient_range_prodMap`, `LinearMap.finrank_quotient_range_prodMap`: the
-  cokernel of `f.prodMap g` is finite when those of `f` and `g` are, with the summed rank.
+* {forward}`Submodule.quotientProdEquiv`: a linear equivalence
+  $`(M \times N) / \operatorname{prod}(p, q) \simeq (M / p) \times (N / q)`.
+* {forward}`Submodule.finrank_quotient_prod`: the ranks of the quotients add.
+* {forward}`LinearMap.cokerProdMapEquiv`: the cokernel of $`\operatorname{prodMap}(f, g)` is the
+  product of the cokernels of $`f` and $`g`.
+* {forward}`LinearMap.cokerProdMapEquivOfSurjective`: for surjective $`f`, the cokernel of
+  $`\operatorname{prodMap}(f, g)` is the cokernel of $`g`.
+* {forward}`LinearMap.finite_quotient_range_prodMap`,
+  {forward}`LinearMap.finrank_quotient_range_prodMap`: the cokernel of
+  $`\operatorname{prodMap}(f, g)` is finite when those of $`f` and $`g` are, with the summed rank.
 
 ## Implementation notes
 
-`quotientProdEquiv` is assembled from `Submodule.liftQ`, `Submodule.mapQ` and `LinearMap.coprod`,
-so its computation rules are stated in the `Submodule.Quotient.mk` API rather than through
-`AddEquiv` wrappers.
+{forward (full := Submodule.quotientProdEquiv)}`quotientProdEquiv` is assembled from
+{name}`Submodule.liftQ`, {name}`Submodule.mapQ` and {name}`LinearMap.coprod`, so its computation
+rules are stated in the {name}`Submodule.Quotient.mk` API rather than through {name}`AddEquiv`
+wrappers.
 -/
 
 public section
@@ -49,9 +56,9 @@ variable [Module R M] [Module R N]
 
 /-- The quotient by a product of submodules is the product of the quotients.
 
-This is the module analogue of `QuotientAddGroup.prodAddEquiv`. Its action and inverse action on
-quotient representatives are recorded by `quotientProdEquiv_apply_mk` and
-`quotientProdEquiv_symm_apply_mk`. -/
+This is the module analogue of {name}`QuotientAddGroup.prodAddEquiv`. Its action and inverse action
+on quotient representatives are recorded by {forward}`quotientProdEquiv_apply_mk` and
+{forward}`quotientProdEquiv_symm_apply_mk`. -/
 def quotientProdEquiv (p : Submodule R M) (q : Submodule R N) :
     ((M × N) ⧸ p.prod q) ≃ₗ[R] (M ⧸ p) × (N ⧸ q) :=
   .ofLinearMap ((p.prod q).liftQ (p.mkQ.prodMap q.mkQ) (by simp))
@@ -89,7 +96,8 @@ variable {R M N M' N' : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGr
   [Module R N] [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
   (f : M →ₗ[R] N) (g : M' →ₗ[R] N')
 
-/-- The cokernel of `f.prodMap g` is the product of the cokernels of `f` and `g`. -/
+/-- The cokernel of {lean}`f.prodMap g` is the product of the cokernels of {lean}`f` and {lean}`g`.
+-/
 def cokerProdMapEquiv :
     ((N × N') ⧸ range (f.prodMap g)) ≃ₗ[R] (N ⧸ range f) × (N' ⧸ range g) :=
   (Submodule.quotEquivOfEq _ _ (range_prodMap f g)).trans (Submodule.quotientProdEquiv _ _)
@@ -107,8 +115,8 @@ theorem cokerProdMapEquiv_symm_mk (y : N) (y' : N') :
   simp [cokerProdMapEquiv, LinearEquiv.symm_apply_eq]
 
 variable {f} in
-/-- When `f` is surjective, the cokernel of `f.prodMap g` is the cokernel of `g`, through the
-second component, with inverse `[y] ↦ [(0, y)]`. -/
+/-- When {lean}`f` is surjective, the cokernel of {lean}`f.prodMap g` is the cokernel of {lean}`g`,
+through the second component, with inverse $`[y] \mapsto [(0, y)]`. -/
 def cokerProdMapEquivOfSurjective (hf : Function.Surjective f) :
     ((N × N') ⧸ range (f.prodMap g)) ≃ₗ[R] N' ⧸ range g :=
   haveI : Subsingleton (N ⧸ range f) := Submodule.Quotient.subsingleton_iff.2 (range_eq_top.2 hf)
@@ -129,14 +137,14 @@ theorem cokerProdMapEquivOfSurjective_symm_mk (hf : Function.Surjective f) (y : 
   rw [LinearEquiv.symm_apply_eq, cokerProdMapEquivOfSurjective_mk]
 
 variable {f g} in
-/-- The cokernel of `f.prodMap g` is the product of the cokernels of `f` and `g`, so it is finite
-when they are. -/
+/-- The cokernel of {lean}`f.prodMap g` is the product of the cokernels of {lean}`f` and {lean}`g`,
+so it is finite when they are. -/
 instance finite_quotient_range_prodMap [Module.Finite R (N ⧸ range f)]
     [Module.Finite R (N' ⧸ range g)] : Module.Finite R ((N × N') ⧸ range (f.prodMap g)) :=
   .equiv (cokerProdMapEquiv f g).symm
 
-/-- The cokernel of `f.prodMap g` has rank the sum of the ranks of the cokernels of `f` and
-`g`. -/
+/-- The cokernel of {lean}`f.prodMap g` has rank the sum of the ranks of the cokernels of {lean}`f`
+and {lean}`g`. -/
 @[simp]
 theorem finrank_quotient_range_prodMap [StrongRankCondition R] [Module.Free R (N ⧸ range f)]
     [Module.Free R (N' ⧸ range g)] [Module.Finite R (N ⧸ range f)]

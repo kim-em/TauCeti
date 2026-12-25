@@ -7,6 +7,9 @@ module
 
 public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant square classes of orthogonal transformations
@@ -17,12 +20,12 @@ This construction only uses the orthogonal group and does not require a characte
 
 ## Main definitions and results
 
-* `QuadraticMap.orthogonalDetSquareClass`: the determinant modulo squares on `O(Q)`.
-* `QuadraticMap.orthogonalDetSquareClass_apply`: its value on an orthogonal
+* {forward}`QuadraticMap.orthogonalDetSquareClass`: the determinant modulo squares on $`O(Q)`.
+* {forward}`QuadraticMap.orthogonalDetSquareClass_apply`: its value on an orthogonal
   transformation.
-* `QuadraticMap.ker_orthogonalDetSquareClass`: for a nondegenerate form over a field in which
-  `-1` is not a square, its kernel is the special orthogonal group, since the determinant of an
-  orthogonal transformation is `±1`.
+* {forward}`QuadraticMap.ker_orthogonalDetSquareClass`: for a nondegenerate form over a field in
+  which $`-1` is not a square, its kernel is the special orthogonal group, since the determinant of
+  an orthogonal transformation is $`\pm1`.
 -/
 
 public section
@@ -53,9 +56,9 @@ theorem orthogonalDetSquareClass_apply {N : Type w} [AddCommMonoid N] [Module K 
   rw [orthogonalDetSquareClass]
   rfl
 
-/-- **The determinant square class detects `SO(Q)`** when `-1` is not a square. The determinant of
-an orthogonal transformation of a nondegenerate form is `±1`, and the class of `-1` is nontrivial
-exactly when `-1` is not a square. -/
+/-- *The determinant square class detects $`\operatorname{SO}(Q)`* when $`-1` is not a square. The
+determinant of an orthogonal transformation of a nondegenerate form is $`\pm1`, and the class of
+$`-1` is nontrivial exactly when $`-1` is not a square. -/
 theorem ker_orthogonalDetSquareClass [FiniteDimensional K V]
     {Q : QuadraticForm K V} (hQ : Q.Nondegenerate) (h : ¬IsSquare (-1 : K)) :
     (orthogonalDetSquareClass Q).ker = specialOrthogonalWithin Q := by

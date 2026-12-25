@@ -7,30 +7,36 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
 public import TauCeti.LinearAlgebra.RootSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of root pairings
 
-This file records basic properties of `RootPairing.Base` that depend only on the definition of a
-base in Mathlib and `RootPairing.corootKer`, and how bases are transported along automorphisms of
-a root pairing.
+This file records basic properties of {name}`RootPairing.Base` that depend only on the definition of
+a base in Mathlib and {name}`RootPairing.corootKer`, and how bases are transported along
+automorphisms of a root pairing.
 
 ## Main definitions
 
-* `RootPairing.Base.supportPerm` is the permutation of `b.support` induced by an automorphism
-  stabilizing `b.support`.
+* {forward}`RootPairing.Base.supportPerm` is the permutation of the
+  {name}`RootPairing.Base.support` of a base $`b` induced by an automorphism stabilizing that
+  support.
 
 ## Main results
 
-* `RootPairing.Base.ext`: a base is determined by its support, the indices of its simple roots.
-* `RootPairing.coroot'_eq_zero_of_forall_mem_support`: a weight killed by the simple coroots is
-  killed by every coroot.
-* `RootPairing.Base.iInf_ker_coroot'_support_eq_corootKer`: the common kernel of the simple coroot
-  functionals equals `P.corootKer`.
-* `RootPairing.Base.map_one` and `RootPairing.Base.map_mul`: transporting bases is an action of the
-  automorphism group. `RootPairing.Base.map_eq_of_forall_mem_support` says an automorphism
-  permuting the simple roots fixes the base, and `RootPairing.Base.mem_support_indexEquiv_iff` says
-  it preserves simple-root membership in both directions.
+* {forward}`RootPairing.Base.ext`: a base is determined by its support, the indices of its simple
+  roots.
+* {forward}`RootPairing.coroot'_eq_zero_of_forall_mem_support`: a weight killed by the simple
+  coroots is killed by every coroot.
+* {forward}`RootPairing.Base.iInf_ker_coroot'_support_eq_corootKer`: the common kernel of the simple
+  coroot functionals equals {name}`RootPairing.corootKer` of $`P`.
+* {forward}`RootPairing.Base.map_one` and {forward}`RootPairing.Base.map_mul`: transporting bases is
+  an action of the automorphism group. {forward}`RootPairing.Base.map_eq_of_forall_mem_support` says
+  an automorphism permuting the simple roots fixes the base, and
+  {forward}`RootPairing.Base.mem_support_indexEquiv_iff` says it preserves simple-root membership in
+  both directions.
 -/
 
 public section
@@ -39,7 +45,7 @@ namespace RootPairing
 
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **A base is determined by its simple roots.** The other fields of a base are propositions about
+/-- *A base is determined by its simple roots.* The other fields of a base are propositions about
 its support. -/
 @[ext]
 theorem Base.ext {P : RootPairing ι R M N} {b b' : P.Base} (h : b.support = b'.support) :
@@ -49,14 +55,15 @@ theorem Base.ext {P : RootPairing ι R M N} {b b' : P.Base} (h : b.support = b'.
   subst h
   rfl
 
-/-- **A weight killed by the simple coroots is killed by every coroot**, since every coroot is an
+/-- *A weight killed by the simple coroots is killed by every coroot*, since every coroot is an
 integer combination of the simple coroots. -/
 theorem coroot'_eq_zero_of_forall_mem_support (P : RootPairing ι R M N) (b : P.Base) {x : M}
     (hx : ∀ i ∈ b.support, P.coroot' i x = 0) (j : ι) : P.coroot' j x = 0 :=
   LinearMap.eqOn_span (R := ℤ) (f := (P.toLinearMap x).toAddMonoidHom.toIntLinearMap) (g := 0)
     (by rintro _ ⟨i, hi, rfl⟩; exact hx i hi) (b.coroot_mem_span_int j)
 
-/-- For any base `b`, the common kernel of the *simple* coroot functionals equals `P.corootKer`. -/
+/-- For any base {lean}`b`, the common kernel of the _simple_ coroot functionals equals
+{lean}`P.corootKer`. -/
 theorem Base.iInf_ker_coroot'_support_eq_corootKer {P : RootPairing ι R M N} (b : P.Base) :
     (⨅ i ∈ b.support, LinearMap.ker (P.coroot' i)) = P.corootKer := by
   ext x
@@ -93,15 +100,15 @@ theorem indexEquiv_mem_support_of_rev {b : P.Base} {σ : P.Aut}
   rw [← hij, hr]
   exact (d i.rev).property
 
-/-- An automorphism carrying every simple root of `b` to a simple root fixes `b`. -/
+/-- An automorphism carrying every simple root of {lean}`b` to a simple root fixes {lean}`b`. -/
 theorem map_eq_of_forall_mem_support {b : P.Base} {u : P.Aut}
     (hu : ∀ j ∈ b.support, u.indexEquiv j ∈ b.support) : b.map u = b := by
   classical
   exact ext <| Finset.eq_of_subset_of_card_le (by simpa [Finset.image_subset_iff] using hu)
     (by rw [support_map_eq, Finset.card_image_of_injective _ u.indexEquiv.injective])
 
-/-- An automorphism carrying `b.support` into itself maps a root index into `b.support` if and only
-if the index already lies in `b.support`, because `b.support` is finite. -/
+/-- An automorphism carrying {lean}`b.support` into itself maps a root index into {lean}`b.support`
+if and only if the index already lies in {lean}`b.support`, because {lean}`b.support` is finite. -/
 theorem mem_support_indexEquiv_iff (b : P.Base) {u : P.Aut}
     (hu : ∀ j ∈ b.support, u.indexEquiv j ∈ b.support) (i : ι) :
     u.indexEquiv i ∈ b.support ↔ i ∈ b.support := by
@@ -110,23 +117,24 @@ theorem mem_support_indexEquiv_iff (b : P.Base) {u : P.Aut}
   conv_lhs => rw [← map_eq_of_forall_mem_support hu, support_map_eq]
   exact u.indexEquiv.injective.mem_finset_image
 
-/-- The permutation of `b.support` induced by an automorphism stabilizing `b.support`. -/
+/-- The permutation of {lean}`b.support` induced by an automorphism stabilizing {lean}`b.support`.
+-/
 noncomputable def supportPerm (b : P.Base) {σ : P.Aut}
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) : Equiv.Perm b.support :=
   Equiv.Perm.subtypePerm σ.indexEquiv (b.mem_support_indexEquiv_iff hσ)
 
-/-- The permutation `b.supportPerm hσ` acts on a simple root index as `σ` does. -/
+/-- The permutation {lean}`b.supportPerm hσ` acts on a simple root index as {lean}`σ` does. -/
 @[simp] theorem coe_supportPerm_apply (b : P.Base) {σ : P.Aut}
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) (i : b.support) :
     (b.supportPerm hσ i : ι) = σ.indexEquiv i := by simp [supportPerm]
 
-/-- The inverse of `b.supportPerm hσ` acts on a simple root index as `σ⁻¹` does. -/
+/-- The inverse of {lean}`b.supportPerm hσ` acts on a simple root index as $`\sigma^{-1}` does. -/
 @[simp] theorem coe_supportPerm_symm_apply (b : P.Base) {σ : P.Aut}
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) (i : b.support) :
     ((b.supportPerm hσ).symm i : ι) = σ.indexEquiv.symm i := by rfl
 
-/-- Two simple root indices lie in the same cycle of `b.supportPerm hσ` exactly when they lie in
-the same cycle of `σ`. -/
+/-- Two simple root indices lie in the same cycle of {lean}`b.supportPerm hσ` exactly when they lie
+in the same cycle of {lean}`σ`. -/
 @[simp] theorem sameCycle_supportPerm_iff (b : P.Base) {σ : P.Aut}
     (hσ : ∀ j ∈ b.support, σ.indexEquiv j ∈ b.support) {i j : b.support} :
     Equiv.Perm.SameCycle (b.supportPerm hσ) i j ↔

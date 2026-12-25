@@ -9,50 +9,57 @@ public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization for multilinear maps
 
-The diagonal values of a multilinear map of `ι` arguments already determine its symmetrizations.
-This file proves the classical polarization identity, an inclusion-exclusion over the subsets of
-`ι`: for a multilinear map `f` of `ι` arguments and a family `m` of arguments,
-`∑_{S ⊆ ι} (-1)^{#S} f (∑_{i ∉ S} m i, …, ∑_{i ∉ S} m i) = ∑_{σ} f (m (σ ·))`.
-Only the diagonal values of `f` appear on the left, and the right side is the full symmetrization
-of `f` at `m`.
+The diagonal values of a multilinear map of $`\iota` arguments already determine its
+symmetrizations. This file proves the classical polarization identity, an inclusion-exclusion over
+the subsets of $`\iota`: for a multilinear map $`f` of $`\iota` arguments and a family $`m` of
+arguments,
+$`\sum_{S \subseteq \iota} (-1)^{\#S} f\left(\sum_{i \notin S} m(i), \ldots, \sum_{i \notin S} m(i)\right) = \sum_{\sigma} f(m(\sigma(\cdot)))`.
+Only the diagonal values of $`f` appear on the left, and the right side is the full symmetrization
+of $`f` at $`m`.
 
 Expanding each argument by multilinearity turns the left side into a sum over all functions
-`g : ι → ι`, weighted by `∑_{S ⊆ (range g)ᶜ} (-1)^{#S}`, which vanishes unless `g` is onto; the
-surviving terms are the permutations. Nothing is inverted along the way, so the identity holds
-over an arbitrary ring, commutative or not. This combinatorial step is recorded on its own
-(`TauCeti.sum_neg_one_pow_card_smul_sum_piFinset_compl`), since it applies equally to a function of
-`ι` arguments in a commutative additive monoid that is only additive in each argument, where no
-ring acts: such a function is multilinear over `ℕ`, and the expansion still holds. For a symmetric
-such function the identity reads `(#ι)! • ρ h = ∑_{I ⊆ ι} (-1)^(#ι + #I) • ρ (∑_{i ∈ I} h i, …)`,
+$`g : \iota \to \iota`, weighted by $`\sum_{S \subseteq (\operatorname{range} g)^c} (-1)^{\#S}`,
+which vanishes unless $`g` is onto; the surviving terms are the permutations. Nothing is inverted
+along the way, so the identity holds over an arbitrary ring, commutative or not. This combinatorial
+step is recorded on its own ({forward}`TauCeti.sum_neg_one_pow_card_smul_sum_piFinset_compl`), since
+it applies equally to a function of $`\iota` arguments in a commutative additive monoid that is only
+additive in each argument, where no ring acts: such a function is multilinear over $`\mathbb{N}`,
+and the expansion still holds. For a symmetric such function the identity reads
+$`(\#\iota)! \bullet \rho(h) = \sum_{I \subseteq \iota} (-1)^{\#\iota + \#I} \bullet \rho\left(\sum_{i \in I} h(i), \ldots\right)`,
 the form in which mixed volumes are polarized.
 
-The instance for the tensor power `⨂[R] (_ : ι), M` is recorded here too: there the diagonal
-values are the pure powers `⨂ₜ i, x`, the tensors with the same vector in every slot.
+The instance for the tensor power $`\bigotimes_{i \in \iota} M` over $`R` is recorded here too:
+there the diagonal values are the pure powers $`\bigotimes_{i} x`, the tensors with the same vector
+in every slot.
 
 ## Main results
 
-* `MultilinearMap.sum_neg_one_pow_card_smul_apply_sum_compl`: the polarization identity for a
-  multilinear map.
-* `MultilinearMap.eq_zero_of_apply_const_eq_zero`: a symmetric multilinear map into a
+* {forward}`MultilinearMap.sum_neg_one_pow_card_smul_apply_sum_compl`: the polarization identity for
+  a multilinear map.
+* {forward}`MultilinearMap.eq_zero_of_apply_const_eq_zero`: a symmetric multilinear map into a
   torsion-free group that vanishes on the diagonal is zero.
-* `PiTensorProduct.sum_neg_one_pow_card_smul_tprod_sum_compl`: its tensor-power instance, writing
-  the full symmetrization of a pure tensor as an alternating sum of pure powers.
-* `TauCeti.sum_neg_one_pow_card_smul_sum_piFinset_compl`: the signed sum of a function `F` over
-  the maps into the complements `Sᶜ` of the subsets `S ⊆ ι` reduces to its sum over the
-  permutations of `ι`.
-* `TauCeti.factorial_nsmul_eq_sum_neg_one_pow_zsmul`: polarization for a function of `ι`
-  arguments in a commutative additive monoid, additive in each argument and symmetric at `h`.
-* `TauCeti.map_add_add_sub_map_add_of_map_add`: the explicit three-variable polarization identity
-  for an unbundled map `V → V → V → W` additive in each argument, requiring only `[Add V]` and
-  `[AddCommGroup W]`.
+* {forward}`PiTensorProduct.sum_neg_one_pow_card_smul_tprod_sum_compl`: its tensor-power instance,
+  writing the full symmetrization of a pure tensor as an alternating sum of pure powers.
+* {forward}`TauCeti.sum_neg_one_pow_card_smul_sum_piFinset_compl`: the signed sum of a function $`F`
+  over the maps into the complements $`S^c` of the subsets $`S \subseteq \iota` reduces to its sum
+  over the permutations of $`\iota`.
+* {forward}`TauCeti.factorial_nsmul_eq_sum_neg_one_pow_zsmul`: polarization for a function of
+  $`\iota` arguments in a commutative additive monoid, additive in each argument and symmetric at
+  $`h`.
+* {forward}`TauCeti.map_add_add_sub_map_add_of_map_add`: the explicit three-variable polarization
+  identity for an unbundled map $`V \to V \to V \to W` additive in each argument, requiring only
+  {forward_lean}`[Add V]` and {forward_lean}`[AddCommGroup W]`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix B.1, for the
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix B.1, for the
   polarization argument.
 -/
 
@@ -64,9 +71,10 @@ universe u v w z
 
 namespace TauCeti
 
-/-- **Three-variable polarization.** For a map `F : V → V → V → W` into an additive commutative
+/-- *Three-variable polarization.* For a map $`F : V \to V \to V \to W` into an additive commutative
 group that is additive in each argument, the alternating combination of its diagonal values on
-subsums of `u₁, u₂, u₃` equals the sum of `F` over all six permutations of `(u₁, u₂, u₃)`. -/
+subsums of $`u_1, u_2, u_3` equals the sum of {lean}`F` over all six permutations of
+$`(u_1, u_2, u_3)`. -/
 theorem map_add_add_sub_map_add_of_map_add {V W : Type*} [Add V] [AddCommGroup W]
     (F : V → V → V → W)
     (h₁ : ∀ a₁ a₂ b c, F (a₁ + a₂) b c = F a₁ b c + F a₂ b c)
@@ -94,10 +102,11 @@ private theorem filter_subset_compl [Fintype ι] (A : Finset ι) :
   ext S
   simp [Finset.mem_powerset, Finset.subset_compl_comm]
 
-/-- **The combinatorial core of polarization.** Summing a function `F` of the maps `g : ι → ι`
-over the maps into `Sᶜ`, with the sign `(-1)^{#S}`, and then over all `S ⊆ ι`, leaves exactly
-the sum of `F` over the permutations of `ι`: a map `g` is counted with the weight
-`∑_{S ⊆ (range g)ᶜ} (-1)^{#S}`, which is `1` if `g` is onto and `0` otherwise. -/
+/-- *The combinatorial core of polarization.* Summing a function {lean}`F` of the maps
+$`g : \iota \to \iota` over the maps into $`S^c`, with the sign $`(-1)^{\#S}`, and then over all
+$`S \subseteq \iota`, leaves exactly the sum of {lean}`F` over the permutations of {lean}`ι`: a map
+$`g` is counted with the weight $`\sum_{S \subseteq (\operatorname{range} g)^c} (-1)^{\#S}`, which
+is $`1` if $`g` is onto and $`0` otherwise. -/
 theorem sum_neg_one_pow_card_smul_sum_piFinset_compl {R N : Type*} [Ring R] [AddCommMonoid N]
     [Module R N] [Fintype ι] (F : (ι → ι) → N) :
     ∑ S : Finset ι, (-1 : R) ^ #S • ∑ g ∈ Fintype.piFinset (fun _ : ι => Sᶜ), F g =
@@ -129,12 +138,13 @@ theorem sum_neg_one_pow_card_smul_sum_piFinset_compl {R N : Type*} [Ring R] [Add
     (fun σ _ τ _ h => Equiv.coe_fn_injective h) (fun g hg => ?_) fun σ _ => rfl).symm
   exact ⟨Equiv.ofBijective g (Finset.mem_filter.mp hg).2, Finset.mem_univ _, rfl⟩
 
-/-- **Polarization for maps additive in each argument.** Let `ρ` be a function of `ι` arguments in
-a commutative additive monoid `K`, with values in an additive commutative group, that is additive
-in each argument. If `ρ` is invariant under the permutations of the family `h`, then
-`(#ι)! • ρ h` is the alternating sum over the subsets `I ⊆ ι` of the diagonal values of `ρ` at
-the partial sums `∑_{i ∈ I} h i`, the empty sum included. Since `K` is only a monoid, `ρ` is
-multilinear over `ℕ` rather than over a ring. -/
+/-- *Polarization for maps additive in each argument.* Let {lean}`ρ` be a function of {lean}`ι`
+arguments in a commutative additive monoid {lean}`K`, with values in an additive commutative group,
+that is additive in each argument. If {lean}`ρ` is invariant under the permutations of the family
+{lean}`h`, then {lean}`(Fintype.card ι).factorial • ρ h` is the alternating sum over the subsets
+$`I \subseteq \iota` of the diagonal values of {lean}`ρ` at the partial sums $`\sum_{i \in I} h i`,
+the empty sum included. Since {lean}`K` is only a monoid, {lean}`ρ` is multilinear over
+$`\mathbb{N}` rather than over a ring. -/
 theorem factorial_nsmul_eq_sum_neg_one_pow_zsmul [Fintype ι] {K N : Type*} [AddCommMonoid K]
     [AddCommGroup N] (ρ : (ι → K) → N)
     (hadd : ∀ (h : ι → K) (j : ι) (f g : K),
@@ -179,11 +189,12 @@ variable {R : Type u} {M : Type v} {N : Type z} {ι : Type w}
 variable [Ring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 variable [Fintype ι] [DecidableEq ι]
 
-/-- **Polarization.** For a multilinear map of `ι` arguments, the alternating sum over the subsets
-`S ⊆ ι` of its value on the constant family `∑_{i ∉ S} m i` is the full symmetrization of its value
-on `m`. Only the diagonal values of `f` appear on the left, so they already determine every
-symmetrization; over a ring in which `(#ι)!` is invertible they therefore determine `f` on all
-symmetric arguments. -/
+/-- *Polarization.* For a multilinear map of {lean}`ι` arguments, the alternating sum over the
+subsets $`S \subseteq \iota` of its value on the constant family $`\sum_{i \notin S} m i` is the
+full symmetrization of its value on {lean}`m`. Only the diagonal values of {lean}`f` appear on the
+left, so they already determine every symmetrization; over a ring in which
+{lean}`(Fintype.card ι).factorial` is invertible they therefore determine {lean}`f` on all symmetric
+arguments. -/
 theorem sum_neg_one_pow_card_smul_apply_sum_compl
     (f : MultilinearMap (RingHom.id R) (fun _ : ι => M) N) (m : ι → M) :
     ∑ S : Finset ι, (-1 : R) ^ #S • f (fun _ => ∑ i ∈ Sᶜ, m i) =
@@ -193,9 +204,9 @@ theorem sum_neg_one_pow_card_smul_apply_sum_compl
     rw [f.map_sum_finset (fun (_ i : ι) => m i) fun _ => Sᶜ]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **A symmetric multilinear map vanishing on the diagonal is zero**, when its target has no
-additive torsion. By polarization, the full symmetrization `(#ι)! • f m` of a symmetric `f` is an
-alternating sum of diagonal values. -/
+/-- *A symmetric multilinear map vanishing on the diagonal is zero*, when its target has no additive
+torsion. By polarization, the full symmetrization $`(\#\iota)! \bullet f(m)` of a symmetric
+{lean}`f` is an alternating sum of diagonal values. -/
 theorem eq_zero_of_apply_const_eq_zero [Finite ι] [HasUniqueDiv N]
     {f : MultilinearMap (RingHom.id R) (fun _ : ι => M) N}
     (hsymm : ∀ (m : ι → M) (σ : Equiv.Perm ι), f (m ∘ σ) = f m)
@@ -217,8 +228,8 @@ namespace PiTensorProduct
 variable {R : Type u} {M : Type v} {ι : Type w}
 variable [CommRing R] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- **Polarization for tensor powers.** The full symmetrization of a pure tensor is an alternating
-sum of pure powers `⨂ₜ i, x`. -/
+/-- *Polarization for tensor powers.* The full symmetrization of a pure tensor is an alternating
+sum of pure powers $`\bigotimes_{i} x`. -/
 theorem sum_neg_one_pow_card_smul_tprod_sum_compl (m : ι → M) :
     ∑ S : Finset ι, (-1 : R) ^ #S • (⨂ₜ[R] (_ : ι), ∑ i ∈ Sᶜ, m i) =
       ∑ σ : Equiv.Perm ι, ⨂ₜ[R] i, m (σ i) :=

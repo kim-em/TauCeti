@@ -12,91 +12,111 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Algebra.Star.Pi
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible unitary transvections in the unitary group of a Hermitian matrix
 
-Let `R` be a commutative semiring with involution `star`, `A` a Hermitian matrix over `R` and
-`⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y` its form. For a vector `v` and a scalar `a`, the unitary transvection
-`τ_{v,a} = 1 + a • v (star v ᵥ* A) : x ↦ x + a ⟨v, x⟩ v` is
-`Matrix.unitaryTransvection A (starRingEnd R) v a`. It preserves the form when the coefficient
-`a + star a + a star a ⟨v, v⟩` of its isometry defect vanishes; call such a parameter `a`
-admissible for `v`, and `τ_{v,a}` an admissible transvection. For isotropic `v` the admissible
-parameters are those with `a + star a = 0`, giving the unitary transvections. This file bundles
-the admissible transvections as elements of `Matrix.unitaryGroupOf A`; `A` need not be invertible.
-The inverse of `τ_{v,a}` is `τ_{v,star a}`, by the product formula
-`Matrix.unitaryTransvection_mul_unitaryTransvection_eq`.
+Let $`R` be a commutative semiring with involution {name}`star`, $`A` a Hermitian matrix over $`R`
+and $`\langle x, y\rangle = \operatorname{star}(x) \cdot A y` its form. For a vector $`v` and a
+scalar $`a`, the unitary transvection
+$`\tau_{v,a} = 1 + a \cdot v (\operatorname{star}(v) A) : x \mapsto x + a \langle v, x\rangle v` is
+{name}`Matrix.unitaryTransvection` applied to $`A`, {name}`starRingEnd` $`R`, $`v` and $`a`. It
+preserves the form when the coefficient
+$`a + \operatorname{star}(a) + a \operatorname{star}(a) \langle v, v\rangle` of its isometry defect
+vanishes; call such a parameter $`a` admissible for $`v`, and $`\tau_{v,a}` an admissible
+transvection. For isotropic $`v` the admissible parameters are those with
+{forward_lean}`a + star a = 0`, giving the unitary transvections. This file bundles the admissible
+transvections as elements of {name}`Matrix.unitaryGroupOf` $`A`; $`A` need not be invertible. The
+inverse of $`\tau_{v,a}` is $`\tau_{v,\operatorname{star}(a)}`, by the product formula
+{name}`Matrix.unitaryTransvection_mul_unitaryTransvection_eq`.
 
-Over a commutative ring, the parameter `a = -s⁻¹` is admissible for a unit `s` with
-`s + star s = ⟨v, v⟩`, giving the quasi-reflection `x ↦ x - s⁻¹ ⟨v, x⟩ v`
-(`Matrix.unitaryGroupOf.quasiReflection`), whose inverse is the quasi-reflection with parameter
-`star s`. Over a field, with the convention `0⁻¹ = 0`, the parameter `-s⁻¹` is admissible for
-every `s` with `s + star s = ⟨v, v⟩`, and for `s = 0` the transvection is the identity. If
-`2 ≠ 0`, the choice `s = ⟨v, v⟩ / 2` gives `Matrix.unitaryGroupOf.reflection`, defined for
-every vector `v`: the reflection in `v` when `⟨v, v⟩ ≠ 0`, and the identity when `v` is
-isotropic.
+Over a commutative ring, the parameter $`a = -s^{-1}` is admissible for a unit $`s` with
+$`s + \operatorname{star}(s) = \langle v, v\rangle`, giving the quasi-reflection
+$`x \mapsto x - s^{-1} \langle v, x\rangle v` ({forward}`Matrix.unitaryGroupOf.quasiReflection`),
+whose inverse is the quasi-reflection with parameter $`\operatorname{star}(s)`. Over a field, with
+the convention $`0^{-1} = 0`, the parameter $`-s^{-1}` is admissible for every $`s` with
+$`s + \operatorname{star}(s) = \langle v, v\rangle`, and for $`s = 0` the transvection is the
+identity. If $`2 \ne 0`, the choice $`s = \langle v, v\rangle / 2` gives
+{forward}`Matrix.unitaryGroupOf.reflection`, defined for every vector $`v`: the reflection in $`v`
+when $`\langle v, v\rangle \ne 0`, and the identity when $`v` is isotropic.
 
-Over a field in which `2 ≠ 0`, the transvection along `x - y` with parameter
-`(⟨x, y⟩ - (⟨x, x⟩ + ⟨y, y⟩) / 2)⁻¹` is admissible for every `x` and `y`
-(`Matrix.unitaryGroupOf.orbitSection`). Where the denominator is nonzero it is a quasi-reflection,
-and where the denominator vanishes it is the identity. When `⟨x, x⟩ = ⟨y, y⟩` and the denominator
-is nonzero, it sends `y` to `x`. Its entries on the nonvanishing locus are rational functions of
-the coordinates and their conjugates. For isotropic `y`, this gives smooth local sections of the
-isotropic orbit over `ℝ` and `ℂ`.
+Over a field in which $`2 \ne 0`, the transvection along $`x - y` with parameter
+$`(\langle x, y\rangle - (\langle x, x\rangle + \langle y, y\rangle) / 2)^{-1}` is admissible for
+every $`x` and $`y` ({forward}`Matrix.unitaryGroupOf.orbitSection`). Where the denominator is
+nonzero it is a quasi-reflection, and where the denominator vanishes it is the identity. When
+$`\langle x, x\rangle = \langle y, y\rangle` and the denominator is nonzero, it sends $`y` to $`x`.
+Its entries on the nonvanishing locus are rational functions of the coordinates and their
+conjugates. For isotropic $`y`, this gives smooth local sections of the isotropic orbit over
+$`\mathbb{R}` and $`\mathbb{C}`.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.unitaryTransvection`: the admissible transvection `τ_{v,a}` as an element
-  of `unitaryGroupOf A`, for Hermitian `A` and admissible `a`.
-* `Matrix.unitaryGroupOf.quasiReflection`: the quasi-reflection `x ↦ x - s⁻¹ ⟨v, x⟩ v` for a unit
-  `s` with `s + star s = ⟨v, v⟩`, over a commutative ring.
-* `Matrix.unitaryGroupOf.reflection`: when `2 ≠ 0`, the reflection in non-isotropic `v`, extended
-  by the identity to isotropic `v`; in characteristic two it is always the identity.
-* `Matrix.unitaryGroupOf.orbitSection`: the admissible transvection along `x - y` with parameter
-  `(⟨x, y⟩ - (⟨x, x⟩ + ⟨y, y⟩) / 2)⁻¹`, assuming `2 ≠ 0`; a quasi-reflection where the
-  denominator is nonzero and the identity where it vanishes.
+* {forward}`Matrix.unitaryGroupOf.unitaryTransvection`: the admissible transvection $`\tau_{v,a}` as
+  an element of $`\operatorname{unitaryGroupOf}(A)`, for Hermitian $`A` and admissible $`a`.
+* {forward}`Matrix.unitaryGroupOf.quasiReflection`: the quasi-reflection
+  $`x \mapsto x - s^{-1} \langle v, x\rangle v` for a unit $`s` with
+  $`s + \operatorname{star}(s) = \langle v, v\rangle`, over a commutative ring.
+* {forward}`Matrix.unitaryGroupOf.reflection`: when $`2 \ne 0`, the reflection in non-isotropic
+  $`v`, extended by the identity to isotropic $`v`; in characteristic two it is always the identity.
+* {forward}`Matrix.unitaryGroupOf.orbitSection`: the admissible transvection along $`x - y` with
+  parameter $`(\langle x, y\rangle - (\langle x, x\rangle + \langle y, y\rangle) / 2)^{-1}`,
+  assuming $`2 \ne 0`; a quasi-reflection where the denominator is nonzero and the identity where it
+  vanishes.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.inv_unitaryTransvection`: the inverse of `τ_{v,a}` is `τ_{v,star a}`.
-* `Matrix.unitaryGroupOf.unitaryTransvection_mulVec`: `τ_{v,a}` sends `x` to `x + a ⟨v, x⟩ v`.
-* `Matrix.unitaryGroupOf.val_quasiReflection`, `Matrix.unitaryGroupOf.quasiReflection_mulVec` and
-  `Matrix.unitaryGroupOf.inv_quasiReflection`: the matrix `1 - s⁻¹ v (star v ᵥ* A)` of the
-  quasi-reflection, its action `x ↦ x - s⁻¹ ⟨v, x⟩ v`, and its inverse.
-* `Matrix.unitaryGroupOf.reflection_mulVec_self` and
-  `Matrix.unitaryGroupOf.reflection_mulVec_of_dotProduct_eq_zero`: the reflection in a
-  non-isotropic `v` sends `v` to `-v` and fixes the vectors orthogonal to `v`.
-* `Matrix.unitaryGroupOf.inv_reflection` and
-  `Matrix.unitaryGroupOf.reflection_eq_one_of_dotProduct_self_eq_zero`: the reflection is an
-  involution, and is the identity at isotropic vectors.
-* `Matrix.unitaryGroupOf.isHermitian_mul_val_reflection`: `A R` is Hermitian for the reflection
-  `R` in any `v`.
-* `Matrix.unitaryGroupOf.orbitSection_mulVec`: the orbit section sends `y` to every `x` of the
-  same Hermitian norm with nonzero denominator.
-* `Matrix.unitaryGroupOf.exists_mulVec_eq_of_eq_of_ne_zero`: vectors of the same nonzero
+* {forward}`Matrix.unitaryGroupOf.inv_unitaryTransvection`: the inverse of $`\tau_{v,a}` is
+  $`\tau_{v,\operatorname{star}(a)}`.
+* {forward}`Matrix.unitaryGroupOf.unitaryTransvection_mulVec`: $`\tau_{v,a}` sends $`x` to
+  $`x + a \langle v, x\rangle v`.
+* {forward}`Matrix.unitaryGroupOf.val_quasiReflection`,
+  {forward}`Matrix.unitaryGroupOf.quasiReflection_mulVec` and
+  {forward}`Matrix.unitaryGroupOf.inv_quasiReflection`: the matrix
+  $`1 - s^{-1} v (\operatorname{star}(v) A)` of the quasi-reflection, its action
+  $`x \mapsto x - s^{-1} \langle v, x\rangle v`, and its inverse.
+* {forward}`Matrix.unitaryGroupOf.reflection_mulVec_self` and
+  {forward}`Matrix.unitaryGroupOf.reflection_mulVec_of_dotProduct_eq_zero`: the reflection in a
+  non-isotropic $`v` sends $`v` to $`-v` and fixes the vectors orthogonal to $`v`.
+* {forward}`Matrix.unitaryGroupOf.inv_reflection` and
+  {forward}`Matrix.unitaryGroupOf.reflection_eq_one_of_dotProduct_self_eq_zero`: the reflection is
+  an involution, and is the identity at isotropic vectors.
+* {forward}`Matrix.unitaryGroupOf.isHermitian_mul_val_reflection`: $`A R` is Hermitian for the
+  reflection $`R` in any $`v`.
+* {forward}`Matrix.unitaryGroupOf.orbitSection_mulVec`: the orbit section sends $`y` to every $`x`
+  of the same Hermitian norm with nonzero denominator.
+* {forward}`Matrix.unitaryGroupOf.exists_mulVec_eq_of_eq_of_ne_zero`: vectors of the same nonzero
   Hermitian square are in the same isometry orbit.
 
 ## Attribution
 
-Quasi-reflections and their use to carry one isotropic vector to another follow
-`New.quasiReflection` and `New.exists_quasiReflection_mulVec_eq` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Adelic/Witt/WittTheorem.lean`; the module-level version is
-`TauCeti.SignedHermitianSpace.quasiReflection`. The matrix quasi-reflection
-`Matrix.unitaryGroupOf.quasiReflection` over a commutative ring, with `val_quasiReflection` and
-`quasiReflection_mulVec`, is adapted from `New.quasiReflection` and `New.quasiReflection_mulVec` in
-`src/Lib/Adelic/Witt/WittTheorem.lean` of leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from grh-lean); here it is the admissible transvection with parameter `-s⁻¹`.
-The parameter `(⟨x, y⟩ - (⟨x, x⟩ + ⟨y, y⟩) / 2)⁻¹`, which keeps the transvection unitary away
-from the equal-norm locus too, is particular to this file.
+Quasi-reflections and their use to carry one isotropic vector to another follow the quasi-reflection
+definition and the existence lemma for a quasi-reflection carrying one isotropic vector to another
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Adelic/Witt/WittTheorem.lean][WittTheorem]; the module-level version is
+{name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Witt.Basic")}`TauCeti.SignedHermitianSpace.quasiReflection`.
+The matrix quasi-reflection {forward}`Matrix.unitaryGroupOf.quasiReflection` over a commutative
+ring, with {forward (full := Matrix.unitaryGroupOf.val_quasiReflection)}`val_quasiReflection` and
+{forward (full := Matrix.unitaryGroupOf.quasiReflection_mulVec)}`quasiReflection_mulVec`, is adapted
+from the quasi-reflection definition and the lemma giving the action of a quasi-reflection on
+vectors in [src/Lib/Adelic/Witt/WittTheorem.lean][WittTheorem] of
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from grh-lean); here it is
+the admissible transvection with parameter $`-s^{-1}`. The parameter
+$`(\langle x, y\rangle - (\langle x, x\rangle + \langle y, y\rangle) / 2)^{-1}`, which keeps the
+transvection unitary away from the equal-norm locus too, is particular to this file.
 
 ## References
 
-* J. Dieudonné, *La géométrie des groupes classiques*, Ergebnisse der Mathematik 5, Springer
+* J. Dieudonné, _La géométrie des groupes classiques_, Ergebnisse der Mathematik 5, Springer
   (1955).
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften 270,
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften 270,
   Springer (1985), Chapter 7.
+
+[WittTheorem]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Witt/WittTheorem.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -112,17 +132,18 @@ variable {R : Type*} [CommSemiring R] [StarRing R] {A : Matrix n n R} {v : n →
 namespace unitaryGroupOf
 
 omit [DecidableEq n] in
-/-- For an isotropic vector `v` and a parameter `a` with `a + star a = 0`, the parameter `a` is
-admissible for a unitary transvection along `v`. -/
+/-- For an isotropic vector {lean}`v` and a parameter {lean}`a` with {lean}`a + star a = 0`, the
+parameter {lean}`a` is admissible for a unitary transvection along {lean}`v`. -/
 theorem add_star_add_mul_eq_zero_of_isotropic (ha : a + star a = 0)
     (hv : star v ⬝ᵥ A *ᵥ v = 0) :
     a + star a + a * star a * (star v ⬝ᵥ A *ᵥ v) = 0 := by
   rw [ha, hv, mul_zero, add_zero]
 
-/-- **The admissible transvection `τ_{v,a}` as an element of the unitary group** of a Hermitian
-matrix `A`, for a parameter `a` with `a + star a + a * star a * ⟨v, v⟩ = 0`. It acts by
-`x ↦ x + a ⟨v, x⟩ v` (`unitaryTransvection_mulVec`), and its inverse is `τ_{v,star a}`
-(`inv_unitaryTransvection`). -/
+/-- *The admissible transvection $`\tau_{v,a}` as an element of the unitary group* of a Hermitian
+matrix {lean}`A`, for a parameter {lean}`a` with
+$`a + \operatorname{star}(a) + a \cdot \operatorname{star}(a) \cdot \langle v, v\rangle = 0`. It
+acts by $`x \mapsto x + a \langle v, x\rangle v` ({forward}`unitaryTransvection_mulVec`), and its
+inverse is $`\tau_{v,\operatorname{star}(a)}` ({forward}`inv_unitaryTransvection`). -/
 def unitaryTransvection (hA : A.IsHermitian) (v : n → R) (a : R)
     (ha : a + star a + a * star a * (star v ⬝ᵥ A *ᵥ v) = 0) : unitaryGroupOf A :=
   ⟨Units.mkOfMulEqOne _ _
@@ -131,14 +152,14 @@ def unitaryTransvection (hA : A.IsHermitian) (v : n → R) (a : R)
 
 variable (hA : A.IsHermitian) (ha : a + star a + a * star a * (star v ⬝ᵥ A *ᵥ v) = 0)
 
-/-- The matrix of the unitary transvection `τ_{v,a}` in the unitary group. -/
+/-- The matrix of the unitary transvection $`\tau_{v,a}` in the unitary group. -/
 @[simp]
 theorem val_unitaryTransvection :
     ((unitaryTransvection hA v a ha : GL n R) : Matrix n n R) =
       A.unitaryTransvection (starRingEnd R) v a :=
   Units.val_mkOfMulEqOne _
 
-/-- The inverse of the unitary transvection `τ_{v,a}` is `τ_{v,star a}`. -/
+/-- The inverse of the unitary transvection $`\tau_{v,a}` is $`\tau_{v,\operatorname{star}(a)}`. -/
 @[simp]
 theorem inv_unitaryTransvection :
     (unitaryTransvection hA v a ha)⁻¹ =
@@ -150,7 +171,7 @@ theorem inv_unitaryTransvection :
     Subgroup.coe_one, Units.val_one] using
     unitaryTransvection_mul_unitaryTransvection_star_param_eq_one_of_eq_zero ha
 
-/-- The unitary transvection `τ_{v,a}` sends `x` to `x + a ⟨v, x⟩ v`. -/
+/-- The unitary transvection $`\tau_{v,a}` sends {lean}`x` to $`x + a \langle v, x\rangle v`. -/
 theorem unitaryTransvection_mulVec (x : n → R) :
     ((unitaryTransvection hA v a ha : GL n R) : Matrix n n R) *ᵥ x =
       x + (a * (star v ⬝ᵥ A *ᵥ x)) • v := by
@@ -164,7 +185,7 @@ theorem unitaryTransvection_zero (v : n → R) :
   apply unitaryGroupOf.ext
   simp
 
-/-- A zero direction gives the identity for parameters satisfying `a + star a = 0`. -/
+/-- A zero direction gives the identity for parameters satisfying {lean}`a + star a = 0`. -/
 @[simp]
 theorem unitaryTransvection_zero_left (a : R) (ha : a + star a = 0) :
     unitaryTransvection hA 0 a (by simpa using ha) = 1 := by
@@ -172,7 +193,7 @@ theorem unitaryTransvection_zero_left (a : R) (ha : a + star a = 0) :
   simp
 
 /-- Rescaling the direction transports admissibility and multiplies the parameter by the norm
-`c * star c` of the scaling factor. -/
+{lean}`c * star c` of the scaling factor. -/
 theorem unitaryTransvection_smul (c a : R)
     (ha : a + star a + a * star a * (star (c • v) ⬝ᵥ A *ᵥ (c • v)) = 0) :
     unitaryTransvection hA (c • v) a ha =
@@ -211,16 +232,18 @@ variable {R : Type*} [CommRing R] [StarRing R] {A : Matrix n n R}
 namespace unitaryGroupOf
 
 omit [DecidableEq n] in
-/-- For an isotropic vector `v` and a skew-adjoint parameter `a` (`star a = -a`), the parameter
-`-a` is admissible for a unitary transvection along `v`. -/
+/-- For an isotropic vector {lean}`v` and a skew-adjoint parameter {lean}`a` ({lean}`star a = -a`),
+the parameter $`-a` is admissible for a unitary transvection along {lean}`v`. -/
 theorem neg_add_star_neg_add_mul_eq_zero_of_star_eq_neg {v : n → R} {a : R}
     (ha : star a = -a) (hv : star v ⬝ᵥ A *ᵥ v = 0) :
     -a + star (-a) + -a * star (-a) * (star v ⬝ᵥ A *ᵥ v) = 0 :=
   add_star_add_mul_eq_zero_of_isotropic (by rw [star_neg, ha, neg_neg, neg_add_cancel]) hv
 
 omit [DecidableEq n] in
-/-- For a unit `s` with `s + star s = ⟨v, v⟩`, the parameter `-s⁻¹` is admissible for a unitary
-transvection along `v`: `-s⁻¹ + star (-s⁻¹) + (-s⁻¹) star (-s⁻¹) ⟨v, v⟩ = 0`. -/
+/-- For a unit {lean}`s` with $`s + \operatorname{star}(s) = \langle v, v\rangle`, the parameter
+$`-s^{-1}` is admissible for a unitary transvection along {lean}`v`:
+$`-s^{-1} + \operatorname{star}(-s^{-1}) + (-s^{-1}) \operatorname{star}(-s^{-1}) \langle v, v\rangle = 0`.
+-/
 theorem neg_inv_add_star_neg_inv_add_mul_eq_zero {v : n → R} {s : Rˣ}
     (hs : (s : R) + star (s : R) = star v ⬝ᵥ A *ᵥ v) :
     -↑s⁻¹ + star (-↑s⁻¹ : R) + -↑s⁻¹ * star (-↑s⁻¹ : R) * (star v ⬝ᵥ A *ᵥ v) = 0 := by
@@ -229,10 +252,11 @@ theorem neg_inv_add_star_neg_inv_add_mul_eq_zero {v : n → R} {s : Rˣ}
     (by rw [Units.val_neg, star_neg, ← hs]; ring)
   rwa [Ring.inverse_unit, inv_neg, Units.val_neg] at h
 
-/-- **The quasi-reflection** `x ↦ x - s⁻¹ ⟨v, x⟩ v` in the unitary group of a Hermitian matrix
-`A`, for a unit `s` with `s + star s = ⟨v, v⟩`: the admissible transvection along `v` with
-parameter `-s⁻¹` (`quasiReflection_def`). Its inverse is the quasi-reflection with parameter
-`star s` (`inv_quasiReflection`). -/
+/-- *The quasi-reflection* $`x \mapsto x - s^{-1} \langle v, x\rangle v` in the unitary group of a
+Hermitian matrix {lean}`A`, for a unit {lean}`s` with
+$`s + \operatorname{star}(s) = \langle v, v\rangle`: the admissible transvection along {lean}`v`
+with parameter $`-s^{-1}` ({forward}`quasiReflection_def`). Its inverse is the quasi-reflection with
+parameter {lean}`star s` ({forward}`inv_quasiReflection`). -/
 def quasiReflection (hA : A.IsHermitian) (v : n → R) (s : Rˣ)
     (hs : (s : R) + star (s : R) = star v ⬝ᵥ A *ᵥ v) : unitaryGroupOf A :=
   unitaryTransvection hA v (-↑s⁻¹) (neg_inv_add_star_neg_inv_add_mul_eq_zero hs)
@@ -240,15 +264,15 @@ def quasiReflection (hA : A.IsHermitian) (v : n → R) (s : Rˣ)
 variable (hA : A.IsHermitian) (v : n → R) (s : Rˣ)
   (hs : (s : R) + star (s : R) = star v ⬝ᵥ A *ᵥ v)
 
-/-- The quasi-reflection along `v` with parameter `s` is the admissible transvection along `v` with
-parameter `-s⁻¹`. -/
+/-- The quasi-reflection along {lean}`v` with parameter {lean}`s` is the admissible transvection
+along {lean}`v` with parameter $`-s^{-1}`. -/
 theorem quasiReflection_def :
     quasiReflection hA v s hs =
       unitaryTransvection hA v (-↑s⁻¹) (neg_inv_add_star_neg_inv_add_mul_eq_zero hs) := by
   rw [quasiReflection]
 
-/-- The matrix of the quasi-reflection along `v` with parameter `s` is
-`1 - s⁻¹ v (star v ᵥ* A)`. -/
+/-- The matrix of the quasi-reflection along {lean}`v` with parameter {lean}`s` is
+$`1 - s^{-1} v (\operatorname{star}(v) A)`. -/
 @[simp]
 theorem val_quasiReflection :
     ((quasiReflection hA v s hs : GL n R) : Matrix n n R) =
@@ -256,8 +280,8 @@ theorem val_quasiReflection :
   rw [quasiReflection_def, val_unitaryTransvection, unitaryTransvection_def,
     TauCeti.starRingEnd_comp_eq_star, neg_smul, sub_eq_add_neg]
 
-/-- The inverse of the quasi-reflection along `v` with parameter `s` is the quasi-reflection along
-`v` with parameter `star s`. -/
+/-- The inverse of the quasi-reflection along {lean}`v` with parameter {lean}`s` is the
+quasi-reflection along {lean}`v` with parameter {lean}`star s`. -/
 @[simp]
 theorem inv_quasiReflection :
     (quasiReflection hA v s hs)⁻¹ =
@@ -266,7 +290,8 @@ theorem inv_quasiReflection :
   congr 1
   rw [star_neg, ← Units.coe_star_inv]
 
-/-- The quasi-reflection along `v` with parameter `s` sends `x` to `x - s⁻¹ ⟨v, x⟩ v`. -/
+/-- The quasi-reflection along {lean}`v` with parameter {lean}`s` sends {lean}`x` to
+$`x - s^{-1} \langle v, x\rangle v`. -/
 theorem quasiReflection_mulVec (x : n → R) :
     ((quasiReflection hA v s hs : GL n R) : Matrix n n R) *ᵥ x =
       x - ((↑s⁻¹ : R) * (star v ⬝ᵥ A *ᵥ x)) • v := by
@@ -289,13 +314,13 @@ variable {K : Type*} [Field K] [StarRing K] {A : Matrix n n K}
 
 namespace unitaryGroupOf
 
-/-- **The reflection in a vector**, for a Hermitian Gram matrix `A`: the admissible transvection
-`1 - (2 / ⟨v, v⟩) • v (star v ᵥ* A)` in `unitaryGroupOf A`, defined for every `v`. For
-non-isotropic `v` and `2 ≠ 0`, this is the usual reflection: it sends `v` to `-v`
-(`reflection_mulVec_self`) and fixes the vectors orthogonal to `v` for the form
-(`reflection_mulVec_of_dotProduct_eq_zero`). For isotropic `v` it is the
-identity (`reflection_eq_one_of_dotProduct_self_eq_zero`). In characteristic two it is the
-identity for every `v`, including non-isotropic vectors. -/
+/-- *The reflection in a vector*, for a Hermitian Gram matrix {lean}`A`: the admissible transvection
+$`1 - (2 / \langle v, v\rangle) \cdot v (\operatorname{star}(v) A)` in {lean}`unitaryGroupOf A`,
+defined for every {lean}`v`. For non-isotropic {lean}`v` and $`2 \ne 0`, this is the usual
+reflection: it sends {lean}`v` to $`-v` ({forward}`reflection_mulVec_self`) and fixes the vectors
+orthogonal to {lean}`v` for the form ({forward}`reflection_mulVec_of_dotProduct_eq_zero`). For
+isotropic {lean}`v` it is the identity ({forward}`reflection_eq_one_of_dotProduct_self_eq_zero`). In
+characteristic two it is the identity for every {lean}`v`, including non-isotropic vectors. -/
 noncomputable def reflection (hA : A.IsHermitian) (v : n → K) : unitaryGroupOf A :=
   unitaryTransvection hA v (-(2 / (star v ⬝ᵥ A *ᵥ v)))
     (TauCeti.neg_two_div_add_star_add_mul_eq_zero (hA.star_dotProduct_mulVec_comm v v))
@@ -307,14 +332,16 @@ theorem val_reflection (hA : A.IsHermitian) (v : n → K) :
   simp [reflection, Matrix.unitaryTransvection_def, TauCeti.starRingEnd_comp_eq_star,
     sub_eq_add_neg]
 
-/-- The reflection in `v` sends `x` to `x - (2 ⟨v, x⟩ / ⟨v, v⟩) v`. -/
+/-- The reflection in {lean}`v` sends {lean}`x` to
+$`x - (2 \langle v, x\rangle / \langle v, v\rangle) v`. -/
 theorem reflection_mulVec (hA : A.IsHermitian) (v : n → K) (x : n → K) :
     ((reflection hA v : GL n K) : Matrix n n K) *ᵥ x =
       x - (2 / (star v ⬝ᵥ A *ᵥ v) * (star v ⬝ᵥ A *ᵥ x)) • v := by
   rw [reflection, unitaryTransvection_mulVec]
   simp [sub_eq_add_neg]
 
-/-- If `⟨v, v⟩ = 2 ⟨v, x⟩` is nonzero, reflection in `v` sends `x` to `x - v`. -/
+/-- If $`\langle v, v\rangle = 2 \langle v, x\rangle` is nonzero, reflection in {lean}`v` sends
+{lean}`x` to $`x - v`. -/
 theorem reflection_mulVec_eq_sub (hA : A.IsHermitian) {v x : n → K}
     (hv : star v ⬝ᵥ A *ᵥ v ≠ 0)
     (hvx : star v ⬝ᵥ A *ᵥ v = 2 * (star v ⬝ᵥ A *ᵥ x)) :
@@ -324,14 +351,16 @@ theorem reflection_mulVec_eq_sub (hA : A.IsHermitian) {v x : n → K}
     exact hvx.symm
   rw [reflection_mulVec, hcoef, one_smul]
 
-/-- The reflection in a non-isotropic vector `v`, `⟨v, v⟩ ≠ 0`, sends `v` to `-v`. -/
+/-- The reflection in a non-isotropic vector {lean}`v`, $`\langle v, v\rangle \ne 0`, sends
+{lean}`v` to $`-v`. -/
 theorem reflection_mulVec_self (hA : A.IsHermitian) (v : n → K)
     (hv : star v ⬝ᵥ A *ᵥ v ≠ 0) :
     ((reflection hA v : GL n K) : Matrix n n K) *ᵥ v = -v := by
   rw [reflection_mulVec]
   simp [div_mul_cancel₀ _ hv, two_smul]
 
-/-- The reflection in `v` fixes every vector `w` orthogonal to `v` for the form. -/
+/-- The reflection in {lean}`v` fixes every vector {lean}`w` orthogonal to {lean}`v` for the form.
+-/
 theorem reflection_mulVec_of_dotProduct_eq_zero (hA : A.IsHermitian) (v : n → K)
     {w : n → K} (hw : star v ⬝ᵥ A *ᵥ w = 0) :
     ((reflection hA v : GL n K) : Matrix n n K) *ᵥ w = w := by
@@ -359,7 +388,7 @@ theorem reflection_smul (hA : A.IsHermitian) (v : n → K) {c : K} (hc : c ≠ 0
   · have hsc : star c ≠ 0 := star_ne_zero.mpr hc
     field_simp
 
-/-- The reflection in `v` is its own inverse. -/
+/-- The reflection in {lean}`v` is its own inverse. -/
 @[simp]
 theorem inv_reflection (hA : A.IsHermitian) (v : n → K) :
     (reflection hA v)⁻¹ = reflection hA v := by
@@ -367,8 +396,8 @@ theorem inv_reflection (hA : A.IsHermitian) (v : n → K) :
   congr 1
   rw [star_neg, star_div₀, star_ofNat, hA.star_dotProduct_mulVec_comm v v]
 
-/-- For a Hermitian Gram matrix `A`, the product `A R` of `A` with the reflection `R` in `v` is
-Hermitian. -/
+/-- For a Hermitian Gram matrix {lean}`A`, the product $`A R` of {lean}`A` with the reflection $`R`
+in {lean}`v` is Hermitian. -/
 theorem isHermitian_mul_val_reflection (hA : A.IsHermitian) (v : n → K) :
     (A * ((reflection hA v : GL n K) : Matrix n n K)).IsHermitian := by
   -- `(A R)ᴴ = Rᴴ A = A R⁻¹ = A R`
@@ -404,8 +433,9 @@ section NeZeroTwo
 variable {K : Type*} [Field K] [StarRing K] [NeZero (2 : K)] {A : Matrix n n K} {y : n → K}
 
 omit [DecidableEq n] in
-/-- For Hermitian `A` and `2 ≠ 0`, the parameter
-`(⟨x, y⟩ - (⟨x, x⟩ + ⟨y, y⟩) / 2)⁻¹` is admissible for `x - y`. -/
+/-- For Hermitian {lean}`A` and $`2 \ne 0`, the parameter
+$`(\langle x, y\rangle - (\langle x, x\rangle + \langle y, y\rangle) / 2)^{-1}` is admissible for
+$`x - y`. -/
 private theorem orbitSection_param_admissible (hA : A.IsHermitian)
     (y x : n → K) :
     (star x ⬝ᵥ A *ᵥ y - (star x ⬝ᵥ A *ᵥ x + star y ⬝ᵥ A *ᵥ y) / 2)⁻¹ +
@@ -432,19 +462,21 @@ private theorem orbitSection_param_admissible (hA : A.IsHermitian)
 
 namespace unitaryGroupOf
 
-/-- **A section of an equal-norm orbit by admissible transvections.** For Hermitian `A` and
-`2 ≠ 0`, the transvection along `x - y` with parameter
-`(⟨x, y⟩ - (⟨x, x⟩ + ⟨y, y⟩) / 2)⁻¹` belongs to `unitaryGroupOf A` for every `x` and `y`.
-It is a quasi-reflection where the denominator is nonzero, and the identity where it vanishes
-(`orbitSection_eq_one_of_denominator_eq_zero`). When `⟨x, x⟩ = ⟨y, y⟩` and the denominator is
-nonzero, it sends `y` to `x` (`orbitSection_mulVec`). -/
+/-- *A section of an equal-norm orbit by admissible transvections.* For Hermitian {lean}`A` and
+$`2 \ne 0`, the transvection along $`x - y` with parameter
+$`(\langle x, y\rangle - (\langle x, x\rangle + \langle y, y\rangle) / 2)^{-1}` belongs to
+{lean}`unitaryGroupOf A` for every {lean}`x` and {lean}`y`. It is a quasi-reflection where the
+denominator is nonzero, and the identity where it vanishes
+({forward}`orbitSection_eq_one_of_denominator_eq_zero`). When
+$`\langle x, x\rangle = \langle y, y\rangle` and the denominator is nonzero, it sends {lean}`y` to
+{lean}`x` ({forward}`orbitSection_mulVec`). -/
 noncomputable def orbitSection (hA : A.IsHermitian) (y x : n → K) :
     unitaryGroupOf A :=
   unitaryTransvection hA (x - y) _
     (orbitSection_param_admissible hA y x)
 
-/-- The matrix of the orbit section at `x` is the unitary transvection along `x - y` with parameter
-`(⟨x, y⟩ - (⟨x, x⟩ + ⟨y, y⟩) / 2)⁻¹`. -/
+/-- The matrix of the orbit section at {lean}`x` is the unitary transvection along $`x - y` with
+parameter $`(\langle x, y\rangle - (\langle x, x\rangle + \langle y, y\rangle) / 2)^{-1}`. -/
 @[simp]
 theorem val_orbitSection (hA : A.IsHermitian) (y x : n → K) :
     ((orbitSection hA y x : GL n K) : Matrix n n K) =
@@ -462,8 +494,8 @@ theorem orbitSection_eq_one_of_denominator_eq_zero (hA : A.IsHermitian)
   apply unitaryGroupOf.ext
   simp [hx]
 
-/-- **The orbit section carries `y` to `x`** when their Hermitian norms agree and its denominator
-is nonzero. -/
+/-- *The orbit section carries {lean}`y` to {lean}`x`* when their Hermitian norms agree and its
+denominator is nonzero. -/
 theorem orbitSection_mulVec (hA : A.IsHermitian) {y x : n → K}
     (hx : star x ⬝ᵥ A *ᵥ x = star y ⬝ᵥ A *ᵥ y)
     (hxy : star x ⬝ᵥ A *ᵥ y -
@@ -476,8 +508,8 @@ theorem orbitSection_mulVec (hA : A.IsHermitian) {y x : n → K}
   simpa only [TauCeti.starRingEnd_comp_eq_star, star_sub, sub_dotProduct, hhalf] using
     inv_mul_cancel₀ hxy
 
-/-- A Hermitian isometry carries `y` to `x` when their Hermitian squares are equal and nonzero.
-No nonsingularity of the entire Hermitian form is needed. -/
+/-- A Hermitian isometry carries {lean}`y` to {lean}`x` when their Hermitian squares are equal and
+nonzero. No nonsingularity of the entire Hermitian form is needed. -/
 theorem exists_mulVec_eq_of_eq_of_ne_zero (hA : A.IsHermitian) {x y : n → K}
     (hxy : star x ⬝ᵥ A *ᵥ x = star y ⬝ᵥ A *ᵥ y) (hy : star y ⬝ᵥ A *ᵥ y ≠ 0) :
     ∃ u : unitaryGroupOf A, ((u : GL n K) : Matrix n n K) *ᵥ y = x := by

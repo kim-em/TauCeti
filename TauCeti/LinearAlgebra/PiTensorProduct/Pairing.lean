@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.PiTensorProduct.SlotSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairings on tensor products of families
 
-Mathlib's `PiTensorProduct.map₂` applies a family of bilinear pairings factorwise.
-It preserves total degree when the factor pairings add degrees, and satisfies the unsigned
-Leibniz rule for slot-sum differentials when the factor pairings do. These statements let
-pairings of complexes in characteristic two pass to their tensor powers, including the
-resolutions used for multiplicative cohomological norms. Pairing on the left with a tensor power
-of elements whose factor pairings commute with a contraction commutes with its slot homotopy
-(`TauCeti.PiTensorProduct.slotHomotopy_map₂_map`), which is how the classes of such products are
-compared with cup products.
+Mathlib's {name}`PiTensorProduct.map₂` applies a family of bilinear pairings factorwise. It
+preserves total degree when the factor pairings add degrees, and satisfies the unsigned Leibniz rule
+for slot-sum differentials when the factor pairings do. These statements let pairings of complexes
+in characteristic two pass to their tensor powers, including the resolutions used for multiplicative
+cohomological norms. Pairing on the left with a tensor power of elements whose factor pairings
+commute with a contraction commutes with its slot homotopy
+({forward}`TauCeti.PiTensorProduct.slotHomotopy_map₂_map`), which is how the classes of such
+products are compared with cup products.
 -/
 
 public section
@@ -115,9 +118,9 @@ variable [LinearOrder ι] {M₀ : Type w} {N₀ : Type x} {P₀ : Type y} {M' : 
   [AddCommMonoid M₀] [Module R M₀] [AddCommMonoid N₀] [Module R N₀]
   [AddCommMonoid P₀] [Module R P₀] [AddCommMonoid M'] [Module R M']
 
-/-- Pairing on the left with a tensor power of elements in the image of `g` commutes with slot
-homotopies, provided that pairing with each such element intertwines the endomorphisms `e`, `e'`
-and the homotopies `h`, `h'`. -/
+/-- Pairing on the left with a tensor power of elements in the image of {lean}`g` commutes with slot
+homotopies, provided that pairing with each such element intertwines the endomorphisms {lean}`e`,
+{lean}`e'` and the homotopies {lean}`h`, {lean}`h'`. -/
 theorem slotHomotopy_map₂_map (f : M₀ →ₗ[R] N₀ →ₗ[R] P₀) (g : M' →ₗ[R] M₀)
     {e h : Module.End R N₀} {e' h' : Module.End R P₀}
     (he : ∀ m n, e' (f (g m) n) = f (g m) (e n)) (hh : ∀ m n, h' (f (g m) n) = f (g m) (h n))

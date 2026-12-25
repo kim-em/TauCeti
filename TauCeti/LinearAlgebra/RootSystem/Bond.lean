@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bonds of the Dynkin diagram of a Dynkin type
 
-Two distinct nodes `i` and `j` of the Dynkin diagram of a Dynkin type `t` are joined by a simple
-bond when the entries `t.cartanMatrix i j` and `t.cartanMatrix j i` of the Cartan matrix are both
-`-1`, by a double bond when they are `-1` and `-2`, and by a triple bond when they are `-1` and
-`-3`. This file records how the nodes of a diagram of rank at least two are joined: apart from the
-two-node diagrams `B₂` and `G₂`, which consist of a double and a triple bond, every node is the
-end of a simple bond or is joined by a double bond to the end of one. This is the case analysis
-behind arguments that propagate a property of simple root subgroups along the diagram.
+Two distinct nodes $`i` and $`j` of the Dynkin diagram of a Dynkin type $`t` are joined by a simple
+bond when the entries $`\operatorname{cartanMatrix}(t)(i, j)` and
+$`\operatorname{cartanMatrix}(t)(j, i)` of the Cartan matrix are both $`-1`, by a double bond when
+they are $`-1` and $`-2`, and by a triple bond when they are $`-1` and $`-3`. This file records how
+the nodes of a diagram of rank at least two are joined: apart from the two-node diagrams $`B_2` and
+$`G_2`, which consist of a double and a triple bond, every node is the end of a simple bond or is
+joined by a double bond to the end of one. This is the case analysis behind arguments that propagate
+a property of simple root subgroups along the diagram.
 
 ## Main results
 
-* `TauCeti.DynkinType.exists_cartanMatrix_eq_neg_one`: in a valid type of rank at least two other
-  than `B₂` and `G₂`, every node is joined by a simple bond to another node, or by a double bond
-  to a node that is.
-* `TauCeti.DynkinType.exists_cartanMatrix_B_two`: the two nodes of `B₂` are joined by a double
-  bond.
-* `TauCeti.DynkinType.exists_cartanMatrix_G2`: the two nodes of `G₂` are joined by a triple bond.
+* {forward}`TauCeti.DynkinType.exists_cartanMatrix_eq_neg_one`: in a valid type of rank at least two
+  other than $`B_2` and $`G_2`, every node is joined by a simple bond to another node, or by a
+  double bond to a node that is.
+* {forward}`TauCeti.DynkinType.exists_cartanMatrix_B_two`: the two nodes of $`B_2` are joined by a
+  double bond.
+* {forward}`TauCeti.DynkinType.exists_cartanMatrix_G2`: the two nodes of $`G_2` are joined by a
+  triple bond.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapitre VI, §4, no. 2, Théorème 3, and Planches
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapitre VI, §4, no. 2, Théorème 3, and Planches
   I--IX.
 -/
 
@@ -37,7 +42,7 @@ public section
 
 namespace TauCeti.DynkinType
 
-/-- Every node of `Aₙ`, `n ≥ 2`, is joined to another node by a simple bond. -/
+/-- Every node of $`A_n`, $`n \ge 2`, is joined to another node by a simple bond. -/
 private theorem exists_cartanMatrix_A_eq_neg_one (n : ℕ) (hn : 2 ≤ n) (i : Fin n) :
     ∃ j, CartanMatrix.A n i j = -1 ∧ CartanMatrix.A n j i = -1 := by
   have hi := i.isLt
@@ -48,7 +53,7 @@ private theorem exists_cartanMatrix_A_eq_neg_one (n : ℕ) (hn : 2 ≤ n) (i : F
     simp only [CartanMatrix.A, Matrix.of_apply, Fin.ext_iff]
     split_ifs <;> omega
 
-/-- Every node of `Dₙ`, `n ≥ 4`, is joined to another node by a simple bond. -/
+/-- Every node of $`D_n`, $`n \ge 4`, is joined to another node by a simple bond. -/
 private theorem exists_cartanMatrix_D_eq_neg_one (n : ℕ) (hn : 4 ≤ n) (i : Fin n) :
     ∃ j, CartanMatrix.D n i j = -1 ∧ CartanMatrix.D n j i = -1 := by
   have hi := i.isLt
@@ -64,8 +69,8 @@ private theorem exists_cartanMatrix_D_eq_neg_one (n : ℕ) (hn : 4 ≤ n) (i : F
       simp only [CartanMatrix.D, Matrix.of_apply, Fin.ext_iff]
       split_ifs <;> omega
 
-/-- Every node of `Bₙ`, `n ≥ 3`, is joined to another node by a simple bond, except the last one,
-a short root joined by a double bond to a node that is. -/
+/-- Every node of $`B_n`, $`n \ge 3`, is joined to another node by a simple bond, except the last
+one, a short root joined by a double bond to a node that is. -/
 private theorem exists_cartanMatrix_B_eq_neg_one (n : ℕ) (hn : 3 ≤ n) (i : Fin n) :
     (∃ j, CartanMatrix.B n i j = -1 ∧ CartanMatrix.B n j i = -1) ∨
       ∃ j k, (CartanMatrix.B n i j = -1 ∧ CartanMatrix.B n j i = -2) ∧
@@ -83,8 +88,8 @@ private theorem exists_cartanMatrix_B_eq_neg_one (n : ℕ) (hn : 3 ≤ n) (i : F
       simp only [CartanMatrix.B, Matrix.of_apply, Fin.ext_iff]
       split_ifs <;> omega
 
-/-- Every node of `Cₙ`, `n ≥ 3`, is joined to another node by a simple bond, except the last one,
-a long root joined by a double bond to a node that is. -/
+/-- Every node of $`C_n`, $`n \ge 3`, is joined to another node by a simple bond, except the last
+one, a long root joined by a double bond to a node that is. -/
 private theorem exists_cartanMatrix_C_eq_neg_one (n : ℕ) (hn : 3 ≤ n) (i : Fin n) :
     (∃ j, CartanMatrix.C n i j = -1 ∧ CartanMatrix.C n j i = -1) ∨
       ∃ j k, (CartanMatrix.C n i j = -2 ∧ CartanMatrix.C n j i = -1) ∧
@@ -102,7 +107,7 @@ private theorem exists_cartanMatrix_C_eq_neg_one (n : ℕ) (hn : 3 ≤ n) (i : F
       simp only [CartanMatrix.C, Matrix.of_apply, Fin.ext_iff]
       split_ifs <;> omega
 
-/-- Every node of `E₆`, `E₇`, `E₈` and `F₄` is joined to another node by a simple bond. -/
+/-- Every node of $`E_6`, $`E_7`, $`E_8` and $`F_4` is joined to another node by a simple bond. -/
 private theorem exists_cartanMatrix_exceptional_eq_neg_one :
     (∀ i : Fin 6, ∃ j, CartanMatrix.E 6 i j = -1 ∧ CartanMatrix.E 6 j i = -1) ∧
       (∀ i : Fin 7, ∃ j, CartanMatrix.E 7 i j = -1 ∧ CartanMatrix.E 7 j i = -1) ∧
@@ -110,8 +115,8 @@ private theorem exists_cartanMatrix_exceptional_eq_neg_one :
       ∀ i : Fin 4, ∃ j, CartanMatrix.F₄ i j = -1 ∧ CartanMatrix.F₄ j i = -1 := by
   refine ⟨fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_⟩ <;> fin_cases i <;> decide
 
-/-- In a valid Dynkin type of rank at least two other than `B₂` and `G₂`, every node is joined by
-a simple bond to another node, or by a double bond to a node that is. -/
+/-- In a valid Dynkin type of rank at least two other than $`B_2` and $`G_2`, every node is joined
+by a simple bond to another node, or by a double bond to a node that is. -/
 theorem exists_cartanMatrix_eq_neg_one {t : DynkinType} (ht : t.Valid) (hr : 2 ≤ t.rank)
     (hB : t ≠ B 2) (hG : t ≠ G2) (i : Fin t.rank) :
     (∃ j, t.cartanMatrix i j = -1 ∧ t.cartanMatrix j i = -1) ∨
@@ -151,7 +156,7 @@ theorem exists_cartanMatrix_eq_neg_one {t : DynkinType} (ht : t.Valid) (hr : 2 �
     exact Or.inl (exists_cartanMatrix_exceptional_eq_neg_one.2.2.2 i)
   | G2 => exact absurd rfl hG
 
-/-- The two nodes of `B₂` are joined by a double bond. -/
+/-- The two nodes of $`B_2` are joined by a double bond. -/
 theorem exists_cartanMatrix_B_two (i : Fin (B 2).rank) :
     ∃ j, (B 2).cartanMatrix i j = -2 ∧ (B 2).cartanMatrix j i = -1 ∨
       (B 2).cartanMatrix i j = -1 ∧ (B 2).cartanMatrix j i = -2 := by
@@ -160,7 +165,7 @@ theorem exists_cartanMatrix_B_two (i : Fin (B 2).rank) :
     CartanMatrix.B 2 i j = -2 ∧ CartanMatrix.B 2 j i = -1 ∨
       CartanMatrix.B 2 i j = -1 ∧ CartanMatrix.B 2 j i = -2)) i
 
-/-- The two nodes of `G₂` are joined by a triple bond. -/
+/-- The two nodes of $`G_2` are joined by a triple bond. -/
 theorem exists_cartanMatrix_G2 (i : Fin G2.rank) :
     ∃ j, G2.cartanMatrix i j = -1 ∧ G2.cartanMatrix j i = -3 ∨
       G2.cartanMatrix i j = -3 ∧ G2.cartanMatrix j i = -1 := by

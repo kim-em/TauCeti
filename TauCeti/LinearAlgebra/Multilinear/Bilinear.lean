@@ -7,22 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A multilinear map as a bilinear map in two of its arguments
 
-Mathlib's `MultilinearMap.toLinearMap f m i` fixes all arguments of a multilinear map `f` but the
-`i`-th to those of `m` and varies the `i`-th one. This file does the same with two distinct
-arguments `i ≠ j`: `MultilinearMap.toLinearMap₂ f m hij` is the bilinear map
-`(x, y) ↦ f (m with x in slot i and y in slot j)`.
+Mathlib's {name}`MultilinearMap.toLinearMap` applied to $`f`, $`m` and $`i` fixes all arguments of a
+multilinear map $`f` but the $`i`-th to those of $`m` and varies the $`i`-th one. This file does the
+same with two distinct arguments $`i \ne j`: {forward}`MultilinearMap.toLinearMap₂` applied to $`f`,
+$`m` and a proof hij of $`i \ne j` is the bilinear map
+$`(x, y) \mapsto f(m \text{ with } x \text{ in slot } i \text{ and } y \text{ in slot } j)`.
 
-For instance, applied to `PiTensorProduct.tprod`, it places two vectors into two entries of a pure
-tensor, which transports an identity in a binary tensor product into any two entries of a pure
-tensor of higher arity.
+For instance, applied to
+{name (scope := "Mathlib.LinearAlgebra.PiTensorProduct.Basic")}`PiTensorProduct.tprod`, it places
+two vectors into two entries of a pure tensor, which transports an identity in a binary tensor
+product into any two entries of a pure tensor of higher arity.
 
 ## Main definitions
 
-* `MultilinearMap.toLinearMap₂`: a multilinear map as a bilinear map in two distinct arguments.
+* {forward}`MultilinearMap.toLinearMap₂`: a multilinear map as a bilinear map in two distinct
+  arguments.
 -/
 
 public section
@@ -34,8 +40,9 @@ namespace MultilinearMap
 variable {R ι N : Type*} {M : ι → Type*} [CommSemiring R] [∀ i, AddCommMonoid (M i)]
   [∀ i, Module R (M i)] [AddCommMonoid N] [Module R N] [DecidableEq ι]
 
-/-- The bilinear map obtained from a multilinear map `f` by fixing all arguments but the
-distinct `i`-th and `j`-th ones to those of `m`: `(x, y) ↦ f (update (update m j y) i x)`. -/
+/-- The bilinear map obtained from a multilinear map {lean}`f` by fixing all arguments but the
+distinct {lean}`i`-th and {lean}`j`-th ones to those of {lean}`m`:
+{lean}`fun x y ↦ f (update (update m j y) i x)`. -/
 def toLinearMap₂ (f : (Π k, M k) →ₘₗ[R] N) (m : Π k, M k) {i j : ι} (hij : i ≠ j) :
     M i →ₗ[R] M j →ₗ[R] N :=
   LinearMap.mk₂ R (fun x y ↦ f (update (update m j y) i x))
@@ -47,7 +54,8 @@ def toLinearMap₂ (f : (Π k, M k) →ₘₗ[R] N) (m : Π k, M k) {i j : ι} (
       rw [update_comm hij.symm, update_comm hij.symm]
       simp)
 
-/-- `f.toLinearMap₂ m hij` evaluates `f` at `m` with `x` in slot `i` and `y` in slot `j`. -/
+/-- {lean}`f.toLinearMap₂ m hij` evaluates {lean}`f` at {lean}`m` with {lean}`x` in slot {lean}`i`
+and {lean}`y` in slot {lean}`j`. -/
 @[simp]
 theorem toLinearMap₂_apply (f : (Π k, M k) →ₘₗ[R] N) (m : Π k, M k) {i j : ι} (hij : i ≠ j)
     (x : M i) (y : M j) :

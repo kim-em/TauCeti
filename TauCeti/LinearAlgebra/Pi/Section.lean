@@ -7,11 +7,13 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Sections of projections from products of modules
 
-Let `f` be a linear map into a product. If every component of `f` factors through its
-`j`-th component, then the `j`-th projection has a section that recovers `f` from that
+Let $`f` be a linear map into a product. If every component of $`f` factors through its
+$`j`-th component, then the $`j`-th projection has a section that recovers $`f` from that
 component. The factors may be different modules and the index type may be infinite.
 -/
 

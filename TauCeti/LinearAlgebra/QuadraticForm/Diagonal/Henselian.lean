@@ -10,6 +10,8 @@ import TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.SquareClass
 public import TauCeti.RingTheory.Henselian.BinaryForm
 
+set_option doc.verso true
+
 /-!
 # Unimodular diagonal forms over Henselian local rings
 
@@ -19,14 +21,15 @@ In positive rank, every such form is isometric to the form with all coefficients
 except for the last, which is the product of the original coefficients.
 
 The binary representation normal form supplies the elementary integral changes of basis: every
-binary unit form represents one, so `⟨a, b⟩` is isometric to `⟨1, a * b⟩`. Iterating these changes
-uses the existing diagonal-chain API. In particular, the equivalences are over the coefficient ring,
-rather than merely over its fraction field.
+binary unit form represents one, so $`\langle a, b\rangle` is isometric to
+$`\langle1, a \cdot b\rangle`. Iterating these changes uses the existing diagonal-chain API. In
+particular, the equivalences are over the coefficient ring, rather than merely over its fraction
+field.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 92:1--92:2.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 92:1--92:2.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -39,7 +42,7 @@ variable {R : Type*} [CommRing R] [HenselianLocalRing R]
   [Finite (IsLocalRing.ResidueField R)]
 
 /-- A binary form with unit coefficients over a finite-residue Henselian local ring with two
-invertible is isometric, integrally, to `⟨1, a * b⟩`. -/
+invertible is isometric, integrally, to $`\langle1, a \cdot b\rangle`. -/
 theorem equivalent_binary_one_mul_of_isUnit_two (h2 : IsUnit (2 : R)) (a b : Rˣ) :
     (weightedSumSquares R ![(a : R), (b : R)]).Equivalent
       (weightedSumSquares R ![(1 : R), (a * b : Rˣ)]) := by

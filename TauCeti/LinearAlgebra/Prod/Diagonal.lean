@@ -9,29 +9,37 @@ public import Mathlib.LinearAlgebra.Prod
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The antidiagonal and the diagonal of `M × M`
+# The antidiagonal and the diagonal of $`M \times M`
 
-When `2` is invertible in a commutative ring `R`, the square `M × M` of an `R`-module `M` splits
-as the direct sum of the antidiagonal `(-LinearMap.id).graph` and the diagonal
-`LinearMap.id.graph`. This file constructs the corresponding linear automorphism
-`TauCeti.antidiagDiagEquiv : (x, y) ↦ (x, -x) + (y, y)` and records the resulting direct-sum and
-extensionality lemmas for semilinear maps and sesquilinear forms on `M × M`.
+When $`2` is invertible in a commutative ring $`R`, the square $`M \times M` of an $`R`-module $`M`
+splits as the direct sum of the antidiagonal {name}`LinearMap.graph` of $`-\operatorname{id}` (that
+is,
+{lean}`fun (R M : Type) [CommRing R] [AddCommGroup M] [Module R M] => (-LinearMap.id : M →ₗ[R] M).graph`)
+and the diagonal {name}`LinearMap.graph` of {name}`LinearMap.id`. This file constructs the
+corresponding linear automorphism {forward}`TauCeti.antidiagDiagEquiv` :
+$`(x, y) \mapsto (x, -x) + (y, y)` and records the resulting direct-sum and extensionality lemmas
+for semilinear maps and sesquilinear forms on $`M \times M`.
 
 ## Main definitions
 
-* `TauCeti.antidiagDiagEquiv`: when `2` is invertible, the linear automorphism
-  `(x, y) ↦ (x, -x) + (y, y)` of `M × M`, carrying the two coordinate axes onto the antidiagonal
-  `(-LinearMap.id).graph` and the diagonal `LinearMap.id.graph`.
+* {forward}`TauCeti.antidiagDiagEquiv`: when $`2` is invertible, the linear automorphism
+  $`(x, y) \mapsto (x, -x) + (y, y)` of $`M \times M`, carrying the two coordinate axes onto the
+  antidiagonal {name}`LinearMap.graph` of $`-\operatorname{id}` (that is,
+  {lean}`fun (R M : Type) [CommRing R] [AddCommGroup M] [Module R M] => (-LinearMap.id : M →ₗ[R] M).graph`)
+  and the diagonal {name}`LinearMap.graph` of {name}`LinearMap.id`.
 
 ## Main results
 
-* `TauCeti.isCompl_graph_neg_id_graph_id`: when `2` is invertible, `M × M` is the direct sum of
+* {forward}`TauCeti.isCompl_graph_neg_id_graph_id`: when $`2` is invertible, $`M \times M` is the
+  direct sum of the antidiagonal and the diagonal.
+* {forward}`TauCeti.linearMap_ext_antidiag_diag`, {forward}`TauCeti.linearMap_ext₂_antidiag_diag`: a
+  semilinear map, respectively a sesquilinear form, on $`M \times M` is determined by its values on
   the antidiagonal and the diagonal.
-* `TauCeti.linearMap_ext_antidiag_diag`, `TauCeti.linearMap_ext₂_antidiag_diag`: a semilinear map,
-  respectively a sesquilinear form, on `M × M` is determined by its values on the antidiagonal and
-  the diagonal.
 -/
 
 public section
@@ -42,9 +50,9 @@ open LinearMap Submodule
 
 variable (R M : Type*) [CommRing R] [Invertible (2 : R)] [AddCommGroup M] [Module R M]
 
-/-- When `2` is invertible, the linear automorphism of `M × M` sending `(x, y)` to
-`(x, -x) + (y, y) = (x + y, y - x)`, that is, the first factor to the antidiagonal and the second
-to the diagonal. Its inverse is `(u, v) ↦ ((u - v) / 2, (u + v) / 2)`. -/
+/-- When $`2` is invertible, the linear automorphism of $`M \times M` sending $`(x, y)` to
+$`(x, -x) + (y, y) = (x + y, y - x)`, that is, the first factor to the antidiagonal and the second
+to the diagonal. Its inverse is $`(u, v) \mapsto ((u - v) / 2, (u + v) / 2)`. -/
 def antidiagDiagEquiv : (M × M) ≃ₗ[R] M × M where
   toFun p := (p.1 + p.2, p.2 - p.1)
   invFun q := ((⅟2 : R) • (q.1 - q.2), (⅟2 : R) • (q.1 + q.2))
@@ -63,24 +71,25 @@ def antidiagDiagEquiv : (M × M) ≃ₗ[R] M × M where
 
 variable {R M}
 
-/-- The automorphism `antidiagDiagEquiv` sends `(x, y)` to `(x + y, y - x)`. -/
+/-- The automorphism {name}`antidiagDiagEquiv` sends $`(x, y)` to $`(x + y, y - x)`. -/
 @[simp]
 theorem antidiagDiagEquiv_apply (p : M × M) :
     antidiagDiagEquiv R M p = (p.1 + p.2, p.2 - p.1) := (rfl)
 
-/-- The inverse of `antidiagDiagEquiv` sends `(u, v)` to `((u - v) / 2, (u + v) / 2)`. -/
+/-- The inverse of {name}`antidiagDiagEquiv` sends $`(u, v)` to $`((u - v) / 2, (u + v) / 2)`. -/
 @[simp]
 theorem antidiagDiagEquiv_symm_apply (q : M × M) :
     (antidiagDiagEquiv R M).symm q =
       ((⅟2 : R) • (q.1 - q.2), (⅟2 : R) • (q.1 + q.2)) := (rfl)
 
-/-- The automorphism `antidiagDiagEquiv` decomposes a vector as an antidiagonal plus a diagonal
-vector. -/
+/-- The automorphism {name}`antidiagDiagEquiv` decomposes a vector as an antidiagonal plus a
+diagonal vector. -/
 theorem antidiagDiagEquiv_apply_eq_add (x y : M) :
     antidiagDiagEquiv R M (x, y) = (x, -x) + (y, y) := by
   ext <;> simp [sub_eq_neg_add]
 
-/-- The automorphism `antidiagDiagEquiv` carries the first axis `M × 0` onto the antidiagonal. -/
+/-- The automorphism {name}`antidiagDiagEquiv` carries the first axis $`M \times 0` onto the
+antidiagonal. -/
 theorem map_antidiagDiagEquiv_range_inl :
     (range (inl R M M)).map (antidiagDiagEquiv R M : (M × M) →ₗ[R] M × M) =
       (-LinearMap.id : M →ₗ[R] M).graph := by
@@ -92,7 +101,8 @@ theorem map_antidiagDiagEquiv_range_inl :
     Prod.mk.injEq] at h
   rw [← h.1, ← h.2]
 
-/-- The automorphism `antidiagDiagEquiv` carries the second axis `0 × M` onto the diagonal. -/
+/-- The automorphism {name}`antidiagDiagEquiv` carries the second axis $`0 \times M` onto the
+diagonal. -/
 theorem map_antidiagDiagEquiv_range_inr :
     (range (inr R M M)).map (antidiagDiagEquiv R M : (M × M) →ₗ[R] M × M) =
       (LinearMap.id : M →ₗ[R] M).graph := by
@@ -104,21 +114,22 @@ theorem map_antidiagDiagEquiv_range_inr :
     Prod.mk.injEq] at h
   rw [← h.1, ← h.2]
 
-/-- When `2` is invertible, `M × M` is the direct sum of the antidiagonal and the diagonal. -/
+/-- When $`2` is invertible, $`M \times M` is the direct sum of the antidiagonal and the diagonal.
+-/
 theorem isCompl_graph_neg_id_graph_id :
     IsCompl (-LinearMap.id : M →ₗ[R] M).graph (LinearMap.id : M →ₗ[R] M).graph := by
   rw [← map_antidiagDiagEquiv_range_inl, ← map_antidiagDiagEquiv_range_inr]
   exact (orderIsoMapComap (antidiagDiagEquiv R M)).isCompl_iff.1
     (by rw [LinearMap.range_inl, LinearMap.range_inr]; exact Submodule.isCompl_fst_snd _ _ _)
 
-/-- The automorphism `antidiagDiagEquiv` commutes with any linear map acting diagonally. -/
+/-- The automorphism {name}`antidiagDiagEquiv` commutes with any linear map acting diagonally. -/
 theorem antidiagDiagEquiv_prodMap {M' : Type*} [AddCommGroup M'] [Module R M']
     (f : M →ₗ[R] M') (p : M × M) :
     antidiagDiagEquiv R M' (f.prodMap f p) =
       f.prodMap f (antidiagDiagEquiv R M p) := by
   simp
 
-/-- A semilinear map on `M × M` is determined by its values on the antidiagonal and on the
+/-- A semilinear map on $`M \times M` is determined by its values on the antidiagonal and on the
 diagonal. -/
 theorem linearMap_ext_antidiag_diag {S P : Type*} [Semiring S] [AddCommMonoid P] [Module S P]
     {σ : R →+* S} {f g : M × M →ₛₗ[σ] P} (hA : ∀ x, f (x, -x) = g (x, -x))
@@ -127,7 +138,7 @@ theorem linearMap_ext_antidiag_diag {S P : Type*} [Semiring S] [AddCommMonoid P]
     (fun ⟨x, y⟩ hp ↦ by rw [show y = -x by simpa using hp]; exact hA x)
     fun ⟨x, y⟩ hp ↦ by rw [show y = x by simpa using hp]; exact hD x
 
-/-- A sesquilinear form on `M × M` is determined by its four blocks with respect to the
+/-- A sesquilinear form on $`M \times M` is determined by its four blocks with respect to the
 antidiagonal and the diagonal. -/
 theorem linearMap_ext₂_antidiag_diag {N : Type*} [AddCommGroup N] [Module R N] {I₁ I₂ : R →+* R}
     {C C' : M × M →ₛₗ[I₁] M × M →ₛₗ[I₂] N}

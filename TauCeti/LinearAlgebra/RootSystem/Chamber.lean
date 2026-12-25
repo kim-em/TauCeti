@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.LinearAlgebra.RootSystem.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominant chamber of a base
@@ -19,98 +22,108 @@ open, and proves that it meets every Weyl orbit: every weight can be moved into 
 dominant chamber by some element of the Weyl group. Equivalently, the Weyl translates of the
 closed dominant chamber cover the whole weight space.
 
-The two chambers are defined by the signs of the *simple* coroot functionals. Since the coroot of
+The two chambers are defined by the signs of the _simple_ coroot functionals. Since the coroot of
 a positive root is a nonnegative integer combination of the simple coroots, the same sign
 conditions in fact hold for all of the positive roots at once, and the file ends by recording that
 description of both chambers.
 
-The proof is the classical maximization argument. The Weyl group of a finite root system is
-finite, so the sum of the coroot functionals indexed by the positive roots, evaluated along an
-orbit, attains a maximum. A simple reflection `sᵢ` permutes the positive roots other than `αᵢ`
-and sends `αᵢ` to `-αᵢ`, so applying `sᵢ` changes that sum by `-2⟨αᵢ^∨, x⟩`; maximality
-therefore forces `⟨αᵢ^∨, x⟩ ≥ 0` for every simple root, which is dominance.
+The proof is the classical maximization argument. The Weyl group of a finite root system is finite,
+so the sum of the coroot functionals indexed by the positive roots, evaluated along an orbit,
+attains a maximum. A simple reflection $`s_i` permutes the positive roots other than $`\alpha_i` and
+sends $`\alpha_i` to $`-\alpha_i`, so applying $`s_i` changes that sum by
+$`-2\langle \alpha_i^\vee, x\rangle`; maximality therefore forces
+$`\langle \alpha_i^\vee, x\rangle \ge 0` for every simple root, which is dominance.
 
-The weights lying on none of the walls are the **regular** ones. Regularity is defined here too,
+The weights lying on none of the walls are the *regular* ones. Regularity is defined here too,
 since it is the condition separating the two chambers: a dominant weight is strictly dominant
 exactly when it is regular. It is stated with no order on the coefficient ring, and is manifestly
 Weyl-invariant.
 
 ## Main definitions
 
-* `RootPairing.IsRegularWeight` is regularity of a weight: no coroot functional vanishes on it.
-* `RootPairing.dominantChamber` is the closed dominant chamber of a base.
-* `RootPairing.openDominantChamber` is its open counterpart.
-* `RootPairing.leviDominantChamber` is the cone of weights dominant for the Levi subgroup of a set
-  of simple roots, cut out by their coroots alone.
-* `RootPairing.posCorootSum` is the sum of the positive coroot functionals evaluated at a weight.
+* {forward}`RootPairing.IsRegularWeight` is regularity of a weight: no coroot functional vanishes on
+  it.
+* {forward}`RootPairing.dominantChamber` is the closed dominant chamber of a base.
+* {forward}`RootPairing.openDominantChamber` is its open counterpart.
+* {forward}`RootPairing.leviDominantChamber` is the cone of weights dominant for the Levi subgroup
+  of a set of simple roots, cut out by their coroots alone.
+* {forward}`RootPairing.posCorootSum` is the sum of the positive coroot functionals evaluated at a
+  weight.
 
 ## Main results
 
-* `RootPairing.isRegularWeight_smul` and `RootPairing.isRegularWeight_neg`: regularity is
-  invariant under the Weyl group and under negation.
-* `RootPairing.IsRegularWeight.ne_zero`: if there is a root, a regular weight is nonzero.
-* `RootPairing.smul_dominantChamber` and `RootPairing.smul_openDominantChamber`: an automorphism
-  of the root pairing carries both chambers of a base to those of the transported base.
-* `RootPairing.mem_openDominantChamber_of_isRegularWeight` and
-  `RootPairing.isRegularWeight_of_mem_openDominantChamber`: strict dominance is equivalent to
-  regular dominance.
-* `RootPairing.posCorootSum_reflection`: a simple reflection shifts `posCorootSum` by minus twice
-  its simple coroot functional.
-* `RootPairing.exists_mem_dominantChamber_of_finite_weylGroup` and
-  `RootPairing.exists_mem_dominantChamber`: every weight is Weyl-conjugate into the closed dominant
-  chamber.
-* `RootPairing.iUnion_smul_dominantChamber_eq_univ`: the Weyl translates of the closed dominant
-  chamber cover the weight space.
-* `RootPairing.ofIdx_smul_notMem_dominantChamber` and
-  `RootPairing.ofIdx_smul_ne_of_mem_openDominantChamber`: a simple reflection moves every point
-  of the open dominant chamber, and moves it out of the closed chamber.
-* `RootPairing.mem_dominantChamber_of_forall_toLinearMap_smul_apply_le`: a weight that maximizes,
-  over its Weyl orbit, the pairing with a coweight positive on the simple roots is dominant.
-* `RootPairing.toLinearMap_sum_smul_coroot_nonpos` and
-  `RootPairing.toLinearMap_sum_smul_coroot_nonneg_iff`: an antidominant weight, one whose negative
-  is dominant, is nonpositive on every combination of the simple coroots with nonnegative
-  coefficients, and against one with strictly positive coefficients it is nonnegative exactly
-  when every simple coroot kills it.
-* `RootPairing.mem_dominantChamber_iff_forall_mem_posRoots` and
-  `RootPairing.mem_openDominantChamber_iff_forall_mem_posRoots`: both chambers are cut out by
-  all of the positive coroot functionals, not just the simple ones.
-* `RootPairing.exists_pos_coroot'_eq_of_mem_posRoots`,
-  `RootPairing.exists_neg_coroot'_eq_of_mem_negRoots`, `RootPairing.exists_ne_zero_coroot'_eq`
-  and `RootPairing.isRegularWeight_of_forall_exists_pos_coroot'_eq`: over a coefficient ring that
-  need not be ordered, if every simple coroot takes a value `φ t` with `0 < t` on a weight, for an
-  additive map `φ` from an ordered group `S`, then every positive, negative or arbitrary coroot
-  takes a value `φ t` there with `t` positive, negative or nonzero in `S` respectively, and the
-  weight is regular when `φ` is injective.
-* `RootPairing.root'_pos_of_isPos` and `RootPairing.root'_neg_of_not_isPos`: on the coweight
-  space, where the simple roots are positive, so are the positive roots, and the negative roots
-  are negative.
-* `RootPairing.Base.exists_forall_root'_eq`: over a field the simple roots take arbitrary
+* {forward}`RootPairing.isRegularWeight_smul` and {forward}`RootPairing.isRegularWeight_neg`:
+  regularity is invariant under the Weyl group and under negation.
+* {forward}`RootPairing.IsRegularWeight.ne_zero`: if there is a root, a regular weight is nonzero.
+* {forward}`RootPairing.smul_dominantChamber` and {forward}`RootPairing.smul_openDominantChamber`:
+  an automorphism of the root pairing carries both chambers of a base to those of the transported
+  base.
+* {forward}`RootPairing.mem_openDominantChamber_of_isRegularWeight` and
+  {forward}`RootPairing.isRegularWeight_of_mem_openDominantChamber`: strict dominance is equivalent
+  to regular dominance.
+* {forward}`RootPairing.posCorootSum_reflection`: a simple reflection shifts
+  {forward (full := RootPairing.posCorootSum)}`posCorootSum` by minus twice its simple coroot
+  functional.
+* {forward}`RootPairing.exists_mem_dominantChamber_of_finite_weylGroup` and
+  {forward}`RootPairing.exists_mem_dominantChamber`: every weight is Weyl-conjugate into the closed
+  dominant chamber.
+* {forward}`RootPairing.iUnion_smul_dominantChamber_eq_univ`: the Weyl translates of the closed
+  dominant chamber cover the weight space.
+* {forward}`RootPairing.ofIdx_smul_notMem_dominantChamber` and
+  {forward}`RootPairing.ofIdx_smul_ne_of_mem_openDominantChamber`: a simple reflection moves every
+  point of the open dominant chamber, and moves it out of the closed chamber.
+* {forward}`RootPairing.mem_dominantChamber_of_forall_toLinearMap_smul_apply_le`: a weight that
+  maximizes, over its Weyl orbit, the pairing with a coweight positive on the simple roots is
+  dominant.
+* {forward}`RootPairing.toLinearMap_sum_smul_coroot_nonpos` and
+  {forward}`RootPairing.toLinearMap_sum_smul_coroot_nonneg_iff`: an antidominant weight, one whose
+  negative is dominant, is nonpositive on every combination of the simple coroots with nonnegative
+  coefficients, and against one with strictly positive coefficients it is nonnegative exactly when
+  every simple coroot kills it.
+* {forward}`RootPairing.mem_dominantChamber_iff_forall_mem_posRoots` and
+  {forward}`RootPairing.mem_openDominantChamber_iff_forall_mem_posRoots`: both chambers are cut out
+  by all of the positive coroot functionals, not just the simple ones.
+* {forward}`RootPairing.exists_pos_coroot'_eq_of_mem_posRoots`,
+  {forward}`RootPairing.exists_neg_coroot'_eq_of_mem_negRoots`,
+  {forward}`RootPairing.exists_ne_zero_coroot'_eq` and
+  {forward}`RootPairing.isRegularWeight_of_forall_exists_pos_coroot'_eq`: over a coefficient ring
+  that need not be ordered, if every simple coroot takes a value $`\varphi t` with $`0 < t` on a
+  weight, for an additive map $`\varphi` from an ordered group $`S`, then every positive, negative
+  or arbitrary coroot takes a value $`\varphi t` there with $`t` positive, negative or nonzero in
+  $`S` respectively, and the weight is regular when $`\varphi` is injective.
+* {forward}`RootPairing.root'_pos_of_isPos` and {forward}`RootPairing.root'_neg_of_not_isPos`: on
+  the coweight space, where the simple roots are positive, so are the positive roots, and the
+  negative roots are negative.
+* {forward}`RootPairing.Base.exists_forall_root'_eq`: over a field the simple roots take arbitrary
   prescribed values at some point of the coweight space.
 
 ## Implementation notes
 
-The chamber definitions use a preorder on the coefficient ring. Each closure lemma assumes
-only the monotonicity of addition or multiplication it needs. Reflection sign changes and
-nonnegative coroot expansions use only ordered addition; strict positivity of the expansions
-also uses a partial order. The criterion that a weight maximizing the pairing with a coweight
-positive on the simple roots is dominant also cancels a positive factor (`MulPosReflectLE`). The
-orbit-maximization argument needs a linear order compatible with addition on an integral domain,
-which is then of characteristic zero, but no compatibility of the order with multiplication.
+The chamber definitions use a preorder on the coefficient ring. Each closure lemma assumes only the
+monotonicity of addition or multiplication it needs. Reflection sign changes and nonnegative coroot
+expansions use only ordered addition; strict positivity of the expansions also uses a partial order.
+The criterion that a weight maximizing the pairing with a coweight positive on the simple roots is
+dominant also cancels a positive factor ({name}`MulPosReflectLE`). The orbit-maximization argument
+needs a linear order compatible with addition on an integral domain, which is then of characteristic
+zero, but no compatibility of the order with multiplication.
 
-The maximization argument is proved as `exists_mem_dominantChamber_of_finite_weylGroup`, which
-does not require the roots to span: it assumes `Finite P.weylGroup` directly, together with
-`Finite ι`, `P.IsCrystallographic` and `P.IsReduced` for the positive-root permutation step.
-The theorem `exists_mem_dominantChamber` is the root-system case,
-where that finiteness comes from `RootPairing.finite_weylGroup`.
+The maximization argument is proved as
+{forward (full := RootPairing.exists_mem_dominantChamber_of_finite_weylGroup)}`exists_mem_dominantChamber_of_finite_weylGroup`,
+which does not require the roots to span: it assumes the finiteness of {name}`RootPairing.weylGroup`
+of $`P` directly, together with {forward_lean}`Finite ι`, {name}`RootPairing.IsCrystallographic` of
+$`P` and {name}`RootPairing.IsReduced` of $`P` for the positive-root permutation step. The theorem
+{forward (full := RootPairing.exists_mem_dominantChamber)}`exists_mem_dominantChamber` is the
+root-system case, where that finiteness comes from {name}`RootPairing.finite_weylGroup`.
 
-Regularity quantifies over *all* root indices, not just the positive ones. The two are equivalent,
+Regularity quantifies over _all_ root indices, not just the positive ones. The two are equivalent,
 since the coroot functional of a negated root is the negative of the original, and quantifying
 over everything keeps the predicate manifestly Weyl-invariant, which is what the chamber arguments
 downstream use.
 
-The statements that measure a coroot against the base assume `P.flip.IsReduced` alongside
-`P.IsReduced`; Mathlib's `RootPairing.instFlipIsReduced` supplies it whenever `N` is torsion free,
-which is automatic over a field.
+The statements that measure a coroot against the base assume {name}`RootPairing.IsReduced` of
+{name}`RootPairing.flip` of $`P` alongside {name}`RootPairing.IsReduced` of $`P`; Mathlib's
+{name}`RootPairing.instFlipIsReduced` supplies it whenever $`N` is torsion free, which is automatic
+over a field.
 
 ## References
 
@@ -132,16 +145,17 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 
 /-! ### Regular weights -/
 
-/-- A weight is **regular** when no coroot functional vanishes on it, that is, when it lies on none
-of the walls `ker αᵢ^∨`. -/
+/-- A weight is *regular* when no coroot functional vanishes on it, that is, when it lies on none
+of the walls $`\ker \alpha_i^\vee`. -/
 def IsRegularWeight (x : M) : Prop := ∀ i, P.coroot' i x ≠ 0
 
-/-- The defining condition of `RootPairing.IsRegularWeight`, as an `Iff`: this introduces and
-eliminates the predicate without unfolding it outside this file.
+/-- The defining condition of {name}`RootPairing.IsRegularWeight`, as an {name}`Iff`: this
+introduces and eliminates the predicate without unfolding it outside this file.
 
-Not a `simp` lemma: unfolding the predicate would take `RootPairing.isRegularWeight_smul` out of
-simp-normal form, and would dissolve `IsRegularWeight` out of the goals its own API is stated
-about. Use it explicitly, as `rw [isRegularWeight_iff]` or `simp [isRegularWeight_iff]`. -/
+Not a {tactic}`simp` lemma: unfolding the predicate would take
+{forward}`RootPairing.isRegularWeight_smul` out of simp-normal form, and would dissolve
+{name}`IsRegularWeight` out of the goals its own API is stated about. Use it explicitly, as
+{tactic}`rw [isRegularWeight_iff]` or {tactic}`simp [isRegularWeight_iff]`. -/
 lemma isRegularWeight_iff (x : M) : IsRegularWeight P x ↔ ∀ i, P.coroot' i x ≠ 0 := Iff.rfl
 
 variable {P} in
@@ -150,7 +164,7 @@ zero. -/
 lemma IsRegularWeight.ne_zero [Nonempty ι] {x : M} (hx : IsRegularWeight P x) : x ≠ 0 :=
   fun h ↦ hx (Classical.arbitrary ι) (by rw [h, map_zero])
 
-/-- **Regularity is a Weyl-invariant condition on weights.** A Weyl-group element matches the
+/-- *Regularity is a Weyl-invariant condition on weights.* A Weyl-group element matches the
 coroot functional of a root with that of its image, so it can neither create nor destroy a
 zero. -/
 @[simp]
@@ -160,7 +174,7 @@ lemma isRegularWeight_smul (w : P.weylGroup) (x : M) :
     (P.weylGroupToPerm w).symm.forall_congr_left
       (p := fun i ↦ P.coroot' i (w • x) ≠ 0)
 
-/-- **Regularity is invariant under negation**: the coroot functionals are linear. -/
+/-- *Regularity is invariant under negation*: the coroot functionals are linear. -/
 @[simp]
 lemma isRegularWeight_neg (x : M) : IsRegularWeight P (-x) ↔ IsRegularWeight P x := by
   simp only [isRegularWeight_iff, map_neg, neg_ne_zero]
@@ -169,8 +183,9 @@ lemma isRegularWeight_neg (x : M) : IsRegularWeight P (-x) ↔ IsRegularWeight P
 
 variable (b : P.Base)
 
-/-- Vanishing of every simple coroot functional `P.coroot' i` on `x` is equivalent to vanishing of
-the pairing `P.toLinearMap x (P.coroot i)` on `b.support`. -/
+/-- Vanishing of every simple coroot functional {name}`RootPairing.coroot'` of $`P` at $`i` on
+{lean}`x` is equivalent to vanishing of the pairing {name}`RootPairing.toLinearMap` of $`P` applied
+to {lean}`x` and the coroot {name}`RootPairing.coroot` of $`P` at $`i` on {lean}`b.support`. -/
 lemma forall_mem_support_coroot'_eq_zero_iff_forall_toLinearMap_coroot_eq_zero (x : M) :
     (∀ i ∈ b.support, P.coroot' i x = 0) ↔ ∀ i : b.support, P.toLinearMap x (P.coroot i) = 0 :=
   ⟨fun h i ↦ (P.toLinearMap.flip_apply _ _).symm.trans (h i.val i.property),
@@ -190,8 +205,8 @@ section Levi
 
 variable (J : Set b.support)
 
-/-- The cone of weights **dominant for the Levi subgroup** of the standard parabolic subgroup of a
-set `J` of simple roots: the weights on which every simple coroot of `J` is nonnegative. -/
+/-- The cone of weights *dominant for the Levi subgroup* of the standard parabolic subgroup of a set
+{lean}`J` of simple roots: the weights on which every simple coroot of {lean}`J` is nonnegative. -/
 def leviDominantChamber : Set M := {x | ∀ j ∈ J, 0 ≤ P.coroot' j x}
 
 variable {P b J} in
@@ -206,13 +221,13 @@ theorem dominantChamber_subset_leviDominantChamber :
     dominantChamber P b ⊆ P.leviDominantChamber b J :=
   fun _ hx j _ ↦ hx j j.property
 
-/-- **The torus**: for the empty set of simple roots every weight is dominant for the Levi
+/-- *The torus*: for the empty set of simple roots every weight is dominant for the Levi
 subgroup. -/
 @[simp]
 theorem leviDominantChamber_empty : P.leviDominantChamber b ∅ = univ :=
   eq_univ_of_forall fun _ _ h ↦ (notMem_empty _ h).elim
 
-/-- **The whole group**: for the set of all simple roots, dominance for the Levi subgroup is
+/-- *The whole group*: for the set of all simple roots, dominance for the Levi subgroup is
 dominance. -/
 @[simp]
 theorem leviDominantChamber_univ : P.leviDominantChamber b univ = dominantChamber P b :=
@@ -228,8 +243,8 @@ def openDominantChamber : Set M := {x | ∀ i ∈ b.support, 0 < P.coroot' i x}
 lemma mem_dominantChamber (x : M) :
     x ∈ dominantChamber P b ↔ ∀ i ∈ b.support, 0 ≤ P.coroot' i x := Iff.rfl
 
-/-- Membership in the closed dominant chamber, with the simple roots indexed through an
-equivalence `e : κ ≃ b.support`, such as a fixed numbering of the nodes of the Dynkin diagram. -/
+/-- Membership in the closed dominant chamber, with the simple roots indexed through an equivalence
+{lean}`e : κ ≃ b.support`, such as a fixed numbering of the nodes of the Dynkin diagram. -/
 lemma mem_dominantChamber_iff_forall_equiv {κ : Type*} (e : κ ≃ b.support) (x : M) :
     x ∈ dominantChamber P b ↔ ∀ k, 0 ≤ P.coroot' (e k) x :=
   (Subtype.forall (q := fun i : b.support ↦ 0 ≤ P.coroot' i x)).symm.trans
@@ -240,8 +255,8 @@ lemma mem_dominantChamber_iff_forall_equiv {κ : Type*} (e : κ ≃ b.support) (
 lemma mem_openDominantChamber (x : M) :
     x ∈ openDominantChamber P b ↔ ∀ i ∈ b.support, 0 < P.coroot' i x := Iff.rfl
 
-/-- **An automorphism carries the closed dominant chamber of a base to that of the transported
-base.** -/
+/-- *An automorphism carries the closed dominant chamber of a base to that of the transported
+base.* -/
 theorem smul_dominantChamber (g : P.Aut) :
     g • dominantChamber P b = dominantChamber P (b.map g) := by
   classical
@@ -250,8 +265,8 @@ theorem smul_dominantChamber (g : P.Aut) :
     Equiv.indexEquiv_inv, Equiv.Perm.inv_def, _root_.Equiv.symm_symm, Equiv.indexHom_apply,
     Base.support_map_eq, Finset.forall_mem_image]
 
-/-- **An automorphism carries the open dominant chamber of a base to that of the transported
-base.** -/
+/-- *An automorphism carries the open dominant chamber of a base to that of the transported
+base.* -/
 theorem smul_openDominantChamber (g : P.Aut) :
     g • openDominantChamber P b = openDominantChamber P (b.map g) := by
   classical
@@ -339,7 +354,7 @@ lemma mem_openDominantChamber_of_isRegularWeight {x : M} (hx : x ∈ dominantCha
     lt_of_le_of_ne ((mem_dominantChamber P b x).mp hx i hi) (Ne.symm (hreg i))
 
 variable {P b} in
-/-- **An antidominant weight is nonpositive on a nonnegative combination of simple coroots.** -/
+/-- *An antidominant weight is nonpositive on a nonnegative combination of simple coroots.* -/
 theorem toLinearMap_sum_smul_coroot_nonpos [IsOrderedRing R] {x : M}
     (hx : -x ∈ dominantChamber P b) {c : ι → R} (hc : ∀ i ∈ b.support, 0 ≤ c i) :
     P.toLinearMap x (∑ i ∈ b.support, c i • P.coroot i) ≤ 0 := by
@@ -347,8 +362,8 @@ theorem toLinearMap_sum_smul_coroot_nonpos [IsOrderedRing R] {x : M}
     mul_nonpos_of_nonneg_of_nonpos (hc i hi) (coroot'_nonpos_of_neg_mem_dominantChamber hx hi)
 
 variable {P b} in
-/-- **Against a strictly positive combination of simple coroots, an antidominant weight is
-nonnegative if and only if every simple coroot kills it.** -/
+/-- *Against a strictly positive combination of simple coroots, an antidominant weight is
+nonnegative if and only if every simple coroot kills it.* -/
 theorem toLinearMap_sum_smul_coroot_nonneg_iff [IsStrictOrderedRing R] {x : M}
     (hx : -x ∈ dominantChamber P b) {c : ι → R} (hc : ∀ i ∈ b.support, 0 < c i) :
     0 ≤ P.toLinearMap x (∑ i ∈ b.support, c i • P.coroot i) ↔
@@ -401,9 +416,10 @@ theorem ofIdx_smul_ne_of_mem_openDominantChamber {i : ι} (hi : i ∈ b.support)
   exact (hx i hi).ne' hzero
 
 variable [MulPosReflectLE R] in
-/-- **A weight that maximizes, over its Weyl orbit, the pairing with a coweight `c` positive on
-the simple roots is dominant**: if a simple coroot were not nonnegative on `x`, the pairing of the
-reflected weight `sᵢ x = x - ⟨x, αᵢ^∨⟩ αᵢ` with `c` could not be at most that of `x`. -/
+/-- *A weight that maximizes, over its Weyl orbit, the pairing with a coweight {lean}`c` positive on
+the simple roots is dominant*: if a simple coroot were not nonnegative on {lean}`x`, the pairing of
+the reflected weight $`s_i(x) = x - \langle x, \alpha_i^\vee\rangle \alpha_i` with {lean}`c` could
+not be at most that of {lean}`x`. -/
 theorem mem_dominantChamber_of_forall_toLinearMap_smul_apply_le {x : M} {c : N}
     (hc : ∀ i ∈ b.support, 0 < P.root' i c)
     (hx : ∀ w : P.weylGroup, P.toLinearMap (w • x) c ≤ P.toLinearMap x c) :
@@ -419,20 +435,20 @@ section Finite
 
 variable [Finite ι] [CharZero R]
 
-/-- The sum of the coroot functionals indexed by the positive roots, evaluated at `x`. Up to the
-factor two this is the pairing of `x` with the Weyl vector on the coroot side. -/
+/-- The sum of the coroot functionals indexed by the positive roots, evaluated at {lean}`x`. Up to
+the factor two this is the pairing of {lean}`x` with the Weyl vector on the coroot side. -/
 noncomputable def posCorootSum (x : M) : R :=
   ∑ i ∈ posRootsFinset P b, P.coroot' i x
 
-/-- Definitional expansion of `posCorootSum` as the sum over `posRootsFinset P b`. -/
+/-- Definitional expansion of {name}`posCorootSum` as the sum over {lean}`posRootsFinset P b`. -/
 theorem posCorootSum_def (x : M) :
     posCorootSum P b x = ∑ i ∈ posRootsFinset P b, P.coroot' i x :=
   (rfl)
 
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- A simple reflection changes `posCorootSum` by twice the value of its own simple coroot. The
-reflection permutes the positive roots other than its own simple root, and negates that one. -/
+/-- A simple reflection changes {name}`posCorootSum` by twice the value of its own simple coroot.
+The reflection permutes the positive roots other than its own simple root, and negates that one. -/
 theorem posCorootSum_reflection {i : ι} (hi : i ∈ b.support) (x : M) :
     posCorootSum P b (P.reflection i x) = posCorootSum P b x - 2 * P.coroot' i x := by
   classical
@@ -463,8 +479,8 @@ section FiniteWeylGroup
 variable [LinearOrder R] [IsOrderedAddMonoid R] [Finite P.weylGroup]
 
 omit [CharZero R] in
-/-- **Every weight is Weyl-conjugate into the closed dominant chamber**, for a crystallographic
-reduced pairing with finitely many roots whose Weyl group is finite. Maximizing `posCorootSum`
+/-- *Every weight is Weyl-conjugate into the closed dominant chamber*, for a crystallographic
+reduced pairing with finitely many roots whose Weyl group is finite. Maximizing {name}`posCorootSum`
 along the orbit produces the dominant representative. -/
 theorem exists_mem_dominantChamber_of_finite_weylGroup (x : M) :
     ∃ w : P.weylGroup, w • x ∈ dominantChamber P b := by
@@ -488,7 +504,7 @@ theorem orbit_inter_dominantChamber_nonempty (x : M) :
   exact ⟨w • x, ⟨w, rfl⟩, hw⟩
 
 omit [CharZero R] in
-/-- **The Weyl translates of the closed dominant chamber cover the weight space.** -/
+/-- *The Weyl translates of the closed dominant chamber cover the weight space.* -/
 theorem iUnion_smul_dominantChamber_eq_univ :
     ⋃ w : P.weylGroup, w • dominantChamber P b = (univ : Set M) := by
   refine Set.eq_univ_of_forall fun x ↦ ?_
@@ -499,7 +515,7 @@ theorem iUnion_smul_dominantChamber_eq_univ :
 end FiniteWeylGroup
 
 omit [CharZero R] in
-/-- **Every weight is Weyl-conjugate into the closed dominant chamber.** Together with the
+/-- *Every weight is Weyl-conjugate into the closed dominant chamber.* Together with the
 uniqueness of that representative this says the closed dominant chamber is a fundamental domain
 for the Weyl group. -/
 theorem exists_mem_dominantChamber [LinearOrder R] [IsOrderedAddMonoid R] [P.IsRootSystem]
@@ -537,7 +553,7 @@ theorem coroot'_nonpos_of_mem_negRoots (hx : x ∈ dominantChamber P b) {i : ι}
   rw [RootPairing.coroot'_reflectionPerm_self] at h
   simpa using h
 
-/-- **The closed dominant chamber is cut out by the positive coroot functionals**, not just by the
+/-- *The closed dominant chamber is cut out by the positive coroot functionals*, not just by the
 simple ones. -/
 theorem mem_dominantChamber_iff_forall_mem_posRoots :
     x ∈ dominantChamber P b ↔ ∀ i ∈ posRoots P b, 0 ≤ P.coroot' i x := by
@@ -549,16 +565,16 @@ end Preorder
 /-! #### Simple coroot values in an ordered group
 
 The coefficient ring need not be ordered: it suffices that the simple coroots take positive values
-of an ordered additive group `S` mapping to `R`, as for a weight of a complex root system on which
-the simple coroots take positive real values. The open dominant chamber is the case `S = R`. -/
+of an ordered additive group $`S` mapping to $`R`, as for a weight of a complex root system on which
+the simple coroots take positive real values. The open dominant chamber is the case $`S = R`. -/
 
 section Values
 
 variable {S F : Type*} [AddCommGroup S] [PartialOrder S] [IsOrderedAddMonoid S] [FunLike F S R]
   [AddMonoidHomClass F S R] (φ : F)
 
-/-- If every simple coroot takes the value `φ t` of some `0 < t` on `x`, so does every positive
-coroot. -/
+/-- If every simple coroot takes the value $`\varphi t` of some $`0 < t` on {lean}`x`, so does every
+positive coroot. -/
 theorem exists_pos_coroot'_eq_of_mem_posRoots
     (hx : ∀ j ∈ b.support, ∃ t : S, 0 < t ∧ P.coroot' j x = φ t) {i : ι}
     (hi : i ∈ posRoots P b) : ∃ t : S, 0 < t ∧ P.coroot' i x = φ t := by
@@ -571,8 +587,8 @@ theorem exists_pos_coroot'_eq_of_mem_posRoots
   refine Finset.sum_congr rfl fun k hk ↦ ?_
   rw [LinearMap.smul_apply, hxt k hk, map_nsmul, Nat.cast_smul_eq_nsmul]
 
-/-- If every simple coroot takes the value `φ t` of some `0 < t` on `x`, every negative coroot
-takes the value `φ t` of some `t < 0` there. -/
+/-- If every simple coroot takes the value $`\varphi t` of some $`0 < t` on {lean}`x`, every
+negative coroot takes the value $`\varphi t` of some $`t < 0` there. -/
 theorem exists_neg_coroot'_eq_of_mem_negRoots
     (hx : ∀ j ∈ b.support, ∃ t : S, 0 < t ∧ P.coroot' j x = φ t) {i : ι}
     (hi : i ∈ negRoots P b) : ∃ t : S, t < 0 ∧ P.coroot' i x = φ t := by
@@ -582,8 +598,8 @@ theorem exists_neg_coroot'_eq_of_mem_negRoots
   rw [RootPairing.coroot'_reflectionPerm_self, LinearMap.neg_apply, neg_eq_iff_eq_neg] at hxt
   rw [hxt, map_neg]
 
-/-- If every simple coroot takes the value `φ t` of some `0 < t` on `x`, every coroot takes the
-value `φ t` of some `t ≠ 0` there. -/
+/-- If every simple coroot takes the value $`\varphi t` of some $`0 < t` on {lean}`x`, every coroot
+takes the value $`\varphi t` of some $`t \ne 0` there. -/
 theorem exists_ne_zero_coroot'_eq
     (hx : ∀ j ∈ b.support, ∃ t : S, 0 < t ∧ P.coroot' j x = φ t) (i : ι) :
     ∃ t : S, t ≠ 0 ∧ P.coroot' i x = φ t := by
@@ -593,8 +609,8 @@ theorem exists_ne_zero_coroot'_eq
   · obtain ⟨t, ht, hxt⟩ := exists_neg_coroot'_eq_of_mem_negRoots P b φ hx hi
     exact ⟨t, ht.ne, hxt⟩
 
-/-- **A weight on which the simple coroots take positive values of an ordered group is regular**,
-for an injective additive map `φ` from that group. -/
+/-- *A weight on which the simple coroots take positive values of an ordered group is regular*,
+for an injective additive map {lean}`φ` from that group. -/
 theorem isRegularWeight_of_forall_exists_pos_coroot'_eq (hφ : Function.Injective φ)
     (hx : ∀ j ∈ b.support, ∃ t : S, 0 < t ∧ P.coroot' j x = φ t) : IsRegularWeight P x := by
   intro i
@@ -622,14 +638,14 @@ theorem coroot'_neg_of_mem_negRoots (hx : x ∈ openDominantChamber P b) {i : ι
   rw [hxt]
   exact ht
 
-/-- **A strictly dominant weight is regular.** Every root is positive or negative, and the two
+/-- *A strictly dominant weight is regular.* Every root is positive or negative, and the two
 kinds of coroot functional are respectively positive and negative on the open dominant chamber. -/
 theorem isRegularWeight_of_mem_openDominantChamber (hx : x ∈ openDominantChamber P b) :
     IsRegularWeight P x :=
   isRegularWeight_of_forall_exists_pos_coroot'_eq P b (AddMonoidHom.id R) Function.injective_id
     fun j hj ↦ ⟨_, (mem_openDominantChamber P b x).mp hx j hj, rfl⟩
 
-/-- **The open dominant chamber is cut out by the positive coroot functionals**, not just by the
+/-- *The open dominant chamber is cut out by the positive coroot functionals*, not just by the
 simple ones. -/
 theorem mem_openDominantChamber_iff_forall_mem_posRoots :
     x ∈ openDominantChamber P b ↔ ∀ i ∈ posRoots P b, 0 < P.coroot' i x := by
@@ -644,9 +660,9 @@ section RootValues
 
 variable [CharZero R] [Preorder R] [IsOrderedAddMonoid R] {P b} {x : N}
 
-/-- **A positive root is positive wherever the simple roots are.** This is the root-side
-counterpart of `RootPairing.coroot'_pos_of_mem_posRoots`; it needs no reducedness, as a positive
-root is a nonnegative combination of the simple roots. -/
+/-- *A positive root is positive wherever the simple roots are.* This is the root-side counterpart
+of {name}`RootPairing.coroot'_pos_of_mem_posRoots`; it needs no reducedness, as a positive root is a
+nonnegative combination of the simple roots. -/
 theorem root'_pos_of_isPos (hx : ∀ i ∈ b.support, 0 < P.root' i x) {j : ι} (hj : b.IsPos j) :
     0 < P.root' j x := by
   have h := P.toLinearMap_apply_lt_of_rootLE_of_ne b
@@ -655,7 +671,7 @@ theorem root'_pos_of_isPos (hx : ∀ i ∈ b.support, 0 < P.root' i x) {j : ι} 
     (P.ne_zero j).symm hx
   rwa [map_zero, LinearMap.zero_apply] at h
 
-/-- **A negative root is negative wherever the simple roots are positive.** -/
+/-- *A negative root is negative wherever the simple roots are positive.* -/
 theorem root'_neg_of_not_isPos (hx : ∀ i ∈ b.support, 0 < P.root' i x) {j : ι}
     (hj : ¬ b.IsPos j) : P.root' j x < 0 := by
   let := P.indexNeg
@@ -672,7 +688,7 @@ namespace RootPairing
 variable {ι R M N : Type*} [Field R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} (b : P.Base)
 
-/-- **The simple roots take arbitrary prescribed values** at some point of the coweight space:
+/-- *The simple roots take arbitrary prescribed values* at some point of the coweight space:
 they are linearly independent and the pairing is perfect. -/
 theorem Base.exists_forall_root'_eq (c : ι → R) : ∃ x : N, ∀ i ∈ b.support, P.root' i x = c i := by
   have hli := b.linearIndepOn_root.linearIndependent

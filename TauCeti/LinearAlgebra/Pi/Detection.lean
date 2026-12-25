@@ -7,22 +7,27 @@ module
 
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Submodule.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules of functions detected by a set of points
 
-A submodule `Z` of the module of functions `G → B` is *detected* by a set `s ⊆ G` if its only
-member vanishing on `s` is zero: a member of `Z` is determined by its values on `s`. A module of
-functions detected by a finite set `s` embeds, after restriction, in `s → B`, which bounds its
-length (`Submodule.IsDetectedBy.length_le`, in `TauCeti.RingTheory.Length`).
+A submodule $`Z` of the module of functions $`G \to B` is _detected_ by a set $`s \subseteq G` if
+its only member vanishing on $`s` is zero: a member of $`Z` is determined by its values on $`s`. A
+module of functions detected by a finite set $`s` embeds, after restriction, in $`s \to B`, which
+bounds its length ({name (scope := "TauCeti.RingTheory.Length")}`Submodule.IsDetectedBy.length_le`,
+in {module -checked}`TauCeti.RingTheory.Length`).
 
 ## Main definitions
 
-* `Submodule.IsDetectedBy Z s`: the only member of `Z` vanishing on `s` is zero.
+* {forward}`Submodule.IsDetectedBy` of $`Z` and $`s`: the only member of $`Z` vanishing on $`s` is
+  zero.
 
 ## Main results
 
-* `Submodule.isDetectedBy_iff`: unfolding `Submodule.IsDetectedBy`.
+* {forward}`Submodule.isDetectedBy_iff`: unfolding {forward}`Submodule.IsDetectedBy`.
 -/
 
 public section
@@ -31,12 +36,12 @@ namespace Submodule
 
 variable {O G B : Type*} [Semiring O] [AddCommMonoid B] [Module O B]
 
-/-- A module `Z` of functions on `G` is *detected* by `s ⊆ G` if its only member vanishing on `s`
-is zero. -/
+/-- A module {lean}`Z` of functions on {lean}`G` is _detected_ by $`s \subseteq G` if its only
+member vanishing on {lean}`s` is zero. -/
 def IsDetectedBy (Z : Submodule O (G → B)) (s : Set G) : Prop :=
   ∀ c ∈ Z, (∀ g ∈ s, c g = 0) → c = 0
 
-/-- Unfolding `Submodule.IsDetectedBy`. -/
+/-- Unfolding {name}`Submodule.IsDetectedBy`. -/
 theorem isDetectedBy_iff {Z : Submodule O (G → B)} {s : Set G} :
     Z.IsDetectedBy s ↔ ∀ c ∈ Z, (∀ g ∈ s, c g = 0) → c = 0 :=
   Iff.rfl

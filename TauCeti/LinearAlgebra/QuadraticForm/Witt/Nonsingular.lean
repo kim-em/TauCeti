@@ -17,60 +17,68 @@ import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.QuadraticForm.Representation
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt cancellation and decomposition in every characteristic
 
-Over a field in which `2` is invertible, Witt cancellation and Witt decomposition are
-`TauCeti.equivalent_of_equivalent_prod` and `TauCeti.exists_nsmul_hyperbolicClass_add`. Both proofs
-diagonalize, which fails in characteristic two: there the polar form is alternating, diagonal forms
-are singular, and a singular summand need not cancel. This file proves both theorems over an
-arbitrary field: cancellation of the hyperbolic plane `ℍ = TauCeti.binaryQuadraticForm K 0 0`, with
-value `x 0 * x 1`, and of every *nonsingular* summand, one whose polar bilinear form is
-nondegenerate; and decomposition of every finite-dimensional form with trivial radical.
+Over a field in which $`2` is invertible, Witt cancellation and Witt decomposition are
+{name}`TauCeti.equivalent_of_equivalent_prod` and
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition")}`TauCeti.exists_nsmul_hyperbolicClass_add`.
+Both proofs diagonalize, which fails in characteristic two: there the polar form is alternating,
+diagonal forms are singular, and a singular summand need not cancel. This file proves both theorems
+over an arbitrary field: cancellation of the hyperbolic plane $`\mathbb{H}` =
+{name}`TauCeti.binaryQuadraticForm` $`K\ 0\ 0`, with value $`x(0) \cdot x(1)`, and of every
+_nonsingular_ summand, one whose polar bilinear form is nondegenerate; and decomposition of every
+finite-dimensional form with trivial radical.
 
-The basic object is a *hyperbolic pair* `e, f`: isotropic vectors with `polar Q e f = 1`. Its span
-is a copy of `ℍ` and splits off orthogonally, with no hypothesis on the ambient form
-(`QuadraticForm.equivalent_binaryQuadraticForm_zero_prod_restrict_orthogonal`, in
-`TauCeti/LinearAlgebra/QuadraticForm/Hyperbolic.lean`). The orthogonal
-complement of the span depends, up to isometry, only on `Q`
-(`QuadraticForm.equivalent_restrict_orthogonal_span_pair`). For pairs `e, f` and `e, f'` sharing
-their first vector, `u ↦ u - polar Q f' u • e` maps one complement isometrically onto the other. If
-`polar Q e e' ≠ 0`, then `e` and `e'` themselves, suitably scaled, form hyperbolic pairs with the
-same span. Two arbitrary pairs are joined through an isotropic vector pairing nontrivially with
-both `e` and `e'`, which `f`, `f'` or `f + f' - polar Q f f' • e` provides. In particular `ℍ`
-cancels from orthogonal sums of arbitrary quadratic forms, in every characteristic.
+The basic object is a _hyperbolic pair_ $`e, f`: isotropic vectors with
+$`\operatorname{polar}(Q, e, f) = 1`. Its span is a copy of $`\mathbb{H}` and splits off
+orthogonally, with no hypothesis on the ambient form
+({name}`QuadraticForm.equivalent_binaryQuadraticForm_zero_prod_restrict_orthogonal`, in
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic`). The orthogonal complement of the span
+depends, up to isometry, only on $`Q`
+({forward}`QuadraticForm.equivalent_restrict_orthogonal_span_pair`). For pairs $`e, f` and $`e, f'`
+sharing their first vector, $`u \mapsto u - \operatorname{polar}(Q, f', u) \cdot e` maps one
+complement isometrically onto the other. If $`\operatorname{polar}(Q, e, e') \ne 0`, then $`e` and
+$`e'` themselves, suitably scaled, form hyperbolic pairs with the same span. Two arbitrary pairs are
+joined through an isotropic vector pairing nontrivially with both $`e` and $`e'`, which $`f`, $`f'`
+or $`f + f' - \operatorname{polar}(Q, f, f') \cdot e` provides. In particular $`\mathbb{H}` cancels
+from orthogonal sums of arbitrary quadratic forms, in every characteristic.
 
-In characteristic two, a nonsingular form `Q₀` satisfies `Q₀ ⊥ Q₀ ≅ m ℍ`
-(`QuadraticMap.equivalent_prod_self_pi_binaryQuadraticForm_zero`), so adding a second copy of `Q₀`
-reduces cancellation of `Q₀` to cancellation of `ℍ`. Together with the case where `2` is
-invertible, this gives **Witt cancellation** of a finite-dimensional nonsingular summand over every
-field (`TauCeti.equivalent_of_equivalent_prod_of_nondegenerate_polarBilin`).
+In characteristic two, a nonsingular form $`Q_0` satisfies $`Q_0 \bot Q_0 \cong m \mathbb{H}`
+({name}`QuadraticMap.equivalent_prod_self_pi_binaryQuadraticForm_zero`), so adding a second copy of
+$`Q_0` reduces cancellation of $`Q_0` to cancellation of $`\mathbb{H}`. Together with the case where
+$`2` is invertible, this gives *Witt cancellation* of a finite-dimensional nonsingular summand over
+every field ({forward}`TauCeti.equivalent_of_equivalent_prod_of_nondegenerate_polarBilin`).
 
-Finally, a finite-dimensional form with trivial radical is `m ℍ ⊥ A` with `A` anisotropic
-(`QuadraticForm.exists_equivalent_pi_binaryQuadraticForm_zero_prod`), and in any decomposition
-`m ℍ ⊥ A` with `A` anisotropic, the number `m` and the isometry class of `A` are determined by the
-form (`TauCeti.eq_and_equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod`): this is the
-**Witt decomposition**, with Witt index `m` and anisotropic part `A`.
+Finally, a finite-dimensional form with trivial radical is $`m \mathbb{H} \bot A` with $`A`
+anisotropic ({forward}`QuadraticForm.exists_equivalent_pi_binaryQuadraticForm_zero_prod`), and in
+any decomposition $`m \mathbb{H} \bot A` with $`A` anisotropic, the number $`m` and the isometry
+class of $`A` are determined by the form
+({forward}`TauCeti.eq_and_equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod`): this is the
+*Witt decomposition*, with Witt index $`m` and anisotropic part $`A`.
 
 ## Main results
 
-* `QuadraticForm.equivalent_restrict_orthogonal_span_pair`: the orthogonal complements of any two
-  hyperbolic pairs are isometric.
-* `QuadraticForm.exists_equivalent_binaryQuadraticForm_zero_prod`: a form with trivial radical and
-  a nonzero isotropic vector splits as `ℍ` plus a form with trivial radical.
-* `TauCeti.equivalent_of_equivalent_binaryQuadraticForm_zero_prod` and
-  `TauCeti.equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod`: `ℍ` and `m ℍ` cancel from
-  orthogonal sums of arbitrary quadratic forms, in every characteristic.
-* `TauCeti.equivalent_of_equivalent_prod_of_nondegenerate_polarBilin`: **Witt cancellation** of a
-  finite-dimensional nonsingular summand, over every field.
-* `QuadraticForm.exists_equivalent_pi_binaryQuadraticForm_zero_prod` and
-  `TauCeti.eq_and_equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod`: **Witt
-  decomposition**, existence and uniqueness.
+* {forward}`QuadraticForm.equivalent_restrict_orthogonal_span_pair`: the orthogonal complements of
+  any two hyperbolic pairs are isometric.
+* {forward}`QuadraticForm.exists_equivalent_binaryQuadraticForm_zero_prod`: a form with trivial
+  radical and a nonzero isotropic vector splits as $`\mathbb{H}` plus a form with trivial radical.
+* {forward}`TauCeti.equivalent_of_equivalent_binaryQuadraticForm_zero_prod` and
+  {forward}`TauCeti.equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod`: $`\mathbb{H}` and
+  $`m \mathbb{H}` cancel from orthogonal sums of arbitrary quadratic forms, in every characteristic.
+* {forward}`TauCeti.equivalent_of_equivalent_prod_of_nondegenerate_polarBilin`: *Witt cancellation*
+  of a finite-dimensional nonsingular summand, over every field.
+* {forward}`QuadraticForm.exists_equivalent_pi_binaryQuadraticForm_zero_prod` and
+  {forward}`TauCeti.eq_and_equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod`: *Witt
+  decomposition*, existence and uniqueness.
 
 ## References
 
-* R. Elman, N. Karpenko and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   AMS Colloquium Publications 56 (2008), Chapter II, §§7–8 (Proposition 7.13, Theorems 8.4 and 8.5).
 -/
 
@@ -87,8 +95,10 @@ namespace QuadraticForm
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {e f e' f' : V}
 
-/-- For hyperbolic pairs `e, f` and `e, f'`, the map `u ↦ u - polar Q f' u • e` sends the
-orthogonal complement of the span of `e` and `f` into that of `e` and `f'`. -/
+/-- For hyperbolic pairs $`e, f` and $`e, f'`, the map
+$`u \mapsto u - \operatorname{polar}(Q, f', u) \cdot e` sends the orthogonal complement of the span
+of {lean}`e` and {lean}`f` into that of {lean}`e` and {lean}`f'`.
+-/
 private def orthogonalSpanPairMap (e f f' : V) (he : Q e = 0) (hef' : polar Q e f' = 1) :
     LinearMap.BilinForm.orthogonal Q.polarBilin (Submodule.span K {e, f}) →ₗ[K]
       LinearMap.BilinForm.orthogonal Q.polarBilin (Submodule.span K {e, f'}) :=
@@ -127,8 +137,9 @@ private theorem equivalent_restrict_orthogonal_span_pair_of_eq (he : Q e = 0)
         simp [coe_orthogonalSpanPairMap, sub_eq_add_neg, QuadraticMap.map_add,
           QuadraticMap.map_smul, he, polar_comm Q u, hu₁] }⟩
 
-/-- The orthogonal complements of two hyperbolic pairs `e, f` and `e', f'` with
-`polar Q e e' ≠ 0` are isometric: both are isometric to the complement of the span of `e`, `e'`. -/
+/-- The orthogonal complements of two hyperbolic pairs $`e, f` and $`e', f'` with
+{lean}`polar Q e e' ≠ 0` are isometric: both are isometric to the complement of the span of
+{lean}`e`, {lean}`e'`. -/
 private theorem equivalent_restrict_orthogonal_span_pair_of_polar_ne_zero (he : Q e = 0)
     (hef : polar Q e f = 1) (he' : Q e' = 0) (he'f' : polar Q e' f' = 1)
     (hee' : polar Q e e' ≠ 0) :
@@ -146,10 +157,10 @@ private theorem equivalent_restrict_orthogonal_span_pair_of_polar_ne_zero (he : 
   rw [hspan]
   exact equivalent_restrict_orthogonal_span_pair_of_eq he' h₂ he'f'
 
-/-- **The orthogonal complement of a hyperbolic pair is unique up to isometry**: for any two
-hyperbolic pairs `e, f` and `e', f'` (isotropic vectors with polar pairing one), the polar
+/-- *The orthogonal complement of a hyperbolic pair is unique up to isometry*: for any two
+hyperbolic pairs $`e, f` and $`e', f'` (isotropic vectors with polar pairing one), the polar
 orthogonal complements of their spans are isometric, in every characteristic and with no
-hypothesis on `Q`. -/
+hypothesis on {lean}`Q`. -/
 theorem equivalent_restrict_orthogonal_span_pair (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (he' : Q e' = 0) (hf' : Q f' = 0) (he'f' : polar Q e' f' = 1) :
     (Q.restrict (LinearMap.BilinForm.orthogonal Q.polarBilin (Submodule.span K {e, f}))).Equivalent
@@ -185,10 +196,11 @@ namespace QuadraticForm
 
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- **Splitting off a hyperbolic plane** (Elman–Karpenko–Merkurjev, Proposition 7.13), in every
+/-- *Splitting off a hyperbolic plane* (Elman–Karpenko–Merkurjev, Proposition 7.13), in every
 characteristic: a quadratic form with trivial radical and a nonzero isotropic vector is isometric to
-the orthogonal sum of the hyperbolic plane `[0, 0]` and a form with trivial radical. If `Q` is
-nonsingular, so is the second summand, by `QuadraticMap.nondegenerate_polarBilin_prod_iff`. -/
+the orthogonal sum of the hyperbolic plane $`[0, 0]` and a form with trivial radical. If {lean}`Q`
+is nonsingular, so is the second summand, by {name}`QuadraticMap.nondegenerate_polarBilin_prod_iff`.
+-/
 theorem exists_equivalent_binaryQuadraticForm_zero_prod (Q : QuadraticForm K V)
     (hQ : Q.radical = ⊥) (hiso : ¬Q.Anisotropic) :
     ∃ W : Submodule K V, (Q.restrict W).radical = ⊥ ∧
@@ -212,7 +224,8 @@ variable {K : Type u} [Field K]
   {V₁ : Type v₁} [AddCommGroup V₁] [Module K V₁]
   {V₂ : Type v₂} [AddCommGroup V₂] [Module K V₂]
 
-/-- The coordinate vectors `(e₀, 0)` and `(e₁, 0)` of `[0, 0] ⊥ Q₁` form a hyperbolic pair. -/
+/-- The coordinate vectors $`(e_0, 0)` and $`(e_1, 0)` of $`[0, 0] \bot Q_1` form a hyperbolic pair.
+-/
 private theorem prod_apply_single_zero (Q₁ : QuadraticForm K V₁) (i : Fin 2) :
     ((binaryQuadraticForm K 0 0).prod Q₁) (Pi.single i 1, 0) = 0 := by
   fin_cases i <;> simp
@@ -221,8 +234,8 @@ private theorem polar_prod_single_zero_single_one (Q₁ : QuadraticForm K V₁) 
     polar ((binaryQuadraticForm K 0 0).prod Q₁) (Pi.single 0 1, 0) (Pi.single 1 1, 0) = 1 := by
   simp
 
-/-- In `[0, 0] ⊥ Q₁`, the polar orthogonal complement of the coordinate hyperbolic pair of `[0, 0]`
-is a copy of `Q₁`. -/
+/-- In $`[0, 0] \bot Q_1`, the polar orthogonal complement of the coordinate hyperbolic pair of
+$`[0, 0]` is a copy of {lean}`Q₁`. -/
 private theorem equivalent_restrict_orthogonal_span_pair_single (Q₁ : QuadraticForm K V₁) :
     (((binaryQuadraticForm K 0 0).prod Q₁).restrict
       (LinearMap.BilinForm.orthogonal ((binaryQuadraticForm K 0 0).prod Q₁).polarBilin
@@ -245,8 +258,8 @@ private theorem equivalent_restrict_orthogonal_span_pair_single (Q₁ : Quadrati
   exact ⟨({ toLinearEquiv := LinearEquiv.ofInjective _ LinearMap.inr_injective
             map_app' v := by simp } : Q₁.IsometryEquiv _).symm⟩
 
-/-- **Witt cancellation of the hyperbolic plane**, in every characteristic and for arbitrary
-quadratic forms: if `[0, 0] ⊥ Q₁ ≅ [0, 0] ⊥ Q₂`, then `Q₁ ≅ Q₂`. -/
+/-- *Witt cancellation of the hyperbolic plane*, in every characteristic and for arbitrary
+quadratic forms: if $`[0, 0] \bot Q_1 \cong [0, 0] \bot Q_2`, then $`Q_1 \cong Q_2`. -/
 theorem equivalent_of_equivalent_binaryQuadraticForm_zero_prod {Q₁ : QuadraticForm K V₁}
     {Q₂ : QuadraticForm K V₂}
     (h : ((binaryQuadraticForm K 0 0).prod Q₁).Equivalent
@@ -266,7 +279,7 @@ theorem equivalent_of_equivalent_binaryQuadraticForm_zero_prod {Q₁ : Quadratic
   · rw [σ.map_app, prod_apply_single_zero]
   · rw [σ.polar_apply, polar_prod_single_zero_single_one]
 
-/-- Witt cancellation of `m` hyperbolic planes, in every characteristic and for arbitrary
+/-- Witt cancellation of {lean}`m` hyperbolic planes, in every characteristic and for arbitrary
 quadratic forms. -/
 theorem equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod {m : ℕ}
     {Q₁ : QuadraticForm K V₁} {Q₂ : QuadraticForm K V₂}
@@ -280,13 +293,13 @@ theorem equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod {m : ℕ}
     exact ih (equivalent_of_equivalent_binaryQuadraticForm_zero_prod
       ((equivalent_pi_succ_prod _ Q₁).symm.trans (h.trans (equivalent_pi_succ_prod _ Q₂))))
 
-/-- **Witt cancellation** (Elman–Karpenko–Merkurjev, Theorem 8.4) over every field: a
-finite-dimensional summand whose polar bilinear form is nondegenerate cancels from an orthogonal
-sum of arbitrary quadratic forms. When `2` is invertible this is
-`TauCeti.equivalent_of_equivalent_prod`; in characteristic two, `Q₀ ⊥ Q₀` is hyperbolic, so
-cancelling `Q₀` reduces to cancelling hyperbolic planes. The polar hypothesis is needed: over
-`𝔽₂`, `[1, 1] ⊥ ⟨1⟩ ≅ [0, 0] ⊥ ⟨1⟩` while `[1, 1]` is anisotropic, so the singular summand `⟨1⟩`
-does not cancel. -/
+/-- *Witt cancellation* (Elman–Karpenko–Merkurjev, Theorem 8.4) over every field: a
+finite-dimensional summand whose polar bilinear form is nondegenerate cancels from an orthogonal sum
+of arbitrary quadratic forms. When $`2` is invertible this is
+{name}`TauCeti.equivalent_of_equivalent_prod`; in characteristic two, $`Q_0 \bot Q_0` is hyperbolic,
+so cancelling {lean}`Q₀` reduces to cancelling hyperbolic planes. The polar hypothesis is needed:
+over $`\mathbb{F}_2`, $`[1, 1] \bot \langle1\rangle \cong [0, 0] \bot \langle1\rangle` while
+$`[1, 1]` is anisotropic, so the singular summand $`\langle1\rangle` does not cancel. -/
 theorem equivalent_of_equivalent_prod_of_nondegenerate_polarBilin [FiniteDimensional K V₀]
     {Q₀ : QuadraticForm K V₀} (hQ₀ : Q₀.polarBilin.Nondegenerate) {Q₁ : QuadraticForm K V₁}
     {Q₂ : QuadraticForm K V₂} (h : (Q₀.prod Q₁).Equivalent (Q₀.prod Q₂)) : Q₁.Equivalent Q₂ := by
@@ -309,8 +322,8 @@ namespace QuadraticForm
 
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- **Witt decomposition**, existence, in every characteristic: a finite-dimensional quadratic form
-with trivial radical is isometric to the orthogonal sum of `m` hyperbolic planes `[0, 0]` and an
+/-- *Witt decomposition*, existence, in every characteristic: a finite-dimensional quadratic form
+with trivial radical is isometric to the orthogonal sum of $`m` hyperbolic planes $`[0, 0]` and an
 anisotropic form, carried by a subspace. This is the case of trivial radical of
 Elman–Karpenko–Merkurjev, Theorem 8.5. -/
 theorem exists_equivalent_pi_binaryQuadraticForm_zero_prod [FiniteDimensional K V]
@@ -348,10 +361,11 @@ variable {K : Type u} [Field K]
   {V₁ : Type v₁} [AddCommGroup V₁] [Module K V₁]
   {V₂ : Type v₂} [AddCommGroup V₂] [Module K V₂]
 
-/-- **Witt decomposition**, uniqueness (Elman–Karpenko–Merkurjev, Theorem 8.5), in every
-characteristic and for arbitrary anisotropic forms: if `m₁ [0, 0] ⊥ A₁ ≅ m₂ [0, 0] ⊥ A₂` with `A₁`
-and `A₂` anisotropic, then `m₁ = m₂` and `A₁ ≅ A₂`. So the Witt index and the anisotropic part of a
-quadratic form are invariants of its isometry class. -/
+/-- *Witt decomposition*, uniqueness (Elman–Karpenko–Merkurjev, Theorem 8.5), in every
+characteristic and for arbitrary anisotropic forms: if
+$`m_1 [0, 0] \bot A_1 \cong m_2 [0, 0] \bot A_2` with {lean}`A₁` and {lean}`A₂` anisotropic, then
+$`m_1 = m_2` and $`A_1 \cong A_2`. So the Witt index and the anisotropic part of a quadratic form
+are invariants of its isometry class. -/
 theorem eq_and_equivalent_of_equivalent_pi_binaryQuadraticForm_zero_prod
     {A₁ : QuadraticForm K V₁} {A₂ : QuadraticForm K V₂} (hA₁ : A₁.Anisotropic)
     (hA₂ : A₂.Anisotropic) {m₁ m₂ : ℕ}

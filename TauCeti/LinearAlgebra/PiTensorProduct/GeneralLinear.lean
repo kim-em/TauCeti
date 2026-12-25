@@ -13,36 +13,42 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 -- `PiTensorProduct.map` and `PiTensorProduct.mapMultilinear`, the diagonal operators.
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal operators of the invertible endomorphisms span all of them
 
-A `V`-endomorphism `f` acts on the tensor power `⨂[K] (_ : ι), V` diagonally, by
-`f^{⊗ι} = PiTensorProduct.map (fun _ ↦ f)`. These diagonal operators are not closed under addition,
-so the span of the ones coming from *invertible* `f` is not visibly all of the span of them all.
-Over an infinite field and for a finite-dimensional `V` the two spans nonetheless coincide
-(`PiTensorProduct.span_range_map_const_units_eq_span_range_map_const`), because the invertible
-endomorphisms are Zariski dense. That is what lets the general linear group replace the whole
-endomorphism algebra in Schur-Weyl duality, where the commutant of the symmetric-group action is
-the span of the diagonal operators and one wants it to be the image of `K[GL(V)]`.
+A $`V`-endomorphism $`f` acts on the tensor power $`\bigotimes_{K,\ (\_ : \iota)} V` diagonally, by
+$`f^{\otimes\iota}` = {forward_lean (ns := PiTensorProduct)}`PiTensorProduct.map (fun _ ↦ f)`. These
+diagonal operators are not closed under addition, so the span of the ones coming from _invertible_
+$`f` is not visibly all of the span of them all. Over an infinite field and for a finite-dimensional
+$`V` the two spans nonetheless coincide
+({forward}`PiTensorProduct.span_range_map_const_units_eq_span_range_map_const`), because the
+invertible endomorphisms are Zariski dense. That is what lets the general linear group replace the
+whole endomorphism algebra in Schur-Weyl duality, where the commutant of the symmetric-group action
+is the span of the diagonal operators and one wants it to be the image of
+$`K[\operatorname{GL}(V)]`.
 
 ## The argument
 
 A vector of a vector space lies in a subspace as soon as every functional vanishing on the subspace
-kills it (`Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`). So fix a functional `φ` on
-`End (⨂[K] (_ : ι), V)` vanishing on the span of the invertible diagonal operators. Composing `φ`
-with `PiTensorProduct.mapMultilinear`, which is multilinear in the family of endomorphisms, and with
-the matrix-to-endomorphism isomorphism attached to a basis, produces a multilinear form `Θ` in `ι`
-matrix arguments whose diagonal is `Θ (Y, …, Y) = φ (Y^{⊗ι})`. That diagonal vanishes on the
-invertible matrices, hence identically, by
-`MultilinearMap.apply_const_eq_zero_of_eq_zero_on_gl`.
+kills it ({name}`Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`). So fix a functional
+$`\varphi` on $`\operatorname{End}\left(\bigotimes_{K,\ (\_ : \iota)} V\right)` vanishing on the
+span of the invertible diagonal operators. Composing $`\varphi` with
+{name}`PiTensorProduct.mapMultilinear`, which is multilinear in the family of endomorphisms, and
+with the matrix-to-endomorphism isomorphism attached to a basis, produces a multilinear form
+$`\Theta` in $`\iota` matrix arguments whose diagonal is
+$`\Theta (Y, \ldots, Y) = \varphi (Y^{\otimes\iota})`. That diagonal vanishes on the invertible
+matrices, hence identically, by {name}`MultilinearMap.apply_const_eq_zero_of_eq_zero_on_gl`.
 
 ## Main results
 
-* `PiTensorProduct.map_const_mem_span_range_map_const_units`: the diagonal operator of an
+* {forward}`PiTensorProduct.map_const_mem_span_range_map_const_units`: the diagonal operator of an
   endomorphism is a combination of the diagonal operators of the invertible ones.
-* `PiTensorProduct.span_range_map_const_units_eq_span_range_map_const`: consequently the two spans
-  agree.
+* {forward}`PiTensorProduct.span_range_map_const_units_eq_span_range_map_const`: consequently the
+  two spans agree.
 -/
 
 public section
@@ -58,8 +64,8 @@ universe u v w
 variable {K : Type u} {V : Type v} {ι : Type w} [Field K] [Infinite K] [AddCommGroup V]
   [Module K V] [FiniteDimensional K V] [Finite ι]
 
-/-- **The diagonal operator of an endomorphism is a combination of the diagonal operators of the
-invertible ones**, over an infinite field and for a finite-dimensional `V`. -/
+/-- *The diagonal operator of an endomorphism is a combination of the diagonal operators of the
+invertible ones*, over an infinite field and for a finite-dimensional {lean}`V`. -/
 theorem map_const_mem_span_range_map_const_units (f : V →ₗ[K] V) :
     map (fun _ : ι => f) ∈ Submodule.span K
       (Set.range fun u : (V →ₗ[K] V)ˣ => map fun _ : ι => (u : V →ₗ[K] V)) := by
@@ -90,8 +96,8 @@ theorem map_const_mem_span_range_map_const_units (f : V →ₗ[K] V) :
   have hf := Θ.apply_const_eq_zero_of_eq_zero_on_gl hgl (LinearMap.toMatrixAlgEquiv e f)
   rwa [hΘ, Matrix.toLinAlgEquiv_toMatrixAlgEquiv] at hf
 
-/-- **The diagonal operators of the invertible endomorphisms span the same subspace as all the
-diagonal operators**, over an infinite field and for a finite-dimensional `V`. -/
+/-- *The diagonal operators of the invertible endomorphisms span the same subspace as all the
+diagonal operators*, over an infinite field and for a finite-dimensional {lean}`V`. -/
 theorem span_range_map_const_units_eq_span_range_map_const :
     Submodule.span K (Set.range fun u : (V →ₗ[K] V)ˣ => map fun _ : ι => (u : V →ₗ[K] V)) =
       Submodule.span K (Set.range fun f : V →ₗ[K] V => map fun _ : ι => f) :=

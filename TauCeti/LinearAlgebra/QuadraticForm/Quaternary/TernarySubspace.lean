@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Quaternary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ternary subspaces of quaternary quadratic spaces
@@ -23,17 +26,17 @@ which is the version that transfers through scalar extension.
 
 ## Main results
 
-* `QuadraticMap.Nondegenerate.not_anisotropic_restrict_of_finrank_ge_three`: isotropy of such an
-  ambient form implies isotropy of any restriction of dimension at least three.
-* `QuadraticMap.Nondegenerate.not_anisotropic_restrict_iff_of_finrank_ge_three`: isotropy of a
-  restriction of dimension at least three is equivalent to isotropy of its regular quaternary
+* {forward}`QuadraticMap.Nondegenerate.not_anisotropic_restrict_of_finrank_ge_three`: isotropy of
+  such an ambient form implies isotropy of any restriction of dimension at least three.
+* {forward}`QuadraticMap.Nondegenerate.not_anisotropic_restrict_iff_of_finrank_ge_three`: isotropy
+  of a restriction of dimension at least three is equivalent to isotropy of its regular quaternary
   ambient form when the latter has square discriminant.
-* `QuadraticMap.Nondegenerate.not_anisotropic_of_isRepresentedBy_of_finrank_ge_three`: the same
-  conclusion for any form of dimension at least three represented by such an ambient form.
+* {forward}`QuadraticMap.Nondegenerate.not_anisotropic_of_isRepresentedBy_of_finrank_ge_three`: the
+  same conclusion for any form of dimension at least three represented by such an ambient form.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer, 1963, §42:12.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer, 1963, §42:12.
 -/
 
 public section
@@ -47,7 +50,7 @@ universe u v
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- Parametrises a totally isotropic plane in `H ⊥ H` by diagonal vectors in each factor. -/
+/-- Parametrises a totally isotropic plane in $`H \bot H` by diagonal vectors in each factor. -/
 private def hyperbolicPlaneProdIsotropicMap :
     K × K →ₗ[K] (Fin 2 → K) × (Fin 2 → K) where
   toFun x := (![x.1, x.1], ![x.2, x.2])
@@ -55,7 +58,7 @@ private def hyperbolicPlaneProdIsotropicMap :
   map_smul' a x := by ext <;> simp
 
 omit [Invertible (2 : K)] in
-/-- The parametrisation of the diagonal plane in `H ⊥ H` is injective. -/
+/-- The parametrisation of the diagonal plane in $`H \bot H` is injective. -/
 private theorem hyperbolicPlaneProdIsotropicMap_injective :
     Function.Injective (hyperbolicPlaneProdIsotropicMap (K := K)) := by
   intro x y hxy
@@ -65,7 +68,7 @@ private theorem hyperbolicPlaneProdIsotropicMap_injective :
   · have := congrArg (fun z ↦ z.2 0) hxy
     simpa [hyperbolicPlaneProdIsotropicMap] using this
 
-/-- Every vector in the parametrised diagonal plane in `H ⊥ H` is isotropic. -/
+/-- Every vector in the parametrised diagonal plane in $`H \bot H` is isotropic. -/
 private theorem hyperbolicPlane_prod_self_isotropicMap (x : K × K) :
     ((hyperbolicPlane K).prod (hyperbolicPlane K))
       (hyperbolicPlaneProdIsotropicMap x) = 0 := by
@@ -111,7 +114,7 @@ theorem _root_.QuadraticMap.Nondegenerate.not_anisotropic_restrict_of_finrank_ge
     exact (Submodule.coe_eq_zero (p := U)).mpr hzero
   · simpa only [QuadraticMap.restrict_apply] using hPzero ⟨x, x.property.2⟩
 
-/-- **O'Meara 42:12.** Over a field in which two is invertible, for a subspace of dimension at
+/-- *O'Meara 42:12.* Over a field in which two is invertible, for a subspace of dimension at
 least three in a regular quaternary quadratic space with square discriminant, the restricted form
 is isotropic exactly when the ambient form is.
 

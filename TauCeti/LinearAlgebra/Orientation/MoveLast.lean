@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving the last basis vector to the front with a sign flip
 
-For a basis `B` indexed by `Fin (n + 1)`, the basis `(-B last, B 0, …, B (n - 1))` obtained by
-moving the last vector to the front and negating it, `Module.Basis.consNegLast`, has orientation
-`-(-1) ^ n` times that of `B` (`Module.Basis.orientation_consNegLast`). This is the comparison
-between a product basis `(tangential directions, inward normal)` and the outward-normal-first
-convention for boundary orientations.
+For a basis $`B` indexed by {forward_lean}`Fin (n + 1)`, the basis
+$`(-B(\operatorname{last}), B(0), \ldots, B(n - 1))` obtained by moving the last vector to the front
+and negating it, {forward}`Module.Basis.consNegLast`, has orientation $`-(-1)^n` times that of $`B`
+({forward}`Module.Basis.orientation_consNegLast`). This is the comparison between a product basis
+(tangential directions, inward normal) and the outward-normal-first convention for boundary
+orientations.
 -/
 
 public section
@@ -25,8 +29,8 @@ variable {R E : Type*} [CommRing R] [AddCommGroup E] [Module R E] {n : ℕ}
 
 namespace Module.Basis
 
-/-- The basis `(-B last, B 0, …, B (n - 1))`: the last vector of `B` moved to the front and
-negated. -/
+/-- The basis $`(-B(\operatorname{last}), B(0), \ldots, B(n - 1))`: the last vector of {lean}`B`
+moved to the front and negated. -/
 def consNegLast (B : Module.Basis (Fin (n + 1)) R E) : Module.Basis (Fin (n + 1)) R E :=
   (B.reindex (Fin.last n).cycleRange).unitsSMul (Function.update 1 0 (-1))
 
@@ -53,7 +57,7 @@ theorem coe_consNegLast (B : Module.Basis (Fin (n + 1)) R E) :
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Moving the last vector of a basis to the front and negating it multiplies the orientation by
-`-(-1) ^ n`. -/
+$`-(-1)^n`. -/
 @[simp]
 theorem orientation_consNegLast (B : Module.Basis (Fin (n + 1)) R E) :
     B.consNegLast.orientation = -((-1 : Rˣ) ^ n • B.orientation) := by

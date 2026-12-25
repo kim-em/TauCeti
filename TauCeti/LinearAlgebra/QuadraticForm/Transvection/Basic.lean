@@ -8,60 +8,67 @@ module
 public import Mathlib.LinearAlgebra.Transvection.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eichler transvections of a quadratic form
 
-Let `Q` be a quadratic form on `M` with un-halved polar form `B = polar Q`, so that
-`B x x = 2 • Q x`. For an isotropic vector `u` (`Q u = 0`) and a vector `w` orthogonal to it
-(`B u w = 0`), the **Eichler transvection** (also called a Siegel transformation) is
+Let $`Q` be a quadratic form on $`M` with un-halved polar form $`B = \operatorname{polar}(Q)`, so
+that $`B x x = 2 \cdot Q x`. For an isotropic vector $`u` ($`Q(u) = 0`) and a vector $`w` orthogonal
+to it ($`B(u, w) = 0`), the *Eichler transvection* (also called a Siegel transformation) is
 
-`E_{u,w} x = x + B x u • w - B x w • u - (Q w * B x u) • u`.
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (Q(w) \cdot B(x, u)) \cdot u`.
 
-It is a proper isometry of `Q`. It fixes `u` and every vector orthogonal to both `u` and `w`, and it
-depends on `w` only through its class modulo `R ∙ u`. For fixed `u`, the map `w ↦ E_{u,w}` turns
-addition into composition. So the Eichler transvections with isotropic vector `u` are the image of
-a homomorphism from the additive group `u^⊥ / R ∙ u` into `SO(Q)`. This homomorphism is injective
-as soon as the polar form pairs `u` with some vector to a unit; over a field, as soon as `u` is not
-in the kernel of the polar form. The orthogonal group acts on these subgroups by conjugation, moving
-the pair `(u, w)`.
+It is a proper isometry of $`Q`. It fixes $`u` and every vector orthogonal to both $`u` and $`w`,
+and it depends on $`w` only through its class modulo $`R \cdot u`. For fixed $`u`, the map
+$`w \mapsto E_{u,w}` turns addition into composition. So the Eichler transvections with isotropic
+vector $`u` are the image of a homomorphism from the additive group $`u^\perp / R \cdot u` into
+$`\operatorname{SO}(Q)`. This homomorphism is injective as soon as the polar form pairs $`u` with
+some vector to a unit; over a field, as soon as $`u` is not in the kernel of the polar form. The
+orthogonal group acts on these subgroups by conjugation, moving the pair $`(u, w)`.
 
-Nothing here assumes that `2` is invertible or that the scalars form a field. The formula uses `B`
-and `Q`, never `B / 2`, so it makes sense verbatim for integral quadratic forms.
+Nothing here assumes that $`2` is invertible or that the scalars form a field. The formula uses $`B`
+and $`Q`, never $`B / 2`, so it makes sense verbatim for integral quadratic forms.
 
 ## Main definitions
 
-* `QuadraticMap.transvection Q hu huw`: the Eichler transvection `E_{u,w}`, as a linear
-  automorphism of `M` with determinant `1`.
-* `QuadraticMap.transvectionHom Q hu`: the homomorphism `w ↦ E_{u,w}` from the additive
-  group of `u^⊥ / R ∙ u` into `specialOrthogonalGroup Q`.
+* {forward}`QuadraticMap.transvection` of $`Q` with hypotheses hu and huw: the Eichler transvection
+  $`E_{u,w}`, as a linear automorphism of $`M` with determinant $`1`.
+* {forward}`QuadraticMap.transvectionHom` of $`Q` with hypothesis hu: the homomorphism
+  $`w \mapsto E_{u,w}` from the additive group of $`u^\perp / R \cdot u` into
+  $`\operatorname{specialOrthogonalGroup}(Q)`.
 
 ## Main results
 
-* `QuadraticMap.transvection_apply`: the defining formula.
-* `QuadraticMap.transvection_mem_specialOrthogonalGroup`: `E_{u,w}` is a proper isometry.
-* `QuadraticMap.transvection_add`: `E_{u,w + w'} = E_{u,w} * E_{u,w'}`.
-* `QuadraticMap.transvection_add_smul`: `E_{u,w + c • u} = E_{u,w}`.
-* `QuadraticMap.transvection_smul_left`: `E_{c • u,w} = E_{u,c • w}`.
-* `QuadraticMap.transvection_conj`: `g * E_{u,w} * g⁻¹ = E_{g u, g w}` for `g ∈ O(Q)`.
-* `QuadraticMap.IsometryEquiv.transvectionParameterEquiv`: an isometry transports the parameter
-  space `u^⊥ / ((R ∙ u) ∩ u^⊥)` to the corresponding space for `e u`; when `u` is
-  isotropic, this is `u^⊥ / R ∙ u`.
-* `QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_comp_transvectionHom`: Eichler
+* {forward}`QuadraticMap.transvection_apply`: the defining formula.
+* {forward}`QuadraticMap.transvection_mem_specialOrthogonalGroup`: $`E_{u,w}` is a proper isometry.
+* {forward}`QuadraticMap.transvection_add`: $`E_{u,w + w'} = E_{u,w} \cdot E_{u,w'}`.
+* {forward}`QuadraticMap.transvection_add_smul`: $`E_{u,w + c \cdot u} = E_{u,w}`.
+* {forward}`QuadraticMap.transvection_smul_left`: $`E_{c \cdot u,w} = E_{u,c \cdot w}`.
+* {forward}`QuadraticMap.transvection_conj`: $`g \cdot E_{u,w} \cdot g^{-1} = E_{g u, g w}` for
+  $`g \in O(Q)`.
+* {forward}`QuadraticMap.IsometryEquiv.transvectionParameterEquiv`: an isometry transports the
+  parameter space $`u^\perp / ((R \cdot u) \cap u^\perp)` to the corresponding space for $`e(u)`;
+  when $`u` is isotropic, this is $`u^\perp / R \cdot u`.
+* {forward}`QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_comp_transvectionHom`: Eichler
   root-subgroup homomorphisms are natural under isometric equivalences.
-* `QuadraticMap.transvection_eq_one_iff_of_isUnit`: if `polar Q x u` is a unit for some `x`,
-  then `E_{u,w} = 1` exactly when `w ∈ R ∙ u`. Hence `transvectionHom_injective_of_isUnit`.
-* `QuadraticMap.transvection_eq_one_iff`: over a field, if `polarBilin Q u ≠ 0`, then
-  `E_{u,w} = 1` exactly when `w ∈ K ∙ u`. Hence `transvectionHom_injective`.
-* `QuadraticMap.finrank_transvectionParameter`: for an isotropic vector outside the polar
-  radical, the parameter space `u^⊥ / K ∙ u` has dimension `dim V - 2`.
-* `QuadraticMap.subsingleton_transvectionParameter_of_finrank_eq_two`: for an isotropic vector
-  outside the polar radical in a binary quadratic space, the parameter space `u^⊥ / K ∙ u` is
-  trivial; consequently every Eichler transvection is the identity.
+* {forward}`QuadraticMap.transvection_eq_one_iff_of_isUnit`: if $`\operatorname{polar}(Q, x, u)` is
+  a unit for some $`x`, then $`E_{u,w} = 1` exactly when $`w \in R \cdot u`. Hence
+  {forward (full := QuadraticMap.transvectionHom_injective_of_isUnit)}`transvectionHom_injective_of_isUnit`.
+* {forward}`QuadraticMap.transvection_eq_one_iff`: over a field, if
+  $`\operatorname{polarBilin}(Q, u) \ne 0`, then $`E_{u,w} = 1` exactly when $`w \in K \cdot u`.
+  Hence {forward (full := QuadraticMap.transvectionHom_injective)}`transvectionHom_injective`.
+* {forward}`QuadraticMap.finrank_transvectionParameter`: for an isotropic vector outside the polar
+  radical, the parameter space $`u^\perp / K \cdot u` has dimension $`\dim V - 2`.
+* {forward}`QuadraticMap.subsingleton_transvectionParameter_of_finrank_eq_two`: for an isotropic
+  vector outside the polar radical in a binary quadratic space, the parameter space
+  $`u^\perp / K \cdot u` is trivial; consequently every Eichler transvection is the identity.
 
 ## References
 
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
 -/
 
 public section
@@ -110,9 +117,9 @@ private theorem map_transvectionParameterSubmodule (e : Q₁.IsometryEquiv Q₂)
     rw [map_smul, e.coe_polarKernelEquiv_symm_apply]
     exact hc.trans (e.apply_symm_apply y).symm
 
-/-- An isometric equivalence transports the quotient `u^⊥ / ((R ∙ u) ∩ u^⊥)` to the
-corresponding quotient for `e u`. When `u` is isotropic, this is the Eichler-transvection parameter
-space `u^⊥ / R ∙ u`. -/
+/-- An isometric equivalence transports the quotient $`u^\perp / ((R \cdot u) \cap u^\perp)` to the
+corresponding quotient for {lean}`e u`. When {lean}`u` is isotropic, this is the
+Eichler-transvection parameter space $`u^\perp / R \cdot u`. -/
 noncomputable def transvectionParameterEquiv (e : Q₁.IsometryEquiv Q₂) (u : M₁) :
     (LinearMap.ker (Q₁.polarBilin u) ⧸
         (R ∙ u).comap (LinearMap.ker (Q₁.polarBilin u)).subtype) ≃ₗ[R]
@@ -121,7 +128,8 @@ noncomputable def transvectionParameterEquiv (e : Q₁.IsometryEquiv Q₂) (u : 
   Submodule.Quotient.equiv _ _ (e.polarKernelEquiv u)
     (map_transvectionParameterSubmodule e u)
 
-/-- Transport of Eichler-transvection parameters sends the class of `w` to the class of `e w`. -/
+/-- Transport of Eichler-transvection parameters sends the class of {lean}`w` to the class of
+{lean}`e w`. -/
 @[simp]
 theorem transvectionParameterEquiv_mk (e : Q₁.IsometryEquiv Q₂)
     (u : M₁) (w : LinearMap.ker (Q₁.polarBilin u)) :
@@ -134,8 +142,8 @@ theorem transvectionParameterEquiv_mk (e : Q₁.IsometryEquiv Q₂)
   apply Subtype.ext
   exact e.coe_polarKernelEquiv_apply u w
 
-/-- Inverse transport of Eichler-transvection parameters sends the class of `w` to the class of
-`e.symm w`. -/
+/-- Inverse transport of Eichler-transvection parameters sends the class of {lean}`w` to the class
+of {lean}`e.symm w`. -/
 @[simp]
 theorem transvectionParameterEquiv_symm_mk (e : Q₁.IsometryEquiv Q₂)
     (u : M₁) (w : LinearMap.ker (Q₂.polarBilin (e u))) :
@@ -195,9 +203,10 @@ section CommRing
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticForm R M) {u w w' : M}
 
-/-- The Eichler transvection `E_{u,w} x = x + B x u • w - B x w • u - (Q w * B x u) • u`, for an
-isotropic vector `u` and a vector `w` orthogonal to it, where `B = polar Q`. It is a proper
-isometry of `Q`. -/
+/-- The Eichler transvection
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (Q(w) \cdot B(x, u)) \cdot u`, for an
+isotropic vector {lean}`u` and a vector {lean}`w` orthogonal to it, where
+$`B = \operatorname{polar}(Q)`. It is a proper isometry of {lean}`Q`. -/
 noncomputable def transvection (hu : Q u = 0) (huw : polar Q u w = 0) : M ≃ₗ[R] M :=
   -- Two linear transvections give the formula and show that its determinant is one.
   (LinearEquiv.transvection (f := Q.polarBilin u) (v := w) (by simpa using huw)).trans
@@ -207,7 +216,8 @@ noncomputable def transvection (hu : Q u = 0) (huw : polar Q u w = 0) : M ≃ₗ
 variable {Q}
 
 /-- The Eichler transvection acts by
-`E_{u,w} x = x + B x u • w - B x w • u - (Q w * B x u) • u`, where `B = polar Q`. -/
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (Q(w) \cdot B(x, u)) \cdot u`, where
+$`B = \operatorname{polar}(Q)`. -/
 theorem transvection_apply (hu : Q u = 0) (huw : polar Q u w = 0) (x : M) :
     transvection Q hu huw x
       = x + polar Q x u • w - polar Q x w • u - (Q w * polar Q x u) • u := by
@@ -216,14 +226,14 @@ theorem transvection_apply (hu : Q u = 0) (huw : polar Q u w = 0) (x : M) :
     polar_self, polar_comm Q u x, polar_comm Q w x, smul_eq_mul, nsmul_eq_mul]
   module
 
-/-- The determinant of an Eichler transvection is `1`, on any module. -/
+/-- The determinant of an Eichler transvection is $`1`, on any module. -/
 @[simp]
 theorem det_transvection (hu : Q u = 0) (huw : polar Q u w = 0) :
     LinearEquiv.det (transvection Q hu huw) = 1 := by
   rw [transvection, ← LinearEquiv.mul_eq_trans, map_mul, LinearEquiv.transvection.det_eq_one,
     LinearEquiv.transvection.det_eq_one, mul_one]
 
-/-- An Eichler transvection is an isometry of `Q`. -/
+/-- An Eichler transvection is an isometry of {lean}`Q`. -/
 theorem transvection_mem_orthogonalGroup (hu : Q u = 0) (huw : polar Q u w = 0) :
     transvection Q hu huw ∈ orthogonalGroup Q := by
   rw [mem_orthogonalGroup_iff]
@@ -233,31 +243,31 @@ theorem transvection_mem_orthogonalGroup (hu : Q u = 0) (huw : polar Q u w = 0) 
     polar_smul_right, hu, polar_comm Q w u, huw, smul_eq_mul]
   ring
 
-/-- An Eichler transvection is a proper isometry of `Q`. -/
+/-- An Eichler transvection is a proper isometry of {lean}`Q`. -/
 theorem transvection_mem_specialOrthogonalGroup (hu : Q u = 0) (huw : polar Q u w = 0) :
     transvection Q hu huw ∈ specialOrthogonalGroup Q :=
   mem_specialOrthogonalGroup_iff.mpr
     ⟨transvection_mem_orthogonalGroup hu huw, det_transvection hu huw⟩
 
-/-- An Eichler transvection `E_{u,w}` fixes its isotropic vector `u`. -/
+/-- An Eichler transvection $`E_{u,w}` fixes its isotropic vector {lean}`u`. -/
 @[simp]
 theorem transvection_apply_self (hu : Q u = 0) (huw : polar Q u w = 0) :
     transvection Q hu huw u = u := by
   simp [transvection_apply, polar_self, hu, huw]
 
-/-- An Eichler transvection fixes every vector orthogonal to both `u` and `w`. -/
+/-- An Eichler transvection fixes every vector orthogonal to both {lean}`u` and {lean}`w`. -/
 @[simp]
 theorem transvection_apply_of_polar_eq_zero (hu : Q u = 0) (huw : polar Q u w = 0) {x : M}
     (hxu : polar Q x u = 0) (hxw : polar Q x w = 0) : transvection Q hu huw x = x := by
   simp [transvection_apply, hxu, hxw]
 
-/-- The Eichler transvection with `w = 0` is the identity. -/
+/-- The Eichler transvection with $`w = 0` is the identity. -/
 @[simp]
 theorem transvection_zero (hu : Q u = 0) : transvection Q (w := 0) hu (by simp) = 1 := by
   ext x
   simp [transvection_apply]
 
-/-- The Eichler transvection `E_{u,w}` is trivial when `w` is a multiple of `u`. -/
+/-- The Eichler transvection $`E_{u,w}` is trivial when {lean}`w` is a multiple of {lean}`u`. -/
 @[simp]
 theorem transvection_eq_one_of_mem_span (hu : Q u = 0) (huw : polar Q u w = 0)
     (hw : w ∈ R ∙ u) : transvection Q hu huw = 1 := by
@@ -267,7 +277,8 @@ theorem transvection_eq_one_of_mem_span (hu : Q u = 0) (huw : polar Q u w = 0)
     FunLike.coe_one_eq_id, id_eq]
   module
 
-/-- The Eichler transvections with a fixed isotropic vector `u` compose additively in `w`. -/
+/-- The Eichler transvections with a fixed isotropic vector {lean}`u` compose additively in
+{lean}`w`. -/
 @[simp]
 theorem transvection_add (hu : Q u = 0) (huw : polar Q u w = 0) (huw' : polar Q u w' = 0)
     : transvection Q (w := w + w') hu (by simp [huw, huw']) =
@@ -278,7 +289,7 @@ theorem transvection_add (hu : Q u = 0) (huw : polar Q u w = 0) (huw' : polar Q 
     huw, huw', smul_eq_mul, nsmul_eq_mul, polar_comm Q w' w]
   module
 
-/-- The inverse of an Eichler transvection is the Eichler transvection of `-w`. -/
+/-- The inverse of an Eichler transvection is the Eichler transvection of $`-w`. -/
 @[simp]
 theorem transvection_neg (hu : Q u = 0) (huw : polar Q u w = 0) :
     transvection Q (w := -w) hu (by simpa using huw) =
@@ -287,7 +298,7 @@ theorem transvection_neg (hu : Q u = 0) (huw : polar Q u w = 0) :
   rw [← transvection_add hu (by simpa using huw) huw]
   exact transvection_eq_one_of_mem_span hu _ (by simp)
 
-/-- An Eichler transvection depends on `w` only through its class modulo `R ∙ u`. -/
+/-- An Eichler transvection depends on {lean}`w` only through its class modulo $`R \cdot u`. -/
 theorem transvection_add_smul (hu : Q u = 0) (huw : polar Q u w = 0) (c : R)
     : transvection Q (w := w + c • u) hu (by simp [polar_self, hu, huw]) =
       transvection Q hu huw := by
@@ -295,8 +306,8 @@ theorem transvection_add_smul (hu : Q u = 0) (huw : polar Q u w = 0) (c : R)
   rw [transvection_add hu huw hcu, transvection_eq_one_of_mem_span hu hcu
     (Submodule.smul_mem _ c (Submodule.mem_span_singleton_self u)), mul_one]
 
-/-- **Rescaling the singular vector** of an Eichler transvection rescales its parameter:
-`E_{c • u, w} = E_{u, c • w}`. -/
+/-- *Rescaling the singular vector* of an Eichler transvection rescales its parameter:
+$`E_{c \cdot u, w} = E_{u, c \cdot w}`. -/
 theorem transvection_smul_left (hu : Q u = 0) (huw : polar Q u w = 0) (c : R) :
     transvection Q (u := c • u) (w := w) (by rw [QuadraticMap.map_smul, hu, smul_zero])
         (by rw [polar_smul_left, huw, smul_zero]) =
@@ -305,8 +316,8 @@ theorem transvection_smul_left (hu : Q u = 0) (huw : polar Q u w = 0) (c : R) :
   simp only [transvection_apply, polar_smul_right, QuadraticMap.map_smul, smul_eq_mul]
   module
 
-/-- **The conjugation law.** Conjugating an Eichler transvection by an isometry moves the defining
-pair of vectors: `g * E_{u,w} * g⁻¹ = E_{g u, g w}`. -/
+/-- *The conjugation law.* Conjugating an Eichler transvection by an isometry moves the defining
+pair of vectors: $`g \cdot E_{u,w} \cdot g^{-1} = E_{g u, g w}`. -/
 theorem transvection_conj (hu : Q u = 0) (huw : polar Q u w = 0) {g : M ≃ₗ[R] M}
     (hg : g ∈ orthogonalGroup Q) :
     g * transvection Q hu huw * g⁻¹
@@ -344,8 +355,8 @@ theorem IsometryEquiv.specialOrthogonalGroupCongr_transvection
         ((e.map_app u).trans hu) ((e.polar_apply u w).trans huw) x :=
       (transvection_apply _ _ x).symm
 
-/-- The Eichler transvections with isotropic vector `u`, as a homomorphism out of the vectors
-orthogonal to `u`. It descends to `u^⊥ / R ∙ u` as `transvectionHom`. -/
+/-- The Eichler transvections with isotropic vector {lean}`u`, as a homomorphism out of the vectors
+orthogonal to {lean}`u`. It descends to $`u^\perp / R \cdot u` as {forward}`transvectionHom`. -/
 private noncomputable def transvectionAddHom (hu : Q u = 0) :
     LinearMap.ker (Q.polarBilin u) →+ Additive (specialOrthogonalGroup Q) :=
   AddMonoidHom.mk' (fun w => Additive.ofMul
@@ -364,9 +375,10 @@ private theorem coe_toMul_transvectionAddHom (hu : Q u = 0) (w : LinearMap.ker (
   rw [transvectionAddHom, AddMonoidHom.mk'_apply, toMul_ofMul]
 
 variable (Q) in
-/-- **The Eichler transvections with a fixed isotropic vector `u`**, as a homomorphism
-`w ↦ E_{u,w}` from the additive group of `u^⊥ / R ∙ u` into `SO(Q)`. It is injective when the
-polar form pairs `u` with some vector to a unit (`transvectionHom_injective_of_isUnit`). -/
+/-- *The Eichler transvections with a fixed isotropic vector {lean}`u`*, as a homomorphism
+$`w \mapsto E_{u,w}` from the additive group of $`u^\perp / R \cdot u` into $`\operatorname{SO}(Q)`.
+It is injective when the polar form pairs {lean}`u` with some vector to a unit
+({forward}`transvectionHom_injective_of_isUnit`). -/
 noncomputable def transvectionHom (hu : Q u = 0) :
     (LinearMap.ker (Q.polarBilin u) ⧸
         (R ∙ u).comap (LinearMap.ker (Q.polarBilin u)).subtype) →+
@@ -380,7 +392,8 @@ noncomputable def transvectionHom (hu : Q u = 0) :
     exact Subtype.ext ((coe_toMul_transvectionAddHom hu w).trans
       (transvection_eq_one_of_mem_span hu _ hw'))
 
-/-- The quotient homomorphism sends the class of `w` to the Eichler transvection `E_{u,w}`. -/
+/-- The quotient homomorphism sends the class of {lean}`w` to the Eichler transvection $`E_{u,w}`.
+-/
 @[simp]
 theorem coe_transvectionHom_mk (hu : Q u = 0) (huw : polar Q u w = 0) :
     ((Additive.toMul (transvectionHom Q hu (Submodule.Quotient.mk ⟨w, by simpa using huw⟩)) :
@@ -388,8 +401,8 @@ theorem coe_transvectionHom_mk (hu : Q u = 0) (huw : polar Q u w = 0) :
   erw [transvectionHom, QuotientAddGroup.lift_mk']
   exact coe_toMul_transvectionAddHom hu _
 
-/-- The quotient homomorphism sends the class of `w` to the Eichler transvection `E_{u,w}` as an
-element of the special orthogonal group. -/
+/-- The quotient homomorphism sends the class of {lean}`w` to the Eichler transvection $`E_{u,w}` as
+an element of the special orthogonal group. -/
 theorem toMul_transvectionHom_mk (hu : Q u = 0) (huw : polar Q u w = 0) :
     Additive.toMul (transvectionHom Q hu (Submodule.Quotient.mk ⟨w, by simpa using huw⟩)) =
       ⟨transvection Q hu huw, transvection_mem_specialOrthogonalGroup hu huw⟩ :=
@@ -427,8 +440,8 @@ theorem IsometryEquiv.specialOrthogonalGroupCongr_comp_transvectionHom
       toMul_transvectionHom_mk ((e.map_app u).trans hu) ((e.polar_apply u w).trans huw),
       htransport, e.specialOrthogonalGroupCongr_transvection]
 
-/-- An Eichler transvection `E_{u,w}` is trivial exactly when `w` is a multiple of `u`, provided
-the polar form pairs `u` with some vector to a unit. -/
+/-- An Eichler transvection $`E_{u,w}` is trivial exactly when {lean}`w` is a multiple of {lean}`u`,
+provided the polar form pairs {lean}`u` with some vector to a unit. -/
 theorem transvection_eq_one_iff_of_isUnit (hu : Q u = 0) (huw : polar Q u w = 0)
     (hu₀ : ∃ x, IsUnit (polar Q x u)) : transvection Q hu huw = 1 ↔ w ∈ R ∙ u := by
   refine ⟨fun h => ?_, transvection_eq_one_of_mem_span hu huw⟩
@@ -440,8 +453,9 @@ theorem transvection_eq_one_iff_of_isUnit (hu : Q u = 0) (huw : polar Q u w = 0)
   refine Submodule.mem_span_singleton.mpr ⟨↑a⁻¹ * (polar Q x w + Q w * polar Q x u), ?_⟩
   rw [mul_smul, ← hw, ← ha, smul_smul, Units.inv_mul, one_smul]
 
-/-- The Eichler transvections with isotropic vector `u` form a copy of the additive group
-`u^⊥ / R ∙ u` inside `SO(Q)`, provided the polar form pairs `u` with some vector to a unit. -/
+/-- The Eichler transvections with isotropic vector {lean}`u` form a copy of the additive group
+$`u^\perp / R \cdot u` inside $`\operatorname{SO}(Q)`, provided the polar form pairs {lean}`u` with
+some vector to a unit. -/
 theorem transvectionHom_injective_of_isUnit (hu : Q u = 0) (hu₀ : ∃ x, IsUnit (polar Q x u)) :
     Function.Injective (transvectionHom Q hu) := by
   refine (injective_iff_map_eq_zero _).mpr fun q hq => ?_
@@ -465,15 +479,16 @@ private theorem exists_isUnit_polar_of_polarBilin_ne_zero (hu₀ : Q.polarBilin 
   by_contra! H
   exact hu₀ (LinearMap.ext fun x => by simpa [polar_comm Q u x] using H x)
 
-/-- Over a field, an Eichler transvection `E_{u,w}` is trivial exactly when `w` is a multiple of
-`u`, provided `u` is not in the kernel of the polar form (for instance, `u ≠ 0` and `Q`
-nondegenerate). -/
+/-- Over a field, an Eichler transvection $`E_{u,w}` is trivial exactly when {lean}`w` is a multiple
+of {lean}`u`, provided {lean}`u` is not in the kernel of the polar form (for instance, $`u \ne 0`
+and {lean}`Q` nondegenerate). -/
 theorem transvection_eq_one_iff (hu : Q u = 0) (huw : polar Q u w = 0)
     (hu₀ : Q.polarBilin u ≠ 0) : transvection Q hu huw = 1 ↔ w ∈ K ∙ u :=
   transvection_eq_one_iff_of_isUnit hu huw (exists_isUnit_polar_of_polarBilin_ne_zero hu₀)
 
-/-- Over a field, the Eichler transvections with isotropic vector `u` form a copy of the additive
-group `u^⊥ / K ∙ u` inside `SO(Q)`, provided `u` is not in the kernel of the polar form. -/
+/-- Over a field, the Eichler transvections with isotropic vector {lean}`u` form a copy of the
+additive group $`u^\perp / K \cdot u` inside $`\operatorname{SO}(Q)`, provided {lean}`u` is not in
+the kernel of the polar form. -/
 theorem transvectionHom_injective (hu : Q u = 0) (hu₀ : Q.polarBilin u ≠ 0) :
     Function.Injective (transvectionHom Q hu) :=
   transvectionHom_injective_of_isUnit hu (exists_isUnit_polar_of_polarBilin_ne_zero hu₀)
@@ -497,8 +512,8 @@ theorem exists_polar_eq_zero_not_mem_span_of_finrank_ge_three
   obtain ⟨w, huw, hw⟩ := hex
   exact ⟨w, by simpa only [LinearMap.mem_ker, polarBilin_apply_apply] using huw, hw⟩
 
-/-- The Eichler-transvection parameter space `u^⊥ / K ∙ u` of an isotropic vector outside the
-polar radical has dimension `dim V - 2`. -/
+/-- The Eichler-transvection parameter space $`u^\perp / K \cdot u` of an isotropic vector outside
+the polar radical has dimension $`\dim V - 2`. -/
 theorem finrank_transvectionParameter [FiniteDimensional K V] (hu : Q u = 0)
     (hpolar : Q.polarBilin u ≠ 0) :
     Module.finrank K (LinearMap.ker (Q.polarBilin u) ⧸
@@ -516,9 +531,9 @@ theorem finrank_transvectionParameter [FiniteDimensional K V] (hu : Q u = 0)
   rw [(Submodule.comapSubtypeEquivOfLe hspan_le).finrank_eq, finrank_span_singleton hu₀] at hquot
   omega
 
-/-- In a binary quadratic space, the Eichler-transvection parameter space `u^⊥ / K ∙ u` of an
-isotropic vector outside the polar radical is trivial. This is the low-dimensional
-exception to the nontrivial transvection families available in dimension at least three. -/
+/-- In a binary quadratic space, the Eichler-transvection parameter space $`u^\perp / K \cdot u` of
+an isotropic vector outside the polar radical is trivial. This is the low-dimensional exception to
+the nontrivial transvection families available in dimension at least three. -/
 theorem subsingleton_transvectionParameter_of_finrank_eq_two
     (hV : Module.finrank K V = 2) (hu : Q u = 0) (hpolar : Q.polarBilin u ≠ 0) :
     Subsingleton (LinearMap.ker (Q.polarBilin u) ⧸

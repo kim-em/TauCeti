@@ -7,16 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.ParameterBaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of Eichler transvections
 
-An Eichler transvection is defined by a polynomial formula in the quadratic form and its polar
-form. Extending scalars therefore carries the transvection determined by `u` and `w` to the one
-determined by their pure tensors. The corresponding statement for `SO(Q)` follows from this
-identity and the existing base-change homomorphism of special orthogonal groups. The quotient
-parameter map also makes the entire root-subgroup homomorphism commute with scalar extension.
-These formulas let the same transvection be used over a rational quadratic space and at each of
-its completions.
+An Eichler transvection is defined by a polynomial formula in the quadratic form and its polar form.
+Extending scalars therefore carries the transvection determined by $`u` and $`w` to the one
+determined by their pure tensors. The corresponding statement for $`\operatorname{SO}(Q)` follows
+from this identity and the existing base-change homomorphism of special orthogonal groups. The
+quotient parameter map also makes the entire root-subgroup homomorphism commute with scalar
+extension. These formulas let the same transvection be used over a rational quadratic space and at
+each of its completions.
 -/
 
 public section
@@ -32,8 +34,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [AddCommGroup M] [Module R M] [Invertible (2 : R)]
   (Q : QuadraticForm R M) {u w : M}
 
-/-- Base change carries `E_{u,w}` to `E_{1 ⊗ u,1 ⊗ w}` over commutative rings in which `2` is
-invertible; neither nondegeneracy nor finite dimensionality is needed. -/
+/-- Base change carries $`E_{u,w}` to $`E_{1 \otimes u,1 \otimes w}` over commutative rings in which
+$`2` is invertible; neither nondegeneracy nor finite dimensionality is needed. -/
 @[simp]
 theorem transvection_baseChange (hu : Q u = 0) (huw : polar Q u w = 0) :
     LinearEquiv.baseChange R A M M (transvection Q hu huw) =

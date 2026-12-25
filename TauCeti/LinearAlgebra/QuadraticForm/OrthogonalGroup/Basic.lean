@@ -9,106 +9,118 @@ public import TauCeti.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry
 public import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import Mathlib.LinearAlgebra.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal group of a quadratic form
 
-Mathlib knows the orthogonal group only in matrix form: `Matrix.orthogonalGroup n R` is the group of
-matrices `A` with `Aᵀ * A = 1` (`Matrix.mem_orthogonalGroup_iff'`). Such matrices preserve the
-*standard* form `x ↦ ∑ i, x i ^ 2` on `n → R`, and, as soon as `2` is not a zero divisor in `R`,
-they are exactly its isometries: evaluating `Q (A x) = Q x` at the basis vectors and their pairwise
-sums says that `Aᵀ * A` has unit diagonal and that twice each off-diagonal entry vanishes. In
-characteristic two the two notions part company, since there the standard form no longer sees the
-off-diagonal entries at all. For an abstract quadratic map `Q : QuadraticMap R M N` the
-corresponding group is missing, even though Mathlib does have the individual isometries as
-`QuadraticMap.IsometryEquiv Q Q`: what it lacks is the observation that they form a subgroup of the
-linear automorphism group `M ≃ₗ[R] M`, and hence a group to act with.
+Mathlib knows the orthogonal group only in matrix form: $`\operatorname{orthogonalGroup}(n, R)` is
+the group of matrices $`A` with $`A^T \cdot A = 1`
+({name (scope := "Mathlib.LinearAlgebra.UnitaryGroup")}`Matrix.mem_orthogonalGroup_iff'`). Such
+matrices preserve the _standard_ form $`x \mapsto \sum_i x_i^2` on $`n \to R`, and, as soon as $`2`
+is not a zero divisor in $`R`, they are exactly its isometries: evaluating $`Q(A x) = Q(x)` at the
+basis vectors and their pairwise sums says that $`A^T \cdot A` has unit diagonal and that twice each
+off-diagonal entry vanishes. In characteristic two the two notions part company, since there the
+standard form no longer sees the off-diagonal entries at all. For an abstract quadratic map $`Q`, a
+{name}`QuadraticMap` from $`M` to $`N` over $`R` the corresponding group is missing, even though
+Mathlib does have the individual isometries as {name}`QuadraticMap.IsometryEquiv` from $`Q` to $`Q`:
+what it lacks is the observation that they form a subgroup of the linear automorphism group
+$`M \simeq_{R} M`, and hence a group to act with.
 
 This file supplies that subgroup, together with its determinant-one subgroup, functorial transport
 along isometric equivalences, identification with the isometry group of the polar bilinear form,
-coordinate inclusions into matrix `GL`, determinant-square results, and the endomorphism
-characterization. The orthogonal group is the target of the twisted-conjugation homomorphism out of
-the Pin group, so it is the object the Pin/Spin double covers are stated against. Reflections in
-vectors of invertible norm, Witt transitivity, and the determinant-range and index-two theorems over
-fields of characteristic not two live in
-`TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection`.
+coordinate inclusions into matrix $`\operatorname{GL}`, determinant-square results, and the
+endomorphism characterization. The orthogonal group is the target of the twisted-conjugation
+homomorphism out of the Pin group, so it is the object the Pin/Spin double covers are stated
+against. Reflections in vectors of invertible norm, Witt transitivity, and the determinant-range and
+index-two theorems over fields of characteristic not two live in
+{module -checked}`TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection`.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.orthogonalGroup Q`: the `Q`-preserving linear automorphisms of `M`, as a
-  subgroup of `M ≃ₗ[R] M`.
-* `TauCeti.QuadraticMap.specialOrthogonalGroup Q`: its determinant-one subgroup.
-* `QuadraticMap.orthogonalDet Q`: the determinant `O(Q) →* Rˣ`.
-* `QuadraticMap.specialOrthogonalWithin Q`: its kernel, the determinant-one subgroup
-  regarded as a subgroup of `orthogonalGroup Q` rather than of `M ≃ₗ[R] M`, with
-  `QuadraticMap.specialOrthogonalToOrthogonal Q : SO(Q) →* O(Q)` and
-  `QuadraticMap.specialOrthogonalWithinEquiv Q` relating the two spellings.
-* `QuadraticMap.specialOrthogonalToGeneralLinear Q`: the faithful coordinate inclusion of
-  a special orthogonal group into matrix `GL`.
-* `QuadraticMap.orthogonalToGeneralLinear Q`: the corresponding faithful coordinate
-  inclusion of the full orthogonal group into matrix `GL`.
-* `QuadraticMap.negOrthogonal Q`: the isometry `x ↦ -x`, as an element of
-  `orthogonalGroup Q`.
+* {forward}`TauCeti.QuadraticMap.orthogonalGroup` $`Q`: the $`Q`-preserving linear automorphisms of
+  $`M`, as a subgroup of $`M \simeq_{R} M`.
+* {forward}`TauCeti.QuadraticMap.specialOrthogonalGroup` $`Q`: its determinant-one subgroup.
+* {forward}`QuadraticMap.orthogonalDet` $`Q`: the determinant from $`O(Q)` to the units $`R^\times`.
+* {forward}`QuadraticMap.specialOrthogonalWithin` $`Q`: its kernel, the determinant-one subgroup
+  regarded as a subgroup of {forward}`TauCeti.QuadraticMap.orthogonalGroup` $`Q` rather than of
+  $`M \simeq_{R} M`, with {forward}`QuadraticMap.specialOrthogonalToOrthogonal` $`Q`, the inclusion
+  homomorphism from $`\operatorname{SO}(Q)` to $`O(Q)`, and
+  {forward}`QuadraticMap.specialOrthogonalWithinEquiv` $`Q` relating the two spellings.
+* {forward}`QuadraticMap.specialOrthogonalToGeneralLinear` $`Q`: the faithful coordinate inclusion
+  of a special orthogonal group into matrix $`\operatorname{GL}`.
+* {forward}`QuadraticMap.orthogonalToGeneralLinear` $`Q`: the corresponding faithful coordinate
+  inclusion of the full orthogonal group into matrix $`\operatorname{GL}`.
+* {forward}`QuadraticMap.negOrthogonal` $`Q`: the isometry $`x \mapsto -x`, as an element of
+  {forward}`TauCeti.QuadraticMap.orthogonalGroup` $`Q`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.polar_apply_of_mem_orthogonalGroup`: an orthogonal automorphism preserves
-  polarization and the orthogonality relation
-  (`isOrtho_iff_of_mem_orthogonalGroup`). As soon as `2` acts injectively on the target the
-  converse holds, `TauCeti.QuadraticMap.mem_orthogonalGroup_iff_polar`, which is the usual
-  identification of the isometries of a quadratic form with the isometries of its polar bilinear
-  form. At the level of groups this is
-  `TauCeti.QuadraticMap.orthogonalGroup_eq_isometryGroup_polarBilin`: `O(Q)` is the isometry group
-  `LinearMap.isometryGroup` of `Q.polarBilin`, so the bilinear-form API applies to it. Its
-  determinant-one counterpart is
-  `TauCeti.QuadraticMap.specialOrthogonalGroupEquivSpecialIsometryGroupPolarBilin`.
-* `TauCeti.QuadraticMap.orthogonalGroup.coe_mul_apply` and
-  `TauCeti.QuadraticMap.orthogonalGroup.inv_apply_eq_of_apply_eq`: the group operations of
-  `orthogonalGroup Q` act on vectors by composition and inversion.
-* `TauCeti.QuadraticMap.orthogonalGroupEquivIsometryEquiv`: the underlying set of the orthogonal
-  group is Mathlib's type of self-isometries `Q.IsometryEquiv Q`. This is the compatibility with the
-  Mathlib vocabulary; the point of `orthogonalGroup` is the group structure, which
-  `QuadraticMap.IsometryEquiv` does not carry. It sends products to composites and the identity to
-  the identity isometry (`QuadraticMap.orthogonalGroupEquivIsometryEquiv_mul`,
-  `QuadraticMap.orthogonalGroupEquivIsometryEquiv_one`).
-* `QuadraticMap.IsometryEquiv.orthogonalGroupCongr`: isometric quadratic maps have isomorphic
-  orthogonal groups. Over an algebraically closed field this is what makes `O(Q)` of a
-  nondegenerate form depend only on the rank of `Q`. The transport respects identity, composition,
-  and inverses (`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_refl`,
-  `QuadraticMap.IsometryEquiv.orthogonalGroupCongr_trans`,
-  `QuadraticMap.IsometryEquiv.orthogonalGroupCongr_symm`) and preserves the determinant
-  (`QuadraticMap.IsometryEquiv.orthogonalDet_orthogonalGroupCongr`).
-* `QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr`: isometric quadratic maps have isomorphic
-  special orthogonal groups as well, functorially and compatibly with the inclusion into the full
-  orthogonal group.
-* `TauCeti.QuadraticMap.specialOrthogonalGroup_normal`: `SO(Q)` is normal in `O(Q)`, being the
-  kernel of the determinant restricted there.
-* `TauCeti.QuadraticMap.orthogonalDet_sq`: if the polar form is left-separating on a finite free
-  module over a domain, every orthogonal automorphism has determinant squaring to one.
-* `TauCeti.QuadraticMap.orthogonalDet_eq_one_or_eq_neg_one`: under the same hypotheses, every
-  orthogonal determinant is `1` or `-1`.
-* `TauCeti.QuadraticMap.finiteIndex_specialOrthogonalWithin`: under the same hypotheses, `SO(Q)`
-  has finite index in `O(Q)`.
-* `TauCeti.QuadraticMap.range_orthogonalGroup_toLinearMap`: on a finite free module over a domain,
-  if the polar form separates points, the underlying maps of `O(Q)` are exactly the endomorphisms
-  preserving `Q`; `exists_orthogonalGroup_toLinearMap_eq` gives the lift.
+* {forward}`TauCeti.QuadraticMap.polar_apply_of_mem_orthogonalGroup`: an orthogonal automorphism
+  preserves polarization and the orthogonality relation
+  ({forward (full := TauCeti.QuadraticMap.isOrtho_iff_of_mem_orthogonalGroup)}`isOrtho_iff_of_mem_orthogonalGroup`).
+  As soon as $`2` acts injectively on the target the converse holds,
+  {forward}`TauCeti.QuadraticMap.mem_orthogonalGroup_iff_polar`, which is the usual identification
+  of the isometries of a quadratic form with the isometries of its polar bilinear form. At the level
+  of groups this is {forward}`TauCeti.QuadraticMap.orthogonalGroup_eq_isometryGroup_polarBilin`:
+  $`O(Q)` is the isometry group {name}`LinearMap.isometryGroup` of
+  {name}`QuadraticMap.polarBilin` $`Q`, so the bilinear-form API applies to it.
+  Its determinant-one counterpart is
+  {forward}`TauCeti.QuadraticMap.specialOrthogonalGroupEquivSpecialIsometryGroupPolarBilin`.
+* {forward}`TauCeti.QuadraticMap.orthogonalGroup.coe_mul_apply` and
+  {forward}`TauCeti.QuadraticMap.orthogonalGroup.inv_apply_eq_of_apply_eq`: the group operations of
+  {forward}`TauCeti.QuadraticMap.orthogonalGroup` $`Q` act on vectors by composition and inversion.
+* {forward}`TauCeti.QuadraticMap.orthogonalGroupEquivIsometryEquiv`: the underlying set of the
+  orthogonal group is Mathlib's type of self-isometries {name}`QuadraticMap.IsometryEquiv` from $`Q`
+  to $`Q`. This is the compatibility with the Mathlib vocabulary; the point of
+  {forward (full := TauCeti.QuadraticMap.orthogonalGroup)}`orthogonalGroup` is the group structure,
+  which {name}`QuadraticMap.IsometryEquiv` does not carry. It sends products to composites and the
+  identity to the identity isometry ({forward}`QuadraticMap.orthogonalGroupEquivIsometryEquiv_mul`,
+  {forward}`QuadraticMap.orthogonalGroupEquivIsometryEquiv_one`).
+* {forward}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr`: isometric quadratic maps have
+  isomorphic orthogonal groups. Over an algebraically closed field this is what makes $`O(Q)` of a
+  nondegenerate form depend only on the rank of $`Q`. The transport respects identity, composition,
+  and inverses ({forward}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_refl`,
+  {forward}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_trans`,
+  {forward}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_symm`) and preserves the determinant
+  ({forward}`QuadraticMap.IsometryEquiv.orthogonalDet_orthogonalGroupCongr`).
+* {forward}`QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr`: isometric quadratic maps have
+  isomorphic special orthogonal groups as well, functorially and compatibly with the inclusion into
+  the full orthogonal group.
+* {forward}`TauCeti.QuadraticMap.specialOrthogonalGroup_normal`: $`\operatorname{SO}(Q)` is normal
+  in $`O(Q)`, being the kernel of the determinant restricted there.
+* {forward}`TauCeti.QuadraticMap.orthogonalDet_sq`: if the polar form is left-separating on a finite
+  free module over a domain, every orthogonal automorphism has determinant squaring to one.
+* {forward}`TauCeti.QuadraticMap.orthogonalDet_eq_one_or_eq_neg_one`: under the same hypotheses,
+  every orthogonal determinant is $`1` or $`-1`.
+* {forward}`TauCeti.QuadraticMap.finiteIndex_specialOrthogonalWithin`: under the same hypotheses,
+  $`\operatorname{SO}(Q)` has finite index in $`O(Q)`.
+* {forward}`TauCeti.QuadraticMap.range_orthogonalGroup_toLinearMap`: on a finite free module over a
+  domain, if the polar form separates points, the underlying maps of $`O(Q)` are exactly the
+  endomorphisms preserving $`Q`;
+  {forward (full := TauCeti.QuadraticMap.exists_orthogonalGroup_toLinearMap_eq)}`exists_orthogonalGroup_toLinearMap_eq`
+  gives the lift.
 
 ## Implementation notes
 
-`orthogonalGroup` is defined for a `QuadraticMap R M N` valued in an arbitrary module `N`, since
-preserving `Q` makes sense at that generality. The file is therefore laid out by hypothesis
-strength: the group itself, its identification with `IsometryEquiv`, and its transport along an
-isometric equivalence need only a `CommSemiring` and additive monoids; the polarization needs
-subtraction in `M` and `N`, since `QuadraticMap.polar` is stated for `[AddCommGroup M]
-[AddCommGroup N]`, but still no more than a `CommSemiring`; the determinant needs `M` to be an
-additive group over a `CommRing`. The determinant's square and the endomorphism characterization
-need a separating polar form on a finite free module over a domain.
+{forward (full := TauCeti.QuadraticMap.orthogonalGroup)}`orthogonalGroup` is defined for a
+{name}`QuadraticMap` from $`M` to $`N` over $`R` valued in an arbitrary module $`N`, since
+preserving $`Q` makes sense at that generality. The file is therefore laid out by hypothesis
+strength: the group itself, its identification with {name}`QuadraticMap.IsometryEquiv`, and its
+transport along an isometric equivalence need only a {name}`CommSemiring` and additive monoids; the
+polarization needs subtraction in $`M` and $`N`, since {name}`QuadraticMap.polar` is stated for
+{name}`AddCommGroup` instances on $`M` and $`N`, but still no more than a {name}`CommSemiring`; the
+determinant needs $`M` to be an additive group over a {name}`CommRing`. The determinant's square and
+the endomorphism characterization need a separating polar form on a finite free module over a
+domain.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic* (1973), Chapter IV.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43.
+* J.-P. Serre, _A Course in Arithmetic_ (1973), Chapter IV.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43.
   The endomorphism characterization below is the algebraic observation in this section.
 -/
 
@@ -128,12 +140,14 @@ section CommSemiring
 variable {R : Type u} {M : Type v} {N : Type w} [CommSemiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- The orthogonal group of a quadratic map: the linear automorphisms of `M` that preserve `Q`.
+/-- The orthogonal group of a quadratic map: the linear automorphisms of {lean}`M` that preserve
+{lean}`Q`.
 
-Mathlib's `Matrix.orthogonalGroup n R` is a coordinate version of this for the standard form on
-`n → R`: its matrices preserve `x ↦ ∑ i, x i ^ 2`, and are all of its isometries as soon as `2` is
-not a zero divisor in `R`. `QuadraticMap.IsometryEquiv Q Q` is the same underlying set as
-`orthogonalGroup Q` (see `orthogonalGroupEquivIsometryEquiv`) but carries no group structure. -/
+Mathlib's $`\operatorname{orthogonalGroup}(n, R)` is a coordinate version of this for the standard
+form on $`n \to R`: its matrices preserve $`x \mapsto \sum_i x_i^2`, and are all of its isometries
+as soon as $`2` is not a zero divisor in {lean}`R`. {lean}`QuadraticMap.IsometryEquiv Q Q` is the
+same underlying set as {lean}`orthogonalGroup Q` (see {forward}`orthogonalGroupEquivIsometryEquiv`)
+but carries no group structure. -/
 def orthogonalGroup (Q : QuadraticMap R M N) : Subgroup (M ≃ₗ[R] M) where
   carrier := {f | ∀ m, Q (f m) = Q m}
   one_mem' _ := rfl
@@ -150,10 +164,11 @@ theorem mem_orthogonalGroup_iff {f : M ≃ₗ[R] M} :
 
 /-- The defining property of an orthogonal automorphism, in the form in which it rewrites.
 
-This is deliberately not a `simp` lemma: its left-hand side `Q (f m)` matches every application
-of every quadratic map to every linear equivalence, and discharging the side goal
-`f ∈ orthogonalGroup Q` unfolds through `mem_orthogonalGroup_iff` to `∀ m, Q (f m) = Q m`, which
-this lemma applies to again. Name it explicitly in the `simp` calls that want it. -/
+This is deliberately not a {tactic}`simp` lemma: its left-hand side {lean}`Q (f m)` matches every
+application of every quadratic map to every linear equivalence, and discharging the side goal
+{lean}`f ∈ orthogonalGroup Q` unfolds through {name}`mem_orthogonalGroup_iff` to
+{lean}`∀ m, Q (f m) = Q m`, which this lemma applies to again. Name it explicitly in the
+{tactic}`simp` calls that want it. -/
 theorem map_app_of_mem_orthogonalGroup {f : M ≃ₗ[R] M} (hf : f ∈ orthogonalGroup Q) (m : M) :
     Q (f m) = Q m := hf m
 
@@ -163,18 +178,20 @@ theorem isOrtho_iff_of_mem_orthogonalGroup {f : M ≃ₗ[R] M} (hf : f ∈ ortho
     Q.IsOrtho (f x) (f y) ↔ Q.IsOrtho x y := by
   simp only [isOrtho_def, ← map_add, map_app_of_mem_orthogonalGroup hf]
 
-/-- The product in `orthogonalGroup Q` acts on vectors by composition. -/
+/-- The product in {lean}`orthogonalGroup Q` acts on vectors by composition. -/
 theorem orthogonalGroup.coe_mul_apply (g h : orthogonalGroup Q) (x : M) :
     ((g * h : orthogonalGroup Q) : M ≃ₗ[R] M) x = (g : M ≃ₗ[R] M) ((h : M ≃ₗ[R] M) x) := by
   rw [Subgroup.coe_mul, mul_apply_eq_comp]
 
-/-- An orthogonal automorphism sending `x` to `y` has inverse sending `y` back to `x`. -/
+/-- An orthogonal automorphism sending {lean}`x` to {lean}`y` has inverse sending {lean}`y` back to
+{lean}`x`. -/
 theorem orthogonalGroup.inv_apply_eq_of_apply_eq {g : orthogonalGroup Q} {x y : M}
     (h : (g : M ≃ₗ[R] M) x = y) : ((g⁻¹ : orthogonalGroup Q) : M ≃ₗ[R] M) y = x := by
   rw [← h, ← orthogonalGroup.coe_mul_apply, inv_mul_cancel, Subgroup.coe_one, one_apply_eq_self]
 
-/-- The orthogonal group of `Q`, as a set, is Mathlib's type of self-isometries of `Q`. The content
-of `orthogonalGroup` is the group structure, which `QuadraticMap.IsometryEquiv` does not carry. -/
+/-- The orthogonal group of {lean}`Q`, as a set, is Mathlib's type of self-isometries of {lean}`Q`.
+The content of {name}`orthogonalGroup` is the group structure, which
+{name}`QuadraticMap.IsometryEquiv` does not carry. -/
 def orthogonalGroupEquivIsometryEquiv (Q : QuadraticMap R M N) :
     orthogonalGroup Q ≃ Q.IsometryEquiv Q where
   toFun f := { (f : M ≃ₗ[R] M) with map_app' := mem_orthogonalGroup_iff.mp f.property }
@@ -222,7 +239,7 @@ variable {R : Type u} {M₁ : Type*} {M₂ : Type*} {M₃ : Type*} {N : Type w}
 
 open TauCeti.QuadraticMap (orthogonalGroup mem_orthogonalGroup_iff)
 
-/-- Conjugation by an isometric equivalence carries `O(Q₁)` onto `O(Q₂)`. -/
+/-- Conjugation by an isometric equivalence carries $`O(Q_1)` onto $`O(Q_2)`. -/
 private theorem map_orthogonalGroup (e : Q₁.IsometryEquiv Q₂) :
     (orthogonalGroup Q₁).map (LinearEquiv.autCongr e.toLinearEquiv : _ →* _)
       = orthogonalGroup Q₂ := by
@@ -239,10 +256,10 @@ private theorem map_orthogonalGroup (e : Q₁.IsometryEquiv Q₂) :
     rw [LinearEquiv.autCongr_symm_apply_apply, key', hg, key]
 
 /-- Isometric quadratic maps have isomorphic orthogonal groups: conjugation by an isometric
-equivalence `e : Q₁.IsometryEquiv Q₂` carries `O(Q₁)` onto `O(Q₂)`.
+equivalence {lean}`e : Q₁.IsometryEquiv Q₂` carries $`O(Q_1)` onto $`O(Q_2)`.
 
 Over an algebraically closed field every nondegenerate quadratic form of a given rank is isometric
-to every other, so this is what makes `O(Q)` depend on the rank alone. -/
+to every other, so this is what makes $`O(Q)` depend on the rank alone. -/
 def orthogonalGroupCongr (e : Q₁.IsometryEquiv Q₂) :
     orthogonalGroup Q₁ ≃* orthogonalGroup Q₂ :=
   TauCeti.Subgroup.congrOfMapEq (LinearEquiv.autCongr e.toLinearEquiv) (map_orthogonalGroup e)
@@ -300,22 +317,23 @@ section Polar
 variable {R : Type u} {M : Type v} {N : Type w} [CommSemiring R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {Q : QuadraticMap R M N}
 
-/-- An orthogonal automorphism preserves the polarization of `Q`, because the polarization is
-built from `Q` and the additive structure alone. -/
+/-- An orthogonal automorphism preserves the polarization of {lean}`Q`, because the polarization is
+built from {lean}`Q` and the additive structure alone. -/
 @[simp]
 theorem polar_apply_of_mem_orthogonalGroup {f : M ≃ₗ[R] M} (hf : f ∈ orthogonalGroup Q) (x y : M) :
     polar Q (f x) (f y) = polar Q x y := by
   simp only [QuadraticMap.polar, ← map_add, map_app_of_mem_orthogonalGroup hf]
 
-/-- As soon as `2` acts injectively on the target, preserving the polarization is the same as
+/-- As soon as $`2` acts injectively on the target, preserving the polarization is the same as
 preserving the quadratic map: an automorphism is orthogonal exactly when it is an isometry of the
 polar bilinear form.
 
-Only injectivity is needed, not invertibility of `2`, so this covers integral forms as well: over
-`ℤ`, or more generally whenever `N` is `2`-torsion-free, `2` is not a unit but the polarization
-still determines `Q`. When `2` is invertible in `R` the hypothesis is
-`(isUnit_of_invertible (2 : R)).isSMulRegular N`. Some such hypothesis is needed: in characteristic
-two the polarization forgets `Q` entirely on the diagonal. -/
+Only injectivity is needed, not invertibility of $`2`, so this covers integral forms as well: over
+$`\mathbb{Z}`, or more generally whenever {lean}`N` is $`2`-torsion-free, $`2` is not a unit but the
+polarization still determines {lean}`Q`. When $`2` is invertible in {lean}`R` the hypothesis is
+{lean}`fun [Invertible (2 : R)] => (isUnit_of_invertible (2 : R)).isSMulRegular N`. Some such
+hypothesis is needed: in characteristic two the polarization forgets {lean}`Q` entirely on the
+diagonal. -/
 theorem mem_orthogonalGroup_iff_polar (h2 : IsSMulRegular N (2 : R)) {f : M ≃ₗ[R] M} :
     f ∈ orthogonalGroup Q ↔ ∀ x y, polar Q (f x) (f y) = polar Q x y := by
   refine ⟨polar_apply_of_mem_orthogonalGroup, fun h m => ?_⟩
@@ -334,10 +352,11 @@ section PolarBilin
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- The orthogonal group of a quadratic form is the isometry group of its polar bilinear form, as
-soon as `2` is a regular scalar: `orthogonalGroup Q` and `LinearMap.isometryGroup
-Q.polarBilin` are then two names for the same subgroup of `M ≃ₗ[R] M`, and the bilinear-form API —
-the Gram-matrix criterion, `det ^ 2 = 1`, base change — applies to `O(Q)` through it. Some such
-hypothesis is needed: in characteristic two the polarization forgets `Q` on the diagonal. -/
+soon as $`2` is a regular scalar: {lean}`orthogonalGroup Q` and
+{lean}`LinearMap.isometryGroup Q.polarBilin` are then two names for the same subgroup of
+{lean}`M ≃ₗ[R] M`, and the bilinear-form API — the Gram-matrix criterion, $`\det^2 = 1`, base change
+— applies to $`O(Q)` through it. Some such hypothesis is needed: in characteristic two the
+polarization forgets {lean}`Q` on the diagonal. -/
 theorem orthogonalGroup_eq_isometryGroup_polarBilin (h2 : IsSMulRegular R (2 : R))
     (Q : QuadraticForm R M) :
     orthogonalGroup Q = LinearMap.isometryGroup Q.polarBilin := by
@@ -354,8 +373,8 @@ variable {R : Type u} {M : Type v} {N : Type w} [CommRing R]
 
 /-- The special orthogonal group: the orthogonal automorphisms of determinant one.
 
-The determinant is Mathlib's `LinearEquiv.det`, which is `1` by convention on a module that is not
-finite free; on such a module this subgroup is therefore all of `orthogonalGroup Q`. -/
+The determinant is Mathlib's {name}`LinearEquiv.det`, which is $`1` by convention on a module that
+is not finite free; on such a module this subgroup is therefore all of {lean}`orthogonalGroup Q`. -/
 noncomputable def specialOrthogonalGroup (Q : QuadraticMap R M N) :
     Subgroup (M ≃ₗ[R] M) :=
   orthogonalGroup Q ⊓ (LinearEquiv.det (R := R) (M := M)).ker
@@ -366,7 +385,7 @@ variable {Q : QuadraticMap R M N}
 theorem mem_specialOrthogonalGroup_iff {f : M ≃ₗ[R] M} :
     f ∈ specialOrthogonalGroup Q ↔ f ∈ orthogonalGroup Q ∧ LinearEquiv.det f = 1 := Iff.rfl
 
-/-- The determinant of an element of `SO(Q)` is one. -/
+/-- The determinant of an element of $`\operatorname{SO}(Q)` is one. -/
 @[simp]
 theorem det_coe_specialOrthogonalGroup (g : specialOrthogonalGroup Q) :
     LinearEquiv.det (g : M ≃ₗ[R] M) = 1 :=
@@ -375,12 +394,14 @@ theorem det_coe_specialOrthogonalGroup (g : specialOrthogonalGroup Q) :
 theorem specialOrthogonalGroup_le_orthogonalGroup (Q : QuadraticMap R M N) :
     specialOrthogonalGroup Q ≤ orthogonalGroup Q := inf_le_left
 
-/-- An element of `SO(Q)` lies in the stabilizer of `x` exactly when it fixes `x`. -/
+/-- An element of $`\operatorname{SO}(Q)` lies in the stabilizer of {lean}`x` exactly when it fixes
+{lean}`x`. -/
 theorem mem_stabilizer_specialOrthogonalGroup_iff {g : specialOrthogonalGroup Q} {x : M} :
     g ∈ MulAction.stabilizer (specialOrthogonalGroup Q) x ↔ (g : M ≃ₗ[R] M) x = x := by
   rw [MulAction.mem_stabilizer_iff, Subgroup.smul_def, LinearEquiv.smul_def]
 
-/-- `SO(Q)` is normal in `O(Q)`: inside the orthogonal group it is the kernel of the determinant. -/
+/-- $`\operatorname{SO}(Q)` is normal in $`O(Q)`: inside the orthogonal group it is the kernel of
+the determinant. -/
 instance specialOrthogonalGroup_normal (Q : QuadraticMap R M N) :
     ((specialOrthogonalGroup Q).subgroupOf (orthogonalGroup Q)).Normal := by
   rw [specialOrthogonalGroup, Subgroup.inf_subgroupOf_left]
@@ -392,7 +413,7 @@ variable (Q : QuadraticForm R M)
 
 /-- When multiplication by two is injective, the special orthogonal group of a quadratic form is
 the determinant-one isometry group of its polar bilinear form. This is the determinant-one
-counterpart of `orthogonalGroup_eq_isometryGroup_polarBilin`. -/
+counterpart of {name}`orthogonalGroup_eq_isometryGroup_polarBilin`. -/
 theorem specialOrthogonalGroup_eq_specialIsometryGroup_polarBilin
     (h2 : IsSMulRegular R (2 : R)) :
     specialOrthogonalGroup Q = LinearMap.BilinForm.specialIsometryGroup Q.polarBilin := by
@@ -400,8 +421,8 @@ theorem specialOrthogonalGroup_eq_specialIsometryGroup_polarBilin
   rw [mem_specialOrthogonalGroup_iff, LinearMap.BilinForm.mem_specialIsometryGroup_iff,
     orthogonalGroup_eq_isometryGroup_polarBilin h2]
 
-/-- The canonical group isomorphism between `SO(Q)` and the determinant-one isometry group of the
-polar bilinear form. -/
+/-- The canonical group isomorphism between $`\operatorname{SO}(Q)` and the determinant-one isometry
+group of the polar bilinear form. -/
 noncomputable def specialOrthogonalGroupEquivSpecialIsometryGroupPolarBilin
     (h2 : IsSMulRegular R (2 : R)) :
     specialOrthogonalGroup Q ≃* LinearMap.BilinForm.specialIsometryGroup Q.polarBilin :=
@@ -465,16 +486,18 @@ section Neg
 variable {R : Type u} {M : Type v} {N : Type w} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommMonoid N] [Module R N] (Q : QuadraticMap R M N)
 
-/-- Negation `x ↦ -x` preserves every quadratic map. -/
+/-- Negation $`x \mapsto -x` preserves every quadratic map. -/
 theorem neg_mem_orthogonalGroup : LinearEquiv.neg R ∈ TauCeti.QuadraticMap.orthogonalGroup Q :=
   fun m ↦ by simpa using Q.map_smul (-1) m
 
-/-- The isometry `x ↦ -x`, as an element of the orthogonal group. On a faithful module, it differs
-from `1` when `2 ≠ 0` (`QuadraticMap.negOrthogonal_ne_one`). On a free module of rank one over a
-domain, it and `1` are the only isometries of a nonzero quadratic map valued in a torsion-free
-module (`TauCeti.QuadraticMap.eq_one_or_eq_negOrthogonal_of_finrank_eq_one`). On any free module of
-rank one it is the reflection in every vector of invertible norm
-(`QuadraticMap.reflectionOrthogonal_eq_negOrthogonal_of_finrank_eq_one`). -/
+/-- The isometry $`x \mapsto -x`, as an element of the orthogonal group. On a faithful module, it
+differs from $`1` when $`2 \ne 0` ({forward}`QuadraticMap.negOrthogonal_ne_one`). On a free module
+of rank one over a domain, it and $`1` are the only isometries of a nonzero quadratic map valued in
+a torsion-free module
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.LowRank")}`TauCeti.QuadraticMap.eq_one_or_eq_negOrthogonal_of_finrank_eq_one`).
+On any free module of rank one it is the reflection in every vector of invertible norm
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.LowRank")}`QuadraticMap.reflectionOrthogonal_eq_negOrthogonal_of_finrank_eq_one`).
+-/
 def negOrthogonal : TauCeti.QuadraticMap.orthogonalGroup Q :=
   ⟨LinearEquiv.neg R, neg_mem_orthogonalGroup Q⟩
 
@@ -491,7 +514,7 @@ theorem negOrthogonal_mul_self : negOrthogonal Q * negOrthogonal Q = 1 :=
 theorem negOrthogonal_inv : (negOrthogonal Q)⁻¹ = negOrthogonal Q :=
   inv_eq_of_mul_eq_one_left (negOrthogonal_mul_self Q)
 
-/-- When `2 ≠ 0`, negation is a nontrivial isometry on a faithful module. -/
+/-- When $`2 \ne 0`, negation is a nontrivial isometry on a faithful module. -/
 @[simp]
 theorem negOrthogonal_ne_one [FaithfulSMul R M] [NeZero (2 : R)] : Q.negOrthogonal ≠ 1 := by
   intro h
@@ -509,7 +532,8 @@ variable {R : Type u} {M : Type v} {N : Type w} [CommRing R]
 
 variable {Q : QuadraticMap R M N}
 
-/-- The determinant of an orthogonal automorphism, as a homomorphism `O(Q) →* Rˣ`. -/
+/-- The determinant of an orthogonal automorphism, as a homomorphism from $`O(Q)` to the units
+$`R^\times`. -/
 noncomputable def orthogonalDet (Q : QuadraticMap R M N) :
     TauCeti.QuadraticMap.orthogonalGroup Q →* Rˣ :=
   LinearEquiv.det.comp (TauCeti.QuadraticMap.orthogonalGroup Q).subtype
@@ -518,10 +542,11 @@ noncomputable def orthogonalDet (Q : QuadraticMap R M N) :
 theorem orthogonalDet_apply (g : TauCeti.QuadraticMap.orthogonalGroup Q) :
     orthogonalDet Q g = LinearEquiv.det (g : M ≃ₗ[R] M) := (rfl)
 
-/-- The determinant-one subgroup of `O(Q)`, as a subgroup **of `orthogonalGroup Q`**: the kernel
-of `orthogonalDet Q`. By contrast `specialOrthogonalGroup Q` is a subgroup of `M ≃ₗ[R] M`; the
-two are identified by `specialOrthogonalWithin_eq_subgroupOf` and
-`specialOrthogonalWithinEquiv`. -/
+/-- The determinant-one subgroup of $`O(Q)`, as a subgroup *of
+{forward}`TauCeti.QuadraticMap.orthogonalGroup` $`Q`*: the kernel of {lean}`orthogonalDet Q`. By
+contrast {lean}`TauCeti.QuadraticMap.specialOrthogonalGroup Q` is a subgroup of {lean}`M ≃ₗ[R] M`;
+the two are identified by {forward}`specialOrthogonalWithin_eq_subgroupOf` and
+{forward}`specialOrthogonalWithinEquiv`. -/
 noncomputable def specialOrthogonalWithin (Q : QuadraticMap R M N) :
     Subgroup (TauCeti.QuadraticMap.orthogonalGroup Q) :=
   (orthogonalDet Q).ker
@@ -530,11 +555,12 @@ noncomputable def specialOrthogonalWithin (Q : QuadraticMap R M N) :
 theorem mem_specialOrthogonalWithin_iff {g : TauCeti.QuadraticMap.orthogonalGroup Q} :
     g ∈ specialOrthogonalWithin Q ↔ LinearEquiv.det (g : M ≃ₗ[R] M) = 1 := Iff.rfl
 
-/-- `specialOrthogonalWithin Q` is the kernel of the determinant homomorphism `orthogonalDet Q`. -/
+/-- {lean}`specialOrthogonalWithin Q` is the kernel of the determinant homomorphism
+{lean}`orthogonalDet Q`. -/
 theorem specialOrthogonalWithin_eq_ker :
     specialOrthogonalWithin Q = (orthogonalDet Q).ker := (rfl)
 
-/-- `specialOrthogonalWithin Q` is the special orthogonal group pulled back to `O(Q)`. -/
+/-- {lean}`specialOrthogonalWithin Q` is the special orthogonal group pulled back to $`O(Q)`. -/
 theorem specialOrthogonalWithin_eq_subgroupOf :
     specialOrthogonalWithin Q =
       (TauCeti.QuadraticMap.specialOrthogonalGroup Q).subgroupOf
@@ -542,7 +568,7 @@ theorem specialOrthogonalWithin_eq_subgroupOf :
   ext g
   simp [Subgroup.mem_subgroupOf, g.property]
 
-/-- The inclusion `SO(Q) →* O(Q)`. -/
+/-- The inclusion homomorphism from $`\operatorname{SO}(Q)` to $`O(Q)`. -/
 noncomputable def specialOrthogonalToOrthogonal (Q : QuadraticMap R M N) :
     TauCeti.QuadraticMap.specialOrthogonalGroup Q →* TauCeti.QuadraticMap.orthogonalGroup Q :=
   Subgroup.inclusion (TauCeti.QuadraticMap.specialOrthogonalGroup_le_orthogonalGroup Q)
@@ -552,7 +578,7 @@ theorem coe_specialOrthogonalToOrthogonal (g : TauCeti.QuadraticMap.specialOrtho
     ((specialOrthogonalToOrthogonal Q g : TauCeti.QuadraticMap.orthogonalGroup Q) : M ≃ₗ[R] M) =
       g := (rfl)
 
-/-- The orthogonal determinant of an element of `SO(Q)` is one. -/
+/-- The orthogonal determinant of an element of $`\operatorname{SO}(Q)` is one. -/
 theorem orthogonalDet_specialOrthogonalToOrthogonal
     (g : TauCeti.QuadraticMap.specialOrthogonalGroup Q) :
     orthogonalDet Q (specialOrthogonalToOrthogonal Q g) = 1 := by
@@ -563,14 +589,14 @@ theorem specialOrthogonalToOrthogonal_injective :
     Function.Injective (specialOrthogonalToOrthogonal Q) :=
   Subgroup.inclusion_injective _
 
-/-- The image of `SO(Q)` in `O(Q)` is exactly the determinant kernel. -/
+/-- The image of $`\operatorname{SO}(Q)` in $`O(Q)` is exactly the determinant kernel. -/
 @[simp]
 theorem range_specialOrthogonalToOrthogonal :
     (specialOrthogonalToOrthogonal Q).range = specialOrthogonalWithin Q := by
   rw [specialOrthogonalWithin_eq_subgroupOf, specialOrthogonalToOrthogonal,
     Subgroup.inclusion_range]
 
-/-- The determinant kernel inside `O(Q)` is canonically isomorphic to `SO(Q)`. -/
+/-- The determinant kernel inside $`O(Q)` is canonically isomorphic to $`\operatorname{SO}(Q)`. -/
 noncomputable def specialOrthogonalWithinEquiv (Q : QuadraticMap R M N) :
     specialOrthogonalWithin Q ≃* TauCeti.QuadraticMap.specialOrthogonalGroup Q :=
   (MulEquiv.subgroupCongr specialOrthogonalWithin_eq_subgroupOf).trans
@@ -593,8 +619,10 @@ theorem coe_specialOrthogonalWithinEquiv_symm_apply
   ext1
   simp [specialOrthogonalWithinEquiv, Subgroup.subgroupOfEquivOfLe]
 
-/-- On a zero module the determinant kernel is all of `O(Q)`, both groups being trivial; this is
-the case excluded from `index_specialOrthogonalWithin`. -/
+/-- On a zero module the determinant kernel is all of $`O(Q)`, both groups being trivial; this is
+the case excluded from
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection")}`QuadraticMap.index_specialOrthogonalWithin`.
+-/
 theorem specialOrthogonalWithin_eq_top [Subsingleton M] : specialOrthogonalWithin Q = ⊤ :=
   Subsingleton.elim _ _
 
@@ -615,7 +643,8 @@ variable {R : Type u} {M₁ : Type*} {M₂ : Type*} {M₃ : Type*} {N : Type w} 
 open TauCeti.QuadraticMap (orthogonalGroup specialOrthogonalGroup
   mem_specialOrthogonalGroup_iff)
 
-/-- Conjugation by an isometric equivalence carries `SO(Q₁)` onto `SO(Q₂)`. -/
+/-- Conjugation by an isometric equivalence carries $`\operatorname{SO}(Q_1)` onto
+$`\operatorname{SO}(Q_2)`. -/
 private theorem map_specialOrthogonalGroup (e : Q₁.IsometryEquiv Q₂) :
     (specialOrthogonalGroup Q₁).map (LinearEquiv.autCongr e.toLinearEquiv : _ →* _) =
       specialOrthogonalGroup Q₂ := by
@@ -639,15 +668,16 @@ private theorem map_specialOrthogonalGroup (e : Q₁.IsometryEquiv Q₂) :
       rw [LinearEquiv.autCongr_symm_apply]
       exact (SpecialLinearGroup.congr_linearEquiv e.toLinearEquiv.symm ⟨g, hg.2⟩).prop
 
-/-- Isometric quadratic maps have isomorphic special orthogonal groups: conjugation by an
-isometric equivalence `e : Q₁.IsometryEquiv Q₂` carries `SO(Q₁)` onto `SO(Q₂)`. -/
+/-- Isometric quadratic maps have isomorphic special orthogonal groups: conjugation by an isometric
+equivalence {lean}`e : Q₁.IsometryEquiv Q₂` carries $`\operatorname{SO}(Q_1)` onto
+$`\operatorname{SO}(Q_2)`. -/
 noncomputable def specialOrthogonalGroupCongr
     (e : Q₁.IsometryEquiv Q₂) :
     specialOrthogonalGroup Q₁ ≃* specialOrthogonalGroup Q₂ :=
   TauCeti.Subgroup.congrOfMapEq (LinearEquiv.autCongr e.toLinearEquiv)
     (map_specialOrthogonalGroup e)
 
-/-- Evaluating special-orthogonal transport is conjugation by the isometry `e`. -/
+/-- Evaluating special-orthogonal transport is conjugation by the isometry {lean}`e`. -/
 @[simp]
 theorem coe_specialOrthogonalGroupCongr_apply
     (e : Q₁.IsometryEquiv Q₂) (f : specialOrthogonalGroup Q₁) (m : M₂) :
@@ -659,7 +689,7 @@ theorem coe_specialOrthogonalGroupCongr_apply
   rfl
 
 /-- Evaluating inverse special-orthogonal transport is conjugation by the inverse isometry
-`e.symm`. -/
+{lean}`e.symm`. -/
 @[simp]
 theorem coe_specialOrthogonalGroupCongr_symm_apply
     (e : Q₁.IsometryEquiv Q₂) (g : specialOrthogonalGroup Q₂) (m : M₁) :
@@ -672,8 +702,8 @@ theorem coe_specialOrthogonalGroupCongr_symm_apply
 
 /-- Transporting an orthogonal automorphism along an isometry preserves its determinant.
 
-This has high simplifier priority so it fires before the general `orthogonalDet_apply` projection
-lemma hides the transport. -/
+This has high simplifier priority so it fires before the general {name}`orthogonalDet_apply`
+projection lemma hides the transport. -/
 @[simp high]
 theorem orthogonalDet_orthogonalGroupCongr
     (e : Q₁.IsometryEquiv Q₂) (g : orthogonalGroup Q₁) :
@@ -743,7 +773,7 @@ section Coordinate
 variable {R : Type u} [CommSemiring R] {n : Type v} [Fintype n] [DecidableEq n]
   {N : Type w} [AddCommMonoid N] [Module R N]
 
-/-- The coordinate inclusion of an orthogonal group into `GL(n, R)`. -/
+/-- The coordinate inclusion of an orthogonal group into $`\operatorname{GL}(n, R)`. -/
 def orthogonalToGeneralLinear
     (Q : QuadraticMap R (n → R) N) :
     orthogonalGroup Q →* Matrix.GeneralLinearGroup n R :=
@@ -792,7 +822,7 @@ section SpecialCoordinate
 variable {R : Type u} [CommRing R] {n : Type v} [Fintype n] [DecidableEq n]
   {N : Type w} [AddCommMonoid N] [Module R N]
 
-/-- The coordinate inclusion of a special orthogonal group into `GL(n, R)`. -/
+/-- The coordinate inclusion of a special orthogonal group into $`\operatorname{GL}(n, R)`. -/
 noncomputable def specialOrthogonalToGeneralLinear
     (Q : QuadraticMap R (n → R) N) :
     specialOrthogonalGroup Q →* Matrix.GeneralLinearGroup n R :=
@@ -847,9 +877,9 @@ section DetSquare
 variable {R : Type u} {M : Type v} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
   [Module.Free R M] [Module.Finite R M]
 
-/-- **The determinant of an isometry squares to one.** If the polar form of `Q` is
+/-- *The determinant of an isometry squares to one.* If the polar form of {lean}`Q` is
 left-separating on a finite free module over an integral domain, every orthogonal automorphism has
-determinant `±1`. -/
+determinant $`\pm1`. -/
 theorem orthogonalDet_sq {Q : QuadraticForm R M} (hQ : Q.polarBilin.SeparatingLeft)
     (g : orthogonalGroup Q) : orthogonalDet Q g ^ 2 = 1 := by
   have hg : BilinForm.IsIsometry Q.polarBilin (g : M ≃ₗ[R] M) :=
@@ -859,8 +889,8 @@ theorem orthogonalDet_sq {Q : QuadraticForm R M} (hQ : Q.polarBilin.SeparatingLe
   ext
   simpa [LinearEquiv.coe_det] using h
 
-/-- **The determinant of an isometry is `1` or `-1`** when the polar form is left-separating,
-since it squares to one (`TauCeti.QuadraticMap.orthogonalDet_sq`). -/
+/-- *The determinant of an isometry is $`1` or $`-1`* when the polar form is left-separating,
+since it squares to one ({name}`TauCeti.QuadraticMap.orthogonalDet_sq`). -/
 theorem orthogonalDet_eq_one_or_eq_neg_one {Q : QuadraticForm R M}
     (hQ : Q.polarBilin.SeparatingLeft) (g : orthogonalGroup Q) :
     orthogonalDet Q g = 1 ∨ orthogonalDet Q g = -1 := by
@@ -868,8 +898,8 @@ theorem orthogonalDet_eq_one_or_eq_neg_one {Q : QuadraticForm R M}
     sq_eq_one_iff.mp (congrArg (fun u : Rˣ ↦ (u : R)) (orthogonalDet_sq hQ g))
 
 /-- If the polar form is left-separating on a finite free module over an integral domain, then
-`SO(Q)` has finite index in `O(Q)`: every orthogonal determinant is a square root of unity, and
-there are only finitely many of those. -/
+$`\operatorname{SO}(Q)` has finite index in $`O(Q)`: every orthogonal determinant is a square root
+of unity, and there are only finitely many of those. -/
 theorem finiteIndex_specialOrthogonalWithin {Q : QuadraticForm R M}
     (hQ : Q.polarBilin.SeparatingLeft) : (specialOrthogonalWithin Q).FiniteIndex := by
   have h : (orthogonalDet Q).range ≤ rootsOfUnity 2 R := by

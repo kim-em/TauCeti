@@ -8,21 +8,25 @@ module
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 import TauCeti.LinearAlgebra.PiTensorProduct.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tensor products of projective modules are projective
 
-The tensor product `⨂[R] i, M i` of a finite family of projective `R`-modules is projective. For a
-family indexed by `Fin n` this follows by induction on `n` from the projectivity of binary tensor
-products (`Module.Projective.tensorProduct`), splitting off the last factor with
-`PiTensorProduct.finSnocEquiv`; a general finite index type is reindexed to `Fin n`. In particular
-every tensor power `⨂[R]^n M` of a projective module is projective, which is what lets Hochschild
-cochains, the linear maps out of `A^{⊗n}`, lift along surjections of coefficients when the algebra
-`A` is projective over `k`.
+The tensor product $`\bigotimes[R] i, M i` of a finite family of projective $`R`-modules is
+projective. For a family indexed by {forward_lean}`Fin n` this follows by induction on $`n` from the
+projectivity of binary tensor products ({name}`Module.Projective.tensorProduct`), splitting off the
+last factor with {name}`PiTensorProduct.finSnocEquiv`; a general finite index type is reindexed to
+{forward_lean}`Fin n`. In particular every tensor power $`\bigotimes[R]^n M` of a projective module
+is projective, which is what lets Hochschild cochains, the linear maps out of $`A^{\otimes n}`, lift
+along surjections of coefficients when the algebra $`A` is projective over $`k`.
 
 ## Main results
 
-* `Module.Projective.piTensorProduct`: a finite tensor product of projective modules is projective.
+* {forward}`Module.Projective.piTensorProduct`: a finite tensor product of projective modules is
+  projective.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace Module.Projective
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A tensor product of projective modules indexed by `Fin n` is projective. -/
+/-- A tensor product of projective modules indexed by {lean}`Fin n` is projective. -/
 private theorem piTensorProduct_fin :
     ∀ (n : ℕ) (M : Fin n → Type*) [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
       [∀ i, Projective R (M i)], Projective R (⨂[R] i, M i)

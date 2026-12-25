@@ -7,38 +7,42 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 public import TauCeti.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special orthogonal groups of subspaces as pointwise fixers
 
-Let `Q` be a quadratic form on `M` and let `M = U ⊕ C` be a decomposition into finite free
+Let $`Q` be a quadratic form on $`M` and let $`M = U \oplus C` be a decomposition into finite free
 submodules that are orthogonal for the polar form. Extending a special orthogonal transformation of
-`Q.restrict U` by the identity of `C` gives a special orthogonal transformation of `Q`, and this
-embeds `SO(Q.restrict U)` into `SO(Q)`.
+$`Q|_U` by the identity of $`C` gives a special orthogonal transformation of $`Q`, and this
+embeds $`\operatorname{SO}` of the restriction of $`Q` to $`U` into $`\operatorname{SO}(Q)`.
 
-When `U` is moreover the whole polar orthogonal complement of `C`, the image is exactly the
-subgroup of `SO(Q)` fixing `C` pointwise: such a transformation preserves the orthogonal
-complement of `C`, so it is the extension of its restriction to `U`, and its determinant is the
-determinant of that restriction. This is how the special orthogonal group of a subspace sits
-inside the ambient special orthogonal group, as for the Bessel subgroup of an isotropic flag and
-an anisotropic vector.
+When $`U` is moreover the whole polar orthogonal complement of $`C`, the image is exactly the
+subgroup of $`\operatorname{SO}(Q)` fixing $`C` pointwise: such a transformation preserves the
+orthogonal complement of $`C`, so it is the extension of its restriction to $`U`, and its
+determinant is the determinant of that restriction. This is how the special orthogonal group of a
+subspace sits inside the ambient special orthogonal group, as for the Bessel subgroup of an
+isotropic flag and an anisotropic vector.
 
 ## Main definitions
 
-* `QuadraticMap.specialOrthogonalGroupExtendOfIsCompl`: extension by the identity of `C`, as a
-  group homomorphism `SO(Q.restrict U) →* SO(Q)`.
-* `QuadraticMap.specialOrthogonalGroupEquivFixingSubgroup`: the isomorphism of `SO(Q.restrict U)`
-  with the pointwise fixer of `C` in `SO(Q)`.
+* {forward}`QuadraticMap.specialOrthogonalGroupExtendOfIsCompl`: extension by the identity of $`C`,
+  as a group homomorphism from $`\operatorname{SO}(Q|_U)` to $`\operatorname{SO}(Q)`.
+* {forward}`QuadraticMap.specialOrthogonalGroupEquivFixingSubgroup`: the isomorphism of
+  $`\operatorname{SO}(Q|_U)` with the pointwise fixer of $`C` in $`\operatorname{SO}(Q)`.
 
 ## Main results
 
-* `QuadraticMap.specialOrthogonalGroupExtendOfIsCompl_apply_add`: the extension acts as the
-  given transformation on `U` and as the identity on `C`.
-* `QuadraticMap.specialOrthogonalGroupExtendOfIsCompl_injective`: the extension is injective.
-* `QuadraticMap.mem_range_specialOrthogonalGroupExtendOfIsCompl_iff`: its image consists of the
-  transformations fixing `C` pointwise and mapping `U` into itself.
-* `QuadraticMap.range_specialOrthogonalGroupExtendOfIsCompl`: its image is the pointwise fixer of
-  `C` when the polar orthogonal complement of `C` lies in `U`.
+* {forward}`QuadraticMap.specialOrthogonalGroupExtendOfIsCompl_apply_add`: the extension acts as the
+  given transformation on $`U` and as the identity on $`C`.
+* {forward}`QuadraticMap.specialOrthogonalGroupExtendOfIsCompl_injective`: the extension is
+  injective.
+* {forward}`QuadraticMap.mem_range_specialOrthogonalGroupExtendOfIsCompl_iff`: its image consists of
+  the transformations fixing $`C` pointwise and mapping $`U` into itself.
+* {forward}`QuadraticMap.range_specialOrthogonalGroupExtendOfIsCompl`: its image is the pointwise
+  fixer of $`C` when the polar orthogonal complement of $`C` lies in $`U`.
 -/
 
 public section
@@ -54,11 +58,11 @@ noncomputable section
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M}
   {U C : Submodule R M} [Module.Free R U] [Module.Finite R U] [Module.Free R C] [Module.Finite R C]
 
-/-- Extend a special orthogonal transformation of `Q.restrict U` by the identity of a complement
-`C` of `U` that is orthogonal to `U` for the polar form. It is injective
-(`specialOrthogonalGroupExtendOfIsCompl_injective`), and its image is the pointwise fixer of `C`
-when `U` is the polar orthogonal complement of `C`
-(`range_specialOrthogonalGroupExtendOfIsCompl`). -/
+/-- Extend a special orthogonal transformation of {lean}`Q.restrict U` by the identity of a
+complement {lean}`C` of {lean}`U` that is orthogonal to {lean}`U` for the polar form. It is
+injective ({forward}`specialOrthogonalGroupExtendOfIsCompl_injective`), and its image is the
+pointwise fixer of {lean}`C` when {lean}`U` is the polar orthogonal complement of {lean}`C`
+({forward}`range_specialOrthogonalGroupExtendOfIsCompl`). -/
 def specialOrthogonalGroupExtendOfIsCompl (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0) :
     specialOrthogonalGroup (Q.restrict U) →* specialOrthogonalGroup Q :=
@@ -67,7 +71,7 @@ def specialOrthogonalGroupExtendOfIsCompl (h : IsCompl U C)
       (MonoidHom.inl (specialOrthogonalGroup (Q.restrict U))
         (specialOrthogonalGroup (Q.restrict C))))
 
-/-- The extension of `g` acts as `g` on `U` and as the identity on `C`. -/
+/-- The extension of {lean}`g` acts as {lean}`g` on {lean}`U` and as the identity on {lean}`C`. -/
 theorem specialOrthogonalGroupExtendOfIsCompl_apply_add (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0) (g : specialOrthogonalGroup (Q.restrict U))
     (u : U) (c : C) :
@@ -78,7 +82,7 @@ theorem specialOrthogonalGroupExtendOfIsCompl_apply_add (h : IsCompl U C)
       Submodule.coe_prodEquivOfIsCompl']
   simp [specialOrthogonalGroupExtendOfIsCompl, hsymm]
 
-/-- The extension of `g` acts as `g` on `U`. -/
+/-- The extension of {lean}`g` acts as {lean}`g` on {lean}`U`. -/
 @[simp]
 theorem specialOrthogonalGroupExtendOfIsCompl_apply_coe (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0) (g : specialOrthogonalGroup (Q.restrict U))
@@ -86,14 +90,14 @@ theorem specialOrthogonalGroupExtendOfIsCompl_apply_coe (h : IsCompl U C)
     (specialOrthogonalGroupExtendOfIsCompl h horth g : M ≃ₗ[R] M) u = ((g : U ≃ₗ[R] U) u : M) := by
   simpa using specialOrthogonalGroupExtendOfIsCompl_apply_add h horth g u 0
 
-/-- The extension of `g` fixes `C` pointwise. -/
+/-- The extension of {lean}`g` fixes {lean}`C` pointwise. -/
 theorem specialOrthogonalGroupExtendOfIsCompl_apply_of_mem (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0) (g : specialOrthogonalGroup (Q.restrict U))
     {c : M} (hc : c ∈ C) :
     (specialOrthogonalGroupExtendOfIsCompl h horth g : M ≃ₗ[R] M) c = c := by
   simpa using specialOrthogonalGroupExtendOfIsCompl_apply_add h horth g 0 ⟨c, hc⟩
 
-/-- Extension by the identity of `C` is injective. -/
+/-- Extension by the identity of {lean}`C` is injective. -/
 theorem specialOrthogonalGroupExtendOfIsCompl_injective (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0) :
     Function.Injective (specialOrthogonalGroupExtendOfIsCompl (Q := Q) h horth) := by
@@ -101,9 +105,9 @@ theorem specialOrthogonalGroupExtendOfIsCompl_injective (h : IsCompl U C)
   ext u
   simpa using congrArg (fun k : specialOrthogonalGroup Q ↦ (k : M ≃ₗ[R] M) u) hgg'
 
-/-- **The image of extension by the identity.** A special orthogonal transformation of `Q` is the
-extension of a special orthogonal transformation of `Q.restrict U` exactly when it fixes `C`
-pointwise and maps `U` into itself. -/
+/-- *The image of extension by the identity.* A special orthogonal transformation of {lean}`Q` is
+the extension of a special orthogonal transformation of {lean}`Q.restrict U` exactly when it fixes
+{lean}`C` pointwise and maps {lean}`U` into itself. -/
 theorem mem_range_specialOrthogonalGroupExtendOfIsCompl_iff (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0) {g : specialOrthogonalGroup Q} :
     g ∈ (specialOrthogonalGroupExtendOfIsCompl h horth).range ↔
@@ -152,10 +156,10 @@ theorem mem_range_specialOrthogonalGroupExtendOfIsCompl_iff (h : IsCompl U C)
     specialOrthogonalToOrthogonal_specialOrthogonalGroupProd, map_one]
   exact (congrArg (orthogonalGroupProd _ _) (Prod.ext (Subtype.ext (by simp)) hf₂.symm)).trans hf
 
-/-- **Special orthogonal groups of subspaces as pointwise fixers.** If `U` contains the polar
-orthogonal complement of `C`, the special orthogonal transformations of `Q` fixing `C` pointwise
-are exactly the extensions by the identity of `C` of the special orthogonal transformations of
-`Q.restrict U`. -/
+/-- *Special orthogonal groups of subspaces as pointwise fixers.* If {lean}`U` contains the polar
+orthogonal complement of {lean}`C`, the special orthogonal transformations of {lean}`Q` fixing
+{lean}`C` pointwise are exactly the extensions by the identity of {lean}`C` of the special
+orthogonal transformations of {lean}`Q.restrict U`. -/
 theorem range_specialOrthogonalGroupExtendOfIsCompl (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0)
     (hU : LinearMap.BilinForm.orthogonal Q.polarBilin C ≤ U) :
@@ -173,9 +177,10 @@ theorem range_specialOrthogonalGroupExtendOfIsCompl (h : IsCompl U C)
     polar_comm]
   exact horth u hu c hc
 
-/-- **Special orthogonal groups of subspaces as pointwise fixers.** If `M = U ⊕ C` with `U` the
-polar orthogonal complement of `C`, then `SO(Q.restrict U)` is isomorphic to the subgroup of
-`SO(Q)` fixing `C` pointwise, by extension by the identity of `C`. -/
+/-- *Special orthogonal groups of subspaces as pointwise fixers.* If $`M = U \oplus C` with
+{lean}`U` the polar orthogonal complement of {lean}`C`, then $`\operatorname{SO}` of the restriction
+of $`Q` to $`U` is isomorphic to the subgroup of $`\operatorname{SO}(Q)` fixing {lean}`C` pointwise,
+by extension by the identity of {lean}`C`. -/
 def specialOrthogonalGroupEquivFixingSubgroup (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0)
     (hU : LinearMap.BilinForm.orthogonal Q.polarBilin C ≤ U) :
@@ -184,7 +189,7 @@ def specialOrthogonalGroupEquivFixingSubgroup (h : IsCompl U C)
   (MonoidHom.ofInjective (specialOrthogonalGroupExtendOfIsCompl_injective h horth)).trans
     (MulEquiv.subgroupCongr (range_specialOrthogonalGroupExtendOfIsCompl h horth hU))
 
-/-- `specialOrthogonalGroupEquivFixingSubgroup` is extension by the identity of `C`. -/
+/-- {name}`specialOrthogonalGroupEquivFixingSubgroup` is extension by the identity of {lean}`C`. -/
 @[simp]
 theorem coe_specialOrthogonalGroupEquivFixingSubgroup_apply (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0)
@@ -194,7 +199,7 @@ theorem coe_specialOrthogonalGroupEquivFixingSubgroup_apply (h : IsCompl U C)
       specialOrthogonalGroupExtendOfIsCompl h horth g :=
   (rfl)
 
-/-- The inverse of `specialOrthogonalGroupEquivFixingSubgroup` restricts to `U`. -/
+/-- The inverse of {name}`specialOrthogonalGroupEquivFixingSubgroup` restricts to {lean}`U`. -/
 @[simp]
 theorem coe_specialOrthogonalGroupEquivFixingSubgroup_symm_apply (h : IsCompl U C)
     (horth : ∀ u ∈ U, ∀ c ∈ C, polar Q u c = 0)

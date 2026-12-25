@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an orthogonal map to an invariant submodule
 
-An orthogonal automorphism `g` of a quadratic module that maps a submodule `W` onto itself
-restricts to an orthogonal automorphism of `W` for the restricted form. Over a commutative ring in
-which `2` is invertible, the orthogonal complement of an invariant submodule is again invariant, so
-`g` also restricts to `W^⊥`; the case `W = K ∙ a` with `g a = a` is the restriction step of the
-dimension induction in the Cartan--Dieudonné theorem.
+An orthogonal automorphism $`g` of a quadratic module that maps a submodule $`W` onto itself
+restricts to an orthogonal automorphism of $`W` for the restricted form. Over a commutative ring in
+which $`2` is invertible, the orthogonal complement of an invariant submodule is again invariant, so
+$`g` also restricts to $`W^{\perp}`; the case $`W = K \cdot a` with $`g(a) = a` is the restriction
+step of the dimension induction in the Cartan--Dieudonné theorem.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.orthogonalGroup.restrict`: the restriction of an orthogonal map to a
-  submodule it maps onto itself, as an element of the orthogonal group of the restricted form.
+* {forward}`TauCeti.QuadraticMap.orthogonalGroup.restrict`: the restriction of an orthogonal map to
+  a submodule it maps onto itself, as an element of the orthogonal group of the restricted form.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.orthogonalGroup.coe_restrict_apply`: the restriction acts as the original
-  map.
-* `TauCeti.QuadraticMap.orthogonalGroup.restrict_one`, `restrict_mul`, `restrict_inv`: the
+* {forward}`TauCeti.QuadraticMap.orthogonalGroup.coe_restrict_apply`: the restriction acts as the
+  original map.
+* {forward}`TauCeti.QuadraticMap.orthogonalGroup.restrict_one`,
+  {forward (full := TauCeti.QuadraticMap.orthogonalGroup.restrict_mul)}`restrict_mul`,
+  {forward (full := TauCeti.QuadraticMap.orthogonalGroup.restrict_inv)}`restrict_inv`: the
   restriction respects the group operations.
-* `TauCeti.QuadraticMap.isIsometry_associated_of_mem_orthogonalGroup`: an orthogonal map is an
-  isometry of the associated bilinear form.
-* `TauCeti.QuadraticMap.associated_apply_of_mem_orthogonalGroup`: an orthogonal map preserves the
-  associated bilinear form.
-* `TauCeti.QuadraticMap.map_orthogonal_of_mem_orthogonalGroup`: an orthogonal map mapping `W` onto
-  itself maps the orthogonal complement of `W` onto itself.
-* `TauCeti.QuadraticMap.map_orthogonal_polarBilin_of_mem_orthogonalGroup`: the same for the polar
-  orthogonal complement, over any commutative ring.
+* {forward}`TauCeti.QuadraticMap.isIsometry_associated_of_mem_orthogonalGroup`: an orthogonal map is
+  an isometry of the associated bilinear form.
+* {forward}`TauCeti.QuadraticMap.associated_apply_of_mem_orthogonalGroup`: an orthogonal map
+  preserves the associated bilinear form.
+* {forward}`TauCeti.QuadraticMap.map_orthogonal_of_mem_orthogonalGroup`: an orthogonal map mapping
+  $`W` onto itself maps the orthogonal complement of $`W` onto itself.
+* {forward}`TauCeti.QuadraticMap.map_orthogonal_polarBilin_of_mem_orthogonalGroup`: the same for the
+  polar orthogonal complement, over any commutative ring.
 -/
 
 public section
@@ -50,8 +55,8 @@ section Restrict
 variable {R : Type u} {M : Type v} {N : Type w} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] {Q : QuadraticMap R M N} {W : Submodule R M}
 
-/-- The restriction of an orthogonal map `g` to a submodule `W` with `W.map g = W`, as an
-orthogonal map of the restricted form. -/
+/-- The restriction of an orthogonal map {lean}`g` to a submodule {lean}`W` with
+{lean}`W.map (g : M ≃ₗ[R] M).toLinearMap = W`, as an orthogonal map of the restricted form. -/
 def orthogonalGroup.restrict (g : orthogonalGroup Q) (hW : W.map (g : M ≃ₗ[R] M).toLinearMap = W) :
     orthogonalGroup (Q.restrict W) :=
   ⟨(g : M ≃ₗ[R] M).ofSubmodules W W hW,
@@ -92,8 +97,9 @@ section PolarOrthogonal
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   {Q : QuadraticForm R M} {g : M ≃ₗ[R] M}
 
-/-- An orthogonal map mapping `W` onto itself maps the polar orthogonal complement of `W` onto
-itself. Unlike `map_orthogonal_of_mem_orthogonalGroup`, this needs no inverse of `2`. -/
+/-- An orthogonal map mapping {lean}`W` onto itself maps the polar orthogonal complement of
+{lean}`W` onto itself. Unlike {forward}`map_orthogonal_of_mem_orthogonalGroup`, this needs no
+inverse of $`2`. -/
 theorem map_orthogonal_polarBilin_of_mem_orthogonalGroup (hg : g ∈ orthogonalGroup Q)
     {W : Submodule R M} (hW : W.map g.toLinearMap = W) :
     (LinearMap.BilinForm.orthogonal Q.polarBilin W).map g.toLinearMap =
@@ -120,7 +126,8 @@ theorem associated_apply_of_mem_orthogonalGroup (hg : g ∈ orthogonalGroup Q) (
     QuadraticMap.associated Q (g x) (g y) = QuadraticMap.associated Q x y :=
   BilinForm.isIsometry_iff.mp (isIsometry_associated_of_mem_orthogonalGroup hg) x y
 
-/-- An orthogonal map mapping `W` onto itself maps the orthogonal complement of `W` onto itself. -/
+/-- An orthogonal map mapping {lean}`W` onto itself maps the orthogonal complement of {lean}`W` onto
+itself. -/
 theorem map_orthogonal_of_mem_orthogonalGroup (hg : g ∈ orthogonalGroup Q) {W : Submodule R M}
     (hW : W.map g.toLinearMap = W) :
     (LinearMap.BilinForm.orthogonal (QuadraticMap.associated Q) W).map g.toLinearMap =

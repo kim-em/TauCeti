@@ -13,62 +13,74 @@ public import TauCeti.LinearAlgebra.Matrix.WongSequence
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.LinearAlgebra.End.Fitting.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass form of a regular matrix pencil
 
-A *Weierstrass form* of the pencil `λ B + A` of square matrices over a commutative ring, the
-pencil of the linear differential-algebraic equation `B u' + A u = d`, consists of invertible
-matrices `P`, `Q`, a splitting `n = r + q` of the indices, a block `C` and a nilpotent block `N`
-with
+A _Weierstrass form_ of the pencil $`\lambda B + A` of square matrices over a commutative ring, the
+pencil of the linear differential-algebraic equation $`B u' + A u = d`, consists of invertible
+matrices {forward (full := TauCeti.WeierstrassForm.P)}`P`,
+{forward (full := TauCeti.WeierstrassForm.Q)}`Q`, a splitting $`n = r + q` of the indices, a block
+{forward (full := TauCeti.WeierstrassForm.C)}`C` and a nilpotent block
+{forward (full := TauCeti.WeierstrassForm.N)}`N` with
 
-  `P B Q = diag (1, N)` and `P A Q = diag (C, 1)`.
+  $`P(B, Q) = \operatorname{diag}(1, N)` and $`P(A, Q) = \operatorname{diag}(C, 1)`.
 
-In these coordinates the equation splits into the ordinary differential equation `y' + C y = ·`
-and the algebraic part `N w' + w = ·`. Over a field, every regular pencil, one with
-`det (λ B + A) ≠ 0` for some `λ`, has a Weierstrass form: with `D = λ B + A` invertible, the
-Fitting decomposition of `D⁻¹ B` (`Module.End.exists_basis_toMatrix_eq_fromBlocks`) gives the two
-blocks, which are then normalized.
+In these coordinates the equation splits into the ordinary differential equation $`y' + C y = \cdot`
+and the algebraic part $`N w' + w = \cdot`. Over a field, every regular pencil, one with
+$`\det(\lambda B + A) \ne 0` for some $`\lambda`, has a Weierstrass form: with $`D = \lambda B + A`
+invertible, the Fitting decomposition of $`D^{-1} B`
+({name}`Module.End.exists_basis_toMatrix_eq_fromBlocks`) gives the two blocks, which are then
+normalized.
 
-Over a nontrivial coefficient ring, the size `q` of the nilpotent block is independent of the
-form. The nilpotency index of `N` is independent of the form even over the trivial ring.
-Following the Wong-sequence approach of Berger–Ilchmann–Trenn, in the coordinates of any
-Weierstrass form, the `k`-th term of the Wong sequence
-`𝒲₀ = 0`, `𝒲ₖ₊₁ = B⁻¹ (A 𝒲ₖ)` of the pencil (`Matrix.wongSequence`) is the kernel of `Nᵏ`,
-embedded by the columns of `Q` that belong to the nilpotent block. So the sequence, which is
-defined by `B` and `A` alone, becomes stationary exactly at the nilpotency index, and its union
-has rank `q` when the coefficient ring is nontrivial.
+Over a nontrivial coefficient ring, the size {forward (full := TauCeti.WeierstrassForm.q)}`q` of the
+nilpotent block is independent of the form. The nilpotency index of
+{forward (full := TauCeti.WeierstrassForm.N)}`N` is independent of the form even over the trivial
+ring. Following the Wong-sequence approach of Berger–Ilchmann–Trenn, in the coordinates of any
+Weierstrass form, the $`k`-th term of the Wong sequence $`\mathcal{W}_0 = 0`,
+$`\mathcal{W}_{k+1} = B^{-1}(A \mathcal{W}_k)` of the pencil ({name}`Matrix.wongSequence`) is the
+kernel of $`N^k`, embedded by the columns of {forward (full := TauCeti.WeierstrassForm.Q)}`Q` that
+belong to the nilpotent block. So the sequence, which is defined by $`B` and $`A` alone, becomes
+stationary exactly at the nilpotency index, and its union has rank
+{forward (full := TauCeti.WeierstrassForm.q)}`q` when the coefficient ring is nontrivial.
 
 ## Main definitions
 
-* `TauCeti.WeierstrassForm B A`: the data of a Weierstrass form of the pencil `λ B + A`.
-* `TauCeti.WeierstrassForm.transpose`: the Weierstrass form of the transposed pencil
-  `λ Bᵀ + Aᵀ` obtained by transposing everything.
+* {forward}`TauCeti.WeierstrassForm` of $`B` and $`A`: the data of a Weierstrass form of the pencil
+  $`\lambda B + A`.
+* {forward}`TauCeti.WeierstrassForm.transpose`: the Weierstrass form of the transposed pencil
+  $`\lambda B^T + A^T` obtained by transposing everything.
 
 ## Main results
 
-* `TauCeti.nonempty_weierstrassForm`: a regular pencil has a Weierstrass form.
-* `TauCeti.WeierstrassForm.wongSequence_eq`: the Wong sequence of the pencil in the coordinates
-  of a Weierstrass form.
-* `TauCeti.WeierstrassForm.nilpotencyClass_N`, `TauCeti.WeierstrassForm.q_eq_finrank`: the
-  nilpotency index of `N` and the size of the nilpotent block in terms of the Wong sequence.
-* `TauCeti.WeierstrassForm.q_eq_and_nilpotencyClass_eq`: any two Weierstrass forms of a pencil
-  over a nontrivial commutative ring have nilpotent blocks of the same size and the same
+* {forward}`TauCeti.nonempty_weierstrassForm`: a regular pencil has a Weierstrass form.
+* {forward}`TauCeti.WeierstrassForm.wongSequence_eq`: the Wong sequence of the pencil in the
+  coordinates of a Weierstrass form.
+* {forward}`TauCeti.WeierstrassForm.nilpotencyClass_N`,
+  {forward}`TauCeti.WeierstrassForm.q_eq_finrank`: the nilpotency index of
+  {forward (full := TauCeti.WeierstrassForm.N)}`N` and the size of the nilpotent block in terms of
+  the Wong sequence.
+* {forward}`TauCeti.WeierstrassForm.q_eq_and_nilpotencyClass_eq`: any two Weierstrass forms of a
+  pencil over a nontrivial commutative ring have nilpotent blocks of the same size and the same
   nilpotency index.
 
 ## References
 
-* E. Hairer, G. Wanner, *Solving Ordinary Differential Equations II*, 2nd ed., Springer, 1996,
+* E. Hairer, G. Wanner, _Solving Ordinary Differential Equations II_, 2nd ed., Springer, 1996,
   Theorem VII.1.1.
-* P. Kunkel, V. Mehrmann, *Differential-Algebraic Equations*, EMS, 2006, Theorem 2.1.7,
+* P. Kunkel, V. Mehrmann, _Differential-Algebraic Equations_, EMS, 2006, Theorem 2.1.7,
   Definition 2.1.9 and Lemma 2.1.10.
-* K.-T. Wong, *The eigenvalue problem `λ T x + S x`*, J. Differential Equations 16 (1974),
+* K.-T. Wong, _The eigenvalue problem $`\lambda T x + S x`_, J. Differential Equations 16 (1974),
   270–280.
-* T. Berger, A. Ilchmann, S. Trenn, *The quasi-Weierstraß form for regular matrix pencils*,
+* T. Berger, A. Ilchmann, S. Trenn, _The quasi-Weierstraß form for regular matrix pencils_,
   Linear Algebra Appl. 436 (2012), 4052–4069.
 
-The existence proof is adapted from `NASC.exists_weierstrassDecomposition` in
-`NASC/StiffAndGeometric/StiffEquations.lean` of lean-NASC (https://github.com/bjbraams/lean-NASC).
+The existence proof is adapted from the source's Weierstrass decomposition theorem in
+[NASC/StiffAndGeometric/StiffEquations.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/StiffAndGeometric/StiffEquations.lean)
+of lean-NASC (https://github.com/bjbraams/lean-NASC).
 -/
 
 public section
@@ -81,9 +93,11 @@ namespace TauCeti
 
 variable {K : Type*} {n : ℕ}
 
-/-- A *Weierstrass form* of the pencil `λ B + A`, the pencil of `B u' + A u = d`: invertible `P`,
-`Q` and a splitting `n = r + q` of the indices with `P B Q = diag (1, N)` and
-`P A Q = diag (C, 1)`, `N` nilpotent. -/
+/-- A _Weierstrass form_ of the pencil $`\lambda B + A`, the pencil of $`B u' + A u = d`: invertible
+{forward (full := TauCeti.WeierstrassForm.P)}`P`, {forward (full := TauCeti.WeierstrassForm.Q)}`Q`
+and a splitting $`n = r + q` of the indices with $`P(B, Q) = \operatorname{diag}(1, N)` and
+$`P(A, Q) = \operatorname{diag}(C, 1)`, {forward (full := TauCeti.WeierstrassForm.N)}`N` nilpotent.
+-/
 structure WeierstrassForm [CommRing K] (B A : Matrix (Fin n) (Fin n) K) where
   /-- The size of the differential block. -/
   r : ℕ
@@ -105,13 +119,13 @@ structure WeierstrassForm [CommRing K] (B A : Matrix (Fin n) (Fin n) K) where
   isUnit_det_Q : IsUnit Q.det
   /-- The algebraic block is nilpotent. -/
   isNilpotent_N : IsNilpotent N
-  /-- The transformed leading matrix is `diag (1, N)`. -/
+  /-- The transformed leading matrix is $`\operatorname{diag}(1, N)`. -/
   eq_B : P * B * Q = reindex e e (fromBlocks 1 0 0 N)
-  /-- The transformed matrix `A` is `diag (C, 1)`. -/
+  /-- The transformed matrix {lean}`A` is $`\operatorname{diag}(C, 1)`. -/
   eq_A : P * A * Q = reindex e e (fromBlocks C 0 0 1)
 
-/-- **Existence of the Weierstrass form**: a regular pencil, one with `det (λ B + A) ≠ 0` for
-some `λ`, has a Weierstrass form. -/
+/-- *Existence of the Weierstrass form*: a regular pencil, one with $`\det(\lambda B + A) \ne 0` for
+some $`\lambda`, has a Weierstrass form. -/
 theorem nonempty_weierstrassForm [Field K] {B A : Matrix (Fin n) (Fin n) K}
     (hreg : ∃ lam : K, (lam • B + A).det ≠ 0) : Nonempty (WeierstrassForm B A) := by
   classical
@@ -159,8 +173,9 @@ namespace WeierstrassForm
 
 variable [CommRing K] {B A : Matrix (Fin n) (Fin n) K} (W : WeierstrassForm B A)
 
-/-- The *transposed Weierstrass form*: a Weierstrass form of `λ B + A` gives one of the transposed
-pencil `λ Bᵀ + Aᵀ`, with transformations `Qᵀ`, `Pᵀ` and blocks `Cᵀ`, `Nᵀ`. -/
+/-- The _transposed Weierstrass form_: a Weierstrass form of $`\lambda B + A` gives one of the
+transposed pencil $`\lambda B^T + A^T`, with transformations $`Q^T`, $`P^T` and blocks $`C^T`,
+$`N^T`. -/
 @[expose, simps]
 def transpose : WeierstrassForm Bᵀ Aᵀ where
   r := W.r
@@ -180,27 +195,28 @@ def transpose : WeierstrassForm Bᵀ Aᵀ where
 
 /-! ### The pencil in the coordinates of a Weierstrass form
 
-A vector of `Fin n → K` is written `Q (y ⊕ w)`, with `y` in the differential block and `w` in the
-nilpotent block: in Lean, `W.Q *ᵥ (Sum.elim y w ∘ W.e.symm)`. -/
+A vector of {forward_lean}`Fin n → K` is written $`Q (y \oplus w)`, with $`y` in the differential
+block and $`w` in the nilpotent block: in Lean,
+{lean}`fun (y : Fin W.r → K) (w : Fin W.q → K) => W.Q *ᵥ (Sum.elim y w ∘ W.e.symm)`. -/
 
-/-- In the coordinates of a Weierstrass form, `B` acts as `diag (1, N)`:
-`P B Q (y ⊕ w) = y ⊕ N w`. -/
+/-- In the coordinates of a Weierstrass form, {lean}`B` acts as $`\operatorname{diag}(1, N)`:
+$`P B Q (y \oplus w) = y \oplus N w`. -/
 theorem mulVec_B_mulVec_Q (y : Fin W.r → K) (w : Fin W.q → K) :
     W.P *ᵥ B *ᵥ W.Q *ᵥ (Sum.elim y w ∘ W.e.symm) = Sum.elim y (W.N *ᵥ w) ∘ W.e.symm := by
   rw [mulVec_mulVec, mulVec_mulVec, W.eq_B, reindex_apply, submatrix_mulVec_equiv,
     fromBlocks_mulVec]
   simp [Function.comp_assoc]
 
-/-- In the coordinates of a Weierstrass form, `A` acts as `diag (C, 1)`:
-`P A Q (y ⊕ w) = C y ⊕ w`. -/
+/-- In the coordinates of a Weierstrass form, {lean}`A` acts as $`\operatorname{diag}(C, 1)`:
+$`P A Q (y \oplus w) = C y \oplus w`. -/
 theorem mulVec_A_mulVec_Q (y : Fin W.r → K) (w : Fin W.q → K) :
     W.P *ᵥ A *ᵥ W.Q *ᵥ (Sum.elim y w ∘ W.e.symm) = Sum.elim (W.C *ᵥ y) w ∘ W.e.symm := by
   rw [mulVec_mulVec, mulVec_mulVec, W.eq_A, reindex_apply, submatrix_mulVec_equiv,
     fromBlocks_mulVec]
   simp [Function.comp_assoc]
 
-/-- In the coordinates of a Weierstrass form, `B Q (y ⊕ w) = A Q (y' ⊕ w')` exactly when
-`y = C y'` and `N w = w'`. -/
+/-- In the coordinates of a Weierstrass form, $`B Q (y \oplus w) = A Q (y' \oplus w')` exactly when
+$`y = C y'` and $`N w = w'`. -/
 theorem B_mulVec_eq_A_mulVec_iff {y y' : Fin W.r → K} {w w' : Fin W.q → K} :
     B *ᵥ W.Q *ᵥ (Sum.elim y w ∘ W.e.symm) = A *ᵥ W.Q *ᵥ (Sum.elim y' w' ∘ W.e.symm) ↔
       y = W.C *ᵥ y' ∧ W.N *ᵥ w = w' := by
@@ -209,16 +225,16 @@ theorem B_mulVec_eq_A_mulVec_iff {y y' : Fin W.r → K} {w w' : Fin W.q → K} :
   rw [← hP.eq_iff, mulVec_B_mulVec_Q, mulVec_A_mulVec_Q,
     W.e.symm.surjective.injective_comp_right.eq_iff, Sum.elim_eq_iff]
 
-/-- Every vector has coordinates with respect to a Weierstrass form: it is `Q (y ⊕ w)` for some
-`y` in the differential block and `w` in the nilpotent block. -/
+/-- Every vector has coordinates with respect to a Weierstrass form: it is $`Q (y \oplus w)` for
+some $`y` in the differential block and $`w` in the nilpotent block. -/
 theorem exists_eq_Q_mulVec (x : Fin n → K) :
     ∃ (y : Fin W.r → K) (w : Fin W.q → K), x = W.Q *ᵥ (Sum.elim y w ∘ W.e.symm) := by
   refine ⟨(W.Q⁻¹ *ᵥ x) ∘ W.e ∘ Sum.inl, (W.Q⁻¹ *ᵥ x) ∘ W.e ∘ Sum.inr, ?_⟩
   rw [← Function.comp_assoc, ← Function.comp_assoc, Sum.elim_comp_inl_inr]
   simp [Function.comp_assoc, mulVec_mulVec, mul_nonsing_inv _ W.isUnit_det_Q]
 
-/-- The columns of `Q` that belong to the nilpotent block, as a matrix, send `w` to
-`Q (0 ⊕ w)`. -/
+/-- The columns of {name}`Q` that belong to the nilpotent block, as a matrix, send {lean}`w` to
+$`Q (0 \oplus w)`. -/
 theorem submatrix_Q_mulVec (w : Fin W.q → K) :
     W.Q.submatrix id (W.e ∘ Sum.inr) *ᵥ w = W.Q *ᵥ (Sum.elim 0 w ∘ W.e.symm) := by
   ext i
@@ -226,8 +242,8 @@ theorem submatrix_Q_mulVec (w : Fin W.q → K) :
   rw [← W.e.sum_comp, Fintype.sum_sum_type]
   simp
 
-/-- The columns of `Q` that belong to the nilpotent block are linearly independent: the map
-`w ↦ Q (0 ⊕ w)` is injective. -/
+/-- The columns of {name}`Q` that belong to the nilpotent block are linearly independent: the map
+$`w \mapsto Q (0 \oplus w)` is injective. -/
 theorem mulVec_submatrix_Q_injective :
     Function.Injective (W.Q.submatrix id (W.e ∘ Sum.inr)).mulVec := by
   intro w w' h
@@ -239,9 +255,9 @@ theorem mulVec_submatrix_Q_injective :
 
 /-! ### Invariance of the nilpotent block -/
 
-/-- **The Wong sequence in the coordinates of a Weierstrass form**: its `k`-th term is the kernel
-of `Nᵏ`, embedded by the columns of `Q` that belong to the nilpotent block:
-`𝒲ₖ = {Q (0 ⊕ w) | Nᵏ w = 0}`. -/
+/-- *The Wong sequence in the coordinates of a Weierstrass form*: its {lean}`k`-th term is the
+kernel of $`N^k`, embedded by the columns of {name}`Q` that belong to the nilpotent block:
+$`\mathcal{W}_k = \{Q(0 \oplus w) \mid N^k w = 0\}`. -/
 theorem wongSequence_eq (k : ℕ) :
     wongSequence B A k =
       (LinearMap.ker (W.N ^ k).mulVecLin).map (W.Q.submatrix id (W.e ∘ Sum.inr)).mulVecLin := by
@@ -260,7 +276,7 @@ theorem wongSequence_eq (k : ℕ) :
       exact ⟨_, ⟨W.N *ᵥ w, hw, rfl⟩, (W.B_mulVec_eq_A_mulVec_iff.mpr ⟨by simp, rfl⟩).symm⟩
 
 /-- The union of the Wong sequence of a pencil is the space of the nilpotent block of any of its
-Weierstrass forms: the span of the columns of `Q` that belong to that block. -/
+Weierstrass forms: the span of the columns of {name}`Q` that belong to that block. -/
 theorem iSup_wongSequence :
     ⨆ k, wongSequence B A k = LinearMap.range (W.Q.submatrix id (W.e ∘ Sum.inr)).mulVecLin := by
   refine le_antisymm (iSup_le fun k ↦ ?_) ?_
@@ -270,7 +286,7 @@ theorem iSup_wongSequence :
     refine le_iSup_of_le k ?_
     rw [W.wongSequence_eq, hk, mulVecLin_zero, LinearMap.ker_zero, Submodule.map_top]
 
-/-- `Nᵏ = 0` exactly when the Wong sequence of the pencil has reached its union at `k`. -/
+/-- $`N^k = 0` exactly when the Wong sequence of the pencil has reached its union at {lean}`k`. -/
 theorem N_pow_eq_zero_iff (k : ℕ) :
     W.N ^ k = 0 ↔ wongSequence B A k = ⨆ j, wongSequence B A j := by
   rw [W.iSup_wongSequence, W.wongSequence_eq, LinearMap.range_eq_map,
@@ -291,7 +307,7 @@ theorem q_eq_finrank [Nontrivial K] :
   rw [W.iSup_wongSequence, LinearMap.finrank_range_of_inj W.mulVec_submatrix_Q_injective,
     Module.finrank_fin_fun]
 
-/-- **Invariance of the Weierstrass form**: any two Weierstrass forms of a pencil over a
+/-- *Invariance of the Weierstrass form*: any two Weierstrass forms of a pencil over a
 nontrivial commutative ring have nilpotent blocks of the same size and of the same nilpotency
 index. -/
 theorem q_eq_and_nilpotencyClass_eq [Nontrivial K] (W W' : WeierstrassForm B A) :

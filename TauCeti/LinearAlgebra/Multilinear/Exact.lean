@@ -8,30 +8,37 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of composition with multilinear maps
 
-Postcomposition `φ ↦ f ∘ φ` with a linear map `f : N₁ →ₗ[R] N₂` sends multilinear maps
-`(Π i, M i) →ₘₗ[R] N₁` to multilinear maps `(Π i, M i) →ₘₗ[R] N₂`. Through
-`PiTensorProduct.lift`, these are the linear maps out of `⨂[R] i, M i`, and postcomposition is the
-covariant functor `Hom(⨂[R] i, M i, -)`. This file records its exactness properties:
+Postcomposition $`\varphi \mapsto f \circ \varphi` with a linear map $`f` from $`N_1` to $`N_2` over
+$`R` sends multilinear maps over $`R` from $`\prod_i M_i` to $`N_1` to multilinear maps over
+$`R` from $`\prod_i M_i` to $`N_2`. Through {name}`PiTensorProduct.lift`, these are the linear
+maps out of $`\bigotimes[R] i, M i`, and postcomposition is the covariant functor
+$`\operatorname{Hom}(\bigotimes[R] i, M i, -)`. This file records its exactness properties:
 
-* it is left exact: an exact sequence `0 → N₁ → N₂ → N₃` gives an exact sequence
-  `0 → ((Π i, M i) →ₘₗ[R] N₁) → ((Π i, M i) →ₘₗ[R] N₂) → ((Π i, M i) →ₘₗ[R] N₃)`;
-* it preserves surjections when `⨂[R] i, M i` is a projective `R`-module.
+* it is left exact: an exact sequence $`0 \to N_1 \to N_2 \to N_3` gives an exact sequence
+  $`0 \to L_1 \to L_2 \to L_3`, where $`L_j` is the module of $`R`-multilinear maps from
+  $`\prod_i M_i` to $`N_j`;
+* it preserves surjections when $`\bigotimes[R] i, M i` is a projective $`R`-module.
 
-These are the facts making the Hochschild cochains `Aⁿ →ₘₗ[k] M` exact in the coefficients `M`.
+These are the facts making the Hochschild cochains (the $`k`-multilinear maps from $`A^n` to $`M`)
+exact in the coefficients $`M`.
 
 ## Main results
 
-* `LinearMap.compMultilinearMapₗ_comp_compMultilinearMapₗ_eq_zero`: postcomposition sends a
-  composite `g ∘ f = 0` to a zero composite.
-* `LinearMap.compMultilinearMap_injective`: postcomposition with an injective linear map is
+* {forward}`LinearMap.compMultilinearMapₗ_comp_compMultilinearMapₗ_eq_zero`: postcomposition sends a
+  composite $`g \circ f = 0` to a zero composite.
+* {forward}`LinearMap.compMultilinearMap_injective`: postcomposition with an injective linear map is
   injective.
-* `LinearMap.exact_compMultilinearMap`: postcomposition preserves exactness of `0 → N₁ → N₂ → N₃`.
-* `LinearMap.compMultilinearMap_surjective`: postcomposition with a surjective linear map is
-  surjective when `⨂[R] i, M i` is projective.
+* {forward}`LinearMap.exact_compMultilinearMap`: postcomposition preserves exactness of
+  $`0 \to N_1 \to N_2 \to N_3`.
+* {forward}`LinearMap.compMultilinearMap_surjective`: postcomposition with a surjective linear map
+  is surjective when $`\bigotimes[R] i, M i` is projective.
 -/
 
 public section
@@ -47,13 +54,15 @@ theorem compMultilinearMap_injective (hf : Function.Injective f) :
     Function.Injective (f.compMultilinearMap : ((Π i, M i) →ₘₗ[R] N₁) → (Π i, M i) →ₘₗ[R] N₂) :=
   fun _ _ h ↦ MultilinearMap.ext fun m ↦ hf (MultilinearMap.congr_fun h m)
 
-/-- If `g ∘ f = 0`, then postcomposing a multilinear map with `f` and then with `g` gives `0`. -/
+/-- If $`g \circ f = 0`, then postcomposing a multilinear map with {lean}`f` and then with {lean}`g`
+gives $`0`. -/
 theorem compMultilinearMapₗ_comp_compMultilinearMapₗ_eq_zero (hfg : g ∘ₗ f = 0) :
     g.compMultilinearMapₗ R ∘ₗ (f.compMultilinearMapₗ R : ((Π i, M i) →ₘₗ[R] N₁) →ₗ[R] _) = 0 :=
   LinearMap.ext fun φ ↦ MultilinearMap.ext fun m ↦ LinearMap.congr_fun hfg (φ m)
 
-/-- Postcomposition of multilinear maps is left exact: if `0 → N₁ → N₂ → N₃` is exact, then so is
-`0 → ((Π i, M i) →ₘₗ[R] N₁) → ((Π i, M i) →ₘₗ[R] N₂) → ((Π i, M i) →ₘₗ[R] N₃)`. -/
+/-- Postcomposition of multilinear maps is left exact: if $`0 \to N_1 \to N_2 \to N_3` is exact,
+then so is $`0 \to L_1 \to L_2 \to L_3`, where $`L_1`, $`L_2` and $`L_3` are
+{lean}`(Π i, M i) →ₘₗ[R] N₁`, {lean}`(Π i, M i) →ₘₗ[R] N₂` and {lean}`(Π i, M i) →ₘₗ[R] N₃`. -/
 theorem exact_compMultilinearMap (hf : Function.Injective f) (hfg : Function.Exact f g) :
     Function.Exact (f.compMultilinearMap : ((Π i, M i) →ₘₗ[R] N₁) → (Π i, M i) →ₘₗ[R] N₂)
       g.compMultilinearMap := by
@@ -68,8 +77,9 @@ theorem exact_compMultilinearMap (hf : Function.Injective f) (hfg : Function.Exa
   · rintro ⟨ψ, rfl⟩
     exact MultilinearMap.ext fun m ↦ hfg.apply_apply_eq_zero (ψ m)
 
-/-- If `⨂[R] i, M i` is a projective `R`-module, postcomposition of multilinear maps with a
-surjective linear map is surjective: a multilinear map into `N₃` lifts along `g`. -/
+/-- If $`\bigotimes[R] i, M i` is a projective {lean}`R`-module, postcomposition of multilinear maps
+with a surjective linear map is surjective: a multilinear map into {lean}`N₃` lifts along {lean}`g`.
+-/
 theorem compMultilinearMap_surjective [Module.Projective R (PiTensorProduct R M)]
     (hg : Function.Surjective g) :
     Function.Surjective (g.compMultilinearMap : ((Π i, M i) →ₘₗ[R] N₂) → (Π i, M i) →ₘₗ[R] N₃) :=

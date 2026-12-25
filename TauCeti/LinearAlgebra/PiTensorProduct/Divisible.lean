@@ -8,34 +8,38 @@ module
 public import Mathlib.LinearAlgebra.PiTensorProduct.Generators
 public import TauCeti.LinearAlgebra.TensorProduct.Divisible
 import TauCeti.Algebra.Module.LinearMap.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility in multiple tensor products
 
-Let `R` be a commutative ring, `r : R`, and `M : ι → Type*` a family of `R`-modules. This file
-shows:
+Let $`R` be a commutative ring, $`r : R`, and $`M : \iota \to \operatorname{Type}` a family of
+$`R`-modules. This file shows:
 
-* if multiplication by `r` is surjective on one factor `M i₀`, it is surjective on
-  `⨂[R] i, M i`;
-* if multiplication by `r` is surjective on two distinct factors `M i₀` and `M i₁`, it is
-  bijective on `⨂[R] i, M i`, whether or not the factors have `r`-torsion.
+* if multiplication by $`r` is surjective on one factor $`M i_0`, it is surjective on
+  $`\bigotimes[R] i, M i`;
+* if multiplication by $`r` is surjective on two distinct factors $`M i_0` and $`M i_1`, it is
+  bijective on $`\bigotimes[R] i, M i`, whether or not the factors have $`r`-torsion.
 
 The second statement reduces to the case of two factors through the splitting
-`⨂[R] i, M i ≃ (⨂[R] i : {i₀}ᶜ, M i) ⊗[R] M i₀`. For `R = ℤ` and the constant family on the
-multiplicative group of an algebraically closed field, it says that the tensor powers
-`⨂[ℤ]^n (Additive Fˣ)` are uniquely divisible for `n ≥ 2`. Degree one is genuinely excluded:
-`Additive Fˣ` itself is divisible but has torsion, the roots of unity.
+$`\bigotimes_{R,\, i} M_i \simeq \left(\bigotimes_{R,\, i \in \{i_0\}^c} M_i\right) \otimes_R M_{i_0}`.
+For $`R = \mathbb{Z}` and the constant family on the multiplicative group of an algebraically closed
+field, it says that the tensor powers $`\bigotimes_{\mathbb{Z}}^n \operatorname{Additive}(F^\times)`
+are uniquely divisible for $`n \ge 2`. Degree one is genuinely excluded:
+$`\operatorname{Additive}(F^\times)` itself is divisible but has torsion, the roots of unity.
 
 ## Main results
 
-* `PiTensorProduct.surjective_smul_of_surjective`: one `r`-divisible factor makes the tensor
-  product `r`-divisible.
-* `PiTensorProduct.isSMulRegular_of_surjective_smul`: two `r`-divisible factors make
-  multiplication by `r` injective on the tensor product.
+* {forward}`PiTensorProduct.surjective_smul_of_surjective`: one $`r`-divisible factor makes the
+  tensor product $`r`-divisible.
+* {forward}`PiTensorProduct.isSMulRegular_of_surjective_smul`: two $`r`-divisible factors make
+  multiplication by $`r` injective on the tensor product.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Proposition 6.4.1 and Exercise 7.3.
 -/
 
@@ -47,8 +51,8 @@ namespace PiTensorProduct
 
 variable {R ι : Type*} {M : ι → Type*} {r : R}
 
-/-- If multiplication by `r` is surjective on one factor `M i₀`, it is surjective on the tensor
-product `⨂[R] i, M i`. -/
+/-- If multiplication by {lean}`r` is surjective on one factor {lean}`M i₀`, it is surjective on the
+tensor product {lean}`⨂[R] i, M i`. -/
 theorem surjective_smul_of_surjective [CommSemiring R] [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (i₀ : ι) (h : Function.Surjective fun m : M i₀ ↦ r • m) :
     Function.Surjective fun x : ⨂[R] i, M i ↦ r • x := by
@@ -64,9 +68,10 @@ theorem surjective_smul_of_surjective [CommSemiring R] [∀ i, AddCommMonoid (M 
   rw [hm, Function.update_eq_self, RingHom.id_apply] at key
   rw [DistribSMul.toLinearMap_apply, ← key]
 
-/-- If multiplication by `r` is surjective on two distinct factors `M i₀` and `M i₁`, it is
-injective on the tensor product `⨂[R] i, M i`. Together with
-`PiTensorProduct.surjective_smul_of_surjective`, multiplication by `r` is then bijective. -/
+/-- If multiplication by {lean}`r` is surjective on two distinct factors {lean}`M i₀` and
+{lean}`M i₁`, it is injective on the tensor product {lean}`⨂[R] i, M i`. Together with
+{name}`PiTensorProduct.surjective_smul_of_surjective`, multiplication by {lean}`r` is then
+bijective. -/
 theorem isSMulRegular_of_surjective_smul [CommRing R] [∀ i, AddCommGroup (M i)]
     [∀ i, Module R (M i)] {i₀ i₁ : ι} (h : i₀ ≠ i₁)
     (h₀ : Function.Surjective fun m : M i₀ ↦ r • m)

@@ -8,45 +8,48 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally isotropic subspaces and the Witt index
 
-A subspace `W` of a quadratic space `(V, Q)` is *totally isotropic*
-(`QuadraticMap.IsTotallyIsotropic`) when `Q` vanishes on every vector of `W`. Over a field in
-which `2` is invertible, every maximal totally isotropic subspace of a regular finite-dimensional
-quadratic space has dimension equal to the Witt index of `Q` (Lam I.4.4). The Witt index,
-defined by `TauCeti.RegularFormClass.wittIndex` as the number of hyperbolic planes in the Witt
-decomposition `Q ≅ m × ℍ ⊥ Q_a`, is therefore intrinsic to the quadratic space: it is the common
-dimension of its maximal totally isotropic subspaces, and the largest dimension of a totally
-isotropic subspace.
+A subspace $`W` of a quadratic space $`(V, Q)` is _totally isotropic_
+({name}`QuadraticMap.IsTotallyIsotropic`) when $`Q` vanishes on every vector of $`W`. Over a field
+in which $`2` is invertible, every maximal totally isotropic subspace of a regular
+finite-dimensional quadratic space has dimension equal to the Witt index of $`Q` (Lam I.4.4). The
+Witt index, defined by {name}`TauCeti.RegularFormClass.wittIndex` as the number of hyperbolic planes
+in the Witt decomposition $`Q \cong m \times \mathbb{H} \bot Q_a`, is therefore intrinsic to the
+quadratic space: it is the common dimension of its maximal totally isotropic subspaces, and the
+largest dimension of a totally isotropic subspace.
 
 ## Main results
 
-* `QuadraticForm.finrank_eq_wittIndex_of_maximal`: **Lam I.4.4**, a maximal totally isotropic
+* {forward}`QuadraticForm.finrank_eq_wittIndex_of_maximal`: *Lam I.4.4*, a maximal totally isotropic
   subspace of a regular space has dimension the Witt index.
-* `QuadraticMap.IsTotallyIsotropic.finrank_le_wittIndex`: every totally isotropic subspace of a
-  regular space has dimension at most the Witt index.
-* `QuadraticMap.IsTotallyIsotropic.exists_le_finrank_eq_wittIndex`: every totally isotropic
+* {forward}`QuadraticMap.IsTotallyIsotropic.finrank_le_wittIndex`: every totally isotropic subspace
+  of a regular space has dimension at most the Witt index.
+* {forward}`QuadraticMap.IsTotallyIsotropic.exists_le_finrank_eq_wittIndex`: every totally isotropic
   subspace of a regular space lies in one whose dimension is the Witt index.
-* `QuadraticMap.Nondegenerate.exists_isTotallyIsotropic_finrank_eq_iff_le_wittIndex`: a regular
-  space has a totally isotropic subspace of dimension `k` exactly when `k` is at most the Witt
-  index.
-* `QuadraticMap.IsTotallyIsotropic.formClass_eq_nsmul_hyperbolicClass`: a regular space with a
-  totally isotropic subspace of half its dimension is a sum of hyperbolic planes.
-* `QuadraticForm.maximal_isTotallyIsotropic_iff`: a totally isotropic subspace of a regular space
-  is maximal exactly when its dimension is the Witt index.
+* {forward}`QuadraticMap.Nondegenerate.exists_isTotallyIsotropic_finrank_eq_iff_le_wittIndex`: a
+  regular space has a totally isotropic subspace of dimension $`k` exactly when $`k` is at most the
+  Witt index.
+* {forward}`QuadraticMap.IsTotallyIsotropic.formClass_eq_nsmul_hyperbolicClass`: a regular space
+  with a totally isotropic subspace of half its dimension is a sum of hyperbolic planes.
+* {forward}`QuadraticForm.maximal_isTotallyIsotropic_iff`: a totally isotropic subspace of a regular
+  space is maximal exactly when its dimension is the Witt index.
 
 ## Implementation notes
 
-The comparison goes by induction on the dimension. A nonzero vector `w` of a maximal totally
-isotropic subspace `W` has an isotropic partner `f` with `polar Q w f = 1`. The span of `w` and
-`f` is a hyperbolic plane, its orthogonal complement `U` has Witt index one less, and `W ∩ U` is a
-maximal totally isotropic subspace of `U` of dimension one less.
+The comparison goes by induction on the dimension. A nonzero vector $`w` of a maximal totally
+isotropic subspace $`W` has an isotropic partner $`f` with $`\operatorname{polar}(Q, w, f) = 1`. The
+span of $`w` and $`f` is a hyperbolic plane, its orthogonal complement $`U` has Witt index one less,
+and $`W \cap U` is a maximal totally isotropic subspace of $`U` of dimension one less.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §4.
 -/
 
 public section
@@ -63,16 +66,17 @@ variable {K : Type u} [Field K]
 
 /-! ### Splitting a hyperbolic pair off a totally isotropic subspace
 
-Throughout, `w ∈ W` lies in a totally isotropic subspace `W` and `f` satisfies `polar Q w f = 1`.
-Write `U` for the orthogonal complement of the span of `w` and `f`. Then `W` is the direct sum of
-the line through `w` and `W ∩ U`, and `W ∩ U` is maximal in `U` when `W` is maximal in `V`. -/
+Throughout, $`w \in W` lies in a totally isotropic subspace $`W` and $`f` satisfies
+$`\operatorname{polar}(Q, w, f) = 1`. Write $`U` for the orthogonal complement of the span of $`w`
+and $`f`. Then $`W` is the direct sum of the line through $`w` and $`W \cap U`, and $`W \cap U` is
+maximal in $`U` when $`W` is maximal in $`V`. -/
 
 section HyperbolicPair
 
 variable {V : Type v} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
   {W : Submodule K V} {w f : V}
 
-/-- Subtracting `polar Q f v • w` moves `v ∈ W` into `U`. -/
+/-- Subtracting {lean}`polar Q f v • w` moves $`v \in W` into $`U`. -/
 private theorem sub_polar_smul_mem_orthogonal_span_pair (hTI : Q.IsTotallyIsotropic W)
     (hwW : w ∈ W) (hwf : polar Q w f = 1) {v : V} (hv : v ∈ W) :
     v - polar Q f v • w ∈
@@ -80,8 +84,8 @@ private theorem sub_polar_smul_mem_orthogonal_span_pair (hTI : Q.IsTotallyIsotro
   simp [LinearMap.BilinForm.orthogonal, polar_sub_right, polar_smul_right, polar_self,
     hTI.apply_eq_zero hwW, hTI.polar_eq_zero hwW hv, polar_comm Q f w, hwf]
 
-/-- The vectors of `W` orthogonal to `w` and `f` form, inside `U`, a subspace of dimension one
-less than `W`. -/
+/-- The vectors of {lean}`W` orthogonal to {lean}`w` and {lean}`f` form, inside $`U`, a subspace of
+dimension one less than {lean}`W`. -/
 private theorem finrank_comap_orthogonal_span_pair_add_one [FiniteDimensional K V]
     (hTI : Q.IsTotallyIsotropic W) (hwW : w ∈ W) (hwf : polar Q w f = 1) :
     finrank K (W.comap
@@ -112,8 +116,8 @@ private theorem finrank_comap_orthogonal_span_pair_add_one [FiniteDimensional K 
     ← Submodule.map_comap_subtype, Submodule.finrank_map_subtype_eq] at h
   rw [h, add_comm]
 
-/-- If `W` is maximal totally isotropic in `V`, then the vectors of `W` orthogonal to `w` and `f`
-form a maximal totally isotropic subspace of `U`. -/
+/-- If {lean}`W` is maximal totally isotropic in {lean}`V`, then the vectors of {lean}`W` orthogonal
+to {lean}`w` and {lean}`f` form a maximal totally isotropic subspace of $`U`. -/
 private theorem maximal_comap_orthogonal_span_pair (hW : Maximal Q.IsTotallyIsotropic W)
     (hwW : w ∈ W) (hwf : polar Q w f = 1) :
     Maximal (Q.restrict
@@ -145,7 +149,7 @@ private theorem maximal_comap_orthogonal_span_pair (hW : Maximal Q.IsTotallyIsot
 
 end HyperbolicPair
 
-/-- **Lam I.4.4**, by induction on the dimension `n` of the space. -/
+/-- *Lam I.4.4*, by induction on the dimension {lean}`n` of the space. -/
 private theorem finrank_eq_wittIndex_of_maximal_aux [Invertible (2 : K)] (n : ℕ) :
     ∀ {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
       (Q : QuadraticForm K V) (hQ : Q.Nondegenerate), finrank K V = n →
@@ -185,7 +189,7 @@ universe u v
 variable {K : Type u} [Field K] [Invertible (2 : K)] {V : Type v} [AddCommGroup V] [Module K V]
   [FiniteDimensional K V]
 
-/-- **Lam I.4.4.** Every maximal totally isotropic subspace of a regular finite-dimensional
+/-- *Lam I.4.4.* Every maximal totally isotropic subspace of a regular finite-dimensional
 quadratic space has dimension the Witt index of the form. -/
 theorem finrank_eq_wittIndex_of_maximal (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     {W : Submodule K V} (hW : Maximal Q.IsTotallyIsotropic W) :
@@ -220,8 +224,8 @@ theorem IsTotallyIsotropic.finrank_le_wittIndex (hQ : Q.Nondegenerate)
   obtain ⟨W', hle, -, hW'⟩ := hW.exists_le_finrank_eq_wittIndex hQ
   exact hW' ▸ Submodule.finrank_mono hle
 
-/-- A regular finite-dimensional quadratic space has a totally isotropic subspace of dimension `k`
-exactly when `k` is at most the Witt index. -/
+/-- A regular finite-dimensional quadratic space has a totally isotropic subspace of dimension
+{lean}`k` exactly when {lean}`k` is at most the Witt index. -/
 theorem Nondegenerate.exists_isTotallyIsotropic_finrank_eq_iff_le_wittIndex
     (hQ : Q.Nondegenerate) (k : ℕ) :
     (∃ U : Submodule K V, Q.IsTotallyIsotropic U ∧ finrank K U = k) ↔
@@ -234,7 +238,7 @@ theorem Nondegenerate.exists_isTotallyIsotropic_finrank_eq_iff_le_wittIndex
   exact ⟨U, hW.mono hUW, finrank_eq_of_rank_eq hU⟩
 
 /-- A regular finite-dimensional quadratic space containing a totally isotropic subspace of half
-its dimension is hyperbolic: its class is `finrank K W` hyperbolic planes. -/
+its dimension is hyperbolic: its class is {lean}`finrank K W` hyperbolic planes. -/
 theorem IsTotallyIsotropic.formClass_eq_nsmul_hyperbolicClass (hQ : Q.Nondegenerate)
     (hW : Q.IsTotallyIsotropic W) (h : 2 * finrank K W = finrank K V) :
     formClass Q hQ = finrank K W • hyperbolicClass K := by

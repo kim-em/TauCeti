@@ -22,114 +22,133 @@ import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.Dimension.Basis
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsingular quadratic forms in characteristic two
 
-In characteristic two, the polarization `QuadraticMap.polar Q` of a quadratic map satisfies
-`polar Q x x = 2 • Q x = 0` (`QuadraticMap.polar_self_eq_zero_of_charTwo`), so `Q.polarBilin` is
-alternating (`QuadraticMap.isAlt_polarBilin`) rather than recovering `Q`. In particular,
-nondegeneracy of the polar bilinear form (`Q.polarBilin.Nondegenerate`, called *nonsingularity* or
-*ordinary nondegeneracy* by Elman--Karpenko--Merkurjev) is strictly stronger than
-`QuadraticMap.Nondegenerate` in odd dimension, where the latter permits a rank-one polar kernel:
-`Q.polarBilin` is a symplectic form on the ambient space, forcing even dimension and symplectic
-coordinates. In even dimension the two notions agree over every field
-(`QuadraticMap.nondegenerate_polar_iff_of_even_finrank`).
+In characteristic two, the polarization {name}`QuadraticMap.polar` of a quadratic map $`Q` satisfies
+$`\operatorname{polar}(Q, x, x) = 2 \cdot Q(x) = 0`
+({forward}`QuadraticMap.polar_self_eq_zero_of_charTwo`), so {name}`QuadraticMap.polarBilin` of $`Q`
+is alternating ({forward}`QuadraticMap.isAlt_polarBilin`) rather than recovering $`Q`. In
+particular, nondegeneracy of the polar bilinear form ({name}`LinearMap.Nondegenerate` of
+{name}`QuadraticMap.polarBilin` of $`Q`, called _nonsingularity_ or _ordinary nondegeneracy_ by
+Elman--Karpenko--Merkurjev) is strictly stronger than {name}`QuadraticMap.Nondegenerate` in odd
+dimension, where the latter permits a rank-one polar kernel: {name}`QuadraticMap.polarBilin` of $`Q`
+is a symplectic form on the ambient space, forcing even dimension and symplectic coordinates. In
+even dimension the two notions agree over every field
+({forward}`QuadraticMap.nondegenerate_polar_iff_of_even_finrank`).
 
 The characteristic-free polar-kernel descent, product, totally isotropic dimension, and binary
-quadratic form `[a, b]` APIs live in `TauCeti.LinearAlgebra.QuadraticForm.Radical`,
-`TauCeti.LinearAlgebra.QuadraticForm.Prod`, `TauCeti.LinearAlgebra.QuadraticForm.Isometry`,
-`TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic`, and
-`TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic`. This file builds the characteristic-two
+quadratic form $`[a, b]` APIs live in {module}`TauCeti.LinearAlgebra.QuadraticForm.Radical`,
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Prod`,
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Isometry`,
+{module}`TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic`, and
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic`. This file builds the characteristic-two
 structure that underpins the Arf invariant:
 
-1. **Characteristic-two diagonals and binary forms `[a, b]`.** In characteristic two, the diagonal
-   submodule of `M × M` is `(Q.prod Q)`-totally-isotropic and equals its own polar orthogonal
-   complement whenever `Q.polarBilin` is left-separating, `Q.polarBilin` is alternating, every
-   binary form `TauCeti.binaryQuadraticForm R a b` has nondegenerate polar pairing
-   `x 0 * y 1 + x 1 * y 0` with polar-self-orthogonal first coordinate axis, and the orthogonal sum
-   of two copies of `binaryQuadraticForm R 1 1` is explicitly isometric to the orthogonal sum of two
-   hyperbolic planes `binaryQuadraticForm R 0 0`.
-2. **Symplectic-basis decomposition.** Whenever `b : Module.Basis (ι ⊕ ι) R M` puts `Q.polarBilin`
-   in standard symplectic form `Matrix.J ι R`, `Q` decomposes isometrically as the orthogonal sum of
-   the binary forms `binaryQuadraticForm R (Q (b (Sum.inl i))) (Q (b (Sum.inr i)))`.
-3. **Characteristic-two quadratic Lagrangians.** Over any field of characteristic two, a
+1. *Characteristic-two diagonals and binary forms $`[a, b]`.* In characteristic two, the diagonal
+   submodule of $`M \times M` is ({name}`QuadraticMap.prod` of $`Q` with itself)-totally-isotropic
+   and equals its own polar orthogonal complement whenever {name}`QuadraticMap.polarBilin` of $`Q`
+   is left-separating, {name}`QuadraticMap.polarBilin` of $`Q` is alternating, every binary form
+   {forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`a` and $`b` has
+   nondegenerate polar pairing $`x(0) \cdot y(1) + x(1) \cdot y(0)` with polar-self-orthogonal first
+   coordinate axis, and the orthogonal sum of two copies of
+   $`\operatorname{binaryQuadraticForm}(R, 1, 1)` is explicitly isometric to the orthogonal sum of
+   two hyperbolic planes $`\operatorname{binaryQuadraticForm}(R, 0, 0)`.
+2. *Symplectic-basis decomposition.* Whenever $`b`, a {name}`Module.Basis` of $`M` over $`R` indexed
+   by $`\iota \oplus \iota`, puts {name}`QuadraticMap.polarBilin` of $`Q` in standard symplectic
+   form $`\operatorname{J}(\iota, R)`, $`Q` decomposes isometrically as the orthogonal sum of the
+   binary forms
+   $`\operatorname{binaryQuadraticForm}(R, Q(b(\operatorname{inl}(i))), Q(b(\operatorname{inr}(i))))`.
+3. *Characteristic-two quadratic Lagrangians.* Over any field of characteristic two, a
    finite-dimensional quadratic space with nondegenerate polar form has even dimension, admits a
-   symplectic basis, and splits into hyperbolic planes `binaryQuadraticForm K 0 0` if and only if it
-   contains a `Q`-totally-isotropic subspace equal to its own polar orthogonal complement
-   (equivalently, of half the ambient dimension).
-4. **Binary planes and the even-dimensional comparison.** In characteristic two, `[1, a]` is
-   isotropic exactly when `a` lies in the Artin--Schreier image `℘(K) = {x ^ 2 + x}`. Over any
-   field, nonsingularity agrees with `QuadraticMap.Nondegenerate` in even dimension, because a
+   symplectic basis, and splits into hyperbolic planes
+   $`\operatorname{binaryQuadraticForm}(K, 0, 0)` if and only if it contains a
+   $`Q`-totally-isotropic subspace equal to its own polar orthogonal complement (equivalently, of
+   half the ambient dimension).
+4. *Binary planes and the even-dimensional comparison.* In characteristic two, $`[1, a]` is
+   isotropic exactly when $`a` lies in the Artin--Schreier image $`\wp(K) = \{x^2 + x\}`. Over any
+   field, nonsingularity agrees with {name}`QuadraticMap.Nondegenerate` in even dimension, because a
    nondegenerate alternating form on a complement of the polar kernel forces that kernel to have
-   even dimension. The characteristic-free normal form `[a, b]` of a nonsingular plane representing
-   `a ≠ 0` is `QuadraticMap.exists_equivalent_binaryQuadraticForm_of_represents` in
-   `TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic`.
+   even dimension. The characteristic-free normal form $`[a, b]` of a nonsingular plane representing
+   $`a \ne 0` is {name}`QuadraticMap.exists_equivalent_binaryQuadraticForm_of_represents` in
+   {module}`TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic`.
 
 ## Main definitions
 
-* `TauCeti.isometryEquivBinaryQuadraticFormOneProd`: explicit characteristic-two isometry from
-  `(binaryQuadraticForm R 1 1).prod (binaryQuadraticForm R 1 1)` to
-  `(binaryQuadraticForm R 0 0).prod (binaryQuadraticForm R 0 0)`.
-* `QuadraticMap.isometryEquivPiBinaryQuadraticForm`: decomposition of `Q` along any symplectic basis
-  of `Q.polarBilin` into an orthogonal sum of binary quadratic forms `[a, b]`.
+* {forward}`TauCeti.isometryEquivBinaryQuadraticFormOneProd`: explicit characteristic-two isometry
+  from
+  $`\operatorname{prod}(\operatorname{binaryQuadraticForm}(R, 1, 1), \operatorname{binaryQuadraticForm}(R, 1, 1))`
+  to
+  $`\operatorname{prod}(\operatorname{binaryQuadraticForm}(R, 0, 0), \operatorname{binaryQuadraticForm}(R, 0, 0))`.
+* {forward}`QuadraticMap.isometryEquivPiBinaryQuadraticForm`: decomposition of $`Q` along any
+  symplectic basis of {name}`QuadraticMap.polarBilin` of $`Q` into an orthogonal sum of binary
+  quadratic forms $`[a, b]`.
 
 ## Main results
 
-* `QuadraticMap.isTotallyIsotropic_range_inl_add_inr_prod_self` and
-  `QuadraticMap.orthogonal_range_inl_add_inr_prod_self`: in characteristic two, the diagonal
-  submodule of `M × M` is `(Q.prod Q)`-totally-isotropic, and equals its own polar orthogonal
-  complement when `Q.polarBilin` is left-separating.
-* `QuadraticMap.polar_self_eq_zero_of_charTwo`, `QuadraticMap.isAlt_polarBilin`: in
-  characteristic two, `polar Q x x = 0`, so `Q.polarBilin` is alternating.
-* `QuadraticMap.map_add_eq_polar_of_map_eq`: in characteristic two, `Q (x + y) = polar Q x y`
-  when `Q x = Q y`.
-* `LinearMap.BilinForm.isAlt_iff_exists_polarBilin_eq`,
-  `LinearMap.BilinForm.toQuadraticMap_eq_iff_exists_add_polarBilin_eq`: in characteristic two, the
-  alternating bilinear forms on a projective module are exactly the polar forms of quadratic forms,
-  so two bilinear forms have the same diagonal quadratic form exactly when they differ by a polar
-  form.
-* `QuadraticMap.IsTotallyIsotropic.exists_singular_pair_of_le_orthogonal_span_pair`: in
+* {forward}`QuadraticMap.isTotallyIsotropic_range_inl_add_inr_prod_self` and
+  {forward}`QuadraticMap.orthogonal_range_inl_add_inr_prod_self`: in characteristic two, the
+  diagonal submodule of $`M \times M` is ({name}`QuadraticMap.prod` of $`Q` with
+  itself)-totally-isotropic, and equals its own polar orthogonal complement when
+  {name}`QuadraticMap.polarBilin` of $`Q` is left-separating.
+* {forward}`QuadraticMap.polar_self_eq_zero_of_charTwo`, {forward}`QuadraticMap.isAlt_polarBilin`:
+  in characteristic two, $`\operatorname{polar}(Q, x, x) = 0`, so {name}`QuadraticMap.polarBilin` of
+  $`Q` is alternating.
+* {forward}`QuadraticMap.map_add_eq_polar_of_map_eq`: in characteristic two,
+  $`Q(x + y) = \operatorname{polar}(Q, x, y)` when $`Q(x) = Q(y)`.
+* {forward}`LinearMap.BilinForm.isAlt_iff_exists_polarBilin_eq`,
+  {forward}`LinearMap.BilinForm.toQuadraticMap_eq_iff_exists_add_polarBilin_eq`: in characteristic
+  two, the alternating bilinear forms on a projective module are exactly the polar forms of
+  quadratic forms, so two bilinear forms have the same diagonal quadratic form exactly when they
+  differ by a polar form.
+* {forward}`QuadraticMap.IsTotallyIsotropic.exists_singular_pair_of_le_orthogonal_span_pair`: in
   characteristic two, a totally isotropic subspace in the orthogonal complement of a pair
   with nonzero polar pairing supplies two more independent vectors if its rank is at least two.
-* `QuadraticMap.toMatrix_polarBilin_eq_J_iff`: in characteristic two, `toMatrix b Q.polarBilin = J`
-  if and only if each half is polar-isotropic and opposite halves pair by the Kronecker delta.
-* `TauCeti.nondegenerate_polarBilin_binaryQuadraticForm`: in characteristic two, every binary form
-  `binaryQuadraticForm R a b` has nondegenerate polar bilinear form.
-* `TauCeti.orthogonal_polarBilin_binaryQuadraticForm_span_one_zero`: in characteristic two, the
-  first coordinate axis `R ∙ ![1, 0]` equals its own polar orthogonal complement.
-* `QuadraticMap.even_finrank_of_nondegenerate_polarBilin`,
-  `QuadraticMap.exists_basis_toMatrix_polarBilin_eq_J`,
-  `QuadraticMap.exists_basis_toMatrix_polarBilin_eq_J_of_finrank_eq`: over a field of characteristic
-  two, a finite-dimensional space with nondegenerate polar form has even dimension and a symplectic
-  basis.
-* `QuadraticMap.equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_orthogonal_eq`:
+* {forward}`QuadraticMap.toMatrix_polarBilin_eq_J_iff`: in characteristic two,
+  $`\operatorname{toMatrix}(b, \operatorname{polarBilin}(Q)) = J` if and only if each half is
+  polar-isotropic and opposite halves pair by the Kronecker delta.
+* {forward}`TauCeti.nondegenerate_polarBilin_binaryQuadraticForm`: in characteristic two, every
+  binary form $`\operatorname{binaryQuadraticForm}(R, a, b)` has nondegenerate polar bilinear form.
+* {forward}`TauCeti.orthogonal_polarBilin_binaryQuadraticForm_span_one_zero`: in characteristic two,
+  the first coordinate axis $`R \cdot (1, 0)` equals its own polar orthogonal complement.
+* {forward}`QuadraticMap.even_finrank_of_nondegenerate_polarBilin`,
+  {forward}`QuadraticMap.exists_basis_toMatrix_polarBilin_eq_J`,
+  {forward}`QuadraticMap.exists_basis_toMatrix_polarBilin_eq_J_of_finrank_eq`: over a field of
+  characteristic two, a finite-dimensional space with nondegenerate polar form has even dimension
+  and a symplectic basis.
+* {forward}`QuadraticMap.equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_orthogonal_eq`:
   over a field of characteristic two, splitting into hyperbolic planes is equivalent to the
-  existence of a `Q`-totally-isotropic subspace equal to its polar orthogonal complement.
-* `QuadraticMap.equivalent_prod_self_pi_binaryQuadraticForm_zero`: over a field of characteristic
-  two, `Q ⊥ Q` is hyperbolic when `Q` has nondegenerate polar form.
-* `TauCeti.not_anisotropic_binaryQuadraticForm_one_iff`: in characteristic two, `[1, a]` is
-  isotropic if and only if `a = x ^ 2 + x` for some `x`.
-* `QuadraticMap.finrank_ker_polarBilin_eq_mod_two_of_le_one`: for a finite-dimensional quadratic
-  form in characteristic two with polar kernel of dimension at most one, that dimension equals
-  the ambient parity, by `LinearMap.BilinForm.IsAlt.finrank_ker_mod_two`.
-* `QuadraticMap.nondegenerate_iff_finrank_ker_polarBilin_eq_one_and_anisotropic_of_odd_finrank`:
-  in characteristic two and odd dimension, nondegeneracy is equivalent to an anisotropic
-  restriction on a one-dimensional polar kernel.
-* `QuadraticMap.exists_equivalent_restrict_prod_smul_sq_of_isCompl_ker_polarBilin`:
-  a form with an anisotropic polar-kernel line splits into its restriction to a polar-kernel
-  complement and a unit-scaled square on the kernel line, using
-  `QuadraticMap.IsometryEquiv.prodRestrictOrthogonal` and `isRepresentedBy_smul_sq_iff`.
-* `QuadraticMap.nondegenerate_polar_iff_of_even_finrank`: on an even-dimensional space over any
-  field, nonsingularity (nondegenerate polar form) agrees with `QuadraticMap.Nondegenerate`.
+  existence of a $`Q`-totally-isotropic subspace equal to its polar orthogonal complement.
+* {forward}`QuadraticMap.equivalent_prod_self_pi_binaryQuadraticForm_zero`: over a field of
+  characteristic two, $`Q \bot Q` is hyperbolic when $`Q` has nondegenerate polar form.
+* {forward}`TauCeti.not_anisotropic_binaryQuadraticForm_one_iff`: in characteristic two, $`[1, a]`
+  is isotropic if and only if $`a = x^2 + x` for some $`x`.
+* {forward}`QuadraticMap.finrank_ker_polarBilin_eq_mod_two_of_le_one`: for a finite-dimensional
+  quadratic form in characteristic two with polar kernel of dimension at most one, that dimension
+  equals the ambient parity, by {name}`LinearMap.BilinForm.IsAlt.finrank_ker_mod_two`.
+* {forward}`QuadraticMap.nondegenerate_iff_finrank_ker_polarBilin_eq_one_and_anisotropic_of_odd_finrank`:
+  in characteristic two and odd dimension, nondegeneracy is equivalent to an anisotropic restriction
+  on a one-dimensional polar kernel.
+* {forward}`QuadraticMap.exists_equivalent_restrict_prod_smul_sq_of_isCompl_ker_polarBilin`: a form
+  with an anisotropic polar-kernel line splits into its restriction to a polar-kernel complement and
+  a unit-scaled square on the kernel line, using
+  {name}`QuadraticMap.IsometryEquiv.prodRestrictOrthogonal` and
+  {name (full := QuadraticMap.isRepresentedBy_smul_sq_iff)}`isRepresentedBy_smul_sq_iff`.
+* {forward}`QuadraticMap.nondegenerate_polar_iff_of_even_finrank`: on an even-dimensional space over
+  any field, nonsingularity (nondegenerate polar form) agrees with
+  {name}`QuadraticMap.Nondegenerate`.
 
 ## References
 
-* C. Arf, *Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)*, J.
-  Reine Angew. Math. **183** (1941), 148--167.
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* C. Arf, _Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)_, J.
+  Reine Angew. Math. *183* (1941), 148--167.
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §§7--8.
-* A. Pyronneau, *The Arf and Rohklin's invariant* (January 2024), §2.1, Lemma 2.13 and
+* A. Pyronneau, _The Arf and Rohklin's invariant_ (January 2024), §2.1, Lemma 2.13 and
   Theorem 2.15, pp. 4--5.
 -/
 
@@ -146,8 +165,8 @@ section CharTwoSemiring
 variable {R M P : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid P] [Module R P]
 
-/-- In characteristic two, the diagonal submodule `{(x, x) | x : M}` is totally isotropic for
-`Q.prod Q`. -/
+/-- In characteristic two, the diagonal submodule {lean}`{(x, x) | x : M}` is totally isotropic for
+{lean}`Q.prod Q`. -/
 theorem isTotallyIsotropic_range_inl_add_inr_prod_self [CharP R 2] (Q : QuadraticMap R M P) :
     (Q.prod Q).IsTotallyIsotropic
       (LinearMap.range (LinearMap.inl R M M + LinearMap.inr R M M)) := by
@@ -172,13 +191,14 @@ theorem polar_self_eq_zero_of_charTwo [CharP R 2] (Q : QuadraticMap R M P) (x : 
 theorem isAlt_polarBilin [CharP R 2] (Q : QuadraticMap R M P) : Q.polarBilin.IsAlt := fun x ↦ by
   rw [polarBilin_apply_apply, polar_self_eq_zero_of_charTwo]
 
-/-- In characteristic two, `Q (x + y)` is the polar pairing of `x` and `y` when `Q x = Q y`. -/
+/-- In characteristic two, {lean}`Q (x + y)` is the polar pairing of {lean}`x` and {lean}`y` when
+{lean}`Q x = Q y`. -/
 theorem map_add_eq_polar_of_map_eq [CharP R 2] (Q : QuadraticMap R M P) {x y : M}
     (hxy : Q x = Q y) : Q (x + y) = polar Q x y := by
   rw [QuadraticMap.map_add (⇑Q), hxy, TauCeti.add_self_eq_zero_of_charTwo R, zero_add]
 
-/-- In characteristic two, when `Q.polarBilin` is left-separating, the diagonal submodule
-`{(x, x) | x : M}` equals its own `(Q.prod Q).polarBilin`-orthogonal complement. -/
+/-- In characteristic two, when {lean}`Q.polarBilin` is left-separating, the diagonal submodule
+{lean}`{(x, x) | x : M}` equals its own {lean}`(Q.prod Q).polarBilin`-orthogonal complement. -/
 theorem orthogonal_range_inl_add_inr_prod_self [CharP R 2] {Q : QuadraticForm R M}
     (hQ : Q.polarBilin.SeparatingLeft) :
     LinearMap.BilinForm.orthogonal (Q.prod Q).polarBilin
@@ -208,7 +228,8 @@ variable {R M : Type*} [CommRing R] [CharP R 2] [AddCommGroup M] [Module R M]
   [Module.Projective R M]
 
 /-- In characteristic two, the alternating bilinear forms on a projective module are exactly the
-polar forms of quadratic forms: `B - B.flip` is the polar form of `x ↦ B x x`. -/
+polar forms of quadratic forms: $`B - \operatorname{flip}(B)` is the polar form of
+$`x \mapsto B x x`. -/
 theorem isAlt_iff_exists_polarBilin_eq {A : LinearMap.BilinForm R M} :
     A.IsAlt ↔ ∃ Q : QuadraticForm R M, Q.polarBilin = A := by
   refine ⟨fun hA ↦ ?_, ?_⟩
@@ -235,7 +256,7 @@ theorem toQuadraticMap_eq_iff_exists_add_polarBilin_eq {B B' : LinearMap.BilinFo
 
 end LinearMap.BilinForm
 
-/-! ### Characteristic-two binary quadratic forms `[a, b]` -/
+/-! ### Characteristic-two binary quadratic forms $`[a, b]` -/
 
 namespace TauCeti
 
@@ -243,39 +264,39 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- In characteristic two, the polarization of `binaryQuadraticForm R a b` is
-`x 0 * y 1 + x 1 * y 0`, independent of `a` and `b`. -/
+/-- In characteristic two, the polarization of {lean}`binaryQuadraticForm R a b` is
+{lean}`x 0 * y 1 + x 1 * y 0`, independent of {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem polar_binaryQuadraticForm_of_charTwo [CharP R 2] (a b : R) (x y : Fin 2 → R) :
     QuadraticMap.polar (binaryQuadraticForm R a b) x y = x 0 * y 1 + x 1 * y 0 := by
   rw [polar_binaryQuadraticForm, CharTwo.two_eq_zero, zero_mul, zero_add]
 
-/-- In characteristic two, the polar bilinear form of `binaryQuadraticForm R a b` coincides with
-that of the hyperbolic plane `binaryQuadraticForm R 0 0`. -/
+/-- In characteristic two, the polar bilinear form of {lean}`binaryQuadraticForm R a b` coincides
+with that of the hyperbolic plane {lean}`binaryQuadraticForm R 0 0`. -/
 theorem polarBilin_binaryQuadraticForm_of_charTwo [CharP R 2] (a b : R) :
     (binaryQuadraticForm R a b).polarBilin = (binaryQuadraticForm R 0 0).polarBilin :=
   polarBilin_binaryQuadraticForm_of_two_mul_eq_zero
     (by rw [CharTwo.two_eq_zero, zero_mul]) (by rw [CharTwo.two_eq_zero, zero_mul])
 
-/-- In characteristic two, `binaryQuadraticForm R a b` has nondegenerate polar bilinear form for all
-`a, b : R`. -/
+/-- In characteristic two, {lean}`binaryQuadraticForm R a b` has nondegenerate polar bilinear form
+for all $`a, b : R`. -/
 @[simp]
 theorem nondegenerate_polarBilin_binaryQuadraticForm [CharP R 2] (a b : R) :
     (binaryQuadraticForm R a b).polarBilin.Nondegenerate :=
   nondegenerate_polarBilin_binaryQuadraticForm_of_two_mul_eq_zero
     (by rw [CharTwo.two_eq_zero, zero_mul]) (by rw [CharTwo.two_eq_zero, zero_mul])
 
-/-- In characteristic two, the first coordinate axis `R ∙ ![1, 0]` equals its own
-`(binaryQuadraticForm R a b).polarBilin`-orthogonal complement. -/
+/-- In characteristic two, the first coordinate axis $`R \cdot (1, 0)` equals its own
+{lean}`(binaryQuadraticForm R a b).polarBilin`-orthogonal complement. -/
 theorem orthogonal_polarBilin_binaryQuadraticForm_span_one_zero [CharP R 2] (a b : R) :
     LinearMap.BilinForm.orthogonal (binaryQuadraticForm R a b).polarBilin (R ∙ ![(1 : R), 0]) =
       R ∙ ![(1 : R), 0] :=
   orthogonal_polarBilin_binaryQuadraticForm_span_one_zero_of_two_mul_eq_zero b
     (by rw [CharTwo.two_eq_zero, zero_mul])
 
-/-- In characteristic two, the orthogonal sum of two copies of `binaryQuadraticForm R 1 1` is
+/-- In characteristic two, the orthogonal sum of two copies of {lean}`binaryQuadraticForm R 1 1` is
 explicitly isometric to the orthogonal sum of two hyperbolic planes
-`binaryQuadraticForm R 0 0`. -/
+{lean}`binaryQuadraticForm R 0 0`. -/
 def isometryEquivBinaryQuadraticFormOneProd [CharP R 2] :
     ((binaryQuadraticForm R 1 1).prod (binaryQuadraticForm R 1 1)).IsometryEquiv
       ((binaryQuadraticForm R 0 0).prod (binaryQuadraticForm R 0 0)) where
@@ -308,7 +329,7 @@ def isometryEquivBinaryQuadraticFormOneProd [CharP R 2] :
       (p.1 0 * p.1 1 + p.1 0 * p.2 0 + p.1 0 * p.2 1 + p.1 1 * p.2 0 + p.1 1 * p.2 1) *
         CharTwo.two_eq_zero (R := R)
 
-/-- Coordinates of `TauCeti.isometryEquivBinaryQuadraticFormOneProd`. -/
+/-- Coordinates of {name}`TauCeti.isometryEquivBinaryQuadraticFormOneProd`. -/
 @[simp]
 theorem isometryEquivBinaryQuadraticFormOneProd_apply [CharP R 2]
     (p : (Fin 2 → R) × (Fin 2 → R)) :
@@ -316,7 +337,7 @@ theorem isometryEquivBinaryQuadraticFormOneProd_apply [CharP R 2]
       ![p.2 0 + p.1 0 + p.1 1, p.2 1 + p.2 0 + p.1 0 + p.1 1]) :=
   (rfl)
 
-/-- Coordinates of the inverse of `TauCeti.isometryEquivBinaryQuadraticFormOneProd`. -/
+/-- Coordinates of the inverse of {name}`TauCeti.isometryEquivBinaryQuadraticFormOneProd`. -/
 @[simp]
 theorem isometryEquivBinaryQuadraticFormOneProd_symm_apply [CharP R 2]
     (q : (Fin 2 → R) × (Fin 2 → R)) :
@@ -325,8 +346,8 @@ theorem isometryEquivBinaryQuadraticFormOneProd_symm_apply [CharP R 2]
         ![q.1 0 + q.1 1 + q.2 0, q.2 0 + q.2 1]) :=
   (rfl)
 
-/-- An orthogonal sum of binary forms `[0, b i]` vanishes on a subspace of dimension
-`Fintype.card ι`, spanned by the first coordinate vectors `![1, 0]` of the summands. -/
+/-- An orthogonal sum of binary forms $`[0, b(i)]` vanishes on a subspace of dimension
+{lean}`Fintype.card ι`, spanned by the first coordinate vectors {lean}`![1, 0]` of the summands. -/
 theorem exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_zero_left
     [StrongRankCondition R] {ι : Type*} [Fintype ι] (b : ι → R) :
     ∃ U : Submodule R (ι → Fin 2 → R),
@@ -346,8 +367,8 @@ theorem exists_isTotallyIsotropic_finrank_eq_pi_binaryQuadraticForm_zero_left
 
 end CommRing
 
-/-- Over a field of characteristic two, `binaryQuadraticForm K 1 a` is isotropic if and only if
-`a` lies in the image `℘ K = {x ^ 2 + x}` of the Artin--Schreier map. -/
+/-- Over a field of characteristic two, {lean}`binaryQuadraticForm K 1 a` is isotropic if and only
+if {lean}`a` lies in the image $`\wp(K) = \{x^2 + x\}` of the Artin--Schreier map. -/
 theorem not_anisotropic_binaryQuadraticForm_one_iff {K : Type u} [Field K] [CharP K 2] (a : K) :
     ¬(binaryQuadraticForm K 1 a).Anisotropic ↔ ∃ x, x ^ 2 + x = a := by
   simp [anisotropic_binaryQuadraticForm_one_iff, ← CharTwo.sub_eq_add, sub_eq_zero]
@@ -365,10 +386,10 @@ section SymplecticDecomposition
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- In characteristic two, the matrix of `Q.polarBilin` in a basis `b` indexed by `ι ⊕ ι` is
-`Matrix.J ι R` if and only if each half is polar-isotropic and `b (Sum.inl i)` pairs with
-`b (Sum.inr j)` by the Kronecker delta. Because `-1 = 1` in `R`, both off-diagonal blocks of
-`Matrix.J` are the identity matrix. -/
+/-- In characteristic two, the matrix of {lean}`Q.polarBilin` in a basis {lean}`b` indexed by
+$`\iota \oplus \iota` is {lean}`Matrix.J ι R` if and only if each half is polar-isotropic and
+$`b(\operatorname{inl}(i))` pairs with $`b(\operatorname{inr}(j))` by the Kronecker delta. Because
+$`-1 = 1` in {lean}`R`, both off-diagonal blocks of {name}`Matrix.J` are the identity matrix. -/
 theorem toMatrix_polarBilin_eq_J_iff [CharP R 2] (Q : QuadraticForm R M)
     (b : Module.Basis (ι ⊕ ι) R M) :
     LinearMap.BilinForm.toMatrix b Q.polarBilin = Matrix.J ι R ↔
@@ -393,9 +414,9 @@ theorem toMatrix_polarBilin_eq_J_iff [CharP R 2] (Q : QuadraticForm R M)
       simp [Matrix.J, Matrix.fromBlocks, Matrix.one_apply, eq_comm]
     · simp [Matrix.J, Matrix.fromBlocks, hrr i j]
 
-/-- In a basis `b : Module.Basis (ι ⊕ ι) R M` in which `Q.polarBilin` has matrix `Matrix.J ι R`,
-`Q v` expands as the sum over `i : ι` of the binary quadratic forms
-`[Q (b (inl i)), Q (b (inr i))]` on the `i`-th coordinates. -/
+/-- In a basis {lean}`b : Module.Basis (ι ⊕ ι) R M` in which {lean}`Q.polarBilin` has matrix
+{lean}`Matrix.J ι R`, {lean}`Q v` expands as the sum over $`i : \iota` of the binary quadratic forms
+$`[Q(b(\operatorname{inl}(i))), Q(b(\operatorname{inr}(i)))]` on the $`i`-th coordinates. -/
 theorem apply_eq_sum_of_toMatrix_polarBilin_eq_J (Q : QuadraticForm R M)
     {b : Module.Basis (ι ⊕ ι) R M}
     (hb : LinearMap.BilinForm.toMatrix b Q.polarBilin = Matrix.J ι R) (v : M) :
@@ -428,9 +449,11 @@ theorem apply_eq_sum_of_toMatrix_polarBilin_eq_J (Q : QuadraticForm R M)
     hpair, ↓reduceIte, smul_eq_mul]
   ring
 
-/-- A basis `b : Module.Basis (ι ⊕ ι) R M` putting `Q.polarBilin` in standard symplectic form
-`Matrix.J ι R` decomposes `Q` isometrically into the orthogonal sum of the binary quadratic forms
-`binaryQuadraticForm R (Q (b (Sum.inl i))) (Q (b (Sum.inr i)))`. -/
+/-- A basis {lean}`b : Module.Basis (ι ⊕ ι) R M` putting {lean}`Q.polarBilin` in standard symplectic
+form {lean}`Matrix.J ι R` decomposes {lean}`Q` isometrically into the orthogonal sum of the binary
+quadratic forms
+$`\operatorname{binaryQuadraticForm}(R, Q(b(\operatorname{inl}(i))), Q(b(\operatorname{inr}(i))))`.
+-/
 noncomputable def isometryEquivPiBinaryQuadraticForm (Q : QuadraticForm R M)
     (b : Module.Basis (ι ⊕ ι) R M)
     (hb : LinearMap.BilinForm.toMatrix b Q.polarBilin = Matrix.J ι R) :
@@ -460,7 +483,7 @@ noncomputable def isometryEquivPiBinaryQuadraticForm (Q : QuadraticForm R M)
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     simp [binaryQuadraticForm_apply]
 
-/-- Coordinates of `QuadraticMap.isometryEquivPiBinaryQuadraticForm`. -/
+/-- Coordinates of {name}`QuadraticMap.isometryEquivPiBinaryQuadraticForm`. -/
 @[simp]
 theorem isometryEquivPiBinaryQuadraticForm_apply (Q : QuadraticForm R M)
     (b : Module.Basis (ι ⊕ ι) R M)
@@ -469,7 +492,7 @@ theorem isometryEquivPiBinaryQuadraticForm_apply (Q : QuadraticForm R M)
       ![b.repr v (Sum.inl i), b.repr v (Sum.inr i)] :=
   (rfl)
 
-/-- Inverse of `QuadraticMap.isometryEquivPiBinaryQuadraticForm`. -/
+/-- Inverse of {name}`QuadraticMap.isometryEquivPiBinaryQuadraticForm`. -/
 @[simp]
 theorem isometryEquivPiBinaryQuadraticForm_symm_apply (Q : QuadraticForm R M)
     (b : Module.Basis (ι ⊕ ι) R M)
@@ -525,15 +548,17 @@ section CharTwoField
 variable {K V : Type*} [Field K] [CharP K 2] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 /-- Over a field of characteristic two, a finite-dimensional quadratic space with nondegenerate
-polar form admits a symplectic basis `b : Module.Basis (Fin m ⊕ Fin m) K V`. -/
+polar form admits a symplectic basis $`b`, a {name}`Module.Basis` of $`V` over $`K` indexed by
+$`\operatorname{Fin}(m) \oplus \operatorname{Fin}(m)`. -/
 theorem exists_basis_toMatrix_polarBilin_eq_J {Q : QuadraticForm K V}
     (hQ : Q.polarBilin.Nondegenerate) :
     ∃ (m : ℕ) (b : Module.Basis (Fin m ⊕ Fin m) K V),
       LinearMap.BilinForm.toMatrix b Q.polarBilin = Matrix.J (Fin m) K :=
   LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J Q.isAlt_polarBilin hQ
 
-/-- Over a field of characteristic two, a finite-dimensional quadratic space of dimension `2 * m`
-with nondegenerate polar form admits a symplectic basis `b : Module.Basis (Fin m ⊕ Fin m) K V`. -/
+/-- Over a field of characteristic two, a finite-dimensional quadratic space of dimension
+$`2 \cdot m` with nondegenerate polar form admits a symplectic basis $`b`, a {name}`Module.Basis` of
+$`V` over $`K` indexed by $`\operatorname{Fin}(m) \oplus \operatorname{Fin}(m)`. -/
 theorem exists_basis_toMatrix_polarBilin_eq_J_of_finrank_eq {Q : QuadraticForm K V}
     (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hdim : Module.finrank K V = 2 * m) :
     ∃ b : Module.Basis (Fin m ⊕ Fin m) K V,
@@ -551,10 +576,10 @@ theorem even_finrank_of_nondegenerate_polarBilin {Q : QuadraticForm K V}
     (hQ : Q.polarBilin.Nondegenerate) : Even (Module.finrank K V) :=
   LinearMap.BilinForm.IsAlt.even_finrank Q.isAlt_polarBilin hQ
 
-/-- Over a field of characteristic two, a finite-dimensional quadratic form `Q` with nondegenerate
-polar form and `Module.finrank K V = 2 * m` is isometric to the orthogonal sum of `m` hyperbolic
-planes `binaryQuadraticForm K 0 0` if and only if `V` contains a `Q`-totally-isotropic subspace of
-dimension `m`. -/
+/-- Over a field of characteristic two, a finite-dimensional quadratic form {lean}`Q` with
+nondegenerate polar form and {lean}`Module.finrank K V = 2 * m` is isometric to the orthogonal sum
+of {lean}`m` hyperbolic planes {lean}`binaryQuadraticForm K 0 0` if and only if {lean}`V` contains a
+{lean}`Q`-totally-isotropic subspace of dimension {lean}`m`. -/
 theorem equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_finrank_eq
     {Q : QuadraticForm K V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ}
     (hdim : Module.finrank K V = 2 * m) :
@@ -581,9 +606,10 @@ theorem equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_fin
     rw [hQinl i]
     exact isometryEquivBinaryQuadraticFormRight (Q (b (Sum.inr i)))
 
-/-- Over a field of characteristic two, a finite-dimensional quadratic form `Q` with nondegenerate
-polar form and `Module.finrank K V = 2 * m` is isometric to `m` hyperbolic planes if and only if
-`V` contains a `Q`-totally-isotropic subspace equal to its own polar orthogonal complement. -/
+/-- Over a field of characteristic two, a finite-dimensional quadratic form {lean}`Q` with
+nondegenerate polar form and {lean}`Module.finrank K V = 2 * m` is isometric to {lean}`m` hyperbolic
+planes if and only if {lean}`V` contains a {lean}`Q`-totally-isotropic subspace equal to its own
+polar orthogonal complement. -/
 theorem equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_orthogonal_eq
     {Q : QuadraticForm K V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ}
     (hdim : Module.finrank K V = 2 * m) :
@@ -598,9 +624,10 @@ theorem equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_ort
   have := (hU.orthogonal_polarBilin_eq_self_iff hrad).mp hUorth
   omega
 
-/-- Over a field of characteristic two, a finite-dimensional quadratic form `Q` with nondegenerate
-polar form and `Module.finrank K V = 2 * m` is isometric to `m` hyperbolic planes if and only if
-`V` contains a `Q`-totally-isotropic subspace of half the ambient dimension. -/
+/-- Over a field of characteristic two, a finite-dimensional quadratic form {lean}`Q` with
+nondegenerate polar form and {lean}`Module.finrank K V = 2 * m` is isometric to {lean}`m` hyperbolic
+planes if and only if {lean}`V` contains a {lean}`Q`-totally-isotropic subspace of half the ambient
+dimension. -/
 theorem equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq
     {Q : QuadraticForm K V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ}
     (hdim : Module.finrank K V = 2 * m) :
@@ -610,7 +637,7 @@ theorem equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_two
   rw [equivalent_pi_binaryQuadraticForm_zero_iff_exists_isTotallyIsotropic_finrank_eq hQ hdim]
   exact ⟨fun ⟨U, hU, hUm⟩ ↦ ⟨U, hU, by omega⟩, fun ⟨U, hU, hU2⟩ ↦ ⟨U, hU, by omega⟩⟩
 
-/-- Over a field of characteristic two, the orthogonal sum `Q ⊥ Q` of a finite-dimensional
+/-- Over a field of characteristic two, the orthogonal sum $`Q \bot Q` of a finite-dimensional
 quadratic form with nondegenerate polar form with itself is hyperbolic: the diagonal is a
 totally isotropic subspace equal to its own polar orthogonal complement. -/
 theorem equivalent_prod_self_pi_binaryQuadraticForm_zero {Q : QuadraticForm K V}
@@ -630,7 +657,7 @@ section PolarKernel
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 /-- In characteristic two, the polar kernel of a finite-dimensional quadratic form has
-dimension `finrank K V % 2` if its dimension is at most one
+dimension {lean}`Module.finrank K V % 2` if its dimension is at most one
 (SGA 7 II, Exposé XII, §1.1). -/
 theorem finrank_ker_polarBilin_eq_mod_two_of_le_one [CharP K 2] [FiniteDimensional K V]
     {Q : QuadraticForm K V} (hker : Module.rank K (LinearMap.ker Q.polarBilin) ≤ 1) :
@@ -690,8 +717,8 @@ theorem exists_equivalent_restrict_prod_smul_sq_of_isCompl_ker_polarBilin
 
 /-- On an even-dimensional space over a field, a quadratic form is nonsingular, that is its polar
 bilinear form is nondegenerate, if and only if it is nondegenerate in the sense of
-`QuadraticMap.Nondegenerate`. In characteristic two the even dimension is needed: the polar form is
-alternating, so its kernel has the parity of the dimension and cannot be a line. -/
+{name}`QuadraticMap.Nondegenerate`. In characteristic two the even dimension is needed: the polar
+form is alternating, so its kernel has the parity of the dimension and cannot be a line. -/
 theorem nondegenerate_polar_iff_of_even_finrank [FiniteDimensional K V] {Q : QuadraticForm K V}
     (hV : Even (Module.finrank K V)) : Q.polarBilin.Nondegenerate ↔ Q.Nondegenerate := by
   refine ⟨nondegenerate_of_nondegenerate_polarBilin, fun hQ ↦ ?_⟩

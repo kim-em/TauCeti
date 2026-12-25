@@ -10,74 +10,78 @@ public import TauCeti.GroupTheory.Coxeter.Bipartite
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 import TauCeti.Data.Fin.Parity
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-colourings of the affine simply-laced Dynkin diagrams
 
 A finite Dynkin diagram is a forest, so it always has a two-colouring, and the bipartite Coxeter
-element (`CoxeterSystem.bipartiteCoxeterElement`) is the product of the simple reflections of one
-colour followed by those of the other. This file answers the corresponding questions for the
-affine simply-laced diagrams `TauCeti.AffineDynkinType`.
+element ({name}`CoxeterSystem.bipartiteCoxeterElement`) is the product of the simple reflections of
+one colour followed by those of the other. This file answers the corresponding questions for the
+affine simply-laced diagrams {name}`TauCeti.AffineDynkinType`.
 
-First, which of them have a two-colouring at all. The diagrams `Dₙ`, `E₆`, `E₇` and `E₈` are trees
-and are bipartite (`TauCeti.AffineDynkinType.isBipartite_graph_D` and its exceptional analogues),
-while `Aₙ` is the cycle on `n + 1` nodes, which is bipartite exactly when `n` is odd. So the
-nonbipartite affine diagrams are the odd cycles `A₂, A₄, …`; for them the symmetry question is a
-question about graph automorphisms only, with no colour classes to compare.
+First, which of them have a two-colouring at all. The diagrams $`D_n`, $`E_6`, $`E_7` and $`E_8` are
+trees and are bipartite ({name}`TauCeti.AffineDynkinType.isBipartite_graph_D` and its exceptional
+analogues), while $`A_n` is the cycle on $`n + 1` nodes, which is bipartite exactly when $`n` is
+odd. So the nonbipartite affine diagrams are the odd cycles $`A_2, A_4, \ldots`; for them the
+symmetry question is a question about graph automorphisms only, with no colour classes to compare.
 
-Second, for a bipartite diagram, how its graph automorphisms act on the colour classes. A
-connected graph has only the two colourings exchanged by `not`, so an automorphism either keeps the
+Second, for a bipartite diagram, how its graph automorphisms act on the colour classes. A connected
+graph has only the two colourings exchanged by {name}`not`, so an automorphism either keeps the
 colour of every node or exchanges the two colour classes
-(`SimpleGraph.Coloring.forall_apply_eq_or_forall_apply_eq_not`). An exchanging automorphism is a
-bijection between the two classes, so they have the same size; this rules it out for `Dₙ` with
-`n` even, `E₆` and `E₈`, which have an odd number of nodes, and for `E₇`, whose classes have three
-and five nodes. Conversely, for `n` odd a rotation of the cycle `Aₙ` by one step and the reversal
-`TauCeti.AffineDynkinType.reverseD` of `Dₙ` exchange the colours. Hence a valid affine diagram has
-a colour-exchanging automorphism exactly when it is `Aₙ` or `Dₙ` with `n` odd
-(`TauCeti.AffineDynkinType.exists_iso_forall_coloring_eq_not_iff`). On the cycle the
+({name}`SimpleGraph.Coloring.forall_apply_eq_or_forall_apply_eq_not`). An exchanging automorphism is
+a bijection between the two classes, so they have the same size; this rules it out for $`D_n` with
+$`n` even, $`E_6` and $`E_8`, which have an odd number of nodes, and for $`E_7`, whose classes have
+three and five nodes. Conversely, for $`n` odd a rotation of the cycle $`A_n` by one step and the
+reversal {forward}`TauCeti.AffineDynkinType.reverseD` of $`D_n` exchange the colours. Hence a valid
+affine diagram has a colour-exchanging automorphism exactly when it is $`A_n` or $`D_n` with $`n`
+odd ({forward}`TauCeti.AffineDynkinType.exists_iso_forall_coloring_eq_not_iff`). On the cycle the
 classification of the individual automorphisms is by parity: one preserves the colours exactly when
-it moves the node `0` an even number of steps
-(`SimpleGraph.Coloring.cycleGraph_forall_apply_eq_iff_even_val_apply_zero`), and exchanges them
-exactly when it moves `0` an odd number of steps
-(`SimpleGraph.Coloring.cycleGraph_forall_apply_eq_not_iff_odd_val_apply_zero`); the reversal of
-`Dₙ` preserves the colours exactly when `n` is even and exchanges them exactly when `n` is odd.
+it moves the node $`0` an even number of steps
+({name}`SimpleGraph.Coloring.cycleGraph_forall_apply_eq_iff_even_val_apply_zero`), and exchanges
+them exactly when it moves $`0` an odd number of steps
+({name}`SimpleGraph.Coloring.cycleGraph_forall_apply_eq_not_iff_odd_val_apply_zero`); the reversal
+of $`D_n` preserves the colours exactly when $`n` is even and exchanges them exactly when $`n` is
+odd.
 
 Third, what this does to the bipartite Coxeter element of a Coxeter system whose Coxeter graph is
-the affine diagram, such as the affine Weyl group. A diagram automorphism sends the word listing
-one colour class and then the other to a word of the same shape when it preserves the colours, so it
+the affine diagram, such as the affine Weyl group. A diagram automorphism sends the word listing one
+colour class and then the other to a word of the same shape when it preserves the colours, so it
 fixes the bipartite Coxeter element, and to a word listing the classes in the opposite order when it
 exchanges them, so it inverts the element
-(`CoxeterSystem.diagramAut_bipartiteCoxeterElement_of_forall_eq` and
-`CoxeterSystem.diagramAut_bipartiteCoxeterElement_of_forall_eq_not`). Outside `Aₙ` and `Dₙ` with `n`
-odd, every diagram automorphism therefore fixes it
-(`TauCeti.AffineDynkinType.diagramAut_bipartiteCoxeterElement_eq_self`), for a Coxeter matrix on
-any finite index type whose Coxeter graph is isomorphic to the diagram.
+({name}`CoxeterSystem.diagramAut_bipartiteCoxeterElement_of_forall_eq` and
+{name}`CoxeterSystem.diagramAut_bipartiteCoxeterElement_of_forall_eq_not`). Outside $`A_n` and
+$`D_n` with $`n` odd, every diagram automorphism therefore fixes it
+({forward}`TauCeti.AffineDynkinType.diagramAut_bipartiteCoxeterElement_eq_self`), for a Coxeter
+matrix on any finite index type whose Coxeter graph is isomorphic to the diagram.
 
 ## Main definitions
 
-* `TauCeti.AffineDynkinType.reverseD`: the automorphism of `Dₙ` exchanging its two ends.
+* {forward}`TauCeti.AffineDynkinType.reverseD`: the automorphism of $`D_n` exchanging its two ends.
 
 ## Main results
 
-* `TauCeti.AffineDynkinType.isBipartite_graph_A_iff`: the cycle `Aₙ` is bipartite exactly when `n`
-  is odd.
-* `TauCeti.AffineDynkinType.isBipartite_graph_iff`: a valid affine diagram is bipartite exactly
-  when it is not a cycle `A₂ₘ`.
-* `TauCeti.AffineDynkinType.forall_coloring_reverseD_eq_iff`,
-  `TauCeti.AffineDynkinType.forall_coloring_reverseD_eq_not_iff`: the reversal of `Dₙ` preserves
-  the colours exactly when `n` is even and exchanges them exactly when `n` is odd.
-* `TauCeti.AffineDynkinType.exists_iso_forall_coloring_eq_not_iff`: a valid affine diagram has a
-  colour-exchanging automorphism exactly when it is `Aₙ` or `Dₙ` with `n` odd, and
-  `TauCeti.AffineDynkinType.coloring_iso_eq` says that otherwise every automorphism preserves the
-  colours.
-* `TauCeti.AffineDynkinType.diagramAut_bipartiteCoxeterElement_eq_self`: outside those cases every
-  diagram automorphism fixes the bipartite Coxeter element.
+* {forward}`TauCeti.AffineDynkinType.isBipartite_graph_A_iff`: the cycle $`A_n` is bipartite exactly
+  when $`n` is odd.
+* {forward}`TauCeti.AffineDynkinType.isBipartite_graph_iff`: a valid affine diagram is bipartite
+  exactly when it is not a cycle $`A_{2m}`.
+* {forward}`TauCeti.AffineDynkinType.forall_coloring_reverseD_eq_iff`,
+  {forward}`TauCeti.AffineDynkinType.forall_coloring_reverseD_eq_not_iff`: the reversal of $`D_n`
+  preserves the colours exactly when $`n` is even and exchanges them exactly when $`n` is odd.
+* {forward}`TauCeti.AffineDynkinType.exists_iso_forall_coloring_eq_not_iff`: a valid affine diagram
+  has a colour-exchanging automorphism exactly when it is $`A_n` or $`D_n` with $`n` odd, and
+  {forward}`TauCeti.AffineDynkinType.coloring_iso_eq` says that otherwise every automorphism
+  preserves the colours.
+* {forward}`TauCeti.AffineDynkinType.diagramAut_bipartiteCoxeterElement_eq_self`: outside those
+  cases every diagram automorphism fixes the bipartite Coxeter element.
 
 ## References
 
-* V. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4 and Table Aff 1, for the
+* V. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4 and Table Aff 1, for the
   diagrams.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, for the bipartite Coxeter
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, for the bipartite Coxeter
   element.
 -/
 
@@ -89,16 +93,16 @@ open SimpleGraph Finset
 
 /-! ## Which affine diagrams are bipartite -/
 
-/-- **The cycle `Aₙ` is bipartite exactly when `n` is odd**, that is, when it has an even number
-`n + 1` of nodes. -/
+/-- *The cycle $`A_n` is bipartite exactly when {lean}`n` is odd*, that is, when it has an even
+number $`n + 1` of nodes. -/
 theorem isBipartite_graph_A_iff {n : ℕ} (hn : 1 ≤ n) : (A n).graph.IsBipartite ↔ Odd n := by
   rw [graph_A]
   refine isBipartite_cycleGraph_iff.trans ?_
   rw [Nat.even_add_one, Nat.not_even_iff_odd]
   exact or_iff_left (by omega)
 
-/-- **The bipartite affine simply-laced diagrams**: a valid affine diagram is bipartite exactly
-when it is not a cycle `A₂ₘ` with an odd number of nodes. -/
+/-- *The bipartite affine simply-laced diagrams*: a valid affine diagram is bipartite exactly
+when it is not a cycle $`A_{2m}` with an odd number of nodes. -/
 theorem isBipartite_graph_iff {t : AffineDynkinType} (ht : t.Valid) :
     t.graph.IsBipartite ↔ ∀ m, t ≠ A (2 * m) := by
   cases t with
@@ -117,10 +121,10 @@ theorem isBipartite_graph_iff {t : AffineDynkinType} (ht : t.Valid) :
   | E7 => simpa using isBipartite_graph_E7
   | E8 => simpa using isBipartite_graph_E8
 
-/-! ## The reversal of `Dₙ` -/
+/-! ## The reversal of $`D_n` -/
 
-/-- The node numbers of `Dₙ` under the reversal: the path `0 - 1 - ⋯ - (n-2)` is reversed and the
-two leaves `n - 1` and `n`, at its second and penultimate nodes, are exchanged. -/
+/-- The node numbers of $`D_n` under the reversal: the path $`0 - 1 - \cdots - (n-2)` is reversed
+and the two leaves $`n - 1` and {lean}`n`, at its second and penultimate nodes, are exchanged. -/
 private def reverseDFun (n : ℕ) (i : Fin (D n).nodes) : Fin (D n).nodes :=
   if (i : ℕ) ≤ n - 2 then ⟨n - 2 - i, by simp only [nodes_D]; omega⟩
   else if (i : ℕ) = n - 1 then ⟨n, by simp⟩ else ⟨n - 1, by simp only [nodes_D]; omega⟩
@@ -138,7 +142,7 @@ private theorem reverseDFun_involutive {n : ℕ} (hn : 4 ≤ n) :
   rw [val_reverseDFun, val_reverseDFun]
   split_ifs <;> omega
 
-/-- The reversal of `Dₙ` carries edges to edges. -/
+/-- The reversal of $`D_n` carries edges to edges. -/
 private theorem adj_reverseDFun {n : ℕ} (hn : 4 ≤ n) {i j : Fin (D n).nodes}
     (h : (D n).graph.Adj i j) : (D n).graph.Adj (reverseDFun n i) (reverseDFun n j) := by
   have hi : (i : ℕ) < n + 1 := i.isLt
@@ -152,10 +156,10 @@ private theorem adj_reverseDFun {n : ℕ} (hn : 4 ≤ n) {i j : Fin (D n).nodes}
   generalize (j : ℕ) = b at *
   grind
 
-/-- **The reversal of `Dₙ`**: the graph automorphism reversing the path `0 - 1 - ⋯ - (n-2)` and
-exchanging the leaf `n - 1` at node `1` with the leaf `n` at node `n - 3`. It exchanges the two
-ends of the diagram, and it preserves the colours of a two-colouring exactly when `n` is even
-(`TauCeti.AffineDynkinType.forall_coloring_reverseD_eq_iff`). -/
+/-- *The reversal of $`D_n`*: the graph automorphism reversing the path $`0 - 1 - \cdots - (n-2)`
+and exchanging the leaf $`n - 1` at node $`1` with the leaf {lean}`n` at node $`n - 3`. It exchanges
+the two ends of the diagram, and it preserves the colours of a two-colouring exactly when {lean}`n`
+is even ({forward}`TauCeti.AffineDynkinType.forall_coloring_reverseD_eq_iff`). -/
 def reverseD {n : ℕ} (hn : 4 ≤ n) : (D n).graph ≃g (D n).graph where
   toEquiv := (reverseDFun_involutive hn).toPerm
   map_rel_iff' {i j} := by
@@ -163,33 +167,34 @@ def reverseD {n : ℕ} (hn : 4 ≤ n) : (D n).graph ≃g (D n).graph where
     refine ⟨fun h ↦ ?_, adj_reverseDFun hn⟩
     simpa only [reverseDFun_involutive hn _] using adj_reverseDFun hn h
 
-/-- The reversal of `Dₙ` on node numbers: it reverses the path `0 - 1 - ⋯ - (n-2)` and exchanges
-the leaves `n - 1` and `n`. -/
+/-- The reversal of $`D_n` on node numbers: it reverses the path $`0 - 1 - \cdots - (n-2)` and
+exchanges the leaves $`n - 1` and {lean}`n`. -/
 theorem val_reverseD {n : ℕ} (hn : 4 ≤ n) (i : Fin (D n).nodes) :
     (reverseD hn i : ℕ) =
       if (i : ℕ) ≤ n - 2 then n - 2 - i else if (i : ℕ) = n - 1 then n else n - 1 :=
   val_reverseDFun n i
 
-/-- The reversal of `Dₙ` is an involution. It is not a `simp` lemma: `simp` rewrites the node type
-`Fin (D n).nodes` to `Fin (n + 1)` by `TauCeti.AffineDynkinType.nodes_D` first. -/
+/-- The reversal of $`D_n` is an involution. It is not a {tactic}`simp` lemma: {tactic}`simp`
+rewrites the node type {lean}`Fin (D n).nodes` to {lean}`Fin (n + 1)` by
+{name}`TauCeti.AffineDynkinType.nodes_D` first. -/
 theorem reverseD_reverseD {n : ℕ} (hn : 4 ≤ n) (i : Fin (D n).nodes) :
     reverseD hn (reverseD hn i) = i :=
   reverseDFun_involutive hn i
 
-/-- The reversal of `Dₙ` is its own inverse. -/
+/-- The reversal of $`D_n` is its own inverse. -/
 @[simp]
 theorem reverseD_symm {n : ℕ} (hn : 4 ≤ n) : (reverseD hn).symm = reverseD hn :=
   RelIso.ext fun i ↦ (reverseD hn).symm_apply_eq.mpr (reverseD_reverseD hn i).symm
 
-/-- The reversal of `Dₙ` composed with itself is the identity. -/
+/-- The reversal of $`D_n` composed with itself is the identity. -/
 @[simp]
 theorem reverseD_trans_reverseD {n : ℕ} (hn : 4 ≤ n) :
     (reverseD hn).trans (reverseD hn) = .refl _ :=
   RelIso.ext fun i ↦ reverseD_reverseD hn i
 
-/-- **The reversal of `Dₙ` preserves the colours exactly when `n` is even**: it sends the end node
-`0` of the path to the other end node `n - 2`, an even number of steps away exactly when `n` is
-even. Otherwise it exchanges the two colours. -/
+/-- *The reversal of $`D_n` preserves the colours exactly when {lean}`n` is even*: it sends the end
+node $`0` of the path to the other end node $`n - 2`, an even number of steps away exactly when
+{lean}`n` is even. Otherwise it exchanges the two colours. -/
 theorem forall_coloring_reverseD_eq_iff {n : ℕ} (hn : 4 ≤ n) (c : (D n).graph.Coloring Bool) :
     (∀ i, c (reverseD hn i) = c i) ↔ Even n := by
   have h0 : reverseD hn ⟨0, by simp⟩ = ⟨n - 2, by simp only [nodes_D]; omega⟩ :=
@@ -207,7 +212,7 @@ theorem forall_coloring_reverseD_eq_iff {n : ℕ} (hn : 4 ≤ n) (c : (D n).grap
   exact ⟨fun h ↦ hev.mp (hpath.mp (h _)), fun h ↦ c.forall_apply_eq_of_apply_eq
     (graph_connected (valid_D.mpr hn)).preconnected (reverseD hn).toHom (hpath.mpr (hev.mpr h))⟩
 
-/-- **The reversal of `Dₙ` exchanges the colours exactly when `n` is odd.** -/
+/-- *The reversal of $`D_n` exchanges the colours exactly when {lean}`n` is odd.* -/
 theorem forall_coloring_reverseD_eq_not_iff {n : ℕ} (hn : 4 ≤ n) (c : (D n).graph.Coloring Bool) :
     (∀ i, c (reverseD hn i) = !c i) ↔ Odd n := by
   constructor
@@ -226,8 +231,8 @@ theorem forall_coloring_reverseD_eq_not_iff {n : ℕ} (hn : 4 ≤ n) (c : (D n).
 
 /-! ## Colour-exchanging automorphisms -/
 
-/-- The two-colouring of `E₇ = T₂,₄,₄` in which the trivalent node `0` is coloured `true`. Its
-colour classes have three and five nodes. -/
+/-- The two-colouring of $`E_7 = T_{2,4,4}` in which the trivalent node $`0` is coloured
+{name}`true`. Its colour classes have three and five nodes. -/
 private def coloringE7 : E7.graph.Coloring Bool :=
   Coloring.mk (![true, false, false, true, false, false, true, false] : Fin 8 → Bool)
     (@fun v w ↦ by
@@ -236,10 +241,11 @@ private def coloringE7 : E7.graph.Coloring Bool :=
       simp only [nodes_E7]
       decide)
 
-/-- **The affine diagrams with a colour-exchanging automorphism**: a valid affine simply-laced
-diagram with a two-colouring has a graph automorphism exchanging the two colour classes exactly
-when it is `Aₙ` or `Dₙ` with `n` odd. For `Aₙ` the rotation `TauCeti.cycleGraphAddRightIso 1` by
-one step is one, and for `Dₙ` the reversal `TauCeti.AffineDynkinType.reverseD`. -/
+/-- *The affine diagrams with a colour-exchanging automorphism*: a valid affine simply-laced diagram
+with a two-colouring has a graph automorphism exchanging the two colour classes exactly when it is
+$`A_n` or $`D_n` with $`n` odd. For $`A_n` the rotation {name}`TauCeti.cycleGraphAddRightIso`
+applied to $`1` by one step is one, and for $`D_n` the reversal
+{name}`TauCeti.AffineDynkinType.reverseD`. -/
 theorem exists_iso_forall_coloring_eq_not_iff {t : AffineDynkinType} (ht : t.Valid)
     (c : t.graph.Coloring Bool) :
     (∃ φ : t.graph ≃g t.graph, ∀ i, c (φ i) = !c i) ↔ ∃ n, Odd n ∧ (t = A n ∨ t = D n) := by
@@ -275,8 +281,8 @@ theorem exists_iso_forall_coloring_eq_not_iff {t : AffineDynkinType} (ht : t.Val
         ((c.cycleGraph_apply_add_eq_not_iff_odd_val i 1).mpr (by simp))⟩
     · exact ⟨reverseD (valid_D.mp ht), (forall_coloring_reverseD_eq_not_iff _ c).mpr hn⟩
 
-/-- **Outside `Aₙ` and `Dₙ` with `n` odd, every automorphism of a valid affine diagram preserves
-the colours of a two-colouring.** -/
+/-- *Outside $`A_n` and $`D_n` with $`n` odd, every automorphism of a valid affine diagram preserves
+the colours of a two-colouring.* -/
 theorem coloring_iso_eq {t : AffineDynkinType} (ht : t.Valid)
     (h : ¬∃ n, Odd n ∧ (t = A n ∨ t = D n)) (c : t.graph.Coloring Bool) (φ : t.graph ≃g t.graph)
     (i : Fin t.nodes) : c (φ i) = c i :=
@@ -285,12 +291,12 @@ theorem coloring_iso_eq {t : AffineDynkinType} (ht : t.Valid)
 
 /-! ## The bipartite Coxeter element -/
 
-/-- **Diagram automorphisms fix the bipartite Coxeter element outside `Aₙ` and `Dₙ` with `n`
-odd.** Let `M` be a Coxeter matrix on any finite index type whose Coxeter graph is isomorphic to a
-valid affine diagram other than these, as for the affine Weyl group of that type. Every diagram
-automorphism of `M` preserves the colours of a two-colouring, so it fixes the bipartite Coxeter
-element; for `Aₙ` and `Dₙ` with `n` odd, a colour-exchanging one inverts it instead
-(`CoxeterSystem.diagramAut_bipartiteCoxeterElement_of_forall_eq_not`). -/
+/-- *Diagram automorphisms fix the bipartite Coxeter element outside $`A_n` and $`D_n` with $`n`
+odd.* Let {lean}`M` be a Coxeter matrix on any finite index type whose Coxeter graph is isomorphic
+to a valid affine diagram other than these, as for the affine Weyl group of that type. Every diagram
+automorphism of {lean}`M` preserves the colours of a two-colouring, so it fixes the bipartite
+Coxeter element; for $`A_n` and $`D_n` with $`n` odd, a colour-exchanging one inverts it instead
+({name}`CoxeterSystem.diagramAut_bipartiteCoxeterElement_of_forall_eq_not`). -/
 theorem diagramAut_bipartiteCoxeterElement_eq_self {t : AffineDynkinType} (ht : t.Valid)
     (h : ¬∃ n, Odd n ∧ (t = A n ∨ t = D n)) {B : Type*} [Fintype B] {M : CoxeterMatrix B}
     (ψ : M.graph ≃g t.graph) {W : Type*} [Group W] (cs : CoxeterSystem M W)

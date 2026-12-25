@@ -11,79 +11,85 @@ public import TauCeti.LinearAlgebra.Orientation.ShortExact
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.LinearAlgebra.Basis.Exact
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation of a hyperplane transverse to a vector
 
-Let `V` be a vector space of dimension `k + 1` over a linearly ordered field, oriented by `o`, and
-let `W` be a subspace of dimension `k` with a vector `v ∉ W`. Then `o` and `v` orient `W`
-(`Orientation.transverse`): a basis `b` of `W` is positive exactly when `v, b 0, …, b (k - 1)` is
-a positive basis of `V` (`Orientation.transverse_eq_orientation_iff`). This is how an orientation
-of a manifold together with a transverse vector field orients a codimension-one subbundle of the
-tangent bundle, such as the tangent field of a transversely oriented codimension-one foliation.
-Placing `v` first follows the outward-normal-first convention for boundaries; placing it last
-instead multiplies the induced orientation by `(-1)ᵏ`.
+Let $`V` be a vector space of dimension $`k + 1` over a linearly ordered field, oriented by $`o`,
+and let $`W` be a subspace of dimension $`k` with a vector $`v \notin W`. Then $`o` and $`v` orient
+$`W` ({forward}`Orientation.transverse`): a basis $`b` of $`W` is positive exactly when
+$`v, b 0, \ldots, b (k - 1)` is a positive basis of $`V`
+({forward}`Orientation.transverse_eq_orientation_iff`). This is how an orientation of a manifold
+together with a transverse vector field orients a codimension-one subbundle of the tangent bundle,
+such as the tangent field of a transversely oriented codimension-one foliation. Placing $`v` first
+follows the outward-normal-first convention for boundaries; placing it last instead multiplies the
+induced orientation by $`(-1)^k`.
 
-The orientation can also be tested against an arbitrary basis `e` of `V`: `b` is positive exactly
-when the sign of the determinant `e.det (v, b 0, …, b (k - 1))` matches whether `o` is the
-orientation of `e` (`Orientation.transverse_eq_orientation_iff_det`). This is the form in which
-continuity of induced orientations is checked in local trivializations. The induced orientation
-depends only on the class of `v` modulo `W` (`Orientation.transverse_congr`).
+The orientation can also be tested against an arbitrary basis $`e` of $`V`: $`b` is positive exactly
+when the sign of the determinant $`\det_e(v, b(0), \ldots, b(k - 1))` matches whether $`o` is the
+orientation of $`e` ({forward}`Orientation.transverse_eq_orientation_iff_det`). This is the form in
+which continuity of induced orientations is checked in local trivializations. The induced
+orientation depends only on the class of $`v` modulo $`W` ({forward}`Orientation.transverse_congr`).
 
-When `W` is the boundary hyperplane of a half-space and `v` points out of it, this is the
+When $`W` is the boundary hyperplane of a half-space and $`v` points out of it, this is the
 outward-first boundary orientation, and the second half of the file computes it for the two
-constructions that orient fibre products. For a short exact sequence `0 → U → V → W → 0` oriented
-subspace first, `[V] = [U][W]`, cutting `U` and `V` down to compatible hyperplanes `U'` and `V'`
-gives the subspace-first orientation of `0 → U' → V' → W → 0`: informally,
-`[v][U'] = [U]` implies `[f v][U'][W] = [U][W]` (`Orientation.transverse_shortExact`). For a product
-`E × F`, the boundary of the first factor gives `[E][F] = [v][∂E][F]`
-(`Orientation.transverse_prod_left`), while the boundary of the second factor costs the sign
-`(-1) ^ dim E` of moving the outward vector past `E` (`Orientation.transverse_prod_right`).
-Cutting the quotient of the short exact sequence instead, a hyperplane `W'` of `W` with
-`[g v][W'] = [W]` gives the orientation `(-1) ^ dim U [U][W']` of the hyperplane `g⁻¹ W'` of `V`
-with the vector `v`: informally
-`[U][W] = [U][v][W'] = (-1) ^ dim U [v][U][W']` (`Orientation.transverse_shortExact_right`). When
-the quotient is the line `K`, the subspace `U` itself is the hyperplane, and receives
-`(-1) ^ dim U [U]` from a vector `v` with `g v > 0` (`Orientation.transverse_shortExact_singleton`)
-and `(-1) ^ (dim U + 1) [U]` from one with `g v < 0`
-(`Orientation.transverse_shortExact_singleton_of_neg`), since reversing the vector reverses the
-induced orientation (`Orientation.transverse_neg_vector`).
-Transported along a linear equivalence `L : K × F ≃ W`, the hyperplane `0 × F` of the second factor
-of `K × F`, with the transverse vector `L (1, 0)`, receives the orientation of `F`: informally
-`L_*([1][F]) = [L (1, 0)] L_*[F]` (`Orientation.transverse_reindex_map_prod_singleton`). This is how
-the orientation of a mapping torus and its suspension vector field orient the tangent spaces of its
-fibres.
+constructions that orient fibre products. For a short exact sequence $`0 \to U \to V \to W \to 0`
+oriented subspace first, $`[V] = [U][W]`, cutting $`U` and $`V` down to compatible hyperplanes $`U'`
+and $`V'` gives the subspace-first orientation of $`0 \to U' \to V' \to W \to 0`: informally,
+$`[v][U'] = [U]` implies $`[f(v)][U'][W] = [U][W]` ({forward}`Orientation.transverse_shortExact`).
+For a product $`E \times F`, the boundary of the first factor gives $`[E][F] = [v][\partial E][F]`
+({forward}`Orientation.transverse_prod_left`), while the boundary of the second factor costs the
+sign $`(-1)^{\dim E}` of moving the outward vector past $`E`
+({forward}`Orientation.transverse_prod_right`). Cutting the quotient of the short exact sequence
+instead, a hyperplane $`W'` of $`W` with $`[g(v)][W'] = [W]` gives the orientation
+$`(-1)^{\dim U} [U][W']` of the hyperplane $`g^{-1} W'` of $`V` with the vector $`v`: informally
+$`[U][W] = [U][v][W'] = (-1)^{\dim U} [v][U][W']`
+({forward}`Orientation.transverse_shortExact_right`). When the quotient is the line $`K`, the
+subspace $`U` itself is the hyperplane, and receives $`(-1)^{\dim U} [U]` from a vector $`v` with
+$`g(v) > 0` ({forward}`Orientation.transverse_shortExact_singleton`) and $`(-1)^{\dim U + 1} [U]`
+from one with $`g(v) < 0` ({forward}`Orientation.transverse_shortExact_singleton_of_neg`), since
+reversing the vector reverses the induced orientation
+({forward}`Orientation.transverse_neg_vector`). Transported along a linear equivalence
+$`L : K \times F \simeq W`, the hyperplane $`0 \times F` of the second factor of $`K \times F`, with
+the transverse vector $`L(1, 0)`, receives the orientation of $`F`: informally
+$`L_*([1][F]) = [L(1, 0)] L_*[F]` ({forward}`Orientation.transverse_reindex_map_prod_singleton`).
+This is how the orientation of a mapping torus and its suspension vector field orient the tangent
+spaces of its fibres.
 
 ## Main definitions
 
-* `Orientation.transverse`: the orientation of `W` induced by an orientation of `V` and a vector
-  `v ∉ W`.
+* {forward}`Orientation.transverse`: the orientation of $`W` induced by an orientation of $`V` and a
+  vector $`v \notin W`.
 
 ## Main results
 
-* `Orientation.transverse_eq_orientation_iff`: a basis `b` of `W` is positive exactly when the
-  basis `v, b 0, …, b (k - 1)` of `V` is.
-* `Orientation.transverse_eq_orientation_iff_det`: the same, read through the determinant with
-  respect to any basis of `V`.
-* `Orientation.transverse_neg`: reversing the orientation of `V` reverses the induced
+* {forward}`Orientation.transverse_eq_orientation_iff`: a basis $`b` of $`W` is positive exactly
+  when the basis $`v, b 0, \ldots, b (k - 1)` of $`V` is.
+* {forward}`Orientation.transverse_eq_orientation_iff_det`: the same, read through the determinant
+  with respect to any basis of $`V`.
+* {forward}`Orientation.transverse_neg`: reversing the orientation of $`V` reverses the induced
   orientation.
-* `Orientation.transverse_congr`: the induced orientation depends only on `v` modulo `W`.
-* `Orientation.transverse_neg_vector`: reversing the vector reverses the induced orientation.
-* `Orientation.transverse_shortExact`: outward-first boundary orientations commute with
+* {forward}`Orientation.transverse_congr`: the induced orientation depends only on $`v` modulo $`W`.
+* {forward}`Orientation.transverse_neg_vector`: reversing the vector reverses the induced
+  orientation.
+* {forward}`Orientation.transverse_shortExact`: outward-first boundary orientations commute with
   subspace-first orientations of short exact sequences.
-* `Orientation.transverse_shortExact_right`: the same for a hyperplane cut out of the quotient,
-  with the sign `(-1) ^ dim U`.
-* `Orientation.transverse_shortExact_singleton`,
-  `Orientation.transverse_shortExact_singleton_of_neg`: the subspace of a short exact sequence with
-  the line as quotient.
-* `Orientation.transverse_prod_left`, `Orientation.transverse_prod_right`: the boundary
-  orientation of a product along a hyperplane in either factor.
-* `Orientation.transverse_reindex_map_prod_singleton`: the hyperplane of the second factor of
-  `K × F`, transported along a linear equivalence, with the image of `(1, 0)`.
+* {forward}`Orientation.transverse_shortExact_right`: the same for a hyperplane cut out of the
+  quotient, with the sign $`(-1)^{\dim U}`.
+* {forward}`Orientation.transverse_shortExact_singleton`,
+  {forward}`Orientation.transverse_shortExact_singleton_of_neg`: the subspace of a short exact
+  sequence with the line as quotient.
+* {forward}`Orientation.transverse_prod_left`, {forward}`Orientation.transverse_prod_right`: the
+  boundary orientation of a product along a hyperplane in either factor.
+* {forward}`Orientation.transverse_reindex_map_prod_singleton`: the hyperplane of the second factor
+  of $`K \times F`, transported along a linear equivalence, with the image of $`(1, 0)`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 15
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 15
   (orientations of hypersurfaces induced by a transverse vector field, Proposition 15.21).
 -/
 
@@ -97,8 +103,8 @@ namespace Orientation
 
 variable {R V : Type*} [Field R] [AddCommGroup V] [Module R V] {k : ℕ} {W : Submodule R V} {v : V}
 
-/-- A basis of a subspace `W` of dimension `k` of a space `V` of dimension `k + 1`, the reference
-basis against which `Orientation.transverse` is defined. -/
+/-- A basis of a subspace {lean}`W` of dimension {lean}`k` of a space {lean}`V` of dimension
+$`k + 1`, the reference basis against which {forward}`Orientation.transverse` is defined. -/
 private def refBasis (hV : finrank R V = k + 1) (hW : finrank R W = k) : Basis (Fin k) R W :=
   haveI : FiniteDimensional R V := .of_finrank_eq_succ hV
   finBasisOfFinrankEq R W hW
@@ -107,18 +113,18 @@ variable [LinearOrder R] [IsStrictOrderedRing R] (o : Orientation R V (Fin (k + 
   (hV : finrank R V = k + 1) (hW : finrank R W = k) (hv : v ∉ W)
 
 open Classical in
-/-- The orientation of a subspace `W` of dimension `k` of a space `V` of dimension `k + 1`
-induced by an orientation `o` of `V` and a vector `v ∉ W`: a basis `b` of `W` is positive exactly
-when `v, b 0, …, b (k - 1)` is a positive basis of `V`
-(`Orientation.transverse_eq_orientation_iff`). -/
+/-- The orientation of a subspace {lean}`W` of dimension {lean}`k` of a space {lean}`V` of dimension
+$`k + 1` induced by an orientation {lean}`o` of {lean}`V` and a vector $`v \notin W`: a basis $`b`
+of {lean}`W` is positive exactly when $`v, b 0, \ldots, b (k - 1)` is a positive basis of {lean}`V`
+({forward}`Orientation.transverse_eq_orientation_iff`). -/
 def transverse : Orientation R W (Fin k) :=
   if (Basis.mkFinConsOfNotMem v (refBasis hV hW) hv hV).orientation = o then
     (refBasis hV hW).orientation
   else -(refBasis hV hW).orientation
 
-/-- **The transverse orientation is characterized by prepending the vector.** A basis `b` of `W`
-is positive for the orientation induced by `o` and `v` exactly when the basis `c` of `V` with
-`c = (v, b 0, …, b (k - 1))` is positive for `o`. -/
+/-- *The transverse orientation is characterized by prepending the vector.* A basis {lean}`b` of
+{lean}`W` is positive for the orientation induced by {lean}`o` and {lean}`v` exactly when the basis
+{lean}`c` of {lean}`V` with $`c = (v, b 0, \ldots, b (k - 1))` is positive for {lean}`o`. -/
 theorem transverse_eq_orientation_iff (b : Basis (Fin k) R W) (c : Basis (Fin (k + 1)) R V)
     (hc : ⇑c = Fin.cons v (W.subtype ∘ b)) :
     o.transverse hV hW hv = b.orientation ↔ c.orientation = o := by
@@ -138,10 +144,10 @@ theorem transverse_eq_orientation_iff (b : Basis (Fin k) R W) (c : Basis (Fin (k
       ne_comm (a := c.orientation)]
     exact not_congr key.symm
 
-/-- **The transverse orientation through determinants.** For any basis `e` of `V`, a basis `b` of
-`W` is positive for the orientation induced by `o` and `v` exactly when the determinant
-`e.det (v, b 0, …, b (k - 1))` is positive if `o` is the orientation of `e`, and negative
-otherwise. -/
+/-- *The transverse orientation through determinants.* For any basis {lean}`e` of {lean}`V`, a basis
+{lean}`b` of {lean}`W` is positive for the orientation induced by {lean}`o` and {lean}`v` exactly
+when the determinant $`\det_e(v, b(0), \ldots, b(k - 1))` is positive if {lean}`o` is the
+orientation of {lean}`e`, and negative otherwise. -/
 theorem transverse_eq_orientation_iff_det (b : Basis (Fin k) R W) (e : Basis (Fin (k + 1)) R V) :
     o.transverse hV hW hv = b.orientation ↔
       (o = e.orientation ↔ 0 < e.det (Fin.cons v (W.subtype ∘ b))) := by
@@ -156,7 +162,7 @@ theorem transverse_eq_orientation_iff_det (b : Basis (Fin k) R W) (e : Basis (Fi
     rw [← e.orientation_ne_iff_eq_neg]
     exact ne_comm
 
-/-- Reversing the orientation of `V` reverses the induced orientation of `W`. -/
+/-- Reversing the orientation of {lean}`V` reverses the induced orientation of {lean}`W`. -/
 @[simp]
 theorem transverse_neg : (-o).transverse hV hW hv = -o.transverse hV hW hv := by
   set b := refBasis hV hW
@@ -167,16 +173,16 @@ theorem transverse_neg : (-o).transverse hV hW hv = -o.transverse hV hW hv := by
   rw [transverse_eq_orientation_iff o hV hW hv b c hc,
     ← ne_iff_eq_neg_of_card_eq_finrank _ _ (finrank_eq_card_basis c).symm, not_not]
 
-/-- Scaling the orientation of `V` by a unit scales the induced orientation of `W`. -/
+/-- Scaling the orientation of {lean}`V` by a unit scales the induced orientation of {lean}`W`. -/
 @[simp]
 theorem transverse_units_smul (u : Rˣ) :
     (u • o).transverse hV hW hv = u • o.transverse hV hW hv :=
   Module.Ray.units_smul_of_map_neg (F := (Orientation.transverse · hV hW hv))
     (transverse_neg · hV hW hv) u o
 
-/-- Two vectors `v, v' ∉ W` induce the same orientation of `W` exactly when, for a basis `b` of
-`W` and a basis `e` of `V`, the determinants `e.det (v', b 0, …)` and `e.det (v, b 0, …)` are
-positive together. -/
+/-- Two vectors $`v, v' \notin W` induce the same orientation of {lean}`W` exactly when, for a basis
+{lean}`b` of {lean}`W` and a basis {lean}`e` of {lean}`V`, the determinants
+$`\det_e(v', b(0), \ldots)` and $`\det_e(v, b(0), \ldots)` are positive together. -/
 private theorem transverse_eq_transverse_iff_det {v' : V} (hv' : v' ∉ W) (b : Basis (Fin k) R W)
     (e : Basis (Fin (k + 1)) R V) :
     o.transverse hV hW hv' = o.transverse hV hW hv ↔
@@ -189,8 +195,8 @@ private theorem transverse_eq_transverse_iff_det {v' : V} (hv' : v' ∉ W) (b : 
     simp only [hb, hb', true_iff, hne, hne.symm, false_iff] at h h' ⊢ <;>
     tauto
 
-/-- The transverse orientation depends only on the class of the vector modulo `W`: two vectors
-`v, v' ∉ W` with `v' - v ∈ W` induce the same orientation of `W`. -/
+/-- The transverse orientation depends only on the class of the vector modulo {lean}`W`: two vectors
+$`v, v' \notin W` with $`v' - v \in W` induce the same orientation of {lean}`W`. -/
 theorem transverse_congr {v' : V} (hv' : v' ∉ W) (hvv' : v' - v ∈ W) :
     o.transverse hV hW hv' = o.transverse hV hW hv := by
   have : FiniteDimensional R V := .of_finrank_eq_succ hV
@@ -206,8 +212,8 @@ theorem transverse_congr {v' : V} (hv' : v' ∉ W) (hvv' : v' - v ∈ W) :
       e.det.toMultilinearMap.cons_add (W.subtype ∘ b) v (v' - v)
   rw [transverse_eq_transverse_iff_det o hV hW hv hv' b e, hdet]
 
-/-- Reversing the vector reverses the induced orientation: `-v` and `v` lie on opposite sides of
-`W`. -/
+/-- Reversing the vector reverses the induced orientation: $`-v` and {lean}`v` lie on opposite sides
+of {lean}`W`. -/
 theorem transverse_neg_vector (hv' : -v ∉ W) :
     o.transverse hV hW hv' = -o.transverse hV hW hv := by
   have : FiniteDimensional R V := .of_finrank_eq_succ hV
@@ -244,14 +250,15 @@ variable {K U V W : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   {U' V' : Type*} [AddCommGroup U'] [Module K U'] [AddCommGroup V'] [Module K V']
   [FiniteDimensional K U'] {f' : U' →ₗ[K] V'} {g' : V' →ₗ[K] W}
 
-/-- **Outward-first boundary orientations of a short exact sequence.** Let
-`0 → U → V → W → 0` and `0 → U' → V' → W → 0` be short exact sequences, and let `ι : U' → U`
-and `J : V' → V` be injective maps commuting with them, whose images are hyperplanes. Let
-`u ∈ U` lie outside the image of `ι`, and let `oU'` be the orientation of `U'` corresponding to
-the orientation of the image of `ι` induced by `oU` and `u`. Then the orientation of the image of
-`J` induced by the subspace-first orientation `[U][W]` of `V` and the vector `f u` corresponds to
-the subspace-first orientation `[U'][W]` of `V'`. Informally, `[u][U'] = [U]` gives
-`[f u][U'][W] = [U][W]`. -/
+/-- *Outward-first boundary orientations of a short exact sequence.* Let
+$`0 \to U \to V \to W \to 0` and $`0 \to U' \to V' \to W \to 0` be short exact sequences, and let
+$`\iota : U' \to U` and $`J : V' \to V` be injective maps commuting with them, whose images are
+hyperplanes. Let $`u \in U` lie outside the image of {lean}`ι`, and let {lean}`oU'` be the
+orientation of {lean}`U'` corresponding to the orientation of the image of {lean}`ι` induced by
+{lean}`oU` and {lean}`u`. Then the orientation of the image of {lean}`J` induced by the
+subspace-first orientation $`[U][W]` of {lean}`V` and the vector {lean}`f u` corresponds to the
+subspace-first orientation $`[U'][W]` of {lean}`V'`. Informally, $`[u][U'] = [U]` gives
+$`[f(u)][U'][W] = [U][W]`. -/
 theorem transverse_shortExact (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) (hf' : Function.Injective f') (hfg' : Function.Exact f' g')
     (hg' : Function.Surjective g') {ι : U' →ₗ[K] U} {J : V' →ₗ[K] V} (hι : Function.Injective ι)
@@ -341,8 +348,8 @@ variable {K U V W : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
   {a c : ℕ}
 
-/-- `Orientation.transverse_shortExact_right` when the orientations of `U` and `W'` are those of
-bases `b` and `e'`. -/
+/-- {forward}`Orientation.transverse_shortExact_right` when the orientations of {lean}`U` and
+{lean}`W'` are those of bases {lean}`b` and {lean}`e'`. -/
 private theorem transverse_shortExact_right_of_basis {V' W' : Type*} [AddCommGroup V'] [Module K V']
     [AddCommGroup W'] [Module K W'] [FiniteDimensional K U] [FiniteDimensional K W]
     [FiniteDimensional K W'] {f : U →ₗ[K] V} {g : V →ₗ[K] W} {f' : U →ₗ[K] V'}
@@ -402,16 +409,17 @@ private theorem transverse_shortExact_right_of_basis {V' W' : Type*} [AddCommGro
   congr 1
   exact (transverse_eq_orientation_iff _ hV hVJ hv (B'.map eJ) B hB).2 rfl
 
-/-- **Outward-first boundary orientations through the quotient of a short exact sequence.** Let
-`0 → U → V → W → 0` and `0 → U → V' → W' → 0` be short exact sequences with the same subspace,
-and let `J : V' → V` and `ι : W' → W` be injective maps commuting with them, whose images are
-hyperplanes. Let `v ∈ V` lie outside the image of `J`, with `g v` outside the image of `ι`, and
-let `oW'` be the orientation of `W'` corresponding to the orientation of the image of `ι` induced
-by `oW` and `g v`. Then the orientation of the image of `J` induced by the subspace-first
-orientation `[U][W]` of `V` and the vector `v` is `(-1) ^ dim U` times the subspace-first
-orientation `[U][W']` of `V'`. Informally, `[g v][W'] = [W]` gives
-`[U][W] = [U][v][W'] = (-1) ^ dim U [v][U][W']`. This is the counterpart of
-`Orientation.transverse_shortExact` for a hyperplane cut out of the quotient rather than the
+/-- *Outward-first boundary orientations through the quotient of a short exact sequence.* Let
+$`0 \to U \to V \to W \to 0` and $`0 \to U \to V' \to W' \to 0` be short exact sequences with the
+same subspace, and let $`J : V' \to V` and $`\iota : W' \to W` be injective maps commuting with
+them, whose images are hyperplanes. Let $`v \in V` lie outside the image of {lean}`J`, with
+{lean}`g v` outside the image of {lean}`ι`, and let {lean}`oW'` be the orientation of {lean}`W'`
+corresponding to the orientation of the image of {lean}`ι` induced by {lean}`oW` and {lean}`g v`.
+Then the orientation of the image of {lean}`J` induced by the subspace-first orientation $`[U][W]`
+of {lean}`V` and the vector {lean}`v` is $`(-1)^{\dim U}` times the subspace-first orientation
+$`[U][W']` of {lean}`V'`. Informally, $`[g(v)][W'] = [W]` gives
+$`[U][W] = [U][v][W'] = (-1)^{\dim U} [v][U][W']`. This is the counterpart of
+{name}`Orientation.transverse_shortExact` for a hyperplane cut out of the quotient rather than the
 subspace. -/
 theorem transverse_shortExact_right {V' W' : Type*} [AddCommGroup V'] [Module K V']
     [AddCommGroup W'] [Module K W'] [FiniteDimensional K U] [FiniteDimensional K W]
@@ -449,11 +457,13 @@ theorem transverse_shortExact_right {V' W' : Type*} [AddCommGroup V'] [Module K 
       at hneg ⊢
     exact hneg
 
-/-- **The subspace of a short exact sequence with the line as quotient.** Let
-`0 → U → V → K → 0` be a short exact sequence, with `K` oriented by its standard basis, and let
-`v ∈ V` with `0 < g v`. The orientation of the image of `f` induced by the subspace-first
-orientation `[U][K]` of `V` and the vector `v` is `(-1) ^ dim U` times the image of the
-orientation of `U`: informally `[U][K] = [U][v] = (-1) ^ dim U [v][U]`. -/
+/-- *The subspace of a short exact sequence with the line as quotient.* Let
+$`0 \to U \to V \to K \to 0` be a short exact sequence, with {lean}`K` oriented by its standard
+basis, and let $`v \in V` with {lean}`0 < g v`. The orientation of the image of {lean}`f` induced by
+the subspace-first orientation $`[U][K]` of {lean}`V` and the vector {lean}`v` is $`(-1)^{\dim U}`
+times the image of the orientation of {lean}`U`: informally
+$`[U][K] = [U][v] = (-1)^{\dim U} [v][U]`.
+-/
 theorem transverse_shortExact_singleton [FiniteDimensional K U] {f : U →ₗ[K] V} {g : V →ₗ[K] K}
     (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g) {v : V}
     (hgv : 0 < g v) (hv : v ∉ LinearMap.range f) (oU : Orientation K U (Fin a))
@@ -495,11 +505,11 @@ theorem transverse_shortExact_singleton [FiniteDimensional K U] {f : U →ₗ[K]
   congr 1
   exact (transverse_eq_orientation_iff _ hV hUf hv (b.map ef) B hB).2 rfl
 
-/-- **The subspace of a short exact sequence with the line as quotient, from the negative side.**
-Let `0 → U → V → K → 0` be a short exact sequence, with `K` oriented by its standard basis, and
-let `v ∈ V` with `g v < 0`. The orientation of the image of `f` induced by the subspace-first
-orientation `[U][K]` of `V` and the vector `v` is `(-1) ^ (dim U + 1)` times the image of the
-orientation of `U`. -/
+/-- *The subspace of a short exact sequence with the line as quotient, from the negative side.* Let
+$`0 \to U \to V \to K \to 0` be a short exact sequence, with {lean}`K` oriented by its standard
+basis, and let $`v \in V` with {lean}`g v < 0`. The orientation of the image of {lean}`f` induced by
+the subspace-first orientation $`[U][K]` of {lean}`V` and the vector {lean}`v` is
+$`(-1)^{\dim U + 1}` times the image of the orientation of {lean}`U`. -/
 theorem transverse_shortExact_singleton_of_neg [FiniteDimensional K U] {f : U →ₗ[K] V}
     {g : V →ₗ[K] K} (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) {v : V} (hgv : g v < 0) (hv : v ∉ LinearMap.range f)
@@ -524,10 +534,10 @@ variable {K E F : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup E] [Module K E] [AddCommGroup F] [Module K F]
   [FiniteDimensional K E] [FiniteDimensional K F] {m n k : ℕ}
 
-/-- **The boundary of the first factor of a product.** Let `p` be a hyperplane in `E` and
-`v ∈ E × F` with `v.1 ∉ p`. The orientation of `p × F` induced by the product orientation `[E][F]`
-and the vector `v` is the product of the orientation of `p` induced by `[E]` and `v.1` with
-`[F]`: informally `[E][F] = [v.1][p][F]`. -/
+/-- *The boundary of the first factor of a product.* Let {lean}`p` be a hyperplane in {lean}`E` and
+$`v \in E \times F` with {lean}`v.1 ∉ p`. The orientation of $`p \times F` induced by the product
+orientation $`[E][F]` and the vector {lean}`v` is the product of the orientation of {lean}`p`
+induced by $`[E]` and {lean}`v.1` with $`[F]`: informally $`[E][F] = [v_1][p][F]`. -/
 theorem transverse_prod_left {p : Submodule K E} {v : E × F} (hv₁ : v.1 ∉ p)
     (o : Orientation K E (Fin (m + 1))) (o' : Orientation K F (Fin n)) (hE : finrank K E = m + 1)
     (hp : finrank K p = m) (hF : finrank K F = n) (hk : m + n = k)
@@ -572,10 +582,11 @@ theorem transverse_prod_left {p : Submodule K E} {v : E × F} (hv₁ : v.1 ∉ p
     ← Basis.orientation_map]
   exact (transverse_eq_orientation_iff _ hV hW hv₀ (P'.map eJ) P hP).2 rfl
 
-/-- **The boundary of the second factor of a product.** Let `p` be a hyperplane in `F` and
-`v ∈ E × F` with `v.2 ∉ p`. The orientation of `E × p` induced by the product orientation `[E][F]`
-and the vector `v` is `(-1) ^ dim E` times the product of `[E]` with the orientation of `p` induced
-by `[F]` and `v.2`: informally `[E][F] = [E][v.2][p] = (-1) ^ dim E [v.2][E][p]`. -/
+/-- *The boundary of the second factor of a product.* Let {lean}`p` be a hyperplane in {lean}`F` and
+$`v \in E \times F` with {lean}`v.2 ∉ p`. The orientation of $`E \times p` induced by the product
+orientation $`[E][F]` and the vector {lean}`v` is $`(-1)^{\dim E}` times the product of $`[E]` with
+the orientation of {lean}`p` induced by $`[F]` and {lean}`v.2`: informally
+$`[E][F] = [E][v_2][p] = (-1)^{\dim E} [v_2][E][p]`. -/
 theorem transverse_prod_right {p : Submodule K F} {v : E × F} (hv₂ : v.2 ∉ p)
     (o : Orientation K E (Fin m)) (o' : Orientation K F (Fin (n + 1))) (hE : finrank K E = m)
     (hF : finrank K F = n + 1) (hp : finrank K p = n) (hk : m + n = k)
@@ -630,11 +641,12 @@ theorem transverse_prod_right {p : Submodule K F} {v : E × F} (hv₂ : v.2 ∉ 
   congr 1
   exact (transverse_eq_orientation_iff _ hV hW hv₀ (P'.map eJ) P hP).2 rfl
 
-/-- **The hyperplane of the second factor of `K × F`, transported.** Let `L : K × F ≃ W` be a
-linear equivalence and `f : F ≃ V` an isomorphism onto a hyperplane `V` of `W` with
-`f u = L (0, u)`. The orientation of `V` induced by the image under `L` of the product orientation
-`[K][F]`, for the standard orientation of `K`, and the vector `L (1, 0)` is the image under `f` of
-the orientation of `F`: informally, `L_*([1][F]) = [L (1, 0)] f_*[F]`. -/
+/-- *The hyperplane of the second factor of $`K \times F`, transported.* Let
+$`L : K \times F \simeq W` be a linear equivalence and $`f : F \simeq V` an isomorphism onto a
+hyperplane {lean}`V` of {lean}`W` with $`f(u) = L(0, u)`. The orientation of {lean}`V` induced by
+the image under {lean}`L` of the product orientation $`[K][F]`, for the standard orientation of
+{lean}`K`, and the vector {lean}`L (1, 0)` is the image under {lean}`f` of the orientation of
+{lean}`F`: informally, $`L_*([1][F]) = [L(1, 0)] f_*[F]`. -/
 theorem transverse_reindex_map_prod_singleton {W : Type*} [AddCommGroup W] [Module K W]
     {V : Submodule K W} (L : (K × F) ≃ₗ[K] W) (f : F ≃ₗ[K] V) (hf : ∀ u, (f u : W) = L (0, u))
     (o : Orientation K F (Fin n)) (hF : finrank K F = n) (hW : finrank K W = n + 1)

@@ -11,26 +11,32 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.LinearAlgebra.CrossProduct
 import TauCeti.LinearAlgebra.Projectivization.Collinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product of two points of the projective plane
 
-For two distinct points `v` and `w` of the projective plane `ℙ F (Fin 3 → F)`, the cross product
-`Projectivization.cross v w` is orthogonal to both of them
-(`Projectivization.cross_orthogonal_left`, `Projectivization.cross_orthogonal_right`). This file
-proves that it is the only such point (`Projectivization.eq_cross_of_orthogonal`): a point
-orthogonal to two distinct points is their cross product. Dually, two distinct lines of the plane
-meet in exactly one point, spanned by the cross product of their defining linear forms.
+For two distinct points $`v` and $`w` of the projective plane
+$`\mathbb{P}(F, \operatorname{Fin}(3) \to F)`, the cross product {name}`Projectivization.cross` of
+$`v` and $`w` is orthogonal to both of them ({name}`Projectivization.cross_orthogonal_left`,
+{name}`Projectivization.cross_orthogonal_right`). This file proves that it is the only such point
+({forward}`Projectivization.eq_cross_of_orthogonal`): a point orthogonal to two distinct points is
+their cross product. Dually, two distinct lines of the plane meet in exactly one point, spanned by
+the cross product of their defining linear forms.
 
-For points `a ≠ b` and `c ≠ d` such that the four points are not collinear, the lines `cross a b`
-and `cross c d` are distinct, and their meet is the point of the vector
-`(a.rep × b.rep) × (c.rep × d.rep)` (`Projectivization.cross_cross_eq_mk`).
+For points $`a \ne b` and $`c \ne d` such that the four points are not collinear, the lines
+$`\operatorname{cross}(a, b)` and $`\operatorname{cross}(c, d)` are distinct, and their meet is the
+point of the vector $`(a' \times b') \times (c' \times d')`, where $`a'`, $`b'`, $`c'`, $`d'` are
+the representatives ({name}`Projectivization.rep`) of $`a`, $`b`, $`c`, $`d`
+({forward}`Projectivization.cross_cross_eq_mk`).
 
-A set of points of the plane is collinear (`Projectivization.IsCollinear`) exactly when all its
-points are orthogonal to one point, the normal of a line containing them
-(`Projectivization.isCollinear_iff_exists_orthogonal`). This identifies collinearity in the
-projective space `ℙ F (Fin 3 → F)` with collinearity in Mathlib's projective plane over `F`,
-whose lines are given by their normals.
+A set of points of the plane is collinear ({name}`Projectivization.IsCollinear`) exactly when all
+its points are orthogonal to one point, the normal of a line containing them
+({forward}`Projectivization.isCollinear_iff_exists_orthogonal`). This identifies collinearity in the
+projective space $`\mathbb{P}(F, \operatorname{Fin}(3) \to F)` with collinearity in Mathlib's
+projective plane over $`F`, whose lines are given by their normals.
 -/
 
 public section
@@ -42,8 +48,9 @@ namespace Projectivization
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
-/-- **A point orthogonal to two distinct points is their cross product.** If `u` is orthogonal to
-two distinct points `v` and `w` of the projective plane, then `u = cross v w`. -/
+/-- *A point orthogonal to two distinct points is their cross product.* If {lean}`u` is orthogonal
+to two distinct points {lean}`v` and {lean}`w` of the projective plane, then {lean}`u = cross v w`.
+-/
 theorem eq_cross_of_orthogonal {u v w : ℙ F (Fin 3 → F)} (hvw : v ≠ w) (hv : u.orthogonal v)
     (hw : u.orthogonal w) : u = cross v w := by
   induction u with | h u hu =>
@@ -55,9 +62,9 @@ theorem eq_cross_of_orthogonal {u v w : ℙ F (Fin 3 → F)} (hvw : v ≠ w) (hv
     cross_cross_eq_smul_sub_smul', hw, dotProduct_comm, hv, zero_smul, zero_smul, sub_zero]
 
 omit [DecidableEq F] in
-/-- If `a ≠ b`, `c ≠ d` and the four points `a, b, c, d` are not collinear, then the lines
-`a × b` and `c × d` are distinct: the double cross product `(a × b) × (c × d)` of the
-representatives is nonzero. -/
+/-- If $`a \ne b`, $`c \ne d` and the four points $`a, b, c, d` are not collinear, then the lines
+$`a \times b` and $`c \times d` are distinct: the double cross product
+$`(a \times b) \times (c \times d)` of the representatives is nonzero. -/
 theorem cross_cross_rep_ne_zero {a b c d : ℙ F (Fin 3 → F)} (hab : a ≠ b) (hcd : c ≠ d)
     (h : ¬ IsCollinear {a, b, c, d}) : (a.rep ⨯₃ b.rep) ⨯₃ (c.rep ⨯₃ d.rep) ≠ 0 := by
   intro h0
@@ -73,8 +80,9 @@ theorem cross_cross_rep_ne_zero {a b c d : ℙ F (Fin 3 → F)} (hab : a ≠ b) 
   exact ⟨le_sup_left, le_sup_right, hspan c (neg_eq_zero.1 hc),
     hspan d (by rwa [dotProduct_comm])⟩
 
-/-- If `a ≠ b`, `c ≠ d` and the four points `a, b, c, d` are not collinear, then the meet of the
-lines `cross a b` and `cross c d` is the point of `(a × b) × (c × d)` on the representatives. -/
+/-- If $`a \ne b`, $`c \ne d` and the four points $`a, b, c, d` are not collinear, then the meet of
+the lines {lean}`cross a b` and {lean}`cross c d` is the point of
+$`(a \times b) \times (c \times d)` on the representatives. -/
 theorem cross_cross_eq_mk {a b c d : ℙ F (Fin 3 → F)} (hab : a ≠ b) (hcd : c ≠ d)
     (h : ¬ IsCollinear {a, b, c, d}) :
     cross (cross a b) (cross c d) =
@@ -85,7 +93,7 @@ theorem cross_cross_eq_mk {a b c d : ℙ F (Fin 3 → F)} (hab : a ≠ b) (hcd :
 
 omit [DecidableEq F] in
 /-- A set of points of the projective plane over a field is collinear exactly when all its points
-are orthogonal to one point `w`, that is, lie on the line with normal `w`. -/
+are orthogonal to one point $`w`, that is, lie on the line with normal $`w`. -/
 theorem isCollinear_iff_exists_orthogonal {S : Set (ℙ F (Fin 3 → F))} :
     IsCollinear S ↔ ∃ w, ∀ p ∈ S, p.orthogonal w := by
   constructor

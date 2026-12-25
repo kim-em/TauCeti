@@ -7,11 +7,13 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Basic
 
+set_option doc.verso true
+
 /-!
 # Powers of Eichler transvections
 
-Powers of `E_{u,w}` are obtained by multiplying its parameter by the exponent. This is the
-one-parameter subgroup law of `QuadraticMap.transvectionHom`, read on representatives. In
+Powers of $`E_{u,w}` are obtained by multiplying its parameter by the exponent. This is the
+one-parameter subgroup law of {name}`QuadraticMap.transvectionHom`, read on representatives. In
 particular, the nonnegative powers of a rational transvection have uniformly controlled
 integrality at finite places.
 -/
@@ -26,7 +28,8 @@ open _root_.QuadraticMap
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {Q : QuadraticForm R M} {u w : M}
 
-/-- The `n`th power of an Eichler transvection is the transvection with parameter `n • w`. -/
+/-- The {lean}`n`th power of an Eichler transvection is the transvection with parameter
+$`n \cdot w`. -/
 @[simp]
 theorem transvection_pow (hu : Q u = 0) (huw : polar Q u w = 0) (n : ℕ) :
     transvection Q hu huw ^ n = transvection Q (w := n • w) hu

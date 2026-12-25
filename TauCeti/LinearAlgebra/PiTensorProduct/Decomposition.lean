@@ -9,17 +9,19 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.SlotSum
 public import TauCeti.Algebra.DirectSum.Internal
 public import Mathlib.LinearAlgebra.PiTensorProduct.DirectSum
 
+set_option doc.verso true
+
 /-!
 # The total-degree decomposition of a finite tensor product
 
-If each factor is the internal direct sum of its homogeneous pieces, the total-degree pieces
-of their finite tensor product also form an internal direct sum. This equips the existing
-`TauCeti.PiTensorProduct.totalDegreePiece` with `DirectSum.Decomposition`, so that every tensor
-has a unique finite homogeneous expansion. In particular the construction applies to tensor
+If each factor is the internal direct sum of its homogeneous pieces, the total-degree pieces of
+their finite tensor product also form an internal direct sum. This equips the existing
+{name}`TauCeti.PiTensorProduct.totalDegreePiece` with {name}`DirectSum.Decomposition`, so that every
+tensor has a unique finite homogeneous expansion. In particular the construction applies to tensor
 products of total resolutions, where a comparison map is assembled degree by degree.
 
 The construction distributes the tensor product over the direct sums using Mathlib's
-`PiTensorProduct.ofDirectSumEquiv`, then collects multidegrees with the same sum. It needs no
+{name}`PiTensorProduct.ofDirectSumEquiv`, then collects multidegrees with the same sum. It needs no
 flatness hypothesis: the inclusions of the homogeneous pieces are split. For an empty family,
 the empty tensor product is concentrated in degree zero; the same construction covers this case.
 -/

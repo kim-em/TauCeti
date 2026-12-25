@@ -9,35 +9,39 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.Orientation
 import TauCeti.LinearAlgebra.Determinant.Dual
 import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual orientation
 
-An orientation of a finite-dimensional vector space `M` over an ordered field determines an
-orientation of its dual `M*`: the orientation of the dual basis `(b₁*, …, bₙ*)` of any basis
-`(b₁, …, bₙ)` of the given orientation (`Orientation.dual`). This does not depend on the basis,
-since the determinant of one dual basis in another is the inverse of the determinant of the
-corresponding bases (`Module.Basis.dualBasis_det_dualBasis_mul_det`), so it has the same sign
-(`Module.Basis.orientation_dualBasis_eq_iff`). Taking dual orientations is a bijection
-(`Orientation.dualEquiv`) that commutes with reversing orientations (`Orientation.dual_neg`).
+An orientation of a finite-dimensional vector space $`M` over an ordered field determines an
+orientation of its dual $`M^*`: the orientation of the dual basis $`(b_1^*, \ldots, b_n^*)` of any
+basis $`(b_1, \ldots, b_n)` of the given orientation ({forward}`Orientation.dual`). This does not
+depend on the basis, since the determinant of one dual basis in another is the inverse of the
+determinant of the corresponding bases ({name}`Module.Basis.dualBasis_det_dualBasis_mul_det`), so it
+has the same sign ({forward}`Module.Basis.orientation_dualBasis_eq_iff`). Taking dual orientations
+is a bijection ({forward}`Orientation.dualEquiv`) that commutes with reversing orientations
+({forward}`Orientation.dual_neg`).
 
-For a line the dual orientation has a direct description: a nonzero functional `f` is positive for
+For a line the dual orientation has a direct description: a nonzero functional $`f` is positive for
 the dual of an orientation exactly when it takes a positive value on the positive vectors
-(`Module.Basis.orientation_eq_dual_iff`). This is how a coorientation of a hyperplane field, an
-orientation of the annihilator line, corresponds to an orientation of the quotient line.
+({forward}`Module.Basis.orientation_eq_dual_iff`). This is how a coorientation of a hyperplane
+field, an orientation of the annihilator line, corresponds to an orientation of the quotient line.
 
 ## Main definitions
 
-* `Orientation.dual`: the dual orientation of `M*`.
-* `Orientation.dualEquiv`: the bijection between orientations of `M` and of `M*`.
+* {forward}`Orientation.dual`: the dual orientation of $`M^*`.
+* {forward}`Orientation.dualEquiv`: the bijection between orientations of $`M` and of $`M^*`.
 
 ## Main results
 
-* `Module.Basis.orientation_dual`: the dual of the orientation of a basis is the orientation of
-  its dual basis.
-* `Module.Basis.orientation_dualBasis_eq_iff`: two dual bases define the same orientation exactly
-  when the bases do.
-* `Module.Basis.orientation_eq_dual_iff`: on a line, a functional is positive for the dual
+* {forward}`Module.Basis.orientation_dual`: the dual of the orientation of a basis is the
+  orientation of its dual basis.
+* {forward}`Module.Basis.orientation_dualBasis_eq_iff`: two dual bases define the same orientation
+  exactly when the bases do.
+* {forward}`Module.Basis.orientation_eq_dual_iff`: on a line, a functional is positive for the dual
   orientation exactly when it is positive on the positive vectors.
 -/
 
@@ -52,7 +56,7 @@ namespace Module.Basis
 variable {R M ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- **Dual bases define the same orientation exactly when the bases do.** -/
+/-- *Dual bases define the same orientation exactly when the bases do.* -/
 theorem orientation_dualBasis_eq_iff (b b' : Basis ι R M) :
     b.dualBasis.orientation = b'.dualBasis.orientation ↔ b.orientation = b'.orientation := by
   rw [orientation_eq_iff_det_pos, orientation_eq_iff_det_pos]
@@ -66,16 +70,16 @@ namespace Orientation
 variable {R M ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] [FiniteDimensional R M] [Fintype ι] [DecidableEq ι]
 
-/-- A basis of `M` indexed by a type of cardinality `dim M`, the reference basis through which
-`Orientation.dual` is defined. -/
+/-- A basis of {lean}`M` indexed by a type of cardinality $`\dim M`, the reference basis through
+which {forward}`Orientation.dual` is defined. -/
 private def refBasis (h : Fintype.card ι = finrank R M) : Basis ι R M :=
   (finBasis R M).reindex (Fintype.equivFinOfCardEq h).symm
 
 open scoped Classical in
-/-- The **dual orientation** of the dual space `M*`, for an orientation `o` of `M` indexed by a
-type of cardinality `dim M`: the orientation of the dual basis of any basis of orientation `o`
-(`Module.Basis.orientation_dual`). It is defined through one basis of `M`, which defines either
-`o` or `-o`. -/
+/-- The *dual orientation* of the dual space $`M^*`, for an orientation {lean}`o` of {lean}`M`
+indexed by a type of cardinality $`\dim M`: the orientation of the dual basis of any basis of
+orientation {lean}`o` ({forward}`Module.Basis.orientation_dual`). It is defined through one basis of
+{lean}`M`, which defines either {lean}`o` or $`-o`. -/
 def dual (o : Orientation R M ι) (h : Fintype.card ι = finrank R M) :
     Orientation R (Dual R M) ι :=
   if (refBasis h).orientation = o then (refBasis h).dualBasis.orientation
@@ -88,7 +92,7 @@ namespace Module.Basis
 variable {R M ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] [FiniteDimensional R M] [Fintype ι] [DecidableEq ι]
 
-/-- **The dual of the orientation of a basis is the orientation of its dual basis.** -/
+/-- *The dual of the orientation of a basis is the orientation of its dual basis.* -/
 @[simp]
 theorem orientation_dual (b : Basis ι R M) (h : Fintype.card ι = finrank R M) :
     b.orientation.dual h = b.dualBasis.orientation := by
@@ -136,7 +140,7 @@ theorem dual_surjective : Function.Surjective fun o : Orientation R M ι ↦ o.d
   · exact ⟨b.orientation, b.orientation_dual h⟩
   · exact ⟨-b.orientation, by simp only [dual_neg, b.orientation_dual h]⟩
 
-/-- **Orientations of a space and of its dual correspond** by taking dual orientations. -/
+/-- *Orientations of a space and of its dual correspond* by taking dual orientations. -/
 def dualEquiv : Orientation R M ι ≃ Orientation R (Dual R M) ι :=
   .ofBijective _ ⟨dual_injective h, dual_surjective h⟩
 
@@ -151,8 +155,8 @@ namespace Module.Basis
 variable {R M ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] [FiniteDimensional R M] [Fintype ι] [DecidableEq ι] [Unique ι]
 
-/-- **The dual orientation of a line.** On a line, a one-functional basis `(f)` of the dual has
-the orientation dual to that of a one-vector basis `(v)` exactly when `f v > 0`. -/
+/-- *The dual orientation of a line.* On a line, a one-functional basis $`(f)` of the dual has
+the orientation dual to that of a one-vector basis $`(v)` exactly when $`f(v) > 0`. -/
 theorem orientation_eq_dual_iff (b : Basis ι R M) (c : Basis ι R (Dual R M))
     (h : Fintype.card ι = finrank R M) :
     c.orientation = b.orientation.dual h ↔ 0 < c default (b default) := by

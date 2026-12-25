@@ -4010,3 +4010,5 @@
 2026-12-25 05:48:03 pause: avail 26 GB, swap free 34 GB, load 322
 2026-12-25 05:48:34 pause: avail 27 GB, swap free 31 GB, load 326
 2026-12-25 05:50:43 pause: avail 28 GB, swap free 33 GB, load 393
+2026-12-25 06:27:09 chunk 167 done in 2513s: 500 files, chunk cost $40.89, escalated 137, errors 0; total 51051 files, $3316.04
+2026-12-25 06:27:12 chunk 168: 500 files from TauCeti/LinearAlgebra/Matrix/ZMatrix.lean to TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/NoBranch.lean

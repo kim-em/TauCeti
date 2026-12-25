@@ -7,50 +7,55 @@ module
 
 public import TauCeti.LinearAlgebra.Orientation.Exact.Basic
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two short exact sequences meeting along a line
 
-Let `T` be a finite-dimensional vector space over a linearly ordered field, with two short exact
+Let $`T` be a finite-dimensional vector space over a linearly ordered field, with two short exact
 sequences
 
-`0 → A → T → A' → 0` (maps `Fa`, `Na`) and `0 → B → T → B' → 0` (maps `Fb`, `Nb`),
+$`0 \to A \to T \to A' \to 0` (maps $`Fa`, $`Na`) and $`0 \to B \to T \to B' \to 0` (maps $`Fb`,
+$`Nb`),
 
-and a linear form `l` on `T`. The **comparison maps**
+and a linear form $`l` on $`T`. The *comparison maps*
 
-`Φ = (l ∘ Fa, Nb ∘ Fa) : A → K × B'` and `Ψ = (-l ∘ Fb, Na ∘ Fb) : B → K × A'`
+$`\Phi = (l \circ Fa, Nb \circ Fa) : A \to K \times B'` and
+$`\Psi = (-l \circ Fb, Na \circ Fb) : B \to K \times A'`
 
-compare each subspace with the line `K` measured by `l` followed by the quotient of the other
-sequence. When `Φ` and `Ψ` are isomorphisms, the subspaces `Fa A` and `Fb B` meet in a line on
-which `l` does not vanish, and their sum is `T`.
+compare each subspace with the line $`K` measured by $`l` followed by the quotient of the other
+sequence. When $`\Phi` and $`\Psi` are isomorphisms, the subspaces $`Fa(A)` and $`Fb(B)` meet in a
+line on which $`l` does not vanish, and their sum is $`T`.
 
-This is the linear algebra of the signs of Morse trajectories for a function `f` and for `-f`. At a
-point of a trajectory from `p` to `q`, `T` is the tangent space, `Fa A` and `Fb B` are the tangent
-spaces of the unstable manifold of `p` and of the stable manifold of `q`, `A'` and `B'` are their
-normal spaces, and `l = df`. The trajectory of `-f` from `q` to `p` through the same point is
-compared through `-l = d(-f)` and the roles of the two sequences are exchanged.
+This is the linear algebra of the signs of Morse trajectories for a function $`f` and for $`-f`. At
+a point of a trajectory from $`p` to $`q`, $`T` is the tangent space, $`Fa(A)` and $`Fb(B)` are the
+tangent spaces of the unstable manifold of $`p` and of the stable manifold of $`q`, $`A'` and $`B'`
+are their normal spaces, and $`l = df`. The trajectory of $`-f` from $`q` to $`p` through the same
+point is compared through $`-l = d(-f)` and the roles of the two sequences are exchanged.
 
-**The sign rule.** Orient `A`, `A'`, `B`, `B'`. The orientations of the two sequences induce
-orientations `[A][A']` and `[B][B']` of `T`, each with the subspace first
-(`Orientation.ofExact`), and the comparison maps either carry the orientations of `A` and `B` to
-the orientations `[K][B']` and `[K][A']` or reverse them. Writing `±1` for these comparisons,
-with `a' = dim A'` and `b' = dim B'`,
+*The sign rule.* Orient $`A`, $`A'`, $`B`, $`B'`. The orientations of the two sequences induce
+orientations $`[A][A']` and $`[B][B']` of $`T`, each with the subspace first
+({name}`Orientation.ofExact`), and the comparison maps either carry the orientations of $`A` and
+$`B` to the orientations $`[K][B']` and $`[K][A']` or reverse them. Writing $`\pm1` for these
+comparisons, with $`a' = \dim A'` and $`b' = \dim B'`,
 
-`sign Ψ = -(-1) ^ (b' * a') * ([B][B'] vs [A][A']) * sign Φ`
+$`\operatorname{sign}(\Psi) = -(-1)^{b' \cdot a'} \cdot ([B][B'] \text{ vs } [A][A']) \cdot \operatorname{sign}(\Phi)`
 
-(`Orientation.ite_map_eq_prod_of_exact`). In bases: take `e ∈ Fa A ∩ Fb B` with `l e = 1`,
-vectors `aᵢ` of `Fa A` spanning a complement of `e` on which `l` vanishes, and vectors `bⱼ` of
-`Fb B` likewise. Then `e, a, b` computes `[A][A']` and `-e, b, a` computes `[B][B']`, and moving
-the block `b` past the block `a` costs `(-1) ^ (a' * b')`.
+({forward}`Orientation.ite_map_eq_prod_of_exact`). In bases: take $`e \in Fa(A) \cap Fb(B)` with
+$`l(e) = 1`, vectors $`a_i` of $`Fa(A)` spanning a complement of $`e` on which $`l` vanishes, and
+vectors $`b_j` of $`Fb(B)` likewise. Then $`e, a, b` computes $`[A][A']` and $`-e, b, a` computes
+$`[B][B']`, and moving the block $`b` past the block $`a` costs $`(-1)^{a' \cdot b'}`.
 
 ## Main results
 
-* `Orientation.ite_map_eq_prod_of_exact`: the sign rule.
+* {forward}`Orientation.ite_map_eq_prod_of_exact`: the sign rule.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` is the dual
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` is the dual
   complex, up to the orientation conventions).
 -/
 
@@ -68,8 +73,9 @@ variable {K T A A' B B' : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing 
   {Fa : A →ₗ[K] T} {Na : T →ₗ[K] A'} {Fb : B →ₗ[K] T} {Nb : T →ₗ[K] B'} {l : T →ₗ[K] K}
 
 variable (K A' B') in
-/-- The isomorphism `((t, v), u) ↦ ((-t, u), v)` from `(K × A') × B'` to `(K × B') × A'`, which
-reverses the line `K` and exchanges the two blocks behind it. -/
+/-- The isomorphism $`((t, v), u) \mapsto ((-t, u), v)` from $`(K \times A') \times B'` to
+$`(K \times B') \times A'`, which reverses the line {lean}`K` and exchanges the two blocks behind
+it. -/
 private def exchangeEquiv : ((K × A') × B') ≃ₗ[K] ((K × B') × A') :=
   (LinearEquiv.prodAssoc K K A' B').trans
     (((LinearEquiv.neg K).prodCongr (LinearEquiv.prodComm K A' B')).trans
@@ -82,7 +88,7 @@ private theorem exchangeEquiv_apply (t : K) (v : A') (u : B') :
   simp [exchangeEquiv]
 
 /-- Reversing the line and exchanging the two blocks behind it, before any reassociation,
-multiplies the product orientation `[K]([A'][B'])` by `-(-1) ^ (a' * b')`. -/
+multiplies the product orientation $`[K]([A'][B'])` by $`-(-1)^{a' \cdot b'}`. -/
 private theorem map_neg_prodCongr_prodComm_prod [FiniteDimensional K A'] [FiniteDimensional K B']
     {a' b' : ℕ} (oA' : Orientation K A' (Fin a')) (oB' : Orientation K B' (Fin b'))
     (hA' : finrank K A' = a') (hB' : finrank K B' = b') :
@@ -99,10 +105,11 @@ private theorem map_neg_prodCongr_prodComm_prod [FiniteDimensional K A'] [Finite
     prod_reindex_finCongr_right (add_comm b' a'), smul_smul, ← pow_add]
 
 /-- Exchanging the two blocks behind a line and reversing the line multiplies the product
-orientation by `-(-1) ^ (a' * b')`: `exchangeEquiv` carries `[K][A'][B']` to `-(-1) ^ (a' * b')`
-times `[K][B'][A']`. It reassociates (`Orientation.map_prodAssoc_prod`), reverses the line and
-exchanges the blocks (`map_neg_prodCongr_prodComm_prod`), and reassociates back
-(`Orientation.map_prodAssoc_symm_prod`). -/
+orientation by $`-(-1)^{a' \cdot b'}`: {name}`exchangeEquiv` carries $`[K][A'][B']` to
+$`-(-1)^{a' \cdot b'}` times $`[K][B'][A']`. It reassociates
+({name}`Orientation.map_prodAssoc_prod`), reverses the line and exchanges the blocks
+({name}`map_neg_prodCongr_prodComm_prod`), and reassociates back
+({name}`Orientation.map_prodAssoc_symm_prod`). -/
 private theorem map_exchangeEquiv_prod_prod [FiniteDimensional K A'] [FiniteDimensional K B']
     {a' b' : ℕ} (oA' : Orientation K A' (Fin a'))
     (oB' : Orientation K B' (Fin b')) (hA' : finrank K A' = a') (hB' : finrank K B' = b') :
@@ -124,9 +131,9 @@ variable (hFa : Injective Fa) (hFaNa : Exact Fa Na) (hNa : Surjective Na)
 
 include hFaNa hFbNb heΦ heΨ in
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- Along the line `Fa A ∩ Fb B`, the two comparison maps are opposite on their first
-components: the vector of `Fb B` read as `(t, 0)` by `Ψ` is the vector of `Fa A` read as
-`(-t, 0)` by `Φ`. -/
+/-- Along the line $`Fa(A) \cap Fb(B)`, the two comparison maps are opposite on their first
+components: the vector of $`Fb(B)` read as $`(t, 0)` by $`\Psi` is the vector of $`Fa(A)` read as
+$`(-t, 0)` by $`\Phi`. -/
 private theorem apply_symm_eq_apply_symm_neg (t : K) :
     Fb (eΨ.symm (t, 0)) = Fa (eΦ.symm (-t, 0)) := by
   have hw : (-l (Fb (eΨ.symm (t, 0))), Na (Fb (eΨ.symm (t, 0)))) = (t, 0) :=
@@ -138,9 +145,11 @@ private theorem apply_symm_eq_apply_symm_neg (t : K) :
 
 include hFa hFaNa heΨ in
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The splitting `G : (K × B') × A' ≃ T` of the sequence `0 → A → T → A' → 0` through `Φ`
-(`Function.Exact.splitSurjectiveEquiv`) with the section `v ↦ Fb (Ψ⁻¹ (0, v))` of `Na`: it sends
-`(x, v)` to `Fa (Φ⁻¹ x) + Fb (Ψ⁻¹ (0, v))`. -/
+/-- The splitting $`G : (K \times B') \times A' \simeq T` of the sequence
+$`0 \to A \to T \to A' \to 0` through $`\Phi` ({name}`Function.Exact.splitSurjectiveEquiv`) with the
+section $`v \mapsto Fb(\Psi^{-1}(0, v))` of {lean}`Na`: it sends $`(x, v)` to
+$`Fa(\Phi^{-1}(x)) + Fb(\Psi^{-1}(0, v))`.
+-/
 private theorem exists_linearEquiv_prod :
     ∃ G : ((K × B') × A') ≃ₗ[K] T, (∀ x, G (eΦ x, 0) = Fa x) ∧ (∀ z, Na (G z) = z.2) ∧
       ∀ x v, G (x, v) = Fa (eΦ.symm x) + Fb (eΨ.symm (0, v)) := by
@@ -168,9 +177,9 @@ variable [FiniteDimensional K A] [FiniteDimensional K A'] [FiniteDimensional K B
 
 include hFaNa hFb hFbNb hNb heΦ heΨ in
 omit [FiniteDimensional K A] in
-/-- In the splitting `G` of the first sequence given by `exists_linearEquiv_prod`, precomposed
-with `exchangeEquiv`, the second sequence splits too: the orientation `[B][B']` is
-the image of the product orientation of `Ψ oB` and `oB'`. -/
+/-- In the splitting {lean}`G` of the first sequence given by {name}`exists_linearEquiv_prod`,
+precomposed with {name}`exchangeEquiv`, the second sequence splits too: the orientation $`[B][B']`
+is the image of the product orientation of $`\Psi(oB)` and {lean}`oB'`. -/
 private theorem ofExact_eq_map_exchangeEquiv_prod {G : ((K × B') × A') ≃ₗ[K] T}
     (hG : ∀ x v, G (x, v) = Fa (eΦ.symm x) + Fb (eΨ.symm (0, v))) {b b' : ℕ}
     (oB : Orientation K B (Fin b)) (oB' : Orientation K B' (Fin b')) (hB : finrank K B = b)
@@ -194,17 +203,18 @@ private theorem ofExact_eq_map_exchangeEquiv_prod {G : ((K × B') × A') ≃ₗ[
 
 include heΦ heΨ in
 open scoped Classical in
-/-- **The sign rule for a pair of short exact sequences meeting along a line.** Let
-`0 → A → T → A' → 0` and `0 → B → T → B' → 0` be short exact sequences, `l` a linear form on `T`,
-and `Φ = (l ∘ Fa, Nb ∘ Fa)`, `Ψ = (-l ∘ Fb, Na ∘ Fb)` the comparison maps, isomorphisms
-`A ≃ K × B'` and `B ≃ K × A'`. For orientations of `A`, `A'`, `B`, `B'`, write `sign Φ` for `1` if
-`Φ` carries the orientation of `A` to the product orientation `[K][B']` and `-1` otherwise, and
-likewise for `Ψ`. Then
+/-- *The sign rule for a pair of short exact sequences meeting along a line.* Let
+$`0 \to A \to T \to A' \to 0` and $`0 \to B \to T \to B' \to 0` be short exact sequences, {lean}`l`
+a linear form on {lean}`T`, and $`\Phi = (l \circ Fa, Nb \circ Fa)`,
+$`\Psi = (-l \circ Fb, Na \circ Fb)` the comparison maps, isomorphisms $`A \simeq K \times B'` and
+$`B \simeq K \times A'`. For orientations of {lean}`A`, {lean}`A'`, {lean}`B`, {lean}`B'`, write
+$`\operatorname{sign}(\Phi)` for $`1` if $`\Phi` carries the orientation of {lean}`A` to the product
+orientation $`[K][B']` and $`-1` otherwise, and likewise for $`\Psi`. Then
 
-`sign Ψ = -(-1) ^ (b' * a') * ε * sign Φ`,
+$`\operatorname{sign}(\Psi) = -(-1)^{b' \cdot a'} \cdot \varepsilon \cdot \operatorname{sign}(\Phi)`,
 
-where `ε` is `1` if the orientations `[B][B']` and `[A][A']` of `T` induced by the two sequences
-agree, and `-1` otherwise. -/
+where $`\varepsilon` is $`1` if the orientations $`[B][B']` and $`[A][A']` of {lean}`T` induced by
+the two sequences agree, and $`-1` otherwise. -/
 theorem ite_map_eq_prod_of_exact {a a' b b' : ℕ} (hab : 1 + b' = a) (hba : 1 + a' = b)
     (oA : Orientation K A (Fin a)) (oA' : Orientation K A' (Fin a'))
     (oB : Orientation K B (Fin b)) (oB' : Orientation K B' (Fin b'))

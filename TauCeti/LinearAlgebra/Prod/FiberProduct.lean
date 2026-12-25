@@ -9,56 +9,65 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of linear maps
 
-For linear maps `α : X → T` and `β : Y → T`, the fibre product `X ×_T Y` is realized as the
-kernel `ker (α.coprod (-β)) = {(ξ, η) | α ξ = β η}`, and transversality of `α` and `β` is the
-surjectivity of `α.coprod (-β)`. This file develops the symmetry, associativity, subspace
+For linear maps $`\alpha : X \to T` and $`\beta : Y \to T`, the fibre product $`X \times_T Y` is
+realized as the kernel
+$`\ker(\operatorname{coprod}(\alpha, -\beta)) = \{(\xi, \eta) \mid \alpha(\xi) = \beta(\eta)\}`, and
+transversality of $`\alpha` and $`\beta` is the surjectivity of
+$`\operatorname{coprod}(\alpha, -\beta)`. This file develops the symmetry, associativity, subspace
 inclusions, and transversality preservation of linear fibre products, as well as the identification
-of the fibre product `ker A ×_T S` of the source map `ker A → T` with a linear map `δ : S → T` as
-the kernel of `A ∘ (id × δ) : V × S → W`.
+of the fibre product $`\ker A \times_T S` of the source map $`\ker A \to T` with a linear map
+$`\delta : S \to T` as the kernel of $`A \circ (id \times \delta) : V \times S \to W`.
 
-Over a surjection `α : X → T` with kernel `U`, the fibre product of `α` with any `β : Y → T` is an
-extension of `Y` by `U`: the pairs `(f u, 0)` form the kernel of its projection to `Y`, which is
-onto because every `β η` lifts along `α`.
+Over a surjection $`\alpha : X \to T` with kernel $`U`, the fibre product of $`\alpha` with any
+$`\beta : Y \to T` is an extension of $`Y` by $`U`: the pairs $`(f(u), 0)` form the kernel of its
+projection to $`Y`, which is onto because every $`\beta \eta` lifts along $`\alpha`.
 
 ## Main definitions
 
-* `LinearMap.fiberProductAssoc`: the reassociation `(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)` of iterated
-  fibre products of linear maps, with its components `LinearMap.fiberProductAssoc_apply_fst`,
-  `LinearMap.fiberProductAssoc_apply_snd` and those of its inverse
-  `LinearMap.fiberProductAssoc_symm_apply_fst`, `LinearMap.fiberProductAssoc_symm_apply_snd`.
-* `LinearMap.fiberProductInclusionLeft`, `LinearMap.fiberProductInclusionRight`: for a subspace
-  of one factor, the inclusion of the smaller fibre product in the fibre product of `α` and `β`.
-* `LinearMap.fiberProductEquivKerCompProdMap`: the fibre product `ker A ×_T S` of the source map
-  and `δ` is the kernel of `A ∘ (id × δ)`.
-* `LinearMap.fiberProductInlOfComp`: for `f : U → X` with `α ∘ f = 0`, the map `u ↦ (f u, 0)`
-  into the fibre product of `α` and `β`.
+* {forward}`LinearMap.fiberProductAssoc`: the reassociation
+  $`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)` of iterated fibre products of linear
+  maps, with its components {forward}`LinearMap.fiberProductAssoc_apply_fst`,
+  {forward}`LinearMap.fiberProductAssoc_apply_snd` and those of its inverse
+  {forward}`LinearMap.fiberProductAssoc_symm_apply_fst`,
+  {forward}`LinearMap.fiberProductAssoc_symm_apply_snd`.
+* {forward}`LinearMap.fiberProductInclusionLeft`, {forward}`LinearMap.fiberProductInclusionRight`:
+  for a subspace of one factor, the inclusion of the smaller fibre product in the fibre product of
+  $`\alpha` and $`\beta`.
+* {forward}`LinearMap.fiberProductEquivKerCompProdMap`: the fibre product $`\ker A \times_T S` of
+  the source map and $`\delta` is the kernel of $`A \circ (id \times \delta)`.
+* {forward}`LinearMap.fiberProductInlOfComp`: for $`f : U \to X` with $`\alpha \circ f = 0`, the map
+  $`u \mapsto (f u, 0)` into the fibre product of $`\alpha` and $`\beta`.
 
 ## Main results
 
-* `LinearMap.coprod_neg_comp_prodComm`, `LinearMap.map_prodComm_ker_coprod_neg`,
-  `LinearMap.surjective_coprod_neg_comm`: the exchange of factors negates `(ξ, η) ↦ α ξ - β η`,
-  identifies the fibre product `{(ξ, η) | α ξ = β η}` of `α` and `β` with that of `β` and `α`,
-  and transversality is symmetric.
-* `LinearMap.surjective_coprod_neg_assoc_outer` and
-  `LinearMap.surjective_coprod_neg_assoc_symm_outer`: transversality of one bracketing of an
-  iterated fibre product gives transversality of the outer fibre product of the other.
-* `LinearMap.surjective_coprod_neg_of_comp_right`: transversality passes from `α` and `β ∘ h` to
-  `α` and `β`.
-* `LinearMap.surjective_comp_prodMap_of_surjective_coprod`: if `A` is onto and the source map is
-  transverse to `δ`, then `A ∘ (id × δ)` is onto.
-* `LinearMap.finrank_ker_comp_prodMap`: under transversality the kernel of `A ∘ (id × δ)` has
-  dimension `dim (ker A) + dim S - dim T`.
-* `LinearMap.finrank_ker_comp_subtype_coprod_neg_add_one`,
-  `LinearMap.finrank_ker_coprod_neg_comp_subtype_add_one`: for a hyperplane of one factor, the
-  smaller fibre product is a hyperplane of the fibre product.
-* `LinearMap.exact_fiberProductInlOfComp`,
-  `LinearMap.surjective_snd_comp_subtype_ker_coprod_neg`: over a surjection `α` with kernel `U`,
-  the fibre product `X ×_T Y` of `α` and any `β` sits in the short exact sequence
-  `0 → U → X ×_T Y → Y → 0`.
+* {forward}`LinearMap.coprod_neg_comp_prodComm`, {forward}`LinearMap.map_prodComm_ker_coprod_neg`,
+  {forward}`LinearMap.surjective_coprod_neg_comm`: the exchange of factors negates
+  $`(\xi, \eta) \mapsto \alpha \xi - \beta \eta`, identifies the fibre product
+  $`\{(\xi, \eta) \mid \alpha(\xi) = \beta(\eta)\}` of $`\alpha` and $`\beta` with that of $`\beta`
+  and $`\alpha`, and transversality is symmetric.
+* {forward}`LinearMap.surjective_coprod_neg_assoc_outer` and
+  {forward}`LinearMap.surjective_coprod_neg_assoc_symm_outer`: transversality of one bracketing of
+  an iterated fibre product gives transversality of the outer fibre product of the other.
+* {forward}`LinearMap.surjective_coprod_neg_of_comp_right`: transversality passes from $`\alpha` and
+  $`\beta \circ h` to $`\alpha` and $`\beta`.
+* {forward}`LinearMap.surjective_comp_prodMap_of_surjective_coprod`: if $`A` is onto and the source
+  map is transverse to $`\delta`, then $`A \circ (id \times \delta)` is onto.
+* {forward}`LinearMap.finrank_ker_comp_prodMap`: under transversality the kernel of
+  $`A \circ (id \times \delta)` has dimension $`\dim(\ker A) + \dim S - \dim T`.
+* {forward}`LinearMap.finrank_ker_comp_subtype_coprod_neg_add_one`,
+  {forward}`LinearMap.finrank_ker_coprod_neg_comp_subtype_add_one`: for a hyperplane of one factor,
+  the smaller fibre product is a hyperplane of the fibre product.
+* {forward}`LinearMap.exact_fiberProductInlOfComp`,
+  {forward}`LinearMap.surjective_snd_comp_subtype_ker_coprod_neg`: over a surjection $`\alpha` with
+  kernel $`U`, the fibre product $`X \times_T Y` of $`\alpha` and any $`\beta` sits in the short
+  exact sequence $`0 \to U \to X \times_T Y \to Y \to 0`.
 -/
 
 public section
@@ -70,15 +79,15 @@ section Symmetry
 variable {R X Y T : Type*} [Semiring R] [AddCommMonoid X] [Module R X] [AddCommMonoid Y]
   [Module R Y] [AddCommGroup T] [Module R T] (α : X →ₗ[R] T) (β : Y →ₗ[R] T)
 
-/-- Precomposing `(η, ξ) ↦ β η - α ξ` with the exchange of factors gives the negative of
-`(ξ, η) ↦ α ξ - β η`. -/
+/-- Precomposing $`(\eta, \xi) \mapsto \beta \eta - \alpha \xi` with the exchange of factors gives
+the negative of $`(\xi, \eta) \mapsto \alpha \xi - \beta \eta`. -/
 theorem coprod_neg_comp_prodComm :
     β.coprod (-α) ∘ₗ (LinearEquiv.prodComm R X Y).toLinearMap = -α.coprod (-β) := by
   rw [coprod_comp_prodComm]
   ext <;> simp
 
-/-- The exchange of factors carries the fibre product `{(ξ, η) | α ξ = β η}` of `α` and `β`
-onto that of `β` and `α`. -/
+/-- The exchange of factors carries the fibre product {lean}`{(ξ, η) | α ξ = β η}` of {lean}`α` and
+{lean}`β` onto that of {lean}`β` and {lean}`α`. -/
 theorem map_prodComm_ker_coprod_neg :
     (ker (α.coprod (-β))).map (LinearEquiv.prodComm R X Y : X × Y →ₗ[R] Y × X) =
       ker (β.coprod (-α)) := by
@@ -87,7 +96,8 @@ theorem map_prodComm_ker_coprod_neg :
   ext
   simp only [mem_ker, LinearMap.neg_apply, neg_eq_zero]
 
-/-- Transversality of `α` and `β`, the surjectivity of `(ξ, η) ↦ α ξ - β η`, is symmetric. -/
+/-- Transversality of {lean}`α` and {lean}`β`, the surjectivity of
+$`(\xi, \eta) \mapsto \alpha \xi - \beta \eta`, is symmetric. -/
 theorem surjective_coprod_neg_comm (h : Function.Surjective (α.coprod (-β))) :
     Function.Surjective (β.coprod (-α)) := by
   intro z
@@ -105,11 +115,12 @@ variable {R X Y Z T S : Type*} [Semiring R] [AddCommMonoid X] [Module R X] [AddC
   [Module R Y] [AddCommMonoid Z] [Module R Z] [AddCommGroup T] [Module R T] [AddCommGroup S]
   [Module R S] (α : X →ₗ[R] T) (β : Y →ₗ[R] T) (γ : Y →ₗ[R] S) (δ : Z →ₗ[R] S)
 
-/-- The reassociation `(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)` of iterated fibre products, for
-`α : X → T`, `β : Y → T`, `γ : Y → S` and `δ : Z → S`: both sides consist of the triples
-`(ξ, η, ζ)` with `α ξ = β η` and `γ η = δ ζ`, and the equivalence regroups them. On the left the
-second fibre product is taken along `γ` restricted to `X ×_T Y`, and on the right the first is
-taken along `β` restricted to `Y ×_S Z`. -/
+/-- The reassociation $`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)` of iterated
+fibre products, for $`\alpha : X \to T`, $`\beta : Y \to T`, $`\gamma : Y \to S` and
+$`\delta : Z \to S`: both sides consist of the triples $`(\xi, \eta, \zeta)` with
+$`\alpha \xi = \beta \eta` and $`\gamma \eta = \delta \zeta`, and the equivalence regroups them. On
+the left the second fibre product is taken along {lean}`γ` restricted to $`X \times_T Y`, and on the
+right the first is taken along {lean}`β` restricted to $`Y \times_S Z`. -/
 def fiberProductAssoc :
     ker ((γ ∘ₗ snd R X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ)) ≃ₗ[R]
       ker (α.coprod (-(β ∘ₗ fst R Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype))) where
@@ -128,36 +139,39 @@ def fiberProductAssoc :
 
 variable {α β γ δ}
 
-/-- The `X`-component of the reassociation of `((ξ, η), ζ)` is `ξ`. -/
+/-- The {lean}`X`-component of the reassociation of $`((\xi, \eta), \zeta)` is $`\xi`. -/
 @[simp]
 theorem fiberProductAssoc_apply_fst
     (r : ker ((γ ∘ₗ snd R X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ))) :
     (fiberProductAssoc α β γ δ r).val.1 = r.val.1.val.1 :=
   (rfl)
 
-/-- The `Y ×_S Z`-component of the reassociation of `((ξ, η), ζ)` is `(η, ζ)`. -/
+/-- The $`Y \times_S Z`-component of the reassociation of $`((\xi, \eta), \zeta)` is
+$`(\eta, \zeta)`. -/
 @[simp]
 theorem fiberProductAssoc_apply_snd
     (r : ker ((γ ∘ₗ snd R X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ))) :
     ((fiberProductAssoc α β γ δ r).val.2 : Y × Z) = (r.val.1.val.2, r.val.2) :=
   (rfl)
 
-/-- The `X ×_T Y`-component of the inverse reassociation of `(ξ, (η, ζ))` is `(ξ, η)`. -/
+/-- The $`X \times_T Y`-component of the inverse reassociation of $`(\xi, (\eta, \zeta))` is
+$`(\xi, \eta)`. -/
 @[simp]
 theorem fiberProductAssoc_symm_apply_fst
     (r : ker (α.coprod (-(β ∘ₗ fst R Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype)))) :
     (((fiberProductAssoc α β γ δ).symm r).val.1 : X × Y) = (r.val.1, r.val.2.val.1) :=
   (rfl)
 
-/-- The `Z`-component of the inverse reassociation of `(ξ, (η, ζ))` is `ζ`. -/
+/-- The {lean}`Z`-component of the inverse reassociation of $`(\xi, (\eta, \zeta))` is $`\zeta`. -/
 @[simp]
 theorem fiberProductAssoc_symm_apply_snd
     (r : ker (α.coprod (-(β ∘ₗ fst R Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype)))) :
     ((fiberProductAssoc α β γ δ).symm r).val.2 = r.val.2.val.2 :=
   (rfl)
 
-/-- The reassociation is the restriction of `(X × Y) × Z ≃ X × (Y × Z)`: viewed in `X × (Y × Z)`,
-the image of `((ξ, η), ζ)` is `(ξ, (η, ζ))`. -/
+/-- The reassociation is the restriction of $`(X \times Y) \times Z \simeq X \times (Y \times Z)`:
+viewed in $`X \times (Y \times Z)`, the image of $`((\xi, \eta), \zeta)` is $`(\xi, (\eta, \zeta))`.
+-/
 theorem prodMap_subtype_fiberProductAssoc_apply
     (r : ker ((γ ∘ₗ snd R X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ))) :
     (LinearMap.id.prodMap (ker (γ.coprod (-δ))).subtype)
@@ -166,9 +180,9 @@ theorem prodMap_subtype_fiberProductAssoc_apply
         ((ker (α.coprod (-β))).subtype.prodMap LinearMap.id (r : ker (α.coprod (-β)) × Z)) := by
   ext <;> simp
 
-/-- Transversality of the left bracketing `(X ×_T Y) ×_S Z` gives transversality of the outer
-fibre product `X ×_T (Y ×_S Z)` of the right bracketing: `α` and `β` restricted to `Y ×_S Z` are
-transverse. -/
+/-- Transversality of the left bracketing $`(X \times_T Y) \times_S Z` gives transversality of the
+outer fibre product $`X \times_T (Y \times_S Z)` of the right bracketing: {lean}`α` and {lean}`β`
+restricted to $`Y \times_S Z` are transverse. -/
 theorem surjective_coprod_neg_assoc_outer (h₁ : Function.Surjective (α.coprod (-β)))
     (h₁₂ : Function.Surjective
       ((γ ∘ₗ snd R X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ))) :
@@ -191,9 +205,9 @@ theorem surjective_coprod_neg_assoc_outer (h₁ : Function.Surjective (α.coprod
       map_add, h₀, ← hτ]
     abel
 
-/-- Transversality of the right bracketing `X ×_T (Y ×_S Z)` gives transversality of the outer
-fibre product `(X ×_T Y) ×_S Z` of the left bracketing: `γ` restricted to `X ×_T Y` and `δ` are
-transverse. -/
+/-- Transversality of the right bracketing $`X \times_T (Y \times_S Z)` gives transversality of the
+outer fibre product $`(X \times_T Y) \times_S Z` of the left bracketing: {lean}`γ` restricted to
+$`X \times_T Y` and {lean}`δ` are transverse. -/
 theorem surjective_coprod_neg_assoc_symm_outer (h₂ : Function.Surjective (γ.coprod (-δ)))
     (h₂₂ : Function.Surjective
       (α.coprod (-(β ∘ₗ fst R Y Z ∘ₗ (ker (γ.coprod (-δ))).subtype)))) :
@@ -222,46 +236,50 @@ section FiberProductInclusion
 variable {R X Y T : Type*} [Semiring R] [AddCommMonoid X] [Module R X] [AddCommMonoid Y]
   [Module R Y] [AddCommGroup T] [Module R T] (α : X →ₗ[R] T) (β : Y →ₗ[R] T)
 
-/-- For a subspace `p` of `X`, the fibre product of `α ∘ p.subtype` and `β` lies in that of `α`
-and `β`: the inclusion `p × Y → X × Y` restricts to the fibre products. -/
+/-- For a subspace {lean}`p` of {lean}`X`, the fibre product of {lean}`α ∘ p.subtype` and {lean}`β`
+lies in that of {lean}`α` and {lean}`β`: the inclusion $`p \times Y \to X \times Y` restricts to the
+fibre products. -/
 def fiberProductInclusionLeft (p : Submodule R X) :
     ker ((α ∘ₗ p.subtype).coprod (-β)) →ₗ[R] ker (α.coprod (-β)) :=
   (p.subtype.prodMap LinearMap.id).restrict fun z hz ↦ by simpa using hz
 
-/-- For a subspace `p` of `Y`, the fibre product of `α` and `β ∘ p.subtype` lies in that of `α`
-and `β`: the inclusion `X × p → X × Y` restricts to the fibre products. -/
+/-- For a subspace {lean}`p` of {lean}`Y`, the fibre product of {lean}`α` and {lean}`β ∘ p.subtype`
+lies in that of {lean}`α` and {lean}`β`: the inclusion $`X \times p \to X \times Y` restricts to the
+fibre products. -/
 def fiberProductInclusionRight (p : Submodule R Y) :
     ker (α.coprod (-(β ∘ₗ p.subtype))) →ₗ[R] ker (α.coprod (-β)) :=
   (LinearMap.id.prodMap p.subtype).restrict fun z hz ↦ by simpa using hz
 
 variable {α β}
 
-/-- The inclusion `p ×_T Y → X ×_T Y` is the inclusion `p × Y → X × Y` on underlying pairs. -/
+/-- The inclusion $`p \times_T Y \to X \times_T Y` is the inclusion $`p \times Y \to X \times Y` on
+underlying pairs. -/
 @[simp]
 theorem coe_fiberProductInclusionLeft_apply (p : Submodule R X)
     (z : ker ((α ∘ₗ p.subtype).coprod (-β))) :
     (fiberProductInclusionLeft α β p z : X × Y) = p.subtype.prodMap LinearMap.id z :=
   (rfl)
 
-/-- The inclusion `X ×_T p → X ×_T Y` is the inclusion `X × p → X × Y` on underlying pairs. -/
+/-- The inclusion $`X \times_T p \to X \times_T Y` is the inclusion $`X \times p \to X \times Y` on
+underlying pairs. -/
 @[simp]
 theorem coe_fiberProductInclusionRight_apply (p : Submodule R Y)
     (z : ker (α.coprod (-(β ∘ₗ p.subtype)))) :
     (fiberProductInclusionRight α β p z : X × Y) = LinearMap.id.prodMap p.subtype z :=
   (rfl)
 
-/-- The inclusion `p ×_T Y → X ×_T Y` is injective. -/
+/-- The inclusion $`p \times_T Y \to X \times_T Y` is injective. -/
 theorem fiberProductInclusionLeft_injective (p : Submodule R X) :
     Function.Injective (fiberProductInclusionLeft α β p) := fun _ _ h ↦
   Subtype.ext (Prod.ext (Subtype.ext congr(($h : X × Y).1)) congr(($h : X × Y).2))
 
-/-- The inclusion `X ×_T p → X ×_T Y` is injective. -/
+/-- The inclusion $`X \times_T p \to X \times_T Y` is injective. -/
 theorem fiberProductInclusionRight_injective (p : Submodule R Y) :
     Function.Injective (fiberProductInclusionRight α β p) := fun _ _ h ↦
   Subtype.ext (Prod.ext congr(($h : X × Y).1) (Subtype.ext congr(($h : X × Y).2)))
 
-/-- A point of the fibre product of `α` and `β` lies in `p ×_T Y` exactly when its first
-component lies in `p`. -/
+/-- A point of the fibre product of {lean}`α` and {lean}`β` lies in $`p \times_T Y` exactly when its
+first component lies in {lean}`p`. -/
 theorem mem_range_fiberProductInclusionLeft {p : Submodule R X} {v : ker (α.coprod (-β))} :
     v ∈ range (fiberProductInclusionLeft α β p) ↔ (v : X × Y).1 ∈ p := by
   refine ⟨fun ⟨z, hz⟩ ↦ ?_, fun h ↦ ⟨⟨(⟨_, h⟩, (v : X × Y).2), ?_⟩, Subtype.ext (by simp)⟩⟩
@@ -271,8 +289,8 @@ theorem mem_range_fiberProductInclusionLeft {p : Submodule R X} {v : ker (α.cop
     rw [coprod_apply] at hv
     simpa using hv
 
-/-- A point of the fibre product of `α` and `β` lies in `X ×_T p` exactly when its second
-component lies in `p`. -/
+/-- A point of the fibre product of {lean}`α` and {lean}`β` lies in $`X \times_T p` exactly when its
+second component lies in {lean}`p`. -/
 theorem mem_range_fiberProductInclusionRight {p : Submodule R Y} {v : ker (α.coprod (-β))} :
     v ∈ range (fiberProductInclusionRight α β p) ↔ (v : X × Y).2 ∈ p := by
   refine ⟨fun ⟨z, hz⟩ ↦ ?_, fun h ↦ ⟨⟨((v : X × Y).1, ⟨_, h⟩), ?_⟩, Subtype.ext (by simp)⟩⟩
@@ -282,7 +300,7 @@ theorem mem_range_fiberProductInclusionRight {p : Submodule R Y} {v : ker (α.co
     rw [coprod_apply] at hv
     simpa using hv
 
-/-- Transversality of `α` and `β ∘ h` implies that of `α` and `β`. -/
+/-- Transversality of {lean}`α` and $`\beta \circ h` implies that of {lean}`α` and {lean}`β`. -/
 theorem surjective_coprod_neg_of_comp_right {P : Type*} [AddCommMonoid P] [Module R P]
     {h : P →ₗ[R] Y} (H : Function.Surjective (α.coprod (-(β ∘ₗ h)))) :
     Function.Surjective (α.coprod (-β)) :=
@@ -297,16 +315,17 @@ variable {R V T S W : Type*} [Ring R] [AddCommGroup V] [Module R V] [AddCommGrou
 
 variable (A : V × T →ₗ[R] W) (δ : S →ₗ[R] T)
 
-/-- A point `(ξ, w)` of the fibre product of the source map `ker A → T` and `δ` has
-`ξ.2 = δ w`. -/
+/-- A point $`(\xi, w)` of the fibre product of the source map {lean}`ker A → T` and {lean}`δ` has
+$`\xi_2 = \delta(w)`. -/
 theorem snd_coe_fst_eq_apply_snd (x : ker ((snd R V T ∘ₗ (ker A).subtype).coprod (-δ))) :
     (x.val.1 : V × T).2 = δ x.val.2 := by
   simpa [-map_coe_ker, add_neg_eq_zero] using mem_ker.1 x.property
 
-/-- The fibre product `ker A ×_T S` of the source map `ker A → T`, the projection to the second
-factor, and of `δ : S → T` is the kernel of `A ∘ (id × δ) : V × S → W`. A pair of `ξ ∈ ker A`
-and `w ∈ S` with `ξ.2 = δ w` corresponds to `(ξ.1, w)`, and `(v, w)` to the pair of `(v, δ w)` and
-`w`. -/
+/-- The fibre product $`\ker A \times_T S` of the source map {lean}`ker A → T`, the projection to
+the second factor, and of $`\delta : S \to T` is the kernel of
+$`A \circ (id \times \delta) : V \times S \to W`. A pair of $`\xi \in \ker A` and $`w \in S` with
+$`\xi_2 = \delta(w)` corresponds to $`(\xi_1, w)`, and $`(v, w)` to the pair of $`(v, \delta w)` and
+$`w`. -/
 def fiberProductEquivKerCompProdMap :
     ker ((snd R V T ∘ₗ (ker A).subtype).coprod (-δ)) ≃ₗ[R]
       ker (A ∘ₗ (LinearMap.id : V →ₗ[R] V).prodMap δ) where
@@ -320,14 +339,14 @@ def fiberProductEquivKerCompProdMap :
     (Subtype.ext (Prod.ext rfl (snd_coe_fst_eq_apply_snd A δ x).symm)) rfl)
   right_inv _ := rfl
 
-/-- The point of `V × S` corresponding to `(ξ, w)` is `(ξ.1, w)`. -/
+/-- The point of $`V \times S` corresponding to $`(\xi, w)` is $`(\xi_1, w)`. -/
 @[simp]
 theorem fiberProductEquivKerCompProdMap_apply
     (x : ker ((snd R V T ∘ₗ (ker A).subtype).coprod (-δ))) :
     (fiberProductEquivKerCompProdMap A δ x : V × S) = ((x.val.1 : V × T).1, x.val.2) :=
   (rfl)
 
-/-- The `ker A`-component of the pair corresponding to `(v, w)` is `(v, δ w)`. -/
+/-- The {lean}`ker A`-component of the pair corresponding to $`(v, w)` is $`(v, \delta w)`. -/
 @[simp]
 theorem fiberProductEquivKerCompProdMap_symm_apply_fst
     (z : ker (A ∘ₗ (LinearMap.id : V →ₗ[R] V).prodMap δ)) :
@@ -335,7 +354,7 @@ theorem fiberProductEquivKerCompProdMap_symm_apply_fst
       ((z : V × S).1, δ (z : V × S).2) :=
   (rfl)
 
-/-- The `S`-component of the pair corresponding to `(v, w)` is `w`. -/
+/-- The {lean}`S`-component of the pair corresponding to $`(v, w)` is $`w`. -/
 @[simp]
 theorem fiberProductEquivKerCompProdMap_symm_apply_snd
     (z : ker (A ∘ₗ (LinearMap.id : V →ₗ[R] V).prodMap δ)) :
@@ -344,8 +363,8 @@ theorem fiberProductEquivKerCompProdMap_symm_apply_snd
 
 variable {A δ}
 
-/-- If `A : V × T → W` is onto and the source map `ker A → T` is transverse to `δ : S → T`,
-then `A ∘ (id × δ) : V × S → W` is onto. -/
+/-- If $`A : V \times T \to W` is onto and the source map {lean}`ker A → T` is transverse to
+$`\delta : S \to T`, then $`A \circ (id \times \delta) : V \times S \to W` is onto. -/
 theorem surjective_comp_prodMap_of_surjective_coprod (hA : Function.Surjective A)
     (h : Function.Surjective ((snd R V T ∘ₗ (ker A).subtype).coprod (-δ))) :
     Function.Surjective (A ∘ₗ (LinearMap.id : V →ₗ[R] V).prodMap δ) := by
@@ -373,8 +392,9 @@ variable {K V T S W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [Add
   [FiniteDimensional K V] [FiniteDimensional K T] [FiniteDimensional K S]
   {A : V × T →ₗ[K] W} {δ : S →ₗ[K] T}
 
-/-- If the source map `ker A → T` is transverse to `δ : S → T`, the kernel of
-`A ∘ (id × δ) : V × S → W` has dimension `q` whenever `q + dim T = dim (ker A) + dim S`. -/
+/-- If the source map {lean}`ker A → T` is transverse to $`\delta : S \to T`, the kernel of
+$`A \circ (id \times \delta) : V \times S \to W` has dimension {lean}`q` whenever
+$`q + \dim T = \dim(\ker A) + \dim S`. -/
 theorem finrank_ker_comp_prodMap
     (h : Function.Surjective ((snd K V T ∘ₗ (ker A).subtype).coprod (-δ))) {q : ℕ}
     (hq : q + finrank K T = finrank K (ker A) + finrank K S) :
@@ -395,8 +415,8 @@ variable {K X Y T : Type*} [DivisionRing K] [AddCommGroup X] [Module K X] [AddCo
   [Module K Y] [AddCommGroup T] [Module K T] [FiniteDimensional K X] [FiniteDimensional K Y]
   {α : X →ₗ[K] T} {β : Y →ₗ[K] T}
 
-/-- For a hyperplane `p` of `X` with `α ∘ p.subtype` transverse to `β`, the fibre product
-`p ×_T Y` has codimension one in `X ×_T Y`. -/
+/-- For a hyperplane {lean}`p` of {lean}`X` with {lean}`α ∘ p.subtype` transverse to {lean}`β`, the
+fibre product $`p \times_T Y` has codimension one in $`X \times_T Y`. -/
 theorem finrank_ker_comp_subtype_coprod_neg_add_one {p : Submodule K X}
     (h : Function.Surjective ((α ∘ₗ p.subtype).coprod (-β)))
     (hp : finrank K p + 1 = finrank K X) :
@@ -405,8 +425,8 @@ theorem finrank_ker_comp_subtype_coprod_neg_add_one {p : Submodule K X}
   have := finrank_ker_coprod_neg_add (surjective_coprod_of_comp_left h)
   omega
 
-/-- For a hyperplane `p` of `Y` with `α` transverse to `β ∘ p.subtype`, the fibre product
-`X ×_T p` has codimension one in `X ×_T Y`. -/
+/-- For a hyperplane {lean}`p` of {lean}`Y` with {lean}`α` transverse to {lean}`β ∘ p.subtype`, the
+fibre product $`X \times_T p` has codimension one in $`X \times_T Y`. -/
 theorem finrank_ker_coprod_neg_comp_subtype_add_one {p : Submodule K Y}
     (h : Function.Surjective (α.coprod (-(β ∘ₗ p.subtype))))
     (hp : finrank K p + 1 = finrank K Y) :
@@ -425,8 +445,8 @@ variable {K U X Y T : Type*} [Ring K] [AddCommGroup U] [Module K U] [AddCommGrou
   [Module K X] [AddCommGroup Y] [Module K Y] [AddCommGroup T] [Module K T]
   {f : U →ₗ[K] X} {α : X →ₗ[K] T}
 
-/-- For `f : U → X` with `α ∘ f = 0`, the map `u ↦ (f u, 0)` from `U` into the fibre product
-`{(ξ, η) | α ξ = β η}` of `α` and `β`. -/
+/-- For $`f : U \to X` with $`\alpha \circ f = 0`, the map $`u \mapsto (f u, 0)` from {lean}`U` into
+the fibre product {lean}`{(ξ, η) | α ξ = β η}` of {lean}`α` and {lean}`β`. -/
 def fiberProductInlOfComp (β : Y →ₗ[K] T) (h : α ∘ₗ f = 0) : U →ₗ[K] ker (α.coprod (-β)) :=
   (inl K X Y ∘ₗ f).codRestrict _ fun u ↦ by
     simpa using LinearMap.congr_fun h u
@@ -440,8 +460,8 @@ theorem fiberProductInlOfComp_injective (β : Y →ₗ[K] T) (h : α ∘ₗ f = 
     (hf : Function.Injective f) : Function.Injective (fiberProductInlOfComp β h) :=
   fun _ _ huv ↦ hf (congrArg (fun z : ker (α.coprod (-β)) ↦ (z : X × Y).1) huv)
 
-/-- If `0 → U → X → T` is exact, so is `0 → U → X ×_T Y → Y`, with the second map the projection
-of the fibre product to `Y`. -/
+/-- If $`0 \to U \to X \to T` is exact, so is $`0 \to U \to X \times_T Y \to Y`, with the second map
+the projection of the fibre product to {lean}`Y`. -/
 theorem exact_fiberProductInlOfComp (β : Y →ₗ[K] T) (hfα : Function.Exact f α) :
     Function.Exact (fiberProductInlOfComp β hfα.linearMap_comp_eq_zero)
       (snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype) := by
@@ -458,7 +478,8 @@ theorem exact_fiberProductInlOfComp (β : Y →ₗ[K] T) (hfα : Function.Exact 
   · rintro ⟨u, rfl⟩
     simp
 
-/-- If `α` is onto, the projection of the fibre product of `α` and `β` to `Y` is onto. -/
+/-- If {lean}`α` is onto, the projection of the fibre product of {lean}`α` and {lean}`β` to
+{lean}`Y` is onto. -/
 theorem surjective_snd_comp_subtype_ker_coprod_neg (β : Y →ₗ[K] T) (hα : Function.Surjective α) :
     Function.Surjective (snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype) := by
   intro y

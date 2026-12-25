@@ -13,29 +13,35 @@ public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Quotient.Defs
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Combinatorics.Additive.ImageCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting integer points through their classes modulo a submodule
 
-Let `S ⊆ ℤ^ι` be a finite set of integer points and `V ⊆ K^ι` a submodule over a ring `K`
-(in the applications, a subspace over a field), and write `π_V : K^ι → K^ι / V` for the quotient
-map, applied to integer points through the coordinate cast `ℤ^ι → K^ι`. Two points of `S` in the
-same class modulo `V` differ by a point of `(S - S) ∩ V`, so for every additive map `f` out of
-`ℤ^ι`,
+Let $`S \subseteq \mathbb{Z}^{\iota}` be a finite set of integer points and $`V \subseteq K^{\iota}`
+a submodule over a ring $`K` (in the applications, a subspace over a field), and write
+$`\pi_V : K^{\iota} \to K^{\iota} / V` for the quotient map, applied to integer points through the
+coordinate cast $`\mathbb{Z}^{\iota} \to K^{\iota}`. Two points of $`S` in the same class modulo
+$`V` differ by a point of $`(S - S) \cap V`, so for every additive map $`f` out of
+$`\mathbb{Z}^{\iota}`,
 
-`#f(S) ≤ #π_V(S) · #f((S - S) ∩ V)`.
+$`\#f(S) \le \#\pi_V(S) \cdot \#f((S - S) \cap V)`.
 
-This is the additive form of `AddMonoidHom.ncard_image_le_mul_ncard_image_sub_inter_ker` for the
-homomorphism `π_V ∘ cast`, whose kernel is the set of integer points lying in `V`.
+This is the additive form of {name}`AddMonoidHom.ncard_image_le_mul_ncard_image_sub_inter_ker` for
+the homomorphism $`\pi_V \circ \operatorname{cast}`, whose kernel is the set of integer points lying
+in $`V`.
 
 ## Main results
 
-* `AddMonoidHom.ncard_image_le_ncard_image_mkQ_mul_ncard_image_sub_inter`: the inequality above.
-* `TauCeti.finite_sub_inter` and `TauCeti.zero_mem_sub_inter`: for a finite `S`, the set
-  `(S - S) ∩ V` is finite, and for a nonempty `S` it contains `0`.
-* `TauCeti.mul_pow_mul_lt_mul_ncard_sub_inter`: with `m = #ι` and `d = dim V`, the inequality
-  `(d + 1) #π_V(S) ≤ (m + 1) T₀^(m-d)` turns `(m + 1) T₀^m x < y #S` into
-  `(d + 1) T₀^d x < y #((S - S) ∩ V)`.
+* {forward}`AddMonoidHom.ncard_image_le_ncard_image_mkQ_mul_ncard_image_sub_inter`: the inequality
+  above.
+* {forward}`TauCeti.finite_sub_inter` and {forward}`TauCeti.zero_mem_sub_inter`: for a finite $`S`,
+  the set $`(S - S) \cap V` is finite, and for a nonempty $`S` it contains $`0`.
+* {forward}`TauCeti.mul_pow_mul_lt_mul_ncard_sub_inter`: with $`m = \#\iota` and $`d = \dim V`, the
+  inequality $`(d + 1) \#\pi_V(S) \le (m + 1) T_0^{m-d}` turns $`(m + 1) T_0^m x < y \#S` into
+  $`(d + 1) T_0^d x < y \#((S - S) \cap V)`.
 -/
 
 public section
@@ -47,10 +53,11 @@ variable {ι K : Type*} [Ring K]
 
 namespace AddMonoidHom
 
-/-- **Counting through the classes modulo `V`.** For a finite set `S ⊆ ℤ^ι`, a submodule
-`V ⊆ K^ι` and an additive map `f` out of `ℤ^ι`, the images of the elements of `S` in one class
-modulo `V` are translates of images of elements of `(S - S) ∩ V`, so
-`#f(S) ≤ #π_V(S) · #f((S - S) ∩ V)`. -/
+/-- *Counting through the classes modulo {lean}`V`.* For a finite set
+$`S \subseteq \mathbb{Z}^{\iota}`, a submodule $`V \subseteq K^{\iota}` and an additive map
+{lean}`f` out of $`\mathbb{Z}^{\iota}`, the images of the elements of {lean}`S` in one class modulo
+{lean}`V` are translates of images of elements of $`(S - S) \cap V`, so
+$`\#f(S) \le \#\pi_V(S) \cdot \#f((S - S) \cap V)`. -/
 theorem ncard_image_le_ncard_image_mkQ_mul_ncard_image_sub_inter {B : Type*} [AddZeroClass B]
     (f : (ι → ℤ) →+ B) {S : Set (ι → ℤ)} (hS : S.Finite) (V : Submodule K (ι → K)) :
     (f '' S).ncard ≤ ((fun s ↦ V.mkQ fun i ↦ (s i : K)) '' S).ncard *
@@ -71,23 +78,24 @@ end AddMonoidHom
 
 namespace TauCeti
 
-/-- If `S ⊆ ℤ^ι` is finite, so is the set `(S - S) ∩ V` of differences of elements of `S` lying
-in a submodule `V ⊆ K^ι`. -/
+/-- If $`S \subseteq \mathbb{Z}^{\iota}` is finite, so is the set $`(S - S) \cap V` of differences
+of elements of {lean}`S` lying in a submodule $`V \subseteq K^{\iota}`. -/
 theorem finite_sub_inter {S : Set (ι → ℤ)} (hS : S.Finite) (V : Submodule K (ι → K)) :
     ((S - S) ∩ {s | (fun i ↦ (s i : K)) ∈ V}).Finite :=
   (hS.sub hS).inter_of_left _
 
-/-- If `S ⊆ ℤ^ι` is nonempty, the set `(S - S) ∩ V` of differences of elements of `S` lying in a
-submodule `V ⊆ K^ι` contains `0`. -/
+/-- If $`S \subseteq \mathbb{Z}^{\iota}` is nonempty, the set $`(S - S) \cap V` of differences of
+elements of {lean}`S` lying in a submodule $`V \subseteq K^{\iota}` contains $`0`. -/
 theorem zero_mem_sub_inter {S : Set (ι → ℤ)} (hS : S.Nonempty) (V : Submodule K (ι → K)) :
     (0 : ι → ℤ) ∈ (S - S) ∩ {s | (fun i ↦ (s i : K)) ∈ V} := ⟨hS.zero_mem_sub, by
   simp only [Set.mem_ofPred_eq, Pi.zero_apply, Int.cast_zero]
   exact V.zero_mem⟩
 
-/-- With `m = #ι` and `d = dim V`, the inequality `(d + 1) #π_V(S) ≤ (m + 1) T₀^(m-d)` (in the
-applications, that of a residual subspace in Waldschmidt's rank argument) turns
-`(m + 1) T₀^m x < y #S` into `(d + 1) T₀^d x < y #((S - S) ∩ V)`, because each class of `S`
-modulo `V` is a translate of a subset of `(S - S) ∩ V`. -/
+/-- With $`m = \#\iota` and $`d = \dim V`, the inequality
+$`(d + 1) \#\pi_V(S) \le (m + 1) T_0^{m-d}` (in the applications, that of a residual subspace in
+Waldschmidt's rank argument) turns $`(m + 1) T_0^m x < y \#S` into
+$`(d + 1) T_0^d x < y \#((S - S) \cap V)`, because each class of {lean}`S` modulo {lean}`V` is a
+translate of a subset of $`(S - S) \cap V`. -/
 theorem mul_pow_mul_lt_mul_ncard_sub_inter [Fintype ι] [StrongRankCondition K]
     {S : Set (ι → ℤ)} {T₀ x y : ℕ} {V : Submodule K (ι → K)}
     (hV : (finrank K V + 1) * ((fun s ↦ V.mkQ fun i ↦ (s i : K)) '' S).ncard ≤

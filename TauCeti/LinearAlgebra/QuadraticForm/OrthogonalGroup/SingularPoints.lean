@@ -11,60 +11,67 @@ public import TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular points of a quadratic map
 
-Let `Q` be a quadratic map on a vector space `V` over a field `K`. A point `[v]` of the projective
-space `ℙ K V` is **singular** for `Q` when `Q v = 0`. Because `Q (a • v) = (a * a) • Q v`, this
-does not depend on the representative `v`. The singular points form the projective quadric of
-`Q`. Classically, the orthogonal groups of positive Witt index are studied through their action
-on this quadric, and Iwasawa's simplicity criterion is applied to it.
+Let $`Q` be a quadratic map on a vector space $`V` over a field $`K`. A point $`[v]` of the
+projective space $`\mathbb{P} K V` is *singular* for $`Q` when $`Q(v) = 0`. Because
+$`Q(a \cdot v) = (a \cdot a) \cdot Q(v)`, this does not depend on the representative $`v`. The
+singular points form the projective quadric of $`Q`. Classically, the orthogonal groups of positive
+Witt index are studied through their action on this quadric, and Iwasawa's simplicity criterion is
+applied to it.
 
-An isometry of `Q` maps singular points to singular points, so the singular points are an
+An isometry of $`Q` maps singular points to singular points, so the singular points are an
 invariant subset for every group of isometries. Since the groups of interest (the orthogonal
 group, the special orthogonal group, the elementary orthogonal group) are all subgroups of
-`V ≃ₗ[K] V`, the invariant subset is stated for an arbitrary subgroup of the orthogonal group.
+the group of $`K`-linear automorphisms of $`V`, the invariant subset is stated for an arbitrary
+subgroup of the orthogonal group.
 
-**The kernel of the action.** Let `Q` be a quadratic form whose polar form `B = polar Q` is
-nondegenerate, and suppose that `Q` vanishes on a plane `⟨e, e'⟩`. Then a linear map `g` that
-maps every singular vector into its own line is a scalar
-(`QuadraticMap.exists_forall_apply_eq_smul_of_forall_mem_span`). Consequently, in any group of
-isometries the elements fixing every singular point are central
-(`QuadraticMap.mem_center_of_forall_smul_eq`); this is the hypothesis on the kernel of the action
-in Iwasawa's criterion for a central quotient.
+*The kernel of the action.* Let $`Q` be a quadratic form whose polar form
+$`B = \operatorname{polar}(Q)` is nondegenerate, and suppose that $`Q` vanishes on a plane
+$`\langle e, e'\rangle`. Then a linear map $`g` that maps every singular vector into its own line is
+a scalar ({forward}`QuadraticMap.exists_forall_apply_eq_smul_of_forall_mem_span`). Consequently, in
+any group of isometries the elements fixing every singular point are central
+({forward}`QuadraticMap.mem_center_of_forall_smul_eq`); this is the hypothesis on the kernel of the
+action in Iwasawa's criterion for a central quotient.
 
-The proof has two steps. If `u` and `v` are singular, orthogonal and linearly independent, then
-`u + v` is singular, and comparing `g (u + v)` with `g u + g v` shows that `g` has the same
-eigenvalue on `u` and on `v`. Any nonzero singular vector is joined to `e` by at most two such
-steps (`QuadraticMap.IsTotallyIsotropic.singular_induction`), so `g` has one eigenvalue `a` on all
-singular vectors. Finally the singular vectors span: if `B x e ≠ 0`, then
-`x - (Q x / B x e) • e` is singular, so `g x = a • x`; and a vector orthogonal to `e` is a
-difference of two vectors that are not.
+The proof has two steps. If $`u` and $`v` are singular, orthogonal and linearly independent, then
+$`u + v` is singular, and comparing $`g(u + v)` with $`g(u) + g(v)` shows that $`g` has the same
+eigenvalue on $`u` and on $`v`. Any nonzero singular vector is joined to $`e` by at most two such
+steps ({name}`QuadraticMap.IsTotallyIsotropic.singular_induction`), so $`g` has one eigenvalue $`a`
+on all singular vectors. Finally the singular vectors span: if $`B x e \ne 0`, then
+$`x - (Q x / B x e) \cdot e` is singular, so $`g x = a \cdot x`; and a vector orthogonal to $`e` is
+a difference of two vectors that are not.
 
 ## Main definitions
 
-* `QuadraticMap.singularPoints Q`: the set of singular points of `Q` in `ℙ K V`.
-* `QuadraticMap.singularPointsSubMulAction`: the singular points as an invariant subset for a
-  subgroup of the orthogonal group of `Q`.
-* `QuadraticMap.singularPointsSubMulAction.mk`: the singular point `[v]` of a nonzero singular
-  vector `v`, as an element of the invariant subset.
+* {forward}`QuadraticMap.singularPoints` of $`Q`: the set of singular points of $`Q` in
+  $`\mathbb{P} K V`.
+* {forward}`QuadraticMap.singularPointsSubMulAction`: the singular points as an invariant subset for
+  a subgroup of the orthogonal group of $`Q`.
+* {forward}`QuadraticMap.singularPointsSubMulAction.mk`: the singular point $`[v]` of a nonzero
+  singular vector $`v`, as an element of the invariant subset.
 
 ## Main results
 
-* `QuadraticMap.mk_mem_singularPoints_iff`: the point `[v]` is singular exactly when `Q v = 0`.
-* `QuadraticMap.smul_mem_singularPoints_iff`: an isometry preserves and reflects singularity of
-  points.
-* `QuadraticMap.polar_rep_mk_eq_zero_iff`: orthogonality to the chosen representative of the
-  point `[w]` is orthogonality to `w`.
-* `QuadraticMap.exists_forall_apply_eq_smul_of_forall_mem_span`: a linear map preserving every
-  singular line is a scalar.
-* `QuadraticMap.mem_center_of_forall_smul_eq`: an element of a group of isometries that fixes
-  every singular point is central.
+* {forward}`QuadraticMap.mk_mem_singularPoints_iff`: the point $`[v]` is singular exactly when
+  $`Q(v) = 0`.
+* {forward}`QuadraticMap.smul_mem_singularPoints_iff`: an isometry preserves and reflects
+  singularity of points.
+* {forward}`QuadraticMap.polar_rep_mk_eq_zero_iff`: orthogonality to the chosen representative of
+  the point $`[w]` is orthogonality to $`w`.
+* {forward}`QuadraticMap.exists_forall_apply_eq_smul_of_forall_mem_span`: a linear map preserving
+  every singular line is a scalar.
+* {forward}`QuadraticMap.mem_center_of_forall_smul_eq`: an element of a group of isometries that
+  fixes every singular point is central.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 11.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 11.
 -/
 
 public section
@@ -79,8 +86,8 @@ section Points
 variable {K V N : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommMonoid N] [Module K N]
   {Q : QuadraticMap K V N}
 
-/-- Whether the chosen representative of the point `[v]` is singular does not depend on the
-choice: it is singular exactly when `v` is. -/
+/-- Whether the chosen representative of the point $`[v]` is singular does not depend on the
+choice: it is singular exactly when {lean}`v` is. -/
 theorem map_rep_mk_eq_zero_iff {v : V} (hv : v ≠ 0) :
     Q (Projectivization.mk K v hv).rep = 0 ↔ Q v = 0 := by
   obtain ⟨a, ha⟩ := Projectivization.exists_smul_eq_mk_rep K v hv
@@ -88,9 +95,9 @@ theorem map_rep_mk_eq_zero_iff {v : V} (hv : v ≠ 0) :
   exact (a.isUnit.mul a.isUnit).smul_eq_zero
 
 variable (Q) in
-/-- **The singular points** of a quadratic map `Q`: the points `[v]` of projective space with
-`Q v = 0`. Singularity does not depend on the representative `v`
-(`QuadraticMap.mk_mem_singularPoints_iff`). -/
+/-- *The singular points* of a quadratic map {lean}`Q`: the points $`[v]` of projective space with
+$`Q(v) = 0`. Singularity does not depend on the representative $`v`
+({forward}`QuadraticMap.mk_mem_singularPoints_iff`). -/
 def singularPoints : Set (ℙ K V) :=
   {p | Q p.rep = 0}
 
@@ -98,23 +105,23 @@ def singularPoints : Set (ℙ K V) :=
 theorem mem_singularPoints_iff {p : ℙ K V} : p ∈ Q.singularPoints ↔ Q p.rep = 0 :=
   Iff.rfl
 
-/-- **Singularity of a point is singularity of any representative**: the point `[v]` is singular
-exactly when `Q v = 0`. -/
+/-- *Singularity of a point is singularity of any representative*: the point $`[v]` is singular
+exactly when {lean}`Q v = 0`. -/
 @[simp]
 theorem mk_mem_singularPoints_iff {v : V} (hv : v ≠ 0) :
     Projectivization.mk K v hv ∈ Q.singularPoints ↔ Q v = 0 :=
   map_rep_mk_eq_zero_iff hv
 
-/-- An isometry of `Q` preserves and reflects singularity of points. -/
+/-- An isometry of {lean}`Q` preserves and reflects singularity of points. -/
 theorem smul_mem_singularPoints_iff {g : V ≃ₗ[K] V} (hg : g ∈ orthogonalGroup Q) {p : ℙ K V} :
     g • p ∈ Q.singularPoints ↔ p ∈ Q.singularPoints := by
   induction p using Projectivization.ind with | h v hv => ?_
   rw [Projectivization.smul_mk, mk_mem_singularPoints_iff, mk_mem_singularPoints_iff,
     LinearEquiv.smul_def, map_app_of_mem_orthogonalGroup hg]
 
-/-- **The singular points as an invariant subset**: for a subgroup `H` of the orthogonal group of
-`Q`, the singular points of `Q` form a sub-`MulAction` of the action of `H` on projective
-space. -/
+/-- *The singular points as an invariant subset*: for a subgroup {lean}`H` of the orthogonal group
+of {lean}`Q`, the singular points of {lean}`Q` form a sub-{name}`MulAction` of the action of
+{lean}`H` on projective space. -/
 def singularPointsSubMulAction {H : Subgroup (V ≃ₗ[K] V)} (hH : H ≤ orthogonalGroup Q) :
     SubMulAction H (ℙ K V) where
   carrier := Q.singularPoints
@@ -148,13 +155,14 @@ theorem rep_notMem_span_rep_of_ne {p q : singularPointsSubMulAction hH} (h : p �
     (p : ℙ K V).rep ∉ K ∙ (q : ℙ K V).rep :=
   fun hmem => h (Subtype.ext (Projectivization.rep_mem_span_rep_iff.mp hmem))
 
-/-- **The singular point of a singular vector**: the point `[v]` of a nonzero vector `v` with
-`Q v = 0`, as an element of the invariant subset of singular points. -/
+/-- *The singular point of a singular vector*: the point $`[v]` of a nonzero vector {lean}`v` with
+{lean}`Q v = 0`, as an element of the invariant subset of singular points. -/
 def singularPointsSubMulAction.mk {v : V} (hv : v ≠ 0) (hQv : Q v = 0) :
     singularPointsSubMulAction hH :=
   ⟨Projectivization.mk K v hv, (mk_mem_singularPoints_iff hv).mpr hQv⟩
 
-/-- The singular point of a nonzero singular vector `v` is the point `[v]` of projective space. -/
+/-- The singular point of a nonzero singular vector {lean}`v` is the point $`[v]` of projective
+space. -/
 @[simp]
 theorem singularPointsSubMulAction.coe_mk {v : V} (hv : v ≠ 0) (hQv : Q v = 0) :
     (singularPointsSubMulAction.mk hH hv hQv : ℙ K V) = Projectivization.mk K v hv :=
@@ -169,8 +177,8 @@ section Polar
 variable {K V N : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup N] [Module K N]
   {Q : QuadraticMap K V N}
 
-/-- Whether a vector is orthogonal to the chosen representative of the point `[w]` does not depend
-on the choice: it is orthogonal to the representative exactly when it is orthogonal to `w`. -/
+/-- Whether a vector is orthogonal to the chosen representative of the point $`[w]` does not depend
+on the choice: it is orthogonal to the representative exactly when it is orthogonal to {lean}`w`. -/
 @[simp]
 theorem polar_rep_mk_eq_zero_iff {v w : V} (hw : w ≠ 0) :
     polar Q v (Projectivization.mk K w hw).rep = 0 ↔ polar Q v w = 0 := by
@@ -199,10 +207,10 @@ private theorem eq_of_apply_eq_smul_of_polar_eq_zero {g : V →ₗ[K] V}
     (by linear_combination (norm := module) hc)
   exact (sub_eq_zero.mp h.1).symm.trans (sub_eq_zero.mp h.2)
 
-/-- **A linear map preserving every singular line is a scalar.** Let the polar form of `Q` be
-nondegenerate, and let `Q` vanish on a subspace of dimension at least two. If a linear map `g`
-maps every singular vector `u` into its line `K ∙ u`, then `g` is the multiplication by a
-scalar. -/
+/-- *A linear map preserving every singular line is a scalar.* Let the polar form of {lean}`Q` be
+nondegenerate, and let {lean}`Q` vanish on a subspace of dimension at least two. If a linear map
+{lean}`g` maps every singular vector $`u` into its line $`K \cdot u`, then {lean}`g` is the
+multiplication by a scalar. -/
 theorem exists_forall_apply_eq_smul_of_forall_mem_span (hQ : (polarBilin Q).Nondegenerate)
     {W : Submodule K V} (hW : Q.IsTotallyIsotropic W) (hW₂ : 2 ≤ Module.finrank K W)
     {g : V →ₗ[K] V} (hg : ∀ u, Q u = 0 → g u ∈ K ∙ u) : ∃ a : K, ∀ x, g x = a • x := by
@@ -240,9 +248,9 @@ theorem exists_forall_apply_eq_smul_of_forall_mem_span (hQ : (polarBilin Q).Nond
     exact add_right_cancel h
   · exact hne hx
 
-/-- **A linear automorphism fixing every singular point is a scalar.** Let the polar form of `Q`
-be nondegenerate, and let `Q` vanish on a subspace of dimension at least two. If a linear
-automorphism fixes every singular point of `Q`, then it is the multiplication by a scalar. -/
+/-- *A linear automorphism fixing every singular point is a scalar.* Let the polar form of {lean}`Q`
+be nondegenerate, and let {lean}`Q` vanish on a subspace of dimension at least two. If a linear
+automorphism fixes every singular point of {lean}`Q`, then it is the multiplication by a scalar. -/
 theorem exists_forall_apply_eq_smul_of_forall_smul_eq (hQ : (polarBilin Q).Nondegenerate)
     {W : Submodule K V} (hW : Q.IsTotallyIsotropic W) (hW₂ : 2 ≤ Module.finrank K W)
     {g : V ≃ₗ[K] V} (hg : ∀ p ∈ Q.singularPoints, g • p = p) : ∃ a : K, ∀ x, g x = a • x := by
@@ -254,10 +262,10 @@ theorem exists_forall_apply_eq_smul_of_forall_smul_eq (hQ : (polarBilin Q).Nonde
   rw [Projectivization.smul_mk, Projectivization.mk_eq_mk_iff'] at h
   exact Submodule.mem_span_singleton.mpr h
 
-/-- **The kernel of the action on singular points is central.** Let the polar form of `Q` be
-nondegenerate, let `Q` vanish on a subspace of dimension at least two, and let `H` be a group of
-isometries of `Q`. An element of `H` fixing every singular point of `Q` is a scalar, so it lies
-in the centre of `H`. -/
+/-- *The kernel of the action on singular points is central.* Let the polar form of {lean}`Q` be
+nondegenerate, let {lean}`Q` vanish on a subspace of dimension at least two, and let {lean}`H` be a
+group of isometries of {lean}`Q`. An element of {lean}`H` fixing every singular point of {lean}`Q`
+is a scalar, so it lies in the centre of {lean}`H`. -/
 theorem mem_center_of_forall_smul_eq (hQ : (polarBilin Q).Nondegenerate) {W : Submodule K V}
     (hW : Q.IsTotallyIsotropic W) (hW₂ : 2 ≤ Module.finrank K W) {H : Subgroup (V ≃ₗ[K] V)}
     (hH : H ≤ orthogonalGroup Q) {g : H} (hg : ∀ p : singularPointsSubMulAction hH, g • p = p) :

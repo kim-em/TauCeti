@@ -12,13 +12,16 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Descent
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Semiring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of isometry classes
 
-Extension of scalars along a field extension `K → L` carries a diagonal presentation to the
+Extension of scalars along a field extension $`K \to L` carries a diagonal presentation to the
 presentation of the same rank whose weights are the images of the original weights. That operation
-descends to isometry classes as `TauCeti.RegularFormClass.baseChange`, and the discriminant
+descends to isometry classes as {forward}`TauCeti.RegularFormClass.baseChange`, and the discriminant
 commutes with it: the discriminant of an extended class is the image of the original discriminant
 under the functorial map on square-class groups induced by the field homomorphism.
 
@@ -26,8 +29,8 @@ The diagonal descent principle is natural for this operation: an equality betwee
 presentation and its scalar extension induces the same equality on their isometry classes.
 
 Everything here is about field extensions in characteristic different from two. That restriction is
-not an artefact: `QuadraticForm.baseChange` is only defined when two is invertible in the base
-field, and `TauCeti.RegularFormClass.discr` is only defined over a field in which two is
+not an artefact: {name}`QuadraticForm.baseChange` is only defined when two is invertible in the base
+field, and {name}`TauCeti.RegularFormClass.discr` is only defined over a field in which two is
 invertible, so both hypotheses are needed already to state the results.
 
 These results let invariants computed over a global field be read after passing to any such field
@@ -35,30 +38,34 @@ extension, in particular to the completions of a number field.
 
 ## Main definitions
 
-* `TauCeti.RegularFormPresentation.baseChange`: the presentation whose weights are the images of
-  the original weights.
-* `TauCeti.RegularFormClass.baseChange`: scalar extension of isometry classes.
-* `TauCeti.RegularFormClass.liftDiagonal_baseChange`: compatible diagonal invariants remain
+* {forward}`TauCeti.RegularFormPresentation.baseChange`: the presentation whose weights are the
+  images of the original weights.
+* {forward}`TauCeti.RegularFormClass.baseChange`: scalar extension of isometry classes.
+* {forward}`TauCeti.RegularFormClass.liftDiagonal_baseChange`: compatible diagonal invariants remain
   compatible after descent and scalar extension.
 
 ## Main results
 
-* `TauCeti.presentedFormBaseChange`: extending a presented form presents the extended weights.
-* `TauCeti.RegularFormClass.rank_baseChange`, `TauCeti.RegularFormClass.baseChange_add` and
-  `TauCeti.RegularFormClass.baseChange_mul`: scalar extension preserves the rank and commutes with
-  the orthogonal sum and the tensor product of classes.
-* `TauCeti.RegularFormClass.baseChange_self` and
-  `TauCeti.RegularFormClass.baseChange_baseChange`: scalar extension along the identity is the
-  identity, and iterated scalar extension along a tower is scalar extension along the composite.
-* `TauCeti.RegularFormClass.baseChange_hyperbolicClass`: scalar extension preserves the hyperbolic
-  class.
-* `TauCeti.RegularFormPresentation.baseChange_binary`: scalar extension of a diagonal plane.
-* `QuadraticForm.formClass_baseChange`: the class of an extended form is the extension of its
-  class.
-* `QuadraticForm.discr_formClass_baseChange_eq_zero`: a form acquires square discriminant over a
-  field containing a square root of its discriminant.
-* `TauCeti.RegularFormClass.discr_baseChange`, `TauCeti.RegularFormClass.signedDiscr_baseChange`:
-  the discriminant and the signed discriminant commute with scalar extension.
+* {forward}`TauCeti.presentedFormBaseChange`: extending a presented form presents the extended
+  weights.
+* {forward}`TauCeti.RegularFormClass.rank_baseChange`,
+  {forward}`TauCeti.RegularFormClass.baseChange_add` and
+  {forward}`TauCeti.RegularFormClass.baseChange_mul`: scalar extension preserves the rank and
+  commutes with the orthogonal sum and the tensor product of classes.
+* {forward}`TauCeti.RegularFormClass.baseChange_self` and
+  {forward}`TauCeti.RegularFormClass.baseChange_baseChange`: scalar extension along the identity is
+  the identity, and iterated scalar extension along a tower is scalar extension along the composite.
+* {forward}`TauCeti.RegularFormClass.baseChange_hyperbolicClass`: scalar extension preserves the
+  hyperbolic class.
+* {forward}`TauCeti.RegularFormPresentation.baseChange_binary`: scalar extension of a diagonal
+  plane.
+* {forward}`QuadraticForm.formClass_baseChange`: the class of an extended form is the extension of
+  its class.
+* {forward}`QuadraticForm.discr_formClass_baseChange_eq_zero`: a form acquires square discriminant
+  over a field containing a square root of its discriminant.
+* {forward}`TauCeti.RegularFormClass.discr_baseChange`,
+  {forward}`TauCeti.RegularFormClass.signedDiscr_baseChange`: the discriminant and the signed
+  discriminant commute with scalar extension.
 -/
 
 public section
@@ -77,27 +84,27 @@ variable {M : Type*} [Field M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 /-! ### Scalar extension of presentations -/
 
 variable (L) in
-/-- The presentation obtained by mapping every weight into the extension field `L`. The rank is
-unchanged. -/
+/-- The presentation obtained by mapping every weight into the extension field {lean}`L`. The rank
+is unchanged. -/
 def RegularFormPresentation.baseChange (p : RegularFormPresentation K) :
     RegularFormPresentation L :=
   ⟨p.1, fun i ↦ Units.map (algebraMap K L).toMonoidHom (p.2 i)⟩
 
 variable (L) in
-/-- Scalar extension of a presentation keeps its rank and maps its weights into `L`. -/
+/-- Scalar extension of a presentation keeps its rank and maps its weights into {lean}`L`. -/
 theorem RegularFormPresentation.baseChange_def (p : RegularFormPresentation K) :
     RegularFormPresentation.baseChange L p =
       ⟨p.1, fun i ↦ Units.map (algebraMap K L).toMonoidHom (p.2 i)⟩ := (rfl)
 
 variable (L) in
-/-- Mapping the weights into `L` leaves the rank unchanged. -/
+/-- Mapping the weights into {lean}`L` leaves the rank unchanged. -/
 @[simp]
 theorem RegularFormPresentation.fst_baseChange (p : RegularFormPresentation K) :
     (RegularFormPresentation.baseChange L p).1 = p.1 := (rfl)
 
 variable (L) in
-/-- Every weight of the mapped presentation is the image of the weight of `p` at the same index,
-read through `TauCeti.RegularFormPresentation.fst_baseChange`. -/
+/-- Every weight of the mapped presentation is the image of the weight of {lean}`p` at the same
+index, read through {name}`TauCeti.RegularFormPresentation.fst_baseChange`. -/
 @[simp]
 theorem RegularFormPresentation.baseChange_apply (p : RegularFormPresentation K)
     (i : Fin (RegularFormPresentation.baseChange L p).1) :
@@ -123,7 +130,8 @@ theorem RegularFormPresentation.baseChange_self (p : RegularFormPresentation K) 
   simp
 
 variable (L M) in
-/-- Mapping the weights into `L` and then into `M` is mapping them into `M` in one step. -/
+/-- Mapping the weights into {lean}`L` and then into {lean}`M` is mapping them into {lean}`M` in one
+step. -/
 @[simp]
 theorem RegularFormPresentation.baseChange_baseChange (p : RegularFormPresentation K) :
     RegularFormPresentation.baseChange M (RegularFormPresentation.baseChange L p) =
@@ -138,7 +146,7 @@ theorem RegularFormPresentation.baseChange_baseChange (p : RegularFormPresentati
   exact congrArg (fun j : Fin p.1 ↦ algebraMap L M (algebraMap K L (p.2 j : K))) (Fin.ext rfl)
 
 variable (L) in
-/-- Mapping the weights into `L` fixes the rank-one presentation with weight one. -/
+/-- Mapping the weights into {lean}`L` fixes the rank-one presentation with weight one. -/
 @[simp]
 theorem RegularFormPresentation.baseChange_one :
     RegularFormPresentation.baseChange L (RegularFormPresentation.one (K := K)) =
@@ -147,7 +155,7 @@ theorem RegularFormPresentation.baseChange_one :
   simp
 
 variable (L) in
-/-- Mapping the weights into `L` commutes with concatenation of presentations. -/
+/-- Mapping the weights into {lean}`L` commutes with concatenation of presentations. -/
 @[simp]
 theorem RegularFormPresentation.baseChange_append (p q : RegularFormPresentation K) :
     RegularFormPresentation.baseChange L (p.append q) =
@@ -185,7 +193,7 @@ theorem RegularFormPresentation.baseChange_append (p q : RegularFormPresentation
     simp [RegularFormPresentation.append_apply_natAdd]
 
 variable (L) in
-/-- Mapping the weights into `L` commutes with the tensor product of presentations. -/
+/-- Mapping the weights into {lean}`L` commutes with the tensor product of presentations. -/
 @[simp]
 theorem RegularFormPresentation.baseChange_tmul (p q : RegularFormPresentation K) :
     RegularFormPresentation.baseChange L (p.tmul q) =
@@ -216,8 +224,8 @@ theorem RegularFormPresentation.baseChange_tmul (p q : RegularFormPresentation K
   simp [RegularFormPresentation.tmul_apply]
 
 variable (L) in
-/-- Mapping the weights into `L` sends the diagonal plane `⟨a, b⟩` to the plane on the images of
-`a` and `b`. -/
+/-- Mapping the weights into {lean}`L` sends the diagonal plane $`\langle a, b\rangle` to the plane
+on the images of {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem RegularFormPresentation.baseChange_binary (a b : Kˣ) :
     RegularFormPresentation.baseChange L ⟨2, ![a, b]⟩ =
@@ -269,8 +277,8 @@ theorem presentedFormBaseChange_apply (p : RegularFormPresentation K)
 /-! ### Scalar extension of isometry classes -/
 
 variable (L) in
-/-- **Scalar extension of isometry classes**: the class over `L` presented by the images of the
-weights of any presentation over `K`. -/
+/-- *Scalar extension of isometry classes*: the class over {lean}`L` presented by the images of the
+weights of any presentation over {lean}`K`. -/
 def RegularFormClass.baseChange : RegularFormClass K → RegularFormClass L :=
   Quotient.map (RegularFormPresentation.baseChange L) fun p q h ↦ by
     have hp : (presentedForm (RegularFormPresentation.baseChange L p)).Equivalent
@@ -327,8 +335,9 @@ theorem RegularFormClass.baseChange_self (x : RegularFormClass K) :
   rw [RegularFormClass.baseChange_mk, RegularFormPresentation.baseChange_self]
 
 variable (L M) in
-/-- Scalar extension along a tower `K → L → M` is scalar extension along the composite. Two is
-assumed invertible in `L` because extension of scalars out of `L` is only defined then. -/
+/-- Scalar extension along a tower $`K \to L \to M` is scalar extension along the composite. Two is
+assumed invertible in {lean}`L` because extension of scalars out of {lean}`L` is only defined then.
+-/
 @[simp]
 theorem RegularFormClass.baseChange_baseChange [Invertible (2 : L)] (x : RegularFormClass K) :
     RegularFormClass.baseChange M (RegularFormClass.baseChange L x) =
@@ -384,7 +393,7 @@ theorem RegularFormClass.baseChange_one :
   rw [RegularFormClass.one_def, RegularFormClass.baseChange_mk, RegularFormClass.one_def,
     RegularFormPresentation.baseChange_one]
 
-/-- Base change preserves the hyperbolic class, for any choice of `Invertible (2 : L)`. -/
+/-- Base change preserves the hyperbolic class, for any choice of {lean}`Invertible (2 : L)`. -/
 @[simp]
 theorem RegularFormClass.baseChange_hyperbolicClass [Invertible (2 : L)] :
     RegularFormClass.baseChange L (hyperbolicClass K) = hyperbolicClass L := by
@@ -443,8 +452,8 @@ theorem RegularFormClass.baseChangeHom_comp [Invertible (2 : M)] :
 
 variable {V : Type w} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The discriminant commutes with scalar extension of isometry classes**: extending an isometry
-class to `L` pushes its discriminant forward along the induced map of square-class groups. -/
+/-- *The discriminant commutes with scalar extension of isometry classes*: extending an isometry
+class to {lean}`L` pushes its discriminant forward along the induced map of square-class groups. -/
 @[simp]
 theorem RegularFormClass.discr_baseChange (x : RegularFormClass K) :
     RegularFormClass.discr (RegularFormClass.baseChange L x) =
@@ -453,9 +462,9 @@ theorem RegularFormClass.discr_baseChange (x : RegularFormClass K) :
   rw [RegularFormClass.baseChange_mk, RegularFormClass.discr_mk, RegularFormClass.discr_mk,
     RingHom.squareClassMap_apply, RegularFormPresentation.prod_baseChange]
 
-/-- **The signed discriminant commutes with scalar extension of isometry classes**: extending an
-isometry class to `L` pushes its signed discriminant forward along the induced map of square-class
-groups. -/
+/-- *The signed discriminant commutes with scalar extension of isometry classes*: extending an
+isometry class to {lean}`L` pushes its signed discriminant forward along the induced map of
+square-class groups. -/
 @[simp]
 theorem RegularFormClass.signedDiscr_baseChange (x : RegularFormClass K) :
     RegularFormClass.signedDiscr (RegularFormClass.baseChange L x) =
@@ -472,7 +481,7 @@ variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
 variable {V : Type w} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 variable [Invertible (2 : K)] [Invertible (2 : L)]
 
-/-- The class of a form extended to `L` is the scalar extension of its class. -/
+/-- The class of a form extended to {lean}`L` is the scalar extension of its class. -/
 @[simp]
 theorem formClass_baseChange (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate) :
     formClass (Q.baseChange L) (QuadraticForm.Nondegenerate.baseChange hQ) =
@@ -481,8 +490,8 @@ theorem formClass_baseChange (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerat
   rw [formClass_mk Q hQ p hp, RegularFormClass.baseChange_mk,
     formClass_mk _ _ _ ((hp.baseChange L).trans ⟨presentedFormBaseChange p⟩)]
 
-/-- If the discriminant of a regular form is the class of `d`, then the form has square
-discriminant after scalar extension to a field containing a square root of `d`. -/
+/-- If the discriminant of a regular form is the class of {lean}`d`, then the form has square
+discriminant after scalar extension to a field containing a square root of {lean}`d`. -/
 theorem discr_formClass_baseChange_eq_zero (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate)
     {d : Kˣ} (hd : RegularFormClass.discr (formClass Q hQ) = squareClass d) {s : L}
     (hs : s * s = algebraMap K L d) :

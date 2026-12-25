@@ -7,25 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's four-square identity for quadratic maps
 
-Mathlib's `euler_four_squares` says that the product of two sums of four squares in a commutative
-ring is again a sum of four squares, the four new terms being the coordinates of a product of
-quaternions. The same identity holds with the squares of the second factor replaced by the values
-of an arbitrary quadratic map `Q : M → N`: multiplying a quadruple `(x, y, z, w)` of vectors by
-the quaternion `a + bi + cj + dk` multiplies `Q x + Q y + Q z + Q w` by `a² + b² + c² + d²`.
+Mathlib's {forward (full := QuadraticMap.euler_four_squares)}`euler_four_squares` says that the
+product of two sums of four squares in a commutative ring is again a sum of four squares, the four
+new terms being the coordinates of a product of quaternions. The same identity holds with the
+squares of the second factor replaced by the values of an arbitrary quadratic map $`Q : M \to N`:
+multiplying a quadruple $`(x, y, z, w)` of vectors by the quaternion $`a + bi + cj + dk` multiplies
+$`Q(x) + Q(y) + Q(z) + Q(w)` by $`a^2 + b^2 + c^2 + d^2`.
 
 The reason is that the matrix of left multiplication by a quaternion has orthogonal columns of
-squared length `a² + b² + c² + d²`. So when `Q` of each new coordinate is expanded through the
-polar form, the coefficients of `Q x, …, Q w` add up to that norm, and the coefficients of the
-cross terms `polar Q x y, …` cancel. No inverse of `2` is needed. This is the identity used to
-show that the fourth power of the Gauss sum of a finite quadratic module is real.
+squared length $`a^2 + b^2 + c^2 + d^2`. So when $`Q` of each new coordinate is expanded through the
+polar form, the coefficients of $`Q x, \ldots, Q w` add up to that norm, and the coefficients of the
+cross terms $`\operatorname{polar}(Q, x, y), \ldots` cancel. No inverse of $`2` is needed. This is
+the identity used to show that the fourth power of the Gauss sum of a finite quadratic module is
+real.
 
 ## Main declarations
 
-* `QuadraticMap.euler_four_squares`: Euler's four-square identity for a quadratic map.
+* {forward}`QuadraticMap.euler_four_squares`: Euler's four-square identity for a quadratic map.
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace QuadraticMap
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M]
   [Module R N]
 
-/-- **Euler's four-square identity for a quadratic map.** Multiplying `(x, y, z, w)` by the
-quaternion `a + bi + cj + dk` multiplies `Q x + Q y + Q z + Q w` by `a² + b² + c² + d²`. For
-`Q = x ↦ x²` on a commutative ring this is `euler_four_squares`. -/
+/-- *Euler's four-square identity for a quadratic map.* Multiplying $`(x, y, z, w)` by the
+quaternion $`a + bi + cj + dk` multiplies {lean}`Q x + Q y + Q z + Q w` by $`a^2 + b^2 + c^2 + d^2`.
+For $`Q = x \mapsto x^2` on a commutative ring this is {name}`euler_four_squares`. -/
 theorem euler_four_squares (Q : QuadraticMap R M N) (a b c d : R) (x y z w : M) :
     Q (a • x - b • y - c • z - d • w) + Q (a • y + b • x + c • w - d • z) +
       Q (a • z - b • w + c • x + d • y) + Q (a • w + b • z - c • y + d • x) =

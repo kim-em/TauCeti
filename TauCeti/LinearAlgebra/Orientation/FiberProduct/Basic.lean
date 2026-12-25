@@ -11,80 +11,94 @@ public import TauCeti.LinearAlgebra.Prod.FiberProduct
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of transverse fibre products of vector spaces
 
-Let `α : X → T` and `β : Y → T` be linear maps of finite-dimensional vector spaces over a linearly
-ordered field which are *transverse*: the map `(ξ, η) ↦ α ξ - β η` from `X × Y` onto `T` is
-surjective. Its kernel `Q = {(ξ, η) | α ξ = β η}` is the *fibre product* of `α` and `β`, and the
-short exact sequence
+Let $`\alpha : X \to T` and $`\beta : Y \to T` be linear maps of finite-dimensional vector spaces
+over a linearly ordered field which are _transverse_: the map
+$`(\xi, \eta) \mapsto \alpha \xi - \beta \eta` from $`X \times Y` onto $`T` is surjective. Its
+kernel $`Q = \{(\xi, \eta) \mid \alpha \xi = \beta \eta\}` is the _fibre product_ of $`\alpha` and
+$`\beta`, and the short exact sequence
 
-`0 → Q → X × Y → T → 0`
+$`0 \to Q \to X \times Y \to T \to 0`
 
-relates the dimensions by `dim Q + dim T = dim X + dim Y`. This is the tangent-space model of a
-transverse fibre product of manifolds `X ×_T Y`, such as the space of broken trajectories
-`𝓜(C, E) ×_E 𝓜(E, D)` in Morse–Bott homology, or a transverse intersection of submanifolds.
+relates the dimensions by $`\dim Q + \dim T = \dim X + \dim Y`. This is the tangent-space model of a
+transverse fibre product of manifolds $`X \times_T Y`, such as the space of broken trajectories
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)` in Morse–Bott homology, or a transverse intersection
+of submanifolds.
 
-Orientations of `X`, `Y` and `T` orient `Q` (`Orientation.fiberProduct`) by the convention
+Orientations of $`X`, $`Y` and $`T` orient $`Q` ({forward}`Orientation.fiberProduct`) by the
+convention
 
-`[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`,
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`,
 
-where `[X][Y]` is the product orientation of `X × Y` (`Orientation.prod`) and `[Q][T]` is the
-subspace-first orientation of the short exact sequence (`Orientation.shortExact`)
-(`Orientation.shortExact_fiberProduct`). Informally, `[Q]` is the formal product `[X][T]^∨[Y]`:
-the base `T` is cancelled against the first factor. When `T = 0` the sign is trivial and
-`Q = X × Y`.
+where $`[X][Y]` is the product orientation of $`X \times Y` ({name}`Orientation.prod`) and $`[Q][T]`
+is the subspace-first orientation of the short exact sequence ({name}`Orientation.shortExact`)
+({forward}`Orientation.shortExact_fiberProduct`). Informally, $`[Q]` is the formal product
+$`[X][T]^\vee[Y]`: the base $`T` is cancelled against the first factor. When $`T = 0` the sign is
+trivial and $`Q = X \times Y`.
 
-Exchanging the factors carries the fibre product of `α` and `β` to that of `β` and `α`. On
-orientations this costs the sign `(-1) ^ (dim X · dim Y + dim T · (dim X + dim Y) + dim T)`
-(`Orientation.map_fiberProduct_comm`): the exchange of `X` and `Y` contributes `dim X · dim Y`,
-the two conventions contribute `dim T · (dim X + dim Y)`, and the quotient map
-`(ξ, η) ↦ α ξ - β η` changes sign, which reverses `T` and contributes `dim T`.
+Exchanging the factors carries the fibre product of $`\alpha` and $`\beta` to that of $`\beta` and
+$`\alpha`. On orientations this costs the sign
+$`(-1)^{\dim X \cdot \dim Y + \dim T \cdot (\dim X + \dim Y) + \dim T}`
+({forward}`Orientation.map_fiberProduct_comm`): the exchange of $`X` and $`Y` contributes
+$`\dim X \cdot \dim Y`, the two conventions contribute $`\dim T \cdot (\dim X + \dim Y)`, and the
+quotient map $`(\xi, \eta) \mapsto \alpha \xi - \beta \eta` changes sign, which reverses $`T` and
+contributes $`\dim T`.
 
-Iterated fibre products are associative with no sign (`Orientation.map_fiberProduct_assoc`): for
-further maps `γ : Y → S` and `δ : Z → S`, the reassociation
-`(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)` (`LinearMap.fiberProductAssoc`) carries the orientation
-built from `X ×_T Y` and `Z` to the one built from `X` and `Y ×_S Z`, as the formal products
-`([X][T]^∨[Y])[S]^∨[Z]` and `[X][T]^∨([Y][S]^∨[Z])` suggest. Both fibre products sit in
-`X × Y × Z` as the kernel of `(ξ, η, ζ) ↦ (α ξ - β η, γ η - δ ζ)`, cut out by the two
-conditions in opposite orders; exchanging them costs `(-1) ^ (dim S · dim T)`, which cancels
-against the signs of the two conventions. This is the linear input for orienting iterated broken
-strata `𝓜(C, E) ×_E 𝓜(E, F) ×_F 𝓜(F, D)` in Morse–Bott homology independently of bracketing.
+Iterated fibre products are associative with no sign
+({forward}`Orientation.map_fiberProduct_assoc`): for further maps $`\gamma : Y \to S` and
+$`\delta : Z \to S`, the reassociation $`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)`
+({name}`LinearMap.fiberProductAssoc`) carries the orientation built from $`X \times_T Y` and $`Z` to
+the one built from $`X` and $`Y \times_S Z`, as the formal products $`([X][T]^\vee[Y])[S]^\vee[Z]`
+and $`[X][T]^\vee([Y][S]^\vee[Z])` suggest. Both fibre products sit in $`X \times Y \times Z` as the
+kernel of $`(\xi, \eta, \zeta) \mapsto (\alpha \xi - \beta \eta, \gamma \eta - \delta \zeta)`, cut
+out by the two conditions in opposite orders; exchanging them costs $`(-1)^{\dim S \cdot \dim T}`,
+which cancels against the signs of the two conventions. This is the linear input for orienting
+iterated broken strata $`\mathcal{M}(C, E) \times_E \mathcal{M}(E, F) \times_F \mathcal{M}(F, D)` in
+Morse–Bott homology independently of bracketing.
 
 The boundary of a fibre product is oriented by the formula
 
-`∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y`
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`
 
-for the outward-first boundary orientation `Orientation.transverse`. In the linear model, a
-boundary of `X` is a hyperplane `p` of `X`, and the corresponding boundary of the fibre product is
-the fibre product of `α ∘ p.subtype` and `β`, a hyperplane of `X ×_T Y` through the inclusion
-`LinearMap.fiberProductInclusionLeft`. For an outward vector `v` of the fibre product, the induced
-orientation of this hyperplane is the fibre product orientation for the boundary orientation of
-`p` induced by `v.1` (`Orientation.transverse_fiberProduct_left`). Along a hyperplane of `Y` the
-same holds up to the sign `(-1) ^ (dim X + dim T)` (`Orientation.transverse_fiberProduct_right`):
-the outward vector moves past `X`, contributing `dim X`, and the factor `[Y]` in the defining
-identity drops one dimension, contributing `dim T`. This is the linear input for the signs of the
+for the outward-first boundary orientation {name}`Orientation.transverse`. In the linear model, a
+boundary of $`X` is a hyperplane $`p` of $`X`, and the corresponding boundary of the fibre product
+is the fibre product of $`\alpha|_p` and $`\beta`, a hyperplane of $`X \times_T Y` through the
+inclusion {name}`LinearMap.fiberProductInclusionLeft`. For an outward vector $`v` of the fibre
+product, the induced orientation of this hyperplane is the fibre product orientation for the
+boundary orientation of $`p` induced by the first component of $`v`
+({forward}`Orientation.transverse_fiberProduct_left`). Along a hyperplane of $`Y` the same holds up
+to the sign $`(-1)^{\dim X + \dim T}` ({forward}`Orientation.transverse_fiberProduct_right`): the
+outward vector moves past $`X`, contributing $`\dim X`, and the factor $`[Y]` in the defining
+identity drops one dimension, contributing $`\dim T`. This is the linear input for the signs of the
 codimension-one faces of compactified spaces of Morse–Bott trajectories, whose broken strata are
 fibre products over critical submanifolds.
 
 ## Main definitions
 
-* `Orientation.fiberProduct`: the orientation of the fibre product of two transverse maps.
+* {forward}`Orientation.fiberProduct`: the orientation of the fibre product of two transverse maps.
 
 ## Main results
 
-* `Orientation.shortExact_fiberProduct`: the defining identity
-  `[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`.
-* `Orientation.fiberProduct_eq_iff`: the fibre product orientation is the unique orientation
-  satisfying that identity.
-* `Orientation.map_fiberProduct_comm`: the sign of exchanging the factors of a fibre product.
-* `Orientation.map_fiberProduct_assoc`: iterated fibre product orientations are associative.
-* `Orientation.transverse_fiberProduct_left`, `Orientation.transverse_fiberProduct_right`: the
-  boundary formula for fibre product orientations.
-* `Orientation.fiberProduct_shortExact_eq_shortExact`: over a surjection `α` with kernel `U`,
-  oriented by `[X] = [U][T]`, the fibre product of `α` and `β : Y → T` is oriented as the
-  extension `[U][Y]` of `0 → U → X ×_T Y → Y → 0`.
+* {forward}`Orientation.shortExact_fiberProduct`: the defining identity
+  $`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`.
+* {forward}`Orientation.fiberProduct_eq_iff`: the fibre product orientation is the unique
+  orientation satisfying that identity.
+* {forward}`Orientation.map_fiberProduct_comm`: the sign of exchanging the factors of a fibre
+  product.
+* {forward}`Orientation.map_fiberProduct_assoc`: iterated fibre product orientations are
+  associative.
+* {forward}`Orientation.transverse_fiberProduct_left`,
+  {forward}`Orientation.transverse_fiberProduct_right`: the boundary formula for fibre product
+  orientations.
+* {forward}`Orientation.fiberProduct_shortExact_eq_shortExact`: over a surjection $`\alpha` with
+  kernel $`U`, oriented by $`[X] = [U][T]`, the fibre product of $`\alpha` and $`\beta : Y \to T` is
+  oriented as the extension $`[U][Y]` of $`0 \to U \to X \times_T Y \to Y \to 0`.
 
 ## References
 
@@ -106,11 +120,12 @@ namespace Orientation
 variable [FiniteDimensional K X] [FiniteDimensional K Y] [FiniteDimensional K T]
   {α : X →ₗ[K] T} {β : Y →ₗ[K] T} {x y t q : ℕ}
 
-/-- The orientation of the fibre product `Q = {(ξ, η) | α ξ = β η}` of two transverse linear maps
-`α : X → T` and `β : Y → T`, induced by orientations of `X`, `Y` and `T` through the convention
-`[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]` for the short exact sequence
-`0 → Q → X × Y → T → 0` with quotient map `(ξ, η) ↦ α ξ - β η`
-(`Orientation.shortExact_fiberProduct`). -/
+/-- The orientation of the fibre product $`Q = \{(\xi, \eta) \mid \alpha \xi = \beta \eta\}` of two
+transverse linear maps $`\alpha : X \to T` and $`\beta : Y \to T`, induced by orientations of
+{lean}`X`, {lean}`Y` and {lean}`T` through the convention
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]` for the short exact sequence
+$`0 \to Q \to X \times Y \to T \to 0` with quotient map
+$`(\xi, \eta) \mapsto \alpha \xi - \beta \eta` ({forward}`Orientation.shortExact_fiberProduct`). -/
 def fiberProduct (h : Function.Surjective (α.coprod (-β))) (ox : Orientation K X (Fin x))
     (oy : Orientation K Y (Fin y)) (ot : Orientation K T (Fin t)) (hx : finrank K X = x)
     (hy : finrank K Y = y) (ht : finrank K T = t) (hq : q + t = x + y) :
@@ -124,8 +139,8 @@ variable (h : Function.Surjective (α.coprod (-β))) (ox : Orientation K X (Fin 
   (hy : finrank K Y = y) (ht : finrank K T = t) (hq : q + t = x + y)
 
 /-- The defining identity of the fibre product orientation,
-`[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`, where `[Q][T]` is the subspace-first orientation of
-`0 → Q → X × Y → T → 0`. -/
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`, where $`[Q][T]` is the subspace-first orientation of
+$`0 \to Q \to X \times Y \to T \to 0`. -/
 @[simp]
 theorem shortExact_fiberProduct (hQ : finrank K (LinearMap.ker (α.coprod (-β))) = q) :
     shortExact (Submodule.injective_subtype _) (LinearMap.exact_subtype_ker_map _) h
@@ -133,8 +148,8 @@ theorem shortExact_fiberProduct (hQ : finrank K (LinearMap.ker (α.coprod (-β))
       reindex K (X × Y) (finCongr hq.symm) ((-1 : Kˣ) ^ (y * t) • prod ox oy hx hy) :=
   shortExact_shortExactLeft _ _ h _ ht _ ot
 
-/-- The fibre product orientation is the unique orientation `oq` of `Q` with
-`[X][Y] = (-1) ^ (dim Y · dim T) [oq][T]`. -/
+/-- The fibre product orientation is the unique orientation {lean}`oq` of $`Q` with
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [oq][T]`. -/
 theorem fiberProduct_eq_iff (hQ : finrank K (LinearMap.ker (α.coprod (-β))) = q)
     (oq : Orientation K (LinearMap.ker (α.coprod (-β))) (Fin q)) :
     fiberProduct h ox oy ot hx hy ht hq = oq ↔
@@ -184,10 +199,11 @@ theorem fiberProduct_units_smul_base (u : Kˣ) :
   Module.Ray.units_smul_of_map_neg (F := (fiberProduct h ox oy · hx hy ht hq))
     (fiberProduct_neg_base h ox oy · hx hy ht hq) u ot
 
-/-- Exchanging the factors of a fibre product: the exchange `X × Y ≃ Y × X` restricts to an
-isomorphism of the fibre product of `α` and `β` with that of `β` and `α`, and it carries the fibre
-product orientation of `ox`, `oy` to `(-1) ^ (dim X · dim Y + dim T · (dim X + dim Y) + dim T)`
-times that of `oy`, `ox`. -/
+/-- Exchanging the factors of a fibre product: the exchange $`X \times Y \simeq Y \times X`
+restricts to an isomorphism of the fibre product of {lean}`α` and {lean}`β` with that of {lean}`β`
+and {lean}`α`, and it carries the fibre product orientation of {lean}`ox`, {lean}`oy` to
+$`(-1)^{\dim X \cdot \dim Y + \dim T \cdot (\dim X + \dim Y) + \dim T}` times that of {lean}`oy`,
+{lean}`ox`. -/
 theorem map_fiberProduct_comm :
     map (Fin q) ((LinearEquiv.prodComm K X Y).ofSubmodules _ _
         (LinearMap.map_prodComm_ker_coprod_neg α β)) (fiberProduct h ox oy ot hx hy ht hq) =
@@ -233,13 +249,14 @@ variable {Z S : Type*} [AddCommGroup Z] [Module K Z] [AddCommGroup S] [Module K 
   {z s q₁ q₂ r : ℕ}
 
 open LinearMap in
-/-- **Associativity of fibre product orientations.** For `α : X → T`, `β : Y → T`, `γ : Y → S`
-and `δ : Z → S`, the reassociation `(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)`
-(`LinearMap.fiberProductAssoc`) carries the fibre product orientation of `X ×_T Y` and `Z` to
-that of `X` and `Y ×_S Z`, with no sign: in the formal notation `[X][T]^∨[Y]`, both are
-`[X][T]^∨[Y][S]^∨[Z]`. Only transversality of the left bracketing is assumed; that of the right
-bracketing follows (`LinearMap.surjective_coprod_of_comp_left`,
-`LinearMap.surjective_coprod_neg_assoc_outer`). -/
+/-- *Associativity of fibre product orientations.* For $`\alpha : X \to T`, $`\beta : Y \to T`,
+$`\gamma : Y \to S` and $`\delta : Z \to S`, the reassociation
+$`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)` ({name}`LinearMap.fiberProductAssoc`)
+carries the fibre product orientation of $`X \times_T Y` and {lean}`Z` to that of {lean}`X` and
+$`Y \times_S Z`, with no sign: in the formal notation $`[X][T]^\vee[Y]`, both are
+$`[X][T]^\vee[Y][S]^\vee[Z]`. Only transversality of the left bracketing is assumed; that of the
+right bracketing follows ({name}`LinearMap.surjective_coprod_of_comp_left`,
+{name}`LinearMap.surjective_coprod_neg_assoc_outer`). -/
 theorem map_fiberProduct_assoc (h₁ : Function.Surjective (α.coprod (-β)))
     (h₁₂ : Function.Surjective
       ((γ ∘ₗ snd K X Y ∘ₗ (ker (α.coprod (-β))).subtype).coprod (-δ)))
@@ -333,13 +350,14 @@ variable {K X Y T : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   {α : X →ₗ[K] T} {β : Y →ₗ[K] T} {x y t q : ℕ}
 
 open LinearMap in
-/-- **The boundary of a fibre product along the first factor.** Let `p` be a hyperplane in `X`,
-with `α ∘ p.subtype` transverse to `β`, and let `v` be a vector of the fibre product
-`Q = X ×_T Y` with `v.1 ∉ p`, so that `p ×_T Y` is a hyperplane in `Q` not containing `v`. The
-orientation of `p ×_T Y` induced by the fibre product orientation of `Q` and `v` is the fibre
-product orientation for the orientation of `p` induced by `[X]` and `v.1`. This is the first term
-of the boundary formula `∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y` for the
-outward-first boundary orientation. -/
+/-- *The boundary of a fibre product along the first factor.* Let {lean}`p` be a hyperplane in
+{lean}`X`, with {lean}`α ∘ p.subtype` transverse to {lean}`β`, and let {lean}`v` be a vector of the
+fibre product $`Q = X \times_T Y` with {lean}`(v : X × Y).1 ∉ p`, so that $`p \times_T Y` is a
+hyperplane in $`Q` not containing {lean}`v`. The orientation of $`p \times_T Y` induced by the fibre
+product orientation of $`Q` and {lean}`v` is the fibre product orientation for the orientation of
+{lean}`p` induced by $`[X]` and {lean}`v.1`. This is the first term of the boundary formula
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`
+for the outward-first boundary orientation. -/
 theorem transverse_fiberProduct_left {p : Submodule K X}
     (h : Function.Surjective ((α ∘ₗ p.subtype).coprod (-β))) {v : ker (α.coprod (-β))}
     (hv₁ : (v : X × Y).1 ∉ p) (ox : Orientation K X (Fin (x + 1))) (oy : Orientation K Y (Fin y))
@@ -386,14 +404,15 @@ theorem transverse_fiberProduct_left {p : Submodule K X}
   exact ((map (Fin (q + t)) (LinearEquiv.ofInjective J hJ)).injective hG).symm
 
 open LinearMap in
-/-- **The boundary of a fibre product along the second factor.** Let `p` be a hyperplane in `Y`,
-with `α` transverse to `β ∘ p.subtype`, and let `v` be a vector of the fibre product
-`Q = X ×_T Y` with `v.2 ∉ p`, so that `X ×_T p` is a hyperplane in `Q` not containing `v`. The
-orientation of `X ×_T p` induced by the fibre product orientation of `Q` and `v` is
-`(-1) ^ (dim X + dim T)` times the fibre product orientation for the orientation of `p` induced by
-`[Y]` and `v.2`. This is the second term of the boundary formula
-`∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y` for the outward-first boundary
-orientation. -/
+/-- *The boundary of a fibre product along the second factor.* Let {lean}`p` be a hyperplane in
+{lean}`Y`, with {lean}`α` transverse to {lean}`β ∘ p.subtype`, and let {lean}`v` be a vector of the
+fibre product $`Q = X \times_T Y` with {lean}`(v : X × Y).2 ∉ p`, so that $`X \times_T p` is a
+hyperplane in $`Q` not containing {lean}`v`. The orientation of $`X \times_T p` induced by the fibre
+product orientation of $`Q` and {lean}`v` is $`(-1)^{\dim X + \dim T}` times the fibre product
+orientation for the orientation of {lean}`p` induced by $`[Y]` and {lean}`v.2`. This is the second
+term of the boundary formula
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`
+for the outward-first boundary orientation. -/
 theorem transverse_fiberProduct_right {p : Submodule K Y}
     (h : Function.Surjective (α.coprod (-(β ∘ₗ p.subtype)))) {v : ker (α.coprod (-β))}
     (hv₂ : (v : X × Y).2 ∉ p) (ox : Orientation K X (Fin x)) (oy : Orientation K Y (Fin (y + 1)))
@@ -458,11 +477,11 @@ variable {K U X Y T : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [FiniteDimensional K Y] [FiniteDimensional K T]
   {f : U →ₗ[K] X} {α : X →ₗ[K] T} {u y t : ℕ}
 
-/-- **The fibre product over a surjection.** Let `0 → U → X → T → 0` be short exact, with
-quotient map `α`, and orient `X` as `[U][T]`. For every `β : Y → T` the fibre product
-`Q = X ×_T Y` sits in the short exact sequence `0 → U → Q → Y → 0`, with the maps
-`u ↦ (f u, 0)` and `(ξ, η) ↦ η`. Its fibre product orientation is the subspace-first orientation
-`[U][Y]` of this sequence. -/
+/-- *The fibre product over a surjection.* Let $`0 \to U \to X \to T \to 0` be short exact, with
+quotient map {lean}`α`, and orient {lean}`X` as $`[U][T]`. For every $`\beta : Y \to T` the fibre
+product $`Q = X \times_T Y` sits in the short exact sequence $`0 \to U \to Q \to Y \to 0`, with the
+maps $`u \mapsto (f u, 0)` and $`(\xi, \eta) \mapsto \eta`. Its fibre product orientation is the
+subspace-first orientation $`[U][Y]` of this sequence. -/
 theorem fiberProduct_shortExact_eq_shortExact (β : Y →ₗ[K] T) (hf : Function.Injective f)
     (hfα : Function.Exact f α) (hα : Function.Surjective α) (oU : Orientation K U (Fin u))
     (oY : Orientation K Y (Fin y)) (oT : Orientation K T (Fin t)) (hu : finrank K U = u)

@@ -10,58 +10,66 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.RingTheory.Valuation.Basic
 
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral block ratios and annihilating rows
 
-Let `v` be a valuation on a field `K`, let `ι : r ↪ n` be an embedding of finite index types, and
-let `x` be an `n × r` matrix over `K`. Write `x' = x.submatrix ι id` for the square block of the
-rows `ι` of `x` and `x''` for the block of the other rows. When `x'` is invertible, the rows `ι` of
-`x * x'⁻¹` form the identity matrix and its other rows form `x'' x'⁻¹`.
+Let $`v` be a valuation on a field $`K`, let $`\iota : r \hookrightarrow n` be an embedding of
+finite index types, and let $`x` be an $`n \times r` matrix over $`K`. Write
+$`x' = \operatorname{submatrix}(x, \iota, \operatorname{id})` for the square block of the rows
+$`\iota` of $`x` and $`x''` for the block of the other rows. When $`x'` is invertible, the rows
+$`\iota` of $`x \cdot x'^{-1}` form the identity matrix and its other rows form $`x'' x'^{-1}`.
 
-* `x` has an *integral block ratio* (`Matrix.HasIntegralBlockRatio`) if `x'` is invertible and
-  every entry of `x * x'⁻¹` has valuation at most `1`;
-* `x` has a *small block ratio* (`Matrix.HasSmallBlockRatio`) if `x'` is invertible and every
-  entry of `x'' x'⁻¹` has valuation less than `1`.
+* $`x` has an _integral block ratio_ ({forward}`Matrix.HasIntegralBlockRatio`) if $`x'` is
+  invertible and every entry of $`x \cdot x'^{-1}` has valuation at most $`1`;
+* $`x` has a _small block ratio_ ({forward}`Matrix.HasSmallBlockRatio`) if $`x'` is invertible and
+  every entry of $`x'' x'^{-1}` has valuation less than $`1`.
 
-An *annihilating row* of `x` along `ι` (`Matrix.IsAnnihilatingRow`) is a row `l` with `l x = 0`,
-all of whose entries have valuation at most `1`, and with some entry `l (ι b)` of valuation `1`.
-When `v` is the valuation of a local field, this says that `l` is integral and that its block
-`l ∘ ι` is nonzero modulo the maximal ideal.
+An _annihilating row_ of $`x` along $`\iota` ({forward}`Matrix.IsAnnihilatingRow`) is a row $`l`
+with $`l x = 0`, all of whose entries have valuation at most $`1`, and with some entry
+$`l(\iota(b))` of valuation $`1`. When $`v` is the valuation of a local field, this says that $`l`
+is integral and that its block $`l \circ \iota` is nonzero modulo the maximal ideal.
 
-An annihilating row exists exactly when `x` has no small block ratio, and an annihilating row
-whose entries outside `ι` have valuation less than `1` exists exactly when `x` has no integral
-block ratio. The proof normalises a row of the left kernel of `x` by an entry of largest
-valuation: the row `(λ, 0)` with `λ x' = 0` if `x'` is singular, and otherwise a row
-`(x'' x'⁻¹)_a - e_a` of the matrix `(x'' x'⁻¹, -1)`. Annihilating rows produce elements
-`1 + u l` that fix `x` (`Matrix.one_add_vecMulVec_mul_eq_self` in
-`TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec`).
+An annihilating row exists exactly when $`x` has no small block ratio, and an annihilating row whose
+entries outside $`\iota` have valuation less than $`1` exists exactly when $`x` has no integral
+block ratio. The proof normalises a row of the left kernel of $`x` by an entry of largest valuation:
+the row $`(\lambda, 0)` with $`\lambda x' = 0` if $`x'` is singular, and otherwise a row
+$`(x'' x'^{-1})_a - e_a` of the matrix $`(x'' x'^{-1}, -1)`. Annihilating rows produce elements
+$`1 + u l` that fix $`x`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec")}`Matrix.one_add_vecMulVec_mul_eq_self`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec`).
 
 ## Main definitions
 
-* `Matrix.HasIntegralBlockRatio`, `Matrix.HasSmallBlockRatio`: the two block ratio conditions,
-  unfolded by `Matrix.hasIntegralBlockRatio_iff` and `Matrix.hasSmallBlockRatio_iff`.
-* `Matrix.IsAnnihilatingRow`: an integral row annihilating `x` whose block `l ∘ ι` has an entry
-  of valuation `1`.
+* {forward}`Matrix.HasIntegralBlockRatio`, {forward}`Matrix.HasSmallBlockRatio`: the two block ratio
+  conditions, unfolded by {forward}`Matrix.hasIntegralBlockRatio_iff` and
+  {forward}`Matrix.hasSmallBlockRatio_iff`.
+* {forward}`Matrix.IsAnnihilatingRow`: an integral row annihilating $`x` whose block
+  $`l \circ \iota` has an entry of valuation $`1`.
 
 ## Main statements
 
-* `Matrix.exists_isAnnihilatingRow_iff_not_hasSmallBlockRatio`: `x` has an annihilating row if
-  and only if it has no small block ratio.
-* `Matrix.exists_isAnnihilatingRow_iff_not_hasIntegralBlockRatio`: `x` has an annihilating row
-  whose entries outside `ι` have valuation less than `1` if and only if it has no integral block
-  ratio.
+* {forward}`Matrix.exists_isAnnihilatingRow_iff_not_hasSmallBlockRatio`: $`x` has an annihilating
+  row if and only if it has no small block ratio.
+* {forward}`Matrix.exists_isAnnihilatingRow_iff_not_hasIntegralBlockRatio`: $`x` has an annihilating
+  row whose entries outside $`\iota` have valuation less than $`1` if and only if it has no integral
+  block ratio.
 
 ## References
 
 The annihilating rows are the local step of the bottom of the tower in the community Lean proof of
 the Riemann hypothesis for Dirichlet L-functions: leanprover-community/riemann-hypothesis at
-bc0e48a9c6, `src/New/OneLift/FalseLifts/BottomOfTower.lean` (`New.HasIntegralBlockRatio`,
-`New.IsAnnihilatingRow`, `New.exists_isAnnihilatingRow_of_not_hasIntegralBlockRatio`,
-`New.rowShear`), Apache-2.0, descending from lsernau/grh-lean. There the field is the completion
-of a number field at a finite place and a proposition selects one of the two block ratio
-conditions; here `v` is any valuation on a field, the two conditions are separate, and both
-statements are equivalences.
+bc0e48a9c6, [BottomOfTower.lean][BottomOfTower] (the source's integral block ratio
+predicate, the source's annihilating row predicate, the source's lemma producing an annihilating row
+when there is no integral block ratio, the source's row shear), Apache-2.0, descending from
+lsernau/grh-lean. There the field is the completion of a number field at a finite place and a
+proposition selects one of the two block ratio conditions; here $`v` is any valuation on a field,
+the two conditions are separate, and both statements are equivalences.
+
+[BottomOfTower]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/OneLift/FalseLifts/BottomOfTower.lean
 -/
 
 public section
@@ -73,62 +81,65 @@ namespace Matrix
 variable {K Γ₀ r n : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Fintype r]
   [DecidableEq r] [Fintype n] (v : Valuation K Γ₀) (ι : r ↪ n)
 
-/-- An `n × r` matrix `x` has an integral block ratio along `ι : r ↪ n` for the valuation `v` if
-the block `x' = x.submatrix ι id` of its rows `ι` is invertible and every entry of `x * x'⁻¹` has
-valuation at most `1`. -/
+/-- An $`n \times r` matrix {lean}`x` has an integral block ratio along
+$`\iota : r \hookrightarrow n` for the valuation {lean}`v` if the block
+$`x' = \operatorname{submatrix}(x, \iota, \operatorname{id})` of its rows {lean}`ι` is invertible
+and every entry of $`x \cdot x'^{-1}` has valuation at most $`1`.
+-/
 def HasIntegralBlockRatio (x : Matrix n r K) : Prop :=
   IsUnit (x.submatrix ι id).det ∧ ∀ a b, v ((x * (x.submatrix ι id)⁻¹) a b) ≤ 1
 
-/-- An `n × r` matrix `x` has a small block ratio along `ι : r ↪ n` for the valuation `v` if the
-block `x' = x.submatrix ι id` of its rows `ι` is invertible and every entry of `x * x'⁻¹` in a row
-outside `ι` has valuation less than `1`. -/
+/-- An $`n \times r` matrix {lean}`x` has a small block ratio along $`\iota : r \hookrightarrow n`
+for the valuation {lean}`v` if the block
+$`x' = \operatorname{submatrix}(x, \iota, \operatorname{id})` of its rows {lean}`ι` is invertible
+and every entry of $`x \cdot x'^{-1}` in a row outside {lean}`ι` has valuation less than $`1`. -/
 def HasSmallBlockRatio (x : Matrix n r K) : Prop :=
   IsUnit (x.submatrix ι id).det ∧
     ∀ a ∉ Set.range ι, ∀ b, v ((x * (x.submatrix ι id)⁻¹) a b) < 1
 
-/-- A row `l` is an annihilating row of the `n × r` matrix `x` along `ι : r ↪ n` for the valuation
-`v` if `l x = 0`, every entry of `l` has valuation at most `1`, and some entry `l (ι b)` has
-valuation `1`. -/
+/-- A row {lean}`l` is an annihilating row of the $`n \times r` matrix {lean}`x` along
+$`\iota : r \hookrightarrow n` for the valuation {lean}`v` if $`l x = 0`, every entry of {lean}`l`
+has valuation at most $`1`, and some entry $`l(\iota(b))` has valuation $`1`. -/
 structure IsAnnihilatingRow (x : Matrix n r K) (l : n → K) : Prop where
-  /-- The row annihilates `x`. -/
+  /-- The row annihilates {lean}`x`. -/
   vecMul_eq_zero : l ᵥ* x = 0
   /-- The row is integral. -/
   valuation_le_one : ∀ a, v (l a) ≤ 1
-  /-- The block `l ∘ ι` of the row has an entry of valuation `1`. -/
+  /-- The block $`l \circ \iota` of the row has an entry of valuation $`1`. -/
   exists_valuation_eq_one : ∃ b, v (l (ι b)) = 1
 
 variable {v ι} {x : Matrix n r K}
 
 omit [Fintype n] in
-/-- Unfolds `Matrix.HasIntegralBlockRatio`. -/
+/-- Unfolds {name}`Matrix.HasIntegralBlockRatio`. -/
 theorem hasIntegralBlockRatio_iff :
     HasIntegralBlockRatio v ι x ↔
       IsUnit (x.submatrix ι id).det ∧ ∀ a b, v ((x * (x.submatrix ι id)⁻¹) a b) ≤ 1 :=
   .rfl
 
 omit [Fintype n] in
-/-- Unfolds `Matrix.HasSmallBlockRatio`. -/
+/-- Unfolds {name}`Matrix.HasSmallBlockRatio`. -/
 theorem hasSmallBlockRatio_iff :
     HasSmallBlockRatio v ι x ↔ IsUnit (x.submatrix ι id).det ∧
       ∀ a ∉ Set.range ι, ∀ b, v ((x * (x.submatrix ι id)⁻¹) a b) < 1 :=
   .rfl
 
 omit [Fintype n] in
-/-- A matrix with an integral block ratio has an invertible block `x.submatrix ι id`. -/
+/-- A matrix with an integral block ratio has an invertible block {lean}`x.submatrix ι id`. -/
 theorem HasIntegralBlockRatio.isUnit_det (h : HasIntegralBlockRatio v ι x) :
     IsUnit (x.submatrix ι id).det :=
   h.1
 
 omit [Fintype n] in
-/-- A matrix with a small block ratio has an invertible block `x.submatrix ι id`. -/
+/-- A matrix with a small block ratio has an invertible block {lean}`x.submatrix ι id`. -/
 theorem HasSmallBlockRatio.isUnit_det (h : HasSmallBlockRatio v ι x) :
     IsUnit (x.submatrix ι id).det :=
   h.1
 
 omit [Fintype r] [DecidableEq r] in
-/-- **Normalising a row of the left kernel.** Let `μ x = 0`, and let `μ (ι b)` be a nonzero entry
-of largest valuation. Then `x` has an annihilating row `l` along `ι` with `v (l a) < 1` at every
-index `a` with `v (μ a) < v (μ (ι b))`. -/
+/-- *Normalising a row of the left kernel.* Let $`\mu x = 0`, and let {lean}`μ (ι b)` be a nonzero
+entry of largest valuation. Then {lean}`x` has an annihilating row $`l` along {lean}`ι` with
+$`v(l(a)) < 1` at every index $`a` with $`v(\mu(a)) < v(\mu(\iota(b)))`. -/
 theorem exists_isAnnihilatingRow_of_le {μ : n → K} (hμ : μ ᵥ* x = 0) {b : r} (hb : μ (ι b) ≠ 0)
     (hmax : ∀ a, v (μ a) ≤ v (μ (ι b))) :
     ∃ l, IsAnnihilatingRow v ι x l ∧ ∀ a, v (μ a) < v (μ (ι b)) → v (l a) < 1 := by
@@ -142,8 +153,9 @@ theorem exists_isAnnihilatingRow_of_le {μ : n → K} (hμ : μ ᵥ* x = 0) {b :
   · rw [hval, inv_mul_lt_one₀ hpos]
     exact ha
 
-/-- If the block `x' = x.submatrix ι id` is singular, `x` has an annihilating row along `ι` whose
-entries outside `ι` have valuation less than `1`. -/
+/-- If the block $`x' = \operatorname{submatrix}(x, \iota, \operatorname{id})` is singular,
+{lean}`x` has an annihilating row along {lean}`ι` whose entries outside {lean}`ι` have valuation
+less than $`1`. -/
 theorem exists_isAnnihilatingRow_of_det_eq_zero (h : (x.submatrix ι id).det = 0) :
     ∃ l, IsAnnihilatingRow v ι x l ∧ ∀ a ∉ Set.range ι, v (l a) < 1 := by
   classical
@@ -167,9 +179,10 @@ theorem exists_isAnnihilatingRow_of_det_eq_zero (h : (x.submatrix ι id).det = 0
       · simp [μ_zero a ha]
   exact ⟨l, hl, fun a ha ↦ hlt a (by simpa [μ_zero a ha, μ_apply] using hpos)⟩
 
-/-- Let `x' = x.submatrix ι id`, and let the entry of `x * x'⁻¹` at a row `a` outside `ι` and a
-column `b₀` have valuation at least `1`. Then `x` has an annihilating row along `ι`, whose entries
-outside `ι` have valuation less than `1` if that entry has valuation greater than `1`. -/
+/-- Let $`x' = \operatorname{submatrix}(x, \iota, \operatorname{id})`, and let the entry of
+$`x \cdot x'^{-1}` at a row {lean}`a` outside {lean}`ι` and a column {lean}`b₀` have valuation at
+least $`1`. Then {lean}`x` has an annihilating row along {lean}`ι`, whose entries outside {lean}`ι`
+have valuation less than $`1` if that entry has valuation greater than $`1`. -/
 theorem exists_isAnnihilatingRow_of_one_le {a : n}
     (ha : a ∉ Set.range ι) {b₀ : r} (hge : 1 ≤ v ((x * (x.submatrix ι id)⁻¹) a b₀)) :
     ∃ l, IsAnnihilatingRow v ι x l ∧
@@ -204,9 +217,9 @@ theorem exists_isAnnihilatingRow_of_one_le {a : n}
   exact ⟨l, hl, fun hgt c hc ↦ hlt c (by
     simpa [μ_apply] using (μ_le c hc).trans_lt (hgt.trans_le (hb b₀)))⟩
 
-/-- Let `l x = 0` and let `x' = x.submatrix ι id` be invertible. If every product `l a * y a b`
-with `a` outside `ι` has valuation less than `1`, where `y = x * x'⁻¹`, then so does every
-entry `l (ι b)`. -/
+/-- Let $`l x = 0` and let $`x' = \operatorname{submatrix}(x, \iota, \operatorname{id})` be
+invertible. If every product $`l(a) \cdot y(a, b)` with $`a` outside {lean}`ι` has valuation less
+than $`1`, where $`y = x \cdot x'^{-1}`, then so does every entry {lean}`l (ι b)`. -/
 theorem valuation_lt_one_of_vecMul_eq_zero {l : n → K} (hl : l ᵥ* x = 0)
     (h : IsUnit (x.submatrix ι id).det)
     (hlt : ∀ a ∉ Set.range ι, ∀ b, v (l a * (x * (x.submatrix ι id)⁻¹) a b) < 1) (b : r) :
@@ -221,8 +234,8 @@ theorem valuation_lt_one_of_vecMul_eq_zero {l : n → K} (hl : l ᵥ* x = 0)
   rw [eq_neg_of_add_eq_zero_left hsum, Valuation.map_neg]
   exact v.map_sum_lt one_ne_zero fun a ha ↦ hlt a (by simpa using ha) b
 
-/-- **Annihilating rows and small block ratios.** The matrix `x` has an annihilating row along `ι`
-if and only if it has no small block ratio. -/
+/-- *Annihilating rows and small block ratios.* The matrix {lean}`x` has an annihilating row along
+{lean}`ι` if and only if it has no small block ratio. -/
 theorem exists_isAnnihilatingRow_iff_not_hasSmallBlockRatio :
     (∃ l, IsAnnihilatingRow v ι x l) ↔ ¬HasSmallBlockRatio v ι x := by
   constructor
@@ -243,9 +256,9 @@ theorem exists_isAnnihilatingRow_iff_not_hasSmallBlockRatio :
     obtain ⟨l, hl, -⟩ := exists_isAnnihilatingRow_of_one_le ha hge
     exact ⟨l, hl⟩
 
-/-- **Annihilating rows and integral block ratios.** The matrix `x` has an annihilating row along
-`ι` whose entries outside `ι` have valuation less than `1` if and only if it has no integral block
-ratio. -/
+/-- *Annihilating rows and integral block ratios.* The matrix {lean}`x` has an annihilating row
+along {lean}`ι` whose entries outside {lean}`ι` have valuation less than $`1` if and only if it has
+no integral block ratio. -/
 theorem exists_isAnnihilatingRow_iff_not_hasIntegralBlockRatio :
     (∃ l, IsAnnihilatingRow v ι x l ∧ ∀ a ∉ Set.range ι, v (l a) < 1) ↔
       ¬HasIntegralBlockRatio v ι x := by

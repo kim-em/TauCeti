@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.RootSystem.Component.BaseChange.Basic
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Finite
 public import TauCeti.LinearAlgebra.RootSystem.Component.Pairing
 
+set_option doc.verso true
+
 /-!
 # Irreducible components under rationalization
 
@@ -18,12 +20,12 @@ rational component agree with the original integer pairings. This works even whe
 do not span the original lattices.
 
 The component equivalence composes those for extension and restriction of scalars in
-`TauCeti.LinearAlgebra.RootSystem.Component.BaseChange.Basic`; the support equivalence comes from
-the resulting equality of supports.
+{module}`TauCeti.LinearAlgebra.RootSystem.Component.BaseChange.Basic`; the support equivalence comes
+from the resulting equality of supports.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1, no. 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1, no. 2.
 -/
 
 public section

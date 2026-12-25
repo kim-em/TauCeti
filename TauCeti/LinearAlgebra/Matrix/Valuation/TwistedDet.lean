@@ -10,28 +10,31 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.Valuation.Basic
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
 public import TauCeti.LinearAlgebra.Matrix.SemilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation of the determinant of a semilinear map
 
-Let `σ` be an endomorphism of a field and let `v` be a valuation with `v ∘ σ = v`. The valuation of
-the `r`-fold twisted norm `x * σ x * ⋯ * σ^(r - 1) x` is then `v x ^ r`
-(`MonoidHom.map_twistedNorm_eq_pow`).
+Let $`\sigma` be an endomorphism of a field and let $`v` be a valuation with $`v \circ \sigma = v`.
+The valuation of the $`r`-fold twisted norm $`x \cdot \sigma(x) \cdots \sigma^{r-1}(x)` is then
+$`v x^r` ({name}`MonoidHom.map_twistedNorm_eq_pow`).
 
-Let `Φ : V → V` be a `σ`-semilinear map with a basis `e` such that
-`Φ ^ r (e i) = π ^ (a i) • e i`. The `r`-fold twisted norm of the matrix `A` of `Φ` is the diagonal
-matrix of the `π ^ (a i)` (`LinearMap.twistedNorm_toMatrix_eq_diagonal`), so
-`v (det A) ^ r = v π ^ ∑ i, a i`. For `r > 0` and `v π = exp (-1)`, this says
-`v (det A) ^ r = exp (-∑ i, a i)`, which determines `v (det A)`.
+Let $`\Phi : V \to V` be a $`\sigma`-semilinear map with a basis $`e` such that
+$`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)`. The $`r`-fold twisted norm of the matrix $`A` of $`\Phi` is
+the diagonal matrix of the $`\pi^{a i}` ({name}`LinearMap.twistedNorm_toMatrix_eq_diagonal`), so
+$`v(\det A)^r = v(\pi)^{\sum_i a(i)}`. For $`r > 0` and $`v \pi = \exp (-1)`, this says
+$`v(\det A)^r = \exp\left(-\sum_i a(i)\right)`, which determines $`v(\det A)`.
 
 ## Main results
 
-* `Valuation.map_det_toMatrix_pow_eq_zpow_sum`: the valuation of the determinant of a semilinear
-  map from an eigenbasis of an iterate.
+* {forward}`Valuation.map_det_toMatrix_pow_eq_zpow_sum`: the valuation of the determinant of a
+  semilinear map from an eigenbasis of an iterate.
 
 ## References
 
-* R. Kottwitz, *Isocrystals with additional structure. II*, Compositio Math. 109 (1997),
+* R. Kottwitz, _Isocrystals with additional structure. II_, Compositio Math. 109 (1997),
   Section 4.
 -/
 
@@ -41,9 +44,10 @@ open Module
 
 namespace Valuation
 
-/-- Let `σ` preserve the valuation `v`, let `π` be nonzero and let `Φ` be a `σ`-semilinear map. If
-`Φ ^ r (e i) = π ^ (a i) • e i` for a basis `e`, then the determinant of the matrix of `Φ` in this
-basis satisfies `v (det A) ^ r = v π ^ ∑ i, a i`. -/
+/-- Let {lean}`σ` preserve the valuation {lean}`v`, let {lean}`π` be nonzero and let {lean}`Φ` be a
+{lean}`σ`-semilinear map. If $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)` for a basis {lean}`e`, then the
+determinant of the matrix of {lean}`Φ` in this basis satisfies
+$`v(\det A)^r = v(\pi)^{\sum_i a(i)}`. -/
 theorem map_det_toMatrix_pow_eq_zpow_sum {ι L V Γ₀ : Type*} [Fintype ι] [DecidableEq ι] [Field L]
     [AddCommGroup V] [Module L V] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation L Γ₀)
     {σ : L →+* L} (hσ : ∀ x, v (σ x) = v x) {Φ : V →ₛₗ[σ] V} {e : Basis ι L V} {r : ℕ} {π : L}

@@ -7,17 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 public import TauCeti.GroupTheory.Perm.Cycle.Enumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Function spaces in the coordinates of a permutation's cycles
 
-A permutation `σ` of `α` splits `α` into the disjoint union of its cycles
-(`Equiv.Perm.equivSigmaCycleCarrier`). Correspondingly, functions `α → V` are linearly equivalent
-to families, indexed by the cycles `q`, of functions on the points of `q`.
+A permutation $`\sigma` of $`\alpha` splits $`\alpha` into the disjoint union of its cycles
+({name}`Equiv.Perm.equivSigmaCycleCarrier`). Correspondingly, functions $`\alpha \to V` are linearly
+equivalent to families, indexed by the cycles $`q`, of functions on the points of $`q`.
 
 ## Main definitions
 
-* `Equiv.Perm.cycleCoordinates`: the linear reindexing of `α → V` by the cycles of `σ`.
+* {forward}`Equiv.Perm.cycleCoordinates`: the linear reindexing of $`\alpha \to V` by the cycles of
+  $`\sigma`.
 -/
 
 public section
@@ -45,7 +49,8 @@ theorem cycleCoordinates_symm_apply (w : (q : σ.SameCycleQuotient) → σ.Cycle
   simpa using congrArg (fun r : (q : σ.SameCycleQuotient) → σ.CycleCarrier q → V ↦ r q ⟨x, hq⟩)
     ((σ.cycleCoordinates (k := k) (V := V)).apply_symm_apply w)
 
-/-- A function value is read off in the coordinates of the cycle `⟦x⟧` of the point `x`. -/
+/-- A function value is read off in the coordinates of the cycle {lean}`⟦x⟧` of the point {lean}`x`.
+-/
 @[simp] theorem cycleCoordinates_symm_apply_mk
     (w : (q : σ.SameCycleQuotient) → σ.CycleCarrier q → V) (x : α) :
     (σ.cycleCoordinates (k := k)).symm w x = w ⟦x⟧ ⟨x, σ.sameCycle_out_iff.mpr rfl⟩ :=

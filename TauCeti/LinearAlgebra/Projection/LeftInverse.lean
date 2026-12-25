@@ -10,66 +10,87 @@ public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.LinearAlgebra.LinearMap.Comp
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection attached to a left inverse
 
-Let `φ : N →ₗ[R] M` and `ψ : M →ₗ[R] N` be linear maps with `ψ ∘ₗ φ = id`. Then `φ ∘ₗ ψ` is an
-idempotent endomorphism of `M` with range `range φ` and kernel `ker ψ`, and `id - φ ∘ₗ ψ` is the
-complementary idempotent, with range `ker ψ` and kernel `range φ`. Hence
-`M = range φ ⊕ ker ψ`, and every `x : M` decomposes uniquely as
-`x = φ (ψ x) + (x - φ (ψ x))`: the two idempotents are Mathlib's projections
-`Submodule.projection` onto each summand along the other. Mathlib's
-`LinearMap.ker_eq_range_of_comp_eq_id` and `LinearMap.range_eq_ker_of_leftInverse` already
-identify `ker ψ` with the range of `id - φ ∘ₗ ψ` and `range φ` with the kernel of `φ ∘ₗ ψ - id`.
+Let $`\varphi : N \to M` ($`R`-linear) and $`\psi : M \to N` ($`R`-linear) be linear maps with
+$`\psi \circ \varphi = \operatorname{id}`. Then $`\varphi \circ \psi` is an idempotent endomorphism
+of $`M` with range $`\operatorname{range} \varphi` and kernel $`\ker \psi`, and
+$`\operatorname{id} - \varphi \circ \psi` is the complementary idempotent, with range $`\ker \psi`
+and kernel $`\operatorname{range} \varphi`. Hence
+$`M = \operatorname{range} \varphi \oplus \ker \psi`, and every $`x : M` decomposes uniquely as
+$`x = \varphi(\psi(x)) + (x - \varphi(\psi(x)))`: the two idempotents are Mathlib's projections
+{name}`Submodule.projection` onto each summand along the other. Mathlib's
+{name}`LinearMap.ker_eq_range_of_comp_eq_id` and {name}`LinearMap.range_eq_ker_of_leftInverse`
+already identify $`\ker \psi` with the range of $`\operatorname{id} - \varphi \circ \psi` and
+$`\operatorname{range} \varphi` with the kernel of $`\varphi \circ \psi - \operatorname{id}`.
 
-If the composite instead acts by a unit `q`, the projection onto `ker ψ` subtracts
-`q⁻¹ • φ (ψ x)` from `x`. This pointwise formula also works over a noncommutative ring.
+If the composite instead acts by a unit $`q`, the projection onto $`\ker \psi` subtracts
+$`q^{-1} \cdot \varphi(\psi(x))` from $`x`. This pointwise formula also works over a noncommutative
+ring.
 
-The motivating case is the operator `ψ` of a module over a ring of Laurent series in `(φ, Γ)`-module
-theory, a left inverse of the Frobenius `φ`. Then `id - φ ∘ₗ ψ` is the projector onto the
-`ψ`-zero part `M^{ψ = 0} = ker ψ`, and `M = φ(M) ⊕ M^{ψ = 0}`. The two maps may have different
-sources and targets, as for the Frobenius between modules over two annuli, `[s, r]` and
-`[s / p, r / p]`.
+The motivating case is the operator $`\psi` of a module over a ring of Laurent series in
+$`(\varphi, \Gamma)`-module theory, a left inverse of the Frobenius $`\varphi`. Then
+$`\operatorname{id} - \varphi \circ \psi` is the projector onto the $`\psi`-zero part
+$`M^{\psi = 0} = \ker \psi`, and $`M = \varphi(M) \oplus M^{\psi = 0}`. The two maps may have
+different sources and targets, as for the Frobenius between modules over two annuli, $`[s, r]` and
+$`[s / p, r / p]`.
 
-When `φ` and `ψ` are endomorphisms, `id - φ` carries the `ψ`-fixed vectors `ψ.fixedSubmodule`
-into `ker ψ`, since `ψ (x - φ x) = ψ x - x`. The kernel of this restriction consists of the
-vectors fixed by both `φ` and `ψ`. It need not be surjective: on a polynomial ring `R[X]` with
-`φ` multiplication by `X` and `ψ = Polynomial.divX`, the only `ψ`-fixed polynomial is `0`, while
-`ker ψ` consists of the constants (`TauCeti.DivXLeftInverse.not_surjective_fixedSubmoduleToKer`).
-On `R[X]` with `φ = Polynomial.expand R 3` and `ψ = Polynomial.contract 3`, the variable `X`
-lies in `ker ψ` but is not `x - φ x` for any `ψ`-fixed `x`
-(`TauCeti.ExpandContractLeftInverse.exists_not_surjective_fixedSubmoduleToKer`). Both examples
-are in `TauCeti.Examples.LinearAlgebra.Projection.LeftInverse`.
+When $`\varphi` and $`\psi` are endomorphisms, $`id - \varphi` carries the $`\psi`-fixed vectors
+(the fixed submodule of $`\psi`) into $`\ker \psi`, since $`\psi(x - \varphi(x)) = \psi(x) - x`. The
+kernel of this restriction consists of the vectors fixed by both $`\varphi` and $`\psi`. It need not
+be surjective: on a polynomial ring $`R[X]` with $`\varphi` multiplication by $`X` and
+$`\psi` given by
+{name (scope := "TauCeti.Examples.LinearAlgebra.Projection.LeftInverse")}`Polynomial.divX`,
+the only $`\psi`-fixed polynomial is $`0`, while $`\ker \psi` consists of the constants
+({name (scope := "TauCeti.Examples.LinearAlgebra.Projection.LeftInverse")}`TauCeti.DivXLeftInverse.not_surjective_fixedSubmoduleToKer`).
+On $`R[X]` with $`\varphi` given by
+{name (scope := "TauCeti.Examples.LinearAlgebra.Projection.LeftInverse")}`Polynomial.expand`
+with exponent $`3` and $`\psi` by
+{name (scope := "TauCeti.Examples.LinearAlgebra.Projection.LeftInverse")}`Polynomial.contract`
+with exponent $`3`, the variable $`X` lies in $`\ker \psi` but is not $`x - \varphi x` for any
+$`\psi`-fixed $`x`
+({name (scope := "TauCeti.Examples.LinearAlgebra.Projection.LeftInverse")}`TauCeti.ExpandContractLeftInverse.exists_not_surjective_fixedSubmoduleToKer`).
+Both examples are in {module -checked}`TauCeti.Examples.LinearAlgebra.Projection.LeftInverse`.
 
 ## Main definitions
 
-* `LinearMap.fixedSubmoduleToKer`: for endomorphisms with `ψ ∘ₗ φ = id`, the map `id - φ` from
-  the `ψ`-fixed vectors to `ker ψ`.
+* {forward}`LinearMap.fixedSubmoduleToKer`: for endomorphisms with
+  $`\psi \circ \varphi = \operatorname{id}`, the map $`id - \varphi` from the $`\psi`-fixed vectors
+  to $`\ker \psi`.
 
 ## Main results
 
-* `LinearMap.isIdempotentElem_comp_of_comp_eq_id`: `φ ∘ₗ ψ` is idempotent.
-* `LinearMap.isIdempotentElem_id_sub_comp_of_comp_eq_id`: `id - φ ∘ₗ ψ` is idempotent, the
-  complement of the idempotent `φ ∘ₗ ψ` of `LinearMap.isIdempotentElem_comp_of_comp_eq_id`.
-* `LinearMap.comp_id_sub_comp_of_comp_eq_id` and `LinearMap.id_sub_comp_comp_of_comp_eq_id`:
-  `ψ ∘ₗ (id - φ ∘ₗ ψ) = 0` and `(id - φ ∘ₗ ψ) ∘ₗ φ = 0`.
-* `LinearMap.range_comp_of_comp_eq_id` and `LinearMap.ker_comp_of_comp_eq_id`: the range of
-  `φ ∘ₗ ψ` is `range φ` and its kernel is `ker ψ`.
-* `Submodule.comap_subtype_le_map_inf_of_le`: for `Z ≤ A` and a left inverse `p` of the inclusion
-  of `Z`, the part of a submodule `N` lying in `Z` lies in `p (N ∩ A)`.
-* `LinearMap.projection_ker_range_apply_of_comp_eq_smul` computes the kernel component
+* {forward}`LinearMap.isIdempotentElem_comp_of_comp_eq_id`: $`\varphi \circ \psi` is idempotent.
+* {forward}`LinearMap.isIdempotentElem_id_sub_comp_of_comp_eq_id`:
+  $`\operatorname{id} - \varphi \circ \psi` is idempotent, the complement of the idempotent
+  $`\varphi \circ \psi` of {forward}`LinearMap.isIdempotentElem_comp_of_comp_eq_id`.
+* {forward}`LinearMap.comp_id_sub_comp_of_comp_eq_id` and
+  {forward}`LinearMap.id_sub_comp_comp_of_comp_eq_id`:
+  $`\psi \circ (\operatorname{id} - \varphi \circ \psi) = 0` and
+  $`(\operatorname{id} - \varphi \circ \psi) \circ \varphi = 0`.
+* {forward}`LinearMap.range_comp_of_comp_eq_id` and {forward}`LinearMap.ker_comp_of_comp_eq_id`: the
+  range of $`\varphi \circ \psi` is $`\operatorname{range} \varphi` and its kernel is $`\ker \psi`.
+* {forward}`Submodule.comap_subtype_le_map_inf_of_le`: for $`Z \le A` and a left inverse $`p` of the
+  inclusion of $`Z`, the part of a submodule $`N` lying in $`Z` lies in $`p (N \cap A)`.
+* {forward}`LinearMap.projection_ker_range_apply_of_comp_eq_smul` computes the kernel component
   in the ambient module when the composite acts by a unit.
-* `LinearMap.projection_range_ker_of_comp_eq_id` and
-  `LinearMap.projection_ker_range_of_comp_eq_id`: the projections of this decomposition are
-  `φ ∘ₗ ψ` and `id - φ ∘ₗ ψ`.
-* `LinearMap.exists_linearEquiv_comp_eq_of_comp_eq_id`: over a division ring and on a
-  finite-dimensional `M`, two pairs `ψᵢ ∘ₗ φᵢ = id` are conjugate by an automorphism of `M`.
-* `LinearMap.id_sub_apply_mem_ker_of_mem_fixedSubmodule`: for endomorphisms, `id - φ` maps the
-  `ψ`-fixed vectors into `ker ψ`.
-* `LinearMap.ker_fixedSubmoduleToKer` and `LinearMap.map_ker_fixedSubmoduleToKer`: the kernel of
-  `LinearMap.fixedSubmoduleToKer` consists of the `ψ`-fixed vectors also fixed by `φ`; viewed in
-  `M`, it is `φ.fixedSubmodule ⊓ ψ.fixedSubmodule`.
+* {forward}`LinearMap.projection_range_ker_of_comp_eq_id` and
+  {forward}`LinearMap.projection_ker_range_of_comp_eq_id`: the projections of this decomposition are
+  $`\varphi \circ \psi` and $`\operatorname{id} - \varphi \circ \psi`.
+* {forward}`LinearMap.exists_linearEquiv_comp_eq_of_comp_eq_id`: over a division ring and on a
+  finite-dimensional $`M`, two pairs $`\psi_i \circ \varphi_i = \operatorname{id}` are conjugate by
+  an automorphism of $`M`.
+* {forward}`LinearMap.id_sub_apply_mem_ker_of_mem_fixedSubmodule`: for endomorphisms,
+  $`id - \varphi` maps the $`\psi`-fixed vectors into $`\ker \psi`.
+* {forward}`LinearMap.ker_fixedSubmoduleToKer` and {forward}`LinearMap.map_ker_fixedSubmoduleToKer`:
+  the kernel of {forward}`LinearMap.fixedSubmoduleToKer` consists of the $`\psi`-fixed vectors also
+  fixed by $`\varphi`; viewed in $`M`, it is the infimum of {name}`LinearMap.fixedSubmodule` of
+  $`\varphi` and of $`\psi`.
 
 ## References
 
@@ -86,26 +107,29 @@ section Semiring
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] {φ : N →ₗ[R] M} {ψ : M →ₗ[R] N}
 
-/-- If `ψ ∘ₗ φ = id`, then `φ ∘ₗ ψ` is an idempotent of `Module.End R M`: the idempotent attached
-to the retract `N` of `M`, with inclusion `φ` and retraction `ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, then {lean}`φ ∘ₗ ψ` is an idempotent of {lean}`Module.End R M`: the
+idempotent attached to the retract {lean}`N` of {lean}`M`, with inclusion {lean}`φ` and retraction
+{lean}`ψ`. -/
 theorem isIdempotentElem_comp_of_comp_eq_id (h : ψ ∘ₗ φ = id) :
     IsIdempotentElem (φ ∘ₗ ψ : Module.End R M) := by
   unfold IsIdempotentElem
   ext x
   simp [← comp_apply ψ φ, h]
 
-/-- If `ψ ∘ₗ φ = id`, the range of `φ ∘ₗ ψ` is the range of `φ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the range of {lean}`φ ∘ₗ ψ` is the range of {lean}`φ`. -/
 theorem range_comp_of_comp_eq_id (h : ψ ∘ₗ φ = id) : range (φ ∘ₗ ψ) = range φ :=
   range_comp_of_range_eq_top _ (range_eq_top.2 (surjective_of_comp_eq_id φ ψ h))
 
-/-- If `ψ ∘ₗ φ = id`, the kernel of `φ ∘ₗ ψ` is the kernel of `ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the kernel of {lean}`φ ∘ₗ ψ` is the kernel of {lean}`ψ`. -/
 theorem ker_comp_of_comp_eq_id (h : ψ ∘ₗ φ = id) : ker (φ ∘ₗ ψ) = ker ψ :=
   ker_comp_of_ker_eq_bot _ (ker_eq_bot_of_injective (injective_of_comp_eq_id φ ψ h))
 
-/-- For submodules `Z ≤ A` over `K`, a `K`-linear left inverse `p : V → Z` of the inclusion of `Z`
-(`p z = z` on `Z`), and a submodule `N` over a scalar ring `S` acting through `K`, the part
-`N ∩ Z` of `N` lying in `Z` lies in the image `p (N ∩ A)`. For `A = ⊤` and `p` a projection this
-is `Submodule.comap_subtype_le_map_projectionOnto`. -/
+/-- For submodules $`Z \le A` over {lean}`K`, a {lean}`K`-linear left inverse $`p : V \to Z` of the
+inclusion of {lean}`Z` ({lean}`∀ z : Z, p z = z` on {lean}`Z`), and a submodule {lean}`N` over a
+scalar ring {lean}`S` acting through {lean}`K`, the part $`N \cap Z` of {lean}`N` lying in {lean}`Z`
+lies in the image $`p (N \cap A)`. For $`A = \top` and {lean}`p` a projection this is
+{name (scope := "TauCeti.LinearAlgebra.Projection")}`Submodule.comap_subtype_le_map_projectionOnto`.
+-/
 theorem _root_.Submodule.comap_subtype_le_map_inf_of_le {S K V : Type*} [Semiring S] [Semiring K]
     [AddCommMonoid V] [Module K V] [Module S K] [Module S V] [IsScalarTower S K V]
     {Z A : Submodule K V} (hZA : Z ≤ A) (p : V →ₗ[K] Z) (hp : ∀ z : Z, p z = z)
@@ -124,16 +148,16 @@ section LeftInverse
 
 variable {φ : N →ₗ[R] M} {ψ : M →ₗ[R] N}
 
-/-- If `ψ ∘ₗ φ = id`, then `id - φ ∘ₗ ψ` is idempotent. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, then {lean}`id - φ ∘ₗ ψ` is idempotent. -/
 theorem isIdempotentElem_id_sub_comp_of_comp_eq_id (h : ψ ∘ₗ φ = id) :
     IsIdempotentElem (id - φ ∘ₗ ψ) :=
   (isIdempotentElem_comp_of_comp_eq_id h).one_sub
 
-/-- If `ψ ∘ₗ φ = id`, then `ψ` kills the range of `id - φ ∘ₗ ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, then {lean}`ψ` kills the range of {lean}`id - φ ∘ₗ ψ`. -/
 theorem comp_id_sub_comp_of_comp_eq_id (h : ψ ∘ₗ φ = id) : ψ ∘ₗ (id - φ ∘ₗ ψ) = 0 := by
   rw [comp_sub, comp_id, ← comp_assoc, h, id_comp, sub_self]
 
-/-- If `ψ ∘ₗ φ = id`, then `id - φ ∘ₗ ψ` kills the range of `φ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, then {lean}`id - φ ∘ₗ ψ` kills the range of {lean}`φ`. -/
 theorem id_sub_comp_comp_of_comp_eq_id (h : ψ ∘ₗ φ = id) : (id - φ ∘ₗ ψ) ∘ₗ φ = 0 := by
   rw [sub_comp, id_comp, comp_assoc, h, comp_id, sub_self]
 
@@ -143,31 +167,34 @@ section Endomorphism
 
 variable {φ ψ : Module.End R M}
 
-/-- If `ψ ∘ₗ φ = id`, then `id - φ` maps the `ψ`-fixed vectors into the kernel of `ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, then $`id - \varphi` maps the {lean}`ψ`-fixed vectors into the kernel of
+{lean}`ψ`. -/
 theorem id_sub_apply_mem_ker_of_mem_fixedSubmodule (h : ψ ∘ₗ φ = id) {x : M}
     (hx : x ∈ ψ.fixedSubmodule) : (id - φ : Module.End R M) x ∈ ker ψ := by
   rw [mem_fixedSubmodule_iff] at hx
   simpa [hx, sub_eq_zero] using congr($h x).symm
 
-/-- If `ψ ∘ₗ φ = id`, the map `id - φ` from the `ψ`-fixed vectors to the kernel of `ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the map $`id - \varphi` from the {lean}`ψ`-fixed vectors to the kernel
+of {lean}`ψ`. -/
 def fixedSubmoduleToKer (h : ψ ∘ₗ φ = id) : ψ.fixedSubmodule →ₗ[R] ker ψ :=
   (id - φ : Module.End R M).restrict fun _ ↦ id_sub_apply_mem_ker_of_mem_fixedSubmodule h
 
-/-- `LinearMap.fixedSubmoduleToKer` sends a `ψ`-fixed vector `x` to `x - φ x`. -/
+/-- {name}`LinearMap.fixedSubmoduleToKer` sends a {lean}`ψ`-fixed vector {lean}`x` to
+{lean}`x - φ x`. -/
 @[simp]
 theorem coe_fixedSubmoduleToKer_apply (h : ψ ∘ₗ φ = id) (x : ψ.fixedSubmodule) :
     (fixedSubmoduleToKer h x : M) = x - φ x :=
   (rfl)
 
-/-- If `ψ ∘ₗ φ = id`, the kernel of `id - φ` on the `ψ`-fixed vectors consists of the `ψ`-fixed
-vectors that are also fixed by `φ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the kernel of $`id - \varphi` on the {lean}`ψ`-fixed vectors consists of
+the {lean}`ψ`-fixed vectors that are also fixed by {lean}`φ`. -/
 theorem ker_fixedSubmoduleToKer (h : ψ ∘ₗ φ = id) :
     ker (fixedSubmoduleToKer h) = φ.fixedSubmodule.comap ψ.fixedSubmodule.subtype := by
   ext x
   simp [← Submodule.coe_eq_zero, sub_eq_zero, eq_comm (a := (x : M))]
 
-/-- If `ψ ∘ₗ φ = id`, the kernel of `id - φ` on the `ψ`-fixed vectors, viewed in `M`, is the
-submodule of vectors fixed by both `φ` and `ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the kernel of $`id - \varphi` on the {lean}`ψ`-fixed vectors, viewed in
+{lean}`M`, is the submodule of vectors fixed by both {lean}`φ` and {lean}`ψ`. -/
 theorem map_ker_fixedSubmoduleToKer (h : ψ ∘ₗ φ = id) :
     (ker (fixedSubmoduleToKer h)).map ψ.fixedSubmodule.subtype =
       φ.fixedSubmodule ⊓ ψ.fixedSubmodule := by
@@ -182,7 +209,8 @@ section Ring
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {φ : N →ₗ[R] M} {ψ : M →ₗ[R] N}
 
-/-- If `ψ ∘ₗ φ = id`, the projection onto `range φ` along `ker ψ` is `φ ∘ₗ ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the projection onto {lean}`range φ` along {lean}`ker ψ` is
+{lean}`φ ∘ₗ ψ`. -/
 theorem projection_range_ker_of_comp_eq_id (h : ψ ∘ₗ φ = id) :
     (range φ).projection (ker ψ) (isCompl_range_ker_of_leftInverse (LinearMap.congr_fun h)) =
       φ ∘ₗ ψ :=
@@ -191,7 +219,8 @@ theorem projection_range_ker_of_comp_eq_id (h : ψ ∘ₗ φ = id) :
     ⟨by rw [Submodule.range_projection, range_comp_of_comp_eq_id h],
       by rw [Submodule.ker_projection, ker_comp_of_comp_eq_id h]⟩
 
-/-- If `ψ ∘ₗ φ = id`, the projection onto `ker ψ` along `range φ` is `id - φ ∘ₗ ψ`. -/
+/-- If {lean}`ψ ∘ₗ φ = id`, the projection onto {lean}`ker ψ` along {lean}`range φ` is
+{lean}`id - φ ∘ₗ ψ`. -/
 theorem projection_ker_range_of_comp_eq_id (h : ψ ∘ₗ φ = id) :
     (ker ψ).projection (range φ) (isCompl_range_ker_of_leftInverse (LinearMap.congr_fun h)).symm =
       id - φ ∘ₗ ψ :=
@@ -234,11 +263,14 @@ section DivisionRing
 variable {K M N : Type*} [DivisionRing K] [AddCommGroup M] [Module K M] [AddCommGroup N]
   [Module K N] [FiniteDimensional K M]
 
-/-- **Two retractions with sections are conjugate.** Let `M` be finite-dimensional over a
-division ring, and let `ψ₁ ψ₂ : M →ₗ[K] N` have right inverses `φ₁ φ₂`, so `ψᵢ ∘ₗ φᵢ = id`.
-Some automorphism `e` of `M` carries the first pair to the second: `ψ₂ ∘ₗ e = ψ₁` and
-`e ∘ₗ φ₁ = φ₂`. It is `e = φ₂ ψ₁ + σ (id - φ₁ ψ₁)` for an isomorphism `σ` from `ker ψ₁` onto
-`ker ψ₂`, which exists because both kernels have dimension `finrank M - finrank N`. -/
+/-- *Two retractions with sections are conjugate.* Let {lean}`M` be finite-dimensional over a
+division ring, and let {lean}`ψ₁` and {lean}`ψ₂` of type {lean}`M →ₗ[K] N` have right inverses
+$`\varphi_1 \varphi_2`, so $`\psi_i \circ \varphi_i = \operatorname{id}`. Some automorphism $`e` of
+{lean}`M` carries the first pair to the second: $`\psi_2 \circ e = \psi_1` and
+$`e \circ \varphi_1 = \varphi_2`. It is
+$`e = \varphi_2 \psi_1 + \sigma(\operatorname{id} - \varphi_1 \psi_1)` for an isomorphism $`\sigma`
+from {lean}`ker ψ₁` onto {lean}`ker ψ₂`, which exists because both kernels have dimension
+$`\operatorname{finrank}(M) - \operatorname{finrank}(N)`. -/
 theorem exists_linearEquiv_comp_eq_of_comp_eq_id {φ₁ φ₂ : N →ₗ[K] M} {ψ₁ ψ₂ : M →ₗ[K] N}
     (h₁ : ψ₁ ∘ₗ φ₁ = id) (h₂ : ψ₂ ∘ₗ φ₂ = id) :
     ∃ e : M ≃ₗ[K] M, ψ₂ ∘ₗ e.toLinearMap = ψ₁ ∧ e.toLinearMap ∘ₗ φ₁ = φ₂ := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.WittChain
 
+set_option doc.verso true
+
 /-!
 # Descending diagonal invariants to isometry classes
 
@@ -15,7 +17,7 @@ their coefficient tuples. Invariance under permutation and binary replacement ha
 least two through Witt's chain theorem. In rank one, the coefficients of isometric forms can
 differ by a square, so descent also requires invariance under that relation.
 
-The chain theorem follows Lam, *Introduction to Quadratic Forms over Fields*, Chapter I,
+The chain theorem follows Lam, _Introduction to Quadratic Forms over Fields_, Chapter I,
 Theorem 5.2.
 -/
 

@@ -8,58 +8,61 @@ module
 public import Mathlib.GroupTheory.NoncommPiCoprod
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split torus of a hyperbolic pair
 
-Let `Q` be a quadratic form with un-halved polar form `B = polar Q`, and let `u`, `v` be a
-*hyperbolic pair*: `Q u = Q v = 0` and `B u v = 1`. For a unit `t`, the linear map
+Let $`Q` be a quadratic form with un-halved polar form $`B = \operatorname{polar}(Q)`, and let $`u`,
+$`v` be a _hyperbolic pair_: $`Q(u) = Q(v) = 0` and $`B(u, v) = 1`. For a unit $`t`, the linear map
 
-`x ↦ x + ((t - 1) * B x v) • u + ((t⁻¹ - 1) * B x u) • v`
+$`x \mapsto x + ((t - 1) B(x, v)) \cdot u + ((t^{-1} - 1) B(x, u)) \cdot v`
 
-scales `u` by `t`, scales `v` by `t⁻¹`, and fixes every vector orthogonal to both. It is an
-isometry of `Q`, and `t ↦` (this map) is an injective homomorphism from `Rˣ` into the orthogonal
-group: the diagonal torus `diag(t, t⁻¹)` of the hyperbolic plane spanned by `u` and `v`, extended
-by the identity on its orthogonal complement, but written without choosing that complement. It is
-the product of the reflections in `u + v` and in `u + t • v`, so it has determinant one (on a
-module without a finite basis the determinant is `1` by convention). The torus depends on the
-pair only through the ordered pair of lines it spans: rescaling `u, v` to `a u, a⁻¹ v` does not
-change it, and swapping `u` and `v` inverts it.
+scales $`u` by $`t`, scales $`v` by $`t^{-1}`, and fixes every vector orthogonal to both. It is an
+isometry of $`Q`, and $`t \mapsto` (this map) is an injective homomorphism from $`R^x` into the
+orthogonal group: the diagonal torus $`\operatorname{diag}(t, t^{-1})` of the hyperbolic plane
+spanned by $`u` and $`v`, extended by the identity on its orthogonal complement, but written without
+choosing that complement. It is the product of the reflections in $`u + v` and in $`u + t \cdot v`,
+so it has determinant one (on a module without a finite basis the determinant is $`1` by
+convention). The torus depends on the pair only through the ordered pair of lines it spans:
+rescaling $`u, v` to $`a u, a^{-1} v` does not change it, and swapping $`u` and $`v` inverts it.
 
-Over a normed field the vectors `t • u` are unbounded, so this torus is the standard witness that
-the orthogonal group of an isotropic nondegenerate form is not compact.
+Over a normed field the vectors $`t \cdot u` are unbounded, so this torus is the standard witness
+that the orthogonal group of an isotropic nondegenerate form is not compact.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.hyperbolicPairTorus Q hu hv huv`: the homomorphism `Rˣ →* O(Q)`
-  attached to a hyperbolic pair `u`, `v`.
-* `TauCeti.QuadraticMap.hyperbolicPairSpecialTorus Q hu hv huv`: the same torus as a homomorphism
-  `Rˣ →* SO(Q)`.
-* `QuadraticMap.IsHyperbolicFamily Q e f`: `(e i, f i)` is a family of mutually orthogonal
-  hyperbolic pairs.
-* `QuadraticMap.IsHyperbolicFamily.specialTorus`: the product of the tori of the pairs of a finite
-  hyperbolic family, as a homomorphism `(ι → Rˣ) →* SO(Q)`.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus` applied to $`Q`, $`hu`, $`hv`, $`huv`: the
+  homomorphism from $`R^\times` to $`\operatorname{O}(Q)` attached to a hyperbolic pair $`u`, $`v`.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairSpecialTorus` applied to $`Q`, $`hu`, $`hv`, $`huv`:
+  the same torus as a homomorphism from $`R^\times` to $`\operatorname{SO}(Q)`.
+* {forward}`QuadraticMap.IsHyperbolicFamily` of $`Q`, $`e`, $`f`: $`(e(i), f(i))` is a family of
+  mutually orthogonal hyperbolic pairs.
+* {forward}`QuadraticMap.IsHyperbolicFamily.specialTorus`: the product of the tori of the pairs of a
+  finite hyperbolic family, as a homomorphism from $`\iota \to R^\times` to $`\operatorname{SO}(Q)`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.hyperbolicPairTorus_apply`: the defining formula.
-* `TauCeti.QuadraticMap.hyperbolicPairTorus_apply_left`,
-  `TauCeti.QuadraticMap.hyperbolicPairTorus_apply_right`: the torus scales `u` by `t` and `v`
-  by `t⁻¹`.
-* `TauCeti.QuadraticMap.hyperbolicPairTorus_injective`: the torus is injective.
-* `TauCeti.QuadraticMap.hyperbolicPairTorus_eq_reflection_mul_reflection`: the torus element `t`
-  is the product of the reflections in `u + v` and in `u + t • v`.
-* `TauCeti.QuadraticMap.hyperbolicPairTorus_mem_specialOrthogonalGroup`: the torus lies in the
-  special orthogonal group.
-* `TauCeti.QuadraticMap.hyperbolicPairTorus_swap`, `TauCeti.QuadraticMap.hyperbolicPairTorus_smul`:
-  the torus of `v, u` at `t` is that of `u, v` at `t⁻¹`, and the torus of `a u, a⁻¹ v` is that of
-  `u, v`.
-* `TauCeti.QuadraticMap.hyperbolicPairSpecialTorus_mem_stabilizer`: the torus in `SO(Q)` fixes
-  every vector orthogonal to the pair.
-* `QuadraticMap.IsHyperbolicFamily.specialTorus_apply_left`,
-  `QuadraticMap.IsHyperbolicFamily.specialTorus_apply_right`,
-  `QuadraticMap.IsHyperbolicFamily.specialTorus_injective`: the torus of a hyperbolic family scales
-  `e i` by `t i` and `f i` by `(t i)⁻¹`, and is injective.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_apply`: the defining formula.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_apply_left`,
+  {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_apply_right`: the torus scales $`u` by $`t` and
+  $`v` by $`t^{-1}`.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_injective`: the torus is injective.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_eq_reflection_mul_reflection`: the torus
+  element $`t` is the product of the reflections in $`u + v` and in $`u + t \cdot v`.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_mem_specialOrthogonalGroup`: the torus lies in
+  the special orthogonal group.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_swap`,
+  {forward}`TauCeti.QuadraticMap.hyperbolicPairTorus_smul`: the torus of $`v, u` at $`t` is that of
+  $`u, v` at $`t^{-1}`, and the torus of $`a u, a^{-1} v` is that of $`u, v`.
+* {forward}`TauCeti.QuadraticMap.hyperbolicPairSpecialTorus_mem_stabilizer`: the torus in
+  $`\operatorname{SO}(Q)` fixes every vector orthogonal to the pair.
+* {forward}`QuadraticMap.IsHyperbolicFamily.specialTorus_apply_left`,
+  {forward}`QuadraticMap.IsHyperbolicFamily.specialTorus_apply_right`,
+  {forward}`QuadraticMap.IsHyperbolicFamily.specialTorus_injective`: the torus of a hyperbolic
+  family scales $`e(i)` by $`t(i)` and $`f(i)` by $`(t i)^{-1}`, and is injective.
 -/
 
 public section
@@ -74,8 +77,9 @@ open _root_.QuadraticMap (polar polar_add_left polar_add_right polar_sub_right p
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticForm R M) {u v : M}
 
-/-- The underlying linear map `x ↦ x + ((t - 1) * B x v) • u + ((t⁻¹ - 1) * B x u) • v` of the
-torus of a hyperbolic pair. -/
+/-- The underlying linear map
+$`x \mapsto x + ((t - 1) B(x, v)) \cdot u + ((t^{-1} - 1) B(x, u)) \cdot v` of the torus of a
+hyperbolic pair. -/
 private noncomputable def hyperbolicPairTorusAux (u v : M) (t : Rˣ) : M →ₗ[R] M :=
   LinearMap.id + (((t : R) - 1) • Q.polarBilin.flip v).smulRight u +
     ((((t⁻¹ : Rˣ) : R) - 1) • Q.polarBilin.flip u).smulRight v
@@ -131,11 +135,11 @@ private theorem hyperbolicPairTorusAux_mem (hu : Q u = 0) (hv : Q v = 0)
 
 variable (Q)
 
-/-- **The split torus of a hyperbolic pair.** For isotropic vectors `u`, `v` with
-`polar Q u v = 1`, the unit `t` acts by
-`x ↦ x + ((t - 1) * polar Q x v) • u + ((t⁻¹ - 1) * polar Q x u) • v`: it scales `u` by `t`, `v`
-by `t⁻¹`, and fixes every vector orthogonal to both. This is an injective homomorphism from `Rˣ`
-into the orthogonal group of `Q`. -/
+/-- *The split torus of a hyperbolic pair.* For isotropic vectors {lean}`u`, {lean}`v` with
+{lean}`polar Q u v = 1`, the unit $`t` acts by
+$`x \mapsto x + ((t - 1) \operatorname{polar}(Q, x, v)) \cdot u + ((t^{-1} - 1) \operatorname{polar}(Q, x, u)) \cdot v`:
+it scales {lean}`u` by $`t`, {lean}`v` by $`t^{-1}`, and fixes every vector orthogonal to both. This
+is an injective homomorphism from $`R^x` into the orthogonal group of {lean}`Q`. -/
 noncomputable def hyperbolicPairTorus (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1) :
     Rˣ →* orthogonalGroup Q where
   toFun t := ⟨LinearEquiv.ofLinearMap (f := hyperbolicPairTorusAux Q u v t)
@@ -149,21 +153,22 @@ noncomputable def hyperbolicPairTorus (hu : Q u = 0) (hv : Q v = 0) (huv : polar
 variable {Q}
 
 /-- The torus of a hyperbolic pair acts by
-`x ↦ x + ((t - 1) * polar Q x v) • u + ((t⁻¹ - 1) * polar Q x u) • v`. -/
+$`x \mapsto x + ((t - 1) \operatorname{polar}(Q, x, v)) \cdot u + ((t^{-1} - 1) \operatorname{polar}(Q, x, u)) \cdot v`.
+-/
 theorem hyperbolicPairTorus_apply (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (t : Rˣ) (x : M) :
     (hyperbolicPairTorus Q hu hv huv t : M ≃ₗ[R] M) x =
       x + (((t : R) - 1) * polar Q x v) • u + ((((t⁻¹ : Rˣ) : R) - 1) * polar Q x u) • v :=
   hyperbolicPairTorusAux_apply Q t x
 
-/-- The torus of a hyperbolic pair scales the first vector by `t`. -/
+/-- The torus of a hyperbolic pair scales the first vector by {lean}`t`. -/
 @[simp]
 theorem hyperbolicPairTorus_apply_left (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (t : Rˣ) : (hyperbolicPairTorus Q hu hv huv t : M ≃ₗ[R] M) u = (t : R) • u := by
   rw [hyperbolicPairTorus_apply, huv, polar_self, hu]
   module
 
-/-- The torus of a hyperbolic pair scales the second vector by `t⁻¹`. -/
+/-- The torus of a hyperbolic pair scales the second vector by $`t^{-1}`. -/
 @[simp]
 theorem hyperbolicPairTorus_apply_right (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (t : Rˣ) : (hyperbolicPairTorus Q hu hv huv t : M ≃ₗ[R] M) v = ((t⁻¹ : Rˣ) : R) • v := by
@@ -177,7 +182,8 @@ theorem hyperbolicPairTorus_apply_of_polar_eq_zero (hu : Q u = 0) (hv : Q v = 0)
     (hyperbolicPairTorus Q hu hv huv t : M ≃ₗ[R] M) x = x := by
   simp [hyperbolicPairTorus_apply, hxu, hxv]
 
-/-- The torus of a hyperbolic pair is injective: `t` is recovered as `polar Q (g u) v`. -/
+/-- The torus of a hyperbolic pair is injective: $`t` is recovered as
+$`\operatorname{polar}(Q, g(u), v)`. -/
 theorem hyperbolicPairTorus_injective (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1) :
     Function.Injective (hyperbolicPairTorus Q hu hv huv) := by
   intro s t hst
@@ -185,8 +191,8 @@ theorem hyperbolicPairTorus_injective (hu : Q u = 0) (hv : Q v = 0) (huv : polar
   simp only [hyperbolicPairTorus_apply_left, polar_smul_left, huv, smul_eq_mul, mul_one] at h
   exact Units.ext h
 
-/-- The torus element `t` of a hyperbolic pair is the product of the reflections in `u + v` and
-in `u + t • v`, whose norms are `1` and `t`. -/
+/-- The torus element {lean}`t` of a hyperbolic pair is the product of the reflections in $`u + v`
+and in $`u + t \cdot v`, whose norms are $`1` and {lean}`t`. -/
 theorem hyperbolicPairTorus_eq_reflection_mul_reflection (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (t : Rˣ) [Invertible (Q (u + v))]
     [Invertible (Q (u + (t : R) • v))] :
@@ -210,7 +216,7 @@ theorem hyperbolicPairTorus_eq_reflection_mul_reflection (hu : Q u = 0) (hv : Q 
   · linear_combination (-polar Q x v) * ht
 
 /-- The torus of a hyperbolic pair lies in the special orthogonal group. On a module without a
-finite basis the determinant is `1` by convention, and otherwise the torus element is a product of
+finite basis the determinant is $`1` by convention, and otherwise the torus element is a product of
 two reflections. -/
 theorem hyperbolicPairTorus_mem_specialOrthogonalGroup
     (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1) (t : Rˣ) :
@@ -231,8 +237,8 @@ theorem hyperbolicPairTorus_mem_specialOrthogonalGroup
     rw [LinearEquiv.coe_det, LinearMap.det_def, dite_eq_right hb]
     rfl
 
-/-- **Swapping a hyperbolic pair inverts its torus**: the torus of `v, u` at `t` is the torus of
-`u, v` at `t⁻¹`. -/
+/-- *Swapping a hyperbolic pair inverts its torus*: the torus of $`v, u` at {lean}`t` is the torus
+of $`u, v` at $`t^{-1}`. -/
 theorem hyperbolicPairTorus_swap (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (hvu : polar Q v u = 1) (t : Rˣ) :
     hyperbolicPairTorus Q hv hu hvu t = hyperbolicPairTorus Q hu hv huv t⁻¹ := by
@@ -240,8 +246,8 @@ theorem hyperbolicPairTorus_swap (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u 
   rw [hyperbolicPairTorus_apply, hyperbolicPairTorus_apply, inv_inv]
   abel
 
-/-- **Rescaling a hyperbolic pair leaves its torus unchanged**: the torus of `a u, a⁻¹ v` is the
-torus of `u, v`. -/
+/-- *Rescaling a hyperbolic pair leaves its torus unchanged*: the torus of $`a u, a^{-1} v` is the
+torus of $`u, v`. -/
 theorem hyperbolicPairTorus_smul (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1) (a : Rˣ)
     (hu' : Q ((a : R) • u) = 0) (hv' : Q (((a⁻¹ : Rˣ) : R) • v) = 0)
     (huv' : polar Q ((a : R) • u) (((a⁻¹ : Rˣ) : R) • v) = 1) :
@@ -256,34 +262,35 @@ theorem hyperbolicPairTorus_smul (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u 
   · linear_combination (((t⁻¹ : Rˣ) : R) - 1) * polar Q x u * ha
 
 variable (Q) in
-/-- The torus of a hyperbolic pair as a homomorphism `Rˣ →* SO(Q)` into the special orthogonal
-group: `t` scales `u` by `t` and `v` by `t⁻¹`. -/
+/-- The torus of a hyperbolic pair as a homomorphism from $`R^\times` to $`\operatorname{SO}(Q)`
+into the special orthogonal group: $`t` scales {lean}`u` by $`t` and {lean}`v` by $`t^{-1}`. -/
 noncomputable def hyperbolicPairSpecialTorus (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) : Rˣ →* specialOrthogonalGroup Q :=
   ((orthogonalGroup Q).subtype.comp (hyperbolicPairTorus Q hu hv huv)).codRestrict _
     (hyperbolicPairTorus_mem_specialOrthogonalGroup hu hv huv)
 
-/-- The torus of a hyperbolic pair in `SO(Q)` is its torus in `O(Q)`. -/
+/-- The torus of a hyperbolic pair in $`\operatorname{SO}(Q)` is its torus in $`O(Q)`. -/
 @[simp]
 theorem coe_hyperbolicPairSpecialTorus (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (t : Rˣ) :
     (hyperbolicPairSpecialTorus Q hu hv huv t : M ≃ₗ[R] M) = hyperbolicPairTorus Q hu hv huv t :=
   (rfl)
 
-/-- Swapping a hyperbolic pair inverts its torus in `SO(Q)`. -/
+/-- Swapping a hyperbolic pair inverts its torus in $`\operatorname{SO}(Q)`. -/
 theorem hyperbolicPairSpecialTorus_swap (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (hvu : polar Q v u = 1) (t : Rˣ) :
     hyperbolicPairSpecialTorus Q hv hu hvu t = hyperbolicPairSpecialTorus Q hu hv huv t⁻¹ :=
   Subtype.ext (by simp [hyperbolicPairTorus_swap hu hv huv hvu])
 
-/-- Rescaling a hyperbolic pair leaves its torus in `SO(Q)` unchanged. -/
+/-- Rescaling a hyperbolic pair leaves its torus in $`\operatorname{SO}(Q)` unchanged. -/
 theorem hyperbolicPairSpecialTorus_smul (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1)
     (a : Rˣ) (hu' : Q ((a : R) • u) = 0) (hv' : Q (((a⁻¹ : Rˣ) : R) • v) = 0)
     (huv' : polar Q ((a : R) • u) (((a⁻¹ : Rˣ) : R) • v) = 1) :
     hyperbolicPairSpecialTorus Q hu' hv' huv' = hyperbolicPairSpecialTorus Q hu hv huv :=
   MonoidHom.ext fun t => Subtype.ext (by simp [hyperbolicPairTorus_smul hu hv huv a hu' hv' huv'])
 
-/-- The torus of a hyperbolic pair in `SO(Q)` stabilizes every vector orthogonal to the pair. -/
+/-- The torus of a hyperbolic pair in $`\operatorname{SO}(Q)` stabilizes every vector orthogonal to
+the pair. -/
 theorem hyperbolicPairSpecialTorus_mem_stabilizer (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (t : Rˣ) {x : M} (hxu : polar Q x u = 0) (hxv : polar Q x v = 0) :
     hyperbolicPairSpecialTorus Q hu hv huv t ∈
@@ -299,8 +306,8 @@ namespace QuadraticMap
 
 variable {ι R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- `(e i, f i)` is a family of mutually orthogonal hyperbolic pairs: `Q (e i) = Q (f i) = 0`,
-`polar Q (e i) (f i) = 1`, and vectors from different pairs are orthogonal. -/
+/-- $`(e(i), f(i))` is a family of mutually orthogonal hyperbolic pairs: $`Q(e(i)) = Q(f(i)) = 0`,
+$`\operatorname{polar}(Q, e(i), f(i)) = 1`, and vectors from different pairs are orthogonal. -/
 structure IsHyperbolicFamily (Q : QuadraticForm R M) (e f : ι → M) : Prop where
   left_isotropic : ∀ i, Q (e i) = 0
   right_isotropic : ∀ i, Q (f i) = 0
@@ -309,7 +316,7 @@ structure IsHyperbolicFamily (Q : QuadraticForm R M) (e f : ι → M) : Prop whe
   polar_left_right_of_ne : Pairwise fun i j => polar Q (e i) (f j) = 0
   polar_right_right : Pairwise fun i j => polar Q (f i) (f j) = 0
 
-/-- In a hyperbolic family, `f i` is orthogonal to `e j` for `i ≠ j`. -/
+/-- In a hyperbolic family, {lean}`f i` is orthogonal to {lean}`e j` for $`i \ne j`. -/
 theorem IsHyperbolicFamily.polar_right_left_of_ne {Q : QuadraticForm R M} {e f : ι → M}
     (h : IsHyperbolicFamily Q e f) : Pairwise fun i j => polar Q (f i) (e j) = 0 :=
   fun _ _ hij => (polar_comm _ _ _).trans (h.polar_left_right_of_ne hij.symm)
@@ -346,18 +353,19 @@ theorem pairwise_commute_hyperbolicPairSpecialTorus :
 
 variable [Fintype ι]
 
-/-- **The split torus of a hyperbolic family.** The product of the tori
-`hyperbolicPairSpecialTorus` of the pairs `(e i, f i)`: the family of units `t` acts by scaling
-each `e i` by `t i` and each `f i` by `(t i)⁻¹`, and fixes every vector orthogonal to all of them.
-It is an injective homomorphism `(ι → Rˣ) →* SO(Q)`. -/
+/-- *The split torus of a hyperbolic family.* The product of the tori
+{name}`hyperbolicPairSpecialTorus` of the pairs $`(e(i), f(i))`: the family of units $`t` acts by
+scaling each $`e(i)` by $`t(i)` and each $`f(i)` by $`(t i)^{-1}`, and fixes every vector orthogonal
+to all of them. It is an injective homomorphism from $`\iota \to R^\times` to
+$`\operatorname{SO}(Q)`. -/
 noncomputable def specialTorus : (ι → Rˣ) →* specialOrthogonalGroup Q :=
   MonoidHom.noncommPiCoprod (N := fun _ ↦ Rˣ)
     (fun i ↦ hyperbolicPairSpecialTorus Q (h.left_isotropic i) (h.right_isotropic i)
       (h.polar_left_right i))
     h.pairwise_commute_hyperbolicPairSpecialTorus
 
-/-- On a family concentrated at the index `i`, the torus of a hyperbolic family is the torus of
-the pair `(e i, f i)`. -/
+/-- On a family concentrated at the index {lean}`i`, the torus of a hyperbolic family is the torus
+of the pair {lean}`(e i, f i)`. -/
 @[simp]
 theorem specialTorus_mulSingle [DecidableEq ι] (i : ι) (t : Rˣ) :
     h.specialTorus (Pi.mulSingle i t) =
@@ -365,8 +373,8 @@ theorem specialTorus_mulSingle [DecidableEq ι] (i : ι) (t : Rˣ) :
         (h.polar_left_right i) t :=
   MonoidHom.noncommPiCoprod_mulSingle (N := fun _ ↦ Rˣ) _ i t
 
-/-- A vector orthogonal to the pairs `(e i, f i)` with `i ≠ k` is moved by the torus of the
-hyperbolic family only through the torus of the pair `(e k, f k)`. -/
+/-- A vector orthogonal to the pairs $`(e(i), f(i))` with $`i \ne k` is moved by the torus of the
+hyperbolic family only through the torus of the pair {lean}`(e k, f k)`. -/
 private theorem specialTorus_apply_eq (t : ι → Rˣ) (k : ι) {x : M}
     (hx : ∀ i, i ≠ k → polar Q x (e i) = 0 ∧ polar Q x (f i) = 0) :
     (h.specialTorus t : M ≃ₗ[R] M) x =
@@ -386,7 +394,7 @@ private theorem specialTorus_apply_eq (t : ι → Rˣ) (k : ι) {x : M}
   rw [mem_stabilizer_specialOrthogonalGroup_iff] at hmem
   rw [Subgroup.coe_mul, mul_apply_eq_comp, hmem, coe_hyperbolicPairSpecialTorus]
 
-/-- The torus of a hyperbolic family scales `e k` by `t k`. -/
+/-- The torus of a hyperbolic family scales {lean}`e k` by {lean}`t k`. -/
 @[simp]
 theorem specialTorus_apply_left (t : ι → Rˣ) (k : ι) :
     (h.specialTorus t : M ≃ₗ[R] M) (e k) = (t k : R) • e k := by
@@ -394,7 +402,7 @@ theorem specialTorus_apply_left (t : ι → Rˣ) (k : ι) :
     ⟨h.polar_left_left hik.symm, h.polar_left_right_of_ne hik.symm⟩,
     hyperbolicPairTorus_apply_left]
 
-/-- The torus of a hyperbolic family scales `f k` by `(t k)⁻¹`. -/
+/-- The torus of a hyperbolic family scales {lean}`f k` by {lean}`(t k)⁻¹`. -/
 @[simp]
 theorem specialTorus_apply_right (t : ι → Rˣ) (k : ι) :
     (h.specialTorus t : M ≃ₗ[R] M) (f k) = (((t k)⁻¹ : Rˣ) : R) • f k := by
@@ -402,7 +410,8 @@ theorem specialTorus_apply_right (t : ι → Rˣ) (k : ι) :
     ⟨h.polar_right_left_of_ne hik.symm, h.polar_right_right hik.symm⟩,
     hyperbolicPairTorus_apply_right]
 
-/-- The torus of a hyperbolic family fixes every vector orthogonal to all the `e i` and `f i`. -/
+/-- The torus of a hyperbolic family fixes every vector orthogonal to all the $`e(i)` and $`f(i)`.
+-/
 theorem specialTorus_apply_of_polar_eq_zero (t : ι → Rˣ) {x : M}
     (hxe : ∀ i, polar Q x (e i) = 0) (hxf : ∀ i, polar Q x (f i) = 0) :
     (h.specialTorus t : M ≃ₗ[R] M) x = x := by
@@ -412,7 +421,8 @@ theorem specialTorus_apply_of_polar_eq_zero (t : ι → Rˣ) {x : M}
     exact hyperbolicPairSpecialTorus_mem_stabilizer _ _ _ _ (hxe i) (hxf i)
   exact mem_stabilizer_specialOrthogonalGroup_iff.mp (hle ⟨t, rfl⟩)
 
-/-- The torus of a hyperbolic family is injective: `t k` is recovered as `polar Q (g (e k)) (f k)`.
+/-- The torus of a hyperbolic family is injective: $`t(k)` is recovered as
+$`\operatorname{polar}(Q, g(e(k)), f(k))`.
 -/
 theorem specialTorus_injective : Function.Injective h.specialTorus := by
   intro s t hst

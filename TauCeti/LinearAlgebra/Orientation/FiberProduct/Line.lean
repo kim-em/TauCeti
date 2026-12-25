@@ -7,88 +7,96 @@ module
 
 public import TauCeti.LinearAlgebra.Orientation.Exact.Line
 public import TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient transports of orientation lines along transverse fibre products
 
-Let `α : X → T` and `β : Y → T` be transverse linear maps of finite-dimensional vector spaces over
-a linearly ordered field, with fibre product `Q = X ×_T Y`. Orientations of `X`, `Y` and `T` orient
-`Q` by the convention `[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]` (`Orientation.fiberProduct`), which
-reads as the formal product `[Q] = [X][T]^∨[Y]`. When the orientations are not chosen, as for the
-negative bundles of the critical submanifolds of a Morse–Bott function, which need not be
-orientable, the same convention is a map of *orientation lines*, the rank-one coefficient modules
-`o(V)` of the functions on the orientations of `V` changing sign with the orientation
-(`TauCeti.orientationLine`). This file constructs this map and transports the laws of fibre product
-orientations to it.
+Let $`\alpha : X \to T` and $`\beta : Y \to T` be transverse linear maps of finite-dimensional
+vector spaces over a linearly ordered field, with fibre product $`Q = X \times_T Y`. Orientations of
+$`X`, $`Y` and $`T` orient $`Q` by the convention $`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`
+({name}`Orientation.fiberProduct`), which reads as the formal product $`[Q] = [X][T]^\vee[Y]`. When
+the orientations are not chosen, as for the negative bundles of the critical submanifolds of a
+Morse–Bott function, which need not be orientable, the same convention is a map of _orientation
+lines_, the rank-one coefficient modules $`o(V)` of the functions on the orientations of $`V`
+changing sign with the orientation ({name}`TauCeti.orientationLine`). This file constructs this map
+and transports the laws of fibre product orientations to it.
 
-**The transport.** For a commutative ring `R`, the trilinear map
-(`TauCeti.orientationLineFiberProduct`)
+*The transport.* For a commutative ring $`R`, the trilinear map
+({forward}`TauCeti.orientationLineFiberProduct`)
 
-`o(X) × o(T) × o(Y) → o(Q)`
+$`o(X) \times o(T) \times o(Y) \to o(Q)`
 
-sends `(g, k, l)` to the function whose value at the fibre product orientation of `ox`, `oy` and
-`ot` is `g ox * k ot * l oy` (`TauCeti.orientationLineFiberProduct_apply_fiberProduct`). It is well
-defined because reversing any of the three orientations reverses both sides. The factors are in
-the trajectory-first order `[X][T]^∨[Y]`; the base enters through `o(T)` rather than its dual,
-through the identification `o(T)^∨ ≅ o(T)` given by the pairing `(k, k') ↦ k ot * k' ot`, which
-does not depend on `ot`. A generator of each line, the value `1` at an orientation, goes to a
-generator, the value `1` at the fibre product orientation, so this is the coefficient form of the
-convention.
+sends $`(g, k, l)` to the function whose value at the fibre product orientation of $`\mathit{ox}`,
+$`\mathit{oy}` and $`\mathit{ot}` is $`g(\mathit{ox}) \cdot k(\mathit{ot}) \cdot l(\mathit{oy})`
+({forward}`TauCeti.orientationLineFiberProduct_apply_fiberProduct`). It is well defined because
+reversing any of the three orientations reverses both sides. The factors are in the trajectory-first
+order $`[X][T]^\vee[Y]`; the base enters through $`o(T)` rather than its dual, through the
+identification $`o(T)^\vee \cong o(T)` given by the pairing
+$`(k, k') \mapsto k(\mathit{ot}) \cdot k'(\mathit{ot})`, which does not depend on $`\mathit{ot}`. A
+generator of each line, the value $`1` at an orientation, goes to a generator, the value $`1` at the
+fibre product orientation, so this is the coefficient form of the convention.
 
-**The laws.** Transporting orientation lines along the linear isomorphisms of fibre products
-(`LinearEquiv.orientationLineCongr`) and along boundary orientations
-(`TauCeti.orientationLineCongrOfMap` for `Orientation.transverse`), the laws of
-`TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic` become identities of coefficient
+*The laws.* Transporting orientation lines along the linear isomorphisms of fibre products
+({name}`LinearEquiv.orientationLineCongr`) and along boundary orientations
+({name}`TauCeti.orientationLineCongrOfMap` for {name}`Orientation.transverse`), the laws of
+{module}`TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic` become identities of coefficient
 transports:
 
-* exchanging the factors costs `(-1) ^ (dim X · dim Y + dim T · (dim X + dim Y) + dim T)`
-  (`TauCeti.orientationLineCongr_orientationLineFiberProduct_comm`);
+* exchanging the factors costs
+  $`(-1)^{\dim X \cdot \dim Y + \dim T \cdot (\dim X + \dim Y) + \dim T}`
+  ({forward}`TauCeti.orientationLineCongr_orientationLineFiberProduct_comm`);
 * iterated fibre products are associative with no sign
-  (`TauCeti.orientationLineCongr_orientationLineFiberProduct_assoc`);
-* the boundary formula `∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y` holds for the
-  transports along outward-first boundary orientations
-  (`TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_left` and
-  `TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_right`).
+  ({forward}`TauCeti.orientationLineCongr_orientationLineFiberProduct_assoc`);
+* the boundary formula
+  $`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`
+  holds for the transports along outward-first boundary orientations
+  ({forward}`TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_left` and
+  {forward}`TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_right`).
 
-The coefficient transports of short exact sequences (`TauCeti.orientationLineShortExact`) relate
-to the fibre product transport as the orientations do:
+The coefficient transports of short exact sequences ({name}`TauCeti.orientationLineShortExact`)
+relate to the fibre product transport as the orientations do:
 
-* the fibre product transport satisfies the convention `[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]`
-  for the transport of `0 → Q → X × Y → T → 0`
-  (`TauCeti.orientationLineShortExact_orientationLineFiberProduct`);
-* over a surjection `α : X → T` with kernel `U`, the fibre product transport of `α` and any
-  `β : Y → T` is the transport of the short exact sequence `0 → U → X ×_T Y → Y → 0`
-  (`TauCeti.orientationLineFiberProduct_orientationLineShortExact`). For a broken Morse–Bott
-  trajectory this is the coefficient form of the orientation of the broken stratum
-  `𝓜(C, E) ×_E 𝓜(E, D)` as an extension of `𝓜(E, D)` by the fibre of the endpoint map of
-  `𝓜(C, E)` (`Orientation.fiberProduct_endpointOfProdMapFst_snd_eq_shortExact`).
+* the fibre product transport satisfies the convention $`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]`
+  for the transport of $`0 \to Q \to X \times Y \to T \to 0`
+  ({forward}`TauCeti.orientationLineShortExact_orientationLineFiberProduct`);
+* over a surjection $`\alpha : X \to T` with kernel $`U`, the fibre product transport of $`\alpha`
+  and any $`\beta : Y \to T` is the transport of the short exact sequence
+  $`0 \to U \to X \times_T Y \to Y \to 0`
+  ({forward}`TauCeti.orientationLineFiberProduct_orientationLineShortExact`). For a broken
+  Morse–Bott trajectory this is the coefficient form of the orientation of the broken stratum
+  $`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)` as an extension of $`\mathcal{M}(E, D)` by the
+  fibre of the endpoint map of $`\mathcal{M}(C, E)`
+  ({name (scope := "TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic")}`Orientation.fiberProduct_endpointOfProdMapFst_snd_eq_shortExact`).
 
-This is the linear input for the pullback and pushforward coefficient transports through which
-the signed trajectory correspondences of a Morse–Bott complex act on chains with coefficients in
-the orientation lines of the negative bundles: a broken stratum `𝓜(C, E) ×_E 𝓜(E, D)` is a fibre
-product over the critical submanifold `E`, and the faces of compactified trajectory spaces are
-oriented by the boundary formula.
+This is the linear input for the pullback and pushforward coefficient transports through which the
+signed trajectory correspondences of a Morse–Bott complex act on chains with coefficients in the
+orientation lines of the negative bundles: a broken stratum
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)` is a fibre product over the critical submanifold
+$`E`, and the faces of compactified trajectory spaces are oriented by the boundary formula.
 
 ## Main definitions
 
-* `TauCeti.orientationLineFiberProduct`: the coefficient transport `o(X) × o(T) × o(Y) → o(Q)` of
-  a transverse fibre product.
+* {forward}`TauCeti.orientationLineFiberProduct`: the coefficient transport
+  $`o(X) \times o(T) \times o(Y) \to o(Q)` of a transverse fibre product.
 
 ## Main results
 
-* `TauCeti.orientationLineFiberProduct_apply_fiberProduct`: its value at a fibre product
+* {forward}`TauCeti.orientationLineFiberProduct_apply_fiberProduct`: its value at a fibre product
   orientation.
-* `TauCeti.orientationLineFiberProduct_eq_orientationLineEquiv_symm_one`: it sends generators to a
-  generator.
-* `TauCeti.orientationLineCongr_orientationLineFiberProduct_comm`: the sign of exchanging the
-  factors.
-* `TauCeti.orientationLineCongr_orientationLineFiberProduct_assoc`: associativity.
-* `TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_left`,
-  `TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_right`: the boundary
-  formula.
-* `TauCeti.orientationLineShortExact_orientationLineFiberProduct`: the fibre product convention
-  for the short exact sequence `0 → Q → X × Y → T → 0`.
-* `TauCeti.orientationLineFiberProduct_orientationLineShortExact`: the fibre product over a
+* {forward}`TauCeti.orientationLineFiberProduct_eq_orientationLineEquiv_symm_one`: it sends
+  generators to a generator.
+* {forward}`TauCeti.orientationLineCongr_orientationLineFiberProduct_comm`: the sign of exchanging
+  the factors.
+* {forward}`TauCeti.orientationLineCongr_orientationLineFiberProduct_assoc`: associativity.
+* {forward}`TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_left`,
+  {forward}`TauCeti.orientationLineCongrOfMap_transverse_orientationLineFiberProduct_right`: the
+  boundary formula.
+* {forward}`TauCeti.orientationLineShortExact_orientationLineFiberProduct`: the fibre product
+  convention for the short exact sequence $`0 \to Q \to X \times Y \to T \to 0`.
+* {forward}`TauCeti.orientationLineFiberProduct_orientationLineShortExact`: the fibre product over a
   surjection.
 
 ## References
@@ -110,12 +118,14 @@ variable {R : Type*} [CommRing R] {K X Y T : Type*} [Field K] [LinearOrder K]
   [FiniteDimensional K T] {α : X →ₗ[K] T} {β : Y →ₗ[K] T} {x y t q : ℕ}
 
 variable (R) in
-/-- **The coefficient transport of a transverse fibre product.** For transverse `α : X → T` and
-`β : Y → T`, with fibre product `Q = {(ξ, η) | α ξ = β η}`, the trilinear map
-`o(X) × o(T) × o(Y) → o(Q)` of orientation lines sending `(g, k, l)` to the function whose value at
-the fibre product orientation of `ox`, `oy` and `ot` (`Orientation.fiberProduct`) is
-`g ox * k ot * l oy` (`TauCeti.orientationLineFiberProduct_apply_fiberProduct`). The factors are in
-the order `[X][T]^∨[Y]` of the fibre product convention. -/
+/-- *The coefficient transport of a transverse fibre product.* For transverse $`\alpha : X \to T`
+and $`\beta : Y \to T`, with fibre product $`Q = \{(\xi, \eta) \mid \alpha(\xi) = \beta(\eta)\}`,
+the trilinear map $`o(X) \times o(T) \times o(Y) \to o(Q)` of orientation lines sending $`(g, k, l)`
+to the function whose value at the fibre product orientation of $`\mathit{ox}`, $`\mathit{oy}` and
+$`\mathit{ot}` ({name}`Orientation.fiberProduct`) is
+$`g(\mathit{ox}) \cdot k(\mathit{ot}) \cdot l(\mathit{oy})`
+({forward}`TauCeti.orientationLineFiberProduct_apply_fiberProduct`). The factors are in the order
+$`[X][T]^\vee[Y]` of the fibre product convention. -/
 noncomputable def orientationLineFiberProduct (h : Function.Surjective (α.coprod (-β)))
     (hx : finrank K X = x) (hy : finrank K Y = y) (ht : finrank K T = t) (hq : q + t = x + y) :
     orientationLine R K X (Fin x) →ₗ[R] orientationLine R K T (Fin t) →ₗ[R]
@@ -138,8 +148,9 @@ noncomputable def orientationLineFiberProduct (h : Function.Surjective (α.copro
 variable (h : Function.Surjective (α.coprod (-β))) (hx : finrank K X = x) (hy : finrank K Y = y)
   (ht : finrank K T = t) (hq : q + t = x + y)
 
-/-- **The coefficient transport at a fibre product orientation**: the transport of `(g, k, l)`
-takes the value `g ox * k ot * l oy` at the fibre product orientation of `ox`, `oy` and `ot`. -/
+/-- *The coefficient transport at a fibre product orientation*: the transport of $`(g, k, l)` takes
+the value $`g(\mathit{ox}) \cdot k(\mathit{ot}) \cdot l(\mathit{oy})` at the fibre product
+orientation of {lean}`ox`, {lean}`oy` and {lean}`ot`. -/
 @[simp]
 theorem orientationLineFiberProduct_apply_fiberProduct (g : orientationLine R K X (Fin x))
     (k : orientationLine R K T (Fin t)) (l : orientationLine R K Y (Fin y))
@@ -156,8 +167,9 @@ theorem orientationLineFiberProduct_apply_fiberProduct (g : orientationLine R K 
   rcases (finBasisOfFinrankEq K T ht).orientation_eq_or_eq_neg ot with rfl | rfl <;>
   simp [orientationLineFiberProduct, mul_assoc]
 
-/-- **The coefficient transport sends generators to a generator**: the elements with value `1` at
-`ox`, `ot` and `oy` go to the element with value `1` at the fibre product orientation. -/
+/-- *The coefficient transport sends generators to a generator*: the elements with value $`1` at
+{lean}`ox`, {lean}`ot` and {lean}`oy` go to the element with value $`1` at the fibre product
+orientation. -/
 theorem orientationLineFiberProduct_eq_orientationLineEquiv_symm_one (ox : Orientation K X (Fin x))
     (oy : Orientation K Y (Fin y)) (ot : Orientation K T (Fin t)) :
     orientationLineFiberProduct R h hx hy ht hq
@@ -169,10 +181,11 @@ theorem orientationLineFiberProduct_eq_orientationLineEquiv_symm_one (ox : Orien
   orientationLine_ext ((Fintype.card_fin q).trans (finrank_ker_coprod_neg h hx hy ht hq).symm)
     (Orientation.fiberProduct h ox oy ot hx hy ht hq) (by simp)
 
-/-- **Exchanging the factors of the coefficient transport.** Transported along the exchange
-`X ×_T Y ≃ Y ×_T X`, the transport of `(g, k, l)` is
-`(-1) ^ (dim X · dim Y + dim T · (dim X + dim Y) + dim T)` times the transport of `(l, k, g)` for
-the fibre product of `β` and `α` (`Orientation.map_fiberProduct_comm`). -/
+/-- *Exchanging the factors of the coefficient transport.* Transported along the exchange
+$`X \times_T Y \simeq Y \times_T X`, the transport of $`(g, k, l)` is
+$`(-1)^{\dim X \cdot \dim Y + \dim T \cdot (\dim X + \dim Y) + \dim T}` times the transport of
+$`(l, k, g)` for the fibre product of {lean}`β` and {lean}`α`
+({name}`Orientation.map_fiberProduct_comm`). -/
 theorem orientationLineCongr_orientationLineFiberProduct_comm (g : orientationLine R K X (Fin x))
     (k : orientationLine R K T (Fin t)) (l : orientationLine R K Y (Fin y)) :
     ((LinearEquiv.prodComm K X Y).ofSubmodules _ _
@@ -203,11 +216,13 @@ variable {Z S : Type*} [AddCommGroup Z] [Module K Z] [AddCommGroup S] [Module K 
   [FiniteDimensional K Z] [FiniteDimensional K S] {γ : Y →ₗ[K] S} {δ : Z →ₗ[K] S}
   {z s q₁ q₂ r : ℕ}
 
-/-- **Associativity of the coefficient transports.** For `α : X → T`, `β : Y → T`, `γ : Y → S` and
-`δ : Z → S`, the reassociation `(X ×_T Y) ×_S Z ≃ X ×_T (Y ×_S Z)`
-(`LinearMap.fiberProductAssoc`) carries the transport of the transport of `(g, k, l)` with
-`(m, n)` to the transport of `g`, `k` and the transport of `(l, m, n)`, with no sign: both are
-the coefficient form of `[X][T]^∨[Y][S]^∨[Z]` (`Orientation.map_fiberProduct_assoc`). -/
+/-- *Associativity of the coefficient transports.* For $`\alpha : X \to T`, $`\beta : Y \to T`,
+$`\gamma : Y \to S` and $`\delta : Z \to S`, the reassociation
+$`(X \times_T Y) \times_S Z \simeq X \times_T (Y \times_S Z)` ({name}`LinearMap.fiberProductAssoc`)
+carries the transport of the transport of $`(g, k, l)` with $`(m, n)` to the transport of {lean}`g`,
+{lean}`k` and the transport of $`(l, m, n)`, with no sign: both are the coefficient form of
+$`[X][T]^\vee[Y][S]^\vee[Z]` ({name}`Orientation.map_fiberProduct_assoc`).
+-/
 theorem orientationLineCongr_orientationLineFiberProduct_assoc
     (h₁ : Function.Surjective (α.coprod (-β)))
     (h₁₂ : Function.Surjective
@@ -260,13 +275,15 @@ end Assoc
 
 section Boundary
 
-/-- **The boundary of the coefficient transport along the first factor.** Let `p` be a hyperplane
-in `X`, with `α ∘ p.subtype` transverse to `β`, and let `v` be a vector of the fibre product
-`Q = X ×_T Y` with `v.1 ∉ p`. Transporting the coefficient transport of `(g, k, l)` along the
-boundary orientation of `p ×_T Y` induced by `v` gives the coefficient transport of
-`(g', k, l)`, where `g'` is the transport of `g` along the boundary orientation of `p` induced by
-`v.1` (`Orientation.transverse_fiberProduct_left`). This is the first term of the boundary formula
-`∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y`. -/
+/-- *The boundary of the coefficient transport along the first factor.* Let {lean}`p` be a
+hyperplane in {lean}`X`, with {lean}`α ∘ p.subtype` transverse to {lean}`β`, and let {lean}`v` be a
+vector of the fibre product $`Q = X \times_T Y` with {lean}`(v : X × Y).1 ∉ p`. Transporting the
+coefficient transport of $`(g, k, l)` along the boundary orientation of $`p \times_T Y` induced by
+{lean}`v` gives the coefficient transport of $`(g', k, l)`, where $`g'` is the transport of
+{lean}`g` along the boundary orientation of {lean}`p` induced by {lean}`v.1`
+({name}`Orientation.transverse_fiberProduct_left`). This is the first term of the boundary formula
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`.
+-/
 theorem orientationLineCongrOfMap_transverse_orientationLineFiberProduct_left
     {p : Submodule K X} (h : Function.Surjective ((α ∘ₗ p.subtype).coprod (-β)))
     {v : ker (α.coprod (-β))} (hv₁ : (v : X × Y).1 ∉ p) (hX : finrank K X = x + 1)
@@ -300,14 +317,16 @@ theorem orientationLineCongrOfMap_transverse_orientationLineFiberProduct_left
     LinearEquiv.orientationLineCongr_apply_map, orientationLineFiberProduct_apply_fiberProduct,
     orientationLineCongrOfMap_apply_map]
 
-/-- **The boundary of the coefficient transport along the second factor.** Let `p` be a
-hyperplane in `Y`, with `α` transverse to `β ∘ p.subtype`, and let `v` be a vector of the fibre
-product `Q = X ×_T Y` with `v.2 ∉ p`. Transporting the coefficient transport of `(g, k, l)` along
-the boundary orientation of `X ×_T p` induced by `v` gives `(-1) ^ (dim X + dim T)` times the
-coefficient transport of `(g, k, l')`, where `l'` is the transport of `l` along the boundary
-orientation of `p` induced by `v.2` (`Orientation.transverse_fiberProduct_right`). This is the
-second term of the boundary formula
-`∂(X ×_T Y) = (∂X) ×_T Y + (-1) ^ (dim X + dim T) X ×_T ∂Y`. -/
+/-- *The boundary of the coefficient transport along the second factor.* Let {lean}`p` be a
+hyperplane in {lean}`Y`, with {lean}`α` transverse to {lean}`β ∘ p.subtype`, and let {lean}`v` be a
+vector of the fibre product $`Q = X \times_T Y` with {lean}`(v : X × Y).2 ∉ p`. Transporting the
+coefficient transport of $`(g, k, l)` along the boundary orientation of $`X \times_T p` induced by
+{lean}`v` gives $`(-1)^{\dim X + \dim T}` times the coefficient transport of $`(g, k, l')`, where
+$`l'` is the transport of {lean}`l` along the boundary orientation of {lean}`p` induced by
+{lean}`v.2` ({name}`Orientation.transverse_fiberProduct_right`). This is the second term of the
+boundary formula
+$`\partial(X \times_T Y) = (\partial X) \times_T Y + (-1)^{\dim X + \dim T} X \times_T \partial Y`.
+-/
 theorem orientationLineCongrOfMap_transverse_orientationLineFiberProduct_right
     {p : Submodule K Y} (h : Function.Surjective (α.coprod (-(β ∘ₗ p.subtype))))
     {v : ker (α.coprod (-β))} (hv₂ : (v : X × Y).2 ∉ p) (hx : finrank K X = x)
@@ -362,12 +381,13 @@ end Boundary
 
 section ShortExact
 
-/-- **The defining identity of the coefficient transport of a fibre product.** For transverse
-`α : X → T` and `β : Y → T` with fibre product `Q`, transporting the fibre product transport of
-`(g, k, l)` and `k'` along `0 → Q → X × Y → T → 0` gives `(-1) ^ (dim Y · dim T)` times
-`k ot * k' ot` times the product transport of `(g, l)`, reindexed from `x + y` to `q + t`, for
-any orientation `ot` of `T`. This is the coefficient form of the convention
-`[X][Y] = (-1) ^ (dim Y · dim T) [Q][T]` (`Orientation.shortExact_fiberProduct`). -/
+/-- *The defining identity of the coefficient transport of a fibre product.* For transverse
+$`\alpha : X \to T` and $`\beta : Y \to T` with fibre product $`Q`, transporting the fibre product
+transport of $`(g, k, l)` and {lean}`k'` along $`0 \to Q \to X \times Y \to T \to 0` gives
+$`(-1)^{\dim Y \cdot \dim T}` times $`k(\mathit{ot}) \cdot k'(\mathit{ot})` times the product
+transport of $`(g, l)`, reindexed from $`x + y` to $`q + t`, for any orientation {lean}`ot` of
+{lean}`T`. This is the coefficient form of the convention
+$`[X][Y] = (-1)^{\dim Y \cdot \dim T} [Q][T]` ({name}`Orientation.shortExact_fiberProduct`). -/
 theorem orientationLineShortExact_orientationLineFiberProduct
     (h : Function.Surjective (α.coprod (-β))) (hx : finrank K X = x) (hy : finrank K Y = y)
     (ht : finrank K T = t) (hq : q + t = x + y)
@@ -411,12 +431,14 @@ section Surjection
 variable {U : Type*} [AddCommGroup U] [Module K U] [FiniteDimensional K U] {f : U →ₗ[K] X}
   {u : ℕ}
 
-/-- **The coefficient transport of a fibre product over a surjection.** Let `0 → U → X → T → 0`
-be short exact, with quotient map `α`. For every `β : Y → T`, the fibre product `Q = X ×_T Y` sits
-in the short exact sequence `0 → U → Q → Y → 0`, with maps `u ↦ (f u, 0)` and `(ξ, η) ↦ η`. The
-coefficient transport of the fibre product of `α` and `β`, applied to the transport of `(k, m)`
-to `X`, to `n` and to `l`, is `m ot * n ot` times the transport of `(k, l)` along this sequence, for
-any orientation `ot` of `T` (`Orientation.fiberProduct_shortExact_eq_shortExact`). -/
+/-- *The coefficient transport of a fibre product over a surjection.* Let
+$`0 \to U \to X \to T \to 0` be short exact, with quotient map {lean}`α`. For every
+$`\beta : Y \to T`, the fibre product $`Q = X \times_T Y` sits in the short exact sequence
+$`0 \to U \to Q \to Y \to 0`, with maps $`u \mapsto (f u, 0)` and $`(\xi, \eta) \mapsto \eta`. The
+coefficient transport of the fibre product of {lean}`α` and {lean}`β`, applied to the transport of
+$`(k, m)` to {lean}`X`, to {lean}`n` and to {lean}`l`, is $`m(\mathit{ot}) \cdot n(\mathit{ot})`
+times the transport of $`(k, l)` along this sequence, for any orientation {lean}`ot` of {lean}`T`
+({name}`Orientation.fiberProduct_shortExact_eq_shortExact`). -/
 theorem orientationLineFiberProduct_orientationLineShortExact (β : Y →ₗ[K] T)
     (hf : Function.Injective f) (hfα : Function.Exact f α) (hα : Function.Surjective α)
     (hu : finrank K U = u) (hy : finrank K Y = y) (ht : finrank K T = t)

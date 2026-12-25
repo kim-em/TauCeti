@@ -7,31 +7,43 @@ module
 
 public import TauCeti.LinearAlgebra.PiTensorProduct.Chain.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Pairs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-chain lifts and pair flattening
 
-`TauCeti.PiTensorProduct.ofPairsMap` flattens adjacent-pair tensor data from
-`⨂[R] i : Fin p, (S (2 * i) ⊗[R] S (2 * i + 1))` into `⨂[R] k : Fin (2 * p), S k`, and
-`TauCeti.TensorChain.liftInPairs` composes two adjacent bilinear steps `b (2 * i)` and
-`b (2 * i + 1)` into a single bilinear step on `S (2 * i) ⊗[R] S (2 * i + 1)`. This file shows
-that evaluating the tensor-chain lift `TauCeti.TensorChain.lift b x (2 * p)` after flattening an
-arbitrary grouped tensor agrees with the lift `lift (liftInPairs b) x p` of the double steps.
+{name}`TauCeti.PiTensorProduct.ofPairsMap` flattens adjacent-pair tensor data from
+$`\bigotimes_{R,\, i : \operatorname{Fin}(p)} \left(S(2 \cdot i) \otimes_{R} S(2 \cdot i + 1)\right)`
+into $`\bigotimes_{R,\, k : \operatorname{Fin}(2 \cdot p)} S(k)`, and
+{name}`TauCeti.TensorChain.liftInPairs` composes two adjacent bilinear steps $`b(2 \cdot i)` and
+$`b(2 \cdot i + 1)` into a single bilinear step on $`S(2 \cdot i) \otimes_{R} S(2 \cdot i + 1)`.
+This file shows that evaluating the tensor-chain lift {name}`TauCeti.TensorChain.lift` applied to
+$`b`, $`x` and $`2 \cdot p` after flattening an arbitrary grouped tensor agrees with the lift
+{name (full := TauCeti.TensorChain.lift)}`lift` applied to
+{name (full := TauCeti.TensorChain.liftInPairs)}`liftInPairs` $`b`, $`x` and $`p` of the double
+steps.
 
 ## Main results
 
-* `TauCeti.TensorChain.lift_finSnocPair`: applying `lift b x` to `finSnocPair` matches
-  `TauCeti.TensorChain.liftInPairs`.
-* `TauCeti.TensorChain.lift_comp_ofPairsMap`, `TauCeti.TensorChain.lift_ofPairsMap_apply`:
-  evaluating `lift b x (2 * p)` after flattening an arbitrary grouped tensor agrees with lifting
-  the double steps `liftInPairs b`.
+* {forward}`TauCeti.TensorChain.lift_finSnocPair`: applying $`\operatorname{lift}(b, x)` to
+  {name (full := TauCeti.PiTensorProduct.finSnocPair)}`finSnocPair` matches
+  {name}`TauCeti.TensorChain.liftInPairs`.
+* {forward}`TauCeti.TensorChain.lift_comp_ofPairsMap`,
+  {forward}`TauCeti.TensorChain.lift_ofPairsMap_apply`: evaluating
+  {name (full := TauCeti.TensorChain.lift)}`lift` applied to $`b`, $`x` and $`2 \cdot p` after
+  flattening an arbitrary grouped tensor agrees with lifting the double steps
+  $`\operatorname{liftInPairs}(b)`.
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/Lib/General/LinearAlgebra/TensorChains.lean` (`New.TensorChain` and its
-API), rebuilt on Mathlib's `PiTensorProduct` and generalized to modules over an arbitrary
-commutative semiring `R`.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC), the source file grh/src/Lib/General/LinearAlgebra/TensorChains.lean (the source's
+New.TensorChain and its API), rebuilt on Mathlib's {name}`PiTensorProduct` and generalized to
+modules over an arbitrary commutative semiring $`R`.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -46,8 +58,8 @@ variable {R : Type*} [CommSemiring R]
   {S : ℕ → Type*} [∀ j, AddCommMonoid (S j)] [∀ j, Module R (S j)]
   {M : ℕ → Type*} [∀ j, AddCommMonoid (M j)] [∀ j, Module R (M j)]
 
-/-- Applying `lift b x` to a double append `finSnocPair R S p τ r` equals applying the double step
-`liftInPairs b p τ` to `lift b x (2 * p) r`. -/
+/-- Applying {lean}`lift b x` to a double append $`\operatorname{finSnocPair}(R, S, p, \tau, r)`
+equals applying the double step {lean}`liftInPairs b p τ` to {lean}`lift b x (2 * p) r`. -/
 @[simp]
 theorem lift_finSnocPair (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0) (p : ℕ)
     (τ : S (2 * p) ⊗[R] S (2 * p + 1)) (r : ⨂[R] k : Fin (2 * p), S k) :
@@ -61,8 +73,9 @@ theorem lift_finSnocPair (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)
     rw [lift_finSnoc, lift_finSnoc]
   | add τ₁ τ₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂]
 
-/-- Evaluating `lift b x (2 * p)` after flattening along `ofPairsMap R S p` equals lifting the
-double steps `liftInPairs b` directly on `⨂[R] i : Fin p, (S (2 * i) ⊗[R] S (2 * i + 1))`. -/
+/-- Evaluating {lean}`lift b x (2 * p)` after flattening along $`\operatorname{ofPairsMap}(R, S, p)`
+equals lifting the double steps {lean}`liftInPairs b` directly on
+{lean}`⨂[R] i : Fin p, (S (2 * i) ⊗[R] S (2 * i + 1))`. -/
 theorem lift_comp_ofPairsMap (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0) (p : ℕ) :
     lift b x (2 * p) ∘ₗ TauCeti.PiTensorProduct.ofPairsMap R S p =
       lift (S := fun i ↦ S (2 * i) ⊗[R] S (2 * i + 1)) (M := fun i ↦ M (2 * i))
@@ -84,8 +97,9 @@ theorem lift_comp_ofPairsMap (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j 
     simp only [LinearMap.comp_apply, lift_tprod] at hprev
     rw [hprev]
 
-/-- Pointwise form of `lift_comp_ofPairsMap`: evaluating `lift b x (2 * p)` on `ofPairsMap R S p z`
-equals lifting the double steps `liftInPairs b` on `z`. -/
+/-- Pointwise form of {name}`lift_comp_ofPairsMap`: evaluating {lean}`lift b x (2 * p)` on
+$`\operatorname{ofPairsMap}(R, S, p, z)` equals lifting the double steps {lean}`liftInPairs b` on
+{lean}`z`. -/
 @[simp]
 theorem lift_ofPairsMap_apply (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0) (p : ℕ)
     (z : ⨂[R] i : Fin p, (S (2 * i) ⊗[R] S (2 * i + 1))) :

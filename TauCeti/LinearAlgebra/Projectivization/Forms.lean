@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # Projective maps given by homogeneous forms
 
@@ -37,7 +39,7 @@ def projectiveFormsMap (F : ι → MvPolynomial σ K) (hF : ∀ j, (F j).IsHomog
   simp only [Pi.smul_apply, smul_eq_mul]
   rw [hab, (hF j).eval_smul]
 
-/-- On a nonzero coordinate representative, `projectiveFormsMap` evaluates each form. -/
+/-- On a nonzero coordinate representative, {name}`projectiveFormsMap` evaluates each form. -/
 @[simp] theorem projectiveFormsMap_mk (F : ι → MvPolynomial σ K) (hF : ∀ j, (F j).IsHomogeneous d)
     (hbase : ∀ x : σ → K, x ≠ 0 → (fun j => eval x (F j)) ≠ 0)
     (x : σ → K) (hx : x ≠ 0) :

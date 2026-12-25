@@ -11,21 +11,23 @@ import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Submodule.Compl
 
+set_option doc.verso true
+
 /-!
 # Isotropic reduction of maximal isotropic subspaces
 
-For a finite-dimensional totally isotropic subspace `X`, a maximal isotropic subspace `W`
-reduces to the image of `W ∩ Xᗮ` in the quadratic space `Xᗮ / X`. Each fibre has a unique
-member containing `X`, obtained by pulling the quotient subspace back to the ambient space.
-Over a commutative ring, reduction and lift give a bijection on maximal isotropics containing
-`X`. The full fibre over a field consists of the subspaces `W` for which `(W ∩ Xᗮ) + X`
-equals this lift. Each member `Z` of the fibre meets the lift in `Z ∩ Xᗮ`; when `X` is a line,
-every member other than the lift meets it in a complement of `X`. For `X` inside a maximal
-isotropic `W`, reduction lowers the dimension of `Z ∩ W` by `dim (Z ∩ X)`.
+For a finite-dimensional totally isotropic subspace $`X`, a maximal isotropic subspace $`W` reduces
+to the image of $`W \cap X^{\perp}` in the quadratic space $`X^{\perp} / X`. Each fibre has a unique
+member containing $`X`, obtained by pulling the quotient subspace back to the ambient space. Over a
+commutative ring, reduction and lift give a bijection on maximal isotropics containing $`X`. The
+full fibre over a field consists of the subspaces $`W` for which $`(W \cap X^{\perp}) + X` equals
+this lift. Each member $`Z` of the fibre meets the lift in $`Z \cap X^{\perp}`; when $`X` is a line,
+every member other than the lift meets it in a complement of $`X`. For $`X` inside a maximal
+isotropic $`W`, reduction lowers the dimension of $`Z \cap W` by $`\dim (Z \cap X)`.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), §2.1, Remark 2.4.
 -/
 
@@ -66,8 +68,8 @@ theorem IsMaxIsotropic.subsingleton_symplecticNormal (hX : Q.IsMaxIsotropic X) :
     Subsingleton (Q.polarBilin.SymplecticNormal X) :=
   LinearMap.subsingleton_symplecticNormal_iff_orthogonalBilin_le.mpr hX.orthogonal_polarBilin_eq.le
 
-/-- The canonical lift of a maximal isotropic subspace in `Xᗮ / X` is its preimage in `Xᗮ`,
-viewed in the ambient space. -/
+/-- The canonical lift of a maximal isotropic subspace in $`X^{\perp} / X` is its preimage in
+$`X^{\perp}`, viewed in the ambient space. -/
 def isotropicReductionLift (Q : QuadraticForm R V) (hX : Q.IsTotallyIsotropic X)
     (U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces) : Q.maxIsotropicSubspaces :=
   ⟨_, mem_maxIsotropicSubspaces.mpr
@@ -89,7 +91,7 @@ theorem le_isotropicReductionLift (hX : Q.IsTotallyIsotropic X)
   rw [coe_isotropicReductionLift]
   exact LinearMap.le_map_comap_symplecticNormal hX.le_orthogonal_polarBilin U
 
-/-- The canonical lift of every quotient maximal isotropic lies in `Xᗮ`. -/
+/-- The canonical lift of every quotient maximal isotropic lies in $`X^{\perp}`. -/
 theorem isotropicReductionLift_le_orthogonalBilin (hX : Q.IsTotallyIsotropic X)
     (U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces) :
     (Q.isotropicReductionLift hX U : Submodule R V) ≤ X.orthogonalBilin Q.polarBilin :=
@@ -97,7 +99,8 @@ theorem isotropicReductionLift_le_orthogonalBilin (hX : Q.IsTotallyIsotropic X)
     |>.le_orthogonal_polarBilin.trans
       (Submodule.orthogonalBilin_le (le_isotropicReductionLift hX U))
 
-/-- A maximal isotropic containing `X` reduces to a maximal isotropic over any commutative ring. -/
+/-- A maximal isotropic containing {lean}`X` reduces to a maximal isotropic over any commutative
+ring. -/
 theorem IsMaxIsotropic.symplecticNormalSubmodule_of_le {W : Submodule R V}
     (hW : Q.IsMaxIsotropic W) (hXW : X ≤ W) :
     (Q.orthogonalQuotientForm X (hW.isTotallyIsotropic.mono hXW)).IsMaxIsotropic
@@ -113,7 +116,7 @@ theorem IsMaxIsotropic.symplecticNormalSubmodule_of_le {W : Submodule R V}
   have hp := Submodule.comap_map_eq_of_injective D.subtype_injective (U.comap p)
   rwa [hpre] at hp
 
-/-- Reduction gives a bijection from the maximal isotropics containing `X` to those in
+/-- Reduction gives a bijection from the maximal isotropics containing {lean}`X` to those in
 the orthogonal quotient. Its inverse is the canonical lift. -/
 def isotropicReductionEquiv (Q : QuadraticForm R V) (hX : Q.IsTotallyIsotropic X) :
     {W : Q.maxIsotropicSubspaces // X ≤ (W : Submodule R V)} ≃
@@ -126,7 +129,8 @@ def isotropicReductionEquiv (Q : QuadraticForm R V) (hX : Q.IsTotallyIsotropic X
     exact Subtype.ext (Subtype.ext (hW.map_comap_symplecticNormalSubmodule_of_le W.property))
   right_inv U := Subtype.ext (Q.polarBilin.symplecticNormalSubmodule_map_comap X U)
 
-/-- On submodules, the reduction equivalence sends `W` to the image of its restriction to `Xᗮ`. -/
+/-- On submodules, the reduction equivalence sends {lean}`W` to the image of its restriction to
+$`X^{\perp}`. -/
 @[simp]
 theorem coe_isotropicReductionEquiv_apply (hX : Q.IsTotallyIsotropic X)
     (W : {W : Q.maxIsotropicSubspaces // X ≤ (W : Submodule R V)}) :
@@ -177,7 +181,7 @@ def isotropicReduction (Q : QuadraticForm K M) (hX : Q.IsTotallyIsotropic X)
   ⟨Q.polarBilin.symplecticNormalSubmodule X W, mem_maxIsotropicSubspaces.mpr
     ((mem_maxIsotropicSubspaces.mp W.property).symplecticNormalSubmodule hX)⟩
 
-/-- The underlying subspace of isotropic reduction is the quotient image of `W ∩ Xᗮ`. -/
+/-- The underlying subspace of isotropic reduction is the quotient image of $`W \cap X^{\perp}`. -/
 @[simp]
 theorem coe_isotropicReduction
     (hX : Q.IsTotallyIsotropic X) (W : Q.maxIsotropicSubspaces) :
@@ -185,7 +189,7 @@ theorem coe_isotropicReduction
       Q.polarBilin.symplecticNormalSubmodule X W :=
   (rfl)
 
-/-- On a maximal isotropic containing `X`, isotropic reduction agrees with the reduction
+/-- On a maximal isotropic containing {lean}`X`, isotropic reduction agrees with the reduction
 equivalence over the base ring. -/
 theorem isotropicReduction_eq_isotropicReductionEquiv (hX : Q.IsTotallyIsotropic X)
     (W : Q.maxIsotropicSubspaces) (hXW : X ≤ (W : Submodule K M)) :
@@ -199,7 +203,7 @@ theorem isotropicReduction_isotropicReductionLift (hX : Q.IsTotallyIsotropic X)
   rw [isotropicReduction_eq_isotropicReductionEquiv hX _ (le_isotropicReductionLift hX U)]
   exact (Q.isotropicReductionEquiv hX).apply_symm_apply U
 
-/-- Lifting the reduction recovers any maximal isotropic containing `X`. -/
+/-- Lifting the reduction recovers any maximal isotropic containing {lean}`X`. -/
 @[simp]
 theorem isotropicReductionLift_isotropicReduction_of_le (hX : Q.IsTotallyIsotropic X)
     (W : Q.maxIsotropicSubspaces) (hXW : X ≤ (W : Submodule K M)) :
@@ -207,8 +211,8 @@ theorem isotropicReductionLift_isotropicReduction_of_le (hX : Q.IsTotallyIsotrop
   rw [isotropicReduction_eq_isotropicReductionEquiv hX W hXW,
     ← coe_isotropicReductionEquiv_symm_apply, Equiv.symm_apply_apply]
 
-/-- The fibre over `U` consists of the maximal isotropics `W` for which
-`(W ∩ Xᗮ) + X` equals the underlying submodule of the canonical lift of `U`. -/
+/-- The fibre over {lean}`U` consists of the maximal isotropics {lean}`W` for which
+$`(W \cap X^{\perp}) + X` equals the underlying submodule of the canonical lift of {lean}`U`. -/
 theorem isotropicReduction_eq_iff (hX : Q.IsTotallyIsotropic X) (W : Q.maxIsotropicSubspaces)
     (U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces) :
     Q.isotropicReduction hX W = U ↔
@@ -222,8 +226,8 @@ theorem isotropicReduction_eq_iff (hX : Q.IsTotallyIsotropic X) (W : Q.maxIsotro
     rw [coe_isotropicReductionLift, coe_isotropicReduction,
       LinearMap.map_comap_symplecticNormalSubmodule, inf_eq_left.mpr hXD]
 
-/-- A maximal isotropic `Z` in the fibre over `U` meets the canonical lift of `U` in
-`Z ∩ Xᗮ`. -/
+/-- A maximal isotropic {lean}`Z` in the fibre over {lean}`U` meets the canonical lift of {lean}`U`
+in $`Z \cap X^{\perp}`. -/
 theorem isotropicReductionLift_inf_eq_inf_orthogonalBilin (hX : Q.IsTotallyIsotropic X)
     {U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces} {Z : Q.maxIsotropicSubspaces}
     (hZ : Q.isotropicReduction hX Z = U) :
@@ -234,8 +238,8 @@ theorem isotropicReductionLift_inf_eq_inf_orthogonalBilin (hX : Q.IsTotallyIsotr
     (le_inf inf_le_right (inf_le_left.trans (isotropicReductionLift_le_orthogonalBilin hX U)))
     (le_inf (le_sup_left.trans h.le) inf_le_left)
 
-/-- When `X` is a line, a member `Z` of the fibre over `U` other than the canonical lift `W` of
-`U` meets `W` in a complement of `X` in `W`. -/
+/-- When {lean}`X` is a line, a member {lean}`Z` of the fibre over {lean}`U` other than the
+canonical lift $`W` of {lean}`U` meets $`W` in a complement of {lean}`X` in $`W`. -/
 theorem isCompl_comap_of_isotropicReduction_eq (hX : Q.IsTotallyIsotropic X)
     (hX1 : finrank K X = 1) {U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces}
     {Z : Q.maxIsotropicSubspaces} (hZ : Q.isotropicReduction hX Z = U)
@@ -251,7 +255,7 @@ theorem isCompl_comap_of_isotropicReduction_eq (hX : Q.IsTotallyIsotropic X)
     inf_le_left, ?_⟩
   rw [sup_comm, (isotropicReduction_eq_iff hX Z U).mp hZ]
 
-/-- Each quotient maximal isotropic has a unique maximal isotropic lift containing `X`. -/
+/-- Each quotient maximal isotropic has a unique maximal isotropic lift containing {lean}`X`. -/
 theorem existsUnique_le_and_isotropicReduction_eq (hX : Q.IsTotallyIsotropic X)
     (U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces) :
     ∃! W : Q.maxIsotropicSubspaces, X ≤ (W : Submodule K M) ∧ Q.isotropicReduction hX W = U := by
@@ -309,8 +313,8 @@ theorem isotropicReduction_isotropicReduction [FiniteDimensional K X] [FiniteDim
 
 variable [FiniteDimensional K M]
 
-/-- In a finite-dimensional weakly metabolic space, reduction by a totally isotropic `X` lowers the
-dimension by `2 dim X`. -/
+/-- In a finite-dimensional weakly metabolic space, reduction by a totally isotropic {lean}`X`
+lowers the dimension by $`2 \dim X`. -/
 theorem IsWeaklyMetabolic.finrank_symplecticNormal_add_two_mul_finrank (hQ : Q.IsWeaklyMetabolic)
     (hX : Q.IsTotallyIsotropic X) :
     finrank K (Q.polarBilin.SymplecticNormal X) + 2 * finrank K X = finrank K M :=
@@ -319,7 +323,7 @@ theorem IsWeaklyMetabolic.finrank_symplecticNormal_add_two_mul_finrank (hQ : Q.I
       hQ.nondegenerate_polarBilin.1)) (finrank_self K) hX.le_orthogonal_polarBilin
 
 /-- In finite dimension, reduction lowers the dimension of a maximal isotropic
-subspace by `dim X`. -/
+subspace by $`\dim X`. -/
 theorem finrank_isotropicReduction (hX : Q.IsTotallyIsotropic X)
     (W : Q.maxIsotropicSubspaces) :
     finrank K (Q.isotropicReduction hX W : Submodule K (Q.polarBilin.SymplecticNormal X)) =
@@ -334,7 +338,8 @@ theorem finrank_isotropicReduction (hX : Q.IsTotallyIsotropic X)
   rw [hlift] at h₁
   exact Nat.eq_sub_of_add_eq (Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) (h₁.trans h₂.symm))
 
-/-- Passing from reduction by `X` to reduction by `Y` costs `dim Y - dim X` dimensions. -/
+/-- Passing from reduction by {lean}`X` to reduction by {lean}`Y` costs $`\dim Y - \dim X`
+dimensions. -/
 theorem finrank_isotropicReduction_of_le (hY : Q.IsTotallyIsotropic Y) (hXY : X ≤ Y)
     (W : Q.maxIsotropicSubspaces) :
     finrank K (Q.isotropicReduction hY W).val =
@@ -343,8 +348,9 @@ theorem finrank_isotropicReduction_of_le (hY : Q.IsTotallyIsotropic Y) (hXY : X 
   have := Submodule.finrank_mono hXY
   omega
 
-/-- Reducing by a totally isotropic `X ≤ W`, with `W` maximal isotropic, lowers the dimension of
-the intersection of a maximal isotropic `Z` with `W` by `dim (Z ∩ X)`. -/
+/-- Reducing by a totally isotropic $`X \le W`, with {lean}`W` maximal isotropic, lowers the
+dimension of the intersection of a maximal isotropic {lean}`Z` with {lean}`W` by $`\dim (Z \cap X)`.
+-/
 theorem finrank_isotropicReduction_inf_add_finrank_inf
     (hX : Q.IsTotallyIsotropic X) {W : Q.maxIsotropicSubspaces} (hXW : X ≤ (W : Submodule K M))
     (Z : Q.maxIsotropicSubspaces) :
@@ -356,8 +362,8 @@ theorem finrank_isotropicReduction_inf_add_finrank_inf
     ((mem_maxIsotropicSubspaces.mp W.property).isTotallyIsotropic.le_orthogonal_polarBilin.trans
       (Submodule.orthogonalBilin_le hXW)) Z
 
-/-- In ambient dimension `2n` with trivial quadratic radical, a reduced maximal
-isotropic subspace has dimension `n - dim X`. -/
+/-- In ambient dimension $`2n` with trivial quadratic radical, a reduced maximal
+isotropic subspace has dimension $`n - \dim X`. -/
 theorem finrank_isotropicReduction_of_finrank_eq_two_mul (hQ : Q.radical = ⊥)
     (hX : Q.IsTotallyIsotropic X) {n : ℕ} (hM : finrank K M = 2 * n)
     (W : Q.maxIsotropicSubspaces) :

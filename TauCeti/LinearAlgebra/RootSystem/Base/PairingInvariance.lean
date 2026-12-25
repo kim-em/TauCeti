@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 
 import TauCeti.LinearAlgebra.RootSystem.Flip
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases under pairing-preserving bijections of root indices
@@ -20,15 +23,15 @@ required, and neither the roots nor the coroots need span them.
 
 ## Main definitions
 
-* `RootPairing.Base.mapOfPairingIn`: the image of a base under such a bijection.
+* {forward}`RootPairing.Base.mapOfPairingIn`: the image of a base under such a bijection.
 
 ## Main results
 
-* `TauCeti.HasCartanType.mapOfPairingIn`: the image has the same Cartan type.
+* {forward}`TauCeti.HasCartanType.mapOfPairingIn`: the image has the same Cartan type.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section

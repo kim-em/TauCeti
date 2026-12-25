@@ -13,6 +13,9 @@ import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.Orbit
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.CoordinateRotation
 import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special orthogonal group of the standard sum-of-squares form
@@ -22,15 +25,15 @@ form with the matrix special orthogonal group in the same coordinates.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.matrixSpecialOrthogonalEquivWeightedSumSquaresOne` identifies matrix
-  special-orthogonal transformations with determinant-one isometries of the standard
+* {forward}`TauCeti.QuadraticMap.matrixSpecialOrthogonalEquivWeightedSumSquaresOne` identifies
+  matrix special-orthogonal transformations with determinant-one isometries of the standard
   sum-of-squares form.
-* `TauCeti.QuadraticMap.mem_range_specialOrthogonalToGeneralLinear_weightedSumSquares_one_iff`
+* {forward}`TauCeti.QuadraticMap.mem_range_specialOrthogonalToGeneralLinear_weightedSumSquares_one_iff`
   characterizes the resulting subgroup of the general linear group in matrix coordinates.
-* `Matrix.exists_mem_specialOrthogonalGroup_mulVec_eq`: in dimension at least two, a special
-  orthogonal matrix carries any vector to any other vector of the same length.
-* `TauCeti.Matrix.exists_specialOrthogonalGroup_mul_self_eq_one_and_mulVec_eq_neg`: in dimension
-  at least two, every vector is reversed by a special orthogonal involution.
+* {forward}`Matrix.exists_mem_specialOrthogonalGroup_mulVec_eq`: in dimension at least two, a
+  special orthogonal matrix carries any vector to any other vector of the same length.
+* {forward}`TauCeti.Matrix.exists_specialOrthogonalGroup_mul_self_eq_one_and_mulVec_eq_neg`: in
+  dimension at least two, every vector is reversed by a special orthogonal involution.
 -/
 
 public section
@@ -45,8 +48,8 @@ noncomputable section
 
 /-- Matrix special-orthogonal transformations are multiplicatively equivalent to the
 determinant-one isometries of the standard sum-of-squares form. This is the inverse of
-`TauCeti.standardSpecialOrthogonalGroupEquiv`, transported along
-`weightedSumSquares ℝ 1 = Matrix.toQuadraticForm' 1`. -/
+{name}`TauCeti.standardSpecialOrthogonalGroupEquiv`, transported along
+{lean}`weightedSumSquares ℝ (1 : ι → ℝ) = Matrix.toQuadraticForm' (1 : Matrix ι ι ℝ)`. -/
 def matrixSpecialOrthogonalEquivWeightedSumSquaresOne
     (ι : Type u) [Fintype ι] [DecidableEq ι] :
     Matrix.specialOrthogonalGroup ι ℝ ≃*
@@ -131,8 +134,9 @@ end
 
 end TauCeti.QuadraticMap
 
-/-- **The special orthogonal group acts transitively on spheres**: in dimension at least two, a
-special orthogonal matrix carries any real vector `x` to any vector `y` with `x ⬝ᵥ x = y ⬝ᵥ y`. -/
+/-- *The special orthogonal group acts transitively on spheres*: in dimension at least two, a
+special orthogonal matrix carries any real vector {lean}`x` to any vector {lean}`y` with
+{lean}`x ⬝ᵥ x = y ⬝ᵥ y`. -/
 theorem Matrix.exists_mem_specialOrthogonalGroup_mulVec_eq {ι : Type*} [Fintype ι]
     [DecidableEq ι] (hι : 2 ≤ Fintype.card ι) {x y : ι → ℝ} (h : x ⬝ᵥ x = y ⬝ᵥ y) :
     ∃ A ∈ Matrix.specialOrthogonalGroup ι ℝ, A *ᵥ x = y := by
@@ -153,11 +157,12 @@ theorem Matrix.exists_mem_specialOrthogonalGroup_mulVec_eq {ι : Type*} [Fintype
     ← TauCeti.QuadraticMap.matrixSpecialOrthogonalEquivWeightedSumSquaresOne_apply,
     MulEquiv.apply_symm_apply, hg]
 
-/-- **Every vector is reversed by a special orthogonal involution**: in dimension at least two, for
-every real vector `x` there is a special orthogonal matrix `g` with `g² = 1` and `g x = -x`. The
-proof takes for `g` a conjugate of the coordinate half-turn reversing two coordinate axes
-(`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn`); in dimension three this witness is
-the rotation by `π` about an axis orthogonal to `x`, but the statement does not record it. -/
+/-- *Every vector is reversed by a special orthogonal involution*: in dimension at least two, for
+every real vector {lean}`x` there is a special orthogonal matrix $`g` with $`g^2 = 1` and
+$`g x = -x`. The proof takes for $`g` a conjugate of the coordinate half-turn reversing two
+coordinate axes ({name}`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateHalfTurn`); in dimension
+three this witness is the rotation by $`\pi` about an axis orthogonal to {lean}`x`, but the
+statement does not record it. -/
 theorem TauCeti.Matrix.exists_specialOrthogonalGroup_mul_self_eq_one_and_mulVec_eq_neg
     {ι : Type*} [Fintype ι] [DecidableEq ι] (hι : 2 ≤ Fintype.card ι) (x : ι → ℝ) :
     ∃ g : Matrix.specialOrthogonalGroup ι ℝ, g * g = 1 ∧ (g : Matrix ι ι ℝ) *ᵥ x = -x := by

@@ -8,18 +8,20 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.MaxIsotropic.Card
 import TauCeti.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Successive isotropic reductions and their fibres
 
-Reducing a maximal isotropic subspace by `X` and then by `Y / X` agrees with reducing
-by `Y` under the canonical isometry of the quotients. In a weakly metabolic space over
+Reducing a maximal isotropic subspace by $`X` and then by $`Y / X` agrees with reducing
+by $`Y` under the canonical isometry of the quotients. In a weakly metabolic space over
 a finite field this factors a fibre into successive choices along a flag. Each choice
 has the same number of possibilities independently of the point in the quotient, so
 reduction by any totally isotropic subspace preserves the uniform law.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), §2.1, Remark 2.4, Proposition 2.6(a) and Remark 2.7.
 -/
 
@@ -55,9 +57,9 @@ private theorem natCard_isotropicReduction_fiber_eq_mul [FiniteDimensional K X]
     (Q.isotropicReduction (hY.mono hXY)) (q := fun T ↦ f T = e U) h)]
   exact Nat.card_sigma_of_forall_card_eq fun T ↦ hcard T.val
 
-/-- **Fibres of isotropic reduction.** In a weakly metabolic space of dimension `2n`
-over a field of order `q`, every fibre of reduction by a `k`-dimensional totally
-isotropic subspace has cardinality `∏_{i=1}^k (q^(n-i) + 1)`. -/
+/-- *Fibres of isotropic reduction.* In a weakly metabolic space of dimension $`2n`
+over a field of order $`q`, every fibre of reduction by a $`k`-dimensional totally
+isotropic subspace has cardinality $`\prod_{i=1}^k (q^{n-i} + 1)`. -/
 theorem IsWeaklyMetabolic.natCard_isotropicReduction_fiber [FiniteDimensional K V] [Finite K]
     (hQ : Q.IsWeaklyMetabolic) {n : ℕ} (hV : finrank K V = 2 * n)
     (hY : Q.IsTotallyIsotropic Y) (U : (Q.orthogonalQuotientForm Y hY).maxIsotropicSubspaces) :

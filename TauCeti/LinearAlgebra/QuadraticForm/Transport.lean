@@ -8,46 +8,53 @@ module
 public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 public import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting quadratic forms along semilinear equivalences
 
-Let `σ : R →+* S` be a ring isomorphism with inverse `σ'`, and let `f : M ≃ₛₗ[σ] M'` be a
-`σ`-semilinear equivalence from an `R`-module to an `S`-module. A quadratic form `Q` over `R` on
-`M` transports to the quadratic form `Q.transport f` over `S` on `M'`, given by
-`x ↦ σ (Q (f.symm x))`; thus `Q.transport f (f x) = σ (Q x)`.
+Let $`\sigma` from $`R` to $`S` be a ring isomorphism with inverse $`\sigma'`, and let
+$`f \colon M \simeq_{\sigma} M'` be a $`\sigma`-semilinear equivalence from an $`R`-module to an
+$`S`-module. A quadratic form $`Q` over $`R` on $`M` transports to the quadratic form
+{forward}`QuadraticMap.transport` of $`Q` along $`f` over $`S` on $`M'`, given by
+$`x \mapsto \sigma(Q(f^{-1}(x)))`; thus $`\operatorname{transport}_f(Q)(f(x)) = \sigma(Q(x))`.
 
-When `σ` comes from an isomorphism of fields `K ≃+* K'`, taking for `M'` the group `M` itself with
-`K'` acting through `σ⁻¹` recovers the form `σ ∘ Q`. The transported form has the same arithmetic
-as `Q`: it is nondegenerate, anisotropic, or represents `σ a` exactly when `Q` is nondegenerate,
-anisotropic, or represents `a`, and two transported forms are isometric, or one injectively
-represented by the other, exactly when the original forms are. This is what carries statements
-about quadratic forms over one field to statements over an isomorphic copy of it, for instance to a
-copy in another universe.
+When $`\sigma` comes from an isomorphism of fields $`K \simeq_{+*} K'`, taking for $`M'` the group
+$`M` itself with $`K'` acting through $`\sigma^{-1}` recovers the form $`\sigma \circ Q`. The
+transported form has the same arithmetic as $`Q`: it is nondegenerate, anisotropic, or represents
+$`\sigma a` exactly when $`Q` is nondegenerate, anisotropic, or represents $`a`, and two transported
+forms are isometric, or one injectively represented by the other, exactly when the original forms
+are. This is what carries statements about quadratic forms over one field to statements over an
+isomorphic copy of it, for instance to a copy in another universe.
 
 ## Main definitions
 
-* `QuadraticMap.transport`: the quadratic form `x ↦ σ (Q (f.symm x))` over `S` on `M'`.
-* `QuadraticMap.Isometry.transport`: transport of form-preserving linear maps.
-* `QuadraticMap.IsometryEquiv.transport`: an isometry equivalence of forms over `R`, transported
-  to an isometry equivalence of the transported forms over `S`.
+* {forward}`QuadraticMap.transport`: the quadratic form $`x \mapsto \sigma(Q(f^{-1}(x)))` over $`S`
+  on $`M'`.
+* {forward}`QuadraticMap.Isometry.transport`: transport of form-preserving linear maps.
+* {forward}`QuadraticMap.IsometryEquiv.transport`: an isometry equivalence of forms over $`R`,
+  transported to an isometry equivalence of the transported forms over $`S`.
 
 ## Main results
 
-* `QuadraticMap.transport_symm_transport`, `QuadraticMap.transport_transport_symm`: transporting
-  along `f` and then along `f.symm` is the identity, in both orders.
-* `QuadraticMap.radical_transport`: the radical of the transported form is the image of the
+* {forward}`QuadraticMap.transport_symm_transport`,
+  {forward}`QuadraticMap.transport_transport_symm`: transporting along $`f` and then along
+  {name}`LinearEquiv.symm` of $`f` is the identity, in both orders.
+* {forward}`QuadraticMap.radical_transport`: the radical of the transported form is the image of the
   radical.
-* `QuadraticMap.nondegenerate_transport_iff`, `QuadraticMap.anisotropic_transport_iff`,
-  `QuadraticMap.represents_transport_iff`: nondegeneracy, anisotropy, and representation of
+* {forward}`QuadraticMap.nondegenerate_transport_iff`,
+  {forward}`QuadraticMap.anisotropic_transport_iff`,
+  {forward}`QuadraticMap.represents_transport_iff`: nondegeneracy, anisotropy, and representation of
   scalars are invariant under transport.
-* `QuadraticMap.equivalent_transport_iff`, `QuadraticMap.isRepresentedBy_transport_iff`: the
-  transported forms are isometric, or one is injectively represented by the other, exactly when
-  the original forms are.
-* `QuadraticForm.baseChange_transport`: base change of a transported form is the transport of the
-  base change along the semilinear scalar extension `LinearEquiv.baseChangeₛₗ`.
-* `QuadraticForm.equivalent_baseChange_iff_of_ringEquiv`: isometry of base changes is unchanged
-  by passing to an isomorphic algebra.
+* {forward}`QuadraticMap.equivalent_transport_iff`,
+  {forward}`QuadraticMap.isRepresentedBy_transport_iff`: the transported forms are isometric, or one
+  is injectively represented by the other, exactly when the original forms are.
+* {forward}`QuadraticForm.baseChange_transport`: base change of a transported form is the transport
+  of the base change along the semilinear scalar extension {name}`LinearEquiv.baseChangeₛₗ`.
+* {forward}`QuadraticForm.equivalent_baseChange_iff_of_ringEquiv`: isometry of base changes is
+  unchanged by passing to an isomorphic algebra.
 -/
 
 public section
@@ -62,8 +69,9 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S] {σ : R →+* S} {σ' :
   [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 variable {M : Type u} {M' : Type v} [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module S M']
 
-/-- The transport of a quadratic form `Q` over `R` on `M` along a `σ`-semilinear equivalence
-`f : M ≃ₛₗ[σ] M'`: the quadratic form `x ↦ σ (Q (f.symm x))` over `S` on `M'`. -/
+/-- The transport of a quadratic form {lean}`Q` over {lean}`R` on {lean}`M` along a
+{lean}`σ`-semilinear equivalence {lean}`f : M ≃ₛₗ[σ] M'`: the quadratic form
+$`x \mapsto \sigma(Q(f^{-1}(x)))` over {lean}`S` on {lean}`M'`. -/
 def transport (Q : QuadraticForm R M) (f : M ≃ₛₗ[σ] M') : QuadraticForm S M' where
   toFun x := σ (Q (f.symm x))
   toFun_smul a x := by
@@ -80,13 +88,13 @@ def transport (Q : QuadraticForm R M) (f : M ≃ₛₗ[σ] M') : QuadraticForm S
     · intro x y
       simpa using congrArg σ (hB (f.symm x) (f.symm y))
 
-/-- The transported form is `x ↦ σ (Q (f.symm x))`. -/
+/-- The transported form is $`x \mapsto \sigma(Q(f^{-1}(x)))`. -/
 @[simp]
 theorem transport_apply (f : M ≃ₛₗ[σ] M') (Q : QuadraticForm R M) (x : M') :
     Q.transport f x = σ (Q (f.symm x)) :=
   (rfl)
 
-/-- The transported form takes the value `σ (Q x)` at the image `f x`. -/
+/-- The transported form takes the value {lean}`σ (Q x)` at the image {lean}`f x`. -/
 theorem transport_apply_apply (f : M ≃ₛₗ[σ] M') (Q : QuadraticForm R M) (x : M) :
     Q.transport f (f x) = σ (Q x) := by
   simp
@@ -97,14 +105,14 @@ theorem transport_refl (Q : QuadraticForm R M) : Q.transport (LinearEquiv.refl R
   ext
   simp
 
-/-- Transporting along `f` and then back along `f.symm` recovers the original form. -/
+/-- Transporting along {lean}`f` and then back along {lean}`f.symm` recovers the original form. -/
 @[simp]
 theorem transport_symm_transport (f : M ≃ₛₗ[σ] M') (Q : QuadraticForm R M) :
     (Q.transport f).transport f.symm = Q := by
   ext
   simp
 
-/-- Transporting along `f.symm` and then along `f` recovers the original form. -/
+/-- Transporting along {lean}`f.symm` and then along {lean}`f` recovers the original form. -/
 @[simp]
 theorem transport_transport_symm (f : M ≃ₛₗ[σ] M') (Q : QuadraticForm S M') :
     (Q.transport f.symm).transport f = Q := by
@@ -165,7 +173,8 @@ theorem represents_transport_iff (f : M ≃ₛₗ[σ] M') (Q : QuadraticForm R M
   · rintro ⟨x, hx⟩
     exact ⟨f x, by simp [hx]⟩
 
-/-- The transported form represents `σ a` exactly when the original form represents `a`. -/
+/-- The transported form represents {lean}`σ a` exactly when the original form represents {lean}`a`.
+-/
 theorem represents_transport_map_iff (f : M ≃ₛₗ[σ] M') (Q : QuadraticForm R M) (a : R) :
     (Q.transport f).Represents (σ a) ↔ Q.Represents a := by
   simp
@@ -250,7 +259,7 @@ variable {M₁ M₂ M₁' M₂' : Type*} [AddCommMonoid M₁] [Module R M₁] [A
   [AddCommMonoid M₁'] [Module S M₁'] [AddCommMonoid M₂'] [Module S M₂']
   {Q₁ : QuadraticForm R M₁} {Q₂ : QuadraticForm R M₂}
 
-/-- An isometry transports to the isometry `f₂ ∘ g ∘ f₁.symm` of the transported forms. -/
+/-- An isometry transports to the isometry {lean}`f₂ ∘ g ∘ f₁.symm` of the transported forms. -/
 def Isometry.transport (g : Q₁ →qᵢ Q₂)
     (f₁ : M₁ ≃ₛₗ[σ] M₁') (f₂ : M₂ ≃ₛₗ[σ] M₂') :
     Q₁.transport f₁ →qᵢ Q₂.transport f₂ where
@@ -287,9 +296,9 @@ theorem Isometry.comp_transport (g : Q₂ →qᵢ Q₃) (h : Q₁ →qᵢ Q₂)
   ext
   simp
 
-/-- An isometry equivalence `e` between quadratic forms over `R` transports, along
-`σ`-semilinear equivalences `f₁` and `f₂`, to the isometry equivalence `f₂ ∘ e ∘ f₁.symm` between
-the transported forms over `S`. -/
+/-- An isometry equivalence {lean}`e` between quadratic forms over {lean}`R` transports, along
+{lean}`σ`-semilinear equivalences {lean}`f₁` and {lean}`f₂`, to the isometry equivalence
+{lean}`f₂ ∘ e ∘ f₁.symm` between the transported forms over {lean}`S`. -/
 def IsometryEquiv.transport (e : Q₁.IsometryEquiv Q₂)
     (f₁ : M₁ ≃ₛₗ[σ] M₁') (f₂ : M₂ ≃ₛₗ[σ] M₂') :
     (Q₁.transport f₁).IsometryEquiv (Q₂.transport f₂) where
@@ -336,7 +345,7 @@ theorem IsometryEquiv.trans_transport (e : Q₁.IsometryEquiv Q₂) (d : Q₂.Is
   intro x
   exact congrArg (fun y ↦ f₃ (d y)) (f₂.symm_apply_apply (e (f₁.symm x)))
 
-/-- Isometric forms over `R` have isometric transports over `S`. -/
+/-- Isometric forms over {lean}`R` have isometric transports over {lean}`S`. -/
 theorem Equivalent.transport (h : Q₁.Equivalent Q₂)
     (f₁ : M₁ ≃ₛₗ[σ] M₁') (f₂ : M₂ ≃ₛₗ[σ] M₂') :
     (Q₁.transport f₁).Equivalent (Q₂.transport f₂) :=
@@ -348,8 +357,8 @@ theorem equivalent_transport_iff (f₁ : M₁ ≃ₛₗ[σ] M₁') (f₂ : M₂ 
     (Q₁.transport f₁).Equivalent (Q₂.transport f₂) ↔ Q₁.Equivalent Q₂ :=
   ⟨fun h ↦ by simpa using h.transport f₁.symm f₂.symm, fun h ↦ h.transport f₁ f₂⟩
 
-/-- If `Q₁` is injectively represented by `Q₂` over `R`, then the transport of `Q₁` is injectively
-represented by the transport of `Q₂` over `S`. -/
+/-- If {lean}`Q₁` is injectively represented by {lean}`Q₂` over {lean}`R`, then the transport of
+{lean}`Q₁` is injectively represented by the transport of {lean}`Q₂` over {lean}`S`. -/
 theorem IsRepresentedBy.transport (h : Q₁.IsRepresentedBy Q₂)
     (f₁ : M₁ ≃ₛₗ[σ] M₁') (f₂ : M₂ ≃ₛₗ[σ] M₂') :
     (Q₁.transport f₁).IsRepresentedBy (Q₂.transport f₂) := by
@@ -359,8 +368,8 @@ theorem IsRepresentedBy.transport (h : Q₁.IsRepresentedBy Q₂)
       f₂.injective.comp (hg.comp f₁.symm.injective), ?_⟩
   exact ((⟨g, hQ⟩ : Q₁ →qᵢ Q₂).transport f₁ f₂).map_app
 
-/-- The transport of `Q₁` is injectively represented by the transport of `Q₂` exactly when `Q₁` is
-injectively represented by `Q₂`. -/
+/-- The transport of {lean}`Q₁` is injectively represented by the transport of {lean}`Q₂` exactly
+when {lean}`Q₁` is injectively represented by {lean}`Q₂`. -/
 @[simp]
 theorem isRepresentedBy_transport_iff (f₁ : M₁ ≃ₛₗ[σ] M₁') (f₂ : M₂ ≃ₛₗ[σ] M₂') :
     (Q₁.transport f₁).IsRepresentedBy (Q₂.transport f₂) ↔ Q₁.IsRepresentedBy Q₂ :=
@@ -380,9 +389,10 @@ variable {R S A B : Type*} [CommRing R] [CommRing S] [CommRing A] [CommRing B]
   {τ : A →+* B} {τ' : B →+* A} [RingHomInvPair τ τ'] [RingHomInvPair τ' τ]
   {M M' : Type*} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module S M']
 
-/-- Base change commutes with transport: for a ring isomorphism `τ : A → B` restricting to `σ` on
-scalars, base changing `Q.transport f` to `B` is the transport of the base change of `Q` to `A`
-along the scalar extension `A ⊗[R] M ≃ B ⊗[S] M'` of `f`. -/
+/-- Base change commutes with transport: for a ring isomorphism $`\tau : A \to B` restricting to
+{lean}`σ` on scalars, base changing {lean}`Q.transport f` to {lean}`B` is the transport of the base
+change of {lean}`Q` to {lean}`A` along the scalar extension
+$`A \otimes_{R} M \simeq B \otimes_{S} M'` of {lean}`f`. -/
 theorem baseChange_transport (Q : QuadraticForm R M) (f : M ≃ₛₗ[σ] M')
     (h : ∀ r, τ (algebraMap R A r) = algebraMap S B (σ r)) :
     (Q.transport f).baseChange B = (Q.baseChange A).transport (f.baseChangeₛₗ h) := by
@@ -392,8 +402,9 @@ theorem baseChange_transport (Q : QuadraticForm R M) (f : M ≃ₛₗ[σ] M')
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm in
 /-- Isometry of base changes is unchanged by replacing the algebra with an isomorphic one: for a
-ring isomorphism `e : A ≃+* B` of `R`-algebras commuting with the structure maps, the base changes
-of `Q₁` and `Q₂` to `A` are isometric exactly when their base changes to `B` are. -/
+ring isomorphism {lean}`e : A ≃+* B` of {lean}`R`-algebras commuting with the structure maps, the
+base changes of {lean}`Q₁` and {lean}`Q₂` to {lean}`A` are isometric exactly when their base changes
+to {lean}`B` are. -/
 theorem equivalent_baseChange_iff_of_ringEquiv [Algebra R B] {M₁ M₂ : Type*} [AddCommGroup M₁]
     [Module R M₁] [AddCommGroup M₂] [Module R M₂] {Q₁ : QuadraticForm R M₁}
     {Q₂ : QuadraticForm R M₂} (e : A ≃+* B) (he : ∀ r, e (algebraMap R A r) = algebraMap R B r) :

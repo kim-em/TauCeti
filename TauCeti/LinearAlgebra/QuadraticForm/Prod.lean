@@ -13,87 +13,101 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
 import TauCeti.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structural isometries and special orthogonal groups of quadratic-map products
 
-The orthogonal product `(Q₁, Q₂) ↦ Q₁.prod Q₂` is linear in the pair of quadratic maps
-(`QuadraticMap.prodLinear`).
+The orthogonal product $`(Q_1, Q_2) \mapsto \operatorname{prod}(Q_1, Q_2)` is linear in the pair of
+quadratic maps ({forward}`QuadraticMap.prodLinear`).
 
-Mathlib records the commutativity isometries of `QuadraticMap.prod`
-(`QuadraticMap.IsometryEquiv.prodComm` and `QuadraticMap.IsometryEquiv.prodProdProdComm`). This
-file adds the two remaining structural ones: the associator, and the deletion of a factor whose
-module is trivial. Together with `QuadraticMap.IsometryEquiv.prodComm` they are what makes
-orthogonal sum a commutative monoid operation on isometry classes of quadratic forms; the
-left-commutativity isometry `Q₁ ⊕ (Q₂ ⊕ Q₃) ≅ Q₂ ⊕ (Q₁ ⊕ Q₃)` is recorded as a composite of them.
-For an orthogonal sum `QuadraticMap.pi` indexed by `Fin (n + 1)`, splitting off the first summand
-is likewise isometric, which lets such a sum be assembled one summand at a time; reindexing an
-orthogonal sum along an equivalence of its index types is isometric; and so is deleting the
-summands of an orthogonal sum that are carried by trivial modules.
+Mathlib records the commutativity isometries of {name}`QuadraticMap.prod`
+({name}`QuadraticMap.IsometryEquiv.prodComm` and
+{name}`QuadraticMap.IsometryEquiv.prodProdProdComm`). This file adds the two remaining structural
+ones: the associator, and the deletion of a factor whose module is trivial. Together with
+{name}`QuadraticMap.IsometryEquiv.prodComm` they are what makes orthogonal sum a commutative monoid
+operation on isometry classes of quadratic forms; the left-commutativity isometry
+$`Q_1 \oplus (Q_2 \oplus Q_3) \cong Q_2 \oplus (Q_1 \oplus Q_3)` is recorded as a composite of them.
+For an orthogonal sum {name}`QuadraticMap.pi` indexed by {forward_lean}`Fin (n + 1)`, splitting off
+the first summand is likewise isometric, which lets such a sum be assembled one summand at a time;
+reindexing an orthogonal sum along an equivalence of its index types is isometric; and so is
+deleting the summands of an orthogonal sum that are carried by trivial modules.
 
 For a quadratic form over a commutative ring, it also records the isometry associated to a
 direct-sum decomposition of the underlying module that is orthogonal for the polar form.
 
-Finally, it embeds the product of the orthogonal groups of two quadratic maps with a common
-codomain into the orthogonal group of their orthogonal sum, acting componentwise, and identifies
-the image: an orthogonal transformation of `Q₁.prod Q₂` is such an orthogonal sum exactly when it
-maps each summand into itself. No finiteness is needed for this, since a linear automorphism of
-`M₁ × M₂` preserving both summands is automatically a product of automorphisms of the summands.
-For finite free modules the determinant of an orthogonal sum is the product of the determinants,
-so the embedding restricts to the special orthogonal groups. Concatenating orthogonal families of
-the two summands gives an orthogonal family of the orthogonal sum.
+Finally, it embeds the product of the orthogonal groups of two quadratic maps with a common codomain
+into the orthogonal group of their orthogonal sum, acting componentwise, and identifies the image:
+an orthogonal transformation of $`\operatorname{prod}(Q_1, Q_2)` is such an orthogonal sum exactly
+when it maps each summand into itself. No finiteness is needed for this, since a linear automorphism
+of $`M_1 \times M_2` preserving both summands is automatically a product of automorphisms of the
+summands. For finite free modules the determinant of an orthogonal sum is the product of the
+determinants, so the embedding restricts to the special orthogonal groups. Concatenating orthogonal
+families of the two summands gives an orthogonal family of the orthogonal sum.
 
 ## Main definitions
 
-* `QuadraticMap.prodLinear`: the orthogonal product `(Q₁, Q₂) ↦ Q₁.prod Q₂`, as a linear map.
-* `QuadraticMap.Isometry.prodMap`: the product `f₁.prodMap f₂` of two quadratic isometries.
-* `QuadraticMap.IsometryEquiv.prodAssoc`: `LinearEquiv.prodAssoc` is isometric.
-* `QuadraticMap.IsometryEquiv.prodLeftComm`: exchanging the first two factors of
-  `Q₁ ⊕ (Q₂ ⊕ Q₃)` is isometric.
-* `QuadraticMap.IsometryEquiv.uniqueProd` and `QuadraticMap.IsometryEquiv.prodUnique`:
-  `LinearEquiv.uniqueProd` and `LinearEquiv.prodUnique` are isometric.
-* `QuadraticMap.IsometryEquiv.consPi`: `Fin.consLinearEquiv` is isometric.
-* `QuadraticMap.IsometryEquiv.piCongrLeft`: `LinearEquiv.piCongrLeft` is isometric.
-* `QuadraticMap.IsometryEquiv.piCongr`, `QuadraticMap.IsometryEquiv.piCongr'`: transporting an
-  orthogonal sum along an equivalence of index types and summandwise isometries.
-* `QuadraticMap.IsometryEquiv.piSubtype`: deleting the summands of an orthogonal sum that are
-  carried by trivial modules is isometric.
-* `QuadraticMap.IsometryEquiv.prodRestrictOfIsCompl`: a direct sum of two polar-orthogonal
+* {forward}`QuadraticMap.prodLinear`: the orthogonal product
+  $`(Q_1, Q_2) \mapsto \operatorname{prod}(Q_1, Q_2)`, as a linear map.
+* {forward}`QuadraticMap.Isometry.prodMap`: the product $`\operatorname{prodMap}(f_1, f_2)` of two
+  quadratic isometries.
+* {forward}`QuadraticMap.IsometryEquiv.prodAssoc`: {name}`LinearEquiv.prodAssoc` is isometric.
+* {forward}`QuadraticMap.IsometryEquiv.prodLeftComm`: exchanging the first two factors of
+  $`Q_1 \oplus (Q_2 \oplus Q_3)` is isometric.
+* {forward}`QuadraticMap.IsometryEquiv.uniqueProd` and
+  {forward}`QuadraticMap.IsometryEquiv.prodUnique`: {name}`LinearEquiv.uniqueProd` and
+  {name}`LinearEquiv.prodUnique` are isometric.
+* {forward}`QuadraticMap.IsometryEquiv.consPi`: {name}`Fin.consLinearEquiv` is isometric.
+* {forward}`QuadraticMap.IsometryEquiv.piCongrLeft`: {name}`LinearEquiv.piCongrLeft` is isometric.
+* {forward}`QuadraticMap.IsometryEquiv.piCongr`, {forward}`QuadraticMap.IsometryEquiv.piCongr'`:
+  transporting an orthogonal sum along an equivalence of index types and summandwise isometries.
+* {forward}`QuadraticMap.IsometryEquiv.piSubtype`: deleting the summands of an orthogonal sum that
+  are carried by trivial modules is isometric.
+* {forward}`QuadraticMap.IsometryEquiv.prodRestrictOfIsCompl`: a direct sum of two polar-orthogonal
   complementary subspaces is isometric to the original form.
-* `QuadraticMap.IsometryEquiv.prodRestrictOrthogonal`: the special case of a subspace and its
-  polar orthogonal complement.
-* `QuadraticMap.orthogonalGroupProd`: the orthogonal sum `O(Q₁) × O(Q₂) →* O(Q₁.prod Q₂)`.
-* `QuadraticMap.specialOrthogonalGroupProd`: its restriction
-  `SO(Q₁) × SO(Q₂) →* SO(Q₁.prod Q₂)`.
+* {forward}`QuadraticMap.IsometryEquiv.prodRestrictOrthogonal`: the special case of a subspace and
+  its polar orthogonal complement.
+* {forward}`QuadraticMap.orthogonalGroupProd`: the orthogonal sum a monoid homomorphism from
+  $`O(Q_1) \times O(Q_2)` to $`O(\operatorname{prod}(Q_1, Q_2))`.
+* {forward}`QuadraticMap.specialOrthogonalGroupProd`: its restriction
+  a monoid homomorphism from $`SO(Q_1) \times SO(Q_2)` to $`SO(\operatorname{prod}(Q_1, Q_2))`.
 
 ## Main results
 
-* `QuadraticMap.orthogonalGroupProd_injective` and
-  `QuadraticMap.specialOrthogonalGroupProd_injective`: both maps are injective.
-* `QuadraticMap.mem_range_orthogonalGroupProd_iff`: the image of `orthogonalGroupProd` is exactly
-  the subgroup of orthogonal transformations of `Q₁.prod Q₂` preserving both summands.
-* `QuadraticMap.mem_range_specialOrthogonalGroupProd_iff`: the image of
-  `specialOrthogonalGroupProd` consists of the special orthogonal transformations preserving both
-  summands whose two diagonal blocks have determinant one.
-* `QuadraticMap.det_orthogonalGroupProd`: the determinant of an orthogonal sum is the product of
-  the determinants.
+* {forward}`QuadraticMap.orthogonalGroupProd_injective` and
+  {forward}`QuadraticMap.specialOrthogonalGroupProd_injective`: both maps are injective.
+* {forward}`QuadraticMap.mem_range_orthogonalGroupProd_iff`: the image of
+  {forward (full := QuadraticMap.orthogonalGroupProd)}`orthogonalGroupProd` is exactly the subgroup
+  of orthogonal transformations of $`\operatorname{prod}(Q_1, Q_2)` preserving both summands.
+* {forward}`QuadraticMap.mem_range_specialOrthogonalGroupProd_iff`: the image of
+  {forward (full := QuadraticMap.specialOrthogonalGroupProd)}`specialOrthogonalGroupProd` consists
+  of the special orthogonal transformations preserving both summands whose two diagonal blocks have
+  determinant one.
+* {forward}`QuadraticMap.det_orthogonalGroupProd`: the determinant of an orthogonal sum is the
+  product of the determinants.
 * Naturality, left- and right-unit, associativity, and symmetry coherences of
-  `orthogonalGroupProd` and `specialOrthogonalGroupProd` under `IsometryEquiv.prod`,
-  `IsometryEquiv.uniqueProd`, `IsometryEquiv.prodUnique`, `IsometryEquiv.prodAssoc`, and
-  `IsometryEquiv.prodComm`.
-* `QuadraticMap.equivalent_pi_succ_prod`, `QuadraticMap.equivalent_pi_zero_prod`: splitting off
-  the first summand of an orthogonal sum indexed by `Fin (n + 1)`, and deleting an empty one, next
-  to a further orthogonal summand.
-* `QuadraticMap.isOrthoᵢ_associated_prod`: orthogonal families of the summands concatenate to an
-  orthogonal family of `Q₁.prod Q₂`.
-* `QuadraticMap.polar_pi_single_left`, `QuadraticMap.polar_pi_single_right`,
-  `QuadraticMap.nondegenerate_polarBilin_prod_iff`,
-  `QuadraticMap.nondegenerate_polarBilin_pi_iff`: single-summand polarization and nondegeneracy of
-  the polar form of an orthogonal product or finite orthogonal sum.
+  {forward (full := QuadraticMap.orthogonalGroupProd)}`orthogonalGroupProd` and
+  {forward (full := QuadraticMap.specialOrthogonalGroupProd)}`specialOrthogonalGroupProd` under
+  {name (full := QuadraticMap.IsometryEquiv.prod)}`IsometryEquiv.prod`,
+  {forward (full := QuadraticMap.IsometryEquiv.uniqueProd)}`IsometryEquiv.uniqueProd`,
+  {forward (full := QuadraticMap.IsometryEquiv.prodUnique)}`IsometryEquiv.prodUnique`,
+  {forward (full := QuadraticMap.IsometryEquiv.prodAssoc)}`IsometryEquiv.prodAssoc`, and
+  {name (full := QuadraticMap.IsometryEquiv.prodComm)}`IsometryEquiv.prodComm`.
+* {forward}`QuadraticMap.equivalent_pi_succ_prod`, {forward}`QuadraticMap.equivalent_pi_zero_prod`:
+  splitting off the first summand of an orthogonal sum indexed by {forward_lean}`Fin (n + 1)`, and
+  deleting an empty one, next to a further orthogonal summand.
+* {forward}`QuadraticMap.isOrthoᵢ_associated_prod`: orthogonal families of the summands concatenate
+  to an orthogonal family of $`\operatorname{prod}(Q_1, Q_2)`.
+* {forward}`QuadraticMap.polar_pi_single_left`, {forward}`QuadraticMap.polar_pi_single_right`,
+  {forward}`QuadraticMap.nondegenerate_polarBilin_prod_iff`,
+  {forward}`QuadraticMap.nondegenerate_polarBilin_pi_iff`: single-summand polarization and
+  nondegeneracy of the polar form of an orthogonal product or finite orthogonal sum.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43.
 -/
 
 public section
@@ -121,7 +135,8 @@ section Linear
 variable (R M₁ M₂ P : Type*) [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂]
   [AddCommMonoid P] [Module R M₁] [Module R M₂] [Module R P]
 
-/-- The orthogonal product `(Q₁, Q₂) ↦ Q₁.prod Q₂` of quadratic maps, as a linear map. -/
+/-- The orthogonal product $`(Q_1, Q_2) \mapsto \operatorname{prod}(Q_1, Q_2)` of quadratic maps, as
+a linear map. -/
 def prodLinear : QuadraticMap R M₁ P × QuadraticMap R M₂ P →ₗ[R] QuadraticMap R (M₁ × M₂) P where
   toFun Q := Q.1.prod Q.2
   map_add' _ _ := by
@@ -134,7 +149,7 @@ def prodLinear : QuadraticMap R M₁ P × QuadraticMap R M₂ P →ₗ[R] Quadra
 
 variable {R M₁ M₂ P}
 
-/-- Unfolding `QuadraticMap.prodLinear`. -/
+/-- Unfolding {name}`QuadraticMap.prodLinear`. -/
 @[simp]
 theorem prodLinear_apply (Q : QuadraticMap R M₁ P × QuadraticMap R M₂ P) :
     prodLinear R M₁ M₂ P Q = Q.1.prod Q.2 :=
@@ -171,8 +186,8 @@ theorem prod_ne_zero_right {Q₁ : QuadraticMap R M₁ P} {Q₂ : QuadraticMap R
   fun h' ↦ h (prod_eq_zero_iff.mp h').2
 
 /-- The orthogonal products of members of two submodules of quadratic maps are the span of the
-orthogonal products `Q ⊕ 0` and `0 ⊕ Q'` with `Q` and `Q'` in the respective submodules: this is
-the image of their product submodule under `QuadraticMap.prodLinear`. -/
+orthogonal products $`Q \oplus 0` and $`0 \oplus Q'` with {lean}`Q` and $`Q'` in the respective
+submodules: this is the image of their product submodule under {name}`QuadraticMap.prodLinear`. -/
 theorem mem_span_range_sumElim_prod_iff {ι κ : Type*} {Q₁ : ι → QuadraticMap R M₁ P}
     {Q₂ : κ → QuadraticMap R M₂ P} {Q : QuadraticMap R (M₁ × M₂) P} :
     Q ∈ Submodule.span R (Set.range
@@ -197,8 +212,8 @@ section SumElim
 
 variable {ι κ : Type*} {Q₁ : ι → QuadraticMap R M₁ P} {Q₂ : κ → QuadraticMap R M₂ P}
 
-/-- `Q ⊕ 0` lies in the span of the orthogonal products `Q₁ i ⊕ 0` and `0 ⊕ Q₂ j` exactly when
-`Q` lies in the span of the `Q₁ i`. -/
+/-- $`Q \oplus 0` lies in the span of the orthogonal products $`Q_1 i \oplus 0` and
+$`0 \oplus Q_2 j` exactly when {lean}`Q` lies in the span of the $`Q_1 i`. -/
 theorem prod_zero_mem_span_range_sumElim_prod_iff {Q : QuadraticMap R M₁ P} :
     Q.prod 0 ∈ Submodule.span R (Set.range
         (Sum.elim (fun i ↦ (Q₁ i).prod 0) fun j ↦ (0 : QuadraticMap R M₁ P).prod (Q₂ j))) ↔
@@ -206,8 +221,8 @@ theorem prod_zero_mem_span_range_sumElim_prod_iff {Q : QuadraticMap R M₁ P} :
   rw [mem_span_range_sumElim_prod_iff]
   refine ⟨fun ⟨_, h₁, _, _, h⟩ ↦ (prod_inj.1 h).1 ▸ h₁, fun h ↦ ⟨Q, h, 0, zero_mem _, rfl⟩⟩
 
-/-- `0 ⊕ Q` lies in the span of the orthogonal products `Q₁ i ⊕ 0` and `0 ⊕ Q₂ j` exactly when
-`Q` lies in the span of the `Q₂ j`. -/
+/-- $`0 \oplus Q` lies in the span of the orthogonal products $`Q_1 i \oplus 0` and
+$`0 \oplus Q_2 j` exactly when {lean}`Q` lies in the span of the $`Q_2 j`. -/
 theorem zero_prod_mem_span_range_sumElim_prod_iff {Q : QuadraticMap R M₂ P} :
     (0 : QuadraticMap R M₁ P).prod Q ∈ Submodule.span R (Set.range
         (Sum.elim (fun i ↦ (Q₁ i).prod 0) fun j ↦ (0 : QuadraticMap R M₁ P).prod (Q₂ j))) ↔
@@ -222,14 +237,14 @@ end Linear
 variable {R M₁ M₂ M₃ P : Type*} [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂]
   [AddCommMonoid M₃] [AddCommMonoid P] [Module R M₁] [Module R M₂] [Module R M₃] [Module R P]
 
-/-- `LinearEquiv.prodAssoc` is isometric. -/
+/-- {name}`LinearEquiv.prodAssoc` is isometric. -/
 def IsometryEquiv.prodAssoc (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P)
     (Q₃ : QuadraticMap R M₃ P) :
     ((Q₁.prod Q₂).prod Q₃).IsometryEquiv (Q₁.prod (Q₂.prod Q₃)) where
   toLinearEquiv := LinearEquiv.prodAssoc R M₁ M₂ M₃
   map_app' _ := by simp [add_assoc]
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.prodAssoc`. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.prodAssoc`. -/
 @[simp]
 theorem IsometryEquiv.prodAssoc_apply (Q₁ : QuadraticMap R M₁ P)
     (Q₂ : QuadraticMap R M₂ P) (Q₃ : QuadraticMap R M₃ P) (m : (M₁ × M₂) × M₃) :
@@ -238,7 +253,7 @@ theorem IsometryEquiv.prodAssoc_apply (Q₁ : QuadraticMap R M₁ P)
   change LinearEquiv.prodAssoc R M₁ M₂ M₃ m = _
   exact Equiv.prodAssoc_apply M₁ M₂ M₃ m
 
-/-- The inverse map of `QuadraticMap.IsometryEquiv.prodAssoc`. -/
+/-- The inverse map of {name}`QuadraticMap.IsometryEquiv.prodAssoc`. -/
 @[simp]
 theorem IsometryEquiv.prodAssoc_symm_apply (Q₁ : QuadraticMap R M₁ P)
     (Q₂ : QuadraticMap R M₂ P) (Q₃ : QuadraticMap R M₃ P) (m : M₁ × M₂ × M₃) :
@@ -247,15 +262,15 @@ theorem IsometryEquiv.prodAssoc_symm_apply (Q₁ : QuadraticMap R M₁ P)
     (IsometryEquiv.prodAssoc_apply Q₁ Q₂ Q₃ ((m.1, m.2.1), m.2.2)).symm
 
 /-- Exchanging the first two factors of an iterated orthogonal product is isometric:
-`Q₁ ⊕ (Q₂ ⊕ Q₃) ≅ Q₂ ⊕ (Q₁ ⊕ Q₃)`. It lets a summand be moved past others to its place in an
-orthogonal sum. -/
+$`Q_1 \oplus (Q_2 \oplus Q_3) \cong Q_2 \oplus (Q_1 \oplus Q_3)`. It lets a summand be moved past
+others to its place in an orthogonal sum. -/
 def IsometryEquiv.prodLeftComm (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P)
     (Q₃ : QuadraticMap R M₃ P) :
     (Q₁.prod (Q₂.prod Q₃)).IsometryEquiv (Q₂.prod (Q₁.prod Q₃)) :=
   (prodAssoc Q₁ Q₂ Q₃).symm.trans
     (((prodComm Q₁ Q₂).prod (IsometryEquiv.refl Q₃)).trans (prodAssoc Q₂ Q₁ Q₃))
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.prodLeftComm`. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.prodLeftComm`. -/
 @[simp]
 theorem IsometryEquiv.prodLeftComm_apply (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P)
     (Q₃ : QuadraticMap R M₃ P) (m : M₁ × M₂ × M₃) :
@@ -264,14 +279,14 @@ theorem IsometryEquiv.prodLeftComm_apply (Q₁ : QuadraticMap R M₁ P) (Q₂ : 
   -- composite reassociate and swap `m` to `((m.2.1, m.1), m.2.2)` by unfolding.
   prodAssoc_apply Q₂ Q₁ Q₃ ((m.2.1, m.1), m.2.2)
 
-/-- `LinearEquiv.uniqueProd` is isometric: a factor carried by a trivial module may be deleted
+/-- {name}`LinearEquiv.uniqueProd` is isometric: a factor carried by a trivial module may be deleted
 from an orthogonal product. -/
 def IsometryEquiv.uniqueProd [Unique M₁] (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P) :
     (Q₁.prod Q₂).IsometryEquiv Q₂ where
   toLinearEquiv := LinearEquiv.uniqueProd
   map_app' m := by simp [Subsingleton.elim m.1 0]
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.uniqueProd`. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.uniqueProd`. -/
 @[simp]
 theorem IsometryEquiv.uniqueProd_apply [Unique M₁] (Q₁ : QuadraticMap R M₁ P)
     (Q₂ : QuadraticMap R M₂ P) (m : M₁ × M₂) :
@@ -280,7 +295,7 @@ theorem IsometryEquiv.uniqueProd_apply [Unique M₁] (Q₁ : QuadraticMap R M₁
   change LinearEquiv.uniqueProd (R := R) (M := M₂) (M₂ := M₁) m = _
   exact LinearEquiv.uniqueProd_apply m
 
-/-- The inverse map of `QuadraticMap.IsometryEquiv.uniqueProd`. -/
+/-- The inverse map of {name}`QuadraticMap.IsometryEquiv.uniqueProd`. -/
 @[simp]
 theorem IsometryEquiv.uniqueProd_symm_apply [Unique M₁] (Q₁ : QuadraticMap R M₁ P)
     (Q₂ : QuadraticMap R M₂ P) (m : M₂) :
@@ -288,14 +303,14 @@ theorem IsometryEquiv.uniqueProd_symm_apply [Unique M₁] (Q₁ : QuadraticMap R
   (IsometryEquiv.uniqueProd Q₁ Q₂).symm_apply_eq.mpr
     (IsometryEquiv.uniqueProd_apply Q₁ Q₂ (default, m)).symm
 
-/-- `LinearEquiv.prodUnique` is isometric: a right factor carried by a trivial module may be
+/-- {name}`LinearEquiv.prodUnique` is isometric: a right factor carried by a trivial module may be
 deleted from an orthogonal product. -/
 def IsometryEquiv.prodUnique [Unique M₂] (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P) :
     (Q₁.prod Q₂).IsometryEquiv Q₁ where
   toLinearEquiv := LinearEquiv.prodUnique
   map_app' m := by simp [Subsingleton.elim m.2 0]
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.prodUnique`. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.prodUnique`. -/
 @[simp]
 theorem IsometryEquiv.prodUnique_apply [Unique M₂] (Q₁ : QuadraticMap R M₁ P)
     (Q₂ : QuadraticMap R M₂ P) (m : M₁ × M₂) :
@@ -304,7 +319,7 @@ theorem IsometryEquiv.prodUnique_apply [Unique M₂] (Q₁ : QuadraticMap R M₁
   change LinearEquiv.prodUnique (R := R) (M := M₁) (M₂ := M₂) m = _
   exact LinearEquiv.prodUnique_apply m
 
-/-- The inverse map of `QuadraticMap.IsometryEquiv.prodUnique`. -/
+/-- The inverse map of {name}`QuadraticMap.IsometryEquiv.prodUnique`. -/
 @[simp]
 theorem IsometryEquiv.prodUnique_symm_apply [Unique M₂] (Q₁ : QuadraticMap R M₁ P)
     (Q₂ : QuadraticMap R M₂ P) (m : M₁) :
@@ -322,7 +337,8 @@ def Isometry.prodMap {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddCommMonoid N�
   toLinearMap := f₁.toLinearMap.prodMap f₂.toLinearMap
   map_app' x := by simp
 
-/-- Evaluating `QuadraticMap.Isometry.prodMap` applies the two factor isometries componentwise. -/
+/-- Evaluating {name}`QuadraticMap.Isometry.prodMap` applies the two factor isometries
+componentwise. -/
 @[simp]
 theorem Isometry.prodMap_apply {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddCommMonoid N₂]
     [Module R N₁] [Module R N₂] {Q₁ : QuadraticMap R M₁ P} {Q₂ : QuadraticMap R M₂ P}
@@ -331,8 +347,8 @@ theorem Isometry.prodMap_apply {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddComm
     f₁.prodMap f₂ x = (f₁ x.1, f₂ x.2) :=
   (rfl)
 
-/-- Composing `QuadraticMap.Isometry.prodMap` with the left summand inclusion factors through the
-left isometry. -/
+/-- Composing {name}`QuadraticMap.Isometry.prodMap` with the left summand inclusion factors through
+the left isometry. -/
 @[simp]
 theorem Isometry.prodMap_comp_inl {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddCommMonoid N₂]
     [Module R N₁] [Module R N₂] {Q₁ : QuadraticMap R M₁ P} {Q₂ : QuadraticMap R M₂ P}
@@ -341,8 +357,8 @@ theorem Isometry.prodMap_comp_inl {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddC
     (f₁.prodMap f₂).comp (Isometry.inl Q₁ Q₂) = (Isometry.inl Q₁' Q₂').comp f₁ :=
   Isometry.ext fun _ ↦ by simp
 
-/-- Composing `QuadraticMap.Isometry.prodMap` with the right summand inclusion factors through the
-right isometry. -/
+/-- Composing {name}`QuadraticMap.Isometry.prodMap` with the right summand inclusion factors through
+the right isometry. -/
 @[simp]
 theorem Isometry.prodMap_comp_inr {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddCommMonoid N₂]
     [Module R N₁] [Module R N₂] {Q₁ : QuadraticMap R M₁ P} {Q₂ : QuadraticMap R M₂ P}
@@ -377,8 +393,9 @@ variable {N₁ N₂ : Type*} [AddCommMonoid N₁] [AddCommMonoid N₂] [Module R
   (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P) (Q₃ : QuadraticMap R N₁ P)
   (Q₄ : QuadraticMap R N₂ P)
 
-/-- `QuadraticMap.IsometryEquiv.prodProdProdComm` carries the first summand of
-`(Q₁ ⊕ Q₂) ⊕ (Q₃ ⊕ Q₄)` to the first summand of `(Q₁ ⊕ Q₃) ⊕ (Q₂ ⊕ Q₄)`. -/
+/-- {name}`QuadraticMap.IsometryEquiv.prodProdProdComm` carries the first summand of
+$`(Q_1 \oplus Q_2) \oplus (Q_3 \oplus Q_4)` to the first summand of
+$`(Q_1 \oplus Q_3) \oplus (Q_2 \oplus Q_4)`. -/
 @[simp]
 theorem IsometryEquiv.prodProdProdComm_comp_inl_comp_inl :
     (prodProdProdComm Q₁ Q₂ Q₃ Q₄).toIsometry.comp
@@ -386,8 +403,9 @@ theorem IsometryEquiv.prodProdProdComm_comp_inl_comp_inl :
       (Isometry.inl (Q₁.prod Q₃) (Q₂.prod Q₄)).comp (Isometry.inl Q₁ Q₃) :=
   Isometry.ext fun _ ↦ by simp
 
-/-- `QuadraticMap.IsometryEquiv.prodProdProdComm` carries the second summand of
-`(Q₁ ⊕ Q₂) ⊕ (Q₃ ⊕ Q₄)` to the third summand of `(Q₁ ⊕ Q₃) ⊕ (Q₂ ⊕ Q₄)`. -/
+/-- {name}`QuadraticMap.IsometryEquiv.prodProdProdComm` carries the second summand of
+$`(Q_1 \oplus Q_2) \oplus (Q_3 \oplus Q_4)` to the third summand of
+$`(Q_1 \oplus Q_3) \oplus (Q_2 \oplus Q_4)`. -/
 @[simp]
 theorem IsometryEquiv.prodProdProdComm_comp_inl_comp_inr :
     (prodProdProdComm Q₁ Q₂ Q₃ Q₄).toIsometry.comp
@@ -395,8 +413,9 @@ theorem IsometryEquiv.prodProdProdComm_comp_inl_comp_inr :
       (Isometry.inr (Q₁.prod Q₃) (Q₂.prod Q₄)).comp (Isometry.inl Q₂ Q₄) :=
   Isometry.ext fun _ ↦ by simp
 
-/-- `QuadraticMap.IsometryEquiv.prodProdProdComm` carries the third summand of
-`(Q₁ ⊕ Q₂) ⊕ (Q₃ ⊕ Q₄)` to the second summand of `(Q₁ ⊕ Q₃) ⊕ (Q₂ ⊕ Q₄)`. -/
+/-- {name}`QuadraticMap.IsometryEquiv.prodProdProdComm` carries the third summand of
+$`(Q_1 \oplus Q_2) \oplus (Q_3 \oplus Q_4)` to the second summand of
+$`(Q_1 \oplus Q_3) \oplus (Q_2 \oplus Q_4)`. -/
 @[simp]
 theorem IsometryEquiv.prodProdProdComm_comp_inr_comp_inl :
     (prodProdProdComm Q₁ Q₂ Q₃ Q₄).toIsometry.comp
@@ -404,8 +423,9 @@ theorem IsometryEquiv.prodProdProdComm_comp_inr_comp_inl :
       (Isometry.inl (Q₁.prod Q₃) (Q₂.prod Q₄)).comp (Isometry.inr Q₁ Q₃) :=
   Isometry.ext fun _ ↦ by simp
 
-/-- `QuadraticMap.IsometryEquiv.prodProdProdComm` carries the fourth summand of
-`(Q₁ ⊕ Q₂) ⊕ (Q₃ ⊕ Q₄)` to the fourth summand of `(Q₁ ⊕ Q₃) ⊕ (Q₂ ⊕ Q₄)`. -/
+/-- {name}`QuadraticMap.IsometryEquiv.prodProdProdComm` carries the fourth summand of
+$`(Q_1 \oplus Q_2) \oplus (Q_3 \oplus Q_4)` to the fourth summand of
+$`(Q_1 \oplus Q_3) \oplus (Q_2 \oplus Q_4)`. -/
 @[simp]
 theorem IsometryEquiv.prodProdProdComm_comp_inr_comp_inr :
     (prodProdProdComm Q₁ Q₂ Q₃ Q₄).toIsometry.comp
@@ -415,23 +435,23 @@ theorem IsometryEquiv.prodProdProdComm_comp_inr_comp_inr :
 
 end prodProdProdComm
 
-/-- `Fin.consLinearEquiv` is isometric: an orthogonal sum indexed by `Fin (n + 1)` is the orthogonal
-product of its first summand with the orthogonal sum of the remaining ones. -/
+/-- {name}`Fin.consLinearEquiv` is isometric: an orthogonal sum indexed by {lean}`Fin (n + 1)` is
+the orthogonal product of its first summand with the orthogonal sum of the remaining ones. -/
 def IsometryEquiv.consPi {n : ℕ} {M : Fin (n + 1) → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P) :
     ((Q 0).prod (QuadraticMap.pi fun i : Fin n ↦ Q i.succ)).IsometryEquiv (QuadraticMap.pi Q) where
   toLinearEquiv := Fin.consLinearEquiv R M
   map_app' x := by simp [Fin.sum_univ_succ]
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.consPi`. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.consPi`. -/
 @[simp]
 theorem IsometryEquiv.consPi_apply {n : ℕ} {M : Fin (n + 1) → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P) (x : M 0) (y : ∀ i : Fin n, M i.succ) :
     IsometryEquiv.consPi Q (x, y) = Fin.cons x y :=
   (rfl)
 
-/-- Splitting off the first summand of an orthogonal sum indexed by `Fin (n + 1)` that sits next to
-a further summand `A`. -/
+/-- Splitting off the first summand of an orthogonal sum indexed by {lean}`Fin (n + 1)` that sits
+next to a further summand {lean}`A`. -/
 theorem equivalent_pi_succ_prod {n : ℕ} {M : Fin (n + 1) → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P) (A : QuadraticMap R M₁ P) :
     ((QuadraticMap.pi Q).prod A).Equivalent
@@ -439,7 +459,7 @@ theorem equivalent_pi_succ_prod {n : ℕ} {M : Fin (n + 1) → Type*} [∀ i, Ad
   ⟨((IsometryEquiv.consPi Q).symm.prod (IsometryEquiv.refl A)).trans
     (IsometryEquiv.prodAssoc _ _ _)⟩
 
-/-- An empty orthogonal sum indexed by `Fin 0` may be deleted from an orthogonal product. -/
+/-- An empty orthogonal sum indexed by {lean}`Fin 0` may be deleted from an orthogonal product. -/
 theorem equivalent_pi_zero_prod {M : Fin 0 → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P) (A : QuadraticMap R M₁ P) :
     ((QuadraticMap.pi Q).prod A).Equivalent A :=
@@ -456,8 +476,8 @@ theorem IsometryEquiv.pi_apply {ι : Type*} [Fintype ι] {M N : ι → Type*}
   rw [← IsometryEquiv.coe_toLinearEquiv, IsometryEquiv.pi_toLinearEquiv,
     LinearEquiv.piCongrRight_apply, IsometryEquiv.coe_toLinearEquiv]
 
-/-- `LinearEquiv.piCongrLeft` is isometric: reindexing an orthogonal sum along an equivalence of
-its finite index types does not change it. -/
+/-- {name}`LinearEquiv.piCongrLeft` is isometric: reindexing an orthogonal sum along an equivalence
+of its finite index types does not change it. -/
 def IsometryEquiv.piCongrLeft {ι ι' : Type*} [Fintype ι] [Fintype ι'] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P)
     (e : ι' ≃ ι) :
@@ -468,7 +488,8 @@ def IsometryEquiv.piCongrLeft {ι ι' : Type*} [Fintype ι] [Fintype ι'] {M : �
     exact (Fintype.sum_equiv e (fun i' ↦ Q (e i') (x i')) _ fun i' ↦
       congrArg (Q (e i')) (Equiv.piCongrLeft_apply_apply M e x i').symm).symm
 
-/-- Reindexing an orthogonal sum has `LinearEquiv.piCongrLeft` as its underlying linear map. -/
+/-- Reindexing an orthogonal sum has {name}`LinearEquiv.piCongrLeft` as its underlying linear map.
+-/
 @[simp]
 theorem IsometryEquiv.toLinearEquiv_piCongrLeft {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
@@ -476,7 +497,7 @@ theorem IsometryEquiv.toLinearEquiv_piCongrLeft {ι ι' : Type*} [Fintype ι] [F
     (IsometryEquiv.piCongrLeft Q e).toLinearEquiv = LinearEquiv.piCongrLeft R M e :=
   (rfl)
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.piCongrLeft` at a reindexed coordinate. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.piCongrLeft` at a reindexed coordinate. -/
 @[simp]
 theorem IsometryEquiv.piCongrLeft_apply_apply {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
@@ -484,7 +505,8 @@ theorem IsometryEquiv.piCongrLeft_apply_apply {ι ι' : Type*} [Fintype ι] [Fin
     IsometryEquiv.piCongrLeft Q e x (e i') = x i' :=
   Equiv.piCongrLeft_apply_apply M e x i'
 
-/-- The inverse map of `QuadraticMap.IsometryEquiv.piCongrLeft` reads a reindexed coordinate. -/
+/-- The inverse map of {name}`QuadraticMap.IsometryEquiv.piCongrLeft` reads a reindexed coordinate.
+-/
 @[simp]
 theorem IsometryEquiv.piCongrLeft_symm_apply {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
@@ -501,14 +523,15 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {M : ι → Type*} {N : κ �
   {Q₁ : ∀ i, QuadraticMap R (M i) P} {Q₂ : ∀ k, QuadraticMap R (N k) P}
 
 /-- Transporting an orthogonal sum along an equivalence of finite index types and summandwise
-isometries: `e : ι ≃ κ` and `f i : Q₁ i ≅ Q₂ (e i)` induce an isometry
-`QuadraticMap.pi Q₁ ≅ QuadraticMap.pi Q₂` moving summand `i` to `e i` through `f i`, the
-quadratic-map counterpart of `Equiv.piCongr`. -/
+isometries: $`e : \iota \simeq \kappa` and {lean}`fun i ↦ (f i : (Q₁ i).IsometryEquiv (Q₂ (e i)))`
+induce an isometry {lean}`(QuadraticMap.pi Q₁).IsometryEquiv (QuadraticMap.pi Q₂)` moving summand
+$`i` to $`e(i)` through $`f(i)`, the quadratic-map counterpart of {name}`Equiv.piCongr`. -/
 def IsometryEquiv.piCongr (e : ι ≃ κ) (f : ∀ i, (Q₁ i).IsometryEquiv (Q₂ (e i))) :
     (QuadraticMap.pi Q₁).IsometryEquiv (QuadraticMap.pi Q₂) :=
   (IsometryEquiv.pi f).trans (IsometryEquiv.piCongrLeft Q₂ e)
 
-/-- `QuadraticMap.IsometryEquiv.piCongr` places `f i (x i)` in coordinate `e i`. -/
+/-- {name}`QuadraticMap.IsometryEquiv.piCongr` places {lean}`f i (x i)` in coordinate {lean}`e i`.
+-/
 @[simp]
 theorem IsometryEquiv.piCongr_apply_apply (e : ι ≃ κ)
     (f : ∀ i, (Q₁ i).IsometryEquiv (Q₂ (e i))) (x : ∀ i, M i) (i : ι) :
@@ -516,8 +539,8 @@ theorem IsometryEquiv.piCongr_apply_apply (e : ι ≃ κ)
   rw [piCongr, IsometryEquiv.trans_apply, IsometryEquiv.piCongrLeft_apply_apply]
   exact LinearEquiv.piCongrRight_apply (fun j ↦ (f j : M j ≃ₗ[R] N (e j))) x i
 
-/-- The inverse of `QuadraticMap.IsometryEquiv.piCongr` reads coordinate `e i` through
-`(f i).symm`. -/
+/-- The inverse of {name}`QuadraticMap.IsometryEquiv.piCongr` reads coordinate {lean}`e i` through
+{lean}`(f i).symm`. -/
 @[simp]
 theorem IsometryEquiv.piCongr_symm_apply (e : ι ≃ κ)
     (f : ∀ i, (Q₁ i).IsometryEquiv (Q₂ (e i))) (y : ∀ k, N k) (i : ι) :
@@ -526,7 +549,7 @@ theorem IsometryEquiv.piCongr_symm_apply (e : ι ≃ κ)
     (piCongr_apply_apply e f ((IsometryEquiv.piCongr e f).symm y) i).symm.trans <|
       congrFun (IsometryEquiv.apply_symm_apply (IsometryEquiv.piCongr e f) y) (e i)
 
-/-- `QuadraticMap.IsometryEquiv.piCongr` along the identity equivalence and identity summand
+/-- {name}`QuadraticMap.IsometryEquiv.piCongr` along the identity equivalence and identity summand
 isometries is the identity. -/
 @[simp]
 theorem IsometryEquiv.piCongr_refl :
@@ -535,8 +558,8 @@ theorem IsometryEquiv.piCongr_refl :
   refine DFunLike.ext _ _ fun x ↦ funext fun i ↦ ?_
   exact piCongr_apply_apply (Equiv.refl ι) _ x i
 
-/-- Composing two `QuadraticMap.IsometryEquiv.piCongr` maps composes the index equivalences and
-summand isometries. -/
+/-- Composing two {name}`QuadraticMap.IsometryEquiv.piCongr` maps composes the index equivalences
+and summand isometries. -/
 @[simp]
 theorem IsometryEquiv.piCongr_trans {μ : Type*} [Fintype μ] {K : μ → Type*}
     [∀ m, AddCommMonoid (K m)] [∀ m, Module R (K m)] {Q₃ : ∀ m, QuadraticMap R (K m) P}
@@ -552,44 +575,46 @@ theorem IsometryEquiv.piCongr_trans {μ : Type*} [Fintype μ] {K : μ → Type*}
       (piCongr_apply_apply (e.trans e') (fun j ↦ (f j).trans (g (e j))) x i).symm)
 
 /-- Transporting an orthogonal sum with summandwise isometries indexed by the target: given
-`e : ι ≃ κ` and `f k : Q₁ (e.symm k) ≅ Q₂ k`, this is the isometry
-`QuadraticMap.pi Q₁ ≅ QuadraticMap.pi Q₂` whose `k`-th coordinate is `f k (x (e.symm k))`, the
-quadratic-map counterpart of `Equiv.piCongr'`. -/
+$`e : \iota \simeq \kappa` and {lean}`fun k ↦ (f k : (Q₁ (e.symm k)).IsometryEquiv (Q₂ k))`, this is
+the isometry {lean}`(QuadraticMap.pi Q₁).IsometryEquiv (QuadraticMap.pi Q₂)` whose $`k`-th
+coordinate is $`f(k)(x(e^{-1}(k)))`, the quadratic-map counterpart of {name}`Equiv.piCongr'`. -/
 def IsometryEquiv.piCongr' (e : ι ≃ κ) (f : ∀ k, (Q₁ (e.symm k)).IsometryEquiv (Q₂ k)) :
     (QuadraticMap.pi Q₁).IsometryEquiv (QuadraticMap.pi Q₂) :=
   (IsometryEquiv.piCongr e.symm fun k ↦ (f k).symm).symm
 
-/-- `QuadraticMap.IsometryEquiv.piCongr'` evaluates at coordinate `k` by applying `f k` to
-coordinate `e.symm k`. -/
+/-- {name}`QuadraticMap.IsometryEquiv.piCongr'` evaluates at coordinate {lean}`k` by applying
+{lean}`f k` to coordinate {lean}`e.symm k`. -/
 @[simp]
 theorem IsometryEquiv.piCongr'_apply (e : ι ≃ κ)
     (f : ∀ k, (Q₁ (e.symm k)).IsometryEquiv (Q₂ k)) (x : ∀ i, M i) (k : κ) :
     IsometryEquiv.piCongr' e f x k = f k (x (e.symm k)) :=
   piCongr_symm_apply e.symm (fun j ↦ (f j).symm) x k
 
-/-- The inverse of `QuadraticMap.IsometryEquiv.piCongr'` is `piCongr` along `e.symm` with inverted
+/-- The inverse of {name}`QuadraticMap.IsometryEquiv.piCongr'` is
+{name (full := QuadraticMap.IsometryEquiv.piCongr)}`piCongr` along {lean}`e.symm` with inverted
 summand isometries. -/
 theorem IsometryEquiv.piCongr'_symm (e : ι ≃ κ)
     (f : ∀ k, (Q₁ (e.symm k)).IsometryEquiv (Q₂ k)) :
     (IsometryEquiv.piCongr' e f).symm = IsometryEquiv.piCongr e.symm fun k ↦ (f k).symm :=
   DFunLike.ext _ _ fun _ ↦ rfl
 
-/-- The inverse of `QuadraticMap.IsometryEquiv.piCongr'` evaluates at `e.symm k` by applying
-`(f k).symm` to coordinate `k`. -/
+/-- The inverse of {name}`QuadraticMap.IsometryEquiv.piCongr'` evaluates at {lean}`e.symm k` by
+applying {lean}`(f k).symm` to coordinate {lean}`k`. -/
 @[simp]
 theorem IsometryEquiv.piCongr'_symm_apply_symm_apply (e : ι ≃ κ)
     (f : ∀ k, (Q₁ (e.symm k)).IsometryEquiv (Q₂ k)) (y : ∀ k, N k) (k : κ) :
     (IsometryEquiv.piCongr' e f).symm y (e.symm k) = (f k).symm (y k) := by
   rw [piCongr'_symm, piCongr_apply_apply]
 
-/-- The inverse of `QuadraticMap.IsometryEquiv.piCongr` is `piCongr'` along `e.symm` with inverted
+/-- The inverse of {name}`QuadraticMap.IsometryEquiv.piCongr` is
+{name (full := QuadraticMap.IsometryEquiv.piCongr')}`piCongr'` along {lean}`e.symm` with inverted
 summand isometries. -/
 theorem IsometryEquiv.piCongr_symm (e : ι ≃ κ) (f : ∀ i, (Q₁ i).IsometryEquiv (Q₂ (e i))) :
     (IsometryEquiv.piCongr e f).symm = IsometryEquiv.piCongr' e.symm fun i ↦ (f i).symm :=
   DFunLike.ext _ _ fun y ↦ funext fun i ↦
     (piCongr_symm_apply e f y i).trans (piCongr'_apply e.symm (fun j ↦ (f j).symm) y i).symm
 
-/-- `QuadraticMap.IsometryEquiv.piCongr'` along the identity equivalence and identity summand
+/-- {name}`QuadraticMap.IsometryEquiv.piCongr'` along the identity equivalence and identity summand
 isometries is the identity. -/
 @[simp]
 theorem IsometryEquiv.piCongr'_refl :
@@ -598,8 +623,8 @@ theorem IsometryEquiv.piCongr'_refl :
   unfold IsometryEquiv.piCongr'
   exact congrArg IsometryEquiv.symm IsometryEquiv.piCongr_refl
 
-/-- Composing two `QuadraticMap.IsometryEquiv.piCongr'` maps composes the index equivalences and
-pulled-back summand isometries. -/
+/-- Composing two {name}`QuadraticMap.IsometryEquiv.piCongr'` maps composes the index equivalences
+and pulled-back summand isometries. -/
 @[simp]
 theorem IsometryEquiv.piCongr'_trans {μ : Type*} [Fintype μ] {K : μ → Type*}
     [∀ m, AddCommMonoid (K m)] [∀ m, Module R (K m)] {Q₃ : ∀ m, QuadraticMap R (K m) P}
@@ -613,8 +638,8 @@ theorem IsometryEquiv.piCongr'_trans {μ : Type*} [Fintype μ] {K : μ → Type*
 
 end PiCongr
 
-/-- Restriction to the summands indexed by `{i // S i}` is isometric when every other summand is
-carried by a trivial module: such summands may be deleted from an orthogonal sum. -/
+/-- Restriction to the summands indexed by {lean}`{i // S i}` is isometric when every other summand
+is carried by a trivial module: such summands may be deleted from an orthogonal sum. -/
 def IsometryEquiv.piSubtype {ι : Type*} [Fintype ι] {M : ι → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P) (S : ι → Prop) [DecidablePred S]
     (hS : ∀ i, ¬S i → Subsingleton (M i)) :
@@ -636,7 +661,8 @@ def IsometryEquiv.piSubtype {ι : Type*} [Fintype ι] {M : ι → Type*} [∀ i,
     rw [QuadraticMap.pi_apply, QuadraticMap.pi_apply,
       ← Fintype.sum_subtype_add_sum_subtype S, hzero, add_zero]
 
-/-- The forward map of `QuadraticMap.IsometryEquiv.piSubtype` restricts to the retained summands. -/
+/-- The forward map of {name}`QuadraticMap.IsometryEquiv.piSubtype` restricts to the retained
+summands. -/
 @[simp]
 theorem IsometryEquiv.piSubtype_apply {ι : Type*} [Fintype ι] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P)
@@ -645,7 +671,7 @@ theorem IsometryEquiv.piSubtype_apply {ι : Type*} [Fintype ι] {M : ι → Type
     IsometryEquiv.piSubtype Q S hS x i = x i :=
   (rfl)
 
-/-- The inverse map of `QuadraticMap.IsometryEquiv.piSubtype` extends by zero. -/
+/-- The inverse map of {name}`QuadraticMap.IsometryEquiv.piSubtype` extends by zero. -/
 @[simp]
 theorem IsometryEquiv.piSubtype_symm_apply {ι : Type*} [Fintype ι] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P)
@@ -735,19 +761,20 @@ variable {R M₁ M₂ N : Type*} [CommSemiring R] [AddCommMonoid M₁] [Module R
   (Q₁ : QuadraticMap R M₁ N) (Q₂ : QuadraticMap R M₂ N)
 
 variable {Q₁ Q₂} in
-/-- The componentwise product of orthogonal transformations of `Q₁` and `Q₂` is an orthogonal
-transformation of their orthogonal sum `Q₁.prod Q₂`. -/
+/-- The componentwise product of orthogonal transformations of {lean}`Q₁` and {lean}`Q₂` is an
+orthogonal transformation of their orthogonal sum {lean}`Q₁.prod Q₂`. -/
 theorem prodCongr_mem_orthogonalGroup {f₁ : M₁ ≃ₗ[R] M₁} {f₂ : M₂ ≃ₗ[R] M₂}
     (hf₁ : f₁ ∈ orthogonalGroup Q₁) (hf₂ : f₂ ∈ orthogonalGroup Q₂) :
     f₁.prodCongr f₂ ∈ orthogonalGroup (Q₁.prod Q₂) := mem_orthogonalGroup_iff.mpr fun x ↦ by
   simp [map_app_of_mem_orthogonalGroup hf₁, map_app_of_mem_orthogonalGroup hf₂]
 
-/-- The orthogonal sum of orthogonal transformations: a pair `(f₁, f₂)` of orthogonal
-transformations of `Q₁` and `Q₂` acts on `M₁ × M₂` componentwise, preserving `Q₁.prod Q₂`.
+/-- The orthogonal sum of orthogonal transformations: a pair $`(f_1, f_2)` of orthogonal
+transformations of {lean}`Q₁` and {lean}`Q₂` acts on $`M_1 \times M_2` componentwise, preserving
+{lean}`Q₁.prod Q₂`.
 
-It is injective (`orthogonalGroupProd_injective`), and its image is exactly the subgroup of
-orthogonal transformations of `Q₁.prod Q₂` that preserve both summands
-(`mem_range_orthogonalGroupProd_iff`). -/
+It is injective ({forward}`orthogonalGroupProd_injective`), and its image is exactly the subgroup of
+orthogonal transformations of {lean}`Q₁.prod Q₂` that preserve both summands
+({forward}`mem_range_orthogonalGroupProd_iff`). -/
 def orthogonalGroupProd :
     orthogonalGroup Q₁ × orthogonalGroup Q₂ →* orthogonalGroup (Q₁.prod Q₂) where
   toFun f := ⟨(f.1 : M₁ ≃ₗ[R] M₁).prodCongr (f.2 : M₂ ≃ₗ[R] M₂),
@@ -762,7 +789,7 @@ theorem orthogonalGroupProd_apply (f : orthogonalGroup Q₁ × orthogonalGroup Q
       ((f.1 : M₁ ≃ₗ[R] M₁) x.1, (f.2 : M₂ ≃ₗ[R] M₂) x.2) :=
   (rfl)
 
-/-- The orthogonal transformation `orthogonalGroupProd Q₁ Q₂ f` is the product of the two
+/-- The orthogonal transformation {lean}`orthogonalGroupProd Q₁ Q₂ f` is the product of the two
 underlying linear automorphisms. -/
 theorem coe_orthogonalGroupProd (f : orthogonalGroup Q₁ × orthogonalGroup Q₂) :
     (orthogonalGroupProd Q₁ Q₂ f : (M₁ × M₂) ≃ₗ[R] M₁ × M₂) =
@@ -777,10 +804,10 @@ theorem orthogonalGroupProd_injective : Function.Injective (orthogonalGroupProd 
     rw [coe_orthogonalGroupProd, coe_orthogonalGroupProd, LinearEquiv.prodCongr_inj] at this
     exact Prod.ext (Subtype.ext this.1) (Subtype.ext this.2)
 
-/-- **The image of the orthogonal sum of orthogonal groups.** An orthogonal transformation `g` of
-`Q₁.prod Q₂` is an orthogonal sum `f₁ ⊕ f₂` of orthogonal transformations of `Q₁` and `Q₂`
-exactly when it preserves both summands, that is, maps `M₁ × 0` into `M₁ × 0` and `0 × M₂` into
-`0 × M₂`. -/
+/-- *The image of the orthogonal sum of orthogonal groups.* An orthogonal transformation {lean}`g`
+of {lean}`Q₁.prod Q₂` is an orthogonal sum $`f_1 \oplus f_2` of orthogonal transformations of
+{lean}`Q₁` and {lean}`Q₂` exactly when it preserves both summands, that is, maps $`M_1 \times 0`
+into $`M_1 \times 0` and $`0 \times M_2` into $`0 \times M_2`. -/
 theorem mem_range_orthogonalGroupProd_iff {g : orthogonalGroup (Q₁.prod Q₂)} :
     g ∈ (orthogonalGroupProd Q₁ Q₂).range ↔
       (∀ m₁, ((g : (M₁ × M₂) ≃ₗ[R] M₁ × M₂) (m₁, 0)).2 = 0) ∧
@@ -795,7 +822,7 @@ theorem mem_range_orthogonalGroupProd_iff {g : orthogonalGroup (Q₁.prod Q₂)}
     simpa [← he] using map_app_of_mem_orthogonalGroup g.property (0, m)
   exact ⟨(⟨e₁, he₁⟩, ⟨e₂, he₂⟩), Subtype.ext he⟩
 
-/-- `orthogonalGroupProd` is natural with respect to products of isometric equivalences. -/
+/-- {name}`orthogonalGroupProd` is natural with respect to products of isometric equivalences. -/
 @[simp]
 theorem orthogonalGroupCongr_prod_orthogonalGroupProd
     {M₁' M₂' : Type*} [AddCommMonoid M₁'] [Module R M₁'] [AddCommMonoid M₂'] [Module R M₂']
@@ -813,8 +840,8 @@ theorem orthogonalGroupCongr_prod_orthogonalGroupProd
     rwa [IsometryEquiv.prod_apply] at this
   simp [h]
 
-/-- Deleting a trivial left summand along `IsometryEquiv.uniqueProd` sends an orthogonal sum of
-orthogonal transformations to its second factor. -/
+/-- Deleting a trivial left summand along {name}`IsometryEquiv.uniqueProd` sends an orthogonal sum
+of orthogonal transformations to its second factor. -/
 @[simp]
 theorem orthogonalGroupCongr_uniqueProd_orthogonalGroupProd [Unique M₁]
     (f : orthogonalGroup Q₁ × orthogonalGroup Q₂) :
@@ -825,8 +852,8 @@ theorem orthogonalGroupCongr_uniqueProd_orthogonalGroupProd [Unique M₁]
   obtain ⟨x, rfl⟩ := (IsometryEquiv.uniqueProd Q₁ Q₂).toLinearEquiv.surjective m
   simp
 
-/-- Deleting a trivial right summand along `IsometryEquiv.prodUnique` sends an orthogonal sum of
-orthogonal transformations to its first factor. -/
+/-- Deleting a trivial right summand along {name}`IsometryEquiv.prodUnique` sends an orthogonal sum
+of orthogonal transformations to its first factor. -/
 @[simp]
 theorem orthogonalGroupCongr_prodUnique_orthogonalGroupProd [Unique M₂]
     (f : orthogonalGroup Q₁ × orthogonalGroup Q₂) :
@@ -837,7 +864,8 @@ theorem orthogonalGroupCongr_prodUnique_orthogonalGroupProd [Unique M₂]
   obtain ⟨x, rfl⟩ := (IsometryEquiv.prodUnique Q₁ Q₂).toLinearEquiv.surjective m
   simp
 
-/-- `orthogonalGroupProd` is associative up to transport along `IsometryEquiv.prodAssoc`. -/
+/-- {name}`orthogonalGroupProd` is associative up to transport along
+{name}`IsometryEquiv.prodAssoc`. -/
 @[simp]
 theorem orthogonalGroupCongr_prodAssoc_orthogonalGroupProd
     {M₃ : Type*} [AddCommMonoid M₃] [Module R M₃] (Q₃ : QuadraticMap R M₃ N)
@@ -851,8 +879,8 @@ theorem orthogonalGroupCongr_prodAssoc_orthogonalGroupProd
   obtain ⟨x, rfl⟩ := (IsometryEquiv.prodAssoc Q₁ Q₂ Q₃).toLinearEquiv.surjective m
   simp
 
-/-- Swapping the two summands along `IsometryEquiv.prodComm` swaps the two factors of
-`orthogonalGroupProd`. -/
+/-- Swapping the two summands along {name}`IsometryEquiv.prodComm` swaps the two factors of
+{name}`orthogonalGroupProd`. -/
 @[simp]
 theorem orthogonalGroupCongr_prodComm_orthogonalGroupProd
     (f : orthogonalGroup Q₁ × orthogonalGroup Q₂) :
@@ -897,8 +925,8 @@ def specialOrthogonalGroupProd :
   map_one' := by ext x <;> simp
   map_mul' f g := by ext x <;> simp
 
-/-- The special orthogonal transformation `specialOrthogonalGroupProd Q₁ Q₂ f` is the product of
-the two underlying linear automorphisms. -/
+/-- The special orthogonal transformation {lean}`specialOrthogonalGroupProd Q₁ Q₂ f` is the product
+of the two underlying linear automorphisms. -/
 theorem coe_specialOrthogonalGroupProd (f : specialOrthogonalGroup Q₁ × specialOrthogonalGroup Q₂) :
     (specialOrthogonalGroupProd Q₁ Q₂ f : (M₁ × M₂) ≃ₗ[R] M₁ × M₂) =
       (f.1 : M₁ ≃ₗ[R] M₁).prodCongr (f.2 : M₂ ≃ₗ[R] M₂) :=
@@ -934,11 +962,12 @@ theorem specialOrthogonalGroupProd_injective :
     LinearEquiv.prodCongr_inj] at this
   exact Prod.ext (Subtype.ext this.1) (Subtype.ext this.2)
 
-/-- **The image of the orthogonal sum of special orthogonal groups.** A special orthogonal
-transformation `g` of `Q₁.prod Q₂` is an orthogonal sum `f₁ ⊕ f₂` of special orthogonal
-transformations of `Q₁` and `Q₂` exactly when it preserves both summands and both of its diagonal
-blocks `M₁ → M₁` and `M₂ → M₂` have determinant one. Preserving the summands alone does not
-suffice, since `f₁ ⊕ f₂` with `det f₁ = det f₂ = -1` is special orthogonal. -/
+/-- *The image of the orthogonal sum of special orthogonal groups.* A special orthogonal
+transformation {lean}`g` of {lean}`Q₁.prod Q₂` is an orthogonal sum $`f_1 \oplus f_2` of special
+orthogonal transformations of {lean}`Q₁` and {lean}`Q₂` exactly when it preserves both summands and
+both of its diagonal blocks $`M_1 \to M_1` and $`M_2 \to M_2` have determinant one. Preserving the
+summands alone does not suffice, since $`f_1 \oplus f_2` with $`\det f_1 = \det f_2 = -1` is special
+orthogonal. -/
 theorem mem_range_specialOrthogonalGroupProd_iff {g : specialOrthogonalGroup (Q₁.prod Q₂)} :
     g ∈ (specialOrthogonalGroupProd Q₁ Q₂).range ↔
       (∀ m₁, ((g : (M₁ × M₂) ≃ₗ[R] M₁ × M₂) (m₁, 0)).2 = 0) ∧
@@ -969,7 +998,8 @@ theorem mem_range_specialOrthogonalGroupProd_iff {g : specialOrthogonalGroup (Q�
   exact ⟨(⟨f.1, mem_specialOrthogonalGroup_iff.mpr ⟨f.1.property, d₁⟩⟩,
     ⟨f.2, mem_specialOrthogonalGroup_iff.mpr ⟨f.2.property, d₂⟩⟩), Subtype.ext hg⟩
 
-/-- `specialOrthogonalGroupProd` is natural with respect to products of isometric equivalences. -/
+/-- {name}`specialOrthogonalGroupProd` is natural with respect to products of isometric
+equivalences. -/
 @[simp]
 theorem specialOrthogonalGroupCongr_prod_specialOrthogonalGroupProd
     {M₁' M₂' : Type*} [AddCommGroup M₁'] [Module R M₁'] [Module.Free R M₁'] [Module.Finite R M₁']
@@ -982,8 +1012,8 @@ theorem specialOrthogonalGroupCongr_prod_specialOrthogonalGroupProd
         (e₁.specialOrthogonalGroupCongr f.1, e₂.specialOrthogonalGroupCongr f.2) :=
   specialOrthogonalToOrthogonal_injective (by simp)
 
-/-- Deleting a trivial left summand along `IsometryEquiv.uniqueProd` sends an orthogonal sum of
-special orthogonal transformations to its second factor. -/
+/-- Deleting a trivial left summand along {name}`IsometryEquiv.uniqueProd` sends an orthogonal sum
+of special orthogonal transformations to its second factor. -/
 @[simp]
 theorem specialOrthogonalGroupCongr_uniqueProd_specialOrthogonalGroupProd [Unique M₁]
     (f : specialOrthogonalGroup Q₁ × specialOrthogonalGroup Q₂) :
@@ -992,8 +1022,8 @@ theorem specialOrthogonalGroupCongr_uniqueProd_specialOrthogonalGroupProd [Uniqu
       f.2 :=
   specialOrthogonalToOrthogonal_injective (by simp)
 
-/-- Deleting a trivial right summand along `IsometryEquiv.prodUnique` sends an orthogonal sum of
-special orthogonal transformations to its first factor. -/
+/-- Deleting a trivial right summand along {name}`IsometryEquiv.prodUnique` sends an orthogonal sum
+of special orthogonal transformations to its first factor. -/
 @[simp]
 theorem specialOrthogonalGroupCongr_prodUnique_specialOrthogonalGroupProd [Unique M₂]
     (f : specialOrthogonalGroup Q₁ × specialOrthogonalGroup Q₂) :
@@ -1002,8 +1032,8 @@ theorem specialOrthogonalGroupCongr_prodUnique_specialOrthogonalGroupProd [Uniqu
       f.1 :=
   specialOrthogonalToOrthogonal_injective (by simp)
 
-/-- `specialOrthogonalGroupProd` is associative up to transport along
-`IsometryEquiv.prodAssoc`. -/
+/-- {name}`specialOrthogonalGroupProd` is associative up to transport along
+{name}`IsometryEquiv.prodAssoc`. -/
 @[simp]
 theorem specialOrthogonalGroupCongr_prodAssoc_specialOrthogonalGroupProd
     {M₃ : Type*} [AddCommGroup M₃] [Module R M₃] [Module.Free R M₃] [Module.Finite R M₃]
@@ -1017,8 +1047,8 @@ theorem specialOrthogonalGroupCongr_prodAssoc_specialOrthogonalGroupProd
         (f₁, specialOrthogonalGroupProd Q₂ Q₃ (f₂, f₃)) :=
   specialOrthogonalToOrthogonal_injective (by simp)
 
-/-- Swapping the two summands along `IsometryEquiv.prodComm` swaps the two factors of
-`specialOrthogonalGroupProd`. -/
+/-- Swapping the two summands along {name}`IsometryEquiv.prodComm` swaps the two factors of
+{name}`specialOrthogonalGroupProd`. -/
 @[simp]
 theorem specialOrthogonalGroupCongr_prodComm_specialOrthogonalGroupProd
     (f : specialOrthogonalGroup Q₁ × specialOrthogonalGroup Q₂) :
@@ -1034,8 +1064,9 @@ section Reflection
 variable {R M₁ M₂ : Type*} [CommRing R] [AddCommGroup M₁] [Module R M₁]
   [AddCommGroup M₂] [Module R M₂] (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂)
 
-/-- The reflection of `Q₁.prod Q₂` in a vector `(v, 0)` of the first summand is the orthogonal sum
-of the reflection of `Q₁` in `v` with the identity of the second summand. -/
+/-- The reflection of {lean}`Q₁.prod Q₂` in a vector $`(v, 0)` of the first summand is the
+orthogonal sum of the reflection of {lean}`Q₁` in {lean}`v` with the identity of the second summand.
+-/
 theorem orthogonalGroupProd_reflectionOrthogonal_one (v : M₁) [Invertible (Q₁ v)] :
     letI : Invertible ((Q₁.prod Q₂) (v, 0)) :=
       (‹Invertible (Q₁ v)›).copy _ (by simp)
@@ -1045,8 +1076,9 @@ theorem orthogonalGroupProd_reflectionOrthogonal_one (v : M₁) [Invertible (Q�
     (‹Invertible (Q₁ v)›).copy _ (by simp)
   ext x <;> simp [reflection_apply]
 
-/-- The reflection of `Q₁.prod Q₂` in a vector `(0, w)` of the second summand is the orthogonal sum
-of the identity of the first summand with the reflection of `Q₂` in `w`. -/
+/-- The reflection of {lean}`Q₁.prod Q₂` in a vector $`(0, w)` of the second summand is the
+orthogonal sum of the identity of the first summand with the reflection of {lean}`Q₂` in {lean}`w`.
+-/
 theorem orthogonalGroupProd_one_reflectionOrthogonal (w : M₂) [Invertible (Q₂ w)] :
     letI : Invertible ((Q₁.prod Q₂) (0, w)) :=
       (‹Invertible (Q₂ w)›).copy _ (by simp)
@@ -1064,8 +1096,9 @@ variable {R M₁ M₂ N : Type*} [CommRing R] [Invertible (2 : R)] [AddCommGroup
   [AddCommGroup M₂] [Module R M₂] [AddCommGroup N] [Module R N]
   {Q₁ : QuadraticMap R M₁ N} {Q₂ : QuadraticMap R M₂ N}
 
-/-- Concatenating a `Q₁`-orthogonal family of `M₁` and a `Q₂`-orthogonal family of `M₂`, placed in
-the two summands, gives a family orthogonal for the orthogonal sum `Q₁.prod Q₂`. -/
+/-- Concatenating a {lean}`Q₁`-orthogonal family of {lean}`M₁` and a {lean}`Q₂`-orthogonal family of
+{lean}`M₂`, placed in the two summands, gives a family orthogonal for the orthogonal sum
+{lean}`Q₁.prod Q₂`. -/
 theorem isOrthoᵢ_associated_prod {ι₁ ι₂ : Type*} {v₁ : ι₁ → M₁} {v₂ : ι₂ → M₂}
     (h₁ : (associated Q₁).IsOrthoᵢ v₁) (h₂ : (associated Q₂).IsOrthoᵢ v₂) :
     (associated (Q₁.prod Q₂)).IsOrthoᵢ (Sum.elim (fun i ↦ (v₁ i, 0)) fun j ↦ (0, v₂ j)) := by
@@ -1083,8 +1116,8 @@ section PolarNondegenerate
 variable {R M₁ M₂ P : Type*} [CommRing R] [AddCommGroup M₁] [Module R M₁]
   [AddCommGroup M₂] [Module R M₂] [AddCommGroup P] [Module R P]
 
-/-- Polarization of `QuadraticMap.pi Q` with a `Pi.single` vector on the left picks out the
-`i`-th summand. -/
+/-- Polarization of {lean}`QuadraticMap.pi Q` with a {name}`Pi.single` vector on the left picks out
+the {lean}`i`-th summand. -/
 theorem polar_pi_single_left {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P)
     (i : ι) (x : M i) (y : ∀ i, M i) :
@@ -1096,8 +1129,8 @@ theorem polar_pi_single_left {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ι 
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
-/-- Polarization of `QuadraticMap.pi Q` with a `Pi.single` vector on the right picks out the
-`i`-th summand. -/
+/-- Polarization of {lean}`QuadraticMap.pi Q` with a {name}`Pi.single` vector on the right picks out
+the {lean}`i`-th summand. -/
 theorem polar_pi_single_right {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] (Q : ∀ i, QuadraticMap R (M i) P)
     (i : ι) (x : ∀ i, M i) (y : M i) :

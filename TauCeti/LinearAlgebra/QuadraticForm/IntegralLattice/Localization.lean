@@ -14,6 +14,9 @@ import TauCeti.Algebra.Module.LocalizedModule.Submodule
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of integral quadratic lattices
@@ -23,23 +26,28 @@ space, with the integral quadratic form extended to the localized ring.
 
 ## Main definitions and results
 
-* `IntegralQuadraticLattice.localize` and `IntegralQuadraticLattice.toLocalize`: the localized
-  lattice and its canonical inclusion from the original carrier.
-* `IntegralQuadraticLattice.localizeIsometryEquiv`: extension of integral isometric equivalences,
-  compatible with identity, composition, and inversion.
-* `IntegralQuadraticLattice.mem_iff_local`, `IntegralQuadraticLattice.le_iff_local`, and
-  `IntegralQuadraticLattice.eq_iff_local`: membership, containment, and equality of embedded
-  lattices can be tested at all maximal ideals.
+* {forward (full := TauCeti.IntegralQuadraticLattice.localize)}`IntegralQuadraticLattice.localize`
+  and
+  {forward (full := TauCeti.IntegralQuadraticLattice.toLocalize)}`IntegralQuadraticLattice.toLocalize`:
+  the localized lattice and its canonical inclusion from the original carrier.
+* {forward (full := TauCeti.IntegralQuadraticLattice.localizeIsometryEquiv)}`IntegralQuadraticLattice.localizeIsometryEquiv`:
+  extension of integral isometric equivalences, compatible with identity, composition, and
+  inversion.
+* {forward (full := TauCeti.IntegralQuadraticLattice.mem_iff_local)}`IntegralQuadraticLattice.mem_iff_local`,
+  {forward (full := TauCeti.IntegralQuadraticLattice.le_iff_local)}`IntegralQuadraticLattice.le_iff_local`,
+  and
+  {forward (full := TauCeti.IntegralQuadraticLattice.eq_iff_local)}`IntegralQuadraticLattice.eq_iff_local`:
+  membership, containment, and equality of embedded lattices can be tested at all maximal ideals.
 
 ## References
 
-* John Voight, *Quaternion algebras*, §9.4, especially Lemma 9.4.6 and Corollary 9.4.7.
-* Mathlib's `Submodule.localized'` and `Submodule.toLocalized'` for the carrier and inclusion,
-  and `IsLocalizedModule.mapEquiv` for the underlying linear equivalence.
-* `Submodule.mem_of_localization_maximal` in `Mathlib.RingTheory.LocalProperties.Submodule`.
-  The containment and equality criteria follow from membership, as in Mathlib's
-  `Submodule.le_of_localization_maximal` and
-  `Submodule.eq_of_localization_maximal`.
+* John Voight, _Quaternion algebras_, §9.4, especially Lemma 9.4.6 and Corollary 9.4.7.
+* Mathlib's {name}`Submodule.localized'` and {name}`Submodule.toLocalized'` for the carrier and
+  inclusion, and {name}`IsLocalizedModule.mapEquiv` for the underlying linear equivalence.
+* {name}`Submodule.mem_of_localization_maximal` in
+  {module}`Mathlib.RingTheory.LocalProperties.Submodule`. The containment and equality criteria
+  follow from membership, as in Mathlib's {name}`Submodule.le_of_localization_maximal` and
+  {name}`Submodule.eq_of_localization_maximal`.
 -/
 
 public section
@@ -58,7 +66,7 @@ variable (S : Submonoid R) (hS : S ≤ R⁰)
 
 local notation "Rₛ" => Localization.subalgebra K S hS
 
-/-- The lattice over the localization at `S`, embedded in the same generic quadratic space. -/
+/-- The lattice over the localization at {lean}`S`, embedded in the same generic quadratic space. -/
 noncomputable def localize : IntegralQuadraticLattice Rₛ Q :=
   letI := isLocalizedModule_id S V Rₛ
   { carrier := L.carrier.localized' Rₛ S LinearMap.id
@@ -84,7 +92,7 @@ theorem carrier_localize :
     (L.localize S hS).carrier = Submodule.span Rₛ (L.carrier : Set V) := by
   simp [carrier_localize_eq_localized', Submodule.localized'_eq_span]
 
-/-- A vector belongs to the localization exactly when some scalar in `S` carries it into the
+/-- A vector belongs to the localization exactly when some scalar in {lean}`S` carries it into the
 original lattice. -/
 theorem mem_localize_iff {x : V} :
     x ∈ (L.localize S hS).carrier ↔ ∃ s ∈ S, s • x ∈ L.carrier := by

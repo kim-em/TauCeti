@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Multilinear.Comp.Basic
 import TauCeti.LinearAlgebra.Multilinear.Fiber
 
+set_option doc.verso true
+
 /-!
 # Bilinear pairings of composites with finite residue data
 
@@ -16,10 +18,12 @@ the pairing of the composites as a double sum over tuples in the corresponding f
 For transposed theta lifts this expands a first-column period into periods of fine-level
 point lifts, with the product of level weights outside the sum.
 
-This is the finite expansion in `New.Data.pairing_transposedChain_eq_sum` of
+This is the finite expansion in
+[`New.Data.pairing_transposedChain_eq_sum`][GridFirstColumns-518] of
 [lsernau/grh-lean, GridFirstColumns.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean
+[GridFirstColumns-518]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean#L518
 -/
 
 public section
@@ -29,9 +33,9 @@ namespace TauCeti
 open Finset Fintype
 
 /-- Expand a bilinear pairing of two weighted composites of point lifts over the independent
-reduction fibers. `A` and `B` are the fine and shallow matrix types on each edge, `p` gives the
-shallow inclusion points, and `L` sends an edge datum to its transposed lift. Both columns
-are numbered in the direction in which their lifts are applied. -/
+reduction fibers. {lean}`A` and {lean}`B` are the fine and shallow matrix types on each edge,
+{lean}`p` gives the shallow inclusion points, and {lean}`L` sends an edge datum to its transposed
+lift. Both columns are numbered in the direction in which their lifts are applied. -/
 theorem pairing_compUpTo_comp_single_eq_sum {K W : Type*} [CommSemiring K]
     [AddCommMonoid W] [Module K W] {M A B : Bool → ℕ → Type*}
     [∀ z i, AddCommMonoid (M z i)] [∀ z i, Module K (M z i)] [∀ z i, DecidableEq (B z i)]

@@ -16,61 +16,73 @@ import TauCeti.LinearAlgebra.QuadraticForm.Complex
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.SquareClass
 import TauCeti.LinearAlgebra.QuadraticForm.FiniteField
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `u`-invariant of a field
+# The $`u`-invariant of a field
 
-The *`u`-invariant* `u(K) ∈ ℕ∞` of a field `K` is the supremum of the dimensions of anisotropic
-quadratic spaces over `K` (Kaplansky 1953; Lam, *Introduction to Quadratic Forms over Fields*,
-Chapter XI, §6; Elman–Karpenko–Merkurjev, §36). Because every finite-dimensional `K`-vector space of
-dimension `n` is `K`-linearly isomorphic to `Fin n → K`, taking the supremum over coordinate forms
-`Q : QuadraticForm K (Fin n → K)` avoids any universe parameter while bounding the dimension of
-every anisotropic quadratic space over `K` in any universe
-(`QuadraticMap.Anisotropic.finrank_le_uInvariant`).
+The _$`u`-invariant_ $`u(K) \in \mathbb{N}_\infty` of a field $`K` is the supremum of the dimensions
+of anisotropic quadratic spaces over $`K` (Kaplansky 1953; Lam, _Introduction to Quadratic Forms
+over Fields_, Chapter XI, §6; Elman–Karpenko–Merkurjev, §36). Because every finite-dimensional
+$`K`-vector space of dimension $`n` is $`K`-linearly isomorphic to {forward_lean}`Fin n → K`, taking
+the supremum over coordinate forms $`Q`, a {name}`QuadraticForm` over $`K` on
+{forward_lean}`Fin n → K` avoids any universe parameter while bounding the dimension of every
+anisotropic quadratic space over $`K` in any universe
+({forward}`QuadraticMap.Anisotropic.finrank_le_uInvariant`).
 
-Defining `uInvariant K` directly via `QuadraticForm K (Fin n → K)` rather than diagonal
-presentations makes the invariant valid in **every characteristic**, including characteristic two:
-for instance, over `𝔽₂` every binary diagonal form `a x² + b y²` is isotropic while the binary norm
-form `x² + x y + y²` is anisotropic, so `u(𝔽₂) = 2`. When `2` is invertible in `K`, every
-anisotropic form is regular and diagonalizable, so `uInvariant K` agrees with the supremum of the
-ranks of anisotropic classes in `RegularFormClass K`
-(`TauCeti.uInvariant_eq_iSup_regularFormClass`).
+Defining {forward}`TauCeti.uInvariant` of $`K` directly via {name}`QuadraticForm` over $`K` on
+{forward_lean}`Fin n → K` rather than diagonal presentations makes the invariant valid in *every
+characteristic*, including characteristic two: for instance, over $`\mathbb{F}_2` every binary
+diagonal form $`a x^2 + b y^2` is isotropic while the binary norm form $`x^2 + x y + y^2` is
+anisotropic, so $`u(\mathbb{F}_2) = 2`. When $`2` is invertible in $`K`, every anisotropic form is
+regular and diagonalizable, so {forward}`TauCeti.uInvariant` of $`K` agrees with the supremum of the
+ranks of anisotropic classes in {name}`TauCeti.RegularFormClass` over $`K`
+({forward}`TauCeti.uInvariant_eq_iSup_regularFormClass`).
 
 ## Main definitions and results
 
-* `TauCeti.uInvariant`: the `u`-invariant `u(K) : ℕ∞` of a field `K`.
-* `QuadraticMap.Anisotropic.finrank_le_uInvariant` and
-  `QuadraticForm.not_anisotropic_of_uInvariant_lt_finrank`: every anisotropic form over `K` has
-  `finrank ≤ u(K)`, and every form of `finrank > u(K)` is isotropic.
-* `TauCeti.uInvariant_le_natCast_iff`: `u(K) ≤ n` if and only if every quadratic form on
-  `Fin (n + 1) → K` is isotropic.
-* `TauCeti.one_le_uInvariant` and `TauCeti.uInvariant_ne_zero`: `1 ≤ u(K)` for every field `K`.
-* `RingEquiv.uInvariant_eq`: isomorphic fields have equal `u`-invariants.
-* `QuadraticForm.represents_of_radical_eq_bot_of_uInvariant_le_finrank` and
-  `QuadraticForm.represents_of_uInvariant_le_finrank`: every quadratic form with trivial radical
-  (or nondegenerate) of dimension at least `u(K)` represents every scalar in `K` (Lam XI.6.4 (1)).
-* `TauCeti.RegularFormClass.rank_anisotropicPart_le_uInvariant` and
-  `TauCeti.uInvariant_eq_iSup_regularFormClass`: compatibility with Witt decomposition and
-  `RegularFormClass` when `2` is invertible.
-* `TauCeti.isSquare_of_uInvariant_eq_one` and `TauCeti.uInvariant_eq_one_iff`: `u(K) = 1` implies
-  every element of `K` is a square (in any characteristic), and the converse holds when `2` is
+* {forward}`TauCeti.uInvariant`: the $`u`-invariant $`u(K) : \mathbb{N}_\infty` of a field $`K`.
+* {forward}`QuadraticMap.Anisotropic.finrank_le_uInvariant` and
+  {forward}`QuadraticForm.not_anisotropic_of_uInvariant_lt_finrank`: every anisotropic form over
+  $`K` has $`\operatorname{finrank} \le u(K)`, and every form of $`\operatorname{finrank} > u(K)` is
+  isotropic.
+* {forward}`TauCeti.uInvariant_le_natCast_iff`: $`u(K) \le n` if and only if every quadratic form on
+  {forward_lean}`Fin (n + 1) → K` is isotropic.
+* {forward}`TauCeti.one_le_uInvariant` and {forward}`TauCeti.uInvariant_ne_zero`: $`1 \le u(K)` for
+  every field $`K`.
+* {forward}`RingEquiv.uInvariant_eq`: isomorphic fields have equal $`u`-invariants.
+* {forward}`QuadraticForm.represents_of_radical_eq_bot_of_uInvariant_le_finrank` and
+  {forward}`QuadraticForm.represents_of_uInvariant_le_finrank`: every quadratic form with trivial
+  radical (or nondegenerate) of dimension at least $`u(K)` represents every scalar in $`K` (Lam
+  XI.6.4 (1)).
+* {forward}`TauCeti.RegularFormClass.rank_anisotropicPart_le_uInvariant` and
+  {forward}`TauCeti.uInvariant_eq_iSup_regularFormClass`: compatibility with Witt decomposition and
+  {forward_lean (ns := TauCeti.RegularFormClass.Anisotropic)}`RegularFormClass` when $`2` is
   invertible.
-* `TauCeti.uInvariant_of_isAlgClosed`, `TauCeti.uInvariant_of_isSepClosed`,
-  `TauCeti.uInvariant_of_finite`, and `TauCeti.uInvariant_eq_top_of_isStrictOrderedRing`:
-  `u(K) = 1` for algebraically closed fields (and separably closed fields of characteristic `≠ 2`),
-  `u(K) = 2` for finite fields (in all characteristics), and `u(K) = ⊤` for strictly ordered fields.
+* {forward}`TauCeti.isSquare_of_uInvariant_eq_one` and {forward}`TauCeti.uInvariant_eq_one_iff`:
+  $`u(K) = 1` implies every element of $`K` is a square (in any characteristic), and the converse
+  holds when $`2` is invertible.
+* {forward}`TauCeti.uInvariant_of_isAlgClosed`, {forward}`TauCeti.uInvariant_of_isSepClosed`,
+  {forward}`TauCeti.uInvariant_of_finite`, and
+  {forward}`TauCeti.uInvariant_eq_top_of_isStrictOrderedRing`: $`u(K) = 1` for algebraically closed
+  fields (and separably closed fields of characteristic $`\ne 2`), $`u(K) = 2` for finite fields (in
+  all characteristics), and $`u(K) = \top` for strictly ordered fields.
 
-The nonarchimedean local-field evaluation `u(K) = 4` (O'Meara 63:19) is proved in
-`TauCeti.NumberTheory.LocalField.QuadraticForm.Isotropy` (`TauCeti.uInvariant_eq_four`), and the
-real specialization `u(ℝ) = ⊤` is recorded in `TauCeti.LinearAlgebra.QuadraticForm.Real`
-(`TauCeti.uInvariant_real`).
+The nonarchimedean local-field evaluation $`u(K) = 4` (O'Meara 63:19) is proved in
+{module -checked}`TauCeti.NumberTheory.LocalField.QuadraticForm.Isotropy`
+({name (scope := "TauCeti.NumberTheory.LocalField.QuadraticForm.Isotropy")}`TauCeti.uInvariant_eq_four`),
+and the real specialization $`u(\mathbb{R}) = \top` is recorded in
+{module -checked}`TauCeti.LinearAlgebra.QuadraticForm.Real`
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Real")}`TauCeti.uInvariant_real`).
 
 ## References
 
-* I. Kaplansky, *Quadratic forms*, J. Math. Soc. Japan **5** (1953), 200–207.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter XI, §6, Examples 6.2 and
+* I. Kaplansky, _Quadratic forms_, J. Math. Soc. Japan *5* (1953), 200–207.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter XI, §6, Examples 6.2 and
   Proposition 6.4.
-* R. Elman, N. Karpenko, A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   §36.
 -/
 
@@ -82,12 +94,13 @@ namespace TauCeti
 
 universe u v
 
-/-- The *`u`-invariant* `u(K) ∈ ℕ∞` of a field `K`: the supremum of `n : ℕ` for which there exists
-an anisotropic quadratic form on `Fin n → K`. Valid in arbitrary characteristic. -/
+/-- The _$`u`-invariant_ $`u(K) \in \mathbb{N}_\infty` of a field {lean}`K`: the supremum of
+$`n : \mathbb{N}` for which there exists an anisotropic quadratic form on {forward_lean}`Fin n → K`.
+Valid in arbitrary characteristic. -/
 noncomputable def uInvariant (K : Type u) [Field K] : ℕ∞ :=
   ⨆ (n : ℕ) (_ : ∃ Q : QuadraticForm K (Fin n → K), Q.Anisotropic), (n : ℕ∞)
 
-/-- Explicit `iSup` formula for `TauCeti.uInvariant`. -/
+/-- Explicit {name}`iSup` formula for {name}`TauCeti.uInvariant`. -/
 theorem uInvariant_def (K : Type u) [Field K] :
     uInvariant K = ⨆ (n : ℕ) (_ : ∃ Q : QuadraticForm K (Fin n → K), Q.Anisotropic), (n : ℕ∞) :=
   (rfl)
@@ -96,14 +109,14 @@ section General
 
 variable {K : Type u} [Field K]
 
-/-- An anisotropic quadratic form on `Fin n → K` witnesses `(n : ℕ∞) ≤ uInvariant K`. -/
+/-- An anisotropic quadratic form on {lean}`Fin n → K` witnesses {lean}`(n : ℕ∞) ≤ uInvariant K`. -/
 theorem le_uInvariant_of_anisotropic_fin {n : ℕ} {Q : QuadraticForm K (Fin n → K)}
     (hQ : Q.Anisotropic) : (n : ℕ∞) ≤ uInvariant K :=
   le_iSup₂_of_le n ⟨Q, hQ⟩ le_rfl
 
-/-- Every anisotropic quadratic form on a `K`-vector space `V` (in any universe) has
-`Module.finrank K V ≤ uInvariant K`. If `V` is infinite-dimensional, `Module.finrank K V = 0` so the
-inequality holds trivially. -/
+/-- Every anisotropic quadratic form on a {lean}`K`-vector space {lean}`V` (in any universe) has
+{lean}`Module.finrank K V ≤ uInvariant K`. If {lean}`V` is infinite-dimensional,
+{lean}`Module.finrank K V = 0` so the inequality holds trivially. -/
 theorem _root_.QuadraticMap.Anisotropic.finrank_le_uInvariant
     {V : Type v} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} (hQ : Q.Anisotropic) :
     (Module.finrank K V : ℕ∞) ≤ uInvariant K := by
@@ -113,21 +126,21 @@ theorem _root_.QuadraticMap.Anisotropic.finrank_le_uInvariant
   · rw [Module.finrank_of_not_finite hV, Nat.cast_zero]
     exact zero_le
 
-/-- Any quadratic form whose underlying space has finite dimension strictly exceeding `uInvariant K`
-is isotropic. -/
+/-- Any quadratic form whose underlying space has finite dimension strictly exceeding
+{lean}`uInvariant K` is isotropic. -/
 theorem _root_.QuadraticForm.not_anisotropic_of_uInvariant_lt_finrank
     {V : Type v} [AddCommGroup V] [Module K V] (Q : QuadraticForm K V)
     (h : uInvariant K < Module.finrank K V) : ¬ Q.Anisotropic :=
   fun hQ ↦ not_le_of_gt h hQ.finrank_le_uInvariant
 
-/-- Upper-bound characterization of `uInvariant K`. -/
+/-- Upper-bound characterization of {lean}`uInvariant K`. -/
 theorem uInvariant_le_iff {c : ℕ∞} :
     uInvariant K ≤ c ↔ ∀ (n : ℕ) (Q : QuadraticForm K (Fin n → K)), Q.Anisotropic → (n : ℕ∞) ≤ c :=
   by simp [uInvariant_def]
 
-/-- Finite upper-bound criterion for `uInvariant K`: `u(K) ≤ n` if and only if every quadratic form
-on `Fin (n + 1) → K` is isotropic, since any higher-dimensional anisotropic space contains an
-`(n + 1)`-dimensional anisotropic subspace. -/
+/-- Finite upper-bound criterion for {lean}`uInvariant K`: $`u(K) \le n` if and only if every
+quadratic form on {lean}`Fin (n + 1) → K` is isotropic, since any higher-dimensional anisotropic
+space contains an $`(n + 1)`-dimensional anisotropic subspace. -/
 theorem uInvariant_le_natCast_iff {n : ℕ} :
     uInvariant K ≤ n ↔ ∀ Q : QuadraticForm K (Fin (n + 1) → K), ¬ Q.Anisotropic := by
   constructor
@@ -148,8 +161,9 @@ theorem uInvariant_le_natCast_iff {n : ℕ} :
         (Fin.castLE_injective hmn)).fintypeLinearCombination_injective
     exact hiso (Q.comp f) (hQ.comp f hf)
 
-/-- To prove `uInvariant K = n` for a natural number `n`, it suffices to exhibit an `n`-dimensional
-anisotropic form and show that every `(n + 1)`-dimensional coordinate form is isotropic. -/
+/-- To prove {lean}`uInvariant K = n` for a natural number {lean}`n`, it suffices to exhibit an
+{lean}`n`-dimensional anisotropic form and show that every $`(n + 1)`-dimensional coordinate form is
+isotropic. -/
 theorem uInvariant_eq_natCast_of_anisotropic_of_forall
     {n : ℕ} {V : Type v} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
     (hQ : Q.Anisotropic) (hdim : Module.finrank K V = n)
@@ -157,7 +171,7 @@ theorem uInvariant_eq_natCast_of_anisotropic_of_forall
     uInvariant K = n :=
   le_antisymm (uInvariant_le_natCast_iff.mpr hiso) (hdim ▸ hQ.finrank_le_uInvariant)
 
-/-- Every field has `1 ≤ u(K)`, witnessed by the one-dimensional form `x ↦ x²`. -/
+/-- Every field has $`1 \le u(K)`, witnessed by the one-dimensional form $`x \mapsto x^2`. -/
 theorem one_le_uInvariant : 1 ≤ uInvariant K := by
   have hQ : (weightedSumSquares K (1 : Fin 1 → K)).Anisotropic := by
     intro v hv
@@ -166,7 +180,7 @@ theorem one_le_uInvariant : 1 ≤ uInvariant K := by
     simpa [weightedSumSquares_apply] using hv
   simpa using le_uInvariant_of_anisotropic_fin hQ
 
-/-- The `u`-invariant of a field is never zero. -/
+/-- The $`u`-invariant of a field is never zero. -/
 theorem uInvariant_ne_zero : uInvariant K ≠ 0 :=
   ne_of_gt (zero_lt_one.trans_le one_le_uInvariant)
 
@@ -176,14 +190,15 @@ private theorem uInvariant_le_of_ringEquiv {L : Type v} [Field L] (e : K ≃+* L
   intro n Q hQ
   exact le_uInvariant_of_anisotropic_fin ((e.anisotropic_congrPiQuadraticForm_iff Q).mpr hQ)
 
-/-- Isomorphic fields have the same `u`-invariant. -/
+/-- Isomorphic fields have the same $`u`-invariant. -/
 theorem _root_.RingEquiv.uInvariant_eq {L : Type v} [Field L] (e : K ≃+* L) :
     uInvariant K = uInvariant L :=
   le_antisymm (uInvariant_le_of_ringEquiv e) (uInvariant_le_of_ringEquiv e.symm)
 
-/-- **Universal forms in dimension at least `u(K)`** (Lam, Chapter XI, Proposition 6.4 (1),
-characteristic-free form): any quadratic form `Q` with trivial quadratic radical whose underlying
-space has finite dimension `Module.finrank K V ≥ u(K)` represents every scalar in `K`. -/
+/-- *Universal forms in dimension at least $`u(K)`* (Lam, Chapter XI, Proposition 6.4 (1),
+characteristic-free form): any quadratic form {lean}`Q` with trivial quadratic radical whose
+underlying space has finite dimension {lean}`Module.finrank K V` $`\ge u(K)` represents every scalar
+in {lean}`K`. -/
 theorem _root_.QuadraticForm.represents_of_radical_eq_bot_of_uInvariant_le_finrank
     {V : Type v} [AddCommGroup V] [Module K V] (Q : QuadraticForm K V) (hQ : Q.radical = ⊥)
     (h : uInvariant K ≤ Module.finrank K V) (c : K) :
@@ -205,7 +220,7 @@ theorem _root_.QuadraticForm.represents_of_radical_eq_bot_of_uInvariant_le_finra
   omega
 
 /-- The represented-unit value set of any quadratic form with trivial radical in dimension at least
-`u(K)` is all of `Kˣ`. -/
+$`u(K)` is all of $`K^x`. -/
 @[simp]
 theorem _root_.QuadraticForm.unitValueSet_eq_top_of_radical_eq_bot_of_uInvariant_le_finrank
     {V : Type v} [AddCommGroup V] [Module K V] (Q : QuadraticForm K V) (hQ : Q.radical = ⊥)
@@ -214,8 +229,8 @@ theorem _root_.QuadraticForm.unitValueSet_eq_top_of_radical_eq_bot_of_uInvariant
   eq_top_iff.mpr fun u _ ↦
     mem_unitValueSet.mpr (Q.represents_of_radical_eq_bot_of_uInvariant_le_finrank hQ h u)
 
-/-- Any nondegenerate quadratic form of finite dimension at least `u(K)` represents every scalar in
-`K` (Lam, Chapter XI, Proposition 6.4 (1)). -/
+/-- Any nondegenerate quadratic form of finite dimension at least $`u(K)` represents every scalar in
+{lean}`K` (Lam, Chapter XI, Proposition 6.4 (1)). -/
 theorem _root_.QuadraticForm.represents_of_uInvariant_le_finrank
     {V : Type v} [AddCommGroup V] [Module K V] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (h : uInvariant K ≤ Module.finrank K V) (c : K) :
@@ -223,7 +238,7 @@ theorem _root_.QuadraticForm.represents_of_uInvariant_le_finrank
   Q.represents_of_radical_eq_bot_of_uInvariant_le_finrank hQ.radical_eq_bot h c
 
 /-- The represented-unit value set of any nondegenerate quadratic form of finite dimension at least
-`u(K)` is all of `Kˣ`. -/
+$`u(K)` is all of $`K^x`. -/
 @[simp]
 theorem _root_.QuadraticForm.unitValueSet_eq_top_of_uInvariant_le_finrank
     {V : Type v} [AddCommGroup V] [Module K V] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -231,8 +246,8 @@ theorem _root_.QuadraticForm.unitValueSet_eq_top_of_uInvariant_le_finrank
     Q.unitValueSet = ⊤ :=
   Q.unitValueSet_eq_top_of_radical_eq_bot_of_uInvariant_le_finrank hQ.radical_eq_bot h
 
-/-- `u(K) = ⊤` if and only if `K` admits an anisotropic quadratic form in every dimension
-`n : ℕ`. -/
+/-- $`u(K) = \top` if and only if {lean}`K` admits an anisotropic quadratic form in every dimension
+$`n : \mathbb{N}`. -/
 theorem uInvariant_eq_top_iff :
     uInvariant K = ⊤ ↔ ∀ n : ℕ, ∃ Q : QuadraticForm K (Fin n → K), Q.Anisotropic := by
   constructor
@@ -252,7 +267,7 @@ theorem uInvariant_eq_top_iff :
     norm_cast at hle
     omega
 
-/-- Every anisotropic regular-form class over `K` has rank at most `uInvariant K`. -/
+/-- Every anisotropic regular-form class over {lean}`K` has rank at most {lean}`uInvariant K`. -/
 theorem RegularFormClass.Anisotropic.rank_le_uInvariant {c : RegularFormClass K}
     (hc : c.Anisotropic) : (c.rank : ℕ∞) ≤ uInvariant K := by
   induction c using Quotient.inductionOn with
@@ -260,9 +275,9 @@ theorem RegularFormClass.Anisotropic.rank_le_uInvariant {c : RegularFormClass K}
     rw [RegularFormClass.rank_mk]
     exact le_uInvariant_of_anisotropic_fin ((RegularFormClass.anisotropic_mk p).mp hc)
 
-/-- If `u(K) = 1` (in any characteristic), then every element of `K` is a square: the
-one-dimensional form `x ↦ x²` is anisotropic and hence universal by
-`QuadraticForm.represents_of_radical_eq_bot_of_uInvariant_le_finrank`. -/
+/-- If $`u(K) = 1` (in any characteristic), then every element of {lean}`K` is a square: the
+one-dimensional form $`x \mapsto x^2` is anisotropic and hence universal by
+{name}`QuadraticForm.represents_of_radical_eq_bot_of_uInvariant_le_finrank`. -/
 theorem isSquare_of_uInvariant_eq_one (hu : uInvariant K = 1) (a : K) : IsSquare a := by
   have hQ : (weightedSumSquares K (1 : Fin 1 → K)).Anisotropic := by
     intro v hv
@@ -281,14 +296,15 @@ section InvertibleTwo
 
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 
-/-- In the Witt decomposition of any regular-form class `c`, the rank of its anisotropic kernel
-`c.anisotropicPart` is bounded by `uInvariant K`. -/
+/-- In the Witt decomposition of any regular-form class {lean}`c`, the rank of its anisotropic
+kernel {lean}`c.anisotropicPart` is bounded by {lean}`uInvariant K`. -/
 theorem RegularFormClass.rank_anisotropicPart_le_uInvariant (c : RegularFormClass K) :
     (c.anisotropicPart.rank : ℕ∞) ≤ uInvariant K :=
   c.anisotropic_anisotropicPart.rank_le_uInvariant
 
-/-- When `2` is invertible in `K`, every anisotropic form is regular and diagonalizable, so
-`uInvariant K` equals the supremum of the ranks of anisotropic classes in `RegularFormClass K`. -/
+/-- When $`2` is invertible in {lean}`K`, every anisotropic form is regular and diagonalizable, so
+{lean}`uInvariant K` equals the supremum of the ranks of anisotropic classes in
+{lean}`RegularFormClass K`. -/
 theorem uInvariant_eq_iSup_regularFormClass (K : Type u) [Field K] [Invertible (2 : K)] :
     uInvariant K = ⨆ (c : RegularFormClass K) (_ : c.Anisotropic), (c.rank : ℕ∞) := by
   refine le_antisymm ?_ (iSup₂_le fun c hc ↦ hc.rank_le_uInvariant)
@@ -299,9 +315,10 @@ theorem uInvariant_eq_iSup_regularFormClass (K : Type u) [Field K] [Invertible (
   have hrk : (formClass Q hnd).rank = n := by simp [rank_formClass]
   exact hrk ▸ le_iSup₂_of_le (formClass Q hnd) hani le_rfl
 
-/-- Over a field in which `2` is invertible, `u(K) = 1` if and only if every element of `K` is a
-square (Lam, Chapter XI, Example 6.2 (1)). The characteristic-two exclusion in the converse is
-sharp: every element of `𝔽₂` is a square, yet `u(𝔽₂) = 2` via `x² + x y + y²`. -/
+/-- Over a field in which $`2` is invertible, $`u(K) = 1` if and only if every element of {lean}`K`
+is a square (Lam, Chapter XI, Example 6.2 (1)). The characteristic-two exclusion in the converse is
+sharp: every element of $`\mathbb{F}_2` is a square, yet $`u(\mathbb{F}_2) = 2` via
+$`x^2 + x y + y^2`. -/
 theorem uInvariant_eq_one_iff : uInvariant K = 1 ↔ ∀ a : K, IsSquare a := by
   refine ⟨isSquare_of_uInvariant_eq_one, fun hsq ↦ ?_⟩
   refine le_antisymm ((uInvariant_le_natCast_iff (n := 1)).mpr fun Q hQ ↦ ?_) one_le_uInvariant
@@ -321,7 +338,7 @@ theorem uInvariant_eq_one_iff : uInvariant K = 1 ↔ ∀ a : K, IsSquare a := by
   rw [h11, anisotropic_binary_iff] at hani
   exact hani (hsq _)
 
-/-- Every separably closed field in which `2` is invertible has `u(K) = 1`. -/
+/-- Every separably closed field in which $`2` is invertible has $`u(K) = 1`. -/
 @[simp]
 theorem uInvariant_of_isSepClosed (K : Type u) [Field K] [IsSepClosed K] [Invertible (2 : K)] :
     uInvariant K = 1 := by
@@ -332,7 +349,7 @@ end InvertibleTwo
 
 section FieldClasses
 
-/-- Every algebraically closed field (of arbitrary characteristic) has `u(K) = 1`
+/-- Every algebraically closed field (of arbitrary characteristic) has $`u(K) = 1`
 (Lam, Chapter XI, Example 6.2 (1)). -/
 @[simp]
 theorem uInvariant_of_isAlgClosed (K : Type u) [Field K] [IsAlgClosed K] :
@@ -342,7 +359,7 @@ theorem uInvariant_of_isAlgClosed (K : Type u) [Field K] [IsAlgClosed K] :
       QuadraticForm.not_anisotropic_of_isAlgClosed Q (by simp))
     one_le_uInvariant
 
-/-- Every finite field (of arbitrary characteristic) has `u(K) = 2`
+/-- Every finite field (of arbitrary characteristic) has $`u(K) = 2`
 (Lam, Chapter XI, Example 6.2 (2)). -/
 @[simp]
 theorem uInvariant_of_finite (K : Type u) [Field K] [Finite K] :
@@ -351,9 +368,9 @@ theorem uInvariant_of_finite (K : Type u) [Field K] [Finite K] :
   exact uInvariant_eq_natCast_of_anisotropic_of_forall hQ (by simp) fun R ↦
     QuadraticForm.not_anisotropic_of_finite R (by simp)
 
-/-- Every strictly ordered field (in particular `ℚ` and `ℝ`) has `u(K) = ⊤`, witnessed in every
-dimension `n` by the positive definite sum of `n` squares `∑ i, xᵢ²`
-(Lam, Chapter XI, Example 6.2). -/
+/-- Every strictly ordered field (in particular $`\mathbb{Q}` and $`\mathbb{R}`) has $`u(K) = \top`,
+witnessed in every dimension $`n` by the positive definite sum of $`n` squares $`\sum_i x_i^2` (Lam,
+Chapter XI, Example 6.2). -/
 theorem uInvariant_eq_top_of_isStrictOrderedRing (K : Type u) [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] : uInvariant K = ⊤ :=
   uInvariant_eq_top_iff.mpr fun n ↦

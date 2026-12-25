@@ -7,22 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral root dominance under root-span projection
 
-For a balanced root pairing `P`, the root-span projection `P.rootSpanProj` preserves integral root
-dominance and reflects it on pairs with the same central component (`y - x ∈ P.rootSpan R`).
+For a balanced root pairing $`P`, the root-span projection {name}`RootPairing.rootSpanProj` of $`P`
+preserves integral root dominance and reflects it on pairs with the same central component ($`y - x`
+lies in {name}`RootPairing.rootSpan` of $`P` over $`R`).
 
 ## Main results
 
-* `RootPairing.rootLE_coe_rootSpanProj_of_rootLE` and
-  `RootPairing.rootLE_coe_rootSpanProj_iff_of_sub_mem`: preservation and reflection of integral
-  root dominance under `P.rootSpanProj`.
+* {forward}`RootPairing.rootLE_coe_rootSpanProj_of_rootLE` and
+  {forward}`RootPairing.rootLE_coe_rootSpanProj_iff_of_sub_mem`: preservation and reflection of
+  integral root dominance under {name}`RootPairing.rootSpanProj` of $`P`.
 
 ## References
 
-* M. Rapoport, *A positivity property of the Satake isomorphism*, Manuscripta Math. 101 (2000),
+* M. Rapoport, _A positivity property of the Satake isomorphism_, Manuscripta Math. 101 (2000),
   153–166, §1, equation (1.8), and §2.
 -/
 

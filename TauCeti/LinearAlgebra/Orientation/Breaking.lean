@@ -8,100 +8,114 @@ module
 public import TauCeti.LinearAlgebra.Orientation.ShortExact
 public import TauCeti.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of kernels at a breaking
 
-Let `A : P → L × R` and `β : R → Q` be surjective linear maps of finite-dimensional vector spaces
-over a linearly ordered field, and let `G = (id × β) ∘ A : P → L × Q`. The kernel of `G` contains
-that of `A`, with quotient the kernel of `id × β`, which is the kernel `N` of `β` placed in the
-second factor (`LinearMap.kerEquivKerIdProdMap`). Orientations of `ker A`, `L`, `N` and `Q`
-therefore orient `P` in two ways, subspace first:
+Let $`A : P \to L \times R` and $`\beta : R \to Q` be surjective linear maps of finite-dimensional
+vector spaces over a linearly ordered field, and let
+$`G = (id \times \beta) \circ A : P \to L \times Q`. The kernel of $`G` contains that of $`A`, with
+quotient the kernel of $`id \times \beta`, which is the kernel $`N` of $`\beta` placed in the second
+factor ({name}`LinearMap.kerEquivKerIdProdMap`). Orientations of $`\ker A`, $`L`, $`N` and $`Q`
+therefore orient $`P` in two ways, subspace first:
 
-* through `0 → ker A → P → L × R → 0`, with `R` oriented by `0 → N → R → Q → 0`, the order is
-  `[ker A][L][N][Q]`;
-* through `0 → ker G → P → L × Q → 0`, with `ker G` oriented by `0 → ker A → ker G → N → 0`, the
-  order is `[ker A][N][L][Q]`.
+* through $`0 \to \ker A \to P \to L \times R \to 0`, with $`R` oriented by
+  $`0 \to N \to R \to Q \to 0`, the order is $`[\ker A][L][N][Q]`;
+* through $`0 \to \ker G \to P \to L \times Q \to 0`, with $`\ker G` oriented by
+  $`0 \to \ker A \to \ker G \to N \to 0`, the order is $`[\ker A][N][L][Q]`.
 
-They differ by the sign `(-1) ^ (dim L · dim N)` of exchanging `L` and `N`
-(`Orientation.shortExact_ker_prodMap_comp`).
+They differ by the sign $`(-1)^{\dim L \cdot \dim N}` of exchanging $`L` and $`N`
+({forward}`Orientation.shortExact_ker_prodMap_comp`).
 
-**Broken trajectories.** This is the linear algebra of the orientations of spaces of Morse
-trajectories near a broken trajectory. At a point `y` of a trajectory `u` from `p` to `r`, the
-comparison map `A = (df_y, N_r) : V_p → ℝ × V_r`, which reads the derivative of `f` and the normal
-coordinates of `W^s(r)` on the unstable directions `V_p` of `p`, is onto, its kernel is the tangent
-space of the space `𝓜(p, r)` of trajectories, and `[V_p] = [ker A][ℝ][V_r]` orients `𝓜(p, r)`.
-At a point of a trajectory `v` from `r` to `q` the comparison map `B = (B₁, B₂) : V_r → ℝ × V_q`
-orients `𝓜(r, q)` in the same way. Trajectories from `p` to `q` close to the broken trajectory
-`(u, v)` read the normal coordinates of `W^s(q)` through `V_r`, and their comparison maps converge,
-without rescaling, to `G = (df_y, B₂ ∘ N_r) = (id × B₂) ∘ A`
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`). The orientation
-`[V_p] = [ker G][ℝ][V_q]` of the limiting tangent space is computed by
-`Orientation.shortExact_ker_prodMap_comp_ker_prod` and
-`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod`: with `m₂ = dim ker B`, it is
-`(-1) ^ (m₂ + 1)` times the orientation of `ker A` followed by that of `ker B₂`, which is
-`[ker B]` followed by a vector `w₀` with `B w₀ = (1, 0)`. In particular, when
-`ind p = ind r + 1 = ind q + 2`, the maps `A` and `B` are isomorphisms, the orientations of their
-zero kernels are the signs `ε(u)` and `ε(v)` of the two trajectories, and the line `ker G` is
-oriented by `-ε(u) ε(v)` times the gluing direction `g`, the vector with `A g = (0, w₀)`
-(`Orientation.basis_orientation_eq_shortExactLeft_ker_iff_of_equiv`).
-Comparing the gluing direction with the outward direction of the compactified space of
-trajectories then gives the boundary orientation of the broken end.
+*Broken trajectories.* This is the linear algebra of the orientations of spaces of Morse
+trajectories near a broken trajectory. At a point $`y` of a trajectory $`u` from $`p` to $`r`, the
+comparison map $`A = (df_y, N_r) : V_p \to \mathbb{R} \times V_r`, which reads the derivative of
+$`f` and the normal coordinates of $`W^s(r)` on the unstable directions $`V_p` of $`p`, is onto, its
+kernel is the tangent space of the space $`\mathcal{M}(p, r)` of trajectories, and
+$`[V_p] = [\ker A][\mathbb{R}][V_r]` orients $`\mathcal{M}(p, r)`. At a point of a trajectory $`v`
+from $`r` to $`q` the comparison map $`B = (B_1, B_2) : V_r \to \mathbb{R} \times V_q` orients
+$`\mathcal{M}(r, q)` in the same way. Trajectories from $`p` to $`q` close to the broken trajectory
+$`(u, v)` read the normal coordinates of $`W^s(q)` through $`V_r`, and their comparison maps
+converge, without rescaling, to $`G = (df_y, B_2 \circ N_r) = (id \times B_2) \circ A`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Comparison")}`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`).
+The orientation $`[V_p] = [\ker G][\mathbb{R}][V_q]` of the limiting tangent space is computed by
+{forward}`Orientation.shortExact_ker_prodMap_comp_ker_prod` and
+{forward}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod`: with $`m_2 = \dim \ker B`, it is
+$`(-1)^{m_2 + 1}` times the orientation of $`\ker A` followed by that of $`\ker B_2`, which is
+$`[\ker B]` followed by a vector $`w_0` with $`B w_0 = (1, 0)`. In particular, when
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1 = \operatorname{ind}(q) + 2`, the maps $`A` and
+$`B` are isomorphisms, the orientations of their zero kernels are the signs $`\varepsilon(u)` and
+$`\varepsilon(v)` of the two trajectories, and the line $`\ker G` is oriented by
+$`-\varepsilon(u) \varepsilon(v)` times the gluing direction $`g`, the vector with $`A g = (0, w_0)`
+({forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_iff_of_equiv`). Comparing the gluing
+direction with the outward direction of the compactified space of trajectories then gives the
+boundary orientation of the broken end.
 
-**Configurations broken at the source of a pair.** For two isomorphisms `A : P ≃ K × R` and
-`β : R ≃ Q`, the map `G = β ∘ snd ∘ A : P → Q` has the line `A⁻¹ (K × 0)` as kernel. If `A` carries
-the orientation of `P` to `u₁ [K][R]` and `β` carries that of `R` to `u₂ [Q]`, the orientation
-of `ker G` induced from `P` and `Q` is positive on `v` exactly when `u₁ u₂ (A v).1 > 0`
-(`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_snd_iff`). For a pair of
+*Configurations broken at the source of a pair.* For two isomorphisms $`A : P \simeq K \times R` and
+$`\beta : R \simeq Q`, the map $`G = \beta \circ \operatorname{snd} \circ A : P \to Q` has the line
+$`A^{-1} (K \times 0)` as kernel. If $`A` carries the orientation of $`P` to $`u_1 [K][R]` and
+$`\beta` carries that of $`R` to $`u_2 [Q]`, the orientation of $`\ker G` induced from $`P` and $`Q`
+is positive on $`v` exactly when $`u_1 u_2 A(v)_1 > 0`
+({forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_snd_iff`). For a pair of
 pseudo-gradients this orients the limits of the tangent lines of the one-dimensional intersections
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` at a trajectory of `X₀` from `p` to `a` followed by a point of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, by the product of their signs
-(`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_sourceBroken`).
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` at a trajectory of $`X_0` from $`p` to $`a` followed by a point of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, by the product of their signs
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SourceBroken")}`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_sourceBroken`).
 
-**Configurations broken at the source of a family of pairs.** For isomorphisms `A : P ≃ K × R` and
-`B : K × R ≃ Q`, the map `G = B ∘ (id × snd ∘ A) : K × P → Q` has the line `0 × A⁻¹ (K × 0)` as
-kernel. If `A` carries the orientation of `P` to `u₁ [K][R]` and `B` carries `[K][R]` to `u₂ [Q]`,
-the orientation of `ker G` induced from `[K][P]` and `Q` is positive on `(μ, v)` exactly when
-`-u₁ u₂ (A v).1 > 0` (`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_prodMap_snd_iff`):
-the parameter line `K` is exchanged with the first factor of `A`. For a family of pairs of
-pseudo-gradients this orients the limits of the tangent lines of the one-dimensional parametrized
-intersections at a trajectory of `X₀` from `p` to `a` followed by a point of the rigid parametrized
-intersection from `a` to `r`
-(`basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedSourceBroken`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+*Configurations broken at the source of a family of pairs.* For isomorphisms
+$`A : P \simeq K \times R` and $`B : K \times R \simeq Q`, the map
+$`G = B \circ (\operatorname{id} \times \operatorname{snd} \circ A) : K \times P \to Q` has the line
+$`0 \times A^{-1} (K \times 0)` as kernel. If $`A` carries the orientation of $`P` to $`u_1 [K][R]`
+and $`B` carries $`[K][R]` to $`u_2 [Q]`, the orientation of $`\ker G` induced from $`[K][P]` and
+$`Q` is positive on $`(\mu, v)` exactly when $`-u_1 u_2 A(v)_1 > 0`
+({forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_prodMap_snd_iff`): the parameter
+line $`K` is exchanged with the first factor of $`A`. For a family of pairs of pseudo-gradients this
+orients the limits of the tangent lines of the one-dimensional parametrized intersections at a
+trajectory of $`X_0` from $`p` to $`a` followed by a point of the rigid parametrized intersection
+from $`a` to $`r`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SourceBroken") (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedSourceBroken)}`basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedSourceBroken`,
+in the namespace
+{name (scope := "TauCeti.Geometry.Manifold.Morse.PseudoGradient.Basic")}`TauCeti.IsAdaptedPseudoGradient`).
 
-**Configurations broken at the target of a pair.** For an isomorphism `C : P ≃ K × Q`, the map
-`G = snd ∘ C : P → Q` has the line `C⁻¹ (K × 0)` as kernel. If `C` carries the orientation of `P`
-to `u [K][Q]`, the orientation of `ker G` induced from `P` and `Q` is positive on `v` exactly when
-`u (C v).1 > 0` (`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`). For a pair
-of pseudo-gradients this orients the limits of the tangent lines of the one-dimensional
-intersections `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` at a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` followed by a
-trajectory of `X₁` from `b` to `r`, by the product of their signs
-(`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken`).
+*Configurations broken at the target of a pair.* For an isomorphism $`C : P \simeq K \times Q`, the
+map $`G = \operatorname{snd} \circ C : P \to Q` has the line $`C^{-1} (K \times 0)` as kernel. If
+$`C` carries the orientation of $`P` to $`u [K][Q]`, the orientation of $`\ker G` induced from $`P`
+and $`Q` is positive on $`v` exactly when $`u C(v)_1 > 0`
+({forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`). For a pair of
+pseudo-gradients this orients the limits of the tangent lines of the one-dimensional intersections
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` at a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` followed by a
+trajectory of $`X_1` from $`b` to $`r`, by the product of their signs
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Pair.TargetBroken")}`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken`).
 
 ## Main results
 
-* `Orientation.prod_shortExact_eq_shortExact_ker_prodMap`: `[L][N][Q]` is `(-1) ^ (dim L · dim N)`
-  times `[N][L][Q]` as orientations of `L × R`.
-* `Orientation.shortExact_ker_prodMap_comp`: the orientations of `P` through `ker A` and through
-  `ker ((id × β) ∘ A)` differ by `(-1) ^ (dim L · dim N)`.
-* `Orientation.shortExact_ker_prodMap_comp_ker_prod`: the case of two comparison maps
-  `A : P → K × R` and `(B₁, B₂) : R → K × Q`, where the sign is `(-1) ^ (dim ker (B₁, B₂) + 1)`.
-* `Orientation.shortExactLeft_ker_prodMap_comp_ker_prod`: the same statement for the orientations
-  of the kernels induced from orientations of `P`, `R` and `Q`, as the orientations of spaces of
-  trajectories are defined.
-* `Orientation.basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_snoc`,
-  `Orientation.basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_cons`: the same
-  statement read on bases of `ker G` made of positive bases of `ker A` and `ker B` and a lift of
-  `w₀`, placed last or first.
-* `Orientation.basis_orientation_eq_shortExactLeft_ker_comp_snd_iff`: the orientation of the
-  kernel of `β ∘ snd ∘ A` for isomorphisms `A` and `β`.
-* `Orientation.basis_orientation_eq_shortExactLeft_ker_comp_prodMap_snd_iff`: the orientation of
-  the kernel of `B ∘ (id × snd ∘ A)` for isomorphisms `A : P ≃ K × R` and `B : K × R ≃ Q`.
-* `Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`: the orientation of the
-  kernel of `snd ∘ C` for an isomorphism `C : P ≃ K × Q`.
-* `Orientation.basis_orientation_eq_shortExactLeft_ker_iff_of_equiv`: the orientation of the
-  kernel of `(id × snd ∘ B) ∘ A` for isomorphisms `A : P ≃ K × R` and `B : R ≃ K × Q`.
+* {forward}`Orientation.prod_shortExact_eq_shortExact_ker_prodMap`: $`[L][N][Q]` is
+  $`(-1)^{\dim L \cdot \dim N}` times $`[N][L][Q]` as orientations of $`L \times R`.
+* {forward}`Orientation.shortExact_ker_prodMap_comp`: the orientations of $`P` through $`\ker A` and
+  through $`\ker ((id \times \beta) \circ A)` differ by $`(-1)^{\dim L \cdot \dim N}`.
+* {forward}`Orientation.shortExact_ker_prodMap_comp_ker_prod`: the case of two comparison maps
+  $`A : P \to K \times R` and $`(B_1, B_2) : R \to K \times Q`, where the sign is
+  $`(-1)^{\dim \ker (B_1, B_2) + 1}`.
+* {forward}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod`: the same statement for the
+  orientations of the kernels induced from orientations of $`P`, $`R` and $`Q`, as the orientations
+  of spaces of trajectories are defined.
+* {forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_snoc`,
+  {forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_cons`: the
+  same statement read on bases of $`\ker G` made of positive bases of $`\ker A` and $`\ker B` and a
+  lift of $`w_0`, placed last or first.
+* {forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_snd_iff`: the orientation of
+  the kernel of $`\beta \circ \operatorname{snd} \circ A` for isomorphisms $`A` and $`\beta`.
+* {forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_prodMap_snd_iff`: the
+  orientation of the kernel of $`B \circ (\operatorname{id} \times \operatorname{snd} \circ A)` for
+  isomorphisms $`A : P \simeq K \times R` and $`B : K \times R \simeq Q`.
+* {forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`: the orientation of
+  the kernel of $`\operatorname{snd} \circ C` for an isomorphism $`C : P \simeq K \times Q`.
+* {forward}`Orientation.basis_orientation_eq_shortExactLeft_ker_iff_of_equiv`: the orientation of
+  the kernel of $`(\operatorname{id} \times \operatorname{snd} \circ B) \circ A` for isomorphisms
+  $`A : P \simeq K \times R` and $`B : R \simeq K \times Q`.
 
 ## References
 
@@ -128,10 +142,11 @@ section Exchange
 
 variable {β : R →ₗ[K] Q} {l ν c : ℕ}
 
-/-- Let `β : R → Q` be onto with kernel `N`. Orient `R` from `N` and `Q`, subspace first, and
-`L × R` as the product `[L][R] = [L][N][Q]`. Then `L × R` is `(-1) ^ (dim L · dim N)` times the
-orientation `[N][L][Q]` of the short exact sequence `0 → N → L × R → L × Q → 0`, with `N` placed in
-the second factor and the quotient map `id × β`. -/
+/-- Let $`\beta : R \to Q` be onto with kernel $`N`. Orient {lean}`R` from $`N` and {lean}`Q`,
+subspace first, and $`L \times R` as the product $`[L][R] = [L][N][Q]`. Then $`L \times R` is
+$`(-1)^{\dim L \cdot \dim N}` times the orientation $`[N][L][Q]` of the short exact sequence
+$`0 \to N \to L \times R \to L \times Q \to 0`, with $`N` placed in the second factor and the
+quotient map $`id \times \beta`. -/
 theorem prod_shortExact_eq_shortExact_ker_prodMap (hβ : Function.Surjective β)
     (oL : Orientation K L (Fin l)) (n : Orientation K (ker β) (Fin ν))
     (q : Orientation K Q (Fin c)) (hl : finrank K L = l) (hν : finrank K (ker β) = ν)
@@ -192,18 +207,19 @@ theorem prod_shortExact_eq_shortExact_ker_prodMap (hβ : Function.Surjective β)
 
 end Exchange
 
-/-! ### The kernel of `(id × β) ∘ A` -/
+/-! ### The kernel of $`(id \times \beta) \circ A` -/
 
 section Comparison
 
 variable {A : P →ₗ[K] L × R} {β : R →ₗ[K] Q} {m l ν c : ℕ}
 
-/-- **Orienting the kernel of `(id × β) ∘ A`.** Let `A : P → L × R` and `β : R → Q` be onto, and
-`G = (id × β) ∘ A`. Orient `ker G` from `ker A` and `ker (id × β)`, the kernel `N` of `β` placed in
-the second factor, through `0 → ker A → ker G → ker (id × β) → 0`. Then `P` oriented from `ker G`
-and `[L][Q]` is `(-1) ^ (dim L · dim N)` times `P` oriented from `ker A` and `[L][R]`, where `R` is
-oriented from `N` and `Q`: the two orders `[ker A][N][L][Q]` and `[ker A][L][N][Q]` differ by the
-exchange of `L` and `N`. -/
+/-- *Orienting the kernel of $`(id \times \beta) \circ A`.* Let $`A : P \to L \times R` and
+$`\beta : R \to Q` be onto, and $`G = (id \times \beta) \circ A`. Orient $`\ker G` from
+{lean}`ker A` and $`\ker (id \times \beta)`, the kernel $`N` of {lean}`β` placed in the second
+factor, through $`0 \to \ker A \to \ker G \to \ker (id \times \beta) \to 0`. Then {lean}`P` oriented
+from $`\ker G` and $`[L][Q]` is $`(-1)^{\dim L \cdot \dim N}` times {lean}`P` oriented from
+{lean}`ker A` and $`[L][R]`, where {lean}`R` is oriented from $`N` and {lean}`Q`: the two orders
+$`[\ker A][N][L][Q]` and $`[\ker A][L][N][Q]` differ by the exchange of {lean}`L` and $`N`. -/
 theorem shortExact_ker_prodMap_comp (hA : Function.Surjective A) (hβ : Function.Surjective β)
     (o : Orientation K (ker A) (Fin m)) (oL : Orientation K L (Fin l))
     (n : Orientation K (ker β) (Fin ν)) (q : Orientation K Q (Fin c))
@@ -248,18 +264,19 @@ section Broken
 
 variable {A : P →ₗ[K] K × R} {B₁ : R →ₗ[K] K} {B₂ : R →ₗ[K] Q} {m₁ m₂ c : ℕ}
 
-/-- **The orientation at a broken trajectory.** Let `A : P → K × R` and
-`B = (B₁, B₂) : R → K × Q` be onto, oriented kernels `ker A` and `ker B`, and `Q` oriented. Orient
-`R` as `[ker B][K][Q]` and `P` as `[ker A][K][R]`, subspace first. The kernel of
-`G = (id × B₂) ∘ A` is oriented from `ker A` and `ker (id × B₂)`, which is `ker B₂` placed in the
-second factor, oriented as `[ker B][K]` through `0 → ker B → ker B₂ → K → 0` with the quotient
-map `B₁`. Then `P` oriented as `[ker G][K][Q]` is `(-1) ^ (dim ker B + 1)` times `[ker A][K][R]`.
+/-- *The orientation at a broken trajectory.* Let $`A : P \to K \times R` and
+$`B = (B_1, B_2) : R \to K \times Q` be onto, oriented kernels {lean}`ker A` and $`\ker B`, and
+{lean}`Q` oriented. Orient {lean}`R` as $`[\ker B][K][Q]` and {lean}`P` as $`[\ker A][K][R]`,
+subspace first. The kernel of $`G = (id \times B_2) \circ A` is oriented from {lean}`ker A` and
+$`\ker (id \times B_2)`, which is {lean}`ker B₂` placed in the second factor, oriented as
+$`[\ker B][K]` through $`0 \to \ker B \to \ker B_2 \to K \to 0` with the quotient map {lean}`B₁`.
+Then {lean}`P` oriented as $`[\ker G][K][Q]` is $`(-1)^{\dim \ker B + 1}` times $`[\ker A][K][R]`.
 
-For comparison maps of Morse trajectories, `ker A`, `ker B` and `ker G` are the tangent spaces of
-the spaces of trajectories from `p` to `r`, from `r` to `q`, and, in the limit along trajectories
-breaking at `r`, from `p` to `q`. The line in `ker B₂` lifting `K`, spanned by `w₀` with
-`B w₀ = (1, 0)`, is the image under `A` of the gluing direction `g ∈ ker G`, the vector with
-`A g = (0, w₀)`. -/
+For comparison maps of Morse trajectories, {lean}`ker A`, $`\ker B` and $`\ker G` are the tangent
+spaces of the spaces of trajectories from $`p` to $`r`, from $`r` to $`q`, and, in the limit along
+trajectories breaking at $`r`, from $`p` to $`q`. The line in {lean}`ker B₂` lifting {lean}`K`,
+spanned by $`w_0` with $`B w_0 = (1, 0)`, is the image under {lean}`A` of the gluing direction
+$`g \in \ker G`, the vector with $`A g = (0, w_0)`. -/
 theorem shortExact_ker_prodMap_comp_ker_prod (hA : Function.Surjective A)
     (hB : Function.Surjective (B₁.prod B₂)) (o₁ : Orientation K (ker A) (Fin m₁))
     (o₂ : Orientation K (ker (B₁.prod B₂)) (Fin m₂)) (oq : Orientation K Q (Fin c))
@@ -315,12 +332,12 @@ theorem shortExact_ker_prodMap_comp_ker_prod (hA : Function.Surjective A)
     T', prod_reindex_finCongr_right, shortExact_reindex_finCongr_right]
   simp only [reindex_finCongr_reindex_finCongr, one_mul]
 
-/-- **The orientation at a broken trajectory**, for the orientations of the kernels induced from
-orientations `op` of `P`, `or` of `R` and `oq` of `Q`. Orient `ker A` by `[P] = [ker A][K][R]`,
-`ker B` by `[R] = [ker B][K][Q]` and `ker G` by `[P] = [ker G][K][Q]`, for
-`G = (id × B₂) ∘ A`. Then the orientation of `ker G` is `(-1) ^ (dim ker B + 1)` times the one
-built from `ker A` and `ker (id × B₂)`, which is `ker B₂` in the second factor oriented as
-`[ker B][K]`. -/
+/-- *The orientation at a broken trajectory*, for the orientations of the kernels induced from
+orientations {lean}`op` of {lean}`P`, {name}`or` of {lean}`R` and {lean}`oq` of {lean}`Q`. Orient
+{lean}`ker A` by $`[P] = [\ker A][K][R]`, $`\ker B` by $`[R] = [\ker B][K][Q]` and $`\ker G` by
+$`[P] = [\ker G][K][Q]`, for $`G = (id \times B_2) \circ A`. Then the orientation of $`\ker G` is
+$`(-1)^{\dim \ker B + 1}` times the one built from {lean}`ker A` and $`\ker (id \times B_2)`, which
+is {lean}`ker B₂` in the second factor oriented as $`[\ker B][K]`. -/
 theorem shortExactLeft_ker_prodMap_comp_ker_prod (hA : Function.Surjective A)
     (hB : Function.Surjective (B₁.prod B₂)) (op : Orientation K P (Fin (m₁ + (1 + (m₂ + (1 + c))))))
     (or : Orientation K R (Fin (m₂ + (1 + c)))) (oq : Orientation K Q (Fin c))
@@ -363,18 +380,21 @@ section BrokenBasis
 
 variable {A : P →ₗ[K] K × R} {B : R →ₗ[K] K × Q} {B₂ : R →ₗ[K] Q} {m₁ m₂ a d c : ℕ}
 
-/-- **Positive bases at a broken trajectory, the lift of `w₀` last.** Let `A : P → K × R` and
-`B : R → K × Q` be onto, `B₂` the second component of `B`, and `op`, `or`, `oq` orientations of
-`P`, `R` and `Q`, with `dim P = m₁ + 1 + dim R` and `dim R = m₂ + 1 + dim Q`. Let `b₁` and `b₂`
-be bases of `ker A` and `ker B`, positive for the orientations `[P] = [ker A][K][R]` and
-`[R] = [ker B][K][Q]`, and let `w₀ ∈ R` with `B w₀ = (1, 0)`. A basis `b` of the kernel of
-`G = (id × B₂) ∘ A` made of `b₁`, then of vectors `v` with `A v = (0, b₂ j)`, then of a vector `g`
-with `A g = (0, w₀)`, has orientation `(-1) ^ (m₂ + 1)` times the orientation `[P] = [ker G][K][Q]`
-of `ker G`.
+/-- *Positive bases at a broken trajectory, the lift of {lean}`w₀` last.* Let
+$`A : P \to K \times R` and $`B : R \to K \times Q` be onto, {lean}`B₂` the second component of
+{lean}`B`, and {lean}`op`, {name}`or`, {lean}`oq` orientations of {lean}`P`, {lean}`R` and
+{lean}`Q`, with $`\dim P = m_1 + 1 + \dim R` and $`\dim R = m_2 + 1 + \dim Q`. Let {lean}`b₁` and
+{lean}`b₂` be bases of {lean}`ker A` and {lean}`ker B`, positive for the orientations
+$`[P] = [\ker A][K][R]` and $`[R] = [\ker B][K][Q]`, and let $`w_0 \in R` with
+{lean}`B w₀ = (1, 0)`. A basis {lean}`b` of the kernel of $`G = (id \times B_2) \circ A` made of
+{lean}`b₁`, then of vectors $`v` with $`A v = (0, b_2 j)`, then of a vector $`g` with
+$`A g = (0, w_0)`, has orientation $`(-1)^{m_2 + 1}` times the orientation $`[P] = [\ker G][K][Q]`
+of $`\ker G`.
 
-This is `Orientation.shortExactLeft_ker_prodMap_comp_ker_prod` read on such bases. For comparison
-maps of Morse trajectories, `b₁` and `b₂` are positive bases of the tangent spaces of the spaces
-of trajectories `𝓜(p, r)` and `𝓜(r, q)` and `g` is the gluing direction. -/
+This is {name}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod` read on such bases. For
+comparison maps of Morse trajectories, {lean}`b₁` and {lean}`b₂` are positive bases of the tangent
+spaces of the spaces of trajectories $`\mathcal{M}(p, r)` and $`\mathcal{M}(r, q)` and $`g` is the
+gluing direction. -/
 theorem basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_snoc
     (hA : Function.Surjective A) (hB : Function.Surjective B) (hB₂ : ∀ x, B₂ x = (B x).2)
     (op : Orientation K P (Fin a)) (or : Orientation K R (Fin d)) (oq : Orientation K Q (Fin c))
@@ -427,14 +447,15 @@ theorem basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_snoc
     | last => simpa [c₂] using hb_3
     | cast j => simpa [c₂] using hb_2 j
 
-/-- **Positive bases at a broken trajectory, the lift of `w₀` first.** With the notation of
-`Orientation.basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_snoc`, a basis `b` of
-the kernel of `G = (id × B₂) ∘ A` made of a vector `g` with `A g = (0, w₀)`, then of `b₁`, then of
-vectors `v` with `A v = (0, b₂ j)`, has orientation `(-1) ^ (m₁ + 1)` times the orientation
-`[P] = [ker G][K][Q]` of `ker G`: moving `g` to the front costs `(-1) ^ (m₁ + m₂)`.
+/-- *Positive bases at a broken trajectory, the lift of {lean}`w₀` first.* With the notation of
+{name}`Orientation.basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_snoc`, a basis
+{lean}`b` of the kernel of $`G = (id \times B_2) \circ A` made of a vector $`g` with
+$`A g = (0, w_0)`, then of {lean}`b₁`, then of vectors $`v` with $`A v = (0, b_2 j)`, has
+orientation $`(-1)^{m_1 + 1}` times the orientation $`[P] = [\ker G][K][Q]` of $`\ker G`: moving
+$`g` to the front costs $`(-1)^{m_1 + m_2}`.
 
-For comparison maps of Morse trajectories, `b₁` and `b₂` are positive bases of the tangent spaces
-of `𝓜(p, r)` and `𝓜(r, q)` and `g` is the gluing direction. -/
+For comparison maps of Morse trajectories, {lean}`b₁` and {lean}`b₂` are positive bases of the
+tangent spaces of $`\mathcal{M}(p, r)` and $`\mathcal{M}(r, q)` and $`g` is the gluing direction. -/
 theorem basis_orientation_eq_shortExactLeft_ker_prodMap_comp_ker_prod_cons
     (hA : Function.Surjective A) (hB : Function.Surjective B) (hB₂ : ∀ x, B₂ x = (B x).2)
     (op : Orientation K P (Fin a)) (or : Orientation K R (Fin d)) (oq : Orientation K Q (Fin c))
@@ -481,18 +502,20 @@ section SourceBroken
 
 variable {G : P →ₗ[K] Q} {c : ℕ}
 
-/-- **The orientation at a configuration broken at the source.** Let `A : P ≃ K × R` and
-`β : R ≃ Q` be linear equivalences and `G = β ∘ snd ∘ A`, whose kernel is the line
-`A⁻¹ (K × 0)`. Suppose that `A` carries `op` to `u₁` times the orientation `[K][or]` of `K × R`
-and that `β` carries `or` to `u₂` times `oq`. Then a vector `v` spanning `ker G` is a positive
-basis of the orientation induced on `ker G` by `op` and `oq`, subspace first, exactly when
-`u₁ u₂ (A v).1 > 0`.
+/-- *The orientation at a configuration broken at the source.* Let $`A : P \simeq K \times R` and
+$`\beta : R \simeq Q` be linear equivalences and $`G = \beta \circ \operatorname{snd} \circ A`,
+whose kernel is the line $`A^{-1} (K \times 0)`. Suppose that {lean}`A` carries {lean}`op` to
+{lean}`u₁` times the orientation $`[K][\operatorname{or}]` of $`K \times R` and that {lean}`β`
+carries {name}`or` to {lean}`u₂` times {lean}`oq`. Then a vector $`v` spanning {lean}`ker G` is a
+positive basis of the orientation induced on {lean}`ker G` by {lean}`op` and {lean}`oq`, subspace
+first, exactly when $`u_1 u_2 A(v)_1 > 0`.
 
-For a pair of pseudo-gradients `(X₀, X₁)`, `A` is the comparison map of a trajectory of `X₀` from
-`p` to `a`, read as the derivative of `f₀` and the normal coordinates of `W^s_{X₀}(a)`, and `β` is
-the comparison map of a point of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`; when both are isomorphisms, the
-units `u₁` and `u₂` are their signs. The map `G` is then the limit of the comparison maps of the
-points of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` close to the configuration they form, broken at the source.
+For a pair of pseudo-gradients $`(X_0, X_1)`, {lean}`A` is the comparison map of a trajectory of
+$`X_0` from $`p` to $`a`, read as the derivative of $`f_0` and the normal coordinates of
+$`W^s_{X_0}(a)`, and {lean}`β` is the comparison map of a point of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(r)`; when both are isomorphisms, the units {lean}`u₁` and {lean}`u₂`
+are their signs. The map {lean}`G` is then the limit of the comparison maps of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` close to the configuration they form, broken at the source.
 -/
 theorem basis_orientation_eq_shortExactLeft_ker_comp_snd_iff (A : P ≃ₗ[K] K × R) (β : R ≃ₗ[K] Q)
     (hGA : ∀ v, G v = β (A v).2) (hG : Function.Surjective G) (hk : finrank K (ker G) = 1)
@@ -547,21 +570,24 @@ section FamilySourceBroken
 
 variable {G : K × P →ₗ[K] Q} {c : ℕ}
 
-/-- **The orientation at a configuration broken at the source of a family.** Let `A : P ≃ K × R`
-and `B : K × R ≃ Q` be linear equivalences and `G (μ, v) = B (μ, (A v).2)`, that is
-`G = B ∘ (id × snd ∘ A)`, whose kernel is the line `0 × A⁻¹ (K × 0)`. Suppose that `A` carries
-`op` to `u₁` times the orientation `[K][or]` of `K × R`, and that `B` carries `[K][or]` to `u₂`
-times `oq`, the index types being identified through `1 + dim R = dim P = dim Q`. Then a vector
-`(μ, v)` spanning `ker G` is a positive basis of the orientation induced on `ker G` by `[K][op]`
-and `oq`, subspace first, exactly when `-u₁ u₂ (A v).1 > 0`.
+/-- *The orientation at a configuration broken at the source of a family.* Let
+$`A : P \simeq K \times R` and $`B : K \times R \simeq Q` be linear equivalences and
+$`G(\mu, v) = B(\mu, A(v)_2)`, that is
+$`G = B \circ (\operatorname{id} \times \operatorname{snd} \circ A)`, whose kernel is the line
+$`0 \times A^{-1} (K \times 0)`. Suppose that {lean}`A` carries {lean}`op` to {lean}`u₁` times the
+orientation $`[K][\operatorname{or}]` of $`K \times R`, and that {lean}`B` carries
+$`[K][\operatorname{or}]` to {lean}`u₂` times {lean}`oq`, the index types being identified through
+$`1 + \dim R = \dim P = \dim Q`. Then a vector $`(\mu, v)` spanning {lean}`ker G` is a positive
+basis of the orientation induced on {lean}`ker G` by $`[K][\operatorname{op}]` and {lean}`oq`,
+subspace first, exactly when $`-u_1 u_2 A(v)_1 > 0`.
 
-For a family of pairs of pseudo-gradients `(X₀, X₁)` along maps `Φ λ`, `A` is the comparison map
-of a trajectory of `X₀` from `p` to `a`, and `B` that of a point of the parametrized intersection
-from `a` to `r`, which reads a parameter velocity and the unstable directions of `a`; when both are
-isomorphisms, `u₁` and `u₂` are their signs. The map `G` is then the limit of the comparison maps
-of the points of the parametrized intersection from `p` to `r` close to the configuration they
-form, broken at the source. The sign `-1` is that of exchanging the two lines `K`, the parameter
-line and the direction of `f₀` at `p`. -/
+For a family of pairs of pseudo-gradients $`(X_0, X_1)` along maps $`\Phi(\lambda)`, {lean}`A` is
+the comparison map of a trajectory of $`X_0` from $`p` to $`a`, and {lean}`B` that of a point of the
+parametrized intersection from $`a` to $`r`, which reads a parameter velocity and the unstable
+directions of $`a`; when both are isomorphisms, {lean}`u₁` and {lean}`u₂` are their signs. The map
+{lean}`G` is then the limit of the comparison maps of the points of the parametrized intersection
+from $`p` to $`r` close to the configuration they form, broken at the source. The sign $`-1` is that
+of exchanging the two lines {lean}`K`, the parameter line and the direction of $`f_0` at $`p`. -/
 theorem basis_orientation_eq_shortExactLeft_ker_comp_prodMap_snd_iff {m n : ℕ}
     (A : P ≃ₗ[K] K × R) (B : (K × R) ≃ₗ[K] Q) (hGA : ∀ w, G w = B (w.1, (A w.2).2))
     (hG : Function.Surjective G) (hk : finrank K (ker G) = 1) (hR : finrank K R = c)
@@ -621,18 +647,19 @@ section TargetBroken
 
 variable {G : P →ₗ[K] Q} {c : ℕ}
 
-/-- **The orientation at a configuration broken at the target.** Let `C : P ≃ K × Q` be a linear
-equivalence and `G = snd ∘ C`, whose kernel is the line `C⁻¹ (K × 0)`. Suppose that `C` carries
-`op` to `u` times the orientation `[K][oq]` of `K × Q`. Then a vector `v` spanning `ker G` is a
-positive basis of the orientation induced on `ker G` by `op` and `oq`, subspace first, exactly when
-`u (C v).1 > 0`.
+/-- *The orientation at a configuration broken at the target.* Let $`C : P \simeq K \times Q` be a
+linear equivalence and $`G = \operatorname{snd} \circ C`, whose kernel is the line
+$`C^{-1} (K \times 0)`. Suppose that {lean}`C` carries {lean}`op` to {lean}`u` times the orientation
+$`[K][\operatorname{oq}]` of $`K \times Q`. Then a vector $`v` spanning {lean}`ker G` is a positive
+basis of the orientation induced on {lean}`ker G` by {lean}`op` and {lean}`oq`, subspace first,
+exactly when $`u C(v)_1 > 0`.
 
-For a pair of pseudo-gradients `(X₀, X₁)`, `C` is the comparison map of a point of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)` followed by the comparison map of a trajectory of `X₁` from `b` to `r`,
-read as the derivative of `f₁` and the normal coordinates of `W^s_{X₁}(r)`; when both are
-isomorphisms, `u` is the product of their signs. The map `G` is then the limit of the comparison
-maps of the points of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` close to the configuration they form, broken at
-the target. -/
+For a pair of pseudo-gradients $`(X_0, X_1)`, {lean}`C` is the comparison map of a point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)` followed by the comparison map of a trajectory of $`X_1` from
+{lean}`b` to $`r`, read as the derivative of $`f_1` and the normal coordinates of $`W^s_{X_1}(r)`;
+when both are isomorphisms, {lean}`u` is the product of their signs. The map {lean}`G` is then the
+limit of the comparison maps of the points of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` close to the
+configuration they form, broken at the target. -/
 theorem basis_orientation_eq_shortExactLeft_ker_snd_comp_iff (C : P ≃ₗ[K] K × Q)
     (hGC : ∀ v, G v = (C v).2) (hG : Function.Surjective G) (hk : finrank K (ker G) = 1)
     (hc : finrank K Q = c) (op : Orientation K P (Fin (1 + c))) (oq : Orientation K Q (Fin c))
@@ -675,18 +702,22 @@ section BrokenLine
 
 variable {c : ℕ}
 
-/-- **The orientation of the limiting line at a broken trajectory.** Let `A : P ≃ K × R` and
-`B : R ≃ K × Q` be linear equivalences and `G v = ((A v).1, (B (A v).2).2)`, that is
-`G = (id × snd ∘ B) ∘ A`, whose kernel is the line `A⁻¹ (0 × B⁻¹ (K × 0))`. Suppose that `A`
-carries `op` to `u₁` times the orientation `[K][or]` of `K × R`, and that `B` carries `or` to `u₂`
-times `[K][oq]`. Then a vector `v` spanning `ker G` is a positive basis of the orientation induced
-on `ker G` by `op` and `[K][oq]`, subspace first, exactly when `-u₁ u₂ (B (A v).2).1 > 0`.
+/-- *The orientation of the limiting line at a broken trajectory.* Let $`A : P \simeq K \times R`
+and $`B : R \simeq K \times Q` be linear equivalences and $`G(v) = (A(v)_1, B(A(v)_2)_2)`, that is
+$`G = (\operatorname{id} \times \operatorname{snd} \circ B) \circ A`, whose kernel is the line
+$`A^{-1} (0 \times B^{-1} (K \times 0))`. Suppose that {lean}`A` carries {lean}`op` to {lean}`u₁`
+times the orientation $`[K][\operatorname{or}]` of $`K \times R`, and that {lean}`B` carries
+{name}`or` to {lean}`u₂` times $`[K][\operatorname{oq}]`. Then a vector $`v` spanning {lean}`ker G`
+is a positive basis of the orientation induced on {lean}`ker G` by {lean}`op` and
+$`[K][\operatorname{oq}]`, subspace first, exactly when $`-u_1 u_2 B(A(v)_2)_1 > 0`.
 
-For Morse trajectories with `ind p = ind r + 1 = ind q + 2`, `A` and `B` are the comparison maps
-of a trajectory from `p` to `r` and of one from `r` to `q`, and `u₁`, `u₂` their signs `ε(u)`,
-`ε(v)`. The gluing direction `g`, with `A g = (0, w₀)` and `B w₀ = (1, 0)`, has
-`(B (A g).2).1 = 1`, so the limiting line is oriented by `-ε(u) ε(v) g`. The sign `-1` is that of
-exchanging the two lines `K`, the direction of `f` at `p` and the one at `r`. -/
+For Morse trajectories with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1 = \operatorname{ind}(q) + 2`, {lean}`A` and
+{lean}`B` are the comparison maps of a trajectory from $`p` to $`r` and of one from $`r` to $`q`,
+and {lean}`u₁`, {lean}`u₂` their signs $`\varepsilon(u)`, $`\varepsilon(v)`. The gluing direction
+$`g`, with $`A g = (0, w_0)` and $`B w_0 = (1, 0)`, has $`B(A(g)_2)_1 = 1`, so the limiting line is
+oriented by $`-\varepsilon(u) \varepsilon(v) g`. The sign $`-1` is that of exchanging the two lines
+{lean}`K`, the direction of $`f` at $`p` and the one at $`r`. -/
 theorem basis_orientation_eq_shortExactLeft_ker_iff_of_equiv {G : P →ₗ[K] K × Q}
     (A : P ≃ₗ[K] K × R) (B : R ≃ₗ[K] K × Q) (hGA : ∀ v, G v = ((A v).1, (B (A v).2).2))
     (hG : Function.Surjective G) (hk : finrank K (ker G) = 1) (hc : finrank K Q = c)

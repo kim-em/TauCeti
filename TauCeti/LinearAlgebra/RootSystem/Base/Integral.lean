@@ -14,28 +14,31 @@ import TauCeti.LinearAlgebra.RootSystem.Base.PairingInvariance
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Finite
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of integral root data
 
-Mathlib's `RootPairing.nonempty_base` gives a base of a finite reduced crystallographic root system
-over a field of characteristic zero. This file deduces that every finite reduced integral root
-datum has a base. The roots and coroots need not span the lattices.
+Mathlib's {name}`RootPairing.nonempty_base` gives a base of a finite reduced crystallographic root
+system over a field of characteristic zero. This file deduces that every finite reduced integral
+root datum has a base. The roots and coroots need not span the lattices.
 
 ## Main results
 
-* `RootPairing.nonempty_base_int`: a finite reduced integral root datum has a base.
+* {forward}`RootPairing.nonempty_base_int`: a finite reduced integral root datum has a base.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1, no. 5.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1, no. 5.
 -/
 
 public section
 
 namespace RootPairing
 
-/-- **A finite reduced integral root datum has a base.** The roots and coroots need not span the
+/-- *A finite reduced integral root datum has a base.* The roots and coroots need not span the
 lattices. -/
 theorem nonempty_base_int {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y] [Module.Finite ℤ Y]
     [Finite ι] (P : RootPairing ι ℤ X Y) [P.IsReduced] : Nonempty P.Base := by

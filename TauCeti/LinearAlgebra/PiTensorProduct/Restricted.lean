@@ -9,77 +9,83 @@ public import Mathlib.Algebra.Colimit.Module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Data.Finset.Update
 public import TauCeti.LinearAlgebra.PiTensorProduct.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted tensor products of modules with reference vectors
 
-Let `W i` be modules over a commutative semiring `R`, indexed by a possibly infinite type `ι`, and
-let `w i ∈ W i` be reference vectors. For finite sets `S ⊆ T` of indices, adjoining the reference
-vectors at the places of `T \ S` is a linear map
+Let $`W i` be modules over a commutative semiring $`R`, indexed by a possibly infinite type
+$`\iota`, and let $`w i \in W i` be reference vectors. For finite sets $`S \subseteq T` of indices,
+adjoining the reference vectors at the places of $`T \setminus S` is a linear map
 
-```text
+```
 ⨂_{i ∈ S} W i → ⨂_{i ∈ T} W i,     ⨂ₜ f ↦ ⨂ₜ (f on S, w on T \ S).
 ```
 
-These maps form a directed system over the finite subsets of `ι`, and the restricted tensor
-product `TauCeti.RestrictedTensor R W w` is its direct limit. A family `f` of vectors with
-`f i = w i` for all but finitely many `i` has a pure tensor
-`TauCeti.RestrictedTensor.tprod R w f hf`; a family differing from the references at infinitely
-many places has no such tensor.
+These maps form a directed system over the finite subsets of $`\iota`, and the restricted tensor
+product {forward}`TauCeti.RestrictedTensor` of $`R`, $`W` and $`w` is its direct limit. A family
+$`f` of vectors with $`f(i) = w(i)` for all but finitely many $`i` has a pure tensor
+{forward}`TauCeti.RestrictedTensor.tprod` of $`R`, $`w`, $`f` and the finiteness proof $`hf`; a
+family differing from the references at infinitely many places has no such tensor.
 
-The references are given at every place. Restricting to the cofinal stages containing a fixed
-finite set `S₀` does not change the direct limit, and the transitions between those stages never
-use the references at `S₀`; so arbitrary vectors may serve as references on a finite exceptional
-set of places, where a distinguished vector need not exist. When the references
-are nonzero vectors of vector spaces, or more generally are sent to `1` by linear forms, the
-transition maps are injective (`TauCeti.RestrictedTensor.stageMap_injective`), so every finite
-stage embeds in the restricted tensor product (`TauCeti.RestrictedTensor.ofFinite_injective`).
-Without this hypothesis transitions can kill nonzero tensors: if `w j = 0`, adjoining the place
-`j` is the zero map. For a finite index type the restricted tensor product is the ordinary tensor
-product (`TauCeti.RestrictedTensor.finiteEquiv`).
+The references are given at every place. Restricting to the cofinal stages containing a fixed finite
+set $`S_0` does not change the direct limit, and the transitions between those stages never use the
+references at $`S_0`; so arbitrary vectors may serve as references on a finite exceptional set of
+places, where a distinguished vector need not exist. When the references are nonzero vectors of
+vector spaces, or more generally are sent to $`1` by linear forms, the transition maps are injective
+({forward}`TauCeti.RestrictedTensor.stageMap_injective`), so every finite stage embeds in the
+restricted tensor product ({forward}`TauCeti.RestrictedTensor.ofFinite_injective`). Without this
+hypothesis transitions can kill nonzero tensors: if $`w(j) = 0`, adjoining the place $`j` is the
+zero map. For a finite index type the restricted tensor product is the ordinary tensor product
+({forward}`TauCeti.RestrictedTensor.finiteEquiv`).
 
 ## Main definitions
 
-* `TauCeti.RestrictedTensor.stageMap`: the transition map adjoining reference vectors.
-* `TauCeti.RestrictedTensor`: the restricted tensor product.
-* `TauCeti.RestrictedTensor.ofFinite`: the inclusion of the tensor product over a finite stage.
-* `TauCeti.RestrictedTensor.tprod`: the pure tensor of a family equal to the references at all
-  but finitely many places.
-* `TauCeti.RestrictedTensor.map`: the map induced by factorwise linear maps preserving the
+* {forward}`TauCeti.RestrictedTensor.stageMap`: the transition map adjoining reference vectors.
+* {forward}`TauCeti.RestrictedTensor`: the restricted tensor product.
+* {forward}`TauCeti.RestrictedTensor.ofFinite`: the inclusion of the tensor product over a finite
+  stage.
+* {forward}`TauCeti.RestrictedTensor.tprod`: the pure tensor of a family equal to the references at
+  all but finitely many places.
+* {forward}`TauCeti.RestrictedTensor.map`: the map induced by factorwise linear maps preserving the
   references.
-* `TauCeti.RestrictedTensor.congr`: the equivalence induced by factorwise linear equivalences
-  preserving the references.
-* `TauCeti.RestrictedTensor.univStageEquiv`: for a finite index type, the restricted tensor
-  product is the tensor product over the full stage `Finset.univ`.
-* `TauCeti.RestrictedTensor.finiteEquiv`: for a finite index type, the restricted tensor product
-  is the tensor product of all the factors.
+* {forward}`TauCeti.RestrictedTensor.congr`: the equivalence induced by factorwise linear
+  equivalences preserving the references.
+* {forward}`TauCeti.RestrictedTensor.univStageEquiv`: for a finite index type, the restricted tensor
+  product is the tensor product over the full stage {name}`Finset.univ`.
+* {forward}`TauCeti.RestrictedTensor.finiteEquiv`: for a finite index type, the restricted tensor
+  product is the tensor product of all the factors.
 
 ## Main results
 
-* `TauCeti.RestrictedTensor.exists_ofFinite`: every element comes from a finite stage.
-* `TauCeti.RestrictedTensor.ofFinite_eq_ofFinite_iff`: two elements of finite stages have the same
-  image exactly when they agree at a common larger stage.
-* `TauCeti.RestrictedTensor.ofFinite_injective`: with nonzero references in vector spaces, the
-  finite stages embed.
-* `TauCeti.RestrictedTensor.tprod_eq_ofFinite`: a pure tensor computed at any finite stage
+* {forward}`TauCeti.RestrictedTensor.exists_ofFinite`: every element comes from a finite stage.
+* {forward}`TauCeti.RestrictedTensor.ofFinite_eq_ofFinite_iff`: two elements of finite stages have
+  the same image exactly when they agree at a common larger stage.
+* {forward}`TauCeti.RestrictedTensor.ofFinite_injective`: with nonzero references in vector spaces,
+  the finite stages embed.
+* {forward}`TauCeti.RestrictedTensor.tprod_eq_ofFinite`: a pure tensor computed at any finite stage
   containing the places where the family differs from the references.
-* `TauCeti.RestrictedTensor.tprod_update_add`, `TauCeti.RestrictedTensor.tprod_update_smul`,
-  `TauCeti.RestrictedTensor.tprod_coord_zero`: pure tensors are multilinear in the entries.
-* `TauCeti.RestrictedTensor.map_id`, `TauCeti.RestrictedTensor.map_comp`: the induced maps are
-  functorial.
-* `TauCeti.RestrictedTensor.congr_symm`, `TauCeti.RestrictedTensor.congr_refl`,
-  `TauCeti.RestrictedTensor.congr_trans`: the induced equivalences are functorial.
-* `TauCeti.RestrictedTensor.finiteEquiv_apply_ofFinite`,
-  `TauCeti.RestrictedTensor.finiteEquiv_symm_apply`: the identification for a finite index type,
-  on finite stages and in the inverse direction.
-* `TauCeti.RestrictedTensor.finiteEquiv_tprod`, `TauCeti.RestrictedTensor.finiteEquiv_symm_tprod`:
-  the identification matches the pure tensors of the same family.
+* {forward}`TauCeti.RestrictedTensor.tprod_update_add`,
+  {forward}`TauCeti.RestrictedTensor.tprod_update_smul`,
+  {forward}`TauCeti.RestrictedTensor.tprod_coord_zero`: pure tensors are multilinear in the entries.
+* {forward}`TauCeti.RestrictedTensor.map_id`, {forward}`TauCeti.RestrictedTensor.map_comp`: the
+  induced maps are functorial.
+* {forward}`TauCeti.RestrictedTensor.congr_symm`, {forward}`TauCeti.RestrictedTensor.congr_refl`,
+  {forward}`TauCeti.RestrictedTensor.congr_trans`: the induced equivalences are functorial.
+* {forward}`TauCeti.RestrictedTensor.finiteEquiv_apply_ofFinite`,
+  {forward}`TauCeti.RestrictedTensor.finiteEquiv_symm_apply`: the identification for a finite index
+  type, on finite stages and in the inverse direction.
+* {forward}`TauCeti.RestrictedTensor.finiteEquiv_tprod`,
+  {forward}`TauCeti.RestrictedTensor.finiteEquiv_symm_tprod`: the identification matches the pure
+  tensors of the same family.
 
 ## References
 
-* D. Flath, *Decomposition of representations into tensor products*, in *Automorphic forms,
-  representations and L-functions*, Proc. Sympos. Pure Math. **33**, Part 1 (1979), §2.
-* J. R. Getz, *An introduction to automorphic representations*, §7.1.
+* D. Flath, _Decomposition of representations into tensor products_, in *Automorphic forms,
+  representations and L-functions*, Proc. Sympos. Pure Math. *33*, Part 1 (1979), §2.
+* J. R. Getz, _An introduction to automorphic representations_, §7.1.
 -/
 
 public noncomputable section
@@ -94,8 +100,8 @@ variable {ι : Type*} [DecidableEq ι] {W : ι → Type*}
 
 variable (R : Type*) [CommSemiring R] [∀ i, AddCommMonoid (W i)] [∀ i, Module R (W i)]
 
-/-- Adjoining reference vectors, as a multilinear map: the pure tensor over `T` with the slots of
-`T \ S` fixed to the references, reindexed by `S`. -/
+/-- Adjoining reference vectors, as a multilinear map: the pure tensor over {lean}`T` with the slots
+of {lean}`T \ S` fixed to the references, reindexed by {lean}`S`. -/
 def stageMultilinear (w : ∀ i, W i) {S T : Finset ι} (h : S ⊆ T) :
     (Π i : S, W i) →ₘₗ[R] ⨂[R] i : T, W i :=
   MultilinearMap.domDomCongrLinearEquiv' R (RingHom.id R) (fun i : {a : T // a.val ∈ S} ↦ W i)
@@ -117,8 +123,8 @@ theorem stageMultilinear_apply (w : ∀ i, W i) {S T : Finset ι} (h : S ⊆ T) 
     rfl
   · simp [hi]
 
-/-- The transition map `⨂_{i ∈ S} W i → ⨂_{i ∈ T} W i` adjoining the reference vectors at the
-places of `T \ S`. -/
+/-- The transition map $`\bigotimes_{i \in S} W i \to \bigotimes_{i \in T} W i` adjoining the
+reference vectors at the places of {lean}`T \ S`. -/
 def stageMap (w : ∀ i, W i) {S T : Finset ι} (h : S ⊆ T) :
     (⨂[R] i : S, W i) →ₗ[R] ⨂[R] i : T, W i :=
   PiTensorProduct.lift (stageMultilinear R w h)
@@ -156,7 +162,7 @@ instance directedSystem (w : ∀ i, W i) :
   map_self S x := stageMap_self w S x
   map_map _ _ _ hST hTU x := stageMap_stageMap w hST hTU x
 
-/-- If linear forms send the references at the places of `T \ S` to `1`, adjoining those
+/-- If linear forms send the references at the places of {lean}`T \ S` to $`1`, adjoining those
 references is injective. -/
 theorem stageMap_injective (w : ∀ i, W i) {S T : Finset ι} (h : S ⊆ T)
     (hw : ∀ i ∈ T, i ∉ S → ∃ φ : Module.Dual R (W i), φ (w i) = 1) :
@@ -182,10 +188,10 @@ end RestrictedTensor
 variable {ι : Type*} [DecidableEq ι] (R : Type*) [CommSemiring R] (W : ι → Type*)
   [∀ i, AddCommMonoid (W i)] [∀ i, Module R (W i)]
 
-/-- The **restricted tensor product** of modules `W i` with respect to reference vectors `w i`:
-the direct limit, over finite sets `S` of indices, of the tensor products `⨂_{i ∈ S} W i`, along
-the maps adjoining reference vectors. Its body is exposed so that the module structure of the direct
-limit transfers to it. -/
+/-- The *restricted tensor product* of modules $`W i` with respect to reference vectors $`w i`: the
+direct limit, over finite sets $`S` of indices, of the tensor products $`\bigotimes_{i \in S} W i`,
+along the maps adjoining reference vectors. Its body is exposed so that the module structure of the
+direct limit transfers to it. -/
 @[expose]
 def RestrictedTensor (w : ∀ i, W i) : Type _ :=
   Module.DirectLimit (fun S : Finset ι ↦ ⨂[R] i : S, W i)
@@ -264,8 +270,8 @@ theorem lift_ofFinite {P : Type*} [AddCommMonoid P] [Module R P]
     (S : Finset ι) (x : ⨂[R] i : S, W i) : lift g hg (ofFinite R W w S x) = g S x :=
   Module.DirectLimit.lift_of _ _ _
 
-/-- If linear forms send the references outside a finite set `S` to `1`, the tensor product over
-`S` embeds in the restricted tensor product. -/
+/-- If linear forms send the references outside a finite set {lean}`S` to $`1`, the tensor product
+over {lean}`S` embeds in the restricted tensor product. -/
 theorem ofFinite_injective' (S : Finset ι)
     (hw : ∀ i ∉ S, ∃ φ : Module.Dual R (W i), φ (w i) = 1) :
     Function.Injective (ofFinite R W w S) := by
@@ -273,16 +279,17 @@ theorem ofFinite_injective' (S : Finset ι)
   obtain ⟨T, hST, hT⟩ := Module.DirectLimit.exists_eq_of_of_eq hxy
   exact stageMap_injective w hST (fun i _ hi ↦ hw i hi) hT
 
-/-- With nonzero references outside a finite set `S` of places, the tensor product of vector
-spaces over `S` embeds in the restricted tensor product. -/
+/-- With nonzero references outside a finite set {lean}`S` of places, the tensor product of vector
+spaces over {lean}`S` embeds in the restricted tensor product. -/
 theorem ofFinite_injective {K : Type*} [Field K] {V : ι → Type*} [∀ i, AddCommGroup (V i)]
     [∀ i, Module K (V i)] {v : ∀ i, V i} (S : Finset ι) (hv : ∀ i ∉ S, v i ≠ 0) :
     Function.Injective (ofFinite K V v S) :=
   ofFinite_injective' S fun i hi ↦ Module.Projective.exists_dual_eq_one K (hv i hi)
 
 variable (R w) in
-/-- The pure tensor `⨂ₜ f` of a family `f` equal to the references at all but finitely many
-places, computed at the finite stage of the places where `f` differs from the references. -/
+/-- The pure tensor $`\bigotimes f` of a family {lean}`f` equal to the references at all but
+finitely many places, computed at the finite stage of the places where {lean}`f` differs from the
+references. -/
 def tprod (f : ∀ i, W i) (hf : {i | f i ≠ w i}.Finite) : RestrictedTensor R W w :=
   ofFinite R W w hf.toFinset (PiTensorProduct.tprod R fun i ↦ f i)
 
@@ -310,8 +317,9 @@ theorem tprod_ref : tprod R w w (by simp) =
     ofFinite R W w ∅ (PiTensorProduct.tprod R fun i ↦ w i) :=
   tprod_eq_ofFinite w _ ∅ fun _ _ ↦ rfl
 
-/-- A finite stage on which the pure tensors of all the families `Function.update f j z`
-can be computed, as pure tensors of the corresponding updates of the restriction of `f`. -/
+/-- A finite stage on which the pure tensors of all the families {name}`Function.update` of $`f` at
+$`j` by $`z` can be computed, as pure tensors of the corresponding updates of the restriction of
+{lean}`f`. -/
 private theorem exists_tprod_update (f : ∀ i, W i) (j : ι) {z₀ : W j}
     (h₀ : {i | Function.update f j z₀ i ≠ w i}.Finite) :
     ∃ (S : Finset ι) (hj : j ∈ S), ∀ (z : W j) (hz : {i | Function.update f j z i ≠ w i}.Finite),
@@ -368,8 +376,8 @@ private theorem map_comp_stageMap (f : ∀ i, W i →ₗ[R] W' i) (hf : ∀ i, f
     · simp [Function.updateFinset_apply_of_mem hi]
     · simp [Function.updateFinset_apply_of_notMem hi, hf]
 
-/-- Linear maps `f i : W i → W' i` sending the references to the references induce a linear map
-of restricted tensor products, `⨂ₜ g ↦ ⨂ₜ (f i (g i))`. -/
+/-- Linear maps $`f i : W i \to W' i` sending the references to the references induce a linear map
+of restricted tensor products, $`\bigotimes g \mapsto \bigotimes f(i)(g(i))`. -/
 def map (f : ∀ i, W i →ₗ[R] W' i) (hf : ∀ i, f i (w i) = w' i) :
     RestrictedTensor R W w →ₗ[R] RestrictedTensor R W' w' :=
   Module.DirectLimit.map (fun S : Finset ι ↦ PiTensorProduct.map fun i : S ↦ f i)
@@ -420,8 +428,8 @@ theorem map_map {W'' : ι → Type*} [∀ i, AddCommMonoid (W'' i)] [∀ i, Modu
       map (fun i ↦ g i ∘ₗ f i) (fun i ↦ by rw [LinearMap.comp_apply, hf, hg]) x := by
   rw [map_comp, LinearMap.comp_apply]
 
-/-- Linear equivalences `e i : W i ≃ W' i` sending the references to the references induce a
-linear equivalence of restricted tensor products, `⨂ₜ g ↦ ⨂ₜ (e i (g i))`. -/
+/-- Linear equivalences $`e i : W i \simeq W' i` sending the references to the references induce a
+linear equivalence of restricted tensor products, $`\bigotimes g \mapsto \bigotimes e(i)(g(i))`. -/
 def congr (e : ∀ i, W i ≃ₗ[R] W' i) (he : ∀ i, e i (w i) = w' i) :
     RestrictedTensor R W w ≃ₗ[R] RestrictedTensor R W' w' :=
   LinearEquiv.ofLinearMap (map (fun i ↦ (e i : W i →ₗ[R] W' i)) he)
@@ -430,7 +438,7 @@ def congr (e : ∀ i, W i ≃ₗ[R] W' i) (he : ∀ i, e i (w i) = w' i) :
     (by rw [← map_comp, ← map_id w']; congr 1; ext i x; simp)
     (by rw [← map_comp, ← map_id w]; congr 1; ext i x; simp)
 
-/-- The underlying linear map of `congr e he` is the map induced by the `e i`. -/
+/-- The underlying linear map of {lean}`congr e he` is the map induced by the $`e(i)`. -/
 theorem toLinearMap_congr (e : ∀ i, W i ≃ₗ[R] W' i) (he : ∀ i, e i (w i) = w' i) :
     (congr e he : RestrictedTensor R W w →ₗ[R] RestrictedTensor R W' w') =
       map (fun i ↦ (e i : W i →ₗ[R] W' i)) he := by
@@ -453,7 +461,7 @@ theorem congr_tprod (e : ∀ i, W i ≃ₗ[R] W' i) (he : ∀ i, e i (w i) = w' 
   rw [← LinearEquiv.coe_toLinearMap, toLinearMap_congr, map_tprod]
   simp only [LinearEquiv.coe_toLinearMap]
 
-/-- The inverse of the equivalence induced by the `e i` is induced by their inverses. -/
+/-- The inverse of the equivalence induced by the $`e(i)` is induced by their inverses. -/
 @[simp]
 theorem congr_symm (e : ∀ i, W i ≃ₗ[R] W' i) (he : ∀ i, e i (w i) = w' i) :
     (congr e he).symm =
@@ -491,7 +499,7 @@ variable [Fintype ι]
 
 variable (R W w) in
 /-- For a finite index type, the restricted tensor product is the tensor product over the full
-stage `Finset.univ`: every finite stage maps to it by adjoining reference vectors. -/
+stage {name}`Finset.univ`: every finite stage maps to it by adjoining reference vectors. -/
 def univStageEquiv : RestrictedTensor R W w ≃ₗ[R] ⨂[R] i : (Finset.univ : Finset ι), W i :=
   { lift (fun S ↦ stageMap R w (Finset.subset_univ S))
       (fun S T h x ↦ stageMap_stageMap w h (Finset.subset_univ T) x) with
@@ -501,7 +509,7 @@ def univStageEquiv : RestrictedTensor R W w ≃ₗ[R] ⨂[R] i : (Finset.univ : 
       simp
     right_inv x := by simp }
 
-/-- For a finite index type, an element of a stage `S` is sent to the full stage by adjoining
+/-- For a finite index type, an element of a stage {lean}`S` is sent to the full stage by adjoining
 references. -/
 @[simp]
 theorem univStageEquiv_ofFinite (S : Finset ι) (x : ⨂[R] i : S, W i) :
@@ -509,7 +517,7 @@ theorem univStageEquiv_ofFinite (S : Finset ι) (x : ⨂[R] i : S, W i) :
   lift_ofFinite (fun S ↦ stageMap R w (Finset.subset_univ S))
     (fun _ T h x ↦ stageMap_stageMap w h (Finset.subset_univ T) x) S x
 
-/-- For a finite index type, the inverse of `univStageEquiv` includes the full stage. -/
+/-- For a finite index type, the inverse of {name}`univStageEquiv` includes the full stage. -/
 @[simp]
 theorem univStageEquiv_symm_apply (x : ⨂[R] i : (Finset.univ : Finset ι), W i) :
     (univStageEquiv R W w).symm x = ofFinite R W w Finset.univ x :=
@@ -517,30 +525,30 @@ theorem univStageEquiv_symm_apply (x : ⨂[R] i : (Finset.univ : Finset ι), W i
 
 variable (R W w) in
 /-- For a finite index type, the restricted tensor product is the tensor product of all the
-factors: the full stage `Finset.univ`, reindexed by `Finset.univ ≃ ι`. -/
+factors: the full stage {name}`Finset.univ`, reindexed by {lean}`(Finset.univ : Finset ι) ≃ ι`. -/
 def finiteEquiv : RestrictedTensor R W w ≃ₗ[R] ⨂[R] i, W i :=
   (univStageEquiv R W w).trans
     (PiTensorProduct.reindex R (fun i : (Finset.univ : Finset ι) ↦ W i)
       (Equiv.subtypeUnivEquiv Finset.mem_univ))
 
-/-- For a finite index type, an element of a stage `S` is sent to the full stage by adjoining
-references, then reindexed by `Finset.univ ≃ ι`. -/
+/-- For a finite index type, an element of a stage {lean}`S` is sent to the full stage by adjoining
+references, then reindexed by {lean}`(Finset.univ : Finset ι) ≃ ι`. -/
 theorem finiteEquiv_apply_ofFinite (S : Finset ι) (x : ⨂[R] i : S, W i) :
     finiteEquiv R W w (ofFinite R W w S x) =
       PiTensorProduct.reindex R (fun i : (Finset.univ : Finset ι) ↦ W i)
         (Equiv.subtypeUnivEquiv Finset.mem_univ) (stageMap R w (Finset.subset_univ S) x) :=
   (LinearEquiv.trans_apply _).trans (congrArg _ (univStageEquiv_ofFinite S x))
 
-/-- For a finite index type, the inverse of `finiteEquiv` reindexes by `ι ≃ Finset.univ` and
-includes the full stage. -/
+/-- For a finite index type, the inverse of {name}`finiteEquiv` reindexes by
+{lean}`ι ≃ (Finset.univ : Finset ι)` and includes the full stage. -/
 theorem finiteEquiv_symm_apply (x : ⨂[R] i, W i) :
     (finiteEquiv R W w).symm x = ofFinite R W w Finset.univ
       ((PiTensorProduct.reindex R (fun i : (Finset.univ : Finset ι) ↦ W i)
         (Equiv.subtypeUnivEquiv Finset.mem_univ)).symm x) :=
   (LinearEquiv.symm_trans_apply x).trans (univStageEquiv_symm_apply _)
 
-/-- For a finite index type, a pure tensor at a stage `S` corresponds to the pure tensor of the
-family extended by references. -/
+/-- For a finite index type, a pure tensor at a stage {lean}`S` corresponds to the pure tensor of
+the family extended by references. -/
 @[simp]
 theorem finiteEquiv_ofFinite_tprod (S : Finset ι) (f : ∀ i : S, W i) :
     finiteEquiv R W w (ofFinite R W w S (PiTensorProduct.tprod R f)) =
@@ -559,8 +567,8 @@ theorem finiteEquiv_tprod (f : ∀ i, W i) (hf : {i | f i ≠ w i}.Finite) :
   rw [tprod_eq_ofFinite f hf Finset.univ fun i hi ↦ absurd (Finset.mem_univ i) hi,
     finiteEquiv_ofFinite_tprod, Function.updateFinset_univ]
 
-/-- For a finite index type, the inverse of `finiteEquiv` sends a pure tensor to the pure tensor
-of the same family. -/
+/-- For a finite index type, the inverse of {name}`finiteEquiv` sends a pure tensor to the pure
+tensor of the same family. -/
 @[simp]
 theorem finiteEquiv_symm_tprod (f : ∀ i, W i) :
     (finiteEquiv R W w).symm (PiTensorProduct.tprod R f) = tprod R w f (Set.toFinite _) := by

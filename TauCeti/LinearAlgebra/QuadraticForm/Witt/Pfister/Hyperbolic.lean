@@ -8,37 +8,40 @@ module
 public import TauCeti.Algebra.Quaternion.SplittingCriterion
 public import TauCeti.LinearAlgebra.QuadraticForm.Quaternary.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Pfister.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic two-fold Pfister forms are hyperbolic
 
-For units `a, b` of a field `K` in which `2` is invertible, the two-fold Pfister form
-`<<a, b>> = <1, -a, -b, ab>` is the norm form of the quaternion algebra `ℍ[K,a,b]`. This file
-proves that the following are equivalent:
+For units $`a, b` of a field $`K` in which $`2` is invertible, the two-fold Pfister form
+$`\langle\langle a, b\rangle\rangle = \langle 1, -a, -b, ab\rangle` is the norm form of the
+quaternion algebra $`\mathbb{H}[K,a,b]`. This file proves that the following are equivalent:
 
-1. `ℍ[K,a,b]` is split, that is isomorphic to `M₂(K)`;
-2. `<<a, b>>` is isotropic;
-3. `<<a, b>>` is hyperbolic, that is isometric to the sum of two hyperbolic planes;
-4. the Witt class of `<<a, b>>` vanishes.
+1. $`\mathbb{H}[K,a,b]` is split, that is isomorphic to $`M_2(K)`;
+2. $`<<a, b>>` is isotropic;
+3. $`<<a, b>>` is hyperbolic, that is isometric to the sum of two hyperbolic planes;
+4. the Witt class of $`<<a, b>>` vanishes.
 
 The equivalence of (2) and (3), that an isotropic two-fold Pfister form is hyperbolic, is the
 first case of the theorem that isotropic Pfister forms are hyperbolic. The equivalence of (1) and
-(4) says that the Witt class of `<<a, b>>` detects whether `ℍ[K,a,b]` is split.
+(4) says that the Witt class of $`<<a, b>>` detects whether $`\mathbb{H}[K,a,b]` is split.
 
 ## Main results
 
-* `TauCeti.anisotropic_pfisterFormClass_two_iff`: `<<a, b>>` is anisotropic exactly when the norm
-  form of `ℍ[K,a,b]` is.
-* `TauCeti.pfisterFormClass_two_tfae`: the four conditions above are equivalent, with the
-  individual equivalences `TauCeti.not_anisotropic_pfisterFormClass_two_iff`,
-  `TauCeti.pfisterFormClass_two_eq_two_nsmul_hyperbolicClass_iff` and
-  `TauCeti.pfisterClass_two_eq_zero_iff`.
+* {forward}`TauCeti.anisotropic_pfisterFormClass_two_iff`: $`<<a, b>>` is anisotropic exactly when
+  the norm form of $`\mathbb{H}[K,a,b]` is.
+* {forward}`TauCeti.pfisterFormClass_two_tfae`: the four conditions above are equivalent, with the
+  individual equivalences {forward}`TauCeti.not_anisotropic_pfisterFormClass_two_iff`,
+  {forward}`TauCeti.pfisterFormClass_two_eq_two_nsmul_hyperbolicClass_iff` and
+  {forward}`TauCeti.pfisterClass_two_eq_zero_iff`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter III, §2 (the splitting
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter III, §2 (the splitting
   criterion, Theorem 2.7) and Chapter X, §1 (isotropic Pfister forms are hyperbolic), with the
-  convention `<<a>> = <1, -a>`.
+  convention $`<<a>> = <1, -a>`.
 -/
 
 public section
@@ -52,8 +55,8 @@ universe u
 
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 
-/-- The two-fold Pfister form `<<a, b>>` is anisotropic exactly when the norm form of the
-quaternion algebra `ℍ[K,a,b]` is. -/
+/-- The two-fold Pfister form $`<<a, b>>` is anisotropic exactly when the norm form of the
+quaternion algebra $`\mathbb{H}[K,a,b]` is. -/
 theorem anisotropic_pfisterFormClass_two_iff (a b : Kˣ) :
     (pfisterFormClass ![a, b]).Anisotropic ↔
       (_root_.QuaternionAlgebra.normForm (a : K) 0 (b : K)).Anisotropic := by
@@ -65,7 +68,7 @@ theorem anisotropic_pfisterFormClass_two_iff (a b : Kˣ) :
     presentedForm_eq_weightedSumSquares_coe, hw,
     (QuaternionAlgebra.equivalent_normForm_weightedSumSquares (a : K) (b : K)).anisotropic_iff]
 
-/-- **A two-fold Pfister form is isotropic exactly when it is hyperbolic.** -/
+/-- *A two-fold Pfister form is isotropic exactly when it is hyperbolic.* -/
 theorem not_anisotropic_pfisterFormClass_two_iff (a b : Kˣ) :
     ¬ (pfisterFormClass ![a, b]).Anisotropic ↔
       pfisterFormClass ![a, b] = 2 • hyperbolicClass K := by
@@ -88,12 +91,12 @@ theorem not_anisotropic_pfisterFormClass_two_iff (a b : Kˣ) :
   · rw [h, two_nsmul]
     exact not_anisotropic_hyperbolicClass_add _
 
-/-- **Isotropy, hyperbolicity and splitting for two-fold Pfister forms.** For units `a, b`, the
+/-- *Isotropy, hyperbolicity and splitting for two-fold Pfister forms.* For units $`a, b`, the
 following are equivalent:
-1. `ℍ[K,a,b]` is isomorphic to `M₂(K)`;
-2. `<<a, b>>` is isotropic;
-3. `<<a, b>>` is the sum of two hyperbolic planes;
-4. the Witt class of `<<a, b>>` vanishes. -/
+1. $`\mathbb{H}[K,a,b]` is isomorphic to $`M_2(K)`;
+2. $`<<a, b>>` is isotropic;
+3. $`<<a, b>>` is the sum of two hyperbolic planes;
+4. the Witt class of $`<<a, b>>` vanishes. -/
 theorem pfisterFormClass_two_tfae (a b : Kˣ) :
     [Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] Matrix (Fin 2) (Fin 2) K),
       ¬ (pfisterFormClass ![a, b]).Anisotropic,
@@ -114,15 +117,15 @@ theorem pfisterFormClass_two_tfae (a b : Kˣ) :
     simpa [h] using rank_pfisterFormClass ![a, b]
   tfae_finish
 
-/-- **Hyperbolicity criterion for two-fold Pfister forms**: the regular form class of `<<a, b>>`
-is the sum of two hyperbolic planes exactly when `ℍ[K,a,b]` is split. -/
+/-- *Hyperbolicity criterion for two-fold Pfister forms*: the regular form class of $`<<a, b>>`
+is the sum of two hyperbolic planes exactly when $`\mathbb{H}[K,a,b]` is split. -/
 theorem pfisterFormClass_two_eq_two_nsmul_hyperbolicClass_iff (a b : Kˣ) :
     pfisterFormClass ![a, b] = 2 • hyperbolicClass K ↔
       Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] Matrix (Fin 2) (Fin 2) K) :=
   (pfisterFormClass_two_tfae a b).out 3 1
 
-/-- The Witt class of the two-fold Pfister form `<<a, b>>` vanishes exactly when `ℍ[K,a,b]` is
-split. -/
+/-- The Witt class of the two-fold Pfister form $`<<a, b>>` vanishes exactly when
+$`\mathbb{H}[K,a,b]` is split. -/
 theorem pfisterClass_two_eq_zero_iff (a b : Kˣ) :
     pfisterClass ![a, b] = 0 ↔
       Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] Matrix (Fin 2) (Fin 2) K) :=

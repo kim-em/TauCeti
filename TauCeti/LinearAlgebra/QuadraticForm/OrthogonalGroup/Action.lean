@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Orthogonal actions on quadratic level sets
 

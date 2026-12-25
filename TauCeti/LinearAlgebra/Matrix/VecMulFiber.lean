@@ -10,20 +10,23 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.Field.Basic
 import Mathlib.GroupTheory.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of a vector-matrix product in the matrix
 
-Fix a nonzero vector `m : κ → F` over a finite field `F`. The map `G ↦ m ᵥ* G` from `κ × ι`
-matrices to `ι → F` is additive and onto, so all its fibres have the size of its kernel, which is
-`q^((|κ| - 1) n)` when `F` has `q` elements and `ι` has `n`. In other words, `m ᵥ* G` is
-equidistributed as `G` runs over the matrices. This is the counting step in the proof of the
-Gilbert–Varshamov bound for linear codes.
+Fix a nonzero vector $`m : \kappa \to F` over a finite field $`F`. The map $`G \mapsto m G` from
+$`\kappa \times \iota` matrices to $`\iota \to F` is additive and onto, so all its fibres have the
+size of its kernel, which is $`q^{(|\kappa| - 1) n}` when $`F` has $`q` elements and $`\iota` has
+$`n`. In other words, $`m G` is equidistributed as $`G` runs over the matrices. This is the
+counting step in the proof of the Gilbert–Varshamov bound for linear codes.
 
 ## Main results
 
-* `Matrix.card_filter_vecMul_mem`: for a nonzero `m : κ → F` and a set `s` of words, exactly
-  `q^((|κ| - 1) n) |s|` matrices `G` give `m ᵥ* G ∈ s`.
+* {forward}`Matrix.card_filter_vecMul_mem`: for a nonzero $`m : \kappa \to F` and a set $`s` of
+  words, exactly $`q^{(|\kappa| - 1) n} |s|` matrices $`G` give $`m G \in s`.
 -/
 
 public section
@@ -35,9 +38,10 @@ namespace Matrix
 variable {κ ι F : Type*} [Fintype κ] [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Field F]
   [Fintype F] [DecidableEq F]
 
-/-- For a nonzero `m : κ → F`, the words `m ᵥ* G` with `G` running over the matrices `κ × ι`
-are equidistributed: for every set `s` of words, exactly `q^((|κ| - 1) n) |s|` matrices `G` give
-`m ᵥ* G ∈ s`, where `F` has `q` elements and `ι` has `n`. -/
+/-- For a nonzero $`m : \kappa \to F`, the words $`m G` with $`G` running over the matrices
+$`\kappa \times \iota` are equidistributed: for every set {lean}`s` of words, exactly
+$`q^{(|\kappa| - 1) n} |s|` matrices $`G` give $`m G \in s`, where {lean}`F` has $`q` elements and
+{lean}`ι` has $`n`. -/
 theorem card_filter_vecMul_mem {m : κ → F} (hm : m ≠ 0) (s : Finset (ι → F)) :
     #{G : Matrix κ ι F | m ᵥ* G ∈ s} =
       Fintype.card F ^ ((Fintype.card κ - 1) * Fintype.card ι) * #s := by

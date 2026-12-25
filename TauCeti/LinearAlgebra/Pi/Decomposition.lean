@@ -6,35 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decompositions of a module into a finite product
 
-Let `M` be a module and `A : ι → Type*` a finite family of modules. Linear maps `J k : A k → M`
-and `p k : M → A k` with
+Let $`M` be a module and $`A : \iota \to \mathrm{Type}^*` a finite family of modules. Linear maps
+$`J k : A k \to M` and $`p k : M \to A k` with
 
-`p k ∘ J k = id`, `p k ∘ J l = 0` for `k ≠ l`, and `∑ k, J k ∘ p k = id`
+$`p k \circ J k = id`, $`p k \circ J l = 0` for $`k \ne l`, and $`\sum_k J k \circ p k = id`
 
-(`LinearMap.IsPiDecomposition J p`) exhibit `M` as the direct sum of the images of the `J k`, with
-projections `p k`. The coordinate inclusions and projections of `Π k, A k` are the model
-(`LinearMap.isPiDecomposition_single_proj`), and every such decomposition identifies `M` with
-`Π k, A k`, by `u ↦ (p k u)ₖ` with inverse `x ↦ ∑ k, J k (x k)`
-(`LinearEquiv.ofPiDecomposition`). Reindexing by a bijection gives a decomposition again
-(`LinearMap.IsPiDecomposition.comp_equiv`). The even part `Ω^even = ⊕ₖ Ω^{2k}` of the
-differential forms is the geometric example: it is how the bundle of all even-degree terms of a
-complex is decomposed.
+({forward}`LinearMap.IsPiDecomposition` $`J` $`p`) exhibit $`M` as the direct sum of the images of
+the $`J k`, with projections $`p k`. The coordinate inclusions and projections of $`\Pi k, A k` are
+the model ({forward}`LinearMap.isPiDecomposition_single_proj`), and every such decomposition
+identifies $`M` with $`\Pi k, A k`, by $`u \mapsto (p k u)_k` with inverse
+$`x \mapsto \sum_k J k (x k)` ({forward}`LinearEquiv.ofPiDecomposition`). Reindexing by a bijection
+gives a decomposition again ({forward}`LinearMap.IsPiDecomposition.comp_equiv`). The even part
+$`\Omega^{\mathrm{even}} = \bigoplus_k \Omega^{2k}` of the differential forms is the geometric
+example: it is how the bundle of all even-degree terms of a complex is decomposed.
 
-Relative to such decompositions of `M` and `M'`, a map assembled from blocks `f k : A k → B k`
-as `∑ k, J' k ∘ f k ∘ p k` is the conjugate of the componentwise map `LinearMap.piMap f`
-(`LinearEquiv.symm_comp_piMap_comp_ofPiDecomposition`), also through the decompositions
-reindexed by a bijection (`LinearEquiv.symm_comp_piMap_comp_ofPiDecomposition_comp_equiv`). So
-compositions, exactness and homology of block-diagonal maps reduce to those of their blocks:
-composition by `LinearEquiv.symm_comp_piMap_comp_comp_symm_comp_piMap_comp` and homology by
-`LinearEquiv.finrank_ker_symm_comp_piMap_comp_quotient_range`, both in
-`TauCeti.LinearAlgebra.Pi.Map`, and exactness by `LinearEquiv.symm_comp_comp_exact_iff_exact`
-followed by `LinearMap.exact_piMap_iff`.
-These are the algebraic steps that identify the cohomology and the exactness of a complex folded
-into a two-periodic one, `Ω^even → Ω^odd → Ω^even`, with those of the original complex.
+Relative to such decompositions of $`M` and $`M'`, a map assembled from blocks $`f k : A k \to B k`
+as $`\sum_k J' k \circ f k \circ p k` is the conjugate of the componentwise map
+{name}`LinearMap.piMap` of $`f` ({forward}`LinearEquiv.symm_comp_piMap_comp_ofPiDecomposition`),
+also through the decompositions reindexed by a bijection
+({forward}`LinearEquiv.symm_comp_piMap_comp_ofPiDecomposition_comp_equiv`). So compositions,
+exactness and homology of block-diagonal maps reduce to those of their blocks: composition by
+{name (scope := "TauCeti.LinearAlgebra.Pi.Map")}`LinearEquiv.symm_comp_piMap_comp_comp_symm_comp_piMap_comp`
+and homology by
+{name (scope := "TauCeti.LinearAlgebra.Pi.Map")}`LinearEquiv.finrank_ker_symm_comp_piMap_comp_quotient_range`,
+both in {module -checked}`TauCeti.LinearAlgebra.Pi.Map`, and exactness by
+{name (scope := "TauCeti.Algebra.Exact.Basic")}`LinearEquiv.symm_comp_comp_exact_iff_exact` followed
+by {name (scope := "TauCeti.Algebra.Exact.Pi")}`LinearMap.exact_piMap_iff`. These are the algebraic
+steps that identify the cohomology and the exactness of a complex folded into a two-periodic one,
+$`\Omega^{\mathrm{even}} \to \Omega^{\mathrm{odd}} \to \Omega^{\mathrm{even}}`, with those of the
+original complex.
 -/
 
 public section
@@ -48,27 +55,28 @@ variable {R : Type*} [Semiring R] {ι : Type*} [Fintype ι] {M : Type*} [AddComm
 
 namespace LinearMap
 
-/-- **A decomposition of a module into a finite product.** The maps `J k : A k → M` and
-`p k : M → A k` satisfy `p k ∘ J k = id`, `p k ∘ J l = 0` for `k ≠ l` and
-`∑ k, J k ∘ p k = id`: `M` is the direct sum of the images of the `J k`, with projections
-`p k`. -/
+/-- *A decomposition of a module into a finite product.* The maps $`J k : A k \to M` and
+$`p k : M \to A k` satisfy $`p k \circ J k = id`, $`p k \circ J l = 0` for $`k \ne l` and
+$`\sum_k J k \circ p k = id`: {lean}`M` is the direct sum of the images of the $`J k`, with
+projections $`p k`. -/
 structure IsPiDecomposition (J : ∀ k, A k →ₗ[R] M) (p : ∀ k, M →ₗ[R] A k) : Prop where
-  /-- Each `p k` is a left inverse of `J k`. -/
+  /-- Each {lean}`p k` is a left inverse of {lean}`J k`. -/
   comp_self : ∀ k, p k ∘ₗ J k = LinearMap.id
-  /-- The projection `p k` kills the image of `J l` for `l ≠ k`. -/
+  /-- The projection {lean}`p k` kills the image of {lean}`J l` for $`l \ne k`. -/
   comp_of_ne : ∀ k l, k ≠ l → p k ∘ₗ J l = 0
-  /-- The images of the `J k` span `M`. -/
+  /-- The images of the $`J k` span {lean}`M`. -/
   sum_comp : ∑ k, J k ∘ₗ p k = LinearMap.id
 
 variable (R A) in
-/-- The coordinate inclusions and projections decompose `Π k, A k`. -/
+/-- The coordinate inclusions and projections decompose {lean}`Π k, A k`. -/
 theorem isPiDecomposition_single_proj [DecidableEq ι] :
     IsPiDecomposition (single R A) (proj (R := R) (φ := A)) where
   comp_self := proj_comp_single_same R A
   comp_of_ne := proj_comp_single_ne R A
   sum_comp := LinearMap.ext fun x ↦ by simp [LinearMap.sum_apply, Finset.univ_sum_single]
 
-/-- Reindexing a decomposition by a bijection `σ : ι' ≃ ι` gives a decomposition. -/
+/-- Reindexing a decomposition by a bijection $`\sigma : \iota' \simeq \iota` gives a decomposition.
+-/
 theorem IsPiDecomposition.comp_equiv {J : ∀ k, A k →ₗ[R] M} {p : ∀ k, M →ₗ[R] A k}
     (h : IsPiDecomposition J p) {ι' : Type*} [Fintype ι'] (σ : ι' ≃ ι) :
     IsPiDecomposition (fun k ↦ J (σ k)) (fun k ↦ p (σ k)) where
@@ -82,9 +90,9 @@ namespace LinearEquiv
 
 variable {J : ∀ k, A k →ₗ[R] M} {p : ∀ k, M →ₗ[R] A k}
 
-/-- **The identification of a decomposed module with a finite product.** A decomposition
-`LinearMap.IsPiDecomposition J p` identifies `M` with `Π k, A k`, by `u ↦ (p k u)ₖ`, with inverse
-`x ↦ ∑ k, J k (x k)`. -/
+/-- *The identification of a decomposed module with a finite product.* A decomposition
+{lean}`LinearMap.IsPiDecomposition J p` identifies {lean}`M` with {lean}`Π k, A k`, by
+$`u \mapsto (p k u)_k`, with inverse $`x \mapsto \sum_k J k (x k)`. -/
 def ofPiDecomposition (h : IsPiDecomposition J p) : M ≃ₗ[R] ∀ k, A k :=
   LinearEquiv.ofLinearMap (LinearMap.pi p) (∑ k, J k ∘ₗ LinearMap.proj k)
     (by
@@ -115,9 +123,9 @@ variable {M' : Type*} [AddCommMonoid M'] [Module R M'] {B : ι → Type*}
   [∀ k, AddCommMonoid (B k)] [∀ k, Module R (B k)] {J' : ∀ k, B k →ₗ[R] M'}
   {p' : ∀ k, M' →ₗ[R] B k} {h' : IsPiDecomposition J' p'}
 
-/-- **Block-diagonal maps.** Relative to decompositions of `M` and `M'`, the conjugate of the
-componentwise map `LinearMap.piMap f` is the map `∑ k, J' k ∘ f k ∘ p k` assembled from the
-blocks `f k : A k → B k`. -/
+/-- *Block-diagonal maps.* Relative to decompositions of {lean}`M` and {lean}`M'`, the conjugate of
+the componentwise map {lean}`LinearMap.piMap f` is the map {lean}`∑ k, J' k ∘ f k ∘ p k` assembled
+from the blocks $`f k : A k \to B k`. -/
 theorem symm_comp_piMap_comp_ofPiDecomposition (f : ∀ k, A k →ₗ[R] B k) :
     (ofPiDecomposition h').symm.toLinearMap ∘ₗ LinearMap.piMap f ∘ₗ
         (ofPiDecomposition h).toLinearMap =
@@ -125,9 +133,9 @@ theorem symm_comp_piMap_comp_ofPiDecomposition (f : ∀ k, A k →ₗ[R] B k) :
   ext u
   simp [LinearMap.sum_apply]
 
-/-- **Reindexed block-diagonal maps.** Relative to the decompositions of `M` and `M'` reindexed by
-a bijection `σ : ι' ≃ ι`, the conjugate of the componentwise map of the reindexed blocks
-`f (σ k)` is again the map `∑ k, J' k ∘ f k ∘ p k`. -/
+/-- *Reindexed block-diagonal maps.* Relative to the decompositions of {lean}`M` and {lean}`M'`
+reindexed by a bijection $`\sigma : \iota' \simeq \iota`, the conjugate of the componentwise map of
+the reindexed blocks $`f(\sigma(k))` is again the map {lean}`∑ k, J' k ∘ f k ∘ p k`. -/
 theorem symm_comp_piMap_comp_ofPiDecomposition_comp_equiv {ι' : Type*} [Fintype ι']
     (σ : ι' ≃ ι) (f : ∀ k, A k →ₗ[R] B k) :
     (ofPiDecomposition (h'.comp_equiv σ)).symm.toLinearMap ∘ₗ

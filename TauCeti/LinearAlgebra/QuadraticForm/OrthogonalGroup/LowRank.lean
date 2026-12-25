@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal groups in dimension one
 
-On a free module of rank one over an integral domain every linear endomorphism is a scalar `c`,
-and `c` preserves a nonzero quadratic map valued in a torsion-free module exactly when
-`c * c = 1`, that is when `c = 1` or `c = -1`. So the orthogonal group of such a quadratic map on
-a line is `{1, -1}`, of order two when `2 ≠ 0`. Over any commutative ring, the reflection in any
-vector of invertible norm on a free module of rank one is `-1`.
+On a free module of rank one over an integral domain every linear endomorphism is a scalar $`c`, and
+$`c` preserves a nonzero quadratic map valued in a torsion-free module exactly when
+$`c \cdot c = 1`, that is when $`c = 1` or $`c = -1`. So the orthogonal group of such a quadratic
+map on a line is $`\{1, -1\}`, of order two when $`2 \ne 0`. Over any commutative ring, the
+reflection in any vector of invertible norm on a free module of rank one is $`-1`.
 
 Together with the triviality of the special orthogonal group in rank at most one
-(`QuadraticMap.specialOrthogonalGroup_eq_bot_of_finrank_le_one`), this is the dimension-one
-boundary case of the orthogonal-group calculations: for `Q x = a x²` with `a ≠ 0` over a field,
-the group `O(Q)` is `{±1}`, `SO(Q)` is trivial, and `-1` is the reflection in every nonzero vector.
-The last fact is what computes the spinor norm of `-1` as the square class of `a`
-(`CliffordAlgebra.orthogonalSpinorNorm_negOrthogonal_smul_sq`).
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.LowRank")}`QuadraticMap.specialOrthogonalGroup_eq_bot_of_finrank_le_one`),
+this is the dimension-one boundary case of the orthogonal-group calculations: for $`Q x = a x^2`
+with $`a \ne 0` over a field, the group $`O(Q)` is $`\{\pm 1\}`, $`\operatorname{SO}(Q)` is trivial,
+and $`-1` is the reflection in every nonzero vector. The last fact is what computes the spinor norm
+of $`-1` as the square class of $`a`
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.LowRank")}`CliffordAlgebra.orthogonalSpinorNorm_negOrthogonal_smul_sq`).
 
 ## Main results
 
-* `TauCeti.QuadraticMap.mem_orthogonalGroup_iff_of_finrank_eq_one`: in rank one, the isometries of
-  a nonzero quadratic map valued in a torsion-free module are exactly `1` and `-1`.
-* `TauCeti.QuadraticMap.eq_one_or_eq_negOrthogonal_of_finrank_eq_one`: the same dichotomy for
-  elements of the orthogonal group.
-* `TauCeti.QuadraticMap.card_orthogonalGroup_of_finrank_eq_one`: if moreover `2 ≠ 0`, the
-  orthogonal group has exactly two elements.
-* `QuadraticMap.reflection_eq_neg_of_finrank_eq_one` and
-  `QuadraticMap.reflectionOrthogonal_eq_negOrthogonal_of_finrank_eq_one`: in rank one, the
-  reflection in any vector of invertible norm is `-1`.
+* {forward}`TauCeti.QuadraticMap.mem_orthogonalGroup_iff_of_finrank_eq_one`: in rank one, the
+  isometries of a nonzero quadratic map valued in a torsion-free module are exactly $`1` and $`-1`.
+* {forward}`TauCeti.QuadraticMap.eq_one_or_eq_negOrthogonal_of_finrank_eq_one`: the same dichotomy
+  for elements of the orthogonal group.
+* {forward}`TauCeti.QuadraticMap.card_orthogonalGroup_of_finrank_eq_one`: if moreover $`2 \ne 0`,
+  the orthogonal group has exactly two elements.
+* {forward}`QuadraticMap.reflection_eq_neg_of_finrank_eq_one` and
+  {forward}`QuadraticMap.reflectionOrthogonal_eq_negOrthogonal_of_finrank_eq_one`: in rank one, the
+  reflection in any vector of invertible norm is $`-1`.
 -/
 
 public section
@@ -47,8 +51,8 @@ section Domain
 
 variable [IsDomain R]
 
-/-- **The orthogonal group of a line.** On a free module of rank one over a domain, the isometries
-of a nonzero quadratic map valued in a torsion-free module are exactly `1` and `-1`. -/
+/-- *The orthogonal group of a line.* On a free module of rank one over a domain, the isometries
+of a nonzero quadratic map valued in a torsion-free module are exactly $`1` and $`-1`. -/
 theorem mem_orthogonalGroup_iff_of_finrank_eq_one [Module.IsTorsionFree R N]
     {Q : QuadraticMap R M N} (hQ : Q ≠ 0) (hM : Module.finrank R M = 1) {f : M ≃ₗ[R] M} :
     f ∈ orthogonalGroup Q ↔ f = 1 ∨ f = LinearEquiv.neg R := by
@@ -72,16 +76,16 @@ theorem mem_orthogonalGroup_iff_of_finrank_eq_one [Module.IsTorsionFree R N]
     · exact one_mem _
     · exact Q.neg_mem_orthogonalGroup
 
-/-- In rank one, every isometry of a nonzero quadratic map is `1` or `Q.negOrthogonal`. -/
+/-- In rank one, every isometry of a nonzero quadratic map is $`1` or {lean}`Q.negOrthogonal`. -/
 theorem eq_one_or_eq_negOrthogonal_of_finrank_eq_one [Module.IsTorsionFree R N]
     {Q : QuadraticMap R M N} (hQ : Q ≠ 0) (hM : Module.finrank R M = 1) (g : orthogonalGroup Q) :
     g = 1 ∨ g = Q.negOrthogonal :=
   ((mem_orthogonalGroup_iff_of_finrank_eq_one hQ hM).mp g.property).imp
     (fun h ↦ Subtype.ext (by simpa using h)) (fun h ↦ Subtype.ext (by simpa using h))
 
-/-- **The orthogonal group of a line has order two.** On a free module of rank one over a domain
-in which `2 ≠ 0`, a nonzero quadratic map valued in a torsion-free module has exactly the two
-isometries `1` and `-1`. -/
+/-- *The orthogonal group of a line has order two.* On a free module of rank one over a domain
+in which $`2 \ne 0`, a nonzero quadratic map valued in a torsion-free module has exactly the two
+isometries $`1` and $`-1`. -/
 theorem card_orthogonalGroup_of_finrank_eq_one [NeZero (2 : R)] [Module.IsTorsionFree R N]
     {Q : QuadraticMap R M N} (hQ : Q ≠ 0) (hM : Module.finrank R M = 1) :
     Nat.card (orthogonalGroup Q) = 2 := by
@@ -96,7 +100,7 @@ section Reflection
 
 variable (Q : QuadraticForm R M) (v : M) [Invertible (Q v)]
 
-/-- **In rank one, every reflection is `-1`.** The reflection in a vector of invertible norm on a
+/-- *In rank one, every reflection is $`-1`.* The reflection in a vector of invertible norm on a
 free module of rank one over a commutative ring is negation. -/
 theorem _root_.QuadraticMap.reflection_eq_neg_of_finrank_eq_one (hM : Module.finrank R M = 1) :
     reflection Q v = LinearEquiv.neg R := by
@@ -114,7 +118,8 @@ theorem _root_.QuadraticMap.reflection_eq_neg_of_finrank_eq_one (hM : Module.fin
     simpa only [← map_smul, he, smul_neg, LinearEquiv.neg_apply] using
       congrArg (fun x ↦ e.symm m • x) h
 
-/-- In rank one, the bundled reflection in a vector of invertible norm is `Q.negOrthogonal`. -/
+/-- In rank one, the bundled reflection in a vector of invertible norm is {lean}`Q.negOrthogonal`.
+-/
 theorem _root_.QuadraticMap.reflectionOrthogonal_eq_negOrthogonal_of_finrank_eq_one
     (hM : Module.finrank R M = 1) :
     reflectionOrthogonal Q v = Q.negOrthogonal :=

@@ -10,27 +10,29 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import Mathlib.RingTheory.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Scharlau transfer of quadratic forms
 
-The Scharlau transfer along a linear functional `s : L →ₗ[K] K` is the composite `s ∘ Q`,
-on the underlying `K`-space. It is built from Mathlib's `LinearMap.compQuadraticMap'`.
-It commutes with orthogonal sums and composition of functionals, and carries isometries
-over `L` to isometries over `K`.
+The Scharlau transfer along a linear functional $`s`, a $`K`-linear map from $`L` to $`K` is the
+composite $`s \circ Q`, on the underlying $`K`-space. It is built from Mathlib's
+{name}`LinearMap.compQuadraticMap'`. It commutes with orthogonal sums and composition of
+functionals, and carries isometries over $`L` to isometries over $`K`.
 
 For a field over a commutative ring in which two is invertible, a nonzero functional preserves
 the radical, after restriction of scalars, and hence preserves and reflects nondegeneracy.
 Neither finiteness nor separability is needed for this assertion. Finiteness is needed to
 compare arbitrary nonzero functionals, and separability makes the trace a nonzero choice.
-The dimension of the transferred space is given by `Module.finrank_mul_finrank`.
+The dimension of the transferred space is given by {name}`Module.finrank_mul_finrank`.
 
 This is the form-level construction used to transfer isometry classes and Witt classes.
 Transfer is additive; it is not in general multiplicative on Witt rings.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -43,8 +45,9 @@ variable {K L V W : Type*} [CommSemiring K] [CommSemiring L] [Algebra K L]
   [AddCommMonoid V] [Module L V] [Module K V] [IsScalarTower K L V]
   [AddCommMonoid W] [Module L W] [Module K W] [IsScalarTower K L W]
 
-/-- The Scharlau transfer of `Q` along `s`, on the underlying space over the smaller ring.
-Nonzeroness of `s` is required for preservation of regularity, not for this definition. -/
+/-- The Scharlau transfer of {lean}`Q` along {lean}`s`, on the underlying space over the smaller
+ring. Nonzeroness of {lean}`s` is required for preservation of regularity, not for this definition.
+-/
 def scharlauTransfer (Q : QuadraticForm L V) (s : L →ₗ[K] K) : QuadraticForm K V :=
   s.compQuadraticMap' Q
 
@@ -95,7 +98,8 @@ theorem scharlauTransfer_prod (Q : QuadraticForm L V) (R : QuadraticForm L W)
   ext x
   simp
 
-/-- Transfer commutes with pullback along an `L`-linear map, viewed as a `K`-linear map. -/
+/-- Transfer commutes with pullback along an {lean}`L`-linear map, viewed as a {lean}`K`-linear map.
+-/
 @[simp]
 theorem scharlauTransfer_comp (Q : QuadraticForm L V) (s : L →ₗ[K] K) (f : W →ₗ[L] V) :
     (Q.comp f).scharlauTransfer s = (Q.scharlauTransfer s).comp (f.restrictScalars K) := by
@@ -135,7 +139,7 @@ variable {K L V : Type*} [CommRing K] [CommRing L] [Algebra K L]
 
 variable (K) in
 /-- Transfer along the algebra trace. For a finite separable field extension the functional is
-nonzero, by `Algebra.trace_ne_zero`. -/
+nonzero, by {name}`Algebra.trace_ne_zero`. -/
 noncomputable def traceTransfer (Q : QuadraticForm L V) : QuadraticForm K V :=
   Q.scharlauTransfer (Algebra.trace K L)
 

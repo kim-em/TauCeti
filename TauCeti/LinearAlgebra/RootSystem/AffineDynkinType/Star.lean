@@ -7,34 +7,41 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exceptional affine Dynkin diagrams as stars
 
-The exceptional simply-laced affine Dynkin diagrams are three-armed stars. This file identifies
-the arm-coordinate numbering of `TauCeti.AffineDynkinType.graph` with the canonical star indices
-used by `TauCeti.starCartanMatrix`:
+The exceptional simply-laced affine Dynkin diagrams are three-armed stars. This file identifies the
+arm-coordinate numbering of {name}`TauCeti.AffineDynkinType.graph` with the canonical star indices
+used by {name}`TauCeti.starCartanMatrix`:
 
-```text
+```
   affine E₆ = T₃,₃,₃,    affine E₇ = T₂,₄,₄,    affine E₈ = T₂,₃,₆.
 ```
 
-The parameters in `TauCeti.StarIndex` count vertices beyond the centre, so the corresponding arm
-vectors are `![2, 2, 2]`, `![1, 3, 3]`, and `![1, 2, 5]`. The explicit equivalences below send the
-star centre to affine node `0` and number every arm outwards. They identify both the generalized
-Cartan matrices and their diagram graphs, allowing results about stars to be applied directly to
-the affine exceptional types.
+The parameters in {name}`TauCeti.StarIndex` count vertices beyond the centre, so the corresponding
+arm vectors are {lean}`![2, 2, 2]`, {lean}`![1, 3, 3]`, and {lean}`![1, 2, 5]`. The explicit
+equivalences below send the star centre to affine node $`0` and number every arm outwards. They
+identify both the generalized Cartan matrices and their diagram graphs, allowing results about stars
+to be applied directly to the affine exceptional types.
 
 ## Main definitions
 
-* `TauCeti.AffineDynkinType.starIndexEquivE6`, `starIndexEquivE7`, and `starIndexEquivE8` are the
-  explicit relabellings from the three canonical star index types to the affine node types.
-* `TauCeti.AffineDynkinType.starGraphIsoE6`, `starGraphIsoE7`, and `starGraphIsoE8` identify the
+* {forward}`TauCeti.AffineDynkinType.starIndexEquivE6`,
+  {forward (full := TauCeti.AffineDynkinType.starIndexEquivE7)}`starIndexEquivE7`, and
+  {forward (full := TauCeti.AffineDynkinType.starIndexEquivE8)}`starIndexEquivE8` are the explicit
+  relabellings from the three canonical star index types to the affine node types.
+* {forward}`TauCeti.AffineDynkinType.starGraphIsoE6`,
+  {forward (full := TauCeti.AffineDynkinType.starGraphIsoE7)}`starGraphIsoE7`, and
+  {forward (full := TauCeti.AffineDynkinType.starGraphIsoE8)}`starGraphIsoE8` identify the
   corresponding star diagrams with the affine exceptional diagrams.
 
 ## References
 
-The star descriptions follow V. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4 and
+The star descriptions follow V. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4 and
 Table Aff 1.
 -/
 
@@ -67,9 +74,9 @@ private theorem e6StarEmbedding_injective : Function.Injective e6StarEmbedding :
     all_goals congr 1
     all_goals exact Fin.ext (by omega)
 
-/-- The arm-coordinate relabelling from the star `T₃,₃,₃` to affine `E₆`. It sends the
-centre to node `0` and sends the vertices on arms `i = 0, 1, 2`, in order away from the centre, to
-`1, 2`, to `3, 4`, and to `5, 6`, respectively. -/
+/-- The arm-coordinate relabelling from the star $`T_{3,3,3}` to affine $`E_6`. It sends the
+centre to node $`0` and sends the vertices on arms $`i = 0, 1, 2`, in order away from the centre, to
+$`1, 2`, to $`3, 4`, and to $`5, 6`, respectively. -/
 noncomputable def starIndexEquivE6 : StarIndex ![2, 2, 2] ≃ Fin E6.nodes :=
   Equiv.ofBijective e6StarEmbedding <|
     (Fintype.bijective_iff_injective_and_card _).2 ⟨e6StarEmbedding_injective, by
@@ -77,7 +84,7 @@ noncomputable def starIndexEquivE6 : StarIndex ![2, 2, 2] ≃ Fin E6.nodes :=
         Fin.sum_univ_three]
       norm_num [Matrix.cons_val_two]⟩
 
-/-- The affine `E₆` star relabelling sends the centre to node `0`. -/
+/-- The affine $`E_6` star relabelling sends the centre to node $`0`. -/
 @[simp] theorem starIndexEquivE6_none :
     @DFunLike.coe (StarIndex ![2, 2, 2] ≃ Fin 7) (StarIndex ![2, 2, 2])
       (fun _ ↦ Fin 7) EquivLike.toFunLike starIndexEquivE6 none = 0 := by
@@ -85,7 +92,7 @@ noncomputable def starIndexEquivE6 : StarIndex ![2, 2, 2] ≃ Fin E6.nodes :=
   change e6StarEmbedding none = 0
   rfl
 
-/-- The affine `E₆` star relabelling sends an arm vertex to its prescribed affine node. -/
+/-- The affine $`E_6` star relabelling sends an arm vertex to its prescribed affine node. -/
 @[simp] theorem starIndexEquivE6_some (i : Fin 3) (s : Fin (![2, 2, 2] i)) :
     @DFunLike.coe (StarIndex ![2, 2, 2] ≃ Fin 7) (StarIndex ![2, 2, 2])
       (fun _ ↦ Fin 7) EquivLike.toFunLike starIndexEquivE6 (some ⟨i, s⟩) =
@@ -96,7 +103,7 @@ noncomputable def starIndexEquivE6 : StarIndex ![2, 2, 2] ≃ Fin E6.nodes :=
   change e6StarEmbedding (some ⟨i, s⟩) = _
   rfl
 
-/-- The inverse affine `E₆` relabelling, listed in affine-node order. -/
+/-- The inverse affine $`E_6` relabelling, listed in affine-node order. -/
 @[simp] theorem starIndexEquivE6_symm_apply (v : Fin 7) :
     (@Equiv.symm (StarIndex ![2, 2, 2]) (Fin 7) starIndexEquivE6) v =
       ![none, some ⟨0, ⟨0, by decide⟩⟩, some ⟨0, ⟨1, by decide⟩⟩,
@@ -127,9 +134,9 @@ private theorem e7StarEmbedding_injective : Function.Injective e7StarEmbedding :
     all_goals congr 1
     all_goals exact Fin.ext (by omega)
 
-/-- The arm-coordinate relabelling from the star `T₂,₄,₄` to affine `E₇`. It sends the
-centre to node `0` and sends the vertices on arms `i = 0, 1, 2`, in order away from the centre, to
-`1`, to `2, 3, 4`, and to `5, 6, 7`, respectively. -/
+/-- The arm-coordinate relabelling from the star $`T_{2,4,4}` to affine $`E_7`. It sends the
+centre to node $`0` and sends the vertices on arms $`i = 0, 1, 2`, in order away from the centre, to
+$`1`, to $`2, 3, 4`, and to $`5, 6, 7`, respectively. -/
 noncomputable def starIndexEquivE7 : StarIndex ![1, 3, 3] ≃ Fin E7.nodes :=
   Equiv.ofBijective e7StarEmbedding <|
     (Fintype.bijective_iff_injective_and_card _).2 ⟨e7StarEmbedding_injective, by
@@ -137,7 +144,7 @@ noncomputable def starIndexEquivE7 : StarIndex ![1, 3, 3] ≃ Fin E7.nodes :=
         Fin.sum_univ_three]
       norm_num [Matrix.cons_val_two]⟩
 
-/-- The affine `E₇` star relabelling sends the centre to node `0`. -/
+/-- The affine $`E_7` star relabelling sends the centre to node $`0`. -/
 @[simp] theorem starIndexEquivE7_none :
     @DFunLike.coe (StarIndex ![1, 3, 3] ≃ Fin 8) (StarIndex ![1, 3, 3])
       (fun _ ↦ Fin 8) EquivLike.toFunLike starIndexEquivE7 none = 0 := by
@@ -145,7 +152,7 @@ noncomputable def starIndexEquivE7 : StarIndex ![1, 3, 3] ≃ Fin E7.nodes :=
   change e7StarEmbedding none = 0
   rfl
 
-/-- The affine `E₇` star relabelling sends an arm vertex to its prescribed affine node. -/
+/-- The affine $`E_7` star relabelling sends an arm vertex to its prescribed affine node. -/
 @[simp] theorem starIndexEquivE7_some (i : Fin 3) (s : Fin (![1, 3, 3] i)) :
     @DFunLike.coe (StarIndex ![1, 3, 3] ≃ Fin 8) (StarIndex ![1, 3, 3])
       (fun _ ↦ Fin 8) EquivLike.toFunLike starIndexEquivE7 (some ⟨i, s⟩) =
@@ -156,7 +163,7 @@ noncomputable def starIndexEquivE7 : StarIndex ![1, 3, 3] ≃ Fin E7.nodes :=
   change e7StarEmbedding (some ⟨i, s⟩) = _
   rfl
 
-/-- The inverse affine `E₇` relabelling, listed in affine-node order. -/
+/-- The inverse affine $`E_7` relabelling, listed in affine-node order. -/
 @[simp] theorem starIndexEquivE7_symm_apply (v : Fin 8) :
     (@Equiv.symm (StarIndex ![1, 3, 3]) (Fin 8) starIndexEquivE7) v =
       ![none, some ⟨0, ⟨0, by decide⟩⟩, some ⟨1, ⟨0, by decide⟩⟩,
@@ -188,9 +195,9 @@ private theorem e8StarEmbedding_injective : Function.Injective e8StarEmbedding :
     all_goals congr 1
     all_goals exact Fin.ext (by omega)
 
-/-- The arm-coordinate relabelling from the star `T₂,₃,₆` to affine `E₈`. It sends the
-centre to node `0` and sends the vertices on arms `i = 0, 1, 2`, in order away from the centre, to
-`1`, to `2, 3`, and to `4, 5, 6, 7, 8`, respectively. -/
+/-- The arm-coordinate relabelling from the star $`T_{2,3,6}` to affine $`E_8`. It sends the
+centre to node $`0` and sends the vertices on arms $`i = 0, 1, 2`, in order away from the centre, to
+$`1`, to $`2, 3`, and to $`4, 5, 6, 7, 8`, respectively. -/
 noncomputable def starIndexEquivE8 : StarIndex ![1, 2, 5] ≃ Fin E8.nodes :=
   Equiv.ofBijective e8StarEmbedding <|
     (Fintype.bijective_iff_injective_and_card _).2 ⟨e8StarEmbedding_injective, by
@@ -198,7 +205,7 @@ noncomputable def starIndexEquivE8 : StarIndex ![1, 2, 5] ≃ Fin E8.nodes :=
         Fin.sum_univ_three]
       norm_num [Matrix.cons_val_two]⟩
 
-/-- The affine `E₈` star relabelling sends the centre to node `0`. -/
+/-- The affine $`E_8` star relabelling sends the centre to node $`0`. -/
 @[simp] theorem starIndexEquivE8_none :
     @DFunLike.coe (StarIndex ![1, 2, 5] ≃ Fin 9) (StarIndex ![1, 2, 5])
       (fun _ ↦ Fin 9) EquivLike.toFunLike starIndexEquivE8 none = 0 := by
@@ -206,7 +213,7 @@ noncomputable def starIndexEquivE8 : StarIndex ![1, 2, 5] ≃ Fin E8.nodes :=
   change e8StarEmbedding none = 0
   rfl
 
-/-- The affine `E₈` star relabelling sends an arm vertex to its prescribed affine node. -/
+/-- The affine $`E_8` star relabelling sends an arm vertex to its prescribed affine node. -/
 @[simp] theorem starIndexEquivE8_some (i : Fin 3) (s : Fin (![1, 2, 5] i)) :
     @DFunLike.coe (StarIndex ![1, 2, 5] ≃ Fin 9) (StarIndex ![1, 2, 5])
       (fun _ ↦ Fin 9) EquivLike.toFunLike starIndexEquivE8 (some ⟨i, s⟩) =
@@ -217,7 +224,7 @@ noncomputable def starIndexEquivE8 : StarIndex ![1, 2, 5] ≃ Fin E8.nodes :=
   change e8StarEmbedding (some ⟨i, s⟩) = _
   rfl
 
-/-- The inverse affine `E₈` relabelling, listed in affine-node order. -/
+/-- The inverse affine $`E_8` relabelling, listed in affine-node order. -/
 @[simp] theorem starIndexEquivE8_symm_apply (v : Fin 9) :
     (@Equiv.symm (StarIndex ![1, 2, 5]) (Fin 9) starIndexEquivE8) v =
       ![none, some ⟨0, ⟨0, by decide⟩⟩, some ⟨1, ⟨0, by decide⟩⟩,
@@ -228,7 +235,7 @@ noncomputable def starIndexEquivE8 : StarIndex ![1, 2, 5] ≃ Fin E8.nodes :=
 
 /-! ## Cartan matrix descriptions -/
 
-/-- **Affine `E₆` is the star `T₃,₃,₃`**: after the explicit arm-coordinate relabelling,
+/-- *Affine $`E_6` is the star $`T_{3,3,3}`*: after the explicit arm-coordinate relabelling,
 its generalized Cartan matrix is the canonical star matrix with three arms of length two beyond
 the centre. -/
 theorem starCartanMatrix_two_two_two_eq_submatrix_E6 :
@@ -248,7 +255,7 @@ theorem starCartanMatrix_two_two_two_eq_submatrix_E6 :
       norm_num [Matrix.submatrix_apply, starIndexEquivE6, e6StarEmbedding,
         cartanMatrix_apply, graph_E6_adj]
 
-/-- **Affine `E₇` is the star `T₂,₄,₄`**: after the explicit arm-coordinate relabelling,
+/-- *Affine $`E_7` is the star $`T_{2,4,4}`*: after the explicit arm-coordinate relabelling,
 its generalized Cartan matrix is the canonical star matrix with arms of lengths one, three and
 three beyond the centre. -/
 theorem starCartanMatrix_one_three_three_eq_submatrix_E7 :
@@ -268,7 +275,7 @@ theorem starCartanMatrix_one_three_three_eq_submatrix_E7 :
       norm_num [Matrix.submatrix_apply, starIndexEquivE7, e7StarEmbedding,
         cartanMatrix_apply, graph_E7_adj]
 
-/-- **Affine `E₈` is the star `T₂,₃,₆`**: after the explicit arm-coordinate relabelling,
+/-- *Affine $`E_8` is the star $`T_{2,3,6}`*: after the explicit arm-coordinate relabelling,
 its generalized Cartan matrix is the canonical star matrix with arms of lengths one, two and five
 beyond the centre. -/
 theorem starCartanMatrix_one_two_five_eq_submatrix_E8 :
@@ -310,13 +317,13 @@ private theorem starGraphIso_symm_apply (t : AffineDynkinType) {l : Fin 3 → �
 
 /-! ## Graph descriptions -/
 
-/-- The graph isomorphism `T₃,₃,₃ ≅ affine E₆` induced by the explicit arm-coordinate
-relabelling. -/
+/-- The graph isomorphism $`T_{3,3,3} \cong \text{affine } E_6` induced by the explicit
+arm-coordinate relabelling. -/
 noncomputable def starGraphIsoE6 :
     diagramGraph (starCartanMatrix ![2, 2, 2]) ≃g E6.graph :=
   starGraphIso E6 starIndexEquivE6 starCartanMatrix_two_two_two_eq_submatrix_E6
 
-/-- The star graph isomorphism for affine `E₆` has the prescribed arm-coordinate map. -/
+/-- The star graph isomorphism for affine $`E_6` has the prescribed arm-coordinate map. -/
 @[simp] theorem starGraphIsoE6_apply (v : StarIndex ![2, 2, 2]) :
     @DFunLike.coe
       (@SimpleGraph.Iso (StarIndex ![2, 2, 2]) (Fin 7)
@@ -328,7 +335,7 @@ noncomputable def starGraphIsoE6 :
   exact starGraphIso_apply E6 starIndexEquivE6
     starCartanMatrix_two_two_two_eq_submatrix_E6 v
 
-/-- The inverse affine `E₆` graph isomorphism, listed in affine-node order. -/
+/-- The inverse affine $`E_6` graph isomorphism, listed in affine-node order. -/
 @[simp] theorem starGraphIsoE6_symm_apply (v : Fin 7) :
     (@SimpleGraph.Iso.symm (StarIndex ![2, 2, 2]) (Fin 7)
       (diagramGraph (starCartanMatrix ![2, 2, 2])) E6.graph starGraphIsoE6) v =
@@ -341,13 +348,13 @@ noncomputable def starGraphIsoE6 :
   exact (starGraphIso_symm_apply E6 starIndexEquivE6
     starCartanMatrix_two_two_two_eq_submatrix_E6 v).trans (starIndexEquivE6_symm_apply v)
 
-/-- The graph isomorphism `T₂,₄,₄ ≅ affine E₇` induced by the explicit arm-coordinate
-relabelling. -/
+/-- The graph isomorphism $`T_{2,4,4} \cong \text{affine } E_7` induced by the explicit
+arm-coordinate relabelling. -/
 noncomputable def starGraphIsoE7 :
     diagramGraph (starCartanMatrix ![1, 3, 3]) ≃g E7.graph :=
   starGraphIso E7 starIndexEquivE7 starCartanMatrix_one_three_three_eq_submatrix_E7
 
-/-- The star graph isomorphism for affine `E₇` has the prescribed arm-coordinate map. -/
+/-- The star graph isomorphism for affine $`E_7` has the prescribed arm-coordinate map. -/
 @[simp] theorem starGraphIsoE7_apply (v : StarIndex ![1, 3, 3]) :
     @DFunLike.coe
       (@SimpleGraph.Iso (StarIndex ![1, 3, 3]) (Fin 8)
@@ -359,7 +366,7 @@ noncomputable def starGraphIsoE7 :
   exact starGraphIso_apply E7 starIndexEquivE7
     starCartanMatrix_one_three_three_eq_submatrix_E7 v
 
-/-- The inverse affine `E₇` graph isomorphism, listed in affine-node order. -/
+/-- The inverse affine $`E_7` graph isomorphism, listed in affine-node order. -/
 @[simp] theorem starGraphIsoE7_symm_apply (v : Fin 8) :
     (@SimpleGraph.Iso.symm (StarIndex ![1, 3, 3]) (Fin 8)
       (diagramGraph (starCartanMatrix ![1, 3, 3])) E7.graph starGraphIsoE7) v =
@@ -373,13 +380,13 @@ noncomputable def starGraphIsoE7 :
   exact (starGraphIso_symm_apply E7 starIndexEquivE7
     starCartanMatrix_one_three_three_eq_submatrix_E7 v).trans (starIndexEquivE7_symm_apply v)
 
-/-- The graph isomorphism `T₂,₃,₆ ≅ affine E₈` induced by the explicit arm-coordinate
-relabelling. -/
+/-- The graph isomorphism $`T_{2,3,6} \cong \text{affine } E_8` induced by the explicit
+arm-coordinate relabelling. -/
 noncomputable def starGraphIsoE8 :
     diagramGraph (starCartanMatrix ![1, 2, 5]) ≃g E8.graph :=
   starGraphIso E8 starIndexEquivE8 starCartanMatrix_one_two_five_eq_submatrix_E8
 
-/-- The star graph isomorphism for affine `E₈` has the prescribed arm-coordinate map. -/
+/-- The star graph isomorphism for affine $`E_8` has the prescribed arm-coordinate map. -/
 @[simp] theorem starGraphIsoE8_apply (v : StarIndex ![1, 2, 5]) :
     @DFunLike.coe
       (@SimpleGraph.Iso (StarIndex ![1, 2, 5]) (Fin 9)
@@ -391,7 +398,7 @@ noncomputable def starGraphIsoE8 :
   exact starGraphIso_apply E8 starIndexEquivE8
     starCartanMatrix_one_two_five_eq_submatrix_E8 v
 
-/-- The inverse affine `E₈` graph isomorphism, listed in affine-node order. -/
+/-- The inverse affine $`E_8` graph isomorphism, listed in affine-node order. -/
 @[simp] theorem starGraphIsoE8_symm_apply (v : Fin 9) :
     (@SimpleGraph.Iso.symm (StarIndex ![1, 2, 5]) (Fin 9)
       (diagramGraph (starCartanMatrix ![1, 2, 5])) E8.graph starGraphIsoE8) v =

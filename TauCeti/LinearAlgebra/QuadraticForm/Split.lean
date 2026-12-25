@@ -6,26 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard split quadratic form
 
-For `l : ℕ` and a commutative ring `R`, the standard split quadratic form on `Rˡ` is
+For $`l : \mathbb{N}` and a commutative ring $`R`, the standard split quadratic form on $`R^l` is
 
-`q_l(x) = Σ_{2i < l} x_i x_{l-1-i}`,
+$`q_l(x) = \Sigma_{2i < l} x_i x_{l-1-i}`,
 
-that is `x₀ x_{2n-1} + ⋯ + x_{n-1} x_n` for `l = 2n` and `x₀ x_{2n} + ⋯ + x_{n-1} x_{n+1} + x_n²`
-for `l = 2n + 1`. It is defined over every commutative ring, with no assumption on `2`, and its
-coefficients are integers, so base change carries `q_l` over `R` to `q_l` over every `R`-algebra.
+that is $`x_0 x_{2n-1} + \cdots + x_{n-1} x_n` for $`l = 2n` and
+$`x_0 x_{2n} + \cdots + x_{n-1} x_{n+1} + x_n^2` for $`l = 2n + 1`. It is defined over every
+commutative ring, with no assumption on $`2`, and its coefficients are integers, so base change
+carries $`q_l` over $`R` to $`q_l` over every $`R`-algebra.
 
 ## Main declarations
 
-* `TauCeti.QuadraticForm.splitForm`: the split form `q_l`, with `splitForm_apply`.
-* `TauCeti.QuadraticForm.baseChangeForm_splitForm`: the form with the coefficients of `q_l` over an
-  `R`-algebra `A` is `q_l` over `A`.
-* `TauCeti.QuadraticForm.coefficientMatrix_splitForm_map`: the coefficients of `q_l` over `R` map to
-  those of `q_l` over `A`, the hypothesis of the base-change results for orthogonal group schemes.
-* `TauCeti.QuadraticForm.splitForm_two`: `q₂ = xy`.
+* {forward}`TauCeti.QuadraticForm.splitForm`: the split form $`q_l`, with
+  {forward (full := TauCeti.QuadraticForm.splitForm_apply)}`splitForm_apply`.
+* {forward}`TauCeti.QuadraticForm.baseChangeForm_splitForm`: the form with the coefficients of
+  $`q_l` over an $`R`-algebra $`A` is $`q_l` over $`A`.
+* {forward}`TauCeti.QuadraticForm.coefficientMatrix_splitForm_map`: the coefficients of $`q_l` over
+  $`R` map to those of $`q_l` over $`A`, the hypothesis of the base-change results for orthogonal
+  group schemes.
+* {forward}`TauCeti.QuadraticForm.splitForm_two`: $`q_2 = xy`.
 -/
 
 public section
@@ -36,8 +42,8 @@ namespace TauCeti.QuadraticForm
 
 variable (R : Type*) [CommRing R] (l : ℕ)
 
-/-- The **standard split quadratic form** `q_l(x) = Σ_{2i < l} x_i x_{l-1-i}` on `Rˡ`: the
-hyperbolic pairs `x_i x_{l-1-i}` for `2i + 1 < l`, and for odd `l` the middle square. -/
+/-- The *standard split quadratic form* $`q_l(x) = \Sigma_{2i < l} x_i x_{l-1-i}` on $`R^l`: the
+hyperbolic pairs $`x_i x_{l-1-i}` for $`2i + 1 < l`, and for odd {lean}`l` the middle square. -/
 noncomputable def splitForm : _root_.QuadraticForm R (Fin l → R) :=
   ∑ i ∈ Finset.univ.filter (fun i : Fin l ↦ 2 * (i : ℕ) < l), QuadraticMap.proj i i.rev
 
@@ -49,19 +55,21 @@ theorem splitForm_apply (x : Fin l → R) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   split_ifs <;> simp
 
-/-- The form with the coefficients of `q_l` over an `R`-algebra `A` is `q_l` over `A`. -/
+/-- The form with the coefficients of $`q_l` over an {lean}`R`-algebra {lean}`A` is $`q_l` over
+{lean}`A`. -/
 @[simp]
 theorem baseChangeForm_splitForm (A : Type*) [CommRing A] [Algebra R A] :
     baseChangeForm (splitForm R l) A = splitForm A l := by
   simp only [splitForm, QuadraticForm.baseChangeForm_sum, QuadraticForm.baseChangeForm_proj]
 
-/-- The coefficients of `q_l` over `R` map to those of `q_l` over an `R`-algebra `A`. -/
+/-- The coefficients of $`q_l` over {lean}`R` map to those of $`q_l` over an {lean}`R`-algebra
+{lean}`A`. -/
 theorem coefficientMatrix_splitForm_map (A : Type*) [CommRing A] [Algebra R A] :
     (QuadraticForm.coefficientMatrix (splitForm R l) (Pi.basisFun R (Fin l))).map (algebraMap R A) =
       QuadraticForm.coefficientMatrix (splitForm A l) (Pi.basisFun A (Fin l)) := by
   rw [← QuadraticForm.coefficientMatrix_baseChangeForm, baseChangeForm_splitForm]
 
-/-- **The split form of rank two** is `q₂ = xy`, the product of the two coordinates. -/
+/-- *The split form of rank two* is $`q_2 = xy`, the product of the two coordinates. -/
 theorem splitForm_two : splitForm R 2 = QuadraticMap.proj 0 1 := by
   ext x
   rw [splitForm_apply, Fin.sum_univ_two]

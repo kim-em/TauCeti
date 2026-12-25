@@ -9,52 +9,55 @@ public import TauCeti.LinearAlgebra.QuadraticForm.IsotropicReduction
 import TauCeti.LinearAlgebra.Submodule.Basic
 import TauCeti.LinearAlgebra.Submodule.CardFinrank
 import TauCeti.LinearAlgebra.Submodule.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting maximal isotropic subspaces over a finite field, by intersection dimension
 
-Let `(V, Q)` be a weakly metabolic quadratic space of dimension `2n` over a finite field with `q`
-elements, and fix a maximal isotropic subspace `W`. This file proves that
-`∑_Z z ^ dim (Z ∩ W) = ∏_{j < n} (z + q ^ j)`, the sum running over all maximal isotropic
-subspaces `Z`, for `z` in any commutative semiring. At `z = 1` this counts the maximal isotropic
-subspaces: there are `∏_{j < n} (q ^ j + 1)` of them. This is the size of the parameter space of
+Let $`(V, Q)` be a weakly metabolic quadratic space of dimension $`2n` over a finite field with $`q`
+elements, and fix a maximal isotropic subspace $`W`. This file proves that
+$`\sum_Z z^{\dim (Z \cap W)} = \prod_{j < n} (z + q^j)`, the sum running over all maximal isotropic
+subspaces $`Z`, for $`z` in any commutative semiring. At $`z = 1` this counts the maximal isotropic
+subspaces: there are $`\prod_{j < n} (q^j + 1)` of them. This is the size of the parameter space of
 Poonen and Rains' random model for Selmer groups, in which a maximal isotropic subspace is drawn
-uniformly at random. Dividing by it, the dimension of `Z ∩ W` for a uniformly random `Z` is
-distributed as a sum of independent Bernoulli variables with parameters `1 / (q ^ j + 1)`,
-`j < n`.
+uniformly at random. Dividing by it, the dimension of $`Z \cap W` for a uniformly random $`Z` is
+distributed as a sum of independent Bernoulli variables with parameters $`1 / (q^j + 1)`,
+$`j < n`.
 
-The proof inducts on `n` through isotropic reduction by an isotropic line `X ≤ W`. Each
-fibre of the reduction map `Z ↦ ((Z ∩ Xᗮ) + X) / X` onto the maximal isotropic subspaces of
-`Xᗮ / X` has exactly `q ^ (n - 1) + 1` elements. In the fibre over `U`, let `L ⊇ X` be the
-canonical lift of `U`. Every other member `Z` of the fibre meets `L` in a complement of `X` in
-`L`, and every such complement `H` arises from exactly one `Z`. Indeed `H` has codimension one in
-`L`, so `Hᗮ / H` is a weakly metabolic plane, and it has exactly two maximal isotropic lines: the
-image of `L` and that of `Z`. There are `q ^ (n - 1)` complements of a line in the
-`n`-dimensional space `L` (`Submodule.natCard_isCompl`). The fibre count holds in every
-characteristic. Reduction lowers `dim (Z ∩ W)` by `dim (Z ∩ X)`
-(`QuadraticMap.finrank_isotropicReduction_inf_add_finrank_inf`), which is `1` for the canonical
-lift in each fibre and `0` for the other `q ^ (n - 1)` members.
+The proof inducts on $`n` through isotropic reduction by an isotropic line $`X \le W`. Each fibre of
+the reduction map $`Z \mapsto ((Z \cap X^\perp) + X) / X` onto the maximal isotropic subspaces of
+$`X^\perp / X` has exactly $`q^{n - 1} + 1` elements. In the fibre over $`U`, let $`L \supseteq X`
+be the canonical lift of $`U`. Every other member $`Z` of the fibre meets $`L` in a complement of
+$`X` in $`L`, and every such complement $`H` arises from exactly one $`Z`. Indeed $`H` has
+codimension one in $`L`, so $`H^\perp / H` is a weakly metabolic plane, and it has exactly two
+maximal isotropic lines: the image of $`L` and that of $`Z`. There are $`q^{n - 1}` complements of a
+line in the $`n`-dimensional space $`L` ({name}`Submodule.natCard_isCompl`). The fibre count holds
+in every characteristic. Reduction lowers $`\dim (Z \cap W)` by $`\dim (Z \cap X)`
+({name}`QuadraticMap.finrank_isotropicReduction_inf_add_finrank_inf`), which is $`1` for the
+canonical lift in each fibre and $`0` for the other $`q^{n - 1}` members.
 
 ## Main results
 
-* `QuadraticMap.IsWeaklyMetabolic.natCard_le_maxIsotropic_eq_two`: in a weakly metabolic space,
-  a totally isotropic subspace `H` with `2 dim H + 2 = dim V` lies in exactly two maximal isotropic
-  subspaces.
-* `QuadraticMap.IsWeaklyMetabolic.natCard_isotropicReduction_fiber_of_finrank_eq_one`: over a
-  finite field with `q` elements, every fibre of isotropic reduction by an isotropic line in a
-  weakly metabolic space of dimension `2n` has `q ^ (n - 1) + 1` elements.
-* `QuadraticMap.IsWeaklyMetabolic.finsum_pow_finrank_inf_eq_prod`: the generating function
-  `∑_Z z ^ dim (Z ∩ W) = ∏_{j < n} (z + q ^ j)`.
-* `QuadraticMap.IsWeaklyMetabolic.ncard_maxIsotropicSubspaces`: a weakly metabolic space of
-  dimension `2n` over a finite field with `q` elements has `∏_{j < n} (q ^ j + 1)` maximal
+* {forward}`QuadraticMap.IsWeaklyMetabolic.natCard_le_maxIsotropic_eq_two`: in a weakly metabolic
+  space, a totally isotropic subspace $`H` with $`2 \dim H + 2 = \dim V` lies in exactly two maximal
   isotropic subspaces.
-* `QuadraticMap.IsWeaklyMetabolic.finsum_pow_finrank_inf_div_ncard_eq_prod`: the normalized
-  generating function, the probability generating function `∏_{j < n} (z + q ^ j) / (q ^ j + 1)`
-  of `dim (Z ∩ W)` for a uniformly random `Z`.
+* {forward}`QuadraticMap.IsWeaklyMetabolic.natCard_isotropicReduction_fiber_of_finrank_eq_one`: over
+  a finite field with $`q` elements, every fibre of isotropic reduction by an isotropic line in a
+  weakly metabolic space of dimension $`2n` has $`q^{n - 1} + 1` elements.
+* {forward}`QuadraticMap.IsWeaklyMetabolic.finsum_pow_finrank_inf_eq_prod`: the generating function
+  $`\sum_Z z^{\dim (Z \cap W)} = \prod_{j < n} (z + q^j)`.
+* {forward}`QuadraticMap.IsWeaklyMetabolic.ncard_maxIsotropicSubspaces`: a weakly metabolic space of
+  dimension $`2n` over a finite field with $`q` elements has $`\prod_{j < n} (q^j + 1)` maximal
+  isotropic subspaces.
+* {forward}`QuadraticMap.IsWeaklyMetabolic.finsum_pow_finrank_inf_div_ncard_eq_prod`: the normalized
+  generating function, the probability generating function $`\prod_{j < n} (z + q^j) / (q^j + 1)`
+  of $`\dim (Z \cap W)` for a uniformly random $`Z`.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), §2.1, Proposition 2.6(a)–(d) and Remark 2.7.
 -/
 
@@ -67,9 +70,9 @@ namespace QuadraticMap
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {Q : QuadraticForm K V}
 
-/-- In a weakly metabolic space, a totally isotropic subspace `H` with `2 dim H + 2 = dim V` lies
-in exactly two maximal isotropic subspaces: they correspond to the two maximal isotropic lines of
-the weakly metabolic plane `Hᗮ / H`. -/
+/-- In a weakly metabolic space, a totally isotropic subspace {lean}`H` with
+$`2 \dim H + 2 = \dim V` lies in exactly two maximal isotropic subspaces: they correspond to the two
+maximal isotropic lines of the weakly metabolic plane $`H^\perp / H`. -/
 theorem IsWeaklyMetabolic.natCard_le_maxIsotropic_eq_two (hQ : Q.IsWeaklyMetabolic)
     {H : Submodule K V} (hH : Q.IsTotallyIsotropic H) (hdim : 2 * finrank K H + 2 = finrank K V) :
     Nat.card {Z : Q.maxIsotropicSubspaces // H ≤ (Z : Submodule K V)} = 2 := by
@@ -79,8 +82,8 @@ theorem IsWeaklyMetabolic.natCard_le_maxIsotropic_eq_two (hQ : Q.IsWeaklyMetabol
   rw [Nat.card_congr (Q.isotropicReductionEquiv hH), Nat.card_coe_set_eq,
     (hQ.orthogonalQuotientForm hH).ncard_maxIsotropicSubspaces_of_finrank_eq_two h2]
 
-/-- Through a totally isotropic `H` with `2 dim H + 2 = dim V` lying in a maximal isotropic `W`
-passes exactly one other maximal isotropic subspace. -/
+/-- Through a totally isotropic {lean}`H` with $`2 \dim H + 2 = \dim V` lying in a maximal isotropic
+{lean}`W` passes exactly one other maximal isotropic subspace. -/
 private theorem IsWeaklyMetabolic.existsUnique_ne (hQ : Q.IsWeaklyMetabolic) {H : Submodule K V}
     (hH : Q.IsTotallyIsotropic H) (hdim : 2 * finrank K H + 2 = finrank K V)
     (W : Q.maxIsotropicSubspaces) (hHW : H ≤ (W : Submodule K V)) :
@@ -96,13 +99,13 @@ variable {X : Submodule K V} (hX : Q.IsTotallyIsotropic X)
   (U : (Q.orthogonalQuotientForm X hX).maxIsotropicSubspaces)
 
 omit [FiniteDimensional K V] in
-/-- When `X` is a line, so is its preimage in the canonical lift of `U`. -/
+/-- When {lean}`X` is a line, so is its preimage in the canonical lift of {lean}`U`. -/
 private theorem finrank_comap_isotropicReductionLift_subtype (hX1 : finrank K X = 1) :
     finrank K (X.comap (Q.isotropicReductionLift hX U : Submodule K V).subtype) = 1 := by
   rw [(Submodule.comapSubtypeEquivOfLe (le_isotropicReductionLift hX U)).finrank_eq, hX1]
 
-/-- A complement `H` of the line `X` in the canonical lift `W` of `U` is cut out on `W` by a
-maximal isotropic `Z ≠ W` in the fibre over `U`. -/
+/-- A complement {lean}`H` of the line {lean}`X` in the canonical lift $`W` of {lean}`U` is cut out
+on $`W` by a maximal isotropic $`Z \ne W` in the fibre over {lean}`U`. -/
 private theorem exists_isotropicReduction_eq_inf_eq (hQ : Q.IsWeaklyMetabolic) {H : Submodule K V}
     (hdim : 2 * finrank K H + 2 = finrank K V) (hX1 : finrank K X = 1)
     (hHW : H ⊔ X = Q.isotropicReductionLift hX U) :
@@ -128,8 +131,8 @@ private theorem exists_isotropicReduction_eq_inf_eq (hQ : Q.IsWeaklyMetabolic) {
     exact (hW.eq_of_le (mem_maxIsotropicSubspaces.mp L.property).orthogonal_polarBilin_eq hle).symm
   · rw [← hHW, sup_inf_assoc_of_le X hHZ, hXZ.eq_bot, sup_bot_eq]
 
-/-- The members of the fibre over `U` other than the canonical lift `W` of `U` correspond to the
-complements of the line `X` in `W`, through `Z ↦ Z ∩ W`. -/
+/-- The members of the fibre over {lean}`U` other than the canonical lift $`W` of {lean}`U`
+correspond to the complements of the line {lean}`X` in $`W`, through $`Z \mapsto Z \cap W`. -/
 private theorem natCard_isotropicReduction_fiber_ne (hQ : Q.IsWeaklyMetabolic) {n : ℕ}
     (hV : finrank K V = 2 * n) (hX1 : finrank K X = 1) :
     Nat.card {Z : {Z : Q.maxIsotropicSubspaces // Q.isotropicReduction hX Z = U} //
@@ -173,9 +176,10 @@ private theorem natCard_isotropicReduction_fiber_ne (hQ : Q.IsWeaklyMetabolic) {
       Subtype.ext (Submodule.map_injective_of_injective W.injective_subtype ?_)⟩
     rw [hφ, ← hWZ, ← Submodule.map_comap_subtype]
 
-/-- **Fibres of isotropic reduction by a line.** In a weakly metabolic space of dimension `2n`
-over a finite field with `q` elements, reduction by an isotropic line `X` maps exactly
-`q ^ (n - 1) + 1` maximal isotropic subspaces to each maximal isotropic subspace of `Xᗮ / X`. -/
+/-- *Fibres of isotropic reduction by a line.* In a weakly metabolic space of dimension $`2n` over a
+finite field with $`q` elements, reduction by an isotropic line {lean}`X` maps exactly
+$`q^{n - 1} + 1` maximal isotropic subspaces to each maximal isotropic subspace of $`X^\perp / X`.
+-/
 theorem IsWeaklyMetabolic.natCard_isotropicReduction_fiber_of_finrank_eq_one [Finite K]
     (hQ : Q.IsWeaklyMetabolic) {n : ℕ} (hV : finrank K V = 2 * n) (hX1 : finrank K X = 1) :
     Nat.card {Z : Q.maxIsotropicSubspaces // Q.isotropicReduction hX Z = U} =
@@ -199,8 +203,8 @@ theorem IsWeaklyMetabolic.natCard_isotropicReduction_fiber_of_finrank_eq_one [Fi
 
 end Fiber
 
-/-- In the fibre of reduction by an isotropic line `X` over `U`, only the canonical lift of `U`
-contains `X`, so `∑_Z z ^ dim (Z ∩ X) = z + q ^ (n - 1)` over the fibre. -/
+/-- In the fibre of reduction by an isotropic line {lean}`X` over {lean}`U`, only the canonical lift
+of {lean}`U` contains {lean}`X`, so $`\sum_Z z^{\dim (Z \cap X)} = z + q^{n - 1}` over the fibre. -/
 private theorem IsWeaklyMetabolic.sum_fiber_pow_finrank_inf [Finite K] {R : Type*}
     [CommSemiring R] [Fintype Q.maxIsotropicSubspaces] (hQ : Q.IsWeaklyMetabolic) {n : ℕ}
     (hV : finrank K V = 2 * n) {X : Submodule K V} (hX : Q.IsTotallyIsotropic X)
@@ -235,10 +239,10 @@ private theorem IsWeaklyMetabolic.sum_fiber_pow_finrank_inf [Finite K] {R : Type
     simp
   rw [← Finset.add_sum_erase s _ hL, hLX, pow_one, hrest]
 
-/-- **The intersection-dimension generating function.** Let `(V, Q)` be weakly metabolic of
-dimension `2n` over a finite field with `q` elements and `W` a maximal isotropic subspace. Then
-`∑_Z z ^ dim (Z ∩ W) = ∏_{i < n} (z + q ^ i)`, the sum running over all maximal isotropic
-subspaces `Z`, for every `z` in a commutative semiring. -/
+/-- *The intersection-dimension generating function.* Let $`(V, Q)` be weakly metabolic of dimension
+$`2n` over a finite field with $`q` elements and {lean}`W` a maximal isotropic subspace. Then
+$`\sum_Z z^{\dim (Z \cap W)} = \prod_{i < n} (z + q^i)`, the sum running over all maximal isotropic
+subspaces $`Z`, for every {lean}`z` in a commutative semiring. -/
 theorem IsWeaklyMetabolic.finsum_pow_finrank_inf_eq_prod [Finite K] {R : Type*} [CommSemiring R]
     (hQ : Q.IsWeaklyMetabolic) {n : ℕ} (hV : finrank K V = 2 * n) {W : Submodule K V}
     (hW : Q.IsMaxIsotropic W) (z : R) :
@@ -281,10 +285,10 @@ theorem IsWeaklyMetabolic.finsum_pow_finrank_inf_eq_prod [Finite K] {R : Type*} 
     rw [← pow_add, ← finrank_isotropicReduction_inf_add_finrank_inf hX (W := W') hXW Z,
       (Finset.mem_filter.mp hZ).2]
 
-/-- **The number of maximal isotropic subspaces.** A weakly metabolic quadratic space of
-dimension `2n` over a finite field with `q` elements has exactly `∏_{j < n} (q ^ j + 1)` maximal
+/-- *The number of maximal isotropic subspaces.* A weakly metabolic quadratic space of dimension
+$`2n` over a finite field with $`q` elements has exactly $`\prod_{j < n} (q^j + 1)` maximal
 isotropic subspaces. This is the generating function
-`IsWeaklyMetabolic.finsum_pow_finrank_inf_eq_prod` at `z = 1`. -/
+{name}`IsWeaklyMetabolic.finsum_pow_finrank_inf_eq_prod` at $`z = 1`. -/
 theorem IsWeaklyMetabolic.ncard_maxIsotropicSubspaces [Finite K] (hQ : Q.IsWeaklyMetabolic)
     {n : ℕ} (hV : finrank K V = 2 * n) :
     Q.maxIsotropicSubspaces.ncard = ∏ j ∈ Finset.range n, (Nat.card K ^ j + 1) := by
@@ -296,11 +300,11 @@ theorem IsWeaklyMetabolic.ncard_maxIsotropicSubspaces [Finite K] (hQ : Q.IsWeakl
   rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card, h]
   exact Finset.prod_congr rfl fun _ _ ↦ add_comm _ _
 
-/-- **The law of the intersection dimension.** Let `(V, Q)` be weakly metabolic of dimension `2n`
-over a finite field with `q` elements and `W` a maximal isotropic subspace. For a uniformly random
-maximal isotropic subspace `Z`, the probability generating function of `dim (Z ∩ W)` is
-`∏_{i < n} (z + q ^ i) / (q ^ i + 1)`: the law of a sum of independent Bernoulli variables with
-parameters `1 / (q ^ i + 1)`, `i < n`. -/
+/-- *The law of the intersection dimension.* Let $`(V, Q)` be weakly metabolic of dimension $`2n`
+over a finite field with $`q` elements and {lean}`W` a maximal isotropic subspace. For a uniformly
+random maximal isotropic subspace $`Z`, the probability generating function of $`\dim (Z \cap W)` is
+$`\prod_{i < n} (z + q^i) / (q^i + 1)`: the law of a sum of independent Bernoulli variables with
+parameters $`1 / (q^i + 1)`, $`i < n`. -/
 theorem IsWeaklyMetabolic.finsum_pow_finrank_inf_div_ncard_eq_prod [Finite K] {R : Type*}
     [Semifield R] (hQ : Q.IsWeaklyMetabolic) {n : ℕ} (hV : finrank K V = 2 * n)
     {W : Submodule K V} (hW : Q.IsMaxIsotropic W) (z : R) :

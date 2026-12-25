@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposing a multilinear map with the product of two adjacent arguments
 
-For a multilinear map `f` in `n` arguments from an algebra `A` and `l < n`, the map
-`(a₀, …, aₙ) ↦ f (a₀, …, aₗ aₗ₊₁, …, aₙ)`, which multiplies the adjacent arguments `aₗ` and
-`aₗ₊₁` (`Fin.contractNth`), is multilinear in `n + 1` arguments
-(`MultilinearMap.compContractNth`): each argument enters exactly one entry of the contracted tuple,
-and enters it linearly, either alone or as one factor of the product. Such terms are the product
-terms of the Hochschild coboundary and of the `A∞` relations.
+For a multilinear map $`f` in $`n` arguments from an algebra $`A` and $`l < n`, the map
+$`(a_0, \ldots, a_n) \mapsto f(a_0, \ldots, a_l a_{l+1}, \ldots, a_n)`, which multiplies the
+adjacent arguments $`a_l` and $`a_{l+1}` ({name}`Fin.contractNth`), is multilinear in $`n + 1`
+arguments ({forward}`MultilinearMap.compContractNth`): each argument enters exactly one entry of the
+contracted tuple, and enters it linearly, either alone or as one factor of the product. Such terms
+are the product terms of the Hochschild coboundary and of the $`A_\infty` relations.
 
 ## Main definitions
 
-* `MultilinearMap.compContractNth`: the multilinear map
-  `a ↦ f (Fin.contractNth l.castSucc (· * ·) a)`.
+* {forward}`MultilinearMap.compContractNth`: the multilinear map
+  $`a \mapsto f(a_0, \ldots, a_l a_{l+1}, \ldots, a_n)`, built with {name}`Fin.contractNth` at $`l`
+  and multiplication.
 -/
 
 public section
@@ -33,8 +37,9 @@ namespace MultilinearMap
 variable {R A N : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A] [AddCommMonoid N]
   [Module R N] {n : ℕ}
 
-/-- The entry of the tuple `Fin.contractNth l.castSucc (· * ·) a` in which the argument `aᵢ`
-appears: the entry `i` up to the contracted pair, and the entry `i - 1` after it. -/
+/-- The entry of the tuple $`(a_0, \ldots, a_l a_{l+1}, \ldots, a_n)`, which is
+{name}`Fin.contractNth` of $`a` at $`l` with multiplication in which the argument $`a_i` appears:
+the entry {lean}`i` up to the contracted pair, and the entry $`i - 1` after it. -/
 private def contractNthPos (l : Fin n) (i : Fin (n + 1)) : Fin n :=
   ⟨if (i : ℕ) ≤ l then (i : ℕ) else (i : ℕ) - 1, by
     have := l.isLt; have := i.isLt; split_ifs <;> omega⟩
@@ -78,8 +83,9 @@ private theorem contractNth_update_smul [IsScalarTower R A A] [SMulCommClass R A
 
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- The multilinear map `(a₀, …, aₙ) ↦ f (a₀, …, aₗ aₗ₊₁, …, aₙ)` in `n + 1` arguments, which
-multiplies the adjacent arguments `aₗ` and `aₗ₊₁` before applying `f`. -/
+/-- The multilinear map $`(a_0, \ldots, a_n) \mapsto f(a_0, \ldots, a_l a_{l+1}, \ldots, a_n)` in
+$`n + 1` arguments, which multiplies the adjacent arguments $`a_l` and $`a_{l+1}` before applying
+{lean}`f`. -/
 def compContractNth (f : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) N) (l : Fin n) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => A) N where
   toFun a := f (Fin.contractNth l.castSucc (· * ·) a)

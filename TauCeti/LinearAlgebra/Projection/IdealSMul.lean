@@ -7,20 +7,25 @@ module
 
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal multiples of the image of a projection
 
-If `f` is a linear projection of an `R`-module `M` onto a submodule `N` (Mathlib's
-`LinearMap.IsProj`), then `N` meets `I • M` in `I • N` for every ideal `I` of `R`: an element of
-`I • M ⊓ N` is its own image under `f`, and `f` maps `I • M` into `I • N`. Mathlib has the
-analogous statement for kernels of surjections with flat cokernel,
-`LinearMap.ker_inf_smul_top_eq_smul_of_flat`; the image of a projection is a direct summand, so
-no flatness is needed here.
+If $`f` is a linear projection of an $`R`-module $`M` onto a submodule $`N` (Mathlib's
+{name}`LinearMap.IsProj`), then $`N` meets $`I \cdot M` in $`I \cdot N` for every ideal $`I` of
+$`R`: an element of $`I \cdot M \sqcap N` is its own image under $`f`, and $`f` maps $`I \cdot M`
+into $`I \cdot N`. Mathlib has the analogous statement for kernels of surjections with flat
+cokernel,
+{name (scope := "Mathlib.RingTheory.Smooth.Quotient")}`LinearMap.ker_inf_smul_top_eq_smul_of_flat`;
+the image of a projection is a direct summand, so no flatness is needed here.
 
 ## Main results
 
-* `LinearMap.IsProj.smul_top_inf_eq_smul`: `I • ⊤ ⊓ N = I • N` for the image `N` of a projection.
+* {forward}`LinearMap.IsProj.smul_top_inf_eq_smul`: $`I \cdot \top \sqcap N = I \cdot N` for the
+  image $`N` of a projection.
 -/
 
 public section
@@ -30,7 +35,8 @@ namespace LinearMap.IsProj
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {N : Submodule R M}
   {f : M →ₗ[R] M}
 
-/-- The image `N` of a linear projection meets `I • M` in `I • N`, for every ideal `I`. -/
+/-- The image {lean}`N` of a linear projection meets $`I \cdot M` in $`I \cdot N`, for every ideal
+{lean}`I`. -/
 theorem smul_top_inf_eq_smul (hf : IsProj N f) (I : Ideal R) : I • ⊤ ⊓ N = I • N := by
   refine le_antisymm ?_ (le_inf (smul_mono_right I le_top) Submodule.smul_le_right)
   rintro x ⟨hx, hxN⟩

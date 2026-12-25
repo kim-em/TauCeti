@@ -10,33 +10,36 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace-free curvature-type tensors in dimension three vanish
 
-Let `T(x, y, z, w)` be a quadrilinear map on a free module of rank `3` which is antisymmetric
+Let $`T(x, y, z, w)` be a quadrilinear map on a free module of rank $`3` which is antisymmetric
 in its first pair and in its last pair of arguments, as a Riemann curvature tensor
-`Rm(x, y, z, w) = ⟨R(x, y)z, w⟩` is. If its Ricci-type contraction
-`∑ᵢ T(eᵢ, y, z, eᵢ)` vanishes for some basis `(eᵢ)`, then `T = 0`.
+$`\operatorname{Rm}(x, y, z, w) = \langle R(x, y)z, w\rangle` is. If its Ricci-type contraction
+$`\sum_i T(e_i, y, z, e_i)` vanishes for some basis $`(e_i)`, then $`T = 0`.
 
 Applied to the Weyl tensor, which is trace-free and has these antisymmetries, this shows that the
 Weyl tensor of a three-dimensional Riemannian manifold vanishes, so that its Riemann curvature is
 determined by its Ricci curvature.
 
-The scalars form a commutative semiring and `T` takes values in a module `N` on which
-multiplication by `2` is injective; for a quadrilinear form (`N` the scalars) this says that `2`
-is left regular. In characteristic `2` the statement fails: `T(x, y, z, w) = x₁ y₁ z₂ w₂`
-on `𝔽₂³` is a counterexample.
+The scalars form a commutative semiring and $`T` takes values in a module $`N` on which
+multiplication by $`2` is injective; for a quadrilinear form ($`N` the scalars) this says that $`2`
+is left regular. In characteristic $`2` the statement fails: $`T(x, y, z, w) = x_1 y_1 z_2 w_2`
+on $`\mathbb{F}_2^3` is a counterexample.
 
 ## Main declarations
 
-* `LinearMap.eq_zero_of_sum_basis_eq_zero_of_card_eq_three`: a quadrilinear map on a module
+* {forward}`LinearMap.eq_zero_of_sum_basis_eq_zero_of_card_eq_three`: a quadrilinear map on a module
   with a basis of three elements, antisymmetric in both pairs of arguments and with vanishing
   contraction against that basis, is zero.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
 -/
 
 public section
@@ -46,11 +49,11 @@ namespace LinearMap
 variable {R M N ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommGroup N]
   [Module R N] [Fintype ι]
 
-/-- A quadrilinear map `T` on a module with a basis `(bᵢ)` of three elements which is
+/-- A quadrilinear map {lean}`T` on a module with a basis $`(b_i)` of three elements which is
 antisymmetric in its first and in its last pair of arguments, and whose contraction
-`∑ᵢ T(bᵢ, y, z, bᵢ)` vanishes, is zero, provided multiplication by `2` is injective on its
+$`\sum_i T(b_i, y, z, b_i)` vanishes, is zero, provided multiplication by $`2` is injective on its
 values. For an orthonormal basis of an inner product space this contraction is the Ricci
-contraction of `T`. -/
+contraction of {lean}`T`. -/
 theorem eq_zero_of_sum_basis_eq_zero_of_card_eq_three (h2 : IsSMulRegular N (2 : R))
     (b : Module.Basis ι R M) (hι : Fintype.card ι = 3) {T : M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] N}
     (h₁ : ∀ x y z w, T x y z w = -T y x z w) (h₂ : ∀ x y z w, T x y z w = -T x y w z)

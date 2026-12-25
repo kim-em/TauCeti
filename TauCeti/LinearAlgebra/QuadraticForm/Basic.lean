@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of quadratic maps
@@ -16,44 +19,48 @@ This file records elementary consequences of the quadratic-map axioms.
 
 ## Main definitions
 
-* `QuadraticMap.codRestrict`: a quadratic map whose values lie in a submodule, regarded as
+* {forward}`QuadraticMap.codRestrict`: a quadratic map whose values lie in a submodule, regarded as
   taking values in that submodule.
 
 ## Main results
 
-* `QuadraticMap.comp_id`: pulling a quadratic map back along the identity does not change it.
-* `QuadraticMap.Anisotropic.comp`: injective pullback preserves anisotropy.
-* `QuadraticMap.anisotropic_smul_iff`: scaling by a unit preserves anisotropy.
-* `QuadraticMap.nontrivial_of_ne_zero`: the source of a nonzero quadratic map is nontrivial.
-* `QuadraticMap.anisotropic_of_finrank_eq_one`: a nonzero quadratic map on a one-dimensional
-  space is anisotropic.
-* `QuadraticMap.exists_basis_apply_smul_eq_mul_sq_of_finrank_eq_one`: a nonzero quadratic form
-  on a one-dimensional space has a basis `b` with `Q (x • b 0) = a * x ^ 2` for some `a ≠ 0`.
-* `QuadraticMap.map_sum_of_pairwise_isOrtho`: a quadratic map is additive across a finite sum of
-  pairwise `Q`-orthogonal vectors.
-* `QuadraticMap.isRefl_polarBilin`: the polar bilinear map of any quadratic map is reflexive.
-* `QuadraticMap.map_add_of_mem_ker_polarBilin`: a quadratic map is additive along the kernel of
-  its polar form.
-* `QuadraticMap.apply_sub_smul_of_apply_eq_zero`: translation along an isotropic direction
+* {forward}`QuadraticMap.comp_id`: pulling a quadratic map back along the identity does not change
+  it.
+* {forward}`QuadraticMap.Anisotropic.comp`: injective pullback preserves anisotropy.
+* {forward}`QuadraticMap.anisotropic_smul_iff`: scaling by a unit preserves anisotropy.
+* {forward}`QuadraticMap.nontrivial_of_ne_zero`: the source of a nonzero quadratic map is
+  nontrivial.
+* {forward}`QuadraticMap.anisotropic_of_finrank_eq_one`: a nonzero quadratic map on a
+  one-dimensional space is anisotropic.
+* {forward}`QuadraticMap.exists_basis_apply_smul_eq_mul_sq_of_finrank_eq_one`: a nonzero quadratic
+  form on a one-dimensional space has a basis $`b` with $`Q(x \cdot b(0)) = a \cdot x^2` for some
+  $`a \ne 0`.
+* {forward}`QuadraticMap.map_sum_of_pairwise_isOrtho`: a quadratic map is additive across a finite
+  sum of pairwise $`Q`-orthogonal vectors.
+* {forward}`QuadraticMap.isRefl_polarBilin`: the polar bilinear map of any quadratic map is
+  reflexive.
+* {forward}`QuadraticMap.map_add_of_mem_ker_polarBilin`: a quadratic map is additive along the
+  kernel of its polar form.
+* {forward}`QuadraticMap.apply_sub_smul_of_apply_eq_zero`: translation along an isotropic direction
   changes the value by the polar term alone.
-* `QuadraticMap.isSymm_polarBilin`: the polar bilinear form of a scalar-valued quadratic map is
-  symmetric.
-* `QuadraticMap.polarBilin_smul`: the polar bilinear map commutes with scaling.
-* `QuadraticMap.polar_eq_two_nsmul_associated`: when `2` is invertible, the polar form is twice
-  the associated bilinear map.
-* `QuadraticMap.orthogonal_associated_eq_orthogonal_polarBilin`: when `2` is invertible, the
-  associated and polar bilinear forms have the same orthogonal complements.
-* `QuadraticMap.ext_of_span_range_eq_top`: agreement on a spanning linear image determines a
-  quadratic map, giving uniqueness of scalar extensions.
-* `QuadraticMap.comp_mem_span_range_comp`, `QuadraticMap.comp_mem_span_range_comp_iff`:
-  precomposition with a linear map carries spans of quadratic maps into spans, and with a linear
-  equivalence identifies them.
-* `RingEquiv.congrPiQuadraticForm`: additive equivalence of coordinate quadratic forms induced by
-  a ring isomorphism of scalars, preserving scalar multiplication and anisotropy.
+* {forward}`QuadraticMap.isSymm_polarBilin`: the polar bilinear form of a scalar-valued quadratic
+  map is symmetric.
+* {forward}`QuadraticMap.polarBilin_smul`: the polar bilinear map commutes with scaling.
+* {forward}`QuadraticMap.polar_eq_two_nsmul_associated`: when $`2` is invertible, the polar form is
+  twice the associated bilinear map.
+* {forward}`QuadraticMap.orthogonal_associated_eq_orthogonal_polarBilin`: when $`2` is invertible,
+  the associated and polar bilinear forms have the same orthogonal complements.
+* {forward}`QuadraticMap.ext_of_span_range_eq_top`: agreement on a spanning linear image determines
+  a quadratic map, giving uniqueness of scalar extensions.
+* {forward}`QuadraticMap.comp_mem_span_range_comp`,
+  {forward}`QuadraticMap.comp_mem_span_range_comp_iff`: precomposition with a linear map carries
+  spans of quadratic maps into spans, and with a linear equivalence identifies them.
+* {forward}`RingEquiv.congrPiQuadraticForm`: additive equivalence of coordinate quadratic forms
+  induced by a ring isomorphism of scalars, preserving scalar multiplication and anisotropy.
 
 ## References
 
-* Mathlib's `QuadraticMap.ofPolar` for codomain restriction.
+* Mathlib's {name}`QuadraticMap.ofPolar` for codomain restriction.
 -/
 
 public section
@@ -106,8 +113,8 @@ theorem anisotropic_of_finrank_eq_one {K V N : Type*} [Field K] [AddCommMonoid V
   obtain ⟨x, hx⟩ := exists_smul_eq_of_finrank_eq_one hV hv0 w
   exact hw (by rw [← hx, Q.map_smul, hv, smul_zero, zero_apply])
 
-/-- A nonzero quadratic form on a one-dimensional vector space has a basis `b` with
-`Q (x • b 0) = a * x ^ 2` for some `a ≠ 0`. This is the rank-one case `m = 0` of the
+/-- A nonzero quadratic form on a one-dimensional vector space has a basis $`b` with
+$`Q(x \cdot b(0)) = a \cdot x^2` for some $`a \ne 0`. This is the rank-one case $`m = 0` of the
 normal form in SGA 7 II, Exposé XII, Proposition 1.2, over a field. -/
 theorem exists_basis_apply_smul_eq_mul_sq_of_finrank_eq_one {K V : Type*} [Field K]
     [AddCommMonoid V] [Module K V] {Q : QuadraticForm K V} (hV : Module.finrank K V = 1)
@@ -146,8 +153,8 @@ theorem anisotropic_smul_iff {S R M N : Type*} [Monoid S] [CommSemiring R]
     (a • Q).Anisotropic ↔ Q.Anisotropic := by
   simp only [Anisotropic, smul_apply, ha.smul_eq_zero]
 
-/-- For a pairwise `Q`-orthogonal family on a finite set `s`, `Q` is additive across
-`∑ i ∈ s, u i`. -/
+/-- For a pairwise {lean}`Q`-orthogonal family on a finite set {lean}`s`, {lean}`Q` is additive
+across {lean}`∑ i ∈ s, u i`. -/
 theorem map_sum_of_pairwise_isOrtho {R M P ι : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup P] [Module R P] (Q : QuadraticMap R M P) (s : Finset ι) (u : ι → M)
     (hu : Set.Pairwise (s : Set ι) fun i j ↦ Q.IsOrtho (u i) (u j)) :
@@ -168,8 +175,8 @@ theorem isRefl_polarBilin {R M P : Type*} [CommRing R] [AddCommGroup M] [Module 
     [AddCommGroup P] [Module R P] (Q : QuadraticMap R M P) : Q.polarBilin.IsRefl :=
   fun x y ↦ (polar_comm Q y x).trans
 
-/-- A quadratic map is additive along its polar kernel: `Q (x + y) = Q x + Q y` as soon as `y` is
-orthogonal to everything. -/
+/-- A quadratic map is additive along its polar kernel: {lean}`Q (x + y) = Q x + Q y` as soon as
+{lean}`y` is orthogonal to everything. -/
 theorem map_add_of_mem_ker_polarBilin {R M P : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup P] [Module R P] (Q : QuadraticMap R M P) (x : M) {y : M}
     (hy : y ∈ LinearMap.ker (polarBilin Q)) : Q (x + y) = Q x + Q y :=
@@ -208,7 +215,7 @@ theorem polarBilin_smul {S R M P : Type*} [Monoid S] [CommRing R] [AddCommGroup 
     (s • Q).polarBilin = s • Q.polarBilin :=
   LinearMap.ext₂ fun x y ↦ polar_smul (⇑Q) s x y
 
-/-- When `2` is invertible, the polar form of a quadratic map is twice its associated bilinear
+/-- When $`2` is invertible, the polar form of a quadratic map is twice its associated bilinear
 map. -/
 theorem polar_eq_two_nsmul_associated {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [Invertible (2 : Module.End R N)] (Q : QuadraticMap R M N)
@@ -216,8 +223,9 @@ theorem polar_eq_two_nsmul_associated {R M N : Type*} [CommRing R] [AddCommGroup
   rw [← polarBilin_apply_apply, ← two_nsmul_associated R Q, LinearMap.smul_apply,
     LinearMap.smul_apply]
 
-/-- When `2` is invertible, the associated bilinear form `associated Q` and the polar form
-`polar Q = 2 • associated Q` have the same orthogonal complements: both mean `Q`-orthogonality. -/
+/-- When $`2` is invertible, the associated bilinear form {lean}`associated Q` and the polar form
+$`\operatorname{polar}(Q) = 2 \cdot \operatorname{associated}(Q)` have the same orthogonal
+complements: both mean {lean}`Q`-orthogonality. -/
 theorem orthogonal_associated_eq_orthogonal_polarBilin {R M : Type*} [CommRing R]
     [Invertible (2 : R)] [AddCommGroup M] [Module R M] (Q : QuadraticForm R M)
     (P : Submodule R M) :
@@ -267,8 +275,8 @@ variable {R M N P ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [A
   [Module R N] [AddCommMonoid P] [Module R P] {Q : ι → QuadraticMap R N P}
   {Q' : QuadraticMap R N P}
 
-/-- Precomposition with a linear map `f` is linear in the quadratic map, so it carries the span of
-a family `Q` into the span of the precomposed family `Q ∘ f`. -/
+/-- Precomposition with a linear map {lean}`f` is linear in the quadratic map, so it carries the
+span of a family {lean}`Q` into the span of the precomposed family $`Q \circ f`. -/
 theorem comp_mem_span_range_comp (f : M →ₗ[R] N) (hQ' : Q' ∈ Submodule.span R (Set.range Q)) :
     Q'.comp f ∈ Submodule.span R (Set.range fun i ↦ (Q i).comp f) := by
   induction hQ' using Submodule.span_induction with
@@ -288,8 +296,9 @@ theorem comp_mem_span_range_comp (f : M →ₗ[R] N) (hQ' : Q' ∈ Submodule.spa
     ext
     simp
 
-/-- Precomposition with a linear equivalence `e` identifies spans of quadratic maps: `Q' ∘ e` lies
-in the span of the `Q i ∘ e` exactly when `Q'` lies in the span of the `Q i`. -/
+/-- Precomposition with a linear equivalence {lean}`e` identifies spans of quadratic maps:
+$`Q' \circ e` lies in the span of the $`Q i \circ e` exactly when {lean}`Q'` lies in the span of the
+$`Q(i)`. -/
 theorem comp_mem_span_range_comp_iff (e : M ≃ₗ[R] N) :
     Q'.comp (e : M →ₗ[R] N) ∈ Submodule.span R (Set.range fun i ↦ (Q i).comp (e : M →ₗ[R] N)) ↔
       Q' ∈ Submodule.span R (Set.range Q) := by
@@ -340,8 +349,9 @@ private def mapPiQuadraticForm (e : R ≃+* S) (Q : QuadraticForm R (ι → R)) 
         funext fun i ↦ map_add e.symm (x i) (y i)
       simp only [h, hB, map_add, LinearMap.mk₂_apply]
 
-/-- A ring isomorphism `R ≃+* S` transports quadratic forms on `ι → R` additively to quadratic
-forms on `ι → S` by acting coordinatewise on inputs via `e.symm` and on values via `e`. -/
+/-- A ring isomorphism {lean}`R ≃+* S` transports quadratic forms on $`\iota \to R` additively to
+quadratic forms on $`\iota \to S` by acting coordinatewise on inputs via {lean}`e.symm` and on
+values via {lean}`e`. -/
 def congrPiQuadraticForm (e : R ≃+* S) :
     QuadraticForm R (ι → R) ≃+ QuadraticForm S (ι → S) where
   toFun := mapPiQuadraticForm ι e
@@ -350,8 +360,8 @@ def congrPiQuadraticForm (e : R ≃+* S) :
   right_inv Q := QuadraticMap.ext fun x ↦ by simp [mapPiQuadraticForm, Function.comp_def]
   map_add' Q₁ Q₂ := QuadraticMap.ext fun x ↦ by simp [mapPiQuadraticForm]
 
-/-- Evaluating the transported coordinate quadratic form applies `e.symm` to the coordinates and
-`e` to the output. -/
+/-- Evaluating the transported coordinate quadratic form applies {lean}`e.symm` to the coordinates
+and {lean}`e` to the output. -/
 @[simp]
 theorem congrPiQuadraticForm_apply (e : R ≃+* S) (Q : QuadraticForm R (ι → R)) (x : ι → S) :
     e.congrPiQuadraticForm ι Q x = e (Q (e.symm ∘ x)) := (rfl)

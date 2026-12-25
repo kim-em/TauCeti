@@ -11,39 +11,50 @@ public import Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 -- Non-public: `TauCeti.mem_span_singleton_iff_fin_two` tests membership in a line of `K²`.
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unipotent radical of a subspace, in `GL(ι, K)`
+# The unipotent radical of a subspace, in $`\operatorname{GL}(\iota, K)`
 
-Mathlib's `Matrix.SpecialLinearGroup.lineStab L` is the unipotent radical attached to a subspace
-`L ⊆ Kⁿ`: the matrices `A ∈ SL(n, K)` with `A w - w ∈ L` for every vector `w`. For a point `c` of
-the projective line `ℙ¹(K) = ℙ K (Fin 2 → K)`, its image `(lineStab c.submodule).map toGL` in
-`GL₂(K)` is the **translation subgroup** at `c`, the conjugate `σ N(K) σ⁻¹` of the upper unipotent
-group `N(K)` by any `σ` with `σ ∞ = c`. For a discrete subgroup `Γ ≤ GL₂(K)` and a cusp `c` of `Γ`,
-its intersection with `Γ` is the translation lattice of the cusp.
+Mathlib's {name}`Matrix.SpecialLinearGroup.lineStab` of $`L` is the unipotent radical attached to a
+subspace $`L \subseteq K^n`: the matrices $`A \in \operatorname{SL}(n, K)` with $`A w - w \in L` for
+every vector $`w`. For a point $`c` of the projective line
+$`\mathbb{P}^1(K) = \mathbb{P}(K, \operatorname{Fin}(2) \to K)`, its image {name}`Subgroup.map`
+under {name}`Matrix.SpecialLinearGroup.toGL` of {name}`Matrix.SpecialLinearGroup.lineStab` of
+{name}`Projectivization.submodule` of $`c` in $`\operatorname{GL}_2(K)` is the *translation
+subgroup* at $`c`, the conjugate $`\sigma N(K) \sigma^{-1}` of the upper unipotent group $`N(K)` by
+any $`\sigma` with $`\sigma \infty = c`. For a discrete subgroup
+$`\Gamma \le \operatorname{GL}_2(K)` and a cusp $`c` of $`\Gamma`, its intersection with $`\Gamma`
+is the translation lattice of the cusp.
 
-This file describes the translation subgroup inside `GL(ι, K)`. An element lies in the image of
-`lineStab L` iff it has determinant one and moves every vector by an element of `L`; for the line
-`L` of a point `c` of `ℙ K (ι → K)` it fixes `c` (by Mathlib's
-`Matrix.SpecialLinearGroup.lineStab_fix_of_span`), and moving `L` by any `g ∈ GL(ι, K)` conjugates
-it by `g` (Mathlib's `Matrix.SpecialLinearGroup.lineStab_smul`
-does this for `g ∈ SL(ι, K)`). In `GL₂(K)` an element lies in the translation subgroup at the line
-through `v ≠ 0` iff it fixes `v` and has determinant one, and at `∞ = [1 : 0]` the translation
-subgroup consists of the translations `!![1, b; 0, 1]`.
+This file describes the translation subgroup inside $`\operatorname{GL}(\iota, K)`. An element lies
+in the image of $`\operatorname{lineStab}(L)` iff it has determinant one and moves every vector by
+an element of $`L`; for the line $`L` of a point $`c` of $`\mathbb{P} K (\iota \to K)` it fixes $`c`
+(by Mathlib's {name}`Matrix.SpecialLinearGroup.lineStab_fix_of_span`), and moving $`L` by any
+$`g \in \operatorname{GL}(\iota, K)` conjugates it by $`g` (Mathlib's
+{name}`Matrix.SpecialLinearGroup.lineStab_smul` does this for $`g \in \operatorname{SL}(\iota, K)`).
+In $`\operatorname{GL}_2(K)` an element lies in the translation subgroup at the line through
+$`v \ne 0` iff it fixes $`v` and has determinant one, and at $`\infty = [1 : 0]` the translation
+subgroup consists of the translations {forward_lean}`!![1, b; 0, 1]`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.mem_map_toGL_lineStab_iff`: an element of `GL(ι, K)` comes from
-  `lineStab L` iff it has determinant one and moves every vector by an element of `L`.
-* `Matrix.SpecialLinearGroup.mem_map_toGL_lineStab_span_singleton_iff`: for `v ≠ 0`, an element of
-  `GL₂(K)` comes from `lineStab (K ∙ v)` iff it fixes `v` and has determinant one.
-* `Matrix.SpecialLinearGroup.map_toGL_lineStab_le_stabilizer` and
-  `Matrix.SpecialLinearGroup.map_toGL_lineStab_subgroupOf_le_stabilizer`: the translations at a
-  point `c` of `ℙ K (ι → K)` fix `c`.
-* `Matrix.SpecialLinearGroup.mem_map_toGL_lineStab_infty_iff`: at `∞ = [1 : 0]` the translation
-  subgroup is the image of `Matrix.GeneralLinearGroup.upperRightHom`.
-* `Matrix.SpecialLinearGroup.map_toGL_lineStab_smul`: the translation subgroup at `g • L` is the
-  conjugate by `g ∈ GL(ι, K)` of the translation subgroup at `L`.
+* {forward}`Matrix.SpecialLinearGroup.mem_map_toGL_lineStab_iff`: an element of
+  $`\operatorname{GL}(\iota, K)` comes from $`\operatorname{lineStab}(L)` iff it has determinant one
+  and moves every vector by an element of $`L`.
+* {forward}`Matrix.SpecialLinearGroup.mem_map_toGL_lineStab_span_singleton_iff`: for $`v \ne 0`, an
+  element of $`\operatorname{GL}_2(K)` comes from $`\operatorname{lineStab}(K \cdot v)` iff it fixes
+  $`v` and has determinant one.
+* {forward}`Matrix.SpecialLinearGroup.map_toGL_lineStab_le_stabilizer` and
+  {forward}`Matrix.SpecialLinearGroup.map_toGL_lineStab_subgroupOf_le_stabilizer`: the translations
+  at a point $`c` of $`\mathbb{P} K (\iota \to K)` fix $`c`.
+* {forward}`Matrix.SpecialLinearGroup.mem_map_toGL_lineStab_infty_iff`: at $`\infty = [1 : 0]` the
+  translation subgroup is the image of {name}`Matrix.GeneralLinearGroup.upperRightHom`.
+* {forward}`Matrix.SpecialLinearGroup.map_toGL_lineStab_smul`: the translation subgroup at
+  $`g \cdot L` is the conjugate by $`g \in \operatorname{GL}(\iota, K)` of the translation subgroup
+  at $`L`.
 -/
 
 public section
@@ -55,8 +66,8 @@ namespace Matrix.SpecialLinearGroup
 
 variable {K : Type*} [Field K] {ι : Type*} [DecidableEq ι] [Fintype ι]
 
-/-- An element of `GL(ι, K)` comes from `lineStab L` iff it has determinant one and moves every
-vector by an element of `L`. -/
+/-- An element of $`\operatorname{GL}(\iota, K)` comes from {lean}`lineStab L` iff it has
+determinant one and moves every vector by an element of {lean}`L`. -/
 theorem mem_map_toGL_lineStab_iff {L : Submodule K (ι → K)} {g : GL ι K} :
     g ∈ (lineStab L).map toGL ↔ GeneralLinearGroup.det g = 1 ∧ ∀ w, g • w - w ∈ L := by
   constructor
@@ -66,8 +77,9 @@ theorem mem_map_toGL_lineStab_iff {L : Submodule K (ι → K)} {g : GL ι K} :
     obtain ⟨A, rfl⟩ : g ∈ toGL.range := by rw [range_toGL_eq_ker_det]; exact hdet
     exact ⟨A, hL, rfl⟩
 
-/-- **The translations at the line through `v`**: for a nonzero `v ∈ K²`, an element of `GL₂(K)`
-comes from the unipotent radical `lineStab (K ∙ v)` iff it fixes `v` and has determinant one. -/
+/-- *The translations at the line through {lean}`v`*: for a nonzero $`v \in K^2`, an element of
+$`\operatorname{GL}_2(K)` comes from the unipotent radical {lean}`lineStab (K ∙ v)` iff it fixes
+{lean}`v` and has determinant one. -/
 theorem mem_map_toGL_lineStab_span_singleton_iff {v : Fin 2 → K} (hv : v ≠ 0)
     {g : GL (Fin 2) K} :
     g ∈ (lineStab (K ∙ v)).map toGL ↔ g • v = v ∧ GeneralLinearGroup.det g = 1 := by
@@ -95,7 +107,7 @@ theorem mem_map_toGL_lineStab_span_singleton_iff {v : Fin 2 → K} (hv : v ≠ 0
     simp only [mulVec_fin_two, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     linear_combination (w 0 * v 1 - w 1 * v 0) * (hdet' - hD) - w 0 * e1 + w 1 * e0
 
-/-- The translations at `c` fix `c`. -/
+/-- The translations at {lean}`c` fix {lean}`c`. -/
 theorem map_toGL_lineStab_le_stabilizer (c : ℙ K (ι → K)) :
     (lineStab c.submodule).map toGL ≤ stabilizer (GL ι K) c := by
   induction c with | h v hv =>
@@ -104,14 +116,15 @@ theorem map_toGL_lineStab_le_stabilizer (c : ℙ K (ι → K)) :
   rw [mem_stabilizer_iff, smul_mk]
   exact (mk_eq_mk_iff K _ _ _ hv).2 ⟨1, by rw [one_smul]; exact (lineStab_fix_of_span v A hA).symm⟩
 
-/-- The translations of a subgroup `Γ ≤ GL(ι, K)` at `c` lie in the stabilizer of `c` in `Γ`. -/
+/-- The translations of a subgroup $`\Gamma \le \operatorname{GL}(\iota, K)` at {lean}`c` lie in the
+stabilizer of {lean}`c` in {lean}`Γ`. -/
 theorem map_toGL_lineStab_subgroupOf_le_stabilizer (Γ : Subgroup (GL ι K))
     (c : ℙ K (ι → K)) :
     ((lineStab c.submodule).map toGL).subgroupOf Γ ≤ stabilizer Γ c := by
   rw [← stabilizer_subgroupOf]
   exact Subgroup.subgroupOf_mono Γ (map_toGL_lineStab_le_stabilizer c)
 
-/-- **The translations at `∞ = [1 : 0]`** are the matrices `!![1, b; 0, 1]`. -/
+/-- *The translations at $`\infty = [1 : 0]`* are the matrices {forward_lean}`!![1, b; 0, 1]`. -/
 theorem mem_map_toGL_lineStab_infty_iff {g : GL (Fin 2) K} :
     g ∈ (lineStab (K ∙ ![(1 : K), 0])).map toGL ↔
       ∃ b : K, GeneralLinearGroup.upperRightHom b = g := by
@@ -128,9 +141,11 @@ theorem mem_map_toGL_lineStab_infty_iff {g : GL (Fin 2) K} :
   · rintro ⟨b, rfl⟩
     simp
 
-/-- **Conjugation moves the translations with the subspace**: for `g ∈ GL(ι, K)`, the image in
-`GL(ι, K)` of `lineStab (g • L)` is the conjugate by `g` of the image of `lineStab L`. This is
-Mathlib's `Matrix.SpecialLinearGroup.lineStab_smul` for `g` in `GL` rather than `SL`. -/
+/-- *Conjugation moves the translations with the subspace*: for
+$`g \in \operatorname{GL}(\iota, K)`, the image in $`\operatorname{GL}(\iota, K)` of
+{lean}`lineStab (g • L)` is the conjugate by {lean}`g` of the image of {lean}`lineStab L`. This is
+Mathlib's {name}`Matrix.SpecialLinearGroup.lineStab_smul` for {lean}`g` in $`\operatorname{GL}`
+rather than $`\operatorname{SL}`. -/
 theorem map_toGL_lineStab_smul (g : GL ι K) (L : Submodule K (ι → K)) :
     (lineStab (g • L)).map toGL = MulAut.conj g • (lineStab L).map toGL := by
   ext h

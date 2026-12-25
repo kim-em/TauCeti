@@ -16,121 +16,136 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Submodule.Pi.Coordinate
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supports, splittings, determinants and coordinate separation for dependent products
 
-For `s : Set ι`, the submodule `Submodule.pi sᶜ (fun _ ↦ ⊥)` of `∀ i, M i` consists of the families
-vanishing outside `s`, the `Pi` analogue of `Finsupp.supported`; such submodules for disjoint
-supports meet in `⊥`, the families vanishing on `s` and those vanishing off `s` are complementary,
-a submodule of `ι → R` containing the standard basis vector at each coordinate where it does not
-vanish is complemented by the families vanishing there, and over a finite index type these
-coordinate subspaces are compatible with base change along a ring map. This file also records the
-linear splitting of a dependent product along a predicate on the indices, the extension of a linear
-automorphism of `κ → M` to `ι → M` along an injective map `κ → ι`, the linear splittings of a
-`Fin (n + 1)`-indexed product into its initial segment and its last coordinate and of a
-`Fin (m + n)`-indexed product into its two blocks, and the
-determinant of a coordinatewise endomorphism of a finite dependent product, which is used in
-finite-product norm calculations, and rank–nullity for a surjection onto a finite dependent
-product.
+For $`s : \operatorname{Set}(\iota)`, the submodule
+$`\operatorname{Submodule.pi}(s^{\mathsf{c}}, \lambda\,\_, \bot)` of $`\forall i, M(i)` consists
+of the families vanishing outside $`s`, the Pi analogue of
+{name}`Finsupp.supported`; such submodules for disjoint supports meet in $`\bot`, the families
+vanishing on $`s` and those vanishing off $`s` are complementary, a submodule of $`\iota \to R`
+containing the standard basis vector at each coordinate where it does not vanish is complemented by
+the families vanishing there, and over a finite index type these coordinate subspaces are compatible
+with base change along a ring map. This file also records the linear splitting of a dependent
+product along a predicate on the indices, the extension of a linear automorphism of $`\kappa \to M`
+to $`\iota \to M` along an injective map $`\kappa \to \iota`, the linear splittings of a
+{forward_lean}`Fin (n + 1)`-indexed product into its initial segment and its last coordinate and of
+a {forward_lean}`Fin (m + n)`-indexed product into its two blocks, and the determinant of a
+coordinatewise endomorphism of a finite dependent product, which is used in finite-product norm
+calculations, and rank–nullity for a surjection onto a finite dependent product.
 
 Finally, distinct sums and differences of standard coordinate vectors can be separated at a
 coordinate where their difference is regular. In two of these separations the critical case is
-one family being the negative of the other, so that their difference is `2` times a vector of
-`±1`s; those two assume `2` is regular, while separating two unordered sums needs no such
+one family being the negative of the other, so that their difference is $`2` times a vector of
+$`\pm1`s; those two assume $`2` is regular, while separating two unordered sums needs no such
 hypothesis. These elementary facts are useful for identifying root spaces from their coordinate
 weights.
 
 ## Main results
 
-* `Submodule.disjoint_pi_compl_bot_of_disjoint`: disjoint index sets give disjoint submodules of
-  families vanishing outside them.
-* `Submodule.isCompl_pi_bot_compl`: the families vanishing on `s` and those vanishing off `s`
-  are complementary.
-* `Submodule.isCompl_pi_univ_iff`: two products of submodules over all coordinates are
+* {forward}`Submodule.disjoint_pi_compl_bot_of_disjoint`: disjoint index sets give disjoint
+  submodules of families vanishing outside them.
+* {forward}`Submodule.isCompl_pi_bot_compl`: the families vanishing on $`s` and those vanishing off
+  $`s` are complementary.
+* {forward}`Submodule.isCompl_pi_univ_iff`: two products of submodules over all coordinates are
   complementary exactly when they are complementary at every coordinate.
-* `Submodule.piEquivOfScalarAction`: when coordinate projections are scalar actions, every
+* {forward}`Submodule.piEquivOfScalarAction`: when coordinate projections are scalar actions, every
   submodule of a finite product is the product of its coordinate submodules.
-* `Submodule.piEquiv`: `Submodule.pi Set.univ p ≃ₗ ∀ i, p i`, the `Pi` analogue of
-  `Submodule.prodEquiv`.
-* `Submodule.finrank_pi_univ`: the dimension of `Submodule.pi Set.univ p` is the sum of the
-  dimensions of the submodules `p i`.
-* `Submodule.span_image_map_pi_bot`: over a finite index type, the families vanishing on `J` with
-  coefficients in `S` are spanned by the coordinatewise images under a ring map `R →+* S` of
-  those with coefficients in `R`.
-* `Submodule.span_pi_eq_top`: over a finite index type, families of vectors of spanning
+* {forward}`Submodule.piEquiv`: a linear equivalence
+  $`\operatorname{Submodule.pi}(\operatorname{Set.univ}, p) \simeq_{\ell} \forall i, p(i)`, the Pi
+  analogue of {name}`Submodule.prodEquiv`.
+* {forward}`Submodule.finrank_pi_univ`: the dimension of {name}`Submodule.pi` {name}`Set.univ` $`p`
+  is the sum of the dimensions of the submodules $`p(i)`.
+* {forward}`Submodule.span_image_map_pi_bot`: over a finite index type, the families vanishing on
+  $`J` with coefficients in $`S` are spanned by the coordinatewise images under a ring map from $`R`
+  to $`S` of those with coefficients in $`R`.
+* {forward}`Submodule.span_pi_eq_top`: over a finite index type, families of vectors of spanning
   submodules span the product.
-* `Submodule.isCompl_pi_bot_of_single_mem`: a submodule of `ι → R` containing `Pi.single i 1` at
-  every coordinate `i` where it does not vanish is complemented by the families vanishing there.
-* `LinearEquiv.piCongrLeft_apply_apply` and `LinearEquiv.piCongrLeft_single`: reindexing the
-  coordinates along `e` reads the coordinate at `e i` from `i`, and moves a one-point family to
-  the image coordinate.
-* `LinearEquiv.piCongrLeft_symm_apply` and `LinearEquiv.piCongrLeft_trans`: the inverse of
-  reindexing reads coordinates through the reindexing, and reindexing along two equivalences in
-  turn is reindexing along their composite.
-* `LinearEquiv.piFinSnoc`: the linear splitting of a tuple of length `n + 1` into its initial `n`
-  coordinates and its last one, with `Fin.snoc` as its inverse.
-* `LinearEquiv.piFinAppend`: the linear splitting of a tuple of length `m + n` into its first `m`
-  and its last `n` coordinates, with `Fin.append` as its inverse.
-* `LinearEquiv.coprod_linearCombination_comp_piFinAppend`: under `LinearEquiv.piFinAppend`, the
-  linear combination with concatenated coefficients `Fin.append x y` splits as the sum of those
-  with coefficients `x` and `y`.
-* `Fin.snoc_zero_eq_single`: the tuple of length `n + 1` with vanishing initial segment is the
-  one-point family `Pi.single` at the last index.
-* `LinearEquiv.piExtendOfInjective`: a linear automorphism of `κ → M` extended along an injective
-  map `κ → ι` to `ι → M`, fixing the coordinates outside the range.
-* `LinearEquiv.piEquivPiSubtypeProd`: `Equiv.piEquivPiSubtypeProd` as a linear equivalence,
-  splitting `∀ i, M i` into the factors indexed by `p` and by `¬p`.
-* `LinearEquiv.piFinsetUnion`: `Equiv.piFinsetUnion` as a linear equivalence, gluing families on
-  disjoint finite sets `s` and `t` into a family on `s ∪ t`.
-* `LinearEquiv.piRestrictOfSubsingleton`: restricting a dependent product along an index-set
-  inclusion `s ⊆ t` is a linear equivalence whenever all omitted factors are subsingletons.
-* `LinearEquiv.conj_lsmul_eq_piMap`: conjugating by an `A`-linear equivalence onto a product
-  turns the action of `a : A` into the coordinatewise action of `a` on the factors.
-* `Algebra.lmul_pi`: multiplication by `x` on a product of algebras is the coordinatewise map
-  `LinearMap.piMap` of multiplication by the coordinates of `x`.
-* `LinearMap.compLeft_single`: applying a linear map coordinatewise to the one-point family
-  `Pi.single i x` gives the one-point family `Pi.single i (f x)`.
-* `LinearMap.map_single_one_one_eq_sub`: a linear map on `Fin 2 → K` takes `Pi.single 1 1` to
-  the difference of its values at `1` and at `Pi.single 0 1`.
-* `LinearMap.eq_fintypeLinearCombination_single`,
-  `LinearMap.injective_iff_linearIndependent_single`: a linear map out of `ι → R`, for finite `ι`,
-  is the linear combination of its values at the standard basis vectors, and it is injective exactly
-  when those values are linearly independent.
-* `LinearMap.toMatrix_piMap`: in product bases, `LinearMap.piMap f` is block diagonal, including
-  when its component maps have different source and target modules.
-* `LinearMap.det_piMap`: the determinant of a coordinatewise endomorphism `LinearMap.piMap f` of a
-  finite dependent product is the product of the determinants of its components.
-* `LinearMap.det_funLeft_perm`: permuting the coordinates of `ι → M` by `σ`, for a finite free
-  module `M`, has determinant `sign σ ^ finrank M`.
-* `Module.Basis.det_pi`: the determinant of a change between product bases is the product of the
-  factor change-of-basis determinants.
-* `TauCeti.finrank_linearMap_pi_eq_sum`: the finite rank of maps between finite dependent
+* {forward}`Submodule.isCompl_pi_bot_of_single_mem`: a submodule of $`\iota \to R` containing
+  {name}`Pi.single` $`i` $`1` at every coordinate $`i` where it does not vanish is complemented by
+  the families vanishing there.
+* {forward}`LinearEquiv.piCongrLeft_apply_apply` and {forward}`LinearEquiv.piCongrLeft_single`:
+  reindexing the coordinates along $`e` reads the coordinate at $`e(i)` from $`i`, and moves a
+  one-point family to the image coordinate.
+* {forward}`LinearEquiv.piCongrLeft_symm_apply` and {forward}`LinearEquiv.piCongrLeft_trans`: the
+  inverse of reindexing reads coordinates through the reindexing, and reindexing along two
+  equivalences in turn is reindexing along their composite.
+* {forward}`LinearEquiv.piFinSnoc`: the linear splitting of a tuple of length $`n + 1` into its
+  initial $`n` coordinates and its last one, with {name}`Fin.snoc` as its inverse.
+* {forward}`LinearEquiv.piFinAppend`: the linear splitting of a tuple of length $`m + n` into its
+  first $`m` and its last $`n` coordinates, with {name}`Fin.append` as its inverse.
+* {forward}`LinearEquiv.coprod_linearCombination_comp_piFinAppend`: under
+  {forward}`LinearEquiv.piFinAppend`, the linear combination with concatenated coefficients
+  {forward_lean}`Fin.append x y` splits as the sum of those with coefficients $`x` and $`y`.
+* {forward}`Fin.snoc_zero_eq_single`: the tuple of length $`n + 1` with vanishing initial segment is
+  the one-point family {name}`Pi.single` at the last index.
+* {forward}`LinearEquiv.piExtendOfInjective`: a linear automorphism of $`\kappa \to M` extended
+  along an injective map $`\kappa \to \iota` to $`\iota \to M`, fixing the coordinates outside the
+  range.
+* {forward}`LinearEquiv.piEquivPiSubtypeProd`: {name}`Equiv.piEquivPiSubtypeProd` as a linear
+  equivalence, splitting $`\forall i, M(i)` into the factors indexed by $`p` and by $`\neg p`.
+* {forward}`LinearEquiv.piFinsetUnion`: {name}`Equiv.piFinsetUnion` as a linear equivalence, gluing
+  families on disjoint finite sets $`s` and $`t` into a family on $`s \cup t`.
+* {forward}`LinearEquiv.piRestrictOfSubsingleton`: restricting a dependent product along an
+  index-set inclusion $`s \subseteq t` is a linear equivalence whenever all omitted factors are
+  subsingletons.
+* {forward}`LinearEquiv.conj_lsmul_eq_piMap`: conjugating by an $`A`-linear equivalence onto a
+  product turns the action of $`a : A` into the coordinatewise action of $`a` on the factors.
+* {forward}`Algebra.lmul_pi`: multiplication by $`x` on a product of algebras is the coordinatewise
+  map {name}`LinearMap.piMap` of multiplication by the coordinates of $`x`.
+* {forward}`LinearMap.compLeft_single`: applying a linear map coordinatewise to the one-point family
+  {name}`Pi.single` $`i` $`x` gives the one-point family {name}`Pi.single` $`i` $`f(x)`.
+* {forward}`LinearMap.map_single_one_one_eq_sub`: a linear map on {forward_lean}`Fin 2 → K` takes
+  {name}`Pi.single` $`1` $`1` to the difference of its values at $`1` and at {name}`Pi.single` $`0`
+  $`1`.
+* {forward}`LinearMap.eq_fintypeLinearCombination_single`,
+  {forward}`LinearMap.injective_iff_linearIndependent_single`: a linear map out of $`\iota \to R`,
+  for finite $`\iota`, is the linear combination of its values at the standard basis vectors, and it
+  is injective exactly when those values are linearly independent.
+* {forward}`LinearMap.toMatrix_piMap`: in product bases, {name}`LinearMap.piMap` $`f` is block
+  diagonal, including when its component maps have different source and target modules.
+* {forward}`LinearMap.det_piMap`: the determinant of a coordinatewise endomorphism
+  {name}`LinearMap.piMap` $`f` of a finite dependent product is the product of the determinants of
+  its components.
+* {forward}`LinearMap.det_funLeft_perm`: permuting the coordinates of $`\iota \to M` by $`\sigma`,
+  for a finite free module $`M`, has determinant
+  $`\operatorname{sign}(\sigma)^{\operatorname{finrank}(M)}`.
+* {forward}`Module.Basis.det_pi`: the determinant of a change between product bases is the product
+  of the factor change-of-basis determinants.
+* {forward}`TauCeti.finrank_linearMap_pi_eq_sum`: the finite rank of maps between finite dependent
   products is the sum of the ranks of the finite free component hom spaces.
-* `TauCeti.finrank_pi_eq_finsum`: the finite rank of a dependent product over an arbitrary index
-  type with only finitely many nontrivial finite free factors is the `finsum` of their ranks.
-* `LinearMap.sum_finrank_add_finrank_ker_of_surjective`: rank–nullity for a surjection from a
-  finite-dimensional space onto a finite dependent product, whose factors are then finite
-  (`LinearMap.finite_of_surjective_pi`).
-* `LinearMap.finrank_range_const`: over a nonempty index type, the constant tuples form a
-  submodule of the same dimension as `M`.
-* `TauCeti.exists_isRegular_single_sub_single_sub`: an ordered difference of standard coordinate
-  vectors on two different coordinates and any other ordered difference differ regularly at some
+* {forward}`TauCeti.finrank_pi_eq_finsum`: the finite rank of a dependent product over an arbitrary
+  index type with only finitely many nontrivial finite free factors is the {name}`finsum` of their
+  ranks.
+* {forward}`LinearMap.sum_finrank_add_finrank_ker_of_surjective`: rank–nullity for a surjection from
+  a finite-dimensional space onto a finite dependent product, whose factors are then finite
+  ({forward}`LinearMap.finite_of_surjective_pi`).
+* {forward}`LinearMap.finrank_range_const`: over a nonempty index type, the constant tuples form a
+  submodule of the same dimension as $`M`.
+* {forward}`TauCeti.exists_isRegular_single_sub_single_sub`: an ordered difference of standard
+  coordinate vectors on two different coordinates and any other ordered difference differ regularly
+  at some coordinate.
+* {forward}`TauCeti.exists_isRegular_single_add_single_sub`: a sum of standard coordinate vectors on
+  two different coordinates and a sum with a different unordered index pair differ regularly at some
   coordinate.
-* `TauCeti.exists_isRegular_single_add_single_sub`: a sum of standard coordinate vectors on two
-  different coordinates and a sum with a different unordered index pair differ regularly at some
-  coordinate.
-* `TauCeti.exists_isRegular_neg_single_add_single_sub_single_add_single`: a negative coordinate
-  sum and a coordinate sum differ regularly at some coordinate.
-* `TauCeti.coordEq`, `TauCeti.coordEq_eq_ker`, `TauCeti.mem_coordEq_iff`,
-  `TauCeti.eq_or_eq_of_coordEq_eq`, and `TauCeti.injective_of_forall_proj_sub_proj_ne_zero`: the
-  coordinate-equality hyperplane `{v | v a = v b}` and coordinate-difference injectivity.
-* `TauCeti.piMatrixLinearEquiv`: the `R`-linear equivalence flattening a family of matrices
-  `(i : ι) → Matrix (κ i) (μ i) α` to `(Σ i, κ i × μ i) → α`.
+* {forward}`TauCeti.exists_isRegular_neg_single_add_single_sub_single_add_single`: a negative
+  coordinate sum and a coordinate sum differ regularly at some coordinate.
+* {forward}`TauCeti.coordEq`, {forward}`TauCeti.coordEq_eq_ker`, {forward}`TauCeti.mem_coordEq_iff`,
+  {forward}`TauCeti.eq_or_eq_of_coordEq_eq`, and
+  {forward}`TauCeti.injective_of_forall_proj_sub_proj_ne_zero`: the coordinate-equality hyperplane
+  $`\{v \mid v(a) = v(b)\}` and coordinate-difference injectivity.
+* {forward}`TauCeti.piMatrixLinearEquiv`: the $`R`-linear equivalence flattening a family of
+  matrices $`(i : \iota) \to \operatorname{Matrix}(\kappa(i), \mu(i), \alpha)` to
+  $`(\Sigma i, \kappa i \times \mu i) \to \alpha`.
 -/
 
-/-- **A tuple with vanishing initial segment is a one-point family.**  Appending `x` to the zero
-tuple of length `n` gives the family supported at the last index with value `x` there. -/
+/-- *A tuple with vanishing initial segment is a one-point family.* Appending {lean}`x` to the zero
+tuple of length {lean}`n` gives the family supported at the last index with value {lean}`x` there.
+-/
 public theorem Fin.snoc_zero_eq_single {n : ℕ} {M : Fin (n + 1) → Type*} [∀ i, Zero (M i)]
     (x : M (Fin.last n)) :
     Fin.snoc (0 : (i : Fin n) → M i.castSucc) x = Pi.single (Fin.last n) x := by
@@ -183,22 +198,23 @@ public theorem piEquivOfScalarAction_symm_apply {R : Type*} [Semiring R] {ι : T
     (piEquivOfScalarAction X h).symm N = Submodule.pi Set.univ N :=
   (rfl)
 
-/-- The product submodule `Submodule.pi Set.univ p` is linearly equivalent to the dependent product
-`∀ i, p i`, the `Pi` analogue of `Submodule.prodEquiv`. -/
+/-- The product submodule {lean}`Submodule.pi Set.univ p` is linearly equivalent to the dependent
+product {lean}`∀ i, p i`, the Pi analogue of {name}`Submodule.prodEquiv`. -/
 public def piEquiv {R ι : Type*} [Semiring R] {M : ι → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (p : ∀ i, Submodule R (M i)) : pi Set.univ p ≃ₗ[R] ∀ i, p i :=
   { Equiv.Set.univPi fun i ↦ (p i : Set (M i)) with
     map_add' := fun _ _ ↦ rfl
     map_smul' := fun _ _ ↦ rfl }
 
-/-- The `i`-th coordinate of `Submodule.piEquiv p x` coerces to `(x : ∀ i, M i) i`. -/
+/-- The {lean}`i`-th coordinate of {lean}`Submodule.piEquiv p x` coerces to
+{lean}`(x : ∀ i, M i) i`. -/
 @[simp]
 public theorem coe_piEquiv_apply {R ι : Type*} [Semiring R] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (p : ∀ i, Submodule R (M i))
     (x : pi Set.univ p) (i : ι) : (piEquiv p x i : M i) = (x : ∀ i, M i) i :=
   (rfl)
 
-/-- `(Submodule.piEquiv p).symm x` coerces to the function `fun i ↦ (x i : M i)`. -/
+/-- {lean}`(Submodule.piEquiv p).symm x` coerces to the function {lean}`fun i ↦ (x i : M i)`. -/
 @[simp]
 public theorem coe_piEquiv_symm_apply {R ι : Type*} [Semiring R] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (p : ∀ i, Submodule R (M i))
@@ -214,7 +230,7 @@ public theorem finrank_pi_univ {R ι : Type*} [Semiring R] [StrongRankCondition 
   (piEquiv p).finrank_eq.trans (Module.finrank_pi_fintype R)
 
 /-- Disjoint index sets give disjoint submodules of the families vanishing outside them: a family
-vanishing outside `s` and outside `t`, for `s` and `t` disjoint, is zero. -/
+vanishing outside {lean}`s` and outside {lean}`t`, for {lean}`s` and {lean}`t` disjoint, is zero. -/
 public theorem disjoint_pi_compl_bot_of_disjoint {R ι : Type*} {M : ι → Type*} [Semiring R]
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] {s t : Set ι} (h : Disjoint s t) :
     Disjoint (pi sᶜ fun i ↦ (⊥ : Submodule R (M i))) (pi tᶜ fun i ↦ (⊥ : Submodule R (M i))) :=
@@ -223,8 +239,9 @@ public theorem disjoint_pi_compl_bot_of_disjoint {R ι : Type*} {M : ι → Type
     · exact ht i (Set.disjoint_left.mp h hi)
     · exact hs i hi
 
-/-- The families vanishing on `s` and those vanishing off `s` are complementary submodules: every
-family is uniquely the sum of its restrictions by zero to `sᶜ` and to `s`. -/
+/-- The families vanishing on {lean}`s` and those vanishing off {lean}`s` are complementary
+submodules: every family is uniquely the sum of its restrictions by zero to $`s^c` and to {lean}`s`.
+-/
 public theorem isCompl_pi_bot_compl {R ι : Type*} {M : ι → Type*} [Semiring R]
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (s : Set ι) :
     IsCompl (pi s fun i ↦ (⊥ : Submodule R (M i))) (pi sᶜ fun _ ↦ ⊥) := by
@@ -257,10 +274,10 @@ public theorem isCompl_pi_univ_iff {R ι : Type*} {M : ι → Type*} [Semiring R
   · choose u v hu hv huv using fun i ↦ h i (x i)
     exact ⟨u, v, hu, hv, funext huv⟩
 
-/-- **Base change of a coordinate subspace.** For a ring map `f : R →+* S` and a finite index
-type, the families in `ι → S` vanishing on `J` are the `S`-span of the coordinatewise images
-under `f` of the families in `ι → R` vanishing on `J`: both are spanned by the `Pi.single i 1`
-with `i ∉ J`. -/
+/-- *Base change of a coordinate subspace.* For a ring map {lean}`f : R →+* S` and a finite index
+type, the families in $`\iota \to S` vanishing on {lean}`J` are the {lean}`S`-span of the
+coordinatewise images under {lean}`f` of the families in $`\iota \to R` vanishing on {lean}`J`: both
+are spanned by the {name}`Pi.single` $`i` $`1` with $`i \notin J`. -/
 public theorem span_image_map_pi_bot {R S ι : Type*} [Semiring R] [Semiring S] [Finite ι]
     (f : R →+* S) (J : Set ι) :
     span S ((fun (v : ι → R) i ↦ f (v i)) '' (pi J fun _ ↦ ⊥ : Submodule R (ι → R))) =
@@ -281,8 +298,8 @@ public theorem span_image_map_pi_bot {R S ι : Type*} [Semiring R] [Semiring S] 
         · subst hj; simp
         · simp [hj]
 
-/-- Over a finite index type, if each `M i` spans `V i` over `A`, then the families with every
-coordinate in `M i` span `∀ i, V i` over `A`. -/
+/-- Over a finite index type, if each $`M(i)` spans $`V(i)` over {lean}`A`, then the families with
+every coordinate in $`M(i)` span {lean}`∀ i, V i` over {lean}`A`. -/
 public theorem span_pi_eq_top {R A ι : Type*} [Semiring R] [Semiring A] [Finite ι] {V : ι → Type*}
     [∀ i, AddCommMonoid (V i)] [∀ i, Module R (V i)] [∀ i, Module A (V i)]
     {M : ∀ i, Submodule R (V i)} (h : ∀ i, span A (M i : Set (V i)) = ⊤) :
@@ -294,9 +311,10 @@ public theorem span_pi_eq_top {R A ι : Type*} [Semiring R] [Semiring A] [Finite
   rintro _ ⟨x, hx, rfl⟩
   exact subset_span (le_comap_single_pi M hx)
 
-/-- **A coordinate complement.** If a submodule `W` of `ι → R` contains the standard basis vector
-`Pi.single i 1` at every coordinate `i` on which some vector of `W` does not vanish, then `W` is
-complemented by the families vanishing at all those coordinates. -/
+/-- *A coordinate complement.* If a submodule {lean}`W` of $`\iota \to R` contains the standard
+basis vector {name}`Pi.single` $`i` $`1` at every coordinate $`i` on which some vector of {lean}`W`
+does not vanish, then {lean}`W` is complemented by the families vanishing at all those coordinates.
+-/
 public theorem isCompl_pi_bot_of_single_mem {R ι : Type*} [Semiring R] [Finite ι] [DecidableEq ι]
     {W : Submodule R (ι → R)} (hW : ∀ i, (∃ w ∈ W, w i ≠ 0) → Pi.single i 1 ∈ W) :
     IsCompl W (pi {i | ∃ w ∈ W, w i ≠ 0} fun _ ↦ ⊥) := by
@@ -313,8 +331,8 @@ public theorem isCompl_pi_bot_of_single_mem {R ι : Type*} [Semiring R] [Finite 
   · exact mem_sup_right <| mem_pi.mpr fun j hj ↦
       (mem_bot R).mpr (Pi.single_eq_of_ne (by rintro rfl; exact hi hj) _)
 
-/-- **Infinitely many submodules.** For an infinite index type, `ι → R` has infinitely many
-submodules over a nontrivial semiring `R`: the lines spanned by the coordinate vectors are
+/-- *Infinitely many submodules.* For an infinite index type, $`\iota \to R` has infinitely many
+submodules over a nontrivial semiring {lean}`R`: the lines spanned by the coordinate vectors are
 pairwise distinct. -/
 public theorem infinite_pi_of_infinite {R ι : Type*} [Semiring R] [Nontrivial R] [Infinite ι] :
     Infinite (Submodule R (ι → R)) := by
@@ -341,31 +359,32 @@ public theorem coe_toAddEquiv_piCongrLeft (R : Type*) {ι ι' : Type*} [Semiring
     ⇑(piCongrLeft R M e).toAddEquiv = Equiv.piCongrLeft M e :=
   (rfl)
 
-/-- The coordinate of `piCongrLeft R M e f` at `e i` is the coordinate of `f` at `i`; this is
-`Equiv.piCongrLeft_apply_apply` for the linear equivalence. -/
+/-- The coordinate of {lean}`piCongrLeft R M e f` at {lean}`e i` is the coordinate of {lean}`f` at
+{lean}`i`; this is {name}`Equiv.piCongrLeft_apply_apply` for the linear equivalence. -/
 @[simp]
 public theorem piCongrLeft_apply_apply {R ι ι' : Type*} [Semiring R] (M : ι → Type*)
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (e : ι' ≃ ι) (f : ∀ i, M (e i)) (i : ι') :
     piCongrLeft R M e f (e i) = f i :=
   Equiv.piCongrLeft_apply_apply (P := M) e f i
 
-/-- The inverse of reindexing along `e` reads the coordinate at `i'` from `e i'`. -/
+/-- The inverse of reindexing along {lean}`e` reads the coordinate at {lean}`i'` from {lean}`e i'`.
+-/
 @[simp]
 public theorem piCongrLeft_symm_apply {R ι ι' : Type*} [Semiring R] (M : ι → Type*)
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (e : ι' ≃ ι) (f : ∀ i, M i) (i' : ι') :
     (piCongrLeft R M e).symm f i' = f (e i') :=
   (rfl)
 
-/-- Reindexing the coordinates along `e₁` and then along `e₂` is reindexing them along
-`e₁.trans e₂`. -/
+/-- Reindexing the coordinates along {lean}`e₁` and then along {lean}`e₂` is reindexing them along
+{lean}`e₁.trans e₂`. -/
 public theorem piCongrLeft_trans (R : Type*) {ι ι' ι'' : Type*} [Semiring R] (M : ι → Type*)
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (e₁ : ι'' ≃ ι') (e₂ : ι' ≃ ι) :
     (piCongrLeft R (fun i' ↦ M (e₂ i')) e₁).trans (piCongrLeft R M e₂) =
       piCongrLeft R M (e₁.trans e₂) :=
   toEquiv_injective (Equiv.piCongrLeft_trans M e₁ e₂)
 
-/-- Reindexing the coordinates along `e` moves a one-point family at `i` to the one-point family
-at `e i`. -/
+/-- Reindexing the coordinates along {lean}`e` moves a one-point family at {lean}`i` to the
+one-point family at {lean}`e i`. -/
 @[simp]
 public theorem piCongrLeft_single {R ι ι' : Type*} [Semiring R] [DecidableEq ι] [DecidableEq ι']
     (M : ι → Type*) [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (e : ι' ≃ ι) (i : ι')
@@ -395,9 +414,10 @@ section FinSnoc
 variable (R : Type*) [Semiring R] {n : ℕ} (M : Fin (n + 1) → Type*)
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- Splits a tuple of length `n + 1` into its initial `n` coordinates and its last one, with inverse
-`Fin.snoc`. This is the inverse of `Fin.snocEquiv` as a `LinearEquiv`, with the factors swapped so
-that the initial segment comes first, matching the argument order of `Fin.snoc`. -/
+/-- Splits a tuple of length $`n + 1` into its initial {lean}`n` coordinates and its last one, with
+inverse {name}`Fin.snoc`. This is the inverse of {name}`Fin.snocEquiv` as a {name}`LinearEquiv`,
+with the factors swapped so that the initial segment comes first, matching the argument order of
+{name}`Fin.snoc`. -/
 public def piFinSnoc :
     ((i : Fin (n + 1)) → M i) ≃ₗ[R] ((i : Fin n) → M i.castSucc) × M (Fin.last n) where
   toEquiv := (Fin.snocEquiv M).symm.trans (Equiv.prodComm _ _)
@@ -421,8 +441,9 @@ section FinAppend
 
 variable (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M] (m n : ℕ)
 
-/-- Splits a tuple of length `m + n` into its first `m` and its last `n` coordinates, with inverse
-`Fin.append`. This is the inverse of `Fin.appendEquiv` as a `LinearEquiv`. -/
+/-- Splits a tuple of length $`m + n` into its first {lean}`m` and its last {lean}`n` coordinates,
+with inverse {name}`Fin.append`. This is the inverse of {name}`Fin.appendEquiv` as a
+{name}`LinearEquiv`. -/
 public def piFinAppend : (Fin (m + n) → M) ≃ₗ[R] (Fin m → M) × (Fin n → M) where
   toEquiv := (Fin.appendEquiv m n).symm
   map_add' _ _ := rfl
@@ -439,8 +460,9 @@ public theorem piFinAppend_symm_apply (p : (Fin m → M) × (Fin n → M)) :
   (rfl)
 
 variable {R M m n} in
-/-- Under the splitting `piFinAppend`, the linear combination with coefficients the concatenation
-`Fin.append x y` is the sum of the linear combinations with coefficients `x` and `y`. -/
+/-- Under the splitting {name}`piFinAppend`, the linear combination with coefficients the
+concatenation {lean}`Fin.append x y` is the sum of the linear combinations with coefficients
+{lean}`x` and {lean}`y`. -/
 public theorem coprod_linearCombination_comp_piFinAppend (x : Fin m → M) (y : Fin n → M) :
     (Fintype.linearCombination R x).coprod (Fintype.linearCombination R y) ∘ₗ
         (piFinAppend R R m n).toLinearMap =
@@ -453,17 +475,19 @@ section ExtendOfInjective
 
 variable {R M ι κ : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {f : κ → ι}
 
-/-- Extends a linear automorphism `e` of `κ → M` along an injective map `f : κ → ι` to a linear
-automorphism of `ι → M`, acting by `e` on the coordinates in the range of `f`
-(`piExtendOfInjective_apply_apply`) and fixing the others (`piExtendOfInjective_apply_of_notMem`).
-It splits `ι → M` as `(κ → M) × ((Set.range f)ᶜ → M)` along `Equiv.ofInjectiveSumCompl` and
-applies `e` to the first factor. -/
+/-- Extends a linear automorphism {lean}`e` of $`\kappa \to M` along an injective map
+$`f : \kappa \to \iota` to a linear automorphism of $`\iota \to M`, acting by {lean}`e` on the
+coordinates in the range of {lean}`f` ({forward}`piExtendOfInjective_apply_apply`) and fixing the
+others ({forward}`piExtendOfInjective_apply_of_notMem`). It splits $`\iota \to M` as
+{lean}`(κ → M) × (↥(Set.range f)ᶜ → M)` along {name}`Equiv.ofInjectiveSumCompl` and applies
+{lean}`e` to the first factor. -/
 public noncomputable def piExtendOfInjective (e : (κ → M) ≃ₗ[R] (κ → M)) (hf : f.Injective) :
     (ι → M) ≃ₗ[R] (ι → M) :=
   let L := funCongrLeft R M (Equiv.ofInjectiveSumCompl f hf) ≪≫ₗ sumArrowLequivProdArrow _ _ R M
   L ≪≫ₗ e.prodCongr (.refl R _) ≪≫ₗ L.symm
 
-/-- The extension of `e` along `f` acts by `e` on the coordinates in the range of `f`. -/
+/-- The extension of {lean}`e` along {lean}`f` acts by {lean}`e` on the coordinates in the range of
+{lean}`f`. -/
 @[simp]
 public theorem piExtendOfInjective_apply_apply (e : (κ → M) ≃ₗ[R] (κ → M)) (hf : f.Injective)
     (x : ι → M) (k : κ) :
@@ -475,7 +499,8 @@ public theorem piExtendOfInjective_apply_apply (e : (κ → M) ≃ₗ[R] (κ →
     simp [LinearMap.funLeft_apply]
   simp [piExtendOfInjective, funCongrLeft_apply, LinearMap.funLeft_apply, h]
 
-/-- The extension of `e` along `f` fixes the coordinates outside the range of `f`. -/
+/-- The extension of {lean}`e` along {lean}`f` fixes the coordinates outside the range of {lean}`f`.
+-/
 @[simp]
 public theorem piExtendOfInjective_apply_of_notMem (e : (κ → M) ≃ₗ[R] (κ → M))
     (hf : f.Injective) (x : ι → M) {i : ι} (hi : i ∉ Set.range f) :
@@ -483,7 +508,7 @@ public theorem piExtendOfInjective_apply_of_notMem (e : (κ → M) ≃ₗ[R] (κ
   lift i to ↥(Set.range f)ᶜ using hi
   simp [piExtendOfInjective, funCongrLeft_apply, LinearMap.funLeft_apply]
 
-/-- The inverse of the extension of `e` along `f` is the extension of `e.symm`. -/
+/-- The inverse of the extension of {lean}`e` along {lean}`f` is the extension of {lean}`e.symm`. -/
 @[simp]
 public theorem piExtendOfInjective_symm (e : (κ → M) ≃ₗ[R] (κ → M)) (hf : f.Injective) :
     (e.piExtendOfInjective hf).symm = e.symm.piExtendOfInjective hf := by
@@ -495,8 +520,8 @@ end ExtendOfInjective
 variable (R : Type*) {ι : Type*} [Semiring R] (p : ι → Prop) [DecidablePred p] (M : ι → Type*)
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- Splits the indices of the module `∀ i, M i` along the predicate `p`. This is
-`Equiv.piEquivPiSubtypeProd` as a `LinearEquiv`. -/
+/-- Splits the indices of the module {lean}`∀ i, M i` along the predicate {lean}`p`. This is
+{name}`Equiv.piEquivPiSubtypeProd` as a {name}`LinearEquiv`. -/
 public def piEquivPiSubtypeProd :
     ((i : ι) → M i) ≃ₗ[R] ((i : {x : ι // p x}) → M i) × ((i : {x : ι // ¬p x}) → M i) where
   toEquiv := Equiv.piEquivPiSubtypeProd p M
@@ -517,9 +542,9 @@ section FinsetUnion
 
 variable [DecidableEq ι] {s t : Finset ι}
 
-/-- Gluing a family on `s` and a family on `t` into a family on `s ∪ t`, for disjoint `s` and
-`t`. This is `Equiv.piFinsetUnion` as a `LinearEquiv`; its inverse takes the restrictions to `s`
-and to `t`. -/
+/-- Gluing a family on {lean}`s` and a family on {lean}`t` into a family on $`s \cup t`, for
+disjoint {lean}`s` and {lean}`t`. This is {name}`Equiv.piFinsetUnion` as a {name}`LinearEquiv`; its
+inverse takes the restrictions to {lean}`s` and to {lean}`t`. -/
 public def piFinsetUnion (h : Disjoint s t) :
     ((∀ i : s, M i) × ∀ i : t, M i) ≃ₗ[R] ∀ i : (s ∪ t : Finset ι), M i where
   toEquiv := Equiv.piFinsetUnion M h
@@ -540,8 +565,8 @@ end FinsetUnion
 
 section RestrictOfSubsingleton
 
-/-- Restricting a dependent product along an inclusion `s ⊆ t` of index sets is a linear
-equivalence whenever every omitted factor `M i` (`i ∈ t`, `i ∉ s`) is subsingleton. -/
+/-- Restricting a dependent product along an inclusion $`s \subseteq t` of index sets is a linear
+equivalence whenever every omitted factor $`M(i)` ($`i \in t`, $`i \notin s`) is subsingleton. -/
 public noncomputable def piRestrictOfSubsingleton {s t : Set ι} (hst : s ⊆ t)
     (hsub : ∀ i ∈ t, i ∉ s → Subsingleton (M i)) :
     (∀ i : t, M i) ≃ₗ[R] (∀ i : s, M i) :=
@@ -577,9 +602,10 @@ public theorem piRestrictOfSubsingleton_symm_apply_of_notMem {s t : Set ι} (hst
 
 end RestrictOfSubsingleton
 
-/-- **An equivalence onto a product diagonalizes the action of scalars.** Conjugating by an
-`A`-linear equivalence `e : M ≃ₗ[A] ∀ i, N i`, viewed over `R`, turns the action of `a : A` on `M`
-into the coordinatewise action `LinearMap.piMap` of `a` on the factors. -/
+/-- *An equivalence onto a product diagonalizes the action of scalars.* Conjugating by an
+{lean}`A`-linear equivalence {lean}`e : M ≃ₗ[A] ∀ i, N i`, viewed over {lean}`R`, turns the action
+of $`a : A` on {lean}`M` into the coordinatewise action {name}`LinearMap.piMap` of {lean}`a` on the
+factors. -/
 public theorem conj_lsmul_eq_piMap {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M] {ι : Type*} {N : ι → Type*}
     [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)] [∀ i, Module A (N i)]
@@ -591,8 +617,8 @@ public theorem conj_lsmul_eq_piMap {R A M : Type*} [CommSemiring R] [Semiring A]
 
 end LinearEquiv
 
-/-- Multiplication by `x` on a product of algebras acts coordinatewise: it is
-`LinearMap.piMap` of multiplication by the coordinates of `x`. -/
+/-- Multiplication by {lean}`x` on a product of algebras acts coordinatewise: it is
+{name}`LinearMap.piMap` of multiplication by the coordinates of {lean}`x`. -/
 public theorem Algebra.lmul_pi {R ι : Type*} [CommSemiring R] {A : ι → Type*}
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] (x : ∀ i, A i) :
     lmul R (∀ i, A i) x = LinearMap.piMap fun i ↦ lmul R (A i) (x i) := by
@@ -601,17 +627,17 @@ public theorem Algebra.lmul_pi {R ι : Type*} [CommSemiring R] {A : ι → Type*
 
 namespace LinearMap
 
-/-- Applying a linear map coordinatewise to the one-point family `Pi.single i x` gives the
-one-point family `Pi.single i (f x)`. -/
+/-- Applying a linear map coordinatewise to the one-point family {name}`Pi.single` $`i` $`x` gives
+the one-point family {name}`Pi.single` $`i` $`f(x)`. -/
 @[simp]
 public theorem compLeft_single {R M M₂ ι : Type*} [Semiring R] [AddCommMonoid M]
     [AddCommMonoid M₂] [Module R M] [Module R M₂] [DecidableEq ι] (f : M →ₗ[R] M₂) (i : ι)
     (x : M) : f.compLeft ι (Pi.single i x) = Pi.single i (f x) :=
   funext (Pi.apply_single (fun _ ↦ f) (fun _ ↦ map_zero f) i x)
 
-/-- In the product bases `Pi.basis b` and `Pi.basis c`, the coordinatewise linear map
-`LinearMap.piMap f` has the block-diagonal matrix whose blocks are the matrices of the `f i`.
-The source and target modules, and hence the row and column index types of each block, may
+/-- In the product bases {lean}`Pi.basis b` and {lean}`Pi.basis c`, the coordinatewise linear map
+{lean}`LinearMap.piMap f` has the block-diagonal matrix whose blocks are the matrices of the
+$`f(i)`. The source and target modules, and hence the row and column index types of each block, may
 differ. -/
 public theorem toMatrix_piMap {R ι : Type*} [CommSemiring R] [Fintype ι] [DecidableEq ι]
     {M N : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
@@ -629,9 +655,9 @@ public theorem toMatrix_piMap {R ι : Type*} [CommSemiring R] [Fintype ι] [Deci
     simp
   · simp [h]
 
-/-- The determinant of the coordinatewise endomorphism `LinearMap.piMap f` of a finite dependent
-product of finite free modules is the product of the determinants of the `f i`. This is the
-dependent-family version of Mathlib's `LinearMap.det_pi`. -/
+/-- The determinant of the coordinatewise endomorphism {lean}`LinearMap.piMap f` of a finite
+dependent product of finite free modules is the product of the determinants of the $`f(i)`. This is
+the dependent-family version of Mathlib's {name}`LinearMap.det_pi`. -/
 @[simp]
 public theorem det_piMap {R ι : Type*} [CommRing R] [Fintype ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] [∀ i, Module.Free R (M i)]
@@ -642,8 +668,9 @@ public theorem det_piMap {R ι : Type*} [CommRing R] [Fintype ι] {M : ι → Ty
   rw [← det_toMatrix (Pi.basis b), toMatrix_piMap b b, Matrix.det_blockDiagonal']
   exact Finset.prod_congr rfl fun i _ ↦ det_toMatrix (b i) (f i)
 
-/-- **Permuting coordinates.** The map `u ↦ u ∘ σ` on `ι → M`, for a permutation `σ` of a finite
-type `ι` and a finite free module `M`, has determinant `sign σ ^ finrank M`. -/
+/-- *Permuting coordinates.* The map $`u \mapsto u \circ \sigma` on $`\iota \to M`, for a
+permutation {lean}`σ` of a finite type {lean}`ι` and a finite free module {lean}`M`, has determinant
+$`\operatorname{sign}(\sigma)^{\operatorname{finrank}(M)}`. -/
 public theorem det_funLeft_perm {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Free R M] [Module.Finite R M] [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) :
     (funLeft R M σ).det = (Equiv.Perm.sign σ : R) ^ Module.finrank R M := by
@@ -672,9 +699,9 @@ public theorem finite_of_surjective_pi {R M ι : Type*} [Semiring R] [AddCommMon
   exact Module.Finite.of_surjective ((proj i).comp Φ) fun y ↦
     (hΦ (Pi.single i y)).imp fun z hz ↦ by simp [hz]
 
-/-- **Rank–nullity onto a finite product**: for a surjective linear map `Φ` from a
+/-- *Rank–nullity onto a finite product*: for a surjective linear map {lean}`Φ` from a
 finite-dimensional space onto a finite product, the dimensions of the factors add up, with the
-dimension of the kernel of `Φ`, to the dimension of the source. -/
+dimension of the kernel of {lean}`Φ`, to the dimension of the source. -/
 public theorem sum_finrank_add_finrank_ker_of_surjective {K M ι : Type*} [DivisionRing K]
     [Fintype ι] [AddCommGroup M] [Module K M] [FiniteDimensional K M] {Q : ι → Type*}
     [∀ i, AddCommGroup (Q i)] [∀ i, Module K (Q i)] (Φ : M →ₗ[K] (i : ι) → Q i)
@@ -684,15 +711,16 @@ public theorem sum_finrank_add_finrank_ker_of_surjective {K M ι : Type*} [Divis
   rw [← Module.finrank_pi_fintype, ← finrank_top K, ← range_eq_top.2 hΦ]
   exact finrank_range_add_finrank_ker Φ
 
-/-- Over a nonempty index type, the constant tuples in `ι → M` form a submodule of the same
-dimension as `M`. -/
+/-- Over a nonempty index type, the constant tuples in $`\iota \to M` form a submodule of the same
+dimension as {lean}`M`. -/
 public theorem finrank_range_const (R M ι : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
     [Nonempty ι] :
     Module.finrank R (range (LinearMap.const : M →ₗ[R] ι → M)) = Module.finrank R M :=
   finrank_range_of_inj (Function.const_injective (α := ι) (β := M))
 
-/-- For a linear map `A` on `Fin 2 → K`, the value at `Pi.single 1 1` is the difference of the
-values at `1` and at `Pi.single 0 1`, since `1 = Pi.single 0 1 + Pi.single 1 1`. -/
+/-- For a linear map {lean}`A` on {lean}`Fin 2 → K`, the value at {name}`Pi.single` $`1` $`1` is the
+difference of the values at $`1` and at {name}`Pi.single` $`0` $`1`, since
+{lean}`(1 : Fin 2 → K) = Pi.single 0 1 + Pi.single 1 1`. -/
 public theorem map_single_one_one_eq_sub {K V : Type*} [Semiring K] [AddCommGroup V] [Module K V]
     (A : (Fin 2 → K) →ₗ[K] V) : A (Pi.single 1 1) = A 1 - A (Pi.single 0 1) := by
   rw [eq_sub_iff_add_eq, ← map_add, add_comm]
@@ -703,14 +731,14 @@ section Columns
 
 variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [DecidableEq ι]
 
-/-- A linear map out of `ι → R`, for finite `ι`, is the linear combination of its values at the
-standard basis vectors `Pi.single i 1`. -/
+/-- A linear map out of $`\iota \to R`, for finite {lean}`ι`, is the linear combination of its
+values at the standard basis vectors {name}`Pi.single` $`i` $`1`. -/
 public theorem eq_fintypeLinearCombination_single [Fintype ι] (f : (ι → R) →ₗ[R] M) :
     f = Fintype.linearCombination R fun i ↦ f (Pi.single i 1) :=
   (Pi.basisFun R ι).ext fun i ↦ by simp
 
-/-- A linear map out of `ι → R`, for finite `ι`, is injective exactly when its values at the
-standard basis vectors `Pi.single i 1` are linearly independent. -/
+/-- A linear map out of $`\iota \to R`, for finite {lean}`ι`, is injective exactly when its values
+at the standard basis vectors {name}`Pi.single` $`i` $`1` are linearly independent. -/
 public theorem injective_iff_linearIndependent_single [Finite ι] (f : (ι → R) →ₗ[R] M) :
     Function.Injective f ↔ LinearIndependent R fun i ↦ f (Pi.single i 1) := by
   have := Fintype.ofFinite ι
@@ -724,8 +752,8 @@ end LinearMap
 namespace Module.Basis
 
 /-- The determinant, in a product basis of a finite dependent product, of a family of vectors each
-concentrated in one factor, `Pi.single i (v i l)`, is the product of the determinants of the
-families `v i` in the factor bases. -/
+concentrated in one factor, {name}`Pi.single` $`i` $`v(i, l)`, is the product of the determinants of
+the families $`v(i)` in the factor bases. -/
 public theorem det_pi_single {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
     {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] {κ : ι → Type*}
     [∀ i, Fintype (κ i)] [∀ i, DecidableEq (κ i)] (b : ∀ i, Basis (κ i) R (M i))
@@ -744,7 +772,7 @@ public theorem det_pi_single {R ι : Type*} [CommRing R] [Fintype ι] [Decidable
 
 /-- The determinant of a change between product bases of a finite dependent product is the
 product of the factor change-of-basis determinants. This is the dependent-family version of
-`Module.Basis.det_prod`. -/
+{name (scope := "TauCeti.LinearAlgebra.Determinant.Prod")}`Module.Basis.det_prod`. -/
 public theorem det_pi {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] {κ : ι → Type*} [∀ i, Fintype (κ i)]
     [∀ i, DecidableEq (κ i)] (b b' : ∀ i, Basis (κ i) R (M i)) :
@@ -756,13 +784,13 @@ end Module.Basis
 
 namespace TauCeti
 
-/-- The finite rank of maps between two finite dependent products is the sum of the ranks
-of the component hom spaces, provided those hom spaces are finite free. The scalar semiring
-`R` need only act on the target modules, commuting with their `A`-actions; no algebra structure
-on `A` is required.
+/-- The finite rank of maps between two finite dependent products is the sum of the ranks of the
+component hom spaces, provided those hom spaces are finite free. The scalar semiring {lean}`R` need
+only act on the target modules, commuting with their {lean}`A`-actions; no algebra structure on
+{lean}`A` is required.
 
-The underlying Hom-space decompositions are Mathlib's `LinearMap.lsum` and
-`LinearEquiv.linearMapPi`. -/
+The underlying Hom-space decompositions are Mathlib's {name}`LinearMap.lsum` and
+{name}`LinearEquiv.linearMapPi`. -/
 public theorem finrank_linearMap_pi_eq_sum {R A ι κ : Type*} [Semiring R] [StrongRankCondition R]
     [Semiring A] [Fintype ι] [Fintype κ] (S : ι → Type*) (T : κ → Type*)
     [∀ i, AddCommMonoid (S i)] [∀ i, Module A (S i)]
@@ -783,7 +811,7 @@ public theorem finrank_linearMap_pi_eq_sum {R A ι κ : Type*} [Semiring R] [Str
 
 /-- The finite rank of a dependent product whose factors are finite free and only finitely many
 of them nontrivial is the sum of the ranks of the factors. The index type may be infinite; this
-extends `Module.finrank_pi_fintype`, the trivial factors contributing nothing. -/
+extends {name}`Module.finrank_pi_fintype`, the trivial factors contributing nothing. -/
 public theorem finrank_pi_eq_finsum {R ι : Type*} [Semiring R] [StrongRankCondition R]
     (M : ι → Type*) [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [∀ i, Module.Free R (M i)]
     [∀ i, Module.Finite R (M i)] (h : {i | Nontrivial (M i)}.Finite) :
@@ -800,9 +828,9 @@ public theorem finrank_pi_eq_finsum {R ι : Type*} [Semiring R] [StrongRankCondi
 
 variable {K ι : Type*} [Ring K] [DecidableEq ι]
 
-/-- If `i ≠ j` and the index pair `(a, b)` differs from `(i, j)`, then the ordered differences of
-standard coordinate vectors `eₐ - e_b` and `eᵢ - eⱼ` differ by a regular scalar at some
-coordinate, provided `2` is regular. -/
+/-- If $`i \ne j` and the index pair $`(a, b)` differs from $`(i, j)`, then the ordered differences
+of standard coordinate vectors $`e_a - e_b` and $`e_i - e_j` differ by a regular scalar at some
+coordinate, provided $`2` is regular. -/
 public theorem exists_isRegular_single_sub_single_sub (h2 : IsRegular (2 : K))
     {i j : ι} (hij : i ≠ j) (a b : ι) (hne : ¬(a = i ∧ b = j)) :
     ∃ k, IsRegular
@@ -819,9 +847,9 @@ public theorem exists_isRegular_single_sub_single_sub (h2 : IsRegular (2 : K))
     simpa [hab, hai, hij, one_add_one_eq_two] using h2
   · simpa [hab, hai, haj] using isRegular_one
 
-/-- If `i ≠ j` and the unordered index pair `{a, b}` differs from `{i, j}`, then the sums of
-standard coordinate vectors `eₐ + e_b` and `eᵢ + eⱼ` differ by a regular scalar at some
-coordinate. -/
+/-- If $`i \ne j` and the unordered index pair {lean}`({a, b} : Set ι)` differs from
+{lean}`({i, j} : Set ι)`, then the sums of standard coordinate vectors $`e_a + e_b` and $`e_i + e_j`
+differ by a regular scalar at some coordinate. -/
 public theorem exists_isRegular_single_add_single_sub {i j : ι} (hij : i ≠ j) (a b : ι)
     (hne : ¬((a = i ∧ b = j) ∨ (a = j ∧ b = i))) :
     ∃ k, IsRegular
@@ -844,8 +872,8 @@ public theorem exists_isRegular_single_add_single_sub {i j : ι} (hij : i ≠ j)
     exact ⟨b, by simpa [hab, hbi, hbj] using h1⟩
   exact ⟨a, by simpa [hab, hai, haj] using h1⟩
 
-/-- The negative sum of standard coordinate vectors `-(eₐ + e_b)` and the sum `eᵢ + eⱼ` differ by
-a regular scalar at some coordinate, provided `2` is regular. -/
+/-- The negative sum of standard coordinate vectors $`-(e_a + e_b)` and the sum $`e_i + e_j` differ
+by a regular scalar at some coordinate, provided $`2` is regular. -/
 public theorem exists_isRegular_neg_single_add_single_sub_single_add_single
     (h2 : IsRegular (2 : K)) (i j a b : ι) :
     ∃ k, IsRegular
@@ -875,8 +903,8 @@ section MatrixCoordinates
 variable (R : Type*) [Semiring R] {ι : Type*} (κ μ : ι → Type*) (α : Type*)
   [AddCommMonoid α] [Module R α]
 
-/-- Flatten a family of matrices `(i : ι) → Matrix (κ i) (μ i) α` to a single coordinate tuple
-indexed by `Σ i, κ i × μ i`, as an `R`-linear equivalence. -/
+/-- Flatten a family of matrices {lean}`(i : ι) → Matrix (κ i) (μ i) α` to a single coordinate tuple
+indexed by {lean}`Σ i, κ i × μ i`, as an {lean}`R`-linear equivalence. -/
 public def piMatrixLinearEquiv :
     ((i : ι) → Matrix (κ i) (μ i) α) ≃ₗ[R] ((p : Σ i, κ i × μ i) → α) :=
   (LinearEquiv.piCongrRight fun i ↦
@@ -899,11 +927,12 @@ end MatrixCoordinates
 
 section CoordEq
 
-/-- The coordinate-equality hyperplane `{v : ι → R | v a = v b}`. -/
+/-- The coordinate-equality hyperplane {lean}`{v : ι → R | v a = v b}`. -/
 public def coordEq (R : Type*) [Ring R] {ι : Type*} (a b : ι) : Submodule R (ι → R) :=
   LinearMap.ker ((LinearMap.proj a : (ι → R) →ₗ[R] R) - LinearMap.proj b)
 
-/-- `coordEq R a b` is the kernel of the coordinate-difference functional `proj a - proj b`. -/
+/-- {lean}`coordEq R a b` is the kernel of the coordinate-difference functional
+$`\operatorname{proj}(a) - \operatorname{proj}(b)`. -/
 public theorem coordEq_eq_ker (R : Type*) [Ring R] {ι : Type*} (a b : ι) :
     coordEq R a b = LinearMap.ker ((LinearMap.proj a : (ι → R) →ₗ[R] R) - LinearMap.proj b) :=
   (rfl)
@@ -913,7 +942,8 @@ public theorem mem_coordEq_iff {R ι : Type*} [Ring R] (a b : ι) (v : ι → R)
     v ∈ coordEq R a b ↔ v a = v b := by
   simp [coordEq, sub_eq_zero]
 
-/-- If `coordEq R a b = coordEq R c d` with `c ≠ d`, then `c` is `a` or `b`. -/
+/-- If {lean}`coordEq R a b = coordEq R c d` with $`c \ne d`, then {lean}`c` is {lean}`a` or
+{lean}`b`. -/
 public theorem eq_or_eq_of_coordEq_eq {R ι : Type*} [Ring R] [Nontrivial R] {a b c d : ι}
     (hcd : c ≠ d) (heq : coordEq R a b = coordEq R c d) : c = a ∨ c = b := by
   classical
@@ -923,8 +953,8 @@ public theorem eq_or_eq_of_coordEq_eq {R ι : Type*} [Ring R] [Nontrivial R] {a 
   rw [heq, mem_coordEq_iff, Pi.single_eq_same, Pi.single_eq_of_ne hcd.symm] at hmem
   exact one_ne_zero hmem
 
-/-- A vector on which every coordinate-difference map `proj a - proj b` (`a ≠ b`) is nonzero is
-injective. -/
+/-- A vector on which every coordinate-difference map
+$`\operatorname{proj}(a) - \operatorname{proj}(b)` ($`a \ne b`) is nonzero is injective. -/
 public theorem injective_of_forall_proj_sub_proj_ne_zero {R ι M : Type*} [Semiring R]
     [AddCommGroup M] [Module R M] {p : ι → M}
     (hp : ∀ a b : ι, a ≠ b →
@@ -946,8 +976,9 @@ section IcoSplit
 variable (R V : Type*) [Semiring R] [AddCommMonoid V] [Module R V]
 variable {α : Type*} [LinearOrder α] [LocallyFiniteOrder α] {a b c : α}
 
-/-- For `a ≤ b ≤ c` in a locally finite linear order, the linear equivalence splitting a function
-on `Finset.Ico a c` into its restrictions to `Finset.Ico a b` and `Finset.Ico b c`. -/
+/-- For $`a \le b \le c` in a locally finite linear order, the linear equivalence splitting a
+function on {lean}`Finset.Ico a c` into its restrictions to {lean}`Finset.Ico a b` and
+{lean}`Finset.Ico b c`. -/
 def piIcoSplit (hab : a ≤ b) (hbc : b ≤ c) :
     (Finset.Ico a c → V) ≃ₗ[R] (Finset.Ico a b → V) × (Finset.Ico b c → V) :=
   (LinearEquiv.funCongrLeft R V
@@ -972,8 +1003,8 @@ theorem piIcoSplit_apply_snd (hab : a ≤ b) (hbc : b ≤ c)
       f ⟨k, Finset.mem_Ico.mpr
         ⟨hab.trans (Finset.mem_Ico.mp k.property).1, (Finset.mem_Ico.mp k.property).2⟩⟩ := (rfl)
 
-/-- The inverse of `piIcoSplit` glues two functions: it uses the first on points `< b` and the
-second on the others. -/
+/-- The inverse of {name}`piIcoSplit` glues two functions: it uses the first on points $`< b` and
+the second on the others. -/
 @[simp]
 theorem piIcoSplit_symm_apply (hab : a ≤ b) (hbc : b ≤ c)
     (f : (Finset.Ico a b → V) × (Finset.Ico b c → V)) (k : Finset.Ico a c) :

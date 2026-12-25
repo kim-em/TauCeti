@@ -9,30 +9,33 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting slots of an indexed tensor power
 
 A bilinear form contracts two distinct slots of a tensor power and leaves the other slots
 unchanged. The output is indexed by the complement of those two slots, avoiding a choice of
-ordering on the remaining factors. For a finite index set of size `d`, this is a tensor power
-with `d - 2` factors.
+ordering on the remaining factors. For a finite index set of size $`d`, this is a tensor power
+with $`d - 2` factors.
 
-`LinearMap.contractTensorPair` is characterized on pure tensors and commutes with diagonal
+{forward}`LinearMap.contractTensorPair` is characterized on pure tensors and commutes with diagonal
 maps intertwining the pairings. These are the trace maps used to define harmonic tensors for
 orthogonal and symplectic representations.
 
-In the other direction, `PiTensorProduct.insertPair` raises the degree by two: it places two
-chosen vectors in the two slots and keeps the other factors. Contracting the same two slots
+In the other direction, {forward}`PiTensorProduct.insertPair` raises the degree by two: it places
+two chosen vectors in the two slots and keeps the other factors. Contracting the same two slots
 afterwards multiplies by the pairing of the two inserted vectors
-(`LinearMap.contractTensorPair_comp_insertPair`). Inserting a copairing this way is how a cup
-re-expands two contracted slots, so a single arc of a Brauer diagram factors as an insertion after
-a contraction.
+({forward}`LinearMap.contractTensorPair_comp_insertPair`). Inserting a copairing this way is how a
+cup re-expands two contracted slots, so a single arc of a Brauer diagram factors as an insertion
+after a contraction.
 
-For finite sets `S ⊆ T` of indices, `PiTensorProduct.contractMultilinear` contracts the slots of
-`T \ S` against linear forms and keeps the slots of `S`: a family `g` over `T` goes to the pure
-tensor of `g` on `S`, scaled by the product of the forms evaluated at `g` on `T \ S`
-(`PiTensorProduct.contractMultilinear_apply`).
+For finite sets $`S \subseteq T` of indices, {forward}`PiTensorProduct.contractMultilinear`
+contracts the slots of $`T \setminus S` against linear forms and keeps the slots of $`S`: a family
+$`g` over $`T` goes to the pure tensor of $`g` on $`S`, scaled by the product of the forms evaluated
+at $`g` on $`T \setminus S` ({forward}`PiTensorProduct.contractMultilinear_apply`).
 -/
 
 public section
@@ -112,17 +115,18 @@ theorem contractTensorPair_reindex (B : LinearMap.BilinForm R M) (i j : ι) (hij
 
 end LinearMap
 
-/-! ### Inserting two vectors into two slots -/
+/-! ## Inserting two vectors into two slots -/
 
 namespace PiTensorProduct
 
 variable (R : Type*) [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
   {ι : Type*} [DecidableEq ι]
 
-/-- Insert two vectors into two slots of a tensor power: `p` into the slot `i`, `q` into the slot
-`j` when `i ≠ j`, and every other factor kept at its index. When `i = j` only `p` is inserted and
-`q` is ignored. Against a bilinear form, contracting the same two distinct slots undoes it up to
-the pairing of `p` and `q` (`LinearMap.contractTensorPair_comp_insertPair`). -/
+/-- Insert two vectors into two slots of a tensor power: {lean}`p` into the slot {lean}`i`,
+{lean}`q` into the slot {lean}`j` when $`i \ne j`, and every other factor kept at its index. When
+$`i = j` only {lean}`p` is inserted and {lean}`q` is ignored. Against a bilinear form, contracting
+the same two distinct slots undoes it up to the pairing of {lean}`p` and {lean}`q`
+({forward}`LinearMap.contractTensorPair_comp_insertPair`). -/
 noncomputable def insertPair (i j : ι) (p q : M) :
     (⨂[R] _ : {a : ι // a ≠ i ∧ a ≠ j}, M) →ₗ[R] ⨂[R] _ : ι, M :=
   lift <| (tprod R (s := fun _ : ι => M)).domDomRestrict (fun a => a ≠ i ∧ a ≠ j)
@@ -130,8 +134,9 @@ noncomputable def insertPair (i j : ι) (p q : M) :
 
 variable {R}
 
-/-- On a pure tensor, insertion fills the slot `i` with `p`, the slot `j` with `q` when `i ≠ j`,
-and every other slot with the corresponding factor. When `i = j` that slot holds `p`. -/
+/-- On a pure tensor, insertion fills the slot {lean}`i` with {lean}`p`, the slot {lean}`j` with
+{lean}`q` when $`i \ne j`, and every other slot with the corresponding factor. When $`i = j` that
+slot holds {lean}`p`. -/
 @[simp]
 theorem insertPair_tprod (i j : ι) (p q : M) (w : {a : ι // a ≠ i ∧ a ≠ j} → M) :
     insertPair R i j p q (tprod R w) =
@@ -145,8 +150,8 @@ namespace LinearMap
 variable {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
   {ι : Type*} [DecidableEq ι]
 
-/-- **Contraction after insertion.** Inserting `p` and `q` into two distinct slots and then
-contracting those slots against `B` is multiplication by `B p q`. -/
+/-- *Contraction after insertion.* Inserting {lean}`p` and {lean}`q` into two distinct slots and
+then contracting those slots against {lean}`B` is multiplication by {lean}`B p q`. -/
 theorem contractTensorPair_comp_insertPair (B : LinearMap.BilinForm R M) {i j : ι} (hij : i ≠ j)
     (p q : M) :
     B.contractTensorPair i j hij ∘ₗ PiTensorProduct.insertPair R i j p q =
@@ -164,9 +169,9 @@ namespace PiTensorProduct
 variable {ι : Type*} [DecidableEq ι] {W : ι → Type*} (R : Type*) [CommSemiring R]
   [∀ i, AddCommMonoid (W i)] [∀ i, Module R (W i)] {S T : Finset ι} (h : S ⊆ T)
 
-/-- Contracting the places of `T \ S` against linear forms, as a multilinear map: the tensor
-product of the pure tensor over `S` with the product of the forms over `T \ S`, followed by
-`M ⊗ R ≃ M`. -/
+/-- Contracting the places of {lean}`T \ S` against linear forms, as a multilinear map: the tensor
+product of the pure tensor over {lean}`S` with the product of the forms over {lean}`T \ S`, followed
+by $`M \otimes R \simeq M`. -/
 noncomputable def contractMultilinear (φ : ∀ i, Module.Dual R (W i)) :
     (Π i : T, W i) →ₘₗ[R] ⨂[R] i : S, W i :=
   (TensorProduct.rid R _).toLinearMap.compMultilinearMap <|

@@ -10,38 +10,43 @@ public import TauCeti.LinearAlgebra.Basis.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Plücker point of a subspace
 
-Let `K` be a field and `ι` a finite linearly ordered type. A subspace `U` of `K^ι` of dimension
-`p` determines a point of the projective space over `K^(powersetCard ι p)`: the class of the
-Plücker coordinates (the maximal minors) of any basis of `U`. A change of basis multiplies the
-coordinates by its determinant, so the point does not depend on the basis. Conversely the point
-determines the subspace: a vector `v` lies in the span of a linearly independent family `x`
-exactly when the exterior product `v ∧ x 0 ∧ ⋯ ∧ x (p - 1)` vanishes, and that product is linear
-in the exterior product of `x`. This is the Plücker embedding of the Grassmannian of
-`p`-dimensional subspaces into projective space.
+Let $`K` be a field and $`\iota` a finite linearly ordered type. A subspace $`U` of $`K^{\iota}` of
+dimension $`p` determines a point of the projective space over
+$`K^{\operatorname{powersetCard}(\iota, p)}`: the class of the Plücker coordinates (the maximal
+minors) of any basis of $`U`. A change of basis multiplies the coordinates by its determinant, so
+the point does not depend on the basis. Conversely the point determines the subspace: a vector $`v`
+lies in the span of a linearly independent family $`x` exactly when the exterior product
+$`v \land x 0 \land \cdots \land x (p - 1)` vanishes, and that product is linear in the exterior
+product of $`x`. This is the Plücker embedding of the Grassmannian of $`p`-dimensional subspaces
+into projective space.
 
 Heights of subspaces are heights of these points.
 
 ## Main definitions
 
-* `Submodule.relativePluckerPoint U`: the Plücker point of a subspace `U` of `ι → K`, in the
-  projective space over `powersetCard ι (finrank K U) → K`.
+* {forward}`Submodule.relativePluckerPoint` $`U`: the Plücker point of a subspace $`U` of
+  $`\iota \to K`, in the projective space over
+  $`\operatorname{powersetCard}(\iota, \operatorname{finrank}(K, U)) \to K`.
 
 ## Main results
 
-* `TauCeti.mk_plucker_eq_mk_plucker_iff`: two linearly independent families of `p` vectors have
-  proportional Plücker coordinates exactly when they span the same subspace.
-* `Submodule.relativePluckerPoint_eq_mk`: the Plücker point of `U` is the class of the Plücker
-  coordinates of any basis of `U`.
-* `Submodule.finrank_relativePluckerPoint_injective`: a subspace is determined by its dimension
-  and its Plücker point.
+* {forward}`TauCeti.mk_plucker_eq_mk_plucker_iff`: two linearly independent families of $`p` vectors
+  have proportional Plücker coordinates exactly when they span the same subspace.
+* {forward}`Submodule.relativePluckerPoint_eq_mk`: the Plücker point of $`U` is the class of the
+  Plücker coordinates of any basis of $`U`.
+* {forward}`Submodule.finrank_relativePluckerPoint_injective`: a subspace is determined by its
+  dimension and its Plücker point.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.8.
 -/
 
@@ -53,8 +58,8 @@ namespace TauCeti
 
 variable {ι K : Type*} [LinearOrder ι] [Finite ι] [Field K] {p : ℕ}
 
-/-- Two linearly independent families of `p` vectors in `ι → K` have proportional Plücker
-coordinates exactly when they span the same subspace. -/
+/-- Two linearly independent families of {lean}`p` vectors in $`\iota \to K` have proportional
+Plücker coordinates exactly when they span the same subspace. -/
 theorem mk_plucker_eq_mk_plucker_iff {x y : Fin p → ι → K} (hx : LinearIndependent K x)
     (hy : LinearIndependent K y) :
     Projectivization.mk K (plucker x) ((plucker_ne_zero_iff _).2 hx) =
@@ -112,16 +117,17 @@ private theorem mk_plucker_basis_eq_iff {W : Submodule K (ι → K)} {n : ℕ} (
   rw [mk_plucker_eq_mk_plucker_iff b.linearIndependent_coe_basis
     b'.linearIndependent_coe_basis, span_coe_basis U b, span_coe_basis W b']
 
-/-- The Plücker point of a subspace `U` of `ι → K`: the point of the projective space over
-`powersetCard ι (finrank K U) → K` given by the Plücker coordinates of a basis of `U`. It does
-not depend on the basis, by `relativePluckerPoint_eq_mk`. -/
+/-- The Plücker point of a subspace {lean}`U` of $`\iota \to K`: the point of the projective space
+over {lean}`powersetCard ι (finrank K U) → K` given by the Plücker coordinates of a basis of
+{lean}`U`. It does not depend on the basis, by {forward}`relativePluckerPoint_eq_mk`. -/
 noncomputable def relativePluckerPoint :
     Projectivization K (powersetCard ι (finrank K U) → K) :=
   .mk K (plucker fun i ↦ (finBasis K U i : ι → K))
     ((plucker_ne_zero_iff _).2 (finBasis K U).linearIndependent_coe_basis)
 
 variable {U} in
-/-- The Plücker point of `U` is the class of the Plücker coordinates of any basis of `U`. -/
+/-- The Plücker point of {lean}`U` is the class of the Plücker coordinates of any basis of
+{lean}`U`. -/
 theorem relativePluckerPoint_eq_mk (b : Basis (Fin (finrank K U)) K U) :
     relativePluckerPoint U = .mk K (plucker fun i ↦ (b i : ι → K))
       ((plucker_ne_zero_iff _).2 b.linearIndependent_coe_basis) :=

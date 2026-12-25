@@ -7,22 +7,26 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Base.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan matrices under scalar restriction
 
-This file shows that the Cartan matrix of a restricted base `b.restrictScalars' K` agrees with
-the Cartan matrix of `b` along `RootPairing.Base.supportRestrictScalars'Equiv`.
+This file shows that the Cartan matrix of a restricted base
+{name}`RootPairing.Base.restrictScalars'` of $`b` to $`K` agrees with the Cartan matrix of $`b`
+along {name}`RootPairing.Base.supportRestrictScalars'Equiv`.
 
 ## Main results
 
-* `RootPairing.Base.cartanMatrixIn_restrictScalars'_apply`: equality of `T`-valued Cartan
+* {forward}`RootPairing.Base.cartanMatrixIn_restrictScalars'_apply`: equality of $`T`-valued Cartan
   matrices under scalar restriction.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §§1, 6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §§1, 6.
 -/
 
 public section
@@ -34,8 +38,8 @@ variable {ι L M N : Type*} [Field L] [AddCommGroup M] [AddCommGroup N] [Module 
   [Module K M] [Module K N] [IsScalarTower K L M] [IsScalarTower K L N]
   [P.IsBalanced] [P.IsValuedIn K] (b : P.Base)
 
-/-- The `T`-valued Cartan matrix of `b.restrictScalars' K` agrees with that of `b` along
-`Base.supportRestrictScalars'Equiv`. -/
+/-- The {lean}`T`-valued Cartan matrix of {lean}`b.restrictScalars' K` agrees with that of {lean}`b`
+along {name}`Base.supportRestrictScalars'Equiv`. -/
 @[simp]
 theorem Base.cartanMatrixIn_restrictScalars'_apply (T : Type*) [CommRing T] [Algebra T K]
     [Algebra T L] [IsScalarTower T K L] [P.IsValuedIn T]

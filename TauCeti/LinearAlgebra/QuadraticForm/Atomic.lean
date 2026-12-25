@@ -18,54 +18,58 @@ import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.Submodule.Compl
 import TauCeti.RingTheory.Valuation.FinsetDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic normal forms of quadratic forms over a discrete valuation ring
 
-Let `R` be a discrete valuation ring with valuation `v` and uniformizer `π`. Following Voight, a
-quadratic form over `R` is **atomic** (`QuadraticMap.IsAtomic`) when it is either a unary form
-`⟨a⟩ = a x²` with `a` a unit, or, when `2` is not a unit of `R`, a binary form
-`[a, b, c] = a x² + b x y + c y²` with `v(b) < v(2a) ≤ v(2c)` and `a` or `b` a unit. These are
-statements about the quadratic map itself: its polar pairing `B(x, y) = q(x + y) - q(x) - q(y)` is
-never divided by `2`, and no assumption is made on the characteristic of `R` or of its residue
-field.
+Let $`R` be a discrete valuation ring with valuation $`v` and uniformizer $`\pi`. Following Voight,
+a quadratic form over $`R` is *atomic* ({forward}`QuadraticMap.IsAtomic`) when it is either a unary
+form $`\langle a\rangle = a x^2` with $`a` a unit, or, when $`2` is not a unit of $`R`, a binary
+form $`[a, b, c] = a x^2 + b x y + c y^2` with $`v(b) < v(2a) \le v(2c)` and $`a` or $`b` a unit.
+These are statements about the quadratic map itself: its polar pairing
+$`B(x, y) = q(x + y) - q(x) - q(y)` is never divided by $`2`, and no assumption is made on the
+characteristic of $`R` or of its residue field.
 
-The main theorem (`QuadraticMap.exists_atomic_normal_form`) says that every quadratic form on a
-finite projective `R`-module is an orthogonal sum `π^{e₁} Q₁ ⊥ ⋯ ⊥ π^{e_s} Q_s ⊥ 0` of uniformizer
-powers of atomic forms, with `e₁ ≤ ⋯ ≤ e_s`, and of a summand on which the form vanishes (the
-blocks of infinite exponent). The decomposition is not unique, and the coefficients of an atomic
-presentation are not isometry invariants. This is the local normal form from which the local
-theory of integral quadratic lattices, including the dyadic and characteristic-two cases, starts:
-when `2` is a unit it is a diagonalization, and at a dyadic place it keeps the binary blocks, such
-as the hyperbolic plane `x y` over `ℤ₂`, that admit no orthogonal basis.
+The main theorem ({forward}`QuadraticMap.exists_atomic_normal_form`) says that every quadratic form
+on a finite projective $`R`-module is an orthogonal sum
+$`\pi^{e_1} Q_1 \bot \cdots \bot \pi^{e_s} Q_s \bot 0` of uniformizer powers of atomic forms, with
+$`e_1 \le \cdots \le e_s`, and of a summand on which the form vanishes (the blocks of infinite
+exponent). The decomposition is not unique, and the coefficients of an atomic presentation are not
+isometry invariants. This is the local normal form from which the local theory of integral quadratic
+lattices, including the dyadic and characteristic-two cases, starts: when $`2` is a unit it is a
+diagonalization, and at a dyadic place it keeps the binary blocks, such as the hyperbolic plane
+$`x y` over $`\mathbb{Z}_2`, that admit no orthogonal basis.
 
 The proof is by induction on the rank. If the polar pairing vanishes, a basis vector splits off a
-unary or a zero block. Otherwise a value `B(u, w)` of minimal valuation divides every value of the
-pairing; if some self-pairing `B(x, x)` has the same valuation, `x` splits off a unary block
-(`LinearMap.BilinForm.isCompl_span_singleton_orthogonal_of_dvd`), and if none does, `u` and `w`
-span a `B(u, w)`-modular plane which splits off a binary block
-(`LinearMap.BilinForm.IsModular.isCompl_orthogonal`). In the second case `2` cannot be a unit,
-since otherwise `B(u + w, u + w)` would have the valuation of `B(u, w)`. This is the proof of
-correctness of Voight's Algorithm 3.12 in *Identifying the matrix ring*.
+unary or a zero block. Otherwise a value $`B(u, w)` of minimal valuation divides every value of the
+pairing; if some self-pairing $`B(x, x)` has the same valuation, $`x` splits off a unary block
+({name}`LinearMap.BilinForm.isCompl_span_singleton_orthogonal_of_dvd`), and if none does, $`u` and
+$`w` span a $`B(u, w)`-modular plane which splits off a binary block
+({name}`LinearMap.BilinForm.IsModular.isCompl_orthogonal`). In the second case $`2` cannot be a
+unit, since otherwise $`B(u + w, u + w)` would have the valuation of $`B(u, w)`. This is the proof
+of correctness of Voight's Algorithm 3.12 in _Identifying the matrix ring_.
 
 ## Main definitions
 
-* `QuadraticMap.IsAtomic`: Voight's atomic unary and dyadic binary forms.
+* {forward}`QuadraticMap.IsAtomic`: Voight's atomic unary and dyadic binary forms.
 
 ## Main results
 
-* `TauCeti.isAtomic_binaryQuadraticForm`: when `2` is not a unit, the binary forms
-  `a x² + x y + c y²` with `a ∣ c`, among them the hyperbolic plane `x y`, are atomic.
-* `QuadraticMap.IsAtomic.exists_eq_mul_sq_of_isUnit_two`: when `2` is a unit, atomic forms are
-  unary.
-* `QuadraticMap.exists_atomic_normal_form`: the atomic normal form.
+* {forward}`TauCeti.isAtomic_binaryQuadraticForm`: when $`2` is not a unit, the binary forms
+  $`a x^2 + x y + c y^2` with $`a \mid c`, among them the hyperbolic plane $`x y`, are atomic.
+* {forward}`QuadraticMap.IsAtomic.exists_eq_mul_sq_of_isUnit_two`: when $`2` is a unit, atomic forms
+  are unary.
+* {forward}`QuadraticMap.exists_atomic_normal_form`: the atomic normal form.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, Graduate Texts in Mathematics 288, Springer, 2021,
+* J. Voight, _Quaternion algebras_, Graduate Texts in Mathematics 288, Springer, 2021,
   Definition 9.8.1, Example 9.8.2 and Proposition 9.8.4.
 * J. Voight, *Identifying the matrix ring: algorithms for quaternion algebras and quadratic
-  forms*, in *Quadratic and higher degree forms*, Developments in Mathematics 31, Springer, 2013,
+  forms*, in _Quadratic and higher degree forms_, Developments in Mathematics 31, Springer, 2013,
   §3, Proposition 3.10, and Algorithm 3.12 with its proof of correctness.
 -/
 
@@ -78,10 +82,10 @@ namespace QuadraticMap
 variable {R M N : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- A quadratic form over a discrete valuation ring is **atomic** when, in suitable coordinates,
-it is either the unary form `⟨a⟩ = a x²` with `a` a unit, or, when `2` is not a unit, the binary
-form `[a, b, c] = a x² + b x y + c y²` with `v(b) < v(2a) ≤ v(2c)` and `a` or `b` a unit, where `v`
-is the additive valuation. -/
+/-- A quadratic form over a discrete valuation ring is *atomic* when, in suitable coordinates, it is
+either the unary form $`\langle a\rangle = a x^2` with $`a` a unit, or, when $`2` is not a unit, the
+binary form $`[a, b, c] = a x^2 + b x y + c y^2` with $`v(b) < v(2a) \le v(2c)` and $`a` or $`b` a
+unit, where $`v` is the additive valuation. -/
 def IsAtomic (Q : QuadraticForm R M) : Prop :=
   (∃ (a : R) (e : M ≃ₗ[R] R), IsUnit a ∧ ∀ x, Q x = a * e x ^ 2) ∨
     ¬IsUnit (2 : R) ∧ ∃ (a b c : R) (e : M ≃ₗ[R] Fin 2 → R),
@@ -98,20 +102,20 @@ theorem isAtomic_iff : Q.IsAtomic ↔
         (IsUnit a ∨ IsUnit b) ∧ ∀ x, Q x = a * e x 0 ^ 2 + b * e x 0 * e x 1 + c * e x 1 ^ 2 :=
   Iff.rfl
 
-/-- A unary form `a x²` with `a` a unit is atomic. -/
+/-- A unary form $`a x^2` with {lean}`a` a unit is atomic. -/
 theorem IsAtomic.of_unary {a : R} (e : M ≃ₗ[R] R) (ha : IsUnit a) (h : ∀ x, Q x = a * e x ^ 2) :
     Q.IsAtomic :=
   .inl ⟨a, e, ha, h⟩
 
-/-- When `2` is not a unit, a binary form `a x² + b x y + c y²` with `v(b) < v(2a) ≤ v(2c)` and
-`a` or `b` a unit is atomic. -/
+/-- When $`2` is not a unit, a binary form $`a x^2 + b x y + c y^2` with $`v(b) < v(2a) \le v(2c)`
+and {lean}`a` or {lean}`b` a unit is atomic. -/
 theorem IsAtomic.of_binary (h2 : ¬IsUnit (2 : R)) {a b c : R} (e : M ≃ₗ[R] Fin 2 → R)
     (hab : addVal R b < addVal R (2 * a)) (hac : addVal R (2 * a) ≤ addVal R (2 * c))
     (hu : IsUnit a ∨ IsUnit b)
     (h : ∀ x, Q x = a * e x 0 ^ 2 + b * e x 0 * e x 1 + c * e x 1 ^ 2) : Q.IsAtomic :=
   .inr ⟨h2, a, b, c, e, hab, hac, hu, h⟩
 
-/-- When `2` is a unit, an atomic form is unary. -/
+/-- When $`2` is a unit, an atomic form is unary. -/
 theorem IsAtomic.exists_eq_mul_sq_of_isUnit_two (hQ : Q.IsAtomic) (h2 : IsUnit (2 : R)) :
     ∃ (a : R) (e : M ≃ₗ[R] R), IsUnit a ∧ ∀ x, Q x = a * e x ^ 2 :=
   hQ.resolve_right fun h ↦ h.1 h2
@@ -135,9 +139,9 @@ theorem IsAtomic.comp (hQ : Q.IsAtomic) (f : N ≃ₗ[R] M) :
   · exact .of_unary (f.trans e) ha fun x ↦ h (f x)
   · exact .of_binary h2 (f.trans e) hab hac hu fun x ↦ h (f x)
 
-/-- When `2` is not a unit, the binary form `a x² + x y + c y²` with `a ∣ c` is atomic. This
-includes the hyperbolic plane `x y` (`a = c = 0`), which has no orthogonal basis over `ℤ₂`, and
-the form `x² + x y + y²`. -/
+/-- When $`2` is not a unit, the binary form $`a x^2 + x y + c y^2` with $`a \mid c` is atomic. This
+includes the hyperbolic plane $`x y` ($`a = c = 0`), which has no orthogonal basis over
+$`\mathbb{Z}_2`, and the form $`x^2 + x y + y^2`. -/
 theorem _root_.TauCeti.isAtomic_binaryQuadraticForm (h2 : ¬IsUnit (2 : R)) {a c : R} (hac : a ∣ c) :
     (TauCeti.binaryQuadraticForm R a c).IsAtomic := by
   refine .of_binary h2 (b := 1) (LinearEquiv.refl R _) ?_
@@ -149,8 +153,9 @@ theorem _root_.TauCeti.isAtomic_binaryQuadraticForm (h2 : ¬IsUnit (2 : R)) {a c
 
 /-! ### Orthogonal decompositions into atomic blocks -/
 
-/-- `q` is an orthogonal sum of uniformizer powers `π ^ exponent i` of atomic blocks and of a
-summand on which it vanishes, with blocks and zero coordinates indexed by arbitrary finite types.
+/-- {lean}`q` is an orthogonal sum of uniformizer powers $`\pi^{\operatorname{exponent}(i)}` of
+atomic blocks and of a summand on which it vanishes, with blocks and zero coordinates indexed by
+arbitrary finite types.
 -/
 private def HasAtomicDecomposition (π : R) (q : QuadraticForm R M) : Prop :=
   ∃ (ι κ : Type) (_ : Fintype ι) (_ : Fintype κ) (size exponent : ι → ℕ)
@@ -212,7 +217,7 @@ private theorem HasAtomicDecomposition.of_isCompl {q : QuadraticForm R M} {S S' 
   have hy := horth _ y.1.property _ y.2.property
   simp [Submodule.coe_prodEquivOfIsCompl', QuadraticMap.map_add q, hy]
 
-/-- A decomposition with arbitrary finite index types can be reindexed by `Fin` with monotone
+/-- A decomposition with arbitrary finite index types can be reindexed by {name}`Fin` with monotone
 exponents. -/
 private theorem HasAtomicDecomposition.exists_monotone {q : QuadraticForm R M}
     (h : HasAtomicDecomposition π q) :
@@ -239,8 +244,8 @@ section Split
 
 variable {q : QuadraticForm R M}
 
-/-- The restriction of `q` to the line spanned by a linearly independent vector `v` is a unary
-atomic block or zero. -/
+/-- The restriction of {lean}`q` to the line spanned by a linearly independent vector {lean}`v` is a
+unary atomic block or zero. -/
 private theorem hasAtomicDecomposition_span_singleton (hπ : Irreducible π) {v : M}
     (hv : LinearIndependent R ![v]) :
     HasAtomicDecomposition π (q.comp (Submodule.span R (Set.range ![v])).subtype) := by
@@ -260,14 +265,14 @@ private theorem hasAtomicDecomposition_span_singleton (hπ : Irreducible π) {v 
       weightedSumSquares_apply, Fin.sum_univ_one, Matrix.cons_val_zero, smul_eq_mul, smul_eq_mul]
     ring
 
-/-- `q` splits off a nonzero summand `S`, orthogonal to a complement `S'`, on which it has an
-atomic decomposition. -/
+/-- {lean}`q` splits off a nonzero summand $`S`, orthogonal to a complement $`S'`, on which it has
+an atomic decomposition. -/
 private def SplitsOff (π : R) (q : QuadraticForm R M) : Prop :=
   ∃ S S' : Submodule R M, IsCompl S S' ∧ S ≠ ⊥ ∧ (∀ x ∈ S, ∀ y ∈ S', polar q x y = 0) ∧
     HasAtomicDecomposition π (q.comp S.subtype)
 
-/-- The span of a nonempty linearly independent family splits off `q` once it has an orthogonal
-complement and an atomic decomposition. -/
+/-- The span of a nonempty linearly independent family splits off {lean}`q` once it has an
+orthogonal complement and an atomic decomposition. -/
 private theorem SplitsOff.of_linearIndependent {k : ℕ} {v : Fin (k + 1) → M}
     (hv : LinearIndependent R v) {S' : Submodule R M}
     (hc : IsCompl (Submodule.span R (Set.range v)) S')
@@ -277,8 +282,8 @@ private theorem SplitsOff.of_linearIndependent {k : ℕ} {v : Fin (k + 1) → M}
   ⟨_, S', hc, fun h0 ↦ hv.ne_zero 0 (Submodule.span_eq_bot.mp h0 _ (Set.mem_range_self 0)),
     horth, h⟩
 
-/-- A vector `x` with a nonzero self-pairing dividing all its pairings spans a unary block which
-splits off `q` orthogonally. -/
+/-- A vector {lean}`x` with a nonzero self-pairing dividing all its pairings spans a unary block
+which splits off {lean}`q` orthogonally. -/
 private theorem splitsOff_of_apply_self_dvd (hπ : Irreducible π) {x : M}
     (hx : polar q x x ≠ 0) (hdvd : ∀ y, polar q x x ∣ polar q x y) : SplitsOff π q := by
   have hli : LinearIndependent R ![x] :=
@@ -292,9 +297,10 @@ private theorem splitsOff_of_apply_self_dvd (hπ : Irreducible π) {x : M}
   exact .of_linearIndependent hli hc (fun _ ha _ hb ↦ hb _ ha)
     (hasAtomicDecomposition_span_singleton hπ hli)
 
-/-- Let `u, w` have a nonzero mutual pairing `β` dividing every value of the polar pairing, with
-self-pairings `β s` and `β t` for a nonunit `s`, and let `q u ∣ q w`. When `2` is not a unit,
-`u` and `w` span a binary atomic block which splits off `q` orthogonally. -/
+/-- Let $`u, w` have a nonzero mutual pairing $`\beta` dividing every value of the polar pairing,
+with self-pairings $`\beta s` and $`\beta t` for a nonunit {lean}`s`, and let {lean}`q u ∣ q w`.
+When $`2` is not a unit, {lean}`u` and {lean}`w` span a binary atomic block which splits off
+{lean}`q` orthogonally. -/
 private theorem splitsOff_of_apply_pair (hπ : Irreducible π) (h2 : ¬IsUnit (2 : R))
     {u w : M} {s t : R} (hd : polar q u w ≠ 0) (hdvd : ∀ x y, polar q u w ∣ polar q x y)
     (hs : polar q u u = polar q u w * s) (ht : polar q w w = polar q u w * t)
@@ -349,8 +355,8 @@ private theorem splitsOff_of_apply_pair (hπ : Irreducible π) (h2 : ¬IsUnit (2
     rw [hk, ha₀, hb₀, hε]
     ring
 
-/-- If the polar pairing of `q` vanishes, a basis vector spans a unary or a zero block which
-splits off `q` orthogonally. -/
+/-- If the polar pairing of {lean}`q` vanishes, a basis vector spans a unary or a zero block which
+splits off {lean}`q` orthogonally. -/
 private theorem splitsOff_of_forall_polar_eq_zero (hπ : Irreducible π) {k : ℕ}
     (b : Basis (Fin (k + 1)) R M) (hT : ∀ x y, polar q x y = 0) : SplitsOff π q := by
   have hli : LinearIndependent R ![b 0] := by
@@ -363,13 +369,13 @@ private theorem splitsOff_of_forall_polar_eq_zero (hπ : Irreducible π) {k : �
   exact .of_linearIndependent hli hc (fun x _ y _ ↦ hT x y)
     (hasAtomicDecomposition_span_singleton hπ hli)
 
-/-- If the polar pairing of `q` does not vanish, a unary or a binary atomic block splits off `q`
-orthogonally, following the proof of correctness of Voight's Algorithm 3.12 in *Identifying the
-matrix ring*. A pairing `β = polar q u w` of basis vectors of minimal valuation divides every
-value of the pairing. If some self-pairing divides `β`, its vector spans a unary block; when `2`
-is a unit, such a vector exists by
-`LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd_of_forall_dvd`. Otherwise `u` and `w`
-span a binary block. -/
+/-- If the polar pairing of {lean}`q` does not vanish, a unary or a binary atomic block splits off
+{lean}`q` orthogonally, following the proof of correctness of Voight's Algorithm 3.12 in
+*Identifying the matrix ring*. A pairing $`\beta = \operatorname{polar}(q, u, w)` of basis vectors
+of minimal valuation divides every value of the pairing. If some self-pairing divides $`\beta`, its
+vector spans a unary block; when $`2` is a unit, such a vector exists by
+{name}`LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd_of_forall_dvd`. Otherwise $`u` and
+$`w` span a binary block. -/
 private theorem splitsOff_of_polar_ne_zero [Free R M] [Module.Finite R M] (hπ : Irreducible π)
     {x₀ y₀ : M} (hxy₀ : polar q x₀ y₀ ≠ 0) : SplitsOff π q := by
   let b := Free.chooseBasis R M
@@ -427,12 +433,12 @@ private theorem hasAtomicDecomposition (hπ : Irreducible π) (n : ℕ) {M : Typ
   obtain ⟨x₀, y₀, hxy₀⟩ := hT
   exact split (splitsOff_of_polar_ne_zero hπ hxy₀)
 
-/-- **Atomic normal form.** Every quadratic form `q` on a finite projective module over a discrete
-valuation ring with uniformizer `π`, of any characteristic, is an orthogonal sum
-`π^{e₁} Q₁ ⊥ ⋯ ⊥ π^{e_s} Q_s ⊥ 0` of uniformizer powers of atomic forms of rank one or two, with
-`e₁ ≤ ⋯ ≤ e_s`, and of a summand of rank `z` on which `q` vanishes. This is Voight's
-Proposition 3.10 in *Identifying the matrix ring*, proved by induction on the rank following his
-Algorithm 3.12. -/
+/-- *Atomic normal form.* Every quadratic form {lean}`q` on a finite projective module over a
+discrete valuation ring with uniformizer {lean}`π`, of any characteristic, is an orthogonal sum
+$`\pi^{e_1} Q_1 \bot \cdots \bot \pi^{e_s} Q_s \bot 0` of uniformizer powers of atomic forms of rank
+one or two, with $`e_1 \le \cdots \le e_s`, and of a summand of rank $`z` on which {lean}`q`
+vanishes. This is Voight's Proposition 3.10 in _Identifying the matrix ring_, proved by induction on
+the rank following his Algorithm 3.12. -/
 theorem exists_atomic_normal_form [Module.Finite R M] [Module.Projective R M]
     (q : QuadraticForm R M) {π : R} (hπ : Irreducible π) :
     ∃ (s z : ℕ) (size exponent : Fin s → ℕ)

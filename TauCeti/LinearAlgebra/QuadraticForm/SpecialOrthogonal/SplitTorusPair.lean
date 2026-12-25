@@ -7,38 +7,45 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.HyperbolicPair
 import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The split-torus pair of a character of `SO₂`
+# The split-torus pair of a character of $`\operatorname{SO}_2`
 
 The special orthogonal group of a hyperbolic plane is a split torus of rank one. A hyperbolic pair
-`u, v` (isotropic vectors with `polar Q u v = 1`) identifies it with `GL₁`: the unit `t` acts by
-`diag(t, t⁻¹)` (`TauCeti.QuadraticMap.hyperbolicPairSpecialTorus`), that is by `t` on the isotropic
-line of `u`; on the standard hyperbolic plane over a ring in which two is invertible, every element
-of `SO₂` is of this form (`TauCeti.hyperbolicTorusEquiv`). Through this identification a
-character `μ` of `SO₂` becomes the character `μ ∘ τ` of the units, and its *split-torus pair* is
-the unordered pair `{μ ∘ τ, (μ ∘ τ)⁻¹}`: these are the eigencharacters of the standard transfer of
-`μ` to `GL₂`, since the standard representation of the dual group `SO₂(ℂ)` has the weights `1` and
-`-1`. Their product is trivial, the determinant rule for the standard transfer of a special
-orthogonal group.
+$`u, v` (isotropic vectors with $`\operatorname{polar}(Q, u, v) = 1`) identifies it with
+$`\operatorname{GL}_1`: the unit $`t` acts by $`\operatorname{diag}(t, t^{-1})`
+({name}`TauCeti.QuadraticMap.hyperbolicPairSpecialTorus`), that is by $`t` on the isotropic line of
+$`u`; on the standard hyperbolic plane over a ring in which two is invertible, every element of
+$`\operatorname{SO}_2` is of this form
+({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.Hyperbolic")}`TauCeti.hyperbolicTorusEquiv`).
+Through this identification a character $`\mu` of $`\operatorname{SO}_2` becomes the character
+$`\mu \circ \tau` of the units, and its _split-torus pair_ is the unordered pair
+$`\{\mu \circ \tau, (\mu \circ \tau)^{-1}\}`: these are the eigencharacters of the standard transfer
+of $`\mu` to $`\operatorname{GL}_2`, since the standard representation of the dual group
+$`\operatorname{SO}_2(\mathbb{C})` has the weights $`1` and $`-1`. Their product is trivial, the
+determinant rule for the standard transfer of a special orthogonal group.
 
-The identification depends on the choice of the isotropic line: swapping `u` and `v` replaces
-`μ ∘ τ` by its inverse. The pair, being unordered, does not depend on any choice: over a field,
-every hyperbolic pair of the plane gives the same pair.
+The identification depends on the choice of the isotropic line: swapping $`u` and $`v` replaces
+$`\mu \circ \tau` by its inverse. The pair, being unordered, does not depend on any choice: over a
+field, every hyperbolic pair of the plane gives the same pair.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair`: the pair `{μ ∘ τ, (μ ∘ τ)⁻¹}` of a
-  character `μ` of `SO(Q)`.
+* {forward}`TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair`: the pair
+  $`\{\mu \circ \tau, (\mu \circ \tau)^{-1}\}` of a character $`\mu` of $`\operatorname{SO}(Q)`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.prod_specialOrthogonalSplitTorusPair`: the product of the pair is trivial.
-* `TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair_swap`,
-  `TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair_smul`: the pair does not change when the
-  hyperbolic pair is swapped or rescaled.
-* `TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair_eq_of_finrank_eq_two`: on a hyperbolic
-  plane over a field, the pair does not depend on the hyperbolic pair.
+* {forward}`TauCeti.QuadraticMap.prod_specialOrthogonalSplitTorusPair`: the product of the pair is
+  trivial.
+* {forward}`TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair_swap`,
+  {forward}`TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair_smul`: the pair does not change
+  when the hyperbolic pair is swapped or rescaled.
+* {forward}`TauCeti.QuadraticMap.specialOrthogonalSplitTorusPair_eq_of_finrank_eq_two`: on a
+  hyperbolic plane over a field, the pair does not depend on the hyperbolic pair.
 
 ## References
 
@@ -56,15 +63,16 @@ namespace TauCeti.QuadraticMap
 variable {R M G : Type*} [CommRing R] [AddCommGroup M] [Module R M] [CommGroup G]
   {Q : QuadraticForm R M} {u v : M}
 
-/-- **The split-torus pair of a character of `SO₂`.** For a hyperbolic pair `u, v` with torus
-`τ : t ↦ diag(t, t⁻¹)` and a character `μ` of `SO(Q)`, the unordered pair `{μ ∘ τ, (μ ∘ τ)⁻¹}` of
+/-- *The split-torus pair of a character of $`\operatorname{SO}_2`.* For a hyperbolic pair $`u, v`
+with torus $`\tau : t \mapsto \operatorname{diag}(t, t^{-1})` and a character {lean}`μ` of
+$`\operatorname{SO}(Q)`, the unordered pair $`\{\mu \circ \tau, (\mu \circ \tau)^{-1}\}` of
 characters of the units. -/
 noncomputable def specialOrthogonalSplitTorusPair (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (μ : specialOrthogonalGroup Q →* G) : Multiset (Rˣ →* G) :=
   {μ.comp (hyperbolicPairSpecialTorus Q hu hv huv),
     (μ.comp (hyperbolicPairSpecialTorus Q hu hv huv))⁻¹}
 
-/-- The split-torus pair of `μ` is `{μ ∘ τ, (μ ∘ τ)⁻¹}`. -/
+/-- The split-torus pair of {lean}`μ` is $`\{\mu \circ \tau, (\mu \circ \tau)^{-1}\}`. -/
 theorem specialOrthogonalSplitTorusPair_def (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (μ : specialOrthogonalGroup Q →* G) :
     specialOrthogonalSplitTorusPair hu hv huv μ =
@@ -72,16 +80,17 @@ theorem specialOrthogonalSplitTorusPair_def (hu : Q u = 0) (hv : Q v = 0)
         (μ.comp (hyperbolicPairSpecialTorus Q hu hv huv))⁻¹} :=
   (rfl)
 
-/-- **The product of the split-torus pair of a character of `SO₂` is trivial.** -/
+/-- *The product of the split-torus pair of a character of $`\operatorname{SO}_2` is trivial.* -/
 @[simp]
 theorem prod_specialOrthogonalSplitTorusPair (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (μ : specialOrthogonalGroup Q →* G) :
     (specialOrthogonalSplitTorusPair hu hv huv μ).prod = 1 := by
   rw [specialOrthogonalSplitTorusPair_def, Multiset.prod_pair, mul_inv_cancel]
 
-/-- **The split-torus pair of a character of `SO₂` does not depend on the order of the
-hyperbolic pair**: swapping `u` and `v` inverts the identification of `SO₂` with `GL₁`, which
-exchanges the two characters of the pair. -/
+/-- *The split-torus pair of a character of $`\operatorname{SO}_2` does not depend on the order of
+the hyperbolic pair*: swapping {lean}`u` and {lean}`v` inverts the identification of
+$`\operatorname{SO}_2` with $`\operatorname{GL}_1`, which exchanges the two characters of the pair.
+-/
 theorem specialOrthogonalSplitTorusPair_swap (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (hvu : polar Q v u = 1) (μ : specialOrthogonalGroup Q →* G) :
     specialOrthogonalSplitTorusPair hv hu hvu μ = specialOrthogonalSplitTorusPair hu hv huv μ := by
@@ -91,8 +100,8 @@ theorem specialOrthogonalSplitTorusPair_swap (hu : Q u = 0) (hv : Q v = 0)
   rw [specialOrthogonalSplitTorusPair_def, specialOrthogonalSplitTorusPair_def, h, inv_inv,
     Multiset.pair_comm]
 
-/-- The split-torus pair of a character of `SO₂` does not change when the hyperbolic pair `u, v`
-is rescaled to `a u, a⁻¹ v`. -/
+/-- The split-torus pair of a character of $`\operatorname{SO}_2` does not change when the
+hyperbolic pair $`u, v` is rescaled to $`a u, a^{-1} v`. -/
 theorem specialOrthogonalSplitTorusPair_smul (hu : Q u = 0) (hv : Q v = 0)
     (huv : polar Q u v = 1) (a : Rˣ) (hu' : Q ((a : R) • u) = 0)
     (hv' : Q (((a⁻¹ : Rˣ) : R) • v) = 0) (huv' : polar Q ((a : R) • u) (((a⁻¹ : Rˣ) : R) • v) = 1)
@@ -102,8 +111,8 @@ theorem specialOrthogonalSplitTorusPair_smul (hu : Q u = 0) (hv : Q v = 0)
   rw [specialOrthogonalSplitTorusPair_def, specialOrthogonalSplitTorusPair_def,
     hyperbolicPairSpecialTorus_smul hu hv huv a hu' hv' huv']
 
-/-- **The split-torus pair of a character of `SO₂` is intrinsic**: on a hyperbolic plane over a
-field, in every characteristic, any two hyperbolic pairs give the same pair. -/
+/-- *The split-torus pair of a character of $`\operatorname{SO}_2` is intrinsic*: on a hyperbolic
+plane over a field, in every characteristic, any two hyperbolic pairs give the same pair. -/
 theorem specialOrthogonalSplitTorusPair_eq_of_finrank_eq_two {K V : Type*} [Field K]
     [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} (hV : Module.finrank K V = 2)
     {u v u' v' : V} (hu : Q u = 0) (hv : Q v = 0) (huv : polar Q u v = 1) (hu' : Q u' = 0)

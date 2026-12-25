@@ -8,15 +8,19 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Constructions
 public import Mathlib.LinearAlgebra.Pi
 public import TauCeti.LinearAlgebra.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate hyperplane of a projective space
 
-Extension by zero along `Fin.castSucc` embeds `K^(n + 1)` in `K^(n + 2)` as the coordinate
-hyperplane with vanishing last coordinate, `v ↦ Fin.snoc v 0`. The induced map
-`ℙ(K^(n + 1)) → ℙ(K^(n + 2))`, `[v₀ : … : vₙ] ↦ [v₀ : … : vₙ : 0]`, hits exactly the points
-orthogonal to the last basis vector `[e_(n+1)]`
-(`Projectivization.range_map_extendByZero_castSucc`).
+Extension by zero along {name}`Fin.castSucc` embeds $`K^{n + 1}` in $`K^{n + 2}` as the coordinate
+hyperplane with vanishing last coordinate,
+{lean}`fun {K : Type} [Zero K] {n : ℕ} (v : Fin (n + 1) → K) => (Fin.snoc v 0 : Fin (n + 2) → K)`.
+The induced map $`\mathbb{P}(K^{n + 1}) \to \mathbb{P}(K^{n + 2})`,
+$`[v_0 : \ldots : v_n] \mapsto [v_0 : \ldots : v_n : 0]`, hits exactly the points orthogonal to the
+last basis vector $`[e_{n+1}]` ({forward}`Projectivization.range_map_extendByZero_castSucc`).
 -/
 
 public section
@@ -27,9 +31,9 @@ namespace Projectivization
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- The image of `ℙ(K^(n + 1))` in `ℙ(K^(n + 2))` under `[v] ↦ [v₀ : … : vₙ : 0]`, the map induced
-by extension by zero along `Fin.castSucc`, consists of the points orthogonal to the last basis
-vector `[e_(n+1)]`. -/
+/-- The image of $`\mathbb{P}(K^{n + 1})` in $`\mathbb{P}(K^{n + 2})` under
+$`[v] \mapsto [v_0 : \ldots : v_n : 0]`, the map induced by extension by zero along
+{name}`Fin.castSucc`, consists of the points orthogonal to the last basis vector $`[e_{n+1}]`. -/
 theorem range_map_extendByZero_castSucc :
     Set.range
         (map (Function.ExtendByZero.linearMap K K (Fin.castSucc : Fin (n + 1) → Fin (n + 2)))

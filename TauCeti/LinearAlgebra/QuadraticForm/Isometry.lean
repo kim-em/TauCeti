@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of quadratic maps
@@ -18,39 +21,45 @@ This file records general properties of quadratic-map isometries.
 
 ## Main results
 
-* `QuadraticMap.Isometry.neg`: an isometry also preserves the negatives of the quadratic maps.
-* `QuadraticMap.Equivalent.smul`: scaling preserves isometry of quadratic maps.
-* `QuadraticMap.Equivalent.exists_units_smul_equivalent`: isometric quadratic maps are similar.
-* `QuadraticMap.Isometry.polar_apply`: an isometry preserves polarization.
-* `QuadraticMap.Isometry.associated_apply`: an isometry preserves the associated bilinear map.
-* `QuadraticForm.isIsometry_polarBilin_of_forall_map_app`: a form-preserving linear map preserves
-  the polar bilinear form.
-* `QuadraticMap.IsometryEquiv.ext_on_range`: an isometric equivalence is determined by its values
-  on a spanning family.
-* `QuadraticMap.apply_eq_zero_of_apply_eq_smul`: an eigenvector of a form-preserving endomorphism
-  whose eigenvalue does not square to `1` (in the sense of regularity of `μ² - 1`) is isotropic.
-* `QuadraticMap.IsometryEquiv.polar_apply`: an isometric equivalence preserves polarization.
-* `QuadraticMap.IsometryEquiv.polarBilin_compl₁₂`: an isometric equivalence pulls the polar
+* {forward}`QuadraticMap.Isometry.neg`: an isometry also preserves the negatives of the quadratic
+  maps.
+* {forward}`QuadraticMap.Equivalent.smul`: scaling preserves isometry of quadratic maps.
+* {forward}`QuadraticMap.Equivalent.exists_units_smul_equivalent`: isometric quadratic maps are
+  similar.
+* {forward}`QuadraticMap.Isometry.polar_apply`: an isometry preserves polarization.
+* {forward}`QuadraticMap.Isometry.associated_apply`: an isometry preserves the associated bilinear
+  map.
+* {forward}`QuadraticForm.isIsometry_polarBilin_of_forall_map_app`: a form-preserving linear map
+  preserves the polar bilinear form.
+* {forward}`QuadraticMap.IsometryEquiv.ext_on_range`: an isometric equivalence is determined by its
+  values on a spanning family.
+* {forward}`QuadraticMap.apply_eq_zero_of_apply_eq_smul`: an eigenvector of a form-preserving
+  endomorphism whose eigenvalue does not square to $`1` (in the sense of regularity of $`\mu^2 - 1`)
+  is isotropic.
+* {forward}`QuadraticMap.IsometryEquiv.polar_apply`: an isometric equivalence preserves
+  polarization.
+* {forward}`QuadraticMap.IsometryEquiv.polarBilin_compl₁₂`: an isometric equivalence pulls the polar
   bilinear form of the target back to that of the source.
-* `QuadraticMap.IsometryEquiv.map_orthogonal_polarBilin`: an isometric equivalence maps polar
-  orthogonal complements to polar orthogonal complements.
-* `QuadraticMap.Isometry.equivalent_restrict_map`,
-  `QuadraticMap.IsometryEquiv.equivalent_restrict_map`: an injective isometry identifies the
-  restriction to a submodule with the restriction to its image.
-* `QuadraticMap.IsometryEquiv.polarKernelEquiv`: an isometric equivalence restricts to an
+* {forward}`QuadraticMap.IsometryEquiv.map_orthogonal_polarBilin`: an isometric equivalence maps
+  polar orthogonal complements to polar orthogonal complements.
+* {forward}`QuadraticMap.Isometry.equivalent_restrict_map`,
+  {forward}`QuadraticMap.IsometryEquiv.equivalent_restrict_map`: an injective isometry identifies
+  the restriction to a submodule with the restriction to its image.
+* {forward}`QuadraticMap.IsometryEquiv.polarKernelEquiv`: an isometric equivalence restricts to an
   equivalence of the kernels of polarization against corresponding vectors.
-* `QuadraticMap.IsometryEquiv.refl_apply`, `QuadraticMap.IsometryEquiv.symm_symm`, and
-  `QuadraticMap.IsometryEquiv.trans_apply`: basic evaluation and involution lemmas for isometric
-  equivalences.
-* `QuadraticMap.IsometryEquiv.ofEq`: the identity isometric equivalence between equal quadratic
-  maps, with `QuadraticMap.IsometryEquiv.ofEq_apply`, `QuadraticMap.IsometryEquiv.ofEq_rfl` and
-  `QuadraticMap.IsometryEquiv.ofEq_symm`.
-* `QuadraticMap.IsometryEquiv.nondegenerate_iff`,
-  `QuadraticMap.IsometryEquiv.nondegenerate_polarBilin_iff`: nondegeneracy of a quadratic map and of
-  its polar bilinear form are invariant under isometry.
-* `QuadraticMap.isometryEquivNeg`: if `u * u = -1`, multiplication by `u` is an isometry from
-  `Q` to `-Q`.
-* `QuadraticForm.equivalent_zero_iff_finrank_eq_zero`: a form is isometric to the canonical
+* {forward}`QuadraticMap.IsometryEquiv.refl_apply`, {forward}`QuadraticMap.IsometryEquiv.symm_symm`,
+  and {forward}`QuadraticMap.IsometryEquiv.trans_apply`: basic evaluation and involution lemmas for
+  isometric equivalences.
+* {forward}`QuadraticMap.IsometryEquiv.ofEq`: the identity isometric equivalence between equal
+  quadratic maps, with {forward}`QuadraticMap.IsometryEquiv.ofEq_apply`,
+  {forward}`QuadraticMap.IsometryEquiv.ofEq_rfl` and
+  {forward}`QuadraticMap.IsometryEquiv.ofEq_symm`.
+* {forward}`QuadraticMap.IsometryEquiv.nondegenerate_iff`,
+  {forward}`QuadraticMap.IsometryEquiv.nondegenerate_polarBilin_iff`: nondegeneracy of a quadratic
+  map and of its polar bilinear form are invariant under isometry.
+* {forward}`QuadraticMap.isometryEquivNeg`: if $`u \cdot u = -1`, multiplication by $`u` is an
+  isometry from $`Q` to $`-Q`.
+* {forward}`QuadraticForm.equivalent_zero_iff_finrank_eq_zero`: a form is isometric to the canonical
   zero-dimensional form exactly when its space has dimension zero.
 -/
 
@@ -99,7 +108,7 @@ theorem _root_.QuadraticMap.Equivalent.smul {R S M₁ M₂ N : Type*} [CommSemir
   obtain ⟨e⟩ := h
   exact ⟨{ toLinearEquiv := e.toLinearEquiv, map_app' := fun x ↦ by simp }⟩
 
-/-- Isometric quadratic maps are similar, with scalar `1`. -/
+/-- Isometric quadratic maps are similar, with scalar $`1`. -/
 theorem _root_.QuadraticMap.Equivalent.exists_units_smul_equivalent {R M₁ M₂ N : Type*}
     [CommSemiring R] [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
     [AddCommMonoid N] [Module R N] {Q₁ : QuadraticMap R M₁ N} {Q₂ : QuadraticMap R M₂ N}
@@ -135,9 +144,9 @@ theorem _root_.QuadraticForm.isIsometry_polarBilin_of_forall_map_app
     (⟨f, hf⟩ : Q →qᵢ Q).polar_apply x y
   simpa only [QuadraticMap.polarBilin_apply_apply] using hp
 
-/-- An eigenvector of a form-preserving endomorphism is isotropic as soon as `μ² - 1` is a regular
-scalar for its eigenvalue `μ`: from `f v = μ • v` and `Q (f v) = Q v` one gets `μ² • Q v = Q v`.
-Over a field it suffices that `μ² ≠ 1`. -/
+/-- An eigenvector of a form-preserving endomorphism is isotropic as soon as $`\mu^2 - 1` is a
+regular scalar for its eigenvalue {lean}`μ`: from {lean}`f v = μ • v` and {lean}`Q (f v) = Q v` one
+gets $`\mu^2 \cdot Q v = Q v`. Over a field it suffices that $`\mu^2 \ne 1`. -/
 theorem _root_.QuadraticMap.apply_eq_zero_of_apply_eq_smul {R : Type u} {M : Type v}
     {N : Type w} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     {Q : QuadraticMap R M N} {f : Module.End R M} (hf : ∀ x, Q (f x) = Q x) {μ : R}
@@ -164,7 +173,7 @@ theorem _root_.QuadraticMap.IsometryEquiv.polarBilin_compl₁₂ {R : Type u} {M
   ext x y
   exact e.polar_apply x y
 
-/-- An isometric equivalence maps the kernel of polarization against `x` onto the kernel of
+/-- An isometric equivalence maps the kernel of polarization against {lean}`x` onto the kernel of
 polarization against its image. -/
 @[simp]
 theorem _root_.QuadraticMap.IsometryEquiv.map_polarKernel
@@ -226,8 +235,8 @@ theorem _root_.QuadraticMap.subtypeIsometry_injective {R M N : Type*} [CommSemir
   rw [← Isometry.coe_toLinearMap, subtypeIsometry_toLinearMap]
   exact W.injective_subtype
 
-/-- An injective isometry `f` identifies the restriction of `Q₁` to a submodule `W` with the
-restriction of `Q₂` to the image of `W`. -/
+/-- An injective isometry {lean}`f` identifies the restriction of {lean}`Q₁` to a submodule
+{lean}`W` with the restriction of {lean}`Q₂` to the image of {lean}`W`. -/
 theorem _root_.QuadraticMap.Isometry.equivalent_restrict_map {R : Type u} {M₁ : Type v}
     {M₂ : Type*} {N : Type w} [CommSemiring R] [AddCommMonoid M₁] [Module R M₁]
     [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid N] [Module R N] {Q₁ : QuadraticMap R M₁ N}
@@ -245,8 +254,8 @@ theorem _root_.QuadraticMap.equivalent_restrict_restrict {R M N : Type*} [CommSe
   rw [← Q.subtypeIsometry_toLinearMap W]
   exact (Q.subtypeIsometry W).equivalent_restrict_map (Q.subtypeIsometry_injective W) U
 
-/-- An isometric equivalence `e` identifies the restriction of `Q₁` to a submodule `W` with the
-restriction of `Q₂` to the image of `W`. -/
+/-- An isometric equivalence {lean}`e` identifies the restriction of {lean}`Q₁` to a submodule
+{lean}`W` with the restriction of {lean}`Q₂` to the image of {lean}`W`. -/
 theorem _root_.QuadraticMap.IsometryEquiv.equivalent_restrict_map {R : Type u} {M₁ : Type v}
     {M₂ : Type*} {N : Type w} [CommSemiring R] [AddCommMonoid M₁] [Module R M₁]
     [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid N] [Module R N] {Q₁ : QuadraticMap R M₁ N}
@@ -319,22 +328,22 @@ def _root_.QuadraticMap.IsometryEquiv.ofEq {R : Type u} {M : Type v} {N : Type w
   toLinearEquiv := LinearEquiv.refl R M
   map_app' _ := by rw [h]; rfl
 
-/-- `QuadraticMap.IsometryEquiv.ofEq` is the identity on the underlying module. -/
+/-- {name}`QuadraticMap.IsometryEquiv.ofEq` is the identity on the underlying module. -/
 @[simp]
 theorem _root_.QuadraticMap.IsometryEquiv.ofEq_apply {R : Type u} {M : Type v} {N : Type w}
     [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     {Q₁ Q₂ : QuadraticMap R M N} (h : Q₁ = Q₂) (m : M) : IsometryEquiv.ofEq h m = m :=
   (rfl)
 
-/-- The isometry equivalence of a quadratic map with itself given by `rfl` is the identity. -/
+/-- The isometry equivalence of a quadratic map with itself given by {name}`rfl` is the identity. -/
 @[simp]
 theorem _root_.QuadraticMap.IsometryEquiv.ofEq_rfl {R : Type u} {M : Type v} {N : Type w}
     [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     (Q : QuadraticMap R M N) : IsometryEquiv.ofEq (rfl : Q = Q) = IsometryEquiv.refl Q :=
   DFunLike.ext _ _ fun _ ↦ (rfl)
 
-/-- The inverse of `QuadraticMap.IsometryEquiv.ofEq h` is `QuadraticMap.IsometryEquiv.ofEq` of
-the reversed equality. -/
+/-- The inverse of {lean}`QuadraticMap.IsometryEquiv.ofEq h` is
+{name}`QuadraticMap.IsometryEquiv.ofEq` of the reversed equality. -/
 @[simp]
 theorem _root_.QuadraticMap.IsometryEquiv.ofEq_symm {R : Type u} {M : Type v} {N : Type w}
     [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -391,8 +400,8 @@ section Neg
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] {Q Q' : QuadraticMap R M N} {u : R}
 
-/-- If `u * u = -1`, multiplication by `u` is an isometry from `Q` to `Q' = -Q`, with inverse
-multiplication by `-u`. -/
+/-- If $`u \cdot u = -1`, multiplication by {lean}`u` is an isometry from {lean}`Q` to $`Q' = -Q`,
+with inverse multiplication by $`-u`. -/
 def _root_.QuadraticMap.isometryEquivNeg (h : Q' = -Q) (hu : u * u = -1) :
     Q.IsometryEquiv Q' where
   toLinearEquiv := LinearEquiv.smulOfUnit ⟨u, -u, by rw [mul_neg, hu, neg_neg],
@@ -400,15 +409,15 @@ def _root_.QuadraticMap.isometryEquivNeg (h : Q' = -Q) (hu : u * u = -1) :
   map_app' m := by
     simp [LinearEquiv.smulOfUnit, h, QuadraticMap.map_smul, hu]
 
-/-- The isometry `QuadraticMap.isometryEquivNeg` multiplies each vector by `u`. -/
+/-- The isometry {name}`QuadraticMap.isometryEquivNeg` multiplies each vector by {lean}`u`. -/
 @[simp]
 theorem _root_.QuadraticMap.isometryEquivNeg_apply (h : Q' = -Q) (hu : u * u = -1) (m : M) :
     QuadraticMap.isometryEquivNeg h hu m = u • m :=
   -- The parentheses keep the proof opaque, so the definition need not be exposed.
   (rfl)
 
-/-- The inverse of `QuadraticMap.isometryEquivNeg` for `u` is the same construction for `-u`, in
-the opposite direction. -/
+/-- The inverse of {name}`QuadraticMap.isometryEquivNeg` for {lean}`u` is the same construction for
+$`-u`, in the opposite direction. -/
 theorem _root_.QuadraticMap.isometryEquivNeg_symm (h : Q' = -Q) (hu : u * u = -1) :
     (QuadraticMap.isometryEquivNeg h hu).symm =
       QuadraticMap.isometryEquivNeg (by rw [h, neg_neg]) (u := -u) (by rw [neg_mul_neg, hu]) := by
@@ -416,7 +425,7 @@ theorem _root_.QuadraticMap.isometryEquivNeg_symm (h : Q' = -Q) (hu : u * u = -1
   congr 1
   exact LinearEquiv.ext fun _ ↦ rfl
 
-/-- The inverse of `QuadraticMap.isometryEquivNeg` multiplies each vector by `-u`. -/
+/-- The inverse of {name}`QuadraticMap.isometryEquivNeg` multiplies each vector by $`-u`. -/
 @[simp]
 theorem _root_.QuadraticMap.isometryEquivNeg_symm_apply (h : Q' = -Q) (hu : u * u = -1) (m : M) :
     (QuadraticMap.isometryEquivNeg h hu).symm m = -(u • m) := by

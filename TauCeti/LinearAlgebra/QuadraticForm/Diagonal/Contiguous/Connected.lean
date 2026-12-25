@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Contiguous.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # Connectivity of contiguous orthogonal bases
 
@@ -16,13 +18,13 @@ by a chain of contiguous orthogonal bases. In fact, at most three moves suffice:
 anisotropic vector perpendicular both to a vector of the first basis and to a vector of the
 second, then extend the two orthogonal pairs to bases.
 
-Together with `Module.Basis.diagonalChain_tail_of_isOrtho_of_apply_eq`, this connects Serre's
+Together with {name}`Module.Basis.diagonalChain_tail_of_isOrtho_of_apply_eq`, this connects Serre's
 contiguous-basis description of diagonal invariants with diagonal chains of unit coefficients.
 Contiguity means an actual shared vector, not merely equal values of the quadratic form.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §1.3, Theorem 2; §2.1, Theorem 5.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §1.3, Theorem 2; §2.1, Theorem 5.
 -/
 
 public section
@@ -64,7 +66,7 @@ theorem exists_isOrtho_isContiguous {n : ℕ} (b b' : Basis (Fin (n + 3)) K V)
     (isContiguous_iff _ _).mpr ⟨1, 0, hc1.trans hc'0.symm⟩,
     (isContiguous_iff _ _).mpr ⟨1, e k, hc'1⟩⟩
 
-/-- **Serre's connectivity theorem for orthogonal bases.** Orthogonal bases of a regular
+/-- *Serre's connectivity theorem for orthogonal bases.* Orthogonal bases of a regular
 quadratic space in dimension at least three are joined by a finite chain whose every step
 consists of two orthogonal bases with a vector in common. -/
 theorem reflTransGen_isOrtho_isContiguous {n : ℕ} (b b' : Basis (Fin (n + 3)) K V)

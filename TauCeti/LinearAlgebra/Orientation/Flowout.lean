@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.Prod.FiberProduct
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the unstable flowout of a chain at a trajectory face
@@ -17,41 +20,44 @@ import TauCeti.LinearAlgebra.Prod
 This file proves the linear algebra identifying the sign of a Morse–Bott trajectory correspondence
 with an outward-first boundary orientation.
 
-Let `C` and `D` be critical submanifolds of a Morse–Bott function, with negative normal bundles of
-ranks `λ_C` and `λ_D`. At a point of the unstable manifold of `C` its tangent space is
-`V × T`, the negative normal fibre `V` of `C` followed by the tangent space `T` of `C` (fibre
-first). At a point of a trajectory from `C` to `D`, a *comparison map* `A : V × T → W` onto
-`W = L × N`, the flow line `L` followed by the negative normal fibre `N` of `D`, has the tangent
-space `M = ker A` of the space `𝓜(C, D)` of trajectories as kernel, and `M` is oriented by
-`[V][T] = [M][W]`, subspace first. The source map of `𝓜(C, D)` is the projection `M → T`. A chain
-`σ` on `C`, with tangent space `S` and differential `δ : S → T`, transverse to the source map,
-gives the trajectory-first fibre product `Q = M ×_T S` (`Orientation.fiberProduct`), oriented by
-`[M][S] = ± [Q][T]`. The results below only use `W` through its orientation and dimension, so they
-are stated for an arbitrary oriented quotient `W`.
+Let $`C` and $`D` be critical submanifolds of a Morse–Bott function, with negative normal bundles of
+ranks $`\lambda_C` and $`\lambda_D`. At a point of the unstable manifold of $`C` its tangent space
+is $`V \times T`, the negative normal fibre $`V` of $`C` followed by the tangent space $`T` of $`C`
+(fibre first). At a point of a trajectory from $`C` to $`D`, a _comparison map_
+$`A : V \times T \to W` onto $`W = L \times N`, the flow line $`L` followed by the negative normal
+fibre $`N` of $`D`, has the tangent space $`M = \ker A` of the space $`\mathcal{M}(C, D)` of
+trajectories as kernel, and $`M` is oriented by $`[V][T] = [M][W]`, subspace first. The source map
+of $`\mathcal{M}(C, D)` is the projection $`M \to T`. A chain $`\sigma` on $`C`, with tangent space
+$`S` and differential $`\delta : S \to T`, transverse to the source map, gives the trajectory-first
+fibre product $`Q = M \times_T S` ({name}`Orientation.fiberProduct`), oriented by
+$`[M][S] = \pm [Q][T]`. The results below only use $`W` through its orientation and dimension, so
+they are stated for an arbitrary oriented quotient $`W`.
 
-The *unstable flowout* of `σ` is the union of the unstable fibres over `σ`, with tangent space
-`Z = V × S`, oriented fibre first by `[V][S]`. Its comparison map is `A ∘ (id × δ)`, whose kernel
-is identified with `Q` (`LinearMap.fiberProductEquivKerCompProdMap`) and which is onto by
-transversality (`LinearMap.surjective_comp_prodMap_of_surjective_coprod`).
-So `Z` is oriented a second way, as `0 → Q → Z → W → 0`. The two orientations differ by
-`(-1) ^ (dim W (dim S + dim T))` (`Orientation.shortExact_map_fiberProduct`).
+The _unstable flowout_ of $`\sigma` is the union of the unstable fibres over $`\sigma`, with tangent
+space $`Z = V \times S`, oriented fibre first by $`[V][S]`. Its comparison map is
+$`A \circ (id \times \delta)`, whose kernel is identified with $`Q`
+({name}`LinearMap.fiberProductEquivKerCompProdMap`) and which is onto by transversality
+({name}`LinearMap.surjective_comp_prodMap_of_surjective_coprod`). So $`Z` is oriented a second way,
+as $`0 \to Q \to Z \to W \to 0`. The two orientations differ by $`(-1)^{\dim(W, \dim S + \dim T)}`
+({forward}`Orientation.shortExact_map_fiberProduct`).
 
-Near the end of the flowout at `D`, the flow line is the outward direction and the face is the
-fibre product `Q` with the negative normal fibre of `D` attached, so the outward-first orientation
-of the face, read fibre first, is `[L][N][Q]`, with the quotient `W = L × N` placed before `Q`. In
-this order the sign is `(-1) ^ (dim W · dim M)`
-(`Orientation.neg_one_pow_smul_shortExact_map_fiberProduct`). For a one-dimensional flow line `L`,
-`dim N = λ_D` and the product orientation of `W` this is `(-1) ^ ((λ_D + 1) m_CD)`, with
-`m_CD = dim 𝓜(C, D)`: the sign `(-1) ^ g_CD` of the trajectory correspondence of the Morse–Bott
-complex, which depends neither on the dimension of `σ` nor on that of `C`.
+Near the end of the flowout at $`D`, the flow line is the outward direction and the face is the
+fibre product $`Q` with the negative normal fibre of $`D` attached, so the outward-first orientation
+of the face, read fibre first, is $`[L][N][Q]`, with the quotient $`W = L \times N` placed before
+$`Q`. In this order the sign is $`(-1)^{\dim W \cdot \dim M}`
+({forward}`Orientation.neg_one_pow_smul_shortExact_map_fiberProduct`). For a one-dimensional flow
+line $`L`, $`\dim N = \lambda_D` and the product orientation of $`W` this is
+$`(-1)^{(\lambda_D + 1) m_{CD}}`, with $`m_{CD} = \dim \mathcal{M}(C, D)`: the sign $`(-1)^{g_{CD}}`
+of the trajectory correspondence of the Morse–Bott complex, which depends neither on the dimension
+of $`\sigma` nor on that of $`C`.
 
 ## Main results
 
-* `Orientation.shortExact_map_fiberProduct`: the orientation of the flowout through its comparison
-  map, subspace first, is `(-1) ^ (dim W (dim S + dim T))` times the fibre-first product
-  orientation.
-* `Orientation.neg_one_pow_smul_shortExact_map_fiberProduct`: with the quotient placed first, the
-  sign is `(-1) ^ (dim W · dim M)`.
+* {forward}`Orientation.shortExact_map_fiberProduct`: the orientation of the flowout through its
+  comparison map, subspace first, is $`(-1)^{\dim(W, \dim S + \dim T)}` times the fibre-first
+  product orientation.
+* {forward}`Orientation.neg_one_pow_smul_shortExact_map_fiberProduct`: with the quotient placed
+  first, the sign is $`(-1)^{\dim W \cdot \dim M}`.
 
 ## References
 
@@ -70,17 +76,18 @@ variable {K V T S W : Type*} [Field K]
 
 namespace Orientation
 
-/-! ### The graph of `δ` in `(V × T) × S` -/
+/-! ### The graph of $`\delta` in $`(V \times T) \times S` -/
 
 section Graph
 
 variable (δ : S →ₗ[K] T)
 
-/-- The embedding `(v, w) ↦ ((v, δ w), w)` of `V × S` into `(V × T) × S`. -/
+/-- The embedding $`(v, w) \mapsto ((v, \delta w), w)` of $`V \times S` into
+$`(V \times T) \times S`. -/
 private abbrev graphIncl : V × S →ₗ[K] (V × T) × S :=
   ((LinearMap.id : V →ₗ[K] V).prodMap δ).prod (snd K V S)
 
-/-- The map `((v, t), w) ↦ t - δ w`, whose kernel is the image of `graphIncl`. -/
+/-- The map $`((v, t), w) \mapsto t - \delta w`, whose kernel is the image of {name}`graphIncl`. -/
 private abbrev graphQuot : (V × T) × S →ₗ[K] T :=
   snd K V T ∘ₗ fst K (V × T) S - δ ∘ₗ snd K (V × T) S
 
@@ -110,9 +117,10 @@ variable [LinearOrder K] [IsStrictOrderedRing K] [FiniteDimensional K V] [Finite
 
 variable {v c s : ℕ}
 
-/-- **The fibre product with a projection.** The orientation of `(V × T) × S` induced, subspace
-first, by `[V][S]` on the image of `(v, w) ↦ ((v, δ w), w)` and `[T]` on the quotient
-`((v, t), w) ↦ t - δ w` is `(-1) ^ (dim S · dim T)` times the product orientation `[V][T][S]`. -/
+/-- *The fibre product with a projection.* The orientation of $`(V \times T) \times S` induced,
+subspace first, by $`[V][S]` on the image of $`(v, w) \mapsto ((v, \delta w), w)` and $`[T]` on the
+quotient $`((v, t), w) \mapsto t - \delta w` is $`(-1)^{\dim S \cdot \dim T}` times the product
+orientation $`[V][T][S]`. -/
 private theorem shortExact_graphIncl (oV : Orientation K V (Fin v))
     (oS : Orientation K S (Fin s)) (oT : Orientation K T (Fin c)) (hv : finrank K V = v)
     (hs : finrank K S = s) (hc : finrank K T = c) :
@@ -142,13 +150,14 @@ variable [LinearOrder K] [IsStrictOrderedRing K] [FiniteDimensional K V] [Finite
 
 variable {A : V × T →ₗ[K] W} {δ : S →ₗ[K] T} {v c s r m q : ℕ}
 
-/-- **The flowout of a chain at a trajectory face.** Let `A : V × T → W` be onto, with kernel
-oriented by `[V][T] = [ker A][W]`, subspace first, and let `δ : S → T` be transverse to the
-source map `ker A → T`, the projection to the second factor. Orient the fibre product
-`Q = ker A ×_T S` by `Orientation.fiberProduct` and carry it to the kernel of
-`A ∘ (id × δ) : V × S → W` (`LinearMap.fiberProductEquivKerCompProdMap`). Then the orientation
-of `V × S` induced by `[Q]` and `[W]`, subspace first, is `(-1) ^ (dim W (dim S + dim T))` times
-the fibre-first product orientation `[V][S]`. -/
+/-- *The flowout of a chain at a trajectory face.* Let $`A : V \times T \to W` be onto, with kernel
+oriented by $`[V][T] = [\ker A][W]`, subspace first, and let $`\delta : S \to T` be transverse to
+the source map {lean}`ker A → T`, the projection to the second factor. Orient the fibre product
+$`Q = \ker A \times_T S` by {name}`Orientation.fiberProduct` and carry it to the kernel of
+$`A \circ (id \times \delta) : V \times S \to W`
+({name}`LinearMap.fiberProductEquivKerCompProdMap`). Then the orientation of $`V \times S` induced
+by $`[Q]` and $`[W]`, subspace first, is $`(-1)^{\dim(W, \dim S + \dim T)}` times the fibre-first
+product orientation $`[V][S]`. -/
 theorem shortExact_map_fiberProduct (hA : Function.Surjective A)
     (h : Function.Surjective ((snd K V T ∘ₗ (ker A).subtype).coprod (-δ)))
     (oV : Orientation K V (Fin v)) (oT : Orientation K T (Fin c)) (oS : Orientation K S (Fin s))
@@ -198,11 +207,11 @@ theorem shortExact_map_fiberProduct (hA : Function.Surjective A)
   rw [show r * c + (r * (s + c) + s * c) = s * c + s * r + 2 * (r * c) by ring,
     TauCeti.neg_one_pow_add_two_mul]
 
-/-- **The sign of the outward-first face of the flowout.** In the setting of
-`Orientation.shortExact_map_fiberProduct`, place the quotient `W` before the kernel `Q`: the
-orientation `[W][Q]` of `V × S`, which is `(-1) ^ (dim W dim Q)` times the subspace-first one, is
-`(-1) ^ (dim W dim (ker A))` times the fibre-first product orientation `[V][S]`. The sign depends
-neither on the dimension of `S` nor on that of `T`. -/
+/-- *The sign of the outward-first face of the flowout.* In the setting of
+{name}`Orientation.shortExact_map_fiberProduct`, place the quotient {lean}`W` before the kernel
+$`Q`: the orientation $`[W][Q]` of $`V \times S`, which is $`(-1)^{\dim W \dim Q}` times the
+subspace-first one, is $`(-1)^{\dim W \dim(\ker A)}` times the fibre-first product orientation
+$`[V][S]`. The sign depends neither on the dimension of {lean}`S` nor on that of {lean}`T`. -/
 theorem neg_one_pow_smul_shortExact_map_fiberProduct (hA : Function.Surjective A)
     (h : Function.Surjective ((snd K V T ∘ₗ (ker A).subtype).coprod (-δ)))
     (oV : Orientation K V (Fin v)) (oT : Orientation K T (Fin c)) (oS : Orientation K S (Fin s))

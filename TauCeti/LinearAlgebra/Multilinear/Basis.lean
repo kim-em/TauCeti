@@ -7,16 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear maps in coordinates
 
-The value of a multilinear map `f` on arguments `m i`, each in a module `M i` with a finite basis
-`b i`, is the sum, over all choices `s` of one basis index for each argument, of the products of
-the coordinates `(b i).repr (m i) (s i)` times the value of `f` on the basis vectors `b i (s i)`
-(`MultilinearMap.apply_eq_sum_prod_repr_smul`). This expresses `f` through finitely many scalar
-coefficients, which is how pairings of multilinear maps with families of vectors reduce to scalar
-pairings.
+The value of a multilinear map $`f` on arguments $`m(i)`, each in a module $`M(i)` with a finite
+basis $`b(i)`, is the sum, over all choices $`s` of one basis index for each argument, of the
+products of the coordinates $`\operatorname{repr}_{b(i)}(m(i))(s(i))` times the value of $`f` on the
+basis vectors $`b(i)(s(i))` ({forward}`MultilinearMap.apply_eq_sum_prod_repr_smul`). This expresses
+$`f` through finitely many scalar coefficients, which is how pairings of multilinear maps with
+families of vectors reduce to scalar pairings.
 -/
 
 public section
@@ -27,8 +30,8 @@ variable {R ι N : Type*} {κ M : ι → Type*} [CommSemiring R] [Fintype ι] [D
   [∀ i, Fintype (κ i)] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [AddCommMonoid N]
   [Module R N]
 
-/-- **Multilinear maps in coordinates.** For finite bases `b i` of the modules `M i`,
-`f m = ∑ s, (∏ i, (b i).repr (m i) (s i)) • f (fun i ↦ b i (s i))`. -/
+/-- *Multilinear maps in coordinates.* For finite bases $`b(i)` of the modules $`M(i)`,
+{lean}`f m = ∑ s : ∀ i, κ i, (∏ i, (b i).repr (m i) (s i)) • f (fun i ↦ b i (s i))`. -/
 theorem apply_eq_sum_prod_repr_smul (f : MultilinearMap (RingHom.id R) M N)
     (b : ∀ i, Module.Basis (κ i) R (M i)) (m : ∀ i, M i) :
     f m = ∑ s : ∀ i, κ i, (∏ i, (b i).repr (m i) (s i)) • f fun i ↦ b i (s i) := by

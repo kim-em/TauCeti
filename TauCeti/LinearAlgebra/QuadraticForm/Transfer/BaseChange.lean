@@ -9,23 +9,27 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Basic
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Base change of Scharlau transfer
 
-In a pushout square of commutative algebras `K → L`, `E → F`, extend a functional
-`s : L →ₗ[K] K` to `F →ₗ[E] E` using Mathlib's `IsBaseChange.toDual`. Transfer along this
+In a pushout square of commutative algebras $`K \to L`, $`E \to F`, extend a $`K`-linear
+functional $`s \colon L \to K` to an $`E`-linear functional $`F \to E` using Mathlib's
+{name}`IsBaseChange.toDual`. Transfer along this
 functional commutes with scalar extension of quadratic forms under the canonical identification
-`F ⊗[L] V ≃ₗ[E] E ⊗[K] V`, supplied by `Algebra.IsPushout.cancelBaseChange`.
+$`F \otimes_L V \simeq_{E} E \otimes_K V` (an $`E`-linear equivalence), supplied by
+{name}`Algebra.IsPushout.cancelBaseChange`.
 
-Taking `F = E ⊗[K] L` recovers the tensor-product base change. The scalar-extended algebra need
-not be a field. The result holds over commutative rings with two invertible, without finiteness,
-separability, regularity, or nonzeroness of the functional. The comparison supplies base change
-for transfer on regular-form classes and Witt rings when the pushout algebras are fields.
+Taking $`F = E \otimes_{K} L` recovers the tensor-product base change. The scalar-extended algebra
+need not be a field. The result holds over commutative rings with two invertible, without
+finiteness, separability, regularity, or nonzeroness of the functional. The comparison supplies base
+change for transfer on regular-form classes and Witt rings when the pushout algebras are fields.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section

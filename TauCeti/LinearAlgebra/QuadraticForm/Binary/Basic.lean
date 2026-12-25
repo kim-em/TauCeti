@@ -13,122 +13,139 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.SquareClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary quadratic forms
 
-This file develops two standard families of binary quadratic forms on `Fin 2 → R`: diagonal forms
-`⟨a, b⟩` (`QuadraticMap.weightedSumSquares R ![a, b]`) and general binary forms `[a, b]` with a
-unit cross term (`TauCeti.binaryQuadraticForm R a b`).
+This file develops two standard families of binary quadratic forms on {forward_lean}`Fin 2 → R`:
+diagonal forms $`\langle a, b\rangle` ({name}`QuadraticMap.weightedSumSquares` over $`R` with
+weights $`a, b`) and general binary forms $`[a, b]` with a unit cross term
+({forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`a, b`).
 
-## Diagonal binary forms `⟨a, b⟩`
+## Diagonal binary forms $`\langle a, b\rangle`
 
-For a diagonal binary form `QuadraticMap.weightedSumSquares R ![a, b]` on `Fin 2 → R`,
-classically written `⟨a, b⟩`, this file proves the two normal-form theorems that pin such a form
-down.
+For a diagonal binary form {name}`QuadraticMap.weightedSumSquares` over $`R` with weights $`a, b` on
+{forward_lean}`Fin 2 → R`, classically written $`\langle a, b\rangle`, this file proves the two
+normal-form theorems that pin such a form down.
 
-The first is the **representation normal form**: a unit `c` is represented by `⟨a, b⟩` exactly
-when `c` may be taken as the first coefficient, the second being forced to `a * b * c`. Its
-content is a single explicit change of variables. If `a x² + b y² = c` with `c` invertible, then
-the vector `(x, y)` and its orthogonal companion `(-b y, a x)` form a basis, because the
-determinant of the pair is exactly `c`, and reading `⟨a, b⟩` in that basis gives `⟨c, a b c⟩`.
-Since `a * b * c` and `a * b * c⁻¹` differ by the square `c²`, the two spellings of the second
-coefficient found in the sources present the same form. Only the *represented* value has to be a
-unit here, so this half of the theory is developed over a commutative ring.
+The first is the *representation normal form*: a unit $`c` is represented by $`\langle a, b\rangle`
+exactly when $`c` may be taken as the first coefficient, the second being forced to
+$`a \cdot b \cdot c`. Its content is a single explicit change of variables. If $`a x^2 + b y^2 = c`
+with $`c` invertible, then the vector $`(x, y)` and its orthogonal companion $`(-b y, a x)` form a
+basis, because the determinant of the pair is exactly $`c`, and reading $`\langle a, b\rangle` in
+that basis gives $`\langle c, a b c\rangle`. Since $`a \cdot b \cdot c` and
+$`a \cdot b \cdot c^{-1}` differ by the square $`c^2`, the two spellings of the second coefficient
+found in the sources present the same form. Only the _represented_ value has to be a unit here, so
+this half of the theory is developed over a commutative ring.
 
-The second is the **binary equivalence criterion**: two binary forms with unit coefficients are
+The second is the *binary equivalence criterion*: two binary forms with unit coefficients are
 isometric exactly when they have the same discriminant modulo squares and represent a common
 unit. One direction follows from the discriminant change-of-variables formula; the other applies
 the representation normal form to both sides and compares the forced second coefficients.
 
-Both statements are about the *unit* value set `QuadraticMap.unitValueSet`. Invertibility of the
-represented value carries the whole content of the first theorem: every quadratic form represents
-`0` through the zero vector, so a reading at `c = 0` says nothing.
+Both statements are about the _unit_ value set {name}`QuadraticMap.unitValueSet`. Invertibility of
+the represented value carries the whole content of the first theorem: every quadratic form
+represents $`0` through the zero vector, so a reading at $`c = 0` says nothing.
 
-## Binary quadratic forms `[a, b]`
+## Binary quadratic forms $`[a, b]`
 
-The binary quadratic form `TauCeti.binaryQuadraticForm R a b` given by
-`a * x 0 ^ 2 + x 0 * x 1 + b * x 1 ^ 2` on `Fin 2 → R` (Elman--Karpenko--Merkurjev, §7.B)
-carries a unimodular polar pairing whenever `2 * a = 0` and `2 * b = 0` (in particular whenever
-`a = b = 0`, giving the characteristic-free hyperbolic plane `x 0 * x 1`, or in characteristic
-two). Over any commutative ring, `binaryQuadraticForm R a 0` and `binaryQuadraticForm R 0 b` are
-explicitly isometric to the hyperbolic plane `binaryQuadraticForm R 0 0` via shear isometries.
-Over any commutative semiring, the hyperbolic plane is isometric to Mathlib's
-`QuadraticForm.dualProd R R`, and `[a, b]` is isometric to `a • [1, a b]` whenever `a` is a unit.
-Over any field `binaryQuadraticForm K 1 c` is anisotropic if and only if the Artin--Schreier
-polynomial `t ^ 2 + t + c` has no root in `K`.
+The binary quadratic form {forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`a, b`
+given by $`a \cdot x(0)^2 + x(0) \cdot x(1) + b \cdot x(1)^2` on {forward_lean}`Fin 2 → R`
+(Elman--Karpenko--Merkurjev, §7.B) carries a unimodular polar pairing whenever $`2 \cdot a = 0` and
+$`2 \cdot b = 0` (in particular whenever $`a = b = 0`, giving the characteristic-free hyperbolic
+plane $`x(0) \cdot x(1)`, or in characteristic two). Over any commutative ring,
+{forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`a, 0` and
+{forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`0, b` are explicitly isometric
+to the hyperbolic plane {forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`0, 0`
+via shear isometries. Over any commutative semiring, the hyperbolic plane is isometric to Mathlib's
+{forward_lean}`QuadraticForm.dualProd R R`, and $`[a, b]` is isometric to $`a \cdot [1, a b]`
+whenever $`a` is a unit. Over any field {forward}`TauCeti.binaryQuadraticForm` over $`K` with
+coefficients $`1, c` is anisotropic if and only if the Artin--Schreier polynomial $`t^2 + t + c` has
+no root in $`K`.
 
-The polar form of `[a, b]` has Gram matrix `!![2 * a, 1; 1, 2 * b]` in the standard basis, of
-determinant `4 * a * b - 1`, so over an integral domain `[a, b]` is *nonsingular* (its polar form is
-nondegenerate) exactly when `1 - 4 * a * b ≠ 0`. Conversely, these forms exhaust the binary forms
-with nonzero polar form: a quadratic form on a free module with basis `e₀, e₁` satisfying
-`polar Q e₀ e₁ = 1` is `[Q e₀, Q e₁]` in these coordinates, and over a field every quadratic form on
-a plane with nonzero polar form is isometric to some `[a, b]`. If the polar form is nondegenerate,
-any nonzero vector `v` can be taken as the first basis vector, so `Q` is isometric to `[Q v, b]`
-for some `b`; in particular a nonsingular plane representing `a ≠ 0` is isometric to some `[a, b]`.
+The polar form of $`[a, b]` has Gram matrix {forward_lean}`!![2 * a, 1; 1, 2 * b]` in the standard
+basis, of determinant $`4 \cdot a \cdot b - 1`, so over an integral domain $`[a, b]` is
+_nonsingular_ (its polar form is nondegenerate) exactly when $`1 - 4 \cdot a \cdot b \ne 0`.
+Conversely, these forms exhaust the binary forms with nonzero polar form: a quadratic form on a free
+module with basis $`e_0, e_1` satisfying $`\operatorname{polar}(Q, e_0, e_1) = 1` is
+$`[Q e_0, Q e_1]` in these coordinates, and over a field every quadratic form on a plane with
+nonzero polar form is isometric to some $`[a, b]`. If the polar form is nondegenerate, any nonzero
+vector $`v` can be taken as the first basis vector, so $`Q` is isometric to $`[Q(v), b]` for some
+$`b`; in particular a nonsingular plane representing $`a \ne 0` is isometric to some $`[a, b]`.
 Applied to an isotropic vector, this shows that a nonsingular plane is isotropic exactly when it is
-isometric to the hyperbolic plane `[0, 0]`, in every characteristic.
+isometric to the hyperbolic plane $`[0, 0]`, in every characteristic.
 
 ## Main definitions
 
-* `TauCeti.isometryEquivBinaryNormalForm`: the change of variables carrying `⟨c, a b c⟩` to
-  `⟨a, b⟩`, built from a solution of `a x² + b y² = c`.
-* `TauCeti.binaryQuadraticForm`: the binary quadratic form `a * x 0 ^ 2 + x 0 * x 1 + b * x 1 ^ 2`
-  on `Fin 2 → R` (Elman--Karpenko--Merkurjev's `[a, b]`).
-* `TauCeti.isometryEquivBinaryQuadraticFormLeft`, `TauCeti.isometryEquivBinaryQuadraticFormRight`:
-  explicit shear isometries from `binaryQuadraticForm R a 0` and `binaryQuadraticForm R 0 b` to the
-  hyperbolic plane `binaryQuadraticForm R 0 0`.
+* {forward}`TauCeti.isometryEquivBinaryNormalForm`: the change of variables carrying
+  $`\langle c, a b c\rangle` to $`\langle a, b\rangle`, built from a solution of
+  $`a x^2 + b y^2 = c`.
+* {forward}`TauCeti.binaryQuadraticForm`: the binary quadratic form
+  $`a \cdot x(0)^2 + x(0) \cdot x(1) + b \cdot x(1)^2` on {forward_lean}`Fin 2 → R`
+  (Elman--Karpenko--Merkurjev's $`[a, b]`).
+* {forward}`TauCeti.isometryEquivBinaryQuadraticFormLeft`,
+  {forward}`TauCeti.isometryEquivBinaryQuadraticFormRight`: explicit shear isometries from
+  {forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`a, 0` and
+  {forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`0, b` to the hyperbolic plane
+  {forward}`TauCeti.binaryQuadraticForm` over $`R` with coefficients $`0, 0`.
 
 ## Main results
 
-* `TauCeti.mem_unitValueSet_binary_iff_equivalent`: the representation normal form, Lam I.2.3 (2).
-* `TauCeti.equivalent_binaryNormalForm_inv`: the two spellings `a b c` and `a b c⁻¹` of the
-  forced second coefficient present the same form.
-* `TauCeti.apply_mul_eq_of_equivalent_binary`: a pairing constant on isometric binary forms
+* {forward}`TauCeti.mem_unitValueSet_binary_iff_equivalent`: the representation normal form, Lam
+  I.2.3 (2).
+* {forward}`TauCeti.equivalent_binaryNormalForm_inv`: the two spellings $`a b c` and $`a b c^{-1}`
+  of the forced second coefficient present the same form.
+* {forward}`TauCeti.apply_mul_eq_of_equivalent_binary`: a pairing constant on isometric binary forms
   agrees on their discriminants in its first argument.
-* `TauCeti.equivalent_binary_iff`: the binary equivalence criterion, Lam I.5.1.
-* `TauCeti.represents_binary_one_neg_iff`: coordinate representation criterion for the norm form
-  `⟨1, -d⟩`.
-* `TauCeti.anisotropic_binary_iff`: `⟨a, b⟩` is anisotropic exactly when `-ab` is not a square;
-  `TauCeti.anisotropic_binary_one_neg_iff` is its square-radicand form for `⟨1, -d⟩`.
-* `TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_zero`,
-  `TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_of_two_mul_eq_zero`,
-  `TauCeti.orthogonal_polarBilin_binaryQuadraticForm_span_one_zero_of_two_mul_eq_zero`:
-  nondegeneracy of the polar bilinear form of `[a, b]` when `2 * a = 0` and `2 * b = 0`, and polar
-  self-orthogonality of the first coordinate axis `R ∙ ![1, 0]` when `2 * a = 0`.
-* `TauCeti.isTotallyIsotropic_ker_proj_one_binaryQuadraticForm`,
-  `TauCeti.not_anisotropic_binaryQuadraticForm_zero`,
-  `TauCeti.not_anisotropic_binaryQuadraticForm_zero_prod`,
-  `TauCeti.anisotropic_binaryQuadraticForm_one_iff`: isotropy and Artin--Schreier anisotropy
-  criteria for `[a, b]`.
-* `TauCeti.toMatrix₂'_polarBilin_binaryQuadraticForm`,
-  `TauCeti.det_toMatrix₂'_polarBilin_binaryQuadraticForm`: the Gram matrix `!![2a, 1; 1, 2b]` of
-  the polar form of `[a, b]` and its determinant `4ab - 1`.
-* `TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_iff`: over an integral domain, `[a, b]` is
-  nonsingular if and only if `1 - 4ab ≠ 0`.
-* `TauCeti.equivalent_binaryQuadraticForm_zero_dualProd`: the hyperbolic plane `[0, 0]` is
-  isometric to `QuadraticForm.dualProd R R` over every commutative semiring.
-* `TauCeti.equivalent_binaryQuadraticForm_smul_one`: `[a, b] ≅ a • [1, a b]` for a unit `a`.
-* `TauCeti.equivalent_binaryQuadraticForm_one_weightedSumSquares`: with `2` invertible, completing
-  the square gives `[1, c] ≅ ⟨1, -(1 - 4 c)⟩`.
-* `QuadraticMap.basisRepr_eq_binaryQuadraticForm`,
-  `QuadraticMap.equivalent_binaryQuadraticForm_of_linearIndependent`: a basis `e₀, e₁` with
-  `polar Q e₀ e₁ = 1` presents `Q` as `[Q e₀, Q e₁]`.
-* `QuadraticMap.exists_equivalent_binaryQuadraticForm`: over a field, a quadratic form on a plane
-  with nonzero polar form is isometric to some `[a, b]`.
-* `QuadraticMap.exists_equivalent_binaryQuadraticForm_of_ne_zero`,
-  `QuadraticMap.exists_equivalent_binaryQuadraticForm_of_represents`: on a nonsingular plane, every
-  nonzero vector `v` gives `Q ≅ [Q v, b]` for some `b`, so a represented value `a ≠ 0` gives
-  `Q ≅ [a, b]` for some `b`.
-* `QuadraticMap.equivalent_binaryQuadraticForm_zero_iff_not_anisotropic`: a nonsingular plane is
-  isotropic if and only if it is isometric to the hyperbolic plane `[0, 0]`.
+* {forward}`TauCeti.equivalent_binary_iff`: the binary equivalence criterion, Lam I.5.1.
+* {forward}`TauCeti.represents_binary_one_neg_iff`: coordinate representation criterion for the norm
+  form $`\langle1, -d\rangle`.
+* {forward}`TauCeti.anisotropic_binary_iff`: $`\langle a, b\rangle` is anisotropic exactly when
+  $`-ab` is not a square; {forward}`TauCeti.anisotropic_binary_one_neg_iff` is its square-radicand
+  form for $`\langle1, -d\rangle`.
+* {forward}`TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_zero`,
+  {forward}`TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_of_two_mul_eq_zero`,
+  {forward}`TauCeti.orthogonal_polarBilin_binaryQuadraticForm_span_one_zero_of_two_mul_eq_zero`:
+  nondegeneracy of the polar bilinear form of $`[a, b]` when $`2 \cdot a = 0` and $`2 \cdot b = 0`,
+  and polar self-orthogonality of the first coordinate axis $`R \cdot (1, 0)` when $`2 \cdot a = 0`.
+* {forward}`TauCeti.isTotallyIsotropic_ker_proj_one_binaryQuadraticForm`,
+  {forward}`TauCeti.not_anisotropic_binaryQuadraticForm_zero`,
+  {forward}`TauCeti.not_anisotropic_binaryQuadraticForm_zero_prod`,
+  {forward}`TauCeti.anisotropic_binaryQuadraticForm_one_iff`: isotropy and Artin--Schreier
+  anisotropy criteria for $`[a, b]`.
+* {forward}`TauCeti.toMatrix₂'_polarBilin_binaryQuadraticForm`,
+  {forward}`TauCeti.det_toMatrix₂'_polarBilin_binaryQuadraticForm`: the Gram matrix
+  $`\begin{pmatrix} 2a & 1 \\ 1 & 2b \end{pmatrix}` of the polar form of $`[a, b]` and its
+  determinant $`4ab - 1`.
+* {forward}`TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_iff`: over an integral domain,
+  $`[a, b]` is nonsingular if and only if $`1 - 4ab \ne 0`.
+* {forward}`TauCeti.equivalent_binaryQuadraticForm_zero_dualProd`: the hyperbolic plane $`[0, 0]` is
+  isometric to {forward_lean}`QuadraticForm.dualProd R R` over every commutative semiring.
+* {forward}`TauCeti.equivalent_binaryQuadraticForm_smul_one`: $`[a, b] \cong a \cdot [1, a b]` for a
+  unit $`a`.
+* {forward}`TauCeti.equivalent_binaryQuadraticForm_one_weightedSumSquares`: with $`2` invertible,
+  completing the square gives $`[1, c] \cong \langle1, -(1 - 4 c)\rangle`.
+* {forward}`QuadraticMap.basisRepr_eq_binaryQuadraticForm`,
+  {forward}`QuadraticMap.equivalent_binaryQuadraticForm_of_linearIndependent`: a basis $`e_0, e_1`
+  with $`\operatorname{polar}(Q, e_0, e_1) = 1` presents $`Q` as $`[Q e_0, Q e_1]`.
+* {forward}`QuadraticMap.exists_equivalent_binaryQuadraticForm`: over a field, a quadratic form on a
+  plane with nonzero polar form is isometric to some $`[a, b]`.
+* {forward}`QuadraticMap.exists_equivalent_binaryQuadraticForm_of_ne_zero`,
+  {forward}`QuadraticMap.exists_equivalent_binaryQuadraticForm_of_represents`: on a nonsingular
+  plane, every nonzero vector $`v` gives $`Q \cong [Q v, b]` for some $`b`, so a represented value
+  $`a \ne 0` gives $`Q \cong [a, b]` for some $`b`.
+* {forward}`QuadraticMap.equivalent_binaryQuadraticForm_zero_iff_not_anisotropic`: a nonsingular
+  plane is isotropic if and only if it is isometric to the hyperbolic plane $`[0, 0]`.
 
 ## References
 
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §7.B
   (Notation 7.3, Remark 7.4, Examples 7.5--7.6 and Proposition 7.19).
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter I, Proposition 2.3 and Proposition 5.1.
 -/
 
@@ -155,11 +172,11 @@ theorem mem_unitValueSet_binary_left (a : Rˣ) (b : R) :
   mem_unitValueSet.mpr (represents_binary_left _ _)
 
 /-- The two spellings of the second coefficient of the binary normal form present the same form:
-`a * b * c` and `a * b * c⁻¹` differ by the square `c²`, so `⟨c, a b c⟩` and `⟨c, a b c⁻¹⟩` are
-isometric.
+$`a \cdot b \cdot c` and $`a \cdot b \cdot c^{-1}` differ by the square $`c^2`, so
+$`\langle c, a b c\rangle` and $`\langle c, a b c^{-1}\rangle` are isometric.
 
 Sources state the normal form both ways, the second because the square class of the second
-coefficient is forced to be that of the discriminant `a * b` divided by `c`. -/
+coefficient is forced to be that of the discriminant $`a \cdot b` divided by {lean}`c`. -/
 theorem equivalent_binaryNormalForm_inv (a b : R) (c : Rˣ) :
     (weightedSumSquares R ![(c : R), a * b * c]).Equivalent
       (weightedSumSquares R ![(c : R), a * b * (c⁻¹ : Rˣ)]) :=
@@ -173,12 +190,14 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- The **binary representation normal form** as an explicit change of variables: a solution of
-`a x² + b y² = c` with `c` invertible carries `⟨c, a * b * c⟩` to `⟨a, b⟩`.
+/-- The *binary representation normal form* as an explicit change of variables: a solution of
+$`a x^2 + b y^2 = c` with {lean}`c` invertible carries $`\langle c, a \cdot b \cdot c\rangle` to
+$`\langle a, b\rangle`.
 
-The map sends the first standard basis vector to `(x, y)`, on which `⟨a, b⟩` takes the value `c`,
-and the second to the orthogonal companion `(-b y, a x)`, on which `⟨a, b⟩` takes the value
-`a * b * c`. Its determinant is `a x² + b y² = c`, which is why the hypothesis asks for a unit. -/
+The map sends the first standard basis vector to $`(x, y)`, on which $`\langle a, b\rangle` takes
+the value {lean}`c`, and the second to the orthogonal companion $`(-b y, a x)`, on which
+$`\langle a, b\rangle` takes the value $`a \cdot b \cdot c`. Its determinant is
+$`a x^2 + b y^2 = c`, which is why the hypothesis asks for a unit. -/
 def isometryEquivBinaryNormalForm (a b x y : R) (c : Rˣ) (h : a * x ^ 2 + b * y ^ 2 = c) :
     (weightedSumSquares R ![(c : R), a * b * c]).IsometryEquiv (weightedSumSquares R ![a, b]) where
   toFun v := ![x * v 0 - b * y * v 1, y * v 0 + a * x * v 1]
@@ -223,7 +242,7 @@ theorem isometryEquivBinaryNormalForm_symm_apply (a b x y : R) (c : Rˣ)
         (↑c⁻¹ : R) * (x * v 1 - y * v 0)] :=
   (rfl)
 
-/-- **The binary representation normal form**, Lam I.2.3 (2): a unit represented by a binary
+/-- *The binary representation normal form*, Lam I.2.3 (2): a unit represented by a binary
 diagonal form may be taken as its first coefficient. -/
 theorem equivalent_binaryNormalForm_of_mem_unitValueSet {a b : R} {c : Rˣ}
     (h : c ∈ unitValueSet (weightedSumSquares R ![a, b])) :
@@ -236,11 +255,11 @@ theorem equivalent_binaryNormalForm_of_mem_unitValueSet {a b : R} {c : Rˣ}
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul] at hv
   linear_combination hv
 
-/-- **The binary representation normal form**, Lam I.2.3 (2). A binary diagonal form represents a
-unit `c` exactly when it is isometric to `⟨c, a * b * c⟩`.
+/-- *The binary representation normal form*, Lam I.2.3 (2). A binary diagonal form represents a
+unit {lean}`c` exactly when it is isometric to $`\langle c, a \cdot b \cdot c\rangle`.
 
-⚠ That `c` is a unit is essential: every quadratic form represents the scalar `0` through the
-zero vector, and `⟨a, b⟩` is in general not isometric to `⟨0, 0⟩`. -/
+⚠ That {lean}`c` is a unit is essential: every quadratic form represents the scalar $`0` through the
+zero vector, and $`\langle a, b\rangle` is in general not isometric to $`\langle0, 0\rangle`. -/
 theorem mem_unitValueSet_binary_iff_equivalent (a b : R) (c : Rˣ) :
     c ∈ unitValueSet (weightedSumSquares R ![a, b]) ↔
       (weightedSumSquares R ![a, b]).Equivalent
@@ -275,12 +294,13 @@ theorem equivalent_binary_of_isSquare_of_mem_unitValueSet {a b c d e : Rˣ}
         _ = a * (b * e) := by simp [mul_assoc]
     simpa [mul_assoc] using congrArg Units.val hu
 
-/-- **The binary equivalence criterion**, Lam I.5.1. Two binary diagonal forms with unit
+/-- *The binary equivalence criterion*, Lam I.5.1. Two binary diagonal forms with unit
 coefficients are isometric exactly when their discriminants agree modulo squares and they
 represent a common unit.
 
-The quotient-free spelling `IsSquare (a * b * (c * d))` of "equal discriminants" is the one that
-`TauCeti.squareClass_eq_zero_iff` translates into the square-class group. -/
+The quotient-free spelling {lean}`IsSquare (a * b * (c * d))` of "equal discriminants" is the one
+that {name (scope := "TauCeti.FieldTheory.SquareClassGroup.Basic")}`TauCeti.squareClass_eq_zero_iff`
+translates into the square-class group. -/
 theorem equivalent_binary_iff [Invertible (2 : R)] (a b c d : Rˣ) :
     (weightedSumSquares R ![(a : R), (b : R)]).Equivalent
         (weightedSumSquares R ![(c : R), (d : R)]) ↔
@@ -321,7 +341,8 @@ theorem apply_mul_eq_of_equivalent_binary [Invertible (2 : R)] {M : Type*}
   simpa only [weightedSumSquares_units, hcoe] using
     equivalent_weightedSumSquares_of_isSquare_div (R := R) hsq
 
-/-- The binary form `⟨1, -d⟩` represents `a` if and only if `a = x² - d y²` is solvable. -/
+/-- The binary form $`\langle1, -d\rangle` represents {lean}`a` if and only if $`a = x^2 - d y^2` is
+solvable. -/
 theorem represents_binary_one_neg_iff (d a : R) :
     Represents (weightedSumSquares R ![1, -d]) a ↔ ∃ x y : R, a = x ^ 2 - d * y ^ 2 := by
   rw [represents_iff, Set.mem_range]
@@ -333,9 +354,9 @@ theorem represents_binary_one_neg_iff (d a : R) :
 
 end CommRing
 
-/-- **Isotropy of a binary diagonal form.** The form `⟨a, b⟩` is anisotropic exactly when `-ab`
-is not a square: a zero `(x, y) ≠ 0` of `a x² + b y²` with `y ≠ 0` gives `-ab = (a x / y)²`,
-and one with `y = 0` forces `a = 0`. -/
+/-- *Isotropy of a binary diagonal form.* The form $`\langle a, b\rangle` is anisotropic exactly
+when $`-ab` is not a square: a zero $`(x, y) \ne 0` of $`a x^2 + b y^2` with $`y \ne 0` gives
+$`-ab = (a x / y)^2`, and one with $`y = 0` forces $`a = 0`. -/
 theorem anisotropic_binary_iff {F : Type*} [Field F] (a b : F) :
     (weightedSumSquares F ![a, b]).Anisotropic ↔ ¬IsSquare (-(a * b)) := by
   simp only [QuadraticMap.Anisotropic, weightedSumSquares_apply, Fin.sum_univ_two,
@@ -357,12 +378,13 @@ theorem anisotropic_binary_iff {F : Type*} [Field F] (a b : F) :
         rw [div_mul_div_comm, eq_div_iff (mul_ne_zero h1 h1)]
         linear_combination -a * hx⟩ h
 
-/-- The binary form `⟨1, -d⟩` over a field is anisotropic if and only if `d` is not a square. -/
+/-- The binary form $`\langle1, -d\rangle` over a field is anisotropic if and only if {lean}`d` is
+not a square. -/
 theorem anisotropic_binary_one_neg_iff {F : Type*} [Field F] (d : F) :
     (weightedSumSquares F ![(1 : F), -d]).Anisotropic ↔ ¬ IsSquare d := by
   simpa using anisotropic_binary_iff (1 : F) (-d)
 
-/-- **Worked example.** Over `ℚ` the binary forms `⟨1, 1⟩` and `⟨2, 2⟩` are isometric: their
+/-- *Worked example.* Over `ℚ` the binary forms `⟨1, 1⟩` and `⟨2, 2⟩` are isometric: their
 discriminants `1` and `4` agree modulo squares, and both represent `2`, once as `1² + 1²` and once
 as `2 · 1² + 2 · 0²`. Concretely `x² + y²` becomes `2 s² + 2 t²` under `(s, t) ↦ (s - t, s + t)`. -/
 example : (weightedSumSquares ℚ ![(1 : ℚ), 1]).Equivalent (weightedSumSquares ℚ ![(2 : ℚ), 2]) := by
@@ -378,7 +400,7 @@ example : (weightedSumSquares ℚ ![(1 : ℚ), 1]).Equivalent (weightedSumSquare
     norm_num [weightedSumSquares_apply, Fin.sum_univ_two]
   · simpa [hu] using mem_unitValueSet_binary_left (R := ℚ) (Units.mk0 2 two_ne_zero) 2
 
-/-! ### Binary quadratic forms `[a, b]` -/
+/-! ### Binary quadratic forms $`[a, b]` -/
 
 section BinaryQuadraticForm
 
@@ -386,18 +408,19 @@ section CommSemiring
 
 variable {R : Type u} [CommSemiring R]
 
-/-- The binary quadratic form `[a, b]` given by `a * x 0 ^ 2 + x 0 * x 1 + b * x 1 ^ 2` on
-`Fin 2 → R` (Elman--Karpenko--Merkurjev, §7.B).
+/-- The binary quadratic form $`[a, b]` given by
+$`a \cdot x(0)^2 + x(0) \cdot x(1) + b \cdot x(1)^2` on {lean}`Fin 2 → R`
+(Elman--Karpenko--Merkurjev, §7.B).
 
 In characteristic two its polarization is the standard alternating pairing
-`x 0 * y 1 + x 1 * y 0` independently of `a` and `b`; `binaryQuadraticForm R 0 0` is the
-`xy`-hyperbolic plane, and over `ZMod 2` the form `binaryQuadraticForm (ZMod 2) 1 1` is the unique
-anisotropic nonsingular binary form. -/
+$`x(0) \cdot y(1) + x(1) \cdot y(0)` independently of {lean}`a` and {lean}`b`;
+{lean}`binaryQuadraticForm R 0 0` is the $`xy`-hyperbolic plane, and over {lean}`ZMod 2` the form
+{lean}`binaryQuadraticForm (ZMod 2) 1 1` is the unique anisotropic nonsingular binary form. -/
 def binaryQuadraticForm (R : Type u) [CommSemiring R] (a b : R) :
     QuadraticForm R (Fin 2 → R) :=
   weightedSumSquares R ![a, b] + proj 0 1
 
-/-- Evaluation of `TauCeti.binaryQuadraticForm` in coordinates. -/
+/-- Evaluation of {name}`TauCeti.binaryQuadraticForm` in coordinates. -/
 @[simp]
 theorem binaryQuadraticForm_apply (a b : R) (x : Fin 2 → R) :
     binaryQuadraticForm R a b x = a * x 0 ^ 2 + x 0 * x 1 + b * x 1 ^ 2 := by
@@ -405,8 +428,8 @@ theorem binaryQuadraticForm_apply (a b : R) (x : Fin 2 → R) :
     Matrix.cons_val_zero, Matrix.cons_val_one, proj_apply, smul_eq_mul, pow_two]
   ring
 
-/-- The first coordinate axis `{x | x 1 = 0}` is totally isotropic for
-`binaryQuadraticForm R 0 b`. -/
+/-- The first coordinate axis $`\{x \mid x(1) = 0\}` is totally isotropic for
+{lean}`binaryQuadraticForm R 0 b`. -/
 theorem isTotallyIsotropic_ker_proj_one_binaryQuadraticForm (b : R) :
     (binaryQuadraticForm R 0 b).IsTotallyIsotropic
       (LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : Fin 2 ↦ R) 1)) := by
@@ -415,8 +438,8 @@ theorem isTotallyIsotropic_ker_proj_one_binaryQuadraticForm (b : R) :
   rw [LinearMap.mem_ker, LinearMap.proj_apply] at hx
   simp [hx]
 
-/-- Over a nontrivial commutative semiring, the hyperbolic plane `binaryQuadraticForm R 0 0` is not
-anisotropic, since `![1, 0]` is a nonzero isotropic vector. -/
+/-- Over a nontrivial commutative semiring, the hyperbolic plane {lean}`binaryQuadraticForm R 0 0`
+is not anisotropic, since {lean}`![1, 0]` is a nonzero isotropic vector. -/
 theorem not_anisotropic_binaryQuadraticForm_zero [Nontrivial R] :
     ¬(binaryQuadraticForm R 0 0).Anisotropic := by
   intro h
@@ -424,23 +447,24 @@ theorem not_anisotropic_binaryQuadraticForm_zero [Nontrivial R] :
   exact one_ne_zero (α := R) (by simpa using congrFun h10 0)
 
 /-- Over a nontrivial commutative semiring, an orthogonal sum with the hyperbolic plane
-`binaryQuadraticForm R 0 0` is not anisotropic. -/
+{lean}`binaryQuadraticForm R 0 0` is not anisotropic. -/
 theorem not_anisotropic_binaryQuadraticForm_zero_prod [Nontrivial R] {M : Type*}
     [AddCommMonoid M] [Module R M] (A : QuadraticForm R M) :
     ¬((binaryQuadraticForm R 0 0).prod A).Anisotropic :=
   fun h ↦ not_anisotropic_binaryQuadraticForm_zero (anisotropic_of_prod h).1
 
-/-- Over every commutative semiring, the hyperbolic plane `binaryQuadraticForm R 0 0`, with value
-`x 0 * x 1`, is isometric to Mathlib's `QuadraticForm.dualProd R R`, with value `f z` at `(f, z)`:
-the coordinate `x 0` becomes the dual vector `(· * x 0)`. -/
+/-- Over every commutative semiring, the hyperbolic plane {lean}`binaryQuadraticForm R 0 0`, with
+value $`x(0) \cdot x(1)`, is isometric to Mathlib's {lean}`QuadraticForm.dualProd R R`, with value
+$`f(z)` at $`(f, z)`: the coordinate $`x(0)` becomes the dual vector $`(\cdot \cdot x(0))`. -/
 theorem equivalent_binaryQuadraticForm_zero_dualProd :
     (binaryQuadraticForm R 0 0).Equivalent (QuadraticForm.dualProd R R) :=
   ⟨{ toLinearEquiv := (LinearEquiv.piFinTwo R fun _ ↦ R).trans
         ((LinearMap.ringLmapEquivSelf R R R).symm.prodCongr (LinearEquiv.refl R R))
      map_app' x := by simp [mul_comm] }⟩
 
-/-- For a unit `a`, the form `binaryQuadraticForm R a b` is isometric to the scalar multiple
-`a • binaryQuadraticForm R 1 (a * b)`, through the substitution `x 1 ↦ a⁻¹ * x 1`. -/
+/-- For a unit {lean}`a`, the form {lean}`binaryQuadraticForm R a b` is isometric to the scalar
+multiple {lean}`a • binaryQuadraticForm R 1 (a * b)`, through the substitution
+$`x(1) \mapsto a^{-1} \cdot x(1)`. -/
 theorem equivalent_binaryQuadraticForm_smul_one (a : Rˣ) (b : R) :
     (binaryQuadraticForm R a b).Equivalent ((a : R) • binaryQuadraticForm R 1 (a * b)) :=
   ⟨{ toLinearEquiv := LinearEquiv.piCongrRight ![LinearEquiv.refl R R,
@@ -459,22 +483,22 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- Polarization of `TauCeti.binaryQuadraticForm` over a commutative ring. -/
+/-- Polarization of {name}`TauCeti.binaryQuadraticForm` over a commutative ring. -/
 theorem polar_binaryQuadraticForm (a b : R) (x y : Fin 2 → R) :
     polar (binaryQuadraticForm R a b) x y =
       2 * (a * (x 0 * y 0) + b * (x 1 * y 1)) + (x 0 * y 1 + x 1 * y 0) := by
   simp only [polar, binaryQuadraticForm_apply, Pi.add_apply]
   ring
 
-/-- Polarization of the hyperbolic plane `binaryQuadraticForm R 0 0` in coordinates. -/
+/-- Polarization of the hyperbolic plane {lean}`binaryQuadraticForm R 0 0` in coordinates. -/
 @[simp]
 theorem polar_binaryQuadraticForm_zero (x y : Fin 2 → R) :
     polar (binaryQuadraticForm R 0 0) x y = x 0 * y 1 + x 1 * y 0 := by
   rw [polar_binaryQuadraticForm]
   ring
 
-/-- The polar bilinear form of the hyperbolic plane `binaryQuadraticForm R 0 0` is nondegenerate
-over every commutative ring. -/
+/-- The polar bilinear form of the hyperbolic plane {lean}`binaryQuadraticForm R 0 0` is
+nondegenerate over every commutative ring. -/
 theorem nondegenerate_polarBilin_binaryQuadraticForm_zero :
     (binaryQuadraticForm R 0 0).polarBilin.Nondegenerate := by
   rw [LinearMap.IsRefl.nondegenerate_iff_separatingLeft
@@ -492,8 +516,9 @@ theorem nondegenerate_polarBilin_pi_binaryQuadraticForm_zero {ι : Type*} [Finty
   QuadraticMap.nondegenerate_polarBilin_pi_iff.mpr fun _ ↦
     nondegenerate_polarBilin_binaryQuadraticForm_zero
 
-/-- Whenever `2 * a = 0` and `2 * b = 0`, the polar bilinear form of `binaryQuadraticForm R a b`
-coincides with that of the hyperbolic plane `binaryQuadraticForm R 0 0`. -/
+/-- Whenever $`2 \cdot a = 0` and $`2 \cdot b = 0`, the polar bilinear form of
+{lean}`binaryQuadraticForm R a b` coincides with that of the hyperbolic plane
+{lean}`binaryQuadraticForm R 0 0`. -/
 theorem polarBilin_binaryQuadraticForm_of_two_mul_eq_zero {a b : R}
     (ha : 2 * a = 0) (hb : 2 * b = 0) :
     (binaryQuadraticForm R a b).polarBilin = (binaryQuadraticForm R 0 0).polarBilin :=
@@ -502,16 +527,16 @@ theorem polarBilin_binaryQuadraticForm_of_two_mul_eq_zero {a b : R}
       polar_binaryQuadraticForm_zero, mul_add 2, ← mul_assoc 2 a, ← mul_assoc 2 b, ha, hb,
       zero_mul, zero_mul, add_zero, zero_add]
 
-/-- Whenever `2 * a = 0` and `2 * b = 0`, `binaryQuadraticForm R a b` has nondegenerate polar
-bilinear form. -/
+/-- Whenever $`2 \cdot a = 0` and $`2 \cdot b = 0`, {lean}`binaryQuadraticForm R a b` has
+nondegenerate polar bilinear form. -/
 theorem nondegenerate_polarBilin_binaryQuadraticForm_of_two_mul_eq_zero {a b : R}
     (ha : 2 * a = 0) (hb : 2 * b = 0) :
     (binaryQuadraticForm R a b).polarBilin.Nondegenerate := by
   rw [polarBilin_binaryQuadraticForm_of_two_mul_eq_zero ha hb]
   exact nondegenerate_polarBilin_binaryQuadraticForm_zero
 
-/-- Whenever `2 * a = 0`, the first coordinate axis `R ∙ ![1, 0]` equals its own
-`(binaryQuadraticForm R a b).polarBilin`-orthogonal complement. -/
+/-- Whenever $`2 \cdot a = 0`, the first coordinate axis $`R \cdot (1, 0)` equals its own
+{lean}`(binaryQuadraticForm R a b).polarBilin`-orthogonal complement. -/
 theorem orthogonal_polarBilin_binaryQuadraticForm_span_one_zero_of_two_mul_eq_zero {a : R} (b : R)
     (ha : 2 * a = 0) :
     LinearMap.BilinForm.orthogonal (binaryQuadraticForm R a b).polarBilin (R ∙ ![(1 : R), 0]) =
@@ -530,8 +555,9 @@ theorem orthogonal_polarBilin_binaryQuadraticForm_span_one_zero_of_two_mul_eq_ze
   · rintro ⟨c, rfl⟩ d
     simp
 
-/-- Explicit shear isometry `(x 0, x 1) ↦ (x 0, a * x 0 + x 1)` from `binaryQuadraticForm R a 0`
-to the hyperbolic plane `binaryQuadraticForm R 0 0`, valid over every commutative ring. -/
+/-- Explicit shear isometry $`(x(0), x(1)) \mapsto (x(0), a \cdot x(0) + x(1))` from
+{lean}`binaryQuadraticForm R a 0` to the hyperbolic plane {lean}`binaryQuadraticForm R 0 0`, valid
+over every commutative ring. -/
 def isometryEquivBinaryQuadraticFormLeft (a : R) :
     (binaryQuadraticForm R a 0).IsometryEquiv (binaryQuadraticForm R 0 0) where
   toFun x := ![x 0, a * x 0 + x 1]
@@ -552,20 +578,21 @@ def isometryEquivBinaryQuadraticFormLeft (a : R) :
     simp only [binaryQuadraticForm_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
 
-/-- Coordinates of `TauCeti.isometryEquivBinaryQuadraticFormLeft`. -/
+/-- Coordinates of {name}`TauCeti.isometryEquivBinaryQuadraticFormLeft`. -/
 @[simp]
 theorem isometryEquivBinaryQuadraticFormLeft_apply (a : R) (x : Fin 2 → R) :
     isometryEquivBinaryQuadraticFormLeft a x = ![x 0, a * x 0 + x 1] :=
   (rfl)
 
-/-- Coordinates of the inverse of `TauCeti.isometryEquivBinaryQuadraticFormLeft`. -/
+/-- Coordinates of the inverse of {name}`TauCeti.isometryEquivBinaryQuadraticFormLeft`. -/
 @[simp]
 theorem isometryEquivBinaryQuadraticFormLeft_symm_apply (a : R) (u : Fin 2 → R) :
     (isometryEquivBinaryQuadraticFormLeft a).symm u = ![u 0, u 1 - a * u 0] :=
   (rfl)
 
-/-- Explicit shear isometry `(x 0, x 1) ↦ (x 0 + b * x 1, x 1)` from `binaryQuadraticForm R 0 b`
-to the hyperbolic plane `binaryQuadraticForm R 0 0`, valid over every commutative ring. -/
+/-- Explicit shear isometry $`(x(0), x(1)) \mapsto (x(0) + b \cdot x(1), x(1))` from
+{lean}`binaryQuadraticForm R 0 b` to the hyperbolic plane {lean}`binaryQuadraticForm R 0 0`, valid
+over every commutative ring. -/
 def isometryEquivBinaryQuadraticFormRight (b : R) :
     (binaryQuadraticForm R 0 b).IsometryEquiv (binaryQuadraticForm R 0 0) where
   toFun x := ![x 0 + b * x 1, x 1]
@@ -586,34 +613,36 @@ def isometryEquivBinaryQuadraticFormRight (b : R) :
     simp only [binaryQuadraticForm_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
 
-/-- Coordinates of `TauCeti.isometryEquivBinaryQuadraticFormRight`. -/
+/-- Coordinates of {name}`TauCeti.isometryEquivBinaryQuadraticFormRight`. -/
 @[simp]
 theorem isometryEquivBinaryQuadraticFormRight_apply (b : R) (x : Fin 2 → R) :
     isometryEquivBinaryQuadraticFormRight b x = ![x 0 + b * x 1, x 1] :=
   (rfl)
 
-/-- Coordinates of the inverse of `TauCeti.isometryEquivBinaryQuadraticFormRight`. -/
+/-- Coordinates of the inverse of {name}`TauCeti.isometryEquivBinaryQuadraticFormRight`. -/
 @[simp]
 theorem isometryEquivBinaryQuadraticFormRight_symm_apply (b : R) (u : Fin 2 → R) :
     (isometryEquivBinaryQuadraticFormRight b).symm u = ![u 0 - b * u 1, u 1] :=
   (rfl)
 
-/-- The Gram matrix of the polar form of `binaryQuadraticForm R a b` in the standard basis of
-`Fin 2 → R` is `!![2 * a, 1; 1, 2 * b]`. -/
+/-- The Gram matrix of the polar form of {lean}`binaryQuadraticForm R a b` in the standard basis of
+{lean}`Fin 2 → R` is {lean}`!![2 * a, 1; 1, 2 * b]`. -/
 @[simp]
 theorem toMatrix₂'_polarBilin_binaryQuadraticForm (a b : R) :
     LinearMap.toMatrix₂' R (binaryQuadraticForm R a b).polarBilin = !![2 * a, 1; 1, 2 * b] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [LinearMap.toMatrix₂'_apply, polar_binaryQuadraticForm]
 
-/-- The Gram determinant of the polar form of `binaryQuadraticForm R a b` is `4 * a * b - 1`. -/
+/-- The Gram determinant of the polar form of {lean}`binaryQuadraticForm R a b` is
+$`4 \cdot a \cdot b - 1`. -/
 theorem det_toMatrix₂'_polarBilin_binaryQuadraticForm (a b : R) :
     (LinearMap.toMatrix₂' R (binaryQuadraticForm R a b).polarBilin).det = 4 * a * b - 1 := by
   rw [toMatrix₂'_polarBilin_binaryQuadraticForm, Matrix.det_fin_two_of]
   ring
 
-/-- With `2` invertible, completing the square identifies `binaryQuadraticForm R 1 c` with the
-diagonal form `⟨1, -(1 - 4 c)⟩`, through `(x 0, x 1) ↦ (x 0 + x 1 / 2, x 1 / 2)`. -/
+/-- With $`2` invertible, completing the square identifies {lean}`binaryQuadraticForm R 1 c` with
+the diagonal form $`\langle1, -(1 - 4 c)\rangle`, through
+$`(x 0, x 1) \mapsto (x 0 + x 1 / 2, x 1 / 2)`. -/
 theorem equivalent_binaryQuadraticForm_one_weightedSumSquares [Invertible (2 : R)] (c : R) :
     (binaryQuadraticForm R 1 c).Equivalent (weightedSumSquares R ![1, -(1 - 4 * c)]) :=
   ⟨{ toFun x := ![x 0 + ⅟2 * x 1, ⅟2 * x 1]
@@ -641,8 +670,8 @@ section IsDomain
 
 variable {R : Type u} [CommRing R] [IsDomain R]
 
-/-- Over an integral domain, `binaryQuadraticForm R a b` is nonsingular, that is its polar bilinear
-form is nondegenerate, if and only if `1 - 4 * a * b ≠ 0`. -/
+/-- Over an integral domain, {lean}`binaryQuadraticForm R a b` is nonsingular, that is its polar
+bilinear form is nondegenerate, if and only if $`1 - 4 \cdot a \cdot b \ne 0`. -/
 theorem nondegenerate_polarBilin_binaryQuadraticForm_iff (a b : R) :
     (binaryQuadraticForm R a b).polarBilin.Nondegenerate ↔ 1 - 4 * a * b ≠ 0 := by
   rw [← LinearMap.nondegenerate_toMatrix₂'_iff, Matrix.nondegenerate_iff_det_ne_zero,
@@ -652,8 +681,8 @@ end IsDomain
 
 section Field
 
-/-- Over a field, `binaryQuadraticForm K 1 c` is anisotropic if and only if the Artin--Schreier
-polynomial `t ^ 2 + t + c` has no root in `K`. -/
+/-- Over a field, {lean}`binaryQuadraticForm K 1 c` is anisotropic if and only if the
+Artin--Schreier polynomial $`t^2 + t + c` has no root in {lean}`K`. -/
 theorem anisotropic_binaryQuadraticForm_one_iff {K : Type u} [Field K] (c : K) :
     (binaryQuadraticForm K 1 c).Anisotropic ↔ ∀ t : K, t ^ 2 + t + c ≠ 0 := by
   refine ⟨fun h t ht ↦ ?_, fun h x hx ↦ ?_⟩
@@ -678,7 +707,7 @@ end BinaryQuadraticForm
 
 end TauCeti
 
-/-! ### Binary forms `[a, b]` as normal forms -/
+/-! ### Binary forms $`[a, b]` as normal forms -/
 
 namespace QuadraticMap
 
@@ -688,8 +717,9 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- In coordinates along a basis `e` of a rank-two free module with `polar Q (e 0) (e 1) = 1`, a
-quadratic form `Q` is the binary form `[Q (e 0), Q (e 1)]`. -/
+/-- In coordinates along a basis {lean}`e` of a rank-two free module with
+{lean}`polar Q (e 0) (e 1) = 1`, a quadratic form {lean}`Q` is the binary form
+{lean}`[Q (e 0), Q (e 1)]`. -/
 theorem basisRepr_eq_binaryQuadraticForm (Q : QuadraticForm R M) (e : Basis (Fin 2) R M)
     (he : polar Q (e 0) (e 1) = 1) :
     Q.basisRepr e = binaryQuadraticForm R (Q (e 0)) (Q (e 1)) := by
@@ -705,8 +735,8 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
 
-/-- On a plane, a quadratic form `Q` is isometric to `[Q v, Q w]` for every linearly independent
-pair `v, w` with `polar Q v w = 1`. -/
+/-- On a plane, a quadratic form {lean}`Q` is isometric to {lean}`[Q v, Q w]` for every linearly
+independent pair $`v, w` with {lean}`polar Q v w = 1`. -/
 theorem equivalent_binaryQuadraticForm_of_linearIndependent (h2 : finrank K V = 2) {v w : V}
     (hvw : LinearIndependent K ![v, w]) (h : polar Q v w = 1) :
     Q.Equivalent (binaryQuadraticForm K (Q v) (Q w)) := by
@@ -717,8 +747,8 @@ theorem equivalent_binaryQuadraticForm_of_linearIndependent (h2 : finrank K V = 
   rw [← he0, ← he1] at h ⊢
   exact basisRepr_eq_binaryQuadraticForm Q e h ▸ ⟨Q.isometryEquivBasisRepr e⟩
 
-/-- On a plane, a quadratic form `Q` is isometric to `[Q v, b]` for some `b` whenever `v` belongs to
-a linearly independent pair `v, w` with `polar Q v w ≠ 0`. -/
+/-- On a plane, a quadratic form {lean}`Q` is isometric to $`[Q(v), b]` for some $`b` whenever
+{lean}`v` belongs to a linearly independent pair $`v, w` with {lean}`polar Q v w ≠ 0`. -/
 theorem exists_equivalent_binaryQuadraticForm_of_linearIndependent (h2 : finrank K V = 2)
     {v w : V} (hvw : LinearIndependent K ![v, w]) (h : polar Q v w ≠ 0) :
     ∃ b, Q.Equivalent (binaryQuadraticForm K (Q v) b) := by
@@ -728,7 +758,7 @@ theorem exists_equivalent_binaryQuadraticForm_of_linearIndependent (h2 : finrank
   · rw [polar_smul_right, smul_eq_mul, inv_mul_cancel₀ h]
 
 /-- Over a field, every quadratic form on a plane whose polar form is nonzero is isometric to a
-binary form `[a, b]`. -/
+binary form $`[a, b]`. -/
 theorem exists_equivalent_binaryQuadraticForm (h2 : finrank K V = 2) (hQ : Q.polarBilin ≠ 0) :
     ∃ a b, Q.Equivalent (binaryQuadraticForm K a b) := by
   -- One of the independent pairs `(e 0, e 1)`, `(e 0, e 0 + e 1)`, `(e 0 + e 1, e 1)` built from
@@ -749,9 +779,9 @@ theorem exists_equivalent_binaryQuadraticForm (h2 : finrank K V = 2) (hQ : Q.pol
   obtain ⟨b, hb⟩ := exists_equivalent_binaryQuadraticForm_of_linearIndependent h2 hvw hpol
   exact ⟨Q v, b, hb⟩
 
-/-- In every characteristic, on a plane with nondegenerate polar form, every nonzero vector `v` can
-be taken as the first vector of a binary normal form: `Q` is isometric to `[Q v, b]` for some
-`b`. -/
+/-- In every characteristic, on a plane with nondegenerate polar form, every nonzero vector
+{lean}`v` can be taken as the first vector of a binary normal form: {lean}`Q` is isometric to
+$`[Q(v), b]` for some $`b`. -/
 theorem exists_equivalent_binaryQuadraticForm_of_ne_zero (h2 : finrank K V = 2)
     (hQ : Q.polarBilin.Nondegenerate) {v : V} (hv : v ≠ 0) :
     ∃ b, Q.Equivalent (binaryQuadraticForm K (Q v) b) := by
@@ -773,9 +803,9 @@ theorem exists_equivalent_binaryQuadraticForm_of_ne_zero (h2 : finrank K V = 2)
     exact right_ne_zero_of_mul hw
   · exact exists_equivalent_binaryQuadraticForm_of_linearIndependent h2 hu hvu
 
-/-- **Binary normal form from a represented value.** In every characteristic, a quadratic form on a
-plane with nondegenerate polar form that represents `a ≠ 0` is isometric to
-`binaryQuadraticForm K a b` for some `b`. -/
+/-- *Binary normal form from a represented value.* In every characteristic, a quadratic form on a
+plane with nondegenerate polar form that represents $`a \ne 0` is isometric to
+{name}`TauCeti.binaryQuadraticForm` over $`K` with coefficients $`a, b` for some $`b`. -/
 theorem exists_equivalent_binaryQuadraticForm_of_represents (h2 : finrank K V = 2)
     (hQ : Q.polarBilin.Nondegenerate) {a : K} (ha : a ≠ 0) (hQa : Q.Represents a) :
     ∃ b, Q.Equivalent (binaryQuadraticForm K a b) := by
@@ -783,7 +813,7 @@ theorem exists_equivalent_binaryQuadraticForm_of_represents (h2 : finrank K V = 
   exact exists_equivalent_binaryQuadraticForm_of_ne_zero h2 hQ fun hv ↦ ha (hv ▸ Q.map_zero)
 
 /-- In every characteristic, a plane with nondegenerate polar form is isotropic if and only if it
-is isometric to the hyperbolic plane `[0, 0]`. -/
+is isometric to the hyperbolic plane $`[0, 0]`. -/
 theorem equivalent_binaryQuadraticForm_zero_iff_not_anisotropic (h2 : finrank K V = 2)
     (hQ : Q.polarBilin.Nondegenerate) :
     Q.Equivalent (binaryQuadraticForm K 0 0) ↔ ¬Q.Anisotropic := by

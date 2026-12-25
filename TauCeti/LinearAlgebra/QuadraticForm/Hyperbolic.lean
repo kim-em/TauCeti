@@ -10,72 +10,76 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic plane
 
 The hyperbolic plane over a commutative ring in which two is invertible is the diagonal quadratic
-form `⟨1, -1⟩`. It is nondegenerate, represents every scalar, and is isometric to the `xy`-form
-`QuadraticForm.dualProd`. Over a field in which two is invertible (that is, of characteristic not
-two), every plane `⟨a, -a⟩` with `a ≠ 0` is isometric to it.
+form $`\langle1, -1\rangle`. It is nondegenerate, represents every scalar, and is isometric to the
+$`xy`-form {name}`QuadraticForm.dualProd`. Over a field in which two is invertible (that is, of
+characteristic not two), every plane $`\langle a, -a\rangle` with $`a \ne 0` is isometric to it.
 
 The main result is the hyperbolic splitting theorem: over a field of characteristic not two, every
 finite-dimensional nondegenerate isotropic quadratic form splits as the orthogonal sum of a
 hyperbolic plane and another nondegenerate form. It is the inductive step of Witt decomposition:
 iterating it splits off hyperbolic planes until the remaining part is anisotropic. The companion
 statement that such a form is universal is
-`QuadraticMap.represents_of_nondegenerate_of_not_anisotropic`, which needs no finiteness
-hypothesis and is proved directly in `TauCeti/LinearAlgebra/QuadraticForm/Representation.lean`.
+{name}`QuadraticMap.represents_of_nondegenerate_of_not_anisotropic`, which needs no finiteness
+hypothesis and is proved directly in {module}`TauCeti.LinearAlgebra.QuadraticForm.Representation`.
 
 ## Main definitions
 
-* `TauCeti.hyperbolicPlane`: the diagonal form `⟨1, -1⟩`, over a commutative ring in which two is
-  invertible.
-* `TauCeti.hyperbolicClass`: the isometry class of the hyperbolic plane.
+* {forward}`TauCeti.hyperbolicPlane`: the diagonal form $`\langle1, -1\rangle`, over a commutative
+  ring in which two is invertible.
+* {forward}`TauCeti.hyperbolicClass`: the isometry class of the hyperbolic plane.
 
 ## Main results
 
-* `TauCeti.represents_hyperbolicPlane`: the hyperbolic plane represents every scalar.
-* `TauCeti.equivalent_hyperbolicPlane_dualProd`: the hyperbolic plane is isometric to the
-  `xy`-form `QuadraticForm.dualProd`.
-* `TauCeti.equivalent_weightedSumSquares_hyperbolicPlane_of_isSquare`: a binary diagonal form
-  whose discriminant differs from that of the hyperbolic plane by a square is hyperbolic.
-* `TauCeti.equivalent_weightedSumSquares_self_neg_hyperbolicPlane`: in characteristic not two, every
-  `⟨a, -a⟩`, for `a ≠ 0`, is hyperbolic.
-* `QuadraticForm.equivalent_restrict_span_pair_hyperbolicPlane`: two isotropic vectors with polar
-  pairing one span a hyperbolic plane.
-* `QuadraticForm.linearIndependent_pair_of_polar_eq_one`,
-  `QuadraticForm.span_pair_eq_top_of_polar_eq_one`: in every characteristic, such a pair is
+* {forward}`TauCeti.represents_hyperbolicPlane`: the hyperbolic plane represents every scalar.
+* {forward}`TauCeti.equivalent_hyperbolicPlane_dualProd`: the hyperbolic plane is isometric to the
+  $`xy`-form {name}`QuadraticForm.dualProd`.
+* {forward}`TauCeti.equivalent_weightedSumSquares_hyperbolicPlane_of_isSquare`: a binary diagonal
+  form whose discriminant differs from that of the hyperbolic plane by a square is hyperbolic.
+* {forward}`TauCeti.equivalent_weightedSumSquares_self_neg_hyperbolicPlane`: in characteristic not
+  two, every $`\langle a, -a\rangle`, for $`a \ne 0`, is hyperbolic.
+* {forward}`QuadraticForm.equivalent_restrict_span_pair_hyperbolicPlane`: two isotropic vectors with
+  polar pairing one span a hyperbolic plane.
+* {forward}`QuadraticForm.linearIndependent_pair_of_polar_eq_one`,
+  {forward}`QuadraticForm.span_pair_eq_top_of_polar_eq_one`: in every characteristic, such a pair is
   linearly independent, and spans a two-dimensional space.
-* `QuadraticForm.apply_smul_add_smul_of_polar_eq_one`,
-  `QuadraticForm.polar_smul_add_smul_of_polar_eq_one`: in the basis of such a pair, the form reads
-  `x y` and its polar form `x y' + y x'`.
-* `QuadraticMap.eq_sum_polar_smul_add_polar_smul`: in any characteristic, a hyperbolic basis of
-  the polar form gives coordinates by pairing against the opposite half of the basis.
-* `QuadraticForm.equivalent_binaryQuadraticForm_zero_of_polar_eq_one`: in every characteristic,
-  a plane containing such a pair is isometric to the `xy`-plane `TauCeti.binaryQuadraticForm K 0 0`.
-* `QuadraticForm.equivalent_hyperbolicPlane_prod_restrict_orthogonal`,
-  `QuadraticMap.Nondegenerate.nondegenerate_restrict_orthogonal_span_pair`: such a pair splits a
-  finite-dimensional form as the orthogonal sum of its hyperbolic plane and the orthogonal
+* {forward}`QuadraticForm.apply_smul_add_smul_of_polar_eq_one`,
+  {forward}`QuadraticForm.polar_smul_add_smul_of_polar_eq_one`: in the basis of such a pair, the
+  form reads $`xy` and its polar form $`xy' + yx'`.
+* {forward}`QuadraticMap.eq_sum_polar_smul_add_polar_smul`: in any characteristic, a hyperbolic
+  basis of the polar form gives coordinates by pairing against the opposite half of the basis.
+* {forward}`QuadraticForm.equivalent_binaryQuadraticForm_zero_of_polar_eq_one`: in every
+  characteristic, a plane containing such a pair is isometric to the $`xy`-plane
+  {name}`TauCeti.binaryQuadraticForm` over $`K` with coefficients $`0, 0`.
+* {forward}`QuadraticForm.equivalent_hyperbolicPlane_prod_restrict_orthogonal`,
+  {forward}`QuadraticMap.Nondegenerate.nondegenerate_restrict_orthogonal_span_pair`: such a pair
+  splits a finite-dimensional form as the orthogonal sum of its hyperbolic plane and the orthogonal
   complement, which is regular when the form is.
-* `QuadraticForm.isCompl_span_pair_orthogonal_of_polar_eq_one`,
-  `QuadraticForm.equivalent_binaryQuadraticForm_zero_prod_restrict_orthogonal`: in every
+* {forward}`QuadraticForm.isCompl_span_pair_orthogonal_of_polar_eq_one`,
+  {forward}`QuadraticForm.equivalent_binaryQuadraticForm_zero_prod_restrict_orthogonal`: in every
   characteristic, the span of such a pair is complementary to its polar orthogonal complement, and
-  splits `Q` as the `xy`-plane plus that complement.
-* `QuadraticForm.finrank_orthogonal_span_pair_add_two`: the orthogonal complement of such a
+  splits $`Q` as the $`xy`-plane plus that complement.
+* {forward}`QuadraticForm.finrank_orthogonal_span_pair_add_two`: the orthogonal complement of such a
   hyperbolic plane has codimension two.
-* `TauCeti.exists_hyperbolicPlane_prod_equivalent`: in characteristic not two, every
+* {forward}`TauCeti.exists_hyperbolicPlane_prod_equivalent`: in characteristic not two, every
   finite-dimensional nondegenerate isotropic form splits off a hyperbolic plane.
-* `TauCeti.formClass_hyperbolicPlane`: the regular-form class of the hyperbolic plane is
-  `TauCeti.hyperbolicClass`.
-* `TauCeti.RegularFormClass.mk_binary_eq_hyperbolicClass_iff`: the plane `⟨a, b⟩` is hyperbolic
-  exactly when `-ab` is a square.
-* `TauCeti.RegularFormClass.mk_rankOne_add_mk_rankOne_neg`: `⟨a⟩ ⊥ ⟨-a⟩` is the hyperbolic
-  plane.
+* {forward}`TauCeti.formClass_hyperbolicPlane`: the regular-form class of the hyperbolic plane is
+  {forward}`TauCeti.hyperbolicClass`.
+* {forward}`TauCeti.RegularFormClass.mk_binary_eq_hyperbolicClass_iff`: the plane
+  $`\langle a, b\rangle` is hyperbolic exactly when $`-ab` is a square.
+* {forward}`TauCeti.RegularFormClass.mk_rankOne_add_mk_rankOne_neg`:
+  $`\langle a\rangle \bot \langle-a\rangle` is the hyperbolic plane.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §3.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §3.
 -/
 
 public section
@@ -90,11 +94,11 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- The hyperbolic plane `⟨1, -1⟩` over a commutative ring in which two is invertible.
+/-- The hyperbolic plane $`\langle1, -1\rangle` over a commutative ring in which two is invertible.
 
-The invertibility hypothesis is not used by the formula; it confines the definition to the
-setting where the diagonal form `⟨1, -1⟩` is the hyperbolic plane. In characteristic two it is
-`⟨1, 1⟩`, whose polar form vanishes identically. -/
+The invertibility hypothesis is not used by the formula; it confines the definition to the setting
+where the diagonal form $`\langle1, -1\rangle` is the hyperbolic plane. In characteristic two it is
+$`\langle1, 1\rangle`, whose polar form vanishes identically. -/
 def hyperbolicPlane (R : Type u) [CommRing R] [_i2 : Invertible (2 : R)] :
     QuadraticForm R (Fin 2 → R) :=
   weightedSumSquares R ![(1 : R), -1]
@@ -148,8 +152,8 @@ theorem represents_hyperbolicPlane [Invertible (2 : R)] (a : R) :
         a * ((2 : R) * ⅟(2 : R)) ^ 2 := by ring
     _ = a := by rw [mul_invOf_self, one_pow, mul_one]
 
-/-- When two is invertible, the hyperbolic plane is isometric to the `xy`-form
-`QuadraticForm.dualProd R R`, whose value at `(f, z)` is `f z`. -/
+/-- When two is invertible, the hyperbolic plane is isometric to the $`xy`-form
+{lean}`QuadraticForm.dualProd R R`, whose value at $`(f, z)` is $`f(z)`. -/
 theorem equivalent_hyperbolicPlane_dualProd [Invertible (2 : R)] :
     (hyperbolicPlane R).Equivalent (QuadraticForm.dualProd R R) := by
   -- The isometry is Mathlib's `QuadraticForm.toDualProd` for the square form `QuadraticMap.sq`,
@@ -203,8 +207,8 @@ theorem equivalent_weightedSumSquares_hyperbolicPlane_of_isSquare [Invertible (2
   exact equivalent_binary_of_isSquare_of_mem_unitValueSet
     (a := a) (b := b) (c := 1) (d := -1) (e := a) hdisc hsource htarget
 
-/-- Over a field in which two is invertible, every diagonal plane `⟨a, -a⟩` with `a` a unit is
-isometric to the hyperbolic plane. -/
+/-- Over a field in which two is invertible, every diagonal plane $`\langle a, -a\rangle` with
+{lean}`a` a unit is isometric to the hyperbolic plane. -/
 theorem equivalent_weightedSumSquares_self_neg_hyperbolicPlane [Invertible (2 : K)] (a : Kˣ) :
     (weightedSumSquares K ![(a : K), -(a : K)]).Equivalent (hyperbolicPlane K) := by
   have hdisc : IsSquare (a * (-a) * ((1 : Kˣ) * (-1))) := by
@@ -219,7 +223,7 @@ section HyperbolicClass
 
 variable [Invertible (2 : K)]
 
-/-- The diagonal presentation `⟨1, -1⟩` presents the hyperbolic plane. -/
+/-- The diagonal presentation $`\langle1, -1\rangle` presents the hyperbolic plane. -/
 @[simp]
 theorem presentedForm_one_neg_one :
     presentedForm (⟨2, ![1, -1]⟩ : RegularFormPresentation K) = hyperbolicPlane K := by
@@ -229,10 +233,11 @@ theorem presentedForm_one_neg_one :
     neg_mul]
   ring
 
-/-- The isometry class of the hyperbolic plane `⟨1, -1⟩`.
+/-- The isometry class of the hyperbolic plane $`\langle1, -1\rangle`.
 
-As with `TauCeti.hyperbolicPlane`, the invertibility hypothesis is not used by the formula; it
-confines the definition to characteristic not two, where `⟨1, -1⟩` is the hyperbolic plane. -/
+As with {name}`TauCeti.hyperbolicPlane`, the invertibility hypothesis is not used by the formula; it
+confines the definition to characteristic not two, where $`\langle1, -1\rangle` is the hyperbolic
+plane. -/
 public def hyperbolicClass (K : Type u) [Field K] [_i2 : Invertible (2 : K)] :
     RegularFormClass K :=
   Quotient.mk (regularFormSetoid K) ⟨2, ![1, -1]⟩
@@ -246,7 +251,7 @@ theorem hyperbolicClass_def :
 theorem rank_hyperbolicClass : RegularFormClass.rank (hyperbolicClass K) = 2 := by
   rw [hyperbolicClass_def, RegularFormClass.rank_mk]
 
-/-- The sum of `m` hyperbolic classes has rank `2 * m`. -/
+/-- The sum of {lean}`m` hyperbolic classes has rank $`2 \cdot m`. -/
 theorem rank_nsmul_hyperbolicClass (m : ℕ) :
     RegularFormClass.rank (m • hyperbolicClass K) = 2 * m := by
   rw [RegularFormClass.rank_nsmul, rank_hyperbolicClass, mul_comm]
@@ -260,8 +265,8 @@ theorem formClass_hyperbolicPlane :
   rw [presentedForm_one_neg_one]
   exact QuadraticMap.Equivalent.refl _
 
-/-- **Hyperbolicity of a diagonal plane.** The class of `⟨a, b⟩` is the hyperbolic class exactly
-when `-ab` is a square. -/
+/-- *Hyperbolicity of a diagonal plane.* The class of $`\langle a, b\rangle` is the hyperbolic class
+exactly when $`-ab` is a square. -/
 @[simp]
 theorem RegularFormClass.mk_binary_eq_hyperbolicClass_iff (a b : Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩ = hyperbolicClass K ↔ IsSquare (-(a * b)) := by
@@ -272,7 +277,8 @@ theorem RegularFormClass.mk_binary_eq_hyperbolicClass_iff (a b : Kˣ) :
     equivalent_weightedSumSquares_hyperbolicPlane_of_isSquare⟩
   exact (equivalent_weightedSumSquares_hyperbolicPlane_of_isSquare ⟨1, by simp⟩).symm
 
-/-- The orthogonal sum of the lines `⟨a⟩` and `⟨-a⟩` is the hyperbolic plane. -/
+/-- The orthogonal sum of the lines $`\langle a\rangle` and $`\langle-a\rangle` is the hyperbolic
+plane. -/
 theorem RegularFormClass.mk_rankOne_add_mk_rankOne_neg (a : Kˣ) :
     Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ +
       Quotient.mk (regularFormSetoid K) ⟨1, fun _ => -a⟩ = hyperbolicClass K := by
@@ -342,15 +348,15 @@ private theorem range_hyperbolicPairMap [Invertible (2 : K)] (x y : V) :
       simp only [hyperbolicPairMap, LinearMap.coe_mk, AddHom.coe_mk, sub_self, sub_neg_eq_add,
         add_neg_cancel, invOf_two_add_invOf_two, zero_smul, one_smul, add_zero, zero_add]
 
-/-- Two isotropic vectors `x, y` with `polar Q x y = 1` span a hyperbolic plane. -/
+/-- Two isotropic vectors $`x, y` with {lean}`polar Q x y = 1` span a hyperbolic plane. -/
 theorem _root_.QuadraticForm.equivalent_restrict_span_pair_hyperbolicPlane [Invertible (2 : K)]
     (Q : QuadraticForm K V) {x y : V} (hxQ : Q x = 0) (hyQ : Q y = 0) (hxy : polar Q x y = 1) :
     (Q.restrict (Submodule.span K {x, y})).Equivalent (hyperbolicPlane K) := by
   rw [← range_hyperbolicPairMap]
   exact ⟨(hyperbolicPairIsometryEquiv Q x y hxQ hyQ hxy).symm⟩
 
-/-- **A hyperbolic pair is linearly independent**: isotropic vectors `e, f` with
-`polar Q e f = 1` are linearly independent, over any commutative ring. -/
+/-- *A hyperbolic pair is linearly independent*: isotropic vectors $`e, f` with
+{lean}`polar Q e f = 1` are linearly independent, over any commutative ring. -/
 theorem _root_.QuadraticForm.linearIndependent_pair_of_polar_eq_one {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {Q : QuadraticForm R M} {e f : M} (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) : LinearIndependent R ![e, f] :=
@@ -358,8 +364,8 @@ theorem _root_.QuadraticForm.linearIndependent_pair_of_polar_eq_one {R M : Type*
     ⟨by simpa [polar_comm Q f e, hf, hef] using congrArg (polar Q f) hst,
       by simpa [he, hef] using congrArg (polar Q e) hst⟩
 
-/-- In the basis of a hyperbolic pair `e, f`, the form reads `Q (x e + y f) = x y`, over any
-commutative ring. -/
+/-- In the basis of a hyperbolic pair $`e, f`, the form reads {lean}`Q (x • e + y • f) = x * y`,
+over any commutative ring. -/
 theorem _root_.QuadraticForm.apply_smul_add_smul_of_polar_eq_one {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {Q : QuadraticForm R M} {e f : M} (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) (x y : R) :
@@ -367,8 +373,9 @@ theorem _root_.QuadraticForm.apply_smul_add_smul_of_polar_eq_one {R M : Type*} [
   simp [QuadraticMap.map_add, QuadraticMap.map_smul, polar_smul_left, polar_smul_right, he, hf,
     hef, mul_comm y x]
 
-/-- In the basis of a hyperbolic pair `e, f`, the polar form reads
-`polar Q (x e + y f) (x' e + y' f) = x y' + y x'`, over any commutative ring. -/
+/-- In the basis of a hyperbolic pair $`e, f`, the polar form reads
+$`\operatorname{polar}(Q, x(e) + y(f), x'(e) + y'(f)) = x(y') + y(x')`, over any commutative ring.
+-/
 theorem _root_.QuadraticForm.polar_smul_add_smul_of_polar_eq_one {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {Q : QuadraticForm R M} {e f : M} (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) (x y x' y' : R) :
@@ -379,7 +386,7 @@ theorem _root_.QuadraticForm.polar_smul_add_smul_of_polar_eq_one {R M : Type*} [
 
 /-- In a finite-dimensional space, a full set of hyperbolic pairs for the polar form
 gives coordinates by pairing against the opposite half. This works in any characteristic.
-In characteristic two the vectors need not be isotropic for `Q`. -/
+In characteristic two the vectors need not be isotropic for {lean}`Q`. -/
 theorem _root_.QuadraticMap.eq_sum_polar_smul_add_polar_smul {ι : Type*}
     [Fintype ι] [DecidableEq ι] [FiniteDimensional K V] {Q : QuadraticForm K V} {x y : ι → V}
     (hxy : ∀ i j, polar Q (x i) (y j) = if i = j then 1 else 0)
@@ -399,8 +406,8 @@ theorem _root_.QuadraticMap.eq_sum_polar_smul_add_polar_smul {ι : Type*}
   simp only [polarBilin_apply_apply] at h
   rwa [Fintype.sum_sum_type, ← Finset.sum_add_distrib] at h
 
-/-- **A hyperbolic pair spans a plane**: on a two-dimensional space, isotropic vectors `e, f`
-with `polar Q e f = 1` span the whole space, in every characteristic. -/
+/-- *A hyperbolic pair spans a plane*: on a two-dimensional space, isotropic vectors $`e, f`
+with {lean}`polar Q e f = 1` span the whole space, in every characteristic. -/
 theorem _root_.QuadraticForm.span_pair_eq_top_of_polar_eq_one {Q : QuadraticForm K V}
     (hV : Module.finrank K V = 2) {e f : V} (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) : Submodule.span K {e, f} = ⊤ := by
@@ -408,10 +415,10 @@ theorem _root_.QuadraticForm.span_pair_eq_top_of_polar_eq_one {Q : QuadraticForm
   exact LinearIndependent.span_eq_top_of_card_eq_finrank
     (QuadraticForm.linearIndependent_pair_of_polar_eq_one he hf hef) (by simp [hV])
 
-/-- **The hyperbolic pairs of a plane.** On a two-dimensional space containing a hyperbolic pair
-`e, f`, in every characteristic, every hyperbolic pair `e', f'` (isotropic vectors with
-`polar Q e' f' = 1`) is `a e, a⁻¹ f` or `a f, a⁻¹ e` for a unit `a`: the only isotropic lines
-are those of `e` and of `f`. -/
+/-- *The hyperbolic pairs of a plane.* On a two-dimensional space containing a hyperbolic pair
+$`e, f`, in every characteristic, every hyperbolic pair $`e', f'` (isotropic vectors with
+{lean}`polar Q e' f' = 1`) is $`a e, a^{-1} f` or $`a f, a^{-1} e` for a unit $`a`: the only
+isotropic lines are those of {lean}`e` and of {lean}`f`. -/
 theorem _root_.QuadraticForm.exists_eq_smul_of_polar_eq_one {Q : QuadraticForm K V}
     (hV : Module.finrank K V = 2) {e f e' f' : V} (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (he' : Q e' = 0) (hf' : Q f' = 0) (hef' : polar Q e' f' = 1) :
@@ -438,9 +445,9 @@ theorem _root_.QuadraticForm.exists_eq_smul_of_polar_eq_one {Q : QuadraticForm K
     simp only [zero_mul, add_zero] at hef'
     simp [eq_inv_of_mul_eq_one_right hef']
 
-/-- A plane containing a hyperbolic pair `w, f` (isotropic vectors with polar pairing one) is
-isometric to the `xy`-plane `(K², xy)`: in the basis `w, f` the form reads `xy`. Unlike
-`QuadraticForm.equivalent_restrict_span_pair_hyperbolicPlane`, this holds in every
+/-- A plane containing a hyperbolic pair $`w, f` (isotropic vectors with polar pairing one) is
+isometric to the $`xy`-plane $`(K^2, xy)`: in the basis $`w, f` the form reads $`xy`. Unlike
+{name}`QuadraticForm.equivalent_restrict_span_pair_hyperbolicPlane`, this holds in every
 characteristic. -/
 theorem _root_.QuadraticForm.equivalent_binaryQuadraticForm_zero_of_polar_eq_one
     (Q : QuadraticForm K V) (hV : Module.finrank K V = 2) {w f : V} (hw : Q w = 0)
@@ -454,8 +461,8 @@ theorem _root_.QuadraticForm.equivalent_binaryQuadraticForm_zero_of_polar_eq_one
       polar_smul_left, polar_smul_right, hw, hf, hwf, binaryQuadraticForm_apply, mul_comm]
   exact ⟨hb ▸ Q.isometryEquivBasisRepr _⟩
 
-/-- Two isotropic vectors `x, y` with `polar Q x y = 1` split `Q` as the orthogonal sum of the
-hyperbolic plane they span and its orthogonal complement. -/
+/-- Two isotropic vectors $`x, y` with {lean}`polar Q x y = 1` split {lean}`Q` as the orthogonal sum
+of the hyperbolic plane they span and its orthogonal complement. -/
 theorem _root_.QuadraticForm.equivalent_hyperbolicPlane_prod_restrict_orthogonal
     [Invertible (2 : K)] (Q : QuadraticForm K V) {x y : V}
     (hxQ : Q x = 0) (hyQ : Q y = 0) (hxy : polar Q x y = 1) :
@@ -471,9 +478,10 @@ theorem _root_.QuadraticForm.equivalent_hyperbolicPlane_prod_restrict_orthogonal
     ⟨(QuadraticMap.IsometryEquiv.prodRestrictOrthogonal Q W hcomp).symm⟩
     (QuadraticMap.Equivalent.prod ⟨eH⟩ (QuadraticMap.Equivalent.refl _))
 
-/-- The span of a hyperbolic pair `e, f` (isotropic vectors with `polar Q e f = 1`) is
+/-- The span of a hyperbolic pair $`e, f` (isotropic vectors with {lean}`polar Q e f = 1`) is
 complementary to its polar orthogonal complement, in every characteristic and with no hypothesis on
-`Q`. The component of `u` in the span is `polar Q u f • e + polar Q u e • f`. -/
+{lean}`Q`. The component of $`u` in the span is
+$`\operatorname{polar}(Q, u, f) \cdot e + \operatorname{polar}(Q, u, e) \cdot f`. -/
 theorem _root_.QuadraticForm.isCompl_span_pair_orthogonal_of_polar_eq_one {R M : Type*}
     [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M} {e f : M} (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) :
@@ -493,10 +501,10 @@ theorem _root_.QuadraticForm.isCompl_span_pair_orthogonal_of_polar_eq_one {R M :
     simp [polar_sub_right, polar_add_right, polar_smul_right, polar_self, he, hf, hef, hfe,
       polar_comm Q u]
 
-/-- A hyperbolic pair `e, f` splits `Q` as the orthogonal sum of the hyperbolic plane `[0, 0]`,
-spanned by `e` and `f`, and the polar orthogonal complement of their span. Unlike
-`QuadraticForm.equivalent_hyperbolicPlane_prod_restrict_orthogonal`, this holds in every
-characteristic and with no hypothesis on `Q`. -/
+/-- A hyperbolic pair $`e, f` splits {lean}`Q` as the orthogonal sum of the hyperbolic plane
+$`[0, 0]`, spanned by {lean}`e` and {lean}`f`, and the polar orthogonal complement of their span.
+Unlike {name}`QuadraticForm.equivalent_hyperbolicPlane_prod_restrict_orthogonal`, this holds in
+every characteristic and with no hypothesis on {lean}`Q`. -/
 theorem _root_.QuadraticForm.equivalent_binaryQuadraticForm_zero_prod_restrict_orthogonal
     {Q : QuadraticForm K V} {e f : V} (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) :
     Q.Equivalent ((binaryQuadraticForm K 0 0).prod
@@ -515,8 +523,8 @@ theorem _root_.QuadraticForm.equivalent_binaryQuadraticForm_zero_prod_restrict_o
       (QuadraticForm.isCompl_span_pair_orthogonal_of_polar_eq_one he hf hef)).symm⟩
     (hH.prod (QuadraticMap.Equivalent.refl _))
 
-/-- The orthogonal complement of the hyperbolic plane spanned by isotropic vectors `x, y` with
-`polar Q x y = 1` has codimension two. -/
+/-- The orthogonal complement of the hyperbolic plane spanned by isotropic vectors $`x, y` with
+{lean}`polar Q x y = 1` has codimension two. -/
 theorem _root_.QuadraticForm.finrank_orthogonal_span_pair_add_two [Invertible (2 : K)]
     [FiniteDimensional K V] (Q : QuadraticForm K V) {x y : V}
     (hxQ : Q x = 0) (hyQ : Q y = 0) (hxy : polar Q x y = 1) :
@@ -527,7 +535,7 @@ theorem _root_.QuadraticForm.finrank_orthogonal_span_pair_add_two [Invertible (2
   rw [e.toLinearEquiv.finrank_eq, Module.finrank_prod, Module.finrank_fin_fun, add_comm]
 
 /-- In a regular quadratic space, the orthogonal complement of the hyperbolic
-plane spanned by isotropic vectors `x, y` with `polar Q x y = 1` is regular. -/
+plane spanned by isotropic vectors $`x, y` with {lean}`polar Q x y = 1` is regular. -/
 theorem _root_.QuadraticMap.Nondegenerate.nondegenerate_restrict_orthogonal_span_pair
     [Invertible (2 : K)] {Q : QuadraticForm K V} (hQ : Q.Nondegenerate)
     {x y : V} (hxQ : Q x = 0) (hyQ : Q y = 0) (hxy : polar Q x y = 1) :

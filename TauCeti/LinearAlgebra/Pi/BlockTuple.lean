@@ -11,45 +11,51 @@ public import Mathlib.Order.CompleteLattice.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block tuples and the telescoping decomposition of a tuple
 
-For `j : ℕ` and `a b : M`, the *block tuple* of `(a, b)` at `j` is the tuple in `Fin n → M` whose
-coordinate `i` (counted from `0`) is `a` for `i < j` and `b` for `j ≤ i`. These tuples organise the
-additive characters of the diagonal torus of `GL_n(K)`, for a local field `K`: identifying such a
-character with the tuple `(ψ_i)` of additive characters of `Kˣ` with `ψ(t) = ∑ ψ_i(t_i)`, the block
-tuple of `(a, b)` at `1 ≤ j ≤ n - 1` is the character `t ↦ a (t_1 ⋯ t_j) + b (t_{j+1} ⋯ t_n)`
-pulled back from the two block determinants of the Levi subgroup of the maximal standard parabolic
-`P_j`, and the constant tuple `a` is `a ∘ det`.
+For $`j : \mathbb{N}` and $`a, b : M`, the _block tuple_ of $`(a, b)` at $`j` is the tuple in
+{forward_lean}`Fin n → M` whose coordinate $`i` (counted from $`0`) is $`a` for $`i < j` and $`b`
+for $`j \le i`. These tuples organise the additive characters of the diagonal torus of
+$`\operatorname{GL}_n(K)`, for a local field $`K`: identifying such a character with the tuple
+$`(\psi_i)` of additive characters of $`K^x` with $`\psi(t) = \sum_i \psi_i(t_i)`, the block tuple
+of $`(a, b)` at $`1 \le j \le n - 1` is the character
+$`t \mapsto a (t_1 \cdots t_j) + b (t_{j+1} \cdots t_n)` pulled back from the two block determinants
+of the Levi subgroup of the maximal standard parabolic $`P_j`, and the constant tuple $`a` is
+$`a \circ \det`.
 
-The main result is the telescoping identity: every tuple `v : Fin (m + 1) → M` is the constant
-tuple at its last coordinate plus the sum over `j < m` of the block tuples of
-`(v j - v (j + 1), 0)` at `j + 1`. Consequently the constant tuples and the block tuples at
-`0 < j < n` span `Fin n → M`. For `2 ≤ n` and nontrivial `M` this sum is never direct, because
-every constant tuple is a block tuple.
+The main result is the telescoping identity: every tuple $`v : \operatorname{Fin}(m + 1) \to M` is
+the constant tuple at its last coordinate plus the sum over $`j < m` of the block tuples of
+$`(v(j) - v(j + 1), 0)` at $`j + 1`. Consequently the constant tuples and the block tuples at
+$`0 < j < n` span {forward_lean}`Fin n → M`. For $`2 \le n` and nontrivial $`M` this sum is never
+direct, because every constant tuple is a block tuple.
 
 ## Main definitions
 
-* `TauCeti.blockTuple R M n j`: the linear map `M × M →ₗ[R] Fin n → M` sending `(a, b)` to its
-  block tuple at `j`.
+* {forward}`TauCeti.blockTuple` applied to $`R`, $`M`, $`n`, $`j`: the linear map from $`M \times M`
+  to $`\operatorname{Fin}(n) \to M` over $`R` sending $`(a, b)` to its block tuple at $`j`.
 
 ## Main results
 
-* `TauCeti.blockTuple_injective`, `TauCeti.finrank_range_blockTuple`: for `0 < j < n` the block
-  tuples at `j` form a copy of `M × M`.
-* `TauCeti.range_const_le_range_blockTuple`: every constant tuple is a block tuple at every `j`.
-* `TauCeti.const_add_sum_blockTuple`: the telescoping decomposition of a tuple.
-* `TauCeti.range_const_sup_iSup_range_blockTuple`: the constant tuples and the block tuples at
-  `0 < j < n` span `Fin n → M`.
-* `TauCeti.not_iSupIndep_range_const_blockTuple`: for `2 ≤ n` and nontrivial `M` this sum is not
-  direct.
+* {forward}`TauCeti.blockTuple_injective`, {forward}`TauCeti.finrank_range_blockTuple`: for
+  $`0 < j < n` the block tuples at $`j` form a copy of $`M \times M`.
+* {forward}`TauCeti.range_const_le_range_blockTuple`: every constant tuple is a block tuple at every
+  $`j`.
+* {forward}`TauCeti.const_add_sum_blockTuple`: the telescoping decomposition of a tuple.
+* {forward}`TauCeti.range_const_sup_iSup_range_blockTuple`: the constant tuples and the block tuples
+  at $`0 < j < n` span {forward_lean}`Fin n → M`.
+* {forward}`TauCeti.not_iSupIndep_range_const_blockTuple`: for $`2 \le n` and nontrivial $`M` this
+  sum is not direct.
 
 ## References
 
-* Y. Ding, *p-adic Hodge parameters in the crystabelline representations of `GL_n`*,
+* Y. Ding, _p-adic Hodge parameters in the crystabelline representations of $`\operatorname{GL}_n`_,
   Publ. Math. IHÉS 142 (2025); proof of Theorem 3.21. The direct-sum decomposition (3.43) stated
-  there is false for `n ≥ 2`; only the spanning proved here is used in that proof.
+  there is false for $`n \ge 2`; only the spanning proved here is used in that proof.
 -/
 
 public section
@@ -62,55 +68,56 @@ section Semiring
 
 variable (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- The block tuple map at `j`: it sends `(a, b)` to the tuple in `Fin n → M` whose coordinate `i`
-is `a` for `i < j` and `b` for `j ≤ i`. -/
+/-- The block tuple map at {lean}`j`: it sends $`(a, b)` to the tuple in {lean}`Fin n → M` whose
+coordinate $`i` is $`a` for $`i < j` and $`b` for $`j \le i`. -/
 def blockTuple (n j : ℕ) : M × M →ₗ[R] Fin n → M :=
   LinearMap.pi fun i ↦ if (i : ℕ) < j then LinearMap.fst R M M else LinearMap.snd R M M
 
 variable {R M} {n j : ℕ}
 
-/-- Coordinate `i` of the block tuple of `(a, b)` at `j` is `a` if `i < j` and `b` otherwise. -/
+/-- Coordinate {lean}`i` of the block tuple of $`(a, b)` at {lean}`j` is $`a` if $`i < j` and $`b`
+otherwise. -/
 @[simp]
 theorem blockTuple_apply (p : M × M) (i : Fin n) :
     blockTuple R M n j p i = if (i : ℕ) < j then p.1 else p.2 := by
   simp only [blockTuple, LinearMap.pi_apply]
   split_ifs <;> rfl
 
-/-- Coordinates before `j` of a block tuple at `j` carry its first entry. -/
+/-- Coordinates before {lean}`j` of a block tuple at {lean}`j` carry its first entry. -/
 theorem blockTuple_apply_of_lt (p : M × M) {i : Fin n} (hi : (i : ℕ) < j) :
     blockTuple R M n j p i = p.1 := by
   simp [hi]
 
-/-- Coordinates from `j` on of a block tuple at `j` carry its second entry. -/
+/-- Coordinates from {lean}`j` on of a block tuple at {lean}`j` carry its second entry. -/
 theorem blockTuple_apply_of_le (p : M × M) {i : Fin n} (hi : j ≤ (i : ℕ)) :
     blockTuple R M n j p i = p.2 := by
   simp [hi.not_gt]
 
-/-- At `j = 0` the block tuple of `(a, b)` is the constant tuple `b`. -/
+/-- At $`j = 0` the block tuple of $`(a, b)` is the constant tuple $`b`. -/
 theorem blockTuple_zero (p : M × M) : blockTuple R M n 0 p = Function.const _ p.2 := by
   ext i
   simp
 
-/-- At `j ≥ n` the block tuple of `(a, b)` is the constant tuple `a`. -/
+/-- At $`j \ge n` the block tuple of $`(a, b)` is the constant tuple $`a`. -/
 theorem blockTuple_of_le (hj : n ≤ j) (p : M × M) :
     blockTuple R M n j p = Function.const _ p.1 := by
   ext i
   simp [i.isLt.trans_le hj]
 
-/-- The block tuple of `(a, a)` is the constant tuple `a`. -/
+/-- The block tuple of $`(a, a)` is the constant tuple {lean}`a`. -/
 @[simp]
 theorem blockTuple_self (a : M) : blockTuple R M n j (a, a) = Function.const _ a := by
   ext i
   simp
 
-/-- Every constant tuple is a block tuple at every `j`. -/
+/-- Every constant tuple is a block tuple at every {lean}`j`. -/
 theorem range_const_le_range_blockTuple :
     LinearMap.range (LinearMap.const : M →ₗ[R] Fin n → M) ≤
       LinearMap.range (blockTuple R M n j) := by
   rintro _ ⟨a, rfl⟩
   exact ⟨(a, a), by simp⟩
 
-/-- For `0 < j < n` the block tuple at `j` determines both of its entries. -/
+/-- For $`0 < j < n` the block tuple at {lean}`j` determines both of its entries. -/
 theorem blockTuple_injective (hj₀ : 0 < j) (hjn : j < n) :
     Function.Injective (blockTuple R M n j) := by
   intro p q h
@@ -119,7 +126,8 @@ theorem blockTuple_injective (hj₀ : 0 < j) (hjn : j < n) :
   simp only [blockTuple_apply, hj₀, ite_true, lt_irrefl, ite_false] at h₁ h₂
   exact Prod.ext h₁ h₂
 
-/-- For `0 < j < n` the block tuples at `j` form a submodule of twice the dimension of `M`. -/
+/-- For $`0 < j < n` the block tuples at {lean}`j` form a submodule of twice the dimension of
+{lean}`M`. -/
 theorem finrank_range_blockTuple [StrongRankCondition R] [Module.Free R M]
     (hj₀ : 0 < j) (hjn : j < n) :
     finrank R (LinearMap.range (blockTuple R M n j)) = 2 * finrank R M := by
@@ -130,8 +138,8 @@ theorem finrank_range_blockTuple [StrongRankCondition R] [Module.Free R M]
       finrank_of_not_finite fun h ↦ hM (.of_surjective (LinearMap.fst R M M) Prod.fst_surjective)]
 
 variable (R) in
-/-- For `2 ≤ n` and nontrivial `M`, the constant tuples and the block tuples at the `0 < j < n` are
-not independent: the constant tuples lie in every space of block tuples. -/
+/-- For $`2 \le n` and nontrivial {lean}`M`, the constant tuples and the block tuples at the
+$`0 < j < n` are not independent: the constant tuples lie in every space of block tuples. -/
 theorem not_iSupIndep_range_const_blockTuple [Nontrivial M] {n : ℕ} (hn : 2 ≤ n) :
     ¬ iSupIndep fun o : Option (Set.Ioo 0 n) ↦ o.elim
       (LinearMap.range (LinearMap.const : M →ₗ[R] Fin n → M))
@@ -152,8 +160,8 @@ section AddCommGroup
 
 variable (R : Type*) {M : Type*} [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- The telescoping decomposition of a tuple: `v` is the constant tuple at its last coordinate plus,
-for each `j < m`, the block tuple of `(v j - v (j + 1), 0)` at `j + 1`. -/
+/-- The telescoping decomposition of a tuple: {lean}`v` is the constant tuple at its last coordinate
+plus, for each $`j < m`, the block tuple of $`(v(j) - v(j + 1), 0)` at $`j + 1`. -/
 theorem const_add_sum_blockTuple {m : ℕ} (v : Fin (m + 1) → M) :
     Function.const _ (v (Fin.last m)) +
         ∑ j : Fin m, blockTuple R M (m + 1) (j + 1) (v j.castSucc - v j.succ, 0) = v := by
@@ -169,7 +177,7 @@ theorem const_add_sum_blockTuple {m : ℕ} (v : Fin (m + 1) → M) :
   simp only [neg_sub_neg] at this
   rw [this, add_sub_cancel]
 
-/-- The constant tuples and the block tuples at `0 < j < n` span `Fin n → M`. -/
+/-- The constant tuples and the block tuples at $`0 < j < n` span {lean}`Fin n → M`. -/
 theorem range_const_sup_iSup_range_blockTuple (n : ℕ) :
     LinearMap.range (LinearMap.const : M →ₗ[R] Fin n → M) ⊔
         ⨆ j ∈ Set.Ioo 0 n, LinearMap.range (blockTuple R M n j) = ⊤ := by

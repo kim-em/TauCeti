@@ -8,49 +8,60 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Signature
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.FundamentalIdeal
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.TotallyIsotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signature on Witt rings over ordered fields
 
-The integer signature, the positive index minus the negative index, defines a ring homomorphism
-from the Witt ring of an ordered field to `ℤ`. The hyperbolic plane has signature zero, while the
-positive and negative unit lines have signatures `1` and `-1`. Over a real closed field, every
+The integer signature, the positive index minus the negative index, defines a ring homomorphism from
+the Witt ring of an ordered field to $`\mathbb{Z}`. The hyperbolic plane has signature zero, while
+the positive and negative unit lines have signatures $`1` and $`-1`. Over a real closed field, every
 line is isometric to one of these unit lines, so every Witt class is an integer multiple of the
 positive unit line.
 
-The signature extends first to the Witt-Grothendieck ring and then descends through the
-hyperbolic ideal. For an ordered real closed field, the resulting ring equivalence has integer cast
-as its inverse.
-In particular, two regular forms over such a field have the same Witt class exactly when their
-integer signatures agree, and two regular forms of the same rank are isometric exactly when their
-integer signatures agree. Taking `K = ℝ` gives the real Witt ring; the real closed instance is
-available in `Mathlib.FieldTheory.IsRealClosed.Real`.
+The signature extends first to the Witt-Grothendieck ring and then descends through the hyperbolic
+ideal. For an ordered real closed field, the resulting ring equivalence has integer cast as its
+inverse. In particular, two regular forms over such a field have the same Witt class exactly when
+their integer signatures agree, and two regular forms of the same rank are isometric exactly when
+their integer signatures agree. Taking $`K = \mathbb{R}` gives the real Witt ring; the real closed
+instance is available in {module -checked}`Mathlib.FieldTheory.IsRealClosed.Real`.
 
 ## Main definitions and results
 
-* `WittGrothendieckRing.signature`: the signature of a virtual form over an ordered field.
-* `WittRing.signature`: the integer signature on Witt classes over an ordered field.
-* `WittRing.equivInt`: the signature isomorphism `W(K) ≃+* ℤ` for ordered real closed fields.
-* `WittRing.signature_wittClass`: computes the signature from a regular-form class.
-* `WittRing.intCast_signature`: reconstructs a Witt class from its signature.
-* `wittClass_eq_iff_signature_eq`: Witt classes over ordered real closed fields are determined by
-  the signature.
-* `RegularFormClass.eq_iff_rank_eq_and_signature_eq`: Sylvester's law of inertia for isometry
-  classes over ordered real closed fields.
-* `QuadraticForm.exists_isTotallyIsotropic_iff_sigPos_eq_sigNeg`: over an ordered real closed
-  field, a nondegenerate form has a totally isotropic subspace of half its dimension exactly when
-  its two indices of inertia agree. The forward direction,
-  `QuadraticForm.sigPos_eq_sigNeg_of_isTotallyIsotropic`, holds over any ordered field.
-* `WittRing.dimMod2_eq_intCast_signature` and `mem_fundamentalIdeal_iff_even_signature`: over any
-  ordered field, dimension modulo two agrees with signature modulo two.
-* `WittRing.signature_oneFoldPfisterClass`: over any ordered field, the signature of a one-fold
-  Pfister class `⟨⟨a⟩⟩` is `0` for `a > 0` and `2` for `a < 0`.
-* `mem_fundamentalIdeal_pow_iff_dvd_signature`: over an ordered real closed field, `I(K)^n`
-  consists of the Witt classes whose signature is divisible by `2^n`.
+* {forward (full := TauCeti.WittGrothendieckRing.signature)}`WittGrothendieckRing.signature`: the
+  signature of a virtual form over an ordered field.
+* {forward (full := TauCeti.WittRing.signature)}`WittRing.signature`: the integer signature on Witt
+  classes over an ordered field.
+* {forward (full := TauCeti.WittRing.equivInt)}`WittRing.equivInt`: the signature isomorphism
+  $`W(K) \simeq_{+*} \mathbb{Z}` for ordered real closed fields.
+* {forward (full := TauCeti.WittRing.signature_wittClass)}`WittRing.signature_wittClass`: computes
+  the signature from a regular-form class.
+* {forward (full := TauCeti.WittRing.intCast_signature)}`WittRing.intCast_signature`: reconstructs a
+  Witt class from its signature.
+* {forward (full := TauCeti.wittClass_eq_iff_signature_eq)}`wittClass_eq_iff_signature_eq`: Witt
+  classes over ordered real closed fields are determined by the signature.
+* {forward (full := TauCeti.RegularFormClass.eq_iff_rank_eq_and_signature_eq)}`RegularFormClass.eq_iff_rank_eq_and_signature_eq`:
+  Sylvester's law of inertia for isometry classes over ordered real closed fields.
+* {forward}`QuadraticForm.exists_isTotallyIsotropic_iff_sigPos_eq_sigNeg`: over an ordered real
+  closed field, a nondegenerate form has a totally isotropic subspace of half its dimension exactly
+  when its two indices of inertia agree. The forward direction,
+  {forward}`QuadraticForm.sigPos_eq_sigNeg_of_isTotallyIsotropic`, holds over any ordered field.
+* {forward (full := TauCeti.WittRing.dimMod2_eq_intCast_signature)}`WittRing.dimMod2_eq_intCast_signature`
+  and
+  {forward (full := TauCeti.mem_fundamentalIdeal_iff_even_signature)}`mem_fundamentalIdeal_iff_even_signature`:
+  over any ordered field, dimension modulo two agrees with signature modulo two.
+* {forward (full := TauCeti.WittRing.signature_oneFoldPfisterClass)}`WittRing.signature_oneFoldPfisterClass`:
+  over any ordered field, the signature of a one-fold Pfister class
+  $`\langle\langle a\rangle\rangle` is $`0` for $`a > 0` and $`2` for $`a < 0`.
+* {forward (full := TauCeti.mem_fundamentalIdeal_pow_iff_dvd_signature)}`mem_fundamentalIdeal_pow_iff_dvd_signature`:
+  over an ordered real closed field, $`I(K)^n` consists of the Witt classes whose signature is
+  divisible by $`2^n`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter II, §3.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter II, §3.
 -/
 
 public section
@@ -97,14 +108,14 @@ theorem WittRing.signature_wittClass (x : RegularFormClass K) :
     signature (wittClass x) = RegularFormClass.signature x := by
   rw [wittClass_apply, signature_mk, WittGrothendieckRing.signature_toWittGrothendieck]
 
-/-- The signature of a numeral `(ofNat(n) : WittRing K)` (`n ≥ 2`) is `n`. -/
+/-- The signature of a numeral {lean}`(ofNat(n) : WittRing K)` ($`n \ge 2`) is {lean}`n`. -/
 @[simp]
 theorem WittRing.signature_ofNat (n : ℕ) [n.AtLeastTwo] :
     signature (ofNat(n) : WittRing K) = ofNat(n) :=
   map_ofNat signature n
 
 /-- Over any ordered field, the dimension modulo two of a Witt class equals its integer signature
-modulo two, since `p + q` and `p - q` have the same parity. -/
+modulo two, since $`p + q` and $`p - q` have the same parity. -/
 theorem WittRing.dimMod2_eq_intCast_signature (x : WittRing K) :
     dimMod2 x = (signature x : ZMod 2) := by
   obtain ⟨q, rfl⟩ := wittClass_surjective x
@@ -120,7 +131,8 @@ theorem mem_fundamentalIdeal_iff_even_signature {x : WittRing K} :
   rw [mem_fundamentalIdeal_iff, WittRing.dimMod2_eq_intCast_signature,
     ZMod.intCast_zmod_eq_zero_iff_dvd, Nat.cast_ofNat, even_iff_two_dvd]
 
-/-- Over any ordered field, membership in `I(K)^n` forces `2^n` to divide the integer signature. -/
+/-- Over any ordered field, membership in $`I(K)^n` forces $`2^n` to divide the integer signature.
+-/
 theorem dvd_signature_of_mem_fundamentalIdeal_pow {x : WittRing K} {n : ℕ}
     (hx : x ∈ fundamentalIdeal K ^ n) : (2 ^ n : ℤ) ∣ WittRing.signature x := by
   induction n generalizing x with
@@ -138,8 +150,9 @@ theorem dvd_signature_of_mem_fundamentalIdeal_pow {x : WittRing K} {n : ℕ}
       rw [map_add]
       exact dvd_add ha hb
 
-/-- Over any ordered field, the signature of a one-fold Pfister class `⟨⟨a⟩⟩ = ⟨1, -a⟩` is `0` when
-`a > 0` and `2` when `a < 0`. -/
+/-- Over any ordered field, the signature of a one-fold Pfister class
+$`\langle\langle a\rangle\rangle = \langle1, -a\rangle` is $`0` when $`a > 0` and $`2` when
+$`a < 0`. -/
 @[simp]
 theorem WittRing.signature_oneFoldPfisterClass (a : Kˣ) :
     signature (oneFoldPfisterClass a) = if 0 < (a : K) then 0 else 2 := by
@@ -172,8 +185,8 @@ theorem WittRing.intCast_signature (x : WittRing K) : (signature x : WittRing K)
       simp
 
 /-- The Witt ring of an ordered real closed field is isomorphic to the integers by its signature.
-Its inverse is integer cast, as characterized by Mathlib's `eq_intCast`;
-`simp` simplifies inverse applications to integer casts. -/
+Its inverse is integer cast, as characterized by Mathlib's {name}`eq_intCast`;
+{tactic}`simp` simplifies inverse applications to integer casts. -/
 noncomputable def WittRing.equivInt : WittRing K ≃+* ℤ :=
   RingEquiv.ofBijective signature ⟨
     Function.LeftInverse.injective intCast_signature,
@@ -184,14 +197,14 @@ noncomputable def WittRing.equivInt : WittRing K ≃+* ℤ :=
 theorem WittRing.equivInt_apply (x : WittRing K) : equivInt x = signature x :=
   RingEquiv.ofBijective_apply _ _ x
 
-/-- **Witt classes over a real closed field.** Over an ordered real closed field, two regular-form
+/-- *Witt classes over a real closed field.* Over an ordered real closed field, two regular-form
 classes have the same Witt class exactly when their signatures agree. -/
 theorem wittClass_eq_iff_signature_eq {x y : RegularFormClass K} :
     wittClass x = wittClass y ↔ RegularFormClass.signature x = RegularFormClass.signature y := by
   rw [← WittRing.equivInt.injective.eq_iff]
   simp [WittRing.equivInt_apply]
 
-/-- **Sylvester's law of inertia for isometry classes.** Over an ordered real closed field, two
+/-- *Sylvester's law of inertia for isometry classes.* Over an ordered real closed field, two
 regular-form classes are equal exactly when they have the same rank and the same signature. -/
 theorem RegularFormClass.eq_iff_rank_eq_and_signature_eq {x y : RegularFormClass K} :
     x = y ↔ x.rank = y.rank ∧ signature x = signature y := by
@@ -206,8 +219,8 @@ theorem RegularFormClass.eq_iff_rank_eq_and_signature_eq {x y : RegularFormClass
   subst hab
   exact add_left_cancel h
 
-/-- **Powers of the fundamental ideal over an ordered real closed field.** A Witt class lies in
-`I(K)^n` if and only if its integer signature is divisible by `2^n`. -/
+/-- *Powers of the fundamental ideal over an ordered real closed field.* A Witt class lies in
+$`I(K)^n` if and only if its integer signature is divisible by $`2^n`. -/
 theorem mem_fundamentalIdeal_pow_iff_dvd_signature {x : WittRing K} (n : ℕ) :
     x ∈ fundamentalIdeal K ^ n ↔ (2 ^ n : ℤ) ∣ WittRing.signature x := by
   refine ⟨dvd_signature_of_mem_fundamentalIdeal_pow, fun ⟨k, hk⟩ => ?_⟩
@@ -237,7 +250,7 @@ theorem sigPos_eq_sigNeg_of_isTotallyIsotropic (hQ : Q.Nondegenerate) {W : Submo
     RegularFormClass.signature_hyperbolicClass, smul_zero] at this
   omega
 
-/-- **Sylvester's law and totally isotropic subspaces.** Over an ordered real closed field, a
+/-- *Sylvester's law and totally isotropic subspaces.* Over an ordered real closed field, a
 nondegenerate form has a totally isotropic subspace of half its dimension exactly when its
 positive and negative indices of inertia agree. -/
 theorem exists_isTotallyIsotropic_iff_sigPos_eq_sigNeg [IsRealClosed K] (hQ : Q.Nondegenerate) :

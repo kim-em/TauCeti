@@ -7,14 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Nilpotent.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent endomorphisms and quotients
 
-An endomorphism that is nilpotent on an invariant submodule `p` and induces a nilpotent
-endomorphism of the quotient by `p` is nilpotent
-(`Submodule.isNilpotent_of_isNilpotent_restrict_of_isNilpotent_mapQ`). This is the converse
-direction of Mathlib's `Module.End.IsNilpotent.mapQ`, which passes nilpotence to the quotient.
+An endomorphism that is nilpotent on an invariant submodule $`p` and induces a nilpotent
+endomorphism of the quotient by $`p` is nilpotent
+({forward}`Submodule.isNilpotent_of_isNilpotent_restrict_of_isNilpotent_mapQ`). This is the converse
+direction of Mathlib's
+{name (scope := "Mathlib.RingTheory.Nilpotent.Lemmas")}`Module.End.IsNilpotent.mapQ`, which passes
+nilpotence to the quotient.
 -/
 
 public section

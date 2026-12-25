@@ -9,26 +9,30 @@ public import Mathlib.FieldTheory.IsRealClosed.Real
 public import TauCeti.FieldTheory.SquareClassGroup.Real
 public import TauCeti.LinearAlgebra.QuadraticForm.Real
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of a regular real quadratic form
 
-Over any ordered real closed field the discriminant of a regular form `Q` is `sigNeg Q • [-1]`,
-where `sigNeg Q` is its negative index of inertia (`QuadraticForm.discr_formClass_eq_sigNeg_nsmul`
-in `TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Signature`). Over `ℝ` the square class of
-`-1` has order `2`, so the discriminant of a regular real form is trivial precisely when `sigNeg Q`
-is even.
+Over any ordered real closed field the discriminant of a regular form $`Q` is
+$`\operatorname{sigNeg}(Q) \cdot [-1]`, where $`\operatorname{sigNeg}(Q)` is its negative index of
+inertia ({name}`QuadraticForm.discr_formClass_eq_sigNeg_nsmul` in
+{module}`TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Signature`). Over $`\mathbb{R}` the
+square class of $`-1` has order $`2`, so the discriminant of a regular real form is trivial
+precisely when $`\operatorname{sigNeg}(Q)` is even.
 
 ## Main results
 
-* `QuadraticForm.discr_formClass_eq_zero_iff_even_sigNeg`: the discriminant of a regular real form
-  is trivial exactly when `sigNeg Q` is even.
-* `TauCeti.discr_formClass_realSignatureForm`: the normal form of signature `(p, q)` has
-  discriminant `q • [-1]`.
+* {forward}`QuadraticForm.discr_formClass_eq_zero_iff_even_sigNeg`: the discriminant of a regular
+  real form is trivial exactly when $`\operatorname{sigNeg}(Q)` is even.
+* {forward}`TauCeti.discr_formClass_realSignatureForm`: the normal form of signature $`(p, q)` has
+  discriminant $`q \cdot [-1]`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §3.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §3.
 -/
 
 public section
@@ -51,7 +55,8 @@ end QuadraticForm
 
 namespace TauCeti
 
-/-- The normal form `p⟨1⟩ ⊥ q⟨-1⟩` of signature `(p, q)` has discriminant `q • [-1]`. -/
+/-- The normal form $`p\langle1\rangle \bot q\langle-1\rangle` of signature $`(p, q)` has
+discriminant $`q \cdot [-1]`. -/
 @[simp]
 theorem discr_formClass_realSignatureForm (p q : ℕ) :
     RegularFormClass.discr

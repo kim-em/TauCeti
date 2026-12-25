@@ -10,48 +10,55 @@ public import TauCeti.GroupTheory.Perm.Inversion
 public import TauCeti.LinearAlgebra.Orientation.Basis
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of finitely many linear orientations
 
-Let `E 0, …, E (k - 1)` be finite free modules of ranks `n 0, …, n (k - 1)` with orientations
-`o i`. The product orientation `Orientation.pi o` of `∀ i, E i` lists the factors in the order of
-`Fin k`: on product bases it is the orientation of the basis that lists a basis of `E 0`, then
-one of `E 1`, and so on (`Orientation.pi_basis_orientation`). It is the `k`-factor version of
-`Orientation.prod`, and it is built in the same way, from relative basis signs and the
-determinants of product bases, so that zero-dimensional factors keep both of their orientations.
+Let $`E 0, \ldots, E (k - 1)` be finite free modules of ranks $`n 0, \ldots, n (k - 1)` with
+orientations $`o(i)`. The product orientation {forward_lean}`Orientation.pi o` of
+$`\forall i, E(i)` lists the factors in the order of {forward_lean}`Fin k`: on product bases it
+is the orientation of the basis that lists a basis of $`E(0)`, then one of $`E(1)`, and so on
+({forward}`Orientation.pi_basis_orientation`). It is the $`k`-factor version of
+{name (scope := "TauCeti.LinearAlgebra.Orientation.Prod")}`Orientation.prod`, and it is built in the
+same way, from relative basis signs and the determinants of product bases, so that zero-dimensional
+factors keep both of their orientations.
 
 Listing the factors in another order changes the product orientation by a sign. For a permutation
-`σ` of `Fin k`, the product orientation of `E (σ 0), …, E (σ (k - 1))`, transported to `∀ i, E i`
-along `LinearEquiv.piCongrLeft`, is `(-1) ^ N` times the product orientation of
-`E 0, …, E (k - 1)`, where `N` is the sum of `n (σ i) * n (σ j)` over the pairs `i < j` whose
-order `σ` reverses (`Orientation.map_piCongrLeft_pi`). The sign is that of the permutation
-`Equiv.Perm.blockPerm σ n` of the listed basis vectors, which moves blocks of basis vectors past
-each other.
+$`\sigma` of {forward_lean}`Fin k`, the product orientation of
+$`E (\sigma 0), \ldots, E (\sigma (k - 1))`, transported to $`\forall i, E(i)` along
+{name}`LinearEquiv.piCongrLeft`, is $`(-1)^N` times the product orientation of
+$`E 0, \ldots, E (k - 1)`, where $`N` is the sum of $`n(\sigma(i)) \cdot n(\sigma(j))` over the
+pairs $`i < j` whose order $`\sigma` reverses ({forward}`Orientation.map_piCongrLeft_pi`). The sign
+is that of the permutation {forward_lean}`Equiv.Perm.blockPerm σ n` of the listed basis vectors,
+which moves blocks of basis vectors past each other.
 
-In particular, when every factor has even dimension the product orientation does not depend on
-the order of the factors (`Orientation.map_piCongrLeft_pi_of_even`). This is the permutation law
-for orientations assembled from even-dimensional pieces, such as complex vector spaces with their
-complex orientations or the real tangent spaces of a four-manifold. For instance, an orientation
-built from one such piece for each of `k` labelled point constraints, as in the count of
-pseudoholomorphic curves through `k` points of a symplectic four-manifold, does not depend on how
-the points are labelled.
+In particular, when every factor has even dimension the product orientation does not depend on the
+order of the factors ({forward}`Orientation.map_piCongrLeft_pi_of_even`). This is the permutation
+law for orientations assembled from even-dimensional pieces, such as complex vector spaces with
+their complex orientations or the real tangent spaces of a four-manifold. For instance, an
+orientation built from one such piece for each of $`k` labelled point constraints, as in the count
+of pseudoholomorphic curves through $`k` points of a symplectic four-manifold, does not depend on
+how the points are labelled.
 
 ## Main definitions
 
-* `Orientation.pi o hn`: the product orientation of `∀ i, E i`, indexed by `Fin (∑ i, n i)`.
+* {forward_lean}`Orientation.pi o hn`: the product orientation of $`\forall i, E(i)`, indexed by
+  $`\operatorname{Fin}(\sum_i n(i))`.
 
 ## Main results
 
-* `Orientation.pi_eq_rayOfNeZero` and `Orientation.pi_eq_units_smul`: the product orientation
-  computed in arbitrary factor bases, using their relative signs.
-* `Orientation.pi_basis_orientation`: the product of basis orientations is the orientation of
-  the ordered product basis.
-* `Orientation.pi_update_neg`: reversing one factor reverses the product orientation.
-* `Orientation.map_piCongrLeft_pi`: reordering the factors multiplies the product orientation by
-  the sign of the block permutation.
-* `Orientation.map_piCongrLeft_pi_of_even`: for even-dimensional factors, reordering them does not
-  change the product orientation.
+* {forward}`Orientation.pi_eq_rayOfNeZero` and {forward}`Orientation.pi_eq_units_smul`: the product
+  orientation computed in arbitrary factor bases, using their relative signs.
+* {forward}`Orientation.pi_basis_orientation`: the product of basis orientations is the orientation
+  of the ordered product basis.
+* {forward}`Orientation.pi_update_neg`: reversing one factor reverses the product orientation.
+* {forward}`Orientation.map_piCongrLeft_pi`: reordering the factors multiplies the product
+  orientation by the sign of the block permutation.
+* {forward}`Orientation.map_piCongrLeft_pi_of_even`: for even-dimensional factors, reordering them
+  does not change the product orientation.
 -/
 
 public section
@@ -93,8 +100,8 @@ private theorem piOfBases_eq (o : ∀ i, Orientation R (E i) (Fin (n i)))
 
 variable [∀ i, Module.Free R (E i)] [∀ i, Module.Finite R (E i)]
 
-/-- The product orientation of `∀ i, E i`, listing the factors `E 0, …, E (k - 1)` in this order.
-Both orientations of each factor are retained, including in dimension zero. -/
+/-- The product orientation of {lean}`∀ i, E i`, listing the factors $`E 0, \ldots, E (k - 1)` in
+this order. Both orientations of each factor are retained, including in dimension zero. -/
 def pi (o : ∀ i, Orientation R (E i) (Fin (n i))) (hn : ∀ i, finrank R (E i) = n i) :
     Orientation R (∀ i, E i) (Fin (∑ i, n i)) :=
   piOfBases o fun i ↦ Module.finBasisOfFinrankEq R (E i) (hn i)
@@ -143,11 +150,11 @@ theorem pi_update_neg (o : ∀ i, Orientation R (E i) (Fin (n i)))
     rw [hu, neg_neg, map_one, one_smul, hm, Module.Ray.neg_units_smul, one_smul]
     exact (neg_neg ((Pi.basis b).reindex finSigmaFinEquiv).orientation).symm
 
-/-- **Reordering the factors of a product orientation.** For a permutation `σ` of `Fin k`, the
-product orientation of `E (σ 0), …, E (σ (k - 1))`, transported to `∀ i, E i`, is the product
-orientation of `E 0, …, E (k - 1)` multiplied by `(-1) ^ N`, where `N` is the sum of
-`n (σ i) * n (σ j)` over the pairs `i < j` whose order `σ` reverses. The index types are identified
-through `∑ i, n (σ i) = ∑ i, n i`. -/
+/-- *Reordering the factors of a product orientation.* For a permutation {lean}`σ` of {lean}`Fin k`,
+the product orientation of $`E (\sigma 0), \ldots, E (\sigma (k - 1))`, transported to
+{lean}`∀ i, E i`, is the product orientation of $`E 0, \ldots, E (k - 1)` multiplied by $`(-1)^N`,
+where $`N` is the sum of $`n(\sigma(i)) \cdot n(\sigma(j))` over the pairs $`i < j` whose order
+{lean}`σ` reverses. The index types are identified through {lean}`∑ i, n (σ i) = ∑ i, n i`. -/
 theorem map_piCongrLeft_pi (o : ∀ i, Orientation R (E i) (Fin (n i)))
     (hn : ∀ i, finrank R (E i) = n i) (σ : Equiv.Perm (Fin k)) :
     Orientation.map (Fin (∑ i, n (σ i))) (LinearEquiv.piCongrLeft R E σ)
@@ -186,10 +193,10 @@ theorem map_piCongrLeft_pi (o : ∀ i, Orientation R (E i) (Fin (n i)))
   · simp [hu, Module.Ray.neg_units_smul, Orientation.map_neg, Orientation.reindex_neg, key,
       Module.Ray.units_smul_neg]
 
-/-- **Reordering factors of even dimension.** If every factor has even dimension, the product
+/-- *Reordering factors of even dimension.* If every factor has even dimension, the product
 orientation does not depend on the order in which the factors are listed: for every permutation
-`σ` of `Fin k`, the product orientation of `E (σ 0), …, E (σ (k - 1))`, transported to
-`∀ i, E i`, is the product orientation of `E 0, …, E (k - 1)`. -/
+{lean}`σ` of {lean}`Fin k`, the product orientation of $`E (\sigma 0), \ldots, E (\sigma (k - 1))`,
+transported to {lean}`∀ i, E i`, is the product orientation of $`E 0, \ldots, E (k - 1)`. -/
 theorem map_piCongrLeft_pi_of_even (o : ∀ i, Orientation R (E i) (Fin (n i)))
     (hn : ∀ i, finrank R (E i) = n i) (σ : Equiv.Perm (Fin k)) (hev : ∀ i, Even (n i)) :
     Orientation.map (Fin (∑ i, n (σ i))) (LinearEquiv.piCongrLeft R E σ)

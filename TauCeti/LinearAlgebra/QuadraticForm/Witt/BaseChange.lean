@@ -9,47 +9,53 @@ public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Clifford
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.FundamentalIdeal
 public import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Witt theory
 
 Scalar extension preserves the hyperbolic class, so the Witt index cannot decrease under a field
-extension.  It is unchanged when the anisotropic part remains anisotropic after base change.
-That hypothesis cannot be dropped: a diagonal plane `⟨a, b⟩` with `-ab` a square in `L` but not in
-`K` is anisotropic over `K` and hyperbolic over `L`, so its anisotropic part does not commute with
-base change.
-It also induces ring homomorphisms on Witt-Grothendieck and Witt rings that preserve dimension
-modulo two and every power of the fundamental ideal, and that push the signed discriminant and the
-Clifford invariant of a Witt class forward to the extension field.
+extension. It is unchanged when the anisotropic part remains anisotropic after base change. That
+hypothesis cannot be dropped: a diagonal plane $`\langle a, b\rangle` with $`-ab` a square in $`L`
+but not in $`K` is anisotropic over $`K` and hyperbolic over $`L`, so its anisotropic part does not
+commute with base change. It also induces ring homomorphisms on Witt-Grothendieck and Witt rings
+that preserve dimension modulo two and every power of the fundamental ideal, and that push the
+signed discriminant and the Clifford invariant of a Witt class forward to the extension field.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.baseChange_wittDecomposition`: base change of the Witt decomposition.
-* `TauCeti.RegularFormClass.wittIndex_le_wittIndex_baseChange`: the Witt index cannot decrease.
-* `TauCeti.RegularFormClass.wittIndex_baseChange_eq_iff`: the index is unchanged exactly when the
-  extended anisotropic part is anisotropic.
-* `TauCeti.RegularFormClass.anisotropicPart_baseChange_eq_iff`: the anisotropic part commutes
-  with base change exactly when the extended anisotropic part is anisotropic.
-* `TauCeti.RegularFormClass.anisotropicPart_baseChange_mk_binary_ne`: the anisotropic part of a
-  plane that becomes hyperbolic does not commute with base change.
-* `QuadraticForm.wittIndex_le_wittIndex_baseChange`: the corresponding inequality for a regular
+* {forward}`TauCeti.RegularFormClass.baseChange_wittDecomposition`: base change of the Witt
+  decomposition.
+* {forward}`TauCeti.RegularFormClass.wittIndex_le_wittIndex_baseChange`: the Witt index cannot
+  decrease.
+* {forward}`TauCeti.RegularFormClass.wittIndex_baseChange_eq_iff`: the index is unchanged exactly
+  when the extended anisotropic part is anisotropic.
+* {forward}`TauCeti.RegularFormClass.anisotropicPart_baseChange_eq_iff`: the anisotropic part
+  commutes with base change exactly when the extended anisotropic part is anisotropic.
+* {forward}`TauCeti.RegularFormClass.anisotropicPart_baseChange_mk_binary_ne`: the anisotropic part
+  of a plane that becomes hyperbolic does not commute with base change.
+* {forward}`QuadraticForm.wittIndex_le_wittIndex_baseChange`: the corresponding inequality for a
+  regular quadratic form.
+* {forward}`QuadraticForm.wittIndex_baseChange_eq_iff`: the corresponding equivalence for a regular
   quadratic form.
-* `QuadraticForm.wittIndex_baseChange_eq_iff`: the corresponding equivalence for a regular
-  quadratic form.
-* `TauCeti.WittGrothendieckRing.baseChange` and `TauCeti.WittRing.baseChange`: scalar extension
-  as ring homomorphisms, with identity and tower laws.
-* `TauCeti.WittRing.baseChange_mk`: compatibility with the Witt-ring quotient map.
-* `TauCeti.WittRing.baseChange_oneFoldPfisterClass`: compatibility with one-fold Pfister classes.
-* `TauCeti.WittRing.map_fundamentalIdeal_pow_le`: compatibility with the fundamental ideal
+* {forward}`TauCeti.WittGrothendieckRing.baseChange` and {forward}`TauCeti.WittRing.baseChange`:
+  scalar extension as ring homomorphisms, with identity and tower laws.
+* {forward}`TauCeti.WittRing.baseChange_mk`: compatibility with the Witt-ring quotient map.
+* {forward}`TauCeti.WittRing.baseChange_oneFoldPfisterClass`: compatibility with one-fold Pfister
+  classes.
+* {forward}`TauCeti.WittRing.map_fundamentalIdeal_pow_le`: compatibility with the fundamental ideal
   filtration.
-* `TauCeti.WittRing.signedDiscr_baseChange` and `TauCeti.WittRing.cliffordInvariant_baseChange`:
-  compatibility with the signed discriminant and the Clifford invariant.
+* {forward}`TauCeti.WittRing.signedDiscr_baseChange` and
+  {forward}`TauCeti.WittRing.cliffordInvariant_baseChange`: compatibility with the signed
+  discriminant and the Clifford invariant.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §4.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §1.
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
 -/
 
 public section
@@ -134,11 +140,11 @@ theorem RegularFormClass.anisotropicPart_baseChange_eq_iff (c : RegularFormClass
       (Invertible.map (algebraMap K L) 2).copy 2 (map_ofNat _ _).symm := Subsingleton.elim _ _
   exact c.anisotropicPart_baseChange
 
-/-- **The anisotropic part does not commute with base change in general.** If `-ab` is not a
-square in `K` but becomes one in `L`, the extension of the anisotropic plane `⟨a, b⟩` is
-hyperbolic: its anisotropic part is zero, while the extension of the anisotropic part of `⟨a, b⟩`
-is a plane. The anisotropy hypothesis of `TauCeti.RegularFormClass.anisotropicPart_baseChange` is
-therefore needed. -/
+/-- *The anisotropic part does not commute with base change in general.* If $`-ab` is not a square
+in {lean}`K` but becomes one in {lean}`L`, the extension of the anisotropic plane
+$`\langle a, b\rangle` is hyperbolic: its anisotropic part is zero, while the extension of the
+anisotropic part of $`\langle a, b\rangle` is a plane. The anisotropy hypothesis of
+{name}`TauCeti.RegularFormClass.anisotropicPart_baseChange` is therefore needed. -/
 theorem RegularFormClass.anisotropicPart_baseChange_mk_binary_ne {a b : Kˣ}
     (hK : ¬IsSquare (-(a * b)))
     (hL : IsSquare (-(algebraMap K L (a * b)))) :

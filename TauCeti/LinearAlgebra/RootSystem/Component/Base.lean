@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Component.Pairing
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 import TauCeti.Algebra.Group.Submonoid.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible components from a base
@@ -31,32 +34,32 @@ Heights and positivity of roots of the component are the same for both bases.
 
 ## Main definitions
 
-* `RootPairing.Base.componentEquiv`: the bijection from diagram components to irreducible
+* {forward}`RootPairing.Base.componentEquiv`: the bijection from diagram components to irreducible
   components.
-* `RootPairing.Base.componentBase`: the base of the component pairing formed by the simple roots in
-  the component.
+* {forward}`RootPairing.Base.componentBase`: the base of the component pairing formed by the simple
+  roots in the component.
 
 ## Main results
 
-* `RootPairing.Base.diagramGraph_cartanMatrix_eq_comap`: the diagram is the non-orthogonality graph
-  on the simple roots.
-* `RootPairing.Base.reachable_nonorthogonalGraph_iff`: two simple roots are in the same irreducible
-  component exactly when they are in the same diagram component.
-* `RootPairing.Base.span_root_image_supp_eq_componentSpace`,
-  `RootPairing.Base.span_coroot_image_supp_eq_corootComponentSpace`: the span of the simple roots of
-  a diagram component is a component space, and likewise for coroots.
-* `RootPairing.Base.span_root_image_supp_eq_span_root_image_supp`: the component spaces obtained
-  from two bases agree.
-* `RootPairing.Base.cartanMatrixIn_componentBase`: the Cartan matrix of the base of a component is
-  the corresponding block of the Cartan matrix of the whole base.
-* `RootPairing.Base.mem_closure_root_componentBase_iff`,
-  `RootPairing.Base.height_componentBase`: the base of a component has the positive cone and the
-  heights cut out by the whole base.
+* {forward}`RootPairing.Base.diagramGraph_cartanMatrix_eq_comap`: the diagram is the
+  non-orthogonality graph on the simple roots.
+* {forward}`RootPairing.Base.reachable_nonorthogonalGraph_iff`: two simple roots are in the same
+  irreducible component exactly when they are in the same diagram component.
+* {forward}`RootPairing.Base.span_root_image_supp_eq_componentSpace`,
+  {forward}`RootPairing.Base.span_coroot_image_supp_eq_corootComponentSpace`: the span of the simple
+  roots of a diagram component is a component space, and likewise for coroots.
+* {forward}`RootPairing.Base.span_root_image_supp_eq_span_root_image_supp`: the component spaces
+  obtained from two bases agree.
+* {forward}`RootPairing.Base.cartanMatrixIn_componentBase`: the Cartan matrix of the base of a
+  component is the corresponding block of the Cartan matrix of the whole base.
+* {forward}`RootPairing.Base.mem_closure_root_componentBase_iff`,
+  {forward}`RootPairing.Base.height_componentBase`: the base of a component has the positive cone
+  and the heights cut out by the whole base.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press (2017), Appendix C, C.23 and C.55.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §1, no. 2.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press (2017), Appendix C, C.23 and C.55.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §1, no. 2.
 -/
 
 public section
@@ -94,7 +97,7 @@ private theorem coroot_mem_corootSpanOf (i : b.support) :
 
 variable [IsDomain R] [CharZero R]
 
-/-- **The Dynkin diagram of a base is the non-orthogonality graph on its simple roots.** -/
+/-- *The Dynkin diagram of a base is the non-orthogonality graph on its simple roots.* -/
 theorem diagramGraph_cartanMatrix_eq_comap :
     diagramGraph b.cartanMatrix = P.nonorthogonalGraph.comap (↑) := by
   ext i j
@@ -168,7 +171,7 @@ private theorem attachedTo_of_reachable
     · have hzero := b.apply_eq_zero_of_mem_of_mem hCD hk.1 hD.2
       exact absurd ⟨hzero, P.pairing_eq_zero_iff'.mp hzero⟩ (P.nonorthogonalGraph_adj.mp hadj).2
 
-/-- **Every irreducible component contains a simple root.** -/
+/-- *Every irreducible component contains a simple root.* -/
 theorem exists_mem_support_componentOf_eq (k : ι) :
     ∃ j ∈ b.support, P.componentOf j = P.componentOf k := by
   refine b.induction_reflect k (p := fun k ↦ ∃ j ∈ b.support, P.componentOf j = P.componentOf k)
@@ -176,8 +179,8 @@ theorem exists_mem_support_componentOf_eq (k : ι) :
     (fun i hi ↦ ⟨i, hi, rfl⟩)
     fun i j ⟨s, hs, h⟩ _ ↦ ⟨s, hs, h.trans (componentOf_reflectionPerm j i).symm⟩
 
-/-- **Two simple roots are in the same irreducible component exactly when they are in the same
-component of the Dynkin diagram.** -/
+/-- *Two simple roots are in the same irreducible component exactly when they are in the same
+component of the Dynkin diagram.* -/
 theorem reachable_nonorthogonalGraph_iff {i j : b.support} :
     P.nonorthogonalGraph.Reachable i j ↔ (diagramGraph b.cartanMatrix).Reachable i j := by
   constructor
@@ -188,7 +191,7 @@ theorem reachable_nonorthogonalGraph_iff {i j : b.support} :
   · refine fun h ↦ h.map (G' := P.nonorthogonalGraph) ⟨Subtype.val, fun {i j} hij ↦ ?_⟩
     rwa [diagramGraph_cartanMatrix_eq_comap, SimpleGraph.comap_adj] at hij
 
-/-- **The components of the Dynkin diagram of a base are the irreducible components**, by sending
+/-- *The components of the Dynkin diagram of a base are the irreducible components*, by sending
 a diagram component to the irreducible component of its simple roots. -/
 noncomputable def componentEquiv :
     (diagramGraph b.cartanMatrix).ConnectedComponent ≃ P.Component :=
@@ -211,7 +214,8 @@ theorem componentEquiv_connectedComponentMk (i : b.support) :
     b.componentEquiv ((diagramGraph b.cartanMatrix).connectedComponentMk i) = P.componentOf i :=
   (rfl)
 
-/-- The simple roots of `b` in the diagram component corresponding to `C` are those in `C`. -/
+/-- The simple roots of {lean}`b` in the diagram component corresponding to {lean}`C` are those in
+{lean}`C`. -/
 theorem mem_supp_componentEquiv_symm (C : P.Component) {i : b.support} :
     i ∈ (b.componentEquiv.symm C).supp ↔ (i : ι) ∈ C.supp := by
   rw [SimpleGraph.ConnectedComponent.mem_supp_iff, Equiv.eq_symm_apply,
@@ -231,7 +235,7 @@ private theorem attachedTo_iff {C : (diagramGraph b.cartanMatrix).ConnectedCompo
   · rintro rfl
     exact hk
 
-/-- **The span of the simple roots in a diagram component is the component space** of the
+/-- *The span of the simple roots in a diagram component is the component space* of the
 corresponding irreducible component. -/
 theorem span_root_image_supp_eq_componentSpace
     (C : (diagramGraph b.cartanMatrix).ConnectedComponent) :
@@ -261,7 +265,7 @@ theorem span_coroot_image_supp_eq_corootComponentSpace
     rintro _ ⟨k, hk, rfl⟩
     exact (b.attachedTo_iff.mpr hk).2
 
-/-- **The decomposition is independent of the base.** A diagram component of a base and the
+/-- *The decomposition is independent of the base.* A diagram component of a base and the
 diagram component of another base with the same irreducible component have the same span of simple
 roots. -/
 theorem span_root_image_supp_eq_span_root_image_supp (b' : P.Base)
@@ -278,8 +282,8 @@ section ComponentPairing
 variable {ι K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   {P : RootPairing ι K M N} [Finite ι] [P.IsRootSystem] (b : P.Base) (C : P.Component)
 
-/-- The **base of the component pairing** of `C` cut out by a base `b`: its simple roots are the
-simple roots of `b` lying in `C`. -/
+/-- The *base of the component pairing* of {lean}`C` cut out by a base {lean}`b`: its simple roots
+are the simple roots of {lean}`b` lying in {lean}`C`. -/
 noncomputable def componentBase : (P.componentPairing C).Base where
   support := b.support.preimage (↑) Subtype.val_injective.injOn
   linearIndepOn_root := by
@@ -314,14 +318,14 @@ theorem support_componentBase :
     (b.componentBase C).support = b.support.preimage (↑) Subtype.val_injective.injOn := by
   simp [componentBase]
 
-/-- The simple roots of the component base are the simple roots of `b` in `C`. -/
+/-- The simple roots of the component base are the simple roots of {lean}`b` in {lean}`C`. -/
 @[simp]
 theorem mem_support_componentBase {i : C.supp} :
     i ∈ (b.componentBase C).support ↔ (i : ι) ∈ b.support := by
   simp [support_componentBase]
 
-/-- **The positive cone of the component base**: a vector of the component space of `C` is a sum
-of simple roots of the component base exactly when it is a sum of simple roots of `b`. -/
+/-- *The positive cone of the component base*: a vector of the component space of {lean}`C` is a sum
+of simple roots of the component base exactly when it is a sum of simple roots of {lean}`b`. -/
 theorem mem_closure_root_componentBase_iff {x : P.componentSpace C} :
     x ∈ AddSubmonoid.closure ((P.componentPairing C).root '' (b.componentBase C).support) ↔
       (x : M) ∈ AddSubmonoid.closure (P.root '' b.support) := by
@@ -330,8 +334,8 @@ theorem mem_closure_root_componentBase_iff {x : P.componentSpace C} :
   exact ⟨fun h ↦ AddSubmonoid.closure_mono (Set.image_mono Set.inter_subset_left) h,
     fun h ↦ mem_closure_root_inter_supp h x.property⟩
 
-/-- A vector of the coroot space of `C` is a sum of simple coroots of the component base exactly
-when it is a sum of simple coroots of `b`. -/
+/-- A vector of the coroot space of {lean}`C` is a sum of simple coroots of the component base
+exactly when it is a sum of simple coroots of {lean}`b`. -/
 theorem mem_closure_coroot_componentBase_iff {x : P.corootComponentSpace C} :
     x ∈ AddSubmonoid.closure ((P.componentPairing C).coroot '' (b.componentBase C).support) ↔
       (x : N) ∈ AddSubmonoid.closure (P.coroot '' b.support) := by
@@ -340,8 +344,8 @@ theorem mem_closure_coroot_componentBase_iff {x : P.corootComponentSpace C} :
   exact ⟨fun h ↦ AddSubmonoid.closure_mono (Set.image_mono Set.inter_subset_left) h,
     fun h ↦ mem_closure_coroot_inter_supp h x.property⟩
 
-/-- The heights of the roots of `C` relative to the component base are their heights relative to
-`b`. -/
+/-- The heights of the roots of {lean}`C` relative to the component base are their heights relative
+to {lean}`b`. -/
 @[simp]
 theorem height_componentBase [CharZero K] (i : C.supp) :
     (b.componentBase C).height i = b.height i := by
@@ -359,14 +363,15 @@ theorem height_componentBase [CharZero K] (i : C.supp) :
     simp_rw [hFf]
     simpa [support_componentBase] using congrArg Subtype.val hf
 
-/-- A root of `C` is positive for the component base exactly when it is positive for `b`. -/
+/-- A root of {lean}`C` is positive for the component base exactly when it is positive for
+{lean}`b`. -/
 @[simp]
 theorem isPos_componentBase_iff [CharZero K] (i : C.supp) :
     (b.componentBase C).IsPos i ↔ b.IsPos i := by
   rw [isPos_iff, isPos_iff, height_componentBase]
 
 /-- The simple roots of the component base are the vertices of the corresponding component of the
-Dynkin diagram of `b`. -/
+Dynkin diagram of {lean}`b`. -/
 noncomputable def supportComponentBaseEquiv [CharZero K] [P.IsCrystallographic] [P.IsReduced] :
     (b.componentBase C).support ≃ (b.componentEquiv.symm C).supp where
   toFun i := ⟨⟨i, (b.mem_support_componentBase C).mp i.property⟩,
@@ -390,8 +395,8 @@ theorem coe_supportComponentBaseEquiv_symm_apply [CharZero K] [P.IsCrystallograp
       ⟨(i : b.support), (b.mem_supp_componentEquiv_symm C).mp i.property⟩ := by
   simp [supportComponentBaseEquiv]
 
-/-- The `S`-valued Cartan matrix of the component base is the block of the `S`-valued Cartan
-matrix of `b` on the simple roots in `C`. -/
+/-- The {lean}`S`-valued Cartan matrix of the component base is the block of the {lean}`S`-valued
+Cartan matrix of {lean}`b` on the simple roots in {lean}`C`. -/
 @[simp]
 theorem cartanMatrixIn_componentBase (S : Type*) [CommRing S] [Algebra S K] [P.IsValuedIn S]
     (i j : (b.componentBase C).support) :
@@ -400,8 +405,8 @@ theorem cartanMatrixIn_componentBase (S : Type*) [CommRing S] [Algebra S K] [P.I
         ⟨j, (b.mem_support_componentBase C).mp j.property⟩ := by
   simp [cartanMatrixIn_def]
 
-/-- The Cartan matrix of the component base is the block of the Cartan matrix of `b` on the simple
-roots in `C`. -/
+/-- The Cartan matrix of the component base is the block of the Cartan matrix of {lean}`b` on the
+simple roots in {lean}`C`. -/
 theorem cartanMatrix_componentBase [P.IsCrystallographic] (i j : (b.componentBase C).support) :
     (b.componentBase C).cartanMatrix i j =
       b.cartanMatrix ⟨i, (b.mem_support_componentBase C).mp i.property⟩

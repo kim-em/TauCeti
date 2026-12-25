@@ -10,36 +10,40 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 -- between the vanishing of the associated bilinear form and orthogonality for the quadratic form
 -- is likewise a proof step.
 import Mathlib.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An anisotropic orthogonal basis of a nondegenerate quadratic form
 
-Over a field in which `2` is invertible, every symmetric bilinear form on a finite-dimensional
-space admits an orthogonal basis (`LinearMap.BilinForm.exists_orthogonal_basis`). This file records
-the refinement that nondegeneracy adds: **no member of such a basis is isotropic**. Indeed a basis
-vector orthogonal to all the others and to itself is orthogonal to everything, so it lies in the
-radical; nondegeneracy makes it zero, which a basis vector is not.
+Over a field in which $`2` is invertible, every symmetric bilinear form on a finite-dimensional
+space admits an orthogonal basis ({name}`LinearMap.BilinForm.exists_orthogonal_basis`). This file
+records the refinement that nondegeneracy adds: *no member of such a basis is isotropic*. Indeed a
+basis vector orthogonal to all the others and to itself is orthogonal to everything, so it lies in
+the radical; nondegeneracy makes it zero, which a basis vector is not.
 
-The refinement is what turns an orthogonal basis into a *usable* one: the volume element
-`v₁ ⋯ vₙ` of an orthogonal family in a Clifford algebra squares to the scalar
-`(-1) ^ (n.choose 2) ∏ᵢ Q vᵢ` (`CliffordAlgebra.prod_map_ι_sq_scalar`), which is invertible exactly
-when no `Q vᵢ` vanishes. The second statement below packages the basis as the spanning list of
-pairwise orthogonal vectors that the Clifford-algebra API asks for.
+The refinement is what turns an orthogonal basis into a _usable_ one: the volume element
+$`v_1 \cdots v_n` of an orthogonal family in a Clifford algebra squares to the scalar
+$`(-1)^{\binom{n}{2}} \prod_i Q(v_i)`
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic")}`CliffordAlgebra.prod_map_ι_sq_scalar`),
+which is invertible exactly when no $`Q v_i` vanishes. The second statement below packages the basis
+as the spanning list of pairwise orthogonal vectors that the Clifford-algebra API asks for.
 
 ## Main results
 
-* `QuadraticMap.exists_list_pairwise_isOrtho`: every quadratic form on a finite-dimensional space
-  has a spanning list of pairwise orthogonal vectors.
-* `QuadraticMap.Nondegenerate.exists_orthogonal_basis`: a nondegenerate quadratic form on a
+* {forward}`QuadraticMap.exists_list_pairwise_isOrtho`: every quadratic form on a finite-dimensional
+  space has a spanning list of pairwise orthogonal vectors.
+* {forward}`QuadraticMap.Nondegenerate.exists_orthogonal_basis`: a nondegenerate quadratic form on a
   finite-dimensional space has an orthogonal basis none of whose members is isotropic.
-* `QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`: the same basis read as a spanning list
-  of pairwise orthogonal, non-isotropic vectors whose length is the dimension.
-* `QuadraticMap.Nondegenerate.exists_orthogonal_triple`: in dimension at least three, three
+* {forward}`QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`: the same basis read as a
+  spanning list of pairwise orthogonal, non-isotropic vectors whose length is the dimension.
+* {forward}`QuadraticMap.Nondegenerate.exists_orthogonal_triple`: in dimension at least three, three
   pairwise orthogonal, non-isotropic vectors.
-* `QuadraticMap.nondegenerate_and_length_eq_finrank_of_pairwise_isOrtho`: conversely, a spanning
-  list of pairwise orthogonal, non-isotropic vectors is a basis, so the form is nondegenerate and
-  the list has the length of the dimension.
-* `QuadraticMap.nondegenerate_of_isOrthoᵢ`: the same converse for a basis: a form with an
+* {forward}`QuadraticMap.nondegenerate_and_length_eq_finrank_of_pairwise_isOrtho`: conversely, a
+  spanning list of pairwise orthogonal, non-isotropic vectors is a basis, so the form is
+  nondegenerate and the list has the length of the dimension.
+* {forward}`QuadraticMap.nondegenerate_of_isOrthoᵢ`: the same converse for a basis: a form with an
   orthogonal basis of non-isotropic vectors is nondegenerate, in any dimension.
 -/
 
@@ -56,10 +60,10 @@ section FiniteDimensional
 variable [Invertible (2 : F)] [FiniteDimensional F V]
 
 variable (Q) in
-/-- **Every quadratic form has an orthogonal spanning list**: Mathlib's
-`LinearMap.BilinForm.exists_orthogonal_basis` for the associated bilinear form, read as a list of
-pairwise orthogonal vectors spanning the space. This is the shape in which the Clifford-algebra API
-consumes an orthogonal family. -/
+/-- *Every quadratic form has an orthogonal spanning list*: Mathlib's
+{name}`LinearMap.BilinForm.exists_orthogonal_basis` for the associated bilinear form, read as a list
+of pairwise orthogonal vectors spanning the space. This is the shape in which the Clifford-algebra
+API consumes an orthogonal family. -/
 theorem exists_list_pairwise_isOrtho :
     ∃ l : List V, l.Pairwise Q.IsOrtho ∧ Submodule.span F {x : V | x ∈ l} = ⊤ := by
   obtain ⟨b, hb⟩ := LinearMap.BilinForm.exists_orthogonal_basis
@@ -71,10 +75,10 @@ theorem exists_list_pairwise_isOrtho :
     simp
   rw [hset, b.span_eq]
 
-/-- **A nondegenerate quadratic form has an anisotropic orthogonal basis.** Mathlib's
-`LinearMap.BilinForm.exists_orthogonal_basis` supplies the orthogonality, and
-`LinearMap.IsOrthoᵢ.not_isOrtho_basis_self_of_separatingLeft` rules out an isotropic member: such a
-member would be orthogonal to the whole space. -/
+/-- *A nondegenerate quadratic form has an anisotropic orthogonal basis.* Mathlib's
+{name}`LinearMap.BilinForm.exists_orthogonal_basis` supplies the orthogonality, and
+{name}`LinearMap.IsOrthoᵢ.not_isOrtho_basis_self_of_separatingLeft` rules out an isotropic member:
+such a member would be orthogonal to the whole space. -/
 theorem Nondegenerate.exists_orthogonal_basis (hQ : Q.Nondegenerate) :
     ∃ b : Basis (Fin (finrank F V)) F V,
       (∀ i j, i ≠ j → Q.IsOrtho (b i) (b j)) ∧ ∀ i, Q (b i) ≠ 0 := by
@@ -86,9 +90,11 @@ theorem Nondegenerate.exists_orthogonal_basis (hQ : Q.Nondegenerate) :
     (nondegenerate_associated_iff.mpr hQ).1 i
   rwa [associated_eq_self_apply F Q] at hb'
 
-/-- **A nondegenerate quadratic form has an anisotropic orthogonal spanning list.** This is
-`QuadraticMap.Nondegenerate.exists_orthogonal_basis` read as a list, the shape in which the Clifford
-volume element of `CliffordAlgebra.prod_map_ι_sq_scalar` consumes an orthogonal family. -/
+/-- *A nondegenerate quadratic form has an anisotropic orthogonal spanning list.* This is
+{name}`QuadraticMap.Nondegenerate.exists_orthogonal_basis` read as a list, the shape in which the
+Clifford volume element of
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic")}`CliffordAlgebra.prod_map_ι_sq_scalar`
+consumes an orthogonal family. -/
 theorem Nondegenerate.exists_list_pairwise_isOrtho (hQ : Q.Nondegenerate) :
     ∃ l : List V, l.Pairwise Q.IsOrtho ∧ l.length = finrank F V ∧
       Submodule.span F {x : V | x ∈ l} = ⊤ ∧ ∀ v ∈ l, Q v ≠ 0 := by
@@ -124,9 +130,9 @@ theorem Nondegenerate.exists_orthogonal_triple (hQ : Q.Nondegenerate) (hV : 3 �
 
 end Triple
 
-/-- **An anisotropic orthogonal spanning list is a basis**, the converse of
-`QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`: the form is nondegenerate and the list
-has the length of the dimension. No finiteness is assumed; the list itself makes the space
+/-- *An anisotropic orthogonal spanning list is a basis*, the converse of
+{name}`QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`: the form is nondegenerate and the
+list has the length of the dimension. No finiteness is assumed; the list itself makes the space
 finite-dimensional. -/
 theorem nondegenerate_and_length_eq_finrank_of_pairwise_isOrtho [NeZero (2 : F)] {l : List V}
     (hl : l.Pairwise Q.IsOrtho) (hspan : Submodule.span F {x : V | x ∈ l} = ⊤)
@@ -154,9 +160,9 @@ theorem nondegenerate_and_length_eq_finrank_of_pairwise_isOrtho [NeZero (2 : F)]
   exact (LinearMap.BilinForm.iIsOrtho.nondegenerate_iff_not_isOrtho_basis_self _ b
     (hb ▸ hortho)).mpr (hb ▸ hself)
 
-/-- **An orthogonal basis of non-isotropic vectors makes the form nondegenerate**, in any
+/-- *An orthogonal basis of non-isotropic vectors makes the form nondegenerate*, in any
 dimension. This is the basis form of
-`QuadraticMap.nondegenerate_and_length_eq_finrank_of_pairwise_isOrtho`. -/
+{name}`QuadraticMap.nondegenerate_and_length_eq_finrank_of_pairwise_isOrtho`. -/
 theorem nondegenerate_of_isOrthoᵢ [Invertible (2 : F)] {ι : Type*} {b : Basis ι F V}
     (hb : (associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) ≠ 0) : Q.Nondegenerate :=
   nondegenerate_associated_iff.mp <| hb.nondegenerate_of_not_isOrtho_basis_self b fun i ↦ by

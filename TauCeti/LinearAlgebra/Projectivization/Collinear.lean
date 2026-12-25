@@ -11,44 +11,50 @@ public import TauCeti.LinearAlgebra.Projectivization.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Projectivization.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines and their meets in projective space
 
-For a division ring `K` and a `K`-module `V`, Mathlib calls a set of points of `ℙ K V` collinear
-(`Projectivization.IsCollinear`) when it lies in the projectivization of a subspace of dimension
-at most two. This file reads collinearity through the line spanned by two distinct points, the
-two-dimensional submodule `x.submodule ⊔ y.submodule`, and derives the incidence facts on which
-the classical configuration theorems rest.
+For a division ring $`K` and a $`K`-module $`V`, Mathlib calls a set of points of $`\mathbb{P} K V`
+collinear ({name}`Projectivization.IsCollinear`) when it lies in the projectivization of a subspace
+of dimension at most two. This file reads collinearity through the line spanned by two distinct
+points, the two-dimensional submodule
+$`\operatorname{submodule}(x) \sqcup \operatorname{submodule}(y)`, and derives the incidence facts
+on which the classical configuration theorems rest.
 
 ## Main results
 
-* `Projectivization.finrank_submodule_sup_submodule`: the line through two distinct points is
-  two-dimensional.
-* `Projectivization.rep_mem_span_pair_iff_submodule_le`: `z` lies on the line through `x` and
-  `y` exactly when its representative lies in the span of their representatives.
-* `Projectivization.isCollinear_of_forall_submodule_le`: a set lying on the line through two
+* {forward}`Projectivization.finrank_submodule_sup_submodule`: the line through two distinct points
+  is two-dimensional.
+* {forward}`Projectivization.rep_mem_span_pair_iff_submodule_le`: $`z` lies on the line through $`x`
+  and $`y` exactly when its representative lies in the span of their representatives.
+* {forward}`Projectivization.isCollinear_of_forall_submodule_le`: a set lying on the line through
+  two points is collinear.
+* {forward}`Projectivization.IsCollinear.submodule_le_sup_of_mem_of_ne`: every point of a collinear
+  set lies on the line through any two distinct points of the set.
+* {forward}`Projectivization.isCollinear_triple_iff_submodule_le_sup`: three points $`x, y, z` with
+  $`x \ne y` are collinear exactly when $`z` lies on the line through $`x` and $`y`.
+* {forward}`Projectivization.mem_span_of_isCollinear_mk`: if the points of nonzero vectors
+  $`u, v, w` are collinear and the first two are distinct, then $`w` lies in the span of $`u` and
+  $`v`.
+* {forward}`Projectivization.linearIndependent_iff_not_isCollinear_mk`: three nonzero vectors are
+  linearly independent exactly when their points are not collinear.
+* {forward}`Projectivization.meet_unique`: two lines through distinct pairs of points, the four
+  points not being collinear, meet in at most one point.
+* {forward}`Projectivization.exists_mk_eq_and_mk_rep_add_eq`: a third point $`a'` of the line
+  through distinct points $`o` and $`a` has representatives $`w` of $`a` and
+  $`\operatorname{rep}(o) + w` of $`a'`.
+* {forward}`Projectivization.exists_mk_rep_add_smul_eq`: such a point is the point of
+  $`\operatorname{rep}(o) + \beta \cdot \operatorname{rep}(a)` for a nonzero scalar $`\beta`.
+* {forward}`Projectivization.isCollinear_mk_of_smul_add_smul_eq`: the points of $`u`, $`v` and
+  $`r \cdot u + s \cdot v` are collinear.
+* {forward}`Projectivization.isCollinear_of_rank_le_two`: if $`V` has rank at most two, every set of
   points is collinear.
-* `Projectivization.IsCollinear.submodule_le_sup_of_mem_of_ne`: every point of a collinear set
-  lies on the line through any two distinct points of the set.
-* `Projectivization.isCollinear_triple_iff_submodule_le_sup`: three points `x, y, z` with
-  `x ≠ y` are collinear exactly when `z` lies on the line through `x` and `y`.
-* `Projectivization.mem_span_of_isCollinear_mk`: if the points of nonzero vectors `u, v, w` are
-  collinear and the first two are distinct, then `w` lies in the span of `u` and `v`.
-* `Projectivization.linearIndependent_iff_not_isCollinear_mk`: three nonzero vectors are linearly
-  independent exactly when their points are not collinear.
-* `Projectivization.meet_unique`: two lines through distinct pairs of points, the four points
-  not being collinear, meet in at most one point.
-* `Projectivization.exists_mk_eq_and_mk_rep_add_eq`: a third point `a'` of the line through
-  distinct points `o` and `a` has representatives `w` of `a` and `o.rep + w` of `a'`.
-* `Projectivization.exists_mk_rep_add_smul_eq`: such a point is the point of
-  `o.rep + β • a.rep` for a nonzero scalar `β`.
-* `Projectivization.isCollinear_mk_of_smul_add_smul_eq`: the points of `u`, `v` and
-  `r • u + s • v` are collinear.
-* `Projectivization.isCollinear_of_rank_le_two`: if `V` has rank at most two, every set of points
-  is collinear.
-* `Projectivization.isCollinear_mk_iff_det_eq_zero`: three points of the projective plane are
-  collinear exactly when the determinant of their representatives is zero.
+* {forward}`Projectivization.isCollinear_mk_iff_det_eq_zero`: three points of the projective plane
+  are collinear exactly when the determinant of their representatives is zero.
 
 -/
 
@@ -83,14 +89,14 @@ theorem isCollinear_triple_left_self (x y : ℙ K V) : IsCollinear {x, y, x} := 
 theorem isCollinear_triple_right_self (x y : ℙ K V) : IsCollinear {x, y, y} := by
   simp [isCollinear_pair]
 
-/-- The line through two distinct points of `ℙ K V` is two-dimensional. -/
+/-- The line through two distinct points of {lean}`ℙ K V` is two-dimensional. -/
 theorem finrank_submodule_sup_submodule {x y : ℙ K V} (hxy : x ≠ y) :
     Module.finrank K ↥(x.submodule ⊔ y.submodule) = 2 := by
   rw [submodule_eq, submodule_eq, ← Submodule.span_insert,
     ← Matrix.range_cons_cons_empty x.rep y.rep ![],
     finrank_span_eq_card (linearIndependent_pair_iff_ne.2 hxy), Fintype.card_fin]
 
-/-- A set of points lying on the line through two points `x` and `y` is collinear. -/
+/-- A set of points lying on the line through two points {lean}`x` and {lean}`y` is collinear. -/
 theorem isCollinear_of_forall_submodule_le {S : Set (ℙ K V)} (x y : ℙ K V)
     (h : ∀ z ∈ S, z.submodule ≤ x.submodule ⊔ y.submodule) : IsCollinear S := by
   refine ⟨(x.submodule ⊔ y.submodule).projectivization, ?_, ?_, fun z hz => ?_⟩
@@ -115,8 +121,8 @@ theorem IsCollinear.submodule_le_sup_of_mem_of_ne {S : Set (ℙ K V)} (hS : IsCo
       (hM.trans (finrank_submodule_sup_submodule hxy).ge)
   exact heq ▸ hle z hz
 
-/-- Three points `x, y, z` with `x ≠ y` are collinear exactly when `z` lies on the line through
-`x` and `y`. -/
+/-- Three points $`x, y, z` with $`x \ne y` are collinear exactly when {lean}`z` lies on the line
+through {lean}`x` and {lean}`y`. -/
 theorem isCollinear_triple_iff_submodule_le_sup {x y z : ℙ K V} (hxy : x ≠ y) :
     IsCollinear {x, y, z} ↔ z.submodule ≤ x.submodule ⊔ y.submodule := by
   refine ⟨fun h => h.submodule_le_sup_of_mem_of_ne (by simp) (by simp) (by simp) hxy,
@@ -124,16 +130,16 @@ theorem isCollinear_triple_iff_submodule_le_sup {x y z : ℙ K V} (hxy : x ≠ y
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]
   exact ⟨le_sup_left, le_sup_right, h⟩
 
-/-- The representative of `z` lies in the span of the representatives of `x` and `y`
-exactly when its projective submodule lies in their supremum. -/
+/-- The representative of {lean}`z` lies in the span of the representatives of {lean}`x` and
+{lean}`y` exactly when its projective submodule lies in their supremum. -/
 theorem rep_mem_span_pair_iff_submodule_le (x y z : ℙ K V) :
     z.rep ∈ Submodule.span K {x.rep, y.rep} ↔ z.submodule ≤ x.submodule ⊔ y.submodule := by
   -- Turn both spans into submodule expressions before replacing the singleton spans.
   rw [← Set.singleton_union, Submodule.span_union, ← Submodule.span_singleton_le_iff_mem]
   simp only [← submodule_eq]
 
-/-- Three points given by nonzero vectors `u`, `v`, `w` are collinear when `w` lies in the span
-of `u` and `v`. -/
+/-- Three points given by nonzero vectors {lean}`u`, {lean}`v`, {lean}`w` are collinear when
+{lean}`w` lies in the span of {lean}`u` and {lean}`v`. -/
 theorem isCollinear_mk_of_mem_span {u v w : V} (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0)
     (h : w ∈ Submodule.span K {u, v}) : IsCollinear {mk K u hu, mk K v hv, mk K w hw} := by
   refine isCollinear_of_forall_submodule_le (mk K u hu) (mk K v hv) ?_
@@ -141,8 +147,8 @@ theorem isCollinear_mk_of_mem_span {u v w : V} (hu : u ≠ 0) (hv : v ≠ 0) (hw
     submodule_mk, ← Submodule.span_insert, Submodule.span_singleton_le_iff_mem]
   exact ⟨Submodule.subset_span (by simp), Submodule.subset_span (by simp), h⟩
 
-/-- If the points given by nonzero vectors `u`, `v`, `w` are collinear and the first two are
-distinct, then `w` lies in the span of `u` and `v`. -/
+/-- If the points given by nonzero vectors {lean}`u`, {lean}`v`, {lean}`w` are collinear and the
+first two are distinct, then {lean}`w` lies in the span of {lean}`u` and {lean}`v`. -/
 theorem mem_span_of_isCollinear_mk {u v w : V} {hu : u ≠ 0} {hv : v ≠ 0} {hw : w ≠ 0}
     (huv : mk K u hu ≠ mk K v hv) (h : IsCollinear {mk K u hu, mk K v hv, mk K w hw}) :
     w ∈ Submodule.span K {u, v} := by
@@ -162,19 +168,20 @@ theorem linearIndependent_iff_not_isCollinear_mk {u v w : V} (hu : u ≠ 0) (hv 
   · rw [Set.insert_comm, Set.pair_comm]
     exact isCollinear_mk_of_mem_span hv hw hu hu'
 
-/-- Three points given by nonzero vectors `u`, `v`, `w` are collinear when `w = r • u + s • v`. -/
+/-- Three points given by nonzero vectors {lean}`u`, {lean}`v`, {lean}`w` are collinear when
+$`w = r \cdot u + s \cdot v`. -/
 theorem isCollinear_mk_of_smul_add_smul_eq {u v w : V} (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0)
     (r s : K) (h : r • u + s • v = w) : IsCollinear {mk K u hu, mk K v hv, mk K w hw} :=
   isCollinear_mk_of_mem_span hu hv hw (Submodule.mem_span_pair.2 ⟨r, s, h⟩)
 
-/-- The points given by nonzero vectors `u`, `v` and `u - v` are collinear. -/
+/-- The points given by nonzero vectors {lean}`u`, {lean}`v` and $`u - v` are collinear. -/
 theorem isCollinear_mk_sub {u v : V} (hu : u ≠ 0) (hv : v ≠ 0) (huv : u - v ≠ 0) :
     IsCollinear {mk K u hu, mk K v hv, mk K (u - v) huv} :=
   isCollinear_mk_of_mem_span _ _ _ <|
     Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.subset_span (by simp))
 
-/-- Two lines, through the distinct points `x ≠ y` and `x' ≠ y'`, with the four points not
-collinear, meet in at most one point: a point collinear with `x, y` and with `x', y'` is
+/-- Two lines, through the distinct points $`x \ne y` and $`x' \ne y'`, with the four points not
+collinear, meet in at most one point: a point collinear with $`x, y` and with $`x', y'` is
 unique. -/
 theorem meet_unique {x y x' y' p q : ℙ K V} (hxy : x ≠ y) (hxy' : x' ≠ y')
     (h : ¬ IsCollinear {x, y, x', y'})
@@ -198,8 +205,9 @@ theorem meet_unique {x y x' y' p q : ℙ K V} (hxy : x ≠ y) (hxy' : x' ≠ y')
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]
   exact ⟨hx, hy, hx', hy'⟩
 
-/-- A point `a'` of the line through two distinct points `o` and `a`, distinct from both, has
-representatives of the form `w` for `a` and `o.rep + w` for `a'`. -/
+/-- A point {lean}`a'` of the line through two distinct points {lean}`o` and {lean}`a`, distinct
+from both, has representatives of the form $`w` for {lean}`a` and {name}`Projectivization.rep` of
+$`o` plus $`w` for {lean}`a'`. -/
 theorem exists_mk_eq_and_mk_rep_add_eq {o a a' : ℙ K V} (h : IsCollinear {o, a, a'})
     (hoa : o ≠ a) (hoa' : o ≠ a') (haa' : a ≠ a') :
     ∃ (w : V) (hw : w ≠ 0) (hw' : o.rep + w ≠ 0), mk K w hw = a ∧ mk K (o.rep + w) hw' = a' := by
@@ -225,8 +233,9 @@ theorem exists_mk_eq_and_mk_rep_add_eq {o a a' : ℙ K V} (h : IsCollinear {o, a
   · conv_rhs => rw [← mk_rep a']
     exact (mk_eq_mk_iff' K _ _ _ a'.rep_ne_zero).2 ⟨s⁻¹, hsum.symm⟩
 
-/-- A point `b` of the line through two distinct points `o` and `a`, distinct from both, is the
-point of `o.rep + β • a.rep` for a nonzero scalar `β`. -/
+/-- A point {lean}`b` of the line through two distinct points {lean}`o` and {lean}`a`, distinct from
+both, is the point of $`\operatorname{rep}(o) + \beta \cdot \operatorname{rep}(a)` for a nonzero
+scalar $`\beta`. -/
 theorem exists_mk_rep_add_smul_eq {o a b : ℙ K V} (h : IsCollinear {o, a, b})
     (hoa : o ≠ a) (hob : o ≠ b) (hab : a ≠ b) :
     ∃ (β : K) (_ : β ≠ 0) (hb : o.rep + β • a.rep ≠ 0), mk K (o.rep + β • a.rep) hb = b := by
@@ -234,7 +243,7 @@ theorem exists_mk_rep_add_smul_eq {o a b : ℙ K V} (h : IsCollinear {o, a, b})
   obtain ⟨β, rfl⟩ := (mk_eq_mk_iff' K w a.rep hw a.rep_ne_zero).1 (hwa.trans (mk_rep a).symm)
   exact ⟨β, fun hβ => hw (by rw [hβ, zero_smul]), hw', hwb⟩
 
-/-- If `V` has rank at most two, every set of points of `ℙ K V` is collinear. -/
+/-- If {lean}`V` has rank at most two, every set of points of {lean}`ℙ K V` is collinear. -/
 theorem isCollinear_of_rank_le_two (h : Module.rank K V ≤ 2) (S : Set (ℙ K V)) :
     IsCollinear S :=
   (IsCollinear_iff_rank S).2 ⟨⊤, by rwa [map_top, rank_top], by
@@ -245,8 +254,8 @@ section Field
 
 variable {F : Type*} [Field F]
 
-/-- Three points `[u]`, `[v]`, `[w]` of the projective plane are collinear exactly when the
-determinant with rows `u`, `v`, `w` is zero. -/
+/-- Three points $`[u]`, $`[v]`, $`[w]` of the projective plane are collinear exactly when the
+determinant with rows {lean}`u`, {lean}`v`, {lean}`w` is zero. -/
 theorem isCollinear_mk_iff_det_eq_zero {u v w : Fin 3 → F} (hu : u ≠ 0) (hv : v ≠ 0)
     (hw : w ≠ 0) :
     IsCollinear {mk F u hu, mk F v hv, mk F w hw} ↔ (Matrix.of ![u, v, w]).det = 0 := by

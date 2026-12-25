@@ -11,40 +11,45 @@ import Mathlib.Tactic.FinCases
 import TauCeti.LinearAlgebra.LinearIndependent.Triple
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pappus' theorem and commutativity
 
-For a division ring `K` and a `K`-module `V`, `Projectivization.IsPappian K V` says that Pappus'
-theorem holds in `ℙ K V`: for collinear triples `A, B, C` and `A', B', C'` whose cross joins
-`AB'` and `A'B`, `AC'` and `A'C`, `BC'` and `B'C` lie on distinct lines (each set of four points
-is not collinear), the meets `X`, `Y`, `Z` of these pairs of lines are collinear. As in
-`Projectivization.desargues`, a meet is not constructed: it is any point collinear with each of
-the two pairs.
+For a division ring $`K` and a $`K`-module $`V`, {forward}`Projectivization.IsPappian`, applied to
+$`K` and $`V`, says that Pappus' theorem holds in $`\mathbb{P} K V`: for collinear triples
+$`A, B, C` and $`A', B', C'` whose cross joins $`AB'` and $`A'B`, $`AC'` and $`A'C`, $`BC'` and
+$`B'C` lie on distinct lines (each set of four points is not collinear), the meets $`X`, $`Y`, $`Z`
+of these pairs of lines are collinear. As in
+{name (scope := "TauCeti.LinearAlgebra.Projectivization.Desargues")}`Projectivization.desargues`, a
+meet is not constructed: it is any point collinear with each of the two pairs.
 
-Pappus' theorem holds exactly when `K` is commutative or `V` has rank at most two
-(`Projectivization.isPappian_iff`). When the rank is at most two, every set of points is
+Pappus' theorem holds exactly when $`K` is commutative or $`V` has rank at most two
+({forward}`Projectivization.isPappian_iff`). When the rank is at most two, every set of points is
 collinear, so no configuration satisfies the hypotheses.
 
 ## Main definitions
 
-* `Projectivization.IsPappian`: Pappus' theorem holds in `ℙ K V`, with the unfolding lemma
-  `Projectivization.isPappian_def` and the eliminator `Projectivization.IsPappian.isCollinear`.
+* {forward}`Projectivization.IsPappian`: Pappus' theorem holds in $`\mathbb{P} K V`, with the
+  unfolding lemma {forward}`Projectivization.isPappian_def` and the eliminator
+  {forward}`Projectivization.IsPappian.isCollinear`.
 
 ## Main statements
 
-* `Projectivization.isPappian_of_rank_le_two`: Pappus' theorem holds when `V` has rank at most
-  two.
-* `Projectivization.isPappian`: Pappus' theorem over a field.
-* `Projectivization.not_isPappian_of_mul_ne_mul`: Pappus' theorem fails when `K` is not
-  commutative and `V` has rank at least three.
-* `Projectivization.isPappian_iff`: Pappus' theorem holds exactly when `K` is commutative or `V`
-  has rank at most two.
+* {forward}`Projectivization.isPappian_of_rank_le_two`: Pappus' theorem holds when $`V` has rank at
+  most two.
+* {forward}`Projectivization.isPappian`: Pappus' theorem over a field.
+* {forward}`Projectivization.not_isPappian_of_mul_ne_mul`: Pappus' theorem fails when $`K` is not
+  commutative and $`V` has rank at least three.
+* {forward}`Projectivization.isPappian_iff`: Pappus' theorem holds exactly when $`K` is commutative
+  or $`V` has rank at most two.
 
 ## References
 
-* R. Schultz, *Essential Concepts of Projective Geometry*, Theorem V.19, p. 100.
-* R. Hartshorne, *Foundations of Projective Geometry*, Theorem 6.9, p. 47, and axiom P6, p. 37.
+* R. Schultz, _Essential Concepts of Projective Geometry_, Theorem V.19, p. 100.
+* R. Hartshorne, _Foundations of Projective Geometry_, Theorem 6.9, p. 47, and axiom P6, p. 37.
 -/
 
 public section
@@ -56,9 +61,9 @@ namespace Projectivization
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
 variable (K V) in
-/-- Pappus' theorem holds in `ℙ K V`: for collinear triples `A, B, C` and `A', B', C'` whose
-cross joins `AB'` and `A'B`, `AC'` and `A'C`, `BC'` and `B'C` lie on distinct lines, the three
-cross meets `X`, `Y`, `Z` are collinear. -/
+/-- Pappus' theorem holds in {lean}`ℙ K V`: for collinear triples $`A, B, C` and $`A', B', C'` whose
+cross joins $`AB'` and $`A'B`, $`AC'` and $`A'C`, $`BC'` and $`B'C` lie on distinct lines, the three
+cross meets $`X`, $`Y`, $`Z` are collinear. -/
 def IsPappian : Prop :=
   ∀ A B C A' B' C' X Y Z : ℙ K V,
     IsCollinear {A, B, C} → IsCollinear {A', B', C'} →
@@ -69,7 +74,7 @@ def IsPappian : Prop :=
     IsCollinear {B, C', Z} → IsCollinear {B', C, Z} →
     IsCollinear {X, Y, Z}
 
-/-- The unfolding lemma of `IsPappian`. -/
+/-- The unfolding lemma of {name}`IsPappian`. -/
 theorem isPappian_def : IsPappian K V ↔
     ∀ A B C A' B' C' X Y Z : ℙ K V,
       IsCollinear {A, B, C} → IsCollinear {A', B', C'} →
@@ -81,8 +86,8 @@ theorem isPappian_def : IsPappian K V ↔
       IsCollinear {X, Y, Z} :=
   Iff.rfl
 
-/-- Pappus' theorem in a Pappian space: the cross meets `X`, `Y`, `Z` of a configuration
-satisfying the hypotheses of `IsPappian` are collinear. -/
+/-- Pappus' theorem in a Pappian space: the cross meets {lean}`X`, {lean}`Y`, {lean}`Z` of a
+configuration satisfying the hypotheses of {name}`IsPappian` are collinear. -/
 theorem IsPappian.isCollinear (h : IsPappian K V) {A B C A' B' C' X Y Z : ℙ K V}
     (hABC : IsCollinear {A, B, C}) (hABC' : IsCollinear {A', B', C'})
     (hAB : ¬ IsCollinear {A, B', A', B}) (hAC : ¬ IsCollinear {A, C', A', C})
@@ -92,8 +97,8 @@ theorem IsPappian.isCollinear (h : IsPappian K V) {A B C A' B' C' X Y Z : ℙ K 
     (hZ : IsCollinear {B, C', Z}) (hZ' : IsCollinear {B', C, Z}) : IsCollinear {X, Y, Z} :=
   isPappian_def.1 h A B C A' B' C' X Y Z hABC hABC' hAB hAC hBC hX hX' hY hY' hZ hZ'
 
-/-- Pappus' theorem holds when `V` has rank at most two: then every set of points is collinear,
-so no configuration satisfies the hypotheses. -/
+/-- Pappus' theorem holds when {lean}`V` has rank at most two: then every set of points is
+collinear, so no configuration satisfies the hypotheses. -/
 theorem isPappian_of_rank_le_two (h : Module.rank K V ≤ 2) : IsPappian K V :=
   isPappian_def.2 fun _ _ _ _ _ _ _ _ _ _ _ h₁ _ _ _ _ _ _ _ _ =>
     (h₁ (isCollinear_of_rank_le_two h _)).elim
@@ -148,9 +153,9 @@ private theorem not_isCollinear_counterexample_joins {a b : K} (ha : a ≠ 0) {e
     obtain rfl : t = 0 := by simpa using h₁
     exact ⟨by simpa using h₂, rfl, rfl⟩
 
-/-- Pappus' theorem fails for the configuration `A = [e₁]`, `B = [e₂]`, `C = [e₁ + a e₂]`,
-`A' = [e₃]`, `B' = [e₁ + e₂ + e₃]`, `C' = [e₁ + e₂ + (1 + b) e₃]` when `a * b ≠ b * a` and
-`e₁, e₂, e₃` are linearly independent. -/
+/-- Pappus' theorem fails for the configuration $`A = [e_1]`, $`B = [e_2]`, $`C = [e_1 + a e_2]`,
+$`A' = [e_3]`, $`B' = [e_1 + e_2 + e_3]`, $`C' = [e_1 + e_2 + (1 + b) e_3]` when
+$`a \cdot b \ne b \cdot a` and $`e_1, e_2, e_3` are linearly independent. -/
 private theorem not_isPappian_of_linearIndependent {a b : K} (hab : a * b ≠ b * a)
     {e₁ e₂ e₃ : V} (he : LinearIndependent K ![e₁, e₂, e₃]) : ¬ IsPappian K V := by
   have ha : a ≠ 0 := by
@@ -189,8 +194,8 @@ private theorem not_isPappian_of_linearIndependent {a b : K} (hab : a * b ≠ b 
         simp only [smul_add, add_smul, sub_smul, neg_smul, one_smul, mul_smul]
         abel))
 
-/-- Pappus' theorem fails in `ℙ K V` when `K` is not commutative and `V` has rank at least
-three. -/
+/-- Pappus' theorem fails in {lean}`ℙ K V` when {lean}`K` is not commutative and {lean}`V` has rank
+at least three. -/
 theorem not_isPappian_of_mul_ne_mul {a b : K} (hab : a * b ≠ b * a)
     (hV : 2 < Module.rank K V) : ¬ IsPappian K V := by
   have h3 : ((2 + 1 : ℕ) : Cardinal) ≤ Module.rank K V := by
@@ -208,7 +213,7 @@ section Config
 
 variable {A B C A' B' C' X Y Z : ℙ K V}
 
-/-- The hypotheses of `IsPappian` for the points `A, B, C, A', B', C', X, Y, Z`. -/
+/-- The hypotheses of {name}`IsPappian` for the points $`A, B, C, A', B', C', X, Y, Z`. -/
 private structure PappusConfig (A B C A' B' C' X Y Z : ℙ K V) : Prop where
   col : IsCollinear {A, B, C}
   col' : IsCollinear {A', B', C'}
@@ -269,8 +274,8 @@ private theorem PappusConfig.swap₂₃ (h : PappusConfig A B C A' B' C' X Y Z) 
 
 /-! ### The degenerate positions -/
 
-/-- Pappus' theorem when `A = B'`: then `Y = A'` and `Z = B`, and the three meets lie on the
-line `A'B`. -/
+/-- Pappus' theorem when $`A = B'`: then $`Y = A'` and $`Z = B`, and the three meets lie on the
+line $`A'B`. -/
 private theorem PappusConfig.isCollinear_of_eq_cross (h : PappusConfig A B C A' B' C' X Y Z)
     (hAB' : A = B') : IsCollinear {X, Y, Z} := by
   subst B'
@@ -295,7 +300,7 @@ private theorem PappusConfig.isCollinear_of_eq_cross (h : PappusConfig A B C A' 
       (isCollinear_subset _ _ (by simp [Set.insert_subset_iff]) h.col) h.colZ h.colZ']
   exact isCollinear_subset _ _ (by simp [Set.insert_subset_iff]) h.colX'
 
-/-- Pappus' theorem when `A = B'`, or when one of the five other equalities between a point of
+/-- Pappus' theorem when $`A = B'`, or when one of the five other equalities between a point of
 one triple and a non-corresponding point of the other triple holds. -/
 private theorem PappusConfig.isCollinear_of_cross (h : PappusConfig A B C A' B' C' X Y Z)
     (hc : A = B' ∨ A' = B ∨ A = C' ∨ A' = C ∨ B = C' ∨ B' = C) : IsCollinear {X, Y, Z} := by
@@ -311,7 +316,7 @@ private theorem PappusConfig.isCollinear_of_cross (h : PappusConfig A B C A' B' 
   · exact isCollinear_subset _ _ (by simp [Set.insert_subset_iff])
       (h.swap₁₂.swap₂₃.symm.isCollinear_of_eq_cross e)
 
-/-- Pappus' theorem when `A = B`: then `X = A`, and the three meets lie on the line `AC'`. -/
+/-- Pappus' theorem when $`A = B`: then $`X = A`, and the three meets lie on the line $`AC'`. -/
 private theorem PappusConfig.isCollinear_of_eq_left (h : PappusConfig A B C A' B' C' X Y Z)
     (hAB : A = B) : IsCollinear {X, Y, Z} := by
   subst B
@@ -345,7 +350,7 @@ private theorem PappusConfig.isCollinear_of_eq (h : PappusConfig A B C A' B' C' 
   · exact isCollinear_subset _ _ (by simp [Set.insert_subset_iff])
       (h.swap₁₂.swap₂₃.symm.isCollinear_of_eq_left e)
 
-/-- Pappus' theorem when `A` lies on the line of `A', B', C'`: then `X = Y = A'`. -/
+/-- Pappus' theorem when {lean}`A` lies on the line of $`A', B', C'`: then $`X = Y = A'`. -/
 private theorem PappusConfig.isCollinear_of_mem_line (h : PappusConfig A B C A' B' C' X Y Z)
     (hA : IsCollinear {A', B', C', A}) (hAB' : A ≠ B') (hA'B : A' ≠ B) (hAC' : A ≠ C')
     (hA'C : A' ≠ C) : IsCollinear {X, Y, Z} := by
@@ -357,8 +362,8 @@ private theorem PappusConfig.isCollinear_of_mem_line (h : PappusConfig A B C A' 
       (isCollinear_triple_left_self _ _) h.colY h.colY']
   exact isCollinear_subset _ _ (by simp) (isCollinear_pair A' Z)
 
-/-- Pappus' theorem when a point `P` of both lines is one of the six points, and no point of one
-triple equals a non-corresponding point of the other. -/
+/-- Pappus' theorem when a point {lean}`P` of both lines is one of the six points, and no point of
+one triple equals a non-corresponding point of the other. -/
 private theorem PappusConfig.isCollinear_of_mem {P : ℙ K V}
     (h : PappusConfig A B C A' B' C' X Y Z)
     (hP : IsCollinear {A, B, C, P}) (hP' : IsCollinear {A', B', C', P})
@@ -385,8 +390,8 @@ private theorem PappusConfig.isCollinear_of_mem {P : ℙ K V}
         (isCollinear_subset _ _ (by simp [Set.insert_subset_iff]) hP)
         hAC'.symm hA'C.symm hBC'.symm hB'C.symm)
 
-/-- When the points of each triple are distinct and the meet `X` exists, the lines `ABC` and
-`A'B'C'` have a common point. -/
+/-- When the points of each triple are distinct and the meet {lean}`X` exists, the lines $`ABC` and
+$`A'B'C'` have a common point. -/
 private theorem PappusConfig.exists_meet (h : PappusConfig A B C A' B' C' X Y Z)
     (hAB : A ≠ B) (hA'B' : A' ≠ B') (hAB' : A ≠ B') (hA'B : A' ≠ B) :
     ∃ P, IsCollinear {A, B, C, P} ∧ IsCollinear {A', B', C', P} := by
@@ -429,10 +434,11 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 variable {A B C A' B' C' X Y Z : ℙ K V}
 
-/-- Pappus' theorem in coordinates: with `p`, `a`, `a'` linearly independent and the points
-`A = [a]`, `B = [p + β a]`, `C = [p + γ a]`, `A' = [a']`, `B' = [p + β' a']`, `C' = [p + γ' a']`,
-the meets are `X = [x]`, `Y = [y]` and `Z = [z]` with `x = p + β a + β' a'`,
-`y = p + γ a + γ' a'` and `z = (γ γ') x - (β β') y`. -/
+/-- Pappus' theorem in coordinates: with {lean}`p`, {lean}`a`, {lean}`a'` linearly independent and
+the points $`A = [a]`, $`B = [p + \beta a]`, $`C = [p + \gamma a]`, $`A' = [a']`,
+$`B' = [p + \beta' a']`, $`C' = [p + \gamma' a']`, the meets are $`X = [x]`, $`Y = [y]` and
+$`Z = [z]` with $`x = p + \beta a + \beta' a'`, $`y = p + \gamma a + \gamma' a'` and
+$`z = (\gamma \gamma') x - (\beta \beta') y`. -/
 private theorem PappusConfig.isCollinear_of_mk_eq {p a a' : V} {β γ β' γ' : K}
     (hli : LinearIndependent K ![p, a, a']) (hβ : β ≠ 0) (hγ : γ ≠ 0) (hβγ' : β' ≠ γ')
     (ha : a ≠ 0) (ha' : a' ≠ 0)
@@ -461,8 +467,8 @@ private theorem PappusConfig.isCollinear_of_mk_eq {p a a' : V} {β γ β' γ' : 
       h.colZ h.colZ']
   exact isCollinear_mk_of_smul_add_smul_eq hx hy hz (γ * γ') (-(β * β')) (by module)
 
-/-- Pappus' theorem in general position: the lines `ABC` and `A'B'C'` meet at a point `P` that is
-none of the six points, and the points of each triple are distinct. -/
+/-- Pappus' theorem in general position: the lines $`ABC` and $`A'B'C'` meet at a point {lean}`P`
+that is none of the six points, and the points of each triple are distinct. -/
 private theorem PappusConfig.isCollinear_of_ne {P : ℙ K V}
     (h : PappusConfig A B C A' B' C' X Y Z)
     (hP : IsCollinear {A, B, C, P}) (hP' : IsCollinear {A', B', C', P})
@@ -497,7 +503,7 @@ private theorem PappusConfig.isCollinear_of_ne {P : ℙ K V}
   exact h.isCollinear_of_mk_eq hli hβ hγ hβγ' A.rep_ne_zero A'.rep_ne_zero hb hc hb' hc'
     (mk_rep A) hB hC (mk_rep A') hB' hC' hAB' hA'B hAC' hA'C hBC' hB'C
 
-/-- Pappus' theorem over a field, for points satisfying the hypotheses of `IsPappian`. -/
+/-- Pappus' theorem over a field, for points satisfying the hypotheses of {name}`IsPappian`. -/
 private theorem PappusConfig.isCollinear (h : PappusConfig A B C A' B' C' X Y Z) :
     IsCollinear {X, Y, Z} := by
   by_cases hc : A = B' ∨ A' = B ∨ A = C' ∨ A' = C ∨ B = C' ∨ B' = C
@@ -517,15 +523,16 @@ private theorem PappusConfig.isCollinear (h : PappusConfig A B C A' B' C' X Y Z)
     hA'B hAC' hA'C hBC' hB'C
 
 variable (K V) in
-/-- **Pappus' theorem** in the projective space `ℙ K V` over a field `K`, for every `V`. -/
+/-- *Pappus' theorem* in the projective space {lean}`ℙ K V` over a field {lean}`K`, for every
+{lean}`V`. -/
 theorem isPappian : IsPappian K V :=
   isPappian_def.2 fun _ _ _ _ _ _ _ _ _ hABC hABC' h₁ h₂ h₃ hX hX' hY hY' hZ hZ' =>
     PappusConfig.isCollinear ⟨hABC, hABC', h₁, h₂, h₃, hX, hX', hY, hY', hZ, hZ'⟩
 
 end Field
 
-/-- Pappus' theorem holds in `ℙ K V` exactly when `K` is commutative, or `V` has rank at most
-two (then no configuration satisfies the hypotheses). -/
+/-- Pappus' theorem holds in {lean}`ℙ K V` exactly when {lean}`K` is commutative, or {lean}`V` has
+rank at most two (then no configuration satisfies the hypotheses). -/
 theorem isPappian_iff :
     IsPappian K V ↔ (∀ a b : K, a * b = b * a) ∨ Module.rank K V ≤ 2 := by
   refine ⟨fun h => ?_, ?_⟩

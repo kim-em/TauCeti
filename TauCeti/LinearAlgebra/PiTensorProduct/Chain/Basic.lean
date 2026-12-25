@@ -7,32 +7,46 @@ module
 
 public import TauCeti.LinearAlgebra.Multilinear.Comp.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear lifts on finite tensor chains
 
-Given a family of `R`-modules `S : ℕ → Type*` over a commutative semiring `R`, the `j`-fold tensor
-chain is Mathlib's `⨂[R] i : Fin j, S i` (`PiTensorProduct R fun i : Fin j ↦ S i`). A chain of
-bilinear steps `b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)` induces the multilinear composite
-`TauCeti.MultilinearMap.compUpTo b j`, which descends via `PiTensorProduct.lift` to
-`TauCeti.TensorChain.liftₗ b j : M 0 →ₗ[R] (⨂[R] i : Fin j, S i) →ₗ[R] M j` (unbundled as
-`TauCeti.TensorChain.lift b x j`).
+Given a family of $`R`-modules $`S \colon \mathbb{N} \to \mathrm{Type}` over a commutative semiring
+$`R`, the $`j`-fold tensor chain is Mathlib's $`\bigotimes_{i : \operatorname{Fin}(j)} S(i)`
+({name}`PiTensorProduct` applied to $`R` and $`i \mapsto S(i)` for $`i : \operatorname{Fin}(j)`). A
+chain of bilinear steps $`b(j)`, an $`R`-linear map from $`S(j)` to the $`R`-linear maps from
+$`M(j)` to $`M(j + 1)` induces the multilinear composite {name}`TauCeti.MultilinearMap.compUpTo`
+applied to $`b` and $`j`, which descends via {name}`PiTensorProduct.lift` to
+{forward_lean}`TauCeti.TensorChain.liftₗ b j : M 0 →ₗ[R] (⨂[R] i : Fin j, S i) →ₗ[R] M j`
+(unbundled as {forward}`TauCeti.TensorChain.lift` applied to $`b`, $`x` and $`j`).
 
 ## Main definitions and results
 
-* `TauCeti.TensorChain.liftₗ`, `TauCeti.TensorChain.lift`: the linear extension of
-  `TauCeti.MultilinearMap.compUpTo` to `⨂[R] i : Fin j, S i` (linear in the starting vector
-  `x : M 0`), with `lift_tprod`, `lift_tprod_nat`, `lift_zero_apply`, `lift_finSnoc`,
-  `lift_finSnoc_id`, `lift_comp_map`, `map_eq_lift_finSnoc`, and stagewise equivariance
-  `lift_intertwine`.
+* {forward}`TauCeti.TensorChain.liftₗ`, {forward}`TauCeti.TensorChain.lift`: the linear extension of
+  {name}`TauCeti.MultilinearMap.compUpTo` to $`\bigotimes_{i : \operatorname{Fin}(j)} S(i)` (linear
+  in the starting vector $`x \in M(0)`), with
+  {forward (full := TauCeti.TensorChain.lift_tprod)}`lift_tprod`,
+  {forward (full := TauCeti.TensorChain.lift_tprod_nat)}`lift_tprod_nat`,
+  {forward (full := TauCeti.TensorChain.lift_zero_apply)}`lift_zero_apply`,
+  {forward (full := TauCeti.TensorChain.lift_finSnoc)}`lift_finSnoc`,
+  {forward (full := TauCeti.TensorChain.lift_finSnoc_id)}`lift_finSnoc_id`,
+  {forward (full := TauCeti.TensorChain.lift_comp_map)}`lift_comp_map`,
+  {forward (full := TauCeti.TensorChain.map_eq_lift_finSnoc)}`map_eq_lift_finSnoc`, and stagewise
+  equivariance {forward (full := TauCeti.TensorChain.lift_intertwine)}`lift_intertwine`.
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/Lib/General/LinearAlgebra/TensorChains.lean` (`New.TensorChain` and its
-API), rebuilt on Mathlib's `PiTensorProduct` (`⨂[R] i : Fin j, S i`) and generalized from
-`ℂ`-vector spaces and `ModuleCat ℂ` to modules over an arbitrary commutative semiring `R` in any
-universes.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC), the file grh/src/Lib/General/LinearAlgebra/TensorChains.lean (the source's
+New.TensorChain and its API), rebuilt on Mathlib's {name}`PiTensorProduct`
+($`\bigotimes_{i : \operatorname{Fin}(j)} S(i)`) and generalized from $`\mathbb{C}`-vector spaces
+and the category of $`\mathbb{C}`-modules to modules over an arbitrary commutative semiring $`R` in
+any universes.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -51,45 +65,46 @@ variable {R : Type*} [CommSemiring R]
   {M : ℕ → Type*} [∀ j, AddCommMonoid (M j)] [∀ j, Module R (M j)]
   {M' : ℕ → Type*} [∀ j, AddCommMonoid (M' j)] [∀ j, Module R (M' j)]
 
-/-! ### Universal lift on `⨂[R] i : Fin j, S i` -/
+/-! ### Universal lift on $`\bigotimes_{i : \operatorname{Fin}(j)} S(i)` -/
 
-/-- For bilinear steps `b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)`, the linear map
-`M 0 →ₗ[R] (⨂[R] i : Fin j, S i) →ₗ[R] M j` sending a starting vector `x : M 0` and pure tensor
-`⨂ₜ[R] i, f i` to `TauCeti.MultilinearMap.compUpTo b j f x`. -/
+/-- For bilinear steps {lean}`b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)`, the linear map
+{lean}`M 0 →ₗ[R] (⨂[R] i : Fin j, S i) →ₗ[R] M j` sending a starting vector $`x \in M(0)` and pure
+tensor $`\bigotimes_i f(i)` to {forward_lean}`TauCeti.MultilinearMap.compUpTo b j f x`. -/
 def liftₗ (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (j : ℕ) :
     M 0 →ₗ[R] (⨂[R] i : Fin j, S i) →ₗ[R] M j :=
   (PiTensorProduct.lift (TauCeti.MultilinearMap.compUpTo b j)).flip
 
-/-- For bilinear steps `b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)` and `x : M 0`, the linear map from
-`⨂[R] i : Fin j, S i` to `M j` extending `f ↦ TauCeti.MultilinearMap.compUpTo b j f x`. -/
+/-- For bilinear steps {lean}`b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)` and {lean}`x : M 0`, the linear
+map from {lean}`⨂[R] i : Fin j, S i` to {lean}`M j` extending
+{lean}`fun f => TauCeti.MultilinearMap.compUpTo b j f x`. -/
 def lift (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0) (j : ℕ) :
     (⨂[R] i : Fin j, S i) →ₗ[R] M j :=
   liftₗ b j x
 
-/-- Applying the bundled `liftₗ b j` to `x : M 0` gives `lift b x j`. -/
+/-- Applying the bundled {lean}`liftₗ b j` to {lean}`x : M 0` gives {lean}`lift b x j`. -/
 @[simp]
 theorem liftₗ_apply (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (j : ℕ) (x : M 0) :
     liftₗ b j x = lift b x j := by
   rw [lift]
 
-/-- On a pure tensor `PiTensorProduct.tprod R f`, `lift b x j` evaluates
-`TauCeti.MultilinearMap.compUpTo`. -/
+/-- On a pure tensor {lean}`PiTensorProduct.tprod R f`, {lean}`lift b x j` evaluates
+{name}`TauCeti.MultilinearMap.compUpTo`. -/
 @[simp]
 theorem lift_tprod (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0) (j : ℕ)
     (f : ∀ i : Fin j, S i) :
     lift b x j (PiTensorProduct.tprod R f) = TauCeti.MultilinearMap.compUpTo b j f x := by
   simp only [lift, liftₗ, LinearMap.flip_apply, PiTensorProduct.lift.tprod]
 
-/-- On the pure tensor of a sequence `f : ∀ i : ℕ, S i`, `lift b x j` evaluates
-`LinearMap.compUpTo (fun i ↦ b i (f i)) j x`. -/
+/-- On the pure tensor of a sequence {lean}`f : ∀ i : ℕ, S i`, {lean}`lift b x j` evaluates
+{lean}`LinearMap.compUpTo (fun i ↦ b i (f i)) j x`. -/
 theorem lift_tprod_nat (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (f : ∀ i : ℕ, S i) (x : M 0)
     (j : ℕ) :
     lift b x j (PiTensorProduct.tprod R (fun i : Fin j ↦ f i)) =
       LinearMap.compUpTo (fun i ↦ b i (f i)) j x := by
   rw [lift_tprod, TauCeti.MultilinearMap.compUpTo_nat]
 
-/-- On the empty tensor product `⨂[R] i : Fin 0, S i` (length zero), `lift b x 0` scales `x` by
-`PiTensorProduct.isEmptyEquiv (Fin 0) z`. -/
+/-- On the empty tensor product {lean}`⨂[R] i : Fin 0, S i` (length zero), {lean}`lift b x 0` scales
+{lean}`x` by {lean}`PiTensorProduct.isEmptyEquiv (Fin 0) z`. -/
 @[simp]
 theorem lift_zero_apply (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0)
     (z : ⨂[R] i : Fin 0, S i) :
@@ -103,8 +118,9 @@ theorem lift_zero_apply (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1))
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.toSpanSingleton_apply] using LinearMap.congr_fun h z
 
-/-- Evaluating `lift b x (j + 1)` on `PiTensorProduct.finSnoc R _ s z` applies `b j s` to
-`lift b x j z`. -/
+/-- Evaluating {lean}`lift b x (j + 1)` on
+{lean}`PiTensorProduct.finSnoc R (fun i : Fin (j + 1) ↦ S i) s z` applies {lean}`b j s` to
+{lean}`lift b x j z`. -/
 @[simp]
 theorem lift_finSnoc (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x : M 0) (j : ℕ) (s : S j)
     (z : ⨂[R] i : Fin j, S i) :
@@ -117,8 +133,9 @@ theorem lift_finSnoc (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (x
     simp
   exact LinearMap.congr_fun h z
 
-/-- Lifting the `finSnoc` chain from the empty tensor `PiTensorProduct.tprod R isEmptyElim`
-gives the identity map on `⨂[R] i : Fin j, S i`. -/
+/-- Lifting the {name (full := PiTensorProduct.finSnoc)}`finSnoc` chain from the empty tensor
+{lean}`(PiTensorProduct.tprod R isEmptyElim : ⨂[R] i : Fin 0, S i)` gives the identity map on
+{lean}`⨂[R] i : Fin j, S i`. -/
 @[simp]
 theorem lift_finSnoc_id (j : ℕ) :
     lift (R := R) (S := S) (M := fun k ↦ ⨂[R] i : Fin k, S i)
@@ -135,8 +152,8 @@ theorem lift_finSnoc_id (j : ℕ) :
     rw [← Fin.snoc_init_self f, ← PiTensorProduct.finSnoc_tprod, lift_finSnoc, ih,
       LinearMap.id_apply, PiTensorProduct.finSnoc_tprod]
 
-/-- Precomposing `lift b x j` with `PiTensorProduct.map (fun i : Fin j ↦ t i)` replaces each
-bilinear step `b i` by `b i ∘ₗ t i`. -/
+/-- Precomposing {lean}`lift b x j` with {lean}`PiTensorProduct.map (fun i : Fin j ↦ t i)` replaces
+each bilinear step $`b(i)` by {lean}`fun i ↦ b i ∘ₗ t i`. -/
 theorem lift_comp_map (b : ∀ j : ℕ, S' j →ₗ[R] M j →ₗ[R] M (j + 1))
     (t : ∀ j : ℕ, S j →ₗ[R] S' j) (x : M 0) (j : ℕ) :
     lift b x j ∘ₗ PiTensorProduct.map (fun i : Fin j ↦ t i) =
@@ -146,8 +163,8 @@ theorem lift_comp_map (b : ∀ j : ℕ, S' j →ₗ[R] M j →ₗ[R] M (j + 1))
   simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, PiTensorProduct.map_tprod,
     lift_tprod, TauCeti.MultilinearMap.compUpTo_comp]
 
-/-- `PiTensorProduct.map (fun i : Fin j ↦ t i)` is the lift of the precomposed `finSnoc` chain
-from the empty tensor. -/
+/-- {lean}`PiTensorProduct.map (fun i : Fin j ↦ t i)` is the lift of the precomposed
+{name (full := PiTensorProduct.finSnoc)}`finSnoc` chain from the empty tensor. -/
 theorem map_eq_lift_finSnoc (t : ∀ j : ℕ, S j →ₗ[R] S' j) (j : ℕ) :
     PiTensorProduct.map (fun i : Fin j ↦ t i) =
       lift (M := fun k ↦ ⨂[R] i : Fin k, S' i)
@@ -155,10 +172,11 @@ theorem map_eq_lift_finSnoc (t : ∀ j : ℕ, S j →ₗ[R] S' j) (j : ℕ) :
         (PiTensorProduct.tprod R isEmptyElim) j := by
   rw [← lift_comp_map, lift_finSnoc_id (S := S') j, LinearMap.id_comp]
 
-/-- Stagewise equivariance of `lift`: if stage maps `a j : M j →ₗ[R] M' j` and factor maps
-`t i : S i →ₗ[R] S' i` intertwine the bilinear steps on the first `j` stages
-(`a (i + 1) ∘ₗ b i s = b' i (t i s) ∘ₗ a i` for `i : Fin j`), then
-`a j (lift b x j z) = lift b' (a 0 x) j (PiTensorProduct.map (fun i : Fin j ↦ t i) z)`. -/
+/-- Stagewise equivariance of {name}`lift`: if stage maps {lean}`a j : M j →ₗ[R] M' j` and factor
+maps {lean}`(t : ∀ i, S i →ₗ[R] S' i)` intertwine the bilinear steps on the first {lean}`j` stages
+({lean}`∀ (i : Fin j) (s : S i), a (i + 1) ∘ₗ b i s = b' i (t i s) ∘ₗ a i` for
+$`i : \operatorname{Fin}(j)`), then
+{lean}`a j (lift b x j z) = lift b' (a 0 x) j (PiTensorProduct.map (fun i : Fin j ↦ t i) z)`. -/
 theorem lift_intertwine (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1))
     (b' : ∀ j : ℕ, S' j →ₗ[R] M' j →ₗ[R] M' (j + 1))
     (t : ∀ j : ℕ, S j →ₗ[R] S' j) (a : ∀ j : ℕ, M j →ₗ[R] M' j)

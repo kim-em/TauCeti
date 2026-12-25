@@ -9,65 +9,74 @@ public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.LinearAlgebra.Orientation
 import TauCeti.LinearAlgebra.Orientation.Basic
 import TauCeti.LinearAlgebra.Pi.SignChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation line of a vector space
 
-For a module `M` over an ordered commutative ring `𝕜` and a ring `R`, the **orientation line** of
-`M` with coefficients in `R` (`TauCeti.orientationLine R 𝕜 M ι`) is the `R`-module of the functions
-on the orientations of `M` that change sign with the orientation: the `g` with `g (-o) = -g o`.
-When `𝕜` is a linearly ordered field and the index type `ι` has the dimension of `M`, so that `M`
-has exactly two opposite orientations, it is a free `R`-module of rank one, with no preferred
-generator: evaluation at any orientation `o` identifies it with `R`
-(`Orientation.orientationLineEquiv`, an instance of
-`TauCeti.eval_bijective_of_mem_iff_apply_eq_neg`), and evaluation at `-o` is the opposite
-identification. For `R = ℤ` this is the orientation group `o(M)` of `M`, whose two generators are
-the two orientations. It is the fibre of the sign local system of an orientation double cover
-(`TauCeti.signFiber`), for a single vector space rather than the fibres of a bundle.
+For a module $`M` over an ordered commutative ring $`\mathbb{k}` and a ring $`R`, the *orientation
+line* of $`M` with coefficients in $`R` ({forward}`TauCeti.orientationLine` R 𝕜 M ι) is the
+$`R`-module of the functions on the orientations of $`M` that change sign with the orientation: the
+$`g` with $`g(-o) = -g(o)`. When $`\mathbb{k}` is a linearly ordered field and the index type
+$`\iota` has the dimension of $`M`, so that $`M` has exactly two opposite orientations, it is a free
+$`R`-module of rank one, with no preferred generator: evaluation at any orientation $`o` identifies
+it with $`R` ({forward}`Orientation.orientationLineEquiv`, an instance of
+{name}`TauCeti.eval_bijective_of_mem_iff_apply_eq_neg`), and evaluation at $`-o` is the opposite
+identification. For $`R = \mathbb{Z}` this is the orientation group $`o(M)` of $`M`, whose two
+generators are the two orientations. It is the fibre of the sign local system of an orientation
+double cover
+({name (scope := "TauCeti.AlgebraicTopology.LocalCoefficient.Sign.Basic")}`TauCeti.signFiber`), for
+a single vector space rather than the fibres of a bundle.
 
 The orientation lines are the coefficient-free form of choices of orientations. The integral Morse
 complex, for instance, is the sum of the orientation lines of the unstable manifolds at the
 critical points; choosing orientations identifies it with the free module on the critical points.
 
-A linear isomorphism `e : M ≃ₗ[𝕜] N` transports orientations, and hence orientation lines
-(`LinearEquiv.orientationLineCongr`): a function on the orientations of `M` goes to the function
-on those of `N` taking the value `g o` at the image of `o`. More generally, any map `φ` from the
-orientations of `M` to those of `N` with `φ (-o) = -φ o` transports orientation lines
-(`TauCeti.orientationLineCongrOfMap`), the transported function taking the value `g o` at
-`φ o`. This covers, for instance, the orientation induced on a hyperplane by a transverse vector
-(`Orientation.transverse`), which is not induced by a linear isomorphism.
+A linear isomorphism $`e : M \simeq_{\mathbb{k}} N` transports orientations, and hence orientation
+lines ({forward}`LinearEquiv.orientationLineCongr`): a function on the orientations of $`M` goes to
+the function on those of $`N` taking the value $`g(o)` at the image of $`o`. More generally, any map
+$`\varphi` from the orientations of $`M` to those of $`N` with $`\varphi (-o) = -\varphi o`
+transports orientation lines ({forward}`TauCeti.orientationLineCongrOfMap`), the transported
+function taking the value $`g(o)` at $`\varphi o`. This covers, for instance, the orientation
+induced on a hyperplane by a transverse vector
+({name (scope := "TauCeti.LinearAlgebra.Orientation.Transverse")}`Orientation.transverse`), which is
+not induced by a linear isomorphism.
 
 ## Main definitions
 
-* `TauCeti.orientationLine R 𝕜 M ι`: the functions on `Orientation 𝕜 M ι` with values in `R`
-  that change sign with the orientation.
-* `Orientation.orientationLineEquiv`: evaluation at an orientation, an isomorphism with `R`.
-* `LinearEquiv.orientationLineCongr`: transport of orientation lines along a linear isomorphism.
-* `TauCeti.orientationLineCongrOfMap`: transport of orientation lines along a map of
+* {forward}`TauCeti.orientationLine` R 𝕜 M ι: the functions on {name}`Orientation` 𝕜 M ι with values
+  in $`R` that change sign with the orientation.
+* {forward}`Orientation.orientationLineEquiv`: evaluation at an orientation, an isomorphism with
+  $`R`.
+* {forward}`LinearEquiv.orientationLineCongr`: transport of orientation lines along a linear
+  isomorphism.
+* {forward}`TauCeti.orientationLineCongrOfMap`: transport of orientation lines along a map of
   orientations commuting with negation.
-* `TauCeti.orientationLineSelf`: the generator of the orientation line of the scalars, with value
-  `1` at the orientation of the basis `1`.
+* {forward}`TauCeti.orientationLineSelf`: the generator of the orientation line of the scalars, with
+  value $`1` at the orientation of the basis $`1`.
 
 ## Main results
 
-* `Orientation.orientationLineEquiv_neg`: evaluation at the opposite orientation is the opposite
-  identification with `R`.
-* `LinearEquiv.orientationLineCongr_apply_map`: the transported function at the transported
+* {forward}`Orientation.orientationLineEquiv_neg`: evaluation at the opposite orientation is the
+  opposite identification with $`R`.
+* {forward}`LinearEquiv.orientationLineCongr_apply_map`: the transported function at the transported
   orientation.
-* `LinearEquiv.orientationLineCongr_symm`, `LinearEquiv.orientationLineCongr_refl` and
-  `LinearEquiv.orientationLineCongr_trans`: transport along the inverse isomorphism, the identity
-  and a composite.
-* `TauCeti.orientationLine_apply_neg_one_pow_smul`: the value at `(-1) ^ n • o` is `(-1) ^ n` times
-  the value at `o`.
-* `TauCeti.orientationLineCongrOfMap_apply_map`: the transported function at `φ o` is the
-  original function at `o`.
-* `TauCeti.orientationLineCongrOfMap_map`: transport along the map of orientations induced by
-  a linear isomorphism is `LinearEquiv.orientationLineCongr`.
+* {forward}`LinearEquiv.orientationLineCongr_symm`, {forward}`LinearEquiv.orientationLineCongr_refl`
+  and {forward}`LinearEquiv.orientationLineCongr_trans`: transport along the inverse isomorphism,
+  the identity and a composite.
+* {forward}`TauCeti.orientationLine_apply_neg_one_pow_smul`: the value at $`(-1)^n \cdot o` is
+  $`(-1)^n` times the value at $`o`.
+* {forward}`TauCeti.orientationLineCongrOfMap_apply_map`: the transported function at $`\varphi o`
+  is the original function at $`o`.
+* {forward}`TauCeti.orientationLineCongrOfMap_map`: transport along the map of orientations induced
+  by a linear isomorphism is {forward}`LinearEquiv.orientationLineCongr`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over `ℤ`).
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over $`\mathbb{Z}`).
 -/
 
 public section
@@ -81,10 +90,11 @@ section CommRing
 variable (R : Type*) [Ring R] (𝕜 : Type*) [CommRing 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing 𝕜]
   (M : Type*) [AddCommGroup M] [Module 𝕜 M] (ι : Type*)
 
-/-- The **orientation line** of `M` with coefficients in `R`: the functions `g` on the orientations
-of `M` with `g (-o) = -g o`. When `𝕜` is a linearly ordered field and `ι` has the dimension of
-`M`, it is free of rank one over `R`, evaluation at either orientation being an isomorphism with
-`R` (`Orientation.orientationLineEquiv`). -/
+/-- The *orientation line* of {lean}`M` with coefficients in {lean}`R`: the functions $`g` on the
+orientations of {lean}`M` with $`g(-o) = -g(o)`. When {lean}`𝕜` is a linearly ordered field and
+{lean}`ι` has the dimension of {lean}`M`, it is free of rank one over {lean}`R`, evaluation at
+either orientation being an isomorphism with {lean}`R`
+({forward}`Orientation.orientationLineEquiv`). -/
 def orientationLine : Submodule R (Orientation 𝕜 M ι → R) where
   carrier := {g | Function.Odd g}
   add_mem' := Function.Odd.add
@@ -113,8 +123,8 @@ section Field
 variable {R : Type*} [Ring R] {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   {M : Type*} [AddCommGroup M] [Module 𝕜 M] {ι : Type*}
 
-/-- Evaluation at an orientation is bijective on the orientation line, when `ι` has the dimension
-of `M`: the orientations are `o` and `-o`. -/
+/-- Evaluation at an orientation is bijective on the orientation line, when {lean}`ι` has the
+dimension of {lean}`M`: the orientations are {lean}`o` and $`-o`. -/
 private theorem orientationLine_eval_bijective [Fintype ι] (h : Fintype.card ι = finrank 𝕜 M)
     (o : Orientation 𝕜 M ι) :
     Function.Bijective fun g : orientationLine R 𝕜 M ι ↦ (g : Orientation 𝕜 M ι → R) o :=
@@ -122,15 +132,15 @@ private theorem orientationLine_eval_bijective [Fintype ι] (h : Fintype.card ι
     (fun o' : Orientation 𝕜 M ι ↦ o'.eq_or_eq_neg_of_card_eq_finrank o h)
     fun _ ↦ mem_orientationLine_iff
 
-/-- Two elements of the orientation line agree as soon as they agree at one orientation, when `ι`
-has the dimension of `M`. -/
+/-- Two elements of the orientation line agree as soon as they agree at one orientation, when
+{lean}`ι` has the dimension of {lean}`M`. -/
 theorem orientationLine_ext [Fintype ι] (h : Fintype.card ι = finrank 𝕜 M)
     (o : Orientation 𝕜 M ι) {g g' : orientationLine R 𝕜 M ι}
     (hg : (g : Orientation 𝕜 M ι → R) o = (g' : Orientation 𝕜 M ι → R) o) : g = g' :=
   (orientationLine_eval_bijective h o).1 hg
 
-/-- An element of the orientation line, evaluated at `(-1) ^ n • o`, is `(-1) ^ n` times its value
-at `o`. -/
+/-- An element of the orientation line, evaluated at $`(-1)^n \cdot o`, is $`(-1)^n` times its value
+at {lean}`o`. -/
 @[simp]
 theorem orientationLine_apply_neg_one_pow_smul (g : orientationLine R 𝕜 M ι) (n : ℕ)
     (o : Orientation 𝕜 M ι) :
@@ -154,8 +164,8 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
 
 variable (o : Orientation 𝕜 M ι) (R : Type*) [Ring R] (h : Fintype.card ι = finrank 𝕜 M)
 
-/-- **Evaluation at an orientation** identifies the orientation line with the coefficients, when
-`ι` has the dimension of `M`. -/
+/-- *Evaluation at an orientation* identifies the orientation line with the coefficients, when
+{lean}`ι` has the dimension of {lean}`M`. -/
 noncomputable def orientationLineEquiv : orientationLine R 𝕜 M ι ≃ₗ[R] R :=
   LinearEquiv.ofBijective ((LinearMap.proj o).comp (orientationLine R 𝕜 M ι).subtype)
     (orientationLine_eval_bijective h o)
@@ -167,18 +177,19 @@ theorem orientationLineEquiv_apply (g : orientationLine R 𝕜 M ι) :
     o.orientationLineEquiv R h g = (g : Orientation 𝕜 M ι → R) o :=
   (rfl)
 
-/-- The element of the orientation line with value `r` at `o`, evaluated at `o`. -/
+/-- The element of the orientation line with value {lean}`r` at {lean}`o`, evaluated at {lean}`o`.
+-/
 @[simp]
 theorem orientationLineEquiv_symm_apply_self (r : R) :
     ((o.orientationLineEquiv R h).symm r : Orientation 𝕜 M ι → R) o = r :=
   (o.orientationLineEquiv R h).apply_symm_apply r
 
-/-- The element of the orientation line with value `r` at `o`, evaluated at `-o`. -/
+/-- The element of the orientation line with value {lean}`r` at {lean}`o`, evaluated at $`-o`. -/
 theorem orientationLineEquiv_symm_apply_neg (r : R) :
     ((o.orientationLineEquiv R h).symm r : Orientation 𝕜 M ι → R) (-o) = -r := by
   rw [orientationLine_apply_neg, orientationLineEquiv_symm_apply_self]
 
-/-- **Evaluation at the opposite orientation is the opposite identification** of the orientation
+/-- *Evaluation at the opposite orientation is the opposite identification* of the orientation
 line with the coefficients. -/
 theorem orientationLineEquiv_neg (g : orientationLine R 𝕜 M ι) :
     (-o).orientationLineEquiv R h g = -o.orientationLineEquiv R h g :=
@@ -194,9 +205,9 @@ variable {𝕜 : Type*} [CommRing 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing
   {M N : Type*} [AddCommGroup M] [Module 𝕜 M] [AddCommGroup N] [Module 𝕜 N] {ι : Type*}
   (e : M ≃ₗ[𝕜] N) (R : Type*) [Ring R]
 
-/-- **Transport of orientation lines** along a linear isomorphism `e`: a function `g` on the
-orientations of `M` goes to the function on the orientations of `N` whose value at the image of
-`o` under `e` is `g o`. -/
+/-- *Transport of orientation lines* along a linear isomorphism {lean}`e`: a function $`g` on the
+orientations of {lean}`M` goes to the function on the orientations of {lean}`N` whose value at the
+image of $`o` under {lean}`e` is $`g(o)`. -/
 noncomputable def orientationLineCongr : orientationLine R 𝕜 M ι ≃ₗ[R] orientationLine R 𝕜 N ι where
   toFun g := ⟨fun o ↦ (g : Orientation 𝕜 M ι → R) (Orientation.map ι e.symm o), fun o ↦ by
     simp [Orientation.map_neg]⟩
@@ -259,12 +270,13 @@ variable [FiniteDimensional 𝕜 M] (φ : Orientation 𝕜 M ι → Orientation 
   (hN : Fintype.card κ = finrank 𝕜 N)
 
 variable (R) in
-/-- **Transport of orientation lines along a map of orientations.** For a map `φ` from the
-orientations of `M` to those of `N` with `φ (-o) = -φ o`, a function `g` on the orientations of `M`
-goes to the function on those of `N` whose value at `φ o` is `g o`
-(`TauCeti.orientationLineCongrOfMap_apply_map`). It is the inverse of the pullback `g ↦ g ∘ φ`
-(`TauCeti.orientationLineCongrOfMap_symm_apply`), which is bijective because each space has exactly
-two opposite orientations. -/
+/-- *Transport of orientation lines along a map of orientations.* For a map {lean}`φ` from the
+orientations of {lean}`M` to those of {lean}`N` with $`\varphi (-o) = -\varphi o`, a function $`g`
+on the orientations of {lean}`M` goes to the function on those of {lean}`N` whose value at
+$`\varphi o` is $`g(o)` ({forward}`TauCeti.orientationLineCongrOfMap_apply_map`). It is the inverse
+of the pullback $`g \mapsto g \circ \varphi`
+({forward}`TauCeti.orientationLineCongrOfMap_symm_apply`), which is bijective because each space has
+exactly two opposite orientations. -/
 noncomputable def orientationLineCongrOfMap :
     orientationLine R 𝕜 M ι ≃ₗ[R] orientationLine R 𝕜 N κ :=
   let pullback : orientationLine R 𝕜 N κ →ₗ[R] orientationLine R 𝕜 M ι :=
@@ -277,7 +289,7 @@ noncomputable def orientationLineCongrOfMap :
     exact (Function.Bijective.of_comp_iff' (orientationLine_eval_bijective hM o₀) _).1
       (orientationLine_eval_bijective hN (φ o₀)))).symm
 
-/-- The inverse transport along `φ`, evaluated at `o`, is the value at `φ o`. -/
+/-- The inverse transport along {lean}`φ`, evaluated at {lean}`o`, is the value at {lean}`φ o`. -/
 @[simp]
 theorem orientationLineCongrOfMap_symm_apply (g : orientationLine R 𝕜 N κ)
     (o : Orientation 𝕜 M ι) :
@@ -285,7 +297,7 @@ theorem orientationLineCongrOfMap_symm_apply (g : orientationLine R 𝕜 N κ)
       (g : Orientation 𝕜 N κ → R) (φ o) :=
   (rfl)
 
-/-- The function transported along `φ` takes the value `g o` at `φ o`. -/
+/-- The function transported along {lean}`φ` takes the value $`g(o)` at {lean}`φ o`. -/
 @[simp]
 theorem orientationLineCongrOfMap_apply_map (g : orientationLine R 𝕜 M ι)
     (o : Orientation 𝕜 M ι) :
@@ -293,8 +305,8 @@ theorem orientationLineCongrOfMap_apply_map (g : orientationLine R 𝕜 M ι)
       (g : Orientation 𝕜 M ι → R) o := by
   rw [← orientationLineCongrOfMap_symm_apply φ hφ hM hN, LinearEquiv.symm_apply_apply]
 
-/-- Transport along the map of orientations induced by a linear isomorphism `e` is the transport
-`LinearEquiv.orientationLineCongr` along `e`. -/
+/-- Transport along the map of orientations induced by a linear isomorphism {lean}`e` is the
+transport {name}`LinearEquiv.orientationLineCongr` along {lean}`e`. -/
 @[simp]
 theorem orientationLineCongrOfMap_map (e : M ≃ₗ[𝕜] N) (hN' : Fintype.card ι = finrank 𝕜 N) :
     orientationLineCongrOfMap R (Orientation.map ι e) (Orientation.map_neg e) hM hN' =
@@ -312,17 +324,17 @@ section Self
 
 variable (R : Type*) [Ring R] (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- The generator of the orientation line of the scalar field `𝕜`, viewed as a line over itself:
-the element with value `1` at the orientation of the basis `1`
-(`TauCeti.orientationLineSelf_apply_singleton`). When a trajectory space is cut out by a
-comparison map whose flow-line component takes values in `𝕜`, it is the coefficient of that
+/-- The generator of the orientation line of the scalar field {lean}`𝕜`, viewed as a line over
+itself: the element with value $`1` at the orientation of the basis $`1`
+({forward}`TauCeti.orientationLineSelf_apply_singleton`). When a trajectory space is cut out by a
+comparison map whose flow-line component takes values in {lean}`𝕜`, it is the coefficient of that
 canonically oriented line. -/
 noncomputable def orientationLineSelf : orientationLine R 𝕜 𝕜 (Fin 1) :=
   ((Basis.singleton (Fin 1) 𝕜).orientation.orientationLineEquiv R
     ((Fintype.card_fin 1).trans (finrank_self 𝕜).symm)).symm 1
 
-/-- The generator of the orientation line of the scalars takes the value `1` at the orientation of
-the basis `1`. -/
+/-- The generator of the orientation line of the scalars takes the value $`1` at the orientation of
+the basis $`1`. -/
 @[simp]
 theorem orientationLineSelf_apply_singleton :
     (orientationLineSelf R 𝕜 : Orientation 𝕜 𝕜 (Fin 1) → R)

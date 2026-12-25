@@ -8,65 +8,71 @@ module
 public import TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic
 public import TauCeti.LinearAlgebra.Orientation.FiberProduct.Line
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient transports at broken Morse–Bott trajectories
 
-The negative normal bundles `ν⁻_C` of the critical submanifolds of a Morse–Bott function need not
-be orientable, so the Morse–Bott complex has coefficients in their orientation lines
-`o(ν⁻_C)` (`TauCeti.orientationLine`) rather than in chosen orientations. This file restates the
-orientation identities of `TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic` at a trajectory
-broken at a critical submanifold `E` as identities of coefficient transports between orientation
-lines, built from the transports of short exact sequences
-(`TauCeti.orientationLineShortExact`, `TauCeti.orientationLineShortExactLeft`) and of transverse
-fibre products (`TauCeti.orientationLineFiberProduct`).
+The negative normal bundles $`\nu^-_C` of the critical submanifolds of a Morse–Bott function need
+not be orientable, so the Morse–Bott complex has coefficients in their orientation lines
+$`o(\nu^-_C)` ({name}`TauCeti.orientationLine`) rather than in chosen orientations. This file
+restates the orientation identities of
+{module}`TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic` at a trajectory broken at a critical
+submanifold $`E` as identities of coefficient transports between orientation lines, built from the
+transports of short exact sequences ({name}`TauCeti.orientationLineShortExact`,
+{name}`TauCeti.orientationLineShortExactLeft`) and of transverse fibre products
+({name}`TauCeti.orientationLineFiberProduct`).
 
-The setting is that of `TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic`. At a point of a
-trajectory from `C` to `E`, the comparison map `A : P → K × N × T` reads the tangent space `P` of
-the unstable manifold of `C` against the flow line `K`, the negative normal fibre `N = ν⁻_E` and
-the tangent space `T = TE`; its `K × N`-component has kernel `M₁ = T𝓜(C, E)`, and the
-`T`-component restricts to the endpoint map `τ : M₁ → T`, with kernel `ker A`. At a point of a
-trajectory from `E` to `D` the comparison map `B = (B₁, B₂) : N × T → K × Q`, `Q = ν⁻_D`, has
-kernel `M₂ = T𝓜(E, D)`. The flow line `K` carries the generator `TauCeti.orientationLineSelf`
-of its orientation line.
+The setting is that of {module}`TauCeti.LinearAlgebra.Orientation.BottBreaking.Basic`. At a point of
+a trajectory from $`C` to $`E`, the comparison map $`A : P \to K \times N \times T` reads the
+tangent space $`P` of the unstable manifold of $`C` against the flow line $`K`, the negative normal
+fibre $`N = \nu^-_E` and the tangent space $`T = TE`; its $`K \times N`-component has kernel
+$`M_1 = T\mathcal{M}(C, E)`, and the $`T`-component restricts to the endpoint map
+$`\tau : M_1 \to T`, with kernel $`\ker A`. At a point of a trajectory from $`E` to $`D` the
+comparison map $`B = (B_1, B_2) : N \times T \to K \times Q`, $`Q = \nu^-_D`, has kernel
+$`M_2 = T\mathcal{M}(E, D)`. The flow line $`K` carries the generator
+{name}`TauCeti.orientationLineSelf` of its orientation line.
 
 At a point, the coefficient form of the trajectory identification
-`det T W^u(C) ≃ det T𝓜(C, E) ⊗ ℝ_flow ⊗ det ν⁻_E` is the transport
-`o(P) × o(K × N) → o(M₁)` of `0 → M₁ → P → K × N → 0`, with `o(P)` itself the transport
-`o(ν⁻_C) × o(TC) → o(P)` of the fibre-first convention `[T W^u(C)] = [ν⁻_C][TC]`. With these
-transports:
+$`\det T W^u(C) \simeq \det T\mathcal{M}(C, E) \otimes \mathbb{R}_{\mathrm{flow}} \otimes \det \nu^-_E`
+is the transport $`o(P) \times o(K \times N) \to o(M_1)` of $`0 \to M_1 \to P \to K \times N \to 0`,
+with $`o(P)` itself the transport $`o(\nu^-_C) \times o(TC) \to o(P)` of the fibre-first convention
+$`[T W^u(C)] = [\nu^-_C][TC]`. With these transports:
 
-* **The fibre of the endpoint map.** Transporting `(κ, τ)` from `o(ker A) × o(T)` to `o(M₁)`
-  and then, with the coefficient of `K × N`, to `o(P)` is `(-1) ^ (dim T · (1 + dim N))` times
-  the transport of `κ` with the coefficient of `K × N × T`
-  (`TauCeti.orientationLineShortExact_orientationLineShortExact_endpointOfProdMapFst`, for any
-  first factor `L` in place of `K`).
-* **The limiting tangent space.** The coefficient of `ker G`, `G = (id × B₂) ∘ A`, the limit of
-  the tangent spaces of `𝓜(C, D)` at the broken trajectory, is `(-1) ^ (dim M₂ + 1 +
-  dim T · (1 + dim N))` times the coefficient built from the fibre `ker A` of the endpoint map
-  and from `M₂`
-  (`TauCeti.smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact`).
-* **The broken face.** Transported to the hyperplane `H` of `ker G` spanned by the broken stratum
-  along an outward vector, the coefficient of `ker G` is `(-1) ^ (m_CE + e λ_E)` times the
-  fibre product coefficient of `𝓜(C, E) ×_E 𝓜(E, D)`, with `m_CE = dim M₁`, `e = dim T` and
-  `λ_E = dim N`
-  (`TauCeti.smul_orientationLineCongrOfMap_transverse_eq_orientationLineFiberProduct`). This is
-  the coefficient form of the outward-first sign of the broken face.
+* *The fibre of the endpoint map.* Transporting $`(\kappa, \tau)` from $`o(\ker A) \times o(T)` to
+  $`o(M_1)` and then, with the coefficient of $`K \times N`, to $`o(P)` is
+  $`(-1)^{\dim T \cdot (1 + \dim N)}` times the transport of $`\kappa` with the coefficient of
+  $`K \times N \times T`
+  ({forward}`TauCeti.orientationLineShortExact_orientationLineShortExact_endpointOfProdMapFst`, for
+  any first factor $`L` in place of $`K`).
+* *The limiting tangent space.* The coefficient of $`\ker G`, $`G = (id \times B_2) \circ A`, the
+  limit of the tangent spaces of $`\mathcal{M}(C, D)` at the broken trajectory, is
+  $`(-1)^{\dim M_2 + 1 + \dim T \cdot (1 + \dim N)}` times the coefficient built from the fibre
+  $`\ker A` of the endpoint map and from $`M_2`
+  ({forward}`TauCeti.smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact`).
+* *The broken face.* Transported to the hyperplane $`H` of $`\ker G` spanned by the broken stratum
+  along an outward vector, the coefficient of $`\ker G` is $`(-1)^{m_{CE} + e \lambda_E}` times the
+  fibre product coefficient of $`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)`, with
+  $`m_{CE} = \dim M_1`, $`e = \dim T` and $`\lambda_E = \dim N`
+  ({forward}`TauCeti.smul_orientationLineCongrOfMap_transverse_eq_orientationLineFiberProduct`).
+  This is the coefficient form of the outward-first sign of the broken face.
 
-The coefficients of `N` and `T` enter the broken side twice, once in each trajectory space, and
+The coefficients of $`N` and $`T` enter the broken side twice, once in each trajectory space, and
 the glued side not at all. So the last two identities hold up to the pairings
-`(n, n') ↦ n oN * n' oN` and `(τ, τ') ↦ τ oT * τ' oT` of these orientation lines with themselves,
-which do not depend on the orientations `oN` and `oT`. Each identity is read off from the
-corresponding orientation identity by evaluating at one orientation.
+$`(n, n') \mapsto n(oN) \cdot n'(oN)` and $`(\tau, \tau') \mapsto \tau(oT) \cdot \tau'(oT)` of these
+orientation lines with themselves, which do not depend on the orientations $`oN` and $`oT`. Each
+identity is read off from the corresponding orientation identity by evaluating at one orientation.
 
 ## Main results
 
-* `TauCeti.orientationLineShortExact_orientationLineShortExact_endpointOfProdMapFst`:
+* {forward}`TauCeti.orientationLineShortExact_orientationLineShortExact_endpointOfProdMapFst`:
   the coefficient of the fibre of the endpoint map.
-* `TauCeti.smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact`: the
-  coefficient of the limiting tangent space at a broken trajectory.
-* `TauCeti.smul_orientationLineCongrOfMap_transverse_eq_orientationLineFiberProduct`: the sign of
-  the broken face for coefficients.
+* {forward}`TauCeti.smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact`:
+  the coefficient of the limiting tangent space at a broken trajectory.
+* {forward}`TauCeti.smul_orientationLineCongrOfMap_transverse_eq_orientationLineFiberProduct`: the
+  sign of the broken face for coefficients.
 
 ## References
 
@@ -89,13 +95,14 @@ variable {R : Type*} [CommRing R] {K P L N T : Type*} [Field K] [LinearOrder K]
   [FiniteDimensional K L] [FiniteDimensional K N] [FiniteDimensional K T]
   {A : P →ₗ[K] L × N × T} {k l ν e : ℕ}
 
-/-- **The coefficient of the fibre of the endpoint map.** Let `A : P → L × N × T` be onto, with
-`M = ker ((id × fst) ∘ A)` and endpoint map `τ : M → T`, whose kernel is `ker A`. Transporting
-`(κ, τ)` along `0 → ker A → M → T → 0` and then, with the product coefficient of `ℓ` and `n`, along
-`0 → M → P → L × N → 0` gives `(-1) ^ (dim T · (dim L + dim N))` times the transport of `κ` with the
-product coefficient of `ℓ`, `n` and `τ` along `0 → ker A → P → L × N × T → 0`, reindexed. This is
-the coefficient form of
-`Orientation.shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst`. -/
+/-- *The coefficient of the fibre of the endpoint map.* Let $`A : P \to L \times N \times T` be
+onto, with $`M = \ker ((\operatorname{id} \times \operatorname{fst}) \circ A)` and endpoint map
+$`\tau : M \to T`, whose kernel is {lean}`ker A`. Transporting $`(\kappa, \tau)` along
+$`0 \to \ker A \to M \to T \to 0` and then, with the product coefficient of {lean}`ℓ` and {lean}`n`,
+along $`0 \to M \to P \to L \times N \to 0` gives $`(-1)^{\dim T \cdot (\dim L + \dim N)}` times the
+transport of {lean}`κ` with the product coefficient of {lean}`ℓ`, {lean}`n` and {lean}`τ` along
+$`0 \to \ker A \to P \to L \times N \times T \to 0`, reindexed. This is the coefficient form of
+{name}`Orientation.shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst`. -/
 theorem orientationLineShortExact_orientationLineShortExact_endpointOfProdMapFst
     (hA : Function.Surjective A)
     (hk : finrank K (ker A) = k) (hl : finrank K L = l) (hν : finrank K N = ν)
@@ -155,20 +162,23 @@ variable {R : Type*} [CommRing R] {K P N T Q : Type*} [Field K] [LinearOrder K]
   [FiniteDimensional K N] [FiniteDimensional K T] [FiniteDimensional K Q]
   {A : P →ₗ[K] K × N × T} {B₁ : N × T →ₗ[K] K} {B₂ : N × T →ₗ[K] Q} {k m₂ ν e c : ℕ}
 
-/-- **The coefficient of the limiting tangent space at a broken trajectory.** Let
-`A : P → K × N × T` and `B = (B₁, B₂) : N × T → K × Q` be onto. The coefficient of `ker G`,
-`G = (id × B₂) ∘ A`, transported from `g ∈ o(P)` and `q ∈ o(Q)` along
-`0 → ker G → P → K × Q → 0`, is, up to the pairings of the coefficients `n, n'` of `N` and
-`τ, τ'` of `T`, `(-1) ^ (dim M₂ + 1 + dim T · (1 + dim N))` times the coefficient built along
-`0 → ker A → ker G → ker B₂ → 0` from:
+/-- *The coefficient of the limiting tangent space at a broken trajectory.* Let
+$`A : P \to K \times N \times T` and $`B = (B_1, B_2) : N \times T \to K \times Q` be onto. The
+coefficient of $`\ker G`, $`G = (id \times B_2) \circ A`, transported from $`g \in o(P)` and
+$`q \in o(Q)` along $`0 \to \ker G \to P \to K \times Q \to 0`, is, up to the pairings of the
+coefficients $`n, n'` of {lean}`N` and $`\tau, \tau'` of {lean}`T`,
+$`(-1)^{\dim M_2 + 1 + \dim T \cdot (1 + \dim N)}` times the coefficient built along
+$`0 \to \ker A \to \ker G \to \ker B_2 \to 0` from:
 
-* the coefficient of the fibre `ker A` of the endpoint map, transported from `g` and `n` to
-  `o(M₁)` and then with `τ` to `o(ker A)`;
-* the coefficient of `ker B₂ ≃ ker (id × B₂)` built along `0 → M₂ → ker B₂ → K → 0` from the
-  coefficient of `M₂ = ker B`, transported from `n'`, `τ'` and `q`.
+* the coefficient of the fibre {lean}`ker A` of the endpoint map, transported from {lean}`g` and
+  {lean}`n` to $`o(M_1)` and then with {lean}`τ` to $`o(\ker A)`;
+* the coefficient of $`\ker B_2 \simeq \ker (id \times B_2)` built along
+  $`0 \to M_2 \to \ker B_2 \to K \to 0` from the coefficient of $`M_2 = \ker B`, transported from
+  {lean}`n'`, {lean}`τ'` and {lean}`q`.
 
-The flow line `K` carries the generator `TauCeti.orientationLineSelf`. This is the coefficient form
-of `Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`. -/
+The flow line {lean}`K` carries the generator {name}`TauCeti.orientationLineSelf`. This is the
+coefficient form of
+{name}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`. -/
 theorem smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact
     (hA : Function.Surjective A) (hB : Function.Surjective (B₁.prod B₂))
     (hk : finrank K (ker A) = k) (hm₂ : finrank K (ker (B₁.prod B₂)) = m₂)
@@ -261,23 +271,26 @@ theorem smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineSh
     orientationLineSelf_apply_singleton, neg_one_pow_mul_neg_one_pow_mul]
   ring
 
-/-- **The sign of the broken face, for coefficients.** In the setting of
-`TauCeti.smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact`, let
-`φ : M₁ ×_T M₂ ≃ H` identify the fibre product of the endpoint map `M₁ → T` and the source map
-`M₂ → T` with the hyperplane `H = ker ((id × B) ∘ A)` of `ker G`, compatibly with the two
-extensions of `M₂` by `ker A`, and let `v ∈ ker G` satisfy `B₁ (A v)_{N × T} < 0`. Transport the
-coefficient of `ker G`, built from `g ∈ o(P)` and `q ∈ o(Q)`, to `H` along the orientation induced
-by `v`, outward first. Up to the pairings of the coefficients `n, n'` of `N` and `τ, τ'` of `T`,
-this is `(-1) ^ (m_CE + e λ_E)` times the image under `φ` of the fibre product coefficient of the
-coefficient of `M₁` (from `g` and `n`), of `τ`, and of the coefficient of `M₂` (from `n'`, `τ'` and
-`q`), where `m_CE = dim M₁ = dim ker A + dim T`, `e = dim T` and `λ_E = dim N`.
+/-- *The sign of the broken face, for coefficients.* In the setting of
+{name}`TauCeti.smul_orientationLineShortExactLeft_ker_prodMap_comp_eq_orientationLineShortExact`,
+let $`\varphi : M_1 \times_T M_2 \simeq H` identify the fibre product of the endpoint map
+$`M_1 \to T` and the source map $`M_2 \to T` with the hyperplane $`H = \ker ((id \times B) \circ A)`
+of $`\ker G`, compatibly with the two extensions of $`M_2` by {lean}`ker A`, and let $`v \in \ker G`
+satisfy $`B_1 (A v)_{N \times T} < 0`. Transport the coefficient of $`\ker G`, built from
+$`g \in o(P)` and $`q \in o(Q)`, to $`H` along the orientation induced by {lean}`v`, outward first.
+Up to the pairings of the coefficients $`n, n'` of {lean}`N` and $`\tau, \tau'` of {lean}`T`, this
+is $`(-1)^{m_{CE} + e \lambda_E}` times the image under {lean}`φ` of the fibre product coefficient
+of the coefficient of $`M_1` (from {lean}`g` and {lean}`n`), of {lean}`τ`, and of the coefficient of
+$`M_2` (from {lean}`n'`, {lean}`τ'` and {lean}`q`), where
+$`m_{CE} = \dim M_1 = \dim \ker A + \dim T`, $`e = \dim T` and $`\lambda_E = \dim N`.
 
 This is the coefficient form of
-`Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct`. For a broken
-Morse–Bott trajectory through `E`, with the flow line oriented by the flow, it is the
-outward-first summand `m_CE + e λ_E` of the sign of the face `𝓜(C, E) ×_E 𝓜(E, D)` of the
-compactified trajectory space on coefficients in the orientation lines of the negative bundles,
-conditionally on the comparisons described there. -/
+{name}`Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct`. For a broken
+Morse–Bott trajectory through $`E`, with the flow line oriented by the flow, it is the outward-first
+summand $`m_{CE} + e \lambda_E` of the sign of the face
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)` of the compactified trajectory space on coefficients
+in the orientation lines of the negative bundles, conditionally on the comparisons described there.
+-/
 theorem smul_orientationLineCongrOfMap_transverse_eq_orientationLineFiberProduct
     (hA : Function.Surjective A) (hB : Function.Surjective (B₁.prod B₂))
     (hk : finrank K (ker A) = k) (hm₂ : finrank K (ker (B₁.prod B₂)) = m₂)

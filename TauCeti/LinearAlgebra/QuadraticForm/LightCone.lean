@@ -13,70 +13,78 @@ import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
 import TauCeti.LinearAlgebra.TensorProduct.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors orthogonal to a maximal positive-definite subspace, and the light cone
 
-Let `Q` be a quadratic form on a finite-dimensional vector space over a linearly ordered field,
-and let `P` be a subspace on which `Q` is positive definite and whose dimension is the positive
-index of inertia `sigPos Q`. Then `Q` is negative semidefinite on the polar-orthogonal complement
-of `P`: a vector `x` orthogonal to `P` with `Q x > 0` would enlarge `P` to a positive-definite
-subspace of larger dimension (`QuadraticForm.apply_nonpos_of_mem_orthogonal`). If moreover `Q` is
-nondegenerate, so is its restriction to that complement, and a vector of the complement with
-`Q x ≥ 0` vanishes (`QuadraticForm.eq_zero_of_mem_orthogonal_of_nonneg`).
+Let $`Q` be a quadratic form on a finite-dimensional vector space over a linearly ordered field, and
+let $`P` be a subspace on which $`Q` is positive definite and whose dimension is the positive index
+of inertia $`\operatorname{sigPos}(Q)`. Then $`Q` is negative semidefinite on the polar-orthogonal
+complement of $`P`: a vector $`x` orthogonal to $`P` with $`Q x > 0` would enlarge $`P` to a
+positive-definite subspace of larger dimension
+({forward}`QuadraticForm.apply_nonpos_of_mem_orthogonal`). If moreover $`Q` is nondegenerate, so is
+its restriction to that complement, and a vector of the complement with $`Q x \ge 0` vanishes
+({forward}`QuadraticForm.eq_zero_of_mem_orthogonal_of_nonneg`).
 
-For the intersection form of a closed oriented four-manifold `X` and a metric `g`, `P` is the
-space of self-dual harmonic forms, of dimension `b₂⁺(X)`, and the complement is the space of
-anti-self-dual harmonic forms. The second statement says that a nonzero class `l` with `l² ≥ 0`
-has a nonzero self-dual part `l⁺`, whatever the metric. This is how a Seiberg–Witten label with
-`l² ≥ 0` is kept off the wall `l⁺ = 0`.
+For the intersection form of a closed oriented four-manifold $`X` and a metric $`g`, $`P` is the
+space of self-dual harmonic forms, of dimension $`b_2^+(X)`, and the complement is the space of
+anti-self-dual harmonic forms. The second statement says that a nonzero class $`l` with $`l^2 \ge 0`
+has a nonzero self-dual part $`l^+`, whatever the metric. This is how a Seiberg–Witten label with
+$`l^2 \ge 0` is kept off the wall $`l^+ = 0`.
 
-When `Q` is nondegenerate and `sigPos Q ≤ 1`, every vector `y` with `Q y > 0` spans such a subspace,
-so a vector `x` with `Q x ≥ 0` and `polar Q x y = 0` vanishes
-(`QuadraticForm.eq_zero_of_polar_eq_zero_of_nonneg`). This is the light-cone lemma of Lorentzian
-geometry: a timelike vector is orthogonal to no nonzero causal vector. It implies that the sign of
-`polar Q x y`, for a fixed nonzero `x` with `Q x ≥ 0`, is the same for all `y` in one component of
-the cone `{y | Q y > 0}`: if `Q y > 0`, `Q z > 0` and `polar Q y z > 0`, then `polar Q x y` and
-`polar Q x z` have the same sign (`QuadraticForm.sign_polar_eq_sign_polar`). Conversely, the sign
-of `polar Q x y` tells the two components apart: `y` lies on the side of `z` exactly when
-`polar Q x y` has the sign of `polar Q x z` (`QuadraticForm.polar_pos_iff_polar_pos`). For a
-four-manifold with `b₂⁺ = 1`, the class `[ω_g]` of a self-dual harmonic form lies in the cone of
-positive classes.
-So for a nonzero class `l` with `l² ≥ 0`, the sign of `l · [ω_g]`, which places `l` in a
-Seiberg–Witten chamber, is the same for all metrics whose classes `[ω_g]` are normalized to pair
-positively with a fixed positive class, for instance the class of a symplectic form.
+When $`Q` is nondegenerate and $`\operatorname{sigPos}(Q) \le 1`, every vector $`y` with $`Q y > 0`
+spans such a subspace, so a vector $`x` with $`Q x \ge 0` and $`\operatorname{polar}(Q, x, y) = 0`
+vanishes ({forward}`QuadraticForm.eq_zero_of_polar_eq_zero_of_nonneg`). This is the light-cone lemma
+of Lorentzian geometry: a timelike vector is orthogonal to no nonzero causal vector. It implies that
+the sign of $`\operatorname{polar}(Q, x, y)`, for a fixed nonzero $`x` with $`Q x \ge 0`, is the
+same for all $`y` in one component of the cone $`\{y \mid Q y > 0\}`: if $`Q y > 0`, $`Q z > 0` and
+$`\operatorname{polar}(Q, y, z) > 0`, then $`\operatorname{polar}(Q, x, y)` and
+$`\operatorname{polar}(Q, x, z)` have the same sign
+({forward}`QuadraticForm.sign_polar_eq_sign_polar`). Conversely, the sign of
+$`\operatorname{polar}(Q, x, y)` tells the two components apart: $`y` lies on the side of $`z`
+exactly when $`\operatorname{polar}(Q, x, y)` has the sign of $`\operatorname{polar}(Q, x, z)`
+({forward}`QuadraticForm.polar_pos_iff_polar_pos`). For a four-manifold with $`b_2^+ = 1`, the class
+$`[\omega_g]` of a self-dual harmonic form lies in the cone of positive classes. So for a nonzero
+class $`l` with $`l^2 \ge 0`, the sign of $`l \cdot [\omega_g]`, which places $`l` in a
+Seiberg–Witten chamber, is the same for all metrics whose classes $`[\omega_g]` are normalized to
+pair positively with a fixed positive class, for instance the class of a symplectic form.
 
-For a symmetric integral form `B` on an abelian group `G`, such as the cup pairing on
-`H²(X; ℤ)`, these statements apply to its scalar extension `B_K` to `K ⊗[ℤ] G`, which sees `G`
-modulo torsion. If `B x x > 0`, or if `B_K` is nondegenerate, `x` has infinite order and
-`B x x ≥ 0`, then `1 ⊗ x` pairs nontrivially with every maximal positive-definite subspace of
-`B_K` (`LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_pos`,
-`LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_nonneg`).
+For a symmetric integral form $`B` on an abelian group $`G`, such as the cup pairing on
+$`H^2(X; \mathbb{Z})`, these statements apply to its scalar extension $`B_K` to
+$`K \otimes_{\mathbb{Z}} G`, which sees $`G` modulo torsion. If $`B x x > 0`, or if $`B_K` is
+nondegenerate, $`x` has infinite order and $`B x x \ge 0`, then $`1 \otimes x` pairs nontrivially
+with every maximal positive-definite subspace of $`B_K`
+({forward}`LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_pos`,
+{forward}`LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_nonneg`).
 
 ## Main results
 
-* `QuadraticForm.apply_nonpos_of_mem_orthogonal`: `Q ≤ 0` on the orthogonal complement of a
-  positive-definite subspace of dimension `sigPos Q`.
-* `QuadraticForm.eq_zero_of_mem_orthogonal_of_nonneg`: for nondegenerate `Q`, a vector of that
-  complement with `Q x ≥ 0` vanishes.
-* `QuadraticForm.eq_zero_of_polar_eq_zero_of_nonneg`: for nondegenerate `Q` with `sigPos Q ≤ 1`, a
-  vector with `Q x ≥ 0` orthogonal to a vector `y` with `Q y > 0` vanishes.
-* `QuadraticForm.sign_polar_eq_sign_polar`: for nondegenerate `Q` with `sigPos Q ≤ 1` and a
-  nonzero `x` with `Q x ≥ 0`, the sign of `polar Q x y` is constant on each component of the
-  positive cone.
-* `QuadraticForm.polar_pos_iff_polar_pos`: under the same hypotheses, that sign tells the two
-  components of the positive cone apart.
-* `LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_pos`,
-  `LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_nonneg`: for the scalar extension
-  `B_K` of a symmetric integral form, a class `x` with `B x x > 0`, or of infinite order with
-  `B x x ≥ 0` when `B_K` is nondegenerate, has `B_K (1 ⊗ x) h ≠ 0` for some `h` in every maximal
-  positive-definite subspace.
+* {forward}`QuadraticForm.apply_nonpos_of_mem_orthogonal`: $`Q \le 0` on the orthogonal complement
+  of a positive-definite subspace of dimension $`\operatorname{sigPos}(Q)`.
+* {forward}`QuadraticForm.eq_zero_of_mem_orthogonal_of_nonneg`: for nondegenerate $`Q`, a vector of
+  that complement with $`Q x \ge 0` vanishes.
+* {forward}`QuadraticForm.eq_zero_of_polar_eq_zero_of_nonneg`: for nondegenerate $`Q` with
+  $`\operatorname{sigPos}(Q) \le 1`, a vector with $`Q x \ge 0` orthogonal to a vector $`y` with
+  $`Q y > 0` vanishes.
+* {forward}`QuadraticForm.sign_polar_eq_sign_polar`: for nondegenerate $`Q` with
+  $`\operatorname{sigPos}(Q) \le 1` and a nonzero $`x` with $`Q x \ge 0`, the sign of
+  $`\operatorname{polar}(Q, x, y)` is constant on each component of the positive cone.
+* {forward}`QuadraticForm.polar_pos_iff_polar_pos`: under the same hypotheses, that sign tells the
+  two components of the positive cone apart.
+* {forward}`LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_pos`,
+  {forward}`LinearMap.BilinForm.exists_mem_baseChange_one_tmul_ne_zero_of_nonneg`: for the scalar
+  extension $`B_K` of a symmetric integral form, a class $`x` with $`B x x > 0`, or of infinite
+  order with $`B x x \ge 0` when $`B_K` is nondegenerate, has $`B_K (1 \otimes x) h \ne 0` for some
+  $`h` in every maximal positive-definite subspace.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983,
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press, 1983,
   Chapter 5, Lemmas 26 and 29.
-* R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in
+* R. E. Gompf and A. I. Stipsicz, _4-Manifolds and Kirby Calculus_, Graduate Studies in
   Mathematics 20, AMS, 1999, Section 2.4.
 -/
 
@@ -89,9 +97,9 @@ namespace QuadraticForm
 variable {K M : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup M]
   [Module K M] [FiniteDimensional K M] {Q : QuadraticForm K M}
 
-/-- **Negativity off a maximal positive-definite subspace.** If `Q` is positive definite on a
-subspace `P` of dimension at least the positive index of inertia, then `Q` is negative
-semidefinite on the polar-orthogonal complement of `P`. -/
+/-- *Negativity off a maximal positive-definite subspace.* If {lean}`Q` is positive definite on a
+subspace {lean}`P` of dimension at least the positive index of inertia, then {lean}`Q` is negative
+semidefinite on the polar-orthogonal complement of {lean}`P`. -/
 theorem apply_nonpos_of_mem_orthogonal {P : Submodule K M} (hP : (Q.restrict P).PosDef)
     (hsig : sigPos Q ≤ finrank K P) {x : M}
     (hx : x ∈ LinearMap.BilinForm.orthogonal Q.polarBilin P) : Q x ≤ 0 := by
@@ -124,9 +132,10 @@ theorem apply_nonpos_of_mem_orthogonal {P : Submodule K M} (hP : (Q.restrict P).
   have := le_sigPos_of_posDef Q hW
   omega
 
-/-- **The orthogonal complement of a maximal positive-definite subspace is negative definite.**
-If `Q` is nondegenerate and positive definite on a subspace `P` of dimension at least the
-positive index of inertia, then a vector `x` polar-orthogonal to `P` with `Q x ≥ 0` vanishes. -/
+/-- *The orthogonal complement of a maximal positive-definite subspace is negative definite.* If
+{lean}`Q` is nondegenerate and positive definite on a subspace {lean}`P` of dimension at least the
+positive index of inertia, then a vector {lean}`x` polar-orthogonal to {lean}`P` with
+{lean}`Q x ≥ 0` vanishes. -/
 theorem eq_zero_of_mem_orthogonal_of_nonneg (hQ : Q.Nondegenerate) {P : Submodule K M}
     (hP : (Q.restrict P).PosDef) (hsig : sigPos Q ≤ finrank K P) {x : M}
     (hx : x ∈ LinearMap.BilinForm.orthogonal Q.polarBilin P) (hx0 : 0 ≤ Q x) : x = 0 := by
@@ -153,9 +162,9 @@ theorem eq_zero_of_mem_orthogonal_of_nonneg (hQ : Q.Nondegenerate) {P : Submodul
   by_contra hx0'
   exact hQ.polarBilin_ne_zero hx0' (LinearMap.ext fun z ↦ hpolar z)
 
-/-- **The light-cone lemma.** If `Q` is nondegenerate with positive index of inertia at most one,
-then a vector `x` with `Q x ≥ 0` which is polar-orthogonal to a vector `y` with `Q y > 0`
-vanishes. -/
+/-- *The light-cone lemma.* If {lean}`Q` is nondegenerate with positive index of inertia at most
+one, then a vector {lean}`x` with {lean}`Q x ≥ 0` which is polar-orthogonal to a vector {lean}`y`
+with {lean}`Q y > 0` vanishes. -/
 theorem eq_zero_of_polar_eq_zero_of_nonneg (hQ : Q.Nondegenerate) (hsig : sigPos Q ≤ 1)
     {x y : M} (hy : 0 < Q y) (hxy : polar Q x y = 0) (hx : 0 ≤ Q x) : x = 0 := by
   have hy0 : y ≠ 0 := by
@@ -168,10 +177,11 @@ theorem eq_zero_of_polar_eq_zero_of_nonneg (hQ : Q.Nondegenerate) (hsig : sigPos
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hw
     rw [polarBilin_apply_apply, polar_smul_left, polar_comm, hxy, smul_zero]
 
-/-- **The sign of a pairing with a causal vector is constant on each half of the positive cone.**
-Let `Q` be nondegenerate with positive index of inertia at most one, and let `x ≠ 0` satisfy
-`Q x ≥ 0`. If `Q y > 0`, `Q z > 0` and `polar Q y z > 0`, so that `y` and `z` lie in the same
-component of the cone `{y | Q y > 0}`, then `polar Q x y` and `polar Q x z` have the same sign. -/
+/-- *The sign of a pairing with a causal vector is constant on each half of the positive cone.* Let
+{lean}`Q` be nondegenerate with positive index of inertia at most one, and let $`x \ne 0` satisfy
+{lean}`Q x ≥ 0`. If {lean}`Q y > 0`, {lean}`Q z > 0` and {lean}`polar Q y z > 0`, so that {lean}`y`
+and {lean}`z` lie in the same component of the cone {lean}`{y | Q y > 0}`, then {lean}`polar Q x y`
+and {lean}`polar Q x z` have the same sign. -/
 theorem sign_polar_eq_sign_polar (hQ : Q.Nondegenerate) (hsig : sigPos Q ≤ 1) {x y z : M}
     (hx : 0 ≤ Q x) (hx0 : x ≠ 0) (hy : 0 < Q y) (hz : 0 < Q z) (hyz : 0 < polar Q y z) :
     SignType.sign (polar Q x y) = SignType.sign (polar Q x z) := by
@@ -195,10 +205,11 @@ theorem sign_polar_eq_sign_polar (hQ : Q.Nondegenerate) (hsig : sigPos Q ≤ 1) 
   · rw [sign_neg ha', sign_neg (by nlinarith)]
   · rw [sign_pos ha', sign_pos (by nlinarith)]
 
-/-- **A causal vector detects the halves of the positive cone.** Let `Q` be nondegenerate with
-positive index of inertia at most one, and let `x ≠ 0` satisfy `Q x ≥ 0`. If `Q y > 0`, `Q z > 0`
-and `polar Q x z > 0`, then `y` lies in the component of the cone `{y | Q y > 0}` containing `z`,
-`polar Q y z > 0`, exactly when `polar Q x y > 0`. -/
+/-- *A causal vector detects the halves of the positive cone.* Let {lean}`Q` be nondegenerate with
+positive index of inertia at most one, and let $`x \ne 0` satisfy {lean}`Q x ≥ 0`. If
+{lean}`Q y > 0`, {lean}`Q z > 0` and {lean}`polar Q x z > 0`, then {lean}`y` lies in the component
+of the cone {lean}`{y | Q y > 0}` containing {lean}`z`, {lean}`polar Q y z > 0`, exactly when
+{lean}`polar Q x y > 0`. -/
 theorem polar_pos_iff_polar_pos (hQ : Q.Nondegenerate) (hsig : sigPos Q ≤ 1) {x y z : M}
     (hx : 0 ≤ Q x) (hx0 : x ≠ 0) (hy : 0 < Q y) (hz : 0 < Q z) (hxz : 0 < polar Q x z) :
     0 < polar Q y z ↔ 0 < polar Q x y := by
@@ -226,8 +237,8 @@ open scoped TensorProduct
 variable {K G : Type*} [Field K] [AddCommGroup G] [Module ℤ G] {B : LinearMap.BilinForm ℤ G}
   {P : Submodule K (K ⊗[ℤ] G)}
 
-/-- For a symmetric integral form `B`, a tensor `1 ⊗ x` on which `B_K` vanishes against a subspace
-`P` is polar-orthogonal to `P`. -/
+/-- For a symmetric integral form {lean}`B`, a tensor $`1 \otimes x` on which $`B_K` vanishes
+against a subspace {lean}`P` is polar-orthogonal to {lean}`P`. -/
 private theorem one_tmul_mem_orthogonal (hB : LinearMap.IsSymm B) {x : G}
     (hx : ∀ h ∈ P, B.baseChange K (1 ⊗ₜ x) h = 0) :
     (1 : K) ⊗ₜ[ℤ] x ∈ orthogonal (B.baseChange K).toQuadraticMap.polarBilin P :=
@@ -235,20 +246,21 @@ private theorem one_tmul_mem_orthogonal (hB : LinearMap.IsSymm B) {x : G}
     rw [QuadraticMap.polarBilin_apply_apply, BilinMap.polar_toQuadraticMap,
       ← (IsSymm.baseChange K hB).eq, RingHom.id_apply, hx h hh, add_zero]
 
-/-- The quadratic form of the scalar extension `B_K` of an integral form takes the value `B x x`
-on `1 ⊗ x`. -/
+/-- The quadratic form of the scalar extension $`B_K` of an integral form takes the value
+{lean}`B x x` on $`1 \otimes x`. -/
 private theorem toQuadraticMap_baseChange_one_tmul (x : G) :
     (B.baseChange K).toQuadraticMap ((1 : K) ⊗ₜ[ℤ] x) = B x x := by
   simp
 
 variable [LinearOrder K] [IsStrictOrderedRing K] [FiniteDimensional K (K ⊗[ℤ] G)]
 
-/-- **A positive vector meets every maximal positive-definite subspace.** Let `B` be a symmetric
-integral form on an abelian group `G`, with scalar extension `B_K` to an ordered field `K`, and let
-`P` be a subspace of `K ⊗[ℤ] G` on which `B_K` is positive definite, of dimension at least the
-positive index of inertia of `B_K`. If `B x x > 0`, then `B_K (1 ⊗ x) h ≠ 0` for some `h ∈ P`. For
-the intersection form of a four-manifold, `P` is the space of self-dual harmonic forms of a
-metric, and this says that a class of positive square has a nonzero self-dual part. -/
+/-- *A positive vector meets every maximal positive-definite subspace.* Let {lean}`B` be a symmetric
+integral form on an abelian group {lean}`G`, with scalar extension $`B_K` to an ordered field
+{lean}`K`, and let {lean}`P` be a subspace of $`K \otimes_{\mathbb{Z}} G` on which $`B_K` is
+positive definite, of dimension at least the positive index of inertia of $`B_K`. If
+{lean}`B x x > 0`, then $`B_K (1 \otimes x) h \ne 0` for some $`h \in P`. For the intersection form
+of a four-manifold, {lean}`P` is the space of self-dual harmonic forms of a metric, and this says
+that a class of positive square has a nonzero self-dual part. -/
 theorem exists_mem_baseChange_one_tmul_ne_zero_of_pos (hB : LinearMap.IsSymm B)
     (hP : ((B.baseChange K).toQuadraticMap.restrict P).PosDef)
     (hsig : sigPos (B.baseChange K).toQuadraticMap ≤ finrank K P) {x : G} (hx : 0 < B x x) :
@@ -258,13 +270,14 @@ theorem exists_mem_baseChange_one_tmul_ne_zero_of_pos (hB : LinearMap.IsSymm B)
   rw [toQuadraticMap_baseChange_one_tmul] at hle
   exact (show (0 : K) < B x x by exact_mod_cast hx).not_ge hle
 
-/-- **A causal vector of infinite order meets every maximal positive-definite subspace.** Let `B`
-be a symmetric integral form on an abelian group `G` whose scalar extension `B_K` to an ordered
-field `K` is nondegenerate, and let `P` be a subspace of `K ⊗[ℤ] G` on which `B_K` is positive
-definite, of dimension at least the positive index of inertia of `B_K`. If `x` has infinite
-additive order and `B x x ≥ 0`, then `B_K (1 ⊗ x) h ≠ 0` for some `h ∈ P`. For the intersection
-form of a four-manifold, `P` is the space of self-dual harmonic forms of a metric, and this says
-that a non-torsion class `l` with `l² ≥ 0` has a nonzero self-dual part `l⁺`. -/
+/-- *A causal vector of infinite order meets every maximal positive-definite subspace.* Let
+{lean}`B` be a symmetric integral form on an abelian group {lean}`G` whose scalar extension $`B_K`
+to an ordered field {lean}`K` is nondegenerate, and let {lean}`P` be a subspace of
+$`K \otimes_{\mathbb{Z}} G` on which $`B_K` is positive definite, of dimension at least the positive
+index of inertia of $`B_K`. If {lean}`x` has infinite additive order and {lean}`B x x ≥ 0`, then
+$`B_K (1 \otimes x) h \ne 0` for some $`h \in P`. For the intersection form of a four-manifold,
+{lean}`P` is the space of self-dual harmonic forms of a metric, and this says that a non-torsion
+class $`l` with $`l^2 \ge 0` has a nonzero self-dual part $`l^+`. -/
 theorem exists_mem_baseChange_one_tmul_ne_zero_of_nonneg (hB : LinearMap.IsSymm B)
     (hQ : (B.baseChange K).toQuadraticMap.Nondegenerate)
     (hP : ((B.baseChange K).toQuadraticMap.restrict P).PosDef)

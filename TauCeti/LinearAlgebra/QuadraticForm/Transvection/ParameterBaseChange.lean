@@ -7,20 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of Eichler-transvection parameters
 
-The pure-tensor map sends vectors orthogonal to `u` to vectors orthogonal to `1 ⊗ u`, and
-sends the span of `u` into the span of `1 ⊗ u`. It therefore induces a semilinear map on the
-quotient parameter spaces. For isotropic `u`, these are the spaces `u^⊥ / R ∙ u` that
+The pure-tensor map sends vectors orthogonal to $`u` to vectors orthogonal to $`1 \otimes u`, and
+sends the span of $`u` into the span of $`1 \otimes u`. It therefore induces a semilinear map on the
+quotient parameter spaces. For isotropic $`u`, these are the spaces $`u^{\perp} / R \cdot u` that
 parametrize Eichler transvections and their canonical Spin lifts. The map lets entire root
 subgroups, rather than just individual elements, be transported by extension of scalars.
 
-The maps are `TauCeti.QuadraticMap.polarKernelBaseChange` and
-`TauCeti.QuadraticMap.transvectionParameterBaseChange`, alongside the orthogonal-group
+The maps are {name}`TauCeti.QuadraticMap.polarKernelBaseChange` and
+{forward}`TauCeti.QuadraticMap.transvectionParameterBaseChange`, alongside the orthogonal-group
 base-change maps. Use function application, for example
-`TauCeti.QuadraticMap.transvectionParameterBaseChange (A := A) Q u`.
+{forward_lean}`TauCeti.QuadraticMap.transvectionParameterBaseChange (A := A) Q u`.
 -/
 
 public section
@@ -35,7 +38,7 @@ variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M] [Invertible (2 : R)]
 
 /-- Scalar extension on the quotient parameter space of Eichler transvections. The class of
-`w` is sent to the class of `1 ⊗ w`; the map is semilinear along `algebraMap R A`. -/
+$`w` is sent to the class of $`1 \otimes w`; the map is semilinear along {lean}`algebraMap R A`. -/
 def transvectionParameterBaseChange (Q : QuadraticForm R M) (u : M) :
     -- Fix Mathlib's additive structure before synthesizing the nested quotient.
     letI : AddCommGroup (A ⊗[R] M) := TensorProduct.addCommGroup

@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of multilinear maps indexed by the number of arguments
 
-A family `act n : MultilinearMap σ (fun _ : Fin n => A) V`, one multilinear map in `n` arguments for
-every `n`, such as the operations of an `A∞` module or the coefficient matrices of a type `DA`
-bimodule, is applied to tuples whose length is often only propositionally equal to the expected
-one. This file records that two such applications agree when the lengths are equal and the entries
-agree along `Fin.cast` (`TauCeti.multilinearFamily_congr`), and likewise for a family indexed by
-two lengths of maps multilinear in two tuples, such as the operations of an `A∞` bimodule
-(`TauCeti.multilinearFamily_congr₂`).
+A family $`\operatorname{act}(n)` of type {forward_lean}`MultilinearMap σ (fun _ : Fin n => A) V`,
+one multilinear map in $`n` arguments for every $`n`, such as the operations of an $`A_\infty`
+module or the coefficient matrices of a type $`DA` bimodule, is applied to tuples whose length is
+often only propositionally equal to the expected one. This file records that two such applications
+agree when the lengths are equal and the entries agree along {name}`Fin.cast`
+({forward}`TauCeti.multilinearFamily_congr`), and likewise for a family indexed by two lengths of
+maps multilinear in two tuples, such as the operations of an $`A_\infty` bimodule
+({forward}`TauCeti.multilinearFamily_congr₂`).
 -/
 
 public section

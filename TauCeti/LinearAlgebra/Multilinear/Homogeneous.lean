@@ -8,20 +8,25 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.Graded.Insertion
 import TauCeti.LinearAlgebra.Multilinear.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear maps vanishing on homogeneous inputs
 
-A multilinear map in `n` inputs from a graded module, with values in the linear maps out of a
+A multilinear map in $`n` inputs from a graded module, with values in the linear maps out of a
 second graded module, vanishes as soon as it vanishes on homogeneous inputs: homogeneous elements
-span (`MultilinearMap.ext_of_decomposition`). The inputs are given as a sequence `b : ℕ → A`
-evaluated through `MultilinearMap.evalNat`, with degrees `deg : ℕ → ℤ`, as in the unsuspended
-Stasheff equations of `A∞` modules and their morphisms.
+span ({name}`MultilinearMap.ext_of_decomposition`). The inputs are given as a sequence
+$`b : \mathbb{N} \to A` evaluated through {name}`MultilinearMap.evalNat`, with degrees
+$`\deg : \mathbb{N} \to \mathbb{Z}`, as in the unsuspended Stasheff equations of $`A_\infty` modules
+and their morphisms.
 
 ## Main results
 
-* `MultilinearMap.eq_zero_of_forall_evalNat_apply_eq_zero`: a multilinear map in graded inputs
-  with values in linear maps out of a graded module vanishes if it vanishes on homogeneous inputs.
+* {forward}`MultilinearMap.eq_zero_of_forall_evalNat_apply_eq_zero`: a multilinear map in graded
+  inputs with values in linear maps out of a graded module vanishes if it vanishes on homogeneous
+  inputs.
 -/
 
 public section
@@ -33,10 +38,10 @@ namespace MultilinearMap
 variable {R A M N : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid M]
   [Module R M] [AddCommMonoid N] [Module R N] {𝒜 : ℤ → Submodule R A} [DirectSum.Decomposition 𝒜]
 
-/-- **Homogeneous inputs suffice.** A multilinear map `Φ` in `n` inputs from the graded module `A`,
-with values in the linear maps out of a graded module `M`, vanishes as soon as
-`Φ (b 0, …, b (n - 1)) x` vanishes for every homogeneous `x` and all homogeneous
-`b 0, …, b (n - 1)`. The inputs are given as a sequence `b`, with degrees `deg`. -/
+/-- *Homogeneous inputs suffice.* A multilinear map {lean}`Φ` in {lean}`n` inputs from the graded
+module {lean}`A`, with values in the linear maps out of a graded module {lean}`M`, vanishes as soon
+as $`\Phi (b 0, \ldots, b (n - 1)) x` vanishes for every homogeneous $`x` and all homogeneous
+$`b 0, \ldots, b (n - 1)`. The inputs are given as a sequence $`b`, with degrees $`\deg`. -/
 theorem eq_zero_of_forall_evalNat_apply_eq_zero (G : InternalGrading R M ℤ) {n : ℕ}
     {Φ : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)}
     (hΦ : ∀ {x : M} {e : ℤ}, x ∈ G.piece e → ∀ (deg : ℕ → ℤ) (b : ℕ → A),

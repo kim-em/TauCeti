@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The base constructor `RootPairing.Base.mk'`
+# The base constructor {name}`RootPairing.Base.mk'`
 
-Mathlib's `RootPairing.Base.mk'` builds a base of a finite crystallographic reduced root system
-over a field of characteristic zero from a linearly independent set of roots such that every root
-is a nonnegative or a nonpositive integer combination of them. This file records its support, so
-that users of the constructor need not unfold its definition.
+Mathlib's {name}`RootPairing.Base.mk'` builds a base of a finite crystallographic reduced root
+system over a field of characteristic zero from a linearly independent set of roots such that every
+root is a nonnegative or a nonpositive integer combination of them. This file records its support,
+so that users of the constructor need not unfold its definition.
 
 ## Main results
 
-* `RootPairing.Base.coe_support_mk'`: the support of `RootPairing.Base.mk' P s hli hsp` is `s`.
-* `RootPairing.Base.mem_support_mk'`: membership in the support of `RootPairing.Base.mk'`.
+* {forward}`RootPairing.Base.coe_support_mk'`: the support of {name}`RootPairing.Base.mk'` applied
+  to $`P`, $`s` and the hypotheses hli and hsp is $`s`.
+* {forward}`RootPairing.Base.mem_support_mk'`: membership in the support of
+  {name}`RootPairing.Base.mk'`.
 -/
 
 public section
@@ -29,7 +34,7 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [Module K N] (P : RootPairing ι K M N) [Finite ι] [P.IsCrystallographic] [P.IsRootSystem]
   [P.IsReduced]
 
-/-- The support of the base `RootPairing.Base.mk' P s hli hsp` is `s`. -/
+/-- The support of the base {lean}`RootPairing.Base.mk' P s hli hsp` is {lean}`s`. -/
 @[simp]
 theorem Base.coe_support_mk' (s : Set ι) (hli : LinearIndepOn K P.root s)
     (hsp : ∀ i, P.root i ∈ AddSubmonoid.closure (P.root '' s) ∨
@@ -37,8 +42,8 @@ theorem Base.coe_support_mk' (s : Set ι) (hli : LinearIndepOn K P.root s)
     ((Base.mk' P s hli hsp).support : Set ι) = s := by
   simp [Base.mk']
 
-/-- An index lies in the support of the base `RootPairing.Base.mk' P s hli hsp` exactly when it
-lies in `s`. -/
+/-- An index lies in the support of the base {lean}`RootPairing.Base.mk' P s hli hsp` exactly when
+it lies in {lean}`s`. -/
 @[simp]
 theorem Base.mem_support_mk' (s : Set ι) (hli : LinearIndepOn K P.root s)
     (hsp : ∀ i, P.root i ∈ AddSubmonoid.closure (P.root '' s) ∨

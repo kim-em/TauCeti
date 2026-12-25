@@ -12,72 +12,80 @@ public import TauCeti.LinearAlgebra.PerfectPairing.BaseChange
 public import TauCeti.LinearAlgebra.RootSystem.Basic
 -- `Function.Injective.isDomain`, pulling `IsDomain` back along an injective algebra map.
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of a root pairing
 
-Let `P` be a root pairing over a commutative ring `R`, with weight space `M` and coweight space
-`N`, and let `S` be an `R`-algebra. This file constructs its extension of scalars
-`P.baseChange S`, a root pairing over `S` on `S ⊗[R] M` and `S ⊗[R] N`. The roots and coroots are
-`1 ⊗ α` and `1 ⊗ α∨`, the reflection permutations are unchanged, and the pairing is the
-`S`-bilinear extension `LinearMap.baseChangePairing` of the pairing of `P`.
+Let $`P` be a root pairing over a commutative ring $`R`, with weight space $`M` and coweight space
+$`N`, and let $`S` be an $`R`-algebra. This file constructs its extension of scalars
+{forward}`RootPairing.baseChange` of $`P` to $`S`, a root pairing over $`S` on $`S \otimes_{R} M`
+and $`S \otimes_{R} N`. The roots and coroots are $`1 \otimes \alpha` and $`1 \otimes \alpha\lor`,
+the reflection permutations are unchanged, and the pairing is the $`S`-bilinear extension
+{name}`LinearMap.baseChangePairing` of the pairing of $`P`.
 
-Two hypotheses make this a root pairing. The coweight space `N` is finite and free, so that the
-extended pairing is again perfect; and `algebraMap R S` is injective (`[FaithfulSMul R S]`), so that
-distinct roots stay distinct. The main instance is a root datum, a root pairing over `ℤ` on
-finitely generated lattices `X` and `Y`, whose rational scalar extension
-`P.baseChange ℚ` on `ℚ ⊗[ℤ] X` and `ℚ ⊗[ℤ] Y` is the root pairing over `ℚ` that the datum
-determines. Unlike the integral root datum, this rational pairing can be a root system even when
-the roots do not span `X` over `ℤ`.
+Two hypotheses make this a root pairing. The coweight space $`N` is finite and free, so that the
+extended pairing is again perfect; and {name}`algebraMap` from $`R` to $`S` is injective
+({name}`FaithfulSMul` of $`R` on $`S`), so that distinct roots stay distinct. The main instance is a
+root datum, a root pairing over $`\mathbb{Z}` on finitely generated lattices $`X` and $`Y`, whose
+rational scalar extension $`P \otimes_{\mathbb{Z}} \mathbb{Q}` on
+$`\mathbb{Q} \otimes_{\mathbb{Z}} X` and $`\mathbb{Q} \otimes_{\mathbb{Z}} Y` is the root pairing
+over $`\mathbb{Q}` that the datum determines. Unlike the integral root datum, this rational pairing
+can be a root system even when the roots do not span $`X` over $`\mathbb{Z}`.
 
 The properties that pass to the extension are recorded here: the pairing values (hence being
-crystallographic and the integral Cartan integers), linear independence of two roots and
-reducedness (for flat `S`, or for finitely many roots and a domain `S` of characteristic zero), and
-spanning, via
-the identification of the root span of the extension with the base change of the root span.
-Irreducibility is not transported. `RootPairing.IsIrreducible` asks every nonzero
-reflection-invariant submodule to be the whole module, which fails over `ℤ` for any nonzero lattice
-`X`, since `2 • X` is invariant; so irreducibility of the rational extension has to be established
-over `ℚ` itself.
+crystallographic and the integral Cartan integers), linear independence of two roots and reducedness
+(for flat $`S`, or for finitely many roots and a domain $`S` of characteristic zero), and spanning,
+via the identification of the root span of the extension with the base change of the root span.
+Irreducibility is not transported.
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.Irreducible")}`RootPairing.IsIrreducible` asks
+every nonzero reflection-invariant submodule to be the whole module, which fails over $`\mathbb{Z}`
+for any nonzero lattice $`X`, since $`2 \cdot X` is invariant; so irreducibility of the rational
+extension has to be established over $`\mathbb{Q}` itself.
 
-For the special case of the standard lattices `κ → R` paired by the dot product, where the extension
-can be written on `κ → S` without tensor products, see
-`TauCeti/LinearAlgebra/RootSystem/BaseChange/Pi.lean`.
+For the special case of the standard lattices $`\kappa \to R` paired by the dot product, where the
+extension can be written on $`\kappa \to S` without tensor products, see
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.BaseChange.Pi`.
 
 ## Main definitions
 
-* `RootPairing.baseChange`: the extension of scalars of a root pairing along an `R`-algebra `S`.
+* {forward}`RootPairing.baseChange`: the extension of scalars of a root pairing along an
+  $`R`-algebra $`S`.
 
 ## Main results
 
-* `RootPairing.tensorProduct_mk_injective`: for a faithful algebra `S`, the map `m ↦ 1 ⊗ m` on the
-  weight module is injective.
-* `RootPairing.baseChange_pairing`, `RootPairing.baseChange_coroot'_tmul`, and
-  `RootPairing.baseChange_root'_tmul`: the pairings and root/coroot forms of the extension on pure
-  tensors.
-* `RootPairing.baseChange_reflection_tmul` and `RootPairing.baseChange_coreflection_tmul`: the
-  reflections of the extension are the extensions of the reflections of `P`.
-* `RootPairing.tmul_mem_corootKer_flip_baseChange`: if every root kills a coweight `z`, every root
-  of the extension kills `a ⊗ z`.
-* `RootPairing.tmul_coroot_reflectionPerm` and `RootPairing.root'_reflectionPerm_baseChange_apply`:
-  the scalar-extended coroots and roots are permuted by the scalar-extended coreflections, for any
-  `R`-algebra `S` and any coweight space.
-* `RootPairing.isValuedIn_baseChange` and `RootPairing.baseChange_pairingIn`: the extension of a
-  pairing valued in `T` is valued in `T`, with the same values; in particular extension of scalars
-  preserves being crystallographic.
-* `RootPairing.baseChange_coxeterWeight`: the Coxeter weights of the extension are the images of
-  those of `P`.
-* `RootPairing.isReduced_baseChange`: extension along a flat algebra preserves reducedness.
-* `RootPairing.linearIndependent_pair_root_baseChange_iff` and
-  `RootPairing.isReduced_baseChange_of_charZero`: for finitely many roots and a domain `S` of
-  characteristic zero, extension of scalars preserves and reflects linear independence of two
+* {forward}`RootPairing.tensorProduct_mk_injective`: for a faithful algebra $`S`, the map
+  $`m \mapsto 1 \otimes m` on the weight module is injective.
+* {forward}`RootPairing.baseChange_pairing`, {forward}`RootPairing.baseChange_coroot'_tmul`, and
+  {forward}`RootPairing.baseChange_root'_tmul`: the pairings and root/coroot forms of the extension
+  on pure tensors.
+* {forward}`RootPairing.baseChange_reflection_tmul` and
+  {forward}`RootPairing.baseChange_coreflection_tmul`: the reflections of the extension are the
+  extensions of the reflections of $`P`.
+* {forward}`RootPairing.tmul_mem_corootKer_flip_baseChange`: if every root kills a coweight $`z`,
+  every root of the extension kills $`a \otimes z`.
+* {forward}`RootPairing.tmul_coroot_reflectionPerm` and
+  {forward}`RootPairing.root'_reflectionPerm_baseChange_apply`: the scalar-extended coroots and
+  roots are permuted by the scalar-extended coreflections, for any $`R`-algebra $`S` and any
+  coweight space.
+* {forward}`RootPairing.isValuedIn_baseChange` and {forward}`RootPairing.baseChange_pairingIn`: the
+  extension of a pairing valued in $`T` is valued in $`T`, with the same values; in particular
+  extension of scalars preserves being crystallographic.
+* {forward}`RootPairing.baseChange_coxeterWeight`: the Coxeter weights of the extension are the
+  images of those of $`P`.
+* {forward}`RootPairing.isReduced_baseChange`: extension along a flat algebra preserves reducedness.
+* {forward}`RootPairing.linearIndependent_pair_root_baseChange_iff` and
+  {forward}`RootPairing.isReduced_baseChange_of_charZero`: for finitely many roots and a domain $`S`
+  of characteristic zero, extension of scalars preserves and reflects linear independence of two
   roots, and preserves reducedness, with no flatness hypothesis.
-* `RootPairing.rootSpan_baseChange` and `RootPairing.corootSpan_baseChange`: the root and coroot
-  spans of the extension are the extensions of the root and coroot spans.
+* {forward}`RootPairing.rootSpan_baseChange` and {forward}`RootPairing.corootSpan_baseChange`: the
+  root and coroot spans of the extension are the extensions of the root and coroot spans.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section
@@ -89,8 +97,8 @@ namespace RootPairing
 
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- For a faithful `R`-algebra `S`, the canonical map `m ↦ 1 ⊗ m` on the weight module of a root
-pairing is injective. -/
+/-- For a faithful {lean}`R`-algebra {lean}`S`, the canonical map $`m \mapsto 1 \otimes m` on the
+weight module of a root pairing is injective. -/
 theorem tensorProduct_mk_injective (P : RootPairing ι R M N) (S : Type*) [CommSemiring S]
     [Algebra R S] [FaithfulSMul R S] : Function.Injective (TensorProduct.mk R S M 1) :=
   P.toLinearMap.tensorProduct_mk_injective_of_injective S
@@ -101,16 +109,16 @@ section Reflection
 variable (P : RootPairing ι R M N) (S : Type*) [CommRing S] [Algebra R S]
 
 /-- The scalar-extended coroots are permuted by the scalar-extended coreflections. This holds for
-every `R`-algebra `S`, including those over which `P` has no extension of scalars as a root
-pairing. -/
+every {lean}`R`-algebra {lean}`S`, including those over which {lean}`P` has no extension of scalars
+as a root pairing. -/
 theorem tmul_coroot_reflectionPerm (i j : ι) (a : S) :
     a ⊗ₜ[R] P.coroot (P.reflectionPerm i j) = a ⊗ₜ[R] P.coroot j -
       (P.root' i).baseChange S (a ⊗ₜ[R] P.coroot j) • (1 : S) ⊗ₜ[R] P.coroot i := by
   simp [coroot_reflectionPerm, coreflection_apply, tmul_sub, smul_tmul']
 
 /-- The scalar-extended roots are permuted by the scalar-extended coreflections. This holds for
-every `R`-algebra `S`, including those over which `P` has no extension of scalars as a root
-pairing. -/
+every {lean}`R`-algebra {lean}`S`, including those over which {lean}`P` has no extension of scalars
+as a root pairing. -/
 theorem root'_reflectionPerm_baseChange_apply (i j : ι) (y : S ⊗[R] N) :
     (P.root' (P.reflectionPerm i j)).baseChange S y =
       (P.root' j).baseChange S
@@ -129,10 +137,11 @@ end Reflection
 variable (P : RootPairing ι R M N) (S : Type*) [CommRing S] [Algebra R S] [FaithfulSMul R S]
   [Free R N] [Module.Finite R N]
 
-/-- **Extension of scalars of a root pairing.** For an `R`-algebra `S` with `algebraMap R S`
-injective, and a finite free coweight space, the root pairing `P` extends to a root pairing over `S`
-on `S ⊗[R] M` and `S ⊗[R] N`, with roots `1 ⊗ α`, coroots `1 ⊗ α∨`, the same reflection
-permutations, and the `S`-bilinear extension of the pairing of `P`. -/
+/-- *Extension of scalars of a root pairing.* For an {lean}`R`-algebra {lean}`S` with
+{lean}`algebraMap R S` injective, and a finite free coweight space, the root pairing {lean}`P`
+extends to a root pairing over {lean}`S` on $`S \otimes_{R} M` and $`S \otimes_{R} N`, with roots
+$`1 \otimes \alpha`, coroots $`1 \otimes \alpha\lor`, the same reflection permutations, and the
+{lean}`S`-bilinear extension of the pairing of {lean}`P`. -/
 noncomputable def baseChange : RootPairing ι S (S ⊗[R] M) (S ⊗[R] N) where
   toLinearMap := P.toLinearMap.baseChangePairing S
   root := ⟨TensorProduct.mk R S M 1 ∘ P.root,
@@ -209,27 +218,27 @@ theorem baseChange_root'_tmul (i : ι) (a : S) (y : N) :
     (P.baseChange S).root' i (a ⊗ₜ y) = a * algebraMap R S (P.root' i y) := by
   simp [root']
 
-/-- The Coxeter weights of the extension are those of `P`, mapped to `S`. -/
+/-- The Coxeter weights of the extension are those of {lean}`P`, mapped to {lean}`S`. -/
 @[simp]
 theorem baseChange_coxeterWeight (i j : ι) :
     (P.baseChange S).coxeterWeight i j = algebraMap R S (P.coxeterWeight i j) := by
   simp [coxeterWeight]
 
-/-- The reflections of the extension are the extensions of the reflections of `P`. -/
+/-- The reflections of the extension are the extensions of the reflections of {lean}`P`. -/
 @[simp]
 theorem baseChange_reflection_tmul (i : ι) (a : S) (x : M) :
     (P.baseChange S).reflection i (a ⊗ₜ x) = a ⊗ₜ P.reflection i x := by
   simp [reflection_apply, tmul_sub, smul_tmul', Algebra.smul_def, mul_comm]
 
-/-- The coreflections of the extension are the extensions of the coreflections of `P`. -/
+/-- The coreflections of the extension are the extensions of the coreflections of {lean}`P`. -/
 @[simp]
 theorem baseChange_coreflection_tmul (i : ι) (a : S) (y : N) :
     (P.baseChange S).coreflection i (a ⊗ₜ y) = a ⊗ₜ P.coreflection i y := by
   simp [coreflection_apply, tmul_sub, smul_tmul', Algebra.smul_def, mul_comm]
 
 variable {P} in
-/-- **Extension of scalars keeps a coweight killed by every root**: if every root kills `z`, every
-root of `P.baseChange S` kills `a ⊗ z`. -/
+/-- *Extension of scalars keeps a coweight killed by every root*: if every root kills {lean}`z`,
+every root of {lean}`P.baseChange S` kills $`a \otimes z`. -/
 theorem tmul_mem_corootKer_flip_baseChange {z : N} (hz : z ∈ P.flip.corootKer) (a : S) :
     a ⊗ₜ z ∈ (P.baseChange S).flip.corootKer := by
   refine mem_corootKer.mpr fun i ↦ ?_
@@ -241,15 +250,15 @@ section IsValuedIn
 
 variable (T : Type*) [CommRing T] [Algebra T R] [Algebra T S] [IsScalarTower T R S]
 
-/-- The extension of a root pairing valued in `T` is valued in `T`. In particular, extension of
-scalars preserves being crystallographic. -/
+/-- The extension of a root pairing valued in {lean}`T` is valued in {lean}`T`. In particular,
+extension of scalars preserves being crystallographic. -/
 instance isValuedIn_baseChange [P.IsValuedIn T] : (P.baseChange S).IsValuedIn T where
   exists_value i j := by
     obtain ⟨t, ht⟩ := P.exists_value (S := T) i j
     exact ⟨t, by simp [IsScalarTower.algebraMap_apply T R S, ht]⟩
 
-/-- The `T`-valued pairings of the extension are those of `P`; for `T = ℤ` these are the
-Cartan integers. -/
+/-- The {lean}`T`-valued pairings of the extension are those of {lean}`P`; for $`T = \mathbb{Z}`
+these are the Cartan integers. -/
 @[simp]
 theorem baseChange_pairingIn [P.IsValuedIn T] (i j : ι) :
     (P.baseChange S).pairingIn T i j = P.pairingIn T i j := by
@@ -265,7 +274,7 @@ theorem baseChange_pairingIn [P.IsValuedIn T] (i j : ι) :
 end IsValuedIn
 
 /-- Extension of scalars along a flat algebra preserves reducedness: a pair of roots that becomes
-linearly dependent over `S` was already linearly dependent over `R`. -/
+linearly dependent over {lean}`S` was already linearly dependent over {lean}`R`. -/
 instance isReduced_baseChange [Flat R S] [P.IsReduced] : (P.baseChange S).IsReduced := by
   refine ⟨fun i j h ↦ ?_⟩
   have hR : ¬ LinearIndependent R ![P.root i, P.root j] := by
@@ -275,9 +284,9 @@ instance isReduced_baseChange [Flat R S] [P.IsReduced] : (P.baseChange S).IsRedu
     fin_cases k <;> rfl
   rcases IsReduced.eq_or_eq_neg i j hR with hij | hij <;> simp [hij, tmul_neg]
 
-/-- For finitely many roots and a domain `S` of characteristic zero, two roots of the extension are
-linearly independent exactly when the corresponding roots of `P` are: both conditions say that
-their Coxeter weight is not `4`. -/
+/-- For finitely many roots and a domain {lean}`S` of characteristic zero, two roots of the
+extension are linearly independent exactly when the corresponding roots of {lean}`P` are: both
+conditions say that their Coxeter weight is not $`4`. -/
 theorem linearIndependent_pair_root_baseChange_iff [Finite ι] [IsDomain S] [CharZero S]
     (i j : ι) :
     LinearIndependent S ![(P.baseChange S).root i, (P.baseChange S).root j] ↔
@@ -290,8 +299,8 @@ theorem linearIndependent_pair_root_baseChange_iff [Finite ι] [IsDomain S] [Cha
     baseChange_coxeterWeight, ← map_ofNat (algebraMap R S) 4,
     (FaithfulSMul.algebraMap_injective R S).ne_iff]
 
-/-- For finitely many roots and a domain `S` of characteristic zero, extension of scalars preserves
-reducedness, whether or not `S` is flat over `R`. -/
+/-- For finitely many roots and a domain {lean}`S` of characteristic zero, extension of scalars
+preserves reducedness, whether or not {lean}`S` is flat over {lean}`R`. -/
 theorem isReduced_baseChange_of_charZero [Finite ι] [IsDomain S] [CharZero S] [P.IsReduced] :
     (P.baseChange S).IsReduced := by
   refine ⟨fun i j h ↦ ?_⟩

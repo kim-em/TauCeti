@@ -13,77 +13,88 @@ public import TauCeti.Algebra.Module.LinearMap.Defs
 public import TauCeti.LinearAlgebra.Exact
 public import TauCeti.LinearAlgebra.Orientation.Exact.Basic
 import TauCeti.LinearAlgebra.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of short exact sequences
 
-Let `0 → U → V → W → 0` be a short exact sequence of finite-dimensional vector spaces over a
-linearly ordered field, with maps `f : U → V` and `g : V → W`. Orientations of `U` and of `W`
-orient `V`, **subspace first** (`Orientation.shortExact`): if `u₁, …, uₐ` is a positive basis of
-`U` and `v₁, …, v_c` are lifts along `g` of a positive basis of `W`, then
-`f u₁, …, f uₐ, v₁, …, v_c` is a positive basis of `V` (`Orientation.shortExact_basis_orientation`).
-The orientation does not depend on the lifts: it is the transport of the product orientation along
-the splitting `(u, w) ↦ f u + s w` for any linear section `s` of `g`
-(`Orientation.shortExact_eq_map_prod`). Both facts reduce to the subspace-first bases
-`Module.Basis.ofExactLift`, whose transition determinants do not depend on the lifts
-(`Module.Basis.ofExactLift_det_ofExactLift`). Over a field this is the orientation
-`Orientation.ofExact` of short exact sequences of finite free modules
-(`Orientation.shortExact_eq_ofExact`).
+Let $`0 \to U \to V \to W \to 0` be a short exact sequence of finite-dimensional vector spaces over
+a linearly ordered field, with maps $`f : U \to V` and $`g : V \to W`. Orientations of $`U` and of
+$`W` orient $`V`, *subspace first* ({forward}`Orientation.shortExact`): if $`u_1, \ldots, u_a` is a
+positive basis of $`U` and $`v_1, \ldots, v_c` are lifts along $`g` of a positive basis of $`W`,
+then $`f u_1, \ldots, f u_a, v_1, \ldots, v_c` is a positive basis of $`V`
+({forward}`Orientation.shortExact_basis_orientation`). The orientation does not depend on the lifts:
+it is the transport of the product orientation along the splitting $`(u, w) \mapsto f u + s w` for
+any linear section $`s` of $`g` ({forward}`Orientation.shortExact_eq_map_prod`). Both facts reduce
+to the subspace-first bases {name}`Module.Basis.ofExactLift`, whose transition determinants do not
+depend on the lifts ({name}`Module.Basis.ofExactLift_det_ofExactLift`). Over a field this is the
+orientation {name}`Orientation.ofExact` of short exact sequences of finite free modules
+({forward}`Orientation.shortExact_eq_ofExact`).
 
-Conversely, orientations of `V` and `W` determine a unique orientation of `U`
-(`Orientation.shortExactLeft`), characterized by `Orientation.shortExactLeft_eq_iff`. This is how
-the orientation of a submanifold is induced from an orientation of the ambient space and of its
-normal space, as in the orientation of transverse intersections and fibre products
-(`TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic`) and of spaces of gradient trajectories
-in Morse homology. The construction is natural for isomorphisms of short exact sequences
-(`Orientation.map_shortExact`), and reversing either outer orientation reverses the middle one.
+Conversely, orientations of $`V` and $`W` determine a unique orientation of $`U`
+({forward}`Orientation.shortExactLeft`), characterized by
+{forward}`Orientation.shortExactLeft_eq_iff`. This is how the orientation of a submanifold is
+induced from an orientation of the ambient space and of its normal space, as in the orientation of
+transverse intersections and fibre products
+({module -checked}`TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic`) and of spaces of gradient
+trajectories in Morse homology. The construction is natural for isomorphisms of short exact
+sequences ({forward}`Orientation.map_shortExact`), and reversing either outer orientation reverses
+the middle one.
 
 This is the orientation counterpart of the determinant-line isomorphism
-`TauCeti.detLineShortExactEquiv`, which uses the same subspace-first order.
+{name (scope := "TauCeti.LinearAlgebra.Determinant.Exact")}`TauCeti.detLineShortExactEquiv`, which
+uses the same subspace-first order.
 
-Subspace-first orientations compose along towers. If `U' ⊆ U ⊆ V` with quotients `U / U' ≅ B`
-and `V / U ≅ A`, and the map `U → B` extends to `V`, then orienting `U` from `U'` and `B` and
-then `V` from `U` and `A` is the same as orienting `V` from `U'` and the product `[B][A]`
-(`Orientation.shortExact_shortExact`). Consequently, when a linear equivalence carries such a
-tower onto one that cuts out the same subspace in the opposite order, the induced orientations
-differ by `(-1) ^ (dim A · dim B)` (`Orientation.map_shortExact_shortExact`). Dually, if the
-quotient `W` of `0 → U → V → W → 0` is oriented through `0 → N → W → Q → 0`, the orientation of
-`V` from `U` and `W` is the one from the preimage `S` of `N`, oriented from `U` and `N`, and `Q`
-(`Orientation.shortExact_shortExact_right`). Adjoining a further
-factor `Z` to a short exact sequence after the subspace costs the sign `(-1) ^ (dim Z · dim W)`
-of moving `Z` past `W`, while adjoining it before costs nothing
-(`Orientation.shortExact_prodMap_id`, `Orientation.shortExact_id_prodMap`). These are the
-bookkeeping identities behind the associativity of fibre product orientations
-(`Orientation.map_fiberProduct_assoc`).
+Subspace-first orientations compose along towers. If $`U' \subseteq U \subseteq V` with quotients
+$`U / U' \cong B` and $`V / U \cong A`, and the map $`U \to B` extends to $`V`, then orienting $`U`
+from $`U'` and $`B` and then $`V` from $`U` and $`A` is the same as orienting $`V` from $`U'` and
+the product $`[B][A]` ({forward}`Orientation.shortExact_shortExact`). Consequently, when a linear
+equivalence carries such a tower onto one that cuts out the same subspace in the opposite order, the
+induced orientations differ by $`(-1)^{\dim A \cdot \dim B}`
+({forward}`Orientation.map_shortExact_shortExact`). Dually, if the quotient $`W` of
+$`0 \to U \to V \to W \to 0` is oriented through $`0 \to N \to W \to Q \to 0`, the orientation of
+$`V` from $`U` and $`W` is the one from the preimage $`S` of $`N`, oriented from $`U` and $`N`, and
+$`Q` ({forward}`Orientation.shortExact_shortExact_right`). Adjoining a further factor $`Z` to a
+short exact sequence after the subspace costs the sign $`(-1)^{\dim Z \cdot \dim W}` of moving $`Z`
+past $`W`, while adjoining it before costs nothing ({forward}`Orientation.shortExact_prodMap_id`,
+{forward}`Orientation.shortExact_id_prodMap`). These are the bookkeeping identities behind the
+associativity of fibre product orientations
+({name (scope := "TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic")}`Orientation.map_fiberProduct_assoc`).
 
 ## Main definitions
 
-* `Orientation.shortExact`: the orientation of `V` induced by orientations of `U` and `W`.
-* `Orientation.shortExactLeft`: the orientation of `U` induced by orientations of `V` and `W`.
+* {forward}`Orientation.shortExact`: the orientation of $`V` induced by orientations of $`U` and
+  $`W`.
+* {forward}`Orientation.shortExactLeft`: the orientation of $`U` induced by orientations of $`V` and
+  $`W`.
 
 ## Main results
 
-* `Orientation.shortExact_eq_map_prod`: the induced orientation is the product orientation
+* {forward}`Orientation.shortExact_eq_map_prod`: the induced orientation is the product orientation
   transported along the splitting given by any section.
-* `Orientation.shortExact_basis_orientation`: a basis of `V` made of the image of a basis of `U`
-  followed by lifts of a basis of `W` has the induced orientation.
-* `Orientation.shortExact_eq_ofExact`: the induced orientation is `Orientation.ofExact`.
-* `Orientation.map_shortExact`: naturality for isomorphisms of short exact sequences.
-* `Orientation.shortExact_inj_left`, `Orientation.shortExact_inj_right`: the induced orientation
-  determines each outer orientation given the other.
-* `Orientation.shortExactLeft_eq_iff`: the characterization of `Orientation.shortExactLeft`.
-* `Orientation.shortExact_inl_snd`: the product orientation is that of the split sequence.
-* `Orientation.shortExact_shortExact`: subspace-first orientations compose along towers.
-* `Orientation.shortExact_shortExact_right`: the same for a tower in the quotient.
-* `Orientation.map_shortExact_shortExact`: exchanging the two stages of a tower costs
-  `(-1) ^ (dim A · dim B)`.
-* `Orientation.shortExact_prodMap_id`, `Orientation.shortExact_id_prodMap`: adjoining a further
-  factor after or before the subspace.
+* {forward}`Orientation.shortExact_basis_orientation`: a basis of $`V` made of the image of a basis
+  of $`U` followed by lifts of a basis of $`W` has the induced orientation.
+* {forward}`Orientation.shortExact_eq_ofExact`: the induced orientation is
+  {name}`Orientation.ofExact`.
+* {forward}`Orientation.map_shortExact`: naturality for isomorphisms of short exact sequences.
+* {forward}`Orientation.shortExact_inj_left`, {forward}`Orientation.shortExact_inj_right`: the
+  induced orientation determines each outer orientation given the other.
+* {forward}`Orientation.shortExactLeft_eq_iff`: the characterization of
+  {forward}`Orientation.shortExactLeft`.
+* {forward}`Orientation.shortExact_inl_snd`: the product orientation is that of the split sequence.
+* {forward}`Orientation.shortExact_shortExact`: subspace-first orientations compose along towers.
+* {forward}`Orientation.shortExact_shortExact_right`: the same for a tower in the quotient.
+* {forward}`Orientation.map_shortExact_shortExact`: exchanging the two stages of a tower costs
+  $`(-1)^{\dim A \cdot \dim B}`.
+* {forward}`Orientation.shortExact_prodMap_id`, {forward}`Orientation.shortExact_id_prodMap`:
+  adjoining a further factor after or before the subspace.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 -/
 
 public section
@@ -104,8 +115,9 @@ private theorem exists_section (hg : Function.Surjective g) :
     ∃ s : W →ₗ[K] V, g ∘ₗ s = LinearMap.id :=
   g.exists_rightInverse_of_surjective (LinearMap.range_eq_top.2 hg)
 
-/-- The subspace-first basis `Module.Basis.ofExactLift` of `V` has an orientation independent of
-the lifts: the transition determinant between two choices is `b.det b * e.det e = 1`. -/
+/-- The subspace-first basis {name}`Module.Basis.ofExactLift` of {lean}`V` has an orientation
+independent of the lifts: the transition determinant between two choices is
+{lean}`b.det b * e.det e = 1`. -/
 private theorem orientation_reindex_ofExactLift (hf : Function.Injective f)
     (hfg : Function.Exact f g) (b : Basis (Fin a) K U) (e : Basis (Fin c) K W) {t t' : Fin c → V}
     (ht : ∀ j, g (t j) = e j) (ht' : ∀ j, g (t' j) = e j) :
@@ -118,8 +130,8 @@ private theorem orientation_reindex_ofExactLift (hf : Function.Injective f)
 variable [FiniteDimensional K U] [FiniteDimensional K W]
 
 /-- The splitting of a short exact sequence along any section carries the product orientation of
-bases `b` of `U` and `e` of `W` to the orientation of the subspace-first basis of `V` made of
-`f ∘ b` followed by any lifts `t` of `e`. -/
+bases {lean}`b` of {lean}`U` and {lean}`e` of {lean}`W` to the orientation of the subspace-first
+basis of {lean}`V` made of $`f \circ b` followed by any lifts {lean}`t` of {lean}`e`. -/
 private theorem map_splitSurjectiveEquiv_prod_basis (hf : Function.Injective f)
     (hfg : Function.Exact f g) (l : { l : W →ₗ[K] V // g ∘ₗ l = LinearMap.id })
     (b : Basis (Fin a) K U) (e : Basis (Fin c) K W) (t : Fin c → V) (ht : ∀ j, g (t j) = e j)
@@ -138,8 +150,8 @@ private theorem map_splitSurjectiveEquiv_prod_basis (hf : Function.Injective f)
   rw [Basis.eq_reindex_ofExactLift hf hfg b e B hB₁ hB₂]
   exact orientation_reindex_ofExactLift hf hfg b e _ _
 
-/-- The splittings along any two sections carry an orientation of `U × W` to the same orientation
-of `V`. -/
+/-- The splittings along any two sections carry an orientation of $`U \times W` to the same
+orientation of {lean}`V`. -/
 private theorem map_splitSurjectiveEquiv_eq (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g)
     (l l' : { l : W →ₗ[K] V // g ∘ₗ l = LinearMap.id }) (ha : finrank K U = a)
@@ -155,10 +167,10 @@ private theorem map_splitSurjectiveEquiv_eq (hf : Function.Injective f)
 
 /-! ### The orientation of the middle term -/
 
-/-- The orientation of `V` induced by orientations of `U` and `W` through a short exact sequence
-`0 → U → V → W → 0`, with the subspace `U` first: a basis of `V` is positive when it consists of
-the image of a positive basis of `U` followed by lifts of a positive basis of `W`
-(`Orientation.shortExact_basis_orientation`). -/
+/-- The orientation of {lean}`V` induced by orientations of {lean}`U` and {lean}`W` through a short
+exact sequence $`0 \to U \to V \to W \to 0`, with the subspace {lean}`U` first: a basis of {lean}`V`
+is positive when it consists of the image of a positive basis of {lean}`U` followed by lifts of a
+positive basis of {lean}`W` ({forward}`Orientation.shortExact_basis_orientation`). -/
 def shortExact (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) (o : Orientation K U (Fin a)) (p : Orientation K W (Fin c))
     (ha : finrank K U = a) (hc : finrank K W = c) : Orientation K V (Fin (a + c)) :=
@@ -169,15 +181,16 @@ variable (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.S
   (ha : finrank K U = a) (hc : finrank K W = c)
 
 /-- The induced orientation is the product orientation transported along the splitting
-`(u, w) ↦ f u + s w` given by any section `s` of `g`. -/
+$`(u, w) \mapsto f u + s w` given by any section {lean}`s` of {lean}`g`. -/
 theorem shortExact_eq_map_prod (o : Orientation K U (Fin a)) (p : Orientation K W (Fin c))
     (s : W →ₗ[K] V) (hs : g ∘ₗ s = LinearMap.id) :
     shortExact hf hfg hg o p ha hc =
       map (Fin (a + c)) ((hfg.splitSurjectiveEquiv hf ⟨s, hs⟩).val.symm) (prod o p ha hc) :=
   map_splitSurjectiveEquiv_eq hf hfg hg _ _ ha hc _
 
-/-- A basis of `V` consisting of the image of a basis `b` of `U` followed by lifts of a basis `e`
-of `W` has the orientation induced by the orientations of `b` and `e`. -/
+/-- A basis of {lean}`V` consisting of the image of a basis {lean}`b` of {lean}`U` followed by lifts
+of a basis {lean}`e` of {lean}`W` has the orientation induced by the orientations of {lean}`b` and
+{lean}`e`. -/
 theorem shortExact_basis_orientation (b : Basis (Fin a) K U) (e : Basis (Fin c) K W)
     (B : Basis (Fin (a + c)) K V) (hB₁ : ∀ i, B (Fin.castAdd c i) = f (b i))
     (hB₂ : ∀ j, g (B (Fin.natAdd a j)) = e j) :
@@ -197,7 +210,7 @@ theorem shortExact_neg_right (o : Orientation K U (Fin a)) (p : Orientation K W 
     shortExact hf hfg hg o (-p) ha hc = -shortExact hf hfg hg o p ha hc := by
   simp only [shortExact, prod_neg_right, Orientation.map_neg]
 
-/-- Over a field, the induced orientation is the orientation `Orientation.ofExact` of a short
+/-- Over a field, the induced orientation is the orientation {name}`Orientation.ofExact` of a short
 exact sequence of finite free modules. -/
 theorem shortExact_eq_ofExact (o : Orientation K U (Fin a)) (p : Orientation K W (Fin c)) :
     shortExact hf hfg hg o p ha hc = ofExact hf hfg hg o p ha hc := by
@@ -251,9 +264,9 @@ theorem shortExact_inj_right (o : Orientation K U (Fin a)) {p p' : Orientation K
     exact absurd h (Module.Ray.ne_neg_self _).symm
 
 /-- The induced orientation is natural for isomorphisms of short exact sequences: if linear
-equivalences `U ≃ U'`, `V ≃ V'` and `W ≃ W'` commute with the maps of two short exact sequences,
-then the equivalence of the middle terms carries the induced orientation to the orientation induced
-by the transported outer orientations. -/
+equivalences $`U \simeq U'`, $`V \simeq V'` and $`W \simeq W'` commute with the maps of two short
+exact sequences, then the equivalence of the middle terms carries the induced orientation to the
+orientation induced by the transported outer orientations. -/
 theorem map_shortExact {U' V' W' : Type*} [AddCommGroup U'] [Module K U'] [AddCommGroup V']
     [Module K V'] [AddCommGroup W'] [Module K W'] [FiniteDimensional K U']
     [FiniteDimensional K W'] {f' : U' →ₗ[K] V'} {g' : V' →ₗ[K] W'}
@@ -287,17 +300,17 @@ theorem map_shortExact {U' V' W' : Type*} [AddCommGroup U'] [Module K U'] [AddCo
 
 /-! ### The orientation of the subspace -/
 
-/-- The orientation of `U` induced by orientations of `V` and `W` through a short exact sequence
-`0 → U → V → W → 0`: the unique orientation `o` of `U` for which the subspace-first orientation
-`Orientation.shortExact` of `o` and `p` is the given orientation of `V`
-(`Orientation.shortExactLeft_eq_iff`). -/
+/-- The orientation of {lean}`U` induced by orientations of {lean}`V` and {lean}`W` through a short
+exact sequence $`0 \to U \to V \to W \to 0`: the unique orientation $`o` of {lean}`U` for which the
+subspace-first orientation {name}`Orientation.shortExact` of $`o` and {lean}`p` is the given
+orientation of {lean}`V` ({forward}`Orientation.shortExactLeft_eq_iff`). -/
 def shortExactLeft (ov : Orientation K V (Fin (a + c))) (p : Orientation K W (Fin c)) :
     Orientation K U (Fin a) := by
   classical
   exact if shortExact hf hfg hg (finBasisOfFinrankEq K U ha).orientation p ha hc = ov then
     (finBasisOfFinrankEq K U ha).orientation else -(finBasisOfFinrankEq K U ha).orientation
 
-/-- The subspace orientation induces back the given orientation of `V`. -/
+/-- The subspace orientation induces back the given orientation of {lean}`V`. -/
 @[simp]
 theorem shortExact_shortExactLeft (ov : Orientation K V (Fin (a + c)))
     (p : Orientation K W (Fin c)) :
@@ -311,7 +324,7 @@ theorem shortExact_shortExactLeft (ov : Orientation K V (Fin (a + c)))
   · rw [shortExact_neg_left, ((shortExact hf hfg hg _ p ha hc).eq_or_eq_neg ov hV).resolve_left h]
     exact neg_neg ov
 
-/-- The subspace orientation is characterized by inducing the given orientation of `V`. -/
+/-- The subspace orientation is characterized by inducing the given orientation of {lean}`V`. -/
 theorem shortExactLeft_eq_iff (ov : Orientation K V (Fin (a + c)))
     (p : Orientation K W (Fin c)) (o : Orientation K U (Fin a)) :
     shortExactLeft hf hfg hg ha hc ov p = o ↔ shortExact hf hfg hg o p ha hc = ov := by
@@ -323,7 +336,7 @@ theorem shortExactLeft_shortExact (o : Orientation K U (Fin a)) (p : Orientation
     shortExactLeft hf hfg hg ha hc (shortExact hf hfg hg o p ha hc) p = o :=
   (shortExactLeft_eq_iff hf hfg hg ha hc _ p o).2 rfl
 
-/-- Reversing the orientation of `V` reverses the induced subspace orientation. -/
+/-- Reversing the orientation of {lean}`V` reverses the induced subspace orientation. -/
 @[simp]
 theorem shortExactLeft_neg_left (ov : Orientation K V (Fin (a + c)))
     (p : Orientation K W (Fin c)) :
@@ -338,7 +351,7 @@ theorem shortExactLeft_neg_right (ov : Orientation K V (Fin (a + c)))
   rw [shortExactLeft_eq_iff, shortExact_neg_left, shortExact_neg_right, shortExact_shortExactLeft]
   exact neg_neg ov
 
-/-- Scaling the orientation of `V` by a unit scales the induced subspace orientation. -/
+/-- Scaling the orientation of {lean}`V` by a unit scales the induced subspace orientation. -/
 @[simp]
 theorem shortExactLeft_units_smul_left (u : Kˣ) (ov : Orientation K V (Fin (a + c)))
     (p : Orientation K W (Fin c)) :
@@ -399,12 +412,13 @@ variable {K U' U V B A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K
   {f' : U' →ₗ[K] U} {g' : U →ₗ[K] B} {f : U →ₗ[K] V} {g : V →ₗ[K] A} {h : V →ₗ[K] B}
   {a b c : ℕ}
 
-/-- **Towers of short exact sequences.** Let `0 → U' → U → B → 0` and `0 → U → V → A → 0` be
-short exact, and let `h : V → B` extend `g' : U → B` along `f`, so that
-`0 → U' → V → B × A → 0` is short exact with quotient map `v ↦ (h v, g v)`. Orienting `U` from
-`U'` and `B`, and then `V` from `U` and `A`, gives the orientation of `V` induced by `U'` and the
-product orientation of `B × A`: in a subspace-first basis, a basis of `U'` is followed by lifts of
-a basis of `B` and then by lifts of a basis of `A`. -/
+/-- *Towers of short exact sequences.* Let $`0 \to U' \to U \to B \to 0` and
+$`0 \to U \to V \to A \to 0` be short exact, and let $`h : V \to B` extend $`g' : U \to B` along
+{lean}`f`, so that $`0 \to U' \to V \to B \times A \to 0` is short exact with quotient map
+$`v \mapsto (h v, g v)`. Orienting {lean}`U` from {lean}`U'` and {lean}`B`, and then {lean}`V` from
+{lean}`U` and {lean}`A`, gives the orientation of {lean}`V` induced by {lean}`U'` and the product
+orientation of $`B \times A`: in a subspace-first basis, a basis of {lean}`U'` is followed by lifts
+of a basis of {lean}`B` and then by lifts of a basis of {lean}`A`. -/
 theorem shortExact_shortExact (hf' : Function.Injective f') (hfg' : Function.Exact f' g')
     (hg' : Function.Surjective g') (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) (hhf : h ∘ₗ f = g')
@@ -480,12 +494,13 @@ variable {K U₁' U₁ V₁ U₂' U₂ V₂ A B : Type*} [Field K] [LinearOrder 
   {f₂' : U₂' →ₗ[K] U₂} {g₂' : U₂ →ₗ[K] A} {f₂ : U₂ →ₗ[K] V₂} {g₂ : V₂ →ₗ[K] B} {h₂ : V₂ →ₗ[K] A}
   {r a b : ℕ}
 
-/-- **Exchanging the two stages of a tower.** Suppose a subspace is cut out of `V₁` in two stages,
-first by `g₁ : V₁ → A` and then by `g₁' : U₁ → B` (with `h₁` extending `g₁'`), and that a linear
-equivalence `V₁ ≃ V₂` carries it onto a subspace of `V₂` cut out in the opposite order, first by a
-map to `B` and then by a map to `A`, compatibly with both quotient maps. Then the equivalence
-carries the orientation induced by the first tower to `(-1) ^ (dim A · dim B)` times the one
-induced by the second tower: the two quotients are exchanged. -/
+/-- *Exchanging the two stages of a tower.* Suppose a subspace is cut out of {lean}`V₁` in two
+stages, first by $`g_1 : V_1 \to A` and then by $`g_1' : U_1 \to B` (with {lean}`h₁` extending
+{lean}`g₁'`), and that a linear equivalence $`V_1 \simeq V_2` carries it onto a subspace of
+{lean}`V₂` cut out in the opposite order, first by a map to {lean}`B` and then by a map to
+{lean}`A`, compatibly with both quotient maps. Then the equivalence carries the orientation induced
+by the first tower to $`(-1)^{\dim A \cdot \dim B}` times the one induced by the second tower: the
+two quotients are exchanged. -/
 theorem map_shortExact_shortExact (hf₁' : Function.Injective f₁')
     (hfg₁' : Function.Exact f₁' g₁') (hg₁' : Function.Surjective g₁')
     (hf₁ : Function.Injective f₁) (hfg₁ : Function.Exact f₁ g₁) (hg₁ : Function.Surjective g₁)
@@ -531,8 +546,8 @@ variable {K U V W Z : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup Z] [Module K Z] [FiniteDimensional K U] [FiniteDimensional K W]
   [FiniteDimensional K Z] {a c z : ℕ}
 
-/-- The product orientation of `U × W` is the subspace-first orientation of the split sequence
-`0 → U → U × W → W → 0`. -/
+/-- The product orientation of $`U \times W` is the subspace-first orientation of the split sequence
+$`0 \to U \to U \times W \to W \to 0`. -/
 theorem shortExact_inl_snd (o : Orientation K U (Fin a)) (p : Orientation K W (Fin c))
     (ha : finrank K U = a) (hc : finrank K W = c) :
     shortExact (LinearMap.inl_injective (R := K) (M := U) (M₂ := W)) Function.Exact.inl_snd
@@ -542,10 +557,10 @@ theorem shortExact_inl_snd (o : Orientation K U (Fin a)) (p : Orientation K W (F
 variable [FiniteDimensional K V] {f : U →ₗ[K] V} {g : V →ₗ[K] W} (hf : Function.Injective f)
   (hfg : Function.Exact f g) (hg : Function.Surjective g)
 
-/-- **A further factor after the subspace.** For a short exact sequence `0 → U → V → W → 0` and a
-space `Z`, orient `V × Z` through `0 → U × Z → V × Z → W → 0` from `[U][Z]` and `[W]`. This is the
-product of the induced orientation of `V` with `[Z]`, up to the sign `(-1) ^ (dim Z · dim W)` of
-moving `Z` past `W`. -/
+/-- *A further factor after the subspace.* For a short exact sequence $`0 \to U \to V \to W \to 0`
+and a space {lean}`Z`, orient $`V \times Z` through $`0 \to U \times Z \to V \times Z \to W \to 0`
+from $`[U][Z]` and $`[W]`. This is the product of the induced orientation of {lean}`V` with $`[Z]`,
+up to the sign $`(-1)^{\dim Z \cdot \dim W}` of moving {lean}`Z` past {lean}`W`. -/
 theorem shortExact_prodMap_id (o : Orientation K U (Fin a)) (oz : Orientation K Z (Fin z))
     (p : Orientation K W (Fin c)) (ha : finrank K U = a) (hz : finrank K Z = z)
     (hc : finrank K W = c) :
@@ -571,9 +586,10 @@ theorem shortExact_prodMap_id (o : Orientation K U (Fin a)) (oz : Orientation K 
   simp only [Orientation.map_refl, Equiv.refl_apply, shortExact_inl_snd] at E
   rw [E, mul_comm]
 
-/-- **A further factor before the subspace.** For a short exact sequence `0 → U → V → W → 0` and a
-space `Z`, orient `Z × V` through `0 → Z × U → Z × V → W → 0` from `[Z][U]` and `[W]`. This is the
-product of `[Z]` with the induced orientation of `V`, with no sign. -/
+/-- *A further factor before the subspace.* For a short exact sequence $`0 \to U \to V \to W \to 0`
+and a space {lean}`Z`, orient $`Z \times V` through $`0 \to Z \times U \to Z \times V \to W \to 0`
+from $`[Z][U]` and $`[W]`. This is the product of $`[Z]` with the induced orientation of {lean}`V`,
+with no sign. -/
 theorem shortExact_id_prodMap (oz : Orientation K Z (Fin z)) (o : Orientation K U (Fin a))
     (p : Orientation K W (Fin c)) (hz : finrank K Z = z) (ha : finrank K U = a)
     (hc : finrank K W = c) :
@@ -636,14 +652,16 @@ variable {K U V W N Q S : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing 
   {f : U →ₗ[K] V} {g : V →ₗ[K] W} {i : N →ₗ[K] W} {π : W →ₗ[K] Q}
   {f' : U →ₗ[K] S} {g' : S →ₗ[K] N} {j : S →ₗ[K] V} {k : V →ₗ[K] Q} {a n c : ℕ}
 
-/-- **Towers in the quotient.** Let `0 → U → V → W → 0` be short exact, and let the quotient `W`
-be oriented through a further short exact sequence `0 → N → W → Q → 0`. The preimage `S` of `N`
-in `V` sits in short exact sequences `0 → U → S → N → 0` and `0 → S → V → Q → 0`, compatible with
-the first two: `j ∘ f' = f`, `g ∘ j = i ∘ g'` and `π ∘ g = k`. Then orienting `W` from `N` and `Q`
-and `V` from `U` and `W` gives the same orientation of `V` as orienting `S` from `U` and `N` and
-`V` from `S` and `Q`: in a subspace-first basis, a basis of `U` is followed by lifts of a basis of
-`N` and then by lifts of a basis of `Q`. This is the quotient counterpart of
-`Orientation.shortExact_shortExact`. -/
+/-- *Towers in the quotient.* Let $`0 \to U \to V \to W \to 0` be short exact, and let the quotient
+{lean}`W` be oriented through a further short exact sequence $`0 \to N \to W \to Q \to 0`. The
+preimage {lean}`S` of {lean}`N` in {lean}`V` sits in short exact sequences
+$`0 \to U \to S \to N \to 0` and $`0 \to S \to V \to Q \to 0`, compatible with the first two:
+$`j \circ f' = f`, $`g \circ j = i \circ g'` and $`\pi \circ g = k`. Then orienting {lean}`W` from
+{lean}`N` and {lean}`Q` and {lean}`V` from {lean}`U` and {lean}`W` gives the same orientation of
+{lean}`V` as orienting {lean}`S` from {lean}`U` and {lean}`N` and {lean}`V` from {lean}`S` and
+{lean}`Q`: in a subspace-first basis, a basis of {lean}`U` is followed by lifts of a basis of
+{lean}`N` and then by lifts of a basis of {lean}`Q`. This is the quotient counterpart of
+{name}`Orientation.shortExact_shortExact`. -/
 theorem shortExact_shortExact_right (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) (hi : Function.Injective i) (hiπ : Function.Exact i π)
     (hπ : Function.Surjective π) (hf' : Function.Injective f') (hfg' : Function.Exact f' g')

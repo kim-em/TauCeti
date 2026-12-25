@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 import Mathlib.LinearAlgebra.Matrix.Basis
 
+set_option doc.verso true
+
 /-!
 # Coordinates for orthogonal groups of quadratic forms
 
 This file relates the intrinsic orthogonal group of a quadratic form to its matrix
-model in a chosen basis.  If `D` is the Gram matrix of `Q` and `A` is the matrix
-of a linear automorphism, preservation of `Q` is exactly `Aᵀ * D * A = D`.
+model in a chosen basis.  If $`D` is the Gram matrix of $`Q` and $`A` is the matrix
+of a linear automorphism, preservation of $`Q` is exactly $`A^T \cdot D \cdot A = D`.
 The determinant-one version gives the corresponding coordinate description of the
 special orthogonal group.
 -/

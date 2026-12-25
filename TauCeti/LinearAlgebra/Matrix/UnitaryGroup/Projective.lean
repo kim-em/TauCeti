@@ -16,35 +16,35 @@ set_option doc.verso true
 # Unit scalars and the projective unitary group
 
 Over a commutative star ring $`R`, every unitary scalar $`c \in \operatorname{unitary}(R)` gives the
-unitary matrix $`c \cdot 1`, and these form the central subgroup of unit scalars of
-`U(n) = Matrix.unitaryGroup n R` ({forward}`Matrix.UnitaryGroup.scalarHom`). The *projective unitary
-group* is the quotient
+unitary matrix $`c \cdot 1`, and these form the central subgroup of unit scalars of the unitary
+group $`U(n)` of $`n \times n` matrices over $`R` ({name}`Matrix.unitaryGroup`)
+({forward}`Matrix.UnitaryGroup.scalarHom`). The *projective unitary group* is the quotient
 
-`PU(n) = U(n) ⧸ {c • 1 : c ∈ unitary R}`
+$`PU(n) = U(n) / \{c \cdot 1 : c \in \operatorname{unitary}(R)\}`
 
-(`TauCeti.ProjectiveUnitaryGroup n R`). For $`R = \mathbb{C}` and {forward_lean}`n = Fin (k + 1)` it
-is the group `PU(k + 1)`, which acts faithfully on complex projective space `CPᵏ` because the unit
-scalars are exactly the unitary matrices acting trivially there. Two unitary matrices have the same
-class in `PU(n)` exactly when they differ by a unit scalar
-({forward}`TauCeti.ProjectiveUnitaryGroup.mk_eq_mk_iff`).
+({forward}`TauCeti.ProjectiveUnitaryGroup` of $`n` and $`R`). For $`R = \mathbb{C}` and
+{forward_lean}`n = Fin (k + 1)` it is the group $`PU(k + 1)`, which acts faithfully on complex
+projective space $`CP^k` because the unit scalars are exactly the unitary matrices acting trivially
+there. Two unitary matrices have the same class in $`PU(n)` exactly when they differ by a unit
+scalar ({forward}`TauCeti.ProjectiveUnitaryGroup.mk_eq_mk_iff`).
 
-The map `(c, B) ↦ c⁻¹ B = star c • B` is a surjective group morphism `U(1) × U(n) →* U(n)`
-({forward}`Matrix.UnitaryGroup.starSMulHom`), whose kernel is the diagonal circle `{(c, c • 1)}`
-({forward}`Matrix.UnitaryGroup.ker_starSMulHom`). Hence
+The map $`(c, B) \mapsto c^{-1} B = \operatorname{star}(c) \cdot B` is a surjective group morphism
+from $`U(1) \times U(n)` to $`U(n)` ({forward}`Matrix.UnitaryGroup.starSMulHom`), whose kernel is
+the diagonal circle $`\{(c, c \cdot 1)\}` ({forward}`Matrix.UnitaryGroup.ker_starSMulHom`). Hence
 
-`(U(1) × U(n)) ⧸ U(1)_diag ≃* U(n)`
+$`(U(1) \times U(n)) / U(1)_{\mathrm{diag}} \simeq_{*} U(n)`
 
 ({forward}`Matrix.UnitaryGroup.prodQuotientDiagonalEquiv`). This is the shape of the stabilizer of a
-point of `CPᵏ` in `PU(k + 1)`: in $`U(k + 1)` that stabilizer is $`U(1) \times U(k)`, and passing to
-the projective group divides it by the unit scalars, embedded diagonally. Correspondingly, the
+point of $`CP^k` in $`PU(k + 1)`: in $`U(k + 1)` that stabilizer is $`U(1) \times U(k)`, and passing
+to the projective group divides it by the unit scalars, embedded diagonally. Correspondingly, the
 block-diagonal matrix $`\operatorname{diag}(c, c \cdot 1)` is the unit scalar $`c \cdot 1`
-({forward}`Matrix.UnitaryGroup.prodBlockSucc_scalarHom`), so in `PU(k + 1)` the class of
+({forward}`Matrix.UnitaryGroup.prodBlockSucc_scalarHom`), so in $`PU(k + 1)` the class of
 $`\operatorname{diag}(c, B)` is the class of
 $`\operatorname{diag}(1, \operatorname{star}(c) \cdot B)`
 ({forward}`TauCeti.ProjectiveUnitaryGroup.mk_prodBlockSucc`).
 
 Every $`1 \times 1` unitary matrix is a unit scalar
-({forward}`Matrix.UnitaryGroup.range_scalarHom_fin_one`), so `PU(1)` is trivial
+({forward}`Matrix.UnitaryGroup.range_scalarHom_fin_one`), so $`PU(1)` is trivial
 ({forward}`TauCeti.ProjectiveUnitaryGroup.instSubsingletonFinOne`).
 
 ## References
@@ -132,26 +132,30 @@ theorem prodBlockSucc_scalarHom {m : ℕ} (c : unitary R) :
     simp [scalar_apply, diagonal_apply, Fin.succ_ne_zero, (Fin.succ_ne_zero _).symm]
 
 variable (n R) in
-/-- The morphism `U(1) × U(n) →* U(n)`, `(c, B) ↦ c⁻¹ B = star c • B`. It is well defined as a
-morphism because unit scalars are central. -/
+/-- The morphism from $`U(1) \times U(n)` to $`U(n)`,
+$`(c, B) \mapsto c^{-1} B = \operatorname{star}(c) \cdot B`. It is well defined as a morphism
+because unit scalars are central. -/
 def starSMulHom : unitary R × unitaryGroup n R →* unitaryGroup n R where
   toFun cB := scalarHom n R (star cB.1) * cB.2
   map_one' := by simp
   map_mul' cB cB' := by
     simpa [mul_comm] using (commute_scalarHom (star cB'.1) cB.2).mul_mul_mul_comm _ _
 
-/-- The morphism `U(1) × U(n) →* U(n)` sends $`(c, B)` to $`\operatorname{star}(c) \cdot B`. -/
+/-- The morphism from $`U(1) \times U(n)` to $`U(n)` sends $`(c, B)` to
+$`\operatorname{star}(c) \cdot B`. -/
 @[simp]
 theorem starSMulHom_apply (cB : unitary R × unitaryGroup n R) :
     starSMulHom n R cB = scalarHom n R (star cB.1) * cB.2 :=
   (rfl)
 
-/-- The morphism `(c, B) ↦ star c • B` from $`U(1) \times U(n)` onto $`U(n)` is surjective. -/
+/-- The morphism $`(c, B) \mapsto \operatorname{star}(c) \cdot B` from $`U(1) \times U(n)` onto
+$`U(n)` is surjective. -/
 theorem starSMulHom_surjective : Function.Surjective (starSMulHom n R) :=
   fun B ↦ ⟨(1, B), by simp⟩
 
-/-- *The kernel of `(c, B) ↦ star c • B` is the diagonal circle* `{(c, c • 1)}`, the image of the
-diagonal embedding $`c \mapsto (c, c \cdot 1)` of $`U(1)` in $`U(1) \times U(n)`. -/
+/-- *The kernel of $`(c, B) \mapsto \operatorname{star}(c) \cdot B` is the diagonal circle*
+$`\{(c, c \cdot 1)\}`, the image of the diagonal embedding $`c \mapsto (c, c \cdot 1)` of $`U(1)` in
+$`U(1) \times U(n)`. -/
 theorem ker_starSMulHom :
     (starSMulHom n R).ker = ((MonoidHom.id (unitary R)).prod (scalarHom n R)).range := by
   ext ⟨c, B⟩
@@ -165,22 +169,23 @@ theorem ker_starSMulHom :
   · rintro ⟨d, rfl, rfl⟩
     rw [← map_mul, Unitary.star_mul_self, map_one]
 
-/-- The diagonal circle `{(c, c • 1)}` is normal in $`U(1) \times U(n)`, being a kernel. -/
+/-- The diagonal circle $`\{(c, c \cdot 1)\}` is normal in $`U(1) \times U(n)`, being a kernel. -/
 instance normal_range_prod_scalarHom :
     ((MonoidHom.id (unitary R)).prod (scalarHom n R)).range.Normal :=
   ker_starSMulHom (n := n) (R := R) ▸ MonoidHom.normal_ker _
 
 variable (n R) in
-/-- *`(U(1) × U(n)) ⧸ U(1)_diag ≃* U(n)`*: the quotient of $`U(1) \times U(n)` by the diagonal
-circle `{(c, c • 1)}` is $`U(n)`, through the class of `(c, B) ↦ star c • B`. -/
+/-- *$`(U(1) \times U(n)) / U(1)_{\mathrm{diag}} \simeq_{*} U(n)`*: the quotient of
+$`U(1) \times U(n)` by the diagonal circle $`\{(c, c \cdot 1)\}` is $`U(n)`, through the class of
+$`(c, B) \mapsto \operatorname{star}(c) \cdot B`. -/
 noncomputable def prodQuotientDiagonalEquiv :
     (unitary R × unitaryGroup n R) ⧸ ((MonoidHom.id (unitary R)).prod (scalarHom n R)).range ≃*
       unitaryGroup n R :=
   (QuotientGroup.quotientMulEquivOfEq ker_starSMulHom.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ starSMulHom_surjective)
 
-/-- The isomorphism `(U(1) × U(n)) ⧸ U(1)_diag ≃* U(n)` sends the class of $`(c, B)` to
-$`\operatorname{star}(c) \cdot B`. -/
+/-- The isomorphism $`(U(1) \times U(n)) / U(1)_{\mathrm{diag}} \simeq_{*} U(n)` sends the class of
+$`(c, B)` to $`\operatorname{star}(c) \cdot B`. -/
 @[simp]
 theorem prodQuotientDiagonalEquiv_mk (cB : unitary R × unitaryGroup n R) :
     prodQuotientDiagonalEquiv n R (cB : (unitary R × unitaryGroup n R) ⧸
@@ -188,7 +193,8 @@ theorem prodQuotientDiagonalEquiv_mk (cB : unitary R × unitaryGroup n R) :
       scalarHom n R (star cB.1) * cB.2 :=
   (rfl)
 
-/-- The inverse of `(U(1) × U(n)) ⧸ U(1)_diag ≃* U(n)` sends {lean}`B` to the class of $`(1, B)`. -/
+/-- The inverse of $`(U(1) \times U(n)) / U(1)_{\mathrm{diag}} \simeq_{*} U(n)` sends {lean}`B` to
+the class of $`(1, B)`. -/
 @[simp]
 theorem prodQuotientDiagonalEquiv_symm_apply (B : unitaryGroup n R) :
     (prodQuotientDiagonalEquiv n R).symm B =
@@ -202,8 +208,9 @@ namespace TauCeti
 
 variable (n : Type*) [Fintype n] [DecidableEq n] (R : Type*) [CommRing R] [StarRing R]
 
-/-- The *projective unitary group* `PU(n) = U(n) ⧸ {c • 1 : c ∈ unitary R}`, the quotient of the
-unitary group by its subgroup of unit scalars. -/
+/-- The *projective unitary group*
+$`PU(n) = U(n) / \{c \cdot 1 : c \in \operatorname{unitary}(R)\}`, the quotient of the unitary group
+by its subgroup of unit scalars. -/
 abbrev ProjectiveUnitaryGroup : Type _ :=
   unitaryGroup n R ⧸ (UnitaryGroup.scalarHom n R).range
 
@@ -227,7 +234,7 @@ theorem mk_eq_mk_iff {A B : unitaryGroup n R} :
   rw [(UnitaryGroup.commute_scalarHom c A).eq]
   exact eq_inv_mul_iff_mul_eq.trans eq_comm
 
-/-- The class of $`\operatorname{diag}(c, B)` in `PU(m + 1)` is the class of
+/-- The class of $`\operatorname{diag}(c, B)` in $`PU(m + 1)` is the class of
 $`\operatorname{diag}(1, \operatorname{star}(c) \cdot B)`. -/
 theorem mk_prodBlockSucc {m : ℕ} (cB : unitary R × unitaryGroup (Fin m) R) :
     (UnitaryGroup.prodBlockSucc R m cB : ProjectiveUnitaryGroup (Fin (m + 1)) R) =
@@ -241,7 +248,7 @@ theorem mk_prodBlockSucc {m : ℕ} (cB : unitary R × unitaryGroup (Fin m) R) :
     exact Prod.ext (Unitary.star_mul_self cB.1).symm (UnitaryGroup.starSMulHom_apply cB)
   rw [h, QuotientGroup.mk_mul, mk_scalarHom, one_mul]
 
-/-- The projective unitary group `PU(1)` is trivial. -/
+/-- The projective unitary group $`PU(1)` is trivial. -/
 instance instSubsingletonFinOne : Subsingleton (ProjectiveUnitaryGroup (Fin 1) R) where
   allEq g h := by
     induction g using QuotientGroup.induction_on with | H A =>

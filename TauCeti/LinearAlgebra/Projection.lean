@@ -10,73 +10,78 @@ public import Mathlib.LinearAlgebra.FixedSubmodule
 public import Mathlib.LinearAlgebra.Projection
 public import TauCeti.Order.SupIndep
 import TauCeti.LinearAlgebra.LinearMap.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections onto the summands of an internal direct sum
 
-Mathlib's `Submodule.projectionOnto` projects a module onto one of two complementary submodules.
-A family `Q` of submodules that is `iSupIndep` and spans the whole module presents each `Q i` as
-complementary to the supremum of the other summands (`iSupIndep.isCompl_biSup_ne`), so each
-summand inherits such a projection.
+Mathlib's {name}`Submodule.projectionOnto` projects a module onto one of two complementary
+submodules. A family $`Q` of submodules that is {name}`iSupIndep` and spans the whole module
+presents each $`Q(i)` as complementary to the supremum of the other summands
+({name}`iSupIndep.isCompl_biSup_ne`), so each summand inherits such a projection.
 
-This file records these projections, `TauCeti.internalProjection`. Their pointwise behaviour and
-kernel are Mathlib's lemmas about `Submodule.projectionOnto`, restated for the specialization.
-The one fact that goes beyond a single projection is that over a finite index type the projections
-sum to the identity, `TauCeti.sum_coe_internalProjection`.
+This file records these projections, {forward}`TauCeti.internalProjection`. Their pointwise
+behaviour and kernel are Mathlib's lemmas about {name}`Submodule.projectionOnto`, restated for the
+specialization. The one fact that goes beyond a single projection is that over a finite index type
+the projections sum to the identity, {forward}`TauCeti.sum_coe_internalProjection`.
 
-For a single complementary pair `F₀`, `F₁`, the projection onto `F₁` also computes any linear map
-vanishing on `F₀` from its values on a basis of `F₁`
-(`Submodule.apply_eq_sum_repr_projectionOnto`). When `F₀` is the kernel of a linear form `f` and
-`F₁` the line spanned by a vector `v` with `f v = 1`, the projection onto `F₀` is
-`w ↦ w - f w • v` (`Submodule.projection_ker_span_singleton_apply`).
+For a single complementary pair $`F_0`, $`F_1`, the projection onto $`F_1` also computes any linear
+map vanishing on $`F_0` from its values on a basis of $`F_1`
+({forward}`Submodule.apply_eq_sum_repr_projectionOnto`). When $`F_0` is the kernel of a linear form
+$`f` and $`F_1` the line spanned by a vector $`v` with $`f(v) = 1`, the projection onto $`F_0` is
+$`w \mapsto w - f w \cdot v` ({forward}`Submodule.projection_ker_span_singleton_apply`).
 
-Moving a map `f : α → M` by multiples of a vector `d` which lies on none of its secant lines keeps
-it injective (`TauCeti.injective_sub_smul`). This is the algebraic step of projecting along a
-direction `d`: every map `x ↦ f x - a x • d`, for instance the projection `f - φ (f) • d` along `d`,
-remains injective.
+Moving a map $`f : \alpha \to M` by multiples of a vector $`d` which lies on none of its secant
+lines keeps it injective ({forward}`TauCeti.injective_sub_smul`). This is the algebraic step of
+projecting along a direction $`d`: every map $`x \mapsto f x - a x \cdot d`, for instance the
+projection $`f - \varphi (f) \cdot d` along $`d`, remains injective.
 
 ## Main definitions
 
-* `TauCeti.internalProjection`: the projection of `M` onto the summand `Q i` of an internal direct
-  sum decomposition, as a linear map `M →ₗ[A] Q i`.
-* `LinearMap.IsProj.fixedSubmoduleLcompEquiv`: for a projection `p` onto `N`, the linear maps `f`
-  with `f ∘ₗ p = f` are the linear maps on `N`.
+* {forward}`TauCeti.internalProjection`: the projection of $`M` onto the summand $`Q(i)` of an
+  internal direct sum decomposition, as a linear map from $`M` to $`Q(i)` over $`A`.
+* {forward}`LinearMap.IsProj.fixedSubmoduleLcompEquiv`: for a projection $`p` onto $`N`, the linear
+  maps $`f` with $`f \circ p = f` are the linear maps on $`N`.
 
 ## Main results
 
-* `TauCeti.internalProjection_surjective`: the projection onto `Q i` is surjective.
-* `TauCeti.ker_internalProjection`: the kernel of the projection onto `Q i` is the supremum of the
-  other summands.
-* `TauCeti.sum_coe_internalProjection`: over a finite index type the projections onto the summands
-  sum to the identity.
-* `DirectSum.IsInternal.coe_ofBijective_coeLinearMap_symm_apply_eq_internalProjection`: the
+* {forward}`TauCeti.internalProjection_surjective`: the projection onto $`Q(i)` is surjective.
+* {forward}`TauCeti.ker_internalProjection`: the kernel of the projection onto $`Q(i)` is the
+  supremum of the other summands.
+* {forward}`TauCeti.sum_coe_internalProjection`: over a finite index type the projections onto the
+  summands sum to the identity.
+* {forward}`DirectSum.IsInternal.coe_ofBijective_coeLinearMap_symm_apply_eq_internalProjection`: the
   component supplied by the inverse direct-sum equivalence is the internal projection.
-* `Submodule.projection_projection`, `Submodule.projection_projection_eq_zero`: the projections
-  onto `p` along `q` and onto `q` along `p` are complementary idempotents.
-* `Submodule.projection_apply_eq_of_mem_of_sub_mem`: if `s ∈ p` and `v - s ∈ q`, the projection
-  of `v` onto `p` along `q` is `s`.
-* `Submodule.projection_map_apply_of_mem`: an additive homomorphism preserving the two
+* {forward}`Submodule.projection_projection`, {forward}`Submodule.projection_projection_eq_zero`:
+  the projections onto $`p` along $`q` and onto $`q` along $`p` are complementary idempotents.
+* {forward}`Submodule.projection_apply_eq_of_mem_of_sub_mem`: if $`s \in p` and $`v - s \in q`, the
+  projection of $`v` onto $`p` along $`q` is $`s`.
+* {forward}`Submodule.projection_map_apply_of_mem`: an additive homomorphism preserving the two
   summands commutes with the projections.
-* `Submodule.apply_eq_sum_repr_projectionOnto`: a linear map vanishing on `F₀` is determined by
-  its values on a basis of a complement of `F₀`.
-* `LinearMap.isCompl_span_singleton_ker`: if `f v = 1`, then `R ∙ v` and `ker f` are
-  complementary.
-* `Submodule.projection_ker_span_singleton_apply`: the projection onto the kernel of a linear
-  form `f` along a vector `v` with `f v = 1` is `w ↦ w - f w • v`.
-* `Submodule.exists_projection_eq_smul`: projecting onto a line `R ∙ r` along the kernel of a
-  linear form `f` gives `c • r` with `f w = c * f r`.
-* `Submodule.comap_subtype_le_map_projectionOnto`: the part of a submodule `N` lying in `F₀` lies
-  in the projection of `N` onto `F₀`.
-* `LinearMap.apply_linearProjOfIsCompl`: composed with the injection `i`, the projection
-  `LinearMap.linearProjOfIsCompl` onto the domain of `i` is the projection onto the range of `i`.
-* `TauCeti.injective_sub_smul`: `x ↦ f x - a x • d` is injective when no secant of `f` is a
-  multiple of `d`.
+* {forward}`Submodule.apply_eq_sum_repr_projectionOnto`: a linear map vanishing on $`F_0` is
+  determined by its values on a basis of a complement of $`F_0`.
+* {forward}`LinearMap.isCompl_span_singleton_ker`: if $`f(v) = 1`, then $`R \cdot v` and $`\ker f`
+  are complementary.
+* {forward}`Submodule.projection_ker_span_singleton_apply`: the projection onto the kernel of a
+  linear form $`f` along a vector $`v` with $`f(v) = 1` is $`w \mapsto w - f w \cdot v`.
+* {forward}`Submodule.exists_projection_eq_smul`: projecting onto a line $`R \cdot r` along the
+  kernel of a linear form $`f` gives $`c \cdot r` with $`f(w) = c \cdot f(r)`.
+* {forward}`Submodule.comap_subtype_le_map_projectionOnto`: the part of a submodule $`N` lying in
+  $`F_0` lies in the projection of $`N` onto $`F_0`.
+* {forward}`LinearMap.apply_linearProjOfIsCompl`: composed with the injection $`i`, the projection
+  {name}`LinearMap.linearProjOfIsCompl` onto the domain of $`i` is the projection onto the range of
+  $`i`.
+* {forward}`TauCeti.injective_sub_smul`: $`x \mapsto f x - a x \cdot d` is injective when no secant
+  of $`f` is a multiple of $`d`.
 
 ## Implementation notes
 
-The decomposition is spelled as `iSupIndep Q` together with `⨆ i, Q i = ⊤` rather than as
-`DirectSum.IsInternal`, which carries a `DecidableEq` hypothesis on the index type that nothing
-here needs; `DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top` converts between the two.
+The decomposition is spelled as $`\operatorname{iSupIndep}(Q)` together with
+$`\bigsqcup_i Q(i) = \top` rather than as {name}`DirectSum.IsInternal`, which carries a
+{name}`DecidableEq` hypothesis on the index type that nothing here needs;
+{name}`DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top` converts between the two.
 -/
 
 public section
@@ -85,8 +90,9 @@ section
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- If a linear functional `f` takes the value one at `v`, then the line `R ∙ v` and the kernel
-of `f` are complementary submodules: every vector `x` is `f x • v` plus a vector of the kernel. -/
+/-- If a linear functional {lean}`f` takes the value one at {lean}`v`, then the line $`R \cdot v`
+and the kernel of {lean}`f` are complementary submodules: every vector $`x` is $`f x \cdot v` plus a
+vector of the kernel. -/
 theorem LinearMap.isCompl_span_singleton_ker {f : M →ₗ[R] R} {v : M} (hf : f v = 1) :
     IsCompl (R ∙ v) (LinearMap.ker f) := by
   rw [← LinearMap.range_toSpanSingleton]
@@ -103,44 +109,45 @@ universe u v w
 variable {A : Type u} {M : Type v} [Ring A] [AddCommGroup M] [Module A M]
 variable {ι : Type w} {Q : ι → Submodule A M}
 
-/-- The projection of `M` onto the summand `Q i` of an internal direct sum decomposition, along the
-supremum of the other summands. -/
+/-- The projection of {lean}`M` onto the summand {lean}`Q i` of an internal direct sum
+decomposition, along the supremum of the other summands. -/
 noncomputable def internalProjection (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) (i : ι) :
     M →ₗ[A] Q i :=
   (Q i).projectionOnto _ (hQi.isCompl_biSup_ne hQt i)
 
-/-- The projection onto `Q i` fixes the elements of `Q i`. -/
+/-- The projection onto {lean}`Q i` fixes the elements of {lean}`Q i`. -/
 theorem internalProjection_apply_of_mem (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) {i : ι} {x : M}
     (hx : x ∈ Q i) : internalProjection hQi hQt i x = ⟨x, hx⟩ :=
   Submodule.projectionOnto_apply_of_mem_left _ hx
 
-/-- The projection onto `Q i` restricts to the identity on `Q i`. -/
+/-- The projection onto {lean}`Q i` restricts to the identity on {lean}`Q i`. -/
 @[simp]
 theorem internalProjection_apply (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) {i : ι} (x : Q i) :
     internalProjection hQi hQt i (x : M) = x :=
   Submodule.projectionOnto_apply_left _ x
 
-/-- The projection onto `Q j` kills the elements of any other summand `Q i`. -/
+/-- The projection onto {lean}`Q j` kills the elements of any other summand {lean}`Q i`. -/
 theorem internalProjection_apply_eq_zero_of_mem_of_ne (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤)
     {i j : ι} (hij : i ≠ j) {x : M} (hx : x ∈ Q i) : internalProjection hQi hQt j x = 0 :=
   Submodule.projectionOnto_apply_of_mem_right _
     (le_iSup₂ (f := fun k (_ : k ≠ j) ↦ Q k) i hij hx)
 
-/-- The projection onto `Q j` restricts to `0` on any other summand `Q i`.
+/-- The projection onto {lean}`Q j` restricts to $`0` on any other summand {lean}`Q i`.
 
-This is the form `simp` can use: the summand index `i` is read off the type of `x`, whereas in
-`TauCeti.internalProjection_apply_eq_zero_of_mem_of_ne` it appears only in the hypotheses. -/
+This is the form {tactic}`simp` can use: the summand index {lean}`i` is read off the type of
+{lean}`x`, whereas in {name}`TauCeti.internalProjection_apply_eq_zero_of_mem_of_ne` it appears only
+in the hypotheses. -/
 @[simp]
 theorem internalProjection_apply_of_ne (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) {i j : ι}
     (hij : i ≠ j) (x : Q i) : internalProjection hQi hQt j (x : M) = 0 :=
   internalProjection_apply_eq_zero_of_mem_of_ne hQi hQt hij x.property
 
-/-- The projection onto `Q i` is surjective, being the identity on `Q i`. -/
+/-- The projection onto {lean}`Q i` is surjective, being the identity on {lean}`Q i`. -/
 theorem internalProjection_surjective (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) (i : ι) :
     Function.Surjective (internalProjection hQi hQt i) :=
   Submodule.projectionOnto_surjective (hQi.isCompl_biSup_ne hQt i)
 
-/-- The kernel of the projection onto `Q i` is the supremum of the other summands. -/
+/-- The kernel of the projection onto {lean}`Q i` is the supremum of the other summands. -/
 @[simp]
 theorem ker_internalProjection (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) (i : ι) :
     LinearMap.ker (internalProjection hQi hQt i) = ⨆ j, ⨆ (_ : j ≠ i), Q j :=
@@ -149,7 +156,7 @@ theorem ker_internalProjection (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) (i :
 /-- Over a finite index type the projections onto the summands sum to the identity.
 
 The sum of the projections is a linear map agreeing with the identity on each summand, and the
-summands span `M`. -/
+summands span {lean}`M`. -/
 theorem sum_coe_internalProjection [Fintype ι] (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) (x : M) :
     ∑ i, ((internalProjection hQi hQt i x : M)) = x := by
   have hker : ∀ k : ι, Q k ≤ LinearMap.ker
@@ -169,8 +176,8 @@ theorem sum_coe_internalProjection [Fintype ι] (hQi : iSupIndep Q) (hQt : ⨆ i
     sub_eq_zero] at hx
   simpa using hx
 
-/-- Moving a map by multiples of a vector `d` on none of its secant lines keeps it injective:
-`x ↦ f x - a x • d` is injective for every coefficient function `a`. -/
+/-- Moving a map by multiples of a vector {lean}`d` on none of its secant lines keeps it injective:
+$`x \mapsto f x - a x \cdot d` is injective for every coefficient function {lean}`a`. -/
 theorem injective_sub_smul {α : Type*} {f : α → M} {d : M}
     (hsec : ∀ x y (c : A), f x - f y = c • d → x = y) (a : α → A) :
     Function.Injective fun x => f x - a x • d := by
@@ -219,14 +226,14 @@ namespace Submodule
 variable {R : Type u} {V : Type v} {M : Type w} [Ring R] [AddCommGroup V] [Module R V]
   [AddCommGroup M] [Module R M]
 
-/-- The projection onto `p` along `q` is idempotent: it fixes each of its values. -/
+/-- The projection onto {lean}`p` along {lean}`q` is idempotent: it fixes each of its values. -/
 @[simp]
 theorem projection_projection {p q : Submodule R V} (h : IsCompl p q) (x : V) :
     p.projection q h (p.projection q h x) = p.projection q h x :=
   projection_apply_of_mem_left h (projection_apply_mem h x)
 
-/-- The projection onto `p` along `q` vanishes on the values of the complementary projection onto
-`q` along `p`. -/
+/-- The projection onto {lean}`p` along {lean}`q` vanishes on the values of the complementary
+projection onto {lean}`q` along {lean}`p`. -/
 @[simp]
 theorem projection_projection_eq_zero {p q : Submodule R V} (h : IsCompl p q) (x : V) :
     p.projection q h (q.projection p h.symm x) = 0 :=
@@ -259,8 +266,8 @@ theorem projection_map_apply_of_mem {R S M N : Type*} [Ring R] [Ring S]
       rw [map_add, projection_apply_of_mem_left hpq' hp',
         projection_apply_of_mem_right hpq' hq', add_zero]
 
-/-- A linear map vanishing on `F₀` is computed from its values on a basis `b` of a complement
-`F₁` of `F₀`, through the coordinates of the projection onto `F₁`. -/
+/-- A linear map vanishing on {lean}`F₀` is computed from its values on a basis {lean}`b` of a
+complement {lean}`F₁` of {lean}`F₀`, through the coordinates of the projection onto {lean}`F₁`. -/
 theorem apply_eq_sum_repr_projectionOnto {ι : Type*} [Fintype ι] {F₀ F₁ : Submodule R V}
     (hF : IsCompl F₀ F₁) (b : Module.Basis ι R F₁) (D : V →ₗ[R] M) (hD : ∀ φ : F₀, D φ = 0)
     (v : V) :
@@ -270,8 +277,8 @@ theorem apply_eq_sum_repr_projectionOnto {ι : Type*} [Fintype ι] {F₀ F₁ : 
   conv_lhs => rw [← hpq, map_add, hD, zero_add, ← b.sum_repr (F₁.projectionOnto F₀ hF.symm v)]
   simp only [coe_sum, coe_smul, map_sum, map_smul]
 
-/-- The projection onto the kernel of a linear form `f` along the line spanned by a vector `v` with
-`f v = 1` is `w ↦ w - f w • v`. -/
+/-- The projection onto the kernel of a linear form {lean}`f` along the line spanned by a vector
+{lean}`v` with {lean}`f v = 1` is $`w \mapsto w - f w \cdot v`. -/
 theorem projection_ker_span_singleton_apply {f : V →ₗ[R] R} {v : V} (hv : f v = 1)
     (h : IsCompl (LinearMap.ker f) (R ∙ v)) (w : V) :
     (LinearMap.ker f).projection (R ∙ v) h w = w - f w • v := by
@@ -280,8 +287,9 @@ theorem projection_ker_span_singleton_apply {f : V →ₗ[R] R} {v : V} (hv : f 
   rw [map_add, projection_apply_of_mem_left h hk,
     projection_apply_of_mem_right h (smul_mem _ _ (mem_span_singleton_self v)), add_zero]
 
-/-- If `p` is the line spanned by `r` and `q` is the kernel of a linear form `f`, the projection
-onto `p` along `q` sends `w` to `c • r` for some `c`, and then `f w = c * f r`. -/
+/-- If {lean}`p` is the line spanned by {lean}`r` and {lean}`q` is the kernel of a linear form
+{lean}`f`, the projection onto {lean}`p` along {lean}`q` sends {lean}`w` to $`c \cdot r` for some
+$`c`, and then $`f(w) = c \cdot f(r)`. -/
 theorem exists_projection_eq_smul {p q : Submodule R V} (h : IsCompl p q) {f : V →ₗ[R] R}
     (hf : LinearMap.ker f = q) {r : V} (hp : p = R ∙ r) (w : V) :
     ∃ c : R, p.projection q h w = c • r ∧ f w = c * f r := by
@@ -291,8 +299,9 @@ theorem exists_projection_eq_smul {p q : Submodule R V} (h : IsCompl p q) {f : V
   rw [LinearMap.mem_ker, map_sub, sub_eq_zero] at hq
   exact ⟨c, hc.symm, by rw [hq, ← hc, map_smul, smul_eq_mul]⟩
 
-/-- For complements `F₀`, `F₁` and a submodule `N` over a scalar ring `S` acting through `R`, the
-part `N ∩ F₀` of `N` lying in `F₀` lies in the projection of `N` onto `F₀` along `F₁`. -/
+/-- For complements {lean}`F₀`, {lean}`F₁` and a submodule {lean}`N` over a scalar ring {lean}`S`
+acting through {lean}`R`, the part $`N \cap F_0` of {lean}`N` lying in {lean}`F₀` lies in the
+projection of {lean}`N` onto {lean}`F₀` along {lean}`F₁`. -/
 theorem comap_subtype_le_map_projectionOnto {S : Type*} [Semiring S] [Module S R] [Module S V]
     [IsScalarTower S R V] {F₀ F₁ : Submodule R V} (h : IsCompl F₀ F₁) (N : Submodule S V) :
     N.comap (F₀.subtype.restrictScalars S) ≤ N.map ((F₀.projectionOnto F₁ h).restrictScalars S) :=
@@ -301,7 +310,7 @@ theorem comap_subtype_le_map_projectionOnto {S : Type*} [Semiring S] [Module S R
 end Submodule
 
 /-- A functional normalized at a generator of a kernel splits off the kernel whenever
-subtracting the corresponding multiple sends each vector of `S` into `P`. -/
+subtracting the corresponding multiple sends each vector of {lean}`S` into {lean}`P`. -/
 theorem Submodule.isCompl_comap_ker_of_sub_smul_mem
     {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommMonoid N] [Module R N]
     {S : Submodule R M} (f : S →ₗ[R] N) {v : M} (hv : v ∈ S)
@@ -324,8 +333,8 @@ namespace LinearMap.IsProj
 variable {A M D : Type*} [CommSemiring A] [AddCommMonoid M] [Module A M] [AddCommMonoid D]
   [Module A D] {N : Submodule A M} {p : M →ₗ[A] M}
 
-/-- Let `p` be a projection onto a submodule `N`. Restriction to `N` identifies the linear maps `f`
-on `M` with `f ∘ₗ p = f` with the linear maps on `N`. -/
+/-- Let {lean}`p` be a projection onto a submodule {lean}`N`. Restriction to {lean}`N` identifies
+the linear maps $`f` on {lean}`M` with $`f \circ p = f` with the linear maps on {lean}`N`. -/
 def fixedSubmoduleLcompEquiv (hp : IsProj N p) :
     (LinearMap.lcomp A D p).fixedSubmodule ≃ₗ[A] (N →ₗ[A] D) where
   toFun f := f.val ∘ₗ N.subtype
@@ -337,14 +346,14 @@ def fixedSubmoduleLcompEquiv (hp : IsProj N p) :
     LinearMap.congr_fun (LinearMap.mem_fixedSubmodule_iff.1 f.property) x
   right_inv l := LinearMap.ext fun x ↦ congrArg l (hp.codRestrict_apply_cod x)
 
-/-- The equivalence restricts a map to `N`. -/
+/-- The equivalence restricts a map to {lean}`N`. -/
 @[simp]
 theorem fixedSubmoduleLcompEquiv_apply (hp : IsProj N p)
     (f : (LinearMap.lcomp A D p).fixedSubmodule) (x : N) :
     hp.fixedSubmoduleLcompEquiv f x = f.val x :=
   (rfl)
 
-/-- The inverse equivalence composes a map on `N` with the projection. -/
+/-- The inverse equivalence composes a map on {lean}`N` with the projection. -/
 @[simp]
 theorem coe_fixedSubmoduleLcompEquiv_symm_apply (hp : IsProj N p) (l : N →ₗ[A] D) :
     (hp.fixedSubmoduleLcompEquiv.symm l : M →ₗ[A] D) = l ∘ₗ hp.codRestrict :=
@@ -357,8 +366,9 @@ namespace LinearMap
 variable {R : Type u} {V : Type v} {F : Type w} [Ring R] [AddCommGroup V] [Module R V]
   [AddCommGroup F] [Module R F]
 
-/-- Composed with the injection `i`, the projection `linearProjOfIsCompl q i` onto the domain of
-`i` along `q` is the projection onto the range of `i` along `q`. -/
+/-- Composed with the injection {lean}`i`, the projection {lean}`linearProjOfIsCompl q i` onto the
+domain of {lean}`i` along {lean}`q` is the projection onto the range of {lean}`i` along {lean}`q`.
+-/
 theorem apply_linearProjOfIsCompl {q : Submodule R V} (i : F →ₗ[R] V) (hi : Function.Injective i)
     (h : IsCompl (range i) q) (x : V) :
     i (linearProjOfIsCompl q i hi h x) = (range i).projection q h x :=

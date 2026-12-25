@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of perfect pairings
 
-If `p : M × N → R` is a perfect pairing and the scalars `R` and the module `M` are finite sets,
-then so is `N`: the map `N → (M → R)` sending `y` to `x ↦ p x y` is injective.
+If $`p : M \times N \to R` is a perfect pairing and the scalars $`R` and the module $`M` are finite
+sets, then so is $`N`: the map $`N \to (M \to R)` sending $`y` to $`x \mapsto p x y` is injective.
 
 Over a field, perfectly paired spaces are finite-dimensional
-(`LinearMap.IsPerfPair.finiteDimensional_left` and `LinearMap.IsPerfPair.finiteDimensional_right`)
-and have equal dimension.
-Thus a linear map between them is bijective exactly when it is injective
-(`LinearMap.bijective_iff_injective_of_isPerfPair`).
+({forward}`LinearMap.IsPerfPair.finiteDimensional_left` and
+{forward}`LinearMap.IsPerfPair.finiteDimensional_right`) and have equal dimension. Thus a linear map
+between them is bijective exactly when it is injective
+({forward}`LinearMap.bijective_iff_injective_of_isPerfPair`).
 -/
 
 public section

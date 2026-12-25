@@ -14,54 +14,60 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric Z-matrices, nonnegative vectors and nonnegative inverses
 
-A real square matrix is a *Z-matrix* when its off-diagonal entries are nonpositive. The generalized
-Cartan matrix `2I - A` of a (multi)graph with adjacency matrix `A` is the basic example. This file
-proves that a symmetric Z-matrix `M` whose quadratic form is not positive definite has a nonzero
-vector `δ` with nonnegative entries and `M δ ≤ 0` entrywise.
+A real square matrix is a _Z-matrix_ when its off-diagonal entries are nonpositive. The generalized
+Cartan matrix $`2I - A` of a (multi)graph with adjacency matrix $`A` is the basic example. This file
+proves that a symmetric Z-matrix $`M` whose quadratic form is not positive definite has a nonzero
+vector $`\delta` with nonnegative entries and $`M \delta \le 0` entrywise.
 
-For `M = 2I - A` the condition `M δ ≤ 0` reads `2 δᵢ ≤ ∑ⱼ Aᵢⱼ δⱼ` at every vertex. A positive
-definite `M` admits no such `δ`, since `δᵀ M δ ≤ 0`, so for a symmetric Z-matrix the existence of
-`δ` is equivalent to the failure of positive definiteness. Such a vector is the input to growth
-arguments for algebras attached to a graph whose form `2I - A` is not positive definite.
+For $`M = 2I - A` the condition $`M \delta \le 0` reads $`2 \delta_i \le \sum_j A_{ij} \delta_j` at
+every vertex. A positive definite $`M` admits no such $`\delta`, since $`\delta^T M \delta \le 0`,
+so for a symmetric Z-matrix the existence of $`\delta` is equivalent to the failure of positive
+definiteness. Such a vector is the input to growth arguments for algebras attached to a graph whose
+form $`2I - A` is not positive definite.
 
 More elementarily, over any linearly ordered commutative ring the positive and negative parts of a
-vector `x = x⁺ - x⁻` pair nonpositively under a Z-matrix `A`: `(x⁺)ᵀ A x⁻ ≤ 0`. Likewise
-replacing `x` by its entrywise absolute value `|x|` does not increase the form, so for a positive
-semidefinite Z-matrix `|x|` is a null vector whenever `x` is. This is how a nonnegative null
+vector $`x = x^+ - x^-` pair nonpositively under a Z-matrix $`A`: $`(x^+)^T A x^- \le 0`. Likewise
+replacing $`x` by its entrywise absolute value $`|x|` does not increase the form, so for a positive
+semidefinite Z-matrix $`|x|` is a null vector whenever $`x` is. This is how a nonnegative null
 vector of a singular positive semidefinite generalized Cartan matrix is found.
 
-For a positive definite Z-matrix, the same sign estimate forces the negative part of `x` to
-vanish whenever `A x ≥ 0`. Applying this to the columns of the inverse shows that a positive
+For a positive definite Z-matrix, the same sign estimate forces the negative part of $`x` to
+vanish whenever $`A x \ge 0`. Applying this to the columns of the inverse shows that a positive
 semidefinite Z-matrix with unit determinant has an entrywise nonnegative inverse.
 
 ## Main results
 
-* `Matrix.PosDef.exists_mulVec_pos`: a positive definite matrix sends a nonzero nonnegative vector
-  to a vector with a positive coordinate, so it admits no such `δ`.
-* `Matrix.posPart_dotProduct_mulVec_negPart_nonpos`: with nonpositive off-diagonal entries, the
-  positive and negative parts of a vector pair nonpositively.
-* `Matrix.PosDef.nonneg_of_mulVec_nonneg`: for a positive definite Z-matrix, `A x ≥ 0` implies
-  `x ≥ 0`.
-* `Matrix.PosSemidef.inv_apply_nonneg_of_offDiag_nonpos`: the inverse of a positive semidefinite
-  Z-matrix is entrywise nonnegative. Lean's inverse is zero when the determinant is a nonunit.
-* `Matrix.abs_dotProduct_mulVec_abs_le`: the quadratic form of a Z-matrix does not increase when a
-  vector is replaced by its entrywise absolute value.
-* `Matrix.PosSemidef.mulVec_abs_eq_zero`: for a positive semidefinite Z-matrix, the entrywise
-  absolute value of a null vector is a null vector.
-* `Matrix.exists_nonneg_mulVec_nonpos_of_dotProduct_mulVec_nonpos`: a symmetric real Z-matrix
-  with a nonzero vector `x` satisfying `xᵀ M x ≤ 0` has a nonzero nonnegative `δ` with `M δ ≤ 0`.
-* `Matrix.exists_nonneg_mulVec_nonpos_of_not_posDef`: the same for a symmetric real Z-matrix that
-  is not positive definite.
+* {forward}`Matrix.PosDef.exists_mulVec_pos`: a positive definite matrix sends a nonzero nonnegative
+  vector to a vector with a positive coordinate, so it admits no such $`\delta`.
+* {forward}`Matrix.posPart_dotProduct_mulVec_negPart_nonpos`: with nonpositive off-diagonal entries,
+  the positive and negative parts of a vector pair nonpositively.
+* {forward}`Matrix.PosDef.nonneg_of_mulVec_nonneg`: for a positive definite Z-matrix, $`A x \ge 0`
+  implies $`x \ge 0`.
+* {forward}`Matrix.PosSemidef.inv_apply_nonneg_of_offDiag_nonpos`: the inverse of a positive
+  semidefinite Z-matrix is entrywise nonnegative. Lean's inverse is zero when the determinant is a
+  nonunit.
+* {forward}`Matrix.abs_dotProduct_mulVec_abs_le`: the quadratic form of a Z-matrix does not increase
+  when a vector is replaced by its entrywise absolute value.
+* {forward}`Matrix.PosSemidef.mulVec_abs_eq_zero`: for a positive semidefinite Z-matrix, the
+  entrywise absolute value of a null vector is a null vector.
+* {forward}`Matrix.exists_nonneg_mulVec_nonpos_of_dotProduct_mulVec_nonpos`: a symmetric real
+  Z-matrix with a nonzero vector $`x` satisfying $`x^T M x \le 0` has a nonzero nonnegative
+  $`\delta` with $`M \delta \le 0`.
+* {forward}`Matrix.exists_nonneg_mulVec_nonpos_of_not_posDef`: the same for a symmetric real
+  Z-matrix that is not positive definite.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4, Theorem 4.3, where the
+* V. G. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4, Theorem 4.3, where the
   finite, affine and indefinite types of a generalized Cartan matrix are separated by the signs of
-  `M δ` for nonnegative vectors `δ`.
+  $`M \delta` for nonnegative vectors $`\delta`.
 -/
 
 public section
@@ -122,8 +128,8 @@ theorem PosSemidef.inv_apply_nonneg_of_offDiag_nonpos {R : Type*} [CommRing R] [
     by_cases h : k = j <;> simp [Matrix.col, h]
   · simp [nonsing_inv_apply_not_isUnit _ hu]
 
-/-- **Taking entrywise absolute values does not increase the quadratic form of a Z-matrix.** The
-diagonal terms are unchanged, while `x i * x j ≤ |x i| * |x j|` and the off-diagonal entries are
+/-- *Taking entrywise absolute values does not increase the quadratic form of a Z-matrix.* The
+diagonal terms are unchanged, while $`x_i x_j \le |x_i| |x_j|` and the off-diagonal entries are
 nonpositive. -/
 theorem abs_dotProduct_mulVec_abs_le {R : Type*} [CommRing R] [LinearOrder R] [IsOrderedRing R]
     {A : Matrix n n R} (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (x : n → R) :
@@ -140,8 +146,8 @@ theorem abs_dotProduct_mulVec_abs_le {R : Type*} [CommRing R] [LinearOrder R] [I
       _ ≤ A i j * (x i * x j) := mul_le_mul_of_nonpos_left h (hoff i j hij)
       _ = x i * (A i j * x j) := by ring
 
-/-- **The entrywise absolute value of a null vector of a positive semidefinite Z-matrix is again a
-null vector.** Its quadratic form lies between `0` and that of the original vector, and a vector on
+/-- *The entrywise absolute value of a null vector of a positive semidefinite Z-matrix is again a
+null vector.* Its quadratic form lies between $`0` and that of the original vector, and a vector on
 which the form of a positive semidefinite matrix vanishes is a null vector. -/
 theorem PosSemidef.mulVec_abs_eq_zero {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [StarRing R] [StarOrderedRing R] {A : Matrix n n R}
@@ -151,9 +157,9 @@ theorem PosSemidef.mulVec_abs_eq_zero {R : Type*} [CommRing R] [LinearOrder R]
   refine le_antisymm ?_ (by simpa using hA.dotProduct_mulVec_nonneg fun i ↦ |x i|)
   simpa [hx] using abs_dotProduct_mulVec_abs_le hoff x
 
-/-- **A positive definite matrix is somewhere positive on each nonzero nonnegative vector.** If
-`M` is positive definite over a linearly ordered ring with trivial star, then for every nonzero
-vector `x` with nonnegative entries some coordinate of `M x` is positive. -/
+/-- *A positive definite matrix is somewhere positive on each nonzero nonnegative vector.* If
+{lean}`M` is positive definite over a linearly ordered ring with trivial star, then for every
+nonzero vector {lean}`x` with nonnegative entries some coordinate of {lean}`M *ᵥ x` is positive. -/
 theorem PosDef.exists_mulVec_pos {R : Type*} [Ring R] [LinearOrder R] [IsOrderedAddMonoid R]
     [PosMulMono R] [StarRing R] [TrivialStar R] {M : Matrix n n R} (hM : M.PosDef) {x : n → R}
     (hx0 : 0 ≤ x) (hx : x ≠ 0) : ∃ i, 0 < (M *ᵥ x) i := by
@@ -162,11 +168,10 @@ theorem PosDef.exists_mulVec_pos {R : Type*} [Ring R] [LinearOrder R] [IsOrdered
   rw [star_trivial] at hpos
   exact hpos.not_ge (sum_nonpos fun i _ ↦ mul_nonpos_of_nonneg_of_nonpos (hx0 i) (h i))
 
-/-- **A symmetric Z-matrix with a nonpositive value of its form is nonpositive on a nonnegative
-vector.**
-Let `M` be a symmetric real matrix with nonpositive off-diagonal entries, and suppose that
-`xᵀ M x ≤ 0` for some nonzero `x`. Then some nonzero vector `δ` with nonnegative entries satisfies
-`M δ ≤ 0` entrywise. -/
+/-- *A symmetric Z-matrix with a nonpositive value of its form is nonpositive on a nonnegative
+vector.* Let {lean}`M` be a symmetric real matrix with nonpositive off-diagonal entries, and suppose
+that $`x^T M x \le 0` for some nonzero {lean}`x`. Then some nonzero vector $`\delta` with
+nonnegative entries satisfies $`M \delta \le 0` entrywise. -/
 theorem exists_nonneg_mulVec_nonpos_of_dotProduct_mulVec_nonpos {M : Matrix n n ℝ}
     (hM : M.IsSymm) (hM0 : ∀ i j, i ≠ j → M i j ≤ 0) {x : n → ℝ} (hx : x ≠ 0)
     (hxM : x ⬝ᵥ M *ᵥ x ≤ 0) :
@@ -216,10 +221,10 @@ theorem exists_nonneg_mulVec_nonpos_of_dotProduct_mulVec_nonpos {M : Matrix n n 
     · rw [← hi, mul_zero]
     · exact mul_nonpos_of_nonpos_of_nonneg (hM0 i j hij) (hy.1 j)
 
-/-- **A symmetric Z-matrix that is not positive definite is nonpositive on a nonnegative
-vector.**
-If a symmetric real matrix `M` with nonpositive off-diagonal entries is not positive definite, then
-some nonzero vector `δ` with nonnegative entries satisfies `M δ ≤ 0` entrywise. -/
+/-- *A symmetric Z-matrix that is not positive definite is nonpositive on a nonnegative vector.* If
+a symmetric real matrix {lean}`M` with nonpositive off-diagonal entries is not positive definite,
+then some nonzero vector $`\delta` with nonnegative entries satisfies $`M \delta \le 0` entrywise.
+-/
 theorem exists_nonneg_mulVec_nonpos_of_not_posDef {M : Matrix n n ℝ} (hM : M.IsSymm)
     (hM0 : ∀ i j, i ≠ j → M i j ≤ 0) (h : ¬ M.PosDef) :
     ∃ δ : n → ℝ, 0 ≤ δ ∧ δ ≠ 0 ∧ M *ᵥ δ ≤ 0 := by

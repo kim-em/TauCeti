@@ -8,24 +8,28 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Witt.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Class.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of Scharlau transfer on Witt rings
 
-For a pushout square of fields `K → L`, `E → F`, extending a Witt class from `L` to `F` and
-transferring it to `E` agrees with transferring it to `K` and extending it to `E`. The functional
-on `F` is the canonical scalar extension `Algebra.IsPushout.out.toDual` of the functional on `L`.
-This is an equality of additive maps; Scharlau transfer is not generally multiplicative.
+For a pushout square of fields $`K \to L`, $`E \to F`, extending a Witt class from $`L` to $`F` and
+transferring it to $`E` agrees with transferring it to $`K` and extending it to $`E`. The functional
+on $`F` is the canonical scalar extension {name}`IsBaseChange.toDual` applied to
+{name}`Algebra.IsPushout.out` of the functional on $`L`. This is an equality of additive maps;
+Scharlau transfer is not generally multiplicative.
 
 The square is required to be a field-valued pushout, so the tensor algebra is a field. No
-separability is assumed. As in the underlying transfer API, the Witt rings of `L` and `F` use
-the explicit instances `invertibleTwoOfBaseField K L` and `invertibleTwoOfBaseField E F`.
-These choices are written in the statements because the Witt-ring carriers depend on them.
-The instances on the two base fields `K` and `E` remain those supplied by the caller.
+separability is assumed. As in the underlying transfer API, the Witt rings of $`L` and $`F` use the
+explicit instances $`\operatorname{invertibleTwoOfBaseField}(K, L)` and
+$`\operatorname{invertibleTwoOfBaseField}(E, F)`. These choices are written in the statements
+because the Witt-ring carriers depend on them. The instances on the two base fields $`K` and $`E`
+remain those supplied by the caller.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -39,7 +43,7 @@ variable {K L E F : Type*} [Field K] [Field L] [Field E] [Field F]
   [FiniteDimensional K L]
   [Invertible (2 : K)] [Invertible (2 : E)]
 
-/-- **Base change of Scharlau transfer on Witt rings.** The transfer square commutes at every
+/-- *Base change of Scharlau transfer on Witt rings.* The transfer square commutes at every
 Witt class for the canonical extended functional. -/
 @[simp]
 theorem WittRing.scharlauTransfer_baseChange (s : L →ₗ[K] K) (hs : s ≠ 0) :

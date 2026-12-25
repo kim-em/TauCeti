@@ -12,106 +12,123 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine simply-laced Dynkin diagrams
 
 The simply-laced affine diagrams carry one node more than the corresponding finite simply-laced
-diagram. Throughout this file a name such as `Aₙ` or `E₆` refers to the *affine* diagram, matching
-the constructors below.
+diagram. Throughout this file a name such as $`A_n` or $`E_6` refers to the _affine_ diagram,
+matching the constructors below.
 
-This file introduces the diagrams as an enumeration `TauCeti.AffineDynkinType`, attaches to each
-its node count, its underlying `SimpleGraph` on `Fin t.nodes`, and its generalized Cartan matrix,
-and proves the two facts every consumer needs about a *valid* diagram, one whose parameter is in
-the range of the classification: it is connected, and its vector of *marks* is a null vector of the
-Cartan matrix, positive at every node and normalized to `1` at a distinguished one. The marks span
+This file introduces the diagrams as an enumeration {forward}`TauCeti.AffineDynkinType`, attaches to
+each its node count, its underlying {name}`SimpleGraph` on
+{forward_lean (ns := TauCeti)}`Fin (AffineDynkinType.nodes t)`, and its generalized Cartan matrix,
+and proves the two facts every consumer needs about a _valid_ diagram, one whose parameter is in the
+range of the classification: it is connected, and its vector of _marks_ is a null vector of the
+Cartan matrix, positive at every node and normalized to $`1` at a distinguished one. The marks span
 the radical of the symmetrized form; only the null-vector half of that statement is proved here.
 
-`TauCeti.DynkinType` has no affine constructors, and Mathlib's `CartanMatrix` family names no
-affine type either, with one exception: the generalized `CartanMatrix.E n` continues the `E`
-diagram past the finite range, and `CartanMatrix.E 9` is the affine `E₈` matrix under a different
-numbering, and it is what the affine `E₈` matrix below is defined to be
-(`TauCeti.AffineDynkinType.cartanMatrix_E8_eq_submatrix_cartanMatrix_E`). Tau Ceti also
-already carries affine matrices as *obstructions* inside the finite-type classification:
-`TauCeti.doubleForkCartanMatrix n` is the affine `Dₘ` matrix for `m = n + 5`, and
-`TauCeti.starCartanMatrix` at `![2, 2, 2]`, `![1, 3, 3]` and `![1, 2, 5]` is the affine `E₆`, `E₇`
-and `E₈` matrix. Those live on the sum and sigma index types that make the classification argument
-uniform rather than on `Fin`, and their marks are rational and unnormalized --
-`TauCeti.starMark ![2, 2, 2]` is `9` times the marks below -- so identifying them with the diagrams
-of this file is a relabelling problem of its own, which this file does not address. For the three
-stars it is done in `TauCeti/LinearAlgebra/RootSystem/AffineDynkinType/Star.lean`
-(`TauCeti.AffineDynkinType.starCartanMatrix_two_two_two_eq_submatrix_E6` and its `E₇` and `E₈`
-analogues); the affine `Dₘ` matrix `TauCeti.doubleForkCartanMatrix` is not identified here.
-Relabelling the finite diagram left after deleting the affine node into the Bourbaki numbering is
-`TauCeti.AffineDynkinType.bourbakiNode`, in
-`TauCeti/LinearAlgebra/RootSystem/AffineDynkinType/Deletion.lean`. This file is the affine
-complement, and it is deliberately *graph* first, because its consumers --
-zigzag and preprojective algebras, and the McKay correspondence -- start from the diagram rather
-than from a root system.
+{name}`TauCeti.DynkinType` has no affine constructors, and Mathlib's Cartan matrix family
+({name}`CartanMatrix.A` to {name}`CartanMatrix.G₂`) names no affine type either,
+with one exception: the generalized {forward_lean}`CartanMatrix.E n` continues the $`E` diagram
+past the finite range, and {lean}`CartanMatrix.E 9` is the affine $`E_8` matrix
+under a different numbering, and it is what the affine $`E_8` matrix below is defined to be
+({forward}`TauCeti.AffineDynkinType.cartanMatrix_E8_eq_submatrix_cartanMatrix_E`). Tau Ceti also
+already carries affine matrices as _obstructions_ inside the finite-type classification:
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.AffineD")}`TauCeti.doubleForkCartanMatrix`
+at $`n` is the affine $`D_m` matrix for $`m = n + 5`, and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic")}`TauCeti.starCartanMatrix`
+at {lean}`![2, 2, 2]`, {lean}`![1, 3, 3]` and {lean}`![1, 2, 5]` is the affine $`E_6`, $`E_7` and
+$`E_8` matrix. Those live on the sum and sigma index types that make the classification argument
+uniform rather than on {name}`Fin`, and their marks are rational and unnormalized --
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Basic")}`TauCeti.starMark` at
+{lean}`![2, 2, 2]` is $`9` times the marks below -- so identifying them with the diagrams of this
+file is a relabelling problem of its own, which this file does not address. For the three stars it
+is done in {module -checked}`TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Star`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Star")}`TauCeti.AffineDynkinType.starCartanMatrix_two_two_two_eq_submatrix_E6`
+and its $`E_7` and $`E_8` analogues); the affine $`D_m` matrix
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.AffineD")}`TauCeti.doubleForkCartanMatrix`
+is not identified here. Relabelling the finite diagram left after deleting the affine node into the
+Bourbaki numbering is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Deletion")}`TauCeti.AffineDynkinType.bourbakiNode`,
+in {module -checked}`TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Deletion`. This file is the
+affine complement, and it is deliberately _graph_ first, because its consumers -- zigzag and
+preprojective algebras, and the McKay correspondence -- start from the diagram rather than from a
+root system.
 
 ## Conventions
 
-Except for `A₁`, an affine simply-laced diagram is a simple graph, and its generalized Cartan
-matrix is `2I - A` for the adjacency matrix `A`. The exception is genuine: `A₁` has the
-multiplicity-two matrix `!![2, -2; -2, 2]`, which is not `2I - A` for any simple graph
-(`TauCeti.AffineDynkinType.cartanMatrix_A_one_ne_two_smul_one_sub_adjMatrix`). It is carved out by
-`TauCeti.AffineDynkinType.IsGraphical`, the predicate `t ≠ A 1`, which every statement reading an
-entry of the Cartan matrix off the graph assumes; the underlying graph of `A₁` is still defined,
-as the single edge obtained by forgetting the multiplicity, but it does not determine the matrix.
-The statements that survive at `A₁` -- the diagonal, the symmetry, the diagram of the matrix and
-the null vector -- carry no such hypothesis.
+Except for $`A_1`, an affine simply-laced diagram is a simple graph, and its generalized Cartan
+matrix is $`2I - A` for the adjacency matrix {forward (full := TauCeti.AffineDynkinType.A)}`A`. The
+exception is genuine: $`A_1` has the multiplicity-two matrix {lean}`!![2, -2; -2, 2]`, which is not
+$`2I - A` for any simple graph
+({forward}`TauCeti.AffineDynkinType.cartanMatrix_A_one_ne_two_smul_one_sub_adjMatrix`). It is carved
+out by {forward}`TauCeti.AffineDynkinType.IsGraphical`, the predicate $`t \ne A 1`, which every
+statement reading an entry of the Cartan matrix off the graph assumes; the underlying graph of
+$`A_1` is still defined, as the single edge obtained by forgetting the multiplicity, but it does not
+determine the matrix. The statements that survive at $`A_1` -- the diagonal, the symmetry, the
+diagram of the matrix and the null vector -- carry no such hypothesis.
 
-The node numberings are chosen so that every node other than `0` has a neighbour with a smaller
+The node numberings are chosen so that every node other than $`0` has a neighbour with a smaller
 number, which reduces connectedness to a single induction. Explicitly:
 
-* `Aₙ` is the cycle on `Fin (n + 1)`, Mathlib's `SimpleGraph.cycleGraph`;
-* `Dₙ` is the path `0 - 1 - ⋯ - (n-2)` with a further leaf `n - 1` attached at node `1` and a
-  further leaf `n` attached at node `n - 3`. For `n = 4` those two attachment nodes coincide and
-  the diagram is the four-leaf star, as it should be;
-* `E₆`, `E₇`, `E₈` are the trees `T₃,₃,₃`, `T₂,₄,₄`, `T₂,₃,₆` with the trivalent node numbered `0`
-  and the arms numbered consecutively outwards.
+* $`A_n` is the cycle on {forward_lean}`Fin (n + 1)`, Mathlib's {name}`SimpleGraph.cycleGraph`;
+* $`D_n` is the path $`0 - 1 - \cdots - (n-2)` with a further leaf $`n - 1` attached at node $`1`
+  and a further leaf $`n` attached at node $`n - 3`. For $`n = 4` those two attachment nodes
+  coincide and the diagram is the four-leaf star, as it should be;
+* $`E_6`, $`E_7`, $`E_8` are the trees $`T_{3,3,3}`, $`T_{2,4,4}`, $`T_{2,3,6}` with the trivalent
+  node numbered $`0` and the arms numbered consecutively outwards.
 
 ## Main definitions
 
-* `TauCeti.AffineDynkinType`: the enumeration `Aₙ`, `Dₙ`, `E₆`, `E₇`, `E₈`.
-* `TauCeti.AffineDynkinType.nodes`, `.Valid`: node count, and the range on which the names of the
-  classification are pairwise distinct.
-* `TauCeti.AffineDynkinType.IsGraphical`: the diagrams other than `A₁`, those whose generalized
-  Cartan matrix is read off a simple graph.
-* `TauCeti.AffineDynkinType.graph`: the underlying simple graph.
-* `TauCeti.AffineDynkinType.cartanMatrix`: the generalized Cartan matrix.
-* `TauCeti.AffineDynkinType.marks`: the marks, and `.affineNode`, the node whose mark is `1`.
+* {forward}`TauCeti.AffineDynkinType`: the enumeration $`A_n`, $`D_n`, $`E_6`, $`E_7`, $`E_8`.
+* {forward}`TauCeti.AffineDynkinType.nodes`, {forward}`TauCeti.AffineDynkinType.Valid`: node count,
+  and the range on which the names of the classification are pairwise distinct.
+* {forward}`TauCeti.AffineDynkinType.IsGraphical`: the diagrams other than $`A_1`, those whose
+  generalized Cartan matrix is read off a simple graph.
+* {forward}`TauCeti.AffineDynkinType.graph`: the underlying simple graph.
+* {forward}`TauCeti.AffineDynkinType.cartanMatrix`: the generalized Cartan matrix.
+* {forward}`TauCeti.AffineDynkinType.marks`: the marks, and
+  {forward}`TauCeti.AffineDynkinType.affineNode`, the node whose mark is $`1`.
 
 ## Main results
 
-* `TauCeti.AffineDynkinType.graph_connected`: every valid affine simply-laced diagram is
+* {forward}`TauCeti.AffineDynkinType.graph_connected`: every valid affine simply-laced diagram is
   connected.
-* `TauCeti.AffineDynkinType.exists_adj_graph`: every node of a valid diagram has a neighbour.
-* `TauCeti.AffineDynkinType.nontrivial_of_graph_isContained`: any graph containing a copy of a
-  valid diagram has at least two vertices.
-* `TauCeti.AffineDynkinType.isBipartite_graph_E6`, `.isBipartite_graph_E7`,
-  `.isBipartite_graph_E8`: the exceptional diagrams are bipartite.
-* `TauCeti.AffineDynkinType.eq_of_graph_iso`: valid affine diagrams with isomorphic graphs are
-  equal.
-* `TauCeti.AffineDynkinType.graph_A_adj`, `.graph_D_adj`, `.graph_E6_adj`, `.graph_E7_adj`,
-  `.graph_E8_adj`: adjacency in each diagram, as a condition on node numbers.
-* `TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix`: outside `A₁` the Cartan matrix is
-  the matrix `2I - A` of the underlying graph, `SimpleGraph.graphCartanMatrix`.
-* `TauCeti.AffineDynkinType.graph_eq_diagramGraph_cartanMatrix`: the graph is the diagram of the
-  Cartan matrix in the sense of `TauCeti.diagramGraph`, at `A₁` too.
-* `TauCeti.AffineDynkinType.cartanMatrix_E8_eq_submatrix_cartanMatrix_E`: affine `E₈` is Mathlib's
-  `CartanMatrix.E 9`, relabelled, which is how it is defined.
-* `TauCeti.AffineDynkinType.sum_marks_neighborFinset_eq_two_mul`: twice the mark of a node is the
-  sum of the marks of its neighbours.
-* `TauCeti.AffineDynkinType.cartanMatrix_mulVec_marks_eq_zero`: the marks are a null vector,
-  `Cδ = 0`.
-* `TauCeti.AffineDynkinType.marks_affineNode`: the mark at the affine node is `1`.
-* `SimpleGraph.exists_isContained_affineDynkinType_A_of_not_isAcyclic`: a graph with a cycle
-  contains a copy of the cycle `Aₙ` for some `n ≥ 2`.
+* {forward}`TauCeti.AffineDynkinType.exists_adj_graph`: every node of a valid diagram has a
+  neighbour.
+* {forward}`TauCeti.AffineDynkinType.nontrivial_of_graph_isContained`: any graph containing a copy
+  of a valid diagram has at least two vertices.
+* {forward}`TauCeti.AffineDynkinType.isBipartite_graph_E6`,
+  {forward}`TauCeti.AffineDynkinType.isBipartite_graph_E7`,
+  {forward}`TauCeti.AffineDynkinType.isBipartite_graph_E8`: the exceptional diagrams are bipartite.
+* {forward}`TauCeti.AffineDynkinType.eq_of_graph_iso`: valid affine diagrams with isomorphic graphs
+  are equal.
+* {forward}`TauCeti.AffineDynkinType.graph_A_adj`, {forward}`TauCeti.AffineDynkinType.graph_D_adj`,
+  {forward}`TauCeti.AffineDynkinType.graph_E6_adj`,
+  {forward}`TauCeti.AffineDynkinType.graph_E7_adj`,
+  {forward}`TauCeti.AffineDynkinType.graph_E8_adj`: adjacency in each diagram, as a condition on
+  node numbers.
+* {forward}`TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix`: outside $`A_1` the Cartan
+  matrix is the matrix $`2I - A` of the underlying graph, {name}`SimpleGraph.graphCartanMatrix`.
+* {forward}`TauCeti.AffineDynkinType.graph_eq_diagramGraph_cartanMatrix`: the graph is the diagram
+  of the Cartan matrix in the sense of {name}`TauCeti.diagramGraph`, at $`A_1` too.
+* {forward}`TauCeti.AffineDynkinType.cartanMatrix_E8_eq_submatrix_cartanMatrix_E`: affine $`E_8` is
+  Mathlib's {lean}`CartanMatrix.E 9`, relabelled, which is how it is defined.
+* {forward}`TauCeti.AffineDynkinType.sum_marks_neighborFinset_eq_two_mul`: twice the mark of a node
+  is the sum of the marks of its neighbours.
+* {forward}`TauCeti.AffineDynkinType.cartanMatrix_mulVec_marks_eq_zero`: the marks are a null
+  vector, $`C\delta = 0`.
+* {forward}`TauCeti.AffineDynkinType.marks_affineNode`: the mark at the affine node is $`1`.
+* {forward}`SimpleGraph.exists_isContained_affineDynkinType_A_of_not_isAcyclic`: a graph with a
+  cycle contains a copy of the cycle $`A_n` for some $`n \ge 2`.
 
 ## References
 
-See V. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4 and Table Aff 1, for the
+See V. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4 and Table Aff 1, for the
 diagrams, their marks and the null root.
 -/
 
@@ -121,30 +138,30 @@ namespace TauCeti
 
 open _root_.Matrix _root_.SimpleGraph
 
-/-- The simply-laced affine Dynkin diagrams: the families `Aₙ` and `Dₙ`, whose constructors accept
-every natural number, together with the three exceptional diagrams. The ranges on which these are
-the affine simply-laced diagrams of the classification are carried by
-`TauCeti.AffineDynkinType.Valid`, not by the constructors. -/
+/-- The simply-laced affine Dynkin diagrams: the families $`A_n` and $`D_n`, whose constructors
+accept every natural number, together with the three exceptional diagrams. The ranges on which these
+are the affine simply-laced diagrams of the classification are carried by
+{forward}`TauCeti.AffineDynkinType.Valid`, not by the constructors. -/
 inductive AffineDynkinType where
-  /-- The affine diagram `Aₙ`: the cycle on `n + 1` nodes for `n ≥ 2`, and for `n = 1` the two
-  nodes joined by a double edge. -/
+  /-- The affine diagram $`A_n`: the cycle on $`n + 1` nodes for $`n \ge 2`, and for $`n = 1` the
+  two nodes joined by a double edge. -/
   | A (n : ℕ)
-  /-- The affine diagram `Dₙ`, a path with two leaves attached at each end. -/
+  /-- The affine diagram $`D_n`, a path with two leaves attached at each end. -/
   | D (n : ℕ)
-  /-- The exceptional affine diagram `E₆`. -/
+  /-- The exceptional affine diagram $`E_6`. -/
   | E6
-  /-- The exceptional affine diagram `E₇`. -/
+  /-- The exceptional affine diagram $`E_7`. -/
   | E7
-  /-- The exceptional affine diagram `E₈`. -/
+  /-- The exceptional affine diagram $`E_8`. -/
   | E8
   deriving DecidableEq
 
 namespace AffineDynkinType
 
-/-- The number of nodes of an affine simply-laced diagram, one more than the rank of the finite
-type it extends. This is exposed because it appears in the *type* of
-`TauCeti.AffineDynkinType.graph`, so even reading `E6.graph` as a graph on `Fin 7` needs
-`Fin E6.nodes` to reduce. -/
+/-- The number of nodes of an affine simply-laced diagram, one more than the rank of the finite type
+it extends. This is exposed because it appears in the _type_ of
+{forward}`TauCeti.AffineDynkinType.graph`, so even reading {lean}`E6.graph` as a graph on
+{lean}`Fin 7` needs {lean}`Fin E6.nodes` to reduce. -/
 @[expose] def nodes : AffineDynkinType → ℕ
   | .A n => n + 1
   | .D n => n + 1
@@ -163,8 +180,8 @@ lemma nodes_pos (t : AffineDynkinType) : 0 < t.nodes := by cases t <;> simp
 instance (t : AffineDynkinType) : NeZero t.nodes := ⟨(t.nodes_pos).ne'⟩
 
 /-- The ranges on which the affine simply-laced diagrams are pairwise distinct. Outside them the
-names are degenerate or repeat one another: `A₀` names no diagram, while `D₃` is `A₃` and `D₂`
-is `A₁ × A₁`. -/
+names are degenerate or repeat one another: $`A_0` names no diagram, while $`D_3` is $`A_3` and
+$`D_2` is $`A_1 \times A_1`. -/
 def Valid : AffineDynkinType → Prop
   | .A n => 1 ≤ n
   | .D n => 4 ≤ n
@@ -182,18 +199,18 @@ instance : DecidablePred Valid := fun t ↦
 @[simp] lemma valid_E7 : E7.Valid := trivial
 @[simp] lemma valid_E8 : E8.Valid := trivial
 
-/-- The affine simply-laced diagrams whose generalized Cartan matrix is `2I - A` for the adjacency
-matrix `A` of the underlying simple graph, namely every diagram but `A₁`, whose two nodes carry a
-double edge and whose matrix is the multiplicity-two `!![2, -2; -2, 2]`; see
-`TauCeti.AffineDynkinType.cartanMatrix_A_one_ne_two_smul_one_sub_adjMatrix`. This is independent of
-`TauCeti.AffineDynkinType.Valid`: the formula holds at the degenerate diagrams too, and a statement
-that also needs those excluded assumes `Valid` separately. -/
+/-- The affine simply-laced diagrams whose generalized Cartan matrix is $`2I - A` for the adjacency
+matrix {name}`A` of the underlying simple graph, namely every diagram but $`A_1`, whose two nodes
+carry a double edge and whose matrix is the multiplicity-two {lean}`!![2, -2; -2, 2]`; see
+{forward}`TauCeti.AffineDynkinType.cartanMatrix_A_one_ne_two_smul_one_sub_adjMatrix`. This is
+independent of {name}`TauCeti.AffineDynkinType.Valid`: the formula holds at the degenerate diagrams
+too, and a statement that also needs those excluded assumes {name}`Valid` separately. -/
 def IsGraphical (t : AffineDynkinType) : Prop := t ≠ A 1
 
 instance : DecidablePred IsGraphical := fun t ↦ inferInstanceAs (Decidable (t ≠ A 1))
 
-/-- Graphicality unfolded: `TauCeti.AffineDynkinType.IsGraphical` is a `def` into `Prop`, so a
-consumer outside this file needs this equation to read it. -/
+/-- Graphicality unfolded: {name}`TauCeti.AffineDynkinType.IsGraphical` is a definition into
+{lean}`Prop`, so a consumer outside this file needs this equation to read it. -/
 theorem isGraphical_iff_ne_A_one {t : AffineDynkinType} : t.IsGraphical ↔ t ≠ A 1 := Iff.rfl
 
 @[simp] lemma isGraphical_A {n : ℕ} : (A n).IsGraphical ↔ n ≠ 1 := by simp [IsGraphical]
@@ -204,11 +221,11 @@ theorem isGraphical_iff_ne_A_one {t : AffineDynkinType} : t.IsGraphical ↔ t �
 
 /-! ## The underlying graphs -/
 
-/-- The edges of `Dₙ`, read on node numbers: the path `0 - 1 - ⋯ - (n-2)`, a leaf `n - 1`
-attached at node `1`, and a leaf `n` attached at node `n - 3`. For `n = 4` the two attachment nodes
-coincide, and the three clauses describe the four-leaf star. This is the *oriented* edge relation;
-`TauCeti.AffineDynkinType.graph` symmetrizes it, and
-`TauCeti.AffineDynkinType.graph_D_adj` reads the resulting adjacency back off. -/
+/-- The edges of $`D_n`, read on node numbers: the path $`0 - 1 - \cdots - (n-2)`, a leaf $`n - 1`
+attached at node $`1`, and a leaf {lean}`n` attached at node $`n - 3`. For $`n = 4` the two
+attachment nodes coincide, and the three clauses describe the four-leaf star. This is the _oriented_
+edge relation; {forward}`TauCeti.AffineDynkinType.graph` symmetrizes it, and
+{forward}`TauCeti.AffineDynkinType.graph_D_adj` reads the resulting adjacency back off. -/
 private def dRel (n : ℕ) (i j : Fin (n + 1)) : Prop :=
   ((i : ℕ) + 1 = (j : ℕ) ∧ (j : ℕ) ≤ n - 2) ∨
     ((i : ℕ) = 1 ∧ (j : ℕ) = n - 1) ∨ ((i : ℕ) = n - 3 ∧ (j : ℕ) = n)
@@ -217,26 +234,27 @@ private instance (n : ℕ) : DecidableRel (dRel n) := fun i j ↦
   inferInstanceAs (Decidable (((i : ℕ) + 1 = (j : ℕ) ∧ (j : ℕ) ≤ n - 2) ∨
     ((i : ℕ) = 1 ∧ (j : ℕ) = n - 1) ∨ ((i : ℕ) = n - 3 ∧ (j : ℕ) = n)))
 
-/-- The edges of `E₆ = T₃,₃,₃`: the trivalent node is `0`, and the three arms are `1, 2`, `3, 4`
-and `5, 6`, numbered outwards. -/
+/-- The edges of $`E_6 = T_{3,3,3}`: the trivalent node is $`0`, and the three arms are $`1, 2`,
+$`3, 4` and $`5, 6`, numbered outwards. -/
 private def e6Edges : List (Fin 7 × Fin 7) := [(0, 1), (1, 2), (0, 3), (3, 4), (0, 5), (5, 6)]
 
-/-- The edges of `E₇ = T₂,₄,₄`: the trivalent node is `0`, and the three arms are `1`, `2, 3, 4`
-and `5, 6, 7`, numbered outwards. -/
+/-- The edges of $`E_7 = T_{2,4,4}`: the trivalent node is $`0`, and the three arms are $`1`,
+$`2, 3, 4` and $`5, 6, 7`, numbered outwards. -/
 private def e7Edges : List (Fin 8 × Fin 8) :=
   [(0, 1), (0, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7)]
 
-/-- The edges of `E₈ = T₂,₃,₆`: the trivalent node is `0`, and the three arms are `1`, `2, 3` and
-`4, 5, 6, 7, 8`, numbered outwards. -/
+/-- The edges of $`E_8 = T_{2,3,6}`: the trivalent node is $`0`, and the three arms are $`1`,
+$`2, 3` and $`4, 5, 6, 7, 8`, numbered outwards. -/
 private def e8Edges : List (Fin 9 × Fin 9) :=
   [(0, 1), (0, 2), (2, 3), (0, 4), (4, 5), (5, 6), (6, 7), (7, 8)]
 
-/-- The underlying simple graph of an affine simply-laced diagram, on the node set `Fin t.nodes`.
+/-- The underlying simple graph of an affine simply-laced diagram, on the node set
+{lean}`Fin t.nodes`.
 
-Only `A₁` is not determined by this graph: its generalized Cartan matrix has the off-diagonal
-entry `-2`, recording a double edge, and the graph below is the single edge left after forgetting
+Only $`A_1` is not determined by this graph: its generalized Cartan matrix has the off-diagonal
+entry $`-2`, recording a double edge, and the graph below is the single edge left after forgetting
 that multiplicity. Every statement reading an entry of the Cartan matrix off the graph therefore
-assumes `TauCeti.AffineDynkinType.IsGraphical`. -/
+assumes {name}`TauCeti.AffineDynkinType.IsGraphical`. -/
 def graph : (t : AffineDynkinType) → SimpleGraph (Fin t.nodes)
   | .A n => SimpleGraph.cycleGraph (n + 1)
   | .D n => SimpleGraph.fromRel (dRel n)
@@ -266,8 +284,8 @@ instance : (t : AffineDynkinType) → DecidableRel t.graph.Adj
       (i, j) ∈ [((0 : Fin 9), (1 : Fin 9)), (0, 2), (2, 3), (0, 4), (4, 5), (5, 6), (6, 7),
         (7, 8)]).Adj)
 
-/-- **Adjacency in the cycle `Ãₙ`**, as a condition on node numbers: consecutive numbers, together
-with the edge joining the two ends `0` and `n`. -/
+/-- *Adjacency in the cycle {forward_lean}`Ãₙ`*, as a condition on node numbers: consecutive
+numbers, together with the edge joining the two ends $`0` and {lean}`n`. -/
 lemma graph_A_adj {n : ℕ} (hn : 1 ≤ n) (i j : Fin (A n).nodes) :
     (A n).graph.Adj i j ↔ (i : ℕ) + 1 = (j : ℕ) ∨ (j : ℕ) + 1 = (i : ℕ) ∨
       ((i : ℕ) = 0 ∧ (j : ℕ) = n) ∨ ((j : ℕ) = 0 ∧ (i : ℕ) = n) := by
@@ -275,9 +293,9 @@ lemma graph_A_adj {n : ℕ} (hn : 1 ≤ n) (i j : Fin (A n).nodes) :
   rw [hcycle, TauCeti.cycleGraph_adj_iff_val (m := n + 1) (i := i) (j := j) (by omega)]
   omega
 
-/-- **Adjacency in `Dₙ`**, as a condition on node numbers: consecutive numbers along the path
-`0 - 1 - ⋯ - (n-2)`, the leaf `n - 1` at node `1`, and the leaf `n` at node `n - 3`, each in both
-orientations. -/
+/-- *Adjacency in $`D_n`*, as a condition on node numbers: consecutive numbers along the path
+$`0 - 1 - \cdots - (n-2)`, the leaf $`n - 1` at node $`1`, and the leaf {lean}`n` at node $`n - 3`,
+each in both orientations. -/
 @[simp] lemma graph_D_adj {n : ℕ} (hn : 4 ≤ n) {i j : Fin (n + 1)} :
     (D n).graph.Adj i j ↔
       ((i : ℕ) + 1 = (j : ℕ) ∧ (j : ℕ) ≤ n - 2) ∨ ((j : ℕ) + 1 = (i : ℕ) ∧ (i : ℕ) ≤ n - 2) ∨
@@ -291,7 +309,7 @@ orientations. -/
   · intro h
     exact ⟨by rintro rfl; omega, by omega⟩
 
-/-- **Adjacency in `E₆ = T₃,₃,₃`**: the six edges, listed as the pairs of node numbers they join,
+/-- *Adjacency in $`E_6 = T_{3,3,3}`*: the six edges, listed as the pairs of node numbers they join,
 smaller number first. -/
 @[simp] lemma graph_E6_adj (i j : Fin E6.nodes) : E6.graph.Adj i j ↔
     (min (i : ℕ) (j : ℕ), max (i : ℕ) (j : ℕ)) ∈
@@ -299,16 +317,16 @@ smaller number first. -/
   revert i j
   decide
 
-/-- **Adjacency in `E₇ = T₂,₄,₄`**: the seven edges, listed as the pairs of node numbers they join,
-smaller number first. -/
+/-- *Adjacency in $`E_7 = T_{2,4,4}`*: the seven edges, listed as the pairs of node numbers they
+join, smaller number first. -/
 @[simp] lemma graph_E7_adj (i j : Fin E7.nodes) : E7.graph.Adj i j ↔
     (min (i : ℕ) (j : ℕ), max (i : ℕ) (j : ℕ)) ∈
       [((0 : ℕ), (1 : ℕ)), (0, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7)] := by
   revert i j
   decide
 
-/-- **Adjacency in `E₈ = T₂,₃,₆`**: the eight edges, listed as the pairs of node numbers they join,
-smaller number first. -/
+/-- *Adjacency in $`E_8 = T_{2,3,6}`*: the eight edges, listed as the pairs of node numbers they
+join, smaller number first. -/
 @[simp] lemma graph_E8_adj (i j : Fin E8.nodes) : E8.graph.Adj i j ↔
     (min (i : ℕ) (j : ℕ), max (i : ℕ) (j : ℕ)) ∈
       [((0 : ℕ), (1 : ℕ)), (0, 2), (2, 3), (0, 4), (4, 5), (5, 6), (6, 7), (7, 8)] := by
@@ -317,9 +335,9 @@ smaller number first. -/
 
 /-! ## Connectedness -/
 
-/-- Connectedness of `Dₙ`. Node `k` with `1 ≤ k ≤ n - 2` is joined to `k - 1` along the path, node
-`n - 1` is joined to node `1`, and node `n` is joined to node `n - 3`, so every node other than `0`
-has a neighbour with a smaller number. -/
+/-- Connectedness of $`D_n`. Node $`k` with $`1 \le k \le n - 2` is joined to $`k - 1` along the
+path, node $`n - 1` is joined to node $`1`, and node {lean}`n` is joined to node $`n - 3`, so every
+node other than $`0` has a neighbour with a smaller number. -/
 private theorem graph_D_connected {n : ℕ} (hn : 4 ≤ n) : (D n).graph.Connected := by
   refine connected_of_exists_adj_lt 0 fun i hi ↦ ?_
   replace hi : (i : ℕ) ≠ 0 := Fin.val_ne_zero_iff.2 hi
@@ -338,8 +356,9 @@ private theorem graph_D_connected {n : ℕ} (hn : 4 ≤ n) : (D n).graph.Connect
     · exact ⟨⟨1, hlt⟩, by omega, (graph_D_adj hn).2 (by omega)⟩
     · exact ⟨⟨n - 3, hlt3⟩, by omega, (graph_D_adj hn).2 (by omega)⟩
 
-/-- **Every valid affine simply-laced diagram is connected.** Validity is needed: the degenerate
-constructors outside `TauCeti.AffineDynkinType.Valid`, such as `D 2`, are disconnected. -/
+/-- *Every valid affine simply-laced diagram is connected.* Validity is needed: the degenerate
+constructors outside {name}`TauCeti.AffineDynkinType.Valid`, such as {lean}`D 2`, are disconnected.
+-/
 theorem graph_connected {t : AffineDynkinType} (ht : t.Valid) : t.graph.Connected := by
   cases t with
   | A n => exact (graph_A n) ▸ SimpleGraph.connected_cycleGraph_add_one
@@ -367,8 +386,8 @@ theorem nontrivial_of_graph_isContained {t : AffineDynkinType} {V : Type*} {G : 
 
 /-! ## Bipartiteness of the exceptional diagrams -/
 
-/-- **The affine diagram `E₆` is bipartite**: its arms `1, 2`, `3, 4` and `5, 6` alternate from the
-trivalent node `0`. -/
+/-- *The affine diagram $`E_6` is bipartite*: its arms $`1, 2`, $`3, 4` and $`5, 6` alternate from
+the trivalent node $`0`. -/
 theorem isBipartite_graph_E6 : E6.graph.IsBipartite :=
   ⟨Coloring.mk (![0, 1, 0, 1, 0, 1, 0] : Fin 7 → Fin 2)
     (@fun v w ↦ by
@@ -377,8 +396,8 @@ theorem isBipartite_graph_E6 : E6.graph.IsBipartite :=
       simp only [nodes_E6]
       decide)⟩
 
-/-- **The affine diagram `E₇` is bipartite**: its arms `1`, `2, 3, 4` and `5, 6, 7` alternate from
-the trivalent node `0`. -/
+/-- *The affine diagram $`E_7` is bipartite*: its arms $`1`, $`2, 3, 4` and $`5, 6, 7` alternate
+from the trivalent node $`0`. -/
 theorem isBipartite_graph_E7 : E7.graph.IsBipartite :=
   ⟨Coloring.mk (![0, 1, 1, 0, 1, 1, 0, 1] : Fin 8 → Fin 2)
     (@fun v w ↦ by
@@ -387,8 +406,8 @@ theorem isBipartite_graph_E7 : E7.graph.IsBipartite :=
       simp only [nodes_E7]
       decide)⟩
 
-/-- **The affine diagram `E₈` is bipartite**: its arms `1`, `2, 3` and `4, 5, 6, 7, 8` alternate
-from the trivalent node `0`. -/
+/-- *The affine diagram $`E_8` is bipartite*: its arms $`1`, $`2, 3` and $`4, 5, 6, 7, 8` alternate
+from the trivalent node $`0`. -/
 theorem isBipartite_graph_E8 : E8.graph.IsBipartite :=
   ⟨Coloring.mk (![0, 1, 1, 0, 1, 0, 1, 0, 1] : Fin 9 → Fin 2)
     (@fun v w ↦ by
@@ -397,8 +416,9 @@ theorem isBipartite_graph_E8 : E8.graph.IsBipartite :=
       simp only [nodes_E8]
       decide)⟩
 
-/-- The affine diagram `Dₙ` is bipartite: the path `0 - 1 - ⋯ - (n - 2)` is coloured by parity,
-and the leaves `n - 1` at node `1` and `n` at node `n - 3` take the other colour. -/
+/-- The affine diagram $`D_n` is bipartite: the path $`0 - 1 - \cdots - (n - 2)` is coloured by
+parity, and the leaves $`n - 1` at node $`1` and {lean}`n` at node $`n - 3` take the other colour.
+-/
 theorem isBipartite_graph_D {n : ℕ} (hn : 4 ≤ n) : (D n).graph.IsBipartite := by
   refine ⟨.mk (fun i ↦ ⟨if (i : ℕ) ≤ n - 2 then (i : ℕ) % 2 else if (i : ℕ) = n - 1 then 0
     else n % 2, by split_ifs <;> omega⟩) fun {i j} h ↦ ?_⟩
@@ -412,7 +432,7 @@ section GraphIso
 
 open Finset
 
-/-- A cycle `Ãₙ` with `n ≥ 2` has no leaf. -/
+/-- A cycle {forward_lean}`Ãₙ` with $`n \ge 2` has no leaf. -/
 private lemma card_filter_degree_A_eq_zero {n : ℕ} (hn : 2 ≤ n) :
     #{v | (A n).graph.degree v = 1} = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
@@ -421,7 +441,7 @@ private lemma card_filter_degree_A_eq_zero {n : ℕ} (hn : 2 ≤ n) :
   rw [← e.degree_eq v, cycleGraph_degree_three_le]
   omega
 
-/-- Node `0` is a leaf of affine `Dₙ`, attached to node `1`. -/
+/-- Node $`0` is a leaf of affine $`D_n`, attached to node $`1`. -/
 private lemma card_filter_degree_D_pos {n : ℕ} (hn : 4 ≤ n) :
     0 < #{v | (D n).graph.degree v = 1} := by
   refine card_pos.2 ⟨0, mem_filter.2 ⟨mem_univ _, degree_eq_one_iff_existsUnique_adj.2 ?_⟩⟩
@@ -431,7 +451,7 @@ private lemma card_filter_degree_D_pos {n : ℕ} (hn : 4 ≤ n) :
   simp only [Fin.val_zero] at hj ⊢
   omega
 
-/-- Affine `D₆`, `D₇` and `D₈` have two trivalent nodes. -/
+/-- Affine $`D_6`, $`D_7` and $`D_8` have two trivalent nodes. -/
 private lemma card_filter_degree_D_eq_two {n : ℕ} (hn : n = 6 ∨ n = 7 ∨ n = 8) :
     #{v | (D n).graph.degree v = 3} = 2 := by
   -- `graph_D_adj` is stated on `Fin (n + 1)`; this restatement on `Fin (D n).nodes` lets `simp`
@@ -440,28 +460,28 @@ private lemma card_filter_degree_D_eq_two {n : ℕ} (hn : n = 6 ∨ n = 7 ∨ n 
   simp only [← card_neighborFinset_eq_degree, neighborFinset_eq_filter, h]
   rcases hn with rfl | rfl | rfl <;> decide
 
-/-- Affine `E₆` has three leaves and one trivalent node. -/
+/-- Affine $`E_6` has three leaves and one trivalent node. -/
 private lemma card_filter_degree_E6 :
     #{v | E6.graph.degree v = 1} = 3 ∧ #{v | E6.graph.degree v = 3} = 1 := by
   simp only [← card_neighborFinset_eq_degree, neighborFinset_eq_filter, graph_E6_adj]
   decide
 
-/-- Affine `E₇` has three leaves and one trivalent node. -/
+/-- Affine $`E_7` has three leaves and one trivalent node. -/
 private lemma card_filter_degree_E7 :
     #{v | E7.graph.degree v = 1} = 3 ∧ #{v | E7.graph.degree v = 3} = 1 := by
   simp only [← card_neighborFinset_eq_degree, neighborFinset_eq_filter, graph_E7_adj]
   decide
 
-/-- Affine `E₈` has three leaves and one trivalent node. -/
+/-- Affine $`E_8` has three leaves and one trivalent node. -/
 private lemma card_filter_degree_E8 :
     #{v | E8.graph.degree v = 1} = 3 ∧ #{v | E8.graph.degree v = 3} = 1 := by
   simp only [← card_neighborFinset_eq_degree, neighborFinset_eq_filter, graph_E8_adj]
   decide
 
-/-- **The graph determines a valid affine diagram.** If two valid affine simply-laced diagrams
-have isomorphic graphs, they are equal. This includes `Ã₁`, the only valid diagram on two nodes,
-although its graph forgets its double edge. Validity is needed: the degenerate `A 0` and `D 0`
-both have a single node. -/
+/-- *The graph determines a valid affine diagram.* If two valid affine simply-laced diagrams have
+isomorphic graphs, they are equal. This includes {forward_lean}`Ã₁`, the only valid diagram on two
+nodes, although its graph forgets its double edge. Validity is needed: the degenerate {lean}`A 0`
+and {lean}`D 0` both have a single node. -/
 theorem eq_of_graph_iso {t t' : AffineDynkinType} (ht : t.Valid) (ht' : t'.Valid)
     (e : t.graph ≃g t'.graph) : t = t' := by
   -- The numbers of nodes, of leaves and of trivalent nodes tell the graphs apart: a cycle on at
@@ -495,12 +515,13 @@ end GraphIso
 
 /-! ## The generalized Cartan matrix -/
 
-/-- The generalized Cartan matrix of an affine simply-laced diagram: `2I - A` for the adjacency
-matrix `A` of the underlying graph, except at `A₁`, whose two nodes carry a double edge and whose
-matrix is `!![2, -2; -2, 2]`. `E₈` is not spelled out either but taken from Mathlib, as the
-relabelling of the generalized `CartanMatrix.E 9` that exchanges the two trivalent nodes; this is
-the same matrix, and `TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix` covers it like
-every other diagram. -/
+/-- The generalized Cartan matrix of an affine simply-laced diagram: $`2I - A` for the adjacency
+matrix {name}`A` of the underlying graph, except at $`A_1`, whose two nodes carry a double edge and
+whose matrix is {lean}`!![2, -2; -2, 2]`. $`E_8` is not spelled out either but taken from Mathlib,
+as the relabelling of the generalized {lean}`CartanMatrix.E 9` that exchanges the two trivalent
+nodes; this is the same matrix, and
+{forward}`TauCeti.AffineDynkinType.cartanMatrix_eq_graphCartanMatrix` covers it like every other
+diagram. -/
 def cartanMatrix (t : AffineDynkinType) : Matrix (Fin t.nodes) (Fin t.nodes) ℤ :=
   match t with
   | .A 1 => !![2, -2; -2, 2]
@@ -509,20 +530,21 @@ def cartanMatrix (t : AffineDynkinType) : Matrix (Fin t.nodes) (Fin t.nodes) ℤ
 
 @[simp] lemma cartanMatrix_A_one : (A 1).cartanMatrix = !![2, -2; -2, 2] := (rfl)
 
-/-- The entries of the `A₁` Cartan matrix: `2` on the diagonal, and the multiplicity-two `-2` off
-it. Reading the matrix literal of `TauCeti.AffineDynkinType.cartanMatrix_A_one` entry by entry
-takes a `fin_cases` on both indices, and the body of `TauCeti.AffineDynkinType.cartanMatrix` is
-not exposed, so `decide` cannot do it outside this file. -/
+/-- The entries of the $`A_1` Cartan matrix: $`2` on the diagonal, and the multiplicity-two $`-2`
+off it. Reading the matrix literal of {name}`TauCeti.AffineDynkinType.cartanMatrix_A_one` entry by
+entry takes a {tactic}`fin_cases` on both indices, and the body of
+{name}`TauCeti.AffineDynkinType.cartanMatrix` is not exposed, so {name}`decide` cannot do it outside
+this file. -/
 @[simp]
 lemma cartanMatrix_A_one_apply (i j : Fin (A 1).nodes) :
     (A 1).cartanMatrix i j = if i = j then 2 else -2 := by
   fin_cases i <;> fin_cases j <;> decide
 
-/-- **Away from `A₁`, the generalized Cartan matrix is the matrix `2I - A` of the underlying
-graph**, the degenerate diagrams outside `TauCeti.AffineDynkinType.Valid` included. This is what
-carries the general results about `SimpleGraph.graphCartanMatrix` over to the diagrams.
-At `E₈` it is
-where Mathlib's numbering of `CartanMatrix.E 9` is matched up with the numbering of this file. -/
+/-- *Away from $`A_1`, the generalized Cartan matrix is the matrix $`2I - A` of the underlying
+graph*, the degenerate diagrams outside {name}`TauCeti.AffineDynkinType.Valid` included. This is
+what carries the general results about {name}`SimpleGraph.graphCartanMatrix` over to the diagrams.
+At $`E_8` it is where Mathlib's numbering of {lean}`CartanMatrix.E 9` is matched up with the
+numbering of this file. -/
 lemma cartanMatrix_eq_graphCartanMatrix {t : AffineDynkinType} (ht : t.IsGraphical) :
     t.cartanMatrix = SimpleGraph.graphCartanMatrix t.graph ℤ := by
   rw [SimpleGraph.graphCartanMatrix_eq_two_smul_one_sub_adjMatrix]
@@ -537,13 +559,13 @@ lemma cartanMatrix_eq_graphCartanMatrix {t : AffineDynkinType} (ht : t.IsGraphic
   | E7 => rfl
   | E8 => ext i j; fin_cases i <;> fin_cases j <;> decide
 
-/-- The entries of the generalized Cartan matrix away from `A₁`: `2` on the diagonal, `-1` at an
-edge and `0` otherwise. -/
+/-- The entries of the generalized Cartan matrix away from $`A_1`: $`2` on the diagonal, $`-1` at an
+edge and $`0` otherwise. -/
 lemma cartanMatrix_apply {t : AffineDynkinType} (ht : t.IsGraphical) (i j : Fin t.nodes) :
     t.cartanMatrix i j = if i = j then 2 else if t.graph.Adj i j then -1 else 0 := by
   rw [cartanMatrix_eq_graphCartanMatrix ht, SimpleGraph.graphCartanMatrix_apply]
 
-/-- The diagonal entries of the generalized Cartan matrix are `2`, `A₁` included. -/
+/-- The diagonal entries of the generalized Cartan matrix are $`2`, $`A_1` included. -/
 @[simp] lemma cartanMatrix_apply_same (t : AffineDynkinType) (i : Fin t.nodes) :
     t.cartanMatrix i i = 2 := by
   by_cases h : t = A 1
@@ -553,13 +575,13 @@ lemma cartanMatrix_apply {t : AffineDynkinType} (ht : t.IsGraphical) (i j : Fin 
   · rw [cartanMatrix_apply h]
     simp
 
-/-- Away from `A₁`, an edge of the diagram contributes the entry `-1`. At `A₁` the single edge
-contributes `-2`. -/
+/-- Away from $`A_1`, an edge of the diagram contributes the entry $`-1`. At $`A_1` the single edge
+contributes $`-2`. -/
 lemma cartanMatrix_apply_of_adj {t : AffineDynkinType} (ht : t.IsGraphical) {i j : Fin t.nodes}
     (h : t.graph.Adj i j) : t.cartanMatrix i j = -1 := by
   simp [cartanMatrix_apply ht, h, h.ne]
 
-/-- Two distinct non-adjacent nodes contribute the entry `0`. -/
+/-- Two distinct non-adjacent nodes contribute the entry $`0`. -/
 lemma cartanMatrix_apply_of_not_adj {t : AffineDynkinType} {i j : Fin t.nodes} (hij : i ≠ j)
     (h : ¬ t.graph.Adj i j) : t.cartanMatrix i j = 0 := by
   by_cases ht : t = A 1
@@ -569,9 +591,9 @@ lemma cartanMatrix_apply_of_not_adj {t : AffineDynkinType} {i j : Fin t.nodes} (
   · simp [cartanMatrix_apply ht, hij, h]
 
 open Fin.CommRing in
-/-- The entries of the affine `Aₘ` generalized Cartan matrix (`1 ≤ m`) in cyclic `ZMod (m + 1)`
-coordinates: `2` on the diagonal, minus `1` for each cyclic neighbour (which combine to `-2`
-when `m = 1`). -/
+/-- The entries of the affine $`A_m` generalized Cartan matrix ($`1 \le m`) in cyclic
+{lean}`ZMod (m + 1)` coordinates: $`2` on the diagonal, minus $`1` for each cyclic neighbour (which
+combine to $`-2` when $`m = 1`). -/
 theorem cartanMatrix_A_apply_finEquiv {m : ℕ} (hm : 1 ≤ m) (i j : Fin (m + 1)) :
     (A m).cartanMatrix i j =
       2 * (if i = j then 1 else 0) -
@@ -622,17 +644,17 @@ theorem cartanMatrix_A_apply_finEquiv {m : ℕ} (hm : 1 ≤ m) (i j : Fin (m + 1
           simp [e, hij, hn, hp]
 
 open scoped Classical in
-/-- The affine `E₆` Cartan matrix entries, with the conditional indexed by `Fin 7`: the Cartan API
-is indexed by `Fin E6.nodes`, whose implicit decidability instance is opaque outside its
-module, so adjacency is decided classically. -/
+/-- The affine $`E_6` Cartan matrix entries, with the conditional indexed by {lean}`Fin 7`: the
+Cartan API is indexed by {lean}`Fin E6.nodes`, whose implicit decidability instance is opaque
+outside its module, so adjacency is decided classically. -/
 lemma cartanMatrix_E6_apply (i j : Fin 7) : E6.cartanMatrix i j =
     if i = j then 2 else if E6.graph.Adj i j then -1 else 0 := by
   convert cartanMatrix_apply isGraphical_E6 i j using 1
   split_ifs <;> first | rfl | contradiction
 
-/-- The generalized Cartan matrix of an affine simply-laced diagram is symmetric, `A₁` included:
-away from `A₁` the matrix is `2I - A` and an adjacency matrix is symmetric, while at `A₁` the
-explicit multiplicity-two matrix `!![2, -2; -2, 2]` is symmetric outright. -/
+/-- The generalized Cartan matrix of an affine simply-laced diagram is symmetric, $`A_1` included:
+away from $`A_1` the matrix is $`2I - A` and an adjacency matrix is symmetric, while at $`A_1` the
+explicit multiplicity-two matrix {lean}`!![2, -2; -2, 2]` is symmetric outright. -/
 lemma isSymm_cartanMatrix (t : AffineDynkinType) : t.cartanMatrix.IsSymm := by
   by_cases h : t = A 1
   · subst h
@@ -641,9 +663,9 @@ lemma isSymm_cartanMatrix (t : AffineDynkinType) : t.cartanMatrix.IsSymm := by
   · rw [cartanMatrix_eq_graphCartanMatrix h]
     exact SimpleGraph.isSymm_graphCartanMatrix _
 
-/-- **The graph of an affine simply-laced diagram is the diagram of its generalized Cartan
-matrix**, `A₁` included: the double edge there still shows up as a pair of nonzero entries. This is
-what carries the general results about `TauCeti.diagramGraph` over to `graph`. -/
+/-- *The graph of an affine simply-laced diagram is the diagram of its generalized Cartan
+matrix*, $`A_1` included: the double edge there still shows up as a pair of nonzero entries. This is
+what carries the general results about {name}`TauCeti.diagramGraph` over to {name}`graph`. -/
 theorem graph_eq_diagramGraph_cartanMatrix (t : AffineDynkinType) :
     t.graph = diagramGraph t.cartanMatrix := by
   by_cases h : t = A 1
@@ -660,10 +682,10 @@ theorem graph_eq_diagramGraph_cartanMatrix (t : AffineDynkinType) :
       rw [cartanMatrix_apply_of_not_adj hne hadj] at h1
       exact h1 rfl
 
-/-- **The `A₁` Cartan matrix is not `2I` minus a simple-graph adjacency matrix.** Its off-diagonal
-entry is `-2`, while `2I - A` has off-diagonal entries `0` and `-1` for the adjacency matrix `A`
-of any simple graph. This is why every statement above reading an entry of `cartanMatrix` off
-`graph` assumes `TauCeti.AffineDynkinType.IsGraphical`. -/
+/-- *The $`A_1` Cartan matrix is not $`2I` minus a simple-graph adjacency matrix.* Its off-diagonal
+entry is $`-2`, while $`2I - A` has off-diagonal entries $`0` and $`-1` for the adjacency matrix
+{name}`A` of any simple graph. This is why every statement above reading an entry of
+{name}`cartanMatrix` off {name}`graph` assumes {name}`TauCeti.AffineDynkinType.IsGraphical`. -/
 theorem cartanMatrix_A_one_ne_two_smul_one_sub_adjMatrix (G : SimpleGraph (Fin (A 1).nodes))
     [DecidableRel G.Adj] : (A 1).cartanMatrix ≠ (2 : ℤ) • 1 - G.adjMatrix ℤ := by
   intro h
@@ -674,10 +696,10 @@ theorem cartanMatrix_A_one_ne_two_smul_one_sub_adjMatrix (G : SimpleGraph (Fin (
     SimpleGraph.adjMatrix_apply] at h01
   split_ifs at h01 <;> omega
 
-/-- **Affine `E₈` is Mathlib's `CartanMatrix.E 9`**, whose generalized `E`-family continues the
-`E` diagram past the finite range: this is how `TauCeti.AffineDynkinType.cartanMatrix` defines it.
-The relabelling is the transposition exchanging the trivalent node, numbered `0` here and `3`
-there; the arms of `1`, `2` and `5` nodes then match up. -/
+/-- *Affine $`E_8` is Mathlib's {lean}`CartanMatrix.E 9`*, whose generalized $`E`-family continues
+the $`E` diagram past the finite range: this is how {name}`TauCeti.AffineDynkinType.cartanMatrix`
+defines it. The relabelling is the transposition exchanging the trivalent node, numbered $`0` here
+and $`3` there; the arms of $`1`, $`2` and $`5` nodes then match up. -/
 theorem cartanMatrix_E8_eq_submatrix_cartanMatrix_E :
     E8.cartanMatrix = (CartanMatrix.E 9).submatrix (Equiv.swap 0 3) (Equiv.swap 0 3) := by
   ext i j
@@ -685,16 +707,17 @@ theorem cartanMatrix_E8_eq_submatrix_cartanMatrix_E :
 
 /-! ## The marks and the null vector -/
 
-/-- The marks of `Dₙ`: `2` at each interior path node `1, …, n - 3` and `1` at each of the four
-leaves `0`, `n - 2`, `n - 1` and `n`. -/
+/-- The marks of $`D_n`: $`2` at each interior path node $`1, \ldots, n - 3` and $`1` at each of the
+four leaves $`0`, $`n - 2`, $`n - 1` and {lean}`n`. -/
 private def dMarks (n : ℕ) (i : Fin (n + 1)) : ℤ :=
   if 1 ≤ (i : ℕ) ∧ (i : ℕ) ≤ n - 3 then 2 else 1
 
-/-- The **marks** of an affine simply-laced diagram: a positive integer vector `δ`, normalized so
-that `δ` is `1` at `TauCeti.AffineDynkinType.affineNode`. For a valid type it is killed by the
-generalized Cartan matrix (`TauCeti.AffineDynkinType.cartanMatrix_mulVec_marks_eq_zero`), and for
-a valid type away from `A₁` this is the local balance condition
-`2 δᵢ = ∑_{j ∼ i} δⱼ` at every node. -/
+/-- The *marks* of an affine simply-laced diagram: a positive integer vector $`\delta`, normalized
+so that $`\delta` is $`1` at {forward}`TauCeti.AffineDynkinType.affineNode`. For a valid type it is
+killed by the generalized Cartan matrix
+({forward}`TauCeti.AffineDynkinType.cartanMatrix_mulVec_marks_eq_zero`), and for a valid type away
+from $`A_1` this is the local balance condition $`2 \delta_i = \sum_{j \sim i} \delta_j` at every
+node. -/
 def marks : (t : AffineDynkinType) → Fin t.nodes → ℤ
   | .A _ => fun _ ↦ 1
   | .D n => dMarks n
@@ -704,7 +727,7 @@ def marks : (t : AffineDynkinType) → Fin t.nodes → ℤ
 
 @[simp] lemma marks_A_apply (n : ℕ) (i : Fin (A n).nodes) : (A n).marks i = 1 := (rfl)
 
-/-- The marks of `Dₙ` node by node: `2` on the interior of the path, `1` on the four leaves. -/
+/-- The marks of $`D_n` node by node: $`2` on the interior of the path, $`1` on the four leaves. -/
 @[simp] lemma marks_D_apply (n : ℕ) (i : Fin (D n).nodes) :
     (D n).marks i = if 1 ≤ (i : ℕ) ∧ (i : ℕ) ≤ n - 3 then 2 else 1 := (rfl)
 
@@ -712,8 +735,8 @@ def marks : (t : AffineDynkinType) → Fin t.nodes → ℤ
 @[simp] lemma marks_E7 : E7.marks = ![4, 2, 3, 2, 1, 3, 2, 1] := (rfl)
 @[simp] lemma marks_E8 : E8.marks = ![6, 3, 4, 2, 5, 4, 3, 2, 1] := (rfl)
 
-/-- The **affine node** of an affine simply-laced diagram: the distinguished node at which the
-marks are normalized to `1` (`TauCeti.AffineDynkinType.marks_affineNode`). -/
+/-- The *affine node* of an affine simply-laced diagram: the distinguished node at which the
+marks are normalized to $`1` ({forward}`TauCeti.AffineDynkinType.marks_affineNode`). -/
 def affineNode : (t : AffineDynkinType) → Fin t.nodes
   | .A _ => 0
   | .D _ => 0
@@ -741,7 +764,7 @@ theorem natCast_toNat_marks (t : AffineDynkinType) (i : Fin t.nodes) :
     ((t.marks i).toNat : ℤ) = t.marks i :=
   Int.toNat_of_nonneg (marks_pos i).le
 
-/-- The marks are normalized to be `1` at the affine node. -/
+/-- The marks are normalized to be $`1` at the affine node. -/
 @[simp] lemma marks_affineNode (t : AffineDynkinType) : t.marks t.affineNode = 1 := by
   cases t with
   | A n => rfl
@@ -752,25 +775,25 @@ theorem natCast_toNat_marks (t : AffineDynkinType) (i : Fin t.nodes) :
 
 /-! ### The local balance condition -/
 
-/-- Rewriting a sum over the neighbours of `i` as a sum over an explicitly listed set. -/
+/-- Rewriting a sum over the neighbours of {lean}`i` as a sum over an explicitly listed set. -/
 private lemma sum_neighborFinset_eq {V : Type*} [Fintype V] {G : SimpleGraph V}
     [DecidableRel G.Adj] (f : V → ℤ) (i : V) (s : Finset V) (hs : ∀ j, G.Adj i j ↔ j ∈ s) :
     ∑ j ∈ G.neighborFinset i, f j = ∑ j ∈ s, f j := by
   refine Finset.sum_congr (Finset.ext fun j ↦ ?_) fun _ _ ↦ rfl
   rw [SimpleGraph.mem_neighborFinset, hs]
 
-/-- The sum of the marks of `Dₙ` over the neighbours of a node, once those neighbours have been
+/-- The sum of the marks of $`D_n` over the neighbours of a node, once those neighbours have been
 listed. Each of the seven node roles below supplies its own list and reads the resulting sum off
-with `omega`; this is the step they share. -/
+with {tactic}`omega`; this is the step they share. -/
 private lemma sum_dMarks_of_adj_iff {n : ℕ} (i : Fin (n + 1)) (l : List (Fin (n + 1)))
     (hl : l.Nodup) (hs : ∀ j, (SimpleGraph.fromRel (dRel n)).Adj i j ↔ j ∈ l) :
     ∑ j ∈ (SimpleGraph.fromRel (dRel n)).neighborFinset i, dMarks n j = (l.map (dMarks n)).sum := by
   rw [sum_neighborFinset_eq _ i l.toFinset (by simpa using hs), List.sum_toFinset _ hl]
 
-/-- **The local balance condition for `Dₙ`**: at every node the marks of the neighbours sum to
-twice the mark of the node. The seven cases are the leaf `0`, the branch node `1`, an interior path
-node, the branch node `n - 3`, and the three remaining leaves `n - 2`, `n - 1` and `n`; the star
-`D₄`, where the two branch nodes coincide, is checked separately. -/
+/-- *The local balance condition for $`D_n`*: at every node the marks of the neighbours sum to twice
+the mark of the node. The seven cases are the leaf $`0`, the branch node $`1`, an interior path
+node, the branch node $`n - 3`, and the three remaining leaves $`n - 2`, $`n - 1` and {lean}`n`; the
+star $`D_4`, where the two branch nodes coincide, is checked separately. -/
 private lemma sum_dMarks_neighborFinset {n : ℕ} (hn : 4 ≤ n) (i : Fin (n + 1)) :
     ∑ j ∈ (SimpleGraph.fromRel (dRel n)).neighborFinset i, dMarks n j = 2 * dMarks n i := by
   rcases eq_or_lt_of_le hn with rfl | hn5
@@ -804,18 +827,18 @@ private lemma sum_dMarks_neighborFinset {n : ℕ} (hn : 4 ≤ n) (i : Fin (n + 1
     | (simp [Fin.ext_iff]; omega)
     | simp [Fin.ext_iff]
 
-/-- The local balance condition for `Aₙ`: every node of a cycle on at least three nodes has two
-neighbours, and every mark of `Aₙ` is `1`. -/
+/-- The local balance condition for $`A_n`: every node of a cycle on at least three nodes has two
+neighbours, and every mark of $`A_n` is $`1`. -/
 private lemma sum_one_neighborFinset_cycleGraph {m : ℕ} (i : Fin (m + 3)) :
     ∑ _j ∈ (SimpleGraph.cycleGraph (m + 3)).neighborFinset i, (1 : ℤ) = 2 * 1 := by
   rw [Finset.sum_const, SimpleGraph.card_neighborFinset_eq_degree,
     SimpleGraph.cycleGraph_degree_three_le]
   norm_num
 
-/-- **The marks satisfy the local balance condition**: at every valid diagram other than `A₁`,
+/-- *The marks satisfy the local balance condition*: at every valid diagram other than $`A_1`,
 twice the mark of a node is the sum of the marks of its neighbours. Validity is needed as well as
-graphicality here: at the degenerate `A₀` the single node has no neighbour at all, while its mark
-is `1`. -/
+graphicality here: at the degenerate $`A_0` the single node has no neighbour at all, while its mark
+is $`1`. -/
 theorem sum_marks_neighborFinset_eq_two_mul {t : AffineDynkinType} (ht : t.Valid)
     (hg : t.IsGraphical) (i : Fin t.nodes) :
     ∑ j ∈ t.graph.neighborFinset i, t.marks j = 2 * t.marks i := by
@@ -831,9 +854,10 @@ theorem sum_marks_neighborFinset_eq_two_mul {t : AffineDynkinType} (ht : t.Valid
   | E7 => revert i; decide
   | E8 => revert i; decide
 
-/-- **The marks are a null vector of the generalized Cartan matrix**: `Cδ = 0`. Together with
-`TauCeti.AffineDynkinType.marks_pos` and `TauCeti.AffineDynkinType.marks_affineNode` this exhibits
-the radical direction of an affine simply-laced diagram, normalized at the affine node. -/
+/-- *The marks are a null vector of the generalized Cartan matrix*: $`C\delta = 0`. Together with
+{name}`TauCeti.AffineDynkinType.marks_pos` and {name}`TauCeti.AffineDynkinType.marks_affineNode`
+this exhibits the radical direction of an affine simply-laced diagram, normalized at the affine
+node. -/
 theorem cartanMatrix_mulVec_marks_eq_zero {t : AffineDynkinType} (ht : t.Valid) :
     t.cartanMatrix *ᵥ t.marks = 0 := by
   by_cases h : t = A 1
@@ -851,7 +875,8 @@ open TauCeti
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- **A graph with a cycle contains an affine diagram `Ãₙ`**, the cycle on `n + 1 ≥ 3` nodes. -/
+/-- *A graph with a cycle contains an affine diagram {forward_lean}`Ãₙ`*, the cycle on
+$`n + 1 \ge 3` nodes. -/
 theorem exists_isContained_affineDynkinType_A_of_not_isAcyclic (hG : ¬ G.IsAcyclic) :
     ∃ n, 2 ≤ n ∧ (AffineDynkinType.A n).graph ⊑ G := by
   rw [isAcyclic_iff_free_cycleGraph] at hG

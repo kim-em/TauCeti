@@ -24,7 +24,7 @@ basic unitary-group file does not import the diagonal-normalizer theory where
 ## Main results
 
 * {forward}`TauCeti.toUnits_permutationUnitary`: as an invertible matrix,
-  {lean}`Matrix.permutationUnitary σ` is {lean}`TauCeti.permutationGL (ι := Fin 2) σ`.
+  {name}`Matrix.permutationUnitary` and {name}`TauCeti.permutationGL` agree on each permutation.
 * {forward}`TauCeti.permutationGL_mem_unitarySubgroup`: permutation matrices lie in the unitary
   subgroup of the general linear group.
 -/

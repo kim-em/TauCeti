@@ -7,31 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced finite root pairings in characteristic zero
 
 Over a field of characteristic zero, every root pairing with finitely many roots is balanced
-(`RootPairing.instIsBalancedOfCharZero`), with no crystallographic or anisotropy assumption: the
-Weyl group acts on `P.rootSpan R` through a finite quotient, and averaging over that quotient kills
-every root (since each reflection negates its own root) while fixing `P.corootKer` pointwise,
-forcing `Disjoint (P.rootSpan R) P.corootKer`.
+({forward}`RootPairing.instIsBalancedOfCharZero`), with no crystallographic or anisotropy
+assumption: the Weyl group acts on {name}`RootPairing.rootSpan` of $`P` over $`R` through a finite
+quotient, and averaging over that quotient kills every root (since each reflection negates its own
+root) while fixing {name}`RootPairing.corootKer` of $`P` pointwise, forcing
+$`\operatorname{Disjoint}(\operatorname{rootSpan}(P, R), \operatorname{corootKer}(P))`.
 
 ## Main results
 
-* `RootPairing.disjoint_rootSpan_corootKer`: for finitely many roots and a torsion-free additive
-  weight group, the root span and the central kernel intersect trivially.
-* `RootPairing.finrank_add_finrank_corootKer_eq`: dimension formula
-  `finrank K (Q.corootSpan K) + finrank K Q.corootKer = finrank K M` over any field.
-* `RootPairing.finrank_rootSpan_eq_finrank_corootSpan_of_charZero`: in characteristic zero with
-  finitely many roots, the root span and coroot span have equal dimension.
-* `RootPairing.instIsBalancedOfCharZero`: every finite root pairing over a field of characteristic
-  zero is balanced.
+* {forward}`RootPairing.disjoint_rootSpan_corootKer`: for finitely many roots and a torsion-free
+  additive weight group, the root span and the central kernel intersect trivially.
+* {forward}`RootPairing.finrank_add_finrank_corootKer_eq`: dimension formula
+  $`\operatorname{finrank}_K(\operatorname{corootSpan}(Q, K)) + \operatorname{finrank}_K(\operatorname{corootKer}(Q)) = \operatorname{finrank}_K(M)`
+  over any field.
+* {forward}`RootPairing.finrank_rootSpan_eq_finrank_corootSpan_of_charZero`: in characteristic zero
+  with finitely many roots, the root span and coroot span have equal dimension.
+* {forward}`RootPairing.instIsBalancedOfCharZero`: every finite root pairing over a field of
+  characteristic zero is balanced.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §1.
 -/
 
 public section
@@ -159,7 +164,7 @@ private lemma isCompl_rootSpan_corootKer_of_charZero (Q : RootPairing ι K M N) 
   refine (Submodule.isCompl_iff_disjoint _ _ ?_).mpr Q.disjoint_rootSpan_corootKer
   rw [finrank_rootSpan_eq_finrank_corootSpan_of_charZero Q, finrank_add_finrank_corootKer_eq]
 
-/-- **Every finite root pairing over a field of characteristic zero is balanced.** Neither
+/-- *Every finite root pairing over a field of characteristic zero is balanced.* Neither
 crystallographicity nor nondegeneracy of the trace root form is needed. -/
 instance instIsBalancedOfCharZero (Q : RootPairing ι K M N) : Q.IsBalanced :=
   Q.isBalanced_iff_isCompl.mpr

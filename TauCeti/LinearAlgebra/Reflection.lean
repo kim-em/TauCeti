@@ -11,53 +11,58 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import TauCeti.RingTheory.Polynomial.Chebyshev.Growth
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module reflections
 
-This file computes the determinant of Mathlib's `Module.reflection` on a finite free module, and
-records that a reflection negates the linear form defining it. Consequently a finite free module
-of positive rank has a linear automorphism of determinant `-1`.
+This file computes the determinant of Mathlib's {name}`Module.reflection` on a finite free module,
+and records that a reflection negates the linear form defining it. Consequently a finite free module
+of positive rank has a linear automorphism of determinant $`-1`.
 
-It also computes the fixed vectors of a product of reflections `y ↦ y - fᵢ(y) • vᵢ` along
-linearly independent vectors `vᵢ`, each used at most once: they are exactly the common zeros of the
-linear forms `fᵢ` (`Module.list_prod_map_preReflection_apply_eq_self_iff`). Applied to the simple
-roots of a base of a root pairing, this computes the fixed vectors of a Coxeter element.
+It also computes the fixed vectors of a product of reflections $`y \mapsto y - f_i(y) \cdot v_i`
+along linearly independent vectors $`v_i`, each used at most once: they are exactly the common zeros
+of the linear forms $`f_i` ({forward}`Module.list_prod_map_preReflection_apply_eq_self_iff`).
+Applied to the simple roots of a base of a root pairing, this computes the fixed vectors of a
+Coxeter element.
 
-Finally it computes the order of the product `r₁ r₂` of two reflections `r₁ z = z - f(z) x` and
-`r₂ z = z - g(z) y` from their Cartan product `c = f(y) g(x)`, with no root system or inner
-product around. If `f(y) = g(x) = 0`, or `c = 1, 2, 3`, then `(r₁ r₂)ᵐ = 1` for `m = 2, 3, 4, 6`.
-For `c = 1, 2, 3` these are the exact orders as soon as `3 ≠ 0` and `4 ≠ 0` (as far as they are
-needed), read off the `f`-coordinate of `(r₁ r₂)ⁿ x`, which avoids the value `f(x) = 2`; for
-`f(y) = g(x) = 0` the order is exactly `2` as soon as `2 • x ≠ 0`. Over a ring of characteristic
-zero, an integral Cartan product `c ≥ 4` gives infinite order for linearly independent `x` and `y`.
-This is the rank-two computation behind the Weyl group of a Kac–Moody realization, where the
-simple roots need not belong to any finite root system.
+Finally it computes the order of the product $`r_1 r_2` of two reflections $`r_1 z = z - f(z) x` and
+$`r_2 z = z - g(z) y` from their Cartan product $`c = f(y) g(x)`, with no root system or inner
+product around. If $`f(y) = g(x) = 0`, or $`c = 1, 2, 3`, then $`(r_1 r_2)^m = 1` for
+$`m = 2, 3, 4, 6`. For $`c = 1, 2, 3` these are the exact orders as soon as $`3 \ne 0` and
+$`4 \ne 0` (as far as they are needed), read off the $`f`-coordinate of $`(r_1 r_2)^n x`, which
+avoids the value $`f(x) = 2`; for $`f(y) = g(x) = 0` the order is exactly $`2` as soon as
+$`2 \cdot x \ne 0`. Over a ring of characteristic zero, an integral Cartan product $`c \ge 4` gives
+infinite order for linearly independent $`x` and $`y`. This is the rank-two computation behind the
+Weyl group of a Kac–Moody realization, where the simple roots need not belong to any finite root
+system.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   § 3.16, for the argument by linear independence in the case of the simple roots.
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Proposition 3.13, for the orders
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Proposition 3.13, for the orders
   of products of two simple reflections read off the Cartan product.
 
-The iterates of `r₁ r₂` are Mathlib's `Module.reflection_mul_reflection_pow_apply` and
-`Module.reflection_mul_reflection_pow_apply_self`, in terms of the Chebyshev polynomials
-`Polynomial.Chebyshev.S`, evaluated here at `c - 2 = -1, 0, 1`. The braid relations of a root
-pairing in `TauCeti.LinearAlgebra.RootSystem.BraidRelation` are derived from these.
+The iterates of $`r_1 r_2` are Mathlib's {name}`Module.reflection_mul_reflection_pow_apply` and
+{name}`Module.reflection_mul_reflection_pow_apply_self`, in terms of the Chebyshev polynomials
+{name}`Polynomial.Chebyshev.S`, evaluated here at $`c - 2 = -1, 0, 1`. The braid relations of a root
+pairing in {module -checked}`TauCeti.LinearAlgebra.RootSystem.BraidRelation` are derived from these.
 
-Over a field, a reflection along a vector `c` that is orthogonal to the hyperplane `ker f` for a
-bilinear form `B` changes `B (x₀, ·)` by `-f x * f x₀ * B (c, c) / 2`
-(`Module.bilinForm_apply_reflection_right`). This is the height computation behind closed chambers
-of finite reflection groups.
+Over a field, a reflection along a vector $`c` that is orthogonal to the hyperplane $`\ker f` for a
+bilinear form $`B` changes $`B (x_0, \cdot)` by $`-f(x) \cdot f(x_0) \cdot B(c, c) / 2`
+({forward}`Module.bilinForm_apply_reflection_right`). This is the height computation behind closed
+chambers of finite reflection groups.
 -/
 
 public section
 
 universe u v
 
-/-- The reflection `y ↦ y - f y • x` is involutive when `f x = 2`.
-This extends `Module.involutive_preReflection` to possibly noncommutative semirings. -/
+/-- The reflection $`y \mapsto y - f y \cdot x` is involutive when {lean}`f x = 2`.
+This extends {name}`Module.involutive_preReflection` to possibly noncommutative semirings. -/
 theorem LinearMap.involutive_id_sub_smulRight {R M : Type*} [Semiring R]
     [AddCommGroup M] [Module R M]
     {f : M →ₗ[R] R} {x : M} (h : f x = 2) :
@@ -71,7 +76,7 @@ namespace Module
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   {x : M} {f : Module.Dual R M} (h : f x = 2)
 
-/-- The determinant of a module reflection is `-1` on a finite free module. -/
+/-- The determinant of a module reflection is $`-1` on a finite free module. -/
 @[simp]
 theorem det_reflection [Module.Free R M] [Module.Finite R M] :
     LinearEquiv.det (reflection h) = (-1 : Rˣ) := by
@@ -100,13 +105,14 @@ theorem det_reflection [Module.Free R M] [Module.Finite R M] :
   ring
 
 include h in
-/-- The reflection `Module.preReflection x f` negates the linear form `f` defining it. -/
+/-- The reflection {lean}`Module.preReflection x f` negates the linear form {lean}`f` defining it.
+-/
 @[simp]
 theorem apply_preReflection (y : M) : f (preReflection x f y) = -f y := by
   rw [preReflection_apply, map_sub, map_smul, smul_eq_mul, h]
   ring
 
-/-- A finite free module of positive rank has a linear automorphism of determinant `-1`, namely
+/-- A finite free module of positive rank has a linear automorphism of determinant $`-1`, namely
 a reflection in a basis vector. -/
 theorem exists_det_eq_neg_one [Module.Free R M] [Module.Finite R M]
     (hM : 0 < finrank R M) : ∃ g : M ≃ₗ[R] M, LinearEquiv.det g = -1 := by
@@ -122,8 +128,8 @@ section ListProd
 
 variable {ι : Type*} {v : ι → M} {g : ι → Dual R M}
 
-/-- A product of reflections along the vectors `v i`, `i ∈ l`, moves every vector by an element of
-the span of those vectors. -/
+/-- A product of reflections along the vectors $`v(i)`, $`i \in l`, moves every vector by an element
+of the span of those vectors. -/
 theorem list_prod_map_preReflection_apply_sub_mem_span (l : List ι) (y : M) :
     (l.map fun i ↦ preReflection (v i) (g i)).prod y - y ∈
       Submodule.span R (v '' {i | i ∈ l}) := by
@@ -135,11 +141,11 @@ theorem list_prod_map_preReflection_apply_sub_mem_span (l : List ι) (y : M) :
       (Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, by simp, rfl⟩))
     exact List.mem_cons_of_mem i hj
 
-/-- **Fixed vectors of a product of reflections in linearly independent vectors.** Let `l` list
-distinct indices, and let the vectors `v i` be linearly independent. The product of the
-reflections `y ↦ y - g i y • v i` over `i ∈ l`, in the order of `l`, fixes `y` exactly when every
-linear form `g i` with `i ∈ l` vanishes on `y`. Thus its fixed space is the intersection of the
-kernels of the `g i`. -/
+/-- *Fixed vectors of a product of reflections in linearly independent vectors.* Let {lean}`l` list
+distinct indices, and let the vectors $`v(i)` be linearly independent. The product of the
+reflections $`y \mapsto y - g i y \cdot v i` over $`i \in l`, in the order of {lean}`l`, fixes
+{lean}`y` exactly when every linear form $`g(i)` with $`i \in l` vanishes on {lean}`y`. Thus its
+fixed space is the intersection of the kernels of the $`g(i)`. -/
 theorem list_prod_map_preReflection_apply_eq_self_iff (hv : LinearIndependent R v) {l : List ι}
     (hl : l.Nodup) {y : M} :
     (l.map fun i ↦ preReflection (v i) (g i)).prod y = y ↔ ∀ i ∈ l, g i y = 0 := by
@@ -171,8 +177,8 @@ open Polynomial.Chebyshev
 
 variable {x y : M} {f g : Dual R M} (hf : f x = 2) (hg : g y = 2)
 
-/-- **Two reflections each fixing the other's vector commute**, and their product is an
-involution: if `f y = 0` and `g x = 0`, then `(r₁ r₂)² = 1`. -/
+/-- *Two reflections each fixing the other's vector commute*, and their product is an
+involution: if {lean}`f y = 0` and {lean}`g x = 0`, then $`(r_1 r_2)^2 = 1`. -/
 theorem reflection_mul_reflection_pow_two_eq_one (hfy : f y = 0) (hgx : g x = 0) :
     (reflection hf * reflection hg) ^ 2 = 1 := by
   ext z
@@ -182,8 +188,8 @@ theorem reflection_mul_reflection_pow_two_eq_one (hfy : f y = 0) (hgx : g x = 0)
   norm_num [hfy, hgx, S_zero, S_one, S_neg_one]
   abel
 
-/-- **The braid relation at Cartan product `1`**: if `f y * g x = 1`, then `(r₁ r₂)³ = 1`, the
-`A₂` configuration. -/
+/-- *The braid relation at Cartan product $`1`*: if {lean}`f y * g x = 1`, then $`(r_1 r_2)^3 = 1`,
+the $`A_2` configuration. -/
 theorem reflection_mul_reflection_pow_three_eq_one (h : f y * g x = 1) :
     (reflection hf * reflection hg) ^ 3 = 1 := by
   ext z
@@ -191,8 +197,8 @@ theorem reflection_mul_reflection_pow_three_eq_one (h : f y * g x = 1) :
   rw [reflection_mul_reflection_pow_apply hf hg 3 z (-1) (by rw [h]; ring)]
   norm_num [S_zero, S_one]
 
-/-- **The braid relation at Cartan product `2`**: if `f y * g x = 2`, then `(r₁ r₂)⁴ = 1`, the
-`B₂` configuration. -/
+/-- *The braid relation at Cartan product $`2`*: if {lean}`f y * g x = 2`, then $`(r_1 r_2)^4 = 1`,
+the $`B_2` configuration. -/
 theorem reflection_mul_reflection_pow_four_eq_one (h : f y * g x = 2) :
     (reflection hf * reflection hg) ^ 4 = 1 := by
   ext z
@@ -200,8 +206,8 @@ theorem reflection_mul_reflection_pow_four_eq_one (h : f y * g x = 2) :
   rw [reflection_mul_reflection_pow_apply hf hg 4 z 0 (by rw [h]; ring)]
   norm_num [S_zero, S_one]
 
-/-- **The braid relation at Cartan product `3`**: if `f y * g x = 3`, then `(r₁ r₂)⁶ = 1`, the
-`G₂` configuration. -/
+/-- *The braid relation at Cartan product $`3`*: if {lean}`f y * g x = 3`, then $`(r_1 r_2)^6 = 1`,
+the $`G_2` configuration. -/
 theorem reflection_mul_reflection_pow_six_eq_one (h : f y * g x = 3) :
     (reflection hf * reflection hg) ^ 6 = 1 := by
   ext z
@@ -209,9 +215,10 @@ theorem reflection_mul_reflection_pow_six_eq_one (h : f y * g x = 3) :
   rw [reflection_mul_reflection_pow_apply hf hg 6 z 1 (by rw [h]; ring)]
   norm_num [S_two]
 
-/-- **The `f`-coordinate of an iterate of `r₁ r₂` on `x`**: with `c = f y * g x` and `t = c - 2`,
-`f((r₁ r₂)ⁿ x) = 2 (Sₙ(t) + Sₙ₋₁(t)) - Sₙ₋₁(t) c`. Comparing it with `f x = 2` bounds the order of
-`r₁ r₂` from below, with no linear independence of `x` and `y` needed. -/
+/-- *The {lean}`f`-coordinate of an iterate of $`r_1 r_2` on {lean}`x`*: with $`c = f(y) \cdot g(x)`
+and $`t = c - 2`, $`f((r_1 r_2)^n x) = 2 (S_n(t) + S_{n-1}(t)) - S_{n-1}(t) c`. Comparing it with
+{lean}`f x = 2` bounds the order of $`r_1 r_2` from below, with no linear independence of {lean}`x`
+and {lean}`y` needed. -/
 theorem apply_reflection_mul_reflection_pow_apply_self (n : ℕ) (t : R := f y * g x - 2)
     (ht : t = f y * g x - 2 := by rfl) :
     f (((reflection hf * reflection hg) ^ n) x) =
@@ -222,15 +229,17 @@ theorem apply_reflection_mul_reflection_pow_apply_self (n : ℕ) (t : R := f y *
 
 variable {hf hg}
 
-/-- If `(r₁ r₂)ⁿ = 1`, the `f`-coordinate of `(r₁ r₂)ⁿ x` is that of `x`, namely `2`. -/
+/-- If $`(r_1 r_2)^n = 1`, the {lean}`f`-coordinate of $`(r_1 r_2)^n x` is that of {lean}`x`, namely
+$`2`. -/
 private theorem two_mul_S_eval_add_S_eval_sub_eq_two {n : ℕ}
     (hn : (reflection hf * reflection hg) ^ n = 1) (t : R) (ht : t = f y * g x - 2) :
     2 * ((S R n).eval t + (S R (n - 1)).eval t) - (S R (n - 1)).eval t * (f y * g x) = 2 := by
   rw [← apply_reflection_mul_reflection_pow_apply_self hf hg n t ht, hn]
   exact hf
 
-/-- **When `(r₁ r₂)ⁿ` fixes `x`**, for linearly independent `x` and `y`: exactly when the two
-Chebyshev coefficients of `(r₁ r₂)ⁿ x` are those of `x` itself, `1` and `0`. -/
+/-- *When $`(r_1 r_2)^n` fixes {lean}`x`*, for linearly independent {lean}`x` and {lean}`y`: exactly
+when the two Chebyshev coefficients of $`(r_1 r_2)^n x` are those of {lean}`x` itself, $`1` and
+$`0`. -/
 theorem reflection_mul_reflection_pow_apply_self_eq_self_iff (hxy : LinearIndependent R ![x, y])
     (n : ℕ) :
     ((reflection hf * reflection hg) ^ n) x = x ↔
@@ -246,8 +255,8 @@ theorem reflection_mul_reflection_pow_apply_self_eq_self_iff (hxy : LinearIndepe
   obtain ⟨h₁, h₂⟩ := hxy.eq_of_pair h'
   exact ⟨h₁, by linear_combination -h₂⟩
 
-/-- **The product of two reflections each fixing the other's vector has order `2`**: if
-`f y = 0`, `g x = 0` and `2 • x ≠ 0`, then `r₁ r₂` has order exactly `2`. -/
+/-- *The product of two reflections each fixing the other's vector has order $`2`*: if
+{lean}`f y = 0`, {lean}`g x = 0` and $`2 \cdot x \ne 0`, then $`r_1 r_2` has order exactly $`2`. -/
 theorem orderOf_reflection_mul_reflection_eq_two (hx : (2 : R) • x ≠ 0) (hfy : f y = 0)
     (hgx : g x = 0) :
     orderOf (reflection hf * reflection hg) = 2 := by
@@ -257,8 +266,8 @@ theorem orderOf_reflection_mul_reflection_eq_two (hx : (2 : R) • x ≠ 0) (hfy
   have h : -x = x := by simpa [reflection_apply, hgx, hf] using LinearEquiv.congr_fun h1 x
   rw [two_smul, ← neg_eq_iff_add_eq_zero, h]
 
-/-- **At Cartan product `1` the product of two reflections has order exactly `3`**, provided
-`3 ≠ 0`. -/
+/-- *At Cartan product $`1` the product of two reflections has order exactly $`3`*, provided
+$`3 \ne 0`. -/
 theorem orderOf_reflection_mul_reflection_eq_three (h : f y * g x = 1) (h3 : (3 : R) ≠ 0) :
     orderOf (reflection hf * reflection hg) = 3 := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -269,8 +278,8 @@ theorem orderOf_reflection_mul_reflection_eq_three (h : f y * g x = 1) (h3 : (3 
   norm_num [h, S_zero, S_one] at this
   exact h3 (by linear_combination -this)
 
-/-- **At Cartan product `2` the product of two reflections has order exactly `4`**, provided
-`4 ≠ 0`. -/
+/-- *At Cartan product $`2` the product of two reflections has order exactly $`4`*, provided
+$`4 \ne 0`. -/
 theorem orderOf_reflection_mul_reflection_eq_four (h : f y * g x = 2) (h4 : (4 : R) ≠ 0) :
     orderOf (reflection hf * reflection hg) = 4 := by
   refine orderOf_eq_of_pow_and_pow_div_prime
@@ -283,8 +292,8 @@ theorem orderOf_reflection_mul_reflection_eq_four (h : f y * g x = 2) (h4 : (4 :
   norm_num [h, S_one, S_two] at this
   exact h4 (by linear_combination -this)
 
-/-- **At Cartan product `3` the product of two reflections has order exactly `6`**, provided
-`3 ≠ 0` and `4 ≠ 0`. -/
+/-- *At Cartan product $`3` the product of two reflections has order exactly $`6`*, provided
+$`3 \ne 0` and $`4 \ne 0`. -/
 theorem orderOf_reflection_mul_reflection_eq_six (h : f y * g x = 3) (h3 : (3 : R) ≠ 0)
     (h4 : (4 : R) ≠ 0) :
     orderOf (reflection hf * reflection hg) = 6 := by
@@ -306,10 +315,10 @@ theorem orderOf_reflection_mul_reflection_eq_six (h : f y * g x = 3) (h3 : (3 : 
     norm_num [h, S_one, S_two] at this
     exact h3 (by linear_combination -this)
 
-/-- **Two reflections with Cartan product at least `4` generate an infinite dihedral group**:
-if the vectors are linearly independent and `f y * g x` is the image of an integer `c ≥ 4`, in a
-ring of characteristic zero, the product `r₁ r₂` has infinite order. For `c = 4` it is a shear,
-and for `c > 4` a hyperbolic transformation. -/
+/-- *Two reflections with Cartan product at least $`4` generate an infinite dihedral group*: if the
+vectors are linearly independent and {lean}`f y * g x` is the image of an integer $`c \ge 4`, in a
+ring of characteristic zero, the product $`r_1 r_2` has infinite order. For $`c = 4` it is a shear,
+and for $`c > 4` a hyperbolic transformation. -/
 theorem orderOf_reflection_mul_reflection_eq_zero [CharZero R]
     (hxy : LinearIndependent R ![x, y]) {c : ℤ} (h : f y * g x = c) (hc : 4 ≤ c) :
     orderOf (reflection hf * reflection hg) = 0 := by
@@ -335,8 +344,8 @@ section BilinForm
 variable {K : Type u} {M : Type v} [Field K] [NeZero (2 : K)] [AddCommGroup M] [Module K M]
   {a : Dual K M} {c : M} {B : LinearMap.BilinForm K M}
 
-/-- A reflection `x ↦ x - a x • c` along a vector `c` that is `B`-orthogonal to the hyperplane
-`ker a` changes `B (x₀, ·)` by `-a x * a x₀ * B (c, c) / 2`. -/
+/-- A reflection $`x \mapsto x - a x \cdot c` along a vector {lean}`c` that is {lean}`B`-orthogonal
+to the hyperplane $`\ker a` changes $`B (x_0, \cdot)` by $`-a(x) \cdot a(x_0) \cdot B(c, c) / 2`. -/
 theorem bilinForm_apply_reflection_right (hc : a c = 2) (horth : ∀ x, a x = 0 → B x c = 0)
     (x₀ x : M) : B x₀ (reflection hc x) = B x₀ x - a x * a x₀ * B c c / 2 := by
   have h : B x₀ c = a x₀ / 2 * B c c := by

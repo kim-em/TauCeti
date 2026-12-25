@@ -9,58 +9,66 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.LinearAlgebra.RootSystem.Hom
 public import Mathlib.LinearAlgebra.RootSystem.Irreducible
 public import Mathlib.LinearAlgebra.RootSystem.RootPositive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible components of a root pairing
 
 Join two distinct roots when they are not orthogonal. The connected components of this graph are
-the **irreducible components** of the root pairing, and the span of the roots in a component is its
-**component space**. The definitions use neither a base nor any finiteness, so the resulting
+the *irreducible components* of the root pairing, and the span of the roots in a component is its
+*component space*. The definitions use neither a base nor any finiteness, so the resulting
 partition of the roots is intrinsic, and any equivalence of root pairings carries it to the
 corresponding partition.
 
 Roots in different components are orthogonal. This makes the component spaces of a root system
-independent, with sum the whole space, puts each root in exactly one of them when `2 ≠ 0`, shows
-that the reflection at any root preserves each of them, and, over a domain with `2 ≠ 0`, makes them
-orthogonal under every invariant form. Over a field in which `2` is invertible it follows that a
-root system is irreducible exactly when its graph is connected.
+independent, with sum the whole space, puts each root in exactly one of them when $`2 \ne 0`, shows
+that the reflection at any root preserves each of them, and, over a domain with $`2 \ne 0`, makes
+them orthogonal under every invariant form. Over a field in which $`2` is invertible it follows that
+a root system is irreducible exactly when its graph is connected.
 
 ## Main definitions
 
-* `RootPairing.nonorthogonalGraph`: the graph on the roots joining non-orthogonal pairs.
-* `RootPairing.Component`: the connected components of this graph.
-* `RootPairing.componentSpace`, `RootPairing.corootComponentSpace`: the spans of the roots and of
-  the coroots in a component.
-* `RootPairing.componentProj`: the projection of a root system onto a component space along the
-  others.
-* `RootPairing.Equiv.nonorthogonalGraphIso`: the graph isomorphism induced by an equivalence.
+* {forward}`RootPairing.nonorthogonalGraph`: the graph on the roots joining non-orthogonal pairs.
+* {forward}`RootPairing.Component`: the connected components of this graph.
+* {forward}`RootPairing.componentSpace`, {forward}`RootPairing.corootComponentSpace`: the spans of
+  the roots and of the coroots in a component.
+* {forward}`RootPairing.componentProj`: the projection of a root system onto a component space along
+  the others.
+* {forward}`RootPairing.Equiv.nonorthogonalGraphIso`: the graph isomorphism induced by an
+  equivalence.
 
 ## Main results
 
-* `RootPairing.isInternal_componentSpace`: a root system is the internal direct sum of its component
-  spaces.
-* `RootPairing.sum_componentProj`: every vector is the sum of its component projections, and
-  `RootPairing.coe_componentProj_reflection`: the projections commute with the reflections.
-* `RootPairing.root_mem_componentSpace_iff`: when `2 ≠ 0`, a root lies in exactly the component
-  space of its own component.
-* `RootPairing.mem_closure_root_inter_supp`: a sum of roots lying in the component space of `C` is
-  a sum of the roots of `C` among them, and `RootPairing.mem_closure_coroot_inter_supp`: likewise
-  for coroots.
-* `RootPairing.componentSpace_mem_invtSubmodule`: component spaces are invariant under reflections.
-* `RootPairing.InvariantForm.apply_eq_zero_of_mem_componentSpace`: over a domain with `2 ≠ 0`,
-  different component spaces are orthogonal under every invariant form.
-* `RootPairing.Equiv.map_componentSpace`, `RootPairing.Equiv.map_corootComponentSpace`: an
-  equivalence carries component spaces to component spaces, and likewise for coroots.
-* `RootPairing.Equiv.componentEquiv_one`, `RootPairing.Equiv.componentEquiv_mul`: automorphisms
-  permute the components by a group action, and `RootPairing.Equiv.componentEquiv_pow`: the
-  permutation induced by a power is the corresponding power.
-* `RootPairing.isIrreducible_iff_connected_nonorthogonalGraph`: irreducibility is connectedness of
-  the graph.
+* {forward}`RootPairing.isInternal_componentSpace`: a root system is the internal direct sum of its
+  component spaces.
+* {forward}`RootPairing.sum_componentProj`: every vector is the sum of its component projections,
+  and {forward}`RootPairing.coe_componentProj_reflection`: the projections commute with the
+  reflections.
+* {forward}`RootPairing.root_mem_componentSpace_iff`: when $`2 \ne 0`, a root lies in exactly the
+  component space of its own component.
+* {forward}`RootPairing.mem_closure_root_inter_supp`: a sum of roots lying in the component space of
+  $`C` is a sum of the roots of $`C` among them, and
+  {forward}`RootPairing.mem_closure_coroot_inter_supp`: likewise for coroots.
+* {forward}`RootPairing.componentSpace_mem_invtSubmodule`: component spaces are invariant under
+  reflections.
+* {forward}`RootPairing.InvariantForm.apply_eq_zero_of_mem_componentSpace`: over a domain with
+  $`2 \ne 0`, different component spaces are orthogonal under every invariant form.
+* {forward}`RootPairing.Equiv.map_componentSpace`,
+  {forward}`RootPairing.Equiv.map_corootComponentSpace`: an equivalence carries component spaces to
+  component spaces, and likewise for coroots.
+* {forward}`RootPairing.Equiv.componentEquiv_one`, {forward}`RootPairing.Equiv.componentEquiv_mul`:
+  automorphisms permute the components by a group action, and
+  {forward}`RootPairing.Equiv.componentEquiv_pow`: the permutation induced by a power is the
+  corresponding power.
+* {forward}`RootPairing.isIrreducible_iff_connected_nonorthogonalGraph`: irreducibility is
+  connectedness of the graph.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §1, no. 2.
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press (2017), Appendix C, C.23 and C.55.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §1, no. 2.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press (2017), Appendix C, C.23 and C.55.
 -/
 
 public section
@@ -73,8 +81,8 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (P : RootPairing ι R M N)
 
-/-- The **non-orthogonality graph** of a root pairing: two distinct roots are joined when they are
-not orthogonal. When `2 ≠ 0`, a root is joined to its negative whenever that is a different
+/-- The *non-orthogonality graph* of a root pairing: two distinct roots are joined when they are
+not orthogonal. When $`2 \ne 0`, a root is joined to its negative whenever that is a different
 root. -/
 def nonorthogonalGraph : SimpleGraph ι :=
   SimpleGraph.fromRel fun i j ↦ ¬ P.IsOrthogonal i j
@@ -92,7 +100,7 @@ theorem nonorthogonalGraph_flip : P.flip.nonorthogonalGraph = P.nonorthogonalGra
   ext i j
   simp [IsOrthogonal, and_comm]
 
-/-- The **irreducible components** of a root pairing: the connected components of its
+/-- The *irreducible components* of a root pairing: the connected components of its
 non-orthogonality graph. -/
 abbrev Component : Type _ := P.nonorthogonalGraph.ConnectedComponent
 
@@ -103,7 +111,7 @@ abbrev componentOf (i : ι) : P.Component := P.nonorthogonalGraph.connectedCompo
 instance nonempty_supp_component (C : P.Component) : Nonempty C.supp :=
   C.nonempty_supp.to_subtype
 
-/-- The **component space** of an irreducible component: the span of its roots. -/
+/-- The *component space* of an irreducible component: the span of its roots. -/
 def componentSpace (C : P.Component) : Submodule R M := span R (P.root '' C.supp)
 
 /-- The span of the coroots of an irreducible component. -/
@@ -185,7 +193,7 @@ theorem root'_eq_zero_of_mem_corootComponentSpace {C : P.Component} {j : ι}
     exact (isOrthogonal_of_componentOf_ne hj).1
   exact hle hy
 
-/-- **The component spaces of a root system are independent.** A vector in one of them and in the
+/-- *The component spaces of a root system are independent.* A vector in one of them and in the
 sum of the others is killed by every coroot, since each coroot lies outside one of the two. -/
 theorem iSupIndep_componentSpace [P.IsRootSystem] : iSupIndep P.componentSpace := by
   refine fun C ↦ Submodule.disjoint_def.mpr fun x hx hx' ↦ ?_
@@ -203,13 +211,13 @@ theorem iSup_componentSpace : ⨆ C, P.componentSpace C = P.rootSpan R := by
   rintro _ ⟨i, rfl⟩
   exact (le_iSup P.componentSpace (P.componentOf i)) (root_mem_componentSpace i)
 
-/-- **A root system is the internal direct sum of its component spaces.** -/
+/-- *A root system is the internal direct sum of its component spaces.* -/
 theorem isInternal_componentSpace [DecidableEq P.Component] [P.IsRootSystem] :
     DirectSum.IsInternal P.componentSpace :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top iSupIndep_componentSpace
     (iSup_componentSpace.trans IsRootSystem.span_root_eq_top)
 
-/-- **Each root lies in exactly one component space**: that of its own component. -/
+/-- *Each root lies in exactly one component space*: that of its own component. -/
 @[simp]
 theorem root_mem_componentSpace_iff [NeZero (2 : R)] {i : ι} {C : P.Component} :
     P.root i ∈ P.componentSpace C ↔ P.componentOf i = C := by
@@ -272,9 +280,9 @@ theorem root_add_notMem_range_of_componentOf_ne {i j : ι}
 
 end RootRelations
 
-/-- **A sum of roots lying in a component space is a sum of roots of that component**: a vector of
-the component space of `C` that is a sum of roots indexed by `s` is a sum of roots indexed by the
-elements of `s` in `C`. -/
+/-- *A sum of roots lying in a component space is a sum of roots of that component*: a vector of the
+component space of {lean}`C` that is a sum of roots indexed by {lean}`s` is a sum of roots indexed
+by the elements of {lean}`s` in {lean}`C`. -/
 theorem mem_closure_root_inter_supp [P.IsRootSystem] {C : P.Component} {s : Set ι} {x : M}
     (hx : x ∈ AddSubmonoid.closure (P.root '' s)) (hxC : x ∈ P.componentSpace C) :
     x ∈ AddSubmonoid.closure (P.root '' (s ∩ C.supp)) := by
@@ -294,9 +302,10 @@ theorem mem_closure_root_inter_supp [P.IsRootSystem] {C : P.Component} {s : Set 
   exact Submodule.disjoint_def.mp (iSupIndep_componentSpace C) z hzC (hle hz)
 
 /-- A sum of coroots lying in a coroot component space is a sum of coroots of that component: a
-vector of the coroot space of `C` that is a sum of coroots indexed by `s` is a sum of coroots
-indexed by the elements of `s` in `C`. This is `RootPairing.mem_closure_root_inter_supp` for the
-flipped pairing, which has the same irreducible components. -/
+vector of the coroot space of {lean}`C` that is a sum of coroots indexed by {lean}`s` is a sum of
+coroots indexed by the elements of {lean}`s` in {lean}`C`. This is
+{name}`RootPairing.mem_closure_root_inter_supp` for the flipped pairing, which has the same
+irreducible components. -/
 theorem mem_closure_coroot_inter_supp [P.IsRootSystem] {C : P.Component} {s : Set ι} {x : N}
     (hx : x ∈ AddSubmonoid.closure (P.coroot '' s)) (hxC : x ∈ P.corootComponentSpace C) :
     x ∈ AddSubmonoid.closure (P.coroot '' (s ∩ C.supp)) := by
@@ -307,7 +316,7 @@ theorem mem_closure_coroot_inter_supp [P.IsRootSystem] {C : P.Component} {s : Se
   refine P.flip.mem_closure_root_inter_supp hx ?_
   rwa [componentSpace_def, hsupp, flip_root, ← corootComponentSpace_def]
 
-/-- **Component spaces are invariant under every reflection.** The reflection at a root of the
+/-- *Component spaces are invariant under every reflection.* The reflection at a root of the
 component preserves its span; the reflection at any other root fixes it pointwise. -/
 theorem componentSpace_mem_invtSubmodule (C : P.Component) (i : ι) :
     P.componentSpace C ∈ invtSubmodule (P.reflection i) := by
@@ -318,7 +327,7 @@ theorem componentSpace_mem_invtSubmodule (C : P.Component) (i : ι) :
       coroot'_eq_zero_of_mem_componentSpace hi hx, zero_smul, sub_zero]
     exact hx
 
-/-- **Different component spaces are orthogonal under every invariant form.** -/
+/-- *Different component spaces are orthogonal under every invariant form.* -/
 theorem InvariantForm.apply_eq_zero_of_mem_componentSpace [IsDomain R] [NeZero (2 : R)]
     (B : P.InvariantForm) {C D : P.Component} (hCD : C ≠ D) {x y : M}
     (hx : x ∈ P.componentSpace C) (hy : y ∈ P.componentSpace D) : B.form x y = 0 := by
@@ -336,8 +345,8 @@ section Projection
 
 variable (P) [P.IsRootSystem]
 
-/-- The projection of the weight space of a root system onto the component space of `C`, along the
-other component spaces. -/
+/-- The projection of the weight space of a root system onto the component space of {lean}`C`, along
+the other component spaces. -/
 noncomputable def componentProj (C : P.Component) : M →ₗ[R] P.componentSpace C :=
   haveI := Classical.decEq P.Component
   DirectSum.component R P.Component (fun D ↦ P.componentSpace D) C ∘ₗ
@@ -369,7 +378,7 @@ theorem componentProj_root_of_ne {C : P.Component} {i : ι} (hi : P.componentOf 
     P.componentProj C (P.root i) = 0 :=
   componentProj_apply_of_ne hi (root_mem_componentSpace i)
 
-/-- **Every vector is the sum of its component projections.** -/
+/-- *Every vector is the sum of its component projections.* -/
 theorem sum_componentProj [Fintype P.Component] (x : M) : ∑ C, (P.componentProj C x : M) = x := by
   classical
   let e := LinearEquiv.ofBijective (DirectSum.coeLinearMap P.componentSpace)
@@ -378,7 +387,7 @@ theorem sum_componentProj [Fintype P.Component] (x : M) : ∑ C, (P.componentPro
   simp only [map_sum, DirectSum.coeLinearMap_of] at h
   exact h.trans (e.apply_symm_apply x)
 
-/-- **The component projections commute with the reflections**, since every reflection preserves
+/-- *The component projections commute with the reflections*, since every reflection preserves
 every component space. -/
 theorem coe_componentProj_reflection (C : P.Component) (i : ι) (x : M) :
     (P.componentProj C (P.reflection i x) : M) = P.reflection i (P.componentProj C x) := by
@@ -447,7 +456,7 @@ theorem Equiv.indexEquiv_mem_supp_iff (e : P.Equiv Q) {C : P.Component} {i : ι}
   simp only [SimpleGraph.ConnectedComponent.mem_supp_iff, ← e.componentEquiv_componentOf,
     e.componentEquiv.apply_eq_iff_eq]
 
-/-- **An equivalence of root pairings carries component spaces to component spaces.** -/
+/-- *An equivalence of root pairings carries component spaces to component spaces.* -/
 theorem Equiv.map_componentSpace (e : P.Equiv Q) (C : P.Component) :
     (P.componentSpace C).map e.weightEquiv.toLinearMap = Q.componentSpace (e.componentEquiv C) := by
   rw [componentSpace_def, componentSpace_def, Submodule.map_span]
@@ -481,7 +490,7 @@ theorem Equiv.map_corootComponentSpace (e : P.Equiv Q) (C : P.Component) :
     exact ⟨e.indexEquiv i, e.indexEquiv_mem_supp_iff.mpr hi,
       by simpa using Hom.coroot_coweightMap_apply P Q (e.indexEquiv i) e.toHom⟩
 
-/-- An equivalence of root pairings carries the component space of `C` into that of the
+/-- An equivalence of root pairings carries the component space of {lean}`C` into that of the
 corresponding component. -/
 theorem Equiv.weightMap_mem_componentSpace (e : P.Equiv Q) {C : P.Component} {x : M}
     (hx : x ∈ P.componentSpace C) :
@@ -495,8 +504,8 @@ theorem Equiv.componentEquiv_one : (1 : P.Aut).componentEquiv = 1 :=
   _root_.Equiv.ext fun C ↦ C.ind fun i ↦ componentEquiv_componentOf 1 i
 
 /-- The permutation of the components induced by a product of automorphisms is the product of the
-induced permutations. Not a `simp` lemma: `RootPairing.Equiv.mul_eq_comp` rewrites its left-hand
-side. -/
+induced permutations. Not a {tactic}`simp` lemma: {name}`RootPairing.Equiv.mul_eq_comp` rewrites its
+left-hand side. -/
 theorem Equiv.componentEquiv_mul (σ τ : P.Aut) :
     (σ * τ).componentEquiv = σ.componentEquiv * τ.componentEquiv :=
   _root_.Equiv.ext fun C ↦ C.ind fun i ↦ by
@@ -520,7 +529,7 @@ section Field
 variable {K : Type*} [Field K] [NeZero (2 : K)] [Module K M] [Module K N]
   {P : RootPairing ι K M N}
 
-/-- **A root system is irreducible exactly when its non-orthogonality graph is connected.**
+/-- *A root system is irreducible exactly when its non-orthogonality graph is connected.*
 
 The empty root system lives on the zero module, so it is not irreducible, and its graph is not
 connected because it has no vertices. -/

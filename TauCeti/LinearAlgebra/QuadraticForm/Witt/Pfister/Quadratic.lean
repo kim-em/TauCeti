@@ -12,58 +12,70 @@ import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Round
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Pfister forms
 
-For units `a₁, …, aₘ` and a scalar `a₀` of a field `K`, the quadratic Pfister form of fold `m + 1`
-is `⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, a₀]`: the bilinear Pfister form `⟨1, -a₁⟩_b ⊗ ⋯ ⊗ ⟨1, -aₘ⟩_b`, with
-diagonal weights `TauCeti.pfisterForm a`, tensored with the binary block
-`[1, a₀] = x² + x y + a₀ y²` (`TauCeti.binaryQuadraticForm K 1 a₀`), the norm form of the quadratic
-algebra `K[t]/(t² + t + a₀)`. Concretely `TauCeti.quadraticPfister a a₀` is the orthogonal sum,
-over the `2ᵐ` weights `w k` of `TauCeti.pfisterForm a`, of the scaled blocks `w k • [1, a₀]`, on
-`Fin (2 ^ m) × Fin 2 → K`, a space of dimension `2 ^ (m + 1)`.
+For units $`a_1, \ldots, a_m` and a scalar $`a_0` of a field $`K`, the quadratic Pfister form of
+fold $`m + 1` is $`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, a_0]`: the bilinear
+Pfister form $`\langle1, -a_1\rangle_b \otimes \cdots \otimes \langle1, -a_m\rangle_b`, with
+diagonal weights {name}`TauCeti.pfisterForm` of $`a`, tensored with the binary block
+$`[1, a_0] = x^2 + x y + a_0 y^2` ({name}`TauCeti.binaryQuadraticForm` with coefficients $`1` and
+$`a_0`), the norm form of the quadratic algebra $`K[t]/(t^2 + t + a_0)`. Concretely
+{forward}`TauCeti.quadraticPfister` of $`a` and $`a_0` is the orthogonal sum, over the $`2^m`
+weights $`w(k)` of {name}`TauCeti.pfisterForm` of $`a`, of the scaled blocks
+$`w k \cdot [1, a_0]`, on {forward_lean}`Fin (2 ^ m) × Fin 2 → K`, a space of dimension
+$`2^{m + 1}`.
 
-Unlike the diagonal Pfister forms `⟨⟨a₁, …, aₙ⟩⟩` of `TauCeti.pfisterForm`, this family is uniform
-in the characteristic: the mixed term `x y` keeps it nonsingular in characteristic two, where every
-diagonal form has zero polar form. It is nonsingular exactly when `1 - 4 a₀ ≠ 0`, in particular
-always in characteristic two (Elman--Karpenko--Merkurjev's `⟨⟨a₁, …, aₘ, a₀]]`). When `2` is
-invertible, completing the square turns `[1, a₀]` into `⟨1, -(1 - 4 a₀)⟩`, so a nonsingular
-quadratic Pfister form is the diagonal Pfister form `⟨⟨a₁, …, aₘ, 1 - 4 a₀⟩⟩`, and every diagonal
-Pfister form of positive fold arises this way.
+Unlike the diagonal Pfister forms $`\langle\langle a_1, \ldots, a_n\rangle\rangle` of
+{name}`TauCeti.pfisterForm`, this family is uniform in the characteristic: the mixed term $`x y`
+keeps it nonsingular in characteristic two, where every diagonal form has zero polar form. It is
+nonsingular exactly when $`1 - 4 a_0 \ne 0`, in particular always in characteristic two
+(Elman--Karpenko--Merkurjev's $`\langle\langle a_1, \ldots, a_m, a_0]]`). When $`2` is invertible,
+completing the square turns $`[1, a_0]` into $`\langle1, -(1 - 4 a_0)\rangle`, so a nonsingular
+quadratic Pfister form is the diagonal Pfister form
+$`\langle\langle a_1, \ldots, a_m, 1 - 4 a_0\rangle\rangle`, and every diagonal Pfister form of
+positive fold arises this way.
 
 ## Main definitions
 
-* `TauCeti.quadraticPfister a a₀`: the quadratic Pfister form `⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, a₀]`.
+* {forward}`TauCeti.quadraticPfister` of $`a` and $`a_0`: the quadratic Pfister form
+  $`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, a_0]`.
 
 ## Main results
 
-* `TauCeti.quadraticPfister_apply`: its value
-  `∑ k, w k * (x (k, 0) ^ 2 + x (k, 0) * x (k, 1) + a₀ * x (k, 1) ^ 2)`.
-* `TauCeti.represents_quadraticPfister_one`: it represents `1`.
-* `TauCeti.quadraticPfister_zero_equivalent_binaryQuadraticForm`: the one-fold form is `[1, a₀]`.
-* `TauCeti.quadraticPfister_cons_equivalent_prod`: adding a slot `b` gives `ρ ⊥ -b ρ`, that is
-  `⟨⟨b⟩⟩_b ⊗ ρ` for `ρ = TauCeti.quadraticPfister a a₀`.
-* `TauCeti.nondegenerate_polarBilin_quadraticPfister_iff`: it is nonsingular if and only if
-  `1 - 4 a₀ ≠ 0`.
-* `TauCeti.extendScalars_quadraticPfister`: its coordinate scalar extension is the quadratic
-  Pfister form of the mapped slots.
-* `TauCeti.quadraticPfister_equivalent_presentedForm`,
-  `TauCeti.presentedForm_pfisterForm_snoc_equivalent_quadraticPfister`: with `2` invertible, the
-  nonsingular quadratic Pfister forms are exactly the diagonal Pfister forms of positive fold.
-* `TauCeti.quadraticPfister_smul_equivalent_of_represents`,
-  `TauCeti.quadraticPfister_smul_equivalent_iff`: quadratic Pfister forms are round, in every
-  characteristic and without a nonsingularity hypothesis: their similarity factors are exactly the
-  units they represent.
-* `TauCeti.not_anisotropic_quadraticPfister_iff_equivalent_dualProd`: a nonsingular quadratic
-  Pfister form is isotropic exactly when it is hyperbolic.
+* {forward}`TauCeti.quadraticPfister_apply`: its value
+  $`\sum_k w(k) \left(x(k, 0)^2 + x(k, 0) x(k, 1) + a_0 x(k, 1)^2\right)`.
+* {forward}`TauCeti.represents_quadraticPfister_one`: it represents $`1`.
+* {forward}`TauCeti.quadraticPfister_zero_equivalent_binaryQuadraticForm`: the one-fold form is
+  $`[1, a_0]`.
+* {forward}`TauCeti.quadraticPfister_cons_equivalent_prod`: adding a slot $`b` gives
+  $`\rho \bot -b \rho`, that is $`\langle\langle b\rangle\rangle_b \otimes \rho` for
+  $`\rho` equal to {forward}`TauCeti.quadraticPfister` of $`a` and $`a_0`.
+* {forward}`TauCeti.nondegenerate_polarBilin_quadraticPfister_iff`: it is nonsingular if and only if
+  $`1 - 4 a_0 \ne 0`.
+* {forward}`TauCeti.extendScalars_quadraticPfister`: its coordinate scalar extension is the
+  quadratic Pfister form of the mapped slots.
+* {forward}`TauCeti.quadraticPfister_equivalent_presentedForm`,
+  {forward}`TauCeti.presentedForm_pfisterForm_snoc_equivalent_quadraticPfister`: with $`2`
+  invertible, the nonsingular quadratic Pfister forms are exactly the diagonal Pfister forms of
+  positive fold.
+* {forward}`TauCeti.quadraticPfister_smul_equivalent_of_represents`,
+  {forward}`TauCeti.quadraticPfister_smul_equivalent_iff`: quadratic Pfister forms are round, in
+  every characteristic and without a nonsingularity hypothesis: their similarity factors are exactly
+  the units they represent.
+* {forward}`TauCeti.not_anisotropic_quadraticPfister_iff_equivalent_dualProd`: a nonsingular
+  quadratic Pfister form is isotropic exactly when it is hyperbolic.
 
 ## References
 
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, Examples 9.3--9.4,
   §9.B and Corollaries 9.9--9.10.
-* P. Dittmann and F. Pop, *Characterizing finitely generated fields by a single field axiom*,
+* P. Dittmann and F. Pop, _Characterizing finitely generated fields by a single field axiom_,
   §3.
 -/
 
@@ -77,26 +89,26 @@ universe u
 
 variable {K : Type u} [Field K] {m : ℕ}
 
-/-- The quadratic Pfister form `⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, a₀]` of fold `m + 1` on
-`Fin (2 ^ m) × Fin 2 → K`: the orthogonal sum over the diagonal weights `w k` of the bilinear
-Pfister form `TauCeti.pfisterForm a` of the scaled binary blocks
-`w k • [1, a₀] = w k (x² + x y + a₀ y²)`, the `k`-th block on the coordinates `(k, 0)` and
-`(k, 1)` (Elman--Karpenko--Merkurjev, Example 9.4 and §9.B). -/
+/-- The quadratic Pfister form $`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, a_0]`
+of fold $`m + 1` on {lean}`Fin (2 ^ m) × Fin 2 → K`: the orthogonal sum over the diagonal weights
+$`w(k)` of the bilinear Pfister form {lean}`TauCeti.pfisterForm a` of the scaled binary blocks
+$`w(k) \cdot [1, a_0] = w(k) (x^2 + x y + a_0 y^2)`, the $`k`-th block on the coordinates $`(k, 0)`
+and $`(k, 1)` (Elman--Karpenko--Merkurjev, Example 9.4 and §9.B). -/
 noncomputable def quadraticPfister (a : Fin m → Kˣ) (a₀ : K) :
     QuadraticForm K (Fin (2 ^ m) × Fin 2 → K) :=
   (QuadraticMap.pi fun k ↦ (pfisterForm a k : K) • binaryQuadraticForm K 1 a₀).comp
     (LinearEquiv.curry K K (Fin (2 ^ m)) (Fin 2)).toLinearMap
 
-/-- `TauCeti.quadraticPfister a a₀` is the orthogonal sum `QuadraticMap.pi` of the scaled blocks
-`w k • [1, a₀]`, read on `Fin (2 ^ m) × Fin 2 → K` through currying. -/
+/-- {lean}`TauCeti.quadraticPfister a a₀` is the orthogonal sum {name}`QuadraticMap.pi` of the
+scaled blocks $`w k \cdot [1, a_0]`, read on {lean}`Fin (2 ^ m) × Fin 2 → K` through currying. -/
 theorem quadraticPfister_def (a : Fin m → Kˣ) (a₀ : K) :
     quadraticPfister a a₀ =
       (QuadraticMap.pi fun k ↦ (pfisterForm a k : K) • binaryQuadraticForm K 1 a₀).comp
         (LinearEquiv.curry K K (Fin (2 ^ m)) (Fin 2)).toLinearMap :=
   (rfl)
 
-/-- `TauCeti.quadraticPfister a a₀` is isometric to the orthogonal sum `QuadraticMap.pi` of the
-scaled blocks `w k • [1, a₀]` on `Fin (2 ^ m) → Fin 2 → K`, by currying. -/
+/-- {lean}`TauCeti.quadraticPfister a a₀` is isometric to the orthogonal sum {name}`QuadraticMap.pi`
+of the scaled blocks $`w k \cdot [1, a_0]` on {lean}`Fin (2 ^ m) → Fin 2 → K`, by currying. -/
 theorem quadraticPfister_equivalent_pi (a : Fin m → Kˣ) (a₀ : K) :
     (quadraticPfister a a₀).Equivalent
       (QuadraticMap.pi fun k ↦ (pfisterForm a k : K) • binaryQuadraticForm K 1 a₀) := by
@@ -110,21 +122,22 @@ theorem quadraticPfister_apply (a : Fin m → Kˣ) (a₀ : K) (x : Fin (2 ^ m) �
       ∑ k, (pfisterForm a k : K) * (x (k, 0) ^ 2 + x (k, 0) * x (k, 1) + a₀ * x (k, 1) ^ 2) := by
   simp [quadraticPfister_def, pi_apply]
 
-/-- The quadratic Pfister form represents `1`, at the first coordinate vector. -/
+/-- The quadratic Pfister form represents $`1`, at the first coordinate vector. -/
 theorem represents_quadraticPfister_one (a : Fin m → Kˣ) (a₀ : K) :
     Represents (quadraticPfister a a₀) 1 := by
   classical
   rw [represents_iff]
   exact ⟨Pi.single (0, 0) 1, by simp [Pi.single_apply, Prod.ext_iff]⟩
 
-/-- The one-fold quadratic Pfister form, with no slots, is the binary block `[1, a₀]`. -/
+/-- The one-fold quadratic Pfister form, with no slots, is the binary block $`[1, a_0]`. -/
 theorem quadraticPfister_zero_equivalent_binaryQuadraticForm (a : Fin 0 → Kˣ) (a₀ : K) :
     (quadraticPfister a a₀).Equivalent (binaryQuadraticForm K 1 a₀) := by
   have : Unique (Fin (2 ^ 0)) := (finCongr (pow_zero 2)).unique
   exact ⟨{ toLinearEquiv := LinearEquiv.funCongrLeft K K (Equiv.uniqueProd (Fin 2) _).symm
            map_app' x := by rw [quadraticPfister_apply]; simp }⟩
 
-/-- Adding a slot `b` to a quadratic Pfister form `ρ` gives `⟨⟨b⟩⟩_b ⊗ ρ = ρ ⊥ -b ρ`. -/
+/-- Adding a slot {lean}`b` to a quadratic Pfister form $`\rho` gives
+$`\langle\langle b\rangle\rangle_b \otimes \rho = \rho \bot -b \rho`. -/
 theorem quadraticPfister_cons_equivalent_prod (b : Kˣ) (a : Fin m → Kˣ) (a₀ : K) :
     (quadraticPfister (Fin.cons b a) a₀).Equivalent
       ((quadraticPfister a a₀).prod (-(b : K) • quadraticPfister a a₀)) := by
@@ -139,7 +152,7 @@ theorem quadraticPfister_cons_equivalent_prod (b : Kˣ) (a : Fin m → Kˣ) (a�
   simp [σ, Fin.sum_univ_two, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc, mul_left_comm]
 
 /-- The quadratic Pfister form is nonsingular, that is its polar form is nondegenerate, if and
-only if `1 - 4 a₀ ≠ 0`. -/
+only if $`1 - 4 a_0 \ne 0`. -/
 theorem nondegenerate_polarBilin_quadraticPfister_iff (a : Fin m → Kˣ) (a₀ : K) :
     (quadraticPfister a a₀).polarBilin.Nondegenerate ↔ (1 : K) - 4 * a₀ ≠ 0 := by
   rw [(quadraticPfister_equivalent_pi a a₀).some.nondegenerate_polarBilin_iff,
@@ -154,7 +167,7 @@ theorem nondegenerate_polarBilin_quadraticPfister [CharP K 2] (a : Fin m → Kˣ
   have h4 : (4 : K) = 0 := by linear_combination 2 * CharTwo.two_eq_zero (R := K)
   simp [nondegenerate_polarBilin_quadraticPfister_iff, h4]
 
-/-- The coordinate scalar extension of a quadratic Pfister form along `K → L` is the quadratic
+/-- The coordinate scalar extension of a quadratic Pfister form along $`K \to L` is the quadratic
 Pfister form of the mapped slots. -/
 @[simp]
 theorem extendScalars_quadraticPfister (L : Type*) [Field L] [Algebra K L] (a : Fin m → Kˣ)
@@ -165,8 +178,9 @@ theorem extendScalars_quadraticPfister (L : Type*) [Field L] [Algebra K L] (a : 
   refine ((QuadraticForm.eq_extendScalars_iff L).mpr fun v ↦ ?_).symm
   simp [map_sum]
 
-/-- With `2` invertible, the quadratic Pfister form `⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, a₀]` with
-`1 - 4 a₀ = b` a unit is isometric to the diagonal Pfister form `⟨⟨a₁, …, aₘ, b⟩⟩`. -/
+/-- With $`2` invertible, the quadratic Pfister form
+$`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, a_0]` with $`1 - 4 a_0 = b` a unit is
+isometric to the diagonal Pfister form $`\langle\langle a_1, \ldots, a_m, b\rangle\rangle`. -/
 theorem quadraticPfister_equivalent_presentedForm [Invertible (2 : K)] (a : Fin m → Kˣ) (a₀ : K)
     (b : Kˣ) (hb : 1 - 4 * a₀ = b) :
     (quadraticPfister a a₀).Equivalent
@@ -191,8 +205,9 @@ theorem quadraticPfister_equivalent_presentedForm [Invertible (2 : K)] (a : Fin 
   exact (quadraticPfister_equivalent_pi a a₀).trans
     ((QuadraticMap.Equivalent.pi fun _ ↦ hblock.smul _).trans (hdiag.trans hsnoc))
 
-/-- With `2` invertible, every diagonal Pfister form `⟨⟨a₁, …, aₘ, b⟩⟩` of positive fold is the
-quadratic Pfister form `⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, (1 - b) / 4]`. -/
+/-- With $`2` invertible, every diagonal Pfister form
+$`\langle\langle a_1, \ldots, a_m, b\rangle\rangle` of positive fold is the quadratic Pfister form
+$`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, (1 - b) / 4]`. -/
 theorem presentedForm_pfisterForm_snoc_equivalent_quadraticPfister [Invertible (2 : K)]
     (a : Fin m → Kˣ) (b : Kˣ) :
     (presentedForm ⟨2 ^ (m + 1), pfisterForm (Fin.snoc a b)⟩).Equivalent
@@ -205,10 +220,10 @@ theorem presentedForm_pfisterForm_snoc_equivalent_quadraticPfister [Invertible (
 
 /-! ### Roundness and isotropy -/
 
-/-- **Quadratic Pfister forms are round** (Elman--Karpenko--Merkurjev, Corollary 9.9): every unit
-`c` represented by `TauCeti.quadraticPfister a a₀` is a similarity factor of it, that is
-`c • ρ ≅ ρ`. This holds in every characteristic and with no hypothesis on `a₀`, so also for
-singular forms. -/
+/-- *Quadratic Pfister forms are round* (Elman--Karpenko--Merkurjev, Corollary 9.9): every unit
+{lean}`c` represented by {lean}`TauCeti.quadraticPfister a a₀` is a similarity factor of it, that is
+$`c \cdot \rho \cong \rho`. This holds in every characteristic and with no hypothesis on {lean}`a₀`,
+so also for singular forms. -/
 theorem quadraticPfister_smul_equivalent_of_represents (a : Fin m → Kˣ) (a₀ : K) {c : Kˣ}
     (hc : (quadraticPfister a a₀).Represents (c : K)) :
     ((c : K) • quadraticPfister a a₀).Equivalent (quadraticPfister a a₀) := by
@@ -228,8 +243,8 @@ theorem quadraticPfister_smul_equivalent_of_represents (a : Fin m → Kˣ) (a₀
       exact smul_prod_neg_smul_equivalent_of_represents (fun d hd ↦ ih a hd) _ c
         ((e.some.represents_iff _).mp hc)
 
-/-- **Quadratic Pfister forms are round** (Elman--Karpenko--Merkurjev, Corollary 9.9): a unit is
-a similarity factor of `TauCeti.quadraticPfister a a₀` exactly when the form represents it. -/
+/-- *Quadratic Pfister forms are round* (Elman--Karpenko--Merkurjev, Corollary 9.9): a unit is
+a similarity factor of {lean}`TauCeti.quadraticPfister a a₀` exactly when the form represents it. -/
 @[simp]
 theorem quadraticPfister_smul_equivalent_iff (a : Fin m → Kˣ) (a₀ : K) (c : Kˣ) :
     ((c : K) • quadraticPfister a a₀).Equivalent (quadraticPfister a a₀) ↔
@@ -238,12 +253,12 @@ theorem quadraticPfister_smul_equivalent_iff (a : Fin m → Kˣ) (a₀ : K) (c :
     (represents_quadraticPfister_one a a₀) h),
     fun h ↦ quadraticPfister_smul_equivalent_of_represents a a₀ (mem_unitValueSet.mp h)⟩
 
-/-- **Isotropic quadratic Pfister forms are hyperbolic** (Elman--Karpenko--Merkurjev,
-Corollary 9.10): if `1 - 4 a₀ ≠ 0`, so that it is nonsingular, the quadratic Pfister form
-`⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, a₀]` is isotropic exactly when it is isometric to the hyperbolic form
-`QuadraticForm.dualProd K (Fin (2 ^ m) → K)`. This holds in every characteristic. The
-nonsingularity hypothesis is needed: with `2 ≠ 0`, `[1, 1 / 4] = (x + y / 2)²` is isotropic but
-not hyperbolic. -/
+/-- *Isotropic quadratic Pfister forms are hyperbolic* (Elman--Karpenko--Merkurjev, Corollary 9.10):
+if $`1 - 4 a_0 \ne 0`, so that it is nonsingular, the quadratic Pfister form
+$`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, a_0]` is isotropic exactly when it is
+isometric to the hyperbolic form {lean}`QuadraticForm.dualProd K (Fin (2 ^ m) → K)`. This holds in
+every characteristic. The nonsingularity hypothesis is needed: with $`2 \ne 0`,
+$`[1, 1 / 4] = (x + y / 2)^2` is isotropic but not hyperbolic. -/
 theorem not_anisotropic_quadraticPfister_iff_equivalent_dualProd (a : Fin m → Kˣ) {a₀ : K}
     (ha₀ : 1 - 4 * a₀ ≠ 0) :
     ¬(quadraticPfister a a₀).Anisotropic ↔

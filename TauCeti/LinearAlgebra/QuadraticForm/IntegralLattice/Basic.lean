@@ -8,17 +8,19 @@ module
 public import Mathlib.Algebra.Module.Lattice.Full
 public import TauCeti.LinearAlgebra.QuadraticForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral lattices in a quadratic space
 
-An integral lattice for a quadratic form `Q` is a full lattice on which `Q` takes values
+An integral lattice for a quadratic form $`Q` is a full lattice on which $`Q` takes values
 in the image of the base ring. When the base ring embeds into the ambient scalars, these values
-define a quadratic form on the carrier. Its polar pairing extends to the polar pairing of `Q`,
-including when two is a nonunit. The values of the integral form determine `Q` uniquely.
+define a quadratic form on the carrier. Its polar pairing extends to the polar pairing of $`Q`,
+including when two is a nonunit. The values of the integral form determine $`Q` uniquely.
 
 ## References
 
-* John Voight, *Quaternion algebras*, §§9.3, 9.7.
+* John Voight, _Quaternion algebras_, §§9.3, 9.7.
 -/
 
 public section
@@ -28,7 +30,8 @@ namespace TauCeti
 variable (R : Type*) {K V : Type*} [CommRing R] [CommRing K] [Algebra R K]
   [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- A full `R`-lattice in the ambient quadratic space on which the form takes integral values. -/
+/-- A full {lean}`R`-lattice in the ambient quadratic space on which the form takes integral values.
+-/
 @[ext]
 structure IntegralQuadraticLattice (Q : QuadraticForm K V) where
   ofCarrier ::

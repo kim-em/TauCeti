@@ -13,75 +13,93 @@ public import TauCeti.LinearAlgebra.Span.Flag
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal Bessel data
 
-Let `Q` be a quadratic form on `V` over a ring in which `2` is invertible, and write
-`B = QuadraticMap.associated Q` for the symmetric bilinear form with `B v v = Q v` (so that
-`polar Q = 2 B`). An *orthogonal Bessel datum of index `ℓ`* consists of
+Let $`Q` be a quadratic form on $`V` over a ring in which $`2` is invertible, and write $`B` =
+{name}`QuadraticMap.associated` $`Q` for the symmetric bilinear form with $`B(v, v) = Q(v)` (so that
+$`\operatorname{polar}(Q) = 2B`). An _orthogonal Bessel datum of index $`\mathcal{l}`_ consists of
 
-* vectors `e₁, …, e_ℓ` spanning the isotropic flag `⟨e₁⟩ ⊂ ⟨e₁, e₂⟩ ⊂ ⋯ ⊂ ⟨e₁, …, e_ℓ⟩`,
-* dual isotropic vectors `e₋₁, …, e₋ℓ`, with `B eᵢ eⱼ = B e₋ᵢ e₋ⱼ = 0` and `B eᵢ e₋ⱼ = δᵢⱼ`,
-* an anisotropic vector `w` of the middle space `V_ℓ = ⟨e₋ℓ, …, e₋₁, e₁, …, e_ℓ⟩^⊥`.
+* vectors $`e_1, \ldots, e_{\mathcal{l}}` spanning the isotropic flag
+  $`\langle e_1\rangle \subset \langle e_1, e_2\rangle \subset \cdots \subset \langle e_1, \ldots, e_{\mathcal{l}}\rangle`,
+* dual isotropic vectors $`e_{-1}, \ldots, e_-\mathcal{l}`, with $`B e_i e_j = B e_{-i} e_{-j} = 0`
+  and $`B e_i e_{-j} = \delta_{ij}`,
+* an anisotropic vector {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` of the middle space
+  $`V_{\ell} = \langle e_{-\ell}, \ldots, e_{-1}, e_1, \ldots, e_{\ell}\rangle^{\perp}`.
 
-These are the data from which Bessel coefficients of automorphic forms on `SO(V)` are built: the
-unipotent radical of the stabilizer of the flag carries a character read off from the adjacent
-flag coordinates and the pairing with `w`, and the Bessel subgroup is the special orthogonal group
-of the orthogonal complement of `w` in `V_ℓ`. The normalization `B eᵢ e₋ⱼ = δᵢⱼ` is that of
-the Gram matrix of Jiang–Zhang.
+These are the data from which Bessel coefficients of automorphic forms on $`\operatorname{SO}(V)`
+are built: the unipotent radical of the stabilizer of the flag carries a character read off from the
+adjacent flag coordinates and the pairing with
+{forward (full := TauCeti.OrthogonalBesselDatum.w)}`w`, and the Bessel subgroup is the special
+orthogonal group of the orthogonal complement of
+{forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` in $`V_{\mathcal{l}}`. The normalization
+$`B e_i e_{-j} = \delta_{ij}` is that of the Gram matrix of Jiang–Zhang.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalBesselDatum Q ℓ`: an orthogonal Bessel datum of index `ℓ` for `Q`.
-* `TauCeti.OrthogonalBesselDatum.middleSpace`: the middle space `V_ℓ`.
-* `TauCeti.OrthogonalBesselDatum.besselSpace`: the Bessel space `V_ℓ ∩ w^⊥`, on which the Bessel
-  subgroup acts.
-* `TauCeti.OrthogonalBesselDatum.besselSubgroup`: the Bessel subgroup, the special orthogonal
-  transformations fixing every `eᵢ`, every `e₋ᵢ` and `w`.
-* `TauCeti.OrthogonalBesselDatum.map`: transport along an isometry.
-* `TauCeti.OrthogonalBesselDatum.baseChange`: extension of scalars.
+* {forward}`TauCeti.OrthogonalBesselDatum`: an orthogonal Bessel datum of index $`\mathcal{l}` for
+  $`Q`.
+* {forward}`TauCeti.OrthogonalBesselDatum.middleSpace`: the middle space $`V_{\mathcal{l}}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselSpace`: the Bessel space $`V_{\ell} \cap w^{\perp}`,
+  on which the Bessel subgroup acts.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselSubgroup`: the Bessel subgroup, the special
+  orthogonal transformations fixing every $`e_i`, every $`e_{-i}` and
+  {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w`.
+* {forward}`TauCeti.OrthogonalBesselDatum.map`: transport along an isometry.
+* {forward}`TauCeti.OrthogonalBesselDatum.baseChange`: extension of scalars.
 
 ## Main results
 
-* `TauCeti.OrthogonalBesselDatum.linearIndependent`: the vectors `eᵢ`, `e₋ᵢ` and `w` are linearly
-  independent.
-* `TauCeti.OrthogonalBesselDatum.isCompl_span_middleSpace`: `V` is the direct sum of the span of
-  the `e±ᵢ` and the middle space `V_ℓ`.
-* `TauCeti.OrthogonalBesselDatum.nondegenerate_restrict_middleSpace`: in a regular quadratic
-  space, the middle space `V_ℓ` is regular.
-* `TauCeti.OrthogonalBesselDatum.finrank_spanFlag`,
-  `TauCeti.OrthogonalBesselDatum.finrank_middleSpace`: the subspaces `spanFlag R D.e j` of the
-  isotropic flag have the expected dimensions, and `V_ℓ` has codimension `2ℓ`.
-* `TauCeti.OrthogonalBesselDatum.nonempty_iff`: over a field of characteristic not two, a regular
-  quadratic space of dimension `d` and Witt index `r` carries a Bessel datum of index `ℓ` exactly
-  when `ℓ ≤ r` and `2ℓ + 1 ≤ d`.
-* `TauCeti.OrthogonalBesselDatum.isCompl_span_besselSpace`,
-  `TauCeti.OrthogonalBesselDatum.finrank_besselSpace`: `V` is the direct sum of the span of the
-  `e±ᵢ` and `w` and the Bessel space when `Q w` is a unit. Over an integral domain, the
-  Bessel space has codimension `2ℓ + 1` whenever the ambient module has finite rank.
-* `OrthogonalBesselDatum.formClass_eq_nsmul_hyperbolicClass_add_formClass_restrict_middleSpace`,
-  `TauCeti.OrthogonalBesselDatum.formClass_restrict_middleSpace`: the isometry classes split as
-  `V ≅ ℓ ℍ ⊥ V_ℓ` and `V_ℓ ≅ ⟨Q w⟩ ⊥ (V_ℓ ∩ w^⊥)`.
-* `TauCeti.OrthogonalBesselDatum.add_wittIndex_formClass_restrict_besselSpace_eq_iff`,
-  `TauCeti.OrthogonalBesselDatum.add_wittIndex_formClass_restrict_besselSpace_add_one_eq_iff`:
-  in a regular space of Witt index `r`, the Witt index `b` of the Bessel space satisfies
-  `ℓ + b = r` when the anisotropic part of `V` represents `Q w`, and `ℓ + b + 1 = r` otherwise.
-* `TauCeti.OrthogonalBesselDatum.exists_specialOrthogonal_apply_w_eq`: when `2ℓ + 2 ≤ d`, any
-  vector of the middle space with the same value as `w` is the image of `w` under a special
-  orthogonal transformation fixing every `eᵢ` and `e₋ᵢ`.
-* `TauCeti.OrthogonalBesselDatum.exists_specialOrthogonal_apply_w_eq_add_smul`: the normal form
-  of the anisotropic vector. If the middle space contains a hyperbolic pair `x, y`, with
-  `B x y = 1`, then such a transformation carries `w` to `y_κ = x + (κ / 2) y`, where `κ = Q w`.
-* `TauCeti.OrthogonalBesselDatum.besselSubgroupEquiv`: over a field, extension by the identity
-  identifies the special orthogonal group of the Bessel space with the Bessel subgroup.
+* {forward}`TauCeti.OrthogonalBesselDatum.linearIndependent`: the vectors $`e_i`, $`e_{-i}` and
+  {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` are linearly independent.
+* {forward}`TauCeti.OrthogonalBesselDatum.isCompl_span_middleSpace`: $`V` is the direct sum of the
+  span of the $`e_{\pm i}` and the middle space $`V_{\mathcal{l}}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.nondegenerate_restrict_middleSpace`: in a regular
+  quadratic space, the middle space $`V_{\mathcal{l}}` is regular.
+* {forward}`TauCeti.OrthogonalBesselDatum.finrank_spanFlag`,
+  {forward}`TauCeti.OrthogonalBesselDatum.finrank_middleSpace`: the subspaces
+  $`\langle e_1, \ldots, e_j\rangle` ({name}`TauCeti.spanFlag`) of the isotropic flag have the
+  expected dimensions, and $`V_{\mathcal{l}}` has codimension $`2\mathcal{l}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.nonempty_iff`: over a field of characteristic not two, a
+  regular quadratic space of dimension $`d` and Witt index $`r` carries a Bessel datum of index
+  $`\mathcal{l}` exactly when $`\mathcal{l} \le r` and $`2\mathcal{l} + 1 \le d`.
+* {forward}`TauCeti.OrthogonalBesselDatum.isCompl_span_besselSpace`,
+  {forward}`TauCeti.OrthogonalBesselDatum.finrank_besselSpace`: $`V` is the direct sum of the span
+  of the $`e_{\pm i}` and {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` and the Bessel
+  space when $`Q(w)` is a unit. Over an integral domain, the Bessel space has codimension
+  $`2\mathcal{l} + 1` whenever the ambient module has finite rank.
+* {forward (full := TauCeti.OrthogonalBesselDatum.formClass_eq_nsmul_hyperbolicClass_add_formClass_restrict_middleSpace)}`OrthogonalBesselDatum.formClass_eq_nsmul_hyperbolicClass_add_formClass_restrict_middleSpace`,
+  {forward}`TauCeti.OrthogonalBesselDatum.formClass_restrict_middleSpace`: the isometry classes
+  split as $`V \cong \mathcal{l} \mathbb{H} \bot V_{\mathcal{l}}` and
+  $`V_{\ell} \cong \langle Q(w)\rangle \perp (V_{\ell} \cap w^{\perp})`.
+* {forward}`TauCeti.OrthogonalBesselDatum.add_wittIndex_formClass_restrict_besselSpace_eq_iff`,
+  {forward}`TauCeti.OrthogonalBesselDatum.add_wittIndex_formClass_restrict_besselSpace_add_one_eq_iff`:
+  in a regular space of Witt index $`r`, the Witt index $`b` of the Bessel space satisfies
+  $`\mathcal{l} + b = r` when the anisotropic part of $`V` represents $`Q(w)`, and
+  $`\mathcal{l} + b + 1 = r` otherwise.
+* {forward}`TauCeti.OrthogonalBesselDatum.exists_specialOrthogonal_apply_w_eq`: when
+  $`2\mathcal{l} + 2 \le d`, any vector of the middle space with the same value as
+  {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` is the image of
+  {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` under a special orthogonal transformation
+  fixing every $`e_i` and $`e_{-i}`.
+* {forward}`TauCeti.OrthogonalBesselDatum.exists_specialOrthogonal_apply_w_eq_add_smul`: the normal
+  form of the anisotropic vector. If the middle space contains a hyperbolic pair $`x, y`, with
+  $`B(x, y) = 1`, then such a transformation carries
+  {forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` to $`y_{\kappa} = x + (\kappa / 2) y`,
+  where $`\kappa = Q w`.
+* {forward}`TauCeti.OrthogonalBesselDatum.besselSubgroupEquiv`: over a field, extension by the
+  identity identifies the special orthogonal group of the Bessel space with the Bessel subgroup.
 
 ## References
 
-* D. Jiang, L. Zhang, *Arthur parameters and cuspidal automorphic modules of classical groups*,
+* D. Jiang, L. Zhang, _Arthur parameters and cuspidal automorphic modules of classical groups_,
   Ann. of Math. 191 (2020), §2.1 (the basis (2.1) and Gram matrix (2.2)) and §2.4 (the normal
   form is Lemma 2.4; the Bessel subgroup (2.13)–(2.14) and its Witt index, Proposition 2.5).
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §4.
 -/
 
 public section
@@ -94,18 +112,24 @@ namespace TauCeti
 
 universe u v w
 
-/-- An *orthogonal Bessel datum of index `ℓ`* for a quadratic form `Q`. Writing
-`B = QuadraticMap.associated Q`, it consists of vectors `e₁, …, e_ℓ` (the field `e`) and
-`e₋₁, …, e₋ℓ` (the field `f`) with `B eᵢ eₖ = B e₋ᵢ e₋ₖ = 0` and `B eᵢ e₋ₖ = δᵢₖ`, and a vector
-`w` orthogonal to all of them with `Q w ≠ 0`. The isotropic flag of the datum is
-`⟨e₁⟩ ⊂ ⋯ ⊂ ⟨e₁, …, e_ℓ⟩`, whose `j`-th subspace is `TauCeti.spanFlag R D.e j`, and `w` is an
-anisotropic vector of its middle space. -/
+/-- An _orthogonal Bessel datum of index {lean}`ℓ`_ for a quadratic form {lean}`Q`. Writing $`B` =
+{name}`QuadraticMap.associated` $`Q`, it consists of vectors $`e_1, \ldots, e_{\mathcal{l}}` (the
+field {forward (full := TauCeti.OrthogonalBesselDatum.e)}`e`) and $`e_{-1}, \ldots, e_-\mathcal{l}`
+(the field {forward (full := TauCeti.OrthogonalBesselDatum.f)}`f`) with
+$`B e_i e_k = B e_{-i} e_{-k} = 0` and $`B e_i e_{-k} = \delta_{ik}`, and a vector
+{forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` orthogonal to all of them with $`Q w \ne 0`.
+The isotropic flag of the datum is
+$`\langle e_1\rangle \subset \cdots \subset \langle e_1, \ldots, e_{\mathcal{l}}\rangle`, whose
+$`j`-th subspace is the {name}`TauCeti.spanFlag` of
+{forward (full := TauCeti.OrthogonalBesselDatum.e)}`e` at $`j`, and
+{forward (full := TauCeti.OrthogonalBesselDatum.w)}`w` is an anisotropic vector of its middle space.
+-/
 @[ext]
 structure OrthogonalBesselDatum {R : Type u} {M : Type v} [CommRing R] [Invertible (2 : R)]
     [AddCommGroup M] [Module R M] (Q : QuadraticForm R M) (ℓ : ℕ) where
-  /-- The vectors `e₁, …, e_ℓ` spanning the isotropic flag. -/
+  /-- The vectors $`e_1, \ldots, e_{\mathcal{l}}` spanning the isotropic flag. -/
   e : Fin ℓ → M
-  /-- The dual isotropic vectors `e₋₁, …, e₋ℓ`. -/
+  /-- The dual isotropic vectors $`e_{-1}, \ldots, e_-\mathcal{l}`. -/
   f : Fin ℓ → M
   /-- The anisotropic vector of the middle space. -/
   w : M
@@ -152,7 +176,8 @@ theorem w_ne_zero : D.w ≠ 0 := fun h ↦ D.apply_w_ne_zero (by rw [h, map_zero
 
 /-! ### The flag and the middle space -/
 
-/-- Every subspace `⟨e₁, …, e_j⟩` of the isotropic flag of a Bessel datum is totally isotropic. -/
+/-- Every subspace $`\langle e_1, \ldots, e_j\rangle` of the isotropic flag of a Bessel datum is
+totally isotropic. -/
 theorem isTotallyIsotropic_spanFlag (j : ℕ) : Q.IsTotallyIsotropic (spanFlag R D.e j) := by
   -- Every vector of the flag is `associated Q`-orthogonal to every vector of the flag.
   have hle : spanFlag R D.e j ≤
@@ -167,8 +192,8 @@ theorem isTotallyIsotropic_spanFlag (j : ℕ) : Q.IsTotallyIsotropic (spanFlag R
   rw [← associated_eq_self_apply R]
   exact (LinearMap.BilinForm.mem_orthogonal_iff.mp (hle hx)) x hx
 
-/-- The middle space `V_ℓ` of a Bessel datum: the orthogonal complement of the span of the
-vectors `e₋ℓ, …, e₋₁, e₁, …, e_ℓ`. -/
+/-- The middle space $`V_{\mathcal{l}}` of a Bessel datum: the orthogonal complement of the span of
+the vectors $`e_-\mathcal{l}, \ldots, e_{-1}, e_1, \ldots, e_{\mathcal{l}}`. -/
 def middleSpace : Submodule R M :=
   LinearMap.BilinForm.orthogonal (associated Q) (Submodule.span R (Set.range D.e ∪ Set.range D.f))
 
@@ -181,11 +206,12 @@ theorem mem_middleSpace_iff {x : M} :
 theorem w_mem_middleSpace : D.w ∈ D.middleSpace :=
   D.mem_middleSpace_iff.mpr ⟨D.associated_e_w, D.associated_f_w⟩
 
-/-- The coordinates `v ↦ (B e₋ₖ v, B eₖ v)` dual to the vectors `eₖ` and `e₋ₖ`. -/
+/-- The coordinates $`v \mapsto (B e_{-k} v, B e_k v)` dual to the vectors $`e_k` and $`e_{-k}`. -/
 private def coords : M →ₗ[R] Fin ℓ ⊕ Fin ℓ → R :=
   LinearMap.pi (Sum.elim (fun k ↦ associated Q (D.f k)) fun k ↦ associated Q (D.e k))
 
-/-- Pairing with `e₋ₖ` and `eₖ` sends the vectors `eᵢ`, `e₋ᵢ` to the standard basis vectors. -/
+/-- Pairing with $`e_{-k}` and $`e_k` sends the vectors $`e_i`, $`e_{-i}` to the standard basis
+vectors. -/
 private theorem linearIndependent_coords_comp :
     LinearIndependent R (D.coords ∘ Sum.elim D.e D.f) := by
   classical
@@ -193,7 +219,7 @@ private theorem linearIndependent_coords_comp :
   funext i k
   rcases i with i | i <;> rcases k with k | k <;> simp [coords, Pi.single_apply, eq_comm]
 
-/-- The vectors `eᵢ` and `e₋ᵢ` of a Bessel datum are linearly independent. -/
+/-- The vectors $`e_i` and $`e_{-i}` of a Bessel datum are linearly independent. -/
 theorem linearIndependent_e_f : LinearIndependent R (Sum.elim D.e D.f) :=
   D.linearIndependent_coords_comp.of_comp
 
@@ -203,14 +229,16 @@ theorem linearIndependent_e : LinearIndependent R D.e :=
 theorem linearIndependent_f : LinearIndependent R D.f :=
   D.linearIndependent_e_f.comp _ Sum.inr_injective
 
-/-- The vectors `e₋ℓ, …, e₋₁, e₁, …, e_ℓ` of a Bessel datum span a space of dimension `2ℓ`. -/
+/-- The vectors $`e_-\mathcal{l}, \ldots, e_{-1}, e_1, \ldots, e_{\mathcal{l}}` of a Bessel datum
+span a space of dimension $`2\mathcal{l}`. -/
 theorem finrank_span_e_f [Nontrivial R] :
     finrank R (Submodule.span R (Set.range D.e ∪ Set.range D.f)) = 2 * ℓ := by
   rw [← Set.Sum.elim_range, finrank_span_eq_card D.linearIndependent_e_f]
   simp [two_mul]
 
-/-- The span of the vectors `e₋ℓ, …, e₋₁, e₁, …, e_ℓ` of a Bessel datum and its middle space are
-complementary: `V = ⟨e₋ℓ, …, e_ℓ⟩ ⊕ V_ℓ`. -/
+/-- The span of the vectors $`e_-\mathcal{l}, \ldots, e_{-1}, e_1, \ldots, e_{\mathcal{l}}` of a
+Bessel datum and its middle space are complementary:
+$`V = \langle e_-\mathcal{l}, \ldots, e_{\mathcal{l}}\rangle \oplus V_{\mathcal{l}}`. -/
 theorem isCompl_span_middleSpace :
     IsCompl (Submodule.span R (Set.range D.e ∪ Set.range D.f)) D.middleSpace := by
   classical
@@ -231,22 +259,23 @@ theorem nondegenerate_restrict_middleSpace (hQ : Q.Nondegenerate) :
   exact LinearMap.BilinForm.nondegenerate_restrict_orthogonal_of_sup_eq_top
     (QuadraticForm.associated_isSymm R Q).isRefl hQ.2 D.isCompl_span_middleSpace.sup_eq_top
 
-/-- The middle space is also the orthogonal complement of the `e±ᵢ` for the polar form
-`polar Q = 2 B`, since `2` is invertible. -/
+/-- The middle space is also the orthogonal complement of the $`e_{\pm i}` for the polar form
+$`\operatorname{polar}(Q) = 2B`, since $`2` is invertible. -/
 theorem middleSpace_eq_orthogonal_polarBilin :
     D.middleSpace = LinearMap.BilinForm.orthogonal Q.polarBilin
       (Submodule.span R (Set.range D.e ∪ Set.range D.f)) := by
   rw [middleSpace, orthogonal_associated_eq_orthogonal_polarBilin]
 
-/-- The *Bessel space* `V_ℓ ∩ w^⊥` of a Bessel datum: the orthogonal complement of the vectors
-`e₋ℓ, …, e₋₁, e₁, …, e_ℓ` and `w`. Over a field, in finite dimension, its special orthogonal
-group is the Bessel subgroup of the datum (`besselSubgroupEquiv`). -/
+/-- The _Bessel space_ $`V_{\ell} \cap w^{\perp}` of a Bessel datum: the orthogonal complement of
+the vectors $`e_-\mathcal{l}, \ldots, e_{-1}, e_1, \ldots, e_{\mathcal{l}}` and {name}`w`. Over a
+field, in finite dimension, its special orthogonal group is the Bessel subgroup of the datum
+({forward}`besselSubgroupEquiv`). -/
 def besselSpace : Submodule R M :=
   LinearMap.BilinForm.orthogonal (associated Q)
     (Submodule.span R (Set.range D.e ∪ Set.range D.f ∪ {D.w}))
 
 /-- A vector lies in the Bessel space exactly when it lies in the middle space and is orthogonal
-to `w`. -/
+to {name}`w`. -/
 @[simp]
 theorem mem_besselSpace_iff {x : M} :
     x ∈ D.besselSpace ↔ x ∈ D.middleSpace ∧ associated Q D.w x = 0 := by
@@ -258,15 +287,15 @@ theorem mem_besselSpace_iff {x : M} :
 theorem besselSpace_le_middleSpace : D.besselSpace ≤ D.middleSpace :=
   fun _ hx ↦ (D.mem_besselSpace_iff.mp hx).1
 
-/-- The Bessel space is also the orthogonal complement of the `e±ᵢ` and `w` for the polar form
-`polar Q = 2 B`, since `2` is invertible. -/
+/-- The Bessel space is also the orthogonal complement of the $`e_{\pm i}` and {name}`w` for the
+polar form $`\operatorname{polar}(Q) = 2B`, since $`2` is invertible. -/
 theorem besselSpace_eq_orthogonal_polarBilin :
     D.besselSpace = LinearMap.BilinForm.orthogonal Q.polarBilin
       (Submodule.span R (Set.range D.e ∪ Set.range D.f ∪ {D.w})) := by
   rw [besselSpace, orthogonal_associated_eq_orthogonal_polarBilin]
 
-/-- The span of the vectors `e₋ℓ, …, e₋₁, e₁, …, e_ℓ` and `w` of a Bessel datum and its Bessel
-space are complementary when `Q w` is a unit. -/
+/-- The span of the vectors $`e_-\mathcal{l}, \ldots, e_{-1}, e_1, \ldots, e_{\mathcal{l}}` and
+{name}`w` of a Bessel datum and its Bessel space are complementary when $`Q(w)` is a unit. -/
 theorem isCompl_span_besselSpace (hw : IsUnit (Q D.w)) :
     IsCompl (Submodule.span R (Set.range D.e ∪ Set.range D.f ∪ {D.w})) D.besselSpace := by
   classical
@@ -285,7 +314,7 @@ theorem isCompl_span_besselSpace (hw : IsUnit (Q D.w)) :
   ext x
   simp [Submodule.mem_iInf, Sum.forall, and_comm]
 
-/-- The Bessel space in a regular quadratic space is regular when `Q w` is a non-zero-divisor. -/
+/-- The Bessel space in a regular quadratic space is regular when $`Q(w)` is a non-zero-divisor. -/
 theorem nondegenerate_restrict_besselSpace (hQ : Q.Nondegenerate) (hw : IsRegular (Q D.w)) :
     (Q.restrict D.besselSpace).Nondegenerate := by
   rw [← nondegenerate_associated_iff] at hQ ⊢
@@ -303,8 +332,8 @@ theorem nondegenerate_restrict_besselSpace (hQ : Q.Nondegenerate) (hw : IsRegula
   have h := LinearMap.BilinForm.mem_orthogonal_iff.mp hxo _ hy
   simpa [hxe, hxf, hxw] using h
 
-/-- The Bessel space of a Bessel datum of index `ℓ` over an integral domain has codimension
-`2ℓ + 1` when the ambient module has finite rank. -/
+/-- The Bessel space of a Bessel datum of index {lean}`ℓ` over an integral domain has codimension
+$`2\mathcal{l} + 1` when the ambient module has finite rank. -/
 theorem finrank_besselSpace [IsDomain R] (hM : Module.rank R M < Cardinal.aleph0) :
     finrank R D.besselSpace + (2 * ℓ + 1) = finrank R M := by
   -- The Bessel space is the kernel of the pairing with the `e∓ₖ` and `w`, whose range has rank
@@ -344,7 +373,7 @@ theorem finrank_besselSpace [IsDomain R] (hM : Module.rank R M < Cardinal.aleph0
 
 /-! ### Transport along isometries -/
 
-/-- An isometry carries a Bessel datum of index `ℓ` to a Bessel datum of index `ℓ`. -/
+/-- An isometry carries a Bessel datum of index {lean}`ℓ` to a Bessel datum of index {lean}`ℓ`. -/
 def map {Q' : QuadraticForm R N} (φ : Q →qᵢ Q') : OrthogonalBesselDatum Q' ℓ where
   e i := φ (D.e i)
   f i := φ (D.f i)
@@ -382,9 +411,9 @@ theorem spanFlag_map_e {Q' : QuadraticForm R N} (φ : Q →qᵢ Q') (j : ℕ) :
 
 /-! ### Extension of scalars -/
 
-/-- Extending scalars along a faithful algebra carries a Bessel datum of index `ℓ` for `Q` to a
-Bessel datum of index `ℓ` for the base change of `Q`, with vectors `1 ⊗ₜ eᵢ`, `1 ⊗ₜ e₋ᵢ` and
-`1 ⊗ₜ w`. -/
+/-- Extending scalars along a faithful algebra carries a Bessel datum of index {lean}`ℓ` for
+{lean}`Q` to a Bessel datum of index {lean}`ℓ` for the base change of {lean}`Q`, with vectors
+$`1 \otimes e_i`, $`1 \otimes e_{-i}` and $`1 \otimes w`. -/
 noncomputable def baseChange (A : Type*) [CommRing A] [Algebra R A] [Invertible (2 : A)]
     [FaithfulSMul R A] : OrthogonalBesselDatum (Q.baseChange A) ℓ where
   e i := 1 ⊗ₜ D.e i
@@ -430,7 +459,7 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {ℓ : ℕ} (D : OrthogonalBesselDatum Q ℓ)
 
-/-- The vectors `eᵢ`, `e₋ᵢ` and `w` of a Bessel datum are linearly independent. -/
+/-- The vectors $`e_i`, $`e_{-i}` and {name}`w` of a Bessel datum are linearly independent. -/
 theorem linearIndependent :
     LinearIndependent K (Sum.elim (Sum.elim D.e D.f) fun _ : Unit ↦ D.w) := by
   -- `w` is a nonzero vector of the middle space, which meets the span of the `e±ᵢ` trivially.
@@ -440,7 +469,8 @@ theorem linearIndependent :
   rintro _ ⟨_, rfl⟩
   exact D.w_mem_middleSpace
 
-/-- The `j`-th subspace `⟨e₁, …, e_j⟩` of the isotropic flag has dimension `j` for `j ≤ ℓ`. -/
+/-- The {lean}`j`-th subspace $`\langle e_1, \ldots, e_j\rangle` of the isotropic flag has dimension
+{lean}`j` for $`j \le \mathcal{l}`. -/
 theorem finrank_spanFlag {j : ℕ} (hj : j ≤ ℓ) : finrank K (spanFlag K D.e j) = j := by
   classical
   rw [spanFlag_def, Set.image_eq_range]
@@ -455,11 +485,11 @@ theorem le_wittIndex [FiniteDimensional K V] (hQ : Q.Nondegenerate) :
   D.finrank_spanFlag le_rfl ▸ (D.isTotallyIsotropic_spanFlag ℓ).finrank_le_wittIndex hQ
 
 include D in
-/-- A Bessel datum of index `ℓ` lives in a space of dimension at least `2ℓ + 1`. -/
+/-- A Bessel datum of index {lean}`ℓ` lives in a space of dimension at least $`2\mathcal{l} + 1`. -/
 theorem two_mul_add_one_le_finrank [FiniteDimensional K V] : 2 * ℓ + 1 ≤ finrank K V := by
   simpa [two_mul] using D.linearIndependent.fintype_card_le_finrank
 
-/-- The middle space of a Bessel datum of index `ℓ` has codimension `2ℓ`. -/
+/-- The middle space of a Bessel datum of index {lean}`ℓ` has codimension $`2\mathcal{l}`. -/
 theorem finrank_middleSpace [FiniteDimensional K V] :
     finrank K D.middleSpace + 2 * ℓ = finrank K V := by
   rw [← D.finrank_span_e_f, add_comm,
@@ -473,8 +503,9 @@ section Existence
 
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 
-/-- Adjoin a hyperbolic pair `(x, y)`, normalized by `associated Q x y = 1`, to a Bessel datum all
-of whose vectors are orthogonal to `x` and `y`, as the new first pair `(e₁, e₋₁)`. -/
+/-- Adjoin a hyperbolic pair $`(x, y)`, normalized by {lean}`associated Q x y = 1`, to a Bessel
+datum all of whose vectors are orthogonal to {lean}`x` and {lean}`y`, as the new first pair
+$`(e_1, e_{-1})`. -/
 private def cons {V : Type v} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} {ℓ : ℕ}
     (D : OrthogonalBesselDatum Q ℓ) {x y : V} (hx : Q x = 0) (hy : Q y = 0)
     (hxy : associated Q x y = 1)
@@ -506,7 +537,8 @@ private def cons {V : Type v} [AddCommGroup V] [Module K V] {Q : QuadraticForm K
       refine Fin.cases ?_ (fun i ↦ ?_) i <;> simp [hw.2]
     apply_w_ne_zero := D.apply_w_ne_zero }
 
-/-- The converse direction of `nonempty_iff`, by splitting off hyperbolic planes one at a time. -/
+/-- The converse direction of {forward}`nonempty_iff`, by splitting off hyperbolic planes one at a
+time. -/
 private theorem nonempty_of_le : ∀ (ℓ : ℕ) {V : Type v} [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate),
     ℓ ≤ RegularFormClass.wittIndex (formClass Q hQ) → 2 * ℓ + 1 ≤ finrank K V →
@@ -543,9 +575,9 @@ private theorem nonempty_of_le : ∀ (ℓ : ℕ) {V : Type v} [AddCommGroup V] [
     rintro _ ((⟨i, rfl⟩ | ⟨i, rfl⟩) | rfl) <;>
       simp only [map_e, map_f, map_w, subtypeIsometry_apply] <;> exact hUxy _
 
-/-- **Existence of Bessel data.** Over a field in which `2` is invertible, a regular quadratic
-space of dimension `d` and Witt index `r` carries an orthogonal Bessel datum of index `ℓ` exactly
-when `ℓ ≤ r` and `2ℓ + 1 ≤ d`. -/
+/-- *Existence of Bessel data.* Over a field in which $`2` is invertible, a regular quadratic space
+of dimension $`d` and Witt index $`r` carries an orthogonal Bessel datum of index {lean}`ℓ` exactly
+when $`\mathcal{l} \le r` and $`2\mathcal{l} + 1 \le d`. -/
 theorem nonempty_iff {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     {Q : QuadraticForm K V} (hQ : Q.Nondegenerate) {ℓ : ℕ} :
     Nonempty (OrthogonalBesselDatum Q ℓ) ↔
@@ -565,8 +597,8 @@ variable {K : Type u} {V : Type v} [Field K] [Invertible (2 : K)] [AddCommGroup 
   [FiniteDimensional K V] {Q : QuadraticForm K V} {ℓ : ℕ} (D : OrthogonalBesselDatum Q ℓ)
   (hQ : Q.Nondegenerate)
 
-/-- A Bessel datum of index `ℓ` splits `ℓ` hyperbolic planes off a regular space:
-`V ≅ ℓ ℍ ⊥ V_ℓ`. -/
+/-- A Bessel datum of index {lean}`ℓ` splits {lean}`ℓ` hyperbolic planes off a regular space:
+$`V \cong \mathcal{l} \mathbb{H} \bot V_{\mathcal{l}}`. -/
 theorem formClass_eq_nsmul_hyperbolicClass_add_formClass_restrict_middleSpace :
     formClass Q hQ = ℓ • hyperbolicClass K +
       formClass (Q.restrict D.middleSpace) (D.nondegenerate_restrict_middleSpace hQ) := by
@@ -594,8 +626,9 @@ theorem formClass_eq_nsmul_hyperbolicClass_add_formClass_restrict_middleSpace :
   rw [(formClass_eq_iff _ _ _ (hQ.nondegenerate_restrict_orthogonal hS)).mpr hmid, ← hSclass,
     QuadraticForm.formClass_restrict_add_formClass_restrict_orthogonal]
 
-/-- The anisotropic vector `w` splits its line off the middle space: `V_ℓ ≅ ⟨Q w⟩ ⊥ (V_ℓ ∩ w^⊥)`,
-where `V_ℓ ∩ w^⊥` is the Bessel space. -/
+/-- The anisotropic vector {name}`w` splits its line off the middle space:
+$`V_{\ell} \cong \langle Q(w)\rangle \perp (V_{\ell} \cap w^{\perp})`, where
+$`V_{\ell} \cap w^{\perp}` is the Bessel space. -/
 theorem formClass_restrict_middleSpace :
     formClass (Q.restrict D.middleSpace) (D.nondegenerate_restrict_middleSpace hQ) =
       Quotient.mk (regularFormSetoid K) ⟨1, fun _ => Units.mk0 (Q D.w) D.apply_w_ne_zero⟩ +
@@ -624,8 +657,8 @@ theorem formClass_restrict_middleSpace :
     obtain ⟨hxM, hxw⟩ := D.mem_besselSpace_iff.mp hx
     exact ⟨⟨x, hxM⟩, (key _).mpr hxw, rfl⟩
 
-/-- The middle space of a Bessel datum of index `ℓ` has Witt index `r - ℓ`, where `r` is the Witt
-index of the ambient regular space. -/
+/-- The middle space of a Bessel datum of index {lean}`ℓ` has Witt index $`r - \mathcal{l}`, where
+$`r` is the Witt index of the ambient regular space. -/
 theorem add_wittIndex_formClass_restrict_middleSpace :
     ℓ + wittIndex (formClass (Q.restrict D.middleSpace) (D.nondegenerate_restrict_middleSpace hQ)) =
       wittIndex (formClass Q hQ) := by
@@ -641,9 +674,10 @@ theorem anisotropicPart_formClass_restrict_middleSpace :
   rw [D.formClass_eq_nsmul_hyperbolicClass_add_formClass_restrict_middleSpace hQ,
     anisotropicPart_nsmul_hyperbolicClass_add]
 
-/-- **Witt index of the Bessel space**, first case. For a Bessel datum of index `ℓ` in a regular
-space of Witt index `r` and anisotropic part `V_an`, the Bessel space `V_ℓ ∩ w^⊥` has Witt index
-`r - ℓ` exactly when `V_an` contains the line `⟨Q w⟩`, that is, represents `Q w`. -/
+/-- *Witt index of the Bessel space*, first case. For a Bessel datum of index {lean}`ℓ` in a regular
+space of Witt index $`r` and anisotropic part $`V_{\mathrm{an}}`, the Bessel space
+$`V_{\ell} \cap w^{\perp}` has Witt index $`r - \mathcal{l}` exactly when $`V_{\mathrm{an}}`
+contains the line $`\langle Q w\rangle`, that is, represents $`Q(w)`. -/
 theorem add_wittIndex_formClass_restrict_besselSpace_eq_iff :
     ℓ + wittIndex
         (formClass (Q.restrict D.besselSpace) (D.nondegenerate_restrict_besselSpace hQ
@@ -656,9 +690,11 @@ theorem add_wittIndex_formClass_restrict_besselSpace_eq_iff :
     ← D.anisotropicPart_formClass_restrict_middleSpace hQ, D.formClass_restrict_middleSpace hQ,
     Nat.add_left_cancel_iff, eq_comm, wittIndex_mk_rankOne_add_eq_wittIndex_iff]
 
-/-- **Witt index of the Bessel space**, second case. For a Bessel datum of index `ℓ` in a regular
-space of Witt index `r` and anisotropic part `V_an`, the Witt index `b` of the Bessel space
-`V_ℓ ∩ w^⊥` satisfies `ℓ + b + 1 = r` exactly when `V_an` does not represent `Q w`. -/
+/-- *Witt index of the Bessel space*, second case. For a Bessel datum of index {lean}`ℓ` in a
+regular space of Witt index $`r` and anisotropic part $`V_{\mathrm{an}}`, the Witt index $`b` of the
+Bessel space $`V_{\ell} \cap w^{\perp}` satisfies $`\mathcal{l} + b + 1 = r` exactly when
+$`V_{\mathrm{an}}` does not represent $`Q(w)`.
+-/
 theorem add_wittIndex_formClass_restrict_besselSpace_add_one_eq_iff :
     ℓ + wittIndex
         (formClass (Q.restrict D.besselSpace) (D.nondegenerate_restrict_besselSpace hQ
@@ -685,7 +721,7 @@ section NormalForm
 variable {K : Type u} {V : Type v} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {ℓ : ℕ} (D : OrthogonalBesselDatum Q ℓ)
 
-/-- The vectors `eᵢ` and `e₋ᵢ` of a Bessel datum are orthogonal to its middle space. -/
+/-- The vectors $`e_i` and $`e_{-i}` of a Bessel datum are orthogonal to its middle space. -/
 private theorem mem_orthogonal_middleSpace {v : V} (hv : v ∈ Set.range D.e ∪ Set.range D.f) :
     v ∈ LinearMap.BilinForm.orthogonal Q.polarBilin D.middleSpace := fun u hu ↦ by
   have h : associated Q v u = 0 := by
@@ -693,10 +729,11 @@ private theorem mem_orthogonal_middleSpace {v : V} (hv : v ∈ Set.range D.e ∪
     exacts [(D.mem_middleSpace_iff.mp hu).1 i, (D.mem_middleSpace_iff.mp hu).2 i]
   rw [polarBilin_apply_apply, polar_comm, polar_eq_two_nsmul_associated, h, smul_zero]
 
-/-- **Transitivity on anisotropic vectors of the middle space.** If the middle space of a Bessel
-datum in a regular space of dimension `d ≥ 2ℓ + 2` contains a vector `w'` with `Q w' = Q w`, then
-a special orthogonal transformation fixing every `eᵢ` and `e₋ᵢ` carries `w` to `w'`. In particular
-it fixes the isotropic flag and carries the datum to the one with anisotropic vector `w'`. -/
+/-- *Transitivity on anisotropic vectors of the middle space.* If the middle space of a Bessel datum
+in a regular space of dimension $`d \ge 2\mathcal{l} + 2` contains a vector {lean}`w'` with
+$`Q(w') = Q(w)`, then a special orthogonal transformation fixing every $`e_i` and $`e_{-i}` carries
+{name}`w` to {lean}`w'`. In particular it fixes the isotropic flag and carries the datum to the one
+with anisotropic vector {lean}`w'`. -/
 theorem exists_specialOrthogonal_apply_w_eq (hQ : Q.Nondegenerate)
     (hd : 2 * ℓ + 2 ≤ finrank K V) {w' : V} (hw' : w' ∈ D.middleSpace) (hQw' : Q w' = Q D.w) :
     ∃ g : QuadraticMap.specialOrthogonalGroup Q, (∀ i, (g : V ≃ₗ[K] V) (D.e i) = D.e i) ∧
@@ -708,12 +745,13 @@ theorem exists_specialOrthogonal_apply_w_eq (hQ : Q.Nondegenerate)
   exact ⟨g, fun i ↦ hg _ (D.mem_orthogonal_middleSpace (.inl ⟨i, rfl⟩)),
     fun i ↦ hg _ (D.mem_orthogonal_middleSpace (.inr ⟨i, rfl⟩)), hgw⟩
 
-/-- **Normal form of the anisotropic vector** (Jiang–Zhang, Lemma 2.4). Let `x, y` be a hyperbolic
-pair in the middle space of a Bessel datum, normalized by `B x y = 1`, and let `κ = Q w`. Then a
-special orthogonal transformation fixing every `eᵢ` and `e₋ᵢ` carries `w` to `y_κ = x + (κ / 2) y`,
-the vector of the hyperbolic plane `⟨x, y⟩` with `Q y_κ = κ`. No square root of `κ` is needed, and
-the ambient space need be neither regular nor finite-dimensional. When `ℓ` equals the Witt index
-of a regular space the middle space is anisotropic, so it contains no such pair. -/
+/-- *Normal form of the anisotropic vector* (Jiang–Zhang, Lemma 2.4). Let $`x, y` be a hyperbolic
+pair in the middle space of a Bessel datum, normalized by $`B(x, y) = 1`, and let $`\kappa = Q w`.
+Then a special orthogonal transformation fixing every $`e_i` and $`e_{-i}` carries {name}`w` to
+$`y_{\kappa} = x + (\kappa / 2) y`, the vector of the hyperbolic plane $`\langle x, y\rangle` with
+$`Q y_{\kappa} = \kappa`. No square root of $`\kappa` is needed, and the ambient space need be
+neither regular nor finite-dimensional. When {lean}`ℓ` equals the Witt index of a regular space the
+middle space is anisotropic, so it contains no such pair. -/
 theorem exists_specialOrthogonal_apply_w_eq_add_smul {x y : V}
     (hx : x ∈ D.middleSpace) (hy : y ∈ D.middleSpace) (hQx : Q x = 0) (hQy : Q y = 0)
     (hxy : associated Q x y = 1) :
@@ -750,11 +788,11 @@ variable {R : Type u} {M : Type v} {N : Type w} [CommRing R] [Invertible (2 : R)
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {Q : QuadraticForm R M} {ℓ : ℕ} (D : OrthogonalBesselDatum Q ℓ)
 
-/-- The *Bessel subgroup* of a Bessel datum: the special orthogonal transformations fixing every
-`eᵢ`, every `e₋ᵢ` and `w`. In particular it fixes the isotropic flag pointwise. Fixing the dual
-vectors `e₋ᵢ` as well, not only the `eᵢ` and `w`, is what makes it, over a field, the special
-orthogonal group of the Bessel space `V_ℓ ∩ w^⊥` extended by the identity
-(`besselSubgroupEquiv`). -/
+/-- The _Bessel subgroup_ of a Bessel datum: the special orthogonal transformations fixing every
+$`e_i`, every $`e_{-i}` and {name}`w`. In particular it fixes the isotropic flag pointwise. Fixing
+the dual vectors $`e_{-i}` as well, not only the $`e_i` and {name}`w`, is what makes it, over a
+field, the special orthogonal group of the Bessel space $`V_{\ell} \cap w^{\perp}` extended by the
+identity ({forward}`besselSubgroupEquiv`). -/
 noncomputable def besselSubgroup : Subgroup (specialOrthogonalGroup Q) :=
   fixingSubgroup (specialOrthogonalGroup Q) (Set.range D.e ∪ Set.range D.f ∪ {D.w})
 
@@ -765,7 +803,7 @@ theorem mem_besselSubgroup_iff {g : specialOrthogonalGroup Q} :
   simp only [besselSubgroup, mem_fixingSubgroup_iff, Set.forall_mem_union, Set.forall_mem_range,
     Set.mem_singleton_iff, forall_eq, Subgroup.smul_def, LinearEquiv.smul_def, and_assoc]
 
-/-- An element of the Bessel subgroup fixes the span of the `e±ᵢ` and `w` pointwise. -/
+/-- An element of the Bessel subgroup fixes the span of the $`e_{\pm i}` and {name}`w` pointwise. -/
 theorem apply_eq_self_of_mem_besselSubgroup {g : specialOrthogonalGroup Q}
     (hg : g ∈ D.besselSubgroup) {x : M}
     (hx : x ∈ Submodule.span R (Set.range D.e ∪ Set.range D.f ∪ {D.w})) :
@@ -775,7 +813,7 @@ theorem apply_eq_self_of_mem_besselSubgroup {g : specialOrthogonalGroup Q}
   rintro _ ((⟨i, rfl⟩ | ⟨i, rfl⟩) | rfl)
   exacts [he i, hf i, hw]
 
-/-- The Bessel subgroup is the pointwise fixer of the span of the `e±ᵢ` and `w`. -/
+/-- The Bessel subgroup is the pointwise fixer of the span of the $`e_{\pm i}` and {name}`w`. -/
 theorem besselSubgroup_eq_fixingSubgroup_span :
     D.besselSubgroup = fixingSubgroup (specialOrthogonalGroup Q)
       (Submodule.span R (Set.range D.e ∪ Set.range D.f ∪ {D.w}) : Set M) := by
@@ -784,8 +822,8 @@ theorem besselSubgroup_eq_fixingSubgroup_span :
   refine ⟨fun hg x hx ↦ D.apply_eq_self_of_mem_besselSubgroup hg hx, fun hg ↦ ?_⟩
   exact mem_fixingSubgroup_iff _ |>.mpr fun x hx ↦ hg x (Submodule.subset_span hx)
 
-/-- Transporting a Bessel datum along an isometric equivalence `φ` transports its Bessel subgroup
-by conjugation with `φ`. -/
+/-- Transporting a Bessel datum along an isometric equivalence {lean}`φ` transports its Bessel
+subgroup by conjugation with {lean}`φ`. -/
 theorem besselSubgroup_map_isometryEquiv {Q' : QuadraticForm R N} (φ : Q.IsometryEquiv Q') :
     (D.map φ.toIsometry).besselSubgroup =
       D.besselSubgroup.map φ.specialOrthogonalGroupCongr.toMonoidHom := by
@@ -798,8 +836,10 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {Q : QuadraticForm K V} {ℓ : ℕ} (D : OrthogonalBesselDatum Q ℓ)
 
-/-- **The Bessel subgroup is the special orthogonal group of the Bessel space.** Extension by the
-identity of the span of the `e±ᵢ` and `w` identifies `SO(V_ℓ ∩ w^⊥)` with the Bessel subgroup. -/
+/-- *The Bessel subgroup is the special orthogonal group of the Bessel space.* Extension by the
+identity of the span of the $`e_{\pm i}` and {name}`w` identifies
+$`\operatorname{SO}(V_{\ell} \cap w^{\perp})` with the Bessel subgroup.
+-/
 noncomputable def besselSubgroupEquiv :
     specialOrthogonalGroup (Q.restrict D.besselSpace) ≃* D.besselSubgroup :=
   (QuadraticMap.specialOrthogonalGroupEquivFixingSubgroup
@@ -811,8 +851,8 @@ noncomputable def besselSubgroupEquiv :
     D.besselSpace_eq_orthogonal_polarBilin.ge).trans
     (MulEquiv.subgroupCongr D.besselSubgroup_eq_fixingSubgroup_span.symm)
 
-/-- The element of the Bessel subgroup attached to `g ∈ SO(V_ℓ ∩ w^⊥)` acts as `g` on the Bessel
-space. -/
+/-- The element of the Bessel subgroup attached to
+$`g \in \operatorname{SO}(V_{\ell} \cap w^{\perp})` acts as {lean}`g` on the Bessel space. -/
 @[simp]
 theorem besselSubgroupEquiv_apply_coe (g : specialOrthogonalGroup (Q.restrict D.besselSpace))
     (u : D.besselSpace) :
@@ -820,8 +860,8 @@ theorem besselSubgroupEquiv_apply_coe (g : specialOrthogonalGroup (Q.restrict D.
       ((g : D.besselSpace ≃ₗ[K] D.besselSpace) u : V) := by
   simp [besselSubgroupEquiv]
 
-/-- The element of `SO(V_ℓ ∩ w^⊥)` attached to an element `g` of the Bessel subgroup is the
-restriction of `g` to the Bessel space. -/
+/-- The element of $`\operatorname{SO}(V_{\ell} \cap w^{\perp})` attached to an element {lean}`g` of
+the Bessel subgroup is the restriction of {lean}`g` to the Bessel space. -/
 @[simp]
 theorem coe_besselSubgroupEquiv_symm_apply (g : D.besselSubgroup) (u : D.besselSpace) :
     ((D.besselSubgroupEquiv.symm g : D.besselSpace ≃ₗ[K] D.besselSpace) u : V) =

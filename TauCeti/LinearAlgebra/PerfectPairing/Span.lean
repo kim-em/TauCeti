@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
+set_option doc.verso true
+
 /-!
 # Pairings between cyclic spans
 

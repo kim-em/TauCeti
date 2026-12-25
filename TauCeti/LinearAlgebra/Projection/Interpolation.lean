@@ -10,32 +10,36 @@ import TauCeti.LinearAlgebra.Projection
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear map fixing one summand and rescaling the other
 
-For complementary submodules `p` and `q` of a module `V` and a scalar `s`, the map
-`Submodule.interpolationMap p q hpq s` fixes `p` and multiplies `q` by `s`. As `s` runs from `0` to
-`1` it interpolates between the projection onto `p` along `q` and the identity, and for `s` a unit
-it is invertible. It is used to interpolate between two hyperplanes `p` and `ker f₁` along a
-line `q = K ∙ r` complementary to `p` (`Submodule.map_ker_interpolationMap`): the image of `ker f₁`
-is the kernel of an explicit linear combination of `f₁` and a linear form `f₀` with kernel `p`.
+For complementary submodules $`p` and $`q` of a module $`V` and a scalar $`s`, the map
+{forward}`Submodule.interpolationMap` (applied to $`p`, $`q`, a complementarity proof hpq and $`s`)
+fixes $`p` and multiplies $`q` by $`s`. As $`s` runs from $`0` to $`1` it interpolates between the
+projection onto $`p` along $`q` and the identity, and for $`s` a unit it is invertible. It is used
+to interpolate between two hyperplanes $`p` and $`\ker f_1` along a line $`q = K \cdot r`
+complementary to $`p` ({forward}`Submodule.map_ker_interpolationMap`): the image of $`\ker f_1` is
+the kernel of an explicit linear combination of $`f_1` and a linear form $`f_0` with kernel $`p`.
 
 ## Main definitions
 
-* `Submodule.interpolationMap`: the linear map fixing `p` and multiplying `q` by `s`.
+* {forward}`Submodule.interpolationMap`: the linear map fixing $`p` and multiplying $`q` by $`s`.
 
 ## Main results
 
-* `Submodule.interpolationMap_apply_left`, `Submodule.interpolationMap_apply_right`: the action on
-  the two summands.
-* `Submodule.interpolationMap_zero`, `Submodule.interpolationMap_one`: at `s = 0` the map is the
-  projection onto `p` along `q`, and at `s = 1` it is the identity.
-* `Submodule.interpolationMap_comp`: the maps compose by multiplying the scalars.
-* `Submodule.interpolationMap_bijective`: the map is bijective when `s` is a unit.
-* `Submodule.map_ker_interpolationMap`: for `V = p ⊕ K ∙ r`, a linear form `f₀` with kernel `p`
-  and a linear form `f₁` with `f₁ r ≠ 0`, the image of `ker f₁` is the kernel of
-  `((1 - s) f₁(r)) f₀ + (s f₀(r)) f₁`.
+* {forward}`Submodule.interpolationMap_apply_left`,
+  {forward}`Submodule.interpolationMap_apply_right`: the action on the two summands.
+* {forward}`Submodule.interpolationMap_zero`, {forward}`Submodule.interpolationMap_one`: at $`s = 0`
+  the map is the projection onto $`p` along $`q`, and at $`s = 1` it is the identity.
+* {forward}`Submodule.interpolationMap_comp`: the maps compose by multiplying the scalars.
+* {forward}`Submodule.interpolationMap_bijective`: the map is bijective when $`s` is a unit.
+* {forward}`Submodule.map_ker_interpolationMap`: for $`V = p \oplus K \cdot r`, a linear form $`f_0`
+  with kernel $`p` and a linear form $`f_1` with $`f_1 r \ne 0`, the image of $`\ker f_1` is the
+  kernel of $`((1 - s) f_1(r)) f_0 + (s f_0(r)) f_1`.
 -/
 
 public section
@@ -49,8 +53,9 @@ section CommRing
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] {p q : Submodule R V}
 
 variable (p q) in
-/-- For complementary submodules `p` and `q`, the linear map `v ↦ v - (1 - s) π v`, where `π` is
-the projection onto `q` along `p`. It fixes `p` and multiplies `q` by `s`. -/
+/-- For complementary submodules {lean}`p` and {lean}`q`, the linear map
+$`v \mapsto v - (1 - s) \pi v`, where $`\pi` is the projection onto {lean}`q` along {lean}`p`. It
+fixes {lean}`p` and multiplies {lean}`q` by {lean}`s`. -/
 def interpolationMap (hpq : IsCompl p q) (s : R) : V →ₗ[R] V :=
   LinearMap.id - (1 - s) • q.projection p hpq.symm
 
@@ -67,19 +72,19 @@ theorem interpolationMap_apply_of_mem_right (hpq : IsCompl p q) (s : R) {v : V} 
   rw [interpolationMap_apply, q.projection_apply_of_mem_left hpq.symm hv]
   module
 
-/-- The interpolation map fixes `p`. -/
+/-- The interpolation map fixes {lean}`p`. -/
 @[simp]
 theorem interpolationMap_apply_left (hpq : IsCompl p q) (s : R) (v : p) :
     p.interpolationMap q hpq s v = v :=
   interpolationMap_apply_of_mem_left hpq s v.property
 
-/-- The interpolation map multiplies `q` by `s`. -/
+/-- The interpolation map multiplies {lean}`q` by {lean}`s`. -/
 @[simp]
 theorem interpolationMap_apply_right (hpq : IsCompl p q) (s : R) (v : q) :
     p.interpolationMap q hpq s v = s • (v : V) :=
   interpolationMap_apply_of_mem_right hpq s v.property
 
-/-- The interpolation map fixes `p`, so it maps `p` onto itself. -/
+/-- The interpolation map fixes {lean}`p`, so it maps {lean}`p` onto itself. -/
 @[simp]
 theorem map_interpolationMap_left (hpq : IsCompl p q) (s : R) :
     p.map (p.interpolationMap q hpq s) = p := by
@@ -88,13 +93,13 @@ theorem map_interpolationMap_left (hpq : IsCompl p q) (s : R) :
   rintro ⟨w, hw, rfl⟩
   rwa [interpolationMap_apply_of_mem_left hpq s hw]
 
-/-- At `s = 1` the interpolation map is the identity. -/
+/-- At $`s = 1` the interpolation map is the identity. -/
 @[simp]
 theorem interpolationMap_one (hpq : IsCompl p q) :
     p.interpolationMap q hpq 1 = LinearMap.id := by
   simp [interpolationMap]
 
-/-- At `s = 0` the interpolation map is the projection onto `p` along `q`. -/
+/-- At $`s = 0` the interpolation map is the projection onto {lean}`p` along {lean}`q`. -/
 @[simp]
 theorem interpolationMap_zero (hpq : IsCompl p q) :
     p.interpolationMap q hpq 0 = p.projection q hpq := by
@@ -110,8 +115,8 @@ theorem interpolationMap_comp (hpq : IsCompl p q) (s t : R) :
   simp only [LinearMap.comp_apply, interpolationMap_apply, map_sub, map_smul, hP]
   module
 
-/-- The interpolation map at a unit `s` is bijective, with inverse the interpolation map at
-`s⁻¹`. -/
+/-- The interpolation map at a unit {lean}`s` is bijective, with inverse the interpolation map at
+$`s^{-1}`. -/
 theorem interpolationMap_bijective (hpq : IsCompl p q) {s : R} (hs : IsUnit s) :
     Function.Bijective (p.interpolationMap q hpq s) := by
   have h₁ : s * ↑hs.unit⁻¹ = 1 := hs.mul_val_inv
@@ -127,10 +132,11 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {p q : Submodule K V}
 
-/-- **The kernel of the interpolated covector.** Let `V = p ⊕ K ∙ r`, let `f₀` be a linear form
-with kernel `p` and let `f₁` be a linear form with `f₁ r ≠ 0`. Then the image of `ker f₁` under the
-interpolation map at `s` is the kernel of `((1 - s) f₁(r)) f₀ + (s f₀(r)) f₁`. For `s = 0` it is
-`p`, and for `s = 1` it is `ker f₁`. -/
+/-- *The kernel of the interpolated covector.* Let $`V = p \oplus K \cdot r`, let {lean}`f₀` be a
+linear form with kernel {lean}`p` and let {lean}`f₁` be a linear form with {lean}`f₁ r ≠ 0`. Then
+the image of $`\ker f_1` under the interpolation map at {lean}`s` is the kernel of
+$`((1 - s) f_1(r)) f_0 + (s f_0(r)) f_1`. For $`s = 0` it is {lean}`p`, and for $`s = 1` it is
+$`\ker f_1`. -/
 theorem map_ker_interpolationMap (hpq : IsCompl p q) {f₀ f₁ : V →ₗ[K] K}
     (hf₀ : LinearMap.ker f₀ = p) {r : V} (hq : q = K ∙ r) (hr₁ : f₁ r ≠ 0) (s : K) :
     (LinearMap.ker f₁).map (p.interpolationMap q hpq s) =

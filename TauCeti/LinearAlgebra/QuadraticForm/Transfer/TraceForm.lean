@@ -8,17 +8,20 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Basic
 public import Mathlib.RingTheory.QuadraticAlgebra
 
+set_option doc.verso true
+
 /-!
 # Trace transfer in a quadratic algebra
 
-For `QuadraticAlgebra K d 0`, the basis `(1, ω)` diagonalizes the trace transfer of
-the unit line as `⟨2, 2d⟩`, including when the algebra is split.
+For {name}`QuadraticAlgebra` with parameters $`K`, $`d` and $`0`, the basis $`(1, \omega)`
+diagonalizes the trace transfer of the unit line as $`\langle2, 2d\rangle`, including when the
+algebra is split.
 
 This gives a concrete presentation for calculating invariants of transferred quadratic forms.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
 -/
 
 public section
@@ -29,8 +32,8 @@ open QuadraticMap QuadraticForm
 
 variable {K : Type*} [CommRing K]
 
-/-- The coordinate map in the basis `(1, ω)` identifies the trace transfer of the unit
-line with `⟨2, 2d⟩`. -/
+/-- The coordinate map in the basis $`(1, \omega)` identifies the trace transfer of the unit
+line with $`\langle2, 2d\rangle`. -/
 noncomputable def traceTransferSqIsometryEquivWeightedSumSquares (d : K) :
     ((QuadraticMap.sq (R := QuadraticAlgebra K d 0)
       (A := QuadraticAlgebra K d 0)).traceTransfer K).IsometryEquiv
@@ -58,13 +61,13 @@ noncomputable def traceTransferSqIsometryEquivWeightedSumSquares (d : K) :
   exact e.map_app z
 
 /-- The isometry's underlying linear equivalence is the coordinate equivalence
-for the basis `(1, ω)`. -/
+for the basis $`(1, \omega)`. -/
 private theorem traceTransferSqIsometryEquivWeightedSumSquares_toLinearEquiv (d : K) :
     (traceTransferSqIsometryEquivWeightedSumSquares d).toLinearEquiv =
       (QuadraticAlgebra.basis d 0).equivFun := by
   rfl
 
-/-- The canonical isometry sends an element to its coordinates in `(1, ω)`. -/
+/-- The canonical isometry sends an element to its coordinates in $`(1, \omega)`. -/
 @[simp]
 theorem traceTransferSqIsometryEquivWeightedSumSquares_apply (d : K)
     (z : QuadraticAlgebra K d 0) :
@@ -85,7 +88,7 @@ theorem traceTransferSqIsometryEquivWeightedSumSquares_symm_apply (d : K)
         (traceTransferSqIsometryEquivWeightedSumSquares_toLinearEquiv d)) v
 
 /-- The trace transfer of the unit line of a quadratic algebra is equivalent to
-`⟨2, 2d⟩`, including for a split algebra. -/
+$`\langle2, 2d\rangle`, including for a split algebra. -/
 theorem equivalent_traceTransfer_sq_weightedSumSquares (d : K) :
     ((QuadraticMap.sq (R := QuadraticAlgebra K d 0)
       (A := QuadraticAlgebra K d 0)).traceTransfer K).Equivalent

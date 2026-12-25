@@ -17,45 +17,50 @@ import Mathlib.LinearAlgebra.QuadraticForm.Basis
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cubic functions over `𝔽₂` as diagonals
+# Cubic functions over $`\mathbb{F}_2` as diagonals
 
-Let `V` be a vector space over `𝔽₂` and `c : V → 𝔽₂` a function. Its polarizations are
-`β(d, e) = c(d + e) + c(d) + c(e)` and
-`T(d, e, f) = c(d + e + f) + c(d + e) + c(d + f) + c(e + f) + c(d) + c(e) + c(f)`, and a function
-`c` with `c(0) = 0` has degree at most three exactly when `T` is trilinear. Just as a quadratic
-form over `𝔽₂` is the diagonal `d ↦ B(d, d)` of a bilinear form that need not be symmetric, such
-a cubic function is the diagonal `d ↦ θ(d)(d)` of a map `θ : V → V*` that is quadratic in its
-argument, with polar form `T`, and whose symmetrization `θ(d)(e) + θ(e)(d)` is `β`.
+Let $`V` be a vector space over $`\mathbb{F}_2` and $`c : V \to \mathbb{F}_2` a function. Its
+polarizations are $`\beta(d, e) = c(d + e) + c(d) + c(e)` and
+$`T(d, e, f) = c(d + e + f) + c(d + e) + c(d + f) + c(e + f) + c(d) + c(e) + c(f)`, and a function
+$`c` with $`c(0) = 0` has degree at most three exactly when $`T` is trilinear. Just as a quadratic
+form over $`\mathbb{F}_2` is the diagonal $`d \mapsto B(d, d)` of a bilinear form that need not be
+symmetric, such a cubic function is the diagonal $`d \mapsto \theta(d)(d)` of a map
+$`\theta : V \to V^*` that is quadratic in its argument, with polar form $`T`, and whose
+symmetrization $`\theta(d)(e) + \theta(e)(d)` is $`\beta`.
 
-This is the linear algebra behind the factor sets of code loops: for a doubly even binary code
-`c` is a quarter of the weight, `β` is half the size of the intersection of two supports, `T` is
-the parity of the intersection of three supports, and `(d, e) ↦ θ(d)(e)` is a factor set of the
-loop.
+This is the linear algebra behind the factor sets of code loops: for a doubly even binary code $`c`
+is a quarter of the weight, $`\beta` is half the size of the intersection of two supports, $`T` is
+the parity of the intersection of three supports, and $`(d, e) \mapsto \theta(d)(e)` is a factor set
+of the loop.
 
 ## Main results
 
-* `LinearMap.exists_map_add_eq_add_add`: on a free module over a ring of characteristic two, a
-  trilinear form `T` that vanishes whenever its first two arguments agree is the polar form of
-  some `θ : V → V*`, that is `θ(d + e) = θ(d) + θ(e) + T(d, e)`.
-* `TauCeti.exists_map_add_eq_and_apply_self_eq`: if `T` is the third polarization of `c`, then
-  `θ` can be chosen with `θ(d)(d) = c(d)` and `θ(d)(e) + θ(e)(d) = c(d + e) + c(d) + c(e)`.
+* {forward}`LinearMap.exists_map_add_eq_add_add`: on a free module over a ring of characteristic
+  two, a trilinear form $`T` that vanishes whenever its first two arguments agree is the polar form
+  of some $`\theta : V \to V^*`, that is $`\theta(d + e) = \theta(d) + \theta(e) + T(d, e)`.
+* {forward}`TauCeti.exists_map_add_eq_and_apply_self_eq`: if $`T` is the third polarization of $`c`,
+  then $`\theta` can be chosen with $`\theta(d)(d) = c(d)` and
+  $`\theta(d)(e) + \theta(e)(d) = c(d + e) + c(d) + c(e)`.
 
 ## References
 
-* R. L. Griess, *Code loops*, J. Algebra 100 (1986), 224–234, for the factor sets of code loops.
-* T. Hsu, *Explicit constructions of code loops as centrally twisted products*, Math. Proc.
+* R. L. Griess, _Code loops_, J. Algebra 100 (1986), 224–234, for the factor sets of code loops.
+* T. Hsu, _Explicit constructions of code loops as centrally twisted products_, Math. Proc.
   Cambridge Philos. Soc. 128 (2000), 223–232, for the construction of code loops from functions
   of degree three.
 -/
 
 public section
 
-/-- **In characteristic two a trilinear form vanishing on equal first arguments is a polar
-form.** Let `V` be a free module over a commutative ring of characteristic two and `T` a
-trilinear form on `V` with `T(d, d, f) = 0` for all `d` and `f`. Then there is a map `θ` from `V`
-to its dual with `θ(d + e) = θ(d) + θ(e) + T(d, e)`. -/
+/-- *In characteristic two a trilinear form vanishing on equal first arguments is a polar form.* Let
+{lean}`V` be a free module over a commutative ring of characteristic two and {lean}`T` a trilinear
+form on {lean}`V` with $`T(d, d, f) = 0` for all $`d` and $`f`. Then there is a map $`\theta` from
+{lean}`V` to its dual with $`\theta(d + e) = \theta(d) + \theta(e) + T(d, e)`. -/
 theorem LinearMap.exists_map_add_eq_add_add {R V : Type*} [CommRing R] [CharP R 2]
     [AddCommGroup V] [Module R V] [Module.Free R V] (T : V →ₗ[R] V →ₗ[R] V →ₗ[R] R)
     (hT : ∀ d, T d d = 0) : ∃ θ : V → V →ₗ[R] R, ∀ d e, θ (d + e) = θ d + θ e + T d e := by
@@ -78,11 +83,12 @@ open QuadraticMap
 
 variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V]
 
-/-- **A cubic function over `𝔽₂` is the diagonal of a map that is quadratic in one variable and
-linear in the other.** Let `c : V → 𝔽₂` be a function whose third polarization
-`c(d + e + f) + c(d + e) + c(d + f) + c(e + f) + c(d) + c(e) + c(f)` is a trilinear form `T`. Then
-there is a map `θ` from `V` to its dual such that `θ(d + e) = θ(d) + θ(e) + T(d, e)`,
-`θ(d)(d) = c(d)` and `θ(d)(e) + θ(e)(d) = c(d + e) + c(d) + c(e)`. -/
+/-- *A cubic function over $`\mathbb{F}_2` is the diagonal of a map that is quadratic in one
+variable and linear in the other.* Let $`c : V \to \mathbb{F}_2` be a function whose third
+polarization $`c(d + e + f) + c(d + e) + c(d + f) + c(e + f) + c(d) + c(e) + c(f)` is a trilinear
+form {lean}`T`. Then there is a map $`\theta` from {lean}`V` to its dual such that
+$`\theta(d + e) = \theta(d) + \theta(e) + T(d, e)`, $`\theta(d)(d) = c(d)` and
+$`\theta(d)(e) + \theta(e)(d) = c(d + e) + c(d) + c(e)`. -/
 theorem exists_map_add_eq_and_apply_self_eq (c : V → ZMod 2)
     (T : V →ₗ[ZMod 2] V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2)
     (hT : ∀ d e f, T d e f =

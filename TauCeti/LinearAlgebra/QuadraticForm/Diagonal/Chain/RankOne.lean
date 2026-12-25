@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Chain.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.SquareClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one boundary of diagonal descent
@@ -18,27 +21,29 @@ there is no binary replacement, while isometric one-dimensional forms can have d
 coefficients in the same square class.
 
 This file makes the obstruction explicit. The function
-`TauCeti.RegularFormPresentation.rankOneCoefficient` reads the lone coefficient in rank one and
-returns `1` in every other rank. It is invariant under every permutation and binary step, but
-separates the isometric rational forms `⟨1⟩` and `⟨4⟩`. Consequently it cannot be obtained from a
-function on `TauCeti.RegularFormClass ℚ`. This shows why the rank-one hypothesis in
-`TauCeti.RegularFormClass.liftDiagonal` is necessary.
+{forward}`TauCeti.RegularFormPresentation.rankOneCoefficient` reads the lone coefficient in rank one
+and returns $`1` in every other rank. It is invariant under every permutation and binary step, but
+separates the isometric rational forms $`\langle1\rangle` and $`\langle4\rangle`. Consequently it
+cannot be obtained from a function on {lean}`TauCeti.RegularFormClass ℚ`. This shows why the
+rank-one hypothesis in
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Descent")}`TauCeti.RegularFormClass.liftDiagonal`
+is necessary.
 
 ## Main results
 
-* `TauCeti.PermutationStep.rankOneCoefficient_eq`: the rank-one coefficient is invariant under
-  permutation steps.
-* `TauCeti.BinaryStep.rankOneCoefficient_eq`: the rank-one coefficient is invariant under binary
-  steps.
-* `TauCeti.exists_rankOne_equivalent_not_diagonalChain`: the forms `⟨1⟩` and `⟨4⟩` are
-  isometric, but no diagonal chain connects their coefficient families, and the rank-one
-  coefficient separates them.
-* `TauCeti.not_exists_rankOneCoefficient_descend`: invariance under elementary steps alone does
-  not suffice to define a function on isometry classes.
+* {forward}`TauCeti.PermutationStep.rankOneCoefficient_eq`: the rank-one coefficient is invariant
+  under permutation steps.
+* {forward}`TauCeti.BinaryStep.rankOneCoefficient_eq`: the rank-one coefficient is invariant under
+  binary steps.
+* {forward}`TauCeti.exists_rankOne_equivalent_not_diagonalChain`: the forms $`\langle1\rangle` and
+  $`\langle4\rangle` are isometric, but no diagonal chain connects their coefficient families, and
+  the rank-one coefficient separates them.
+* {forward}`TauCeti.not_exists_rankOneCoefficient_descend`: invariance under elementary steps alone
+  does not suffice to define a function on isometry classes.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter I, Theorem 5.2.
 -/
 
@@ -54,17 +59,17 @@ variable {K : Type u} [Field K]
 
 namespace RegularFormPresentation
 
-/-- The lone coefficient of a rank-one diagonal presentation, and `1` in every other rank. -/
+/-- The lone coefficient of a rank-one diagonal presentation, and $`1` in every other rank. -/
 def rankOneCoefficient (p : RegularFormPresentation K) : Kˣ :=
   if h : p.1 = 1 then p.2 (Fin.cast h.symm 0) else 1
 
-/-- On a rank-one presentation, `rankOneCoefficient` returns its unique coefficient. -/
+/-- On a rank-one presentation, {name}`rankOneCoefficient` returns its unique coefficient. -/
 @[simp]
 theorem rankOneCoefficient_one (w : Fin 1 → Kˣ) :
     rankOneCoefficient (K := K) ⟨1, w⟩ = w 0 := by
   simp [rankOneCoefficient]
 
-/-- Away from rank one, `rankOneCoefficient` returns `1`. -/
+/-- Away from rank one, {name}`rankOneCoefficient` returns $`1`. -/
 @[simp]
 theorem rankOneCoefficient_of_ne_one {n : ℕ} (hn : n ≠ 1) (w : Fin n → Kˣ) :
     rankOneCoefficient (K := K) ⟨n, w⟩ = 1 := by
@@ -103,8 +108,10 @@ theorem rankOneCoefficient_eq {n : ℕ} {w w' : Fin n → Kˣ} (h : BinaryStep w
 
 end BinaryStep
 
-/-- Over `ℚ`, the coefficient families of `⟨1⟩` and `⟨4⟩` present isometric forms, but they
-are not connected by a diagonal chain and `rankOneCoefficient` distinguishes them. -/
+/-- Over $`\mathbb{Q}`, the coefficient families of $`\langle1\rangle` and $`\langle4\rangle`
+present isometric forms, but they are not connected by a diagonal chain and
+{name (full := TauCeti.RegularFormPresentation.rankOneCoefficient)}`rankOneCoefficient`
+distinguishes them. -/
 theorem exists_rankOne_equivalent_not_diagonalChain :
     ∃ w v : Fin 1 → ℚˣ,
       (w 0 : ℚ) = 1 ∧ (v 0 : ℚ) = 4 ∧
@@ -129,7 +136,8 @@ theorem exists_rankOne_equivalent_not_diagonalChain :
     have := congrArg Units.val h
     norm_num [w, v] at this
 
-/-- No function on rational regular-form classes agrees with `rankOneCoefficient` on every
+/-- No function on rational regular-form classes agrees with
+{name (full := TauCeti.RegularFormPresentation.rankOneCoefficient)}`rankOneCoefficient` on every
 presentation. Thus the permutation and binary-step hypotheses alone do not suffice for descent. -/
 theorem not_exists_rankOneCoefficient_descend :
     ¬∃ g : RegularFormClass ℚ → ℚˣ, ∀ p,

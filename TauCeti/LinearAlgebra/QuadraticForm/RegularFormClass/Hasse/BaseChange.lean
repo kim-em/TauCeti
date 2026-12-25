@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Hasse.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.BaseChange
 public import TauCeti.Algebra.Quaternion.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the Hasse invariant
 
@@ -17,14 +19,14 @@ extended quadratic space is the image of its original invariant under the scalar
 homomorphism on Brauer groups. This permits the same invariant to be compared over different
 fields without choosing compatible diagonalizations.
 
-The convention is Lam's `s(q) = ∏_{i<j} [(aᵢ,aⱼ)]`, with the empty product in ranks zero
+The convention is Lam's $`s(q) = \prod_{i<j} [(a_i,a_j)]`, with the empty product in ranks zero
 and one. Scalar extension preserves each quaternion symbol by
-`TauCeti.BrauerGroup.baseChange_quaternionClass`, and hence preserves the product. No
+{name}`TauCeti.BrauerGroup.baseChange_quaternionClass`, and hence preserves the product. No
 finiteness or separability assumption on the field extension is needed.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter V, §3, Definition 3.17
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter V, §3, Definition 3.17
   and Proposition 3.18.
 -/
 

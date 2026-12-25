@@ -8,19 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonals in `E^ι` of submodules of `O^ι`
+# Orthogonals in $`E^{\iota}` of submodules of $`O^{\iota}`
 
-For a commutative ring `O`, an `O`-module `E` and a finite type `ι`, the pairing
-`⟨v, u⟩ = ∑ i, v i • u i` between `O^ι` and `E^ι` takes values in `E`: it is
-`(Fintype.bilinearCombination O O).flip`. The orthogonal of a submodule `R ⊆ O^ι` for this pairing,
-Mathlib's `Submodule.orthogonalBilin`, is identified with `Hom_O(O^ι ⧸ R, E)`, a vector `u`
-corresponding to the functional `v ↦ ⟨v, u⟩`.
+For a commutative ring $`O`, an $`O`-module $`E` and a finite type $`\iota`, the pairing
+$`\langle v, u\rangle = \sum_{i} v(i) \cdot u(i)` between $`O^{\iota}` and $`E^{\iota}` takes values
+in $`E`: it is the flip of {name}`Fintype.bilinearCombination`, taken over $`O` with scalars
+$`O`. The orthogonal of a submodule $`R \subseteq O^{\iota}` for this pairing, Mathlib's
+{name}`Submodule.orthogonalBilin`, is identified with $`\operatorname{Hom}_O(O^{\iota} / R, E)`, a
+vector $`u` corresponding to the functional $`v \mapsto \langle v, u\rangle`.
 
 ## Main definitions
 
-* `Submodule.orthogonalPiEquiv`: the linear equivalence `R^⊥ ≃ Hom_O(O^ι ⧸ R, E)`.
+* {forward}`Submodule.orthogonalPiEquiv`: the linear equivalence
+  $`R^{\perp} \simeq \operatorname{Hom}_O(O^{\iota} / R, E)`.
 -/
 
 public section
@@ -31,9 +36,10 @@ variable {O E ι : Type*} [CommRing O] [AddCommGroup E] [Module O E] [Fintype ι
 
 variable [DecidableEq ι]
 
-/-- The orthogonal of `R ⊆ O^ι` in `E^ι` for the pairing `⟨v, u⟩ = ∑ i, v i • u i` is
-`Hom_O(O^ι / R, E)`: a vector `u` corresponds to the functional `v ↦ ⟨v, u⟩`, which vanishes on
-`R`. -/
+/-- The orthogonal of $`R \subseteq O^{\iota}` in $`E^{\iota}` for the pairing
+$`\langle v, u\rangle = \sum_{i} v(i) \cdot u(i)` is $`\operatorname{Hom}_O(O^{\iota} / R, E)`: a
+vector $`u` corresponds to the functional $`v \mapsto \langle v, u\rangle`, which vanishes on
+{lean}`R`. -/
 noncomputable def orthogonalPiEquiv (E : Type*) [AddCommGroup E] [Module O E]
     (R : Submodule O (ι → O)) :
     R.orthogonalBilin (Fintype.bilinearCombination O O (M := E)).flip ≃ₗ[O]

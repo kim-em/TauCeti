@@ -8,25 +8,30 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pair difference-and-sum coordinates
 
-This file defines the endomorphism `(x, y) ↦ (x - y, x + y)` of `V × V`
-(`TauCeti.LinearMap.prodSubAdd`), its linear equivalence version when doubling is invertible on `V`
-(`TauCeti.LinearEquiv.prodSubAdd`), and computes their determinants over a free module.
+This file defines the endomorphism $`(x, y) \mapsto (x - y, x + y)` of $`V \times V`
+({forward}`TauCeti.LinearMap.prodSubAdd`), its linear equivalence version when doubling is
+invertible on $`V` ({forward}`TauCeti.LinearEquiv.prodSubAdd`), and computes their determinants over
+a free module.
 
 ## Main definitions
 
-* `TauCeti.LinearMap.prodSubAdd`: the endomorphism `(x, y) ↦ (x - y, x + y)` of `V × V`.
-* `TauCeti.LinearEquiv.prodSubAdd`: the same map as a linear equivalence when doubling is
-  invertible on `V`, with inverse `(u, w) ↦ (2⁻¹ (w + u), 2⁻¹ (w - u))`.
+* {forward}`TauCeti.LinearMap.prodSubAdd`: the endomorphism $`(x, y) \mapsto (x - y, x + y)` of
+  $`V \times V`.
+* {forward}`TauCeti.LinearEquiv.prodSubAdd`: the same map as a linear equivalence when doubling is
+  invertible on $`V`, with inverse $`(u, w) \mapsto (2^{-1} (w + u), 2^{-1} (w - u))`.
 
 ## Main results
 
-* `TauCeti.LinearMap.det_prodSubAdd`: over a free module its determinant is `2 ^ finrank R V`,
-  whether or not two is a unit.
-* `TauCeti.LinearEquiv.det_prodSubAdd`: over a free module, when two is also a unit of the
+* {forward}`TauCeti.LinearMap.det_prodSubAdd`: over a free module its determinant is
+  $`2^{\operatorname{finrank}(R, V)}`, whether or not two is a unit.
+* {forward}`TauCeti.LinearEquiv.det_prodSubAdd`: over a free module, when two is also a unit of the
   scalars, its determinant is the unit two raised to the finrank.
 -/
 
@@ -42,7 +47,7 @@ section SubAdd
 
 variable (R V : Type*) [Semiring R] [AddCommGroup V] [Module R V]
 
-/-- The endomorphism of `V × V` sending a pair of vectors to its difference and sum. -/
+/-- The endomorphism of $`V \times V` sending a pair of vectors to its difference and sum. -/
 def prodSubAdd : Module.End R (V × V) :=
   (fst R V V - snd R V V).prod (fst R V V + snd R V V)
 
@@ -55,8 +60,9 @@ theorem prodSubAdd_apply (p : V × V) : prodSubAdd R V p = (p.1 - p.2, p.1 + p.2
 
 end SubAdd
 
-/-- When `V` is a free module, the determinant of the difference-and-sum map is two to the power of
-the finrank, whether or not two is a unit. When `V` has no finite basis, both sides are one. -/
+/-- When {lean}`V` is a free module, the determinant of the difference-and-sum map is two to the
+power of the finrank, whether or not two is a unit. When {lean}`V` has no finite basis, both sides
+are one. -/
 @[simp]
 theorem det_prodSubAdd {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [Module.Free R V] :
     LinearMap.det (prodSubAdd R V) = (2 : R) ^ Module.finrank R V := by
@@ -91,8 +97,8 @@ section SubAdd
 
 variable {R V : Type*} [Semiring R] [AddCommGroup V] [Module R V]
 
-/-- Change a pair of vectors to its difference and sum when doubling is invertible on `V`. The
-inverse sends `(u, w)` to the halves of `w + u` and `w - u`. -/
+/-- Change a pair of vectors to its difference and sum when doubling is invertible on {lean}`V`. The
+inverse sends $`(u, w)` to the halves of $`w + u` and $`w - u`. -/
 noncomputable def prodSubAdd (h2 : IsUnit (2 : Module.End R V)) : (V × V) ≃ₗ[R] (V × V) :=
   -- Halving the sum and the difference of `x - y` and `x + y` recovers `x` and `y`.
   have half : ∀ x y : V, (↑h2.unit⁻¹ : Module.End R V) ((x + y) + (x - y)) = x ∧
@@ -127,15 +133,15 @@ theorem prodSubAdd_apply (h2 : IsUnit (2 : Module.End R V)) (p : V × V) :
     prodSubAdd h2 p = (p.1 - p.2, p.1 + p.2) :=
   (rfl)
 
-/-- Recover the original components of `(u, w)` by halving `w + u` and `w - u`. -/
+/-- Recover the original components of $`(u, w)` by halving $`w + u` and $`w - u`. -/
 @[simp]
 theorem prodSubAdd_symm_apply (h2 : IsUnit (2 : Module.End R V)) (p : V × V) :
     (prodSubAdd h2).symm p =
       ((↑h2.unit⁻¹ : Module.End R V) (p.2 + p.1), (↑h2.unit⁻¹ : Module.End R V) (p.2 - p.1)) :=
   (rfl)
 
-/-- When two is a unit of the scalars, the inverse sends `(u, w)` to the scalar halves of `w + u`
-and `w - u`. -/
+/-- When two is a unit of the scalars, the inverse sends $`(u, w)` to the scalar halves of $`w + u`
+and $`w - u`. -/
 theorem prodSubAdd_symm_apply_eq_smul (h2 : IsUnit (2 : Module.End R V)) (h2' : IsUnit (2 : R))
     (p : V × V) :
     (prodSubAdd h2).symm p =
@@ -149,8 +155,8 @@ theorem prodSubAdd_symm_apply_eq_smul (h2 : IsUnit (2 : Module.End R V)) (h2' : 
 
 end SubAdd
 
-/-- When `V` is a free module and two is also a unit of the scalars, the determinant is that unit
-raised to the finrank of `V`. -/
+/-- When {lean}`V` is a free module and two is also a unit of the scalars, the determinant is that
+unit raised to the finrank of {lean}`V`. -/
 @[simp]
 theorem det_prodSubAdd {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [Module.Free R V]
     (h2 : IsUnit (2 : Module.End R V)) (h2' : IsUnit (2 : R)) :

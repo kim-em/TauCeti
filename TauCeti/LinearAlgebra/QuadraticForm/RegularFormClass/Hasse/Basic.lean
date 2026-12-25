@@ -12,75 +12,83 @@ public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Descent
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.TensorProduct
 import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse invariant of a regular quadratic form
 
-Over a field `K` in which two is invertible, a regular quadratic form `q` is diagonalizable,
-`q ≅ ⟨a₁, …, aₙ⟩`, and its **Hasse invariant** is the product of quaternion symbols
-`s(q) = ∏_{i<j} [(aᵢ, aⱼ)]` in the Brauer group of `K`, with the empty product in ranks `0`
-and `1`. This is the convention of Lam (V.3.17) and of Serre's `ε` (*A Course in Arithmetic*,
-IV.2.1); O'Meara's Hasse symbol `∏_{i≤j} (aᵢ, aⱼ)` differs from it by a correction term.
+Over a field $`K` in which two is invertible, a regular quadratic form $`q` is diagonalizable,
+$`q \cong \langle a_1, \ldots, a_n\rangle`, and its *Hasse invariant* is the product of quaternion
+symbols $`s(q) = \prod_{i<j} [(a_i, a_j)]` in the Brauer group of $`K`, with the empty product in
+ranks $`0` and $`1`. This is the convention of Lam (V.3.17) and of Serre's $`\varepsilon` (_A Course
+in Arithmetic_, IV.2.1); O'Meara's Hasse symbol $`\prod_{i\le j} (a_i, a_j)` differs from it by a
+correction term.
 
-The invariant is defined on `TauCeti.RegularFormClass`, so it depends only on the isometry class
-of the form. That the product does not depend on the chosen diagonalization is Witt's chain
-theorem, through the descent principle `TauCeti.RegularFormClass.liftDiagonal`: the product is
+The invariant is defined on {name}`TauCeti.RegularFormClass`, so it depends only on the isometry
+class of the form. That the product does not depend on the chosen diagonalization is Witt's chain
+theorem, through the descent principle {name}`TauCeti.RegularFormClass.liftDiagonal`: the product is
 unchanged by permuting the coefficients because the symbol is symmetric, and by replacing two
-coefficients with those of an isometric binary form because the symbol is bilinear and takes
-equal values on isometric binary forms (Lam V.3.18).
+coefficients with those of an isometric binary form because the symbol is bilinear and takes equal
+values on isometric binary forms (Lam V.3.18).
 
-Every symbol is `2`-torsion, so the Hasse invariant takes values in the `2`-torsion of the Brauer
-group. It is a genuine invariant beyond rank and discriminant: over `ℝ` the forms `⟨1, 1⟩` and
-`⟨-1, -1⟩` have the same rank and the same discriminant, and different Hasse invariants. Over any
-semireal field `K`, however, `(rank, discr, hasseInvariant)` still does not classify regular forms:
-`⟨1, 1, 1, 1⟩` and `⟨-1, -1, -1, -1⟩` share rank `4`, trivial discriminant, and trivial Hasse
-invariant (`[(-1, -1)]^C(4, 2) = 1`), yet are not isometric because `-1` is not a sum of squares in
-`K`.
+Every symbol is $`2`-torsion, so the Hasse invariant takes values in the $`2`-torsion of the Brauer
+group. It is a genuine invariant beyond rank and discriminant: over $`\mathbb{R}` the forms
+$`\langle1, 1\rangle` and $`\langle-1, -1\rangle` have the same rank and the same discriminant, and
+different Hasse invariants. Over any semireal field $`K`, however,
+$`(\operatorname{rank}, \operatorname{discr}, \operatorname{hasseInvariant})` still does not
+classify regular forms: $`\langle1, 1, 1, 1\rangle` and $`\langle-1, -1, -1, -1\rangle` share rank
+$`4`, trivial discriminant, and trivial Hasse invariant ($`[(-1, -1)]^C(4, 2) = 1`), yet are not
+isometric because $`-1` is not a sum of squares in $`K`.
 
 ## Main definitions
 
-* `TauCeti.RegularFormClass.hasseInvariant`: the Hasse invariant of an isometry class of regular
-  quadratic forms.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant`: the Hasse invariant of an isometry class of
+  regular quadratic forms.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.hasseInvariant_mk`: its value `∏_{i<j} [(aᵢ, aⱼ)]` on a diagonal
-  presentation `⟨a₁, …, aₙ⟩`.
-* `TauCeti.RegularFormClass.omearaHasseSymbol_eq`: O'Meara's `i ≤ j` symbol is the
-  Lam–Serre Hasse invariant times the symbol of the discriminant with `-1`.
-* `TauCeti.RegularFormClass.hasseInvariant_formClass`: the same value on the class of any regular
-  form isometric to `⟨a₁, …, aₙ⟩`.
-* `TauCeti.RegularFormClass.hasseInvariant_eq_one_of_rank_le_one`: the invariant is trivial in
-  ranks `0` and `1`, in particular on `0`, on `1` and on every `⟨a⟩`.
-* `TauCeti.RegularFormClass.hasseInvariant_mk_binary`: `s⟨a, b⟩ = [(a, b)]`.
-* `TauCeti.RegularFormClass.hasseInvariant_add_mk`: the orthogonal-sum formula on diagonal
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_mk`: its value $`\prod_{i<j} [(a_i, a_j)]` on a
+  diagonal presentation $`\langle a_1, \ldots, a_n\rangle`.
+* {forward}`TauCeti.RegularFormClass.omearaHasseSymbol_eq`: O'Meara's $`i \le j` symbol is the
+  Lam–Serre Hasse invariant times the symbol of the discriminant with $`-1`.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_formClass`: the same value on the class of any
+  regular form isometric to $`\langle a_1, \ldots, a_n\rangle`.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_eq_one_of_rank_le_one`: the invariant is trivial
+  in ranks $`0` and $`1`, in particular on $`0`, on $`1` and on every $`\langle a\rangle`.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_mk_binary`: $`s\langle a, b\rangle = [(a, b)]`.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_add_mk`: the orthogonal-sum formula on diagonal
   presentations.
-* `TauCeti.RegularFormClass.hasseInvariant_add`: the formula for arbitrary classes, with its
-  cross term expressed through their discriminants.
-* `TauCeti.RegularFormClass.hasseInvariant_natCast`: the sum of `n` squares `n⟨1⟩` has trivial
-  Hasse invariant.
-* `TauCeti.RegularFormClass.hasseInvariant_mk_scale`: the formula for scaling a diagonal
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_add`: the formula for arbitrary classes, with
+  its cross term expressed through their discriminants.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_natCast`: the sum of $`n` squares
+  $`n\langle1\rangle` has trivial Hasse invariant.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_mk_scale`: the formula for scaling a diagonal
   presentation by a unit.
-* `TauCeti.RegularFormClass.hasseInvariant_mk_rankOne_mul_mk`: the same scaling formula for
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_mk_rankOne_mul_mk`: the same scaling formula for
   multiplication by the rank-one class.
-* `TauCeti.RegularFormClass.hasseInvariant_mk_rankOne_mul`: the scaling formula for any class.
-* `TauCeti.RegularFormClass.hasseInvariant_nsmul_mk_rankOne`: the Hasse invariant of `n • ⟨a⟩`.
-* `TauCeti.RegularFormClass.hasseInvariant_mk_neg_neg_mul`: the Hasse invariant of the pure
-  quaternion norm form `⟨-a, -b, ab⟩`.
-* `TauCeti.RegularFormClass.hasseInvariant_hyperbolicClass`: the hyperbolic plane has trivial
-  Hasse invariant.
-* `TauCeti.RegularFormClass.hasseInvariant_sq`: the invariant is `2`-torsion.
-* `TauCeti.RegularFormClass.four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one`: over any semireal
-  field, `4 • 1 = ⟨1, 1, 1, 1⟩` and `4 • ⟨-1⟩ = ⟨-1, -1, -1, -1⟩` are not isometric, witnessing
-  that rank, discriminant, and Hasse invariant do not classify regular forms.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_mk_rankOne_mul`: the scaling formula for any
+  class.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_nsmul_mk_rankOne`: the Hasse invariant of
+  $`n \cdot \langle a\rangle`.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_mk_neg_neg_mul`: the Hasse invariant of the pure
+  quaternion norm form $`\langle-a, -b, ab\rangle`.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_hyperbolicClass`: the hyperbolic plane has
+  trivial Hasse invariant.
+* {forward}`TauCeti.RegularFormClass.hasseInvariant_sq`: the invariant is $`2`-torsion.
+* {forward}`TauCeti.RegularFormClass.four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one`: over any
+  semireal field, $`4 \cdot 1 = \langle1, 1, 1, 1\rangle` and
+  $`4 \cdot \langle-1\rangle = \langle-1, -1, -1, -1\rangle` are not isometric, witnessing that
+  rank, discriminant, and Hasse invariant do not classify regular forms.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter V, Definition 3.17 and Proposition 3.18.
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer (1973),
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer (1973),
   Chapter IV, §2.1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), §63:20.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), §63:20.
 -/
 
 public section
@@ -122,15 +130,16 @@ private theorem hasseProd_scale (a : Kˣ) {n : ℕ} (w : Fin n → Kˣ) :
     (fun a b c => quaternionClass_mul a b c) quaternionClass_comm a
     (quaternionClass_self a) w
 
-/-- **The Hasse invariant of an isometry class of regular quadratic forms**: for a diagonal
-presentation `⟨a₁, …, aₙ⟩` of the class, the product `∏_{i<j} [(aᵢ, aⱼ)]` of quaternion symbols in
-the Brauer group, which is `1` in ranks `0` and `1`. It does not depend on the presentation. -/
+/-- *The Hasse invariant of an isometry class of regular quadratic forms*: for a diagonal
+presentation $`\langle a_1, \ldots, a_n\rangle` of the class, the product
+$`\prod_{i<j} [(a_i, a_j)]` of quaternion symbols in the Brauer group, which is $`1` in ranks $`0`
+and $`1`. It does not depend on the presentation. -/
 noncomputable def hasseInvariant : RegularFormClass K → BrauerGroup K :=
   liftDiagonal (fun p => ∏ i, ∏ j ∈ Ioi i, quaternionClass (p.2 i) (p.2 j))
     hasseProd_eq_of_permutationStep hasseProd_eq_of_binaryStep fun a b _ => hasseProd_rankOne a b
 
-/-- The Hasse invariant of the class of a diagonal presentation `⟨a₁, …, aₙ⟩` is
-`∏_{i<j} [(aᵢ, aⱼ)]`. -/
+/-- The Hasse invariant of the class of a diagonal presentation $`\langle a_1, \ldots, a_n\rangle`
+is $`\prod_{i<j} [(a_i, a_j)]`. -/
 @[simp]
 theorem hasseInvariant_mk (p : RegularFormPresentation K) :
     hasseInvariant (Quotient.mk (regularFormSetoid K) p) =
@@ -148,9 +157,9 @@ theorem hasseInvariant_mem_quaternionSubgroup (q : RegularFormClass K) :
     exact Subgroup.prod_mem _ fun _ _ =>
       Subgroup.prod_mem _ fun _ _ => quaternionClass_mem_quaternionSubgroup K _ _
 
-/-- O'Meara's Hasse symbol `∏_{i≤j} [(aᵢ,aⱼ)]` equals the Lam–Serre Hasse invariant
-`∏_{i<j} [(aᵢ,aⱼ)]` times `[(d(q),-1)]`. The diagonal correction uses
-`[(a,a)] = [(a,-1)]`, so the discriminant here is the unsigned one. -/
+/-- O'Meara's Hasse symbol $`\prod_{i\le j} [(a_i,a_j)]` equals the Lam–Serre Hasse invariant
+$`\prod_{i<j} [(a_i,a_j)]` times $`[(d(q),-1)]`. The diagonal correction uses
+$`[(a,a)] = [(a,-1)]`, so the discriminant here is the unsigned one. -/
 theorem omearaHasseSymbol_eq (p : RegularFormPresentation K) :
     (∏ i, ∏ j ∈ Ici i, quaternionClass (p.2 i) (p.2 j)) =
       hasseInvariant (Quotient.mk (regularFormSetoid K) p) *
@@ -167,7 +176,8 @@ theorem omearaHasseSymbol_eq (p : RegularFormPresentation K) :
   rw [prod_prod_Ici_eq_prod_prod_Ioi_mul_prod_diag, hasseInvariant_mk, discr_mk,
     quaternionClassOnSquareClasses_squareClass, hdiag, mul_comm]
 
-/-- The Hasse invariant of a regular form isometric to `⟨a₁, …, aₙ⟩` is `∏_{i<j} [(aᵢ, aⱼ)]`. -/
+/-- The Hasse invariant of a regular form isometric to $`\langle a_1, \ldots, a_n\rangle` is
+$`\prod_{i<j} [(a_i, a_j)]`. -/
 theorem hasseInvariant_formClass {V : Type*} [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) {n : ℕ}
     (w : Fin n → Kˣ) (h : Q.Equivalent (weightedSumSquares K fun i => (w i : K))) :
@@ -175,7 +185,7 @@ theorem hasseInvariant_formClass {V : Type*} [AddCommGroup V] [Module K V]
   rw [formClass_mk Q hQ ⟨n, w⟩ (by rwa [presentedForm_eq_weightedSumSquares_coe]),
     hasseInvariant_mk]
 
-/-- The Hasse invariant is trivial in ranks `0` and `1`. -/
+/-- The Hasse invariant is trivial in ranks $`0` and $`1`. -/
 theorem hasseInvariant_eq_one_of_rank_le_one {x : RegularFormClass K} (hx : x.rank ≤ 1) :
     hasseInvariant x = 1 := by
   induction x using Quotient.inductionOn with
@@ -192,25 +202,26 @@ theorem hasseInvariant_eq_one_of_rank_le_one {x : RegularFormClass K} (hx : x.ra
 theorem hasseInvariant_zero : hasseInvariant (0 : RegularFormClass K) = 1 :=
   hasseInvariant_eq_one_of_rank_le_one (by simp)
 
-/-- The unit class `⟨1⟩` has trivial Hasse invariant. -/
+/-- The unit class $`\langle1\rangle` has trivial Hasse invariant. -/
 @[simp]
 theorem hasseInvariant_one : hasseInvariant (1 : RegularFormClass K) = 1 :=
   hasseInvariant_eq_one_of_rank_le_one rank_one.le
 
-/-- A rank-one form `⟨a⟩` has trivial Hasse invariant. -/
+/-- A rank-one form $`\langle a\rangle` has trivial Hasse invariant. -/
 theorem hasseInvariant_mk_rankOne (a : Kˣ) :
     hasseInvariant (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) = 1 :=
   hasseInvariant_eq_one_of_rank_le_one (by rw [rank_mk])
 
-/-- The Hasse invariant of a binary form `⟨a, b⟩` is the quaternion symbol `[(a, b)]`. This takes
-priority over `hasseInvariant_mk`, whose product the simplifier does not evaluate on `Fin 2`. -/
+/-- The Hasse invariant of a binary form $`\langle a, b\rangle` is the quaternion symbol
+$`[(a, b)]`. This takes priority over {name}`hasseInvariant_mk`, whose product the simplifier does
+not evaluate on {lean}`Fin 2`. -/
 @[simp high]
 theorem hasseInvariant_mk_binary (a b : Kˣ) :
     hasseInvariant (Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩) = quaternionClass a b := by
   rw [hasseInvariant_mk]
   simp [Fin.prod_univ_succ]
 
-/-- **Orthogonal-sum formula** on diagonal presentations: the cross term is the quaternion
+/-- *Orthogonal-sum formula* on diagonal presentations: the cross term is the quaternion
 symbol of their coefficient products, which represent their discriminants. -/
 theorem hasseInvariant_add_mk (p q : RegularFormPresentation K) :
     hasseInvariant (Quotient.mk (regularFormSetoid K) p +
@@ -224,7 +235,7 @@ theorem hasseInvariant_add_mk (p q : RegularFormPresentation K) :
     quaternionClass_one_right quaternionClass_mul_left
     (fun a b c => quaternionClass_mul a b c) p.2 q.2
 
-/-- **Scaling formula** on a diagonal presentation: the first correction counts coefficient
+/-- *Scaling formula* on a diagonal presentation: the first correction counts coefficient
 pairs, and the second uses the product of coefficients representing the discriminant. -/
 theorem hasseInvariant_mk_scale (a : Kˣ) (p : RegularFormPresentation K) :
     hasseInvariant (Quotient.mk (regularFormSetoid K)
@@ -235,7 +246,7 @@ theorem hasseInvariant_mk_scale (a : Kˣ) (p : RegularFormPresentation K) :
   rw [hasseInvariant_mk, hasseInvariant_mk]
   exact hasseProd_scale a p.2
 
-/-- **Scaling by a rank-one class** is coefficientwise scaling of a diagonal presentation.
+/-- *Scaling by a rank-one class* is coefficientwise scaling of a diagonal presentation.
 The Hasse-invariant correction is expressed through the presentation's rank and coefficient
 product. -/
 theorem hasseInvariant_mk_rankOne_mul_mk (a : Kˣ) (p : RegularFormPresentation K) :
@@ -246,7 +257,7 @@ theorem hasseInvariant_mk_rankOne_mul_mk (a : Kˣ) (p : RegularFormPresentation 
         quaternionClass a (∏ i, p.2 i) ^ (p.1 - 1) := by
   rw [mk_mul_mk, RegularFormPresentation.rankOne_tmul, hasseInvariant_mk_scale]
 
-/-- **Orthogonal-sum formula** for regular-form classes: the cross term is the quaternion
+/-- *Orthogonal-sum formula* for regular-form classes: the cross term is the quaternion
 symbol of their discriminants. -/
 theorem hasseInvariant_add (x y : RegularFormClass K) :
     hasseInvariant (x + y) = hasseInvariant x * hasseInvariant y *
@@ -258,7 +269,7 @@ theorem hasseInvariant_add (x y : RegularFormClass K) :
       simpa only [discr_mk, quaternionClassOnSquareClasses_squareClass] using
         hasseInvariant_add_mk p q
 
-/-- The sum of `n` squares `n⟨1⟩` has trivial Hasse invariant. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has trivial Hasse invariant. -/
 @[simp]
 theorem hasseInvariant_natCast (n : ℕ) : hasseInvariant (n : RegularFormClass K) = 1 := by
   induction n with
@@ -267,14 +278,15 @@ theorem hasseInvariant_natCast (n : ℕ) : hasseInvariant (n : RegularFormClass 
     rw [Nat.cast_succ, hasseInvariant_add, ih, hasseInvariant_one, discr_natCast, discr_one,
       quaternionClassOnSquareClasses_zero_left, one_mul, one_mul]
 
-/-- The sum of `n` squares `n⟨1⟩` has trivial Hasse invariant, for a numeral `n ≥ 2`. -/
+/-- The sum of {lean}`n` squares $`n\langle1\rangle` has trivial Hasse invariant, for a numeral
+$`n \ge 2`. -/
 @[simp]
 theorem hasseInvariant_ofNat (n : ℕ) [n.AtLeastTwo] :
     hasseInvariant (ofNat(n) : RegularFormClass K) = 1 :=
   hasseInvariant_natCast n
 
-/-- **Scaling formula** for any regular-form class: multiplying by `⟨a⟩` changes the Hasse
-invariant by a rank-dependent sign symbol and a symbol with its discriminant. -/
+/-- *Scaling formula* for any regular-form class: multiplying by $`\langle a\rangle` changes the
+Hasse invariant by a rank-dependent sign symbol and a symbol with its discriminant. -/
 theorem hasseInvariant_mk_rankOne_mul (a : Kˣ) (x : RegularFormClass K) :
     hasseInvariant (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ * x) =
       hasseInvariant x * quaternionClass a (-1) ^ (rank x).choose 2 *
@@ -284,12 +296,12 @@ theorem hasseInvariant_mk_rankOne_mul (a : Kˣ) (x : RegularFormClass K) :
     simpa only [rank_mk, discr_mk, quaternionClassOnSquareClasses_squareClass] using
       hasseInvariant_mk_rankOne_mul_mk a p
 
-/-- The hyperbolic plane `⟨1, -1⟩` has trivial Hasse invariant. -/
+/-- The hyperbolic plane $`\langle1, -1\rangle` has trivial Hasse invariant. -/
 @[simp]
 theorem hasseInvariant_hyperbolicClass : hasseInvariant (hyperbolicClass K) = 1 := by
   rw [hyperbolicClass_def, hasseInvariant_mk_binary, quaternionClass_one_left]
 
-/-- The Hasse invariant is `2`-torsion: it lies in the `2`-torsion of the Brauer group. -/
+/-- The Hasse invariant is $`2`-torsion: it lies in the $`2`-torsion of the Brauer group. -/
 @[simp]
 theorem hasseInvariant_sq (x : RegularFormClass K) : hasseInvariant x ^ 2 = 1 := by
   induction x using Quotient.inductionOn with
@@ -299,9 +311,9 @@ theorem hasseInvariant_sq (x : RegularFormClass K) : hasseInvariant x ^ 2 = 1 :=
     rw [← prod_pow]
     exact prod_eq_one fun j _ => quaternionClass_sq _ _
 
-/-- **The Hasse invariant of a pure quaternion norm form**: the ternary form `⟨-a, -b, ab⟩`, which
-is the norm form of `ℍ[K,a,b]` on its pure quaternions, has Hasse invariant
-`[(a, b)] · [(-1, -1)]`. -/
+/-- *The Hasse invariant of a pure quaternion norm form*: the ternary form
+$`\langle-a, -b, ab\rangle`, which is the norm form of $`\mathbb{H}[K,a,b]` on its pure quaternions,
+has Hasse invariant $`[(a, b)] \cdot [(-1, -1)]`. -/
 @[simp 1100]
 theorem hasseInvariant_mk_neg_neg_mul (a b : Kˣ) :
     hasseInvariant (Quotient.mk (regularFormSetoid K) ⟨3, ![-a, -b, a * b]⟩) =
@@ -326,8 +338,8 @@ theorem hasseInvariant_mk_neg_neg_mul (a b : Kˣ) :
           ac_rfl
     _ = _ := by simp
 
-/-- The orthogonal sum of `n` copies of a rank-one class `⟨a⟩` has Hasse invariant
-`[(a, -1)]^C(n, 2)`. -/
+/-- The orthogonal sum of {lean}`n` copies of a rank-one class $`\langle a\rangle` has Hasse
+invariant $`[(a, -1)]^C(n, 2)`. -/
 theorem hasseInvariant_nsmul_mk_rankOne (n : ℕ) (a : Kˣ) :
     hasseInvariant (n • Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) =
       quaternionClass a (-1) ^ n.choose 2 := by
@@ -343,11 +355,12 @@ section Semireal
 
 variable [IsSemireal K]
 
-/-- **Rank, discriminant, and Hasse invariant do not classify regular forms over a semireal
-field**: `4 • 1 = ⟨1, 1, 1, 1⟩` and `4 • ⟨-1⟩ = ⟨-1, -1, -1, -1⟩` are not isometric because `-1`
-is not a sum of squares in `K`, although both have rank `4`, trivial discriminant, and trivial
-Hasse invariant (`[(-1, -1)]` occurs `C(4, 2) = 6` times). In particular this holds over every
-ordered field, such as `ℚ` and `ℝ`. -/
+/-- *Rank, discriminant, and Hasse invariant do not classify regular forms over a semireal field*:
+$`4 \cdot 1 = \langle1, 1, 1, 1\rangle` and
+$`4 \cdot \langle-1\rangle = \langle-1, -1, -1, -1\rangle` are not isometric because $`-1` is not a
+sum of squares in {lean}`K`, although both have rank $`4`, trivial discriminant, and trivial Hasse
+invariant ($`[(-1, -1)]` occurs $`C(4, 2) = 6` times). In particular this holds over every ordered
+field, such as $`\mathbb{Q}` and $`\mathbb{R}`. -/
 theorem four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one :
     (4 : ℕ) • (1 : RegularFormClass K) ≠
       4 • Quotient.mk (regularFormSetoid K) ⟨1, fun _ => (-1 : Kˣ)⟩ := by
@@ -360,7 +373,7 @@ theorem four_nsmul_one_ne_four_nsmul_mk_rankOne_neg_one :
     simp [Pi.single_apply]
   exact IsSemireal.not_isSumSq_neg_one K (by rw [← hneg, presentedForm_apply]; simp)
 
-/-- **Worked example.** Over any semireal field `K`, `4 • 1 = ⟨1, 1, 1, 1⟩` and
+/-- *Worked example.* Over any semireal field `K`, `4 • 1 = ⟨1, 1, 1, 1⟩` and
 `4 • ⟨-1⟩ = ⟨-1, -1, -1, -1⟩` share rank `4`, discriminant `0`, and Hasse invariant `1`, yet are
 not isometric. -/
 example :
@@ -385,7 +398,7 @@ end Semireal
 
 end RegularFormClass
 
-/-- **Worked example.** Over `ℝ` the binary forms `⟨1, 1⟩` and `⟨-1, -1⟩` have the same rank and
+/-- *Worked example.* Over `ℝ` the binary forms `⟨1, 1⟩` and `⟨-1, -1⟩` have the same rank and
 the same discriminant, and they are told apart by their Hasse invariants: `[(1, 1)]` is trivial,
 while `[(-1, -1)]` is the class of Hamilton's quaternions, which is not. -/
 example : RegularFormClass.hasseInvariant

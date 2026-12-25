@@ -7,68 +7,75 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Elementary
 import TauCeti.LinearAlgebra.QuadraticForm.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of the stabilizer of a singular vector in the elementary orthogonal group
 
-Let `Q` be a quadratic form with un-halved polar form `B = polar Q`, let
-`E_{u,w} x = x + B x u • w - B x w • u - (Q w * B x u) • u` be the Eichler transvection of a
-singular vector `u` and a vector `w` orthogonal to it, and let `EO(Q)`
-(`QuadraticMap.elementaryOrthogonalGroup Q`) be the group that these generate. This file
-determines how the stabilizer of a singular vector `u` in `EO(Q)` moves the other singular
-vectors. Over a field, if `B` is nondegenerate and the dimension is greater than four, two
-singular vectors `x` and `y` outside `K ∙ u` are joined up to a scalar by an element of `EO(Q)`
-fixing `u` as soon as both are orthogonal to `u` or neither is. An isometry fixing `u` preserves
-orthogonality to `u`, so on the singular points other than `K ∙ u` the stabilizer has at most
-these two orbits: `EO(Q)` acts on the singular points as a group of rank at most three. This is
-the input for the primitivity of that action, and hence for Iwasawa's simplicity criterion.
+Let $`Q` be a quadratic form with un-halved polar form $`B = \operatorname{polar}(Q)`, let
+$`E_{u,w}(x) = x + B(x, u) \cdot w - B(x, w) \cdot u - (Q(w) \cdot B(x, u)) \cdot u` be the Eichler
+transvection of a singular vector $`u` and a vector $`w` orthogonal to it, and let
+$`\operatorname{EO}(Q)` ({name}`QuadraticMap.elementaryOrthogonalGroup` of $`Q`) be the group that
+these generate. This file determines how the stabilizer of a singular vector $`u` in
+$`\operatorname{EO}(Q)` moves the other singular vectors. Over a field, if $`B` is nondegenerate and
+the dimension is greater than four, two singular vectors $`x` and $`y` outside $`K \cdot u` are
+joined up to a scalar by an element of $`\operatorname{EO}(Q)` fixing $`u` as soon as both are
+orthogonal to $`u` or neither is. An isometry fixing $`u` preserves orthogonality to $`u`, so on the
+singular points other than $`K \cdot u` the stabilizer has at most these two orbits:
+$`\operatorname{EO}(Q)` acts on the singular points as a group of rank at most three. This is the
+input for the primitivity of that action, and hence for Iwasawa's simplicity criterion.
 
-**Vectors not orthogonal to `u`.** The transvections `E_{u,w}` fix `u`, and they already suffice.
-Over any commutative ring, let `Q u = 0`, `Q x = Q y`, and let `B u x = B u y` be a unit `b`. Then
-`w = b⁻¹ • (y - x)` is orthogonal to `u`, and `E_{u,w} x = y`
-(`QuadraticMap.exists_transvection_apply_eq_of_isUnit_polar`): the coefficient of `u` in
-`E_{u,w} x` is `-(B x w + Q w * b)`, and `Q w * b = b⁻¹ * (2 * Q x - B x y) = -B x w`. The same
-transvection fixes every `v` orthogonal to `u` with `B v x = B v y`. In particular, over a
-field, two singular vectors `x` and `y` not orthogonal to `u` satisfy
-`E_{u,w} x = (B u x / B u y) • y` for a suitable `w`
-(`QuadraticMap.exists_transvection_apply_eq_smul_of_polar_ne_zero`).
+*Vectors not orthogonal to $`u`.* The transvections $`E_{u,w}` fix $`u`, and they already suffice.
+Over any commutative ring, let $`Q(u) = 0`, $`Q(x) = Q(y)`, and let $`B(u, x) = B(u, y)` be a unit
+$`b`. Then $`w = b^{-1} \cdot (y - x)` is orthogonal to $`u`, and $`E_{u,w} x = y`
+({forward}`QuadraticMap.exists_transvection_apply_eq_of_isUnit_polar`): the coefficient of $`u` in
+$`E_{u,w} x` is $`-(B(x, w) + Q(w) \cdot b)`, and
+$`Q(w) \cdot b = b^{-1} \cdot (2 \cdot Q(x) - B(x, y)) = -B(x, w)`. The same transvection fixes
+every $`v` orthogonal to $`u` with $`B(v, x) = B(v, y)`. In particular, over a field, two singular
+vectors $`x` and $`y` not orthogonal to $`u` satisfy $`E_{u,w} x = (B u x / B u y) \cdot y` for a
+suitable $`w` ({forward}`QuadraticMap.exists_transvection_apply_eq_smul_of_polar_ne_zero`).
 
-**Vectors orthogonal to `u`.** Let `x` and `y` be singular, orthogonal to `u`, and outside
-`K ∙ u`. Let `z` be a singular vector orthogonal to `u` and orthogonal to neither `x` nor `y`,
-and put `c = B z x / B z y`. By the first step, applied to `z`, `x` and `c • y`, a transvection
-`E_{z,w}` sends `x` to `c • y`, and it fixes `u`. The singular partner theorem
-`QuadraticMap.exists_isotropic_polar_eq_one_and_polar_eq_zero_and_polar_ne_zero` gives
-such a `z` with `B x z = 1` in dimension greater than four. This case does not require
-`u` to be singular or nonzero.
+*Vectors orthogonal to $`u`.* Let $`x` and $`y` be singular, orthogonal to $`u`, and outside
+$`K \cdot u`. Let $`z` be a singular vector orthogonal to $`u` and orthogonal to neither $`x` nor
+$`y`, and put $`c = B(z, x) / B(z, y)`. By the first step, applied to $`z`, $`x` and $`c \cdot y`, a
+transvection $`E_{z,w}` sends $`x` to $`c \cdot y`, and it fixes $`u`. The singular partner theorem
+{name}`QuadraticMap.exists_isotropic_polar_eq_one_and_polar_eq_zero_and_polar_ne_zero` gives such a
+$`z` with $`B(x, z) = 1` in dimension greater than four. This case does not require $`u` to be
+singular or nonzero.
 
-The bound on the dimension is sharp. In dimension four with Witt index two the singular points
-form a grid `ℙ¹ × ℙ¹`, the two lines through a point consist of the points orthogonal to it, and
-`EO(Q)` preserves each of the two families of lines, so the stabilizer of a point does not join
-the two lines through it. The scalar is needed as well: classically, in dimension five the
-stabilizer of `u` acts on the three-dimensional space `u^⊥ / K ∙ u` as `PSL₂(K)` acts on binary
-quadratic forms, which multiplies a singular vector by squares only.
+The bound on the dimension is sharp. In dimension four with Witt index two the singular points form
+a grid $`\mathbb{P}^1 \times \mathbb{P}^1`, the two lines through a point consist of the points
+orthogonal to it, and $`\operatorname{EO}(Q)` preserves each of the two families of lines, so the
+stabilizer of a point does not join the two lines through it. The scalar is needed as well:
+classically, in dimension five the stabilizer of $`u` acts on the three-dimensional space
+$`u^\perp / K \cdot u` as $`\operatorname{PSL}_2(K)` acts on binary quadratic forms, which
+multiplies a singular vector by squares only.
 
 ## Main results
 
-The declarations are in the namespace `QuadraticMap`.
+The declarations are in the namespace {name}`QuadraticMap`.
 
-* `exists_transvection_apply_eq_of_isUnit_polar`: one Eichler transvection `E_{u,w}` joins two
-  vectors of equal norm that pair to the same unit with `u`.
-* `exists_transvection_apply_eq_smul_of_polar_ne_zero`: over a field, one Eichler transvection
-  `E_{u,w}` joins, up to a scalar, two singular vectors not orthogonal to `u`.
-* `exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_ne_zero`: the
-  stabilizer of `u` joins, up to a scalar, any two singular vectors not orthogonal to `u`.
-* `exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_eq_zero`: in
-  dimension greater than four it joins, up to a scalar, any two singular vectors orthogonal to
-  `u` and outside `K ∙ u`.
-* `exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul`: the two cases
-  together.
+* {forward (full := QuadraticMap.exists_transvection_apply_eq_of_isUnit_polar)}`exists_transvection_apply_eq_of_isUnit_polar`:
+  one Eichler transvection $`E_{u,w}` joins two vectors of equal norm that pair to the same unit
+  with $`u`.
+* {forward (full := QuadraticMap.exists_transvection_apply_eq_smul_of_polar_ne_zero)}`exists_transvection_apply_eq_smul_of_polar_ne_zero`:
+  over a field, one Eichler transvection $`E_{u,w}` joins, up to a scalar, two singular vectors not
+  orthogonal to $`u`.
+* {forward (full := QuadraticMap.exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_ne_zero)}`exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_ne_zero`:
+  the stabilizer of $`u` joins, up to a scalar, any two singular vectors not orthogonal to $`u`.
+* {forward (full := QuadraticMap.exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_eq_zero)}`exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_eq_zero`:
+  in dimension greater than four it joins, up to a scalar, any two singular vectors orthogonal to
+  $`u` and outside $`K \cdot u`.
+* {forward (full := QuadraticMap.exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul)}`exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul`:
+  the two cases together.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 11.
-* L. C. Grove, *Classical Groups and Geometric Algebra* (2002), Chapters 6 and 14.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 11.
+* L. C. Grove, _Classical Groups and Geometric Algebra_ (2002), Chapters 6 and 14.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
 -/
 
 public section
@@ -81,10 +88,11 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M}
 
-/-- **One Eichler transvection joins two vectors with the same norm and the same unit pairing with
-a singular vector.** If `u` is singular, `Q x = Q y`, and `B u x = B u y` is a unit `b`, then the
-Eichler transvection `E_{u,w}` with `w = b⁻¹ • (y - x)` sends `x` to `y`. It fixes every vector
-`v` orthogonal to `u` with `B v x = B v y`, in particular `u` itself. -/
+/-- *One Eichler transvection joins two vectors with the same norm and the same unit pairing with a
+singular vector.* If {lean}`u` is singular, {lean}`Q x = Q y`, and $`B(u, x) = B(u, y)` is a unit
+$`b`, then the Eichler transvection $`E_{u,w}` with $`w = b^{-1} \cdot (y - x)` sends {lean}`x` to
+{lean}`y`. It fixes every vector $`v` orthogonal to {lean}`u` with $`B(v, x) = B(v, y)`, in
+particular {lean}`u` itself. -/
 theorem exists_transvection_apply_eq_of_isUnit_polar {u x y : M} (hu : Q u = 0)
     (hxy : Q x = Q y) (hux : IsUnit (polar Q u x)) (huxy : polar Q u x = polar Q u y) :
     ∃ (w : M) (huw : polar Q u w = 0), transvection Q hu huw x = y ∧
@@ -111,11 +119,12 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
 
-/-- **One Eichler transvection joins, up to a scalar, two singular vectors not orthogonal to a
-singular vector.** Over a field, if `u`, `x` and `y` are singular and neither `x` nor `y` is
-orthogonal to `u`, then some Eichler transvection `E_{u,w}` sends `x` to `c • y` with
-`c = B u x / B u y`. It fixes every vector `v` orthogonal to `u` with `B v x = c * B v y`, in
-particular `u` itself and every vector orthogonal to `u`, `x` and `y`. -/
+/-- *One Eichler transvection joins, up to a scalar, two singular vectors not orthogonal to a
+singular vector.* Over a field, if {lean}`u`, {lean}`x` and {lean}`y` are singular and neither
+{lean}`x` nor {lean}`y` is orthogonal to {lean}`u`, then some Eichler transvection $`E_{u,w}` sends
+{lean}`x` to $`c \cdot y` with $`c = B(u, x) / B(u, y)`. It fixes every vector $`v` orthogonal to
+{lean}`u` with $`B(v, x) = c \cdot B(v, y)`, in particular {lean}`u` itself and every vector
+orthogonal to {lean}`u`, {lean}`x` and {lean}`y`. -/
 theorem exists_transvection_apply_eq_smul_of_polar_ne_zero {u x y : V} (hu : Q u = 0)
     (hx : Q x = 0) (hy : Q y = 0) (hux : polar Q u x ≠ 0) (huy : polar Q u y ≠ 0) :
     ∃ (w : V) (huw : polar Q u w = 0),
@@ -129,10 +138,10 @@ theorem exists_transvection_apply_eq_smul_of_polar_ne_zero {u x y : V} (hu : Q u
   exact ⟨w, huw, hgx, fun v hvu hvxy =>
     hgv v hvu (by rw [polar_smul_right, smul_eq_mul, hvxy])⟩
 
-/-- **The stabilizer of a singular vector `u` is transitive, up to scalars, on the singular vectors
-not orthogonal to `u`.** If `u`, `x` and `y` are singular and neither `x` nor `y` is orthogonal to
-`u`, then some element of the elementary orthogonal group fixes `u` and sends `x` to
-`(B u x / B u y) • y`. -/
+/-- *The stabilizer of a singular vector {lean}`u` is transitive, up to scalars, on the singular
+vectors not orthogonal to {lean}`u`.* If {lean}`u`, {lean}`x` and {lean}`y` are singular and neither
+{lean}`x` nor {lean}`y` is orthogonal to {lean}`u`, then some element of the elementary orthogonal
+group fixes {lean}`u` and sends {lean}`x` to $`(B u x / B u y) \cdot y`. -/
 theorem exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_ne_zero
     {u x y : V} (hu : Q u = 0) (hx : Q x = 0) (hy : Q y = 0) (hux : polar Q u x ≠ 0)
     (huy : polar Q u y ≠ 0) :
@@ -141,11 +150,12 @@ theorem exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_
   exact ⟨_, transvection_mem_elementaryOrthogonalGroup hu huw, transvection_apply_self hu huw,
     hgx⟩
 
-/-- **The stabilizer of a vector `u` is transitive, up to scalars, on the singular vectors
-orthogonal to `u` and outside `K ∙ u`.** Over a field, let the polar form of `Q` be nondegenerate
-and let the dimension be greater than four. If `x` and `y` are singular, orthogonal to the
-vector `u`, and not multiples of `u`, then some element of the elementary orthogonal group fixes
-`u` and sends `x` to a nonzero multiple of `y`. Here `u` need not be singular. -/
+/-- *The stabilizer of a vector {lean}`u` is transitive, up to scalars, on the singular vectors
+orthogonal to {lean}`u` and outside $`K \cdot u`.* Over a field, let the polar form of {lean}`Q` be
+nondegenerate and let the dimension be greater than four. If {lean}`x` and {lean}`y` are singular,
+orthogonal to the vector {lean}`u`, and not multiples of {lean}`u`, then some element of the
+elementary orthogonal group fixes {lean}`u` and sends {lean}`x` to a nonzero multiple of {lean}`y`.
+Here {lean}`u` need not be singular. -/
 theorem exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_polar_eq_zero
     (hQ : (polarBilin Q).Nondegenerate) (hV : 4 < Module.rank K V) {u x y : V} (hx : Q x = 0)
     (hy : Q y = 0) (hux : polar Q u x = 0) (huy : polar Q u y = 0)
@@ -160,11 +170,12 @@ theorem exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul_of_
   exact ⟨_, transvection_mem_elementaryOrthogonalGroup hz hzw, _, div_ne_zero hzx hyz,
     hgv u huz (by rw [hux, huy, mul_zero]), hgx⟩
 
-/-- **The stabilizer of a singular vector `u` has at most two orbits, up to scalars, on the
-singular vectors outside `K ∙ u`.** Over a field, let the polar form of `Q` be nondegenerate and
-let the dimension be greater than four. If `u`, `x` and `y` are singular, `x ∉ K ∙ u`,
-`y ∉ K ∙ u`, and `B u x = 0 ↔ B u y = 0`, then some element of the elementary orthogonal group
-fixes `u` and sends `x` to a nonzero multiple of `y`. -/
+/-- *The stabilizer of a singular vector {lean}`u` has at most two orbits, up to scalars, on the
+singular vectors outside $`K \cdot u`.* Over a field, let the polar form of {lean}`Q` be
+nondegenerate and let the dimension be greater than four. If {lean}`u`, {lean}`x` and {lean}`y` are
+singular, $`x \notin K \cdot u`, $`y \notin K \cdot u`, and $`B u x = 0 \leftrightarrow B u y = 0`,
+then some element of the elementary orthogonal group fixes {lean}`u` and sends {lean}`x` to a
+nonzero multiple of {lean}`y`. -/
 theorem exists_mem_elementaryOrthogonalGroup_apply_eq_self_and_apply_eq_smul
     (hQ : (polarBilin Q).Nondegenerate) (hV : 4 < Module.rank K V) {u x y : V} (hu : Q u = 0)
     (hx : Q x = 0) (hy : Q y = 0) (hxu : x ∉ K ∙ u) (hyu : y ∉ K ∙ u)

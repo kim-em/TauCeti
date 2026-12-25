@@ -10,37 +10,46 @@ public import TauCeti.LinearAlgebra.Dual.Lemmas
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import Mathlib.LinearAlgebra.QuadraticForm.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic form on a module and its dual
 
-The polar form of `QuadraticForm.dualProd K M` pairs the two coordinate summands by evaluation.
-It is nondegenerate whenever the linear functionals on `M` separate points, with no assumption
-on the characteristic of `K` or the dimension of `M`.
+The polar form of {name}`QuadraticForm.dualProd` $`K` $`M` pairs the two coordinate summands by
+evaluation. It is nondegenerate whenever the linear functionals on $`M` separate points, with no
+assumption on the characteristic of $`K` or the dimension of $`M`.
 
-For a quadratic form `Q` whose polar form identifies a free module `M` with its dual, the
-orthogonal sum `Q ⊥ -Q` is isometric to the hyperbolic form on `Module.Dual R M × M`
-(`QuadraticForm.prod_neg_equivalent_dualProd`), again in every characteristic. Mathlib's
-`QuadraticForm.toDualProd` gives an isometry `Q ⊥ -Q → dualProd R M` when `2` is invertible; the
-isometry equivalence here is built from a bilinear form `B` with `B x x = Q x`, which a free module
-always carries.
+For a quadratic form $`Q` whose polar form identifies a free module $`M` with its dual, the
+orthogonal sum $`Q \bot -Q` is isometric to the hyperbolic form on
+$`\operatorname{Dual}_R(M) \times M` ({forward}`QuadraticForm.prod_neg_equivalent_dualProd`),
+again in every characteristic. Mathlib's {name}`QuadraticForm.toDualProd` gives an isometry
+$`Q \bot -Q \to \operatorname{dualProd}(R, M)` when $`2` is invertible; the isometry equivalence
+here is built from a bilinear form $`B` with $`B(x, x) = Q(x)`, which a free module always carries.
 
-More generally, a pairing `ψ : A →ₗ[K] Module.Dual K C` defines the quadratic form
-`(a, c) ↦ ψ a c` on `A × C`, the pullback of the hyperbolic form along `ψ × id`. Over a linearly
-ordered field, with `A` and `C` finite dimensional, both of its indices of inertia are the rank of
-`ψ` (`TauCeti.sigPos_dualProd_comp_prodMap`, `TauCeti.sigNeg_dualProd_comp_prodMap`). The form
-vanishes on `ker ψ × C`, which bounds the positive index above by the rank of `ψ`, and its radical
-lies in `ker ψ × ker ψ.flip`, which bounds the sum of the two indices below by the sum of the ranks
-of `ψ` and of the transposed pairing `ψ.flip : C →ₗ[K] Module.Dual K A`. These two ranks agree
-(`LinearMap.finrank_range_flip`), and the automorphism `(a, c) ↦ (a, -c)` negates the form, so the
-two indices agree. For `ψ = id` this is the hyperbolic form on `Module.Dual K C × C`, whose indices
-are both `dim C` (`TauCeti.sigPos_dualProd`, `TauCeti.sigNeg_dualProd`).
+More generally, a $`K`-linear pairing $`\psi : A \to \operatorname{Dual}_K(C)` defines the
+quadratic form $`(a, c) \mapsto \psi a c` on $`A \times C`, the pullback of the hyperbolic form
+along $`\psi \times id`. Over a linearly ordered field, with $`A` and $`C` finite dimensional, both
+of its indices of inertia are the rank of $`\psi` ({forward}`TauCeti.sigPos_dualProd_comp_prodMap`,
+{forward}`TauCeti.sigNeg_dualProd_comp_prodMap`). The form vanishes on $`\ker \psi \times C`, which
+bounds the positive index above by the rank of $`\psi`, and its radical lies in
+$`\ker \psi \times \ker \operatorname{flip}(\psi)`, which bounds the sum of the two indices below by
+the sum of the ranks of $`\psi` and of the transposed pairing
+$`\operatorname{flip}(\psi) : C \to \operatorname{Dual}_K(A)`. These two ranks agree
+({name}`LinearMap.finrank_range_flip`), and the automorphism $`(a, c) \mapsto (a, -c)` negates the
+form, so the two indices agree. For $`\psi = id` this is the hyperbolic form on
+$`\operatorname{Dual}_K(C) \times C`, whose indices are both $`\dim C`
+({forward}`TauCeti.sigPos_dualProd`, {forward}`TauCeti.sigNeg_dualProd`).
 
-The intersection form of `S¹ × Y`, for a closed three-manifold `Y`, has this shape: in the
-decomposition `H²(S¹ × Y) ≅ H²(Y) × H¹(Y)` its quadratic form is `(b, c) ↦ 2 ψ_z(b, c)`, where
-`ψ_z(b, c) = ⟨pr₁^* θ ⌣ pr₂^* (b ⌣ c), z⟩` (`TopCat.sphereProdCupPairing`) for a homology class `z`
-of `S¹ × Y` and `θ ∈ H¹(S¹)` dual to the standard generator
-(`TopCat.sigPos_singularCupPairing_sphere`).
+The intersection form of $`S^1 \times Y`, for a closed three-manifold $`Y`, has this shape: in the
+decomposition $`H^2(S^1 \times Y) \cong H^2(Y) \times H^1(Y)` its quadratic form is
+$`(b, c) \mapsto 2 \psi_z(b, c)`, where
+$`\psi_z(b, c) = \langle \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* (b \smile c), z \rangle`
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Sphere.IntersectionForm")}`TopCat.sphereProdCupPairing`)
+for a homology class $`z` of $`S^1 \times Y` and $`\theta \in H^1(S^1)` dual to the standard
+generator
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Sphere.IntersectionForm")}`TopCat.sigPos_singularCupPairing_sphere`).
 -/
 
 public section
@@ -53,7 +62,7 @@ variable {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
 
 /-! ## The polar form of the hyperbolic form -/
 
-/-- **The polar form of the hyperbolic quadratic form** `Q (f, m) = f m` pairs each coordinate
+/-- *The polar form of the hyperbolic quadratic form* $`Q(f, m) = f(m)` pairs each coordinate
 summand with the other and neither with itself. -/
 @[simp]
 theorem polar_dualProd (p q : Module.Dual K M × M) :
@@ -62,7 +71,7 @@ theorem polar_dualProd (p q : Module.Dual K M × M) :
     LinearMap.add_apply, map_add]
   ring
 
-/-- The hyperbolic form is nondegenerate whenever the functionals on `M` separate points. -/
+/-- The hyperbolic form is nondegenerate whenever the functionals on {lean}`M` separate points. -/
 theorem nondegenerate_dualProd (hM : Function.Injective (Module.Dual.eval K M)) :
     (QuadraticForm.dualProd K M).Nondegenerate := by
   have hpolar : (QuadraticForm.dualProd K M).polarBilin = LinearMap.dualProd K M := by
@@ -82,8 +91,8 @@ variable {K A C : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddC
   [Module K A] [AddCommGroup C] [Module K C]
 
 omit [IsStrictOrderedRing K] in
-/-- The automorphism `(a, c) ↦ (a, -c)` negates the quadratic form of a pairing, so its two indices
-of inertia agree. -/
+/-- The automorphism $`(a, c) \mapsto (a, -c)` negates the quadratic form of a pairing, so its two
+indices of inertia agree. -/
 theorem sigNeg_dualProd_comp_prodMap_eq_sigPos (ψ : A →ₗ[K] Module.Dual K C) :
     sigNeg ((QuadraticForm.dualProd K C).comp (ψ.prodMap LinearMap.id)) =
       sigPos ((QuadraticForm.dualProd K C).comp (ψ.prodMap LinearMap.id)) :=
@@ -92,9 +101,9 @@ theorem sigNeg_dualProd_comp_prodMap_eq_sigPos (ψ : A →ₗ[K] Module.Dual K C
 
 variable [FiniteDimensional K A] [FiniteDimensional K C]
 
-/-- **The positive index of inertia of a pairing is its rank**: the quadratic form
-`(a, c) ↦ ψ a c` of a pairing `ψ : A →ₗ[K] Module.Dual K C` of finite-dimensional spaces has
-positive index of inertia the rank of `ψ`. -/
+/-- *The positive index of inertia of a pairing is its rank*: the quadratic form
+$`(a, c) \mapsto \psi a c` of a pairing {lean}`ψ : A →ₗ[K] Module.Dual K C` of finite-dimensional
+spaces has positive index of inertia the rank of {lean}`ψ`. -/
 theorem sigPos_dualProd_comp_prodMap (ψ : A →ₗ[K] Module.Dual K C) :
     sigPos ((QuadraticForm.dualProd K C).comp (ψ.prodMap LinearMap.id)) =
       finrank K (LinearMap.range ψ) := by
@@ -126,25 +135,25 @@ theorem sigPos_dualProd_comp_prodMap (ψ : A →ₗ[K] Module.Dual K C) :
   rw [(Submodule.prodEquiv _ _).finrank_eq, Module.finrank_prod] at h₄
   omega
 
-/-- **The negative index of inertia of a pairing is its rank**: the quadratic form
-`(a, c) ↦ ψ a c` of a pairing `ψ : A →ₗ[K] Module.Dual K C` of finite-dimensional spaces has
-negative index of inertia the rank of `ψ`. -/
+/-- *The negative index of inertia of a pairing is its rank*: the quadratic form
+$`(a, c) \mapsto \psi a c` of a pairing {lean}`ψ : A →ₗ[K] Module.Dual K C` of finite-dimensional
+spaces has negative index of inertia the rank of {lean}`ψ`. -/
 theorem sigNeg_dualProd_comp_prodMap (ψ : A →ₗ[K] Module.Dual K C) :
     sigNeg ((QuadraticForm.dualProd K C).comp (ψ.prodMap LinearMap.id)) =
       finrank K (LinearMap.range ψ) := by
   rw [sigNeg_dualProd_comp_prodMap_eq_sigPos, sigPos_dualProd_comp_prodMap]
 
 omit [FiniteDimensional K A] in
-/-- The hyperbolic form `(f, c) ↦ f c` on `Module.Dual K C × C` has positive index of inertia
-`dim C`. -/
+/-- The hyperbolic form $`(f, c) \mapsto f c` on {lean}`Module.Dual K C × C` has positive index of
+inertia $`\dim C`. -/
 theorem sigPos_dualProd : sigPos (QuadraticForm.dualProd K C) = finrank K C := by
   have h := sigPos_dualProd_comp_prodMap (LinearMap.id : Module.Dual K C →ₗ[K] Module.Dual K C)
   rw [LinearMap.prodMap_id, LinearMap.range_id, finrank_top, Subspace.dual_finrank_eq] at h
   exact h
 
 omit [FiniteDimensional K A] in
-/-- The hyperbolic form `(f, c) ↦ f c` on `Module.Dual K C × C` has negative index of inertia
-`dim C`. -/
+/-- The hyperbolic form $`(f, c) \mapsto f c` on {lean}`Module.Dual K C × C` has negative index of
+inertia $`\dim C`. -/
 theorem sigNeg_dualProd : sigNeg (QuadraticForm.dualProd K C) = finrank K C := by
   have h := sigNeg_dualProd_comp_prodMap (LinearMap.id : Module.Dual K C →ₗ[K] Module.Dual K C)
   rw [LinearMap.prodMap_id, LinearMap.range_id, finrank_top, Subspace.dual_finrank_eq] at h
@@ -154,7 +163,7 @@ end Signature
 
 end TauCeti
 
-/-! ## `Q ⊥ -Q` is hyperbolic -/
+/-! ## $`Q \bot -Q` is hyperbolic -/
 
 namespace QuadraticForm
 
@@ -162,13 +171,14 @@ section Ring
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
 
-/-- **`Q ⊥ -Q` is hyperbolic**, in every characteristic: if the polar form of a quadratic form `Q`
-on a free module identifies `M` with its dual, then `Q ⊥ -Q` is isometric to the hyperbolic form
-`(f, x) ↦ f x` on `Module.Dual R M × M`.
+/-- *$`Q \bot -Q` is hyperbolic*, in every characteristic: if the polar form of a quadratic form
+{lean}`Q` on a free module identifies {lean}`M` with its dual, then $`Q \bot -Q` is isometric to the
+hyperbolic form $`(f, x) \mapsto f x` on {lean}`Module.Dual R M × M`.
 
-Mathlib's `QuadraticForm.toDualProd` gives an isometry `Q ⊥ -Q → dualProd R M` when `2` is
-invertible; this theorem shows that `Q ⊥ -Q` and `dualProd R M` are isometric in every
-characteristic, for free `M` with bijective `polarBilin`. -/
+Mathlib's {name}`QuadraticForm.toDualProd` gives an isometry
+$`Q \bot -Q \to \operatorname{dualProd}(R, M)` when $`2` is invertible; this theorem shows that
+$`Q \bot -Q` and {lean}`dualProd R M` are isometric in every characteristic, for free {lean}`M` with
+bijective {name (full := QuadraticMap.polarBilin)}`polarBilin`. -/
 theorem prod_neg_equivalent_dualProd (Q : QuadraticForm R M)
     (hQ : Function.Bijective Q.polarBilin) :
     (Q.prod (-Q)).Equivalent (dualProd R M) := by
@@ -201,9 +211,9 @@ theorem prod_neg_equivalent_dualProd (Q : QuadraticForm R M)
 
 end Ring
 
-/-- **`Q ⊥ -Q` is hyperbolic** over a field, for a finite-dimensional quadratic form `Q` with
-nondegenerate polar form: `Q ⊥ -Q` is isometric to the hyperbolic form on `Module.Dual K V × V`.
-No assumption on the characteristic of `K` is needed. -/
+/-- *$`Q \bot -Q` is hyperbolic* over a field, for a finite-dimensional quadratic form {lean}`Q`
+with nondegenerate polar form: $`Q \bot -Q` is isometric to the hyperbolic form on
+{lean}`Module.Dual K V × V`. No assumption on the characteristic of {lean}`K` is needed. -/
 theorem prod_neg_equivalent_dualProd_of_nondegenerate {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (Q : QuadraticForm K V)
     (hQ : Q.polarBilin.Nondegenerate) :

@@ -15,59 +15,71 @@ public import TauCeti.LinearAlgebra.Projectivization.Projector
 
 import Mathlib.LinearAlgebra.Matrix.Action
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian projector of a line
 
-For a vector `x : ι → K` over a field with an involution `star`,
-`TauCeti.rankOneHermitianProjector x` is the matrix `x x* / (x* x)`, with entries
-`x i * star (x j) / ∑ k, star (x k) * x k`. When `x* x ≠ 0` it is the orthogonal projector onto the
-line spanned by `x` for the Hermitian form `star v ⬝ᵥ w`. It is unchanged when `x` is rescaled, so
-it descends to a map `Projectivization.hermitianProjector : ℙ K (ι → K) → Matrix ι ι K`.
+For a vector $`x : \iota \to K` over a field with an involution {name}`star`,
+{forward}`TauCeti.rankOneHermitianProjector` $`x` is the matrix $`x x^* / (x^* x)`, with entries
+$`x_i \operatorname{star}(x_j) / \sum_k \operatorname{star}(x_k) x_k`. When $`x^* x \ne 0` it is the
+orthogonal projector onto the line spanned by $`x` for the Hermitian form
+$`\operatorname{star}(v) \cdot w`. It is unchanged when $`x` is rescaled, so it descends to a map
+{forward}`Projectivization.hermitianProjector` from $`\mathbb{P} K (\iota \to K)` to the
+$`\iota \times \iota` matrices over $`K`.
 
-The *Hermitian projector locus* `TauCeti.hermitianProjectorLocus ι K` consists of the star
-projections (self-adjoint idempotents, `IsStarProjection`) of trace one. In characteristic zero a
-matrix of the locus is the Hermitian projector of each of its columns with nonzero diagonal entry
-(`TauCeti.rankOneHermitianProjector_col_eq_self`). Over `ℝ` or `ℂ` the map
-`Projectivization.hermitianProjector` is a bijection from `ℙ 𝕜 (ι → 𝕜)` onto the locus. It
-carries the standard affine open `{x_i ≠ 0}` onto the matrices of the locus with nonzero `i`-th
-diagonal entry, and the standard affine chart at `i` is read off the `i`-th column of the
-Hermitian projector `A` as the ratios `A (i.succAbove k) i / A i i`, so the affine charts of
-projective space are rational in the matrix entries.
+The _Hermitian projector locus_ {forward}`TauCeti.hermitianProjectorLocus` of
+$`\iota \times \iota` matrices over $`K` consists of the star projections (self-adjoint
+idempotents, {name}`IsStarProjection`) of trace one. In characteristic zero a matrix of the locus
+is the Hermitian projector of each of its columns with nonzero diagonal entry
+({forward}`TauCeti.rankOneHermitianProjector_col_eq_self`). Over $`\mathbb{R}` or $`\mathbb{C}`
+the map {forward}`Projectivization.hermitianProjector` is a bijection from
+$`\mathbb{P} \mathbb{k} (\iota \to \mathbb{k})` onto the locus. It carries the standard affine open
+$`\{x_i \ne 0\}` onto the matrices of the locus with nonzero $`i`-th diagonal entry, and the
+standard affine chart at $`i` is read off the $`i`-th column of the Hermitian projector $`A` as the
+ratios $`A_{\operatorname{succAbove}_i(k),\, i} / A_{i i}`, so the affine charts of projective space
+are rational in the matrix entries.
 
-For a field with trivial involution, such as `ℝ`, this is the rank-one projector
-`TauCeti.rankOneProjector` and its locus is `TauCeti.projectorLocus`
-(`TauCeti.rankOneHermitianProjector_eq_rankOneProjector`). Over `ℂ` the transpose-based projector
-is not the right object: `xᵀ x` vanishes on the nonzero vectors with `∑ k, x k ^ 2 = 0`, and the
-matrices `x xᵀ / (xᵀ x)` are not self-adjoint. The Hermitian projector instead realizes complex
-projective space as a set of Hermitian matrices, which is a real algebraic set in the real and
-imaginary parts of the entries. Its topological and semialgebraic properties are in
-`TauCeti.Geometry.RealAlgebraic.HermitianProjectorEmbedding`.
+For a field with trivial involution, such as $`\mathbb{R}`, this is the rank-one projector
+{name}`TauCeti.rankOneProjector` and its locus is {name}`TauCeti.projectorLocus`
+({forward}`TauCeti.rankOneHermitianProjector_eq_rankOneProjector`). Over $`\mathbb{C}` the
+transpose-based projector is not the right object: $`x^T x` vanishes on the nonzero vectors with
+$`\sum_k x_k^2 = 0`, and the matrices $`x x^T / (x^T x)` are not self-adjoint. The Hermitian
+projector instead realizes complex projective space as a set of Hermitian matrices, which is a real
+algebraic set in the real and imaginary parts of the entries. Its topological and semialgebraic
+properties are in {module -checked}`TauCeti.Geometry.RealAlgebraic.HermitianProjectorEmbedding`.
 
 ## Main declarations
 
-* `TauCeti.rankOneHermitianProjector x`: the matrix `x x* / (x* x)`.
-* `TauCeti.hermitianProjectorLocus ι K`: the star projections of trace one.
-* `Projectivization.hermitianProjector`: the Hermitian projector of a line of `ι → K`.
+* {forward}`TauCeti.rankOneHermitianProjector` $`x`: the matrix $`x x^* / (x^* x)`.
+* {forward}`TauCeti.hermitianProjectorLocus`: the star projections of trace one in the
+  $`\iota \times \iota` matrices over $`K`.
+* {forward}`Projectivization.hermitianProjector`: the Hermitian projector of a line of
+  $`\iota \to K`.
 
 ## Main results
 
-* `TauCeti.rankOneHermitianProjector_mem_hermitianProjectorLocus`: the Hermitian projector of a
-  vector with `x* x ≠ 0` lies in the locus.
-* `TauCeti.rankOneHermitianProjector_col_eq_self`: a matrix in the locus is the Hermitian
+* {forward}`TauCeti.rankOneHermitianProjector_mem_hermitianProjectorLocus`: the Hermitian projector
+  of a vector with $`x^* x \ne 0` lies in the locus.
+* {forward}`TauCeti.rankOneHermitianProjector_col_eq_self`: a matrix in the locus is the Hermitian
   projector of each of its columns with nonzero diagonal entry.
-* `TauCeti.rankOneHermitianProjector_unitary_mulVec` and
-  `Projectivization.hermitianProjector_unitary_smul`: moving a vector or a line by a unitary
-  matrix `U` conjugates its Hermitian projector by `U`.
-* `Projectivization.hermitianProjector_injective` and `Projectivization.range_hermitianProjector`:
-  over `ℝ` or `ℂ` the Hermitian projector map is a bijection from `ℙ 𝕜 (ι → 𝕜)` onto the locus.
-* `Projectivization.image_hermitianProjector_affineOpen`: the image of a standard affine open.
-* `Projectivization.affineChart_eq_hermitianProjector_div`: the standard affine charts in terms of
-  the entries of the Hermitian projector.
+* {forward}`TauCeti.rankOneHermitianProjector_unitary_mulVec` and
+  {forward}`Projectivization.hermitianProjector_unitary_smul`: moving a vector or a line by a
+  unitary matrix $`U` conjugates its Hermitian projector by $`U`.
+* {forward}`Projectivization.hermitianProjector_injective` and
+  {forward}`Projectivization.range_hermitianProjector`: over $`\mathbb{R}` or $`\mathbb{C}` the
+  Hermitian projector map is a bijection from $`\mathbb{P} \mathbb{k} (\iota \to \mathbb{k})` onto
+  the locus.
+* {forward}`Projectivization.image_hermitianProjector_affineOpen`: the image of a standard affine
+  open.
+* {forward}`Projectivization.affineChart_eq_hermitianProjector_div`: the standard affine charts in
+  terms of the entries of the Hermitian projector.
 
 ## References
 
-J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und
+J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und
 ihrer Grenzgebiete (3) 36, Springer, 1998, §3.4, for real projective space as the algebraic set of
 symmetric idempotent matrices of trace one. The Hermitian projector is the same construction for
 the standard Hermitian form.
@@ -82,9 +94,10 @@ namespace TauCeti
 
 variable {ι K : Type*} [Fintype ι] [Field K] [StarRing K]
 
-/-- The Hermitian projector `x x* / (x* x)` of a vector `x : ι → K`. When `x* x ≠ 0` it is the
-orthogonal projector onto the line spanned by `x` for the Hermitian form `star v ⬝ᵥ w`; when
-`x* x = 0`, for instance for `x = 0`, it is the zero matrix. -/
+/-- The Hermitian projector $`x x^* / (x^* x)` of a vector $`x : \iota \to K`. When $`x^* x \ne 0`
+it is the orthogonal projector onto the line spanned by {lean}`x` for the Hermitian form
+$`\operatorname{star}(v) \cdot w`; when {lean}`x* x = 0`, for instance for $`x = 0`, it is the zero
+matrix. -/
 def rankOneHermitianProjector (x : ι → K) : Matrix ι ι K :=
   (star x ⬝ᵥ x)⁻¹ • vecMulVec x (star x)
 
@@ -112,8 +125,8 @@ theorem rankOneHermitianProjector_smul {c : K} (hc : c ≠ 0) (x : ι → K) :
   · simp [hx]
   field_simp
 
-/-- For a field with trivial involution, such as `ℝ`, the Hermitian projector is the rank-one
-projector `x xᵀ / (xᵀ x)`. -/
+/-- For a field with trivial involution, such as $`\mathbb{R}`, the Hermitian projector is the
+rank-one projector $`x x^T / (x^T x)`. -/
 theorem rankOneHermitianProjector_eq_rankOneProjector [TrivialStar K] (x : ι → K) :
     rankOneHermitianProjector x = rankOneProjector x := by
   simp [rankOneHermitianProjector, rankOneProjector_def, star_trivial]
@@ -123,7 +136,7 @@ theorem rankOneHermitianProjector_mulVec (x y : ι → K) :
   rw [rankOneHermitianProjector, smul_mulVec, vecMulVec_mulVec, op_smul_eq_smul, smul_smul,
     div_eq_inv_mul]
 
-/-- The Hermitian projector of a vector `x` with `x* x ≠ 0` fixes `x`. -/
+/-- The Hermitian projector of a vector {lean}`x` with $`x^* x \ne 0` fixes {lean}`x`. -/
 theorem rankOneHermitianProjector_mulVec_self {x : ι → K} (hx : star x ⬝ᵥ x ≠ 0) :
     rankOneHermitianProjector x *ᵥ x = x := by
   rw [rankOneHermitianProjector_mulVec, div_self hx, one_smul]
@@ -150,8 +163,8 @@ theorem trace_rankOneHermitianProjector {x : ι → K} (hx : star x ⬝ᵥ x ≠
   rw [rankOneHermitianProjector, trace_smul, trace_vecMulVec, dotProduct_comm x, smul_eq_mul,
     inv_mul_cancel₀ hx]
 
-/-- A vector `x` with `x* x ≠ 0` has the same Hermitian projector as `y` if and only if `x` and
-`y` span the same line. -/
+/-- A vector {lean}`x` with $`x^* x \ne 0` has the same Hermitian projector as {lean}`y` if and only
+if {lean}`x` and {lean}`y` span the same line. -/
 theorem rankOneHermitianProjector_eq_rankOneHermitianProjector_iff {x y : ι → K}
     (hx : star x ⬝ᵥ x ≠ 0) :
     rankOneHermitianProjector x = rankOneHermitianProjector y ↔ ∃ c : K, c • y = x := by
@@ -160,8 +173,9 @@ theorem rankOneHermitianProjector_eq_rankOneHermitianProjector_iff {x y : ι →
   · rintro ⟨c, rfl⟩
     exact rankOneHermitianProjector_smul (by rintro rfl; simp at hx) y
 
-/-- Multiplying a vector by a unitary matrix `U` conjugates its Hermitian projector by `U`:
-the Hermitian projector of `U x` is `U P U*`, where `P` is that of `x`. -/
+/-- Multiplying a vector by a unitary matrix {lean}`U` conjugates its Hermitian projector by
+{lean}`U`: the Hermitian projector of {lean}`U *ᵥ x` is $`U P U^*`, where $`P` is that of {lean}`x`.
+-/
 theorem rankOneHermitianProjector_unitary_mulVec [DecidableEq ι] {U : Matrix ι ι K}
     (hU : U ∈ unitaryGroup ι K) (x : ι → K) :
     rankOneHermitianProjector (U *ᵥ x) = U * rankOneHermitianProjector x * star U := by
@@ -170,9 +184,9 @@ theorem rankOneHermitianProjector_unitary_mulVec [DecidableEq ι] {U : Matrix ι
     Matrix.smul_mul, mul_vecMulVec, vecMulVec_mul, star_mulVec, star_eq_conjTranspose]
 
 variable (ι K) in
-/-- The *Hermitian projector locus*: the star projections (self-adjoint idempotents) of trace
-one. Over `ℝ` or `ℂ` these are exactly the Hermitian projectors of nonzero vectors
-(`Projectivization.range_hermitianProjector`). -/
+/-- The _Hermitian projector locus_: the star projections (self-adjoint idempotents) of trace one.
+Over $`\mathbb{R}` or $`\mathbb{C}` these are exactly the Hermitian projectors of nonzero vectors
+({forward}`Projectivization.range_hermitianProjector`). -/
 def hermitianProjectorLocus : Set (Matrix ι ι K) :=
   {A | IsStarProjection A ∧ A.trace = 1}
 
@@ -181,7 +195,7 @@ theorem mem_hermitianProjectorLocus {A : Matrix ι ι K} :
     A ∈ hermitianProjectorLocus ι K ↔ IsStarProjection A ∧ A.trace = 1 :=
   Iff.rfl
 
-/-- For a field with trivial involution, such as `ℝ`, the Hermitian projector locus is the
+/-- For a field with trivial involution, such as $`\mathbb{R}`, the Hermitian projector locus is the
 projector locus of symmetric idempotents of trace one. -/
 theorem hermitianProjectorLocus_eq_projectorLocus [TrivialStar K] :
     hermitianProjectorLocus ι K = projectorLocus ι K := by
@@ -190,7 +204,8 @@ theorem hermitianProjectorLocus_eq_projectorLocus [TrivialStar K] :
     conjTranspose_eq_transpose_of_trivial, IsSymm]
   tauto
 
-/-- The Hermitian projector of a vector with `x* x ≠ 0` lies in the Hermitian projector locus. -/
+/-- The Hermitian projector of a vector with $`x^* x \ne 0` lies in the Hermitian projector locus.
+-/
 theorem rankOneHermitianProjector_mem_hermitianProjectorLocus {x : ι → K} (hx : star x ⬝ᵥ x ≠ 0) :
     rankOneHermitianProjector x ∈ hermitianProjectorLocus ι K :=
   ⟨isStarProjection_rankOneHermitianProjector x, trace_rankOneHermitianProjector hx⟩
@@ -242,8 +257,8 @@ section Field
 
 variable {ι K : Type*} [Fintype ι] [Field K] [StarRing K]
 
-/-- The Hermitian projector of a line of `ι → K`: the matrix `x x* / (x* x)` for any nonzero
-vector `x` spanning the line. -/
+/-- The Hermitian projector of a line of $`\iota \to K`: the matrix $`x x^* / (x^* x)` for any
+nonzero vector $`x` spanning the line. -/
 def hermitianProjector (p : ℙ K (ι → K)) : Matrix ι ι K :=
   p.lift (fun x ↦ rankOneHermitianProjector x.val) fun x y c h ↦ by
     rw [h, rankOneHermitianProjector_smul]
@@ -255,15 +270,15 @@ theorem hermitianProjector_mk (x : ι → K) (hx : x ≠ 0) :
     hermitianProjector (mk K x hx) = rankOneHermitianProjector x :=
   Projectivization.lift_mk _ _ x hx
 
-/-- For a field with trivial involution, such as `ℝ`, the Hermitian projector of a line is its
-rank-one projector. -/
+/-- For a field with trivial involution, such as $`\mathbb{R}`, the Hermitian projector of a line is
+its rank-one projector. -/
 theorem hermitianProjector_eq_projector [TrivialStar K] :
     (hermitianProjector : ℙ K (ι → K) → Matrix ι ι K) = projector := by
   funext p
   induction p using ind with
   | h x hx => simp [rankOneHermitianProjector_eq_rankOneProjector]
 
-/-- Moving a line by a unitary matrix `U` conjugates its Hermitian projector by `U`. -/
+/-- Moving a line by a unitary matrix {lean}`U` conjugates its Hermitian projector by {lean}`U`. -/
 theorem hermitianProjector_unitary_smul [DecidableEq ι] (p : ℙ K (ι → K))
     (U : unitaryGroup ι K) :
     hermitianProjector ((Unitary.toUnits U : GL ι K) • p) =
@@ -281,8 +296,8 @@ open scoped ComplexOrder
 
 variable {ι 𝕜 : Type*} [Fintype ι] [RCLike 𝕜]
 
-/-- Over `ℝ` or `ℂ` the Hermitian projector of every line lies in the Hermitian projector
-locus. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the Hermitian projector of every line lies in the Hermitian
+projector locus. -/
 theorem hermitianProjector_mem_hermitianProjectorLocus (p : ℙ 𝕜 (ι → 𝕜)) :
     hermitianProjector p ∈ hermitianProjectorLocus ι 𝕜 := by
   induction p using ind with
@@ -290,8 +305,8 @@ theorem hermitianProjector_mem_hermitianProjectorLocus (p : ℙ 𝕜 (ι → �
     exact rankOneHermitianProjector_mem_hermitianProjectorLocus
       (dotProduct_star_self_eq_zero.not.mpr hx)
 
-/-- Over `ℝ` or `ℂ` the Hermitian projector map is injective: distinct lines of `ι → 𝕜` have
-distinct Hermitian projectors. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the Hermitian projector map is injective: distinct lines of
+$`\iota \to \mathbb{k}` have distinct Hermitian projectors. -/
 theorem hermitianProjector_injective :
     Function.Injective (hermitianProjector : ℙ 𝕜 (ι → 𝕜) → Matrix ι ι 𝕜) := by
   intro p q h
@@ -301,8 +316,8 @@ theorem hermitianProjector_injective :
   exact (rankOneHermitianProjector_eq_rankOneHermitianProjector_iff
     (dotProduct_star_self_eq_zero.not.mpr hx)).mp h
 
-/-- Over `ℝ` or `ℂ` the image of the Hermitian projector map is exactly the Hermitian projector
-locus. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the image of the Hermitian projector map is exactly the
+Hermitian projector locus. -/
 theorem range_hermitianProjector :
     Set.range (hermitianProjector : ℙ 𝕜 (ι → 𝕜) → Matrix ι ι 𝕜) =
       hermitianProjectorLocus ι 𝕜 := by
@@ -311,8 +326,9 @@ theorem range_hermitianProjector :
   obtain ⟨x, hx, rfl⟩ := exists_rankOneHermitianProjector_eq_of_mem_hermitianProjectorLocus hA
   exact ⟨mk 𝕜 x hx, hermitianProjector_mk x hx⟩
 
-/-- Over `ℝ` or `ℂ` the `i`-th diagonal entry of the Hermitian projector of a line, `|x_i|² / ‖x‖²`,
-vanishes exactly when the line lies outside the standard affine open `{x_i ≠ 0}`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the {lean}`i`-th diagonal entry of the Hermitian projector
+of a line, $`|x_i|^2 / \|x\|^2`, vanishes exactly when the line lies outside the standard affine
+open $`\{x_i \ne 0\}`. -/
 @[simp]
 theorem hermitianProjector_apply_self_eq_zero_iff {p : ℙ 𝕜 (ι → 𝕜)} {i : ι} :
     hermitianProjector p i i = 0 ↔ p ∉ affineOpen i := by
@@ -320,8 +336,9 @@ theorem hermitianProjector_apply_self_eq_zero_iff {p : ℙ 𝕜 (ι → 𝕜)} {
   | h x hx =>
     simp [rankOneHermitianProjector_apply, dotProduct_star_self_eq_zero.not.mpr hx]
 
-/-- Over `ℝ` or `ℂ` the Hermitian projector map sends the standard affine open `{x_i ≠ 0}` onto
-the matrices of the Hermitian projector locus with nonzero `i`-th diagonal entry. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the Hermitian projector map sends the standard affine open
+$`\{x_i \ne 0\}` onto the matrices of the Hermitian projector locus with nonzero {lean}`i`-th
+diagonal entry. -/
 theorem image_hermitianProjector_affineOpen (i : ι) :
     hermitianProjector '' affineOpen i = hermitianProjectorLocus ι 𝕜 ∩ {A | A i i ≠ 0} := by
   ext A
@@ -333,10 +350,11 @@ theorem image_hermitianProjector_affineOpen (i : ι) :
     obtain ⟨p, rfl⟩ := range_hermitianProjector.symm.subset hA
     exact ⟨p, not_not.mp (mt hermitianProjector_apply_self_eq_zero_iff.mpr hAi), rfl⟩
 
-/-- **The standard affine charts in the Hermitian projector model.** Over `ℝ` or `ℂ` the
-standard affine chart at `i` reads the coordinates of a line off its Hermitian projector `A`: the
-`k`-th coordinate is the ratio `A (i.succAbove k) i / A i i` of two entries of the `i`-th column.
-Outside the chart domain both sides are `0`. -/
+/-- *The standard affine charts in the Hermitian projector model.* Over $`\mathbb{R}` or
+$`\mathbb{C}` the standard affine chart at {lean}`i` reads the coordinates of a line off its
+Hermitian projector $`A`: the $`k`-th coordinate is the ratio
+$`A_{\operatorname{succAbove}_i(k),\, i} / A_{i i}` of two entries of the {lean}`i`-th column.
+Outside the chart domain both sides are $`0`. -/
 theorem affineChart_eq_hermitianProjector_div {n : ℕ} (i : Fin (n + 1))
     (p : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     affineChart i p =
@@ -357,8 +375,8 @@ end Projectivization
 
 namespace TauCeti
 
-/-- The Hermitian square norm of the homogeneous coordinates `(t, 1)` of a point `[t : 1]` of the
-projective line over `ℝ` or `ℂ` is `1 + |t|²`. -/
+/-- The Hermitian square norm of the homogeneous coordinates $`(t, 1)` of a point $`[t : 1]` of the
+projective line over $`\mathbb{R}` or $`\mathbb{C}` is $`1 + |t|^2`. -/
 theorem star_vec2_one_dotProduct_self {𝕜 : Type*} [RCLike 𝕜] (z : 𝕜) :
     star ![z, 1] ⬝ᵥ ![z, 1] = ((1 + ‖z‖ ^ 2 : ℝ) : 𝕜) := by
   simp [dotProduct, Fin.sum_univ_two, RCLike.conj_mul, add_comm]

@@ -19,32 +19,37 @@ import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Pow
 import TauCeti.LinearAlgebra.PiTensorProduct.Basis.Basic
 import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of endomorphisms on indexed tensor products
 
 This file computes the trace of diagonal and permutation-twisted endomorphisms on finite indexed
-tensor products `⨂[R] i : ι, M i` and `⨂[R] _ : ι, M` of free modules over a commutative semiring
-`R`, without requiring finite-rank hypotheses on the factors.
+tensor products $`\bigotimes[R] i : \iota, M i` and $`\bigotimes[R] \_ : \iota, M` of free modules
+over a commutative semiring $`R`, without requiring finite-rank hypotheses on the factors.
 
-For a pure permutation of tensor factors, the composite around each cycle is the identity of
-`M`. By `LinearMap.trace_id_eq_finrank` its trace is `N = Module.finrank R M`, so the trace of
-the permutation is `N ^ c(σ)`, where `c(σ) = Multiset.card σ.fullCycleType` counts all cycles,
-including fixed points. In infinite rank `N` is zero by convention, but the empty tensor power
-still has trace `1`.
+For a pure permutation of tensor factors, the composite around each cycle is the identity of $`M`.
+By {name}`LinearMap.trace_id_eq_finrank` its trace is $`N` = {forward_lean}`Module.finrank R M`, so
+the trace of the permutation is $`N^c(\sigma)`, where $`c(\sigma)` =
+{forward_lean}`Multiset.card (σ : Equiv.Perm ι).fullCycleType` counts all cycles, including fixed
+points. In infinite rank $`N` is zero by convention, but the empty tensor power still has trace
+$`1`.
 
 ## Main results
 
-* `LinearMap.trace_piTensorProduct_map`: the trace of `PiTensorProduct.map f` is the product of the
-  traces of the factor endomorphisms `f i`.
-* `LinearMap.trace_piTensorProduct_map_comp_reindex_inv`: the trace of
-  `(PiTensorProduct.map f).comp (PiTensorProduct.reindex R (fun _ ↦ M) σ⁻¹).toLinearMap` as a
-  product over `⟨σ⟩`-orbits.
-* `LinearMap.trace_piTensorProduct_map_comp_reindex`: the trace of
-  `(PiTensorProduct.map f).comp (PiTensorProduct.reindex R (fun _ ↦ M) σ).toLinearMap` as a
-  product over `⟨σ⟩`-orbits using inverse powers `σ⁻¹ ^ (t : ℕ) • ω.out`.
-* `PiTensorProduct.trace_reindex`: **the trace of a permutation of tensor factors** of a free
-  module is `N ^ c(σ)`.
+* {forward}`LinearMap.trace_piTensorProduct_map`: the trace of {name}`PiTensorProduct.map` $`f` is
+  the product of the traces of the factor endomorphisms $`f(i)`.
+* {forward}`LinearMap.trace_piTensorProduct_map_comp_reindex_inv`: the trace of
+  $`\operatorname{map}(f) \circ \operatorname{reindex}_R(\sigma^{-1})` as a
+  product over $`\langle\sigma\rangle`-orbits.
+* {forward}`LinearMap.trace_piTensorProduct_map_comp_reindex`: the trace of
+  $`\operatorname{map}(f) \circ \operatorname{reindex}_R(\sigma)` as a product over
+  $`\langle\sigma\rangle`-orbits using inverse powers
+  $`(\sigma^{-1})^{t} \cdot \operatorname{out}(\omega)`.
+* {forward}`PiTensorProduct.trace_reindex`: *the trace of a permutation of tensor factors* of a free
+  module is $`N^c(\sigma)`.
 -/
 
 public section
@@ -85,9 +90,9 @@ private theorem trace_piTensorProduct_map_eq_zero_of_not_finite {R ι : Type*} [
       (by simp [TauCeti.LinearMap.trace_eq_zero_of_not_finite hfin])]
 
 open scoped Classical in
-/-- **Trace of an indexed tensor product of endomorphisms.** Over any commutative semiring `R`,
-the trace of `PiTensorProduct.map f` on a finite tensor product of free `R`-modules equals the
-product of the traces of the factor endomorphisms `f i`. -/
+/-- *Trace of an indexed tensor product of endomorphisms.* Over any commutative semiring {lean}`R`,
+the trace of {lean}`PiTensorProduct.map f` on a finite tensor product of free {lean}`R`-modules
+equals the product of the traces of the factor endomorphisms $`f(i)`. -/
 theorem trace_piTensorProduct_map {R ι : Type*} [CommSemiring R] [Fintype ι] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [∀ i, Module.Free R (M i)]
     (f : ∀ i, M i →ₗ[R] M i) :
@@ -146,10 +151,11 @@ private theorem trace_piTensorProduct_map_comp_reindex_inv_zero {R ι M : Type*}
   simp [TauCeti.LinearMap.trace_eq_zero_of_not_finite hfin]
 
 open scoped Classical in
-/-- **Trace of a permutation-twisted tensor-product endomorphism (inverse reindex form).**
-For a free `R`-module `M`, a finite index type `ι`, factor endomorphisms `f i`, and a permutation
-`σ`, the trace of `(PiTensorProduct.map f).comp (PiTensorProduct.reindex R _ σ⁻¹)` equals the
-product over `⟨σ⟩`-orbits of the traces of the orbit cyclic compositions. -/
+/-- *Trace of a permutation-twisted tensor-product endomorphism (inverse reindex form).* For a free
+{lean}`R`-module {lean}`M`, a finite index type {lean}`ι`, factor endomorphisms $`f(i)`, and a
+permutation {lean}`σ`, the trace of
+{lean}`(PiTensorProduct.map f).comp (PiTensorProduct.reindex R (fun _ ↦ M) σ⁻¹).toLinearMap` equals
+the product over $`\langle\sigma\rangle`-orbits of the traces of the orbit cyclic compositions. -/
 theorem trace_piTensorProduct_map_comp_reindex_inv {R ι M : Type*}
     [CommSemiring R] [Fintype ι] [AddCommMonoid M] [Module R M] [Module.Free R M]
     (f : ι → M →ₗ[R] M) (σ : Equiv.Perm ι) :
@@ -203,10 +209,13 @@ theorem trace_piTensorProduct_map_comp_reindex_inv {R ι M : Type*}
   simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrixAlgEquiv_apply, LinearMap.toMatrix_apply]
 
 open scoped Classical in
-/-- **Trace of a permutation-twisted tensor-product endomorphism.** For a free `R`-module `M`, a
-finite index type `ι`, factor endomorphisms `f i`, and a permutation `σ`, the trace of
-`(PiTensorProduct.map f).comp (PiTensorProduct.reindex R _ σ)` equals the product over
-`⟨σ⟩`-orbits of `LinearMap.trace R M (List.ofFn fun t ↦ f ((σ⁻¹ ^ (t : ℕ)) ω.out)).prod`. -/
+/-- *Trace of a permutation-twisted tensor-product endomorphism.* For a free {lean}`R`-module
+{lean}`M`, a finite index type {lean}`ι`, factor endomorphisms $`f(i)`, and a permutation {lean}`σ`,
+the trace of
+{lean}`(PiTensorProduct.map f).comp (PiTensorProduct.reindex R (fun _ ↦ M) σ).toLinearMap` equals
+the product over $`\langle\sigma\rangle`-orbits of
+{lean}`fun ω : MulAction.orbitRel.Quotient (Subgroup.zpowers σ) ι ↦ LinearMap.trace R M (List.ofFn fun t : Fin (Function.minimalPeriod (σ • ·) ω.out) ↦ f ((σ⁻¹ ^ (t : ℕ)) ω.out)).prod`.
+-/
 theorem trace_piTensorProduct_map_comp_reindex {R ι M : Type*} [CommSemiring R] [Fintype ι]
     [AddCommMonoid M] [Module R M] [Module.Free R M] (f : ι → M →ₗ[R] M) (σ : Equiv.Perm ι) :
     LinearMap.trace R (⨂[R] _ : ι, M)
@@ -251,9 +260,10 @@ open Module
 
 variable {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- **The trace of a permutation of tensor factors.** On the tensor power of a free module `M`,
-reindexing the factors by `σ` has trace `N ^ c(σ)`, where `N = finrank R M` and `c(σ)` is the
-number of cycles of `σ`, fixed points included. -/
+/-- *The trace of a permutation of tensor factors.* On the tensor power of a free module {lean}`M`,
+reindexing the factors by {lean}`σ` has trace $`N^c(\sigma)`, where
+$`N = \operatorname{finrank}(R, M)` and $`c(\sigma)` is the number of cycles of {lean}`σ`, fixed
+points included. -/
 @[simp]
 theorem trace_reindex [Module.Free R M] (σ : Equiv.Perm ι) :
     LinearMap.trace R _ (reindex R (fun _ : ι => M) σ).toLinearMap =

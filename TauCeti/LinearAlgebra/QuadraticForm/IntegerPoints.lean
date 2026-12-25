@@ -11,31 +11,37 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Int.Interval
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer points on an ellipsoid with an arbitrary centre
 
-Let `w i` be positive weights. This file proves that the ellipsoid `∑ i, w i * (x i + a i) ^ 2 = c`
-contains only finitely many integer points, for every centre `-a` and every value `c`.
+Let $`w(i)` be positive weights. This file proves that the ellipsoid
+$`\sum_i w(i) (x(i) + a(i))^2 = c` contains only finitely many integer points, for every centre
+$`-a` and every value $`c`.
 
 Over an Archimedean ordered ring this holds for the solid ellipsoid
-`∑ i, w i * (x i + a i) ^ 2 ≤ c`, because the inequality bounds every coordinate. If the weights are
-rational, then no order is needed on the ring that contains the centre and the value: they may lie
-in an arbitrary nontrivial `ℚ`-algebra `A`, such as the field of complex numbers. To see this, apply
-to the equation a `ℚ`-linear form `π` on `A` with `π 1 = 1`. Completing the squares over `ℚ` gives
-`∑ i, w i * (x i + π (a i)) ^ 2 = π c - ∑ i, w i * (π (a i ^ 2) - π (a i) ^ 2)`, which is the
-equation of an ellipsoid over `ℚ`.
+$`\sum_i w(i) (x(i) + a(i))^2 \le c`, because the inequality bounds every coordinate. If the weights
+are rational, then no order is needed on the ring that contains the centre and the value: they may
+lie in an arbitrary nontrivial $`\mathbb{Q}`-algebra $`A`, such as the field of complex numbers. To
+see this, apply to the equation a $`\mathbb{Q}`-linear form $`\pi` on $`A` with $`\pi 1 = 1`.
+Completing the squares over $`\mathbb{Q}` gives
+$`\sum_i w(i) (x(i) + \pi(a(i)))^2 = \pi(c) - \sum_i w(i) (\pi(a(i)^2) - \pi(a(i))^2)`, which is the
+equation of an ellipsoid over $`\mathbb{Q}`.
 
 The weights make the form diagonal. For an arbitrary positive definite form with integer values, and
-the centre `0`, see `QuadraticMap.PosDef.finite_setOf_apply_le`.
+the centre $`0`, see
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.PosDef")}`QuadraticMap.PosDef.finite_setOf_apply_le`.
 
 ## Main results
 
-* `TauCeti.finite_setOf_sum_mul_intCast_add_sq_le`: over an Archimedean ordered ring, only finitely
-  many integer vectors `n` satisfy `∑ i, w i * (n i + a i) ^ 2 ≤ c`.
-* `TauCeti.finite_setOf_sum_smul_intCast_add_sq_eq`: **for positive rational weights, and for `a`
-  and `c` over an arbitrary nontrivial `ℚ`-algebra, only finitely many integer vectors `n` satisfy
-  `∑ i, w i • (n i + a i) ^ 2 = c`**.
+* {forward}`TauCeti.finite_setOf_sum_mul_intCast_add_sq_le`: over an Archimedean ordered ring, only
+  finitely many integer vectors $`n` satisfy $`\sum_i w(i) (n(i) + a(i))^2 \le c`.
+* {forward}`TauCeti.finite_setOf_sum_smul_intCast_add_sq_eq`: *for positive rational weights, and
+  for $`a` and $`c` over an arbitrary nontrivial $`\mathbb{Q}`-algebra, only finitely many integer
+  vectors $`n` satisfy $`\sum_i w(i) \cdot (n(i) + a(i))^2 = c`*.
 -/
 
 public section
@@ -44,8 +50,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **A solid ellipsoid over an Archimedean ordered ring contains only finitely many integer
-points**, whatever its centre. -/
+/-- *A solid ellipsoid over an Archimedean ordered ring contains only finitely many integer
+points*, whatever its centre. -/
 theorem finite_setOf_sum_mul_intCast_add_sq_le {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [Archimedean R] {w : ι → R} (hw : ∀ i, 0 < w i) (a : ι → R) (c : R) :
     {n : ι → ℤ | ∑ i, w i * (n i + a i) ^ 2 ≤ c}.Finite := by
@@ -63,9 +69,9 @@ theorem finite_setOf_sum_mul_intCast_add_sq_le {R : Type*} [CommRing R] [LinearO
   rw [Set.mem_Icc, Int.ceil_le, Int.le_floor]
   constructor <;> nlinarith [sq_nonneg (n i + a i - 1), sq_nonneg (n i + a i + 1)]
 
-/-- **An ellipsoid with positive rational weights contains only finitely many integer points**,
+/-- *An ellipsoid with positive rational weights contains only finitely many integer points*,
 whatever its centre and its value. The centre and the value lie in an arbitrary nontrivial
-`ℚ`-algebra `A`, on which no order is assumed. -/
+$`\mathbb{Q}`-algebra {lean}`A`, on which no order is assumed. -/
 theorem finite_setOf_sum_smul_intCast_add_sq_eq {A : Type*} [Ring A] [Algebra ℚ A] [Nontrivial A]
     {w : ι → ℚ} (hw : ∀ i, 0 < w i) (a : ι → A) (c : A) :
     {n : ι → ℤ | ∑ i, w i • ((n i : A) + a i) ^ 2 = c}.Finite := by

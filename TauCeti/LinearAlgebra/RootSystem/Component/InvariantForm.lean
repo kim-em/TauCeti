@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Component.Pairing
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.Hom
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.UniqueScale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms of a root system, component by component
@@ -18,61 +21,61 @@ the orthogonal sum of its restrictions to the components, and conversely any fam
 forms on the component pairings sums to an invariant form on the whole system. This file proves
 that restriction and orthogonal reconstruction are inverse bijections
 
-`P.InvariantForm ≃ ∀ C, (P.componentPairing C).InvariantForm`,
+$`\operatorname{InvariantForm}(P) \simeq \prod_{C} \operatorname{InvariantForm}(\operatorname{componentPairing}(P, C))`,
 
 and that they match positive-definite forms with families of positive-definite forms.
 
-On an irreducible component an invariant form is a scalar multiple of any other. Measured against
-a reference invariant form `B₀`, an invariant form `B` therefore has one scale per component,
-`RootPairing.InvariantForm.componentScale B₀ B C`, with `B = c_C • B₀` on the component space of
-`C`. When `B₀` is positive definite, for instance the canonical form `P.RootForm`, which restricts
-to the canonical form of every component, this identifies the positive-definite invariant forms
-with the families of positive scalars, one per component: the invariant metrics of a root system
-have exactly one free positive parameter per irreducible component. This parametrisation is
-natural: pulling forms back along an equivalence of root systems reindexes the scales by the
-induced bijection of irreducible components. Restriction and orthogonal reconstruction are natural
-in the same way, through the induced equivalences of component pairings
-`RootPairing.Equiv.componentPairingEquiv`.
+On an irreducible component an invariant form is a scalar multiple of any other. Measured against a
+reference invariant form $`B_0`, an invariant form $`B` therefore has one scale per component,
+$`\operatorname{componentScale}(B_0, B, C)`, with $`B = c_C \cdot B_0` on the component space of
+$`C`. When $`B_0` is positive definite, for instance the canonical form {name}`RootPairing.RootForm`
+of $`P`, which restricts to the canonical form of every component, this identifies the
+positive-definite invariant forms with the families of positive scalars, one per component: the
+invariant metrics of a root system have exactly one free positive parameter per irreducible
+component. This parametrisation is natural: pulling forms back along an equivalence of root systems
+reindexes the scales by the induced bijection of irreducible components. Restriction and orthogonal
+reconstruction are natural in the same way, through the induced equivalences of component pairings
+{name}`RootPairing.Equiv.componentPairingEquiv`.
 
 ## Main definitions
 
-* `RootPairing.InvariantForm.restrictComponent`: the restriction of an invariant form to the
-  component pairing of `C`.
-* `RootPairing.InvariantForm.ofComponent`: the orthogonal sum of invariant forms on the
+* {forward}`RootPairing.InvariantForm.restrictComponent`: the restriction of an invariant form to
+  the component pairing of $`C`.
+* {forward}`RootPairing.InvariantForm.ofComponent`: the orthogonal sum of invariant forms on the
   component pairings.
-* `RootPairing.InvariantForm.componentEquiv`: restriction and orthogonal reconstruction as an
-  equivalence.
-* `RootPairing.InvariantForm.componentScale`: the scale of an invariant form against a reference
-  form on a component.
-* `RootPairing.InvariantForm.posDefEquivScale`: positive-definite invariant forms correspond to
-  positive scales, one per component.
+* {forward}`RootPairing.InvariantForm.componentEquiv`: restriction and orthogonal reconstruction as
+  an equivalence.
+* {forward}`RootPairing.InvariantForm.componentScale`: the scale of an invariant form against a
+  reference form on a component.
+* {forward}`RootPairing.InvariantForm.posDefEquivScale`: positive-definite invariant forms
+  correspond to positive scales, one per component.
 
 ## Main results
 
-* `RootPairing.rootForm_componentPairing`: the canonical form of a component pairing is the
+* {forward}`RootPairing.rootForm_componentPairing`: the canonical form of a component pairing is the
   restriction of the canonical form of the root system.
-* `RootPairing.InvariantForm.ofComponent_form_apply`: the reconstructed form is the sum of the
-  component forms on the component projections.
-* `RootPairing.InvariantForm.posDef_ofComponent_iff`: the reconstructed form is positive definite
-  exactly when every component form is.
-* `RootPairing.InvariantForm.form_apply_eq_componentScale_mul`: on the component space of `C`, an
-  invariant form is `componentScale B₀ B C` times the reference form.
-* `RootPairing.InvariantForm.componentScale_comap_componentOf`: the component scales of forms
-  pulled back along a morphism are the scales of the original forms on the image components.
-* `RootPairing.InvariantForm.componentScale_comap`,
-  `RootPairing.InvariantForm.posDefEquivScale_comap`,
-  `RootPairing.InvariantForm.posDefEquivScale_symm_comp_componentEquiv_coe`: the component scales of
-  forms pulled back along an equivalence are the scales of the original forms on the corresponding
-  components.
-* `RootPairing.InvariantForm.restrictComponent_comap`,
-  `RootPairing.InvariantForm.comap_ofComponent`: restriction and orthogonal reconstruction
+* {forward}`RootPairing.InvariantForm.ofComponent_form_apply`: the reconstructed form is the sum of
+  the component forms on the component projections.
+* {forward}`RootPairing.InvariantForm.posDef_ofComponent_iff`: the reconstructed form is positive
+  definite exactly when every component form is.
+* {forward}`RootPairing.InvariantForm.form_apply_eq_componentScale_mul`: on the component space of
+  $`C`, an invariant form is $`\operatorname{componentScale}(B_0, B, C)` times the reference form.
+* {forward}`RootPairing.InvariantForm.componentScale_comap_componentOf`: the component scales of
+  forms pulled back along a morphism are the scales of the original forms on the image components.
+* {forward}`RootPairing.InvariantForm.componentScale_comap`,
+  {forward}`RootPairing.InvariantForm.posDefEquivScale_comap`,
+  {forward}`RootPairing.InvariantForm.posDefEquivScale_symm_comp_componentEquiv_coe`: the component
+  scales of forms pulled back along an equivalence are the scales of the original forms on the
+  corresponding components.
+* {forward}`RootPairing.InvariantForm.restrictComponent_comap`,
+  {forward}`RootPairing.InvariantForm.comap_ofComponent`: restriction and orthogonal reconstruction
   commute with the pullbacks along an equivalence and along the induced equivalences of component
   pairings.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §1, no. 2.
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press (2017), Appendix C, C.23, C(g) and
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §1, no. 2.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press (2017), Appendix C, C.23, C(g) and
   C.55.
 -/
 
@@ -80,8 +83,8 @@ public section
 
 namespace RootPairing
 
-/-- **The canonical form of a component pairing is the restriction of the canonical form of the
-root system**, since the coroots of the other components vanish on the component space. -/
+/-- *The canonical form of a component pairing is the restriction of the canonical form of the
+root system*, since the coroots of the other components vanish on the component space. -/
 theorem rootForm_componentPairing {ι K M N : Type*} [Field K] [AddCommGroup M] [Module K M]
     [AddCommGroup N] [Module K N] {P : RootPairing ι K M N} [Fintype ι] [P.IsRootSystem]
     (C : P.Component) [Fintype C.supp] :
@@ -109,7 +112,7 @@ namespace InvariantForm
 variable {ι K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   {P : RootPairing ι K M N} [Finite ι] [P.IsRootSystem]
 
-/-- The restriction of an invariant form to the component pairing of `C`. -/
+/-- The restriction of an invariant form to the component pairing of {lean}`C`. -/
 noncomputable def restrictComponent (B : P.InvariantForm) (C : P.Component) :
     (P.componentPairing C).InvariantForm where
   form := B.form.restrict (P.componentSpace C)
@@ -122,8 +125,8 @@ theorem restrictComponent_form_apply (B : P.InvariantForm) (C : P.Component)
     (x y : P.componentSpace C) : (B.restrictComponent C).form x y = B.form x y :=
   (rfl)
 
-/-- The **orthogonal sum** of invariant forms on the component pairings: the invariant form of the
-whole root system that is `F C` on the component space of `C`, and for which different component
+/-- The *orthogonal sum* of invariant forms on the component pairings: the invariant form of the
+whole root system that is $`F(C)` on the component space of $`C`, and for which different component
 spaces are orthogonal. -/
 noncomputable def ofComponent (F : ∀ C, (P.componentPairing C).InvariantForm) : P.InvariantForm :=
   haveI := Fintype.ofFinite P.Component
@@ -150,7 +153,7 @@ noncomputable def ofComponent (F : ∀ C, (P.componentPairing C).InvariantForm) 
         exact (F C).isOrthogonal_reflection ⟨i, h⟩ _ _
       · rw [componentProj_reflection_of_ne h, componentProj_reflection_of_ne h] }
 
-/-- **The orthogonal sum is the sum of the component forms on the component projections.** -/
+/-- *The orthogonal sum is the sum of the component forms on the component projections.* -/
 theorem ofComponent_form_apply [Fintype P.Component] (F : ∀ C, (P.componentPairing C).InvariantForm)
     (x y : M) :
     (ofComponent F).form x y = ∑ C, (F C).form (P.componentProj C x) (P.componentProj C y) := by
@@ -190,7 +193,7 @@ theorem ofComponent_restrictComponent (B : P.InvariantForm) :
       (P.componentProj C y).property
   · exact fun h ↦ absurd (Finset.mem_univ C) h
 
-/-- **An invariant form is the same as a family of invariant forms on the components**: restriction
+/-- *An invariant form is the same as a family of invariant forms on the components*: restriction
 to the component pairings and orthogonal reconstruction are inverse bijections. -/
 noncomputable def componentEquiv : P.InvariantForm ≃ ∀ C, (P.componentPairing C).InvariantForm where
   toFun B := B.restrictComponent
@@ -221,7 +224,7 @@ theorem posDef_restrictComponent {B : P.InvariantForm} (hB : B.form.toQuadraticM
   simpa using hB x (by simpa using hx)
 
 omit [NeZero (2 : K)] in
-/-- **The orthogonal sum is positive definite exactly when every component form is.** -/
+/-- *The orthogonal sum is positive definite exactly when every component form is.* -/
 theorem posDef_ofComponent_iff {F : ∀ C, (P.componentPairing C).InvariantForm} :
     (ofComponent F).form.toQuadraticMap.PosDef ↔ ∀ C, (F C).form.toQuadraticMap.PosDef := by
   refine ⟨fun h C ↦ restrictComponent_ofComponent F C ▸ posDef_restrictComponent h C,
@@ -239,15 +242,16 @@ end Ordered
 
 /-! ### One scale per component -/
 
-/-- The **scale** of an invariant form `B` against a reference invariant form `B₀` on the component
-`C`: the ratio of their values on a root of `C`. By
-`RootPairing.InvariantForm.form_apply_eq_componentScale_mul` it is the scalar `c` with `B = c • B₀`
-on the component space of `C`. -/
+/-- The *scale* of an invariant form {lean}`B` against a reference invariant form {lean}`B₀` on the
+component {lean}`C`: the ratio of their values on a root of {lean}`C`. By
+{forward}`RootPairing.InvariantForm.form_apply_eq_componentScale_mul` it is the scalar $`c` with
+$`B = c \cdot B_0` on the component space of {lean}`C`. -/
 noncomputable def componentScale (B₀ B : P.InvariantForm) (C : P.Component) : K :=
   B.form (P.root C.nonempty_supp.some) (P.root C.nonempty_supp.some) /
     B₀.form (P.root C.nonempty_supp.some) (P.root C.nonempty_supp.some)
 
-/-- **On the component space of `C`, an invariant form is its scale times the reference form.** -/
+/-- *On the component space of {lean}`C`, an invariant form is its scale times the reference form.*
+-/
 theorem form_apply_eq_componentScale_mul (B₀ B : P.InvariantForm) {C : P.Component} {x y : M}
     (hx : x ∈ P.componentSpace C) (hy : y ∈ P.componentSpace C) :
     B.form x y = componentScale B₀ B C * B₀.form x y := by
@@ -284,7 +288,7 @@ theorem componentScale_eq_div (B₀ B : P.InvariantForm) (i : ι) :
   | cons h _ ih => exact (adj h).trans ih
 
 omit [NeZero (2 : K)] in
-/-- The scale of the orthogonal sum of unit multiples of the restrictions of `B₀` is the given
+/-- The scale of the orthogonal sum of unit multiples of the restrictions of {lean}`B₀` is the given
 unit. -/
 @[simp]
 theorem componentScale_ofComponent_smul (B₀ : P.InvariantForm) (c : P.Component → Kˣ)
@@ -306,11 +310,12 @@ theorem componentScale_pos {B₀ B : P.InvariantForm} (hB₀ : B₀.form.toQuadr
     (hB : B.form.toQuadraticMap.PosDef) (C : P.Component) : 0 < componentScale B₀ B C :=
   div_pos (hB _ (P.ne_zero _)) (hB₀ _ (P.ne_zero _))
 
-/-- **Positive-definite invariant forms are positive scales, one per component.** Relative to a
-positive-definite reference form `B₀`, such as the canonical form `P.toInvariantForm` (positive
-definite by `RootPairing.rootForm_posDef`), a positive-definite
-invariant form is determined by its scales on the irreducible components, and every family of
-positive scales occurs. -/
+/-- *Positive-definite invariant forms are positive scales, one per component.* Relative to a
+positive-definite reference form {lean}`B₀`, such as the canonical form
+{name}`RootPairing.toInvariantForm` of {lean}`P` (positive definite by
+{name}`RootPairing.rootForm_posDef`), a positive-definite invariant form is determined by its scales
+on the irreducible components, and every family of positive scales occurs.
+-/
 noncomputable def posDefEquivScale (B₀ : P.InvariantForm) (hB₀ : B₀.form.toQuadraticMap.PosDef) :
     {B : P.InvariantForm // B.form.toQuadraticMap.PosDef} ≃ (P.Component → {c : K // 0 < c}) where
   toFun B C := ⟨componentScale B₀ B C, componentScale_pos hB₀ B.property C⟩
@@ -325,7 +330,7 @@ noncomputable def posDefEquivScale (B₀ : P.InvariantForm) (hB₀ : B₀.form.t
     ext C
     simp
 
-/-- The positive-definite form with prescribed scales is the given scale times `B₀` on each
+/-- The positive-definite form with prescribed scales is the given scale times {lean}`B₀` on each
 component space. -/
 theorem form_posDefEquivScale_symm_apply_of_mem (B₀ : P.InvariantForm)
     (hB₀ : B₀.form.toQuadraticMap.PosDef) (c : P.Component → {c : K // 0 < c}) {C : P.Component}
@@ -349,8 +354,9 @@ variable {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module K M₂] [AddCommG
   {Q : RootPairing ι₂ K M₂ N₂}
 
 omit [Finite ι] [P.IsRootSystem] [NeZero (2 : K)] in
-/-- **The component scales are natural under morphisms**: the scale of the pulled-back forms on
-the component of a root of `P` is the scale of the original forms on the component of its image. -/
+/-- *The component scales are natural under morphisms*: the scale of the pulled-back forms on the
+component of a root of {lean}`P` is the scale of the original forms on the component of its image.
+-/
 @[simp]
 theorem componentScale_comap_componentOf (f : P.Hom Q) (B₀ B : Q.InvariantForm) (i : ι) :
     componentScale (comap f B₀) (comap f B) (P.componentOf i) =
@@ -358,8 +364,9 @@ theorem componentScale_comap_componentOf (f : P.Hom Q) (B₀ B : Q.InvariantForm
   simp [componentScale_eq_div, Hom.root_weightMap_apply]
 
 omit [Finite ι] [P.IsRootSystem] [NeZero (2 : K)] in
-/-- **The component scales are natural under equivalences**: the scale of the pulled-back forms on
-a component of `P` is the scale of the original forms on the corresponding component of `Q`. -/
+/-- *The component scales are natural under equivalences*: the scale of the pulled-back forms on a
+component of {lean}`P` is the scale of the original forms on the corresponding component of
+{lean}`Q`. -/
 @[simp]
 theorem componentScale_comap (e : P.Equiv Q) (B₀ B : Q.InvariantForm) (C : P.Component) :
     componentScale (comap e.toHom B₀) (comap e.toHom B) C =
@@ -370,7 +377,7 @@ theorem componentScale_comap (e : P.Equiv Q) (B₀ B : Q.InvariantForm) (C : P.C
 variable [Finite ι₂] [Q.IsRootSystem]
 
 omit [NeZero (2 : K)] in
-/-- **Restricting the pullback of an invariant form to a component** is pulling back its
+/-- *Restricting the pullback of an invariant form to a component* is pulling back its
 restriction to the corresponding component along the equivalence of component pairings. -/
 theorem restrictComponent_comap (e : P.Equiv Q) (B : Q.InvariantForm) (C : P.Component) :
     (comap e.toHom B).restrictComponent C =
@@ -379,7 +386,7 @@ theorem restrictComponent_comap (e : P.Equiv Q) (B : Q.InvariantForm) (C : P.Com
   simp
 
 omit [NeZero (2 : K)] in
-/-- **Orthogonal reconstruction commutes with the pullbacks**: the pullback of the orthogonal sum
+/-- *Orthogonal reconstruction commutes with the pullbacks*: the pullback of the orthogonal sum
 of a family of component forms is the orthogonal sum of their pullbacks along the equivalences of
 component pairings, reindexed along the bijection of components. -/
 theorem comap_ofComponent (e : P.Equiv Q) (G : ∀ D, (Q.componentPairing D).InvariantForm) :
@@ -395,9 +402,9 @@ theorem comap_ofComponent (e : P.Equiv Q) (G : ∀ D, (Q.componentPairing D).Inv
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **The parametrisation of positive-definite invariant forms by component scales is natural
-under equivalences**: pulling a positive-definite form back along `e` reindexes its family of
-scales by the bijection `e.componentEquiv` of irreducible components. -/
+/-- *The parametrisation of positive-definite invariant forms by component scales is natural
+under equivalences*: pulling a positive-definite form back along {lean}`e` reindexes its family of
+scales by the bijection {lean}`e.componentEquiv` of irreducible components. -/
 @[simp]
 theorem posDefEquivScale_comap (e : P.Equiv Q) (B₀ B : Q.InvariantForm)
     (hB₀ : (comap e.toHom B₀).form.toQuadraticMap.PosDef)
@@ -408,8 +415,8 @@ theorem posDefEquivScale_comap (e : P.Equiv Q) (B₀ B : Q.InvariantForm)
   ext C
   simp
 
-/-- The positive-definite form with scales reindexed along `e` is the pullback along `e` of the
-positive-definite form with the original scales. -/
+/-- The positive-definite form with scales reindexed along {lean}`e` is the pullback along {lean}`e`
+of the positive-definite form with the original scales. -/
 theorem posDefEquivScale_symm_comp_componentEquiv_coe (e : P.Equiv Q) (B₀ : Q.InvariantForm)
     (hB₀ : (comap e.toHom B₀).form.toQuadraticMap.PosDef) (c : Q.Component → {c : K // 0 < c}) :
     ((posDefEquivScale (comap e.toHom B₀) hB₀).symm (c ∘ e.componentEquiv) : P.InvariantForm) =

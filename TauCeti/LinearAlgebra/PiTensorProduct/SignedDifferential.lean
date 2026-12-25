@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.PiTensorProduct.SlotSum
 
+set_option doc.verso true
+
 /-!
 # The signed differential on a finite tensor product
 
@@ -15,11 +17,11 @@ For a finite ordered family of graded modules with differentials of degree one, 
 tensor differential applies each factor differential with the Koszul sign of the degrees in
 the preceding slots. It raises total degree by one and squares to zero over any commutative
 coefficient ring. This is the differential of the tensor power used in the construction of
-Evens' norm. The ordered slot operator is `TauCeti.PiTensorProduct.slotHomotopy` with
-`TauCeti.InternalGrading.koszulTwist` acting in the preceding slots.
+Evens' norm. The ordered slot operator is {name}`TauCeti.PiTensorProduct.slotHomotopy` with
+{name}`TauCeti.InternalGrading.koszulTwist` acting in the preceding slots.
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §§2–5.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §§2–5.
 -/
 
 public section
@@ -33,7 +35,8 @@ variable {ι R : Type*} [Fintype ι] [LinearOrder ι] [CommRing R]
   (G : ∀ i, InternalGrading R (M i) ℤ) (d : ∀ i, Module.End R (M i))
 
 /-- The differential on a finite ordered tensor product of graded modules, with the sign
-`(-1)^(∑ j < i, deg xⱼ)` on the summand differentiating the `i`-th homogeneous factor. -/
+$`(-1)^{\sum_{j < i} \operatorname{deg} x_j}` on the summand differentiating the $`i`-th homogeneous
+factor. -/
 noncomputable def signedDifferential : Module.End R (⨂[R] i, M i) :=
   slotHomotopy ι (fun j ↦ (G j).koszulTwist 1) d
 
@@ -53,7 +56,7 @@ theorem signedDifferential_tprod (x : ∀ i, M i) :
           (d i (x i))) :=
   slotHomotopy_tprod _ _ x
 
-/-- On homogeneous factors the coefficient for slot `i` is the product of the signs of the
+/-- On homogeneous factors the coefficient for slot $`i` is the product of the signs of the
 degrees preceding that slot. -/
 theorem signedDifferential_tprod_of_mem {p : ι → ℤ} {x : ∀ i, M i}
     (hx : ∀ i, x i ∈ (G i).piece (p i)) :
@@ -116,7 +119,7 @@ theorem signedDifferential_comp_map {N : ι → Type*}
       PiTensorProduct.map f ∘ₗ signedDifferential H d' :=
   slotHomotopy_comp_map f (fun i ↦ by simpa using (hf i).koszulTwist_comp_eq_smul 1) hdf
 
-/-- The maps in the summand of the tensor differential at slot `i`. -/
+/-- The maps in the summand of the tensor differential at slot {lean}`i`. -/
 private noncomputable def signedSlot (i : ι) (j : ι) : Module.End R (M j) :=
   Function.update (fun k ↦ if k < i then (G k).koszulTwist 1 else LinearMap.id) i (d i) j
 

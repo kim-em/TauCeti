@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Monomial linear equivalences of coordinate spaces
 
@@ -27,12 +29,12 @@ fields, where the normalizer of the rational points of a diagonal torus need not
 subgroup.
 
 The code-specific invariants and automorphism groups are developed in
-`TauCeti.InformationTheory.Coding.Equivalence`.
+{module -checked}`TauCeti.InformationTheory.Coding.Equivalence`.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes* (2003), §1.6.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §2, no. 2.
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_ (2003), §1.6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §2, no. 2.
 -/
 
 public section
@@ -47,9 +49,9 @@ section Monomial
 
 variable [CommSemiring R]
 
-/-- The monomial equivalence of coordinate spaces attached to a family of units `u : ι → Rˣ`
-and a relabelling `e : ι ≃ κ` of coordinates: it rescales the `i`-th coordinate by `u i` and
-places the result in the coordinate `e i`. -/
+/-- The monomial equivalence of coordinate spaces attached to a family of units $`u : \iota \to R^x`
+and a relabelling $`e : \iota \simeq \kappa` of coordinates: it rescales the $`i`-th coordinate by
+$`u(i)` and places the result in the coordinate $`e(i)`. -/
 def monomialEquiv (u : ι → Rˣ) (e : ι ≃ κ) : (ι → R) ≃ₗ[R] (κ → R) :=
   (LinearEquiv.piCongrRight fun i ↦ LinearEquiv.smulOfUnit (M := R) (u i)).trans
     (LinearEquiv.funCongrLeft R R e.symm)
@@ -122,8 +124,8 @@ theorem dotProduct_monomialEquiv_iff (u : ι → Rˣ) (e : ι ≃ κ) :
 
 end DotProduct
 
-/-- The matrix of a monomial equivalence: its column `i` is `u i` times the standard basis
-vector of the coordinate `e i`. -/
+/-- The matrix of a monomial equivalence: its column {lean}`i` is {lean}`u i` times the standard
+basis vector of the coordinate {lean}`e i`. -/
 theorem toMatrix'_monomialEquiv [Fintype ι] [DecidableEq ι] [DecidableEq κ] (u : ι → Rˣ)
     (e : ι ≃ κ) (k : κ) (i : ι) :
     LinearMap.toMatrix' (monomialEquiv u e : (ι → R) →ₗ[R] κ → R) k i =
@@ -137,8 +139,8 @@ end Monomial
 
 section Group
 
-/-- The group of monomial transformations of the coordinate space `ι → R`, as a subgroup of its
-group of linear automorphisms. -/
+/-- The group of monomial transformations of the coordinate space $`\iota \to R`, as a subgroup of
+its group of linear automorphisms. -/
 def monomialGroup (R ι : Type*) [CommSemiring R] : Subgroup ((ι → R) ≃ₗ[R] (ι → R)) where
   carrier := {f | ∃ (u : ι → Rˣ) (e : Equiv.Perm ι), monomialEquiv u e = f}
   one_mem' := ⟨1, Equiv.refl ι, by
@@ -154,7 +156,7 @@ def monomialGroup (R ι : Type*) [CommSemiring R] : Subgroup ((ι → R) ≃ₗ[
 
 variable [CommSemiring R]
 
-/-- The monomial group consists exactly of the monomial transformations of `ι → R`. -/
+/-- The monomial group consists exactly of the monomial transformations of $`\iota \to R`. -/
 @[simp]
 theorem mem_monomialGroup {f : (ι → R) ≃ₗ[R] (ι → R)} :
     f ∈ monomialGroup R ι ↔ ∃ (u : ι → Rˣ) (e : Equiv.Perm ι), monomialEquiv u e = f :=
@@ -170,7 +172,7 @@ end Group
 
 section PermutationGroup
 
-/-- The group of coordinate permutations of `ι → R`, as a subgroup of its group of linear
+/-- The group of coordinate permutations of $`\iota \to R`, as a subgroup of its group of linear
 automorphisms. -/
 def permutationGroup (R ι : Type*) [Semiring R] : Subgroup ((ι → R) ≃ₗ[R] (ι → R)) where
   carrier := {f | ∃ e : Equiv.Perm ι, LinearEquiv.funCongrLeft R R e.symm = f}
@@ -186,7 +188,7 @@ def permutationGroup (R ι : Type*) [Semiring R] : Subgroup ((ι → R) ≃ₗ[R
 
 variable [Semiring R]
 
-/-- The permutation group consists exactly of the coordinate relabellings of `ι → R`. -/
+/-- The permutation group consists exactly of the coordinate relabellings of $`\iota \to R`. -/
 @[simp]
 theorem mem_permutationGroup {f : (ι → R) ≃ₗ[R] (ι → R)} :
     f ∈ permutationGroup R ι ↔ ∃ e : Equiv.Perm ι, LinearEquiv.funCongrLeft R R e.symm = f :=

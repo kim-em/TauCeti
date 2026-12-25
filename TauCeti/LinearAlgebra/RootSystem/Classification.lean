@@ -6,21 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A base has at most one valid Dynkin type
 
-`TauCeti.HasCartanType P b t` says that the Cartan matrix of a base `b` becomes the standard Cartan
-matrix of the Dynkin type `t` after one simultaneous relabelling of its rows and columns. This file
-proves that a base has **at most one valid** Cartan type: two valid Dynkin types whose standard
-Cartan matrices are related by such a relabelling are equal. It is the uniqueness half of the
-Cartan-Killing classification, and it needs no root system at all, only the standard matrices.
+{name}`TauCeti.HasCartanType` applied to $`P`, $`b` and $`t` says that the Cartan matrix of a base
+$`b` becomes the standard Cartan matrix of the Dynkin type $`t` after one simultaneous relabelling
+of its rows and columns. This file proves that a base has *at most one valid* Cartan type: two valid
+Dynkin types whose standard Cartan matrices are related by such a relabelling are equal. It is the
+uniqueness half of the Cartan-Killing classification, and it needs no root system at all, only the
+standard matrices.
 
 Validity is not a convenience here but the content of the statement. Outside the valid ranges the
-standard matrices genuinely repeat: `B 1` and `C 1` are `A 1`, `D 3` is `A 3` after a relabelling
-(`CartanMatrix.D_three'`), and `C 2` is `B 2` with its two nodes exchanged. Uniqueness therefore has
-to fail without `TauCeti.DynkinType.Valid`, and every use of validity below is at one of those
-coincidences.
+standard matrices genuinely repeat: {forward_lean (ns := TauCeti.DynkinType)}`B 1` and
+{forward_lean (ns := TauCeti.DynkinType)}`C 1` are {forward_lean (ns := TauCeti.DynkinType)}`A 1`,
+{forward_lean (ns := TauCeti.DynkinType)}`D 3` is {forward_lean (ns := TauCeti.DynkinType)}`A 3`
+after a relabelling ({name}`CartanMatrix.D_three'`), and
+{forward_lean (ns := TauCeti.DynkinType)}`C 2` is {forward_lean (ns := TauCeti.DynkinType)}`B 2`
+with its two nodes exchanged. Uniqueness therefore has to fail without
+{name}`TauCeti.DynkinType.Valid`, and every use of validity below is at one of those coincidences.
 
 ## The invariants
 
@@ -28,37 +35,41 @@ A relabelling preserves the size of a matrix, and it preserves any property phra
 entries and row sums alone. Four such properties separate the nine valid families, and computing
 their values on the standard matrices is the arithmetic content of the file.
 
-For a simply-laced type the row sum `∑ j, A i j` is `2` minus the degree of the node `i`, so the
-value `-1` marks a node of degree three, a branch node, and the value `1` marks a node of degree
-one, a leaf. That reading is what the names below record, but no graph is ever formed: the row sum
-is used as it stands, which is also why the same invariant is legitimate for the multiply-laced
-types, where the degree reading fails (`F₄` has a row summing to `-1` and no branch node).
+For a simply-laced type the row sum $`\sum_{j} A_{i j}` is $`2` minus the degree of the node $`i`,
+so the value $`-1` marks a node of degree three, a branch node, and the value $`1` marks a node of
+degree one, a leaf. That reading is what the names below record, but no graph is ever formed: the
+row sum is used as it stands, which is also why the same invariant is legitimate for the
+multiply-laced types, where the degree reading fails ($`F_4` has a row summing to $`-1` and no
+branch node).
 
-* a **multiple edge**, an off-diagonal entry `≤ -2`: this holds for exactly the non-simply-laced
-  valid types `B`, `C`, `F₄`, `G₂`;
-* a **double edge at a leaf**, a node whose row sums to `1` and whose column contains an entry
-  `-2`: this holds for exactly `B`, and is what separates `Bₙ` from its transpose `Cₙ` and from
-  `F₄`, whose double edge is interior;
-* a **row summing to `-1`**: this holds for `D`, `E₆`, `E₇`, `E₈`, `F₄`, `G₂`, and fails for `A`
-  and `C`;
-* a **branch node with two leaves**, a row summing to `-1` with at least two nonzero entries in
-  columns summing to `1`: this holds for `Dₙ` and fails for `E₆`, `E₇`, `E₈`, which is the one
-  separation the rank does not already make.
+* a *multiple edge*, an off-diagonal entry $`\le -2`: this holds for exactly the non-simply-laced
+  valid types $`B`, $`C`, $`F_4`, $`G_2`;
+* a *double edge at a leaf*, a node whose row sums to $`1` and whose column contains an entry $`-2`:
+  this holds for exactly $`B`, and is what separates $`B_n` from its transpose $`C_n` and from
+  $`F_4`, whose double edge is interior;
+* a *row summing to $`-1`*: this holds for $`D`, $`E_6`, $`E_7`, $`E_8`, $`F_4`, $`G_2`, and fails
+  for $`A` and $`C`;
+* a *branch node with two leaves*, a row summing to $`-1` with at least two nonzero entries in
+  columns summing to $`1`: this holds for $`D_n` and fails for $`E_6`, $`E_7`, $`E_8`, which is the
+  one separation the rank does not already make.
 
 ## Main results
 
-* `TauCeti.DynkinType.eq_of_valid_of_cartanMatrix_eq`: two valid Dynkin types whose standard Cartan
-  matrices agree up to a simultaneous relabelling are equal.
-* `TauCeti.DynkinType.eq_of_valid_of_forall_eq`: the same statement for a matrix carrying two such
-  relabellings, which is the form the classification theorems consume.
-* `TauCeti.HasCartanType.eq_of_valid`: a base has at most one valid Cartan type.
-* `TauCeti.HasCartanType.existsUnique_of_valid`: a base of some valid Cartan type has exactly one.
+* {forward}`TauCeti.DynkinType.eq_of_valid_of_cartanMatrix_eq`: two valid Dynkin types whose
+  standard Cartan matrices agree up to a simultaneous relabelling are equal.
+* {forward}`TauCeti.DynkinType.eq_of_valid_of_forall_eq`: the same statement for a matrix carrying
+  two such relabellings, which is the form the classification theorems consume.
+* {forward}`TauCeti.HasCartanType.eq_of_valid`: a base has at most one valid Cartan type.
+* {forward}`TauCeti.HasCartanType.existsUnique_of_valid`: a base of some valid Cartan type has
+  exactly one.
 
 ## References
 
-This is the uniqueness half of `existsUnique_dynkinType`; the existence half, which produces a valid
-type in the first place, is independent of it. The coincidences outside the valid ranges are those
-of Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI, §4.
+This is the uniqueness half of
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification")}`TauCeti.CartanMatrix.existsUnique_dynkinType`;
+the existence half, which produces a valid type in the first place, is independent of it. The
+coincidences outside the valid ranges are those of Bourbaki, _Lie Groups and Lie Algebras, Chapters
+4-6_, Ch. VI, §4.
 -/
 
 public section
@@ -71,7 +82,7 @@ section MultipleEdge
 
 variable {α β : Type*} {A : Matrix α α ℤ} {A' : Matrix β β ℤ}
 
-/-- The diagram of `A` has a multiple edge: some off-diagonal entry is at most `-2`. -/
+/-- The diagram of {name}`A` has a multiple edge: some off-diagonal entry is at most $`-2`. -/
 private abbrev HasMultipleEdge (A : Matrix α α ℤ) : Prop := ∃ i j, i ≠ j ∧ A i j ≤ -2
 
 private lemma hasMultipleEdge_congr (e : α ≃ β) (he : ∀ i j, A i j = A' (e i) (e j)) :
@@ -82,7 +93,7 @@ private lemma hasMultipleEdge_congr (e : α ≃ β) (he : ∀ i j, A i j = A' (e
   exact h
 
 /-- A generalized Cartan matrix has a multiple edge exactly when it is not simply laced: its
-off-diagonal entries are nonpositive, so failing to be `0` or `-1` means being at most `-2`. -/
+off-diagonal entries are nonpositive, so failing to be $`0` or $`-1` means being at most $`-2`. -/
 private lemma hasMultipleEdge_iff_not_isSimplyLaced (hle : ∀ i j, i ≠ j → A i j ≤ 0) :
     HasMultipleEdge A ↔ ¬ A.IsSimplyLaced := by
   refine ⟨fun ⟨i, j, hij, h⟩ hsl ↦ ?_, fun h ↦ ?_⟩
@@ -99,22 +110,22 @@ section Invariants
 
 variable {α β : Type*} [Fintype α] [Fintype β] {A : Matrix α α ℤ} {A' : Matrix β β ℤ}
 
-/-- The sum of the entries of row `i`. For a simply-laced Cartan matrix this is `2` minus the degree
-of the node `i` in the diagram. -/
+/-- The sum of the entries of row {lean}`i`. For a simply-laced Cartan matrix this is $`2` minus the
+degree of the node {lean}`i` in the diagram. -/
 private abbrev rowSum (A : Matrix α α ℤ) (i : α) : ℤ := ∑ j, A i j
 
-/-- Some node of `A` has a row summing to `1` and a column containing an entry `-2`: the diagram has
-a double edge one of whose ends is a leaf. -/
+/-- Some node of {name}`A` has a row summing to $`1` and a column containing an entry $`-2`: the
+diagram has a double edge one of whose ends is a leaf. -/
 private abbrev HasLeafDoubleEdge (A : Matrix α α ℤ) : Prop :=
   ∃ j, rowSum A j = 1 ∧ ({i ∈ (Finset.univ : Finset α) | A i j = -2}).Nonempty
 
-/-- Some row of `A` sums to `-1`. For a simply-laced Cartan matrix this says that the diagram has a
-node of degree three. -/
+/-- Some row of {name}`A` sums to $`-1`. For a simply-laced Cartan matrix this says that the diagram
+has a node of degree three. -/
 private abbrev HasRowSumNegOne (A : Matrix α α ℤ) : Prop := ∃ i, rowSum A i = -1
 
-/-- Some row of `A` sums to `-1` and has at least two nonzero entries in columns that sum to `1`.
-For a simply-laced Cartan matrix this says that the diagram has a node of degree three at least two
-of whose neighbours are leaves. -/
+/-- Some row of {name}`A` sums to $`-1` and has at least two nonzero entries in columns that sum to
+$`1`. For a simply-laced Cartan matrix this says that the diagram has a node of degree three at
+least two of whose neighbours are leaves. -/
 private abbrev HasBranchWithTwoLeaves (A : Matrix α α ℤ) : Prop :=
   ∃ i, rowSum A i = -1 ∧ 2 ≤ ({j ∈ (Finset.univ : Finset α) | A i j ≠ 0 ∧ rowSum A j = 1}).card
 
@@ -176,8 +187,8 @@ section Values
 
 The classical families need their row sums computed by hand. Each row of a classical Cartan matrix
 has at most four nonzero entries, so the row is rewritten as a sum of that many indicator functions
-of a column index and summed term by term. The exceptional matrices are finite data, so `decide`
-reads their invariants off directly. -/
+of a column index and summed term by term. The exceptional matrices are finite data, so
+{name}`decide` reads their invariants off directly. -/
 
 /-- One indicator function of a column index, summed over the columns. -/
 private lemma sum_range_ite (n c : ℕ) (v : ℤ) :
@@ -185,7 +196,7 @@ private lemma sum_range_ite (n c : ℕ) (v : ℤ) :
   rw [Finset.sum_ite_eq' (Finset.range n) c fun _ ↦ v]
   simp only [Finset.mem_range]
 
-/-- The row sums of a type `A` Cartan matrix: `2` less one for each neighbour of the node. -/
+/-- The row sums of a type {name}`A` Cartan matrix: $`2` less one for each neighbour of the node. -/
 private lemma rowSum_cartanMatrix_A {n m : ℕ} (hm : m < n) :
     rowSum (CartanMatrix.A n) ⟨m, hm⟩
       = (if m = 0 then 0 else -1) + 2 + (if m + 1 < n then -1 else 0) := by
@@ -208,8 +219,8 @@ private lemma rowSum_cartanMatrix_A {n m : ℕ} (hm : m < n) :
           sum_range_ite]
         split_ifs <;> omega
 
-/-- The row sums of a type `C` Cartan matrix. The last node contributes `2 - 2` because the double
-edge points away from it, which is what makes every row sum nonnegative. -/
+/-- The row sums of a type {name}`C` Cartan matrix. The last node contributes $`2 - 2` because the
+double edge points away from it, which is what makes every row sum nonnegative. -/
 private lemma rowSum_cartanMatrix_C {n m : ℕ} (hm : m < n) :
     rowSum (CartanMatrix.C n) ⟨m, hm⟩
       = (if m = 0 then 0 else if m = n - 1 then -2 else -1) + 2
@@ -236,7 +247,7 @@ private lemma rowSum_cartanMatrix_C {n m : ℕ} (hm : m < n) :
           sum_range_ite]
         split_ifs <;> omega
 
-/-- The last node of a type `B` diagram is a leaf: it meets only the double edge. -/
+/-- The last node of a type {name}`B` diagram is a leaf: it meets only the double edge. -/
 private lemma rowSum_cartanMatrix_B_last {n : ℕ} (hn : 2 ≤ n) :
     rowSum (CartanMatrix.B n) ⟨n - 1, by omega⟩ = 1 := by
   have key : ∀ j : Fin n, CartanMatrix.B n ⟨n - 1, by omega⟩ j
@@ -255,8 +266,8 @@ private lemma rowSum_cartanMatrix_B_last {n : ℕ} (hn : 2 ≤ n) :
         rw [Finset.sum_add_distrib, sum_range_ite, sum_range_ite]
         split_ifs <;> omega
 
-/-- The branch node of a type `D` diagram, at index `2` (Mathlib puts the fork first), has three
-neighbours. -/
+/-- The branch node of a type {name}`D` diagram, at index $`2` (Mathlib puts the fork first), has
+three neighbours. -/
 private lemma rowSum_cartanMatrix_D_branch {n : ℕ} (hn : 4 ≤ n) :
     rowSum (CartanMatrix.D n) ⟨2, by omega⟩ = -1 := by
   have key : ∀ j : Fin n, CartanMatrix.D n ⟨2, by omega⟩ j
@@ -279,8 +290,8 @@ private lemma rowSum_cartanMatrix_D_branch {n : ℕ} (hn : 4 ≤ n) :
           sum_range_ite, sum_range_ite, sum_range_ite, sum_range_ite]
         split_ifs <;> omega
 
-/-- The two nodes of the fork of a type `D` diagram, at indices `0` and `1`, are leaves: each
-meets only the branch node. -/
+/-- The two nodes of the fork of a type {name}`D` diagram, at indices $`0` and $`1`, are leaves:
+each meets only the branch node. -/
 private lemma rowSum_cartanMatrix_D_fork {n m : ℕ} (hn : 4 ≤ n) (hm : m < 2) (hmn : m < n) :
     rowSum (CartanMatrix.D n) ⟨m, hmn⟩ = 1 := by
   have key : ∀ j : Fin n, CartanMatrix.D n ⟨m, hmn⟩ j
@@ -334,13 +345,13 @@ private lemma not_hasLeafDoubleEdge_C {n : ℕ} (hn : 3 ≤ n) :
     (rowSum_cartanMatrix_C hjn).symm.trans hj
   split_ifs at h <;> omega
 
-/-- The double edge of a type `B` diagram runs from the node `n - 2` to the last node. -/
+/-- The double edge of a type {name}`B` diagram runs from the node $`n - 2` to the last node. -/
 private lemma cartanMatrix_B_apply_last {n : ℕ} (hn : 2 ≤ n) :
     CartanMatrix.B n ⟨n - 2, by omega⟩ ⟨n - 1, by omega⟩ = -2 := by
   simp only [CartanMatrix.B, Matrix.of_apply, Fin.ext_iff]
   split_ifs <;> omega
 
-/-- The two edges of the fork of a type `D` diagram leave its branch node `2`. -/
+/-- The two edges of the fork of a type {name}`D` diagram leave its branch node $`2`. -/
 private lemma cartanMatrix_D_apply_fork {n m : ℕ} (hn : 4 ≤ n) (hm : m < 2) (hmn : m < n) :
     CartanMatrix.D n ⟨2, by omega⟩ ⟨m, hmn⟩ = -1 := by
   simp only [CartanMatrix.D, Matrix.of_apply, Fin.ext_iff, true_and]
@@ -409,7 +420,7 @@ private lemma hasMultipleEdge_cartanMatrix_iff_of_valid (ht : t.Valid) :
   rw [hasMultipleEdge_iff_not_isSimplyLaced fun i j hij ↦ cartanMatrix_apply_le_zero_of_ne t hij,
     isSimplyLaced_cartanMatrix_iff_of_valid ht]
 
-/-- A valid simply-laced type with no row summing to `-1` is a chain: it is of type `A`. -/
+/-- A valid simply-laced type with no row summing to $`-1` is a chain: it is of type {name}`A`. -/
 private lemma eq_A_of_valid (ht : t.Valid) (hs : t.IsSimplyLaced)
     (hr : ¬ HasRowSumNegOne t.cartanMatrix) : t = A t.rank := by
   cases t with
@@ -423,9 +434,9 @@ private lemma eq_A_of_valid (ht : t.Valid) (hs : t.IsSimplyLaced)
   | F4 => exact absurd hs not_isSimplyLaced_F4
   | G2 => exact absurd hs not_isSimplyLaced_G2
 
-/-- A valid simply-laced type with a branch node carrying two leaves is a fork: it is of type `D`.
-The exceptional types `E₆`, `E₇`, `E₈` branch too, but only one of the three arms of their branch
-node is a single node. -/
+/-- A valid simply-laced type with a branch node carrying two leaves is a fork: it is of type
+{name}`D`. The exceptional types $`E_6`, $`E_7`, $`E_8` branch too, but only one of the three arms
+of their branch node is a single node. -/
 private lemma eq_D_of_valid (hs : t.IsSimplyLaced)
     (hf : HasBranchWithTwoLeaves t.cartanMatrix) : t = D t.rank := by
   cases t with
@@ -457,9 +468,9 @@ private lemma isE_of_valid (ht : t.Valid) (hs : t.IsSimplyLaced)
   | F4 => exact absurd hs not_isSimplyLaced_F4
   | G2 => exact absurd hs not_isSimplyLaced_G2
 
-/-- A valid type whose double edge ends at a leaf is of type `B`. This is where the orientation of
-the Cartan matrix is used: `Cₙ` is the transpose of `Bₙ`, and transposing moves the leaf to the
-other end of the double edge. -/
+/-- A valid type whose double edge ends at a leaf is of type {name}`B`. This is where the
+orientation of the Cartan matrix is used: $`C_n` is the transpose of $`B_n`, and transposing moves
+the leaf to the other end of the double edge. -/
 private lemma eq_B_of_valid (ht : t.Valid) (hs : ¬ t.IsSimplyLaced)
     (h : HasLeafDoubleEdge t.cartanMatrix) : t = B t.rank := by
   cases t with
@@ -473,7 +484,7 @@ private lemma eq_B_of_valid (ht : t.Valid) (hs : ¬ t.IsSimplyLaced)
   | F4 => exact absurd (cartanMatrix_F4 ▸ h) not_hasLeafDoubleEdge_F4
   | G2 => exact absurd (cartanMatrix_G2 ▸ h) not_hasLeafDoubleEdge_G2
 
-/-- A valid type with no leaf double edge and no row summing to `-1` is of type `C`. -/
+/-- A valid type with no leaf double edge and no row summing to $`-1` is of type {name}`C`. -/
 private lemma eq_C_of_valid (ht : t.Valid) (hs : ¬ t.IsSimplyLaced)
     (h : ¬ HasLeafDoubleEdge t.cartanMatrix) (hr : ¬ HasRowSumNegOne t.cartanMatrix) :
     t = C t.rank := by
@@ -488,7 +499,7 @@ private lemma eq_C_of_valid (ht : t.Valid) (hs : ¬ t.IsSimplyLaced)
   | F4 => exact absurd (cartanMatrix_F4 ▸ hasRowSumNegOne_F4) hr
   | G2 => exact absurd (cartanMatrix_G2 ▸ hasRowSumNegOne_G2) hr
 
-/-- A valid type with no leaf double edge but a row summing to `-1` is `F₄` or `G₂`. -/
+/-- A valid type with no leaf double edge but a row summing to $`-1` is $`F_4` or $`G_2`. -/
 private lemma isF4_or_isG2_of_valid (ht : t.Valid) (hs : ¬ t.IsSimplyLaced)
     (h : ¬ HasLeafDoubleEdge t.cartanMatrix) (hr : HasRowSumNegOne t.cartanMatrix) :
     t = F4 ∨ t = G2 := by
@@ -505,12 +516,13 @@ private lemma isF4_or_isG2_of_valid (ht : t.Valid) (hs : ¬ t.IsSimplyLaced)
 
 end Identification
 
-/-- **The Dynkin type of a Cartan matrix is unique among valid types.** If the standard Cartan
+/-- *The Dynkin type of a Cartan matrix is unique among valid types.* If the standard Cartan
 matrices of two valid Dynkin types agree after one simultaneous relabelling of rows and columns,
 the two types are equal.
 
-Validity is necessary rather than convenient: `CartanMatrix.D_three'` relabels `D 3` to `A 3`, and
-`B 1` and `C 1` are `A 1`, so the statement fails for types outside their valid ranges. -/
+Validity is necessary rather than convenient: {name}`CartanMatrix.D_three'` relabels {lean}`D 3` to
+{lean}`A 3`, and {lean}`B 1` and {lean}`C 1` are {lean}`A 1`, so the statement fails for types
+outside their valid ranges. -/
 theorem eq_of_valid_of_cartanMatrix_eq {t t' : DynkinType} (ht : t.Valid) (ht' : t'.Valid)
     (e : Fin t.rank ≃ Fin t'.rank)
     (he : ∀ i j, t.cartanMatrix i j = t'.cartanMatrix (e i) (e j)) :
@@ -546,10 +558,11 @@ theorem eq_of_valid_of_cartanMatrix_eq {t t' : DynkinType} (ht : t.Valid) (ht' :
       · rw [eq_C_of_valid ht hsl hd hr, eq_C_of_valid ht' (fun h ↦ hsl (hs.mpr h))
           (fun h ↦ hd (hleaf.mpr h)) (fun h ↦ hr (hrow.mpr h)), hrank]
 
-/-- **A matrix has at most one valid Dynkin type.** If a matrix agrees entrywise with the standard
+/-- *A matrix has at most one valid Dynkin type.* If a matrix agrees entrywise with the standard
 Cartan matrices of two valid Dynkin types, each under its own relabelling of the index type, the two
 types are equal. This is the form the classification theorems consume, their statements being
-`∃! t, t.Valid ∧ ∃ e : α ≃ Fin t.rank, ∀ i j, A i j = t.cartanMatrix (e i) (e j)`. -/
+{lean}`∃! t : DynkinType, t.Valid ∧ ∃ e : α ≃ Fin t.rank, ∀ i j, A i j = t.cartanMatrix (e i) (e j)`.
+-/
 theorem eq_of_valid_of_forall_eq {α : Type*} {A : Matrix α α ℤ} {t t' : DynkinType} (ht : t.Valid)
     (ht' : t'.Valid) (e : α ≃ Fin t.rank) (e' : α ≃ Fin t'.rank)
     (he : ∀ i j, A i j = t.cartanMatrix (e i) (e j))
@@ -567,7 +580,7 @@ section RootPairing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {P : RootPairing ι R M N} [P.IsCrystallographic] {b : P.Base} {t t' : DynkinType}
 
-/-- **A base has at most one valid Cartan type.** This is the uniqueness half of the Cartan-Killing
+/-- *A base has at most one valid Cartan type.* This is the uniqueness half of the Cartan-Killing
 classification; producing a valid type in the first place is the independent existence half. -/
 theorem HasCartanType.eq_of_valid (h : HasCartanType P b t) (h' : HasCartanType P b t')
     (ht : t.Valid) (ht' : t'.Valid) : t = t' := by

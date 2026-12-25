@@ -8,40 +8,43 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Orthogonal.Quotient
 public import TauCeti.LinearAlgebra.QuadraticForm.UInvariant
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Totally isotropic subspaces from the `u`-invariant
+# Totally isotropic subspaces from the $`u`-invariant
 
-Let `Q` be a quadratic form on a vector space `V` over a field `K`, of any characteristic and
-possibly degenerate. Every form of dimension greater than `u(K)` is isotropic, and splitting off
-isotropic lines one at a time produces a totally isotropic subspace `W` with
-`dim V ≤ u(K) + 2 dim W`. So `V` has a totally isotropic subspace of dimension `k + 1` as soon as
-`dim V > u(K) + 2k`.
+Let $`Q` be a quadratic form on a vector space $`V` over a field $`K`, of any characteristic and
+possibly degenerate. Every form of dimension greater than $`u(K)` is isotropic, and splitting off
+isotropic lines one at a time produces a totally isotropic subspace $`W` with
+$`\dim V \le u(K) + 2 \dim W`. So $`V` has a totally isotropic subspace of dimension $`k + 1` as
+soon as $`\dim V > u(K) + 2k`.
 
-Over a finite field `u(K) = 2`, so a quadratic space of dimension greater than `2k` has a totally
-isotropic subspace of dimension `k`. In particular every quadratic space of dimension at least five
+Over a finite field $`u(K) = 2`, so a quadratic space of dimension greater than $`2k` has a totally
+isotropic subspace of dimension $`k`. In particular every quadratic space of dimension at least five
 over a finite field has a totally isotropic plane.
 
 ## Main results
 
-* `QuadraticForm.exists_isTotallyIsotropic_finrank_le_uInvariant_add_two_mul_finrank`: there is a
-  totally isotropic `W` with `dim V ≤ u(K) + 2 dim W`.
-* `QuadraticForm.exists_isTotallyIsotropic_finrank_eq_add_one_of_uInvariant_le`: if `u(K) ≤ u`
-  and `u + 2k < dim V`, there is a totally isotropic subspace of dimension `k + 1`. The dimension
-  of `V` may be infinite.
-* `QuadraticForm.exists_isTotallyIsotropic_finrank_eq_of_finite`: over a finite field, if
-  `2k < dim V`, there is a totally isotropic subspace of dimension `k`.
+* {forward}`QuadraticForm.exists_isTotallyIsotropic_finrank_le_uInvariant_add_two_mul_finrank`:
+  there is a totally isotropic $`W` with $`\dim V \le u(K) + 2 \dim W`.
+* {forward}`QuadraticForm.exists_isTotallyIsotropic_finrank_eq_add_one_of_uInvariant_le`: if
+  $`u(K) \le u` and $`u + 2k < \dim V`, there is a totally isotropic subspace of dimension $`k + 1`.
+  The dimension of $`V` may be infinite.
+* {forward}`QuadraticForm.exists_isTotallyIsotropic_finrank_eq_of_finite`: over a finite field, if
+  $`2k < \dim V`, there is a totally isotropic subspace of dimension $`k`.
 
 ## Implementation notes
 
-The first result is proved by induction on the dimension. If `dim V > u(K)`, there is a nonzero
-`v` with `Q v = 0`. The form descends to `Xᗮ / X` for the line `X` spanned by `v`
-(`QuadraticMap.orthogonalQuotientForm`), a space of dimension at least `dim V - 2`, and a totally
-isotropic subspace of the quotient pulls back to one of dimension one more.
+The first result is proved by induction on the dimension. If $`\dim V > u(K)`, there is a nonzero
+$`v` with $`Q(v) = 0`. The form descends to $`X^{\perp} / X` for the line $`X` spanned by $`v`
+({name}`QuadraticMap.orthogonalQuotientForm`), a space of dimension at least $`\dim V - 2`, and a
+totally isotropic subspace of the quotient pulls back to one of dimension one more.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter XI, §6.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter XI, §6.
 -/
 
 public section
@@ -56,9 +59,10 @@ universe u v
 
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- Every quadratic space `V` over a field `K` has a totally isotropic subspace `W` with
-`dim V ≤ u(K) + 2 dim W`. The form may be degenerate and the characteristic is arbitrary. If `V`
-is infinite-dimensional, `Module.finrank K V = 0` and the inequality holds trivially. -/
+/-- Every quadratic space {lean}`V` over a field {lean}`K` has a totally isotropic subspace $`W`
+with $`\dim V \le u(K) + 2 \dim W`. The form may be degenerate and the characteristic is arbitrary.
+If {lean}`V` is infinite-dimensional, {lean}`Module.finrank K V = 0` and the inequality holds
+trivially. -/
 theorem exists_isTotallyIsotropic_finrank_le_uInvariant_add_two_mul_finrank
     (Q : QuadraticForm K V) :
     ∃ W : Submodule K V, Q.IsTotallyIsotropic W ∧
@@ -89,8 +93,8 @@ theorem exists_isTotallyIsotropic_finrank_le_uInvariant_add_two_mul_finrank
     _ ≤ uInvariant K + 2 * finrank K U + 2 := by gcongr
     _ = uInvariant K + 2 * (finrank K U + 1 : ℕ) := by push_cast; ring
 
-/-- If `u(K) ≤ u` and `u + 2k < dim V`, the quadratic space `V` has a totally isotropic subspace
-of dimension `k + 1`. The dimension of `V` may be an infinite cardinal. -/
+/-- If $`u(K) \le u` and $`u + 2k < \dim V`, the quadratic space {lean}`V` has a totally isotropic
+subspace of dimension $`k + 1`. The dimension of {lean}`V` may be an infinite cardinal. -/
 theorem exists_isTotallyIsotropic_finrank_eq_add_one_of_uInvariant_le (Q : QuadraticForm K V)
     {u k : ℕ} (hu : uInvariant K ≤ u) (h : ((u + 2 * k : ℕ) : Cardinal) < Module.rank K V) :
     ∃ W : Submodule K V, Q.IsTotallyIsotropic W ∧ finrank K W = k + 1 := by
@@ -110,8 +114,8 @@ theorem exists_isTotallyIsotropic_finrank_eq_add_one_of_uInvariant_le (Q : Quadr
   exact ⟨T.map N.subtype, isTotallyIsotropic_restrict_iff.mp (hW.mono hTW), by
     rw [Submodule.finrank_map_subtype_eq, finrank_eq_of_rank_eq hT]⟩
 
-/-- Over a finite field, of any characteristic, a quadratic space of dimension greater than `2k`
-has a totally isotropic subspace of dimension `k`. The form may be degenerate. -/
+/-- Over a finite field, of any characteristic, a quadratic space of dimension greater than $`2k`
+has a totally isotropic subspace of dimension {lean}`k`. The form may be degenerate. -/
 theorem exists_isTotallyIsotropic_finrank_eq_of_finite [Finite K] (Q : QuadraticForm K V) {k : ℕ}
     (h : ((2 * k : ℕ) : Cardinal) < Module.rank K V) :
     ∃ W : Submodule K V, Q.IsTotallyIsotropic W ∧ finrank K W = k := by

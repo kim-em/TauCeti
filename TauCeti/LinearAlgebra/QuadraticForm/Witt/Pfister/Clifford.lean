@@ -8,15 +8,17 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Clifford.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Pfister.Basic
 
+set_option doc.verso true
+
 /-!
 # Clifford invariants of Pfister generators
 
-The Clifford invariant of the two-fold Pfister form `⟨⟨a,b⟩⟩ = ⟨1,-a,-b,ab⟩` is the
-quaternion class `[(a,b)]`, and scaling this form by a nonzero scalar preserves that invariant.
-The Clifford invariant of a three-fold Pfister form is trivial. These computations supply the
-values on the additive generators of the square and cube of the fundamental ideal.
-Adjoining a two-fold Pfister form to any even-rank class multiplies its Clifford invariant
-by the corresponding quaternion symbol.
+The Clifford invariant of the two-fold Pfister form
+$`\langle\langle a,b\rangle\rangle = \langle1,-a,-b,ab\rangle` is the quaternion class $`[(a,b)]`,
+and scaling this form by a nonzero scalar preserves that invariant. The Clifford invariant of a
+three-fold Pfister form is trivial. These computations supply the values on the additive generators
+of the square and cube of the fundamental ideal. Adjoining a two-fold Pfister form to any even-rank
+class multiplies its Clifford invariant by the corresponding quaternion symbol.
 
 Together with additivity and descent to Witt classes, these generator values determine the
 Clifford homomorphism on the square of the fundamental ideal and its vanishing on the cube.
@@ -26,7 +28,7 @@ invariant, defined by the Clifford algebra in even rank, and its binary-plane re
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter V, §3,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter V, §3,
   especially Theorem 3.4.
 -/
 
@@ -68,7 +70,8 @@ theorem cliffordInvariant_mk_rankOne_mul_pfisterFormClass_two (t a b : Kˣ) :
   rw [hfirst, hsecond, BrauerGroup.quaternionClass_comm t a, ← mul_assoc, ← pow_two,
     BrauerGroup.quaternionClass_sq, one_mul]
 
-/-- The Clifford invariant of `⟨⟨a,b⟩⟩` is the quaternion class `[(a,b)]`. -/
+/-- The Clifford invariant of $`\langle\langle a,b\rangle\rangle` is the quaternion class
+$`[(a,b)]`. -/
 theorem cliffordInvariant_pfisterFormClass_two (a b : Kˣ) :
     cliffordInvariant (pfisterFormClass ![a, b]) = BrauerGroup.quaternionClass a b := by
   simpa using cliffordInvariant_mk_rankOne_mul_pfisterFormClass_two (1 : Kˣ) a b

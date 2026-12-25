@@ -9,43 +9,50 @@ public import Mathlib.LinearAlgebra.Projectivization.Collinear
 public import TauCeti.LinearAlgebra.Projectivization.Conic
 public import TauCeti.LinearAlgebra.Projectivization.Constructions
 import TauCeti.LinearAlgebra.Projectivization.Collinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pascal's theorem and the Braikenridge-Maclaurin theorem
 
-Let `K` be a field and `p 0, ..., p 5` a hexagon of the projective plane `ℙ K (Fin 3 → K)` with
-`p i ≠ p (i + 1)` for every `i`, whose three pairs of opposite sides lie on distinct lines. The
-six vertices lie on a conic, the zero set of some nonzero quadratic form on `K³`, exactly when
+Let $`K` be a field and $`p(0), \ldots, p(5)` a hexagon of the projective plane $`\mathbb{P}(K^3)`
+with $`p i \ne p (i + 1)` for every $`i`, whose three pairs of opposite sides lie on distinct lines.
+The six vertices lie on a conic, the zero set of some nonzero quadratic form on $`K^3`, exactly when
 the three meets of opposite sides are collinear. The forward direction is Pascal's theorem, the
 converse is the Braikenridge-Maclaurin theorem. The statement holds over every field, also in
 characteristic two. The conic can be degenerate, for example a union of two lines.
 
-The proof rests on a polynomial identity over every commutative ring: the determinant with rows
-the double cross products `(u₀ × u₁) × (u₃ × u₄)`, `(u₁ × u₂) × (u₄ × u₅)`, `(u₂ × u₃) × (u₅ × u₀)`
-equals the determinant of the conic matrix of `u₀, ..., u₅` (`TauCeti.conicMatrix`). When the
+The proof rests on a polynomial identity over every commutative ring: the determinant with rows the
+double cross products $`(u_0 \times u_1) \times (u_3 \times u_4)`,
+$`(u_1 \times u_2) \times (u_4 \times u_5)`, $`(u_2 \times u_3) \times (u_5 \times u_0)` equals the
+determinant of the conic matrix of $`u_0, \ldots, u_5` ({name}`TauCeti.conicMatrix`). When the
 endpoints of each side are distinct and the two lines of each pair of opposite sides are distinct,
 these double cross products represent the three meets of opposite sides
-(`Projectivization.cross_cross_eq_mk`).
+({name}`Projectivization.cross_cross_eq_mk`).
 
 ## Main statements
 
-* `Matrix.det_of_smul_sub_smul`: the determinant with rows `α • p - β • q`, `γ • q - δ • r`,
-  `ε • r - ζ • s`, expanded into four products.
-* `TauCeti.det_cross_cross_eq_det_conicMatrix`: the determinant identity.
-* `Projectivization.exists_quadraticForm_iff_isCollinear`: Pascal's theorem and its converse.
+* {forward}`Matrix.det_of_smul_sub_smul`: the determinant with rows
+  $`\alpha \cdot p - \beta \cdot q`, $`\gamma \cdot q - \delta \cdot r`,
+  $`\varepsilon \cdot r - \zeta \cdot s`, expanded into four products.
+* {forward}`TauCeti.det_cross_cross_eq_det_conicMatrix`: the determinant identity.
+* {forward}`Projectivization.exists_quadraticForm_iff_isCollinear`: Pascal's theorem and its
+  converse.
 
 ## References
 
-* R. Schultz, *Essential Concepts of Projective Geometry*, Theorem VII.24 (Pascal) and
-  Theorem VII.26 (the converse), pp. 169-171, for a nonsingular conic over a field with `2 ≠ 0`.
-* J. Bald, *Pascal's hexagon theorem over an arbitrary field, formalised in Lean 4*, preprint,
+* R. Schultz, _Essential Concepts of Projective Geometry_, Theorem VII.24 (Pascal) and
+  Theorem VII.26 (the converse), pp. 169-171, for a nonsingular conic over a field with $`2 \ne 0`.
+* J. Bald, _Pascal's hexagon theorem over an arbitrary field, formalised in Lean 4_, preprint,
   Zenodo, 2026, doi:10.5281/zenodo.23020861. Its proof rests on the same identity as
-  `TauCeti.det_cross_cross_eq_det_conicMatrix`: the triple product of the three Pascal points
-  is, up to sign, the `6 × 6` determinant of the quadratic monomials at the six vertices. It
-  proves the direction of `Projectivization.exists_quadraticForm_iff_isCollinear` from six points
-  on a conic to collinear Pascal points, and assumes that consecutive vertices are distinct and
-  that opposite sides are distinct. This file assumes that consecutive vertices are distinct and
-  that no four vertices of a pair of opposite sides are collinear.
+  {forward}`TauCeti.det_cross_cross_eq_det_conicMatrix`: the triple product of the three Pascal
+  points is, up to sign, the $`6 \times 6` determinant of the quadratic monomials at the six
+  vertices. It proves the direction of
+  {forward}`Projectivization.exists_quadraticForm_iff_isCollinear` from six points on a conic to
+  collinear Pascal points, and assumes that consecutive vertices are distinct and that opposite
+  sides are distinct. This file assumes that consecutive vertices are distinct and that no four
+  vertices of a pair of opposite sides are collinear.
 -/
 public section
 
@@ -56,8 +63,9 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant with rows `α • p - β • q`, `γ • q - δ • r`, `ε • r - ζ • s`, expanded by
-multilinearity: the terms with a repeated row vanish. -/
+/-- The determinant with rows $`\alpha \cdot p - \beta \cdot q`, $`\gamma \cdot q - \delta \cdot r`,
+$`\varepsilon \cdot r - \zeta \cdot s`, expanded by multilinearity: the terms with a repeated row
+vanish. -/
 theorem det_of_smul_sub_smul (p q r s : Fin 3 → R) (α β γ δ ε ζ : R) :
     det (of ![α • p - β • q, γ • q - δ • r, ε • r - ζ • s]) =
       α * γ * ε * det (of ![p, q, r]) - α * γ * ζ * det (of ![p, q, s])
@@ -72,10 +80,11 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant with rows the double cross products `(u₀ × u₁) × (u₃ × u₄)`,
-`(u₁ × u₂) × (u₄ × u₅)` and `(u₂ × u₃) × (u₅ × u₀)` equals the determinant of the conic matrix
-of `u₀, ..., u₅`. Under the hypotheses of `Projectivization.cross_cross_eq_mk`, these products
-represent the three meets of opposite sides of the hexagon. -/
+/-- The determinant with rows the double cross products $`(u_0 \times u_1) \times (u_3 \times u_4)`,
+$`(u_1 \times u_2) \times (u_4 \times u_5)` and $`(u_2 \times u_3) \times (u_5 \times u_0)` equals
+the determinant of the conic matrix of $`u_0, \ldots, u_5`. Under the hypotheses of
+{name}`Projectivization.cross_cross_eq_mk`, these products represent the three meets of opposite
+sides of the hexagon. -/
 theorem det_cross_cross_eq_det_conicMatrix (u : Fin 6 → Fin 3 → R) :
     det (of ![(u 0 ⨯₃ u 1) ⨯₃ (u 3 ⨯₃ u 4), (u 1 ⨯₃ u 2) ⨯₃ (u 4 ⨯₃ u 5),
       (u 2 ⨯₃ u 3) ⨯₃ (u 5 ⨯₃ u 0)]) = det (conicMatrix u) := by
@@ -98,8 +107,8 @@ variable {K : Type*} [Field K]
 
 variable [DecidableEq K]
 
-/-- **Pascal's theorem** and its converse, the **Braikenridge-Maclaurin theorem**: for a
-hexagon `p 0, ..., p 5` of `ℙ K (Fin 3 → K)` whose consecutive vertices are distinct and whose
+/-- *Pascal's theorem* and its converse, the *Braikenridge-Maclaurin theorem*: for a hexagon
+$`p(0), \ldots, p(5)` of {lean}`ℙ K (Fin 3 → K)` whose consecutive vertices are distinct and whose
 three pairs of opposite sides lie on distinct lines, the six vertices lie on the zero set of a
 nonzero quadratic form exactly when the three meets of opposite sides are collinear. -/
 theorem exists_quadraticForm_iff_isCollinear (p : Fin 6 → ℙ K (Fin 3 → K))

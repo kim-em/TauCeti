@@ -10,29 +10,39 @@ import Mathlib.LinearAlgebra.Determinant
 import TauCeti.Data.Fin.DistinctPairs
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classical integral roots of type `Dₙ`
+# The classical integral roots of type $`D_n`
 
-This file constructs the classical integral root set of type `Dₙ` and gives the concrete
+This file constructs the classical integral root set of type $`D_n` and gives the concrete
 infrastructure needed to build its pinned integral root datum. The squared-length-two root type and
-its reflection API are rank-polymorphic. The enumeration requires `4 ≤ n`, the rank range on which
-`TauCeti.DynkinType.Valid` admits `D n` and on which its consumers, the simply connected root datum
-of type `Dₙ`, live: the smaller ranks name no type of the classification, `D 2` being reducible and
-`D 3` being `A 3`. The simple-root API, including the Gram identity with `CartanMatrix.D n`, the
-linear independence, the coordinates and their signs, holds for `2 ≤ n`.
+its reflection API are rank-polymorphic. The enumeration requires $`4 \le n`, the rank range on
+which {name}`TauCeti.DynkinType.Valid` admits
+{forward_lean (ns := TauCeti.DynkinType.TypeDRoot)}`D n` and on which its consumers, the simply
+connected root datum of type $`D_n`, live: the smaller ranks name no type of the classification,
+{forward_lean (ns := TauCeti.DynkinType.TypeDRoot)}`D 2` being reducible and
+{forward_lean (ns := TauCeti.DynkinType.TypeDRoot)}`D 3` being
+{forward_lean (ns := TauCeti.DynkinType.TypeDRoot)}`A 3`. The simple-root API, including the Gram
+identity with {forward_lean}`CartanMatrix.D n`, the linear independence, the coordinates and their
+signs, holds for $`2 \le n`.
 
-The simple roots come in two numberings. The Bourbaki numbering (`typeDBourbakiSimpleRoot`) puts
-the chain roots `e_i - e_(i+1)` at indices `0` to `n - 2` and the fork root `e_(n-2) + e_(n-1)` at
-index `n - 1`. The numbering of Mathlib's `CartanMatrix.D n` (`typeDSimpleRoot`) is its reverse:
-the fork nodes are `0` and `1` and the branch node is `2`, so index `i` carries the Bourbaki simple
-root at index `i.rev`. The pinned root datum uses the second numbering, whose Gram matrix is
-`CartanMatrix.D n` itself.
+The simple roots come in two numberings. The Bourbaki numbering
+({forward (full := TauCeti.DynkinType.typeDBourbakiSimpleRoot)}`typeDBourbakiSimpleRoot`) puts the
+chain roots $`e_i - e_{i+1}` at indices $`0` to $`n - 2` and the fork root $`e_{n-2} + e_{n-1}` at
+index $`n - 1`. The numbering of Mathlib's {forward_lean}`CartanMatrix.D n`
+({forward (full := TauCeti.DynkinType.typeDSimpleRoot)}`typeDSimpleRoot`) is its reverse: the fork
+nodes are $`0` and $`1` and the branch node is $`2`, so index $`i` carries the Bourbaki simple root
+at index {name}`Fin.rev` of $`i`. The pinned root datum uses the second numbering, whose Gram matrix
+is {forward_lean}`CartanMatrix.D n` itself.
 
-The classical roots are the `2 * n * (n - 1)` vectors `±e_a ±e_b`, `a < b`. They are first
-enumerated by a sign and an ordered pair of distinct coordinates: increasing pairs represent
-`e_a - e_b`, decreasing pairs represent `e_b + e_a`. The enumeration `typeDRootEquiv` puts the
-simple roots first, in the numbering of `CartanMatrix.D n`; the remaining order is explicit but
+The classical roots are the $`2 \cdot n \cdot (n - 1)` vectors $`\pm e_a \pm e_b`, $`a < b`. They
+are first enumerated by a sign and an ordered pair of distinct coordinates: increasing pairs
+represent $`e_a - e_b`, decreasing pairs represent $`e_b + e_a`. The enumeration
+{forward (full := TauCeti.DynkinType.typeDRootEquiv)}`typeDRootEquiv` puts the simple roots first,
+in the numbering of {forward_lean}`CartanMatrix.D n`; the remaining order is explicit but
 mathematically immaterial.
 
 Every integral vector of even coordinate sum, in particular every root, is expanded explicitly in
@@ -41,46 +51,53 @@ proved involutive.
 
 ## Main definitions and results
 
-* `TauCeti.DynkinType.TypeDRoot` is the set of integral vectors of squared length two.
-* `TauCeti.DynkinType.typeDRootSub` and `TauCeti.DynkinType.typeDRootAdd` are the classical roots
-  `eᵢ - eⱼ` and `eᵢ + eⱼ`; by `TauCeti.DynkinType.TypeDRoot.exists_eq_single_sub_or_add_or_neg_add`
-  every root is one of these or the negative of a sum root.
-* `TauCeti.DynkinType.natCard_typeDRoot`: there are `2 * n * (n - 1)` of them in every rank.
-* `TauCeti.DynkinType.typeDRootEquiv` enumerates these roots by `Fin (2 * n * (n - 1))`, and
-  `TauCeti.DynkinType.typeDBourbakiRootEquiv` is the same enumeration with the simple roots first
-  in Bourbaki's order.
-* `TauCeti.DynkinType.typeDBourbakiSimpleRoot` gives the Bourbaki-numbered simple roots, computed
-  by `TauCeti.DynkinType.typeDBourbakiSimpleRoot_of_add_one_lt` on the chain and by
-  `TauCeti.DynkinType.typeDBourbakiSimpleRoot_of_not_add_one_lt` at the fork.
-* `TauCeti.DynkinType.typeDSimpleRoot` gives the simple roots in the numbering of
-  `CartanMatrix.D n`, computed by `TauCeti.DynkinType.typeDSimpleRoot_zero` and
-  `TauCeti.DynkinType.typeDSimpleRoot_of_pos`.
-* `TauCeti.DynkinType.sum_smul_typeDSimpleRootCoordinates` expands in that basis every integral
-  vector of even coordinate sum, as every root is by `TauCeti.DynkinType.even_sum_typeDRoot`, and
-  `TauCeti.DynkinType.typeDSimpleRootCoordinates_eq_of_sum_smul_eq` says the expansion is unique.
-  By `TauCeti.DynkinType.typeDSimpleRootCoordinates_nonneg_or_nonpos` the coefficients of a root
-  have one sign. The Bourbaki-numbered counterparts carry `Bourbaki` in their names.
-* `TauCeti.DynkinType.mem_span_range_typeDSimpleRoot_iff`: their integral span is the lattice of
-  integral vectors of even coordinate sum.
-* `TauCeti.DynkinType.sum_typeDSimpleRoot` gives their coordinate sums and
-  `TauCeti.DynkinType.typeDSimpleRoot_dotProduct_typeDSimpleRoot` their Gram matrix, the Cartan
-  matrix `CartanMatrix.D n`.
-* `TauCeti.DynkinType.typeDSimpleRoot_mul_transpose_self` packages that Gram identity as a matrix
-  product for determinant and scalar-extension arguments.
-* `TauCeti.DynkinType.det_typeDBourbakiSimpleRoot_eq_two`: the Bourbaki-ordered simple-root matrix
-  has determinant `2`.
-* `TauCeti.DynkinType.linearIndependent_typeDSimpleRoot_cast` says that basis stays linearly
-  independent over any ring in which `2` is right-regular; `linearIndependent_typeDSimpleRoot` is
-  its case `ℤ`.
-* `TauCeti.DynkinType.typeDSimpleRootBasis` gives the simple roots as a basis over a commutative
-  ring with invertible two; `typeDSimpleRootBasis_repr_apply` computes its coordinates.
-* `TauCeti.DynkinType.typeDRootReflectionEquiv` is reflection in a root, acting on the coordinates
-  by `TauCeti.DynkinType.typeDSimpleRootCoordinates_typeDRootReflection`.
+* {forward}`TauCeti.DynkinType.TypeDRoot` is the set of integral vectors of squared length two.
+* {forward}`TauCeti.DynkinType.typeDRootSub` and {forward}`TauCeti.DynkinType.typeDRootAdd` are the
+  classical roots $`e_i - e_j` and $`e_i + e_j`; by
+  {forward}`TauCeti.DynkinType.TypeDRoot.exists_eq_single_sub_or_add_or_neg_add` every root is one
+  of these or the negative of a sum root.
+* {forward}`TauCeti.DynkinType.natCard_typeDRoot`: there are $`2 \cdot n \cdot (n - 1)` of them in
+  every rank.
+* {forward}`TauCeti.DynkinType.typeDRootEquiv` enumerates these roots by
+  {forward_lean}`Fin (2 * n * (n - 1))`, and {forward}`TauCeti.DynkinType.typeDBourbakiRootEquiv` is
+  the same enumeration with the simple roots first in Bourbaki's order.
+* {forward}`TauCeti.DynkinType.typeDBourbakiSimpleRoot` gives the Bourbaki-numbered simple roots,
+  computed by {forward}`TauCeti.DynkinType.typeDBourbakiSimpleRoot_of_add_one_lt` on the chain and
+  by {forward}`TauCeti.DynkinType.typeDBourbakiSimpleRoot_of_not_add_one_lt` at the fork.
+* {forward}`TauCeti.DynkinType.typeDSimpleRoot` gives the simple roots in the numbering of
+  {forward_lean}`CartanMatrix.D n`, computed by {forward}`TauCeti.DynkinType.typeDSimpleRoot_zero`
+  and {forward}`TauCeti.DynkinType.typeDSimpleRoot_of_pos`.
+* {forward}`TauCeti.DynkinType.sum_smul_typeDSimpleRootCoordinates` expands in that basis every
+  integral vector of even coordinate sum, as every root is by
+  {forward}`TauCeti.DynkinType.even_sum_typeDRoot`, and
+  {forward}`TauCeti.DynkinType.typeDSimpleRootCoordinates_eq_of_sum_smul_eq` says the expansion is
+  unique. By {forward}`TauCeti.DynkinType.typeDSimpleRootCoordinates_nonneg_or_nonpos` the
+  coefficients of a root have one sign. The Bourbaki-numbered counterparts carry {lit}`Bourbaki` in
+  their names.
+* {forward}`TauCeti.DynkinType.mem_span_range_typeDSimpleRoot_iff`: their integral span is the
+  lattice of integral vectors of even coordinate sum.
+* {forward}`TauCeti.DynkinType.sum_typeDSimpleRoot` gives their coordinate sums and
+  {forward}`TauCeti.DynkinType.typeDSimpleRoot_dotProduct_typeDSimpleRoot` their Gram matrix, the
+  Cartan matrix {forward_lean}`CartanMatrix.D n`.
+* {forward}`TauCeti.DynkinType.typeDSimpleRoot_mul_transpose_self` packages that Gram identity as a
+  matrix product for determinant and scalar-extension arguments.
+* {forward}`TauCeti.DynkinType.det_typeDBourbakiSimpleRoot_eq_two`: the Bourbaki-ordered simple-root
+  matrix has determinant $`2`.
+* {forward}`TauCeti.DynkinType.linearIndependent_typeDSimpleRoot_cast` says that basis stays
+  linearly independent over any ring in which $`2` is right-regular;
+  {forward (full := TauCeti.DynkinType.linearIndependent_typeDSimpleRoot)}`linearIndependent_typeDSimpleRoot`
+  is its case $`\mathbb{Z}`.
+* {forward}`TauCeti.DynkinType.typeDSimpleRootBasis` gives the simple roots as a basis over a
+  commutative ring with invertible two;
+  {forward (full := TauCeti.DynkinType.typeDSimpleRootBasis_repr_apply)}`typeDSimpleRootBasis_repr_apply`
+  computes its coordinates.
+* {forward}`TauCeti.DynkinType.typeDRootReflectionEquiv` is reflection in a root, acting on the
+  coordinates by {forward}`TauCeti.DynkinType.typeDSimpleRootCoordinates_typeDRootReflection`.
 
 ## References
 
 The coordinates and the Bourbaki numbering follow Bourbaki, *Lie Groups and Lie Algebras,
-Chapters 4--6*, Plate IV, and Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+Chapters 4--6*, Plate IV, and Humphreys, _Introduction to Lie Algebras and Representation Theory_,
 section 12.1.
 -/
 
@@ -100,13 +117,13 @@ variable {n : ℕ}
 decreasing pairs encode sum roots. -/
 private abbrev TypeDPair (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}
 
-/-- The positive type `Dₙ` root encoded by an ordered pair: `e_a - e_b` for `a < b`, and
-`e_b + e_a` for `b < a`. -/
+/-- The positive type $`D_n` root encoded by an ordered pair: $`e_a - e_b` for $`a < b`, and
+$`e_b + e_a` for $`b < a`. -/
 private def typeDPairVector (p : TypeDPair n) : Fin n → ℤ :=
   if p.val.1 < p.val.2 then Pi.single p.val.1 1 - Pi.single p.val.2 1
   else Pi.single p.val.2 1 + Pi.single p.val.1 1
 
-/-- A sign and an ordered pair encode all roots of type `Dₙ`. Sign `0` is positive and sign `1`
+/-- A sign and an ordered pair encode all roots of type $`D_n`. Sign $`0` is positive and sign $`1`
 is negative. -/
 private abbrev TypeDRawIndex (n : ℕ) := Fin 2 × TypeDPair n
 
@@ -123,8 +140,8 @@ private lemma typeDRawVector_dotProduct_self (r : TypeDRawIndex n) :
   unfold typeDRawVector
   split_ifs <;> simp [typeDPairVector_dotProduct_self]
 
-/-- The integral vectors of squared length two. For `n ≥ 2`, these are exactly the classical
-roots `±e_a ±e_b` of type `Dₙ`. -/
+/-- The integral vectors of squared length two. For $`n \ge 2`, these are exactly the classical
+roots $`\pm e_a \pm e_b` of type $`D_n`. -/
 abbrev TypeDRoot (n : ℕ) := {x : Fin n → ℤ // x ⬝ᵥ x = 2}
 
 private def typeDRawRoot (r : TypeDRawIndex n) : TypeDRoot n :=
@@ -234,21 +251,22 @@ private noncomputable def typeDRawRootEquiv (n : ℕ) : TypeDRawIndex n ≃ Type
 instance instFiniteTypeDRoot (n : ℕ) : Finite (TypeDRoot n) :=
   .of_equiv _ (typeDRawRootEquiv n)
 
-/-- There are no roots of type `D₁`: no vector of `ℤ¹` has squared length two. -/
+/-- There are no roots of type $`D_1`: no vector of $`\mathbb{Z}^1` has squared length two. -/
 instance instIsEmptyTypeDRootOne : IsEmpty (TypeDRoot 1) :=
   have : IsEmpty (TypeDPair 1) := ⟨fun p => p.property (Subsingleton.elim _ _)⟩
   (typeDRawRootEquiv 1).symm.isEmpty
 
-/-- **There are `2 * n * (n - 1)` integral vectors of squared length two in `ℤⁿ`**, in every
-rank: each is determined by a sign and an ordered pair of distinct coordinates. -/
+/-- *There are $`2 \cdot n \cdot (n - 1)` integral vectors of squared length two in
+$`\mathbb{Z}^n`*, in every rank: each is determined by a sign and an ordered pair of distinct
+coordinates. -/
 theorem natCard_typeDRoot (n : ℕ) : Nat.card (TypeDRoot n) = 2 * n * (n - 1) := by
   rw [← Nat.card_congr (typeDRawRootEquiv n), Nat.card_prod,
     Nat.card_congr (finDistinctPairsEquiv n), Nat.card_prod]
   simp only [Nat.card_eq_fintype_card, Fintype.card_fin]
   ring
 
-/-- Every classical type-`D` root has one of the three coordinate shapes
-`eᵢ - eⱼ`, `eᵢ + eⱼ`, or `-eᵢ - eⱼ`, for distinct coordinates `i` and `j`.
+/-- Every classical type-{name}`D` root has one of the three coordinate shapes
+$`e_i - e_j`, $`e_i + e_j`, or $`-e_i - e_j`, for distinct coordinates $`i` and $`j`.
 
 The fourth apparent sign choice is a difference root with the two coordinates exchanged. -/
 theorem TypeDRoot.exists_eq_single_sub_or_add_or_neg_add (x : TypeDRoot n) :
@@ -276,21 +294,21 @@ theorem TypeDRoot.exists_eq_single_sub_or_add_or_neg_add (x : TypeDRoot n) :
     · refine ⟨j, i, hij.symm, Or.inr (Or.inr ?_)⟩
       simpa [typeDRawVector, hs, typeDPairVector, hp, i, j] using hxv
 
-/-- The classical root `eᵢ - eⱼ`. -/
+/-- The classical root $`e_i - e_j`. -/
 def typeDRootSub {i j : Fin n} (hij : i ≠ j) : TypeDRoot n :=
   ⟨Pi.single i 1 - Pi.single j 1, by simp [dotProduct_sub, hij, hij.symm]⟩
 
-/-- The coordinates of the classical root `eᵢ - eⱼ`. -/
+/-- The coordinates of the classical root $`e_i - e_j`. -/
 @[simp]
 theorem coe_typeDRootSub {i j : Fin n} (hij : i ≠ j) :
     (typeDRootSub hij : Fin n → ℤ) = Pi.single i 1 - Pi.single j 1 :=
   (rfl)
 
-/-- The classical root `eᵢ + eⱼ`. -/
+/-- The classical root $`e_i + e_j`. -/
 def typeDRootAdd {i j : Fin n} (hij : i ≠ j) : TypeDRoot n :=
   ⟨Pi.single i 1 + Pi.single j 1, by simp [dotProduct_add, hij, hij.symm]⟩
 
-/-- The coordinates of the classical root `eᵢ + eⱼ`. -/
+/-- The coordinates of the classical root $`e_i + e_j`. -/
 @[simp]
 theorem coe_typeDRootAdd {i j : Fin n} (hij : i ≠ j) :
     (typeDRootAdd hij : Fin n → ℤ) = Pi.single i 1 + Pi.single j 1 :=
@@ -299,7 +317,7 @@ theorem coe_typeDRootAdd {i j : Fin n} (hij : i ≠ j) :
 /-! ### The Bourbaki order -/
 
 /-- Enumerate ordered distinct pairs by their nonzero cyclic difference first, then their source
-(`finDistinctPairsEquiv`). -/
+({name}`finDistinctPairsEquiv`). -/
 private def typeDPairFinEquiv (n : ℕ) : TypeDPair n ≃ Fin (n * (n - 1)) :=
   (finDistinctPairsEquiv n).trans (finProdFinEquiv.trans (finCongr (Nat.mul_comm (n - 1) n)))
 
@@ -315,20 +333,21 @@ private def typeDChainEndIndex (n : ℕ) (hn : 2 ≤ n) : Fin (n * (n - 1)) :=
 private def typeDForkOldIndex (n : ℕ) (hn : 2 ≤ n) : Fin (n * (n - 1)) :=
   ⟨n * (n - 1) - 1, Nat.sub_lt (mul_pos (by omega) (by omega)) (by omega)⟩
 
-/-- The pair enumeration with the fork root moved directly after the `n - 1` chain roots. -/
+/-- The pair enumeration with the fork root moved directly after the $`n - 1` chain roots. -/
 private def typeDBourbakiPairEquiv (n : ℕ) (hn : 2 ≤ n) :
     TypeDPair n ≃ Fin (n * (n - 1)) :=
   (typeDPairFinEquiv n).trans
     (Equiv.swap (typeDChainEndIndex n hn) (typeDForkOldIndex n hn))
 
-/-- The explicit signed-pair enumeration of all `2 * n * (n - 1)` roots, with positive roots
-before negative roots and the Bourbaki simple roots in the first `n` positions. -/
+/-- The explicit signed-pair enumeration of all $`2 \cdot n \cdot (n - 1)` roots, with positive
+roots before negative roots and the Bourbaki simple roots in the first {lean}`n` positions. -/
 private def typeDRawFinEquiv (n : ℕ) (hn : 2 ≤ n) :
     TypeDRawIndex n ≃ Fin (2 * n * (n - 1)) :=
   ((Equiv.refl (Fin 2)).prodCongr (typeDBourbakiPairEquiv n hn)).trans
     (finProdFinEquiv.trans (finCongr (by ring)))
 
-/-- Enumerate the `2 * n * (n - 1)` roots of type `Dₙ`, with the Bourbaki simple roots first. -/
+/-- Enumerate the $`2 \cdot n \cdot (n - 1)` roots of type $`D_n`, with the Bourbaki simple roots
+first. -/
 noncomputable def typeDBourbakiRootEquiv (n : ℕ) (hn : 4 ≤ n) :
     Fin (2 * n * (n - 1)) ≃ TypeDRoot n :=
   (typeDRawFinEquiv n (by omega)).symm.trans (typeDRawRootEquiv n)
@@ -336,16 +355,16 @@ noncomputable def typeDBourbakiRootEquiv (n : ℕ) (hn : 4 ≤ n) :
 private lemma typeDBourbakiRootEquiv_apply (hn : 4 ≤ n) (k : Fin (2 * n * (n - 1))) :
     typeDBourbakiRootEquiv n hn k = typeDRawRoot ((typeDRawFinEquiv n (by omega)).symm k) := rfl
 
-/-- There is room for the first `n` indices in the type `Dₙ` enumeration of `2 * n * (n - 1)`
-roots. -/
+/-- There is room for the first {lean}`n` indices in the type $`D_n` enumeration of
+$`2 \cdot n \cdot (n - 1)` roots. -/
 private lemma typeD_le_two_mul_mul (hn : 2 ≤ n) : n ≤ 2 * n * (n - 1) :=
   (Nat.le_mul_of_pos_left n two_pos).trans (Nat.le_mul_of_pos_right _ (by omega))
 
-/-- The `i`-th simple root occupies root index `i`. -/
+/-- The {lean}`i`-th simple root occupies root index {lean}`i`. -/
 def typeDSimpleIndex (n : ℕ) (hn : 4 ≤ n) (i : Fin n) : Fin (2 * n * (n - 1)) :=
   Fin.castLE (typeD_le_two_mul_mul (by omega)) i
 
-/-- The root index of the `i`-th simple root has value `i`. -/
+/-- The root index of the {lean}`i`-th simple root has value {lean}`i`. -/
 @[simp] lemma typeDSimpleIndex_val (hn : 4 ≤ n) (i : Fin n) :
     (typeDSimpleIndex n hn i : ℕ) = i := by
   simp [typeDSimpleIndex]
@@ -403,33 +422,33 @@ private lemma typeDBourbakiRootEquiv_simple (hn : 4 ≤ n) (i : Fin n) :
 
 /-! ## The Bourbaki simple roots -/
 
-/-- The Bourbaki-numbered simple roots of type `Dₙ` in classical orthogonal coordinates. -/
+/-- The Bourbaki-numbered simple roots of type $`D_n` in classical orthogonal coordinates. -/
 def typeDBourbakiSimpleRoot (n : ℕ) (hn : 2 ≤ n) (i : Fin n) : Fin n → ℤ :=
   if h : (i : ℕ) + 1 < n then
     Pi.single i 1 - Pi.single ⟨(i : ℕ) + 1, h⟩ 1
   else
     Pi.single ⟨n - 2, by omega⟩ 1 + Pi.single ⟨n - 1, by omega⟩ 1
 
-/-- The chain simple roots of type `Dₙ`, the `Fin`-indices `0` to `n - 2`: the `i`-th one is
-`e_i - e_{i+1}`. Here and below both the simple roots and the coordinates `e_j` are indexed from
-zero, so `Fin`-index `i` is Bourbaki node `i + 1`. -/
+/-- The chain simple roots of type $`D_n`, the {name}`Fin`-indices $`0` to $`n - 2`: the
+{lean}`i`-th one is $`e_i - e_{i+1}`. Here and below both the simple roots and the coordinates
+$`e_j` are indexed from zero, so {name}`Fin`-index {lean}`i` is Bourbaki node $`i + 1`. -/
 @[simp] theorem typeDBourbakiSimpleRoot_of_add_one_lt (hn : 2 ≤ n) {i : Fin n}
     (hi : (i : ℕ) + 1 < n) :
     typeDBourbakiSimpleRoot n hn i = Pi.single i 1 - Pi.single ⟨(i : ℕ) + 1, hi⟩ 1 :=
   dite_eq_left hi
 
-/-- The fork simple root of type `Dₙ`, the `Fin`-index `n - 1` and so Bourbaki node `n`: in the
-zero-based coordinates it is `e_{n-2} + e_{n-1}`, the only simple root that is not a difference of
-two coordinates. -/
+/-- The fork simple root of type $`D_n`, the {name}`Fin`-index $`n - 1` and so Bourbaki node
+{lean}`n`: in the zero-based coordinates it is $`e_{n-2} + e_{n-1}`, the only simple root that is
+not a difference of two coordinates. -/
 @[simp] theorem typeDBourbakiSimpleRoot_of_not_add_one_lt (hn : 2 ≤ n) {i : Fin n} (hi : ¬(i : ℕ) +
     1 < n) :
     typeDBourbakiSimpleRoot n hn i =
       Pi.single ⟨n - 2, by omega⟩ 1 + Pi.single ⟨n - 1, by omega⟩ 1 :=
   dite_eq_right hi
 
-/-- The coordinate sum of a Bourbaki simple root of type `Dₙ`: a chain root `eᵢ - eᵢ₊₁` has sum
-zero and the fork root `e_{n-2} + e_{n-1}` has sum two. In particular every simple root has even
-coordinate sum. -/
+/-- The coordinate sum of a Bourbaki simple root of type $`D_n`: a chain root $`e_i - e_{i+1}` has
+sum zero and the fork root $`e_{n-2} + e_{n-1}` has sum two. In particular every simple root has
+even coordinate sum. -/
 @[simp]
 theorem sum_typeDBourbakiSimpleRoot (hn : 2 ≤ n) (i : Fin n) :
     ∑ j : Fin n, typeDBourbakiSimpleRoot n hn i j = if (i : ℕ) + 1 < n then 0 else 2 := by
@@ -457,9 +476,9 @@ theorem even_sum_sum_smul_typeDBourbakiSimpleRoot (hn : 2 ≤ n) (c : Fin n → 
 
 /-! ## The Gram matrix of the Bourbaki simple roots -/
 
-/-- **The simple roots of type `Dₙ` have the Cartan matrix as Gram matrix.** Type `Dₙ` is simply
+/-- *The simple roots of type $`D_n` have the Cartan matrix as Gram matrix.* Type $`D_n` is simply
 laced and its roots have squared length two, so the coroot of a root is the root itself and the
-Cartan integer `⟨αᵢ, αⱼ^∨⟩` is the classical dot product. -/
+Cartan integer $`\langle \alpha_i, \alpha_j^\vee \rangle` is the classical dot product. -/
 @[simp]
 theorem typeDBourbakiSimpleRoot_dotProduct_typeDBourbakiSimpleRoot (hn : 2 ≤ n) (i j : Fin n) :
     typeDBourbakiSimpleRoot n hn i ⬝ᵥ typeDBourbakiSimpleRoot n hn j =
@@ -488,7 +507,7 @@ theorem det_cartanMatrixD_eq_det_typeDBourbakiSimpleRoot_sq (hn : 2 ≤ n) :
   change ((CartanMatrix.D n).submatrix Fin.rev Fin.rev).det = _
   rw [← typeDBourbakiSimpleRoot_mul_transpose_self hn, Matrix.det_mul, Matrix.det_transpose, sq]
 
-/-- The simple-root matrix of type `Dₙ` has determinant `2`. -/
+/-- The simple-root matrix of type $`D_n` has determinant $`2`. -/
 @[simp]
 theorem det_typeDBourbakiSimpleRoot_eq_two (hn : 2 ≤ n) : (Matrix.of (typeDBourbakiSimpleRoot n
     hn)).det = 2 := by
@@ -517,7 +536,8 @@ theorem det_typeDBourbakiSimpleRoot_eq_two (hn : 2 ≤ n) : (Matrix.of (typeDBou
     (fun i _ hi => by rw [key]; grind) (by simp), key]
   simp; omega
 
-/-- The first `n` entries of `typeDBourbakiRootEquiv` are the Bourbaki-numbered simple roots. -/
+/-- The first {lean}`n` entries of {name}`typeDBourbakiRootEquiv` are the Bourbaki-numbered simple
+roots. -/
 @[simp] theorem typeDBourbakiRootEquiv_apply_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     (typeDBourbakiRootEquiv n hn (typeDSimpleIndex n hn i)).val = typeDBourbakiSimpleRoot n (by
         omega) i := by
@@ -529,7 +549,7 @@ theorem det_typeDBourbakiSimpleRoot_eq_two (hn : 2 ≤ n) : (Matrix.of (typeDBou
 /-! ## Coordinates in the simple-root basis -/
 
 /-- The coordinate sum of a squared-length-two integral vector is even: it differs from
-`x ⬝ᵥ x = 2` by a sum of products of consecutive integers. -/
+{lean}`x.val ⬝ᵥ x.val = 2` by a sum of products of consecutive integers. -/
 theorem even_sum_typeDRoot (x : TypeDRoot n) : Even (∑ i : Fin n, x.val i) := by
   have h : ∑ i : Fin n, x.val i = x.val ⬝ᵥ x.val - ∑ i : Fin n, x.val i * (x.val i - 1) := by
     simp [dotProduct, mul_sub, Finset.sum_sub_distrib]
@@ -537,16 +557,16 @@ theorem even_sum_typeDRoot (x : TypeDRoot n) : Even (∑ i : Fin n, x.val i) := 
   exact even_two.sub (Finset.even_sum _ fun i _ => Int.even_mul_pred_self _)
 
 /-- Half the sum of the classical coordinates, rounded down. It is exact when the coordinate sum
-is even, as it is on the type `Dₙ` roots. -/
+is even, as it is on the type $`D_n` roots. -/
 private def typeDHalfTotal (v : Fin n → ℤ) : ℤ := (∑ i : Fin n, v i) / 2
 
 private lemma two_mul_typeDHalfTotal {v : Fin n → ℤ} (hv : Even (∑ i : Fin n, v i)) :
     2 * typeDHalfTotal v = ∑ i : Fin n, v i :=
   Int.two_mul_ediv_two_of_even hv
 
-/-- The coefficients of an integral vector in the Bourbaki simple-root basis of type `Dₙ`. They
+/-- The coefficients of an integral vector in the Bourbaki simple-root basis of type $`D_n`. They
 expand the vector in that basis whenever its coordinate sum is even
-(`TauCeti.DynkinType.sum_smul_typeDBourbakiSimpleRootCoordinates`),
+({forward}`TauCeti.DynkinType.sum_smul_typeDBourbakiSimpleRootCoordinates`),
 in particular for every root; for a
 vector of odd coordinate sum they are meaningless. -/
 def typeDBourbakiSimpleRootCoordinates (n : ℕ) (hn : 2 ≤ n) (v : Fin n → ℤ) : Fin n → ℤ := fun k =>
@@ -558,15 +578,16 @@ def typeDBourbakiSimpleRootCoordinates (n : ℕ) (hn : 2 ≤ n) (v : Fin n → �
 
 The coefficients of a root in the Bourbaki simple-root basis are read off the classical vector by
 pairing it against an explicit integral family, twice the fundamental coweights. Halving is
-unavoidable — the last two fundamental coweights of type `Dₙ` are not integral vectors — and
-doubling is harmless, since `ℤ` is torsion free. That one family does two jobs: it is a dual family
-for the simple roots up to the factor two, which gives their linear independence, and it exhibits
-twice the coefficient map as the restriction of a linear map, which shows that the coefficients
-expand every vector of even coordinate sum. -/
+unavoidable — the last two fundamental coweights of type $`D_n` are not integral vectors — and
+doubling is harmless, since $`\mathbb{Z}` is torsion free. That one family does two jobs: it is a
+dual family for the simple roots up to the factor two, which gives their linear independence, and it
+exhibits twice the coefficient map as the restriction of a linear map, which shows that the
+coefficients expand every vector of even coordinate sum. -/
 
-/-- Twice the `k`-th fundamental coweight of type `Dₙ`, in classical orthogonal coordinates. The
-last two fundamental coweights of type `Dₙ` are half-integral, so the doubling is what keeps this
-family inside `ℤ ^ n`; over `ℤ` it is still enough to separate the simple roots. -/
+/-- Twice the {lean}`k`-th fundamental coweight of type $`D_n`, in classical orthogonal coordinates.
+The last two fundamental coweights of type $`D_n` are half-integral, so the doubling is what keeps
+this family inside $`\mathbb{Z}^n`; over $`\mathbb{Z}` it is still enough to separate the simple
+roots. -/
 private def typeDDoubleCoweight (n : ℕ) (k : Fin n) : Fin n → ℤ := fun j =>
   if (k : ℕ) + 2 < n then (if (j : ℕ) ≤ (k : ℕ) then 2 else 0)
   else if (k : ℕ) + 1 < n then (if (j : ℕ) + 1 = n then -1 else 1)
@@ -632,8 +653,8 @@ private lemma typeDDoubleCoweight_dotProduct_sum_smul (hn : 2 ≤ n) (c : Fin n 
     Fin.val_inj, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   ring
 
-/-- **The Bourbaki simple roots of type `Dₙ` are linearly independent over any ring in which `2`
-is right-regular.** The doubled fundamental coweights pair with them diagonally, by `2`. -/
+/-- *The Bourbaki simple roots of type $`D_n` are linearly independent over any ring in which $`2`
+is right-regular.* The doubled fundamental coweights pair with them diagonally, by $`2`. -/
 theorem linearIndependent_typeDBourbakiSimpleRoot_cast {R : Type*} [Ring R]
     (h2 : IsRightRegular (2 : R)) (hn : 2 ≤ n) :
     LinearIndependent R (fun i j => (typeDBourbakiSimpleRoot n hn i j : R)) := by
@@ -652,7 +673,7 @@ theorem linearIndependent_typeDBourbakiSimpleRoot_cast {R : Type*} [Ring R]
     (fun i => by rw [hpair]; simp)
     (fun i j hij => by rw [hpair]; simp [Ne.symm hij])
 
-/-- **The Bourbaki simple roots of type `Dₙ` are linearly independent** over `ℤ`. -/
+/-- *The Bourbaki simple roots of type $`D_n` are linearly independent* over $`\mathbb{Z}`. -/
 theorem linearIndependent_typeDBourbakiSimpleRoot (hn : 2 ≤ n) :
     LinearIndependent ℤ (typeDBourbakiSimpleRoot n hn) :=
   linearIndependent_typeDBourbakiSimpleRoot_cast (IsRegular.of_ne_zero (by norm_num)).right hn
@@ -673,7 +694,7 @@ private theorem isBasis_typeDBourbakiSimpleRoot_cast (hn : 2 ≤ n) :
   rw [hmap, ← RingHom.map_det, det_typeDBourbakiSimpleRoot_eq_two]
   simpa using isUnit_of_invertible (2 : R)
 
-/-- The Bourbaki simple roots of type `Dₙ` form a basis when two is invertible. -/
+/-- The Bourbaki simple roots of type $`D_n` form a basis when two is invertible. -/
 noncomputable def typeDBourbakiSimpleRootBasis (n : ℕ) (hn : 2 ≤ n) :
     Module.Basis (Fin n) R (Fin n → R) :=
   Module.Basis.mk (isBasis_typeDBourbakiSimpleRoot_cast R hn).1
@@ -696,7 +717,7 @@ private theorem typeDBourbakiSimpleRootBasis_repr_eq_pairing (hn : 2 ≤ n)
     smul_eq_mul, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h
   rw [← h, mul_comm ((typeDBourbakiSimpleRootBasis R n hn).repr a k), invOf_mul_cancel_left]
 
-/-- Simple-root coordinates are prefix sums for `k < n - 2`. At the two fork nodes they are,
+/-- Simple-root coordinates are prefix sums for $`k < n - 2`. At the two fork nodes they are,
 respectively, half the total minus the last coordinate and half the total. -/
 theorem typeDBourbakiSimpleRootBasis_repr_apply (hn : 2 ≤ n) (a : Fin n → R) (k : Fin n) :
     (typeDBourbakiSimpleRootBasis R n hn).repr a k =
@@ -722,7 +743,7 @@ private lemma two_mul_typeDBourbakiSimpleRootCoordinates (hn : 2 ≤ n) {v : Fin
   simp only [typeDBourbakiSimpleRootCoordinates]
   split_ifs <;> simp only [mul_sub, two_mul_typeDHalfTotal hv]
 
-/-- Every integral vector of even coordinate sum, in particular every type `Dₙ` root, is the
+/-- Every integral vector of even coordinate sum, in particular every type $`D_n` root, is the
 indicated integral combination of the Bourbaki simple roots. -/
 theorem sum_smul_typeDBourbakiSimpleRootCoordinates (hn : 2 ≤ n) {v : Fin n → ℤ}
     (hv : Even (∑ i : Fin n, v i)) :
@@ -752,7 +773,7 @@ theorem sum_smul_typeDBourbakiSimpleRootCoordinates (hn : 2 ≤ n) {v : Fin n �
     two_mul_typeDBourbakiSimpleRootCoordinates hn hv, sub_self]
 
 /-- The coefficients in the Bourbaki simple-root basis are unique: any integral expansion of a
-vector in the simple roots has the coefficients `typeDBourbakiSimpleRootCoordinates`. -/
+vector in the simple roots has the coefficients {name}`typeDBourbakiSimpleRootCoordinates`. -/
 theorem typeDBourbakiSimpleRootCoordinates_eq_of_sum_smul_eq (hn : 2 ≤ n) {v c : Fin n → ℤ}
     (h : ∑ i, c i • typeDBourbakiSimpleRoot n hn i = v) :
     typeDBourbakiSimpleRootCoordinates n hn v = c := by
@@ -763,8 +784,8 @@ theorem typeDBourbakiSimpleRootCoordinates_eq_of_sum_smul_eq (hn : 2 ≤ n) {v c
     (linearIndependent_typeDBourbakiSimpleRoot hn) _ _
     ((sum_smul_typeDBourbakiSimpleRootCoordinates hn hv).trans h.symm)
 
-/-- **The integral span of the simple roots is the lattice of integral vectors of even coordinate
-sum.** -/
+/-- *The integral span of the simple roots is the lattice of integral vectors of even coordinate
+sum.* -/
 theorem mem_span_range_typeDBourbakiSimpleRoot_iff (hn : 2 ≤ n) {v : Fin n → ℤ} :
     v ∈ span ℤ (range (typeDBourbakiSimpleRoot n hn)) ↔ Even (∑ i : Fin n, v i) := by
   rw [mem_span_range_iff_exists_fun]
@@ -772,7 +793,7 @@ theorem mem_span_range_typeDBourbakiSimpleRoot_iff (hn : 2 ≤ n) {v : Fin n →
   rintro ⟨c, rfl⟩
   exact even_sum_sum_smul_typeDBourbakiSimpleRoot hn c
 
-/-- The coordinates of the `i`-th simple root are the `i`-th standard basis vector. -/
+/-- The coordinates of the {lean}`i`-th simple root are the {lean}`i`-th standard basis vector. -/
 @[simp] theorem typeDBourbakiSimpleRootCoordinates_typeDBourbakiSimpleRoot (hn : 2 ≤ n)
     (i : Fin n) :
     typeDBourbakiSimpleRootCoordinates n hn (typeDBourbakiSimpleRoot n hn i) = Pi.single i 1 :=
@@ -780,8 +801,8 @@ theorem mem_span_range_typeDBourbakiSimpleRoot_iff (hn : 2 ≤ n) {v : Fin n →
 
 /-! ## Reflections of the concrete roots -/
 
-/-- Reflection in a type `Dₙ` root, as a linear equivalence of the ambient coordinate space:
-Mathlib's `Module.reflection` for the dot-product form of `u`. -/
+/-- Reflection in a type $`D_n` root, as a linear equivalence of the ambient coordinate space:
+Mathlib's {name}`Module.reflection` for the dot-product form of {lean}`u`. -/
 private def typeDAmbientReflection (u : TypeDRoot n) : (Fin n → ℤ) ≃ₗ[ℤ] (Fin n → ℤ) :=
   Module.reflection (f := dotProductBilin ℤ ℤ u.val) u.property
 
@@ -790,7 +811,7 @@ private lemma typeDAmbientReflection_apply (u : TypeDRoot n) (v : Fin n → ℤ)
   rw [typeDAmbientReflection]
   exact (Module.reflection_apply v _).trans (by rw [dotProductBilin_apply_apply, dotProduct_comm])
 
-/-- Reflection of a type `Dₙ` root `v` in the root `u`. -/
+/-- Reflection of a type $`D_n` root {lean}`v` in the root {lean}`u`. -/
 def typeDRootReflection (u v : TypeDRoot n) : TypeDRoot n :=
   ⟨typeDAmbientReflection u v.val, by
     rw [typeDAmbientReflection_apply, reflect_dotProduct_self u.property, v.property]⟩
@@ -800,16 +821,16 @@ def typeDRootReflection (u v : TypeDRoot n) : TypeDRoot n :=
     (typeDRootReflection u v).val = v.val - (v.val ⬝ᵥ u.val) • u.val :=
   typeDAmbientReflection_apply u v.val
 
-/-- Reflection in a type `Dₙ` root is involutive. -/
+/-- Reflection in a type $`D_n` root is involutive. -/
 lemma typeDRootReflection_involutive (u : TypeDRoot n) :
     Function.Involutive (typeDRootReflection u) := fun v =>
   Subtype.ext (Module.involutive_reflection (f := dotProductBilin ℤ ℤ u.val) u.property v.val)
 
-/-- Reflection in a type `Dₙ` root, as an involutive permutation of all roots. -/
+/-- Reflection in a type $`D_n` root, as an involutive permutation of all roots. -/
 def typeDRootReflectionEquiv (u : TypeDRoot n) : TypeDRoot n ≃ TypeDRoot n :=
   (typeDRootReflection_involutive u).toPerm _
 
-/-- The reflection equivalence acts by `typeDRootReflection`. -/
+/-- The reflection equivalence acts by {name}`typeDRootReflection`. -/
 @[simp] lemma typeDRootReflectionEquiv_apply (u v : TypeDRoot n) :
     typeDRootReflectionEquiv u v = typeDRootReflection u v := by
   rw [typeDRootReflectionEquiv, Function.Involutive.coe_toPerm]
@@ -818,7 +839,7 @@ def typeDRootReflectionEquiv (u : TypeDRoot n) : TypeDRoot n ≃ TypeDRoot n :=
 
 Every classical root is a nonnegative or a nonpositive integral combination of the Bourbaki simple
 roots. The four positive coordinate patterns are read off the two shapes of a positive root,
-`e_a - e_b` and `e_a + e_b`, and the negative roots follow by negating. -/
+$`e_a - e_b` and $`e_a + e_b`, and the negative roots follow by negating. -/
 
 private lemma typeDHalfTotal_of_eq_neg {x y : TypeDRoot n} (h : y.val = -x.val) :
     typeDHalfTotal y.val = -typeDHalfTotal x.val := by
@@ -838,8 +859,8 @@ private lemma typeDBourbakiSimpleRootCoordinates_of_eq_neg (hn : 2 ≤ n) {x y :
     ring
   · exact typeDHalfTotal_of_eq_neg h
 
-/-- A positive classical root, one of the two shapes `e_a - e_b` with `a < b` and `e_a + e_b`, has
-nonnegative coordinates in the Bourbaki simple-root basis. -/
+/-- A positive classical root, one of the two shapes $`e_a - e_b` with $`a < b` and $`e_a + e_b`,
+has nonnegative coordinates in the Bourbaki simple-root basis. -/
 private lemma typeDBourbakiSimpleRootCoordinates_nonneg_of_pairVector (hn : 2 ≤ n) (x : TypeDRoot n)
     (p : TypeDPair n) (hx : x.val = typeDPairVector p) (k : Fin n) :
     0 ≤ typeDBourbakiSimpleRootCoordinates n hn x k := by
@@ -852,9 +873,9 @@ private lemma typeDBourbakiSimpleRootCoordinates_nonneg_of_pairVector (hn : 2 �
     simp only [Pi.single_apply, Fin.ext_iff, Fin.le_def, Fin.lt_def] at h2 hp ⊢ <;>
     split_ifs at h2 ⊢ <;> omega
 
-/-- **Every classical type `Dₙ` root is positive or negative.** Its coefficients in the
+/-- *Every classical type $`D_n` root is positive or negative.* Its coefficients in the
 Bourbaki simple-root basis are either all nonnegative or all nonpositive, which is what makes the
-first `n` root indices a base of the pinned root datum. -/
+first {lean}`n` root indices a base of the pinned root datum. -/
 theorem typeDBourbakiSimpleRootCoordinates_nonneg_or_nonpos (hn : 2 ≤ n) (x : TypeDRoot n) :
     (∀ k, 0 ≤ typeDBourbakiSimpleRootCoordinates n hn x k) ∨
       (∀ k, typeDBourbakiSimpleRootCoordinates n hn x k ≤ 0) := by
@@ -871,7 +892,7 @@ theorem typeDBourbakiSimpleRootCoordinates_nonneg_or_nonpos (hn : 2 ≤ n) (x : 
     rw [typeDBourbakiSimpleRootCoordinates_of_eq_neg hn hneg k, neg_nonpos]
     exact typeDBourbakiSimpleRootCoordinates_nonneg_of_pairVector hn _ p hyv k
 
-/-- **Reflection acts on the simple-root coordinates by the classical formula.** -/
+/-- *Reflection acts on the simple-root coordinates by the classical formula.* -/
 theorem typeDBourbakiSimpleRootCoordinates_typeDRootReflection (hn : 2 ≤ n) (u v : TypeDRoot n) :
     typeDBourbakiSimpleRootCoordinates n hn (typeDRootReflection u v) =
       typeDBourbakiSimpleRootCoordinates n hn v - (v.val ⬝ᵥ u.val) •
@@ -881,37 +902,39 @@ theorem typeDBourbakiSimpleRootCoordinates_typeDRootReflection (hn : 2 ≤ n) (u
       ← Finset.smul_sum, sum_smul_typeDBourbakiSimpleRootCoordinates hn (even_sum_typeDRoot _),
       typeDRootReflection_val]
 
-/-! ## The simple roots in the numbering of `CartanMatrix.D`
+/-! ## The simple roots in the numbering of {name}`CartanMatrix.D`
 
-Mathlib's `CartanMatrix.D n` numbers the nodes of `Dₙ` in the reverse of Bourbaki's order: the
-fork nodes are `0` and `1`, the branch node is `2`, and the chain continues to `n - 1`, so that
-Bourbaki node `n - i` sits at index `i`. The simple roots, their coordinates and the root
-enumeration below use that numbering; index `i` carries the Bourbaki-numbered object at
-index `i.rev`. -/
+Mathlib's {forward_lean}`CartanMatrix.D n` numbers the nodes of $`D_n` in the reverse of Bourbaki's
+order: the fork nodes are $`0` and $`1`, the branch node is $`2`, and the chain continues to
+$`n - 1`, so that Bourbaki node $`n - i` sits at index $`i`. The simple roots, their coordinates and
+the root enumeration below use that numbering; index $`i` carries the Bourbaki-numbered object at
+index {name}`Fin.rev` of $`i`. -/
 
-/-- The simple roots of type `Dₙ` in the numbering of `CartanMatrix.D n`: index `i` is the
-Bourbaki-numbered simple root at index `i.rev`. -/
+/-- The simple roots of type $`D_n` in the numbering of {lean}`CartanMatrix.D n`: index {lean}`i` is
+the Bourbaki-numbered simple root at index {lean}`i.rev`. -/
 def typeDSimpleRoot (n : ℕ) (hn : 2 ≤ n) (i : Fin n) : Fin n → ℤ :=
   typeDBourbakiSimpleRoot n hn i.rev
 
-/-- The simple root at index `i` is the Bourbaki-numbered simple root at index `i.rev`. -/
+/-- The simple root at index {lean}`i` is the Bourbaki-numbered simple root at index {lean}`i.rev`.
+-/
 theorem typeDSimpleRoot_eq (hn : 2 ≤ n) (i : Fin n) :
     typeDSimpleRoot n hn i = typeDBourbakiSimpleRoot n hn i.rev := (rfl)
 
-/-- The simple root at index `i.rev` is the Bourbaki-numbered simple root at index `i`. -/
+/-- The simple root at index {lean}`i.rev` is the Bourbaki-numbered simple root at index {lean}`i`.
+-/
 @[simp] theorem typeDSimpleRoot_rev (hn : 2 ≤ n) (i : Fin n) :
     typeDSimpleRoot n hn i.rev = typeDBourbakiSimpleRoot n hn i := by
   rw [typeDSimpleRoot_eq, Fin.rev_rev]
 
-/-- The fork simple root at index `0` is `e_{n-2} + e_{n-1}`. -/
+/-- The fork simple root at index $`0` is $`e_{n-2} + e_{n-1}`. -/
 theorem typeDSimpleRoot_zero (hn : 2 ≤ n) :
     typeDSimpleRoot n hn ⟨0, by omega⟩ =
       Pi.single ⟨n - 2, by omega⟩ 1 + Pi.single ⟨n - 1, by omega⟩ 1 := by
   rw [typeDSimpleRoot_eq,
     typeDBourbakiSimpleRoot_of_not_add_one_lt hn (by simp only [Fin.val_rev]; omega)]
 
-/-- The simple root at a nonzero index `i` is the chain root `e_{n-1-i} - e_{n-i}`; at index `1`
-this is the second fork root `e_{n-2} - e_{n-1}`. -/
+/-- The simple root at a nonzero index {lean}`i` is the chain root $`e_{n-1-i} - e_{n-i}`; at index
+$`1` this is the second fork root $`e_{n-2} - e_{n-1}`. -/
 theorem typeDSimpleRoot_of_pos (hn : 2 ≤ n) {i : Fin n} (hi : 0 < (i : ℕ)) :
     typeDSimpleRoot n hn i = Pi.single i.rev 1 - Pi.single ⟨n - i, by omega⟩ 1 := by
   rw [typeDSimpleRoot_eq,
@@ -922,7 +945,7 @@ theorem typeDSimpleRoot_of_pos (hn : 2 ≤ n) {i : Fin n} (hi : 0 < (i : ℕ)) :
   omega
 
 /-- The coordinate sum of a simple root: zero for the chain roots and two for the fork root at
-index `0`. -/
+index $`0`. -/
 @[simp]
 theorem sum_typeDSimpleRoot (hn : 2 ≤ n) (i : Fin n) :
     ∑ j : Fin n, typeDSimpleRoot n hn i j = if 0 < (i : ℕ) then 0 else 2 := by
@@ -944,7 +967,8 @@ theorem even_sum_sum_smul_typeDSimpleRoot (hn : 2 ≤ n) (c : Fin n → ℤ) :
     rw [← Finset.mul_sum]
     exact (even_sum_typeDSimpleRoot hn i).mul_left (c i)
 
-/-- **The simple roots of type `Dₙ` have the Cartan matrix `CartanMatrix.D n` as Gram matrix.** -/
+/-- *The simple roots of type $`D_n` have the Cartan matrix {lean}`CartanMatrix.D n` as Gram
+matrix.* -/
 @[simp]
 theorem typeDSimpleRoot_dotProduct_typeDSimpleRoot (hn : 2 ≤ n) (i j : Fin n) :
     typeDSimpleRoot n hn i ⬝ᵥ typeDSimpleRoot n hn j = CartanMatrix.D n i j := by
@@ -959,12 +983,12 @@ theorem typeDSimpleRoot_mul_transpose_self (hn : 2 ≤ n) :
   rw [Matrix.mul_apply, ← typeDSimpleRoot_dotProduct_typeDSimpleRoot hn i j]
   simp [dotProduct]
 
-/-- The simple roots stay linearly independent over any ring in which `2` is right-regular. -/
+/-- The simple roots stay linearly independent over any ring in which $`2` is right-regular. -/
 theorem linearIndependent_typeDSimpleRoot_cast {R : Type*} [Ring R] (h2 : IsRightRegular (2 : R))
     (hn : 2 ≤ n) : LinearIndependent R (fun i j => (typeDSimpleRoot n hn i j : R)) :=
   (linearIndependent_typeDBourbakiSimpleRoot_cast h2 hn).comp _ Fin.rev_injective
 
-/-- The simple roots of type `Dₙ` are linearly independent over `ℤ`. -/
+/-- The simple roots of type $`D_n` are linearly independent over $`\mathbb{Z}`. -/
 theorem linearIndependent_typeDSimpleRoot (hn : 2 ≤ n) :
     LinearIndependent ℤ (typeDSimpleRoot n hn) :=
   (linearIndependent_typeDBourbakiSimpleRoot hn).comp _ Fin.rev_injective
@@ -973,7 +997,7 @@ section InvertibleTwo
 
 variable (R : Type*) [CommRing R] [Invertible (2 : R)]
 
-/-- The simple roots of type `Dₙ`, in the numbering of `CartanMatrix.D n`, as a basis over a
+/-- The simple roots of type $`D_n`, in the numbering of {lean}`CartanMatrix.D n`, as a basis over a
 commutative ring with invertible two. -/
 noncomputable def typeDSimpleRootBasis (n : ℕ) (hn : 2 ≤ n) :
     Module.Basis (Fin n) R (Fin n → R) :=
@@ -985,8 +1009,9 @@ theorem typeDSimpleRootBasis_apply (hn : 2 ≤ n) (i : Fin n) :
     typeDSimpleRootBasis R n hn i = fun j => (typeDSimpleRoot n hn i j : R) := by
   simp [typeDSimpleRootBasis, typeDSimpleRoot_eq]
 
-/-- Simple-root coordinates are prefix sums up to `k.rev` for `2 ≤ k`. At the two fork nodes `1`
-and `0` they are, respectively, half the total minus the last coordinate and half the total. -/
+/-- Simple-root coordinates are prefix sums up to {lean}`k.rev` for $`2 \le k`. At the two fork
+nodes $`1` and $`0` they are, respectively, half the total minus the last coordinate and half the
+total. -/
 theorem typeDSimpleRootBasis_repr_apply (hn : 2 ≤ n) (a : Fin n → R) (k : Fin n) :
     (typeDSimpleRootBasis R n hn).repr a k =
       if 2 ≤ (k : ℕ) then ∑ j ∈ Finset.Iic k.rev, a j
@@ -999,18 +1024,19 @@ theorem typeDSimpleRootBasis_repr_apply (hn : 2 ≤ n) (a : Fin n → R) (k : Fi
 
 end InvertibleTwo
 
-/-- The coefficients of an integral vector in the simple-root basis of type `Dₙ`, in the
-numbering of `CartanMatrix.D n`. They expand the vector whenever its coordinate sum is even
-(`TauCeti.DynkinType.sum_smul_typeDSimpleRootCoordinates`). -/
+/-- The coefficients of an integral vector in the simple-root basis of type $`D_n`, in the
+numbering of {lean}`CartanMatrix.D n`. They expand the vector whenever its coordinate sum is even
+({forward}`TauCeti.DynkinType.sum_smul_typeDSimpleRootCoordinates`). -/
 def typeDSimpleRootCoordinates (n : ℕ) (hn : 2 ≤ n) (v : Fin n → ℤ) : Fin n → ℤ := fun k =>
   typeDBourbakiSimpleRootCoordinates n hn v k.rev
 
-/-- The coefficient at index `k` is the Bourbaki-numbered coefficient at index `k.rev`. -/
+/-- The coefficient at index {lean}`k` is the Bourbaki-numbered coefficient at index {lean}`k.rev`.
+-/
 theorem typeDSimpleRootCoordinates_apply (hn : 2 ≤ n) (v : Fin n → ℤ) (k : Fin n) :
     typeDSimpleRootCoordinates n hn v k = typeDBourbakiSimpleRootCoordinates n hn v k.rev :=
   (rfl)
 
-/-- Every integral vector of even coordinate sum, in particular every type `Dₙ` root, is the
+/-- Every integral vector of even coordinate sum, in particular every type $`D_n` root, is the
 indicated integral combination of the simple roots. -/
 theorem sum_smul_typeDSimpleRootCoordinates (hn : 2 ≤ n) {v : Fin n → ℤ}
     (hv : Even (∑ i : Fin n, v i)) :
@@ -1028,33 +1054,33 @@ theorem typeDSimpleRootCoordinates_eq_of_sum_smul_eq (hn : 2 ≤ n) {v c : Fin n
   rw [typeDSimpleRootCoordinates_apply, typeDBourbakiSimpleRootCoordinates_eq_of_sum_smul_eq hn h',
     Function.comp_apply, Fin.rev_rev]
 
-/-- **The integral span of the simple roots is the lattice of integral vectors of even coordinate
-sum.** -/
+/-- *The integral span of the simple roots is the lattice of integral vectors of even coordinate
+sum.* -/
 theorem mem_span_range_typeDSimpleRoot_iff (hn : 2 ≤ n) {v : Fin n → ℤ} :
     v ∈ span ℤ (range (typeDSimpleRoot n hn)) ↔ Even (∑ i : Fin n, v i) := by
   have : range (typeDSimpleRoot n hn) = range (typeDBourbakiSimpleRoot n hn) :=
     Fin.rev_surjective.range_comp (typeDBourbakiSimpleRoot n hn)
   rw [this, mem_span_range_typeDBourbakiSimpleRoot_iff]
 
-/-- The coordinates of the `i`-th simple root are the `i`-th standard basis vector. -/
+/-- The coordinates of the {lean}`i`-th simple root are the {lean}`i`-th standard basis vector. -/
 @[simp] theorem typeDSimpleRootCoordinates_typeDSimpleRoot (hn : 2 ≤ n) (i : Fin n) :
     typeDSimpleRootCoordinates n hn (typeDSimpleRoot n hn i) = Pi.single i 1 :=
   typeDSimpleRootCoordinates_eq_of_sum_smul_eq hn (by simp [Pi.single_apply])
 
-/-- **Every classical type `Dₙ` root is positive or negative.** -/
+/-- *Every classical type $`D_n` root is positive or negative.* -/
 theorem typeDSimpleRootCoordinates_nonneg_or_nonpos (hn : 2 ≤ n) (x : TypeDRoot n) :
     (∀ k, 0 ≤ typeDSimpleRootCoordinates n hn x k) ∨
       (∀ k, typeDSimpleRootCoordinates n hn x k ≤ 0) :=
   (typeDBourbakiSimpleRootCoordinates_nonneg_or_nonpos hn x).imp (fun h k => h k.rev)
     fun h k => h k.rev
 
-/-- **Reflection acts on the simple-root coordinates by the classical formula.** -/
+/-- *Reflection acts on the simple-root coordinates by the classical formula.* -/
 theorem typeDSimpleRootCoordinates_typeDRootReflection (hn : 2 ≤ n) (u v : TypeDRoot n) :
     typeDSimpleRootCoordinates n hn (typeDRootReflection u v) =
       typeDSimpleRootCoordinates n hn v - (v.val ⬝ᵥ u.val) • typeDSimpleRootCoordinates n hn u :=
   funext fun k => congrFun (typeDBourbakiSimpleRootCoordinates_typeDRootReflection hn u v) k.rev
 
-/-- Reversal of the first `n` root indices of type `Dₙ`. -/
+/-- Reversal of the first {lean}`n` root indices of type $`D_n`. -/
 private def typeDRevPrefixFun (n : ℕ) (hn : 4 ≤ n) (k : Fin (2 * n * (n - 1))) :
     Fin (2 * n * (n - 1)) :=
   if h : (k : ℕ) < n then
@@ -1069,7 +1095,8 @@ private lemma typeDRevPrefixFun_involutive (hn : 4 ≤ n) :
     omega
   · simp only [typeDRevPrefixFun, h, dite_false]
 
-/-- Reversal of the first `n` root indices, an involution of the root indices of type `Dₙ`. -/
+/-- Reversal of the first {lean}`n` root indices, an involution of the root indices of type $`D_n`.
+-/
 private def typeDRevPrefix (n : ℕ) (hn : 4 ≤ n) : Equiv.Perm (Fin (2 * n * (n - 1))) :=
   Function.Involutive.toPerm _ (typeDRevPrefixFun_involutive hn)
 
@@ -1083,13 +1110,13 @@ private lemma typeDRevPrefix_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
   simp only [typeDSimpleIndex_val, Fin.val_rev]
   omega
 
-/-- Enumerate the `2 * n * (n - 1)` roots of type `Dₙ`, with the simple roots, in the numbering
-of `CartanMatrix.D n`, first. -/
+/-- Enumerate the $`2 \cdot n \cdot (n - 1)` roots of type $`D_n`, with the simple roots, in the
+numbering of {lean}`CartanMatrix.D n`, first. -/
 noncomputable def typeDRootEquiv (n : ℕ) (hn : 4 ≤ n) :
     Fin (2 * n * (n - 1)) ≃ TypeDRoot n :=
   (typeDRevPrefix n hn).trans (typeDBourbakiRootEquiv n hn)
 
-/-- The first `n` entries of `typeDRootEquiv` are the simple roots. -/
+/-- The first {lean}`n` entries of {name}`typeDRootEquiv` are the simple roots. -/
 @[simp] theorem typeDRootEquiv_apply_typeDSimpleIndex (hn : 4 ≤ n) (i : Fin n) :
     (typeDRootEquiv n hn (typeDSimpleIndex n hn i)).val = typeDSimpleRoot n (by omega) i := by
   rw [typeDRootEquiv, Equiv.trans_apply, typeDRevPrefix_typeDSimpleIndex,

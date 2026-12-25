@@ -11,41 +11,50 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Topology.Algebra.Projectivization
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Projectivization.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hyperplanes of `K^ι` and the action of the general linear group
+# Hyperplanes of $`K^{\iota}` and the action of the general linear group
 
-The linear hyperplanes of the coordinate space `ι → K` are the points of the dual projective
-space: the class `[a]` of a nonzero row vector `a` stands for the hyperplane
-`ker a = {x | a ⬝ᵥ x = 0}`, and proportional row vectors give the same hyperplane. This file
-introduces the type `TauCeti.Hyperplane K ι` of these classes, a copy of `ℙ K (ι → K)` that
-carries the action of `GL ι K` on hyperplanes rather than on lines: an invertible matrix `g` sends
-the hyperplane `ker a` to its image `g (ker a) = ker (a ᵥ* g⁻¹)`, so
-`g • [a] = [a ᵥ* g⁻¹]`. The action on lines `g • [v] = [g *ᵥ v]`, which Mathlib puts on
-`ℙ K (ι → K)` itself, is a different action, and the separate type keeps the two apart.
+The linear hyperplanes of the coordinate space $`\iota \to K` are the points of the dual projective
+space: the class $`[a]` of a nonzero row vector $`a` stands for the hyperplane
+$`\ker a = \{x \mid a \cdot x = 0\}`, and proportional row vectors give the same hyperplane. This
+file introduces the type {forward_lean}`TauCeti.Hyperplane K ι` of these classes, a copy of
+$`\mathbb{P} K (\iota \to K)` that carries the action of $`\operatorname{GL} \iota K` on hyperplanes
+rather than on lines: an invertible matrix $`g` sends the hyperplane $`\ker a` to its image
+$`g(\ker a) = \ker(a \, g^{-1})`, so $`g \cdot [a] = [a \, g^{-1}]`. The action on lines
+$`g \cdot [v] = [g \, v]`, which Mathlib puts on $`\mathbb{P} K (\iota \to K)` itself, is a
+different action, and the separate type keeps the two apart.
 
-For a topological field `K` the hyperplanes carry the quotient topology of `ℙ K (ι → K)` and
-`GL ι K` acts by homeomorphisms. For `K` a finite extension of `ℚ_p`, the locally constant
-functions on tuples of hyperplanes are the setting of the Schneider–Stuhler presentation of the
-generalized Steinberg representations of `GL_{d+1}(K)`.
+For a topological field $`K` the hyperplanes carry the quotient topology of
+$`\mathbb{P} K (\iota \to K)` and $`\operatorname{GL} \iota K` acts by homeomorphisms. For $`K` a
+finite extension of $`\mathbb{Q}_p`, the locally constant functions on tuples of hyperplanes are the
+setting of the Schneider–Stuhler presentation of the generalized Steinberg representations of
+$`\operatorname{GL}_{d+1}(K)`.
 
 ## Main definitions
 
-* `TauCeti.Hyperplane K ι`: the hyperplanes of `ι → K`, as classes of nonzero row vectors.
-* `TauCeti.Hyperplane.mk a ha`: the hyperplane with equation `a`.
-* `TauCeti.Hyperplane.submodule H`: the hyperplane `H` as a submodule of `ι → K`.
-* The action of `GL ι K` on `TauCeti.Hyperplane K ι`, `g • [a] = [a ᵥ* g⁻¹]`.
-* `TauCeti.Hyperplane.toProjectivizationHomeomorph`: for a topological field `K`, the
-  hyperplanes are homeomorphic to `ℙ K (ι → K)`.
+* {forward_lean}`TauCeti.Hyperplane K ι`: the hyperplanes of $`\iota \to K`, as classes of
+  nonzero row vectors.
+* {forward}`TauCeti.Hyperplane.mk` applied to $`a` and $`ha`: the hyperplane with equation $`a`.
+* {forward}`TauCeti.Hyperplane.submodule` applied to $`H`: the hyperplane $`H` as a submodule of
+  $`\iota \to K`.
+* The action of $`\operatorname{GL} \iota K` on {forward_lean}`TauCeti.Hyperplane K ι`,
+  $`g \cdot [a] = [a \, g^{-1}]`.
+* {forward}`TauCeti.Hyperplane.toProjectivizationHomeomorph`: for a topological field $`K`, the
+  hyperplanes are homeomorphic to $`\mathbb{P} K (\iota \to K)`.
 
 ## Main results
 
-* `TauCeti.Hyperplane.mem_submodule_mk`: `x ∈ ker a ↔ a ⬝ᵥ x = 0`.
-* `TauCeti.Hyperplane.submodule_injective`, `TauCeti.Hyperplane.finrank_submodule_add_one`: a
-  hyperplane is determined by its kernel, which has codimension one.
-* `TauCeti.Hyperplane.mem_submodule_smul`: the action is the geometric one, `x ∈ g • H` exactly
-  when `g⁻¹ • x ∈ H`.
-* `TauCeti.Hyperplane.independent_smul_iff`: the action preserves and reflects linear
+* {forward}`TauCeti.Hyperplane.mem_submodule_mk`: $`x \in \ker a \iff a \cdot x = 0`.
+* {forward}`TauCeti.Hyperplane.submodule_injective`,
+  {forward}`TauCeti.Hyperplane.finrank_submodule_add_one`: a hyperplane is determined by its kernel,
+  which has codimension one.
+* {forward}`TauCeti.Hyperplane.mem_submodule_smul`: the action is the geometric one,
+  $`x \in g \cdot H` exactly when $`g^{-1} \cdot x \in H`.
+* {forward}`TauCeti.Hyperplane.independent_smul_iff`: the action preserves and reflects linear
   independence of families of equations.
 -/
 
@@ -55,9 +64,10 @@ open scoped LinearAlgebra.Projectivization Matrix
 
 namespace TauCeti
 
-/-- The linear hyperplanes of `ι → K`, as classes `[a]` of nonzero row vectors `a` up to nonzero
-scalars, the class `[a]` standing for the hyperplane `{x | a ⬝ᵥ x = 0}`. As a type this is
-`ℙ K (ι → K)`, with the action of `GL ι K` on hyperplanes, `g • [a] = [a ᵥ* g⁻¹]`. -/
+/-- The linear hyperplanes of $`\iota \to K`, as classes $`[a]` of nonzero row vectors $`a` up to
+nonzero scalars, the class $`[a]` standing for the hyperplane $`\{x \mid a \cdot x = 0\}`. As a type
+this is {lean}`ℙ K (ι → K)`, with the action of $`\operatorname{GL} \iota K` on hyperplanes,
+$`g \cdot [a] = [a \, g^{-1}]`. -/
 def Hyperplane (K ι : Type*) [DivisionRing K] : Type _ :=
   ℙ K (ι → K)
 
@@ -73,7 +83,7 @@ variable [DivisionRing K]
 def toProjectivization : Hyperplane K ι ≃ ℙ K (ι → K) :=
   Equiv.refl _
 
-/-- The hyperplane with equation `a`, for a nonzero row vector `a`. -/
+/-- The hyperplane with equation {lean}`a`, for a nonzero row vector {lean}`a`. -/
 def mk (a : ι → K) (ha : a ≠ 0) : Hyperplane K ι :=
   toProjectivization.symm (Projectivization.mk K a ha)
 
@@ -104,12 +114,12 @@ section Field
 
 variable [Field K] [Fintype ι]
 
-/-- The hyperplane `H = [a]` as the submodule `{x | a ⬝ᵥ x = 0}` of `ι → K`; the kernel does not
-depend on the chosen equation. -/
+/-- The hyperplane $`H = [a]` as the submodule $`\{x \mid a \cdot x = 0\}` of $`\iota \to K`; the
+kernel does not depend on the chosen equation. -/
 noncomputable def submodule (H : Hyperplane K ι) : Submodule K (ι → K) :=
   LinearMap.ker (dotProductBilin K K (toProjectivization H).rep)
 
-/-- A vector lies on the hyperplane `[a]` exactly when `a ⬝ᵥ x = 0`. -/
+/-- A vector lies on the hyperplane $`[a]` exactly when {lean}`a ⬝ᵥ x = 0`. -/
 @[simp]
 theorem mem_submodule_mk {a : ι → K} (ha : a ≠ 0) {x : ι → K} :
     x ∈ (mk a ha).submodule ↔ a ⬝ᵥ x = 0 := by
@@ -152,14 +162,14 @@ theorem finrank_submodule_add_one (H : Hyperplane K ι) :
 
 variable [DecidableEq ι]
 
-/-- The general linear group acts on hyperplanes by `g • [a] = [a ᵥ* g⁻¹]`, sending the
-hyperplane `ker a` to its image under `g`. -/
+/-- The general linear group acts on hyperplanes by $`g \cdot [a] = [a \, g^{-1}]`, sending the
+hyperplane $`\ker a` to its image under $`g`. -/
 instance : SMul (GL ι K) (Hyperplane K ι) where
   smul g H := toProjectivization.symm <| (toProjectivization H).map
     (Matrix.vecMulLinear ((g⁻¹ : GL ι K) : Matrix ι ι K))
     (Matrix.vecMul_injective_of_isUnit (g⁻¹).isUnit)
 
-/-- The equation of `g • H` is the equation of `H` times `g⁻¹`. -/
+/-- The equation of $`g \cdot H` is the equation of {lean}`H` times $`g^{-1}`. -/
 theorem toProjectivization_smul (g : GL ι K) (H : Hyperplane K ι) :
     toProjectivization (g • H) = (toProjectivization H).map
       (Matrix.vecMulLinear ((g⁻¹ : GL ι K) : Matrix ι ι K))
@@ -181,15 +191,15 @@ instance : MulAction (GL ι K) (Hyperplane K ι) where
     induction H using ind with
     | h a ha => simp [Matrix.vecMul_vecMul]
 
-/-- The action is the geometric one: `x` lies on `g • H` exactly when `g⁻¹ • x` lies on `H`, that
-is, `g • H` is the image of `H` under `g`. -/
+/-- The action is the geometric one: {lean}`x` lies on $`g \cdot H` exactly when $`g^{-1} \cdot x`
+lies on {lean}`H`, that is, $`g \cdot H` is the image of {lean}`H` under {lean}`g`. -/
 @[simp]
 theorem mem_submodule_smul (g : GL ι K) (H : Hyperplane K ι) {x : ι → K} :
     x ∈ (g • H).submodule ↔ g⁻¹ • x ∈ H.submodule := by
   induction H using ind with
   | h a ha => simp [Units.smul_def, Matrix.dotProduct_mulVec]
 
-/-- The action of `GL ι K` preserves and reflects linear independence of families of
+/-- The action of {lean}`GL ι K` preserves and reflects linear independence of families of
 equations. -/
 @[simp]
 theorem independent_smul_iff {α : Type*} (g : GL ι K) (H : α → Hyperplane K ι) :
@@ -208,7 +218,7 @@ variable [TopologicalSpace K]
 instance [DivisionRing K] : TopologicalSpace (Hyperplane K ι) :=
   inferInstanceAs (TopologicalSpace (ℙ K (ι → K)))
 
-/-- The hyperplanes carry the topology of `ℙ K (ι → K)`: `toProjectivization` is a
+/-- The hyperplanes carry the topology of {lean}`ℙ K (ι → K)`: {name}`toProjectivization` is a
 homeomorphism, along which topological properties of projective space transfer to hyperplanes. -/
 def toProjectivizationHomeomorph [DivisionRing K] : Hyperplane K ι ≃ₜ ℙ K (ι → K) where
   toEquiv := toProjectivization
@@ -226,7 +236,7 @@ theorem coe_toProjectivizationHomeomorph_symm [DivisionRing K] :
       toProjectivization.symm :=
   (rfl)
 
-/-- `GL ι K` acts on the hyperplanes by homeomorphisms. -/
+/-- {lean}`GL ι K` acts on the hyperplanes by homeomorphisms. -/
 instance [Field K] [ContinuousAdd K] [ContinuousMul K] [Fintype ι] [DecidableEq ι] :
     ContinuousConstSMul (GL ι K) (Hyperplane K ι) where
   continuous_const_smul g :=

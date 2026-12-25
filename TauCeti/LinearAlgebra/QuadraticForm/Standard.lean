@@ -9,25 +9,28 @@ public import TauCeti.Algebra.Lie.SkewAdjoint
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal Lie algebra of the standard quadratic form
 
-Mathlib's standard quadratic form on `n → R` is
-`QuadraticMap.weightedSumSquares R (1 : n → R)`. When `2` is invertible, its polar bilinear form
-is twice the identity-matrix form. Scaling a bilinear form by an invertible scalar does not change
-its skew-adjoint endomorphisms, so Mathlib's endomorphism-to-matrix equivalence identifies those
-endomorphisms with `LieAlgebra.Orthogonal.so n R`.
+Mathlib's standard quadratic form on $`n \to R` is {name}`QuadraticMap.weightedSumSquares` with base
+ring $`R` and constant weight $`1 : n \to R`. When $`2` is invertible, its polar bilinear form is
+twice the identity-matrix form. Scaling a bilinear form by an invertible scalar does not change its
+skew-adjoint endomorphisms, so Mathlib's endomorphism-to-matrix equivalence identifies those
+endomorphisms with {name}`LieAlgebra.Orthogonal.so` of $`n` and $`R`.
 
 This supplies the coordinate bridge used in the standard-form statement that exterior bivectors
 are the orthogonal Lie algebra. It does not choose a basis for an abstract quadratic module.
 
 ## Main results
 
-* `TauCeti.QuadraticForm.polarBilin_weightedSumSquares`: the polar form of a weighted sum of
-  squares is twice its diagonal-matrix form.
-* `TauCeti.QuadraticForm.standardSkewAdjointLieEquiv`: the Lie equivalence from the skew-adjoint
-  endomorphisms of its polar form to Mathlib's matrix orthogonal Lie algebra.
+* {forward}`TauCeti.QuadraticForm.polarBilin_weightedSumSquares`: the polar form of a weighted sum
+  of squares is twice its diagonal-matrix form.
+* {forward}`TauCeti.QuadraticForm.standardSkewAdjointLieEquiv`: the Lie equivalence from the
+  skew-adjoint endomorphisms of its polar form to Mathlib's matrix orthogonal Lie algebra.
 -/
 
 public section

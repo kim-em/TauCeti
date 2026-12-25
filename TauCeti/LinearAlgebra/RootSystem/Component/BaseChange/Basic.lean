@@ -10,21 +10,23 @@ public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Component.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 
+set_option doc.verso true
+
 /-!
 # Irreducible components under change of scalars
 
 Injective extension of scalars and restriction to a subfield preserve the non-orthogonality
 graph of a root pairing. The induced equivalences of components and their supports retain the
 original root indices. The rational specialization and its integer pairing comparison are in
-`TauCeti.LinearAlgebra.RootSystem.Component.BaseChange.Rationalization`.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.Component.BaseChange.Rationalization`.
 
-The graph equalities use `RootPairing.isOrthogonal_baseChange_iff` and
-`RootPairing.isOrthogonal_restrictScalars'_iff`; component transport uses
-`SimpleGraph.connectedComponentEquivOfReachableEq`.
+The graph equalities use {name}`RootPairing.isOrthogonal_baseChange_iff` and
+{name}`RootPairing.isOrthogonal_restrictScalars'_iff`; component transport uses
+{name}`SimpleGraph.connectedComponentEquivOfReachableEq`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1, no. 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1, no. 2.
 -/
 
 public section

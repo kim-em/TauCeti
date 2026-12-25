@@ -12,27 +12,30 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Algebra.Polynomial.Eval.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear maps along polynomial paths
 
-Let `A` be an algebra over a field `R` of characteristic zero, possibly noncommutative, and let
-`φ` be an `R`-multilinear map on `A`. A family `p` of polynomials with coefficients in `A` gives a
-polynomial path `t ↦ (p l)(t)` in each argument, where `t ∈ R` is evaluated through the central
-embedding `algebraMap R A`. Along such paths `t ↦ φ((p l)(t))` is a polynomial function of `t`,
-and its derivative is given by the Leibniz rule
-`∑ₖ φ((p 0)(t), …, (p k)′(t), …)`, that is, by `MultilinearMap.linearDeriv` at `(p l)(t)` in the
-direction `(p l)′(t)`.
+Let $`A` be an algebra over a field $`R` of characteristic zero, possibly noncommutative, and let
+$`\varphi` be an $`R`-multilinear map on $`A`. A family $`p` of polynomials with coefficients in
+$`A` gives a polynomial path $`t \mapsto (p l)(t)` in each argument, where $`t \in R` is evaluated
+through the central embedding {name}`algebraMap` from $`R` to $`A`. Along such paths
+$`t \mapsto \varphi((p l)(t))` is a polynomial function of $`t`, and its derivative is given by the
+Leibniz rule $`\sum_k \varphi((p\,0)(t), \ldots, (p\,k)'(t), \ldots)`, that is, by
+{name}`MultilinearMap.linearDeriv` at $`(p\,l)(t)` in the direction $`(p l)'(t)`.
 
-This file proves the resulting **zero-derivative principle**: if this derivative vanishes for every
-`t`, then `φ((p l)(t))` does not depend on `t`. It is the algebraic form of homotopy invariance
-used for multilinear invariants evaluated along polynomial families, such as the pairing of cyclic
-cocycles with polynomial paths of idempotents.
+This file proves the resulting *zero-derivative principle*: if this derivative vanishes for every
+$`t`, then $`\varphi((p l)(t))` does not depend on $`t`. It is the algebraic form of homotopy
+invariance used for multilinear invariants evaluated along polynomial families, such as the pairing
+of cyclic cocycles with polynomial paths of idempotents.
 
 ## Main results
 
-* `MultilinearMap.apply_eval_algebraMap_eq_of_linearDeriv_eq_zero`: a multilinear map is constant
-  along polynomial paths whose Leibniz derivative vanishes identically.
+* {forward}`MultilinearMap.apply_eval_algebraMap_eq_of_linearDeriv_eq_zero`: a multilinear map is
+  constant along polynomial paths whose Leibniz derivative vanishes identically.
 -/
 
 public section
@@ -44,10 +47,11 @@ namespace MultilinearMap
 variable {R A M ι : Type*} [Fintype ι] [DecidableEq ι] [Field R] [CharZero R]
   [Semiring A] [Algebra R A] [AddCommGroup M] [Module R M]
 
-/-- **Zero-derivative principle for multilinear maps along polynomial paths.** If the Leibniz
-derivative `φ.linearDeriv ((p l)(t)) ((p l)′(t)) = ∑ₖ φ((p 0)(t), …, (p k)′(t), …)` of
-`t ↦ φ((p l)(t))` vanishes at every scalar `t`, then `φ((p l)(t))` takes the same value at all
-scalars. -/
+/-- *Zero-derivative principle for multilinear maps along polynomial paths.* If the Leibniz
+derivative
+$`\operatorname{linearDeriv}_\varphi((p\,l)(t))((p\,l)'(t)) = \sum_k \varphi((p\,0)(t), \ldots, (p\,k)'(t), \ldots)`
+of $`t \mapsto \varphi((p l)(t))` vanishes at every scalar {lean}`t`, then $`\varphi((p l)(t))`
+takes the same value at all scalars. -/
 theorem apply_eval_algebraMap_eq_of_linearDeriv_eq_zero
     (φ : MultilinearMap (RingHom.id R) (fun _ : ι ↦ A) M) (p : ι → A[X])
     (h : ∀ t : R, φ.linearDeriv (fun l ↦ (p l).eval (algebraMap R A t))

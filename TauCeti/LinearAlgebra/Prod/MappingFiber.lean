@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping fiber differential in product coordinates
 
-Using `LinearMap.prod` and `LinearMap.coprod`, `LinearMap.mappingCoconeD` gives the
-degreewise map on the product coordinates of a mapping fibre, with the negative sign
-on the differential of the shifted summand. It does not construct the cochain complex.
+Using {name}`LinearMap.prod` and {name}`LinearMap.coprod`, {forward}`LinearMap.mappingCoconeD` gives
+the degreewise map on the product coordinates of a mapping fibre, with the negative sign on the
+differential of the shifted summand. It does not construct the cochain complex.
 -/
 
 public section
@@ -23,8 +26,9 @@ variable {R A ANext BPrev B : Type*} [Semiring R]
   [AddCommMonoid A] [AddCommMonoid ANext] [AddCommMonoid BPrev] [AddCommGroup B]
   [Module R A] [Module R ANext] [Module R BPrev] [Module R B]
 
-/-- The degreewise mapping fibre map `(a, b) ↦ (dA a, f a - dB b)`.
-Here `BPrev` is the preceding degree of the target cochain complex. -/
+/-- The degreewise mapping fibre map
+{lean}`(fun (a, b) => (dA a, f a - dB b) : A × BPrev → ANext × B)`. Here {lean}`BPrev` is the
+preceding degree of the target cochain complex. -/
 def mappingCoconeD (dA : A →ₗ[R] ANext) (dB : BPrev →ₗ[R] B)
     (f : A →ₗ[R] B) : A × BPrev →ₗ[R] ANext × B :=
   (dA.comp (LinearMap.fst R A BPrev)).prod (f.coprod (-dB))

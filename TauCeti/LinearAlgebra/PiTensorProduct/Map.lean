@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor maps of families of linear maps
 
-Mathlib's `PiTensorProduct.map_update_add` says that `PiTensorProduct.map` is additive in each
-factor. This file records the form of that statement used when two tensor maps are compared
-directly: if two families of linear maps agree away from one index `k`, then the sum of their
-tensor maps is the tensor map of the family whose `k`-th factor is the sum of the two `k`-th
-factors. It also records that a tensor map over an empty index type is the identity, that the
-tensor map of factorwise left inverses is a left inverse, that a semilinear tensor map along `σ`
-over an empty index type is `σ` under the scalar identification `PiTensorProduct.isEmptyEquiv`,
-and that a tensor map with a zero factor is zero.
+Mathlib's {name}`PiTensorProduct.map_update_add` says that {name}`PiTensorProduct.map` is additive
+in each factor. This file records the form of that statement used when two tensor maps are compared
+directly: if two families of linear maps agree away from one index $`k`, then the sum of their
+tensor maps is the tensor map of the family whose $`k`-th factor is the sum of the two $`k`-th
+factors. It also records that a tensor map over an empty index type is the identity, that the tensor
+map of factorwise left inverses is a left inverse, that a semilinear tensor map along $`\sigma` over
+an empty index type is $`\sigma` under the scalar identification
+{name}`PiTensorProduct.isEmptyEquiv`, and that a tensor map with a zero factor is zero.
 
 ## Main results
 
-* `TauCeti.PiTensorProduct.map_add_map_eq_map_update`: the sum of two tensor maps whose factors
-  agree away from one index.
-* `TauCeti.PiTensorProduct.map_of_isEmpty`: a tensor map over an empty index type is the
+* {forward}`TauCeti.PiTensorProduct.map_add_map_eq_map_update`: the sum of two tensor maps whose
+  factors agree away from one index.
+* {forward}`TauCeti.PiTensorProduct.map_of_isEmpty`: a tensor map over an empty index type is the
   identity.
-* `TauCeti.PiTensorProduct.map_map_of_leftInverse`: factorwise left inverses tensor to a left
-  inverse.
-* `TauCeti.PiTensorProduct.isEmptyEquiv_map`: over an empty index type, a tensor map along
-  `σ : R →+* S` is `σ` under the identifications of the tensor products with the scalars.
-* `TauCeti.PiTensorProduct.map_eq_zero_of_eq_zero`: a tensor map with a zero factor is zero.
+* {forward}`TauCeti.PiTensorProduct.map_map_of_leftInverse`: factorwise left inverses tensor to a
+  left inverse.
+* {forward}`TauCeti.PiTensorProduct.isEmptyEquiv_map`: over an empty index type, a tensor map along
+  a ring homomorphism $`\sigma` from $`R` to $`S` is $`\sigma` under the identifications of the
+  tensor products with the scalars.
+* {forward}`TauCeti.PiTensorProduct.map_eq_zero_of_eq_zero`: a tensor map with a zero factor is
+  zero.
 -/
 
 public section
@@ -44,8 +49,8 @@ variable {ι : Type uι} {R : Type uR} {s : ι → Type us} {t : ι → Type ut}
   [CommSemiring R] [∀ i, AddCommMonoid (s i)] [∀ i, Module R (s i)] [∀ i, AddCommMonoid (t i)]
   [∀ i, Module R (t i)]
 
-/-- Two tensor maps whose factors agree away from one index `k` add up to the tensor map with the
-sum of their factors at `k`. -/
+/-- Two tensor maps whose factors agree away from one index {lean}`k` add up to the tensor map with
+the sum of their factors at {lean}`k`. -/
 theorem map_add_map_eq_map_update [DecidableEq ι] (f g : ∀ i, s i →ₗ[R] t i) (k : ι)
     (h : ∀ i, i ≠ k → f i = g i) :
     PiTensorProduct.map f + PiTensorProduct.map g =
@@ -59,8 +64,8 @@ theorem map_of_isEmpty [IsEmpty ι] (f : ∀ i, s i →ₗ[R] s i) :
     PiTensorProduct.map f = LinearMap.id := by
   rw [Subsingleton.elim f fun _ ↦ LinearMap.id, PiTensorProduct.map_id]
 
-/-- If each `f i` is a left inverse of `g i`, then the tensor map of `f` undoes the tensor map
-of `g`. -/
+/-- If each $`f(i)` is a left inverse of $`g(i)`, then the tensor map of {lean}`f` undoes the tensor
+map of {lean}`g`. -/
 theorem map_map_of_leftInverse {f : ∀ i, t i →ₗ[R] s i} {g : ∀ i, s i →ₗ[R] t i}
     (h : ∀ i, Function.LeftInverse (f i) (g i)) (z : ⨂[R] i, s i) :
     PiTensorProduct.map f (PiTensorProduct.map g z) = z := by
@@ -73,8 +78,9 @@ section semilinear
 variable {S : Type*} [CommSemiring S] {σ : R →+* S} {u : ι → Type*} [∀ i, AddCommMonoid (u i)]
   [∀ i, Module S (u i)]
 
-/-- Over an empty index type, a tensor map along `σ : R →+* S` corresponds to `σ` under the
-identifications `PiTensorProduct.isEmptyEquiv` of both tensor products with the scalars. -/
+/-- Over an empty index type, a tensor map along {lean}`σ : R →+* S` corresponds to {lean}`σ` under
+the identifications {name}`PiTensorProduct.isEmptyEquiv` of both tensor products with the scalars.
+-/
 @[simp]
 theorem isEmptyEquiv_map [IsEmpty ι] (f : ∀ i, s i →ₛₗ[σ] u i) (x : ⨂[R] i, s i) :
     PiTensorProduct.isEmptyEquiv ι (PiTensorProduct.map f x) =

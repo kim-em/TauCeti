@@ -15,64 +15,73 @@ import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.Alternating.ModIdeal
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Standard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full polarization and the matrix of a quadratic form
 
-The matrix `Q.toMatrix b` uses the half-polarization, so its diagonal coefficients are the
-quadratic coefficients. The matrix of the full polarization is twice this matrix. Its determinant
-therefore differs from the quadratic discriminant by `2` to the dimension, including dimension
-zero. These formulas make the convention explicit when changing between bilinear and quadratic
-Gram determinants.
+The matrix $`\operatorname{toMatrix}(Q, b)` uses the half-polarization, so its diagonal coefficients
+are the quadratic coefficients. The matrix of the full polarization is twice this matrix. Its
+determinant therefore differs from the quadratic discriminant by $`2` to the dimension, including
+dimension zero. These formulas make the convention explicit when changing between bilinear and
+quadratic Gram determinants.
 
-Without `2` invertible, a quadratic form `q` is still `x ↦ xᵀ M x` in the coordinates of a basis
-`b` indexed by a linearly ordered type, for its upper triangular *coefficient matrix* `M`
-(`QuadraticForm.coefficientMatrix`): the diagonal entries are the values `q(bᵢ)`, the entries above
-the diagonal are the polar values `q(bᵢ + bⱼ) - q(bᵢ) - q(bⱼ)`, and the entries below it are `0`
-(`QuadraticForm.coefficientMatrix_apply`). The matrix of the full polarization is then `M + Mᵀ`
-(`QuadraticForm.toMatrix_polarBilin_eq_coefficientMatrix_add_transpose`). For a form on `R^ι`,
-reading `M` in an `R`-algebra `A` gives the form `q_A` on `A^ι` with the same coefficients
-(`QuadraticForm.baseChangeForm`). Mathlib's `QuadraticForm.baseChange` instead lives on
-`A ⊗[R] R^ι` and assumes `2` invertible.
-A matrix `P` with `q'(P x) = q(x)` over `R` satisfies `q'_A(P x) = q_A(x)` over every `A`
-(`QuadraticForm.baseChangeForm_map_mulVec`): the matrix `Pᵀ M' P - M` has vanishing quadratic
-expression, so it is alternating (`Matrix.isAltMod_bot_iff`) and stays alternating over `A`. This
-holds in characteristic two, where `q` is not determined by its polar form.
+Without $`2` invertible, a quadratic form $`q` is still $`x \mapsto x^T M x` in the coordinates of a
+basis $`b` indexed by a linearly ordered type, for its upper triangular _coefficient matrix_ $`M`
+({forward}`QuadraticForm.coefficientMatrix`): the diagonal entries are the values $`q(b_i)`, the
+entries above the diagonal are the polar values $`q(b_i + b_j) - q(b_i) - q(b_j)`, and the entries
+below it are $`0` ({forward}`QuadraticForm.coefficientMatrix_apply`). The matrix of the full
+polarization is then $`M + M^T`
+({forward}`QuadraticForm.toMatrix_polarBilin_eq_coefficientMatrix_add_transpose`). For a form on
+$`R^{\iota}`, reading $`M` in an $`R`-algebra $`A` gives the form $`q_A` on $`A^{\iota}` with the
+same coefficients ({forward}`QuadraticForm.baseChangeForm`). Mathlib's
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.BesselDatum")}`QuadraticForm.baseChange`
+instead lives on $`A \otimes_{R} R^{\iota}` and assumes $`2` invertible. A matrix $`P` with
+$`q'(P x) = q(x)` over $`R` satisfies $`q'_A(P x) = q_A(x)` over every $`A`
+({forward}`QuadraticForm.baseChangeForm_map_mulVec`): the matrix $`P^T M' P - M` has vanishing
+quadratic expression, so it is alternating ({name}`Matrix.isAltMod_bot_iff`) and stays alternating
+over $`A`. This holds in characteristic two, where $`q` is not determined by its polar form.
 
 ## Main declarations
 
-* `QuadraticForm.toMatrix_polarBilin` and `QuadraticForm.det_toMatrix_polarBilin`: the full
-  polar matrix and its determinant.
-* `QuadraticForm.coefficientMatrix` and `QuadraticForm.coefficientMatrix_apply`: the upper
-  triangular coefficient matrix of a quadratic form in an ordered basis.
-* `QuadraticForm.toMatrix_polarBilin_eq_coefficientMatrix_add_transpose`: the full polar matrix is
-  `M + Mᵀ`, with no assumption on `2`.
-* `QuadraticForm.baseChangeForm`, `QuadraticForm.baseChangeForm_apply` and
-  `QuadraticForm.baseChangeForm_self`: the form with the same coefficients over an `R`-algebra.
-* `QuadraticForm.baseChangeForm_algebraMap_comp`: `q_A` restricts to `q` on vectors with
-  coordinates in `R`.
-* `QuadraticForm.baseChangeForm_map_mulVec`: a matrix carrying `q` to `q'` over `R` carries `q_A`
-  to `q'_A` over every `R`-algebra `A`.
-* `QuadraticForm.baseChangeForm_zero`, `QuadraticForm.baseChangeForm_add`,
-  `QuadraticForm.baseChangeForm_sum` and `QuadraticForm.baseChangeForm_proj`: `q ↦ q_A` is
-  additive and sends the coordinate product `xᵢ xⱼ` to `xᵢ xⱼ`.
-* `QuadraticForm.coefficientMatrix_baseChangeForm`: the coefficient matrix of `q_A` is that of `q`
-  read in `A`.
-* `Matrix.toMatrix_polarBilin_toQuadraticForm'`: the full polar matrix of `x ↦ xᵀ M x` is
-  `M + Mᵀ`, with no assumption on `2`.
-* `QuadraticMap.map_add_inv_toMatrix'_mulVec`: completing the square,
-  `Q (x + A⁻¹ y) = Q x + x ⬝ᵥ y + Q (A⁻¹ y)` for `A` the Gram matrix of the polar form of `Q`.
-* `QuadraticMap.det_toMatrix'_polarBilin_smul_proj_zero_zero`: the one-variable form `x ↦ a x₀²`
-  has polar determinant `2a`.
-* `QuadraticMap.toMatrix'_polarBilin_weightedSumSquares` and
-  `QuadraticMap.det_toMatrix'_polarBilin_weightedSumSquares`: the diagonal form `∑ aᵢ xᵢ²` has
-  polar Gram matrix `diagonal (2 a)`, of determinant `∏ 2 aᵢ`.
-* `QuadraticMap.toMatrix'_polarBilin_comp_mulVecLin`: the polar Gram matrix of `Q ∘ M` is
-  `Mᵀ A M`, for any rectangular matrix `M`.
-* `QuadraticMap.isHermitian_toMatrix'_polarBilin`: the polar Gram matrix is symmetric.
-* `QuadraticMap.isometryEquivCompMulVecLin`: for an orthogonal matrix `U`, the change of variables
-  `x ↦ U x` as an isometric equivalence `Q ∘ U ≃ Q`, with inverse `x ↦ Uᵀ x`.
-* `QuadraticMap.polar_eq_dotProduct_toMatrix'_mulVec`: `B_Q (x, y) = x ⬝ᵥ A y`.
+* {forward}`QuadraticForm.toMatrix_polarBilin` and {forward}`QuadraticForm.det_toMatrix_polarBilin`:
+  the full polar matrix and its determinant.
+* {forward}`QuadraticForm.coefficientMatrix` and {forward}`QuadraticForm.coefficientMatrix_apply`:
+  the upper triangular coefficient matrix of a quadratic form in an ordered basis.
+* {forward}`QuadraticForm.toMatrix_polarBilin_eq_coefficientMatrix_add_transpose`: the full polar
+  matrix is $`M + M^T`, with no assumption on $`2`.
+* {forward}`QuadraticForm.baseChangeForm`, {forward}`QuadraticForm.baseChangeForm_apply` and
+  {forward}`QuadraticForm.baseChangeForm_self`: the form with the same coefficients over an
+  $`R`-algebra.
+* {forward}`QuadraticForm.baseChangeForm_algebraMap_comp`: $`q_A` restricts to $`q` on vectors with
+  coordinates in $`R`.
+* {forward}`QuadraticForm.baseChangeForm_map_mulVec`: a matrix carrying $`q` to $`q'` over $`R`
+  carries $`q_A` to $`q'_A` over every $`R`-algebra $`A`.
+* {forward}`QuadraticForm.baseChangeForm_zero`, {forward}`QuadraticForm.baseChangeForm_add`,
+  {forward}`QuadraticForm.baseChangeForm_sum` and {forward}`QuadraticForm.baseChangeForm_proj`:
+  $`q \mapsto q_A` is additive and sends the coordinate product $`x_i x_j` to $`x_i x_j`.
+* {forward}`QuadraticForm.coefficientMatrix_baseChangeForm`: the coefficient matrix of $`q_A` is
+  that of $`q` read in $`A`.
+* {forward}`Matrix.toMatrix_polarBilin_toQuadraticForm'`: the full polar matrix of
+  $`x \mapsto x^T M x` is $`M + M^T`, with no assumption on $`2`.
+* {forward}`QuadraticMap.map_add_inv_toMatrix'_mulVec`: completing the square,
+  $`Q(x + A^{-1} y) = Q(x) + x \cdot y + Q(A^{-1} y)` for $`A` the Gram matrix of the polar form of
+  $`Q`.
+* {forward}`QuadraticMap.det_toMatrix'_polarBilin_smul_proj_zero_zero`: the one-variable form
+  $`x \mapsto a x_0^2` has polar determinant $`2a`.
+* {forward}`QuadraticMap.toMatrix'_polarBilin_weightedSumSquares` and
+  {forward}`QuadraticMap.det_toMatrix'_polarBilin_weightedSumSquares`: the diagonal form
+  $`\sum_i a_i x_i^2` has polar Gram matrix $`\operatorname{diagonal}(2 a)`, of determinant
+  $`\prod_i 2 a_i`.
+* {forward}`QuadraticMap.toMatrix'_polarBilin_comp_mulVecLin`: the polar Gram matrix of $`Q \circ M`
+  is $`M^T A M`, for any rectangular matrix $`M`.
+* {forward}`QuadraticMap.isHermitian_toMatrix'_polarBilin`: the polar Gram matrix is symmetric.
+* {forward}`QuadraticMap.isometryEquivCompMulVecLin`: for an orthogonal matrix $`U`, the change of
+  variables $`x \mapsto U x` as an isometric equivalence $`Q \circ U \simeq Q`, with inverse
+  $`x \mapsto U^T x`.
+* {forward}`QuadraticMap.polar_eq_dotProduct_toMatrix'_mulVec`: $`B_Q(x, y) = x \cdot A y`.
 -/
 
 public section
@@ -92,7 +101,7 @@ theorem toMatrix_polarBilin (Q : QuadraticForm R V) (b : Module.Basis ι R V) :
     (QuadraticMap.two_nsmul_associated R Q)
   simpa only [LinearMap.add_apply, two_nsmul, Matrix.smul_apply, smul_eq_mul, two_mul] using h.symm
 
-/-- The determinant of the full polar matrix is `2^dim` times the quadratic discriminant. -/
+/-- The determinant of the full polar matrix is $`2^{\dim}` times the quadratic discriminant. -/
 theorem det_toMatrix_polarBilin (Q : QuadraticForm R V) (b : Module.Basis ι R V) :
     (LinearMap.BilinForm.toMatrix b Q.polarBilin).det =
       (2 : R) ^ Fintype.card ι * Q.discr b := by
@@ -108,15 +117,15 @@ section Coefficients
 
 variable {R V ι : Type*} [CommRing R] [AddCommGroup V] [Module R V] [Fintype ι] [LinearOrder ι]
 
-/-- The **coefficient matrix** of a quadratic form `q` in a basis `b` indexed by a linearly ordered
-type: the upper triangular matrix `M` with `q(Σ xᵢ bᵢ) = xᵀ M x`, from Mathlib's
-`QuadraticMap.toBilin`. -/
+/-- The *coefficient matrix* of a quadratic form {lean}`q` in a basis {lean}`b` indexed by a
+linearly ordered type: the upper triangular matrix $`M` with $`q(\Sigma x_i b_i) = x^T M x`, from
+Mathlib's {name}`QuadraticMap.toBilin`. -/
 noncomputable def coefficientMatrix (q : QuadraticForm R V) (b : Module.Basis ι R V) :
     Matrix ι ι R :=
   LinearMap.toMatrix₂ b b (q.toBilin b)
 
-/-- The entries of the coefficient matrix: `q(bᵢ)` on the diagonal, the polar value
-`q(bᵢ + bⱼ) - q(bᵢ) - q(bⱼ)` above it and `0` below it. -/
+/-- The entries of the coefficient matrix: $`q(b_i)` on the diagonal, the polar value
+$`q(b_i + b_j) - q(b_i) - q(b_j)` above it and $`0` below it. -/
 theorem coefficientMatrix_apply (q : QuadraticForm R V) (b : Module.Basis ι R V) (i j : ι) :
     coefficientMatrix q b i j =
       if i = j then q (b i) else if i < j then QuadraticMap.polar q (b i) (b j) else 0 := by
@@ -130,8 +139,8 @@ theorem coefficientMatrix_add (q q' : QuadraticForm R V) (b : Module.Basis ι R 
   simp only [coefficientMatrix_apply, Matrix.add_apply]
   split_ifs <;> simp [QuadraticMap.polar_add]
 
-/-- The coefficient matrix of the coordinate product `xᵢ xⱼ` has a single entry `1`, in position
-`(min i j, max i j)`. -/
+/-- The coefficient matrix of the coordinate product $`x_i x_j` has a single entry $`1`, in position
+{lean}`(min i j, max i j)`. -/
 @[simp]
 theorem coefficientMatrix_proj (i j : ι) :
     coefficientMatrix (QuadraticMap.proj (R := R) i j) (Pi.basisFun R ι) =
@@ -142,8 +151,8 @@ theorem coefficientMatrix_proj (i j : ι) :
   rcases le_total i j with h | h <;> simp only [min_eq_left, min_eq_right, max_eq_left,
     max_eq_right, h] <;> split_ifs <;> grind
 
-/-- Without any assumption on `2`, the matrix of the full polarization of `q` is `M + Mᵀ`, for `M`
-the coefficient matrix of `q`. -/
+/-- Without any assumption on $`2`, the matrix of the full polarization of {lean}`q` is $`M + M^T`,
+for $`M` the coefficient matrix of {lean}`q`. -/
 theorem toMatrix_polarBilin_eq_coefficientMatrix_add_transpose (q : QuadraticForm R V)
     (b : Module.Basis ι R V) :
     LinearMap.BilinForm.toMatrix b q.polarBilin =
@@ -154,13 +163,14 @@ theorem toMatrix_polarBilin_eq_coefficientMatrix_add_transpose (q : QuadraticFor
     Matrix.add_apply, Matrix.transpose_apply, coefficientMatrix, LinearMap.toMatrix₂_apply,
     LinearMap.add_apply, LinearMap.flip_apply]
 
-/-- The form `q_A` on `A^ι` with the same coefficients as a form `q` on `R^ι`: `x ↦ xᵀ M x` for
-the coefficient matrix `M` of `q` in the standard basis, read in `A`. -/
+/-- The form $`q_A` on $`A^{\iota}` with the same coefficients as a form {lean}`q` on $`R^{\iota}`:
+$`x \mapsto x^T M x` for the coefficient matrix $`M` of {lean}`q` in the standard basis, read in
+{lean}`A`. -/
 noncomputable def baseChangeForm (q : QuadraticForm R (ι → R)) (A : Type*) [CommRing A]
     [Algebra R A] : QuadraticForm A (ι → A) :=
   Matrix.toQuadraticForm' ((coefficientMatrix q (Pi.basisFun R ι)).map (algebraMap R A))
 
-/-- The form `q_A` evaluates as `xᵀ M x`. -/
+/-- The form $`q_A` evaluates as $`x^T M x`. -/
 @[simp]
 theorem baseChangeForm_apply (q : QuadraticForm R (ι → R)) (A : Type*) [CommRing A]
     [Algebra R A] (x : ι → A) :
@@ -169,15 +179,15 @@ theorem baseChangeForm_apply (q : QuadraticForm R (ι → R)) (A : Type*) [CommR
   rw [baseChangeForm, Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
     Matrix.toLinearMap₂'_apply']
 
-/-- Over `R` itself, the form with the coefficients of `q` is `q`. -/
+/-- Over {lean}`R` itself, the form with the coefficients of {lean}`q` is {lean}`q`. -/
 @[simp]
 theorem baseChangeForm_self (q : QuadraticForm R (ι → R)) : baseChangeForm q R = q := by
   simp only [baseChangeForm, coefficientMatrix, Algebra.algebraMap_self, RingHom.coe_id,
     Matrix.map_id, Matrix.toQuadraticForm', LinearMap.toMatrix₂_basisFun,
     Matrix.toLinearMap₂'_toMatrix', QuadraticMap.toQuadraticMap_toBilin]
 
-/-- **The form `q_A` restricts to `q`**: on a vector with coordinates in `R`, `q_A` takes the value
-of `q`. -/
+/-- *The form $`q_A` restricts to {lean}`q`*: on a vector with coordinates in {lean}`R`, $`q_A`
+takes the value of {lean}`q`. -/
 theorem baseChangeForm_algebraMap_comp (q : QuadraticForm R (ι → R)) (A : Type*) [CommRing A]
     [Algebra R A] (x : ι → R) :
     baseChangeForm q A (algebraMap R A ∘ x) = algebraMap R A (q x) := by
@@ -185,8 +195,9 @@ theorem baseChangeForm_algebraMap_comp (q : QuadraticForm R (ι → R)) (A : Typ
   simp only [baseChangeForm_apply, RingHom.map_dotProduct_mulVec, Algebra.algebraMap_self,
     RingHom.coe_id, Matrix.map_id]
 
-/-- **A matrix carrying `q` to `q'` over `R` does so over every `R`-algebra.** If `q'(P x) = q(x)`
-for every `x ∈ R^ι`, then `q'_A(P x) = q_A(x)` for every `x ∈ A^ι`, with `P` read in `A`. -/
+/-- *A matrix carrying {lean}`q` to {lean}`q'` over {lean}`R` does so over every {lean}`R`-algebra.*
+If $`q'(P x) = q(x)` for every $`x \in R^{\iota}`, then $`q'_A(P x) = q_A(x)` for every
+$`x \in A^{\iota}`, with {lean}`P` read in {lean}`A`. -/
 theorem baseChangeForm_map_mulVec {κ : Type*} [Fintype κ] [LinearOrder κ]
     {q : QuadraticForm R (ι → R)} {q' : QuadraticForm R (κ → R)} {P : Matrix κ ι R}
     (hP : ∀ x, q' (P *ᵥ x) = q x) (A : Type*) [CommRing A] [Algebra R A] (x : ι → A) :
@@ -210,15 +221,15 @@ theorem baseChangeForm_map_mulVec {κ : Type*} [Fintype κ] [LinearOrder κ]
   rw [baseChangeForm_apply, baseChangeForm_apply]
   exact hA
 
-/-- The form with the coefficients of `q + q'` is the sum of the forms with the coefficients of
-`q` and of `q'`. -/
+/-- The form with the coefficients of $`q + q'` is the sum of the forms with the coefficients of
+{lean}`q` and of {lean}`q'`. -/
 @[simp]
 theorem baseChangeForm_add (q q' : QuadraticForm R (ι → R)) (A : Type*) [CommRing A]
     [Algebra R A] : baseChangeForm (q + q') A = baseChangeForm q A + baseChangeForm q' A := by
   ext x
   simp [Matrix.map_add, Matrix.add_mulVec]
 
-/-- The form with the coefficients of `0` is `0`. -/
+/-- The form with the coefficients of $`0` is $`0`. -/
 @[simp]
 theorem baseChangeForm_zero (A : Type*) [CommRing A] [Algebra R A] :
     baseChangeForm (0 : QuadraticForm R (ι → R)) A = 0 := by
@@ -228,8 +239,8 @@ theorem baseChangeForm_zero (A : Type*) [CommRing A] [Algebra R A] :
   ext x
   simp [h]
 
-/-- The form with the coefficients of a finite sum `Σ qᵢ` is the sum of the forms with the
-coefficients of the `qᵢ`. -/
+/-- The form with the coefficients of a finite sum $`\Sigma q_i` is the sum of the forms with the
+coefficients of the $`q_i`. -/
 @[simp]
 theorem baseChangeForm_sum {κ : Type*} (s : Finset κ) (q : κ → QuadraticForm R (ι → R))
     (A : Type*) [CommRing A] [Algebra R A] :
@@ -238,7 +249,7 @@ theorem baseChangeForm_sum {κ : Type*} (s : Finset κ) (q : κ → QuadraticFor
   | empty => rw [Finset.sum_empty, Finset.sum_empty, baseChangeForm_zero]
   | cons k s hk ih => rw [Finset.sum_cons, Finset.sum_cons, baseChangeForm_add, ih]
 
-/-- The form with the coefficients of the coordinate product `xᵢ xⱼ` is again `xᵢ xⱼ`. -/
+/-- The form with the coefficients of the coordinate product $`x_i x_j` is again $`x_i x_j`. -/
 @[simp]
 theorem baseChangeForm_proj (i j : ι) (A : Type*) [CommRing A] [Algebra R A] :
     baseChangeForm (QuadraticMap.proj (R := R) i j) A = QuadraticMap.proj (R := A) i j := by
@@ -246,9 +257,9 @@ theorem baseChangeForm_proj (i j : ι) (A : Type*) [CommRing A] [Algebra R A] :
   rcases le_total i j with h | h <;>
     simp [h, Matrix.single_mulVec, dotProduct, Function.update_apply, mul_comm]
 
-/-- **The coefficients of `q_A` are those of `q`.** The coefficient matrix of the form `q_A` on
-`A^ι` with the coefficients of `q` is the coefficient matrix of `q` read in `A`, since the
-coefficient matrix is upper triangular. -/
+/-- *The coefficients of $`q_A` are those of {lean}`q`.* The coefficient matrix of the form $`q_A`
+on $`A^{\iota}` with the coefficients of {lean}`q` is the coefficient matrix of {lean}`q` read in
+{lean}`A`, since the coefficient matrix is upper triangular. -/
 @[simp]
 theorem coefficientMatrix_baseChangeForm (q : QuadraticForm R (ι → R)) (A : Type*) [CommRing A]
     [Algebra R A] :
@@ -271,8 +282,8 @@ theorem coefficientMatrix_baseChangeForm (q : QuadraticForm R (ι → R)) (A : T
     ring
   · rw [Matrix.map_apply, hlow i j (lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm hij)), map_zero]
 
-/-- **Base change of forms is transitive**: for a tower `R → A → B`, the form on `B^ι` with the
-coefficients of `q_A` is the form with the coefficients of `q`. -/
+/-- *Base change of forms is transitive*: for a tower $`R \to A \to B`, the form on $`B^{\iota}`
+with the coefficients of $`q_A` is the form with the coefficients of {lean}`q`. -/
 @[simp]
 theorem baseChangeForm_baseChangeForm (q : QuadraticForm R (ι → R)) (A B : Type*) [CommRing A]
     [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] :
@@ -291,7 +302,8 @@ section OneVariable
 
 variable {R : Type*} [CommRing R]
 
-/-- The Gram matrix of the polar form of the one-variable form `x ↦ a x₀²` has determinant `2a`. -/
+/-- The Gram matrix of the polar form of the one-variable form $`x \mapsto a x_0^2` has determinant
+$`2a`. -/
 theorem det_toMatrix'_polarBilin_smul_proj_zero_zero (a : R) :
     (LinearMap.BilinForm.toMatrix' (polarBilin (a • proj (R := R) (A := R) (0 : Fin 1) 0))).det =
       2 * a := by
@@ -305,7 +317,8 @@ section GramMatrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
-/-- The Gram matrix of the polar form of the diagonal form `∑ aᵢ xᵢ²` is `diagonal (2 a)`. -/
+/-- The Gram matrix of the polar form of the diagonal form $`\sum_i a_i x_i^2` is
+{name}`Matrix.diagonal` of $`2 a`. -/
 @[simp]
 theorem toMatrix'_polarBilin_weightedSumSquares (a : ι → R) :
     LinearMap.BilinForm.toMatrix' (polarBilin (weightedSumSquares R a)) =
@@ -316,12 +329,12 @@ theorem toMatrix'_polarBilin_weightedSumSquares (a : ι → R) :
     Matrix.diagonal a from LinearMap.toMatrix'_toLinearMap₂' _, two_nsmul, Matrix.diagonal_add]
   simp only [two_mul]
 
-/-- The Gram matrix of the polar form of `∑ aᵢ xᵢ²` has determinant `∏ 2 aᵢ`. -/
+/-- The Gram matrix of the polar form of $`\sum_i a_i x_i^2` has determinant $`\prod_i 2 a_i`. -/
 theorem det_toMatrix'_polarBilin_weightedSumSquares (a : ι → R) :
     (LinearMap.BilinForm.toMatrix' (polarBilin (weightedSumSquares R a))).det = ∏ i, 2 * a i := by
   rw [toMatrix'_polarBilin_weightedSumSquares, Matrix.det_diagonal]
 
-/-- The Gram matrix of the polar form of `Q ∘ M` is `Mᵀ A M`, for `A` that of `Q`. -/
+/-- The Gram matrix of the polar form of $`Q \circ M` is $`M^T A M`, for $`A` that of {lean}`Q`. -/
 theorem toMatrix'_polarBilin_comp_mulVecLin {κ : Type*} [Fintype κ] [DecidableEq κ]
     (Q : QuadraticMap R (ι → R) R) (M : Matrix ι κ R) :
     LinearMap.BilinForm.toMatrix' (polarBilin (Q.comp M.mulVecLin)) =
@@ -329,7 +342,7 @@ theorem toMatrix'_polarBilin_comp_mulVecLin {κ : Type*} [Fintype κ] [Decidable
   rw [polarBilin_comp, ← LinearMap.BilinForm.comp, LinearMap.BilinForm.toMatrix'_comp,
     Matrix.toMatrix'_mulVecLin]
 
-/-- The polar form of `Q` evaluated through its Gram matrix: `B_Q (x, y) = x ⬝ᵥ A y`. -/
+/-- The polar form of {lean}`Q` evaluated through its Gram matrix: $`B_Q(x, y) = x \cdot A y`. -/
 theorem polar_eq_dotProduct_toMatrix'_mulVec (Q : QuadraticMap R (ι → R) R) (x y : ι → R) :
     polar Q x y = x ⬝ᵥ (LinearMap.BilinForm.toMatrix' (polarBilin Q) *ᵥ y) := by
   rw [← polarBilin_apply_apply, ← Matrix.toBilin'_apply', Matrix.toBilin'_toMatrix']
@@ -348,15 +361,15 @@ section OrthogonalChange
 
 variable {ι R N : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [AddCommGroup N] [Module R N]
 
-/-- For an orthogonal matrix `U`, the change of variables `x ↦ U x` is an isometric equivalence
-from `Q ∘ U` to `Q`; its inverse is `x ↦ Uᵀ x`. -/
+/-- For an orthogonal matrix {lean}`U`, the change of variables $`x \mapsto U x` is an isometric
+equivalence from $`Q \circ U` to {lean}`Q`; its inverse is $`x \mapsto U^T x`. -/
 def isometryEquivCompMulVecLin (Q : QuadraticMap R (ι → R) N) {U : Matrix ι ι R}
     (hU : U ∈ Matrix.orthogonalGroup ι R) : (Q.comp U.mulVecLin).IsometryEquiv Q :=
   -- `Matrix.orthogonalGroup` is the unitary group for the trivial star `starRingOfComm`.
   letI := starRingOfComm (R := R)
   (Q.isometryEquivOfCompLinearEquiv (Matrix.UnitaryGroup.toLinearEquiv ⟨U, hU⟩)).symm
 
-/-- The isometry `isometryEquivCompMulVecLin Q hU` acts by `x ↦ U x`. -/
+/-- The isometry {lean}`isometryEquivCompMulVecLin Q hU` acts by $`x \mapsto U x`. -/
 @[simp]
 theorem isometryEquivCompMulVecLin_apply (Q : QuadraticMap R (ι → R) N) {U : Matrix ι ι R}
     (hU : U ∈ Matrix.orthogonalGroup ι R) (x : ι → R) :
@@ -366,7 +379,8 @@ theorem isometryEquivCompMulVecLin_apply (Q : QuadraticMap R (ι → R) N) {U : 
   -- ordinary proof inside this module, where the body of the definition is visible.
   (rfl)
 
-/-- The inverse of the isometry `isometryEquivCompMulVecLin Q hU` acts by `x ↦ Uᵀ x`. -/
+/-- The inverse of the isometry {lean}`isometryEquivCompMulVecLin Q hU` acts by $`x \mapsto U^T x`.
+-/
 @[simp]
 theorem isometryEquivCompMulVecLin_symm_apply (Q : QuadraticMap R (ι → R) N) {U : Matrix ι ι R}
     (hU : U ∈ Matrix.orthogonalGroup ι R) (x : ι → R) :
@@ -376,7 +390,8 @@ theorem isometryEquivCompMulVecLin_symm_apply (Q : QuadraticMap R (ι → R) N) 
   -- `isometryEquivCompMulVecLin_apply`.
   (rfl)
 
-/-- For an orthogonal matrix `U`, the quadratic maps `Q ∘ U` and `Q` are equivalent. -/
+/-- For an orthogonal matrix {lean}`U`, the quadratic maps $`Q \circ U` and {lean}`Q` are
+equivalent. -/
 theorem equivalent_comp_mulVecLin (Q : QuadraticMap R (ι → R) N) {U : Matrix ι ι R}
     (hU : U ∈ Matrix.orthogonalGroup ι R) : (Q.comp U.mulVecLin).Equivalent Q :=
   ⟨isometryEquivCompMulVecLin Q hU⟩
@@ -385,8 +400,8 @@ end OrthogonalChange
 
 open LinearMap.BilinForm Matrix
 
-/-- **Completing the square.** If the Gram matrix `A` of the polar form of a quadratic map `Q` on
-`n → R` has unit determinant, then `Q (x + A⁻¹ y) = Q x + x ⬝ᵥ y + Q (A⁻¹ y)`. -/
+/-- *Completing the square.* If the Gram matrix $`A` of the polar form of a quadratic map {lean}`Q`
+on $`n \to R` has unit determinant, then $`Q(x + A^{-1} y) = Q(x) + x \cdot y + Q(A^{-1} y)`. -/
 theorem map_add_inv_toMatrix'_mulVec {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
     {Q : QuadraticMap R (n → R) R} (hQ : IsUnit (toMatrix' (polarBilin Q)).det) (x y : n → R) :
     Q (x + (toMatrix' (polarBilin Q))⁻¹ *ᵥ y) =
@@ -398,8 +413,8 @@ end QuadraticMap
 
 namespace Matrix
 
-/-- The full polar matrix of the quadratic form `x ↦ xᵀ M x` of a matrix `M` is `M + Mᵀ`, with
-no assumption on `2`. -/
+/-- The full polar matrix of the quadratic form $`x \mapsto x^T M x` of a matrix {lean}`M` is
+$`M + M^T`, with no assumption on $`2`. -/
 theorem toMatrix_polarBilin_toQuadraticForm' {R n : Type*} [CommRing R] [Fintype n]
     [DecidableEq n] (M : Matrix n n R) :
     LinearMap.BilinForm.toMatrix (Pi.basisFun R n) M.toQuadraticForm'.polarBilin = M + Mᵀ := by

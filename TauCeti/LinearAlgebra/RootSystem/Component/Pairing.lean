@@ -8,17 +8,21 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 public import TauCeti.LinearAlgebra.RootSystem.Component.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root pairing of an irreducible component
 
 The roots and coroots of an irreducible component of a finite root system over a field form a root
 pairing on the component space and its coroot analogue, whose non-orthogonality graph is the
-component. It is a root system, irreducible when `2 ≠ 0` in the field, so each component gives an
-irreducible root system and, by `RootPairing.isInternal_componentSpace`, the ambient space is the
-direct sum of their spaces. The component pairing inherits being crystallographic and being
-reduced. An equivalence of root pairings `e : P ≃ Q` restricts to an equivalence from the pairing
-of each component `C` of `P` to that of the corresponding component `e.componentEquiv C` of `Q`.
+component. It is a root system, irreducible when $`2 \ne 0` in the field, so each component gives an
+irreducible root system and, by {name}`RootPairing.isInternal_componentSpace`, the ambient space is
+the direct sum of their spaces. The component pairing inherits being crystallographic and being
+reduced. An equivalence of root pairings $`e : P \simeq Q` restricts to an equivalence from the
+pairing of each component $`C` of $`P` to that of the corresponding component `e.componentEquiv C`
+of $`Q`.
 
 The pairing between the two component spaces is perfect because a root or coroot of a component is
 orthogonal to everything in the other components, so nondegeneracy of the ambient pairing already
@@ -26,25 +30,25 @@ holds on the component.
 
 ## Main definitions
 
-* `RootPairing.componentPairing`: the root pairing of an irreducible component.
-* `RootPairing.Equiv.componentPairingEquiv`: the equivalence of component pairings induced by an
-  equivalence of root pairings.
+* {forward}`RootPairing.componentPairing`: the root pairing of an irreducible component.
+* {forward}`RootPairing.Equiv.componentPairingEquiv`: the equivalence of component pairings induced
+  by an equivalence of root pairings.
 
 ## Main results
 
-* `RootPairing.nonorthogonalGraph_componentPairing`: the graph of the component pairing is the
-  component.
-* `RootPairing.isIrreducible_componentPairing`: the component pairing is irreducible when
-  `2 ≠ 0` in the field.
-* `RootPairing.componentProj_reflection_of_eq`: the projection onto the component space of `C`
-  carries the reflections at roots of `C` to the reflections of the component pairing.
-* `RootPairing.Equiv.componentPairingEquiv_weightMap_componentProj`: the equivalence of component
-  pairings intertwines the projections onto the component spaces.
+* {forward}`RootPairing.nonorthogonalGraph_componentPairing`: the graph of the component pairing is
+  the component.
+* {forward}`RootPairing.isIrreducible_componentPairing`: the component pairing is irreducible when
+  $`2 \ne 0` in the field.
+* {forward}`RootPairing.componentProj_reflection_of_eq`: the projection onto the component space of
+  $`C` carries the reflections at roots of $`C` to the reflections of the component pairing.
+* {forward}`RootPairing.Equiv.componentPairingEquiv_weightMap_componentProj`: the equivalence of
+  component pairings intertwines the projections onto the component spaces.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, Ch. VI §1, no. 2.
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press (2017), Appendix C, C.23 and C.55.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, Ch. VI §1, no. 2.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press (2017), Appendix C, C.23 and C.55.
 -/
 
 public section
@@ -77,9 +81,9 @@ instance isPerfPair_domRestrict₁₂_componentSpace [Finite ι] [P.IsRootSystem
         LinearMap.congr_fun hy ⟨P.root j, hj ▸ root_mem_componentSpace j⟩
     · exact root'_eq_zero_of_mem_corootComponentSpace hj y.property
 
-/-- The **root pairing of an irreducible component** of a finite root system over a field: the roots
+/-- The *root pairing of an irreducible component* of a finite root system over a field: the roots
 and coroots of the component, on the component space and its coroot analogue. The reflection
-permutations are those of the ambient pairing, by `RootPairing.componentOf_reflectionPerm`. -/
+permutations are those of the ambient pairing, by {name}`RootPairing.componentOf_reflectionPerm`. -/
 noncomputable def componentPairing [Finite ι] [P.IsRootSystem] (C : P.Component) :
     RootPairing C.supp K (P.componentSpace C) (P.corootComponentSpace C) where
   toLinearMap := P.toLinearMap.domRestrict₁₂ _ _
@@ -129,7 +133,7 @@ theorem coe_componentPairing_reflection_apply (i : C.supp) (x : P.componentSpace
   (rfl)
 
 variable {P C} in
-/-- The component projection carries the reflection at a root of `C` to the reflection of the
+/-- The component projection carries the reflection at a root of {lean}`C` to the reflection of the
 component pairing. -/
 theorem componentProj_reflection_of_eq {i : ι} (h : P.componentOf i = C) (x : M) :
     P.componentProj C (P.reflection i x) =
@@ -154,7 +158,7 @@ instance isRootSystem_componentPairing : (P.componentPairing C).IsRootSystem whe
       coroot_mem_corootComponentSpace_of_mem_supp i.property).mpr <| by
         rw [corootComponentSpace_def, Set.image_eq_range]
 
-/-- **The root pairing of an irreducible component is irreducible.** -/
+/-- *The root pairing of an irreducible component is irreducible.* -/
 instance isIrreducible_componentPairing [NeZero (2 : K)] : (P.componentPairing C).IsIrreducible :=
   isIrreducible_iff_connected_nonorthogonalGraph.mpr <| by
     rw [nonorthogonalGraph_componentPairing]
@@ -164,7 +168,7 @@ instance isValuedIn_componentPairing (S : Type*) [CommRing S] [Algebra S K] [P.I
     (P.componentPairing C).IsValuedIn S where
   exists_value i j := IsValuedIn.exists_value (P := P) (S := S) (i : ι) j
 
-/-- The `S`-valued pairings of the component pairing are those of the ambient pairing. -/
+/-- The {lean}`S`-valued pairings of the component pairing are those of the ambient pairing. -/
 @[simp]
 theorem componentPairing_pairingIn (S : Type*) [CommRing S] [Algebra S K] [P.IsValuedIn S]
     (i j : C.supp) : (P.componentPairing C).pairingIn S i j = P.pairingIn S i j :=
@@ -190,12 +194,12 @@ namespace Equiv
 variable {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module K M₂] [AddCommGroup N₂] [Module K N₂]
   {P} {Q : RootPairing ι₂ K M₂ N₂} [Finite ι] [P.IsRootSystem] [Finite ι₂] [Q.IsRootSystem]
 
-/-- The **equivalence of component pairings** induced by an equivalence of root pairings `e`: the
-restrictions of the weight and coweight equivalences of `e` to the component spaces of `C` and of
-the corresponding component `D = e.componentEquiv C` of `Q`, along the bijection of the roots of the
-two components. Taking `D` with a proof `hD` of this equality, rather than `e.componentEquiv C`
-itself, lets an automorphism mapping `C` to itself restrict to an automorphism of the pairing
-of `C`. -/
+/-- The *equivalence of component pairings* induced by an equivalence of root pairings {lean}`e`:
+the restrictions of the weight and coweight equivalences of {lean}`e` to the component spaces of
+{lean}`C` and of the corresponding component {lean}`D = e.componentEquiv C` of {lean}`Q`, along the
+bijection of the roots of the two components. Taking {lean}`D` with a proof {lean}`hD` of this
+equality, rather than {lean}`e.componentEquiv C` itself, lets an automorphism mapping {lean}`C` to
+itself restrict to an automorphism of the pairing of {lean}`C`. -/
 noncomputable def componentPairingEquiv (e : P.Equiv Q) (C : P.Component) {D : Q.Component}
     (hD : e.componentEquiv C = D) : (P.componentPairing C).Equiv (Q.componentPairing D) where
   weightMap := (e.weightEquiv.submoduleMap (P.componentSpace C)).trans
@@ -233,9 +237,9 @@ theorem coe_componentPairingEquiv_indexEquiv_apply (i : C.supp) :
     ((e.componentPairingEquiv C hD).indexEquiv i : ι₂) = e.indexEquiv i :=
   (rfl)
 
-/-- **The equivalence of component pairings intertwines the component projections**: projecting
-onto the component space of `C` and then applying the equivalence of component pairings is
-applying `e` and then projecting onto the component space of the corresponding component. -/
+/-- *The equivalence of component pairings intertwines the component projections*: projecting
+onto the component space of {lean}`C` and then applying the equivalence of component pairings is
+applying {lean}`e` and then projecting onto the component space of the corresponding component. -/
 theorem componentPairingEquiv_weightMap_componentProj (x : M) :
     (e.componentPairingEquiv C hD).toHom.weightMap (P.componentProj C x) =
       Q.componentProj D (e.toHom.weightMap x) := by

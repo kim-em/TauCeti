@@ -44,7 +44,9 @@ required, with the conditions multiplied by $`u` or by $`1 - u`.
   {name}`true`) and at $`1 - u` (index {name}`false`) of a unitary matrix, where the cut of $`g` at
   $`e` is $`e \cdot g + (1 - e) \cdot 1`, which is $`g` where $`e` is $`1` and $`1` where $`e` is
   $`0`. The cocycles of a subgroup $`K` split on the support of $`u` when
-  `MonoidHom.TwistedCocycleSplitsOn (unitaryCuts hu) (unitaryMap σ hσ) q {true} K`, which
+  {name}`MonoidHom.TwistedCocycleSplitsOn` holds for the cuts {forward}`Matrix.unitaryCuts` hu,
+  the action {name}`Matrix.unitaryMap` σ hσ, the length $`q`, the index set
+  {lean}`({true} : Set Bool)` and $`K`, which
   {forward}`Matrix.twistedCocycleSplitsOn_unitaryCuts_iff` unfolds.
 
 ## Main results
@@ -55,9 +57,11 @@ required, with the conditions multiplied by $`u` or by $`1 - u`.
 * {forward}`Matrix.unitaryCuts_unitaryMap`: if $`\sigma` fixes $`u`, the cuts at $`u` and at
   $`1 - u` commute with the entrywise action of $`\sigma`.
 * {forward}`Matrix.twistedCocycleSplitsOn_unitaryCuts_iff`: for a monoid endomorphism $`\tau` of the
-  unitary group, `MonoidHom.TwistedCocycleSplitsOn (unitaryCuts hu) τ q {true} K` holds exactly when
-  every $`s \in K` with $`\operatorname{twistedNorm}(\tau, q, s) = 1` has $`t \in K` with
-  $`(1 - u) \cdot t = (1 - u) \cdot 1` and $`u \cdot (t^{-1} \cdot s \cdot \tau(t)) = u \cdot 1`.
+  unitary group, {name}`MonoidHom.TwistedCocycleSplitsOn` holds for the cuts
+  {forward}`Matrix.unitaryCuts` hu, $`\tau`, $`q`, the index set {lean}`({true} : Set Bool)` and
+  $`K` exactly when every $`s \in K` with $`\operatorname{twistedNorm}(\tau, q, s) = 1` has
+  $`t \in K` with $`(1 - u) \cdot t = (1 - u) \cdot 1` and
+  $`u \cdot (t^{-1} \cdot s \cdot \tau(t)) = u \cdot 1`.
 * {forward}`Matrix.isNormRoot_X_add_one`: $`X + 1` is a norm root, with $`q = 1`, $`u = 1` and
   $`D = \top`, for every $`P` coprime to $`X + 1`.
 * {forward}`Matrix.isMatchingPair_id_self`: with $`q = 1`, $`u = 1`, $`D = \top` and

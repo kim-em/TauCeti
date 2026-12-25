@@ -13,58 +13,69 @@ import Mathlib.NumberTheory.AddCharacter.Trace
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.CharP.Two
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of quadratic forms over a finite field of characteristic two
 
-Let `k` be a finite field of characteristic two with `#k = q` elements, and let `Q` be a quadratic
-form on a finite-dimensional `k`-space `V`. Writing `χ (a) = (-1) ^ Tr (a)` for the additive
-character given by the absolute trace `Tr = Algebra.trace (ZMod 2) k`, orthogonality of characters
-gives `∑ c : k, χ (c * a) = q` for `a = 0` and `0` otherwise. Summing over `v : V` therefore counts
-the zeros of `Q` through the Gauss sums `QuadraticMap.traceGaussSum (c • Q)`. Every `c ≠ 0` is a
-square `d ^ 2`, and `c • Q` is `Q` composed with the scaling by `d`, so all these Gauss sums equal
-`Q.traceGaussSum` (`QuadraticMap.traceGaussSum_smul`), and
-`q * #{v | Q v = 0} = #V + (q - 1) * Q.traceGaussSum`
-for every quadratic form, degenerate or not.
+Let $`k` be a finite field of characteristic two with $`\#k = q` elements, and let $`Q` be a
+quadratic form on a finite-dimensional $`k`-space $`V`. Writing
+$`\chi(a) = (-1)^{\operatorname{Tr}(a)}` for the additive character given by the absolute trace
+$`\operatorname{Tr} : k \to \mathbb{Z}/2` (that is, {name}`Algebra.trace` over {lean}`ZMod 2`),
+orthogonality of characters gives $`\sum_{c : k} \chi(c \cdot a) = q` for $`a = 0` and $`0`
+otherwise. Summing over $`v : V` therefore counts the zeros of $`Q` through the Gauss sums
+{name}`QuadraticMap.traceGaussSum` of $`c \cdot Q`.
+Every $`c \ne 0` is a square $`d^2`, and $`c \cdot Q` is $`Q` composed with the scaling by $`d`, so
+all these Gauss sums equal
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Arf.Trace")}`QuadraticMap.traceGaussSum` of
+$`Q` ({name}`QuadraticMap.traceGaussSum_smul`), and
+$`q \cdot \#\{v \mid Q(v) = 0\} = \#V + (q - 1) \cdot \operatorname{traceGaussSum}(Q)` for every
+quadratic form, degenerate or not.
 
-When `V` has dimension `2 * m` and the polar form of `Q` is nondegenerate, the Gauss sum is
-`(-1) ^ Q.traceArf.val * q ^ m`, and for `m > 0` the form has
-`q ^ (2 * m - 1) + (q - 1) * q ^ (m - 1)` zeros when `Q.traceArf = 0` and
-`q ^ (2 * m - 1) - (q - 1) * q ^ (m - 1)` zeros otherwise. In particular the Arf invariant is the
-outcome of a vote: it vanishes exactly when `q` times the number of zeros exceeds `#V`. Over
-`ZMod 2` these are the counts of `TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic`.
+When $`V` has dimension $`2 \cdot m` and the polar form of $`Q` is nondegenerate, the Gauss sum is
+$`(-1)^{\operatorname{traceArf}(Q)} \cdot q^m`, and for $`m > 0` the form has
+$`q^{2 \cdot m - 1} + (q - 1) \cdot q^{m - 1}` zeros when $`\operatorname{traceArf}(Q) = 0` and
+$`q^{2 \cdot m - 1} - (q - 1) \cdot q^{m - 1}` zeros otherwise. In particular the Arf invariant is
+the outcome of a vote: it vanishes exactly when $`q` times the number of zeros exceeds $`\#V`. Over
+{lean}`ZMod 2` these are the counts of {module}`TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic`.
 
-This vote defines `QuadraticMap.finiteArfInvariant`, a `ZMod 2`-valued invariant of any quadratic
-form over any field, which needs no symplectic basis and no trace. It is an isometry invariant, and
-for a nonsingular form on a finite-dimensional space over a finite field of characteristic two it
-is the absolute-trace Arf invariant. In those terms, a nonsingular form on a finite-dimensional
-space has a quadratic Lagrangian exactly when its invariant vanishes, and nonsingular forms on
-spaces of equal finite dimension are isometric exactly when their invariants agree.
+This vote defines {forward}`QuadraticMap.finiteArfInvariant`, a {lean}`ZMod 2`-valued invariant of
+any quadratic form over any field, which needs no symplectic basis and no trace. It is an isometry
+invariant, and for a nonsingular form on a finite-dimensional space over a finite field of
+characteristic two it is the absolute-trace Arf invariant. In those terms, a nonsingular form on a
+finite-dimensional space has a quadratic Lagrangian exactly when its invariant vanishes, and
+nonsingular forms on spaces of equal finite dimension are isometric exactly when their invariants
+agree.
 
 ## Main definitions
 
-* `QuadraticMap.finiteArfInvariant`: `0` when `#K` times the number of zeros of `Q` exceeds `#V`,
-  and `1` otherwise.
+* {forward}`QuadraticMap.finiteArfInvariant`: $`0` when $`\#K` times the number of zeros of $`Q`
+  exceeds $`\#V`, and $`1` otherwise.
 
 ## Main results
 
-* `QuadraticMap.card_mul_card_subtype_apply_eq_zero_eq_card_add_mul_traceGaussSum`: the zero count
-  of any quadratic form in terms of its trace Gauss sum.
-* `QuadraticMap.card_mul_card_subtype_apply_eq_zero_of_finrank_eq`,
-  `QuadraticMap.natCard_subtype_apply_eq_zero_of_traceArf_eq_zero`,
-  `QuadraticMap.natCard_subtype_apply_eq_zero_of_traceArf_eq_one`: the zero counts of a
+* {forward}`QuadraticMap.card_mul_card_subtype_apply_eq_zero_eq_card_add_mul_traceGaussSum`: the
+  zero count of any quadratic form in terms of its trace Gauss sum.
+* {forward}`QuadraticMap.card_mul_card_subtype_apply_eq_zero_of_finrank_eq`,
+  {forward}`QuadraticMap.natCard_subtype_apply_eq_zero_of_traceArf_eq_zero`,
+  {forward}`QuadraticMap.natCard_subtype_apply_eq_zero_of_traceArf_eq_one`: the zero counts of a
   nonsingular form.
-* `QuadraticMap.traceArf_eq_zero_iff_card_lt_card_mul_card_subtype_apply_eq_zero`: the vote.
-* `QuadraticMap.finiteArfInvariant_eq_traceArf`: the vote is the absolute-trace Arf invariant.
-* `QuadraticMap.finiteArfInvariant_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq`,
-  `QuadraticMap.equivalent_iff_finiteArfInvariant_eq`: the Lagrangian criterion and Arf's
-  classification over a finite field of characteristic two, stated with `finiteArfInvariant`.
+* {forward}`QuadraticMap.traceArf_eq_zero_iff_card_lt_card_mul_card_subtype_apply_eq_zero`: the
+  vote.
+* {forward}`QuadraticMap.finiteArfInvariant_eq_traceArf`: the vote is the absolute-trace Arf
+  invariant.
+* {forward}`QuadraticMap.finiteArfInvariant_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq`,
+  {forward}`QuadraticMap.equivalent_iff_finiteArfInvariant_eq`: the Lagrangian criterion and Arf's
+  classification over a finite field of characteristic two, stated with
+  {forward (full := QuadraticMap.finiteArfInvariant)}`finiteArfInvariant`.
 
 ## References
 
-* P. J. Cameron, *Projective and Polar Spaces*, second edition, Chapter 6, Theorem 6.13 and
+* P. J. Cameron, _Projective and Polar Spaces_, second edition, Chapter 6, Theorem 6.13 and
   Table 6.1, for the number of singular points of a nonsingular quadratic form over a finite field.
-* E. H. Brown Jr., *Generalizations of the Kervaire invariant*, Ann. of Math. (2) **95** (1972),
+* E. H. Brown Jr., _Generalizations of the Kervaire invariant_, Ann. of Math. (2) *95* (1972),
   368--383, for the Gauss sum of a quadratic form, which detects its Arf invariant.
 -/
 
@@ -83,9 +94,10 @@ variable {k : Type*} [Field k] [Algebra (ZMod 2) k]
 
 variable [Fintype k] [DecidableEq k]
 
-/-- **The zeros of a quadratic form as a Gauss sum.** For every quadratic form `Q` on a finite
-space `V` over a finite field `k` of characteristic two,
-`#k * #{v | Q v = 0} = #V + (#k - 1) * Q.traceGaussSum`. -/
+/-- *The zeros of a quadratic form as a Gauss sum.* For every quadratic form {lean}`Q` on a finite
+space {lean}`V` over a finite field {lean}`k` of characteristic two,
+{lean}`(Fintype.card k : ℤ) * Fintype.card {v : V // Q v = 0} = Fintype.card V + (Fintype.card k - 1) * Q.traceGaussSum`.
+-/
 theorem card_mul_card_subtype_apply_eq_zero_eq_card_add_mul_traceGaussSum (Q : QuadraticForm k V) :
     (Fintype.card k : ℤ) * Fintype.card {v : V // Q v = 0} =
       Fintype.card V + (Fintype.card k - 1) * Q.traceGaussSum := by
@@ -106,8 +118,10 @@ theorem card_mul_card_subtype_apply_eq_zero_eq_card_add_mul_traceGaussSum (Q : Q
     traceGaussSum_smul (Finset.mem_compl.mp hc ∘ Finset.mem_singleton.mpr) Q]
   simp [Finset.card_compl, Nat.cast_sub Fintype.card_pos]
 
-/-- For `Q` with nondegenerate polar form on a space of dimension `2 * m` (`m = 0` included),
-`#k * #{v | Q v = 0} = #k ^ (2 * m) + (-1) ^ Q.traceArf.val * (#k - 1) * #k ^ m`. -/
+/-- For {lean}`Q` with nondegenerate polar form on a space of dimension $`2 \cdot m` ($`m = 0`
+included),
+{lean}`(Fintype.card k : ℤ) * Fintype.card {v : V // Q v = 0} = (Fintype.card k : ℤ) ^ (2 * m) + (-1 : ℤ) ^ Q.traceArf.val * (Fintype.card k - 1) * (Fintype.card k : ℤ) ^ m`.
+-/
 theorem card_mul_card_subtype_apply_eq_zero_of_finrank_eq {Q : QuadraticForm k V}
     (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hdim : Module.finrank k V = 2 * m) :
     (Fintype.card k : ℤ) * Fintype.card {v : V // Q v = 0} =
@@ -118,9 +132,9 @@ theorem card_mul_card_subtype_apply_eq_zero_of_finrank_eq {Q : QuadraticForm k V
     Nat.cast_pow]
   ring
 
-/-- **Arf invariant by majority vote.** A quadratic form `Q` with nondegenerate polar form on a
-finite space over a finite field `k` of characteristic two has `Q.traceArf = 0` if and only if
-`#k` times the number of zeros of `Q` exceeds `#V`. -/
+/-- *Arf invariant by majority vote.* A quadratic form {lean}`Q` with nondegenerate polar form on a
+finite space over a finite field {lean}`k` of characteristic two has {lean}`Q.traceArf = 0` if and
+only if $`\#k` times the number of zeros of {lean}`Q` exceeds $`\#V`. -/
 theorem traceArf_eq_zero_iff_card_lt_card_mul_card_subtype_apply_eq_zero
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) :
     Q.traceArf = 0 ↔ Fintype.card V < Fintype.card k * Fintype.card {v : V // Q v = 0} := by
@@ -141,8 +155,9 @@ theorem traceArf_eq_zero_iff_card_lt_card_mul_card_subtype_apply_eq_zero
     linarith
 
 omit [Fintype k] [DecidableEq k] [Fintype V] in
-/-- For `Q` with nondegenerate polar form on a space of dimension `2 * m` with `0 < m`,
-`#{v | Q v = 0} = #k ^ (2 * m - 1) + (-1) ^ Q.traceArf.val * (#k - 1) * #k ^ (m - 1)`. -/
+/-- For {lean}`Q` with nondegenerate polar form on a space of dimension $`2 \cdot m` with $`0 < m`,
+{lean}`(Nat.card {v : V // Q v = 0} : ℤ) = (Nat.card k : ℤ) ^ (2 * m - 1) + (-1 : ℤ) ^ Q.traceArf.val * (Nat.card k - 1) * (Nat.card k : ℤ) ^ (m - 1)`.
+-/
 private theorem natCard_subtype_apply_eq_zero_of_pos_of_finrank_eq_int [Finite k]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hm : 0 < m)
     (hdim : Module.finrank k V = 2 * m) :
@@ -161,9 +176,10 @@ private theorem natCard_subtype_apply_eq_zero_of_pos_of_finrank_eq_int [Finite k
   linear_combination h
 
 omit [Fintype k] [DecidableEq k] [Fintype V] in
-/-- For `Q` with nondegenerate polar form on a space of dimension `2 * m`, `0 < m`, over a finite
-field `k` of characteristic two, `Q.traceArf = 0` gives
-`#{v | Q v = 0} = #k ^ (2 * m - 1) + (#k - 1) * #k ^ (m - 1)`. -/
+/-- For {lean}`Q` with nondegenerate polar form on a space of dimension $`2 \cdot m`, $`0 < m`, over
+a finite field {lean}`k` of characteristic two, {lean}`Q.traceArf = 0` gives
+{lean}`Nat.card {v : V // Q v = 0} = Nat.card k ^ (2 * m - 1) + (Nat.card k - 1) * Nat.card k ^ (m - 1)`.
+-/
 theorem natCard_subtype_apply_eq_zero_of_traceArf_eq_zero [Finite k]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hm : 0 < m)
     (hdim : Module.finrank k V = 2 * m) (harf : Q.traceArf = 0) :
@@ -175,9 +191,10 @@ theorem natCard_subtype_apply_eq_zero_of_traceArf_eq_zero [Finite k]
   exact h
 
 omit [Fintype k] [DecidableEq k] [Fintype V] in
-/-- For `Q` with nondegenerate polar form on a space of dimension `2 * m`, `0 < m`, over a finite
-field `k` of characteristic two, `Q.traceArf = 1` gives
-`#{v | Q v = 0} = #k ^ (2 * m - 1) - (#k - 1) * #k ^ (m - 1)`. -/
+/-- For {lean}`Q` with nondegenerate polar form on a space of dimension $`2 \cdot m`, $`0 < m`, over
+a finite field {lean}`k` of characteristic two, {lean}`Q.traceArf = 1` gives
+{lean}`Nat.card {v : V // Q v = 0} = Nat.card k ^ (2 * m - 1) - (Nat.card k - 1) * Nat.card k ^ (m - 1)`.
+-/
 theorem natCard_subtype_apply_eq_zero_of_traceArf_eq_one [Finite k]
     {Q : QuadraticForm k V} (hQ : Q.polarBilin.Nondegenerate) {m : ℕ} (hm : 0 < m)
     (hdim : Module.finrank k V = 2 * m) (harf : Q.traceArf = 1) :
@@ -201,30 +218,31 @@ section FiniteArfInvariant
 
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- The **Arf invariant by majority vote** of a quadratic form `Q` over a field `K`, in `ZMod 2`:
-`0` when `Nat.card K` times the number of zeros of `Q` exceeds `Nat.card V`, and `1` otherwise.
+/-- The *Arf invariant by majority vote* of a quadratic form {lean}`Q` over a field {lean}`K`, in
+{lean}`ZMod 2`: $`0` when {lean}`Nat.card K` times the number of zeros of {lean}`Q` exceeds
+{lean}`Nat.card V`, and $`1` otherwise.
 
-For a nonsingular form on a finite-dimensional space over a finite field of characteristic two it
-is the absolute-trace Arf invariant (`QuadraticMap.finiteArfInvariant_eq_traceArf`). Over an
-infinite field it is `1`, since `Nat.card K = 0`. -/
+For a nonsingular form on a finite-dimensional space over a finite field of characteristic two it is
+the absolute-trace Arf invariant ({forward}`QuadraticMap.finiteArfInvariant_eq_traceArf`). Over an
+infinite field it is $`1`, since {lean}`Nat.card K = 0`. -/
 noncomputable def finiteArfInvariant (Q : QuadraticForm K V) : ZMod 2 :=
   if Nat.card V < Nat.card K * Nat.card {v : V // Q v = 0} then 0 else 1
 
-/-- The defining equation of `QuadraticMap.finiteArfInvariant`. -/
+/-- The defining equation of {name}`QuadraticMap.finiteArfInvariant`. -/
 theorem finiteArfInvariant_def (Q : QuadraticForm K V) :
     Q.finiteArfInvariant =
       if Nat.card V < Nat.card K * Nat.card {v : V // Q v = 0} then 0 else 1 :=
   (rfl)
 
-/-- `Q.finiteArfInvariant = 0` exactly when `Nat.card K` times the number of zeros of `Q` exceeds
-`Nat.card V`. -/
+/-- {lean}`Q.finiteArfInvariant = 0` exactly when {lean}`Nat.card K` times the number of zeros of
+{lean}`Q` exceeds {lean}`Nat.card V`. -/
 theorem finiteArfInvariant_eq_zero_iff {Q : QuadraticForm K V} :
     Q.finiteArfInvariant = 0 ↔ Nat.card V < Nat.card K * Nat.card {v : V // Q v = 0} := by
   rw [finiteArfInvariant_def]
   split_ifs with h <;> simp [h]
 
-/-- `Q.finiteArfInvariant = 1` exactly when `Nat.card K` times the number of zeros of `Q` is at
-most `Nat.card V`. -/
+/-- {lean}`Q.finiteArfInvariant = 1` exactly when {lean}`Nat.card K` times the number of zeros of
+{lean}`Q` is at most {lean}`Nat.card V`. -/
 theorem finiteArfInvariant_eq_one_iff {Q : QuadraticForm K V} :
     Q.finiteArfInvariant = 1 ↔ Nat.card K * Nat.card {v : V // Q v = 0} ≤ Nat.card V := by
   rw [← not_lt, ← finiteArfInvariant_eq_zero_iff]
@@ -245,7 +263,7 @@ theorem Equivalent.finiteArfInvariant_eq {Q₁ : QuadraticForm K V} {Q₂ : Quad
   exact e.finiteArfInvariant_eq
 
 /-- For a quadratic form with nondegenerate polar form on a finite-dimensional space over a finite
-field `K` of characteristic two, the Arf invariant by majority vote is the absolute-trace Arf
+field {lean}`K` of characteristic two, the Arf invariant by majority vote is the absolute-trace Arf
 invariant. -/
 theorem finiteArfInvariant_eq_traceArf [Finite K] [Algebra (ZMod 2) K] [FiniteDimensional K V]
     {Q : QuadraticForm K V} (hQ : Q.polarBilin.Nondegenerate) :
@@ -260,8 +278,8 @@ theorem finiteArfInvariant_eq_traceArf [Finite K] [Algebra (ZMod 2) K] [FiniteDi
   · rw [h, finiteArfInvariant_eq_one_iff, ← not_lt, ← hvote, h]
     exact one_ne_zero
 
-/-- Over `ZMod 2`, the Arf invariant by majority vote of a quadratic form with nondegenerate polar
-form on a finite-dimensional space is `QuadraticMap.arf`. -/
+/-- Over {lean}`ZMod 2`, the Arf invariant by majority vote of a quadratic form with nondegenerate
+polar form on a finite-dimensional space is {name}`QuadraticMap.arf`. -/
 theorem finiteArfInvariant_eq_arf {U : Type*} [AddCommGroup U] [Module (ZMod 2) U]
     [FiniteDimensional (ZMod 2) U] {Q : QuadraticForm (ZMod 2) U}
     (hQ : Q.polarBilin.Nondegenerate) :
@@ -279,10 +297,10 @@ theorem finiteArfInvariant_prod [Finite K] [CharP K 2] [FiniteDimensional K V]
   rw [finiteArfInvariant_eq_traceArf (nondegenerate_polarBilin_prod_iff.mpr ⟨hQ₁, hQ₂⟩),
     finiteArfInvariant_eq_traceArf hQ₁, finiteArfInvariant_eq_traceArf hQ₂, traceArf_prod hQ₁ hQ₂]
 
-/-- **Lagrangian criterion over a finite field of characteristic two.** A quadratic form with
-nondegenerate polar form on a finite-dimensional space over a finite field `K` of characteristic
-two vanishes on a subspace of half the dimension exactly when its Arf invariant by majority vote
-is `0`. -/
+/-- *Lagrangian criterion over a finite field of characteristic two.* A quadratic form with
+nondegenerate polar form on a finite-dimensional space over a finite field {lean}`K` of
+characteristic two vanishes on a subspace of half the dimension exactly when its Arf invariant by
+majority vote is $`0`. -/
 theorem finiteArfInvariant_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq [Finite K]
     [CharP K 2] [FiniteDimensional K V] {Q : QuadraticForm K V}
     (hQ : Q.polarBilin.Nondegenerate) :
@@ -293,8 +311,8 @@ theorem finiteArfInvariant_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank
   rw [finiteArfInvariant_eq_traceArf hQ,
     traceArf_eq_zero_iff_exists_isTotallyIsotropic_two_mul_finrank_eq hQ]
 
-/-- **Arf's classification over a finite field of characteristic two.** Two quadratic forms with
-nondegenerate polar forms on spaces of equal finite dimension over a finite field `K` of
+/-- *Arf's classification over a finite field of characteristic two.* Two quadratic forms with
+nondegenerate polar forms on spaces of equal finite dimension over a finite field {lean}`K` of
 characteristic two are isometric exactly when their Arf invariants by majority vote agree. -/
 theorem equivalent_iff_finiteArfInvariant_eq [Finite K] [CharP K 2] [FiniteDimensional K V]
     [FiniteDimensional K W] {Q₁ : QuadraticForm K V} {Q₂ : QuadraticForm K W}

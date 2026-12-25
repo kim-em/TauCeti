@@ -9,19 +9,24 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Prod
 public import TauCeti.Algebra.Group.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of pairs, and functions on pairs
 
-A family of pairs `x : ∀ i, M i × N i` is the pair of families `(fun i ↦ (x i).1, fun i ↦ (x i).2)`.
-This is the additive equivalence `TauCeti.AddEquiv.arrowProdEquivProdArrow`, which is also linear:
-`(∀ i, M i × N i) ≃ₗ[R] (∀ i, M i) × (∀ i, N i)` (`TauCeti.LinearEquiv.arrowProdEquivProdArrow`).
-It sends a one-point family of pairs to the pair of one-point families
-(`TauCeti.LinearEquiv.arrowProdEquivProdArrow_single`).
+A family of pairs $`x : \forall i,\ M(i) \times N(i)` is the pair of families
+$`(i \mapsto x(i)_1,\ i \mapsto x(i)_2)`. This is the additive equivalence
+{name}`TauCeti.AddEquiv.arrowProdEquivProdArrow`, which is also $`R`-linear:
+$`(\forall i,\ M(i) \times N(i)) \simeq_{R} (\forall i,\ M(i)) \times (\forall i,\ N(i))`
+({forward}`TauCeti.LinearEquiv.arrowProdEquivProdArrow`). It sends a one-point family of pairs to
+the pair of one-point families ({forward}`TauCeti.LinearEquiv.arrowProdEquivProdArrow_single`).
 
-Similarly, a function on a product `Y × X` is a function of `x` with values functions of `y`:
-`φ ↦ fun x y ↦ φ (y, x)` is the linear equivalence `LinearEquiv.curryProdComm`, Mathlib's
-`LinearEquiv.curry` after swapping the factors.
+Similarly, a function on a product $`Y \times X` is a function of $`x` with values functions of
+$`y`: $`\varphi \mapsto (x \mapsto (y \mapsto \varphi(y, x)))` is the linear equivalence
+{forward}`LinearEquiv.curryProdComm`, Mathlib's {name}`LinearEquiv.curry` after swapping the
+factors.
 -/
 
 public section
@@ -31,8 +36,8 @@ namespace TauCeti.LinearEquiv
 variable (R : Type*) [Semiring R] {ι : Type*} (M N : ι → Type*) [∀ i, AddCommMonoid (M i)]
   [∀ i, Module R (M i)] [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)]
 
-/-- `TauCeti.AddEquiv.arrowProdEquivProdArrow` as a linear equivalence: a family of pairs is a pair
-of families. -/
+/-- {name}`TauCeti.AddEquiv.arrowProdEquivProdArrow` as a linear equivalence: a family of pairs is a
+pair of families. -/
 def arrowProdEquivProdArrow : ((i : ι) → M i × N i) ≃ₗ[R] ((i : ι) → M i) × ((i : ι) → N i) :=
   (TauCeti.AddEquiv.arrowProdEquivProdArrow M N).toLinearEquiv fun _ _ ↦ by
     ext <;> simp
@@ -50,7 +55,7 @@ theorem arrowProdEquivProdArrow_symm_apply (y : ((i : ι) → M i) × ((i : ι) 
   simp [arrowProdEquivProdArrow]
 
 /-- A one-point family of pairs is the pair of one-point families. This is not a simp lemma:
-`TauCeti.LinearEquiv.arrowProdEquivProdArrow_apply` already rewrites its left-hand side. -/
+{name}`TauCeti.LinearEquiv.arrowProdEquivProdArrow_apply` already rewrites its left-hand side. -/
 theorem arrowProdEquivProdArrow_single [DecidableEq ι] (i : ι) (m : M i) (n : N i) :
     arrowProdEquivProdArrow R M N (Pi.single i (m, n)) = (Pi.single i m, Pi.single i n) := by
   refine Prod.ext (funext fun j ↦ ?_) (funext fun j ↦ ?_) <;>
@@ -71,8 +76,9 @@ namespace LinearEquiv
 
 variable (R : Type*) [Semiring R] (M : Type*) [AddCommMonoid M] [Module R M] (X Y : Type*)
 
-/-- Functions on `Y × X` are functions of `x` with values functions of `y`:
-`φ ↦ fun x y ↦ φ (y, x)`. This is `LinearEquiv.curry` after swapping the factors of `Y × X`. -/
+/-- Functions on $`Y \times X` are functions of $`x` with values functions of $`y`:
+$`\varphi \mapsto (x \mapsto (y \mapsto \varphi(y, x)))`. This is {name}`LinearEquiv.curry` after
+swapping the factors of $`Y \times X`. -/
 def curryProdComm : (Y × X → M) ≃ₗ[R] X → Y → M :=
   (LinearEquiv.funCongrLeft R M (Equiv.prodComm X Y)).trans (LinearEquiv.curry R M X Y)
 

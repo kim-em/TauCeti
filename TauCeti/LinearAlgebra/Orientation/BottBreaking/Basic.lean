@@ -8,106 +8,123 @@ module
 public import TauCeti.LinearAlgebra.Orientation.Breaking
 public import TauCeti.LinearAlgebra.Orientation.FiberProduct.Basic
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations at broken Morse–Bott trajectories
 
 This file proves the linear algebra of the orientation of the spaces of Morse–Bott trajectories
 near a trajectory broken at a critical submanifold, the Bott analogue of
-`TauCeti.LinearAlgebra.Orientation.Breaking` for isolated critical points.
+{module}`TauCeti.LinearAlgebra.Orientation.Breaking` for isolated critical points.
 
-Let `C`, `E`, `D` be critical submanifolds of a Morse–Bott function, with negative normal fibres
-`ν⁻_C`, `N = ν⁻_E`, `Q = ν⁻_D` and tangent spaces `TC`, `T = TE`. At a point of a trajectory `u`
-from `C` to `E`, the comparison map `A : P → K × N × T` reads, on the tangent space `P` of the
-unstable manifold of `C`, the flow line `K`, the normal coordinates `N` of the stable manifold of
-`E` and the derivative of the endpoint in `E`. Its `K × N`-component `(id × fst) ∘ A` has the
-tangent space `M₁` of `𝓜(C, E)` as kernel, oriented by `[P] = [M₁][K][N]` (subspace first), and
-its `T`-component restricts to the differential `τ : M₁ → T` of the endpoint map
-(`LinearMap.endpointOfProdMapFst`), whose kernel is `ker A`. At a point of a trajectory `v` from
-`E` to `D` the comparison map `B = (B₁, B₂) : N × T → K × Q` on the tangent space `[N][T]` of the
-unstable manifold of `E` has the tangent space `M₂` of `𝓜(E, D)` as kernel, oriented by
-`[N][T] = [M₂][K][Q]`, with source map the projection `M₂ → T`.
+Let $`C`, $`E`, $`D` be critical submanifolds of a Morse–Bott function, with negative normal fibres
+$`\nu^-_C`, $`N = \nu^-_E`, $`Q = \nu^-_D` and tangent spaces $`TC`, $`T = TE`. At a point of a
+trajectory $`u` from $`C` to $`E`, the comparison map $`A : P \to K \times N \times T` reads, on the
+tangent space $`P` of the unstable manifold of $`C`, the flow line $`K`, the normal coordinates $`N`
+of the stable manifold of $`E` and the derivative of the endpoint in $`E`. Its
+$`K \times N`-component $`(\operatorname{id} \times \operatorname{fst}) \circ A` has the tangent
+space $`M_1` of $`\mathcal{M}(C, E)` as kernel, oriented by $`[P] = [M_1][K][N]` (subspace first),
+and its $`T`-component restricts to the differential $`\tau : M_1 \to T` of the endpoint map
+({forward}`LinearMap.endpointOfProdMapFst`), whose kernel is $`\ker A`. At a point of a trajectory
+$`v` from $`E` to $`D` the comparison map $`B = (B_1, B_2) : N \times T \to K \times Q` on the
+tangent space $`[N][T]` of the unstable manifold of $`E` has the tangent space $`M_2` of
+$`\mathcal{M}(E, D)` as kernel, oriented by $`[N][T] = [M_2][K][Q]`, with source map the projection
+$`M_2 \to T`.
 
-* **The fibre of the endpoint map.** Orient `ker A` as the fibre of `τ`, by `[M₁] = [ker A][T]`.
-  Then `[P] = [ker A][T][K][N]`, which is `(-1) ^ (dim T · (1 + dim N))` times
-  `[ker A][K][N][T]`
-  (`Orientation.shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst`, for any first factor
-  `L` in place of `K`).
-* **The broken stratum.** When `A` is onto, so is `τ`, and the fibre product `M₁ ×_T M₂` of `τ`
-  and the source map, oriented by the convention of `Orientation.fiberProduct`, is the
-  subspace-first orientation `[ker A][M₂]` of `0 → ker A → M₁ ×_T M₂ → M₂ → 0`
-  (`Orientation.fiberProduct_endpointOfProdMapFst_snd_eq_shortExact`). This is an instance of the
-  general fact that over a surjection `α` with kernel `U`, the fibre product of `α` and any
-  `β : Y → T` is oriented as `[U][Y]` (`Orientation.fiberProduct_shortExact_eq_shortExact`).
-* **The limiting tangent space.** Trajectories from `C` to `D` near the broken trajectory `(u, v)`
-  have comparison maps tending to `G = (id × B₂) ∘ A : P → K × Q`, as in the isolated case
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`), and `ker G` is
-  oriented by `[P] = [ker G][K][Q]`. It contains `ker A` with quotient `ker B₂`, which contains
-  `M₂` with quotient the line of `w₀`, `B w₀ = (1, 0)`. By the isolated computation
-  `Orientation.shortExactLeft_ker_prodMap_comp_ker_prod` and the fibre of the endpoint map,
+* *The fibre of the endpoint map.* Orient $`\ker A` as the fibre of $`\tau`, by
+  $`[M_1] = [\ker A][T]`. Then $`[P] = [\ker A][T][K][N]`, which is
+  $`(-1)^{\dim T \cdot (1 + \dim N)}` times $`[\ker A][K][N][T]`
+  ({forward}`Orientation.shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst`, for any first
+  factor $`L` in place of $`K`).
+* *The broken stratum.* When $`A` is onto, so is $`\tau`, and the fibre product $`M_1 \times_T M_2`
+  of $`\tau` and the source map, oriented by the convention of {name}`Orientation.fiberProduct`, is
+  the subspace-first orientation $`[\ker A][M_2]` of
+  $`0 \to \ker A \to M_1 \times_T M_2 \to M_2 \to 0`
+  ({forward}`Orientation.fiberProduct_endpointOfProdMapFst_snd_eq_shortExact`). This is an instance
+  of the general fact that over a surjection $`\alpha` with kernel $`U`, the fibre product of
+  $`\alpha` and any $`\beta : Y \to T` is oriented as $`[U][Y]`
+  ({name}`Orientation.fiberProduct_shortExact_eq_shortExact`).
+* *The limiting tangent space.* Trajectories from $`C` to $`D` near the broken trajectory $`(u, v)`
+  have comparison maps tending to $`G = (id \times B_2) \circ A : P \to K \times Q`, as in the
+  isolated case
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Comparison")}`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`),
+  and $`\ker G` is oriented by $`[P] = [\ker G][K][Q]`. It contains $`\ker A` with quotient
+  $`\ker B_2`, which contains $`M_2` with quotient the line of $`w_0`, $`B w_0 = (1, 0)`. By the
+  isolated computation {name}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod` and the fibre of
+  the endpoint map,
 
-  `[ker G] = (-1) ^ (dim M₂ + 1 + dim T · (1 + dim N)) [ker A][M₂][w₀]`
+  $`[\ker G] = (-1)^{\dim M_2 + 1 + \dim T \cdot (1 + \dim N)} [\ker A][M_2][w_0]`
 
-  (`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`).
+  ({forward}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`).
 
-**The sign of the broken face.** The vectors `g ∈ ker G` with `A g = (0, w)` and `w ∈ M₂` form the
-hyperplane `H = ker ((id × B) ∘ A)` of `ker G` (`LinearMap.ker_id_prodMap_comp_mono`,
-`LinearMap.finrank_range_inclusion_ker_id_prodMap_comp_eq`) that the broken stratum
-`𝓜(C, E) ×_E 𝓜(E, D)` spans. Like `M₁ ×_T M₂`, it is an extension `0 → ker A → H → M₂ → 0`, and
-any lift `σ : N → P` of `n ↦ (0, n, 0)` along `A` identifies the two compatibly with these
-extensions, by `(m, w) ↦ m + σ w_N` (`LinearMap.fiberProductEquivKerIdProdMapComp`).
-Such an identification carries the fibre product orientation, which is the extension orientation
-`[ker A][M₂]` by the second item, to the extension orientation `[ker A][M₂]` of `H`. With
-`m_CE = dim M₁ = dim ker A + dim T`, `e = dim T` and `λ_E = dim N`, moving the line of `w₀` in
-front of `[ker A][M₂]` costs `(-1) ^ (dim ker A + dim M₂)`, so
+*The sign of the broken face.* The vectors $`g \in \ker G` with $`A(g) = (0, w)` and $`w \in M_2`
+form the hyperplane $`H = \ker ((id \times B) \circ A)` of $`\ker G`
+({name}`LinearMap.ker_id_prodMap_comp_mono`,
+{forward}`LinearMap.finrank_range_inclusion_ker_id_prodMap_comp_eq`) that the broken stratum
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)` spans. Like $`M_1 \times_T M_2`, it is an extension
+$`0 \to \ker A \to H \to M_2 \to 0`, and any lift $`\sigma : N \to P` of $`n \mapsto (0, n, 0)`
+along $`A` identifies the two compatibly with these extensions, by $`(m, w) \mapsto m + \sigma w_N`
+({forward}`LinearMap.fiberProductEquivKerIdProdMapComp`). Such an identification carries the fibre
+product orientation, which is the extension orientation $`[\ker A][M_2]` by the second item, to the
+extension orientation $`[\ker A][M_2]` of $`H`. With $`m_{CE} = \dim M_1 = \dim \ker A + \dim T`,
+$`e = \dim T` and $`\lambda_E = \dim N`, moving the line of $`w_0` in front of $`[\ker A][M_2]`
+costs $`(-1)^{\dim \ker A + \dim M_2}`, so
 
-`[ker G] = (-1) ^ (m_CE + 1 + e λ_E) [w₀][ker A][M₂]`.
+$`[\ker G] = (-1)^{m_{CE} + 1 + e \lambda_E} [w_0][\ker A][M_2]`.
 
-A vector `v ∈ ker G` with `B₁ (A v)_{N × T} < 0` is a positive multiple of `-w₀` modulo `H`, so the
-orientation of `H` induced by `[ker G]` and `v`, outward first, is `(-1) ^ (m_CE + e λ_E)` times
-the image of the fibre product orientation of `M₁ ×_T M₂`
-(`Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct`).
+A vector $`v \in \ker G` with $`B_1 (A v)_{N \times T} < 0` is a positive multiple of $`-w_0` modulo
+$`H`, so the orientation of $`H` induced by $`[\ker G]` and $`v`, outward first, is
+$`(-1)^{m_{CE} + e \lambda_E}` times the image of the fibre product orientation of
+$`M_1 \times_T M_2`
+({forward}`Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct`).
 
-Every identity above holds for either orientation of the flow line `K`: reversing it reverses
-`M₁`, `M₂`, `ker A`, `ker G` and `w₀` together. The outward direction does depend on it. For
-isolated critical points, `TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Direction` reads the
-line through the coordinate `df`, which is positive on the negative flow, and shows that the
-gluing direction, the lift of the vector `w` with `B w = (1, 0)`, points outward; so in the
-coordinate `df` the outward direction is `+w₀`, and the outward-first face carries the sign
-`(-1) ^ (m_CE + 1 + e λ_E)`. When instead `K` is oriented by the flow, through the coordinate
-`-df`, the vector `w₀` is `-w`, the outward direction is `-w₀`, and the outward-first face carries
-the sign `(-1) ^ (m_CE + e λ_E)`. In this convention it is the outward-first summand
-`m_CE + e λ_E` of `TauCeti.bottBrokenFaceExponent` in the Morse–Bott complex, whose remaining
-terms come from exchanging the two trajectory factors. This comparison is conditional: the
-comparison of the outward direction with the lift of `w` for Morse–Bott trajectories, and the
-collar charts of the compactified trajectory spaces, which identify the hyperplane with the
-tangent space of the broken stratum, are not formalized here.
+Every identity above holds for either orientation of the flow line $`K`: reversing it reverses
+$`M_1`, $`M_2`, $`\ker A`, $`\ker G` and $`w_0` together. The outward direction does depend on it.
+For isolated critical points,
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Direction` reads the line through
+the coordinate $`df`, which is positive on the negative flow, and shows that the gluing direction,
+the lift of the vector $`w` with $`B(w) = (1, 0)`, points outward; so in the coordinate $`df` the
+outward direction is $`+w_0`, and the outward-first face carries the sign
+$`(-1)^{m_{CE} + 1 + e \lambda_E}`. When instead $`K` is oriented by the flow, through the
+coordinate $`-df`, the vector $`w_0` is $`-w`, the outward direction is $`-w_0`, and the
+outward-first face carries the sign $`(-1)^{m_{CE} + e \lambda_E}`. In this convention it is the
+outward-first summand $`m_{CE} + e \lambda_E` of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Complex")}`TauCeti.bottBrokenFaceExponent` in
+the Morse–Bott complex, whose remaining terms come from exchanging the two trajectory factors. This
+comparison is conditional: the comparison of the outward direction with the lift of $`w` for
+Morse–Bott trajectories, and the collar charts of the compactified trajectory spaces, which identify
+the hyperplane with the tangent space of the broken stratum, are not formalized here.
 
-The theorems assume that `A` is onto, that is, that the endpoint map of `𝓜(C, E)` is a submersion
-at `u`; without it the kernel of `G` need not have the dimension of `𝓜(C, D)`.
+The theorems assume that $`A` is onto, that is, that the endpoint map of $`\mathcal{M}(C, E)` is a
+submersion at $`u`; without it the kernel of $`G` need not have the dimension of
+$`\mathcal{M}(C, D)`.
 
 ## Main definitions
 
-* `LinearMap.endpointOfProdMapFst`: the `T`-component of `A : P → L × N × T` on the kernel of its
-  `L × N`-component.
-* `LinearMap.fiberProductEquivKerIdProdMapComp`: the identification of the fibre product
-  `M₁ ×_T ker B` with the kernel of `(id × B) ∘ A`, given a lift of `n ↦ (0, n, 0)` along `A`.
+* {forward}`LinearMap.endpointOfProdMapFst`: the $`T`-component of $`A : P \to L \times N \times T`
+  on the kernel of its $`L \times N`-component.
+* {forward}`LinearMap.fiberProductEquivKerIdProdMapComp`: the identification of the fibre product
+  $`M_1 \times_T \ker B` with the kernel of $`(id \times B) \circ A`, given a lift of
+  $`n \mapsto (0, n, 0)` along $`A`.
 
 ## Main results
 
-* `LinearMap.exact_inclusion_endpointOfProdMapFst`, `LinearMap.surjective_endpointOfProdMapFst`:
-  `0 → ker A → M → T → 0` is short exact, with `M` the kernel of the `L × N`-component, so
-  `dim M = dim (ker A) + dim T` (`LinearMap.finrank_ker_prodMap_fst_comp`).
-* `Orientation.shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst`: the orientation of the
-  fibre of the endpoint map.
-* `Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`: the
-  orientation of the limiting tangent space at a broken Morse–Bott trajectory.
-* `Orientation.fiberProduct_endpointOfProdMapFst_snd_eq_shortExact`: the orientation of the broken
-  stratum.
-* `Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_shortExact`: the outward-first
+* {forward}`LinearMap.exact_inclusion_endpointOfProdMapFst`,
+  {forward}`LinearMap.surjective_endpointOfProdMapFst`: $`0 \to \ker A \to M \to T \to 0` is short
+  exact, with $`M` the kernel of the $`L \times N`-component, so $`\dim M = \dim(\ker A) + \dim T`
+  ({forward}`LinearMap.finrank_ker_prodMap_fst_comp`).
+* {forward}`Orientation.shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst`: the orientation
+  of the fibre of the endpoint map.
+* {forward}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`:
+  the orientation of the limiting tangent space at a broken Morse–Bott trajectory.
+* {forward}`Orientation.fiberProduct_endpointOfProdMapFst_snd_eq_shortExact`: the orientation of the
+  broken stratum.
+* {forward}`Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_shortExact`: the outward-first
   orientation of the hyperplane of the limiting tangent space spanned by the broken stratum.
-* `Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct`: the sign
-  `(-1) ^ (m_CE + e λ_E)` of the broken face.
+* {forward}`Orientation.transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct`: the sign
+  $`(-1)^{m_{CE} + e \lambda_E}` of the broken face.
 
 ## References
 
@@ -132,13 +149,17 @@ variable {K P L N T : Type*} [Ring K] [AddCommGroup P] [Module K P] [AddCommGrou
   [Module K L] [AddCommGroup N] [Module K N] [AddCommGroup T] [Module K T]
   (A : P →ₗ[K] L × N × T)
 
-/-- For `A : P → L × N × T`, the `T`-component of `A` on the kernel of its `L × N`-component
-`(id × fst) ∘ A`. For the comparison map of a Morse–Bott trajectory ending on a critical
-submanifold `E`, with `N` the negative normal fibre and `T` the tangent space of `E`, this is the
-differential of the endpoint map of the space of trajectories.
+/-- For $`A : P \to L \times N \times T`, the {lean}`T`-component of {lean}`A` on the kernel of its
+$`L \times N`-component $`(\operatorname{id} \times \operatorname{fst}) \circ A`. For the comparison
+map of a Morse–Bott trajectory ending on a critical submanifold $`E`, with {lean}`N` the negative
+normal fibre and {lean}`T` the tangent space of $`E`, this is the differential of the endpoint map
+of the space of trajectories.
 
-It is the map `ker ((id × fst) ∘ A) → ker (id × fst)` given by `A` (`LinearMap.kerCompToKer`),
-followed by the identification of `ker (id × fst) = 0 × ker fst = 0 × 0 × T` with `T`. -/
+It is the map
+$`\ker((\operatorname{id} \times \operatorname{fst}) \circ A) \to \ker(\operatorname{id} \times \operatorname{fst})`
+given by {lean}`A` ({name}`LinearMap.kerCompToKer`), followed by the identification of
+$`\ker(\operatorname{id} \times \operatorname{fst}) = 0 \times \ker \operatorname{fst} = 0 \times 0 \times T`
+with {lean}`T`. -/
 def endpointOfProdMapFst : ker ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T) ∘ₗ A) →ₗ[K] T :=
   (snd K N T ∘ₗ (ker (fst K N T)).subtype ∘ₗ
     (kerEquivKerIdProdMap L (fst K N T)).symm.toLinearMap) ∘ₗ A.kerCompToKer _
@@ -149,8 +170,8 @@ theorem endpointOfProdMapFst_apply
     A.endpointOfProdMapFst p = (A p).2.2 := by
   simp [endpointOfProdMapFst, -ker_fst]
 
-/-- A vector of the kernel of the `L × N`-component of `A` is sent by `A` to `(0, 0, τ p)`, where
-`τ` is the endpoint map. -/
+/-- A vector of the kernel of the $`L \times N`-component of {lean}`A` is sent by {lean}`A` to
+$`(0, 0, \tau p)`, where $`\tau` is the endpoint map. -/
 theorem apply_eq_endpointOfProdMapFst
     (p : ker ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T) ∘ₗ A)) :
     A p = (0, 0, A.endpointOfProdMapFst p) := by
@@ -161,8 +182,8 @@ theorem apply_eq_endpointOfProdMapFst
   · exact h.2
   · simp
 
-/-- The kernel of `A` is the kernel of the endpoint map: `0 → ker A → ker ((id × fst) ∘ A) → T`
-is exact. -/
+/-- The kernel of {lean}`A` is the kernel of the endpoint map:
+$`0 \to \ker A \to \ker((\operatorname{id} \times \operatorname{fst}) \circ A) \to T` is exact. -/
 theorem exact_inclusion_endpointOfProdMapFst :
     Function.Exact (Submodule.inclusion (ker_le_ker_comp A
       ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T)))) A.endpointOfProdMapFst := by
@@ -173,7 +194,7 @@ theorem exact_inclusion_endpointOfProdMapFst :
   exact (exact_inclusion_kerCompToKer A _).comp_injective _
     (h.comp (kerEquivKerIdProdMap L (fst K N T)).symm.injective) (by simp [-ker_fst])
 
-/-- If `A` is onto, so is its endpoint map. -/
+/-- If {lean}`A` is onto, so is its endpoint map. -/
 theorem surjective_endpointOfProdMapFst (hA : Function.Surjective A) :
     Function.Surjective A.endpointOfProdMapFst := by
   -- `kerCompToKer` is onto, and `(0, t)` lies in `ker fst` for every `t : T`.
@@ -182,15 +203,17 @@ theorem surjective_endpointOfProdMapFst (hA : Function.Surjective A) :
   exact (h.comp (kerEquivKerIdProdMap L (fst K N T)).symm.surjective).comp
     (surjective_kerCompToKer A _ hA)
 
-/-- If `A : P → L × N × T` is onto, so is its `L × N`-component `(id × fst) ∘ A`. -/
+/-- If $`A : P \to L \times N \times T` is onto, so is its $`L \times N`-component
+$`(\operatorname{id} \times \operatorname{fst}) \circ A`.
+-/
 theorem surjective_prodMap_fst_comp (hA : Function.Surjective A) :
     Function.Surjective ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T) ∘ₗ A) :=
   surjective_comp (surjective_prodMap Function.surjective_id fst_surjective) hA
 
 end Endpoint
 
-/-- If `A : P → L × N × T` is onto, the kernel of its `L × N`-component has dimension
-`dim (ker A) + dim T`. -/
+/-- If $`A : P \to L \times N \times T` is onto, the kernel of its $`L \times N`-component has
+dimension $`\dim(\ker A) + \dim T`. -/
 theorem finrank_ker_prodMap_fst_comp {K P L N T : Type*} [DivisionRing K] [AddCommGroup P]
     [Module K P]
     [AddCommGroup L] [Module K L] [AddCommGroup N] [Module K N] [AddCommGroup T] [Module K T]
@@ -200,8 +223,8 @@ theorem finrank_ker_prodMap_fst_comp {K P L N T : Type*} [DivisionRing K] [AddCo
   rw [finrank_ker_comp_of_surjective _ hA, ← (kerEquivKerIdProdMap L (fst K N T)).finrank_eq,
     ker_fst, ← range_inr, finrank_range_of_inj inr_injective]
 
-/-- If `A : P → L × N × T` is onto, `dim (ker A) = k` and `dim T = e`, the kernel of its
-`L × N`-component has dimension `k + e`. -/
+/-- If $`A : P \to L \times N \times T` is onto, $`\dim(\ker A) = k` and $`\dim T = e`, the kernel
+of its $`L \times N`-component has dimension $`k + e`. -/
 theorem finrank_ker_prodMap_fst_comp_eq {K P L N T : Type*} [DivisionRing K] [AddCommGroup P]
     [Module K P] [AddCommGroup L] [Module K L] [AddCommGroup N] [Module K N] [AddCommGroup T]
     [Module K T] [FiniteDimensional K P] (A : P →ₗ[K] L × N × T) (hA : Function.Surjective A)
@@ -209,8 +232,8 @@ theorem finrank_ker_prodMap_fst_comp_eq {K P L N T : Type*} [DivisionRing K] [Ad
     finrank K (ker ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T) ∘ₗ A)) = k + e := by
   rw [finrank_ker_prodMap_fst_comp A hA, hk, he]
 
-/-- If `A : P → L × N × T` is onto, `dim (ker A) = k`, `dim L = l`, `dim N = ν` and `dim T = e`,
-then `dim P = k + (l + (ν + e))`. -/
+/-- If $`A : P \to L \times N \times T` is onto, $`\dim(\ker A) = k`, $`\dim L = l`, $`\dim N = \nu`
+and $`\dim T = e`, then $`\dim P = k + (l + (\nu + e))`. -/
 theorem finrank_eq_of_surjective_prod_prod {K P L N T : Type*} [DivisionRing K]
     [AddCommGroup P] [Module K P] [AddCommGroup L] [Module K L] [AddCommGroup N] [Module K N]
     [AddCommGroup T] [Module K T] [FiniteDimensional K P] [FiniteDimensional K L]
@@ -221,8 +244,9 @@ theorem finrank_eq_of_surjective_prod_prod {K P L N T : Type*} [DivisionRing K]
   rw [(exact_subtype_ker_map A).finrank_eq_add (Submodule.injective_subtype _) hA, finrank_prod,
     finrank_prod, hk, hl, hν, he]
 
-/-- If `A : P → L × M` is onto and `ker g ≤ ker g'`, the kernel of `(id × g) ∘ A`, included in the
-kernel of `(id × g') ∘ A`, has dimension `dim (ker A) + dim (ker g)`. -/
+/-- If $`A : P \to L \times M` is onto and {lean}`ker g ≤ ker g'`, the kernel of
+$`(id \times g) \circ A`, included in the kernel of $`(id \times g') \circ A`, has dimension
+$`\dim(\ker A) + \dim(\ker g)`. -/
 theorem finrank_range_inclusion_ker_id_prodMap_comp_eq {K P L M N N' : Type*} [DivisionRing K]
     [AddCommGroup P] [Module K P] [AddCommGroup L] [Module K L] [AddCommGroup M] [Module K M]
     [AddCommGroup N] [Module K N] [AddCommGroup N'] [Module K N'] [FiniteDimensional K P]
@@ -232,8 +256,8 @@ theorem finrank_range_inclusion_ker_id_prodMap_comp_eq {K P L M N N' : Type*} [D
   rw [finrank_range_of_inj (Submodule.inclusion_injective _), finrank_ker_comp_of_surjective _ hA,
     ← (kerEquivKerIdProdMap L g).finrank_eq, hk, hm]
 
-/-- If `A : P → K × M` and `(f, g) : M → K × N` are onto, the kernel of `(id × g) ∘ A` has
-dimension `dim (ker A) + dim (ker (f, g)) + 1`. -/
+/-- If $`A : P \to K \times M` and $`(f, g) : M \to K \times N` are onto, the kernel of
+$`(id \times g) \circ A` has dimension $`\dim(\ker A) + \dim(\ker(f, g)) + 1`. -/
 theorem finrank_ker_id_prodMap_comp_eq_of_surjective_prod {K P M N : Type*} [DivisionRing K]
     [AddCommGroup P] [Module K P] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
     [FiniteDimensional K P] [FiniteDimensional K M] {A : P →ₗ[K] K × M}
@@ -249,8 +273,9 @@ section KerIdProdMapComp
 variable {K P L M N : Type*} [Ring K] [AddCommGroup P] [Module K P] [AddCommGroup L] [Module K L]
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
 
-/-- The sequence `0 → ker A → ker ((id × g) ∘ A) → ker g`, whose second map is given by `A`
-(`LinearMap.kerCompToKer`) followed by the identification `ker (id × g) ≃ ker g`, is exact. -/
+/-- The sequence $`0 \to \ker A \to \ker ((id \times g) \circ A) \to \ker g`, whose second map is
+given by {lean}`A` ({name}`LinearMap.kerCompToKer`) followed by the identification
+$`\ker (id \times g) \simeq \ker g`, is exact. -/
 theorem exact_inclusion_kerEquivKerIdProdMap_symm_comp_kerCompToKer (A : P →ₗ[K] L × M)
     (g : M →ₗ[K] N) :
     Function.Exact (Submodule.inclusion (ker_le_ker_comp A ((LinearMap.id : L →ₗ[K] L).prodMap g)))
@@ -258,7 +283,8 @@ theorem exact_inclusion_kerEquivKerIdProdMap_symm_comp_kerCompToKer (A : P →�
   (exact_inclusion_kerCompToKer A _).comp_injective (kerEquivKerIdProdMap L g).symm
     (kerEquivKerIdProdMap L g).symm.injective (map_zero _)
 
-/-- If `A : P → L × M` is onto, so is the map `ker ((id × g) ∘ A) → ker g` given by `A`. -/
+/-- If $`A : P \to L \times M` is onto, so is the map $`\ker ((id \times g) \circ A) \to \ker g`
+given by {lean}`A`. -/
 theorem surjective_kerEquivKerIdProdMap_symm_comp_kerCompToKer {A : P →ₗ[K] L × M}
     (g : M →ₗ[K] N) (hA : Function.Surjective A) :
     Function.Surjective ((kerEquivKerIdProdMap L g).symm.toLinearMap ∘ₗ
@@ -275,16 +301,17 @@ variable {K P L N T R : Type*} [Ring K] [AddCommGroup P] [Module K P] [AddCommGr
   [Module K L] [AddCommGroup N] [Module K N] [AddCommGroup T] [Module K T] [AddCommGroup R]
   [Module K R] {A : P →ₗ[K] L × N × T} {B : N × T →ₗ[K] R}
 
-/-- A pair `(m, w)` of the fibre product of the endpoint map `τ` and the projection `ker B → T`
-has `τ m = w_T`. -/
+/-- A pair $`(m, w)` of the fibre product of the endpoint map $`\tau` and the projection
+{lean}`ker B → T` has $`\tau m = w_T`. -/
 theorem endpointOfProdMapFst_eq_of_mem_ker_coprod
     {m : ker ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T) ∘ₗ A)} {w : ker B}
     (h : (m, w) ∈ ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype)))) :
     A.endpointOfProdMapFst m = (w : N × T).2 :=
   add_neg_eq_zero.1 (by simpa using mem_ker.1 h)
 
-/-- For a pair `(m, w)` of the fibre product of the endpoint map and the projection `ker B → T`,
-and a lift `σ` of `n ↦ (0, n, 0)` along `A`, `A` sends `m + σ w_N` to `(0, w)`. -/
+/-- For a pair $`(m, w)` of the fibre product of the endpoint map and the projection
+{lean}`ker B → T`, and a lift {lean}`σ` of $`n \mapsto (0, n, 0)` along {lean}`A`, {lean}`A` sends
+$`m + \sigma w_N` to $`(0, w)`. -/
 private theorem apply_add_of_mem_ker_coprod (σ : N →ₗ[K] P) (hσ : ∀ n, A (σ n) = (0, n, 0))
     {m : ker ((LinearMap.id : L →ₗ[K] L).prodMap (fst K N T) ∘ₗ A)} {w : ker B}
     (h : (m, w) ∈ ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype)))) :
@@ -292,8 +319,8 @@ private theorem apply_add_of_mem_ker_coprod (σ : N →ₗ[K] P) (hσ : ∀ n, A
   rw [map_add, apply_eq_endpointOfProdMapFst, hσ, endpointOfProdMapFst_eq_of_mem_ker_coprod h]
   simp
 
-/-- The map underlying `LinearMap.fiberProductEquivKerIdProdMapComp`: a pair `(m, w)` of the fibre
-product goes to `m + σ w_N`, where `w_N` is the `N`-component of `w`. -/
+/-- The map underlying {forward}`LinearMap.fiberProductEquivKerIdProdMapComp`: a pair $`(m, w)` of
+the fibre product goes to $`m + \sigma w_N`, where $`w_N` is the {lean}`N`-component of $`w`. -/
 private def fiberProductToKerIdProdMapComp (σ : N →ₗ[K] P) (hσ : ∀ n, A (σ n) = (0, n, 0)) :
     ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype))) →ₗ[K]
       ker ((LinearMap.id : L →ₗ[K] L).prodMap B ∘ₗ A) :=
@@ -307,7 +334,8 @@ private theorem coe_fiberProductToKerIdProdMapComp_apply (σ : N →ₗ[K] P)
     (z : ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype)))) :
     (fiberProductToKerIdProdMapComp σ hσ z : P) = (z.val.1 : P) + σ ((z.val.2 : N × T).1) := (rfl)
 
-/-- `A` sends the image of `(m, w)` under `fiberProductToKerIdProdMapComp` to `(0, w)`. -/
+/-- {lean}`A` sends the image of $`(m, w)` under {name}`fiberProductToKerIdProdMapComp` to
+$`(0, w)`. -/
 private theorem apply_coe_fiberProductToKerIdProdMapComp (σ : N →ₗ[K] P)
     (hσ : ∀ n, A (σ n) = (0, n, 0))
     (z : ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype)))) :
@@ -347,20 +375,21 @@ private theorem fiberProductToKerIdProdMapComp_surjective (σ : N →ₗ[K] P)
   rw [coe_fiberProductToKerIdProdMapComp_apply]
   simp
 
-/-- **The broken stratum as a hyperplane.** Let `M₁` be the kernel of the `L × N`-component of
-`A : P → L × N × T`, with endpoint map `τ : M₁ → T` (`LinearMap.endpointOfProdMapFst`), and let
-`σ : N → P` lift `n ↦ (0, n, 0)` along `A`. The fibre product `M₁ ×_T ker B` of `τ` and the
-projection `ker B → T` is isomorphic to the kernel of `(id × B) ∘ A` by `(m, w) ↦ m + σ w_N`, where
-`w_N` is the `N`-component of `w`: `A` sends `m + σ w_N` to `(0, w)`
-(`LinearMap.apply_coe_fiberProductEquivKerIdProdMapComp`). The isomorphism restricts to the
-identity of `ker A`, embedded in both sides
-(`LinearMap.coe_fiberProductEquivKerIdProdMapComp_fiberProductInlOfComp`).
+/-- *The broken stratum as a hyperplane.* Let $`M_1` be the kernel of the $`L \times N`-component of
+$`A : P \to L \times N \times T`, with endpoint map $`\tau : M_1 \to T`
+({name}`LinearMap.endpointOfProdMapFst`), and let $`\sigma : N \to P` lift $`n \mapsto (0, n, 0)`
+along {lean}`A`. The fibre product $`M_1 \times_T \ker B` of $`\tau` and the projection
+{lean}`ker B → T` is isomorphic to the kernel of $`(id \times B) \circ A` by
+$`(m, w) \mapsto m + \sigma w_N`, where $`w_N` is the {lean}`N`-component of $`w`: {lean}`A` sends
+$`m + \sigma w_N` to $`(0, w)` ({forward}`LinearMap.apply_coe_fiberProductEquivKerIdProdMapComp`).
+The isomorphism restricts to the identity of {lean}`ker A`, embedded in both sides
+({forward}`LinearMap.coe_fiberProductEquivKerIdProdMapComp_fiberProductInlOfComp`).
 
-For a broken Morse–Bott trajectory, with `L = K` the flow line, `N` and `T` the negative normal
-fibre and tangent space of the middle critical submanifold and `B = (B₁, B₂)` the comparison map of
-the second component, the fibre product is the tangent space of the broken stratum
-`𝓜(C, E) ×_E 𝓜(E, D)`, and the kernel of `(id × B) ∘ A` is the hyperplane of the limiting tangent
-space `ker ((id × B₂) ∘ A)` that it spans. -/
+For a broken Morse–Bott trajectory, with $`L = K` the flow line, {lean}`N` and {lean}`T` the
+negative normal fibre and tangent space of the middle critical submanifold and $`B = (B_1, B_2)` the
+comparison map of the second component, the fibre product is the tangent space of the broken stratum
+$`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)`, and the kernel of $`(id \times B) \circ A` is the
+hyperplane of the limiting tangent space $`\ker ((id \times B_2) \circ A)` that it spans. -/
 noncomputable def fiberProductEquivKerIdProdMapComp (σ : N →ₗ[K] P)
     (hσ : ∀ n, A (σ n) = (0, n, 0)) :
     ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype))) ≃ₗ[K]
@@ -369,22 +398,22 @@ noncomputable def fiberProductEquivKerIdProdMapComp (σ : N →ₗ[K] P)
     ⟨fiberProductToKerIdProdMapComp_injective σ hσ,
       fiberProductToKerIdProdMapComp_surjective σ hσ⟩
 
-/-- `LinearMap.fiberProductEquivKerIdProdMapComp` sends `(m, w)` to `m + σ w_N`. -/
+/-- {name}`LinearMap.fiberProductEquivKerIdProdMapComp` sends $`(m, w)` to $`m + \sigma w_N`. -/
 theorem coe_fiberProductEquivKerIdProdMapComp_apply (σ : N →ₗ[K] P) (hσ : ∀ n, A (σ n) = (0, n, 0))
     (z : ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype)))) :
     (fiberProductEquivKerIdProdMapComp σ hσ z : P) = (z.val.1 : P) + σ ((z.val.2 : N × T).1) :=
   (rfl)
 
-/-- `A` sends the image of `(m, w)` under `LinearMap.fiberProductEquivKerIdProdMapComp` to
-`(0, w)`. -/
+/-- {lean}`A` sends the image of $`(m, w)` under {name}`LinearMap.fiberProductEquivKerIdProdMapComp`
+to $`(0, w)`. -/
 @[simp]
 theorem apply_coe_fiberProductEquivKerIdProdMapComp (σ : N →ₗ[K] P) (hσ : ∀ n, A (σ n) = (0, n, 0))
     (z : ker (A.endpointOfProdMapFst.coprod (-(snd K N T ∘ₗ (ker B).subtype)))) :
     A (fiberProductEquivKerIdProdMapComp σ hσ z) = (0, (z.val.2 : N × T)) :=
   apply_coe_fiberProductToKerIdProdMapComp σ hσ z
 
-/-- `LinearMap.fiberProductEquivKerIdProdMapComp` restricts to the identity of `ker A`, embedded in
-the fibre product as the pairs `(x, 0)`. -/
+/-- {name}`LinearMap.fiberProductEquivKerIdProdMapComp` restricts to the identity of {lean}`ker A`,
+embedded in the fibre product as the pairs $`(x, 0)`. -/
 @[simp]
 theorem coe_fiberProductEquivKerIdProdMapComp_fiberProductInlOfComp (σ : N →ₗ[K] P)
     (hσ : ∀ n, A (σ n) = (0, n, 0)) (x : ker A) :
@@ -392,8 +421,8 @@ theorem coe_fiberProductEquivKerIdProdMapComp_fiberProductInlOfComp (σ : N →�
       (exact_inclusion_endpointOfProdMapFst A).linearMap_comp_eq_zero x) : P) = x := by
   simp [coe_fiberProductEquivKerIdProdMapComp_apply]
 
-/-- The inverse of `LinearMap.fiberProductEquivKerIdProdMapComp` sends `x` to a pair whose
-`ker B`-component is the `N × T`-component of `A x`. -/
+/-- The inverse of {name}`LinearMap.fiberProductEquivKerIdProdMapComp` sends {lean}`x` to a pair
+whose {lean}`ker B`-component is the $`N \times T`-component of {lean}`A x`. -/
 @[simp]
 theorem coe_fiberProductEquivKerIdProdMapComp_symm_apply_snd (σ : N →ₗ[K] P)
     (hσ : ∀ n, A (σ n) = (0, n, 0)) (x : ker ((LinearMap.id : L →ₗ[K] L).prodMap B ∘ₗ A)) :
@@ -401,8 +430,9 @@ theorem coe_fiberProductEquivKerIdProdMapComp_symm_apply_snd (σ : N →ₗ[K] P
   conv_rhs => rw [← (fiberProductEquivKerIdProdMapComp σ hσ).apply_symm_apply x,
     apply_coe_fiberProductEquivKerIdProdMapComp]
 
-/-- The inverse of `LinearMap.fiberProductEquivKerIdProdMapComp` sends `x` to a pair whose
-`M₁`-component is `x - σ w_N`, where `w_N` is the `N`-component of `A x`. -/
+/-- The inverse of {name}`LinearMap.fiberProductEquivKerIdProdMapComp` sends {lean}`x` to a pair
+whose $`M_1`-component is $`x - \sigma w_N`, where $`w_N` is the {lean}`N`-component of {lean}`A x`.
+-/
 @[simp]
 theorem coe_fiberProductEquivKerIdProdMapComp_symm_apply_fst (σ : N →ₗ[K] P)
     (hσ : ∀ n, A (σ n) = (0, n, 0)) (x : ker ((LinearMap.id : L →ₗ[K] L).prodMap B ∘ₗ A)) :
@@ -426,12 +456,14 @@ variable {K P L N T : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [FiniteDimensional K N] [FiniteDimensional K T]
   {A : P →ₗ[K] L × N × T} {k l ν e : ℕ}
 
-/-- **Orienting the fibre of the endpoint map.** Let `A : P → L × N × T` be onto, with kernel of
-its `L × N`-component `M = ker ((id × fst) ∘ A)` and endpoint map `τ : M → T`, whose kernel is
-`ker A`. Orient `M` from `ker A` and `T` through `0 → ker A → M → T → 0`, and then `P` from `M`
-and `[L][N]`, subspace first. This is `(-1) ^ (dim T · (dim L + dim N))` times `P` oriented from
-`ker A` and `[L][N][T]` directly: the two orders `[ker A][T][L][N]` and `[ker A][L][N][T]` differ
-by moving `T` past `L × N`. -/
+/-- *Orienting the fibre of the endpoint map.* Let $`A : P \to L \times N \times T` be onto, with
+kernel of its $`L \times N`-component
+$`M = \ker((\operatorname{id} \times \operatorname{fst}) \circ A)` and endpoint map
+$`\tau : M \to T`, whose kernel is {lean}`ker A`. Orient $`M` from {lean}`ker A` and {lean}`T`
+through $`0 \to \ker A \to M \to T \to 0`, and then {lean}`P` from $`M` and $`[L][N]`, subspace
+first. This is $`(-1)^{\dim T \cdot (\dim L + \dim N)}` times {lean}`P` oriented from {lean}`ker A`
+and $`[L][N][T]` directly: the two orders $`[\ker A][T][L][N]` and $`[\ker A][L][N][T]` differ by
+moving {lean}`T` past $`L \times N`. -/
 theorem shortExact_ker_prodMap_fst_shortExact_endpointOfProdMapFst (hA : Function.Surjective A)
     (o : Orientation K (ker A) (Fin k)) (oL : Orientation K L (Fin l))
     (oN : Orientation K N (Fin ν)) (oT : Orientation K T (Fin e)) (hk : finrank K (ker A) = k)
@@ -495,21 +527,23 @@ variable {K P N T Q : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [FiniteDimensional K T] [FiniteDimensional K Q]
   {A : P →ₗ[K] K × N × T} {B₁ : N × T →ₗ[K] K} {B₂ : N × T →ₗ[K] Q} {k m₂ ν e c : ℕ}
 
-/-- **The orientation at a broken Morse–Bott trajectory.** Let `A : P → K × N × T` and
-`B = (B₁, B₂) : N × T → K × Q` be onto, and `P`, `N`, `T`, `Q` oriented. Orient
-`M₁ = ker ((id × fst) ∘ A)` by `[P] = [M₁][K][N]`, the fibre `ker A` of its endpoint map
-`τ : M₁ → T` by `[M₁] = [ker A][T]`, `M₂ = ker B` by `[N][T] = [M₂][K][Q]`, and the kernel of
-`G = (id × B₂) ∘ A` by `[P] = [ker G][K][Q]`, all subspace first. Then the orientation of `ker G`
-is `(-1) ^ (dim M₂ + 1 + dim T · (1 + dim N))` times the one built from `ker A` and
-`ker (id × B₂)`, which is `ker B₂` in the second factor oriented as `[M₂][K]` through
-`0 → M₂ → ker B₂ → K → 0` with quotient map `B₁`.
+/-- *The orientation at a broken Morse–Bott trajectory.* Let $`A : P \to K \times N \times T` and
+$`B = (B_1, B_2) : N \times T \to K \times Q` be onto, and {lean}`P`, {lean}`N`, {lean}`T`,
+{lean}`Q` oriented. Orient $`M_1 = \ker((\operatorname{id} \times \operatorname{fst}) \circ A)` by
+$`[P] = [M_1][K][N]`, the fibre {lean}`ker A` of its endpoint map $`\tau : M_1 \to T` by
+$`[M_1] = [\ker A][T]`, $`M_2 = \ker B` by $`[N][T] = [M_2][K][Q]`, and the kernel of
+$`G = (id \times B_2) \circ A` by $`[P] = [\ker G][K][Q]`, all subspace first. Then the orientation
+of $`\ker G` is $`(-1)^{\dim M_2 + 1 + \dim T \cdot (1 + \dim N)}` times the one built from
+{lean}`ker A` and $`\ker (id \times B_2)`, which is {lean}`ker B₂` in the second factor oriented as
+$`[M_2][K]` through $`0 \to M_2 \to \ker B_2 \to K \to 0` with quotient map {lean}`B₁`.
 
-For a broken Morse–Bott trajectory through a critical submanifold `E`, `P` is the tangent space
-`ν⁻_C × TC` of the unstable manifold of `C`, `A` the comparison map of the first component, with
-values in the flow line, the negative normal fibre `N = ν⁻_E` and the tangent space `T = TE`, and
-`B` the comparison map of the second component on `ν⁻_E × TE`. Then `M₁` and `M₂` are the tangent
-spaces of `𝓜(C, E)` and `𝓜(E, D)`, and `ker G` is the limit of the tangent spaces of `𝓜(C, D)`
-along trajectories breaking at `E`. -/
+For a broken Morse–Bott trajectory through a critical submanifold $`E`, {lean}`P` is the tangent
+space $`\nu^-_C \times TC` of the unstable manifold of $`C`, {lean}`A` the comparison map of the
+first component, with values in the flow line, the negative normal fibre $`N = \nu^-_E` and the
+tangent space $`T = TE`, and $`B` the comparison map of the second component on
+$`\nu^-_E \times TE`. Then $`M_1` and $`M_2` are the tangent spaces of $`\mathcal{M}(C, E)` and
+$`\mathcal{M}(E, D)`, and $`\ker G` is the limit of the tangent spaces of $`\mathcal{M}(C, D)` along
+trajectories breaking at $`E`. -/
 theorem shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst
     (hA : Function.Surjective A) (hB : Function.Surjective (B₁.prod B₂))
     (op : Orientation K P (Fin (k + (1 + (m₂ + (1 + c))))))
@@ -575,14 +609,15 @@ theorem shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMap
   simp
 
 omit [FiniteDimensional K Q] in
-/-- **The broken stratum as a fibre product.** In the setting of
-`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`, let
-`M₁` be oriented by `[P] = [M₁][K][N]` and `M₂` by `[N][T] = [M₂][K][Q]`. The fibre product
-`M₁ ×_T M₂` of the endpoint map `τ : M₁ → T` and the source map `M₂ → T`, oriented by the fibre
-product convention `[M₁][M₂] = (-1) ^ (dim M₂ · dim T) [M₁ ×_T M₂][T]`, is the subspace-first
-orientation `[ker A][M₂]` of `0 → ker A → M₁ ×_T M₂ → M₂ → 0`, with `ker A` oriented as the fibre
-of `τ`. For a broken Morse–Bott trajectory this is the orientation of the broken stratum
-`𝓜(C, E) ×_E 𝓜(E, D)`. -/
+/-- *The broken stratum as a fibre product.* In the setting of
+{name}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`, let
+$`M_1` be oriented by $`[P] = [M_1][K][N]` and $`M_2` by $`[N][T] = [M_2][K][Q]`. The fibre product
+$`M_1 \times_T M_2` of the endpoint map $`\tau : M_1 \to T` and the source map $`M_2 \to T`,
+oriented by the fibre product convention
+$`[M_1][M_2] = (-1)^{\dim M_2 \cdot \dim T} [M_1 \times_T M_2][T]`, is the subspace-first
+orientation $`[\ker A][M_2]` of $`0 \to \ker A \to M_1 \times_T M_2 \to M_2 \to 0`, with
+{lean}`ker A` oriented as the fibre of $`\tau`. For a broken Morse–Bott trajectory this is the
+orientation of the broken stratum $`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)`. -/
 theorem fiberProduct_endpointOfProdMapFst_snd_eq_shortExact (hA : Function.Surjective A)
     (oM₁ : Orientation K (ker ((LinearMap.id : K →ₗ[K] K).prodMap (fst K N T) ∘ₗ A))
       (Fin (k + e)))
@@ -612,11 +647,12 @@ theorem fiberProduct_endpointOfProdMapFst_snd_eq_shortExact (hA : Function.Surje
   rw [fiberProduct_shortExact_eq_shortExact]
 
 omit [FiniteDimensional K Q] in
-/-- The hyperplane `H = ker ((id × B) ∘ A)`, `B = (B₁, B₂)`, of `ker G`, `G = (id × B₂) ∘ A`,
-oriented by an outward vector `v` (`B₁ (A v)_{N × T} < 0`) from the subspace-first orientation
-`[ker A][ker B₂]` of `0 → ker A → ker G → ker B₂ → 0`, with `ker B₂` oriented as `[M₂][K]`,
-`M₂ = ker B`: it is `(-1) ^ (dim ker A + dim M₂ + 1)` times the subspace-first orientation
-`[ker A][M₂]` of `0 → ker A → H → M₂ → 0`. -/
+/-- The hyperplane $`H = \ker ((id \times B) \circ A)`, $`B = (B_1, B_2)`, of $`\ker G`,
+$`G = (id \times B_2) \circ A`, oriented by an outward vector {lean}`v`
+($`B_1 (A v)_{N \times T} < 0`) from the subspace-first orientation $`[\ker A][\ker B_2]` of
+$`0 \to \ker A \to \ker G \to \ker B_2 \to 0`, with {lean}`ker B₂` oriented as $`[M_2][K]`,
+$`M_2 = \ker B`: it is $`(-1)^{\dim \ker A + \dim M_2 + 1}` times the subspace-first orientation
+$`[\ker A][M_2]` of $`0 \to \ker A \to H \to M_2 \to 0`. -/
 private theorem transverse_shortExact_kerCompToKer_prodMap (hA : Function.Surjective A)
     (hB : Function.Surjective (B₁.prod B₂)) (oU : Orientation K (ker A) (Fin k))
     (oM₂ : Orientation K (ker (B₁.prod B₂)) (Fin m₂)) (hk : finrank K (ker A) = k)
@@ -689,15 +725,16 @@ private theorem transverse_shortExact_kerCompToKer_prodMap (hA : Function.Surjec
     _ hk hW hm₂ hWι _ _ hoW, shortExact_units_smul_right, Orientation.map_units_smul, smul_smul,
     ← pow_add]
 
-/-- **The outward-first orientation of the broken hyperplane.** In the setting of
-`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`, let
-`H = ker ((id × B) ∘ A)`, `B = (B₁, B₂)`: the hyperplane of `ker G`, `G = (id × B₂) ∘ A`, on which
-`B₁` vanishes, which sits in the short exact sequence `0 → ker A → H → ker B → 0`. For a vector
-`v ∈ ker G` with `B₁ (A v)_{N × T} < 0`, the orientation of `H` induced by the orientation
-`[P] = [ker G][K][Q]` of `ker G` and the outward vector `v` is
-`(-1) ^ (dim ker A + dim T + dim T · dim N)` times the subspace-first orientation `[ker A][M₂]`
-of that sequence, with `ker A` oriented as the fibre of the endpoint map and `M₂ = ker B` by
-`[N][T] = [M₂][K][Q]`. -/
+/-- *The outward-first orientation of the broken hyperplane.* In the setting of
+{name}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`, let
+$`H = \ker ((id \times B) \circ A)`, $`B = (B_1, B_2)`: the hyperplane of $`\ker G`,
+$`G = (id \times B_2) \circ A`, on which {lean}`B₁` vanishes, which sits in the short exact sequence
+$`0 \to \ker A \to H \to \ker B \to 0`. For a vector $`v \in \ker G` with
+$`B_1 (A v)_{N \times T} < 0`, the orientation of $`H` induced by the orientation
+$`[P] = [\ker G][K][Q]` of $`\ker G` and the outward vector {lean}`v` is
+$`(-1)^{\dim \ker A + \dim T + \dim T \cdot \dim N}` times the subspace-first orientation
+$`[\ker A][M_2]` of that sequence, with {lean}`ker A` oriented as the fibre of the endpoint map and
+$`M_2 = \ker B` by $`[N][T] = [M_2][K][Q]`. -/
 theorem transverse_shortExactLeft_ker_prodMap_comp_eq_shortExact (hA : Function.Surjective A)
     (hB : Function.Surjective (B₁.prod B₂))
     (op : Orientation K P (Fin (k + (1 + (m₂ + (1 + c))))))
@@ -746,25 +783,28 @@ theorem transverse_shortExactLeft_ker_prodMap_comp_eq_shortExact (hA : Function.
       2 * (m₂ + 1) + (k + e + e * ν) by ring]
   simp [pow_add, pow_mul]
 
-/-- **The sign of the outward-first broken face.** In the setting of
-`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`, let
-`φ : M₁ ×_T M₂ ≃ H` identify the fibre product of the endpoint map `τ : M₁ → T` and the source map
-`M₂ → T` with the hyperplane `H = ker ((id × B) ∘ A)` of `ker G`, `G = (id × B₂) ∘ A`, compatibly
-with the two extensions of `M₂` by `ker A`: `φ (x, 0) = x` for `x ∈ ker A`, and `A (φ z)` has
-`N × T`-component the `M₂`-component of `z`. Such an identification exists
-(`LinearMap.fiberProductEquivKerIdProdMapComp`). For `v ∈ ker G` with `B₁ (A v)_{N × T} < 0`, the
-orientation of `H` induced by `[P] = [ker G][K][Q]` and the vector `v` is `(-1) ^ (m_CE + e λ_E)`
-times the image under `φ` of the fibre product orientation of `M₁ ×_T M₂`, where
-`m_CE = dim M₁ = dim ker A + dim T`, `e = dim T` and `λ_E = dim N`.
+/-- *The sign of the outward-first broken face.* In the setting of
+{name}`Orientation.shortExactLeft_ker_prodMap_comp_ker_prod_eq_shortExact_endpointOfProdMapFst`, let
+$`\varphi : M_1 \times_T M_2 \simeq H` identify the fibre product of the endpoint map
+$`\tau : M_1 \to T` and the source map $`M_2 \to T` with the hyperplane
+$`H = \ker ((id \times B) \circ A)` of $`\ker G`, $`G = (id \times B_2) \circ A`, compatibly with
+the two extensions of $`M_2` by {lean}`ker A`: $`\varphi (x, 0) = x` for $`x \in \ker A`, and
+$`A(\varphi(z))` has $`N \times T`-component the $`M_2`-component of $`z`. Such an identification
+exists ({name}`LinearMap.fiberProductEquivKerIdProdMapComp`). For $`v \in \ker G` with
+$`B_1 (A v)_{N \times T} < 0`, the orientation of $`H` induced by $`[P] = [\ker G][K][Q]` and the
+vector {lean}`v` is $`(-1)^{m_{CE} + e \lambda_E}` times the image under {lean}`φ` of the fibre
+product orientation of $`M_1 \times_T M_2`, where $`m_{CE} = \dim M_1 = \dim \ker A + \dim T`,
+$`e = \dim T` and $`\lambda_E = \dim N`.
 
-For a broken Morse–Bott trajectory through `E`, with the flow line `K` oriented by the flow
-(through the coordinate `-df`), the outward direction is `-w₀`, which a vector `v` with
-`B₁ (A v)_{N × T} < 0` represents modulo `H`. Conditionally on the comparison of the outward
-direction with the lift of the gluing vector and on the collar charts identifying `H` with the
+For a broken Morse–Bott trajectory through $`E`, with the flow line {lean}`K` oriented by the flow
+(through the coordinate $`-df`), the outward direction is $`-w_0`, which a vector {lean}`v` with
+$`B_1 (A v)_{N \times T} < 0` represents modulo $`H`. Conditionally on the comparison of the outward
+direction with the lift of the gluing vector and on the collar charts identifying $`H` with the
 tangent space of the broken stratum, neither of which is formalized here, this is the sign
-`(-1) ^ (m_CE + e λ_E)` of the face `𝓜(C, E) ×_E 𝓜(E, D)` in the outward-first boundary
-orientation of the compactified trajectory space, the outward-first summand of
-`TauCeti.bottBrokenFaceExponent`. -/
+$`(-1)^{m_{CE} + e \lambda_E}` of the face $`\mathcal{M}(C, E) \times_E \mathcal{M}(E, D)` in the
+outward-first boundary orientation of the compactified trajectory space, the outward-first summand
+of {name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Complex")}`TauCeti.bottBrokenFaceExponent`.
+-/
 theorem transverse_shortExactLeft_ker_prodMap_comp_eq_map_fiberProduct
     (hA : Function.Surjective A) (hB : Function.Surjective (B₁.prod B₂))
     (op : Orientation K P (Fin (k + (1 + (m₂ + (1 + c))))))

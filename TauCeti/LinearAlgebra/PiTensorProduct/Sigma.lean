@@ -10,18 +10,21 @@ import TauCeti.LinearAlgebra.PiTensorProduct.Option
 import Mathlib.Data.Fintype.Option
 import Mathlib.LinearAlgebra.TensorProduct.Map
 
+set_option doc.verso true
+
 /-!
 # Regrouping tensor products over a dependent sum
 
 A tensor product of a family of modules indexed by a finite disjoint union can be regrouped as an
-outer tensor product whose factors are the tensor products over the individual fibres.  The
-fibres themselves need not be finite, and the modules may vary over the dependent sum.  The
-constant case is `PiTensorProduct.prodEquiv`, which is derived from this equivalence.
+outer tensor product whose factors are the tensor products over the individual fibres. The fibres
+themselves need not be finite, and the modules may vary over the dependent sum. The constant case is
+{name (scope := "TauCeti.LinearAlgebra.PiTensorProduct.Assoc")}`PiTensorProduct.prodEquiv`, which is
+derived from this equivalence.
 
 The equivalence is characterized on tensors of pure tensors, and is compatible with factorwise
 linear maps.  Its first application is the double-coset decomposition of tensor induction, where
-the outer indices are double cosets and the fibre over a representative `s` is
-`K ⧸ (K ⊓ sHs⁻¹)`.
+the outer indices are double cosets and the fibre over a representative $`s` is
+$`K / (K \sqcap sHs^{-1})`.
 -/
 
 public section

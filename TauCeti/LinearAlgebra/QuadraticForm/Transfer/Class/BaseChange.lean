@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Class
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of Scharlau transfer on regular-form classes
 
 For a pushout square of fields, scalar extension commutes with transfer on regular-form classes.
-The extended functional is Mathlib's `IsBaseChange.toDual` applied to the pushout map. Its
+The extended functional is Mathlib's {name}`IsBaseChange.toDual` applied to the pushout map. Its
 nonzeroness follows from faithfulness of field extension, so no separability hypothesis is needed.
 
 The pushout hypothesis says that the tensor product of the two extensions is itself the given
@@ -21,8 +23,8 @@ field. This result does not treat a split tensor algebra as a field.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -39,10 +41,10 @@ variable {K L E F : Type*} [Field K] [Field L] [Field E] [Field F]
   [FiniteDimensional K L]
   [Invertible (2 : K)] [Invertible (2 : E)] [iL : Invertible (2 : L)]
 
-/-- **Base change of Scharlau transfer on regular-form classes.** Transfer along the canonical
-extended functional commutes with scalar extension across a pushout square of fields.
-The instance of invertibility in `L` is a parameter because scalar extension of `x` uses the
-caller's instance. -/
+/-- *Base change of Scharlau transfer on regular-form classes.* Transfer along the canonical
+extended functional commutes with scalar extension across a pushout square of fields. The instance
+of invertibility in {lean}`L` is a parameter because scalar extension of {lean}`x` uses the caller's
+instance. -/
 @[simp]
 theorem RegularFormClass.scharlauTransfer_baseChange
     (s : L →ₗ[K] K) (hs : s ≠ 0) (x : RegularFormClass L) :

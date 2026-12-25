@@ -7,29 +7,35 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect pairings of products
 
-Multiplication pairs a commutative semiring `R` perfectly with itself, and the orthogonal sum of
-two perfect pairings `p : M × N → R` and `q : M' × N' → R`,
+Multiplication pairs a commutative semiring $`R` perfectly with itself, and the orthogonal sum of
+two perfect pairings $`p : M \times N \to R` and $`q : M' \times N' \to R`,
 
-```text
+```
 ⟨(x, x'), (y, y')⟩ = p x y + q x' y',
 ```
 
-is a perfect pairing of `M × M'` with `N × N'`. Curried, the sum is the product of the two
-identifications `M ≃ Dual R N` and `M' ≃ Dual R N'` followed by the identification
-`Module.dualProdDualEquivDual` of a product of duals with the dual of the product.
+is a perfect pairing of $`M \times M'` with $`N \times N'`. Curried, the sum is the product of the
+two identifications $`M \simeq \operatorname{Dual}(R, N)` and
+$`M' \simeq \operatorname{Dual}(R, N')` followed by the identification
+{name}`Module.dualProdDualEquivDual` of a product of duals with the dual of the product.
 
 ## Main declarations
 
-* `LinearMap.IsPerfPair.mul`: multiplication is a perfect pairing of `R` with itself.
-* `LinearMap.compl₁₂_fst_add_compl₁₂_snd_eq_dualProdDualEquivDual_comp_prodMap`: the curried
-  orthogonal sum is the product of the two pairings followed by `Module.dualProdDualEquivDual`.
-* `LinearMap.flip_compl₁₂_fst_add_compl₁₂_snd`: flipping the orthogonal sum flips each summand.
-* `LinearMap.IsPerfPair.compl₁₂_fst_add_compl₁₂_snd`: the orthogonal sum of two perfect pairings
-  is a perfect pairing.
+* {forward}`LinearMap.IsPerfPair.mul`: multiplication is a perfect pairing of $`R` with itself.
+* {forward}`LinearMap.compl₁₂_fst_add_compl₁₂_snd_eq_dualProdDualEquivDual_comp_prodMap`: the
+  curried orthogonal sum is the product of the two pairings followed by
+  {name}`Module.dualProdDualEquivDual`.
+* {forward}`LinearMap.flip_compl₁₂_fst_add_compl₁₂_snd`: flipping the orthogonal sum flips each
+  summand.
+* {forward}`LinearMap.IsPerfPair.compl₁₂_fst_add_compl₁₂_snd`: the orthogonal sum of two perfect
+  pairings is a perfect pairing.
 -/
 
 public section

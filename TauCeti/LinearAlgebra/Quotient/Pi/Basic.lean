@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Quotient.Defs
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of quotients in product coordinates
 
 When a surjective linear map onto a finite product identifies a submodule with the preimage of
 componentwise submodules, the dimension of its quotient is the sum of the component quotient
-dimensions. `TauCeti.finrank_quotient_eq_sum_of_surjective_pi` applies over rings with the
+dimensions. {forward}`TauCeti.finrank_quotient_eq_sum_of_surjective_pi` applies over rings with the
 strong rank condition,
 assuming the component quotients are finite free modules. In particular, it applies over
 division rings without requiring commutativity or finiteness of the original modules.

@@ -8,22 +8,26 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Hom
 public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Basic
 import TauCeti.LinearAlgebra.RootSystem.HomInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the root-span projection under morphisms
 
 This file records that morphisms and automorphisms of balanced root pairings commute with
-`RootPairing.rootSpanProj`.
+{name}`RootPairing.rootSpanProj`.
 
 ## Main results
 
-* `RootPairing.Hom.coe_rootSpanProj_weightMap` and `RootPairing.coe_rootSpanProj_smul`:
-  morphisms and automorphisms of balanced root pairings commute with `rootSpanProj`.
+* {forward}`RootPairing.Hom.coe_rootSpanProj_weightMap` and
+  {forward}`RootPairing.coe_rootSpanProj_smul`: morphisms and automorphisms of balanced root
+  pairings commute with {name (full := RootPairing.rootSpanProj)}`rootSpanProj`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §1.
 -/
 
 public section
@@ -37,7 +41,7 @@ variable {ι ι₂ R M N M₂ N₂ : Type*} [CommRing R]
   [AddCommGroup M₂] [Module R M₂] [AddCommGroup N₂] [Module R N₂]
   {P : RootPairing ι R M N} {Q : RootPairing ι₂ R M₂ N₂}
 
-/-- **Morphisms of balanced root pairings commute with `rootSpanProj`.** -/
+/-- *Morphisms of balanced root pairings commute with {name}`rootSpanProj`.* -/
 theorem Hom.coe_rootSpanProj_weightMap [P.IsBalanced] [Q.IsBalanced] (f : P.Hom Q) (x : M) :
     (Q.rootSpanProj (f.weightMap x) : M₂) = f.weightMap (P.rootSpanProj x : M) := by
   refine congrArg Subtype.val ((Q.rootSpanProj_eq_iff (y :=
@@ -49,7 +53,7 @@ theorem Hom.coe_rootSpanProj_weightMap [P.IsBalanced] [Q.IsBalanced] (f : P.Hom 
   rw [f.coroot'_weightMap]
   exact mem_corootKer.mp (P.sub_coe_rootSpanProj_mem_corootKer x) i
 
-/-- Automorphisms of a balanced root pairing commute with `rootSpanProj`. -/
+/-- Automorphisms of a balanced root pairing commute with {name}`rootSpanProj`. -/
 @[simp]
 theorem coe_rootSpanProj_smul [P.IsBalanced] (g : P.Aut) (x : M) :
     (P.rootSpanProj (g • x) : M) = g • (P.rootSpanProj x : M) :=

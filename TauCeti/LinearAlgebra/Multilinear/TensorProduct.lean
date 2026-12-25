@@ -12,50 +12,62 @@ import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.LinearAlgebra.TensorProduct.Map
 import TauCeti.LinearAlgebra.Multilinear.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear maps of tensor product arguments
 
-For multilinear maps `μ : Aⁿ → P` and `ν : Bⁿ → Q`, there is a unique multilinear map
-`(A ⊗ B)ⁿ → P ⊗ Q` sending `(a₁ ⊗ b₁, …, aₙ ⊗ bₙ)` to `μ (a₁, …, aₙ) ⊗ ν (b₁, …, bₙ)`
-(`MultilinearMap.tensorMap`, `MultilinearMap.tensorMap_apply_tmul`). It is constructed by
-induction on `n`, separating the first argument with `MultilinearMap.curryLeft`: a linear map out
-of `A ⊗ B` is determined by a bilinear map on `A × B`. The construction is bilinear in `μ` and
-`ν` (`MultilinearMap.tensorMapₗ`).
+For multilinear maps $`\mu : A^n \to P` and $`\nu : B^n \to Q`, there is a unique multilinear map
+$`(A \otimes B)^n \to P \otimes Q` sending $`(a_1 \otimes b_1, \ldots, a_n \otimes b_n)` to
+$`\mu (a_1, \ldots, a_n) \otimes \nu (b_1, \ldots, b_n)` ({forward}`MultilinearMap.tensorMap`,
+{forward}`MultilinearMap.tensorMap_apply_tmul`). It is constructed by induction on $`n`, separating
+the first argument with {name}`MultilinearMap.curryLeft`: a linear map out of $`A \otimes B` is
+determined by a bilinear map on $`A \times B`. The construction is bilinear in $`\mu` and $`\nu`
+({forward}`MultilinearMap.tensorMapₗ`).
 
-Uniqueness is the statement that a multilinear map whose arguments lie in `A ⊗ B` is determined
-by its values when every argument is a pure tensor (`MultilinearMap.ext_tmul`), since the pure
-tensors span `A ⊗ B`. This reduces identities between multilinear expressions in tensor product
-arguments to the case of pure tensors, also after applying linear maps to the values, for instance
-reading off a single entry of a matrix-valued map (`MultilinearMap.map_apply_eq_map_apply_of_tmul`).
+Uniqueness is the statement that a multilinear map whose arguments lie in $`A \otimes B` is
+determined by its values when every argument is a pure tensor ({forward}`MultilinearMap.ext_tmul`),
+since the pure tensors span $`A \otimes B`. This reduces identities between multilinear expressions
+in tensor product arguments to the case of pure tensors, also after applying linear maps to the
+values, for instance reading off a single entry of a matrix-valued map
+({forward}`MultilinearMap.map_apply_eq_map_apply_of_tmul`).
 
 ## Main definitions
 
-* `MultilinearMap.tensorMapₗ`: the bilinear map `(μ, ν) ↦ ((aᵢ ⊗ bᵢ)ᵢ ↦ μ a ⊗ ν b)`.
-* `MultilinearMap.tensorMap`: its value at `μ` and `ν`.
-* `MultilinearMap.lTensorMul`: the extension `B ⊗ −` of a multilinear map with values in linear
-  maps.
+* {forward}`MultilinearMap.tensorMapₗ`: the bilinear map
+  $`(\mu, \nu) \mapsto ((a_i \otimes b_i)_i \mapsto \mu a \otimes \nu b)`.
+* {forward}`MultilinearMap.tensorMap`: its value at $`\mu` and $`\nu`.
+* {forward}`MultilinearMap.lTensorMul`: the extension $`B \otimes -` of a multilinear map with
+  values in linear maps.
 
 ## Main results
 
-* `MultilinearMap.tensorMap_apply_tmul`: the value of `tensorMap μ ν` on pure tensors.
-* `MultilinearMap.lTensorMul_tmul_tmul`: the value of `F.lTensorMul B` on pure tensors.
-* `MultilinearMap.tensorMap_apply_eq_zero`: `tensorMap μ ν` vanishes when one of its arguments is
-  a pure tensor `u ⊗ v` such that `μ` vanishes whenever the same argument is `u`.
-* `MultilinearMap.ext_tmul`: multilinear maps of tensor product arguments agreeing on pure tensors
-  are equal.
-* `MultilinearMap.map_apply_eq_map_apply_of_tmul`: `φ ∘ f` and `ψ ∘ g` agree everywhere once they
-  agree on pure tensors.
+* {forward}`MultilinearMap.tensorMap_apply_tmul`: the value of $`\operatorname{tensorMap}(\mu, \nu)`
+  on pure tensors.
+* {forward}`MultilinearMap.lTensorMul_tmul_tmul`: the value of $`\operatorname{lTensorMul}(F, B)` on
+  pure tensors.
+* {forward}`MultilinearMap.tensorMap_apply_eq_zero`: $`\operatorname{tensorMap}(\mu, \nu)` vanishes
+  when one of its arguments is a pure tensor $`u \otimes v` such that $`\mu` vanishes whenever the
+  same argument is $`u`.
+* {forward}`MultilinearMap.ext_tmul`: multilinear maps of tensor product arguments agreeing on pure
+  tensors are equal.
+* {forward}`MultilinearMap.map_apply_eq_map_apply_of_tmul`: $`\varphi \circ f` and $`\psi \circ g`
+  agree everywhere once they agree on pure tensors.
 
-**Extending the scalars of the arguments along an algebra.** For an `R`-algebra `B`, a
-multilinear map `F` of `n` arguments in `A` with values in linear maps `M → N` extends to the
-multilinear map of `n` arguments in `A ⊗ B` with values in linear maps `B ⊗ M → B ⊗ N` sending
-`(a₁ ⊗ b₁, …, aₙ ⊗ bₙ)` to `b₀ ⊗ m ↦ b₀ b₁ ⋯ bₙ ⊗ F (a₁, …, aₙ) m`
-(`MultilinearMap.lTensorMul`, `MultilinearMap.lTensorMul_tmul_tmul`). Its values are `B`-linear for
-left multiplication on the factor `B` (`MultilinearMap.lTensorMul_apply_smul`). Applied to the
-operations of an `A∞` module over `A` it gives the operations of `B ⊗ M` over `A ⊗ B`
-(`TauCeti.UngradedAInfinityRightModule.lTensor`), and applied to the components of morphisms and
-homotopies those of `B ⊗ −` on morphisms and homotopies.
+*Extending the scalars of the arguments along an algebra.* For an $`R`-algebra $`B`, a multilinear
+map $`F` of $`n` arguments in $`A` with values in linear maps $`M \to N` extends to the multilinear
+map of $`n` arguments in $`A \otimes B` with values in linear maps $`B \otimes M \to B \otimes N`
+sending $`(a_1 \otimes b_1, \ldots, a_n \otimes b_n)` to
+$`b_0 \otimes m \mapsto b_0 b_1 \cdots b_n \otimes F (a_1, \ldots, a_n) m`
+({forward}`MultilinearMap.lTensorMul`, {forward}`MultilinearMap.lTensorMul_tmul_tmul`). Its values
+are $`B`-linear for left multiplication on the factor $`B`
+({forward}`MultilinearMap.lTensorMul_apply_smul`). Applied to the operations of an $`A_\infty`
+module over $`A` it gives the operations of $`B \otimes M` over $`A \otimes B`
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.LTensor")}`TauCeti.UngradedAInfinityRightModule.lTensor`),
+and applied to the components of morphisms and homotopies those of $`B \otimes -` on morphisms and
+homotopies.
 -/
 
 public section
@@ -69,14 +81,15 @@ section TensorMap
 variable {R A B P Q : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid B]
   [Module R B] [AddCommMonoid P] [Module R P] [AddCommMonoid Q] [Module R Q]
 
-/-- The bilinear map sending multilinear maps `μ : Aⁿ → P` and `ν : Bⁿ → Q` to the multilinear map
-`(A ⊗ B)ⁿ → P ⊗ Q` with `(a₁ ⊗ b₁, …, aₙ ⊗ bₙ) ↦ μ a ⊗ ν b`
-(`MultilinearMap.tensorMap_apply_tmul`). For `n + 1` arguments it separates the first one, on
-which it is the linear map out of `A ⊗ B` of the bilinear map
-`(a, b) ↦ tensorMapₗ n (μ.curryLeft a) (ν.curryLeft b)`: it curries `μ` and `ν`
-(`multilinearCurryLeftEquiv`), takes the tensor product of the curried maps
-(`TensorProduct.mapBilinear`), composes with `TensorProduct.lift (tensorMapₗ n)` and uncurries,
-each step being linear. -/
+/-- The bilinear map sending multilinear maps $`\mu : A^n \to P` and $`\nu : B^n \to Q` to the
+multilinear map $`(A \otimes B)^n \to P \otimes Q` with
+$`(a_1 \otimes b_1, \ldots, a_n \otimes b_n) \mapsto \mu a \otimes \nu b`
+({forward}`MultilinearMap.tensorMap_apply_tmul`). For $`n + 1` arguments it separates the first one,
+on which it is the linear map out of $`A \otimes B` of the bilinear map
+$`(a, b) \mapsto \operatorname{tensorMap}_l(n, \operatorname{curryLeft}(\mu, a), \operatorname{curryLeft}(\nu, b))`:
+it curries $`\mu` and $`\nu` ({name}`multilinearCurryLeftEquiv`), takes the tensor product of the
+curried maps ({name}`TensorProduct.mapBilinear`), composes with {name}`TensorProduct.lift` applied
+to {forward}`MultilinearMap.tensorMapₗ` at $`n` and uncurries, each step being linear. -/
 noncomputable def tensorMapₗ : (n : ℕ) →
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) P →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin n => B) Q →ₗ[R]
@@ -92,9 +105,10 @@ noncomputable def tensorMapₗ : (n : ℕ) →
       (multilinearCurryLeftEquiv (RingHom.id R) (fun _ => A) P).toLinearMap
       (multilinearCurryLeftEquiv (RingHom.id R) (fun _ => B) Q).toLinearMap
 
-/-- The multilinear map `(A ⊗ B)ⁿ → P ⊗ Q` of multilinear maps `μ : Aⁿ → P` and `ν : Bⁿ → Q`,
-sending `(a₁ ⊗ b₁, …, aₙ ⊗ bₙ)` to `μ a ⊗ ν b` (`MultilinearMap.tensorMap_apply_tmul`); it is the
-only such multilinear map (`MultilinearMap.ext_tmul`). -/
+/-- The multilinear map $`(A \otimes B)^n \to P \otimes Q` of multilinear maps $`\mu : A^n \to P`
+and $`\nu : B^n \to Q`, sending $`(a_1 \otimes b_1, \ldots, a_n \otimes b_n)` to
+$`\mu a \otimes \nu b` ({forward}`MultilinearMap.tensorMap_apply_tmul`); it is the only such
+multilinear map ({forward}`MultilinearMap.ext_tmul`). -/
 noncomputable def tensorMap {n : ℕ} (μ : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) P)
     (ν : MultilinearMap (RingHom.id R) (fun _ : Fin n => B) Q) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A ⊗[R] B) (P ⊗[R] Q) :=
@@ -105,7 +119,9 @@ theorem tensorMap_def {n : ℕ} (μ : MultilinearMap (RingHom.id R) (fun _ : Fin
     tensorMap μ ν = tensorMapₗ n μ ν :=
   (rfl)
 
-/-- **The tensor map on pure tensors**: `tensorMap μ ν (a₁ ⊗ b₁, …, aₙ ⊗ bₙ) = μ a ⊗ ν b`. -/
+/-- *The tensor map on pure tensors*:
+$`\operatorname{tensorMap}(\mu, \nu)(a_1 \otimes b_1, \ldots, a_n \otimes b_n) = \mu(a) \otimes \nu(b)`.
+-/
 @[simp]
 theorem tensorMap_apply_tmul {n : ℕ} (μ : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) P)
     (ν : MultilinearMap (RingHom.id R) (fun _ : Fin n => B) Q) (a : Fin n → A) (b : Fin n → B) :
@@ -131,9 +147,9 @@ theorem tensorMap_zero_left {n : ℕ} (ν : MultilinearMap (RingHom.id R) (fun _
     tensorMap (0 : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) P) ν = 0 := by
   rw [tensorMap_def, LinearMap.map_zero₂]
 
-/-- **The tensor map vanishes along a factor on which `μ` vanishes.** If `μ` vanishes whenever
-its argument `i` is `u`, then `tensorMap μ ν` vanishes whenever its argument `i` is a pure tensor
-`u ⊗ v`, whatever its other arguments. -/
+/-- *The tensor map vanishes along a factor on which {lean}`μ` vanishes.* If {lean}`μ` vanishes
+whenever its argument {lean}`i` is {lean}`u`, then {lean}`tensorMap μ ν` vanishes whenever its
+argument {lean}`i` is a pure tensor $`u \otimes v`, whatever its other arguments. -/
 theorem tensorMap_apply_eq_zero {n : ℕ}
     {μ : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) P}
     (ν : MultilinearMap (RingHom.id R) (fun _ : Fin n => B) Q) {i : Fin n} {u : A}
@@ -170,9 +186,9 @@ section Ext
 variable {R A B N ι : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid B]
   [Module R B] [AddCommMonoid N] [Module R N] [Finite ι]
 
-/-- **Multilinear maps of tensor product arguments are determined by their values on pure
-tensors**, since the pure tensors span `A ⊗ B`: the values of the pair `(f, g)` on pure tensors
-lie in the diagonal of `N × N`, hence so do all its values. -/
+/-- *Multilinear maps of tensor product arguments are determined by their values on pure tensors*,
+since the pure tensors span $`A \otimes B`: the values of the pair $`(f, g)` on pure tensors lie in
+the diagonal of $`N \times N`, hence so do all its values. -/
 theorem ext_tmul {f g : MultilinearMap (RingHom.id R) (fun _ : ι => A ⊗[R] B) N}
     (h : ∀ (a : ι → A) (b : ι → B), f (fun i => a i ⊗ₜ[R] b i) = g (fun i => a i ⊗ₜ[R] b i)) :
     f = g := by
@@ -187,8 +203,9 @@ theorem ext_tmul {f g : MultilinearMap (RingHom.id R) (fun _ : ι => A ⊗[R] B)
     exact h a b
   exact Submodule.span_le.2 hdiag hm
 
-/-- Multilinear maps `f` and `g` of tensor product arguments, followed by linear maps `φ` and `ψ`
-into a common module, agree everywhere once they agree on pure tensors: `φ (f m) = ψ (g m)`. -/
+/-- Multilinear maps {lean}`f` and {lean}`g` of tensor product arguments, followed by linear maps
+{lean}`φ` and {lean}`ψ` into a common module, agree everywhere once they agree on pure tensors:
+{lean}`φ (f m) = ψ (g m)`. -/
 theorem map_apply_eq_map_apply_of_tmul {N' P : Type*} [AddCommMonoid N'] [Module R N']
     [AddCommMonoid P] [Module R P] {f : MultilinearMap (RingHom.id R) (fun _ : ι => A ⊗[R] B) N}
     {g : MultilinearMap (RingHom.id R) (fun _ : ι => A ⊗[R] B) N'} (φ : N →ₗ[R] P)
@@ -207,7 +224,7 @@ section LTensorMul
 variable {R A B M N : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [Semiring B]
   [Algebra R B] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- The evaluation `φ ⊗ b ↦ (b₀ ⊗ m ↦ b₀ b ⊗ φ m)`. -/
+/-- The evaluation $`\varphi \otimes b \mapsto (b_0 \otimes m \mapsto b_0 b \otimes \varphi m)`. -/
 private noncomputable def lTensorMulEval :
     (M →ₗ[R] N) ⊗[R] B →ₗ[R] (B ⊗[R] M →ₗ[R] B ⊗[R] N) :=
   TensorProduct.lift
@@ -217,7 +234,7 @@ private theorem lTensorMulEval_tmul_tmul (φ : M →ₗ[R] N) (b b₀ : B) (m : 
     lTensorMulEval (φ ⊗ₜ[R] b) (b₀ ⊗ₜ[R] m) = (b₀ * b) ⊗ₜ[R] φ m := by
   simp [lTensorMulEval]
 
-/-- The evaluation map is `B`-linear for left multiplication on the factor `B`. -/
+/-- The evaluation map is {lean}`B`-linear for left multiplication on the factor {lean}`B`. -/
 private theorem lTensorMulEval_smul (z : (M →ₗ[R] N) ⊗[R] B) (b : B) (y : B ⊗[R] M) :
     lTensorMulEval z (b • y) = b • lTensorMulEval z y := by
   induction z using TensorProduct.inductionOn with
@@ -228,18 +245,20 @@ private theorem lTensorMulEval_smul (z : (M →ₗ[R] N) ⊗[R] B) (b : B) (y : 
   | add z z' hz hz' => simp only [map_add, LinearMap.add_apply, hz, hz', smul_add]
 
 variable (B) in
-/-- **Extension of a multilinear map along an algebra `B`.** For a multilinear map `F` of `n`
-arguments in `A` with values in linear maps `M → N`, the multilinear map of `n` arguments in
-`A ⊗ B` with values in linear maps `B ⊗ M → B ⊗ N` sending `(a₁ ⊗ b₁, …, aₙ ⊗ bₙ)` to
-`b₀ ⊗ m ↦ b₀ b₁ ⋯ bₙ ⊗ F (a₁, …, aₙ) m` (`MultilinearMap.lTensorMul_tmul_tmul`). For `n = 0` it
-is `b₀ ⊗ m ↦ b₀ ⊗ F () m`. -/
+/-- *Extension of a multilinear map along an algebra {lean}`B`.* For a multilinear map {lean}`F` of
+{lean}`n` arguments in {lean}`A` with values in linear maps $`M \to N`, the multilinear map of
+{lean}`n` arguments in $`A \otimes B` with values in linear maps $`B \otimes M \to B \otimes N`
+sending $`(a_1 \otimes b_1, \ldots, a_n \otimes b_n)` to
+$`b_0 \otimes m \mapsto b_0 b_1 \cdots b_n \otimes F (a_1, \ldots, a_n) m`
+({forward}`MultilinearMap.lTensorMul_tmul_tmul`). For $`n = 0` it is
+$`b_0 \otimes m \mapsto b_0 \otimes F () m`. -/
 noncomputable def lTensorMul {n : ℕ}
     (F : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A ⊗[R] B) (B ⊗[R] M →ₗ[R] B ⊗[R] N) :=
   lTensorMulEval.compMultilinearMap (F.tensorMap (MultilinearMap.mkPiAlgebraFin R n B))
 
-/-- **`F.lTensorMul B` on pure tensors**: `(a₁ ⊗ b₁, …, aₙ ⊗ bₙ)` sends `b₀ ⊗ m` to
-`b₀ b₁ ⋯ bₙ ⊗ F (a₁, …, aₙ) m`. -/
+/-- *{lean}`F.lTensorMul B` on pure tensors*: $`(a_1 \otimes b_1, \ldots, a_n \otimes b_n)` sends
+$`b_0 \otimes m` to $`b_0 b_1 \cdots b_n \otimes F (a_1, \ldots, a_n) m`. -/
 @[simp]
 theorem lTensorMul_tmul_tmul {n : ℕ}
     (F : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)) (a : Fin n → A)
@@ -248,7 +267,8 @@ theorem lTensorMul_tmul_tmul {n : ℕ}
       (b₀ * (List.ofFn b).prod) ⊗ₜ[R] F a m := by
   simp [lTensorMul, lTensorMulEval_tmul_tmul, MultilinearMap.mkPiAlgebraFin_apply]
 
-/-- **The values of `F.lTensorMul B` are `B`-linear** for left multiplication on the factor `B`. -/
+/-- *The values of {lean}`F.lTensorMul B` are {lean}`B`-linear* for left multiplication on the
+factor {lean}`B`. -/
 theorem lTensorMul_apply_smul {n : ℕ}
     (F : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)) (x : Fin n → A ⊗[R] B)
     (b : B) (y : B ⊗[R] M) : F.lTensorMul B x (b • y) = b • F.lTensorMul B x y :=
@@ -266,9 +286,9 @@ theorem lTensorMul_add {n : ℕ}
   rw [lTensorMul, lTensorMul, lTensorMul, tensorMap_def, tensorMap_def, tensorMap_def,
     LinearMap.map_add₂, LinearMap.compMultilinearMap_add]
 
-/-- **`F.lTensorMul B` vanishes along a factor on which `F` vanishes.** If `F` vanishes whenever
-its argument `i` is `u`, then `F.lTensorMul B` vanishes whenever its argument `i` is a pure tensor
-`u ⊗ v`. -/
+/-- *{lean}`F.lTensorMul B` vanishes along a factor on which {lean}`F` vanishes.* If {lean}`F`
+vanishes whenever its argument {lean}`i` is {lean}`u`, then {lean}`F.lTensorMul B` vanishes whenever
+its argument {lean}`i` is a pure tensor $`u \otimes v`. -/
 theorem lTensorMul_apply_eq_zero {n : ℕ}
     {F : MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (M →ₗ[R] N)} {i : Fin n} {u : A}
     (hF : ∀ a : Fin n → A, a i = u → F a = 0) {v : B} {x : Fin n → A ⊗[R] B}

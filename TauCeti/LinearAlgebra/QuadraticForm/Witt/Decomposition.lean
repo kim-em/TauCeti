@@ -7,22 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt decomposition
 
-Over a field in which `2` is invertible, every regular quadratic form on a finite-dimensional
+Over a field in which $`2` is invertible, every regular quadratic form on a finite-dimensional
 space is isometric to an orthogonal sum of hyperbolic planes and an anisotropic form, and both
 the number of planes and the anisotropic summand are determined by the isometry class. The number
-of planes is the *Witt index* and the last summand is the *anisotropic part*.
+of planes is the _Witt index_ and the last summand is the _anisotropic part_.
 
-The existence and uniqueness statements are phrased on `TauCeti.RegularFormClass K`, the
-isometry classes of regular forms, whose addition is orthogonal sum. `m` hyperbolic planes are
-then `m • hyperbolicClass K`, so the decomposition reads `c = m • hyperbolicClass K + a`, and the
-invariance of the Witt index and of the anisotropic part under isometry is automatic.
-`TauCeti.hyperbolicPresentation` names the diagonal presentation `⟨1, -1, …, 1, -1⟩` realising
-`m • hyperbolicClass K`, which is what turns the statement back into an isometry of forms in
-`QuadraticForm.exists_equivalent_hyperbolicPresentation_prod`.
+The existence and uniqueness statements are phrased on {name}`TauCeti.RegularFormClass` $`K`, the
+isometry classes of regular forms, whose addition is orthogonal sum. $`m` hyperbolic planes are then
+$`m \cdot \operatorname{hyperbolicClass}(K)`, so the decomposition reads
+$`c = m \cdot \operatorname{hyperbolicClass}(K) + a`, and the invariance of the Witt index and of
+the anisotropic part under isometry is automatic. {forward}`TauCeti.hyperbolicPresentation` names
+the diagonal presentation $`\langle1, -1, \ldots, 1, -1\rangle` realising
+$`m \cdot \operatorname{hyperbolicClass}(K)`, which is what turns the statement back into an
+isometry of forms in {forward}`QuadraticForm.exists_equivalent_hyperbolicPresentation_prod`.
 
 This file treats the regular case, which is the case the Witt ring needs. A form with a nonzero
 radical is the orthogonal sum of the zero form on its radical and a regular form, and its Witt
@@ -30,51 +34,53 @@ decomposition follows from the regular one.
 
 ## Main definitions
 
-* `TauCeti.hyperbolicPresentation`: the diagonal presentation of `m` hyperbolic planes.
-* `TauCeti.RegularFormClass.Anisotropic`: anisotropy of an isometry class.
-* `TauCeti.RegularFormClass.wittIndex`: the number of hyperbolic planes in a class.
-* `TauCeti.RegularFormClass.anisotropicPart`: the anisotropic summand of a class.
+* {forward}`TauCeti.hyperbolicPresentation`: the diagonal presentation of $`m` hyperbolic planes.
+* {forward}`TauCeti.RegularFormClass.Anisotropic`: anisotropy of an isometry class.
+* {forward}`TauCeti.RegularFormClass.wittIndex`: the number of hyperbolic planes in a class.
+* {forward}`TauCeti.RegularFormClass.anisotropicPart`: the anisotropic summand of a class.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.anisotropic_of_rank_le_one`: a regular class of rank at most one is
-  anisotropic.
-* `TauCeti.RegularFormClass.anisotropic_mk_binary_iff`: the plane `⟨a, b⟩` is anisotropic
-  exactly when `-ab` is not a square.
-* `TauCeti.exists_nsmul_hyperbolicClass_add`: **Witt decomposition** (Lam I.4.1), existence.
-* `TauCeti.eq_of_nsmul_hyperbolicClass_add_eq`: **Witt decomposition**, uniqueness of both the
-  number of hyperbolic planes and the anisotropic summand.
-* `TauCeti.RegularFormClass.wittDecomposition`: the decomposition of a class by its own Witt
-  index and anisotropic part.
-* `TauCeti.RegularFormClass.rank_eq_two_mul_wittIndex_add`: the rank formula
-  `rank c = 2 * wittIndex c + rank (anisotropicPart c)`.
-* `TauCeti.RegularFormClass.eq_hyperbolicClass_of_rank_eq_two_of_not_anisotropic`: an isotropic
-  class of rank two is the hyperbolic class.
-* `TauCeti.RegularFormClass.eq_hyperbolicClass_iff_not_anisotropic_of_rank_eq_two`: a class of
-  rank two is the hyperbolic class exactly when it is isotropic.
-* `TauCeti.RegularFormClass.Anisotropic.of_add`: the orthogonal summands of an anisotropic class
-  are anisotropic.
-* `TauCeti.RegularFormClass.wittIndex_mk_rankOne_add`: the Witt index of `⟨a⟩ + c` is that of
-  `c` plus that of `⟨a⟩ + anisotropicPart c`.
-* `TauCeti.RegularFormClass.wittIndex_le_wittIndex_mk_rankOne_add`,
-  `TauCeti.RegularFormClass.wittIndex_mk_rankOne_add_le_add_one`: adjoining a line raises the
-  Witt index by at most one.
-* `TauCeti.RegularFormClass.wittIndex_mk_rankOne_add_eq_wittIndex_iff`: adjoining a line leaves
-  the Witt index unchanged exactly when the anisotropic part of the result represents the value
-  of the line.
-* `TauCeti.RegularFormClass.wittIndex_mk_binary_of_isSquare`,
-  `TauCeti.RegularFormClass.anisotropicPart_mk_binary_of_isSquare`: the Witt index and the
-  anisotropic part of `⟨a, b⟩` when it is hyperbolic.
-* `QuadraticForm.exists_equivalent_hyperbolicPresentation_prod`: the decomposition read as an
-  isometry of quadratic forms.
-* `QuadraticForm.wittIndex_formClass_restrict_orthogonal_span_pair_add_one`: splitting off a
-  hyperbolic plane lowers the Witt index by one.
-* `QuadraticForm.mem_unitValueSet_iff_not_anisotropic_mk_rankOne_add`: a regular form represents
-  a unit `c` exactly when adjoining `⟨-c⟩` to its class gives an isotropic class.
+* {forward}`TauCeti.RegularFormClass.anisotropic_of_rank_le_one`: a regular class of rank at most
+  one is anisotropic.
+* {forward}`TauCeti.RegularFormClass.anisotropic_mk_binary_iff`: the plane $`\langle a, b\rangle` is
+  anisotropic exactly when $`-ab` is not a square.
+* {forward}`TauCeti.exists_nsmul_hyperbolicClass_add`: *Witt decomposition* (Lam I.4.1), existence.
+* {forward}`TauCeti.eq_of_nsmul_hyperbolicClass_add_eq`: *Witt decomposition*, uniqueness of both
+  the number of hyperbolic planes and the anisotropic summand.
+* {forward}`TauCeti.RegularFormClass.wittDecomposition`: the decomposition of a class by its own
+  Witt index and anisotropic part.
+* {forward}`TauCeti.RegularFormClass.rank_eq_two_mul_wittIndex_add`: the rank formula
+  $`\operatorname{rank} c = 2 \cdot \operatorname{wittIndex}(c) + \operatorname{rank}(\operatorname{anisotropicPart}(c))`.
+* {forward}`TauCeti.RegularFormClass.eq_hyperbolicClass_of_rank_eq_two_of_not_anisotropic`: an
+  isotropic class of rank two is the hyperbolic class.
+* {forward}`TauCeti.RegularFormClass.eq_hyperbolicClass_iff_not_anisotropic_of_rank_eq_two`: a class
+  of rank two is the hyperbolic class exactly when it is isotropic.
+* {forward}`TauCeti.RegularFormClass.Anisotropic.of_add`: the orthogonal summands of an anisotropic
+  class are anisotropic.
+* {forward}`TauCeti.RegularFormClass.wittIndex_mk_rankOne_add`: the Witt index of
+  $`\langle a\rangle + c` is that of $`c` plus that of
+  $`\langle a\rangle + \operatorname{anisotropicPart}(c)`.
+* {forward}`TauCeti.RegularFormClass.wittIndex_le_wittIndex_mk_rankOne_add`,
+  {forward}`TauCeti.RegularFormClass.wittIndex_mk_rankOne_add_le_add_one`: adjoining a line raises
+  the Witt index by at most one.
+* {forward}`TauCeti.RegularFormClass.wittIndex_mk_rankOne_add_eq_wittIndex_iff`: adjoining a line
+  leaves the Witt index unchanged exactly when the anisotropic part of the result represents the
+  value of the line.
+* {forward}`TauCeti.RegularFormClass.wittIndex_mk_binary_of_isSquare`,
+  {forward}`TauCeti.RegularFormClass.anisotropicPart_mk_binary_of_isSquare`: the Witt index and the
+  anisotropic part of $`\langle a, b\rangle` when it is hyperbolic.
+* {forward}`QuadraticForm.exists_equivalent_hyperbolicPresentation_prod`: the decomposition read as
+  an isometry of quadratic forms.
+* {forward}`QuadraticForm.wittIndex_formClass_restrict_orthogonal_span_pair_add_one`: splitting off
+  a hyperbolic plane lowers the Witt index by one.
+* {forward}`QuadraticForm.mem_unitValueSet_iff_not_anisotropic_mk_rankOne_add`: a regular form
+  represents a unit $`c` exactly when adjoining $`\langle-c\rangle` to its class gives an isotropic
+  class.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §4.
 -/
 
 public section
@@ -93,13 +99,13 @@ section Hyperbolic
 
 variable [Invertible (2 : K)]
 
-/-- The diagonal presentation `⟨1, -1, …, 1, -1⟩` of `m` hyperbolic planes. -/
+/-- The diagonal presentation $`\langle1, -1, \ldots, 1, -1\rangle` of $`m` hyperbolic planes. -/
 def hyperbolicPresentation (K : Type u) [Field K] [_i2 : Invertible (2 : K)] :
     ℕ → RegularFormPresentation K
   | 0 => ⟨0, Fin.elim0⟩
   | m + 1 => RegularFormPresentation.append ⟨2, ![1, -1]⟩ (hyperbolicPresentation K m)
 
-/-- `m` hyperbolic planes are presented by `2 * m` weights. -/
+/-- {lean}`m` hyperbolic planes are presented by $`2 \cdot m` weights. -/
 @[simp]
 theorem fst_hyperbolicPresentation (m : ℕ) : (hyperbolicPresentation K m).1 = 2 * m := by
   induction m with
@@ -108,8 +114,8 @@ theorem fst_hyperbolicPresentation (m : ℕ) : (hyperbolicPresentation K m).1 = 
     rw [hyperbolicPresentation, RegularFormPresentation.fst_append, ih]
     ring
 
-/-- The presentation of `m` hyperbolic planes presents the `m`-fold sum of the hyperbolic
-class. -/
+/-- The presentation of {lean}`m` hyperbolic planes presents the {lean}`m`-fold sum of the
+hyperbolic class. -/
 @[simp]
 theorem mk_hyperbolicPresentation (m : ℕ) :
     Quotient.mk (regularFormSetoid K) (hyperbolicPresentation K m) = m • hyperbolicClass K := by
@@ -124,7 +130,7 @@ end Hyperbolic
 /-! ### Anisotropic classes -/
 
 /-- An isometry class is anisotropic when the forms in it are: being anisotropic is an isometry
-invariant, by `QuadraticMap.Equivalent.anisotropic_iff`, so it descends to the classes. -/
+invariant, by {name}`QuadraticMap.Equivalent.anisotropic_iff`, so it descends to the classes. -/
 def RegularFormClass.Anisotropic (c : RegularFormClass K) : Prop :=
   Quotient.liftOn c (fun p => (presentedForm p).Anisotropic) fun _ _ h =>
     propext h.anisotropic_iff
@@ -144,8 +150,8 @@ theorem RegularFormClass.anisotropic_zero :
   intro x _
   exact Subsingleton.elim x 0
 
-/-- A regular-form class of rank at most one is anisotropic: a form `⟨a⟩` with `a` a unit vanishes
-only at the origin. -/
+/-- A regular-form class of rank at most one is anisotropic: a form $`\langle a\rangle` with $`a` a
+unit vanishes only at the origin. -/
 theorem RegularFormClass.anisotropic_of_rank_le_one {x : RegularFormClass K} (hx : x.rank ≤ 1) :
     x.Anisotropic := by
   induction x using Quotient.inductionOn with
@@ -161,8 +167,8 @@ theorem RegularFormClass.anisotropic_of_rank_le_one {x : RegularFormClass K} (hx
       rw [Subsingleton.elim i 0]
       exact hv.resolve_left (w 0).ne_zero
 
-/-- **Isotropy of a diagonal plane.** The class of `⟨a, b⟩` is anisotropic exactly when `-ab` is
-not a square. -/
+/-- *Isotropy of a diagonal plane.* The class of $`\langle a, b\rangle` is anisotropic exactly when
+$`-ab` is not a square. -/
 @[simp high]
 theorem RegularFormClass.anisotropic_mk_binary_iff (a b : Kˣ) :
     RegularFormClass.Anisotropic (Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩) ↔
@@ -250,7 +256,7 @@ private theorem exists_nsmul_hyperbolicClass_add_aux (n : ℕ) :
         obtain ⟨m, a, ha, heq⟩ := ih _ hrank _ rfl
         exact ⟨m + 1, a, ha, by rw [hsplit, heq, succ_nsmul', add_assoc]⟩
 
-/-- **Witt decomposition** (Lam I.4.1), existence: every isometry class of regular forms is the
+/-- *Witt decomposition* (Lam I.4.1), existence: every isometry class of regular forms is the
 orthogonal sum of a number of hyperbolic planes and an anisotropic class. -/
 theorem exists_nsmul_hyperbolicClass_add (c : RegularFormClass K) :
     ∃ (m : ℕ) (a : RegularFormClass K),
@@ -269,7 +275,7 @@ private theorem eq_of_nsmul_hyperbolicClass_add_eq_aux {m m' : ℕ} {a a' : Regu
   | 0 => exact ⟨by omega, by rwa [zero_nsmul, zero_add] at hk⟩
   | j + 1 => exact absurd (hk ▸ ha) (not_anisotropic_succ_nsmul_hyperbolicClass_add j a')
 
-/-- **Witt decomposition** (Lam I.4.1), uniqueness: the number of hyperbolic planes and the
+/-- *Witt decomposition* (Lam I.4.1), uniqueness: the number of hyperbolic planes and the
 anisotropic summand are determined by the class. -/
 theorem eq_of_nsmul_hyperbolicClass_add_eq {m m' : ℕ} {a a' : RegularFormClass K}
     (ha : RegularFormClass.Anisotropic a) (ha' : RegularFormClass.Anisotropic a')
@@ -279,12 +285,12 @@ theorem eq_of_nsmul_hyperbolicClass_add_eq {m m' : ℕ} {a a' : RegularFormClass
   · obtain ⟨h₁, h₂⟩ := eq_of_nsmul_hyperbolicClass_add_eq_aux hmm ha' h.symm
     exact ⟨h₁.symm, h₂.symm⟩
 
-/-- The **Witt index** of an isometry class of regular forms: the number of hyperbolic planes in
+/-- The *Witt index* of an isometry class of regular forms: the number of hyperbolic planes in
 its Witt decomposition. -/
 noncomputable def RegularFormClass.wittIndex (c : RegularFormClass K) : ℕ :=
   (exists_nsmul_hyperbolicClass_add c).choose
 
-/-- The **anisotropic part** of an isometry class of regular forms: the anisotropic summand of
+/-- The *anisotropic part* of an isometry class of regular forms: the anisotropic summand of
 its Witt decomposition. -/
 noncomputable def RegularFormClass.anisotropicPart (c : RegularFormClass K) :
     RegularFormClass K :=
@@ -296,7 +302,7 @@ theorem RegularFormClass.anisotropic_anisotropicPart (c : RegularFormClass K) :
     RegularFormClass.Anisotropic (RegularFormClass.anisotropicPart c) :=
   (exists_nsmul_hyperbolicClass_add c).choose_spec.choose_spec.1
 
-/-- **Witt decomposition**: a class is its Witt index worth of hyperbolic planes plus its
+/-- *Witt decomposition*: a class is its Witt index worth of hyperbolic planes plus its
 anisotropic part. -/
 theorem RegularFormClass.wittDecomposition (c : RegularFormClass K) :
     c = RegularFormClass.wittIndex c • hyperbolicClass K +
@@ -327,7 +333,7 @@ private theorem nsmul_hyperbolicClass_add_wittDecomposition (m : ℕ) (c : Regul
 
 -- Not `@[simp]`: `RegularFormClass K` is a semiring, so the `@[simp] nsmul_eq_mul` rewrites the
 -- left-hand side to `(↑m * hyperbolicClass K + c).wittIndex` and the tag fails `simpNF`.
-/-- Adjoining `m` hyperbolic planes raises the Witt index by `m`. -/
+/-- Adjoining {lean}`m` hyperbolic planes raises the Witt index by {lean}`m`. -/
 theorem RegularFormClass.wittIndex_nsmul_hyperbolicClass_add (m : ℕ) (c : RegularFormClass K) :
     RegularFormClass.wittIndex (m • hyperbolicClass K + c) =
       m + RegularFormClass.wittIndex c :=
@@ -351,7 +357,7 @@ theorem RegularFormClass.wittIndex_zero :
     (by rw [zero_nsmul, add_zero])
 
 -- Not `@[simp]`, for the same reason as `wittIndex_nsmul_hyperbolicClass_add` above.
-/-- A sum of `m` hyperbolic planes has Witt index `m`. -/
+/-- A sum of {lean}`m` hyperbolic planes has Witt index {lean}`m`. -/
 theorem RegularFormClass.wittIndex_nsmul_hyperbolicClass (m : ℕ) :
     RegularFormClass.wittIndex (m • hyperbolicClass K) = m := by
   simpa using RegularFormClass.wittIndex_nsmul_hyperbolicClass_add m (0 : RegularFormClass K)
@@ -420,14 +426,14 @@ theorem RegularFormClass.eq_hyperbolicClass_iff_not_anisotropic_of_rank_eq_two
   rw [h, ← add_zero (hyperbolicClass K)] at ha
   exact not_anisotropic_hyperbolicClass_add 0 ha
 
-/-- The Witt index of `⟨a, b⟩` is `1` when `-ab` is a square. -/
+/-- The Witt index of $`\langle a, b\rangle` is $`1` when $`-ab` is a square. -/
 @[simp]
 theorem RegularFormClass.wittIndex_mk_binary_of_isSquare {a b : Kˣ} (h : IsSquare (-(a * b))) :
     RegularFormClass.wittIndex (Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩) = 1 := by
   rw [(RegularFormClass.mk_binary_eq_hyperbolicClass_iff a b).mpr h,
     RegularFormClass.wittIndex_hyperbolicClass]
 
-/-- The anisotropic part of `⟨a, b⟩` is zero when `-ab` is a square. -/
+/-- The anisotropic part of $`\langle a, b\rangle` is zero when $`-ab` is a square. -/
 @[simp]
 theorem RegularFormClass.anisotropicPart_mk_binary_of_isSquare {a b : Kˣ}
     (h : IsSquare (-(a * b))) :
@@ -435,7 +441,8 @@ theorem RegularFormClass.anisotropicPart_mk_binary_of_isSquare {a b : Kˣ}
   rw [(RegularFormClass.mk_binary_eq_hyperbolicClass_iff a b).mpr h,
     RegularFormClass.anisotropicPart_hyperbolicClass]
 
-/-- Adjoining a line `⟨a⟩` to an anisotropic class produces at most one hyperbolic plane. -/
+/-- Adjoining a line $`\langle a\rangle` to an anisotropic class produces at most one hyperbolic
+plane. -/
 theorem RegularFormClass.Anisotropic.wittIndex_mk_rankOne_add_le_one {c : RegularFormClass K}
     (hc : RegularFormClass.Anisotropic c) (a : Kˣ) :
     RegularFormClass.wittIndex (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ + c) ≤ 1 := by
@@ -455,9 +462,9 @@ theorem RegularFormClass.Anisotropic.wittIndex_mk_rankOne_add_le_one {c : Regula
       succ_nsmul' (hyperbolicClass K) (m + 1), add_assoc]
   exact not_anisotropic_succ_nsmul_hyperbolicClass_add m b (hc' ▸ hc).of_add.2
 
-/-- Adjoining a line `⟨a⟩` to a class `c` raises its Witt index by the Witt index of the class
-`⟨a⟩ + anisotropicPart c`. This increment is at most one, by
-`RegularFormClass.wittIndex_mk_rankOne_add_le_add_one`. -/
+/-- Adjoining a line $`\langle a\rangle` to a class {lean}`c` raises its Witt index by the Witt
+index of the class $`\langle a\rangle + \operatorname{anisotropicPart}(c)`. This increment is at
+most one, by {forward}`RegularFormClass.wittIndex_mk_rankOne_add_le_add_one`. -/
 theorem RegularFormClass.wittIndex_mk_rankOne_add (a : Kˣ) (c : RegularFormClass K) :
     RegularFormClass.wittIndex (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ + c) =
       RegularFormClass.wittIndex c + RegularFormClass.wittIndex
@@ -481,8 +488,9 @@ theorem RegularFormClass.wittIndex_mk_rankOne_add_le_add_one (a : Kˣ) (c : Regu
   exact Nat.add_le_add_left
     ((RegularFormClass.anisotropic_anisotropicPart c).wittIndex_mk_rankOne_add_le_one a) _
 
-/-- Adjoining a line `⟨a⟩` to a class `c` leaves its Witt index unchanged exactly when the
-anisotropic part of `⟨a⟩ + c` contains the line `⟨a⟩`, that is, represents `a`. -/
+/-- Adjoining a line $`\langle a\rangle` to a class {lean}`c` leaves its Witt index unchanged
+exactly when the anisotropic part of $`\langle a\rangle + c` contains the line $`\langle a\rangle`,
+that is, represents {lean}`a`. -/
 theorem RegularFormClass.wittIndex_mk_rankOne_add_eq_wittIndex_iff (a : Kˣ)
     (c : RegularFormClass K) :
     RegularFormClass.wittIndex (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ + c) =
@@ -523,9 +531,9 @@ theorem _root_.QuadraticForm.anisotropic_formClass (Q : QuadraticForm K V)
   rw [formClass_mk Q hQ p hp, RegularFormClass.anisotropic_mk]
   exact hp.anisotropic_iff.symm
 
-/-- A regular form represents a unit `c` exactly when adjoining the line `⟨-c⟩` to its isometry
-class gives an isotropic class. This reduces questions about represented values to the isotropy
-criteria, which are stated in terms of the invariants of a class. -/
+/-- A regular form represents a unit {lean}`c` exactly when adjoining the line $`\langle-c\rangle`
+to its isometry class gives an isotropic class. This reduces questions about represented values to
+the isotropy criteria, which are stated in terms of the invariants of a class. -/
 theorem _root_.QuadraticForm.mem_unitValueSet_iff_not_anisotropic_mk_rankOne_add
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (c : Kˣ) :
     c ∈ Q.unitValueSet ↔
@@ -540,9 +548,9 @@ theorem _root_.QuadraticForm.mem_unitValueSet_iff_not_anisotropic_mk_rankOne_add
     ← anisotropic_formClass _ (hQ.prod hsq), formClass_prod Q hQ _ hsq,
     formClass_mk _ hsq _ hline, add_comm]
 
-/-- **Witt decomposition** for a regular form: a nondegenerate quadratic form on a
-finite-dimensional space is isometric to the orthogonal sum of `m` hyperbolic planes and an
-anisotropic diagonal form, and `m` is the Witt index of its class. -/
+/-- *Witt decomposition* for a regular form: a nondegenerate quadratic form on a
+finite-dimensional space is isometric to the orthogonal sum of $`m` hyperbolic planes and an
+anisotropic diagonal form, and $`m` is the Witt index of its class. -/
 theorem _root_.QuadraticForm.exists_equivalent_hyperbolicPresentation_prod (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) :
     ∃ p : RegularFormPresentation K, (presentedForm p).Anisotropic ∧
@@ -567,8 +575,8 @@ theorem _root_.QuadraticForm.exists_equivalent_hyperbolicPresentation_prod (Q : 
     rw [formClass_mk Q hQ r hr, RegularFormClass.mk_eq_mk_iff] at hclass
     exact (hr.trans hclass).trans (equivalent_presentedForm_append_prod _ p)
 
-/-- Splitting off the hyperbolic plane spanned by isotropic vectors `x, y` with `polar Q x y = 1`
-lowers the Witt index of a regular space by one. -/
+/-- Splitting off the hyperbolic plane spanned by isotropic vectors $`x, y` with
+{lean}`polar Q x y = 1` lowers the Witt index of a regular space by one. -/
 theorem _root_.QuadraticForm.wittIndex_formClass_restrict_orthogonal_span_pair_add_one
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) {x y : V} (hx : Q x = 0) (hy : Q y = 0)
     (hxy : polar Q x y = 1) :
@@ -586,8 +594,8 @@ end Form
 
 /-! ### Worked examples -/
 
-/-- **Worked example.** The binary form `⟨1, 1⟩` over `ℚ` is anisotropic, because a sum of two
-rational squares vanishes only at the origin. -/
+/-- *Worked example.* The binary form $`\langle1, 1\rangle` over $`\mathbb{Q}` is anisotropic,
+because a sum of two rational squares vanishes only at the origin. -/
 theorem anisotropic_presentedForm_one_one :
     (presentedForm (⟨2, ![1, 1]⟩ : RegularFormPresentation ℚ)).Anisotropic := by
   intro x hx
@@ -598,7 +606,7 @@ theorem anisotropic_presentedForm_one_one :
   funext i
   fin_cases i <;> simp [h0, h1]
 
-/-- **Worked example.** The positive definite form `⟨1, 1⟩` over `ℚ` has Witt index `0`, while
+/-- *Worked example.* The positive definite form `⟨1, 1⟩` over `ℚ` has Witt index `0`, while
 the hyperbolic plane has Witt index `1`: both values occur in rank two. -/
 example :
     RegularFormClass.wittIndex

@@ -9,34 +9,38 @@ public import TauCeti.LinearAlgebra.RootSystem.BaseChange.Base
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Finite
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Restrict.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational root system of a root datum
 
-A finite root datum `P`, a root pairing of finite free abelian groups `M` and `N`, need not have
-roots spanning `M ⊗ ℚ`: for the root datum of a reductive group the cokernel is the rational
-character group of the central torus. Its root system over `ℚ` lives on the rational spans of the
-roots and of the coroots, with the same index set and the same pairings. It is obtained by
-extending the scalars to `ℚ` (`RootPairing.baseChange`) and restricting to the spans
-(`RootPairing.restrictScalars'`).
+A finite root datum $`P`, a root pairing of finite free abelian groups $`M` and $`N`, need not have
+roots spanning $`M \otimes \mathbb{Q}`: for the root datum of a reductive group the cokernel is the
+rational character group of the central torus. Its root system over $`\mathbb{Q}` lives on the
+rational spans of the roots and of the coroots, with the same index set and the same pairings. It is
+obtained by extending the scalars to $`\mathbb{Q}` ({name}`RootPairing.baseChange`) and restricting
+to the spans ({name}`RootPairing.restrictScalars'`).
 
-A cocharacter `x : N` gives a vector of the rational coroot space, the only one on which the roots
-take the same values (`RootPairing.rationalCoweight`). For a semisimple datum this is the inclusion
-`N ⊆ N ⊗ ℚ`; in general it forgets the central part of `x`.
+A cocharacter $`x : N` gives a vector of the rational coroot space, the only one on which the roots
+take the same values ({forward}`RootPairing.rationalCoweight`). For a semisimple datum this is the
+inclusion $`N \subseteq N \otimes \mathbb{Q}`; in general it forgets the central part of $`x`.
 
 ## Main definitions
 
-* `RootPairing.RationalRootSpace` and `RootPairing.RationalCorootSpace`: the rational spans of the
-  roots and of the coroots of a root datum.
-* `RootPairing.rationalRootSystem`: the root system of a root datum over `ℚ`.
-* `RootPairing.Base.rationalBase`: the base of the rational root system given by a base of the
-  root datum.
-* `RootPairing.rationalCoweight`: the projection of a cocharacter to the rational coroot space.
+* {forward}`RootPairing.RationalRootSpace` and {forward}`RootPairing.RationalCorootSpace`: the
+  rational spans of the roots and of the coroots of a root datum.
+* {forward}`RootPairing.rationalRootSystem`: the root system of a root datum over $`\mathbb{Q}`.
+* {forward}`RootPairing.Base.rationalBase`: the base of the rational root system given by a base of
+  the root datum.
+* {forward}`RootPairing.rationalCoweight`: the projection of a cocharacter to the rational coroot
+  space.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. VI, §1.
-* M. Demazure, A. Grothendieck (eds.), *Schémas en groupes III* (SGA 3), Exposé XXI, §§1, 6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. VI, §1.
+* M. Demazure, A. Grothendieck (eds.), _Schémas en groupes III_ (SGA 3), Exposé XXI, §§1, 6.
 -/
 
 public section
@@ -48,10 +52,10 @@ namespace RootPairing
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootPairing ι ℤ M N)
   [Free ℤ N] [Module.Finite ℤ N]
 
-/-- The **rational root space** of a root datum: the rational span of its roots. -/
+/-- The *rational root space* of a root datum: the rational span of its roots. -/
 abbrev RationalRootSpace : Type _ := span ℚ (range (P.baseChange ℚ).root)
 
-/-- The **rational coroot space** of a root datum: the rational span of its coroots. -/
+/-- The *rational coroot space* of a root datum: the rational span of its coroots. -/
 abbrev RationalCorootSpace : Type _ := span ℚ (range (P.baseChange ℚ).coroot)
 
 noncomputable instance : AddCommGroup P.RationalRootSpace :=
@@ -68,7 +72,7 @@ noncomputable instance : Module ℚ P.RationalCorootSpace :=
 
 variable [Finite ι]
 
-/-- The **rational root system** of a finite root datum, on the rational root and coroot spaces. -/
+/-- The *rational root system* of a finite root datum, on the rational root and coroot spaces. -/
 noncomputable def rationalRootSystem :
     RootPairing ι ℚ P.RationalRootSpace P.RationalCorootSpace :=
   (P.baseChange ℚ).restrictScalars' ℚ
@@ -123,8 +127,8 @@ theorem coe_rationalRootSystem_coroot (i : ι) :
     ((P.rationalRootSystem.coroot i : P.RationalCorootSpace) : ℚ ⊗[ℤ] N) = 1 ⊗ₜ P.coroot i :=
   ((P.baseChange ℚ).restrictScalars_coe_coroot ℚ i).trans (P.baseChange_coroot ℚ i)
 
-/-- The **projection of a cocharacter to the rational coroot space**: the vector on which the
-roots take the same values (`RootPairing.eq_rationalCoweight_iff`). -/
+/-- The *projection of a cocharacter to the rational coroot space*: the vector on which the
+roots take the same values ({forward}`RootPairing.eq_rationalCoweight_iff`). -/
 noncomputable def rationalCoweight : N →ₗ[ℤ] P.RationalCorootSpace :=
   ((P.baseChange ℚ).flip.rootSpanProj.restrictScalars ℤ).comp (TensorProduct.mk ℤ ℚ N 1)
 
@@ -142,8 +146,8 @@ theorem root'_rationalCoweight (i : ι) (x : N) :
   rw [hx]
   simpa using (P.baseChange ℚ).flip.toLinearMap_coe_rootSpanProj_coroot i (1 ⊗ₜ x)
 
-/-- **The projection of a cocharacter to the rational coroot space is determined by the values of
-the roots.** -/
+/-- *The projection of a cocharacter to the rational coroot space is determined by the values of
+the roots.* -/
 theorem eq_rationalCoweight_iff {y : P.RationalCorootSpace} {x : N} :
     y = P.rationalCoweight x ↔ ∀ i, P.rationalRootSystem.root' i y = P.root' i x := by
   refine ⟨fun h i ↦ by rw [h, root'_rationalCoweight], fun h ↦ sub_eq_zero.mp ?_⟩

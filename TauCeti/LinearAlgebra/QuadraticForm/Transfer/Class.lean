@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Module.LinearMap.DivisionRing
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scharlau transfer of isometry classes
@@ -22,26 +25,27 @@ about a transferred form be stated without choosing a diagonalization.
 
 ## Main definitions
 
-* `TauCeti.RegularFormClass.scharlauTransfer`: Scharlau transfer as an additive homomorphism on
-  isometry classes of regular forms.
-* `TauCeti.RegularFormClass.traceTransfer`: the specialization to the algebra trace of a finite
-  separable extension.
+* {forward}`TauCeti.RegularFormClass.scharlauTransfer`: Scharlau transfer as an additive
+  homomorphism on isometry classes of regular forms.
+* {forward}`TauCeti.RegularFormClass.traceTransfer`: the specialization to the algebra trace of a
+  finite separable extension.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.scharlauTransfer_formClass`: transfer of the class of a regular form
-  is the class of its transferred form.
-* `TauCeti.RegularFormClass.rank_scharlauTransfer`: transfer multiplies rank by the degree of the
-  field extension.
-* `TauCeti.RegularFormClass.scharlauTransfer_id`: transfer along the identity is the identity.
-* `TauCeti.RegularFormClass.scharlauTransfer_comp`: transfers compose in a tower.
-* `TauCeti.RegularFormClass.traceTransfer_formClass`: trace transfer agrees with the form-level
-  trace transfer.
+* {forward}`TauCeti.RegularFormClass.scharlauTransfer_formClass`: transfer of the class of a regular
+  form is the class of its transferred form.
+* {forward}`TauCeti.RegularFormClass.rank_scharlauTransfer`: transfer multiplies rank by the degree
+  of the field extension.
+* {forward}`TauCeti.RegularFormClass.scharlauTransfer_id`: transfer along the identity is the
+  identity.
+* {forward}`TauCeti.RegularFormClass.scharlauTransfer_comp`: transfers compose in a tower.
+* {forward}`TauCeti.RegularFormClass.traceTransfer_formClass`: trace transfer agrees with the
+  form-level trace transfer.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -94,9 +98,9 @@ private theorem scharlauTransferClassAux_add (s : L →ₗ[K] K) (hs : s ≠ 0)
       simpa only [QuadraticMap.scharlauTransfer_prod] using
         (equivalent_presentedForm_append_prod p q).scharlauTransfer s
 
-/-- **Scharlau transfer of isometry classes.** Transfer along a nonzero `K`-linear functional
-`s : L → K` is an additive homomorphism from regular-form classes over `L` to regular-form
-classes over `K`. -/
+/-- *Scharlau transfer of isometry classes.* Transfer along a nonzero {lean}`K`-linear functional
+$`s : L \to K` is an additive homomorphism from regular-form classes over {lean}`L` to regular-form
+classes over {lean}`K`. -/
 def RegularFormClass.scharlauTransfer (s : L →ₗ[K] K) (hs : s ≠ 0) :
     RegularFormClass L →+ RegularFormClass K := by
   let _ : Invertible (2 : L) :=
@@ -124,7 +128,7 @@ theorem RegularFormClass.scharlauTransfer_mk (s : L →ₗ[K] K) (hs : s ≠ 0)
   rfl
 
 /-- The transfer of the isometry class of a regular form is the isometry class of its transfer.
-This is the class-level form of `QuadraticMap.Equivalent.scharlauTransfer`. -/
+This is the class-level form of {name}`QuadraticMap.Equivalent.scharlauTransfer`. -/
 @[simp]
 theorem RegularFormClass.scharlauTransfer_formClass {V : Type w} [AddCommGroup V]
     [Module L V] [Module K V] [IsScalarTower K L V] [FiniteDimensional L V]

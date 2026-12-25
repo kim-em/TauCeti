@@ -13,53 +13,56 @@ import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.QuadraticForm.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal isotropic subspaces of a quadratic space
 
-A submodule `W` of a quadratic module `(M, Q)` is *maximal isotropic* when `Q` vanishes on `W`
-and `W` is its own orthogonal complement for the polar bilinear form `b_Q`. The quadratic module
-is *weakly metabolic* when `b_Q` is nondegenerate and a maximal isotropic submodule exists.
+A submodule $`W` of a quadratic module $`(M, Q)` is _maximal isotropic_ when $`Q` vanishes on $`W`
+and $`W` is its own orthogonal complement for the polar bilinear form $`b_Q`. The quadratic module
+is _weakly metabolic_ when $`b_Q` is nondegenerate and a maximal isotropic submodule exists.
 
 These are the parameter spaces of Poonen and Rains' random model for Selmer groups: for a weakly
-metabolic quadratic space of dimension `2n` over a finite field, the dimension of the
-intersection of a fixed and a uniformly random maximal isotropic subspace has an explicit law.
-The definitions work in every characteristic. In characteristic two the vanishing of `Q` on `W`
-is part of the definition: polar self-orthogonality alone does not imply it
-(`TauCeti.orthogonal_polarBilin_span_eq_self_binaryQuadraticForm_zero`), whereas when `2` is
-invertible it does (`QuadraticMap.isMaxIsotropic_iff_orthogonal_polarBilin_eq`).
+metabolic quadratic space of dimension $`2n` over a finite field, the dimension of the intersection
+of a fixed and a uniformly random maximal isotropic subspace has an explicit law. The definitions
+work in every characteristic. In characteristic two the vanishing of $`Q` on $`W` is part of the
+definition: polar self-orthogonality alone does not imply it
+({forward}`TauCeti.orthogonal_polarBilin_span_eq_self_binaryQuadraticForm_zero`), whereas when $`2`
+is invertible it does ({forward}`QuadraticMap.isMaxIsotropic_iff_orthogonal_polarBilin_eq`).
 
 ## Main definitions
 
-* `QuadraticMap.IsMaxIsotropic`: a submodule on which `Q` vanishes and which equals its polar
-  orthogonal complement.
-* `QuadraticMap.maxIsotropicSubspaces`: the set of maximal isotropic submodules.
-* `QuadraticMap.IsWeaklyMetabolic`: the polar form is nondegenerate and a maximal isotropic
+* {forward}`QuadraticMap.IsMaxIsotropic`: a submodule on which $`Q` vanishes and which equals its
+  polar orthogonal complement.
+* {forward}`QuadraticMap.maxIsotropicSubspaces`: the set of maximal isotropic submodules.
+* {forward}`QuadraticMap.IsWeaklyMetabolic`: the polar form is nondegenerate and a maximal isotropic
   submodule exists.
-* `QuadraticMap.IsometryEquiv.maxIsotropicSubspacesEquiv`: an isometric equivalence induces a
-  bijection between the sets of maximal isotropic submodules.
+* {forward}`QuadraticMap.IsometryEquiv.maxIsotropicSubspacesEquiv`: an isometric equivalence induces
+  a bijection between the sets of maximal isotropic submodules.
 
 ## Main results
 
-* `QuadraticMap.IsMaxIsotropic.maximal`: a maximal isotropic submodule is maximal among totally
-  isotropic submodules.
-* `QuadraticMap.isMaxIsotropic_iff_two_mul_finrank_eq`: in a finite-dimensional quadratic space
-  with trivial radical, a submodule is maximal isotropic exactly when `Q` vanishes on it and it
-  has half the ambient dimension.
-* `QuadraticMap.IsWeaklyMetabolic.finrank_eq`: in a weakly metabolic space of dimension `2n`,
-  every maximal isotropic subspace has dimension `n`.
-* `QuadraticMap.maxIsotropicSubspaces_eq_singleton_bot`: on the zero module the zero submodule is
-  the unique maximal isotropic submodule.
-* `TauCeti.maxIsotropicSubspaces_binaryQuadraticForm_zero`: for `Q(x, y) = xy` on `R²` over
-  an integral domain the maximal isotropic submodules are exactly the two coordinate axes.
-* `QuadraticMap.isWeaklyMetabolic_iff_equivalent_binaryQuadraticForm_zero`: a two-dimensional
-  quadratic space is weakly metabolic exactly when it is isometric to `(K², xy)`.
-* `QuadraticMap.IsWeaklyMetabolic.ncard_maxIsotropicSubspaces_of_finrank_eq_two`: a weakly
+* {forward}`QuadraticMap.IsMaxIsotropic.maximal`: a maximal isotropic submodule is maximal among
+  totally isotropic submodules.
+* {forward}`QuadraticMap.isMaxIsotropic_iff_two_mul_finrank_eq`: in a finite-dimensional quadratic
+  space with trivial radical, a submodule is maximal isotropic exactly when $`Q` vanishes on it and
+  it has half the ambient dimension.
+* {forward}`QuadraticMap.IsWeaklyMetabolic.finrank_eq`: in a weakly metabolic space of dimension
+  $`2n`, every maximal isotropic subspace has dimension $`n`.
+* {forward}`QuadraticMap.maxIsotropicSubspaces_eq_singleton_bot`: on the zero module the zero
+  submodule is the unique maximal isotropic submodule.
+* {forward}`TauCeti.maxIsotropicSubspaces_binaryQuadraticForm_zero`: for $`Q(x, y) = xy` on $`R^2`
+  over an integral domain the maximal isotropic submodules are exactly the two coordinate axes.
+* {forward}`QuadraticMap.isWeaklyMetabolic_iff_equivalent_binaryQuadraticForm_zero`: a
+  two-dimensional quadratic space is weakly metabolic exactly when it is isometric to $`(K^2, xy)`.
+* {forward}`QuadraticMap.IsWeaklyMetabolic.ncard_maxIsotropicSubspaces_of_finrank_eq_two`: a weakly
   metabolic plane has exactly two maximal isotropic lines.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), §2.1.
 -/
 
@@ -76,12 +79,13 @@ section CommRing
 variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M'] {Q : QuadraticForm R M} {Q' : QuadraticForm R M'} {W W' : Submodule R M}
 
-/-- A submodule `W` is *maximal isotropic* for a quadratic form `Q` when `Q` vanishes on `W` and
-`W` equals its orthogonal complement for the polar bilinear form of `Q`. -/
+/-- A submodule {lean}`W` is _maximal isotropic_ for a quadratic form {lean}`Q` when {lean}`Q`
+vanishes on {lean}`W` and {lean}`W` equals its orthogonal complement for the polar bilinear form of
+{lean}`Q`. -/
 def IsMaxIsotropic (Q : QuadraticForm R M) (W : Submodule R M) : Prop :=
   Q.IsTotallyIsotropic W ∧ LinearMap.BilinForm.orthogonal Q.polarBilin W = W
 
-/-- Unfolds `QuadraticMap.IsMaxIsotropic`. -/
+/-- Unfolds {name}`QuadraticMap.IsMaxIsotropic`. -/
 theorem isMaxIsotropic_iff :
     Q.IsMaxIsotropic W ↔
       Q.IsTotallyIsotropic W ∧ LinearMap.BilinForm.orthogonal Q.polarBilin W = W :=
@@ -96,8 +100,8 @@ theorem IsMaxIsotropic.orthogonal_polarBilin_eq (hW : Q.IsMaxIsotropic W) :
     LinearMap.BilinForm.orthogonal Q.polarBilin W = W :=
   hW.2
 
-/-- A vector lies in a maximal isotropic submodule `W` exactly when it is polar-orthogonal to
-every vector of `W`. -/
+/-- A vector lies in a maximal isotropic submodule {lean}`W` exactly when it is polar-orthogonal to
+every vector of {lean}`W`. -/
 theorem IsMaxIsotropic.mem_iff_forall_polar_eq_zero (hW : Q.IsMaxIsotropic W) {v : M} :
     v ∈ W ↔ ∀ w ∈ W, polar Q w v = 0 := by
   conv_lhs => rw [← hW.orthogonal_polarBilin_eq]
@@ -112,15 +116,15 @@ theorem IsMaxIsotropic.eq_of_le (hW : Q.IsMaxIsotropic W)
   exact LinearMap.BilinForm.orthogonal_le h
 
 /-- A maximal isotropic submodule is maximal among the totally isotropic submodules: a totally
-isotropic `U ≥ W` satisfies `U ≤ U^⊥ ≤ W^⊥ = W`. -/
+isotropic $`U \ge W` satisfies $`U \le U^{\perp} \le W^{\perp} = W`. -/
 theorem IsMaxIsotropic.maximal (hW : Q.IsMaxIsotropic W) : Maximal Q.IsTotallyIsotropic W := by
   refine ⟨hW.isTotallyIsotropic, fun U hU hle ↦ ?_⟩
   calc U ≤ LinearMap.BilinForm.orthogonal Q.polarBilin U := hU.le_orthogonal_polarBilin
     _ ≤ LinearMap.BilinForm.orthogonal Q.polarBilin W := LinearMap.BilinForm.orthogonal_le hle
     _ = W := hW.orthogonal_polarBilin_eq
 
-/-- When `2` is invertible, a submodule is maximal isotropic exactly when it equals its polar
-orthogonal complement: polar self-orthogonality already forces `Q` to vanish on it. -/
+/-- When $`2` is invertible, a submodule is maximal isotropic exactly when it equals its polar
+orthogonal complement: polar self-orthogonality already forces {lean}`Q` to vanish on it. -/
 theorem isMaxIsotropic_iff_orthogonal_polarBilin_eq [Invertible (2 : R)] :
     Q.IsMaxIsotropic W ↔ LinearMap.BilinForm.orthogonal Q.polarBilin W = W := by
   refine ⟨IsMaxIsotropic.orthogonal_polarBilin_eq,
@@ -134,17 +138,17 @@ theorem isMaxIsotropic_iff_orthogonal_polarBilin_eq [Invertible (2 : R)] :
 def maxIsotropicSubspaces (Q : QuadraticForm R M) : Set (Submodule R M) :=
   {W | Q.IsMaxIsotropic W}
 
-/-- Membership in `QuadraticMap.maxIsotropicSubspaces` is being maximal isotropic. -/
+/-- Membership in {name}`QuadraticMap.maxIsotropicSubspaces` is being maximal isotropic. -/
 @[simp]
 theorem mem_maxIsotropicSubspaces : W ∈ Q.maxIsotropicSubspaces ↔ Q.IsMaxIsotropic W :=
   Iff.rfl
 
-/-- A quadratic form is *weakly metabolic* when its polar bilinear form is nondegenerate and it
+/-- A quadratic form is _weakly metabolic_ when its polar bilinear form is nondegenerate and it
 has a maximal isotropic submodule. -/
 def IsWeaklyMetabolic (Q : QuadraticForm R M) : Prop :=
   Q.polarBilin.Nondegenerate ∧ Q.maxIsotropicSubspaces.Nonempty
 
-/-- Unfolds `QuadraticMap.IsWeaklyMetabolic`. -/
+/-- Unfolds {name}`QuadraticMap.IsWeaklyMetabolic`. -/
 theorem isWeaklyMetabolic_iff :
     Q.IsWeaklyMetabolic ↔ Q.polarBilin.Nondegenerate ∧ ∃ W, Q.IsMaxIsotropic W :=
   Iff.rfl
@@ -212,7 +216,7 @@ theorem IsometryEquiv.isMaxIsotropic_map_iff (e : Q.IsometryEquiv Q') :
     (Submodule.map_injective_of_injective e.toLinearEquiv.injective).eq_iff]
 
 /-- An isometric equivalence induces a bijection between the sets of maximal isotropic
-submodules, sending `W` to its image. -/
+submodules, sending $`W` to its image. -/
 def IsometryEquiv.maxIsotropicSubspacesEquiv (e : Q.IsometryEquiv Q') :
     Q.maxIsotropicSubspaces ≃ Q'.maxIsotropicSubspaces :=
   (Submodule.orderIsoMapComap e.toLinearEquiv).toEquiv.subtypeEquiv fun _ ↦
@@ -262,13 +266,13 @@ open QuadraticMap
 
 namespace TauCeti
 
-/-! ### The hyperbolic plane `xy` -/
+/-! ### The hyperbolic plane $`xy` -/
 
 section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Each coordinate axis is its own polar orthogonal complement for `xy`. -/
+/-- Each coordinate axis is its own polar orthogonal complement for $`xy`. -/
 private theorem orthogonal_polarBilin_ker_proj (i : Fin 2) :
     LinearMap.BilinForm.orthogonal (binaryQuadraticForm R 0 0).polarBilin
         (LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : Fin 2 ↦ R) i)) =
@@ -282,20 +286,20 @@ private theorem orthogonal_polarBilin_ker_proj (i : Fin 2) :
     fin_cases i <;> simpa using this
   · fin_cases i <;> simp_all
 
-/-- Each coordinate axis is maximal isotropic for `xy`. -/
+/-- Each coordinate axis is maximal isotropic for $`xy`. -/
 theorem isMaxIsotropic_ker_proj_binaryQuadraticForm_zero (i : Fin 2) :
     (binaryQuadraticForm R 0 0).IsMaxIsotropic
       (LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : Fin 2 ↦ R) i)) :=
   ⟨isTotallyIsotropic_iff.mpr fun x hx ↦ by fin_cases i <;> simp_all [binaryQuadraticForm_apply],
     orthogonal_polarBilin_ker_proj i⟩
 
-/-- The hyperbolic plane `xy` is weakly metabolic over every commutative ring. -/
+/-- The hyperbolic plane $`xy` is weakly metabolic over every commutative ring. -/
 theorem isWeaklyMetabolic_binaryQuadraticForm_zero :
     (binaryQuadraticForm R 0 0).IsWeaklyMetabolic :=
   ⟨nondegenerate_polarBilin_binaryQuadraticForm_zero,
     ⟨_, isMaxIsotropic_ker_proj_binaryQuadraticForm_zero 1⟩⟩
 
-/-- A submodule on which `xy` vanishes lies in one of the two coordinate axes. -/
+/-- A submodule on which $`xy` vanishes lies in one of the two coordinate axes. -/
 private theorem le_ker_proj_or_le_ker_proj_of_isTotallyIsotropic [IsDomain R]
     {W : Submodule R (Fin 2 → R)} (hW : (binaryQuadraticForm R 0 0).IsTotallyIsotropic W) :
     W ≤ LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : Fin 2 ↦ R) 1) ∨
@@ -312,7 +316,7 @@ private theorem le_ker_proj_or_le_ker_proj_of_isTotallyIsotropic [IsDomain R]
   simp only [Pi.add_apply, ha0, hb1, zero_add, add_zero] at hab
   exact mul_ne_zero hb0 ha1 hab
 
-/-- Over an integral domain, the maximal isotropic submodules of the hyperbolic plane `xy` are
+/-- Over an integral domain, the maximal isotropic submodules of the hyperbolic plane $`xy` are
 exactly the two coordinate axes. -/
 theorem isMaxIsotropic_binaryQuadraticForm_zero_iff [IsDomain R] {W : Submodule R (Fin 2 → R)} :
     (binaryQuadraticForm R 0 0).IsMaxIsotropic W ↔
@@ -324,7 +328,7 @@ theorem isMaxIsotropic_binaryQuadraticForm_zero_iff [IsDomain R] {W : Submodule 
       (hW.eq_of_le (orthogonal_polarBilin_ker_proj 0))
   · rintro (rfl | rfl) <;> exact isMaxIsotropic_ker_proj_binaryQuadraticForm_zero _
 
-/-- Over an integral domain, the maximal isotropic submodules of the hyperbolic plane `xy` are
+/-- Over an integral domain, the maximal isotropic submodules of the hyperbolic plane $`xy` are
 exactly the two coordinate axes. -/
 theorem maxIsotropicSubspaces_binaryQuadraticForm_zero [IsDomain R] :
     (binaryQuadraticForm R 0 0).maxIsotropicSubspaces =
@@ -333,7 +337,7 @@ theorem maxIsotropicSubspaces_binaryQuadraticForm_zero [IsDomain R] :
   ext W
   simp [isMaxIsotropic_binaryQuadraticForm_zero_iff]
 
-/-- Over an integral domain, the hyperbolic plane `xy` has exactly two maximal isotropic
+/-- Over an integral domain, the hyperbolic plane $`xy` has exactly two maximal isotropic
 submodules. -/
 theorem ncard_maxIsotropicSubspaces_binaryQuadraticForm_zero [IsDomain R] :
     (binaryQuadraticForm R 0 0).maxIsotropicSubspaces.ncard = 2 := by
@@ -343,7 +347,7 @@ theorem ncard_maxIsotropicSubspaces_binaryQuadraticForm_zero [IsDomain R] :
       LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ : Fin 2 ↦ R) 0) := h ▸ by simp
   simp at this
 
-/-- When `2 = 0`, the diagonal line of the hyperbolic plane `xy` is its own polar orthogonal
+/-- When $`2 = 0`, the diagonal line of the hyperbolic plane $`xy` is its own polar orthogonal
 complement. -/
 theorem orthogonal_polarBilin_span_eq_self_binaryQuadraticForm_zero (h2 : (2 : R) = 0) :
     LinearMap.BilinForm.orthogonal (binaryQuadraticForm R 0 0).polarBilin (R ∙ ![1, 1]) =
@@ -365,9 +369,9 @@ theorem orthogonal_polarBilin_span_eq_self_binaryQuadraticForm_zero (h2 : (2 : R
     simp only [Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul, mul_one]
     rw [← two_mul, h2, zero_mul]
 
-/-- Over a nonzero ring, the diagonal line of the hyperbolic plane `xy` is not maximal isotropic,
-since `xy` takes the value `1` at `(1, 1)`. When `2 = 0` this line is nevertheless its own polar
-orthogonal complement (`TauCeti.orthogonal_polarBilin_span_eq_self_binaryQuadraticForm_zero`),
+/-- Over a nonzero ring, the diagonal line of the hyperbolic plane $`xy` is not maximal isotropic,
+since $`xy` takes the value $`1` at $`(1, 1)`. When $`2 = 0` this line is nevertheless its own polar
+orthogonal complement ({name}`TauCeti.orthogonal_polarBilin_span_eq_self_binaryQuadraticForm_zero`),
 so polar self-orthogonality does not imply maximal isotropy in characteristic two. -/
 theorem not_isMaxIsotropic_span_binaryQuadraticForm_zero [Nontrivial R] :
     ¬(binaryQuadraticForm R 0 0).IsMaxIsotropic (R ∙ ![1, 1]) := fun h ↦ by
@@ -376,9 +380,9 @@ theorem not_isMaxIsotropic_span_binaryQuadraticForm_zero [Nontrivial R] :
 
 end CommRing
 
-/-- The form `x² + xy + y²` on `𝔽₂²` is anisotropic, so it is not weakly metabolic, although its
-polar form is nondegenerate
-(`TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_of_two_mul_eq_zero`). -/
+/-- The form $`x^2 + xy + y^2` on $`\mathbb{F}_2^2` is anisotropic, so it is not weakly metabolic,
+although its polar form is nondegenerate
+({name}`TauCeti.nondegenerate_polarBilin_binaryQuadraticForm_of_two_mul_eq_zero`). -/
 theorem not_isWeaklyMetabolic_binaryQuadraticForm_zmod_two_one_one :
     ¬(binaryQuadraticForm (ZMod 2) 1 1).IsWeaklyMetabolic := fun h ↦
   h.not_anisotropic <| (anisotropic_binaryQuadraticForm_one_iff (1 : ZMod 2)).mpr <| by decide
@@ -397,7 +401,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {Q : QuadraticFor
   {W : Submodule K V}
 
 /-- In a finite-dimensional quadratic space with trivial radical, a submodule is maximal isotropic
-exactly when `Q` vanishes on it and it has half the ambient dimension. -/
+exactly when {lean}`Q` vanishes on it and it has half the ambient dimension. -/
 theorem isMaxIsotropic_iff_two_mul_finrank_eq [FiniteDimensional K V] (hQ : Q.radical = ⊥) :
     Q.IsMaxIsotropic W ↔ Q.IsTotallyIsotropic W ∧ 2 * finrank K W = finrank K V :=
   and_congr_right fun hW ↦ hW.orthogonal_polarBilin_eq_self_iff hQ
@@ -419,8 +423,8 @@ theorem IsMaxIsotropic.two_mul_finrank_eq [FiniteDimensional K V] (hQ : Q.radica
     (hW : Q.IsMaxIsotropic W) : 2 * finrank K W = finrank K V :=
   ((isMaxIsotropic_iff_two_mul_finrank_eq hQ).mp hW).2
 
-/-- In a quadratic space of dimension `2n` with trivial radical, a totally isotropic subspace of
-dimension `n` is maximal isotropic. -/
+/-- In a quadratic space of dimension $`2n` with trivial radical, a totally isotropic subspace of
+dimension {lean}`n` is maximal isotropic. -/
 theorem IsTotallyIsotropic.isMaxIsotropic_of_finrank_eq [FiniteDimensional K V]
     (hQ : Q.radical = ⊥) (hW : Q.IsTotallyIsotropic W) {n : ℕ} (hV : finrank K V = 2 * n)
     (hWn : finrank K W = n) : Q.IsMaxIsotropic W :=
@@ -432,8 +436,8 @@ theorem IsWeaklyMetabolic.even_finrank [FiniteDimensional K V] (hQ : Q.IsWeaklyM
   obtain ⟨W, hW⟩ := hQ.exists_isMaxIsotropic
   exact ⟨finrank K W, by rw [← hW.two_mul_finrank_eq hQ.radical_eq_bot]; ring⟩
 
-/-- In a weakly metabolic quadratic space of dimension `2n`, every maximal isotropic subspace has
-dimension `n`. -/
+/-- In a weakly metabolic quadratic space of dimension $`2n`, every maximal isotropic subspace has
+dimension {lean}`n`. -/
 theorem IsWeaklyMetabolic.finrank_eq [FiniteDimensional K V] (hQ : Q.IsWeaklyMetabolic) {n : ℕ}
     (hV : finrank K V = 2 * n) (hW : Q.IsMaxIsotropic W) : finrank K W = n := by
   have := hW.two_mul_finrank_eq hQ.radical_eq_bot
@@ -441,7 +445,7 @@ theorem IsWeaklyMetabolic.finrank_eq [FiniteDimensional K V] (hQ : Q.IsWeaklyMet
 
 /-! ### Weakly metabolic planes -/
 
-/-- A weakly metabolic plane is isometric to the hyperbolic plane `(K², xy)`. -/
+/-- A weakly metabolic plane is isometric to the hyperbolic plane $`(K^2, xy)`. -/
 theorem IsWeaklyMetabolic.equivalent_binaryQuadraticForm_zero (hQ : Q.IsWeaklyMetabolic)
     (hV : finrank K V = 2) : Q.Equivalent (binaryQuadraticForm K 0 0) := by
   have : FiniteDimensional K V := Module.finite_of_finrank_eq_succ hV
@@ -455,7 +459,7 @@ theorem IsWeaklyMetabolic.equivalent_binaryQuadraticForm_zero (hQ : Q.IsWeaklyMe
   exact Q.equivalent_binaryQuadraticForm_zero_of_polar_eq_one hV hw hf hwf
 
 /-- A two-dimensional quadratic space is weakly metabolic exactly when it is isometric to the
-hyperbolic plane `(K², xy)`. -/
+hyperbolic plane $`(K^2, xy)`. -/
 theorem isWeaklyMetabolic_iff_equivalent_binaryQuadraticForm_zero (hV : finrank K V = 2) :
     Q.IsWeaklyMetabolic ↔ Q.Equivalent (binaryQuadraticForm K 0 0) :=
   ⟨fun hQ ↦ hQ.equivalent_binaryQuadraticForm_zero hV, fun h ↦

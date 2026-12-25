@@ -10,32 +10,45 @@ public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate polynomial representation of coordinate quadratic forms
 
-Any quadratic form `Q : QuadraticForm R (ι → R)` on a finitely indexed coordinate module over a
-commutative ring `R` evaluates as a homogeneous polynomial of degree at most two in the coordinates:
-`Q x = ∑ i, Q (eᵢ) xᵢ² + ∑_{i ≠ j} polar Q eᵢ eⱼ · xᵢ xⱼ`, where `eᵢ = Pi.single i 1` and unordered
-off-diagonal pairs are indexed by `Sym2 ι`. This representation holds in every characteristic,
-including characteristic two where off-diagonal polar coefficients cannot be halved into a symmetric
-Gram matrix.
+Any quadratic form $`Q` of type {forward_lean}`QuadraticForm R (ι → R)` on a finitely indexed
+coordinate module over a commutative ring $`R` evaluates as a homogeneous polynomial of degree at
+most two in the coordinates:
+$`Q(x) = \sum_i Q(e_i) x_i^2 + \sum_{i \ne j} \operatorname{polar}(Q, e_i, e_j) \cdot x_i x_j`,
+where $`e_i = \operatorname{Pi.single}(i, 1)`
+and unordered off-diagonal pairs are indexed by {forward_lean}`Sym2 ι`.
+This representation holds in every characteristic, including characteristic two where off-diagonal
+polar coefficients cannot be halved into a symmetric Gram matrix.
 
 ## Main definitions and results
 
-* `QuadraticMap.toMvPolynomial`: the multivariate polynomial in `MvPolynomial ι R` representing a
-  coordinate quadratic form `Q : QuadraticForm R (ι → R)`.
-* `QuadraticMap.eval_toMvPolynomial`: evaluating `Q.toMvPolynomial` at `x : ι → R` recovers `Q x`.
-* `QuadraticMap.toMvPolynomial_isHomogeneous`: `Q.toMvPolynomial` is homogeneous of degree two.
-* `QuadraticMap.totalDegree_toMvPolynomial_le`: `Q.toMvPolynomial` has total degree at most `2`.
-* `QuadraticMap.toMvPolynomial_injective`: `toMvPolynomial` is injective.
-* `QuadraticMap.toMvPolynomialLinearMap`: `toMvPolynomial` bundled as an `R`-linear map.
-* `QuadraticMap.toMvPolynomial_weightedSumSquares`: on a diagonal form `weightedSumSquares R w`,
-  the off-diagonal polar terms vanish and `toMvPolynomial` reduces to `∑ i, C (w i) * X i ^ 2`.
+* {forward}`QuadraticMap.toMvPolynomial`: the multivariate polynomial in
+  $`\operatorname{MvPolynomial}(\iota, R)` representing a coordinate quadratic form $`Q` of type
+  {forward_lean}`QuadraticForm R (ι → R)`.
+* {forward}`QuadraticMap.eval_toMvPolynomial`: evaluating {forward}`QuadraticMap.toMvPolynomial` of
+  $`Q` at $`x : \iota \to R` recovers $`Q(x)`.
+* {forward}`QuadraticMap.toMvPolynomial_isHomogeneous`: {forward}`QuadraticMap.toMvPolynomial` of
+  $`Q` is homogeneous of degree two.
+* {forward}`QuadraticMap.totalDegree_toMvPolynomial_le`: {forward}`QuadraticMap.toMvPolynomial` of
+  $`Q` has total degree at most $`2`.
+* {forward}`QuadraticMap.toMvPolynomial_injective`:
+  {forward (full := QuadraticMap.toMvPolynomial)}`toMvPolynomial` is injective.
+* {forward}`QuadraticMap.toMvPolynomialLinearMap`:
+  {forward (full := QuadraticMap.toMvPolynomial)}`toMvPolynomial` bundled as an $`R`-linear map.
+* {forward}`QuadraticMap.toMvPolynomial_weightedSumSquares`: on a diagonal form
+  $`\operatorname{weightedSumSquares}(R, w)`, the off-diagonal polar terms vanish and
+  {forward (full := QuadraticMap.toMvPolynomial)}`toMvPolynomial` reduces to
+  $`\sum_i C(w(i)) \cdot X(i)^2`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter I, §1–§2.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter I, §1–§2.
 -/
 
 public section
@@ -48,27 +61,29 @@ namespace QuadraticMap
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
-/-- Off-diagonal cross-term monomial `polar Q eᵢ eⱼ · Xᵢ Xⱼ` attached to an unordered pair in
-`Sym2 ι`. -/
+/-- Off-diagonal cross-term monomial $`\operatorname{polar}(Q, e_i, e_j) \cdot X_i(X_j)` attached to
+an unordered pair in {lean}`Sym2 ι`. -/
 private def offDiagMonomial (Q : QuadraticForm R (ι → R)) : Sym2 ι → MvPolynomial ι R :=
   Sym2.lift ⟨fun i j ↦ C (polar Q (Pi.single i 1) (Pi.single j 1)) * X i * X j,
     fun i j ↦ by dsimp only; rw [polar_comm]; ring⟩
 
 /-- The multivariate polynomial representing a coordinate quadratic form
-`Q : QuadraticForm R (ι → R)`, assembled from the diagonal squares `Q (eᵢ) Xᵢ²` and the
-off-diagonal polar cross terms `polar Q eᵢ eⱼ · Xᵢ Xⱼ`. -/
+{lean}`Q : QuadraticForm R (ι → R)`, assembled from the diagonal squares $`Q (e_i) X_i^2` and the
+off-diagonal polar cross terms $`\operatorname{polar}(Q, e_i, e_j) \cdot X_i(X_j)`. -/
 def toMvPolynomial (Q : QuadraticForm R (ι → R)) : MvPolynomial ι R :=
   ∑ i : ι, C (Q (Pi.single i 1)) * X i ^ 2 +
     ∑ ij ∈ (Finset.univ : Finset ι).sym2 with ¬ ij.IsDiag, offDiagMonomial Q ij
 
-/-- Explicit expansion of `QuadraticMap.toMvPolynomial` into diagonal and off-diagonal sums. -/
+/-- Explicit expansion of {name}`QuadraticMap.toMvPolynomial` into diagonal and off-diagonal sums.
+-/
 theorem toMvPolynomial_def (Q : QuadraticForm R (ι → R)) :
     Q.toMvPolynomial = ∑ i : ι, C (Q (Pi.single i 1)) * X i ^ 2 +
       ∑ ij ∈ (Finset.univ : Finset ι).sym2 with ¬ ij.IsDiag,
         Sym2.lift ⟨fun i j ↦ C (polar Q (Pi.single i 1) (Pi.single j 1)) * X i * X j,
           fun i j ↦ by dsimp only; rw [polar_comm]; ring⟩ ij := (rfl)
 
-/-- Evaluating `Q.toMvPolynomial` at a coordinate tuple `x : ι → R` recovers `Q x`. -/
+/-- Evaluating {lean}`Q.toMvPolynomial` at a coordinate tuple $`x : \iota \to R` recovers
+{lean}`Q x`. -/
 @[simp]
 theorem eval_toMvPolynomial (Q : QuadraticForm R (ι → R)) (x : ι → R) :
     eval x Q.toMvPolynomial = Q x := by
@@ -137,7 +152,7 @@ theorem toMvPolynomial_eq_zero_iff (Q : QuadraticForm R (ι → R)) :
   ⟨fun h ↦ toMvPolynomial_injective (h.trans toMvPolynomial_zero.symm),
     fun h ↦ h ▸ toMvPolynomial_zero⟩
 
-/-- `toMvPolynomial` preserves addition of quadratic forms. -/
+/-- {name}`toMvPolynomial` preserves addition of quadratic forms. -/
 @[simp]
 theorem toMvPolynomial_add (Q₁ Q₂ : QuadraticForm R (ι → R)) :
     (Q₁ + Q₂).toMvPolynomial = Q₁.toMvPolynomial + Q₂.toMvPolynomial := by
@@ -161,7 +176,7 @@ theorem toMvPolynomial_add (Q₁ Q₂ : QuadraticForm R (ι → R)) :
   rw [h1, h2]
   abel
 
-/-- `toMvPolynomial` commutes with scalar multiplication. -/
+/-- {name}`toMvPolynomial` commutes with scalar multiplication. -/
 @[simp]
 theorem toMvPolynomial_smul (a : R) (Q : QuadraticForm R (ι → R)) :
     (a • Q).toMvPolynomial = a • Q.toMvPolynomial := by
@@ -176,32 +191,33 @@ theorem toMvPolynomial_smul (a : R) (Q : QuadraticForm R (ι → R)) :
         map_sub, map_mul, Algebra.smul_def, C_eq_algebraMap]
       ring
 
-/-- `toMvPolynomial` bundled as an `R`-linear map. -/
+/-- {name}`toMvPolynomial` bundled as an {lean}`R`-linear map. -/
 def toMvPolynomialLinearMap (R ι : Type*) [CommRing R] [Fintype ι] [DecidableEq ι] :
     QuadraticForm R (ι → R) →ₗ[R] MvPolynomial ι R where
   toFun := toMvPolynomial
   map_add' := toMvPolynomial_add
   map_smul' := toMvPolynomial_smul
 
-/-- Applying `QuadraticMap.toMvPolynomialLinearMap` to `Q` evaluates to `Q.toMvPolynomial`. -/
+/-- Applying {name}`QuadraticMap.toMvPolynomialLinearMap` to {lean}`Q` evaluates to
+{lean}`Q.toMvPolynomial`. -/
 @[simp]
 theorem toMvPolynomialLinearMap_apply (Q : QuadraticForm R (ι → R)) :
     toMvPolynomialLinearMap R ι Q = Q.toMvPolynomial := (rfl)
 
-/-- `toMvPolynomial` commutes with negation. -/
+/-- {name}`toMvPolynomial` commutes with negation. -/
 @[simp]
 theorem toMvPolynomial_neg (Q : QuadraticForm R (ι → R)) :
     (-Q).toMvPolynomial = -Q.toMvPolynomial :=
   map_neg (toMvPolynomialLinearMap R ι) Q
 
-/-- `toMvPolynomial` commutes with subtraction. -/
+/-- {name}`toMvPolynomial` commutes with subtraction. -/
 @[simp]
 theorem toMvPolynomial_sub (Q₁ Q₂ : QuadraticForm R (ι → R)) :
     (Q₁ - Q₂).toMvPolynomial = Q₁.toMvPolynomial - Q₂.toMvPolynomial :=
   map_sub (toMvPolynomialLinearMap R ι) Q₁ Q₂
 
-/-- On a diagonal form `weightedSumSquares R w`, all off-diagonal polar coefficients vanish, so
-`toMvPolynomial` reduces to `∑ i, C (w i) * X i ^ 2`. -/
+/-- On a diagonal form {lean}`weightedSumSquares R w`, all off-diagonal polar coefficients vanish,
+so {name}`toMvPolynomial` reduces to {lean}`∑ i, C (w i) * X i ^ 2`. -/
 @[simp]
 theorem toMvPolynomial_weightedSumSquares (w : ι → R) :
     (weightedSumSquares R w).toMvPolynomial = ∑ i : ι, C (w i) * X i ^ 2 := by

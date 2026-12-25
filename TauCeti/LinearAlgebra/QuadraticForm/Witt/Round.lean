@@ -12,54 +12,62 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Dual
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 import Mathlib.NumberTheory.SumFourSquares
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Round quadratic forms
 
-A quadratic form is *round* when its represented units are exactly its unit similarity factors,
-the units `c` with `c • Q ≅ Q`. This file proves that the diagonal one- and two-fold Pfister forms
-are round, over any commutative ring and with parameters that need not be units.
+A quadratic form is _round_ when its represented units are exactly its unit similarity factors, the
+units $`c` with $`c \cdot Q \cong Q`. This file proves that the diagonal one- and two-fold Pfister
+forms are round, over any commutative ring and with parameters that need not be units.
 
 It also develops roundness in every characteristic, as needed for quadratic Pfister forms
-`⟨⟨a₁, …, aₘ⟩⟩_b ⊗ [1, a₀]`. The binary form `[1, a₀] = x² + x y + a₀ y²` is the norm form of a
-quadratic algebra, and multiplication in that algebra shows that it is round. Tensoring with the
-binary bilinear Pfister form `⟨⟨a⟩⟩_b = ⟨1, -a⟩_b`, which sends `ρ` to `ρ ⊥ -a ρ`, preserves the
-property that every represented unit is a similarity factor. For such a `ρ` that is moreover
-nonzero, finite-dimensional and nonsingular, and for a unit `a`, `ρ ⊥ -a ρ` is isotropic exactly
-when it is hyperbolic, exactly when `ρ` represents `a`.
-These are the base case and the inductive step of the proof that quadratic Pfister forms of every
-fold are round.
+$`\langle\langle a_1, \ldots, a_m\rangle\rangle_b \otimes [1, a_0]`. The binary form
+$`[1, a_0] = x^2 + x y + a_0 y^2` is the norm form of a quadratic algebra, and multiplication in
+that algebra shows that it is round. Tensoring with the binary bilinear Pfister form
+$`\langle\langle a\rangle\rangle_b = \langle1, -a\rangle_b`, which sends $`\rho` to
+$`\rho \bot -a \rho`, preserves the property that every represented unit is a similarity factor. For
+such a $`\rho` that is moreover nonzero, finite-dimensional and nonsingular, and for a unit $`a`,
+$`\rho \bot -a \rho` is isotropic exactly when it is hyperbolic, exactly when $`\rho` represents
+$`a`. These are the base case and the inductive step of the proof that quadratic Pfister forms of
+every fold are round.
 
-The file then specializes the two-fold result to the sum of four squares `⟨1, 1, 1, 1⟩`, and
-deduces that `4 • ⟨c⟩ = 4 • ⟨1⟩` in `TauCeti.RegularFormClass` over a field when `c` is a sum of
-four squares, in particular when `c` is the image of a natural number.
+The file then specializes the two-fold result to the sum of four squares
+$`\langle1, 1, 1, 1\rangle`, and deduces that $`4 \cdot \langle c\rangle = 4 \cdot \langle1\rangle`
+in {name}`TauCeti.RegularFormClass` over a field when $`c` is a sum of four squares, in particular
+when $`c` is the image of a natural number.
 
 ## Main results
 
-* `TauCeti.oneFoldPfister_smul_equivalent_iff` characterizes similarity factors for
+* {forward}`TauCeti.oneFoldPfister_smul_equivalent_iff` characterizes similarity factors for
   one-fold Pfister forms.
-* `TauCeti.twoFoldPfister_smul_equivalent_iff` characterizes similarity factors for
+* {forward}`TauCeti.twoFoldPfister_smul_equivalent_iff` characterizes similarity factors for
   two-fold Pfister forms.
-* `TauCeti.sumFourSquares_smul_equivalent_iff`: the sum of four squares `⟨1, 1, 1, 1⟩`, the
-  two-fold Pfister form `⟨⟨-1, -1⟩⟩`, has as similarity factors exactly the units that are sums
-  of four squares.
-* `TauCeti.RegularFormClass.four_nsmul_mk_eq_of_mem_unitValueSet`: over a field, a sum of four
-  squares `c` satisfies `4 • ⟨c⟩ = 4 • ⟨1⟩` in `TauCeti.RegularFormClass`.
-* `TauCeti.RegularFormClass.four_nsmul_mk_eq_of_eq_natCast`: over a field, the image `m` of a
-  natural number satisfies `4 • ⟨m⟩ = 4 • ⟨1⟩`, by Lagrange's four-square theorem.
-* `TauCeti.binaryQuadraticForm_one_smul_equivalent_iff`: the binary form `[1, a₀]` is round.
-* `QuadraticMap.one_sub_smul_prod_neg_smul_equivalent`: `Q ⊥ -b Q` is similar to itself with
-  factor `1 - b` whenever `1 - b` is a unit.
-* `TauCeti.smul_prod_neg_smul_equivalent_of_represents`: the roundness step, from `ρ` to
-  `ρ ⊥ -a ρ`.
-* `TauCeti.prod_neg_smul_tfae`: for a nonzero, finite-dimensional, nonsingular `ρ` whose
-  represented units are similarity factors, and for a unit `a`, `ρ ⊥ -a ρ` is isotropic, exactly
-  when it is hyperbolic, exactly when `ρ` represents `a`.
+* {forward}`TauCeti.sumFourSquares_smul_equivalent_iff`: the sum of four squares
+  $`\langle1, 1, 1, 1\rangle`, the two-fold Pfister form $`\langle\langle-1, -1\rangle\rangle`, has
+  as similarity factors exactly the units that are sums of four squares.
+* {forward}`TauCeti.RegularFormClass.four_nsmul_mk_eq_of_mem_unitValueSet`: over a field, a sum of
+  four squares $`c` satisfies $`4 \cdot \langle c\rangle = 4 \cdot \langle1\rangle` in
+  {name}`TauCeti.RegularFormClass`.
+* {forward}`TauCeti.RegularFormClass.four_nsmul_mk_eq_of_eq_natCast`: over a field, the image $`m`
+  of a natural number satisfies $`4 \cdot \langle m\rangle = 4 \cdot \langle1\rangle`, by Lagrange's
+  four-square theorem.
+* {forward}`TauCeti.binaryQuadraticForm_one_smul_equivalent_iff`: the binary form $`[1, a_0]` is
+  round.
+* {forward}`QuadraticMap.one_sub_smul_prod_neg_smul_equivalent`: $`Q \bot -b Q` is similar to itself
+  with factor $`1 - b` whenever $`1 - b` is a unit.
+* {forward}`TauCeti.smul_prod_neg_smul_equivalent_of_represents`: the roundness step, from $`\rho`
+  to $`\rho \bot -a \rho`.
+* {forward}`TauCeti.prod_neg_smul_tfae`: for a nonzero, finite-dimensional, nonsingular $`\rho`
+  whose represented units are similarity factors, and for a unit $`a`, $`\rho \bot -a \rho` is
+  isotropic, exactly when it is hyperbolic, exactly when $`\rho` represents $`a`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter X, §1.
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter X, §1.
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §9
   (Example 9.3 and Proposition 9.8).
 -/
@@ -75,7 +83,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- A unit is a similarity factor of the one-fold Pfister form `⟨1, -a⟩` exactly when
+/-- A unit is a similarity factor of the one-fold Pfister form $`\langle1, -a\rangle` exactly when
 the form represents it. -/
 @[simp]
 theorem oneFoldPfister_smul_equivalent_iff (a : R) (c : Rˣ) :
@@ -92,8 +100,8 @@ theorem oneFoldPfister_smul_equivalent_iff (a : R) (c : Rˣ) :
   exact ⟨fun h => (mem_unitValueSet_binary_iff_equivalent (1 : R) (-a) c).mpr h.symm,
     fun h => ((mem_unitValueSet_binary_iff_equivalent (1 : R) (-a) c).mp h).symm⟩
 
-/-- A unit is a similarity factor of the two-fold Pfister form `⟨1, -a, -b, ab⟩` exactly
-when the form represents it. -/
+/-- A unit is a similarity factor of the two-fold Pfister form $`\langle1, -a, -b, ab\rangle`
+exactly when the form represents it. -/
 @[simp]
 theorem twoFoldPfister_smul_equivalent_iff (a b : R) (c : Rˣ) :
     ((c : R) • weightedSumSquares R ![1, -a, -b, a * b]).Equivalent
@@ -129,8 +137,9 @@ theorem twoFoldPfister_smul_equivalent_iff (a b : R) (c : Rˣ) :
     (c : R) * weightedSumSquares R ![1, -a, -b, a * b] x
   rw [e.map_app, QuaternionAlgebra.normForm_mul, hu, e.symm.map_app]
 
-/-- A unit is a similarity factor of the sum of four squares `⟨1, 1, 1, 1⟩` exactly when it is a
-sum of four squares. This is `TauCeti.twoFoldPfister_smul_equivalent_iff` for `a = b = -1`. -/
+/-- A unit is a similarity factor of the sum of four squares $`\langle1, 1, 1, 1\rangle` exactly
+when it is a sum of four squares. This is {name}`TauCeti.twoFoldPfister_smul_equivalent_iff` for
+$`a = b = -1`. -/
 @[simp]
 theorem sumFourSquares_smul_equivalent_iff (c : Rˣ) :
     ((c : R) • weightedSumSquares R fun _ : Fin 4 ↦ (1 : R)).Equivalent
@@ -141,8 +150,9 @@ theorem sumFourSquares_smul_equivalent_iff (c : Rˣ) :
     fin_cases i <;> simp
   simpa only [hone] using twoFoldPfister_smul_equivalent_iff (-1 : R) (-1) c
 
-/-- Over a field, if the unit `c` is a sum of four squares, then `⟨c, c, c, c⟩ ≅ ⟨1, 1, 1, 1⟩`,
-that is, `4 • ⟨c⟩ = 4 • ⟨1⟩` in `TauCeti.RegularFormClass`. -/
+/-- Over a field, if the unit {lean}`c` is a sum of four squares, then
+$`\langle c, c, c, c\rangle \cong \langle1, 1, 1, 1\rangle`, that is,
+$`4 \cdot \langle c\rangle = 4 \cdot \langle1\rangle` in {name}`TauCeti.RegularFormClass`. -/
 theorem RegularFormClass.four_nsmul_mk_eq_of_mem_unitValueSet {K : Type*} [Field K] {c : Kˣ}
     (hc : c ∈ unitValueSet (weightedSumSquares K fun _ : Fin 4 ↦ (1 : K))) :
     4 • Quotient.mk (regularFormSetoid K) ⟨1, fun _ ↦ c⟩ =
@@ -155,9 +165,10 @@ theorem RegularFormClass.four_nsmul_mk_eq_of_mem_unitValueSet {K : Type*} [Field
   funext i
   simp
 
-/-- Over a field, if the unit `m` is the image of a natural number `n`, then
-`⟨m, m, m, m⟩ ≅ ⟨1, 1, 1, 1⟩`, that is, `4 • ⟨m⟩ = 4 • ⟨1⟩` in `TauCeti.RegularFormClass`: by
-Lagrange's four-square theorem `n` is a sum of four squares. -/
+/-- Over a field, if the unit {lean}`m` is the image of a natural number {lean}`n`, then
+$`\langle m, m, m, m\rangle \cong \langle1, 1, 1, 1\rangle`, that is,
+$`4 \cdot \langle m\rangle = 4 \cdot \langle1\rangle` in {name}`TauCeti.RegularFormClass`: by
+Lagrange's four-square theorem {lean}`n` is a sum of four squares. -/
 theorem RegularFormClass.four_nsmul_mk_eq_of_eq_natCast {K : Type*} [Field K] {m : Kˣ} {n : ℕ}
     (hm : (m : K) = n) :
     4 • Quotient.mk (regularFormSetoid K) ⟨1, fun _ ↦ m⟩ =
@@ -172,18 +183,18 @@ theorem RegularFormClass.four_nsmul_mk_eq_of_eq_natCast {K : Type*} [Field K] {m
 
 /-! ### The norm form of a quadratic algebra -/
 
-/-- The binary form `[1, a₀] = x² + x y + a₀ y²` is the norm form of the quadratic algebra
-`R[ω] / (ω² - ω + a₀)`, read in the basis `1, ω`. -/
+/-- The binary form $`[1, a_0] = x^2 + x y + a_0 y^2` is the norm form of the quadratic algebra
+$`R[\omega] / (\omega^2 - \omega + a_0)`, read in the basis $`1, \omega`. -/
 theorem binaryQuadraticForm_one_linearEquivTuple (a₀ : R) (z : QuadraticAlgebra R (-a₀) 1) :
     binaryQuadraticForm R 1 a₀ (QuadraticAlgebra.linearEquivTuple (-a₀) 1 z) = z.norm := by
   simp [QuadraticAlgebra.linearEquivTuple_apply, QuadraticAlgebra.norm_def]
   ring
 
-/-- **The binary form `[1, a₀]` is round** (Elman–Karpenko–Merkurjev, Example 9.3): a unit is a
-similarity factor of `[1, a₀] = x² + x y + a₀ y²` exactly when the form represents it. Left
-multiplication by an element of norm `c` in the quadratic algebra `R[ω] / (ω² - ω + a₀)` is a
-similarity with factor `c`. No hypothesis on `a₀` or on the characteristic is needed: the algebra
-may be split or nonreduced. -/
+/-- *The binary form $`[1, a_0]` is round* (Elman–Karpenko–Merkurjev, Example 9.3): a unit is a
+similarity factor of $`[1, a_0] = x^2 + x y + a_0 y^2` exactly when the form represents it. Left
+multiplication by an element of norm {lean}`c` in the quadratic algebra
+$`R[\omega] / (\omega^2 - \omega + a_0)` is a similarity with factor {lean}`c`. No hypothesis on
+{lean}`a₀` or on the characteristic is needed: the algebra may be split or nonreduced. -/
 @[simp]
 theorem binaryQuadraticForm_one_smul_equivalent_iff (a₀ : R) (c : Rˣ) :
     ((c : R) • binaryQuadraticForm R 1 a₀).Equivalent (binaryQuadraticForm R 1 a₀) ↔
@@ -204,9 +215,10 @@ theorem binaryQuadraticForm_one_smul_equivalent_iff (a₀ : R) (c : Rˣ) :
 
 /-! ### The roundness step -/
 
-/-- **`Q ⊥ -b Q` is similar to itself with factor `1 - b`**: if `1 - b` is a unit, then
-`(1 - b)(Q ⊥ -b Q) ≅ Q ⊥ -b Q`, through `(u, v) ↦ (u + b v, u + v)`. This is the value `1 - b` of
-the binary bilinear Pfister form `⟨1, -b⟩`, tensored with `Q`. -/
+/-- *$`Q \bot -b Q` is similar to itself with factor $`1 - b`*: if $`1 - b` is a unit, then
+$`(1 - b)(Q \bot -b Q) \cong Q \bot -b Q`, through $`(u, v) \mapsto (u + b v, u + v)`. This is the
+value $`1 - b` of the binary bilinear Pfister form $`\langle1, -b\rangle`, tensored with {lean}`Q`.
+-/
 theorem _root_.QuadraticMap.one_sub_smul_prod_neg_smul_equivalent {M N : Type*}
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (Q : QuadraticMap R M N) {b : R}
     (hb : IsUnit (1 - b)) :
@@ -239,8 +251,8 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- If every unit represented by `ρ` is a similarity factor of `ρ`, then every unit represented by
-`ρ` is a similarity factor of `ρ ⊥ -b ρ`. -/
+/-- If every unit represented by {lean}`ρ` is a similarity factor of {lean}`ρ`, then every unit
+represented by {lean}`ρ` is a similarity factor of $`\rho \bot -b \rho`. -/
 private theorem smul_prod_neg_smul_equivalent_of_represents_self {ρ : QuadraticForm K V}
     (hρ : ∀ c : Kˣ, ρ.Represents (c : K) → ((c : K) • ρ).Equivalent ρ) (b : K) {d : Kˣ}
     (hd : ρ.Represents (d : K)) :
@@ -248,18 +260,19 @@ private theorem smul_prod_neg_smul_equivalent_of_represents_self {ρ : Quadratic
   rw [smul_prod, smul_comm (d : K) (-b) ρ]
   exact (hρ d hd).prod ((hρ d hd).smul (-b))
 
-/-- If every unit represented by `ρ` is a similarity factor of `ρ`, then so is the inverse of
-every nonzero value of `ρ`. -/
+/-- If every unit represented by {lean}`ρ` is a similarity factor of {lean}`ρ`, then so is the
+inverse of every nonzero value of {lean}`ρ`. -/
 private theorem inv_smul_equivalent_of_represents {ρ : QuadraticForm K V}
     (hρ : ∀ c : Kˣ, ρ.Represents (c : K) → ((c : K) • ρ).Equivalent ρ) {x : K} (hx : x ≠ 0)
     (h : ρ.Represents x) : ((x⁻¹ : K) • ρ).Equivalent ρ := by
   simpa [smul_smul, inv_mul_cancel₀ hx] using ((hρ (Units.mk0 x hx) h).smul x⁻¹).symm
 
-/-- **The roundness step** (Elman–Karpenko–Merkurjev, Proposition 9.8): if every unit represented
-by a quadratic form `ρ` is a similarity factor of `ρ`, then the same holds for
-`⟨⟨a⟩⟩_b ⊗ ρ = ρ ⊥ -a ρ`, for every scalar `a`. Applied to a round `ρ`, which represents `1`, this
-says that `⟨⟨a⟩⟩_b ⊗ ρ` is again round: it represents `1` too, so it represents each of its
-similarity factors (`QuadraticMap.represents_of_smul_equivalent`). -/
+/-- *The roundness step* (Elman–Karpenko–Merkurjev, Proposition 9.8): if every unit represented by a
+quadratic form {lean}`ρ` is a similarity factor of {lean}`ρ`, then the same holds for
+$`\langle\langle a\rangle\rangle_b \otimes \rho = \rho \bot -a \rho`, for every scalar {lean}`a`.
+Applied to a round {lean}`ρ`, which represents $`1`, this says that
+$`\langle\langle a\rangle\rangle_b \otimes \rho` is again round: it represents $`1` too, so it
+represents each of its similarity factors ({name}`QuadraticMap.represents_of_smul_equivalent`). -/
 theorem smul_prod_neg_smul_equivalent_of_represents {ρ : QuadraticForm K V}
     (hρ : ∀ c : Kˣ, ρ.Represents (c : K) → ((c : K) • ρ).Equivalent ρ) (a : K) (c : Kˣ)
     (hc : (ρ.prod ((-a) • ρ)).Represents (c : K)) :
@@ -304,14 +317,16 @@ theorem smul_prod_neg_smul_equivalent_of_represents {ρ : QuadraticForm K V}
     (isUnit_iff_ne_zero.mpr (right_ne_zero_of_mul (hcb ▸ c.ne_zero)))).smul (ρ u)).trans
     (smul_prod_neg_smul_equivalent_of_represents_self hρ b (d := Units.mk0 _ hx) (hrep u))
 
-/-- **Isotropy of `⟨⟨a⟩⟩_b ⊗ ρ`** (Elman–Karpenko–Merkurjev, Proposition 9.8): let `ρ` be a nonzero
-finite-dimensional quadratic form with nondegenerate polar form, every represented unit of which
-is a similarity factor (for instance a round form). For a unit `a`, the following are equivalent:
-* `ρ ⊥ -a ρ` is isotropic;
-* `ρ ⊥ -a ρ` is hyperbolic, isometric to the hyperbolic form on `Module.Dual K V × V`;
-* `ρ` represents `a`.
+/-- *Isotropy of $`\langle\langle a\rangle\rangle_b \otimes \rho`* (Elman–Karpenko–Merkurjev,
+Proposition 9.8): let {lean}`ρ` be a nonzero finite-dimensional quadratic form with nondegenerate
+polar form, every represented unit of which is a similarity factor (for instance a round form). For
+a unit {lean}`a`, the following are equivalent:
+* $`\rho \bot -a \rho` is isotropic;
+* $`\rho \bot -a \rho` is hyperbolic, isometric to the hyperbolic form on
+  {lean}`Module.Dual K V × V`;
+* {lean}`ρ` represents {lean}`a`.
 
-No assumption on the characteristic of `K` is needed. -/
+No assumption on the characteristic of {lean}`K` is needed. -/
 theorem prod_neg_smul_tfae [FiniteDimensional K V] [Nontrivial V] {ρ : QuadraticForm K V}
     (hρ : ∀ c : Kˣ, ρ.Represents (c : K) → ((c : K) • ρ).Equivalent ρ)
     (hρn : ρ.polarBilin.Nondegenerate) (a : Kˣ) :

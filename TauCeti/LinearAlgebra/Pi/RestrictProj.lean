@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection of a product onto a set of coordinates
 
-For a decidable predicate `p` on the index set `ι`, the projection
-`TauCeti.restrictProj R p : (∀ i, M i) →ₗ[R] ∀ i, M i` keeps the coordinates at the indices
-satisfying `p` and replaces the others by zero (`TauCeti.restrictProj_apply`). It is the `Pi`
-analogue of `DFinsupp.filterLinearMap`, as an endomorphism of the product.
+For a decidable predicate $`p` on the index set $`\iota`, the projection
+{forward}`TauCeti.restrictProj` (applied to $`R` and $`p`), an $`R`-linear endomorphism of
+$`\prod_i M_i`, keeps the coordinates at the indices satisfying $`p` and replaces the others by
+zero ({forward}`TauCeti.restrictProj_apply`). It is the
+product-type analogue of {name (scope := "Mathlib.Data.DFinsupp.Module")}`DFinsupp.filterLinearMap`,
+as an endomorphism of the product.
 
 The chains of the Bott complex restricted to a set of critical components, and the chains of a
 complex filtered by a value on its generators, are the motivating examples.
@@ -27,8 +32,8 @@ variable {R : Type*} [Semiring R] {ι : Type*} {M : ι → Type*} [∀ i, AddCom
   [∀ i, Module R (M i)]
 
 variable (R) (p : ι → Prop) [DecidablePred p] in
-/-- **The projection onto the coordinates in `p`**, which keeps the coordinates at the indices of
-`p` and replaces the others by zero. -/
+/-- *The projection onto the coordinates in {lean}`p`*, which keeps the coordinates at the indices
+of {lean}`p` and replaces the others by zero. -/
 def restrictProj : (∀ i, M i) →ₗ[R] ∀ i, M i :=
   LinearMap.pi fun i ↦ if p i then LinearMap.proj i else 0
 

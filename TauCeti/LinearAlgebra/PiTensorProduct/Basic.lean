@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about indexed tensor products
 
 A scalar that annihilates one factor annihilates the whole indexed tensor product. For the scalar
-`2`, this says that if every element of one factor is its own additive inverse, then so is every
+$`2`, this says that if every element of one factor is its own additive inverse, then so is every
 element of the indexed tensor product. That holds over a ring of characteristic two and also, for
-instance, for a module of `𝔽₂`-valued cochains regarded over `ℤ`; it is how terms appearing twice
-cancel in sign-free constructions on tensor powers. Over a single index, the tensor product is its
-one factor: factorwise maps are their component there, and every element of a tensor power is a
-pure tensor. Reindexing a tensor over a sum `ι ⊕ ι₂` along a sum of two bijections reindexes the
-two blocks of `PiTensorProduct.tmulEquiv` separately.
+instance, for a module of $`\mathbb{F}_2`-valued cochains regarded over $`\mathbb{Z}`; it is how
+terms appearing twice cancel in sign-free constructions on tensor powers. Over a single index, the
+tensor product is its one factor: factorwise maps are their component there, and every element of a
+tensor power is a pure tensor. Reindexing a tensor over a sum $`\iota \oplus \iota_2` along a sum of
+two bijections reindexes the two blocks of {name}`PiTensorProduct.tmulEquiv` separately.
 
 ## Main results
 
-* `PiTensorProduct.smul_eq_zero_of_forall_smul_eq_zero`: a scalar that annihilates one factor
-  annihilates every element of the indexed tensor product.
-* `PiTensorProduct.reindex_sumCongr_tmulEquiv`: reindexing along a sum of bijections acts block by
-  block on `PiTensorProduct.tmulEquiv`.
-* `PiTensorProduct.subsingletonEquiv_map`: over a single index, a factorwise map is its component
-  at that index.
-* `PiTensorProduct.reindex_perm_comp`: composing permutation reindexings of a constant family.
-* `TauCeti.PiTensorProduct.exists_eq_tprod_of_subsingleton`: over a single index, every element
-  of a tensor power is a pure tensor.
+* {forward}`PiTensorProduct.smul_eq_zero_of_forall_smul_eq_zero`: a scalar that annihilates one
+  factor annihilates every element of the indexed tensor product.
+* {forward}`PiTensorProduct.reindex_sumCongr_tmulEquiv`: reindexing along a sum of bijections acts
+  block by block on {name}`PiTensorProduct.tmulEquiv`.
+* {forward}`PiTensorProduct.subsingletonEquiv_map`: over a single index, a factorwise map is its
+  component at that index.
+* {forward}`PiTensorProduct.reindex_perm_comp`: composing permutation reindexings of a constant
+  family.
+* {forward}`TauCeti.PiTensorProduct.exists_eq_tprod_of_subsingleton`: over a single index, every
+  element of a tensor power is a pure tensor.
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace PiTensorProduct
 variable {ι : Type uι} {R : Type uR} [CommSemiring R] {M : ι → Type uM}
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- If the scalar `r` annihilates the factor at `i`, then it annihilates every element of the
-indexed tensor product. No hypothesis is needed on the other factors. -/
+/-- If the scalar {lean}`r` annihilates the factor at {lean}`i`, then it annihilates every element
+of the indexed tensor product. No hypothesis is needed on the other factors. -/
 theorem smul_eq_zero_of_forall_smul_eq_zero (x : ⨂[R] i, M i) (i : ι) {r : R}
     (hr : ∀ m : M i, r • m = 0) : r • x = 0 := by
   classical
@@ -56,8 +60,8 @@ theorem smul_eq_zero_of_forall_smul_eq_zero (x : ⨂[R] i, M i) (i : ι) {r : R}
     rw [smul_comm, ← h, smul_zero]
   | add x y hx hy => rw [smul_add, hx, hy, add_zero]
 
-/-- Reindexing a tensor over `ι ⊕ ι₂` along a sum of two bijections reindexes the two blocks of
-`tmulEquiv` separately. -/
+/-- Reindexing a tensor over $`\iota \oplus \iota_2` along a sum of two bijections reindexes the two
+blocks of {name}`tmulEquiv` separately. -/
 theorem reindex_sumCongr_tmulEquiv {ι₂ κ κ₂ N : Type*} [AddCommMonoid N] [Module R N]
     (e : ι ≃ κ) (e₂ : ι₂ ≃ κ₂) (x : ⨂[R] _ : ι, N) (y : ⨂[R] _ : ι₂, N) :
     reindex R (fun _ ↦ N) (e.sumCongr e₂) (tmulEquiv R N (x ⊗ₜ y)) =
@@ -74,8 +78,8 @@ theorem reindex_sumCongr_tmulEquiv {ι₂ κ κ₂ N : Type*} [AddCommMonoid N] 
     | add y y' hy hy' => simp only [TensorProduct.tmul_add, map_add, hy, hy']
   | add x x' hx hx' => simp only [TensorProduct.add_tmul, map_add, hx, hx']
 
-/-- On a tensor product with a single factor `i₀`, `PiTensorProduct.subsingletonEquiv` turns a
-factorwise map into its component at `i₀`. -/
+/-- On a tensor product with a single factor {lean}`i₀`, {name}`PiTensorProduct.subsingletonEquiv`
+turns a factorwise map into its component at {lean}`i₀`. -/
 theorem subsingletonEquiv_map [Subsingleton ι] (i₀ : ι) {N : ι → Type*}
     [∀ i, AddCommMonoid (N i)] [∀ i, Module R (N i)] (f : ∀ i, M i →ₗ[R] N i) (x : ⨂[R] i, M i) :
     subsingletonEquiv i₀ (map f x) = f i₀ (subsingletonEquiv i₀ x) := by
@@ -106,8 +110,8 @@ namespace TauCeti.PiTensorProduct
 
 variable {ι : Type uι} {R : Type uR} {M : Type uM} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- Over a single index `i₀`, every element of a tensor power of `M` is a pure tensor
-`tprod R fun _ ↦ y`. -/
+/-- Over a single index {lean}`i₀`, every element of a tensor power of {lean}`M` is a pure tensor
+{lean}`fun y : M ↦ PiTensorProduct.tprod R fun _ : ι ↦ y` applied to some $`y`. -/
 theorem exists_eq_tprod_of_subsingleton [Subsingleton ι] (i₀ : ι) (x : ⨂[R] _ : ι, M) :
     ∃ y, x = PiTensorProduct.tprod R fun _ ↦ y :=
   ⟨_, ((PiTensorProduct.subsingletonEquiv i₀).symm_apply_apply x).symm.trans

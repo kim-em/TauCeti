@@ -8,24 +8,29 @@ module
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic maps from exponentials of a biadditive form
 
-Let `H` be a subgroup of an abelian group `G` with `G ⧸ H` a torsion group (for instance finite),
-`ψ` a biadditive complex form on `G`, and `q` a function on `G ⧸ H` with `q (x) = exp (ψ (x, x))`
-for every representative `x`. With `n` the order of the class of `x`, `n x ∈ H`, so
-`q (x) ^ (n²) = exp (ψ (n x, n x)) = q (0) = 1`: every value of
-`q` is a root of unity, hence `e^{2πi Q (x)}` for a class `Q (x) ∈ ℚ/ℤ`
-(`TauCeti.mem_range_expCircle_iff`). The function `Q` is a `ℚ/ℤ`-valued quadratic map on `G ⧸ H`
-(`TauCeti.exists_quadraticMap_expCircle_eq`). For any `Q` with `e^{2πi Q} = q`, quadratic or not,
-the polar form of `Q` corresponds to `exp (ψ (x, y) + ψ (y, x))` (`TauCeti.expCircle_polar`).
+Let $`H` be a subgroup of an abelian group $`G` with $`G / H` a torsion group (for instance finite),
+$`\psi` a biadditive complex form on $`G`, and $`q` a function on $`G / H` with
+$`q (x) = \exp (\psi (x, x))` for every representative $`x`. With $`n` the order of the class of
+$`x`, $`n x \in H`, so $`q (x)^{n^2} = \exp (\psi (n x, n x)) = q (0) = 1`: every value of $`q` is a
+root of unity, hence $`e^{2\pi i Q (x)}` for a class $`Q (x) \in \mathbb{Q}/\mathbb{Z}`
+({name}`TauCeti.mem_range_expCircle_iff`). The function $`Q` is a $`\mathbb{Q}/\mathbb{Z}`-valued
+quadratic map on $`G / H` ({forward}`TauCeti.exists_quadraticMap_expCircle_eq`). For any $`Q` with
+$`e^{2\pi i Q} = q`, quadratic or not, the polar form of $`Q` corresponds to
+$`\exp (\psi (x, y) + \psi (y, x))` ({forward}`TauCeti.expCircle_polar`).
 
 ## Main results
 
-* `TauCeti.exists_quadraticMap_expCircle_eq`: `q = e^{2πi Q}` for a `ℚ/ℤ`-valued quadratic map `Q`
-  on `G ⧸ H`.
-* `TauCeti.expCircle_polar`: `e^{2πi polar Q (x, y)} = exp (ψ (x, y) + ψ (y, x))`.
+* {forward}`TauCeti.exists_quadraticMap_expCircle_eq`: $`q = e^{2\pi i Q}` for a
+  $`\mathbb{Q}/\mathbb{Z}`-valued quadratic map $`Q` on $`G / H`.
+* {forward}`TauCeti.expCircle_polar`:
+  $`e^{2\pi i \operatorname{polar} Q (x, y)} = \exp (\psi (x, y) + \psi (y, x))`.
 -/
 
 public section
@@ -36,7 +41,8 @@ namespace TauCeti
 
 variable {G : Type*} [AddCommGroup G] {H : AddSubgroup G} {ψ : G →+ G →+ ℂ} {q : G ⧸ H → ℂ}
 
-/-- On a torsion quotient, every value of `q` is a value of `expCircle`: it is a root of unity. -/
+/-- On a torsion quotient, every value of {lean}`q` is a value of {name}`expCircle`: it is a root of
+unity. -/
 private theorem exists_expCircle_eq (ht : IsAddTorsion (G ⧸ H)) (hq : ∀ x : G, q x = exp (ψ x x))
     (z : G ⧸ H) : ∃ r : AddCircle (1 : ℚ), expCircle r = q z := by
   induction z using QuotientAddGroup.induction_on with | H x =>
@@ -53,8 +59,9 @@ private theorem exists_expCircle_eq (ht : IsAddTorsion (G ⧸ H)) (hq : ∀ x : 
   push_cast
   ring
 
-/-- **The polar form of an exponent of `q`.** If `q (x) = exp (ψ (x, x))` for every representative
-`x` and `e^{2πi Q} = q`, then `e^{2πi polar Q (x, y)} = exp (ψ (x, y) + ψ (y, x))`. -/
+/-- *The polar form of an exponent of {lean}`q`.* If $`q (x) = \exp (\psi (x, x))` for every
+representative {lean}`x` and $`e^{2\pi i Q} = q`, then
+$`e^{2\pi i \operatorname{polar} Q (x, y)} = \exp (\psi (x, y) + \psi (y, x))`. -/
 theorem expCircle_polar {Q : G ⧸ H → AddCircle (1 : ℚ)} (hq : ∀ x : G, q x = exp (ψ x x))
     (hQ : ∀ z, expCircle (Q z) = q z) (x y : G) :
     expCircle (QuadraticMap.polar Q (x : G ⧸ H) y) = exp (ψ x y + ψ y x) := by
@@ -69,9 +76,10 @@ theorem expCircle_polar {Q : G ⧸ H → AddCircle (1 : ℚ)} (hq : ∀ x : G, q
   simp only [map_add, AddMonoidHom.add_apply]
   ring
 
-/-- **The exponential of a biadditive form on a torsion quotient comes from a quadratic map.** If
-`G ⧸ H` is a torsion group (for instance finite) and `q (x) = exp (ψ (x, x))` for every
-representative `x`, then `q = e^{2πi Q}` for a `ℚ/ℤ`-valued quadratic map `Q` on `G ⧸ H`. -/
+/-- *The exponential of a biadditive form on a torsion quotient comes from a quadratic map.* If
+$`G / H` is a torsion group (for instance finite) and $`q (x) = \exp (\psi (x, x))` for every
+representative $`x`, then $`q = e^{2\pi i Q}` for a $`\mathbb{Q}/\mathbb{Z}`-valued quadratic map
+$`Q` on $`G / H`. -/
 theorem exists_quadraticMap_expCircle_eq (ht : IsAddTorsion (G ⧸ H))
     (hq : ∀ x : G, q x = exp (ψ x x)) :
     ∃ Q : QuadraticMap ℤ (G ⧸ H) (AddCircle (1 : ℚ)), ∀ z, expCircle (Q z) = q z := by

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Component.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root relations inside an irreducible component
 
-Root strings stay in a single irreducible component.
-`RootPairing.ambientComponentPairing` restricts root indices while retaining the ambient modules
-and pairing. For roots in the component, membership in integer root strings and both ascending
-and descending root-string lengths agree with those in the original root pairing.
-These comparisons do not require an integral splitting of the ambient weight or coweight lattice.
+Root strings stay in a single irreducible component. {forward}`RootPairing.ambientComponentPairing`
+restricts root indices while retaining the ambient modules and pairing. For roots in the component,
+membership in integer root strings and both ascending and descending root-string lengths agree with
+those in the original root pairing. These comparisons do not require an integral splitting of the
+ambient weight or coweight lattice.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section
@@ -31,8 +34,9 @@ namespace RootPairing
 variable {ι R M N : Type*} [CommRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The roots and coroots of one component, retaining the full ambient modules and pairing.
-Unlike `RootPairing.componentPairing`, this construction needs no field or integral splitting. -/
+/-- The roots and coroots of one component, retaining the full ambient modules and pairing. Unlike
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Component.Pairing")}`RootPairing.componentPairing`,
+this construction needs no field or integral splitting. -/
 noncomputable def ambientComponentPairing (P : RootPairing ι R M N) (C : P.Component) :
     RootPairing C.supp R M N where
   toLinearMap := P.toLinearMap

@@ -9,25 +9,30 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.RootSystem.Defs
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-extended coroot span and its complement
 
-Let `P` be a root pairing over `R` with finitely many roots, and let `A` be an `R`-algebra which is
-also a `ℚ`-algebra. In the scalar extension `A ⊗[R] N` of the coweight space, the span of the
-coroots and the common kernel of the roots are complementary. The coweight space need not be
-finite or free, and `R` need not embed in `A`, so `A ⊗[R] N` need not carry a root pairing.
+Let $`P` be a root pairing over $`R` with finitely many roots, and let $`A` be an $`R`-algebra which
+is also a $`\mathbb{Q}`-algebra. In the scalar extension $`A \otimes_{R} N` of the coweight space,
+the span of the coroots and the common kernel of the roots are complementary. The coweight space
+need not be finite or free, and $`R` need not embed in $`A`, so $`A \otimes_{R} N` need not carry a
+root pairing.
 
-The proof averages over the finite group of permutations of the roots induced by the Weyl group,
-as in `RootPairing.disjoint_rootSpan_corootKer`.
+The proof averages over the finite group of permutations of the roots induced by the Weyl group, as
+in
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.BaseChange.Balanced.Finite")}`RootPairing.disjoint_rootSpan_corootKer`.
 
 ## Main results
 
-* `RootPairing.isCompl_span_coroot_iInf_ker_baseChange`: the complement described above.
+* {forward}`RootPairing.isCompl_span_coroot_iInf_ker_baseChange`: the complement described above.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section
@@ -74,8 +79,8 @@ private lemma exists_mem_span_coroot_baseChange_root'_sub {g : Equiv.Perm ι}
 
 variable (A) [Finite ι] [Algebra ℚ A]
 
-/-- For finitely many roots and a `ℚ`-algebra `A`, the scalar-extended coroot span and the common
-kernel of the scalar-extended roots are complementary in `A ⊗[R] N`. -/
+/-- For finitely many roots and a $`\mathbb{Q}`-algebra {lean}`A`, the scalar-extended coroot span
+and the common kernel of the scalar-extended roots are complementary in $`A \otimes_{R} N`. -/
 theorem isCompl_span_coroot_iInf_ker_baseChange :
     IsCompl (Submodule.span A (range fun i ↦ (1 : A) ⊗ₜ[R] P.coroot i))
       (⨅ i, LinearMap.ker ((P.root' i).baseChange A)) := by

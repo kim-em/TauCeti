@@ -11,24 +11,27 @@ import TauCeti.Algebra.CharP.Two
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.CharTwo
 import TauCeti.RingTheory.Finite.ArtinSchreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anisotropic binary forms over a finite field of characteristic two
 
-Let `k` be a finite field of characteristic two, viewed as an algebra over `ZMod 2`. The binary
-form `[1, c]`, that is `x ^ 2 + x * y + c * y ^ 2`, is isotropic exactly when `c = t ^ 2 + t` for
-some `t : k`, and over a finite field these `c` are the elements of absolute trace zero. For
-`a ≠ 0` the plane `[a, b]` is isometric to the scalar multiple `a • [1, a * b]`, and for `a = 0`
-it is isotropic.
+Let $`k` be a finite field of characteristic two, viewed as an algebra over {lean}`ZMod 2`. The
+binary form $`[1, c]`, that is $`x^2 + x \cdot y + c \cdot y^2`, is isotropic exactly when
+$`c = t^2 + t` for some $`t : k`, and over a finite field these $`c` are the elements of absolute
+trace zero. For $`a \ne 0` the plane $`[a, b]` is isometric to the scalar multiple
+$`a \cdot [1, a \cdot b]`, and for $`a = 0` it is isotropic.
 
 ## Main statements
 
-* `TauCeti.anisotropic_binaryQuadraticForm_iff_trace_mul_ne_zero`: the plane `[a, b]` is
-  anisotropic exactly when `Tr (a * b) ≠ 0`.
+* {forward}`TauCeti.anisotropic_binaryQuadraticForm_iff_trace_mul_ne_zero`: the plane $`[a, b]` is
+  anisotropic exactly when $`\operatorname{Tr} (a \cdot b) \ne 0`.
 
 ## References
 
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   Example 7.6.
 -/
 
@@ -38,9 +41,9 @@ attribute [local instance] TauCeti.charP_two_of_algebra_zmod_two
 
 namespace TauCeti
 
-/-- Over a finite field `k` of characteristic two, the plane `[a, b]`, that is
-`a * x ^ 2 + x * y + b * y ^ 2`, is anisotropic exactly when the absolute trace of `a * b` is
-nonzero. -/
+/-- Over a finite field {lean}`k` of characteristic two, the plane $`[a, b]`, that is
+$`a \cdot x^2 + x \cdot y + b \cdot y^2`, is anisotropic exactly when the absolute trace of
+$`a \cdot b` is nonzero. -/
 @[simp low]
 theorem anisotropic_binaryQuadraticForm_iff_trace_mul_ne_zero {k : Type*} [Field k] [Finite k]
     [Algebra (ZMod 2) k] (a b : k) :

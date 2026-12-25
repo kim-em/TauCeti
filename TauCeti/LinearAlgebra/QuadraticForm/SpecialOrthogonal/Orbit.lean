@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of nondegenerate special orthogonal groups
 
 A special orthogonal transformation carries any vector of a fixed nonzero norm to any other,
 provided the nondegenerate quadratic space has dimension at least two. This is the linear-algebra
-input for transitive actions on nonzero quadratic levels; see Lawson--Michelsohn, *Spin Geometry*,
+input for transitive actions on nonzero quadratic levels; see Lawson--Michelsohn, _Spin Geometry_,
 Chapter I, Section 2.
 
-The relative form `exists_specialOrthogonal_map_eq_of_nondegenerate_restrict` works inside a
-regular subspace `U` of dimension at least two, possibly of a degenerate ambient space: the
-transformation is a product of two reflections in vectors of `U`, so it moreover fixes the
-orthogonal complement of `U` pointwise. This is how an anisotropic vector of a middle space is
-moved while a surrounding isotropic flag stays fixed. Regularity of `U` is used only to find an
-anisotropic vector of `U` orthogonal to the target; `exists_specialOrthogonal_map_eq_of_isOrtho`
+The relative form
+{forward (full := QuadraticMap.exists_specialOrthogonal_map_eq_of_nondegenerate_restrict)}`exists_specialOrthogonal_map_eq_of_nondegenerate_restrict`
+works inside a regular subspace $`U` of dimension at least two, possibly of a degenerate ambient
+space: the transformation is a product of two reflections in vectors of $`U`, so it moreover fixes
+the orthogonal complement of $`U` pointwise. This is how an anisotropic vector of a middle space is
+moved while a surrounding isotropic flag stays fixed. Regularity of $`U` is used only to find an
+anisotropic vector of $`U` orthogonal to the target;
+{forward (full := QuadraticMap.exists_specialOrthogonal_map_eq_of_isOrtho)}`exists_specialOrthogonal_map_eq_of_isOrtho`
 takes such a vector as a hypothesis instead.
 -/
 
@@ -38,10 +43,11 @@ universe u v
 variable {K : Type u} {V : Type v} [Field K] [NeZero (2 : K)]
   [AddCommGroup V] [Module K V]
 
-/-- A special orthogonal transformation carries a vector `x` of a subspace `U` to any vector `y` of
-`U` with the same nonzero norm, provided `U` contains an anisotropic vector `z` orthogonal to `y`.
-It is a product of two reflections in vectors of `U`, so it fixes the orthogonal complement of `U`
-pointwise. Neither the ambient form nor `U` need be nondegenerate or finite-dimensional. -/
+/-- A special orthogonal transformation carries a vector {lean}`x` of a subspace {lean}`U` to any
+vector {lean}`y` of {lean}`U` with the same nonzero norm, provided {lean}`U` contains an anisotropic
+vector {lean}`z` orthogonal to {lean}`y`. It is a product of two reflections in vectors of
+{lean}`U`, so it fixes the orthogonal complement of {lean}`U` pointwise. Neither the ambient form
+nor {lean}`U` need be nondegenerate or finite-dimensional. -/
 theorem exists_specialOrthogonal_map_eq_of_isOrtho (Q : QuadraticForm K V) {U : Submodule K V}
     {x y z : V} (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U) (hzy : Q.IsOrtho z y) (hz0 : Q z ≠ 0)
     (hxy : Q x = Q y) (hy0 : Q y ≠ 0) :
@@ -65,10 +71,10 @@ theorem exists_specialOrthogonal_map_eq_of_isOrtho (Q : QuadraticForm K V) {U : 
       simp
     · rw [reflectionPairSpecialOrthogonal_apply, hfix (U.add_mem hx hy) hv, hfix hy hv]
 
-/-- Inside a regular subspace `U` of dimension at least two, a special orthogonal transformation
-carries any vector of `U` to any other of the same nonzero norm while fixing the orthogonal
-complement of `U` pointwise. The ambient form need not be nondegenerate, and the ambient space need
-not be finite-dimensional. -/
+/-- Inside a regular subspace {lean}`U` of dimension at least two, a special orthogonal
+transformation carries any vector of {lean}`U` to any other of the same nonzero norm while fixing
+the orthogonal complement of {lean}`U` pointwise. The ambient form need not be nondegenerate, and
+the ambient space need not be finite-dimensional. -/
 theorem exists_specialOrthogonal_map_eq_of_nondegenerate_restrict (Q : QuadraticForm K V)
     {U : Submodule K V} (hU : (Q.restrict U).Nondegenerate) (hrank : 2 ≤ finrank K U) {x y : V}
     (hx : x ∈ U) (hy : y ∈ U) (hxy : Q x = Q y) (hy0 : Q y ≠ 0) :

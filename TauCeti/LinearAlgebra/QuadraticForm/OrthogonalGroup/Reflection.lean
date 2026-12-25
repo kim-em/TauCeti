@@ -10,99 +10,111 @@ import TauCeti.Algebra.CharP.Two
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.Reflection
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections in the orthogonal group of a quadratic form
 
 This file constructs the reflections in vectors of invertible norm for a quadratic form
-`Q : QuadraticForm R M` and proves their group-theoretic, functorial, and transitivity properties
-inside `TauCeti.QuadraticMap.orthogonalGroup Q`.
+$`Q \colon \operatorname{QuadraticForm}(R, M)` and proves their group-theoretic, functorial, and
+transitivity properties inside {name}`TauCeti.QuadraticMap.orthogonalGroup` of $`Q`.
 
-The reflection in a vector `v` of invertible norm fixes the kernel of `polar Q v` (the hyperplane
-`v ^ ⊥` when `2` is invertible). Reflections are the generators into which the Cartan-Dieudonné
-theorem `TauCeti.QuadraticMap.exists_reflectionOrthogonal_list_prod_eq` factors an orthogonal
-automorphism, and the images of the generating vectors of the Pin group under twisted conjugation.
-The reflections defined using an invertible norm hold over an arbitrary commutative ring. The
-coefficient-spelling lemmas assume a field, and the second spelling also requires `2 ≠ 0`. The
-equal-norm dichotomy and Witt transitivity assume a field in which `2` is nonzero. The
-characteristic restriction is not incidental: in characteristic two `polar Q v v = 2 • Q v`
-vanishes, so `v` lies in the kernel of `polar Q v`, `reflection Q v` fixes `v`, and it is not a
-reflection in a complement of `v`. Over a field it is a transvection when `polar Q v ≠ 0` and the
-identity when `polar Q v = 0`; over a general ring it can be the identity in other cases too.
+The reflection in a vector $`v` of invertible norm fixes the kernel of $`\operatorname{polar}(Q, v)`
+(the hyperplane $`v^{\perp}` when $`2` is invertible). Reflections are the generators into which the
+Cartan-Dieudonné theorem
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.Basic")}`TauCeti.QuadraticMap.exists_reflectionOrthogonal_list_prod_eq`
+factors an orthogonal automorphism, and the images of the generating vectors of the Pin group under
+twisted conjugation. The reflections defined using an invertible norm hold over an arbitrary
+commutative ring. The coefficient-spelling lemmas assume a field, and the second spelling also
+requires $`2 \ne 0`. The equal-norm dichotomy and Witt transitivity assume a field in which $`2` is
+nonzero. The characteristic restriction is not incidental: in characteristic two
+$`\operatorname{polar}(Q, v, v) = 2 \cdot Q(v)` vanishes, so $`v` lies in the kernel of
+$`\operatorname{polar}(Q, v)`, {forward}`TauCeti.QuadraticMap.reflection` applied to $`Q` and $`v`
+fixes $`v`, and it is not a reflection in a complement of $`v`. Over a field it is a transvection
+when $`\operatorname{polar}(Q, v) \ne 0` and the identity when $`\operatorname{polar}(Q, v) = 0`;
+over a general ring it can be the identity in other cases too.
 
 As a closing application, on a nonzero finite-dimensional space over a field of characteristic not
-two, a nondegenerate form has a vector of nonzero norm whose reflection has determinant `-1`, so
-the determinant hits `±1` and `SO(Q)` has index two in `O(Q)`.
+two, a nondegenerate form has a vector of nonzero norm whose reflection has determinant $`-1`, so
+the determinant hits $`\pm1` and $`\operatorname{SO}(Q)` has index two in $`O(Q)`.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.reflection Q v`: the reflection in a vector `v` with `Q v` invertible, built
-  from Mathlib's `Module.reflection`; it is the reflection in the hyperplane `v ^ ⊥` when `2` is
-  invertible.
-* `TauCeti.QuadraticMap.reflectionOrthogonal Q v`: the same reflection bundled as an element of
-  `orthogonalGroup Q`, so that statements about products of reflections and about the ranges of the
-  Pin and Spin actions can name it. `TauCeti.QuadraticMap.reflectionOrthogonal_mul_self` and
-  `TauCeti.QuadraticMap.reflectionOrthogonal_inv` are its group-level involution facts.
-* `TauCeti.QuadraticMap.reflectionOrthogonalOfNeZero Q v hv`: over a field, the same reflection
-  for a vector with `hv : Q v ≠ 0`, for statements quantifying over vectors of nonzero norm, with
-  its formula, its fixed vectors, its involution facts
-  `TauCeti.QuadraticMap.reflectionOrthogonalOfNeZero_mul_self` and
-  `TauCeti.QuadraticMap.reflectionOrthogonalOfNeZero_inv`, and its compatibility with restriction
-  to a submodule.
-* `QuadraticMap.reflectionTransport`: a specified transport between equal nonzero norm vectors,
-  with its one-reflection and two-reflection characteristic equations. No nondegeneracy or
+* {forward}`TauCeti.QuadraticMap.reflection` applied to $`Q` and $`v`: the reflection in a vector
+  $`v` with $`Q(v)` invertible, built from Mathlib's {name}`Module.reflection`; it is the reflection
+  in the hyperplane $`v^{\perp}` when $`2` is invertible.
+* {forward}`TauCeti.QuadraticMap.reflectionOrthogonal` applied to $`Q` and $`v`: the same reflection
+  bundled as an element of $`\operatorname{orthogonalGroup}(Q)`, so that statements about products
+  of reflections and about the ranges of the Pin and Spin actions can name it.
+  {forward}`TauCeti.QuadraticMap.reflectionOrthogonal_mul_self` and
+  {forward}`TauCeti.QuadraticMap.reflectionOrthogonal_inv` are its group-level involution facts.
+* {forward}`TauCeti.QuadraticMap.reflectionOrthogonalOfNeZero` applied to $`Q`, $`v` and a proof hv:
+  over a field, the same reflection for a vector with $`hv : Q v \ne 0`, for statements quantifying
+  over vectors of nonzero norm, with its formula, its fixed vectors, its involution facts
+  {forward}`TauCeti.QuadraticMap.reflectionOrthogonalOfNeZero_mul_self` and
+  {forward}`TauCeti.QuadraticMap.reflectionOrthogonalOfNeZero_inv`, and its compatibility with
+  restriction to a submodule.
+* {forward}`QuadraticMap.reflectionTransport`: a specified transport between equal nonzero norm
+  vectors, with its one-reflection and two-reflection characteristic equations. No nondegeneracy or
   finite-dimensionality is needed.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.reflection_mem_orthogonalGroup`: the reflection in a vector of invertible
-  norm is orthogonal; `TauCeti.QuadraticMap.reflection_mul_self` says it is an involution, and
-  `TauCeti.QuadraticMap.reflection_apply_of_isOrtho` that it fixes every vector orthogonal to `v`,
-  `TauCeti.QuadraticMap.reflection_smul_eq` that rescaling by a scalar keeping the norm invertible
-  does not change it, and `TauCeti.QuadraticMap.det_reflection` computes its determinant on a
-  finite free module. In characteristic two it is the transvection
-  `y ↦ y + (polar Q v y / Q v) • v` (`TauCeti.QuadraticMap.reflection_apply_of_charTwo`,
-  `TauCeti.QuadraticMap.reflectionOrthogonal_apply_of_charTwo`).
-  These are the factors in the Cartan-Dieudonné theorem
-  `TauCeti.QuadraticMap.exists_reflectionOrthogonal_list_prod_eq` (a field of characteristic not
-  two, a nondegenerate form, finite dimension; none of that is assumed here), and the image of the
-  Pin group's generating vectors under twisted conjugation.
-* `TauCeti.QuadraticMap.reflection_map` and
-  `TauCeti.QuadraticMap.orthogonalGroupCongr_reflectionOrthogonal`: an isometric equivalence `e`
-  carries the reflection in `v` to the reflection in `e v`; inside `O(Q)` this is the conjugation
-  law `g τ_v g⁻¹ = τ_{g v}`, `TauCeti.QuadraticMap.mul_reflectionOrthogonal_mul_inv`
-  (`TauCeti.QuadraticMap.mul_reflection_mul_inv` for linear equivalences), and it gives the
-  commutator `⁅τ_v, g⁆ = τ_v τ_{g v}`, `TauCeti.QuadraticMap.commutatorElement_reflection`.
-* `QuadraticForm.polar_div_eq_two_mul_polar_div_polar`: over a field with `2 ≠ 0`, the
-  reflection coefficient `polar Q v x / Q v` equals `2 * polar Q v x / polar Q v v`, so the two
-  spellings of the reflection in the literature
-  (`TauCeti.QuadraticMap.reflection_apply_eq_sub_div` and
-  `TauCeti.QuadraticMap.reflection_apply_eq_sub_two_mul_div`) are the same map.
-* `QuadraticForm.mixedReflectionFormula_apply_self`: the incorrect mixed convention with
-  coefficient `2 * polar Q v v / Q v` sends `v` to `-3 • v`.
-* `QuadraticMap.exists_isometryEquiv_apply_eq_of_map_eq`: **Witt transitivity**, the orthogonal
-  group acts transitively on the vectors of a fixed nonzero value, by reflecting in `x - y` or in
-  `x + y`.
-* `TauCeti.QuadraticMap.range_orthogonalDet` and
-  `TauCeti.QuadraticMap.index_specialOrthogonalWithin`: for a nondegenerate form on a nonzero
-  finite-dimensional space over a field of characteristic not two, the determinant takes exactly the
-  values `±1`, so `SO(Q)` has index two in `O(Q)`; on the zero space the two coincide
-  (`QuadraticMap.specialOrthogonalWithin_eq_top`).
+* {forward}`TauCeti.QuadraticMap.reflection_mem_orthogonalGroup`: the reflection in a vector of
+  invertible norm is orthogonal; {forward}`TauCeti.QuadraticMap.reflection_mul_self` says it is an
+  involution, and {forward}`TauCeti.QuadraticMap.reflection_apply_of_isOrtho` that it fixes every
+  vector orthogonal to $`v`, {forward}`TauCeti.QuadraticMap.reflection_smul_eq` that rescaling by a
+  scalar keeping the norm invertible does not change it, and
+  {forward}`TauCeti.QuadraticMap.det_reflection` computes its determinant on a finite free module.
+  In characteristic two it is the transvection
+  $`y \mapsto y + (\operatorname{polar}(Q, v, y) / Q(v)) \cdot v`
+  ({forward}`TauCeti.QuadraticMap.reflection_apply_of_charTwo`,
+  {forward}`TauCeti.QuadraticMap.reflectionOrthogonal_apply_of_charTwo`). These are the factors in
+  the Cartan-Dieudonné theorem
+  {name (scope := "TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.Basic")}`TauCeti.QuadraticMap.exists_reflectionOrthogonal_list_prod_eq`
+  (a field of characteristic not two, a nondegenerate form, finite dimension; none of that is
+  assumed here), and the image of the Pin group's generating vectors under twisted conjugation.
+* {forward}`TauCeti.QuadraticMap.reflection_map` and
+  {forward}`TauCeti.QuadraticMap.orthogonalGroupCongr_reflectionOrthogonal`: an isometric
+  equivalence $`e` carries the reflection in $`v` to the reflection in $`e(v)`; inside $`O(Q)` this
+  is the conjugation law $`g \tau_v g^{-1} = \tau_{g v}`,
+  {forward}`TauCeti.QuadraticMap.mul_reflectionOrthogonal_mul_inv`
+  ({forward}`TauCeti.QuadraticMap.mul_reflection_mul_inv` for linear equivalences), and it gives the
+  commutator $`[\tau_v, g] = \tau_v \tau_{g v}`,
+  {forward}`TauCeti.QuadraticMap.commutatorElement_reflection`.
+* {forward}`QuadraticForm.polar_div_eq_two_mul_polar_div_polar`: over a field with $`2 \ne 0`, the
+  reflection coefficient $`\operatorname{polar}(Q, v, x) / Q(v)` equals
+  $`2 \cdot \operatorname{polar}(Q, v, x) / \operatorname{polar}(Q, v, v)`, so the two spellings of
+  the reflection in the literature ({forward}`TauCeti.QuadraticMap.reflection_apply_eq_sub_div` and
+  {forward}`TauCeti.QuadraticMap.reflection_apply_eq_sub_two_mul_div`) are the same map.
+* {forward}`QuadraticForm.mixedReflectionFormula_apply_self`: the incorrect mixed convention with
+  coefficient $`2 \cdot \operatorname{polar}(Q, v, v) / Q(v)` sends $`v` to $`-3 \cdot v`.
+* {forward}`QuadraticMap.exists_isometryEquiv_apply_eq_of_map_eq`: *Witt transitivity*, the
+  orthogonal group acts transitively on the vectors of a fixed nonzero value, by reflecting in
+  $`x - y` or in $`x + y`.
+* {forward}`TauCeti.QuadraticMap.range_orthogonalDet` and
+  {forward}`TauCeti.QuadraticMap.index_specialOrthogonalWithin`: for a nondegenerate form on a
+  nonzero finite-dimensional space over a field of characteristic not two, the determinant takes
+  exactly the values $`\pm1`, so $`\operatorname{SO}(Q)` has index two in $`O(Q)`; on the zero space
+  the two coincide ({name}`QuadraticMap.specialOrthogonalWithin_eq_top`).
 
 ## Implementation notes
 
-The reflections divide by `Q v`, so they are stated for a quadratic form `Q : QuadraticForm R M`
-(valued in `R`) rather than a general `QuadraticMap R M N`. The `ReflectionField` section divides
-by `Q v` over a field; its second coefficient spelling also assumes `2 ≠ 0`. The Cartan--Dieudonné
-dichotomy and `reflectionTransport` assume a field, a nonzero common quadratic value, and `2 ≠ 0`.
-The determinant range and index-two results assume a nondegenerate form on a nonzero
-finite-dimensional space over a field in which `2 ≠ 0`.
+The reflections divide by $`Q(v)`, so they are stated for a quadratic form
+$`Q \colon \operatorname{QuadraticForm}(R, M)` (valued in $`R`) rather than a general
+{name}`QuadraticMap` from $`M` to $`N` over $`R`. The section on reflections over a field divides
+by $`Q(v)` there; its second coefficient spelling also assumes $`2 \ne 0`. The Cartan--Dieudonné
+dichotomy and {forward (full := QuadraticMap.reflectionTransport)}`reflectionTransport` assume a
+field, a nonzero common quadratic value, and $`2 \ne 0`. The determinant range and index-two results
+assume a nondegenerate form on a nonzero finite-dimensional space over a field in which $`2 \ne 0`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic* (1973), Chapter IV.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
-* E. Artin, *Geometric Algebra* (1957), Chapter III.
+* J.-P. Serre, _A Course in Arithmetic_ (1973), Chapter IV.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III.
 -/
 
 public section
@@ -120,9 +132,9 @@ section Reflection
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticForm R M) (v : M) [Invertible (Q v)]
 
-/-- The linear functional `y ↦ polar Q v y / Q v`, whose kernel the reflection in `v` fixes. It is
-normalized so that it takes the value `2` at `v`, which is Mathlib's convention for
-`Module.reflection`. -/
+/-- The linear functional $`y \mapsto \operatorname{polar}(Q, v, y) / Q(v)`, whose kernel the
+reflection in {lean}`v` fixes. It is normalized so that it takes the value $`2` at {lean}`v`, which
+is Mathlib's convention for {name}`Module.reflection`. -/
 private def reflectionDual : Module.Dual R M := ⅟(Q v) • Q.polarBilin v
 
 private theorem reflectionDual_apply (y : M) :
@@ -133,11 +145,12 @@ private theorem reflectionDual_apply_self : reflectionDual Q v v = 2 := by
   rw [reflectionDual_apply, polar_self, two_nsmul, ← two_mul, ← mul_assoc, mul_right_comm,
     invOf_mul_self, one_mul]
 
-/-- The reflection in a vector `v` of invertible norm: `y ↦ y - (polar Q v y / Q v) • v`. This is
-Mathlib's `Module.reflection` for the functional `y ↦ polar Q v y / Q v`. When `2` is invertible it
-is the reflection in the hyperplane `v ^ ⊥`. In characteristic two `v` lies in the kernel of
-`polar Q v` and the map fixes `v`; over a field it is then a transvection, or the identity when
-`polar Q v = 0`. -/
+/-- The reflection in a vector {lean}`v` of invertible norm:
+$`y \mapsto y - (\operatorname{polar}(Q, v, y) / Q(v)) \cdot v`. This is Mathlib's
+{name}`Module.reflection` for the functional $`y \mapsto \operatorname{polar}(Q, v, y) / Q(v)`. When
+$`2` is invertible it is the reflection in the hyperplane $`v^{\perp}`. In characteristic two
+{lean}`v` lies in the kernel of {lean}`polar Q v` and the map fixes {lean}`v`; over a field it is
+then a transvection, or the identity when {lean}`polar Q v = 0`. -/
 noncomputable def reflection : M ≃ₗ[R] M :=
   Module.reflection (reflectionDual_apply_self Q v)
 
@@ -145,8 +158,8 @@ theorem reflection_apply (y : M) :
     reflection Q v y = y - (⅟(Q v) * polar Q v y) • v := by
   rw [reflection, Module.reflection_apply, reflectionDual_apply]
 
-/-- In characteristic two the reflection in `v` is the transvection
-`y ↦ y + (polar Q v y / Q v) • v`. -/
+/-- In characteristic two the reflection in {lean}`v` is the transvection
+$`y \mapsto y + (\operatorname{polar}(Q, v, y) / Q(v)) \cdot v`. -/
 theorem reflection_apply_of_charTwo [CharP R 2] (y : M) :
     reflection Q v y = y + (⅟(Q v) * polar Q v y) • v := by
   rw [reflection_apply, sub_eq_add_neg, ← neg_smul, CharTwo.neg_eq]
@@ -178,13 +191,14 @@ theorem reflection_smul_eq (a : R) [Invertible (Q (a • v))] :
 theorem reflection_apply_self : reflection Q v v = -v :=
   Module.reflection_apply_self _
 
-/-- The reflection in `v` fixes the kernel of `polar Q v`. -/
+/-- The reflection in {lean}`v` fixes the kernel of {lean}`polar Q v`. -/
 theorem reflection_apply_of_polar_eq_zero {y : M} (hy : polar Q v y = 0) :
     reflection Q v y = y := by
   rw [reflection_apply, hy, mul_zero, zero_smul, sub_zero]
 
-/-- The reflection in `v` fixes every vector orthogonal to `v`. When `2` is invertible, together
-with `reflection_apply_self` this says it is the reflection in the hyperplane `v ^ ⊥`. -/
+/-- The reflection in {lean}`v` fixes every vector orthogonal to {lean}`v`. When $`2` is invertible,
+together with {name}`reflection_apply_self` this says it is the reflection in the hyperplane
+$`v^{\perp}`. -/
 theorem reflection_apply_of_isOrtho {y : M} (hy : Q.IsOrtho v y) : reflection Q v y = y :=
   reflection_apply_of_polar_eq_zero Q v hy.polar_eq_zero
 
@@ -202,19 +216,19 @@ theorem reflection_inv : (reflection Q v)⁻¹ = reflection Q v :=
 theorem reflection_symm : (reflection Q v).symm = reflection Q v :=
   Module.reflection_symm _
 
-/-- The determinant of a reflection is `-1` on a finite free module. -/
+/-- The determinant of a reflection is $`-1` on a finite free module. -/
 @[simp]
 theorem det_reflection [Module.Free R M] [Module.Finite R M] :
     LinearEquiv.det (reflection Q v) = (-1 : Rˣ) := by
   exact Module.det_reflection (reflectionDual_apply_self Q v)
 
-/-- **Reflections are orthogonal.** These are the generators a Cartan-Dieudonné theorem writes an
+/-- *Reflections are orthogonal.* These are the generators a Cartan-Dieudonné theorem writes an
 orthogonal automorphism as a product of, over a field of characteristic not two, for a nondegenerate
-form, in finite dimension; none of that is assumed here. In characteristic two `polar Q v v` is
-`2 • Q v = 0`, so `v` lies in the kernel of `polar Q v` and `reflection Q v` fixes `v` (over a
-field it is a transvection or the identity), which is why that theorem excludes characteristic
-two. They are also the image of the
-generating vectors of the Pin group under twisted conjugation. -/
+form, in finite dimension; none of that is assumed here. In characteristic two {lean}`polar Q v v`
+is {lean}`2 • Q v = 0`, so {lean}`v` lies in the kernel of {lean}`polar Q v` and
+{lean}`reflection Q v` fixes {lean}`v` (over a field it is a transvection or the identity), which is
+why that theorem excludes characteristic two. They are also the image of the generating vectors of
+the Pin group under twisted conjugation. -/
 theorem reflection_mem_orthogonalGroup : reflection Q v ∈ orthogonalGroup Q := by
   rw [mem_orthogonalGroup_iff]
   intro y
@@ -230,10 +244,10 @@ theorem reflection_mem_orthogonalGroup : reflection Q v ∈ orthogonalGroup Q :=
 
 /-- The reflection in a vector of invertible norm, as an element of the orthogonal group.
 
-`reflection_mem_orthogonalGroup` gives the membership; this bundles it, so that statements about
-reflections inside `orthogonalGroup Q` — products of reflections, membership in the range of the
-Pin and Spin actions, generation results — can name the group element instead of repeating the
-anonymous constructor. -/
+{name}`reflection_mem_orthogonalGroup` gives the membership; this bundles it, so that statements
+about reflections inside {lean}`orthogonalGroup Q` — products of reflections, membership in the
+range of the Pin and Spin actions, generation results — can name the group element instead of
+repeating the anonymous constructor. -/
 noncomputable def reflectionOrthogonal : orthogonalGroup Q :=
   ⟨reflection Q v, reflection_mem_orthogonalGroup Q v⟩
 
@@ -242,8 +256,8 @@ theorem coe_reflectionOrthogonal :
     (reflectionOrthogonal Q v : M ≃ₗ[R] M) = reflection Q v := by
   simp only [reflectionOrthogonal]
 
-/-- In characteristic two the bundled reflection in `v` is the transvection
-`y ↦ y + (polar Q v y / Q v) • v`. -/
+/-- In characteristic two the bundled reflection in {lean}`v` is the transvection
+$`y \mapsto y + (\operatorname{polar}(Q, v, y) / Q(v)) \cdot v`. -/
 theorem reflectionOrthogonal_apply_of_charTwo [CharP R 2] (y : M) :
     (reflectionOrthogonal Q v : M ≃ₗ[R] M) y = y + (⅟(Q v) * polar Q v y) • v := by
   rw [coe_reflectionOrthogonal, reflection_apply_of_charTwo]
@@ -302,9 +316,11 @@ variable {R : Type u} {M : Type v} {M₁ : Type*} {M₂ : Type*} [CommRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
   {Q₁ : QuadraticForm R M₁} {Q₂ : QuadraticForm R M₂}
 
-/-- An isometric equivalence `e` carries the reflection in `v` to the reflection in `e v`:
-`τ_{e v} = e ∘ τ_v ∘ e⁻¹`. This is the quadratic-form analogue of Mathlib's
-`Submodule.reflection_map_apply` in `Mathlib.Analysis.InnerProductSpace.Projection.Reflection`. -/
+/-- An isometric equivalence {lean}`e` carries the reflection in {lean}`v` to the reflection in
+{lean}`e v`: $`\tau_{e v} = e \circ \tau_v \circ e^{-1}`. This is the quadratic-form analogue of
+Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Reflection")}`Submodule.reflection_map_apply`
+in {module -checked}`Mathlib.Analysis.InnerProductSpace.Projection.Reflection`. -/
 theorem reflection_map_apply (e : Q₁.IsometryEquiv Q₂) (v : M₁) [Invertible (Q₁ v)]
     [Invertible (Q₂ (e v))] (x : M₂) :
     reflection Q₂ (e v) x = e (reflection Q₁ v (e.symm x)) := by
@@ -314,24 +330,24 @@ theorem reflection_map_apply (e : Q₁.IsometryEquiv Q₂) (v : M₁) [Invertibl
     simpa using e.toIsometry.polar_apply v (e.symm x)
   rw [reflection_apply, reflection_apply, map_sub, map_smul, e.apply_symm_apply, hinv, hpolar]
 
-/-- An isometric equivalence `e` carries the reflection in `v` to the reflection in `e v`, as linear
-equivalences: `τ_{e v} = e ∘ τ_v ∘ e⁻¹`. -/
+/-- An isometric equivalence {lean}`e` carries the reflection in {lean}`v` to the reflection in
+{lean}`e v`, as linear equivalences: $`\tau_{e v} = e \circ \tau_v \circ e^{-1}`. -/
 theorem reflection_map (e : Q₁.IsometryEquiv Q₂) (v : M₁) [Invertible (Q₁ v)]
     [Invertible (Q₂ (e v))] :
     reflection Q₂ (e v) = e.toLinearEquiv.symm.trans ((reflection Q₁ v).trans e.toLinearEquiv) :=
   LinearEquiv.ext (reflection_map_apply e v)
 
-/-- Transporting orthogonal groups along an isometric equivalence `e` carries the reflection in `v`
-to the reflection in `e v`. -/
+/-- Transporting orthogonal groups along an isometric equivalence {lean}`e` carries the reflection
+in {lean}`v` to the reflection in {lean}`e v`. -/
 theorem orthogonalGroupCongr_reflectionOrthogonal (e : Q₁.IsometryEquiv Q₂) (v : M₁)
     [Invertible (Q₁ v)] [Invertible (Q₂ (e v))] :
     e.orthogonalGroupCongr (reflectionOrthogonal Q₁ v) = reflectionOrthogonal Q₂ (e v) :=
   Subtype.ext <| LinearEquiv.ext fun x => by
     simp [reflection_map_apply]
 
-/-- **The conjugation law for reflections**: `g τ_v g⁻¹ = τ_{g v}` for `g ∈ O(Q)`. So every
-conjugate of `τ_v` in `O(Q)` is the reflection in a vector of the `O(Q)`-orbit of `v`, in particular
-in a vector with the same value of `Q`. -/
+/-- *The conjugation law for reflections*: $`g \tau_v g^{-1} = \tau_{g v}` for $`g \in O(Q)`. So
+every conjugate of $`\tau_v` in $`O(Q)` is the reflection in a vector of the $`O(Q)`-orbit of
+{lean}`v`, in particular in a vector with the same value of {lean}`Q`. -/
 theorem mul_reflectionOrthogonal_mul_inv (Q : QuadraticForm R M) (g : orthogonalGroup Q) (v : M)
     [Invertible (Q v)] [Invertible (Q ((g : M ≃ₗ[R] M) v))] :
     g * reflectionOrthogonal Q v * g⁻¹ = reflectionOrthogonal Q ((g : M ≃ₗ[R] M) v) := by
@@ -349,18 +365,18 @@ theorem mul_reflectionOrthogonal_mul_inv (Q : QuadraticForm R M) (g : orthogonal
     _root_.QuadraticMap.toLinearEquiv_orthogonalGroupEquivIsometryEquiv,
     coe_orthogonalGroupEquivIsometryEquiv]
 
-/-- **The conjugation law for reflections**, for a linear equivalence `g` in `O(Q)`:
-`g τ_v g⁻¹ = τ_{g v}`. This is `mul_reflectionOrthogonal_mul_inv` without the bundling in
-`orthogonalGroup Q`. -/
+/-- *The conjugation law for reflections*, for a linear equivalence {lean}`g` in $`O(Q)`:
+$`g \tau_v g^{-1} = \tau_{g v}`. This is {name}`mul_reflectionOrthogonal_mul_inv` without the
+bundling in {lean}`orthogonalGroup Q`. -/
 theorem mul_reflection_mul_inv {Q : QuadraticForm R M} {g : M ≃ₗ[R] M}
     (hg : g ∈ orthogonalGroup Q) (v : M) [Invertible (Q v)] [Invertible (Q (g v))] :
     g * reflection Q v * g⁻¹ = reflection Q (g v) := by
   simpa using congrArg Subtype.val (mul_reflectionOrthogonal_mul_inv Q ⟨g, hg⟩ v)
 
 open scoped commutatorElement in
-/-- For `g` in `O(Q)`, the commutator of the reflection in `v` with `g` is the product of the
-reflections in `v` and in `g v`: `⁅τ_v, g⁆ = τ_v τ_{g v}`, by the conjugation law
-`mul_reflection_mul_inv`. -/
+/-- For {lean}`g` in $`O(Q)`, the commutator of the reflection in {lean}`v` with {lean}`g` is the
+product of the reflections in {lean}`v` and in {lean}`g v`: $`[\tau_v, g] = \tau_v \tau_{g v}`, by
+the conjugation law {name}`mul_reflection_mul_inv`. -/
 theorem commutatorElement_reflection {Q : QuadraticForm R M} {g : M ≃ₗ[R] M}
     (hg : g ∈ orthogonalGroup Q) (v : M) [Invertible (Q v)] [Invertible (Q (g v))] :
     ⁅reflection Q v, g⁆ = reflection Q v * reflection Q (g v) := by
@@ -374,31 +390,34 @@ section ReflectionField
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
 variable (Q : QuadraticForm K V)
 
-/-- Over a field, the reflection in `v` is `x ↦ x - (polar Q v x / Q v) • v`. -/
+/-- Over a field, the reflection in {lean}`v` is {lean}`fun x => x - (polar Q v x / Q v) • v`. -/
 theorem reflection_apply_eq_sub_div (v : V) [Invertible (Q v)] (x : V) :
     reflection Q v x = x - (polar Q v x / Q v) • v := by
   rw [reflection_apply, invOf_eq_inv, div_eq_inv_mul]
 
-/-- Over a field, the reflection in a vector `v` of nonzero norm, as an element of
-`orthogonalGroup Q`: this is `reflectionOrthogonal Q v` with the `Invertible (Q v)` instance built
-from `hv`, for statements that quantify over the vectors of nonzero norm. -/
+/-- Over a field, the reflection in a vector {lean}`v` of nonzero norm, as an element of
+{lean}`orthogonalGroup Q`: this is {name}`reflectionOrthogonal` applied to {lean}`Q` and {lean}`v`
+with the {lean}`Invertible (Q v)` instance built from {lean}`hv`, for statements that quantify over
+the vectors of nonzero norm. -/
 noncomputable def reflectionOrthogonalOfNeZero (v : V) (hv : Q v ≠ 0) : orthogonalGroup Q :=
   letI := invertibleOfNonzero hv
   reflectionOrthogonal Q v
 
-/-- `reflectionOrthogonalOfNeZero` agrees with `reflectionOrthogonal` for any `Invertible (Q v)`
-instance. -/
+/-- {name}`reflectionOrthogonalOfNeZero` agrees with {name}`reflectionOrthogonal` for any
+{lean}`Invertible (Q v)` instance. -/
 theorem reflectionOrthogonalOfNeZero_eq (v : V) (hv : Q v ≠ 0) [Invertible (Q v)] :
     reflectionOrthogonalOfNeZero Q v hv = reflectionOrthogonal Q v := by
   rw [reflectionOrthogonalOfNeZero, Subsingleton.elim (invertibleOfNonzero hv) ‹_›]
 
-/-- The reflection in a vector `v` of nonzero norm is `x ↦ x - ((Q v)⁻¹ * polar Q v x) • v`. -/
+/-- The reflection in a vector {lean}`v` of nonzero norm is
+{lean}`fun x => x - ((Q v)⁻¹ * polar Q v x) • v`.
+-/
 theorem reflectionOrthogonalOfNeZero_apply (v : V) (hv : Q v ≠ 0) (x : V) :
     (reflectionOrthogonalOfNeZero Q v hv : V ≃ₗ[K] V) x = x - ((Q v)⁻¹ * polar Q v x) • v := by
   let _ := invertibleOfNonzero hv
   rw [reflectionOrthogonalOfNeZero_eq, coe_reflectionOrthogonal, reflection_apply, invOf_eq_inv]
 
-/-- The reflection in `v` fixes every vector in the kernel of `polar Q v`. -/
+/-- The reflection in {lean}`v` fixes every vector in the kernel of {lean}`polar Q v`. -/
 theorem reflectionOrthogonalOfNeZero_apply_of_polar_eq_zero (v : V) (hv : Q v ≠ 0) {x : V}
     (hx : polar Q v x = 0) : (reflectionOrthogonalOfNeZero Q v hv : V ≃ₗ[K] V) x = x := by
   rw [reflectionOrthogonalOfNeZero_apply, hx, mul_zero, zero_smul, sub_zero]
@@ -416,8 +435,8 @@ theorem reflectionOrthogonalOfNeZero_inv (v : V) (hv : Q v ≠ 0) :
     (reflectionOrthogonalOfNeZero Q v hv)⁻¹ = reflectionOrthogonalOfNeZero Q v hv :=
   inv_eq_of_mul_eq_one_left (reflectionOrthogonalOfNeZero_mul_self Q v hv)
 
-/-- On a submodule `U`, the reflection in a vector `v ∈ U` of the ambient form restricts to the
-reflection in `v` of the restricted form `Q.restrict U`. -/
+/-- On a submodule {lean}`U`, the reflection in a vector $`v \in U` of the ambient form restricts to
+the reflection in {lean}`v` of the restricted form {lean}`Q.restrict U`. -/
 theorem reflectionOrthogonalOfNeZero_restrict_apply (U : Submodule K V) (v : U)
     (hv : Q.restrict U v ≠ 0) (y : U) :
     (reflectionOrthogonalOfNeZero Q v (by rwa [QuadraticMap.restrict_apply] at hv) :
@@ -435,24 +454,24 @@ namespace QuadraticForm
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
 variable (Q : QuadraticForm K V)
 
-/-- **The two spellings of the reflection coefficient agree.** Dividing the un-halved polar form by
-`Q v` is the same as dividing twice it by `polar Q v v = 2 • Q v`, the form in which sources whose
-bilinear form `b` satisfies `b v v = Q v` write the reflection. No anisotropy is needed, since both
-sides vanish when `Q v = 0`. -/
+/-- *The two spellings of the reflection coefficient agree.* Dividing the un-halved polar form by
+{lean}`Q v` is the same as dividing twice it by {lean}`polar Q v v = 2 • Q v`, the form in which
+sources whose bilinear form $`b` satisfies $`b(v, v) = Q(v)` write the reflection. No anisotropy is
+needed, since both sides vanish when {lean}`Q v = 0`. -/
 theorem polar_div_eq_two_mul_polar_div_polar [NeZero (2 : K)] (v x : V) :
     polar Q v x / Q v = 2 * polar Q v x / polar Q v v := by
   rw [polar_self, nsmul_eq_mul, Nat.cast_ofNat, mul_div_mul_left _ _ two_ne_zero]
 
-/-- **The mixed reflection formula gives the wrong value.** If the factor `2` from the
+/-- *The mixed reflection formula gives the wrong value.* If the factor $`2` from the
 half-polar convention is combined with Mathlib's un-halved polar form while the denominator is
-left as `Q v`, the resulting expression sends `v` to `-3 • v`. -/
+left as {lean}`Q v`, the resulting expression sends {lean}`v` to $`-3 \cdot v`. -/
 theorem mixedReflectionFormula_apply_self (v : V) (hv : Q v ≠ 0) :
     v - (2 * polar Q v v / Q v) • v = (-3 : K) • v := by
   rw [polar_self, nsmul_eq_mul, Nat.cast_ofNat]
   field_simp
   module
 
-/-- When `2 ≠ 0`, the mixed reflection formula does not negate an anisotropic vector, so it
+/-- When $`2 \ne 0`, the mixed reflection formula does not negate an anisotropic vector, so it
 cannot be either of the two valid formulas for the reflection in that vector. -/
 theorem mixedReflectionFormula_apply_self_ne [NeZero (2 : K)] (v : V) (hv : Q v ≠ 0) :
     v - (2 * polar Q v v / Q v) • v ≠ -v := by
@@ -478,7 +497,7 @@ section ReflectionField
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
 variable (Q : QuadraticForm K V)
 
-/-- The reflection in `v` is `x ↦ x - (2 * polar Q v x / polar Q v v) • v`. -/
+/-- The reflection in {lean}`v` is {lean}`fun x => x - (2 * polar Q v x / polar Q v v) • v`. -/
 theorem reflection_apply_eq_sub_two_mul_div [NeZero (2 : K)] (v : V) [Invertible (Q v)]
     (x : V) : reflection Q v x = x - (2 * polar Q v x / polar Q v v) • v := by
   rw [reflection_apply_eq_sub_div, Q.polar_div_eq_two_mul_polar_div_polar]
@@ -490,8 +509,8 @@ section CartanDieudonneStep
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticForm R M)
 
-/-- If `x` and `y` have the same quadratic value, reflecting `x` in `x - y` carries it to `y`
-whenever `x - y` has invertible norm. -/
+/-- If {lean}`x` and {lean}`y` have the same quadratic value, reflecting {lean}`x` in $`x - y`
+carries it to {lean}`y` whenever $`x - y` has invertible norm. -/
 theorem reflection_sub_apply_eq_of_map_eq (x y : M) (hxy : Q x = Q y)
     [Invertible (Q (x - y))] :
     reflection Q (x - y) x = y := by
@@ -508,8 +527,8 @@ theorem reflection_sub_apply_eq_of_map_eq (x y : M) (hxy : Q x = Q y)
         ring
   rw [hpolar, invOf_mul_self, one_smul, sub_sub_cancel]
 
-/-- If `x` and `y` have the same quadratic value, reflecting `x` in `x + y` carries it to `-y`
-whenever `x + y` has invertible norm. -/
+/-- If {lean}`x` and {lean}`y` have the same quadratic value, reflecting {lean}`x` in $`x + y`
+carries it to $`-y` whenever $`x + y` has invertible norm. -/
 theorem reflection_add_apply_eq_neg_of_map_eq (x y : M) (hxy : Q x = Q y)
     [Invertible (Q (x + y))] :
     reflection Q (x + y) x = -y := by
@@ -523,8 +542,8 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
 variable (Q : QuadraticForm K V) [NeZero (2 : K)]
 
-/-- If `x` and `y` have the same nonzero quadratic value, at least one of `x - y` and `x + y`
-has nonzero, hence invertible, norm. -/
+/-- If {lean}`x` and {lean}`y` have the same nonzero quadratic value, at least one of $`x - y` and
+$`x + y` has nonzero, hence invertible, norm. -/
 theorem isUnit_sub_or_add_of_map_eq (x y : V) (hxy : Q x = Q y) (hy : Q y ≠ 0) :
     IsUnit (Q (x - y)) ∨ IsUnit (Q (x + y)) := by
   rw [isUnit_iff_ne_zero, isUnit_iff_ne_zero]
@@ -560,11 +579,11 @@ open TauCeti.QuadraticMap (isUnit_sub_or_add_of_map_eq orthogonalGroupEquivIsome
   reflection)
 
 /-- A specified orthogonal transport between vectors of the same nonzero quadratic value.
-It is the reflection in `x - y` when that vector is anisotropic; otherwise it is the reflection
-in `x + y` followed by the reflection in `y`. In particular it uses at most two reflections,
+It is the reflection in $`x - y` when that vector is anisotropic; otherwise it is the reflection
+in $`x + y` followed by the reflection in {lean}`y`. In particular it uses at most two reflections,
 even when the form is degenerate or the space is infinite-dimensional.
 
-This is the explicit transitivity construction of Artin, *Geometric Algebra*, Chapter III. -/
+This is the explicit transitivity construction of Artin, _Geometric Algebra_, Chapter III. -/
 noncomputable def reflectionTransport (x y : V) (hxy : Q x = Q y) (hy : Q y ≠ 0) :
     TauCeti.QuadraticMap.orthogonalGroup Q := by
   classical
@@ -599,7 +618,7 @@ theorem reflectionTransport_eq_reflection_mul_reflection (x y : V) (hxy : Q x = 
   congr 2 <;> exact Subsingleton.elim _ _
 
 -- Branch normalization can erase the transport head before its application equation matches.
-/-- The specified product of at most two reflections sends `x` to `y`. -/
+/-- The specified product of at most two reflections sends {lean}`x` to {lean}`y`. -/
 @[simp↓]
 theorem reflectionTransport_apply (x y : V) (hxy : Q x = Q y) (hy : Q y ≠ 0) :
     (Q.reflectionTransport x y hxy hy : V ≃ₗ[K] V) x = y := by
@@ -634,7 +653,7 @@ theorem reflectionTransport_self (x : V) (hx : Q x ≠ 0) :
   rw [reflectionTransport_eq_reflection_mul_reflection Q x x rfl hx (by simp), hrefl]
   exact TauCeti.QuadraticMap.reflectionOrthogonal_mul_self Q x
 
-/-- **Witt transitivity** (Lam I.4.5): over a field of characteristic different from two, any two
+/-- *Witt transitivity* (Lam I.4.5): over a field of characteristic different from two, any two
 vectors with the same nonzero value are related by an isometry of the quadratic form. -/
 theorem exists_isometryEquiv_apply_eq_of_map_eq {x y : V} (hxy : Q x = Q y)
     (hy : Q y ≠ 0) : ∃ f : Q.IsometryEquiv Q, f x = y := by
@@ -651,9 +670,9 @@ section DetField
 variable {K : Type u} {V : Type v} [Field K] [NeZero (2 : K)] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {Q : QuadraticForm K V}
 
-/-- **The determinant lands exactly in `μ₂`.** For a nondegenerate form over a field of
+/-- *The determinant lands exactly in $`\mu_2`.* For a nondegenerate form over a field of
 characteristic not two on a nonzero finite-dimensional space, the determinants of the orthogonal
-automorphisms are exactly the square roots of unity `±1`. -/
+automorphisms are exactly the square roots of unity $`\pm1`. -/
 theorem range_orthogonalDet [Nontrivial V] (hQ : Q.Nondegenerate) :
     (orthogonalDet Q).range = rootsOfUnity 2 K := by
   let _ : Invertible (2 : K) := invertibleOfNonzero (NeZero.ne 2)
@@ -669,9 +688,9 @@ theorem range_orthogonalDet [Nontrivial V] (hQ : Q.Nondegenerate) :
       let _ := invertibleOfNonzero hv
       exact ⟨reflectionOrthogonal Q v, by simpa [Units.ext_iff] using h.symm⟩
 
-/-- **`SO(Q)` has index two in `O(Q)`** for a nondegenerate form over a field of characteristic
-not two, on a nonzero finite-dimensional space. On the zero space the two groups coincide
-(`specialOrthogonalWithin_eq_top`). -/
+/-- *$`\operatorname{SO}(Q)` has index two in $`O(Q)`* for a nondegenerate form over a field of
+characteristic not two, on a nonzero finite-dimensional space. On the zero space the two groups
+coincide ({name}`specialOrthogonalWithin_eq_top`). -/
 theorem index_specialOrthogonalWithin [Nontrivial V] (hQ : Q.Nondegenerate) :
     (specialOrthogonalWithin Q).index = 2 := by
   rw [specialOrthogonalWithin_eq_ker, Subgroup.index_ker, range_orthogonalDet hQ,

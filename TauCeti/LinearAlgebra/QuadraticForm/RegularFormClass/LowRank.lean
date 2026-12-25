@@ -8,44 +8,49 @@ module
 public import TauCeti.Algebra.Quaternion.AlgEquiv
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Hasse.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular quadratic forms of rank at most three
 
-Over a field `K` in which two is invertible, two regular quadratic forms of the same rank `n ≤ 3`
-are isometric exactly when they have the same discriminant `d` and the same Hasse invariant `s`
-(Lam V.3.21). The bound on the rank cannot be dropped: over `ℝ` the forms `⟨1, 1, 1, 1⟩` and
-`⟨-1, -1, -1, -1⟩` both have trivial discriminant and trivial Hasse invariant, since
-`[(-1, -1)]⁶ = 1`, and they are not isometric, one being positive and the other negative definite.
+Over a field $`K` in which two is invertible, two regular quadratic forms of the same rank
+$`n \le 3` are isometric exactly when they have the same discriminant $`d` and the same Hasse
+invariant $`s` (Lam V.3.21). The bound on the rank cannot be dropped: over $`\mathbb{R}` the forms
+$`\langle1, 1, 1, 1\rangle` and $`\langle-1, -1, -1, -1\rangle` both have trivial discriminant and
+trivial Hasse invariant, since $`[(-1, -1)]^6 = 1`, and they are not isometric, one being positive
+and the other negative definite.
 
-The class-level theorem is stated for `RegularFormClass K`; its form-level counterpart applies to
-regular forms on finite-dimensional spaces of the same dimension. Use either theorem after proving
-equality of the rank, discriminant, and Hasse invariant, together with the bound `n ≤ 3`.
+The class-level theorem is stated for
+{name (full := TauCeti.RegularFormClass)}`RegularFormClass` $`K`; its form-level counterpart applies
+to regular forms on finite-dimensional spaces of the same dimension. Use either theorem after
+proving equality of the rank, discriminant, and Hasse invariant, together with the bound $`n \le 3`.
 
 The file also records isotropy in rank two: a regular binary form is isotropic exactly when its
-discriminant is the class of `-1`, that is, exactly when it is a hyperbolic plane. Through the
-isotropy of `⟨-c⟩ ⊥ q`, this describes the units represented by a form `q` of rank one: they are
-the units in its discriminant square class.
+discriminant is the class of $`-1`, that is, exactly when it is a hyperbolic plane. Through the
+isotropy of $`\langle-c\rangle \bot q`, this describes the units represented by a form $`q` of rank
+one: they are the units in its discriminant square class.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.hasseInvariant_mk_neg_neg_mul`: the Hasse invariant of
-  `⟨-a, -b, ab⟩` is `[(a, b)] · [(-1, -1)]`.
-* `TauCeti.RegularFormClass.exists_eq_mk_neg_neg_mul`: a class of rank three and trivial
-  discriminant is the class of some `⟨-a, -b, ab⟩`.
-* `TauCeti.RegularFormClass.eq_iff_discr_eq_and_hasseInvariant_eq`: classes of the same rank at
-  most three are equal exactly when their discriminants and Hasse invariants agree.
-* `QuadraticForm.equivalent_iff_discr_eq_and_hasseInvariant_eq`: the same statement for regular
-  forms on finite-dimensional spaces of the same dimension at most three.
-* `TauCeti.RegularFormClass.not_anisotropic_iff_discr_eq_neg_one_of_rank_eq_two`,
-  `QuadraticForm.not_anisotropic_iff_discr_eq_neg_one_of_finrank_eq_two`: a regular binary form
-  is isotropic exactly when its discriminant is the class of `-1`.
-* `QuadraticForm.mem_unitValueSet_iff_squareClass_eq_discr_of_finrank_eq_one`: a regular form of
-  dimension one represents exactly the units in its discriminant square class.
+* {name}`TauCeti.RegularFormClass.hasseInvariant_mk_neg_neg_mul`: the Hasse invariant of
+  $`\langle-a, -b, ab\rangle` is $`[(a, b)] \cdot [(-1, -1)]`.
+* {name}`TauCeti.RegularFormClass.exists_eq_mk_neg_neg_mul`: a class of rank three and trivial
+  discriminant is the class of some $`\langle-a, -b, ab\rangle`.
+* {forward}`TauCeti.RegularFormClass.eq_iff_discr_eq_and_hasseInvariant_eq`: classes of the same
+  rank at most three are equal exactly when their discriminants and Hasse invariants agree.
+* {forward}`QuadraticForm.equivalent_iff_discr_eq_and_hasseInvariant_eq`: the same statement for
+  regular forms on finite-dimensional spaces of the same dimension at most three.
+* {forward}`TauCeti.RegularFormClass.not_anisotropic_iff_discr_eq_neg_one_of_rank_eq_two`,
+  {forward}`QuadraticForm.not_anisotropic_iff_discr_eq_neg_one_of_finrank_eq_two`: a regular binary
+  form is isotropic exactly when its discriminant is the class of $`-1`.
+* {forward}`QuadraticForm.mem_unitValueSet_iff_squareClass_eq_discr_of_finrank_eq_one`: a regular
+  form of dimension one represents exactly the units in its discriminant square class.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter V, §3, (3.21).
 -/
 
@@ -106,8 +111,8 @@ private theorem eq_of_rank_eq_three {x y : RegularFormClass K} (hx : x.rank = 3)
     _ = r * r * y := by rw [mul_assoc, hrs, ← mul_assoc]
     _ = y := by rw [mk_rankOne_mul_self, one_mul]
 
-/-- **Classification in rank at most three** (Lam V.3.21): two regular-form classes of the same
-rank `n ≤ 3` with the same discriminant and the same Hasse invariant are equal. -/
+/-- *Classification in rank at most three* (Lam V.3.21): two regular-form classes of the same
+rank $`n \le 3` with the same discriminant and the same Hasse invariant are equal. -/
 theorem eq_of_discr_eq_of_hasseInvariant_eq {x y : RegularFormClass K} (hrank : x.rank = y.rank)
     (h3 : x.rank ≤ 3) (hd : discr x = discr y) (hs : hasseInvariant x = hasseInvariant y) :
     x = y := by
@@ -120,8 +125,8 @@ theorem eq_of_discr_eq_of_hasseInvariant_eq {x y : RegularFormClass K} (hrank : 
   · rw [discr_add, discr_add, hd]
   · rw [hasseInvariant_add, hasseInvariant_add, hd, hs]
 
-/-- **Classification in rank at most three** (Lam V.3.21): two regular-form classes of the same
-rank `n ≤ 3` are equal exactly when they have the same discriminant and the same Hasse
+/-- *Classification in rank at most three* (Lam V.3.21): two regular-form classes of the same
+rank $`n \le 3` are equal exactly when they have the same discriminant and the same Hasse
 invariant. -/
 theorem eq_iff_discr_eq_and_hasseInvariant_eq {x y : RegularFormClass K}
     (hrank : x.rank = y.rank) (h3 : x.rank ≤ 3) :
@@ -130,8 +135,8 @@ theorem eq_iff_discr_eq_and_hasseInvariant_eq {x y : RegularFormClass K}
 
 /-! ### Isotropy in rank two -/
 
-/-- **Isotropy in rank two.** A regular-form class of rank two is isotropic exactly when its
-discriminant is the class of `-1`, that is, exactly when it is the hyperbolic class. -/
+/-- *Isotropy in rank two.* A regular-form class of rank two is isotropic exactly when its
+discriminant is the class of $`-1`, that is, exactly when it is the hyperbolic class. -/
 theorem not_anisotropic_iff_discr_eq_neg_one_of_rank_eq_two {x : RegularFormClass K}
     (hx : x.rank = 2) : ¬x.Anisotropic ↔ discr x = squareClass (-1 : Kˣ) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -152,8 +157,8 @@ universe u
 
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 
-/-- **Classification of regular forms in dimension at most three** (Lam V.3.21): two regular
-quadratic forms on finite-dimensional spaces of the same dimension `n ≤ 3` are isometric exactly
+/-- *Classification of regular forms in dimension at most three* (Lam V.3.21): two regular
+quadratic forms on finite-dimensional spaces of the same dimension $`n \le 3` are isometric exactly
 when they have the same discriminant and the same Hasse invariant. -/
 theorem equivalent_iff_discr_eq_and_hasseInvariant_eq {V W : Type*} [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W]
@@ -168,8 +173,8 @@ theorem equivalent_iff_discr_eq_and_hasseInvariant_eq {V W : Type*} [AddCommGrou
   exact RegularFormClass.eq_iff_discr_eq_and_hasseInvariant_eq (by simpa using hdim)
     (by simpa using h3)
 
-/-- **Isotropy in dimension two.** A regular quadratic form on a space of dimension two is
-isotropic exactly when its discriminant is the class of `-1`. -/
+/-- *Isotropy in dimension two.* A regular quadratic form on a space of dimension two is
+isotropic exactly when its discriminant is the class of $`-1`. -/
 theorem not_anisotropic_iff_discr_eq_neg_one_of_finrank_eq_two {V : Type*} [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate)
     (hV : Module.finrank K V = 2) :
@@ -178,8 +183,8 @@ theorem not_anisotropic_iff_discr_eq_neg_one_of_finrank_eq_two {V : Type*} [AddC
   exact RegularFormClass.not_anisotropic_iff_discr_eq_neg_one_of_rank_eq_two
     (by rwa [rank_formClass])
 
-/-- **Representation in dimension one.** A regular quadratic form on a space of dimension one
-represents a unit `c` exactly when `c` lies in the discriminant square class. -/
+/-- *Representation in dimension one.* A regular quadratic form on a space of dimension one
+represents a unit {lean}`c` exactly when {lean}`c` lies in the discriminant square class. -/
 theorem mem_unitValueSet_iff_squareClass_eq_discr_of_finrank_eq_one {V : Type*} [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate)
     (hV : Module.finrank K V = 1) (c : Kˣ) :

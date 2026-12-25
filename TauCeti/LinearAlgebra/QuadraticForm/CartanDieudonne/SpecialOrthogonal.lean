@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.Basic
 import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generation of the special orthogonal group by pairs of reflections
@@ -18,17 +21,19 @@ all special orthogonal transformations to reflection pairs, as needed when provi
 by putting those pairs in the identity component.
 
 The full orthogonal group is generated as a monoid by individual reflections, as expressed by
-`closure_reflectionOrthogonal_eq_top`; consequently a homomorphism out of it is determined by its
-values on reflections, `orthogonalGroup_hom_ext`.
+{forward (full := TauCeti.QuadraticMap.closure_reflectionOrthogonal_eq_top)}`closure_reflectionOrthogonal_eq_top`;
+consequently a homomorphism out of it is determined by its values on reflections,
+{forward (full := TauCeti.QuadraticMap.orthogonalGroup_hom_ext)}`orthogonalGroup_hom_ext`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.exists_even_reflectionOrthogonal_list_prod_eq` gives a dimension-bounded
-  even reflection word for every determinant-one isometry of a nondegenerate space.
+* {forward}`TauCeti.QuadraticMap.exists_even_reflectionOrthogonal_list_prod_eq` gives a
+  dimension-bounded even reflection word for every determinant-one isometry of a nondegenerate
+  space.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -42,7 +47,7 @@ universe u v
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
 
 /-- The product of two reflections, as an element of the special orthogonal group. The space need
-not be finite-dimensional: on a module that is not finite, Mathlib's determinant is `1`. -/
+not be finite-dimensional: on a module that is not finite, Mathlib's determinant is $`1`. -/
 noncomputable def reflectionPairSpecialOrthogonal
     (Q : QuadraticForm K V) (u v : V) [Invertible (Q u)] [Invertible (Q v)] :
     specialOrthogonalGroup Q :=

@@ -7,37 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical of the stabiliser of a set of vectors
 
-Let `J` be the Gram matrix of a sesquilinear form `⟨w, v⟩ = star w ⬝ᵥ J *ᵥ v` over a star ring `R`,
-and let `A` be a matrix, with column span also written `A`. The subgroup `Matrix.unipotentRadical J
-A` of `GL_n(R)` consists of the `g` preserving the form that fix the columns of `A` and leave
-unchanged the pairing of any two vectors of `A^⊥ = {v | Aᴴ J v = 0}` when `g` acts on the second
-vector alone: `⟨w, g v⟩ = ⟨w, v⟩` for `v, w ∈ A^⊥`.
-In the usual unitary-group setting, a nondegenerate Hermitian form `J` over a quadratic field
-extension with its nontrivial involution, with totally isotropic columns of `A` and `A^⊥⊥ = A`,
-these are the elements of the stabiliser of `A` acting
-trivially on `A` and on `A^⊥ / A`: the unipotent radical of that parabolic subgroup. In general it
-is only the subgroup cut out by these matrix conditions.
+Let $`J` be the Gram matrix of a sesquilinear form
+$`\langle w, v\rangle = \operatorname{star}(w) \cdot (J v)` over a star ring $`R`, and let $`A` be a
+matrix, with column span also written $`A`. The subgroup
+{forward_lean}`Matrix.unipotentRadical J A` of
+$`\operatorname{GL}_n(R)` consists of the $`g` preserving the form that fix the columns of $`A` and
+leave unchanged the pairing of any two vectors of $`A^\perp = \{v \mid A^H J v = 0\}` when $`g` acts
+on the second vector alone: $`\langle w, g v\rangle = \langle w, v\rangle` for $`v, w \in A^\perp`.
+In the usual unitary-group setting, a nondegenerate Hermitian form $`J` over a quadratic field
+extension with its nontrivial involution, with totally isotropic columns of $`A` and
+$`A^{\perp\perp} = A`, these are the elements of the stabiliser of $`A` acting trivially on $`A` and
+on $`A^\perp / A`: the unipotent radical of that parabolic subgroup. In general it is only the
+subgroup cut out by these matrix conditions.
 
 ## Main definitions and results
 
-* `Matrix.unipotentRadical J A`: the subgroup, inside `Matrix.unitaryGroupOf J`.
-* `Matrix.mem_unipotentRadical_iff`, `Matrix.unipotentRadical_le_unitaryGroupOf`.
+* {forward}`Matrix.unipotentRadical` of $`J` and $`A`: the subgroup, inside
+  {name}`Matrix.unitaryGroupOf` of $`J`.
+* {forward}`Matrix.mem_unipotentRadical_iff`, {forward}`Matrix.unipotentRadical_le_unitaryGroupOf`.
 
-Closedness is `Matrix.isClosed_unipotentRadical` in
-`TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Unipotent.Radical`.
+Closedness is
+{name (scope := "TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Unipotent.Radical")}`Matrix.isClosed_unipotentRadical`
+in {module -checked}`TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Unipotent.Radical`.
 
 ## Attribution
 
-Adapted from `New.unipotentRadical`, `New.mem_unipotentRadical_iff` and
-`New.isClosed_unipotentRadical` in `src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean` of
-[lsernau/grh-lean][grh] at `72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC), where the
-subgroup is the preimage of a dilation group.
+Adapted from the source's definition of the subgroup, its membership lemma and
+its closedness lemma in
+[src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean][UnipotentRadical] of [lsernau/grh-lean][grh]
+at [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC), where the subgroup is the
+preimage of a dilation group.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean
+
+[UnipotentRadical]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,12 +59,14 @@ variable {n m R : Type*} [Fintype n] [DecidableEq n] [Semiring R] [StarRing R]
   {J : Matrix n n R} {A : Matrix n m R}
 
 variable (J A) in
-/-- The elements `g` of `unitaryGroupOf J` with `g A = A` and
-`star w ⬝ᵥ J *ᵥ (g *ᵥ v) = star w ⬝ᵥ J *ᵥ v` for all `v` and `w` in `A^⊥ = {v | Aᴴ J v = 0}`.
-For a nondegenerate Hermitian `J` over a quadratic field extension with its nontrivial
-involution, with totally isotropic columns of `A` and `A^⊥⊥ = A`, this is the **unipotent
-radical** of the stabiliser of the span of `A`. In general it need not be unipotent: for `J = 0`
-it is the pointwise stabiliser of the columns of `A`, all of `GL_n(R)` if also `A = 0`. -/
+/-- The elements $`g` of {lean}`unitaryGroupOf J` with $`g A = A` and
+{lean}`∀ (g : Matrix n n R) (v w : n → R), star w ⬝ᵥ J *ᵥ (g *ᵥ v) = star w ⬝ᵥ J *ᵥ v` for all $`v`
+and $`w` in $`A^\perp = \{v \mid A^H J v = 0\}`. For a nondegenerate Hermitian {lean}`J` over a
+quadratic field extension with its nontrivial involution, with totally isotropic columns of
+{lean}`A` and $`A^{\perp\perp} = A`, this is the *unipotent radical* of the stabiliser of the span
+of {lean}`A`. In general it need not be unipotent: for $`J = 0` it is the pointwise stabiliser of
+the columns of {lean}`A`, all of $`\operatorname{GL}_n(R)` if also $`A = 0`.
+-/
 def unipotentRadical : Subgroup (GL n R) where
   carrier := {g | g ∈ unitaryGroupOf J ∧ (g : Matrix n n R) * A = A ∧
     ∀ v w : n → R, (Aᴴ * J) *ᵥ v = 0 → (Aᴴ * J) *ᵥ w = 0 →
@@ -75,14 +88,14 @@ def unipotentRadical : Subgroup (GL n R) where
     rw [GeneralLinearGroup.mulVec_inv_mulVec] at h
     exact h.symm
 
-/-- Membership in `unipotentRadical J A`. -/
+/-- Membership in {lean}`unipotentRadical J A`. -/
 theorem mem_unipotentRadical_iff {g : GL n R} :
     g ∈ unipotentRadical J A ↔ g ∈ unitaryGroupOf J ∧ (g : Matrix n n R) * A = A ∧
       ∀ v w : n → R, (Aᴴ * J) *ᵥ v = 0 → (Aᴴ * J) *ᵥ w = 0 →
         star w ⬝ᵥ J *ᵥ ((g : Matrix n n R) *ᵥ v) = star w ⬝ᵥ J *ᵥ v :=
   Iff.rfl
 
-/-- `unipotentRadical J A` lies in the unitary group of the form. -/
+/-- {lean}`unipotentRadical J A` lies in the unitary group of the form. -/
 theorem unipotentRadical_le_unitaryGroupOf : unipotentRadical J A ≤ unitaryGroupOf J :=
   fun _ hg ↦ hg.1
 

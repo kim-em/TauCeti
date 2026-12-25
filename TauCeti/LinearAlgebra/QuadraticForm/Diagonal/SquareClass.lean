@@ -8,13 +8,15 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import Mathlib.Algebra.Group.Even
 
+set_option doc.verso true
+
 /-!
 # Diagonal forms with coefficients in the same square classes
 
 Rescaling each coordinate by a unit identifies diagonal quadratic forms whose corresponding
 coefficients differ by squares. This is the form-level comparison used when choosing
 coefficients by approximation in local square classes. The comparison uses Mathlib's
-`QuadraticForm.isometryEquivWeightedSumSquaresWeightedSumSquares`.
+{name}`QuadraticForm.isometryEquivWeightedSumSquaresWeightedSumSquares`.
 -/
 
 public section

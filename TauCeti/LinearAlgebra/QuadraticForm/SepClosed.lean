@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Normalization
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.QuadraticForm.CharTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms over a separably closed field
@@ -21,49 +24,55 @@ closed field, with separate arguments in characteristic two.
 
 ### Characteristic different from two
 
-* `QuadraticForm.equivalent_weightedSumSquares_of_isSepClosed`: a nondegenerate quadratic form is
-  equivalent to the standard sum of squares.
-* `QuadraticForm.exists_toMatrix_eq_one_of_isSepClosed`: a nondegenerate quadratic form has a
-  basis whose Gram matrix is the identity.
-* `QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed`: nondegenerate quadratic forms on spaces
-  of the same dimension are equivalent.
-* `QuadraticForm.equivalent_iff_finrank_eq_of_isSepClosed`: nondegenerate quadratic forms are
-  equivalent exactly when their dimensions agree.
-* `QuadraticForm.equivalent_weightedSumSquares_one_iff_finrank_eq`: a nondegenerate form is
-  equivalent to the standard sum of squares on `Fin n` exactly when its dimension is `n`.
-* `QuadraticForm.isRepresentedBy_iff_finrank_le_of_isSepClosed`: representation of nondegenerate
-  quadratic forms is characterized by the inequality of their dimensions.
-* `QuadraticForm.not_anisotropic_of_isSepClosed`: every form in dimension at least two is isotropic.
+* {forward}`QuadraticForm.equivalent_weightedSumSquares_of_isSepClosed`: a nondegenerate quadratic
+  form is equivalent to the standard sum of squares.
+* {forward}`QuadraticForm.exists_toMatrix_eq_one_of_isSepClosed`: a nondegenerate quadratic form has
+  a basis whose Gram matrix is the identity.
+* {forward}`QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed`: nondegenerate quadratic forms on
+  spaces of the same dimension are equivalent.
+* {forward}`QuadraticForm.equivalent_iff_finrank_eq_of_isSepClosed`: nondegenerate quadratic forms
+  are equivalent exactly when their dimensions agree.
+* {forward}`QuadraticForm.equivalent_weightedSumSquares_one_iff_finrank_eq`: a nondegenerate form is
+  equivalent to the standard sum of squares on {forward_lean}`Fin n` exactly when its dimension is
+  $`n`.
+* {forward}`QuadraticForm.isRepresentedBy_iff_finrank_le_of_isSepClosed`: representation of
+  nondegenerate quadratic forms is characterized by the inequality of their dimensions.
+* {forward}`QuadraticForm.not_anisotropic_of_isSepClosed`: every form in dimension at least two is
+  isotropic.
 
 ### Characteristic two
 
-* `TauCeti.equivalent_binaryQuadraticForm_zero_of_isSepClosed`: `a x² + xy + b y²` is isometric to
-  `xy` over a separably closed field of characteristic two, using
-  `IsSepClosed.exists_root_C_mul_X_pow_add_C_mul_X_add_C'` and
-  `QuadraticMap.equivalent_binaryQuadraticForm_zero_iff_not_anisotropic`.
+* {forward}`TauCeti.equivalent_binaryQuadraticForm_zero_of_isSepClosed`: $`a x^2 + xy + b y^2` is
+  isometric to $`xy` over a separably closed field of characteristic two, using
+  {name}`IsSepClosed.exists_root_C_mul_X_pow_add_C_mul_X_add_C'` and
+  {name}`QuadraticMap.equivalent_binaryQuadraticForm_zero_iff_not_anisotropic`.
 
 ### All characteristics
 
-* `QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_of_isSepClosed`: a nondegenerate form
-  of even rank is hyperbolic. In characteristic two its polar form is nondegenerate, so
-  `QuadraticMap.isometryEquivPiBinaryQuadraticForm` gives the decomposition into binary planes.
-* `Nondegenerate.exists_equivalent_pi_binaryQuadraticForm_zero_prod_smul_sq_of_isSepClosed`
-  in the `QuadraticMap` namespace:
-  a nondegenerate form of odd rank is the sum of hyperbolic planes and a nonzero square line.
-  In characteristic two the symplectic decomposition applies only on the polar-kernel complement.
-  The splitting uses `QuadraticMap.IsometryEquiv.prodRestrictOrthogonal` through
-  `QuadraticMap.exists_equivalent_restrict_prod_smul_sq_of_isCompl_ker_polarBilin`.
-  The shared polar-kernel dimension calculation
-  `QuadraticMap.finrank_ker_polarBilin_eq_mod_two_of_le_one` is also used by
-  `QuadraticMap.nondegenerate_polar_iff_of_even_finrank`.
+* {forward}`QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_of_isSepClosed`: a nondegenerate
+  form of even rank is hyperbolic. In characteristic two its polar form is nondegenerate, so
+  {name}`QuadraticMap.isometryEquivPiBinaryQuadraticForm` gives the decomposition into binary
+  planes.
+* {forward (full := QuadraticMap.Nondegenerate.exists_equivalent_pi_binaryQuadraticForm_zero_prod_smul_sq_of_isSepClosed)}`Nondegenerate.exists_equivalent_pi_binaryQuadraticForm_zero_prod_smul_sq_of_isSepClosed`
+  in the {name}`QuadraticMap` namespace: a nondegenerate form of odd rank is the sum of hyperbolic
+  planes and a nonzero square line. In characteristic two the symplectic decomposition applies only
+  on the polar-kernel complement. The splitting uses
+  {name}`QuadraticMap.IsometryEquiv.prodRestrictOrthogonal` through
+  {name}`QuadraticMap.exists_equivalent_restrict_prod_smul_sq_of_isCompl_ker_polarBilin`. The shared
+  polar-kernel dimension calculation
+  {name}`QuadraticMap.finrank_ker_polarBilin_eq_mod_two_of_le_one` is also used by
+  {name}`QuadraticMap.nondegenerate_polar_iff_of_even_finrank`.
 
 In characteristic different from two both rank results follow from classification by dimension.
 
 ## References
 
-* Mathlib's `QuadraticForm.isometryEquivSumSquaresUnits` and
-  `QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed` supply the normalization argument
-  adapted here from algebraically closed to separably closed fields.
+* Mathlib's
+  {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.AlgClosed")}`QuadraticForm.isometryEquivSumSquaresUnits`
+  and
+  {name (scope := "Mathlib.LinearAlgebra.QuadraticForm.AlgClosed")}`QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed`
+  supply the normalization argument adapted here from algebraically closed to separably closed
+  fields.
 * SGA 7 II, Exposé XII, Proposition 1.2, for the normal forms in characteristic two.
 -/
 
@@ -97,8 +106,8 @@ theorem equivalent_weightedSumSquares_of_isSepClosed [Invertible (2 : K)] {M : T
   exact ⟨e.trans (isometryEquivSumSquaresUnits w)⟩
 
 /-- Over a separably closed field of characteristic different from two, a finite-dimensional
-nondegenerate quadratic form has a basis indexed by `Fin (finrank K M)` whose Gram matrix is the
-identity. -/
+nondegenerate quadratic form has a basis indexed by {lean}`Fin (Module.finrank K M)` whose Gram
+matrix is the identity. -/
 theorem exists_toMatrix_eq_one_of_isSepClosed [Invertible (2 : K)] {M : Type*} [AddCommGroup M]
     [Module K M] [FiniteDimensional K M] (Q : QuadraticForm K M)
     (hQ : (associated Q).SeparatingLeft) :
@@ -135,7 +144,7 @@ their dimensions agree. -/
   · exact QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed Q R hQ hR
 
 /-- Over a separably closed field a regular quadratic form is isometric to the standard sum
-of squares on `Fin n` exactly when its space has dimension `n`. -/
+of squares on {lean}`Fin n` exactly when its space has dimension {lean}`n`. -/
 @[simp]
 theorem equivalent_weightedSumSquares_one_iff_finrank_eq
     {K W : Type*} [Field K] [IsSepClosed K] [Invertible (2 : K)]
@@ -180,9 +189,9 @@ theorem isRepresentedBy_iff_finrank_le_of_isSepClosed
     exact ⟨(e.toIsometry.comp (QuadraticMap.Isometry.inl Q S)).toLinearMap,
       e.injective.comp LinearMap.inl_injective, fun x ↦ by simp⟩
 
-/-- A form over a separably closed field of characteristic not two has a nonzero isotropic
-vector when its space has dimension at least two (the dimension being finite, since `finrank` is
-zero otherwise). -/
+/-- A form over a separably closed field of characteristic not two has a nonzero isotropic vector
+when its space has dimension at least two (the dimension being finite, since
+{name (full := Module.finrank)}`finrank` is zero otherwise). -/
 theorem not_anisotropic_of_isSepClosed
     {K W : Type*} [Field K] [IsSepClosed K] [Invertible (2 : K)] [AddCommGroup W] [Module K W]
     (Q : QuadraticForm K W) (h : 2 ≤ Module.finrank K W) : ¬ Q.Anisotropic := by
@@ -207,8 +216,8 @@ end QuadraticForm
 
 namespace TauCeti
 
-/-- A binary form `a x² + xy + b y²` over a separably closed field of characteristic two
-is isometric to `xy` (SGA 7 II, Exposé XII, Proposition 1.2). -/
+/-- A binary form $`a x^2 + xy + b y^2` over a separably closed field of characteristic two
+is isometric to $`xy` (SGA 7 II, Exposé XII, Proposition 1.2). -/
 @[simp]
 theorem equivalent_binaryQuadraticForm_zero_of_isSepClosed {K : Type*} [Field K]
     [IsSepClosed K] [CharP K 2] (a b : K) :
@@ -232,8 +241,8 @@ open TauCeti Module
 
 variable {K V : Type*} [Field K] [IsSepClosed K] [AddCommGroup V] [Module K V]
 
-/-- A nondegenerate quadratic form on a space of dimension `2 * m` over a
-separably closed field is a sum of `m` hyperbolic planes, including in characteristic two
+/-- A nondegenerate quadratic form on a space of dimension $`2 \cdot m` over a
+separably closed field is a sum of {lean}`m` hyperbolic planes, including in characteristic two
 (SGA 7 II, Exposé XII, Proposition 1.2). -/
 theorem _root_.QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_of_isSepClosed
     [FiniteDimensional K V]
@@ -253,9 +262,9 @@ theorem _root_.QuadraticForm.equivalent_pi_binaryQuadraticForm_zero_of_isSepClos
         nondegenerate_polarBilin_pi_binaryQuadraticForm_zero) ?_
     simp [hdim, Module.finrank_pi_fintype, mul_comm]
 
-/-- A nondegenerate quadratic form on a space of dimension `2 * m + 1`
-over a separably closed field is the orthogonal sum of `m` hyperbolic planes and a line
-with form `z ↦ a * z²` for some nonzero `a`, including in characteristic two
+/-- A nondegenerate quadratic form on a space of dimension $`2 \cdot m + 1`
+over a separably closed field is the orthogonal sum of {lean}`m` hyperbolic planes and a line
+with form $`z \mapsto a \cdot z^2` for some nonzero $`a`, including in characteristic two
 (SGA 7 II, Exposé XII, Proposition 1.2). -/
 theorem Nondegenerate.exists_equivalent_pi_binaryQuadraticForm_zero_prod_smul_sq_of_isSepClosed
     {Q : QuadraticForm K V} (hQ : Q.Nondegenerate) {m : ℕ} (hdim : finrank K V = 2 * m + 1) :

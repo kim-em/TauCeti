@@ -7,69 +7,73 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 public import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deleting the affine node of an affine simply-laced diagram
 
 An affine simply-laced diagram carries one node more than the finite simply-laced diagram it
-extends, and deleting the distinguished node `TauCeti.AffineDynkinType.affineNode` recovers that
-finite diagram. This file makes the statement precise, and in the form its consumers need: not as a
-bare existence of some relabelling, but as one explicit injection
-`TauCeti.AffineDynkinType.bourbakiNode` of the finite node set into the affine one, whose image is
-the complement of the affine node and along which the generalized Cartan matrix restricts to the
-standard Bourbaki-numbered Cartan matrix of `TauCeti.AffineDynkinType.finiteType`.
+extends, and deleting the distinguished node {name}`TauCeti.AffineDynkinType.affineNode` recovers
+that finite diagram. This file makes the statement precise, and in the form its consumers need: not
+as a bare existence of some relabelling, but as one explicit injection
+{forward}`TauCeti.AffineDynkinType.bourbakiNode` of the finite node set into the affine one, whose
+image is the complement of the affine node and along which the generalized Cartan matrix restricts
+to the standard Bourbaki-numbered Cartan matrix of {forward}`TauCeti.AffineDynkinType.finiteType`.
 
 The relabelling is not the identity, because the two numberings are chosen for different purposes.
-`TauCeti.AffineDynkinType.graph` numbers a diagram so that every node other than `0` has a
+{name}`TauCeti.AffineDynkinType.graph` numbers a diagram so that every node other than $`0` has a
 neighbour with a smaller number, which is what makes connectedness a single induction; the finite
-`TauCeti.DynkinType.cartanMatrix` is numbered as in Bourbaki's plates. Concretely:
+{name}`TauCeti.DynkinType.cartanMatrix` is numbered as in Bourbaki's plates. Concretely:
 
-* `Ãₙ` is the cycle on `Fin (n + 1)` and its affine node is `0`, so the Bourbaki node `i` of `Aₙ`
-  is node `i + 1` of the affine diagram: deleting `0` from a cycle leaves a path.
-* The affine `Dₙ` is the path `0 - ⋯ - (n-2)` with a leaf `n - 1` at node `1` and a leaf `n` at
-  node `n - 3`, and its affine node is `0`. Deleting it leaves the chain
-  `(n-1) - 1 - 2 - ⋯ - (n-3)` forking into `n - 2` and `n`, which is `Dₙ` with the Bourbaki node
-  `0` at node `n - 1` of the affine diagram, the Bourbaki nodes `1, …, n - 2` unmoved, and the
-  Bourbaki node `n - 1` at node `n` of the affine diagram.
-* The affine `E₆`, `E₇` and `E₈` are the stars `T₃,₃,₃`, `T₂,₄,₄` and `T₂,₃,₆` with the trivalent
-  node numbered `0` and arms numbered outwards, and their affine nodes are the outermost nodes
-  `2`, `4` and `8` of a longest arm. Deleting one shortens that arm by one, giving `T₂,₃,₃`,
-  `T₂,₃,₄` and `T₂,₃,₅`; the relabelling sends Bourbaki's trivalent node `3` to `0` and matches
-  the arms by length.
+* {forward_lean}`Ãₙ` is the cycle on {forward_lean}`Fin (n + 1)` and its affine node is $`0`, so the
+  Bourbaki node $`i` of $`A_n` is node $`i + 1` of the affine diagram: deleting $`0` from a cycle
+  leaves a path.
+* The affine $`D_n` is the path $`0 - \cdots - (n-2)` with a leaf $`n - 1` at node $`1` and a leaf
+  $`n` at node $`n - 3`, and its affine node is $`0`. Deleting it leaves the chain
+  $`(n-1) - 1 - 2 - \cdots - (n-3)` forking into $`n - 2` and $`n`, which is $`D_n` with the
+  Bourbaki node $`0` at node $`n - 1` of the affine diagram, the Bourbaki nodes $`1, \ldots, n - 2`
+  unmoved, and the Bourbaki node $`n - 1` at node $`n` of the affine diagram.
+* The affine $`E_6`, $`E_7` and $`E_8` are the stars $`T_{3,3,3}`, $`T_{2,4,4}` and $`T_{2,3,6}`
+  with the trivalent node numbered $`0` and arms numbered outwards, and their affine nodes are the
+  outermost nodes $`2`, $`4` and $`8` of a longest arm. Deleting one shortens that arm by one,
+  giving $`T_{2,3,3}`, $`T_{2,3,4}` and $`T_{2,3,5}`; the relabelling sends Bourbaki's trivalent
+  node $`3` to $`0` and matches the arms by length.
 
-`Ã₁`, the one diagram whose generalized Cartan matrix is not read off a simple graph, is included:
-deleting either of its two nodes leaves the single node of `A₁`, and the doubled edge disappears
-with the node it is deleted from. So the theorems below assume only
-`TauCeti.AffineDynkinType.Valid`.
+{forward_lean}`Ã₁`, the one diagram whose generalized Cartan matrix is not read off a simple graph,
+is included: deleting either of its two nodes leaves the single node of $`A_1`, and the doubled edge
+disappears with the node it is deleted from. So the theorems below assume only
+{name}`TauCeti.AffineDynkinType.Valid`.
 
 ## Main definitions
 
-* `TauCeti.AffineDynkinType.finiteType`: the finite `TauCeti.DynkinType` an affine simply-laced
-  diagram extends.
-* `TauCeti.AffineDynkinType.bourbakiNode`: the node of the affine diagram carrying a given
+* {forward}`TauCeti.AffineDynkinType.finiteType`: the finite {name}`TauCeti.DynkinType` an affine
+  simply-laced diagram extends.
+* {forward}`TauCeti.AffineDynkinType.bourbakiNode`: the node of the affine diagram carrying a given
   Bourbaki-numbered node of that finite type.
-* `TauCeti.AffineDynkinType.bourbakiGraphEmbedding`: the same map, bundled as an embedding of the
-  finite Dynkin diagram into the affine one.
+* {forward}`TauCeti.AffineDynkinType.bourbakiGraphEmbedding`: the same map, bundled as an embedding
+  of the finite Dynkin diagram into the affine one.
 
 ## Main results
 
-* `TauCeti.AffineDynkinType.range_bourbakiNode`: **the relabelling is a bijection onto the
-  complement of the affine node**, so it does describe a deletion.
-* `TauCeti.AffineDynkinType.cartanMatrix_submatrix_bourbakiNode`: **deleting the affine node from
-  the generalized Cartan matrix gives the standard Cartan matrix of the finite type**, in the
-  numbering of `TauCeti.DynkinType.cartanMatrix`.
-* `TauCeti.AffineDynkinType.comap_graph_bourbakiNode`: the same statement for the diagrams
+* {forward}`TauCeti.AffineDynkinType.range_bourbakiNode`: *the relabelling is a bijection onto the
+  complement of the affine node*, so it does describe a deletion.
+* {forward}`TauCeti.AffineDynkinType.cartanMatrix_submatrix_bourbakiNode`: *deleting the affine node
+  from the generalized Cartan matrix gives the standard Cartan matrix of the finite type*, in the
+  numbering of {name}`TauCeti.DynkinType.cartanMatrix`.
+* {forward}`TauCeti.AffineDynkinType.comap_graph_bourbakiNode`: the same statement for the diagrams
   themselves.
-* `TauCeti.AffineDynkinType.rank_finiteType_add_one` and
-  `TauCeti.AffineDynkinType.Valid.finiteType`: the finite type has one node fewer, and is valid
-  when the affine type is.
-* `TauCeti.DynkinType.exists_affineDynkinType_embedding`: every valid Dynkin diagram
-  is an induced subgraph of the graph of a valid affine diagram other than `Ã₁`.
+* {forward}`TauCeti.AffineDynkinType.rank_finiteType_add_one` and
+  {forward}`TauCeti.AffineDynkinType.Valid.finiteType`: the finite type has one node fewer, and is
+  valid when the affine type is.
+* {forward}`TauCeti.DynkinType.exists_affineDynkinType_embedding`: every valid Dynkin diagram
+  is an induced subgraph of the graph of a valid affine diagram other than {forward_lean}`Ã₁`.
 
 ## References
 
-See V. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4 and Table Aff 1, and
-Bourbaki, *Lie Groups and Lie Algebras, Chapters 4-6*, plates I-VII for the finite numbering.
+See V. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4 and Table Aff 1, and
+Bourbaki, _Lie Groups and Lie Algebras, Chapters 4-6_, plates I-VII for the finite numbering.
 -/
 
 public section
@@ -79,8 +83,8 @@ namespace TauCeti
 namespace AffineDynkinType
 
 /-- The finite Dynkin type an affine simply-laced diagram extends: the type of the same name.
-This is exposed because `TauCeti.DynkinType.rank` of it appears in the *type* of
-`TauCeti.AffineDynkinType.bourbakiNode`. -/
+This is exposed because {name}`TauCeti.DynkinType.rank` of it appears in the _type_ of
+{forward}`TauCeti.AffineDynkinType.bourbakiNode`. -/
 @[expose] def finiteType : AffineDynkinType → DynkinType
   | .A n => .A n
   | .D n => .D n
@@ -94,12 +98,12 @@ This is exposed because `TauCeti.DynkinType.rank` of it appears in the *type* of
 @[simp] lemma finiteType_E7 : E7.finiteType = .E7 := (rfl)
 @[simp] lemma finiteType_E8 : E8.finiteType = .E8 := (rfl)
 
-/-- **An affine simply-laced diagram has one node more than the finite type it extends.** -/
+/-- *An affine simply-laced diagram has one node more than the finite type it extends.* -/
 @[simp] lemma rank_finiteType_add_one (t : AffineDynkinType) : t.finiteType.rank + 1 = t.nodes := by
   cases t <;> rfl
 
 /-- The finite type extended by a valid affine type is valid: the two validity ranges are the
-same, `1 ≤ n` for `Aₙ` and `4 ≤ n` for `Dₙ`. -/
+same, $`1 \le n` for $`A_n` and $`4 \le n` for $`D_n`. -/
 lemma Valid.finiteType {t : AffineDynkinType} (ht : t.Valid) : t.finiteType.Valid := by
   cases t with
   | A n => exact DynkinType.valid_A.mpr (valid_A.mp ht)
@@ -119,16 +123,16 @@ lemma isSimplyLaced_finiteType (t : AffineDynkinType) : t.finiteType.IsSimplyLac
 
 /-! ## The relabelling -/
 
-/-- The **Bourbaki relabelling**: the node of an affine simply-laced diagram carrying the node
-numbered `i` in the numbering of `TauCeti.DynkinType.cartanMatrix` for the finite type it extends
-(Bourbaki's, except in type `D`, where it is Mathlib's reverse numbering). It is injective and its
-image is the complement of `TauCeti.AffineDynkinType.affineNode`
-(`TauCeti.AffineDynkinType.range_bourbakiNode`), so it exhibits the finite diagram as the affine
-one with its affine node deleted.
+/-- The *Bourbaki relabelling*: the node of an affine simply-laced diagram carrying the node
+numbered $`i` in the numbering of {name}`TauCeti.DynkinType.cartanMatrix` for the finite type it
+extends (Bourbaki's, except in type {name}`D`, where it is Mathlib's reverse numbering). It is
+injective and its image is the complement of {name}`TauCeti.AffineDynkinType.affineNode`
+({forward}`TauCeti.AffineDynkinType.range_bourbakiNode`), so it exhibits the finite diagram as the
+affine one with its affine node deleted.
 
-The three exceptional maps are read off the arms: Bourbaki's trivalent node `3` goes to the
-trivalent node `0`, its length-one arm `1` to the length-one arm `1`, its length-two arm `2, 0` to
-the length-two arm, and its long arm outwards along the long arm of the affine diagram. -/
+The three exceptional maps are read off the arms: Bourbaki's trivalent node $`3` goes to the
+trivalent node $`0`, its length-one arm $`1` to the length-one arm $`1`, its length-two arm $`2, 0`
+to the length-two arm, and its long arm outwards along the long arm of the affine diagram. -/
 def bourbakiNode : (t : AffineDynkinType) → Fin t.finiteType.rank → Fin t.nodes
   | .A _ => Fin.succ
   | .D n => fun i ↦
@@ -143,13 +147,14 @@ def bourbakiNode : (t : AffineDynkinType) → Fin t.finiteType.rank → Fin t.no
 
 lemma bourbakiNode_A (n : ℕ) : (A n).bourbakiNode = Fin.succ := (rfl)
 
-/-- Bourbaki node `i` maps to affine node `i + 1` in the cycle `Ãₙ`. -/
+/-- Bourbaki node {lean}`i` maps to affine node $`i + 1` in the cycle {forward_lean}`Ãₙ`. -/
 @[simp] lemma bourbakiNode_A_val (n : ℕ) (i : Fin (A n).finiteType.rank) :
     (((A n).bourbakiNode i : Fin (A n).nodes) : ℕ) = (i : ℕ) + 1 := (rfl)
 
-/-- The relabelling of the affine `Dₙ`. The finite nodes are numbered as in `CartanMatrix.D`, the
-reverse of Bourbaki's order: the fork node `0` sits at the affine leaf `n`, the end node `n - 1` of
-the long arm at the affine leaf `n - 1`, and every other node `i` at the affine node `n - 1 - i`. -/
+/-- The relabelling of the affine $`D_n`. The finite nodes are numbered as in
+{name}`CartanMatrix.D`, the reverse of Bourbaki's order: the fork node $`0` sits at the affine leaf
+{lean}`n`, the end node $`n - 1` of the long arm at the affine leaf $`n - 1`, and every other node
+{lean}`i` at the affine node $`n - 1 - i`. -/
 @[simp] lemma bourbakiNode_D_val (n : ℕ) (i : Fin (D n).finiteType.rank) :
     (((D n).bourbakiNode i : Fin (D n).nodes) : ℕ) =
       if (i : ℕ) = 0 then n else if (i : ℕ) = n - 1 then n - 1 else n - 1 - (i : ℕ) := (rfl)
@@ -158,7 +163,7 @@ the long arm at the affine leaf `n - 1`, and every other node `i` at the affine 
 @[simp] lemma bourbakiNode_E7 : E7.bourbakiNode = ![3, 1, 2, 0, 5, 6, 7] := (rfl)
 @[simp] lemma bourbakiNode_E8 : E8.bourbakiNode = ![3, 1, 2, 0, 4, 5, 6, 7] := (rfl)
 
-/-- **The relabelling is injective.** -/
+/-- *The relabelling is injective.* -/
 theorem bourbakiNode_injective {t : AffineDynkinType} (ht : t.Valid) :
     Function.Injective t.bourbakiNode := by
   cases t with
@@ -185,7 +190,7 @@ theorem bourbakiNode_injective {t : AffineDynkinType} (ht : t.Valid) :
       rw [bourbakiNode_E8]
       exact h
 
-/-- **The relabelling avoids the affine node**: no Bourbaki-numbered node of the finite type is
+/-- *The relabelling avoids the affine node*: no Bourbaki-numbered node of the finite type is
 sent to the node that is being deleted. -/
 theorem bourbakiNode_ne_affineNode {t : AffineDynkinType} (ht : t.Valid)
     (i : Fin t.finiteType.rank) : t.bourbakiNode i ≠ t.affineNode := by
@@ -213,7 +218,7 @@ theorem bourbakiNode_ne_affineNode {t : AffineDynkinType} (ht : t.Valid)
       rw [bourbakiNode_E8, affineNode_E8]
       exact h i
 
-/-- **Every node other than the affine one is hit by the relabelling.** -/
+/-- *Every node other than the affine one is hit by the relabelling.* -/
 theorem exists_bourbakiNode_eq {t : AffineDynkinType} (ht : t.Valid) {x : Fin t.nodes}
     (hx : x ≠ t.affineNode) : ∃ i, t.bourbakiNode i = x := by
   cases t with
@@ -259,7 +264,7 @@ theorem exists_bourbakiNode_eq {t : AffineDynkinType} (ht : t.Valid) {x : Fin t.
       rw [bourbakiNode_E8]
       exact h x hx
 
-/-- **Deleting the affine node**: the relabelling is a bijection from the nodes of the finite type
+/-- *Deleting the affine node*: the relabelling is a bijection from the nodes of the finite type
 onto the nodes of the affine diagram other than the affine node. -/
 theorem range_bourbakiNode {t : AffineDynkinType} (ht : t.Valid) :
     Set.range t.bourbakiNode = {t.affineNode}ᶜ := by
@@ -269,8 +274,8 @@ theorem range_bourbakiNode {t : AffineDynkinType} (ht : t.Valid) :
 
 /-! ## Restricting the Cartan matrix -/
 
-/-- An entrywise criterion for a matrix to be the principal submatrix of a generalized Cartan
-matrix cut out by an injection: `2` on the diagonal, `-1` at an edge of the affine diagram and `0`
+/-- An entrywise criterion for a matrix to be the principal submatrix of a generalized Cartan matrix
+cut out by an injection: $`2` on the diagonal, $`-1` at an edge of the affine diagram and $`0`
 between two distinct nonadjacent nodes. -/
 private lemma cartanMatrix_submatrix_eq {t : AffineDynkinType} (htg : t.IsGraphical)
     {m : ℕ} {f : Fin m → Fin t.nodes} (hf : Function.Injective f)
@@ -286,10 +291,10 @@ private lemma cartanMatrix_submatrix_eq {t : AffineDynkinType} (htg : t.IsGraphi
     · rw [Matrix.submatrix_apply,
         cartanMatrix_apply_of_not_adj (fun hc ↦ hne (hf hc)) hA, hnot i j hne hA]
 
-/-- The standard Cartan matrix of the finite type, entry by entry, in the shape needed to compare
-it with the affine one. The generic `TauCeti.DynkinType.cartanMatrix_A` cannot be rewritten
-directly under `TauCeti.AffineDynkinType.finiteType`, because the index type of a matrix depends on
-the type it belongs to. -/
+/-- The standard Cartan matrix of the finite type, entry by entry, in the shape needed to compare it
+with the affine one. The generic {name}`TauCeti.DynkinType.cartanMatrix_A` cannot be rewritten
+directly under {name}`TauCeti.AffineDynkinType.finiteType`, because the index type of a matrix
+depends on the type it belongs to. -/
 private lemma finiteType_cartanMatrix_apply_A (n : ℕ) (i j : Fin (A n).finiteType.rank) :
     (A n).finiteType.cartanMatrix i j = CartanMatrix.A n i j :=
   congrFun (congrFun (DynkinType.cartanMatrix_A n) i) j
@@ -310,14 +315,14 @@ private lemma finiteType_cartanMatrix_apply_E8 (i j : Fin E8.finiteType.rank) :
     E8.finiteType.cartanMatrix i j = CartanMatrix.E 8 i j :=
   congrFun (congrFun DynkinType.cartanMatrix_E8 i) j
 
-/-- The standard Cartan matrix of type `Aₙ`, entry by entry. -/
+/-- The standard Cartan matrix of type $`A_n`, entry by entry. -/
 private lemma cartanMatrix_a_eq (n : ℕ) (i j : Fin n) :
     CartanMatrix.A n i j =
       if i = j then 2 else
       if (i : ℕ) + 1 = (j : ℕ) ∨ (j : ℕ) + 1 = (i : ℕ) then -1 else 0 :=
   rfl
 
-/-- The standard Cartan matrix of type `Dₙ`, entry by entry. -/
+/-- The standard Cartan matrix of type $`D_n`, entry by entry. -/
 private lemma cartanMatrix_d_eq (n : ℕ) (i j : Fin n) :
     CartanMatrix.D n i j =
       if i = j then 2 else
@@ -328,8 +333,8 @@ private lemma cartanMatrix_d_eq (n : ℕ) (i j : Fin n) :
       if (j : ℕ) + 1 = (i : ℕ) ∧ (j : ℕ) ≥ 2 then -1 else 0 :=
   rfl
 
-/-- The standard Cartan matrix of type `E6`, entry by entry, against the edge list of the affine
-diagram read along the relabelling: the two agree node pair by node pair. -/
+/-- The standard Cartan matrix of type {name}`E6`, entry by entry, against the edge list of the
+affine diagram read along the relabelling: the two agree node pair by node pair. -/
 private lemma cartanMatrix_e6_eq (a b : Fin 6) :
     CartanMatrix.E 6 a b =
       if a = b then 2 else
@@ -340,8 +345,8 @@ private lemma cartanMatrix_e6_eq (a b : Fin 6) :
         [((0 : ℕ), (1 : ℕ)), (1, 2), (0, 3), (3, 4), (0, 5), (5, 6)] then -1 else 0 := by
   fin_cases a <;> fin_cases b <;> rfl
 
-/-- The standard Cartan matrix of type `E7`, entry by entry, against the edge list of the affine
-diagram read along the relabelling: the two agree node pair by node pair. -/
+/-- The standard Cartan matrix of type {name}`E7`, entry by entry, against the edge list of the
+affine diagram read along the relabelling: the two agree node pair by node pair. -/
 private lemma cartanMatrix_e7_eq (a b : Fin 7) :
     CartanMatrix.E 7 a b =
       if a = b then 2 else
@@ -352,8 +357,8 @@ private lemma cartanMatrix_e7_eq (a b : Fin 7) :
         [((0 : ℕ), (1 : ℕ)), (0, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7)] then -1 else 0 := by
   fin_cases a <;> fin_cases b <;> rfl
 
-/-- The standard Cartan matrix of type `E8`, entry by entry, against the edge list of the affine
-diagram read along the relabelling: the two agree node pair by node pair. -/
+/-- The standard Cartan matrix of type {name}`E8`, entry by entry, against the edge list of the
+affine diagram read along the relabelling: the two agree node pair by node pair. -/
 private lemma cartanMatrix_e8_eq (a b : Fin 8) :
     CartanMatrix.E 8 a b =
       if a = b then 2 else
@@ -365,9 +370,9 @@ private lemma cartanMatrix_e8_eq (a b : Fin 8) :
       else 0 := by
   fin_cases a <;> fin_cases b <;> rfl
 
-/-- Adjacency in the affine `Dₙ` transported along the relabelling: exactly the edges of the
-Bourbaki-numbered finite `Dₙ` diagram, the path `0 - ⋯ - (n-3)` forking into the leaves `n - 2` and
-`n - 1`. -/
+/-- Adjacency in the affine $`D_n` transported along the relabelling: exactly the edges of the
+Bourbaki-numbered finite $`D_n` diagram, the path $`0 - \cdots - (n-3)` forking into the leaves
+$`n - 2` and $`n - 1`. -/
 private lemma graph_D_adj_bourbakiNode {n : ℕ} (hn : 4 ≤ n) (i j : Fin (D n).finiteType.rank) :
     (D n).graph.Adj ((D n).bourbakiNode i) ((D n).bourbakiNode j) ↔
       ((i : ℕ) + 1 = (j : ℕ) ∧ 2 ≤ (i : ℕ)) ∨ ((j : ℕ) + 1 = (i : ℕ) ∧ 2 ≤ (j : ℕ)) ∨
@@ -378,7 +383,8 @@ private lemma graph_D_adj_bourbakiNode {n : ℕ} (hn : 4 ≤ n) (i j : Fin (D n)
     bourbakiNode_D_val, bourbakiNode_D_val]
   split_ifs <;> omega
 
-/-- The case `A n` (the affine diagram of type A) of `cartanMatrix_submatrix_bourbakiNode`. -/
+/-- The case {lean}`A n` (the affine diagram of type A) of
+{forward}`cartanMatrix_submatrix_bourbakiNode`. -/
 private lemma cartanMatrix_submatrix_bourbakiNode_A {n : ℕ} (ht : (A n).Valid) :
     (A n).cartanMatrix.submatrix (A n).bourbakiNode (A n).bourbakiNode =
       (A n).finiteType.cartanMatrix := by
@@ -404,7 +410,8 @@ private lemma cartanMatrix_submatrix_bourbakiNode_A {n : ℕ} (ht : (A n).Valid)
       rw [finiteType_cartanMatrix_apply_A]
       exact (cartanMatrix_a_eq n i j).trans ((ite_eq_right hne).trans (ite_eq_right h))
 
-/-- The case `D n` (the affine diagram of type D) of `cartanMatrix_submatrix_bourbakiNode`. -/
+/-- The case {lean}`D n` (the affine diagram of type D) of
+{forward}`cartanMatrix_submatrix_bourbakiNode`. -/
 private lemma cartanMatrix_submatrix_bourbakiNode_D {n : ℕ} (ht : (D n).Valid) :
     (D n).cartanMatrix.submatrix (D n).bourbakiNode (D n).bourbakiNode =
       (D n).finiteType.cartanMatrix := by
@@ -422,10 +429,10 @@ private lemma cartanMatrix_submatrix_bourbakiNode_D {n : ℕ} (ht : (D n).Valid)
     refine (cartanMatrix_d_eq n i j).trans ((ite_eq_right hne).trans ?_)
     split_ifs <;> omega
 
-/-- **Deleting the affine node from the generalized Cartan matrix gives the standard Cartan matrix
-of the finite type**, in the numbering of `TauCeti.DynkinType.cartanMatrix`: the principal submatrix
-of `t.cartanMatrix` on the nodes other than `t.affineNode`, read along
-`TauCeti.AffineDynkinType.bourbakiNode`, is `t.finiteType.cartanMatrix`. -/
+/-- *Deleting the affine node from the generalized Cartan matrix gives the standard Cartan matrix of
+the finite type*, in the numbering of {name}`TauCeti.DynkinType.cartanMatrix`: the principal
+submatrix of {lean}`t.cartanMatrix` on the nodes other than {lean}`t.affineNode`, read along
+{name}`TauCeti.AffineDynkinType.bourbakiNode`, is {lean}`t.finiteType.cartanMatrix`. -/
 theorem cartanMatrix_submatrix_bourbakiNode {t : AffineDynkinType} (ht : t.Valid) :
     t.cartanMatrix.submatrix t.bourbakiNode t.bourbakiNode = t.finiteType.cartanMatrix := by
   cases t with
@@ -467,7 +474,7 @@ theorem cartanMatrix_submatrix_bourbakiNode {t : AffineDynkinType} (ht : t.Valid
 
 /-! ## Restricting the diagram -/
 
-/-- **Deleting the affine node from the diagram gives the finite Dynkin diagram**: pulling the
+/-- *Deleting the affine node from the diagram gives the finite Dynkin diagram*: pulling the
 affine diagram back along the Bourbaki relabelling is the diagram of the standard Cartan matrix of
 the finite type. -/
 theorem comap_graph_bourbakiNode {t : AffineDynkinType} (ht : t.Valid) :
@@ -475,9 +482,9 @@ theorem comap_graph_bourbakiNode {t : AffineDynkinType} (ht : t.Valid) :
   rw [← cartanMatrix_submatrix_bourbakiNode ht,
     diagramGraph_submatrix (bourbakiNode_injective ht), graph_eq_diagramGraph_cartanMatrix]
 
-/-- The Bourbaki relabelling as an **embedding of the finite Dynkin diagram into the affine
-diagram**, whose image is the complement of the affine node
-(`TauCeti.AffineDynkinType.range_bourbakiNode`). -/
+/-- The Bourbaki relabelling as an *embedding of the finite Dynkin diagram into the affine
+diagram*, whose image is the complement of the affine node
+({name}`TauCeti.AffineDynkinType.range_bourbakiNode`). -/
 def bourbakiGraphEmbedding {t : AffineDynkinType} (ht : t.Valid) :
     diagramGraph t.finiteType.cartanMatrix ↪g t.graph where
   toFun := t.bourbakiNode
@@ -492,12 +499,13 @@ def bourbakiGraphEmbedding {t : AffineDynkinType} (ht : t.Valid) :
 
 end AffineDynkinType
 
-/-- **Every Dynkin diagram is an induced subgraph of an affine diagram.** The underlying simple
-graph of a valid Dynkin type embeds, as an induced subgraph, into the graph of a valid affine
-simply-laced diagram other than `Ã₁`. First replace the type by a simply-laced one with the same
-diagram. For every such type but `A₁`, use the affine diagram of the same name and the deletion
-embedding `TauCeti.AffineDynkinType.bourbakiGraphEmbedding`; send the single node of `A₁` into the
-triangle `Ã₂`, since the affine diagram `Ã₁` of the same name is not a simple graph. -/
+/-- *Every Dynkin diagram is an induced subgraph of an affine diagram.* The underlying simple graph
+of a valid Dynkin type embeds, as an induced subgraph, into the graph of a valid affine simply-laced
+diagram other than {forward_lean}`Ã₁`. First replace the type by a simply-laced one with the same
+diagram. For every such type but $`A_1`, use the affine diagram of the same name and the deletion
+embedding {name}`TauCeti.AffineDynkinType.bourbakiGraphEmbedding`; send the single node of $`A_1`
+into the triangle {forward_lean}`Ã₂`, since the affine diagram {forward_lean}`Ã₁` of the same name
+is not a simple graph. -/
 theorem DynkinType.exists_affineDynkinType_embedding {s : DynkinType} (hs : s.Valid) :
     ∃ t : AffineDynkinType, t.Valid ∧ t.IsGraphical ∧
       Nonempty (diagramGraph s.cartanMatrix ↪g t.graph) := by

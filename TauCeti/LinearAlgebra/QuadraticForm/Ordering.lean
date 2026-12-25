@@ -10,65 +10,72 @@ public import TauCeti.Algebra.Order.Ring.Ordering.RealClosure
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Signature
 public import TauCeti.LinearAlgebra.QuadraticForm.ZeroTotalSignature
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature of a quadratic form at an ordering
 
-Let `P` be an ordering of a field `F`. With the cone order of `P`, `F` is an ordered field, and a
-quadratic form `q` over `F` has a native signature `sigPos q - sigNeg q`. This is the signature
-`P.signature q` of `q` at `P`. As `P` varies over the space of orderings, it is a locally constant
-integer-valued function; a form need not have the same signature at every ordering (over `ℝ(t)`,
-`⟨1, -t⟩` has signature `0` where `t > 0` and `2` where `t < 0`). On a diagonal form
-`⟨a₁, …, aₙ⟩` it counts the `aᵢ` positive at `P` minus those negative at `P`.
+Let $`P` be an ordering of a field $`F`. With the cone order of $`P`, $`F` is an ordered field, and
+a quadratic form $`q` over $`F` has a native signature
+$`\operatorname{sigPos}(q) - \operatorname{sigNeg}(q)`. This is the signature
+{forward}`TauCeti.OrderingSpace.signature` $`P` $`q` of $`q` at $`P`. As $`P` varies over the space
+of orderings, it is a locally constant integer-valued function; a form need not have the same
+signature at every ordering (over $`\mathbb{R}(t)`, $`\langle1, -t\rangle` has signature $`0` where
+$`t > 0` and $`2` where $`t < 0`). On a diagonal form $`\langle a_1, \ldots, a_n\rangle` it counts
+the $`a_i` positive at $`P` minus those negative at $`P`.
 
-The signature is compatible with every field extension `F → L`: the signature of `q_L` at an
-ordering `Q` of `L` is the signature of `q` at the restriction of `Q` to `F`, whether or not `L / F`
-is algebraic. In particular it can be read off over any real closure of `F` at `P`, which does not
-depend on the choice of real closure.
+The signature is compatible with every field extension $`F \to L`: the signature of $`q_L` at an
+ordering $`Q` of $`L` is the signature of $`q` at the restriction of $`Q` to $`F`, whether or not
+$`L / F` is algebraic. In particular it can be read off over any real closure of $`F` at $`P`, which
+does not depend on the choice of real closure.
 
 The signature at an ordering is additive under orthogonal sums, changes sign under negation and
 vanishes on the hyperbolic plane; on a nondegenerate form it is the signature of its isometry class
-for the cone order of `P`.
+for the cone order of $`P`.
 
 Over a real closed field, Sylvester's law, in the form
-`QuadraticForm.exists_isTotallyIsotropic_iff_sigPos_eq_sigNeg`, identifies the nondegenerate forms
-of signature zero with those having a totally isotropic subspace of half their dimension. Combined
-with the restriction formula, this shows that a nondegenerate form has zero total signature in the
-sense of `QuadraticForm.HasZeroTotalSignature` exactly when its signature vanishes at every
-ordering. This is how the Elman–Lam `u`-invariant `TauCeti.elmanLamInvariant`, which counts
-anisotropic forms of zero total signature, relates to signatures at orderings.
+{name}`QuadraticForm.exists_isTotallyIsotropic_iff_sigPos_eq_sigNeg`, identifies the nondegenerate
+forms of signature zero with those having a totally isotropic subspace of half their dimension.
+Combined with the restriction formula, this shows that a nondegenerate form has zero total signature
+in the sense of {name}`QuadraticForm.HasZeroTotalSignature` exactly when its signature vanishes at
+every ordering. This is how the Elman–Lam $`u`-invariant {name}`TauCeti.elmanLamInvariant`, which
+counts anisotropic forms of zero total signature, relates to signatures at orderings.
 
 ## Main definitions
 
-* `TauCeti.OrderingSpace.signature P q`: the signature of `q` at the ordering `P`.
+* {forward}`TauCeti.OrderingSpace.signature` $`P` $`q`: the signature of $`q` at the ordering $`P`.
 
 ## Main results
 
-* `TauCeti.OrderingSpace.signature_congr`: the signature at an ordering is an isometry invariant.
-* `TauCeti.OrderingSpace.signature_prod`, `TauCeti.OrderingSpace.signature_neg` and
-  `TauCeti.OrderingSpace.signature_hyperbolicPlane`: the signature of an orthogonal sum, of a
-  negated form and of the hyperbolic plane.
-* `TauCeti.OrderingSpace.signature_eq_signature_formClass`: for a nondegenerate form, the signature
-  at `P` is the signature of its isometry class for the cone order of `P`.
-* `TauCeti.OrderingSpace.signature_weightedSumSquares` and
-  `TauCeti.OrderingSpace.signature_weightedSumSquares_units`: the signature of a diagonal form.
-* `TauCeti.OrderingSpace.signature_baseChange`: the signature of `q_L` at `Q` is the signature of
-  `q` at the restriction of `Q`.
-* `TauCeti.OrderingSpace.IsRealClosure.sigPos_sub_sigNeg_baseChange`: the signature at `P` is the
-  native signature of `q_R` over any ordered real closure `R` of `F` at `P`.
-* `TauCeti.OrderingSpace.isLocallyConstant_signature`: the signature is locally constant on the
-  space of orderings.
-* `TauCeti.OrderingSpace.signature_eq_zero_iff_exists_isTotallyIsotropic`: over a real closed
-  field, a nondegenerate form has signature zero at the unique ordering exactly when it has a
+* {forward}`TauCeti.OrderingSpace.signature_congr`: the signature at an ordering is an isometry
+  invariant.
+* {forward}`TauCeti.OrderingSpace.signature_prod`, {forward}`TauCeti.OrderingSpace.signature_neg`
+  and {forward}`TauCeti.OrderingSpace.signature_hyperbolicPlane`: the signature of an orthogonal
+  sum, of a negated form and of the hyperbolic plane.
+* {forward}`TauCeti.OrderingSpace.signature_eq_signature_formClass`: for a nondegenerate form, the
+  signature at $`P` is the signature of its isometry class for the cone order of $`P`.
+* {forward}`TauCeti.OrderingSpace.signature_weightedSumSquares` and
+  {forward}`TauCeti.OrderingSpace.signature_weightedSumSquares_units`: the signature of a diagonal
+  form.
+* {forward}`TauCeti.OrderingSpace.signature_baseChange`: the signature of $`q_L` at $`Q` is the
+  signature of $`q` at the restriction of $`Q`.
+* {forward}`TauCeti.OrderingSpace.IsRealClosure.sigPos_sub_sigNeg_baseChange`: the signature at $`P`
+  is the native signature of $`q_R` over any ordered real closure $`R` of $`F` at $`P`.
+* {forward}`TauCeti.OrderingSpace.isLocallyConstant_signature`: the signature is locally constant on
+  the space of orderings.
+* {forward}`TauCeti.OrderingSpace.signature_eq_zero_iff_exists_isTotallyIsotropic`: over a real
+  closed field, a nondegenerate form has signature zero at the unique ordering exactly when it has a
   totally isotropic subspace of half its dimension.
-* `QuadraticForm.hasZeroTotalSignature_iff_forall_signature_eq_zero`: a nondegenerate form has
-  zero total signature exactly when its signature vanishes at every ordering.
+* {forward}`QuadraticForm.hasZeroTotalSignature_iff_forall_signature_eq_zero`: a nondegenerate form
+  has zero total signature exactly when its signature vanishes at every ordering.
 
 ## References
 
-* R. Elman, N. Karpenko, A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   AMS Colloquium Publications 56 (2008), §§31 and 33, pp. 126–137.
-* O. Benoist, *The period-index problem for real surfaces*, Publ. Math. IHÉS 130 (2019), §0.5,
+* O. Benoist, _The period-index problem for real surfaces_, Publ. Math. IHÉS 130 (2019), §0.5,
   p. 66.
 -/
 
@@ -85,20 +92,20 @@ namespace TauCeti.OrderingSpace
 variable {F : Type u} {L : Type w} [Field F] [Field L]
 variable {V : Type v} [AddCommGroup V] [Module F V]
 
-/-- The **signature of a quadratic form `q` at an ordering `P`**: the positive minus the negative
-index of inertia of `q` over `F` with the cone order of `P`. -/
+/-- The *signature of a quadratic form {lean}`q` at an ordering {lean}`P`*: the positive minus the
+negative index of inertia of {lean}`q` over {lean}`F` with the cone order of {lean}`P`. -/
 noncomputable def signature (P : OrderingSpace F) (q : QuadraticForm F V) : ℤ :=
   letI := P.linearOrder
   (sigPos q : ℤ) - sigNeg q
 
-/-- Unfolds `TauCeti.OrderingSpace.signature`. -/
+/-- Unfolds {name}`TauCeti.OrderingSpace.signature`. -/
 theorem signature_def (P : OrderingSpace F) (q : QuadraticForm F V) :
     P.signature q =
       letI := P.linearOrder
       (sigPos q : ℤ) - sigNeg q :=
   (rfl)
 
-/-- For a linear order making `F` an ordered ring, the signature at the ordering given by its
+/-- For a linear order making {lean}`F` an ordered ring, the signature at the ordering given by its
 nonnegative cone is the native signature. -/
 @[simp]
 theorem signature_ofLinearOrder [LinearOrder F] [IsOrderedRing F] (q : QuadraticForm F V) :
@@ -112,8 +119,8 @@ theorem signature_congr (P : OrderingSpace F) {V' : Type*} [AddCommGroup V'] [Mo
   let := P.linearOrder
   rw [signature_def, signature_def, h.sigPos_eq, h.sigNeg_eq]
 
-/-- **The signature of a diagonal form** `⟨w₁, …, wₙ⟩` at `P`: the number of nonzero `wᵢ` that
-are nonnegative at `P`, minus the number of `wᵢ` that are not. -/
+/-- *The signature of a diagonal form* $`\langle w_1, \ldots, w_n\rangle` at {lean}`P`: the number
+of nonzero $`w_i` that are nonnegative at {lean}`P`, minus the number of $`w_i` that are not. -/
 theorem signature_weightedSumSquares {ι : Type*} [Fintype ι] (P : OrderingSpace F) (w : ι → F) :
     P.signature (weightedSumSquares F w) =
       ({i | w i ≠ 0 ∧ w i ∈ P.cone}.ncard : ℤ) - {i | w i ∉ P.cone}.ncard := by
@@ -126,8 +133,8 @@ theorem signature_weightedSumSquares {ι : Type*} [Fintype ι] (P : OrderingSpac
   · rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, lt_iff_le_and_ne, hnonneg, ne_comm, and_comm]
   · rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, ← not_le, hnonneg]
 
-/-- The signature of a nondegenerate diagonal form `⟨u₁, …, uₙ⟩` at `P` is the sum of the signs
-of the `uᵢ` at `P`. -/
+/-- The signature of a nondegenerate diagonal form $`\langle u_1, \ldots, u_n\rangle` at {lean}`P`
+is the sum of the signs of the $`u_i` at {lean}`P`. -/
 @[simp]
 theorem signature_weightedSumSquares_units {ι : Type*} [Fintype ι] (P : OrderingSpace F)
     (u : ι → Fˣ) :
@@ -162,8 +169,8 @@ theorem signature_prod [FiniteDimensional F V] (P : OrderingSpace F) {V' : Type*
   push_cast
   ring
 
-/-- For a nondegenerate form, the signature at `P` is the signature of its isometry class for the
-cone order of `P`. -/
+/-- For a nondegenerate form, the signature at {lean}`P` is the signature of its isometry class for
+the cone order of {lean}`P`. -/
 theorem signature_eq_signature_formClass [Invertible (2 : F)] [FiniteDimensional F V]
     (P : OrderingSpace F) {q : QuadraticForm F V} (hq : q.Nondegenerate) :
     P.signature q =
@@ -183,9 +190,9 @@ theorem signature_hyperbolicPlane [Invertible (2 : F)] (P : OrderingSpace F) :
 
 variable [Invertible (2 : F)] [FiniteDimensional F V]
 
-/-- **The signature under field extension.** For a field extension `L / F`, algebraic or not, the
-signature of the base change `q_L` at an ordering `Q` of `L` is the signature of `q` at the
-restriction of `Q` to `F`. -/
+/-- *The signature under field extension.* For a field extension $`L / F`, algebraic or not, the
+signature of the base change $`q_L` at an ordering {lean}`Q` of {lean}`L` is the signature of
+{lean}`q` at the restriction of {lean}`Q` to {lean}`F`. -/
 @[simp]
 theorem signature_baseChange [Algebra F L] (Q : OrderingSpace L) (q : QuadraticForm F V) :
     Q.signature (q.baseChange L) = (comap (algebraMap F L) Q).signature q := by
@@ -196,16 +203,16 @@ theorem signature_baseChange [Algebra F L] (Q : OrderingSpace L) (q : QuadraticF
     signature_weightedSumSquares, signature_weightedSumSquares]
   simp only [ne_eq, map_eq_zero, mem_comap_cone]
 
-/-- Over a real closure `R` of `F` at `P`, the signature of `q_R` at the unique ordering of `R` is
-the signature of `q` at `P`. -/
+/-- Over a real closure {lean}`R` of {lean}`F` at {lean}`P`, the signature of $`q_R` at the unique
+ordering of {lean}`R` is the signature of {lean}`q` at {lean}`P`. -/
 theorem IsRealClosure.signature_baseChange {R : Type*} [Field R] [Algebra F R]
     {P : OrderingSpace F} (h : P.IsRealClosure R) (Q : OrderingSpace R) (q : QuadraticForm F V) :
     Q.signature (q.baseChange R) = P.signature q := by
   rw [OrderingSpace.signature_baseChange, h.comap_eq]
 
-/-- **The signature at an ordering over a real closure.** For every ordered real closure `R` of `F`
-at `P`, the native signature of `q_R` is the signature of `q` at `P`; in particular it does not
-depend on the real closure. -/
+/-- *The signature at an ordering over a real closure.* For every ordered real closure {lean}`R` of
+{lean}`F` at {lean}`P`, the native signature of $`q_R` is the signature of {lean}`q` at {lean}`P`;
+in particular it does not depend on the real closure. -/
 theorem IsRealClosure.sigPos_sub_sigNeg_baseChange {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [Algebra F R] {P : OrderingSpace F} (h : P.IsRealClosure R)
     (q : QuadraticForm F V) :
@@ -213,8 +220,8 @@ theorem IsRealClosure.sigPos_sub_sigNeg_baseChange {R : Type*} [Field R] [Linear
   rw [← signature_ofLinearOrder, h.signature_baseChange]
 
 omit [Invertible (2 : F)] in
-/-- **Local constancy of the signature.** For a fixed form `q`, the signature at an ordering is a
-locally constant function on the space of orderings. -/
+/-- *Local constancy of the signature.* For a fixed form {lean}`q`, the signature at an ordering is
+a locally constant function on the space of orderings. -/
 theorem isLocallyConstant_signature (q : QuadraticForm F V) :
     IsLocallyConstant fun P : OrderingSpace F ↦ P.signature q := by
   refine (IsLocallyConstant.iff_eventually_eq _).mpr fun P ↦ ?_
@@ -257,8 +264,8 @@ open TauCeti TauCeti.OrderingSpace
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V] {q : QuadraticForm K V}
 
-/-- **Zero total signature at orderings.** A nondegenerate form has zero total signature exactly
-when its signature vanishes at every ordering of `K`. -/
+/-- *Zero total signature at orderings.* A nondegenerate form has zero total signature exactly
+when its signature vanishes at every ordering of {lean}`K`. -/
 theorem hasZeroTotalSignature_iff_forall_signature_eq_zero (hq : q.Nondegenerate) :
     q.HasZeroTotalSignature ↔ ∀ P : OrderingSpace K, P.signature q = 0 := by
   refine ⟨fun h P ↦ ?_, fun h ↦ hasZeroTotalSignature_iff.mpr fun R _ _ _ ↦ ?_⟩

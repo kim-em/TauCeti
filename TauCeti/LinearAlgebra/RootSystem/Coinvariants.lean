@@ -12,30 +12,32 @@ public import TauCeti.RepresentationTheory.Coinvariants.Quotient
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 
+set_option doc.verso true
+
 /-!
 # The coroot lattice in cocharacter coinvariants
 
-Let `N` be the cocharacter lattice, `Q` the coroot lattice and `Γ` a group acting on `N`
+Let $`N` be the cocharacter lattice, $`Q` the coroot lattice and $`\Gamma` a group acting on $`N`
 and permuting the coroots. The group
 
-`H = ker(N_Γ → (N/Q)_Γ)`
+$`H = \ker(N_{\Gamma} \to (N/Q)_{\Gamma})`
 
 is the target of the weight map in elliptic averaging. For a maximal torus the quotient
-`N/Q` is the algebraic fundamental group. Ellipticity says that every fixed cocharacter
+$`N/Q` is the algebraic fundamental group. Ellipticity says that every fixed cocharacter
 is central, i.e. pairs to zero with every root.
 
-The coroot lattice surjects onto `H` by
-`Subrepresentation.toCoinvariantsKer_surjective` applied to `P.corootSubrepresentation ρ hρ`.
-Under ellipticity each coroot orbit sums to zero, so its size kills the corresponding
-class. Thus `H` is finite, with exponent dividing the factorial of the number of roots,
-uniformly even as the action varies. This argument works for infinite `Γ` and keeps
-torsion in both coinvariant groups.
+The coroot lattice surjects onto $`H` by {name}`Subrepresentation.toCoinvariantsKer_surjective`
+applied to {forward}`RootPairing.corootSubrepresentation` of $`P`, for the representation ρ and the
+hypothesis hρ. Under ellipticity each coroot orbit sums to zero, so its size kills the corresponding
+class. Thus $`H` is finite, with exponent dividing the factorial of the number of roots, uniformly
+even as the action varies. This argument works for infinite $`\Gamma` and keeps torsion in both
+coinvariant groups.
 
 ## References
 
-* C. Fu, *Stability of elliptic Fargues–Scholze L-packets*, arXiv:2501.00652, §3.2,
+* C. Fu, _Stability of elliptic Fargues–Scholze L-packets_, arXiv:2501.00652, §3.2,
   for the finite quotient of the dual root lattice.
-* D. Hansen, *Excursion operators and the stable Bernstein center*, Forum Math. Pi 14
+* D. Hansen, _Excursion operators and the stable Bernstein center_, Forum Math. Pi 14
   (2026), proof of Lemma 2.6.
 -/
 
@@ -118,8 +120,8 @@ theorem factorial_smul_ker_coinvariantsMap_mkQ_eq_zero
     Submodule.coe_zero]
   exact P.factorial_smul_mk_eq_zero_of_mem_corootSpan ρ hρ hell x.property
 
-/-- For an elliptic action the kernel of `N_Γ → (N/Q)_Γ` is a finite quotient of
-the coroot lattice `Q`, even if the full cocharacter coinvariants are infinite. -/
+/-- For an elliptic action the kernel of $`N_{\Gamma} \to (N/Q)_{\Gamma}` is a finite quotient of
+the coroot lattice $`Q`, even if the full cocharacter coinvariants are infinite. -/
 theorem finite_ker_coinvariantsMap_mkQ (hell : ρ.invariants ≤ P.flip.corootKer) :
     Finite (LinearMap.ker (Coinvariants.map ρ _ (P.corootSubrepresentation ρ hρ).mkQ)) := by
   have : Module.Finite ℤ (P.corootSubrepresentation ρ hρ).toSubmodule :=

@@ -7,40 +7,45 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.IterateMapComap
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wong sequence of a matrix pencil
 
-For matrices `B` and `A` of the same shape, the *Wong sequence* of the pencil `λ B + A` is the
-increasing sequence of submodules of the domain
+For matrices $`B` and $`A` of the same shape, the _Wong sequence_ of the pencil $`\lambda B + A` is
+the increasing sequence of submodules of the domain
 
-  `𝒲₀ = 0`, `𝒲ₖ₊₁ = B⁻¹ (A 𝒲ₖ)`,
+  $`\mathcal{W}_0 = 0`, $`\mathcal{W}_{k+1} = B^{-1}(A \mathcal{W}_k)`,
 
-where `B⁻¹` is the preimage under `x ↦ B x`. Its first term after `0` is the kernel of `B`. The
-sequence transforms under `(B, A) ↦ (P B Q, P A Q)` by the change of coordinates `Q` when
-`P` and `Q` are invertible. Quantities preserved by this coordinate isomorphism are therefore
-invariants of the pencil. For a regular pencil of square matrices over a field, its union is
-the space of the nilpotent part of the Weierstrass form, and the index at which it becomes
+where $`B^{-1}` is the preimage under $`x \mapsto B x`. Its first term after $`0` is the kernel of
+$`B`. The sequence transforms under $`(B, A) \mapsto (P B Q, P A Q)` by the change of coordinates
+$`Q` when $`P` and $`Q` are invertible. Quantities preserved by this coordinate isomorphism are
+therefore invariants of the pencil. For a regular pencil of square matrices over a field, its union
+is the space of the nilpotent part of the Weierstrass form, and the index at which it becomes
 stationary is the nilpotency index.
 
-This matrix specialization uses the general construction `LinearMap.iterateMapComap` for
+This matrix specialization uses the general construction {name}`LinearMap.iterateMapComap` for
 linear maps between arbitrary modules.
 
 ## Main definitions
 
-* `Matrix.wongSequence B A k`: the `k`-th term `𝒲ₖ` of the Wong sequence.
+* {forward}`Matrix.wongSequence` applied to $`B`, $`A` and $`k`: the $`k`-th term $`\mathcal{W}_k`
+  of the Wong sequence.
 
 ## Main results
 
-* `Matrix.mem_wongSequence_succ`: `x ∈ 𝒲ₖ₊₁` exactly when `B x = A z` for some `z ∈ 𝒲ₖ`.
-* `Matrix.wongSequence_one`: `𝒲₁` is the kernel of `B`.
-* `Matrix.monotone_wongSequence`: the sequence is increasing.
+* {forward}`Matrix.mem_wongSequence_succ`: $`x \in \mathcal{W}_{k+1}` exactly when $`B x = A z` for
+  some $`z \in \mathcal{W}_k`.
+* {forward}`Matrix.wongSequence_one`: $`\mathcal{W}_1` is the kernel of $`B`.
+* {forward}`Matrix.monotone_wongSequence`: the sequence is increasing.
 
 ## References
 
-* K.-T. Wong, *The eigenvalue problem `λ T x + S x`*, J. Differential Equations 16 (1974),
+* K.-T. Wong, _The eigenvalue problem $`\lambda T x + S x`_, J. Differential Equations 16 (1974),
   270–280.
-* T. Berger, A. Ilchmann, S. Trenn, *The quasi-Weierstraß form for regular matrix pencils*,
+* T. Berger, A. Ilchmann, S. Trenn, _The quasi-Weierstraß form for regular matrix pencils_,
   Linear Algebra Appl. 436 (2012), 4052–4069.
 -/
 
@@ -50,9 +55,9 @@ namespace Matrix
 
 variable {K m n : Type*} [CommSemiring K] [Fintype n]
 
-/-- The *Wong sequence* of the pencil `λ B + A`: the submodules `𝒲₀ = 0` and
-`𝒲ₖ₊₁ = B⁻¹ (A 𝒲ₖ)` of the domain, the preimage under `x ↦ B x` of the image of `𝒲ₖ` under
-`x ↦ A x`. -/
+/-- The _Wong sequence_ of the pencil $`\lambda B + A`: the submodules $`\mathcal{W}_0 = 0` and
+$`\mathcal{W}_{k+1} = B^{-1}(A \mathcal{W}_k)` of the domain, the preimage under $`x \mapsto B x` of
+the image of $`\mathcal{W}_k` under $`x \mapsto A x`. -/
 def wongSequence (B A : Matrix m n K) (k : ℕ) : Submodule K (n → K) :=
   B.mulVecLin.iterateMapComap A.mulVecLin k ⊥
 
@@ -62,18 +67,19 @@ variable (B A : Matrix m n K)
 @[simp]
 theorem wongSequence_zero : wongSequence B A 0 = ⊥ := (rfl)
 
-/-- The recursion of the Wong sequence: `𝒲ₖ₊₁ = B⁻¹ (A 𝒲ₖ)`. -/
+/-- The recursion of the Wong sequence: $`\mathcal{W}_{k+1} = B^{-1}(A \mathcal{W}_k)`. -/
 theorem wongSequence_succ (k : ℕ) :
     wongSequence B A (k + 1) = ((wongSequence B A k).map A.mulVecLin).comap B.mulVecLin := by
   simp only [wongSequence, LinearMap.iterateMapComap, Function.iterate_succ_apply']
 
 variable {B A} in
-/-- A vector `x` lies in `𝒲ₖ₊₁` exactly when `B x = A z` for some `z ∈ 𝒲ₖ`. -/
+/-- A vector {lean}`x` lies in $`\mathcal{W}_{k+1}` exactly when $`B x = A z` for some
+$`z \in \mathcal{W}_k`. -/
 theorem mem_wongSequence_succ {k : ℕ} {x : n → K} :
     x ∈ wongSequence B A (k + 1) ↔ ∃ z ∈ wongSequence B A k, A *ᵥ z = B *ᵥ x := by
   simp only [wongSequence_succ, Submodule.mem_comap, Submodule.mem_map, mulVecLin_apply]
 
-/-- The first term of the Wong sequence after `0` is the kernel of `B`. -/
+/-- The first term of the Wong sequence after $`0` is the kernel of {lean}`B`. -/
 @[simp]
 theorem wongSequence_one : wongSequence B A 1 = LinearMap.ker B.mulVecLin := by
   rw [wongSequence_succ, wongSequence_zero, Submodule.map_bot, Submodule.comap_bot]

@@ -14,66 +14,72 @@ import TauCeti.LinearAlgebra.QuadraticForm.Arf.FiniteField
 import TauCeti.LinearAlgebra.QuadraticForm.CharTwo
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternary quadratic forms over finite fields
 
-A quadric surface in `ℙ³` over a field `K` is the zero locus of a nonzero quadratic form `Q` on a
-four-dimensional space `V`, and `Q` is determined by the surface up to a nonzero scalar. The group
-`PGL(V)` therefore acts on quadric surfaces through *similarity* of their equations: `Q₁` and `Q₂`
-cut out surfaces in the same orbit exactly when `c • Q₁` is isometric to `Q₂` for some unit `c`.
-When `K` is perfect, for instance finite, the quadric surface is geometrically reduced and
-geometrically irreducible exactly when the radical of `Q` has dimension at most one; when two is
-invertible this says that `Q` has rank at least three. This comparison is standard and is not
-formalized here.
+A quadric surface in $`\mathbb{P}^3` over a field $`K` is the zero locus of a nonzero quadratic form
+$`Q` on a four-dimensional space $`V`, and $`Q` is determined by the surface up to a nonzero scalar.
+The group $`\operatorname{PGL}(V)` therefore acts on quadric surfaces through _similarity_ of their
+equations: $`Q_1` and $`Q_2` cut out surfaces in the same orbit exactly when $`c \cdot Q_1` is
+isometric to $`Q_2` for some unit $`c`. When $`K` is perfect, for instance finite, the quadric
+surface is geometrically reduced and geometrically irreducible exactly when the radical of $`Q` has
+dimension at most one; when two is invertible this says that $`Q` has rank at least three. This
+comparison is standard and is not formalized here.
 
-Over a finite field `K`, of any characteristic, this file shows that these forms fall into exactly
+Over a finite field $`K`, of any characteristic, this file shows that these forms fall into exactly
 three similarity classes, according to two invariants: the dimension of the radical, and the
 existence of a two-dimensional totally isotropic subspace, that is, of a line on the surface
-defined over `K`.
+defined over $`K`.
 
-* **The cone.** A form with a radical line is similar to every other such form, because its regular
-  part is ternary and any two regular ternary forms over `K` are similar; in characteristic two
-  they are even isometric (`QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`).
+* *The cone.* A form with a radical line is similar to every other such form, because its regular
+  part is ternary and any two regular ternary forms over $`K` are similar; in characteristic two
+  they are even isometric
+  ({name (scope := "TauCeti.LinearAlgebra.QuadraticForm.FiniteField")}`QuadraticForm.equivalent_of_finrank_radical_eq_of_finite_of_charTwo`).
   Its surface is the cone over a smooth conic.
-* **The split smooth quadric.** A regular form with a totally isotropic plane is isometric to the
-  sum of two hyperbolic planes, the equation `x₀ x₁ - x₂ x₃` of `ℙ¹ × ℙ¹`.
-* **The non-split smooth quadric.** A regular form without a totally isotropic plane is isometric
-  to the sum of a hyperbolic plane and the anisotropic binary form, which is unique over `K`.
+* *The split smooth quadric.* A regular form with a totally isotropic plane is isometric to the sum
+  of two hyperbolic planes, the equation $`x_0 x_1 - x_2 x_3` of
+  $`\mathbb{P}^1 \times \mathbb{P}^1`.
+* *The non-split smooth quadric.* A regular form without a totally isotropic plane is isometric
+  to the sum of a hyperbolic plane and the anisotropic binary form, which is unique over $`K`.
 
 When two is invertible the split case is also detected by the discriminant: a totally isotropic
 plane exists exactly when the discriminant is trivial. Similar regular quaternary forms are
 isometric, since scaling a form of even dimension does not change its discriminant. In
 characteristic two the polar form of a regular quaternary form is nondegenerate, and the Arf
 invariant plays the role of the discriminant: it vanishes exactly when there is a totally isotropic
-plane (`QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_finrank_eq`), and it classifies
-regular forms of a given dimension (`QuadraticMap.equivalent_iff_finrank_eq_and_traceArf_eq`).
+plane ({name}`QuadraticMap.traceArf_eq_zero_iff_exists_isTotallyIsotropic_finrank_eq`), and it
+classifies regular forms of a given dimension
+({name}`QuadraticMap.equivalent_iff_finrank_eq_and_traceArf_eq`).
 
 ## Main results
 
-* `QuadraticForm.exists_isTotallyIsotropic_finrank_eq_two_iff_discr_eq_zero`: a regular
+* {forward}`QuadraticForm.exists_isTotallyIsotropic_finrank_eq_two_iff_discr_eq_zero`: a regular
   quaternary form over a finite field in which two is invertible has a totally isotropic plane
   exactly when its discriminant is trivial.
-* `QuadraticForm.equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff`: two regular
+* {forward}`QuadraticForm.equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff`: two regular
   quaternary forms over a finite field are isometric exactly when both or neither have a totally
   isotropic plane.
-* `QuadraticForm.exists_units_smul_equivalent_iff_of_finrank_eq_four`: **the three orbits**, over
-  every finite field. A quaternary form whose radical has dimension at most one is similar to
+* {forward}`QuadraticForm.exists_units_smul_equivalent_iff_of_finrank_eq_four`: *the three orbits*,
+  over every finite field. A quaternary form whose radical has dimension at most one is similar to
   another quaternary form exactly when their radicals have the same dimension and both or neither
   have a totally isotropic plane.
-* `QuadraticForm.exists_units_smul_equivalent_zero_prod_iff`: over every finite field, the orbit
-  of the cone, through a representative.
-* `QuadraticForm.exists_units_smul_equivalent_hyperbolicPlane_prod_self_iff` and
-  `QuadraticForm.exists_units_smul_equivalent_hyperbolicPlane_prod_iff`: when two is invertible,
-  the orbits of the split quadric and of the non-split quadric, through representatives.
+* {forward}`QuadraticForm.exists_units_smul_equivalent_zero_prod_iff`: over every finite field, the
+  orbit of the cone, through a representative.
+* {forward}`QuadraticForm.exists_units_smul_equivalent_hyperbolicPlane_prod_self_iff` and
+  {forward}`QuadraticForm.exists_units_smul_equivalent_hyperbolicPlane_prod_iff`: when two is
+  invertible, the orbits of the split quadric and of the non-split quadric, through representatives.
 
 ## References
 
 * J. Bergström, C. Faber and S. Payne, *Polynomial point counts and odd cohomology vanishing on
-  moduli spaces of stable curves*, Ann. of Math. (2) **199** (2024), §6.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+  moduli spaces of stable curves*, Ann. of Math. (2) *199* (2024), §6.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter II, §3.
-* R. Elman, N. Karpenko and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §13.
 -/
 
@@ -104,7 +110,7 @@ private theorem wittIndex_formClass_eq_two_or_of_finrank_eq_four {Q : QuadraticF
   rw [rank_formClass, hV] at hrank
   omega
 
-/-- **Split quaternary forms over a finite field.** A regular quaternary form over a finite field
+/-- *Split quaternary forms over a finite field.* A regular quaternary form over a finite field
 in which two is invertible has a totally isotropic plane exactly when its discriminant is
 trivial. -/
 theorem exists_isTotallyIsotropic_finrank_eq_two_iff_discr_eq_zero {Q : QuadraticForm K V}
@@ -176,7 +182,7 @@ private theorem equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff_of_t
   revert a b
   decide
 
-/-- **Isometry of regular quaternary forms over a finite field.** Two regular quaternary forms over
+/-- *Isometry of regular quaternary forms over a finite field.* Two regular quaternary forms over
 a finite field are isometric exactly when both or neither have a totally isotropic plane. When two
 is invertible the Witt index decides; in characteristic two the Arf invariant does. -/
 theorem equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff {Q₁ : QuadraticForm K V}
@@ -190,11 +196,12 @@ theorem equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff {Q₁ : Quad
   · have := invertibleOfNonzero h2
     exact equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff_of_invertible h₁ h₂ hV hW
 
-/-- **The orbits of quadric surfaces over a finite field.** Let `Q₁` and `Q₂` be quaternary forms
-over a finite field, of any characteristic, and let the radical of `Q₁` have dimension at most
-one. Then `c • Q₁` is isometric to `Q₂` for some unit `c` exactly when the radicals have the same
-dimension and both or neither of the forms have a totally isotropic plane. There are thus three
-orbits: the cone (a radical line), the split smooth quadric and the non-split smooth quadric. -/
+/-- *The orbits of quadric surfaces over a finite field.* Let {lean}`Q₁` and {lean}`Q₂` be
+quaternary forms over a finite field, of any characteristic, and let the radical of {lean}`Q₁` have
+dimension at most one. Then $`c \cdot Q_1` is isometric to {lean}`Q₂` for some unit $`c` exactly
+when the radicals have the same dimension and both or neither of the forms have a totally isotropic
+plane. There are thus three orbits: the cone (a radical line), the split smooth quadric and the
+non-split smooth quadric. -/
 theorem exists_units_smul_equivalent_iff_of_finrank_eq_four {Q₁ : QuadraticForm K V}
     {Q₂ : QuadraticForm K W} (hV : finrank K V = 4) (hW : finrank K W = 4)
     (h₁ : finrank K Q₁.radical ≤ 1) :
@@ -218,8 +225,8 @@ theorem exists_units_smul_equivalent_iff_of_finrank_eq_four {Q₁ : QuadraticFor
     exact exists_units_smul_equivalent_of_finrank_radical_eq Q₁ Q₂ (hV.trans hW.symm) hrad
       (by rw [hV, h1]; decide)
 
-/-- **The cone.** A quaternary form over a finite field, of any characteristic, is similar to the
-sum of the zero form on a line and a regular ternary form `N` exactly when its radical is a
+/-- *The cone.* A quaternary form over a finite field, of any characteristic, is similar to the
+sum of the zero form on a line and a regular ternary form {lean}`N` exactly when its radical is a
 line. -/
 theorem exists_units_smul_equivalent_zero_prod_iff {U : Type*} [AddCommGroup U] [Module K U]
     [FiniteDimensional K U] {Q : QuadraticForm K V} (hV : finrank K V = 4)
@@ -243,9 +250,9 @@ section Invertible
 
 variable [Invertible (2 : K)]
 
-/-- **The split smooth quadric.** A quaternary form over a finite field in which two is invertible
-is similar to the sum of two hyperbolic planes, the equation of `ℙ¹ × ℙ¹`, exactly when it is
-regular and has a totally isotropic plane. -/
+/-- *The split smooth quadric.* A quaternary form over a finite field in which two is invertible is
+similar to the sum of two hyperbolic planes, the equation of $`\mathbb{P}^1 \times \mathbb{P}^1`,
+exactly when it is regular and has a totally isotropic plane. -/
 theorem exists_units_smul_equivalent_hyperbolicPlane_prod_self_iff {Q : QuadraticForm K V}
     (hV : finrank K V = 4) :
     (∃ c : Kˣ, ((c : K) • Q).Equivalent ((hyperbolicPlane K).prod (hyperbolicPlane K))) ↔
@@ -266,9 +273,9 @@ theorem exists_units_smul_equivalent_hyperbolicPlane_prod_self_iff {Q : Quadrati
     exact ((equivalent_iff_exists_isTotallyIsotropic_finrank_eq_two_iff hQ hHH hV hdim).mpr
       (iff_of_true hU hiso)).exists_units_smul_equivalent
 
-/-- **The non-split smooth quadric.** Let `A` be an anisotropic binary form over a finite field in
-which two is invertible. A quaternary form is similar to the sum of a hyperbolic plane and `A`
-exactly when it is regular and has no totally isotropic plane. -/
+/-- *The non-split smooth quadric.* Let {lean}`A` be an anisotropic binary form over a finite field
+in which two is invertible. A quaternary form is similar to the sum of a hyperbolic plane and
+{lean}`A` exactly when it is regular and has no totally isotropic plane. -/
 theorem exists_units_smul_equivalent_hyperbolicPlane_prod_iff {U : Type*} [AddCommGroup U]
     [Module K U] [FiniteDimensional K U] {Q : QuadraticForm K V} (hV : finrank K V = 4)
     {A : QuadraticForm K U} (hA : A.Anisotropic) (hU : finrank K U = 2) :

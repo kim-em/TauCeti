@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's extension theorem
@@ -22,13 +25,13 @@ not split off as orthogonal summands.
 
 ## Main results
 
-* `QuadraticMap.IsometryEquiv.exists_extension`: Witt's extension theorem.
-* `QuadraticMap.IsometryEquiv.extension`: a chosen extension, with the simplification theorem
-  `QuadraticMap.IsometryEquiv.extension_apply` on the original subspace.
+* {forward}`QuadraticMap.IsometryEquiv.exists_extension`: Witt's extension theorem.
+* {forward}`QuadraticMap.IsometryEquiv.extension`: a chosen extension, with the simplification
+  theorem {forward}`QuadraticMap.IsometryEquiv.extension_apply` on the original subspace.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter I, Theorem 4.9.
 -/
 
@@ -44,7 +47,7 @@ variable {K : Type u} [Field K] [Invertible (2 : K)]
   {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {Q : QuadraticForm K V} {W W' : Submodule K V}
 
-/-- **Witt's extension theorem** (Lam I.4.9). An isometry between regular subspaces of a
+/-- *Witt's extension theorem* (Lam I.4.9). An isometry between regular subspaces of a
 finite-dimensional quadratic space extends to an isometry of the whole space. No regularity
 hypothesis on the ambient form is needed. -/
 theorem IsometryEquiv.exists_extension (f : (Q.restrict W).IsometryEquiv (Q.restrict W'))

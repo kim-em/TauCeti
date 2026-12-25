@@ -11,6 +11,9 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
 import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Restrict
 import Mathlib.LinearAlgebra.Eigenspace.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan--Dieudonne theorem
@@ -23,14 +26,14 @@ precomposing with a reflection and using determinant parity to retain the sharp 
 
 ## Main results
 
-* `TauCeti.QuadraticMap.subgroup_eq_top_of_reflection_mem`: any subgroup containing
+* {forward}`TauCeti.QuadraticMap.subgroup_eq_top_of_reflection_mem`: any subgroup containing
   every reflection in a vector of invertible norm is the full orthogonal group.
-* `TauCeti.QuadraticMap.exists_reflectionOrthogonal_list_prod_eq`: every orthogonal transformation
-  is a product of at most the dimension many reflections.
+* {forward}`TauCeti.QuadraticMap.exists_reflectionOrthogonal_list_prod_eq`: every orthogonal
+  transformation is a product of at most the dimension many reflections.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -106,8 +109,8 @@ private theorem reflectionWord_restrict_apply (Q : QuadraticForm K V)
         coe_reflectionWord_cons_apply (Q.restrict U)]
       exact reflectionOrthogonalOfNeZero_restrict_apply Q U x.val x.property _
 
-/-- A reflection word is `g` once the word of the remaining reflections is the reflection in the
-head times `g`. -/
+/-- A reflection word is {lean}`g` once the word of the remaining reflections is the reflection in
+the head times {lean}`g`. -/
 private theorem reflectionWord_cons_eq_of_eq (Q : QuadraticForm K V) (a : AnisotropicVector Q)
     {l : List (AnisotropicVector Q)} {g : QuadraticMap.orthogonalGroup Q}
     (h : reflectionWord Q l = reflectionOrthogonalOfNeZero Q a a.property * g) :
@@ -327,7 +330,8 @@ private theorem exceptional_det_eq_one
   rw [hneg, LinearMap.det_smul, heven.neg_one_pow, one_mul] at heval
   exact heval.symm
 
-/-- A reflection word lifted from a subspace `U` fixes every vector orthogonal to `U`. -/
+/-- A reflection word lifted from a subspace {lean}`U` fixes every vector orthogonal to {lean}`U`.
+-/
 private theorem reflectionWord_restrict_apply_of_isOrtho (Q : QuadraticForm K V)
     (U : Submodule K V) (l : List (AnisotropicVector (Q.restrict U))) (v : V)
     (hv : ∀ u ∈ U, Q.IsOrtho u v) :
@@ -341,9 +345,9 @@ private theorem reflectionWord_restrict_apply_of_isOrtho (Q : QuadraticForm K V)
       exact reflectionOrthogonalOfNeZero_apply_of_polar_eq_zero Q _ _
         (hv _ x.val.property).polar_eq_zero
 
-/-- The fixed case of the induction step: an orthogonal map fixing an anisotropic vector `a` is
-a word of fewer than `dim V` reflections, given the result in smaller dimensions (`ih`), because
-it restricts to the nondegenerate orthogonal complement of `a`. -/
+/-- The fixed case of the induction step: an orthogonal map fixing an anisotropic vector {lean}`a`
+is a word of fewer than $`\dim V` reflections, given the result in smaller dimensions ({lean}`ih`),
+because it restricts to the nondegenerate orthogonal complement of {lean}`a`. -/
 private theorem exists_reflectionWord_of_apply_eq_self
     [FiniteDimensional K V] [Invertible (2 : K)]
     {n : ℕ} (hn : Module.finrank K V = n) (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -387,8 +391,8 @@ private theorem exists_reflectionWord_of_apply_eq_self
     exact happ
 
 /-- The good case of the induction step: an orthogonal map that fixes an anisotropic vector, or
-moves one by an anisotropic displacement, is a word of at most `n` reflections, given the fixed
-case `fixed` (`exists_reflectionWord_of_apply_eq_self`). -/
+moves one by an anisotropic displacement, is a word of at most {lean}`n` reflections, given the
+fixed case {lean}`fixed` ({name}`exists_reflectionWord_of_apply_eq_self`). -/
 private theorem exists_reflectionWord_of_good {n : ℕ} (Q : QuadraticForm K V)
     (fixed : ∀ (g : QuadraticMap.orthogonalGroup Q) (a : AnisotropicVector Q),
       (g : V ≃ₗ[K] V) a = a →
@@ -415,9 +419,9 @@ private theorem exists_reflectionWord_of_good {n : ℕ} (Q : QuadraticForm K V)
     refine ⟨d :: l, by simp only [List.length_cons]; omega, ?_⟩
     exact reflectionWord_cons_eq_of_eq Q d hlprod
 
-/-- The exceptional case of the induction step: if every anisotropic vector is moved by `g` by an
-isotropic displacement, and the good case (`good`) is known for `V`, then `g` is a product of at
-most `dim V` reflections in anisotropic vectors. -/
+/-- The exceptional case of the induction step: if every anisotropic vector is moved by {lean}`g` by
+an isotropic displacement, and the good case ({lean}`good`) is known for {lean}`V`, then {lean}`g`
+is a product of at most $`\dim V` reflections in anisotropic vectors. -/
 -- In this case `dim V` is even and `det g = 1`. Precomposing with any reflection `r` gives
 -- `r * g` of determinant `-1`, which is therefore in the good case and is a word of odd length
 -- at most `dim V`, hence less than `dim V`.
@@ -497,7 +501,7 @@ theorem exists_reflectionOrthogonal_list_prod_eq [FiniteDimensional K V] [NeZero
     exact ⟨x, inferInstance, (reflectionOrthogonalOfNeZero_eq Q x x.property).symm⟩
   · exact hvprod
 
-/-- **Cartan--Dieudonné generation.** Any subgroup of the orthogonal group that contains every
+/-- *Cartan--Dieudonné generation.* Any subgroup of the orthogonal group that contains every
 reflection in a vector of invertible norm is the whole orthogonal group. -/
 theorem subgroup_eq_top_of_reflection_mem
     [FiniteDimensional K V] [NeZero (2 : K)]

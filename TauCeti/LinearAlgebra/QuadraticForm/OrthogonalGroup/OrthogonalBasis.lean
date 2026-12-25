@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
 
+set_option doc.verso true
+
 /-!
 # Orthogonal automorphisms in an orthogonal basis
 
@@ -17,7 +19,7 @@ the reflection calculus with integrality of matrices over local fields.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43.
 -/
 
 public section

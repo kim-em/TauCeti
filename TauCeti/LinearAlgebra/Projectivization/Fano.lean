@@ -9,29 +9,34 @@ public import TauCeti.LinearAlgebra.Projectivization.Collinear
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import TauCeti.LinearAlgebra.LinearIndependent.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fano's theorem on the diagonal points of a complete quadrangle
 
-For a division ring `K` and a `K`-module `V`, let `A, B, C, D` be four points of `ℙ K V`, no three
-of them collinear: a complete quadrangle. Its diagonal points are the meets `X` of `AB` and `CD`,
-`Y` of `AC` and `BD`, and `Z` of `AD` and `BC`. Fano's theorem says that the diagonal points are
-collinear exactly when `2 = 0` in `K` (`Projectivization.isCollinear_diagonal_iff`).
+For a division ring $`K` and a $`K`-module $`V`, let $`A, B, C, D` be four points of
+$`\mathbb{P} K V`, no three of them collinear: a complete quadrangle. Its diagonal points are the
+meets $`X` of $`AB` and $`CD`, $`Y` of $`AC` and $`BD`, and $`Z` of $`AD` and $`BC`. Fano's theorem
+says that the diagonal points are collinear exactly when $`2 = 0` in $`K`
+({forward}`Projectivization.isCollinear_diagonal_iff`).
 
-As in `Projectivization.desargues`, a meet is not constructed: it is any point collinear with
-each of the two pairs. The existence of `X` puts the four points in one plane; there is no
-hypothesis on the dimension of `V`.
+As in
+{name (scope := "TauCeti.LinearAlgebra.Projectivization.Desargues")}`Projectivization.desargues`, a
+meet is not constructed: it is any point collinear with each of the two pairs. The existence of $`X`
+puts the four points in one plane; there is no hypothesis on the dimension of $`V`.
 
 ## Main results
 
-* `Projectivization.exists_mk_eq_add_add_of_isCollinear`: the vertices of a complete quadrangle
-  whose sides `AB` and `CD` meet have representatives `a, b, c` and `a + b + c`.
-* `Projectivization.isCollinear_diagonal_iff`: Fano's theorem.
+* {forward}`Projectivization.exists_mk_eq_add_add_of_isCollinear`: the vertices of a complete
+  quadrangle whose sides $`AB` and $`CD` meet have representatives $`a, b, c` and $`a + b + c`.
+* {forward}`Projectivization.isCollinear_diagonal_iff`: Fano's theorem.
 
 ## References
 
-* R. Schultz, *Essential Concepts of Projective Geometry*, Theorem V.23.
-* R. Hartshorne, *Foundations of Projective Geometry*, Theorem 6.11.
+* R. Schultz, _Essential Concepts of Projective Geometry_, Theorem V.23.
+* R. Hartshorne, _Foundations of Projective Geometry_, Theorem 6.11.
 -/
 
 public section
@@ -42,8 +47,8 @@ namespace Projectivization
 
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- Four points `A, B, C, D`, no three collinear, such that some point `X` lies on both lines `AB`
-and `CD`, have representatives `a`, `b`, `c` and `a + b + c`. -/
+/-- Four points $`A, B, C, D`, no three collinear, such that some point {lean}`X` lies on both lines
+$`AB` and $`CD`, have representatives $`a`, $`b`, $`c` and $`a + b + c`. -/
 theorem exists_mk_eq_add_add_of_isCollinear {A B C D X : ℙ K V}
     (hABC : ¬ IsCollinear {A, B, C}) (hABD : ¬ IsCollinear {A, B, D})
     (hACD : ¬ IsCollinear {A, C, D}) (hBCD : ¬ IsCollinear {B, C, D})
@@ -84,8 +89,8 @@ theorem exists_mk_eq_add_add_of_isCollinear {A B C D X : ℙ K V}
   rw [← hcwD]
   exact mk_eq_mk_of_eq (add_comm _ _)
 
-/-- The point of `u + v` is the meet of the line through `[u]` and `[v]` with the line through
-`[w]` and `[u + v + w]`, when these lines are distinct. -/
+/-- The point of $`u + v` is the meet of the line through $`[u]` and $`[v]` with the line through
+$`[w]` and $`[u + v + w]`, when these lines are distinct. -/
 private theorem mk_add_eq_of_isCollinear {u v w : V} {x y z t p : ℙ K V} (huv : u + v ≠ 0)
     (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0) (ht : u + v + w ≠ 0)
     (hx : mk K u hu = x) (hy : mk K v hv = y) (hz : mk K w hw = z)
@@ -99,8 +104,8 @@ private theorem mk_add_eq_of_isCollinear {u v w : V} {x y z t p : ℙ K V} (huv 
     simpa only [add_sub_cancel_right] using
       isCollinear_mk_sub (K := K) ht hw (by rwa [add_sub_cancel_right])
 
-/-- The points `[a + b]`, `[a + c]`, `[b + c]` for linearly independent `a, b, c` are collinear
-exactly when `2 = 0`. -/
+/-- The points $`[a + b]`, $`[a + c]`, $`[b + c]` for linearly independent $`a, b, c` are collinear
+exactly when $`2 = 0`. -/
 private theorem isCollinear_mk_add_iff {a b c : V} (hab : a + b ≠ 0) (hac : a + c ≠ 0)
     (hbc : b + c ≠ 0)
     (hind : ∀ r s t : K, r • a + s • b + t • c = 0 → r = 0 ∧ s = 0 ∧ t = 0) :
@@ -127,10 +132,10 @@ private theorem isCollinear_mk_add_iff {a b c : V} (hab : a + b ≠ 0) (hac : a 
     rw [this]
     exact Submodule.add_mem _ (Submodule.subset_span (by simp)) (Submodule.subset_span (by simp))
 
-/-- **Fano's theorem** in the projective space `ℙ K V` over a division ring `K`: the diagonal
-points of a complete quadrangle `A, B, C, D` (no three of its vertices collinear) are collinear
-exactly when `2 = 0` in `K`. Here `X`, `Y`, `Z` are meets of `AB` and `CD`, of `AC` and `BD`, of
-`AD` and `BC`, and `V` may have any dimension. -/
+/-- *Fano's theorem* in the projective space {lean}`ℙ K V` over a division ring {lean}`K`: the
+diagonal points of a complete quadrangle $`A, B, C, D` (no three of its vertices collinear) are
+collinear exactly when $`2 = 0` in {lean}`K`. Here {lean}`X`, {lean}`Y`, {lean}`Z` are meets of
+$`AB` and $`CD`, of $`AC` and $`BD`, of $`AD` and $`BC`, and {lean}`V` may have any dimension. -/
 theorem isCollinear_diagonal_iff {A B C D X Y Z : ℙ K V}
     (hABC : ¬ IsCollinear {A, B, C}) (hABD : ¬ IsCollinear {A, B, D})
     (hACD : ¬ IsCollinear {A, C, D}) (hBCD : ¬ IsCollinear {B, C, D})

@@ -7,11 +7,13 @@ module
 
 public import TauCeti.LinearAlgebra.Exact
 
+set_option doc.verso true
+
 /-!
 # Exact sequences of quotient modules
 
-For an injection `f : M → N` with projective cokernel and a submodule `S` of `M`, this file
-provides an abstract linear isomorphism `N / f(S) ≃ (M / S) × (N / f(M))`.
+For an injection $`f : M \to N` with projective cokernel and a submodule $`S` of $`M`, this file
+provides an abstract linear isomorphism $`N / f(S) \simeq (M / S) \times (N / f(M))`.
 This permits finite projectivity and constant ranks to be transported along injections.
 -/
 
@@ -22,8 +24,8 @@ namespace Submodule
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] (p : Submodule R M)
 
-/-- For an injective map with projective cokernel, `N ⧸ p.map f` is noncanonically linearly
-isomorphic to `(M ⧸ p) × (N ⧸ LinearMap.range f)`. -/
+/-- For an injective map with projective cokernel, {lean}`N ⧸ p.map f` is noncanonically linearly
+isomorphic to {lean}`(M ⧸ p) × (N ⧸ LinearMap.range f)`. -/
 theorem nonempty_quotient_map_equiv_prod (f : M →ₗ[R] N) (hf : Function.Injective f)
     [Module.Projective R (N ⧸ LinearMap.range f)] :
     Nonempty ((N ⧸ p.map f) ≃ₗ[R] (M ⧸ p) × (N ⧸ LinearMap.range f)) := by

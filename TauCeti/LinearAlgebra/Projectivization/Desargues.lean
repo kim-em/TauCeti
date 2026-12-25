@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Projectivization.Collinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Desargues' theorem in projective space
 
-For a division ring `K` and a `K`-module `V`, two triangles `A, B, C` and `A', B', C'` of `ℙ K V`
-in perspective from a point `O` (each of `{O, A, A'}`, `{O, B, B'}`, `{O, C, C'}` collinear),
-whose corresponding sides lie on distinct lines, are in perspective from a line: the meets `X`
-of `AB` and `A'B'`, `Y` of `AC` and `A'C'`, `Z` of `BC` and `B'C'` are collinear
-(`Projectivization.desargues`).
+For a division ring $`K` and a $`K`-module $`V`, two triangles $`A, B, C` and $`A', B', C'` of
+$`\mathbb{P} K V` in perspective from a point $`O` (each of $`\{O, A, A'\}`, $`\{O, B, B'\}`,
+$`\{O, C, C'\}` collinear), whose corresponding sides lie on distinct lines, are in perspective from
+a line: the meets $`X` of $`AB` and $`A'B'`, $`Y` of $`AC` and $`A'C'`, $`Z` of $`BC` and $`B'C'`
+are collinear ({forward}`Projectivization.desargues`).
 
 A meet is not constructed: it is any point collinear with each of the two pairs, unique by
-`Projectivization.meet_unique`. There is no hypothesis on the dimension of `V`, none keeping
-`O` off the vertices, and none keeping a vertex from being fixed (`A = A'`).
+{name}`Projectivization.meet_unique`. There is no hypothesis on the dimension of $`V`, none keeping
+$`O` off the vertices, and none keeping a vertex from being fixed ($`A = A'`).
 
 ## References
 
-* R. Schultz, *Essential Concepts of Projective Geometry*, Theorem IV.5 and Theorem V.18.
-* R. Hartshorne, *Foundations of Projective Geometry*, Theorem 6.1.
+* R. Schultz, _Essential Concepts of Projective Geometry_, Theorem IV.5 and Theorem V.18.
+* R. Hartshorne, _Foundations of Projective Geometry_, Theorem 6.1.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace Projectivization
 
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- The point of `u - v` is the meet of the line through `[u]` and `[v]` with the line through
-`[o + u]` and `[o + v]`, when these lines are distinct. -/
+/-- The point of $`u - v` is the meet of the line through $`[u]` and $`[v]` with the line through
+$`[o + u]` and $`[o + v]`, when these lines are distinct. -/
 private theorem mk_sub_eq_of_isCollinear {o u v : V} {x y x' y' p : ℙ K V} (huv : u - v ≠ 0)
     (hu : u ≠ 0) (hv : v ≠ 0) (hu' : o + u ≠ 0) (hv' : o + v ≠ 0)
     (hx : mk K u hu = x) (hy : mk K v hv = y) (hx' : mk K (o + u) hu' = x')
@@ -47,7 +50,7 @@ private theorem mk_sub_eq_of_isCollinear {o u v : V} {x y x' y' p : ℙ K V} (hu
   simpa only [add_sub_add_left_eq_sub] using
     isCollinear_mk_sub (K := K) hu' hv' (by rwa [add_sub_add_left_eq_sub])
 
-/-- Desargues' theorem when the centre `O` is none of the vertices and no vertex is fixed. -/
+/-- Desargues' theorem when the centre {lean}`O` is none of the vertices and no vertex is fixed. -/
 private theorem desargues_of_ne {O A B C A' B' C' X Y Z : ℙ K V}
     (hOA : IsCollinear {O, A, A'}) (hOB : IsCollinear {O, B, B'})
     (hOC : IsCollinear {O, C, C'})
@@ -108,8 +111,8 @@ private theorem desargues_of_fixed {A B C A' B' C' X Y Z : ℙ K V}
       (isCollinear_triple_right_self _ _) (isCollinear_triple_right_self _ _) hZ hZ'
     exact isCollinear_triple_right_self _ _
 
-/-- Desargues' theorem when the centre `O` is a vertex: then the two other vertices of the other
-triangle lie on the sides through `O`, and they are two of the meets. -/
+/-- Desargues' theorem when the centre {lean}`O` is a vertex: then the two other vertices of the
+other triangle lie on the sides through {lean}`O`, and they are two of the meets. -/
 private theorem desargues_of_centre {O A B C A' B' C' X Y Z : ℙ K V}
     (hO : O = A ∨ O = B ∨ O = C ∨ O = A' ∨ O = B' ∨ O = C')
     (hOA : IsCollinear {O, A, A'}) (hOB : IsCollinear {O, B, B'})
@@ -156,11 +159,11 @@ private theorem desargues_of_centre {O A B C A' B' C' X Y Z : ℙ K V}
       (isCollinear_triple_left_self _ _) (hcomm (hswap hOB)) hZ hZ'
     exact hcomm (hswap hX)
 
-/-- **Desargues' theorem** in the projective space `ℙ K V` over a division ring `K`: two
-triangles `A, B, C` and `A', B', C'` in perspective from a point `O`, whose corresponding sides
-lie on distinct lines, are in perspective from a line. Here `X`, `Y`, `Z` are meets of `AB` and
-`A'B'`, of `AC` and `A'C'`, of `BC` and `B'C'`. The centre may be a vertex and a vertex may be
-fixed, and `V` may have any dimension. -/
+/-- *Desargues' theorem* in the projective space {lean}`ℙ K V` over a division ring {lean}`K`: two
+triangles $`A, B, C` and $`A', B', C'` in perspective from a point {lean}`O`, whose corresponding
+sides lie on distinct lines, are in perspective from a line. Here {lean}`X`, {lean}`Y`, {lean}`Z`
+are meets of $`AB` and $`A'B'`, of $`AC` and $`A'C'`, of $`BC` and $`B'C'`. The centre may be a
+vertex and a vertex may be fixed, and {lean}`V` may have any dimension. -/
 theorem desargues {O A B C A' B' C' X Y Z : ℙ K V}
     (hABC : ¬ IsCollinear {A, B, C}) (hABC' : ¬ IsCollinear {A', B', C'})
     (hOA : IsCollinear {O, A, A'}) (hOB : IsCollinear {O, B, B'})

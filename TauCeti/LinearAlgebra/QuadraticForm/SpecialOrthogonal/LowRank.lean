@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # Special orthogonal groups in rank at most one
 

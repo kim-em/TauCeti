@@ -15,103 +15,122 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product linear maps
 
-Mathlib builds the product `e₁.prodCongr e₂` of two linear equivalences, acting on `M₁ × M₂`
-componentwise. This file identifies which automorphisms of `M₁ × M₂` arise this way or as a
-block triangular `skewProd` automorphism, collects kernel, image, and surjectivity lemmas for
-`LinearMap.prod`, `LinearMap.coprod`, and `LinearMap.prodMap`, and records that scalar
-multiplication on a product of modules, read as a linear map over the base of a scalar tower, is
-the product map of the two scalar multiplications.
+Mathlib builds the product $`e_1 \times e_2` ({name}`LinearEquiv.prodCongr`) of two linear
+equivalences, acting on $`M_1 \times M_2` componentwise. This file identifies which automorphisms of
+$`M_1 \times M_2` arise this way or as a block triangular {name}`LinearEquiv.skewProd` automorphism,
+collects kernel, image, and surjectivity lemmas for {name}`LinearMap.prod`,
+{name}`LinearMap.coprod`, and {name}`LinearMap.prodMap`, and records that scalar multiplication on a
+product of modules, read as a linear map over the base of a scalar tower, is the product map of the
+two scalar multiplications.
 
-Related specialized topics live in submodules under `TauCeti/LinearAlgebra/Prod/` and
-`TauCeti/LinearAlgebra/Determinant/`: determinants (`Determinant.Prod`), shears and block upper
-triangular maps (`Prod.Shear`), graphs (`Prod.Graph`), the diagonal/antidiagonal splitting
-(`Prod.Diagonal`), pair difference-and-sum coordinates (`Prod.SubAdd`), and fibre products
-(`Prod.FiberProduct`).
+Related specialized topics live in submodules under {module}`TauCeti.LinearAlgebra.Prod` and
+TauCeti/LinearAlgebra/Determinant/: determinants (Determinant.Prod), shears and block upper
+triangular maps (Prod.Shear), graphs (Prod.Graph), the diagonal/antidiagonal splitting
+(Prod.Diagonal), pair difference-and-sum coordinates (Prod.SubAdd), and fibre products
+(Prod.FiberProduct).
 
-The characterization of `prodCongr` needs only containment: an automorphism `g` of `M₁ × M₂` that
-maps `M₁ × 0` into `M₁ × 0` and `0 × M₂` into `0 × M₂` already acts componentwise, and each
-component is then bijective because `g` is. No finiteness is used, so no separate hypothesis on
-`g⁻¹` is needed. This is what identifies the image of the orthogonal group of an orthogonal sum of
-quadratic forms with the subgroup preserving both summands.
+The characterization of {name}`LinearEquiv.prodCongr` needs only containment: an automorphism $`g`
+of $`M_1 \times M_2` that maps $`M_1 \times 0` into $`M_1 \times 0` and $`0 \times M_2` into
+$`0 \times M_2` already acts componentwise, and each component is then bijective because $`g` is. No
+finiteness is used, so no separate hypothesis on $`g^{-1}` is needed. This is what identifies the
+image of the orthogonal group of an orthogonal sum of quadratic forms with the subgroup preserving
+both summands.
 
 ## Main results
 
-* `LinearEquiv.complementExchange`: exchange the two complements of a common factor
+* {forward}`LinearEquiv.complementExchange`: exchange the two complements of a common factor
   after taking products with the opposite splitting targets.
-* `LinearEquiv.prodAssoc_symm_apply`: the inverse of the reassociation of a triple product
-  regroups `(x, y, z)` as `((x, y), z)`.
-* `LinearEquiv.prodCongr_inj`: products of linear equivalences are equal exactly when their
+* {forward}`LinearEquiv.prodAssoc_symm_apply`: the inverse of the reassociation of a triple product
+  regroups $`(x, y, z)` as $`((x, y), z)`.
+* {forward}`LinearEquiv.prodCongr_inj`: products of linear equivalences are equal exactly when their
   factors are.
-* `LinearEquiv.exists_prodCongr_eq_iff`: an automorphism of `M₁ × M₂` is `e₁.prodCongr e₂` for
-  automorphisms `e₁` of `M₁` and `e₂` of `M₂` exactly when it maps each factor into itself.
-* `LinearEquiv.equivFstOfApplyMemIff`, `LinearEquiv.equivSndOfApplyMemIff`: a linear
-  equivalence `e : M₁ × M₂ ≃ M` that maps exactly the vectors with vanishing second (resp. first)
-  coordinate into a submodule `p` restricts to an isomorphism `M₁ ≃ p` (resp. `M₂ ≃ p`).
-* `Module.Basis.map_prodAssoc_prod`: reassociating a triple product carries the ordered product
-  basis `(b × c) × d` to `b × (c × d)`, up to relabelling the index.
-* `LinearEquiv.nonempty_linearEquiv_of_isUnit_snd_comp_inr`: a linear equivalence `M × P ≃ N × P`
-  whose lower-right block is invertible gives `M ≃ N`.
-* `LinearMap.coprod_comp_prodComm`: precomposing `f.coprod g` with the exchange of factors gives
-  `g.coprod f`, the linear version of `ContinuousLinearMap.coprod_comp_prodComm`.
-* `LinearMap.surjective_coprod_iff`, `LinearMap.surjective_coprod_neg_iff`: `f.coprod g` and
-  `f.coprod (-g)` are surjective if and only if `range f ⊔ range g = ⊤`;
-  `LinearMap.surjective_coprod_of_surjective_left`: `f.coprod g` is onto when `f` is.
-* `LinearMap.prodMap_inj`: products of linear maps are equal exactly when their factors are.
-* `Submodule.prod_le_prod_iff`: `p.prod q ≤ p'.prod q'` exactly when `p ≤ p'` and `q ≤ q'`.
-* `LinearMap.injective_prodMap`, `LinearMap.surjective_prodMap`: a product of injective, resp.
-  surjective, linear maps is injective, resp. surjective, stated for the coercion of
-  `f.prodMap g`.
-* `LinearMap.bijective_prod_prodMap_iff`: the direct sum of two augmented maps is bijective
+* {forward}`LinearEquiv.exists_prodCongr_eq_iff`: an automorphism of $`M_1 \times M_2` is
+  $`e_1 \times e_2` ({name}`LinearEquiv.prodCongr`) for automorphisms $`e_1` of $`M_1` and $`e_2` of
+  $`M_2` exactly when it maps each factor into itself.
+* {forward}`LinearEquiv.equivFstOfApplyMemIff`, {forward}`LinearEquiv.equivSndOfApplyMemIff`: a
+  linear equivalence $`e : M_1 \times M_2 \simeq M` that maps exactly the vectors with vanishing
+  second (resp. first) coordinate into a submodule $`p` restricts to an isomorphism $`M_1 \simeq p`
+  (resp. $`M_2 \simeq p`).
+* {forward}`Module.Basis.map_prodAssoc_prod`: reassociating a triple product carries the ordered
+  product basis $`(b \times c) \times d` to $`b \times (c \times d)`, up to relabelling the index.
+* {forward}`LinearEquiv.nonempty_linearEquiv_of_isUnit_snd_comp_inr`: a linear equivalence
+  $`M \times P \simeq N \times P` whose lower-right block is invertible gives $`M \simeq N`.
+* {forward}`LinearMap.coprod_comp_prodComm`: precomposing {name}`LinearMap.coprod` of $`f` and $`g`
+  with the exchange of factors gives {name}`LinearMap.coprod` of $`g` and $`f`, the linear version
+  of
+  {name (scope := "Mathlib.Topology.Algebra.Module.Equiv.Prod")}`ContinuousLinearMap.coprod_comp_prodComm`.
+* {forward}`LinearMap.surjective_coprod_iff`, {forward}`LinearMap.surjective_coprod_neg_iff`:
+  {name}`LinearMap.coprod` of $`f` and $`g`, and of $`f` and $`-g`, is surjective if and only if
+  $`\operatorname{range} f \sqcup \operatorname{range} g = \top`;
+  {forward}`LinearMap.surjective_coprod_of_surjective_left`: {name}`LinearMap.coprod` of $`f` and
+  $`g` is onto when $`f` is.
+* {forward}`LinearMap.prodMap_inj`: products of linear maps are equal exactly when their factors
+  are.
+* {forward}`Submodule.prod_le_prod_iff`:
+  $`\operatorname{prod}(p, q) \le \operatorname{prod}(p', q')` exactly when $`p \le p'` and
+  $`q \le q'`.
+* {forward}`LinearMap.injective_prodMap`, {forward}`LinearMap.surjective_prodMap`: a product of
+  injective, resp. surjective, linear maps is injective, resp. surjective, stated for the coercion
+  of $`f \times g`.
+* {forward}`LinearMap.bijective_prod_prodMap_iff`: the direct sum of two augmented maps is bijective
   exactly when both are.
-* `LinearMap.surjective_of_surjective_prod_right`: the second component of a surjective map
-  `(f, g)` to a product is surjective.
-* `LinearMap.prodMap_comp_append`: `f.prodMap g` sends an appended family of vectors of the two
-  factors to the appended family of their images.
-* `LinearMap.kerProdMapEquiv`: the kernel of `f.prodMap g` is `ker f × ker g`.
-* `LinearMap.kerProdMapEquivOfInjective`: for injective `f`, the kernel of `f.prodMap g` is the
-  kernel of `g`.
-* `LinearMap.finite_ker_prodMap`, `LinearMap.finrank_ker_prodMap`: the kernel of `f.prodMap g` is
-  finite when those of `f` and `g` are, with the summed rank.
-* `LinearMap.surjective_coprod_of_comp_left`, `LinearMap.surjective_coprod_of_comp_right`:
-  surjectivity of `f.coprod g` survives removing a precomposition from either map.
-* `LinearMap.injective_domRestrict_of_injective_prod`,
-  `LinearMap.bijective_domRestrict_of_bijective_prod`: when the augmented map `f.prod g` is
-  injective or bijective, `g` is injective or bijective on the kernel of `f`.
-  Consequently the kernel of `f` is finite when the target of `g` is Noetherian
-  (`LinearMap.finite_ker_of_injective_prod`), and the cokernel of `f` is zero
-  (`LinearMap.subsingleton_quotient_range_of_surjective_prod`).
-* `LinearMap.injective_prod_iff`, `LinearMap.surjective_prod_iff`, `LinearMap.bijective_prod_iff`:
-  over a ring these are criteria: `f.prod g` is injective, onto or bijective exactly when `f` is
-  onto (for the last two) and `g` is injective, onto or bijective on the kernel of `f`.
-* `LinearMap.bijective_prod_iff_of_kerCokerEquiv`: isomorphisms of the kernels and the cokernels of
-  `f` and `f'`, compatible with `g` and `g'`, preserve bijectivity of the augmented maps; following
-  `g` by a linear equivalence does too (`LinearMap.bijective_prod_comp_iff`).
-* `LinearMap.injective_prod_of_finrank_ker_eq_one`: a linear form not vanishing on the
-  one-dimensional kernel of `g` completes `g` to an injective map `(l, g)`.
-* `LinearMap.injective_coprod_subtype_of_leftInverse`: for a section `j` of `P` and a submodule
-  `Q` on which `P` vanishes, `(m, q) ↦ j m + q` is injective.
-* `LinearMap.kerEquivKerIdProdMap`: the kernel of `g` is the kernel of `id × g`, embedded in the
-  second factor. The kernel of `(id × g) ∘ A` grows with the kernel of `g`
-  (`LinearMap.ker_id_prodMap_comp_mono`), and a vector on which `f ∘ snd ∘ A` does not vanish
-  lies outside the kernel of `(id × (f, g)) ∘ A`
-  (`LinearMap.notMem_range_inclusion_ker_id_prodMap_comp`).
-* `LinearMap.snd_snd_apply_eq_mul`: a linear map `E × F × R → E' × F' × R` carrying the
-  hyperplane `z = 0` into itself multiplies the `z` coordinate by that of the image of `(0, 0, 1)`.
-* `LinearMap.apply_eq_smul_add_smul_add_smul`: a linear map out of `R × R × R` sends
-  `(x, y, z)` to `x • L (1, 0, 0) + y • L (0, 1, 0) + z • L (0, 0, 1)`.
-* `LinearMap.axes_of_commute_neg_snd`: a linear endomorphism of `R × R × R` preserving the third
-  coordinate and commuting with `(x, y, z) ↦ (x, -y, 0)` preserves the first two coordinate axes
-  and fixes the third basis vector.
-* `TauCeti.LinearMap.lsmul_restrictScalars_prodMap`: multiplication by a scalar on a product of
-  modules, read over the base of a scalar tower, is the product map of the two multiplications.
-* `LinearMap.range_comp_eq_top_and_disjoint_ker`: eliminating the first coordinate of an onto
-  map `A : K × E → C` along a linear form normalizing `A (1, 0)`, then projecting away the line of
-  `A (1, 0)`, leaves an onto map `E → C'` whose kernel meets any `W₀` on whose product with `K`
-  the map `A` is injective only in `0`.
+* {forward}`LinearMap.surjective_of_surjective_prod_right`: the second component of a surjective map
+  $`(f, g)` to a product is surjective.
+* {forward}`LinearMap.prodMap_comp_append`: {name}`LinearMap.prodMap` of $`f` and $`g` sends an
+  appended family of vectors of the two factors to the appended family of their images.
+* {forward}`LinearMap.kerProdMapEquiv`: the kernel of $`f \times g` is $`\ker f \times \ker g`.
+* {forward}`LinearMap.kerProdMapEquivOfInjective`: for injective $`f`, the kernel of $`f \times g`
+  is the kernel of $`g`.
+* {forward}`LinearMap.finite_ker_prodMap`, {forward}`LinearMap.finrank_ker_prodMap`: the kernel of
+  $`f \times g` is finite when those of $`f` and $`g` are, with the summed rank.
+* {forward}`LinearMap.surjective_coprod_of_comp_left`,
+  {forward}`LinearMap.surjective_coprod_of_comp_right`: surjectivity of {name}`LinearMap.coprod`
+  of $`f` and $`g` survives removing a precomposition from either map.
+* {forward}`LinearMap.injective_domRestrict_of_injective_prod`,
+  {forward}`LinearMap.bijective_domRestrict_of_bijective_prod`: when the augmented map
+  {name}`LinearMap.prod` of $`f` and $`g` is injective or bijective, $`g` is injective or bijective
+  on the kernel of $`f`. Consequently the kernel of $`f` is finite when the target of $`g` is
+  Noetherian ({forward}`LinearMap.finite_ker_of_injective_prod`), and the cokernel of $`f` is zero
+  ({forward}`LinearMap.subsingleton_quotient_range_of_surjective_prod`).
+* {forward}`LinearMap.injective_prod_iff`, {forward}`LinearMap.surjective_prod_iff`,
+  {forward}`LinearMap.bijective_prod_iff`: over a ring these are criteria: {name}`LinearMap.prod` of
+  $`f` and $`g` is injective, onto or bijective exactly when $`f` is onto (for the last two) and
+  $`g` is injective, onto or bijective on the kernel of $`f`.
+* {forward}`LinearMap.bijective_prod_iff_of_kerCokerEquiv`: isomorphisms of the kernels and the
+  cokernels of $`f` and $`f'`, compatible with $`g` and $`g'`, preserve bijectivity of the augmented
+  maps; following $`g` by a linear equivalence does too
+  ({forward}`LinearMap.bijective_prod_comp_iff`).
+* {forward}`LinearMap.injective_prod_of_finrank_ker_eq_one`: a linear form not vanishing on the
+  one-dimensional kernel of $`g` completes $`g` to an injective map $`(l, g)`.
+* {forward}`LinearMap.injective_coprod_subtype_of_leftInverse`: for a section $`j` of $`P` and a
+  submodule $`Q` on which $`P` vanishes, $`(m, q) \mapsto j m + q` is injective.
+* {forward}`LinearMap.kerEquivKerIdProdMap`: the kernel of $`g` is the kernel of $`id \times g`,
+  embedded in the second factor. The kernel of $`(id \times g) \circ A` grows with the kernel of
+  $`g` ({forward}`LinearMap.ker_id_prodMap_comp_mono`), and a vector on which
+  $`f \circ \operatorname{snd} \circ A` does not vanish lies outside the kernel of
+  $`(id \times (f, g)) \circ A` ({forward}`LinearMap.notMem_range_inclusion_ker_id_prodMap_comp`).
+* {forward}`LinearMap.snd_snd_apply_eq_mul`: a linear map
+  $`E \times F \times R \to E' \times F' \times R` carrying the hyperplane $`z = 0` into itself
+  multiplies the $`z` coordinate by that of the image of $`(0, 0, 1)`.
+* {forward}`LinearMap.apply_eq_smul_add_smul_add_smul`: a linear map out of $`R \times R \times R`
+  sends $`(x, y, z)` to $`x \cdot L (1, 0, 0) + y \cdot L (0, 1, 0) + z \cdot L (0, 0, 1)`.
+* {forward}`LinearMap.axes_of_commute_neg_snd`: a linear endomorphism of $`R \times R \times R`
+  preserving the third coordinate and commuting with $`(x, y, z) \mapsto (x, -y, 0)` preserves the
+  first two coordinate axes and fixes the third basis vector.
+* {forward}`TauCeti.LinearMap.lsmul_restrictScalars_prodMap`: multiplication by a scalar on a
+  product of modules, read over the base of a scalar tower, is the product map of the two
+  multiplications.
+* {forward}`LinearMap.range_comp_eq_top_and_disjoint_ker`: eliminating the first coordinate of an
+  onto map $`A : K \times E \to C` along a linear form normalizing $`A(1, 0)`, then projecting away
+  the line of $`A(1, 0)`, leaves an onto map $`E \to C'` whose kernel meets any $`W_0` on whose
+  product with $`K` the map $`A` is injective only in $`0`.
 -/
 
 public section
@@ -132,8 +151,9 @@ theorem prodCongr_inj {M₃ M₄ : Type*} [AddCommMonoid M₃] [Module R M₃] [
   · simpa using congrArg Prod.fst (DFunLike.congr_fun h (m, 0))
   · simpa using congrArg Prod.snd (DFunLike.congr_fun h (0, m))
 
-/-- A linear automorphism of `M₁ × M₂` is a product `e₁.prodCongr e₂` of automorphisms of the
-factors exactly when it maps `M₁ × 0` into `M₁ × 0` and `0 × M₂` into `0 × M₂`. -/
+/-- A linear automorphism of $`M_1 \times M_2` is a product $`e_1 \times e_2`
+({name}`LinearEquiv.prodCongr`) of automorphisms of the factors exactly when it maps $`M_1 \times 0`
+into $`M_1 \times 0` and $`0 \times M_2` into $`0 \times M_2`. -/
 theorem exists_prodCongr_eq_iff {g : (M₁ × M₂) ≃ₗ[R] M₁ × M₂} :
     (∃ (e₁ : M₁ ≃ₗ[R] M₁) (e₂ : M₂ ≃ₗ[R] M₂), e₁.prodCongr e₂ = g) ↔
       (∀ m₁, (g (m₁, 0)).2 = 0) ∧ ∀ m₂, (g (0, m₂)).1 = 0 := by
@@ -159,7 +179,7 @@ theorem exists_prodCongr_eq_iff {g : (M₁ × M₂) ≃ₗ[R] M₁ × M₂} :
   refine ⟨ofBijective _ hb₁, ofBijective _ hb₂, ?_⟩
   ext x <;> simp [hg x]
 
-/-- A product `e₁.prodCongr e₂` of automorphisms maps `M₁ × 0` onto itself. -/
+/-- A product {lean}`e₁.prodCongr e₂` of automorphisms maps $`M_1 \times 0` onto itself. -/
 theorem map_range_inl_prodCongr (e₁ : M₁ ≃ₗ[R] M₁) (e₂ : M₂ ≃ₗ[R] M₂) :
     (LinearMap.range (LinearMap.inl R M₁ M₂)).map (e₁.prodCongr e₂ : (M₁ × M₂) →ₗ[R] M₁ × M₂) =
       LinearMap.range (LinearMap.inl R M₁ M₂) := by
@@ -167,7 +187,7 @@ theorem map_range_inl_prodCongr (e₁ : M₁ ≃ₗ[R] M₁) (e₂ : M₂ ≃ₗ
     LinearMap.inl R M₁ M₂ = LinearMap.inl R M₁ M₂ ∘ₗ (e₁ : M₁ →ₗ[R] M₁) by ext <;> simp]
   exact range_comp e₁ _
 
-/-- A product `e₁.prodCongr e₂` of automorphisms maps `0 × M₂` onto itself. -/
+/-- A product {lean}`e₁.prodCongr e₂` of automorphisms maps $`0 \times M_2` onto itself. -/
 theorem map_range_inr_prodCongr (e₁ : M₁ ≃ₗ[R] M₁) (e₂ : M₂ ≃ₗ[R] M₂) :
     (LinearMap.range (LinearMap.inr R M₁ M₂)).map (e₁.prodCongr e₂ : (M₁ × M₂) →ₗ[R] M₁ × M₂) =
       LinearMap.range (LinearMap.inr R M₁ M₂) := by
@@ -175,9 +195,9 @@ theorem map_range_inr_prodCongr (e₁ : M₁ ≃ₗ[R] M₁) (e₂ : M₂ ≃ₗ
     LinearMap.inr R M₁ M₂ = LinearMap.inr R M₁ M₂ ∘ₗ (e₂ : M₂ →ₗ[R] M₂) by ext <;> simp]
   exact range_comp e₂ _
 
-/-- A linear automorphism of `M₁ × M₂` is block lower triangular,
-`e₁.skewProd e₂ f : (x, y) ↦ (e₁ x, e₂ y + f x)` for automorphisms `e₁`, `e₂` of the factors,
-exactly when it maps `0 × M₂` onto `0 × M₂`. -/
+/-- A linear automorphism of $`M_1 \times M_2` is block lower triangular,
+$`\operatorname{skewProd}(e_1, e_2, f) : (x, y) \mapsto (e_1(x), e_2(y) + f(x))` for automorphisms
+$`e_1`, $`e_2` of the factors, exactly when it maps $`0 \times M_2` onto $`0 \times M_2`. -/
 theorem exists_skewProd_eq_iff {M₂ : Type*} [AddCommGroup M₂] [Module R M₂]
     {g : (M₁ × M₂) ≃ₗ[R] M₁ × M₂} :
     (∃ (e₁ : M₁ ≃ₗ[R] M₁) (e₂ : M₂ ≃ₗ[R] M₂) (f : M₁ →ₗ[R] M₂), e₁.skewProd e₂ f = g) ↔
@@ -227,8 +247,9 @@ theorem exists_skewProd_eq_iff {M₂ : Type*} [AddCommGroup M₂] [Module R M₂
     LinearMap.snd R M₁ M₂ ∘ₗ g.toLinearMap ∘ₗ LinearMap.inl R M₁ M₂, ?_⟩
   ext x <;> simp [hg x, skewProd_apply]
 
-/-- The inverse of the reassociation `(M₁ × M₂) × M₃ ≃ M₁ × (M₂ × M₃)` regroups `(x, y, z)` as
-`((x, y), z)`. -/
+/-- The inverse of the reassociation
+$`(M_1 \times M_2) \times M_3 \simeq M_1 \times (M_2 \times M_3)` regroups $`(x, y, z)` as
+$`((x, y), z)`. -/
 @[simp]
 theorem prodAssoc_symm_apply {M₃ : Type*} [AddCommMonoid M₃] [Module R M₃] (x : M₁ × M₂ × M₃) :
     (prodAssoc R M₁ M₂ M₃).symm x = ((x.1, x.2.1), x.2.2) :=
@@ -238,8 +259,9 @@ section ApplyMemIff
 
 variable {M : Type*} [AddCommMonoid M] [Module R M]
 
-/-- The isomorphism from `M₁` onto a submodule `p` induced by `e : M₁ × M₂ ≃ M` when `e` maps
-exactly the vectors with vanishing second coordinate into `p`. -/
+/-- The isomorphism from {lean}`M₁` onto a submodule {lean}`p` induced by
+$`e : M_1 \times M_2 \simeq M` when {lean}`e` maps exactly the vectors with vanishing second
+coordinate into {lean}`p`. -/
 def equivFstOfApplyMemIff (e : (M₁ × M₂) ≃ₗ[R] M) (p : Submodule R M)
     (hp : ∀ x, e x ∈ p ↔ x.2 = 0) : M₁ ≃ₗ[R] p where
   toFun a := ⟨e (a, 0), (hp (a, 0)).2 rfl⟩
@@ -264,8 +286,9 @@ theorem equivFstOfApplyMemIff_symm_apply (e : (M₁ × M₂) ≃ₗ[R] M) (p : S
     (hp : ∀ x, e x ∈ p ↔ x.2 = 0) (v : p) : (e.equivFstOfApplyMemIff p hp).symm v = (e.symm v).1 :=
   (rfl)
 
-/-- The isomorphism from `M₂` onto a submodule `p` induced by `e : M₁ × M₂ ≃ M` when `e` maps
-exactly the vectors with vanishing first coordinate into `p`. -/
+/-- The isomorphism from {lean}`M₂` onto a submodule {lean}`p` induced by
+$`e : M_1 \times M_2 \simeq M` when {lean}`e` maps exactly the vectors with vanishing first
+coordinate into {lean}`p`. -/
 def equivSndOfApplyMemIff (e : (M₁ × M₂) ≃ₗ[R] M) (p : Submodule R M)
     (hp : ∀ x, e x ∈ p ↔ x.1 = 0) : M₂ ≃ₗ[R] p :=
   ((prodComm R M₂ M₁).trans e).equivFstOfApplyMemIff p fun y ↦ hp (y.2, y.1)
@@ -287,8 +310,9 @@ variable {S M N P U T : Type*} [Semiring S]
     [AddCommMonoid P] [Module S P] [AddCommMonoid U] [Module S U]
     [AddCommMonoid T] [Module S T]
 
-/-- The linear exchange induced by the two splittings `eA` and `eC`: unpack the second
-summand using `eC.symm` and apply `eA` to the common summand and the original first summand. -/
+/-- The linear exchange induced by the two splittings {lean}`eA` and {lean}`eC`: unpack the second
+summand using {lean}`eC.symm` and apply {lean}`eA` to the common summand and the original first
+summand. -/
 def complementExchange (eA : (M × N) ≃ₗ[S] U) (eC : (M × P) ≃ₗ[S] T) : (N × T) ≃ₗ[S] P × U :=
   (LinearEquiv.refl S N).prodCongr eC.symm ≪≫ₗ
     (LinearEquiv.prodAssoc S N M P).symm ≪≫ₗ
@@ -296,7 +320,7 @@ def complementExchange (eA : (M × N) ≃ₗ[S] U) (eC : (M × P) ≃ₗ[S] T) :
     eA.prodCongr (LinearEquiv.refl S P) ≪≫ₗ
     LinearEquiv.prodComm S U P
 
-/-- The forward exchange unpacks `eC.symm` and applies `eA` to the common summand. -/
+/-- The forward exchange unpacks {lean}`eC.symm` and applies {lean}`eA` to the common summand. -/
 @[simp]
 theorem complementExchange_apply
     (eA : (M × N) ≃ₗ[S] U) (eC : (M × P) ≃ₗ[S] T) (p : N × T) :
@@ -319,8 +343,9 @@ section Cancellation
 variable {A : Type*} [Semiring A] {M N : Type*} [AddCommMonoid M] [Module A M]
   [AddCommMonoid N] [Module A N] {P : Type*} [AddCommGroup P] [Module A P]
 
-/-- **Cancellation from an invertible lower-right block.** A linear equivalence `M × P ≃ N × P`
-whose lower-right block `P → P` is invertible induces a linear equivalence `M ≃ N`. -/
+/-- *Cancellation from an invertible lower-right block.* A linear equivalence
+$`M \times P \simeq N \times P` whose lower-right block $`P \to P` is invertible induces a linear
+equivalence $`M \simeq N`. -/
 theorem nonempty_linearEquiv_of_isUnit_snd_comp_inr (e₁ : (M × P) ≃ₗ[A] (N × P))
     (he₁ : IsUnit ((LinearMap.snd A N P).comp
       ((e₁ : (M × P) →ₗ[A] (N × P)).comp (LinearMap.inr A M P)))) :
@@ -379,13 +404,13 @@ variable {R M₁ M₂ M₃ : Type*} [Semiring R] [AddCommMonoid M₁] [Module R 
 theorem coprod_comp_prodComm (f : M₁ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) :
     f.coprod g ∘ₗ (LinearEquiv.prodComm R M₂ M₁).toLinearMap = g.coprod f := by ext <;> simp
 
-/-- The coproduct `(x, y) ↦ f x + g y` of two linear maps is surjective if and only if their ranges
-together span the codomain. -/
+/-- The coproduct $`(x, y) \mapsto f x + g y` of two linear maps is surjective if and only if their
+ranges together span the codomain. -/
 theorem surjective_coprod_iff (f : M₁ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) :
     Function.Surjective (f.coprod g) ↔ range f ⊔ range g = ⊤ := by
   rw [← range_eq_top, range_coprod]
 
-/-- If `f` is onto, so is the coproduct `(x, y) ↦ f x + g y` for every `g`. -/
+/-- If {lean}`f` is onto, so is the coproduct $`(x, y) \mapsto f x + g y` for every {lean}`g`. -/
 theorem surjective_coprod_of_surjective_left (g : M₂ →ₗ[R] M₃) {f : M₁ →ₗ[R] M₃}
     (hf : Function.Surjective f) : Function.Surjective (f.coprod g) := by
   intro z
@@ -403,18 +428,20 @@ theorem prodMap_inj {f f' : M₁ →ₗ[R] M₃} {g g' : M₂ →ₗ[R] M₄} :
   · simpa using congrArg Prod.fst (LinearMap.congr_fun h (x, 0))
   · simpa using congrArg Prod.snd (LinearMap.congr_fun h (0, y))
 
-/-- A product of injective linear maps is injective, stated for the coercion of `f.prodMap g`. -/
+/-- A product of injective linear maps is injective, stated for the coercion of {lean}`f.prodMap g`.
+-/
 theorem injective_prodMap {f : M₁ →ₗ[R] M₃} {g : M₂ →ₗ[R] M₄} (hf : Function.Injective f)
     (hg : Function.Injective g) : Function.Injective (f.prodMap g) := hf.prodMap hg
 
 /-- A product of surjective linear maps is surjective, stated for the coercion of
-`f.prodMap g`. -/
+{lean}`f.prodMap g`. -/
 theorem surjective_prodMap {f : M₁ →ₗ[R] M₃} {g : M₂ →ₗ[R] M₄} (hf : Function.Surjective f)
     (hg : Function.Surjective g) : Function.Surjective (f.prodMap g) := hf.prodMap hg
 
-/-- **Augmented direct sums.** The direct sum `f.prodMap f'`, augmented by the direct sum of the
-conditions `g.prodMap g'`, is bijective exactly when both augmented maps `f.prod g` and
-`f'.prod g'` are. This is the binary form of `LinearMap.bijective_prod_piMap_iff`. -/
+/-- *Augmented direct sums.* The direct sum {lean}`f.prodMap f'`, augmented by the direct sum of the
+conditions {lean}`g.prodMap g'`, is bijective exactly when both augmented maps {lean}`f.prod g` and
+{lean}`f'.prod g'` are. This is the binary form of
+{name (scope := "TauCeti.LinearAlgebra.Pi.Map")}`LinearMap.bijective_prod_piMap_iff`. -/
 theorem bijective_prod_prodMap_iff {V₁ V₂ : Type*} [AddCommMonoid V₁] [Module R V₁]
     [AddCommMonoid V₂] [Module R V₂] (f : M₁ →ₗ[R] M₃) (f' : M₂ →ₗ[R] M₄) (g : M₁ →ₗ[R] V₁)
     (g' : M₂ →ₗ[R] V₂) :
@@ -424,14 +451,15 @@ theorem bijective_prod_prodMap_iff {V₁ V₂ : Type*} [AddCommMonoid V₁] [Mod
       Equiv.prodProdProdComm M₃ V₁ M₄ V₂ ∘ Prod.map ⇑(f.prod g) ⇑(f'.prod g') := rfl
   rw [h, Equiv.comp_bijective, Prod.map_bijective]
 
-/-- If `(f, g) : M₁ → M₂ × M₃` is surjective, then so is its second component `g`. -/
+/-- If $`(f, g) : M_1 \to M_2 \times M_3` is surjective, then so is its second component {lean}`g`.
+-/
 theorem surjective_of_surjective_prod_right {f : M₁ →ₗ[R] M₂} {g : M₁ →ₗ[R] M₃}
     (h : Function.Surjective (f.prod g)) : Function.Surjective g :=
   -- `g` is `snd ∘ₗ f.prod g` by definition (`LinearMap.snd_comp_prod` is proved by `rfl`).
   Prod.snd_surjective.comp h
 
-/-- The product map `f × g` sends an appended family of vectors of the two factors to the appended
-family of their images. -/
+/-- The product map $`f \times g` sends an appended family of vectors of the two factors to the
+appended family of their images. -/
 theorem prodMap_comp_append (f : M₁ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄) {m n : ℕ} (p : Fin m → M₁)
     (q : Fin n → M₂) :
     ⇑(f.prodMap g) ∘ Fin.append (inl R M₁ M₂ ∘ p) (inr R M₁ M₂ ∘ q) =
@@ -441,7 +469,7 @@ theorem prodMap_comp_append (f : M₁ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄) 
 
 variable (f : M₁ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄)
 
-/-- The kernel of `f.prodMap g` is `ker f × ker g`. -/
+/-- The kernel of {lean}`f.prodMap g` is {lean}`ker f × ker g`. -/
 def kerProdMapEquiv : ker (f.prodMap g) ≃ₗ[R] ker f × ker g :=
   (LinearEquiv.ofEq _ _ (ker_prodMap f g)).trans (Submodule.prodEquiv _ _)
 
@@ -458,8 +486,8 @@ theorem coe_kerProdMapEquiv_symm_apply (x : ker f × ker g) :
     ((kerProdMapEquiv f g).symm x : M₁ × M₂) = ((x.1 : M₁), (x.2 : M₂)) := (rfl)
 
 variable {f} in
-/-- When `f` is injective, the kernel of `f.prodMap g` is the kernel of `g`, through the second
-component, with inverse `x ↦ (0, x)`. -/
+/-- When {lean}`f` is injective, the kernel of {lean}`f.prodMap g` is the kernel of {lean}`g`,
+through the second component, with inverse $`x \mapsto (0, x)`. -/
 def kerProdMapEquivOfInjective (hf : Function.Injective f) : ker (f.prodMap g) ≃ₗ[R] ker g :=
   letI : Unique (ker f) :=
     { default := 0
@@ -479,44 +507,46 @@ theorem coe_kerProdMapEquivOfInjective_symm_apply (hf : Function.Injective f) (x
   (rfl)
 
 variable {f g} in
-/-- The kernel of `f.prodMap g` is `ker f × ker g`, so it is finite when they are. -/
+/-- The kernel of {lean}`f.prodMap g` is {lean}`ker f × ker g`, so it is finite when they are. -/
 instance finite_ker_prodMap [Module.Finite R (ker f)] [Module.Finite R (ker g)] :
     Module.Finite R (ker (f.prodMap g)) := .equiv (kerProdMapEquiv f g).symm
 
-/-- The kernel of `f.prodMap g` has rank `finrank (ker f) + finrank (ker g)`. -/
+/-- The kernel of {lean}`f.prodMap g` has rank
+$`\operatorname{finrank}(\ker f) + \operatorname{finrank}(\ker g)`. -/
 @[simp]
 theorem finrank_ker_prodMap [StrongRankCondition R] [Module.Free R (ker f)]
     [Module.Free R (ker g)] [Module.Finite R (ker f)] [Module.Finite R (ker g)] :
     Module.finrank R (ker (f.prodMap g)) = Module.finrank R (ker f) + Module.finrank R (ker g) := by
   rw [(kerProdMapEquiv f g).finrank_eq, Module.finrank_prod]
 
-/-- If `(x, y) ↦ f (h x) + g y` is surjective, then so is `(x, y) ↦ f x + g y`. -/
+/-- If {lean}`fun (x, y) ↦ f (h x) + g y` is surjective, then so is $`(x, y) \mapsto f x + g y`. -/
 theorem surjective_coprod_of_comp_left {f : M₁ →ₗ[R] M₃} {g : M₂ →ₗ[R] M₃} {h : M₄ →ₗ[R] M₁}
     (H : Function.Surjective ((f ∘ₗ h).coprod g)) : Function.Surjective (f.coprod g) := fun y ↦ by
   obtain ⟨x, hx⟩ := H y
   exact ⟨h.prodMap LinearMap.id x, by simpa using hx⟩
 
-/-- If `(x, y) ↦ f x + g (h y)` is surjective, then so is `(x, y) ↦ f x + g y`. -/
+/-- If {lean}`fun (x, y) ↦ f x + g (h y)` is surjective, then so is $`(x, y) \mapsto f x + g y`. -/
 theorem surjective_coprod_of_comp_right {f : M₁ →ₗ[R] M₃} {g : M₂ →ₗ[R] M₃} {h : M₄ →ₗ[R] M₂}
     (H : Function.Surjective (f.coprod (g ∘ₗ h))) : Function.Surjective (f.coprod g) := fun y ↦ by
   obtain ⟨x, hx⟩ := H y
   exact ⟨LinearMap.id.prodMap h x, by simpa using hx⟩
 
-/-- If `f.prod g` is injective, `g` is injective on the kernel of `f`. -/
+/-- If {lean}`f.prod g` is injective, {lean}`g` is injective on the kernel of {lean}`f`. -/
 theorem injective_domRestrict_of_injective_prod {f : M₁ →ₗ[R] M₂} {g : M₁ →ₗ[R] M₃}
     (h : Function.Injective (f.prod g)) : Function.Injective (g.domRestrict (ker f)) :=
   fun x y hxy ↦ Subtype.ext (h (Prod.ext ((mem_ker.mp x.property).trans
       (mem_ker.mp y.property).symm) hxy))
 
-/-- If `f.prod g` is bijective, `g` maps the kernel of `f` bijectively onto its target. -/
+/-- If {lean}`f.prod g` is bijective, {lean}`g` maps the kernel of {lean}`f` bijectively onto its
+target. -/
 theorem bijective_domRestrict_of_bijective_prod {f : M₁ →ₗ[R] M₂} {g : M₁ →ₗ[R] M₃}
     (h : Function.Bijective (f.prod g)) : Function.Bijective (g.domRestrict (ker f)) :=
   ⟨injective_domRestrict_of_injective_prod h.1, fun v ↦
     let ⟨m, hm⟩ := h.2 (0, v)
     ⟨⟨m, congrArg Prod.fst hm⟩, congrArg Prod.snd hm⟩⟩
 
-/-- Following the second component `g` of `f.prod g` by a linear equivalence `ψ` does not change
-bijectivity of the augmented map. -/
+/-- Following the second component {lean}`g` of {lean}`f.prod g` by a linear equivalence {lean}`ψ`
+does not change bijectivity of the augmented map. -/
 theorem bijective_prod_comp_iff (f : M₁ →ₗ[R] M₂) (g : M₁ →ₗ[R] M₃) (ψ : M₃ ≃ₗ[R] M₄) :
     Function.Bijective (f.prod ((ψ : M₃ →ₗ[R] M₄) ∘ₗ g)) ↔ Function.Bijective (f.prod g) := by
   have : f.prod ((ψ : M₃ →ₗ[R] M₄) ∘ₗ g) =
@@ -525,22 +555,23 @@ theorem bijective_prod_comp_iff (f : M₁ →ₗ[R] M₂) (g : M₁ →ₗ[R] M�
   rw [this, coe_comp, LinearEquiv.coe_toLinearMap]
   exact EquivLike.comp_bijective _ _
 
-/-- If `f.prod g` is injective and the target of `g` is Noetherian, the kernel of `f` is finite. -/
+/-- If {lean}`f.prod g` is injective and the target of {lean}`g` is Noetherian, the kernel of
+{lean}`f` is finite. -/
 theorem finite_ker_of_injective_prod [IsNoetherian R M₃] {f : M₁ →ₗ[R] M₂} {g : M₁ →ₗ[R] M₃}
     (h : Function.Injective (f.prod g)) : Module.Finite R (ker f) :=
   Module.Finite.of_injective _ (injective_domRestrict_of_injective_prod h)
 
 end Semiring
 
-/-- The difference coproduct `(x, y) ↦ f x - g y` of two linear maps is surjective if and only if
-their ranges together span the codomain. -/
+/-- The difference coproduct $`(x, y) \mapsto f x - g y` of two linear maps is surjective if and
+only if their ranges together span the codomain. -/
 theorem surjective_coprod_neg_iff {R M₁ M₂ M₃ : Type*} [Ring R]
     [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
     [AddCommGroup M₃] [Module R M₃] (f : M₁ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) :
     Function.Surjective (f.coprod (-g)) ↔ range f ⊔ range g = ⊤ := by
   rw [surjective_coprod_iff, range_neg]
 
-/-- If `f.prod g` is onto, the cokernel of `f` is zero. -/
+/-- If {lean}`f.prod g` is onto, the cokernel of {lean}`f` is zero. -/
 theorem subsingleton_quotient_range_of_surjective_prod {R M₁ M₂ M₃ : Type*} [Ring R]
     [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂] [AddCommGroup M₃]
     [Module R M₃] {f : M₁ →ₗ[R] M₂} {g : M₁ →ₗ[R] M₃} (h : Function.Surjective (f.prod g)) :
@@ -554,8 +585,8 @@ variable {R M₁ M₂ M₃ M₁' M₂' : Type*} [Ring R] [AddCommGroup M₁] [Mo
   [Module R M₂] [AddCommGroup M₃] [Module R M₃] [AddCommGroup M₁'] [Module R M₁']
   [AddCommGroup M₂'] [Module R M₂'] {f : M₁ →ₗ[R] M₂} {g : M₁ →ₗ[R] M₃}
 
-/-- **Injectivity of an augmented map.** The augmented map `f.prod g` is injective exactly when `g`
-is injective on the kernel of `f`. -/
+/-- *Injectivity of an augmented map.* The augmented map {lean}`f.prod g` is injective exactly when
+{lean}`g` is injective on the kernel of {lean}`f`. -/
 theorem injective_prod_iff :
     Function.Injective (f.prod g) ↔ Function.Injective (g.domRestrict (ker f)) := by
   refine ⟨injective_domRestrict_of_injective_prod, fun hg x y hxy ↦ ?_⟩
@@ -565,8 +596,8 @@ theorem injective_prod_iff :
     simpa [sub_eq_zero] using congrArg Prod.snd hxy
   exact sub_eq_zero.1 (by simpa using congrArg Subtype.val (hg h₂))
 
-/-- **Surjectivity of an augmented map.** The augmented map `f.prod g` is onto exactly when `f` is
-onto and `g` maps the kernel of `f` onto its target. -/
+/-- *Surjectivity of an augmented map.* The augmented map {lean}`f.prod g` is onto exactly when
+{lean}`f` is onto and {lean}`g` maps the kernel of {lean}`f` onto its target. -/
 theorem surjective_prod_iff :
     Function.Surjective (f.prod g) ↔
       Function.Surjective f ∧ Function.Surjective (g.domRestrict (ker f)) := by
@@ -578,18 +609,18 @@ theorem surjective_prod_iff :
     rw [domRestrict_apply] at hkv
     exact ⟨m + k, Prod.ext (by simp [mem_ker.1 hk]) (by simp [hkv])⟩
 
-/-- **Bijectivity of an augmented map.** The augmented map `f.prod g` is bijective exactly when `f`
-is onto and `g` maps the kernel of `f` bijectively onto its target. -/
+/-- *Bijectivity of an augmented map.* The augmented map {lean}`f.prod g` is bijective exactly when
+{lean}`f` is onto and {lean}`g` maps the kernel of {lean}`f` bijectively onto its target. -/
 theorem bijective_prod_iff :
     Function.Bijective (f.prod g) ↔
       Function.Surjective f ∧ Function.Bijective (g.domRestrict (ker f)) := by
   rw [Function.Bijective, injective_prod_iff, surjective_prod_iff, Function.Bijective]
   exact ⟨fun ⟨hi, hs, hs'⟩ ↦ ⟨hs, hi, hs'⟩, fun ⟨hs, hi, hs'⟩ ↦ ⟨hi, hs, hs'⟩⟩
 
-/-- **Bijectivity of augmented maps is read off kernels and cokernels.** Let `e₁` and `e₂` be
-isomorphisms of the kernels and of the cokernels of `f` and `f'`, with `e₁` compatible with the
-conditions: `g' (e₁ k) = g k` on the kernel of `f`. Then `f.prod g` is bijective exactly when
-`f'.prod g'` is. -/
+/-- *Bijectivity of augmented maps is read off kernels and cokernels.* Let {lean}`e₁` and {lean}`e₂`
+be isomorphisms of the kernels and of the cokernels of {lean}`f` and {lean}`f'`, with {lean}`e₁`
+compatible with the conditions: {lean}`∀ k, g' (e₁ k) = g k` on the kernel of {lean}`f`. Then
+{lean}`f.prod g` is bijective exactly when {lean}`f'.prod g'` is. -/
 theorem bijective_prod_iff_of_kerCokerEquiv {f' : M₁' →ₗ[R] M₂'} {g' : M₁' →ₗ[R] M₃}
     (e₁ : ker f ≃ₗ[R] ker f') (e₂ : (M₂ ⧸ range f) ≃ₗ[R] M₂' ⧸ range f')
     (hg : ∀ k, g' (e₁ k) = g k) :
@@ -605,8 +636,8 @@ theorem bijective_prod_iff_of_kerCokerEquiv {f' : M₁' →ₗ[R] M₂'} {g' : M
 
 end AugmentedRing
 
-/-- A linear form `l` not vanishing on a vector `v` of the one-dimensional kernel of `g` completes
-`g` to an injective map `(l, g)`. -/
+/-- A linear form {lean}`l` not vanishing on a vector {lean}`v` of the one-dimensional kernel of
+{lean}`g` completes {lean}`g` to an injective map $`(l, g)`. -/
 theorem injective_prod_of_finrank_ker_eq_one {K V W : Type*} [DivisionRing K] [AddCommGroup V]
     [Module K V] [AddCommGroup W] [Module K W] {l : V →ₗ[K] K} {g : V →ₗ[K] W}
     (hg : Module.finrank K (ker g) = 1) {v : V} (hv : v ∈ ker g) (hl : l v ≠ 0) :
@@ -619,7 +650,8 @@ theorem injective_prod_of_finrank_ker_eq_one {K V W : Type*} [DivisionRing K] [A
   rw [hw', map_smul, smul_eq_mul] at hw₁
   rw [hw', (mul_eq_zero.1 hw₁).resolve_right hl, zero_smul]
 
-/-- If `j` is a section of `P` and `P` vanishes on `Q`, then `(m, q) ↦ j m + q` is injective. -/
+/-- If {lean}`j` is a section of {lean}`P` and {lean}`P` vanishes on {lean}`Q`, then
+$`(m, q) \mapsto j m + q` is injective. -/
 theorem injective_coprod_subtype_of_leftInverse {R M L : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [AddCommGroup L] [Module R L] {j : M →ₗ[R] L} {P : L →ₗ[R] M}
     {Q : Submodule R L} (hj : Function.LeftInverse P j) (hQ : Q ≤ ker P) :
@@ -637,7 +669,8 @@ variable {R L M N : Type*} [Semiring R] [AddCommMonoid L] [Module R L] [AddCommM
   [Module R M] [AddCommMonoid N] [Module R N]
 
 variable (L) in
-/-- The kernel of `id × g : L × M → L × N` is the kernel of `g`, embedded in the second factor. -/
+/-- The kernel of $`id \times g : L \times M \to L \times N` is the kernel of {lean}`g`, embedded in
+the second factor. -/
 def kerEquivKerIdProdMap (g : M →ₗ[R] N) :
     ker g ≃ₗ[R] ker ((LinearMap.id : L →ₗ[R] L).prodMap g) where
   toFun x := ⟨(0, x), by simp⟩
@@ -656,14 +689,15 @@ theorem coe_kerEquivKerIdProdMap_symm_apply (g : M →ₗ[R] N)
     (y : ker ((LinearMap.id : L →ₗ[R] L).prodMap g)) :
     ((kerEquivKerIdProdMap L g).symm y : M) = (y : L × M).2 := (rfl)
 
-/-- A vector lies in the kernel of `(id × g) ∘ A` exactly when `A` sends it to `(0, y)` with
-`g y = 0`. -/
+/-- A vector lies in the kernel of $`(id \times g) \circ A` exactly when {lean}`A` sends it to
+$`(0, y)` with $`g(y) = 0`. -/
 theorem mem_ker_id_prodMap_comp_iff {P : Type*} [AddCommMonoid P] [Module R P]
     (A : P →ₗ[R] L × M) (g : M →ₗ[R] N) {x : P} :
     x ∈ ker ((LinearMap.id : L →ₗ[R] L).prodMap g ∘ₗ A) ↔ (A x).1 = 0 ∧ g (A x).2 = 0 := by
   simp
 
-/-- If `ker g ≤ ker g'`, then the kernel of `(id × g) ∘ A` lies in that of `(id × g') ∘ A`. -/
+/-- If {lean}`ker g ≤ ker g'`, then the kernel of $`(id \times g) \circ A` lies in that of
+$`(id \times g') \circ A`. -/
 theorem ker_id_prodMap_comp_mono {P N' : Type*} [AddCommMonoid P] [Module R P] [AddCommMonoid N']
     [Module R N'] (A : P →ₗ[R] L × M) {g : M →ₗ[R] N} {g' : M →ₗ[R] N'} (h : ker g ≤ ker g') :
     ker ((LinearMap.id : L →ₗ[R] L).prodMap g ∘ₗ A) ≤
@@ -671,8 +705,9 @@ theorem ker_id_prodMap_comp_mono {P N' : Type*} [AddCommMonoid P] [Module R P] [
   rw [ker_comp, ker_comp, ker_prodMap, ker_prodMap]
   exact Submodule.comap_mono (Submodule.prod_mono le_rfl h)
 
-/-- A vector of the kernel of `(id × g) ∘ A` on which `f ∘ snd ∘ A` does not vanish lies outside
-the kernel of `(id × (f, g)) ∘ A`. -/
+/-- A vector of the kernel of $`(id \times g) \circ A` on which
+$`f \circ \operatorname{snd} \circ A` does not vanish lies outside the kernel of
+$`(id \times (f, g)) \circ A`. -/
 theorem notMem_range_inclusion_ker_id_prodMap_comp {P N' : Type*} [AddCommMonoid P] [Module R P]
     [AddCommMonoid N'] [Module R N'] (A : P →ₗ[R] L × M) {f : M →ₗ[R] N} {g : M →ₗ[R] N'}
     {v : ker ((LinearMap.id : L →ₗ[R] L).prodMap g ∘ₗ A)} (hv : f (A v).2 ≠ 0) :
@@ -691,8 +726,8 @@ variable {R M₁ M₂ : Type*} [Semiring R] [AddCommMonoid M₁] [Module R M₁]
   [Module R M₂]
 
 /-- A product of submodules lies in another product exactly when each factor lies in the
-corresponding factor. Unlike `Set.prod_subset_prod_iff`, no nonemptiness hypothesis is needed,
-because every submodule contains `0`. -/
+corresponding factor. Unlike {name}`Set.prod_subset_prod_iff`, no nonemptiness hypothesis is needed,
+because every submodule contains $`0`. -/
 theorem prod_le_prod_iff {p p' : Submodule R M₁} {q q' : Submodule R M₂} :
     p.prod q ≤ p'.prod q' ↔ p ≤ p' ∧ q ≤ q' :=
   ⟨fun h ↦ ⟨fun x hx ↦ (h (x := (x, 0)) ⟨hx, zero_mem q⟩).1,
@@ -702,9 +737,9 @@ end Submodule
 
 namespace Module.Basis
 
-/-- Reassociating `(E × F) × G` as `E × (F × G)` carries the ordered product basis `(b × c) × d`,
-indexed by `Fin (m + n + p)`, to the ordered product basis `b × (c × d)`, reindexed along
-`m + n + p = m + (n + p)`. -/
+/-- Reassociating $`(E \times F) \times G` as $`E \times (F \times G)` carries the ordered product
+basis $`(b \times c) \times d`, indexed by {lean}`Fin (m + n + p)`, to the ordered product basis
+$`b \times (c \times d)`, reindexed along $`m + n + p = m + (n + p)`. -/
 theorem map_prodAssoc_prod {R E F G : Type*} [Semiring R] [AddCommMonoid E] [Module R E]
     [AddCommMonoid F] [Module R F] [AddCommMonoid G] [Module R G] {m n p : ℕ}
     (b : Basis (Fin m) R E) (c : Basis (Fin n) R F) (d : Basis (Fin p) R G) :
@@ -740,8 +775,8 @@ section CommSemiring
 variable {R E F E' F' : Type*} [CommSemiring R] [AddCommMonoid E] [Module R E] [AddCommMonoid F]
   [Module R F] [AddCommMonoid E'] [Module R E'] [AddCommMonoid F'] [Module R F']
 
-/-- A linear map `E × F × R → E' × F' × R` carrying the hyperplane `z = 0` into `z = 0`
-multiplies the `z` coordinate by the `z` coordinate of the image of `(0, 0, 1)`. -/
+/-- A linear map $`E \times F \times R \to E' \times F' \times R` carrying the hyperplane $`z = 0`
+into $`z = 0` multiplies the $`z` coordinate by the $`z` coordinate of the image of $`(0, 0, 1)`. -/
 theorem snd_snd_apply_eq_mul (S : E × F × R →ₗ[R] E' × F' × R)
     (hS : ∀ y : E × F × R, y.2.2 = 0 → (S y).2.2 = 0) (y : E × F × R) :
     (S y).2.2 = (S (0, 0, 1)).2.2 * y.2.2 := by
@@ -754,8 +789,9 @@ end CommSemiring
 
 variable {R E : Type*} [Semiring R] [AddCommMonoid E] [Module R E]
 
-/-- **A linear map on `R × R × R` in the standard basis.** A linear map `L` out of `R × R × R`
-sends `v = (x, y, z)` to `x • L (1, 0, 0) + y • L (0, 1, 0) + z • L (0, 0, 1)`. -/
+/-- *A linear map on $`R \times R \times R` in the standard basis.* A linear map {lean}`L` out of
+$`R \times R \times R` sends $`v = (x, y, z)` to
+$`x \cdot L (1, 0, 0) + y \cdot L (0, 1, 0) + z \cdot L (0, 0, 1)`. -/
 theorem apply_eq_smul_add_smul_add_smul (L : R × R × R →ₗ[R] E) (v : R × R × R) :
     L v = v.1 • L (1, 0, 0) + v.2.1 • L (0, 1, 0) + v.2.2 • L (0, 0, 1) := by
   have hv : v = v.1 • ((1, 0, 0) : R × R × R) + v.2.1 • ((0, 1, 0) : R × R × R) +
@@ -768,9 +804,9 @@ end TripleProduct
 
 variable {R : Type*} [Ring R] [HasUniqueDiv R]
 
-/-- A linear endomorphism of `R × R × R` that preserves the third coordinate and intertwines the
-map `(x, y, z) ↦ (x, -y, 0)` with itself preserves the first two coordinate axes and fixes the
-third basis vector. -/
+/-- A linear endomorphism of $`R \times R \times R` that preserves the third coordinate and
+intertwines the map $`(x, y, z) \mapsto (x, -y, 0)` with itself preserves the first two coordinate
+axes and fixes the third basis vector. -/
 theorem axes_of_commute_neg_snd (A : R × R × R →ₗ[R] R × R × R) (hz : ∀ u, (A u).2.2 = u.2.2)
     (hc : ∀ u : R × R × R, A (u.1, -u.2.1, 0) = ((A u).1, -(A u).2.1, 0)) :
     A (1, 0, 0) = ((A (1, 0, 0)).1, 0, 0) ∧ A (0, 1, 0) = (0, (A (0, 1, 0)).2.1, 0) ∧
@@ -805,9 +841,9 @@ variable {R S E E' : Type*} [Semiring R] [CommSemiring S] [SMul R S] [AddCommMon
   [Module R E] [Module S E] [IsScalarTower R S E] [AddCommMonoid E'] [Module R E'] [Module S E']
   [IsScalarTower R S E']
 
-/-- **Multiplication by a scalar on a product of modules is carried out blockwise.** Read as an
-`R`-linear map, multiplication by `c : S` on `E × E'` is the `LinearMap.prodMap` of the
-multiplications by `c` on the two factors. -/
+/-- *Multiplication by a scalar on a product of modules is carried out blockwise.* Read as an
+{lean}`R`-linear map, multiplication by $`c : S` on $`E \times E'` is the {name}`LinearMap.prodMap`
+of the multiplications by {lean}`c` on the two factors. -/
 theorem lsmul_restrictScalars_prodMap (c : S) :
     (LinearMap.lsmul S (E × E') c).restrictScalars R =
       LinearMap.prodMap ((LinearMap.lsmul S E c).restrictScalars R)
@@ -820,10 +856,11 @@ end TauCeti
 
 namespace LinearMap
 
-/-- **Eliminating the first coordinate.** Let `A : K × E → C` be onto and injective on `K × W₀`,
-`ℓ` a linear form with `ℓ (A (1, 0)) = 1`, and `Q` a surjection whose kernel is the line of
-`A (1, 0)`. Then `B v = A (-ℓ (A (0, v)), v)`, the point of the image of `A` over `v` killed by
-`ℓ`, composed with `Q` is onto, and its kernel meets `W₀` only in `0`. -/
+/-- *Eliminating the first coordinate.* Let $`A : K \times E \to C` be onto and injective on
+$`K \times W_0`, {lean}`ℓ` a linear form with {lean}`ℓ (A (1, 0)) = 1`, and {lean}`Q` a surjection
+whose kernel is the line of {lean}`A (1, 0)`. Then $`B v = A (-\mathcal{l} (A (0, v)), v)`, the
+point of the image of {lean}`A` over $`v` killed by {lean}`ℓ`, composed with {lean}`Q` is onto, and
+its kernel meets {lean}`W₀` only in $`0`. -/
 theorem range_comp_eq_top_and_disjoint_ker {K E C C' : Type*} [Ring K] [AddCommGroup E]
     [Module K E] [AddCommGroup C] [Module K C] [AddCommGroup C'] [Module K C']
     (A : K × E →ₗ[K] C) (hA : Function.Surjective A) {W₀ : Submodule K E}

@@ -9,55 +9,66 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 public import Mathlib.LinearAlgebra.PiTensorProduct.DFinsupp
 public import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of hom modules is the hom module of the tensor products
 
-Mathlib's `PiTensorProduct.piTensorHomMap` is the canonical comparison map
+Mathlib's {name}`PiTensorProduct.piTensorHomMap` is the canonical comparison map
 
-`⨂ᵢ (Mᵢ →ₗ Nᵢ) → (⨂ᵢ Mᵢ →ₗ ⨂ᵢ Nᵢ)`,  `⨂ᵢ fᵢ ↦ ⨂ᵢ mᵢ ↦ ⨂ᵢ fᵢ mᵢ`,
+$`\bigotimes_i \operatorname{Hom}(M_i, N_i) \to \operatorname{Hom}(\bigotimes_i M_i, \bigotimes_i N_i)`,
+$`\bigotimes_i f_i \mapsto (\bigotimes_i m_i \mapsto \bigotimes_i f_i(m_i))`,
 
 defined for arbitrary families of modules over a commutative semiring. This file proves that it is
-**bijective** as soon as the index type is finite and every `Mᵢ` is finite projective, with the
-`Nᵢ` arbitrary, and packages the result as the linear equivalence
-`PiTensorProduct.piTensorHomEquiv`. This is the `ι`-ary form of Mathlib's
-`TensorProduct.homTensorHomEquiv`, under the same hypotheses.
+*bijective* as soon as the index type is finite and every $`M_i` is finite projective, with the
+$`N_i` arbitrary, and packages the result as the linear equivalence
+{forward}`PiTensorProduct.piTensorHomEquiv`. This is the $`\iota`-ary form of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Contraction")}`TensorProduct.homTensorHomEquiv`, under the
+same hypotheses.
 
-For finite free `Mᵢ` the proof is a basis computation: a basis `bᵢ` of `Mᵢ` indexed by a finite
-`κᵢ` identifies `Mᵢ →ₗ Nᵢ` with the functions `κᵢ → Nᵢ`, the tensored basis identifies
-`⨂ᵢ Mᵢ →ₗ ⨂ᵢ Nᵢ` with the functions `(∀ i, κᵢ) → ⨂ᵢ Nᵢ`, and under these identifications the
-comparison map is the distributivity of the tensor product over finite direct sums,
-`PiTensorProduct.ofDFinsuppEquiv`. A finite projective module is a retract of a finite free one,
-and precomposition with the retraction data transports bijectivity. This step adapts the retract
-argument in the proof of Mathlib's `dualTensorHom_bijective`
-(`Mathlib/LinearAlgebra/Contraction.lean`).
+For finite free $`M_i` the proof is a basis computation: a basis $`b_i` of $`M_i` indexed by a
+finite $`\kappa_i` identifies $`\operatorname{Hom}(M_i, N_i)` with the functions
+$`\kappa_i \to N_i`, the tensored basis identifies
+$`\operatorname{Hom}(\bigotimes_i M_i, \bigotimes_i N_i)` with the functions
+$`(\prod_i \kappa_i) \to \bigotimes_i N_i`, and under these identifications the comparison map is
+the distributivity of the tensor product over finite direct sums,
+{name}`PiTensorProduct.ofDFinsuppEquiv`. A finite projective module is a retract of a finite free
+one, and precomposition with the retraction data transports bijectivity. This step adapts the
+retract argument in the proof of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Contraction")}`dualTensorHom_bijective`
+({module -checked}`Mathlib.LinearAlgebra.Contraction`).
 
-Taking `Nᵢ = Mᵢ` this identifies `End (⨂ᵢ Mᵢ)` with `⨂ᵢ End Mᵢ`, compatibly with composition
-(`PiTensorProduct.piTensorHomEquiv_tprod_comp_tprod`). That identification is the shape in which the
-commutant computations of Schur-Weyl duality are run: the endomorphisms of a tensor power commuting
-with the permutations of the factors are the invariants of the permutation action on the tensor
-power of the endomorphism algebra.
+Taking $`N_i = M_i` this identifies $`\operatorname{End}(\bigotimes_i M_i)` with
+$`\bigotimes_i \operatorname{End}(M_i)`, compatibly with composition
+({forward}`PiTensorProduct.piTensorHomEquiv_tprod_comp_tprod`). That identification is the shape in
+which the commutant computations of Schur-Weyl duality are run: the endomorphisms of a tensor power
+commuting with the permutations of the factors are the invariants of the permutation action on the
+tensor power of the endomorphism algebra.
 
 ## Main definitions
 
-* `PiTensorProduct.piTensorHomEquiv`: the comparison map as a linear equivalence, for a finite
-  index type and finite projective source modules.
+* {forward}`PiTensorProduct.piTensorHomEquiv`: the comparison map as a linear equivalence, for a
+  finite index type and finite projective source modules.
 
 ## Main results
 
-* `PiTensorProduct.piTensorHomMap_bijective_of_basis`: bijectivity of the comparison map from a
-  family of finite bases of the source modules.
-* `PiTensorProduct.piTensorHomMap_bijective`: bijectivity for finite projective source modules.
-* `PiTensorProduct.piTensorHomEquiv_tprod_comp_tprod`: the equivalence turns the factorwise
+* {forward}`PiTensorProduct.piTensorHomMap_bijective_of_basis`: bijectivity of the comparison map
+  from a family of finite bases of the source modules.
+* {forward}`PiTensorProduct.piTensorHomMap_bijective`: bijectivity for finite projective source
+  modules.
+* {forward}`PiTensorProduct.piTensorHomEquiv_tprod_comp_tprod`: the equivalence turns the factorwise
   composition of two pure tensors of linear maps into the composition of their images.
-* `PiTensorProduct.span_range_map_eq_top`: consequently the factorwise maps `⨂ᵢ gᵢ(cᵢ)`, with
-  each family `gᵢ` spanning `Mᵢ →ₗ Nᵢ`, span `⨂ᵢ Mᵢ →ₗ ⨂ᵢ Nᵢ`. For endomorphisms this says that
-  the external tensor product of representations `ρᵢ` of groups `Gᵢ`, a representation of the
-  product group `∏ᵢ Gᵢ`, has image spanning the endomorphisms when each `ρᵢ` does.
+* {forward}`PiTensorProduct.span_range_map_eq_top`: consequently the factorwise maps
+  $`\bigotimes_i g_i(c_i)`, with each family $`g_i` spanning $`\operatorname{Hom}(M_i, N_i)`, span
+  $`\operatorname{Hom}(\bigotimes_i M_i, \bigotimes_i N_i)`. For endomorphisms this says that the
+  external tensor product of representations $`\rho_i` of groups $`G_i`, a representation of the
+  product group $`\prod_i G_i`, has image spanning the endomorphisms when each $`\rho_i` does.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix B.1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix B.1.
 -/
 
 public section
@@ -78,7 +89,7 @@ section Bijective
 
 variable [Finite ι]
 
-/-- **The comparison map is bijective**, given a finite basis of every `Mᵢ`; the `Nᵢ` are
+/-- *The comparison map is bijective*, given a finite basis of every $`M_i`; the $`N_i` are
 arbitrary. -/
 theorem piTensorHomMap_bijective_of_basis {κ : ι → Type uκ} [∀ i, Finite (κ i)]
     (b : ∀ i, Basis (κ i) R (M i)) :
@@ -109,8 +120,10 @@ theorem piTensorHomMap_bijective_of_basis {κ : ι → Type uκ} [∀ i, Finite 
 
 variable [∀ i, Module.Projective R (M i)] [∀ i, Module.Finite R (M i)]
 
-/-- **The comparison map `⨂ᵢ (Mᵢ →ₗ Nᵢ) → (⨂ᵢ Mᵢ →ₗ ⨂ᵢ Nᵢ)` is bijective** over a finite index
-type when every `Mᵢ` is finite projective; the `Nᵢ` are arbitrary. -/
+/-- *The comparison map
+$`\bigotimes_i \operatorname{Hom}(M_i, N_i) \to \operatorname{Hom}(\bigotimes_i M_i, \bigotimes_i N_i)`
+is bijective* over a finite index type when every $`M_i` is finite projective; the $`N_i` are
+arbitrary. -/
 theorem piTensorHomMap_bijective :
     Function.Bijective (piTensorHomMap (σ₁₂ := RingHom.id R) (s := M) (t := N)) := by
   -- Each `Mᵢ` is a retract `fᵢ ∘ₗ gᵢ = id` of a finite free module `Fᵢ`, where the comparison map
@@ -139,17 +152,17 @@ theorem piTensorHomMap_bijective :
     simp [hfg']
 
 variable (R M N) in
-/-- **The tensor product of the hom modules is the hom module of the tensor products.** The
-underlying map is `PiTensorProduct.piTensorHomMap`, so this is a statement about a canonical map
-and not about a choice of bases, even though the proof makes one. -/
+/-- *The tensor product of the hom modules is the hom module of the tensor products.* The underlying
+map is {name}`PiTensorProduct.piTensorHomMap`, so this is a statement about a canonical map and not
+about a choice of bases, even though the proof makes one. -/
 noncomputable def piTensorHomEquiv :
     (⨂[R] i, M i →ₗ[R] N i) ≃ₗ[R] ((⨂[R] i, M i) →ₗ[R] ⨂[R] i, N i) :=
   LinearEquiv.ofBijective piTensorHomMap piTensorHomMap_bijective
 
 /-- The equivalence acts as the comparison map it is built from. The priority is low so that the
-more specific `PiTensorProduct.piTensorHomEquiv_tprod` still reaches its own normal form
-`PiTensorProduct.map` on a pure tensor, which this rule would otherwise strand at
-`PiTensorProduct.piTensorHomMap`. -/
+more specific {forward}`PiTensorProduct.piTensorHomEquiv_tprod` still reaches its own normal form
+{name}`PiTensorProduct.map` on a pure tensor, which this rule would otherwise strand at
+{name}`PiTensorProduct.piTensorHomMap`. -/
 @[simp low]
 theorem piTensorHomEquiv_apply (x : ⨂[R] i, M i →ₗ[R] N i) :
     piTensorHomEquiv R M N x = piTensorHomMap x :=
@@ -160,7 +173,7 @@ theorem coe_piTensorHomEquiv :
     ⇑(piTensorHomEquiv R M N) = ⇑(piTensorHomMap (σ₁₂ := RingHom.id R) (s := M) (t := N)) :=
   (rfl)
 
-/-- On a pure tensor of linear maps the equivalence is `PiTensorProduct.map`. -/
+/-- On a pure tensor of linear maps the equivalence is {name}`PiTensorProduct.map`. -/
 @[simp]
 theorem piTensorHomEquiv_tprod (f : ∀ i, M i →ₗ[R] N i) :
     piTensorHomEquiv R M N (tprod R f) = map f := by
@@ -177,10 +190,10 @@ section Comp
 variable {P : ι → Type uP} [∀ i, AddCommMonoid (P i)] [∀ i, Module R (P i)]
   [∀ i, Module.Projective R (N i)] [∀ i, Module.Finite R (N i)]
 
-/-- **The equivalence is functorial on pure tensors**: composing factorwise and then comparing is
-comparing and then composing. For `Nᵢ = Pᵢ = Mᵢ` this is multiplicativity on pure tensors of
+/-- *The equivalence is functorial on pure tensors*: composing factorwise and then comparing is
+comparing and then composing. For $`N_i = P_i = M_i` this is multiplicativity on pure tensors of
 endomorphisms, which is what makes the identification usable on the subalgebras of
-`End (⨂ᵢ Mᵢ)` that Schur-Weyl duality is about. -/
+$`\operatorname{End}(\bigotimes_i M_i)` that Schur-Weyl duality is about. -/
 theorem piTensorHomEquiv_tprod_comp_tprod (f : ∀ i, N i →ₗ[R] P i) (g : ∀ i, M i →ₗ[R] N i) :
     piTensorHomEquiv R M P (tprod R fun i => f i ∘ₗ g i) =
       piTensorHomEquiv R N P (tprod R f) ∘ₗ piTensorHomEquiv R M N (tprod R g) := by
@@ -188,9 +201,10 @@ theorem piTensorHomEquiv_tprod_comp_tprod (f : ∀ i, N i →ₗ[R] P i) (g : �
 
 end Comp
 
-/-- **The factorwise maps span the linear maps between the tensor products.** If for every `i`
-the linear maps `g i c`, `c : γ i`, span `Mᵢ →ₗ Nᵢ`, the index type is finite and every `Mᵢ` is
-finite projective, then the maps `⨂ᵢ g i (c i)`, `c : ∀ i, γ i`, span `⨂ᵢ Mᵢ →ₗ ⨂ᵢ Nᵢ`. -/
+/-- *The factorwise maps span the linear maps between the tensor products.* If for every $`i` the
+linear maps $`g(i, c)`, $`c : \gamma i`, span $`\operatorname{Hom}(M_i, N_i)`, the index type is
+finite and every $`M_i` is finite projective, then the maps $`\bigotimes_i g(i, c(i))`,
+$`c : \forall i,\ \gamma(i)`, span $`\operatorname{Hom}(\bigotimes_i M_i, \bigotimes_i N_i)`. -/
 theorem span_range_map_eq_top {γ : ι → Type*} {g : ∀ i, γ i → (M i →ₗ[R] N i)}
     (hg : ∀ i, Submodule.span R (Set.range (g i)) = ⊤) :
     Submodule.span R (Set.range fun c : ∀ i, γ i ↦ map fun i ↦ g i (c i)) = ⊤ := by

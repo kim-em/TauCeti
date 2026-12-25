@@ -6,27 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a pendant vertex to a matrix
 
 This file defines the matrix obtained from a square matrix over an additive group with one by
-adjoining one further index: the new diagonal entry is `2`, the two new entries in the row and
-column of a chosen index `i` are `-1`, and the other new entries are `0`. For an integer Cartan
+adjoining one further index: the new diagonal entry is $`2`, the two new entries in the row and
+column of a chosen index $`i` are $`-1`, and the other new entries are $`0`. For an integer Cartan
 matrix (or one over a ring of characteristic zero) this adjoins a pendant vertex, joined by a
-single edge to the vertex `i` of the diagram. The construction is independent of finite type and is
+single edge to the vertex $`i` of the diagram. The construction is independent of finite type and is
 used to assemble Cartan matrices of diagrams with a pendant vertex.
 
 ## Main definitions
 
-* `TauCeti.adjoinPendant`: adjoin a new vertex, indexed by `none`, to a chosen vertex of a matrix.
+* {forward}`TauCeti.adjoinPendant`: adjoin a new vertex, indexed by {name}`none`, to a chosen vertex
+  of a matrix.
 
 ## Main results
 
-* `TauCeti.adjoinPendant_submatrix_some`: deleting the new vertex recovers the original matrix.
-* `TauCeti.adjoinPendant_transpose`: adjoining a pendant vertex commutes with transposition.
-* `TauCeti.adjoinPendant_diag` and `TauCeti.adjoinPendant_apply_le_zero_of_ne`: adjoining a pendant
-  vertex preserves the diagonal and off-diagonal sign conditions of a generalized Cartan matrix.
+* {forward}`TauCeti.adjoinPendant_submatrix_some`: deleting the new vertex recovers the original
+  matrix.
+* {forward}`TauCeti.adjoinPendant_transpose`: adjoining a pendant vertex commutes with
+  transposition.
+* {forward}`TauCeti.adjoinPendant_diag` and {forward}`TauCeti.adjoinPendant_apply_le_zero_of_ne`:
+  adjoining a pendant vertex preserves the diagonal and off-diagonal sign conditions of a
+  generalized Cartan matrix.
 -/
 
 public section
@@ -37,11 +44,11 @@ namespace TauCeti
 
 variable {α R : Type*} [DecidableEq α] [AddGroupWithOne R] {M : Matrix α α R} {i : α}
 
-/-- **Adjoining a pendant vertex.** `TauCeti.adjoinPendant M i` extends `M` by one further index,
-written `none`, with diagonal entry `2`, entries `-1` against `i` in both directions, and entries
-`0` against every other index. For an integer Cartan matrix (or one over a ring of characteristic
-zero) its diagram is the diagram of `M` together with one further vertex joined to the vertex `i`
-by a single edge and to nothing else. -/
+/-- *Adjoining a pendant vertex.* {lean}`TauCeti.adjoinPendant M i` extends {lean}`M` by one further
+index, written {name}`none`, with diagonal entry $`2`, entries $`-1` against {lean}`i` in both
+directions, and entries $`0` against every other index. For an integer Cartan matrix (or one over a
+ring of characteristic zero) its diagram is the diagram of {lean}`M` together with one further
+vertex joined to the vertex {lean}`i` by a single edge and to nothing else. -/
 def adjoinPendant (M : Matrix α α R) (i : α) : Matrix (Option α) (Option α) R :=
   Matrix.of fun v w ↦
     match v, w with
@@ -54,11 +61,11 @@ def adjoinPendant (M : Matrix α α R) (i : α) : Matrix (Option α) (Option α)
 -- parenthesised form keeps these equations out of the exported definitional-equality check.
 @[simp] lemma adjoinPendant_none_none : adjoinPendant M i none none = 2 := (rfl)
 
-/-- The row of the new index is `-1` at `i` and `0` at every other index of `M`. -/
+/-- The row of the new index is $`-1` at {lean}`i` and $`0` at every other index of {lean}`M`. -/
 @[simp] lemma adjoinPendant_none_some (j : α) :
     adjoinPendant M i none (some j) = if j = i then -1 else 0 := (rfl)
 
-/-- The column of the new index is `-1` at `i` and `0` at every other index of `M`. -/
+/-- The column of the new index is $`-1` at {lean}`i` and $`0` at every other index of {lean}`M`. -/
 @[simp] lemma adjoinPendant_some_none (j : α) :
     adjoinPendant M i (some j) none = if j = i then -1 else 0 := (rfl)
 
@@ -70,12 +77,12 @@ def adjoinPendant (M : Matrix α α R) (i : α) : Matrix (Option α) (Option α)
 @[simp] lemma adjoinPendant_submatrix_some :
     (adjoinPendant M i).submatrix some some = M := (rfl)
 
-/-- The entries adjoined against `i` are symmetric, so transposing `TauCeti.adjoinPendant M i`
-transposes only `M`. -/
+/-- The entries adjoined against {lean}`i` are symmetric, so transposing
+{lean}`TauCeti.adjoinPendant M i` transposes only {lean}`M`. -/
 @[simp] lemma adjoinPendant_transpose : (adjoinPendant M i)ᵀ = adjoinPendant Mᵀ i := by
   ext (_ | v) (_ | w) <;> simp
 
-/-- Adjoining a pendant vertex keeps the diagonal entries equal to `2`, as a generalized Cartan
+/-- Adjoining a pendant vertex keeps the diagonal entries equal to $`2`, as a generalized Cartan
 matrix needs them. -/
 lemma adjoinPendant_diag (hM : ∀ j, M j j = 2) (v : Option α) : adjoinPendant M i v v = 2 := by
   cases v <;> simp [hM]

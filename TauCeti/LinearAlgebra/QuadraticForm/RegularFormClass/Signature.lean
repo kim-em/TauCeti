@@ -10,48 +10,54 @@ import TauCeti.Algebra.Group.Units.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Semiring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signature of regular quadratic forms over ordered fields
 
 The integer signature is the positive index minus the negative index of inertia. It descends to
 isometry classes over any ordered field, is additive under orthogonal sum, and is multiplicative
-under tensor product. It therefore defines a semiring homomorphism to `ℤ` and vanishes on the
-hyperbolic plane.
+under tensor product. It therefore defines a semiring homomorphism to $`\mathbb{Z}` and vanishes on
+the hyperbolic plane.
 
-Signature separates `⟨1, 1⟩` from `⟨-1, -1⟩` over every ordered field, although the two forms
-have the same rank and the same discriminant. Rank and discriminant therefore do not classify
-regular forms, even in rank two.
+Signature separates $`\langle1, 1\rangle` from $`\langle-1, -1\rangle` over every ordered field,
+although the two forms have the same rank and the same discriminant. Rank and discriminant therefore
+do not classify regular forms, even in rank two.
 
 Over an ordered real closed field, every positive coefficient is a square. Positive lines are
-therefore isometric to `⟨1⟩`, and negative lines to `⟨-1⟩`. These reductions are used to identify
-the Witt ring with `ℤ` by signature.
+therefore isometric to $`\langle1\rangle`, and negative lines to $`\langle-1\rangle`. These
+reductions are used to identify the Witt ring with $`\mathbb{Z}` by signature.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.sigPos` and `TauCeti.RegularFormClass.sigNeg`: the positive and
-  negative indices of inertia on regular-form classes, with natural-number scalar formulas
-  `TauCeti.RegularFormClass.sigPos_nsmul` and `TauCeti.RegularFormClass.sigNeg_nsmul`.
-* `TauCeti.RegularFormClass.signatureHom`: the integer signature as a semiring homomorphism.
-* `QuadraticForm.sigPos_formClass`, `QuadraticForm.sigNeg_formClass`, and
-  `TauCeti.signature_formClass`: compute the inertia indices and signature from a regular form.
-* `TauCeti.RegularFormClass.signature_mk_binary`: the signature of `⟨a, b⟩` is the sum of the
-  signs of `a` and `b`.
-* `TauCeti.RegularFormClass.mk_one_one_ne_mk_neg_one_neg_one`: the classes of `⟨1, 1⟩` and
-  `⟨-1, -1⟩` are distinct.
-* `TauCeti.RegularFormClass.mk_rankOne_eq_one_of_pos`: positive lines over real closed fields
-  are isometric to the unit line.
-* `TauCeti.RegularFormClass.mk_rankOne_eq_mk_neg_one_of_neg`: negative lines over real closed
-  fields are isometric to the negative unit line.
-* `TauCeti.RegularFormClass.eq_sigPos_nsmul_add_sigNeg_nsmul`: normal-form decomposition into
-  positive and negative unit lines over ordered real closed fields.
-* `TauCeti.RegularFormClass.discr_eq_sigNeg_nsmul` and
-  `QuadraticForm.discr_formClass_eq_sigNeg_nsmul`: the determinant-sign formula for the
+* {forward}`TauCeti.RegularFormClass.sigPos` and {forward}`TauCeti.RegularFormClass.sigNeg`: the
+  positive and negative indices of inertia on regular-form classes, with natural-number scalar
+  formulas {forward}`TauCeti.RegularFormClass.sigPos_nsmul` and
+  {forward}`TauCeti.RegularFormClass.sigNeg_nsmul`.
+* {forward}`TauCeti.RegularFormClass.signatureHom`: the integer signature as a semiring
+  homomorphism.
+* {forward}`QuadraticForm.sigPos_formClass`, {forward}`QuadraticForm.sigNeg_formClass`, and
+  {forward}`TauCeti.signature_formClass`: compute the inertia indices and signature from a regular
+  form.
+* {forward}`TauCeti.RegularFormClass.signature_mk_binary`: the signature of $`\langle a, b\rangle`
+  is the sum of the signs of $`a` and $`b`.
+* {forward}`TauCeti.RegularFormClass.mk_one_one_ne_mk_neg_one_neg_one`: the classes of
+  $`\langle1, 1\rangle` and $`\langle-1, -1\rangle` are distinct.
+* {forward}`TauCeti.RegularFormClass.mk_rankOne_eq_one_of_pos`: positive lines over real closed
+  fields are isometric to the unit line.
+* {forward}`TauCeti.RegularFormClass.mk_rankOne_eq_mk_neg_one_of_neg`: negative lines over real
+  closed fields are isometric to the negative unit line.
+* {forward}`TauCeti.RegularFormClass.eq_sigPos_nsmul_add_sigNeg_nsmul`: normal-form decomposition
+  into positive and negative unit lines over ordered real closed fields.
+* {forward}`TauCeti.RegularFormClass.discr_eq_sigNeg_nsmul` and
+  {forward}`QuadraticForm.discr_formClass_eq_sigNeg_nsmul`: the determinant-sign formula for the
   discriminant over ordered real closed fields.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter II, §3.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter II, §3.
 -/
 
 public section
@@ -188,8 +194,8 @@ theorem signature_add (x y : RegularFormClass K) :
 
 -- Not `@[simp]`: `nsmul_eq_mul` rewrites the left-hand side in the semiring
 -- `RegularFormClass K`, so this declaration would fail `simpNF`.
-/-- The positive index of inertia of the orthogonal sum of `n` copies of a class is `n` times its
-positive index. -/
+/-- The positive index of inertia of the orthogonal sum of {lean}`n` copies of a class is {lean}`n`
+times its positive index. -/
 theorem sigPos_nsmul (n : ℕ) (x : RegularFormClass K) :
     sigPos (n • x) = n * sigPos x := by
   induction n with
@@ -198,15 +204,15 @@ theorem sigPos_nsmul (n : ℕ) (x : RegularFormClass K) :
 
 -- Not `@[simp]`: `nsmul_eq_mul` rewrites the left-hand side in the semiring
 -- `RegularFormClass K`, so this declaration would fail `simpNF`.
-/-- The negative index of inertia of the orthogonal sum of `n` copies of a class is `n` times its
-negative index. -/
+/-- The negative index of inertia of the orthogonal sum of {lean}`n` copies of a class is {lean}`n`
+times its negative index. -/
 theorem sigNeg_nsmul (n : ℕ) (x : RegularFormClass K) :
     sigNeg (n • x) = n * sigNeg x := by
   induction n with
   | zero => rw [zero_nsmul, sigNeg_zero, zero_mul]
   | succ n ih => rw [succ_nsmul, sigNeg_add, ih, add_one_mul]
 
-/-- A line has positive index `1` when its coefficient is positive and `0` otherwise. -/
+/-- A line has positive index $`1` when its coefficient is positive and $`0` otherwise. -/
 @[simp 1100]
 theorem sigPos_mk_rankOne (a : Kˣ) :
     sigPos (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) =
@@ -216,7 +222,7 @@ theorem sigPos_mk_rankOne (a : Kˣ) :
   · simp [ha.not_gt]
   · simp [ha]
 
-/-- A line has negative index `1` when its coefficient is negative and `0` otherwise. -/
+/-- A line has negative index $`1` when its coefficient is negative and $`0` otherwise. -/
 @[simp 1100]
 theorem sigNeg_mk_rankOne (a : Kˣ) :
     sigNeg (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) =
@@ -226,7 +232,7 @@ theorem sigNeg_mk_rankOne (a : Kˣ) :
   · simp [ha]
   · simp [not_lt_of_gt ha]
 
-/-- A line has signature `1` or `-1`, according to the sign of its coefficient. -/
+/-- A line has signature $`1` or $`-1`, according to the sign of its coefficient. -/
 @[simp 1100]
 theorem signature_mk_rankOne (a : Kˣ) :
     signature (Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩) =
@@ -254,8 +260,9 @@ theorem signature_one : signature (1 : RegularFormClass K) = 1 := by
   rw [signature_eq_sigPos_sub_sigNeg, sigPos_one, sigNeg_one]
   norm_num
 
-/-- The signature of a binary form `⟨a, b⟩` is the sum of the signs of `a` and `b`. This takes
-priority over `signature_mk`, whose inertia indices the simplifier does not evaluate. -/
+/-- The signature of a binary form $`\langle a, b\rangle` is the sum of the signs of {lean}`a` and
+{lean}`b`. This takes priority over {name}`signature_mk`, whose inertia indices the simplifier does
+not evaluate. -/
 @[simp 1100]
 theorem signature_mk_binary (a b : Kˣ) :
     signature (Quotient.mk (regularFormSetoid K) ⟨2, ![a, b]⟩) =
@@ -263,9 +270,10 @@ theorem signature_mk_binary (a b : Kˣ) :
   rw [mk_succ_eq_mk_rankOne_add, signature_add]
   simp
 
-/-- Over an ordered field the binary classes `⟨1, 1⟩` and `⟨-1, -1⟩` are distinct, since their
-signatures are `2` and `-2`. Both have rank two, and both have trivial discriminant because
-`(-1) · (-1) = 1`, so rank and discriminant together do not determine a regular form. -/
+/-- Over an ordered field the binary classes $`\langle1, 1\rangle` and $`\langle-1, -1\rangle` are
+distinct, since their signatures are $`2` and $`-2`. Both have rank two, and both have trivial
+discriminant because $`(-1) \cdot (-1) = 1`, so rank and discriminant together do not determine a
+regular form. -/
 theorem mk_one_one_ne_mk_neg_one_neg_one :
     Quotient.mk (regularFormSetoid K) ⟨2, ![1, 1]⟩ ≠
       Quotient.mk (regularFormSetoid K) ⟨2, ![-1, -1]⟩ := by
@@ -332,12 +340,12 @@ noncomputable def signatureHom : RegularFormClass K →+* ℤ where
 @[simp]
 theorem signatureHom_apply (x : RegularFormClass K) : signatureHom x = signature x := (rfl)
 
-/-- The sum of `n` unit squares has signature `n`. -/
+/-- The sum of {lean}`n` unit squares has signature {lean}`n`. -/
 @[simp]
 theorem signature_natCast (n : ℕ) : signature (n : RegularFormClass K) = n :=
   map_natCast signatureHom n
 
-/-- The sum of `n` unit squares has signature `n`, for a numeral `n ≥ 2`. -/
+/-- The sum of {lean}`n` unit squares has signature {lean}`n`, for a numeral $`n \ge 2`. -/
 @[simp]
 theorem signature_ofNat (n : ℕ) [n.AtLeastTwo] :
     signature (ofNat(n) : RegularFormClass K) = ofNat(n) :=
@@ -345,7 +353,8 @@ theorem signature_ofNat (n : ℕ) [n.AtLeastTwo] :
 
 -- Not `@[simp]`: `nsmul_eq_mul` rewrites the left-hand side in the semiring
 -- `RegularFormClass K`, so this declaration would fail `simpNF`.
-/-- The signature of the orthogonal sum of `n` copies of a class is `n` times its signature. -/
+/-- The signature of the orthogonal sum of {lean}`n` copies of a class is {lean}`n` times its
+signature. -/
 theorem signature_nsmul (n : ℕ) (x : RegularFormClass K) :
     signature (n • x) = n • signature x :=
   map_nsmul signatureHom n x
@@ -359,7 +368,7 @@ theorem mk_rankOne_eq_one_of_pos {a : Kˣ} (ha : 0 < (a : K)) :
     rw [discr_mk, Fin.prod_univ_one, squareClass_eq_zero_iff, ← Units.isSquare_coe_iff]
     exact IsSquare.of_nonneg ha.le)
 
-/-- A negative line over a real closed field is isometric to the line with coefficient `-1`. -/
+/-- A negative line over a real closed field is isometric to the line with coefficient $`-1`. -/
 theorem mk_rankOne_eq_mk_neg_one_of_neg {a : Kˣ} (ha : (a : K) < 0) :
     Quotient.mk (regularFormSetoid K) ⟨1, fun _ => a⟩ =
       Quotient.mk (regularFormSetoid K) ⟨1, fun _ => (-1 : Kˣ)⟩ := by
@@ -369,8 +378,8 @@ theorem mk_rankOne_eq_mk_neg_one_of_neg {a : Kˣ} (ha : (a : K) < 0) :
     Quotient.mk (regularFormSetoid K) ⟨1, fun _ => (-1 : Kˣ)⟩ * x) h
   simpa only [mk_rankOne_mul_mk_rankOne, neg_mul, one_mul, neg_neg, mul_one] using hm
 
-/-- **Normal-form decomposition over an ordered real closed field.** Every regular-form class is
-the orthogonal sum of `sigPos x` positive unit lines and `sigNeg x` negative unit lines. -/
+/-- *Normal-form decomposition over an ordered real closed field.* Every regular-form class is the
+orthogonal sum of {lean}`sigPos x` positive unit lines and {lean}`sigNeg x` negative unit lines. -/
 theorem eq_sigPos_nsmul_add_sigNeg_nsmul (x : RegularFormClass K) :
     x = x.sigPos • (1 : RegularFormClass K) +
       x.sigNeg • Quotient.mk (regularFormSetoid K) ⟨1, fun _ => (-1 : Kˣ)⟩ := by
@@ -386,8 +395,8 @@ theorem eq_sigPos_nsmul_add_sigNeg_nsmul (x : RegularFormClass K) :
       conv_lhs => rw [ih, mk_rankOne_eq_one_of_pos ha]
       abel
 
-/-- **The determinant-sign formula over an ordered real closed field.** The discriminant of a
-regular-form class is `sigNeg x • [-1]`. -/
+/-- *The determinant-sign formula over an ordered real closed field.* The discriminant of a
+regular-form class is {lean}`x.sigNeg • squareClass (-1 : Kˣ)`. -/
 theorem discr_eq_sigNeg_nsmul (x : RegularFormClass K) :
     discr x = x.sigNeg • squareClass (-1 : Kˣ) := by
   conv_lhs => rw [eq_sigPos_nsmul_add_sigNeg_nsmul x]
@@ -403,8 +412,8 @@ namespace QuadraticForm
 variable {K M : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Invertible (2 : K)]
   [IsRealClosed K] [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 
-/-- **The determinant-sign formula.** Over an ordered real closed field, the discriminant of a
-regular quadratic form is `sigNeg Q • [-1]`. -/
+/-- *The determinant-sign formula.* Over an ordered real closed field, the discriminant of a
+regular quadratic form is {lean}`sigNeg Q • TauCeti.squareClass (-1 : Kˣ)`. -/
 theorem discr_formClass_eq_sigNeg_nsmul (Q : _root_.QuadraticForm K M) (hQ : Q.Nondegenerate) :
     TauCeti.RegularFormClass.discr (TauCeti.formClass Q hQ) =
       _root_.sigNeg Q • TauCeti.squareClass (-1 : Kˣ) := by
@@ -414,7 +423,7 @@ end QuadraticForm
 
 namespace TauCeti
 
-/-- **Worked example.** Over `ℚ` the binary forms `⟨1, 1⟩` and `⟨-1, -1⟩` have the same rank and
+/-- *Worked example.* Over `ℚ` the binary forms `⟨1, 1⟩` and `⟨-1, -1⟩` have the same rank and
 the same discriminant, the square class of `(-1) · (-1) = 1`, but they are not isometric: the
 first is positive definite and the second negative definite. -/
 example :

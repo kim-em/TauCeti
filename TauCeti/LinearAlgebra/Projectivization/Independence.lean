@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Projectivization.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of projective points under injective linear maps
 
-A family of points `[v i]` of a projective space is independent exactly when the vectors `v i`
+A family of points $`[v(i)]` of a projective space is independent exactly when the vectors $`v(i)`
 are linearly independent, whatever representatives are chosen
-(`Projectivization.independent_mk_iff`). Consequently an injective linear map `f` preserves
-and reflects independence of families of points (`Projectivization.independent_map_iff`): the
-image family `[f (v i)]` is independent exactly when `[v i]` is. For instance, the general linear
-group of a vector space preserves independence of points of its projective space.
+({forward}`Projectivization.independent_mk_iff`). Consequently an injective linear map $`f`
+preserves and reflects independence of families of points
+({forward}`Projectivization.independent_map_iff`): the image family $`[f(v(i))]` is independent
+exactly when $`[v(i)]` is. For instance, the general linear group of a vector space preserves
+independence of points of its projective space.
 -/
 
 public section
@@ -26,7 +30,7 @@ namespace Projectivization
 
 variable {ι K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- A family of points `[v i]` is independent exactly when the vectors `v i` are linearly
+/-- A family of points $`[v(i)]` is independent exactly when the vectors $`v(i)` are linearly
 independent. -/
 theorem independent_mk_iff {v : ι → V} (hv : ∀ i, v i ≠ 0) :
     Independent (fun i ↦ mk K (v i) (hv i)) ↔ LinearIndependent K v := by

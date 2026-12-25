@@ -7,51 +7,55 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Pfister.Clifford
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Clifford invariant on the Witt ring and the homomorphism `I² → Br(K)`
+# The Clifford invariant on the Witt ring and the homomorphism $`I^2 \to \operatorname{Br}(K)`
 
-Adding a hyperbolic plane does not change the Clifford invariant `c`, so `c` is a well-defined
-function on the Witt ring `W(K)`. It is not additive on `W(K)`. It is additive as soon as one
-summand lies in the square `I(K)²` of the fundamental ideal: the correction terms of Lam's
-comparison of `c` with the Hasse invariant cancel there. So `c` restricts to an additive map
-`I(K)² → Br(K)`, written additively. Its value on the two-fold Pfister class `⟨⟨a, b⟩⟩` is the
-quaternion class `[(a, b)]`. Its values are `2`-torsion, and it vanishes on `I(K)³`, because it
-vanishes on the three-fold Pfister classes, which additively generate `I(K)³`. It therefore
-descends to the quotient `I(K)²/I(K)³`.
+Adding a hyperbolic plane does not change the Clifford invariant $`c`, so $`c` is a well-defined
+function on the Witt ring $`W(K)`. It is not additive on $`W(K)`. It is additive as soon as one
+summand lies in the square $`I(K)^2` of the fundamental ideal: the correction terms of Lam's
+comparison of $`c` with the Hasse invariant cancel there. So $`c` restricts to an additive map
+$`I(K)^2 \to \operatorname{Br}(K)`, written additively. Its value on the two-fold Pfister class
+$`\langle\langle a, b\rangle\rangle` is the quaternion class $`[(a, b)]`. Its values are
+$`2`-torsion, and it vanishes on $`I(K)^3`, because it vanishes on the three-fold Pfister classes,
+which additively generate $`I(K)^3`. It therefore descends to the quotient $`I(K)^2/I(K)^3`.
 
-The quotient `I(K)²/I(K)³` is formed in the additive group of `I(K)²`, with `I(K)³` viewed as
-the subgroup `TauCeti.fundamentalI3InI2`.
+The quotient $`I(K)^2/I(K)^3` is formed in the additive group of $`I(K)^2`, with $`I(K)^3` viewed as
+the subgroup {forward}`TauCeti.fundamentalI3InI2`.
 
 ## Main definitions
 
-* `TauCeti.WittRing.cliffordInvariant`: the Clifford invariant of a Witt class.
-* `TauCeti.cliffordHomI2`: the additive map `I(K)² → Br(K)` given by the Clifford invariant.
-* `TauCeti.fundamentalI3InI2`: `I(K)³` as a subgroup of `I(K)²`.
-* `TauCeti.cliffordHomI2Bar`: the induced map `I(K)²/I(K)³ → Br(K)`.
+* {forward}`TauCeti.WittRing.cliffordInvariant`: the Clifford invariant of a Witt class.
+* {forward}`TauCeti.cliffordHomI2`: the additive map $`I(K)^2 \to \operatorname{Br}(K)` given by the
+  Clifford invariant.
+* {forward}`TauCeti.fundamentalI3InI2`: $`I(K)^3` as a subgroup of $`I(K)^2`.
+* {forward}`TauCeti.cliffordHomI2Bar`: the induced map $`I(K)^2/I(K)^3 \to \operatorname{Br}(K)`.
 
 ## Main results
 
-* `TauCeti.WittRing.cliffordInvariant_wittClass`: `c` of the Witt class of a form is `c` of
-  the form.
-* `TauCeti.WittRing.cliffordInvariant_add_of_mem_fundamentalIdeal_sq`: `c(x + y) = c(x) · c(y)`
-  when `x ∈ I(K)²`.
-* `TauCeti.WittRing.cliffordInvariant_eq_one_of_mem_fundamentalIdeal_cube`: `c` is trivial on
-  `I(K)³`.
-* `TauCeti.WittRing.cliffordInvariant_natCast` and `TauCeti.WittRing.cliffordInvariant_intCast`:
-  the value of `c` on natural-number casts and its eightfold periodicity on integer casts
-  (`8 ∈ I(K)³`).
-* `TauCeti.WittRing.cliffordInvariant_two_add_one_ne` and
-  `TauCeti.WittRing.not_forall_cliffordInvariant_add_eq_mul`: over any semireal field, `c` is not
-  additive on `W(K)` (`c(2 + 1) ≠ c(2) · c(1)`).
-* `TauCeti.cliffordHomI2_pfisterClass`: `c⟨⟨a, b⟩⟩ = [(a, b)]`.
-* `TauCeti.cliffordHomI2_two_torsion`: the values of `c` on `I(K)²` are `2`-torsion.
-* `TauCeti.cliffordHomI2Bar_mk`: the induced map on `I(K)²/I(K)³` computes `c` on
+* {forward}`TauCeti.WittRing.cliffordInvariant_wittClass`: $`c` of the Witt class of a form is $`c`
+  of the form.
+* {forward}`TauCeti.WittRing.cliffordInvariant_add_of_mem_fundamentalIdeal_sq`:
+  $`c(x + y) = c(x) \cdot c(y)` when $`x \in I(K)^2`.
+* {forward}`TauCeti.WittRing.cliffordInvariant_eq_one_of_mem_fundamentalIdeal_cube`: $`c` is trivial
+  on $`I(K)^3`.
+* {forward}`TauCeti.WittRing.cliffordInvariant_natCast` and
+  {forward}`TauCeti.WittRing.cliffordInvariant_intCast`: the value of $`c` on natural-number casts
+  and its eightfold periodicity on integer casts ($`8 \in I(K)^3`).
+* {forward}`TauCeti.WittRing.cliffordInvariant_two_add_one_ne` and
+  {forward}`TauCeti.WittRing.not_forall_cliffordInvariant_add_eq_mul`: over any semireal field, $`c`
+  is not additive on $`W(K)` ($`c(2 + 1) \ne c(2) \cdot c(1)`).
+* {forward}`TauCeti.cliffordHomI2_pfisterClass`: $`c\langle\langle a, b\rangle\rangle = [(a, b)]`.
+* {forward}`TauCeti.cliffordHomI2_two_torsion`: the values of $`c` on $`I(K)^2` are $`2`-torsion.
+* {forward}`TauCeti.cliffordHomI2Bar_mk`: the induced map on $`I(K)^2/I(K)^3` computes $`c` on
   representatives.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter V, §3, especially
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter V, §3, especially
   Theorem 3.4 and Theorem 3.20.
 -/
 
@@ -67,9 +71,9 @@ variable {K : Type u} [Field K] [Invertible (2 : K)]
 
 namespace WittRing
 
-/-- **The Clifford invariant of a Witt class**: the Clifford invariant of any form representing
+/-- *The Clifford invariant of a Witt class*: the Clifford invariant of any form representing
 it. This is well defined because adding a hyperbolic plane does not change the Clifford invariant;
-see `TauCeti.WittRing.cliffordInvariant_wittClass`. -/
+see {forward}`TauCeti.WittRing.cliffordInvariant_wittClass`. -/
 noncomputable def cliffordInvariant (x : WittRing K) : BrauerGroup K :=
   RegularFormClass.cliffordInvariant (Function.surjInv wittClass_surjective x)
 
@@ -88,13 +92,13 @@ theorem cliffordInvariant_zero : cliffordInvariant (0 : WittRing K) = 1 := by
   rw [← map_zero (wittClass (K := K)), cliffordInvariant_wittClass,
     RegularFormClass.cliffordInvariant_zero]
 
-/-- The unit Witt class `⟨1⟩` has trivial Clifford invariant. -/
+/-- The unit Witt class $`\langle1\rangle` has trivial Clifford invariant. -/
 @[simp]
 theorem cliffordInvariant_one : cliffordInvariant (1 : WittRing K) = 1 := by
   rw [← map_one (wittClass (K := K)), cliffordInvariant_wittClass,
     RegularFormClass.cliffordInvariant_one]
 
-/-- The Clifford invariant of a Witt class is `2`-torsion. -/
+/-- The Clifford invariant of a Witt class is $`2`-torsion. -/
 @[simp]
 theorem cliffordInvariant_sq (x : WittRing K) : cliffordInvariant x ^ 2 = 1 := by
   obtain ⟨q, rfl⟩ := wittClass_surjective x
@@ -109,8 +113,8 @@ theorem cliffordInvariant_mem_quaternionSubgroup (x : WittRing K) :
   rw [cliffordInvariant_wittClass]
   exact RegularFormClass.cliffordInvariant_mem_quaternionSubgroup q
 
-/-- **Additivity of the Clifford invariant on `I(K)²`**: `c(x + y) = c(x) · c(y)` when `x` lies
-in the square of the fundamental ideal, for every Witt class `y`. -/
+/-- *Additivity of the Clifford invariant on $`I(K)^2`*: $`c(x + y) = c(x) \cdot c(y)` when
+{lean}`x` lies in the square of the fundamental ideal, for every Witt class {lean}`y`. -/
 theorem cliffordInvariant_add_of_mem_fundamentalIdeal_sq {x : WittRing K}
     (hx : x ∈ fundamentalIdeal K ^ 2) (y : WittRing K) :
     cliffordInvariant (x + y) = cliffordInvariant x * cliffordInvariant y := by
@@ -121,14 +125,15 @@ theorem cliffordInvariant_add_of_mem_fundamentalIdeal_sq {x : WittRing K}
     cliffordInvariant_wittClass,
     RegularFormClass.cliffordInvariant_add_of_signedDiscr_eq_zero he hd]
 
-/-- The Clifford invariant of the two-fold Pfister class `⟨⟨a, b⟩⟩` is `[(a, b)]`. -/
+/-- The Clifford invariant of the two-fold Pfister class $`\langle\langle a, b\rangle\rangle` is
+$`[(a, b)]`. -/
 theorem cliffordInvariant_pfisterClass_two (a b : Kˣ) :
     cliffordInvariant (pfisterClass ![a, b]) = BrauerGroup.quaternionClass a b := by
   rw [← wittClass_pfisterFormClass, cliffordInvariant_wittClass,
     RegularFormClass.cliffordInvariant_pfisterFormClass_two]
 
-/-- **The Clifford invariant is trivial on `I(K)³`**, because it is trivial on the three-fold
-Pfister classes, which additively generate `I(K)³`. -/
+/-- *The Clifford invariant is trivial on $`I(K)^3`*, because it is trivial on the three-fold
+Pfister classes, which additively generate $`I(K)^3`. -/
 theorem cliffordInvariant_eq_one_of_mem_fundamentalIdeal_cube {x : WittRing K}
     (hx : x ∈ fundamentalIdeal K ^ 3) : cliffordInvariant x = 1 := by
   have hsq {y : WittRing K} (hy : y ∈ AddSubgroup.closure (Set.range (pfisterClass (n := 3)))) :
@@ -151,8 +156,8 @@ theorem cliffordInvariant_eq_one_of_mem_fundamentalIdeal_cube {x : WittRing K}
     have h := cliffordInvariant_add_of_mem_fundamentalIdeal_sq (hsq hy) (-y)
     rwa [add_neg_cancel, cliffordInvariant_zero, hy1, one_mul, eq_comm] at h
 
-/-- The Clifford invariant of the natural-number multiple `(n : WittRing K)` of `⟨1⟩` is
-`[(-1, -1)]^C(n + 1, 4)`. -/
+/-- The Clifford invariant of the natural-number multiple {lean}`(n : WittRing K)` of
+$`\langle1\rangle` is $`[(-1, -1)]^C(n + 1, 4)`. -/
 @[simp]
 theorem cliffordInvariant_natCast (n : ℕ) :
     cliffordInvariant (n : WittRing K) =
@@ -160,16 +165,17 @@ theorem cliffordInvariant_natCast (n : ℕ) :
   rw [← map_natCast wittClass, cliffordInvariant_wittClass,
     RegularFormClass.cliffordInvariant_natCast]
 
-/-- The Clifford invariant of the numeral `(ofNat(n) : WittRing K)` (`n ≥ 2`) is
-`[(-1, -1)]^C(n + 1, 4)`. -/
+/-- The Clifford invariant of the numeral {lean}`(ofNat(n) : WittRing K)` ($`n \ge 2`) is
+$`[(-1, -1)]^C(n + 1, 4)`. -/
 @[simp]
 theorem cliffordInvariant_ofNat (n : ℕ) [n.AtLeastTwo] :
     cliffordInvariant (ofNat(n) : WittRing K) =
       BrauerGroup.quaternionClass (-1 : Kˣ) (-1) ^ ((ofNat(n) : ℕ) + 1).choose 4 :=
   cliffordInvariant_natCast n
 
-/-- **Eightfold periodicity along integer multiples of `⟨1⟩`**: adding `8k` copies of `⟨1⟩` in the
-Witt ring does not change the Clifford invariant, because `8 ∈ I(K)³`. -/
+/-- *Eightfold periodicity along integer multiples of $`\langle1\rangle`*: adding $`8k` copies of
+$`\langle1\rangle` in the Witt ring does not change the Clifford invariant, because $`8 \in I(K)^3`.
+-/
 theorem cliffordInvariant_add_eight_mul_intCast (x : WittRing K) (k : ℤ) :
     cliffordInvariant (x + ((8 * k : ℤ) : WittRing K)) = cliffordInvariant x := by
   have hcube : ((8 * k : ℤ) : WittRing K) ∈ fundamentalIdeal K ^ 3 := by
@@ -180,8 +186,8 @@ theorem cliffordInvariant_add_eight_mul_intCast (x : WittRing K) (k : ℤ) :
   rw [add_comm, cliffordInvariant_add_of_mem_fundamentalIdeal_sq hsq,
     cliffordInvariant_eq_one_of_mem_fundamentalIdeal_cube hcube, one_mul]
 
-/-- The Clifford invariant of any integer cast `(m : WittRing K)` depends only on `m mod 8` and is
-given by `[(-1, -1)]^C((m % 8) + 1, 4)`. -/
+/-- The Clifford invariant of any integer cast {lean}`(m : WittRing K)` depends only on $`m \bmod 8`
+and is given by $`[(-1, -1)]^{C((m \bmod 8) + 1, 4)}`. -/
 theorem cliffordInvariant_intCast (m : ℤ) :
     cliffordInvariant (m : WittRing K) =
       BrauerGroup.quaternionClass (-1 : Kˣ) (-1) ^ ((m % 8).toNat + 1).choose 4 := by
@@ -196,9 +202,9 @@ section Semireal
 
 variable [IsSemireal K]
 
-/-- **Failure of additivity outside `I(K)²`**: over any semireal field, on `2 = ⟨1, 1⟩` and
-`1 = ⟨1⟩` in `W(K)` (neither of which lies in `I(K)²`), `c(2 + 1) = c(3) = [(-1, -1)]`, whereas
-`c(2) · c(1) = 1`. -/
+/-- *Failure of additivity outside $`I(K)^2`*: over any semireal field, on $`2 = \langle1, 1\rangle`
+and $`1 = \langle1\rangle` in $`W(K)` (neither of which lies in $`I(K)^2`),
+$`c(2 + 1) = c(3) = [(-1, -1)]`, whereas $`c(2) \cdot c(1) = 1`. -/
 theorem cliffordInvariant_two_add_one_ne :
     cliffordInvariant ((2 : WittRing K) + 1) ≠
       cliffordInvariant (2 : WittRing K) * cliffordInvariant (1 : WittRing K) := by
@@ -206,8 +212,8 @@ theorem cliffordInvariant_two_add_one_ne :
   rw [h3]
   simp [BrauerGroup.quaternionClass_neg_one_neg_one_ne_one]
 
-/-- The Clifford invariant is not a homomorphism from the additive group of `W(K)` to
-`BrauerGroup K` over any semireal field. -/
+/-- The Clifford invariant is not a homomorphism from the additive group of $`W(K)` to
+{lean}`BrauerGroup K` over any semireal field. -/
 theorem not_forall_cliffordInvariant_add_eq_mul :
     ¬∀ x y : WittRing K, cliffordInvariant (x + y) = cliffordInvariant x * cliffordInvariant y :=
   fun h => cliffordInvariant_two_add_one_ne (h 2 1)
@@ -216,13 +222,13 @@ end Semireal
 
 end WittRing
 
-/-! ### The homomorphism `I(K)² → Br(K)` -/
+/-! ### The homomorphism $`I(K)^2 \to \operatorname{Br}(K)` -/
 
-/-- **The Clifford homomorphism on `I(K)²`**: the Clifford invariant, as an additive map from
-the square of the fundamental ideal to the Brauer group written additively. It is additive by
-`TauCeti.WittRing.cliffordInvariant_add_of_mem_fundamentalIdeal_sq`, its values are `2`-torsion
-by `TauCeti.cliffordHomI2_two_torsion`, and it vanishes on `I(K)³` by
-`TauCeti.cliffordHomI2_eq_zero`. -/
+/-- *The Clifford homomorphism on $`I(K)^2`*: the Clifford invariant, as an additive map from the
+square of the fundamental ideal to the Brauer group written additively. It is additive by
+{name}`TauCeti.WittRing.cliffordInvariant_add_of_mem_fundamentalIdeal_sq`, its values are
+$`2`-torsion by {forward}`TauCeti.cliffordHomI2_two_torsion`, and it vanishes on $`I(K)^3` by
+{forward}`TauCeti.cliffordHomI2_eq_zero`. -/
 noncomputable def cliffordHomI2 : ↥(fundamentalIdeal K ^ 2) →+ Additive (BrauerGroup K) where
   toFun x := Additive.ofMul (WittRing.cliffordInvariant (x : WittRing K))
   map_zero' := by rw [ZeroMemClass.coe_zero, WittRing.cliffordInvariant_zero, ofMul_one]
@@ -230,49 +236,50 @@ noncomputable def cliffordHomI2 : ↥(fundamentalIdeal K ^ 2) →+ Additive (Bra
     rw [AddMemClass.coe_add, WittRing.cliffordInvariant_add_of_mem_fundamentalIdeal_sq x.property,
       ofMul_mul]
 
-/-- `cliffordHomI2` evaluates the Clifford invariant. -/
+/-- {name}`cliffordHomI2` evaluates the Clifford invariant. -/
 @[simp]
 theorem cliffordHomI2_apply (x : ↥(fundamentalIdeal K ^ 2)) :
     cliffordHomI2 x = Additive.ofMul (WittRing.cliffordInvariant (x : WittRing K)) :=
   (rfl)
 
-/-- `cliffordHomI2` sends the two-fold Pfister class `⟨⟨a, b⟩⟩` to the quaternion class
-`[(a, b)]`. -/
+/-- {name}`cliffordHomI2` sends the two-fold Pfister class $`\langle\langle a, b\rangle\rangle` to
+the quaternion class $`[(a, b)]`. -/
 theorem cliffordHomI2_pfisterClass (a b : Kˣ) :
     cliffordHomI2 ⟨pfisterClass ![a, b], pfisterClass_mem_fundamentalIdeal_pow _⟩ =
       Additive.ofMul (BrauerGroup.quaternionClass a b) := by
   rw [cliffordHomI2_apply, WittRing.cliffordInvariant_pfisterClass_two]
 
-/-- The values of `cliffordHomI2` are `2`-torsion in the Brauer group. -/
+/-- The values of {name}`cliffordHomI2` are $`2`-torsion in the Brauer group. -/
 theorem cliffordHomI2_two_torsion (x : ↥(fundamentalIdeal K ^ 2)) : 2 • cliffordHomI2 x = 0 := by
   rw [cliffordHomI2_apply, ← ofMul_pow, WittRing.cliffordInvariant_sq, ofMul_one]
 
-/-- `cliffordHomI2` vanishes on `I(K)³`. -/
+/-- {name}`cliffordHomI2` vanishes on $`I(K)^3`. -/
 theorem cliffordHomI2_eq_zero {x : ↥(fundamentalIdeal K ^ 2)}
     (hx : (x : WittRing K) ∈ fundamentalIdeal K ^ 3) : cliffordHomI2 x = 0 := by
   rw [cliffordHomI2_apply, WittRing.cliffordInvariant_eq_one_of_mem_fundamentalIdeal_cube hx,
     ofMul_one]
 
-/-! ### The quotient `I(K)²/I(K)³` -/
+/-! ### The quotient $`I(K)^2/I(K)^3` -/
 
 variable (K) in
-/-- `I(K)³`, viewed as an additive subgroup of `I(K)²`. -/
+/-- $`I(K)^3`, viewed as an additive subgroup of $`I(K)^2`. -/
 noncomputable def fundamentalI3InI2 : AddSubgroup ↥(fundamentalIdeal K ^ 2) :=
   (fundamentalIdeal K ^ 3).toAddSubgroup.comap (fundamentalIdeal K ^ 2).subtype.toAddMonoidHom
 
-/-- An element of `I(K)²` lies in `fundamentalI3InI2 K` exactly when it lies in `I(K)³`. -/
+/-- An element of $`I(K)^2` lies in {lean}`fundamentalI3InI2 K` exactly when it lies in $`I(K)^3`.
+-/
 @[simp]
 theorem mem_fundamentalI3InI2 {x : ↥(fundamentalIdeal K ^ 2)} :
     x ∈ fundamentalI3InI2 K ↔ (x : WittRing K) ∈ fundamentalIdeal K ^ 3 :=
   Iff.rfl
 
-/-- **The Clifford homomorphism on `I(K)²/I(K)³`**: `cliffordHomI2` descends to the quotient,
-because it vanishes on `I(K)³`. -/
+/-- *The Clifford homomorphism on $`I(K)^2/I(K)^3`*: {name}`cliffordHomI2` descends to the quotient,
+because it vanishes on $`I(K)^3`. -/
 noncomputable def cliffordHomI2Bar :
     ↥(fundamentalIdeal K ^ 2) ⧸ fundamentalI3InI2 K →+ Additive (BrauerGroup K) :=
   QuotientAddGroup.lift _ cliffordHomI2 fun _ hx => cliffordHomI2_eq_zero hx
 
-/-- `cliffordHomI2Bar` computes the Clifford invariant of a representative. -/
+/-- {name}`cliffordHomI2Bar` computes the Clifford invariant of a representative. -/
 @[simp]
 theorem cliffordHomI2Bar_mk (x : ↥(fundamentalIdeal K ^ 2)) :
     cliffordHomI2Bar (x : ↥(fundamentalIdeal K ^ 2) ⧸ fundamentalI3InI2 K) = cliffordHomI2 x :=

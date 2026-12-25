@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 import TauCeti.FieldTheory.IsCi.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar representation and isotropy over algebraically closed fields
 
@@ -19,10 +21,10 @@ nondegenerate form, a scalar is represented exactly when it is zero or its space
 dimension. These results apply in every characteristic and justify omitting complex places from
 local-to-global scalar-representation predicates.
 
-In characteristic different from two, classification and isotropy hold more generally over
-separably closed fields (`TauCeti.LinearAlgebra.QuadraticForm.SepClosed`); in characteristic two,
-isotropy in dimension two genuinely requires algebraic rather than separable closedness, since
-`X² + t Y²` is anisotropic over the separable closure of `𝔽₂(t)`.
+In characteristic different from two, classification and isotropy hold more generally over separably
+closed fields ({module -checked}`TauCeti.LinearAlgebra.QuadraticForm.SepClosed`); in characteristic
+two, isotropy in dimension two genuinely requires algebraic rather than separable closedness, since
+$`X^2 + t Y^2` is anisotropic over the separable closure of $`\mathbb{F}_2(t)`.
 -/
 
 public section

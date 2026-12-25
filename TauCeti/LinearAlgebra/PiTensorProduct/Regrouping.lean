@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Assoc
 public import TauCeti.LinearAlgebra.PiTensorProduct.SlotSum
 import TauCeti.LinearAlgebra.Multilinear.Span
 
+set_option doc.verso true
+
 /-!
 # Regrouping tensor differentials
 
@@ -22,8 +24,8 @@ induction, and hence of the multiplicative transfer.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1.
 -/
 
 public section

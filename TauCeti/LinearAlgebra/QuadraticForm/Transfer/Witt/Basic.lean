@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Class.Frobenius
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scharlau transfer on Witt rings
@@ -19,28 +22,29 @@ where the source is regarded as a module by scalar extension.
 Unlike scalar extension, Scharlau transfer is not generally multiplicative. It is therefore
 packaged as an additive homomorphism, with the projection formula recording its module-linearity.
 
-Throughout, the Witt ring of an extension field is formed with respect to the invertibility of `2`
-supplied by `TauCeti.invertibleTwoOfBaseField`.
+Throughout, the Witt ring of an extension field is formed with respect to the invertibility of $`2`
+supplied by {forward}`TauCeti.invertibleTwoOfBaseField`.
 
 ## Main definitions
 
-* `TauCeti.WittRing.scharlauTransfer`: Scharlau transfer as an additive homomorphism on Witt
-  rings.
-* `TauCeti.WittRing.traceTransfer`: transfer along the algebra trace of a finite separable
+* {forward}`TauCeti.WittRing.scharlauTransfer`: Scharlau transfer as an additive homomorphism on
+  Witt rings.
+* {forward}`TauCeti.WittRing.traceTransfer`: transfer along the algebra trace of a finite separable
   extension.
 
 ## Main results
 
-* `TauCeti.WittRing.scharlauTransfer_wittClass`: the descended map agrees with form transfer.
-* `TauCeti.WittRing.scharlauTransfer_baseChange_mul`: the projection formula on Witt rings.
-* `TauCeti.WittRing.scharlauTransfer_comp`: transfers compose in a tower of extensions.
-* `TauCeti.WittRing.traceTransfer_eq_scharlauTransfer`: trace transfer is Scharlau transfer along
-  the algebra trace.
+* {forward}`TauCeti.WittRing.scharlauTransfer_wittClass`: the descended map agrees with form
+  transfer.
+* {forward}`TauCeti.WittRing.scharlauTransfer_baseChange_mul`: the projection formula on Witt rings.
+* {forward}`TauCeti.WittRing.scharlauTransfer_comp`: transfers compose in a tower of extensions.
+* {forward}`TauCeti.WittRing.traceTransfer_eq_scharlauTransfer`: trace transfer is Scharlau transfer
+  along the algebra trace.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms* (1985), Chapter 2, §5.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter VII, §1.
+* W. Scharlau, _Quadratic and Hermitian Forms_ (1985), Chapter 2, §5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter VII, §1.
 -/
 
 public section
@@ -56,12 +60,12 @@ universe u v w
 variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L] [Invertible (2 : K)]
 
-/-- Invertibility of `2` in an extension field, induced from the base field. Every Witt ring in
+/-- Invertibility of $`2` in an extension field, induced from the base field. Every Witt ring in
 this module is formed with respect to this instance.
 
-The inverse is taken in the extension rather than transported along `algebraMap K L`, so that the
-resulting instance does not mention the base field: the tower law compares the instances obtained
-over `K` and over an intermediate field. -/
+The inverse is taken in the extension rather than transported along {lean}`algebraMap K L`, so that
+the resulting instance does not mention the base field: the tower law compares the instances
+obtained over {lean}`K` and over an intermediate field. -/
 @[expose, instance_reducible]
 def invertibleTwoOfBaseField (K : Type*) (L : Type*) [Field K] [Field L] [Algebra K L]
     [Invertible (2 : K)] : Invertible (2 : L) :=
@@ -142,8 +146,8 @@ private def WittRing.scharlauTransferDescentData (s : L →ₗ[K] K) (hs : s ≠
       apply WittGrothendieckRing.scharlauTransfer_mem_hyperbolicIdeal s hs
       exact WittRing.mk_eq_zero_iff_mem.mp hx⟩
 
-/-- **Scharlau transfer on Witt rings.** Transfer along a nonzero `K`-linear functional
-`s : L → K` descends to an additive homomorphism from `W(L)` to `W(K)`. -/
+/-- *Scharlau transfer on Witt rings.* Transfer along a nonzero {lean}`K`-linear functional
+$`s : L \to K` descends to an additive homomorphism from $`W(L)` to $`W(K)`. -/
 def WittRing.scharlauTransfer (s : L →ₗ[K] K) (hs : s ≠ 0) :
     letI : Invertible (2 : L) := invertibleTwoOfBaseField K L
     WittRing L →+ WittRing K :=
@@ -180,7 +184,7 @@ theorem WittRing.scharlauTransfer_wittClass (s : L →ₗ[K] K) (hs : s ≠ 0)
   rw [wittClass_apply, wittClass_apply, WittRing.scharlauTransfer_mk,
     WittGrothendieckRing.scharlauTransfer_toWittGrothendieck]
 
-/-- **Projection formula for Scharlau transfer on Witt rings.** Multiplication by a class from
+/-- *Projection formula for Scharlau transfer on Witt rings.* Multiplication by a class from
 the base field may be moved across transfer after scalar extension. -/
 @[simp]
 theorem WittRing.scharlauTransfer_baseChange_mul (s : L →ₗ[K] K) (hs : s ≠ 0)
@@ -199,8 +203,8 @@ theorem WittRing.scharlauTransfer_baseChange_mul (s : L →ₗ[K] K) (hs : s ≠
     map_mul, mul_comm]
   rw [WittRing.scharlauTransfer_wittClass]
 
-/-- Scharlau transfer bundled as a linear map over `W(K)`, with the `W(K)`-module structure on
-`W(L)` induced by scalar extension. -/
+/-- Scharlau transfer bundled as a linear map over $`W(K)`, with the $`W(K)`-module structure on
+$`W(L)` induced by scalar extension. -/
 def WittRing.scharlauTransferLinear (s : L →ₗ[K] K) (hs : s ≠ 0) :
     letI : Invertible (2 : L) := invertibleTwoOfBaseField K L
     letI : Module (WittRing K) (WittRing L) :=
