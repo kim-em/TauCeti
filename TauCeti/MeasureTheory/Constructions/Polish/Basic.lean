@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.Sigma
 
+set_option doc.verso true
+
 /-!
 # Standard Borel constructions
 

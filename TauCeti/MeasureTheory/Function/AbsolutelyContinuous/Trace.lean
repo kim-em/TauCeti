@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import TauCeti.Analysis.ConstantSpeed
 
+set_option doc.verso true
+
 /-!
 # Null traces of absolutely continuous curves
 

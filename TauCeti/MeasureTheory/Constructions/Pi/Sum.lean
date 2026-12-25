@@ -7,25 +7,30 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product measures and splittings of the coordinates
 
-A bijection `e : ι ⊕ ι' ≃ κ` splits the coordinates of `A^κ` into two groups. Joining a vector
-indexed by `ι` and one indexed by `ι'` along `e` is the map
-`(x, y) ↦ Sum.elim x y ∘ e.symm`. It is the composite of the measurable equivalences
-`(MeasurableEquiv.sumPiEquivProdPi _).symm`, the case of `κ = ι ⊕ ι'`, and
-`MeasurableEquiv.arrowCongr' e (.refl A)`, the reindexing along `e`
-(`MeasurableEquiv.coe_sumPiEquivProdPi_symm_trans_arrowCongr'`). It carries the product of the
-product measures of the two groups to the product measure of `A^κ`
-(`MeasureTheory.measurePreserving_sumElim_comp_symm`, in
-`TauCeti.MeasureTheory.Constructions.Pi`).
+A bijection $`e : \iota \oplus \iota' \simeq \kappa` splits the coordinates of $`A^{\kappa}` into
+two groups. Joining a vector indexed by $`\iota` and one indexed by $`\iota'` along $`e` is the map
+$`(x, y) \mapsto \operatorname{Sum.elim}(x, y) \circ e^{-1}`. It is the composite of the measurable
+equivalences given by the inverse of {name}`MeasurableEquiv.sumPiEquivProdPi`, the case of
+$`\kappa = \iota \oplus \iota'`, and by {name}`MeasurableEquiv.arrowCongr'` applied to $`e` and the
+identity of $`A`, the reindexing along $`e`
+({forward}`MeasurableEquiv.coe_sumPiEquivProdPi_symm_trans_arrowCongr'`). It carries the product of
+the product measures of the two groups to the product measure of $`A^{\kappa}`
+({name (scope := "TauCeti.MeasureTheory.Constructions.Pi")}`MeasureTheory.measurePreserving_sumElim_comp_symm`,
+in {module -checked}`TauCeti.MeasureTheory.Constructions.Pi`).
 -/
 
 public section
 
 /-- The composite of the measurable equivalences that join two groups of coordinates and reindex
-them along `e : ι ⊕ ι' ≃ κ` is the map `(x, y) ↦ Sum.elim x y ∘ e.symm`. -/
+them along $`e : \iota \oplus \iota' \simeq \kappa` is the map
+{lean}`fun ((x, y) : (ι → A) × (ι' → A)) ↦ Sum.elim x y ∘ e.symm`. -/
 theorem MeasurableEquiv.coe_sumPiEquivProdPi_symm_trans_arrowCongr' {ι ι' κ A : Type*}
     [MeasurableSpace A] (e : ι ⊕ ι' ≃ κ) :
     ⇑((sumPiEquivProdPi fun _ : ι ⊕ ι' ↦ A).symm.trans (arrowCongr' e (.refl A))) =

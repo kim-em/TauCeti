@@ -11,37 +11,41 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 -- `Mathlib.MeasureTheory.Constructions.BorelSpace.Metric` is imported privately: it supplies only
 -- the measurability of balls inside the proofs.
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vitali covering estimates
 
-Mathlib's `Vitali.exists_disjoint_subfamily_covering_enlargement_ball` extracts, from a family of
-balls of bounded radii, a disjoint subfamily whose enlargements cover every ball of the family.
-This file records the integral estimate that the extraction is usually applied for: if the
-integral of `G` over each enlarged ball `B(x, 4 r x)` is controlled by the integral of `F` over
-`B(x, r x)`, and all the balls `B(x, r x)` lie in a set `S`, then the integral of `G` over a
-measurable set containing every centre is controlled by the integral of `F` over `S`.
-Stopping-time arguments, such as the proof of Gehring's lemma, use it in place of a
-Calderón–Zygmund decomposition.
+Mathlib's {name}`Vitali.exists_disjoint_subfamily_covering_enlargement_ball` extracts, from a family
+of balls of bounded radii, a disjoint subfamily whose enlargements cover every ball of the family.
+This file records the integral estimate that the extraction is usually applied for: if the integral
+of $`G` over each enlarged ball $`B(x, 4 r(x))` is controlled by the integral of $`F` over
+$`B(x, r(x))`, and all the balls $`B(x, r(x))` lie in a set $`S`, then the integral of $`G` over a
+measurable set containing every centre is controlled by the integral of $`F` over $`S`.
+Stopping-time arguments, such as the proof of Gehring's lemma, use it in place of a Calderón–Zygmund
+decomposition.
 
-The closed-ball form `Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall` gives a
-measure estimate for two measures: if `t` times the `ν`-measure of each fourfold enlarged ball is
-at most the `μ`-integral of `g` over the original ball, then `t * ν S ≤ ∫⁻ g ∂μ`. Taking `ν = μ`
-an additive Haar measure gives the weak-type `(1, 1)` Hardy–Littlewood maximal inequality, and a
-weight `ν = μ.withDensity w` gives its weighted form of Fefferman and Stein.
+The closed-ball form {name}`Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall` gives
+a measure estimate for two measures: if $`t` times the $`\nu`-measure of each fourfold enlarged ball
+is at most the $`\mu`-integral of $`g` over the original ball, then
+$`t \cdot \nu(S) \le \int g \, d\mu`. Taking $`\nu = \mu` an additive Haar measure gives the
+weak-type $`(1, 1)` Hardy–Littlewood maximal inequality, and a weight $`\nu = w \cdot \mu` gives its
+weighted form of Fefferman and Stein.
 
 Vitali's lemma also shows that a pseudometric space carrying a measure that is positive on
 nonempty open sets and finite on balls is second countable: a disjoint family of balls of radius
-`ε / 2` with `ε`-dense centres is countable.
+$`\varepsilon / 2` with $`\varepsilon`-dense centres is countable.
 
 ## Main statements
 
-* `TauCeti.exists_superset_setLIntegral_le`: summing ball-wise integral estimates over a disjoint
-  Vitali subfamily.
-* `TauCeti.mul_measure_le_lintegral_of_forall_exists_ball`: the Vitali covering estimate for two
-  measures.
-* `TauCeti.secondCountableTopology_of_measure_ball_ne_top`: a measure positive on nonempty open
-  sets and finite on balls makes a pseudometric space second countable.
+* {forward}`TauCeti.exists_superset_setLIntegral_le`: summing ball-wise integral estimates over a
+  disjoint Vitali subfamily.
+* {forward}`TauCeti.mul_measure_le_lintegral_of_forall_exists_ball`: the Vitali covering estimate
+  for two measures.
+* {forward}`TauCeti.secondCountableTopology_of_measure_ball_ne_top`: a measure positive on nonempty
+  open sets and finite on balls makes a pseudometric space second countable.
 -/
 
 public section
@@ -56,10 +60,11 @@ section Summation
 variable {α : Type*} [PseudoMetricSpace α] [SeparableSpace α] [MeasurableSpace α]
   [OpensMeasurableSpace α] {μ : Measure α}
 
-/-- **Summing over a Vitali subfamily.** Let every centre `x ∈ X` carry a radius `0 < r x ≤ rm`
-with `B(x, r x) ⊆ S`, and suppose the integral of `G` over each enlarged ball `B(x, 4 r x)` is at
-most the integral of `F` over `B(x, r x)`. Then `X` lies in a measurable set `U` on which the
-integral of `G` is at most the integral of `F` over `S`. -/
+/-- *Summing over a Vitali subfamily.* Let every centre $`x \in X` carry a radius $`0 < r x \le rm`
+with $`B(x, r x) \subseteq S`, and suppose the integral of {lean}`G` over each enlarged ball
+$`B(x, 4 r(x))` is at most the integral of {lean}`F` over $`B(x, r(x))`. Then {lean}`X` lies in a
+measurable set $`U` on which the integral of {lean}`G` is at most the integral of {lean}`F` over
+{lean}`S`. -/
 theorem exists_superset_setLIntegral_le {X S : Set α} {r : α → ℝ} {rm : ℝ}
     (hr : ∀ x ∈ X, 0 < r x ∧ r x ≤ rm) (hS : ∀ x ∈ X, ball x (r x) ⊆ S) {G F : α → ℝ≥0∞}
     (hball : ∀ x ∈ X, ∫⁻ y in ball x (4 * r x), G y ∂μ ≤ ∫⁻ y in ball x (r x), F y ∂μ) :
@@ -91,16 +96,18 @@ section TwoMeasures
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
   [TopologicalSpace.SeparableSpace X] [OpensMeasurableSpace X] {μ ν : Measure X} {t : ℝ≥0∞}
 
-/-- **The Vitali covering estimate**, for two measures. If every point of `S` is the centre of a
-ball `ball x r` of radius at most `R` such that `t` times the `ν`-measure of the fourfold enlarged
-closed ball `closedBall x (4 * r)` is at most `∫⁻ y in ball x r, g y ∂μ`, then
-`t * ν S ≤ ∫⁻ g ∂μ`.
+/-- *The Vitali covering estimate*, for two measures. If every point of {lean}`S` is the centre of a
+ball $`\operatorname{ball}(x, r)` of radius at most {lean}`R` such that {lean}`t` times the
+{lean}`ν`-measure of the fourfold enlarged closed ball $`\operatorname{closedBall}(x, 4 \cdot r)` is
+at most $`\int_{\operatorname{ball}(x, r)} g(y) \, d\mu(y)`, then
+$`t \cdot \nu(S) \le \int g \, d\mu`.
 
-Mathlib's `Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall` extracts a pairwise
-disjoint subfamily of those balls whose fourfold enlargements still cover `S`, and disjointness
-turns the sum of the integrals over the selected balls into a single integral over their union.
-With `ν = μ` an additive Haar measure this is `TauCeti.mul_measure_le_of_forall_exists_ball`; a
-weight `ν = μ.withDensity w` gives the weighted maximal inequality. -/
+Mathlib's {name}`Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall` extracts a
+pairwise disjoint subfamily of those balls whose fourfold enlargements still cover {lean}`S`, and
+disjointness turns the sum of the integrals over the selected balls into a single integral over
+their union. With $`\nu = \mu` an additive Haar measure this is
+{name (scope := "TauCeti.MeasureTheory.Integral.MaximalFunction")}`TauCeti.mul_measure_le_of_forall_exists_ball`;
+a weight $`\nu = w \cdot \mu` gives the weighted maximal inequality. -/
 theorem mul_measure_le_lintegral_of_forall_exists_ball {S : Set X} {R : ℝ} {g : X → ℝ≥0∞}
     (hS : ∀ x ∈ S, ∃ r ∈ Ioc 0 R, t * ν (closedBall x (4 * r)) ≤ ∫⁻ y in ball x r, g y ∂μ) :
     t * ν S ≤ ∫⁻ y, g y ∂μ := by
@@ -139,7 +146,7 @@ section Separability
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X}
 
-/-- **Separability from a measure.** A pseudometric space with a measure that is positive on
+/-- *Separability from a measure.* A pseudometric space with a measure that is positive on
 nonempty open sets and finite on every ball is second countable. -/
 theorem secondCountableTopology_of_measure_ball_ne_top [OpensMeasurableSpace X]
     [μ.IsOpenPosMeasure] (h : ∀ (x : X) (r : ℝ), μ (ball x r) ≠ ∞) :

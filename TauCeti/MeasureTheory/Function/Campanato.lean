@@ -19,142 +19,165 @@ import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Campanato's characterization of Hölder continuity
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension
-`n`, and let `0 < α`. For a locally integrable `f : E → F`, write `f_{x,r}` for its average over
-`closedBall x r`, and call `⨍_{closedBall x r} ‖f - f_{x,r}‖` its *mean oscillation* on that
-ball. **Campanato's theorem** says that `f` agrees almost everywhere with an `α`-Hölder function
-exactly when its mean oscillation on balls of radius `r` is `O(r^α)`. The Hölder representative
-is the precise representative `TauCeti.MeasureTheory.preciseRepresentative μ f`, the limit of the
-averages `f_{x,r}` as `r → 0`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of dimension
+$`n`, and let $`0 < \alpha`. For a locally integrable $`f : E \to F`, write $`f_{x,r}` for its
+average over $`\operatorname{closedBall}(x, r)`, and call
+$`⨍_{\operatorname{closedBall}(x, r)} \|f - f_{x,r}\|` its _mean oscillation_ on that ball.
+*Campanato's theorem* says that $`f` agrees almost everywhere with an $`\alpha`-Hölder function
+exactly when its mean oscillation on balls of radius $`r` is $`O(r^{\alpha})`. The Hölder
+representative is the precise representative {name}`TauCeti.MeasureTheory.preciseRepresentative` μ
+f, the limit of the averages $`f_{x,r}` as $`r \to 0`.
 
-The hypothesis controls an integral average rather than an essential supremum, so it is much
-weaker than the oscillation bound behind `TauCeti.MeasureTheory.holderOnWith_preciseRepresentative`.
-This is the form in which energy estimates deliver regularity: Poincaré's inequality turns a
-growth bound on `∫_{closedBall x r} ‖∇u‖ᵖ` (Morrey's Dirichlet growth condition) into such a mean
-oscillation bound, and the Campanato approach to the Schauder estimates compares a solution with
-solutions of a constant-coefficient problem in the same integral norms.
+The hypothesis controls an integral average rather than an essential supremum, so it is much weaker
+than the oscillation bound behind {name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative`.
+This is the form in which energy estimates deliver regularity: Poincaré's inequality turns a growth
+bound on $`\int_{\operatorname{closedBall}(x, r)} \|\nabla u\|^p` (Morrey's Dirichlet growth
+condition) into such a mean oscillation bound, and the Campanato approach to the Schauder estimates
+compares a solution with solutions of a constant-coefficient problem in the same integral norms.
 
 ## Domains with the measure density property
 
-Estimates up to the boundary need the theorem on a domain `Ω ⊆ E`, with the balls replaced by
-their intersections with `Ω`: all averages and integrals below are taken for `μ.restrict Ω`. The
-theorem holds as soon as `Ω` has the **measure density property**: there is `c > 0` with
+Estimates up to the boundary need the theorem on a domain $`\Omega \subseteq E`, with the balls
+replaced by their intersections with $`\Omega`: all averages and integrals below are taken for
+$`\mu|_{\Omega}`. The theorem holds as soon as $`\Omega` has the *measure density property*: there
+is $`c > 0` with
 
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`
 
-for `x ∈ Ω` and `0 < r` up to twice the diameter of `Ω` (every `r`, if `Ω` is unbounded). The
-classical examples are the bounded Lipschitz domains, by the interior cone condition. The whole
-space has it with `c = 1`, and the whole-space theorems are the case `Ω = univ`. The Hölder
-representative is the precise representative of `f` for `μ.restrict Ω`, which agrees with `f`
-almost everywhere on `Ω` by Lebesgue's differentiation theorem for the locally finite measure
-`μ.restrict Ω` (`TauCeti.MeasureTheory.ae_eq_preciseRepresentative_of_hasBesicovitchCovering`).
+for $`x \in \Omega` and $`0 < r` up to twice the diameter of $`\Omega` (every $`r`, if $`\Omega` is
+unbounded). The classical examples are the bounded Lipschitz domains, by the interior cone
+condition. The whole space has it with $`c = 1`, and the whole-space theorems are the case
+$`\Omega = \operatorname{univ}`. The Hölder representative is the precise representative of $`f` for
+$`\mu|_{\Omega}`, which agrees with $`f` almost everywhere on $`\Omega` by Lebesgue's
+differentiation theorem for the locally finite measure $`\mu|_{\Omega}`
+({name}`TauCeti.MeasureTheory.ae_eq_preciseRepresentative_of_hasBesicovitchCovering`).
 
-For exponents `p ≥ 1` and `λ`, the **Campanato seminorm** of `f` on `Ω` is
+For exponents $`p \ge 1` and $`\lambda`, the *Campanato seminorm* of $`f` on $`\Omega` is
 
-`[f]_{p,λ} = (sup_{x ∈ Ω, r > 0} r^(-λ) ∫_{B(x, r) ∩ Ω} ‖f - f_{x,r}‖^p)^(1/p)`,
+$`[f]_{p,\lambda} = \left(\sup_{x \in \Omega, r > 0} r^{-\lambda} \int_{B(x, r) \cap \Omega} \|f - f_{x,r}\|^p\right)^{1/p}`,
 
-and the Campanato space `𝓛^{p,λ}(Ω)` consists of the functions for which it is finite. Following
-Giaquinta–Martinazzi, who state their estimates for `[f]_{p,λ}^p`, the declaration
-`TauCeti.MeasureTheory.campanatoSeminormPow` is the `p`-th power `[f]_{p,λ}^p`, the supremum itself,
-without the `p`-th root. It is `p`-homogeneous rather than homogeneous, and its finiteness is
-membership in the Campanato space. On a null-measurable set with the measure density property a
-locally integrable function lies in `𝓛^{p,n + p α}(Ω)` exactly when it agrees almost everywhere on
-`Ω` with a function that is `α`-Hölder continuous on `Ω`
-(`TauCeti.MeasureTheory.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`), with explicit
-bounds between the Hölder constant and `[f]_{p,λ}^p` in both directions. For `λ = n` the
-Campanato space is the space of functions of bounded mean oscillation, which contains unbounded
-functions; the characterization needs `λ > n`, that is `α > 0`. The identification of
-`𝓛^{1,n}` on the whole space with the functions of bounded mean oscillation is in
-`TauCeti.MeasureTheory.Function.Campanato.BoundedMeanOscillation`.
+and the Campanato space $`\mathcal{L}^{p,\lambda}(\Omega)` consists of the functions for which it is
+finite. Following Giaquinta–Martinazzi, who state their estimates for $`[f]_{p,\lambda}^p`, the
+declaration {forward}`TauCeti.MeasureTheory.campanatoSeminormPow` is the $`p`-th power
+$`[f]_{p,\lambda}^p`, the supremum itself, without the $`p`-th root. It is $`p`-homogeneous rather
+than homogeneous, and its finiteness is membership in the Campanato space. On a null-measurable set
+with the measure density property a locally integrable function lies in
+$`\mathcal{L}^{p,n + p \alpha}(\Omega)` exactly when it agrees almost everywhere on $`\Omega` with a
+function that is $`\alpha`-Hölder continuous on $`\Omega`
+({forward}`TauCeti.MeasureTheory.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`), with
+explicit bounds between the Hölder constant and $`[f]_{p,\lambda}^p` in both directions. For
+$`\lambda = n` the Campanato space is the space of functions of bounded mean oscillation, which
+contains unbounded functions; the characterization needs $`\lambda > n`, that is $`\alpha > 0`. The
+identification of $`\mathcal{L}^{1,n}` on the whole space with the functions of bounded mean
+oscillation is in
+{module -checked}`TauCeti.MeasureTheory.Function.Campanato.BoundedMeanOscillation`.
 
 ## The argument
 
-The proof is a telescoping argument. Comparing the averages over `closedBall x r` and
-`closedBall x (r / 2)` costs at most `2ⁿ / c · M r^α`, where `2ⁿ / c` bounds the ratio of the
-`μ.restrict Ω`-measures of the two balls (by `TauCeti.norm_setAverage_sub_le_of_subset`,
-`MeasureTheory.Measure.addHaar_real_closedBall_div_le` and the measure density property).
-Summing over dyadic radii shows that the averages `f_{x,r}` converge as `r → 0`, with
-`‖f_{x,r} - f*(x)‖ ≤ 2ⁿ / (c (1 - 2^(-α))) · M r^α`, and comparing the averages over
-`closedBall y d ⊆ closedBall x (2 d)`, `d = dist x y`, then gives the Hölder bound. For the
-Campanato seminorm, Hölder's inequality bounds the mean oscillation on `B(x, r) ∩ Ω` by
-`((μ(B(x, r) ∩ Ω))⁻¹ [f]_{p,λ}^p r^λ)^(1/p)`, and the measure density property bounds the measure
-below by `c μ(B(0, 1)) rⁿ`.
+The proof is a telescoping argument. Comparing the averages over $`\operatorname{closedBall}(x, r)`
+and $`\operatorname{closedBall}(x, r / 2)` costs at most $`2^n / c \cdot M r^{\alpha}`, where
+$`2^n / c` bounds the ratio of the $`\mu|_{\Omega}`-measures of the two balls (by
+{name}`TauCeti.norm_setAverage_sub_le_of_subset`,
+{name}`MeasureTheory.Measure.addHaar_real_closedBall_div_le` and the measure density property).
+Summing over dyadic radii shows that the averages $`f_{x,r}` converge as $`r \to 0`, with
+$`\|f_{x,r} - f^*(x)\| \le 2^n / (c (1 - 2^{-\alpha})) \cdot M r^{\alpha}`, and comparing the
+averages over $`\operatorname{closedBall}(y, d) \subseteq \operatorname{closedBall}(x, 2 d)`,
+$`d = \operatorname{dist}(x, y)`, then gives the Hölder bound. For the Campanato seminorm, Hölder's
+inequality bounds the mean oscillation on $`B(x, r) \cap \Omega` by
+$`\left((\mu(B(x, r) \cap \Omega))^{-1} [f]_{p,\lambda}^p r^{\lambda}\right)^{1/p}`, and the measure
+density property bounds the measure below by $`c \mu(B(0, 1)) r^n`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.MeasureTheory` namespace.
+All declarations are in the TauCeti.MeasureTheory namespace.
 
-* `setAverage_norm_sub_setAverage_le_of_holderOnWith`: the mean oscillation of an `α`-Hölder
-  function on a ball of radius `r` is at most a multiple of `r^α`.
-* `ae_norm_sub_setAverage_le_of_holderOnWith`: on a set `Ω` where `f` is `α`-Hölder, `f` lies
-  almost everywhere on a ball centred in `Ω` within a multiple of `r^α` of its average over the
-  ball, both for the restriction of the measure to `Ω`.
-* `tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le`,
-  `tendsto_setAverage_closedBall_preciseRepresentative_of_setAverage_norm_sub_le`: mean
-  oscillation decaying like `r^α` at `x` makes the averages converge at `x`, on a domain with the
-  measure density property and on the whole space.
-* `norm_setAverage_closedBall_restrict_sub_preciseRepresentative_le`,
-  `norm_setAverage_closedBall_sub_preciseRepresentative_le`: the rate of that convergence.
-* `dist_preciseRepresentative_restrict_le_of_setAverage_norm_sub_le`,
-  `dist_preciseRepresentative_le_of_setAverage_norm_sub_le`: the local Hölder estimate between
-  two points, from mean oscillation bounds on balls of radius comparable to their distance.
-* `norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le`,
-  `norm_setAverage_closedBall_sub_setAverage_closedBall_le`: mean oscillation decaying like `r^α`
-  at `x` keeps the averages over concentric balls within `O(r^α)` of each other.
-* `setAverage_closedBall_restrict_norm_sub_le_sqrt_of_setIntegral_le`: by Jensen's inequality, a
-  bound on the square mean oscillation bounds the mean oscillation, on a set with density bounded
-  below.
-* `setAverage_closedBall_restrict_norm_sub_le`: square mean oscillation of order `r^{n+2κ}` gives
-  mean oscillation of order `r^κ`, on a set with density bounded below.
-* `norm_setAverage_closedBall_restrict_le_sqrt`: an `L²` bound bounds the averages, on a set with
-  density bounded below.
-* `enorm_setAverage_closedBall_restrict_le_mul_eLpNorm`: for `p ≥ 1`, an `Lᵖ` bound bounds the
-  averages, on a set with density bounded below.
-* `mul_sq_norm_setAverage_ball_inter_le`: on a set with density at least `c` in a ball, the
-  square norm of the average over the ball is controlled by the square integral over a larger ball.
-* `exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`: square mean oscillation decaying like
-  `r^{n+2κ}` at `x` keeps the averages bounded, so that `∫_{B(x, r) ∩ Ω} ‖f‖²` decays like `rⁿ`,
-  on a set with density bounded below in the balls around `x`.
-* `holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`: the Hölder bound on a set, from
-  mean oscillation bounds at scales below a fixed radius and a bound on the averages at that radius.
-* `two_pow_div_mul_one_sub_two_rpow_neg_nonneg`: the constant `2ⁿ / (c (1 - 2^(-α)))` of
-  Campanato's estimates is nonnegative.
-* `holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le`: **Campanato's
-  theorem** on a domain with the measure density property.
-* `holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le`: the Hölder
-  bound for the restriction to a set with the measure density property, on a set of points that
-  may lie on its boundary, from mean oscillation bounds below a fixed scale.
-* `setAverage_closedBall_restrict_norm_sub_le_sqrt`: the square mean distance from a constant on a
-  larger set bounds the mean oscillation on a ball.
-* `holderWith_preciseRepresentative_of_setAverage_norm_sub_le`: **Campanato's theorem** on the
-  whole space.
-* `exists_holderWith_ae_eq_iff_forall_setAverage_norm_sub_le`: a locally integrable function
-  agrees almost everywhere with an `α`-Hölder function if and only if its mean oscillation on
-  balls of radius `r` is `O(r^α)`.
-* `campanatoSeminormPow`: the `p`-th power `[f]_{p,λ}^p` of the Campanato seminorm on a set.
-* `campanatoSeminormPow_le_of_holderOnWith`: Hölder functions lie in the Campanato space.
-* `setAverage_norm_sub_le_of_campanatoSeminormPow_le`: the Campanato seminorm bounds the mean
-  oscillation on a domain with the measure density property.
-* `exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`: **Campanato's characterization**
-  `𝓛^{p,n + p α}(Ω) = C^{0,α}(Ω)` on a domain with the measure density property.
-* `campanatoSeminormPow_const`: constants have vanishing Campanato seminorm.
-* `campanatoSeminormPow_le_two_rpow_mul_of_subset`: for `p ≥ 1` the Campanato seminorm on a set
-  is at most `2^p` times the one on a larger set.
-* `exists_ae_eq_const_iff_campanatoSeminormPow_ne_top`: for `α > 1`, that is `λ > n + p`, the
-  Campanato space on a preconnected open set with the measure density property consists of the
-  almost everywhere constant functions.
+* {forward (full := TauCeti.MeasureTheory.setAverage_norm_sub_setAverage_le_of_holderOnWith)}`setAverage_norm_sub_setAverage_le_of_holderOnWith`:
+  the mean oscillation of an $`\alpha`-Hölder function on a ball of radius $`r` is at most a
+  multiple of $`r^{\alpha}`.
+* {forward (full := TauCeti.MeasureTheory.ae_norm_sub_setAverage_le_of_holderOnWith)}`ae_norm_sub_setAverage_le_of_holderOnWith`:
+  on a set $`\Omega` where $`f` is $`\alpha`-Hölder, $`f` lies almost everywhere on a ball centred
+  in $`\Omega` within a multiple of $`r^{\alpha}` of its average over the ball, both for the
+  restriction of the measure to $`\Omega`.
+* {forward (full := TauCeti.MeasureTheory.tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le)}`tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le`,
+  {forward (full := TauCeti.MeasureTheory.tendsto_setAverage_closedBall_preciseRepresentative_of_setAverage_norm_sub_le)}`tendsto_setAverage_closedBall_preciseRepresentative_of_setAverage_norm_sub_le`:
+  mean oscillation decaying like $`r^{\alpha}` at $`x` makes the averages converge at $`x`, on a
+  domain with the measure density property and on the whole space.
+* {forward (full := TauCeti.MeasureTheory.norm_setAverage_closedBall_restrict_sub_preciseRepresentative_le)}`norm_setAverage_closedBall_restrict_sub_preciseRepresentative_le`,
+  {forward (full := TauCeti.MeasureTheory.norm_setAverage_closedBall_sub_preciseRepresentative_le)}`norm_setAverage_closedBall_sub_preciseRepresentative_le`:
+  the rate of that convergence.
+* {forward (full := TauCeti.MeasureTheory.dist_preciseRepresentative_restrict_le_of_setAverage_norm_sub_le)}`dist_preciseRepresentative_restrict_le_of_setAverage_norm_sub_le`,
+  {forward (full := TauCeti.MeasureTheory.dist_preciseRepresentative_le_of_setAverage_norm_sub_le)}`dist_preciseRepresentative_le_of_setAverage_norm_sub_le`:
+  the local Hölder estimate between two points, from mean oscillation bounds on balls of radius
+  comparable to their distance.
+* {forward (full := TauCeti.MeasureTheory.norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le)}`norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le`,
+  {forward (full := TauCeti.MeasureTheory.norm_setAverage_closedBall_sub_setAverage_closedBall_le)}`norm_setAverage_closedBall_sub_setAverage_closedBall_le`:
+  mean oscillation decaying like $`r^{\alpha}` at $`x` keeps the averages over concentric balls
+  within $`O(r^{\alpha})` of each other.
+* {forward (full := TauCeti.MeasureTheory.setAverage_closedBall_restrict_norm_sub_le_sqrt_of_setIntegral_le)}`setAverage_closedBall_restrict_norm_sub_le_sqrt_of_setIntegral_le`:
+  by Jensen's inequality, a bound on the square mean oscillation bounds the mean oscillation, on a
+  set with density bounded below.
+* {forward (full := TauCeti.MeasureTheory.setAverage_closedBall_restrict_norm_sub_le)}`setAverage_closedBall_restrict_norm_sub_le`:
+  square mean oscillation of order $`r^{n+2\kappa}` gives mean oscillation of order $`r^{\kappa}`,
+  on a set with density bounded below.
+* {forward (full := TauCeti.MeasureTheory.norm_setAverage_closedBall_restrict_le_sqrt)}`norm_setAverage_closedBall_restrict_le_sqrt`:
+  an $`L^2` bound bounds the averages, on a set with density bounded below.
+* {forward (full := TauCeti.MeasureTheory.enorm_setAverage_closedBall_restrict_le_mul_eLpNorm)}`enorm_setAverage_closedBall_restrict_le_mul_eLpNorm`:
+  for $`p \ge 1`, an $`L^p` bound bounds the averages, on a set with density bounded below.
+* {forward (full := TauCeti.MeasureTheory.mul_sq_norm_setAverage_ball_inter_le)}`mul_sq_norm_setAverage_ball_inter_le`:
+  on a set with density at least $`c` in a ball, the square norm of the average over the ball is
+  controlled by the square integral over a larger ball.
+* {forward (full := TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow)}`exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`:
+  square mean oscillation decaying like $`r^{n+2\kappa}` at $`x` keeps the averages bounded, so that
+  $`\int_{B(x, r) \cap \Omega} \|f\|^2` decays like $`r^n`, on a set with density bounded below in
+  the balls around $`x`.
+* {forward (full := TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le)}`holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`:
+  the Hölder bound on a set, from mean oscillation bounds at scales below a fixed radius and a bound
+  on the averages at that radius.
+* {forward (full := TauCeti.MeasureTheory.two_pow_div_mul_one_sub_two_rpow_neg_nonneg)}`two_pow_div_mul_one_sub_two_rpow_neg_nonneg`:
+  the constant $`2^n / (c (1 - 2^{-\alpha}))` of Campanato's estimates is nonnegative.
+* {forward (full := TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le)}`holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le`:
+  *Campanato's theorem* on a domain with the measure density property.
+* {forward (full := TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le)}`holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le`:
+  the Hölder bound for the restriction to a set with the measure density property, on a set of
+  points that may lie on its boundary, from mean oscillation bounds below a fixed scale.
+* {forward (full := TauCeti.MeasureTheory.setAverage_closedBall_restrict_norm_sub_le_sqrt)}`setAverage_closedBall_restrict_norm_sub_le_sqrt`:
+  the square mean distance from a constant on a larger set bounds the mean oscillation on a ball.
+* {forward (full := TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_setAverage_norm_sub_le)}`holderWith_preciseRepresentative_of_setAverage_norm_sub_le`:
+  *Campanato's theorem* on the whole space.
+* {forward (full := TauCeti.MeasureTheory.exists_holderWith_ae_eq_iff_forall_setAverage_norm_sub_le)}`exists_holderWith_ae_eq_iff_forall_setAverage_norm_sub_le`:
+  a locally integrable function agrees almost everywhere with an $`\alpha`-Hölder function if and
+  only if its mean oscillation on balls of radius $`r` is $`O(r^{\alpha})`.
+* {forward (full := TauCeti.MeasureTheory.campanatoSeminormPow)}`campanatoSeminormPow`: the $`p`-th
+  power $`[f]_{p,\lambda}^p` of the Campanato seminorm on a set.
+* {forward (full := TauCeti.MeasureTheory.campanatoSeminormPow_le_of_holderOnWith)}`campanatoSeminormPow_le_of_holderOnWith`:
+  Hölder functions lie in the Campanato space.
+* {forward (full := TauCeti.MeasureTheory.setAverage_norm_sub_le_of_campanatoSeminormPow_le)}`setAverage_norm_sub_le_of_campanatoSeminormPow_le`:
+  the Campanato seminorm bounds the mean oscillation on a domain with the measure density property.
+* {forward (full := TauCeti.MeasureTheory.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top)}`exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`:
+  *Campanato's characterization* $`\mathcal{L}^{p,n + p \alpha}(\Omega) = C^{0,\alpha}(\Omega)` on a
+  domain with the measure density property.
+* {forward (full := TauCeti.MeasureTheory.campanatoSeminormPow_const)}`campanatoSeminormPow_const`:
+  constants have vanishing Campanato seminorm.
+* {forward (full := TauCeti.MeasureTheory.campanatoSeminormPow_le_two_rpow_mul_of_subset)}`campanatoSeminormPow_le_two_rpow_mul_of_subset`:
+  for $`p \ge 1` the Campanato seminorm on a set is at most $`2^p` times the one on a larger set.
+* {forward (full := TauCeti.MeasureTheory.exists_ae_eq_const_iff_campanatoSeminormPow_ne_top)}`exists_ae_eq_const_iff_campanatoSeminormPow_ne_top`:
+  for $`\alpha > 1`, that is $`\lambda > n + p`, the Campanato space on a preconnected open set with
+  the measure density property consists of the almost everywhere constant functions.
 
 ## References
 
-* S. Campanato, *Proprietà di hölderianità di alcune classi di funzioni*, Ann. Scuola Norm. Sup.
+* S. Campanato, _Proprietà di hölderianità di alcune classi di funzioni_, Ann. Scuola Norm. Sup.
   Pisa (3) 17 (1963), 175–188.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Theorem 5.5.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Theorem 3.1.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Theorem 3.1.
 -/
 
 public section
@@ -175,9 +198,9 @@ variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [ProperSpace X]
   [NormedSpace ℝ F] [CompleteSpace F] {f : X → F} {Ω : Set X} {x : X}
 
 omit [IsFiniteMeasureOnCompacts μ] in
-/-- **The mean oscillation of a Hölder function.** If `f` is `α`-Hölder continuous on
-`closedBall x r` with constant `K`, `α > 0`, and this ball has positive measure, then the mean
-oscillation of `f` on the ball is at most `K (2 r)^α`. -/
+/-- *The mean oscillation of a Hölder function.* If {lean}`f` is {lean}`α`-Hölder continuous on
+{lean}`closedBall x r` with constant {lean}`K`, $`\alpha > 0`, and this ball has positive measure,
+then the mean oscillation of {lean}`f` on the ball is at most $`K (2 r)^{\alpha}`. -/
 theorem setAverage_norm_sub_setAverage_le_of_holderOnWith {K α : ℝ≥0} {r : ℝ} (hα : 0 < α)
     (hμ : μ (closedBall x r) ≠ 0) (hf : HolderOnWith K α f (closedBall x r)) :
     ⨍ y in closedBall x r, ‖f y - ⨍ z in closedBall x r, f z ∂μ‖ ∂μ ≤
@@ -214,10 +237,10 @@ theorem setAverage_norm_sub_setAverage_le_of_holderOnWith {K α : ℝ≥0} {r : 
   · exact (hcont.sub continuousOn_const).norm.integrableOn_of_subset_isCompact
       (isCompact_closedBall x r) measurableSet_closedBall subset_rfl hμ'
 
-/-- **The oscillation of a Hölder function about its average on a domain.** If `f` is `α`-Hölder
-continuous on a null-measurable set `Ω` with constant `K`, then almost everywhere on
-`closedBall x r`, `x ∈ Ω`, for `μ.restrict Ω`, the function `f` lies within `K (2 r)^α` of its
-average over that ball. -/
+/-- *The oscillation of a Hölder function about its average on a domain.* If {lean}`f` is
+{lean}`α`-Hölder continuous on a null-measurable set {lean}`Ω` with constant {lean}`K`, then almost
+everywhere on {lean}`closedBall x r`, $`x \in \Omega`, for {lean}`μ.restrict Ω`, the function
+{lean}`f` lies within $`K (2 r)^{\alpha}` of its average over that ball. -/
 theorem ae_norm_sub_setAverage_le_of_holderOnWith {K α : ℝ≥0} {r : ℝ}
     (hΩ : NullMeasurableSet Ω μ) (hf : HolderOnWith K α f Ω)
     (hfm : AEStronglyMeasurable f (μ.restrict Ω)) (hx : x ∈ Ω) (hr : 0 < r) :
@@ -264,18 +287,20 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : E → F} {Ω : Set E} {c : ℝ≥0}
   {x : E} {M α ρ : ℝ}
 
-/-- For `α > 0`, `1 - 2^(-α)` is positive: the dyadic series of ratio `2^(-α)` converges. -/
+/-- For $`\alpha > 0`, $`1 - 2^{-\alpha}` is positive: the dyadic series of ratio $`2^{-\alpha}`
+converges. -/
 private lemma one_sub_two_rpow_neg_pos (hα : 0 < α) : 0 < 1 - (2 : ℝ) ^ (-α) :=
   sub_pos.2 (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (neg_lt_zero.2 hα))
 
-/-- For `α > 0` the constant `2ⁿ / (c (1 - 2^(-α)))` of Campanato's estimates is nonnegative. -/
+/-- For $`\alpha > 0` the constant $`2^n / (c (1 - 2^{-\alpha}))` of Campanato's estimates is
+nonnegative. -/
 lemma two_pow_div_mul_one_sub_two_rpow_neg_nonneg {n : ℕ} (hα : 0 < α) :
     0 ≤ (2 : ℝ) ^ n / (c * (1 - 2 ^ (-α))) :=
   div_nonneg (by positivity) (mul_nonneg c.val_nonneg (one_sub_two_rpow_neg_pos hα).le)
 
-/-- Comparing the averages over `closedBall y ε ⊆ closedBall x r` for `r ≤ 2 ε` costs at most
-`2ⁿ / c` times the mean oscillation on `closedBall x r`, all with respect to `μ.restrict Ω`, if
-`Ω` has density at least `c` in `closedBall y ε`. -/
+/-- Comparing the averages over {lean}`closedBall y ε ⊆ closedBall x r` for $`r \le 2 \varepsilon`
+costs at most $`2^n / c` times the mean oscillation on {lean}`closedBall x r`, all with respect to
+{lean}`μ.restrict Ω`, if {lean}`Ω` has density at least {lean}`c` in {lean}`closedBall y ε`. -/
 private lemma norm_setAverage_closedBall_sub_le_of_le_two_mul {y : E} {ε r : ℝ} (hc : 0 < c)
     (hε : 0 < ε) (hsub : closedBall y ε ⊆ closedBall x r) (hrε : r ≤ 2 * ε)
     (hd : (c : ℝ≥0∞) * μ (closedBall y ε) ≤ μ (closedBall y ε ∩ Ω))
@@ -290,13 +315,13 @@ private lemma norm_setAverage_closedBall_sub_le_of_le_two_mul {y : E} {ε r : �
     mul_le_mul (μ.addHaar_real_restrict_closedBall_div_le x y hc hε hr hrε hd) hosc
       (average_nonneg fun _ ↦ norm_nonneg _) (by positivity)
 
-/-- **Averages over concentric balls, on a set with the measure density property.** Let
-`α > 0` and `c > 0`. If `Ω` has density at least `c` in `closedBall x r`, `f` is integrable on
-`closedBall x ρ` and its mean oscillation on `closedBall x r` with respect to `μ.restrict Ω` is at
-most `M r^α` for `0 < r ≤ ρ`, then the averages over `closedBall x ε` and `closedBall x r`,
-`0 < ε ≤ r ≤ ρ`, with respect to `μ.restrict Ω` differ by at most
-`2ⁿ / (c (1 - 2^(-α))) · M r^α`, where `n` is the dimension. The proof telescopes over dyadic
-radii. -/
+/-- *Averages over concentric balls, on a set with the measure density property.* Let $`\alpha > 0`
+and $`c > 0`. If {lean}`Ω` has density at least {lean}`c` in {lean}`closedBall x r`, {lean}`f` is
+integrable on {lean}`closedBall x ρ` and its mean oscillation on {lean}`closedBall x r` with respect
+to {lean}`μ.restrict Ω` is at most $`M r^{\alpha}` for $`0 < r \le \rho`, then the averages over
+{lean}`closedBall x ε` and {lean}`closedBall x r`, $`0 < \varepsilon \le r \le \rho`, with respect
+to {lean}`μ.restrict Ω` differ by at most $`2^n / (c (1 - 2^{-\alpha})) \cdot M r^{\alpha}`, where
+$`n` is the dimension. The proof telescopes over dyadic radii. -/
 theorem norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le (hα : 0 < α)
     (hc : 0 < c)
     (hf : IntegrableOn f (closedBall x ρ) (μ.restrict Ω))
@@ -362,14 +387,17 @@ theorem norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le (hα : 
   calc r / 2 ^ k = (1 / 2) ^ k * r := by rw [one_div_pow]; ring
     _ ≤ ε := ((lt_div_iff₀ (hε.trans_le hεr)).1 hk).le
 
-/-- **Mean oscillation decay gives convergence of the averages, on a set with the measure density
-property.** Let `α > 0`, `ρ > 0` and `c > 0`. Suppose that `Ω` has density at least `c` in the
-closed balls around `x` of radius at most `ρ`, that is `c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`, that `f` is
-integrable on `closedBall x ρ` for `μ.restrict Ω`, and that its mean oscillation on `closedBall x r`
-for `μ.restrict Ω` is at most `M r^α` for `0 < r ≤ ρ`. Then the averages of `f` over the closed
-balls around `x` for `μ.restrict Ω` converge to the precise representative of `f` for
-`μ.restrict Ω` at `x`. This is the integrable case of
-`tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le`. -/
+/-- *Mean oscillation decay gives convergence of the averages, on a set with the measure density
+property.* Let $`\alpha > 0`, $`\rho > 0` and $`c > 0`. Suppose that {lean}`Ω` has density at least
+{lean}`c` in the closed balls around {lean}`x` of radius at most {lean}`ρ`, that is
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`, that {lean}`f` is integrable on
+{lean}`closedBall x ρ` for {lean}`μ.restrict Ω`, and that its mean oscillation on
+$`\operatorname{closedBall}(x, r)` for {lean}`μ.restrict Ω` is at most $`M r^{\alpha}` for
+$`0 < r \le \rho`. Then the averages of {lean}`f` over the closed balls around {lean}`x` for
+{lean}`μ.restrict Ω` converge to the precise representative of {lean}`f` for {lean}`μ.restrict Ω` at
+{lean}`x`. This is the integrable case of
+{forward}`tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le`.
+-/
 private theorem tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_integrableOn
     (hα : 0 < α) (hρ : 0 < ρ) (hc : 0 < c) (hf : IntegrableOn f (closedBall x ρ) (μ.restrict Ω))
     (hdens : ∀ r, 0 < r → r ≤ ρ → (c : ℝ≥0∞) * μ (closedBall x r) ≤ μ (closedBall x r ∩ Ω))
@@ -411,13 +439,15 @@ private theorem tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_
   obtain ⟨v, hv⟩ := CompleteSpace.complete hcauchy
   rwa [preciseRepresentative_eq_of_tendsto hv]
 
-/-- **Mean oscillation decay gives convergence of the averages, on a set with the measure density
-property.** Let `α > 0`, `ρ > 0` and `c > 0`. Suppose that `Ω` has density at least `c` in the
-closed balls around `x` of radius at most `ρ`, that is `c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`, and that
-the mean oscillation of `f` on `closedBall x r` for `μ.restrict Ω` is at most `M r^α` for
-`0 < r ≤ ρ`. Then the averages of `f` over the closed balls around `x` for `μ.restrict Ω` converge
-to the precise representative of `f` for `μ.restrict Ω` at `x`. (If `f` is integrable for
-`μ.restrict Ω` on no ball around `x`, all the averages are `0` by convention.) -/
+/-- *Mean oscillation decay gives convergence of the averages, on a set with the measure density
+property.* Let $`\alpha > 0`, $`\rho > 0` and $`c > 0`. Suppose that {lean}`Ω` has density at least
+{lean}`c` in the closed balls around {lean}`x` of radius at most {lean}`ρ`, that is
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`, and that the mean oscillation of {lean}`f` on
+$`\operatorname{closedBall}(x, r)` for {lean}`μ.restrict Ω` is at most $`M r^{\alpha}` for
+$`0 < r \le \rho`. Then the averages of {lean}`f` over the closed balls around {lean}`x` for
+{lean}`μ.restrict Ω` converge to the precise representative of {lean}`f` for {lean}`μ.restrict Ω` at
+{lean}`x`. (If {lean}`f` is integrable for {lean}`μ.restrict Ω` on no ball around {lean}`x`, all the
+averages are $`0` by convention.) -/
 theorem tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le
     (hα : 0 < α) (hρ : 0 < ρ) (hc : 0 < c)
     (hdens : ∀ r, 0 < r → r ≤ ρ → (c : ℝ≥0∞) * μ (closedBall x r) ≤ μ (closedBall x r ∩ Ω))
@@ -439,13 +469,14 @@ theorem tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAvera
         (eventuallyEq_of_mem (Ioc_mem_nhdsGT hρ) fun ε hε ↦ (hzero ε hε).symm)
     rwa [preciseRepresentative_eq_of_tendsto h0]
 
-/-- **The rate of convergence of the averages, on a set with the measure density property.** Let
-`α > 0` and `c > 0`. Suppose that `Ω` has density at least `c` in the closed balls around `x` of
-radius at most `ρ`, that `f` is integrable on `closedBall x ρ` for `μ.restrict Ω`, and that its
-mean oscillation on `closedBall x r` for `μ.restrict Ω` is at most `M r^α` for `0 < r ≤ ρ`. Then
-for `0 < r ≤ ρ` the average of `f` over `closedBall x r` for `μ.restrict Ω` lies within
-`2ⁿ / (c (1 - 2^(-α))) · M r^α` of the precise representative of `f` for `μ.restrict Ω` at `x`,
-where `n` is the dimension. -/
+/-- *The rate of convergence of the averages, on a set with the measure density property.* Let
+$`\alpha > 0` and $`c > 0`. Suppose that {lean}`Ω` has density at least {lean}`c` in the closed
+balls around {lean}`x` of radius at most {lean}`ρ`, that {lean}`f` is integrable on
+{lean}`closedBall x ρ` for {lean}`μ.restrict Ω`, and that its mean oscillation on
+{lean}`closedBall x r` for {lean}`μ.restrict Ω` is at most $`M r^{\alpha}` for $`0 < r \le \rho`.
+Then for $`0 < r \le \rho` the average of {lean}`f` over {lean}`closedBall x r` for
+{lean}`μ.restrict Ω` lies within $`2^n / (c (1 - 2^{-\alpha})) \cdot M r^{\alpha}` of the precise
+representative of {lean}`f` for {lean}`μ.restrict Ω` at {lean}`x`, where $`n` is the dimension. -/
 theorem norm_setAverage_closedBall_restrict_sub_preciseRepresentative_le (hα : 0 < α)
     (hc : 0 < c) (hf : IntegrableOn f (closedBall x ρ) (μ.restrict Ω))
     (hdens : ∀ r, 0 < r → r ≤ ρ → (c : ℝ≥0∞) * μ (closedBall x r) ≤ μ (closedBall x r ∩ Ω))
@@ -464,12 +495,14 @@ theorem norm_setAverage_closedBall_restrict_sub_preciseRepresentative_le (hα : 
   exact norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le hα hc hf hdens hosc hε.1
     hε.2 hrρ
 
-/-- **The local Campanato estimate on a set with the measure density property.** Let `α > 0`,
-`c > 0` and `d = dist x y`. Suppose that `Ω` has density at least `c` in `closedBall x r` for
-`0 < r ≤ 2 d` and in `closedBall y r` for `0 < r ≤ d`, that `f` is integrable on
-`closedBall x (2 d)` for `μ.restrict Ω`, and that the mean oscillation of `f` for `μ.restrict Ω` is
-at most `M r^α` on the same balls. Then the precise representatives of `f` for `μ.restrict Ω` at
-`x` and `y` differ by at most `2 · 2^α · 2ⁿ / (c (1 - 2^(-α))) · M d^α`, where `n` is the
+/-- *The local Campanato estimate on a set with the measure density property.* Let $`\alpha > 0`,
+$`c > 0` and $`d = \operatorname{dist}(x, y)`. Suppose that {lean}`Ω` has density at least {lean}`c`
+in $`\operatorname{closedBall}(x, r)` for $`0 < r \le 2 d` and in $`\operatorname{closedBall}(y, r)`
+for $`0 < r \le d`, that {lean}`f` is integrable on $`\operatorname{closedBall}(x, 2 d)` for
+{lean}`μ.restrict Ω`, and that the mean oscillation of {lean}`f` for {lean}`μ.restrict Ω` is at most
+$`M r^{\alpha}` on the same balls. Then the precise representatives of {lean}`f` for
+{lean}`μ.restrict Ω` at {lean}`x` and {lean}`y` differ by at most
+$`2 \cdot 2^{\alpha} \cdot 2^n / (c (1 - 2^{-\alpha})) \cdot M d^{\alpha}`, where $`n` is the
 dimension. -/
 theorem dist_preciseRepresentative_restrict_le_of_setAverage_norm_sub_le {y : E} (hα : 0 < α)
     (hc : 0 < c) (hf : IntegrableOn f (closedBall x (2 * dist x y)) (μ.restrict Ω))
@@ -526,14 +559,16 @@ theorem dist_preciseRepresentative_restrict_le_of_setAverage_norm_sub_le {y : E}
         rw [hCq]
         ring
 
-/-- **Campanato's theorem on a set with the measure density property.** Let `α > 0` and `c > 0`.
-Suppose that `Ω` has density at least `c` in every closed ball centred in `Ω` of radius `r > 0` at
-most twice the diameter of `Ω` (every radius, if `Ω` is unbounded):
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`. If `f` is locally integrable for `μ.restrict Ω` and its mean
-oscillation for `μ.restrict Ω` on these balls is at most `M r^α`, then the precise representative of
-`f` for `μ.restrict Ω` is `α`-Hölder continuous on `Ω`, with constant
-`2 · 2^α · 2ⁿ / (c (1 - 2^(-α))) · M`, where `n` is the dimension. It agrees with `f` almost
-everywhere on `Ω` (`TauCeti.MeasureTheory.ae_eq_preciseRepresentative_of_hasBesicovitchCovering`).
+/-- *Campanato's theorem on a set with the measure density property.* Let $`\alpha > 0` and
+$`c > 0`. Suppose that {lean}`Ω` has density at least {lean}`c` in every closed ball centred in
+{lean}`Ω` of radius $`r > 0` at most twice the diameter of {lean}`Ω` (every radius, if {lean}`Ω` is
+unbounded): $`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`. If {lean}`f` is locally integrable for
+{lean}`μ.restrict Ω` and its mean oscillation for {lean}`μ.restrict Ω` on these balls is at most
+$`M r^{\alpha}`, then the precise representative of {lean}`f` for {lean}`μ.restrict Ω` is
+{lean}`α`-Hölder continuous on {lean}`Ω`, with constant
+$`2 \cdot 2^{\alpha} \cdot 2^n / (c (1 - 2^{-\alpha})) \cdot M`, where $`n` is the dimension. It
+agrees with {lean}`f` almost everywhere on {lean}`Ω`
+({name}`TauCeti.MeasureTheory.ae_eq_preciseRepresentative_of_hasBesicovitchCovering`).
 -/
 theorem holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le {α M : ℝ≥0}
     (hα : 0 < α) (hc : 0 < c) (hf : LocallyIntegrable f (μ.restrict Ω))
@@ -563,15 +598,17 @@ theorem holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le {�
     (fun r hr hr' ↦ hdens x hx r hr (hdiam r hr')) (fun r hr hr' ↦ hdens y hy r hr (hdiam' r hr'))
     (fun r hr hr' ↦ hosc x hx r hr (hdiam r hr')) (fun r hr hr' ↦ hosc y hy r hr (hdiam' r hr'))
 
-/-- **Campanato's theorem on a set with the measure density property, below a fixed scale.** Let
-`α > 0`, `c > 0` and `ρ > 0`. Suppose that for every `x ∈ S`, `Ω` has density at least `c` in
-`closedBall x r` for `0 < r ≤ ρ`, `f` is integrable on `closedBall x ρ` for `μ.restrict Ω`, its mean
-oscillation for `μ.restrict Ω` on `closedBall x r` is at most `M r^α` for `0 < r ≤ ρ`, and the norm
-of its average for `μ.restrict Ω` over `closedBall x ρ` is at most `B`. Then the precise
-representative of `f` for `μ.restrict Ω` is `α`-Hölder continuous on `S`, with constant
-`2 · 2^α · (2ⁿ / (c (1 - 2^(-α))) · M + B ρ^(-α))`, where `n` is the dimension. The set `S` need not
-lie in `Ω`: its points may lie on the boundary of `Ω`, as long as `Ω` is dense enough around
-them. -/
+/-- *Campanato's theorem on a set with the measure density property, below a fixed scale.* Let
+$`\alpha > 0`, $`c > 0` and $`\rho > 0`. Suppose that for every $`x \in S`, {lean}`Ω` has density at
+least {lean}`c` in $`\operatorname{closedBall}(x, r)` for $`0 < r \le \rho`, {lean}`f` is integrable
+on {lean}`closedBall x ρ` for {lean}`μ.restrict Ω`, its mean oscillation for {lean}`μ.restrict Ω` on
+$`\operatorname{closedBall}(x, r)` is at most $`M r^{\alpha}` for $`0 < r \le \rho`, and the norm of
+its average for {lean}`μ.restrict Ω` over {lean}`closedBall x ρ` is at most {lean}`B`. Then the
+precise representative of {lean}`f` for {lean}`μ.restrict Ω` is {lean}`α`-Hölder continuous on
+{lean}`S`, with constant
+$`2 \cdot 2^{\alpha} \cdot (2^n / (c (1 - 2^{-\alpha})) \cdot M + B \rho^{-\alpha})`, where $`n` is
+the dimension. The set {lean}`S` need not lie in {lean}`Ω`: its points may lie on the boundary of
+{lean}`Ω`, as long as {lean}`Ω` is dense enough around them. -/
 theorem holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le
     {α : ℝ≥0} {S : Set E} {B : ℝ} (hα : 0 < α) (hc : 0 < c) (hρ : 0 < ρ)
     (hdens : ∀ x ∈ S, ∀ r, 0 < r → r ≤ ρ →
@@ -644,10 +681,11 @@ section NormedSpace
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F}
 
-/-- **Mean oscillation from a bound on the square mean oscillation.** Let `c > 0`, let `Ω` have
-density at least `c` in `closedBall z t`, and let `∫_{B(z, t) ∩ Ω} ‖g - g_t‖² ≤ X`, where `g_t` is
-the average of `g` over `ball z t ∩ Ω`. Then the mean oscillation of `g` on `closedBall z t` for
-`μ.restrict Ω` is at most `√(X / (c μ(B(z, t))))`. -/
+/-- *Mean oscillation from a bound on the square mean oscillation.* Let $`c > 0`, let {lean}`Ω` have
+density at least {lean}`c` in {lean}`closedBall z t`, and let
+$`\int_{B(z, t) \cap \Omega} \|g - g_t\|^2 \le X`, where $`g_t` is the average of {lean}`g` over
+{lean}`ball z t ∩ Ω`. Then the mean oscillation of {lean}`g` on {lean}`closedBall z t` for
+{lean}`μ.restrict Ω` is at most $`\sqrt{X / (c \mu(B(z, t)))}`. -/
 theorem setAverage_closedBall_restrict_norm_sub_le_sqrt_of_setIntegral_le {t X : ℝ} (hc : 0 < c)
     (ht : 0 < t) (hd : (c : ℝ≥0∞) * μ (closedBall z t) ≤ μ (closedBall z t ∩ Ω))
     (hg : MemLp g 2 (μ.restrict (ball z t ∩ Ω)))
@@ -672,10 +710,12 @@ theorem setAverage_closedBall_restrict_norm_sub_le_sqrt_of_setIntegral_le {t X :
   exact (div_le_div_of_nonneg_right hX (hcB.le.trans hdS)).trans
     (div_le_div_of_nonneg_left hX0 hcB hdS)
 
-/-- **Mean oscillation from square mean oscillation.** Let `c > 0`, let `Ω` have density at least
-`c` in `closedBall z t`, and let `∫_{B(z, t) ∩ Ω} ‖g - g_t‖² ≤ C V ((t / R)ⁿ (t / R)^{2κ})`, where
-`g_t` is the average of `g` over `ball z t ∩ Ω`. Then the mean oscillation of `g` on
-`closedBall z t` for `μ.restrict Ω` is at most `√(C V / (μ(B(z, R)) c)) R^{-κ} t^κ`. -/
+/-- *Mean oscillation from square mean oscillation.* Let $`c > 0`, let {lean}`Ω` have density at
+least {lean}`c` in {lean}`closedBall z t`, and let
+$`\int_{B(z, t) \cap \Omega} \|g - g_t\|^2 \le C V ((t / R)^n (t / R)^{2\kappa})`, where $`g_t` is
+the average of {lean}`g` over {lean}`ball z t ∩ Ω`. Then the mean oscillation of {lean}`g` on
+{lean}`closedBall z t` for {lean}`μ.restrict Ω` is at most
+$`\sqrt{C V / (\mu(B(z, R)) c)} R^{-\kappa} t^{\kappa}`. -/
 theorem setAverage_closedBall_restrict_norm_sub_le {κ C V R t : ℝ} (hc : 0 < c)
     (hR : 0 < R) (ht : 0 < t)
     (hd : (c : ℝ≥0∞) * μ (closedBall z t) ≤ μ (closedBall z t ∩ Ω))
@@ -699,10 +739,10 @@ theorem setAverage_closedBall_restrict_norm_sub_le {κ C V R t : ℝ} (hc : 0 < 
   rw [hrhs]
   exact setAverage_closedBall_restrict_norm_sub_le_sqrt_of_setIntegral_le hc ht hd hg hψ
 
-/-- **Bounded averages from an `L²` bound.** Let `c > 0`, let `Ω` have density at least `c` in
-`closedBall z t`, and let `S ⊇ ball z t ∩ Ω` have finite measure with `∫_S ‖g‖² ≤ Φ`. Then the
-average of `g` over `closedBall z t` for `μ.restrict Ω` has norm at most
-`√(Φ / (c μ(B(z, t))))`. -/
+/-- *Bounded averages from an $`L^2` bound.* Let $`c > 0`, let {lean}`Ω` have density at least
+{lean}`c` in {lean}`closedBall z t`, and let {lean}`S ⊇ ball z t ∩ Ω` have finite measure with
+$`\int_S \|g\|^2 \le \Phi`. Then the average of {lean}`g` over {lean}`closedBall z t` for
+{lean}`μ.restrict Ω` has norm at most $`\sqrt{\Phi / (c \mu(B(z, t)))}`. -/
 theorem norm_setAverage_closedBall_restrict_le_sqrt {S : Set E} {t Φ : ℝ} (hc : 0 < c)
     (ht : 0 < t) (hd : (c : ℝ≥0∞) * μ (closedBall z t) ≤ μ (closedBall z t ∩ Ω))
     (hS : ball z t ∩ Ω ⊆ S) (hSfin : μ S ≠ ⊤) (hg : MemLp g 2 (μ.restrict S))
@@ -722,10 +762,10 @@ theorem norm_setAverage_closedBall_restrict_le_sqrt {S : Set E} {t Φ : ℝ} (hc
     (sq_nonneg _)).trans (h1.trans h2)
 
 omit [Nontrivial E] in
-/-- **Averages bounded by a Lebesgue norm, on a set with the measure density property.** Let
-`p ≥ 1` and `c > 0`. If `Ω` has density at least `c` in `closedBall x r`, `r > 0`, then the
-average of `g` over `closedBall x r` for `μ.restrict Ω` has norm at most
-`(c rⁿ μ(B(0, 1)))^(-1/p) ‖g‖_{Lᵖ(Ω)}`, where `n` is the dimension. -/
+/-- *Averages bounded by a Lebesgue norm, on a set with the measure density property.* Let
+$`p \ge 1` and $`c > 0`. If {lean}`Ω` has density at least {lean}`c` in {lean}`closedBall x r`,
+$`r > 0`, then the average of {lean}`g` over {lean}`closedBall x r` for {lean}`μ.restrict Ω` has
+norm at most $`(c r^n \mu(B(0, 1)))^{-1/p} \|g\|_{L^p(\Omega)}`, where $`n` is the dimension. -/
 theorem enorm_setAverage_closedBall_restrict_le_mul_eLpNorm {x : E} {p r : ℝ} (hp : 1 ≤ p)
     (hc : 0 < c) (hr : 0 < r) (hd : (c : ℝ≥0∞) * μ (closedBall x r) ≤ μ (closedBall x r ∩ Ω)) :
     ‖⨍ y in closedBall x r, g y ∂μ.restrict Ω‖ₑ ≤
@@ -744,9 +784,10 @@ theorem enorm_setAverage_closedBall_restrict_le_mul_eLpNorm {x : E} {p r : ℝ} 
     (μ.ofReal_mul_rpow_mul_le_addHaar_restrict_closedBall x hr hd) (inv_nonneg.2 hp0.le)))
     (eLpNorm_restrict_le _ _ _ _)
 
-/-- **The average over a ball inside a dense set.** If `Ω` has density at least `c` in
-`closedBall z s`, `0 < s ≤ R`, and `∫_{B(z, R) ∩ Ω} ‖g‖² ≤ V`, then the average `g_s` of `g` over
-`ball z s ∩ Ω` satisfies `c (s / R)ⁿ μ(B(z, R)) ‖g_s‖² ≤ V`, where `n` is the dimension. -/
+/-- *The average over a ball inside a dense set.* If {lean}`Ω` has density at least {lean}`c` in
+{lean}`closedBall z s`, $`0 < s \le R`, and $`\int_{B(z, R) \cap \Omega} \|g\|^2 \le V`, then the
+average $`g_s` of {lean}`g` over {lean}`ball z s ∩ Ω` satisfies
+$`c (s / R)^n \mu(B(z, R)) \|g_s\|^2 \le V`, where $`n` is the dimension. -/
 theorem mul_sq_norm_setAverage_ball_inter_le {s R V : ℝ} (hs : 0 < s) (hsR : s ≤ R)
     (hd : (c : ℝ≥0∞) * μ (closedBall z s) ≤ μ (closedBall z s ∩ Ω))
     (hg : MemLp g 2 (μ.restrict (ball z R ∩ Ω))) (hΦR : ∫ x in ball z R ∩ Ω, ‖g x‖ ^ 2 ∂μ ≤ V) :
@@ -768,11 +809,11 @@ end NormedSpace
 
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] {g : E → F}
 
-/-- **Mean oscillation from the distance to a constant.** Let `c > 0`, let `Ω` have density at
-least `c` in `closedBall x t`, and let `D ⊇ ball x t ∩ Ω`. For every constant `p`, the mean
-oscillation of `g` on `closedBall x t` for `μ.restrict Ω` is at most
-`√(∫_D ‖g - p‖² / (c μ(B(x, t))))`. So a square mean distance to a constant on a larger set, such
-as a ball with another centre, bounds the mean oscillation on a smaller ball. -/
+/-- *Mean oscillation from the distance to a constant.* Let $`c > 0`, let {lean}`Ω` have density at
+least {lean}`c` in {lean}`closedBall x t`, and let {lean}`D ⊇ ball x t ∩ Ω`. For every constant
+{lean}`p`, the mean oscillation of {lean}`g` on {lean}`closedBall x t` for {lean}`μ.restrict Ω` is
+at most $`\sqrt{\int_D \|g - p\|^2 / (c \mu(B(x, t)))}`. So a square mean distance to a constant on
+a larger set, such as a ball with another centre, bounds the mean oscillation on a smaller ball. -/
 theorem setAverage_closedBall_restrict_norm_sub_le_sqrt {D : Set E} {x : E} {t : ℝ} {p : F}
     (hc : 0 < c) (ht : 0 < t)
     (hd : (c : ℝ≥0∞) * μ (closedBall x t) ≤ μ (closedBall x t ∩ Ω))
@@ -786,14 +827,15 @@ theorem setAverage_closedBall_restrict_norm_sub_le_sqrt {D : Set E} {x : E} {t :
       (hgp.mono_set hD)).trans
     (setIntegral_mono_set hgp (ae_of_all _ fun _ => by positivity) hD.eventuallySubset)
 
-/-- **Bounded averages from Campanato decay.** Let `κ > 0`, `θ ∈ (0, 1]` and `c > 0`. Let `Ω` have
-density at least `c` in the closed balls `closedBall z t`, `0 < t ≤ θ R`, let `g` be square
-integrable on `ball z R ∩ Ω` with `∫_{B(z, R) ∩ Ω} ‖g‖² ≤ V`, and let
-`∫_{B(z, t) ∩ Ω} ‖g - g_t‖² ≤ C₂ V (t / R)^{n+2κ}` for `0 < t ≤ θ R`, where `g_t` is the average of
-`g` over `ball z t ∩ Ω` and `n` is the dimension. Then for `0 < t ≤ θ R`,
-`‖g_t‖² ≤ (2 / (c θⁿ) + 2 c'² C₂ / c) V / μ(B(z, R))`, where `c' = 2ⁿ / (c (1 - 2^{-κ}))` is the
-constant of Campanato's estimate
-(`TauCeti.MeasureTheory.norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le`). -/
+/-- *Bounded averages from Campanato decay.* Let $`\kappa > 0`, $`\theta \in (0, 1]` and $`c > 0`.
+Let {lean}`Ω` have density at least {lean}`c` in the closed balls {lean}`closedBall z t`,
+$`0 < t \le \theta R`, let {lean}`g` be square integrable on {lean}`ball z R ∩ Ω` with
+$`\int_{B(z, R) \cap \Omega} \|g\|^2 \le V`, and let
+$`\int_{B(z, t) \cap \Omega} \|g - g_t\|^2 \le C_2 V (t / R)^{n+2\kappa}` for $`0 < t \le \theta R`,
+where $`g_t` is the average of {lean}`g` over {lean}`ball z t ∩ Ω` and $`n` is the dimension. Then
+for $`0 < t \le \theta R`, $`\|g_t\|^2 \le (2 / (c \theta^n) + 2 c'^2 C_2 / c) V / \mu(B(z, R))`,
+where $`c' = 2^n / (c (1 - 2^{-\kappa}))` is the constant of Campanato's estimate
+({name}`TauCeti.MeasureTheory.norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le`). -/
 private lemma sq_norm_setAverage_ball_inter_le {κ θ C₂ R V t : ℝ} (hκ : 0 < κ) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) (hC₂ : 0 ≤ C₂) (hc : 0 < c)
     (hdens : ∀ t, 0 < t → t ≤ θ * R →
@@ -852,20 +894,22 @@ private lemma sq_norm_setAverage_ball_inter_le {κ θ C₂ R V t : ℝ} (hκ : 0
     _ ≤ 2 * (W / (c * θ ^ finrank ℝ E)) + 2 * (cc ^ 2 * (C₂ / c) * W) := by rw [hsq]; gcongr
     _ = _ := by ring
 
-/-- **Morrey decay from Campanato decay, on a set with the measure density property.** Let
-`κ > 0`, `θ ∈ (0, 1]`, `C₂ ≥ 0` and `c > 0`, and let `n` be the dimension. There is `C₃`,
-depending only on `n`, `κ`, `θ`, `C₂` and `c`, such that the following holds. Let `Ω` have density
-at least `c` in the closed balls `closedBall z t`, `0 < t ≤ θ R`, that is
-`c μ(B(z, t)) ≤ μ(B(z, t) ∩ Ω)`, let `g` be square integrable on `ball z R ∩ Ω` with
-`∫_{B(z, R) ∩ Ω} ‖g‖² ≤ V`, and let `∫_{B(z, t) ∩ Ω} ‖g - g_t‖² ≤ C₂ V (t / R)^{n+2κ}` for
-`0 < t ≤ θ R`, where `g_t` is the average of `g` over `ball z t ∩ Ω`. Then
+/-- *Morrey decay from Campanato decay, on a set with the measure density property.* Let
+$`\kappa > 0`, $`\theta \in (0, 1]`, $`C_2 \ge 0` and $`c > 0`, and let $`n` be the dimension. There
+is $`C_3`, depending only on $`n`, {lean}`κ`, {lean}`θ`, {lean}`C₂` and {lean}`c`, such that the
+following holds. Let $`\Omega` have density at least {lean}`c` in the closed balls
+$`\operatorname{closedBall}(z, t)`, $`0 < t \le \theta R`, that is
+$`c \mu(B(z, t)) \le \mu(B(z, t) \cap \Omega)`, let $`g` be square integrable on
+$`\operatorname{ball}(z, R) \cap \Omega` with $`\int_{B(z, R) \cap \Omega} \|g\|^2 \le V`, and let
+$`\int_{B(z, t) \cap \Omega} \|g - g_t\|^2 \le C_2 V (t / R)^{n+2\kappa}` for $`0 < t \le \theta R`,
+where $`g_t` is the average of $`g` over $`\operatorname{ball}(z, t) \cap \Omega`. Then
 
-`∫_{B(z, t) ∩ Ω} ‖g‖² ≤ C₃ V (t / R)ⁿ` for `0 < t ≤ θ R`.
+$`\int_{B(z, t) \cap \Omega} \|g\|^2 \le C_3 V (t / R)^n` for $`0 < t \le \theta R`.
 
-By Campanato's estimate the averages `g_t` stay bounded, so the mass of `g` decays like the
-volume of the balls. This is the step from Campanato decay to Morrey decay with the full exponent
-in Campanato's approach to the Schauder estimates, both in the interior (`Ω = univ`, `c = 1`) and
-at a flat boundary (`Ω` a half-space, `c = 1 / 2`). -/
+By Campanato's estimate the averages $`g_t` stay bounded, so the mass of $`g` decays like the volume
+of the balls. This is the step from Campanato decay to Morrey decay with the full exponent in
+Campanato's approach to the Schauder estimates, both in the interior ({forward_lean}`Ω = univ`,
+$`c = 1`) and at a flat boundary ($`\Omega` a half-space, $`c = 1 / 2`). -/
 theorem exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow {κ θ C₂ : ℝ} (hκ : 0 < κ)
     (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC₂ : 0 ≤ C₂) (hc : 0 < c) :
     ∃ C₃ : ℝ, 0 ≤ C₃ ∧ ∀ {Ω : Set E} {g : E → F} {z : E} {R V : ℝ},
@@ -917,11 +961,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : E → F} {x : E} {M α ρ : ℝ}
 
-/-- **Averages over concentric balls.** Let `α > 0`. If `f` is integrable on `closedBall x ρ`
-and its mean oscillation on `closedBall x r` is at most `M r^α` for `0 < r ≤ ρ`, then the averages
-of `f` over `closedBall x ε` and `closedBall x r`, `0 < ε ≤ r ≤ ρ`, differ by at most
-`2ⁿ / (1 - 2^(-α)) · M r^α`, where `n` is the dimension. The proof telescopes over dyadic
-radii. -/
+/-- *Averages over concentric balls.* Let $`\alpha > 0`. If {lean}`f` is integrable on
+{lean}`closedBall x ρ` and its mean oscillation on {lean}`closedBall x r` is at most $`M r^{\alpha}`
+for $`0 < r \le \rho`, then the averages of {lean}`f` over {lean}`closedBall x ε` and
+{lean}`closedBall x r`, $`0 < \varepsilon \le r \le \rho`, differ by at most
+$`2^n / (1 - 2^{-\alpha}) \cdot M r^{\alpha}`, where $`n` is the dimension. The proof telescopes
+over dyadic radii. -/
 theorem norm_setAverage_closedBall_sub_setAverage_closedBall_le (hα : 0 < α)
     (hf : IntegrableOn f (closedBall x ρ) μ)
     (hosc : ∀ r, 0 < r → r ≤ ρ →
@@ -932,10 +977,11 @@ theorem norm_setAverage_closedBall_sub_setAverage_closedBall_le (hα : 0 < α)
   simpa using norm_setAverage_closedBall_restrict_sub_setAverage_closedBall_le (Ω := univ) (c := 1)
     hα one_pos (by simpa using hf) (fun _ _ _ ↦ by simp) (by simpa using hosc) hε hεr hrρ
 
-/-- **Mean oscillation decay gives convergence of the averages.** Let `α > 0` and `ρ > 0`. If
-the mean oscillation of `f` on `closedBall x r` is at most `M r^α` for `0 < r ≤ ρ`, then the
-averages of `f` over the closed balls around `x` converge to the precise representative of `f`
-at `x`. (If `f` is integrable on no ball around `x`, all the averages are `0` by convention.) -/
+/-- *Mean oscillation decay gives convergence of the averages.* Let $`\alpha > 0` and $`\rho > 0`.
+If the mean oscillation of {lean}`f` on $`\operatorname{closedBall}(x, r)` is at most
+$`M r^{\alpha}` for $`0 < r \le \rho`, then the averages of {lean}`f` over the closed balls around
+{lean}`x` converge to the precise representative of {lean}`f` at {lean}`x`. (If {lean}`f` is
+integrable on no ball around {lean}`x`, all the averages are $`0` by convention.) -/
 theorem tendsto_setAverage_closedBall_preciseRepresentative_of_setAverage_norm_sub_le
     (hα : 0 < α) (hρ : 0 < ρ)
     (hosc : ∀ r, 0 < r → r ≤ ρ →
@@ -946,11 +992,11 @@ theorem tendsto_setAverage_closedBall_preciseRepresentative_of_setAverage_norm_s
     tendsto_setAverage_closedBall_restrict_preciseRepresentative_of_setAverage_norm_sub_le
       (Ω := univ) (c := 1) hα hρ one_pos (fun _ _ _ ↦ by simp) (by simpa using hosc)
 
-/-- **The rate of convergence of the averages.** Let `α > 0`. If `f` is integrable on
-`closedBall x ρ` and its mean oscillation on `closedBall x r` is at most `M r^α` for
-`0 < r ≤ ρ`, then for `0 < r ≤ ρ` the average of `f` over `closedBall x r` lies within
-`2ⁿ / (1 - 2^(-α)) · M r^α` of the precise representative of `f` at `x`, where `n` is the
-dimension. -/
+/-- *The rate of convergence of the averages.* Let $`\alpha > 0`. If {lean}`f` is integrable on
+{lean}`closedBall x ρ` and its mean oscillation on {lean}`closedBall x r` is at most $`M r^{\alpha}`
+for $`0 < r \le \rho`, then for $`0 < r \le \rho` the average of {lean}`f` over
+{lean}`closedBall x r` lies within $`2^n / (1 - 2^{-\alpha}) \cdot M r^{\alpha}` of the precise
+representative of {lean}`f` at {lean}`x`, where $`n` is the dimension. -/
 theorem norm_setAverage_closedBall_sub_preciseRepresentative_le (hα : 0 < α)
     (hf : IntegrableOn f (closedBall x ρ) μ)
     (hosc : ∀ r, 0 < r → r ≤ ρ →
@@ -961,10 +1007,12 @@ theorem norm_setAverage_closedBall_sub_preciseRepresentative_le (hα : 0 < α)
   simpa using norm_setAverage_closedBall_restrict_sub_preciseRepresentative_le (Ω := univ)
     (c := 1) hα one_pos (by simpa using hf) (fun _ _ _ ↦ by simp) (by simpa using hosc) hr hrρ
 
-/-- **The local Campanato estimate.** Let `α > 0` and `d = dist x y`. If `f` has mean oscillation
-at most `M r^α` on `closedBall x r` for `0 < r ≤ 2 d` and on `closedBall y r` for `0 < r ≤ d`,
-and is integrable on `closedBall x (2 d)`, then the precise representatives of `f` at `x`
-and `y` differ by at most `2 · 2^α · 2ⁿ / (1 - 2^(-α)) · M d^α`, where `n` is the dimension. -/
+/-- *The local Campanato estimate.* Let $`\alpha > 0` and $`d = \operatorname{dist}(x, y)`. If
+{lean}`f` has mean oscillation at most $`M r^{\alpha}` on $`\operatorname{closedBall}(x, r)` for
+$`0 < r \le 2 d` and on $`\operatorname{closedBall}(y, r)` for $`0 < r \le d`, and is integrable on
+$`\operatorname{closedBall}(x, 2 d)`, then the precise representatives of {lean}`f` at {lean}`x` and
+{lean}`y` differ by at most $`2 \cdot 2^{\alpha} \cdot 2^n / (1 - 2^{-\alpha}) \cdot M d^{\alpha}`,
+where $`n` is the dimension. -/
 theorem dist_preciseRepresentative_le_of_setAverage_norm_sub_le {y : E}
     (hα : 0 < α) (hf : IntegrableOn f (closedBall x (2 * dist x y)) μ)
     (hoscx : ∀ r, 0 < r → r ≤ 2 * dist x y →
@@ -977,11 +1025,13 @@ theorem dist_preciseRepresentative_le_of_setAverage_norm_sub_le {y : E}
     (c := 1) hα one_pos (by simpa using hf) (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
     (by simpa using hoscx) (by simpa using hoscy)
 
-/-- **Campanato's theorem on a set, below a fixed scale.** Let `α > 0` and `ρ > 0`. Suppose that
-for every `x ∈ S`, `f` is integrable on `closedBall x ρ`, has mean oscillation at most `M r^α` on
-`closedBall x r` for `0 < r ≤ ρ`, and the norm of its average over `closedBall x ρ` is at most
-`B`. Then the precise representative of `f` is `α`-Hölder continuous on `S`, with constant
-`2 · 2^α · (2ⁿ / (1 - 2^(-α)) · M + B ρ^(-α))`, where `n` is the dimension. -/
+/-- *Campanato's theorem on a set, below a fixed scale.* Let $`\alpha > 0` and $`\rho > 0`. Suppose
+that for every $`x \in S`, {lean}`f` is integrable on {lean}`closedBall x ρ`, has mean oscillation
+at most $`M r^{\alpha}` on $`\operatorname{closedBall}(x, r)` for $`0 < r \le \rho`, and the norm of
+its average over {lean}`closedBall x ρ` is at most {lean}`B`. Then the precise representative of
+{lean}`f` is {lean}`α`-Hölder continuous on {lean}`S`, with constant
+$`2 \cdot 2^{\alpha} \cdot (2^n / (1 - 2^{-\alpha}) \cdot M + B \rho^{-\alpha})`, where $`n` is the
+dimension. -/
 theorem holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le {α : ℝ≥0} {S : Set E}
     {B : ℝ} (hα : 0 < α) (hρ : 0 < ρ) (hf : ∀ x ∈ S, IntegrableOn f (closedBall x ρ) μ)
     (hosc : ∀ x ∈ S, ∀ r, 0 < r → r ≤ ρ →
@@ -998,11 +1048,11 @@ theorem holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le {α : ℝ�
       (by simpa only [Measure.restrict_univ] using hosc)
       (by simpa only [Measure.restrict_univ] using havg)
 
-/-- **Campanato's theorem.** Let `α > 0`, and let `f` be locally integrable, with mean oscillation
-on every closed ball of radius `r > 0` at most `M r^α`. Then the precise representative of `f`
-is `α`-Hölder continuous, with constant `2 · 2^α · 2ⁿ / (1 - 2^(-α)) · M`, where `n` is the
-dimension. It agrees with `f` almost everywhere
-(`TauCeti.MeasureTheory.ae_eq_preciseRepresentative`). -/
+/-- *Campanato's theorem.* Let $`\alpha > 0`, and let {lean}`f` be locally integrable, with mean
+oscillation on every closed ball of radius $`r > 0` at most $`M r^{\alpha}`. Then the precise
+representative of {lean}`f` is {lean}`α`-Hölder continuous, with constant
+$`2 \cdot 2^{\alpha} \cdot 2^n / (1 - 2^{-\alpha}) \cdot M`, where $`n` is the dimension. It agrees
+with {lean}`f` almost everywhere ({name}`TauCeti.MeasureTheory.ae_eq_preciseRepresentative`). -/
 theorem holderWith_preciseRepresentative_of_setAverage_norm_sub_le
     {α M : ℝ≥0} (hα : 0 < α) (hf : LocallyIntegrable f μ)
     (hosc : ∀ x r, 0 < r →
@@ -1018,9 +1068,10 @@ theorem holderWith_preciseRepresentative_of_setAverage_norm_sub_le
     (hf.integrableOn_isCompact (isCompact_closedBall _ _)) (fun r hr _ ↦ hosc x r hr)
     (fun r hr _ ↦ hosc y r hr)
 
-/-- **Campanato's characterization of Hölder continuity.** Let `α > 0`. A locally integrable
-function agrees almost everywhere with an `α`-Hölder continuous function if and only if its mean
-oscillation on closed balls of radius `r > 0` is at most `M r^α` for some constant `M`. -/
+/-- *Campanato's characterization of Hölder continuity.* Let $`\alpha > 0`. A locally integrable
+function agrees almost everywhere with an {lean}`α`-Hölder continuous function if and only if its
+mean oscillation on closed balls of radius $`r > 0` is at most $`M r^{\alpha}` for some constant
+$`M`. -/
 theorem exists_holderWith_ae_eq_iff_forall_setAverage_norm_sub_le {α : ℝ≥0}
     (hα : 0 < α) (hf : LocallyIntegrable f μ) :
     (∃ (K : ℝ≥0) (g : E → F), HolderWith K α g ∧ f =ᵐ[μ] g) ↔
@@ -1052,37 +1103,39 @@ variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [NormedAddCommG
   [NormedSpace ℝ F] {μ : Measure X} {Ω : Set X} {p lam : ℝ} {f g : X → F} {x : X} {r : ℝ}
 
 variable (μ Ω p lam f) in
-/-- The `p`-th power `[f]_{p,λ}^p` of the **Campanato seminorm** of `f` on `Ω` with exponents `p`
-and `λ`: the supremum, over the points `x ∈ Ω` and the radii `r > 0`, of
+/-- The {lean}`p`-th power $`[f]_{p,\lambda}^p` of the *Campanato seminorm* of {lean}`f` on
+{lean}`Ω` with exponents {lean}`p` and $`\lambda`: the supremum, over the points $`x \in \Omega` and
+the radii $`r > 0`, of
 
-`r^(-λ) ∫_{B(x, r) ∩ Ω} ‖f - f_{x,r}‖^p`, where `f_{x,r} = ⨍_{B(x, r) ∩ Ω} f`
+$`r^{-\lambda} \int_{B(x, r) \cap \Omega} \|f - f_{x,r}\|^p`, where
+$`f_{x,r} = ⨍_{B(x, r) \cap \Omega} f`
 
-and `B(x, r)` is the closed ball, both the integral and the average being taken for
-`μ.restrict Ω`. Following Giaquinta–Martinazzi, no `p`-th root is taken, so for `p > 0` this
-quantity scales by `|a|^p`, not `|a|`, when `f` is multiplied by `a`; the Campanato seminorm
-itself is its `p`-th root. The **Campanato space** `𝓛^{p,λ}(Ω)` consists of the functions for
-which it is finite. -/
+and $`B(x, r)` is the closed ball, both the integral and the average being taken for
+{lean}`μ.restrict Ω`. Following Giaquinta–Martinazzi, no {lean}`p`-th root is taken, so for $`p > 0`
+this quantity scales by $`|a|^p`, not $`|a|`, when {lean}`f` is multiplied by $`a`; the Campanato
+seminorm itself is its {lean}`p`-th root. The *Campanato space* $`\mathcal{L}^{p,\lambda}(\Omega)`
+consists of the functions for which it is finite. -/
 def campanatoSeminormPow : ℝ≥0∞ :=
   ⨆ x ∈ Ω, ⨆ (r : ℝ) (_ : 0 < r), ENNReal.ofReal (r ^ (-lam)) *
     ∫⁻ y in closedBall x r, ‖f y - ⨍ z in closedBall x r, f z ∂μ.restrict Ω‖ₑ ^ p ∂μ.restrict Ω
 
-/-- The defining formula of `campanatoSeminormPow`, the supremum of the rescaled `p`-th power mean
-oscillations over the points of `Ω` and the positive radii. -/
+/-- The defining formula of {name}`campanatoSeminormPow`, the supremum of the rescaled {lean}`p`-th
+power mean oscillations over the points of {lean}`Ω` and the positive radii. -/
 theorem campanatoSeminormPow_def :
     campanatoSeminormPow μ Ω p lam f = ⨆ x ∈ Ω, ⨆ (r : ℝ) (_ : 0 < r), ENNReal.ofReal (r ^ (-lam)) *
       ∫⁻ y in closedBall x r, ‖f y - ⨍ z in closedBall x r, f z ∂μ.restrict Ω‖ₑ ^ p
         ∂μ.restrict Ω := by
   simp only [campanatoSeminormPow]
 
-/-- The Campanato seminorm is at most `C` exactly when each of the quantities of which it is the
-supremum is. -/
+/-- The Campanato seminorm is at most {lean}`C` exactly when each of the quantities of which it is
+the supremum is. -/
 theorem campanatoSeminormPow_le_iff {C : ℝ≥0∞} :
     campanatoSeminormPow μ Ω p lam f ≤ C ↔ ∀ x ∈ Ω, ∀ r : ℝ, 0 < r →
       ENNReal.ofReal (r ^ (-lam)) * ∫⁻ y in closedBall x r,
         ‖f y - ⨍ z in closedBall x r, f z ∂μ.restrict Ω‖ₑ ^ p ∂μ.restrict Ω ≤ C := by
   simp only [campanatoSeminormPow, iSup_le_iff]
 
-/-- The quantity attached to a point `x ∈ Ω` and a radius `r > 0` is at most the Campanato
+/-- The quantity attached to a point $`x \in \Omega` and a radius $`r > 0` is at most the Campanato
 seminorm. -/
 theorem le_campanatoSeminormPow (hx : x ∈ Ω) (hr : 0 < r) :
     ENNReal.ofReal (r ^ (-lam)) * ∫⁻ y in closedBall x r,
@@ -1090,9 +1143,10 @@ theorem le_campanatoSeminormPow (hx : x ∈ Ω) (hr : 0 < r) :
         campanatoSeminormPow μ Ω p lam f :=
   campanatoSeminormPow_le_iff.1 le_rfl x hx r hr
 
-/-- The multiplied-out form of `le_campanatoSeminormPow`: for a point `x ∈ Ω` and a radius
-`r > 0`, the integral over `B(x, r) ∩ Ω` of `‖f - f_{x,r}‖^p`, where `f_{x,r}` is the average of
-`f` over `B(x, r) ∩ Ω`, is at most `r^λ [f]_{p,λ}^p`. -/
+/-- The multiplied-out form of {name}`le_campanatoSeminormPow`: for a point $`x \in \Omega` and a
+radius $`r > 0`, the integral over $`B(x, r) \cap \Omega` of $`\|f - f_{x,r}\|^p`, where $`f_{x,r}`
+is the average of {lean}`f` over $`B(x, r) \cap \Omega`, is at most
+$`r^{\lambda} [f]_{p,\lambda}^p`. -/
 theorem setLIntegral_enorm_sub_setAverage_rpow_le_mul_campanatoSeminormPow (hx : x ∈ Ω)
     (hr : 0 < r) :
     ∫⁻ y in closedBall x r, ‖f y - ⨍ z in closedBall x r, f z ∂μ.restrict Ω‖ₑ ^ p ∂μ.restrict Ω ≤
@@ -1107,7 +1161,7 @@ theorem setLIntegral_enorm_sub_setAverage_rpow_le_mul_campanatoSeminormPow (hx :
         gcongr
         exact le_campanatoSeminormPow hx hr
 
-/-- The Campanato seminorm only depends on the almost-everywhere class of `f` on `Ω`. -/
+/-- The Campanato seminorm only depends on the almost-everywhere class of {lean}`f` on {lean}`Ω`. -/
 theorem campanatoSeminormPow_congr_ae (h : f =ᵐ[μ.restrict Ω] g) :
     campanatoSeminormPow μ Ω p lam f = campanatoSeminormPow μ Ω p lam g := by
   simp only [campanatoSeminormPow]
@@ -1123,13 +1177,13 @@ theorem campanatoSeminormPow_congr_ae (h : f =ᵐ[μ.restrict Ω] g) :
 theorem campanatoSeminormPow_empty : campanatoSeminormPow μ ∅ p lam f = 0 := by
   simp [campanatoSeminormPow]
 
-/-- For `p > 0`, the Campanato seminorm of the zero function vanishes. -/
+/-- For $`p > 0`, the Campanato seminorm of the zero function vanishes. -/
 @[simp]
 theorem campanatoSeminormPow_zero (hp : 0 < p) :
     campanatoSeminormPow μ Ω p lam (0 : X → F) = 0 := by
   simp [campanatoSeminormPow, ENNReal.zero_rpow_of_pos hp]
 
-/-- For `p > 0`, the Campanato seminorm of a constant function vanishes: on every ball the function
+/-- For $`p > 0`, the Campanato seminorm of a constant function vanishes: on every ball the function
 equals its average. -/
 @[simp]
 theorem campanatoSeminormPow_const [CompleteSpace F] [ProperSpace X] [IsFiniteMeasureOnCompacts μ]
@@ -1142,12 +1196,13 @@ theorem campanatoSeminormPow_const [CompleteSpace F] [ProperSpace X] [IsFiniteMe
     rw [setAverage_const h0 hfin, sub_self, eNorm_zero, ENNReal.zero_rpow_of_pos hp, lintegral_zero,
       mul_zero]
 
-/-- **Campanato seminorms on nested sets.** For `p ≥ 1` and `Ω ⊆ Ω'`, the Campanato seminorm on the
-smaller set is controlled by the one on the larger set: `[f]_{p,λ;Ω}^p ≤ 2^p [f]_{p,λ;Ω'}^p`. On a
-ball `B` centred in `Ω`, the `p`-th power deviation of `f` from its average over `B ∩ Ω` is at most
-`2^p` times its deviation from any constant, in particular from its average over `B ∩ Ω'`, and the
-latter deviation only grows when `B ∩ Ω` is enlarged to `B ∩ Ω'`. No measurability of `f` or of
-the sets, and no finiteness of the measure, is needed. -/
+/-- *Campanato seminorms on nested sets.* For $`p \ge 1` and $`\Omega \subseteq \Omega'`, the
+Campanato seminorm on the smaller set is controlled by the one on the larger set:
+$`[f]_{p,\lambda;\Omega}^p \le 2^p [f]_{p,\lambda;\Omega'}^p`. On a ball $`B` centred in {lean}`Ω`,
+the {lean}`p`-th power deviation of {lean}`f` from its average over $`B \cap \Omega` is at most
+$`2^p` times its deviation from any constant, in particular from its average over $`B \cap \Omega'`,
+and the latter deviation only grows when $`B \cap \Omega` is enlarged to $`B \cap \Omega'`. No
+measurability of {lean}`f` or of the sets, and no finiteness of the measure, is needed. -/
 theorem campanatoSeminormPow_le_two_rpow_mul_of_subset [CompleteSpace F] {Ω' : Set X}
     (hp : 1 ≤ p) (hΩ : Ω ⊆ Ω') :
     campanatoSeminormPow μ Ω p lam f ≤ 2 ^ p * campanatoSeminormPow μ Ω' p lam f := by
@@ -1173,8 +1228,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : E → F} {Ω : Set E} {c : ℝ≥0}
   {p : ℝ} {x : E}
 
-/-- The exponent bookkeeping behind `λ = n + p α`:
-`r^(-(n + p α)) (K (2 r)^α)^p rⁿ = (2^α K)^p` for `r > 0`. -/
+/-- The exponent bookkeeping behind $`\lambda = n + p \alpha`:
+$`r^{-(n + p \alpha)} (K (2 r)^{\alpha})^p r^n = (2^{\alpha} K)^p` for $`r > 0`. -/
 private lemma rpow_neg_add_mul_mul_rpow_mul_pow_eq {n : ℕ} {K α : ℝ≥0} {r : ℝ} (hr : 0 < r) :
     r ^ (-((n : ℝ) + p * α)) * ((K * (2 * r) ^ (α : ℝ)) ^ p * r ^ n) =
       (2 ^ (α : ℝ) * K) ^ p := by
@@ -1189,10 +1244,11 @@ private lemma rpow_neg_add_mul_mul_rpow_mul_pow_eq {n : ℕ} {K α : ℝ≥0} {r
         ring
     _ = (2 ^ (α : ℝ) * K) ^ p := by rw [hexp, Real.rpow_zero, mul_one]
 
-/-- **Hölder functions lie in the Campanato space.** If `f` is `α`-Hölder continuous on a
-null-measurable set `Ω` with constant `K`, then for `p ≥ 0` the `p`-th power `[f]_{p,λ}^p` of its
-Campanato seminorm with exponents `p` and `λ = n + p α` is at most `(2^α K)^p μ(B(0, 1))`, where
-`n` is the dimension. -/
+/-- *Hölder functions lie in the Campanato space.* If {lean}`f` is {lean}`α`-Hölder continuous on a
+null-measurable set {lean}`Ω` with constant {lean}`K`, then for $`p \ge 0` the {lean}`p`-th power
+$`[f]_{p,\lambda}^p` of its Campanato seminorm with exponents {lean}`p` and
+$`\lambda = n + p \alpha` is at most $`(2^{\alpha} K)^p \mu(B(0, 1))`, where $`n` is the dimension.
+-/
 theorem campanatoSeminormPow_le_of_holderOnWith {K α : ℝ≥0} (hp : 0 ≤ p)
     (hΩ : NullMeasurableSet Ω μ) (hf : HolderOnWith K α f Ω)
     (hfm : AEStronglyMeasurable f (μ.restrict Ω)) :
@@ -1224,11 +1280,11 @@ theorem campanatoSeminormPow_le_of_holderOnWith {K α : ℝ≥0} (hp : 0 ≤ p)
         ring
 
 omit [CompleteSpace F] in
-/-- **The Campanato seminorm bounds the mean oscillation.** If `Ω` has density at least `c > 0` in
-`closedBall x r`, `x ∈ Ω`, and the `p`-th power `[f]_{p,λ}^p` of the Campanato seminorm of `f`
-with exponents `p ≥ 1` and `λ = n + p α` is at most `M`, then the mean oscillation of `f` on
-`closedBall x r` for `μ.restrict Ω` is at most `(M / (c μ(B(0, 1))))^(1/p) r^α`, where `n` is the
-dimension. -/
+/-- *The Campanato seminorm bounds the mean oscillation.* If {lean}`Ω` has density at least $`c > 0`
+in {lean}`closedBall x r`, $`x \in \Omega`, and the {lean}`p`-th power $`[f]_{p,\lambda}^p` of the
+Campanato seminorm of {lean}`f` with exponents $`p \ge 1` and $`\lambda = n + p \alpha` is at most
+{lean}`M`, then the mean oscillation of {lean}`f` on {lean}`closedBall x r` for {lean}`μ.restrict Ω`
+is at most $`(M / (c \mu(B(0, 1))))^{1/p} r^{\alpha}`, where $`n` is the dimension. -/
 theorem setAverage_norm_sub_le_of_campanatoSeminormPow_le {M : ℝ≥0} {α r : ℝ} (hp : 1 ≤ p)
     (hc : 0 < c) (hM : campanatoSeminormPow μ Ω p (finrank ℝ E + p * α) f ≤ M) (hx : x ∈ Ω)
     (hr : 0 < r) (hd : (c : ℝ≥0∞) * μ (closedBall x r) ≤ μ (closedBall x r ∩ Ω)) :
@@ -1275,13 +1331,14 @@ theorem setAverage_norm_sub_le_of_campanatoSeminormPow_le {M : ℝ≥0} {α r : 
         rw [Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_mul hr.le, mul_comm p α,
           mul_assoc, mul_inv_cancel₀ hp0.ne', mul_one]
 
-/-- **Campanato's characterization of Hölder continuity on a set with the measure density
-property.** Let `α > 0`, `p ≥ 1` and `c > 0`, and let `Ω` be a null-measurable set with density
-at least `c` in every closed ball centred in `Ω` of radius `r > 0` at most twice the diameter of
-`Ω` (every radius, if `Ω` is unbounded): `c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`. A function `f` locally
-integrable for `μ.restrict Ω` agrees almost everywhere on `Ω` with a function that is `α`-Hölder
-continuous on `Ω` if and only if it belongs to the Campanato space `𝓛^{p,λ}(Ω)` for
-`λ = n + p α`, where `n` is the dimension. -/
+/-- *Campanato's characterization of Hölder continuity on a set with the measure density property.*
+Let $`\alpha > 0`, $`p \ge 1` and $`c > 0`, and let {lean}`Ω` be a null-measurable set with density
+at least {lean}`c` in every closed ball centred in {lean}`Ω` of radius $`r > 0` at most twice the
+diameter of {lean}`Ω` (every radius, if {lean}`Ω` is unbounded):
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`. A function {lean}`f` locally integrable for
+{lean}`μ.restrict Ω` agrees almost everywhere on {lean}`Ω` with a function that is {lean}`α`-Hölder
+continuous on {lean}`Ω` if and only if it belongs to the Campanato space
+$`\mathcal{L}^{p,\lambda}(\Omega)` for $`\lambda = n + p \alpha`, where $`n` is the dimension. -/
 theorem exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top {α : ℝ≥0}
     (hα : 0 < α) (hp : 1 ≤ p) (hc : 0 < c) (hΩ : NullMeasurableSet Ω μ)
     (hf : LocallyIntegrable f (μ.restrict Ω))
@@ -1307,14 +1364,15 @@ theorem exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top {α : ℝ≥0}
     rw [Real.coe_toNNReal _ (by positivity)]
     exact setAverage_norm_sub_le_of_campanatoSeminormPow_le hp hc hM hx hr (hdens x hx r hr hr')
 
-/-- **Campanato spaces beyond `λ = n + p`.** Let `α > 1`, `p ≥ 1` and `c > 0`, and let `Ω` be a
-preconnected open set with density at least `c` in every closed ball centred in `Ω` of radius
-`r > 0` at most twice the diameter of `Ω` (every radius, if `Ω` is unbounded):
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`. A function `f` locally integrable for `μ.restrict Ω` belongs to
-the Campanato space `𝓛^{p,λ}(Ω)` for `λ = n + p α`, where `n` is the dimension, if and only if it
-is almost everywhere constant on `Ω`. So Campanato's characterization
-`exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top` carries information only for
-`n < λ ≤ n + p`. -/
+/-- *Campanato spaces beyond $`\lambda = n + p`.* Let $`\alpha > 1`, $`p \ge 1` and $`c > 0`, and
+let {lean}`Ω` be a preconnected open set with density at least {lean}`c` in every closed ball
+centred in {lean}`Ω` of radius $`r > 0` at most twice the diameter of {lean}`Ω` (every radius, if
+{lean}`Ω` is unbounded): $`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`. A function {lean}`f`
+locally integrable for {lean}`μ.restrict Ω` belongs to the Campanato space
+$`\mathcal{L}^{p,\lambda}(\Omega)` for $`\lambda = n + p \alpha`, where $`n` is the dimension, if
+and only if it is almost everywhere constant on {lean}`Ω`. So Campanato's characterization
+{name}`exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top` carries information only for
+$`n < \lambda \le n + p`. -/
 theorem exists_ae_eq_const_iff_campanatoSeminormPow_ne_top {α : ℝ≥0} (hα : 1 < α) (hp : 1 ≤ p)
     (hc : 0 < c) (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hf : LocallyIntegrable f (μ.restrict Ω))

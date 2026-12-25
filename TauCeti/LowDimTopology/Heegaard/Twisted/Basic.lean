@@ -10,103 +10,111 @@ public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.Algebra.MonoidAlgebra.Augmentation.Basic
 public import TauCeti.Algebra.MonoidAlgebra.Units
 public import TauCeti.LowDimTopology.Heegaard.HatDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted hat differential of a Heegaard diagram
 
-The hat differential of a Heegaard diagram counts, modulo two, the domains of holomorphic disks
-from one generator to another. Its *twisted* version remembers, for each counted domain, a class
-in the group of periodic domains, and so has coefficients in the group ring
-`R = 𝔽₂[t^P : P periodic]`. Two domains from `x` to `y` avoiding the basepoints differ by a
-periodic domain, so a choice of reference domains turns domains into periodic labels: choose, in
-each class of generators joined by domains avoiding the basepoints, a reference generator `x₀`,
-and for every generator `x` of the class a domain `D_x` from `x₀` to `x` avoiding the basepoints.
-A domain `D` from `x` to `y` then has the label
+The hat differential of a Heegaard diagram counts, modulo two, the domains of holomorphic disks from
+one generator to another. Its _twisted_ version remembers, for each counted domain, a class in the
+group of periodic domains, and so has coefficients in the group ring
+$`R = \mathbb{F}_2[t^P : P \text{ periodic}]`. Two domains from $`x` to $`y` avoiding the basepoints
+differ by a periodic domain, so a choice of reference domains turns domains into periodic labels:
+choose, in each class of generators joined by domains avoiding the basepoints, a reference generator
+$`x_0`, and for every generator $`x` of the class a domain $`D_x` from $`x_0` to $`x` avoiding the
+basepoints. A domain $`D` from $`x` to $`y` then has the label
 
-`A(D) = D_x + D - D_y`,
+$`A(D) = D_x + D - D_y`,
 
-a domain from `x₀` to itself avoiding the basepoints, that is, a periodic domain. Labels are
-additive under juxtaposition, `A(D) + A(E) = A(D + E)`, and a periodic domain from `x` to itself
-is its own label. The twisted coefficient from `x` to `y` is `∑_D t^{A(D)}`, the sum over the
-domains counted by the hat differential, and the twisted hat differential is the `R`-linear map
-on the free `R`-module on generators with these coefficients. On a geometric diagram the
-periodic domains of a diagram with `b` basepoints of `Y` are the second homology of
-`Y # (b - 1) (S¹ × S²)`, and this is the hat Floer complex with twisted coefficients in its
+a domain from $`x_0` to itself avoiding the basepoints, that is, a periodic domain. Labels are
+additive under juxtaposition, $`A(D) + A(E) = A(D + E)`, and a periodic domain from $`x` to itself
+is its own label. The twisted coefficient from $`x` to $`y` is $`\sum_D t^{A(D)}`, the sum over the
+domains counted by the hat differential, and the twisted hat differential is the $`R`-linear map
+on the free $`R`-module on generators with these coefficients. On a geometric diagram the
+periodic domains of a diagram with $`b` basepoints of $`Y` are the second homology of
+$`Y \# (b - 1)(S^1 \times S^2)`, and this is the hat Floer complex with twisted coefficients in its
 group ring; that identification is geometric and is not formalized here.
 
-Setting every `t^P` to `1`, the coefficient-sum augmentation `R → 𝔽₂`
-(`MonoidAlgebra.augmentation`), sends each twisted coefficient to the ordinary one, the number of
-counted domains modulo two. Hence the augmentation of the twisted differential is the hat
-differential `TauCeti.HeegaardRegionSystem.hatDifferential`, at the level of chains. This is a
+Setting every $`t^P` to $`1`, the coefficient-sum augmentation $`R \to \mathbb{F}_2`
+({name}`MonoidAlgebra.augmentation`), sends each twisted coefficient to the ordinary one, the number
+of counted domains modulo two. Hence the augmentation of the twisted differential is the hat
+differential {name}`TauCeti.HeegaardRegionSystem.hatDifferential`, at the level of chains. This is a
 chain-level comparison only: homology does not commute with the augmentation, which is not flat.
 
 The twisted complex depends on the reference domains only up to an explicit isomorphism. Two
-choices with the same reference generators differ at each generator `x` by the periodic domain
-`a(x) = D'_x - D_x`, the coefficients are related by `c'(x, y) = t^{a(x) - a(y)} c(x, y)`, and the
-diagonal map `x ↦ t^{a(x)} x` is an isomorphism of `R`-modules intertwining the two twisted
+choices with the same reference generators differ at each generator $`x` by the periodic domain
+$`a(x) = D'_x - D_x`, the coefficients are related by $`c'(x, y) = t^{a(x) - a(y)} c(x, y)`, and the
+diagonal map $`x \mapsto t^{a(x)} x` is an isomorphism of $`R`-modules intertwining the two twisted
 differentials.
 
-Changing the reference generators reduces to this. If `x₀` is the reference generator of `x` for
-`r`, replacing each reference domain `D_x` of `r` by `D'_{x₀} + D_x`, which starts at the reference
-generator of `x` for another choice `r'`, gives reference domains with the reference generators of
-`r'` (`TauCeti.HeegaardRegionSystem.ReferenceDomains.rebase`). This adds the same domain at both
-ends of every counted domain, whose ends lie in one class, so the labels, the twisted coefficients
-and the twisted differential are unchanged. Hence for any two choices of reference data the
-twisted complexes are isomorphic by a diagonal map `x ↦ t^{a(x)} x`, one squares to zero exactly
-when the other does, and their homologies are isomorphic as `R`-modules.
+Changing the reference generators reduces to this. If $`x_0` is the reference generator of $`x` for
+$`r`, replacing each reference domain $`D_x` of $`r` by $`D'_{x_0} + D_x`, which starts at the
+reference generator of $`x` for another choice $`r'`, gives reference domains with the reference
+generators of $`r'` ({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.rebase`). This adds the
+same domain at both ends of every counted domain, whose ends lie in one class, so the labels, the
+twisted coefficients and the twisted differential are unchanged. Hence for any two choices of
+reference data the twisted complexes are isomorphic by a diagonal map $`x \mapsto t^{a(x)} x`, one
+squares to zero exactly when the other does, and their homologies are isomorphic as $`R`-modules.
 
-As for the hat differential, `TauCeti.HeegaardRegionSystem.hatDomains` counts the domains of the
-supplied incidence data, and that this is the count of holomorphic disks is a theorem only for
+As for the hat differential, {name}`TauCeti.HeegaardRegionSystem.hatDomains` counts the domains of
+the supplied incidence data, and that this is the count of holomorphic disks is a theorem only for
 genuine nice diagrams; neither that nor the vanishing of the square of the differential is
 formalized here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains`: reference generators and reference domains.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.label`: the label `D_x + D - D_y` of a domain.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.shift`: the periodic domain `a(x) = D'_x - D_x`
-  between two choices of reference domains with the same reference generators.
-* `TauCeti.HeegaardRegionSystem.twistedHatCoefficient`: the twisted coefficient `∑_D t^{A(D)}`.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential`: the twisted hat differential.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv`: the diagonal isomorphism
-  `x ↦ t^{a(x)} x` between the twisted complexes of two choices of reference domains.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.rebase`: reference domains moved to the reference
-  generators of another choice.
-* `TauCeti.HeegaardRegionSystem.twistedHatHomologyEquiv`: the isomorphism between the twisted
-  homologies of any two choices of reference data.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains`: reference generators and reference
+  domains.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.label`: the label $`D_x + D - D_y` of a
+  domain.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.shift`: the periodic domain
+  $`a(x) = D'_x - D_x` between two choices of reference domains with the same reference generators.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient`: the twisted coefficient
+  $`\sum_D t^{A(D)}`.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential`: the twisted hat differential.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv`: the diagonal isomorphism
+  $`x \mapsto t^{a(x)} x` between the twisted complexes of two choices of reference domains.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.rebase`: reference domains moved to the
+  reference generators of another choice.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatHomologyEquiv`: the isomorphism between the
+  twisted homologies of any two choices of reference data.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.instNonempty`: reference domains exist.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.label_mem_periodicDomains`: labels are periodic.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.label_add`: labels are additive.
-* `TauCeti.HeegaardRegionSystem.augmentation_twistedHatCoefficient` and
-  `TauCeti.HeegaardRegionSystem.mapRange_augmentation_twistedHatDifferential`: the augmentation
-  of the twisted differential is the hat differential.
-* `TauCeti.HeegaardRegionSystem.sum_twistedHatCoefficient_mul_twistedHatCoefficient_eq_zero`: if
-  the twisted hat differential squares to zero, so does the matrix of its coefficients.
-* `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_eq_single_mul`: the coefficients for two
-  choices of reference domains differ by the monomials `t^{a(x) - a(y)}`.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv_twistedHatDifferential`: the diagonal
-  isomorphism intertwines the two twisted differentials.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_rebase`: moving the reference generators
-  does not change the twisted differential.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv_rebase_twistedHatDifferential`: for
-  any two choices of reference data, a diagonal isomorphism intertwines the twisted differentials.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_comp_self_eq_zero_iff`: whether the twisted
-  differential squares to zero does not depend on the reference data.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.instNonempty`: reference domains exist.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.label_mem_periodicDomains`: labels are
+  periodic.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.label_add`: labels are additive.
+* {forward}`TauCeti.HeegaardRegionSystem.augmentation_twistedHatCoefficient` and
+  {forward}`TauCeti.HeegaardRegionSystem.mapRange_augmentation_twistedHatDifferential`: the
+  augmentation of the twisted differential is the hat differential.
+* {forward}`TauCeti.HeegaardRegionSystem.sum_twistedHatCoefficient_mul_twistedHatCoefficient_eq_zero`:
+  if the twisted hat differential squares to zero, so does the matrix of its coefficients.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_eq_single_mul`: the coefficients for
+  two choices of reference domains differ by the monomials $`t^{a(x) - a(y)}`.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv_twistedHatDifferential`: the
+  diagonal isomorphism intertwines the two twisted differentials.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_rebase`: moving the reference
+  generators does not change the twisted differential.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv_rebase_twistedHatDifferential`:
+  for any two choices of reference data, a diagonal isomorphism intertwines the twisted
+  differentials.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_comp_self_eq_zero_iff`: whether the
+  twisted differential squares to zero does not depend on the reference data.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic triangles and invariants for smooth four-manifolds*, Adv.
-  Math. **202** (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §2.1 (the
+* P. Ozsváth and Z. Szabó, _Holomorphic triangles and invariants for smooth four-manifolds_, Adv.
+  Math. *202* (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §2.1 (the
   additive assignments and the twisted Floer complexes).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §8 (Floer homology with twisted
   coefficients).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   §9 (the twisted complex of a nice diagram with several basepoints, and its independence of the
   reference generators and domains in Theorem 9.4) and §10 (twisted coefficients).
 -/
@@ -127,17 +135,20 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section ReferenceDomains
 
 variable (H) in
-/-- Reference domains for twisted coefficients: every generator `x` is joined to a reference
-generator `base x` by a domain `domain x` avoiding the basepoints, and generators joined by a
-domain avoiding the basepoints have the same reference generator. So there is one reference
-generator in each class of generators joined by such domains. -/
+/-- Reference domains for twisted coefficients: every generator $`x` is joined to a reference
+generator {forward_lean (ns := TauCeti.HeegaardRegionSystem.ReferenceDomains)}`base x` by a domain
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.ReferenceDomains)}`domain x` avoiding the
+basepoints, and generators joined by a domain avoiding the basepoints have the same reference
+generator. So there is one reference generator in each class of generators joined by such domains.
+-/
 @[ext]
 structure ReferenceDomains where
   /-- The reference generator of the class of a generator. -/
   base : H.Generator → H.Generator
   /-- The reference domain from the reference generator to a generator. -/
   domain : H.Generator → Region → ℤ
-  /-- The reference domain of `x` is a domain from `base x` to `x`. -/
+  /-- The reference domain of {lean}`x` is a domain from
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.ReferenceDomains)}`base x` to {lean}`x`. -/
   isDomainBetween_domain (x : H.Generator) : H.IsDomainBetween (base x) x (domain x)
   /-- The reference domains avoid the basepoints. -/
   domain_basepoint (x : H.Generator) (z : Basepoint) : domain x (H.basepoint z) = 0
@@ -170,9 +181,9 @@ section Label
 
 variable (r : H.ReferenceDomains)
 
-/-- The label `D_x + D - D_y` of a domain `D` from `x` to `y`, for the reference domains `D_x`
-and `D_y`. For a domain avoiding the basepoints it is a periodic domain
-(`label_mem_periodicDomains`). -/
+/-- The label $`D_x + D - D_y` of a domain {lean}`D` from {lean}`x` to {lean}`y`, for the reference
+domains $`D_x` and $`D_y`. For a domain avoiding the basepoints it is a periodic domain
+({forward}`label_mem_periodicDomains`). -/
 def label (x y : H.Generator) (D : Region → ℤ) : Region → ℤ :=
   r.domain x + D - r.domain y
 
@@ -181,7 +192,8 @@ variable {r} {x y w : H.Generator} {D E : Region → ℤ}
 theorem label_def : r.label x y D = r.domain x + D - r.domain y :=
   (rfl)
 
-/-- The label of a domain from `x` to `y` avoiding the basepoints is a periodic domain. -/
+/-- The label of a domain from {lean}`x` to {lean}`y` avoiding the basepoints is a periodic domain.
+-/
 theorem label_mem_periodicDomains (hD : H.IsDomainBetween x y D)
     (hz : ∀ z, D (H.basepoint z) = 0) : r.label x y D ∈ H.periodicDomains := by
   have h := ((r.isDomainBetween_domain x).add hD).add (r.isDomainBetween_domain y).neg
@@ -218,8 +230,8 @@ theorem label_eq_label_add_sub (x y : H.Generator) (D : Region → ℤ) :
   simp only [label_def]
   abel
 
-/-- The periodic domain `a(x) = D'_x - D_x` by which two choices of reference domains with the
-same reference generators differ at the generator `x`. -/
+/-- The periodic domain $`a(x) = D'_x - D_x` by which two choices of reference domains with the
+same reference generators differ at the generator {lean}`x`. -/
 def shift (h : r.base = r'.base) (x : H.Generator) : H.periodicDomains :=
   ⟨r'.domain x - r.domain x, domain_sub_domain_mem_periodicDomains h x⟩
 
@@ -233,11 +245,12 @@ a simp lemma: by proof irrelevance its left-hand side matches every shift, so it
 theorem shift_symm (h : r.base = r'.base) (x : H.Generator) : shift h.symm x = -shift h x :=
   Subtype.ext (by simp)
 
-/-- The diagonal map `x ↦ t^{a(x)} x` with `a(x) = D'_x - D_x` (`shift`), between the twisted
-complexes of two choices of reference domains with the same reference generators: the change of
-basis from the standard basis to its rescaling by the units `t^{a(x)}`. It is an isomorphism of
-modules over the group ring, with inverse `x ↦ t^{-a(x)} x` (`changeEquiv_symm_single`), and it
-intertwines the twisted hat differentials (`changeEquiv_twistedHatDifferential`). -/
+/-- The diagonal map $`x \mapsto t^{a(x)} x` with $`a(x) = D'_x - D_x` ({name}`shift`), between the
+twisted complexes of two choices of reference domains with the same reference generators: the change
+of basis from the standard basis to its rescaling by the units $`t^{a(x)}`. It is an isomorphism of
+modules over the group ring, with inverse $`x \mapsto t^{-a(x)} x`
+({forward}`changeEquiv_symm_single`), and it intertwines the twisted hat differentials
+({forward}`changeEquiv_twistedHatDifferential`). -/
 noncomputable def changeEquiv (h : r.base = r'.base) :
     (H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) ≃ₗ[
       MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)]
@@ -245,7 +258,7 @@ noncomputable def changeEquiv (h : r.base = r'.base) :
   Finsupp.basisSingleOne.equiv (Finsupp.basisSingleOne.unitsSMul fun x =>
     unitsSingle (1, toUnits (Multiplicative.ofAdd (shift h x)))) (Equiv.refl _)
 
-/-- The diagonal map multiplies the generator `x` by `t^{a(x)}`. -/
+/-- The diagonal map multiplies the generator {lean}`x` by $`t^{a(x)}`. -/
 @[simp]
 theorem changeEquiv_single (h : r.base = r'.base) (x : H.Generator)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -260,7 +273,7 @@ theorem changeEquiv_single (h : r.base = r'.base) (x : H.Generator)
   rw [← mul_one a, ← smul_eq_mul, ← Finsupp.smul_single, map_smul, hx]
   simp [mul_comm]
 
-/-- The inverse of the diagonal map multiplies the generator `x` by `t^{-a(x)}`. -/
+/-- The inverse of the diagonal map multiplies the generator {lean}`x` by $`t^{-a(x)}`. -/
 @[simp]
 theorem changeEquiv_symm_single (h : r.base = r'.base) (x : H.Generator)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -269,8 +282,8 @@ theorem changeEquiv_symm_single (h : r.base = r'.base) (x : H.Generator)
   rw [LinearEquiv.symm_apply_eq, changeEquiv_single, ← mul_assoc, single_mul_single, ← ofAdd_add]
   simp [← one_def]
 
-/-- The coefficient of `x` in the image of a chain under the diagonal map is multiplied by
-`t^{a(x)}`. -/
+/-- The coefficient of {lean}`x` in the image of a chain under the diagonal map is multiplied by
+$`t^{a(x)}`. -/
 theorem changeEquiv_apply (h : r.base = r'.base)
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains))
     (x : H.Generator) :
@@ -292,12 +305,12 @@ theorem base_base (r r' : H.ReferenceDomains) (x : H.Generator) :
     r'.base (r.base x) = r'.base x :=
   r'.base_eq_base (r.isDomainBetween_domain x) (r.domain_basepoint x)
 
-/-- The reference domains `r` moved to the reference generators of `r'`. The reference domain of
-`x` is `D'_{x₀} + D_x`, where `x₀` is the reference generator of `x` for `r`: the reference domain
-of `r'` from the new reference generator of `x` to `x₀`, followed by that of `r` from `x₀` to `x`.
-Its twisted hat differential is that of `r`
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_rebase`), and its reference generators are
-those of `r'`, so `changeEquiv` compares it with `r'`. -/
+/-- The reference domains {lean}`r` moved to the reference generators of {lean}`r'`. The reference
+domain of $`x` is $`D'_{x_0} + D_x`, where $`x_0` is the reference generator of $`x` for {lean}`r`:
+the reference domain of {lean}`r'` from the new reference generator of $`x` to $`x_0`, followed by
+that of {lean}`r` from $`x_0` to $`x`. Its twisted hat differential is that of {lean}`r`
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_rebase`), and its reference
+generators are those of {lean}`r'`, so {name}`changeEquiv` compares it with {lean}`r'`. -/
 def rebase (r r' : H.ReferenceDomains) : H.ReferenceDomains where
   base := r'.base
   domain x := r'.domain (r.base x) + r.domain x
@@ -338,11 +351,11 @@ theorem ReferenceDomains.label_mem_periodicDomains_of_mem_hatDomains (r : H.Refe
     (mem_hatDomains_iff.mp hD).2.1
 
 variable (H) in
-/-- The twisted coefficient of the generator `y` in the twisted hat differential of the
-generator `x`: the sum of the monomials `t^{A(D)}` over the domains `D` counted by the hat
-differential (`TauCeti.HeegaardRegionSystem.hatDomains`), where `A(D)` is the periodic label of
-`D` for the reference domains `r`. It is `0` when infinitely many domains are counted, matching the
-convention of `TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
+/-- The twisted coefficient of the generator {lean}`y` in the twisted hat differential of the
+generator {lean}`x`: the sum of the monomials $`t^{A(D)}` over the domains $`D` counted by the hat
+differential ({name}`TauCeti.HeegaardRegionSystem.hatDomains`), where $`A(D)` is the periodic label
+of $`D` for the reference domains {lean}`r`. It is $`0` when infinitely many domains are counted,
+matching the convention of {name}`TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
 noncomputable def twistedHatCoefficient (r : H.ReferenceDomains) (χ : Region → ℤ)
     (x y : H.Generator) : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) :=
   ∑ᶠ D : H.hatDomains χ x y, single (Multiplicative.ofAdd
@@ -363,7 +376,7 @@ theorem twistedHatCoefficient_eq_sum [Fintype (H.hatDomains χ x y)] :
         ⟨r.label x y D, r.label_mem_periodicDomains_of_mem_hatDomains D.property⟩) 1 :=
   finsum_eq_sum_of_fintype _
 
-/-- When infinitely many domains are counted, the twisted coefficient is `0`. -/
+/-- When infinitely many domains are counted, the twisted coefficient is $`0`. -/
 theorem twistedHatCoefficient_of_infinite (h : (H.hatDomains χ x y).Infinite) :
     H.twistedHatCoefficient r χ x y = 0 := by
   have : Infinite (H.hatDomains χ x y) := h.to_subtype
@@ -376,8 +389,8 @@ theorem twistedHatCoefficient_eq_zero_of_hatDomains_eq_empty (h : H.hatDomains �
   have : IsEmpty (H.hatDomains χ x y) := by rw [h]; infer_instance
   exact finsum_of_isEmpty _
 
-/-- When exactly two distinct domains `D₁` and `D₂` are counted, the twisted coefficient is the
-sum of the two monomials of their labels. -/
+/-- When exactly two distinct domains {lean}`D₁` and {lean}`D₂` are counted, the twisted coefficient
+is the sum of the two monomials of their labels. -/
 theorem twistedHatCoefficient_of_hatDomains_eq_pair {D₁ D₂ : Region → ℤ}
     (h : H.hatDomains χ x y = {D₁, D₂}) (hne : D₁ ≠ D₂) :
     H.twistedHatCoefficient r χ x y =
@@ -403,8 +416,8 @@ theorem WeaklyAdmissible.twistedHatCoefficient_self (hW : H.WeaklyAdmissible)
     H.twistedHatCoefficient r χ x x = 0 :=
   twistedHatCoefficient_eq_zero_of_hatDomains_eq_empty (hW.hatDomains_self χ x)
 
-/-- The coefficient of the monomial `t^P` in the twisted coefficient is the number, modulo two,
-of counted domains with label `P`, provided finitely many domains are counted. -/
+/-- The coefficient of the monomial $`t^P` in the twisted coefficient is the number, modulo two,
+of counted domains with label {lean}`P`, provided finitely many domains are counted. -/
 theorem coeff_twistedHatCoefficient (hfin : (H.hatDomains χ x y).Finite)
     (P : H.periodicDomains) :
     (H.twistedHatCoefficient r χ x y).coeff (Multiplicative.ofAdd P) =
@@ -422,7 +435,7 @@ theorem coeff_twistedHatCoefficient (hfin : (H.hatDomains χ x y).Finite)
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
-/-- **The augmentation of the twisted coefficient.** Setting every monomial `t^P` to `1` sends
+/-- *The augmentation of the twisted coefficient.* Setting every monomial $`t^P` to $`1` sends
 the twisted coefficient to the hat coefficient, the number of counted domains modulo two. -/
 @[simp]
 theorem augmentation_twistedHatCoefficient :
@@ -440,10 +453,10 @@ end Coefficient
 section Differential
 
 variable (H) in
-/-- The twisted hat differential of a Heegaard diagram with region Euler characteristics `χ` and
-reference domains `r`: the linear endomorphism of the free module on generators over the group
-ring of the periodic domains whose coefficient from `x` to `y` is the twisted coefficient
-`TauCeti.HeegaardRegionSystem.twistedHatCoefficient`. -/
+/-- The twisted hat differential of a Heegaard diagram with region Euler characteristics {lean}`χ`
+and reference domains {lean}`r`: the linear endomorphism of the free module on generators over the
+group ring of the periodic domains whose coefficient from $`x` to $`y` is the twisted coefficient
+{name}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient`. -/
 noncomputable def twistedHatDifferential (r : H.ReferenceDomains) (χ : Region → ℤ) :
     (H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) →ₗ[
       MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)]
@@ -460,15 +473,15 @@ theorem twistedHatDifferential_single_apply (x y : H.Generator)
     H.twistedHatDifferential r χ (Finsupp.single x a) y = a * H.twistedHatCoefficient r χ x y := by
   simp [twistedHatDifferential]
 
-/-- The coefficient of `y` in the twisted hat differential of a chain `c`. -/
+/-- The coefficient of {lean}`y` in the twisted hat differential of a chain {lean}`c`. -/
 theorem twistedHatDifferential_apply
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains))
     (y : H.Generator) :
     H.twistedHatDifferential r χ c y = c.sum fun x a => a * H.twistedHatCoefficient r χ x y := by
   simp [twistedHatDifferential, Finsupp.linearCombination_apply, Finsupp.sum_apply]
 
-/-- The coefficient of `y` in the twisted hat differential of a chain `c`, as a sum over all
-generators. -/
+/-- The coefficient of {lean}`y` in the twisted hat differential of a chain {lean}`c`, as a sum over
+all generators. -/
 theorem twistedHatDifferential_apply_eq_sum
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains))
     (y : H.Generator) :
@@ -476,7 +489,7 @@ theorem twistedHatDifferential_apply_eq_sum
   rw [twistedHatDifferential_apply, Finsupp.sum_fintype _ _ (by simp)]
 
 /-- If the twisted hat differential squares to zero, then so does the matrix of its coefficients:
-`∑_y c(x, y) c(y, z) = 0` for all generators `x` and `z`. -/
+$`\sum_y c(x, y) c(y, z) = 0` for all generators {lean}`x` and {lean}`z`. -/
 theorem sum_twistedHatCoefficient_mul_twistedHatCoefficient_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) (x z : H.Generator) :
     ∑ y, H.twistedHatCoefficient r χ x y * H.twistedHatCoefficient r χ y z = 0 := by
@@ -484,9 +497,9 @@ theorem sum_twistedHatCoefficient_mul_twistedHatCoefficient_eq_zero
   rw [LinearMap.comp_apply, twistedHatDifferential_apply_eq_sum] at h
   simpa using h
 
-/-- **The augmentation of the twisted hat differential is the hat differential.** Applying the
-augmentation `t^P ↦ 1` to the coefficients of chains turns the twisted hat differential into the
-hat differential. -/
+/-- *The augmentation of the twisted hat differential is the hat differential.* Applying the
+augmentation $`t^P \mapsto 1` to the coefficients of chains turns the twisted hat differential into
+the hat differential. -/
 theorem mapRange_augmentation_twistedHatDifferential
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
     (H.twistedHatDifferential r χ c).mapRange (augmentation (ZMod 2) _) (map_zero _) =
@@ -506,9 +519,9 @@ section Change
 
 variable {r r' : H.ReferenceDomains} {χ : Region → ℤ}
 
-/-- **Change of reference domains.** For two choices of reference domains with the same reference
-generators, differing by the periodic domains `a(x) = D'_x - D_x`, the twisted coefficients are
-related by `c'(x, y) = t^{a(x) - a(y)} c(x, y)`. -/
+/-- *Change of reference domains.* For two choices of reference domains with the same reference
+generators, differing by the periodic domains $`a(x) = D'_x - D_x`, the twisted coefficients are
+related by $`c'(x, y) = t^{a(x) - a(y)} c(x, y)`. -/
 theorem twistedHatCoefficient_eq_single_mul (h : r.base = r'.base) (x y : H.Generator) :
     H.twistedHatCoefficient r' χ x y =
       single (Multiplicative.ofAdd (ReferenceDomains.shift h x - ReferenceDomains.shift h y)) 1 *
@@ -528,8 +541,9 @@ namespace ReferenceDomains
 
 variable (h : r.base = r'.base)
 
-/-- **The change of reference domains is a chain isomorphism.** The diagonal map `x ↦ t^{a(x)} x`
-carries the twisted hat differential for the reference domains `r'` to the one for `r`. -/
+/-- *The change of reference domains is a chain isomorphism.* The diagonal map
+$`x \mapsto t^{a(x)} x` carries the twisted hat differential for the reference domains {lean}`r'` to
+the one for {lean}`r`. -/
 theorem changeEquiv_twistedHatDifferential
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
     changeEquiv h (H.twistedHatDifferential r' χ c) =
@@ -564,10 +578,11 @@ theorem twistedHatDifferential_rebase (r r' : H.ReferenceDomains) :
 
 namespace ReferenceDomains
 
-/-- **Change of reference generators and domains.** For any two choices `r` and `r'` of reference
-data, the diagonal map `x ↦ t^{a(x)} x` with `a(x) = D_x - D_{x₀'} - D'_x`, where `x₀'` is the
-reference generator of `x` for `r'`, carries the twisted hat differential for `r` to the one for
-`r'`. It is `changeEquiv` between `r'` moved to the reference generators of `r` and `r`. -/
+/-- *Change of reference generators and domains.* For any two choices {lean}`r` and {lean}`r'` of
+reference data, the diagonal map $`x \mapsto t^{a(x)} x` with $`a(x) = D_x - D_{x_0'} - D'_x`, where
+$`x_0'` is the reference generator of $`x` for {lean}`r'`, carries the twisted hat differential for
+{lean}`r` to the one for {lean}`r'`. It is {name}`changeEquiv` between {lean}`r'` moved to the
+reference generators of {lean}`r` and {lean}`r`. -/
 theorem changeEquiv_rebase_twistedHatDifferential (r r' : H.ReferenceDomains)
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
     changeEquiv (rebase_base r' r) (H.twistedHatDifferential r χ c) =
@@ -597,12 +612,12 @@ section Homology
 
 variable {χ : Region → ℤ}
 
-/-- **The twisted homology does not depend on the reference data.** For any two choices `r` and
-`r'` of reference generators and reference domains for which the twisted hat differentials square
-to zero (one does exactly when the other does,
-`TauCeti.HeegaardRegionSystem.twistedHatDifferential_comp_self_eq_zero_iff`), the diagonal map of
-`TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv_rebase_twistedHatDifferential` induces
-an isomorphism of their twisted homologies, as modules over the group ring of the periodic
+/-- *The twisted homology does not depend on the reference data.* For any two choices {lean}`r` and
+{lean}`r'` of reference generators and reference domains for which the twisted hat differentials
+square to zero (one does exactly when the other does,
+{name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_comp_self_eq_zero_iff`), the diagonal map
+of {name}`TauCeti.HeegaardRegionSystem.ReferenceDomains.changeEquiv_rebase_twistedHatDifferential`
+induces an isomorphism of their twisted homologies, as modules over the group ring of the periodic
 domains. -/
 noncomputable def twistedHatHomologyEquiv (r r' : H.ReferenceDomains)
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
@@ -613,8 +628,8 @@ noncomputable def twistedHatHomologyEquiv (r r' : H.ReferenceDomains)
   (ReferenceDomains.changeEquiv (ReferenceDomains.rebase_base r' r)).homologyEquiv hd hd'
     (LinearMap.ext (ReferenceDomains.changeEquiv_rebase_twistedHatDifferential r r'))
 
-/-- The isomorphism of twisted homologies sends the class of a cycle `z` to the class of its image
-under the diagonal map. -/
+/-- The isomorphism of twisted homologies sends the class of a cycle {lean}`z` to the class of its
+image under the diagonal map. -/
 @[simp]
 theorem twistedHatHomologyEquiv_mk (r r' : H.ReferenceDomains)
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)

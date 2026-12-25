@@ -12,57 +12,64 @@ import Mathlib.Analysis.Normed.Group.Completeness
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import TauCeti.MeasureTheory.Function.AEEqFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Function norms and the spaces they define
 
-A *function norm* `ρ` on a measure space `(α, μ)` assigns to every almost-everywhere class of
-measurable functions `f : α → ℝ≥0∞` a value `ρ f : ℝ≥0∞` such that
+A _function norm_ $`\rho` on a measure space $`(\alpha, \mu)` assigns to every almost-everywhere
+class of measurable functions $`f : \alpha \to \mathbb{R}\ge0\infty` a value
+$`\rho f : \mathbb{R}\ge0\infty` such that
 
-* `ρ f = 0` exactly when `f = 0` almost everywhere,
-* `ρ (f + g) ≤ ρ f + ρ g`,
-* `ρ (c • f) = c * ρ f` for finite constants `c ≥ 0`, and
-* `ρ f ≤ ρ g` whenever `f ≤ g` almost everywhere.
+* $`\rho f = 0` exactly when $`f = 0` almost everywhere,
+* $`\rho (f + g) \le \rho f + \rho g`,
+* $`\rho(c \cdot f) = c \cdot \rho(f)` for finite constants $`c \ge 0`, and
+* $`\rho f \le \rho g` whenever $`f \le g` almost everywhere.
 
-Since `ρ` acts on almost-everywhere classes, it is invariant under almost-everywhere equality by
-construction. A function norm has the *Fatou property* if `ρ (f n) ↑ ρ f` whenever `f n ↑ f`
-almost everywhere. The integral `∫⁻ f ∂μ` is a function norm with the Fatou property
-(`TauCeti.FunctionNorm.lintegral`); rearrangement-invariant norms such as the
-Marcinkiewicz norms are further examples.
+Since $`\rho` acts on almost-everywhere classes, it is invariant under almost-everywhere equality by
+construction. A function norm has the _Fatou property_ if $`\rho(f_n) \uparrow \rho(f)` whenever
+$`f_n \uparrow f` almost everywhere. The integral $`\int^{-} f \, d\mu` is a function norm with the
+Fatou property ({forward}`TauCeti.FunctionNorm.lintegral`); rearrangement-invariant norms such as
+the Marcinkiewicz norms are further examples.
 
-The space `ρ.space` is the subspace of the almost-everywhere quotient `α →ₘ[μ] ℝ` of classes
-`f` with `ρ ‖f‖ₑ < ∞`, normed by `‖f‖ = ρ ‖f‖ₑ`. It is a real normed lattice with solid norm for
-the almost-everywhere order, and it is complete when `ρ` has the Fatou property (the
-Riesz–Fischer theorem for Banach function spaces). Every such space has the countable
-interpolation property: if every term of one sequence lies below every term of another, some
-element of `ρ.space` lies between the two sequences.
+The space $`E_{\rho}(\mu)` is the subspace of the almost-everywhere quotient
+$`\alpha \to \mathbb{R}` modulo $`\mu`-almost-everywhere equality ({name}`MeasureTheory.AEEqFun`) of
+classes $`f` with $`\rho(\|f\|_e) < \infty`, normed by $`\|f\| = \rho(\|f\|_e)`. It is a real normed
+lattice with solid norm for the almost-everywhere order, and it is complete when $`\rho` has the
+Fatou property (the Riesz–Fischer theorem for Banach function spaces). Every such space has the
+countable interpolation property: if every term of one sequence lies below every term of another,
+some element of $`E_{\rho}(\mu)` lies between the two sequences.
 
-The order instances on `ρ.space` follow `Mathlib/MeasureTheory/Function/LpOrder.lean`
-(`MeasureTheory.Lp.instLattice`, `MeasureTheory.Lp.coeFn_le` and
-`MeasureTheory.Lp.instHasSolidNorm`).
+The order instances on $`E_{\rho}(\mu)` follow
+{module -checked}`Mathlib.MeasureTheory.Function.LpOrder`
+({name (scope := "Mathlib.MeasureTheory.Function.LpOrder")}`MeasureTheory.Lp.instLattice`,
+{name (scope := "Mathlib.MeasureTheory.Function.LpOrder")}`MeasureTheory.Lp.coeFn_le` and
+{name (scope := "Mathlib.MeasureTheory.Function.LpOrder")}`MeasureTheory.Lp.instHasSolidNorm`).
 
 ## Main declarations
 
-* `TauCeti.FunctionNorm`: function norms on `μ`.
-* `TauCeti.FunctionNorm.ae_lt_top`: a class of finite function norm is finite almost
+* {forward}`TauCeti.FunctionNorm`: function norms on $`\mu`.
+* {forward}`TauCeti.FunctionNorm.ae_lt_top`: a class of finite function norm is finite almost
   everywhere.
-* `TauCeti.FunctionNorm.HasFatouProperty`: the Fatou property, and its consequence
-  `TauCeti.FunctionNorm.HasFatouProperty.map_le_tsum`, countable subadditivity.
-* `TauCeti.FunctionNorm.lintegral`: the integral as a function norm.
-* `TauCeti.FunctionNorm.space`: the space `E_ρ(μ)` of real classes of finite norm, with
-  its `NormedAddCommGroup`, `NormedSpace ℝ`, `Lattice`, `IsOrderedAddMonoid`,
-  `IsOrderedModule ℝ` and `HasSolidNorm` instances.
-* `TauCeti.FunctionNorm.ae_eq_zero_or_eq_zero_of_abs_inf_abs_eq_zero`: lattice-disjoint
-  elements of `ρ.space` have almost everywhere disjoint supports.
-* `TauCeti.FunctionNorm.completeSpace_space`: completeness under the Fatou property.
-* `TauCeti.FunctionNorm.exists_between_of_forall_le`: countable interpolation.
+* {forward}`TauCeti.FunctionNorm.HasFatouProperty`: the Fatou property, and its consequence
+  {forward}`TauCeti.FunctionNorm.HasFatouProperty.map_le_tsum`, countable subadditivity.
+* {forward}`TauCeti.FunctionNorm.lintegral`: the integral as a function norm.
+* {forward}`TauCeti.FunctionNorm.space`: the space $`E_{\rho}(\mu)` of real classes of finite norm,
+  with its {name}`NormedAddCommGroup`, {lean}`NormedSpace ℝ`, {name}`Lattice`,
+  {name}`IsOrderedAddMonoid`, {lean}`IsOrderedModule ℝ` and {name}`HasSolidNorm` instances.
+* {forward}`TauCeti.FunctionNorm.ae_eq_zero_or_eq_zero_of_abs_inf_abs_eq_zero`: lattice-disjoint
+  elements of $`E_{\rho}(\mu)` have almost everywhere disjoint supports.
+* {forward}`TauCeti.FunctionNorm.completeSpace_space`: completeness under the Fatou property.
+* {forward}`TauCeti.FunctionNorm.exists_between_of_forall_le`: countable interpolation.
 
 ## References
 
-* A. C. Zaanen, *Integration*, North-Holland, 1967, Chapter 15.
-* C. Bennett and R. Sharpley, *Interpolation of Operators*, Academic Press, 1988, Chapter 1,
+* A. C. Zaanen, _Integration_, North-Holland, 1967, Chapter 15.
+* C. Bennett and R. Sharpley, _Interpolation of Operators_, Academic Press, 1988, Chapter 1,
   Definition 1.1 and Theorem 1.6.
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Definitions 3.1 and 3.3 and Lemmas 3.2 and 3.4.
 -/
 
@@ -77,9 +84,10 @@ open MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- A **function norm** on a measure space `(α, μ)`: a map `ρ` from almost-everywhere classes of
-`ℝ≥0∞`-valued functions to `ℝ≥0∞` that vanishes exactly at zero, is subadditive, positively
-homogeneous for finite constants, and monotone for the almost-everywhere order. -/
+/-- A *function norm* on a measure space $`(\alpha, \mu)`: a map $`\rho` from almost-everywhere
+classes of $`\mathbb{R}\ge0\infty`-valued functions to $`\mathbb{R}\ge0\infty` that vanishes exactly
+at zero, is subadditive, positively homogeneous for finite constants, and monotone for the
+almost-everywhere order. -/
 structure FunctionNorm (μ : Measure α) where
   /-- The value of the function norm at a class of nonnegative functions. -/
   toFun : (α →ₘ[μ] ℝ≥0∞) → ℝ≥0∞
@@ -155,8 +163,8 @@ theorem ae_lt_top (hf : ρ f ≠ ∞) : ∀ᵐ x ∂μ, f x < ∞ := by
 
 /-! ### The Fatou property -/
 
-/-- A function norm has the **Fatou property** when `ρ (f n) ↑ ρ g` whenever the classes `f n`
-increase almost everywhere to `g`. -/
+/-- A function norm has the *Fatou property* when $`\rho(f_n) \uparrow \rho(g)` whenever the classes
+$`f_n` increase almost everywhere to $`g`. -/
 def HasFatouProperty (ρ : FunctionNorm μ) : Prop :=
   ∀ ⦃f : ℕ → α →ₘ[μ] ℝ≥0∞⦄ ⦃g : α →ₘ[μ] ℝ≥0∞⦄,
     Monotone f → (∀ᵐ x ∂μ, g x = ⨆ n, f n x) → ρ g = ⨆ n, ρ (f n)
@@ -186,7 +194,7 @@ theorem HasFatouProperty.map_le_tsum (hρ : ρ.HasFatouProperty) {f : ℕ → α
 
 /-! ### The integral as a function norm -/
 
-/-- The integral `f ↦ ∫⁻ f ∂μ` as a function norm. -/
+/-- The integral $`f \mapsto \int^{-} f \, d\mu` as a function norm. -/
 def lintegral (μ : Measure α) : FunctionNorm μ where
   toFun := AEEqFun.lintegral
   eq_zero_iff' _ := AEEqFun.lintegral_eq_zero_iff
@@ -213,19 +221,19 @@ theorem hasFatouProperty_lintegral : (lintegral μ).HasFatouProperty := by
 /-! ### The norm of a real class -/
 
 variable (ρ) in
-/-- The function norm `ρ ‖f‖ₑ` of the modulus of a real class `f`. -/
+/-- The function norm $`\rho(\|f\|_e)` of the modulus of a real class {lean}`f`. -/
 def eNormOf (f : α →ₘ[μ] ℝ) : ℝ≥0∞ :=
   ρ (f.comp (‖·‖ₑ) continuous_eNorm)
 
 theorem eNormOf_def (f : α →ₘ[μ] ℝ) : ρ.eNormOf f = ρ (f.comp (‖·‖ₑ) continuous_eNorm) :=
   (rfl)
 
-/-- The class `‖f‖ₑ` is represented almost everywhere by `x ↦ ‖f x‖ₑ`. -/
+/-- The class $`\|f\|_e` is represented almost everywhere by $`x \mapsto \|f(x)\|_e`. -/
 private theorem coeFn_comp_eNorm (f : α →ₘ[μ] ℝ) :
     ⇑(f.comp (‖·‖ₑ) continuous_eNorm) =ᵐ[μ] fun x ↦ ‖f x‖ₑ :=
   AEEqFun.coeFn_comp _ continuous_eNorm f
 
-/-- `ρ ‖f‖ₑ ≤ ρ g` when `‖f‖ₑ ≤ g` almost everywhere. -/
+/-- $`\rho(\|f\|_e) \le \rho(g)` when $`\|f\|_e \le g` almost everywhere. -/
 theorem eNormOf_le_of_ae {f : α →ₘ[μ] ℝ} (hfg : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ g x) : ρ.eNormOf f ≤ ρ g := by
   refine map_mono ?_
   rw [← AEEqFun.coeFn_le]
@@ -252,8 +260,8 @@ theorem eNormOf_add_le (f g : α →ₘ[μ] ℝ) : ρ.eNormOf (f + g) ≤ ρ.eNo
     filter_upwards [AEEqFun.coeFn_add f g] with x hx
     simpa [hx] using norm_add_le (f x) (g x)
 
-/-- `ρ ‖f + g‖ₑ ≤ ρ (‖f‖ₑ + ‖g‖ₑ)`: the triangle inequality before applying the subadditivity of
-`ρ`. -/
+/-- $`\rho(\|f + g\|_e) \le \rho(\|f\|_e + \|g\|_e)`: the triangle inequality before applying the
+subadditivity of {lean}`ρ`. -/
 theorem eNormOf_add_le_map_add (f g : α →ₘ[μ] ℝ) :
     ρ.eNormOf (f + g) ≤ ρ (f.comp (‖·‖ₑ) continuous_eNorm + g.comp (‖·‖ₑ) continuous_eNorm) :=
   eNormOf_le_of_ae <| by
@@ -294,8 +302,8 @@ theorem eNormOf_neg (f : α →ₘ[μ] ℝ) : ρ.eNormOf (-f) = ρ.eNormOf f := 
 /-! ### The space of a function norm -/
 
 variable (ρ) in
-/-- The space `E_ρ(μ)` of a function norm: real almost-everywhere classes `f` with
-`ρ ‖f‖ₑ < ∞`. -/
+/-- The space $`E_{\rho}(\mu)` of a function norm: real almost-everywhere classes $`f` with
+$`\rho(\|f\|_e) < \infty`. -/
 def space : Submodule ℝ (α →ₘ[μ] ℝ) where
   carrier := {f | ρ.eNormOf f < ∞}
   add_mem' {f g} hf hg := (eNormOf_add_le f g).trans_lt (ENNReal.add_lt_top.2 ⟨hf, hg⟩)
@@ -399,8 +407,8 @@ theorem coeFn_abs (f : ρ.space) : ((|f| : ρ.space) : α → ℝ) =ᵐ[μ] fun 
   rw [coe_abs]
   exact AEEqFun.coeFn_abs _
 
-/-- Elements `f` and `g` of `ρ.space` with `|f| ⊓ |g| = 0` have almost everywhere disjoint
-supports. -/
+/-- Elements {lean}`f` and {lean}`g` of {lean}`ρ.space` with $`|f| \sqcap |g| = 0` have almost
+everywhere disjoint supports. -/
 theorem ae_eq_zero_or_eq_zero_of_abs_inf_abs_eq_zero {f g : ρ.space} (hfg : |f| ⊓ |g| = 0) :
     ∀ᵐ x ∂μ, (f : α → ℝ) x = 0 ∨ (g : α → ℝ) x = 0 := by
   have h0 : ((|f| ⊓ |g| : ρ.space) : α → ℝ) =ᵐ[μ] 0 := by
@@ -446,7 +454,7 @@ instance : HasSolidNorm ρ.space where
 
 /-! ### Completeness -/
 
-/-- Under the Fatou property, `ρ (∑ ‖f n‖ₑ) ≤ ∑ ρ ‖f n‖ₑ`. -/
+/-- Under the Fatou property, $`\rho\left(\sum_n \|f_n\|_e\right) \le \sum_n \rho(\|f_n\|_e)`. -/
 private theorem HasFatouProperty.map_le_tsum_eNormOf (hρ : ρ.HasFatouProperty)
     {f : ℕ → α →ₘ[μ] ℝ} (hg : ∀ᵐ x ∂μ, g x = ∑' n, ‖f n x‖ₑ) :
     ρ g ≤ ∑' n, ρ.eNormOf (f n) :=
@@ -455,7 +463,7 @@ private theorem HasFatouProperty.map_le_tsum_eNormOf (hρ : ρ.HasFatouProperty)
       with x hx hn
     simp [hx, hn]
 
-/-- The **Riesz–Fischer theorem** for function norms: the space of a function norm with the
+/-- The *Riesz–Fischer theorem* for function norms: the space of a function norm with the
 Fatou property is complete. -/
 theorem completeSpace_space (hρ : ρ.HasFatouProperty) : CompleteSpace ρ.space := by
   refine NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u hu ↦ ?_
@@ -502,9 +510,9 @@ theorem completeSpace_space (hρ : ρ.HasFatouProperty) : CompleteSpace ρ.space
 
 /-! ### Countable interpolation -/
 
-/-- **Countable interpolation**: if every term of a countable family `u` lies below every term of
-a countable family `v`, then some element of `ρ.space` lies above every `u i` and below every
-`v j`. -/
+/-- *Countable interpolation*: if every term of a countable family {lean}`u` lies below every term
+of a countable family {lean}`v`, then some element of {lean}`ρ.space` lies above every $`u_i` and
+below every $`v_j`. -/
 theorem exists_between_of_forall_le {ι κ : Type*} [Countable ι] [Countable κ] [Nonempty ι]
     [Nonempty κ] {u : ι → ρ.space} {v : κ → ρ.space} (huv : ∀ i j, u i ≤ v j) :
     (upperBounds (range u) ∩ lowerBounds (range v)).Nonempty := by

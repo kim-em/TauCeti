@@ -7,30 +7,33 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Covering.Vitali
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vitali covers of subsets of the real line by intervals
 
-A family of nondegenerate closed intervals `[cᵢ, dᵢ]` (in either orientation) covers a set
-`s ⊆ ℝ` in the sense of Vitali, with each interval attached at its endpoint `cᵢ`, when every
-point of `s` is the endpoint `cᵢ` of intervals of the family of arbitrarily small length.
-`TauCeti.Real.volume_le_of_vitali_uIcc_cover` bounds the outer Lebesgue measure of `s` by any
-bound on the total length of the finite pairwise disjoint subfamilies.
+A family of nondegenerate closed intervals $`[c_i, d_i]` (in either orientation) covers a set
+$`s \subseteq \mathbb{R}` in the sense of Vitali, with each interval attached at its endpoint
+$`c_i`, when every point of $`s` is the endpoint $`c_i` of intervals of the family of arbitrarily
+small length. {forward}`TauCeti.Real.volume_le_of_vitali_uIcc_cover` bounds the outer Lebesgue
+measure of $`s` by any bound on the total length of the finite pairwise disjoint subfamilies.
 
 This is the form in which the Vitali covering theorem enters the theory of the
-Henstock–Kurzweil integral: an interval attached at `cᵢ` is subordinate to a gauge at the tag
-`cᵢ` as soon as it is short enough, and a disjoint finite subfamily is then a tagged
+Henstock–Kurzweil integral: an interval attached at $`c_i` is subordinate to a gauge at the tag
+$`c_i` as soon as it is short enough, and a disjoint finite subfamily is then a tagged
 prepartition, to which the Saks–Henstock lemma applies.
 
 ## Implementation notes
 
-The proof applies Mathlib's `Vitali.exists_disjoint_covering_ae` with centers `cᵢ` and radii
-`|dᵢ - cᵢ|`: the interval `[cᵢ, dᵢ]` lies in the closed ball of that radius about `cᵢ`, whose
-threefold enlargement has six times its length.
+The proof applies Mathlib's {name}`Vitali.exists_disjoint_covering_ae` with centers $`c_i` and radii
+$`|d_i - c_i|`: the interval $`[c_i, d_i]` lies in the closed ball of that radius about $`c_i`,
+whose threefold enlargement has six times its length.
 
 ## References
 
-* V. I. Bogachev, *Measure Theory*, Vol. 1, Springer, 2007, §5.5, and the proof of
+* V. I. Bogachev, _Measure Theory_, Vol. 1, Springer, 2007, §5.5, and the proof of
   Theorem 5.7.10, p. 358.
 -/
 
@@ -41,10 +44,11 @@ open scoped ENNReal
 
 namespace TauCeti.Real
 
-/-- **The Vitali covering theorem for intervals on the real line.** Let `t` index nondegenerate
-closed intervals `uIcc (c i) (d i)` such that every point `x ∈ s` is the endpoint `c i` of
-intervals of the family of arbitrarily small length. If every finite subfamily of pairwise disjoint
-intervals has total length at most `L`, then the outer Lebesgue measure of `s` is at most `L`. -/
+/-- *The Vitali covering theorem for intervals on the real line.* Let {lean}`t` index nondegenerate
+closed intervals $`\operatorname{uIcc}(c(i), d(i))` such that every point $`x \in s` is the endpoint
+$`c(i)` of intervals of the family of arbitrarily small length. If every finite subfamily of
+pairwise disjoint intervals has total length at most {lean}`L`, then the outer Lebesgue measure of
+{lean}`s` is at most {lean}`L`. -/
 theorem volume_le_of_vitali_uIcc_cover {ι : Type*} {s : Set ℝ} {t : Set ι} {c d : ι → ℝ}
     {L : ℝ≥0∞} (hne : ∀ i ∈ t, c i ≠ d i)
     (hfine : ∀ x ∈ s, ∀ ε > (0 : ℝ), ∃ i ∈ t, c i = x ∧ |d i - c i| ≤ ε)

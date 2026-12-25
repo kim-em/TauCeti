@@ -10,36 +10,46 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Function.AEEqOfIntegral.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Plane waves in `L²` of a finite measure
+# Plane waves in $`L^2` of a finite measure
 
-For a finite measure `F` on a real inner product space `E` and `t : E`, the plane wave
-`ω ↦ exp(i⟪ω, t⟫)` has modulus one, so it lies in every `Lᵖ(F)`, in particular in `L²(F)`;
-`MeasureTheory.Measure.expLp F t` is this element.
-The inner products of plane waves are values of the characteristic function,
-`⟪expLp F s, expLp F t⟫ = charFun F (t - s)` (`MeasureTheory.Measure.inner_expLp_expLp`).
-For `E` complete and second countable the plane waves span a dense subspace of `L²(F)`
-(`MeasureTheory.Measure.span_expLp_closure_eq_top`):
-a function orthogonal to every plane wave has vanishing Fourier integrals against `F`, hence is
-zero by `MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I`.
+For a finite measure $`F` on a real inner product space $`E` and $`t : E`, the plane wave
+$`\omega \mapsto \exp(i\langle \omega, t\rangle)` has modulus one, so it lies in every $`L^p(F)`, in
+particular in $`L^2(F)`; {forward}`MeasureTheory.Measure.expLp` applied to $`F` and $`t` is this
+element. The inner products of plane waves are values of the characteristic function,
+$`\langle \operatorname{expLp}(F, s), \operatorname{expLp}(F, t)\rangle = \operatorname{charFun}(F, t - s)`
+({forward}`MeasureTheory.Measure.inner_expLp_expLp`). For $`E` complete and second countable the
+plane waves span a dense subspace of $`L^2(F)`
+({forward}`MeasureTheory.Measure.span_expLp_closure_eq_top`): a function orthogonal to every plane
+wave has vanishing Fourier integrals against $`F`, hence is zero by
+{name}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I`.
 
 These are the ingredients of the spectral representation of a stationary random field
-(M. L. Stein, *Interpolation of Spatial Data*, Springer, 1999, §2.5–2.6, pp. 23–26).
+(M. L. Stein, _Interpolation of Spatial Data_, Springer, 1999, §2.5–2.6, pp. 23–26).
 
-Adapted from `expLp`, `inner_expLp_expLp` and `dense_span_expLp` in B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), file `MSSS/RandomFields/Spectral.lean`.
+Adapted from {forward (full := MeasureTheory.Measure.expLp)}`expLp`,
+{forward (full := MeasureTheory.Measure.inner_expLp_expLp)}`inner_expLp_expLp` and the source's
+density lemma for the span of plane waves in B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS) ({url}`https://github.com/bjbraams/lean-MSSS`),
+file MSSS/RandomFields/Spectral.lean.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.expLp F t`: the plane wave `ω ↦ exp(i⟪ω, t⟫)` as an element of `L²(F)`.
+* {forward}`MeasureTheory.Measure.expLp` applied to $`F` and $`t`: the plane wave
+  $`\omega \mapsto \exp(i\langle \omega, t\rangle)` as an element of $`L^2(F)`.
 
 ## Main results
 
-* `MeasureTheory.Measure.coeFn_expLp`: `expLp F t` is almost everywhere the plane wave.
-* `MeasureTheory.Measure.inner_expLp_expLp`: `⟪expLp F s, expLp F t⟫ = charFun F (t - s)`.
-* `MeasureTheory.Measure.span_expLp_closure_eq_top`: the plane waves span a dense subspace of
-  `L²(F)`.
+* {forward}`MeasureTheory.Measure.coeFn_expLp`: $`\operatorname{expLp}(F, t)` is almost everywhere
+  the plane wave.
+* {forward}`MeasureTheory.Measure.inner_expLp_expLp`:
+  $`\langle \operatorname{expLp}(F, s), \operatorname{expLp}(F, t)\rangle = \operatorname{charFun}(F, t - s)`.
+* {forward}`MeasureTheory.Measure.span_expLp_closure_eq_top`: the plane waves span a dense subspace
+  of $`L^2(F)`.
 -/
 
 public section
@@ -56,30 +66,32 @@ section
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- The plane wave `ω ↦ exp(i⟪ω, t⟫)` lies in every `Lᵖ` of a finite measure: it has
-modulus `1`. -/
+/-- The plane wave $`\omega \mapsto \exp(i\langle \omega, t\rangle)` lies in every $`L^p` of a
+finite measure: it has modulus $`1`. -/
 theorem memLp_exp_inner_mul_I {p : ℝ≥0∞} (F : Measure E) [IsFiniteMeasure F] (t : E) :
     MemLp (fun ω : E ↦ exp ((⟪ω, t⟫ : ℂ) * I)) p F := by
   refine MemLp.of_bound (by fun_prop) 1 (ae_of_all _ fun ω ↦ ?_)
   rw [norm_exp_ofReal_mul_I]
 
-/-- The plane wave `ω ↦ exp(i⟪ω, t⟫)` as an element of `L²(F)`. -/
+/-- The plane wave $`\omega \mapsto \exp(i\langle \omega, t\rangle)` as an element of $`L^2(F)`. -/
 def expLp (F : Measure E) [IsFiniteMeasure F] (t : E) : Lp ℂ 2 F :=
   (memLp_exp_inner_mul_I F t).toLp _
 
-/-- `expLp F t` is the `L²(F)` class of the plane wave `ω ↦ exp(i⟪ω, t⟫)`. -/
+/-- {lean}`expLp F t` is the $`L^2(F)` class of the plane wave
+$`\omega \mapsto \exp(i\langle \omega, t\rangle)`. -/
 theorem expLp_def (F : Measure E) [IsFiniteMeasure F] (t : E) :
     expLp F t = (memLp_exp_inner_mul_I F t).toLp _ := by
   rw [expLp]
 
-/-- `expLp F t` is almost everywhere the plane wave `ω ↦ exp(i⟪ω, t⟫)`. -/
+/-- {lean}`expLp F t` is almost everywhere the plane wave
+$`\omega \mapsto \exp(i\langle \omega, t\rangle)`. -/
 theorem coeFn_expLp (F : Measure E) [IsFiniteMeasure F] (t : E) :
     expLp F t =ᵐ[F] fun ω ↦ exp ((⟪ω, t⟫ : ℂ) * I) := by
   rw [expLp_def]
   exact MemLp.coeFn_toLp _
 
-/-- The `L²(F)` inner product of two plane waves is the characteristic function of `F` at the
-difference of their frequencies. -/
+/-- The $`L^2(F)` inner product of two plane waves is the characteristic function of {lean}`F` at
+the difference of their frequencies. -/
 @[simp] theorem inner_expLp_expLp (F : Measure E) [IsFiniteMeasure F] (s t : E) :
     ⟪expLp F s, expLp F t⟫_ℂ = charFun F (t - s) := by
   rw [L2.inner_def, charFun_apply]
@@ -92,7 +104,8 @@ end
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E]
 
-/-- For `E` complete and second countable, the plane waves span a dense subspace of `L²(F)`. -/
+/-- For {lean}`E` complete and second countable, the plane waves span a dense subspace of $`L^2(F)`.
+-/
 theorem span_expLp_closure_eq_top [CompleteSpace E] [SecondCountableTopology E]
     (F : Measure E) [IsFiniteMeasure F] :
     (Submodule.span ℂ (Set.range (expLp F))).topologicalClosure = ⊤ := by

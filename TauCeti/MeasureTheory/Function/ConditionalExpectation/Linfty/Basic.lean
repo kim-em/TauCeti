@@ -14,56 +14,68 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Measure.WithDensity.Trim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conditional expectation on `L∞`
+# Conditional expectation on $`L^\infty`
 
-Let `m ≤ m0` be a sub-σ-algebra such that the trimmed measure `μ.trim hm` is σ-finite. Mathlib's
-conditional expectation `μ[g | m]` is defined only for integrable `g`, and a bounded function on a
-space of infinite measure need not be integrable. This file constructs the conditional expectation
-on the native space `L∞(μ; F)` of a real Banach space `F`,
+Let $`m \le m_0` be a sub-σ-algebra such that the trimmed measure $`\mu|_m`
+({name}`MeasureTheory.Measure.trim`) is σ-finite. Mathlib's conditional expectation $`\mu[g | m]`
+is defined only for integrable $`g`, and a bounded function on a space of infinite measure need
+not be integrable. This file constructs the conditional expectation on the native
+space $`L^\infty(\mu; F)` of a real Banach space $`F`,
 
-`TauCeti.condExpLinftyCLM 𝕜 F hm μ : L∞(μ; F) →L[𝕜] L∞(μ; F)`,
+{forward}`TauCeti.condExpLinftyCLM` 𝕜 F hm μ, a continuous 𝕜-linear map from $`L^\infty(\mu; F)` to
+$`L^\infty(\mu; F)`,
 
-a contraction taking values in `m`-measurable classes, and shows that it is the adjoint of the
-conditional expectation on `L¹`.
+a contraction taking values in $`m`-measurable classes, and shows that it is the adjoint of the
+conditional expectation on $`L^1`.
 
-The construction uses a weight: σ-finiteness of `μ.trim hm` gives an `m`-measurable, everywhere
-positive, `μ`-integrable function `w`. For bounded `g` the product `w • g` is integrable, and the
-conditional expectation of `g` is `w⁻¹ • μ[w • g | m]`. Since `w` is `m`-measurable, the pull-out
-property makes this independent of the weight, and it is bounded by the essential supremum of `g`
-because `‖μ[w • g | m]‖ ≤ μ[‖w • g‖ | m] ≤ ‖g‖_∞ w`.
+The construction uses a weight: σ-finiteness of $`\mu|_m` gives an $`m`-measurable, everywhere
+positive, $`\mu`-integrable function $`w`. For bounded $`g` the product $`w \cdot g` is integrable,
+and the conditional expectation of $`g` is $`w^{-1} \cdot \mu[w \cdot g | m]`. Since $`w` is
+$`m`-measurable, the pull-out property makes this independent of the weight, and it is bounded by
+the essential supremum of $`g` because
+$`\|\mu[w \cdot g | m]\| \le \mu[\|w \cdot g\| | m] \le \|g\|_{\infty} w`.
 
 ## Main definitions
 
-* `TauCeti.condExpLinftyCLM 𝕜 F hm μ`: the conditional expectation on `L∞(μ; F)`.
+* {forward}`TauCeti.condExpLinftyCLM` 𝕜 F hm μ: the conditional expectation on $`L^\infty(\mu; F)`.
 
 ## Main results
 
-* `TauCeti.norm_condExpLinftyCLM_le`: it is a contraction.
-* `TauCeti.aestronglyMeasurable_condExpLinftyCLM`: its values are `m`-measurable classes.
-* `TauCeti.integral_smul_condExpLinftyCLM_of_aestronglyMeasurable` and
-  `TauCeti.setIntegral_condExpLinftyCLM`: it preserves integrals against integrable `m`-measurable
-  scalar functions, in particular integrals over `m`-measurable sets of finite measure.
-* `TauCeti.ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq`: these properties characterize it.
-* `TauCeti.integral_smul_condExpLinftyCLM` and
-  `TauCeti.integral_smul_condExpLinftyCLM_eq_condExpL1CLM`: the adjoint formula
-  `∫ f • E∞ g = ∫ E₁ f • g` for integrable real `f`, where `E₁` is the native conditional
-  expectation on `L¹`.
-* `TauCeti.ae_eq_condExpLinftyCLM_of_forall_integral_smul`: the adjoint formula characterizes it,
-  so it is the adjoint of `E₁` under the integral pairing of `L¹` and `L∞`.
-* `TauCeti.condExpLinftyCLM_ae_eq_condExp`, `TauCeti.condExpLinftyCLM_eq_condExpLpCLM` and
-  `TauCeti.condExpLinftyCLM_ae_eq_condExpL2`: it agrees with the native conditional expectation
-  on integrable classes, with the conditional expectation on `Lᵖ` of a finite measure, and with the
-  `L²` projection on `L² ∩ L∞`.
-* `TauCeti.condExpLinftyCLM_of_aestronglyMeasurable`, `TauCeti.condExpLinftyCLM_condExpLinftyCLM`
-  and `TauCeti.condExpLinftyCLM_comp_self`: it is a projection onto the `m`-measurable classes.
-* `TauCeti.condExpLinftyCLM_nonneg` and `TauCeti.condExpLinftyCLM_mono`: it is positive for an
-  ordered Banach space `F`.
+* {forward}`TauCeti.norm_condExpLinftyCLM_le`: it is a contraction.
+* {forward}`TauCeti.aestronglyMeasurable_condExpLinftyCLM`: its values are $`m`-measurable classes.
+* {forward}`TauCeti.integral_smul_condExpLinftyCLM_of_aestronglyMeasurable` and
+  {forward}`TauCeti.setIntegral_condExpLinftyCLM`: it preserves integrals against integrable
+  $`m`-measurable scalar functions, in particular integrals over $`m`-measurable sets of finite
+  measure.
+* {forward}`TauCeti.ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq`: these properties characterize
+  it.
+* {forward}`TauCeti.integral_smul_condExpLinftyCLM` and
+  {forward}`TauCeti.integral_smul_condExpLinftyCLM_eq_condExpL1CLM`: the adjoint formula
+  $`\int f \cdot E_\infty(g) = \int E_1(f) \cdot g` for integrable real $`f`, where $`E_1` is the
+  native conditional expectation on $`L^1`.
+* {forward}`TauCeti.ae_eq_condExpLinftyCLM_of_forall_integral_smul`: the adjoint formula
+  characterizes it, so it is the adjoint of $`E_1` under the integral pairing of $`L^1` and
+  $`L^\infty`.
+* {forward}`TauCeti.condExpLinftyCLM_ae_eq_condExp`,
+  {forward}`TauCeti.condExpLinftyCLM_eq_condExpLpCLM` and
+  {forward}`TauCeti.condExpLinftyCLM_ae_eq_condExpL2`: it agrees with the native conditional
+  expectation on integrable classes, with the conditional expectation on $`L^p` of a finite measure,
+  and with the $`L^2` projection on $`L^2 \cap L^\infty`.
+* {forward}`TauCeti.condExpLinftyCLM_of_aestronglyMeasurable`,
+  {forward}`TauCeti.condExpLinftyCLM_condExpLinftyCLM` and
+  {forward}`TauCeti.condExpLinftyCLM_comp_self`: it is a projection onto the $`m`-measurable
+  classes.
+* {forward}`TauCeti.condExpLinftyCLM_nonneg` and {forward}`TauCeti.condExpLinftyCLM_mono`: it is
+  positive for an ordered Banach space $`F`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, the construction of conditional expectations on pp. 50–51.
 -/
 
@@ -83,7 +95,7 @@ variable {α : Type*} (𝕜 : Type*) [RCLike 𝕜] {F : Type*} [NormedAddCommGro
 
 /-! ### The weight -/
 
-/-- An everywhere positive, `m`-measurable, `μ`-integrable function. -/
+/-- An everywhere positive, {lean}`m`-measurable, {lean}`μ`-integrable function. -/
 private def condExpWeight : α → ℝ :=
   fun x ↦ ((exists_pos_lintegral_lt_of_sigmaFinite_trim hm μ one_ne_zero).choose x : ℝ)
 
@@ -183,7 +195,7 @@ private theorem condExpLinftyFun_smul (c : 𝕜) (g : α → F) :
   filter_upwards [h] with x hx
   simp [condExpLinftyFun, hx, smul_comm c]
 
-/-- Integrals against integrable `m`-measurable scalar functions are preserved. -/
+/-- Integrals against integrable {lean}`m`-measurable scalar functions are preserved. -/
 private theorem integral_smul_condExpLinftyFun {g : α → F} (hg : MemLp g ∞ μ) {φ : α → ℝ}
     (hφm : AEStronglyMeasurable[m] φ μ) (hφ : Integrable φ μ) :
     ∫ x, φ x • condExpLinftyFun (hm := hm) (μ := μ) g x ∂μ = ∫ x, φ x • g x ∂μ := by
@@ -209,10 +221,11 @@ private theorem integral_smul_condExpLinftyFun {g : α → F} (hg : MemLp g ∞ 
 /-! ### The operator -/
 
 variable (F hm μ) in
-/-- The conditional expectation on `L∞(μ; F)` with respect to a sub-σ-algebra `m ≤ m0` such that
-`μ.trim hm` is σ-finite. It is a contraction (`TauCeti.norm_condExpLinftyCLM_le`) characterized
-by its values being `m`-measurable and by preservation of integrals over `m`-measurable sets of
-finite measure (`TauCeti.ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq`). -/
+/-- The conditional expectation on $`L^\infty(\mu; F)` with respect to a sub-σ-algebra $`m \le m_0`
+such that {lean}`μ.trim hm` is σ-finite. It is a contraction
+({forward}`TauCeti.norm_condExpLinftyCLM_le`) characterized by its values being {lean}`m`-measurable
+and by preservation of integrals over {lean}`m`-measurable sets of finite measure
+({forward}`TauCeti.ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq`). -/
 def condExpLinftyCLM : Lp F ∞ μ →L[𝕜] Lp F ∞ μ :=
   LinearMap.mkContinuous
     { toFun g := (memLp_condExpLinftyFun (Lp.memLp g)).toLp _
@@ -247,17 +260,17 @@ private theorem coeFn_condExpLinftyCLM (g : Lp F ∞ μ) :
     condExpLinftyCLM 𝕜 F hm μ g =ᵐ[μ] condExpLinftyFun (hm := hm) (μ := μ) g :=
   MemLp.coeFn_toLp (memLp_condExpLinftyFun (hm := hm) (Lp.memLp g))
 
-/-- The conditional expectation on `L∞` is a contraction. -/
+/-- The conditional expectation on $`L^\infty` is a contraction. -/
 theorem norm_condExpLinftyCLM_le : ‖condExpLinftyCLM 𝕜 F hm μ‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The conditional expectation on `L∞` takes values in `m`-measurable classes. -/
+/-- The conditional expectation on $`L^\infty` takes values in {lean}`m`-measurable classes. -/
 theorem aestronglyMeasurable_condExpLinftyCLM (g : Lp F ∞ μ) :
     AEStronglyMeasurable[m] (condExpLinftyCLM 𝕜 F hm μ g) μ :=
   ⟨_, stronglyMeasurable_condExpLinftyFun _, coeFn_condExpLinftyCLM 𝕜 g⟩
 
-/-- The conditional expectation on `L∞` preserves integrals against integrable `m`-measurable
-scalar functions. -/
+/-- The conditional expectation on $`L^\infty` preserves integrals against integrable
+{lean}`m`-measurable scalar functions. -/
 theorem integral_smul_condExpLinftyCLM_of_aestronglyMeasurable (g : Lp F ∞ μ) {φ : α → ℝ}
     (hφm : AEStronglyMeasurable[m] φ μ) (hφ : Integrable φ μ) :
     ∫ x, φ x • condExpLinftyCLM 𝕜 F hm μ g x ∂μ = ∫ x, φ x • g x ∂μ := by
@@ -266,8 +279,8 @@ theorem integral_smul_condExpLinftyCLM_of_aestronglyMeasurable (g : Lp F ∞ μ)
   filter_upwards [coeFn_condExpLinftyCLM 𝕜 (hm := hm) g] with x hx
   rw [hx]
 
-/-- The conditional expectation on `L∞` preserves integrals over `m`-measurable sets of finite
-measure. -/
+/-- The conditional expectation on $`L^\infty` preserves integrals over {lean}`m`-measurable sets of
+finite measure. -/
 theorem setIntegral_condExpLinftyCLM (g : Lp F ∞ μ) {s : Set α} (hs : MeasurableSet[m] s)
     (hμs : μ s ≠ ∞) :
     ∫ x in s, condExpLinftyCLM 𝕜 F hm μ g x ∂μ = ∫ x in s, g x ∂μ := by
@@ -277,9 +290,9 @@ theorem setIntegral_condExpLinftyCLM (g : Lp F ∞ μ) {s : Set α} (hs : Measur
     ((stronglyMeasurable_const.indicator hs).aestronglyMeasurable) hind
   rwa [integral_indicator_one_smul (hm s hs), integral_indicator_one_smul (hm s hs)] at h
 
-/-- **Uniqueness of the conditional expectation on `L∞`.** An `m`-measurable function, integrable
-on sets of finite measure, with the same integrals as `g` over `m`-measurable sets of finite
-measure, is almost everywhere the conditional expectation of `g`. -/
+/-- *Uniqueness of the conditional expectation on $`L^\infty`.* An {lean}`m`-measurable function,
+integrable on sets of finite measure, with the same integrals as {lean}`g` over {lean}`m`-measurable
+sets of finite measure, is almost everywhere the conditional expectation of {lean}`g`. -/
 theorem ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq (g : Lp F ∞ μ) {h : α → F}
     (hh : ∀ s, MeasurableSet[m] s → μ s < ∞ → IntegrableOn h s μ)
     (hgh : ∀ s, MeasurableSet[m] s → μ s < ∞ → ∫ x in s, h x ∂μ = ∫ x in s, g x ∂μ)
@@ -290,7 +303,7 @@ theorem ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq (g : Lp F ∞ μ) {h : �
     (fun s hs hμs ↦ (hgh s hs hμs).trans (setIntegral_condExpLinftyCLM 𝕜 g hs hμs.ne).symm) hhm
     (aestronglyMeasurable_condExpLinftyCLM 𝕜 g)
 
-/-- On integrable classes, the conditional expectation on `L∞` is the native conditional
+/-- On integrable classes, the conditional expectation on $`L^\infty` is the native conditional
 expectation. -/
 theorem condExpLinftyCLM_ae_eq_condExp (g : Lp F ∞ μ) (hg : Integrable g μ) :
     condExpLinftyCLM 𝕜 F hm μ g =ᵐ[μ] μ[g | m] :=
@@ -298,35 +311,37 @@ theorem condExpLinftyCLM_ae_eq_condExp (g : Lp F ∞ μ) (hg : Integrable g μ) 
     (fun _ _ _ ↦ integrable_condExp.integrableOn) (fun _ hs _ ↦ setIntegral_condExp hm hg hs)
     stronglyMeasurable_condExp.aestronglyMeasurable).symm
 
-/-- For a finite measure, the conditional expectation on `L∞` is the conditional expectation on
-`Lᵖ` at `p = ∞`. -/
+/-- For a finite measure, the conditional expectation on $`L^\infty` is the conditional expectation
+on $`L^p` at $`p = \infty`. -/
 theorem condExpLinftyCLM_eq_condExpLpCLM [IsFiniteMeasure μ] :
     condExpLinftyCLM 𝕜 F hm μ = condExpLpCLM 𝕜 ∞ m μ := by
   ext1 g
   refine Lp.ext <| (condExpLinftyCLM_ae_eq_condExp 𝕜 g ?_).trans (coeFn_condExpLpCLM g).symm
   exact (Lp.memLp g).integrable le_top
 
-/-- The conditional expectation on `L∞` fixes the classes of `m`-measurable functions. -/
+/-- The conditional expectation on $`L^\infty` fixes the classes of {lean}`m`-measurable functions.
+-/
 theorem condExpLinftyCLM_of_aestronglyMeasurable {g : Lp F ∞ μ}
     (hg : AEStronglyMeasurable[m] g μ) : condExpLinftyCLM 𝕜 F hm μ g = g :=
   Lp.ext (ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq 𝕜 g
     (fun _ _ hs ↦ integrableOn_Lp_of_measure_ne_top _ le_top hs.ne) (fun _ _ _ ↦ rfl) hg).symm
 
-/-- The conditional expectation on `L∞` is idempotent. -/
+/-- The conditional expectation on $`L^\infty` is idempotent. -/
 @[simp]
 theorem condExpLinftyCLM_condExpLinftyCLM (g : Lp F ∞ μ) :
     condExpLinftyCLM 𝕜 F hm μ (condExpLinftyCLM 𝕜 F hm μ g) = condExpLinftyCLM 𝕜 F hm μ g :=
   condExpLinftyCLM_of_aestronglyMeasurable 𝕜 (aestronglyMeasurable_condExpLinftyCLM 𝕜 g)
 
-/-- The conditional expectation on `L∞` is a projection. -/
+/-- The conditional expectation on $`L^\infty` is a projection. -/
 theorem condExpLinftyCLM_comp_self :
     (condExpLinftyCLM 𝕜 F hm μ).comp (condExpLinftyCLM 𝕜 F hm μ) = condExpLinftyCLM 𝕜 F hm μ :=
   ContinuousLinearMap.ext (condExpLinftyCLM_condExpLinftyCLM 𝕜)
 
 /-! ### The adjoint formula -/
 
-/-- **The conditional expectation on `L∞` is the adjoint of the conditional expectation on `L¹`.**
-For an integrable real function `f` and `g ∈ L∞(μ; F)`, `∫ f • E∞ g = ∫ μ[f | m] • g`. -/
+/-- *The conditional expectation on $`L^\infty` is the adjoint of the conditional expectation on
+$`L^1`.* For an integrable real function {lean}`f` and $`g \in L^\infty(\mu; F)`,
+$`\int f \cdot E_\infty(g) = \int \mu[f \mid m] \cdot g`. -/
 theorem integral_smul_condExpLinftyCLM (g : Lp F ∞ μ) {f : α → ℝ} (hf : Integrable f μ) :
     ∫ x, f x • condExpLinftyCLM 𝕜 F hm μ g x ∂μ = ∫ x, μ[f | m] x • g x ∂μ := by
   set e := condExpLinftyCLM 𝕜 F hm μ g
@@ -339,7 +354,8 @@ theorem integral_smul_condExpLinftyCLM (g : Lp F ∞ μ) {f : α → ℝ} (hf : 
         integral_smul_condExpLinftyCLM_of_aestronglyMeasurable 𝕜 g
           stronglyMeasurable_condExp.aestronglyMeasurable integrable_condExp
 
-/-- The adjoint formula with the native conditional expectation `condExpL1CLM` on `L¹(μ)`. -/
+/-- The adjoint formula with the native conditional expectation {name}`condExpL1CLM` on $`L^1(\mu)`.
+-/
 theorem integral_smul_condExpLinftyCLM_eq_condExpL1CLM (g : Lp F ∞ μ) (f : Lp ℝ 1 μ) :
     ∫ x, f x • condExpLinftyCLM 𝕜 F hm μ g x ∂μ =
       ∫ x, condExpL1CLM ℝ hm μ f x • g x ∂μ := by
@@ -348,9 +364,9 @@ theorem integral_smul_condExpLinftyCLM_eq_condExpL1CLM (g : Lp F ∞ μ) (f : Lp
   filter_upwards [condExp_ae_eq_condExpL1CLM hm (L1.integrable_coeFn f)] with x hx
   rw [hx, Integrable.toL1_coeFn]
 
-/-- **The adjoint formula characterizes the conditional expectation on `L∞`.** A function,
-integrable on sets of finite measure, that satisfies `∫ f • h = ∫ μ[f | m] • g` for every
-integrable real `f` is almost everywhere the conditional expectation of `g`. -/
+/-- *The adjoint formula characterizes the conditional expectation on $`L^\infty`.* A function,
+integrable on sets of finite measure, that satisfies $`\int f \cdot h = \int \mu[f \mid m] \cdot g`
+for every integrable real $`f` is almost everywhere the conditional expectation of {lean}`g`. -/
 theorem ae_eq_condExpLinftyCLM_of_forall_integral_smul (g : Lp F ∞ μ) {h : α → F}
     (hh : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn h s μ)
     (hgh : ∀ f : α → ℝ, Integrable f μ → ∫ x, f x • h x ∂μ = ∫ x, μ[f | m] x • g x ∂μ) :
@@ -364,10 +380,10 @@ theorem ae_eq_condExpLinftyCLM_of_forall_integral_smul (g : Lp F ∞ μ) {h : α
   rw [← integral_smul_condExpLinftyCLM 𝕜 g hind] at h₁
   rwa [integral_indicator_one_smul hs, integral_indicator_one_smul hs] at h₁
 
-/-! ### Comparison with the `L²` projection and positivity -/
+/-! ### Comparison with the $`L^2` projection and positivity -/
 
-/-- On `L² ∩ L∞`, the conditional expectation on `L∞` agrees with the `L²` projection
-`condExpL2`. -/
+/-- On $`L^2 \cap L^\infty`, the conditional expectation on $`L^\infty` agrees with the $`L^2`
+projection {name}`condExpL2`. -/
 theorem condExpLinftyCLM_ae_eq_condExpL2 {𝕜' E : Type*} [RCLike 𝕜'] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜' E] [CompleteSpace E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] (g : Lp E ∞ μ)
     (hg : MemLp g 2 μ) :
@@ -382,7 +398,7 @@ section Order
 
 variable [PartialOrder F] [ClosedIciTopology F] [IsOrderedAddMonoid F] [IsOrderedModule ℝ F]
 
-/-- The conditional expectation on `L∞` is positive. -/
+/-- The conditional expectation on $`L^\infty` is positive. -/
 theorem condExpLinftyCLM_nonneg {g : Lp F ∞ μ} (hg : 0 ≤ g) :
     0 ≤ condExpLinftyCLM 𝕜 F hm μ g := by
   rw [← Lp.coeFn_nonneg] at hg ⊢
@@ -393,7 +409,7 @@ theorem condExpLinftyCLM_nonneg {g : Lp F ∞ μ} (hg : 0 ≤ g) :
   rw [h₁]
   exact smul_nonneg (inv_nonneg.2 (condExpWeight_pos hm μ x).le) h₂
 
-/-- The conditional expectation on `L∞` is monotone. -/
+/-- The conditional expectation on $`L^\infty` is monotone. -/
 theorem condExpLinftyCLM_mono {g g' : Lp F ∞ μ} (hgg' : g ≤ g') :
     condExpLinftyCLM 𝕜 F hm μ g ≤ condExpLinftyCLM 𝕜 F hm μ g' := by
   rw [← sub_nonneg, ← map_sub]

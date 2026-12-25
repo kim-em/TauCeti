@@ -11,6 +11,9 @@ public import TauCeti.Dynamics.Ergodic.MeasurePreserving
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 import TauCeti.MeasureTheory.Integral.Bochner.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectations under measure-preserving maps
@@ -26,14 +29,14 @@ are covered using Mathlib's convention that their conditional expectation is zer
 
 The same holds for relative conditional expectations, which need neither integrability nor
 σ-finiteness of the trimmed measure: σ-integrability pulls back along a measure-preserving map
-(`MeasureTheory.MeasurePreserving.sigmaIntegrable_comp_of_sigmaIntegrable`), and so does every
-relative conditional expectation of an almost everywhere strongly measurable observable
-(`MeasureTheory.MeasurePreserving.isRelativeCondExp_comp_of_isRelativeCondExp`). Set integrals
-over preimages are computed by `MeasureTheory.MeasurePreserving.setIntegral_preimage`, which needs
-no injectivity of the map.
+({forward}`MeasureTheory.MeasurePreserving.sigmaIntegrable_comp_of_sigmaIntegrable`), and so does
+every relative conditional expectation of an almost everywhere strongly measurable observable
+({forward}`MeasureTheory.MeasurePreserving.isRelativeCondExp_comp_of_isRelativeCondExp`). Set
+integrals over preimages are computed by
+{name}`MeasureTheory.MeasurePreserving.setIntegral_preimage`, which needs no injectivity of the map.
 
 The proof uses the characterization of conditional expectation by integrals over measurable
-sets, as in Tao, *Topics in Random Matrix Theory* (2012), §1.1.
+sets, as in Tao, _Topics in Random Matrix Theory_ (2012), §1.1.
 -/
 
 public section
@@ -47,9 +50,9 @@ open TauCeti
 variable {α β E : Type*} {m : MeasurableSpace β} [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
   [NormedAddCommGroup E] {μ : Measure α} {ν : Measure β} {g : α → β}
 
-/-- **σ-integrability pulls back along a measure-preserving map.** If `f` is σ-integrable with
-respect to a sub-σ-algebra `m`, then `f ∘ g` is σ-integrable with respect to `m.comap g`: the
-preimages of a cover for `f` form a cover for `f ∘ g`. -/
+/-- *σ-integrability pulls back along a measure-preserving map.* If {lean}`f` is σ-integrable with
+respect to a sub-σ-algebra {lean}`m`, then $`f \circ g` is σ-integrable with respect to
+{lean}`m.comap g`: the preimages of a cover for {lean}`f` form a cover for $`f \circ g`. -/
 theorem sigmaIntegrable_comp_of_sigmaIntegrable (hg : MeasurePreserving g μ ν) (hm : m ≤ mβ)
     {f : β → E} (hf : SigmaIntegrable m f ν) : SigmaIntegrable (m.comap g) (f ∘ g) μ := by
   obtain ⟨A, hA, hAU, hfA⟩ := sigmaIntegrable_def.1 hf
@@ -57,10 +60,10 @@ theorem sigmaIntegrable_comp_of_sigmaIntegrable (hg : MeasurePreserving g μ ν)
     rw [← Set.preimage_iUnion, hAU, Set.preimage_univ], fun n ↦ ?_⟩
   exact (hg.restrict_preimage (hm _ (hA n))).integrable_comp_of_integrable (hfA n)
 
-/-- **Relative conditional expectations pull back along a measure-preserving map.** If `h` is a
-relative conditional expectation of an almost everywhere strongly measurable `f` with respect to
-`m`, then `h ∘ g` is one of `f ∘ g` with respect to `m.comap g`. The map need not be injective and
-the trimmed measures need not be σ-finite. -/
+/-- *Relative conditional expectations pull back along a measure-preserving map.* If {lean}`h` is a
+relative conditional expectation of an almost everywhere strongly measurable {lean}`f` with respect
+to {lean}`m`, then $`h \circ g` is one of $`f \circ g` with respect to {lean}`m.comap g`. The map
+need not be injective and the trimmed measures need not be σ-finite. -/
 theorem isRelativeCondExp_comp_of_isRelativeCondExp [NormedSpace ℝ E]
     (hg : MeasurePreserving g μ ν) {hm : m ≤ mβ} {f h : β → E} (hf : AEStronglyMeasurable f ν)
     (hfh : IsRelativeCondExp hm ν f h) :

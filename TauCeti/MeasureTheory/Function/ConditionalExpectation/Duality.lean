@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.CondexpLp
 public import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 
+set_option doc.verso true
+
 /-!
 # Transposing conditional expectation under the Bochner pairing
 
@@ -20,7 +22,7 @@ without identifying the whole continuous dual of a Bochner space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 292–294.
 -/
 
@@ -37,8 +39,8 @@ variable {Ω 𝕜 X : Type*} [RCLike 𝕜] {m m0 : MeasurableSpace Ω}
   {μ : Measure Ω} [IsFiniteMeasure μ] {p q : ℝ≥0∞}
   [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.HolderConjugate p]
 
-/-- Conditional expectation on dual-valued `L^q` is the transpose of conditional
-expectation on vector-valued `Lᵖ`, including at the conjugate endpoints. -/
+/-- Conditional expectation on dual-valued $`L^q` is the transpose of conditional
+expectation on vector-valued $`L^p`, including at the conjugate endpoints. -/
 theorem bochnerDualMap_condExpLpCLM (hm : m ≤ m0)
     (g : Lp (StrongDual 𝕜 X) q μ) (f : Lp X p μ) :
     bochnerDualMap 𝕜 X μ p q (condExpLpCLM 𝕜 q m μ g) f =

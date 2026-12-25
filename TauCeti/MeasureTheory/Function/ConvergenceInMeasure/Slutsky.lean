@@ -8,42 +8,51 @@ module
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.InProbability
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slutsky's lemma on varying probability spaces
 
-Let `X i` and `Y i` be random elements of a pseudometric space `E`, defined on probability spaces
-`(Ω i, μ i)` that may vary with the index `i`, and let `l` be any filter on the indices. If
-`X i → Z` in distribution and `dist (Y i) (X i) → 0` in probability, with `Y i` almost everywhere
-measurable, then `Y i → Z` in distribution (van der Vaart, Theorem 2.7 (iv), p. 10). The
-distance `dist (Y i) (X i)` need not be measurable: convergence in probability is measured by the
-outer measure (`TauCeti.TendstoInProbability`). With a constant `c`, `Y i → Z` in distribution and
-`W i → c` in probability, with every `W i` almost everywhere measurable, give the joint convergence
-`(Y i, W i) → (Z, c)` (van der Vaart, Theorem 2.7 (v)) whenever the open sets of `E × F` are
-measurable for the product σ-algebra (for instance when one factor is second countable), and a
-family converging in distribution is bounded in probability.
+Let $`X(i)` and $`Y(i)` be random elements of a pseudometric space $`E`, defined on probability
+spaces $`(\Omega i, \mu i)` that may vary with the index $`i`, and let $`l` be any filter on the
+indices. If $`X i \to Z` in distribution and $`\operatorname{dist}(Y(i), X(i)) \to 0` in
+probability, with $`Y(i)` almost everywhere measurable, then $`Y i \to Z` in distribution (van der
+Vaart, Theorem 2.7 (iv), p. 10). The distance $`\operatorname{dist}(Y(i), X(i))` need not be
+measurable: convergence in probability is measured by the outer measure
+({name}`TauCeti.TendstoInProbability`). With a constant $`c`, $`Y i \to Z` in distribution and
+$`W i \to c` in probability, with every $`W(i)` almost everywhere measurable, give the joint
+convergence $`(Y i, W i) \to (Z, c)` (van der Vaart, Theorem 2.7 (v)) whenever the open sets of
+$`E \times F` are measurable for the product σ-algebra (for instance when one factor is second
+countable), and a family converging in distribution is bounded in probability.
 
-Mathlib's `MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub` and
-`MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const` are the fixed-space,
+Mathlib's {name}`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub` and
+{name}`MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const` are the fixed-space,
 second-countable forms along countably generated filters. Here the filter is arbitrary: for a
-bounded Lipschitz `f`, `|∫ f(Y i) - ∫ f(X i)| ≤ L δ + 2‖f‖ μ i {δ ≤ dist (Y i) (X i)}`, and a
-bounded continuous function is approximated from below and above by bounded Lipschitz functions
-(`BoundedContinuousFunction.exists_seq_lipschitzWith_le_tendsto`), which needs no countability.
+bounded Lipschitz $`f`,
+$`\left|\int f(Y(i)) - \int f(X(i))\right| \le L \delta + 2\|f\| \mu(i)\{\delta \le \operatorname{dist}(Y(i), X(i))\}`,
+and a bounded continuous function is approximated from below and above by bounded Lipschitz
+functions
+({name (scope := "TauCeti.Topology.ContinuousMap.Bounded.LipschitzApprox")}`BoundedContinuousFunction.exists_seq_lipschitzWith_le_tendsto`),
+which needs no countability.
 
 ## Main results
 
-* `MeasureTheory.abs_integral_sub_integral_le_of_lipschitzWith`: for a `K`-Lipschitz `f` of
-  oscillation at most `C`, `|∫ f(Y) - ∫ f(X)| ≤ K δ + C μ {δ ≤ dist Y X}`, with the outer measure.
-* `MeasureTheory.TendstoInDistribution.of_tendstoInProbability_dist`: Slutsky's lemma on varying
-  spaces.
-* `MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInProbability`: the joint form with a
-  constant limit.
-* `MeasureTheory.TendstoInDistribution.isBoundedInProbabilityAlong`: convergence in distribution
-  implies boundedness in probability.
+* {forward}`MeasureTheory.abs_integral_sub_integral_le_of_lipschitzWith`: for a $`K`-Lipschitz $`f`
+  of oscillation at most $`C`,
+  $`\left|\int f(Y) - \int f(X)\right| \le K \delta + C \mu\{\delta \le \operatorname{dist}(Y, X)\}`,
+  with the outer measure.
+* {forward}`MeasureTheory.TendstoInDistribution.of_tendstoInProbability_dist`: Slutsky's lemma on
+  varying spaces.
+* {forward}`MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInProbability`: the joint form with
+  a constant limit.
+* {forward}`MeasureTheory.TendstoInDistribution.isBoundedInProbabilityAlong`: convergence in
+  distribution implies boundedness in probability.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Theorem 2.7,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Theorem 2.7,
   p. 10, and §2.2, pp. 12–13.
 -/
 
@@ -62,12 +71,14 @@ section Slutsky
 
 variable {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- **Coupling estimate for a bounded Lipschitz test function.** If `f` is `K`-Lipschitz with
-oscillation at most `C`, then for `δ ≥ 0` the expectations of `f (Y ω)` and `f (X ω)` differ by
-at most `K δ + C ν {δ ≤ dist (Y ω) (X ω)}`. The set is measured by the outer measure, so the
-distance between `X` and `Y` need not be measurable. This is the bound in the proof of Mathlib's
-`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub` (Rémy Degenne), whose argument is
-adapted here to a pseudometric space and the outer measure. -/
+/-- *Coupling estimate for a bounded Lipschitz test function.* If {lean}`f` is {lean}`K`-Lipschitz
+with oscillation at most {name}`C`, then for $`\delta \ge 0` the expectations of $`f(Y(\omega))` and
+$`f(X(\omega))` differ by at most
+$`K \delta + C \nu\{\delta \le \operatorname{dist}(Y(\omega), X(\omega))\}`. The set is measured by
+the outer measure, so the distance between {lean}`X` and {lean}`Y` need not be measurable. This is
+the bound in the proof of Mathlib's
+{name}`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub` (Rémy Degenne), whose argument
+is adapted here to a pseudometric space and the outer measure. -/
 theorem abs_integral_sub_integral_le_of_lipschitzWith {α : Type*} {_ : MeasurableSpace α}
     {ν : Measure α} [IsProbabilityMeasure ν] {f : E → ℝ} {K : ℝ≥0} (hK : LipschitzWith K f)
     {C : ℝ} (hC : ∀ x y, dist (f x) (f y) ≤ C) {X Y : α → E} (hX : AEMeasurable X ν)
@@ -95,7 +106,7 @@ theorem abs_integral_sub_integral_le_of_lipschitzWith {α : Type*} {_ : Measurab
     integral_indicator_const _ hS]
   simp [S, Measure.real, measure_toMeasurable, mul_comm]
 
-/-- The integrals of a bounded Lipschitz function along two families whose distance tends to `0`
+/-- The integrals of a bounded Lipschitz function along two families whose distance tends to $`0`
 in probability become asymptotically equal. -/
 private theorem tendsto_integral_sub_integral_of_lipschitzWith
     {X Y : ∀ i, Ω i → E} (hX : ∀ i, AEMeasurable (X i) (μ i))
@@ -121,9 +132,10 @@ private theorem tendsto_integral_sub_integral_of_lipschitzWith
   linarith [abs_integral_sub_integral_le_of_lipschitzWith hg g.dist_le_two_norm (hX i) (hY i)
     hδ.le]
 
-/-- **Slutsky's lemma on varying spaces** (van der Vaart, Theorem 2.7 (iv)). If `X i → Z` in
-distribution and `dist (Y i) (X i) → 0` in probability along any filter, with every `Y i` almost
-everywhere measurable, then `Y i → Z` in distribution. The distance need not be measurable. -/
+/-- *Slutsky's lemma on varying spaces* (van der Vaart, Theorem 2.7 (iv)). If $`X i \to Z` in
+distribution and $`\operatorname{dist}(Y(i), X(i)) \to 0` in probability along any filter, with
+every $`Y(i)` almost everywhere measurable, then $`Y i \to Z` in distribution. The distance need not
+be measurable. -/
 theorem TendstoInDistribution.of_tendstoInProbability_dist {X Y : ∀ i, Ω i → E} {Z : Ω' → E}
     (hY : ∀ i, AEMeasurable (Y i) (μ i)) (hXZ : TendstoInDistribution X l Z μ μ')
     (hXY : TendstoInProbability μ (fun i ω ↦ dist (Y i ω) (X i ω)) l 0) :
@@ -136,11 +148,11 @@ theorem TendstoInDistribution.of_tendstoInProbability_dist {X Y : ∀ i, Ω i �
 
 end Slutsky
 
-/-- **Slutsky's lemma, joint form** (van der Vaart, Theorem 2.7 (v)). If `Y i → Z` in
-distribution and `W i → c` in probability for a constant `c`, with every `W i` almost everywhere
-measurable, then `(Y i, W i) → (Z, c)` in distribution, along any filter. The open sets of
-`E × F` are assumed measurable for the product σ-algebra, which holds for instance when one of the
-two spaces is second countable. -/
+/-- *Slutsky's lemma, joint form* (van der Vaart, Theorem 2.7 (v)). If $`Y i \to Z` in distribution
+and $`W i \to c` in probability for a constant {lean}`c`, with every $`W(i)` almost everywhere
+measurable, then $`(Y i, W i) \to (Z, c)` in distribution, along any filter. The open sets of
+$`E \times F` are assumed measurable for the product σ-algebra, which holds for instance when one of
+the two spaces is second countable. -/
 theorem TendstoInDistribution.prodMk_of_tendstoInProbability {E F : Type*}
     [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] [PseudoMetricSpace F]
     [MeasurableSpace F] [OpensMeasurableSpace (E × F)]
@@ -161,8 +173,8 @@ theorem TendstoInDistribution.prodMk_of_tendstoInProbability {E F : Type*}
   simpa only [Prod.dist_eq, dist_self, dist_nonneg, sup_of_le_right, Real.dist_eq, sub_zero,
     abs_dist] using tendstoInProbability_iff_dist.1 hWc ε hε
 
-/-- **Convergence in distribution implies boundedness in probability.** If `X i → Z` in
-distribution along `l`, then `X` is bounded in probability along `l`. -/
+/-- *Convergence in distribution implies boundedness in probability.* If $`X i \to Z` in
+distribution along {lean}`l`, then {lean}`X` is bounded in probability along {lean}`l`. -/
 theorem TendstoInDistribution.isBoundedInProbabilityAlong {E : Type*}
     [SeminormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {X : ∀ i, Ω i → E} {Z : Ω' → E} (h : TendstoInDistribution X l Z μ μ') :

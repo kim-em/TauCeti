@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Weight.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical weight of an all-minus-two plumbing
 
-When every sphere of a plumbing has self-intersection `-2`, its canonical characteristic
+When every sphere of a plumbing has self-intersection $`-2`, its canonical characteristic
 covector vanishes. The corresponding characteristic weight is therefore half the negative
 self-intersection of a lattice point. When the self-pairing is nonpositive, this weight is
 nonnegative with infimum zero; negative-definiteness further makes the origin its unique zero.
 
 This identifies the bottom lattice point in the canonical spin-c structure of a
-negative-definite all-`-2` plumbing. In particular it supplies the minimal generator needed to
-compute the lattice homology of Dynkin plumbings such as the negative-definite `E8` plumbing.
+negative-definite all-$`-2` plumbing. In particular it supplies the minimal generator needed to
+compute the lattice homology of Dynkin plumbings such as the negative-definite $`E_8` plumbing.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.canonicalCharacteristic_eq_zero_of_weight_eq_neg_two`: the canonical
-  covector vanishes when every framing is `-2`.
-* `TauCeti.PlumbingGraph.characteristicWeight_canonical_of_weight_eq_neg_two`: the canonical
-  weight is half the negative intersection-form self-pairing.
-* `TauCeti.PlumbingGraph.characteristicWeight_canonical_nonneg_of_weight_eq_neg_two` and
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_canonical_eq_zero_of_weight_eq_neg_two`: when
-  the self-pairing is nonpositive, this weight is nonnegative with infimum zero.
-* `TauCeti.PlumbingGraph.characteristicWeight_canonical_eq_zero_iff_of_weight_eq_neg_two`: on a
-  negative-definite plumbing this weight has the origin as its unique zero.
+* {name}`TauCeti.PlumbingGraph.canonicalCharacteristic_eq_zero_of_weight_eq_neg_two`: the canonical
+  covector vanishes when every framing is $`-2`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_canonical_of_weight_eq_neg_two`: the
+  canonical weight is half the negative intersection-form self-pairing.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_canonical_nonneg_of_weight_eq_neg_two` and
+  {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_canonical_eq_zero_of_weight_eq_neg_two`:
+  when the self-pairing is nonpositive, this weight is nonnegative with infimum zero.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_canonical_eq_zero_iff_of_weight_eq_neg_two`:
+  on a negative-definite plumbing this weight has the origin as its unique zero.
 
 ## References
 
@@ -48,7 +51,7 @@ variable {V : Type*} (P : PlumbingGraph V)
 
 variable [DecidableEq V] [Fintype V]
 
-/-- For an all-`-2` plumbing, the canonical characteristic weight is half the negative
+/-- For an all-$`-2` plumbing, the canonical characteristic weight is half the negative
 self-intersection of the lattice point. -/
 theorem characteristicWeight_canonical_of_weight_eq_neg_two
     (hweight : ∀ v : V, P.weight v = -2) (x : V → ℤ) :
@@ -59,7 +62,7 @@ theorem characteristicWeight_canonical_of_weight_eq_neg_two
   simp_rw [congrFun (P.canonicalCharacteristic_eq_zero_of_weight_eq_neg_two hweight)]
   simp
 
-/-- For an all-`-2` plumbing, twice the canonical characteristic weight is the negative
+/-- For an all-$`-2` plumbing, twice the canonical characteristic weight is the negative
 self-intersection of the lattice point. -/
 theorem two_mul_characteristicWeight_canonical_of_weight_eq_neg_two
     (hweight : ∀ v : V, P.weight v = -2) (x : V → ℤ) :
@@ -70,7 +73,7 @@ theorem two_mul_characteristicWeight_canonical_of_weight_eq_neg_two
   simp_rw [congrFun (P.canonicalCharacteristic_eq_zero_of_weight_eq_neg_two hweight)]
   simp
 
-/-- On an all-`-2` plumbing with nonpositive self-pairing, the canonical characteristic weight is
+/-- On an all-$`-2` plumbing with nonpositive self-pairing, the canonical characteristic weight is
 nonnegative. -/
 theorem characteristicWeight_canonical_nonneg_of_weight_eq_neg_two
     (hnonpos : ∀ x : V → ℤ, P.intersectionForm x x ≤ 0)
@@ -81,7 +84,7 @@ theorem characteristicWeight_canonical_nonneg_of_weight_eq_neg_two
   have hdouble := P.two_mul_characteristicWeight_canonical_of_weight_eq_neg_two hweight x
   omega
 
-/-- On a negative-definite all-`-2` plumbing, the canonical characteristic weight vanishes
+/-- On a negative-definite all-$`-2` plumbing, the canonical characteristic weight vanishes
 exactly at the origin. -/
 @[simp]
 theorem characteristicWeight_canonical_eq_zero_iff_of_weight_eq_neg_two
@@ -97,7 +100,7 @@ theorem characteristicWeight_canonical_eq_zero_iff_of_weight_eq_neg_two
   · rintro rfl
     exact P.characteristicWeight_zero _
 
-/-- The infimum of the canonical characteristic weight of an all-`-2` plumbing with nonpositive
+/-- The infimum of the canonical characteristic weight of an all-$`-2` plumbing with nonpositive
 self-pairing is zero. -/
 @[simp]
 theorem sInfCharacteristicWeight_canonical_eq_zero_of_weight_eq_neg_two

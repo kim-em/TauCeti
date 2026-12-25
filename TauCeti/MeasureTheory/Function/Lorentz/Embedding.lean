@@ -8,19 +8,22 @@ module
 public import TauCeti.MeasureTheory.Function.Lorentz.Space
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedding Lebesgue spaces into Lorentz spaces
 
-On a probability space, the normalized Lorentz gauge `‖f‖_{q,1} / q` is bounded by
-`lorentzEmbeddingConstant q r * ‖f‖_r` for `1 ≤ q < r < ∞`. This is the quantitative
-embedding used to restrict operators bounded on `L^{q,1}` to `L^r`: the inclusion
-`MeasureTheory.Lp.toLorentz` of `L^r(μ; E)` into the Lorentz space `L^{q,1}(μ; E)` has norm at
-most `q * lorentzEmbeddingConstant q r`.
+On a probability space, the normalized Lorentz gauge $`\|f\|_{q,1} / q` is bounded by
+$`\operatorname{lorentzEmbeddingConstant}(q, r) \cdot \|f\|_r` for $`1 \le q < r < \infty`. This is
+the quantitative embedding used to restrict operators bounded on $`L^{q,1}` to $`L^r`: the inclusion
+{forward}`MeasureTheory.Lp.toLorentz` of $`L^r(\mu; E)` into the Lorentz space $`L^{q,1}(\mu; E)`
+has norm at most {forward_lean (ns := TauCeti)}`q * lorentzEmbeddingConstant q r`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Appendix F, §F.3 and Chapter 7, §7.2.
 -/
 
@@ -31,8 +34,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The sharp probability-space embedding constant from `L^r` to the normalized
-Lorentz gauge `‖·‖_{q,1} / q`, for `1 ≤ q < r < ∞`. -/
+/-- The sharp probability-space embedding constant from $`L^r` to the normalized
+Lorentz gauge $`\|\cdot\|_{q,1} / q`, for $`1 \le q < r < \infty`. -/
 noncomputable def lorentzEmbeddingConstant (q r : ℝ) : ℝ :=
   (q * (r - 1) / (r - q)) ^ (1 - 1 / r) / q
 
@@ -40,7 +43,7 @@ noncomputable def lorentzEmbeddingConstant (q r : ℝ) : ℝ :=
 theorem lorentzEmbeddingConstant_def (q r : ℝ) :
     lorentzEmbeddingConstant q r = (q * (r - 1) / (r - q)) ^ (1 - 1 / r) / q := (rfl)
 
-/-- At `q = 1`, the normalized Lorentz gauge is the `L¹` norm and the embedding
+/-- At $`q = 1`, the normalized Lorentz gauge is the $`L^1` norm and the embedding
 constant is one. -/
 @[simp]
 theorem lorentzEmbeddingConstant_one (r : ℝ) : lorentzEmbeddingConstant 1 r = 1 := by
@@ -55,7 +58,7 @@ theorem lorentzEmbeddingConstant_pos {q r : ℝ} (hq : 0 < q) (hqr : q < r) (hr 
   positivity
 
 /-- A simpler upper bound for the sharp embedding constant. In particular,
-`lorentzEmbeddingConstant q (2 * q) ≤ 2` for `q ≥ 1`. -/
+{lean}`lorentzEmbeddingConstant q (2 * q) ≤ 2` for $`q \ge 1`. -/
 theorem lorentzEmbeddingConstant_le {q r : ℝ} (hq : 1 ≤ q) (hqr : q < r) :
     lorentzEmbeddingConstant q r ≤ (r - 1) / (r - q) := by
   have hq0 : 0 < q := zero_lt_one.trans_le hq
@@ -89,9 +92,9 @@ private theorem weight_integral {q r : ℝ} (hq : 0 < q) (hqr : q < r) (hr : 1 <
   congr 1
   field_simp
 
-/-- On a probability space, `L^r` embeds into the normalized Lorentz class `L^{q,1}`
-with the constant that is sharp for `q ≥ 1`. The estimate also allows positive `q < 1` when `r > 1`.
-No measurability or finiteness hypothesis is required: the norms may be infinite. -/
+/-- On a probability space, $`L^r` embeds into the normalized Lorentz class $`L^{q,1}` with the
+constant that is sharp for $`q \ge 1`. The estimate also allows positive $`q < 1` when $`r > 1`. No
+measurability or finiteness hypothesis is required: the norms may be infinite. -/
 theorem eLorentzNorm_div_le_lorentzEmbeddingConstant_mul_eLpNorm
     [ContinuousENorm ε] [IsProbabilityMeasure μ] {q r : ℝ}
     (hq : 0 < q) (hqr : q < r) (hr : 1 < r) :
@@ -135,7 +138,8 @@ theorem eLorentzNorm_div_le_lorentzEmbeddingConstant_mul_eLpNorm
         hholder.trans (mul_le_mul' hR (weight_integral hq hqr hr).le)
     _ = _ := by rw [ENNReal.ofReal_mul hq.le]; ring
 
-/-- On a probability space, an `L^r` function belongs to `L^{q,1}` for `0 < q < r` and `r > 1`. -/
+/-- On a probability space, an $`L^r` function belongs to $`L^{q,1}` for $`0 < q < r` and $`r > 1`.
+-/
 theorem _root_.MeasureTheory.MemLp.memLorentz_one [ContinuousENorm ε] [IsProbabilityMeasure μ]
     {q r : ℝ} (hf : MemLp f (ENNReal.ofReal r) μ) (hq : 0 < q) (hqr : q < r) (hr : 1 < r) :
     MemLorentz f (ENNReal.ofReal q) 1 μ := by
@@ -145,7 +149,8 @@ theorem _root_.MeasureTheory.MemLp.memLorentz_one [ContinuousENorm ε] [IsProbab
   exact h.trans_lt (ENNReal.mul_lt_top
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.eLpNorm_lt_top) ENNReal.ofReal_lt_top)
 
-/-- The probability-space `L^∞` embedding into the normalized Lorentz gauge has constant one. -/
+/-- The probability-space $`L^{\infty}` embedding into the normalized Lorentz gauge has constant
+one. -/
 theorem eLorentzNorm_div_le_eLpNorm_top [ContinuousENorm ε] [IsProbabilityMeasure μ]
     {q : ℝ} (hq : 0 < q) :
     eLorentzNorm f (ENNReal.ofReal q) 1 μ / ENNReal.ofReal q ≤ eLpNorm f ∞ μ := by
@@ -196,9 +201,10 @@ private theorem extremizer_lorentz {q r : ℝ} (hq : 1 ≤ q) (hqr : q < r) :
         Iio_inter_Ioi, lintegral_ofReal_rpow_Ioo hepos zero_le_one, Real.one_rpow, he]
       simp only [sub_add_cancel, one_div_div]
 
-/-- The sharp finite-exponent constant is attained on the Lebesgue unit interval by the
-power `t ↦ t ^ (-(q - 1) / (q * (r - 1)))`: its `L^r` norm `N` is positive and finite, and its
-normalized Lorentz gauge `‖·‖_{q,1} / q` equals `lorentzEmbeddingConstant q r * N`. -/
+/-- The sharp finite-exponent constant is attained on the Lebesgue unit interval by the power
+$`t \mapsto t^{-(q - 1) / (q \cdot (r - 1))}`: its $`L^r` norm $`N` is positive and finite, and its
+normalized Lorentz gauge $`\|\cdot\|_{q,1} / q` equals
+{forward_lean}`lorentzEmbeddingConstant q r * N`. -/
 theorem eLorentzNorm_rpow_div_eq_lorentzEmbeddingConstant_mul_eLpNorm {q r : ℝ} (hq : 1 ≤ q)
     (hqr : q < r) :
     0 < eLpNorm (fun t : ℝ ↦ t ^ (-(q - 1) / (q * (r - 1)))) (ENNReal.ofReal r)
@@ -254,7 +260,7 @@ open TauCeti
 variable {α E : Type*} {m : MeasurableSpace α} [NormedAddCommGroup E] {μ : Measure α}
   [IsProbabilityMeasure μ] {p r : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The real exponents of an admissible pair `1 ≤ p < r < ∞`. -/
+/-- The real exponents of an admissible pair $`1 \le p < r < \infty`. -/
 private theorem toReal_pos_lt_one_lt (hpr : p < r) (hr : r ≠ ∞) :
     0 < p.toReal ∧ p.toReal < r.toReal ∧ 1 < r.toReal := by
   have hp1 : 1 ≤ p := Fact.out
@@ -262,7 +268,8 @@ private theorem toReal_pos_lt_one_lt (hpr : p < r) (hr : r ≠ ∞) :
   have hq1 : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hpr.ne_top hp1
   exact ⟨zero_lt_one.trans_le hq1, hqr, hq1.trans_lt hqr⟩
 
-/-- `eLorentzNorm_div_le_lorentzEmbeddingConstant_mul_eLpNorm` with extended real exponents. -/
+/-- {name}`eLorentzNorm_div_le_lorentzEmbeddingConstant_mul_eLpNorm` with extended real exponents.
+-/
 private theorem eLorentzNorm_le_mul_eLpNorm {f : α → E} (hpr : p < r) (hr : r ≠ ∞) :
     eLorentzNorm f p 1 μ ≤
       ENNReal.ofReal (p.toReal * lorentzEmbeddingConstant p.toReal r.toReal) * eLpNorm f r μ := by
@@ -290,9 +297,9 @@ private theorem norm_toLorentz_le_aux (hpr : p < r) (hr : r ≠ ∞) (f : Lp E r
 
 variable [Fact (1 ≤ r)] (𝕜 : Type*) [NormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- On a probability space, the inclusion of `L^r(μ; E)` into the Lorentz space
-`L^{p, 1}(μ; E)` for `1 ≤ p < r < ∞`, a bounded linear map of norm at most
-`p * lorentzEmbeddingConstant p r`. -/
+/-- On a probability space, the inclusion of $`L^r(\mu; E)` into the Lorentz space
+$`L^{p, 1}(\mu; E)` for $`1 \le p < r < \infty`, a bounded linear map of norm at most
+{forward_lean}`p * lorentzEmbeddingConstant p r`. -/
 noncomputable def toLorentz (hpr : p < r) (hr : r ≠ ∞) : Lp E r μ →L[𝕜] Lorentz E p 1 μ :=
   LinearMap.mkContinuous
     { toFun f := (Lp.memLorentz_one f hpr hr).toLorentz f
@@ -310,7 +317,8 @@ theorem coeFn_toLorentz (hpr : p < r) (hr : r ≠ ∞) (f : Lp E r μ) :
     toLorentz 𝕜 hpr hr f =ᵐ[μ] f :=
   (Lp.memLorentz_one f hpr hr).coeFn_toLorentz
 
-/-- The inclusion `L^r ⊆ L^{p, 1}` has norm at most `p * lorentzEmbeddingConstant p r`. -/
+/-- The inclusion $`L^r \subseteq L^{p, 1}` has norm at most
+{forward_lean}`p * lorentzEmbeddingConstant p r`. -/
 theorem norm_toLorentz_le (hpr : p < r) (hr : r ≠ ∞) (f : Lp E r μ) :
     ‖toLorentz 𝕜 hpr hr f‖ ≤ p.toReal * lorentzEmbeddingConstant p.toReal r.toReal * ‖f‖ :=
   norm_toLorentz_le_aux hpr hr f

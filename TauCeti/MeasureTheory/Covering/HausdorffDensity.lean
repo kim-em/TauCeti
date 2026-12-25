@@ -11,78 +11,88 @@ import Mathlib.MeasureTheory.Covering.Vitali
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.MeasureTheory.Measure.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper densities and Hausdorff measure
 
-Let `μ` be a measure on a metric space `X` and `d : ℝ`. If at every point `x` of a set `A` the
-measure of arbitrarily small closed balls satisfies `μ (closedBall x r) ≥ c (2 r) ^ d`, that is, if
-the `d`-dimensional upper density of `μ` is at least `c` on `A`, then `μ` dominates `c` times the
-`d`-dimensional Hausdorff measure on `A`:
+Let $`\mu` be a measure on a metric space $`X` and $`d : \mathbb{R}`. If at every point $`x` of a
+set $`A` the measure of arbitrarily small closed balls satisfies
+$`\mu(\operatorname{closedBall}(x, r)) \ge c (2 r)^d`, that is, if the $`d`-dimensional upper
+density of $`\mu` is at least $`c` on $`A`, then $`\mu` dominates $`c` times the $`d`-dimensional
+Hausdorff measure on $`A`:
 
-`c * μH[d] A ≤ μ U` for every open `U ⊇ A`, hence `c * μH[d] A ≤ μ A` if `μ` is outer regular.
+$`c \cdot \mu\mathrm{H}[d](A) \le \mu(U)` for every open $`U \supseteq A`, hence
+$`c \cdot \mu\mathrm{H}[d](A) \le \mu(A)` if $`\mu` is outer regular.
 
-Neither `A` nor `μ` needs any further regularity, and `c` is not required to be finite. The
+Neither $`A` nor $`\mu` needs any further regularity, and $`c` is not required to be finite. The
 constant is sharp: no covering constant is lost.
 
-Applied on small open sets of finite `μ`-measure, this gives local finiteness: if `μ` is locally
-finite and every point has a neighbourhood on whose part of `A` the density is at least a fixed
-`c ≠ 0`, then `μH[d]` restricted to `A` is locally finite.
+Applied on small open sets of finite $`\mu`-measure, this gives local finiteness: if $`\mu` is
+locally finite and every point has a neighbourhood on whose part of $`A` the density is at least a
+fixed $`c \ne 0`, then $`\mu\mathrm{H}[d]` restricted to $`A` is locally finite.
 
-Conversely, if at every point `x` of `A` all small closed balls satisfy
-`μ (closedBall x r) ≤ c (2 r) ^ d` with `c ≠ 0, ∞`, then `μ A ≤ 2 ^ d c μH[d] A`. A set of
-diameter `ρ` meeting `A` at `x` lies in `closedBall x ρ`, so here a factor `2 ^ d` is lost. In
-particular `μ` vanishes on the `μH[d]`-null subsets of `A`. No constant is lost when the bound is
-known for all small sets rather than for balls: if every set `t ∋ x` of small diameter satisfies
-`μ t ≤ c * ediam t ^ d` at every `x ∈ A`, then `μ A ≤ c μH[d] A`; this small-set comparison
-holds in any extended metric space.
+Conversely, if at every point $`x` of $`A` all small closed balls satisfy
+$`\mu(\operatorname{closedBall}(x, r)) \le c (2 r)^d` with $`c \ne 0, \infty`, then
+$`\mu(A) \le 2^d c \, \mu\mathrm{H}[d](A)`. A set of diameter $`\rho` meeting $`A` at $`x` lies in
+$`\operatorname{closedBall}(x, \rho)`, so here a factor $`2^d` is lost. In particular $`\mu`
+vanishes on the $`\mu\mathrm{H}[d]`-null subsets of $`A`. No constant is lost when the bound is
+known for all small sets rather than for balls: if every set $`t \ni x` of small diameter satisfies
+$`\mu(t) \le c \cdot \operatorname{ediam}(t)^d` at every $`x \in A`, then
+$`\mu(A) \le c \, \mu\mathrm{H}[d](A)`; this small-set comparison holds in any extended metric
+space.
 
-As a consequence, a null-measurable set `A` of finite `d`-dimensional Hausdorff measure has upper
+As a consequence, a null-measurable set $`A` of finite $`d`-dimensional Hausdorff measure has upper
 density zero at almost every point outside it:
-`μH[d] (A ∩ closedBall x r) / (2 r) ^ d → 0` as `r → 0⁺` for `μH[d]`-almost every `x ∉ A`.
+$`\mu\mathrm{H}[d](A \cap \operatorname{closedBall}(x, r)) / (2 r)^d \to 0` as $`r \to 0^+` for
+$`\mu\mathrm{H}[d]`-almost every $`x \notin A`.
 
 These comparisons between densities and Hausdorff measure are the measure-theoretic input of the
 density theorem for rectifiable sets and of the identification of the perimeter measure with the
-Hausdorff measure of the reduced boundary. Their Euclidean normalizations, with `ω_k r ^ k` in
-place of `(2 r) ^ k`, are in `TauCeti.Geometry.Euclidean.Volume.Measure`.
+Hausdorff measure of the reduced boundary. Their Euclidean normalizations, with $`\omega_k r^k` in
+place of $`(2 r)^k`, are in {module -checked}`TauCeti.Geometry.Euclidean.Volume.Measure`.
 
 ## Main results
 
-* `MeasureTheory.Measure.mul_hausdorffMeasure_le_measure_of_isOpen` and
-  `MeasureTheory.Measure.mul_hausdorffMeasure_le_measure`: a measure whose upper density is at
-  least `c` on `A` dominates `c • μH[d]` on `A`.
-* `MeasureTheory.Measure.frequently_ofReal_div_mul_rpow_le_measure_closedBall`: a lower bound
-  `c ρ ^ d ≤ μ (closedBall y ρ)` for arbitrarily small radii `ρ > 0` gives the density bound
-  `(c / 2 ^ d) (2 r) ^ d ≤ μ (closedBall y r)` for arbitrarily small `r`.
-* `MeasureTheory.Measure.isLocallyFiniteMeasure_restrict_hausdorffMeasure` and
-  `MeasureTheory.Measure.isLocallyFiniteMeasure_restrict_hausdorffMeasure_of_ofReal_mul_pow_le`:
-  if a locally finite measure has upper density bounded below on `A`, locally uniformly, then `A`
+* {forward}`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure_of_isOpen` and
+  {forward}`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure`: a measure whose upper density is
+  at least $`c` on $`A` dominates $`c \cdot \mu\mathrm{H}[d]` on $`A`.
+* {forward}`MeasureTheory.Measure.frequently_ofReal_div_mul_rpow_le_measure_closedBall`: a lower
+  bound $`c(\rho)^d \le \mu(\operatorname{closedBall}(y, \rho))` for arbitrarily small radii
+  $`\rho > 0` gives the density bound $`(c / 2^d) (2 r)^d \le \mu(\operatorname{closedBall}(y, r))`
+  for arbitrarily small $`r`.
+* {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_restrict_hausdorffMeasure` and
+  {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_restrict_hausdorffMeasure_of_ofReal_mul_pow_le`:
+  if a locally finite measure has upper density bounded below on $`A`, locally uniformly, then $`A`
   has locally finite Hausdorff measure.
-* `MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`: a measure with
-  `μ (closedBall x r) ≤ c (2 r) ^ d` for all small `r` at every point `x` of `A`, where
-  `c ≠ 0, ∞`, is at most `2 ^ d c • μH[d]` on `A`.
-* `MeasureTheory.Measure.measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow`: a measure with
-  `μ t ≤ c * ediam t ^ d` for all small sets `t` containing a point of `A`, where `c ≠ 0, ∞`, is at
-  most `c • μH[d]` on `A`.
-* `TauCeti.ae_tendsto_hausdorffMeasure_inter_closedBall_div`: zero density outside a
+* {forward}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`: a measure with
+  $`\mu(\operatorname{closedBall}(x, r)) \le c (2 r)^d` for all small $`r` at every point $`x` of
+  $`A`, where $`c \ne 0, \infty`, is at most $`2^d c \cdot \mu\mathrm{H}[d]` on $`A`.
+* {forward}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow`: a measure
+  with $`\mu(t) \le c \cdot \operatorname{ediam}(t)^d` for all small sets $`t` containing a point of
+  $`A`, where $`c \ne 0, \infty`, is at most $`c \cdot \mu\mathrm{H}[d]` on $`A`.
+* {forward}`TauCeti.ae_tendsto_hausdorffMeasure_inter_closedBall_div`: zero density outside a
   null-measurable set of finite Hausdorff measure.
 
 ## Implementation notes
 
 The domination is proved with the Vitali covering lemma
-`Vitali.exists_disjoint_subfamily_covering_enlargement`, applied to the closed balls inside `U` on
-which `μ` is large. The selected disjoint balls are countable because they have positive measure
-inside a set of finite measure, and the sum of `(2 r) ^ d` over them is at most `μ U / c`. Finitely
-many of them, together with the threefold enlargements of the others, cover `A`, and the sum over
-the enlargements tends to zero. The reverse comparison needs no covering lemma: on the part of `A`
-where the bound holds below a fixed radius, `μ` is bounded on small sets by `2 ^ d c diam ^ d`,
-which is compared with the Hausdorff measure by `OuterMeasure.le_mkMetric`. The same comparison
-proves the version for small sets, from which the version for balls follows.
+{name}`Vitali.exists_disjoint_subfamily_covering_enlargement`, applied to the closed balls inside
+$`U` on which $`\mu` is large. The selected disjoint balls are countable because they have positive
+measure inside a set of finite measure, and the sum of $`(2 r)^d` over them is at most $`\mu U / c`.
+Finitely many of them, together with the threefold enlargements of the others, cover $`A`, and the
+sum over the enlargements tends to zero. The reverse comparison needs no covering lemma: on the part
+of $`A` where the bound holds below a fixed radius, $`\mu` is bounded on small sets by
+$`2^d c \operatorname{diam}^d`, which is compared with the Hausdorff measure by
+{name (full := MeasureTheory.OuterMeasure.le_mkMetric)}`OuterMeasure.le_mkMetric`. The same
+comparison proves the version for small sets, from which the version for balls follows.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 2.10.19 (densities and Hausdorff measures).
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorems 6.2 and 6.9.
+* H. Federer, _Geometric Measure Theory_, 2.10.19 (densities and Hausdorff measures).
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorems 6.2 and 6.9.
 -/
 
 public section
@@ -96,9 +106,10 @@ namespace TauCeti
 
 variable {X : Type u} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- A disjoint family `u` of closed balls `closedBall p.1 p.2` of positive radii inside a set `U` of
-finite measure, each with `c (2 r) ^ d ≤ μ (closedBall x r)` for some `c ≠ 0`, is countable, and
-`∑ (2 r) ^ d ≤ μ U / c` over it. -/
+/-- A disjoint family {lean}`u` of closed balls $`\operatorname{closedBall}(p_1, p_2)` of positive
+radii inside a set {lean}`U` of finite measure, each with
+$`c (2 r)^d \le \mu(\operatorname{closedBall}(x, r))` for some $`c \ne 0`, is countable, and
+$`\sum (2 r)^d \le \mu(U) / c` over it. -/
 private lemma countable_and_tsum_le_of_pairwiseDisjoint (μ : Measure X) {d : ℝ}
     {c : ℝ≥0∞} (hc0 : c ≠ 0) {U : Set X} (hUtop : μ U ≠ ∞) {u : Set (X × ℝ)}
     (hud : u.PairwiseDisjoint fun p => closedBall p.1 p.2)
@@ -126,8 +137,9 @@ private lemma countable_and_tsum_le_of_pairwiseDisjoint (μ : Measure X) {d : �
         (measure_biUnion hcount hud fun _ _ => measurableSet_closedBall).symm
     _ ≤ μ U := measure_mono (iUnion₂_subset fun p hp => (hu p hp).2.1)
 
-/-- Tripling the radii `ρ i` outside a finite set `F` multiplies their terms of
-`∑ (2 ρ i) ^ d` by `3 ^ d`, so the new sum is at most `∑ (2 ρ i) ^ d + 3 ^ d ∑_{i ∉ F} (2 ρ i) ^ d`.
+/-- Tripling the radii $`\rho i` outside a finite set {lean}`F` multiplies their terms of
+$`\sum (2 \rho(i))^d` by $`3^d`, so the new sum is at most
+$`\sum (2 \rho(i))^d + 3^d \sum_{i \notin F} (2 \rho(i))^d`.
 -/
 private lemma tsum_ofReal_two_mul_ite_le {ι : Type*} [DecidableEq ι] (F : Finset ι) (ρ : ι → ℝ)
     (d : ℝ) :
@@ -156,10 +168,11 @@ section EMetricSpace
 
 variable {X : Type u} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **Upper comparison with Hausdorff measure from small sets.** If every point `x` of `A` has a
-scale `ε > 0` such that every set `t` containing `x` with `ediam t < ε` satisfies
-`μ t ≤ c * ediam t ^ d`, where `c ≠ 0, ∞`, then `μ A ≤ c * μH[d] A`. The sets in a cover of `A`
-that meet `A` are themselves estimated, so no covering constant is lost. -/
+/-- *Upper comparison with Hausdorff measure from small sets.* If every point $`x` of {lean}`A` has
+a scale $`\varepsilon > 0` such that every set $`t` containing $`x` with
+$`\operatorname{ediam}(t) < \varepsilon` satisfies $`\mu(t) \le c \cdot \operatorname{ediam}(t)^d`,
+where $`c \ne 0, \infty`, then {lean}`μ A ≤ c * μH[d] A`. The sets in a cover of {lean}`A` that meet
+{lean}`A` are themselves estimated, so no covering constant is lost. -/
 theorem measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow (μ : Measure X) {d : ℝ}
     {c : ℝ≥0∞} (hc0 : c ≠ 0) (hc : c ≠ ∞) {A : Set X}
     (h : ∀ x ∈ A, ∃ ε : ℝ≥0∞, 0 < ε ∧
@@ -199,9 +212,10 @@ section MetricSpace
 
 variable {X : Type u} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **Density comparison for Hausdorff measure**, open-set form. If at every point `x` of `A`
-there are arbitrarily small radii `r > 0` with `c (2 r) ^ d ≤ μ (closedBall x r)`, then
-`c * μH[d] A ≤ μ U` for every open set `U` containing `A`. -/
+/-- *Density comparison for Hausdorff measure*, open-set form. If at every point $`x` of {lean}`A`
+there are arbitrarily small radii $`r > 0` with
+$`c (2 r)^d \le \mu(\operatorname{closedBall}(x, r))`, then {lean}`c * μH[d] A ≤ μ U` for every open
+set {lean}`U` containing {lean}`A`. -/
 theorem mul_hausdorffMeasure_le_measure_of_isOpen (μ : Measure X) {d : ℝ}
     {c : ℝ≥0∞} {A U : Set X} (hU : IsOpen U) (hAU : A ⊆ U)
     (h : ∀ x ∈ A, ∃ᶠ r in 𝓝[>] 0, c * ENNReal.ofReal (2 * r) ^ d ≤ μ (closedBall x r)) :
@@ -256,9 +270,9 @@ theorem mul_hausdorffMeasure_le_measure_of_isOpen (μ : Measure X) {d : ℝ}
       _ ≤ μ U / c + 3 ^ d * (ε / 3 ^ d) := by gcongr
       _ ≤ μ U / c + ε := by gcongr; exact ENNReal.mul_div_le
 
-/-- **Density comparison for Hausdorff measure**, outer regular form. If `μ` is outer regular
-and at every point `x` of `A` there are arbitrarily small radii `r > 0` with
-`c (2 r) ^ d ≤ μ (closedBall x r)`, then `c * μH[d] A ≤ μ A`. -/
+/-- *Density comparison for Hausdorff measure*, outer regular form. If {lean}`μ` is outer regular
+and at every point $`x` of {lean}`A` there are arbitrarily small radii $`r > 0` with
+$`c (2 r)^d \le \mu(\operatorname{closedBall}(x, r))`, then {lean}`c * μH[d] A ≤ μ A`. -/
 theorem mul_hausdorffMeasure_le_measure (μ : Measure X) [μ.OuterRegular] {d : ℝ}
     {c : ℝ≥0∞} {A : Set X}
     (h : ∀ x ∈ A, ∃ᶠ r in 𝓝[>] 0, c * ENNReal.ofReal (2 * r) ^ d ≤ μ (closedBall x r)) :
@@ -268,10 +282,10 @@ theorem mul_hausdorffMeasure_le_measure (μ : Measure X) [μ.OuterRegular] {d : 
   exact (mul_hausdorffMeasure_le_measure_of_isOpen μ hU hAU h).trans_lt hUb
 
 omit [BorelSpace X] in
-/-- **Rescaling a lower bound on the measures of balls.** If arbitrarily small radii `ρ > 0`
-have `c ρ ^ d ≤ μ (closedBall y ρ)`, then arbitrarily small radii `r > 0` have
-`(c / 2 ^ d) (2 r) ^ d ≤ μ (closedBall y r)`, the form of a lower density bound used in
-`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure_of_isOpen`. -/
+/-- *Rescaling a lower bound on the measures of balls.* If arbitrarily small radii $`\rho > 0` have
+$`c(\rho)^d \le \mu(\operatorname{closedBall}(y, \rho))`, then arbitrarily small radii $`r > 0` have
+$`(c / 2^d) (2 r)^d \le \mu(\operatorname{closedBall}(y, r))`, the form of a lower density bound
+used in {name}`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure_of_isOpen`. -/
 theorem frequently_ofReal_div_mul_rpow_le_measure_closedBall {μ : Measure X} {y : X} {c : ℝ}
     {d : ℕ} (h : ∃ᶠ ρ in 𝓝[>] 0, ENNReal.ofReal (c * ρ ^ d) ≤ μ (closedBall y ρ)) :
     ∃ᶠ r in 𝓝[>] 0,
@@ -285,10 +299,11 @@ theorem frequently_ofReal_div_mul_rpow_le_measure_closedBall {μ : Measure X} {y
     hscale]
   exact hρ
 
-/-- **Locally finite Hausdorff measure from a local density bound.** Let `μ` be locally finite.
-If every point has a neighbourhood `V` and a constant `c ≠ 0` such that at every point `y` of
-`A ∩ V` arbitrarily small radii `r > 0` have `c (2 r) ^ d ≤ μ (closedBall y r)`, then `A` has
-locally finite `d`-dimensional Hausdorff measure. -/
+/-- *Locally finite Hausdorff measure from a local density bound.* Let {lean}`μ` be locally finite.
+If every point has a neighbourhood $`V` and a constant $`c \ne 0` such that at every point $`y` of
+$`A \cap V` arbitrarily small radii $`r > 0` have
+$`c (2 r)^d \le \mu(\operatorname{closedBall}(y, r))`, then {lean}`A` has locally finite
+{lean}`d`-dimensional Hausdorff measure. -/
 theorem isLocallyFiniteMeasure_restrict_hausdorffMeasure (μ : Measure X)
     [IsLocallyFiniteMeasure μ] {d : ℝ} {A : Set X}
     (h : ∀ x, ∃ V ∈ 𝓝 x, ∃ c ≠ 0, ∀ y ∈ A ∩ V,
@@ -306,10 +321,11 @@ theorem isLocallyFiniteMeasure_restrict_hausdorffMeasure (μ : Measure X)
   exact ENNReal.lt_top_of_mul_ne_top_right
     ((hle.trans_lt ((measure_mono inter_subset_left).trans_lt hWfin)).ne) hc
 
-/-- **Locally finite Hausdorff measure from a local lower density bound.** Let `μ` be locally
-finite. If every point has a neighbourhood `U` and constants `c > 0`, `ρ₀ > 0` with
-`c ρ ^ d ≤ μ (closedBall y ρ)` for every `y ∈ A ∩ U` and every radius `0 < ρ ≤ ρ₀`, then `A` has
-locally finite `d`-dimensional Hausdorff measure. -/
+/-- *Locally finite Hausdorff measure from a local lower density bound.* Let {lean}`μ` be locally
+finite. If every point has a neighbourhood $`U` and constants $`c > 0`, $`\rho_0 > 0` with
+$`c(\rho)^d \le \mu(\operatorname{closedBall}(y, \rho))` for every $`y \in A \cap U` and every
+radius $`0 < \rho \le \rho_0`, then {lean}`A` has locally finite {lean}`d`-dimensional Hausdorff
+measure. -/
 theorem isLocallyFiniteMeasure_restrict_hausdorffMeasure_of_ofReal_mul_pow_le (μ : Measure X)
     [IsLocallyFiniteMeasure μ] {d : ℕ} {A : Set X}
     (h : ∀ x, ∃ U ∈ 𝓝 x, ∃ c > 0, ∃ ρ₀ > 0, ∀ y ∈ A ∩ U, ∀ ρ, 0 < ρ → ρ ≤ ρ₀ →
@@ -321,10 +337,11 @@ theorem isLocallyFiniteMeasure_restrict_hausdorffMeasure_of_ofReal_mul_pow_le (�
     fun y hy ↦ frequently_ofReal_div_mul_rpow_le_measure_closedBall <| Eventually.frequently <|
       eventually_of_mem (Ioc_mem_nhdsGT hρ₀) fun ρ hρ ↦ hdens y hy ρ hρ.1 hρ.2⟩
 
-/-- **Upper density comparison for Hausdorff measure.** If at every point `x` of `A` all small
-closed balls satisfy `μ (closedBall x r) ≤ c (2 r) ^ d`, where `c ≠ 0, ∞`, then
-`μ A ≤ 2 ^ d * c * μH[d] A`. A set of diameter `ρ` meeting `A` at `x` lies in
-`closedBall x ρ`, which is where the factor `2 ^ d` is lost. -/
+/-- *Upper density comparison for Hausdorff measure.* If at every point $`x` of {lean}`A` all small
+closed balls satisfy $`\mu(\operatorname{closedBall}(x, r)) \le c (2 r)^d`, where
+$`c \ne 0, \infty`, then {lean}`μ A ≤ 2 ^ d * c * μH[d] A`. A set of diameter $`\rho` meeting
+{lean}`A` at $`x` lies in $`\operatorname{closedBall}(x, \rho)`, which is where the factor $`2^d` is
+lost. -/
 theorem measure_le_mul_hausdorffMeasure (μ : Measure X) {d : ℝ} {c : ℝ≥0∞} (hc0 : c ≠ 0)
     (hc : c ≠ ∞) {A : Set X}
     (h : ∀ x ∈ A, ∀ᶠ r in 𝓝[>] 0, μ (closedBall x r) ≤ c * ENNReal.ofReal (2 * r) ^ d) :
@@ -362,8 +379,8 @@ namespace TauCeti
 
 variable {X : Type u} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- A measurable set of finite `μH[d]` measure has upper `d`-density less than `c` at
-`μH[d]`-almost every point outside it, for each `c ≠ 0`. -/
+/-- A measurable set of finite $`\mu\mathrm{H}[d]` measure has upper {lean}`d`-density less than
+{lean}`c` at $`\mu\mathrm{H}[d]`-almost every point outside it, for each $`c \ne 0`. -/
 private lemma hausdorffMeasure_setOf_frequently_le_eq_zero {d : ℝ} {A : Set X}
     (hA : MeasurableSet A) (hAfin : μH[d] A ≠ ∞) {c : ℝ≥0∞} (hc : c ≠ 0) :
     μH[d] {x | x ∉ A ∧ ∃ᶠ r in 𝓝[>] 0,
@@ -389,9 +406,11 @@ private lemma hausdorffMeasure_setOf_frequently_le_eq_zero {d : ℝ} {A : Set X}
   · rwa [Measure.restrict_apply measurableSet_closedBall,
       show closedBall x r ∩ (A \ F) = A ∩ closedBall x r by grind]
 
-/-- **Zero density outside a set.** A null-measurable set `A` of finite `d`-dimensional Hausdorff
-measure has upper `d`-density zero at almost every point outside it:
-`μH[d] (A ∩ closedBall x r) / (2 r) ^ d → 0` as `r → 0⁺` for `μH[d]`-almost every `x ∉ A`. -/
+/-- *Zero density outside a set.* A null-measurable set {lean}`A` of finite {lean}`d`-dimensional
+Hausdorff measure has upper {lean}`d`-density zero at almost every point outside it:
+$`\mu\mathrm{H}[d](A \cap \operatorname{closedBall}(x, r)) / (2 r)^d \to 0` as $`r \to 0^+` for
+$`\mu\mathrm{H}[d]`-almost every $`x \notin A`.
+-/
 theorem ae_tendsto_hausdorffMeasure_inter_closedBall_div {d : ℝ} {A : Set X}
     (hA : NullMeasurableSet A μH[d]) (hAfin : μH[d] A ≠ ∞) :
     ∀ᵐ x ∂μH[d], x ∉ A → Tendsto (fun r => μH[d] (A ∩ closedBall x r) /

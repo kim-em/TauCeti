@@ -6,56 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Weight.Recursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbing-lattice cube generators and their faces
 
 This file packages the cubical generators used in Némethi's lattice homology. A cube generator is
-the pair of a lattice base point `x : V → ℤ` and a finite set `S : Finset V` of basis directions.
-Its codimension-one faces in a direction `v ∈ S` are the lower face `(x, S.erase v)` and the
-upper face `(x + E_v, S.erase v)`.
+the pair of a lattice base point $`x : V \to \mathbb{Z}` and a finite set
+$`S : \operatorname{Finset}(V)` of basis directions. Its codimension-one faces in a direction
+$`v \in S` are the lower face $`(x, S \setminus \{v\})` and the upper face
+$`(x + E_v, S \setminus \{v\})`.
 
-Taking faces in two distinct present directions `v ≠ w` produces a codimension-two face, and the
-order of the two directions does not matter: `PlumbingCube.lowerFace_lowerFace_comm`,
-`PlumbingCube.upperFace_upperFace_comm`, `PlumbingCube.lowerFace_upperFace_comm`, and
-`PlumbingCube.upperFace_lowerFace_comm` identify the two ways of reaching each corner. These four
-commuting squares are the codimension-two interface this file exports, and they are the geometric
-skeleton of the lattice-homology differential's `∂² = 0`: the boundary of the boundary revisits each
-codimension-two face along the two edges of a square, and the squares identify those two
-contributions as the *same* generator (before the `U`-power bookkeeping, which lives in the weight
-files).
+Taking faces in two distinct present directions $`v \ne w` produces a codimension-two face, and the
+order of the two directions does not matter:
+{forward (full := TauCeti.PlumbingCube.lowerFace_lowerFace_comm)}`PlumbingCube.lowerFace_lowerFace_comm`,
+{forward (full := TauCeti.PlumbingCube.upperFace_upperFace_comm)}`PlumbingCube.upperFace_upperFace_comm`,
+{forward (full := TauCeti.PlumbingCube.lowerFace_upperFace_comm)}`PlumbingCube.lowerFace_upperFace_comm`,
+and
+{forward (full := TauCeti.PlumbingCube.upperFace_lowerFace_comm)}`PlumbingCube.upperFace_lowerFace_comm`
+identify the two ways of reaching each corner. These four commuting squares are the codimension-two
+interface this file exports, and they are the geometric skeleton of the lattice-homology
+differential's $`\partial^2 = 0`: the boundary of the boundary revisits each codimension-two face
+along the two edges of a square, and the squares identify those two contributions as the _same_
+generator (before the $`U`-power bookkeeping, which lives in the weight files).
 
 The remaining codimension-two bookkeeping — that all four corners carry the direction set
-`(S.erase v).erase w`, sit two below the ambient cubical dimension, and have vertices among the
-ambient cube's — is not restated per corner. Each is the corresponding codimension-one fact applied
-twice, and the codimension-one lemmas (`lowerFace_directions` / `upperFace_directions`,
-`lowerFace_base` / `upperFace_base`, `dimension_lowerFace_of_mem` / `dimension_upperFace_of_mem`,
-`vertices_lowerFace_subset` / `vertices_upperFace_subset`) are the intended public interface for it.
-The first two families are `@[simp]`, so `simp` discharges the composite direction and base goals
-directly; the dimension and vertex composites follow by `rw`/`.trans` on the codimension-one pair.
+$`(S \setminus \{v\}) \setminus \{w\}`, sit two below the ambient cubical dimension, and have
+vertices among the ambient cube's — is not restated per corner. Each is the corresponding
+codimension-one fact applied twice, and the codimension-one lemmas
+({forward (full := TauCeti.PlumbingCube.lowerFace_directions)}`lowerFace_directions` /
+{forward (full := TauCeti.PlumbingCube.upperFace_directions)}`upperFace_directions`,
+{forward (full := TauCeti.PlumbingCube.lowerFace_base)}`lowerFace_base` /
+{forward (full := TauCeti.PlumbingCube.upperFace_base)}`upperFace_base`,
+{forward (full := TauCeti.PlumbingCube.dimension_lowerFace_of_mem)}`dimension_lowerFace_of_mem` /
+{forward (full := TauCeti.PlumbingCube.dimension_upperFace_of_mem)}`dimension_upperFace_of_mem`,
+{forward (full := TauCeti.PlumbingCube.vertices_lowerFace_subset)}`vertices_lowerFace_subset` /
+{forward (full := TauCeti.PlumbingCube.vertices_upperFace_subset)}`vertices_upperFace_subset`) are
+the intended public interface for it. The first two families are {attr}`@[simp]`, so {tactic}`simp`
+discharges the composite direction and base goals directly; the dimension and vertex composites
+follow by {tactic}`rw`/{tactic}`.trans` on the codimension-one pair.
 
 The earlier plumbing files define vertices, characteristic cube weights, and the lower/upper
-face exponents as functions of `(x, S)`. This file provides the bundled generator API that the
+face exponents as functions of $`(x, S)`. This file provides the bundled generator API that the
 lattice-homology differential can use directly.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube`: a bundled plumbing-lattice cube generator.
-* `TauCeti.PlumbingCube.eraseDirection`: the raw lower cube obtained by erasing a direction.
-* `TauCeti.PlumbingCube.lowerFace` and `TauCeti.PlumbingCube.upperFace`: the two
+* {forward}`TauCeti.PlumbingCube`: a bundled plumbing-lattice cube generator.
+* {forward}`TauCeti.PlumbingCube.eraseDirection`: the raw lower cube obtained by erasing a
+  direction.
+* {forward}`TauCeti.PlumbingCube.lowerFace` and {forward}`TauCeti.PlumbingCube.upperFace`: the two
   codimension-one faces in a present direction.
-* `TauCeti.PlumbingCube.characteristicWeight`: the characteristic cube weight of a bundled
+* {forward}`TauCeti.PlumbingCube.characteristicWeight`: the characteristic cube weight of a bundled
   generator.
-* `TauCeti.PlumbingCube.characteristicLowerFaceExponent` and
-  `TauCeti.PlumbingCube.characteristicUpperFaceExponent`: the bundled face exponents.
+* {forward}`TauCeti.PlumbingCube.characteristicLowerFaceExponent` and
+  {forward}`TauCeti.PlumbingCube.characteristicUpperFaceExponent`: the bundled face exponents.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.characteristicWeight_mk_singleton`: the weight of a
+* {forward}`TauCeti.PlumbingCube.characteristicWeight_mk_singleton`: the weight of a
   one-dimensional cube is the larger of its endpoint weights.
-* `TauCeti.PlumbingCube.characteristicLowerFaceExponent_mk_singleton` and
-  `TauCeti.PlumbingCube.characteristicUpperFaceExponent_mk_singleton`: the two face exponents of
-  a one-dimensional cube.
+* {forward}`TauCeti.PlumbingCube.characteristicLowerFaceExponent_mk_singleton` and
+  {forward}`TauCeti.PlumbingCube.characteristicUpperFaceExponent_mk_singleton`: the two face
+  exponents of a one-dimensional cube.
 
 ## References
 
@@ -69,7 +84,7 @@ namespace TauCeti
 
 /-- A plumbing-lattice cube generator: a lattice base point together with a finite set of basis
 directions. In Némethi's lattice homology this is the cubical generator usually denoted by a pair
-`(x, S)`. -/
+$`(x, S)`. -/
 structure PlumbingCube (V : Type*) where
   /-- The lattice base point of the cube. -/
   base : V → ℤ
@@ -99,14 +114,14 @@ def eraseDirection (C : PlumbingCube V) (v : V) : PlumbingCube V where
   base := C.base
   directions := C.directions.erase v
 
-/-- The lower codimension-one face in a present direction `v`: keep the base point and remove `v`
-from the direction set. -/
+/-- The lower codimension-one face in a present direction {lean}`v`: keep the base point and remove
+{lean}`v` from the direction set. -/
 def lowerFace (C : PlumbingCube V) (v : V)
     (_hv : v ∈ C.directions) : PlumbingCube V :=
   C.eraseDirection v
 
-/-- The upper codimension-one face in a present direction `v`: shift the base point by `E_v` and
-remove `v` from the direction set. -/
+/-- The upper codimension-one face in a present direction {lean}`v`: shift the base point by $`E_v`
+and remove {lean}`v` from the direction set. -/
 def upperFace (C : PlumbingCube V) (v : V)
     (_hv : v ∈ C.directions) : PlumbingCube V where
   base := C.base + Pi.single v (1 : ℤ)
@@ -178,13 +193,13 @@ theorem upperFace_directions (C : PlumbingCube V) (v : V) (hv : v ∈ C.directio
     (C.upperFace v hv).directions = C.directions.erase v :=
   by simp [upperFace]
 
-/-- A direction other than `v` is a direction of the lower face in direction `v`. -/
+/-- A direction other than {lean}`v` is a direction of the lower face in direction {lean}`v`. -/
 theorem mem_lowerFace_directions {C : PlumbingCube V} {v u : V} (hv : v ∈ C.directions)
     (hu : u ∈ C.directions) (hvu : v ≠ u) : u ∈ (C.lowerFace v hv).directions := by
   rw [lowerFace_directions]
   exact Finset.mem_erase_of_ne_of_mem hvu.symm hu
 
-/-- A direction other than `v` is a direction of the upper face in direction `v`. -/
+/-- A direction other than {lean}`v` is a direction of the upper face in direction {lean}`v`. -/
 theorem mem_upperFace_directions {C : PlumbingCube V} {v u : V} (hv : v ∈ C.directions)
     (hu : u ∈ C.directions) (hvu : v ≠ u) : u ∈ (C.upperFace v hv).directions := by
   rw [upperFace_directions]
@@ -279,13 +294,13 @@ theorem characteristicWeight_mk [Fintype V] (P : PlumbingGraph V)
       P.characteristicCubeWeight k x S :=
   by simp [characteristicWeight]
 
-/-- The nonnegative `U`-exponent contributed by the raw lower cube obtained by erasing a direction.
+/-- The nonnegative $`U`-exponent contributed by the raw lower cube obtained by erasing a direction.
 When the direction is present, this is the exponent of the lower face. -/
 noncomputable def characteristicLowerFaceExponent [Fintype V] (P : PlumbingGraph V)
     (k : P.characteristicVectors) (C : PlumbingCube V) (v : V) : ℕ :=
   P.characteristicLowerFaceExponent k C.base C.directions v
 
-/-- The nonnegative `U`-exponent contributed by the upper face of a bundled cube. -/
+/-- The nonnegative $`U`-exponent contributed by the upper face of a bundled cube. -/
 noncomputable def characteristicUpperFaceExponent [Fintype V] (P : PlumbingGraph V)
     (k : P.characteristicVectors) (C : PlumbingCube V) {v : V}
     (hv : v ∈ C.directions) : ℕ :=
@@ -305,8 +320,8 @@ theorem characteristicUpperFaceExponent_mk [Fintype V] (P : PlumbingGraph V)
       P.characteristicUpperFaceExponent k x S hv :=
   by simp [characteristicUpperFaceExponent]
 
-/-- The lower exponent, cast back to `ℤ`, is the difference between the bundled cube weight and the
-weight after erasing the direction. -/
+/-- The lower exponent, cast back to $`\mathbb{Z}`, is the difference between the bundled cube
+weight and the weight after erasing the direction. -/
 @[simp]
 theorem characteristicLowerFaceExponent_natCast [Fintype V] (P : PlumbingGraph V)
     (k : P.characteristicVectors) (C : PlumbingCube V) (v : V) :
@@ -316,8 +331,8 @@ theorem characteristicLowerFaceExponent_natCast [Fintype V] (P : PlumbingGraph V
     simp [characteristicLowerFaceExponent, characteristicWeight, eraseDirection_base,
       eraseDirection_directions]
 
-/-- The upper-face exponent, cast back to `ℤ`, is the difference between the bundled cube weight
-and the upper face weight. -/
+/-- The upper-face exponent, cast back to $`\mathbb{Z}`, is the difference between the bundled cube
+weight and the upper face weight. -/
 @[simp]
 theorem characteristicUpperFaceExponent_natCast [Fintype V] (P : PlumbingGraph V)
     (k : P.characteristicVectors) (C : PlumbingCube V) {v : V} (hv : v ∈ C.directions) :
@@ -445,10 +460,10 @@ theorem characteristicWeight_eq_max_faces [Fintype V] (P : PlumbingGraph V)
 
 /-! ### Codimension-two faces
 
-Taking a face in two distinct present directions `v ≠ w` gives a codimension-two face. The four
+Taking a face in two distinct present directions $`v \ne w` gives a codimension-two face. The four
 corners (one per choice of lower/upper in each direction) are independent of the order in which the
 directions are removed, so each corner is well defined. These commuting squares are the standard
-cubical-boundary squares underlying `∂² = 0` in Némethi's lattice homology,
+cubical-boundary squares underlying $`\partial^2 = 0` in Némethi's lattice homology,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841).
 
 The direction set, base point, dimension and vertices of each corner are read off by applying the
@@ -458,8 +473,8 @@ docstring. -/
 variable (C : PlumbingCube V) {v w : V}
 
 omit [DecidableEq (V → ℤ)] in
-/-- The two lower faces in distinct directions `v` and `w` agree: both are the cube based at
-`C.base` with directions `(C.directions.erase v).erase w`. -/
+/-- The two lower faces in distinct directions {lean}`v` and {lean}`w` agree: both are the cube
+based at {lean}`C.base` with directions {lean}`(C.directions.erase v).erase w`. -/
 theorem lowerFace_lowerFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directions) (hne : v ≠ w) :
     (C.lowerFace v hv).lowerFace w
         (mem_lowerFace_directions hv hw hne) =
@@ -471,9 +486,9 @@ theorem lowerFace_lowerFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directi
     exact Finset.erase_right_comm
 
 omit [DecidableEq (V → ℤ)] in
-/-- The two upper faces in distinct directions `v` and `w` agree: both are the cube based at
-`C.base + E_v + E_w` with directions `(C.directions.erase v).erase w`, since the two basis shifts
-commute. -/
+/-- The two upper faces in distinct directions {lean}`v` and {lean}`w` agree: both are the cube
+based at {lean}`C.base` $`+ E_v + E_w` with directions {lean}`(C.directions.erase v).erase w`, since
+the two basis shifts commute. -/
 theorem upperFace_upperFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directions) (hne : v ≠ w) :
     (C.upperFace v hv).upperFace w
         (mem_upperFace_directions hv hw hne) =
@@ -486,9 +501,9 @@ theorem upperFace_upperFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directi
     exact Finset.erase_right_comm
 
 omit [DecidableEq (V → ℤ)] in
-/-- Taking the lower face in direction `v` then the upper face in direction `w` agrees with taking
-the upper face in direction `w` then the lower face in direction `v`: both are the mixed corner
-based at `C.base + E_w`. -/
+/-- Taking the lower face in direction {lean}`v` then the upper face in direction {lean}`w` agrees
+with taking the upper face in direction {lean}`w` then the lower face in direction {lean}`v`: both
+are the mixed corner based at {lean}`C.base` $`+ E_w`. -/
 theorem lowerFace_upperFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directions) (hne : v ≠ w) :
     (C.lowerFace v hv).upperFace w
         (mem_lowerFace_directions hv hw hne) =
@@ -500,9 +515,9 @@ theorem lowerFace_upperFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directi
     exact Finset.erase_right_comm
 
 omit [DecidableEq (V → ℤ)] in
-/-- Taking the upper face in direction `v` then the lower face in direction `w` agrees with taking
-the lower face in direction `w` then the upper face in direction `v`: both are the mixed corner
-based at `C.base + E_v`. -/
+/-- Taking the upper face in direction {lean}`v` then the lower face in direction {lean}`w` agrees
+with taking the lower face in direction {lean}`w` then the upper face in direction {lean}`v`: both
+are the mixed corner based at {lean}`C.base` $`+ E_v`. -/
 theorem upperFace_lowerFace_comm (hv : v ∈ C.directions) (hw : w ∈ C.directions) (hne : v ≠ w) :
     (C.upperFace v hv).lowerFace w
         (mem_upperFace_directions hv hw hne) =

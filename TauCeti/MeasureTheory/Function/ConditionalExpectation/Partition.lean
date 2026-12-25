@@ -15,31 +15,37 @@ import TauCeti.MeasureTheory.Integral.Bochner.PointwiseOperator
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.MeasureTheory.MeasurableSpace.Discrete
 import TauCeti.MeasureTheory.Measure.Trim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conditional expectation for a partition
 
-The σ-algebra pulled back along a map `q : α → β` is the σ-algebra of the partition of `α` into
-the fibres of `q`. The conditional expectation with respect to it averages over each fibre. On a
-finite discrete space with counting measure this holds exactly. For a countable partition into
-fibres of finite measure, the nonnegative conditional expectation `MeasureTheory.condLExp` agrees
-almost everywhere with the average over the fibre of each point; dyadic filtrations are of this
-kind.
+The σ-algebra pulled back along a map $`q : \alpha \to \beta` is the σ-algebra of the partition of
+$`\alpha` into the fibres of $`q`. The conditional expectation with respect to it averages over each
+fibre. On a finite discrete space with counting measure this holds exactly. For a countable
+partition into fibres of finite measure, the nonnegative conditional expectation
+{name}`MeasureTheory.condLExp` agrees almost everywhere with the average over the fibre of each
+point; dyadic filtrations are of this kind.
 
-More generally, let `a` be a sub-σ-algebra containing finitely many disjoint cells `D i` such
-that every set of `a` agrees almost everywhere with a union of cells, for instance the levels of
-a dyadic filtration (`TauCeti.DyadicLevel`). For a finite measure, the conditional expectation
-with respect to `a` is almost everywhere the function equal on each cell to the average over it.
-In particular it has a version with finitely many values. The σ-algebra `a` may contain further
-null sets, so it need not be the σ-algebra pulled back along the index of the cells.
+More generally, let $`a` be a sub-σ-algebra containing finitely many disjoint cells $`D(i)` such
+that every set of $`a` agrees almost everywhere with a union of cells, for instance the levels of a
+dyadic filtration
+({name (scope := "TauCeti.MeasureTheory.Measure.DyadicLevel")}`TauCeti.DyadicLevel`). For a finite
+measure, the conditional expectation with respect to $`a` is almost everywhere the function equal on
+each cell to the average over it. In particular it has a version with finitely many values. The
+σ-algebra $`a` may contain further null sets, so it need not be the σ-algebra pulled back along the
+index of the cells.
 
-The same cell averages produce operator-measurable representatives of operator fields. Let
-`v : Ω → E →L[𝕜] Y` be an operator field whose orbits `ω ↦ v ω x` are almost everywhere strongly
-`a`-measurable and bounded by `C ‖x‖`, where the exceptional null set may depend on `x`. Such a
+The same cell averages produce operator-measurable representatives of operator fields. Let $`v`, a
+map sending each point of $`\Omega` to a continuous $`\Bbbk`-linear map from $`E` to $`Y`, be an
+operator field whose orbits $`\omega \mapsto v \omega x` are almost everywhere strongly
+$`a`-measurable and bounded by $`C \|x\|`, where the exceptional null set may depend on $`x`. Such a
 field need not be strongly measurable as a map into the operators. Averaging each orbit over each
-cell gives a field that is strongly `a`-measurable as a map into the operators, is bounded by `C`
-everywhere, and has the same orbits as `v` almost everywhere. Continuous images of it, such as its
-field of Banach-space adjoints, are then strongly `a`-measurable as well.
+cell gives a field that is strongly $`a`-measurable as a map into the operators, is bounded by $`C`
+everywhere, and has the same orbits as $`v` almost everywhere. Continuous images of it, such as its
+field of Banach-space adjoints, are then strongly $`a`-measurable as well.
 
 For an arbitrary finite measure and sub-σ-algebra of a finite discrete space, the conditional
 expectation is still given by a single real matrix, the conditional expectations of the point
@@ -49,27 +55,29 @@ scalar matrix.
 
 ## Main declarations
 
-* `TauCeti.measurable_fiberAverage`: the fibre average `Function.fiberAverage q g` is
-  measurable for the σ-algebra of the fibres of `q`.
-* `TauCeti.condExp_comap_count`: on a finite discrete space with counting measure, the
-  conditional expectation `μ[g | comap q ⊤]` of any function `g` is `fiberAverage q g`.
-* `TauCeti.condLExp_comap_ae_eq_setLAverage`: for a countable partition into fibres of finite
-  measure, the nonnegative conditional expectation of any `[0, ∞]`-valued function agrees almost
-  everywhere with its average over the fibre of each point.
-* `TauCeti.condExp_ae_eq_sum_indicator_setAverage`: for a finite measure and cells generating
-  `a` up to null sets, `μ[f | a]` is almost everywhere the sum over the cells of the indicator of
-  the average of `f` over each cell.
-* `TauCeti.exists_finite_range_ae_eq_condExp`: in the same situation, `μ[f | a]` has an
-  `a`-strongly measurable version with finitely many values.
-* `TauCeti.exists_stronglyMeasurable_clm_ae_apply_eq`: for cells generating `a` up to null sets,
-  an operator field with almost everywhere strongly `a`-measurable bounded orbits agrees orbitwise
-  almost everywhere with the strongly `a`-measurable field of its cell averages.
-* `TauCeti.condExp_ae_eq_sum_smul`: on a finite discrete space, `μ[g | m]` is almost everywhere
-  `x ↦ ∑ y, μ[Set.indicator {y} (fun _ ↦ 1) | m] x • g y`.
+* {forward}`TauCeti.measurable_fiberAverage`: the fibre average $`\operatorname{fiberAverage}(q, g)`
+  is measurable for the σ-algebra of the fibres of $`q`.
+* {forward}`TauCeti.condExp_comap_count`: on a finite discrete space with counting measure, the
+  conditional expectation $`\mu[g \mid \operatorname{comap}(q, \top)]` of any function $`g` is
+  $`\operatorname{fiberAverage}(q, g)`.
+* {forward}`TauCeti.condLExp_comap_ae_eq_setLAverage`: for a countable partition into fibres of
+  finite measure, the nonnegative conditional expectation of any $`[0, \infty]`-valued function
+  agrees almost everywhere with its average over the fibre of each point.
+* {forward}`TauCeti.condExp_ae_eq_sum_indicator_setAverage`: for a finite measure and cells
+  generating $`a` up to null sets, $`\mu[f | a]` is almost everywhere the sum over the cells of the
+  indicator of the average of $`f` over each cell.
+* {forward}`TauCeti.exists_finite_range_ae_eq_condExp`: in the same situation, $`\mu[f | a]` has an
+  $`a`-strongly measurable version with finitely many values.
+* {forward}`TauCeti.exists_stronglyMeasurable_clm_ae_apply_eq`: for cells generating $`a` up to null
+  sets, an operator field with almost everywhere strongly $`a`-measurable bounded orbits agrees
+  orbitwise almost everywhere with the strongly $`a`-measurable field of its cell averages.
+* {forward}`TauCeti.condExp_ae_eq_sum_smul`: on a finite discrete space, $`\mu[g | m]` is almost
+  everywhere
+  $`x \mapsto \sum_{y} \mu[\operatorname{indicator}(\{y\}, \_ \mapsto 1) \mid m](x) \cdot g(y)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5, pp. 232–234 (atom averages of operator-valued multipliers on finite
   filtrations, which make their adjoints predictable).
 -/
@@ -90,7 +98,7 @@ variable {α β E : Type*} [Fintype α] [DecidableEq β] [AddCommGroup E] [Modul
 
 open Function
 
-/-- The fibre average of `g` is measurable for the σ-algebra of the fibres of `q`. -/
+/-- The fibre average of {lean}`g` is measurable for the σ-algebra of the fibres of {lean}`q`. -/
 theorem measurable_fiberAverage [MeasurableSpace E] (g : α → E) :
     Measurable[MeasurableSpace.comap q ⊤] (fiberAverage q g) := by
   rw [fiberAverage_eq_comp]
@@ -99,9 +107,9 @@ theorem measurable_fiberAverage [MeasurableSpace E] (g : α → E) :
 variable [MeasurableSpace α] [DiscreteMeasurableSpace α]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The conditional expectation for the partition into the fibres of `q`.** On a finite
+/-- *The conditional expectation for the partition into the fibres of {lean}`q`.* On a finite
 discrete space with counting measure, the conditional expectation with respect to the σ-algebra
-pulled back along `q` averages over each fibre. -/
+pulled back along {lean}`q` averages over each fibre. -/
 @[simp]
 theorem condExp_comap_count (g : α → F) :
     (Measure.count : Measure α)[g | MeasurableSpace.comap q ⊤] = fiberAverage q g := by
@@ -122,15 +130,16 @@ section CountablePartition
 
 variable {Ω ι : Type*} {m₀ : MeasurableSpace Ω} {P : Measure Ω} [Countable ι] {cell : Ω → ι}
 
-/-- **Conditioning on a countable partition.** Let the sub-σ-algebra be generated by the
-partition of the space into the fibres of a map `cell` to a countable type, and let every fibre
-have finite measure. Then the nonnegative conditional expectation of `X` is almost everywhere the
-average of `X` over the fibre of each point. No measurability of `X` is needed. Without the
+/-- *Conditioning on a countable partition.* Let the sub-σ-algebra be generated by the partition of
+the space into the fibres of a map {lean}`cell` to a countable type, and let every fibre have finite
+measure. Then the nonnegative conditional expectation of {lean}`X` is almost everywhere the average
+of {lean}`X` over the fibre of each point. No measurability of {lean}`X` is needed. Without the
 finiteness of the fibres the statement fails: the trimmed measure is then not σ-finite, so the
-conditional expectation is `0`, while the averages over the fibres of finite measure need not be.
+conditional expectation is $`0`, while the averages over the fibres of finite measure need not be.
 
-This is the nonnegative counterpart of `TauCeti.isRelativeCondExp_comap_iff` for relative
-conditional expectations of Banach-valued functions. -/
+This is the nonnegative counterpart of
+{name (scope := "TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative")}`TauCeti.isRelativeCondExp_comap_iff`
+for relative conditional expectations of Banach-valued functions. -/
 theorem condLExp_comap_ae_eq_setLAverage (hm : MeasurableSpace.comap cell ⊤ ≤ m₀)
     (hfin : ∀ i, P (cell ⁻¹' {i}) ≠ ∞) (X : Ω → ℝ≥0∞) :
     P⁻[X | MeasurableSpace.comap cell ⊤] =ᵐ[P] fun x => ⨍⁻ y in cell ⁻¹' {cell x}, X y ∂P := by
@@ -160,10 +169,11 @@ open Function Set
 variable {Ω ι E : Type*} {a m : MeasurableSpace Ω} {μ : Measure Ω} {D : ι → Set Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **The conditional expectation for cells generating a σ-algebra up to null sets.** Let the
-disjoint cells `D i` of a sub-σ-algebra `a` generate `a` up to `μ`-null sets: every set of `a`
-agrees almost everywhere with a union of cells. For a finite measure, the conditional expectation
-of an integrable `f` is almost everywhere equal on each cell to the average of `f` over it. -/
+/-- *The conditional expectation for cells generating a σ-algebra up to null sets.* Let the disjoint
+cells $`D(i)` of a sub-σ-algebra {lean}`a` generate {lean}`a` up to {lean}`μ`-null sets: every set
+of {lean}`a` agrees almost everywhere with a union of cells. For a finite measure, the conditional
+expectation of an integrable {lean}`f` is almost everywhere equal on each cell to the average of
+{lean}`f` over it. -/
 theorem condExp_ae_eq_sum_indicator_setAverage [Fintype ι] [IsFiniteMeasure μ] (ha : a ≤ m)
     (hD : ∀ i, MeasurableSet[a] (D i)) (hdisj : Pairwise (Disjoint on D))
     (hae : ∀ A, MeasurableSet[a] A → ∃ I : Set ι, A =ᵐ[μ] ⋃ i ∈ I, D i) {f : Ω → E}
@@ -190,8 +200,9 @@ theorem condExp_ae_eq_sum_indicator_setAverage [Fintype ι] [IsFiniteMeasure μ]
   rw [hsplit g hg, hsplit f hf]
   exact Finset.sum_congr rfl fun i _ ↦ hcell i
 
-/-- In the situation of `TauCeti.condExp_ae_eq_sum_indicator_setAverage`, the conditional
-expectation of any function has an `a`-strongly measurable version with finitely many values. -/
+/-- In the situation of {name}`TauCeti.condExp_ae_eq_sum_indicator_setAverage`, the conditional
+expectation of any function has an {lean}`a`-strongly measurable version with finitely many values.
+-/
 theorem exists_finite_range_ae_eq_condExp [Finite ι] [IsFiniteMeasure μ] (ha : a ≤ m)
     (hD : ∀ i, MeasurableSet[a] (D i)) (hdisj : Pairwise (Disjoint on D))
     (hae : ∀ A, MeasurableSet[a] A → ∃ I : Set ι, A =ᵐ[μ] ⋃ i ∈ I, D i) (f : Ω → E) :
@@ -225,18 +236,20 @@ variable {Ω ι 𝕜 E Y : Type*} {a m : MeasurableSpace Ω} {μ : Measure Ω} {
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] [NormedSpace 𝕜 Y] [SMulCommClass ℝ 𝕜 Y] [CompleteSpace Y]
 
-/-- **Cell averages of an operator field.** Let finitely many disjoint cells `D i` of a
-sub-σ-algebra `a` generate `a` up to `μ`-null sets, for a finite measure `μ`. Let `v` be an
-operator field whose orbits `ω ↦ v ω x` are almost everywhere strongly `a`-measurable and bounded
-by `C ‖x‖`, with an exceptional set that may depend on `x`. Then there is a field `w` that equals
-the operator `x ↦ ⨍ y in D i, v y x ∂μ` on each cell `D i`, is strongly `a`-measurable as a map
-into the operators, is bounded by `C` everywhere, and has the same orbits as `v` almost
-everywhere.
+/-- *Cell averages of an operator field.* Let finitely many disjoint cells $`D(i)` of a
+sub-σ-algebra {lean}`a` generate {lean}`a` up to {lean}`μ`-null sets, for a finite measure
+{lean}`μ`. Let {lean}`v` be an operator field whose orbits $`\omega \mapsto v \omega x` are almost
+everywhere strongly {lean}`a`-measurable and bounded by $`C \|x\|`, with an exceptional set that may
+depend on $`x`. Then there is a field $`w` that equals the operator
+$`x \mapsto \frac{1}{\mu(D(i))} \int_{D(i)} v(y, x) \, d\mu(y)` on each cell $`D(i)`, is strongly
+{lean}`a`-measurable as a map into the operators, is bounded by {lean}`C` everywhere, and has the
+same orbits as {lean}`v` almost everywhere.
 
-Strong measurability of `w` itself, rather than of its orbits, makes every continuous image of
-`w` strongly `a`-measurable too (`Continuous.comp_stronglyMeasurable`). An example is the field of
-Banach-space adjoints `ω ↦ (ContinuousLinearMap.compL 𝕜 E Y 𝕜).flip (w ω)`, which sends a
-functional `ℓ` to `ℓ ∘L w ω`. -/
+Strong measurability of $`w` itself, rather than of its orbits, makes every continuous image of $`w`
+strongly {lean}`a`-measurable too ({name}`Continuous.comp_stronglyMeasurable`). An example is the
+field of Banach-space adjoints $`\omega \mapsto` {name}`ContinuousLinearMap.flip` of
+{lean}`ContinuousLinearMap.compL 𝕜 E Y 𝕜` applied to $`w(\omega)`, which sends a functional
+$`\mathcal{l}` to $`\ell \circ w(\omega)`. -/
 theorem exists_stronglyMeasurable_clm_ae_apply_eq [Finite ι] [IsFiniteMeasure μ] (ha : a ≤ m)
     (hD : ∀ i, MeasurableSet[a] (D i)) (hdisj : Pairwise (Disjoint on D))
     (hae : ∀ A, MeasurableSet[a] A → ∃ I : Set ι, A =ᵐ[μ] ⋃ i ∈ I, D i) {v : Ω → E →L[𝕜] Y}
@@ -300,12 +313,13 @@ section Matrix
 variable {α F : Type*} [Fintype α] [MeasurableSpace α] [DiscreteMeasurableSpace α]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The conditional expectation on a finite discrete space is a scalar matrix.** For a finite
-measure `μ` and a sub-σ-algebra `m`, the conditional expectation of every function `g` with values
-in a real Banach space is almost everywhere `x ↦ ∑ y, a x y • g y`, where
-`a x y = μ[Set.indicator {y} (fun _ ↦ 1) | m] x` is the conditional expectation of each
-singleton indicator. The matrix
-`a` depends neither on `g` nor on its target space. -/
+/-- *The conditional expectation on a finite discrete space is a scalar matrix.* For a finite
+measure {lean}`μ` and a sub-σ-algebra {lean}`m`, the conditional expectation of every function
+{lean}`g` with values in a real Banach space is almost everywhere
+$`x \mapsto \sum_{y} a(x, y) \cdot g(y)`, where
+$`a(x, y) = \mu[\operatorname{indicator}(\{y\}, \_ \mapsto 1) \mid m](x)` is the conditional
+expectation of each singleton indicator. The matrix $`a` depends neither on {lean}`g` nor on its
+target space. -/
 theorem condExp_ae_eq_sum_smul (μ : Measure α) [IsFiniteMeasure μ] (m : MeasurableSpace α)
     (g : α → F) :
     μ[g | m] =ᵐ[μ] fun x ↦ ∑ y, μ[Set.indicator {y} (fun _ ↦ (1 : ℝ)) | m] x • g y := by

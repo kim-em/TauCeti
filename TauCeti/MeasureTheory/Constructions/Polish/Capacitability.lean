@@ -10,58 +10,66 @@ public import Mathlib.MeasureTheory.Measure.NullMeasurable
 
 import Mathlib.Tactic.Positivity
 import TauCeti.Topology.Instances.NatNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choquet's capacitability theorem
 
-This file defines Choquet capacities taking values in `ℝ≥0∞` and proves Choquet's capacitability
-theorem: on a Hausdorff space, the capacity of every analytic set is the supremum of the
-capacities of its compact subsets.
+This file defines Choquet capacities taking values in $`\mathbb{R}\ge0\infty` and proves Choquet's
+capacitability theorem: on a Hausdorff space, the capacity of every analytic set is the supremum of
+the capacities of its compact subsets.
 
-A set function `I : Set X → ℝ≥0∞` is a Choquet capacity (`TauCeti.IsChoquetCapacity`) when it is
-monotone, upward continuous along arbitrary increasing sequences of sets, and downward continuous
-along decreasing sequences of closed sets. On a compact space, downward continuity along closed
-sets reduces to downward continuity along compact sets
-(`TauCeti.IsChoquetCapacity.of_compactSpace`).
-On a non-compact Hausdorff space, downward continuity along closed sets is genuinely stronger and
-is required for inner compact approximation: on Baire space `ℕ → ℕ`, the `{0, 1}`-valued indicator
-of not being contained in a countable union of compact sets is monotone, upward continuous on all
-increasing sequences, and zero on every compact set, yet assigns value `1` to `Set.univ`.
+A set function $`I : \operatorname{Set}(X) \to \mathbb{R}\ge0\infty` is a Choquet capacity
+({forward}`TauCeti.IsChoquetCapacity`) when it is monotone, upward continuous along arbitrary
+increasing sequences of sets, and downward continuous along decreasing sequences of closed sets. On
+a compact space, downward continuity along closed sets reduces to downward continuity along compact
+sets ({forward}`TauCeti.IsChoquetCapacity.of_compactSpace`). On a non-compact Hausdorff space,
+downward continuity along closed sets is genuinely stronger and is required for inner compact
+approximation: on Baire space $`\mathbb{N} \to \mathbb{N}`, the $`\{0, 1\}`-valued indicator of not
+being contained in a countable union of compact sets is monotone, upward continuous on all
+increasing sequences, and zero on every compact set, yet assigns value $`1` to {name}`Set.univ`.
 
-No finiteness or vanishing-on-empty hypothesis is imposed on `I`: the coordinate-bounding recursion
-in Baire space works directly with strict `ℝ≥0` lower bounds below `I (Set.range f)` via density of
-`ℝ≥0` in `ℝ≥0∞`, so capacities taking the value `∞` are covered uniformly. Neither metrizability
-nor separability of `X` is needed, since `TauCeti.iInter_closure_image_subset_image_Iic` holds in
-every Hausdorff space.
+No finiteness or vanishing-on-empty hypothesis is imposed on $`I`: the coordinate-bounding recursion
+in Baire space works directly with strict $`\mathbb{R}\ge0` lower bounds
+below $`I(\operatorname{range} f)` via density of $`\mathbb{R}\ge0` in $`\mathbb{R}\ge0\infty`, so
+capacities taking the value $`\infty` are covered uniformly. Neither metrizability nor
+separability of $`X` is needed, since {name}`TauCeti.iInter_closure_image_subset_image_Iic`
+holds in every Hausdorff space.
 
 ## Main definitions
 
-* `TauCeti.IsChoquetCapacity`: monotone `ℝ≥0∞`-valued set functions continuous upward on arbitrary
-  increasing sequences and downward on decreasing sequences of closed sets.
+* {forward}`TauCeti.IsChoquetCapacity`: monotone $`\mathbb{R}\ge0\infty`-valued set functions
+  continuous upward on arbitrary increasing sequences and downward on decreasing sequences of closed
+  sets.
 
 ## Main results
 
-* `TauCeti.IsChoquetCapacity.of_compactSpace`: on a compact space, downward continuity on
+* {forward}`TauCeti.IsChoquetCapacity.of_compactSpace`: on a compact space, downward continuity on
   decreasing sequences of compact sets suffices.
-* `TauCeti.IsChoquetCapacity.measure`: every finite Borel-compatible measure is a Choquet capacity.
-* `TauCeti.IsChoquetCapacity.exists_isCompact_subset_lt`: strict inner compact approximation of an
-  analytic set in a Hausdorff space.
-* `TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`: **Choquet's capacitability theorem**
-  expressing `I S` as the supremum of `I K` over compact `K ⊆ S` for every analytic set `S`.
+* {forward}`TauCeti.IsChoquetCapacity.measure`: every finite Borel-compatible measure is a Choquet
+  capacity.
+* {forward}`TauCeti.IsChoquetCapacity.exists_isCompact_subset_lt`: strict inner compact
+  approximation of an analytic set in a Hausdorff space.
+* {forward}`TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`: *Choquet's capacitability
+  theorem* expressing $`I(S)` as the supremum of $`I(K)` over compact $`K \subseteq S` for every
+  analytic set $`S`.
 
 ## Provenance
 
 The coordinate-bounding recursion adapts the finite-measure universal-measurability argument from
 Daniel Lyng's Apache-2.0 Econlib formalization
-(`Econlib/Math/MeasureTheory/AnalyticNullMeasurable.lean`, commit
-`003655ccf010cdf44c4f67d6675167b54ce0e9df`) to arbitrary `ℝ≥0∞`-valued Choquet capacities in
-Hausdorff spaces, using the ultrafilter closure lemma
-`TauCeti.iInter_closure_image_subset_image_Iic` from `TauCeti.Topology.Instances.NatNat`.
+(file Econlib/Math/MeasureTheory/AnalyticNullMeasurable.lean, commit
+003655ccf010cdf44c4f67d6675167b54ce0e9df) to arbitrary $`\mathbb{R}\ge0\infty`-valued Choquet
+capacities in Hausdorff spaces, using the ultrafilter closure lemma
+{name}`TauCeti.iInter_closure_image_subset_image_Iic` from
+{module}`TauCeti.Topology.Instances.NatNat`.
 
 ## References
 
-* G. Choquet, *Theory of capacities*, Ann. Inst. Fourier 5 (1954), 131--295.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* G. Choquet, _Theory of capacities_, Ann. Inst. Fourier 5 (1954), 131--295.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer-Verlag, 1995, §30.B.
 -/
 
@@ -72,9 +80,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- A **Choquet capacity** on a topological space `X` is a monotone set function `I : Set X → ℝ≥0∞`
-that is continuous upward along arbitrary increasing sequences of sets and continuous downward along
-decreasing sequences of closed sets. -/
+/-- A *Choquet capacity* on a topological space {lean}`X` is a monotone set function
+{lean}`I : Set X → ℝ≥0∞` that is continuous upward along arbitrary increasing sequences of sets and
+continuous downward along decreasing sequences of closed sets. -/
 structure IsChoquetCapacity {X : Type*} [TopologicalSpace X] (I : Set X → ℝ≥0∞) : Prop where
   /-- Monotonicity with respect to set inclusion. -/
   mono : Monotone I
@@ -88,7 +96,8 @@ section Basic
 
 variable {X : Type*} [TopologicalSpace X] {I : Set X → ℝ≥0∞}
 
-/-- Explicit characterization of `TauCeti.IsChoquetCapacity` without unfolding the structure. -/
+/-- Explicit characterization of {name}`TauCeti.IsChoquetCapacity` without unfolding the structure.
+-/
 theorem isChoquetCapacity_iff :
     IsChoquetCapacity I ↔
       Monotone I ∧
@@ -98,7 +107,7 @@ theorem isChoquetCapacity_iff :
     fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩⟩
 
 /-- On a compact space every closed set is compact, so downward continuity along decreasing
-sequences of compact sets suffices for `TauCeti.IsChoquetCapacity`. -/
+sequences of compact sets suffices for {name}`TauCeti.IsChoquetCapacity`. -/
 theorem IsChoquetCapacity.of_compactSpace [CompactSpace X] (hmono : Monotone I)
     (hiUnion : ∀ A : ℕ → Set X, Monotone A → I (⋃ n, A n) = ⨆ n, I (A n))
     (hiInter : ∀ K : ℕ → Set X, (∀ n, IsCompact (K n)) → Antitone K →
@@ -212,7 +221,7 @@ theorem IsChoquetCapacity.exists_isCompact_subset_range_lt (hI : IsChoquetCapaci
       _ ≤ I (f '' Iic N) := hI.mono hsub
   exact hrp.trans_le hp_le
 
-/-- **Strict inner compact approximation of analytic sets.** In a Hausdorff space, every value
+/-- *Strict inner compact approximation of analytic sets.* In a Hausdorff space, every value
 strictly below the Choquet capacity of an analytic set is exceeded on a compact subset. -/
 theorem IsChoquetCapacity.exists_isCompact_subset_lt (hI : IsChoquetCapacity I)
     {S : Set X} (hS : AnalyticSet S) {r : ℝ≥0∞} (hr : r < I S) :
@@ -225,7 +234,7 @@ theorem IsChoquetCapacity.exists_isCompact_subset_lt (hI : IsChoquetCapacity I)
     rw [← hsurj.range_comp f] at hr ⊢
     exact hI.exists_isCompact_subset_range_lt (hf_cont.comp hg) hr
 
-/-- **Choquet's capacitability theorem.** On a Hausdorff space, the capacity of every analytic set
+/-- *Choquet's capacitability theorem.* On a Hausdorff space, the capacity of every analytic set
 equals the supremum of the capacities of its compact subsets. -/
 theorem IsChoquetCapacity.analyticSet_eq_biSup_isCompact (hI : IsChoquetCapacity I)
     {S : Set X} (hS : AnalyticSet S) :

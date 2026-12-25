@@ -8,51 +8,56 @@ module
 public import TauCeti.LowDimTopology.Plumbing.Grading
 public import TauCeti.LowDimTopology.Plumbing.Homology
 public import TauCeti.LowDimTopology.Plumbing.Weight.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `U`-tower in characteristic-two lattice homology
+# The $`U`-tower in characteristic-two lattice homology
 
 This file proves that the lattice homology of a negative-definite plumbing graph is nonzero, and
-locates a free `𝔽₂[U]`-tower inside it.
+locates a free $`\mathbb{F}_2[U]`-tower inside it.
 
-The mechanism is an augmentation. Write `m` for the minimal value `sInfCharacteristicWeight` of
-the characteristic weight function `χ_k`, which a negative-definite plumbing attains. Send the
-zero-dimensional cube at a lattice point `x` to `U ^ (χ_k(x) - m)` and every cube of positive
-dimension to `0`. The resulting `𝔽₂[U]`-linear map kills the lattice differential: a cube of
-dimension at least two has all its codimension-one faces of positive dimension, and the two faces
-of an edge contribute `U ^ (w - m)` each, for the same edge weight `w`, hence cancel in
+The mechanism is an augmentation. Write $`m` for the minimal value
+{name (full := TauCeti.PlumbingGraph.sInfCharacteristicWeight)}`sInfCharacteristicWeight` of the
+characteristic weight function $`\chi_k`, which a negative-definite plumbing attains. Send the
+zero-dimensional cube at a lattice point $`x` to $`U^{\chi_k(x) - m}` and every cube of positive
+dimension to $`0`. The resulting $`\mathbb{F}_2[U]`-linear map kills the lattice differential: a
+cube of dimension at least two has all its codimension-one faces of positive dimension, and the two
+faces of an edge contribute $`U^{w - m}` each, for the same edge weight $`w`, hence cancel in
 characteristic two. So the augmentation vanishes on boundaries, while a lattice point of minimal
-weight is a cycle sent to `1`.
+weight is a cycle sent to $`1`.
 
 Two consequences follow. First, lattice homology is not zero: the short complex of the lattice
 differential is not exact. Second, and more precisely, the class of a minimal-weight lattice point
-generates a *free* `𝔽₂[U]`-submodule: no nonzero multiple `U ^ j` of it is a boundary, an infinite
-`U`-tower. Nothing here locates that tower in a homological grading, so no `d`-invariant is
-identified; in Némethi's theory it is the graded bottom of such a tower that gives the `d`-invariant
-of the plumbed three-manifold.
+generates a _free_ $`\mathbb{F}_2[U]`-submodule: no nonzero multiple $`U^j` of it is a boundary, an
+infinite $`U`-tower. Nothing here locates that tower in a homological grading, so no $`d`-invariant
+is identified; in Némethi's theory it is the graded bottom of such a tower that gives the
+$`d`-invariant of the plumbed three-manifold.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.latticeAugmentation`: the `𝔽₂[U]`-linear augmentation of the plumbing
-  chain module.
+* {forward}`TauCeti.PlumbingGraph.latticeAugmentation`: the $`\mathbb{F}_2[U]`-linear augmentation
+  of the plumbing chain module.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.latticeAugmentation_comp_latticeDifferential`: the augmentation kills
-  boundaries.
-* `TauCeti.PlumbingGraph.exists_cycle_latticeAugmentation_eq_one`: on every plumbing there is a
-  cycle with augmentation `1`, namely a lattice point of weight `sInfCharacteristicWeight` (a
+* {forward}`TauCeti.PlumbingGraph.latticeAugmentation_comp_latticeDifferential`: the augmentation
+  kills boundaries.
+* {forward}`TauCeti.PlumbingGraph.exists_cycle_latticeAugmentation_eq_one`: on every plumbing there
+  is a cycle with augmentation $`1`, namely a lattice point of weight
+  {name (full := TauCeti.PlumbingGraph.sInfCharacteristicWeight)}`sInfCharacteristicWeight` (a
   minimum of the characteristic weight when it is bounded below, and the origin otherwise).
-* `TauCeti.PlumbingGraph.exists_cycle_eq_zero_of_smul_mem_range_latticeDifferential`: that cycle
-  satisfies the chain-level nonboundary criterion for the `U`-tower.
-* `TauCeti.PlumbingGraph.exists_injective_latticeHomologyCycleMap`: the resulting map from
-  `𝔽₂[U]` into lattice homology is injective.
-* `TauCeti.PlumbingGraph.not_isZero_latticeHomology`: the lattice homology of a negative-definite
-  plumbing is nonzero.
+* {forward}`TauCeti.PlumbingGraph.exists_cycle_eq_zero_of_smul_mem_range_latticeDifferential`: that
+  cycle satisfies the chain-level nonboundary criterion for the $`U`-tower.
+* {forward}`TauCeti.PlumbingGraph.exists_injective_latticeHomologyCycleMap`: the resulting map from
+  $`\mathbb{F}_2[U]` into lattice homology is injective.
+* {forward}`TauCeti.PlumbingGraph.not_isZero_latticeHomology`: the lattice homology of a
+  negative-definite plumbing is nonzero.
 
 ## References
 
-The `U`-tower and the role of `min χ_k` follow A. Némethi,
+The $`U`-tower and the role of $`\min \chi_k` follow A. Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Section 3.
 -/
 
@@ -69,15 +74,15 @@ universe u
 variable {V : Type u} [DecidableEq V] [Fintype V]
 
 /-- The coefficient the lattice augmentation assigns to a plumbing cube: the power
-`U ^ (χ_k(x) - min χ_k)` on the zero-dimensional cube at the lattice point `x`, and `0` on every
-cube of positive dimension. -/
+$`U^{\chi_k(x) - \min \chi_k}` on the zero-dimensional cube at the lattice point $`x`, and $`0` on
+every cube of positive dimension. -/
 noncomputable def latticeAugmentationCoefficient (P : PlumbingGraph V)
     (k : P.characteristicVectors) (C : PlumbingCube V) : PlumbingCoefficient :=
   if C.directions = ∅ then
     Polynomial.X ^ (P.characteristicWeight k C.base - P.sInfCharacteristicWeight k).toNat
   else 0
 
-/-- On a zero-dimensional cube the augmentation coefficient is the `U`-power measuring how far the
+/-- On a zero-dimensional cube the augmentation coefficient is the $`U`-power measuring how far the
 base point sits above the minimal characteristic weight. -/
 @[simp]
 theorem latticeAugmentationCoefficient_of_directions_eq_empty (P : PlumbingGraph V)
@@ -93,13 +98,13 @@ theorem latticeAugmentationCoefficient_of_directions_ne_empty (P : PlumbingGraph
     P.latticeAugmentationCoefficient k C = 0 := by
   simp [latticeAugmentationCoefficient, hC]
 
-/-- The `𝔽₂[U]`-linear augmentation of the plumbing chain module. -/
+/-- The $`\mathbb{F}_2[U]`-linear augmentation of the plumbing chain module. -/
 noncomputable def latticeAugmentation (P : PlumbingGraph V) (k : P.characteristicVectors) :
     PlumbingChain V →ₗ[PlumbingCoefficient] PlumbingCoefficient :=
   Finsupp.linearCombination PlumbingCoefficient (P.latticeAugmentationCoefficient k)
 
-/-- The augmentation of a single cube with coefficient `a` is `a` times the cube's augmentation
-coefficient. -/
+/-- The augmentation of a single cube with coefficient {lean}`a` is {lean}`a` times the cube's
+augmentation coefficient. -/
 @[simp]
 theorem latticeAugmentation_single (P : PlumbingGraph V) (k : P.characteristicVectors)
     (C : PlumbingCube V) (a : PlumbingCoefficient) :
@@ -120,7 +125,7 @@ theorem latticeAugmentation_eq_zero_of_mem_degreePart (P : PlumbingGraph V)
     exact hq hdim.symm
   simp [P.latticeAugmentationCoefficient_of_directions_ne_empty k hne]
 
-/-- The two faces of an edge carry the same `U`-power in the augmentation: the face exponent plus
+/-- The two faces of an edge carry the same $`U`-power in the augmentation: the face exponent plus
 the drop from the face weight to the minimal weight is the same for the lower and the upper face. -/
 private theorem characteristicFaceExponent_add_toNat_eq (P : PlumbingGraph V)
     (h : P.IsNegativeDefinite) (k : P.characteristicVectors) (C : PlumbingCube V)
@@ -168,9 +173,9 @@ private theorem characteristicFaceExponent_add_toNat_eq (P : PlumbingGraph V)
 /-- The augmentation kills the differential of a single cube.
 
 A cube of dimension at least two has every codimension-one face of positive dimension, so all the
-augmentation coefficients occurring vanish. For an edge the two faces contribute the *same*
-`U`-power `U ^ (w - m)`, where `w` is the weight of the edge and `m` the minimal characteristic
-weight, because a face exponent is exactly the drop from `w` to the weight of that face. In
+augmentation coefficients occurring vanish. For an edge the two faces contribute the _same_
+$`U`-power $`U^{w - m}`, where $`w` is the weight of the edge and $`m` the minimal characteristic
+weight, because a face exponent is exactly the drop from $`w` to the weight of that face. In
 characteristic two the two contributions cancel. -/
 theorem latticeAugmentation_latticeDifferentialOnGenerator (P : PlumbingGraph V)
     (h : P.IsNegativeDefinite) (k : P.characteristicVectors) (C : PlumbingCube V) :
@@ -219,9 +224,9 @@ theorem latticeAugmentation_eq_zero_of_mem_range (P : PlumbingGraph V)
   obtain ⟨b, rfl⟩ := hc
   exact congrFun (congrArg DFunLike.coe (P.latticeAugmentation_comp_latticeDifferential h k)) b
 
-/-- A lattice point of weight `sInfCharacteristicWeight` gives a cycle whose augmentation is `1`:
-such a point is a minimum of the characteristic weight when it is bounded below, and the origin
-otherwise. -/
+/-- A lattice point of weight {name}`sInfCharacteristicWeight` gives a cycle whose augmentation is
+$`1`: such a point is a minimum of the characteristic weight when it is bounded below, and the
+origin otherwise. -/
 theorem exists_cycle_latticeAugmentation_eq_one (P : PlumbingGraph V)
     (k : P.characteristicVectors) :
     ∃ c : PlumbingChain V, P.latticeDifferential k c = 0 ∧ P.latticeAugmentation k c = 1 := by
@@ -233,8 +238,9 @@ theorem exists_cycle_latticeAugmentation_eq_one (P : PlumbingGraph V)
       P.latticeAugmentationCoefficient_of_directions_eq_empty k rfl, hx]
     simp
 
-/-- The `U`-tower: the class of a minimal-weight lattice point spans a free `𝔽₂[U]`-submodule of
-lattice homology, since no nonzero multiple of that cycle is a boundary. -/
+/-- The $`U`-tower: the class of a minimal-weight lattice point spans a free
+$`\mathbb{F}_2[U]`-submodule of lattice homology, since no nonzero multiple of that cycle is a
+boundary. -/
 theorem exists_cycle_eq_zero_of_smul_mem_range_latticeDifferential (P : PlumbingGraph V)
     (h : P.IsNegativeDefinite) (k : P.characteristicVectors) :
     ∃ c : PlumbingChain V, P.latticeDifferential k c = 0 ∧
@@ -245,7 +251,8 @@ theorem exists_cycle_eq_zero_of_smul_mem_range_latticeDifferential (P : Plumbing
   have := P.latticeAugmentation_eq_zero_of_mem_range h k ha
   rwa [map_smul, hone, smul_eq_mul, mul_one] at this
 
-/-- A cycle with augmentation `1` generates a free copy of `𝔽₂[U]` in lattice homology. -/
+/-- A cycle with augmentation $`1` generates a free copy of $`\mathbb{F}_2[U]` in lattice homology.
+-/
 theorem latticeHomologyCycleMap_injective (P : PlumbingGraph V) (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) (c : PlumbingChain V)
     (hc : P.latticeDifferential k c = 0) (hone : P.latticeAugmentation k c = 1) :
@@ -257,7 +264,7 @@ theorem latticeHomologyCycleMap_injective (P : PlumbingGraph V) (h : P.IsNegativ
   have hzero := P.latticeAugmentation_eq_zero_of_mem_range h k hrange
   rwa [map_smul, hone, smul_eq_mul, mul_one] at hzero
 
-/-- The class of a minimal-weight lattice point embeds a free `𝔽₂[U]`-submodule into the
+/-- The class of a minimal-weight lattice point embeds a free $`\mathbb{F}_2[U]`-submodule into the
 lattice homology of a negative-definite plumbing. -/
 theorem exists_injective_latticeHomologyCycleMap (P : PlumbingGraph V)
     (h : P.IsNegativeDefinite) (k : P.characteristicVectors) :

@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Function.AreaFormula.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted area integration on injective regular parametrizations
@@ -23,18 +26,19 @@ These results concern the regular injective case; singular derivatives and multi
 not treated here.
 
 The pushforward identity is
-`TauCeti.map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure`, with the subtype form
-`TauCeti.restrict_map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure`. Its construction
-uses `MeasureTheory.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`.
+{forward}`TauCeti.map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure`, with the subtype
+form {forward}`TauCeti.restrict_map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure`. Its
+construction uses {name}`MeasureTheory.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`.
 The measure transport adapts Mathlib's determinant change of variables in
-`Mathlib.MeasureTheory.Function.Jacobian` to rectangular derivatives and `normDet`. The integral
-formulas follow from it by `MeasureTheory.setLIntegral_image_eq_of_map_withDensity`,
-`MeasureTheory.integrableOn_image_iff_of_map_withDensity` and
-`MeasureTheory.setIntegral_image_eq_of_map_withDensity`.
+{module}`Mathlib.MeasureTheory.Function.Jacobian` to rectangular derivatives and
+{name (full := LinearMap.normDet)}`normDet`. The integral formulas follow from it by
+{name}`MeasureTheory.setLIntegral_image_eq_of_map_withDensity`,
+{name}`MeasureTheory.integrableOn_image_iff_of_map_withDensity` and
+{name}`MeasureTheory.setIntegral_image_eq_of_map_withDensity`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.3 (the area formula).
 -/
 
@@ -51,8 +55,8 @@ variable {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteD
   {f : U → V} {s : Set U}
 
 /-- An injective regular parametrization pushes forward the Jacobian-weighted parameter measure on
-`s` to normalized Hausdorff measure on its image. The parametrization need not be measurable
-outside `s`. -/
+{lean}`s` to normalized Hausdorff measure on its image. The parametrization need not be measurable
+outside {lean}`s`. -/
 theorem map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure
     (hs : MeasurableSet s) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hinj : ∀ x ∈ s, Injective (fderiv ℝ f x)) (hf : InjOn f s) :
@@ -90,7 +94,7 @@ theorem lintegral_image_eq_lintegral_normDet_fderiv_mul
     (map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure hs hd hinj hf) g
 
 /-- The weighted injective area formula written with a weight on the parameter space.
-The inverse on the image is unambiguous by injectivity on `s`. -/
+The inverse on the image is unambiguous by injectivity on {lean}`s`. -/
 theorem lintegral_normDet_fderiv_mul_eq_lintegral_invFunOn
     (hs : MeasurableSet s) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hinj : ∀ x ∈ s, Injective (fderiv ℝ f x)) (hf : InjOn f s) (g : U → ℝ≥0∞) :
@@ -116,7 +120,7 @@ theorem integrableOn_image_iff_integrableOn_normDet_fderiv_smul
       (map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure hs hd hinj hf) g
 
 /-- Bochner area integration for an injective regular parametrization. Integrability can be
-checked by `integrableOn_image_iff_integrableOn_normDet_fderiv_smul`. -/
+checked by {name}`integrableOn_image_iff_integrableOn_normDet_fderiv_smul`. -/
 theorem integral_image_eq_integral_normDet_fderiv_smul
     (hs : MeasurableSet s) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hinj : ∀ x ∈ s, Injective (fderiv ℝ f x)) (hf : InjOn f s) (g : V → F) :

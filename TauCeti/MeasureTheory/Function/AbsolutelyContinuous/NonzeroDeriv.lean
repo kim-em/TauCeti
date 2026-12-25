@@ -8,14 +8,17 @@ module
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
+set_option doc.verso true
+
 /-!
 # Nonzero derivatives of nonconstant absolutely continuous curves
 
 Every nonconstant absolutely continuous curve in a finite-dimensional real normed space admits an
 interior parameter with nonzero derivative: if the derivative vanished at every interior point of
 differentiability, almost-everywhere differentiability
-(`BoundedVariationOn.ae_differentiableAt_of_mem_uIcc`) and
-`AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero` would force the curve to be constant.
+({name}`BoundedVariationOn.ae_differentiableAt_of_mem_uIcc`) and
+{name}`AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero` would force the curve to be
+constant.
 -/
 
 public section
@@ -24,8 +27,8 @@ open MeasureTheory Set
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- **Every nonconstant absolutely continuous curve on `[a, b]` has an interior point with nonzero
-derivative.** -/
+/-- *Every nonconstant absolutely continuous curve on $`[a, b]` has an interior point with nonzero
+derivative.* -/
 theorem exists_mem_Ioo_hasDerivAt_ne_zero
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {γ : ℝ → F} {a b : ℝ} (hγ : AbsolutelyContinuousOnInterval γ a b)

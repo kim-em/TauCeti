@@ -7,72 +7,78 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Stabilization
 public import TauCeti.LowDimTopology.Heegaard.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted hat complex is unchanged by stabilization
 
-Stabilizing a Heegaard diagram in a region `R₀` (`TauCeti.HeegaardRegionSystem.stabilize`), the
-connected sum with a torus carrying a new `α`-curve and a new `β`-curve meeting in one point `x₀`,
-does not change the domains, their Maslov indices, the periodic domains or the domains counted by
-the hat differential (`TauCeti.HeegaardRegionSystem.isDomainBetween_stabilize_iff`,
-`TauCeti.HeegaardRegionSystem.periodicDomains_stabilize`,
-`TauCeti.HeegaardRegionSystem.hatDomains_stabilize`). This file shows that the same holds with
-twisted coefficients (`TauCeti.HeegaardRegionSystem.twistedHatDifferential`): stabilization is an
-isomorphism of twisted hat complexes, and so of twisted homologies.
+Stabilizing a Heegaard diagram in a region $`R_0` ({name}`TauCeti.HeegaardRegionSystem.stabilize`),
+the connected sum with a torus carrying a new $`\alpha`-curve and a new $`\beta`-curve meeting in
+one point $`x_0`, does not change the domains, their Maslov indices, the periodic domains or the
+domains counted by the hat differential
+({name}`TauCeti.HeegaardRegionSystem.isDomainBetween_stabilize_iff`,
+{name}`TauCeti.HeegaardRegionSystem.periodicDomains_stabilize`,
+{name}`TauCeti.HeegaardRegionSystem.hatDomains_stabilize`). This file shows that the same holds with
+twisted coefficients ({name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential`): stabilization is
+an isomorphism of twisted hat complexes, and so of twisted homologies.
 
-**Coefficients.** The periodic domains of the stabilized diagram are those of the original diagram
-as subgroups of the functions on the common set of regions, so the two group rings are identified
-by the ring isomorphism `TauCeti.HeegaardRegionSystem.stabilizeTwistedRingEquiv`, sending each
-monomial `t^P` to itself. The twisted complexes are compared along it, by semilinear maps.
+*Coefficients.* The periodic domains of the stabilized diagram are those of the original diagram as
+subgroups of the functions on the common set of regions, so the two group rings are identified by
+the ring isomorphism {forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedRingEquiv`, sending each
+monomial $`t^P` to itself. The twisted complexes are compared along it, by semilinear maps.
 
-**Reference domains.** Reference domains `D_x` of the original diagram induce reference domains of
-the stabilized one (`TauCeti.HeegaardRegionSystem.ReferenceDomains.stabilize`): the reference
-generator of `x ∪ {x₀}` is `x₀' ∪ {x₀}` for the reference generator `x₀'` of `x`, with the same
-reference domain `D_x`. A counted domain from `x ∪ {x₀}` to `y ∪ {x₀}` is a counted domain from `x`
-to `y`, with the same label (`TauCeti.HeegaardRegionSystem.ReferenceDomains.stabilize_label`), so
-the twisted coefficients correspond under the ring isomorphism
-(`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_stabilize`), and the identification of chains
-`x ↦ x ∪ {x₀}` with coefficients carried by the ring isomorphism
-(`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv`) intertwines the twisted hat
+*Reference domains.* Reference domains $`D_x` of the original diagram induce reference domains of
+the stabilized one ({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.stabilize`): the
+reference generator of $`x \cup \{x_0\}` is $`x_0' \cup \{x_0\}` for the reference generator $`x_0'`
+of $`x`, with the same reference domain $`D_x`. A counted domain from $`x \cup \{x_0\}` to
+$`y \cup \{x_0\}` is a counted domain from $`x` to $`y`, with the same label
+({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.stabilize_label`), so the twisted
+coefficients correspond under the ring isomorphism
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_stabilize`), and the identification of
+chains $`x \mapsto x \cup \{x_0\}` with coefficients carried by the ring isomorphism
+({forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv`) intertwines the twisted hat
 differentials
-(`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv_comp_twistedHatDifferential`).
+({forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv_comp_twistedHatDifferential`).
 Any other reference data of the stabilized diagram gives an isomorphic twisted homology by
-`TauCeti.HeegaardRegionSystem.twistedHatHomologyEquiv`.
+{name}`TauCeti.HeegaardRegionSystem.twistedHatHomologyEquiv`.
 
-Together with `TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv` for an added
-basepoint, this is the invariance of the twisted homology under the two kinds of stabilization
-among the nice moves. As there, the vanishing of the square of the twisted differential is a
-hypothesis wherever homology is formed; here it holds for the stabilized diagram exactly when it
-holds for the original one
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_stabilize_comp_self_eq_zero_iff`).
+Together with
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Twisted.AddBasepoint")}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`
+for an added basepoint, this is the invariance of the twisted homology under the two kinds of
+stabilization among the nice moves. As there, the vanishing of the square of the twisted
+differential is a hypothesis wherever homology is formed; here it holds for the stabilized diagram
+exactly when it holds for the original one
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_stabilize_comp_self_eq_zero_iff`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.stabilizeTwistedRingEquiv`: the identification of the group rings
-  of periodic domains.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.stabilize`: the induced reference domains of the
-  stabilized diagram.
-* `TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv`: the semilinear identification of the
-  twisted chain modules.
-* `TauCeti.HeegaardRegionSystem.stabilizeTwistedHomologyEquiv`: the induced identification of
-  twisted homologies.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedRingEquiv`: the identification of the group
+  rings of periodic domains.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.stabilize`: the induced reference domains
+  of the stabilized diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv`: the semilinear identification
+  of the twisted chain modules.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedHomologyEquiv`: the induced identification
+  of twisted homologies.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_stabilize`: the twisted coefficients of the
-  stabilized diagram are those of the original diagram.
-* `TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv_comp_twistedHatDifferential`: the
-  identification of chains intertwines the twisted hat differentials.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_stabilize_comp_self_eq_zero_iff`: one
-  twisted differential squares to zero exactly when the other does.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_stabilize`: the twisted coefficients
+  of the stabilized diagram are those of the original diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv_comp_twistedHatDifferential`:
+  the identification of chains intertwines the twisted hat differentials.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_stabilize_comp_self_eq_zero_iff`:
+  one twisted differential squares to zero exactly when the other does.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   §§7 and 9 (invariance under nice stabilizations, and the twisted complex in Theorem 9.4).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §10 (stabilization invariance).
 -/
 
@@ -92,8 +98,8 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Ring
 
 /-- The identification of the group ring of the periodic domains of a diagram with that of its
-stabilization in the region `r₀`, induced by the equality of the periodic domains
-(`TauCeti.HeegaardRegionSystem.periodicDomains_stabilize`): it sends each monomial `t^P` to
+stabilization in the region {lean}`r₀`, induced by the equality of the periodic domains
+({name}`TauCeti.HeegaardRegionSystem.periodicDomains_stabilize`): it sends each monomial $`t^P` to
 itself. -/
 noncomputable def stabilizeTwistedRingEquiv :
     MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) ≃+*
@@ -101,7 +107,7 @@ noncomputable def stabilizeTwistedRingEquiv :
   mapDomainRingEquiv (ZMod 2)
     (AddEquiv.toMultiplicative (AddEquiv.addSubgroupCongr (H.periodicDomains_stabilize r₀).symm))
 
-/-- The identification sends the monomial `t^P` to the monomial of the same periodic domain. -/
+/-- The identification sends the monomial $`t^P` to the monomial of the same periodic domain. -/
 @[simp]
 theorem stabilizeTwistedRingEquiv_single (P : H.periodicDomains) (a : ZMod 2) :
     H.stabilizeTwistedRingEquiv r₀ (single (Multiplicative.ofAdd P) a) =
@@ -111,7 +117,7 @@ theorem stabilizeTwistedRingEquiv_single (P : H.periodicDomains) (a : ZMod 2) :
   refine congr(single (Multiplicative.ofAdd $(Subtype.ext ?_)) a)
   exact AddEquiv.addSubgroupCongr_apply _ P
 
-/-- The inverse identification sends the monomial `t^P` to the monomial of the same periodic
+/-- The inverse identification sends the monomial $`t^P` to the monomial of the same periodic
 domain. -/
 @[simp]
 theorem stabilizeTwistedRingEquiv_symm_single (P : (H.stabilize r₀).periodicDomains)
@@ -148,9 +154,9 @@ namespace ReferenceDomains
 
 variable {H}
 
-/-- The reference domains of the stabilization in `r₀` induced by reference domains `D_x` of the
-original diagram: the reference generator of `x ∪ {x₀}` is `x₀' ∪ {x₀}` for the reference generator
-`x₀'` of `x`, and its reference domain is `D_x`. -/
+/-- The reference domains of the stabilization in {lean}`r₀` induced by reference domains $`D_x` of
+the original diagram: the reference generator of $`x \cup \{x_0\}` is $`x_0' \cup \{x_0\}` for the
+reference generator $`x_0'` of $`x`, and its reference domain is $`D_x`. -/
 noncomputable def stabilize (r : H.ReferenceDomains) (r₀ : Region) :
     (H.stabilize r₀).ReferenceDomains where
   base g := H.stabilizeGenerator r₀ (r.base ((H.stabilizeGeneratorEquiv r₀).symm g))
@@ -168,21 +174,21 @@ noncomputable def stabilize (r : H.ReferenceDomains) (r₀ : Region) :
 
 variable (r : H.ReferenceDomains)
 
-/-- The reference generator of `x ∪ {x₀}` is `x₀' ∪ {x₀}`, for the reference generator `x₀'` of
-`x`. -/
+/-- The reference generator of $`x \cup \{x_0\}` is $`x_0' \cup \{x_0\}`, for the reference
+generator $`x_0'` of {lean}`x`. -/
 @[simp]
 theorem stabilize_base (x : H.Generator) :
     (r.stabilize r₀).base (H.stabilizeGenerator r₀ x) = H.stabilizeGenerator r₀ (r.base x) := by
   simp [stabilize]
 
-/-- The reference domain of `x ∪ {x₀}` is that of `x`. -/
+/-- The reference domain of $`x \cup \{x_0\}` is that of {lean}`x`. -/
 @[simp]
 theorem stabilize_domain (x : H.Generator) :
     (r.stabilize r₀).domain (H.stabilizeGenerator r₀ x) = r.domain x := by
   simp [stabilize]
 
-/-- The label of a domain from `x ∪ {x₀}` to `y ∪ {x₀}` in the stabilized diagram is its label
-from `x` to `y` in the original diagram. -/
+/-- The label of a domain from $`x \cup \{x_0\}` to $`y \cup \{x_0\}` in the stabilized diagram is
+its label from {lean}`x` to {lean}`y` in the original diagram. -/
 @[simp]
 theorem stabilize_label (x y : H.Generator) (D : Region → ℤ) :
     (r.stabilize r₀).label (H.stabilizeGenerator r₀ x) (H.stabilizeGenerator r₀ y) D =
@@ -196,10 +202,10 @@ section Hat
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {r : H.ReferenceDomains}
 
-/-- **The twisted coefficients of the stabilized diagram.** The twisted coefficient of the
-stabilization in `r₀` from `x ∪ {x₀}` to `y ∪ {x₀}`, for the induced reference domains, is the
-twisted coefficient of the original diagram from `x` to `y`, under the identification of the group
-rings. -/
+/-- *The twisted coefficients of the stabilized diagram.* The twisted coefficient of the
+stabilization in {lean}`r₀` from $`x \cup \{x_0\}` to $`y \cup \{x_0\}`, for the induced reference
+domains, is the twisted coefficient of the original diagram from {lean}`x` to {lean}`y`, under the
+identification of the group rings. -/
 theorem twistedHatCoefficient_stabilize (x y : H.Generator) :
     (H.stabilize r₀).twistedHatCoefficient (r.stabilize r₀) (stabilizeEuler χ r₀)
         (H.stabilizeGenerator r₀ x) (H.stabilizeGenerator r₀ y) =
@@ -216,9 +222,9 @@ end Hat
 section Differential
 
 /-- The identification of the twisted chain module of a diagram with that of its stabilization in
-`r₀`: the generator `x` goes to `x ∪ {x₀}`, and the coefficients are carried along the
-identification of the group rings `TauCeti.HeegaardRegionSystem.stabilizeTwistedRingEquiv`. It is
-semilinear along that identification. -/
+{lean}`r₀`: the generator $`x` goes to $`x \cup \{x_0\}`, and the coefficients are carried along the
+identification of the group rings {name}`TauCeti.HeegaardRegionSystem.stabilizeTwistedRingEquiv`. It
+is semilinear along that identification. -/
 noncomputable def stabilizeTwistedChainEquiv :
     (H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) ≃ₛₗ[
       (H.stabilizeTwistedRingEquiv r₀ :
@@ -229,7 +235,7 @@ noncomputable def stabilizeTwistedChainEquiv :
   (Finsupp.mapRange.linearEquiv (H.stabilizeTwistedRingEquiv r₀).toSemilinearEquiv).trans
     (Finsupp.domLCongr (H.stabilizeGeneratorEquiv r₀))
 
-/-- The identification sends `a x` to `σ(a) (x ∪ {x₀})`. -/
+/-- The identification sends $`a x` to $`\sigma(a) (x \cup \{x_0\})`. -/
 @[simp]
 theorem stabilizeTwistedChainEquiv_single (x : H.Generator)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -237,8 +243,8 @@ theorem stabilizeTwistedChainEquiv_single (x : H.Generator)
       Finsupp.single (H.stabilizeGenerator r₀ x) (H.stabilizeTwistedRingEquiv r₀ a) := by
   simp [stabilizeTwistedChainEquiv, Finsupp.domLCongr_apply]
 
-/-- The coefficient of `x ∪ {x₀}` in the image of a chain is the image of the coefficient of
-`x`. -/
+/-- The coefficient of $`x \cup \{x_0\}` in the image of a chain is the image of the coefficient of
+{lean}`x`. -/
 @[simp]
 theorem stabilizeTwistedChainEquiv_apply
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains))
@@ -250,8 +256,8 @@ theorem stabilizeTwistedChainEquiv_apply
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {r : H.ReferenceDomains}
 
-/-- **Stabilization does not change the twisted hat complex.** Under the identification of chains
-`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv`, the twisted hat differential of the
+/-- *Stabilization does not change the twisted hat complex.* Under the identification of chains
+{name}`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv`, the twisted hat differential of the
 stabilized diagram, for the induced reference domains, is that of the original diagram. -/
 theorem stabilizeTwistedChainEquiv_comp_twistedHatDifferential :
     (H.stabilizeTwistedChainEquiv r₀).toLinearMap ∘ₛₗ H.twistedHatDifferential r χ =
@@ -277,11 +283,11 @@ section Homology
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {r : H.ReferenceDomains}
 
-/-- **Stabilization does not change the twisted homology.** When the twisted hat differential of a
+/-- *Stabilization does not change the twisted homology.* When the twisted hat differential of a
 diagram squares to zero, the identification of chains
-`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv` induces an isomorphism from its twisted
-homology onto that of the stabilization in `r₀`, for the induced reference domains, semilinear
-along the identification of the group rings. -/
+{name}`TauCeti.HeegaardRegionSystem.stabilizeTwistedChainEquiv` induces an isomorphism from its
+twisted homology onto that of the stabilization in {lean}`r₀`, for the induced reference domains,
+semilinear along the identification of the group rings. -/
 noncomputable def stabilizeTwistedHomologyEquiv
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     (H.twistedHatDifferential r χ).homology hd ≃ₛₗ[
@@ -293,8 +299,8 @@ noncomputable def stabilizeTwistedHomologyEquiv
   (H.stabilizeTwistedChainEquiv r₀).homologyEquiv hd _
     (H.stabilizeTwistedChainEquiv_comp_twistedHatDifferential r₀)
 
-/-- The isomorphism of twisted homologies sends the class of a cycle `z` to the class of its image
-under the identification of chains. -/
+/-- The isomorphism of twisted homologies sends the class of a cycle {lean}`z` to the class of its
+image under the identification of chains. -/
 @[simp]
 theorem stabilizeTwistedHomologyEquiv_mk
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)

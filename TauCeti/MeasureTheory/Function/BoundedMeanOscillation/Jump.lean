@@ -9,40 +9,47 @@ public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Haar.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions with a jump do not have vanishing mean oscillation
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` with an additive Haar
-measure `μ`, and let `f : E → F`. Suppose that near a point `x₀`, `f` takes a constant value `y₀`
-on one side of the hyperplane `{y | ⟪v, y - x₀⟫ = 0}` through `x₀`, `v ≠ 0`, and a constant value
-`y₁` on the other side; nothing is assumed on the hyperplane itself. Then the mean oscillation of
-`f` on every small ball centred at `x₀` is at least `‖y₁ - y₀‖ / 2ⁿ⁺¹`
-(`TauCeti.ofReal_le_setLAverage_enorm_sub_setAverage_ball_of_jump`), so the VMO modulus of `f` is
-at least this constant at every positive scale (`TauCeti.ofReal_le_vmoModulus_of_jump`), and `f`
-does not have vanishing mean oscillation as soon as `y₀ ≠ y₁` (`TauCeti.not_memVMO_of_jump`). On
-the real line this says that a step function `x ↦ if c < x then y₁ else y₀`, `y₀ ≠ y₁`, is not in
-`VMO` (`TauCeti.not_memVMO_ite_lt`), although it is bounded and hence of bounded mean oscillation.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` with an additive Haar
+measure $`\mu`, and let $`f : E \to F`. Suppose that near a point $`x_0`, $`f` takes a constant
+value $`y_0` on one side of the hyperplane $`\{y \mid \langle v, y - x_0 \rangle = 0\}` through
+$`x_0`, $`v \ne 0`, and a constant value $`y_1` on the other side; nothing is assumed on the
+hyperplane itself. Then the mean oscillation of $`f` on every small ball centred at $`x_0` is at
+least $`\|y_1 - y_0\| / 2^{n+1}`
+({forward}`TauCeti.ofReal_le_setLAverage_enorm_sub_setAverage_ball_of_jump`), so the VMO modulus of
+$`f` is at least this constant at every positive scale
+({forward}`TauCeti.ofReal_le_vmoModulus_of_jump`), and $`f` does not have vanishing mean oscillation
+as soon as $`y_0 \ne y_1` ({forward}`TauCeti.not_memVMO_of_jump`). On the real line this says that a
+step function
+$`x \mapsto \begin{cases} y_1 & \text{if } c < x \\ y_0 & \text{otherwise} \end{cases}`,
+$`y_0 \ne y_1`, is not in VMO ({forward}`TauCeti.not_memVMO_ite_lt`), although it is bounded and
+hence of bounded mean oscillation.
 
-Since vanishing mean oscillation only depends on the almost-everywhere class of `f`
-(`TauCeti.MemVMO.congr_ae`), the same holds for every function almost everywhere equal to such an
-`f`.
+Since vanishing mean oscillation only depends on the almost-everywhere class of $`f`
+({name}`TauCeti.MemVMO.congr_ae`), the same holds for every function almost everywhere equal to such
+an $`f`.
 
-Coefficients with a jump are the standard examples on which the `W^{1,p}` and `W^{2,p}` theories
+Coefficients with a jump are the standard examples on which the $`W^{1,p}` and $`W^{2,p}` theories
 for coefficients of vanishing mean oscillation are tested: on such a coefficient the theory makes
 no claim.
 
 ## The bound
 
-Write `B = B(x₀, r)` and let `m` be the average of `f` over `B`. The point `m` is at distance at
-least `‖y₁ - y₀‖ / 2` from `y₀` or from `y₁`. The ball `B` contains the two balls of radius `r / 2`
-centred at `x₀ ± (r / 2) e`, `e = v / ‖v‖`, each of measure `2⁻ⁿ μ(B)`, and each lies strictly on
-one side of the hyperplane, where `f` is constant. On the corresponding half `‖f - m‖` is at least
-`‖y₁ - y₀‖ / 2`.
+Write $`B = B(x_0, r)` and let $`m` be the average of $`f` over $`B`. The point $`m` is at distance
+at least $`\|y_1 - y_0\| / 2` from $`y_0` or from $`y_1`. The ball $`B` contains the two balls of
+radius $`r / 2` centred at $`x_0 \pm (r / 2) e`, $`e = v / \|v\|`, each of measure $`2^{-n} \mu(B)`,
+and each lies strictly on one side of the hyperplane, where $`f` is constant. On the corresponding
+half $`\|f - m\|` is at least $`\|y_1 - y_0\| / 2`.
 
 ## References
 
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405.
 -/
 
@@ -56,9 +63,9 @@ open scoped ENNReal RealInnerProductSpace
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   {f : E → F} {x₀ v : E} {y₀ y₁ : F}
 
-/-- The ball of radius `r / 2` centred at `x₀ + (r / 2) w`, for a unit vector `w`, lies in the
-ball `B(x₀, r)`, strictly on the side of the hyperplane `{⟪w, y - x₀⟫ = 0}` into which `w`
-points. -/
+/-- The ball of radius $`r / 2` centred at $`x_0 + (r / 2) w`, for a unit vector {lean}`w`, lies in
+the ball $`B(x_0, r)`, strictly on the side of the hyperplane {lean}`{y : E | ⟪w, y - x₀⟫ = 0}` into
+which {lean}`w` points. -/
 private theorem ball_subset_ball_and_forall_inner_pos {w : E} (hw : ‖w‖ = 1) {r : ℝ}
     (hr : 0 < r) :
     ball (x₀ + (r / 2) • w) (r / 2) ⊆ ball x₀ r ∧
@@ -79,9 +86,10 @@ private theorem ball_subset_ball_and_forall_inner_pos {w : E} (hw : ‖w‖ = 1)
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- One half of the bound: if `f = y'` on the side of the hyperplane into which the unit vector
-`w` points, and `y'` is at distance at least `‖y₁ - y₀‖ / 2` from the average `m` of `f` over
-`B(x₀, r)`, then the mean oscillation of `f` on `B(x₀, r)` is at least `‖y₁ - y₀‖ / 2ⁿ⁺¹`. -/
+/-- One half of the bound: if $`f = y'` on the side of the hyperplane into which the unit vector
+{lean}`w` points, and {lean}`y'` is at distance at least $`\|y_1 - y_0\| / 2` from the average
+{lean}`m` of {lean}`f` over $`B(x_0, r)`, then the mean oscillation of {lean}`f` on $`B(x_0, r)` is
+at least $`\|y_1 - y_0\| / 2^{n+1}`. -/
 private theorem ofReal_le_setLAverage_enorm_sub_of_side {w : E} (hw : ‖w‖ = 1) {r : ℝ}
     (hr : 0 < r) {y' : F} (hside : ∀ y ∈ ball x₀ r, 0 < ⟪w, y - x₀⟫ → f y = y')
     {m : F} (hfar : ‖y₁ - y₀‖ / 2 ≤ ‖y' - m‖) :
@@ -99,10 +107,10 @@ private theorem ofReal_le_setLAverage_enorm_sub_of_side {w : E} (hw : ‖w‖ = 
 
 variable [NormedSpace ℝ F]
 
-/-- **The mean oscillation across a jump.** Let `v ≠ 0` and `r > 0`, and let `f = y₀` at the points
-`y` of the ball `B(x₀, r)` with `⟪v, y - x₀⟫ < 0`, and `f = y₁` at those with `⟪v, y - x₀⟫ > 0`.
-Then the mean oscillation of `f` on `B(x₀, r)` is at least `‖y₁ - y₀‖ / 2ⁿ⁺¹`, with `n` the
-dimension of `E`. -/
+/-- *The mean oscillation across a jump.* Let $`v \ne 0` and $`r > 0`, and let $`f = y_0` at the
+points $`y` of the ball $`B(x_0, r)` with $`\langle v, y - x_0 \rangle < 0`, and $`f = y_1` at those
+with $`\langle v, y - x_0 \rangle > 0`. Then the mean oscillation of {lean}`f` on $`B(x_0, r)` is at
+least $`\|y_1 - y_0\| / 2^{n+1}`, with $`n` the dimension of {lean}`E`. -/
 theorem ofReal_le_setLAverage_enorm_sub_setAverage_ball_of_jump (hv : v ≠ 0) {r : ℝ}
     (hr : 0 < r) (h₀ : ∀ y ∈ ball x₀ r, ⟪v, y - x₀⟫ < 0 → f y = y₀)
     (h₁ : ∀ y ∈ ball x₀ r, 0 < ⟪v, y - x₀⟫ → f y = y₁) :
@@ -127,10 +135,10 @@ theorem ofReal_le_setLAverage_enorm_sub_setAverage_ball_of_jump (hv : v ≠ 0) {
         simpa [norm_sub_rev m y₀] using norm_sub_le_norm_sub_add_norm_sub y₁ m y₀
       linarith
 
-/-- **The VMO modulus across a jump.** Let `v ≠ 0` and `δ > 0`, and let `f = y₀` at the points `y`
-of the ball `B(x₀, δ)` with `⟪v, y - x₀⟫ < 0`, and `f = y₁` at those with `⟪v, y - x₀⟫ > 0`. Then
-at every scale `r > 0` the VMO modulus of `f` is at least `‖y₁ - y₀‖ / 2ⁿ⁺¹`, with `n` the
-dimension of `E`. -/
+/-- *The VMO modulus across a jump.* Let $`v \ne 0` and $`\delta > 0`, and let $`f = y_0` at the
+points $`y` of the ball $`B(x_0, \delta)` with $`\langle v, y - x_0 \rangle < 0`, and $`f = y_1` at
+those with $`\langle v, y - x_0 \rangle > 0`. Then at every scale $`r > 0` the VMO modulus of
+{lean}`f` is at least $`\|y_1 - y_0\| / 2^{n+1}`, with $`n` the dimension of {lean}`E`. -/
 theorem ofReal_le_vmoModulus_of_jump (hv : v ≠ 0) {δ : ℝ} (hδ : 0 < δ)
     (h₀ : ∀ y ∈ ball x₀ δ, ⟪v, y - x₀⟫ < 0 → f y = y₀)
     (h₁ : ∀ y ∈ ball x₀ δ, 0 < ⟪v, y - x₀⟫ → f y = y₁) {r : ℝ} (hr : 0 < r) :
@@ -140,10 +148,10 @@ theorem ofReal_le_vmoModulus_of_jump (hv : v ≠ 0) {δ : ℝ} (hδ : 0 < δ)
     (fun y hy => h₀ y (hsub hy)) (fun y hy => h₁ y (hsub hy))).trans
     (setLAverage_enorm_sub_setAverage_le_vmoModulus f μ x₀ (min_le_left r δ))
 
-/-- **A function with a jump does not have vanishing mean oscillation.** Let `v ≠ 0` and
-`δ > 0`, and let `f = y₀` at the points `y` of the ball `B(x₀, δ)` with `⟪v, y - x₀⟫ < 0`, and
-`f = y₁` at those with `⟪v, y - x₀⟫ > 0`. If `y₀ ≠ y₁`, then `f` does not have vanishing mean
-oscillation. -/
+/-- *A function with a jump does not have vanishing mean oscillation.* Let $`v \ne 0` and
+$`\delta > 0`, and let $`f = y_0` at the points $`y` of the ball $`B(x_0, \delta)` with
+$`\langle v, y - x_0 \rangle < 0`, and $`f = y_1` at those with $`\langle v, y - x_0 \rangle > 0`.
+If $`y_0 \ne y_1`, then {lean}`f` does not have vanishing mean oscillation. -/
 theorem not_memVMO_of_jump (hv : v ≠ 0) {δ : ℝ} (hδ : 0 < δ)
     (h₀ : ∀ y ∈ ball x₀ δ, ⟪v, y - x₀⟫ < 0 → f y = y₀)
     (h₁ : ∀ y ∈ ball x₀ δ, 0 < ⟪v, y - x₀⟫ → f y = y₁) (hne : y₀ ≠ y₁) :
@@ -158,9 +166,10 @@ theorem not_memVMO_of_jump (hv : v ≠ 0) {δ : ℝ} (hδ : 0 < δ)
   exact (ENNReal.half_lt_self hc ENNReal.ofReal_ne_top).not_ge
     ((ofReal_le_vmoModulus_of_jump (μ := μ) hv hδ h₀ h₁ hr).trans hle)
 
-/-- **Step functions on the real line do not have vanishing mean oscillation.** For `y₀ ≠ y₁` and
-an additive Haar measure `μ` on `ℝ`, such as Lebesgue measure, the step function equal to `y₀` on
-`(-∞, c]` and to `y₁` on `(c, ∞)` does not have vanishing mean oscillation. -/
+/-- *Step functions on the real line do not have vanishing mean oscillation.* For $`y_0 \ne y_1` and
+an additive Haar measure {lean}`μ` on $`\mathbb{R}`, such as Lebesgue measure, the step function
+equal to {lean}`y₀` on $`(-\infty, c]` and to {lean}`y₁` on $`(c, \infty)` does not have vanishing
+mean oscillation. -/
 theorem not_memVMO_ite_lt {μ : Measure ℝ} [μ.IsAddHaarMeasure] (c : ℝ) (hne : y₀ ≠ y₁) :
     ¬ MemVMO (fun x : ℝ => if c < x then y₁ else y₀) μ := by
   refine not_memVMO_of_jump (x₀ := c) (v := 1) one_ne_zero one_pos (fun y _ hy => ?_)

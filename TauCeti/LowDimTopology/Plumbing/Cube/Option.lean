@@ -7,15 +7,18 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Generator
 public import Mathlib.Data.Finset.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting one coordinate of a plumbing cube
 
-`PlumbingCube.dropNone` projects a cube on `Option V` onto its old coordinates in `V`.
-It commutes with faces in old directions and identifies the two faces in the forgotten
-direction. Its vertices are exactly the projections of the original vertices, including
-when the forgotten direction belongs to the cube. These facts describe the cubical
-projection underlying a vertex blow-down in lattice homology.
+{forward (full := TauCeti.PlumbingCube.dropNone)}`PlumbingCube.dropNone` projects a cube on
+{forward_lean}`Option V` onto its old coordinates in $`V`. It commutes with faces in old directions
+and identifies the two faces in the forgotten direction. Its vertices are exactly the projections of
+the original vertices, including when the forgotten direction belongs to the cube. These facts
+describe the cubical projection underlying a vertex blow-down in lattice homology.
 
 The cubical conventions follow A. Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Section 3.
@@ -27,7 +30,7 @@ namespace TauCeti.PlumbingCube
 
 variable {V : Type*}
 
-/-- Forget the coordinate and direction indexed by `none`. -/
+/-- Forget the coordinate and direction indexed by {name}`none`. -/
 def dropNone (C : PlumbingCube (Option V)) : PlumbingCube V where
   base w := C.base (some w)
   directions := C.directions.eraseNone

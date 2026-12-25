@@ -12,16 +12,19 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Absolute continuity of `circleMap`
+# Absolute continuity of {name}`circleMap`
 
-The complex circle parametrization `circleMap c R` is Lipschitz (`lipschitzWith_circleMap`), hence
-absolutely continuous on every parameter interval.
+The complex circle parametrization {forward_lean}`circleMap c R` is Lipschitz
+({name}`lipschitzWith_circleMap`), hence absolutely continuous on every parameter interval.
 
-Conversely, an angle function `θ` whose values stay in an open arc of length `2π` is absolutely
-continuous as soon as the curve `circleMap c R ∘ θ` is, for `R ≠ 0`: on such an arc the angle is
-recovered from the point of the circle by a branch of the logarithm.
+Conversely, an angle function $`\theta` whose values stay in an open arc of length $`2\pi` is
+absolutely continuous as soon as the curve {forward_lean}`circleMap c R ∘ θ` is, for $`R \ne 0`: on
+such an arc the angle is recovered from the point of the circle by a branch of the logarithm.
 -/
 
 public section
@@ -31,16 +34,16 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The circle parametrization `circleMap c R` is absolutely continuous on every real parameter
-interval, for arbitrary center `c` and signed radius `R`. -/
+/-- The circle parametrization {lean}`circleMap c R` is absolutely continuous on every real
+parameter interval, for arbitrary center {lean}`c` and signed radius {lean}`R`. -/
 theorem absolutelyContinuousOnInterval_circleMap (c : ℂ) (R a b : ℝ) :
     AbsolutelyContinuousOnInterval (circleMap c R) a b :=
   (lipschitzWith_circleMap c R).lipschitzOnWith.absolutelyContinuousOnInterval
 
-/-- An angle function with values in an open arc `(θ₀ - π, θ₀ + π)` is absolutely continuous on
-`[a, b]` exactly when the circle it parametrizes is, provided the radius is nonzero. Without a
-bound on the range of `θ`, the angle could jump by multiples of `2π` without moving the point
-on the circle. -/
+/-- An angle function with values in an open arc $`(\theta_0 - \pi, \theta_0 + \pi)` is absolutely
+continuous on $`[a, b]` exactly when the circle it parametrizes is, provided the radius is nonzero.
+Without a bound on the range of {lean}`θ`, the angle could jump by multiples of $`2\pi` without
+moving the point on the circle. -/
 theorem absolutelyContinuousOnInterval_circleMap_comp_iff {c : ℂ} {R θ₀ a b : ℝ} {θ : ℝ → ℝ}
     (hR : R ≠ 0) (hθ : MapsTo θ (uIcc a b) (Ioo (θ₀ - π) (θ₀ + π))) :
     AbsolutelyContinuousOnInterval (circleMap c R ∘ θ) a b ↔

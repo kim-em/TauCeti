@@ -8,19 +8,23 @@ module
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centred second moments of bounded functions
 
-For a function `w` with values in `[0, a]` and a sub-σ-algebra `m`, the conditional expectation
-`E[w | m]` also takes values in `[0, a]`, so the centred term `w - E[w | m]` has square at most
-`a (w + E[w | m])`. Integrating over an event `B` of `m`, where `w` and `E[w | m]` have the same
-integral, bounds the second moment of the centred term on `B` by `2 a ∫_B E[w | m]`.
+For a function $`w` with values in $`[0, a]` and a sub-σ-algebra $`m`, the conditional expectation
+$`E[w \mid m]` also takes values in $`[0, a]`, so the centred term $`w - E[w \mid m]` has square at
+most $`a (w + E[w \mid m])`. Integrating over an event $`B` of $`m`, where $`w` and $`E[w \mid m]`
+have the same integral, bounds the second moment of the centred term on $`B` by
+$`2 a \int_B E[w | m]`.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.integral_sq_indicator_sub_condExp_le`: for `w` with values in `[0, a]`
-  and `B` measurable for `m`, `∫_B (w - E[w | m])² ≤ 2 a ∫_B E[w | m]`.
+* {forward}`TauCeti.MeasureTheory.integral_sq_indicator_sub_condExp_le`: for $`w` with values in
+  $`[0, a]` and $`B` measurable for $`m`, $`\int_B (w - E[w | m])^2 \le 2 a \int_B E[w | m]`.
 -/
 
 public section
@@ -33,8 +37,8 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω} {a : ℝ}
 
-/-- On an event `B`, the centred term `w - q` of two functions with values in `[0, a]` has
-square at most `a (w + q)`. -/
+/-- On an event {lean}`B`, the centred term $`w - q` of two functions with values in $`[0, a]` has
+square at most $`a(w + q)`. -/
 private lemma sq_indicator_sub_le {B : Set Ω} {w q : Ω → ℝ} {ω : Ω} (hw : w ω ∈ Set.Icc 0 a)
     (hq : q ω ∈ Set.Icc 0 a) :
     B.indicator (w - q) ω ^ 2 ≤ a * (B.indicator w ω + B.indicator q ω) := by
@@ -43,8 +47,8 @@ private lemma sq_indicator_sub_le {B : Set Ω} {w q : Ω → ℝ} {ω : Ω} (hw 
     nlinarith [hw.1, hw.2, hq.1, hq.2]
   · simp [Set.indicator_of_notMem hω]
 
-/-- On an event `B` of a sub-σ-algebra `m`, the centred term `w - E[w | m]` of a function `w` with
-values in `[0, a]` has second moment at most `2 a ∫_B E[w | m]`. -/
+/-- On an event {lean}`B` of a sub-σ-algebra {lean}`m`, the centred term $`w - E[w \mid m]` of a
+function {lean}`w` with values in $`[0, a]` has second moment at most $`2 a \int_B E[w | m]`. -/
 theorem integral_sq_indicator_sub_condExp_le [IsFiniteMeasure μ] (hm : m ≤ m₀) {w : Ω → ℝ}
     {B : Set Ω} (hB : MeasurableSet[m] B) (hw : AEStronglyMeasurable w μ)
     (hwa : ∀ᵐ ω ∂μ, w ω ∈ Set.Icc 0 a) :

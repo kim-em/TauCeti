@@ -8,25 +8,29 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Coprime
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Basic
 public import TauCeti.Topology.Circle.MatrixAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus maps fixing the meridian extend over the solid torus
 
-A homeomorphism of the boundary torus `S¹ × S¹` of the solid torus `V = D² × S¹` induced by an
-invertible integral matrix (`Matrix.GeneralLinearGroup.torusHomeomorph`) whose matrix fixes the
-meridian `(1, 0)` up to sign, `(a, b) ↦ (a ^ ε * b ^ k, b ^ δ)` with `ε, δ = ±1`, extends to `V` as
-`(z, b) ↦ (z * b ^ k, b ^ δ)`, with `z` replaced by its complex conjugate when `ε = -1`. This is
-the step of the well-definedness of Dehn filling (Rolfsen, *Knots and Links*, 9F) that concerns
-the filling solid torus.
+A homeomorphism of the boundary torus $`S^1 \times S^1` of the solid torus $`V = D^2 \times S^1`
+induced by an invertible integral matrix ({name}`Matrix.GeneralLinearGroup.torusHomeomorph`) whose
+matrix fixes the meridian $`(1, 0)` up to sign,
+$`(a, b) \mapsto (a^{\varepsilon} \cdot b^k, b^{\delta})` with $`\varepsilon, \delta = \pm1`,
+extends to $`V` as $`(z, b) \mapsto (z \cdot b^k, b^{\delta})`, with $`z` replaced by its complex
+conjugate when $`\varepsilon = -1`. This is the step of the well-definedness of Dehn filling
+(Rolfsen, _Knots and Links_, 9F) that concerns the filling solid torus.
 
 ## Main results
 
-* `TauCeti.SolidTorus.exists_homeomorph_boundaryInclusion_torusHomeomorph`: matrices fixing the
-  meridian up to sign act on the boundary torus by maps that extend over the solid torus.
+* {forward}`TauCeti.SolidTorus.exists_homeomorph_boundaryInclusion_torusHomeomorph`: matrices fixing
+  the meridian up to sign act on the boundary torus by maps that extend over the solid torus.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Section 9F (a homeomorphism
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Section 9F (a homeomorphism
   of the boundary torus preserving the meridian extends over the solid torus).
 -/
 
@@ -40,8 +44,8 @@ namespace TauCeti
 
 namespace SolidTorus
 
-/-- The homeomorphism `(z, b) ↦ (σ z * b ^ k, b ^ δ)` of the solid torus, with `σ` the identity
-for `ε = 1` and complex conjugation for `ε = -1`. -/
+/-- The homeomorphism $`(z, b) \mapsto (\sigma(z) \cdot b^k, b^\delta)` of the solid torus, with
+$`\sigma` the identity for $`\varepsilon = 1` and complex conjugation for $`\varepsilon = -1`. -/
 private def extension (ε δ : ℤˣ) (k : ℤ) : SolidTorus ≃ₜ SolidTorus :=
   (if ε = 1 then Homeomorph.refl _ else conjDisc).trans
     ((twist k).trans (Homeomorph.prodCongr (Homeomorph.refl _)
@@ -55,10 +59,10 @@ private theorem extension_boundaryInclusion (ε δ : ℤˣ) (k : ℤ) (q : Circl
     refine Prod.ext (Subtype.ext ?_) ?_ <;>
     simp [extension, ← Circle.coe_inv_eq_conj]
 
-/-- **Torus maps fixing the meridian extend over the solid torus.** If an invertible integral
-matrix `A` has `A₁₀ = 0`, so that it fixes the meridian class `(1, 0)` up to sign, the induced
-homeomorphism `(a, b) ↦ (a ^ A₀₀ * b ^ A₀₁, b ^ A₁₁)` of the boundary torus `S¹ × S¹` is the
-restriction of a homeomorphism of the solid torus `D² × S¹`. -/
+/-- *Torus maps fixing the meridian extend over the solid torus.* If an invertible integral matrix
+{lean}`A` has $`A_{10} = 0`, so that it fixes the meridian class $`(1, 0)` up to sign, the induced
+homeomorphism $`(a, b) \mapsto (a^A_{00} \cdot b^A_{01}, b^A_{11})` of the boundary torus
+$`S^1 \times S^1` is the restriction of a homeomorphism of the solid torus $`D^2 \times S^1`. -/
 theorem exists_homeomorph_boundaryInclusion_torusHomeomorph (A : GL (Fin 2) ℤ) (hA : A 1 0 = 0) :
     ∃ ψ : SolidTorus ≃ₜ SolidTorus,
       ∀ q, ψ (boundaryInclusion q) = boundaryInclusion (A.torusHomeomorph q) := by

@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing with a real square-integrable function
 
-A real datum `f ∈ L²(ν)` and a continuous linear map `T : W → L²(ν)` give the bounded functional
-`v ↦ ∫ f · T v dν` on `W`. This is how data enter the weak form of a boundary value problem: an
-interior datum is paired through the value map of a Sobolev space, and a boundary datum through a
-trace.
+A real datum $`f \in L^2(\nu)` and a continuous linear map $`T : W \to L^2(\nu)` give the bounded
+functional $`v \mapsto \int f \cdot T(v) \, d\nu` on $`W`. This is how data enter the weak form of a
+boundary value problem: an interior datum is paired through the value map of a Sobolev space, and a
+boundary datum through a trace.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.pairingL`: the functional `v ↦ ∫ f · T v dν`, with its evaluation
-  `MeasureTheory.Lp.pairingL_apply` and the bound `MeasureTheory.Lp.norm_pairingL_le` by
-  `‖f‖ ‖T‖`.
+* {forward}`MeasureTheory.Lp.pairingL`: the functional $`v \mapsto \int f \cdot T(v) \, d\nu`, with
+  its evaluation {forward}`MeasureTheory.Lp.pairingL_apply` and the bound
+  {forward}`MeasureTheory.Lp.norm_pairingL_le` by $`\|f\| \|T\|`.
 -/
 
 public section
@@ -33,12 +36,15 @@ namespace MeasureTheory.Lp
 variable {X W : Type*} [MeasurableSpace X] {ν : Measure X} [SeminormedAddCommGroup W]
   [NormedSpace ℝ W]
 
-/-- The pairing `v ↦ ∫ f · T v dν` of a space `W` with a real datum `f ∈ L²(ν)`, through a
-continuous linear map `T : W → L²(ν)`: the `L²` inner product with `f` composed with `T`. -/
+/-- The pairing $`v \mapsto \int f \cdot T(v) \, d\nu` of a space {lean}`W` with a real datum
+$`f \in L^2(\nu)`, through a continuous linear map $`T : W \to L^2(\nu)`: the $`L^2` inner product
+with {lean}`f` composed with {lean}`T`. -/
 def pairingL (f : Lp ℝ 2 ν) (T : W →L[ℝ] Lp ℝ 2 ν) : StrongDual ℝ W :=
   (innerSL ℝ f).comp T
 
-/-- The pairing of `W` with `f ∈ L²(ν)` through `T` evaluates to `∫ f · T v dν`. -/
+/-- The pairing of {lean}`W` with $`f \in L^2(\nu)` through {lean}`T` evaluates to
+$`\int f \cdot T(v) \, d\nu`.
+-/
 @[simp]
 theorem pairingL_apply (f : Lp ℝ 2 ν) (T : W →L[ℝ] Lp ℝ 2 ν) (v : W) :
     pairingL f T v = ∫ x, f x * T v x ∂ν := by
@@ -46,7 +52,8 @@ theorem pairingL_apply (f : Lp ℝ 2 ν) (T : W →L[ℝ] Lp ℝ 2 ν) (v : W) :
     RCLike.inner_apply, conj_trivial]
   exact integral_congr_ae (ae_of_all _ fun _ => mul_comm _ _)
 
-/-- The pairing of `W` with `f ∈ L²(ν)` through `T` has norm at most `‖f‖ ‖T‖`. -/
+/-- The pairing of {lean}`W` with $`f \in L^2(\nu)` through {lean}`T` has norm at most
+$`\|f\| \|T\|`. -/
 theorem norm_pairingL_le (f : Lp ℝ 2 ν) (T : W →L[ℝ] Lp ℝ 2 ν) :
     ‖pairingL f T‖ ≤ ‖f‖ * ‖T‖ :=
   ((innerSL ℝ f).opNorm_comp_le T).trans_eq (by rw [innerSL_apply_norm])

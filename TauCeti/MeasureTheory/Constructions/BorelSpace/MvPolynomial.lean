@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import TauCeti.Topology.Algebra.MvPolynomial.SignSets
 
+set_option doc.verso true
+
 /-!
 # Measurability of the sign sets and zero sets of multivariate polynomials
 
-When open sets of `σ → R` are measurable, the sign sets `MvPolynomial.posSet f` and
-`MvPolynomial.negSet f` of a multivariate polynomial `f` are measurable, being open, and so is
-its zero set `MvPolynomial.zeroSet f`, being closed.
+When open sets of $`\sigma \to R` are measurable, the sign sets {name}`MvPolynomial.posSet` of $`f`
+and $`\operatorname{negSet}(f)` of a multivariate polynomial $`f` are measurable, being open, and so
+is its zero set {name}`MvPolynomial.zeroSet` of $`f`, being closed.
 -/
 
 public section

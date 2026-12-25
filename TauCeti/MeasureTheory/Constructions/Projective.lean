@@ -8,13 +8,15 @@ module
 public import Mathlib.MeasureTheory.Constructions.Projective
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 
+set_option doc.verso true
+
 /-!
 # Reindexing projective measure families
 
 Pull back finite-dimensional laws along an embedding of coordinate labels, for dependent
 measurable fibers. Projectivity and finiteness are preserved. The projective-limit
 characterization states the marginals on the original labels, so that native
-`MeasureTheory.IsProjectiveLimit.unique` applies to the reindexed family.
+{name}`MeasureTheory.IsProjectiveLimit.unique` applies to the reindexed family.
 -/
 
 public section
@@ -147,7 +149,7 @@ variable {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 marginals on finite sets contained in the subtype agree with the original family.
 
 The explicit subtype embedding keeps dependent measurable-space instances reducible, so
-`MeasureTheory.IsProjectiveLimit.unique` can infer finiteness of the reindexed laws. -/
+{name}`MeasureTheory.IsProjectiveLimit.unique` can infer finiteness of the reindexed laws. -/
 theorem isProjectiveLimit_reindexFamily_iff (S : Set ι)
     (P : ∀ I : Finset ι, Measure (∀ i : I, X i)) (μ : Measure (∀ i : S, X i)) :
     IsProjectiveLimit μ ((⟨Subtype.val, Subtype.val_injective⟩ : S ↪ ι).reindexFamily P) ↔

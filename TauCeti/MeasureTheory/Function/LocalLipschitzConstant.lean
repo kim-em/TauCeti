@@ -7,19 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import TauCeti.Topology.EMetricSpace.LocalLipschitzConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the local Lipschitz constant
 
-The local Lipschitz constant `TauCeti.localLipschitzConstant f` of a continuous map `f` is a
-countable infimum of lower semicontinuous functions, hence a Borel function. This is what makes
-integrals such as `∫ |D u|² dm`, which enter the Cheeger energy of a metric-measure space, additive
-in the integrand.
+The local Lipschitz constant {name}`TauCeti.localLipschitzConstant` $`f` of a continuous map
+$`f` is a countable infimum of lower semicontinuous functions, hence a Borel function. This is what
+makes integrals such as $`\int |D u|^2 \, dm`, which enter the Cheeger energy of a metric-measure
+space, additive in the integrand.
 
 ## Main results
 
-* `Continuous.measurable_localLipschitzConstant`: the local Lipschitz constant of a continuous map
-  is Borel.
+* {forward}`Continuous.measurable_localLipschitzConstant`: the local Lipschitz constant of a
+  continuous map is Borel.
 -/
 
 public section

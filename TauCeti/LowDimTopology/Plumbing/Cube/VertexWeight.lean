@@ -7,39 +7,45 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Weight.Basic
 public import TauCeti.LowDimTopology.Plumbing.Weight.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate weight of a plumbing-lattice cube vertex
 
-Némethi's lattice-homology cube weight `characteristicCubeWeight k x S` is the maximum of the
-point weights `χ_k` over the `2 ^ |S|` vertices `cubeVertex x T`, `T ⊆ S`, of the cube with base
-point `x` and directions `S` (`Cube/Weight/Basic`). Computing such a cube weight on a concrete
-plumbing needs the value of `χ_k` at each vertex.
+Némethi's lattice-homology cube weight $`\operatorname{characteristicCubeWeight}(k, x, S)` is the
+maximum of the point weights $`\chi_k` over the $`2^{|S|}` vertices
+$`\operatorname{cubeVertex}(x, T)`, $`T \subseteq S`, of the cube with base point $`x` and
+directions $`S` ({module}`TauCeti.LowDimTopology.Plumbing.Cube.Weight.Basic`). Computing such a cube
+weight on a concrete plumbing needs the value of $`\chi_k` at each vertex.
 
 This file gives a closed form for that vertex weight. Writing the vertex
-`cubeVertex x S = x + ∑ v ∈ S, E_v` as a lattice step off the base point and feeding it through
-the polarization identity `characteristicWeight_add` (`Weight/Polarization`) expresses the vertex
-weight through the base weight, the weight of the pure sphere sum `∑ v ∈ S, E_v`, and the linear
-pairings of the base point against the moving spheres:
+$`\operatorname{cubeVertex}(x, S) = x + \sum_{v \in S} E_v` as a lattice step off the base point and
+feeding it through the polarization identity
+{name (full := TauCeti.PlumbingGraph.characteristicWeight_add)}`characteristicWeight_add`
+({module}`TauCeti.LowDimTopology.Plumbing.Weight.Polarization`) expresses the vertex weight through
+the base weight, the weight of the pure sphere sum $`\sum_{v \in S} E_v`, and the linear pairings of
+the base point against the moving spheres:
 
-`χ_k(cubeVertex x S) = χ_k(x) + χ_k(∑ v ∈ S, E_v) - ∑ v ∈ S, ⟨x, E_v⟩`.
+$`\chi_k(\operatorname{cubeVertex}(x, S)) = \chi_k(x) + \chi_k\left(\sum_{v \in S} E_v\right) - \sum_{v \in S} \langle x, E_v \rangle`.
 
-At the level of the (always integer) weight numerator `⟨k, ·⟩ + · · ·` there is no division to
-discharge, so the numerator admits a fully explicit coordinate formula in the intersection-matrix
-entries,
+At the level of the (always integer) weight numerator $`\langle k, \cdot\rangle + \cdot \cdot \cdot`
+there is no division to discharge, so the numerator admits a fully explicit coordinate formula in
+the intersection-matrix entries,
 
-`num_k(cubeVertex x S) = num_k(x) + ∑ v ∈ S, k v + ∑ v ∈ S, ∑ w ∈ S, A v w
-    + 2 ∑ v ∈ S, ∑ i, x i * A i v`,
+$`\operatorname{num}_k(\operatorname{cubeVertex}(x, S)) = \operatorname{num}_k(x) + \sum_{v \in S} k(v) + \sum_{v \in S} \sum_{w \in S} A(v, w) + 2 \sum_{v \in S} \sum_{i} x(i) \cdot A(i, v)`,
 
-which is exactly what a `decide`/`norm_num` computation of a concrete cube weight evaluates. The
-`A₂` plumbing top vertex `E₀ + E₁` of the origin `2`-cube is checked against it.
+which is exactly what a {name}`decide`/{name}`norm_num` computation of a concrete cube weight
+evaluates. The $`A_2` plumbing top vertex $`E_0 + E_1` of the origin $`2`-cube is checked against
+it.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicWeight_cubeVertex`: the cube-vertex weight through the base
-  weight, the sphere-sum weight, and the base pairings.
-* `TauCeti.PlumbingGraph.characteristicWeightNumerator_cubeVertex`: the fully explicit coordinate
-  formula for the cube-vertex weight numerator.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_cubeVertex`: the cube-vertex weight through
+  the base weight, the sphere-sum weight, and the base pairings.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeightNumerator_cubeVertex`: the fully explicit
+  coordinate formula for the cube-vertex weight numerator.
 
 ## References
 
@@ -65,11 +71,11 @@ private theorem sum_mul_sum_single (k : V → ℤ) (S : Finset V) :
   simp_rw [h, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_mem, Finset.univ_inter]
 
-/-- **The cube-vertex weight numerator in coordinates.** The weight numerator at the vertex
-`cubeVertex x S = x + ∑ v ∈ S, E_v` of a plumbing cube is the base numerator, plus the covector
-coordinates in the chosen directions, plus the intersection double sum of those directions, plus
-twice the pairings of the base point against them. As the numerator carries no division, this is
-the formula a concrete cube-weight computation evaluates. -/
+/-- *The cube-vertex weight numerator in coordinates.* The weight numerator at the vertex
+$`\operatorname{cubeVertex}(x, S) = x + \sum_{v \in S} E_v` of a plumbing cube is the base
+numerator, plus the covector coordinates in the chosen directions, plus the intersection double sum
+of those directions, plus twice the pairings of the base point against them. As the numerator
+carries no division, this is the formula a concrete cube-weight computation evaluates. -/
 theorem characteristicWeightNumerator_cubeVertex (k x : V → ℤ) (S : Finset V) :
     P.characteristicWeightNumerator k (cubeVertex x S) =
       P.characteristicWeightNumerator k x + (∑ v ∈ S, k v) +
@@ -83,10 +89,10 @@ theorem characteristicWeightNumerator_cubeVertex (k x : V → ℤ) (S : Finset V
     P.intersectionForm_sum_single_right x S]
   ring
 
-/-- **The cube-vertex weight through the base point.** The weight at the vertex
-`cubeVertex x S = x + ∑ v ∈ S, E_v` splits, by the polarization identity, into the base weight, the
-weight of the pure sphere sum `∑ v ∈ S, E_v`, and the linear pairings of the base point against the
-moving spheres. -/
+/-- *The cube-vertex weight through the base point.* The weight at the vertex
+$`\operatorname{cubeVertex}(x, S) = x + \sum_{v \in S} E_v` splits, by the polarization identity,
+into the base weight, the weight of the pure sphere sum $`\sum_{v \in S} E_v`, and the linear
+pairings of the base point against the moving spheres. -/
 theorem characteristicWeight_cubeVertex (k : P.characteristicVectors) (x : V → ℤ) (S : Finset V) :
     P.characteristicWeight k (cubeVertex x S) =
       P.characteristicWeight k x + P.characteristicWeight k (∑ v ∈ S, Pi.single v 1) -

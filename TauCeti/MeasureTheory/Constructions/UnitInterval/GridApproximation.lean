@@ -10,44 +10,50 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import TauCeti.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Topology.MetricSpace.Kuratowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grid step approximation on the unit square
 
-Cutting `[0, 1]` into `n` equal cells, as `TauCeti.unitInterval.cellFin n` does, cuts the unit
-square `I × I` into `n²` grid cells. A *grid step function* is a function of the pair of cell
-indices `(cellFin n x, cellFin n y)`. This file proves that grid step functions are dense in
-`Lᵖ (I × I)` for every finite exponent, both for functions with values in a seminormed group and,
-in the metric form of an `Lᵖ` discrepancy `‖(x, y) ↦ edist (κ (x, y)) (ω (i, j))‖_p`, for
-functions with values in an arbitrary pseudometric space.
+Cutting $`[0, 1]` into $`n` equal cells, as {name}`TauCeti.unitInterval.cellFin` applied to $`n`
+does, cuts the unit square $`I \times I` into $`n^2` grid cells. A _grid step function_ is a
+function of the pair of cell indices
+$`(\operatorname{cellFin}(n, x), \operatorname{cellFin}(n, y))`. This file proves that grid step
+functions are dense in $`L^p (I \times I)` for every finite exponent, both for functions with values
+in a seminormed group and, in the metric form of an $`L^p` discrepancy
+$`\|(x, y) \mapsto \operatorname{edist}(\kappa(x, y), \omega(i, j))\|_p`, for functions with values
+in an arbitrary pseudometric space.
 
-The metric form is what reads a measured kernel `κ : I × I → Z` as a limit of kernels on `n`
-equally weighted points: the grid values are taken from any prescribed dense subset of `Z`, so
-over a separable target they range over a countable set.
+The metric form is what reads a measured kernel $`\kappa : I \times I \to Z` as a limit of kernels
+on $`n` equally weighted points: the grid values are taken from any prescribed dense subset of $`Z`,
+so over a separable target they range over a countable set.
 
-In a real normed space, the proof approximates by a bounded continuous function and evaluates it
-at one point of each cell; uniform continuity on the compact square controls the error. The metric
-statement embeds `Z` isometrically in the Banach space `Z →ᵇ ℝ` by the Fréchet–Kuratowski
-embedding `TauCeti.kuratowskiEmbedding`, approximates there, and returns to `Z` by choosing, for
-each grid value, a nearly closest point of the embedded copy of `Z` and then a nearby point of the
-dense subset. Neither separability nor completeness of `Z` is assumed. The statement for a
-seminormed group is the metric one with basepoint `0`.
+In a real normed space, the proof approximates by a bounded continuous function and evaluates it at
+one point of each cell; uniform continuity on the compact square controls the error. The metric
+statement embeds $`Z` isometrically in the Banach space of bounded continuous functions
+$`Z \to \mathbb{R}` by the Fréchet–Kuratowski embedding {name}`TauCeti.kuratowskiEmbedding`,
+approximates there, and returns to $`Z` by choosing, for each grid value, a nearly closest point of
+the embedded copy of $`Z` and then a nearby point of the dense subset. Neither separability nor
+completeness of $`Z` is assumed. The statement for a seminormed group is the metric one with
+basepoint $`0`.
 
 ## Main statements
 
-* `TauCeti.unitInterval.exists_dist_comp_prodMap_cellFin_lt`: a continuous function on the unit
-  square is uniformly approximated by grid step functions.
-* `TauCeti.unitInterval.exists_eLpNorm_edist_comp_prodMap_cellFin_lt`: for `p ≠ ∞`, every almost
-  everywhere strongly measurable `κ : I × I → Z` into a pseudometric space, with finite `p`-th
-  moment about a point, is `ε`-close in the `Lᵖ` discrepancy to a grid step function with values
-  in a given dense set.
-* `TauCeti.unitInterval.exists_eLpNorm_sub_comp_prodMap_cellFin_lt`: for `p ≠ ∞`, every
-  `f ∈ Lᵖ (I × I; E)` with values in a seminormed group is `ε`-close in `Lᵖ` to a grid step
-  function.
+* {forward}`TauCeti.unitInterval.exists_dist_comp_prodMap_cellFin_lt`: a continuous function on the
+  unit square is uniformly approximated by grid step functions.
+* {forward}`TauCeti.unitInterval.exists_eLpNorm_edist_comp_prodMap_cellFin_lt`: for $`p \ne \infty`,
+  every almost everywhere strongly measurable $`\kappa : I \times I \to Z` into a pseudometric
+  space, with finite $`p`-th moment about a point, is $`\varepsilon`-close in the $`L^p` discrepancy
+  to a grid step function with values in a given dense set.
+* {forward}`TauCeti.unitInterval.exists_eLpNorm_sub_comp_prodMap_cellFin_lt`: for $`p \ne \infty`,
+  every $`f \in L^p(I \times I; E)` with values in a seminormed group is $`\varepsilon`-close in
+  $`L^p` to a grid step function.
 
 ## References
 
-* C. Kuratowski, *Quelques problèmes concernant les espaces métriques non-séparables*, Fund. Math.
+* C. Kuratowski, _Quelques problèmes concernant les espaces métriques non-séparables_, Fund. Math.
   25 (1935), for the isometric embedding in a space of bounded functions.
 -/
 
@@ -64,15 +70,17 @@ namespace unitInterval
 
 variable {p : ℝ≥0∞}
 
-/-- A grid step function `(x, y) ↦ G (cellFin n x, cellFin n y)` is strongly measurable. -/
+/-- A grid step function
+$`(x, y) \mapsto G(\operatorname{cellFin}(n, x), \operatorname{cellFin}(n, y))` is strongly
+measurable. -/
 theorem stronglyMeasurable_comp_prodMap_cellFin {β : Type*} [TopologicalSpace β] (n : ℕ) [NeZero n]
     (G : Fin n × Fin n → β) :
     StronglyMeasurable fun q : I × I ↦ G (cellFin n q.1, cellFin n q.2) :=
   StronglyMeasurable.of_discrete.comp_measurable
     ((measurable_cellFin.comp measurable_fst).prodMk (measurable_cellFin.comp measurable_snd))
 
-/-- A continuous function on the unit square is uniformly within any positive `r` of a grid step
-function. -/
+/-- A continuous function on the unit square is uniformly within any positive {lean}`r` of a grid
+step function. -/
 theorem exists_dist_comp_prodMap_cellFin_lt {E : Type*} [PseudoMetricSpace E] (F : I × I → E)
     (hF : Continuous F) {r : ℝ} (hr : 0 < r) :
     ∃ (n : ℕ) (_ : NeZero n) (G : Fin n × Fin n → E),
@@ -90,8 +98,8 @@ theorem exists_dist_comp_prodMap_cellFin_lt {E : Type*} [PseudoMetricSpace E] (F
   rw [Prod.dist_eq, max_lt_iff]
   exact ⟨hc q.1, hc q.2⟩
 
-/-- Grid step approximation in `Lᵖ` for a real normed space; the general seminormed statement
-`exists_eLpNorm_sub_comp_prodMap_cellFin_lt` is derived from the metric one below. -/
+/-- Grid step approximation in $`L^p` for a real normed space; the general seminormed statement
+{forward}`exists_eLpNorm_sub_comp_prodMap_cellFin_lt` is derived from the metric one below. -/
 private theorem exists_eLpNorm_sub_comp_prodMap_cellFin_lt_of_normedSpace {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (hp : p ≠ ∞) {f : I × I → E} (hf : MemLp f p)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -116,12 +124,12 @@ private theorem exists_eLpNorm_sub_comp_prodMap_cellFin_lt_of_normedSpace {E : T
           (ae_of_all _ fun q ↦ by rw [← dist_eq_norm]; exact (hG q).le)
     _ ≤ η := by simpa using hrη.le
 
-/-- **Grid step approximation of metric-valued kernels.** Let `κ : I × I → Z` be almost everywhere
-strongly measurable with values in a pseudometric space, with finite `p`-th moment
-`‖(x, y) ↦ edist (κ (x, y)) z₀‖_p < ∞` about some point `z₀`, for a finite exponent `p`. Then for
-every dense set `D ⊆ Z` and every positive `ε` there is a grid step function with values in `D`
-whose `Lᵖ` discrepancy from `κ` is less than `ε`. The target `Z` need not be separable or
-complete. -/
+/-- *Grid step approximation of metric-valued kernels.* Let $`\kappa : I \times I \to Z` be almost
+everywhere strongly measurable with values in a pseudometric space, with finite {lean}`p`-th moment
+$`\|(x, y) \mapsto \operatorname{edist}(\kappa(x, y), z_0)\|_p < \infty` about some point
+{lean}`z₀`, for a finite exponent {lean}`p`. Then for every dense set $`D \subseteq Z` and every
+positive {lean}`ε` there is a grid step function with values in {lean}`D` whose $`L^p` discrepancy
+from {lean}`κ` is less than {lean}`ε`. The target {lean}`Z` need not be separable or complete. -/
 theorem exists_eLpNorm_edist_comp_prodMap_cellFin_lt {Z : Type*} [PseudoMetricSpace Z]
     (hp : p ≠ ∞) {κ : I × I → Z} (hκ : AEStronglyMeasurable κ volume) {z₀ : Z}
     (hz₀ : MemLp (fun q ↦ edist (κ q) z₀) p volume) {D : Set Z} (hD : Dense D) {ε : ℝ≥0∞}
@@ -169,9 +177,10 @@ theorem exists_eLpNorm_edist_comp_prodMap_cellFin_lt {Z : Type*} [PseudoMetricSp
             (ae_of_all _ fun _ ↦ (Real.norm_of_nonneg hr.le).le)
       _ ≤ η := by simpa using hrη.le
 
-/-- **Grid step functions are dense in `Lᵖ` of the unit square.** For a finite exponent `p`, every
-`f ∈ Lᵖ (I × I; E)` with values in a seminormed group is within any positive `ε` in `Lᵖ` of a grid
-step function `(x, y) ↦ G (cellFin n x, cellFin n y)`. -/
+/-- *Grid step functions are dense in $`L^p` of the unit square.* For a finite exponent {lean}`p`,
+every $`f \in L^p(I \times I; E)` with values in a seminormed group is within any positive {lean}`ε`
+in $`L^p` of a grid step function
+$`(x, y) \mapsto G(\operatorname{cellFin}(n, x), \operatorname{cellFin}(n, y))`. -/
 theorem exists_eLpNorm_sub_comp_prodMap_cellFin_lt {E : Type*} [SeminormedAddCommGroup E]
     (hp : p ≠ ∞) {f : I × I → E} (hf : MemLp f p) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ (n : ℕ) (_ : NeZero n) (G : Fin n × Fin n → E),

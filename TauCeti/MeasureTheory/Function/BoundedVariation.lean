@@ -9,6 +9,8 @@ public import TauCeti.Topology.EMetricSpace.BoundedVariation
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
+set_option doc.verso true
+
 /-!
 # Measurability of path variation
 

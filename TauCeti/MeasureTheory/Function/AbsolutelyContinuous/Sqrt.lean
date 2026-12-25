@@ -14,6 +14,8 @@ import TauCeti.Analysis.Calculus.Deriv.CountableLevels
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
+set_option doc.verso true
+
 /-!
 # The square root of a nonnegative absolutely continuous function
 
@@ -22,8 +24,8 @@ function, provided the quotient is integrable. This is the step that allows a de
 finite Fisher information to vanish in the theory of location models.
 
 We regularize by adding a positive constant under the radical. The exceptional level at
-zero is harmless by `Set.Countable.ae_deriv_eq_zero_on_preimage`. See Bickel, Klaassen,
-Ritov and Wellner, *Efficient and Adaptive Estimation for Semiparametric Models*,
+zero is harmless by {name}`Set.Countable.ae_deriv_eq_zero_on_preimage`. See Bickel, Klaassen,
+Ritov and Wellner, _Efficient and Adaptive Estimation for Semiparametric Models_,
 Appendix A.5, Corollary 1 (p. 460).
 -/
 
@@ -35,8 +37,8 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {a b : ℝ} {f g : ℝ → ℝ}
 
-/-- The fundamental theorem of calculus for `√(f + ε)` when `f` is nonnegative and absolutely
-continuous with a.e. derivative `g` and `ε` is positive. -/
+/-- The fundamental theorem of calculus for $`\sqrt{f + \varepsilon}` when {lean}`f` is nonnegative
+and absolutely continuous with a.e. derivative {lean}`g` and {lean}`ε` is positive. -/
 theorem integral_div_two_mul_sqrt_add (hf : AbsolutelyContinuousOnInterval f a b)
     (h₀ : ∀ x ∈ uIcc a b, 0 ≤ f x) (hg : ∀ᵐ x, x ∈ uIoc a b → HasDerivAt f (g x) x)
     {ε : ℝ} (hε : 0 < ε) :
@@ -50,9 +52,9 @@ theorem integral_div_two_mul_sqrt_add (hf : AbsolutelyContinuousOnInterval f a b
   exact ((hx hmem).add_const ε).sqrt
     (add_pos_of_nonneg_of_pos (h₀ x (uIoc_subset_uIcc hmem)) hε).ne'
 
-/-- The fundamental theorem of calculus for the square root of a nonnegative absolutely
-continuous function with a.e. derivative `g`. The integrand is taken to be zero where `f`
-vanishes. -/
+/-- The fundamental theorem of calculus for the square root of a nonnegative absolutely continuous
+function with a.e. derivative {lean}`g`. The integrand is taken to be zero where {lean}`f` vanishes.
+-/
 theorem integral_div_two_mul_sqrt_eq_sub (hf : AbsolutelyContinuousOnInterval f a b)
     (h₀ : ∀ x ∈ uIcc a b, 0 ≤ f x) (hg : ∀ᵐ x, x ∈ uIoc a b → HasDerivAt f (g x) x)
     (hint : IntervalIntegrable (fun x ↦ g x / (2 * √(f x))) volume a b) :
@@ -95,9 +97,9 @@ theorem integral_div_two_mul_sqrt_eq_sub (hf : AbsolutelyContinuousOnInterval f 
 
 end AbsolutelyContinuousOnInterval
 
-/-- If a nonnegative primitive `f` of `g` has finite Fisher integral `∫ g² / f`, then `√f`
-is a primitive of the square-integrable function `g / (2 √f)`, including on intervals
-containing zeros of `f`. -/
+/-- If a nonnegative primitive {lean}`f` of {lean}`g` has finite Fisher integral $`\int g^2 / f`,
+then $`\sqrt{f}` is a primitive of the square-integrable function $`g / (2 \sqrt{f})`, including on
+intervals containing zeros of {lean}`f`. -/
 theorem TauCeti.memLp_div_two_mul_sqrt_and_integral_eq_sub {f g : ℝ → ℝ}
     (h₀ : ∀ x, 0 ≤ f x) (hg : ∀ a b, IntervalIntegrable g volume a b)
     (hf : ∀ x, f x = f 0 + ∫ y in (0 : ℝ)..x, g y)

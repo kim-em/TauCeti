@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Function.DecreasingRearrangement
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel
 
+set_option doc.verso true
+
 /-!
 # Transport on bands of the decreasing rearrangement
 
@@ -19,11 +21,11 @@ gives a comparison between the function and its transported rearrangement on tha
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Lemma 4.2.
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, the matching of bands in
-  `GM.thesis_lemma_4_2` (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Measure/Lemma42.lean>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the matching of bands in the source's lemma
+  formalizing Lemma 4.2 (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Measure/Lemma42.lean`
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace MeasureTheory.Measure
 variable {α : Type*} [MeasurableSpace α] (μ : Measure α) {f : α → ℝ≥0∞}
 variable {a b : ℝ≥0∞}
 
-/-- Corresponding bands have the same mass on the positive interval up to `μ univ`. -/
+/-- Corresponding bands have the same mass on the positive interval up to {lean}`μ univ`. -/
 theorem volume_restrict_Ioi_inter_setOf_decreasingRearrangement_mem_Ioc (hf : AEMeasurable f μ)
     (hb : μ {x | b < f x} ≠ ∞) :
     (volume.restrict (Ioi 0 ∩ {t | ENNReal.ofReal t < μ univ}))
@@ -52,8 +54,8 @@ theorem volume_restrict_Ioi_inter_setOf_decreasingRearrangement_mem_Ioc (hf : AE
     (nullMeasurableSet_lt aemeasurable_const hf) hb
 
 /-- On a positive finite band, a measure-preserving isomorphism to the corresponding
-rearrangement band in the positive interval of length `μ univ` gives a comparison
-whenever `b ≤ c * a`. -/
+rearrangement band in the positive interval of length {lean}`μ univ` gives a comparison
+whenever $`b \le c \cdot a`. -/
 theorem exists_mod0MeasureIso_decreasingRearrangement_band
     [StandardBorelSpace α] [NullSingletonClass μ] (hf : AEMeasurable f μ)
     (hb : μ {x | b < f x} ≠ ∞)

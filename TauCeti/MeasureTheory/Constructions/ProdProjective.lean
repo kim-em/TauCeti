@@ -8,23 +8,29 @@ module
 public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A product law is determined by finite-dimensional marginals in its path coordinate
 
-A finite measure on `γ × (∀ i, β i)` is determined by its images under `Prod.map id F.restrict`,
-as `F` ranges over the finite sets of coordinates. The sets `s ×ˢ cylinder F S`, with `s`
-measurable in `γ` and `cylinder F S` a measurable cylinder of the path space `∀ i, β i`, form a
-π-system generating the product σ-algebra, and the measure of `s ×ˢ cylinder F S` is read off from
-the image under `Prod.map id F.restrict`.
+A finite measure on $`\gamma \times \prod_{i} \beta(i)` is determined by its images under the map
+{name}`Prod.map` {name}`id` ({name}`Finset.restrict` to $`F`), as $`F` ranges over the finite sets
+of coordinates. The sets {forward_lean}`s ×ˢ MeasureTheory.cylinder F S`, with $`s` measurable in
+$`\gamma` and $`\operatorname{cylinder}(F, S)` a measurable cylinder of the path space
+$`\prod_{i} \beta(i)`, form a π-system generating the product σ-algebra, and the measure of
+{forward_lean}`s ×ˢ MeasureTheory.cylinder F S` is read off from the image under the map
+{name}`Prod.map` {name}`id` ({name}`Finset.restrict` to $`F`).
 
 This is the shape in which a coding of an infinite family of random variables, jointly with a fixed
 observation, is assembled from the codings of its finite subfamilies.
 
 ## Main result
 
-* `TauCeti.MeasureTheory.Measure.ext_prod_pi_of_forall_finset_map_restrict_eq` — a finite measure
-  on `γ × (∀ i, β i)` equals any measure with the same image under every `Prod.map id F.restrict`.
+* {forward}`TauCeti.MeasureTheory.Measure.ext_prod_pi_of_forall_finset_map_restrict_eq` — a finite
+  measure on $`\gamma \times \prod_{i} \beta(i)` equals any measure with the same image under every
+  the map {name}`Prod.map` {name}`id` ({name}`Finset.restrict` to $`F`).
 -/
 
 public section
@@ -35,9 +41,10 @@ namespace TauCeti.MeasureTheory.Measure
 
 variable {γ ι : Type*} {β : ι → Type*} [MeasurableSpace γ] [∀ i, MeasurableSpace (β i)]
 
-/-- **Finite-dimensional marginals in the path coordinate determine a finite product law.** A
-finite measure `μ` on `γ × (∀ i, β i)` equals a measure `ν` as soon as, for every finite set `F` of
-coordinates, their images under `Prod.map id F.restrict` agree. -/
+/-- *Finite-dimensional marginals in the path coordinate determine a finite product law.* A finite
+measure {lean}`μ` on {lean}`γ × (∀ i, β i)` equals a measure {lean}`ν` as soon as, for every finite
+set $`F` of coordinates, their images under
+{lean}`fun F : Finset ι => (Prod.map id F.restrict : γ × (∀ i, β i) → γ × (∀ i : F, β i))` agree. -/
 theorem ext_prod_pi_of_forall_finset_map_restrict_eq {μ ν : Measure (γ × (∀ i, β i))}
     [IsFiniteMeasure μ]
     (h : ∀ F : Finset ι, μ.map (Prod.map id F.restrict) = ν.map (Prod.map id F.restrict)) :

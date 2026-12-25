@@ -9,19 +9,22 @@ public import TauCeti.MeasureTheory.Function.L0.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded integral pseudometric and convergence in measure
 
-The pseudometric on `TauCeti.L0 E μ` induces exactly native convergence in measure, and its
-Cauchy families are exactly the families that are Cauchy in measure. The two
-quantitative estimates retain the total mass of an arbitrary finite measure; no probability
-normalization is imposed. Almost-everywhere sequential convergence implies convergence in `L0`,
-and every sequence converging in `L0` admits an almost-everywhere convergent subsequence. The
-inclusion `TauCeti.L0.ofLp` preserves the native almost-everywhere class without requiring
-measure finiteness. On finite measure spaces, `TauCeti.L0.continuous_ofLp` proves its continuity
-for every `1 ≤ p`, including infinity. Continuous unary and binary transformations lift to
-continuous maps on `L0`, and the constant-function inclusion is continuous.
+The pseudometric on {name}`TauCeti.L0` induces exactly native convergence in measure, and its Cauchy
+families are exactly the families that are Cauchy in measure. The two quantitative estimates retain
+the total mass of an arbitrary finite measure; no probability normalization is imposed.
+Almost-everywhere sequential convergence implies convergence in $`L_0`, and every sequence
+converging in $`L_0` admits an almost-everywhere convergent subsequence. The inclusion
+{forward}`TauCeti.L0.ofLp` preserves the native almost-everywhere class without requiring measure
+finiteness. On finite measure spaces, {forward}`TauCeti.L0.continuous_ofLp` proves its continuity
+for every $`1 \le p`, including infinity. Continuous unary and binary transformations lift to
+continuous maps on $`L_0`, and the constant-function inclusion is continuous.
 -/
 
 public section
@@ -39,29 +42,30 @@ section Lp
 
 variable [NormedAddCommGroup E]
 
-/-- The natural inclusion of an `Lp` space into random variables. It preserves
+/-- The natural inclusion of an {name}`Lp` space into random variables. It preserves
 the underlying almost-everywhere class and does not require finiteness of the measure. -/
 def ofLp {p : ℝ≥0∞} (f : Lp E p μ) : L0 E μ := ⟨f⟩
 
-/-- The `Lp` inclusion preserves the native almost-everywhere equivalence class. -/
+/-- The {name}`Lp` inclusion preserves the native almost-everywhere equivalence class. -/
 @[simp]
 theorem toAEEqFun_ofLp {p : ℝ≥0∞} (f : Lp E p μ) :
     (ofLp f).toAEEqFun = (f : Ω →ₘ[μ] E) := (rfl)
 
-/-- The `Lp` inclusion uses the same representative as the native `Lp` carrier. -/
+/-- The {name}`Lp` inclusion uses the same representative as the native {name}`Lp` carrier. -/
 theorem coeFn_ofLp {p : ℝ≥0∞} (f : Lp E p μ) : (ofLp f : Ω → E) = f := (rfl)
 
-/-- The native `Lp` inclusion is injective. -/
+/-- The native {name}`Lp` inclusion is injective. -/
 theorem ofLp_injective {p : ℝ≥0∞} : Function.Injective (ofLp : Lp E p μ → L0 E μ) := by
   intro f g h
   exact Subtype.ext (congrArg toAEEqFun h)
 
-/-- Equality after the `Lp` inclusion is equality in `Lp`. -/
+/-- Equality after the {name}`Lp` inclusion is equality in {name}`Lp`. -/
 @[simp]
 theorem ofLp_inj {p : ℝ≥0∞} {f g : Lp E p μ} : ofLp f = ofLp g ↔ f = g :=
   ofLp_injective.eq_iff
 
-/-- Including a function constructed in `Lp` gives its almost-everywhere class in `L0`. -/
+/-- Including a function constructed in {name}`Lp` gives its almost-everywhere class in {name}`L0`.
+-/
 @[simp]
 theorem ofLp_toLp {p : ℝ≥0∞} (f : Ω → E) (hf : MemLp f p μ) :
     ofLp (hf.toLp f) = ofFun f hf.aestronglyMeasurable := by
@@ -94,20 +98,20 @@ theorem measureReal_ge_le_mul_dist (f g : L0 E μ) {ε : ℝ} (hε : 0 < ε) :
       simpa only [dist_def, mul_comm] using hm)
     _ = ((1 + ε) / ε) * dist f g := by field_simp
 
-/-- Strict-tail variant of `measureReal_ge_le_mul_dist`. -/
+/-- Strict-tail variant of {name}`measureReal_ge_le_mul_dist`. -/
 theorem measureReal_gt_le_mul_dist (f g : L0 E μ) {ε : ℝ} (hε : 0 < ε) :
     μ.real {x | ε < dist (f x) (g x)} ≤ ((1 + ε) / ε) * dist f g :=
   (measureReal_mono (μ := μ) (fun _ hx ↦ by rw [Set.mem_ofPred_eq] at hx ⊢; exact hx.le)
     (measure_ne_top μ _)).trans (measureReal_ge_le_mul_dist f g hε)
 
-/-- `ℝ≥0∞`-valued form of Markov's inequality for the `L⁰` metric. -/
+/-- $`\mathbb{R}\ge0\infty`-valued form of Markov's inequality for the $`L^0` metric. -/
 theorem measure_ge_le_ofReal_mul_dist (f g : L0 E μ) {ε : ℝ} (hε : 0 < ε) :
     μ {x | ε ≤ dist (f x) (g x)} ≤ ENNReal.ofReal (((1 + ε) / ε) * dist f g) := by
   rw [← ENNReal.ofReal_toReal (measure_ne_top μ _), ← measureReal_def]
   exact ENNReal.ofReal_le_ofReal (measureReal_ge_le_mul_dist f g hε)
 
-/-- For `0 ≤ ε`, the distance is at most `ε * μ.real univ` plus the real measure of
-`{x | ε < dist (f x) (g x)}`. The total-mass factor allows arbitrary finite measures. -/
+/-- For $`0 \le \varepsilon`, the distance is at most {lean}`ε * μ.real univ` plus the real measure
+of {lean}`{x | ε < dist (f x) (g x)}`. The total-mass factor allows arbitrary finite measures. -/
 theorem dist_le_mul_measureReal_univ_add_measureReal_gt (f g : L0 E μ) {ε : ℝ}
     (hε : 0 ≤ ε) :
     dist f g ≤ ε * μ.real univ + μ.real {x | ε < dist (f x) (g x)} := by
@@ -136,7 +140,7 @@ theorem dist_le_mul_measureReal_univ_add_measureReal_gt (f g : L0 E μ) {ε : �
         setIntegral_const]
       simp [s, smul_eq_mul, mul_comm]
 
-/-- Non-strict tail variant of `dist_le_mul_measureReal_univ_add_measureReal_gt`. -/
+/-- Non-strict tail variant of {name}`dist_le_mul_measureReal_univ_add_measureReal_gt`. -/
 theorem dist_le_mul_measureReal_univ_add_measureReal_ge (f g : L0 E μ) {ε : ℝ} (hε : 0 ≤ ε) :
     dist f g ≤ ε * μ.real univ + μ.real {x | ε ≤ dist (f x) (g x)} := by
   have hsub : μ.real {x | ε < dist (f x) (g x)} ≤ μ.real {x | ε ≤ dist (f x) (g x)} :=
@@ -144,14 +148,15 @@ theorem dist_le_mul_measureReal_univ_add_measureReal_ge (f g : L0 E μ) {ε : �
       (measure_ne_top μ _)
   linarith [dist_le_mul_measureReal_univ_add_measureReal_gt f g hε]
 
-/-- On a probability space, `dist f g ≤ ε + μ.real {x | ε < dist (f x) (g x)}` for `ε ≥ 0`. -/
+/-- On a probability space, {lean}`dist f g ≤ ε + μ.real {x | ε < dist (f x) (g x)}` for
+$`\varepsilon \ge 0`. -/
 theorem dist_le_add_measureReal_gt [IsProbabilityMeasure μ] (f g : L0 E μ) {ε : ℝ} (hε : 0 ≤ ε) :
     dist f g ≤ ε + μ.real {x | ε < dist (f x) (g x)} := by
   simpa using dist_le_mul_measureReal_univ_add_measureReal_gt f g hε
 
 /-- Two families of random variables approach each other in the bounded integral pseudometric
-exactly when the measures of the sets where their representatives are at least `ε` apart tend
-to zero, for every `ε > 0` and an arbitrary index filter. -/
+exactly when the measures of the sets where their representatives are at least $`\varepsilon` apart
+tend to zero, for every $`\varepsilon > 0` and an arbitrary index filter. -/
 theorem tendsto_dist_iff_tendsto_measure {ι : Type*} {l : Filter ι} {f g : ι → L0 E μ} :
     Tendsto (fun i ↦ dist (f i) (g i)) l (𝓝 0) ↔
       ∀ ε, 0 < ε → Tendsto (fun i ↦ μ {x | ε ≤ dist (f i x) (g i x)}) l (𝓝 0) := by
@@ -187,9 +192,9 @@ theorem tendsto_iff_tendstoInMeasure {ι : Type*} {l : Filter ι} {f : ι → L0
   rw [tendsto_iff_dist_tendsto_zero, tendstoInMeasure_iff_dist]
   exact tendsto_dist_iff_tendsto_measure (g := fun _ ↦ g)
 
-/-- A family of random variables is Cauchy for the bounded integral pseudometric exactly when it
-is Cauchy in measure: for every `ε > 0`, the measures of the sets where two members are at
-least `ε` apart tend to zero as both indices tend to infinity. -/
+/-- A family of random variables is Cauchy for the bounded integral pseudometric exactly when it is
+Cauchy in measure: for every $`\varepsilon > 0`, the measures of the sets where two members are at
+least $`\varepsilon` apart tend to zero as both indices tend to infinity. -/
 theorem cauchySeq_iff_tendsto_measure {ι : Type*} [Nonempty ι] [SemilatticeSup ι]
     {f : ι → L0 E μ} :
     CauchySeq f ↔
@@ -227,14 +232,14 @@ theorem tendsto_ofFun_iff_tendstoInMeasure {ι : Type*} {l : Filter ι}
     fun h ↦ h.congr_left (fun i ↦ (coeFn_ofFun (f i) (hf i)).symm)⟩
 
 /-- Almost-everywhere sequential convergence on a finite measure space implies convergence in
-`L0 E μ`. -/
+{lean}`L0 E μ`. -/
 theorem tendsto_of_tendsto_ae {u : ℕ → L0 E μ} {f : L0 E μ}
     (h : ∀ᵐ x ∂μ, Tendsto (fun n ↦ u n x) atTop (𝓝 (f x))) :
     Tendsto u atTop (𝓝 f) :=
   tendsto_iff_tendstoInMeasure.mpr
     (tendstoInMeasure_of_tendsto_ae (fun n ↦ (u n).aestronglyMeasurable) h)
 
-/-- Every sequence converging in `L0 E μ` admits a subsequence whose representatives converge
+/-- Every sequence converging in {lean}`L0 E μ` admits a subsequence whose representatives converge
 almost everywhere. -/
 theorem exists_seq_tendsto_ae_of_tendsto {u : ℕ → L0 E μ} {f : L0 E μ}
     (hu : Tendsto u atTop (𝓝 f)) :
@@ -280,7 +285,8 @@ section Lp
 
 variable [NormedAddCommGroup E] [IsFiniteMeasure μ]
 
-/-- Convergence in the native `Lp` norm implies convergence in the bounded integral pseudometric. -/
+/-- Convergence in the native {name}`Lp` norm implies convergence in the bounded integral
+pseudometric. -/
 @[fun_prop]
 theorem continuous_ofLp {p : ℝ≥0∞} [Fact (1 ≤ p)] :
     Continuous (ofLp : Lp E p μ → L0 E μ) := by

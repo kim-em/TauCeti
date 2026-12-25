@@ -11,70 +11,80 @@ public import TauCeti.MeasureTheory.Measure.MeasureAlgebraHom
 import TauCeti.MeasureTheory.Function.Lp.DenseSpan
 import TauCeti.MeasureTheory.Function.Lp.Exponent
 import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transport of `L¹` along homomorphisms of measure algebras
+# Transport of $`L^1` along homomorphisms of measure algebras
 
-Let `θ` represent a measure-preserving homomorphism of measure algebras from `μ` on `S` to `ν` on
-`T` (`TauCeti.IsMeasureAlgebraHom θ μ ν`): it sends measurable sets of finite measure to measurable
-sets, and `ν (θ s ∩ θ t) = μ (s ∩ t)`. For a Banach space `X` over `𝕜`, this file constructs the
-linear isometry
+Let $`\theta` represent a measure-preserving homomorphism of measure algebras from $`\mu` on $`S` to
+$`\nu` on $`T` ({name}`TauCeti.IsMeasureAlgebraHom` θ μ ν, for $`\theta`, $`\mu` and $`\nu`): it
+sends measurable sets of finite measure to measurable sets, and
+$`\nu(\theta(s) \cap \theta(t)) = \mu(s \cap t)`. For a Banach space $`X` over $`\mathbb{k}`, this
+file constructs the linear isometry
 
-`TauCeti.IsMeasureAlgebraHom.transportL1 𝕜 hθ : L¹(μ; X) →ₗᵢ[𝕜] L¹(ν; X)`,
+{forward}`TauCeti.IsMeasureAlgebraHom.transportL1` $`L^1(\mu; X) \to_{\mathbb{k}} L^1(\nu; X)`,
 
-sending the indicator class `𝟙_s x` to `𝟙_{θ s} x`
-(`TauCeti.IsMeasureAlgebraHom.transportL1_indicatorConstLp`). The scalar case is `X = 𝕜`.
+sending the indicator class $`𝟙_s x` to $`𝟙_{\theta s} x`
+({forward}`TauCeti.IsMeasureAlgebraHom.transportL1_indicatorConstLp`). The scalar case is
+$`X = \mathbb{k}`.
 
-The map on indicator classes is additive on disjoint sets, because `θ` commutes with unions up to
-null sets and sends disjoint sets to almost disjoint sets; it has norm `ν (θ s) = μ s`. Mathlib's
-extension of dominated finitely additive set functions, `MeasureTheory.L1.setToL1'`, therefore
-gives a continuous linear map of norm at most one. It is isometric: a simple function is a sum of
-indicator classes of disjoint fibres, whose images are almost disjoint sets of the same measures,
-so both sides have the same `L¹` norm, and simple functions are dense.
+The map on indicator classes is additive on disjoint sets, because $`\theta` commutes with unions up
+to null sets and sends disjoint sets to almost disjoint sets; it has norm
+$`\nu(\theta(s)) = \mu(s)`. Mathlib's extension of dominated finitely additive set functions,
+{name}`MeasureTheory.L1.setToL1'`, therefore gives a continuous linear map of norm at most one. It
+is isometric: a simple function is a sum of indicator classes of disjoint fibres, whose images are
+almost disjoint sets of the same measures, so both sides have the same $`L^1` norm, and simple
+functions are dense.
 
-The transport depends only on the classes of the values of `θ` modulo null sets
-(`TauCeti.IsMeasureAlgebraHom.transportL1_congr`). It is functorial
-(`TauCeti.IsMeasureAlgebraHom.transportL1_id` and `TauCeti.IsMeasureAlgebraHom.transportL1_comp`),
-and for the preimage map of a measure-preserving map it is composition with that map
-(`TauCeti.IsMeasureAlgebraHom.transportL1_preimage`). It preserves the integral of `φ ∘ f` for every
-Lipschitz map `φ` vanishing at `0` (`TauCeti.IsMeasureAlgebraHom.integral_comp_transportL1`), as it
-does for simple functions, and integrals over a set `s` of finite measure become integrals over
-`θ s` (`TauCeti.IsMeasureAlgebraHom.setIntegral_transportL1`). It preserves essential bounds
-(`TauCeti.IsMeasureAlgebraHom.eLpNorm_top_transportL1`): for `c ≥ 0` it preserves the integral of
-`max (‖f‖ - c) 0`, which vanishes exactly when `‖f‖ ≤ c` almost everywhere.
+The transport depends only on the classes of the values of $`\theta` modulo null sets
+({forward}`TauCeti.IsMeasureAlgebraHom.transportL1_congr`). It is functorial
+({forward}`TauCeti.IsMeasureAlgebraHom.transportL1_id` and
+{forward}`TauCeti.IsMeasureAlgebraHom.transportL1_comp`), and for the preimage map of a
+measure-preserving map it is composition with that map
+({forward}`TauCeti.IsMeasureAlgebraHom.transportL1_preimage`). It preserves the integral of
+$`\varphi \circ f` for every Lipschitz map $`\varphi` vanishing at $`0`
+({forward}`TauCeti.IsMeasureAlgebraHom.integral_comp_transportL1`), as it does for simple functions,
+and integrals over a set $`s` of finite measure become integrals over $`\theta s`
+({forward}`TauCeti.IsMeasureAlgebraHom.setIntegral_transportL1`). It preserves essential bounds
+({forward}`TauCeti.IsMeasureAlgebraHom.eLpNorm_top_transportL1`): for $`c \ge 0` it preserves the
+integral of $`\max (\|f\| - c) 0`, which vanishes exactly when $`\|f\| \le c` almost everywhere.
 
-If every measurable set of finite `ν`-measure agrees up to a null set with an image `θ s`, the
-transport is onto, and so a linear isometric equivalence
-`TauCeti.IsMeasureAlgebraHom.transportL1Equiv 𝕜 hθ hsurj : L¹(μ; X) ≃ₗᵢ[𝕜] L¹(ν; X)`. Its inverse
-is the transport along any map representing the inverse homomorphism. In this way a measure algebra
-isomorphism, for instance one between a separable atomless probability measure algebra and that
-of the unit interval, transports `L¹` functions, their set integrals and their essential bounds,
+If every measurable set of finite $`\nu`-measure agrees up to a null set with an image $`\theta s`,
+the transport is onto, and so a linear isometric equivalence
+{forward}`TauCeti.IsMeasureAlgebraHom.transportL1Equiv`
+$`L^1(\mu; X) \simeq_{\mathbb{k}} L^1(\nu; X)`. Its inverse is the transport along any map
+representing the inverse homomorphism. In this way a measure algebra isomorphism, for instance one
+between a separable atomless probability measure algebra and that of the unit interval, transports
+$`L^1` functions, their set integrals and their essential bounds,
 although it need not come from a map of points.
 
 On a finite measure space every essentially bounded function is integrable, and its transport is
 essentially bounded with the same bound. This gives the linear isometry
-`TauCeti.IsMeasureAlgebraHom.transportLinfty 𝕜 hθ : L∞(μ; X) →ₗᵢ[𝕜] L∞(ν; X)`, again sending
-`𝟙_s x` to `𝟙_{θ s} x` and integrals over `s` to integrals over `θ s`
-(`TauCeti.IsMeasureAlgebraHom.setIntegral_transportLinfty`).
+{forward}`TauCeti.IsMeasureAlgebraHom.transportLinfty`
+$`L^\infty(\mu; X) \to_{\mathbb{k}} L^\infty(\nu; X)`, again sending
+$`𝟙_s x` to $`𝟙_{\theta s} x` and integrals over $`s` to integrals over $`\theta s`
+({forward}`TauCeti.IsMeasureAlgebraHom.setIntegral_transportLinfty`).
 
 ## Main declarations
 
-* `TauCeti.IsMeasureAlgebraHom.transportL1`: the linear isometry of `L¹` spaces induced by a
-  measure-preserving homomorphism of measure algebras.
-* `TauCeti.IsMeasureAlgebraHom.transportL1Equiv`: the linear isometric equivalence induced by a
-  homomorphism that is onto up to null sets.
-* `TauCeti.IsMeasureAlgebraHom.integral_comp_transportL1`,
-  `TauCeti.IsMeasureAlgebraHom.integral_transportL1` and
-  `TauCeti.IsMeasureAlgebraHom.setIntegral_transportL1`: preservation of integrals.
-* `TauCeti.IsMeasureAlgebraHom.eLpNorm_top_transportL1`: preservation of essential bounds.
-* `TauCeti.IsMeasureAlgebraHom.transportLinfty`: the linear isometry of `L∞` spaces induced by a
-  measure-preserving homomorphism of measure algebras out of a finite measure.
+* {forward}`TauCeti.IsMeasureAlgebraHom.transportL1`: the linear isometry of $`L^1` spaces induced
+  by a measure-preserving homomorphism of measure algebras.
+* {forward}`TauCeti.IsMeasureAlgebraHom.transportL1Equiv`: the linear isometric equivalence induced
+  by a homomorphism that is onto up to null sets.
+* {forward}`TauCeti.IsMeasureAlgebraHom.integral_comp_transportL1`,
+  {forward}`TauCeti.IsMeasureAlgebraHom.integral_transportL1` and
+  {forward}`TauCeti.IsMeasureAlgebraHom.setIntegral_transportL1`: preservation of integrals.
+* {forward}`TauCeti.IsMeasureAlgebraHom.eLpNorm_top_transportL1`: preservation of essential bounds.
+* {forward}`TauCeti.IsMeasureAlgebraHom.transportLinfty`: the linear isometry of $`L^\infty` spaces
+  induced by a measure-preserving homomorphism of measure algebras out of a finite measure.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, Volume 3, Torres Fremlin, 2002, §365 (`L¹` of a measure
+* D. H. Fremlin, _Measure Theory_, Volume 3, Torres Fremlin, 2002, §365 ($`L^1` of a measure
   algebra).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, proof of Theorem 1.3.26.
 -/
 
@@ -99,7 +109,8 @@ include hθ
 
 omit [CompleteSpace X] in
 open Classical in
-/-- The indicator map of `θ`: a measurable set `s` of finite measure goes to `x ↦ 𝟙_{θ s} x`. -/
+/-- The indicator map of {lean}`θ`: a measurable set {lean}`s` of finite measure goes to
+$`x \mapsto 𝟙_{\theta s} x`. -/
 private noncomputable def indicatorL1 (s : Set S) : X →L[ℝ] Lp X 1 ν :=
   if h : MeasurableSet s ∧ μ s ≠ ∞ then
     indicatorConstLpL ℝ 1 (hθ.measurableSet h.1 h.2) (hθ.measure_ne_top h.1 h.2)
@@ -145,7 +156,8 @@ private theorem indicatorL1_smul (hθ : IsMeasureAlgebraHom θ μ ν) (c : 𝕜)
   · rw [hθ.indicatorL1_apply h.1 h.2, hθ.indicatorL1_apply h.1 h.2, indicatorConstLp_smul]
   · simp [indicatorL1, h]
 
-/-- The continuous linear map `L¹(μ; X) → L¹(ν; X)` extending `𝟙_s x ↦ 𝟙_{θ s} x`. -/
+/-- The continuous linear map $`L^1(\mu; X) \to L^1(\nu; X)` extending
+$`𝟙_s x \mapsto 𝟙_{\theta s} x`. -/
 private noncomputable def transportL1CLM (hθ : IsMeasureAlgebraHom θ μ ν) :
     Lp X 1 μ →L[𝕜] Lp X 1 ν :=
   L1.setToL1' 𝕜 hθ.dominatedFinMeasAdditive_indicatorL1 (hθ.indicatorL1_smul 𝕜)
@@ -157,9 +169,9 @@ private theorem transportL1CLM_indicatorConstLp (hθ : IsMeasureAlgebraHom θ μ
   rw [transportL1CLM, ← L1.setToL1_eq_setToL1', L1.setToL1_indicatorConstLp,
     hθ.indicatorL1_apply hs hμs]
 
-/-- The transport preserves integrals of `φ ∘ f` for simple functions `f` and maps `φ` vanishing
-at `0`: a simple function is a sum of indicator classes of disjoint fibres, whose images are almost
-disjoint sets of the same measures. -/
+/-- The transport preserves integrals of $`\varphi \circ f` for simple functions {lean}`f` and maps
+{lean}`φ` vanishing at $`0`: a simple function is a sum of indicator classes of disjoint fibres,
+whose images are almost disjoint sets of the same measures. -/
 private theorem integral_comp_transportL1CLM_simpleFunc (hθ : IsMeasureAlgebraHom θ μ ν)
     {φ : X → F} (hφ : φ 0 = 0) (f : Lp.simpleFunc X 1 μ) :
     ∫ t, φ (hθ.transportL1CLM 𝕜 (f : Lp X 1 μ) t) ∂ν = ∫ a, φ ((f : Lp X 1 μ) a) ∂μ := by
@@ -212,24 +224,24 @@ private theorem norm_transportL1CLM (hθ : IsMeasureAlgebraHom θ μ ν) (f : Lp
     (isClosed_eq (hθ.transportL1CLM 𝕜).continuous.norm continuous_norm)
     (hθ.norm_transportL1CLM_simpleFunc 𝕜)
 
-/-- **Transport of `L¹` along a homomorphism of measure algebras.** A map `θ` representing a
-measure-preserving homomorphism of measure algebras from `μ` to `ν` induces a linear isometry
-`L¹(μ; X) → L¹(ν; X)` sending the indicator class `𝟙_s x` of a measurable set of finite measure
-to `𝟙_{θ s} x`. -/
+/-- *Transport of $`L^1` along a homomorphism of measure algebras.* A map {lean}`θ` representing a
+measure-preserving homomorphism of measure algebras from {lean}`μ` to {lean}`ν` induces a linear
+isometry $`L^1(\mu; X) \to L^1(\nu; X)` sending the indicator class $`𝟙_s x` of a measurable set of
+finite measure to $`𝟙_{\theta s} x`. -/
 noncomputable def transportL1 (hθ : IsMeasureAlgebraHom θ μ ν) : Lp X 1 μ →ₗᵢ[𝕜] Lp X 1 ν where
   toLinearMap := (hθ.transportL1CLM 𝕜).toLinearMap
   norm_map' f := hθ.norm_transportL1CLM 𝕜 f
 
 variable {𝕜} (hθ : IsMeasureAlgebraHom θ μ ν)
 
-/-- The transport sends `𝟙_s x` to `𝟙_{θ s} x`. -/
+/-- The transport sends $`𝟙_s x` to $`𝟙_{\theta s} x`. -/
 @[simp]
 theorem transportL1_indicatorConstLp {s : Set S} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : X) :
     hθ.transportL1 𝕜 (indicatorConstLp 1 hs hμs x) =
       indicatorConstLp 1 (hθ.measurableSet hs hμs) (hθ.measure_ne_top hs hμs) x :=
   hθ.transportL1CLM_indicatorConstLp 𝕜 hs hμs x
 
-/-- The transport only depends on the classes of the values of `θ` modulo null sets. -/
+/-- The transport only depends on the classes of the values of {lean}`θ` modulo null sets. -/
 theorem transportL1_congr {θ' : Set S → Set T} (hθ' : IsMeasureAlgebraHom θ' μ ν)
     (h : ∀ s, MeasurableSet s → μ s ≠ ∞ → θ s =ᵐ[ν] θ' s) :
     hθ.transportL1 𝕜 = (hθ'.transportL1 𝕜 : Lp X 1 μ →ₗᵢ[𝕜] Lp X 1 ν) :=
@@ -250,8 +262,8 @@ theorem transportL1_comp {θ' : Set T → Set U} (hθ' : IsMeasureAlgebraHom θ'
   LinearIsometry.ext_indicatorConstLp ENNReal.one_ne_top fun s hs hμs x ↦ by
     simp [Function.comp_def]
 
-/-- If `η` represents a left inverse of the homomorphism represented by `θ`, the transport along
-`η` is a left inverse of the transport along `θ`. -/
+/-- If {lean}`η` represents a left inverse of the homomorphism represented by {lean}`θ`, the
+transport along {lean}`η` is a left inverse of the transport along {lean}`θ`. -/
 theorem transportL1_transportL1 {η : Set T → Set S} (hη : IsMeasureAlgebraHom η ν μ)
     (hηθ : ∀ s, MeasurableSet s → μ s ≠ ∞ → η (θ s) =ᵐ[μ] s) (f : Lp X 1 μ) :
     hη.transportL1 𝕜 (hθ.transportL1 𝕜 f) = f := by
@@ -259,7 +271,8 @@ theorem transportL1_transportL1 {η : Set T → Set S} (hη : IsMeasureAlgebraHo
     rw [← transportL1_comp, transportL1_congr _ (IsMeasureAlgebraHom.id μ) hηθ, transportL1_id]
   simpa using DFunLike.congr_fun h f
 
-/-- For the preimage map of a measure-preserving map `f`, the transport is composition with `f`. -/
+/-- For the preimage map of a measure-preserving map {lean}`f`, the transport is composition with
+{lean}`f`. -/
 theorem transportL1_preimage {f : T → S} (hf : MeasurePreserving f ν μ) :
     hf.isMeasureAlgebraHom_preimage.transportL1 𝕜 =
       (Lp.compMeasurePreservingₗᵢ 𝕜 f hf : Lp X 1 μ →ₗᵢ[𝕜] Lp X 1 ν) :=
@@ -269,8 +282,8 @@ theorem transportL1_preimage {f : T → S} (hf : MeasurePreserving f ν μ) :
 
 section Integral
 
-/-- The transport preserves integrals of `φ ∘ f` for every Lipschitz map `φ` vanishing at `0`, by
-density of simple functions. -/
+/-- The transport preserves integrals of $`\varphi \circ f` for every Lipschitz map {lean}`φ`
+vanishing at $`0`, by density of simple functions. -/
 theorem integral_comp_transportL1 {φ : X → F} {K : ℝ≥0} (hφ : LipschitzWith K φ)
     (hφ0 : φ 0 = 0) (f : Lp X 1 μ) : ∫ t, φ (hθ.transportL1 𝕜 f t) ∂ν = ∫ a, φ (f a) ∂μ := by
   have hT (g : Lp X 1 ν) : ∫ t, φ (g t) ∂ν = ∫ t, hφ.compLp hφ0 g t ∂ν :=
@@ -291,7 +304,8 @@ theorem integral_transportL1 (f : Lp X 1 μ) :
     ∫ t, hθ.transportL1 𝕜 f t ∂ν = ∫ s, f s ∂μ :=
   hθ.integral_comp_transportL1 LipschitzWith.id rfl f
 
-/-- The transport sends integrals over a set `s` of finite measure to integrals over `θ s`. -/
+/-- The transport sends integrals over a set {lean}`s` of finite measure to integrals over
+{lean}`θ s`. -/
 theorem setIntegral_transportL1 {s : Set S} (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     (f : Lp X 1 μ) : ∫ t in θ s, hθ.transportL1 𝕜 f t ∂ν = ∫ a in s, f a ∂μ := by
   induction f using Lp.induction ENNReal.one_ne_top with
@@ -311,7 +325,8 @@ theorem setIntegral_transportL1 {s : Set S} (hs : MeasurableSet s) (hμs : μ s 
       (continuous_setIntegral _)
 
 /-- The transport preserves almost everywhere bounds of the norm: the integral of the excess
-`max (‖f‖ - c) 0` is preserved, and it vanishes exactly when `‖f‖ ≤ c` almost everywhere. -/
+$`\max (\|f\| - c) 0` is preserved, and it vanishes exactly when $`\|f\| \le c` almost everywhere.
+-/
 private theorem ae_enorm_transportL1_le_iff (f : Lp X 1 μ) {B : ℝ≥0∞} (hB : B ≠ ∞) :
     (∀ᵐ t ∂ν, ‖hθ.transportL1 𝕜 f t‖ₑ ≤ B) ↔ ∀ᵐ a ∂μ, ‖f a‖ₑ ≤ B := by
   set c := B.toReal
@@ -347,8 +362,8 @@ end Integral
 
 section Equiv
 
-/-- If every measurable set of finite `ν`-measure is almost an image under `θ`, the transport is
-onto. -/
+/-- If every measurable set of finite {lean}`ν`-measure is almost an image under {lean}`θ`, the
+transport is onto. -/
 theorem transportL1_surjective
     (hsurj : ∀ t, MeasurableSet t → ν t ≠ ∞ → ∃ s, MeasurableSet s ∧ μ s ≠ ∞ ∧ θ s =ᵐ[ν] t) :
     Function.Surjective (hθ.transportL1 𝕜 : Lp X 1 μ → Lp X 1 ν) := by
@@ -363,10 +378,10 @@ theorem transportL1_surjective
   exact LinearMap.range_eq_top.1 hrange
 
 variable (𝕜) in
-/-- **Transport of `L¹` along an isomorphism of measure algebras.** If `θ` represents a
-measure-preserving homomorphism of measure algebras from `μ` to `ν` and every measurable set of
-finite `ν`-measure is almost an image under `θ`, the transport is a linear isometric equivalence
-`L¹(μ; X) ≃ L¹(ν; X)`. -/
+/-- *Transport of $`L^1` along an isomorphism of measure algebras.* If {lean}`θ` represents a
+measure-preserving homomorphism of measure algebras from {lean}`μ` to {lean}`ν` and every measurable
+set of finite {lean}`ν`-measure is almost an image under {lean}`θ`, the transport is a linear
+isometric equivalence $`L^1(\mu; X) \simeq L^1(\nu; X)`. -/
 noncomputable def transportL1Equiv
     (hsurj : ∀ t, MeasurableSet t → ν t ≠ ∞ → ∃ s, MeasurableSet s ∧ μ s ≠ ∞ ∧ θ s =ᵐ[ν] t) :
     Lp X 1 μ ≃ₗᵢ[𝕜] Lp X 1 ν :=
@@ -407,7 +422,7 @@ private theorem memLp_top_transportL1_ofExponentLEL (g : Lp X ∞ μ) :
   (hθ.memLp_top_transportL1_iff _).2 (by simpa using Lp.memLp g)
 
 variable (𝕜) in
-/-- The underlying map of `TauCeti.IsMeasureAlgebraHom.transportLinfty`. -/
+/-- The underlying map of {forward}`TauCeti.IsMeasureAlgebraHom.transportLinfty`. -/
 private noncomputable def transportLinftyFun (g : Lp X ∞ μ) : Lp X ∞ ν :=
   (hθ.memLp_top_transportL1_ofExponentLEL (𝕜 := 𝕜) g).toLp _
 
@@ -421,11 +436,11 @@ private theorem norm_transportLinftyFun (g : Lp X ∞ μ) : ‖hθ.transportLinf
     hθ.eLpNorm_top_transportL1, Lp.coeFn_ofExponentLEL]
 
 variable (𝕜) in
-/-- **Transport of `L∞` along a homomorphism of measure algebras.** For a finite measure `μ`, a
-map `θ` representing a measure-preserving homomorphism of measure algebras from `μ` to `ν`
-induces a linear isometry `L∞(μ; X) → L∞(ν; X)`: an essentially bounded function is integrable,
-and its `L¹` transport is essentially bounded with the same bound. It sends the indicator class
-`𝟙_s x` to `𝟙_{θ s} x`. -/
+/-- *Transport of $`L^\infty` along a homomorphism of measure algebras.* For a finite measure
+{lean}`μ`, a map {lean}`θ` representing a measure-preserving homomorphism of measure algebras from
+{lean}`μ` to {lean}`ν` induces a linear isometry $`L^\infty(\mu; X) \to L^\infty(\nu; X)`: an
+essentially bounded function is integrable, and its $`L^1` transport is essentially bounded with the
+same bound. It sends the indicator class $`𝟙_s x` to $`𝟙_{\theta s} x`. -/
 noncomputable def transportLinfty : Lp X ∞ μ →ₗᵢ[𝕜] Lp X ∞ ν where
   toFun := hθ.transportLinftyFun 𝕜
   map_add' g h := Lp.ext <| (hθ.coeFn_transportLinftyFun (g + h)).trans <| by
@@ -438,14 +453,14 @@ noncomputable def transportLinfty : Lp X ∞ μ →ₗᵢ[𝕜] Lp X ∞ ν wher
       (Lp.coeFn_smul _ _).symm)
   norm_map' := hθ.norm_transportLinftyFun
 
-/-- The transport of `g ∈ L∞(μ; X)` is almost everywhere the `L¹` transport of any integrable
-class almost everywhere equal to `g`. -/
+/-- The transport of $`g \in L^\infty(\mu; X)` is almost everywhere the $`L^1` transport of any
+integrable class almost everywhere equal to {lean}`g`. -/
 theorem coeFn_transportLinfty {g : Lp X ∞ μ} {f : Lp X 1 μ} (hfg : (f : S → X) =ᵐ[μ] g) :
     (hθ.transportLinfty 𝕜 g : T → X) =ᵐ[ν] hθ.transportL1 𝕜 f := by
   rw [← Lp.ext (by simpa using hfg.symm : (Lp.ofExponentLEL 𝕜 X le_top g : S → X) =ᵐ[μ] f)]
   exact hθ.coeFn_transportLinftyFun g
 
-/-- The transport sends `𝟙_s x` to `𝟙_{θ s} x`. -/
+/-- The transport sends $`𝟙_s x` to $`𝟙_{\theta s} x`. -/
 @[simp]
 theorem transportLinfty_indicatorConstLp {s : Set S} (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     (x : X) :
@@ -457,7 +472,8 @@ theorem transportLinfty_indicatorConstLp {s : Set S} (hs : MeasurableSet s) (hμ
   rw [transportL1_indicatorConstLp]
   exact indicatorConstLp_coeFn.trans indicatorConstLp_coeFn.symm
 
-/-- The transport sends integrals over a set `s` of finite measure to integrals over `θ s`. -/
+/-- The transport sends integrals over a set {lean}`s` of finite measure to integrals over
+{lean}`θ s`. -/
 theorem setIntegral_transportLinfty {s : Set S} (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     (g : Lp X ∞ μ) : ∫ t in θ s, hθ.transportLinfty 𝕜 g t ∂ν = ∫ a in s, g a ∂μ := by
   rw [integral_congr_ae (ae_restrict_of_ae (hθ.coeFn_transportLinfty

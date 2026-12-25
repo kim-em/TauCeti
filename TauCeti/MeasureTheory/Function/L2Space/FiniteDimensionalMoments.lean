@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Moment representation on finite-dimensional function spaces
 

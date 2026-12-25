@@ -8,57 +8,67 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 public import TauCeti.LowDimTopology.Plumbing.NegativeDefinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A diagonal-dominance criterion for negative-definite plumbings
 
-Némethi's lattice homology takes as its standing hypothesis a **negative-definite** plumbing
+Némethi's lattice homology takes as its standing hypothesis a *negative-definite* plumbing
 graph: the intersection form of the plumbed four-manifold must be negative definite on the whole
 lattice. Checking this directly means diagonalizing (or completing the square on) the intersection
 matrix. This file supplies general, purely combinatorial sufficient conditions that avoid that
 work.
 
-The first condition is **strict diagonal dominance** of the negated intersection matrix `-A`: for
-every sphere `i`, the framing is more negative than the number of neighbours,
+The first condition is *strict diagonal dominance* of the negated intersection matrix $`-A`: for
+every sphere $`i`, the framing is more negative than the number of neighbours,
 
-`degree i < - weight i`.
+$`\operatorname{degree}(i) < - \operatorname{weight}(i)`.
 
-Since the off-diagonal entries of `-A` are minus the adjacency indicators, the row sum of their
-absolute values off the diagonal is exactly `degree i`, so the displayed inequality says that the
-diagonal entry `- weight i` strictly dominates that row sum. The standard arithmetic-geometric
-bound `2 (x i)(x j) ≤ (x i)² + (x j)²` on each edge then gives, for every lattice vector `x`,
+Since the off-diagonal entries of $`-A` are minus the adjacency indicators, the row sum of their
+absolute values off the diagonal is exactly $`\operatorname{degree}(i)`, so the displayed inequality
+says that the diagonal entry {forward_lean (ns := TauCeti.PlumbingGraph)}`- weight i` strictly
+dominates that row sum. The standard arithmetic-geometric bound
+$`2 (x i)(x j) \le (x i)^2 + (x j)^2` on each edge then gives, for every lattice vector $`x`,
 
-`x · x ≤ ∑ i, (weight i + degree i) · (x i)²`,
+$`x \cdot x \le \sum_i (\operatorname{weight}(i) + \operatorname{degree}(i)) \cdot x(i)^2`,
 
-whose right-hand side is a sum of nonpositive terms that is strictly negative once `x ≠ 0`. Hence
+whose right-hand side is a sum of nonpositive terms that is strictly negative once $`x \ne 0`. Hence
 the intersection form is strictly negative away from the origin, which is the self-pairing form of
-negative-definiteness. This gives `a2Plumbing_isNegativeDefinite` directly (each vertex of the
-`A₂` plumbing has degree `1` and framing `-2`), and, more usefully, certifies
-negative-definiteness of every plumbing whose framings are sufficiently negative — the generic
-Seifert-fibred examples — without any per-graph square completion.
+negative-definiteness. This gives
+{forward (full := TauCeti.a2Plumbing_isNegativeDefinite)}`a2Plumbing_isNegativeDefinite` directly
+(each vertex of the $`A_2` plumbing has degree $`1` and framing $`-2`), and, more usefully,
+certifies negative-definiteness of every plumbing whose framings are sufficiently negative — the
+generic Seifert-fibred examples — without any per-graph square completion.
 
-The second condition is **weak diagonal dominance on a connected graph**: if the graph is
-preconnected, `weight i + degree i ≤ 0` holds at every sphere, and the inequality is strict at one
-sphere, the plumbing is again negative definite. The reason is an exact splitting of the
-self-pairing: it is the dominance sum `∑ i, (weight i + degree i) · (x i)²` minus the Laplacian
+The second condition is *weak diagonal dominance on a connected graph*: if the graph is
+preconnected, $`\operatorname{weight}(i) + \operatorname{degree}(i) \le 0` holds at every sphere,
+and the inequality is strict at one sphere, the plumbing is again negative definite. The reason is
+an exact splitting of the self-pairing: it is the dominance sum
+$`\sum_i (\operatorname{weight}(i) + \operatorname{degree}(i)) \cdot x(i)^2` minus the Laplacian
 form of the underlying graph. Both pieces have the right sign, so a vector with nonnegative
-self-pairing makes both vanish. The Laplacian form vanishes only on vectors that are constant
-across the connected graph, and the vanishing summand at the strict sphere forces that constant
-to be zero. This covers chains of spheres of framing at most `-2`, such as Hirzebruch–Jung
-strings, where strict dominance fails at every interior sphere of framing `-2`.
+self-pairing makes both vanish. The Laplacian form vanishes only on vectors that are constant across
+the connected graph, and the vanishing summand at the strict sphere forces that constant to be zero.
+This covers chains of spheres of framing at most $`-2`, such as Hirzebruch–Jung strings, where
+strict dominance fails at every interior sphere of framing $`-2`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.intersectionForm_self_eq_sum_sub_lapMatrix`: the self-pairing is the
-  dominance sum `∑ i, (weight i + degree i) · (x i)²` minus the Laplacian form of the graph.
-* `TauCeti.PlumbingGraph.intersectionForm_self_le_weight_add_degree`: the diagonal-dominance upper
-  bound `x · x ≤ ∑ i, (weight i + degree i) · (x i)²`.
-* `TauCeti.PlumbingGraph.isNegativeDefinite_of_degree_lt_neg_weight`: strict diagonal dominance
-  `degree i < - weight i` for all `i` implies the plumbing is negative definite.
-* `TauCeti.PlumbingGraph.isNegativeDefinite_of_preconnected_of_weight_add_degree_nonpos`: on a
-  preconnected graph, weak dominance `weight i + degree i ≤ 0` that is strict at one vertex
-  already implies it.
-* `TauCeti.a2Plumbing_isNegativeDefinite`: the `A₂` plumbing is negative definite.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_self_eq_sum_sub_lapMatrix`: the self-pairing is
+  the dominance sum $`\sum_i (\operatorname{weight}(i) + \operatorname{degree}(i)) \cdot x(i)^2`
+  minus the Laplacian form of the graph.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_self_le_weight_add_degree`: the
+  diagonal-dominance upper bound
+  $`x \cdot x \le \sum_i (\operatorname{weight}(i) + \operatorname{degree}(i)) \cdot x(i)^2`.
+* {forward}`TauCeti.PlumbingGraph.isNegativeDefinite_of_degree_lt_neg_weight`: strict diagonal
+  dominance $`\operatorname{degree}(i) < - \operatorname{weight}(i)` for all $`i` implies the
+  plumbing is negative definite.
+* {forward}`TauCeti.PlumbingGraph.isNegativeDefinite_of_preconnected_of_weight_add_degree_nonpos`:
+  on a preconnected graph, weak dominance
+  $`\operatorname{weight}(i) + \operatorname{degree}(i) \le 0` that is strict at one vertex already
+  implies it.
+* {forward}`TauCeti.a2Plumbing_isNegativeDefinite`: the $`A_2` plumbing is negative definite.
 
 ## References
 
@@ -78,7 +88,8 @@ namespace PlumbingGraph
 variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
 /-- The self-pairing of the intersection form is the dominance sum
-`∑ i, (weight i + degree i) · (x i)²` minus the Laplacian form of the underlying graph. -/
+$`\sum_i (\operatorname{weight}(i) + \operatorname{degree}(i)) \cdot x(i)^2` minus the Laplacian
+form of the underlying graph. -/
 theorem intersectionForm_self_eq_sum_sub_lapMatrix {R : Type*} [CommRing R] (x : V → ℤ) :
     (P.intersectionForm x x : R) =
       ∑ i, ((P.weight i + P.toSimpleGraph.degree i : ℤ) : R) * (x i : R) ^ 2 -
@@ -91,8 +102,8 @@ theorem intersectionForm_self_eq_sum_sub_lapMatrix {R : Type*} [CommRing R] (x :
   ring
 
 /-- The diagonal-dominance upper bound on the intersection form: the self-pairing is at most the
-sum, over spheres, of `(weight i + degree i)` times `(x i)²`. This is the quadratic-form estimate
-underlying the negative-definiteness criterion. -/
+sum, over spheres, of $`(\operatorname{weight}(i) + \operatorname{degree}(i))` times $`(x i)^2`.
+This is the quadratic-form estimate underlying the negative-definiteness criterion. -/
 theorem intersectionForm_self_le_weight_add_degree (x : V → ℤ) :
     P.intersectionForm x x ≤
       ∑ i, (P.weight i + P.toSimpleGraph.degree i) * x i ^ 2 := by
@@ -106,14 +117,14 @@ theorem intersectionForm_self_le_weight_add_degree (x : V → ℤ) :
     linarith
   exact_mod_cast hle
 
-/-- **Strict diagonal dominance implies negative-definiteness.** If every sphere's framing is more
-negative than its number of neighbours, `degree i < - weight i`, then the plumbing is negative
-definite.
+/-- *Strict diagonal dominance implies negative-definiteness.* If every sphere's framing is more
+negative than its number of neighbours, $`\operatorname{degree}(i) < - \operatorname{weight}(i)`,
+then the plumbing is negative definite.
 
-The row-sum condition makes each coefficient `weight i + degree i` strictly negative, so the
-diagonal-dominance bound `intersectionForm_self_le_weight_add_degree` expresses `x · x` as at most
-a sum of nonpositive terms; picking a coordinate where `x` is nonzero makes that sum strictly
-negative. -/
+The row-sum condition makes each coefficient $`\operatorname{weight}(i) + \operatorname{degree}(i)`
+strictly negative, so the diagonal-dominance bound
+{name}`intersectionForm_self_le_weight_add_degree` expresses $`x \cdot x` as at most a sum of
+nonpositive terms; picking a coordinate where $`x` is nonzero makes that sum strictly negative. -/
 theorem isNegativeDefinite_of_degree_lt_neg_weight
     (h : ∀ i, (P.toSimpleGraph.degree i : ℤ) < -P.weight i) : P.IsNegativeDefinite := by
   rw [P.isNegativeDefinite_iff_forall_intersectionForm_self_neg]
@@ -136,10 +147,10 @@ theorem isNegativeDefinite_of_degree_lt_neg_weight
     nlinarith [hc, hsq]
   exact Finset.sum_neg' hnonpos ⟨i₀, Finset.mem_univ i₀, hstrict⟩
 
-/-- **Irreducible weak diagonal dominance implies negative-definiteness.** On a preconnected
-plumbing graph, if every framing satisfies `weight i + degree i ≤ 0` and at least one satisfies it
-strictly, then the plumbing is negative definite. This covers chains of spheres of framing at most
-`-2`, which strict dominance misses at the interior vertices. -/
+/-- *Irreducible weak diagonal dominance implies negative-definiteness.* On a preconnected plumbing
+graph, if every framing satisfies $`\operatorname{weight}(i) + \operatorname{degree}(i) \le 0` and
+at least one satisfies it strictly, then the plumbing is negative definite. This covers chains of
+spheres of framing at most $`-2`, which strict dominance misses at the interior vertices. -/
 theorem isNegativeDefinite_of_preconnected_of_weight_add_degree_nonpos
     (hconn : P.toSimpleGraph.Preconnected) (h : ∀ i, P.weight i + P.toSimpleGraph.degree i ≤ 0)
     {i₀ : V} (hi₀ : P.weight i₀ + P.toSimpleGraph.degree i₀ < 0) : P.IsNegativeDefinite := by
@@ -178,9 +189,9 @@ theorem isNegativeDefinite_of_preconnected_of_weight_add_degree_nonpos
 
 end PlumbingGraph
 
-/-- The `A₂` plumbing is negative definite: its negated intersection matrix is the `A₂` Cartan
-matrix `!![2, -1; -1, 2]`. Its underlying graph is the complete graph on two vertices, so every
-vertex has degree `1`, which is less than the negated framing `2`; the diagonal-dominance
+/-- The $`A_2` plumbing is negative definite: its negated intersection matrix is the $`A_2` Cartan
+matrix {lean}`!![2, -1; -1, 2]`. Its underlying graph is the complete graph on two vertices, so
+every vertex has degree $`1`, which is less than the negated framing $`2`; the diagonal-dominance
 criterion applies. A self-validating instance of the negative-definite hypothesis of lattice
 homology. -/
 theorem a2Plumbing_isNegativeDefinite : a2Plumbing.IsNegativeDefinite :=
@@ -195,10 +206,10 @@ theorem a2Plumbing_isNegativeDefinite : a2Plumbing.IsNegativeDefinite :=
     rw [hweight]
     omega
 
-/-- The triangle plumbing on three spheres, each with framing `-3`: its underlying graph is the
-complete graph `K₃`, so every vertex has degree `2`, and `2 < 3`. A self-validating instance of
+/-- The triangle plumbing on three spheres, each with framing $`-3`: its underlying graph is the
+complete graph $`K_3`, so every vertex has degree $`2`, and $`2 < 3`. A self-validating instance of
 the diagonal-dominance criterion whose graph carries edges (so the adjacency bound is genuinely
-used), where hand square-completion would be more laborious than for `A₂`. -/
+used), where hand square-completion would be more laborious than for $`A_2`. -/
 private def triangleMinusThreePlumbing : PlumbingGraph (Fin 3) where
   toSimpleGraph := ⊤
   decidableAdj := inferInstance

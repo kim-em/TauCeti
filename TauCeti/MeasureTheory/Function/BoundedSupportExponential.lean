@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential moments from bounded support
 
-For a real function `X` that is a.e. measurable and bounded above almost everywhere,
-multiplication by `exp (t * X)` preserves integrability at every nonnegative rate `t`.
+For a real function $`X` that is a.e. measurable and bounded above almost everywhere,
+multiplication by $`\exp (t \cdot X)` preserves integrability at every nonnegative rate $`t`.
 
-If a measure is concentrated, up to a null set, on a closed ball `‖x‖ ≤ R` centred at the origin,
-then the exponential weight `exp (a * ‖x‖)` is essentially bounded by `exp (|a| * R)`, so
-multiplying an integrable function by it preserves integrability, for every rate `a : ℝ`.
+If a measure is concentrated, up to a null set, on a closed ball $`\|x\| \le R` centred at the
+origin, then the exponential weight $`\exp (a \cdot \|x\|)` is essentially bounded by
+$`\exp (|a| \cdot R)`, so multiplying an integrable function by it preserves integrability, for
+every rate $`a : \mathbb{R}`.
 
 ## Main results
 
-* `MeasureTheory.Integrable.mul_exp_of_ae_le` gives the one-sided result for real functions.
-* `MeasureTheory.Integrable.exp_norm_smul_of_ae_norm_le`: the statement for a seminormed group
-  domain and a scalar weight in any `RCLike` field.
-* `MeasureTheory.Integrable.exp_abs_smul_of_ae_abs_le`: the real-line form, with `|x|` in place
-  of `‖x‖`. For instance, it applies to measures supported on `[-1, 1]` such as the Chebyshev
-  measure.
+* {forward}`MeasureTheory.Integrable.mul_exp_of_ae_le` gives the one-sided result for real
+  functions.
+* {forward}`MeasureTheory.Integrable.exp_norm_smul_of_ae_norm_le`: the statement for a seminormed
+  group domain and a scalar weight in any {name}`RCLike` field.
+* {forward}`MeasureTheory.Integrable.exp_abs_smul_of_ae_abs_le`: the real-line form, with $`|x|` in
+  place of $`\|x\|`. For instance, it applies to measures supported on $`[-1, 1]` such as the
+  Chebyshev measure.
 -/
 
 public section
 
 namespace MeasureTheory
 
-/-- If `X` is a.e. measurable and bounded above a.e., multiplying an integrable function by
-`exp (t * X)` preserves integrability for every `t ≥ 0`. -/
+/-- If {lean}`X` is a.e. measurable and bounded above a.e., multiplying an integrable function by
+$`\exp (t \cdot X)` preserves integrability for every $`t \ge 0`. -/
 theorem Integrable.mul_exp_of_ae_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {f X : Ω → ℝ} {b t : ℝ} (hf : Integrable f μ) (hX : AEMeasurable X μ)
     (hb : ∀ᵐ x ∂μ, X x ≤ b) (ht : 0 ≤ t) :
@@ -48,8 +53,8 @@ variable {α 𝕜 β : Type*} [SeminormedAddGroup α] [MeasurableSpace α] [Open
 variable [RCLike 𝕜] [NormedAddCommGroup β] [Module 𝕜 β] [IsBoundedSMul 𝕜 β]
 variable {μ : Measure α} {g : α → β}
 
-/-- Multiplication by `exp (a * ‖x‖)` preserves integrability on a measure that is essentially
-supported in the closed ball of radius `R` centred at the origin. -/
+/-- Multiplication by $`\exp (a \cdot \|x\|)` preserves integrability on a measure that is
+essentially supported in the closed ball of radius {lean}`R` centred at the origin. -/
 theorem Integrable.exp_norm_smul_of_ae_norm_le (hg : Integrable g μ) (a R : ℝ)
     (hR : ∀ᵐ x ∂μ, ‖x‖ ≤ R) :
     Integrable (fun x : α => (Real.exp (a * ‖x‖) : 𝕜) • g x) μ := by
@@ -58,7 +63,7 @@ theorem Integrable.exp_norm_smul_of_ae_norm_le (hg : Integrable g μ) (a R : ℝ
   rw [RCLike.norm_ofReal, Real.abs_exp, Real.exp_le_exp]
   exact (mul_le_mul_of_nonneg_right (le_abs_self a) (norm_nonneg x)).trans (by gcongr)
 
-/-- Real-line version of `Integrable.exp_norm_smul_of_ae_norm_le`, stated with `|x|`. -/
+/-- Real-line version of {name}`Integrable.exp_norm_smul_of_ae_norm_le`, stated with $`|x|`. -/
 theorem Integrable.exp_abs_smul_of_ae_abs_le {μ : Measure ℝ} {g : ℝ → β}
     (hg : Integrable g μ) (a R : ℝ) (hR : ∀ᵐ x ∂μ, |x| ≤ R) :
     Integrable (fun x : ℝ => (Real.exp (a * |x|) : 𝕜) • g x) μ := by

@@ -14,87 +14,101 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Linarith
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational square of a plumbing covector and the lattice correction term
 
-Let `Q` be the intersection matrix of a plumbing graph `P` with vertex set `V`, and suppose that
-`Q` is nonsingular, as it is for a negative-definite plumbing. The **square** of an integral
-covector `k : V → ℤ` is the rational number
+Let $`Q` be the intersection matrix of a plumbing graph $`P` with vertex set $`V`, and suppose that
+$`Q` is nonsingular, as it is for a negative-definite plumbing. The *square* of an integral
+covector $`k : V \to \mathbb{Z}` is the rational number
 
-`k² = k · Q⁻¹ k`,
+$`k^2 = k \cdot Q^{-1} k`,
 
-the self-pairing of the dual vector `Q⁻¹ k` (`TauCeti.PlumbingGraph.covectorSquare`). For the
-plumbed four-manifold `X` with rational homology sphere boundary, a characteristic covector is the
-first Chern class of a spin^c structure on `X`, and `k²` is its rational square `c₁²`. Writing
-`Q⁻¹ = (det Q)⁻¹ adj Q` gives `k² = (k · adj Q k) / det Q`
-(`TauCeti.PlumbingGraph.covectorSquare_eq_div_det`), so `det Q · k²` is an integer.
+the self-pairing of the dual vector $`Q^{-1} k` ({forward}`TauCeti.PlumbingGraph.covectorSquare`).
+For the plumbed four-manifold $`X` with rational homology sphere boundary, a characteristic covector
+is the first Chern class of a spin^c structure on $`X`, and $`k^2` is its rational square $`c_1^2`.
+Writing $`Q^{-1} = (\det Q)^{-1} \operatorname{adj} Q` gives
+$`k^2 = (k \cdot \operatorname{adj}(Q, k)) / \det Q`
+({forward}`TauCeti.PlumbingGraph.covectorSquare_eq_div_det`), so $`\det Q \cdot k^2` is an integer.
 
-**Translation by `2 Q l`.** Since `Q⁻¹ Q = 1` and `Q` is symmetric, expanding the square gives
+*Translation by $`2 Q l`.* Since $`Q^{-1} Q = 1` and $`Q` is symmetric, expanding the square gives
 
-`(k + 2 Q l)² = k² + 4 (⟨k, l⟩ + Q(l, l))`
+$`(k + 2 Q l)^2 = k^2 + 4 (\langle k, l\rangle + Q(l, l))`
 
-(`TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec`). For a characteristic `k` the bracket is
-`-2 χ_k(l)`, where `χ_k` is the characteristic weight function of lattice homology
-(`TauCeti.PlumbingGraph.characteristicWeight`), so
+({forward}`TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec`). For a characteristic $`k` the
+bracket is $`-2 \chi_k(l)`, where $`\chi_k` is the characteristic weight function of lattice
+homology ({name}`TauCeti.PlumbingGraph.characteristicWeight`), so
 
-`(k + 2 Q l)² = k² - 8 χ_k(l)`
+$`(k + 2 Q l)^2 = k^2 - 8 \chi_k(l)`
 
-(`TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec_eq_sub`). This is Némethi's identity
-relating the squares of the covectors of one spin^c orbit `[k] = k + 2 Q ℤ^V` to the weight
-function.
+({forward}`TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec_eq_sub`). This is Némethi's identity
+relating the squares of the covectors of one spin^c orbit $`[k] = k + 2 Q \mathbb{Z}^V` to the
+weight function.
 
-**Squares on a negative-definite plumbing.** Writing `u = adj Q k`, so that `Q u = det Q • k`,
-gives `(det Q)² k² = u · Q u`. On a negative-definite plumbing this is at most zero, so `k² ≤ 0`
-(`IsNegativeDefinite.covectorSquare_nonpos`), and since `k ↦ adj Q k` is injective, only finitely
-many integral covectors have square above a given bound
-(`IsNegativeDefinite.finite_setOfPred_le_covectorSquare`).
+*Squares on a negative-definite plumbing.* Writing $`u = \operatorname{adj}(Q, k)`, so that
+$`Q u = \det Q \cdot k`, gives $`(\det Q)^2 k^2 = u \cdot Q u`. On a negative-definite plumbing this
+is at most zero, so $`k^2 \le 0`
+({forward (full := TauCeti.PlumbingGraph.IsNegativeDefinite.covectorSquare_nonpos)}`IsNegativeDefinite.covectorSquare_nonpos`),
+and since $`k \mapsto \operatorname{adj}(Q, k)` is injective, only finitely many integral covectors
+have square above a given bound
+({forward (full := TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_le_covectorSquare)}`IsNegativeDefinite.finite_setOfPred_le_covectorSquare`).
 
-**The maximal square in an orbit.** On a negative-definite plumbing the weight `χ_k` attains its
-minimum `m_k` (`TauCeti.PlumbingGraph.sInfCharacteristicWeight`). By the identity above, the
-largest square of a covector of `[k]` is `k² - 8 m_k`, attained at `k + 2 Q l` for a minimizer `l`
-(`IsNegativeDefinite.isGreatest_covectorSquare`). The **lattice correction term**
+*The maximal square in an orbit.* On a negative-definite plumbing the weight $`\chi_k` attains its
+minimum $`m_k` ({name}`TauCeti.PlumbingGraph.sInfCharacteristicWeight`). By the identity above, the
+largest square of a covector of $`[k]` is $`k^2 - 8 m_k`, attained at $`k + 2 Q l` for a minimizer
+$`l`
+({forward (full := TauCeti.PlumbingGraph.IsNegativeDefinite.isGreatest_covectorSquare)}`IsNegativeDefinite.isGreatest_covectorSquare`).
+The *lattice correction term*
 
-`(k² + |V|) / 4 - 2 m_k`
+$`(k^2 + |V|) / 4 - 2 m_k`
 
-(`TauCeti.PlumbingGraph.latticeCorrectionTerm`) is therefore the maximum of `(k'² + |V|) / 4` over
-the orbit of `k` (`IsNegativeDefinite.isGreatest_latticeCorrectionTerm`). In particular it depends
-only on the orbit (`IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent`), and it is
-unchanged by conjugation `k ↦ -k` (`TauCeti.PlumbingGraph.latticeCorrectionTerm_conjugate`).
-These are the lattice-side normalizations of the grading of lattice homology. The maximum
-`max_{k' ∈ [k]} (k'² + |V|) / 4` is the formula of Ozsváth and Szabó for the correction term of the
-boundary three-manifold of a negative-definite plumbing with at most one bad vertex; that
-identification belongs to Heegaard Floer theory and is not made here.
+({forward}`TauCeti.PlumbingGraph.latticeCorrectionTerm`) is therefore the maximum of
+$`(k'^2 + |V|) / 4` over the orbit of $`k`
+({forward (full := TauCeti.PlumbingGraph.IsNegativeDefinite.isGreatest_latticeCorrectionTerm)}`IsNegativeDefinite.isGreatest_latticeCorrectionTerm`).
+In particular it depends only on the orbit
+({forward (full := TauCeti.PlumbingGraph.IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent)}`IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent`),
+and it is unchanged by conjugation $`k \mapsto -k`
+({forward}`TauCeti.PlumbingGraph.latticeCorrectionTerm_conjugate`). These are the lattice-side
+normalizations of the grading of lattice homology. The maximum $`\max_{k' \in [k]} (k'^2 + |V|) / 4`
+is the formula of Ozsváth and Szabó for the correction term of the boundary three-manifold of a
+negative-definite plumbing with at most one bad vertex; that identification belongs to Heegaard
+Floer theory and is not made here.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.covectorSquare`: the rational square `k · Q⁻¹ k` of a covector.
-* `TauCeti.PlumbingGraph.latticeCorrectionTerm`: the number `(k² + |V|) / 4 - 2 m_k`.
+* {forward}`TauCeti.PlumbingGraph.covectorSquare`: the rational square $`k \cdot Q^{-1} k` of a
+  covector.
+* {forward}`TauCeti.PlumbingGraph.latticeCorrectionTerm`: the number $`(k^2 + |V|) / 4 - 2 m_k`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.covectorSquare_eq_div_det`: `k² = (k · adj Q k) / det Q`.
-* `TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec`:
-  `(k + 2 Q l)² = k² + 4 (⟨k, l⟩ + l · Q l)`.
-* `TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec_eq_sub`: `(k + 2 Q l)² = k² - 8 χ_k(l)`.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.covectorSquare_nonpos`: `k² ≤ 0`.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_le_covectorSquare`: finitely many
-  covectors have square at least `c`.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.isGreatest_covectorSquare`: the largest square in
-  the orbit of `k` is `k² - 8 m_k`.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.isGreatest_latticeCorrectionTerm`: the lattice
-  correction term is `max_{k' ∈ [k]} (k'² + |V|) / 4`.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent`: it
-  is constant on spin^c orbits.
+* {forward}`TauCeti.PlumbingGraph.covectorSquare_eq_div_det`:
+  $`k^2 = (k \cdot \operatorname{adj}(Q, k)) / \det Q`.
+* {forward}`TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec`:
+  $`(k + 2 Q l)^2 = k^2 + 4 (\langle k, l\rangle + l \cdot Q l)`.
+* {forward}`TauCeti.PlumbingGraph.covectorSquare_add_two_mulVec_eq_sub`:
+  $`(k + 2 Q l)^2 = k^2 - 8 \chi_k(l)`.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.covectorSquare_nonpos`: $`k^2 \le 0`.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_le_covectorSquare`: finitely
+  many covectors have square at least $`c`.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.isGreatest_covectorSquare`: the largest square
+  in the orbit of $`k` is $`k^2 - 8 m_k`.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.isGreatest_latticeCorrectionTerm`: the lattice
+  correction term is $`\max_{k' \in [k]} (k'^2 + |V|) / 4`.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent`:
+  it is constant on spin^c orbits.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §2.2 and §3.3 (the identity
-  `(k + 2l)² = k² - 8 χ_k(l)` and the normalization `(k_r² + |V|) / 4 - 2 m_{k_r}`).
-* P. Ozsváth and Z. Szabó, *On the Floer homology of plumbed three-manifolds*, Geom. Topol. **7**
+  $`(k + 2l)^2 = k^2 - 8 \chi_k(l)` and the normalization $`(k_r^2 + |V|) / 4 - 2 m_{k_r}`).
+* P. Ozsváth and Z. Szabó, _On the Floer homology of plumbed three-manifolds_, Geom. Topol. *7*
   (2003), [arXiv:math/0203265](https://arxiv.org/abs/math/0203265), Corollary 1.5 (the correction
-  term as `max (K² + |V|) / 4`).
+  term as $`\max (K^2 + |V|) / 4`).
 -/
 
 public section
@@ -109,22 +123,22 @@ variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
 /-! ### The rational square of a covector -/
 
-/-- The **rational square** `k² = k · Q⁻¹ k` of an integral covector `k`, where `Q⁻¹` is the
-inverse of the intersection matrix over `ℚ`. It is the self-pairing of the rational dual vector
-`Q⁻¹ k`. When `Q` is singular, `Q⁻¹ = 0` in Mathlib's convention and the square is `0`; the
-results below assume `det Q ≠ 0`. -/
+/-- The *rational square* $`k^2 = k \cdot Q^{-1} k` of an integral covector {lean}`k`, where
+$`Q^{-1}` is the inverse of the intersection matrix over $`\mathbb{Q}`. It is the self-pairing of
+the rational dual vector $`Q^{-1} k`. When $`Q` is singular, $`Q^{-1} = 0` in Mathlib's convention
+and the square is $`0`; the results below assume $`\det Q \ne 0`. -/
 noncomputable def covectorSquare (k : V → ℤ) : ℚ :=
   (fun v => (k v : ℚ)) ⬝ᵥ ((P.intersectionMatrix.map ((↑) : ℤ → ℚ))⁻¹ *ᵥ fun v => (k v : ℚ))
 
-/-- The rational square is `k · Q⁻¹ k`, with `Q⁻¹` the rational inverse of the intersection
-matrix. -/
+/-- The rational square is $`k \cdot Q^{-1} k`, with $`Q^{-1}` the rational inverse of the
+intersection matrix. -/
 private theorem covectorSquare_def_aux (k : V → ℤ) :
     P.covectorSquare k =
       (fun v => (k v : ℚ)) ⬝ᵥ ((P.intersectionMatrix.map ((↑) : ℤ → ℚ))⁻¹ *ᵥ fun v => (k v : ℚ)) :=
   rfl
 
-/-- The rational square is `k · Q⁻¹ k`, with `Q⁻¹` the rational inverse of the intersection
-matrix. -/
+/-- The rational square is $`k \cdot Q^{-1} k`, with $`Q^{-1}` the rational inverse of the
+intersection matrix. -/
 theorem covectorSquare_def (k : V → ℤ) :
     P.covectorSquare k =
       (fun v => (k v : ℚ)) ⬝ᵥ ((P.intersectionMatrix.map ((↑) : ℤ → ℚ))⁻¹ *ᵥ fun v => (k v : ℚ)) :=
@@ -135,7 +149,7 @@ theorem covectorSquare_def (k : V → ℤ) :
 theorem covectorSquare_zero : P.covectorSquare 0 = 0 := by
   simp [covectorSquare_def]
 
-/-- The square is even: `(-k)² = k²`. -/
+/-- The square is even: $`(-k)^2 = k^2`. -/
 @[simp]
 theorem covectorSquare_neg (k : V → ℤ) : P.covectorSquare (-k) = P.covectorSquare k := by
   have hneg : (fun v => ((-k) v : ℚ)) = -fun v => (k v : ℚ) := by
@@ -149,9 +163,9 @@ private theorem det_map_intCast :
     (P.intersectionMatrix.map ((↑) : ℤ → ℚ)).det = (P.intersectionMatrix.det : ℚ) :=
   ((Int.castRingHom ℚ).map_det P.intersectionMatrix).symm
 
-/-- **The square through the adjugate.** `k² = (k · adj Q k) / det Q`. This equation needs no
-nonsingularity, since both sides vanish when `det Q = 0`. When `det Q ≠ 0` it shows that
-`det Q • k²` is the integer `k · adj Q k`. -/
+/-- *The square through the adjugate.* $`k^2 = (k \cdot \operatorname{adj}(Q, k)) / \det Q`. This
+equation needs no nonsingularity, since both sides vanish when $`\det Q = 0`. When $`\det Q \ne 0`
+it shows that $`\det Q \cdot k^2` is the integer $`k \cdot \operatorname{adj}(Q, k)`. -/
 theorem covectorSquare_eq_div_det (k : V → ℤ) :
     P.covectorSquare k =
       ((k ⬝ᵥ (P.intersectionMatrix.adjugate *ᵥ k) : ℤ) : ℚ) / P.intersectionMatrix.det := by
@@ -167,15 +181,16 @@ theorem covectorSquare_eq_div_det (k : V → ℤ) :
 
 /-! ### Translation by twice the image of the intersection matrix -/
 
-/-- The image under `Q` of an integral vector, cast to `ℚ`, is the image of the cast vector
-under the rational intersection matrix. -/
+/-- The image under $`Q` of an integral vector, cast to $`\mathbb{Q}`, is the image of the cast
+vector under the rational intersection matrix. -/
 private theorem cast_mulVec (l : V → ℤ) :
     (fun v => ((P.intersectionMatrix *ᵥ l) v : ℚ)) =
       P.intersectionMatrix.map ((↑) : ℤ → ℚ) *ᵥ fun v => (l v : ℚ) := by
   ext v
   exact (Int.castRingHom ℚ).map_mulVec P.intersectionMatrix l v
 
-/-- The characteristic-weight numerator `⟨k, l⟩ + l · Q l`, cast to `ℚ`, in matrix form. -/
+/-- The characteristic-weight numerator $`\langle k, l\rangle + l \cdot Q l`, cast to $`\mathbb{Q}`,
+in matrix form. -/
 private theorem cast_characteristicWeightNumerator (k l : V → ℤ) :
     (P.characteristicWeightNumerator k l : ℚ) =
       (fun v => (k v : ℚ)) ⬝ᵥ (fun v => (l v : ℚ)) +
@@ -185,9 +200,9 @@ private theorem cast_characteristicWeightNumerator (k l : V → ℤ) :
   simp only [dotProduct, mulVec, Finset.mul_sum, Int.cast_add, Int.cast_sum, Int.cast_mul,
     mul_assoc]
 
-/-- **Translating a covector by `2 Q l`.** If the intersection matrix `Q` is nonsingular, then
-`(k + 2 Q l)² = k² + 4 (⟨k, l⟩ + l · Q l)`, where the bracket is the characteristic-weight numerator
-`characteristicWeightNumerator k l`. -/
+/-- *Translating a covector by $`2 Q l`.* If the intersection matrix $`Q` is nonsingular, then
+$`(k + 2 Q l)^2 = k^2 + 4 (\langle k, l\rangle + l \cdot Q l)`, where the bracket is the
+characteristic-weight numerator $`\operatorname{characteristicWeightNumerator}(k, l)`. -/
 theorem covectorSquare_add_two_mulVec (hQ : P.intersectionMatrix.det ≠ 0) (k l : V → ℤ) :
     P.covectorSquare (fun v => k v + 2 * (P.intersectionMatrix *ᵥ l) v) =
       P.covectorSquare k + 4 * P.characteristicWeightNumerator k l := by
@@ -205,9 +220,9 @@ theorem covectorSquare_add_two_mulVec (hQ : P.intersectionMatrix.det ≠ 0) (k l
   simp only [dotProduct_smul, smul_dotProduct, mulVec_smul, smul_eq_mul]
   ring
 
-/-- **Némethi's identity.** For a characteristic covector `k` and a nonsingular intersection
-matrix `Q`, translating `k` by `2 Q l` lowers its square by eight times the characteristic weight
-of `l`: `(k + 2 Q l)² = k² - 8 χ_k(l)`. -/
+/-- *Némethi's identity.* For a characteristic covector {lean}`k` and a nonsingular intersection
+matrix $`Q`, translating {lean}`k` by $`2 Q l` lowers its square by eight times the characteristic
+weight of {lean}`l`: $`(k + 2 Q l)^2 = k^2 - 8 \chi_k(l)`. -/
 theorem covectorSquare_add_two_mulVec_eq_sub (hQ : P.intersectionMatrix.det ≠ 0)
     (k : P.characteristicVectors) (l : V → ℤ) :
     P.covectorSquare (fun v => k.val v + 2 * (P.intersectionMatrix *ᵥ l) v) =
@@ -222,7 +237,7 @@ theorem covectorSquare_add_two_mulVec_eq_sub (hQ : P.intersectionMatrix.det ≠ 
   ring
 
 /-- The squares of two covectors in the same spin^c orbit differ by eight times a characteristic
-weight: if `k' = k + 2 Q l`, then `k'² = k² - 8 χ_k(l)`. -/
+weight: if $`k' = k + 2 Q l`, then $`k'^2 = k^2 - 8 \chi_k(l)`. -/
 theorem IsSpinCEquivalent.exists_covectorSquare_eq_sub (hQ : P.intersectionMatrix.det ≠ 0)
     {k k' : P.characteristicVectors} (hk : P.IsSpinCEquivalent k k') :
     ∃ l : V → ℤ,
@@ -232,8 +247,8 @@ theorem IsSpinCEquivalent.exists_covectorSquare_eq_sub (hQ : P.intersectionMatri
 
 /-! ### Squares on a negative-definite plumbing -/
 
-/-- For a nonsingular intersection matrix, `(det Q)² k²` is the self-pairing of the integral
-vector `adj Q k`. -/
+/-- For a nonsingular intersection matrix, $`(\det Q)^2 k^2` is the self-pairing of the integral
+vector $`\operatorname{adj}(Q, k)`. -/
 private theorem det_sq_mul_covectorSquare (hQ : P.intersectionMatrix.det ≠ 0) (k : V → ℤ) :
     (P.intersectionMatrix.det : ℚ) ^ 2 * P.covectorSquare k =
       P.intersectionForm (P.intersectionMatrix.adjugate *ᵥ k)
@@ -245,8 +260,8 @@ private theorem det_sq_mul_covectorSquare (hQ : P.intersectionMatrix.det ≠ 0) 
 
 variable {P}
 
-/-- **Squares are nonpositive on a negative-definite plumbing**: `k² ≤ 0` for every integral
-covector `k`. -/
+/-- *Squares are nonpositive on a negative-definite plumbing*: $`k^2 \le 0` for every integral
+covector {lean}`k`. -/
 theorem IsNegativeDefinite.covectorSquare_nonpos (h : P.IsNegativeDefinite) (k : V → ℤ) :
     P.covectorSquare k ≤ 0 := by
   have hQ : (P.intersectionMatrix.det : ℚ) ≠ 0 := by exact_mod_cast h.det_intersectionMatrix_ne_zero
@@ -255,8 +270,8 @@ theorem IsNegativeDefinite.covectorSquare_nonpos (h : P.IsNegativeDefinite) (k :
     exact_mod_cast h.intersectionForm_self_nonpos _
   exact nonpos_of_mul_nonpos_right hle (by positivity)
 
-/-- **Finitely many covectors have square above a bound.** On a negative-definite plumbing, only
-finitely many integral covectors `k` have `c ≤ k²`. -/
+/-- *Finitely many covectors have square above a bound.* On a negative-definite plumbing, only
+finitely many integral covectors $`k` have $`c \le k^2`. -/
 theorem IsNegativeDefinite.finite_setOfPred_le_covectorSquare (h : P.IsNegativeDefinite) (c : ℚ) :
     {k : V → ℤ | c ≤ P.covectorSquare k}.Finite := by
   have hQ := h.det_intersectionMatrix_ne_zero
@@ -272,9 +287,9 @@ theorem IsNegativeDefinite.finite_setOfPred_le_covectorSquare (h : P.IsNegativeD
 
 /-! ### The maximal square in a spin^c orbit -/
 
-/-- **The largest square in a spin^c orbit.** On a negative-definite plumbing, the squares of the
-characteristic covectors spin^c equivalent to `k` have the greatest element `k² - 8 m_k`, where
-`m_k` is the minimum of the characteristic weight function `χ_k`. -/
+/-- *The largest square in a spin^c orbit.* On a negative-definite plumbing, the squares of the
+characteristic covectors spin^c equivalent to {lean}`k` have the greatest element $`k^2 - 8 m_k`,
+where $`m_k` is the minimum of the characteristic weight function $`\chi_k`. -/
 theorem IsNegativeDefinite.isGreatest_covectorSquare (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) :
     IsGreatest {q : ℚ | ∃ k', P.IsSpinCEquivalent k k' ∧ q = P.covectorSquare k'.val}
@@ -294,33 +309,34 @@ theorem IsNegativeDefinite.isGreatest_covectorSquare (h : P.IsNegativeDefinite)
 /-! ### The lattice correction term -/
 
 variable (P) in
-/-- The **lattice correction term** of a characteristic covector `k`:
-`(k² + |V|) / 4 - 2 m_k`, where `k²` is the rational square `covectorSquare` and
-`m_k = sInfCharacteristicWeight k` is the infimum of the characteristic weight function. On a
-negative-definite plumbing `m_k` is a minimum, and the term is the maximum of `(k'² + |V|) / 4`
-over the spin^c orbit of `k` (`IsNegativeDefinite.isGreatest_latticeCorrectionTerm`). Off that
-domain the formula uses the junk values of `covectorSquare` (`0` when `Q` is singular) and of
-`sInfCharacteristicWeight` (`0` when the weight is unbounded below). -/
+/-- The *lattice correction term* of a characteristic covector {lean}`k`:
+$`(k^2 + |V|) / 4 - 2 m_k`, where $`k^2` is the rational square {name}`covectorSquare` and
+$`m_k = \operatorname{sInfCharacteristicWeight}(k)` is the infimum of the characteristic weight
+function. On a negative-definite plumbing $`m_k` is a minimum, and the term is the maximum of
+$`(k'^2 + |V|) / 4` over the spin^c orbit of {lean}`k`
+({forward}`IsNegativeDefinite.isGreatest_latticeCorrectionTerm`). Off that domain the formula uses
+the junk values of {name}`covectorSquare` ($`0` when $`Q` is singular) and of
+{name}`sInfCharacteristicWeight` ($`0` when the weight is unbounded below). -/
 noncomputable def latticeCorrectionTerm (k : P.characteristicVectors) : ℚ :=
   (P.covectorSquare k.val + Fintype.card V) / 4 - 2 * P.sInfCharacteristicWeight k
 
 variable (P) in
-/-- The lattice correction term is `(k² + |V|) / 4 - 2 m_k`. -/
+/-- The lattice correction term is $`(k^2 + |V|) / 4 - 2 m_k`. -/
 private theorem latticeCorrectionTerm_def_aux (k : P.characteristicVectors) :
     P.latticeCorrectionTerm k =
       (P.covectorSquare k.val + Fintype.card V) / 4 - 2 * P.sInfCharacteristicWeight k :=
   rfl
 
 variable (P) in
-/-- The lattice correction term is `(k² + |V|) / 4 - 2 m_k`. -/
+/-- The lattice correction term is $`(k^2 + |V|) / 4 - 2 m_k`. -/
 theorem latticeCorrectionTerm_def (k : P.characteristicVectors) :
     P.latticeCorrectionTerm k =
       (P.covectorSquare k.val + Fintype.card V) / 4 - 2 * P.sInfCharacteristicWeight k :=
   latticeCorrectionTerm_def_aux P k
 
-/-- **The lattice correction term is the maximal normalized square of the orbit.** On a
-negative-definite plumbing, `max_{k' ∈ [k]} (k'² + |V|) / 4 = (k² + |V|) / 4 - 2 m_k`, the maximum
-being taken over the characteristic covectors `k'` spin^c equivalent to `k`. -/
+/-- *The lattice correction term is the maximal normalized square of the orbit.* On a
+negative-definite plumbing, $`\max_{k' \in [k]} (k'^2 + |V|) / 4 = (k^2 + |V|) / 4 - 2 m_k`, the
+maximum being taken over the characteristic covectors $`k'` spin^c equivalent to {lean}`k`. -/
 theorem IsNegativeDefinite.isGreatest_latticeCorrectionTerm (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) :
     IsGreatest
@@ -336,7 +352,7 @@ theorem IsNegativeDefinite.isGreatest_latticeCorrectionTerm (h : P.IsNegativeDef
     rw [latticeCorrectionTerm_def]
     linarith
 
-/-- **The lattice correction term depends only on the spin^c orbit.** On a negative-definite
+/-- *The lattice correction term depends only on the spin^c orbit.* On a negative-definite
 plumbing, spin^c equivalent characteristic covectors have the same lattice correction term. -/
 theorem IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent
     (h : P.IsNegativeDefinite) {k k' : P.characteristicVectors} (hk : P.IsSpinCEquivalent k k') :
@@ -353,8 +369,8 @@ theorem IsNegativeDefinite.latticeCorrectionTerm_eq_of_isSpinCEquivalent
   exact h'.unique (h.isGreatest_latticeCorrectionTerm k)
 
 variable (P) in
-/-- **Conjugation invariance.** The conjugate characteristic covector `-k` has the same lattice
-correction term as `k`. -/
+/-- *Conjugation invariance.* The conjugate characteristic covector $`-k` has the same lattice
+correction term as {lean}`k`. -/
 @[simp]
 theorem latticeCorrectionTerm_conjugate (k : P.characteristicVectors) :
     P.latticeCorrectionTerm (P.conjugate k) = P.latticeCorrectionTerm k := by

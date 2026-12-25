@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of conditionally centred Hilbert-valued functions
 
-An integrable, square-integrable function whose conditional expectation given `m` vanishes is
-orthogonal in `L²(μ; H)` to every square-integrable `m`-measurable function. This is the
-self-adjointness of Mathlib's `MeasureTheory.condExpL2` projection, transported to
-`MeasureTheory.condExp` by `MeasureTheory.MemLp.condExpL2_ae_eq_condExp`. The Pythagorean
-identity in `L²` follows.
+An integrable, square-integrable function whose conditional expectation given $`m` vanishes is
+orthogonal in $`L^2(\mu; H)` to every square-integrable $`m`-measurable function. This is the
+self-adjointness of Mathlib's {name}`MeasureTheory.condExpL2` projection, transported to
+{name}`MeasureTheory.condExp` by {name}`MeasureTheory.MemLp.condExpL2_ae_eq_condExp`. The
+Pythagorean identity in $`L^2` follows.
 
 ## Main results
 
-* `MeasureTheory.integral_inner_eq_zero_of_condExp_eq_zero`: orthogonality of an integrable
+* {forward}`MeasureTheory.integral_inner_eq_zero_of_condExp_eq_zero`: orthogonality of an integrable
   function with vanishing conditional expectation to the conditioning-measurable functions.
-* `MeasureTheory.eLpNorm_add_sq_eq_of_condExp_eq_zero`: the corresponding Pythagorean identity in
-  `L²`.
+* {forward}`MeasureTheory.eLpNorm_add_sq_eq_of_condExp_eq_zero`: the corresponding Pythagorean
+  identity in $`L^2`.
 -/
 
 public section
@@ -34,8 +37,8 @@ variable {Ω H : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
   {𝕜 : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [NormedSpace ℝ H]
   [CompleteSpace H]
 
-/-- An integrable and square-integrable function `g` with `μ[g | m] = 0` is orthogonal in
-`L²(μ; H)` to every square-integrable a.e. `m`-measurable function `f`. -/
+/-- An integrable and square-integrable function {lean}`g` with $`\mu[g | m] = 0` is orthogonal in
+$`L^2(\mu; H)` to every square-integrable a.e. {lean}`m`-measurable function {lean}`f`. -/
 theorem integral_inner_eq_zero_of_condExp_eq_zero (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
     {f g : Ω → H} (hf : AEStronglyMeasurable[m] f μ) (hf₂ : MemLp f 2 μ) (hg₁ : Integrable g μ)
     (hg₂ : MemLp g 2 μ) (hg : μ[g | m] =ᵐ[μ] 0) : ∫ ω, ⟪g ω, f ω⟫_𝕜 ∂μ = 0 := by
@@ -53,9 +56,9 @@ theorem integral_inner_eq_zero_of_condExp_eq_zero (hm : m ≤ m₀) [SigmaFinite
 
 variable (𝕜) in
 include 𝕜 in
-/-- **Pythagoras for conditionally centred functions.** If `f` is square-integrable and
-a.e. `m`-measurable and `g` is integrable and square-integrable with `μ[g | m] = 0`, then
-`‖f + g‖₂² = ‖f‖₂² + ‖g‖₂²` in a Hilbert space over `𝕜`. -/
+/-- *Pythagoras for conditionally centred functions.* If {lean}`f` is square-integrable and a.e.
+{lean}`m`-measurable and {lean}`g` is integrable and square-integrable with $`\mu[g | m] = 0`, then
+$`\|f + g\|_2^2 = \|f\|_2^2 + \|g\|_2^2` in a Hilbert space over {lean}`𝕜`. -/
 theorem eLpNorm_add_sq_eq_of_condExp_eq_zero (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
     {f g : Ω → H} (hf : AEStronglyMeasurable[m] f μ) (hf₂ : MemLp f 2 μ) (hg₁ : Integrable g μ)
     (hg₂ : MemLp g 2 μ) (hg : μ[g | m] =ᵐ[μ] 0) :

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
 public import TauCeti.LowDimTopology.Plumbing.Filtration.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice-homology weight filtration
@@ -18,18 +21,18 @@ the homology of the full complex is the filtered colimit of the sublevel homolog
 plumbing is negative definite, the sublevel chain groups are finitely generated, so this result is
 the bridge from finite sublevel calculations to the untruncated invariant.
 
-The proof uses `TauCeti.moduleCat_ab5OfSize`, obtained by transporting Mathlib's AB5 result for
-abelian groups along the forgetful functor from modules. Exactness of filtered colimits makes
+The proof uses {name}`TauCeti.moduleCat_ab5OfSize`, obtained by transporting Mathlib's AB5 result
+for abelian groups along the forgetful functor from modules. Exactness of filtered colimits makes
 homology commute with the integer-indexed colimit.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.latticeWeightSublevelHomologyFunctor`: the filtered diagram of sublevel
-  homology modules.
-* `TauCeti.PlumbingGraph.latticeWeightSublevelHomologyCocone`: the canonical cocone into full
-  lattice homology.
-* `TauCeti.PlumbingGraph.latticeWeightSublevelHomologyCoconeIsColimit`: full lattice homology is
-  the colimit of the sublevel homologies.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelHomologyFunctor`: the filtered diagram of
+  sublevel homology modules.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelHomologyCocone`: the canonical cocone into
+  full lattice homology.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelHomologyCoconeIsColimit`: full lattice
+  homology is the colimit of the sublevel homologies.
 
 ## References
 
@@ -48,14 +51,14 @@ namespace PlumbingGraph
 variable {V : Type*} [DecidableEq V] [Fintype V]
 
 /-- The integer-indexed diagram of characteristic-weight sublevel homology modules in cubical
-degree `q`. Its transition maps are induced by the inclusions of weight sublevel complexes. -/
+degree {lean}`q`. Its transition maps are induced by the inclusions of weight sublevel complexes. -/
 noncomputable def latticeWeightSublevelHomologyFunctor (P : PlumbingGraph V)
     (k : P.characteristicVectors) (q : ℕ) : Functor ℤ (ModuleCat PlumbingCoefficient) :=
   P.latticeWeightSublevelFunctor k ⋙
     HomologicalComplex.homologyFunctor (ModuleCat PlumbingCoefficient) (ComplexShape.down ℕ) q
 
-/-- The object at level `N` of the weight-sublevel homology diagram is the homology of the
-level-`N` subcomplex. -/
+/-- The object at level {lean}`N` of the weight-sublevel homology diagram is the homology of the
+level-{lean}`N` subcomplex. -/
 @[simp]
 theorem latticeWeightSublevelHomologyFunctor_obj (P : PlumbingGraph V)
     (k : P.characteristicVectors) (q : ℕ) (N : ℤ) :
@@ -96,8 +99,8 @@ theorem latticeWeightSublevelHomologyCocone_pt (P : PlumbingGraph V)
     HomologicalComplex.homologyFunctor_obj, P.latticeWeightSublevelCocone_pt,
     latticeChainHomology_def]
 
-/-- The leg at level `N` of the weight-sublevel homology cocone is the map on homology induced by
-the inclusion of the level-`N` sublevel complex into the full lattice chain complex. -/
+/-- The leg at level {lean}`N` of the weight-sublevel homology cocone is the map on homology induced
+by the inclusion of the level-{lean}`N` sublevel complex into the full lattice chain complex. -/
 @[simp]
 theorem latticeWeightSublevelHomologyCocone_ι_app (P : PlumbingGraph V)
     (k : P.characteristicVectors) (q : ℕ) (N : ℤ) :

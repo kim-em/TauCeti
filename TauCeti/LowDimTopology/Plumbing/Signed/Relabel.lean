@@ -8,46 +8,51 @@ module
 public import TauCeti.Data.Finset.Inversions
 public import TauCeti.LowDimTopology.Plumbing.Cube.Map
 public import TauCeti.LowDimTopology.Plumbing.Signed.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation isomorphism of a relabelling of the vertices
 
-The oriented weighted boundary `TauCeti.PlumbingCube.signedWeightedBoundary` of the lattice cubes
-depends on a linear order of the vertices: a cube `(x, S)` carries the orientation of `S` listed in
-increasing order, and its face in a direction `v` the sign `(-1) ^ i` of the position `i` of `v`.
-This file shows that a different order, or more generally a relabelling of the vertices along an
-equivalence `e : V ≃ W` of linearly ordered vertex sets, gives an isomorphic complex, through the
-orientation isomorphism: the cube `(x, S)` goes to the relabelled cube `(x ∘ e.symm, e(S))`
-(`TauCeti.PlumbingCube.map`), multiplied by the sign `(-1) ^ inv` of the permutation comparing the
-increasing listing of `S` with that of `e(S)`. Here `inv` is the number of pairs of directions
-whose order `e` reverses (`Finset.inversions`).
+The oriented weighted boundary {name}`TauCeti.PlumbingCube.signedWeightedBoundary` of the lattice
+cubes depends on a linear order of the vertices: a cube $`(x, S)` carries the orientation of $`S`
+listed in increasing order, and its face in a direction $`v` the sign $`(-1)^i` of the position $`i`
+of $`v`. This file shows that a different order, or more generally a relabelling of the vertices
+along an equivalence $`e : V \simeq W` of linearly ordered vertex sets, gives an isomorphic complex,
+through the orientation isomorphism: the cube $`(x, S)` goes to the relabelled cube
+$`(x \circ e^{-1}, e(S))` ({name}`TauCeti.PlumbingCube.map`), multiplied by the sign
+$`(-1)^{\operatorname{inv}}` of the permutation comparing the increasing listing of $`S` with that
+of $`e(S)`. Here $`\operatorname{inv}` is the number of pairs of directions whose order $`e`
+reverses ({name}`Finset.inversions`).
 
-The sign is what makes this a chain map. Erasing a direction `v` from `S` changes the number of
-reversed pairs by the number of directions on whose side of `v` the two orders disagree, which has
-the parity of the sum of the positions of `v` in `S` and of `e v` in `e(S)`
-(`Finset.neg_one_pow_card_inversions_insert`). So the position sign of the face in `S`, times the
-orientation sign of `S`, is the position sign of the relabelled face in `e(S)`, times the
-orientation sign of `S \ v` (`TauCeti.PlumbingCube.neg_one_pow_card_inversions_mul_directionIndex`).
+The sign is what makes this a chain map. Erasing a direction $`v` from $`S` changes the number of
+reversed pairs by the number of directions on whose side of $`v` the two orders disagree, which has
+the parity of the sum of the positions of $`v` in $`S` and of $`e(v)` in $`e(S)`
+({name}`Finset.neg_one_pow_card_inversions_insert`). So the position sign of the face in $`S`, times
+the orientation sign of $`S`, is the position sign of the relabelled face in $`e(S)`, times the
+orientation sign of $`S \setminus v`
+({forward}`TauCeti.PlumbingCube.neg_one_pow_card_inversions_mul_directionIndex`).
 
 The weights only have to correspond under the relabelling. The cube weights of a plumbing graph do
 not depend on the order of its vertices, so a change of the vertex order induces the orientation
 isomorphism of its oriented lattice complexes; this is carried out for the genus-corrected weight
-in `TauCeti.LowDimTopology.Plumbing.Signed.Genus.Relabel`.
+in {module -checked}`TauCeti.LowDimTopology.Plumbing.Signed.Genus.Relabel`.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.orientationEquiv`: the orientation isomorphism of the chains of cubes
-  along an equivalence of linearly ordered vertex sets.
+* {forward}`TauCeti.PlumbingCube.orientationEquiv`: the orientation isomorphism of the chains of
+  cubes along an equivalence of linearly ordered vertex sets.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.orientationEquiv_single`: it sends a cube to its relabelling, with the sign
-  of the reversed pairs of directions.
-* `TauCeti.PlumbingCube.orientationEquiv_symm`, `TauCeti.PlumbingCube.orientationEquiv_trans`: its
-  inverse is the orientation isomorphism of the inverse equivalence, and it is compatible with
-  composition.
-* `TauCeti.PlumbingCube.signedWeightedBoundary_comp_orientationEquiv`: **the orientation
-  isomorphism is a chain map** between the weighted boundaries for corresponding weights.
+* {forward}`TauCeti.PlumbingCube.orientationEquiv_single`: it sends a cube to its relabelling, with
+  the sign of the reversed pairs of directions.
+* {forward}`TauCeti.PlumbingCube.orientationEquiv_symm`,
+  {forward}`TauCeti.PlumbingCube.orientationEquiv_trans`: its inverse is the orientation isomorphism
+  of the inverse equivalence, and it is compatible with composition.
+* {forward}`TauCeti.PlumbingCube.signedWeightedBoundary_comp_orientationEquiv`: *the orientation
+  isomorphism is a chain map* between the weighted boundaries for corresponding weights.
 
 ## References
 
@@ -65,9 +70,10 @@ namespace PlumbingCube
 
 variable {V W : Type*} [LinearOrder V] [LinearOrder W]
 
-/-- **The sign rule of the orientation isomorphism.** For a direction `v` of a cube `C`, the
-orientation sign of the directions of `C` times the position sign of `e v` in the relabelled cube
-is the orientation sign of the directions other than `v` times the position sign of `v` in `C`. -/
+/-- *The sign rule of the orientation isomorphism.* For a direction {lean}`v` of a cube {name}`C`,
+the orientation sign of the directions of {name}`C` times the position sign of {lean}`e v` in the
+relabelled cube is the orientation sign of the directions other than {lean}`v` times the position
+sign of {lean}`v` in {name}`C`. -/
 theorem neg_one_pow_card_inversions_mul_directionIndex {M : Type*} [Monoid M] [HasDistribNeg M]
     (e : V ≃ W) (C : PlumbingCube V) {v : V} (hv : v ∈ C.directions) :
     (-1 : M) ^ #(C.directions.inversions e) * (-1) ^ (C.map e).directionIndex (e v) =
@@ -105,9 +111,10 @@ private theorem relabelChain_comp_relabelChain_symm (e : V ≃ W) :
   rw [Equiv.symm_symm] at h
   rw [h, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
 
-/-- The **orientation isomorphism** of the chains of cubes along an equivalence `e : V ≃ W` of
-linearly ordered vertex sets: a cube `(x, S)` goes to the relabelled cube `(x ∘ e.symm, e(S))`,
-times `(-1)` to the number of pairs of directions in `S` whose order `e` reverses. -/
+/-- The *orientation isomorphism* of the chains of cubes along an equivalence $`e : V \simeq W` of
+linearly ordered vertex sets: a cube $`(x, S)` goes to the relabelled cube
+$`(x \circ e^{-1}, e(S))`, times $`(-1)` to the number of pairs of directions in $`S` whose order
+{lean}`e` reverses. -/
 noncomputable def orientationEquiv (e : V ≃ W) :
     (PlumbingCube V →₀ A) ≃ₗ[A] PlumbingCube W →₀ A :=
   LinearEquiv.ofLinearMap (relabelChain A e) (relabelChain A e.symm)
@@ -121,8 +128,8 @@ theorem orientationEquiv_single (e : V ≃ W) (C : PlumbingCube V) (a : A) :
       Finsupp.single (C.map e) ((-1 : A) ^ #(C.directions.inversions e) * a) :=
   relabelChain_single A e C a
 
-/-- The inverse of the orientation isomorphism along `e` is the orientation isomorphism along
-`e.symm`. -/
+/-- The inverse of the orientation isomorphism along {lean}`e` is the orientation isomorphism along
+{lean}`e.symm`. -/
 @[simp]
 theorem orientationEquiv_symm (e : V ≃ W) :
     (orientationEquiv A e).symm = orientationEquiv A e.symm :=
@@ -136,8 +143,9 @@ theorem orientationEquiv_refl :
   refine LinearEquiv.toLinearMap_injective (Finsupp.lhom_ext' fun C => LinearMap.ext_ring ?_)
   simp [inversions_eq_empty_of_monotone monotone_id]
 
-/-- **The orientation isomorphisms compose**: the orientation isomorphism along `e` followed by
-the one along `f` is the one along `e.trans f`, since inversion signs are multiplicative. -/
+/-- *The orientation isomorphisms compose*: the orientation isomorphism along {lean}`e` followed by
+the one along {lean}`f` is the one along {lean}`e.trans f`, since inversion signs are
+multiplicative. -/
 theorem orientationEquiv_trans {X : Type*} [LinearOrder X] (e : V ≃ W) (f : W ≃ X) :
     (orientationEquiv A e).trans (orientationEquiv A f) = orientationEquiv A (e.trans f) := by
   refine LinearEquiv.toLinearMap_injective (Finsupp.lhom_ext' fun C => LinearMap.ext_ring ?_)
@@ -147,10 +155,11 @@ theorem orientationEquiv_trans {X : Type*} [LinearOrder X] (e : V ≃ W) (f : W 
   rw [Equiv.coe_toEmbedding] at h
   rw [Equiv.coe_trans, h, mul_comm]
 
-/-- **A relabelling of the vertices induces the orientation isomorphism.** For an equivalence
-`e : V ≃ W` of linearly ordered vertex sets and cube weights `w` and `w'` that agree under the
-relabelling, the orientation isomorphism intertwines the oriented weighted boundaries. In
-particular a change of the order of the vertices gives isomorphic oriented complexes. -/
+/-- *A relabelling of the vertices induces the orientation isomorphism.* For an equivalence
+$`e : V \simeq W` of linearly ordered vertex sets and cube weights {lean}`w` and {lean}`w'` that
+agree under the relabelling, the orientation isomorphism intertwines the oriented weighted
+boundaries. In particular a change of the order of the vertices gives isomorphic oriented complexes.
+-/
 theorem signedWeightedBoundary_comp_orientationEquiv (R : Type*) [CommRing R] (e : V ≃ W)
     {w : PlumbingCube V → ℤ} {w' : PlumbingCube W → ℤ} (hw : ∀ C, w' (C.map e) = w C) :
     signedWeightedBoundary R w' ∘ₗ (orientationEquiv R[X] e).toLinearMap =

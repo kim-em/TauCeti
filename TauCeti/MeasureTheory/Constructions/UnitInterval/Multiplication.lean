@@ -7,21 +7,31 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Eigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate multiplication on `Lᵖ([0, 1])`
+# Coordinate multiplication on $`L^p([0, 1])`
 
-Defines the essentially bounded coordinate symbol `TauCeti.unitInterval.coordLp` (`t ↦ (t : ℂ)`)
-on the unit interval with Lebesgue measure and proves that multiplication by `coordLp` on
-`Lp E p (volume : Measure unitInterval)` (`1 ≤ p ≤ ∞`) has no eigenvalues.
+Defines the essentially bounded coordinate symbol {forward}`TauCeti.unitInterval.coordLp`
+($`t \mapsto (t : \mathbb{C})`) on the unit interval with Lebesgue measure and proves that
+multiplication by {forward (full := TauCeti.unitInterval.coordLp)}`coordLp` on
+$`L^p(\operatorname{unitInterval}, E)` (with respect to Lebesgue measure) ($`1 \le p \le \infty`)
+has no eigenvalues.
 
 ## Main declarations
 
-* `TauCeti.unitInterval.coordLp`: the coordinate symbol `t ↦ (t : ℂ)` in `Lp ℂ ∞ volume`.
-* `TauCeti.unitInterval.coeFn_coordLp`: `coordLp` agrees with `t ↦ (t : ℂ)` almost everywhere.
-* `TauCeti.unitInterval.star_coordLp`: `coordLp` is self-adjoint.
-* `TauCeti.unitInterval.not_hasEigenvalue_multiplicationOperator_coordLp`: multiplication by
-  `coordLp` on `Lp E p volume` has no eigenvalues.
+* {forward}`TauCeti.unitInterval.coordLp`: the coordinate symbol $`t \mapsto (t : \mathbb{C})` in
+  {lean}`MeasureTheory.Lp ℂ (⊤ : ENNReal) (MeasureTheory.volume : MeasureTheory.Measure unitInterval)`.
+* {forward}`TauCeti.unitInterval.coeFn_coordLp`:
+  {forward (full := TauCeti.unitInterval.coordLp)}`coordLp` agrees with
+  $`t \mapsto (t : \mathbb{C})` almost everywhere.
+* {forward}`TauCeti.unitInterval.star_coordLp`:
+  {forward (full := TauCeti.unitInterval.coordLp)}`coordLp` is self-adjoint.
+* {forward}`TauCeti.unitInterval.not_hasEigenvalue_multiplicationOperator_coordLp`: multiplication
+  by {forward (full := TauCeti.unitInterval.coordLp)}`coordLp` on $`L^p(\operatorname{volume}; E)`
+  has no eigenvalues.
 -/
 
 public section
@@ -33,12 +43,14 @@ open scoped ENNReal unitInterval
 
 namespace TauCeti.unitInterval
 
-/-- The bounded coordinate symbol `t ↦ (t : ℂ)` in `Lp ℂ ∞ (volume : Measure unitInterval)`. -/
+/-- The bounded coordinate symbol $`t \mapsto (t : \mathbb{C})` in
+{lean}`Lp ℂ ∞ (volume : Measure unitInterval)`. -/
 def coordLp : Lp ℂ ∞ (volume : Measure I) :=
   ContinuousMap.toLp ∞ (volume : Measure I) ℂ
     ⟨fun t : I ↦ ((t : ℝ) : ℂ), Complex.continuous_ofReal.comp continuous_subtypeVal⟩
 
-/-- Almost everywhere on `unitInterval`, `coordLp` evaluates to `t ↦ (t : ℂ)`. -/
+/-- Almost everywhere on {name}`unitInterval`, {name}`coordLp` evaluates to
+$`t \mapsto (t : \mathbb{C})`. -/
 theorem coeFn_coordLp :
     ⇑coordLp =ᵐ[volume] fun t : I ↦ ((t : ℝ) : ℂ) := by
   rw [coordLp]
@@ -46,13 +58,13 @@ theorem coeFn_coordLp :
     ⟨fun t : I ↦ ((t : ℝ) : ℂ), Complex.continuous_ofReal.comp continuous_subtypeVal⟩] with t ht
   rw [ht, ContinuousMap.coe_mk]
 
-/-- The real-valued coordinate symbol `coordLp` is self-adjoint. -/
+/-- The real-valued coordinate symbol {name}`coordLp` is self-adjoint. -/
 @[simp]
 theorem star_coordLp : star coordLp = coordLp :=
   Lp.star_eq_self_of_ae_eq_ofReal coeFn_coordLp
 
-/-- Multiplication by the coordinate function `t ↦ (t : ℂ)` on `Lp E p (volume : Measure I)`
-(`1 ≤ p ≤ ∞`) has no eigenvalues. -/
+/-- Multiplication by the coordinate function $`t \mapsto (t : \mathbb{C})` on
+{lean}`Lp E p (volume : Measure I)` ($`1 \le p \le \infty`) has no eigenvalues. -/
 theorem not_hasEigenvalue_multiplicationOperator_coordLp
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (c : ℂ) :
     ¬ Module.End.HasEigenvalue

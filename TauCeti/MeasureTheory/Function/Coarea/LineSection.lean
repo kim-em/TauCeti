@@ -10,52 +10,58 @@ public import TauCeti.MeasureTheory.Function.Coarea.Eilenberg
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the points of a set on parallel lines
 
-Let `E` be a real inner product space of finite dimension `n` and `e` a nonzero vector. The lines
-parallel to `e` are parametrized by their intersection `y` with the orthogonal hyperplane
-`(ℝ ∙ e)ᗮ`, and the line through `y` meets a set `A ⊆ E` in the points `y + t • e` with `t` in the
-line section `{t | y + t • e ∈ A}`. Integrating the number of these points over the hyperplane
-gives at most a constant times the `(n - 1)`-dimensional Hausdorff measure of `A`:
+Let $`E` be a real inner product space of finite dimension $`n` and $`e` a nonzero vector. The lines
+parallel to $`e` are parametrized by their intersection $`y` with the orthogonal hyperplane
+$`(\mathbb{R} \cdot e)^\perp`, and the line through $`y` meets a set $`A \subseteq E` in the points
+$`y + t \cdot e` with $`t` in the line section $`\{t \mid y + t \cdot e \in A\}`. Integrating the
+number of these points over the hyperplane gives at most a constant times the $`(n - 1)`-dimensional
+Hausdorff measure of $`A`:
 
-`∫_{(ℝ ∙ e)ᗮ} #{t | y + t • e ∈ A} dμ(y) ≤ μ(B_{n-1}) · Hⁿ⁻¹(A)`
+$`\int_{(\mathbb{R} \cdot e)^\perp} \#\{t \mid y + t \cdot e \in A\} \, d\mu(y) \le \mu(B_{n-1}) \cdot H^{n-1}(A)`
 
-(`TauCeti.lintegral_encard_lineSection_le`) for any additive Haar measure `μ` on the hyperplane,
-where `B_{n-1}` is the unit ball of the hyperplane; for the volume and the normalized Hausdorff
-measure `μHE[n - 1]` the constant is `2ⁿ⁻¹`
-(`TauCeti.lintegral_encard_lineSection_le_euclideanHausdorffMeasure`). So if `Hⁿ⁻¹(A)` is finite,
-almost every line parallel to `e` meets `A` in finitely many points
-(`TauCeti.ae_finite_lineSection`, `TauCeti.ae_finite_lineSection_of_euclideanHausdorffMeasure`).
-No measurability of `A` is assumed; for non-measurable integrands `∫⁻` is the lower integral.
+({forward}`TauCeti.lintegral_encard_lineSection_le`) for any additive Haar measure $`\mu` on the
+hyperplane, where $`B_{n-1}` is the unit ball of the hyperplane; for the volume and the normalized
+Hausdorff measure $`\mu_{HE}[n - 1]` the constant is $`2^{n-1}`
+({forward}`TauCeti.lintegral_encard_lineSection_le_euclideanHausdorffMeasure`). So if $`H^{n-1}(A)`
+is finite, almost every line parallel to $`e` meets $`A` in finitely many points
+({forward}`TauCeti.ae_finite_lineSection`,
+{forward}`TauCeti.ae_finite_lineSection_of_euclideanHausdorffMeasure`). No measurability of $`A` is
+assumed; for non-measurable integrands {name}`MeasureTheory.lintegral` is the lower integral.
 
-This is the projection bound in the proof of Federer's criterion for finite perimeter: applied
-to the essential boundary of a set, it bounds the integrated number of essential boundary points
-of the line sections. The proof applies Eilenberg's inequality
-`LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le` in dimension `0` to Mathlib's
-orthogonal projection onto `(ℝ ∙ e)ᗮ`, which is `1`-Lipschitz
-(`Submodule.lipschitzWith_orthogonalProjectionOnto`), and whose fiber over `y` is the line through
-`y` parallel to `e`; zero-dimensional Hausdorff measure counts points.
+This is the projection bound in the proof of Federer's criterion for finite perimeter: applied to
+the essential boundary of a set, it bounds the integrated number of essential boundary points of the
+line sections. The proof applies Eilenberg's inequality
+{name}`LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le` in dimension $`0` to Mathlib's
+orthogonal projection onto $`(\mathbb{R} \cdot e)^\perp`, which is $`1`-Lipschitz
+({name}`Submodule.lipschitzWith_orthogonalProjectionOnto`), and whose fiber over $`y` is the line
+through $`y` parallel to $`e`; zero-dimensional Hausdorff measure counts points.
 
 ## Main results
 
-* `TauCeti.inter_preimage_orthogonalProjectionOnto_singleton_eq_image`,
-  `TauCeti.tsum_inter_preimage_orthogonalProjectionOnto_singleton`: the fiber of the orthogonal
-  projection onto `(ℝ ∙ e)ᗮ` over `y` is the line through `y` parallel to `e`, so sums over the
-  points of `A` in a fiber are sums over a line section.
-* `TauCeti.lintegral_encard_lineSection_le`: the integrated number of points of `A` on the lines
-  parallel to `e` is at most `μ(B_{n-1}) · Hⁿ⁻¹(A)` for any additive Haar measure `μ` on the
-  hyperplane, and
-  `TauCeti.lintegral_encard_lineSection_le_euclideanHausdorffMeasure`: at most
-  `2ⁿ⁻¹ μHE[n - 1](A)`.
-* `TauCeti.ae_finite_lineSection` and `TauCeti.ae_finite_lineSection_of_euclideanHausdorffMeasure`:
-  if `Hⁿ⁻¹(A) < ∞`, almost every line parallel to `e` meets `A` in finitely many points.
+* {forward}`TauCeti.inter_preimage_orthogonalProjectionOnto_singleton_eq_image`,
+  {forward}`TauCeti.tsum_inter_preimage_orthogonalProjectionOnto_singleton`: the fiber of the
+  orthogonal projection onto $`(\mathbb{R} \cdot e)^\perp` over $`y` is the line through $`y`
+  parallel to $`e`, so sums over the points of $`A` in a fiber are sums over a line section.
+* {forward}`TauCeti.lintegral_encard_lineSection_le`: the integrated number of points of $`A` on the
+  lines parallel to $`e` is at most $`\mu(B_{n-1}) \cdot H^{n-1}(A)` for any additive Haar measure
+  $`\mu` on the hyperplane, and
+  {forward}`TauCeti.lintegral_encard_lineSection_le_euclideanHausdorffMeasure`: at most
+  $`2^{n-1} \mu_{HE}[n - 1](A)`.
+* {forward}`TauCeti.ae_finite_lineSection` and
+  {forward}`TauCeti.ae_finite_lineSection_of_euclideanHausdorffMeasure`: if $`H^{n-1}(A) < \infty`,
+  almost every line parallel to $`e` meets $`A` in finitely many points.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 2.10.25 and 4.5.11.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* H. Federer, _Geometric Measure Theory_, 2.10.25 and 4.5.11.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.4.1 and §5.11.
 -/
 
@@ -68,9 +74,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace TauCeti
 
-/-- The fiber of `A` over `y` under the orthogonal projection onto `(ℝ ∙ e)ᗮ` is the image of the
-line section `{t | y + t • e ∈ A}` under the parametrization `t ↦ y + t • e` of the line through
-`y` parallel to `e`. -/
+/-- The fiber of {lean}`A` over {lean}`y` under the orthogonal projection onto {lean}`(ℝ ∙ e)ᗮ` is
+the image of the line section $`\{t \mid y + t \cdot e \in A\}` under the parametrization
+$`t \mapsto y + t \cdot e` of the line through {lean}`y` parallel to {lean}`e`. -/
 theorem inter_preimage_orthogonalProjectionOnto_singleton_eq_image {e : E} (A : Set E)
     (y : (ℝ ∙ e)ᗮ) :
     A ∩ (ℝ ∙ e)ᗮ.orthogonalProjectionOnto ⁻¹' {y} =
@@ -85,8 +91,9 @@ theorem inter_preimage_orthogonalProjectionOnto_singleton_eq_image {e : E} (A : 
   · rintro ⟨t, ht, rfl⟩
     exact ⟨ht, t, rfl⟩
 
-/-- A sum over the fiber of `A` over `y` under the orthogonal projection onto `(ℝ ∙ e)ᗮ` is the sum
-over the line section `{t | y + t • e ∈ A}` at the points `y + t • e`. -/
+/-- A sum over the fiber of {lean}`A` over {lean}`y` under the orthogonal projection onto
+{lean}`(ℝ ∙ e)ᗮ` is the sum over the line section $`\{t \mid y + t \cdot e \in A\}` at the points
+$`y + t \cdot e`. -/
 theorem tsum_inter_preimage_orthogonalProjectionOnto_singleton {α : Type*} [AddCommMonoid α]
     [TopologicalSpace α] {e : E} (he : e ≠ 0) (A : Set E) (f : E → α) (y : (ℝ ∙ e)ᗮ) :
     ∑' x : ↥(A ∩ (ℝ ∙ e)ᗮ.orthogonalProjectionOnto ⁻¹' {y}), f x =
@@ -95,8 +102,8 @@ theorem tsum_inter_preimage_orthogonalProjectionOnto_singleton {α : Type*} [Add
     tsum_image f (g := fun t : ℝ => (y : E) + t • e)
       fun a _ b _ h => smul_left_injective ℝ he (add_left_cancel h)]
 
-/-- The fiber of `A` over `y` under the orthogonal projection onto `(ℝ ∙ e)ᗮ` has as many points
-as the line section `{t | y + t • e ∈ A}`. -/
+/-- The fiber of {lean}`A` over {lean}`y` under the orthogonal projection onto {lean}`(ℝ ∙ e)ᗮ` has
+as many points as the line section $`\{t \mid y + t \cdot e \in A\}`. -/
 private theorem hausdorffMeasure_zero_inter_preimage_eq_encard [MeasurableSpace E] [BorelSpace E]
     {e : E} (he : e ≠ 0) (A : Set E) (y : (ℝ ∙ e)ᗮ) :
     μH[0] (A ∩ (ℝ ∙ e)ᗮ.orthogonalProjectionOnto ⁻¹' {y}) =
@@ -108,11 +115,11 @@ private theorem hausdorffMeasure_zero_inter_preimage_eq_encard [MeasurableSpace 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The projection bound.** For a nonzero vector `e` of an `n`-dimensional real inner product
-space and any set `A`, the number of points of `A` on the line through `y` parallel to `e`,
-integrated over the orthogonal hyperplane `(ℝ ∙ e)ᗮ` against an additive Haar measure `μ`, is at
-most the `μ`-measure of the unit ball of the hyperplane times the `(n - 1)`-dimensional Hausdorff
-measure of `A`. -/
+/-- *The projection bound.* For a nonzero vector {lean}`e` of an $`n`-dimensional real inner product
+space and any set {lean}`A`, the number of points of {lean}`A` on the line through $`y` parallel to
+{lean}`e`, integrated over the orthogonal hyperplane {lean}`(ℝ ∙ e)ᗮ` against an additive Haar
+measure {lean}`μ`, is at most the {lean}`μ`-measure of the unit ball of the hyperplane times the
+$`(n - 1)`-dimensional Hausdorff measure of {lean}`A`. -/
 theorem lintegral_encard_lineSection_le {e : E} (he : e ≠ 0) (A : Set E)
     (μ : Measure (ℝ ∙ e)ᗮ) [μ.IsAddHaarMeasure] :
     ∫⁻ y, ({t : ℝ | (y : E) + t • e ∈ A}.encard : ℝ≥0∞) ∂μ ≤
@@ -123,10 +130,10 @@ theorem lintegral_encard_lineSection_le {e : E} (he : e ≠ 0) (A : Set E)
     add_zero, Submodule.finrank_orthogonal_span_singleton_eq_finrank_sub_one he] at h
   exact h
 
-/-- **The projection bound for the normalized Hausdorff measure.** For a nonzero vector `e` of an
-`n`-dimensional real inner product space and any set `A`, the number of points of `A` on the line
-through `y` parallel to `e`, integrated over the orthogonal hyperplane `(ℝ ∙ e)ᗮ` against its
-volume, is at most `2ⁿ⁻¹ μHE[n - 1](A)`. -/
+/-- *The projection bound for the normalized Hausdorff measure.* For a nonzero vector {lean}`e` of
+an $`n`-dimensional real inner product space and any set {lean}`A`, the number of points of
+{lean}`A` on the line through $`y` parallel to {lean}`e`, integrated over the orthogonal hyperplane
+{lean}`(ℝ ∙ e)ᗮ` against its volume, is at most $`2^{n-1} \mu_{HE}[n - 1](A)`. -/
 theorem lintegral_encard_lineSection_le_euclideanHausdorffMeasure {e : E} (he : e ≠ 0)
     (A : Set E) :
     ∫⁻ y : (ℝ ∙ e)ᗮ, ({t : ℝ | (y : E) + t • e ∈ A}.encard : ℝ≥0∞) ≤
@@ -138,9 +145,9 @@ theorem lintegral_encard_lineSection_le_euclideanHausdorffMeasure {e : E} (he : 
     ← mul_assoc,
     ENNReal.mul_div_cancel (pow_ne_zero _ two_ne_zero) (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)]
 
-/-- If `A` has finite `(n - 1)`-dimensional Hausdorff measure in an `n`-dimensional real inner
-product space, then almost every line parallel to a nonzero vector `e` meets `A` in finitely many
-points. -/
+/-- If {lean}`A` has finite $`(n - 1)`-dimensional Hausdorff measure in an $`n`-dimensional real
+inner product space, then almost every line parallel to a nonzero vector {lean}`e` meets {lean}`A`
+in finitely many points. -/
 theorem ae_finite_lineSection {e : E} (he : e ≠ 0) (ν : Measure (ℝ ∙ e)ᗮ) [ν.IsAddHaarMeasure]
     {A : Set E} (hA : μH[(finrank ℝ E - 1 : ℕ)] A ≠ ∞) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ ∂ν, {t : ℝ | (y : E) + t • e ∈ A}.Finite := by
@@ -151,9 +158,9 @@ theorem ae_finite_lineSection {e : E} (he : e ≠ 0) (ν : Measure (ℝ ∙ e)�
   rw [hausdorffMeasure_zero_inter_preimage_eq_encard he] at hy
   exact Set.encard_lt_top_iff.mp (by exact_mod_cast hy)
 
-/-- If `A` has finite normalized `(n - 1)`-dimensional Hausdorff measure in an `n`-dimensional
-real inner product space, then almost every line parallel to a nonzero vector `e` meets `A` in
-finitely many points. -/
+/-- If {lean}`A` has finite normalized $`(n - 1)`-dimensional Hausdorff measure in an
+$`n`-dimensional real inner product space, then almost every line parallel to a nonzero vector
+{lean}`e` meets {lean}`A` in finitely many points. -/
 theorem ae_finite_lineSection_of_euclideanHausdorffMeasure {e : E} (he : e ≠ 0)
     (ν : Measure (ℝ ∙ e)ᗮ) [ν.IsAddHaarMeasure] {A : Set E}
     (hA : μHE[finrank ℝ E - 1] A ≠ ∞) :

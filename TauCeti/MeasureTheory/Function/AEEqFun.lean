@@ -8,41 +8,50 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.MeasureTheory.Function.AEEqFun
 public import Mathlib.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic structure and sum equality on almost-everywhere equivalence classes
 
-Two classes in `α →ₘ[μ] β` are equal exactly when their representatives agree almost everywhere,
+Two classes in the space {name}`MeasureTheory.AEEqFun` of $`\mu`-almost-everywhere classes of
+functions $`\alpha \to \beta` are equal exactly when their representatives agree almost everywhere,
 and the representative of a sum is the sum of the representatives almost everywhere. Combining
-these, an identity `a + b = c + d` between sums of classes is an almost-everywhere identity between
-the sums of their representatives (`MeasureTheory.AEEqFun.add_eq_add_iff_ae_eq`). This is the form
-in which a decomposition of a function into two summands, each in its own function space, is
-compared with another such decomposition.
+these, an identity $`a + b = c + d` between sums of classes is an almost-everywhere identity between
+the sums of their representatives ({forward}`MeasureTheory.AEEqFun.add_eq_add_iff_ae_eq`). This is
+the form in which a decomposition of a function into two summands, each in its own function space,
+is compared with another such decomposition.
 
-When the target is a topological (semi)ring, pointwise operations descend to `α →ₘ[μ] R`:
-Mathlib supplies the additive group, multiplicative monoid, and module instances on `AEEqFun`, and
-this file completes the hierarchy with `Semiring`, `CommSemiring`, `Ring`, `CommRing`, and
-`Algebra` instances, together with the bundled ring homomorphisms
-`MeasureTheory.AEEqFun.toGermRingHom` and `MeasureTheory.AEEqFun.constRingHom`.
+When the target is a topological (semi)ring, pointwise operations descend to the space
+{name}`MeasureTheory.AEEqFun` of $`\mu`-almost-everywhere classes of functions $`\alpha \to R`:
+Mathlib supplies the additive group, multiplicative monoid, and module instances on
+{forward_lean (ns := MeasureTheory.AEEqFun)}`AEEqFun`, and this file completes the hierarchy with
+{name}`Semiring`, {name}`CommSemiring`, {name}`Ring`, {name}`CommRing`, and {name}`Algebra`
+instances, together with the bundled ring homomorphisms
+{forward}`MeasureTheory.AEEqFun.toGermRingHom` and {forward}`MeasureTheory.AEEqFun.constRingHom`.
 
-The ring and algebra instances are scoped to `MeasureTheory.AEEqFun` (activate them with
-`open scoped MeasureTheory.AEEqFun`). As global instances they would be tried whenever typeclass
-search looks for a `SubmonoidClass` or `SubsemiringClass` structure on an additive subgroup of
-`α →ₘ[μ] R`, such as `MeasureTheory.Lp`, and that failing search then has to establish a
-topological semiring structure on `R`; for operator-valued `L∞` this exceeds the default
-typeclass budget.
+The ring and algebra instances are scoped to {name}`MeasureTheory.AEEqFun` (activate them with
+{syntax command}`open scoped MeasureTheory.AEEqFun`). As global instances they would be tried
+whenever typeclass search looks for a {name}`SubmonoidClass` or {name}`SubsemiringClass`
+structure on an additive subgroup of {name}`MeasureTheory.AEEqFun` with values in $`R`, such as
+{name (scope := "Mathlib.MeasureTheory.Function.LpSpace.Basic")}`MeasureTheory.Lp`, and that failing
+search then has to establish a topological semiring structure on $`R`; for operator-valued
+$`L^\infty` this exceeds the default typeclass budget.
 
-Finally, `TauCeti.existsUnique_linearMap_ae_tendsto` shows that if a countable directed family of
-linear maps into `S →ₘ[μ] Y` converges almost everywhere at every input, then the pointwise limits
-form a unique linear map into `S →ₘ[μ] Y`.
+Finally, {forward}`TauCeti.existsUnique_linearMap_ae_tendsto` shows that if a countable directed
+family of linear maps into the space {name}`MeasureTheory.AEEqFun` of $`\mu`-almost-everywhere
+classes of functions $`S \to Y` converges almost everywhere at every input, then the pointwise
+limits form a unique linear map into the space {name}`MeasureTheory.AEEqFun` of
+$`\mu`-almost-everywhere classes of functions $`S \to Y`.
 -/
 
 public noncomputable section
 
 namespace MeasureTheory.AEEqFun
 
-/-- Two sums in `α →ₘ[μ] β` are equal exactly when the sums of their representatives agree almost
-everywhere. -/
+/-- Two sums in {lean}`α →ₘ[μ] β` are equal exactly when the sums of their representatives agree
+almost everywhere. -/
 theorem add_eq_add_iff_ae_eq {α β : Type*} {mα : MeasurableSpace α}
     {μ : Measure α} [TopologicalSpace β] [Add β] [ContinuousAdd β] {a b c d : α →ₘ[μ] β} :
     a + b = c + d ↔ ⇑a + ⇑b =ᵐ[μ] ⇑c + ⇑d := by
@@ -55,11 +64,12 @@ variable {α 𝕜 R : Type*} [MeasurableSpace α] {μ : Measure α} [Topological
 instance instNatCast [NatCast R] : NatCast (α →ₘ[μ] R) :=
   ⟨fun n => const α (n : R)⟩
 
-/-- Natural-number cast on `α →ₘ[μ] R` is the constant class `const α n`. -/
+/-- Natural-number cast on {lean}`α →ₘ[μ] R` is the constant class {lean}`const α n`. -/
 theorem natCast_def [NatCast R] (n : ℕ) : (n : α →ₘ[μ] R) = const α (n : R) :=
   (rfl)
 
-/-- Representative of `(n : α →ₘ[μ] R)` agrees with the constant `(n : R)` almost everywhere. -/
+/-- Representative of {lean}`(n : α →ₘ[μ] R)` agrees with the constant $`(n : R)` almost everywhere.
+-/
 theorem coeFn_natCast [NatCast R] (n : ℕ) : ⇑(n : α →ₘ[μ] R) =ᵐ[μ] Function.const α (n : R) :=
   coeFn_const (μ := μ) α (n : R)
 
@@ -74,11 +84,12 @@ theorem natCast_toGerm [NatCast R] (n : ℕ) : ((n : α →ₘ[μ] R)).toGerm = 
 instance instIntCast [IntCast R] : IntCast (α →ₘ[μ] R) :=
   ⟨fun n => const α (n : R)⟩
 
-/-- Integer cast on `α →ₘ[μ] R` is the constant class `const α n`. -/
+/-- Integer cast on {lean}`α →ₘ[μ] R` is the constant class {lean}`const α n`. -/
 theorem intCast_def [IntCast R] (n : ℤ) : (n : α →ₘ[μ] R) = const α (n : R) :=
   (rfl)
 
-/-- Representative of `(n : α →ₘ[μ] R)` agrees with the constant `(n : R)` almost everywhere. -/
+/-- Representative of {lean}`(n : α →ₘ[μ] R)` agrees with the constant $`(n : R)` almost everywhere.
+-/
 theorem coeFn_intCast [IntCast R] (n : ℤ) : ⇑(n : α →ₘ[μ] R) =ᵐ[μ] Function.const α (n : R) :=
   coeFn_const (μ := μ) α (n : R)
 
@@ -90,29 +101,30 @@ theorem coeFn_intCast_eq [NeZero μ] [IntCast R] (n : ℤ) (x : α) : (n : α �
 theorem intCast_toGerm [IntCast R] (n : ℤ) : ((n : α →ₘ[μ] R)).toGerm = n := by
   rw [intCast_def, const, mk_toGerm, Filter.Germ.intCast_def]
 
-/-- Pointwise semiring structure on `α →ₘ[μ] R`, transported from germs along `toGerm`. -/
+/-- Pointwise semiring structure on {lean}`α →ₘ[μ] R`, transported from germs along {name}`toGerm`.
+-/
 scoped instance instSemiring [Semiring R] [IsTopologicalSemiring R] : Semiring (α →ₘ[μ] R) :=
   toGerm_injective.semiring toGerm zero_toGerm one_toGerm add_toGerm mul_toGerm
     (fun _ _ => smul_toGerm _ _) pow_toGerm natCast_toGerm
 
-/-- Pointwise commutative semiring structure on `α →ₘ[μ] R`. -/
+/-- Pointwise commutative semiring structure on {lean}`α →ₘ[μ] R`. -/
 scoped instance instCommSemiring [CommSemiring R] [IsTopologicalSemiring R] :
     CommSemiring (α →ₘ[μ] R) where
   __ := instSemiring
   __ := instCommMonoid
 
-/-- Pointwise ring structure on `α →ₘ[μ] R`, transported from germs along `toGerm`. -/
+/-- Pointwise ring structure on {lean}`α →ₘ[μ] R`, transported from germs along {name}`toGerm`. -/
 scoped instance instRing [Ring R] [IsTopologicalRing R] : Ring (α →ₘ[μ] R) :=
   toGerm_injective.ring toGerm zero_toGerm one_toGerm add_toGerm mul_toGerm neg_toGerm sub_toGerm
     (fun _ _ => smul_toGerm _ _) (fun _ _ => smul_toGerm _ _) pow_toGerm natCast_toGerm
     intCast_toGerm
 
-/-- Pointwise commutative ring structure on `α →ₘ[μ] R`. -/
+/-- Pointwise commutative ring structure on {lean}`α →ₘ[μ] R`. -/
 scoped instance instCommRing [CommRing R] [IsTopologicalRing R] : CommRing (α →ₘ[μ] R) where
   __ := instRing
   __ := instCommMonoid
 
-/-- `MeasureTheory.AEEqFun.toGerm` bundled as a ring homomorphism. -/
+/-- {name}`MeasureTheory.AEEqFun.toGerm` bundled as a ring homomorphism. -/
 def toGermRingHom [Semiring R] [IsTopologicalSemiring R] :
     (α →ₘ[μ] R) →+* (MeasureTheory.ae μ).Germ R where
   toFun := toGerm
@@ -126,7 +138,7 @@ theorem coe_toGermRingHom [Semiring R] [IsTopologicalSemiring R] :
     ⇑(toGermRingHom : (α →ₘ[μ] R) →+* (MeasureTheory.ae μ).Germ R) = toGerm := by
   rfl
 
-/-- Constant-class embedding of a scalar semiring into `α →ₘ[μ] R` as a ring homomorphism. -/
+/-- Constant-class embedding of a scalar semiring into {lean}`α →ₘ[μ] R` as a ring homomorphism. -/
 def constRingHom [Semiring R] [IsTopologicalSemiring R] : R →+* α →ₘ[μ] R where
   toFun r := const α r
   map_one' := rfl
@@ -145,7 +157,9 @@ theorem constRingHom_apply [Semiring R] [IsTopologicalSemiring R] (r : R) :
     (constRingHom r : α →ₘ[μ] R) = const α r := by
   rfl
 
-/-- `α →ₘ[μ] R` is a `𝕜`-algebra via the constant classes `const α (algebraMap 𝕜 R c)`. -/
+/-- {lean}`α →ₘ[μ] R` is a {lean}`𝕜`-algebra via the constant classes
+{lean}`fun c : 𝕜 => const α (algebraMap 𝕜 R c)`.
+-/
 scoped instance instAlgebra [CommSemiring 𝕜] [Semiring R] [IsTopologicalSemiring R] [Algebra 𝕜 R] :
     Algebra 𝕜 (α →ₘ[μ] R) where
   algebraMap :=
@@ -170,8 +184,8 @@ theorem algebraMap_apply [CommSemiring 𝕜] [Semiring R] [IsTopologicalSemiring
     algebraMap 𝕜 (α →ₘ[μ] R) c = const α (algebraMap 𝕜 R c) := by
   rfl
 
-/-- Representative of `algebraMap 𝕜 (α →ₘ[μ] R) c` agrees with the constant `algebraMap 𝕜 R c`
-almost everywhere. -/
+/-- Representative of {lean}`algebraMap 𝕜 (α →ₘ[μ] R) c` agrees with the constant
+{lean}`algebraMap 𝕜 R c` almost everywhere. -/
 theorem coeFn_algebraMap [CommSemiring 𝕜] [Semiring R] [IsTopologicalSemiring R] [Algebra 𝕜 R]
     (c : 𝕜) :
     ⇑(algebraMap 𝕜 (α →ₘ[μ] R) c) =ᵐ[μ] Function.const α (algebraMap 𝕜 R c) :=
@@ -202,8 +216,8 @@ variable {S X Y ι 𝕜 : Type*} [MeasurableSpace S] {μ : Measure S} [AddCommMo
   [Countable ι] [SemilatticeSup ι] [Nonempty ι] [Semiring 𝕜] [Module 𝕜 Y]
   [ContinuousConstSMul 𝕜 Y]
 
-/-- If every `T i x` converges almost everywhere, then there is a unique linear map `U` into
-a.e. classes such that `T i x → U x` almost everywhere for every `x`. -/
+/-- If every $`T(i)(x)` converges almost everywhere, then there is a unique linear map $`U` into
+a.e. classes such that $`T i x \to U x` almost everywhere for every $`x`. -/
 theorem existsUnique_linearMap_ae_tendsto [AddCommMonoid X] [Module 𝕜 X]
     (T : ι → X →ₗ[𝕜] (S →ₘ[μ] Y))
     (hT : ∀ x, ∀ᵐ s ∂μ, ∃ y, Tendsto (fun i ↦ T i x s) atTop (𝓝 y)) :

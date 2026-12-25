@@ -11,65 +11,94 @@ public import TauCeti.MeasureTheory.Function.L2Space.MeanZero
 public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.Analysis.InnerProductSpace.RangeProjection
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pullback isometry on `L²` and its conditional expectation adjoint
+# Pullback isometry on $`L^2` and its conditional expectation adjoint
 
-For a measurable map `m : Y → X` and an arbitrary measure `η` on `Y`, composition with `m` defines
-an isometric `𝕜`-linear map
-`MeasureTheory.Measure.pullbackL2 η 𝕜 m hm : Lp E 2 (η.map m) →L[𝕜] Lp E 2 η`, the `L²`
-specialization of Mathlib's `MeasureTheory.Lp.compMeasurePreservingₗᵢ`.
-When `E` is a Hilbert space over `𝕜`, its adjoint
-`MeasureTheory.Measure.condExpOperator η 𝕜 m hm : Lp E 2 η →L[𝕜] Lp E 2 (η.map m)` is defined for
-an arbitrary measure `η` as a surjective contraction that inverts `pullbackL2` on the left; both
-operators satisfy identity and composition laws up to the canonical pushforward measure transports
-`TauCeti.castLpₗᵢ`.
+For a measurable map $`m : Y \to X` and an arbitrary measure $`\eta` on $`Y`, composition with $`m`
+defines an isometric $`\mathbb{k}`-linear map $`\operatorname{pullbackL2}(\eta, \mathbb{k}, m, hm)`
+from $`\operatorname{Lp}(E, 2, \operatorname{map}(m, \eta))` to $`\operatorname{Lp}(E, 2, \eta)`,
+the $`L^2` specialization of Mathlib's {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`. When $`E`
+is a Hilbert space over $`\mathbb{k}`, its adjoint
+$`\operatorname{condExpOperator}(\eta, \mathbb{k}, m, hm)`, a continuous $`\mathbb{k}`-linear map
+from $`\operatorname{Lp}(E, 2, \eta)` to $`\operatorname{Lp}(E, 2, \operatorname{map}(m, \eta))` is
+defined for an arbitrary measure $`\eta` as a surjective contraction that inverts
+{forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` on the left; both operators satisfy
+identity and composition laws up to the canonical pushforward measure transports
+{name}`TauCeti.castLpₗᵢ`.
 
-For arbitrary `η`, `pullbackL2` preserves integrals and applying `pullbackL2` to
-`condExpOperator η 𝕜 m hm b` agrees with Mathlib's `L²` conditional expectation `condExpL2`. When
-the trimmed measure `η.trim hm.comap_le` is σ-finite and `b` is integrable (in particular, for
-every `b` when `η` is a finite measure), `condExpOperator` preserves integrals and applying
-`pullbackL2` to `condExpOperator η 𝕜 m hm b` yields `η[b | σ(m)]` almost everywhere. On finite
-measure spaces, `condExpOperator` maps `L²₀(η)` onto `L²₀(η.map m)`.
+For arbitrary $`\eta`, {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` preserves
+integrals and applying {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` to
+$`\operatorname{condExpOperator}(\eta, \mathbb{k}, m, hm, b)` agrees with Mathlib's $`L^2`
+conditional expectation {forward_lean (ns := MeasureTheory.Measure)}`condExpL2`. When the trimmed
+measure $`\operatorname{trim}(\eta, \operatorname{comap\_le}(hm))` is σ-finite and $`b` is
+integrable (in particular, for every $`b` when $`\eta` is a finite measure),
+{forward (full := MeasureTheory.Measure.condExpOperator)}`condExpOperator` preserves integrals and
+applying {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` to
+$`\operatorname{condExpOperator}(\eta, \mathbb{k}, m, hm, b)` yields $`\eta[b | \sigma(m)]` almost
+everywhere. On finite measure spaces,
+{forward (full := MeasureTheory.Measure.condExpOperator)}`condExpOperator` maps $`L^2_0(\eta)` onto
+$`L^2_0(\operatorname{map}(m, \eta))`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.pullbackL2`: pullback along a measurable map `m : Y → X` as an `L²`
-  isometry (the `L²` specialization of `MeasureTheory.Lp.compMeasurePreservingₗᵢ`).
-* `MeasureTheory.Measure.condExpOperator`: Hilbert-space adjoint of `pullbackL2` for an arbitrary
-  measure `η` (the conditional expectation operator given `m`).
+* {forward}`MeasureTheory.Measure.pullbackL2`: pullback along a measurable map $`m : Y \to X` as an
+  $`L^2` isometry (the $`L^2` specialization of {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`).
+* {forward}`MeasureTheory.Measure.condExpOperator`: Hilbert-space adjoint of
+  {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` for an arbitrary measure $`\eta`
+  (the conditional expectation operator given $`m`).
 
 ## Main results
 
-* `MeasureTheory.Measure.pullbackL2_apply`, `MeasureTheory.Measure.isometry_pullbackL2`,
-  `MeasureTheory.Measure.norm_pullbackL2`, `MeasureTheory.Measure.inner_pullbackL2`:
-  `pullbackL2` evaluates to `Lp.compMeasurePreserving` and is an `L²` isometry.
-* `MeasureTheory.Measure.pullbackL2_id`, `MeasureTheory.Measure.pullbackL2_comp`,
-  `MeasureTheory.Measure.condExpOperator_id`, `MeasureTheory.Measure.condExpOperator_comp`:
-  operator-level identity and composition laws via `TauCeti.castLpₗᵢ` for `Measure.map_id` and
-  `Measure.map_map`.
-* `MeasureTheory.Measure.condExpOperator_comp_pullbackL2`,
-  `MeasureTheory.Measure.condExpOperator_surjective`,
-  `MeasureTheory.Measure.norm_condExpOperator_le_one`: `condExpOperator` is a surjective contraction
-  and a left inverse of `pullbackL2`.
-* `MeasureTheory.Measure.range_pullbackL2`,
-  `MeasureTheory.Measure.pullbackL2_condExpOperator_eq_condExpL2`,
-  `MeasureTheory.Measure.pullbackL2_condExpOperator_ae_eq`,
-  `MeasureTheory.Measure.pullbackL2_condExpOperator_ae_eq_of_isFiniteMeasure`: the range of
-  `pullbackL2` is `lpMeas`, and applying `pullbackL2` to `condExpOperator η 𝕜 m hm b` equals
-  `condExpL2` for arbitrary `η`, and yields `η[b | σ(m)]` almost everywhere for integrable `b` when
-  `η.trim hm.comap_le` is σ-finite (in particular for finite `η`).
-* `MeasureTheory.Measure.integral_pullbackL2`, `MeasureTheory.Measure.integral_condExpOperator`,
-  `MeasureTheory.Measure.integral_condExpOperator_of_isFiniteMeasure`,
-  `MeasureTheory.Measure.map_meanZeroL2_condExpOperator`: `pullbackL2` preserves integrals for
-  arbitrary `η`, `condExpOperator` preserves integrals for integrable `b` when `η.trim hm.comap_le`
-  is σ-finite (in particular for finite `η`), and for finite `η` `condExpOperator` maps `L²₀(η)`
-  onto `L²₀(η.map m)`.
+* {forward}`MeasureTheory.Measure.pullbackL2_apply`,
+  {forward}`MeasureTheory.Measure.isometry_pullbackL2`,
+  {forward}`MeasureTheory.Measure.norm_pullbackL2`,
+  {forward}`MeasureTheory.Measure.inner_pullbackL2`:
+  {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` evaluates to
+  {name (full := MeasureTheory.Lp.compMeasurePreserving)}`Lp.compMeasurePreserving` and is an $`L^2`
+  isometry.
+* {forward}`MeasureTheory.Measure.pullbackL2_id`, {forward}`MeasureTheory.Measure.pullbackL2_comp`,
+  {forward}`MeasureTheory.Measure.condExpOperator_id`,
+  {forward}`MeasureTheory.Measure.condExpOperator_comp`: operator-level identity and composition
+  laws via {name}`TauCeti.castLpₗᵢ` for
+  {name (full := MeasureTheory.Measure.map_id)}`Measure.map_id` and
+  {name (full := MeasureTheory.Measure.map_map)}`Measure.map_map`.
+* {forward}`MeasureTheory.Measure.condExpOperator_comp_pullbackL2`,
+  {forward}`MeasureTheory.Measure.condExpOperator_surjective`,
+  {forward}`MeasureTheory.Measure.norm_condExpOperator_le_one`:
+  {forward (full := MeasureTheory.Measure.condExpOperator)}`condExpOperator` is a surjective
+  contraction and a left inverse of
+  {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2`.
+* {forward}`MeasureTheory.Measure.range_pullbackL2`,
+  {forward}`MeasureTheory.Measure.pullbackL2_condExpOperator_eq_condExpL2`,
+  {forward}`MeasureTheory.Measure.pullbackL2_condExpOperator_ae_eq`,
+  {forward}`MeasureTheory.Measure.pullbackL2_condExpOperator_ae_eq_of_isFiniteMeasure`: the range of
+  {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` is
+  {forward_lean (ns := MeasureTheory.Measure)}`lpMeas`, and applying
+  {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` to
+  $`\operatorname{condExpOperator}(\eta, \mathbb{k}, m, hm, b)` equals
+  {forward_lean (ns := MeasureTheory.Measure)}`condExpL2` for arbitrary $`\eta`, and yields
+  $`\eta[b | \sigma(m)]` almost everywhere for integrable $`b` when
+  $`\operatorname{trim}(\eta, \operatorname{comap\_le}(hm))` is σ-finite (in particular for finite
+  $`\eta`).
+* {forward}`MeasureTheory.Measure.integral_pullbackL2`,
+  {forward}`MeasureTheory.Measure.integral_condExpOperator`,
+  {forward}`MeasureTheory.Measure.integral_condExpOperator_of_isFiniteMeasure`,
+  {forward}`MeasureTheory.Measure.map_meanZeroL2_condExpOperator`:
+  {forward (full := MeasureTheory.Measure.pullbackL2)}`pullbackL2` preserves integrals for arbitrary
+  $`\eta`, {forward (full := MeasureTheory.Measure.condExpOperator)}`condExpOperator` preserves
+  integrals for integrable $`b` when $`\operatorname{trim}(\eta, \operatorname{comap\_le}(hm))` is
+  σ-finite (in particular for finite $`\eta`), and for finite $`\eta`
+  {forward (full := MeasureTheory.Measure.condExpOperator)}`condExpOperator` maps $`L^2_0(\eta)`
+  onto $`L^2_0(\operatorname{map}(m, \eta))`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.5, p. 375,
-  for the score pullback and conditional-expectation adjoint pair on `L²`.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.5, p. 375,
+  for the score pullback and conditional-expectation adjoint pair on $`L^2`.
 -/
 
 public section
@@ -89,9 +118,9 @@ section NormedModule
 
 variable {𝕜 E : Type*} [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- Composition with a measurable map `m : Y → X`, as an isometry
-`Lp E 2 (η.map m) →L[𝕜] Lp E 2 η`: the `L²` specialization of Mathlib's
-`MeasureTheory.Lp.compMeasurePreservingₗᵢ`. -/
+/-- Composition with a measurable map $`m : Y \to X`, as an isometry
+{lean}`Lp E 2 (η.map m) →L[𝕜] Lp E 2 η`: the $`L^2` specialization of Mathlib's
+{name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`. -/
 def pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜] [NormedAddCommGroup E]
     [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (m : Y → X) (hm : Measurable m) :
     Lp E 2 (η.map m) →L[𝕜] Lp E 2 η :=
@@ -103,28 +132,28 @@ theorem pullbackL2_def (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing �
       (Lp.compMeasurePreservingₗᵢ 𝕜 m (hm.measurePreserving η)).toContinuousLinearMap :=
   (rfl)
 
-/-- `pullbackL2` evaluates to `MeasureTheory.Lp.compMeasurePreserving`. -/
+/-- {name}`pullbackL2` evaluates to {name}`MeasureTheory.Lp.compMeasurePreserving`. -/
 theorem pullbackL2_apply (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (m : Y → X) (hm : Measurable m)
     (g : Lp E 2 (η.map m)) :
     pullbackL2 η 𝕜 m hm g = Lp.compMeasurePreserving m (hm.measurePreserving η) g := by
   rw [pullbackL2_def, LinearIsometry.coe_toContinuousLinearMap, Lp.compMeasurePreservingₗᵢ_apply]
 
-/-- `pullbackL2` agrees almost everywhere with precomposition by `m`. -/
+/-- {name}`pullbackL2` agrees almost everywhere with precomposition by {lean}`m`. -/
 theorem coeFn_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (m : Y → X) (hm : Measurable m)
     (g : Lp E 2 (η.map m)) : (pullbackL2 η 𝕜 m hm g : Y → E) =ᵐ[η] g ∘ m := by
   rw [pullbackL2_apply]
   exact Lp.coeFn_compMeasurePreserving g (hm.measurePreserving η)
 
-/-- `pullbackL2` is an isometry. -/
+/-- {name}`pullbackL2` is an isometry. -/
 theorem isometry_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (m : Y → X) (hm : Measurable m) :
     Isometry (pullbackL2 η 𝕜 (E := E) m hm) := by
   rw [pullbackL2_def, LinearIsometry.coe_toContinuousLinearMap]
   exact (Lp.compMeasurePreservingₗᵢ 𝕜 m (hm.measurePreserving η)).isometry
 
-/-- `pullbackL2` preserves `L²` norms. -/
+/-- {name}`pullbackL2` preserves $`L^2` norms. -/
 @[simp]
 theorem norm_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (m : Y → X) (hm : Measurable m)
@@ -132,7 +161,7 @@ theorem norm_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 
   rw [pullbackL2_apply]
   exact Lp.norm_compMeasurePreserving g (hm.measurePreserving η)
 
-/-- `pullbackL2` maps an indicator function to the indicator of its preimage. -/
+/-- {name}`pullbackL2` maps an indicator function to the indicator of its preimage. -/
 theorem pullbackL2_indicatorConstLp (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (m : Y → X) (hm : Measurable m)
     {s : Set X} (hs : MeasurableSet s) (hμs : (η.map m) s ≠ ∞) (c : E) :
@@ -142,7 +171,7 @@ theorem pullbackL2_indicatorConstLp (η : Measure Y) (𝕜 : Type*) {E : Type*} 
   rw [pullbackL2_apply]
   exact Lp.indicatorConstLp_compMeasurePreserving hs hμs c (hm.measurePreserving η)
 
-/-- `pullbackL2` sends constant functions to constant functions. -/
+/-- {name}`pullbackL2` sends constant functions to constant functions. -/
 @[simp]
 theorem pullbackL2_const (η : Measure Y) [IsFiniteMeasure η] (𝕜 : Type*) {E : Type*}
     [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
@@ -152,7 +181,7 @@ theorem pullbackL2_const (η : Measure Y) [IsFiniteMeasure η] (𝕜 : Type*) {E
   exact pullbackL2_indicatorConstLp η 𝕜 m hm .univ (measure_ne_top _ _) c
 
 /-- Pullback along the identity map is the canonical measure-transport equivalence along
-`Measure.map_id`. -/
+{name}`Measure.map_id`. -/
 theorem pullbackL2_id (η : Measure Y) (𝕜 E : Type*) [NormedRing 𝕜] [NormedAddCommGroup E]
     [Module 𝕜 E] [IsBoundedSMul 𝕜 E] :
     pullbackL2 η 𝕜 (E := E) id measurable_id =
@@ -164,7 +193,7 @@ theorem pullbackL2_id (η : Measure Y) (𝕜 E : Type*) [NormedRing 𝕜] [Norme
     Lp.compMeasurePreserving_id_apply, LinearIsometryEquiv.coe_coe'']
 
 /-- Pullback along a composite map factors as composition of the two pullbacks after transporting
-along `Measure.map_map`. -/
+along {name}`Measure.map_map`. -/
 theorem pullbackL2_comp {Z : Type*} [MeasurableSpace Z] (η : Measure Y) (𝕜 E : Type*)
     [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
     {m₁ : Y → X} (hm₁ : Measurable m₁) {m₂ : X → Z} (hm₂ : Measurable m₂) :
@@ -180,7 +209,7 @@ theorem pullbackL2_comp {Z : Type*} [MeasurableSpace Z] (η : Measure Y) (𝕜 E
     Lp.compMeasurePreserving_comp_apply _ (hm₂.measurePreserving (η.map m₁))
       (hm₁.measurePreserving η), LinearIsometryEquiv.coe_coe'']
 
-/-- `pullbackL2` preserves integrals for arbitrary measures. -/
+/-- {name}`pullbackL2` preserves integrals for arbitrary measures. -/
 @[simp]
 theorem integral_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [NormedSpace ℝ E]
@@ -193,7 +222,7 @@ end NormedModule
 
 section InnerProduct
 
-/-- `pullbackL2` preserves `L²` inner products. -/
+/-- {name}`pullbackL2` preserves $`L^2` inner products. -/
 @[simp]
 theorem inner_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (m : Y → X) (hm : Measurable m)
@@ -210,8 +239,8 @@ section CondExpOperator
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 
-/-- The conditional expectation operator `Lp E 2 η →L[𝕜] Lp E 2 (η.map m)` given `m`, defined for
-an arbitrary measure `η` as the Hilbert-space adjoint of `pullbackL2`. -/
+/-- The conditional expectation operator {lean}`Lp E 2 η →L[𝕜] Lp E 2 (η.map m)` given {lean}`m`,
+defined for an arbitrary measure {lean}`η` as the Hilbert-space adjoint of {name}`pullbackL2`. -/
 def condExpOperator (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) :
@@ -225,7 +254,7 @@ theorem condExpOperator_def (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 
   (rfl)
 
 /-- Conditional expectation along the identity map is the canonical measure-transport equivalence
-along `(Measure.map_id).symm`. -/
+along {lean}`(Measure.map_id).symm`. -/
 theorem condExpOperator_id (η : Measure Y) (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] :
     condExpOperator η 𝕜 (E := E) id measurable_id =
@@ -235,7 +264,8 @@ theorem condExpOperator_id (η : Measure Y) (𝕜 E : Type*) [RCLike 𝕜] [Norm
     TauCeti.castLpₗᵢ_symm]
 
 /-- Conditional expectation along a composite map factors in the same order as the measurable maps
-(`m₁` then `m₂`, opposite to the pullbacks), transported along `Measure.map_map`. -/
+({lean}`m₁` then {lean}`m₂`, opposite to the pullbacks), transported along {name}`Measure.map_map`.
+-/
 theorem condExpOperator_comp {Z : Type*} [MeasurableSpace Z] (η : Measure Y) (𝕜 E : Type*)
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     {m₁ : Y → X} (hm₁ : Measurable m₁) {m₂ : X → Z} (hm₂ : Measurable m₂) :
@@ -247,7 +277,7 @@ theorem condExpOperator_comp {Z : Type*} [MeasurableSpace Z] (η : Measure Y) (�
   rw [pullbackL2_comp, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_comp,
     LinearIsometryEquiv.adjoint_eq_symm, TauCeti.castLpₗᵢ_symm, ContinuousLinearMap.comp_assoc]
 
-/-- Adjoint identity for `condExpOperator` on the right argument of the inner product. -/
+/-- Adjoint identity for {name}`condExpOperator` on the right argument of the inner product. -/
 theorem inner_condExpOperator_right (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) (g : Lp E 2 (η.map m)) (b : Lp E 2 η) :
@@ -255,7 +285,7 @@ theorem inner_condExpOperator_right (η : Measure Y) (𝕜 : Type*) {E : Type*} 
   rw [condExpOperator_def]
   exact ContinuousLinearMap.adjoint_inner_right (pullbackL2 η 𝕜 m hm) g b
 
-/-- Adjoint identity for `condExpOperator` on the left argument of the inner product. -/
+/-- Adjoint identity for {name}`condExpOperator` on the left argument of the inner product. -/
 theorem inner_condExpOperator_left (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) (b : Lp E 2 η) (g : Lp E 2 (η.map m)) :
@@ -263,7 +293,7 @@ theorem inner_condExpOperator_left (η : Measure Y) (𝕜 : Type*) {E : Type*} [
   rw [condExpOperator_def]
   exact ContinuousLinearMap.adjoint_inner_left (pullbackL2 η 𝕜 m hm) g b
 
-/-- `condExpOperator` is a left inverse of `pullbackL2`. -/
+/-- {name}`condExpOperator` is a left inverse of {name}`pullbackL2`. -/
 @[simp]
 theorem condExpOperator_comp_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
@@ -272,8 +302,8 @@ theorem condExpOperator_comp_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Typ
   rw [condExpOperator_def, pullbackL2_def, LinearIsometry.adjoint_comp_self,
     ContinuousLinearMap.one_def]
 
-/-- Applying `condExpOperator` after `pullbackL2` recovers the original element of
-`Lp E 2 (η.map m)`. -/
+/-- Applying {name}`condExpOperator` after {name}`pullbackL2` recovers the original element of
+{lean}`Lp E 2 (η.map m)`. -/
 @[simp]
 theorem condExpOperator_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
@@ -281,14 +311,14 @@ theorem condExpOperator_pullbackL2 (η : Measure Y) (𝕜 : Type*) {E : Type*} [
     condExpOperator η 𝕜 m hm (pullbackL2 η 𝕜 m hm g) = g :=
   DFunLike.congr_fun (condExpOperator_comp_pullbackL2 η 𝕜 m hm) g
 
-/-- `condExpOperator` is surjective onto `Lp E 2 (η.map m)`. -/
+/-- {name}`condExpOperator` is surjective onto {lean}`Lp E 2 (η.map m)`. -/
 theorem condExpOperator_surjective (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) :
     Function.Surjective (condExpOperator η 𝕜 (E := E) m hm) :=
   Function.LeftInverse.surjective (condExpOperator_pullbackL2 η 𝕜 m hm)
 
-/-- `condExpOperator` is a contraction: its operator norm is at most `1`. -/
+/-- {name}`condExpOperator` is a contraction: its operator norm is at most $`1`. -/
 theorem norm_condExpOperator_le_one (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) :
@@ -296,7 +326,7 @@ theorem norm_condExpOperator_le_one (η : Measure Y) (𝕜 : Type*) {E : Type*} 
   rw [condExpOperator_def, LinearIsometryEquiv.norm_map, pullbackL2_def]
   exact LinearIsometry.norm_toContinuousLinearMap_le (𝕜 := 𝕜) (𝕜₂ := 𝕜) _
 
-/-- `condExpOperator` does not increase `L²` norms. -/
+/-- {name}`condExpOperator` does not increase $`L^2` norms. -/
 theorem norm_condExpOperator_apply_le (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) (b : Lp E 2 η) :
@@ -304,8 +334,8 @@ theorem norm_condExpOperator_apply_le (η : Measure Y) (𝕜 : Type*) {E : Type*
   (ContinuousLinearMap.le_opNorm _ b).trans
     (mul_le_of_le_one_left (norm_nonneg b) (norm_condExpOperator_le_one η 𝕜 m hm))
 
-/-- The range of `pullbackL2` consists of the `L²` functions almost everywhere strongly measurable
-with respect to `σ(m)`. -/
+/-- The range of {name}`pullbackL2` consists of the $`L^2` functions almost everywhere strongly
+measurable with respect to $`\sigma(m)`. -/
 theorem range_pullbackL2 (η : Measure Y) (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] (m : Y → X) (hm : Measurable m) :
     (pullbackL2 η 𝕜 (E := E) m hm).range =
@@ -316,8 +346,8 @@ theorem range_pullbackL2 (η : Measure Y) (𝕜 E : Type*) [RCLike 𝕜] [Normed
   simp only [pullbackL2_def, ContinuousLinearMap.coe_coe,
     LinearIsometry.coe_toContinuousLinearMap, LinearIsometry.coe_toLinearMap]
 
-/-- Applying `pullbackL2` to `condExpOperator η 𝕜 m hm b` yields Mathlib's `L²` conditional
-expectation given `σ(m)`, for an arbitrary measure `η`. -/
+/-- Applying {name}`pullbackL2` to {lean}`condExpOperator η 𝕜 m hm b` yields Mathlib's $`L^2`
+conditional expectation given $`\sigma(m)`, for an arbitrary measure {lean}`η`. -/
 theorem pullbackL2_condExpOperator_eq_condExpL2 (η : Measure Y) (𝕜 : Type*) {E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     (m : Y → X) (hm : Measurable m) (b : Lp E 2 η) :
@@ -331,9 +361,9 @@ theorem pullbackL2_condExpOperator_eq_condExpL2 (η : Measure Y) (𝕜 : Type*) 
   rw [hb, condExpL2, ← Submodule.starProjection_apply]
   simp only [range_pullbackL2]
 
-/-- For an integrable `L²` function `b` and a σ-finite conditioning measure `η.trim hm.comap_le`,
-applying `pullbackL2` to `condExpOperator η 𝕜 m hm b` yields the conditional expectation
-`η[b | σ(m)]` almost everywhere. -/
+/-- For an integrable $`L^2` function {lean}`b` and a σ-finite conditioning measure
+{lean}`η.trim hm.comap_le`, applying {name}`pullbackL2` to {lean}`condExpOperator η 𝕜 m hm b` yields
+the conditional expectation $`\eta[b | \sigma(m)]` almost everywhere. -/
 theorem pullbackL2_condExpOperator_ae_eq (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
     (m : Y → X) (hm : Measurable m) [SigmaFinite (η.trim hm.comap_le)]
@@ -345,8 +375,8 @@ theorem pullbackL2_condExpOperator_ae_eq (η : Measure Y) (𝕜 : Type*) {E : Ty
   rw [pullbackL2_condExpOperator_eq_condExpL2]
   exact h
 
-/-- On a finite measure space, applying `pullbackL2` to `condExpOperator η 𝕜 m hm b` yields the
-conditional expectation `η[b | σ(m)]` almost everywhere. -/
+/-- On a finite measure space, applying {name}`pullbackL2` to {lean}`condExpOperator η 𝕜 m hm b`
+yields the conditional expectation $`\eta[b | \sigma(m)]` almost everywhere. -/
 theorem pullbackL2_condExpOperator_ae_eq_of_isFiniteMeasure (η : Measure Y) [IsFiniteMeasure η]
     (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [CompleteSpace E] [NormedSpace ℝ E] (m : Y → X) (hm : Measurable m) (b : Lp E 2 η) :
@@ -354,8 +384,8 @@ theorem pullbackL2_condExpOperator_ae_eq_of_isFiniteMeasure (η : Measure Y) [Is
       η[(b : Y → E) | MeasurableSpace.comap m inferInstance] :=
   pullbackL2_condExpOperator_ae_eq η 𝕜 m hm b ((Lp.memLp b).integrable one_le_two)
 
-/-- `condExpOperator` preserves integrals of integrable `L²` functions when `η.trim hm.comap_le`
-is σ-finite. -/
+/-- {name}`condExpOperator` preserves integrals of integrable $`L^2` functions when
+{lean}`η.trim hm.comap_le` is σ-finite. -/
 theorem integral_condExpOperator (η : Measure Y) (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
     (m : Y → X) (hm : Measurable m) [SigmaFinite (η.trim hm.comap_le)]
@@ -368,7 +398,7 @@ theorem integral_condExpOperator (η : Measure Y) (𝕜 : Type*) {E : Type*} [RC
         integral_congr_ae (pullbackL2_condExpOperator_ae_eq η 𝕜 m hm b hb)
     _ = ∫ y, b y ∂η := integral_condExp hm.comap_le
 
-/-- `condExpOperator` preserves integrals on a finite measure space. -/
+/-- {name}`condExpOperator` preserves integrals on a finite measure space. -/
 @[simp]
 theorem integral_condExpOperator_of_isFiniteMeasure (η : Measure Y) [IsFiniteMeasure η]
     (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
@@ -376,21 +406,21 @@ theorem integral_condExpOperator_of_isFiniteMeasure (η : Measure Y) [IsFiniteMe
     ∫ x, condExpOperator η 𝕜 m hm b x ∂η.map m = ∫ y, b y ∂η :=
   integral_condExpOperator η 𝕜 m hm b ((Lp.memLp b).integrable one_le_two)
 
-/-- `pullbackL2` preserves and reflects membership in `meanZeroL2`. -/
+/-- {name}`pullbackL2` preserves and reflects membership in {name}`meanZeroL2`. -/
 theorem pullbackL2_mem_meanZeroL2_iff (η : Measure Y) [IsFiniteMeasure η] (𝕜 : Type*)
     {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] (m : Y → X) (hm : Measurable m) {g : Lp E 2 (η.map m)} :
     pullbackL2 η 𝕜 m hm g ∈ meanZeroL2 η 𝕜 ↔ g ∈ meanZeroL2 (η.map m) 𝕜 := by
   simp [mem_meanZeroL2_iff]
 
-/-- `condExpOperator` preserves and reflects membership in `meanZeroL2`. -/
+/-- {name}`condExpOperator` preserves and reflects membership in {name}`meanZeroL2`. -/
 theorem condExpOperator_mem_meanZeroL2_iff (η : Measure Y) [IsFiniteMeasure η] (𝕜 : Type*)
     {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] (m : Y → X) (hm : Measurable m) {b : Lp E 2 η} :
     condExpOperator η 𝕜 m hm b ∈ meanZeroL2 (η.map m) 𝕜 ↔ b ∈ meanZeroL2 η 𝕜 := by
   simp [mem_meanZeroL2_iff]
 
-/-- `condExpOperator` maps `L²₀(η)` onto `L²₀(η.map m)`. -/
+/-- {name}`condExpOperator` maps $`L^2_0(\eta)` onto $`L^2_0(\operatorname{map}(m, \eta))`. -/
 theorem map_meanZeroL2_condExpOperator (η : Measure Y) [IsFiniteMeasure η] (𝕜 E : Type*)
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
     (m : Y → X) (hm : Measurable m) :

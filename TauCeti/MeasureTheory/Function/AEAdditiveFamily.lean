@@ -12,30 +12,33 @@ import Mathlib.Data.Finsupp.Encodable
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import Mathlib.Topology.Instances.RealVectorSpace
 import TauCeti.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere additive families as dual-valued functions
 
-Let `X` be a real normed space and let `g x : S → ℝ`, for `x : X`, be a family of functions
-that is additive in `x` and bounded by `C ‖x‖`, but only up to null sets that depend on `x`.
-This file shows that such a family is the family of evaluations of a single function with values
-in the dual of `X`.
+Let $`X` be a real normed space and let $`g x : S \to \mathbb{R}`, for $`x : X`, be a family of
+functions that is additive in $`x` and bounded by $`C \|x\|`, but only up to null sets that depend
+on $`x`. This file shows that such a family is the family of evaluations of a single function with
+values in the dual of $`X`.
 
-* `TauCeti.ae_eq_apply_of_denseRange`: a dual-valued function whose evaluations agree with the
-  family on a dense set, off a single null set, has every evaluation `s ↦ φ s x` almost everywhere
-  equal to `g x`.
-* `TauCeti.exists_strongDual_ae_eq_apply`: if `X` is separable and the functions `g x` are
-  measurable, there is a dual-valued function `φ` with measurable evaluations and `‖φ s‖ ≤ C`
-  everywhere whose evaluations are almost everywhere equal to the `g x`.
+* {forward}`TauCeti.ae_eq_apply_of_denseRange`: a dual-valued function whose evaluations agree with
+  the family on a dense set, off a single null set, has every evaluation $`s \mapsto \varphi s x`
+  almost everywhere equal to $`g(x)`.
+* {forward}`TauCeti.exists_strongDual_ae_eq_apply`: if $`X` is separable and the functions $`g(x)`
+  are measurable, there is a dual-valued function $`\varphi` with measurable evaluations and
+  $`\|\varphi s\| \le C` everywhere whose evaluations are almost everywhere equal to the $`g(x)`.
 
-For the second statement, a countable dense additive subgroup of `X` gives a single null set
-off which `x ↦ g x s` is additive and bounded on that subgroup. There it extends by continuity to
+For the second statement, a countable dense additive subgroup of $`X` gives a single null set off
+which $`x \mapsto g x s` is additive and bounded on that subgroup. There it extends by continuity to
 a continuous additive map, which is real-linear. This is the lifting step in the proof that
 separable dual spaces have the Radon–Nikodým property.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American Mathematical
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American Mathematical
   Society, 1977, Chapter III, §3, Theorem 1.
 -/
 
@@ -48,10 +51,11 @@ namespace TauCeti
 
 variable {S X : Type*} [MeasurableSpace S] [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A family `g x` of real functions that is additive in `x` and bounded by `C ‖x‖` up to null
-sets, with exceptional sets depending on `x`, is determined almost everywhere by its values on a
-dense set: a function `φ` with values in the dual whose evaluations agree with `g` on that set off
-a single null set has evaluations `φ · x` equal to `g x` almost everywhere, for every `x`. -/
+/-- A family {lean}`g x` of real functions that is additive in {lean}`x` and bounded by $`C \|x\|`
+up to null sets, with exceptional sets depending on {lean}`x`, is determined almost everywhere by
+its values on a dense set: a function {lean}`φ` with values in the dual whose evaluations agree with
+{lean}`g` on that set off a single null set has evaluations $`\varphi \cdot x` equal to {lean}`g x`
+almost everywhere, for every {lean}`x`. -/
 theorem ae_eq_apply_of_denseRange {ν : Measure S} {g : X → S → ℝ}
     (hadd : ∀ x y, g (x + y) =ᵐ[ν] g x + g y) {C : ℝ}
     (hbound : ∀ x, ∀ᵐ s ∂ν, |g x s| ≤ C * ‖x‖) {ι : Type*} {e : ι → X} (he : DenseRange e)
@@ -72,9 +76,9 @@ theorem ae_eq_apply_of_denseRange {ν : Measure S} {g : X → S → ℝ}
   refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ ↦ norm_nonneg _) hdist ?_)
   simpa using ((tendsto_const_nhds (x := x)).sub hlx).norm.const_mul C
 
-/-- On a separable space, a family `g x` of real functions that is additive in `x` and bounded by
-`C ‖x‖` up to null sets, with exceptional sets depending on `x`, is the family of evaluations of a
-single function with values in the dual ball of radius `C`. -/
+/-- On a separable space, a family $`g(x)` of real functions that is additive in $`x` and bounded by
+$`C \|x\|` up to null sets, with exceptional sets depending on $`x`, is the family of evaluations of
+a single function with values in the dual ball of radius {lean}`C`. -/
 theorem exists_strongDual_ae_eq_apply [SeparableSpace X] {ν : Measure S}
     {g : X → S → ℝ} (hg : ∀ x, Measurable (g x)) (hadd : ∀ x y, g (x + y) =ᵐ[ν] g x + g y)
     {C : ℝ≥0} (hbound : ∀ x, ∀ᵐ s ∂ν, |g x s| ≤ C * ‖x‖) :

@@ -13,47 +13,50 @@ import TauCeti.Analysis.SumIntegralComparisons
 import TauCeti.MeasureTheory.Function.Lorentz.TailIntegral
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lorentz domination and mixed domination of operators on `C(K)`
+# Lorentz domination and mixed domination of operators on $`C(K)`
 
-For `1 ≤ q < ∞` and a measure `μ`, the *tail integral* of an a.e. measurable function `u ≥ 0`,
-`D_q(u) = ∫₀^∞ μ {u > t} ^ (1 / q) dt`, is the normalized Lorentz gauge `‖u‖_{q, 1} / q`. When
-the essential supremum `‖u‖_∞` is finite, Hölder's inequality on the interval `(0, ‖u‖_∞]`, outside
-which the distribution function vanishes, dominates it by the *mixed norm*
-`‖u‖₁ ^ (1 / q) ‖u‖_∞ ^ (1 - 1 / q)`, and the bound holds for every `u`
-(`TauCeti.setLIntegral_measure_rpow_le_lintegral_rpow_mul_essSup_rpow`). The two are not
-comparable in the other direction in general when `q > 1`; at `q = 1` they coincide. For operators
-on continuous functions they give the same estimates. For a bounded operator `T : C(K, E) → X`
-on a compact space and a constant `C`, the estimates
+For $`1 \le q < \infty` and a measure $`\mu`, the _tail integral_ of an a.e. measurable function
+$`u \ge 0`, $`D_q(u) = \int_0^\infty \mu\{u > t\}^{1/q} \, dt`, is the normalized Lorentz gauge
+$`\|u\|_{q, 1} / q`. When the essential supremum $`\|u\|_{\infty}` is finite, Hölder's inequality on
+the interval $`(0, \|u\|_{\infty}]`, outside which the distribution function vanishes, dominates it
+by the _mixed norm_ $`\|u\|_1^{1/q} \|u\|_{\infty}^{1 - 1/q}`, and the bound holds for every $`u`
+({name}`TauCeti.setLIntegral_measure_rpow_le_lintegral_rpow_mul_essSup_rpow`). The two are not
+comparable in the other direction in general when $`q > 1`; at $`q = 1` they coincide. For operators
+on continuous functions they give the same estimates. For a bounded operator $`T : C(K, E) \to X` on
+a compact space and a constant $`C`, the estimates
 
-* `‖T f‖ ≤ C D_q(‖f‖)` for every continuous `f`, and
-* `‖T f‖ ≤ C ‖f‖₁ ^ (1 / q) ‖f‖_∞ ^ (1 - 1 / q)` for every continuous `f`,
+* $`\|T f\| \le C D_q(\|f\|)` for every continuous $`f`, and
+* $`\|T f\| \le C \|f\|_1^{1/q} \|f\|_{\infty}^{1 - 1/q}` for every continuous $`f`,
 
-with `L¹` taken against `μ` and `‖f‖_∞` the supremum norm, are equivalent when the measurable
-structure on `K` makes open sets measurable
-(`ContinuousLinearMap.forall_eNorm_apply_le_mul_setLIntegral_iff`). For the converse, cut `f` at
-the heights `j h` by radial retractions. The layer of `f` between `j h` and `(j + 1) h` is
-continuous, has supremum norm at most `h` and `L¹` norm at most `h μ {‖f‖ > j h}`. The mixed
-estimate on the layers adds up to a right Riemann sum of the decreasing function
-`t ↦ μ {‖f‖ > t} ^ (1 / q)`, while the boundedness of `T` controls the lowest layer.
+with $`L^1` taken against $`\mu` and $`\|f\|_{\infty}` the supremum norm, are equivalent when the
+measurable structure on $`K` makes open sets measurable
+({forward}`ContinuousLinearMap.forall_eNorm_apply_le_mul_setLIntegral_iff`). For the converse, cut
+$`f` at the heights $`j h` by radial retractions. The layer of $`f` between $`j h` and $`(j + 1) h`
+is continuous, has supremum norm at most $`h` and $`L^1` norm at most $`h \mu\{\|f\| > j h\}`. The
+mixed estimate on the layers adds up to a right Riemann sum of the decreasing function
+$`t \mapsto \mu\{\|f\| > t\}^{1/q}`, while the boundedness of $`T` controls the lowest layer.
 
-In Pisier's factorization theorem for `(q, 1)`-summing operators on `C(K)`, this equivalence
+In Pisier's factorization theorem for $`(q, 1)`-summing operators on $`C(K)`, this equivalence
 turns mixed domination by a probability measure into the Lorentz bound needed to extend the
-operator to `L^{q, 1}(μ)`.
+operator to $`L^{q, 1}(\mu)`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.eNorm_apply_le_mul_setLIntegral_of_forall_le`: mixed domination of an
-  operator on `C(K, E)` implies domination by the tail integral.
-* `ContinuousLinearMap.forall_eNorm_apply_le_mul_setLIntegral_iff`: the two dominations are
+* {forward}`ContinuousLinearMap.eNorm_apply_le_mul_setLIntegral_of_forall_le`: mixed domination of
+  an operator on $`C(K, E)` implies domination by the tail integral.
+* {forward}`ContinuousLinearMap.forall_eNorm_apply_le_mul_setLIntegral_iff`: the two dominations are
   equivalent.
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume II:
   Probabilistic Methods and Operator Theory*, Springer, 2017, Lemma 7.2.4.
-* G. Pisier, *Factorization of operators through `L_{p∞}` or `L_{p1}` and non-commutative
+* G. Pisier, *Factorization of operators through $`L_{p\infty}` or $`L_{p_1}` and non-commutative
   generalizations*, Math. Ann. 276 (1986), 105–136.
 -/
 
@@ -71,9 +74,9 @@ variable {K E 𝕜 X : Type*} [TopologicalSpace K] [CompactSpace K] [SeminormedA
   [NormedSpace ℝ E] [MeasurableSpace K] [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- The layer of `f` between the heights `s ≤ r` has supremum norm at most `r - s` and `L¹` norm
-at most `(r - s) μ {‖f‖ > s}`; hence a mixed estimate on it is at most
-`C (r - s) μ {‖f‖ > s} ^ (1 / q)`. -/
+/-- The layer of {lean}`f` between the heights $`s \le r` has supremum norm at most $`r - s` and
+$`L^1` norm at most $`(r - s) \mu\{\|f\| > s\}`; hence a mixed estimate on it is at most
+$`C (r - s) \mu\{\|f\| > s\}^{1/q}`. -/
 private theorem eNorm_apply_radialRetraction_sub_le (T : C(K, E) →L[𝕜] X) {μ : Measure K}
     {q : ℝ} (hq : 1 ≤ q) {C : ℝ≥0∞}
     (hT : ∀ g : C(K, E), ‖T g‖ₑ ≤ C * (∫⁻ x, ‖g x‖ₑ ∂μ) ^ (1 / q) * ‖g‖ₑ ^ (1 - 1 / q))
@@ -98,8 +101,8 @@ private theorem eNorm_apply_radialRetraction_sub_le (T : C(K, E) →L[𝕜] X) {
           ← ENNReal.rpow_add_of_nonneg _ _ (by positivity) hexp, add_sub_cancel,
           ENNReal.rpow_one]
 
-/-- For every step `h > 0`, a mixed estimate on `T` gives
-`‖T f‖ ≤ ‖T‖ h + C ∫₀^∞ μ {‖f‖ > t} ^ (1 / q) dt`. -/
+/-- For every step $`h > 0`, a mixed estimate on {lean}`T` gives
+$`\|T f\| \le \|T\| h + C \int_0^\infty \mu\{\|f\| > t\}^{1/q} \, dt`. -/
 private theorem eNorm_apply_le_add_of_forall_le (T : C(K, E) →L[𝕜] X) {μ : Measure K} {q : ℝ}
     (hq : 1 ≤ q) {C : ℝ≥0∞}
     (hT : ∀ g : C(K, E), ‖T g‖ₑ ≤ C * (∫⁻ x, ‖g x‖ₑ ∂μ) ^ (1 / q) * ‖g‖ₑ ^ (1 - 1 / q))
@@ -147,12 +150,13 @@ private theorem eNorm_apply_le_add_of_forall_le (T : C(K, E) →L[𝕜] X) {μ :
           (ψ := fun t ↦ μ {x | ENNReal.ofReal t < ‖f x‖ₑ} ^ (1 / q)) (fun s _ t _ hst ↦
             ENNReal.rpow_le_rpow (μ.antitone_measure_ofReal_lt _ hst) (by positivity)) h
 
-/-- **Mixed domination implies Lorentz domination.** Let `T : C(K, E) → X` be a bounded operator
-on a compact space, `μ` a measure on `K`, `1 ≤ q` and `C ∈ [0, ∞]`. If
-`‖T g‖ ≤ C ‖g‖₁ ^ (1 / q) ‖g‖_∞ ^ (1 - 1 / q)` for every continuous `g`, with `L¹` taken against
-`μ` and `‖g‖_∞` the supremum norm, then `‖T f‖ ≤ C ∫₀^∞ μ {‖f‖ > t} ^ (1 / q) dt` for every
-continuous `f`. When `f` is a.e. strongly measurable with respect to `μ`, the right side is
-`C ‖f‖_{q, 1} / q`. -/
+/-- *Mixed domination implies Lorentz domination.* Let $`T : C(K, E) \to X` be a bounded operator on
+a compact space, {lean}`μ` a measure on {lean}`K`, $`1 \le q` and $`C \in [0, \infty]`. If
+$`\|T g\| \le C \|g\|_1^{1/q} \|g\|_{\infty}^{1 - 1/q}` for every continuous $`g`, with $`L^1` taken
+against {lean}`μ` and $`\|g\|_{\infty}` the supremum norm, then
+$`\|T f\| \le C \int_0^\infty \mu\{\|f\| > t\}^{1/q} \, dt` for every continuous {lean}`f`. When
+{lean}`f` is a.e. strongly measurable with respect to {lean}`μ`, the right side is
+$`C \|f\|_{q, 1} / q`. -/
 theorem eNorm_apply_le_mul_setLIntegral_of_forall_le (T : C(K, E) →L[𝕜] X) (μ : Measure K)
     {q : ℝ} (hq : 1 ≤ q) {C : ℝ≥0∞}
     (hT : ∀ g : C(K, E), ‖T g‖ₑ ≤ C * (∫⁻ x, ‖g x‖ₑ ∂μ) ^ (1 / q) * ‖g‖ₑ ^ (1 - 1 / q))
@@ -162,12 +166,13 @@ theorem eNorm_apply_le_mul_setLIntegral_of_forall_le (T : C(K, E) →L[𝕜] X) 
   simpa only [ENNReal.ofNNReal_toNNReal, add_comm, mul_comm] using
     eNorm_apply_le_add_of_forall_le T hq hT f (Real.toNNReal_pos.mpr hε)
 
-/-- **Lorentz domination and mixed domination are equivalent** for a bounded operator
-`T : C(K, E) → X` on a compact space whose open subsets are measurable. For a measure `μ` on `K`,
-`1 ≤ q` and `C ∈ [0, ∞]`, the
-estimate `‖T f‖ ≤ C ∫₀^∞ μ {‖f‖ > t} ^ (1 / q) dt` holds for all continuous `f` if and only if
-`‖T f‖ ≤ C ‖f‖₁ ^ (1 / q) ‖f‖_∞ ^ (1 - 1 / q)` does, with `L¹` taken against `μ` and `‖f‖_∞` the
-supremum norm. The tail integral on the left is `‖f‖_{q, 1} / q`. -/
+/-- *Lorentz domination and mixed domination are equivalent* for a bounded operator
+$`T : C(K, E) \to X` on a compact space whose open subsets are measurable. For a measure {lean}`μ`
+on {lean}`K`, $`1 \le q` and $`C \in [0, \infty]`, the estimate
+$`\|T f\| \le C \int_0^\infty \mu\{\|f\| > t\}^{1/q} \, dt` holds for all continuous $`f` if and
+only if $`\|T f\| \le C \|f\|_1^{1/q} \|f\|_{\infty}^{1 - 1/q}` does, with $`L^1` taken against
+{lean}`μ` and $`\|f\|_{\infty}` the supremum norm. The tail integral on the left is
+$`\|f\|_{q, 1} / q`. -/
 theorem forall_eNorm_apply_le_mul_setLIntegral_iff [OpensMeasurableSpace K]
     (T : C(K, E) →L[𝕜] X) (μ : Measure K) {q : ℝ} (hq : 1 ≤ q) (C : ℝ≥0∞) :
     (∀ f : C(K, E), ‖T f‖ₑ ≤

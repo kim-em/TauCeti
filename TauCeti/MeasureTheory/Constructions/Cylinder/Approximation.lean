@@ -9,18 +9,22 @@ public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.MeasureTheory.Measure.MeasuredSets
 import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of product-space events by measurable cylinders
 
-Under a finite measure on a product space `∀ i, α i`, every null-measurable event is approximated
-in measure by a measurable cylinder over finitely many coordinates. This is Mathlib's density
-theorem for a generating set ring, `exists_measure_symmDiff_lt_of_generateFrom_isSetRing`, applied
-to the ring of measurable cylinders, which generates the product σ-algebra.
+Under a finite measure on a product space $`\prod_i \alpha_i`, every null-measurable event is
+approximated in measure by a measurable cylinder over finitely many coordinates. This is Mathlib's
+density theorem for a generating set ring,
+{name (full := MeasureTheory.exists_measure_symmDiff_lt_of_generateFrom_isSetRing)}`exists_measure_symmDiff_lt_of_generateFrom_isSetRing`,
+applied to the ring of measurable cylinders, which generates the product σ-algebra.
 
 ## Main result
 
-* `TauCeti.MeasureTheory.exists_cylinder_measure_symmDiff_lt`
+* {forward}`TauCeti.MeasureTheory.exists_cylinder_measure_symmDiff_lt`
 -/
 
 public section

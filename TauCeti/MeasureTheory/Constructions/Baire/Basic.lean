@@ -11,19 +11,22 @@ import Mathlib.Data.Nat.Pairing
 import Mathlib.Topology.Separation.PerfectlyNormal
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Prod
 
+set_option doc.verso true
+
 /-!
 # Baire sets and hulls
 
 The Baire σ-algebra is the smallest σ-algebra making every continuous real-valued function
-measurable. It is contained in the Borel σ-algebra, and coincides with it on perfectly normal
-(in particular pseudometrizable) spaces, though the two need not coincide without countability or
-separation assumptions. Every Baire set is pulled back from a Borel subset of `ℕ → ℝ` along a
-countable sequence of continuous real-valued functions, and every clopen set is Baire measurable
-with subtype Baire σ-algebra induced from the ambient space. Because continuous real-valued
-functions on `X × Y` are measurable for the product σ-algebra when `X` and `Y` are σ-compact with
-`Y` Hausdorff (or when `X` is σ-compact and `Y` is compact), any continuous map out of such a
-product is measurable into the Baire σ-algebra of its target. This notion is different from having
-the Baire property (agreement with an open set modulo a meagre set).
+measurable. It is contained in the Borel σ-algebra, and coincides with it on perfectly normal (in
+particular pseudometrizable) spaces, though the two need not coincide without countability or
+separation assumptions. Every Baire set is pulled back from a Borel subset of
+$`\mathbb{N} \to \mathbb{R}` along a countable sequence of continuous real-valued functions, and
+every clopen set is Baire measurable with subtype Baire σ-algebra induced from the ambient space.
+Because continuous real-valued functions on $`X \times Y` are measurable for the product σ-algebra
+when $`X` and $`Y` are σ-compact with $`Y` Hausdorff (or when $`X` is σ-compact and $`Y` is
+compact), any continuous map out of such a product is measurable into the Baire σ-algebra of its
+target. This notion is different from having the Baire property (agreement with an open set modulo a
+meagre set).
 
 For an outer regular measure on a locally compact Hausdorff space, every compact set of
 finite measure has a compact Baire-measurable superset of the same measure, inside any
@@ -35,7 +38,7 @@ hulls of σ-compact sets with null excess.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, §443, for the Baire and Borel comparison for Haar measures.
+* D. H. Fremlin, _Measure Theory_, §443, for the Baire and Borel comparison for Haar measures.
 -/
 
 public section
@@ -61,7 +64,7 @@ theorem baire_le_iff {m : MeasurableSpace X} :
 theorem baire_le_borel : baire X ≤ borel X :=
   baire_le_iff.2 fun f => f.continuous.borel_measurable
 
-/-- Every Baire set is measurable in any `OpensMeasurableSpace`. -/
+/-- Every Baire set is measurable in any {name}`OpensMeasurableSpace`. -/
 theorem baire_le [MeasurableSpace X] [OpensMeasurableSpace X] :
     baire X ≤ ‹MeasurableSpace X› :=
   baire_le_iff.2 fun f => f.continuous.measurable
@@ -88,8 +91,8 @@ theorem baire_eq_borel [PerfectlyNormalSpace X] : baire X = borel X := by
   obtain ⟨f, rfl, -⟩ := perfectlyNormalSpace_iff_forall_isClosed_preimage_zero.1 ‹_› s hs
   exact f.measurable_baire (measurableSet_singleton 0)
 
-/-- Every Baire set is the preimage of a measurable subset of `ℕ → ℝ` under a sequence of
-continuous real-valued functions. -/
+/-- Every Baire set is the preimage of a measurable subset of $`\mathbb{N} \to \mathbb{R}` under a
+sequence of continuous real-valued functions. -/
 theorem measurableSet_baire_iff_exists_continuousMap {s : Set X} :
     MeasurableSet[baire X] s ↔
       ∃ (f : ℕ → C(X, ℝ)) (t : Set (ℕ → ℝ)), MeasurableSet t ∧
@@ -128,8 +131,8 @@ theorem _root_.IsClopen.measurableSet_baire {s : Set X} (hs : IsClopen s) :
   rw [hsf]
   exact f.measurable_baire (measurableSet_singleton 1)
 
-/-- On a clopen subset `s`, the intrinsic Baire σ-algebra `baire s` coincides with the subtype
-pullback of `baire X`. -/
+/-- On a clopen subset {lean}`s`, the intrinsic Baire σ-algebra {lean}`baire s` coincides with the
+subtype pullback of {lean}`baire X`. -/
 theorem _root_.IsClopen.baire_subtype {s : Set X} (hs : IsClopen s) :
     TauCeti.baire s = (TauCeti.baire X).comap ((↑) : s → X) := by
   refine le_antisymm (baire_le_iff.2 fun g u hu => ?_)
@@ -155,15 +158,16 @@ theorem _root_.IsClopen.baire_subtype {s : Set X} (hs : IsClopen s) :
   ext x
   simp [F]
 
-/-- The inclusion of a clopen subset `s` into `X` is a measurable embedding between Baire
-σ-algebras. -/
+/-- The inclusion of a clopen subset {lean}`s` into {lean}`X` is a measurable embedding between
+Baire σ-algebras. -/
 theorem _root_.IsClopen.measurableEmbedding_baire_subtype_coe {s : Set X} (hs : IsClopen s) :
     @MeasurableEmbedding s X (TauCeti.baire s) (TauCeti.baire X) ((↑) : s → X) := by
   let _ : MeasurableSpace X := TauCeti.baire X
   exact hs.baire_subtype ▸ MeasurableEmbedding.subtypeVal hs.measurableSet_baire
 
-/-- A continuous map from a product `X × Y` with `X` σ-compact and `Y` compact into any topological
-space `Z` is measurable from the product σ-algebra into the Baire σ-algebra `TauCeti.baire Z`. -/
+/-- A continuous map from a product $`X \times Y` with {lean}`X` σ-compact and {lean}`Y` compact
+into any topological space {lean}`Z` is measurable from the product σ-algebra into the Baire
+σ-algebra {lean}`TauCeti.baire Z`. -/
 theorem _root_.Continuous.measurable_baire_prod_of_sigmaCompact_of_compact
     [SigmaCompactSpace X] [CompactSpace Y] [MeasurableSpace X] [OpensMeasurableSpace X]
     [MeasurableSpace Y] [OpensMeasurableSpace Y] {f : X × Y → Z} (hf : Continuous f) :
@@ -172,8 +176,9 @@ theorem _root_.Continuous.measurable_baire_prod_of_sigmaCompact_of_compact
   intro g
   exact (g.continuous.comp hf).measurable_prod_of_sigmaCompact_of_compact
 
-/-- A continuous map from a product `X × Y` of σ-compact spaces, with `Y` Hausdorff, into any
-topological space `Z` is measurable from the product σ-algebra into `TauCeti.baire Z`. -/
+/-- A continuous map from a product $`X \times Y` of σ-compact spaces, with {lean}`Y` Hausdorff,
+into any topological space {lean}`Z` is measurable from the product σ-algebra into
+{lean}`TauCeti.baire Z`. -/
 theorem _root_.Continuous.measurable_baire_prod_of_sigmaCompact
     [SigmaCompactSpace X] [SigmaCompactSpace Y] [T2Space Y]
     [MeasurableSpace X] [OpensMeasurableSpace X] [MeasurableSpace Y] [OpensMeasurableSpace Y]

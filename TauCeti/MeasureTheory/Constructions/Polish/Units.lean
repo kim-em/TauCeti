@@ -8,32 +8,37 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import TauCeti.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel structure on the units of a Polish monoid
 
-Mathlib gives the units `Mˣ` of a measurable monoid the σ-algebra `Units.instMeasurableSpace`
-pulled back along the coercion `Units.val : Mˣ → M`. The units also carry their own topology,
-induced by `u ↦ (u, u⁻¹)`, which is in general strictly finer than the subspace topology: over the
-ideles, inversion is not continuous for the subspace topology of the adeles. This file shows that
-for a Polish monoid `M` with continuous multiplication and its Borel σ-algebra, the two
-measurable structures on `Mˣ` nevertheless agree, so `Mˣ` is a Borel space.
+Mathlib gives the units $`M^x` of a measurable monoid the σ-algebra
+{name}`Units.instMeasurableSpace` pulled back along the coercion {name}`Units.val` from the
+units to $`M`. The units also carry their own topology, induced by $`u \mapsto (u, u^{-1})`,
+which is in general strictly finer than the subspace topology: over the ideles,
+inversion is not continuous for the subspace topology of the adeles. This file
+shows that for a Polish monoid $`M` with continuous multiplication
+and its Borel σ-algebra, the two measurable structures on $`M^x` nevertheless agree, so $`M^x` is a
+Borel space.
 
-The proof is the Lusin–Souslin theorem. By `Units.instPolishSpace` the units form a Polish space,
-and `Units.val` is continuous and injective, so it maps each open set of `Mˣ` onto a Borel subset
-of `M`. Every open set of `Mˣ` is therefore the preimage of a Borel set of `M`.
+The proof is the Lusin–Souslin theorem. By {name}`Units.instPolishSpace` the units form a Polish
+space, and {name}`Units.val` is continuous and injective, so it maps each open set of $`M^x` onto a
+Borel subset of $`M`. Every open set of $`M^x` is therefore the preimage of a Borel set of $`M`.
 
 ## Main results
 
-* `Units.measurableSet_range_val`: the units of a Polish monoid form a Borel subset.
-* `Units.measurableEmbedding_val`: the coercion `Mˣ → M` is a measurable embedding.
-* `Units.borelSpace`: the units of a Polish monoid form a Borel space.
-* `Ring.measurable_inverse`: inversion, extended by `0` off the units, is measurable on a Polish
-  topological ring.
+* {forward}`Units.measurableSet_range_val`: the units of a Polish monoid form a Borel subset.
+* {forward}`Units.measurableEmbedding_val`: the coercion $`M^x \to M` is a measurable embedding.
+* {forward}`Units.borelSpace`: the units of a Polish monoid form a Borel space.
+* {forward}`Ring.measurable_inverse`: inversion, extended by $`0` off the units, is measurable on a
+  Polish topological ring.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 15.1 (Lusin–Souslin).
 -/
 
@@ -46,14 +51,14 @@ namespace Units
 variable {M : Type*} [Monoid M] [TopologicalSpace M] [ContinuousMul M] [PolishSpace M]
   [MeasurableSpace M] [BorelSpace M]
 
-/-- **The units of a Polish monoid form a Borel subset.** This is the Lusin–Souslin theorem for
-the continuous injection `Units.val` out of the Polish space `Mˣ`. -/
+/-- *The units of a Polish monoid form a Borel subset.* This is the Lusin–Souslin theorem for
+the continuous injection {name}`Units.val` out of the Polish space $`M^x`. -/
 @[to_additive /-- The additive units of a Polish additive monoid form a Borel subset. -/]
 theorem measurableSet_range_val : MeasurableSet (range (val : Mˣ → M)) :=
   measurableSet_range_of_continuous_injective continuous_val val_injective
 
-/-- **The units of a Polish monoid form a Borel space.** The σ-algebra that Mathlib pulls back
-along `Units.val` is the Borel σ-algebra of the topology of `Mˣ`. -/
+/-- *The units of a Polish monoid form a Borel space.* The σ-algebra that Mathlib pulls back
+along {name}`Units.val` is the Borel σ-algebra of the topology of $`M^x`. -/
 @[to_additive /-- The additive units of a Polish additive monoid form a Borel space. -/]
 instance borelSpace : BorelSpace Mˣ where
   measurable_eq := by
@@ -72,9 +77,10 @@ theorem measurableEmbedding_val : MeasurableEmbedding (val : Mˣ → M) :=
 
 end Units
 
-/-- **Inversion on a Polish ring is measurable.** `Ring.inverse`, which inverts units and sends
-every other element to `0`, is Borel measurable on a Polish topological ring: it extends the
-continuous map `u ↦ u⁻¹` on the units by `0`, along the measurable embedding of the units. -/
+/-- *Inversion on a Polish ring is measurable.* {name}`Ring.inverse`, which inverts units and sends
+every other element to $`0`, is Borel measurable on a Polish topological ring: it extends the
+continuous map $`u \mapsto u^{-1}` on the units by $`0`, along the measurable embedding of the
+units. -/
 theorem Ring.measurable_inverse {R : Type*} [MonoidWithZero R] [TopologicalSpace R]
     [ContinuousMul R] [PolishSpace R] [MeasurableSpace R] [BorelSpace R] :
     Measurable (Ring.inverse : R → R) := by

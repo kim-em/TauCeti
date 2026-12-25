@@ -7,11 +7,13 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 
-/-!
-# Absolute values of affine perturbations in `Lᵖ`
+set_option doc.verso true
 
-The map `t ↦ |1 + t g|` has first-order expansion `1 + t g` in every finite
-`Lᵖ` seminorm when `g ∈ Lᵖ`. Pointwise the absolute value disappears for small `t`, and the
+/-!
+# Absolute values of affine perturbations in $`L^p`
+
+The map $`t \mapsto |1 + t g|` has first-order expansion `1 + t g` in every finite
+$`L^p` seminorm when $`g \in L^p`. Pointwise the absolute value disappears for small $`t`, and the
 normalized remainder is dominated by `2 |g|`, so dominated convergence applies. This permits
 squaring an affine perturbation to obtain a nonnegative density without changing its score.
 -/
@@ -25,8 +27,8 @@ namespace MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X] {P : Measure X} {g : X → ℝ}
 
-/-- Taking absolute values preserves the first-order affine expansion at the constant `1`
-as `t → 0` in every finite `Lᵖ` seminorm. The direction need not be bounded. -/
+/-- Taking absolute values preserves the first-order affine expansion at the constant $`1`
+as $`t \to 0` in every finite $`L^p` seminorm. The direction need not be bounded. -/
 theorem MemLp.tendsto_eLpNorm_abs_affine_remainder {p : ℝ≥0∞} (hg : MemLp g p P)
     (hp : p ≠ ∞) :
     Tendsto (fun t : ℝ ↦ eLpNorm

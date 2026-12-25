@@ -9,18 +9,20 @@ public import TauCeti.MeasureTheory.Function.FunctionNorm.Marcinkiewicz.Basic
 public import TauCeti.MeasureTheory.Function.Lp.WeakLp.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The power Marcinkiewicz norm on weak Lebesgue spaces
 
-For every `p`, the power Marcinkiewicz norm of a real weak `Lᵖ` class equals its weak
-Lebesgue norm. When `1 < p`, the spaces also have the same a.e. representatives,
+For every $`p`, the power Marcinkiewicz norm of a real weak $`L^p` class equals its weak
+Lebesgue norm. When $`1 < p`, the spaces also have the same a.e. representatives,
 so this identification gives a linear isometric equivalence.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Definition 3.6 and Lemmas 3.14 and 3.20.
-* B. de Pagter and F. Sukochev, <https://arxiv.org/abs/1912.01162>, §5 and Corollary 6.4.
+* B. de Pagter and F. Sukochev, {url}`https://arxiv.org/abs/1912.01162`, §5 and Corollary 6.4.
 -/
 
 public noncomputable section
@@ -85,7 +87,7 @@ private theorem bijective_toMarcinkiewicz (hp : 1 < p) :
     (memLorentz_of_mem_marcinkiewicz (zero_lt_one.trans hp) v)
   exact ⟨u, Subtype.ext (AEEqFun.ext hu)⟩
 
-/-- For `1 < p`, weak `Lᵖ` is linearly isometric to the power Marcinkiewicz space. -/
+/-- For $`1 < p`, weak $`L^p` is linearly isometric to the power Marcinkiewicz space. -/
 def linearIsometryEquivMarcinkiewicz (hp : 1 < p) :
     WeakLp ℝ p μ ≃ₗᵢ[ℝ] (FunctionNorm.marcinkiewicz μ (fun t => t ^ (1 - p⁻¹))).space where
   toLinearEquiv := LinearEquiv.ofBijective toMarcinkiewicz (bijective_toMarcinkiewicz hp)

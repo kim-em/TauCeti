@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import TauCeti.Topology.Sets.VietorisTopology
 
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel structure of the nonempty compact sets, and sets of translates hitting a closed set
@@ -16,53 +19,62 @@ import TauCeti.MeasureTheory.Group.Measure
 The nonempty compact subsets of a topological space carry Mathlib's Vietoris topology, which for
 a metric space is the topology of the Hausdorff metric. Mathlib gives them no measurable
 structure; this file names the Borel σ-algebra of that topology and proves that the pairs
-`(g, K)` for which the translate `g • K` hits a closed set `F` form a closed set. These pairs
+$`(g, K)` for which the translate $`g \cdot K` hits a closed set $`F` form a closed set. These pairs
 form a measurable set for the product σ-algebra when the acting space has measurable open sets
 and either factor of the product is second countable. Fubini's theorem gives the measure of
 any measurable hitting set for a product measure. This is the
-measure-theoretic input of the hitting numbers of germ-grain models: the grains hitting `F` are
+measure-theoretic input of the hitting numbers of germ-grain models: the grains hitting $`F` are
 counted by a random measure evaluated at that set.
 
 ## Main definitions
 
-* `TauCeti.compactsMeasurableSpace X`: the Borel σ-algebra of `TopologicalSpace.NonemptyCompacts X`,
-  an abbreviation meant to be used as a local instance.
-* `TopologicalSpace.NonemptyCompacts.shift`: the shift map `(x, K) ↦ K + x`.
-* `TopologicalSpace.NonemptyCompacts.center c`: the centring map `K ↦ K - c K` of a centre map `c`.
+* {forward}`TauCeti.compactsMeasurableSpace` of $`X`: the Borel σ-algebra of
+  {name}`TopologicalSpace.NonemptyCompacts` $`X`, an abbreviation meant to be used as a local
+  instance.
+* {forward}`TopologicalSpace.NonemptyCompacts.shift`: the shift map $`(x, K) \mapsto K + x`.
+* {forward}`TopologicalSpace.NonemptyCompacts.center` of $`c`: the centring map $`K \mapsto K - c K`
+  of a centre map $`c`.
 
 ## Main results
 
-* `TauCeti.compactsMeasurableSpace_def`, `TauCeti.borelSpace_nonemptyCompacts`: the σ-algebra is
-  the Borel σ-algebra.
-* `Measurable.nonemptyCompacts_map`: the image of a measurable nonempty compact set under a
+* {forward}`TauCeti.compactsMeasurableSpace_def`, {forward}`TauCeti.borelSpace_nonemptyCompacts`:
+  the σ-algebra is the Borel σ-algebra.
+* {forward}`Measurable.nonemptyCompacts_map`: the image of a measurable nonempty compact set under a
   continuous map with a measurable parameter, such as its translate by a random vector, is
   measurable.
-* `TauCeti.isClosed_setOf_smul_inter_nonempty` and its additive form
-  `isClosed_setOf_vadd_inter_nonempty`: for a continuous action and a closed set `F`, the set of
-  pairs `(g, K)` with `g • K` hitting `F` is closed.
-* `TauCeti.measurableSet_setOf_smul_inter_nonempty` and
-  `measurableSet_setOf_vadd_inter_nonempty`: this set is measurable for the product σ-algebra
-  when the acting space has measurable open sets and either product factor is second countable.
-* `MeasureTheory.Measure.prod_setOf_smul_inter_nonempty` and
-  `MeasureTheory.Measure.prod_setOf_vadd_inter_nonempty`: in a group, the `μ ⊗ Q`-measure of
-  the set is `∫⁻ K, μ (F / K) ∂Q`, additively `∫⁻ K, μ (F - K) ∂Q`.
-* `TopologicalSpace.NonemptyCompacts.shift`, `TopologicalSpace.NonemptyCompacts.measurable_shift`:
-  the shift map `(x, K) ↦ K + x` and its measurability.
-* `TopologicalSpace.NonemptyCompacts.center`, `TopologicalSpace.NonemptyCompacts.measurable_center`:
-  the centring map `K ↦ K - c K` of a centre map `c`, measurable when `c` is.
-* `MeasureTheory.Measure.map_center_map_prod`: for a measurable centre map `c` with
-  `c (K + x) = c K + x`, the map `K ↦ (c K, K - c K)` carries the image of `μ ⊗ Q` under the shift
-  map to the product of the left-invariant measure `μ` and the law of `K - c K` under `Q`.
-* `MeasureTheory.Measure.measurable_measure_coe_sub`: for a negation-invariant measure, the
-  integrand `K ↦ μ (K - F)` is measurable.
-* `MeasureTheory.Measure.toReal_lintegral_measure_sub_pair`: for a translation- and
-  negation-invariant measure `μ` and a grain law `Q` of finite mean measure, the mean measure of
-  `K − {x, y}` is twice the mean measure of `K` minus the mean overlap `μ(K ∩ (K + (x − y)))`.
+* {name}`TauCeti.isClosed_setOf_smul_inter_nonempty` and its additive form
+  {name (full := TauCeti.isClosed_setOf_vadd_inter_nonempty)}`isClosed_setOf_vadd_inter_nonempty`:
+  for a continuous action and a closed set $`F`, the set of pairs $`(g, K)` with $`g \cdot K`
+  hitting $`F` is closed.
+* {forward}`TauCeti.measurableSet_setOf_smul_inter_nonempty` and
+  {forward (full := TauCeti.measurableSet_setOf_vadd_inter_nonempty)}`measurableSet_setOf_vadd_inter_nonempty`:
+  this set is measurable for the product σ-algebra when the acting space has measurable open sets
+  and either product factor is second countable.
+* {forward}`MeasureTheory.Measure.prod_setOf_smul_inter_nonempty` and
+  {forward}`MeasureTheory.Measure.prod_setOf_vadd_inter_nonempty`: in a group, the
+  $`\mu \otimes Q`-measure of the set is $`\int^{-} \mu(F / K) \, dQ(K)`, additively
+  $`\int^{-} \mu(F - K) \, dQ(K)`.
+* {forward}`TopologicalSpace.NonemptyCompacts.shift`,
+  {forward}`TopologicalSpace.NonemptyCompacts.measurable_shift`: the shift map
+  $`(x, K) \mapsto K + x` and its measurability.
+* {forward}`TopologicalSpace.NonemptyCompacts.center`,
+  {forward}`TopologicalSpace.NonemptyCompacts.measurable_center`: the centring map
+  $`K \mapsto K - c K` of a centre map $`c`, measurable when $`c` is.
+* {forward}`MeasureTheory.Measure.map_center_map_prod`: for a measurable centre map $`c` with
+  $`c(K + x) = c(K) + x`, the map $`K \mapsto (c K, K - c K)` carries the image of $`\mu \otimes Q`
+  under the shift map to the product of the left-invariant measure $`\mu` and the law of $`K - c(K)`
+  under $`Q`.
+* {forward}`MeasureTheory.Measure.measurable_measure_coe_sub`: for a negation-invariant measure, the
+  integrand $`K \mapsto \mu (K - F)` is measurable.
+* {forward}`MeasureTheory.Measure.toReal_lintegral_measure_sub_pair`: for a translation- and
+  negation-invariant measure $`\mu` and a grain law $`Q` of finite mean measure, the mean measure of
+  $`K - \{x, y\}` is twice the mean measure of $`K` minus the mean overlap
+  $`\mu(K \cap (K + (x - y)))`.
 
-The measure formula follows R. Schneider and W. Weil, *Stochastic and Integral Geometry*,
+The measure formula follows R. Schneider and W. Weil, _Stochastic and Integral Geometry_,
 Springer, 2008, proof of Theorem 9.1.1, p. 380. The statements are adapted from B. Braams,
-`lean-MSSS`, `MSSS/StochasticGeometry/RandomClosedSets.lean`
-(<https://github.com/bjbraams/lean-MSSS>), where the grains are closed sets with the Fell
+lean-MSSS, the file MSSS/StochasticGeometry/RandomClosedSets.lean
+({url}`https://github.com/bjbraams/lean-MSSS`), where the grains are closed sets with the Fell
 σ-algebra.
 -/
 
@@ -80,7 +92,7 @@ abbrev compactsMeasurableSpace (X : Type*) [TopologicalSpace X] :
     MeasurableSpace (NonemptyCompacts X) :=
   borel (NonemptyCompacts X)
 
-/-- The σ-algebra `TauCeti.compactsMeasurableSpace X` is the Borel σ-algebra of the nonempty
+/-- The σ-algebra {lean}`TauCeti.compactsMeasurableSpace X` is the Borel σ-algebra of the nonempty
 compact sets. -/
 theorem compactsMeasurableSpace_def (X : Type*) [TopologicalSpace X] :
     compactsMeasurableSpace X = borel (NonemptyCompacts X) :=
@@ -88,8 +100,8 @@ theorem compactsMeasurableSpace_def (X : Type*) [TopologicalSpace X] :
 
 attribute [local instance] compactsMeasurableSpace
 
-/-- With the σ-algebra `TauCeti.compactsMeasurableSpace`, the nonempty compact sets form a Borel
-space. -/
+/-- With the σ-algebra {name}`TauCeti.compactsMeasurableSpace`, the nonempty compact sets form a
+Borel space. -/
 theorem borelSpace_nonemptyCompacts (X : Type*) [TopologicalSpace X] :
     BorelSpace (NonemptyCompacts X) :=
   ⟨compactsMeasurableSpace_def X⟩
@@ -98,10 +110,10 @@ end TauCeti
 
 attribute [local instance] TauCeti.compactsMeasurableSpace
 
-/-- The image of a measurable nonempty compact set `K a` under a continuous map `f (g a)` whose
-parameter `g a` is measurable, with `f` jointly continuous, is a measurable nonempty compact set,
-provided the parameter space has measurable open sets and it or the space of nonempty compact sets
-is second countable. -/
+/-- The image of a measurable nonempty compact set $`K(a)` under a continuous map $`f(g(a))` whose
+parameter $`g(a)` is measurable, with {lean}`f` jointly continuous, is a measurable nonempty compact
+set, provided the parameter space has measurable open sets and it or the space of nonempty compact
+sets is second countable. -/
 theorem Measurable.nonemptyCompacts_map {A M X Y : Type*} [MeasurableSpace A] [TopologicalSpace M]
     [MeasurableSpace M] [OpensMeasurableSpace M] [TopologicalSpace X] [TopologicalSpace Y]
     [SecondCountableTopologyEither M (NonemptyCompacts X)] {K : A → NonemptyCompacts X} {g : A → M}
@@ -117,23 +129,23 @@ namespace TopologicalSpace.NonemptyCompacts
 
 variable {E : Type*} [Add E] [TopologicalSpace E] [ContinuousAdd E]
 
-/-- The shift map `(x, K) ↦ K + x` on pairs of a point and a nonempty compact set. -/
+/-- The shift map $`(x, K) \mapsto K + x` on pairs of a point and a nonempty compact set. -/
 def shift (p : E × NonemptyCompacts E) : NonemptyCompacts E :=
   p.2.map (· + p.1) (continuous_add_const p.1)
 
-/-- The defining formula of `NonemptyCompacts.shift`. -/
+/-- The defining formula of {name}`NonemptyCompacts.shift`. -/
 theorem shift_def (p : E × NonemptyCompacts E) :
     shift p = p.2.map (· + p.1) (continuous_add_const p.1) :=
   (rfl)
 
-/-- The carrier of `shift (x, K)` is the image of `K` under `y ↦ y + x`. -/
+/-- The carrier of $`\operatorname{shift}(x, K)` is the image of $`K` under $`y \mapsto y + x`. -/
 @[simp]
 theorem coe_shift (p : E × NonemptyCompacts E) :
     (shift p : Set E) = (· + p.1) '' (p.2 : Set E) := by
   rw [shift_def, coe_map]
 
-/-- The shift map is measurable when `E` has measurable open sets and `E` or the space of
-nonempty compact sets is second countable. -/
+/-- The shift map is measurable when {lean}`E` has measurable open sets and {lean}`E` or the space
+of nonempty compact sets is second countable. -/
 theorem measurable_shift [MeasurableSpace E] [OpensMeasurableSpace E]
     [SecondCountableTopologyEither E (NonemptyCompacts E)] :
     Measurable (shift : E × NonemptyCompacts E → NonemptyCompacts E) :=
@@ -143,24 +155,24 @@ section Center
 
 variable {E : Type*} [Sub E] [TopologicalSpace E] [ContinuousSub E]
 
-/-- The centring map of a centre map `c`: a nonempty compact set `K` goes to its translate
-`K - c K`. -/
+/-- The centring map of a centre map {lean}`c`: a nonempty compact set {lean}`K` goes to its
+translate $`K - c(K)`. -/
 def center (c : NonemptyCompacts E → E) (K : NonemptyCompacts E) : NonemptyCompacts E :=
   K.map (· - c K) (continuous_sub_right (c K))
 
-/-- The defining formula of `NonemptyCompacts.center`. -/
+/-- The defining formula of {name}`NonemptyCompacts.center`. -/
 theorem center_def (c : NonemptyCompacts E → E) (K : NonemptyCompacts E) :
     center c K = K.map (· - c K) (continuous_sub_right (c K)) :=
   (rfl)
 
-/-- The carrier of `center c K` is the image of `K` under `y ↦ y - c K`. -/
+/-- The carrier of {lean}`center c K` is the image of {lean}`K` under $`y \mapsto y - c K`. -/
 @[simp]
 theorem coe_center (c : NonemptyCompacts E → E) (K : NonemptyCompacts E) :
     (center c K : Set E) = (· - c K) '' (K : Set E) := by
   rw [center_def, coe_map]
 
-/-- The centring map of a measurable centre map is measurable when `E` has measurable open sets
-and `E` or the space of nonempty compact sets is second countable. -/
+/-- The centring map of a measurable centre map is measurable when {lean}`E` has measurable open
+sets and {lean}`E` or the space of nonempty compact sets is second countable. -/
 theorem measurable_center [MeasurableSpace E] [OpensMeasurableSpace E]
     [SecondCountableTopologyEither E (NonemptyCompacts E)] {c : NonemptyCompacts E → E}
     (hcm : Measurable c) : Measurable (center c) :=
@@ -174,14 +186,14 @@ namespace TauCeti
 
 variable {M α : Type*} [TopologicalSpace M] [TopologicalSpace α]
 
-/-- For a continuous action of `M` on `α` and a closed set `F`, the pairs `(g, K)` for
-which `g • K` hits `F` form a measurable set for the product σ-algebra, provided `M` has
-measurable open sets and either `M` or the Vietoris space of nonempty compact sets is second
-countable. -/
-@[to_additive /-- For a continuous additive action of `M` on `α` and a closed set `F`, the
-pairs `(g, K)` for which `g +ᵥ K` hits `F` form a measurable set for the product σ-algebra,
-provided `M` has measurable open sets and either `M` or the Vietoris space of nonempty compact
-sets is second countable. -/]
+/-- For a continuous action of {lean}`M` on {lean}`α` and a closed set {lean}`F`, the pairs
+$`(g, K)` for which $`g \cdot K` hits {lean}`F` form a measurable set for the product σ-algebra,
+provided {lean}`M` has measurable open sets and either {lean}`M` or the Vietoris space of nonempty
+compact sets is second countable. -/
+@[to_additive /-- For a continuous additive action of {lean}`M` on {lean}`α` and a closed set
+{lean}`F`, the pairs $`(g, K)` for which $`g +_{v} K` hits {lean}`F` form a measurable set for the
+product σ-algebra, provided {lean}`M` has measurable open sets and either {lean}`M` or the Vietoris
+space of nonempty compact sets is second countable. -/]
 theorem measurableSet_setOf_smul_inter_nonempty [MeasurableSpace M] [OpensMeasurableSpace M]
     [SecondCountableTopologyEither M (NonemptyCompacts α)] [SMul M α] [ContinuousSMul M α]
     {F : Set α} (hF : IsClosed F) :
@@ -191,10 +203,10 @@ theorem measurableSet_setOf_smul_inter_nonempty [MeasurableSpace M] [OpensMeasur
 
 end TauCeti
 
-/-- For s-finite measures `μ` on a group `E` and `Q` on its nonempty compact sets, a
-measurable set of pairs `(x, K)` for which `x • K` hits `F` has `μ ⊗ Q`-measure
-`∫⁻ K, μ (F / K) ∂Q`. No compatibility between the group operations and the topology or
-σ-algebra is needed beyond measurability of this hitting set. -/
+/-- For s-finite measures {lean}`μ` on a group {lean}`E` and {lean}`Q` on its nonempty compact sets,
+a measurable set of pairs $`(x, K)` for which $`x \cdot K` hits {lean}`F` has
+$`\mu \otimes Q`-measure {lean}`∫⁻ K, μ (F / K) ∂Q`. No compatibility between the group operations
+and the topology or σ-algebra is needed beyond measurability of this hitting set. -/
 @[to_additive MeasureTheory.Measure.prod_setOf_vadd_inter_nonempty
 /-- For s-finite measures `μ` on an additive group `E` and `Q` on its nonempty compact sets,
 a measurable set of pairs `(x, K)` for which `x +ᵥ K` hits `F` has `μ ⊗ Q`-measure
@@ -213,9 +225,9 @@ theorem MeasureTheory.Measure.prod_setOf_smul_inter_nonempty {E : Type*} [Topolo
   simp only [mem_preimage, mem_ofPred_eq, Set.smul_inter_nonempty_iff', Set.mem_div]
   aesop
 
-/-- For a negation-invariant s-finite measure `μ` on an additive group and an
-s-finite grain measure `Q`, the scaled intensity of a measurable hitting set is the scale
-times the mean measure of `K - F`. Negation exchanges `F - K` and `K - F`. -/
+/-- For a negation-invariant s-finite measure {lean}`μ` on an additive group and an
+s-finite grain measure {lean}`Q`, the scaled intensity of a measurable hitting set is the scale
+times the mean measure of $`K - F`. Negation exchanges $`F - K` and $`K - F`. -/
 theorem MeasureTheory.Measure.prod_smul_setOf_vadd_inter_nonempty {E : Type*}
     [TopologicalSpace E] [MeasurableSpace E] [AddGroup E] [MeasurableNeg E]
     (μ : Measure E) [SFinite μ] [μ.IsNegInvariant] (c : ℝ≥0∞)
@@ -229,10 +241,10 @@ theorem MeasureTheory.Measure.prod_smul_setOf_vadd_inter_nonempty {E : Type*}
     Measure.prod_setOf_vadd_inter_nonempty μ Q hF]
   simp_rw [← neg_sub F, Measure.measure_neg]
 
-/-- Let `c` be a measurable centre map on the nonempty compact sets of an additive
-topological group, so that `c (K + x) = c K + x`. The image of `μ ⊗ Q` under `(x, K) ↦ K + x` is
-carried by `K ↦ (c K, K - c K)` to the product of the left-invariant measure `μ` and the law
-of `K - c K` under `Q`. -/
+/-- Let {lean}`c` be a measurable centre map on the nonempty compact sets of an additive topological
+group, so that $`c(K + x) = c(K) + x`. The image of $`\mu \otimes Q` under $`(x, K) \mapsto K + x`
+is carried by $`K \mapsto (c K, K - c K)` to the product of the left-invariant measure {lean}`μ` and
+the law of $`K - c(K)` under {lean}`Q`. -/
 theorem MeasureTheory.Measure.map_center_map_prod {E : Type*} [AddGroup E] [TopologicalSpace E]
     [IsTopologicalAddGroup E] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [SFinite μ] [μ.IsAddLeftInvariant] (Q : Measure (NonemptyCompacts E))
@@ -259,10 +271,10 @@ theorem MeasureTheory.Measure.map_center_map_prod {E : Type*} [AddGroup E] [Topo
   refine lintegral_congr fun K ↦ ?_
   exact measure_preimage_add μ (c K) ((·, NonemptyCompacts.center c K) ⁻¹' S)
 
-/-- For a negation-invariant s-finite measure `μ` on an additive group and a set `F` whose
-hitting set of pairs `(x, K)` with `x +ᵥ K` hitting `F` is measurable, the measure `μ(K - F)`
-depends measurably on the nonempty compact set `K`: it is the measure of the section `F - K` of
-the hitting set, up to negation. -/
+/-- For a negation-invariant s-finite measure {lean}`μ` on an additive group and a set {lean}`F`
+whose hitting set of pairs $`(x, K)` with $`x +_{v} K` hitting {lean}`F` is measurable, the measure
+$`\mu(K - F)` depends measurably on the nonempty compact set $`K`: it is the measure of the section
+$`F - K` of the hitting set, up to negation. -/
 theorem MeasureTheory.Measure.measurable_measure_coe_sub {E : Type*} [TopologicalSpace E]
     [MeasurableSpace E] [AddGroup E] [MeasurableNeg E] (μ : Measure E) [SFinite μ]
     [μ.IsNegInvariant] {F : Set E}
@@ -276,10 +288,10 @@ theorem MeasureTheory.Measure.measurable_measure_coe_sub {E : Type*} [Topologica
   simp only [mem_preimage, mem_ofPred_eq, Set.vadd_inter_nonempty_iff', Set.mem_sub]
   aesop
 
-/-- For a translation- and negation-invariant s-finite measure `μ` on an additive group and a
-measure `Q` on the nonempty compact sets with finite mean measure `∫⁻ K, μ K ∂Q`, the mean
-measure of `K − {x, y}` equals twice the mean measure of `K` minus the mean overlap measure
-`μ(K ∩ (K + (x − y)))`: integrated inclusion–exclusion for the two translates of `K`. -/
+/-- For a translation- and negation-invariant s-finite measure {lean}`μ` on an additive group and a
+measure {lean}`Q` on the nonempty compact sets with finite mean measure {lean}`∫⁻ K, μ K ∂Q`, the
+mean measure of $`K - \{x, y\}` equals twice the mean measure of $`K` minus the mean overlap measure
+$`\mu(K \cap (K + (x - y)))`: integrated inclusion–exclusion for the two translates of $`K`. -/
 theorem MeasureTheory.Measure.toReal_lintegral_measure_sub_pair {E : Type*}
     [TopologicalSpace E] [T2Space E] [MeasurableSpace E] [OpensMeasurableSpace E]
     [AddCommGroup E] [MeasurableAdd E] [MeasurableNeg E] (μ : Measure E) [SFinite μ]

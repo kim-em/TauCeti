@@ -12,92 +12,100 @@ public import TauCeti.RingTheory.PowerSeries.CompletedLinearCombination
 import TauCeti.Algebra.Module.GradedModule.Monomial.PowerSeries
 import TauCeti.RingTheory.PowerSeries.Basic
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed lattice complex on characteristic covectors
 
-Let `P` be a plumbing graph. The lattice complex on characteristic covectors
-(`TauCeti.PlumbingGraph.covectorDifferential`) is the free `𝔽₂[U]`-module on the generators
-`[K, E]`, with finitely supported chains. Zemke's comparison of lattice homology with Heegaard
-Floer homology is stated for its **completion** over `𝔽₂[[U]]`, which this file constructs.
+Let $`P` be a plumbing graph. The lattice complex on characteristic covectors
+({name}`TauCeti.PlumbingGraph.covectorDifferential`) is the free $`\mathbb{F}_2[U]`-module on the
+generators $`[K, E]`, with finitely supported chains. Zemke's comparison of lattice homology with
+Heegaard Floer homology is stated for its *completion* over $`\mathbb{F}_2[[U]]`, which this file
+constructs.
 
 The completion used is the full direct product over the generators: a completed chain is an
-arbitrary function `c : [K, E] ↦ c [K, E] ∈ 𝔽₂[[U]]`
-(`TauCeti.PlumbingGraph.CompletedCovectorChain`), with no condition on its support. It is
-neither the direct sum `⊕ 𝔽₂[[U]]`, the base change of the finite-support complex, nor the
-`U`-adic completion of the finite-support complex, the restricted product of the functions with
-`c [K, E] → 0` in the `U`-adic topology: those are proper submodules of it as soon as there are
-infinitely many generators.
+arbitrary function $`c : [K, E] \mapsto c [K, E] \in \mathbb{F}_2[[U]]`
+({forward}`TauCeti.PlumbingGraph.CompletedCovectorChain`), with no condition on its support. It is
+neither the direct sum $`\oplus \mathbb{F}_2[[U]]`, the base change of the finite-support complex,
+nor the $`U`-adic completion of the finite-support complex, the restricted product of the functions
+with $`c [K, E] \to 0` in the $`U`-adic topology: those are proper submodules of it as soon as there
+are infinitely many generators.
 
 The differential extends to the product because every generator is a face of only finitely many
-generators: `D = [K, E]` can occur only in the differentials of `[K, E ∪ {v}]` and of
-`[K - 2 v*, E ∪ {v}]` for `v ∉ E`
-(`TauCeti.PlumbingGraph.finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero`). So the
-completed differential
+generators: $`D = [K, E]` can occur only in the differentials of $`[K, E \cup \{v\}]` and of
+$`[K - 2 v^*, E \cup \{v\}]` for $`v \notin E`
+({forward}`TauCeti.PlumbingGraph.finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero`). So
+the completed differential
 
-`(∂ c) D = ∑ᶠ C, ⟨∂ C, D⟩ c C`
+$`(\partial c)(D) = \sum^{\mathrm{f}}_{C} \langle \partial C, D \rangle \, c(C)`
 
-(`TauCeti.PlumbingGraph.completedCovectorDifferential`), where `⟨∂ C, D⟩ ∈ 𝔽₂[U]` is the coefficient
-of `D` in the differential of the generator `C`, is a finite sum in every component. It is
-`𝔽₂[[U]]`-linear and squares to zero
-(`TauCeti.PlumbingGraph.completedCovectorDifferential_comp_self`), because the coefficient of `D`
-in `∂ ∂ C` is the finite sum `∑_B ⟨∂ C, B⟩ ⟨∂ B, D⟩`, which vanishes by
-`TauCeti.PlumbingGraph.covectorDifferential_comp_self`. It is the completion
-`TauCeti.completedLinearCombination` of the column-finite differential.
+({forward}`TauCeti.PlumbingGraph.completedCovectorDifferential`), where
+$`\langle\partial C, D\rangle \in \mathbb{F}_2[U]` is the coefficient of $`D` in the differential of
+the generator $`C`, is a finite sum in every component. It is $`\mathbb{F}_2[[U]]`-linear and
+squares to zero ({forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_comp_self`), because
+the coefficient of $`D` in $`\partial \partial C` is the finite sum
+$`\sum_B \langle\partial C, B\rangle \langle\partial B, D\rangle`, which vanishes by
+{name}`TauCeti.PlumbingGraph.covectorDifferential_comp_self`. It is the completion
+{name}`TauCeti.completedLinearCombination` of the column-finite differential.
 
 The coefficient change from the finite-support complex sends a chain to the function of its
-coefficients, read as power series (`TauCeti.PlumbingGraph.covectorChainToCompleted`). It is an
-injective chain map
-(`TauCeti.PlumbingGraph.completedCovectorDifferential_covectorChainToCompleted`), but not onto
-(`TauCeti.PlumbingGraph.not_surjective_covectorChainToCompleted`): `1 + U` is a unit of
-`𝔽₂[[U]]`, with inverse `1 + U + U² + ⋯`, so multiplication by `1 + U` is bijective on completed
-chains, while no polynomial inverts `1 + U` in `𝔽₂[U]`, so it is not onto on the finite-support
-chains (`TauCeti.PlumbingGraph.single_notMem_range_smul_one_add_X`). So completing changes the
+coefficients, read as power series ({forward}`TauCeti.PlumbingGraph.covectorChainToCompleted`). It
+is an injective chain map
+({forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_covectorChainToCompleted`), but not
+onto ({forward}`TauCeti.PlumbingGraph.not_surjective_covectorChainToCompleted`): $`1 + U` is a unit
+of $`\mathbb{F}_2[[U]]`, with inverse $`1 + U + U^2 + \cdots`, so multiplication by $`1 + U` is
+bijective on completed chains, while no polynomial inverts $`1 + U` in $`\mathbb{F}_2[U]`, so it is
+not onto on the finite-support chains
+({forward}`TauCeti.PlumbingGraph.single_notMem_range_smul_one_add_X`). So completing changes the
 carrier.
 
 The completed lattice homology is the homology of the completed differential, as a module over
-`𝔽₂[[U]]` (`TauCeti.PlumbingGraph.completedCovectorHomology`). A completed cycle `c` gives the
-`𝔽₂[[U]]`-linear map `φ ↦ [φ c]` into it
-(`TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap`).
+$`\mathbb{F}_2[[U]]` ({forward}`TauCeti.PlumbingGraph.completedCovectorHomology`). A completed cycle
+$`c` gives the $`\mathbb{F}_2[[U]]`-linear map $`\varphi \mapsto [\varphi c]` into it
+({forward}`TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap`).
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.CompletedCovectorChain`: the completed chains, the product of copies of
-  `𝔽₂[[U]]` over the generators `[K, E]`.
-* `TauCeti.PlumbingGraph.completedCovectorDifferential`: the completed differential.
-* `TauCeti.PlumbingGraph.covectorChainToCompleted`: the coefficient change from the
+* {forward}`TauCeti.PlumbingGraph.CompletedCovectorChain`: the completed chains, the product of
+  copies of $`\mathbb{F}_2[[U]]` over the generators $`[K, E]`.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorDifferential`: the completed differential.
+* {forward}`TauCeti.PlumbingGraph.covectorChainToCompleted`: the coefficient change from the
   finite-support complex.
-* `TauCeti.PlumbingGraph.completedCovectorShortComplex`,
-  `TauCeti.PlumbingGraph.completedCovectorHomology`: the completed lattice homology.
-* `TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap`: the map sending a power series to the
-  class of its multiple of a completed cycle.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorShortComplex`,
+  {forward}`TauCeti.PlumbingGraph.completedCovectorHomology`: the completed lattice homology.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap`: the map sending a power series
+  to the class of its multiple of a completed cycle.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero`: a generator
-  is a face of finitely many generators.
-* `TauCeti.PlumbingGraph.completedCovectorDifferential_apply`,
-  `TauCeti.PlumbingGraph.completedCovectorDifferential_apply_eq_sum`: the components of the
+* {forward}`TauCeti.PlumbingGraph.finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero`: a
+  generator is a face of finitely many generators.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_apply`,
+  {forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_apply_eq_sum`: the components of the
   completed differential.
-* `TauCeti.PlumbingGraph.completedCovectorDifferential_comp_self`: `∂ ∘ ∂ = 0`.
-* `TauCeti.PlumbingGraph.completedCovectorDifferential_single_mk_empty`: a completed chain
-  supported at a generator `[K, ∅]` with no directions is a cycle.
-* `TauCeti.PlumbingGraph.completedCovectorDifferential_covectorChainToCompleted`: the coefficient
-  change is a chain map; `TauCeti.PlumbingGraph.covectorChainToCompleted_injective`: it is
-  injective.
-* `TauCeti.PlumbingGraph.bijective_smul_one_add_X_completedCovectorChain`,
-  `TauCeti.PlumbingGraph.single_notMem_range_smul_one_add_X` and
-  `TauCeti.PlumbingGraph.not_surjective_covectorChainToCompleted`: `1 + U` acts bijectively on the
-  completed chains but not on the finite-support chains, so the coefficient change is not onto.
-* `TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap_apply_eq_zero_iff`,
-  `TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap_surjective`: when a class of a
+* {forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_comp_self`:
+  $`\partial \circ \partial = 0`.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_single_mk_empty`: a completed chain
+  supported at a generator $`[K, \emptyset]` with no directions is a cycle.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorDifferential_covectorChainToCompleted`: the
+  coefficient change is a chain map;
+  {forward}`TauCeti.PlumbingGraph.covectorChainToCompleted_injective`: it is injective.
+* {forward}`TauCeti.PlumbingGraph.bijective_smul_one_add_X_completedCovectorChain`,
+  {forward}`TauCeti.PlumbingGraph.single_notMem_range_smul_one_add_X` and
+  {forward}`TauCeti.PlumbingGraph.not_surjective_covectorChainToCompleted`: $`1 + U` acts
+  bijectively on the completed chains but not on the finite-support chains, so the coefficient
+  change is not onto.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap_apply_eq_zero_iff`,
+  {forward}`TauCeti.PlumbingGraph.completedCovectorHomologyCycleMap_surjective`: when a class of a
   completed cycle vanishes, and when it generates the completed lattice homology.
 
 ## References
 
-* I. Zemke, *The equivalence of lattice and Heegaard Floer homology*,
+* I. Zemke, _The equivalence of lattice and Heegaard Floer homology_,
   [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (the complex on the generators
-  `[K, E]` over `𝔽[[U]]`, as a direct product over the generators).
+  $`[K, E]` over $`\mathbb{F}[[U]]`, as a direct product over the generators).
 -/
 
 public section
@@ -112,15 +120,15 @@ variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
 /-! ### Cofaces of a generator -/
 
-/-- The generators of which `D = [K, E]` can be a codimension-one face: `[K, E ∪ {v}]` and
-`[K - 2 v*, E ∪ {v}]` for `v ∉ E`. -/
+/-- The generators of which $`D = [K, E]` can be a codimension-one face: $`[K, E \cup \{v\}]` and
+$`[K - 2 v^*, E \cup \{v\}]` for $`v \notin E`. -/
 private noncomputable def covectorCofaces (D : P.CovectorCube) : Finset P.CovectorCube := by
   classical
   exact (Finset.univ.filter (· ∉ D.directions)).biUnion fun v =>
     {⟨D.covector, insert v D.directions⟩,
       ⟨P.addTwoMulVec D.covector (-Pi.single v 1), insert v D.directions⟩}
 
-/-- A generator whose differential involves `D` is a coface of `D`. -/
+/-- A generator whose differential involves {lean}`D` is a coface of {lean}`D`. -/
 private theorem mem_covectorCofaces_of_apply_ne_zero {C D : P.CovectorCube}
     (h : P.covectorDifferentialOnGenerator C D ≠ 0) : C ∈ P.covectorCofaces D := by
   classical
@@ -138,9 +146,9 @@ private theorem mem_covectorCofaces_of_apply_ne_zero {C D : P.CovectorCube}
     rw [Finset.insert_erase hv, addTwoMulVec_addTwoMulVec, add_neg_cancel, addTwoMulVec_zero]
   simp [h₁, h₂] at hne
 
-/-- **Every generator is a face of only finitely many generators.** The generators `C` whose
-differential involves a given generator `D` form a finite set. This is what lets the differential
-extend to the completed chains, which have arbitrary support. -/
+/-- *Every generator is a face of only finitely many generators.* The generators $`C` whose
+differential involves a given generator {lean}`D` form a finite set. This is what lets the
+differential extend to the completed chains, which have arbitrary support. -/
 theorem finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero (D : P.CovectorCube) :
     {C | P.covectorDifferentialOnGenerator C D ≠ 0}.Finite :=
   (P.covectorCofaces D).finite_toSet.subset fun _ hC => P.mem_covectorCofaces_of_apply_ne_zero hC
@@ -149,15 +157,15 @@ theorem finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero (D : P.Covect
 
 omit [DecidableEq V] [Fintype V] in
 /-- The completed chains of the lattice complex on characteristic covectors: the direct product,
-over the generators `[K, E]`, of copies of `𝔽₂[[U]]`. A completed chain is an arbitrary function
-from the generators to `𝔽₂[[U]]`, with no condition on its support. -/
+over the generators $`[K, E]`, of copies of $`\mathbb{F}_2[[U]]`. A completed chain is an arbitrary
+function from the generators to $`\mathbb{F}_2[[U]]`, with no condition on its support. -/
 abbrev CompletedCovectorChain : Type _ := P.CovectorCube → PowerSeries (ZMod 2)
 
-/-- The completed differential: the completion (`TauCeti.completedLinearCombination`) of the
-differential of the finite-support lattice complex. Its component at a generator `D` is the finite
-sum, over the generators `C` whose differential involves `D`, of the coefficient of `D` in the
-differential of `C` times the component of the chain at `C`
-(`completedCovectorDifferential_apply`). -/
+/-- The completed differential: the completion ({name}`TauCeti.completedLinearCombination`) of the
+differential of the finite-support lattice complex. Its component at a generator $`D` is the finite
+sum, over the generators $`C` whose differential involves $`D`, of the coefficient of $`D` in the
+differential of $`C` times the component of the chain at $`C`
+({forward}`completedCovectorDifferential_apply`). -/
 noncomputable def completedCovectorDifferential :
     P.CompletedCovectorChain →ₗ[PowerSeries (ZMod 2)] P.CompletedCovectorChain :=
   completedLinearCombination P.covectorDifferentialOnGenerator
@@ -170,17 +178,17 @@ theorem completedCovectorDifferential_eq_completedLinearCombination :
         P.finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero := by
   rw [completedCovectorDifferential]
 
-/-- **The components of the completed differential.** The component at `D` is the sum, over all
-generators `C`, of the coefficient of `D` in the differential of `C` times the component of the
-chain at `C`; only finitely many terms are nonzero
-(`finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero`). -/
+/-- *The components of the completed differential.* The component at {lean}`D` is the sum, over all
+generators $`C`, of the coefficient of {lean}`D` in the differential of $`C` times the component of
+the chain at $`C`; only finitely many terms are nonzero
+({name}`finite_setOf_covectorDifferentialOnGenerator_apply_ne_zero`). -/
 theorem completedCovectorDifferential_apply (c : P.CompletedCovectorChain) (D : P.CovectorCube) :
     P.completedCovectorDifferential c D =
       ∑ᶠ C, (P.covectorDifferentialOnGenerator C D : PowerSeries (ZMod 2)) * c C :=
   completedLinearCombination_apply _ c D
 
-/-- The component at `D` of the completed differential is a sum over any finite set containing the
-generators whose differential involves `D`. -/
+/-- The component at {lean}`D` of the completed differential is a sum over any finite set containing
+the generators whose differential involves {lean}`D`. -/
 theorem completedCovectorDifferential_apply_eq_sum (c : P.CompletedCovectorChain)
     (D : P.CovectorCube) {s : Finset P.CovectorCube}
     (hs : ∀ C, P.covectorDifferentialOnGenerator C D ≠ 0 → C ∈ s) :
@@ -188,8 +196,8 @@ theorem completedCovectorDifferential_apply_eq_sum (c : P.CompletedCovectorChain
       ∑ C ∈ s, (P.covectorDifferentialOnGenerator C D : PowerSeries (ZMod 2)) * c C :=
   completedLinearCombination_apply_eq_sum _ c D hs
 
-/-- The completed differential of the chain supported at a single generator `C` with value `φ` is
-`φ` times the differential of `C`, read as power series. -/
+/-- The completed differential of the chain supported at a single generator {lean}`C` with value
+{lean}`φ` is {lean}`φ` times the differential of {lean}`C`, read as power series. -/
 @[simp]
 theorem completedCovectorDifferential_single [DecidableEq P.CovectorCube] (C : P.CovectorCube)
     (φ : PowerSeries (ZMod 2)) :
@@ -197,14 +205,15 @@ theorem completedCovectorDifferential_single [DecidableEq P.CovectorCube] (C : P
       fun D => φ * (P.covectorDifferentialOnGenerator C D : PowerSeries (ZMod 2)) :=
   completedLinearCombination_single _ C φ
 
-/-- A completed chain supported at a single generator `[K, ∅]` with no directions is a cycle. -/
+/-- A completed chain supported at a single generator $`[K, \emptyset]` with no directions is a
+cycle. -/
 theorem completedCovectorDifferential_single_mk_empty [DecidableEq P.CovectorCube]
     (K : P.characteristicVectors) (φ : PowerSeries (ZMod 2)) :
     P.completedCovectorDifferential (Pi.single ⟨K, ∅⟩ φ) = 0 := by
   funext D
   simp
 
-/-- **The completed differential squares to zero.** -/
+/-- *The completed differential squares to zero.* -/
 theorem completedCovectorDifferential_comp_self :
     P.completedCovectorDifferential ∘ₗ P.completedCovectorDifferential = 0 :=
   completedLinearCombination_comp_self _ <| by
@@ -242,8 +251,8 @@ theorem covectorChainToCompleted_eq_coe (x : P.CovectorChain) :
   funext (P.covectorChainToCompleted_apply x)
 
 omit [DecidableEq V] [Fintype V] in
-/-- The coefficient change sends the chain `a [C]` to the completed chain supported at `C` with
-value `a`. -/
+/-- The coefficient change sends the chain $`a\,[C]` to the completed chain supported at {lean}`C`
+with value {lean}`a`. -/
 @[simp]
 theorem covectorChainToCompleted_single [DecidableEq P.CovectorCube] (C : P.CovectorCube)
     (a : PlumbingCoefficient) :
@@ -258,7 +267,7 @@ omit [DecidableEq V] [Fintype V] in
 theorem covectorChainToCompleted_injective : Function.Injective P.covectorChainToCompleted :=
   fun _ _ h => coe_polynomial_finsupp_injective h
 
-/-- **The coefficient change is a chain map**: it intertwines the differential of the
+/-- *The coefficient change is a chain map*: it intertwines the differential of the
 finite-support lattice complex with the completed differential. -/
 theorem completedCovectorDifferential_covectorChainToCompleted (x : P.CovectorChain) :
     P.completedCovectorDifferential (P.covectorChainToCompleted x) =
@@ -267,7 +276,7 @@ theorem completedCovectorDifferential_covectorChainToCompleted (x : P.CovectorCh
     covectorDifferential_eq_linearCombination]
   exact completedLinearCombination_coe _ x
 
-/-- The coefficient change is a chain map, as an identity of `𝔽₂[U]`-linear maps. -/
+/-- The coefficient change is a chain map, as an identity of $`\mathbb{F}_2[U]`-linear maps. -/
 theorem completedCovectorDifferential_comp_covectorChainToCompleted :
     P.completedCovectorDifferential.restrictScalars PlumbingCoefficient ∘ₗ
         P.covectorChainToCompleted =
@@ -277,17 +286,17 @@ theorem completedCovectorDifferential_comp_covectorChainToCompleted :
 /-! ### Completing changes the carrier -/
 
 omit [DecidableEq V] [Fintype V] in
-/-- **`1 + U` acts bijectively on the completed chains**, since `1 + U` is a unit of `𝔽₂[[U]]`,
-with inverse `1 + U + U² + ⋯`. -/
+/-- *$`1 + U` acts bijectively on the completed chains*, since $`1 + U` is a unit of
+$`\mathbb{F}_2[[U]]`, with inverse $`1 + U + U^2 + \cdots`. -/
 theorem bijective_smul_one_add_X_completedCovectorChain :
     Function.Bijective fun c : P.CompletedCovectorChain =>
       (1 + PowerSeries.X : PowerSeries (ZMod 2)) • c :=
   IsUnit.smul_bijective (PowerSeries.isUnit_iff_constantCoeff.mpr (by simp))
 
 omit [DecidableEq V] [Fintype V] in
-/-- **`1 + U` does not act surjectively on the finite-support chains**: no finitely supported
-chain `x` has `(1 + U) x = [C]`, since its coefficient at `C` would be an inverse of `1 + U` in
-`𝔽₂[U]`. -/
+/-- *$`1 + U` does not act surjectively on the finite-support chains*: no finitely supported chain
+$`x` has $`(1 + U)\,x = [C]`, since its coefficient at {lean}`C` would be an inverse of $`1 + U` in
+$`\mathbb{F}_2[U]`. -/
 theorem single_notMem_range_smul_one_add_X (C : P.CovectorCube) :
     Finsupp.single C 1 ∉
       Set.range fun x : P.CovectorChain => (1 + Polynomial.X : PlumbingCoefficient) • x := by
@@ -299,7 +308,7 @@ theorem single_notMem_range_smul_one_add_X (C : P.CovectorCube) :
   exact one_ne_zero hdeg
 
 omit [DecidableEq V] [Fintype V] in
-/-- **The coefficient change is not onto**: some completed chain is not the image of a finitely
+/-- *The coefficient change is not onto*: some completed chain is not the image of a finitely
 supported chain. -/
 theorem not_surjective_covectorChainToCompleted :
     ¬ Function.Surjective P.covectorChainToCompleted := by
@@ -317,7 +326,8 @@ theorem not_surjective_covectorChainToCompleted :
 
 /-! ### Completed lattice homology -/
 
-/-- The short complex with the completed differential in both positions, over `𝔽₂[[U]]`. -/
+/-- The short complex with the completed differential in both positions, over $`\mathbb{F}_2[[U]]`.
+-/
 noncomputable def completedCovectorShortComplex : ShortComplex (ModuleCat (PowerSeries (ZMod 2))) :=
   ShortComplex.moduleCatMk P.completedCovectorDifferential P.completedCovectorDifferential
     P.completedCovectorDifferential_comp_self
@@ -361,7 +371,7 @@ theorem completedCovectorShortComplex_exact_iff_range_eq_ker :
   ShortComplex.moduleCat_exact_iff_range_eq_ker _
 
 /-- The completed lattice homology: the homology of the completed differential, as a module over
-`𝔽₂[[U]]`. -/
+$`\mathbb{F}_2[[U]]`. -/
 noncomputable def completedCovectorHomology : ModuleCat (PowerSeries (ZMod 2)) :=
   P.completedCovectorShortComplex.homology
 
@@ -371,15 +381,15 @@ theorem completedCovectorHomology_def :
     P.completedCovectorHomology = P.completedCovectorShortComplex.homology :=
   (rfl)
 
-/-- The linear map sending `φ : 𝔽₂[[U]]` to the completed homology class of `φ • c`, for a
-completed cycle `c`. -/
+/-- The linear map sending $`\varphi : \mathbb{F}_2[[U]]` to the completed homology class of
+$`\varphi \cdot c`, for a completed cycle {lean}`c`. -/
 noncomputable def completedCovectorHomologyCycleMap (c : P.CompletedCovectorChain)
     (hc : P.completedCovectorDifferential c = 0) :
     PowerSeries (ZMod 2) →ₗ[PowerSeries (ZMod 2)] P.completedCovectorHomology :=
   P.completedCovectorShortComplex.moduleCatCycleMap ⟨c, hc⟩
 
-/-- A power series maps to zero under `completedCovectorHomologyCycleMap` exactly when its multiple
-of the cycle is a completed boundary. -/
+/-- A power series maps to zero under {name}`completedCovectorHomologyCycleMap` exactly when its
+multiple of the cycle is a completed boundary. -/
 @[simp]
 theorem completedCovectorHomologyCycleMap_apply_eq_zero_iff (c : P.CompletedCovectorChain)
     (hc : P.completedCovectorDifferential c = 0) (φ : PowerSeries (ZMod 2)) :
@@ -388,8 +398,8 @@ theorem completedCovectorHomologyCycleMap_apply_eq_zero_iff (c : P.CompletedCove
   P.completedCovectorShortComplex.moduleCatCycleMap_apply_eq_zero_iff ⟨c, hc⟩ φ
 
 /-- A completed cycle whose class generates the completed lattice homology: if every completed
-cycle differs from a multiple of `c` by a completed boundary, then
-`completedCovectorHomologyCycleMap` is surjective. -/
+cycle differs from a multiple of {lean}`c` by a completed boundary, then
+{name}`completedCovectorHomologyCycleMap` is surjective. -/
 theorem completedCovectorHomologyCycleMap_surjective (c : P.CompletedCovectorChain)
     (hc : P.completedCovectorDifferential c = 0)
     (hgen : ∀ z : P.CompletedCovectorChain, P.completedCovectorDifferential z = 0 →

@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrability of the pointwise `star`
+# Integrability of the pointwise {name}`star`
 
-Since `star` preserves norms in a normed star group, a function is integrable exactly when its
-pointwise `star` is. For complex-valued functions this says that a function and its complex
+Since {name}`star` preserves norms in a normed star group, a function is integrable exactly when its
+pointwise {name}`star` is. For complex-valued functions this says that a function and its complex
 conjugate are integrable together.
 
 ## Main statements
 
-* `MeasureTheory.integrable_star_iff`: `star f` is integrable if and only if `f` is.
+* {forward}`MeasureTheory.integrable_star_iff`: $`\operatorname{star}(f)` is integrable if and only
+  if $`f` is.
 -/
 
 public section
 
 namespace MeasureTheory
 
-/-- A function into a normed star group is integrable exactly when its pointwise `star` is, since
-`star` preserves norms. -/
+/-- A function into a normed star group is integrable exactly when its pointwise {name}`star` is,
+since {name}`star` preserves norms. -/
 @[simp]
 theorem integrable_star_iff {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F]
     [StarAddMonoid F] [NormedStarGroup F] {μ : Measure X} {f : X → F} :

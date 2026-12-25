@@ -13,42 +13,47 @@ import Mathlib.Analysis.Calculus.Monotone
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables on an interval with a nonvanishing derivative
 
 Mathlib's one-dimensional change of variables formula
-`MeasureTheory.integral_image_eq_integral_abs_deriv_smul` asks for `f` to be injective on the set
-of integration. On a convex subset `s` of `ℝ`, a derivative that never vanishes already forces
-this: by Darboux's theorem the derivative has a constant sign on `s`, so `f` is strictly monotone
-there. Hence the integral of `g` over `f '' s` is the integral of `|f'| • g ∘ f` over `s`
-(`MeasureTheory.integral_image_eq_integral_abs_deriv_smul_of_ne_zero`). No continuity of the
-derivative is needed.
+{name}`MeasureTheory.integral_image_eq_integral_abs_deriv_smul` asks for $`f` to be injective on the
+set of integration. On a convex subset $`s` of $`\mathbb{R}`, a derivative that never vanishes
+already forces this: by Darboux's theorem the derivative has a constant sign on $`s`, so $`f` is
+strictly monotone there. Hence the integral of $`g` over $`f '' s` is the integral of
+$`|f'| \cdot g \circ f` over $`s`
+({forward}`MeasureTheory.integral_image_eq_integral_abs_deriv_smul_of_ne_zero`). No continuity of
+the derivative is needed.
 
 A monotone function needs no differentiability hypothesis at all once it maps null sets to null
-sets: then `∫_{range f} g = ∫ f' · g ∘ f` for every `g : ℝ → [0, ∞]`
-(`MeasureTheory.setLIntegral_range_eq_lintegral_deriv_mul_of_monotone`), since `f` is
+sets: then $`\int_{\operatorname{range} f} g = \int f' \cdot g \circ f` for every
+$`g : \mathbb{R} \to [0, \infty]`
+({forward}`MeasureTheory.setLIntegral_range_eq_lintegral_deriv_mul_of_monotone`), since $`f` is
 differentiable almost everywhere and maps the null set where it is not to a null set. Monotone
-Lipschitz surjections satisfy this, with `∫ g = ∫ f' · g ∘ f`
-(`MeasureTheory.lintegral_eq_lintegral_deriv_mul_of_monotone`).
+Lipschitz surjections satisfy this, with $`\int g = \int f' \cdot g \circ f`
+({forward}`MeasureTheory.lintegral_eq_lintegral_deriv_mul_of_monotone`).
 
-If moreover `f` runs on `[t₁, t₂]` from one of `a`, `b` to the other while staying strictly
-between them, then `f` maps `(t₁, t₂)` onto `(a, b)`, and the integral of `g` from `a` to `b` is
-the integral of `|f'| • g ∘ f` over `(t₁, t₂)`
-(`intervalIntegral.integral_eq_integral_Ioo_abs_deriv_smul_of_ne_zero`). This is the step
-`dt = dx / |x'|` of the time quadratures of one-dimensional motions.
+If moreover $`f` runs on $`[t_1, t_2]` from one of $`a`, $`b` to the other while staying strictly
+between them, then $`f` maps $`(t_1, t_2)` onto $`(a, b)`, and the integral of $`g` from $`a` to
+$`b` is the integral of $`|f'| \cdot g \circ f` over $`(t_1, t_2)`
+({forward}`intervalIntegral.integral_eq_integral_Ioo_abs_deriv_smul_of_ne_zero`). This is the step
+$`dt = dx / |x'|` of the time quadratures of one-dimensional motions.
 
-Two explicit substitutions in lower integrals over intervals are recorded as well: `s = ρ²` turns
-a radial integral against `ρ dρ` over `(0, √c)` into half an integral over `(0, c)`
-(`MeasureTheory.setLIntegral_Ioo_ofReal_mul_comp_sq`), and the decreasing affine substitution
-`s = (c - a t) / b` exchanges `(0, c / a)` and `(0, c / b)` at the cost of the factor `b / a`
-(`MeasureTheory.setLIntegral_Ioo_comp_sub_mul_div`). These are the radial steps of computing areas
-in polar coordinates.
+Two explicit substitutions in lower integrals over intervals are recorded as well: $`s = \rho^2`
+turns a radial integral against $`\rho \, d\rho` over $`(0, \sqrt{c})` into half an integral over
+$`(0, c)` ({forward}`MeasureTheory.setLIntegral_Ioo_ofReal_mul_comp_sq`), and the decreasing affine
+substitution $`s = (c - a t) / b` exchanges $`(0, c / a)` and $`(0, c / b)` at the cost of the
+factor $`b / a` ({forward}`MeasureTheory.setLIntegral_Ioo_comp_sub_mul_div`). These are the radial
+steps of computing areas in polar coordinates.
 
-The substitution `t = cos θ` on `[0, 1]` is also provided for functions into any real normed
-space by `intervalIntegral.integral_zero_one_eq_integral_sin_smul_comp_cos`. It is adapted from
-`integral_unit_eq_integral_cos` in `DLMF/Struve/Poisson.lean` of lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>).
+The substitution $`t = \cos \theta` on $`[0, 1]` is also provided for functions into any real normed
+space by {forward}`intervalIntegral.integral_zero_one_eq_integral_sin_smul_comp_cos`. It is adapted
+from the source's lemma on the unit interval in the file on Poisson's integral for Struve functions
+of lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -60,9 +65,9 @@ namespace MeasureTheory
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set ℝ} {f f' : ℝ → ℝ}
 
-/-- **Change of variables for a nonvanishing derivative.** If `f` has a nonvanishing derivative
-`f'` within a convex set `s ⊆ ℝ` at each point of `s`, then the integral of `g` over `f '' s` is
-the integral of `|f'| • g ∘ f` over `s`. -/
+/-- *Change of variables for a nonvanishing derivative.* If {lean}`f` has a nonvanishing derivative
+{lean}`f'` within a convex set $`s \subseteq \mathbb{R}` at each point of {lean}`s`, then the
+integral of {lean}`g` over $`f '' s` is the integral of $`|f'| \cdot g \circ f` over {lean}`s`. -/
 theorem integral_image_eq_integral_abs_deriv_smul_of_ne_zero (hs : Convex ℝ s)
     (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (hf'0 : ∀ x ∈ s, f' x ≠ 0) (g : ℝ → F) :
     ∫ x in f '' s, g x = ∫ x in s, |f' x| • g (f x) := by
@@ -77,9 +82,11 @@ theorem integral_image_eq_integral_abs_deriv_smul_of_ne_zero (hs : Convex ℝ s)
         fun x hx ↦ hpos x (interior_subset hx)).injOn
   exact integral_image_eq_integral_abs_deriv_smul hs.ordConnected.measurableSet hf' hinj g
 
-/-- **Change of variables along a monotone map with Lusin's property `(N)`.** If `f : ℝ → ℝ` is
-monotone and maps null sets to null sets, then `∫_{range f} g = ∫ f' · g ∘ f` for every
-`g : ℝ → [0, ∞]`, with `f'` the derivative `deriv f`, which exists almost everywhere. -/
+/-- *Change of variables along a monotone map with Lusin's property $`(N)`.* If
+$`f : \mathbb{R} \to \mathbb{R}` is monotone and maps null sets to null sets, then
+$`\int_{\operatorname{range} f} g = \int f' \cdot g \circ f` for every
+$`g : \mathbb{R} \to [0, \infty]`, with $`f'` the derivative {lean}`deriv f`, which exists almost
+everywhere. -/
 theorem setLIntegral_range_eq_lintegral_deriv_mul_of_monotone (hmono : Monotone f)
     (hn : TauCeti.HasLusinN f univ) (g : ℝ → ℝ≥0∞) :
     ∫⁻ y in range f, g y = ∫⁻ x, ENNReal.ofReal (deriv f x) * g (f x) := by
@@ -96,9 +103,10 @@ theorem setLIntegral_range_eq_lintegral_deriv_mul_of_monotone (hmono : Monotone 
     _ = ∫⁻ x, ENNReal.ofReal (deriv f x) * g (f x) := by
         rw [Measure.restrict_eq_self_of_ae_mem hmono.ae_differentiableAt]
 
-/-- **Change of variables along a monotone Lipschitz surjection.** If `f : ℝ → ℝ` is monotone,
-Lipschitz and surjective, then `∫ g = ∫ f' · g ∘ f` for every `g : ℝ → [0, ∞]`, with `f'` the
-derivative `deriv f`, which exists almost everywhere. -/
+/-- *Change of variables along a monotone Lipschitz surjection.* If $`f : \mathbb{R} \to \mathbb{R}`
+is monotone, Lipschitz and surjective, then $`\int g = \int f' \cdot g \circ f` for every
+$`g : \mathbb{R} \to [0, \infty]`, with $`f'` the derivative {lean}`deriv f`, which exists almost
+everywhere. -/
 theorem lintegral_eq_lintegral_deriv_mul_of_monotone {K : ℝ≥0} (hmono : Monotone f)
     (hlip : LipschitzWith K f) (hsurj : Function.Surjective f) (g : ℝ → ℝ≥0∞) :
     ∫⁻ y, g y = ∫⁻ x, ENNReal.ofReal (deriv f x) * g (f x) := by
@@ -106,8 +114,9 @@ theorem lintegral_eq_lintegral_deriv_mul_of_monotone {K : ℝ≥0} (hmono : Mono
   exact setLIntegral_range_eq_lintegral_deriv_mul_of_monotone hmono
     hlip.lipschitzOnWith.hasLusinN g
 
-/-- **The substitution `s = ρ²` in a radial integral against `ρ dρ`.** For any `J : ℝ → [0, ∞]`,
-`∫_0^√c J(ρ²) ρ dρ = (1 / 2) ∫_0^c J(s) ds`. -/
+/-- *The substitution $`s = \rho^2` in a radial integral against $`\rho \, d\rho`.* For any
+$`J : \mathbb{R} \to [0, \infty]`,
+$`\int_0^{\sqrt{c}} J(\rho^2) \rho \, d\rho = (1 / 2) \int_0^c J(s) \, ds`. -/
 theorem setLIntegral_Ioo_ofReal_mul_comp_sq (c : ℝ) (J : ℝ → ℝ≥0∞) :
     ∫⁻ ρ in Ioo 0 √c, ENNReal.ofReal ρ * J (ρ ^ 2) = 2⁻¹ * ∫⁻ s in Ioo 0 c, J s := by
   have himage : (fun ρ : ℝ ↦ ρ ^ 2) '' Ioo 0 √c = Ioo 0 c := by
@@ -127,9 +136,9 @@ theorem setLIntegral_Ioo_ofReal_mul_comp_sq (c : ℝ) (J : ℝ → ℝ≥0∞) :
     simp [abs_of_pos hρ.1, ENNReal.ofReal_mul]
   rw [hderiv, mul_assoc, ENNReal.inv_mul_cancel_left two_ne_zero ENNReal.ofNat_ne_top]
 
-/-- **The affine substitution `s = (c - a t) / b`**, which maps `(0, c / a)` onto `(0, c / b)`
-reversing orientation: for `a, b > 0` and any `J : ℝ → [0, ∞]`,
-`∫_0^(c/a) J((c - a t) / b) dt = (b / a) ∫_0^(c/b) J(s) ds`. -/
+/-- *The affine substitution $`s = (c - a t) / b`*, which maps $`(0, c / a)` onto $`(0, c / b)`
+reversing orientation: for $`a, b > 0` and any $`J : \mathbb{R} \to [0, \infty]`,
+$`\int_0^{c/a} J((c - a t) / b) dt = (b / a) \int_0^{c/b} J(s) ds`. -/
 theorem setLIntegral_Ioo_comp_sub_mul_div {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (J : ℝ → ℝ≥0∞) :
     ∫⁻ t in Ioo 0 (c / a), J ((c - a * t) / b) =
       ENNReal.ofReal (b / a) * ∫⁻ s in Ioo 0 (c / b), J s := by
@@ -169,10 +178,11 @@ open MeasureTheory
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : ℝ → ℝ} {a b t₁ t₂ : ℝ}
 
-/-- **Change of variables along a monotone passage.** Let `f` be continuous on `[t₁, t₂]` with a
-nonvanishing derivative `f'` on `(t₁, t₂)`, run from one of `a`, `b` to the other on `[t₁, t₂]` and
-stay strictly between them on `(t₁, t₂)`. Then the integral of `g` from `a` to `b` is the integral
-of `|f'| • g ∘ f` over `(t₁, t₂)`. -/
+/-- *Change of variables along a monotone passage.* Let {lean}`f` be continuous on $`[t_1, t_2]`
+with a nonvanishing derivative {lean}`f'` on $`(t_1, t_2)`, run from one of {lean}`a`, {lean}`b` to
+the other on $`[t_1, t_2]` and stay strictly between them on $`(t_1, t_2)`. Then the integral of
+{lean}`g` from {lean}`a` to {lean}`b` is the integral of $`|f'| \cdot g \circ f` over $`(t_1, t_2)`.
+-/
 theorem integral_eq_integral_Ioo_abs_deriv_smul_of_ne_zero (ht : t₁ ≤ t₂)
     (hf : ContinuousOn f (Icc t₁ t₂))
     (hf' : ∀ t ∈ Ioo t₁ t₂, HasDerivWithinAt f (f' t) (Ioo t₁ t₂) t)
@@ -192,7 +202,8 @@ theorem integral_eq_integral_Ioo_abs_deriv_smul_of_ne_zero (ht : t₁ ≤ t₂)
   rw [integral_of_le hab, integral_Ioc_eq_integral_Ioo, ← himage,
     integral_image_eq_integral_abs_deriv_smul_of_ne_zero (convex_Ioo t₁ t₂) hf' hf'0 g]
 
-/-- The substitution `t = cos θ` on `[0, 1]`: `∫₀¹ g(t) dt = ∫₀^{π/2} sin θ g(cos θ) dθ`. -/
+/-- The substitution $`t = \cos \theta` on $`[0, 1]`:
+$`\int_0^1 g(t) \, dt = \int_0^{\pi/2} \sin \theta \, g(\cos \theta) \, d\theta`. -/
 theorem integral_zero_one_eq_integral_sin_smul_comp_cos (g : ℝ → F) :
     ∫ t in (0 : ℝ)..1, g t = ∫ θ in (0 : ℝ)..Real.pi / 2, Real.sin θ • g (Real.cos θ) := by
   have h := integral_deriv_smul_comp_of_deriv_nonpos (f := Real.cos)

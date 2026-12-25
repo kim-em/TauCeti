@@ -9,13 +9,15 @@ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Absolute continuity of real powers
 
-A real power `x ↦ x ^ p` is absolutely continuous on a finite interval as soon as the exponent is
-nonnegative or the interval avoids zero. For `0 < p < 1` this includes intervals meeting zero,
-where the derivative is unbounded. Square root is the exponent `1/2` case.
-These results supply the regularity of power changes of parameter without a Lipschitz assumption.
+A real power $`x \mapsto x^p` is absolutely continuous on a finite interval as soon as the exponent
+is nonnegative or the interval avoids zero. For $`0 < p < 1` this includes intervals meeting zero,
+where the derivative is unbounded. Square root is the exponent $`1/2` case. These results supply the
+regularity of power changes of parameter without a Lipschitz assumption.
 -/
 
 public section

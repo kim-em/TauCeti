@@ -7,11 +7,13 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
+set_option doc.verso true
+
 /-!
 # Gδ subspaces of Polish spaces are standard Borel
 
 A Gδ subset of a Polish space, with the subspace σ-algebra, is a standard Borel space. This is
-the measurable counterpart of `IsGδ.polishSpace`, used to treat sets cut out by countably many
+the measurable counterpart of {name}`IsGδ.polishSpace`, used to treat sets cut out by countably many
 open conditions as standard Borel spaces in their own right.
 -/
 

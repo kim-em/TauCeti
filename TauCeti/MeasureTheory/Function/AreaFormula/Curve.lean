@@ -12,39 +12,45 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area formula for curves
 
-This file specializes the area formula with multiplicity to maps from a real interval. For a
-curve Lipschitz on a compact interval, the integral of a weight against its speed is the
-one-dimensional Hausdorff integral of the weight summed over each fiber, including infinite
-fibers. For the constant weight one, the speed integrates to the length, and the formula becomes
-the Lipschitz case of the Banach indicatrix formula `ContinuousOn.eVariationOn_eq_lintegral_encard`,
+This file specializes the area formula with multiplicity to maps from a real interval. For a curve
+Lipschitz on a compact interval, the integral of a weight against its speed is the one-dimensional
+Hausdorff integral of the weight summed over each fiber, including infinite fibers. For the constant
+weight one, the speed integrates to the length, and the formula becomes the Lipschitz case of the
+Banach indicatrix formula
+{name (scope := "TauCeti.Topology.EMetricSpace.CurveLength")}`ContinuousOn.eVariationOn_eq_lintegral_encard`,
 which holds for every continuous curve in an extended metric space.
 
-When the curve is injective on the open interval `(a, b)` — covering both injective arcs and
-simple closed curves — pushing forward the speed-weighted interval measure `(‖deriv γ ·‖ₑ) dt` on
-`[a, b]` along `γ` yields `μHE[1].restrict (γ '' Icc a b)`
-(`LipschitzOnWith.map_withDensity_enorm_deriv_eq_euclideanHausdorffMeasure_restrict`). For a curve
-of constant speed `l`, this becomes
-`(l : ℝ≥0∞) • (volume.restrict (Icc a b)).map γ = μHE[1].restrict (γ '' Icc a b)`
-(`HasConstantSpeedOnWith.smul_map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict`). For a
-unit-speed curve `HasUnitSpeedOn γ (Icc a b)`, Lebesgue measure on `[a, b]` (or on `(a, b)` via
-`domRestrict`) pushes forward directly to `μHE[1]` on the trace
-(`HasUnitSpeedOn.map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict`,
-`HasUnitSpeedOn.map_domRestrict_Ioo_eq_euclideanHausdorffMeasure_restrict`), identifying lower
-Lebesgue integrals (`HasUnitSpeedOn.setLIntegral_euclideanHausdorffMeasure_image_eq`), Bochner
-integrability (`HasUnitSpeedOn.integrableOn_image_euclideanHausdorffMeasure_iff`), and Bochner
-integrals (`HasUnitSpeedOn.setIntegral_euclideanHausdorffMeasure_image_eq`) over `γ '' Icc a b`
-with parameter integrals over `[a, b]`.
+When the curve is injective on the open interval $`(a, b)` — covering both injective arcs and simple
+closed curves — pushing forward the speed-weighted interval measure
+$`\|\operatorname{deriv}(\gamma)(t)\|_e \, dt` on $`[a, b]` along $`\gamma` yields
+$`\mu\mathrm{HE}[1]` restricted to $`\gamma([a, b])`
+({forward}`LipschitzOnWith.map_withDensity_enorm_deriv_eq_euclideanHausdorffMeasure_restrict`). For
+a curve of constant speed $`l`, this becomes
+$`l \cdot \gamma_*(\operatorname{volume}|_{[a, b]}) = \mu\mathrm{HE}[1]|_{\gamma([a, b])}`
+({forward}`HasConstantSpeedOnWith.smul_map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict`). For
+a unit-speed curve $`\gamma` on $`[a, b]` ({name}`HasUnitSpeedOn`), Lebesgue measure on $`[a, b]`
+(or on $`(a, b)` via restriction of the domain) pushes forward directly to $`\mu\mathrm{HE}[1]` on
+the trace ({forward}`HasUnitSpeedOn.map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict`,
+{forward}`HasUnitSpeedOn.map_domRestrict_Ioo_eq_euclideanHausdorffMeasure_restrict`), identifying
+lower Lebesgue integrals
+({forward}`HasUnitSpeedOn.setLIntegral_euclideanHausdorffMeasure_image_eq`), Bochner integrability
+({forward}`HasUnitSpeedOn.integrableOn_image_euclideanHausdorffMeasure_iff`), and Bochner integrals
+({forward}`HasUnitSpeedOn.setIntegral_euclideanHausdorffMeasure_image_eq`) over $`\gamma([a, b])`
+with parameter integrals over $`[a, b]`.
 
-The curve need only be Lipschitz on the parameter interval `[a, b]`; no global Lipschitz condition
+The curve need only be Lipschitz on the parameter interval $`[a, b]`; no global Lipschitz condition
 or injectivity at the endpoints is assumed.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, Section 3.3 (the area formula for Lipschitz maps).
 -/
 
@@ -92,8 +98,9 @@ theorem lintegral_enorm_deriv_mul_eq_lintegral_tsum (hγ : LipschitzOnWith K γ 
     _ = _ := lintegral_congr hfibers
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Away from the two endpoints `γ a` and `γ b`, injectivity on `(a, b)` collapses the fiber sum of
-the indicator of `Icc a b ∩ γ ⁻¹' S` to the indicator of `γ '' Icc a b ∩ S`. -/
+/-- Away from the two endpoints {lean}`γ a` and {lean}`γ b`, injectivity on $`(a, b)` collapses the
+fiber sum of the indicator of {lean}`Icc a b ∩ γ ⁻¹' S` to the indicator of
+{lean}`γ '' Icc a b ∩ S`. -/
 private theorem ae_tsum_fiber_indicator_eq (hinj : InjOn γ (Ioo a b)) (S : Set V) :
     (fun y => ∑' t : ↥(Icc a b ∩ γ ⁻¹' {y}),
       (Icc a b ∩ γ ⁻¹' S).indicator (1 : ℝ → ℝ≥0∞) t) =ᵐ[μHE[1]]
@@ -119,9 +126,10 @@ private theorem ae_tsum_fiber_indicator_eq (hinj : InjOn γ (Ioo a b)) (S : Set 
       indicator_of_notMem (fun (htA : t ∈ Icc a b ∩ γ ⁻¹' S) =>
         hyCS ⟨⟨t, htIcc, hty⟩, hty ▸ htA.2⟩) _
 
-/-- For a Lipschitz curve on `[a, b]` injective on `(a, b)` (such as an injective arc or a simple
-closed curve), pushing forward the speed-weighted measure `(‖deriv γ ·‖ₑ) dt` on `[a, b]` along `γ`
-yields `μHE[1]` restricted to `γ '' Icc a b`. -/
+/-- For a Lipschitz curve on $`[a, b]` injective on $`(a, b)` (such as an injective arc or a simple
+closed curve), pushing forward the speed-weighted measure
+$`\|\operatorname{deriv}(\gamma)(t)\|_e \, dt` on $`[a, b]` along {lean}`γ` yields
+$`\mu\mathrm{HE}[1]` restricted to {lean}`γ '' Icc a b`. -/
 theorem map_withDensity_enorm_deriv_eq_euclideanHausdorffMeasure_restrict
     (hγ : LipschitzOnWith K γ (Icc a b)) (hinj : InjOn γ (Ioo a b)) :
     ((volume.restrict (Icc a b)).withDensity fun t => ‖deriv γ t‖ₑ).map γ =
@@ -166,8 +174,9 @@ namespace HasConstantSpeedOnWith
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {l : ℝ≥0} {γ : ℝ → V} {a b : ℝ}
 
-/-- For a curve of constant speed `l` on `[a, b]` injective on `(a, b)`, `l` times the pushforward
-of Lebesgue measure on `[a, b]` equals `μHE[1]` restricted to `γ '' Icc a b`. -/
+/-- For a curve of constant speed {lean}`l` on $`[a, b]` injective on $`(a, b)`, {lean}`l` times the
+pushforward of Lebesgue measure on $`[a, b]` equals $`\mu\mathrm{HE}[1]` restricted to
+{lean}`γ '' Icc a b`. -/
 theorem smul_map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict
     (hγ : HasConstantSpeedOnWith γ (Icc a b) l) (hinj : InjOn γ (Ioo a b)) :
     (l : ℝ≥0∞) • (volume.restrict (Icc a b)).map γ = μHE[1].restrict (γ '' Icc a b) := by
@@ -192,15 +201,15 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F]
   {γ : ℝ → V} {a b : ℝ}
 
-/-- For a unit-speed curve on `[a, b]` injective on `(a, b)`, the pushforward of Lebesgue measure
-on `[a, b]` along `γ` is `μHE[1]` restricted to `γ '' Icc a b`. -/
+/-- For a unit-speed curve on $`[a, b]` injective on $`(a, b)`, the pushforward of Lebesgue measure
+on $`[a, b]` along {lean}`γ` is $`\mu\mathrm{HE}[1]` restricted to {lean}`γ '' Icc a b`. -/
 theorem map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict
     (hγ : HasUnitSpeedOn γ (Icc a b)) (hinj : InjOn γ (Ioo a b)) :
     (volume.restrict (Icc a b)).map γ = μHE[1].restrict (γ '' Icc a b) := by
   simpa using hγ.smul_map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict hinj
 
-/-- Pushing forward Lebesgue measure on `Ioo a b` along `(Ioo a b).domRestrict γ` recovers
-`μHE[1].restrict (γ '' Icc a b)` for a unit-speed curve injective on `(a, b)`. -/
+/-- Pushing forward Lebesgue measure on {lean}`Ioo a b` along {lean}`(Ioo a b).domRestrict γ`
+recovers {lean}`μHE[1].restrict (γ '' Icc a b)` for a unit-speed curve injective on $`(a, b)`. -/
 theorem map_domRestrict_Ioo_eq_euclideanHausdorffMeasure_restrict
     (hγ : HasUnitSpeedOn γ (Icc a b)) (hinj : InjOn γ (Ioo a b)) :
     Measure.map ((Ioo a b).domRestrict γ) (volume.comap ((↑) : Ioo a b → ℝ)) =
@@ -211,9 +220,10 @@ theorem map_domRestrict_Ioo_eq_euclideanHausdorffMeasure_restrict
     Measure.restrict_congr_set Ioo_ae_eq_Icc,
     hγ.map_restrict_Icc_eq_euclideanHausdorffMeasure_restrict hinj]
 
-/-- **Lebesgue line-integral transport along a unit-speed curve.** For a unit-speed curve on
-`[a, b]` injective on `(a, b)` and any function `f : V → ℝ≥0∞` (not assumed measurable), the lower
-Lebesgue `μHE[1]`-integral of `f` over `γ '' Icc a b` equals `∫⁻ t in Icc a b, f (γ t)`. -/
+/-- *Lebesgue line-integral transport along a unit-speed curve.* For a unit-speed curve on $`[a, b]`
+injective on $`(a, b)` and any function $`f : V \to \mathbb{R}\ge0\infty` (not assumed measurable),
+the lower Lebesgue $`\mu\mathrm{HE}[1]`-integral of {lean}`f` over {lean}`γ '' Icc a b` equals
+{lean}`∫⁻ t in Icc a b, f (γ t)`. -/
 theorem setLIntegral_euclideanHausdorffMeasure_image_eq
     (hγ : HasUnitSpeedOn γ (Icc a b)) (hinj : InjOn γ (Ioo a b)) (f : V → ℝ≥0∞) :
     ∫⁻ y in γ '' Icc a b, f y ∂μHE[1] = ∫⁻ t in Icc a b, f (γ t) := by
@@ -225,9 +235,10 @@ theorem setLIntegral_euclideanHausdorffMeasure_image_eq
   rw [← hc.lintegral_map, map_comap_subtypeVal measurableSet_Ioo,
     Measure.restrict_congr_set Ioo_ae_eq_Icc]
 
-/-- **Bochner line-integrability along a unit-speed curve.** For a unit-speed curve on `[a, b]`
-injective on `(a, b)` and any `f : V → F`, `f` is `μHE[1]`-integrable on `γ '' Icc a b` if and only
-if `t ↦ f (γ t)` is Lebesgue integrable on `Icc a b`. -/
+/-- *Bochner line-integrability along a unit-speed curve.* For a unit-speed curve on $`[a, b]`
+injective on $`(a, b)` and any $`f : V \to F`, {lean}`f` is $`\mu\mathrm{HE}[1]`-integrable on
+{lean}`γ '' Icc a b` if and only if {lean}`fun t => f (γ t)` is Lebesgue integrable on
+{lean}`Icc a b`. -/
 theorem integrableOn_image_euclideanHausdorffMeasure_iff
     (hγ : HasUnitSpeedOn γ (Icc a b)) (hinj : InjOn γ (Ioo a b)) (f : V → F) :
     IntegrableOn f (γ '' Icc a b) μHE[1] ↔ IntegrableOn (fun t => f (γ t)) (Icc a b) := by
@@ -241,9 +252,9 @@ theorem integrableOn_image_euclideanHausdorffMeasure_iff
     Measure.restrict_congr_set Ioo_ae_eq_Icc]
   rfl
 
-/-- **Bochner line-integral transport along a unit-speed curve.** For a unit-speed curve on `[a, b]`
-injective on `(a, b)` and any `f : V → F`, the `μHE[1]`-integral of `f` over `γ '' Icc a b` equals
-`∫ t in Icc a b, f (γ t)`. -/
+/-- *Bochner line-integral transport along a unit-speed curve.* For a unit-speed curve on $`[a, b]`
+injective on $`(a, b)` and any $`f : V \to F`, the $`\mu\mathrm{HE}[1]`-integral of {lean}`f` over
+{lean}`γ '' Icc a b` equals {lean}`∫ t in Icc a b, f (γ t)`. -/
 theorem setIntegral_euclideanHausdorffMeasure_image_eq [NormedSpace ℝ F]
     (hγ : HasUnitSpeedOn γ (Icc a b)) (hinj : InjOn γ (Ioo a b)) (f : V → F) :
     ∫ y in γ '' Icc a b, f y ∂μHE[1] = ∫ t in Icc a b, f (γ t) := by

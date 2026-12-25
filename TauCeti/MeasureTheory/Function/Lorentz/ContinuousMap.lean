@@ -9,45 +9,53 @@ public import TauCeti.MeasureTheory.Function.Lorentz.Embedding
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import TauCeti.MeasureTheory.Function.Lorentz.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous functions in `L^{p, 1}` and factorization of dominated operators
+# Continuous functions in $`L^{p, 1}` and factorization of dominated operators
 
-Let `K` be a compact space with a probability measure `μ`, and let `1 ≤ p < ∞`. A continuous
-function `f : C(K, E)` has Lorentz gauge `‖f‖_{p, 1} ≤ p ‖f‖_∞`, so taking classes is a bounded
-linear map `ContinuousMap.toLorentz p μ 𝕜 hp : C(K, E) →L[𝕜] Lorentz E p 1 μ`.
+Let $`K` be a compact space with a probability measure $`\mu`, and let $`1 \le p < \infty`. A
+continuous function $`f : C(K, E)` has Lorentz gauge $`\|f\|_{p, 1} \le p \|f\|_{\infty}`, so taking
+classes is a bounded linear map {forward}`ContinuousMap.toLorentz` p μ 𝕜 hp from $`C(K, E)` to
+$`L^{p, 1}(\mu; E)` (Lorentz E p 1 μ), continuous and $`\Bbbk`-linear.
 
-When `K` is a normal space and `μ` is weakly regular, continuous functions are dense in
-`L^{p, 1}(μ; E)` (`ContinuousMap.toLorentz_denseRange`). A function of `L^{p, 1}` is
+When $`K` is a normal space and $`\mu` is weakly regular, continuous functions are dense in
+$`L^{p, 1}(\mu; E)` ({forward}`ContinuousMap.toLorentz_denseRange`). A function of $`L^{p, 1}` is
 approximated by its truncations at large heights, by dominated convergence in the distribution
-formula; a bounded function lies in `L^r` for `r = p + 1`, where continuous functions are dense,
-and the probability-space embedding `‖·‖_{p, 1} / p ≤ L(p, r) ‖·‖_r` transfers the approximation
-back to `L^{p, 1}`.
+formula; a bounded function lies in $`L^r` for $`r = p + 1`, where continuous functions are dense,
+and the probability-space embedding $`\|\cdot\|_{p, 1} / p \le L(p, r) \|\cdot\|_r` transfers the
+approximation back to $`L^{p, 1}`.
 
-Consequently an operator `T` on `C(K, E)` with values in a Banach space and dominated by the
-normalized Lorentz gauge, `‖T f‖ ≤ C ‖f‖_{p, 1} / p`, factors as `T = S ∘ J` through the class
-map `J` into `L^{p, 1}(μ; E)`, with `‖S v‖ ≤ C ‖v‖_{p, 1} / p`, and the factor `S` is unique
-(`ContinuousLinearMap.exists_comp_toLorentz_eq`, `ContinuousLinearMap.comp_toLorentz_injective`).
-Restricting `S` to `L^r(μ; E) ⊆ L^{p, 1}(μ; E)` for `p < r < ∞` extends `T` to `L^r` with norm at
-most `C * lorentzEmbeddingConstant p r` (`ContinuousLinearMap.exists_comp_toLp_eq`). This is the
-factorization step of Pisier's theorem on operators from `C(K)` into spaces of finite cotype.
+Consequently an operator $`T` on $`C(K, E)` with values in a Banach space and dominated by the
+normalized Lorentz gauge, $`\|T f\| \le C \|f\|_{p, 1} / p`, factors as $`T = S \circ J` through the
+class map $`J` into $`L^{p, 1}(\mu; E)`, with $`\|S v\| \le C \|v\|_{p, 1} / p`, and the factor $`S`
+is unique ({forward}`ContinuousLinearMap.exists_comp_toLorentz_eq`,
+{forward}`ContinuousLinearMap.comp_toLorentz_injective`). Restricting $`S` to
+$`L^r(\mu; E) \subseteq L^{p, 1}(\mu; E)` for $`p < r < \infty` extends $`T` to $`L^r` with norm at
+most {forward_lean (ns := TauCeti.MemLorentz)}`C * lorentzEmbeddingConstant p r`
+({forward}`ContinuousLinearMap.exists_comp_toLp_eq`). This is the factorization step of Pisier's
+theorem on operators from $`C(K)` into spaces of finite cotype.
 
 ## Main declarations
 
-* `MeasureTheory.MemLp.exists_continuousMap_eLorentzNorm_sub_le`,
-  `TauCeti.MemLorentz.exists_continuousMap_eLorentzNorm_sub_lt`: approximation of functions of
-  `L^r` and of `L^{p, 1}` by continuous functions in the gauge `‖·‖_{p, 1}`.
-* `ContinuousMap.toLorentz`: the class map `C(K, E) →L[𝕜] L^{p, 1}(μ; E)`, and
-  `ContinuousMap.toLorentz_denseRange`: its range is dense.
-* `ContinuousLinearMap.exists_comp_toLorentz_eq`: factorization of a dominated operator through
-  `L^{p, 1}(μ; E)`, unique by `ContinuousLinearMap.comp_toLorentz_injective`.
-* `ContinuousLinearMap.exists_comp_toLp_eq`: its extension to `L^r(μ; E)` for `p < r < ∞`.
+* {forward}`MeasureTheory.MemLp.exists_continuousMap_eLorentzNorm_sub_le`,
+  {forward}`TauCeti.MemLorentz.exists_continuousMap_eLorentzNorm_sub_lt`: approximation of functions
+  of $`L^r` and of $`L^{p, 1}` by continuous functions in the gauge $`\|\cdot\|_{p, 1}`.
+* {forward}`ContinuousMap.toLorentz`: the continuous $`\Bbbk`-linear class map
+  $`C(K, E) \to L^{p, 1}(\mu; E)`, and
+  {forward}`ContinuousMap.toLorentz_denseRange`: its range is dense.
+* {forward}`ContinuousLinearMap.exists_comp_toLorentz_eq`: factorization of a dominated operator
+  through $`L^{p, 1}(\mu; E)`, unique by {forward}`ContinuousLinearMap.comp_toLorentz_injective`.
+* {forward}`ContinuousLinearMap.exists_comp_toLp_eq`: its extension to $`L^r(\mu; E)` for
+  $`p < r < \infty`.
 
 ## References
 
-* G. Pisier, *Factorization of operators through `L_{p∞}` or `L_{p1}` and non-commutative
-  generalizations*, Math. Ann. **276** (1986), 105–136.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* G. Pisier, *Factorization of operators through $`L_{p\infty}` or $`L_{p_1}` and non-commutative
+  generalizations*, Math. Ann. *276* (1986), 105–136.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.2.b.
 -/
 
@@ -62,9 +70,9 @@ variable {K E : Type*} [TopologicalSpace K] [MeasurableSpace K] [BorelSpace K]
   [NormalSpace K] [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure K}
   [IsProbabilityMeasure μ] [μ.WeaklyRegular] {g : K → E}
 
-/-- On a normal space with a weakly regular probability measure, a function of `L^r` is
-approximated by continuous functions in the Lorentz gauge `‖·‖_{q, 1}`, for `0 < q < r` and
-`1 < r < ∞`. -/
+/-- On a normal space with a weakly regular probability measure, a function of $`L^r` is
+approximated by continuous functions in the Lorentz gauge $`\|\cdot\|_{q, 1}`, for $`0 < q < r` and
+$`1 < r < \infty`. -/
 theorem _root_.MeasureTheory.MemLp.exists_continuousMap_eLorentzNorm_sub_le {q r : ℝ}
     (hq : 0 < q) (hqr : q < r) (hr : 1 < r) (hg : MemLp g (ENNReal.ofReal r) μ) {ε : ℝ}
     (hε : 0 < ε) :
@@ -84,8 +92,8 @@ theorem _root_.MeasureTheory.MemLp.exists_continuousMap_eLorentzNorm_sub_le {q r
   field_simp
 
 /-- On a normal space with a weakly regular probability measure, a function of
-`L^{q, 1}` is approximated by continuous functions in the Lorentz gauge `‖·‖_{q, 1}`, for
-`1 ≤ q < ∞`. -/
+$`L^{q, 1}` is approximated by continuous functions in the Lorentz gauge $`\|\cdot\|_{q, 1}`, for
+$`1 \le q < \infty`. -/
 theorem MemLorentz.exists_continuousMap_eLorentzNorm_sub_lt {q : ℝ} (hq : 1 ≤ q)
     (hg : MemLorentz g (ENNReal.ofReal q) 1 μ) {ε : ℝ} (hε : 0 < ε) :
     ∃ h : C(K, E), eLorentzNorm (g - ⇑h) (ENNReal.ofReal q) 1 μ < ENNReal.ofReal ε := by
@@ -133,7 +141,7 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K] [MeasurableSpace K]
   {p : ℝ≥0∞} {μ : Measure K} [IsProbabilityMeasure μ]
 
 /-- On a compact probability space, a continuous function has Lorentz gauge
-`‖f‖_{p, 1} ≤ p ‖f‖_∞` for every finite exponent `p`. -/
+$`\|f\|_{p, 1} \le p \|f\|_{\infty}` for every finite exponent {lean}`p`. -/
 theorem eLorentzNorm_one_le (f : C(K, E)) (hp : p ≠ ∞) :
     eLorentzNorm f p 1 μ ≤ p * ‖f‖ₑ := by
   have hf : AEStronglyMeasurable f μ := f.continuous.aestronglyMeasurable
@@ -163,8 +171,8 @@ section toLorentz
 
 variable (p μ) (𝕜 : Type*) [NormedField 𝕜] [NormedSpace 𝕜 E] [Fact (1 ≤ p)]
 
-/-- The class of a continuous function on a compact probability space in `L^{p, 1}(μ; E)`, for
-`1 ≤ p < ∞`, as a bounded linear map of norm at most `p`. -/
+/-- The class of a continuous function on a compact probability space in $`L^{p, 1}(\mu; E)`, for
+$`1 \le p < \infty`, as a bounded linear map of norm at most {lean}`p`. -/
 def toLorentz (hp : p ≠ ∞) : C(K, E) →L[𝕜] Lorentz E p 1 μ :=
   LinearMap.mkContinuous
     { toFun f := (f.memLorentz_one hp).toLorentz f
@@ -182,14 +190,14 @@ theorem norm_toLorentz (hp : p ≠ ∞) (f : C(K, E)) :
     ‖toLorentz p μ 𝕜 hp f‖ = (eLorentzNorm f p 1 μ).toReal :=
   Lorentz.norm_toLorentz _
 
-/-- The class map from continuous functions to `L^{p, 1}` has norm at most `p`. -/
+/-- The class map from continuous functions to $`L^{p, 1}` has norm at most {lean}`p`. -/
 theorem norm_toLorentz_le (hp : p ≠ ∞) (f : C(K, E)) :
     ‖toLorentz p μ 𝕜 hp f‖ ≤ p.toReal * ‖f‖ :=
   norm_toLorentz_le_aux hp f
 
-/-- **Density of continuous functions in `L^{p, 1}`.** On a compact normal space with a weakly
-regular probability measure, the classes of continuous functions are dense in `L^{p, 1}(μ; E)`
-for `1 ≤ p < ∞`. -/
+/-- *Density of continuous functions in $`L^{p, 1}`.* On a compact normal space with a weakly
+regular probability measure, the classes of continuous functions are dense in $`L^{p, 1}(\mu; E)`
+for $`1 \le p < \infty`. -/
 theorem toLorentz_denseRange [NormalSpace K] [BorelSpace K] [μ.WeaklyRegular] [NormedSpace ℝ E]
     (hp : p ≠ ∞) : DenseRange (toLorentz p μ 𝕜 hp : C(K, E) →L[𝕜] Lorentz E p 1 μ) := by
   have hq1 : 1 ≤ p.toReal := p.dichotomy.resolve_left hp
@@ -205,7 +213,8 @@ theorem toLorentz_denseRange [NormalSpace K] [BorelSpace K] [μ.WeaklyRegular] [
     ((Filter.EventuallyEq.refl _ _).sub (coeFn_toLorentz hp h))]
   exact ENNReal.toReal_lt_of_lt_ofReal hh
 
-/-- For `1 ≤ p < r < ∞`, the class map `C(K, E) → L^{p, 1}(μ; E)` factors through `L^r(μ; E)`. -/
+/-- For $`1 \le p < r < \infty`, the class map $`C(K, E) \to L^{p, 1}(\mu; E)` factors through
+$`L^r(\mu; E)`. -/
 theorem toLorentz_comp_toLp [BorelSpace K] {r : ℝ≥0∞} [Fact (1 ≤ r)] (hpr : p < r)
     (hr : r ≠ ∞) :
     (Lp.toLorentz 𝕜 hpr hr).comp (toLp (E := E) r μ 𝕜) = toLorentz p μ 𝕜 hpr.ne_top := by
@@ -229,18 +238,19 @@ variable {K E X 𝕜 : Type*} [TopologicalSpace K] [CompactSpace K] [NormalSpace
   [IsProbabilityMeasure μ] [μ.WeaklyRegular] [NormedField 𝕜] [NormedSpace 𝕜 E]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- A bounded operator on `L^{p, 1}(μ; E)` is determined by its values on continuous functions. -/
+/-- A bounded operator on $`L^{p, 1}(\mu; E)` is determined by its values on continuous functions.
+-/
 theorem comp_toLorentz_injective (hp : p ≠ ∞) :
     Function.Injective fun S : Lorentz E p 1 μ →L[𝕜] X ↦ S.comp (toLorentz p μ 𝕜 hp) :=
   fun S S' h ↦ DFunLike.coe_injective <| (toLorentz_denseRange (𝕜 := 𝕜) hp).equalizer
     S.continuous S'.continuous <| funext fun f ↦ congr($h f)
 
-/-- **Factorization through `L^{p, 1}`.** Let `K` be a compact normal space with a weakly regular
-probability measure `μ`, `1 ≤ p < ∞`, and `T` an operator on `C(K, E)` with values in a Banach
-space that is dominated by the normalized Lorentz gauge: `‖T f‖ ≤ C ‖f‖_{p, 1} / p`. Then
-`T = S ∘ J` for the class map `J : C(K, E) → L^{p, 1}(μ; E)` and an operator `S` with
-`‖S v‖ ≤ C ‖v‖_{p, 1} / p`. The factor `S` is unique by
-`ContinuousLinearMap.comp_toLorentz_injective`. -/
+/-- *Factorization through $`L^{p, 1}`.* Let {lean}`K` be a compact normal space with a weakly
+regular probability measure {lean}`μ`, $`1 \le p < \infty`, and {lean}`T` an operator on $`C(K, E)`
+with values in a Banach space that is dominated by the normalized Lorentz gauge:
+$`\|T f\| \le C \|f\|_{p, 1} / p`. Then $`T = S \circ J` for the class map
+$`J : C(K, E) \to L^{p, 1}(\mu; E)` and an operator $`S` with $`\|S v\| \le C \|v\|_{p, 1} / p`. The
+factor $`S` is unique by {name}`ContinuousLinearMap.comp_toLorentz_injective`. -/
 theorem exists_comp_toLorentz_eq [CompleteSpace X] (hp : p ≠ ∞) (T : C(K, E) →L[𝕜] X) {C : ℝ}
     (hT : ∀ f : C(K, E), ‖T f‖ ≤ C * ((eLorentzNorm f p 1 μ).toReal / p.toReal)) :
     ∃ S : Lorentz E p 1 μ →L[𝕜] X, S.comp (toLorentz p μ 𝕜 hp) = T ∧
@@ -257,9 +267,10 @@ theorem exists_comp_toLorentz_eq [CompleteSpace X] (hp : p ≠ ∞) (T : C(K, E)
     exact (LinearMap.norm_extendOfNorm_apply_le (toLorentz_denseRange (𝕜 := 𝕜) hp) _ hJ v).trans_eq
       (by ring)
 
-/-- **Extension to `L^r`.** Under the hypotheses of
-`ContinuousLinearMap.exists_comp_toLorentz_eq` with `C ≥ 0`, for every `r` with `p < r < ∞` the
-operator `T` extends to `L^r(μ; E)` with norm at most `C * lorentzEmbeddingConstant p r`. -/
+/-- *Extension to $`L^r`.* Under the hypotheses of
+{name}`ContinuousLinearMap.exists_comp_toLorentz_eq` with $`C \ge 0`, for every {lean}`r` with
+$`p < r < \infty` the operator {lean}`T` extends to $`L^r(\mu; E)` with norm at most
+$`C \cdot \operatorname{lorentzEmbeddingConstant}(p, r)`. -/
 theorem exists_comp_toLp_eq [CompleteSpace X] {r : ℝ≥0∞} [Fact (1 ≤ r)] (hpr : p < r) (hr : r ≠ ∞)
     (T : C(K, E) →L[𝕜] X) {C : ℝ} (hC : 0 ≤ C)
     (hT : ∀ f : C(K, E), ‖T f‖ ≤ C * ((eLorentzNorm f p 1 μ).toReal / p.toReal)) :

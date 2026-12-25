@@ -10,75 +10,79 @@ public import TauCeti.LowDimTopology.Plumbing.Tower
 import TauCeti.LowDimTopology.Plumbing.DiagonalDominance
 import TauCeti.LowDimTopology.Plumbing.TopDegree
 import TauCeti.LowDimTopology.Plumbing.Weight.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice homology of a one-vertex plumbing
 
-Némethi's lattice homology of a plumbing graph `P` with a characteristic covector `k` is the
-homology of the free `𝔽₂[U]`-module on the cubes of the lattice `V → ℤ`, each codimension-one
-face in the differential weighted by the drop in the characteristic cube weight. This file
-computes the total, ungraded homology of that complex when `P` has a single vertex of negative
-framing, the smallest plumbing whose differential is not forced to vanish: the answer is a single
-`U`-tower,
+Némethi's lattice homology of a plumbing graph $`P` with a characteristic covector $`k` is the
+homology of the free $`\mathbb{F}_2[U]`-module on the cubes of the lattice $`V \to \mathbb{Z}`, each
+codimension-one face in the differential weighted by the drop in the characteristic cube weight.
+This file computes the total, ungraded homology of that complex when $`P` has a single vertex of
+negative framing, the smallest plumbing whose differential is not forced to vanish: the answer is a
+single $`U`-tower,
 
-`ℍ(P, k) ≅ 𝔽₂[U]`,
+$`\mathbb{H}(P, k) \cong \mathbb{F}_2[U]`,
 
 for every characteristic covector, hence for every spin^c structure. A one-vertex plumbing with
-framing `w < 0` is the disc bundle over the sphere with Euler number `w`, whose boundary is the lens
-space `L(-w, 1)`, and one tower per spin^c structure agrees with the lens-space computation of
+framing $`w < 0` is the disc bundle over the sphere with Euler number $`w`, whose boundary is the
+lens space $`L(-w, 1)`, and one tower per spin^c structure agrees with the lens-space computation of
 Ozsváth–Szabó, [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 
-Two facts drive the computation. First, the lattice is `ℤ`, so the only cubes are lattice points
-and edges; the lattice differential is injective on chains of edges, so every cycle is a chain of
-lattice points. Second, the characteristic weight is a convex quadratic in the single lattice
-coordinate: its first difference `χ_k(x + E) - χ_k(x) = -(k_v + w) / 2 - w x` increases with `x`
-because `w < 0`, so from a minimizer `x₀` the weight is nondecreasing to the right and
-nonincreasing to the left. An edge therefore relates its two endpoints by
-`[x'] = U ^ (χ_k(x') - χ_k(x)) [x]` with `x` the lighter endpoint, and inducting in both
-directions along the lattice writes every lattice point as `U ^ (χ_k(x) - min χ_k)` times `[x₀]`.
-So the class of `x₀` generates lattice homology, and the augmentation already used for the
-`U`-tower shows it generates freely.
+Two facts drive the computation. First, the lattice is $`\mathbb{Z}`, so the only cubes are lattice
+points and edges; the lattice differential is injective on chains of edges, so every cycle is a
+chain of lattice points. Second, the characteristic weight is a convex quadratic in the single
+lattice coordinate: its first difference $`\chi_k(x + E) - \chi_k(x) = -(k_v + w) / 2 - w x`
+increases with $`x` because $`w < 0`, so from a minimizer $`x_0` the weight is nondecreasing to the
+right and nonincreasing to the left. An edge therefore relates its two endpoints by
+$`[x'] = U^{\chi_k(x') - \chi_k(x)} [x]` with $`x` the lighter endpoint, and inducting in both
+directions along the lattice writes every lattice point as $`U^{\chi_k(x) - \min \chi_k}` times
+$`[x_0]`. So the class of $`x_0` generates lattice homology, and the augmentation already used for
+the $`U`-tower shows it generates freely.
 
-The lattice correction term `(k² + 1) / 4 - 2 m_k` of `TauCeti.PlumbingGraph.latticeCorrectionTerm`
-is explicit as well. Write `k₀ = k 0` for the single integer entry of `k`. For framing `w`, the
-rational square `k²` is `k₀² / w`, and for framing `-p < 0` and a representative with `|k₀| ≤ p`
-the minimum `m_k` vanishes, so the correction term is `(p - k₀²) / (4 p)`. For the `(-1)`-framed
-vertex, whose boundary is the three-sphere, every characteristic covector is spin^c equivalent to
-`1`, and the correction term is `0`.
+The lattice correction term $`(k^2 + 1) / 4 - 2 m_k` of
+{name}`TauCeti.PlumbingGraph.latticeCorrectionTerm` is explicit as well. Write $`k_0 = k 0` for the
+single integer entry of $`k`. For framing $`w`, the rational square $`k^2` is $`k_0^2 / w`, and for
+framing $`-p < 0` and a representative with $`|k_0| \le p` the minimum $`m_k` vanishes, so the
+correction term is $`(p - k_0^2) / (4 p)`. For the $`(-1)`-framed vertex, whose boundary is the
+three-sphere, every characteristic covector is spin^c equivalent to $`1`, and the correction term is
+$`0`.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.coefficientEquivLatticeHomologyOfUnique`: the lattice homology of a
-  one-vertex negative-definite plumbing, identified with `𝔽₂[U]` using a specified
+* {forward}`TauCeti.PlumbingGraph.coefficientEquivLatticeHomologyOfUnique`: the lattice homology of
+  a one-vertex negative-definite plumbing, identified with $`\mathbb{F}_2[U]` using a specified
   augmentation-one cycle.
-* `TauCeti.oneVertexPlumbing`: the plumbing graph with a single vertex of a given framing.
+* {forward}`TauCeti.oneVertexPlumbing`: the plumbing graph with a single vertex of a given framing.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.directions_eq_empty_of_latticeDifferential_eq_zero_of_unique`: on a
-  rank-one lattice every cycle is a chain of lattice points.
-* `TauCeti.PlumbingGraph.single_sub_smul_single_mem_range_of_unique`: every lattice point of a
-  rank-one negative-definite plumbing lattice is a `U`-multiple of a minimal-weight one, modulo
-  boundaries.
-* `TauCeti.PlumbingGraph.latticeHomologyCycleMap_bijective_of_unique`: for a rank-one
+* {forward}`TauCeti.PlumbingGraph.directions_eq_empty_of_latticeDifferential_eq_zero_of_unique`: on
+  a rank-one lattice every cycle is a chain of lattice points.
+* {forward}`TauCeti.PlumbingGraph.single_sub_smul_single_mem_range_of_unique`: every lattice point
+  of a rank-one negative-definite plumbing lattice is a $`U`-multiple of a minimal-weight one,
+  modulo boundaries.
+* {forward}`TauCeti.PlumbingGraph.latticeHomologyCycleMap_bijective_of_unique`: for a rank-one
   negative-definite plumbing, the cycle map of any augmentation-one cycle is an isomorphism
-  `𝔽₂[U] ≅ ℍ(P, k)`.
-* `TauCeti.coefficientEquivOneVertexPlumbingLatticeHomology`: that isomorphism for the explicit
-  one-vertex plumbing of negative framing.
-* `TauCeti.oneVertexPlumbing_covectorSquare`: the rational square of a covector `k` is
-  `k₀² / w`, where `k₀ = k 0`.
-* `TauCeti.oneVertexPlumbing_latticeCorrectionTerm`: for framing `-p < 0` and `|k₀| ≤ p`, where
-  `k₀ = k 0`, the lattice correction term is `(p - k₀²) / (4 p)`.
-* `TauCeti.isCharacteristicVector_oneVertexPlumbing_neg_one_one`: the covector `1` is
-  characteristic on the `(-1)`-framed vertex.
-* `TauCeti.characteristicWeight_oneVertexPlumbing_neg_one_single`: for that covector the
-  generator `E` has characteristic weight `0`.
-* `TauCeti.oneVertexPlumbing_neg_one_latticeCorrectionTerm`: for framing `-1` it is `0`.
+  $`\mathbb{F}_2[U] \cong \mathbb{H}(P, k)`.
+* {forward}`TauCeti.coefficientEquivOneVertexPlumbingLatticeHomology`: that isomorphism for the
+  explicit one-vertex plumbing of negative framing.
+* {forward}`TauCeti.oneVertexPlumbing_covectorSquare`: the rational square of a covector $`k` is
+  $`k_0^2 / w`, where $`k_0 = k 0`.
+* {forward}`TauCeti.oneVertexPlumbing_latticeCorrectionTerm`: for framing $`-p < 0` and
+  $`|k_0| \le p`, where $`k_0 = k 0`, the lattice correction term is $`(p - k_0^2) / (4 p)`.
+* {forward}`TauCeti.isCharacteristicVector_oneVertexPlumbing_neg_one_one`: the covector $`1` is
+  characteristic on the $`(-1)`-framed vertex.
+* {forward}`TauCeti.characteristicWeight_oneVertexPlumbing_neg_one_single`: for that covector the
+  generator $`E` has characteristic weight $`0`.
+* {forward}`TauCeti.oneVertexPlumbing_neg_one_latticeCorrectionTerm`: for framing $`-1` it is $`0`.
 
 ## References
 
 The complex and its weights follow A. Némethi, [arXiv:0709.0841](https://arxiv.org/abs/0709.0841),
-Section 3. The comparison computation for `HF⁻` of lens spaces is due to P. Ozsváth and Z. Szabó,
+Section 3. The comparison computation for $`HF^-` of lens spaces is due to P. Ozsváth and Z. Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
 
@@ -92,8 +96,9 @@ namespace PlumbingChain
 
 variable {V : Type u}
 
-/-- Telescoping one step: comparing `a` with a multiple of `c` splits into the comparison of `a`
-with a multiple of an intermediate chain `b` and that comparison for `b` and `c`. -/
+/-- Telescoping one step: comparing {lean}`a` with a multiple of {lean}`c` splits into the
+comparison of {lean}`a` with a multiple of an intermediate chain {lean}`b` and that comparison for
+{lean}`b` and {lean}`c`. -/
 private theorem sub_mul_smul (r s : PlumbingCoefficient) (a b c : PlumbingChain V) :
     a - (r * s) • c = (a - r • b) + r • (b - s • c) := by
   rw [smul_sub, smul_smul]
@@ -168,7 +173,7 @@ private theorem sub_smul_mem_range_trans {r s : PlumbingCoefficient} {a b c : Pl
   rw [PlumbingChain.sub_mul_smul]
   exact Submodule.add_mem _ h₁ (Submodule.smul_mem _ r h₂)
 
-/-- Powers of `U` telescope when the three exponents come from an ordered triple of weights. -/
+/-- Powers of $`U` telescope when the three exponents come from an ordered triple of weights. -/
 private theorem X_pow_sub_mul_X_pow_sub {a b c : ℤ} (hcb : c ≤ b) (hba : b ≤ a) :
     (Polynomial.X : PlumbingCoefficient) ^ (a - b).toNat *
         Polynomial.X ^ (b - c).toNat = Polynomial.X ^ (a - c).toNat := by
@@ -179,7 +184,7 @@ private theorem X_pow_sub_mul_X_pow_sub {a b c : ℤ} (hcb : c ≤ b) (hba : b �
 include hmin in
 /-- The lattice-point generation statement, as an induction on the lattice coordinate: from a
 minimizer the characteristic weight increases monotonically in both directions, so each step
-across an edge multiplies the class of the previous point by the intervening `U`-power. -/
+across an edge multiplies the class of the previous point by the intervening $`U`-power. -/
 private theorem single_sub_smul_single_mem_range_aux (hw : P.weight default < 0) :
     ∀ n : ℤ, ∀ y : V → ℤ, y default = n →
       Finsupp.single (⟨y, ∅⟩ : PlumbingCube V) 1 -
@@ -311,7 +316,7 @@ private theorem characteristicWeight_le_of_eq_sInf (h : P.IsNegativeDefinite) {x
   exact P.sInfCharacteristicWeight_le h k y
 
 /-- Every lattice point of a rank-one negative-definite plumbing lattice is, modulo boundaries,
-`U ^ (χ_k(x) - min χ_k)` times a fixed lattice point of minimal weight. -/
+$`U^{\chi_k(x) - \min \chi_k}` times a fixed lattice point of minimal weight. -/
 theorem single_sub_smul_single_mem_range_of_unique (h : P.IsNegativeDefinite) {x₀ : V → ℤ}
     (hx₀ : P.characteristicWeight k x₀ = P.sInfCharacteristicWeight k) (x : V → ℤ) :
     Finsupp.single (⟨x, ∅⟩ : PlumbingCube V) 1 -
@@ -326,7 +331,7 @@ theorem single_sub_smul_single_mem_range_of_unique (h : P.IsNegativeDefinite) {x
 
 /-- On a rank-one negative-definite plumbing every cycle differs from a multiple of a fixed
 minimal-weight lattice point by a boundary: cycles are chains of lattice points, and each lattice
-point is a `U`-multiple of the minimal one. -/
+point is a $`U`-multiple of the minimal one. -/
 theorem sub_augmentation_smul_single_mem_range_of_unique (h : P.IsNegativeDefinite)
     {x₀ : V → ℤ}
     (hx₀ : P.characteristicWeight k x₀ = P.sInfCharacteristicWeight k) {c : PlumbingChain V}
@@ -338,7 +343,7 @@ theorem sub_augmentation_smul_single_mem_range_of_unique (h : P.IsNegativeDefini
     (IsNegativeDefinite.weight_neg P h default) hx₀
     fun C hC => P.directions_eq_empty_of_latticeDifferential_eq_zero_of_unique k hc hC
 
-/-- **The lattice homology of a one-vertex negative-definite plumbing is a single `U`-tower.**
+/-- *The lattice homology of a one-vertex negative-definite plumbing is a single $`U`-tower.*
 The cycle map of any augmentation-one cycle is a bijection. -/
 theorem latticeHomologyCycleMap_bijective_of_unique (h : P.IsNegativeDefinite)
     (c : PlumbingChain V)
@@ -362,7 +367,7 @@ theorem latticeHomologyCycleMap_bijective_of_unique (h : P.IsNegativeDefinite)
   rw [hsplit]
   exact Submodule.sub_mem _ hz₀ (Submodule.smul_mem _ _ hc₀)
 
-/-- The class of a specified augmentation-one cycle identifies `𝔽₂[U]` with the lattice
+/-- The class of a specified augmentation-one cycle identifies $`\mathbb{F}_2[U]` with the lattice
 homology of a rank-one negative-definite plumbing. -/
 noncomputable def coefficientEquivLatticeHomologyOfUnique (h : P.IsNegativeDefinite)
     (c : PlumbingChain V) (hc : P.latticeDifferential k c = 0)
@@ -389,8 +394,8 @@ end PlumbingGraph
 
 /-! ### The one-vertex plumbings -/
 
-/-- The one-vertex plumbing with framing `w`: a single sphere of self-intersection `w`. For
-`w < 0` its boundary three-manifold is the lens space `L(-w, 1)`. -/
+/-- The one-vertex plumbing with framing {lean}`w`: a single sphere of self-intersection {lean}`w`.
+For $`w < 0` its boundary three-manifold is the lens space $`L(-w, 1)`. -/
 def oneVertexPlumbing (w : ℤ) : PlumbingGraph (Fin 1) where
   toSimpleGraph := ⊥
   decidableAdj := inferInstance
@@ -427,9 +432,9 @@ theorem isNegativeDefinite_oneVertexPlumbing {w : ℤ} (hw : w < 0) :
   rw [hdeg, oneVertexPlumbing_weight]
   omega
 
-/-- The lattice homology of the one-vertex plumbing with negative framing `w` is, in every
-spin^c structure, a free `𝔽₂[U]`-module of rank one: exactly one `U`-tower, agreeing with
-the lens-space computation of Ozsváth–Szabó,
+/-- The lattice homology of the one-vertex plumbing with negative framing {lean}`w` is, in every
+spin^c structure, a free $`\mathbb{F}_2[U]`-module of rank one: exactly one $`U`-tower, agreeing
+with the lens-space computation of Ozsváth–Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265). -/
 noncomputable def coefficientEquivOneVertexPlumbingLatticeHomology {w : ℤ} (hw : w < 0)
     (k : (oneVertexPlumbing w).characteristicVectors) :
@@ -439,26 +444,27 @@ noncomputable def coefficientEquivOneVertexPlumbingLatticeHomology {w : ℤ} (hw
   PlumbingGraph.coefficientEquivLatticeHomologyOfUnique _ k h e.choose e.choose_spec.1
     e.choose_spec.2
 
-/-- The `Nat.card` of the characteristic orbits of the one-vertex plumbing with framing `w` is
-`|w|`. For `w = -p < 0` these are the `p` spin-c structures of the lens space `L(p, 1)`. For
-`w = 0` the value `0` reflects that there are infinitely many orbits (see
-`PlumbingGraph.finite_characteristicOrbits_iff`), matching the infinite `H₁(S¹ × S²)`. -/
+/-- The {name}`Nat.card` of the characteristic orbits of the one-vertex plumbing with framing
+{lean}`w` is $`|w|`. For $`w = -p < 0` these are the $`p` spin-c structures of the lens space
+$`L(p, 1)`. For $`w = 0` the value $`0` reflects that there are infinitely many orbits (see
+{name}`PlumbingGraph.finite_characteristicOrbits_iff`), matching the infinite
+$`H_1(S^1 \times S^2)`. -/
 theorem natCard_characteristicOrbits_oneVertexPlumbing (w : ℤ) :
     Nat.card (oneVertexPlumbing w).characteristicOrbits = w.natAbs := by
   rw [PlumbingGraph.natCard_characteristicOrbits, oneVertexPlumbing_intersectionMatrix,
     Matrix.det_fin_one_of]
 
-/-- The rational square `k²` of a covector `k` on the one-vertex plumbing with framing `w` is
-`k₀² / w`, where `k₀ = k 0` is the single integer entry of `k`. -/
+/-- The rational square $`k^2` of a covector {lean}`k` on the one-vertex plumbing with framing
+{lean}`w` is $`k_0^2 / w`, where $`k_0 = k 0` is the single integer entry of {lean}`k`. -/
 theorem oneVertexPlumbing_covectorSquare (w : ℤ) (k : Fin 1 → ℤ) :
     (oneVertexPlumbing w).covectorSquare k = (k 0 : ℚ) ^ 2 / w := by
   rw [PlumbingGraph.covectorSquare_eq_div_det, oneVertexPlumbing_intersectionMatrix,
     Matrix.adjugate_fin_one, Matrix.one_mulVec, Matrix.det_fin_one_of]
   simp [dotProduct, sq]
 
-/-- On the one-vertex plumbing with framing `-p < 0`, the characteristic weight of a
-characteristic covector `k` with `|k₀| ≤ p`, where `k₀ = k 0`, is nonnegative:
-`2 χ_k(x) = p x₀² - k₀ x₀ ≥ 0`, where `x₀ = x 0`. -/
+/-- On the one-vertex plumbing with framing $`-p < 0`, the characteristic weight of a
+characteristic covector {lean}`k` with $`|k_0| \le p`, where $`k_0 = k 0`, is nonnegative:
+$`2 \chi_k(x) = p x_0^2 - k_0 x_0 \ge 0`, where $`x_0 = x 0`. -/
 private theorem oneVertexPlumbing_characteristicWeight_nonneg {p : ℤ}
     (k : (oneVertexPlumbing (-p)).characteristicVectors) (hk : |k.val 0| ≤ p) (x : Fin 1 → ℤ) :
     0 ≤ (oneVertexPlumbing (-p)).characteristicWeight k x := by
@@ -475,10 +481,10 @@ private theorem oneVertexPlumbing_characteristicWeight_nonneg {p : ℤ}
   have hp : 0 ≤ p := (abs_nonneg _).trans hk
   nlinarith [mul_le_mul_of_nonneg_left hx hp]
 
-/-- **The lattice correction term of a one-vertex plumbing.** For framing `-p` with `p > 0` and a
-characteristic covector `k` whose single entry `k₀ = k 0` satisfies `|k₀| ≤ p`, the minimum of the
-characteristic weight is `0`, and the lattice correction term `(k² + 1) / 4 - 2 m_k`, with `k²` the
-rational square, is `(p - k₀²) / (4 p)`. -/
+/-- *The lattice correction term of a one-vertex plumbing.* For framing $`-p` with $`p > 0` and a
+characteristic covector {lean}`k` whose single entry $`k_0 = k 0` satisfies $`|k_0| \le p`, the
+minimum of the characteristic weight is $`0`, and the lattice correction term
+$`(k^2 + 1) / 4 - 2 m_k`, with $`k^2` the rational square, is $`(p - k_0^2) / (4 p)`. -/
 theorem oneVertexPlumbing_latticeCorrectionTerm {p : ℤ} (hp : 0 < p)
     (k : (oneVertexPlumbing (-p)).characteristicVectors) (hk : |k.val 0| ≤ p) :
     (oneVertexPlumbing (-p)).latticeCorrectionTerm k = (p - (k.val 0 : ℚ) ^ 2) / (4 * p) := by
@@ -494,22 +500,22 @@ theorem oneVertexPlumbing_latticeCorrectionTerm {p : ℤ} (hp : 0 < p)
   field_simp
   ring
 
-/-- The covector `1` is characteristic on the `(-1)`-framed vertex. -/
+/-- The covector $`1` is characteristic on the $`(-1)`-framed vertex. -/
 theorem isCharacteristicVector_oneVertexPlumbing_neg_one_one :
     (oneVertexPlumbing (-1)).IsCharacteristicVector (fun _ => 1) :=
   ((oneVertexPlumbing (-1)).isCharacteristicVector_iff _).2 fun _ => by
     rw [oneVertexPlumbing_weight]
     decide
 
-/-- For the covector `1` on the `(-1)`-framed vertex the weight of the generator `E` is
-`χ(E) = -(1 + E · E) / 2 = 0`. -/
+/-- For the covector $`1` on the $`(-1)`-framed vertex the weight of the generator $`E` is
+$`\chi(E) = -(1 + E \cdot E) / 2 = 0`. -/
 theorem characteristicWeight_oneVertexPlumbing_neg_one_single :
     (oneVertexPlumbing (-1)).characteristicWeight
       ⟨fun _ => 1, isCharacteristicVector_oneVertexPlumbing_neg_one_one⟩ (Pi.single 0 1) = 0 := by
   simp [PlumbingGraph.characteristicWeight_single, oneVertexPlumbing_weight]
 
-/-- **The `(-1)`-framed vertex.** The boundary of the `(-1)`-framed one-vertex plumbing is the
-three-sphere, and every characteristic covector has lattice correction term `0`. -/
+/-- *The $`(-1)`-framed vertex.* The boundary of the $`(-1)`-framed one-vertex plumbing is the
+three-sphere, and every characteristic covector has lattice correction term $`0`. -/
 theorem oneVertexPlumbing_neg_one_latticeCorrectionTerm
     (k : (oneVertexPlumbing (-1)).characteristicVectors) :
     (oneVertexPlumbing (-1)).latticeCorrectionTerm k = 0 := by

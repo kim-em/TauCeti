@@ -19,88 +19,110 @@ import TauCeti.Analysis.Normed.Lp.ProdLp.Lipschitz
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Measure.Hausdorff
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical-rank fibre nullity and the coarea formula for Lipschitz maps
 
-Let `E` and `F` be finite-dimensional real inner product spaces of dimensions `n` and `m`, and let
-`J f x = (fderiv ℝ f x)†.normDet` be the coarea Jacobian of `f : E → F`. Together with the regular
-coarea formulas in `TauCeti.MeasureTheory.Function.Coarea.Basic` and
-`TauCeti.MeasureTheory.Function.Coarea.Integral`, this file removes the full-rank differentiability
-hypothesis for Lipschitz and locally Lipschitz maps:
+Let $`E` and $`F` be finite-dimensional real inner product spaces of dimensions $`n` and $`m`, and
+let $`J(f, x) = \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` be the
+coarea Jacobian of $`f : E \to F`. Together with the regular coarea formulas in
+{module}`TauCeti.MeasureTheory.Function.Coarea.Basic` and
+{module}`TauCeti.MeasureTheory.Function.Coarea.Integral`, this file removes the full-rank
+differentiability hypothesis for Lipschitz and locally Lipschitz maps:
 
-* **Critical-rank points have almost everywhere null fibres.** If `f` is differentiable at every
-  point of `s` and `J f = 0` on `s` (equivalently, `fderiv ℝ f x` is not surjective), then for
-  almost every `y : F` the fibre `s ∩ f ⁻¹' {y}` is null for `μHE[n - m]`. Neither measurability of
-  `s`, nor a Lipschitz bound, nor `m ≤ n` is needed.
-* **Unweighted, weighted `ℝ≥0∞`, and Radon-Nikodym pushforward coarea formulas.** If `f` is locally
-  Lipschitz on an open neighbourhood of a Lebesgue-measurable set `s` (in particular, if `f` is
-  locally Lipschitz or Lipschitz on `E`), then
-  `∫⁻ y, μHE[n - m] (s ∩ f ⁻¹' {y}) = ∫⁻ x in s, ENNReal.ofReal (fderiv ℝ f x)†.normDet`, the
-  weighted `ℝ≥0∞` coarea identity holds whenever `x ↦ ENNReal.ofReal (J f x) * w x` is
-  `volume.restrict s`-almost-everywhere measurable, and (adapting
-  `MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
-  `Mathlib.MeasureTheory.Function.Jacobian`) pushing forward
-  `(volume.restrict s).withDensity (ENNReal.ofReal (J f ·) * w ·)` along `f` produces `volume`
-  weighted by the fibre Hausdorff integrals of `w`.
-* **Finiteness and real-valued integration.** When `x ↦ (fderiv ℝ f x)†.normDet` is integrable on
-  `s`, almost every fibre `s ∩ f ⁻¹' {y}` has finite `μHE[n - m]`-measure, the real-valued fibre
-  measure `y ↦ μHE[n - m].real (s ∩ f ⁻¹' {y})` is integrable, and its Bochner integral equals
-  `∫ x in s, (fderiv ℝ f x)†.normDet`.
+* *Critical-rank points have almost everywhere null fibres.* If $`f` is differentiable at every
+  point of $`s` and $`J(f) = 0` on $`s` (equivalently, $`\operatorname{fderiv}(\mathbb{R}, f, x)` is
+  not surjective), then for almost every $`y : F` the fibre {forward_lean}`s ∩ f ⁻¹' {y}` is null
+  for $`\mu\mathrm{HE}[n - m]`. Neither measurability of $`s`, nor a Lipschitz bound, nor $`m \le n`
+  is needed.
+* *Unweighted, weighted $`\mathbb{R}\ge0\infty`, and Radon-Nikodym pushforward coarea formulas.* If
+  $`f` is locally Lipschitz on an open neighbourhood of a Lebesgue-measurable set $`s` (in
+  particular, if $`f` is locally Lipschitz or Lipschitz on $`E`), then
+  $`\int^{-} \mu\mathrm{HE}[n - m](s \cap f^{-1}\{y\}) \, dy
+  = \int^{-}_{s} \operatorname{ofReal}(
+  \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)) \, dx`, the
+  weighted $`\mathbb{R}\ge0\infty` coarea identity holds whenever
+  $`x \mapsto \operatorname{ofReal}(J(f)(x)) \cdot w(x)` is
+  $`\operatorname{volume}|_{s}`-almost-everywhere measurable, and (adapting
+  {name}`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
+  {module}`Mathlib.MeasureTheory.Function.Jacobian`) pushing forward
+  $`(\operatorname{volume}|_{s}).\operatorname{withDensity}(x \mapsto \operatorname{ofReal}(J(f)(x))
+  \cdot w(x))` along $`f` produces
+  {name}`MeasureTheory.MeasureSpace.volume` weighted by the fibre Hausdorff integrals of $`w`.
+* *Finiteness and real-valued integration.* When
+  $`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` is integrable
+  on $`s`, almost every fibre {forward_lean}`s ∩ f ⁻¹' {y}` has finite
+  $`\mu\mathrm{HE}[n - m]`-measure, the real-valued fibre measure
+  $`y \mapsto \operatorname{toReal}(\mu\mathrm{HE}[n - m](s \cap f^{-1}\{y\}))` is integrable, and
+  its Bochner integral equals
+  $`\int_{s} \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \, dx`.
 
 ## The argument
 
-When `n < m`, `f` sends `s` to a Lebesgue-null set by
-`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`, so almost every fibre of `s` is
-empty. When `m ≤ n`, `s` is covered by Borel pieces on which `f` is Lipschitz with bounded
-derivative, and inner regularity plus Eilenberg's inequality reduces to compact sets `K`. Over a
-compact `K`, consider `p ε (x, z) = f x + ε • z` on `S = K × B(0, 1)` inside the Euclidean product
-`E ×₂ F`. For `ε ≠ 0`, `p ε` has surjective derivative on `S`, so the regular coarea formula equates
-`∫⁻ y, μHE[n] (S ∩ p ε ⁻¹' {y})` with `∫⁻ w in S, J (p ε) w`. Slicing each `p ε`-fibre by the
-`1`-Lipschitz projection `(x, z) ↦ z`, Eilenberg's inequality, Tonelli's theorem, and translation
-invariance on `F` bound `volume (B(0, 1)) * ∫⁻ u, μH[n - m] (K ∩ f ⁻¹' {u})` above by a constant
-multiple of `∫⁻ w in S, J (p ε) w`. As `ε → 0`, the derivative of `p ε` tends to `(v, u) ↦ D f x v`,
-which is not surjective on `K`, so dominated convergence sends the upper bound to zero.
+When $`n < m`, $`f` sends $`s` to a Lebesgue-null set by
+{name}`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`, so almost every fibre of $`s`
+is empty. When $`m \le n`, $`s` is covered by Borel pieces on which $`f` is Lipschitz with bounded
+derivative, and inner regularity plus Eilenberg's inequality reduces to compact sets $`K`. Over a
+compact $`K`, consider $`p \varepsilon (x, z) = f x + \varepsilon \cdot z` on
+$`S = K \times B(0, 1)` inside the Euclidean product $`E \times_2 F`. For $`\varepsilon \ne 0`,
+$`p \varepsilon` has surjective derivative on $`S`, so the regular coarea formula equates
+$`\int^{-} \mu\mathrm{HE}[n](S \cap (p \varepsilon)^{-1}\{y\}) \, dy` with
+$`\int^{-}_{S} J(p \varepsilon, w) \, dw`. Slicing each $`p \varepsilon`-fibre by the $`1`-Lipschitz
+projection $`(x, z) \mapsto z`, Eilenberg's inequality, Tonelli's theorem, and translation
+invariance on $`F` bound
+$`\operatorname{volume}(B(0, 1)) \cdot \int^{-} \mu\mathrm{H}[n - m](K \cap f^{-1}\{u\}) \, du`
+above by a constant multiple of $`\int^{-}_{S} J(p \varepsilon, w) \, dw`. As $`\varepsilon \to 0`,
+the derivative of $`p \varepsilon` tends to $`(v, u) \mapsto D f x v`, which is not surjective on
+$`K`, so dominated convergence sends the upper bound to zero.
 
-For a map locally Lipschitz on an open set `U`, Rademacher's theorem
-(`LocallyLipschitzOn.ae_differentiableAt_of_mem`) makes the nondifferentiability locus in `U`
+For a map locally Lipschitz on an open set $`U`, Rademacher's theorem
+({name}`LocallyLipschitzOn.ae_differentiableAt_of_mem`) makes the nondifferentiability locus in $`U`
 Lebesgue-null, hence fibrewise null almost everywhere by a countable Eilenberg cover, while the
 critical-rank theorem handles the differentiable points with nonsurjective derivative. The remaining
-points form the Borel regular locus where `Coarea.Basic` and `Coarea.Integral` apply.
+points form the Borel regular locus where {module}`TauCeti.MeasureTheory.Function.Coarea.Basic` and
+{module}`TauCeti.MeasureTheory.Function.Coarea.Integral` apply.
 
 ## Main declarations
 
-* `TauCeti.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_normDet_adjoint_fderiv_eq_zero`,
-  `TauCeti.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_not_surjective_fderiv`:
+* {forward}`TauCeti.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_normDet_adjoint_fderiv_eq_zero`,
+  {forward}`TauCeti.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_not_surjective_fderiv`:
   critical-rank points have almost everywhere null fibres.
-* `ae_restrict_inter_setOf_regular_preimage_eq` (in `LocallyLipschitzOn`, `LocallyLipschitz`, and
-  `LipschitzWith`): on almost every fibre, restricting `μHE[n - m]` to the fibre agrees with
-  restricting to its regular part.
-* `ae_euclideanHausdorffMeasure_inter_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero`
-  (in `LocallyLipschitzOn`) and
-  `ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero` (in
-  `LocallyLipschitz` and `LipschitzWith`): the coarea Sard lemma.
-* `lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv`,
-  `lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber`, and
-  `map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage`
-  (in `LocallyLipschitzOn`, `LocallyLipschitz`, and `LipschitzWith`): unweighted, weighted `ℝ≥0∞`,
-  and Radon-Nikodym pushforward coarea formulas.
-* `LipschitzOnWith.normDet_adjoint_fderiv_le`, `LipschitzWith.normDet_adjoint_fderiv_le`,
-  `LipschitzOnWith.integrableOn_normDet_adjoint_fderiv`,
-  `LipschitzWith.integrableOn_normDet_adjoint_fderiv`,
-  `LocallyLipschitzOn.integrableOn_normDet_adjoint_fderiv_of_isCompact`: Hadamard bounds and
-  integrability of the coarea Jacobian on finite-measure or compact sets.
-* `ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn`,
-  `integrable_euclideanHausdorffMeasure_real_inter_preimage`, and
-  `integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv` (in
-  `LocallyLipschitzOn`, `LocallyLipschitz`, and `LipschitzWith`): fibre finiteness and the
-  real-valued coarea formula.
+* {forward (full := LocallyLipschitzOn.ae_restrict_inter_setOf_regular_preimage_eq)}`ae_restrict_inter_setOf_regular_preimage_eq`
+  (in {name}`LocallyLipschitzOn`, {name}`LocallyLipschitz`, and {name}`LipschitzWith`): on almost
+  every fibre, restricting $`\mu\mathrm{HE}[n - m]` to the fibre agrees with restricting to its
+  regular part.
+* {forward (full := LocallyLipschitzOn.ae_euclideanHausdorffMeasure_inter_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero)}`ae_euclideanHausdorffMeasure_inter_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero`
+  (in {name}`LocallyLipschitzOn`) and
+  {forward (full := LocallyLipschitz.ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero)}`ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero`
+  (in {name}`LocallyLipschitz` and {name}`LipschitzWith`): the coarea Sard lemma.
+* {forward (full := LocallyLipschitzOn.lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv)}`lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv`,
+  {forward (full := LocallyLipschitzOn.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber)}`lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber`,
+  and
+  {forward (full := LocallyLipschitzOn.map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage)}`map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage`
+  (in {name}`LocallyLipschitzOn`, {name}`LocallyLipschitz`, and {name}`LipschitzWith`): unweighted,
+  weighted $`\mathbb{R}\ge0\infty`, and Radon-Nikodym pushforward coarea formulas.
+* {forward}`LipschitzOnWith.normDet_adjoint_fderiv_le`,
+  {forward}`LipschitzWith.normDet_adjoint_fderiv_le`,
+  {forward}`LipschitzOnWith.integrableOn_normDet_adjoint_fderiv`,
+  {forward}`LipschitzWith.integrableOn_normDet_adjoint_fderiv`,
+  {forward}`LocallyLipschitzOn.integrableOn_normDet_adjoint_fderiv_of_isCompact`: Hadamard bounds
+  and integrability of the coarea Jacobian on finite-measure or compact sets.
+* {forward (full := LocallyLipschitzOn.ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn)}`ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn`,
+  {forward (full := LocallyLipschitzOn.integrable_euclideanHausdorffMeasure_real_inter_preimage)}`integrable_euclideanHausdorffMeasure_real_inter_preimage`,
+  and
+  {forward (full := LocallyLipschitzOn.integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv)}`integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv`
+  (in {name}`LocallyLipschitzOn`, {name}`LocallyLipschitz`, and {name}`LipschitzWith`): fibre
+  finiteness and the real-valued coarea formula.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
-  §3.4.2–3.4.3 (the coarea formula for Lipschitz maps, proved via the perturbation `f x + ε z`).
-* H. Federer, *Geometric Measure Theory*, Theorem 3.2.11–3.2.12 (the coarea formula).
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
+  §3.4.2–3.4.3 (the coarea formula for Lipschitz maps, proved via the perturbation
+  $`f x + \varepsilon z`).
+* H. Federer, _Geometric Measure Theory_, Theorem 3.2.11–3.2.12 (the coarea formula).
 -/
 
 public section
@@ -110,12 +132,12 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- The perturbation slab `K × ball 0 1` inside `WithLp 2 (E × F)`. -/
+/-- The perturbation slab {lean}`K × ball 0 1` inside {lean}`WithLp 2 (E × F)`. -/
 private def coareaPerturbSlab (F : Type*) [PseudoMetricSpace F] [Zero F] {E : Type*} (K : Set E) :
     Set (WithLp 2 (E × F)) :=
   {w | w.fst ∈ K ∧ w.snd ∈ ball (0 : F) 1}
 
-/-- When `K` is compact, the perturbation slab `K × ball 0 1` is Borel measurable. -/
+/-- When {lean}`K` is compact, the perturbation slab {lean}`K × ball 0 1` is Borel measurable. -/
 private theorem measurableSet_coareaPerturbSlab {E F : Type*} [TopologicalSpace E] [T2Space E]
     [MeasurableSpace E] [BorelSpace E] [PseudoMetricSpace F] [Zero F] [MeasurableSpace F]
     [OpensMeasurableSpace F] {K : Set E} (hK : IsCompact K) :
@@ -125,7 +147,8 @@ private theorem measurableSet_coareaPerturbSlab {E F : Type*} [TopologicalSpace 
     (isOpen_ball.measurableSet.preimage
       (measurable_snd.comp (WithLp.measurable_ofLp 2 (E × F))))
 
-/-- When `K` is compact, the perturbation slab `K × ball 0 1` has finite Lebesgue measure. -/
+/-- When {lean}`K` is compact, the perturbation slab {lean}`K × ball 0 1` has finite Lebesgue
+measure. -/
 private theorem volume_coareaPerturbSlab_ne_top (F : Type*) {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
@@ -135,8 +158,9 @@ private theorem volume_coareaPerturbSlab_ne_top (F : Type*) {E : Type*} [NormedA
     (hK.isBounded.prod (isBounded_ball (x := (0 : F)) (r := 1)))).subset
     fun w hw ↦ ⟨WithLp.ofLp w, hw, rfl⟩).measure_lt_top.ne
 
-/-- Intersecting a `(w ↦ f w.fst + ε • w.snd)`-fibre of `coareaPerturbSlab F K` with the slice
-`WithLp.snd ⁻¹' {z}` (`z ∈ ball 0 1`) gives the slice embedding of `K ∩ f ⁻¹' {y - ε • z}`. -/
+/-- Intersecting a {lean}`(fun w : WithLp 2 (E × F) ↦ f w.fst + ε • w.snd)`-fibre of
+{lean}`coareaPerturbSlab F K` with the slice {lean}`WithLp.snd ⁻¹' {z}` ({lean}`z ∈ ball 0 1`) gives
+the slice embedding of {lean}`K ∩ f ⁻¹' {y - ε • z}`. -/
 private theorem coareaPerturbSlab_inter_preimage_inter_snd_preimage {E F : Type*}
     [NormedAddCommGroup F] [SMul ℝ F] (f : E → F) (K : Set E) (ε : ℝ) (y : F) {z : F}
     (hz : z ∈ ball (0 : F) 1) :
@@ -151,8 +175,8 @@ private theorem coareaPerturbSlab_inter_preimage_inter_snd_preimage {E F : Type*
   · rintro ⟨x, ⟨hxK, hfx⟩, rfl⟩
     simp [hxK, hz, hfx]
 
-/-- The linear model `(v, u) ↦ A v + ε • u` on `WithLp 2 (E × F)` of the derivative of
-`(x, z) ↦ f x + ε • z`. -/
+/-- The linear model $`(v, u) \mapsto A v + \varepsilon \cdot u` on {lean}`WithLp 2 (E × F)` of the
+derivative of $`(x, z) \mapsto f x + \varepsilon \cdot z`. -/
 private noncomputable def coareaPerturbDeriv {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (ε : ℝ)
     (A : E →L[ℝ] F) : WithLp 2 (E × F) →L[ℝ] F :=
@@ -164,8 +188,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {f : E → F} {s : Set E}
 
 omit [FiniteDimensional ℝ E] in
-/-- Slicing a `(w ↦ f w.fst + ε • w.snd)`-fibre of `coareaPerturbSlab F K` along `WithLp.snd`
-bounds `∫⁻ z in ball 0 1, μH[dim E - dim F] (K ∩ f ⁻¹' {y - ε • z})` via Eilenberg's inequality. -/
+/-- Slicing a {lean}`(fun w : WithLp 2 (E × F) ↦ f w.fst + ε • w.snd)`-fibre of
+{lean}`coareaPerturbSlab F K` along {name}`WithLp.snd` bounds
+$`\int^{-}_{\operatorname{ball}(0, 1)} \mu\mathrm{H}[\dim E - \dim F](K \cap f^{-1}\{y - \varepsilon \cdot z\}) \, dz`
+via Eilenberg's inequality. -/
 private theorem setLIntegral_ball_hausdorffMeasure_inter_preimage_le
     (f : E → F) (K : Set E) (hdim : finrank ℝ F ≤ finrank ℝ E) (ε : ℝ) (y : F) :
     ∫⁻ z in ball (0 : F) 1,
@@ -196,10 +222,12 @@ private theorem setLIntegral_ball_hausdorffMeasure_inter_preimage_le
           (coareaPerturbSlab F K ∩ (fun w ↦ f w.fst + ε • w.snd) ⁻¹' {y}) := by
         simp [hdim_add]
 
-/-- Slicing `coareaPerturbSlab F K` by `p ε (x, z) = f x + ε • z` (`ε ≠ 0`) and then by
-`w ↦ w.snd` bounds `c * (volume (ball 0 1) * ∫⁻ u, μH[dim E - dim F] (K ∩ f ⁻¹' {u}))` above by
-`volume (ball 0 1)` times
-`∫⁻ w in coareaPerturbSlab F K, (coareaPerturbDeriv ε (fderiv ℝ f w.fst))†.normDet`. -/
+/-- Slicing {lean}`coareaPerturbSlab F K` by $`p \varepsilon (x, z) = f x + \varepsilon \cdot z`
+($`\varepsilon \ne 0`) and then by {lean}`fun w : WithLp 2 (E × F) ↦ w.snd` bounds
+$`c \cdot (\operatorname{volume}(\operatorname{ball}(0, 1)) \cdot \int^{-} \mu\mathrm{H}[\dim E - \dim F](K \cap f^{-1}\{u\}) \, du)`
+above by $`\operatorname{volume}(\operatorname{ball}(0, 1))` times
+$`\int^{-}_{\operatorname{coareaPerturbSlab}(F, K)} \operatorname{normDet}(\operatorname{coareaPerturbDeriv}(\varepsilon, \operatorname{fderiv}(\mathbb{R}, f, x))^\dagger) \, d(x, z)`.
+-/
 private theorem mul_lintegral_hausdorffMeasure_le_setLIntegral_coareaPerturbDeriv
     {K : Set E} (hK : IsCompact K) (hdim : finrank ℝ F ≤ finrank ℝ E)
     (hd : ∀ x ∈ K, DifferentiableAt ℝ f x) {ε : ℝ} (hε : ε ≠ 0) :
@@ -253,9 +281,11 @@ private theorem mul_lintegral_hausdorffMeasure_le_setLIntegral_coareaPerturbDeri
           ENNReal.ofReal (coareaPerturbDeriv ε (fderiv ℝ f w.fst)).adjoint.normDet := by
         rw [hco]
 
-/-- As `ε → 0`, dominated convergence sends
-`∫⁻ w in coareaPerturbSlab F K, (coareaPerturbDeriv ε (fderiv ℝ f w.fst))†.normDet` to `0` whenever
-`K` is compact, `‖fderiv ℝ f‖ ≤ R` on `K`, and `(fderiv ℝ f x)†.normDet = 0` on `K`. -/
+/-- As $`\varepsilon \to 0`, dominated convergence sends
+$`\int^{-}_{\operatorname{coareaPerturbSlab}(F, K)} \operatorname{normDet}(\operatorname{coareaPerturbDeriv}(\varepsilon, \operatorname{fderiv}(\mathbb{R}, f, x))^\dagger) \, d(x, z)`
+to $`0` whenever {lean}`K` is compact, $`\|\operatorname{fderiv}(\mathbb{R}, f)\| \le R` on
+{lean}`K`, and $`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) = 0` on
+{lean}`K`. -/
 private theorem tendsto_setLIntegral_coareaPerturbDeriv_nhds_zero
     {K : Set E} (hK : IsCompact K) (R : ℝ)
     (h0 : ∀ x ∈ K, (fderiv ℝ f x).adjoint.normDet = 0)
@@ -302,9 +332,9 @@ private theorem tendsto_setLIntegral_coareaPerturbDeriv_nhds_zero
     rw [ContinuousLinearMap.normDet_adjoint_eq_zero_iff.2 hns, ENNReal.ofReal_zero]
   rwa [hzero] at hlim
 
-/-- Critical-rank fibre nullity on a compact set `K` where `fderiv ℝ f` is bounded and
-`dim F ≤ dim E`, proved by combining the slicing lower bound on `coareaPerturbSlab F K` with
-dominated convergence as `ε → 0`. -/
+/-- Critical-rank fibre nullity on a compact set {lean}`K` where {lean}`fderiv ℝ f` is bounded and
+$`\dim F \le \dim E`, proved by combining the slicing lower bound on {lean}`coareaPerturbSlab F K`
+with dominated convergence as $`\varepsilon \to 0`. -/
 private theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_isCompact
     {K : Set E} (hK : IsCompact K) (R : ℝ) (hdim : finrank ℝ F ≤ finrank ℝ E)
     (hd : ∀ x ∈ K, DifferentiableAt ℝ f x)
@@ -344,11 +374,13 @@ private theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_isCompact
   filter_upwards [(lintegral_eq_zero_iff hϕm).1 hint0] with y hy
   exact euclideanHausdorffMeasure_eq_zero_iff.2 hy
 
-/-- **Critical-rank points have almost everywhere null fibres.** Let `E` and `F` be
-finite-dimensional real inner product spaces. If `f : E → F` is differentiable at every point of `s`
-and its coarea Jacobian `(fderiv ℝ f x)†.normDet` vanishes on `s`, then almost every fibre
-`s ∩ f ⁻¹' {y}` is null for `μHE[dim E - dim F]`. Neither measurability of `s`, nor a Lipschitz
-hypothesis, nor `dim F ≤ dim E` is required. -/
+/-- *Critical-rank points have almost everywhere null fibres.* Let {lean}`E` and {lean}`F` be
+finite-dimensional real inner product spaces. If $`f : E \to F` is differentiable at every point of
+{lean}`s` and its coarea Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` vanishes on {lean}`s`,
+then almost every fibre {forward_lean}`s ∩ f ⁻¹' {y}` is null for
+$`\mu\mathrm{HE}[\dim E - \dim F]`. Neither measurability of {lean}`s`, nor a Lipschitz hypothesis,
+nor $`\dim F \le \dim E` is required. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_normDet_adjoint_fderiv_eq_zero
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (h0 : ∀ x ∈ s, (fderiv ℝ f x).adjoint.normDet = 0) :
@@ -390,8 +422,8 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_normDet_adjoint_f
   exact measure_mono_null ((inter_subset_inter_left _ hsP).trans_eq (iUnion_inter _ _))
     (measure_iUnion_null hy)
 
-/-- If `f` is differentiable at every point of `s` with nonsurjective derivative, then almost every
-fibre `s ∩ f ⁻¹' {y}` is null for `μHE[dim E - dim F]`. -/
+/-- If {lean}`f` is differentiable at every point of {lean}`s` with nonsurjective derivative, then
+almost every fibre {forward_lean}`s ∩ f ⁻¹' {y}` is null for $`\mu\mathrm{HE}[\dim E - \dim F]`. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_not_surjective_fderiv
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hns : ∀ x ∈ s, ¬Surjective (fderiv ℝ f x)) :
@@ -414,8 +446,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
   {U s : Set E} {f : E → F}
 
-/-- On an open set `U` where `f` is locally Lipschitz, the points of `U` outside the regular coarea
-locus have null `(dim E - dim F)`-dimensional fibre measure for almost every `y : F`. -/
+/-- On an open set {lean}`U` where {lean}`f` is locally Lipschitz, the points of {lean}`U` outside
+the regular coarea locus have null $`(\dim E - \dim F)`-dimensional fibre measure for almost every
+$`y : F`. -/
 theorem ae_euclideanHausdorffMeasure_sdiff_setOf_regular_inter_preimage_eq_zero
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F]
@@ -440,10 +473,11 @@ theorem ae_euclideanHausdorffMeasure_sdiff_setOf_regular_inter_preimage_eq_zero
   · exact Or.inr ⟨⟨hxU, hd, fun hs ↦ hxG ⟨hd, hs⟩⟩, hxy⟩
   · exact Or.inl ⟨⟨hxU, hd⟩, hxy⟩
 
-/-- **Coarea Sard lemma for locally Lipschitz maps on open sets.** On an open set `U` where `f` is
-locally Lipschitz, the points of `U` where the coarea Jacobian `(fderiv ℝ f x)†.normDet` vanishes
-(including points where `f` is not differentiable) meet almost every fibre in a
-`μHE[dim E - dim F]`-null set. -/
+/-- *Coarea Sard lemma for locally Lipschitz maps on open sets.* On an open set {lean}`U` where
+{lean}`f` is locally Lipschitz, the points of {lean}`U` where the coarea Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` vanishes (including
+points where {lean}`f` is not differentiable) meet almost every fibre in a
+$`\mu\mathrm{HE}[\dim E - \dim F]`-null set. -/
 theorem
     ae_euclideanHausdorffMeasure_inter_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) :
@@ -455,9 +489,11 @@ theorem
   exact fun x ⟨⟨hxU, hx0⟩, hxy⟩ ↦
     ⟨⟨hxU, fun hreg ↦ (ContinuousLinearMap.normDet_adjoint_ne_zero_iff.2 hreg.2) hx0⟩, hxy⟩
 
-/-- For `s ⊆ U` with `U` open and `f` locally Lipschitz on `U`, restricting
-`μHE[dim E - dim F]` to the fibre `s ∩ f ⁻¹' {y}` agrees for almost every `y : F` with restricting
-to its regular part `(s ∩ {x | DifferentiableAt ℝ f x ∧ Surjective (fderiv ℝ f x)}) ∩ f ⁻¹' {y}`. -/
+/-- For $`s \subseteq U` with {lean}`U` open and {lean}`f` locally Lipschitz on {lean}`U`,
+restricting $`\mu\mathrm{HE}[\dim E - \dim F]` to the fibre {forward_lean}`s ∩ f ⁻¹' {y}` agrees for
+almost every $`y : F` with restricting to its regular part
+$`(s \cap \{x \mid \operatorname{DifferentiableAt}(\mathbb{R}, f, x) \land \operatorname{Surjective}(\operatorname{fderiv}(\mathbb{R}, f, x))\}) \cap f^{-1}\{y\}`.
+-/
 theorem ae_restrict_inter_setOf_regular_preimage_eq
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F].restrict (s ∩ f ⁻¹' {y}) =
@@ -471,8 +507,9 @@ theorem ae_restrict_inter_setOf_regular_preimage_eq
   refine measure_mono_null (fun x ⟨⟨hxs, hxy⟩, hx⟩ ↦ ?_) hy
   exact ⟨⟨hsU hxs, fun hxG ↦ hx ⟨⟨hxs, hxG⟩, hxy⟩⟩, hxy⟩
 
-/-- For `s ⊆ U` with `U` open and `f` locally Lipschitz on `U`, the fibre integral of `w` over
-`s ∩ f ⁻¹' {y}` agrees for almost every `y : F` with that over its regular part. -/
+/-- For $`s \subseteq U` with {lean}`U` open and {lean}`f` locally Lipschitz on {lean}`U`, the fibre
+integral of {lean}`w` over {forward_lean}`s ∩ f ⁻¹' {y}` agrees for almost every $`y : F` with that
+over its regular part. -/
 private theorem ae_setLIntegral_fiber_eq_inter_setOf_regular
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (w : E → ℝ≥0∞) :
     (fun y : F ↦ ∫⁻ x in s ∩ f ⁻¹' {y}, w x ∂μHE[finrank ℝ E - finrank ℝ F]) =ᵐ[volume]
@@ -483,8 +520,10 @@ private theorem ae_setLIntegral_fiber_eq_inter_setOf_regular
     congrArg (fun μ ↦ ∫⁻ x, w x ∂μ) hy
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- On the non-regular part `s \ G` of a subset `s ⊆ U` of an open set `U` where `f` is locally
-Lipschitz, the coarea Jacobian `(fderiv ℝ f x)†.normDet` vanishes almost everywhere. -/
+/-- On the non-regular part $`s \setminus G` of a subset $`s \subseteq U` of an open set {lean}`U`
+where {lean}`f` is locally Lipschitz, the coarea Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` vanishes almost
+everywhere. -/
 theorem ae_restrict_sdiff_setOf_regular_normDet_adjoint_fderiv_eq_zero
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) :
     ∀ᵐ x ∂volume.restrict (s \ {x | DifferentiableAt ℝ f x ∧ Surjective (fderiv ℝ f x)}),
@@ -507,9 +546,9 @@ private theorem ae_restrict_sdiff_setOf_regular_ofReal_normDet_adjoint_fderiv_mu
     simp [hx]
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- On a Lebesgue-measurable set where `fderiv ℝ f` is surjective, almost-everywhere measurability
-of `x ↦ ENNReal.ofReal (fderiv ℝ f x)†.normDet * w x` implies almost-everywhere measurability of
-`w`. -/
+/-- On a Lebesgue-measurable set where {lean}`fderiv ℝ f` is surjective, almost-everywhere
+measurability of {lean}`fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x` implies
+almost-everywhere measurability of {lean}`w`. -/
 private theorem aemeasurable_of_aemeasurable_normDet_adjoint_fderiv_mul
     (hs : NullMeasurableSet s volume) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) {w : E → ℝ≥0∞}
     (hw : AEMeasurable (fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x)
@@ -522,9 +561,9 @@ private theorem aemeasurable_of_aemeasurable_normDet_adjoint_fderiv_mul
     ENNReal.ofReal_ne_top
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- On a Lebesgue-measurable set `s`, almost-everywhere measurability of
-`x ↦ ENNReal.ofReal (fderiv ℝ f x)†.normDet * w x` implies almost-everywhere measurability of `w`
-on the regular part of `s`. -/
+/-- On a Lebesgue-measurable set {lean}`s`, almost-everywhere measurability of
+{lean}`fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x` implies almost-everywhere
+measurability of {lean}`w` on the regular part of {lean}`s`. -/
 private theorem aemeasurable_restrict_inter_setOf_regular_of_aemeasurable_mul
     (hs : NullMeasurableSet s volume) {w : E → ℝ≥0∞}
     (hw : AEMeasurable (fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x)
@@ -535,10 +574,11 @@ private theorem aemeasurable_restrict_inter_setOf_regular_of_aemeasurable_mul
     (hs.inter (measurableSet_setOf_differentiableAt_surjective_fderiv f).nullMeasurableSet)
     (fun _ hx ↦ hx.2.2) (hw.mono_measure (Measure.restrict_mono inter_subset_left le_rfl))
 
-/-- **Weighted `ℝ≥0∞` coarea formula for locally Lipschitz maps on open sets (product-measurability
-form).** Only `volume.restrict s`-almost-everywhere measurability of the product
-`x ↦ ENNReal.ofReal (fderiv ℝ f x)†.normDet * w x` is needed: `w` need not be measurable on the
-critical set where `(fderiv ℝ f x)†.normDet = 0`. -/
+/-- *Weighted $`\mathbb{R}\ge0\infty` coarea formula for locally Lipschitz maps on open sets
+(product-measurability form).* Only {lean}`volume.restrict s`-almost-everywhere measurability of the
+product {lean}`fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x` is needed: {lean}`w`
+need not be measurable on the critical set where
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) = 0`. -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber_of_aemeasurable_mul
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
     {w : E → ℝ≥0∞}
@@ -558,10 +598,11 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber_of_
     (hs.inter hGm.nullMeasurableSet) (fun _ hx ↦ hx.2.1) (fun _ hx ↦ hx.2.2)
     (aemeasurable_restrict_inter_setOf_regular_of_aemeasurable_mul hs hw)
 
-/-- **Weighted `ℝ≥0∞` coarea formula for locally Lipschitz maps on open sets.** If `f` is locally
-Lipschitz on an open set `U` containing a Lebesgue-measurable set `s` and `w : E → ℝ≥0∞` is
-`volume.restrict s`-almost everywhere measurable, then the Jacobian-weighted integral of `w` over
-`s` equals its iterated fibre integral with respect to normalized Hausdorff measure. -/
+/-- *Weighted $`\mathbb{R}\ge0\infty` coarea formula for locally Lipschitz maps on open sets.* If
+{lean}`f` is locally Lipschitz on an open set {lean}`U` containing a Lebesgue-measurable set
+{lean}`s` and $`w : E \to \mathbb{R}\ge0\infty` is {lean}`volume.restrict s`-almost everywhere
+measurable, then the Jacobian-weighted integral of {lean}`w` over {lean}`s` equals its iterated
+fibre integral with respect to normalized Hausdorff measure. -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
     {w : E → ℝ≥0∞} (hw : AEMeasurable w (volume.restrict s)) :
@@ -570,10 +611,11 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
   hf.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber_of_aemeasurable_mul
     hU hsU hs ((measurable_ofReal_normDet_adjoint_fderiv f).aemeasurable.restrict.mul hw)
 
-/-- **The coarea formula for locally Lipschitz maps on open sets.** If `f : E → F` is locally
-Lipschitz on an open set `U` containing a Lebesgue-measurable set `s`, then the integral over `F` of
-the `(dim E - dim F)`-dimensional Euclidean Hausdorff measures of `s ∩ f ⁻¹' {y}` equals the
-integral over `s` of the coarea Jacobian `(fderiv ℝ f x)†.normDet`. -/
+/-- *The coarea formula for locally Lipschitz maps on open sets.* If $`f : E \to F` is locally
+Lipschitz on an open set {lean}`U` containing a Lebesgue-measurable set {lean}`s`, then the integral
+over {lean}`F` of the $`(\dim E - \dim F)`-dimensional Euclidean Hausdorff measures of
+{forward_lean}`s ∩ f ⁻¹' {y}` equals the integral over {lean}`s` of the coarea Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)`. -/
 theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s) :
     ∫⁻ y : F, μHE[finrank ℝ E - finrank ℝ F] (s ∩ f ⁻¹' {y}) =
@@ -581,13 +623,17 @@ theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_
   simpa using (hf.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber hU hsU hs
     (aemeasurable_const (b := (1 : ℝ≥0∞)))).symm
 
-/-- **Measure-disintegration form of the coarea formula (product-measurability form)** for a locally
-Lipschitz map on an open set `U ⊇ s` (adapting
-`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
-`Mathlib.MeasureTheory.Function.Jacobian` via the regular-locus disintegration): pushing forward
-`(volume.restrict s).withDensity (ENNReal.ofReal (J f ·) * w ·)` along `f` produces `volume`
-weighted by `y ↦ ∫⁻ x in s ∩ f ⁻¹' {y}, w x ∂μHE[dim E - dim F]`, assuming only almost-everywhere
-measurability of the product `x ↦ ENNReal.ofReal (J f x) * w x` on `s`. -/
+/-- *Measure-disintegration form of the coarea formula (product-measurability form)* for a locally
+Lipschitz map on an open set $`U \supseteq s` (adapting
+{name}`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
+{module}`Mathlib.MeasureTheory.Function.Jacobian` via the regular-locus disintegration): pushing
+forward
+$`(\operatorname{volume}|_{s}).\operatorname{withDensity}(x \mapsto \operatorname{ofReal}(J(f)(x)) \cdot w(x))`
+along {lean}`f` produces {name}`volume` weighted by
+$`y \mapsto \int^{-}_{s \cap f^{-1}\{y\}} w(x) \, d\mu\mathrm{HE}[\dim E - \dim F](x)`, assuming
+only almost-everywhere measurability of the product
+$`x \mapsto \operatorname{ofReal}(J(f)(x)) \cdot w(x)` on {lean}`s`.
+-/
 theorem
     map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber_of_aemeasurable_mul
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
@@ -611,9 +657,11 @@ theorem
     (hs.inter hGm.nullMeasurableSet) (fun _ hx ↦ hx.2.1) (fun _ hx ↦ hx.2.2)
     (aemeasurable_restrict_inter_setOf_regular_of_aemeasurable_mul hs hw)
 
-/-- **Measure-disintegration form of the coarea formula** for a locally Lipschitz map on an open
-set `U ⊇ s`: pushing forward `(volume.restrict s).withDensity (ENNReal.ofReal (J f ·) * w ·)` along
-`f` produces `volume` weighted by `y ↦ ∫⁻ x in s ∩ f ⁻¹' {y}, w x ∂μHE[dim E - dim F]`. -/
+/-- *Measure-disintegration form of the coarea formula* for a locally Lipschitz map on an open set
+$`U \supseteq s`: pushing forward
+$`(\operatorname{volume}|_{s}).\operatorname{withDensity}(x \mapsto \operatorname{ofReal}(J(f)(x)) \cdot w(x))`
+along {lean}`f` produces {name}`volume` weighted by
+$`y \mapsto \int^{-}_{s \cap f^{-1}\{y\}} w(x) \, d\mu\mathrm{HE}[\dim E - \dim F](x)`. -/
 theorem map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
     {w : E → ℝ≥0∞} (hw : AEMeasurable w (volume.restrict s)) :
@@ -625,9 +673,11 @@ theorem map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_f
   map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber_of_aemeasurable_mul
     hf hU hsU hs ((measurable_ofReal_normDet_adjoint_fderiv f).aemeasurable.restrict.mul hw)
 
-/-- **Radon-Nikodym form of the coarea formula** for a locally Lipschitz map on an open set `U ⊇ s`:
-the pushforward of `(volume.restrict s).withDensity (ENNReal.ofReal (J f ·))` under `f` has density
-`y ↦ μHE[dim E - dim F] (s ∩ f ⁻¹' {y})` with respect to Lebesgue measure on `F`. -/
+/-- *Radon-Nikodym form of the coarea formula* for a locally Lipschitz map on an open set
+$`U \supseteq s`: the pushforward of
+$`(\operatorname{volume}|_{s}).\operatorname{withDensity}(x \mapsto \operatorname{ofReal}(J(f)(x)))`
+under {lean}`f` has density $`y \mapsto \mu\mathrm{HE}[\dim E - \dim F](s \cap f^{-1}\{y\})` with
+respect to Lebesgue measure on {lean}`F`. -/
 theorem
     map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s) :
@@ -637,9 +687,9 @@ theorem
   simpa using hf.map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber
     hU hsU hs (aemeasurable_const (b := (1 : ℝ≥0∞)))
 
-/-- If `f` is locally Lipschitz on an open neighbourhood `U` of a Lebesgue-measurable set `s` and
-the coarea Jacobian is integrable on `s`, then almost every fibre `s ∩ f ⁻¹' {y}` has finite
-`μHE[dim E - dim F]`-measure. -/
+/-- If {lean}`f` is locally Lipschitz on an open neighbourhood {lean}`U` of a Lebesgue-measurable
+set {lean}`s` and the coarea Jacobian is integrable on {lean}`s`, then almost every fibre
+{forward_lean}`s ∩ f ⁻¹' {y}` has finite $`\mu\mathrm{HE}[\dim E - \dim F]`-measure. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -651,9 +701,10 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn
     hU hsU hs]
   exact hint.lintegral_lt_top.ne
 
-/-- If `f` is locally Lipschitz on an open neighbourhood `U` of a Lebesgue-measurable set `s` and
-the coarea Jacobian is integrable on `s`, then the real-valued fibre measure
-`y ↦ μHE[dim E - dim F].real (s ∩ f ⁻¹' {y})` is integrable on `F`. -/
+/-- If {lean}`f` is locally Lipschitz on an open neighbourhood {lean}`U` of a Lebesgue-measurable
+set {lean}`s` and the coarea Jacobian is integrable on {lean}`s`, then the real-valued fibre measure
+$`y \mapsto \operatorname{toReal}(\mu\mathrm{HE}[\dim E - \dim F](s \cap f^{-1}\{y\}))` is
+integrable on {lean}`F`. -/
 theorem integrable_euclideanHausdorffMeasure_real_inter_preimage
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -666,9 +717,10 @@ theorem integrable_euclideanHausdorffMeasure_real_inter_preimage
     exact hint.lintegral_lt_top.ne
   exact integrable_toReal_of_lintegral_ne_top hm hne
 
-/-- **The real-valued coarea formula for locally Lipschitz maps on open sets.** When the coarea
-Jacobian `(fderiv ℝ f x)†.normDet` is integrable on `s`, the Bochner integral of the real-valued
-fibre measure equals the Bochner integral of the coarea Jacobian over `s`. -/
+/-- *The real-valued coarea formula for locally Lipschitz maps on open sets.* When the coarea
+Jacobian $`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` is integrable on
+{lean}`s`, the Bochner integral of the real-valued fibre measure equals the Bochner integral of the
+coarea Jacobian over {lean}`s`. -/
 theorem integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv
     (hf : LocallyLipschitzOn U f) (hU : IsOpen U) (hsU : s ⊆ U) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -692,8 +744,9 @@ end LocallyLipschitzOn
 
 namespace LipschitzOnWith
 
-/-- If `f` is `K`-Lipschitz on a neighbourhood `U ∈ 𝓝 x`, then its coarea Jacobian at `x` is
-bounded by `K ^ dim F`. The domain need only be complete, not finite-dimensional. -/
+/-- If {lean}`f` is {lean}`K`-Lipschitz on a neighbourhood {lean}`U ∈ 𝓝 x`, then its coarea Jacobian
+at {lean}`x` is bounded by $`K^{\dim F}`. The domain need only be complete, not finite-dimensional.
+-/
 theorem normDet_adjoint_fderiv_le {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] {K : ℝ≥0} {f : E → F} {U : Set E} {x : E}
@@ -702,9 +755,10 @@ theorem normDet_adjoint_fderiv_le {E F : Type*} [NormedAddCommGroup E]
   (fderiv ℝ f x).normDet_adjoint_le_norm_pow.trans
     (pow_le_pow_left₀ (norm_nonneg _) (norm_fderiv_le_of_lipschitzOn ℝ hU hf) _)
 
-/-- If `f` is `K`-Lipschitz on an open set `U` containing a finite-measure set `s`, then the coarea
-Jacobian `x ↦ (fderiv ℝ f x)†.normDet` is integrable on `s`. Neither measurability of `s` nor
-`dim F ≤ dim E` is required. -/
+/-- If {lean}`f` is {lean}`K`-Lipschitz on an open set {lean}`U` containing a finite-measure set
+{lean}`s`, then the coarea Jacobian
+$`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` is integrable
+on {lean}`s`. Neither measurability of {lean}`s` nor $`\dim F \le \dim E` is required. -/
 theorem integrableOn_normDet_adjoint_fderiv {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
@@ -747,7 +801,8 @@ theorem integrableOn_normDet_adjoint_fderiv {E F : Type*} [NormedAddCommGroup E]
       (ENNReal.mul_lt_top measure_ball_lt_top (ENNReal.pow_ne_top ENNReal.coe_ne_top).lt_top) htH
   exact ht_int.mono_set (subset_inter (subset_toMeasurable volume s) hsU)
 
-/-- Weighted `ℝ≥0∞` coarea formula for a `K`-Lipschitz map on an open set `U ⊇ s`. -/
+/-- Weighted $`\mathbb{R}\ge0\infty` coarea formula for a {lean}`K`-Lipschitz map on an open set
+$`U \supseteq s`. -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E]
@@ -763,8 +818,9 @@ end LipschitzOnWith
 
 namespace LocallyLipschitzOn
 
-/-- On a compact subset `s` of an open set `U` where `f` is locally Lipschitz, the coarea Jacobian
-`x ↦ (fderiv ℝ f x)†.normDet` is integrable on `s`. -/
+/-- On a compact subset {lean}`s` of an open set {lean}`U` where {lean}`f` is locally Lipschitz, the
+coarea Jacobian $`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)`
+is integrable on {lean}`s`. -/
 theorem integrableOn_normDet_adjoint_fderiv_of_isCompact {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
@@ -795,8 +851,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
   {s : Set E} {f : E → F}
 
-/-- For a locally Lipschitz map `f : E → F`, the complement of the regular coarea locus has null
-`(dim E - dim F)`-dimensional fibre measure for almost every `y : F`. -/
+/-- For a locally Lipschitz map $`f : E \to F`, the complement of the regular coarea locus has null
+$`(\dim E - \dim F)`-dimensional fibre measure for almost every $`y : F`. -/
 theorem ae_euclideanHausdorffMeasure_compl_setOf_regular_inter_preimage_eq_zero
     (hf : LocallyLipschitz f) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F]
@@ -805,9 +861,10 @@ theorem ae_euclideanHausdorffMeasure_compl_setOf_regular_inter_preimage_eq_zero
   simpa only [compl_eq_univ_sdiff] using
     hfU.ae_euclideanHausdorffMeasure_sdiff_setOf_regular_inter_preimage_eq_zero isOpen_univ
 
-/-- **Coarea Sard lemma for locally Lipschitz maps.** The set where the coarea Jacobian
-`(fderiv ℝ f x)†.normDet` vanishes (including points where `f` is not differentiable) meets almost
-every fibre in a `μHE[dim E - dim F]`-null set. -/
+/-- *Coarea Sard lemma for locally Lipschitz maps.* The set where the coarea Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` vanishes (including
+points where {lean}`f` is not differentiable) meets almost every fibre in a
+$`\mu\mathrm{HE}[\dim E - \dim F]`-null set. -/
 theorem ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero
     (hf : LocallyLipschitz f) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F]
@@ -817,8 +874,9 @@ theorem ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_
     ae_euclideanHausdorffMeasure_inter_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero
       (hf.locallyLipschitzOn (s := univ)) isOpen_univ
 
-/-- For a locally Lipschitz map `f : E → F` and any set `s`, restricting `μHE[dim E - dim F]` to
-`s ∩ f ⁻¹' {y}` agrees for almost every `y : F` with restricting to its regular part. -/
+/-- For a locally Lipschitz map $`f : E \to F` and any set {lean}`s`, restricting
+$`\mu\mathrm{HE}[\dim E - \dim F]` to {forward_lean}`s ∩ f ⁻¹' {y}` agrees for almost every $`y : F`
+with restricting to its regular part. -/
 theorem ae_restrict_inter_setOf_regular_preimage_eq (hf : LocallyLipschitz f) (s : Set E) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F].restrict (s ∩ f ⁻¹' {y}) =
       μHE[finrank ℝ E - finrank ℝ F].restrict
@@ -826,7 +884,7 @@ theorem ae_restrict_inter_setOf_regular_preimage_eq (hf : LocallyLipschitz f) (s
   (hf.locallyLipschitzOn (s := univ)).ae_restrict_inter_setOf_regular_preimage_eq isOpen_univ
     (subset_univ s)
 
-/-- **The coarea formula for locally Lipschitz maps.** -/
+/-- *The coarea formula for locally Lipschitz maps.* -/
 theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s) :
     ∫⁻ y : F, μHE[finrank ℝ E - finrank ℝ F] (s ∩ f ⁻¹' {y}) =
@@ -835,8 +893,8 @@ theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_
   exact hfU.lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
     isOpen_univ (subset_univ s) hs
 
-/-- **Weighted `ℝ≥0∞` coarea formula for locally Lipschitz maps (product-measurability form)** on a
-Lebesgue-measurable set `s`. -/
+/-- *Weighted $`\mathbb{R}\ge0\infty` coarea formula for locally Lipschitz maps
+(product-measurability form)* on a Lebesgue-measurable set {lean}`s`. -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber_of_aemeasurable_mul
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s) {w : E → ℝ≥0∞}
     (hw : AEMeasurable (fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x)
@@ -847,8 +905,8 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber_of_
   u.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber_of_aemeasurable_mul
     isOpen_univ (subset_univ s) hs hw
 
-/-- **Weighted `ℝ≥0∞` coarea formula for locally Lipschitz maps** on a Lebesgue-measurable set
-`s`. -/
+/-- *Weighted $`\mathbb{R}\ge0\infty` coarea formula for locally Lipschitz maps* on a
+Lebesgue-measurable set {lean}`s`. -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s) {w : E → ℝ≥0∞}
     (hw : AEMeasurable w (volume.restrict s)) :
@@ -858,7 +916,7 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
     |>.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
       isOpen_univ (subset_univ s) hs hw
 
-/-- **Global weighted `ℝ≥0∞` coarea formula for locally Lipschitz maps.** -/
+/-- *Global weighted $`\mathbb{R}\ge0\infty` coarea formula for locally Lipschitz maps.* -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_preimage
     (hf : LocallyLipschitz f) {w : E → ℝ≥0∞} (hw : AEMeasurable w) :
     ∫⁻ x : E, ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x =
@@ -867,7 +925,7 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_preimage
     MeasurableSet.univ.nullMeasurableSet hw.restrict
 
 /-- Measure-disintegration form of the coarea formula (product-measurability form) for a locally
-Lipschitz map on a Lebesgue-measurable set `s`. -/
+Lipschitz map on a Lebesgue-measurable set {lean}`s`. -/
 theorem
     map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber_of_aemeasurable_mul
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s) {w : E → ℝ≥0∞}
@@ -882,7 +940,7 @@ theorem
     isOpen_univ (subset_univ s) hs hw
 
 /-- Measure-disintegration form of the coarea formula for a locally Lipschitz map on a
-Lebesgue-measurable set `s`. -/
+Lebesgue-measurable set {lean}`s`. -/
 theorem map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s) {w : E → ℝ≥0∞}
     (hw : AEMeasurable w (volume.restrict s)) :
@@ -894,7 +952,7 @@ theorem map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_f
     |>.map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber
       isOpen_univ (subset_univ s) hs hw
 
-/-- Radon-Nikodym form of the coarea formula for a locally Lipschitz map on `s`. -/
+/-- Radon-Nikodym form of the coarea formula for a locally Lipschitz map on {lean}`s`. -/
 theorem
     map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s) :
@@ -906,8 +964,9 @@ theorem
     isOpen_univ (subset_univ s) hs
 
 /-- Global Radon-Nikodym form of the coarea formula for a locally Lipschitz map: pushing forward
-`volume.withDensity (ENNReal.ofReal (J f ·))` under `f` yields `volume` weighted by the fibre
-Hausdorff measures `y ↦ μHE[dim E - dim F] (f ⁻¹' {y})`. -/
+$`\operatorname{volume}.\operatorname{withDensity}(x \mapsto \operatorname{ofReal}(J(f)(x)))` under
+{lean}`f` yields {name}`volume` weighted by the fibre Hausdorff measures
+$`y \mapsto \mu\mathrm{HE}[\dim E - \dim F](f^{-1}\{y\})`. -/
 theorem map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_preimage
     (h : LocallyLipschitz f) :
     Measure.map f (volume.withDensity fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet) =
@@ -924,7 +983,7 @@ theorem integrableOn_normDet_adjoint_fderiv_of_isCompact (hf : LocallyLipschitz 
     (subset_univ s) hs
 
 /-- Almost-everywhere fibre finiteness for a locally Lipschitz map when the coarea Jacobian is
-integrable on `s`. -/
+integrable on {lean}`s`. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -934,7 +993,7 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn
     isOpen_univ (subset_univ s) hs hint
 
 /-- Integrability of the real-valued fibre measure for a locally Lipschitz map when the coarea
-Jacobian is integrable on `s`. -/
+Jacobian is integrable on {lean}`s`. -/
 theorem integrable_euclideanHausdorffMeasure_real_inter_preimage
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -942,7 +1001,7 @@ theorem integrable_euclideanHausdorffMeasure_real_inter_preimage
   (hf.locallyLipschitzOn (s := univ)).integrable_euclideanHausdorffMeasure_real_inter_preimage
     isOpen_univ (subset_univ s) hs hint
 
-/-- **The real-valued coarea formula for locally Lipschitz maps.** -/
+/-- *The real-valued coarea formula for locally Lipschitz maps.* -/
 theorem integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv
     (hf : LocallyLipschitz f) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -965,17 +1024,18 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
   {s : Set E} {f : E → F} {K : ℝ≥0}
 
-/-- For a Lipschitz map `f : E → F`, the complement of its regular coarea locus has null
-`(dim E - dim F)`-dimensional fibre measure for almost every `y : F`. -/
+/-- For a Lipschitz map $`f : E \to F`, the complement of its regular coarea locus has null
+$`(\dim E - \dim F)`-dimensional fibre measure for almost every $`y : F`. -/
 theorem ae_euclideanHausdorffMeasure_compl_setOf_regular_inter_preimage_eq_zero
     (hf : LipschitzWith K f) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F]
       ({x | DifferentiableAt ℝ f x ∧ Surjective (fderiv ℝ f x)}ᶜ ∩ f ⁻¹' {y}) = 0 :=
   hf.locallyLipschitz.ae_euclideanHausdorffMeasure_compl_setOf_regular_inter_preimage_eq_zero
 
-/-- **Coarea Sard lemma for Lipschitz maps.** The set where the coarea Jacobian
-`(fderiv ℝ f x)†.normDet` vanishes (including points where `f` is not differentiable) meets almost
-every fibre in a `μHE[dim E - dim F]`-null set. -/
+/-- *Coarea Sard lemma for Lipschitz maps.* The set where the coarea Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` vanishes (including
+points where {lean}`f` is not differentiable) meets almost every fibre in a
+$`\mu\mathrm{HE}[\dim E - \dim F]`-null set. -/
 theorem ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero
     (hf : LipschitzWith K f) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F]
@@ -983,16 +1043,18 @@ theorem ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_
   hf.locallyLipschitz
     |>.ae_euclideanHausdorffMeasure_setOf_normDet_adjoint_fderiv_eq_zero_inter_preimage_eq_zero
 
-/-- For a Lipschitz map `f : E → F` and any set `s`, restricting `μHE[dim E - dim F]` to the fibre
-`s ∩ f ⁻¹' {y}` agrees for almost every `y : F` with restricting to its regular part. -/
+/-- For a Lipschitz map $`f : E \to F` and any set {lean}`s`, restricting
+$`\mu\mathrm{HE}[\dim E - \dim F]` to the fibre {forward_lean}`s ∩ f ⁻¹' {y}` agrees for almost
+every $`y : F` with restricting to its regular part. -/
 theorem ae_restrict_inter_setOf_regular_preimage_eq (hf : LipschitzWith K f) (s : Set E) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F].restrict (s ∩ f ⁻¹' {y}) =
       μHE[finrank ℝ E - finrank ℝ F].restrict
         ((s ∩ {x | DifferentiableAt ℝ f x ∧ Surjective (fderiv ℝ f x)}) ∩ f ⁻¹' {y}) :=
   hf.locallyLipschitz.ae_restrict_inter_setOf_regular_preimage_eq s
 
-/-- **The coarea formula for Lipschitz maps** on a Lebesgue-measurable set `s`:
-`∫⁻ y, μHE[dim E - dim F] (s ∩ f ⁻¹' {y}) = ∫⁻ x in s, (fderiv ℝ f x)†.normDet`. -/
+/-- *The coarea formula for Lipschitz maps* on a Lebesgue-measurable set {lean}`s`:
+$`\int^{-} \mu\mathrm{HE}[\dim E - \dim F](s \cap f^{-1}\{y\}) \, dy = \int^{-}_{s} \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \, dx`.
+-/
 theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s) :
     ∫⁻ y : F, μHE[finrank ℝ E - finrank ℝ F] (s ∩ f ⁻¹' {y}) =
@@ -1001,8 +1063,9 @@ theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_
   exact hfL.lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
     hs
 
-/-- **The global coarea formula for Lipschitz maps**:
-`∫⁻ y, μHE[dim E - dim F] (f ⁻¹' {y}) = ∫⁻ x, (fderiv ℝ f x)†.normDet`. -/
+/-- *The global coarea formula for Lipschitz maps*:
+$`\int^{-} \mu\mathrm{HE}[\dim E - \dim F](f^{-1}\{y\}) \, dy = \int^{-} \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \, dx`.
+-/
 theorem lintegral_euclideanHausdorffMeasure_preimage_eq_lintegral_normDet_adjoint_fderiv
     (hf : LipschitzWith K f) :
     ∫⁻ y : F, μHE[finrank ℝ E - finrank ℝ F] (f ⁻¹' {y}) =
@@ -1011,7 +1074,8 @@ theorem lintegral_euclideanHausdorffMeasure_preimage_eq_lintegral_normDet_adjoin
     hf.lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
       MeasurableSet.univ.nullMeasurableSet
 
-/-- **Weighted `ℝ≥0∞` coarea formula for Lipschitz maps** on a Lebesgue-measurable set `s`. -/
+/-- *Weighted $`\mathbb{R}\ge0\infty` coarea formula for Lipschitz maps* on a Lebesgue-measurable
+set {lean}`s`. -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s) {w : E → ℝ≥0∞}
     (hw : AEMeasurable w (volume.restrict s)) :
@@ -1019,14 +1083,14 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
       ∫⁻ y : F, ∫⁻ x in s ∩ f ⁻¹' {y}, w x ∂μHE[finrank ℝ E - finrank ℝ F] :=
   hf.locallyLipschitz.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber hs hw
 
-/-- **Global weighted `ℝ≥0∞` coarea formula for Lipschitz maps.** -/
+/-- *Global weighted $`\mathbb{R}\ge0\infty` coarea formula for Lipschitz maps.* -/
 theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_preimage
     (hf : LipschitzWith K f) {w : E → ℝ≥0∞} (hw : AEMeasurable w) :
     ∫⁻ x : E, ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet * w x =
       ∫⁻ y : F, ∫⁻ x in f ⁻¹' {y}, w x ∂μHE[finrank ℝ E - finrank ℝ F] :=
   hf.locallyLipschitz.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_preimage hw
 
-/-- Radon-Nikodym form of the coarea formula for a Lipschitz map on `s`. -/
+/-- Radon-Nikodym form of the coarea formula for a Lipschitz map on {lean}`s`. -/
 theorem
     map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s) :
@@ -1047,8 +1111,9 @@ theorem map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorff
 
 end Coarea
 
-/-- The coarea Jacobian `(fderiv ℝ f x)†.normDet` of a `K`-Lipschitz map `f : E → F` is everywhere
-at most `K ^ dim F`. The domain need only be complete, not finite-dimensional. -/
+/-- The coarea Jacobian $`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)`
+of a {lean}`K`-Lipschitz map $`f : E \to F` is everywhere at most $`K^{\dim F}`. The domain need
+only be complete, not finite-dimensional. -/
 theorem normDet_adjoint_fderiv_le {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] {K : ℝ≥0} {f : E → F} (hf : LipschitzWith K f) (x : E) :
@@ -1069,7 +1134,7 @@ theorem integrableOn_normDet_adjoint_fderiv (hf : LipschitzWith K f) (hs : volum
   hf.lipschitzOnWith.integrableOn_normDet_adjoint_fderiv isOpen_univ (subset_univ s) hs
 
 /-- Almost-everywhere fibre finiteness for a Lipschitz map when the coarea Jacobian is integrable on
-`s`. -/
+{lean}`s`. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -1077,16 +1142,16 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn
   hf.locallyLipschitz.ae_euclideanHausdorffMeasure_inter_preimage_lt_top_of_integrableOn hs hint
 
 /-- Integrability of the real-valued fibre measure for a Lipschitz map when the coarea Jacobian is
-integrable on `s`. -/
+integrable on {lean}`s`. -/
 theorem integrable_euclideanHausdorffMeasure_real_inter_preimage
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
     Integrable (fun y : F ↦ μHE[finrank ℝ E - finrank ℝ F].real (s ∩ f ⁻¹' {y})) :=
   hf.locallyLipschitz.integrable_euclideanHausdorffMeasure_real_inter_preimage hs hint
 
-/-- **The real-valued coarea formula for Lipschitz maps.** When the coarea Jacobian is integrable on
-`s`, the integral of the real-valued fibre measure equals the integral of `(fderiv ℝ f x)†.normDet`
-over `s`. -/
+/-- *The real-valued coarea formula for Lipschitz maps.* When the coarea Jacobian is integrable on
+{lean}`s`, the integral of the real-valued fibre measure equals the integral of
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` over {lean}`s`. -/
 theorem integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet) s) :
@@ -1096,7 +1161,7 @@ theorem integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normD
     |>.integral_euclideanHausdorffMeasure_real_inter_preimage_eq_integral_normDet_adjoint_fderiv
       hs hint
 
-/-- **The global real-valued coarea formula for Lipschitz maps.** -/
+/-- *The global real-valued coarea formula for Lipschitz maps.* -/
 theorem integral_euclideanHausdorffMeasure_real_preimage_eq_integral_normDet_adjoint_fderiv
     (hf : LipschitzWith K f) (hint : Integrable fun x : E ↦ (fderiv ℝ f x).adjoint.normDet) :
     ∫ y : F, μHE[finrank ℝ E - finrank ℝ F].real (f ⁻¹' {y}) =

@@ -10,42 +10,50 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
 import TauCeti.Analysis.Convex.Function.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de la Vallée Poussin criterion
 
-A function `Φ : ℝ → ℝ` is superlinear when `Φ t / t → ∞` as `t → ∞`. De la Vallée Poussin's
-criterion relates integrability and uniform integrability to integral bounds on `Φ(‖f‖)` for
-such `Φ`. This file proves the two directions used to exclude concentration of mass in
-approximation arguments: the existence of `Φ` for a single integrable function, and uniform
-control on small sets from a uniform bound on `∫ Φ(‖fᵢ‖)`.
+A function $`\Phi : \mathbb{R} \to \mathbb{R}` is superlinear when $`\Phi t / t \to \infty` as
+$`t \to \infty`. De la Vallée Poussin's criterion relates integrability and uniform integrability to
+integral bounds on $`\Phi(\|f\|)` for such $`\Phi`. This file proves the two directions used to
+exclude concentration of mass in approximation arguments: the existence of $`\Phi` for a single
+integrable function, and uniform control on small sets from a uniform bound on
+$`\int \Phi(\|f_i\|)`.
 
-* If `f` is integrable, there is a convex, monotone, superlinear `Φ` with `Φ 0 = 0` and
-  `Φ ∘ ‖f‖` integrable (`MeasureTheory.Integrable.exists_convexOn_superlinear_integrable`).
-  Convexity makes such a bound compatible with Jensen's inequality.
-* If `∫ Φ(‖fᵢ‖) ≤ C < ∞` for all `i` and `Φ` is superlinear, then for every `ε > 0` there is
-  `T` with `∫_s ‖fᵢ‖ ≤ T μ(s) + ε` for all `i` and all sets `s`
-  (`TauCeti.exists_setLIntegral_enorm_le_mul_add`). In particular a family of a.e. strongly
-  measurable functions with such a bound is uniformly integrable in Mathlib's sense
-  (`TauCeti.unifIntegrable_of_lintegral_ofReal_le`).
-* On a finite measure space, the same superlinear bound gives `UniformIntegrable`
-  (`TauCeti.uniformIntegrable_of_lintegral_ofReal_le`) and turns convergence in measure
-  into convergence of Bochner integrals (`TauCeti.tendsto_integral_of_lintegral_ofReal_le`),
-  requiring measurability and the bound only eventually along the filter.
-  The square-integrable specialization uses eventually uniformly bounded integrals of squared norms
-  (`TauCeti.tendsto_integral_of_integral_norm_sq_le`).
+* If $`f` is integrable, there is a convex, monotone, superlinear $`\Phi` with $`\Phi 0 = 0` and
+  $`\Phi \circ \|f\|` integrable
+  ({forward}`MeasureTheory.Integrable.exists_convexOn_superlinear_integrable`). Convexity makes such
+  a bound compatible with Jensen's inequality.
+* If $`\int \Phi(\|f_i\|) \le C < \infty` for all $`i` and $`\Phi` is superlinear, then for every
+  $`\varepsilon > 0` there is $`T` with $`\int_s \|f_i\| \le T \mu(s) + \varepsilon` for all $`i`
+  and all sets $`s` ({forward}`TauCeti.exists_setLIntegral_enorm_le_mul_add`). In particular a
+  family of a.e. strongly measurable functions with such a bound is uniformly integrable in
+  Mathlib's sense ({forward}`TauCeti.unifIntegrable_of_lintegral_ofReal_le`).
+* On a finite measure space, the same superlinear bound gives
+  {name}`MeasureTheory.UniformIntegrable`
+  ({forward}`TauCeti.uniformIntegrable_of_lintegral_ofReal_le`) and turns convergence in measure
+  into convergence of Bochner integrals
+  ({forward}`TauCeti.tendsto_integral_of_lintegral_ofReal_le`), requiring measurability and the
+  bound only eventually along the filter. The square-integrable specialization uses eventually
+  uniformly bounded integrals of squared norms
+  ({forward}`TauCeti.tendsto_integral_of_integral_norm_sq_le`).
 
 ## Implementation notes
 
-The function `Φ` of the first statement is the sum of ramps `∑ₖ max (x - tₖ) 0`, where the
-levels `tₖ ≥ k` are chosen so that `∫ (‖f‖ - tₖ)⁺ ≤ δₖ` for a summable sequence `δₖ`. Each ramp
-is convex and monotone, and the sum is superlinear because ever more ramps are active.
+The function $`\Phi` of the first statement is the sum of ramps $`\sum_k \max(x - t_k, 0)`, where
+the levels $`t_k \ge k` are chosen so that $`\int (\|f\| - t_k)^+ \le \delta_k` for a summable
+sequence $`\delta_k`. Each ramp is convex and monotone, and the sum is superlinear because ever more
+ramps are active.
 
 ## References
 
-* C. de la Vallée Poussin, *Sur l'intégrale de Lebesgue*, Trans. Amer. Math. Soc. **16** (1915),
+* C. de la Vallée Poussin, _Sur l'intégrale de Lebesgue_, Trans. Amer. Math. Soc. *16* (1915),
   435–501.
-* V. I. Bogachev, *Measure Theory*, Vol. I, Springer, 2007, §4.5.
+* V. I. Bogachev, _Measure Theory_, Vol. I, Springer, 2007, §4.5.
 -/
 
 public section
@@ -113,9 +121,9 @@ namespace MeasureTheory.Integrable
 
 open TauCeti
 
-/-- **De la Vallée Poussin's lemma.** Every integrable function `f` remains integrable after
-composing its norm with some convex, monotone function `Φ` with `Φ 0 = 0` that grows
-superlinearly, `Φ t / t → ∞`. -/
+/-- *De la Vallée Poussin's lemma.* Every integrable function {lean}`f` remains integrable after
+composing its norm with some convex, monotone function $`\Phi` with $`\Phi 0 = 0` that grows
+superlinearly, $`\Phi t / t \to \infty`. -/
 theorem exists_convexOn_superlinear_integrable {f : α → F} (hf : Integrable f μ) :
     ∃ Φ : ℝ → ℝ, Φ 0 = 0 ∧ Monotone Φ ∧ ConvexOn ℝ univ Φ ∧
       Tendsto (fun t ↦ Φ t / t) atTop atTop ∧ Integrable (fun a ↦ Φ ‖f a‖) μ := by
@@ -151,8 +159,9 @@ end MeasureTheory.Integrable
 
 namespace TauCeti
 
-/-- A superlinear function eventually dominates every positive multiple of the identity: for
-every `δ > 0` there is `M` with `t ≤ M + δ Φ(t)` for all `t`, after truncating at zero. -/
+/-- A superlinear function eventually dominates every positive multiple of the identity: for every
+$`\delta > 0` there is $`M` with $`t \le M + \delta \Phi(t)` for all $`t`, after truncating at zero.
+-/
 private theorem exists_ofReal_le_add_mul_ofReal {Φ : ℝ → ℝ}
     (hΦ : Tendsto (fun t ↦ Φ t / t) atTop atTop) {δ : ℝ≥0} (hδ : 0 < δ) :
     ∃ M : ℝ≥0, ∀ t : ℝ, ENNReal.ofReal t ≤ M + δ * ENNReal.ofReal (Φ t) := by
@@ -173,9 +182,10 @@ private theorem exists_ofReal_le_add_mul_ofReal {Φ : ℝ → ℝ}
   · calc ENNReal.ofReal t ≤ ENNReal.ofReal N := ENNReal.ofReal_le_ofReal h.le
       _ ≤ _ := le_self_add
 
-/-- **De la Vallée Poussin's criterion, quantitative form.** If `Φ` is superlinear and the
-functions `f i` satisfy the uniform bound `∫ Φ(‖f i‖) ≤ C < ∞`, then for every `ε > 0` there is
-a finite `T` with `∫_s ‖f i‖ ≤ T μ(s) + ε` for every index `i` and every set `s`. -/
+/-- *De la Vallée Poussin's criterion, quantitative form.* If {lean}`Φ` is superlinear and the
+functions $`f(i)` satisfy the uniform bound $`\int \Phi(\|f(i)\|) \le C < \infty`, then for every
+$`\varepsilon > 0` there is a finite $`T` with $`\int_s \|f i\| \le T \mu(s) + \varepsilon` for
+every index $`i` and every set $`s`. -/
 theorem exists_setLIntegral_enorm_le_mul_add {Φ : ℝ → ℝ}
     (hΦ : Tendsto (fun t ↦ Φ t / t) atTop atTop) {f : ι → α → F} {C : ℝ≥0∞} (hC : C ≠ ∞)
     (hf : ∀ i, ∫⁻ a, ENNReal.ofReal (Φ ‖f i a‖) ∂μ ≤ C) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -193,8 +203,8 @@ theorem exists_setLIntegral_enorm_le_mul_add {Φ : ℝ → ℝ}
         exact (setLIntegral_le_lintegral _ _).trans (hf i)
     _ ≤ M * μ s + ε := by gcongr
 
-/-- **De la Vallée Poussin's criterion.** A family of a.e. strongly measurable functions with
-`∫ Φ(‖f i‖) ≤ C < ∞` for a superlinear `Φ` is uniformly integrable. -/
+/-- *De la Vallée Poussin's criterion.* A family of a.e. strongly measurable functions with
+$`\int \Phi(\|f(i)\|) \le C < \infty` for a superlinear {lean}`Φ` is uniformly integrable. -/
 theorem unifIntegrable_of_lintegral_ofReal_le {Φ : ℝ → ℝ}
     (hΦ : Tendsto (fun t ↦ Φ t / t) atTop atTop) {f : ι → α → F}
     (hfm : ∀ i, AEStronglyMeasurable (f i) μ) {C : ℝ≥0∞} (hC : C ≠ ∞)
@@ -213,7 +223,7 @@ theorem unifIntegrable_of_lintegral_ofReal_le {Φ : ℝ → ℝ}
     _ ≤ ε / 2 + ε / 2 := by gcongr
     _ = ε := ENNReal.add_halves ε
 
-/-- **De la Vallée Poussin's criterion on a finite measure space.** A family of a.e.
+/-- *De la Vallée Poussin's criterion on a finite measure space.* A family of a.e.
 strongly measurable functions with uniformly bounded integrals of a superlinear function
 of their norms is uniformly integrable, including a uniform bound on their L¹ norms. -/
 theorem uniformIntegrable_of_lintegral_ofReal_le [IsFiniteMeasure μ] {Φ : ℝ → ℝ}
@@ -267,9 +277,9 @@ theorem tendsto_integral_of_lintegral_ofReal_le [NormedSpace ℝ F] [IsFiniteMea
     (Eventually.of_forall fun k ↦ memLp_one_iff_integrable.mp (hUI'.memLp one_ne_zero k)) hL1)
 
 /-- On a finite measure space, convergence in measure of eventually square-integrable
-(`MemLp · 2 μ`) functions with eventually uniformly bounded integrals of squared norms
-(`∫ x, ‖f i x‖ ^ 2 ∂μ ≤ B`) implies convergence of Bochner integrals. No integrability
-assumption on the limit is needed. -/
+({lean}`(MemLp · 2 μ : (α → F) → Prop)`) functions with eventually uniformly bounded integrals of
+squared norms ($`\int \|f(i)(x)\|^2 \, d\mu(x) \le B`) implies convergence of Bochner integrals. No
+integrability assumption on the limit is needed. -/
 theorem tendsto_integral_of_integral_norm_sq_le [NormedSpace ℝ F] [IsFiniteMeasure μ]
     {f : ι → α → F} {l : Filter ι} {g : α → F}
     (hf : ∀ᶠ i in l, MemLp (f i) 2 μ) {B : ℝ}

@@ -7,19 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability on finite spaces
 
 On a finite space with a finite measure, every almost everywhere strongly measurable function is
-integrable (`MeasureTheory.AEStronglyMeasurable.integrable_of_finite`), and evaluating an almost
-everywhere strongly measurable field of continuous linear maps on an almost everywhere strongly
-measurable vector is integrable (`MeasureTheory.AEStronglyMeasurable.integrable_apply_of_finite`),
-whatever the σ-algebra; for `W = 𝕜` this is the pairing of dual-valued and vector-valued functions.
-Mathlib's `MeasureTheory.Integrable.of_finite` asks for measurable singletons instead, which fails
-for the coarse σ-algebras of a filtration on a finite probability space; here the finiteness of the
-integral comes from `MeasureTheory.HasFiniteIntegral.of_finite` and the measurability is given or
-comes from the pairing.
+integrable ({forward}`MeasureTheory.AEStronglyMeasurable.integrable_of_finite`), and evaluating an
+almost everywhere strongly measurable field of continuous linear maps on an almost everywhere
+strongly measurable vector is integrable
+({forward}`MeasureTheory.AEStronglyMeasurable.integrable_apply_of_finite`), whatever the σ-algebra;
+for $`W = \mathbb{k}` this is the pairing of dual-valued and vector-valued functions. Mathlib's
+{name}`MeasureTheory.Integrable.of_finite` asks for measurable singletons instead, which fails for
+the coarse σ-algebras of a filtration on a finite probability space; here the finiteness of the
+integral comes from {name}`MeasureTheory.HasFiniteIntegral.of_finite` and the measurability is given
+or comes from the pairing.
 -/
 
 public section

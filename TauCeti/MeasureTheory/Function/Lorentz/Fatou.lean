@@ -7,10 +7,12 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lorentz
 
+set_option doc.verso true
+
 /-!
 # Fatou's inequality for weak Lorentz norms
 
-Uniform weak `Lᵖ` bounds pass to an almost everywhere lower limit of extended nonnegative
+Uniform weak $`L^p` bounds pass to an almost everywhere lower limit of extended nonnegative
 functions. In particular, if a maximal function is dominated by the lower limit of maximal
 truncations, their uniform weak bound also bounds the full maximal function.
 -/
@@ -24,9 +26,9 @@ namespace TauCeti
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- **Fatou's inequality for uniformly bounded weak norms.** If `F` is almost everywhere
-dominated by the lower limit of a sequence `f n`, and each `f n` has weak `Lᵖ` norm at most `C`,
-then so does `F`. The functions may take the value infinity. -/
+/-- *Fatou's inequality for uniformly bounded weak norms.* If {lean}`F` is almost everywhere
+dominated by the lower limit of a sequence $`f(n)`, and each $`f(n)` has weak $`L^p` norm at most
+{lean}`C`, then so does {lean}`F`. The functions may take the value infinity. -/
 theorem eLorentzNorm_top_le_of_ae_le_liminf {f : ℕ → α → ℝ≥0∞} {F : α → ℝ≥0∞}
     {r : ℝ} (hr : 0 < r) {C : ℝ≥0∞} (hF : AEMeasurable F μ)
     (hlim : ∀ᵐ x ∂μ, F x ≤ liminf (fun n ↦ f n x) atTop)

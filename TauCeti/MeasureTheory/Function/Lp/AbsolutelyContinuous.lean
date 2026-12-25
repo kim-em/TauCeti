@@ -7,22 +7,26 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.LeftTranslation
 public import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # `L∞` along absolutely continuous measures
 
-Let `ν ≪ μ`. A function essentially bounded for `μ` is essentially bounded for `ν`, with no
-larger essential supremum (`MeasureTheory.MemLp.mono_ac_top`), and functions equal
-`μ`-almost everywhere are equal `ν`-almost everywhere. Taking `ν`-classes of `μ`-classes is
-therefore a well-defined linear map
-`MeasureTheory.Lp.linftyOfAbsolutelyContinuous 𝕜 h : Lp E ∞ μ →L[𝕜] Lp E ∞ ν` of norm at most
-one. At the exponent `∞` this extends Mathlib's `MeasureTheory.Lp.LpToLpOfMeasureLeSMul`, which
-needs `ν ≤ c • μ` for a finite constant `c`, to every absolutely continuous `ν`: `L∞` only sees
-a measure through its null sets.
+Let $`\nu \ll \mu`. A function essentially bounded for $`\mu` is essentially bounded for $`\nu`,
+with no larger essential supremum ({name}`MeasureTheory.MemLp.mono_ac_top`), and functions equal
+$`\mu`-almost everywhere are equal $`\nu`-almost everywhere. Taking $`\nu`-classes of $`\mu`-classes
+is therefore a well-defined linear map
+`MeasureTheory.Lp.linftyOfAbsolutelyContinuous 𝕜 h : Lp E ∞ μ →L[𝕜] Lp E ∞ ν` of norm at most one.
+At the exponent $`\infty` this extends Mathlib's {name}`MeasureTheory.Lp.LpToLpOfMeasureLeSMul`,
+which needs $`\nu \le c \cdot \mu` for a finite constant $`c`, to every absolutely continuous
+$`\nu`: `L∞` only sees a measure through its null sets.
 
-When `μ` and `ν` have the same null sets the maps in both directions are inverse to each other,
-giving the linear isometry equivalence `MeasureTheory.Lp.linftyCongr`. This applies to `μ` and
-`c • μ` for every `c ≠ 0`, and to any two regular left Haar measures on a locally compact group.
+When $`\mu` and $`\nu` have the same null sets the maps in both directions are inverse to each
+other, giving the linear isometry equivalence {forward}`MeasureTheory.Lp.linftyCongr`. This applies
+to $`\mu` and $`c \cdot \mu` for every $`c \ne 0`, and to any two regular left Haar measures on a
+locally compact group.
 
 For real-valued functions the map is monotone and sends the constant class one to the constant
 class one. It sends the class of a bounded continuous function to the class of the same function,
@@ -31,21 +35,22 @@ the properties needed to move invariant means on `L∞` from one measure to anot
 
 ## Main definitions
 
-* `MeasureTheory.Lp.linftyOfAbsolutelyContinuous 𝕜 h`: for `h : ν ≪ μ`, the map
-  `Lp E ∞ μ →L[𝕜] Lp E ∞ ν` sending a `μ`-class to the `ν`-class of the same function.
+* `MeasureTheory.Lp.linftyOfAbsolutelyContinuous 𝕜 h`: for $`h : \nu \ll \mu`, the map
+  `Lp E ∞ μ →L[𝕜] Lp E ∞ ν` sending a $`\mu`-class to the $`\nu`-class of the same function.
 * `MeasureTheory.Lp.linftyCongr 𝕜 hμν hνμ`: for measures with the same null sets, the resulting
   linear isometry equivalence `Lp E ∞ μ ≃ₗᵢ[𝕜] Lp E ∞ ν`.
 
 ## Main results
 
-* `MeasureTheory.Lp.coeFn_linftyOfAbsolutelyContinuous`: the new class is `ν`-almost everywhere
-  the old representative.
-* `MeasureTheory.Lp.norm_linftyOfAbsolutelyContinuous_le`: the map does not increase norms, and
-  `MeasureTheory.Lp.norm_linftyOfAbsolutelyContinuous` preserves them when `μ ≪ ν` as well.
-* `MeasureTheory.Lp.linftyOfAbsolutelyContinuous_linftyOfAbsolutelyContinuous`: the maps compose
-  along `ρ ≪ ν ≪ μ`.
-* `MeasureTheory.Lp.leftTranslation_linftyOfAbsolutelyContinuous`: the map commutes with left
-  translation.
+* {forward}`MeasureTheory.Lp.coeFn_linftyOfAbsolutelyContinuous`: the new class is $`\nu`-almost
+  everywhere the old representative.
+* {forward}`MeasureTheory.Lp.norm_linftyOfAbsolutelyContinuous_le`: the map does not increase norms,
+  and {forward}`MeasureTheory.Lp.norm_linftyOfAbsolutelyContinuous` preserves them when
+  $`\mu \ll \nu` as well.
+* {forward}`MeasureTheory.Lp.linftyOfAbsolutelyContinuous_linftyOfAbsolutelyContinuous`: the maps
+  compose along $`\rho \ll \nu \ll \mu`.
+* {forward}`MeasureTheory.Lp.leftTranslation_linftyOfAbsolutelyContinuous`: the map commutes with
+  left translation.
 -/
 
 public section
@@ -63,8 +68,8 @@ namespace Lp
 
 variable (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- For `ν ≪ μ`, the map `Lp E ∞ μ →L[𝕜] Lp E ∞ ν` sending the `μ`-class of an essentially
-bounded function to its `ν`-class. -/
+/-- For $`\nu \ll \mu`, the map {lean}`Lp E ∞ μ →L[𝕜] Lp E ∞ ν` sending the {lean}`μ`-class of an
+essentially bounded function to its {lean}`ν`-class. -/
 def linftyOfAbsolutelyContinuous (h : ν ≪ μ) : Lp E ∞ μ →L[𝕜] Lp E ∞ ν :=
   LinearMap.mkContinuous
     { toFun f := ((Lp.memLp f).mono_ac_top h).toLp f
@@ -80,14 +85,15 @@ def linftyOfAbsolutelyContinuous (h : ν ≪ μ) : Lp E ∞ μ →L[𝕜] Lp E �
 
 variable {𝕜}
 
-/-- The `ν`-class obtained from a `μ`-class is `ν`-almost everywhere its representative. -/
+/-- The {lean}`ν`-class obtained from a {lean}`μ`-class is {lean}`ν`-almost everywhere its
+representative. -/
 theorem coeFn_linftyOfAbsolutelyContinuous (h : ν ≪ μ) (f : Lp E ∞ μ) :
     linftyOfAbsolutelyContinuous 𝕜 h f =ᵐ[ν] f := by
   rw [linftyOfAbsolutelyContinuous, LinearMap.mkContinuous_apply, LinearMap.coe_mk,
     AddHom.coe_mk]
   exact MemLp.coeFn_toLp _
 
-/-- The class of an essentially bounded function for `μ` goes to its class for `ν`. -/
+/-- The class of an essentially bounded function for {lean}`μ` goes to its class for {lean}`ν`. -/
 @[simp]
 theorem linftyOfAbsolutelyContinuous_toLp (h : ν ≪ μ) {f : α → E} (hf : MemLp f ∞ μ) :
     linftyOfAbsolutelyContinuous 𝕜 h (hf.toLp f) = (hf.mono_ac_top h).toLp f :=
@@ -100,13 +106,13 @@ theorem norm_linftyOfAbsolutelyContinuous_le (h : ν ≪ μ) (f : Lp E ∞ μ) :
   rw [Lp.norm_def, Lp.norm_def, eLpNorm_congr_ae (coeFn_linftyOfAbsolutelyContinuous (𝕜 := 𝕜) h f)]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) (eLpNorm_top_mono_ac _ h)
 
-/-- For `ν = μ`, the map is the identity. -/
+/-- For $`\nu = \mu`, the map is the identity. -/
 @[simp]
 theorem linftyOfAbsolutelyContinuous_self (h : μ ≪ μ) (f : Lp E ∞ μ) :
     linftyOfAbsolutelyContinuous 𝕜 h f = f :=
   Lp.ext (coeFn_linftyOfAbsolutelyContinuous (𝕜 := 𝕜) h f)
 
-/-- The maps compose along `ρ ≪ ν ≪ μ`. -/
+/-- The maps compose along $`\rho \ll \nu \ll \mu`. -/
 @[simp]
 theorem linftyOfAbsolutelyContinuous_linftyOfAbsolutelyContinuous (hνμ : ν ≪ μ) (hρν : ρ ≪ ν)
     (f : Lp E ∞ μ) :
@@ -116,8 +122,8 @@ theorem linftyOfAbsolutelyContinuous_linftyOfAbsolutelyContinuous (hνμ : ν �
     (hρν.ae_eq (coeFn_linftyOfAbsolutelyContinuous (𝕜 := 𝕜) hνμ f)).trans
       (coeFn_linftyOfAbsolutelyContinuous (𝕜 := 𝕜) _ f).symm
 
-/-- For measures `μ` and `ν` with the same null sets, passing from `μ`-classes to `ν`-classes
-preserves the norm. -/
+/-- For measures {lean}`μ` and {lean}`ν` with the same null sets, passing from {lean}`μ`-classes to
+{lean}`ν`-classes preserves the norm. -/
 theorem norm_linftyOfAbsolutelyContinuous (hμν : μ ≪ ν) (hνμ : ν ≪ μ) (f : Lp E ∞ μ) :
     ‖linftyOfAbsolutelyContinuous 𝕜 hνμ f‖ = ‖f‖ :=
   le_antisymm (norm_linftyOfAbsolutelyContinuous_le hνμ f) <| by
@@ -126,8 +132,9 @@ theorem norm_linftyOfAbsolutelyContinuous (hμν : μ ≪ ν) (hνμ : ν ≪ μ
       norm_linftyOfAbsolutelyContinuous_le (𝕜 := 𝕜) hμν (linftyOfAbsolutelyContinuous 𝕜 hνμ f)
 
 variable (𝕜) in
-/-- For measures `μ` and `ν` with the same null sets, `Lp E ∞ μ` and `Lp E ∞ ν` are identified
-by sending the class of a function for one measure to its class for the other. -/
+/-- For measures {lean}`μ` and {lean}`ν` with the same null sets, {lean}`Lp E ∞ μ` and
+{lean}`Lp E ∞ ν` are identified by sending the class of a function for one measure to its class for
+the other. -/
 def linftyCongr (hμν : μ ≪ ν) (hνμ : ν ≪ μ) : Lp E ∞ μ ≃ₗᵢ[𝕜] Lp E ∞ ν where
   toFun := linftyOfAbsolutelyContinuous 𝕜 hνμ
   map_add' := map_add _
@@ -141,13 +148,14 @@ def linftyCongr (hμν : μ ≪ ν) (hνμ : ν ≪ μ) : Lp E ∞ μ ≃ₗᵢ[
       linftyOfAbsolutelyContinuous_self]
   norm_map' := norm_linftyOfAbsolutelyContinuous hμν hνμ
 
-/-- The identification sends a `μ`-class to the `ν`-class of the same function. -/
+/-- The identification sends a {lean}`μ`-class to the {lean}`ν`-class of the same function. -/
 @[simp]
 theorem linftyCongr_apply (hμν : μ ≪ ν) (hνμ : ν ≪ μ) (f : Lp E ∞ μ) :
     linftyCongr 𝕜 hμν hνμ f = linftyOfAbsolutelyContinuous 𝕜 hνμ f :=
   (rfl)
 
-/-- The inverse identification sends a `ν`-class to the `μ`-class of the same function. -/
+/-- The inverse identification sends a {lean}`ν`-class to the {lean}`μ`-class of the same function.
+-/
 @[simp]
 theorem linftyCongr_symm (hμν : μ ≪ ν) (hνμ : ν ≪ μ) :
     (linftyCongr 𝕜 hμν hνμ).symm = linftyCongr (E := E) 𝕜 hνμ hμν :=
@@ -170,7 +178,7 @@ theorem linftyOfAbsolutelyContinuous_one (h : ν ≪ μ) :
   Lp.ext <| (coeFn_linftyOfAbsolutelyContinuous (𝕜 := ℝ) h _).trans <|
     (h.ae_eq coeFn_one).trans coeFn_one.symm
 
-/-- The class of a bounded continuous function for `μ` goes to its class for `ν`. -/
+/-- The class of a bounded continuous function for {lean}`μ` goes to its class for {lean}`ν`. -/
 @[simp]
 theorem linftyOfAbsolutelyContinuous_toLpTop [TopologicalSpace α] [BorelSpace α]
     [SecondCountableTopologyEither α E] (h : ν ≪ μ) (f : α →ᵇ E) :
@@ -182,8 +190,8 @@ theorem linftyOfAbsolutelyContinuous_toLpTop [TopologicalSpace α] [BorelSpace �
 
 /-! ### Left translation -/
 
-/-- For left-invariant measures `ν ≪ μ` on a group, passing from `μ`-classes to `ν`-classes
-commutes with left translation. -/
+/-- For left-invariant measures $`\nu \ll \mu` on a group, passing from {lean}`μ`-classes to
+{lean}`ν`-classes commutes with left translation. -/
 theorem leftTranslation_linftyOfAbsolutelyContinuous {G : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul G] {μ ν : Measure G} [μ.IsMulLeftInvariant] [ν.IsMulLeftInvariant]
     (h : ν ≪ μ) (g : G) (f : Lp E ∞ μ) :

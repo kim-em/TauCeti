@@ -6,47 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.FunctionNorm.FullySymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Marcinkiewicz norm
 
-For a gauge `ψ : ℝ → ℝ`, the **Marcinkiewicz norm** of a class `f : α →ₘ[μ] ℝ≥0∞` is
+For a gauge $`\psi : \mathbb{R} \to \mathbb{R}`, the *Marcinkiewicz norm* of a class
+$`f : \alpha \to_{\mu} [0, \infty]` is
 
-`‖f‖_{M_ψ} = sup_{t > 0} ψ(t)⁻¹ ∫₀ᵗ f*`,
+$`\|f\|_{M_{\psi}} = \sup_{t > 0} \psi(t)^{-1} \int_0^t f^*`,
 
-where `f*` is the decreasing rearrangement of `f` with respect to `μ`. In `ℝ≥0∞` the quotient is
-`(∫₀ᵗ f*) / ψ(t)`, with `ψ(t)` read through `ENNReal.ofReal`. The gauges of interest are positive
-and concave on `(0, ∞)`, but no hypothesis on `ψ` is needed for `‖·‖_{M_ψ}` to be a function
-norm: at a point where `ψ(t) ≤ 0` the quotient is infinite unless `∫₀ᵗ f* = 0`.
+where $`f^*` is the decreasing rearrangement of $`f` with respect to $`\mu`. In
+$`\mathbb{R}\ge0\infty` the quotient is $`\left(\int_0^t f^*\right) / \psi(t)`, with $`\psi(t)` read
+through {name}`ENNReal.ofReal`. The gauges of interest are positive and concave on $`(0, \infty)`,
+but no hypothesis on $`\psi` is needed for $`\|\cdot\|_{M_{\psi}}` to be a function norm: at a point
+where $`\psi(t) \le 0` the quotient is infinite unless $`\int_0^t f^* = 0`.
 
-The Marcinkiewicz norm is a fully symmetric function norm with the Fatou property: the
-subadditivity `∫₀ᵗ (f + g)* ≤ ∫₀ᵗ f* + ∫₀ᵗ g*` gives the triangle inequality, monotone
-convergence of the rearrangement gives the Fatou property, and full symmetry holds by
-construction. Hence the Marcinkiewicz space
-`M_ψ(μ) = (marcinkiewicz μ ψ).space` is a Banach lattice for every gauge and every measure. The
-bound `t f*(t) ≤ ψ(t) ‖f‖_{M_ψ}`, obtained from the monotonicity of `f*`, bounds the weak-type
-quantity `sup_{t > 0} t f*(t) / ψ(t)` by `‖f‖_{M_ψ}`; for the power gauge `ψ(t) = t ^ (1 - 1 / p)`
-that quantity is the weak `Lᵖ` quasi-norm `sup_{t > 0} t ^ (1 / p) f*(t)`.
+The Marcinkiewicz norm is a fully symmetric function norm with the Fatou property: the subadditivity
+$`\int_0^t (f + g)^* \le \int_0^t f^* + \int_0^t g^*` gives the triangle inequality, monotone
+convergence of the rearrangement gives the Fatou property, and full symmetry holds by construction.
+Hence the Marcinkiewicz space $`M_{\psi}(\mu)` =
+{forward_lean (ns := TauCeti.FunctionNorm)}`(marcinkiewicz μ ψ).space` is a Banach lattice for every
+gauge and every measure. The bound $`t f^*(t) \le \psi(t) \|f\|_{M_{\psi}}`, obtained from the
+monotonicity of $`f^*`, bounds the weak-type quantity $`\sup_{t > 0}(t, f)\cdot(t) / \psi(t)` by
+$`\|f\|_{M_{\psi}}`; for the power gauge $`\psi(t) = t^{1 - 1 / p}` that quantity is the weak $`L^p`
+quasi-norm $`\sup_{t > 0} t^{1 / p} f^*(t)`.
 
 ## Main declarations
 
-* `TauCeti.FunctionNorm.marcinkiewicz`: the Marcinkiewicz norm `‖·‖_{M_ψ}` on `μ`.
-* `TauCeti.FunctionNorm.marcinkiewicz_le_iff`: `‖f‖_{M_ψ} ≤ C` exactly when
-  `∫₀ᵗ f* ≤ C ψ(t)` for all `t > 0`, for finite `C`.
-* `TauCeti.FunctionNorm.hasFatouProperty_marcinkiewicz`,
-  `TauCeti.FunctionNorm.isFullySymmetric_marcinkiewicz`: the Fatou property and full symmetry,
-  and the resulting `CompleteSpace` instance on `(marcinkiewicz μ ψ).space`.
-* `TauCeti.FunctionNorm.mul_decreasingRearrangement_le_marcinkiewicz_mul`,
-  `TauCeti.FunctionNorm.iSup_mul_decreasingRearrangement_div_le_marcinkiewicz`: the comparison
-  `sup_{t > 0} t f*(t) / ψ(t) ≤ ‖f‖_{M_ψ}`.
+* {forward}`TauCeti.FunctionNorm.marcinkiewicz`: the Marcinkiewicz norm $`\|\cdot\|_{M_{\psi}}` on
+  $`\mu`.
+* {forward}`TauCeti.FunctionNorm.marcinkiewicz_le_iff`: $`\|f\|_{M_{\psi}} \le C` exactly when
+  $`\int_0^t f^* \le C \psi(t)` for all $`t > 0`, for finite $`C`.
+* {forward}`TauCeti.FunctionNorm.hasFatouProperty_marcinkiewicz`,
+  {forward}`TauCeti.FunctionNorm.isFullySymmetric_marcinkiewicz`: the Fatou property and full
+  symmetry, and the resulting {name}`CompleteSpace` instance on the space of the function norm
+  {forward}`TauCeti.FunctionNorm.marcinkiewicz` for $`\mu` and $`\psi`.
+* {forward}`TauCeti.FunctionNorm.mul_decreasingRearrangement_le_marcinkiewicz_mul`,
+  {forward}`TauCeti.FunctionNorm.iSup_mul_decreasingRearrangement_div_le_marcinkiewicz`: the
+  comparison $`\sup_{t > 0} t f^*(t) / \psi(t) \le \|f\|_{M_{\psi}}`.
 
 ## References
 
-* B. de Pagter and F. A. Sukochev, *The Grothendieck property in Marcinkiewicz spaces*,
+* B. de Pagter and F. A. Sukochev, _The Grothendieck property in Marcinkiewicz spaces_,
   arXiv:1912.01162, §5.
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Definition 3.28 and Lemma 3.31.
-* C. Bennett and R. Sharpley, *Interpolation of Operators*, Academic Press, 1988, Chapter 2,
+* C. Bennett and R. Sharpley, _Interpolation of Operators_, Academic Press, 1988, Chapter 2,
   Definition 5.7.
 -/
 
@@ -63,8 +71,8 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 namespace FunctionNorm
 
-/-- The **Marcinkiewicz norm** `‖f‖_{M_ψ} = sup_{t > 0} ψ(t)⁻¹ ∫₀ᵗ f*` with gauge `ψ`, where `f*`
-is the decreasing rearrangement of `f` with respect to `μ`. -/
+/-- The *Marcinkiewicz norm* $`\|f\|_{M_{\psi}} = \sup_{t > 0} \psi(t)^{-1} \int_0^t f^*` with gauge
+{lean}`ψ`, where $`f^*` is the decreasing rearrangement of $`f` with respect to {lean}`μ`. -/
 def marcinkiewicz (μ : Measure α) (ψ : ℝ → ℝ) : FunctionNorm μ where
   toFun f := ⨆ (t : ℝ) (_ : 0 < t),
     μ.integratedDecreasingRearrangement f t / ENNReal.ofReal (ψ t)
@@ -102,7 +110,8 @@ theorem marcinkiewicz_apply (ψ : ℝ → ℝ) (f : α →ₘ[μ] ℝ≥0∞) :
       (μ.integratedDecreasingRearrangement f t) / ENNReal.ofReal (ψ t) :=
   (rfl)
 
-/-- For finite `C`, `‖f‖_{M_ψ} ≤ C` exactly when `∫₀ᵗ f* ≤ C ψ(t)` for every `t > 0`. -/
+/-- For finite {lean}`C`, $`\|f\|_{M_{\psi}} \le C` exactly when $`\int_0^t f^* \le C \psi(t)` for
+every $`t > 0`. -/
 theorem marcinkiewicz_le_iff {C : ℝ≥0∞} (hC : C ≠ ∞) :
     marcinkiewicz μ ψ f ≤ C ↔
       ∀ t : ℝ, 0 < t →
@@ -110,7 +119,7 @@ theorem marcinkiewicz_le_iff {C : ℝ≥0∞} (hC : C ≠ ∞) :
   simp only [marcinkiewicz_apply, iSup₂_le_iff,
     ENNReal.div_le_iff_le_mul (Or.inr hC) (Or.inl ENNReal.ofReal_ne_top)]
 
-/-- `∫₀ᵗ f* ≤ ‖f‖_{M_ψ} ψ(t)` wherever `ψ(t) > 0`. -/
+/-- $`\int_0^t f^* \le \|f\|_{M_{\psi}} \psi(t)` wherever $`\psi(t) > 0`. -/
 theorem integratedDecreasingRearrangement_le_marcinkiewicz_mul (f : α →ₘ[μ] ℝ≥0∞)
     (hψ : 0 < ψ t) :
     μ.integratedDecreasingRearrangement f t ≤
@@ -123,14 +132,15 @@ theorem integratedDecreasingRearrangement_le_marcinkiewicz_mul (f : α →ₘ[μ
   rw [marcinkiewicz_apply]
   exact le_iSup₂_of_le t ht le_rfl
 
-/-- `t f*(t) ≤ ‖f‖_{M_ψ} ψ(t)` wherever `ψ(t) > 0`, since `f*` is antitone. -/
+/-- $`t f^*(t) \le \|f\|_{M_{\psi}} \psi(t)` wherever $`\psi(t) > 0`, since $`f^*` is antitone. -/
 theorem mul_decreasingRearrangement_le_marcinkiewicz_mul (f : α →ₘ[μ] ℝ≥0∞) (hψ : 0 < ψ t) :
     ENNReal.ofReal t * μ.decreasingRearrangement f t ≤
       marcinkiewicz μ ψ f * ENNReal.ofReal (ψ t) :=
   (μ.mul_decreasingRearrangement_le_integratedDecreasingRearrangement f t).trans
     (integratedDecreasingRearrangement_le_marcinkiewicz_mul f hψ)
 
-/-- The weak-type quantity `sup_{t > 0} t f*(t) / ψ(t)` is at most `‖f‖_{M_ψ}`. -/
+/-- The weak-type quantity $`\sup_{t > 0}(t, f)\cdot(t) / \psi(t)` is at most $`\|f\|_{M_{\psi}}`.
+-/
 theorem iSup_mul_decreasingRearrangement_div_le_marcinkiewicz (ψ : ℝ → ℝ) (f : α →ₘ[μ] ℝ≥0∞) :
     ⨆ (t : ℝ) (_ : 0 < t),
         ENNReal.ofReal t * μ.decreasingRearrangement f t / ENNReal.ofReal (ψ t) ≤
@@ -139,8 +149,8 @@ theorem iSup_mul_decreasingRearrangement_div_le_marcinkiewicz (ψ : ℝ → ℝ)
     ENNReal.div_le_div_right
       (μ.mul_decreasingRearrangement_le_integratedDecreasingRearrangement f t) _
 
-/-- The Marcinkiewicz norm has the Fatou property: if `f n ↑ g` almost everywhere, then
-`‖f n‖_{M_ψ} ↑ ‖g‖_{M_ψ}`. -/
+/-- The Marcinkiewicz norm has the Fatou property: if $`f_n \uparrow g` almost everywhere, then
+$`\|f_n\|_{M_{\psi}} \uparrow \|g\|_{M_{\psi}}`. -/
 theorem hasFatouProperty_marcinkiewicz (μ : Measure α) (ψ : ℝ → ℝ) :
     (marcinkiewicz μ ψ).HasFatouProperty := by
   refine hasFatouProperty_iff.2 fun f g hf hg ↦ ?_
@@ -161,7 +171,7 @@ theorem isFullySymmetric_marcinkiewicz (μ : Measure α) (ψ : ℝ → ℝ) :
   iSup₂_mono fun t ht ↦ ENNReal.div_le_div_right
     (h t ht) _
 
-/-- The Marcinkiewicz space `M_ψ(μ)` is complete, by the Fatou property. -/
+/-- The Marcinkiewicz space $`M_{\psi}(\mu)` is complete, by the Fatou property. -/
 instance : CompleteSpace (marcinkiewicz μ ψ).space :=
   completeSpace_space (hasFatouProperty_marcinkiewicz μ ψ)
 

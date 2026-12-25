@@ -18,82 +18,100 @@ import TauCeti.Topology.Homeomorph.SetCongr
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 import TauCeti.Topology.Maps.IsOpenMap
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regions of the two-handle triple on the torus
 
-Fix `p ≥ 1`. On the torus `T² = ℝ² / ℤ²` let `α` be the line `y = 0`, `β` the line `x = -1 / (2p)`
-and `γ` the closed curve `t ↦ (t, -p t)`, the straight circle of direction `(1, -p)`
-(`TauCeti.twoHandleTorusCurves`). This is the genus-one triple diagram of the cobordism given by
-attaching a two-handle to `S³ × [0, 1]` along an unknot of framing `-p`, whose incidence data,
-triangle domains and grading shifts are `TauCeti.HeegaardTripleRegionSystem.twoHandleTriple p`.
-This file identifies the regions of that incidence data with the complementary regions of the
-three curves on the torus.
+Fix $`p \ge 1`. On the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the line
+$`y = 0`, $`\beta` the line $`x = -1 / (2p)` and $`\gamma` the closed curve $`t \mapsto (t, -p t)`,
+the straight circle of direction $`(1, -p)` ({forward}`TauCeti.twoHandleTorusCurves`). This is the
+genus-one triple diagram of the cobordism given by attaching a two-handle to $`S^3 \times [0, 1]`
+along an unknot of framing $`-p`, whose incidence data, triangle domains and grading shifts are
+{forward_lean}`TauCeti.HeegaardTripleRegionSystem.twoHandleTriple p`. This file identifies the
+regions of that incidence data with the complementary regions of the three curves on the torus.
 
-**The equations of the curves.** A point `[v]` of the torus, `v ∈ ℝ²`, lies on `α` exactly when
-`v₁ ∈ ℤ`, on `β` exactly when `v₀ + 1 / (2p) ∈ ℤ`, and on `γ` exactly when `p v₀ + v₁ ∈ ℤ`
-(`TauCeti.coe_mem_twoHandleTorusCurves_iff`). Cutting the torus along `α` and `β` leaves the open
-rectangle `-1 / (2p) < v₀ < 1 - 1 / (2p)`, `0 < v₁ < 1`, on which the quotient map `ℝ² → T²` is
-injective, and on this rectangle `p v₀ + v₁` takes the values in `(-1 / 2, p + 1 / 2)`. So the
-lines `p v₀ + v₁ = n`, `0 ≤ n ≤ p`, cut it into `p + 2` convex pieces.
+*The equations of the curves.* A point $`[v]` of the torus, $`v \in \mathbb{R}^2`, lies on $`\alpha`
+exactly when $`v_1 \in \mathbb{Z}`, on $`\beta` exactly when $`v_0 + 1 / (2p) \in \mathbb{Z}`, and
+on $`\gamma` exactly when $`p v_0 + v_1 \in \mathbb{Z}`
+({forward}`TauCeti.coe_mem_twoHandleTorusCurves_iff`). Cutting the torus along $`\alpha` and
+$`\beta` leaves the open rectangle $`-1 / (2p) < v_0 < 1 - 1 / (2p)`, $`0 < v_1 < 1`, on which the
+quotient map $`\mathbb{R}^2 \to T^2` is injective, and on this rectangle $`p v_0 + v_1` takes the
+values in $`(-1 / 2, p + 1 / 2)`. So the lines $`p v_0 + v_1 = n`, $`0 \le n \le p`, cut it into
+$`p + 2` convex pieces.
 
-**The regions.** For `r : Fin (p + 2)`, `TauCeti.twoHandleTorusRegion p r` is the image of the
-piece `r - 1 < p v₀ + v₁ < r` of the rectangle. The region `0` is the triangle with corners
-`x = (-1 / (2p), 0)`, `w₀ = (0, 0)` and `y = (-1 / (2p), 1 / 2)`, the region `p + 1` the triangle
-with corners `w_{p-1}`, `x` and `y` near the opposite corner of the rectangle, and the regions
-`1, …, p` are the strips between consecutive arcs of `γ`. These `p + 2` sets are open
-(`TauCeti.isOpen_twoHandleTorusRegion`), connected (`TauCeti.isConnected_twoHandleTorusRegion`),
-pairwise disjoint (`TauCeti.pairwise_disjoint_twoHandleTorusRegion`) and cover the complement of
-`α ∪ β ∪ γ` exactly (`TauCeti.iUnion_twoHandleTorusRegion`). So they are its connected components
-(`TauCeti.connectedComponentIn_eq_twoHandleTorusRegion`), and `r ↦ R_r` is a bijection from
-`Fin (p + 2)` onto the components (`TauCeti.twoHandleTorusRegionEquiv`). Each region is the
-homeomorphic image of a bounded convex open set of `ℝ²`, so it is an open disc
-(`TauCeti.nonempty_homeomorph_twoHandleTorusRegion_ball`). This is the topology behind the Euler
-measure assigned to every region of `twoHandleTriple p`, all of whose regions are discs.
+*The regions.* For {forward_lean}`(r : Fin (p + 2))`,
+{forward_lean}`TauCeti.twoHandleTorusRegion p r` is the image of the piece
+$`r - 1 < p v_0 + v_1 < r` of the rectangle. The region $`0` is the triangle with corners
+$`x = (-1 / (2p), 0)`, $`w_0 = (0, 0)` and $`y = (-1 / (2p), 1 / 2)`, the region $`p + 1` the
+triangle with corners $`w_{p-1}`, $`x` and $`y` near the opposite corner of the rectangle, and the
+regions $`1, \ldots, p` are the strips between consecutive arcs of $`\gamma`. These $`p + 2` sets
+are open ({forward}`TauCeti.isOpen_twoHandleTorusRegion`), connected
+({forward}`TauCeti.isConnected_twoHandleTorusRegion`), pairwise disjoint
+({forward}`TauCeti.pairwise_disjoint_twoHandleTorusRegion`) and cover the complement of
+$`\alpha \cup \beta \cup \gamma` exactly ({forward}`TauCeti.iUnion_twoHandleTorusRegion`). So they
+are its connected components ({forward}`TauCeti.connectedComponentIn_eq_twoHandleTorusRegion`), and
+$`r \mapsto R_r` is a bijection from {forward_lean}`Fin (p + 2)` onto the components
+({forward}`TauCeti.twoHandleTorusRegionEquiv`). Each region is the homeomorphic image of a bounded
+convex open set of $`\mathbb{R}^2`, so it is an open disc
+({forward}`TauCeti.nonempty_homeomorph_twoHandleTorusRegion_ball`). This is the topology behind the
+Euler measure assigned to every region of
+{forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleTriple p`, all of whose regions
+are discs.
 
-**Incidences.** The labels of `twoHandleTriple p` are those of the torus. Along `α`, oriented by
-increasing `x`, the points are `x, w_0, …, w_{p-1}` with `w_m = (m / p, 0)`, and the left normal of
-`α` is `(0, 1)`: the points `(t, ε)` for a small `ε > 0` and `t` on the arc of `α` starting at a
-point `a` lie in the region `alphaLeft a`, and for a small `ε < 0` in the region `alphaRight a`
-(`TauCeti.HeegaardTripleRegionSystem.eventually_mem_twoHandleTorusRegion_alphaLeft_inl` and its
-three companions for `α`). Along `γ`, oriented by increasing `t`, the points are
-`y, w_0, …, w_{p-1}`, with `y` at `t = -1 / (2p)` and `w_m` at `t = m / p`, and its left normal is
-`(p, 1)`. Along `β`, oriented by decreasing `y`, the arc from `x` covers `-1 / 2 < y < 0` and the
-arc from `y` covers `0 < y < 1 / 2`, and its left normal is `(1, 0)`. The left normal of a direction
-`u` is its rotation `(-u₁, u₀)` by a quarter turn, for the standard orientation of the torus. The
-basepoint region `1` of `twoHandleTriple p` is the strip `0 < p v₀ + v₁ < 1` between the first two
-arcs of `γ`.
+*Incidences.* The labels of
+{forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleTriple p` are those of the torus.
+Along $`\alpha`, oriented by increasing $`x`, the points are $`x, w_0, \ldots, w_{p-1}` with
+$`w_m = (m / p, 0)`, and the left normal of $`\alpha` is $`(0, 1)`: the points $`(t, \varepsilon)`
+for a small $`\varepsilon > 0` and $`t` on the arc of $`\alpha` starting at a point $`a` lie in the
+region {forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`alphaLeft a`, and for a small
+$`\varepsilon < 0` in the region
+{forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`alphaRight a`
+({forward}`TauCeti.HeegaardTripleRegionSystem.eventually_mem_twoHandleTorusRegion_alphaLeft_inl` and
+its three companions for $`\alpha`). Along $`\gamma`, oriented by increasing $`t`, the points are
+$`y, w_0, \ldots, w_{p-1}`, with $`y` at $`t = -1 / (2p)` and $`w_m` at $`t = m / p`, and its left
+normal is $`(p, 1)`. Along $`\beta`, oriented by decreasing $`y`, the arc from $`x` covers
+$`-1 / 2 < y < 0` and the arc from $`y` covers $`0 < y < 1 / 2`, and its left normal is $`(1, 0)`.
+The left normal of a direction $`u` is its rotation $`(-u_1, u_0)` by a quarter turn, for the
+standard orientation of the torus. The basepoint region $`1` of
+{forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleTriple p` is the strip
+$`0 < p v_0 + v_1 < 1` between the first two arcs of $`\gamma`.
 
 ## Main definitions
 
-* `TauCeti.twoHandleTorusCurves`: the union `α ∪ β ∪ γ` of the three curves on the torus.
-* `TauCeti.twoHandleTorusRegion`: the region `R_r` of the triple.
-* `TauCeti.twoHandleTorusRegionEquiv`: `Fin (p + 2)` is the set of connected components of the
-  complement of `α ∪ β ∪ γ`.
+* {forward}`TauCeti.twoHandleTorusCurves`: the union $`\alpha \cup \beta \cup \gamma` of the three
+  curves on the torus.
+* {forward}`TauCeti.twoHandleTorusRegion`: the region $`R_r` of the triple.
+* {forward}`TauCeti.twoHandleTorusRegionEquiv`: {forward_lean}`Fin (p + 2)` is the set of connected
+  components of the complement of $`\alpha \cup \beta \cup \gamma`.
 
 ## Main results
 
-* `TauCeti.iUnion_twoHandleTorusRegion`, `TauCeti.pairwise_disjoint_twoHandleTorusRegion`: the
-  regions partition the complement of `α ∪ β ∪ γ`.
-* `TauCeti.connectedComponentIn_eq_twoHandleTorusRegion`: the regions are the connected components
-  of the complement of `α ∪ β ∪ γ`.
-* `TauCeti.nonempty_homeomorph_twoHandleTorusRegion_ball`: every region is an open disc.
-* `TauCeti.HeegaardTripleRegionSystem.eventually_mem_twoHandleTorusRegion_alphaLeft_inl` and its
-  eleven companions: the regions of `twoHandleTriple p` to either side of its arcs are those of the
-  torus.
+* {forward}`TauCeti.iUnion_twoHandleTorusRegion`,
+  {forward}`TauCeti.pairwise_disjoint_twoHandleTorusRegion`: the regions partition the complement of
+  $`\alpha \cup \beta \cup \gamma`.
+* {forward}`TauCeti.connectedComponentIn_eq_twoHandleTorusRegion`: the regions are the connected
+  components of the complement of $`\alpha \cup \beta \cup \gamma`.
+* {forward}`TauCeti.nonempty_homeomorph_twoHandleTorusRegion_ball`: every region is an open disc.
+* {forward}`TauCeti.HeegaardTripleRegionSystem.eventually_mem_twoHandleTorusRegion_alphaLeft_inl`
+  and its eleven companions: the regions of
+  {forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleTriple p` to either side of its
+  arcs are those of the torus.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic triangles and invariants for smooth four-manifolds*,
-  Adv. Math. **202** (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §7 (the
+* P. Ozsváth and Z. Szabó, _Holomorphic triangles and invariants for smooth four-manifolds_,
+  Adv. Math. *202* (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §7 (the
   genus-one triple of a two-handle cobordism, used to fix the absolute grading).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1 (pointed Heegaard diagrams and
   their regions).
 
 The construction and the sequence of results follow those of the lens-space analogue
-`TauCeti.LowDimTopology.Heegaard.LensSpace.TorusRegion`.
+{module -checked}`TauCeti.LowDimTopology.Heegaard.LensSpace.TorusRegion`.
 -/
 
 public section
@@ -106,24 +124,26 @@ namespace TauCeti
 
 variable (p : ℕ)
 
-/-- **The three curves of the two-handle triple on the torus.** The union of `α`, the straight
-circle `y = 0` of direction `(1, 0)`, `β`, the circle `x = -1 / (2p)`, and `γ`, the straight circle
-`t ↦ (t, -p t)` of direction `(1, -p)`, on the torus `T² = ℝ² / ℤ²`. -/
+/-- *The three curves of the two-handle triple on the torus.* The union of $`\alpha`, the straight
+circle $`y = 0` of direction $`(1, 0)`, $`\beta`, the circle $`x = -1 / (2p)`, and $`\gamma`, the
+straight circle $`t \mapsto (t, -p t)` of direction $`(1, -p)`, on the torus
+$`T^2 = \mathbb{R}^2 / \mathbb{Z}^2`. -/
 def twoHandleTorusCurves : Set (UnitAddTorus (Fin 2)) :=
   range (straightCircleHom UnitAddCircle ![1, 0]) ∪
     {x | x 0 = ((-(2 * p : ℝ)⁻¹ : ℝ) : UnitAddCircle)} ∪
     range (straightCircleHom UnitAddCircle ![1, -(p : ℤ)])
 
-/-- The open piece `r - 1 < p v₀ + v₁ < r` of the rectangle `-1 / (2p) < v₀ < 1 - 1 / (2p)`,
-`0 < v₁ < 1` of `ℝ²`. -/
+/-- The open piece $`r - 1 < p v_0 + v_1 < r` of the rectangle $`-1 / (2p) < v_0 < 1 - 1 / (2p)`,
+$`0 < v_1 < 1` of $`\mathbb{R}^2`. -/
 private def twoHandleCell (r : ℕ) : Set (Fin 2 → ℝ) :=
   (fun v ↦ v 0) ⁻¹' Ioo (-(2 * p : ℝ)⁻¹) (1 - (2 * p : ℝ)⁻¹) ∩ (fun v ↦ v 1) ⁻¹' Ioo 0 1 ∩
     (fun v ↦ p * v 0 + v 1) ⁻¹' Ioo ((r : ℝ) - 1) r
 
-/-- **The regions of the two-handle triple on the torus.** For `r : Fin (p + 2)`, the image `R_r`
-in the torus `T² = ℝ² / ℤ²` of the open piece `r - 1 < p v₀ + v₁ < r` of the rectangle
-`-1 / (2p) < v₀ < 1 - 1 / (2p)`, `0 < v₁ < 1`. For `p ≥ 1` these are the connected components of
-the complement of the three curves `α`, `β` and `γ` (`TauCeti.twoHandleTorusRegionEquiv`). -/
+/-- *The regions of the two-handle triple on the torus.* For {lean}`r : Fin (p + 2)`, the image
+$`R_r` in the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` of the open piece
+$`r - 1 < p v_0 + v_1 < r` of the rectangle $`-1 / (2p) < v_0 < 1 - 1 / (2p)`, $`0 < v_1 < 1`. For
+$`p \ge 1` these are the connected components of the complement of the three curves $`\alpha`,
+$`\beta` and $`\gamma` ({forward}`TauCeti.twoHandleTorusRegionEquiv`). -/
 def twoHandleTorusRegion (r : Fin (p + 2)) : Set (UnitAddTorus (Fin 2)) :=
   (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) '' twoHandleCell p r
 
@@ -134,8 +154,8 @@ private theorem mem_twoHandleCell_iff {r : ℕ} {v : Fin 2 → ℝ} :
       (0 < v 1 ∧ v 1 < 1) ∧ ((r : ℝ) - 1 < p * v 0 + v 1 ∧ p * v 0 + v 1 < r) := by
   simp only [twoHandleCell, mem_inter_iff, mem_preimage, mem_Ioo, and_assoc]
 
-/-- A point lies in the region `R_r` exactly when it has a lift `v ∈ ℝ²` with
-`-1 / (2p) < v₀ < 1 - 1 / (2p)`, `0 < v₁ < 1` and `r - 1 < p v₀ + v₁ < r`. -/
+/-- A point lies in the region $`R_r` exactly when it has a lift $`v \in \mathbb{R}^2` with
+$`-1 / (2p) < v_0 < 1 - 1 / (2p)`, $`0 < v_1 < 1` and $`r - 1 < p v_0 + v_1 < r`. -/
 theorem mem_twoHandleTorusRegion_iff {r : Fin (p + 2)} {x : UnitAddTorus (Fin 2)} :
     x ∈ twoHandleTorusRegion p r ↔
       ∃ v : Fin 2 → ℝ, (fun i ↦ (v i : UnitAddCircle)) = x ∧
@@ -144,9 +164,9 @@ theorem mem_twoHandleTorusRegion_iff {r : Fin (p + 2)} {x : UnitAddTorus (Fin 2)
   simp only [twoHandleTorusRegion, mem_image, mem_twoHandleCell_iff]
   exact exists_congr fun v ↦ by tauto
 
-/-- **A criterion for membership in `R_r`.** The image of a point `v ∈ ℝ²` lies in `R_r` when
-some integer translate `w = v + n` satisfies `-1 / (2p) < w₀ < 1 - 1 / (2p)`, `0 < w₁ < 1` and
-`r - 1 < p w₀ + w₁ < r`. -/
+/-- *A criterion for membership in $`R_r`.* The image of a point $`v \in \mathbb{R}^2` lies in
+$`R_r` when some integer translate $`w = v + n` satisfies $`-1 / (2p) < w_0 < 1 - 1 / (2p)`,
+$`0 < w_1 < 1` and $`r - 1 < p w_0 + w_1 < r`. -/
 theorem coe_mem_twoHandleTorusRegion {v : Fin 2 → ℝ} (n : Fin 2 → ℤ) {r : Fin (p + 2)}
     (h₀ : -(2 * p : ℝ)⁻¹ < v 0 + n 0) (h₁ : v 0 + n 0 < 1 - (2 * p : ℝ)⁻¹)
     (h₂ : 0 < v 1 + n 1) (h₃ : v 1 + n 1 < 1)
@@ -156,35 +176,35 @@ theorem coe_mem_twoHandleTorusRegion {v : Fin 2 → ℝ} (n : Fin 2 → ℤ) {r 
   ⟨v + fun i ↦ (n i : ℝ), mem_twoHandleCell_iff.2 ⟨⟨h₀, h₁⟩, ⟨h₂, h₃⟩, h₄, h₅⟩,
     (UnitAddTorus.coe_eq_coe_iff.2 ⟨n, rfl⟩).symm⟩
 
-/-- For `p ≥ 1` the real number `p` is positive. -/
+/-- For $`p \ge 1` the real number {lean}`p` is positive. -/
 private theorem natCast_pos [NeZero p] : (0 : ℝ) < p :=
   Nat.cast_pos.2 (NeZero.pos p)
 
-/-- `p` times the offset `1 / (2p)` of `β` is `1 / 2`. -/
+/-- {lean}`p` times the offset $`1 / (2p)` of $`\beta` is $`1 / 2`. -/
 private theorem natCast_mul_inv_two_mul [NeZero p] : (p : ℝ) * (2 * p : ℝ)⁻¹ = 1 / 2 := by
   have := (natCast_pos (p := p)).ne'
   field_simp
 
-/-- `p` times the offset `1 / (2p)` of `β` is at most `1 / 2`, also for `p = 0`. -/
+/-- {lean}`p` times the offset $`1 / (2p)` of $`\beta` is at most $`1 / 2`, also for $`p = 0`. -/
 private theorem natCast_mul_inv_two_mul_le (p : ℕ) : (p : ℝ) * (2 * p : ℝ)⁻¹ ≤ 1 / 2 := by
   rcases p.eq_zero_or_pos with rfl | hp
   · norm_num
   · have:= NeZero.of_pos hp
     rw [natCast_mul_inv_two_mul]
 
-/-- An arc `-1 / (2p) < t < 0` is nonempty only for `p ≠ 0`. -/
+/-- An arc $`-1 / (2p) < t < 0` is nonempty only for $`p \ne 0`. -/
 private theorem neZero_of_neg_inv_two_mul_lt {t : ℝ} (ht₀ : -(2 * p : ℝ)⁻¹ < t) (ht₁ : t < 0) :
     NeZero p :=
   ⟨by rintro rfl; norm_num at ht₀; linarith⟩
 
-/-- The offset `1 / (2p)` of `β` is at most `1 / 2`. -/
+/-- The offset $`1 / (2p)` of $`\beta` is at most $`1 / 2`. -/
 private theorem inv_two_mul_le_half [NeZero p] : (2 * p : ℝ)⁻¹ ≤ 1 / 2 := by
   have h1 : (1 : ℝ) ≤ p := Nat.one_le_cast.2 (NeZero.pos p)
   rw [one_div]
   exact inv_anti₀ two_pos (by linarith)
 
-/-- Each region `R_r` is nonempty: it contains the image of
-`((r p - 1) / (p (p + 2)), (2 r + 1) / (2 (p + 2)))`, at which `p v₀ + v₁ = r - v₁`. -/
+/-- Each region $`R_r` is nonempty: it contains the image of
+$`((r p - 1) / (p (p + 2)), (2 r + 1) / (2 (p + 2)))`, at which $`p v_0 + v_1 = r - v_1`. -/
 theorem twoHandleTorusRegion_nonempty [NeZero p] (r : Fin (p + 2)) :
     (twoHandleTorusRegion p r).Nonempty := by
   have hp := natCast_pos (p := p)
@@ -215,7 +235,7 @@ private theorem isOpen_twoHandleCell (r : ℕ) : IsOpen (twoHandleCell p r) := b
     (isOpen_Ioo.preimage ((continuous_const.mul h₀).add h₁))
 
 /-- The regions are open: each is the image of an open set under the open quotient map
-`ℝ² → T²`. -/
+$`\mathbb{R}^2 \to T^2`. -/
 theorem isOpen_twoHandleTorusRegion (r : Fin (p + 2)) : IsOpen (twoHandleTorusRegion p r) :=
   UnitAddTorus.isOpenQuotientMap_coe.isOpenMap _ (isOpen_twoHandleCell _)
 
@@ -237,9 +257,9 @@ theorem isConnected_twoHandleTorusRegion [NeZero p] (r : Fin (p + 2)) :
     IsConnected (twoHandleTorusRegion p r) :=
   ⟨twoHandleTorusRegion_nonempty r, isPreconnected_twoHandleTorusRegion r⟩
 
-/-- The quotient map `ℝ² → T²` is injective on the rectangle `-1 / (2p) < v₀ < 1 - 1 / (2p)`,
-`0 < v₁ < 1`, whose sides have length one: two lifts of a common point differ by an integer
-vector, which must vanish. -/
+/-- The quotient map $`\mathbb{R}^2 \to T^2` is injective on the rectangle
+$`-1 / (2p) < v_0 < 1 - 1 / (2p)`, $`0 < v_1 < 1`, whose sides have length one: two lifts of a
+common point differ by an integer vector, which must vanish. -/
 private theorem eq_of_coe_eq {r s : ℕ} {v w : Fin 2 → ℝ} (hv : v ∈ twoHandleCell p r)
     (hw : w ∈ twoHandleCell p s)
     (h : (fun i ↦ (v i : UnitAddCircle)) = fun i ↦ (w i : UnitAddCircle)) : v = w := by
@@ -253,13 +273,13 @@ private theorem eq_of_coe_eq {r s : ℕ} {v w : Fin 2 → ℝ} (hv : v ∈ twoHa
   ext i
   fin_cases i <;> simp [hn₀, hn₁]
 
-/-- The quotient map `ℝ² → T²` is injective on each piece of the rectangle. -/
+/-- The quotient map $`\mathbb{R}^2 \to T^2` is injective on each piece of the rectangle. -/
 private theorem injOn_coe_twoHandleCell (r : ℕ) :
     InjOn (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) (twoHandleCell p r) :=
   fun _ hv _ hw h ↦ eq_of_coe_eq hv hw h
 
-/-- **The regions are pairwise disjoint.** The quotient map is injective on the rectangle, and
-the pieces `r - 1 < p v₀ + v₁ < r` of distinct `r` are disjoint. -/
+/-- *The regions are pairwise disjoint.* The quotient map is injective on the rectangle, and
+the pieces $`r - 1 < p v_0 + v_1 < r` of distinct $`r` are disjoint. -/
 theorem pairwise_disjoint_twoHandleTorusRegion :
     Pairwise (Disjoint on (twoHandleTorusRegion p)) := by
   intro j k hjk
@@ -272,8 +292,9 @@ theorem pairwise_disjoint_twoHandleTorusRegion :
   have h₂ : (k : ℕ) < j + 1 := by exact_mod_cast (show (k : ℝ) < j + 1 by linarith)
   exact Fin.ext (by omega)
 
-/-- **The equations of the three curves.** The image `[v]` in the torus of `v ∈ ℝ²` lies on
-`α ∪ β ∪ γ` exactly when `v₁`, `v₀ + 1 / (2p)` or `p v₀ + v₁` is an integer. -/
+/-- *The equations of the three curves.* The image $`[v]` in the torus of $`v \in \mathbb{R}^2` lies
+on $`\alpha \cup \beta \cup \gamma` exactly when $`v_1`, $`v_0 + 1 / (2p)` or $`p v_0 + v_1` is an
+integer. -/
 theorem coe_mem_twoHandleTorusCurves_iff (v : Fin 2 → ℝ) :
     (fun i ↦ (v i : UnitAddCircle)) ∈ twoHandleTorusCurves p ↔
       (∃ n : ℤ, (n : ℝ) = v 1) ∨ (∃ n : ℤ, (n : ℝ) = v 0 + (2 * p : ℝ)⁻¹) ∨
@@ -294,8 +315,8 @@ theorem coe_mem_twoHandleTorusCurves_iff (v : Fin 2 → ℝ) :
       Int.cast_natCast, neg_mul]
     exact ⟨fun ⟨n, hn⟩ ↦ ⟨-n, by push_cast; linarith⟩, fun ⟨n, hn⟩ ↦ ⟨-n, by push_cast; linarith⟩⟩
 
-/-- A point of a region `R_r` lies off the three curves: `v₁`, `v₀ + 1 / (2p)` and `p v₀ + v₁`
-lie strictly between consecutive integers. -/
+/-- A point of a region $`R_r` lies off the three curves: $`v_1`, $`v_0 + 1 / (2p)` and
+$`p v_0 + v_1` lie strictly between consecutive integers. -/
 private theorem notMem_twoHandleTorusCurves_of_mem {r : Fin (p + 2)} {x : UnitAddTorus (Fin 2)}
     (hr : x ∈ twoHandleTorusRegion p r) : x ∉ twoHandleTorusCurves p := by
   obtain ⟨v, hv, rfl⟩ := hr
@@ -309,7 +330,7 @@ private theorem notMem_twoHandleTorusCurves_of_mem {r : Fin (p + 2)} {x : UnitAd
       ⟨by push_cast; linarith, by push_cast; linarith⟩ (n - ((r : ℕ) - 1))
       (by push_cast; linarith)
 
-/-- A point off the three curves lies in some region `R_r`. -/
+/-- A point off the three curves lies in some region $`R_r`. -/
 private theorem exists_mem_twoHandleTorusRegion_of_notMem {x : UnitAddTorus (Fin 2)}
     (hx : x ∉ twoHandleTorusCurves p) : ∃ r, x ∈ twoHandleTorusRegion p r := by
   -- Lift `x` to `w` with `-1 / (2p) ≤ w₀ < 1 - 1 / (2p)` and `0 ≤ w₁ < 1`; off the curves the
@@ -353,8 +374,8 @@ private theorem exists_mem_twoHandleTorusRegion_of_notMem {x : UnitAddTorus (Fin
   exact ⟨⟨by linarith, by linarith⟩, ⟨hw₁, hw₁'⟩,
     by linarith [(Int.floor_le s).lt_of_ne hne], Int.lt_floor_add_one s⟩
 
-/-- **The regions cover the complement of the three curves.** The union of the regions `R_r` is
-the complement of `α ∪ β ∪ γ`. -/
+/-- *The regions cover the complement of the three curves.* The union of the regions $`R_r` is
+the complement of $`\alpha \cup \beta \cup \gamma`. -/
 theorem iUnion_twoHandleTorusRegion :
     ⋃ r, twoHandleTorusRegion p r = (twoHandleTorusCurves p)ᶜ := by
   ext x
@@ -362,9 +383,9 @@ theorem iUnion_twoHandleTorusRegion :
   exact ⟨fun ⟨_, hr⟩ ↦ notMem_twoHandleTorusCurves_of_mem hr,
     exists_mem_twoHandleTorusRegion_of_notMem⟩
 
-/-- **The regions are the connected components of the complement of the three curves.** For
-`x` in the region `R_r`, the connected component of `x` in the complement of
-`α ∪ β ∪ γ` is `R_r`. -/
+/-- *The regions are the connected components of the complement of the three curves.* For
+{lean}`x` in the region $`R_r`, the connected component of {lean}`x` in the complement of
+$`\alpha \cup \beta \cup \gamma` is $`R_r`. -/
 theorem connectedComponentIn_eq_twoHandleTorusRegion {r : Fin (p + 2)}
     {x : UnitAddTorus (Fin 2)} (hx : x ∈ twoHandleTorusRegion p r) :
     connectedComponentIn (twoHandleTorusCurves p)ᶜ x = twoHandleTorusRegion p r := by
@@ -372,25 +393,26 @@ theorem connectedComponentIn_eq_twoHandleTorusRegion {r : Fin (p + 2)}
   exact (isPreconnected_twoHandleTorusRegion r).connectedComponentIn_iUnion_eq
     isOpen_twoHandleTorusRegion pairwise_disjoint_twoHandleTorusRegion hx
 
-/-- **The regions are the connected components.** For `p ≥ 1`, `r ↦ R_r` is a bijection from
-`Fin (p + 2)` onto the connected components of the complement of `α ∪ β ∪ γ`: the component of `r`
-has the carrier `R_r` (`TauCeti.carrierIn_twoHandleTorusRegionEquiv`), and the component of a
-point of `R_r` is that of `r` (`TauCeti.twoHandleTorusRegionEquiv_symm_mk`). -/
+/-- *The regions are the connected components.* For $`p \ge 1`, $`r \mapsto R_r` is a bijection from
+{lean}`Fin (p + 2)` onto the connected components of the complement of
+$`\alpha \cup \beta \cup \gamma`: the component of $`r` has the carrier $`R_r`
+({forward}`TauCeti.carrierIn_twoHandleTorusRegionEquiv`), and the component of a point of $`R_r` is
+that of $`r` ({forward}`TauCeti.twoHandleTorusRegionEquiv_symm_mk`). -/
 def twoHandleTorusRegionEquiv [NeZero p] :
     Fin (p + 2) ≃ ConnectedComponents ↥(twoHandleTorusCurves p)ᶜ :=
   (ConnectedComponents.equivOfIsOpenOfIsConnected isOpen_twoHandleTorusRegion
     pairwise_disjoint_twoHandleTorusRegion iUnion_twoHandleTorusRegion
     isConnected_twoHandleTorusRegion).symm
 
-/-- The connected component of the complement of `α ∪ β ∪ γ` corresponding to `r` is the region
-`R_r`. -/
+/-- The connected component of the complement of $`\alpha \cup \beta \cup \gamma` corresponding to
+{lean}`r` is the region $`R_r`. -/
 @[simp]
 theorem carrierIn_twoHandleTorusRegionEquiv [NeZero p] (r : Fin (p + 2)) :
     (twoHandleTorusRegionEquiv r).carrierIn = twoHandleTorusRegion p r :=
   ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply _ _ _ _ r
 
-/-- A point of the region `R_r` lies in the connected component of the complement of
-`α ∪ β ∪ γ` corresponding to `r`. -/
+/-- A point of the region $`R_r` lies in the connected component of the complement of
+$`\alpha \cup \beta \cup \gamma` corresponding to {lean}`r`. -/
 theorem twoHandleTorusRegionEquiv_symm_mk [NeZero p] {r : Fin (p + 2)}
     (x : ↥(twoHandleTorusCurves p)ᶜ) (hx : (x : UnitAddTorus (Fin 2)) ∈ twoHandleTorusRegion p r) :
     twoHandleTorusRegionEquiv.symm (.mk x) = r :=
@@ -407,10 +429,10 @@ private theorem isBounded_twoHandleCell (r : ℕ) : Bornology.IsBounded (twoHand
   rw [mem_Icc, Pi.le_def, Pi.le_def, Fin.forall_fin_two, Fin.forall_fin_two]
   exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
-/-- **The regions of the two-handle triple are discs.** For `p ≥ 1`, each region `R_r` is
-homeomorphic to the open unit ball of `ℝ²` for the sup norm: its piece of the rectangle is a
-bounded convex open set, hence homeomorphic to that ball
-(`exists_homeomorph_image_interior_closure_frontier_eq_unitBall`), and the quotient map to the
+/-- *The regions of the two-handle triple are discs.* For $`p \ge 1`, each region $`R_r` is
+homeomorphic to the open unit ball of $`\mathbb{R}^2` for the sup norm: its piece of the rectangle
+is a bounded convex open set, hence homeomorphic to that ball
+({name}`exists_homeomorph_image_interior_closure_frontier_eq_unitBall`), and the quotient map to the
 torus is injective on it. -/
 theorem nonempty_homeomorph_twoHandleTorusRegion_ball [NeZero p] (r : Fin (p + 2)) :
     Nonempty (twoHandleTorusRegion p r ≃ₜ Metric.ball (0 : Fin 2 → ℝ) 1) := by
@@ -427,15 +449,16 @@ theorem nonempty_homeomorph_twoHandleTorusRegion_ball [NeZero p] (r : Fin (p + 2
 
 namespace HeegaardTripleRegionSystem
 
-/-- The point `(a, b)` of the torus is the image of the vector `![a, b]`. -/
+/-- The point $`(a, b)` of the torus is the image of the vector {lean}`![a, b]`. -/
 private theorem vecCons_coe (a b : ℝ) :
     (![(a : UnitAddCircle), (b : UnitAddCircle)] : UnitAddTorus (Fin 2)) =
       fun i ↦ ((![a, b] i : ℝ) : UnitAddCircle) := by
   ext i
   fin_cases i <;> rfl
 
-/-- The point `(a, b)` of the torus lies in `R_r` when `(a + n₀, b + n₁)` lies in the piece of the
-rectangle of `r`, for integers `n₀` and `n₁`; here `ρ` is the label `r` as a real number. -/
+/-- The point $`(a, b)` of the torus lies in $`R_r` when $`(a + n_0, b + n_1)` lies in the piece of
+the rectangle of {lean}`r`, for integers {lean}`n₀` and {lean}`n₁`; here {lean}`ρ` is the label
+{lean}`r` as a real number. -/
 private theorem mem_twoHandleTorusRegion_of_lift {a b : ℝ} (n₀ n₁ : ℤ) {r : Fin (p + 2)} {ρ : ℝ}
     (hρ : ((r : ℕ) : ℝ) = ρ) (h₀ : -(2 * p : ℝ)⁻¹ < a + n₀) (h₁ : a + n₀ < 1 - (2 * p : ℝ)⁻¹)
     (h₂ : 0 < b + n₁) (h₃ : b + n₁ < 1) (h₄ : ρ - 1 < p * (a + n₀) + (b + n₁))
@@ -445,8 +468,8 @@ private theorem mem_twoHandleTorusRegion_of_lift {a b : ℝ} (n₀ n₁ : ℤ) {
   subst hρ
   exact coe_mem_twoHandleTorusRegion ![n₀, n₁] h₀ h₁ h₂ h₃ h₄ h₅
 
-/-- A point `t` of the `α`-arc starting at `w_m`, `m / p < t < (m + 1) / p`, has
-`m < p t < m + 1` and `t ≥ 0`. -/
+/-- A point {lean}`t` of the $`\alpha`-arc starting at $`w_m`, $`m / p < t < (m + 1) / p`, has
+$`m < p t < m + 1` and $`t \ge 0`. -/
 private theorem natCast_mul_mem_Ioo [NeZero p] {m : ℕ} {t : ℝ} (ht₀ : (m : ℝ) / p < t)
     (ht₁ : t < (m + 1) / p) : ((m : ℝ) < p * t ∧ p * t < m + 1) ∧ 0 < t := by
   have hp := natCast_pos (p := p)
@@ -455,17 +478,18 @@ private theorem natCast_mul_mem_Ioo [NeZero p] {m : ℕ} {t : ℝ} (ht₀ : (m :
   rw [lt_div_iff₀ hp] at ht₁
   exact ⟨⟨by linarith, by linarith⟩, ht⟩
 
-/-- A point `t > -1 / (2p)` has `p t > -1 / 2`. -/
+/-- A point $`t > -1 / (2p)` has $`p t > -1 / 2`. -/
 private theorem neg_half_lt_natCast_mul [NeZero p] {t : ℝ} (ht : -(2 * p : ℝ)⁻¹ < t) :
     -(1 / 2 : ℝ) < p * t := by
   have h := mul_lt_mul_of_pos_left ht (natCast_pos (p := p))
   rw [mul_neg, natCast_mul_inv_two_mul] at h
   exact h
 
-/-! #### The arcs of `α` -/
+/-! #### The arcs of $`\alpha` -/
 
-/-- **The region to the left of the `α`-arc from `x` to `w_0`.** For `-1 / (2p) < t < 0`, the
-points `(t, ε)` for a small `ε > 0` lie in the region `alphaLeft x = 0` of `twoHandleTriple p`. -/
+/-- *The region to the left of the $`\alpha`-arc from $`x` to $`w_0`.* For $`-1 / (2p) < t < 0`, the
+points $`(t, \varepsilon)` for a small $`\varepsilon > 0` lie in the region
+$`\operatorname{alphaLeft}(x) = 0` of {lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_alphaLeft_inl {t : ℝ} (ht₀ : -(2 * p : ℝ)⁻¹ < t)
     (ht₁ : t < 0) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0, ![(t : UnitAddCircle), (ε : UnitAddCircle)] ∈
@@ -481,9 +505,9 @@ theorem eventually_mem_twoHandleTorusRegion_alphaLeft_inl {t : ℝ} (ht₀ : -(2
   refine mem_twoHandleTorusRegion_of_lift (ρ := 0) 0 0 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the right of the `α`-arc from `x` to `w_0`.** For `-1 / (2p) < t < 0`, the
-points `(t, ε)` for a small `ε < 0` lie in the region `alphaRight x = 1` of
-`twoHandleTriple p`. -/
+/-- *The region to the right of the $`\alpha`-arc from $`x` to $`w_0`.* For $`-1 / (2p) < t < 0`,
+the points $`(t, \varepsilon)` for a small $`\varepsilon < 0` lie in the region
+$`\operatorname{alphaRight}(x) = 1` of {lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_alphaRight_inl {t : ℝ} (ht₀ : -(2 * p : ℝ)⁻¹ < t)
     (ht₁ : t < 0) :
     ∀ᶠ ε : ℝ in 𝓝[<] 0, ![(t : UnitAddCircle), (ε : UnitAddCircle)] ∈
@@ -501,9 +525,10 @@ theorem eventually_mem_twoHandleTorusRegion_alphaRight_inl {t : ℝ} (ht₀ : -(
   refine mem_twoHandleTorusRegion_of_lift (ρ := 1) 0 1 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the left of the `α`-arc starting at `w_m`.** For `t` on that arc,
-`m / p < t < (m + 1) / p` and `t < 1 - 1 / (2p)`, the points `(t, ε)` for a small `ε > 0` lie in
-the region `alphaLeft w_m = m + 1` of `twoHandleTriple p`. -/
+/-- *The region to the left of the $`\alpha`-arc starting at $`w_m`.* For {lean}`t` on that arc,
+$`m / p < t < (m + 1) / p` and $`t < 1 - 1 / (2p)`, the points $`(t, \varepsilon)` for a small
+$`\varepsilon > 0` lie in the region $`\operatorname{alphaLeft}(w_m) = m + 1` of
+{lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_alphaLeft_inr (m : Fin p) {t : ℝ}
     (ht₀ : (m : ℝ) / p < t) (ht₁ : t < (m + 1) / p) (ht : t < 1 - (2 * p : ℝ)⁻¹) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0, ![(t : UnitAddCircle), (ε : UnitAddCircle)] ∈
@@ -518,9 +543,10 @@ theorem eventually_mem_twoHandleTorusRegion_alphaLeft_inr (m : Fin p) {t : ℝ}
   refine mem_twoHandleTorusRegion_of_lift (ρ := (m : ℝ) + 1) 0 0 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the right of the `α`-arc starting at `w_m`.** For `t` on that arc,
-`m / p < t < (m + 1) / p` and `t < 1 - 1 / (2p)`, the points `(t, ε)` for a small `ε < 0` lie in
-the region `alphaRight w_m = m + 2` of `twoHandleTriple p`. -/
+/-- *The region to the right of the $`\alpha`-arc starting at $`w_m`.* For {lean}`t` on that arc,
+$`m / p < t < (m + 1) / p` and $`t < 1 - 1 / (2p)`, the points $`(t, \varepsilon)` for a small
+$`\varepsilon < 0` lie in the region $`\operatorname{alphaRight}(w_m) = m + 2` of
+{lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_alphaRight_inr (m : Fin p) {t : ℝ}
     (ht₀ : (m : ℝ) / p < t) (ht₁ : t < (m + 1) / p) (ht : t < 1 - (2 * p : ℝ)⁻¹) :
     ∀ᶠ ε : ℝ in 𝓝[<] 0, ![(t : UnitAddCircle), (ε : UnitAddCircle)] ∈
@@ -537,11 +563,12 @@ theorem eventually_mem_twoHandleTorusRegion_alphaRight_inr (m : Fin p) {t : ℝ}
   refine mem_twoHandleTorusRegion_of_lift (ρ := (m : ℝ) + 1 + 1) 0 1 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-! #### The arcs of `γ` -/
+/-! #### The arcs of $`\gamma` -/
 
-/-- **The region to the left of the `γ`-arc from `y` to `w_0`.** For `-1 / (2p) < u < 0`, the
-points `(u + p ε, -p u + ε)`, pushed off the point `(u, -p u)` of `γ` in its left normal direction
-`(p, 1)` by a small `ε > 0`, lie in the region `gammaLeft y = 1` of `twoHandleTriple p`. -/
+/-- *The region to the left of the $`\gamma`-arc from $`y` to $`w_0`.* For $`-1 / (2p) < u < 0`, the
+points $`(u + p \varepsilon, -p u + \varepsilon)`, pushed off the point $`(u, -p u)` of $`\gamma` in
+its left normal direction $`(p, 1)` by a small $`\varepsilon > 0`, lie in the region
+$`\operatorname{gammaLeft}(y) = 1` of {lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_gammaLeft_inl {u : ℝ} (hu₀ : -(2 * p : ℝ)⁻¹ < u)
     (hu₁ : u < 0) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0,
@@ -565,10 +592,10 @@ theorem eventually_mem_twoHandleTorusRegion_gammaLeft_inl {u : ℝ} (hu₀ : -(2
   refine mem_twoHandleTorusRegion_of_lift (ρ := 1) 0 0 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the right of the `γ`-arc from `y` to `w_0`.** For `-1 / (2p) < u < 0`, the
-points `(u + p ε, -p u + ε)` for a small `ε < 0`, pushed off the point `(u, -p u)` of `γ` in its
-right normal direction `(-p, -1)`, lie in the region `gammaRight y = 0` of
-`twoHandleTriple p`. -/
+/-- *The region to the right of the $`\gamma`-arc from $`y` to $`w_0`.* For $`-1 / (2p) < u < 0`,
+the points $`(u + p \varepsilon, -p u + \varepsilon)` for a small $`\varepsilon < 0`, pushed off the
+point $`(u, -p u)` of $`\gamma` in its right normal direction $`(-p, -1)`, lie in the region
+$`\operatorname{gammaRight}(y) = 0` of {lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_gammaRight_inl {u : ℝ} (hu₀ : -(2 * p : ℝ)⁻¹ < u)
     (hu₁ : u < 0) :
     ∀ᶠ ε : ℝ in 𝓝[<] 0,
@@ -591,10 +618,11 @@ theorem eventually_mem_twoHandleTorusRegion_gammaRight_inl {u : ℝ} (hu₀ : -(
   refine mem_twoHandleTorusRegion_of_lift (ρ := 0) 0 0 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the left of the `γ`-arc starting at `w_m`.** For `u` on that arc,
-`m / p < u < (m + 1) / p` and `u < 1 - 1 / (2p)`, the points `(u + p ε, -p u + ε)`, pushed off the
-point `(u, -p u)` of `γ` in its left normal direction `(p, 1)` by a small `ε > 0`, lie in the
-region `gammaLeft w_m = m + 2` of `twoHandleTriple p`. -/
+/-- *The region to the left of the $`\gamma`-arc starting at $`w_m`.* For {lean}`u` on that arc,
+$`m / p < u < (m + 1) / p` and $`u < 1 - 1 / (2p)`, the points
+$`(u + p \varepsilon, -p u + \varepsilon)`, pushed off the point $`(u, -p u)` of $`\gamma` in its
+left normal direction $`(p, 1)` by a small $`\varepsilon > 0`, lie in the region
+$`\operatorname{gammaLeft}(w_m) = m + 2` of {lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_gammaLeft_inr (m : Fin p) {u : ℝ}
     (hu₀ : (m : ℝ) / p < u) (hu₁ : u < (m + 1) / p) (hu : u < 1 - (2 * p : ℝ)⁻¹) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0,
@@ -617,10 +645,11 @@ theorem eventually_mem_twoHandleTorusRegion_gammaLeft_inr (m : Fin p) {u : ℝ}
   refine mem_twoHandleTorusRegion_of_lift (ρ := (m : ℝ) + 1 + 1) 0 (m + 1) (by simp)
     ?_ ?_ ?_ ?_ ?_ ?_ <;> push_cast <;> linarith
 
-/-- **The region to the right of the `γ`-arc starting at `w_m`.** For `u` on that arc,
-`m / p < u < (m + 1) / p` and `u < 1 - 1 / (2p)`, the points `(u + p ε, -p u + ε)` for a small
-`ε < 0`, pushed off the point `(u, -p u)` of `γ` in its right normal direction `(-p, -1)`, lie in
-the region `gammaRight w_m = m + 1` of `twoHandleTriple p`. -/
+/-- *The region to the right of the $`\gamma`-arc starting at $`w_m`.* For {lean}`u` on that arc,
+$`m / p < u < (m + 1) / p` and $`u < 1 - 1 / (2p)`, the points
+$`(u + p \varepsilon, -p u + \varepsilon)` for a small $`\varepsilon < 0`, pushed off the point
+$`(u, -p u)` of $`\gamma` in its right normal direction $`(-p, -1)`, lie in the region
+$`\operatorname{gammaRight}(w_m) = m + 1` of {lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_gammaRight_inr (m : Fin p) {u : ℝ}
     (hu₀ : (m : ℝ) / p < u) (hu₁ : u < (m + 1) / p) (hu : u < 1 - (2 * p : ℝ)⁻¹) :
     ∀ᶠ ε : ℝ in 𝓝[<] 0,
@@ -644,12 +673,13 @@ theorem eventually_mem_twoHandleTorusRegion_gammaRight_inr (m : Fin p) {u : ℝ}
   refine mem_twoHandleTorusRegion_of_lift (ρ := (m : ℝ) + 1) 0 (m + 1) (by simp)
     ?_ ?_ ?_ ?_ ?_ ?_ <;> push_cast <;> linarith
 
-/-! #### The arcs of `β` -/
+/-! #### The arcs of $`\beta` -/
 
-/-- **The region to the left of the `β`-arc from `x` to `y`.** That arc of `β`, oriented by
-decreasing `y`, covers `-1 / 2 < y < 0`. For such `y`, the points `(-1 / (2p) + ε, y)`, pushed off
-`β` in its left normal direction `(1, 0)` by a small `ε > 0`, lie in the region `betaLeft x = 1`
-of `twoHandleTriple p`. -/
+/-- *The region to the left of the $`\beta`-arc from $`x` to {lean}`y`.* That arc of $`\beta`,
+oriented by decreasing {lean}`y`, covers $`-1 / 2 < y < 0`. For such {lean}`y`, the points
+$`(-1 / (2p) + \varepsilon, y)`, pushed off $`\beta` in its left normal direction $`(1, 0)` by a
+small $`\varepsilon > 0`, lie in the region $`\operatorname{betaLeft}(x) = 1` of
+{lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_betaLeft_inl {y : ℝ} (hy₀ : -(1 / 2 : ℝ) < y)
     (hy₁ : y < 0) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0,
@@ -668,9 +698,10 @@ theorem eventually_mem_twoHandleTorusRegion_betaLeft_inl {y : ℝ} (hy₀ : -(1 
   refine mem_twoHandleTorusRegion_of_lift (ρ := 1) 0 1 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the right of the `β`-arc from `x` to `y`.** For `-1 / 2 < y < 0`, the points
-`(-1 / (2p) + ε, y)` for a small `ε < 0`, pushed off `β` in its right normal direction `(-1, 0)`,
-lie in the region `betaRight x = p + 1` of `twoHandleTriple p`. -/
+/-- *The region to the right of the $`\beta`-arc from $`x` to {lean}`y`.* For $`-1 / 2 < y < 0`, the
+points $`(-1 / (2p) + \varepsilon, y)` for a small $`\varepsilon < 0`, pushed off $`\beta` in its
+right normal direction $`(-1, 0)`, lie in the region $`\operatorname{betaRight}(x) = p + 1` of
+{lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_betaRight_inl {y : ℝ} (hy₀ : -(1 / 2 : ℝ) < y)
     (hy₁ : y < 0) :
     ∀ᶠ ε : ℝ in 𝓝[<] 0,
@@ -689,10 +720,11 @@ theorem eventually_mem_twoHandleTorusRegion_betaRight_inl {y : ℝ} (hy₀ : -(1
   refine mem_twoHandleTorusRegion_of_lift (ρ := (p : ℝ) + 1) 1 1 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the left of the `β`-arc from `y` to `x`.** That arc of `β`, oriented by
-decreasing `y`, covers `0 < y < 1 / 2`. For such `y`, the points `(-1 / (2p) + ε, y)`, pushed off
-`β` in its left normal direction `(1, 0)` by a small `ε > 0`, lie in the region `betaLeft y = 0` of
-`twoHandleTriple p`. -/
+/-- *The region to the left of the $`\beta`-arc from {lean}`y` to $`x`.* That arc of $`\beta`,
+oriented by decreasing {lean}`y`, covers $`0 < y < 1 / 2`. For such {lean}`y`, the points
+$`(-1 / (2p) + \varepsilon, y)`, pushed off $`\beta` in its left normal direction $`(1, 0)` by a
+small $`\varepsilon > 0`, lie in the region $`\operatorname{betaLeft}(y) = 0` of
+{lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_betaLeft_inr [NeZero p] {y : ℝ} (hy₀ : 0 < y)
     (hy₁ : y < 1 / 2) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0,
@@ -711,9 +743,10 @@ theorem eventually_mem_twoHandleTorusRegion_betaLeft_inr [NeZero p] {y : ℝ} (h
   refine mem_twoHandleTorusRegion_of_lift (ρ := 0) 0 0 (by simp) ?_ ?_ ?_ ?_ ?_ ?_ <;>
     push_cast <;> linarith
 
-/-- **The region to the right of the `β`-arc from `y` to `x`.** For `0 < y < 1 / 2`, the points
-`(-1 / (2p) + ε, y)` for a small `ε < 0`, pushed off `β` in its right normal direction `(-1, 0)`,
-lie in the region `betaRight y = p` of `twoHandleTriple p`. -/
+/-- *The region to the right of the $`\beta`-arc from {lean}`y` to $`x`.* For $`0 < y < 1 / 2`, the
+points $`(-1 / (2p) + \varepsilon, y)` for a small $`\varepsilon < 0`, pushed off $`\beta` in its
+right normal direction $`(-1, 0)`, lie in the region {forward_lean}`betaRight y = p` of
+{lean}`twoHandleTriple p`. -/
 theorem eventually_mem_twoHandleTorusRegion_betaRight_inr [NeZero p] {y : ℝ} (hy₀ : 0 < y)
     (hy₁ : y < 1 / 2) :
     ∀ᶠ ε : ℝ in 𝓝[<] 0,

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative conditional expectation on Bochner Lᵖ
 
 Relative conditional expectation defines a contractive projection on Bochner Lᵖ whenever
-the conditioning measure is sigma-finite and `1 ≤ p ≤ ∞`. Unlike conditional expectation
+the conditioning measure is sigma-finite and $`1 \le p \le \infty`. Unlike conditional expectation
 defined only on integrable functions, this operator also applies to nonintegrable Lᵖ functions
 on infinite measure spaces. Its tower laws allow successive conditional differences to be
 treated as continuous linear projections.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§2.6 and 3.1.
 -/
 
@@ -36,7 +39,7 @@ variable {Ω E : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
   (p : ℝ≥0∞) [Fact (1 ≤ p)] (hm : m ≤ m₀) [SigmaFinite (μ.trim hm)]
 
 /-- Relative conditional expectation as a contractive continuous linear operator on Lᵖ.
-It is characterized by `isRelativeCondExp_relativeCondExpLpCLM`. -/
+It is characterized by {forward}`isRelativeCondExp_relativeCondExpLpCLM`. -/
 def relativeCondExpLpCLM : Lp E p μ →L[𝕜] Lp E p μ := by
   have := (ContinuousConstSMul.smulCommClass_real 𝕜 E).symm
   let g (f : Lp E p μ) := ((Lp.memLp f).sigmaIntegrable hm Fact.out).exists_isRelativeCondExp hm

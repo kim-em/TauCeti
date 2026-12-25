@@ -9,29 +9,33 @@ public import TauCeti.LowDimTopology.Plumbing.Cube.Map
 public import TauCeti.LowDimTopology.Plumbing.Map
 public import TauCeti.LowDimTopology.Plumbing.Signed.Genus.Basic
 public import TauCeti.LowDimTopology.Plumbing.Signed.Relabel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A change of the vertex order of the integral lattice complex
 
-The integral lattice complex `TauCeti.PlumbingGraph.genusLatticeDifferential` of a plumbing graph
-with genus decorations orients its cubes by a linear order of the vertices. This file shows that
-the complex does not depend on that order up to the orientation isomorphism: relabelling the
-vertices along an equivalence `e : V ≃ W` of linearly ordered vertex sets
-(`TauCeti.PlumbingGraph.map`) carries the genus-corrected cube weights to the genus-corrected cube
-weights of the relabelled graph (`TauCeti.PlumbingGraph.genusCubeWeight_map`), so the orientation
-isomorphism `TauCeti.PlumbingCube.orientationEquiv` intertwines the two differentials. A change of
-the vertex order is the case of a vertex set with two linear orders, the second one carried by a
-type synonym; the genus-zero case is the oriented lattice differential
-`TauCeti.PlumbingGraph.signedLatticeDifferential`.
+The integral lattice complex {name}`TauCeti.PlumbingGraph.genusLatticeDifferential` of a plumbing
+graph with genus decorations orients its cubes by a linear order of the vertices. This file shows
+that the complex does not depend on that order up to the orientation isomorphism: relabelling the
+vertices along an equivalence $`e : V \simeq W` of linearly ordered vertex sets
+({name}`TauCeti.PlumbingGraph.map`) carries the genus-corrected cube weights to the genus-corrected
+cube weights of the relabelled graph ({forward}`TauCeti.PlumbingGraph.genusCubeWeight_map`), so the
+orientation isomorphism {name}`TauCeti.PlumbingCube.orientationEquiv` intertwines the two
+differentials. A change of the vertex order is the case of a vertex set with two linear orders, the
+second one carried by a type synonym; the genus-zero case is the oriented lattice differential
+{name}`TauCeti.PlumbingGraph.signedLatticeDifferential`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.genusCubeWeight_map`: relabelling preserves the genus-corrected cube
-  weight.
-* `TauCeti.PlumbingGraph.genusLatticeDifferential_comp_orientationEquiv`: **a relabelling of the
-  vertices, in particular a change of the vertex order, induces the orientation isomorphism** of
+* {forward}`TauCeti.PlumbingGraph.genusCubeWeight_map`: relabelling preserves the genus-corrected
+  cube weight.
+* {forward}`TauCeti.PlumbingGraph.genusLatticeDifferential_comp_orientationEquiv`: *a relabelling of
+  the vertices, in particular a change of the vertex order, induces the orientation isomorphism* of
   the integral lattice complexes.
-* `TauCeti.PlumbingGraph.signedLatticeDifferential_comp_orientationEquiv`: the same in genus zero.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferential_comp_orientationEquiv`: the same in
+  genus zero.
 
 ## References
 
@@ -60,7 +64,7 @@ theorem genusEdgeWeight_map (x : V → ℤ) (v : V) :
   rw [genusEdgeWeight_def, genusEdgeWeight_def, hx, characteristicWeight_map,
     characteristicWeight_map, Function.comp_apply, e.symm_apply_apply]
 
-/-- **Relabelling preserves the genus-corrected cube weight.** -/
+/-- *Relabelling preserves the genus-corrected cube weight.* -/
 @[simp]
 theorem genusCubeWeight_map (C : PlumbingCube V) :
     (P.map e).genusCubeWeight (P.mapCharacteristic e k) (g ∘ e.symm) (C.map e) =
@@ -83,11 +87,11 @@ theorem genusCubeWeight_map (C : PlumbingCube V) :
 
 variable (R : Type*) [CommRing R]
 
-/-- **A relabelling of the vertices induces the orientation isomorphism of the integral lattice
-complexes.** For an equivalence `e : V ≃ W` of linearly ordered vertex sets, the orientation
-isomorphism intertwines the genus-corrected lattice differential of `P` with that of the
-relabelled graph `P.map e`, with the relabelled characteristic covector and genus decorations. A
-change of the vertex order is the case of a vertex set with two linear orders. -/
+/-- *A relabelling of the vertices induces the orientation isomorphism of the integral lattice
+complexes.* For an equivalence $`e : V \simeq W` of linearly ordered vertex sets, the orientation
+isomorphism intertwines the genus-corrected lattice differential of {lean}`P` with that of the
+relabelled graph {lean}`P.map e`, with the relabelled characteristic covector and genus decorations.
+A change of the vertex order is the case of a vertex set with two linear orders. -/
 theorem genusLatticeDifferential_comp_orientationEquiv :
     (P.map e).genusLatticeDifferential (P.mapCharacteristic e k) (g ∘ e.symm) R ∘ₗ
         (PlumbingCube.orientationEquiv R[X] e).toLinearMap =
@@ -95,9 +99,9 @@ theorem genusLatticeDifferential_comp_orientationEquiv :
   rw [genusLatticeDifferential_def, genusLatticeDifferential_def]
   exact PlumbingCube.signedWeightedBoundary_comp_orientationEquiv R e (P.genusCubeWeight_map e k g)
 
-/-- **A relabelling of the vertices induces the orientation isomorphism of the oriented lattice
-complexes**, the genus-zero case of
-`TauCeti.PlumbingGraph.genusLatticeDifferential_comp_orientationEquiv`. -/
+/-- *A relabelling of the vertices induces the orientation isomorphism of the oriented lattice
+complexes*, the genus-zero case of
+{name}`TauCeti.PlumbingGraph.genusLatticeDifferential_comp_orientationEquiv`. -/
 theorem signedLatticeDifferential_comp_orientationEquiv :
     (P.map e).signedLatticeDifferential R (P.mapCharacteristic e k) ∘ₗ
         (PlumbingCube.orientationEquiv R[X] e).toLinearMap =

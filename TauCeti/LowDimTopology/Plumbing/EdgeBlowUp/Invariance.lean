@@ -9,78 +9,86 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import TauCeti.LowDimTopology.Plumbing.EdgeBlowUp
 public import TauCeti.LowDimTopology.Plumbing.Filtration.Projection
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice homology is invariant under blowing up an edge of a bipartite graph
 
-Let `P'` be the blow-up of a plumbing graph `P` along an edge `uv`, and `k'` the characteristic
-covector of `P'` extending a characteristic covector `k` of `P` by an odd value `2 m + 1` on the
-exceptional class. If the graph of `P` is bipartite, for instance a tree, this file proves that the
-lattice homology of `(P', k')` is isomorphic to that of `(P, k)` as an `𝔽₂[U]`-module in every
-cubical degree (`TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpEdge`), by a homotopy
-equivalence of lattice complexes (`TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv`).
+Let $`P'` be the blow-up of a plumbing graph $`P` along an edge $`uv`, and $`k'` the characteristic
+covector of $`P'` extending a characteristic covector $`k` of $`P` by an odd value $`2m + 1` on the
+exceptional class. If the graph of $`P` is bipartite, for instance a tree, this file proves that the
+lattice homology of $`(P', k')` is isomorphic to that of $`(P, k)` as an $`\mathbb{F}_2[U]`-module
+in every cubical degree ({forward}`TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpEdge`),
+by a homotopy equivalence of lattice complexes
+({forward}`TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv`).
 
-**The weights.** In the coordinates `y` of the blow-up, the weight of a lattice point is the weight
-of the point `y|_V` of `P` below it plus `s (s - 2 m - 1) / 2`, where `s = y none - y u - y v`
-is the exceptional multiplicity (`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpEdge`).
-Along each fibre of the projection forgetting the coordinate `none` this is a convex function,
-minimal, with value `-κ` for `κ = m (m + 1) / 2`, exactly where `s` is `m` or `m + 1`. So the
-projection `TauCeti.PlumbingCube.dropNoneChain` raises weights by at most `κ`
-(`TauCeti.PlumbingGraph.characteristicWeight_le_blowUpEdge_add`, at every lattice point), exactly
-as for the blow-up of a vertex (`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance`).
+*The weights.* In the coordinates $`y` of the blow-up, the weight of a lattice point is the weight
+of the point $`y|_V` of $`P` below it plus $`s(s - 2m - 1) / 2`, where
+$`s = y(\operatorname{none}) - y(u) - y(v)` is the exceptional multiplicity
+({name}`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpEdge`). Along each fibre of the
+projection forgetting the coordinate {name}`none` this is a convex function, minimal, with value
+$`-\kappa` for $`\kappa = m (m + 1) / 2`, exactly where $`s` is $`m` or $`m + 1`. So the projection
+{name}`TauCeti.PlumbingCube.dropNoneChain` raises weights by at most $`\kappa`
+({name}`TauCeti.PlumbingGraph.characteristicWeight_le_blowUpEdge_add`, at every lattice point),
+exactly as for the blow-up of a vertex
+({module -checked}`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance`).
 
-**Common heights.** The difference with the blow-up of a vertex is the section. The minimal
-exceptional multiplicities over a lattice point `x` of `P` sit at the heights
-`x u + x v + m` and `x u + x v + m + 1` of the coordinate `none`, which move by two across a square
-of `P` spanning the directions `u` and `v`; no lift of such a square through these heights is a
-union of cubes. Instead, each cube `D` of `P` is lifted through a single height, at which all the
-vertices of `D` have weight at most `w(D) - κ`
-(`TauCeti.PlumbingGraph.exists_forall_characteristicWeight_blowUpEdge_le_sub`). Such a height
-exists unless a vertex of `D` with the coordinates of `D` at `u` and `v` and a vertex with both
-these coordinates raised by one both have the maximal weight `w(D)`. On a bipartite graph this
-does not happen
-(`TauCeti.PlumbingGraph.characteristicWeight_add_characteristicWeight_lt_two_mul`): the two
+*Common heights.* The difference with the blow-up of a vertex is the section. The minimal
+exceptional multiplicities over a lattice point $`x` of $`P` sit at the heights $`x(u) + x(v) + m`
+and $`x(u) + x(v) + m + 1` of the coordinate {name}`none`, which move by two across a square of $`P`
+spanning the directions $`u` and $`v`; no lift of such a square through these heights is a union of
+cubes. Instead, each cube $`D` of $`P` is lifted through a single height, at which all the vertices
+of $`D` have weight at most $`w(D) - \kappa`
+({forward}`TauCeti.PlumbingGraph.exists_forall_characteristicWeight_blowUpEdge_le_sub`). Such a
+height exists unless a vertex of $`D` with the coordinates of $`D` at $`u` and $`v` and a vertex
+with both these coordinates raised by one both have the maximal weight $`w(D)`. On a bipartite graph
+this does not happen
+({forward}`TauCeti.PlumbingGraph.characteristicWeight_add_characteristicWeight_lt_two_mul`): the two
 vertices can be traded for two others with the same sum, one of them obtained by moving only the
 coordinates on one side of the bipartition, and the weights are strictly larger on the new pair
-because the edge `uv` crosses between the sides. With these heights, the section and the homotopy
-of `TauCeti.LowDimTopology.Plumbing.Cube.Level` respect the weights: the section sends
-`S_n(P, k)` into `S_{n - κ}(P', k')`, by convexity of the weight along the fibres, and the homotopy
-stays inside each `S_n(P', k')`. These are the hypotheses of
-`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`, which lifts the cubical identities `π σ = id` and
-`∂ H + H ∂ = id + σ π` to a homotopy equivalence of `𝔽₂[U]`-lattice complexes, as for the blow-up
-of a vertex.
+because the edge $`uv` crosses between the sides. With these heights, the section and the homotopy
+of {module}`TauCeti.LowDimTopology.Plumbing.Cube.Level` respect the weights: the section sends
+$`S_n(P, k)` into $`S_{n - \kappa}(P', k')`, by convexity of the weight along the fibres, and the
+homotopy stays inside each $`S_n(P', k')`. These are the hypotheses of
+{name}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`, which lifts the cubical identities
+$`\pi \sigma = id` and $`\partial H + H \partial = id + \sigma \pi` to a homotopy equivalence of
+$`\mathbb{F}_2[U]`-lattice complexes, as for the blow-up of a vertex.
 
 No negative-definiteness is needed. The bipartite hypothesis cannot be dropped: the triangle on
-`u`, `v`, `w` with all framings `-3` is negative definite, and for the characteristic covector
-`(1, 1, 1)` and exceptional value `1` the degree-two lattice homology of its blow-up along `uv` is a
-`U`-torsion `𝔽₂`, while that of the triangle vanishes. There the corners `E_w` below the edge and
-`E_u + E_v` above it, in the unit cube at the origin, both have the maximal weight `1`, so no common
-height exists. This counterexample is a direct computation of the sublevel homology and is not
-formalized here.
+$`u`, $`v`, $`w` with all framings $`-3` is negative definite, and for the characteristic covector
+$`(1, 1, 1)` and exceptional value $`1` the degree-two lattice homology of its blow-up along $`uv`
+is a $`U`-torsion $`\mathbb{F}_2`, while that of the triangle vanishes. There the corners $`E_w`
+below the edge and $`E_u + E_v` above it, in the unit cube at the origin, both have the maximal
+weight $`1`, so no common height exists. This counterexample is a direct computation of the sublevel
+homology and is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv`: the homotopy equivalence between the lattice
-  complex of the edge blow-up and that of `P`, for a bipartite graph.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv`: the homotopy equivalence between the
+  lattice complex of the edge blow-up and that of $`P`, for a bipartite graph.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicWeight_add_characteristicWeight_lt_two_mul`: on a bipartite
-  graph, the corners of a cube below and above an edge `uv` are not both of maximal weight.
-* `TauCeti.PlumbingGraph.exists_forall_characteristicWeight_blowUpEdge_le_sub`: every cube of a
-  bipartite graph has a height at which its lifted vertices have weight at most `w(D) - κ`.
-* `TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpEdge`: **blow-up invariance of
-  lattice homology** along an edge of a bipartite graph, for every odd value on the exceptional
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_add_characteristicWeight_lt_two_mul`: on a
+  bipartite graph, the corners of a cube below and above an edge $`uv` are not both of maximal
+  weight.
+* {forward}`TauCeti.PlumbingGraph.exists_forall_characteristicWeight_blowUpEdge_le_sub`: every cube
+  of a bipartite graph has a height at which its lifted vertices have weight at most
+  $`w(D) - \kappa`.
+* {forward}`TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpEdge`: *blow-up invariance of
+  lattice homology* along an edge of a bipartite graph, for every odd value on the exceptional
   class.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Proposition 3.4.2 (invariance under the
   blow-up of a vertex, by projection in the direction of the exceptional class, the method followed
-  here) and Remark 3.4.3(a) (the homological form over `𝔽₂[U]`). The source leaves the blow-up of
-  an edge to the reader; the common-height section, the bipartite corner argument and the need for
-  the bipartite hypothesis are new here.
+  here) and Remark 3.4.3(a) (the homological form over $`\mathbb{F}_2[U]`). The source leaves the
+  blow-up of an edge to the reader; the common-height section, the bipartite corner argument and the
+  need for the bipartite hypothesis are new here.
 -/
 
 public section
@@ -144,11 +152,11 @@ private theorem one_le_intersectionForm_ite {σ d : V → ℤ}
     simp only [h.symm, ↓reduceIte, hd₁_def, hd₂_def, hdu, hdv, h₁, hσv]
     norm_num
 
-/-- **On a bipartite graph, the corners of a cube below and above an edge are not both of maximal
-weight.** Let `u` and `v` be adjacent vertices of a bipartite plumbing graph, and let `y` and `y'`
-be vertices of the cube based at `x` with directions `S`, with `y` equal to `x` at `u` and `v` and
-`y'` equal to `x + 1` there. Then the weights of `y` and `y'` add up to less than twice the weight
-of the cube. -/
+/-- *On a bipartite graph, the corners of a cube below and above an edge are not both of maximal
+weight.* Let {lean}`u` and {lean}`v` be adjacent vertices of a bipartite plumbing graph, and let
+{lean}`y` and {lean}`y'` be vertices of the cube based at {lean}`x` with directions {lean}`S`, with
+{lean}`y` equal to {lean}`x` at {lean}`u` and {lean}`v` and {lean}`y'` equal to $`x + 1` there. Then
+the weights of {lean}`y` and {lean}`y'` add up to less than twice the weight of the cube. -/
 theorem characteristicWeight_add_characteristicWeight_lt_two_mul (hP : P.toSimpleGraph.IsBipartite)
     {u v : V} (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) {x y y' : V → ℤ}
     {S : Finset V} (hy : y ∈ cubeVertices x S) (hy' : y' ∈ cubeVertices x S) (hyu : y u = x u)
@@ -207,10 +215,10 @@ variable {u v : V} (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) (
 
 /-! ### Common heights of the cubes -/
 
-/-- **Every cube of a bipartite graph has a common height in the edge blow-up.** For the
-exceptional value `2 m + 1`, every cube `D` of `P` has a height `z` such that each of its vertices
-`y`, lifted to the height `z` in the coordinate `none` of the blow-up along an edge, has weight at
-most `w(D) - m (m + 1) / 2`. -/
+/-- *Every cube of a bipartite graph has a common height in the edge blow-up.* For the exceptional
+value $`2m + 1`, every cube {lean}`D` of {lean}`P` has a height $`z` such that each of its vertices
+$`y`, lifted to the height $`z` in the coordinate {name}`none` of the blow-up along an edge, has
+weight at most $`w(D) - m(m + 1) / 2`. -/
 theorem exists_forall_characteristicWeight_blowUpEdge_le_sub (hP : P.toSimpleGraph.IsBipartite)
     (D : PlumbingCube V) :
     ∃ z : ℤ, ∀ y ∈ D.vertices,
@@ -260,7 +268,7 @@ theorem exists_forall_characteristicWeight_blowUpEdge_le_sub (hP : P.toSimpleGra
       have hlt := lt_of_le_of_ne hle hne
       nlinarith
 
-/-- The common heights chosen for the cubes of `P`. -/
+/-- The common heights chosen for the cubes of {lean}`P`. -/
 private noncomputable def edgeLevel (hP : P.toSimpleGraph.IsBipartite) (D : PlumbingCube V) : ℤ :=
   (exists_forall_characteristicWeight_blowUpEdge_le_sub h k m hP D).choose
 
@@ -327,7 +335,7 @@ private theorem levelStrip_single_mem_sublevelCubeChains {G : PlumbingCube V} {a
     (by rw [max_sub_sub_right, max_sub_sub_right]; linarith)
   linarith
 
-/-- **The section lowers weights by `m (m + 1) / 2`.** -/
+/-- *The section lowers weights by $`m(m + 1) / 2`.* -/
 private theorem levelSection_single_mem_sublevelCubeChains (hP : P.toSimpleGraph.IsBipartite)
     (D : PlumbingCube V) :
     levelSection (edgeLevel h k m hP) (Finsupp.single D 1) ∈
@@ -354,7 +362,7 @@ private theorem levelSection_single_mem_sublevelCubeChains (hP : P.toSimpleGraph
     (hface _ (D.vertices_upperFace_subset w.property)
       (PlumbingCube.characteristicWeight_upperFace_le P k D w.property))
 
-/-- **The homotopy does not raise weights.** -/
+/-- *The homotopy does not raise weights.* -/
 private theorem levelHomotopy_single_mem_sublevelCubeChains (hP : P.toSimpleGraph.IsBipartite)
     (C : PlumbingCube (Option V)) :
     levelHomotopy (edgeLevel h k m hP) (Finsupp.single C 1) ∈
@@ -382,12 +390,12 @@ private theorem levelHomotopy_single_mem_sublevelCubeChains (hP : P.toSimpleGrap
 
 variable (hP : P.toSimpleGraph.IsBipartite)
 
-/-- **The lattice complex of an edge blow-up of a bipartite graph is homotopy equivalent to the
-original one.** For the characteristic covector of the blow-up with the odd value `2 m + 1` on the
+/-- *The lattice complex of an edge blow-up of a bipartite graph is homotopy equivalent to the
+original one.* For the characteristic covector of the blow-up with the odd value $`2m + 1` on the
 exceptional class, the lift of the cubical projection forgetting the exceptional coordinate is a
-homotopy equivalence of `𝔽₂[U]`-lattice complexes. Its homotopy inverse is the lift of a cubical
-section through common heights of the cubes of `P`; the section followed by the projection is the
-identity on the nose. -/
+homotopy equivalence of $`\mathbb{F}_2[U]`-lattice complexes. Its homotopy inverse is the lift of a
+cubical section through common heights of the cubes of {lean}`P`; the section followed by the
+projection is the identity on the nose. -/
 noncomputable def blowUpEdgeHomotopyEquiv :
     HomotopyEquiv ((P.blowUpEdge u v h).latticeChainComplex
         (P.blowUpEdgeCharacteristic u v h k (2 * m + 1) (odd_two_mul_add_one m)))
@@ -396,9 +404,9 @@ noncomputable def blowUpEdgeHomotopyEquiv :
     (levelSection_single_mem_sublevelCubeChains h k m hP)
     (levelHomotopy_single_mem_sublevelCubeChains h k m hP)
 
-/-- The homotopy equivalence `TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv` is, in each cubical
-degree, the lift of the cubical projection `TauCeti.PlumbingCube.dropNoneChain` with weight shift
-`m (m + 1) / 2`. -/
+/-- The homotopy equivalence {name}`TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv` is, in each
+cubical degree, the lift of the cubical projection {name}`TauCeti.PlumbingCube.dropNoneChain` with
+weight shift $`m(m + 1) / 2`. -/
 theorem coe_blowUpEdgeHomotopyEquiv_hom_f_apply (q : ℕ)
     (c : ((P.blowUpEdge u v h).latticeChainComplex
       (P.blowUpEdgeCharacteristic u v h k (2 * m + 1) (odd_two_mul_add_one m))).X q) :
@@ -411,19 +419,20 @@ theorem coe_blowUpEdgeHomotopyEquiv_hom_f_apply (q : ℕ)
           PlumbingChain (Option V)) :=
   P.coe_dropNoneHomotopyEquiv_hom_f_apply k _ _ _ q c
 
-/-- The homotopy inverse of `TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv` is a right inverse on
-the nose: the section followed by the projection is the identity of the lattice complex of `P`. -/
+/-- The homotopy inverse of {name}`TauCeti.PlumbingGraph.blowUpEdgeHomotopyEquiv` is a right inverse
+on the nose: the section followed by the projection is the identity of the lattice complex of
+{lean}`P`. -/
 @[simp]
 theorem blowUpEdgeHomotopyEquiv_inv_hom_id :
     (blowUpEdgeHomotopyEquiv h k m hP).inv ≫ (blowUpEdgeHomotopyEquiv h k m hP).hom =
       𝟙 (P.latticeChainComplex k) :=
   P.dropNoneHomotopyEquiv_inv_hom_id k _ _ _
 
-/-- **Lattice homology is invariant under blowing up an edge of a bipartite graph.** For every
-odd value `ε` on the exceptional class, the lattice homology of the blow-up of `P` along an edge,
-for the characteristic covector extending `k` by `ε`, is isomorphic to the lattice homology of `P`
-for `k`, as an `𝔽₂[U]`-module in every cubical degree, provided the graph of `P` is bipartite (for
-instance a tree). -/
+/-- *Lattice homology is invariant under blowing up an edge of a bipartite graph.* For every odd
+value {lean}`ε` on the exceptional class, the lattice homology of the blow-up of {lean}`P` along an
+edge, for the characteristic covector extending {lean}`k` by {lean}`ε`, is isomorphic to the lattice
+homology of {lean}`P` for {lean}`k`, as an $`\mathbb{F}_2[U]`-module in every cubical degree,
+provided the graph of {lean}`P` is bipartite (for instance a tree). -/
 theorem nonempty_latticeChainHomology_blowUpEdge (hP : P.toSimpleGraph.IsBipartite) (ε : ℤ)
     (hε : Odd ε) (q : ℕ) :
     Nonempty ((P.blowUpEdge u v h).latticeChainHomology

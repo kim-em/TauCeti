@@ -6,39 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation symmetry of the plumbing-lattice weight function
 
 The spin^c structures of a plumbed three-manifold are encoded by characteristic covectors of the
-plumbing lattice, and spin^c **conjugation** acts by negating the covector. The involution itself,
-`PlumbingGraph.conjugate`, lives at the characteristic-covector layer in `Characteristic.lean`;
-this file proves its compatibility with the characteristic weight function `χ_k(x)` from
-`Weight/Basic.lean`: conjugating the covector while negating the lattice point leaves the weight
-unchanged,
+plumbing lattice, and spin^c *conjugation* acts by negating the covector. The involution itself,
+{name (full := TauCeti.PlumbingGraph.conjugate)}`PlumbingGraph.conjugate`, lives at the
+characteristic-covector layer in {module}`TauCeti.LowDimTopology.Plumbing.Characteristic`; this file
+proves its compatibility with the characteristic weight function $`\chi_k(x)` from
+{module}`TauCeti.LowDimTopology.Plumbing.Weight.Basic`: conjugating the covector while negating the
+lattice point leaves the weight unchanged,
 
-`χ_{-k}(-x) = χ_k(x)`,
+$`\chi_{-k}(-x) = \chi_k(x)`,
 
 the symmetry that descends to the conjugation involution on Némethi's lattice homology. Together
-with the linear relation `χ_{-k}(x) + χ_k(x) = -(x · x)` it pins down how the conjugate weight is
-obtained from the original.
+with the linear relation $`\chi_{-k}(x) + \chi_k(x) = -(x \cdot x)` it pins down how the conjugate
+weight is obtained from the original.
 
-The underlying identities are purely about the numerator `⟨k, x⟩ + x · x`: negating both
-arguments fixes it, while negating only the covector reflects it through `2 (x · x)`. These hold
-for arbitrary covectors and are stated first; the weight statements then follow from the doubling
-equation `two_mul_characteristicWeight`, with no integer division to discharge.
+The underlying identities are purely about the numerator $`\langle k, x\rangle + x \cdot x`:
+negating both arguments fixes it, while negating only the covector reflects it through
+$`2 (x \cdot x)`. These hold for arbitrary covectors and are stated first; the weight statements
+then follow from the doubling equation
+{name (full := TauCeti.PlumbingGraph.two_mul_characteristicWeight)}`two_mul_characteristicWeight`,
+with no integer division to discharge.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicWeightNumerator_neg_neg`: negating both arguments fixes the
-  weight numerator.
-* `TauCeti.PlumbingGraph.characteristicWeightNumerator_neg_left`: negating only the covector
-  reflects the numerator through `2 (x · x)`.
-* `TauCeti.PlumbingGraph.characteristicWeight_conjugate_neg`: the conjugation symmetry
-  `χ_{-k}(-x) = χ_k(x)`.
-* `TauCeti.PlumbingGraph.characteristicWeight_conjugate_add`: the linear relation
-  `χ_{-k}(x) + χ_k(x) = -(x · x)`.
-* `TauCeti.PlumbingGraph.characteristicWeight_conjugate_canonical_single`: the conjugate
+* {forward}`TauCeti.PlumbingGraph.characteristicWeightNumerator_neg_neg`: negating both arguments
+  fixes the weight numerator.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeightNumerator_neg_left`: negating only the
+  covector reflects the numerator through $`2 (x \cdot x)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_conjugate_neg`: the conjugation symmetry
+  $`\chi_{-k}(-x) = \chi_k(x)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_conjugate_add`: the linear relation
+  $`\chi_{-k}(x) + \chi_k(x) = -(x \cdot x)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_conjugate_canonical_single`: the conjugate
   canonical weight on a plumbing basis sphere.
 
 ## References
@@ -60,7 +66,7 @@ section Form
 variable [DecidableEq V] [Fintype V]
 
 /-- Negating both the covector and the lattice point fixes the weight numerator: each linear term
-`k v * x v` is unchanged and the quadratic term `x · x` is even in `x`. -/
+$`k(v) \cdot x(v)` is unchanged and the quadratic term $`x \cdot x` is even in {lean}`x`. -/
 @[simp]
 theorem characteristicWeightNumerator_neg_neg (k x : V → ℤ) :
     P.characteristicWeightNumerator (-k) (-x) = P.characteristicWeightNumerator k x := by
@@ -70,7 +76,7 @@ theorem characteristicWeightNumerator_neg_neg (k x : V → ℤ) :
     simp only [Pi.neg_apply, neg_mul_neg]
   · simp only [map_neg, LinearMap.neg_apply, neg_neg]
 
-/-- Negating only the covector reflects the weight numerator through `2 (x · x)`: the quadratic
+/-- Negating only the covector reflects the weight numerator through $`2 (x \cdot x)`: the quadratic
 term is untouched while the linear term changes sign. -/
 theorem characteristicWeightNumerator_neg_left (k x : V → ℤ) :
     P.characteristicWeightNumerator (-k) x =
@@ -81,8 +87,8 @@ theorem characteristicWeightNumerator_neg_left (k x : V → ℤ) :
   rw [hsum]
   ring
 
-/-- **Conjugation symmetry of the lattice weight.** Conjugating the covector and negating the
-lattice point leaves the characteristic weight unchanged: `χ_{-k}(-x) = χ_k(x)`. This is the
+/-- *Conjugation symmetry of the lattice weight.* Conjugating the covector and negating the
+lattice point leaves the characteristic weight unchanged: $`\chi_{-k}(-x) = \chi_k(x)`. This is the
 identity behind the conjugation involution of lattice homology. -/
 @[simp]
 theorem characteristicWeight_conjugate_neg (k : P.characteristicVectors) (x : V → ℤ) :
@@ -93,7 +99,7 @@ theorem characteristicWeight_conjugate_neg (k : P.characteristicVectors) (x : V 
       characteristicWeightNumerator_neg_neg]
   omega
 
-/-- The conjugate and original weights at a fixed lattice point sum to `-(x · x)`: a linear
+/-- The conjugate and original weights at a fixed lattice point sum to $`-(x \cdot x)`: a linear
 relation expressing the conjugate weight through the intersection form. -/
 theorem characteristicWeight_conjugate_add (k : P.characteristicVectors) (x : V → ℤ) :
     P.characteristicWeight (P.conjugate k) x + P.characteristicWeight k x =
@@ -105,8 +111,8 @@ theorem characteristicWeight_conjugate_add (k : P.characteristicVectors) (x : V 
     ring
   omega
 
-/-- The conjugate of the canonical characteristic covector has weight `-P.weight v - 1` on the
-plumbing basis sphere at `v`. -/
+/-- The conjugate of the canonical characteristic covector has weight {lean}`-P.weight v - 1` on the
+plumbing basis sphere at {lean}`v`. -/
 @[simp]
 theorem characteristicWeight_conjugate_canonical_single (v : V) :
     P.characteristicWeight

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally almost everywhere constant functions
@@ -15,7 +18,7 @@ A function that is almost everywhere constant near each point of a preconnected 
 everywhere equal to a single constant on the whole set, provided the measure charges every
 nonempty open set and the set is Lindelöf (for instance, any set in a second-countable or, more
 generally, hereditarily Lindelöf space). This is the measure-theoretic analogue of
-`IsPreconnected.constant` for locally constant functions. It turns local constancy statements,
+{name}`IsPreconnected.constant` for locally constant functions. It turns local constancy statements,
 such as the constancy on every ball of a Sobolev function with vanishing weak gradient, into
 global ones on a connected domain.
 
@@ -26,17 +29,17 @@ local neighbourhoods cover it.
 
 Without connectedness the same argument gives a locally constant function: on an open Lindelöf
 set, choosing the local constant at each point defines a function that is locally constant on the
-set and almost everywhere equal to `f` there.
+set and almost everywhere equal to $`f` there.
 
 ## Main results
 
-* `TauCeti.eq_of_ae_eq_of_mem_nhds`: for a measure charging every nonempty open set, a function
-  has at most one almost everywhere value near each point.
-* `IsPreconnected.exists_ae_eq_const_of_forall_nhds`: a locally almost everywhere constant
+* {forward}`TauCeti.eq_of_ae_eq_of_mem_nhds`: for a measure charging every nonempty open set, a
+  function has at most one almost everywhere value near each point.
+* {forward}`IsPreconnected.exists_ae_eq_const_of_forall_nhds`: a locally almost everywhere constant
   function on a preconnected Lindelöf set is almost everywhere constant on it.
-* `IsOpen.exists_isLocallyConstant_ae_eq_of_forall_nhds`: a locally almost everywhere constant
-  function on an open Lindelöf set agrees almost everywhere on it with a function that is locally
-  constant on it.
+* {forward}`IsOpen.exists_isLocallyConstant_ae_eq_of_forall_nhds`: a locally almost everywhere
+  constant function on an open Lindelöf set agrees almost everywhere on it with a function that is
+  locally constant on it.
 -/
 
 public section
@@ -46,9 +49,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **A function has at most one almost everywhere value near a point.** Since `μ` charges every
-nonempty open set, hence every neighbourhood of `x`, if `f` is `μ`-almost everywhere equal to `c`
-on a neighbourhood `U` of `x` and to `d` on a neighbourhood `V` of `x`, then `c = d`. -/
+/-- *A function has at most one almost everywhere value near a point.* Since {lean}`μ` charges every
+nonempty open set, hence every neighbourhood of {lean}`x`, if {lean}`f` is {lean}`μ`-almost
+everywhere equal to {lean}`c` on a neighbourhood {lean}`U` of {lean}`x` and to {lean}`d` on a
+neighbourhood {lean}`V` of {lean}`x`, then $`c = d`. -/
 theorem eq_of_ae_eq_of_mem_nhds {X β : Type*} [TopologicalSpace X] [MeasurableSpace X]
     {μ : Measure X} [μ.IsOpenPosMeasure] {f : X → β} {x : X} {c d : β} {U V : Set X}
     (hU : U ∈ 𝓝 x) (hV : V ∈ 𝓝 x) (hcU : ∀ᵐ y ∂μ.restrict U, f y = c)
@@ -63,12 +67,12 @@ end TauCeti
 
 namespace IsPreconnected
 
-/-- **A locally almost everywhere constant function on a preconnected Lindelöf set is almost
-everywhere constant.** Let `μ` be positive on nonempty open sets, and let `s` be a preconnected
-Lindelöf set (every set is Lindelöf in a hereditarily Lindelöf space, for instance a
-second-countable one, see `HereditarilyLindelofSpace.isLindelof`). If every point of `s` has a
-neighbourhood on which `f` is `μ`-almost everywhere equal to a constant, then `f` is `μ`-almost
-everywhere equal to a single constant on `s`. -/
+/-- *A locally almost everywhere constant function on a preconnected Lindelöf set is almost
+everywhere constant.* Let {lean}`μ` be positive on nonempty open sets, and let {lean}`s` be a
+preconnected Lindelöf set (every set is Lindelöf in a hereditarily Lindelöf space, for instance a
+second-countable one, see {name}`HereditarilyLindelofSpace.isLindelof`). If every point of {lean}`s`
+has a neighbourhood on which {lean}`f` is {lean}`μ`-almost everywhere equal to a constant, then
+{lean}`f` is {lean}`μ`-almost everywhere equal to a single constant on {lean}`s`. -/
 theorem exists_ae_eq_const_of_forall_nhds {X β : Type*}
     [TopologicalSpace X] [MeasurableSpace X] {μ : Measure X} [μ.IsOpenPosMeasure] [Nonempty β]
     {s : Set X} (hs : IsPreconnected s) (hsL : IsLindelof s) {f : X → β}
@@ -105,11 +109,11 @@ end IsPreconnected
 
 namespace IsOpen
 
-/-- **A locally almost everywhere constant function agrees almost everywhere with a locally
-constant function.** Let `μ` be positive on nonempty open sets, and let `s` be an open Lindelöf
-set. If every point of `s` has a neighbourhood on which `f` is `μ`-almost everywhere equal to a
-constant, then `f` is `μ`-almost everywhere equal on `s` to a function `g` that is locally constant
-on `s`. -/
+/-- *A locally almost everywhere constant function agrees almost everywhere with a locally constant
+function.* Let {lean}`μ` be positive on nonempty open sets, and let {lean}`s` be an open Lindelöf
+set. If every point of {lean}`s` has a neighbourhood on which {lean}`f` is {lean}`μ`-almost
+everywhere equal to a constant, then {lean}`f` is {lean}`μ`-almost everywhere equal on {lean}`s` to
+a function $`g` that is locally constant on {lean}`s`. -/
 theorem exists_isLocallyConstant_ae_eq_of_forall_nhds {X β : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X}
     [μ.IsOpenPosMeasure] [Nonempty β] {s : Set X} (hso : IsOpen s) (hsL : IsLindelof s)

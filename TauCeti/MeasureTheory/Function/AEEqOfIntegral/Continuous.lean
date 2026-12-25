@@ -13,45 +13,51 @@ public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.UrysohnsLemma
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrable functions vanishing against continuous functions
 
-If an integrable function `f` on a topological space satisfies `∫ g • f ∂μ = 0` for every bounded
-continuous real function `g`, then `f = 0` almost everywhere. This is the form in which uniqueness
-theorems for integral transforms are usually applied: one first shows that the integrals of `f`
-against a dense family of test functions vanish (for instance trigonometric polynomials on the
-circle), extends this by continuity to all bounded continuous functions, and concludes here.
+If an integrable function $`f` on a topological space satisfies $`\int g \cdot f \, d\mu = 0` for
+every bounded continuous real function $`g`, then $`f = 0` almost everywhere. This is the form in
+which uniqueness theorems for integral transforms are usually applied: one first shows that the
+integrals of $`f` against a dense family of test functions vanish (for instance trigonometric
+polynomials on the circle), extends this by continuity to all bounded continuous functions, and
+concludes here.
 
 The space only needs indicators of closed sets to be pointwise limits of bounded continuous
-functions with values in `[0, 1]` (Mathlib's `HasOuterApproxClosed`, which holds for every
-pseudo-metrizable space). Dominated convergence then gives `∫_F f ∂μ = 0` for every closed set
-`F`, and Mathlib's `MeasureTheory.ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero` concludes.
-No finiteness of `μ` is needed beyond the integrability of `f`.
+functions with values in $`[0, 1]` (Mathlib's {name}`HasOuterApproxClosed`, which holds for every
+pseudo-metrizable space). Dominated convergence then gives $`\int_F f \partial\mu = 0` for every
+closed set $`F`, and Mathlib's
+{name}`MeasureTheory.ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero` concludes. No finiteness of
+$`\mu` is needed beyond the integrability of $`f`.
 
-On a locally compact space that need not be metrizable, for instance a locally compact group,
-there are too few bounded continuous functions approximating indicators pointwise, but for a
-regular measure the compactly supported continuous functions suffice. Inner regularity
-approximates a set `s` of finite measure from inside by a compact set `K`, outer regularity
-approximates it from outside by an open set `U`, and Urysohn's lemma gives a compactly supported
-continuous function between the indicators of `K` and `U`. Its integral against `f` differs from
-`∫_s f` by at most the integral of `‖f‖` over `U \ K`, which is small because `U \ K` has small
-measure.
+On a locally compact space that need not be metrizable, for instance a locally compact group, there
+are too few bounded continuous functions approximating indicators pointwise, but for a regular
+measure the compactly supported continuous functions suffice. Inner regularity approximates a set
+$`s` of finite measure from inside by a compact set $`K`, outer regularity approximates it from
+outside by an open set $`U`, and Urysohn's lemma gives a compactly supported continuous function
+between the indicators of $`K` and $`U`. Its integral against $`f` differs from $`\int_s f` by at
+most the integral of $`\|f\|` over $`U \setminus K`, which is small because $`U \setminus K` has
+small measure.
 
 ## Main results
 
-* `MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero`: an integrable function
-  whose integrals against all bounded continuous real functions vanish is zero almost everywhere.
-* `MeasureTheory.Integrable.ae_eq_of_forall_integral_smul_eq`: two integrable functions with the
-  same integrals against all bounded continuous real functions agree almost everywhere.
-* `MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_hasCompactSupport_smul_eq_zero`: for a
-  regular measure on a locally compact space, an integrable function whose integrals against all
-  compactly supported continuous real functions vanish is zero almost everywhere.
-* `MeasureTheory.Integrable.integral_smul_eq_zero_of_span_closure_eq_top`: on a compact space, if
-  the integrals of an integrable function against a family of continuous scalar functions with
-  dense span vanish, then its integrals against all continuous scalar functions vanish.
-* `MeasureTheory.Continuous.eq_zero_of_forall_integral_smul_eq_zero`: on a compact space with an
-  open-positive finite measure, a continuous scalar function whose integral against every
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero`: an integrable
+  function whose integrals against all bounded continuous real functions vanish is zero almost
+  everywhere.
+* {forward}`MeasureTheory.Integrable.ae_eq_of_forall_integral_smul_eq`: two integrable functions
+  with the same integrals against all bounded continuous real functions agree almost everywhere.
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_hasCompactSupport_smul_eq_zero`:
+  for a regular measure on a locally compact space, an integrable function whose integrals against
+  all compactly supported continuous real functions vanish is zero almost everywhere.
+* {forward}`MeasureTheory.Integrable.integral_smul_eq_zero_of_span_closure_eq_top`: on a compact
+  space, if the integrals of an integrable function against a family of continuous scalar functions
+  with dense span vanish, then its integrals against all continuous scalar functions vanish.
+* {forward}`MeasureTheory.Continuous.eq_zero_of_forall_integral_smul_eq_zero`: on a compact space
+  with an open-positive finite measure, a continuous scalar function whose integral against every
   continuous function vanishes is identically zero.
 -/
 
@@ -66,9 +72,9 @@ variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [HasOuterApproxClosed X] {μ : Measure X}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {f g : X → E}
 
-/-- **Integrable functions are determined by their integrals against bounded continuous
-functions.** If `f` is integrable and `∫ x, φ x • f x ∂μ = 0` for every bounded continuous
-`φ : X → ℝ`, then `f = 0` almost everywhere. -/
+/-- *Integrable functions are determined by their integrals against bounded continuous functions.*
+If {lean}`f` is integrable and $`\int \varphi(x) \cdot f(x) \, d\mu = 0` for every bounded
+continuous $`\varphi : X \to \mathbb{R}`, then $`f = 0` almost everywhere. -/
 theorem Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero (hf : Integrable f μ)
     (h : ∀ φ : X →ᵇ ℝ, ∫ x, φ x • f x ∂μ = 0) : f =ᵐ[μ] 0 := by
   refine ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero hf fun F hF ↦ ?_
@@ -111,12 +117,13 @@ variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [LocallyCompactSpace X] [RegularSpace X] {μ : Measure X} [μ.Regular]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {f : X → E}
 
-/-- **Integrable functions are determined by their integrals against compactly supported
-continuous functions** for a regular measure on a locally compact space. If `f` is integrable and
-`∫ x, φ x • f x ∂μ = 0` for every continuous `φ : X → ℝ` with compact support, then `f = 0` almost
-everywhere. No metrizability, σ-compactness or σ-finiteness is assumed, and unlike Mathlib's
-`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported` for measures, neither is the
-Hausdorff property. -/
+/-- *Integrable functions are determined by their integrals against compactly supported continuous
+functions* for a regular measure on a locally compact space. If {lean}`f` is integrable and
+$`\int \varphi(x) \cdot f(x) \, d\mu = 0` for every continuous $`\varphi : X \to \mathbb{R}` with
+compact support, then $`f = 0` almost everywhere. No metrizability, σ-compactness or σ-finiteness is
+assumed, and unlike Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real")}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`
+for measures, neither is the Hausdorff property. -/
 theorem Integrable.ae_eq_zero_of_forall_integral_hasCompactSupport_smul_eq_zero
     (hf : Integrable f μ)
     (h : ∀ φ : X → ℝ, Continuous φ → HasCompactSupport φ → ∫ x, φ x • f x ∂μ = 0) :
@@ -172,11 +179,13 @@ variable {X 𝕜 E : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpa
   [OpensMeasurableSpace X] {μ : Measure X} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E] {f : X → E}
 
-/-- **Integrals against a dense family of test functions.** On a compact space, if `f` is
-integrable and `∫ x, φ x • f x ∂μ = 0` for every `φ` in a set `S` of continuous `𝕜`-valued
-functions whose span is uniformly dense, then the same holds for every continuous `φ`: integration
-against `f` is an `E`-valued continuous linear map on `C(X, 𝕜)` of norm at most `‖f‖₁`, so it
-vanishes on the closure of the span of `S`. -/
+/-- *Integrals against a dense family of test functions.* On a compact space, if {lean}`f` is
+integrable and {lean}`∫ x, φ x • f x ∂μ = 0` for every {lean}`φ` in a set {lean}`S` of continuous
+{lean}`𝕜`-valued functions whose span is uniformly dense, then the same holds for every continuous
+{lean}`φ`: integration against {lean}`f` is an {lean}`E`-valued continuous linear map on
+$`C(X, \mathbb{k})` of norm at most $`\|f\|_1`, so it vanishes on the closure of the span of
+{lean}`S`.
+-/
 theorem Integrable.integral_smul_eq_zero_of_span_closure_eq_top (hf : Integrable f μ)
     {S : Set C(X, 𝕜)} (hS : (Submodule.span 𝕜 S).topologicalClosure = ⊤)
     (h : ∀ φ ∈ S, ∫ x, φ x • f x ∂μ = 0) (φ : C(X, 𝕜)) : ∫ x, φ x • f x ∂μ = 0 := by

@@ -7,35 +7,39 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lorentz
 public import Mathlib.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentz spaces
 
-For a measure `μ` on `α`, a normed group `E` and exponents `p, q ∈ [0, ∞]`, the **Lorentz space**
-`TauCeti.Lorentz E p q μ` is the additive subgroup of the almost-everywhere quotient `α →ₘ[μ] E`
-consisting of the classes `f` with finite Lorentz gauge `‖f‖_{p, q} = TauCeti.eLorentzNorm f p q μ`.
-It carries the norm `‖f‖ = ‖f‖_{p, q}` for all exponents. For secondary exponent `q = 1` and
-`1 ≤ p ≤ ∞` the gauge is subadditive (`TauCeti.eLorentzNorm_one_add_le`) and definite
-(`TauCeti.eLorentzNorm_eq_zero_iff`), so `Lorentz E p 1 μ` is a normed group, and a normed space
-over the scalars of `E`. This is the space `L^{p, 1}(μ; E)` through which operators dominated by
-the gauge `‖·‖_{p, 1}` factor.
+For a measure $`\mu` on $`\alpha`, a normed group $`E` and exponents $`p, q \in [0, \infty]`, the
+*Lorentz space* `TauCeti.Lorentz E p q μ` is the additive subgroup of the almost-everywhere quotient
+`α →ₘ[μ] E` consisting of the classes $`f` with finite Lorentz gauge
+`‖f‖_{p, q} = TauCeti.eLorentzNorm f p q μ`. It carries the norm $`\|f\| = \|f\|_{p, q}` for all
+exponents. For secondary exponent $`q = 1` and $`1 \le p \le \infty` the gauge is subadditive
+({name}`TauCeti.eLorentzNorm_one_add_le`) and definite ({name}`TauCeti.eLorentzNorm_eq_zero_iff`),
+so `Lorentz E p 1 μ` is a normed group, and a normed space over the scalars of $`E`. This is the
+space `L^{p, 1}(μ; E)` through which operators dominated by the gauge $`\|\cdot\|_{p, 1}` factor.
 
-The construction follows that of `MeasureTheory.Lp`. Unlike `TauCeti.FunctionNorm.space`, which
-consists of real-valued classes, `Lorentz E p q μ` takes values in an arbitrary normed group, as
-needed for operators on spaces of complex or vector-valued continuous functions.
+The construction follows that of {name}`MeasureTheory.Lp`. Unlike `TauCeti.FunctionNorm.space`,
+which consists of real-valued classes, `Lorentz E p q μ` takes values in an arbitrary normed group,
+as needed for operators on spaces of complex or vector-valued continuous functions.
 
 ## Main declarations
 
-* `TauCeti.Lorentz`: the Lorentz space `L^{p, q}(μ; E)` as an additive subgroup of `α →ₘ[μ] E`.
-* `TauCeti.MemLorentz.toLorentz`: the class of a function of `L^{p, q}(μ; E)`.
-* `TauCeti.Lorentz.norm_def`: the norm is the Lorentz gauge.
-* `TauCeti.Lorentz.instNormedAddCommGroup`, `TauCeti.Lorentz.instNormedSpace`: the normed space
-  structure of `L^{p, 1}(μ; E)` for `1 ≤ p`.
+* {forward}`TauCeti.Lorentz`: the Lorentz space `L^{p, q}(μ; E)` as an additive subgroup of
+  `α →ₘ[μ] E`.
+* {forward}`TauCeti.MemLorentz.toLorentz`: the class of a function of `L^{p, q}(μ; E)`.
+* {forward}`TauCeti.Lorentz.norm_def`: the norm is the Lorentz gauge.
+* {forward}`TauCeti.Lorentz.instNormedAddCommGroup`, {forward}`TauCeti.Lorentz.instNormedSpace`: the
+  normed space structure of `L^{p, 1}(μ; E)` for $`1 \le p`.
 
 ## References
 
-* R. A. Hunt, *On L(p, q) spaces*, Enseign. Math. (2) **12** (1966), 249–276.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., GTM 249, Springer, 2014, §1.4.
+* R. A. Hunt, _On L(p, q) spaces_, Enseign. Math. (2) *12* (1966), 249–276.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., GTM 249, Springer, 2014, §1.4.
 -/
 
 public noncomputable section
@@ -49,8 +53,8 @@ variable {α E : Type*} {m : MeasurableSpace α} [NormedAddCommGroup E] {p q : �
   {μ : Measure α}
 
 variable (E p q μ) in
-/-- The **Lorentz space** `L^{p, q}(μ; E)`: the additive subgroup of almost-everywhere classes
-`f : α →ₘ[μ] E` with finite Lorentz gauge `‖f‖_{p, q}`. -/
+/-- The *Lorentz space* `L^{p, q}(μ; E)`: the additive subgroup of almost-everywhere classes
+`f : α →ₘ[μ] E` with finite Lorentz gauge $`\|f\|_{p, q}`. -/
 def Lorentz : AddSubgroup (α →ₘ[μ] E) where
   carrier := {f | MemLorentz f p q μ}
   zero_mem' := by
@@ -63,7 +67,7 @@ def Lorentz : AddSubgroup (α →ₘ[μ] E) where
     rw [Set.mem_ofPred_eq, memLorentz_congr_ae (AEEqFun.coeFn_neg f)]
     exact MemLorentz.neg hf
 
-/-- The element of `Lorentz E p q μ` given by a function of `L^{p, q}(μ; E)`. -/
+/-- The element of {lean}`Lorentz E p q μ` given by a function of `L^{p, q}(μ; E)`. -/
 def MemLorentz.toLorentz (f : α → E) (hf : MemLorentz f p q μ) : Lorentz E p q μ :=
   ⟨AEEqFun.mk f hf.aestronglyMeasurable, (memLorentz_congr_ae (AEEqFun.coeFn_mk _ _)).2 hf⟩
 
@@ -138,7 +142,7 @@ theorem norm_sub_eq (f g : Lorentz E p q μ) :
     ‖f - g‖ = (eLorentzNorm (⇑f - ⇑g) p q μ).toReal := by
   rw [norm_def, eLorentzNorm_congr_ae (coeFn_sub f g)]
 
-/-- For `1 ≤ p`, the Lorentz gauge with secondary exponent `1` makes `L^{p, 1}(μ; E)` a normed
+/-- For $`1 \le p`, the Lorentz gauge with secondary exponent $`1` makes `L^{p, 1}(μ; E)` a normed
 group. -/
 instance instNormedAddCommGroup [hp : Fact (1 ≤ p)] : NormedAddCommGroup (Lorentz E p 1 μ) :=
   AddGroupNorm.toNormedAddCommGroup
@@ -166,8 +170,8 @@ theorem const_smul_mem_Lorentz {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 E] 
   rw [mem_Lorentz_iff_memLorentz, memLorentz_congr_ae (AEEqFun.coeFn_smul _ _)]
   exact (Lorentz.memLorentz f).const_smul c
 
-/-- The `𝕜`-submodule of `α →ₘ[μ] E` underlying `Lorentz E p q μ`. Its body is exposed so that
-the module structure of `Lorentz E p q μ` can be read off from it. -/
+/-- The {lean}`𝕜`-submodule of {lean}`α →ₘ[μ] E` underlying {lean}`Lorentz E p q μ`. Its body is
+exposed so that the module structure of {lean}`Lorentz E p q μ` can be read off from it. -/
 @[expose] def lorentzSubmodule (𝕜 E : Type*) [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] (p q : ℝ≥0∞) (μ : Measure α) : Submodule 𝕜 (α →ₘ[μ] E) :=
   { Lorentz E p q μ with smul_mem' := fun c f hf ↦ const_smul_mem_Lorentz c ⟨f, hf⟩ }
@@ -191,7 +195,7 @@ theorem coeFn_smul (c : 𝕜) (f : Lorentz E p q μ) : ⇑(c • f) =ᵐ[μ] c �
 
 end IsBoundedSMul
 
-/-- For `1 ≤ p`, `L^{p, 1}(μ; E)` is a normed space over the scalars of `E`. -/
+/-- For $`1 \le p`, `L^{p, 1}(μ; E)` is a normed space over the scalars of {lean}`E`. -/
 instance instNormedSpace {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E] [Fact (1 ≤ p)] :
     NormedSpace 𝕜 (Lorentz E p 1 μ) where
   norm_smul_le c f := by

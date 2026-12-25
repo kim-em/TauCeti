@@ -7,24 +7,28 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.Weight.Basic
 public import Mathlib.Combinatorics.Additive.SubsetSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cube weights in a plumbing lattice
 
-This file packages the finite cube weights used in Némethi's lattice homology. A cube is
-specified by a base lattice point `x : V → ℤ` and a finite set `S : Finset V` of basis
-directions. Its vertices are the points
+This file packages the finite cube weights used in Némethi's lattice homology. A cube is specified
+by a base lattice point $`x : V \to \mathbb{Z}` and a finite set $`S : \operatorname{Finset}(V)` of
+basis directions. Its vertices are the points
 
-`x + ∑ v ∈ T, E_v`
+$`x + \sum_{v \in T} E_v`
 
-for subsets `T ⊆ S`. For a characteristic covector `k`, the cube weight is the maximum of the
-already-defined point weights `χ_k` over these vertices.
+for subsets $`T \subseteq S`. For a characteristic covector $`k`, the cube weight is the maximum of
+the already-defined point weights $`\chi_k` over these vertices.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.cubeVertex`: the vertex indexed by a subset of directions.
-* `TauCeti.PlumbingGraph.cubeVertices`: the finite set of all vertices of a cube.
-* `TauCeti.PlumbingGraph.characteristicCubeWeight`: the maximum `χ_k` over those vertices.
+* {forward}`TauCeti.PlumbingGraph.cubeVertex`: the vertex indexed by a subset of directions.
+* {forward}`TauCeti.PlumbingGraph.cubeVertices`: the finite set of all vertices of a cube.
+* {forward}`TauCeti.PlumbingGraph.characteristicCubeWeight`: the maximum $`\chi_k` over those
+  vertices.
 
 ## References
 
@@ -40,13 +44,14 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V]
 
-/-- The lattice point obtained from a base point `x` by adding the plumbing basis vectors in
-`T`. This is the vertex of a lattice cube indexed by the subset `T` of its directions. -/
+/-- The lattice point obtained from a base point {lean}`x` by adding the plumbing basis vectors in
+{lean}`T`. This is the vertex of a lattice cube indexed by the subset {lean}`T` of its directions.
+-/
 noncomputable def cubeVertex (x : V → ℤ) (T : Finset V) : V → ℤ :=
   x + ∑ v ∈ T, Pi.single v (1 : ℤ)
 
 /-- A plumbing cube vertex is the base point shifted by the basis spheres in the chosen
-directions. This is definitionally `cubeVertex`, packaged for rewriting. -/
+directions. This is definitionally {name}`cubeVertex`, packaged for rewriting. -/
 theorem cubeVertex_def (x : V → ℤ) (T : Finset V) :
     cubeVertex x T = x + ∑ v ∈ T, Pi.single v (1 : ℤ) := by
   rw [cubeVertex]
@@ -63,16 +68,16 @@ theorem cubeVertex_insert {T : Finset V} {v : V} (hv : v ∉ T) (x : V → ℤ) 
   ext w
   simp [cubeVertex, hv, add_assoc, add_comm]
 
-/-- The coordinate value of a cube vertex. It is `x v + 1` in directions selected by `T`, and
-`x v` otherwise. -/
+/-- The coordinate value of a cube vertex. It is {lean}`x v + 1` in directions selected by
+{lean}`T`, and {lean}`x v` otherwise. -/
 @[simp]
 theorem cubeVertex_apply (x : V → ℤ) (T : Finset V) (v : V) :
     cubeVertex x T v = x v + if v ∈ T then 1 else 0 := by
   classical
   simp [cubeVertex, Finset.sum_apply, Pi.single_apply]
 
-/-- Shifting the base point by a basis vector `E_v` and adjoining `v` to the directions describe
-the same cube vertex, provided `v` was not already a direction. -/
+/-- Shifting the base point by a basis vector $`E_v` and adjoining {lean}`v` to the directions
+describe the same cube vertex, provided {lean}`v` was not already a direction. -/
 theorem cubeVertex_add_single_eq_insert {T : Finset V} {v : V} (hv : v ∉ T) (x : V → ℤ) :
     cubeVertex (x + Pi.single v (1 : ℤ)) T = cubeVertex x (insert v T) := by
   ext w
@@ -81,7 +86,8 @@ theorem cubeVertex_add_single_eq_insert {T : Finset V} {v : V} (hv : v ∉ T) (x
     simp [cubeVertex_apply, hv]
   · simp [cubeVertex_apply, hw]
 
-/-- Translating the base point of a cube by `m` translates each of its vertices by `m`. -/
+/-- Translating the base point of a cube by {lean}`m` translates each of its vertices by {lean}`m`.
+-/
 theorem cubeVertex_add (x m : V → ℤ) (T : Finset V) :
     cubeVertex (x + m) T = cubeVertex x T + m := by
   rw [cubeVertex_def, cubeVertex_def, add_right_comm]
@@ -102,12 +108,14 @@ private theorem cubeVertex_sum_mem_subsetSum {T S : Finset V} (hTS : T ⊆ S) :
   refine ⟨T.image fun v => Pi.single v (1 : ℤ), Finset.image_subset_image hTS, ?_⟩
   rw [Finset.sum_image single_one_injective.injOn]
 
-/-- The finite set of all vertices of the cube with base point `x` and directions `S`. -/
+/-- The finite set of all vertices of the cube with base point {lean}`x` and directions {lean}`S`.
+-/
 noncomputable def cubeVertices (x : V → ℤ) (S : Finset V) : Finset (V → ℤ) :=
   ((S.image fun v => Pi.single v (1 : ℤ)).subsetSum).image fun z => x + z
 
-/-- A point is a vertex of the cube based at `x` with directions `S` exactly when it is
-`cubeVertex x T` for some subset `T ⊆ S` of the directions. -/
+/-- A point is a vertex of the cube based at {lean}`x` with directions {lean}`S` exactly when it is
+{name}`cubeVertex` applied to {lean}`x` and $`T` for some subset $`T \subseteq S` of the directions.
+-/
 theorem mem_cubeVertices (x : V → ℤ) (S : Finset V) (y : V → ℤ) :
     y ∈ cubeVertices x S ↔ ∃ T ⊆ S, cubeVertex x T = y := by
   rw [cubeVertices, Finset.mem_image]
@@ -121,7 +129,7 @@ theorem mem_cubeVertices (x : V → ℤ) (S : Finset V) (y : V → ℤ) :
   · rintro ⟨T, hTS, rfl⟩
     exact ⟨∑ v ∈ T, Pi.single v (1 : ℤ), cubeVertex_sum_mem_subsetSum hTS, rfl⟩
 
-/-- Translating a cube by `m` translates its vertex set by `m`. -/
+/-- Translating a cube by {lean}`m` translates its vertex set by {lean}`m`. -/
 theorem add_mem_cubeVertices_add_iff {x m y : V → ℤ} {S : Finset V} :
     y + m ∈ cubeVertices (x + m) S ↔ y ∈ cubeVertices x S := by
   simp only [mem_cubeVertices, cubeVertex_add, add_left_inj]
@@ -152,9 +160,9 @@ theorem cubeVertices_subset {S T : Finset V} (hST : S ⊆ T) (x : V → ℤ) :
   obtain ⟨U, hUS, rfl⟩ := hy
   exact ⟨U, hUS.trans hST, rfl⟩
 
-/-- **The vertices of a cube in coordinates.** A point is a vertex of the cube based at `x` with
-directions `S` exactly when each of its coordinates is that of `x`, or that of `x` plus one in a
-direction of `S`. -/
+/-- *The vertices of a cube in coordinates.* A point is a vertex of the cube based at {lean}`x` with
+directions {lean}`S` exactly when each of its coordinates is that of {lean}`x`, or that of {lean}`x`
+plus one in a direction of {lean}`S`. -/
 theorem mem_cubeVertices_iff_forall {x : V → ℤ} {S : Finset V} {y : V → ℤ} :
     y ∈ cubeVertices x S ↔ ∀ a, y a = x a ∨ (a ∈ S ∧ y a = x a + 1) := by
   rw [mem_cubeVertices]
@@ -234,7 +242,7 @@ theorem characteristicCubeWeight_le
     obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hm
     exact h y hy
 
-/-- A characteristic cube weight is bounded above by `n` iff every vertex weight is. -/
+/-- A characteristic cube weight is bounded above by {lean}`n` iff every vertex weight is. -/
 theorem characteristicCubeWeight_le_iff
     (P : PlumbingGraph V)
     (k : P.characteristicVectors) {x : V → ℤ} {S : Finset V} {n : ℤ} :

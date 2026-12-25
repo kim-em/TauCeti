@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions of finite product measures
@@ -14,7 +17,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 For a finite product with equal factors, permutations of the coordinates preserve
 product measure restricted to sets invariant under the permutation.
 For Lebesgue volume restricted to a closed coordinate box, almost every point
-belongs to the open box (`TauCeti.ae_restrict_Icc_mem_pi_Ioo`).
+belongs to the open box ({forward}`TauCeti.ae_restrict_Icc_mem_pi_Ioo`).
 -/
 
 public section

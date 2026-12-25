@@ -10,39 +10,45 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The VMO modulus at comparable radii
 
 On a finite-dimensional real normed space with an additive Haar measure, the VMO modulus
-`η_f(r) = sup_{B = B(c, s), s ≤ r} ⨍_B ‖f - f_B‖` of `TauCeti.vmoModulus` is comparable at
-comparable radii: for every `k ≥ 0` there is a constant `C`, depending only on `k`, the space and
-the measure, with
+$`\eta_f(r) = \sup_{B = B(c, s),\, s \le r} {-}\!\!\!\!\!\!\int_B \|f - f_B\|` of
+{name}`TauCeti.vmoModulus` is comparable at comparable radii: for every $`k \ge 0` there is a
+constant $`C`, depending only on $`k`, the space and the measure, with
 
-`η_f(k r) ≤ C η_f(r)`
+$`\eta_f(k r) \le C \eta_f(r)`
 
-for every almost everywhere strongly measurable `f` and every `r`
-(`TauCeti.exists_vmoModulus_mul_le_mul`). Hence estimates stated
+for every almost everywhere strongly measurable $`f` and every $`r`
+({forward}`TauCeti.exists_vmoModulus_mul_le_mul`). Hence estimates stated
 through the modulus at a fixed multiple of the radius, such as the small-radius commutator
-estimate, can be stated through `η_f(r)` itself.
+estimate, can be stated through $`\eta_f(r)` itself.
 
-The basic comparison is `TauCeti.enorm_setAverage_ball_sub_setAverage_ball_le_of_subset`, in
-`TauCeti.MeasureTheory.Function.BoundedMeanOscillation`: if `B(x, R) ⊆ B(c, ρ)` with `ρ ≤ k R`,
-the averages of `f` over the two balls differ by at most `kⁿ η_f(ρ)`, in dimension `n`.
+The basic comparison is {name}`TauCeti.enorm_setAverage_ball_sub_setAverage_ball_le_of_subset`, in
+{module}`TauCeti.MeasureTheory.Function.BoundedMeanOscillation`: if $`B(x, R) \subseteq B(c, \rho)`
+with $`\rho \le k R`, the averages of $`f` over the two balls differ by at most $`k^n \eta_f(\rho)`,
+in dimension $`n`.
 
-The proof covers a ball `B(c, 2 ρ)` by at most `9ⁿ` balls `B(cᵢ, ρ)` with centres in the closed
-ball of radius `2 ρ` about `c` (`TauCeti.exists_finset_subset_closedBall_forall_dist_le`). The
-averages of `f` over two balls of radius `ρ` whose centres are at distance at most `ρ` both lie
-within `2ⁿ η_f(ρ)` of the average over the ball of radius `ρ / 2` about the midpoint of the
-centres, so the average over each `B(cᵢ, ρ)` lies within `4 · 2ⁿ η_f(ρ)` of the average over
-`B(c, ρ)`. Comparing `f` with this last average on each `B(cᵢ, ρ)` then bounds the mean oscillation
-of `f` on `B(c, 2 ρ)` by a multiple of `η_f(ρ)`, and iterating the doubling gives every factor `k`.
+The proof covers a ball $`B(c, 2 \rho)` by at most $`9^n` balls $`B(c_i, \rho)` with centres in the
+closed ball of radius $`2 \rho` about $`c`
+({name}`TauCeti.exists_finset_subset_closedBall_forall_dist_le`). The averages of $`f` over two
+balls of radius $`\rho` whose centres are at distance at most $`\rho` both lie within
+$`2^n \eta_f(\rho)` of the average over the ball of radius $`\rho / 2` about the midpoint of the
+centres, so the average over each $`B(c_i, \rho)` lies within $`4 \cdot 2^n \eta_f(\rho)` of the
+average over $`B(c, \rho)`. Comparing $`f` with this last average on each $`B(c_i, \rho)` then
+bounds the mean oscillation of $`f` on $`B(c, 2 \rho)` by a multiple of $`\eta_f(\rho)`, and
+iterating the doubling gives every factor $`k`.
 
 ## References
 
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Section 3.1.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Section 3.1.
 -/
 
 public section
@@ -56,9 +62,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [CompleteSpace F] {f : E → F}
 
-/-- The averages of `f` over two balls of radius `r` whose centres are at distance at most `r`
-differ by at most `2 · 2ⁿ η_f(r)`: both lie within `2ⁿ η_f(r)` of the average over the ball of
-radius `r / 2` about the midpoint of the centres, which lies in both. -/
+/-- The averages of {lean}`f` over two balls of radius {lean}`r` whose centres are at distance at
+most {lean}`r` differ by at most $`2 \cdot 2^n \eta_f(r)`: both lie within $`2^n \eta_f(r)` of the
+average over the ball of radius $`r / 2` about the midpoint of the centres, which lies in both. -/
 private theorem enorm_setAverage_ball_sub_setAverage_ball_le_of_dist_le
     (hf : AEStronglyMeasurable f μ) {y z : E} {r : ℝ} (hr : 0 < r) (hyz : dist y z ≤ r) :
     ‖(⨍ x in ball y r, f x ∂μ) - ⨍ x in ball z r, f x ∂μ‖ₑ ≤
@@ -87,8 +93,9 @@ private theorem enorm_setAverage_ball_sub_setAverage_ball_le_of_dist_le
         exact add_le_add (hside y hmy) (hside z hmz)
     _ = 2 * 2 ^ finrank ℝ E * vmoModulus f μ r := by ring
 
-/-- The averages of `f` over two balls of radius `r` whose centres are at distance at most `2 r`
-differ by at most `4 · 2ⁿ η_f(r)`, through the ball of radius `r` about the midpoint. -/
+/-- The averages of {lean}`f` over two balls of radius {lean}`r` whose centres are at distance at
+most {lean}`2 * r` differ by at most $`4 \cdot 2^n \eta_f(r)`, through the ball of radius {lean}`r`
+about the midpoint. -/
 private theorem enorm_setAverage_ball_sub_setAverage_ball_le_of_dist_le_two_mul
     (hf : AEStronglyMeasurable f μ) {y z : E} {r : ℝ} (hr : 0 < r) (hyz : dist y z ≤ 2 * r) :
     ‖(⨍ x in ball y r, f x ∂μ) - ⨍ x in ball z r, f x ∂μ‖ₑ ≤
@@ -109,8 +116,8 @@ private theorem enorm_setAverage_ball_sub_setAverage_ball_le_of_dist_le_two_mul
           (enorm_setAverage_ball_sub_setAverage_ball_le_of_dist_le hf hr hmz)
     _ = 4 * 2 ^ finrank ℝ E * vmoModulus f μ r := by ring
 
-/-- On a ball of radius `ρ` whose centre is within `2 ρ` of `c`, the mean distance of `f` from its
-average over `B(c, ρ)` is at most `(1 + 4 · 2ⁿ) η_f(ρ)`. -/
+/-- On a ball of radius {lean}`ρ` whose centre is within $`2 \rho` of {lean}`c`, the mean distance
+of {lean}`f` from its average over $`B(c, \rho)` is at most $`(1 + 4 \cdot 2^n) \eta_f(\rho)`. -/
 private theorem setLIntegral_enorm_sub_setAverage_ball_le (hf : AEStronglyMeasurable f μ)
     {c d : E} {ρ : ℝ} (hρ : 0 < ρ) (hdc : dist d c ≤ 2 * ρ) :
     ∫⁻ x in ball d ρ, ‖f x - ⨍ y in ball c ρ, f y ∂μ‖ₑ ∂μ ≤
@@ -131,9 +138,10 @@ private theorem setLIntegral_enorm_sub_setAverage_ball_le (hf : AEStronglyMeasur
         rw [μ.addHaar_ball_center d, ← μ.addHaar_ball_center c]
         ring
 
-/-- **The mean oscillation on a ball through the modulus at half its radius.** The mean
-oscillation of `f` on every ball `B(c, 2 ρ)` is at most `2 · 9ⁿ (1 + 4 · 2ⁿ) η_f(ρ)`: at most `9ⁿ`
-balls of radius `ρ` with centres in the closed ball of radius `2 ρ` about `c` cover `B(c, 2 ρ)`. -/
+/-- *The mean oscillation on a ball through the modulus at half its radius.* The mean oscillation of
+{lean}`f` on every ball $`B(c, 2 \rho)` is at most $`2 \cdot 9^n (1 + 4 \cdot 2^n) \eta_f(\rho)`: at
+most $`9^n` balls of radius {lean}`ρ` with centres in the closed ball of radius $`2 \rho` about
+{lean}`c` cover $`B(c, 2 \rho)`. -/
 private theorem setLAverage_enorm_sub_setAverage_ball_two_mul_le (hf : AEStronglyMeasurable f μ)
     (c : E) {ρ : ℝ} (hρ : 0 < ρ) :
     ⨍⁻ x in ball c (2 * ρ), ‖f x - ⨍ y in ball c (2 * ρ), f y ∂μ‖ₑ ∂μ ≤
@@ -170,8 +178,9 @@ private theorem setLAverage_enorm_sub_setAverage_ball_two_mul_le (hf : AEStrongl
         ring
     _ ≤ 2 * 9 ^ finrank ℝ E * K * vmoModulus f μ ρ * μ B := by gcongr
 
-/-- **The VMO modulus at twice the radius.** There is a constant `C` with `η_f(2 r) ≤ C η_f(r)`
-for every almost everywhere strongly measurable `f` and every `r`. -/
+/-- *The VMO modulus at twice the radius.* There is a constant $`C` with
+$`\eta_f(2 r) \le C \eta_f(r)` for every almost everywhere strongly measurable $`f` and every $`r`.
+-/
 private theorem exists_vmoModulus_two_mul_le_mul :
     ∃ C : ℝ≥0, ∀ f : E → F, AEStronglyMeasurable f μ → ∀ r : ℝ,
       vmoModulus f μ (2 * r) ≤ C * vmoModulus f μ r := by
@@ -191,13 +200,13 @@ private theorem exists_vmoModulus_two_mul_le_mul :
         gcongr
         exact monotone_vmoModulus f μ (by linarith)
 
-/-- **The VMO modulus at comparable radii.** On a finite-dimensional real normed space with an
-additive Haar measure, for every `k ≥ 0` there is a constant `C` with
+/-- *The VMO modulus at comparable radii.* On a finite-dimensional real normed space with an
+additive Haar measure, for every $`k \ge 0` there is a constant $`C` with
 
-`η_f(k r) ≤ C η_f(r)`
+$`\eta_f(k r) \le C \eta_f(r)`
 
-for every almost everywhere strongly measurable `f` and every `r`, where `η_f` is the VMO modulus
-of `f`. -/
+for every almost everywhere strongly measurable $`f` and every $`r`, where $`\eta_f` is the VMO
+modulus of $`f`. -/
 theorem exists_vmoModulus_mul_le_mul {k : ℝ} (hk : 0 ≤ k) :
     ∃ C : ℝ≥0, ∀ f : E → F, AEStronglyMeasurable f μ → ∀ r : ℝ,
       vmoModulus f μ (k * r) ≤ C * vmoModulus f μ r := by

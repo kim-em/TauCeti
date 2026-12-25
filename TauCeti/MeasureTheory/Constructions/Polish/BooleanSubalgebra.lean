@@ -7,44 +7,49 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.Order.BooleanSubalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable Boolean algebras of Borel sets generating Polish topologies
 
 In a Polish space every Borel set is clopen for a finer Polish topology with the same Borel sets
-(`MeasurableSet.isClopenable`), and countably many finer Polish topologies have a common finer
-Polish refinement (`PolishSpace.exists_polishSpace_forall_le`). So countably many Borel sets are
-clopen at once in a finer Polish topology (`Set.Countable.exists_polishSpace_forall_isClopen`).
+({name}`MeasurableSet.isClopenable`), and countably many finer Polish topologies have a common finer
+Polish refinement ({name}`PolishSpace.exists_polishSpace_forall_le`). So countably many Borel sets
+are clopen at once in a finer Polish topology
+({forward}`Set.Countable.exists_polishSpace_forall_isClopen`).
 
-Iterating this, every standard Borel space `X` carries a countable Boolean algebra `F` of subsets
+Iterating this, every standard Borel space $`X` carries a countable Boolean algebra $`F` of subsets
 that generates a Polish topology with the given Borel sets, and that is moreover closed under any
-countable family of operations `f i : Set X → Set X` sending Borel sets to Borel sets
-(`TauCeti.exists_booleanSubalgebra_polishSpace`). At stage `n` there are a compatible Polish
-topology `tₙ` and a countable family `Sₙ` of `tₙ`-open sets generating it. The next family adds
-to `Sₙ` the empty set, the complements and pairwise intersections of members of `Sₙ`, and their
-images under every `f i`. This family is made clopen in a finer compatible Polish topology
-`tₙ₊₁`, whose countable basis is also added. The union `F` of the families `Sₙ` is closed under
-complements, intersections and every `f i`, and it generates the infimum of the decreasing
-topologies `tₙ`, which is Polish (`PolishSpace.iInf`) with the same Borel sets
-(`MeasureTheory.borel_eq_borel_of_le`). Every member of `F` is open in this topology and, its
-complement belonging to `F`, clopen.
+countable family of operations $`f(i) \colon \operatorname{Set}(X) \to \operatorname{Set}(X)`
+sending Borel sets to Borel sets ({forward}`TauCeti.exists_booleanSubalgebra_polishSpace`). At stage
+$`n` there are a compatible Polish topology $`t_n` and a countable family $`S_n` of $`t_n`-open sets
+generating it. The next family adds to $`S_n` the empty set, the complements and pairwise
+intersections of members of $`S_n`, and their images under every $`f(i)`. This family is made clopen
+in a finer compatible Polish topology $`t_{n+1}`, whose countable basis is also added. The union
+$`F` of the families $`S_n` is closed under complements, intersections and every $`f(i)`, and it
+generates the infimum of the decreasing topologies $`t_n`, which is Polish
+({name}`PolishSpace.iInf`) with the same Borel sets ({name}`MeasureTheory.borel_eq_borel_of_le`).
+Every member of $`F` is open in this topology and, its complement belonging to $`F`, clopen.
 
 Becker and Kechris apply this to the Vaught transforms of a Borel action of a Polish group; that
-application is `TauCeti.exists_booleanSubalgebra_polishSpace_vaughtTransform_mem`.
+application is
+{name (scope := "TauCeti.SetTheory.Descriptive.VaughtTransform")}`TauCeti.exists_booleanSubalgebra_polishSpace_vaughtTransform_mem`.
 
 ## Main results
 
-* `Set.Countable.exists_polishSpace_forall_isClopen`: countably many Borel sets of a Polish space
-  are clopen in a finer Polish topology with the same Borel sets.
-* `TauCeti.exists_booleanSubalgebra_polishSpace`: a standard Borel space has a countable Boolean
-  algebra of subsets, closed under countably many Borel-preserving operations, generating a
+* {forward}`Set.Countable.exists_polishSpace_forall_isClopen`: countably many Borel sets of a Polish
+  space are clopen in a finer Polish topology with the same Borel sets.
+* {forward}`TauCeti.exists_booleanSubalgebra_polishSpace`: a standard Borel space has a countable
+  Boolean algebra of subsets, closed under countably many Borel-preserving operations, generating a
   Polish topology with the given Borel sets.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 13.1 and Exercise 13.5.
-* H. Becker and A. S. Kechris, *The Descriptive Set Theory of Polish Group Actions*, London
+* H. Becker and A. S. Kechris, _The Descriptive Set Theory of Polish Group Actions_, London
   Mathematical Society Lecture Note Series 232, Cambridge University Press, 1996, §5.1.
 -/
 
@@ -54,9 +59,9 @@ open TopologicalSpace MeasureTheory Set Topology
 
 variable {X : Type*}
 
-/-- **Countably many Borel sets are clopen in a finer Polish topology.** In a Polish space, for a
-countable family `S` of Borel sets there is a finer Polish topology with the same Borel sets in
-which every member of `S` is clopen. -/
+/-- *Countably many Borel sets are clopen in a finer Polish topology.* In a Polish space, for a
+countable family {lean}`S` of Borel sets there is a finer Polish topology with the same Borel sets
+in which every member of {lean}`S` is clopen. -/
 theorem Set.Countable.exists_polishSpace_forall_isClopen [t : TopologicalSpace X] [PolishSpace X]
     [MeasurableSpace X] [BorelSpace X] {S : Set (Set X)} (hS : S.Countable)
     (hmeas : ∀ s ∈ S, MeasurableSet s) :
@@ -74,8 +79,8 @@ theorem Set.Countable.exists_polishSpace_forall_isClopen [t : TopologicalSpace X
 
 namespace TauCeti
 
-/-- A stage of the construction of `exists_booleanSubalgebra_polishSpace`: a Polish topology
-with the given Borel sets, generated by a countable family of sets. -/
+/-- A stage of the construction of {forward}`exists_booleanSubalgebra_polishSpace`: a Polish
+topology with the given Borel sets, generated by a countable family of sets. -/
 private structure Stage (X : Type*) [MeasurableSpace X] where
   /-- The topology of the stage. -/
   top : TopologicalSpace X
@@ -90,8 +95,8 @@ private structure Stage (X : Type*) [MeasurableSpace X] where
   /-- The family generates the topology. -/
   eq_generateFrom : top = generateFrom sets
 
-/-- The sets obtained from members of `S` by one complement, one intersection or one operation
-`f i`, together with `∅` and the members of `S` themselves. -/
+/-- The sets obtained from members of {lean}`S` by one complement, one intersection or one operation
+$`f(i)`, together with {lean}`(∅ : Set X)` and the members of {lean}`S` themselves. -/
 private def closeStep {ι : Type*} (f : ι → Set X → Set X) (S : Set (Set X)) : Set (Set X) :=
   insert ∅ (S ∪ compl '' S ∪ image2 (· ∩ ·) S S ∪ ⋃ i, f i '' S)
 
@@ -132,7 +137,7 @@ private theorem measurableSet_of_mem_closeStep [MeasurableSpace X] {ι : Type*}
   · obtain ⟨i, r, hr, rfl⟩ := by simpa only [mem_iUnion, mem_image] using hs
     exact hf i r (hS r hr)
 
-/-- A stage has a successor stage with a finer topology whose family contains `closeStep f` of
+/-- A stage has a successor stage with a finer topology whose family contains {lean}`closeStep f` of
 the given family. -/
 private theorem Stage.exists_next [MeasurableSpace X] {ι : Type*} [Countable ι]
     {f : ι → Set X → Set X} (hf : ∀ i s, MeasurableSet s → MeasurableSet (f i s))
@@ -157,10 +162,12 @@ private theorem Stage.nonempty [MeasurableSpace X] [StandardBorelSpace X] : None
   obtain ⟨B, hBc, -, hB⟩ := exists_countable_basis X
   exact ⟨⟨_, B, inferInstance, inferInstance, hBc, hB.eq_generateFrom⟩⟩
 
-/-- **A countable Boolean algebra closed under Borel operations generating a Polish topology.**
-On a standard Borel space `X`, for every countable family of operations `f i : Set X → Set X`
-sending Borel sets to Borel sets, there is a countable Boolean algebra `F` of subsets of `X`,
-closed under every `f i`, which generates a Polish topology whose Borel sets are those of `X`. -/
+/-- *A countable Boolean algebra closed under Borel operations generating a Polish topology.* On a
+standard Borel space {lean}`X`, for every countable family of operations
+$`f(i) \colon \operatorname{Set}(X) \to \operatorname{Set}(X)` sending Borel sets to Borel sets,
+there is a countable Boolean algebra $`F` of subsets of {lean}`X`, closed under every $`f(i)`, which
+generates a Polish topology whose Borel sets are those of {lean}`X`.
+-/
 theorem exists_booleanSubalgebra_polishSpace [MeasurableSpace X] [StandardBorelSpace X]
     {ι : Type*} [Countable ι] (f : ι → Set X → Set X)
     (hf : ∀ i s, MeasurableSet s → MeasurableSet (f i s)) :

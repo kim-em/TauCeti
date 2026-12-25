@@ -47,7 +47,7 @@ combinatorial shadow of the affine action of $`H_1(Y; \mathbb{Z}) \cong H^2(Y; \
 spin^c structures.
 
 For a ring $`R`, the chains supported on the generators of one class $`c` form the submodule
-{forward_lean}`TauCeti.HeegaardRegionSystem.epsilonSummand H R c` of the free module on
+{forward}`TauCeti.HeegaardRegionSystem.epsilonSummand` (at $`R` and $`c`) of the free module on
 generators, and the free module is the internal direct sum of these summands
 ({forward}`TauCeti.HeegaardRegionSystem.isInternal_epsilonSummand`). The hat, minus and infinity
 differentials count domains, so their coefficients vanish between generators of different classes

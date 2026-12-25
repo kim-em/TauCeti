@@ -13,6 +13,9 @@ import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import TauCeti.Analysis.Normed.Module.Ball.Radial.Equiv
 import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Knot exteriors from solid-torus neighbourhoods
@@ -22,42 +25,46 @@ neighbourhood. This file gives that complement a named carrier and records the c
 boundary facts needed by Dehn filling.
 
 It also makes the exterior a topological manifold with boundary when the ambient space is a
-Hausdorff topological `3`-manifold. A solid torus neighbourhood `Φ` alone does not suffice for
-this, since nothing controls the ambient space just outside the image of `Φ`. Shrinking the solid
-torus to half its radius, `Φ ∘ SolidTorus.halve`, leaves room on both sides of the new boundary
-torus: the annuli `{w | 0 < ‖w‖ < 1}` of `Φ` give it a bicollar
-(`TauCeti.IsSolidTorusNeighborhood.isBicollared_comp_halve_comp_boundaryInclusion`), with the
-radius `‖w‖ = σ(t)` read through the logistic sigmoid `σ`. The exterior of the shrunken
-neighbourhood is the outer side of this bicollar, so `TauCeti.IsBicollar.sideChartedSpace` charts
-it on the half-space `EuclideanHalfSpace 3`, with manifold boundary the torus
-(`TauCeti.IsSolidTorusNeighborhood.boundary_exteriorChartedSpace`). This file constructs the
-topological charted-space structure.
+Hausdorff topological $`3`-manifold. A solid torus neighbourhood $`\Phi` alone does not suffice for
+this, since nothing controls the ambient space just outside the image of $`\Phi`. Shrinking the
+solid torus to half its radius,
+{forward_lean (ns := TauCeti.IsSolidTorusNeighborhood)}`Φ ∘ SolidTorus.halve`, leaves room on both
+sides of the new boundary torus: the annuli $`\{w \mid 0 < \|w\| < 1\}` of $`\Phi` give it a
+bicollar
+({forward}`TauCeti.IsSolidTorusNeighborhood.isBicollared_comp_halve_comp_boundaryInclusion`), with
+the radius $`\|w\| = \sigma(t)` read through the logistic sigmoid $`\sigma`. The exterior of the
+shrunken neighbourhood is the outer side of this bicollar, so
+{name}`TauCeti.IsBicollar.sideChartedSpace` charts it on the half-space
+{lean}`EuclideanHalfSpace 3`, with manifold boundary the torus
+({forward}`TauCeti.IsSolidTorusNeighborhood.boundary_exteriorChartedSpace`). This file constructs
+the topological charted-space structure.
 
 ## Main definitions
 
-* `TauCeti.knotExterior`: the exterior of a solid torus neighbourhood.
-* `TauCeti.IsSolidTorusNeighborhood.exteriorBoundaryInclusion`: the boundary torus of the exterior,
-  parametrized by `S¹ × S¹` through `Φ`.
-* `TauCeti.IsSolidTorusNeighborhood.openExterior`: the exterior without its boundary torus, the
-  open complement of the closed solid torus.
-* `TauCeti.SolidTorus.halve`: the solid torus of half the radius inside the solid torus.
-* `TauCeti.halveBicollar`: the bicollar of its boundary torus, swept out by the annuli of `Φ`.
-* `TauCeti.IsSolidTorusNeighborhood.exteriorChartedSpace`: the exterior of the half-radius
+* {forward}`TauCeti.knotExterior`: the exterior of a solid torus neighbourhood.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.exteriorBoundaryInclusion`: the boundary torus of the
+  exterior, parametrized by $`S^1 \times S^1` through $`\Phi`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.openExterior`: the exterior without its boundary torus,
+  the open complement of the closed solid torus.
+* {forward}`TauCeti.SolidTorus.halve`: the solid torus of half the radius inside the solid torus.
+* {forward}`TauCeti.halveBicollar`: the bicollar of its boundary torus, swept out by the annuli of
+  $`\Phi`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.exteriorChartedSpace`: the exterior of the half-radius
   neighbourhood, charted on the Euclidean half-space.
 
 ## Main results
 
-* `TauCeti.IsSolidTorusNeighborhood.comp_halve`: the half-radius solid torus is again a solid
-  torus neighbourhood of the knot.
-* `TauCeti.IsSolidTorusNeighborhood.isBicollar_halveBicollar` and
-  `TauCeti.IsSolidTorusNeighborhood.isBicollared_comp_halve_comp_boundaryInclusion`: its boundary
-  torus is bicollared.
-* `TauCeti.IsSolidTorusNeighborhood.preimage_halveBicollar_knotExterior`: the exterior of the
-  half-radius solid torus is the outer side of that bicollar.
-* `TauCeti.IsSolidTorusNeighborhood.boundary_exteriorChartedSpace`: the manifold boundary of the
-  exterior is the boundary torus.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.comp_halve`: the half-radius solid torus is again a
+  solid torus neighbourhood of the knot.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.isBicollar_halveBicollar` and
+  {forward}`TauCeti.IsSolidTorusNeighborhood.isBicollared_comp_halve_comp_boundaryInclusion`: its
+  boundary torus is bicollared.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.preimage_halveBicollar_knotExterior`: the exterior of
+  the half-radius solid torus is the outer side of that bicollar.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.boundary_exteriorChartedSpace`: the manifold boundary
+  of the exterior is the boundary torus.
 
-The definition and its elementary topological properties follow Rolfsen, *Knots and Links*,
+The definition and its elementary topological properties follow Rolfsen, _Knots and Links_,
 Sections 2E and 9F.
 -/
 
@@ -128,13 +135,13 @@ theorem apply_boundaryInclusion_mem_knotExterior (h : IsSolidTorusNeighborhood f
     Circle.norm_coe] at hp
   exact lt_irrefl _ hp
 
-/-- The boundary torus of the knot exterior, parametrized by `S¹ × S¹` through the solid torus
-neighbourhood: `q ↦ Φ (q.1, q.2)`. -/
+/-- The boundary torus of the knot exterior, parametrized by $`S^1 \times S^1` through the solid
+torus neighbourhood: $`q \mapsto \Phi(q_1, q_2)`. -/
 def exteriorBoundaryInclusion (h : IsSolidTorusNeighborhood f Φ) (q : Circle × Circle) :
     knotExterior (Φ := Φ) :=
   ⟨Φ (SolidTorus.boundaryInclusion q), h.apply_boundaryInclusion_mem_knotExterior q⟩
 
-/-- The parametrized boundary torus of the exterior is `q ↦ Φ (q.1, q.2)`. -/
+/-- The parametrized boundary torus of the exterior is $`q \mapsto \Phi(q_1, q_2)`. -/
 @[simp]
 theorem coe_exteriorBoundaryInclusion_apply (h : IsSolidTorusNeighborhood f Φ)
     (q : Circle × Circle) :
@@ -153,10 +160,10 @@ theorem isEmbedding_exteriorBoundaryInclusion (h : IsSolidTorusNeighborhood f Φ
 
 variable [T2Space X]
 
-/-- The **open exterior** of a solid torus neighbourhood `Φ` in a Hausdorff space: the complement
-of the closed solid torus `range Φ`, which is the knot exterior with its boundary torus removed
-(`TauCeti.knotExterior_sdiff_range`). In a `3`-manifold it is the manifold interior of the
-exterior. -/
+/-- The *open exterior* of a solid torus neighbourhood {lean}`Φ` in a Hausdorff space: the
+complement of the closed solid torus {lean}`range Φ`, which is the knot exterior with its boundary
+torus removed ({name}`TauCeti.knotExterior_sdiff_range`). In a $`3`-manifold it is the manifold
+interior of the exterior. -/
 def openExterior (h : IsSolidTorusNeighborhood f Φ) : TopologicalSpace.Opens X :=
   ⟨(range Φ)ᶜ, h.isClosedEmbedding.isClosed_range.isOpen_compl⟩
 
@@ -184,7 +191,7 @@ end Topology
 
 namespace SolidTorus
 
-/-- The solid torus of half the radius inside the solid torus: `(w, z) ↦ (w / 2, z)`. -/
+/-- The solid torus of half the radius inside the solid torus: $`(w, z) \mapsto (w / 2, z)`. -/
 noncomputable def halve (p : SolidTorus) : SolidTorus :=
   (⟨(2⁻¹ : ℝ) • (p.1 : ℂ), by
     have hp := mem_closedBall_zero_iff.mp p.1.property
@@ -207,7 +214,7 @@ theorem isEmbedding_halve : IsEmbedding halve := by
       IsEmbedding.subtypeVal
   exact h.prodMap IsEmbedding.id
 
-/-- Halving the radius maps the open solid torus onto the open solid torus of radius `1 / 2`. -/
+/-- Halving the radius maps the open solid torus onto the open solid torus of radius $`1 / 2`. -/
 theorem image_halve_setOf_norm_lt_one :
     halve '' {p : SolidTorus | ‖(p.1 : ℂ)‖ < 1} = {p | ‖(p.1 : ℂ)‖ < 2⁻¹} := by
   ext p
@@ -264,7 +271,7 @@ theorem comp_halve (h : IsSolidTorusNeighborhood f Φ) :
 end IsSolidTorusNeighborhood
 
 /-- Polar coordinates on the punctured open unit disc, with the radius read through the logistic
-sigmoid: `(u, t) ↦ σ(t) u`. -/
+sigmoid: $`(u, t) \mapsto \sigma(t) u`. -/
 private noncomputable def sigmoidPolar (q : Circle × ℝ) : ℂ := Real.sigmoid q.2 • (q.1 : ℂ)
 
 private theorem norm_sigmoidPolar (q : Circle × ℝ) : ‖sigmoidPolar q‖ = Real.sigmoid q.2 := by
@@ -281,9 +288,9 @@ private theorem isOpenEmbedding_sigmoidPolar : IsOpenEmbedding sigmoidPolar := b
     (Circle.homeomorphSphere.isOpenEmbedding.prodMap IsOpenEmbedding.id)
 
 /-- The bicollar of the boundary torus of the half-radius solid torus inside a solid torus
-neighbourhood `Φ`: `((u, z), t) ↦ Φ (σ(t) u, z)`, where `σ` is the logistic sigmoid. It meets
-the exterior of the half-radius solid torus exactly in its nonnegative half
-(`TauCeti.IsSolidTorusNeighborhood.preimage_halveBicollar_knotExterior`). -/
+neighbourhood {lean}`Φ`: $`((u, z), t) \mapsto \Phi (\sigma(t) u, z)`, where $`\sigma` is the
+logistic sigmoid. It meets the exterior of the half-radius solid torus exactly in its nonnegative
+half ({forward}`TauCeti.IsSolidTorusNeighborhood.preimage_halveBicollar_knotExterior`). -/
 noncomputable def halveBicollar (Φ : SolidTorus → X) (q : (Circle × Circle) × ℝ) : X :=
   Φ (⟨sigmoidPolar (q.1.1, q.2), mem_closedBall_zero_iff.mpr
     ((norm_sigmoidPolar _).trans_le (Real.sigmoid_le_one _))⟩, q.1.2)
@@ -296,8 +303,8 @@ theorem range_halveBicollar_subset (Φ : SolidTorus → X) : range (halveBicolla
 
 namespace IsSolidTorusNeighborhood
 
-/-- `TauCeti.halveBicollar Φ` is a bicollar of the boundary torus of the half-radius solid torus
-inside a solid torus neighbourhood `Φ`. -/
+/-- {lean}`TauCeti.halveBicollar Φ` is a bicollar of the boundary torus of the half-radius solid
+torus inside a solid torus neighbourhood {lean}`Φ`. -/
 theorem isBicollar_halveBicollar (h : IsSolidTorusNeighborhood f Φ) :
     IsBicollar (Φ ∘ SolidTorus.halve ∘ SolidTorus.boundaryInclusion) (halveBicollar Φ) := by
   -- The bicollar is `Φ` after an open embedding into the open solid torus.
@@ -325,7 +332,7 @@ theorem isBicollared_comp_halve_comp_boundaryInclusion (h : IsSolidTorusNeighbor
     IsBicollared (Φ ∘ SolidTorus.halve ∘ SolidTorus.boundaryInclusion) :=
   h.isBicollar_halveBicollar.isBicollared
 
-/-- The bicollar `TauCeti.halveBicollar Φ` meets the exterior of the half-radius solid torus
+/-- The bicollar {lean}`TauCeti.halveBicollar Φ` meets the exterior of the half-radius solid torus
 exactly in its nonnegative half. -/
 theorem preimage_halveBicollar_knotExterior (h : IsSolidTorusNeighborhood f Φ) :
     halveBicollar Φ ⁻¹' knotExterior (Φ := Φ ∘ SolidTorus.halve) = univ ×ˢ Ici 0 := by
@@ -345,9 +352,10 @@ private theorem isOpen_knotExterior_halve_sdiff_range [T2Space X]
 variable [T2Space X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
 
 /-- The exterior of the half-radius solid torus inside a solid torus neighbourhood, in a Hausdorff
-topological `3`-manifold, as a topological manifold with boundary: it is the outer side of the
-bicollar of its boundary torus, charted by `TauCeti.IsBicollar.sideChartedSpace`. Its manifold
-boundary is the boundary torus (`TauCeti.IsSolidTorusNeighborhood.boundary_exteriorChartedSpace`).
+topological $`3`-manifold, as a topological manifold with boundary: it is the outer side of the
+bicollar of its boundary torus, charted by {name}`TauCeti.IsBicollar.sideChartedSpace`. Its manifold
+boundary is the boundary torus
+({forward}`TauCeti.IsSolidTorusNeighborhood.boundary_exteriorChartedSpace`).
 -/
 @[instance_reducible]
 noncomputable def exteriorChartedSpace (h : IsSolidTorusNeighborhood f Φ) :

@@ -16,62 +16,72 @@ import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted and Bochner coarea on the regular part
 
-For a map differentiable with surjective derivative on a Lebesgue-measurable set, integrating
-an extended nonnegative almost-everywhere measurable weight along its fibers gives the integral of
-that weight times the coarea Jacobian. The fibers carry normalized Euclidean Hausdorff measure.
-No Lipschitz hypothesis outside the set, or finiteness of either integral, is required.
-Adapting `MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
-`Mathlib.MeasureTheory.Function.Jacobian`, this yields a Radon-Nikodym pushforward identity:
-pushing forward `(volume.restrict s).withDensity (ENNReal.ofReal (J f ·) * w ·)` under `f` produces
-`volume` weighted by the fiber Hausdorff integrals of `w`.
+For a map differentiable with surjective derivative on a Lebesgue-measurable set, integrating an
+extended nonnegative almost-everywhere measurable weight along its fibers gives the integral of that
+weight times the coarea Jacobian. The fibers carry normalized Euclidean Hausdorff measure. No
+Lipschitz hypothesis outside the set, or finiteness of either integral, is required. Adapting
+{name}`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
+{module}`Mathlib.MeasureTheory.Function.Jacobian`, this yields a Radon-Nikodym pushforward identity:
+pushing forward the restriction of $`\operatorname{volume}` to $`s` with density
+$`x \mapsto \operatorname{ofReal}(J f(x)) \cdot w(x)` under $`f` produces
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` weighted by the fiber Hausdorff integrals
+of $`w`.
 
-For a Banach-space-valued integrand `g : E → V` into any real normed space `V`, if the
-Jacobian-weighted integrand `x ↦ (fderiv ℝ f x)†.normDet • g x` is Bochner integrable on the
-regular set `s`, then `g` is Hausdorff integrable on almost every fiber `s ∩ f ⁻¹' {y}`, the fiber
-integrals are Bochner integrable on `F`, and
-`∫ x in s, (fderiv ℝ f x)†.normDet • g x = ∫ y : F, ∫ x in s ∩ f ⁻¹' {y}, g x ∂μHE[n - m]`.
-Neither completeness of `V` nor a separate measurability assumption on `g` is required: on `s` the
-coarea Jacobian is everywhere nonzero, so almost-everywhere strong measurability of `J f • g`
-recovers that of `g`.
+For a Banach-space-valued integrand $`g : E \to V` into any real normed space $`V`, if the
+Jacobian-weighted integrand
+$`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot g(x)` is
+Bochner integrable on the regular set $`s`, then $`g` is Hausdorff integrable on almost every fiber
+{forward_lean}`s ∩ f ⁻¹' {y}`, the fiber integrals are Bochner integrable on $`F`, and
+$`\int_{s} \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot g(x)\, dx = \int_{F} \int_{s \cap f^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[n - m](x)\, dy`.
+Neither completeness of $`V` nor a separate measurability assumption on $`g` is required: on $`s`
+the coarea Jacobian is everywhere nonzero, so almost-everywhere strong measurability of
+$`J f \cdot g` recovers that of $`g`.
 
 The unweighted input is the regular-part coarea identity in
-`TauCeti.MeasureTheory.Function.Coarea.Basic`. Measurable-function induction, `Integrable.induction`
-against the Jacobian density, and ambient-to-fiber almost-everywhere descent extend it to
-almost-everywhere measurable weights and Bochner-integrable vector-valued functions, using
-`TauCeti.MeasureTheory.Function.Coarea.Measurability`. This file does not treat critical points.
+{module}`TauCeti.MeasureTheory.Function.Coarea.Basic`. Measurable-function induction,
+{name (full := MeasureTheory.Integrable.induction)}`Integrable.induction` against the Jacobian
+density, and ambient-to-fiber almost-everywhere descent extend it to almost-everywhere measurable
+weights and Bochner-integrable vector-valued functions, using
+{module}`TauCeti.MeasureTheory.Function.Coarea.Measurability`. This file does not treat critical
+points.
 
-For a real-valued function `h` the coarea Jacobian is the gradient norm `‖Dh‖`. Taking the weight
-`1_I(h) ‖Dh‖⁻¹` on the regular set `{Dh ≠ 0}` recovers the volume of the regular part of each
-preimage from the level integrals `∫_{{h = t} ∩ {Dh ≠ 0}} ‖Dh‖⁻¹ dHⁿ⁻¹`, for an arbitrary `h`.
+For a real-valued function $`h` the coarea Jacobian is the gradient norm $`\|Dh\|`. Taking the
+weight $`1_I(h)\, \|Dh\|^{-1}` on the regular set $`\{Dh \ne 0\}` recovers the volume of the regular
+part of each preimage from the level integrals
+$`\int_{\{h = t\} \cap \{Dh \ne 0\}} \|Dh\|^{-1}\, dH^{n-1}`, for an arbitrary $`h`.
 
 ## Main results
 
-* `MeasureTheory.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber`: weighted
-  coarea on the regular part.
-* `MeasureTheory.map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber`,
-  `map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage`:
+* {forward}`MeasureTheory.lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber`:
+  weighted coarea on the regular part.
+* {forward}`MeasureTheory.map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber`,
+  {forward (full := MeasureTheory.map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage)}`map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage`:
   Radon-Nikodym pushforward forms of regular-part coarea.
-* `MeasureTheory.ae_integrableOn_fiber_of_integrableOn_normDet_adjoint_fderiv_smul`,
-  `MeasureTheory.integrable_setIntegral_fiber_of_integrableOn_normDet_adjoint_fderiv_smul`,
-  `MeasureTheory.integral_normDet_adjoint_fderiv_smul_eq_integral_setIntegral_fiber`,
-  `MeasureTheory.integral_norm_setIntegral_fiber_le_of_integrableOn_normDet_adjoint_fderiv_smul`:
+* {forward}`MeasureTheory.ae_integrableOn_fiber_of_integrableOn_normDet_adjoint_fderiv_smul`,
+  {forward}`MeasureTheory.integrable_setIntegral_fiber_of_integrableOn_normDet_adjoint_fderiv_smul`,
+  {forward}`MeasureTheory.integral_normDet_adjoint_fderiv_smul_eq_integral_setIntegral_fiber`,
+  {forward}`MeasureTheory.integral_norm_setIntegral_fiber_le_of_integrableOn_normDet_adjoint_fderiv_smul`:
   fiberwise integrability, outer integrability, the Banach-space Bochner coarea formula, and its
   triangle-inequality bound on the regular part.
-* `MeasureTheory.volume_preimage_inter_setOf_fderiv_ne_zero`: the volume of the regular part of
-  `h⁻¹(I)` is the integral of the level integrals over `I`.
-* `MeasureTheory.lintegral_comp_norm_fderiv_eq_lintegral_setLIntegral`: a gradient integral
-  `∫ G(‖Dh‖)` with `G 0 = 0` is the integral over levels of `∫_{{h = t} ∩ {Dh ≠ 0}} G(‖Dh‖) ‖Dh‖⁻¹`.
-* `ConvexOn.lintegral_ofReal_comp_norm_fderiv_eq_lintegral_setLIntegral`: the same identity for
-  `G = ENNReal.ofReal ∘ Φ` with `Φ` convex on `[0, ∞)` and `Φ 0 ≤ 0`, where measurability of `G`
-  comes from convexity.
+* {forward}`MeasureTheory.volume_preimage_inter_setOf_fderiv_ne_zero`: the volume of the regular
+  part of $`h^{-1}(I)` is the integral of the level integrals over $`I`.
+* {forward}`MeasureTheory.lintegral_comp_norm_fderiv_eq_lintegral_setLIntegral`: a gradient integral
+  $`\int G(\|Dh\|)` with $`G(0) = 0` is the integral over levels of
+  $`\int_{\{h = t\} \cap \{Dh \ne 0\}} G(\|Dh\|)\, \|Dh\|^{-1}`.
+* {forward}`ConvexOn.lintegral_ofReal_comp_norm_fderiv_eq_lintegral_setLIntegral`: the same identity
+  for {forward_lean}`G = ENNReal.ofReal ∘ Φ` with $`\Phi` convex on $`[0, \infty)` and
+  $`\Phi 0 \le 0`, where measurability of $`G` comes from convexity.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4 (the coarea formula).
 -/
 
@@ -139,7 +149,7 @@ private theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_f
     · intro i j hij x
       exact mul_le_mul' le_rfl (hmono hij x)
 
-/-- **Weighted coarea on the regular part.** For a map differentiable with surjective
+/-- *Weighted coarea on the regular part.* For a map differentiable with surjective
 derivative on a Lebesgue-measurable set, the integral of a nonnegative almost-everywhere measurable
 weight times the norm determinant of the adjoint derivative equals its iterated integral along
 fibers. Both sides may be infinite. -/
@@ -163,10 +173,10 @@ theorem lintegral_normDet_adjoint_fderiv_mul_eq_lintegral_setLIntegral_fiber
     hs hd hsurj hg.measurable_mk
 
 /-- Disintegration of Jacobian-weighted volume on the regular locus (adapting
-`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
-`Mathlib.MeasureTheory.Function.Jacobian`): pushing forward
-`(volume.restrict s).withDensity (ENNReal.ofReal (J f ·) * w ·)` under `f` produces `volume`
-weighted by the fiber Hausdorff integrals of `w`. -/
+{name}`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar` in
+{module}`Mathlib.MeasureTheory.Function.Jacobian`): pushing forward the restriction of
+$`\operatorname{volume}` to $`s` with density $`x \mapsto \operatorname{ofReal}(J f(x)) \cdot w(x)`
+under {lean}`f` produces {name}`volume` weighted by the fiber Hausdorff integrals of {lean}`w`. -/
 theorem map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) {w : E → ℝ≥0∞}
@@ -197,9 +207,10 @@ theorem map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_f
       ext x; simp; grind
     rw [indicator_of_notMem hy, hset, Measure.restrict_empty, lintegral_zero_measure]
 
-/-- Unweighted Radon-Nikodym form of coarea on the regular locus: pushing forward
-`(volume.restrict s).withDensity (ENNReal.ofReal (J f ·))` under `f` yields `volume` weighted by the
-fiber Hausdorff measures `y ↦ μHE[dim E - dim F] (s ∩ f ⁻¹' {y})`. -/
+/-- Unweighted Radon-Nikodym form of coarea on the regular locus: pushing forward the restriction of
+$`\operatorname{volume}` to $`s` with density $`x \mapsto \operatorname{ofReal}(J f(x))` under
+{lean}`f` yields {name}`volume` weighted by the fiber Hausdorff measures
+$`y \mapsto \mu\mathrm{HE}[\dim E - \dim F](s \cap f^{-1}(\{y\}))`. -/
 theorem
     map_withDensity_normDet_adjoint_fderiv_eq_withDensity_euclideanHausdorffMeasure_inter_preimage
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
@@ -210,9 +221,11 @@ theorem
   simpa using map_withDensity_normDet_adjoint_fderiv_mul_eq_withDensity_setLIntegral_fiber hs hd
     hsurj (aemeasurable_const (b := (1 : ℝ≥0∞)))
 
-/-- **The coarea formula for the regular part of a preimage.** For every function `h` and
-measurable set `I`, the volume of the regular part `h⁻¹(I) ∩ {Dh ≠ 0}` is the integral over `I`
-of the level integrals `∫_{{h = t} ∩ {Dh ≠ 0}} ‖Dh‖⁻¹ dHⁿ⁻¹`. Both sides may be infinite. -/
+/-- *The coarea formula for the regular part of a preimage.* For every function {lean}`h` and
+measurable set {lean}`I`, the volume of the regular part $`h^{-1}(I) \cap \{Dh \ne 0\}` is the
+integral over {lean}`I` of the level integrals
+$`\int_{\{h = t\} \cap \{Dh \ne 0\}} \|Dh\|^{-1}\, dH^{n-1}`. Both sides may be infinite.
+-/
 theorem volume_preimage_inter_setOf_fderiv_ne_zero {h : E → ℝ} {I : Set ℝ}
     (hI : MeasurableSet I) :
     volume (h ⁻¹' I ∩ {x | fderiv ℝ h x ≠ 0}) =
@@ -264,11 +277,12 @@ theorem volume_preimage_inter_setOf_fderiv_ne_zero {h : E → ℝ} {I : Set ℝ}
   rw [hcoarea, lintegral_congr hrhs]
   exact lintegral_indicator hI _
 
-/-- **Gradient integrals as integrals over levels.** For every function `h : E → ℝ` and every
-measurable `G : ℝ → ℝ≥0∞` with `G 0 = 0`, the integral of `G (‖Dh‖)` is the integral over the
-levels `t` of `∫_{{h = t} ∩ {Dh ≠ 0}} G (‖Dh‖) ‖Dh‖⁻¹ dHⁿ⁻¹`. No regularity of `h` is needed:
-the critical set `{Dh = 0}`, which includes the nondifferentiability points, does not contribute.
-Both sides may be infinite. -/
+/-- *Gradient integrals as integrals over levels.* For every function $`h : E \to \mathbb{R}` and
+every measurable $`G : \mathbb{R} \to \mathbb{R}\ge0\infty` with {lean}`G 0 = 0`, the integral of
+$`G(\|Dh\|)` is the integral over the levels $`t` of
+$`\int_{\{h = t\} \cap \{Dh \ne 0\}} G(\|Dh\|)\, \|Dh\|^{-1}\, dH^{n-1}`. No regularity of {lean}`h`
+is needed: the critical set $`\{Dh = 0\}`, which includes the nondifferentiability points, does not
+contribute. Both sides may be infinite. -/
 theorem lintegral_comp_norm_fderiv_eq_lintegral_setLIntegral {h : E → ℝ} {G : ℝ → ℝ≥0∞}
     (hG : Measurable G) (hG0 : G 0 = 0) :
     ∫⁻ x, G ‖fderiv ℝ h x‖ =
@@ -295,11 +309,12 @@ theorem lintegral_comp_norm_fderiv_eq_lintegral_setLIntegral {h : E → ℝ} {G 
     by_contra hxR
     exact hx (by simp_all [R])
 
-/-- **Convex gradient integrals as integrals over levels.** For every function `h : E → ℝ` and
-every `Φ` convex on `[0, ∞)` with `Φ 0 ≤ 0`, the integral of the positive part of `Φ (‖Dh‖)` is
-the integral over the levels `t` of `∫_{{h = t} ∩ {Dh ≠ 0}} Φ (‖Dh‖)⁺ ‖Dh‖⁻¹ dHⁿ⁻¹`. This is
-`lintegral_comp_norm_fderiv_eq_lintegral_setLIntegral` with measurability supplied by the
-continuity of `Φ` on `(0, ∞)`. Both sides may be infinite. -/
+/-- *Convex gradient integrals as integrals over levels.* For every function $`h : E \to \mathbb{R}`
+and every {lean}`Φ` convex on $`[0, \infty)` with {lean}`Φ 0 ≤ 0`, the integral of the positive part
+of $`\Phi(\|Dh\|)` is the integral over the levels $`t` of
+$`\int_{\{h = t\} \cap \{Dh \ne 0\}} \Phi(\|Dh\|)^{+}\, \|Dh\|^{-1}\, dH^{n-1}`. This is
+{name}`lintegral_comp_norm_fderiv_eq_lintegral_setLIntegral` with measurability supplied by the
+continuity of {lean}`Φ` on $`(0, \infty)`. Both sides may be infinite. -/
 theorem _root_.ConvexOn.lintegral_ofReal_comp_norm_fderiv_eq_lintegral_setLIntegral {h : E → ℝ}
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦ0 : Φ 0 ≤ 0) :
     ∫⁻ x, ENNReal.ofReal (Φ ‖fderiv ℝ h x‖) =
@@ -327,10 +342,12 @@ section RegularBochner
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : E → V}
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- On a Lebesgue-measurable set where `fderiv ℝ f` is surjective, almost-everywhere strong
-measurability of the Jacobian-weighted integrand `(fderiv ℝ f x)†.normDet • g x` implies
-almost-everywhere strong measurability of `g`, since the scalar factor `(fderiv ℝ f x)†.normDet` is
-measurable and everywhere nonzero on `s`. -/
+/-- On a Lebesgue-measurable set where {lean}`fderiv ℝ f` is surjective, almost-everywhere strong
+measurability of the Jacobian-weighted integrand
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot g(x)` implies
+almost-everywhere strong measurability of {lean}`g`, since the scalar factor
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger)` is measurable and
+everywhere nonzero on {lean}`s`. -/
 private theorem aestronglyMeasurable_of_aestronglyMeasurable_normDet_adjoint_fderiv_smul
     (hs : NullMeasurableSet s volume) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
     (hgm : AEStronglyMeasurable (fun x ↦ (fderiv ℝ f x).adjoint.normDet • g x)
@@ -342,8 +359,9 @@ private theorem aestronglyMeasurable_of_aestronglyMeasurable_normDet_adjoint_fde
       ContinuousLinearMap.normDet_adjoint_ne_zero_iff.2 (hsurj x hx))).1 hgm
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- Integrability against the coarea Jacobian density `(volume.restrict s).withDensity ...` is
-equivalent to `IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet • u x) s`. -/
+/-- Integrability against the coarea Jacobian density
+{lean}`(volume.restrict s).withDensity fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet` is
+equivalent to {lean}`IntegrableOn (fun x ↦ (fderiv ℝ f x).adjoint.normDet • u x) s`. -/
 private theorem integrable_withDensity_normDet_adjoint_fderiv_iff {u : E → V} :
     Integrable u ((volume.restrict s).withDensity
         fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet) ↔
@@ -354,8 +372,9 @@ private theorem integrable_withDensity_normDet_adjoint_fderiv_iff {u : E → V} 
   simp only [IntegrableOn, ENNReal.toReal_ofReal (LinearMap.normDet_nonneg _)]
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- Integrability with respect to `(volume.restrict s).withDensity (ENNReal.ofReal (J f ·))` on the
-regular locus `s` implies `volume.restrict s`-almost-everywhere strong measurability. -/
+/-- Integrability with respect to the restriction of $`\operatorname{volume}` to {lean}`s` with
+density $`x \mapsto \operatorname{ofReal}(J f(x))`, on the regular locus {lean}`s`, implies
+{lean}`volume.restrict s`-almost-everywhere strong measurability. -/
 private theorem aestronglyMeasurable_of_integrable_withDensity
     (hs : NullMeasurableSet s volume) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) {u : E → V}
     (hu : Integrable u ((volume.restrict s).withDensity
@@ -365,7 +384,7 @@ private theorem aestronglyMeasurable_of_integrable_withDensity
     (integrable_withDensity_normDet_adjoint_fderiv_iff.1 hu).aestronglyMeasurable
 
 /-- Almost-everywhere strong measurability of the Bochner fiber integral on the regular locus when
-the Jacobian-weighted integrand is almost everywhere strongly measurable on `s`. -/
+the Jacobian-weighted integrand is almost everywhere strongly measurable on {lean}`s`. -/
 theorem
     aestronglyMeasurable_setIntegral_fiber_of_aestronglyMeasurable_normDet_adjoint_fderiv_smul
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
@@ -378,8 +397,11 @@ theorem
     (fun x hx ↦ (hd x hx).hasFDerivAt.hasFDerivWithinAt)
     (aestronglyMeasurable_of_aestronglyMeasurable_normDet_adjoint_fderiv_smul hs hsurj hgm)
 
-/-- Integrability of `(fderiv ℝ f x)†.normDet • g x` on the regular locus `s` implies
-`μHE[dim E - dim F]`-integrability of `g` on almost every fiber `s ∩ f ⁻¹' {y}`. -/
+/-- Integrability of
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot g(x)` on the regular
+locus {lean}`s` implies $`\mu\mathrm{HE}[\dim E - \dim F]`-integrability of {lean}`g` on almost
+every fiber {forward_lean}`s ∩ f ⁻¹' {y}`.
+-/
 theorem ae_integrableOn_fiber_of_integrableOn_normDet_adjoint_fderiv_smul
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
@@ -401,8 +423,9 @@ theorem ae_integrableOn_fiber_of_integrableOn_normDet_adjoint_fderiv_smul
       hfin] with y hy_meas hy_fin
   exact ⟨hy_meas, hy_fin⟩
 
-/-- For an `L¹` function `u` with respect to `(volume.restrict s).withDensity w`, the `L¹` norm of
-`u` equals the iterated fiber `L¹` integral of `u` when `s` lies in the regular locus. -/
+/-- For an $`L^1` function {lean}`u` with respect to the restriction of $`\operatorname{volume}` to
+{lean}`s` with density $`x \mapsto \operatorname{ofReal}(J f(x))`, the $`L^1` norm of {lean}`u`
+equals the iterated fiber $`L^1` integral of {lean}`u` when {lean}`s` lies in the regular locus. -/
 private theorem lintegral_setLIntegral_enorm_eq_lintegral_withDensity
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) {u : E → V}
@@ -419,8 +442,10 @@ private theorem lintegral_setLIntegral_enorm_eq_lintegral_withDensity
       (Eventually.of_forall fun _ ↦ ENNReal.ofReal_lt_top)]
   simp only [Pi.mul_apply]
 
-/-- Bochner integrability of the fiber integrals `y ↦ ∫ x in s ∩ f ⁻¹' {y}, g x ∂μHE[dim E - dim F]`
-on the regular locus when `(fderiv ℝ f x)†.normDet • g x` is integrable on `s`. -/
+/-- Bochner integrability of the fiber integrals
+$`y \mapsto \int_{s \cap f^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[\dim E - \dim F](x)` on the regular
+locus when $`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot g(x)` is
+integrable on {lean}`s`. -/
 theorem integrable_setIntegral_fiber_of_integrableOn_normDet_adjoint_fderiv_smul
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
@@ -465,8 +490,8 @@ private theorem integral_withDensity_eq_indicator [CompleteSpace V]
   rw [integral_indicator ht, setIntegral_const, integral_smul_const,
     integral_toReal hm hfin, hco, measureReal_def]
 
-/-- Closedness in `L¹(ν)` of the class of functions satisfying the Bochner coarea identity on the
-regular locus. -/
+/-- Closedness in $`L^1(\nu)` of the class of functions satisfying the Bochner coarea identity on
+the regular locus. -/
 private theorem isClosed_L1_integral_withDensity_eq
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) {ν : Measure E}
@@ -514,7 +539,8 @@ private theorem isClosed_L1_integral_withDensity_eq
         fun n ↦ lintegral_mono_ae (hbound n))
   exact tendsto_nhds_unique hLHS (hRHS.congr fun n ↦ (huP n).symm)
 
-/-- Core `Integrable.induction` driver for the Bochner coarea identity on the regular locus. -/
+/-- Core {name}`Integrable.induction` driver for the Bochner coarea identity on the regular locus.
+-/
 private theorem integral_withDensity_eq
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
@@ -564,11 +590,12 @@ private theorem integral_withDensity_eq
       exact integral_congr_ae hy
     exact (integral_congr_ae hu₁₂).symm.trans (ih₁.trans (integral_congr_ae hfib))
 
-/-- **Bochner coarea formula on the regular locus.** For a map differentiable with surjective
-derivative on a Lebesgue-measurable set `s`, if `(fderiv ℝ f x)†.normDet • g x` is Bochner
-integrable on `s` with values in a real normed space `V`, then its integral over `s` equals the
-iterated Bochner integral of `g` along the fibers `s ∩ f ⁻¹' {y}` with respect to normalized
-Euclidean Hausdorff measure. -/
+/-- *Bochner coarea formula on the regular locus.* For a map differentiable with surjective
+derivative on a Lebesgue-measurable set {lean}`s`, if
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot g(x)` is Bochner
+integrable on {lean}`s` with values in a real normed space {lean}`V`, then its integral over
+{lean}`s` equals the iterated Bochner integral of {lean}`g` along the fibers
+{forward_lean}`s ∩ f ⁻¹' {y}` with respect to normalized Euclidean Hausdorff measure. -/
 theorem integral_normDet_adjoint_fderiv_smul_eq_integral_setIntegral_fiber
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
@@ -583,7 +610,8 @@ theorem integral_normDet_adjoint_fderiv_smul_eq_integral_setIntegral_fiber
   simpa only [ENNReal.toReal_ofReal (LinearMap.normDet_nonneg _)] using hco
 
 /-- Triangle-inequality bound for fiber integrals on the regular locus:
-`∫ y, ‖∫ x in s ∩ f ⁻¹' {y}, g x ∂μHE[k]‖ ≤ ∫ x in s, (fderiv ℝ f x)†.normDet * ‖g x‖`. -/
+$`\int \left\| \int_{s \cap f^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[k](x) \right\| dy \le \int_{s} \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x)^\dagger) \cdot \|g(x)\|\, dx`.
+-/
 theorem integral_norm_setIntegral_fiber_le_of_integrableOn_normDet_adjoint_fderiv_smul
     (hs : NullMeasurableSet s volume) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))

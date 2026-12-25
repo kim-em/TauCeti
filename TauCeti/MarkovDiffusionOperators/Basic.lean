@@ -12,17 +12,23 @@ public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffusion triples
 
-A `DiffusionTriple` packages a measure, a dense non-unital test algebra, a carré du champ
-and its generator. The convergence theorem `DiffusionTriple.tendsto_integral_mul_exhaustion`
-allows insertion of a test exhaustion under integration. The diffusion axiom uses Mathlib's
-Fréchet derivative, and integration by parts fixes the nonpositive sign convention for the
-generator.
-The diffusion axiom gives the Leibniz rule `DiffusionTriple.gamma_mul_left`. Together with
-integration by parts, this gives the fundamental identity `DiffusionTriple.generator_mul`.
+A {forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple)}`DiffusionTriple` packages a
+measure, a dense non-unital test algebra, a carré du champ and its generator. The convergence
+theorem
+{forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.tendsto_integral_mul_exhaustion)}`DiffusionTriple.tendsto_integral_mul_exhaustion`
+allows insertion of a test exhaustion under integration. The diffusion axiom uses Mathlib's Fréchet
+derivative, and integration by parts fixes the nonpositive sign convention for the generator. The
+diffusion axiom gives the Leibniz rule
+{forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.gamma_mul_left)}`DiffusionTriple.gamma_mul_left`.
+Together with integration by parts, this gives the fundamental identity
+{forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.generator_mul)}`DiffusionTriple.generator_mul`.
 -/
 
 public section
@@ -32,19 +38,22 @@ open scoped BigOperators ENNReal Topology
 
 namespace TauCeti.MarkovDiffusionOperators
 
-/-- An exhaustion of `μ` by functions in `A₀` increases to `1` almost everywhere. -/
+/-- An exhaustion of {lean}`μ` by functions in {lean}`A₀` increases to $`1` almost everywhere. -/
 structure _root_.MeasureTheory.Measure.IsExhaustion {E : Type*} [MeasurableSpace E]
     (μ : Measure E) (A₀ : NonUnitalSubalgebra ℝ (E → ℝ)) (u : ℕ → E → ℝ) : Prop where
   /-- Each function belongs to the test algebra. -/
   mem (n : ℕ) : u n ∈ A₀
-  /-- Almost everywhere, the sequence is monotone and converges to `1`. -/
+  /-- Almost everywhere, the sequence is monotone and converges to $`1`. -/
   ae_monotone_tendsto : ∀ᵐ x ∂μ, Monotone (fun n => u n x) ∧
     Tendsto (fun n => u n x) atTop (𝓝 1)
 
-/-- A diffusion triple in the sense of Bakry–Gentil–Ledoux, Definitions 3.1.1, 3.1.3 and 3.1.8.
-The test algebra `A₀` consists of actual functions, not almost-everywhere equivalence classes.
-The stored operators act on this algebra, with their identities holding almost everywhere
-for `μ`; the accessors `Γ` and `L` extend them by zero. -/
+/-- A diffusion triple in the sense of Bakry–Gentil–Ledoux, Definitions 3.1.1, 3.1.3 and 3.1.8. The
+test algebra {forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.A₀)}`A₀` consists of
+actual functions, not almost-everywhere equivalence classes. The stored operators act on this
+algebra, with their identities holding almost everywhere for
+{forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.μ)}`μ`; the accessors
+{forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.Γ)}`Γ` and
+{forward (full := TauCeti.MarkovDiffusionOperators.DiffusionTriple.L)}`L` extend them by zero. -/
 structure DiffusionTriple (E : Type*) [MeasurableSpace E] where
   /-- The reference measure. -/
   μ : Measure E
@@ -60,15 +69,16 @@ structure DiffusionTriple (E : Type*) [MeasurableSpace E] where
   measurable : ∀ {f}, f ∈ A₀ → Measurable f
   /-- Test functions are bounded pointwise. -/
   bounded : ∀ {f}, f ∈ A₀ → ∃ C : ℝ, ∀ x, |f x| ≤ C
-  /-- Test functions belong to every finite-exponent `Lp` with exponent at least one. -/
+  /-- Test functions belong to every finite-exponent {name}`Lp` with exponent at least one. -/
   memLp : ∀ {f}, f ∈ A₀ → ∀ {p : ℝ≥0∞}, 1 ≤ p → p ≠ ∞ → MemLp f p μ
-  /-- The test functions are dense in every finite-exponent `Lp` with exponent at least one. -/
+  /-- The test functions are dense in every finite-exponent {name}`Lp` with exponent at least one.
+-/
   dense : ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p ≠ ∞ →
     Dense {u : Lp ℝ p μ | ∃ f ∈ A₀, (u : E → ℝ) =ᵐ[μ] f}
   /-- Smooth compositions that vanish at the origin preserve the test algebra. -/
   comp_mem : ∀ {k : ℕ} {ψ : (Fin k → ℝ) → ℝ}, ContDiff ℝ (⊤ : ℕ∞) ψ → ψ 0 = 0 →
     ∀ {f : Fin k → E → ℝ}, (∀ i, f i ∈ A₀) → (fun x => ψ (fun i => f i x)) ∈ A₀
-  /-- An exhaustion by test functions increasing to `1` almost everywhere. -/
+  /-- An exhaustion by test functions increasing to $`1` almost everywhere. -/
   exhaustion : ∃ u, μ.IsExhaustion A₀ u
   /-- The carré du champ on the test algebra. -/
   gamma : A₀ → A₀ → A₀
@@ -112,11 +122,11 @@ open Classical in
 noncomputable def L (T : DiffusionTriple E) (f : E → ℝ) : E → ℝ :=
   if hf : f ∈ T.A₀ then T.generator ⟨f, hf⟩ else 0
 
-/-- On test functions, `Γ` agrees with the stored carré du champ. -/
+/-- On test functions, {name}`Γ` agrees with the stored carré du champ. -/
 @[simp] theorem Γ_eq_gamma (T : DiffusionTriple E) {f g : E → ℝ} (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) :
     T.Γ f g = (T.gamma ⟨f, hf⟩ ⟨g, hg⟩ : E → ℝ) := by simp [Γ, hf, hg]
 
-/-- On test functions, `L` agrees with the stored generator. -/
+/-- On test functions, {name}`L` agrees with the stored generator. -/
 @[simp] theorem L_eq_generator (T : DiffusionTriple E) {f : E → ℝ} (hf : f ∈ T.A₀) :
     T.L f = (T.generator ⟨f, hf⟩ : E → ℝ) := by simp [L, hf]
 

@@ -8,16 +8,19 @@ module
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.ScalarTests
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak and norm-Borel structures on separable normed spaces
 
 On a separable real or complex normed space, the weak and norm topologies generate the
 same Borel σ-algebra. Thus passage to the weak topology preserves measurability in both
-directions, even though the inverse of `toWeakSpace` need not be continuous.
+directions, even though the inverse of {name}`toWeakSpace` need not be continuous.
 
-`TauCeti.comap_borel_toWeakSpace` states the equality on the original space, and
-`TauCeti.toWeakSpaceMeasurableEquiv` bundles it as a measurable equivalence. The Borel
+{forward}`TauCeti.comap_borel_toWeakSpace` states the equality on the original space, and
+{forward}`TauCeti.toWeakSpaceMeasurableEquiv` bundles it as a measurable equivalence. The Borel
 structures remain explicit; this file installs no measurable-space instances on weak spaces.
 Completeness is not required.
 
@@ -27,7 +30,7 @@ its product σ-algebra.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Volume I,
   §1.1.a, Proposition 1.1.1 and Corollary 1.1.2.
 -/
 

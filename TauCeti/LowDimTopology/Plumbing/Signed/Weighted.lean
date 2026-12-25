@@ -8,54 +8,63 @@ module
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import TauCeti.LowDimTopology.Plumbing.Cube.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented cubical boundary weighted by a cube weight
 
-Every lattice-homology model of a plumbing graph has the same shape: the free `R[U]`-module on the
-cubes `(x, S)` of the lattice `V → ℤ`, with the oriented cubical boundary in which the face of a
-cube `C` in a direction `v`, in position `i` of the directions of `C` listed in increasing order,
-has the coefficient
+Every lattice-homology model of a plumbing graph has the same shape: the free $`R[U]`-module on the
+cubes $`(x, S)` of the lattice $`V \to \mathbb{Z}`, with the oriented cubical boundary in which the
+face of a cube $`C` in a direction $`v`, in position $`i` of the directions of $`C` listed in
+increasing order, has the coefficient
 
-`(-1) ^ i (U ^ (w C - w (x, S \ v)) (x, S \ v) - U ^ (w C - w (x + E_v, S \ v)) (x + E_v, S \ v))`.
+$`(-1)^i \left(U^{w(C) - w(x, S \setminus v)} (x, S \setminus v) - U^{w(C) - w(x + E_v, S \setminus v)} (x + E_v, S \setminus v)\right)`.
 
-The models differ only in the cube weight `w`. This file constructs the boundary for an arbitrary
-weight `w : PlumbingCube V → ℤ` (`TauCeti.PlumbingCube.signedWeightedBoundary`), over an arbitrary
-commutative ring `R`, and shows that it squares to zero as soon as `w` is *face monotone*: the
-weight of a face is at most the weight of the cube (`TauCeti.PlumbingCube.IsFaceMonotone`), so that
-all exponents are natural numbers.
+The models differ only in the cube weight $`w`. This file constructs the boundary for an arbitrary
+weight {forward_lean (ns := TauCeti)}`(w : PlumbingCube V → ℤ)`
+({forward}`TauCeti.PlumbingCube.signedWeightedBoundary`), over an arbitrary commutative ring $`R`,
+and shows that it squares to zero as soon as $`w` is _face monotone_: the weight of a face is at
+most the weight of the cube ({forward}`TauCeti.PlumbingCube.IsFaceMonotone`), so that all exponents
+are natural numbers.
 
-The proof is the usual one. Applying the boundary twice produces, for every ordered pair `(v, w)`
-of distinct directions, the four codimension-two faces of the square they span. Along either path
-to a corner `G` the exponents add up to `w C - w G`, because the weight drops telescope, so the
-pairs `(v, w)` and `(w, v)` reach the same four faces with the same powers of `U`; they do so with
-opposite signs, since removing the smaller of two directions first lowers the position of the
-larger one by one (`PlumbingCube.neg_one_pow_directionIndex_add_eraseDirection_eq_neg`). So the
-terms cancel in pairs.
+The proof is the usual one. Applying the boundary twice produces, for every ordered pair $`(v, w)`
+of distinct directions, the four codimension-two faces of the square they span. Along either path to
+a corner $`G` the exponents add up to $`w(C) - w(G)`, because the weight drops telescope, so the
+pairs $`(v, w)` and $`(w, v)` reach the same four faces with the same powers of $`U`; they do so
+with opposite signs, since removing the smaller of two directions first lowers the position of the
+larger one by one
+({name (full := TauCeti.PlumbingCube.neg_one_pow_directionIndex_add_eraseDirection_eq_neg)}`PlumbingCube.neg_one_pow_directionIndex_add_eraseDirection_eq_neg`).
+So the terms cancel in pairs.
 
-The boundary changes sign under the involution multiplying a cube of dimension `q` by `(-1) ^ q`
-(`TauCeti.PlumbingCube.dimensionSign`), since every face of a cube has one dimension less. So the
-sign convention `(-1) ^ i`, with `i` counted from one, and the convention `(-1) ^ (i - 1)` give
-isomorphic complexes (`TauCeti.PlumbingCube.signedWeightedBoundary_comp_dimensionSign`).
+The boundary changes sign under the involution multiplying a cube of dimension $`q` by $`(-1)^q`
+({forward}`TauCeti.PlumbingCube.dimensionSign`), since every face of a cube has one dimension less.
+So the sign convention $`(-1)^i`, with $`i` counted from one, and the convention $`(-1)^{i - 1}`
+give isomorphic complexes
+({forward}`TauCeti.PlumbingCube.signedWeightedBoundary_comp_dimensionSign`).
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.IsFaceMonotone`: the weight of every codimension-one face is at most the
-  weight of the cube.
-* `TauCeti.PlumbingCube.signedWeightedBoundaryOnGenerator`: the oriented weighted boundary of one
-  cube.
-* `TauCeti.PlumbingCube.signedWeightedBoundary`: the `R[U]`-linear oriented weighted boundary.
-* `TauCeti.PlumbingCube.dimensionSign`: multiplication of the cubes of dimension `q` by `(-1) ^ q`.
+* {forward}`TauCeti.PlumbingCube.IsFaceMonotone`: the weight of every codimension-one face is at
+  most the weight of the cube.
+* {forward}`TauCeti.PlumbingCube.signedWeightedBoundaryOnGenerator`: the oriented weighted boundary
+  of one cube.
+* {forward}`TauCeti.PlumbingCube.signedWeightedBoundary`: the $`R[U]`-linear oriented weighted
+  boundary.
+* {forward}`TauCeti.PlumbingCube.dimensionSign`: multiplication of the cubes of dimension $`q` by
+  $`(-1)^q`.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.signedWeightedBoundary_comp_self`: for a face-monotone weight the boundary
-  squares to zero.
-* `TauCeti.PlumbingCube.signedWeightedBoundary_comp_dimensionSign`: the boundary anticommutes with
-  `dimensionSign`.
-* `TauCeti.PlumbingCube.finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero`: for finitely
-  many directions a cube is a face of finitely many cubes.
-* `TauCeti.PlumbingCube.signedWeightedBoundary_mapRange`: naturality in the coefficient ring.
+* {forward}`TauCeti.PlumbingCube.signedWeightedBoundary_comp_self`: for a face-monotone weight the
+  boundary squares to zero.
+* {forward}`TauCeti.PlumbingCube.signedWeightedBoundary_comp_dimensionSign`: the boundary
+  anticommutes with {forward (full := TauCeti.PlumbingCube.dimensionSign)}`dimensionSign`.
+* {forward}`TauCeti.PlumbingCube.finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero`: for
+  finitely many directions a cube is a face of finitely many cubes.
+* {forward}`TauCeti.PlumbingCube.signedWeightedBoundary_mapRange`: naturality in the coefficient
+  ring.
 
 ## References
 
@@ -75,7 +84,7 @@ variable {V : Type*} [LinearOrder V] (R : Type*) [CommRing R]
 
 /-- A cube weight is face monotone when the weight of each codimension-one face of a cube, lower
 or upper, is at most the weight of the cube. The drops in weight are then natural numbers, the
-exponents of `U` in the weighted cubical boundary. -/
+exponents of $`U` in the weighted cubical boundary. -/
 def IsFaceMonotone (w : PlumbingCube V → ℤ) : Prop :=
   ∀ (C : PlumbingCube V) (v : V) (hv : v ∈ C.directions),
     w (C.lowerFace v hv) ≤ w C ∧ w (C.upperFace v hv) ≤ w C
@@ -87,9 +96,9 @@ theorem isFaceMonotone_iff (w : PlumbingCube V → ℤ) :
       w (C.lowerFace v hv) ≤ w C ∧ w (C.upperFace v hv) ≤ w C :=
   Iff.rfl
 
-/-- The oriented weighted boundary of one plumbing cube over `R[U]`: for every direction `v` of the
-cube, in position `i`, the term `(-1) ^ i` times the lower face minus the upper face, each with the
-power of `U` given by the drop in weight. -/
+/-- The oriented weighted boundary of one plumbing cube over $`R[U]`: for every direction $`v` of
+the cube, in position $`i`, the term $`(-1)^i` times the lower face minus the upper face, each with
+the power of $`U` given by the drop in weight. -/
 noncomputable def signedWeightedBoundaryOnGenerator (w : PlumbingCube V → ℤ)
     (C : PlumbingCube V) : PlumbingCube V →₀ R[X] :=
   C.directions.attach.sum fun v =>
@@ -111,7 +120,8 @@ theorem signedWeightedBoundaryOnGenerator_def (w : PlumbingCube V → ℤ) (C : 
   (rfl)
 
 /-- The oriented weighted boundary of a cube as a sum over its directions, with the lower face
-`(x, S \ v)` and the upper face `(x + E_v, S \ v)` in each direction `v` written out. -/
+$`(x, S \setminus v)` and the upper face $`(x + E_v, S \setminus v)` in each direction $`v` written
+out. -/
 theorem signedWeightedBoundaryOnGenerator_eq_sum (w : PlumbingCube V → ℤ) (C : PlumbingCube V) :
     signedWeightedBoundaryOnGenerator R w C =
       ∑ v ∈ C.directions, (-1 : R[X]) ^ C.directionIndex v •
@@ -127,14 +137,14 @@ theorem signedWeightedBoundaryOnGenerator_eq_sum (w : PlumbingCube V → ℤ) (C
     ext1 <;> simp
   rw [hl, hu]
 
-/-- The `R[U]`-linear oriented weighted boundary on the plumbing chains with coefficients in
-`R[U]`. -/
+/-- The $`R[U]`-linear oriented weighted boundary on the plumbing chains with coefficients in
+$`R[U]`. -/
 noncomputable def signedWeightedBoundary (w : PlumbingCube V → ℤ) :
     (PlumbingCube V →₀ R[X]) →ₗ[R[X]] PlumbingCube V →₀ R[X] :=
   Finsupp.linearCombination R[X] (signedWeightedBoundaryOnGenerator R w)
 
-/-- The weighted boundary sends a single cube with coefficient `a` to `a` times its oriented
-weighted sum of codimension-one faces. -/
+/-- The weighted boundary sends a single cube with coefficient {lean}`a` to {lean}`a` times its
+oriented weighted sum of codimension-one faces. -/
 @[simp]
 theorem signedWeightedBoundary_single (w : PlumbingCube V → ℤ) (C : PlumbingCube V) (a : R[X]) :
     signedWeightedBoundary R w (Finsupp.single C a) =
@@ -189,10 +199,9 @@ private def directionPairEquiv (C : PlumbingCube V) :
     obtain ⟨⟨v, w⟩, hp⟩ := p
     rfl
 
-/-- The four terms obtained by taking two faces in the ordered pair of distinct directions
-recorded by `p`, before the sign of the pair: lower-lower and upper-upper with sign `+`, the two
-mixed corners with sign `-`. Each corner carries the sum of the two drops in weight along the
-path. -/
+/-- The four terms obtained by taking two faces in the ordered pair of distinct directions recorded
+by {lean}`p`, before the sign of the pair: lower-lower and upper-upper with sign $`+`, the two mixed
+corners with sign $`-`. Each corner carries the sum of the two drops in weight along the path. -/
 private noncomputable def twoDirectionFaces (w : PlumbingCube V → ℤ) (C : PlumbingCube V)
     (p : {p // p ∈ C.directions.offDiag}) : PlumbingCube V →₀ R[X] :=
   let hp := Finset.mem_offDiag.mp p.property
@@ -209,7 +218,7 @@ private noncomputable def twoDirectionFaces (w : PlumbingCube V → ℤ) (C : Pl
     Finsupp.single (U.upperFace p.val.2 hU)
       (X ^ ((w C - w U).toNat + (w U - w (U.upperFace p.val.2 hU)).toNat))
 
-/-- For a face-monotone weight, each corner of `twoDirectionFaces` carries the total drop in
+/-- For a face-monotone weight, each corner of {name}`twoDirectionFaces` carries the total drop in
 weight from the cube. -/
 private theorem twoDirectionFaces_eq {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w)
     (C : PlumbingCube V) (p : {p // p ∈ C.directions.offDiag}) :
@@ -250,7 +259,7 @@ private def swapOffDiag (C : PlumbingCube V)
     have hp := Finset.mem_offDiag.mp p.property
     exact Finset.mem_offDiag.mpr ⟨hp.2.1, hp.1, hp.2.2.symm⟩⟩
 
-/-- Reversing the two directions leaves the four corners and their `U`-exponents unchanged. The
+/-- Reversing the two directions leaves the four corners and their $`U`-exponents unchanged. The
 lower-lower and upper-upper terms match their counterparts, while the two mixed terms are
 exchanged. -/
 private theorem twoDirectionFaces_swap {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w)
@@ -277,8 +286,8 @@ private theorem neg_one_pow_directionPairSign_swap [CommRing R] (C : PlumbingCub
   simp only [directionPairSign, swapOffDiag, Prod.swap_prod_mk]
   exact C.neg_one_pow_directionIndex_add_eraseDirection_eq_neg R[X] hu hv hvu.symm
 
-/-- The signed contributions over ordered pairs of distinct directions cancel: pair `(v, u)`
-with `(u, v)`. -/
+/-- The signed contributions over ordered pairs of distinct directions cancel: pair $`(v, u)`
+with $`(u, v)`. -/
 private theorem sum_twoDirectionFaces_eq_zero {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w)
     (C : PlumbingCube V) :
     C.directions.offDiag.attach.sum
@@ -357,8 +366,8 @@ theorem signedWeightedBoundary_comp_self {w : PlumbingCube V → ℤ} (hw : IsFa
 
 /-! ### The dimension sign -/
 
-/-- The involution multiplying each cube of dimension `q` by `(-1) ^ q`. It identifies the complex
-with boundary `∂` and the complex with boundary `-∂`. -/
+/-- The involution multiplying each cube of dimension $`q` by $`(-1)^q`. It identifies the complex
+with boundary $`\partial` and the complex with boundary $`-\partial`. -/
 noncomputable def dimensionSign : (PlumbingCube V →₀ R[X]) →ₗ[R[X]] PlumbingCube V →₀ R[X] :=
   Finsupp.linearCombination R[X] fun C => Finsupp.single C ((-1 : R[X]) ^ C.dimension)
 
@@ -378,9 +387,9 @@ theorem dimensionSign_comp_self : (dimensionSign R).comp (dimensionSign R : _ �
   refine Finsupp.lhom_ext' fun C => LinearMap.ext_ring ?_
   simp [← pow_add, ← two_mul, pow_mul]
 
-/-- The weighted boundary anticommutes with the dimension sign, because every face of a cube has
-one dimension less. So the boundaries `∂` and `-∂`, that is, the sign conventions `(-1) ^ i` and
-`(-1) ^ (i - 1)` for a direction in position `i`, give isomorphic complexes. -/
+/-- The weighted boundary anticommutes with the dimension sign, because every face of a cube has one
+dimension less. So the boundaries $`\partial` and $`-\partial`, that is, the sign conventions
+$`(-1)^i` and $`(-1)^{i - 1}` for a direction in position $`i`, give isomorphic complexes. -/
 theorem signedWeightedBoundary_comp_dimensionSign (w : PlumbingCube V → ℤ) :
     (signedWeightedBoundary R w).comp (dimensionSign R) =
       -(dimensionSign R).comp (signedWeightedBoundary R w) := by
@@ -408,8 +417,8 @@ section Cofaces
 
 variable [Finite V]
 
-/-- The cubes of which `D = (y, T)` can be a codimension-one face: `(y, T ∪ {v})` and
-`(y - E_v, T ∪ {v})` for `v ∉ T`. -/
+/-- The cubes of which $`D = (y, T)` can be a codimension-one face: $`(y, T \cup \{v\})` and
+$`(y - E_v, T \cup \{v\})` for $`v \notin T`. -/
 private noncomputable def cofaces (D : PlumbingCube V) : Finset (PlumbingCube V) := by
   classical
   have := Fintype.ofFinite V
@@ -417,7 +426,7 @@ private noncomputable def cofaces (D : PlumbingCube V) : Finset (PlumbingCube V)
     {⟨D.base, insert v D.directions⟩, ⟨D.base - Pi.single v 1, insert v D.directions⟩}
 
 variable {R} in
-/-- A cube whose weighted boundary involves `D` is a coface of `D`. -/
+/-- A cube whose weighted boundary involves {lean}`D` is a coface of {lean}`D`. -/
 private theorem mem_cofaces_of_apply_ne_zero {w : PlumbingCube V → ℤ} {C D : PlumbingCube V}
     (h : signedWeightedBoundaryOnGenerator R w C D ≠ 0) : C ∈ cofaces D := by
   classical
@@ -440,8 +449,8 @@ private theorem mem_cofaces_of_apply_ne_zero {w : PlumbingCube V → ℤ} {C D :
     · simp [Finset.insert_erase hv]
   simp [h₁, h₂] at hne
 
-/-- **Every cube is a face of only finitely many cubes.** The cubes `C` whose oriented weighted
-boundary involves a given cube `D` form a finite set. This is what lets the boundary extend to
+/-- *Every cube is a face of only finitely many cubes.* The cubes {name}`C` whose oriented weighted
+boundary involves a given cube {lean}`D` form a finite set. This is what lets the boundary extend to
 the completed chains, which have arbitrary support. -/
 theorem finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero (w : PlumbingCube V → ℤ)
     (D : PlumbingCube V) : {C | signedWeightedBoundaryOnGenerator R w C D ≠ 0}.Finite :=

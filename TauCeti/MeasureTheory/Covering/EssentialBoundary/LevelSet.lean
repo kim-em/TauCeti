@@ -10,47 +10,52 @@ public import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential boundary of a superlevel set at regular points
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E`. If a real
-function `u` is differentiable at `x` with nonzero derivative, then near `x` the superlevel set
-`{y | u x < u y}` and the sublevel set `{y | u y < u x}` each contain, inside every small ball
-`ball x ρ`, a ball of radius proportional to `ρ`. Hence the superlevel set has neither density
-zero nor density one at `x`, so `x` lies in its essential boundary
-(`HasFDerivAt.mem_essentialBoundary_setOf_lt`).
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E`. If a real
+function $`u` is differentiable at $`x` with nonzero derivative, then near $`x` the superlevel set
+$`\{y \mid u(x) < u(y)\}` and the sublevel set $`\{y \mid u(y) < u(x)\}` each contain, inside every
+small ball $`\operatorname{ball}(x, \rho)`, a ball of radius proportional to $`\rho`. Hence the
+superlevel set has neither density zero nor density one at $`x`, so $`x` lies in its essential
+boundary ({forward}`HasFDerivAt.mem_essentialBoundary_setOf_lt`).
 
-For `u` continuous on an open set `U` whose level `t` is regular on `U`, the points of `U` where
-`u > t` lie in the interior of the superlevel set and those where `u < t` lie in the interior of
-its complement. So inside `U` the essential boundary of `{x | t < u x}` is exactly the level set
-(`ContinuousOn.essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero`). This is the
-measure-theoretic counterpart of `Continuous.frontier_setOf_lt_eq_of_fderiv_ne_zero`; it is the
-boundary that the perimeter of a regular superlevel set measures.
+For $`u` continuous on an open set $`U` whose level $`t` is regular on $`U`, the points of $`U`
+where $`u > t` lie in the interior of the superlevel set and those where $`u < t` lie in the
+interior of its complement. So inside $`U` the essential boundary of $`\{x \mid t < u(x)\}` is
+exactly the level set
+({forward}`ContinuousOn.essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero`). This is the
+measure-theoretic counterpart of
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.LevelSet")}`IsOpen.frontier_setOfPred_lt_eq_of_fderiv_ne_zero`;
+it is the boundary that the perimeter of a regular superlevel set measures.
 
-At a point `x` where `u` has a nonzero derivative `L`, the blow-ups
-`(fun y => x + r • y) ⁻¹' {y | u x < u y}` of the superlevel set converge locally in measure, as
-`r → 0⁺`, to the half-space `{y | 0 < L y}`
-(`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`): on a compact set the
-symmetric difference lies, for small `r`, in a thin cone `{y | |L y| ≤ c ‖y‖}` around the kernel
-of `L`, whose measure is small
-(`MeasureTheory.Measure.tendsto_addHaar_closedBall_inter_setOf_abs_le_mul_norm`).
+At a point $`x` where $`u` has a nonzero derivative $`L`, the blow-ups
+$`(y \mapsto x + r \cdot y)^{-1}(\{y \mid u(x) < u(y)\})` of the superlevel set converge locally in
+measure, as $`r \to 0^+`, to the half-space $`\{y \mid 0 < L(y)\}`
+({forward}`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`): on a compact set
+the symmetric difference lies, for small $`r`, in a thin cone $`\{y \mid |L(y)| \le c \|y\|\}`
+around the kernel of $`L`, whose measure is small
+({name}`MeasureTheory.Measure.tendsto_addHaar_closedBall_inter_setOf_abs_le_mul_norm`).
 
 ## Main results
 
-* `HasFDerivAt.not_hasDensityAt_zero_interior_setOf_lt`: at a point with nonzero derivative, the
-  interior of the superlevel set does not have density zero.
-* `HasFDerivAt.mem_essentialBoundary_setOf_lt`: a point with nonzero derivative is an essential
-  boundary point of the superlevel set through it.
-* `HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`: blow-ups of the
+* {forward}`HasFDerivAt.not_hasDensityAt_zero_interior_setOf_lt`: at a point with nonzero
+  derivative, the interior of the superlevel set does not have density zero.
+* {forward}`HasFDerivAt.mem_essentialBoundary_setOf_lt`: a point with nonzero derivative is an
+  essential boundary point of the superlevel set through it.
+* {forward}`HasFDerivAt.tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter`: blow-ups of the
   superlevel set at a point of nonzero derivative converge to a half-space.
-* `ContinuousOn.essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero`: inside an open set on
-  which `u` is continuous and `t` is a regular level, the essential boundary of `{x | t < u x}`
-  is `{x | u x = t}`.
+* {forward}`ContinuousOn.essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero`: inside an open set
+  on which $`u` is continuous and $`t` is a regular level, the essential boundary of
+  $`\{x \mid t < u(x)\}` is $`\{x \mid u(x) = t\}`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.8 and §5.11.
 -/
 
@@ -65,9 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace HasFDerivAt
 
-/-- At a point where `u` has a nonzero derivative, the interior of the superlevel set
-`{y | u x < u y}` does not have density zero: every small ball `ball x ρ` contains a ball of
-radius proportional to `ρ` on which `u > u x`. -/
+/-- At a point where {lean}`u` has a nonzero derivative, the interior of the superlevel set
+{lean}`{y | u x < u y}` does not have density zero: every small ball $`\operatorname{ball}(x, \rho)`
+contains a ball of radius proportional to $`\rho` on which $`u > u(x)`. -/
 theorem not_hasDensityAt_zero_interior_setOf_lt (hu : HasFDerivAt u L x) (hL : L ≠ 0) :
     ¬HasDensityAt μ (interior {y | u x < u y}) x 0 := by
   -- A unit vector `e` along which `u` increases at the rate `c = L e > 0`.
@@ -117,10 +122,10 @@ theorem not_hasDensityAt_zero_interior_setOf_lt (hu : HasFDerivAt u L x) (hL : L
     rw [mem_ofPred_eq]; exact (hball z hz).2) isOpen_ball)
     fun z hz ↦ mem_ball_iff_norm.2 (hball z hz).1⟩
 
-/-- **A point with nonzero derivative is an essential boundary point of the superlevel set
-through it.** Against an additive Haar measure, if `u` has a nonzero derivative at `x`, then
-`{y | u x < u y}` has neither density zero nor density one at `x`. No continuity of `u` away
-from `x` is needed. -/
+/-- *A point with nonzero derivative is an essential boundary point of the superlevel set through
+it.* Against an additive Haar measure, if {lean}`u` has a nonzero derivative at {lean}`x`, then
+{lean}`{y | u x < u y}` has neither density zero nor density one at {lean}`x`. No continuity of
+{lean}`u` away from {lean}`x` is needed. -/
 theorem mem_essentialBoundary_setOf_lt (hu : HasFDerivAt u L x) (hL : L ≠ 0) :
     x ∈ essentialBoundary μ {y | u x < u y} := by
   refine mem_essentialBoundary.2 ⟨fun h1 ↦ ?_, fun h0 ↦ hu.not_hasDensityAt_zero_interior_setOf_lt
@@ -140,10 +145,11 @@ theorem mem_essentialBoundary_setOf_lt (hu : HasFDerivAt u L x) (hL : L ≠ 0) :
   exact hneg (mem_essentialExterior.1 hT)
 
 
-/-- **Blow-ups of a superlevel set at a regular point.** Against an additive Haar measure, if `u`
-has a nonzero derivative `L` at `x`, the blow-ups `(fun y => x + r • y) ⁻¹' {y | u x < u y}`
-converge locally in measure, as `r → 0⁺`, to the half-space `{y | 0 < L y}`: for every compact
-set `K`, the measure of their symmetric difference inside `K` tends to zero. -/
+/-- *Blow-ups of a superlevel set at a regular point.* Against an additive Haar measure, if
+{lean}`u` has a nonzero derivative {lean}`L` at {lean}`x`, the blow-ups
+$`(y \mapsto x + r \cdot y)^{-1}(\{y \mid u(x) < u(y)\})` converge locally in measure, as
+$`r \to 0^+`, to the half-space {lean}`{y | 0 < L y}`: for every compact set {lean}`K`, the measure
+of their symmetric difference inside {lean}`K` tends to zero. -/
 theorem tendsto_measure_preimage_add_smul_symmDiff_setOf_lt_inter
     (hu : HasFDerivAt u L x) (hL : L ≠ 0) {K : Set E} (hK : IsCompact K) :
     Tendsto (fun r : ℝ =>
@@ -186,10 +192,10 @@ end HasFDerivAt
 
 namespace ContinuousOn
 
-/-- **The essential boundary of a regular superlevel set is the level set.** Against an
-additive Haar measure, if `u` is continuous on an open set `U` and has nonzero derivative at
-every point of `U` on the level `t`, then inside `U` the essential boundary of `{x | t < u x}`
-is the level set `{x | u x = t}`. -/
+/-- *The essential boundary of a regular superlevel set is the level set.* Against an additive Haar
+measure, if {lean}`u` is continuous on an open set {lean}`U` and has nonzero derivative at every
+point of {lean}`U` on the level {lean}`t`, then inside {lean}`U` the essential boundary of
+{lean}`{x | t < u x}` is the level set {lean}`{x | u x = t}`. -/
 theorem essentialBoundary_setOf_lt_inter_eq_of_fderiv_ne_zero {U : Set E} (hu : ContinuousOn u U)
     (hU : IsOpen U) {t : ℝ} (hreg : ∀ x ∈ U, u x = t → fderiv ℝ u x ≠ 0) :
     essentialBoundary μ {x | t < u x} ∩ U = {x | u x = t} ∩ U := by

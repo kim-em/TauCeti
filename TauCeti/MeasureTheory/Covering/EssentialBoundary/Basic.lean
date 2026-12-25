@@ -13,83 +13,96 @@ import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Convex.Measure
 import TauCeti.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities, essential interior and essential boundary
 
-Let `μ` be a measure on a metric space. A set `s` has **density** `d` at `x`
-(`TauCeti.HasDensityAt μ s x d`) when the proportion `μ (s ∩ closedBall x r) / μ (closedBall x r)`
-of `s` in closed balls around `x` tends to `d` as `r → 0⁺`. The points of density one form the
-**essential interior** `TauCeti.essentialInterior μ s`, those of density zero the
-**essential exterior** `TauCeti.essentialExterior μ s`, and the points of neither kind the
-**essential boundary** `TauCeti.essentialBoundary μ s`. For Lebesgue measure these are the sets
-`E⁽¹⁾`, `E⁽⁰⁾` and `∂ᵉE` of the theory of sets of finite perimeter.
+Let $`\mu` be a measure on a metric space. A set $`s` has *density* $`d` at $`x`
+({forward_lean}`TauCeti.HasDensityAt μ s x d`) when the proportion
+$`\mu(s \cap \operatorname{closedBall}(x, r)) / \mu(\operatorname{closedBall}(x, r))` of $`s` in
+closed balls around $`x` tends to $`d` as $`r \to 0^+`. The points of density one form the
+*essential interior* $`\operatorname{essentialInterior}(\mu, s)`, those of density zero the
+*essential exterior* $`\operatorname{essentialExterior}(\mu, s)`, and the points of neither kind the
+*essential boundary* $`\operatorname{essentialBoundary}(\mu, s)`. For Lebesgue measure these are the
+sets $`E^{(1)}`, $`E^{(0)}` and $`\partial^e E` of the theory of sets of finite perimeter.
 
-All three sets depend only on the `μ`-a.e. class of `s`, unlike the topological interior and
-frontier. They are nevertheless comparable to them: for a locally finite measure that charges
-every open set, `interior s ⊆ essentialInterior μ s ⊆ closure s`, while
-`essentialBoundary μ s ⊆ frontier s` holds for any measure. For a locally finite measure that
-charges every open set and a null-measurable set `s`, complements exchange the essential interior
-and exterior; for any measure, a null-measurable set and its complement have the same essential
-boundary. The essential boundary of a union of any two sets lies in the union of their
-essential boundaries; the same holds for an intersection of two sets one of which is
-null-measurable, for any measure.
+All three sets depend only on the $`\mu`-a.e. class of $`s`, unlike the topological interior and
+frontier. They are nevertheless comparable to them: for a locally finite measure that charges every
+open set,
+$`\operatorname{interior}(s) \subseteq \operatorname{essentialInterior}(\mu, s) \subseteq \operatorname{closure}(s)`,
+while $`\operatorname{essentialBoundary}(\mu, s) \subseteq \operatorname{frontier}(s)` holds for any
+measure. For a locally finite measure that charges every open set and a null-measurable set $`s`,
+complements exchange the essential interior and exterior; for any measure, a null-measurable set and
+its complement have the same essential boundary. The essential boundary of a union of any two sets
+lies in the union of their essential boundaries; the same holds for an intersection of two sets one
+of which is null-measurable, for any measure.
 
 For a locally finite measure on a second-countable metric space with its Borel σ-algebra and the
 Besicovitch covering property, such as a finite-dimensional real normed space, Lebesgue's density
-theorem shows that the essential interior of a null-measurable set `s` agrees with `s` almost
+theorem shows that the essential interior of a null-measurable set $`s` agrees with $`s` almost
 everywhere and the essential boundary is null. The essential interior is
-thus a canonical representative of the a.e. class of `s`.
+thus a canonical representative of the a.e. class of $`s`.
 
-For an additive Haar measure on a finite-dimensional real normed space of dimension `n`, a set
-filling a proportion `r ^ n ≤ c μ(s ∩ ball x r)` of every small ball around `x` does not have
-density zero at `x`; in particular, neither does a set containing a ball of radius `r / 2` inside
-every small ball `ball x r`. Conversely, at a point of the essential boundary, both `s` and its
-complement fill a fixed positive proportion of arbitrarily small closed balls: the proportion of
-`s` depends continuously on the radius, so as it tends neither to `0` nor to `1` it takes
-intermediate values at arbitrarily small radii.
+For an additive Haar measure on a finite-dimensional real normed space of dimension $`n`, a set
+filling a proportion $`r^n \le c\,\mu(s \cap \operatorname{ball}(x, r))` of every small ball around
+$`x` does not have density zero at $`x`; in particular, neither does a set containing a ball of
+radius $`r / 2` inside every small ball $`\operatorname{ball}(x, r)`. Conversely, at a point of the
+essential boundary, both $`s` and its complement fill a fixed positive proportion of arbitrarily
+small closed balls: the proportion of $`s` depends continuously on the radius, so as it tends
+neither to $`0` nor to $`1` it takes intermediate values at arbitrarily small radii.
 
-For a convex set `s` with nonempty interior, every frontier point is a point of the essential
+For a convex set $`s` with nonempty interior, every frontier point is a point of the essential
 boundary, so the essential boundary is exactly the topological frontier. Near a frontier point
-`x`, a ball in the interior of `s` shrinks homothetically towards `x`, so `s` fills a fixed
-proportion of every small ball around `x`; reflecting that ball through `x` gives a ball of the
-same size in the complement, since the midpoint of an interior point and a point of `s` is
+$`x`, a ball in the interior of $`s` shrinks homothetically towards $`x`, so $`s` fills a fixed
+proportion of every small ball around $`x`; reflecting that ball through $`x` gives a ball of the
+same size in the complement, since the midpoint of an interior point and a point of $`s` is
 interior.
 
 ## Main declarations
 
-* `TauCeti.HasDensityAt μ s x d`: the set `s` has density `d` at `x` with respect to `μ`.
-* `TauCeti.essentialInterior`, `TauCeti.essentialExterior`, `TauCeti.essentialBoundary`.
-* `TauCeti.essentialInterior_congr_ae` and its companions: invariance under null modification.
-* `TauCeti.hasDensityAt_congr_of_eventuallyEq` and its companions: densities and the essential
-  interior, exterior and boundary at `x` only depend on the set near `x`.
-* `TauCeti.essentialInterior_compl` and `TauCeti.essentialBoundary_compl`: complements.
-* `TauCeti.essentialBoundary_union_subset` and `TauCeti.essentialBoundary_inter_subset`.
-* `TauCeti.essentialInterior_preimage_add_right` and its companions: for a translation-invariant
-  measure, the three sets commute with translations.
-* `TauCeti.interior_subset_essentialInterior`, `TauCeti.essentialInterior_subset_closure` and
-  `TauCeti.essentialBoundary_subset_frontier`: comparison with the topological notions.
-* `TauCeti.subset_essentialInterior_of_measure_sdiff_eq_zero` and
-  `TauCeti.subset_essentialExterior_of_measure_inter_eq_zero`: an open set on which `s` is conull
-  (null) lies in the essential interior (exterior) of `s`.
-* `TauCeti.sum_eq_one_of_hasDensityAt`: for a locally finite measure that charges every open set,
-  the densities at a point of the cells of a finite almost disjoint partition add up to `1`.
-* `TauCeti.essentialInterior_ae_eq` and `TauCeti.measure_essentialBoundary`: Lebesgue's density
-  theorem.
-* `TauCeti.not_hasDensityAt_zero_of_eventually_ofReal_pow_le_mul_measure_inter_ball`: a lower
-  volume density bound against a Haar measure rules out density zero.
-* `TauCeti.not_hasDensityAt_zero_of_eventually_exists_ball_subset`: so does containing a ball of
-  a fixed proportion `δ > 0` of the radius inside every small ball around `x`.
-* `TauCeti.exists_pos_frequently_ofReal_mul_measure_closedBall_le`: at a point of the essential
-  boundary, `s` and its complement both fill a proportion at least `a > 0` of arbitrarily small
-  closed balls.
-* `Convex.frontier_subset_essentialBoundary` and `Convex.essentialBoundary_eq_frontier`: for a
-  convex set with nonempty interior, the essential boundary is the frontier.
+* {forward_lean}`TauCeti.HasDensityAt μ s x d`: the set $`s` has density $`d` at $`x`
+  with respect to $`\mu`.
+* {forward}`TauCeti.essentialInterior`, {forward}`TauCeti.essentialExterior`,
+  {forward}`TauCeti.essentialBoundary`.
+* {forward}`TauCeti.essentialInterior_congr_ae` and its companions: invariance under null
+  modification.
+* {forward}`TauCeti.hasDensityAt_congr_of_eventuallyEq` and its companions: densities and the
+  essential interior, exterior and boundary at $`x` only depend on the set near $`x`.
+* {forward}`TauCeti.essentialInterior_compl` and {forward}`TauCeti.essentialBoundary_compl`:
+  complements.
+* {forward}`TauCeti.essentialBoundary_union_subset` and
+  {forward}`TauCeti.essentialBoundary_inter_subset`.
+* {forward}`TauCeti.essentialInterior_preimage_add_right` and its companions: for a
+  translation-invariant measure, the three sets commute with translations.
+* {forward}`TauCeti.interior_subset_essentialInterior`,
+  {forward}`TauCeti.essentialInterior_subset_closure` and
+  {forward}`TauCeti.essentialBoundary_subset_frontier`: comparison with the topological notions.
+* {forward}`TauCeti.subset_essentialInterior_of_measure_sdiff_eq_zero` and
+  {forward}`TauCeti.subset_essentialExterior_of_measure_inter_eq_zero`: an open set on which $`s` is
+  conull (null) lies in the essential interior (exterior) of $`s`.
+* {forward}`TauCeti.sum_eq_one_of_hasDensityAt`: for a locally finite measure that charges every
+  open set, the densities at a point of the cells of a finite almost disjoint partition add up to
+  $`1`.
+* {forward}`TauCeti.essentialInterior_ae_eq` and {forward}`TauCeti.measure_essentialBoundary`:
+  Lebesgue's density theorem.
+* {forward}`TauCeti.not_hasDensityAt_zero_of_eventually_ofReal_pow_le_mul_measure_inter_ball`: a
+  lower volume density bound against a Haar measure rules out density zero.
+* {forward}`TauCeti.not_hasDensityAt_zero_of_eventually_exists_ball_subset`: so does containing a
+  ball of a fixed proportion $`\delta > 0` of the radius inside every small ball around $`x`.
+* {forward}`TauCeti.exists_pos_frequently_ofReal_mul_measure_closedBall_le`: at a point of the
+  essential boundary, $`s` and its complement both fill a proportion at least $`a > 0` of
+  arbitrarily small closed balls.
+* {forward}`Convex.frontier_subset_essentialBoundary` and
+  {forward}`Convex.essentialBoundary_eq_frontier`: for a convex set with nonempty interior, the
+  essential boundary is the frontier.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, §5.4 and §16.1.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §1.7 and
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, §5.4 and §16.1.
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §1.7 and
   §5.8.
 -/
 
@@ -105,11 +118,12 @@ section PseudoMetricSpace
 variable {α : Type*} [PseudoMetricSpace α] [MeasurableSpace α] {μ : Measure α} {s t : Set α}
   {x : α} {d d' : ℝ≥0∞}
 
-/-- The set `s` has **density** `d` at `x` with respect to `μ`: the proportion
-`μ (s ∩ closedBall x r) / μ (closedBall x r)` of `s` in the closed ball of radius `r` around `x`
-tends to `d` as `r → 0⁺`. The quotient is taken in `ℝ≥0∞`, so where the small closed balls around
-`x` are null or of infinite measure (for instance at every point outside the support of `μ`) it is
-the junk value `0`, and every set, `univ` included, has density `0` at `x`. -/
+/-- The set {lean}`s` has *density* {lean}`d` at {lean}`x` with respect to {lean}`μ`: the proportion
+$`\mu(s \cap \operatorname{closedBall}(x, r)) / \mu(\operatorname{closedBall}(x, r))` of {lean}`s`
+in the closed ball of radius $`r` around {lean}`x` tends to {lean}`d` as $`r \to 0^+`. The quotient
+is taken in $`\mathbb{R}\ge0\infty`, so where the small closed balls around {lean}`x` are null or of
+infinite measure (for instance at every point outside the support of {lean}`μ`) it is the junk value
+$`0`, and every set, {name}`univ` included, has density $`0` at {lean}`x`. -/
 def HasDensityAt (μ : Measure α) (s : Set α) (x : α) (d : ℝ≥0∞) : Prop :=
   Tendsto (fun r => μ (s ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 d)
 
@@ -127,14 +141,14 @@ theorem unique (h : HasDensityAt μ s x d) (h' : HasDensityAt μ s x d') : d = d
 theorem le_one (h : HasDensityAt μ s x d) : d ≤ 1 :=
   le_of_tendsto' h fun r => measure_inter_div_le_one s (closedBall x r)
 
-/-- Densities only depend on the set up to `μ`-null sets. -/
+/-- Densities only depend on the set up to {lean}`μ`-null sets. -/
 theorem congr_ae (h : HasDensityAt μ s x d) (hst : s =ᵐ[μ] t) : HasDensityAt μ t x d := by
   have hm (r : ℝ) : μ (s ∩ closedBall x r) = μ (t ∩ closedBall x r) :=
     measure_congr (hst.inter Filter.EventuallyEqSet.rfl)
   simpa only [HasDensityAt, hm] using h
 
-/-- **Densities are local.** If `s` and `t` agree near `x`, they have the same densities at
-`x`. -/
+/-- *Densities are local.* If {lean}`s` and {lean}`t` agree near {lean}`x`, they have the same
+densities at {lean}`x`. -/
 theorem congr_of_eventuallyEq (h : HasDensityAt μ s x d) (hst : s =ᶠ[𝓝 x] t) :
     HasDensityAt μ t x d := by
   obtain ⟨ε, hε, hεst⟩ := Metric.eventually_nhds_iff.mp hst.mem_iff
@@ -154,17 +168,18 @@ theorem eventually_measure_closedBall_ne_zero_ne_top (h : HasDensityAt μ s x d)
   · rw [measure_mono_null inter_subset_right h0, ENNReal.zero_div]
   · rw [htop, ENNReal.div_top]
 
-/-- **Complements.** If a null-measurable set `s` has density `d` at `x`, then `sᶜ` has density
-`1 - d` there, provided closed balls of small positive radius around `x` have positive finite
-measure. This holds at every point for a locally finite measure that charges every open set
-(`Metric.eventually_measure_closedBall_ne_zero_ne_top`). -/
+/-- *Complements.* If a null-measurable set {lean}`s` has density {lean}`d` at {lean}`x`, then
+$`s^c` has density $`1 - d` there, provided closed balls of small positive radius around {lean}`x`
+have positive finite measure. This holds at every point for a locally finite measure that charges
+every open set ({name}`Metric.eventually_measure_closedBall_ne_zero_ne_top`). -/
 theorem compl (hs : NullMeasurableSet s μ)
     (hx : ∀ᶠ r in 𝓝[>] 0, μ (closedBall x r) ≠ 0 ∧ μ (closedBall x r) ≠ ∞)
     (h : HasDensityAt μ s x d) : HasDensityAt μ sᶜ x (1 - d) :=
   hs.tendsto_measure_compl_inter_div hx h
 
-/-- **Densities of almost disjoint sets add.** If `s` and `t` have densities `a` and `b` at `x`,
-are almost disjoint and `t` is null-measurable, then `s ∪ t` has density `a + b` at `x`. -/
+/-- *Densities of almost disjoint sets add.* If {lean}`s` and {lean}`t` have densities {lean}`a` and
+{lean}`b` at {lean}`x`, are almost disjoint and {lean}`t` is null-measurable, then $`s \cup t` has
+density $`a + b` at {lean}`x`. -/
 theorem union {a b : ℝ≥0∞} (hs : HasDensityAt μ s x a)
     (ht : HasDensityAt μ t x b) (hst : AEDisjoint μ s t) (htm : NullMeasurableSet t μ) :
     HasDensityAt μ (s ∪ t) x (a + b) := by
@@ -183,7 +198,7 @@ theorem union {a b : ℝ≥0∞} (hs : HasDensityAt μ s x a)
   simpa only [hasDensityAt_iff, hm, ENNReal.add_div] using
     (hasDensityAt_iff.1 hs).add (hasDensityAt_iff.1 ht)
 
-/-- **Densities of finitely many almost disjoint sets add.** -/
+/-- *Densities of finitely many almost disjoint sets add.* -/
 theorem biUnion_finset {ι : Type*} {s : ι → Set α} {d : ι → ℝ≥0∞}
     {S : Finset ι} (hs : ∀ i ∈ S, HasDensityAt μ (s i) x (d i))
     (hd : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → AEDisjoint μ (s i) (s j))
@@ -205,26 +220,28 @@ theorem biUnion_finset {ι : Type*} {s : ι → Set α} {d : ι → ℝ≥0∞}
 
 end HasDensityAt
 
-/-- For a null-measurable set `s`, if closed balls of small positive radius around `x` have
-positive finite measure, then `sᶜ` has density zero at `x` exactly when `s` has density one. -/
+/-- For a null-measurable set {lean}`s`, if closed balls of small positive radius around {lean}`x`
+have positive finite measure, then $`s^c` has density zero at {lean}`x` exactly when {lean}`s` has
+density one. -/
 theorem hasDensityAt_compl_zero_iff (hs : NullMeasurableSet s μ)
     (hx : ∀ᶠ r in 𝓝[>] 0, μ (closedBall x r) ≠ 0 ∧ μ (closedBall x r) ≠ ∞) :
     HasDensityAt μ sᶜ x 0 ↔ HasDensityAt μ s x 1 :=
   hs.tendsto_measure_compl_inter_div_iff hx
 
-/-- For a null-measurable set `s`, if closed balls of small positive radius around `x` have
-positive finite measure, then `sᶜ` has density one at `x` exactly when `s` has density zero. -/
+/-- For a null-measurable set {lean}`s`, if closed balls of small positive radius around {lean}`x`
+have positive finite measure, then $`s^c` has density one at {lean}`x` exactly when {lean}`s` has
+density zero. -/
 theorem hasDensityAt_compl_one_iff (hs : NullMeasurableSet s μ)
     (hx : ∀ᶠ r in 𝓝[>] 0, μ (closedBall x r) ≠ 0 ∧ μ (closedBall x r) ≠ ∞) :
     HasDensityAt μ sᶜ x 1 ↔ HasDensityAt μ s x 0 := by
   simpa only [compl_compl] using (hasDensityAt_compl_zero_iff hs.compl hx).symm
 
-/-- Densities only depend on the set up to `μ`-null sets. -/
+/-- Densities only depend on the set up to {lean}`μ`-null sets. -/
 theorem hasDensityAt_congr_ae (hst : s =ᵐ[μ] t) : HasDensityAt μ s x d ↔ HasDensityAt μ t x d :=
   ⟨fun h => h.congr_ae hst, fun h => h.congr_ae hst.symm⟩
 
-/-- **Densities are local.** If `s` and `t` agree near `x`, they have the same densities at
-`x`. -/
+/-- *Densities are local.* If {lean}`s` and {lean}`t` agree near {lean}`x`, they have the same
+densities at {lean}`x`. -/
 theorem hasDensityAt_congr_of_eventuallyEq (hst : s =ᶠ[𝓝 x] t) :
     HasDensityAt μ s x d ↔ HasDensityAt μ t x d :=
   ⟨fun h => h.congr_of_eventuallyEq hst, fun h => h.congr_of_eventuallyEq hst.symm⟩
@@ -254,22 +271,25 @@ theorem eventually_measure_closedBall_ne_zero_ne_top_or_forall_hasDensityAt_zero
 
 /-! ### Essential interior, exterior and boundary -/
 
-/-- The **essential interior** of `s` with respect to `μ`: the points at which `s` has density
-one. For Lebesgue measure this is the set `E⁽¹⁾` of points of density one of `E`. -/
+/-- The *essential interior* of {lean}`s` with respect to {lean}`μ`: the points at which {lean}`s`
+has density one. For Lebesgue measure this is the set $`E^{(1)}` of points of density one of $`E`.
+-/
 def essentialInterior (μ : Measure α) (s : Set α) : Set α :=
   {x | HasDensityAt μ s x 1}
 
-/-- The **essential exterior** of `s` with respect to `μ`: the points at which `s` has density
-zero. For Lebesgue measure this is the set `E⁽⁰⁾` of points of density zero of `E`. Where small
-closed balls are null or of infinite measure every set has density zero (see `HasDensityAt`), so
-`essentialExterior μ s` contains the complement of the support of `μ`. -/
+/-- The *essential exterior* of {lean}`s` with respect to {lean}`μ`: the points at which {lean}`s`
+has density zero. For Lebesgue measure this is the set $`E^{(0)}` of points of density zero of $`E`.
+Where small closed balls are null or of infinite measure every set has density zero (see
+{name}`HasDensityAt`), so {lean}`essentialExterior μ s` contains the complement of the support of
+{lean}`μ`. -/
 def essentialExterior (μ : Measure α) (s : Set α) : Set α :=
   {x | HasDensityAt μ s x 0}
 
-/-- The **essential boundary** of `s` with respect to `μ`: the points at which `s` has neither
-density one nor density zero. This is the measure-theoretic boundary `∂ᵉE`, which ignores
-modifications of `E` by null sets. Since the complement of the support of `μ` lies in
-`essentialExterior μ s` (see `HasDensityAt`), the essential boundary lies inside the support. -/
+/-- The *essential boundary* of {lean}`s` with respect to {lean}`μ`: the points at which {lean}`s`
+has neither density one nor density zero. This is the measure-theoretic boundary $`\partial^e E`,
+which ignores modifications of $`E` by null sets. Since the complement of the support of {lean}`μ`
+lies in {lean}`essentialExterior μ s` (see {name}`HasDensityAt`), the essential boundary lies inside
+the support. -/
 def essentialBoundary (μ : Measure α) (s : Set α) : Set α :=
   (essentialInterior μ s ∪ essentialExterior μ s)ᶜ
 
@@ -312,28 +332,28 @@ theorem essentialBoundary_congr_ae (h : s =ᵐ[μ] t) :
   rw [essentialBoundary_def, essentialBoundary_def, essentialInterior_congr_ae h,
     essentialExterior_congr_ae h]
 
-/-- **The essential interior is local.** If `s` and `t` agree near `x`, then `x` is in the
-essential interior of `s` exactly when it is in that of `t`. -/
+/-- *The essential interior is local.* If {lean}`s` and {lean}`t` agree near {lean}`x`, then
+{lean}`x` is in the essential interior of {lean}`s` exactly when it is in that of {lean}`t`. -/
 theorem mem_essentialInterior_congr_of_eventuallyEq (hst : s =ᶠ[𝓝 x] t) :
     x ∈ essentialInterior μ s ↔ x ∈ essentialInterior μ t :=
   hasDensityAt_congr_of_eventuallyEq hst
 
-/-- **The essential exterior is local.** If `s` and `t` agree near `x`, then `x` is in the
-essential exterior of `s` exactly when it is in that of `t`. -/
+/-- *The essential exterior is local.* If {lean}`s` and {lean}`t` agree near {lean}`x`, then
+{lean}`x` is in the essential exterior of {lean}`s` exactly when it is in that of {lean}`t`. -/
 theorem mem_essentialExterior_congr_of_eventuallyEq (hst : s =ᶠ[𝓝 x] t) :
     x ∈ essentialExterior μ s ↔ x ∈ essentialExterior μ t :=
   hasDensityAt_congr_of_eventuallyEq hst
 
-/-- **The essential boundary is local.** If `s` and `t` agree near `x`, then `x` is an essential
-boundary point of `s` exactly when it is one of `t`. -/
+/-- *The essential boundary is local.* If {lean}`s` and {lean}`t` agree near {lean}`x`, then
+{lean}`x` is an essential boundary point of {lean}`s` exactly when it is one of {lean}`t`. -/
 theorem mem_essentialBoundary_congr_of_eventuallyEq (hst : s =ᶠ[𝓝 x] t) :
     x ∈ essentialBoundary μ s ↔ x ∈ essentialBoundary μ t := by
   rw [mem_essentialBoundary, mem_essentialBoundary,
     mem_essentialInterior_congr_of_eventuallyEq hst,
     mem_essentialExterior_congr_of_eventuallyEq hst]
 
-/-- For a neighbourhood `U` of `x`, the set `s ∩ U` has `x` as an essential boundary point exactly
-when `s` does. -/
+/-- For a neighbourhood {lean}`U` of {lean}`x`, the set $`s \cap U` has {lean}`x` as an essential
+boundary point exactly when {lean}`s` does. -/
 theorem mem_essentialBoundary_inter_iff_of_mem_nhds {U : Set α} (hU : U ∈ 𝓝 x) :
     x ∈ essentialBoundary μ (s ∩ U) ↔ x ∈ essentialBoundary μ s := by
   refine mem_essentialBoundary_congr_of_eventuallyEq (inter_eventuallyEqSet_left.mpr ?_)
@@ -463,7 +483,7 @@ end Compl
 
 /-! ### Comparison with the topological interior and frontier -/
 
-/-- A point outside the closure of `s` is in its essential exterior. -/
+/-- A point outside the closure of {lean}`s` is in its essential exterior. -/
 theorem compl_closure_subset_essentialExterior : (closure s)ᶜ ⊆ essentialExterior μ s := by
   intro x hx
   obtain ⟨ε, hε, hεs⟩ := Metric.isOpen_iff.1 isClosed_closure.isOpen_compl x hx
@@ -473,20 +493,20 @@ theorem compl_closure_subset_essentialExterior : (closure s)ᶜ ⊆ essentialExt
   rw [(disjoint_left.2 fun y hys hy => hεs (closedBall_subset_ball hr.2 hy)
     (subset_closure hys)).inter_eq, measure_empty, ENNReal.zero_div]
 
-/-- An open set on which `s` is null lies in the essential exterior of `s`. -/
+/-- An open set on which {lean}`s` is null lies in the essential exterior of {lean}`s`. -/
 theorem subset_essentialExterior_of_measure_inter_eq_zero {U : Set α} (hU : IsOpen U)
     (h : μ (s ∩ U) = 0) : U ⊆ essentialExterior μ s := by
   rw [← essentialExterior_congr_ae (sdiff_ae_eq_self.2 h)]
   refine fun x hx => compl_closure_subset_essentialExterior fun hcl => ?_
   exact closure_minimal (sdiff_subset_compl _ _) hU.isClosed_compl hcl hx
 
-/-- The essential interior of `s` lies in its closure. -/
+/-- The essential interior of {lean}`s` lies in its closure. -/
 theorem essentialInterior_subset_closure : essentialInterior μ s ⊆ closure s := fun _ hx =>
   not_not.1 fun hcl => disjoint_left.1 disjoint_essentialInterior_essentialExterior hx
     (compl_closure_subset_essentialExterior hcl)
 
-/-- An interior point of `s` is in its essential interior, provided closed balls of small positive
-radius around it have positive finite measure. -/
+/-- An interior point of {lean}`s` is in its essential interior, provided closed balls of small
+positive radius around it have positive finite measure. -/
 theorem mem_essentialInterior_of_mem_interior
     (hμ : ∀ᶠ r in 𝓝[>] 0, μ (closedBall x r) ≠ 0 ∧ μ (closedBall x r) ≠ ∞)
     (hx : x ∈ interior s) : x ∈ essentialInterior μ s := by
@@ -497,8 +517,8 @@ theorem mem_essentialInterior_of_mem_interior
   rw [inter_eq_right.2 ((closedBall_subset_ball hr.2).trans (hεs.trans interior_subset)),
     ENNReal.div_self hr'.1 hr'.2]
 
-/-- A set whose complement is null has density one at `x`, provided closed balls of small positive
-radius around `x` have positive finite measure. -/
+/-- A set whose complement is null has density one at {lean}`x`, provided closed balls of small
+positive radius around {lean}`x` have positive finite measure. -/
 theorem hasDensityAt_one_of_measure_compl_eq_zero
     (hx : ∀ᶠ r in 𝓝[>] 0, μ (closedBall x r) ≠ 0 ∧ μ (closedBall x r) ≠ ∞) (hs : μ sᶜ = 0) :
     HasDensityAt μ s x 1 :=
@@ -509,26 +529,26 @@ section OpenPos
 
 variable [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- An interior point of `s` is in its essential interior, for a locally finite measure that
+/-- An interior point of {lean}`s` is in its essential interior, for a locally finite measure that
 charges every open set. -/
 theorem interior_subset_essentialInterior : interior s ⊆ essentialInterior μ s := fun x hx =>
   mem_essentialInterior_of_mem_interior (eventually_measure_closedBall_ne_zero_ne_top μ x) hx
 
-/-- An open set on which `s` is conull lies in the essential interior of `s`, for a locally finite
-measure that charges every open set. -/
+/-- An open set on which {lean}`s` is conull lies in the essential interior of {lean}`s`, for a
+locally finite measure that charges every open set. -/
 theorem subset_essentialInterior_of_measure_sdiff_eq_zero {U : Set α} (hU : IsOpen U)
     (h : μ (U \ s) = 0) : U ⊆ essentialInterior μ s := by
   rw [← essentialInterior_congr_ae (union_ae_eq_left_iff_ae_subset.2 (ae_subset.2 h))]
   exact (hU.subset_interior_iff.2 subset_union_right).trans interior_subset_essentialInterior
 
-/-- The essential exterior of `s` lies in the complement of its interior. -/
+/-- The essential exterior of {lean}`s` lies in the complement of its interior. -/
 theorem essentialExterior_subset_compl_interior : essentialExterior μ s ⊆ (interior s)ᶜ :=
   fun _ hx hint => disjoint_left.1 disjoint_essentialInterior_essentialExterior
     (interior_subset_essentialInterior hint) hx
 
-/-- **The densities of the cells of a partition add up to `1`.** If finitely many pairwise almost
-disjoint null-measurable sets cover the space up to a null set and have densities `d i` at `x`,
-then `∑ i, d i = 1`. -/
+/-- *The densities of the cells of a partition add up to $`1`.* If finitely many pairwise almost
+disjoint null-measurable sets cover the space up to a null set and have densities $`d(i)` at
+{lean}`x`, then {lean}`∑ i, d i = 1`. -/
 theorem sum_eq_one_of_hasDensityAt {ι : Type*} [Fintype ι]
     {s : ι → Set α} {d : ι → ℝ≥0∞} (hm : ∀ i, NullMeasurableSet (s i) μ)
     (hd : ∀ i j, i ≠ j → AEDisjoint μ (s i) (s j)) (hcov : μ (⋃ i, s i)ᶜ = 0)
@@ -540,7 +560,7 @@ theorem sum_eq_one_of_hasDensityAt {ι : Type*} [Fintype ι]
 
 end OpenPos
 
-/-- **The essential boundary lies in the topological frontier.** -/
+/-- *The essential boundary lies in the topological frontier.* -/
 theorem essentialBoundary_subset_frontier : essentialBoundary μ s ⊆ frontier s := by
   intro x hx
   rw [mem_essentialBoundary] at hx
@@ -559,8 +579,8 @@ section Translation
 variable {E : Type*} [SeminormedAddCommGroup E] [MeasurableSpace E] [MeasurableAdd E]
   {μ : Measure E} [μ.IsAddRightInvariant] {s : Set E} {x h : E} {d : ℝ≥0∞}
 
-/-- For a translation-invariant measure, the density of the translate `(· + h) ⁻¹' s` at `x` is the
-density of `s` at `x + h`. -/
+/-- For a translation-invariant measure, the density of the translate {lean}`(· + h) ⁻¹' s` at
+{lean}`x` is the density of {lean}`s` at $`x + h`. -/
 @[simp]
 theorem hasDensityAt_preimage_add_right :
     HasDensityAt μ ((· + h) ⁻¹' s) x d ↔ HasDensityAt μ s (x + h) d := by
@@ -597,18 +617,18 @@ variable {α : Type*} [MetricSpace α] [MeasurableSpace α] [SecondCountableTopo
   [BorelSpace α] [HasBesicovitchCovering α] {μ : Measure α} [IsLocallyFiniteMeasure μ]
   {s : Set α}
 
-/-- **Lebesgue's density theorem.** At almost every point a null-measurable set has density one
+/-- *Lebesgue's density theorem.* At almost every point a null-measurable set has density one
 or zero, according to whether the point lies in the set. -/
 theorem ae_hasDensityAt_indicator (hs : NullMeasurableSet s μ) :
     ∀ᵐ x ∂μ, HasDensityAt μ s x (s.indicator 1 x) :=
   hs.ae_tendsto_measure_inter_div
 
-/-- **Lebesgue's density theorem.** A null-measurable set agrees almost everywhere with its
+/-- *Lebesgue's density theorem.* A null-measurable set agrees almost everywhere with its
 essential interior. -/
 theorem essentialInterior_ae_eq (hs : NullMeasurableSet s μ) : essentialInterior μ s =ᵐ[μ] s :=
   hs.ae_eq_setOf_tendsto_measure_inter_div.symm
 
-/-- **Lebesgue's density theorem.** The essential exterior of a null-measurable set agrees almost
+/-- *Lebesgue's density theorem.* The essential exterior of a null-measurable set agrees almost
 everywhere with its complement. -/
 theorem essentialExterior_ae_eq (hs : NullMeasurableSet s μ) :
     essentialExterior μ s =ᵐ[μ] sᶜ := by
@@ -621,7 +641,7 @@ theorem essentialExterior_ae_eq (hs : NullMeasurableSet s μ) :
   · simp only [indicator_of_notMem hxs] at hx
     exact iff_of_true hx hxs
 
-/-- **Lebesgue's density theorem.** The essential boundary of a null-measurable set is null. -/
+/-- *Lebesgue's density theorem.* The essential boundary of a null-measurable set is null. -/
 theorem measure_essentialBoundary (hs : NullMeasurableSet s μ) :
     μ (essentialBoundary μ s) = 0 := by
   refine measure_eq_zero_iff_ae_notMem.2 ?_
@@ -648,9 +668,9 @@ section AddHaar
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {s : Set E} {x : E}
 
-/-- Against an additive Haar measure on a space of dimension `n`, a set filling a proportion
-`ofReal (r ^ n) ≤ c μ(s ∩ ball x r)`, `c ≠ ∞`, of every small ball around `x` does not have density
-zero at `x`. -/
+/-- Against an additive Haar measure on a space of dimension $`n`, a set filling a proportion
+$`\operatorname{ofReal}(r^n) \le c\,\mu(s \cap \operatorname{ball}(x, r))`, $`c \ne \infty`, of
+every small ball around {lean}`x` does not have density zero at {lean}`x`. -/
 theorem not_hasDensityAt_zero_of_eventually_ofReal_pow_le_mul_measure_inter_ball {c : ℝ≥0∞}
     (hc : c ≠ ∞)
     (h : ∀ᶠ r in 𝓝[>] 0, ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤ c * μ (s ∩ ball x r)) :
@@ -672,8 +692,9 @@ theorem not_hasDensityAt_zero_of_eventually_ofReal_pow_le_mul_measure_inter_ball
   gcongr
   exact hr.trans (by gcongr; exact ball_subset_closedBall)
 
-/-- A set containing, for every small `ρ > 0`, a ball of radius `δ ρ` inside `ball x ρ`, for a
-fixed `δ > 0`, does not have density zero at `x`. -/
+/-- A set containing, for every small $`\rho > 0`, a ball of radius $`\delta \rho` inside
+$`\operatorname{ball}(x, \rho)`, for a fixed $`\delta > 0`, does not have density zero at {lean}`x`.
+-/
 theorem not_hasDensityAt_zero_of_eventually_exists_ball_subset {δ : ℝ} (hδ : 0 < δ)
     (h : ∀ᶠ ρ in 𝓝[>] 0, ∃ y, ball y (δ * ρ) ⊆ s ∩ ball x ρ) : ¬HasDensityAt μ s x 0 := by
   set n := Module.finrank ℝ E
@@ -692,10 +713,10 @@ theorem not_hasDensityAt_zero_of_eventually_exists_ball_subset {δ : ℝ} (hδ :
           ENNReal.inv_mul_cancel_left hB hBt]
     _ ≤ ENNReal.ofReal (δ⁻¹ ^ n) * (μ (ball (0 : E) 1))⁻¹ * μ (s ∩ ball x ρ) := by gcongr
 
-/-- **Points of the essential boundary are balanced at arbitrarily small scales.** Against an
-additive Haar measure, at a point `x` of the essential boundary of any set `s`, there is `a > 0`
-such that for arbitrarily small radii `r > 0` both `s` and its complement fill a proportion at
-least `a` of `closedBall x r`. -/
+/-- *Points of the essential boundary are balanced at arbitrarily small scales.* Against an additive
+Haar measure, at a point {lean}`x` of the essential boundary of any set {lean}`s`, there is $`a > 0`
+such that for arbitrarily small radii $`r > 0` both {lean}`s` and its complement fill a proportion
+at least $`a` of $`\operatorname{closedBall}(x, r)`. -/
 theorem exists_pos_frequently_ofReal_mul_measure_closedBall_le (hx : x ∈ essentialBoundary μ s) :
     ∃ a > 0, ∃ᶠ r in 𝓝[>] 0,
       ENNReal.ofReal a * μ (closedBall x r) ≤ μ (s ∩ closedBall x r) ∧
@@ -752,7 +773,7 @@ theorem exists_pos_frequently_ofReal_mul_measure_closedBall_le (hx : x ∈ essen
 
 /-! ### Convex sets -/
 
-/-- **The frontier of a convex set lies in its essential boundary.** Against an additive Haar
+/-- *The frontier of a convex set lies in its essential boundary.* Against an additive Haar
 measure, a convex set with nonempty interior has neither density zero nor density one at any
 point of its frontier. -/
 theorem _root_.Convex.frontier_subset_essentialBoundary (hs : Convex ℝ s)
@@ -803,7 +824,7 @@ theorem _root_.Convex.frontier_subset_essentialBoundary (hs : Convex ℝ s)
       le_rfl hr.1.le hr.2).trans
       (inter_subset_inter_left _ interior_subset)
 
-/-- **The essential boundary of a convex set is its frontier.** Against an additive Haar measure,
+/-- *The essential boundary of a convex set is its frontier.* Against an additive Haar measure,
 a convex set with nonempty interior has essential boundary equal to its topological frontier. -/
 theorem _root_.Convex.essentialBoundary_eq_frontier (hs : Convex ℝ s)
     (hs' : (interior s).Nonempty) : essentialBoundary μ s = frontier s :=

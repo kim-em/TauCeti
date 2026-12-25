@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 public import Mathlib.MeasureTheory.Function.Jacobian
 
+set_option doc.verso true
+
 /-!
 # Signed change of variables for alternating-form coefficients
 

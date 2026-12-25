@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 public import TauCeti.MeasureTheory.Constructions.Baire.Basic
 public import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baire representatives for regular measures
@@ -27,14 +30,14 @@ when comparing Borel and Baire measure theory without countability assumptions.
 
 ## Main results
 
-* `MeasureTheory.NullMeasurableSet.exists_baire_ae_eq`: every null measurable set has a σ-compact
-  Baire-measurable representative modulo almost-everywhere equality.
-* `MeasureTheory.SimpleFunc.exists_baire_ae_eq`: every simple function agrees almost everywhere with
-  a simple function measurable for `TauCeti.baire X`.
+* {forward}`MeasureTheory.NullMeasurableSet.exists_baire_ae_eq`: every null measurable set has a
+  σ-compact Baire-measurable representative modulo almost-everywhere equality.
+* {forward}`MeasureTheory.SimpleFunc.exists_baire_ae_eq`: every simple function agrees almost
+  everywhere with a simple function measurable for {name}`TauCeti.baire` on $`X`.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, §443, for the Baire and Borel comparison for Haar measures.
+* D. H. Fremlin, _Measure Theory_, §443, for the Baire and Borel comparison for Haar measures.
 -/
 
 public section
@@ -60,7 +63,7 @@ theorem NullMeasurableSet.exists_baire_ae_eq {μ : Measure X} [μ.OuterRegular]
 
 /-- For a σ-finite measure finite on compact sets, outer regular and inner regular on
 finite-measure sets, every simple function agrees almost everywhere with a simple function
-measurable for `TauCeti.baire X`. -/
+measurable for {lean}`TauCeti.baire X`. -/
 theorem SimpleFunc.exists_baire_ae_eq {β : Type*} (s : SimpleFunc X β) (μ : Measure X)
     [μ.OuterRegular] [IsFiniteMeasureOnCompacts μ] [SigmaFinite μ]
     [μ.InnerRegularCompactLTTop] :

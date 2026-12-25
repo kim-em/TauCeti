@@ -17,66 +17,72 @@ import TauCeti.MeasureTheory.Function.AreaFormula.Integral
 import TauCeti.MeasureTheory.Function.Jacobian.Decomposition
 import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero Jacobians and the area formula for injective Lipschitz maps
 
-Let `U` and `V` be finite-dimensional real inner product spaces, `m = dim U`, and let
-`J f x = (fderiv ℝ f x).normDet` be the `m`-dimensional Jacobian of `f : U → V`. This file shows
-that the points where `f` is not differentiable with injective derivative do not matter for the
-area formula of a Lipschitz map:
+Let $`U` and $`V` be finite-dimensional real inner product spaces, $`m = \dim U`, and let
+$`J(f, x) = \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))` be the $`m`-dimensional
+Jacobian of $`f : U \to V`. This file shows that the points where $`f` is not differentiable with
+injective derivative do not matter for the area formula of a Lipschitz map:
 
-* **Zero Jacobians have null images.** If `f` is differentiable at every point of a set `s` and
-  `J f = 0` on `s`, then `μHE[m] (f '' s) = 0`. No Lipschitz, measurability, or injectivity
-  hypothesis is needed. This is the rectangular counterpart of Mathlib's
-  `addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`, measured by the normalized Hausdorff measure
-  `μHE[m]` of the target rather than by its volume.
-* **The area formula for injective Lipschitz maps.** If `f` is Lipschitz and injective on a
-  measurable set `s`, then `∫⁻ x in s, J f x = μHE[m] (f '' s)`, with a weighted form for an
-  arbitrary nonnegative weight on the target. Unlike
-  `MeasureTheory.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`, neither
+* *Zero Jacobians have null images.* If $`f` is differentiable at every point of a set $`s` and
+  $`J(f) = 0` on $`s`, then $`\mu\mathrm{HE}[m](f(s)) = 0`. No Lipschitz, measurability, or
+  injectivity hypothesis is needed. This is the rectangular counterpart of Mathlib's
+  {name (full := MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero)}`addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`,
+  measured by the normalized Hausdorff measure $`\mu\mathrm{HE}[m]` of the target rather than by its
+  volume.
+* *The area formula for injective Lipschitz maps.* If $`f` is Lipschitz and injective on a
+  measurable set $`s`, then $`\int^{-}_{x \in s} J(f, x) = \mu\mathrm{HE}[m](f(s))`, with a weighted
+  form for an arbitrary nonnegative weight on the target. Unlike
+  {name}`MeasureTheory.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`, neither
   differentiability nor injectivity of the derivative is assumed.
 
 ## The argument
 
-For the first statement, `f` is lifted to `g ε x = (f x, ε x)` in the Euclidean product of `V` and
-`U`. For `ε ≠ 0` the lift is injective with injective derivative, so the injective area formula
-applies to it, and `f` is the composition of `g ε` with the `1`-Lipschitz first projection. Hence
-`μHE[m] (f '' s) ≤ ∫⁻ x in s, J (g ε) x`. As `ε → 0`, the derivative of `g ε` tends to the
-derivative of `x ↦ (f x, 0)`, whose Jacobian is `J f x = 0`. On bounded pieces of `s` where
-`fderiv ℝ f` is bounded, dominated convergence shows that the integrals tend to zero.
+For the first statement, $`f` is lifted to $`g \varepsilon x = (f x, \varepsilon x)` in the
+Euclidean product of $`V` and $`U`. For $`\varepsilon \ne 0` the lift is injective with injective
+derivative, so the injective area formula applies to it, and $`f` is the composition of
+$`g \varepsilon` with the $`1`-Lipschitz first projection. Hence
+$`\mu\mathrm{HE}[m](f(s)) \le \int^{-}_{x \in s} J(g(\varepsilon), x)`. As $`\varepsilon \to 0`, the
+derivative of $`g \varepsilon` tends to the derivative of $`x \mapsto (f x, 0)`, whose Jacobian is
+$`J(f, x) = 0`. On bounded pieces of $`s` where $`\operatorname{fderiv}(\mathbb{R}, f)` is bounded,
+dominated convergence shows that the integrals tend to zero.
 
-For the second statement, Rademacher's theorem `LipschitzWith.ae_differentiableAt` makes the set
-of nondifferentiability points null, so its image is null, while the first statement makes the
-image of the points with zero Jacobian null. On the remaining points the derivative is injective
-and the regular injective area formula applies.
+For the second statement, Rademacher's theorem {name}`LipschitzWith.ae_differentiableAt` makes the
+set of nondifferentiability points null, so its image is null, while the first statement makes the
+image of the points with zero Jacobian null. On the remaining points the derivative is injective and
+the regular injective area formula applies.
 
 ## Main declarations
 
-* `TauCeti.euclideanHausdorffMeasure_image_eq_zero_of_normDet_fderiv_eq_zero`: zero Jacobians
-  have null images.
-* `LipschitzWith.euclideanHausdorffMeasure_image_setOf_normDet_fderiv_eq_zero`: the image of the
-  set where the Jacobian of a Lipschitz map vanishes is null.
-* `LipschitzWith.exists_linear_approximation_cover`: for every `δ > 0`, countably many disjoint
-  Borel patches on which the map is within relative error `δ` of an injective linear map cover the
-  image up to a null set, using
-  `TauCeti.exists_partition_linear_approximation_of_hasFDerivWithinAt` on the regular points.
-* `LipschitzWith.exists_bilipschitz_cover`: countably many disjoint Borel patches with Lipschitz
-  inverse coordinates cover the image up to a null set; these are the patches of the previous
-  result for relative error `1 / 2`.
-* `LipschitzWith.lintegral_image_eq_lintegral_normDet_fderiv_mul`: the weighted area formula for
-  a Lipschitz map injective on a measurable set.
-* `LipschitzWith.integral_image_eq_integral_normDet_fderiv_smul`: the Bochner area formula
+* {forward}`TauCeti.euclideanHausdorffMeasure_image_eq_zero_of_normDet_fderiv_eq_zero`: zero
+  Jacobians have null images.
+* {forward}`LipschitzWith.euclideanHausdorffMeasure_image_setOf_normDet_fderiv_eq_zero`: the image
+  of the set where the Jacobian of a Lipschitz map vanishes is null.
+* {forward}`LipschitzWith.exists_linear_approximation_cover`: for every $`\delta > 0`, countably
+  many disjoint Borel patches on which the map is within relative error $`\delta` of an injective
+  linear map cover the image up to a null set, using
+  {name}`TauCeti.exists_partition_linear_approximation_of_hasFDerivWithinAt` on the regular points.
+* {forward}`LipschitzWith.exists_bilipschitz_cover`: countably many disjoint Borel patches with
+  Lipschitz inverse coordinates cover the image up to a null set; these are the patches of the
+  previous result for relative error $`1 / 2`.
+* {forward}`LipschitzWith.lintegral_image_eq_lintegral_normDet_fderiv_mul`: the weighted area
+  formula for a Lipschitz map injective on a measurable set.
+* {forward}`LipschitzWith.integral_image_eq_integral_normDet_fderiv_smul`: the Bochner area formula
   for a Lipschitz map injective on a measurable set.
-* `LipschitzWith.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`: the area formula
-  for a Lipschitz map injective on a measurable set.
+* {forward}`LipschitzWith.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`: the area
+  formula for a Lipschitz map injective on a measurable set.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   Section 3.3 (the area formula), whose proof of the zero Jacobian statement for Lipschitz maps,
-  by lifting to `x ↦ (f x, ε x)`, this file follows.
-* H. Federer, *Geometric Measure Theory*, 3.2.18 (pieces on which a Lipschitz map is close to an
+  by lifting to $`x \mapsto (f x, \varepsilon x)`, this file follows.
+* H. Federer, _Geometric Measure Theory_, 3.2.18 (pieces on which a Lipschitz map is close to an
   injective linear map).
 -/
 
@@ -158,10 +164,11 @@ private theorem euclideanHausdorffMeasure_image_eq_zero_of_bounded (hs : Measura
   exact le_antisymm (ge_of_tendsto (hlim.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ)))
     (eventually_nhdsWithin_of_forall fun ε hε => hle ε hε)) bot_le
 
-/-- **Zero Jacobians have null images.** Let `U` and `V` be finite-dimensional real inner product
-spaces. If `f : U → V` is differentiable at every point of `s` and its `dim U`-dimensional
-Jacobian `(fderiv ℝ f x).normDet` vanishes there, then `f '' s` is null for the
-`dim U`-dimensional Euclidean Hausdorff measure. The set `s` need not be measurable. -/
+/-- *Zero Jacobians have null images.* Let {lean}`U` and {lean}`V` be finite-dimensional real inner
+product spaces. If $`f : U \to V` is differentiable at every point of {lean}`s` and its
+$`\dim U`-dimensional Jacobian {lean}`fun x => (fderiv ℝ f x).normDet` vanishes there, then
+$`f '' s` is null for the $`\dim U`-dimensional Euclidean Hausdorff measure. The set {lean}`s` need
+not be measurable. -/
 theorem euclideanHausdorffMeasure_image_eq_zero_of_normDet_fderiv_eq_zero
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (h0 : ∀ x ∈ s, (fderiv ℝ f x).normDet = 0) :
     μHE[finrank ℝ U] (f '' s) = 0 := by
@@ -215,11 +222,11 @@ theorem euclideanHausdorffMeasure_image_compl_setOf_regular (hf : LipschitzWith 
   · exact le_antisymm ((hf.lipschitzOnWith.euclideanHausdorffMeasure_image_le _).trans
       (by rw [hN, mul_zero])) bot_le
 
-/-- **Linear approximation of a Lipschitz map on pieces.** For every `δ > 0`, the image of a
-Lipschitz map `f : U → V` is covered, up to a `μHE[dim U]`-null set, by the images of countably
-many disjoint Borel pieces `P n`, each with an approximating linear map `A n` that is injective
-whenever the piece is nonempty and satisfies `‖f x - f y - A n (x - y)‖ ≤ δ ‖A n (x - y)‖` on the
-piece. -/
+/-- *Linear approximation of a Lipschitz map on pieces.* For every $`\delta > 0`, the image of a
+Lipschitz map $`f : U \to V` is covered, up to a $`\mu\mathrm{HE}[\dim U]`-null set, by the images
+of countably many disjoint Borel pieces $`P(n)`, each with an approximating linear map $`A(n)` that
+is injective whenever the piece is nonempty and satisfies
+$`\|f x - f y - A n (x - y)\| \le \delta \|A n (x - y)\|` on the piece. -/
 theorem exists_linear_approximation_cover (hf : LipschitzWith K f) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (P : ℕ → Set U) (A : ℕ → U →L[ℝ] V), (∀ n, MeasurableSet (P n)) ∧
       Pairwise (Disjoint on P) ∧ (∀ n, (P n).Nonempty → Injective (A n)) ∧
@@ -250,18 +257,19 @@ theorem exists_bilipschitz_cover (hf : LipschitzWith K f) :
   exact ⟨P, hPm, hdisj,
     fun n ↦ exists_antilipschitzWith_domRestrict_of_approx (hinj n) (by norm_num) (happ n), hnull⟩
 
-/-- **Sard's lemma for Lipschitz maps.** The image of the set where the `dim U`-dimensional
-Jacobian of a Lipschitz map `f : U → V` vanishes is null for the `dim U`-dimensional Euclidean
+/-- *Sard's lemma for Lipschitz maps.* The image of the set where the $`\dim U`-dimensional
+Jacobian of a Lipschitz map $`f : U \to V` vanishes is null for the $`\dim U`-dimensional Euclidean
 Hausdorff measure. -/
 theorem euclideanHausdorffMeasure_image_setOf_normDet_fderiv_eq_zero (hf : LipschitzWith K f) :
     μHE[finrank ℝ U] (f '' {x | (fderiv ℝ f x).normDet = 0}) = 0 := by
   refine measure_mono_null (image_mono ?_) hf.euclideanHausdorffMeasure_image_compl_setOf_regular
   exact fun x hx h => h.2 hx
 
-/-- **The weighted area formula for injective Lipschitz maps.** If `f : U → V` is Lipschitz and
-injective on a measurable set `s`, then for every weight `g : V → ℝ≥0∞` the integral of `g` over
-`f '' s` for the `dim U`-dimensional Euclidean Hausdorff measure is the integral over `s` of
-`g ∘ f` weighted by the Jacobian `(fderiv ℝ f x).normDet`. The weight need not be measurable. -/
+/-- *The weighted area formula for injective Lipschitz maps.* If $`f : U \to V` is Lipschitz and
+injective on a measurable set {lean}`s`, then for every weight $`g : V \to \mathbb{R}\ge0\infty` the
+integral of {lean}`g` over $`f '' s` for the $`\dim U`-dimensional Euclidean Hausdorff measure is
+the integral over {lean}`s` of $`g \circ f` weighted by the Jacobian
+{lean}`fun x => (fderiv ℝ f x).normDet`. The weight need not be measurable. -/
 theorem lintegral_image_eq_lintegral_normDet_fderiv_mul (hf : LipschitzWith K f)
     (hs : MeasurableSet s) (hinj : InjOn f s) (g : V → ℝ≥0∞) :
     ∫⁻ y in f '' s, g y ∂μHE[finrank ℝ U] =
@@ -282,9 +290,10 @@ theorem lintegral_image_eq_lintegral_normDet_fderiv_mul (hf : LipschitzWith K f)
     (fun x hx => hx.2.1) (fun x hx => ?_) (hinj.mono inter_subset_left) g
   exact ((fderiv ℝ f x).toLinearMap.normDet_ne_zero_tfae.out 1 5).mp hx.2.2
 
-/-- **The area formula for injective Lipschitz maps.** If `f : U → V` is Lipschitz and injective
-on a measurable set `s`, then the integral over `s` of the `dim U`-dimensional Jacobian
-`(fderiv ℝ f x).normDet` is the `dim U`-dimensional Euclidean Hausdorff measure of `f '' s`. -/
+/-- *The area formula for injective Lipschitz maps.* If $`f : U \to V` is Lipschitz and injective on
+a measurable set {lean}`s`, then the integral over {lean}`s` of the $`\dim U`-dimensional Jacobian
+{lean}`fun x => (fderiv ℝ f x).normDet` is the $`\dim U`-dimensional Euclidean Hausdorff measure of
+$`f '' s`. -/
 theorem lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image (hf : LipschitzWith K f)
     (hs : MeasurableSet s) (hinj : InjOn f s) :
     ∫⁻ x in s, ENNReal.ofReal (fderiv ℝ f x).normDet = μHE[finrank ℝ U] (f '' s) := by

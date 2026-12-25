@@ -12,13 +12,17 @@ public import TauCeti.LowDimTopology.Plumbing.Covector.Square
 public import TauCeti.LowDimTopology.Plumbing.NegativeDefinite
 public import TauCeti.LowDimTopology.Plumbing.Tower
 import TauCeti.LowDimTopology.Plumbing.Weight.MinusTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative-definite E₈ plumbing
 
-This file defines the negative-definite `E₈` plumbing, whose boundary is the Poincaré homology
-sphere. Its eight vertices all have framing `-2`; vertices `0, ..., 6` form a chain and vertex `7`
-is attached to vertex `2`. Thus the negative of its intersection matrix is the `E₈` Cartan matrix.
+This file defines the negative-definite $`E_8` plumbing, whose boundary is the Poincaré homology
+sphere. Its eight vertices all have framing $`-2`; vertices $`0, \ldots, 6` form a chain and vertex
+$`7` is attached to vertex $`2`. Thus the negative of its intersection matrix is the $`E_8` Cartan
+matrix.
 
 The proof of negative-definiteness gives an explicit integral completion of squares. This both
 certifies the plumbing without appealing to a classification theorem and records a formula useful
@@ -26,27 +30,27 @@ for checking computations on this example.
 
 ## Main definitions
 
-* `TauCeti.e8Plumbing`: the `-2`-framed plumbing on the `E₈` Dynkin tree.
+* {forward}`TauCeti.e8Plumbing`: the $`-2`-framed plumbing on the $`E_8` Dynkin tree.
 
 ## Main results
 
-* `TauCeti.e8Plumbing_adj`: the seven edges of the plumbing.
-* `TauCeti.e8Plumbing_neg_intersectionForm`: the completed-square identity for the negative
+* {forward}`TauCeti.e8Plumbing_adj`: the seven edges of the plumbing.
+* {forward}`TauCeti.e8Plumbing_neg_intersectionForm`: the completed-square identity for the negative
   intersection form.
-* `TauCeti.e8Plumbing_isNegativeDefinite`: the `E₈` plumbing is negative definite.
-* `TauCeti.e8Plumbing_sInfCharacteristicWeight_canonical_eq_zero`: the canonical characteristic
-  weight has minimum zero, attained only at the zero lattice point.
-* `TauCeti.e8Plumbing_not_isZero_latticeHomology`: its characteristic-two lattice homology is
-  nonzero in every spin^c structure.
-* `TauCeti.e8Plumbing_latticeCorrectionTerm_canonical`: the canonical characteristic covector is
-  `0`, with square `0` and minimal weight `0`, so its lattice correction term is `8 / 4 = 2`. This
-  is the value `d = 2` of the correction term of the Poincaré homology sphere, oriented as the
-  boundary of the plumbing, computed by Ozsváth and Szabó.
+* {forward}`TauCeti.e8Plumbing_isNegativeDefinite`: the $`E_8` plumbing is negative definite.
+* {forward}`TauCeti.e8Plumbing_sInfCharacteristicWeight_canonical_eq_zero`: the canonical
+  characteristic weight has minimum zero, attained only at the zero lattice point.
+* {forward}`TauCeti.e8Plumbing_not_isZero_latticeHomology`: its characteristic-two lattice homology
+  is nonzero in every spin^c structure.
+* {forward}`TauCeti.e8Plumbing_latticeCorrectionTerm_canonical`: the canonical characteristic
+  covector is $`0`, with square $`0` and minimal weight $`0`, so its lattice correction term is
+  $`8 / 4 = 2`. This is the value $`d = 2` of the correction term of the Poincaré homology sphere,
+  oriented as the boundary of the plumbing, computed by Ozsváth and Szabó.
 
 ## References
 
 The plumbing convention follows Némethi, [arXiv:0709.0841](https://arxiv.org/abs/0709.0841),
-Section 2. The correction term `d = 2` of the Poincaré homology sphere is computed in P. Ozsváth
+Section 2. The correction term $`d = 2` of the Poincaré homology sphere is computed in P. Ozsváth
 and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for four-manifolds with
 boundary*, [arXiv:math/0110169](https://arxiv.org/abs/math/0110169).
 -/
@@ -55,7 +59,7 @@ public section
 
 namespace TauCeti
 
-/-- The oriented edge list used to present the `E₈` Dynkin tree. -/
+/-- The oriented edge list used to present the $`E_8` Dynkin tree. -/
 private def e8Edge (i j : Fin 8) : Prop :=
   (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 3) ∨
     (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 6) ∨
@@ -65,18 +69,18 @@ private instance : DecidableRel e8Edge := fun _ _ => by
   unfold e8Edge
   infer_instance
 
-/-- The `E₈` plumbing: a chain of seven `-2`-framed vertices, with one further `-2`-framed
+/-- The $`E_8` plumbing: a chain of seven $`-2`-framed vertices, with one further $`-2`-framed
 vertex attached to the third vertex of the chain. -/
 def e8Plumbing : PlumbingGraph (Fin 8) where
   toSimpleGraph := SimpleGraph.fromRel e8Edge
   decidableAdj := inferInstance
   weight := fun _ => -2
 
-/-- Every vertex of the `E₈` plumbing has framing `-2`. -/
+/-- Every vertex of the $`E_8` plumbing has framing $`-2`. -/
 @[simp]
 theorem e8Plumbing_weight (i : Fin 8) : e8Plumbing.weight i = -2 := (rfl)
 
-/-- Two vertices of the `E₈` plumbing are adjacent exactly when they are one of the seven
+/-- Two vertices of the $`E_8` plumbing are adjacent exactly when they are one of the seven
 unordered pairs in its Dynkin tree. -/
 @[simp]
 theorem e8Plumbing_adj (i j : Fin 8) :
@@ -91,7 +95,7 @@ theorem e8Plumbing_adj (i j : Fin 8) :
   fin_cases i <;> fin_cases j <;>
     simp [e8Plumbing, e8Edge, SimpleGraph.fromRel_adj]
 
-/-- The self-intersection of a vector in the `E₈` plumbing lattice, expanded along the seven
+/-- The self-intersection of a vector in the $`E_8` plumbing lattice, expanded along the seven
 edges of the Dynkin tree. -/
 theorem e8Plumbing_intersectionForm_self (x : Fin 8 → ℤ) :
     e8Plumbing.intersectionForm x x =
@@ -103,7 +107,7 @@ theorem e8Plumbing_intersectionForm_self (x : Fin 8 → ℤ) :
   simp [e8Plumbing, e8Edge]
   ring
 
-/-- The eight nonnegative square terms in the integral completion of squares for the `E₈`
+/-- The eight nonnegative square terms in the integral completion of squares for the $`E_8`
 intersection form. -/
 def e8SquareTerm (x : Fin 8 → ℤ) : Fin 8 → ℤ :=
   ![420 * (2 * x 0 - x 1) ^ 2,
@@ -147,11 +151,11 @@ def e8SquareTerm (x : Fin 8 → ℤ) : Fin 8 → ℤ :=
 @[simp] theorem e8SquareTerm_seven (x : Fin 8 → ℤ) :
     e8SquareTerm x 7 = 105 * x 7 ^ 2 := (rfl)
 
-/-- Every term in the completed-square expression for `E₈` is nonnegative. -/
+/-- Every term in the completed-square expression for $`E_8` is nonnegative. -/
 theorem e8SquareTerm_nonneg (x : Fin 8 → ℤ) (i : Fin 8) : 0 ≤ e8SquareTerm x i := by
   fin_cases i <;> exact mul_nonneg (by norm_num) (sq_nonneg _)
 
-/-- The completed-square expression for `E₈` vanishes only at the zero vector. -/
+/-- The completed-square expression for $`E_8` vanishes only at the zero vector. -/
 theorem eq_zero_of_e8SquareTerm_sum_eq_zero (x : Fin 8 → ℤ)
     (h : ∑ i, e8SquareTerm x i = 0) :
     x = 0 := by
@@ -193,8 +197,8 @@ theorem eq_zero_of_e8SquareTerm_sum_eq_zero (x : Fin 8 → ℤ)
   funext i
   fin_cases i <;> assumption
 
-/-- An integral completion of squares for the negative `E₈` intersection form. Multiplication by
-`840` clears the denominators in the usual `LDLᵀ` decomposition of the `E₈` Cartan matrix. -/
+/-- An integral completion of squares for the negative $`E_8` intersection form. Multiplication by
+$`840` clears the denominators in the usual $`LDL^{T}` decomposition of the $`E_8` Cartan matrix. -/
 theorem e8Plumbing_neg_intersectionForm (x : Fin 8 → ℤ) :
     -840 * e8Plumbing.intersectionForm x x = ∑ i, e8SquareTerm x i := by
   rw [e8Plumbing_intersectionForm_self]
@@ -202,7 +206,7 @@ theorem e8Plumbing_neg_intersectionForm (x : Fin 8 → ℤ) :
   simp [e8SquareTerm]
   ring
 
-/-- The `E₈` plumbing is negative definite. -/
+/-- The $`E_8` plumbing is negative definite. -/
 theorem e8Plumbing_isNegativeDefinite : e8Plumbing.IsNegativeDefinite := by
   rw [PlumbingGraph.isNegativeDefinite_iff_forall_intersectionForm_self_neg]
   intro x hx
@@ -214,7 +218,7 @@ theorem e8Plumbing_isNegativeDefinite : e8Plumbing.IsNegativeDefinite := by
     nlinarith
   exact hx (eq_zero_of_e8SquareTerm_sum_eq_zero x hR)
 
-/-- In the canonical spin^c structure, the `E₈` characteristic weight vanishes exactly at the zero
+/-- In the canonical spin^c structure, the $`E_8` characteristic weight vanishes exactly at the zero
 lattice point. -/
 @[simp]
 theorem e8Plumbing_characteristicWeight_canonical_eq_zero_iff (x : Fin 8 → ℤ) :
@@ -224,7 +228,7 @@ theorem e8Plumbing_characteristicWeight_canonical_eq_zero_iff (x : Fin 8 → ℤ
   exact PlumbingGraph.characteristicWeight_canonical_eq_zero_iff_of_weight_eq_neg_two
     e8Plumbing e8Plumbing_isNegativeDefinite e8Plumbing_weight x
 
-/-- The infimum of the canonical characteristic weight of the negative-definite `E₈` plumbing is
+/-- The infimum of the canonical characteristic weight of the negative-definite $`E_8` plumbing is
 zero. -/
 @[simp]
 theorem e8Plumbing_sInfCharacteristicWeight_canonical_eq_zero :
@@ -235,16 +239,16 @@ theorem e8Plumbing_sInfCharacteristicWeight_canonical_eq_zero :
     e8Plumbing (fun x => e8Plumbing_isNegativeDefinite.intersectionForm_self_nonpos x)
     e8Plumbing_weight
 
-/-- The characteristic-two lattice homology of the `E₈` plumbing is nonzero in every spin^c
+/-- The characteristic-two lattice homology of the $`E_8` plumbing is nonzero in every spin^c
 structure. This is the concrete negative-definite plumbing whose lattice homology computes the
 Heegaard Floer homology of the Poincaré homology sphere. -/
 theorem e8Plumbing_not_isZero_latticeHomology (k : e8Plumbing.characteristicVectors) :
     ¬ CategoryTheory.Limits.IsZero (e8Plumbing.latticeHomology k) :=
   e8Plumbing.not_isZero_latticeHomology e8Plumbing_isNegativeDefinite k
 
-/-- The lattice correction term `(k² + |V|) / 4 - 2 m_k` of the canonical characteristic covector
-of the `E₈` plumbing is `2`: the covector is `0`, so `k² = 0`, the minimal weight is `0`, and
-`|V| = 8`. -/
+/-- The lattice correction term $`(k^2 + |V|) / 4 - 2 m_k` of the canonical characteristic covector
+of the $`E_8` plumbing is $`2`: the covector is $`0`, so $`k^2 = 0`, the minimal weight is $`0`, and
+$`|V| = 8`. -/
 theorem e8Plumbing_latticeCorrectionTerm_canonical :
     e8Plumbing.latticeCorrectionTerm
       ⟨e8Plumbing.canonicalCharacteristic,

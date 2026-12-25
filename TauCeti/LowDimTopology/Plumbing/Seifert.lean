@@ -7,71 +7,80 @@ module
 
 public import TauCeti.Algebra.ContinuedFractions.HirzebruchJung
 public import TauCeti.LowDimTopology.Plumbing.String
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seifert-fibered plumbings and their definiteness
 
-A Seifert-fibered rational homology sphere over `S²` with normalized Seifert invariants
-`(b; (α₁, β₁), …, (αᵣ, βᵣ))`, where `αᵢ > βᵢ > 0`, is the boundary of a star-shaped plumbing of
-spheres: a central sphere of framing `-b`, and for each `i` a linear leg of spheres of framings
-`-cᵢ₁, …, -cᵢₛ`, attached to the central sphere through the first, where
-`αᵢ / βᵢ = [[cᵢ₁, …, cᵢₛ]] = cᵢ₁ - 1 / (cᵢ₂ - ⋯ - 1 / cᵢₛ)` is the Hirzebruch–Jung continued
-fraction, every `cᵢⱼ ≥ 2`. Its rational **Euler number** is `e = -b + ∑ᵢ βᵢ / αᵢ`, and the
-plumbing is negative definite exactly when `e < 0`.
+A Seifert-fibered rational homology sphere over $`S^2` with normalized Seifert invariants
+$`(b; (\alpha_1, \beta_1), \ldots, (\alpha_r, \beta_r))`, where $`\alpha_i > \beta_i > 0`, is the
+boundary of a star-shaped plumbing of spheres: a central sphere of framing $`-b`, and for each $`i`
+a linear leg of spheres of framings $`-c_{i1}, \ldots, -c_{is}`, attached to the central sphere
+through the first, where
+$`\alpha_i / \beta_i = [[c_{i1}, \ldots, c_{is}]] = c_{i1} - 1 / (c_{i2} - \cdots - 1 / c_{is})` is
+the Hirzebruch–Jung continued fraction, every $`c_{ij} \ge 2`. Its rational *Euler number* is
+$`e = -b + \sum_i \beta_i / \alpha_i`, and the plumbing is negative definite exactly when $`e < 0`.
 
-`TauCeti.seifertPlumbing b L` is the star-shaped plumbing graph with central framing `-b` and legs
-`L i`, the digit lists of the continued fractions, on the vertex type
-`Option (Σ i, Fin (L i).length)`: `none` is the central sphere and `some ⟨i, j⟩` the `j`-th sphere
-of the `i`-th leg, counted from the centre. The base genus of the Seifert fibration does not enter
-the intersection form, so it is not recorded here.
+{forward}`TauCeti.seifertPlumbing` applied to $`b` and $`L` is the star-shaped plumbing graph with
+central framing $`-b` and legs $`L(i)`, the digit lists of the continued fractions, on the vertex
+type $`\operatorname{Option}(\Sigma_i \operatorname{Fin}(\operatorname{length}(L(i))))`:
+{name}`none` is the central sphere and {name}`Option.some` of $`\langle i, j \rangle` the $`j`-th
+sphere of the $`i`-th leg, counted from the centre. The base genus of the Seifert fibration does not
+enter the intersection form, so it is not recorded here.
 
-**The definiteness criterion.** When every digit is at least `2`, the plumbing is negative definite
-exactly when `-b + ∑ᵢ [[L i]]⁻¹ < 0` (`TauCeti.isNegativeDefinite_seifertPlumbing_iff`); for the
-normalized legs `L i = hjExpansion αᵢ βᵢ` this is `e < 0`
-(`TauCeti.isNegativeDefinite_seifertPlumbing_hjExpansion_iff`). In particular, with no legs the
-plumbing is a single sphere, negative definite exactly when `-b < 0`
-(`TauCeti.isNegativeDefinite_seifertPlumbing_of_isEmpty_iff`).
+*The definiteness criterion.* When every digit is at least $`2`, the plumbing is negative definite
+exactly when $`-b + \sum_i [[L(i)]]^{-1} < 0`
+({forward}`TauCeti.isNegativeDefinite_seifertPlumbing_iff`); for the normalized legs
+$`L(i) = \operatorname{hjExpansion}(\alpha_i, \beta_i)` this is $`e < 0`
+({forward}`TauCeti.isNegativeDefinite_seifertPlumbing_hjExpansion_iff`). In particular, with no legs
+the plumbing is a single sphere, negative definite exactly when $`-b < 0`
+({forward}`TauCeti.isNegativeDefinite_seifertPlumbing_of_isEmpty_iff`).
 
-The proof is a completion of squares on each leg, the Schur complement of the central vertex. On
-the string `[[c₁, …, cₛ]]` the vector `vⱼ = uⱼ₊₁` of the recurrence `u₀ = 1`,
-`u₁ = [[c₁, …, cₛ]]⁻¹`, `uⱼ₊₂ = cⱼ₊₁ uⱼ₊₁ - uⱼ` solves `A v = -e₁`, with first coordinate
-`[[c₁, …, cₛ]]⁻¹` (`TauCeti.stringPlumbing_mulVec_hjSeq`). Since the string is negative definite,
-`(y - t v)ᵀ A (y - t v) ≤ 0` gives `yᵀ A y ≤ -2 t y₁ + t² [[c₁, …, cₛ]]⁻¹` for every rational `y`
-and `t` (`TauCeti.dotProduct_mulVec_stringPlumbing_le`), with equality at `y = t v`. Splitting the
-intersection form of the star into the central term `-b x₀²`, the cross terms `2 x₀ xᵢ₁` and the
-forms of the legs (`TauCeti.dotProduct_map_intCast_mulVec_seifertPlumbing`), and taking `t = x₀`,
-the form is at most `e x₀²`, with equality on the vector `(1, v₁, …, vᵣ)`.
+The proof is a completion of squares on each leg, the Schur complement of the central vertex. On the
+string $`[[c_1, \ldots, c_s]]` the vector $`v_j = u_{j+1}` of the recurrence $`u_0 = 1`,
+$`u_1 = [[c_1, \ldots, c_s]]^{-1}`, $`u_{j+2} = c_{j+1} u_{j+1} - u_j` solves $`A v = -e_1`, with
+first coordinate $`[[c_1, \ldots, c_s]]^{-1}` ({name}`TauCeti.stringPlumbing_mulVec_hjSeq`). Since
+the string is negative definite, $`(y - t v)^T A (y - t v) \le 0` gives
+$`y^T A y \le -2 t y_1 + t^2 [[c_1, \ldots, c_s]]^{-1}` for every rational $`y` and $`t`
+({name}`TauCeti.dotProduct_mulVec_stringPlumbing_le`), with equality at $`y = t v`. Splitting the
+intersection form of the star into the central term $`-b x_0^2`, the cross terms $`2 x_0 x_{i1}` and
+the forms of the legs ({forward}`TauCeti.dotProduct_map_intCast_mulVec_seifertPlumbing`), and taking
+$`t = x_0`, the form is at most $`e x_0^2`, with equality on the vector $`(1, v_1, \ldots, v_r)`.
 
-**Check.** The Poincaré homology sphere `Σ(2, 3, 5)` has normalized invariants
-`(2; (2, 1), (3, 2), (5, 4))`, legs `[2]`, `[2, 2]` and `[2, 2, 2, 2]` and
-`e = -2 + 1/2 + 2/3 + 4/5 = -1/30 < 0`, so its plumbing is negative definite
-(`TauCeti.isNegativeDefinite_seifertPlumbing_poincare`). This plumbing is the star with arms of one,
-two and four `-2`-spheres around a `-2`-sphere, the `E₈` configuration of `TauCeti.e8Plumbing`.
-Taking the central framing `-1` instead gives `e = 29/30 > 0`, and the plumbing is not negative
-definite (`TauCeti.not_isNegativeDefinite_seifertPlumbing_poincare_one`).
+*Check.* The Poincaré homology sphere $`\Sigma(2, 3, 5)` has normalized invariants
+$`(2; (2, 1), (3, 2), (5, 4))`, legs $`[2]`, $`[2, 2]` and $`[2, 2, 2, 2]` and
+$`e = -2 + 1/2 + 2/3 + 4/5 = -1/30 < 0`, so its plumbing is negative definite
+({forward}`TauCeti.isNegativeDefinite_seifertPlumbing_poincare`). This plumbing is the star with
+arms of one, two and four $`-2`-spheres around a $`-2`-sphere, the $`E_8` configuration of
+{name (scope := "TauCeti.LowDimTopology.Plumbing.E8")}`TauCeti.e8Plumbing`. Taking the central
+framing $`-1` instead gives $`e = 29/30 > 0`, and the plumbing is not negative definite
+({forward}`TauCeti.not_isNegativeDefinite_seifertPlumbing_poincare_one`).
 
 ## Main definitions
 
-* `TauCeti.seifertPlumbing`: the star-shaped plumbing graph of a central framing and a family of
-  legs.
+* {forward}`TauCeti.seifertPlumbing`: the star-shaped plumbing graph of a central framing and a
+  family of legs.
 
 ## Main results
 
-* `TauCeti.dotProduct_map_intCast_mulVec_seifertPlumbing`: the intersection form of the star as
-  the central term, the cross terms and the forms of the legs.
-* `TauCeti.isNegativeDefinite_seifertPlumbing_iff`: the star is negative definite exactly when
-  `-b + ∑ᵢ [[L i]]⁻¹ < 0`.
-* `TauCeti.isNegativeDefinite_seifertPlumbing_hjExpansion_iff`: for normalized Seifert invariants,
-  the plumbing is negative definite exactly when `e = -b + ∑ᵢ βᵢ / αᵢ < 0`.
+* {forward}`TauCeti.dotProduct_map_intCast_mulVec_seifertPlumbing`: the intersection form of the
+  star as the central term, the cross terms and the forms of the legs.
+* {forward}`TauCeti.isNegativeDefinite_seifertPlumbing_iff`: the star is negative definite exactly
+  when $`-b + \sum_i [[L(i)]]^{-1} < 0`.
+* {forward}`TauCeti.isNegativeDefinite_seifertPlumbing_hjExpansion_iff`: for normalized Seifert
+  invariants, the plumbing is negative definite exactly when
+  $`e = -b + \sum_i \beta_i / \alpha_i < 0`.
 
 ## References
 
 * W. D. Neumann and F. Raymond, *Seifert manifolds, plumbing, µ-invariant and orientation
   reversing maps*, Algebraic and Geometric Topology (Santa Barbara, 1977), Lecture Notes in Math.
   664, Springer (1978), 163–196, for the plumbing of a Seifert fibration and its Euler number.
-* A. Némethi, *On the Ozsváth–Szabó invariant of negative definite plumbed 3-manifolds*,
-  Geom. Topol. **9** (2005), [arXiv:math/0310083](https://arxiv.org/abs/math/0310083), §11, for
-  the star-shaped plumbings of Seifert rational homology spheres and the criterion `e < 0`.
+* A. Némethi, _On the Ozsváth–Szabó invariant of negative definite plumbed 3-manifolds_,
+  Geom. Topol. *9* (2005), [arXiv:math/0310083](https://arxiv.org/abs/math/0310083), §11, for
+  the star-shaped plumbings of Seifert rational homology spheres and the criterion $`e < 0`.
 -/
 
 open scoped Matrix
@@ -98,10 +107,11 @@ private instance [DecidableEq ι] (L : ι → List ℕ) : DecidableRel (SeifertA
   | some _, none => inferInstanceAs (Decidable (_ = _))
   | some _, some _ => inferInstanceAs (Decidable (_ ∧ _))
 
-/-- The **star-shaped plumbing** of a central framing `-b` and legs `L i`: a central sphere of
-framing `-b`, and for each `i` a string of spheres of framings `-(L i)[0], -(L i)[1], …`, whose
-first sphere meets the central one. For the Hirzebruch–Jung expansions `L i = hjExpansion αᵢ βᵢ`
-this is the plumbing of the Seifert fibration with normalized invariants `(b; (αᵢ, βᵢ))`. -/
+/-- The *star-shaped plumbing* of a central framing $`-b` and legs $`L(i)`: a central sphere of
+framing $`-b`, and for each $`i` a string of spheres of framings $`-(L i)[0], -(L i)[1], \ldots`,
+whose first sphere meets the central one. For the Hirzebruch–Jung expansions
+$`L(i) = \operatorname{hjExpansion}(\alpha_i, \beta_i)` this is the plumbing of the Seifert
+fibration with normalized invariants $`(b; (\alpha_i, \beta_i))`. -/
 def seifertPlumbing [DecidableEq ι] (b : ℤ) (L : ι → List ℕ) :
     PlumbingGraph (Option (Σ i, Fin (L i).length)) where
   toSimpleGraph :=
@@ -121,12 +131,12 @@ section Basic
 
 variable [DecidableEq ι] (b : ℤ) (L : ι → List ℕ)
 
-/-- The central sphere has framing `-b`. -/
+/-- The central sphere has framing $`-b`. -/
 @[simp]
 theorem seifertPlumbing_weight_none : (seifertPlumbing b L).weight none = -b :=
   (rfl)
 
-/-- The `j`-th sphere of the `i`-th leg has framing `-(L i)[j]`. -/
+/-- The {lean}`j`-th sphere of the {lean}`i`-th leg has framing {lean}`-((L i)[j] : ℤ)`. -/
 @[simp]
 theorem seifertPlumbing_weight_some (i : ι) (j : Fin (L i).length) :
     (seifertPlumbing b L).weight (some ⟨i, j⟩) = -((L i)[j] : ℤ) :=
@@ -156,7 +166,7 @@ end Basic
 
 /-! ### The intersection form of the star -/
 
-/-- For a sum over the legs, the terms that pair the `i`-th leg with the other legs vanish. -/
+/-- For a sum over the legs, the terms that pair the {lean}`i`-th leg with the other legs vanish. -/
 private theorem sum_sum_ite_eq_and [Fintype ι] [DecidableEq ι] {R : Type*} [AddCommMonoid R]
     (L : ι → List ℕ) (i : ι) (Q : ∀ i', Fin (L i').length → Prop) [∀ i' j', Decidable (Q i' j')]
     (F : ∀ i', Fin (L i').length → R) :
@@ -168,8 +178,8 @@ private theorem sum_sum_ite_eq_and [Fintype ι] [DecidableEq ι] {R : Type*} [Ad
     exact Finset.sum_eq_zero fun j' _ => ite_eq_right_iff.mpr fun h => absurd h.1.symm hi'
   · simp
 
-/-- **The intersection form of the star**, for vectors with coefficients in any commutative ring:
-the central term `-b x₀²`, twice the products `x₀ xᵢ₁` of the central coefficient with the first
+/-- *The intersection form of the star*, for vectors with coefficients in any commutative ring: the
+central term $`-b x_0^2`, twice the products $`x_0 x_{i1}` of the central coefficient with the first
 coefficient of each leg, and the intersection forms of the legs. -/
 theorem dotProduct_map_intCast_mulVec_seifertPlumbing [Fintype ι] [DecidableEq ι] {R : Type*}
     [CommRing R] (b : ℤ) (L : ι → List ℕ) (x : Option (Σ i, Fin (L i).length) → R) :
@@ -198,9 +208,9 @@ theorem dotProduct_map_intCast_mulVec_seifertPlumbing [Fintype ι] [DecidableEq 
 
 /-! ### The definiteness criterion -/
 
-/-- **The definiteness criterion for star-shaped plumbings.** If every digit of every leg is at
-least `2`, the star-shaped plumbing with central framing `-b` and legs `L i` is negative definite
-exactly when `-b + ∑ᵢ [[L i]]⁻¹ < 0`. -/
+/-- *The definiteness criterion for star-shaped plumbings.* If every digit of every leg is at least
+$`2`, the star-shaped plumbing with central framing $`-b` and legs $`L(i)` is negative definite
+exactly when $`-b + \sum_i [[L(i)]]^{-1} < 0`. -/
 theorem isNegativeDefinite_seifertPlumbing_iff [Fintype ι] [DecidableEq ι] {b : ℤ}
     {L : ι → List ℕ} (hL : ∀ i, ∀ c ∈ L i, 2 ≤ c) :
     (seifertPlumbing b L).IsNegativeDefinite ↔ -(b : ℚ) + ∑ i, (hjEval (L i))⁻¹ < 0 := by
@@ -242,10 +252,10 @@ theorem isNegativeDefinite_seifertPlumbing_iff [Fintype ι] [DecidableEq ι] {b 
     · have hpos : 0 < x none ^ 2 := by positivity
       nlinarith
 
-/-- **The definiteness criterion for Seifert-fibered plumbings.** For normalized Seifert
-invariants `(b; (αᵢ, βᵢ))` with `βᵢ < αᵢ`, the plumbing with central framing `-b` and legs the
-Hirzebruch–Jung expansions of `αᵢ / βᵢ` is negative definite exactly when the Euler number
-`e = -b + ∑ᵢ βᵢ / αᵢ` is negative. -/
+/-- *The definiteness criterion for Seifert-fibered plumbings.* For normalized Seifert invariants
+$`(b; (\alpha_i, \beta_i))` with $`\beta_i < \alpha_i`, the plumbing with central framing $`-b` and
+legs the Hirzebruch–Jung expansions of $`\alpha_i / \beta_i` is negative definite exactly when the
+Euler number $`e = -b + \sum_i \beta_i / \alpha_i` is negative. -/
 theorem isNegativeDefinite_seifertPlumbing_hjExpansion_iff [Fintype ι] [DecidableEq ι] {b : ℤ}
     {α β : ι → ℕ} (h : ∀ i, β i < α i) :
     (seifertPlumbing b fun i => hjExpansion (α i) (β i)).IsNegativeDefinite ↔
@@ -253,26 +263,26 @@ theorem isNegativeDefinite_seifertPlumbing_hjExpansion_iff [Fintype ι] [Decidab
   rw [isNegativeDefinite_seifertPlumbing_iff fun i _ => two_le_of_mem_hjExpansion]
   simp only [hjEval_hjExpansion (h _), inv_div]
 
-/-- **A star with no legs** is a single sphere of framing `-b`, negative definite exactly when
-`-b < 0`. -/
+/-- *A star with no legs* is a single sphere of framing $`-b`, negative definite exactly when
+$`-b < 0`. -/
 theorem isNegativeDefinite_seifertPlumbing_of_isEmpty_iff [DecidableEq ι] [IsEmpty ι] {b : ℤ}
     (L : ι → List ℕ) : (seifertPlumbing b L).IsNegativeDefinite ↔ 0 < b := by
   have : Fintype ι := Fintype.ofIsEmpty
   rw [isNegativeDefinite_seifertPlumbing_iff isEmptyElim, Finset.univ_eq_empty,
     Finset.sum_empty, add_zero, neg_lt_zero, Int.cast_pos]
 
-/-- **The Poincaré homology sphere.** The normalized Seifert invariants
-`(2; (2, 1), (3, 2), (5, 4))` of `Σ(2, 3, 5)` have Euler number
-`-2 + 1/2 + 2/3 + 4/5 = -1/30 < 0`, so their plumbing, with legs `[2]`, `[2, 2]` and
-`[2, 2, 2, 2]`, is negative definite. -/
+/-- *The Poincaré homology sphere.* The normalized Seifert invariants
+$`(2; (2, 1), (3, 2), (5, 4))` of $`\Sigma(2, 3, 5)` have Euler number
+$`-2 + 1/2 + 2/3 + 4/5 = -1/30 < 0`, so their plumbing, with legs $`[2]`, $`[2, 2]` and
+$`[2, 2, 2, 2]`, is negative definite. -/
 theorem isNegativeDefinite_seifertPlumbing_poincare :
     (seifertPlumbing 2 fun i : Fin 3 =>
       hjExpansion (![2, 3, 5] i) (![1, 2, 4] i)).IsNegativeDefinite := by
   rw [isNegativeDefinite_seifertPlumbing_hjExpansion_iff (by decide)]
   norm_num [Fin.sum_univ_three]
 
-/-- With central framing `-1` instead of `-2`, the legs of the Poincaré homology sphere give Euler
-number `-1 + 1/2 + 2/3 + 4/5 = 29/30 > 0`, and the plumbing is not negative definite. -/
+/-- With central framing $`-1` instead of $`-2`, the legs of the Poincaré homology sphere give Euler
+number $`-1 + 1/2 + 2/3 + 4/5 = 29/30 > 0`, and the plumbing is not negative definite. -/
 theorem not_isNegativeDefinite_seifertPlumbing_poincare_one :
     ¬(seifertPlumbing 1 fun i : Fin 3 =>
       hjExpansion (![2, 3, 5] i) (![1, 2, 4] i)).IsNegativeDefinite := by

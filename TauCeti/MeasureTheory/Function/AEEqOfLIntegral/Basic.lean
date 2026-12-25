@@ -8,20 +8,25 @@ module
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of norm one from lower bounds on open sets
 
-Let `μ` be a locally finite measure on a second countable topological space and let `g` be a
-weight with `g ≤ 1` almost everywhere. If every open set `V` satisfies `μ V ≤ ∫⁻ x in V, g x ∂μ`,
-then `g = 1` almost everywhere (`TauCeti.ae_eq_one_of_measure_le_setLIntegral`). This is the last
-step of a polar decomposition `T = σ ‖T‖`: once the density `σ` of a functional with respect to its
-variation measure `‖T‖` has norm at most one, testing the supremum that defines `‖T‖ V` against the
-representation gives the lower bound on open sets, so `‖σ‖ = 1` almost everywhere.
+Let $`\mu` be a locally finite measure on a second countable topological space and let $`g` be a
+weight with $`g \le 1` almost everywhere. If every open set $`V` satisfies
+$`\mu(V) \le \int^{-}_{x \in V} g(x) \, \partial\mu`, then $`g = 1` almost everywhere
+({forward}`TauCeti.ae_eq_one_of_measure_le_setLIntegral`). This is the last step of a polar
+decomposition $`T = \sigma \|T\|`: once the density $`\sigma` of a functional with respect to its
+variation measure $`\|T\|` has norm at most one, testing the supremum that defines $`\|T\| V`
+against the representation gives the lower bound on open sets, so $`\|\sigma\| = 1` almost
+everywhere.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8 (the polar decomposition in the Riesz representation theorem).
 -/
 
@@ -32,8 +37,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A weight `g ≤ 1` whose integral over every open set `V` is at least `μ V` equals one almost
-everywhere, for a locally finite measure `μ` on a second countable space. -/
+/-- A weight $`g \le 1` whose integral over every open set $`V` is at least $`\mu V` equals one
+almost everywhere, for a locally finite measure {lean}`μ` on a second countable space. -/
 theorem ae_eq_one_of_measure_le_setLIntegral {X : Type*} [TopologicalSpace X]
     [SecondCountableTopology X] [MeasurableSpace X] {μ : Measure X} [IsLocallyFiniteMeasure μ]
     {g : X → ℝ≥0∞} (hg1 : ∀ᵐ x ∂μ, g x ≤ 1) (hg : ∀ V, IsOpen V → μ V ≤ ∫⁻ x in V, g x ∂μ) :

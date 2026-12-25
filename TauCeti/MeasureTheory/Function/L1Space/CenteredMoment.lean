@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability from a centered first moment
 
 ## Main results
 
-* `Continuous.integrable_of_integrable_sub_smul`: a continuous function on `ℝ` whose centered
-  first moment `(x - c) • f x` is integrable against a finite measure is itself integrable.
+* {forward}`Continuous.integrable_of_integrable_sub_smul`: a continuous function on $`\mathbb{R}`
+  whose centered first moment $`(x - c) \cdot f x` is integrable against a finite measure is itself
+  integrable.
 -/
 
 public section
@@ -22,8 +26,8 @@ open MeasureTheory
 
 namespace Continuous
 
-/-- A continuous function `f : ℝ → E` whose centered first moment `(x - c) • f x` is integrable
-against a finite measure `ρ` is itself integrable against `ρ`. -/
+/-- A continuous function $`f : \mathbb{R} \to E` whose centered first moment $`(x - c) \cdot f x`
+is integrable against a finite measure {lean}`ρ` is itself integrable against {lean}`ρ`. -/
 theorem integrable_of_integrable_sub_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {ρ : Measure ℝ} [IsFiniteMeasure ρ] {c : ℝ} {f : ℝ → E}
     (hf : Continuous f) (hxf : Integrable (fun x => (x - c) • f x) ρ) : Integrable f ρ := by

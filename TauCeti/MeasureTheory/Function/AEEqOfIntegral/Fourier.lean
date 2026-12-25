@@ -8,29 +8,34 @@ module
 public import TauCeti.MeasureTheory.Measure.CharacteristicFunction.WithDensity
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import TauCeti.Analysis.Bochner.CharFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities with vanishing Fourier integrals
 
-Let `F` be a measure on a complete second-countable real inner product space `E`
-and `g` an `F`-integrable complex function. If `∫ g(ω) exp(i⟪ω, t⟫) dF(ω) = 0` for every `t`,
-then `g = 0`
-`F`-almost everywhere
-(`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I`). For a real
-function `g` this is the uniqueness of characteristic functions applied to the finite measures
-with densities `g⁺` and `g⁻` against `F`; the complex case reduces to its real and imaginary
-parts. It is the Fourier uniqueness behind the density of plane waves in `L²(F)`.
+Let $`F` be a measure on a complete second-countable real inner product space $`E` and $`g` an
+$`F`-integrable complex function. If
+$`\int g(\omega) \exp(i\langle \omega, t\rangle)\, dF(\omega) = 0` for every $`t`, then $`g = 0`
+$`F`-almost everywhere
+({forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I`). For a real
+function $`g` this is the uniqueness of characteristic functions applied to the finite measures with
+densities $`g^+` and $`g^-` against $`F`; the complex case reduces to its real and imaginary parts.
+It is the Fourier uniqueness behind the density of plane waves in $`L^2(F)`.
 
-Adapted from `ae_eq_zero_of_integral_mul_exp_inner_mul_I` and its real version in B. Braams,
-`lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>), file `MSSS/RandomFields/Spectral.lean`.
+Adapted from the source's lemma on functions whose integrals against all plane waves vanish and its
+real version in B. Braams, lean-MSSS ({url}`https://github.com/bjbraams/lean-MSSS`), file
+MSSS/RandomFields/Spectral.lean.
 
 ## Main results
 
-* `MeasureTheory.Integrable.mul_exp_inner_mul_I`: multiplying by a plane wave preserves
+* {forward}`MeasureTheory.Integrable.mul_exp_inner_mul_I`: multiplying by a plane wave preserves
   integrability.
-* `MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_ofReal_mul_exp_inner_mul_I`: the real
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_ofReal_mul_exp_inner_mul_I`: the
+  real case.
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I`: the complex
   case.
-* `MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I`: the complex case.
 -/
 
 public section
@@ -45,8 +50,8 @@ section
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- Multiplying an integrable function by the plane wave `ω ↦ exp(i⟪ω, t⟫)` preserves
-integrability. -/
+/-- Multiplying an integrable function by the plane wave
+$`\omega \mapsto \exp(i\langle \omega, t\rangle)` preserves integrability. -/
 theorem mul_exp_inner_mul_I {F : Measure E} {g : E → ℂ} (hg : Integrable g F)
     (t : E) : Integrable (fun ω ↦ g ω * exp ((⟪ω, t⟫ : ℂ) * I)) F :=
   hg.mul_bdd (by fun_prop : Continuous fun ω : E ↦ exp ((⟪ω, t⟫ : ℂ) * I)).aestronglyMeasurable
@@ -57,8 +62,8 @@ end
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E]
 
-/-- A real integrable function whose Fourier integrals against a measure `F` all vanish is zero
-`F`-almost everywhere. -/
+/-- A real integrable function whose Fourier integrals against a measure {lean}`F` all vanish is
+zero {lean}`F`-almost everywhere. -/
 theorem ae_eq_zero_of_forall_integral_ofReal_mul_exp_inner_mul_I {F : Measure E}
     {g : E → ℝ} (hg : Integrable g F)
     (h : ∀ t : E, ∫ ω, (g ω : ℂ) * exp ((⟪ω, t⟫ : ℂ) * I) ∂F = 0) :
@@ -91,8 +96,8 @@ theorem ae_eq_zero_of_forall_integral_ofReal_mul_exp_inner_mul_I {F : Measure E}
   rw [← hpn, Pi.zero_apply, sub_eq_zero]
   exact (ENNReal.ofReal_eq_ofReal_iff (le_max_right _ _) (le_max_right _ _)).mp hω
 
-/-- A complex integrable function whose Fourier integrals against a measure `F` all vanish is
-zero `F`-almost everywhere. -/
+/-- A complex integrable function whose Fourier integrals against a measure {lean}`F` all vanish is
+zero {lean}`F`-almost everywhere. -/
 theorem ae_eq_zero_of_forall_integral_mul_exp_inner_mul_I {F : Measure E}
     {g : E → ℂ} (hg : Integrable g F)
     (h : ∀ t : E, ∫ ω, g ω * exp ((⟪ω, t⟫ : ℂ) * I) ∂F = 0) :

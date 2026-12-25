@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.Coarea.Eilenberg
 public import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.MeasureTheory.Function.Jacobian
 
+set_option doc.verso true
+
 /-!
 # Null fibers of the zero-differential set
 
@@ -28,7 +30,7 @@ of the fiber measures, justify the almost-everywhere conclusion.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.4 (coarea and its critical-set argument).
 -/
 
@@ -92,8 +94,8 @@ private theorem exists_measurable_majorant_of_hasFDerivWithinAt_zero
           μH[finrank ℝ F + t] (s ∩ u n) := tsum_le_tsum hGint
       _ = _ := by rw [ENNReal.tsum_mul_left, hsum]
 
-/-- If the differential vanishes on a set of finite `(dim F + t)`-dimensional Hausdorff
-measure, then almost every fiber has zero `t`-dimensional Hausdorff measure. Differentiability
+/-- If the differential vanishes on a set of finite $`(\dim F + t)`-dimensional Hausdorff
+measure, then almost every fiber has zero {lean}`t`-dimensional Hausdorff measure. Differentiability
 within the set suffices, and no measurability of the set is required. -/
 theorem ae_hausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt_zero_of_measure_ne_top
     (hf : ∀ x ∈ s, HasFDerivWithinAt f (0 : E →L[ℝ] F) s x) {t : ℝ}
@@ -132,10 +134,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] [Nontrivial F] {f : E → F}
 
-/-- For a map between finite-dimensional real normed spaces, where `F` is nontrivial and
-`finrank ℝ F ≤ finrank ℝ E` forces `E` to be finite-dimensional as well, the zero-differential
-part of almost every fiber is Hausdorff-null in the complementary dimension. This holds for any
-set, including nonmeasurable sets, on which the map has zero derivative within that set. -/
+/-- For a map between finite-dimensional real normed spaces, where {lean}`F` is nontrivial and
+{lean}`finrank ℝ F ≤ finrank ℝ E` forces {lean}`E` to be finite-dimensional as well, the
+zero-differential part of almost every fiber is Hausdorff-null in the complementary dimension. This
+holds for any set, including nonmeasurable sets, on which the map has zero derivative within that
+set. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt_zero
     (μ : Measure F) [μ.IsAddHaarMeasure] {s : Set E}
     (hf : ∀ x ∈ s, HasFDerivWithinAt f (0 : E →L[ℝ] F) s x)
@@ -161,12 +164,12 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt
     exact mem_iUnion.2 ⟨n, ⟨hx.1, by simpa [Metric.mem_closedBall, dist_zero_right] using hn⟩, hx.2⟩
   · exact measure_iUnion_null hy
 
-/-- For a Lipschitz map between finite-dimensional real normed spaces, where `F` is nontrivial and
-`finrank ℝ F ≤ finrank ℝ E` forces `E` to be finite-dimensional as well, the zero set of its
-totalized Fréchet derivative meets almost every fiber in a Hausdorff-null set. The set includes
-nondifferentiability points, where the totalized derivative `fderiv ℝ f x` is `0`.
-For a real-valued function this is the nullity of the critical part of almost every level
-surface. -/
+/-- For a Lipschitz map between finite-dimensional real normed spaces, where {lean}`F` is nontrivial
+and {lean}`finrank ℝ F ≤ finrank ℝ E` forces {lean}`E` to be finite-dimensional as well, the zero
+set of its totalized Fréchet derivative meets almost every fiber in a Hausdorff-null set. The set
+includes nondifferentiability points, where the totalized derivative
+$`\operatorname{fderiv}(\mathbb{R}, f, x)` is $`0`. For a real-valued function this is the nullity
+of the critical part of almost every level surface. -/
 theorem
     _root_.LipschitzWith.ae_euclideanHausdorffMeasure_setOf_fderiv_eq_zero_inter_preimage_eq_zero
     {K : ℝ≥0} (hf : LipschitzWith K f) (μ : Measure F) [μ.IsAddHaarMeasure]

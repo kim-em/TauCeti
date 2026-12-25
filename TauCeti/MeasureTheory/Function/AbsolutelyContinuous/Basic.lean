@@ -7,34 +7,37 @@ module
 
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import TauCeti.Topology.MetricSpace.Kuratowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely continuous curves in pseudometric spaces
 
-Mathlib defines `AbsolutelyContinuousOnInterval f a b` for maps `f : ℝ → X` into an arbitrary
-pseudometric space, but states continuity (`AbsolutelyContinuousOnInterval.continuousOn`) and
-bounded variation (`AbsolutelyContinuousOnInterval.boundedVariationOn`) only for maps into a
-seminormed additive group. This file supplies both for an arbitrary pseudometric target, as needed
-for curves in metric spaces which are not normed, such as spaces of probability measures with a
-Wasserstein distance.
+Mathlib defines absolute continuity {name}`AbsolutelyContinuousOnInterval` of a map
+$`f : \mathbb{R} \to X` on $`[a, b]` for an arbitrary pseudometric space $`X`, but states continuity
+({name}`AbsolutelyContinuousOnInterval.continuousOn`) and bounded variation
+({name}`AbsolutelyContinuousOnInterval.boundedVariationOn`) only for maps into a seminormed additive
+group. This file supplies both for an arbitrary pseudometric target, as needed for curves in metric
+spaces which are not normed, such as spaces of probability measures with a Wasserstein distance.
 
 Both are transferred from the normed case along the Fréchet–Kuratowski embedding
-`TauCeti.kuratowskiEmbedding` of a pseudometric space into the bounded continuous real functions
-on it. This embedding is an isometry, so it preserves absolute continuity, continuity and
+{name}`TauCeti.kuratowskiEmbedding` of a pseudometric space into the bounded continuous real
+functions on it. This embedding is an isometry, so it preserves absolute continuity, continuity and
 variation.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.continuousOn'`: an absolutely continuous curve in a pseudometric
-  space is continuous on its interval.
-* `AbsolutelyContinuousOnInterval.aemeasurable_restrict_Ioc`: an absolutely continuous curve is
-  almost everywhere measurable on its ordered half-open parameter interval for any measure.
-* `AbsolutelyContinuousOnInterval.boundedVariationOn'`: an absolutely continuous curve in a
+* {forward}`AbsolutelyContinuousOnInterval.continuousOn'`: an absolutely continuous curve in a
+  pseudometric space is continuous on its interval.
+* {forward}`AbsolutelyContinuousOnInterval.aemeasurable_restrict_Ioc`: an absolutely continuous
+  curve is almost everywhere measurable on its ordered half-open parameter interval for any measure.
+* {forward}`AbsolutelyContinuousOnInterval.boundedVariationOn'`: an absolutely continuous curve in a
   pseudometric space has bounded variation on its interval.
-* `AbsolutelyContinuousOnInterval.prodMk`: a pair of absolutely continuous curves is an absolutely
-  continuous curve in the product.
-* `LocallyLipschitz.absolutelyContinuousOnInterval`: a locally Lipschitz curve is absolutely
-  continuous on every compact interval.
+* {forward}`AbsolutelyContinuousOnInterval.prodMk`: a pair of absolutely continuous curves is an
+  absolutely continuous curve in the product.
+* {forward}`LocallyLipschitz.absolutelyContinuousOnInterval`: a locally Lipschitz curve is
+  absolutely continuous on every compact interval.
 -/
 
 public section
@@ -46,8 +49,8 @@ namespace AbsolutelyContinuousOnInterval
 variable {X : Type*} [PseudoMetricSpace X] {γ : ℝ → X} {a b : ℝ}
 
 /-- An absolutely continuous curve in a pseudometric space is continuous on its interval. This
-generalizes `AbsolutelyContinuousOnInterval.continuousOn` from seminormed groups to pseudometric
-spaces. -/
+generalizes {name}`AbsolutelyContinuousOnInterval.continuousOn` from seminormed groups to
+pseudometric spaces. -/
 theorem continuousOn' (hγ : AbsolutelyContinuousOnInterval γ a b) : ContinuousOn γ (uIcc a b) :=
   have he := TauCeti.isometry_kuratowskiEmbedding (γ a)
   he.isUniformInducing.isInducing.continuousOn_iff.2
@@ -61,7 +64,7 @@ theorem aemeasurable_restrict_Ioc [MeasurableSpace X] [BorelSpace X]
   (hγ.continuousOn'.mono (Ioc_subset_uIoc.trans uIoc_subset_uIcc)).aemeasurable measurableSet_Ioc
 
 /-- An absolutely continuous curve in a pseudometric space has bounded variation on its interval.
-This generalizes `AbsolutelyContinuousOnInterval.boundedVariationOn` from seminormed groups to
+This generalizes {name}`AbsolutelyContinuousOnInterval.boundedVariationOn` from seminormed groups to
 pseudometric spaces. -/
 theorem boundedVariationOn' (hγ : AbsolutelyContinuousOnInterval γ a b) :
     BoundedVariationOn γ (uIcc a b) := by

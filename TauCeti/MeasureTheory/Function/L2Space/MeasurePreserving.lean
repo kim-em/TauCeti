@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonality in `L²` from a measure-preserving symmetry
+# Orthogonality in $`L^2` from a measure-preserving symmetry
 
-If a map `T` preserves the measure `μ`, a function of `L²(μ)` that is invariant under `T` is
-orthogonal to every function of `L²(μ)` that changes sign under `T`
-(`MeasureTheory.L2.inner_eq_zero_of_measurePreserving`). For the reflection `T x = -x` of a
-symmetric measure this is the orthogonality of even and odd functions.
+If a map $`T` preserves the measure $`\mu`, a function of $`L^2(\mu)` that is invariant under $`T`
+is orthogonal to every function of $`L^2(\mu)` that changes sign under $`T`
+({forward}`MeasureTheory.L2.inner_eq_zero_of_measurePreserving`). For the reflection $`T(x) = -x` of
+a symmetric measure this is the orthogonality of even and odd functions.
 
-This generalizes the orthogonality argument adapted from B. Braams, `lean-CKSD`,
-`CKSD/Asymptotics/Semiparametric.lean` (`efficientScore_locationScore_eq`).
+This generalizes the orthogonality argument adapted from B. Braams, lean-CKSD, file
+CKSD/Asymptotics/Semiparametric.lean (the source's lemma that the efficient score is orthogonal to
+the location score).
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace MeasureTheory.L2
 variable {X E 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
 
-/-- If `T` preserves `μ`, then `f ∈ L²(μ)` with `f ∘ T = f` is orthogonal to `g ∈ L²(μ)` with
-`g ∘ T = -g`. -/
+/-- If {lean}`T` preserves {lean}`μ`, then $`f \in L^2(\mu)` with $`f \circ T = f` is orthogonal to
+$`g \in L^2(\mu)` with $`g \circ T = -g`. -/
 theorem inner_eq_zero_of_measurePreserving {T : X → X} (hT : MeasurePreserving T μ μ)
     {f g : Lp E 2 μ} (hf : f ∘ T =ᵐ[μ] f) (hg : g ∘ T =ᵐ[μ] -g) : ⟪f, g⟫_𝕜 = 0 := by
   have hm : AEStronglyMeasurable (fun x ↦ ⟪f x, g x⟫_𝕜) (μ.map T) := by

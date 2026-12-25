@@ -16,52 +16,58 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.Support
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.MetricSpace.BallCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of families with a common VMO modulus
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let `F`
-be a finite-dimensional real normed space. A family of functions `E → F` which is bounded in
-`L¹_loc` and whose VMO moduli are all bounded by one function `η` with `η(r) → 0` as `r → 0⁺` is
-relatively compact in `L¹_loc`: its restrictions to every compact set `K` form a totally bounded
-subset of `L¹(K)` (`TauCeti.totallyBounded_of_setLIntegral_le_of_vmoModulus_le`), and every
-sequence in it has a subsequence converging in `L¹_loc` to a function whose VMO modulus is again
-bounded by `η` (`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_vmoModulus_le`). For a
-uniformly bounded sequence, `‖uₙ‖ ≤ Λ`, the limit is bounded by `Λ` and has vanishing mean
-oscillation (`TauCeti.exists_memVMO_and_subseq_tendsto_setLIntegral_enorm_sub_of_norm_le`). A
-further subsequence converges almost everywhere, and a constraint `uₙ x ∈ S x` at every point, by
-closed sets `S x`, passes to a representative of the limit
-(`TauCeti.exists_memVMO_and_forall_mem_and_subseq_tendsto_ae`).
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`F` be a finite-dimensional real normed space. A family of functions $`E \to F` which is bounded in
+$`L^1_{\mathrm{loc}}` and whose VMO moduli are all bounded by one function $`\eta` with
+$`\eta(r) \to 0` as $`r \to 0^+` is relatively compact in $`L^1_{\mathrm{loc}}`: its restrictions to
+every compact set $`K` form a totally bounded subset of $`L^1(K)`
+({forward}`TauCeti.totallyBounded_of_setLIntegral_le_of_vmoModulus_le`), and every sequence in it
+has a subsequence converging in $`L^1_{\mathrm{loc}}` to a function whose VMO modulus is again
+bounded by $`\eta`
+({forward}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_vmoModulus_le`). For a uniformly
+bounded sequence, $`\|u_n\| \le \Lambda`, the limit is bounded by $`\Lambda` and has vanishing mean
+oscillation ({forward}`TauCeti.exists_memVMO_and_subseq_tendsto_setLIntegral_enorm_sub_of_norm_le`).
+A further subsequence converges almost everywhere, and a constraint $`u_n x \in S x` at every point,
+by closed sets $`S(x)`, passes to a representative of the limit
+({forward}`TauCeti.exists_memVMO_and_forall_mem_and_subseq_tendsto_ae`).
 
-This is the compactness of coefficient fields behind estimates for elliptic equations that depend
-on the coefficients only through their ellipticity, their bound and their VMO modulus: such an
-estimate is proved by contradiction along a sequence of coefficient fields, and the fields with a
-common bound and a common VMO modulus converge, along a subsequence, in `L¹_loc` to a field of
+This is the compactness of coefficient fields behind estimates for elliptic equations that depend on
+the coefficients only through their ellipticity, their bound and their VMO modulus: such an estimate
+is proved by contradiction along a sequence of coefficient fields, and the fields with a common
+bound and a common VMO modulus converge, along a subsequence, in $`L^1_{\mathrm{loc}}` to a field of
 vanishing mean oscillation with the same bound.
 
 ## The argument
 
-The VMO modulus controls translations (`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_vmoModulus`):
-for `‖h‖ ≤ t`,
+The VMO modulus controls translations
+({forward}`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_vmoModulus`): for $`\|h\| \le t`,
 
-`∫_{B(c, r)} ‖f (x + h) - f x‖ ≤ 4ⁿ⁺¹ η_f(2t) μ(B(c, r + 3t))`,
+$`\int_{B(c, r)} \|f (x + h) - f x\| \le 4^{n+1} \eta_f(2t) \mu(B(c, r + 3t))`,
 
-where `n` is the dimension of `E`. Averaging the triangle inequality
-`‖f (x + h) - f x‖ ≤ ‖f (x + h) - f w‖ + ‖f x - f w‖` over `w ∈ B(x, t)` reduces this to the
-integrals of `‖f y - f w‖` over pairs of points at distance at most `2t`, which
-`TauCeti.lintegral_lintegral_closedBall_enorm_sub_le` bounds by the VMO modulus. A cutoff equal to
-one on a ball containing `K` then turns the family into one supported in a fixed bounded set,
-bounded in `L¹`, whose translations are uniformly small in `L¹`, and the Fréchet–Kolmogorov
-criterion (`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`) applies.
-A diagonal argument (`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`)
-gives the convergent subsequence. The mean oscillation of a function on a ball is continuous for
-convergence in `L¹` of that ball, which passes the bound by `η` to the limit.
+where $`n` is the dimension of $`E`. Averaging the triangle inequality
+$`\|f (x + h) - f x\| \le \|f (x + h) - f w\| + \|f x - f w\|` over $`w \in B(x, t)` reduces this to
+the integrals of $`\|f y - f w\|` over pairs of points at distance at most $`2t`, which
+{name}`TauCeti.lintegral_lintegral_closedBall_enorm_sub_le` bounds by the VMO modulus. A cutoff
+equal to one on a ball containing $`K` then turns the family into one supported in a fixed bounded
+set, bounded in $`L^1`, whose translations are uniformly small in $`L^1`, and the Fréchet–Kolmogorov
+criterion ({name}`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`) applies.
+A diagonal argument
+({name}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`) gives the
+convergent subsequence. The mean oscillation of a function on a ball is continuous for convergence
+in $`L^1` of that ball, which passes the bound by $`\eta` to the limit.
 
 ## References
 
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 4.26 (the Fréchet–Kolmogorov theorem).
 -/
 
@@ -81,8 +87,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 /-! ### The translation estimate -/
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- Averaging `‖f (x + h) - f x‖ ≤ ‖f (x + h) - f w‖ + ‖f x - f w‖` over `w ∈ B(x, t)`, for
-`‖h‖ ≤ t`. -/
+/-- Averaging $`\|f (x + h) - f x\| \le \|f (x + h) - f w\| + \|f x - f w\|` over $`w \in B(x, t)`,
+for $`\|h\| \le t`. -/
 private theorem measure_ball_mul_enorm_comp_add_sub_le (hf : StronglyMeasurable f) {t : ℝ}
     {h : E} (hh : ‖h‖ ≤ t) (x : E) :
     μ (ball (0 : E) t) * ‖f (x + h) - f x‖ₑ ≤
@@ -102,7 +108,7 @@ private theorem measure_ball_mul_enorm_comp_add_sub_le (hf : StronglyMeasurable 
         simp only [dist_eq_norm, sub_add_cancel_left, norm_neg]
         linarith
 
-/-- The constant of the translation estimate: `2²ⁿ⁺¹ + 2ⁿ⁺¹ ≤ 4ⁿ⁺¹`. -/
+/-- The constant of the translation estimate: $`2^{2n+1} + 2^{n+1} \le 4^{n+1}`. -/
 private theorem two_pow_add_two_pow_le_four_pow (n : ℕ) :
     (2 : ℝ≥0∞) ^ (2 * n + 1) + 2 ^ (n + 1) ≤ 4 ^ (n + 1) := by
   calc (2 : ℝ≥0∞) ^ (2 * n + 1) + 2 ^ (n + 1) ≤ 2 ^ (2 * n + 1) + 2 ^ (2 * n + 1) := by
@@ -113,7 +119,8 @@ private theorem two_pow_add_two_pow_le_four_pow (n : ℕ) :
         rw [show (4 : ℝ≥0∞) = 2 ^ 2 by norm_num, ← pow_mul]
         ring
 
-/-- `TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_vmoModulus` for a strongly measurable `f`. -/
+/-- {forward}`TauCeti.setLIntegral_enorm_comp_add_sub_le_mul_vmoModulus` for a strongly measurable
+{lean}`f`. -/
 private theorem setLIntegral_enorm_comp_add_sub_le_of_stronglyMeasurable
     (hf : StronglyMeasurable f) {t : ℝ} (ht : 0 < t) {h : E} (hh : ‖h‖ ≤ t) (c : E) (r : ℝ) :
     ∫⁻ x in ball c r, ‖f (x + h) - f x‖ₑ ∂μ ≤
@@ -165,13 +172,13 @@ private theorem setLIntegral_enorm_comp_add_sub_le_of_stronglyMeasurable
     _ = ρ * ((2 ^ (2 * n + 1) + 2 ^ (n + 1)) * η₂ * V) := by ring
     _ ≤ ρ * (4 ^ (n + 1) * η₂ * V) := by gcongr; exact two_pow_add_two_pow_le_four_pow n
 
-/-- **The translation estimate.** If `‖h‖ ≤ t`, the integral over a ball `B(c, r)` of the
-increment `‖f (x + h) - f x‖` is controlled by the VMO modulus of `f` at scale `2t`:
+/-- *The translation estimate.* If $`\|h\| \le t`, the integral over a ball $`B(c, r)` of the
+increment $`\|f (x + h) - f x\|` is controlled by the VMO modulus of {lean}`f` at scale $`2t`:
 
-`∫_{B(c, r)} ‖f (x + h) - f x‖ ≤ 4ⁿ⁺¹ η_f(2t) μ(B(c, r + 3t))`,
+$`\int_{B(c, r)} \|f (x + h) - f x\| \le 4^{n+1} \eta_f(2t) \mu(B(c, r + 3t))`,
 
-where `n` is the dimension of `E`. In particular, the translations of the functions of a family
-with a common VMO modulus are uniformly close to the functions in `L¹_loc`. -/
+where $`n` is the dimension of {lean}`E`. In particular, the translations of the functions of a
+family with a common VMO modulus are uniformly close to the functions in $`L^1_{\mathrm{loc}}`. -/
 theorem setLIntegral_enorm_comp_add_sub_le_mul_vmoModulus (hf : AEStronglyMeasurable f μ) {t : ℝ}
     (ht : 0 < t) {h : E} (hh : ‖h‖ ≤ t) (c : E) (r : ℝ) :
     ∫⁻ x in ball c r, ‖f (x + h) - f x‖ₑ ∂μ ≤
@@ -189,10 +196,11 @@ theorem setLIntegral_enorm_comp_add_sub_le_mul_vmoModulus (hf : AEStronglyMeasur
     _ = 4 ^ (finrank ℝ E + 1) * vmoModulus f μ (2 * t) * μ (ball c (r + 3 * t)) := by
         rw [vmoModulus_congr_ae hf.ae_eq_mk]
 
-/-! ### Total boundedness in `L¹(K)` -/
+/-! ### Total boundedness in $`L^1(K)` -/
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The cutoff `ballCutoff 0 R` is bounded by the indicator of `closedBall 0 (2 R + 1)`. -/
+/-- The cutoff {lean}`ballCutoff 0 R` is bounded by the indicator of
+{lean}`closedBall (0 : E) (2 * R + 1)`. -/
 private theorem nnNorm_ballCutoff_le_indicator {R : ℝ} (hR : 0 < R) (x : E) :
     ‖ballCutoff (0 : E) R x‖₊ ≤ (closedBall (0 : E) (2 * R + 1)).indicator (fun _ => 1) x := by
   by_cases hx : x ∈ closedBall (0 : E) (2 * R + 1)
@@ -203,9 +211,9 @@ private theorem nnNorm_ballCutoff_le_indicator {R : ℝ} (hR : 0 < R) (x : E) :
       ballCutoff_zero_eq_zero_of_two_mul_le_norm hR (by linarith), nnNorm_zero]
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The increment of the cut-off function `χ u`, `χ = ballCutoff 0 R` with `R ≥ 1`, under a
-translation by `h`, `‖h‖ < 1`, is bounded by the increment of `u` and by `‖h‖ ‖u‖`, on
-`ball 0 (2 R + 1)`, and vanishes off it. -/
+/-- The increment of the cut-off function $`\chi u`, {forward_lean}`χ = ballCutoff 0 R` with
+$`R \ge 1`, under a translation by {lean}`h`, $`\|h\| < 1`, is bounded by the increment of {lean}`u`
+and by $`\|h\| \|u\|`, on {lean}`ball (0 : E) (2 * R + 1)`, and vanishes off it. -/
 private theorem eNorm_ballCutoff_smul_comp_add_sub_le {R : ℝ} (hR : 1 ≤ R) (u : E → F) {h : E}
     (hh : ‖h‖ < 1) (x : E) :
     ‖ballCutoff 0 R (x + h) • u (x + h) - ballCutoff 0 R x • u x‖ₑ ≤
@@ -238,9 +246,11 @@ private theorem eNorm_ballCutoff_smul_comp_add_sub_le {R : ℝ} (hR : 1 ≤ R) (
     exact bot_le
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- The `L¹` norm of the increment of the cut-off function `χ u` under a translation by `h`,
-`‖h‖ < 1`, is bounded by the `L¹` norm of the increment of `u` on `ball 0 (2 R + 1)` and by `‖h‖`
-times the `L¹` norm of `u` on `closedBall 0 (2 R + 1)`. -/
+/-- The $`L^1` norm of the increment of the cut-off function $`\chi u` under a translation by
+{lean}`h`, $`\|h\| < 1`, is bounded by the $`L^1` norm of the increment of {lean}`u` on
+{lean}`ball (0 : E) (2 * R + 1)` and by $`\|h\|` times the $`L^1` norm of {lean}`u` on
+{lean}`closedBall (0 : E) (2 * R + 1)`.
+-/
 private theorem lintegral_enorm_ballCutoff_smul_comp_add_sub_le {R : ℝ} (hR : 1 ≤ R) {u : E → F}
     (hu : AEStronglyMeasurable u μ) {h : E} (hh : ‖h‖ < 1) :
     ∫⁻ x, ‖ballCutoff 0 R (x + h) • u (x + h) - ballCutoff 0 R x • u x‖ₑ ∂μ ≤
@@ -253,8 +263,9 @@ private theorem lintegral_enorm_ballCutoff_smul_comp_add_sub_le {R : ℝ} (hR : 
   rw [lintegral_add_left' hm, lintegral_const_mul' _ _ eNorm_ne_top,
     lintegral_indicator measurableSet_ball, lintegral_indicator measurableSet_closedBall]
 
-/-- The uniform translation estimate for the cut-off functions `χ u` of a family bounded in
-`L¹_loc` with a common VMO modulus: the hypothesis of the Fréchet--Kolmogorov criterion. -/
+/-- The uniform translation estimate for the cut-off functions $`\chi u` of a family bounded in
+$`L^1_{\mathrm{loc}}` with a common VMO modulus: the hypothesis of the Fréchet--Kolmogorov
+criterion. -/
 private theorem exists_eLpNorm_ballCutoff_smul_comp_add_sub_le {S : Set (E → F)}
     (hmeas : ∀ u ∈ S, AEStronglyMeasurable u μ)
     (hbdd : ∀ L, IsCompact L → ∃ M : ℝ≥0, ∀ u ∈ S, ∫⁻ x in L, ‖u x‖ₑ ∂μ ≤ M)
@@ -308,10 +319,11 @@ private theorem exists_eLpNorm_ballCutoff_smul_comp_add_sub_le {S : Set (E → F
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Total boundedness of families with a common VMO modulus.** Let `S` be a family of functions
-`E → F` which is bounded in `L¹_loc`, that is bounded in `L¹(L)` for every compact `L`, and whose
-VMO moduli are all bounded by a function `η` with `η(r) → 0` as `r → 0⁺`. Then for every compact
-`K` the restrictions to `K` of the members of `S` form a totally bounded subset of `L¹(K)`. -/
+/-- *Total boundedness of families with a common VMO modulus.* Let {lean}`S` be a family of
+functions $`E \to F` which is bounded in $`L^1_{\mathrm{loc}}`, that is bounded in $`L^1(L)` for
+every compact $`L`, and whose VMO moduli are all bounded by a function {lean}`η` with
+$`\eta(r) \to 0` as $`r \to 0^+`. Then for every compact {lean}`K` the restrictions to {lean}`K` of
+the members of {lean}`S` form a totally bounded subset of $`L^1(K)`. -/
 theorem totallyBounded_of_setLIntegral_le_of_vmoModulus_le {S : Set (E → F)}
     (hmeas : ∀ u ∈ S, AEStronglyMeasurable u μ)
     (hbdd : ∀ L, IsCompact L → ∃ M : ℝ≥0, ∀ u ∈ S, ∫⁻ x in L, ‖u x‖ₑ ∂μ ≤ M)
@@ -352,14 +364,15 @@ theorem totallyBounded_of_setLIntegral_le_of_vmoModulus_le {S : Set (E → F)}
       rw [ballCutoff_eq_one_of_mem_closedBall hR0 (closedBall_subset_closedBall
         (le_max_left R₀ 1) (hR₀ hx)), one_smul]) hT
 
-/-! ### Sequential compactness in `L¹_loc` -/
+/-! ### Sequential compactness in $`L^1_{\mathrm{loc}}` -/
 
-/-- **Sequential compactness of sequences with a common VMO modulus.** Let `u n` be a sequence of
-functions `E → F` which is bounded in `L¹_loc`, that is bounded in `L¹(K)` uniformly in `n` for
-every compact `K`, and whose VMO moduli are all bounded by a function `η` with `η(r) → 0` as
-`r → 0⁺`. Then a subsequence converges in `L¹_loc` to a locally integrable function `v`, that is
-`∫_K ‖u (φ j) - v‖ → 0` for every compact `K`, and the VMO modulus of `v` is again bounded by
-`η`. -/
+/-- *Sequential compactness of sequences with a common VMO modulus.* Let $`u_n` be a sequence of
+functions $`E \to F` which is bounded in $`L^1_{\mathrm{loc}}`, that is bounded in $`L^1(K)`
+uniformly in $`n` for every compact $`K`, and whose VMO moduli are all bounded by a function
+{lean}`η` with $`\eta(r) \to 0` as $`r \to 0^+`. Then a subsequence converges in
+$`L^1_{\mathrm{loc}}` to a locally integrable function $`v`, that is
+$`\int_K \|u(\varphi(j)) - v\| \to 0` for every compact $`K`, and the VMO modulus of $`v` is again
+bounded by {lean}`η`. -/
 theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_vmoModulus_le {u : ℕ → E → F}
     (hmeas : ∀ n, AEStronglyMeasurable (u n) μ)
     (hbdd : ∀ K, IsCompact K → ∃ M : ℝ≥0, ∀ n, ∫⁻ x in K, ‖u n x‖ₑ ∂μ ≤ M)
@@ -407,11 +420,11 @@ theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_vmoModulus_le {u : ℕ �
       (Or.inr ENNReal.ofNat_ne_top))
   exact ge_of_tendsto' hzero hball
 
-/-- **Uniformly bounded sequences with a common VMO modulus.** Let `u n` be a sequence of
-functions `E → F` with `‖u n x‖ ≤ Λ` almost everywhere, whose VMO moduli are all bounded by a
-function `η` with `η(r) → 0` as `r → 0⁺`. Then a subsequence converges in `L¹_loc` to a function
-`v` of vanishing mean oscillation with `‖v x‖ ≤ Λ` almost everywhere and VMO modulus bounded by
-`η`. -/
+/-- *Uniformly bounded sequences with a common VMO modulus.* Let $`u_n` be a sequence of functions
+$`E \to F` with $`\|u n x\| \le \Lambda` almost everywhere, whose VMO moduli are all bounded by a
+function {lean}`η` with $`\eta(r) \to 0` as $`r \to 0^+`. Then a subsequence converges in
+$`L^1_{\mathrm{loc}}` to a function $`v` of vanishing mean oscillation with $`\|v x\| \le \Lambda`
+almost everywhere and VMO modulus bounded by {lean}`η`. -/
 theorem exists_memVMO_and_subseq_tendsto_setLIntegral_enorm_sub_of_norm_le {u : ℕ → E → F}
     (hmeas : ∀ n, AEStronglyMeasurable (u n) μ) {Λ : ℝ} (hΛ : ∀ n, ∀ᵐ x ∂μ, ‖u n x‖ ≤ Λ)
     {η : ℝ → ℝ≥0∞} (hη : Tendsto η (𝓝[>] 0) (𝓝 0)) (huη : ∀ n r, vmoModulus (u n) μ r ≤ η r) :
@@ -435,11 +448,12 @@ theorem exists_memVMO_and_subseq_tendsto_setLIntegral_enorm_sub_of_norm_le {u : 
     ?_⟩, hvΛ, hvη, φ, hφ, hlim⟩
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hη (fun _ => bot_le) hvη
 
-/-- **Pointwise closed constraints pass to the limit.** Let `u n` be a sequence of functions
-`E → F` with `‖u n x‖ ≤ Λ` almost everywhere, whose VMO moduli are all bounded by a function `η`
-with `η(r) → 0` as `r → 0⁺`, and which satisfy `u n x ∈ S x` at every point `x`, for closed sets
-`S x`. Then a subsequence converges almost everywhere and in `L¹_loc` to a function `v` of
-vanishing mean oscillation, with VMO modulus bounded by `η` and `v x ∈ S x` at every point. -/
+/-- *Pointwise closed constraints pass to the limit.* Let $`u_n` be a sequence of functions
+$`E \to F` with $`\|u n x\| \le \Lambda` almost everywhere, whose VMO moduli are all bounded by a
+function {lean}`η` with $`\eta(r) \to 0` as $`r \to 0^+`, and which satisfy $`u n x \in S x` at
+every point $`x`, for closed sets $`S(x)`. Then a subsequence converges almost everywhere and in
+$`L^1_{\mathrm{loc}}` to a function $`v` of vanishing mean oscillation, with VMO modulus bounded by
+{lean}`η` and $`v x \in S x` at every point. -/
 theorem exists_memVMO_and_forall_mem_and_subseq_tendsto_ae {u : ℕ → E → F}
     (hmeas : ∀ n, AEStronglyMeasurable (u n) μ) {Λ : ℝ} (hΛ : ∀ n, ∀ᵐ x ∂μ, ‖u n x‖ ≤ Λ)
     {η : ℝ → ℝ≥0∞} (hη : Tendsto η (𝓝[>] 0) (𝓝 0)) (huη : ∀ n r, vmoModulus (u n) μ r ≤ η r)

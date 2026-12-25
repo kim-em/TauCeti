@@ -11,48 +11,53 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.LocallyNull
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue points along moving open balls
 
-Mathlib's `IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub` is the Lebesgue differentiation
-theorem along moving closed balls: for a uniformly locally doubling measure and a locally
-integrable `f`, at almost every `x` the mean oscillation `⨍_{closedBall (c i) (r i)} ‖f - f x‖`
-tends to zero whenever `r i → 0⁺` and `x ∈ closedBall (c i) (K * r i)`, for a fixed `K`. This file
-proves the same for moving open balls `B(c i, r i)` and an additive Haar measure on a
-finite-dimensional real normed space.
+Mathlib's {name}`IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub` is the Lebesgue
+differentiation theorem along moving closed balls: for a uniformly locally doubling measure and a
+locally integrable $`f`, at almost every $`x` the mean oscillation the mean of $`\|f - f(x)\|` over
+$`\operatorname{closedBall}(c(i), r(i))` tends to zero whenever $`r i \to 0^+` and
+$`x \in \operatorname{closedBall}(c(i), K \cdot r(i))`, for a fixed $`K`. This file proves the same
+for moving open balls $`B(c(i), r(i))` and an additive Haar measure on a finite-dimensional real
+normed space.
 
-* **Almost every point.** Spheres are null for an additive Haar measure, so the averages over the
+* *Almost every point.* Spheres are null for an additive Haar measure, so the averages over the
   open and the closed ball of the same positive radius agree, and Mathlib's closed-ball theorem
   applies.
-* **A prescribed Lebesgue point.** Suppose `f` is integrable near `x` and the mean oscillation
-  `⨍_{B(x, r)} ‖f - v‖` over the centred open balls tends to zero for a given value `v`. If
-  `dist (c i) x ≤ K r i`, then `B(c i, r i) ⊆ B(x, κ r i)` with `κ = 1 + max K 0`, a ball of
-  `κⁿ` times the measure in dimension `n`. So the mean oscillation of `f` about `v` over
-  `B(c i, r i)` is at most `κⁿ` times that over `B(x, κ r i)`. It therefore tends to zero, and the
-  averages of `f` over the moving balls tend to `v`. This holds at the given point `x`, not only
-  almost everywhere.
+* *A prescribed Lebesgue point.* Suppose $`f` is integrable near $`x` and the mean oscillation
+  $`⨍_{B(x, r)} \|f - v\|` over the centred open balls tends to zero for a given value $`v`. If
+  $`\operatorname{dist}(c(i), x) \le K r(i)`, then $`B(c i, r i) \subseteq B(x, \kappa r i)` with
+  $`\kappa = 1 + \max K 0`, a ball of $`\kappa^n` times the measure in dimension $`n`. So the mean
+  oscillation of $`f` about $`v` over $`B(c(i), r(i))` is at most $`\kappa^n` times that over
+  $`B(x, \kappa r i)`. It therefore tends to zero, and the averages of $`f` over the moving balls
+  tend to $`v`. This holds at the given point $`x`, not only almost everywhere.
 
 Approximate identities and the uncentred maximal function average over such balls: an open ball
-of radius `r` containing `x` has its centre within `r` of `x`, which is the case `K = 1`.
+of radius $`r` containing $`x` has its centre within $`r` of $`x`, which is the case $`K = 1`.
 
 ## Main results
 
-* `TauCeti.tendsto_average_ball_norm_sub_of_tendsto_average_norm_sub`: at a prescribed Lebesgue
-  value `v` for centred open balls, the mean oscillation about `v` tends to zero along moving
-  open balls.
-* `TauCeti.tendsto_average_ball_of_tendsto_average_norm_sub`: the averages along these balls tend
-  to `v`.
-* `MeasureTheory.Measure.ae_tendsto_average_ball_norm_sub`,
-  `MeasureTheory.Measure.ae_tendsto_average_ball`: almost every point is a Lebesgue point of a
-  locally integrable function along moving open balls.
-* `MeasureTheory.Measure.ae_tendsto_average_ball_of_locallyIntegrableOn`: almost every point of an
-  open set is a Lebesgue point, along centred open balls, of a function locally integrable there.
+* {forward}`TauCeti.tendsto_average_ball_norm_sub_of_tendsto_average_norm_sub`: at a prescribed
+  Lebesgue value $`v` for centred open balls, the mean oscillation about $`v` tends to zero along
+  moving open balls.
+* {forward}`TauCeti.tendsto_average_ball_of_tendsto_average_norm_sub`: the averages along these
+  balls tend to $`v`.
+* {forward}`MeasureTheory.Measure.ae_tendsto_average_ball_norm_sub`,
+  {forward}`MeasureTheory.Measure.ae_tendsto_average_ball`: almost every point is a Lebesgue point
+  of a locally integrable function along moving open balls.
+* {forward}`MeasureTheory.Measure.ae_tendsto_average_ball_of_locallyIntegrableOn`: almost every
+  point of an open set is a Lebesgue point, along centred open balls, of a function locally
+  integrable there.
 
 ## References
 
-* E. Stein, *Harmonic Analysis*, Chapter I.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* E. Stein, _Harmonic Analysis_, Chapter I.
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 2.3.
 -/
 
@@ -68,9 +73,10 @@ section PseudoMetricSpace
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X}
   [NormedAddCommGroup F] {f : X → F} {x : X}
 
-/-- Along radii `r i → 0⁺` and centres with `x ∈ closedBall (c i) (K * r i)`, eventually the
-radius is positive, `B(c i, r i) ⊆ B(x, κ r i)` for `κ = 1 + max K 0`, and `f` is integrable on
-`B(x, κ r i)`. -/
+/-- Along radii $`r i \to 0^+` and centres with
+$`x \in \operatorname{closedBall}(c(i), K \cdot r(i))`, eventually the radius is positive,
+$`B(c i, r i) \subseteq B(x, \kappa r i)` for $`\kappa = 1 + \max K 0`, and {lean}`f` is integrable
+on $`B(x, \kappa r i)`. -/
 private theorem eventually_ball_subset_ball_of_mem_closedBall {ι : Type*} {l : Filter ι}
     {c : ι → X} {r : ι → ℝ} {K : ℝ} (hr : Tendsto r l (𝓝[>] 0))
     (hc : ∀ᶠ i in l, x ∈ closedBall (c i) (K * r i)) (hf : IntegrableAtFilter f (𝓝 x) μ) :
@@ -93,10 +99,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F]
   {f : E → F} {x : E} {v : F} {ι : Type*} {l : Filter ι} {c : ι → E} {r : ι → ℝ} {K : ℝ}
 
-/-- **Lebesgue points along moving open balls.** Let `μ` be an additive Haar measure and `f`
-integrable near `x`, and suppose the mean oscillation `⨍_{B(x, r)} ‖f - v‖` tends to zero as
-`r → 0⁺`. Then the mean oscillation of `f` about `v` over the balls `B(c i, r i)` tends to zero
-whenever the radii `r i` tend to `0⁺` and `x ∈ closedBall (c i) (K * r i)` eventually. -/
+/-- *Lebesgue points along moving open balls.* Let {lean}`μ` be an additive Haar measure and
+{lean}`f` integrable near {lean}`x`, and suppose the mean oscillation the mean of $`\|f - v\|` over
+$`B(x, r)` tends to zero as $`r \to 0^+`. Then the mean oscillation of {lean}`f` about {lean}`v`
+over the balls $`B(c(i), r(i))` tends to zero whenever the radii $`r(i)` tend to $`0^+` and
+$`x \in \operatorname{closedBall}(c(i), K \cdot r(i))` eventually. -/
 theorem tendsto_average_ball_norm_sub_of_tendsto_average_norm_sub (hr : Tendsto r l (𝓝[>] 0))
     (hc : ∀ᶠ i in l, x ∈ closedBall (c i) (K * r i)) (hf : IntegrableAtFilter f (𝓝 x) μ)
     (hx : Tendsto (fun r => ⨍ y in ball x r, ‖f y - v‖ ∂μ) (𝓝[>] 0) (𝓝 0)) :
@@ -115,10 +122,11 @@ theorem tendsto_average_ball_norm_sub_of_tendsto_average_norm_sub (hr : Tendsto 
     (hfi.sub (integrableOn_const measure_ball_lt_top.ne)).norm
   rwa [mul_div_cancel_right₀ _ hri.ne'] at h
 
-/-- **Averages along moving open balls tend to the Lebesgue value.** Let `μ` be an additive Haar
-measure and `f` integrable near `x`, and suppose the mean oscillation `⨍_{B(x, r)} ‖f - v‖` tends
-to zero as `r → 0⁺`. Then the averages of `f` over the balls `B(c i, r i)` tend to `v` whenever the
-radii `r i` tend to `0⁺` and `x ∈ closedBall (c i) (K * r i)` eventually. -/
+/-- *Averages along moving open balls tend to the Lebesgue value.* Let {lean}`μ` be an additive Haar
+measure and {lean}`f` integrable near {lean}`x`, and suppose the mean oscillation the mean of
+$`\|f - v\|` over $`B(x, r)` tends to zero as $`r \to 0^+`. Then the averages of {lean}`f` over the
+balls $`B(c(i), r(i))` tend to {lean}`v` whenever the radii $`r(i)` tend to $`0^+` and
+$`x \in \operatorname{closedBall}(c(i), K \cdot r(i))` eventually. -/
 theorem tendsto_average_ball_of_tendsto_average_norm_sub [NormedSpace ℝ F] [CompleteSpace F]
     (hr : Tendsto r l (𝓝[>] 0)) (hc : ∀ᶠ i in l, x ∈ closedBall (c i) (K * r i))
     (hf : IntegrableAtFilter f (𝓝 x) μ)
@@ -143,11 +151,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] [NormedAddCommGroup F]
   {f : E → F}
 
-/-- **Lebesgue differentiation theorem along moving open balls.** For an additive Haar measure
-and a locally integrable `f`, almost every point `x` has the following property. Whenever radii
-`r i` tend to `0⁺` and `x ∈ closedBall (c i) (K * r i)` eventually, the mean oscillation
-`⨍_{B(c i, r i)} ‖f - f x‖` tends to zero. This is the open-ball form of
-`IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub`. -/
+/-- *Lebesgue differentiation theorem along moving open balls.* For an additive Haar measure and a
+locally integrable {lean}`f`, almost every point $`x` has the following property. Whenever radii
+$`r(i)` tend to $`0^+` and $`x \in \operatorname{closedBall}(c(i), K \cdot r(i))` eventually, the
+mean oscillation the mean of $`\|f - f(x)\|` over $`B(c(i), r(i))` tends to zero. This is the
+open-ball form of {name}`IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub`. -/
 theorem ae_tendsto_average_ball_norm_sub (hf : LocallyIntegrable f μ) (K : ℝ) :
     ∀ᵐ x ∂μ, ∀ {ι : Type*} {l : Filter ι} (c : ι → E) (r : ι → ℝ) (_ : Tendsto r l (𝓝[>] 0))
       (_ : ∀ᶠ i in l, x ∈ closedBall (c i) (K * r i)),
@@ -158,11 +166,11 @@ theorem ae_tendsto_average_ball_norm_sub (hf : LocallyIntegrable f μ) (K : ℝ)
   refine (hx c r hr hc).congr' ((hr.eventually self_mem_nhdsWithin).mono fun i hi => ?_)
   rw [μ.restrict_closedBall_eq_restrict_ball_of_ne_zero (c i) (ne_of_gt hi)]
 
-/-- **Lebesgue differentiation theorem along moving open balls**, for the averages. For an
-additive Haar measure and a locally integrable `f`, almost every point `x` has the following
-property. Whenever radii `r i` tend to `0⁺` and `x ∈ closedBall (c i) (K * r i)` eventually, the
-averages `⨍_{B(c i, r i)} f` tend to `f x`. This is the open-ball form of
-`IsUnifLocDoublingMeasure.ae_tendsto_average`. -/
+/-- *Lebesgue differentiation theorem along moving open balls*, for the averages. For an additive
+Haar measure and a locally integrable {lean}`f`, almost every point $`x` has the following property.
+Whenever radii $`r(i)` tend to $`0^+` and $`x \in \operatorname{closedBall}(c(i), K \cdot r(i))`
+eventually, the averages the means of $`f` over $`B(c(i), r(i))` tend to $`f(x)`. This is the
+open-ball form of {name}`IsUnifLocDoublingMeasure.ae_tendsto_average`. -/
 theorem ae_tendsto_average_ball [NormedSpace ℝ F] [CompleteSpace F] (hf : LocallyIntegrable f μ)
     (K : ℝ) :
     ∀ᵐ x ∂μ, ∀ {ι : Type*} {l : Filter ι} (c : ι → E) (r : ι → ℝ) (_ : Tendsto r l (𝓝[>] 0))
@@ -173,9 +181,9 @@ theorem ae_tendsto_average_ball [NormedSpace ℝ F] [CompleteSpace F] (hf : Loca
   exact TauCeti.tendsto_average_ball_of_tendsto_average_norm_sub hr hc (hf x)
     (hx (fun _ => x) id tendsto_id (.of_forall fun _ => by simp))
 
-/-- **Lebesgue differentiation theorem on an open set.** For an additive Haar measure and a
-function `f` locally integrable on an open set `U`, at almost every `x ∈ U` the averages of `f`
-over the balls `B(x, r)` tend to `f x` as `r → 0⁺`. -/
+/-- *Lebesgue differentiation theorem on an open set.* For an additive Haar measure and a function
+{lean}`f` locally integrable on an open set {lean}`U`, at almost every $`x \in U` the averages of
+{lean}`f` over the balls $`B(x, r)` tend to $`f(x)` as $`r \to 0^+`. -/
 theorem ae_tendsto_average_ball_of_locallyIntegrableOn [NormedSpace ℝ F] [CompleteSpace F]
     {U : Set E} (hU : IsOpen U) (hf : LocallyIntegrableOn f U μ) :
     ∀ᵐ x ∂μ, x ∈ U → Tendsto (fun r => ⨍ y in ball x r, f y ∂μ) (𝓝[>] 0) (𝓝 (f x)) := by

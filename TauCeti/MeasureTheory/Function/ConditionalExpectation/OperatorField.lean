@@ -13,64 +13,68 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 import TauCeti.MeasureTheory.Integral.Bochner.OperatorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling operator fields through conditional expectations
 
-Let `m ≤ m0` be a sub-σ-algebra and `v : α → E →L[ℝ] F` an operator field that is only
-*strongly* `m`-measurable: for each fixed vector `x`, the orbit `ω ↦ v ω x` is strongly
-`m`-measurable. The operator-valued map `v` itself need not be strongly measurable for the operator
-norm, and no bound on `‖v ω‖` is assumed. Such fields are the coefficients of martingale transforms
-with operator-valued predictable multipliers.
+Let $`m \le m_0` be a sub-σ-algebra and $`v` mapping $`\alpha` to continuous $`\mathbb{R}`-linear
+maps from $`E` to $`F` an operator field that is only _strongly_ $`m`-measurable: for each fixed
+vector $`x`, the orbit $`\omega \mapsto v \omega x` is strongly $`m`-measurable. The operator-valued
+map $`v` itself need not be strongly measurable for the operator norm, and no bound on
+$`\|v \omega\|` is assumed. Such fields are the coefficients of martingale transforms with
+operator-valued predictable multipliers.
 
 The main result is the pull-out property for relative conditional expectations
-(`TauCeti.IsRelativeCondExp.clm_apply_of_forall`): if `g` is a relative conditional expectation of
-a σ-integrable `f`, then `ω ↦ v ω (g ω)` is a relative conditional expectation of
-`ω ↦ v ω (f ω)`. The trimmed measure need not be σ-finite. For Mathlib's conditional expectation
-this gives `μ[v f | m] = v μ[f | m]` almost everywhere whenever `f` and `v f` are integrable
-(`TauCeti.condExp_clm_apply_of_forall`).
+({forward}`TauCeti.IsRelativeCondExp.clm_apply_of_forall`): if $`g` is a relative conditional
+expectation of a σ-integrable $`f`, then $`\omega \mapsto v(\omega)(g(\omega))` is a relative
+conditional expectation of $`\omega \mapsto v(\omega)(f(\omega))`. The trimmed measure need not be
+σ-finite. For Mathlib's conditional expectation this gives $`\mu[v f | m] = v \mu[f | m]` almost
+everywhere whenever $`f` and $`v f` are integrable ({forward}`TauCeti.condExp_clm_apply_of_forall`).
 
-For a continuous bilinear map `B` and an almost everywhere strongly `m`-measurable factor `a`, the
-field `ω ↦ B (a ω)` has strongly `m`-measurable orbits, so `x ↦ B (a x) (g x)` is a relative
-conditional expectation of `x ↦ B (a x) (f x)`
-(`TauCeti.IsRelativeCondExp.bilin_of_aestronglyMeasurable_left`). Consequently, on an
-`m`-measurable set on which both mixed pairings `B f v` and `B u k` of two σ-integrable functions
-and their relative conditional expectations are integrable, the twice-conditioned pairing `B u v`
-is integrable and all three pairings have the same integral
-(`TauCeti.IsRelativeCondExp.setIntegral_bilin_eq`). For Hilbert-valued `f`, the integral of the
-pairing of the error `f - g` with any `m`-measurable function vanishes; when the pairing is
+For a continuous bilinear map $`B` and an almost everywhere strongly $`m`-measurable factor $`a`,
+the field $`\omega \mapsto B(a(\omega))` has strongly $`m`-measurable orbits, so
+$`x \mapsto B(a(x))(g(x))` is a relative conditional expectation of $`x \mapsto B(a(x))(f(x))`
+({forward}`TauCeti.IsRelativeCondExp.bilin_of_aestronglyMeasurable_left`). Consequently, on an
+$`m`-measurable set on which both mixed pairings $`B(f, v)` and $`B(u, k)` of two σ-integrable
+functions and their relative conditional expectations are integrable, the twice-conditioned pairing
+$`B(u, v)` is integrable and all three pairings have the same integral
+({forward}`TauCeti.IsRelativeCondExp.setIntegral_bilin_eq`). For Hilbert-valued $`f`, the integral
+of the pairing of the error $`f - g` with any $`m`-measurable function vanishes; when the pairing is
 integrable, this is the orthogonality of the error to that function
-(`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero`).
+({forward}`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero`).
 
 An operator field that is only strongly measurable admits no approximation by simple
-`m`-measurable fields, so the proof approximates the vector instead, in three steps.
+$`m`-measurable fields, so the proof approximates the vector instead, in three steps.
 
 * For an integrable input and an operator field bounded almost everywhere, Mathlib's conditional
   expectation commutes with the field. For indicators of constants this is the scalar pull-out
-  property, and the identity passes to all integrable inputs by additivity and `L¹` continuity.
+  property, and the identity passes to all integrable inputs by additivity and $`L^1` continuity.
 * The bound is needed only on a closed separable subspace containing the values of the inputs,
-  which is a Banach space in its own right. On the `m`-measurable sets where the field is bounded
+  which is a Banach space in its own right. On the $`m`-measurable sets where the field is bounded
   on a countable dense subset of that subspace, it is bounded on the whole subspace.
 * On such a set, the identity of set integrals is transported to the finite measure with density
-  `‖f‖ + ‖g‖`, on which conditional expectations exist although `μ.trim hm` may fail to be
-  σ-finite.
+  $`\|f\| + \|g\|`, on which conditional expectations exist although the restriction of $`\mu` to
+  $`m` ({name}`MeasureTheory.Measure.trim`) may fail to be σ-finite.
 
 ## Main results
 
-* `TauCeti.IsRelativeCondExp.clm_apply_of_forall`: a strongly `m`-measurable operator field passes
-  through relative conditional expectations.
-* `TauCeti.condExp_clm_apply_of_forall`: the same for Mathlib's conditional expectation.
-* `TauCeti.IsRelativeCondExp.bilin_of_aestronglyMeasurable_left`,
-  `TauCeti.IsRelativeCondExp.bilin_of_aestronglyMeasurable_right`: pulling an `m`-measurable
-  factor out of a bilinear map.
-* `TauCeti.IsRelativeCondExp.setIntegral_bilin_eq`: the two mixed pairings and the twice-conditioned
-  pairing have equal integrals.
-* `TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero`: the conditioning error is orthogonal
-  to `m`-measurable functions whenever the pairing is integrable.
+* {forward}`TauCeti.IsRelativeCondExp.clm_apply_of_forall`: a strongly $`m`-measurable operator
+  field passes through relative conditional expectations.
+* {forward}`TauCeti.condExp_clm_apply_of_forall`: the same for Mathlib's conditional expectation.
+* {forward}`TauCeti.IsRelativeCondExp.bilin_of_aestronglyMeasurable_left`,
+  {forward}`TauCeti.IsRelativeCondExp.bilin_of_aestronglyMeasurable_right`: pulling an
+  $`m`-measurable factor out of a bilinear map.
+* {forward}`TauCeti.IsRelativeCondExp.setIntegral_bilin_eq`: the two mixed pairings and the
+  twice-conditioned pairing have equal integrals.
+* {forward}`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero`: the conditioning error is
+  orthogonal to $`m`-measurable functions whenever the pairing is integrable.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.6 (conditional expectations on general measure spaces) and §3.5 (martingale
   transforms with operator-valued multipliers).
 -/
@@ -89,8 +93,9 @@ section Bounded
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- The `L¹` seminorm of the defect `μ[v f | m] - v μ[f | m]` changes by at most `2 K ‖f - u‖₁`
-when the integrable input `f` is replaced by an integrable input `u`. -/
+/-- The $`L^1` seminorm of the defect $`\mu[v f | m] - v \mu[f | m]` changes by at most
+$`2 K \|f - u\|_1` when the integrable input {lean}`f` is replaced by an integrable input {lean}`u`.
+-/
 private theorem eLpNorm_condExp_clm_apply_sub_le (hm : m ≤ m0)
     {v : α → E →L[ℝ] F} (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x) {K : ℝ}
     (hK : ∀ᵐ ω ∂μ, ‖v ω‖ ≤ K) {f u : α → E} (hf : Integrable f μ) (hu : Integrable u μ) :
@@ -132,8 +137,8 @@ private theorem eLpNorm_condExp_clm_apply_sub_le (hm : m ≤ m0)
   gcongr
   exact (eLpNorm_sub_le le_rfl).trans (add_le_add ha hb)
 
-/-- For an almost everywhere bounded field, the integrable classes `f` with
-`μ[v f | m] = v μ[f | m]` almost everywhere form a closed subset of `L¹`. -/
+/-- For an almost everywhere bounded field, the integrable classes $`f` with
+$`\mu[v f | m] = v \mu[f | m]` almost everywhere form a closed subset of $`L^1`. -/
 private theorem isClosed_setOf_condExp_clm_apply_ae_eq (hm : m ≤ m0)
     {v : α → E →L[ℝ] F} (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x) {K : ℝ}
     (hK : ∀ᵐ ω ∂μ, ‖v ω‖ ≤ K) :
@@ -154,9 +159,9 @@ private theorem isClosed_setOf_condExp_clm_apply_ae_eq (hm : m ≤ m0)
     rwa [eLpNorm_congr_ae hun, eLpNorm_zero, zero_add] at h
   exact ((eLpNorm_eq_zero_iff one_ne_zero).1 hzero).mono fun ω hω ↦ sub_eq_zero.1 hω
 
-/-- **Pull-out property for bounded operator fields.** For an integrable `f` and an orbitwise
-strongly `m`-measurable operator field `v` bounded almost everywhere, `μ[v f | m] = v μ[f | m]`
-almost everywhere. -/
+/-- *Pull-out property for bounded operator fields.* For an integrable {lean}`f` and an orbitwise
+strongly {lean}`m`-measurable operator field {lean}`v` bounded almost everywhere,
+$`\mu[v f | m] = v \mu[f | m]` almost everywhere. -/
 private theorem condExp_clm_apply_of_norm_le (hm : m ≤ m0)
     {v : α → E →L[ℝ] F} (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x) {K : ℝ}
     (hK : ∀ᵐ ω ∂μ, ‖v ω‖ ≤ K) {f : α → E} (hf : Integrable f μ) :
@@ -200,9 +205,10 @@ private theorem condExp_clm_apply_of_norm_le (hm : m ≤ m0)
       condExp_congr_ae (m := m) hfg, hPf] with ω h₁ h₂ h₃
     rw [← h₁, h₃, h₂]
 
-/-- **Pull-out property on a subspace.** For a σ-finite trimmed measure, let `f` be integrable
-with values almost everywhere in a complete subspace `E₀`, and let the operator field `v` be bounded
-by `K` on `E₀` almost everywhere. Then `∫ v μ[f | m] = ∫ v f`. -/
+/-- *Pull-out property on a subspace.* For a σ-finite trimmed measure, let {lean}`f` be integrable
+with values almost everywhere in a complete subspace {lean}`E₀`, and let the operator field
+{lean}`v` be bounded by {lean}`K` on {lean}`E₀` almost everywhere. Then
+$`\int v \mu[f | m] = \int v f`. -/
 private theorem integral_clm_apply_condExp_of_ae_mem (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {v : α → E →L[ℝ] F} (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x)
     (E₀ : Submodule ℝ E) [CompleteSpace E₀] {K : ℝ≥0}
@@ -230,10 +236,10 @@ private theorem integral_clm_apply_condExp_of_ae_mem (hm : m ≤ m0) [SigmaFinit
     _ = ∫ ω, V ω (f₀ ω) ∂μ := integral_condExp hm
     _ = ∫ ω, v ω (f ω) ∂μ := integral_congr_ae (hf₀.mono fun ω h ↦ by simp [V, h])
 
-/-- **Change of measure.** Let `f` and `g` be integrable with values almost everywhere in a complete
-subspace `E₀`, on which the field `v` is bounded almost everywhere, and suppose `f` and `g` have the
-same integral over every `m`-measurable set. Then `∫ v f = ∫ v g`, without σ-finiteness of
-`μ.trim hm`. -/
+/-- *Change of measure.* Let {lean}`f` and {lean}`g` be integrable with values almost everywhere in
+a complete subspace {lean}`E₀`, on which the field {lean}`v` is bounded almost everywhere, and
+suppose {lean}`f` and {lean}`g` have the same integral over every {lean}`m`-measurable set. Then
+$`\int v f = \int v g`, without σ-finiteness of {lean}`μ.trim hm`. -/
 private theorem integral_clm_apply_eq_of_forall_setIntegral_eq (hm : m ≤ m0)
     {v : α → E →L[ℝ] F} (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x)
     (E₀ : Submodule ℝ E) [CompleteSpace E₀] {K : ℝ≥0}
@@ -292,11 +298,12 @@ end Bounded
 
 variable [CompleteSpace E] {hm : m ≤ m0} {f g : α → E}
 
-/-- **Pull-out property for operator fields.** Let `f` be σ-integrable with respect to `m` and let
-`g` be a relative conditional expectation of `f`. For an operator field `v` whose orbits
-`ω ↦ v ω x` are strongly `m`-measurable, `ω ↦ v ω (g ω)` is a relative conditional expectation of
-`ω ↦ v ω (f ω)`. The field need not be strongly measurable for the operator norm, no bound on
-`‖v ω‖` is assumed, and `μ.trim hm` need not be σ-finite. -/
+/-- *Pull-out property for operator fields.* Let {lean}`f` be σ-integrable with respect to {lean}`m`
+and let {lean}`g` be a relative conditional expectation of {lean}`f`. For an operator field
+{lean}`v` whose orbits $`\omega \mapsto v \omega x` are strongly {lean}`m`-measurable,
+$`\omega \mapsto v(\omega)(g(\omega))` is a relative conditional expectation of
+$`\omega \mapsto v(\omega)(f(\omega))`. The field need not be strongly measurable for the operator
+norm, no bound on $`\|v \omega\|` is assumed, and {lean}`μ.trim hm` need not be σ-finite. -/
 theorem IsRelativeCondExp.clm_apply_of_forall (h : IsRelativeCondExp hm μ f g)
     (hf : SigmaIntegrable m f μ) {v : α → E →L[ℝ] F}
     (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x) :
@@ -351,10 +358,12 @@ theorem IsRelativeCondExp.clm_apply_of_forall (h : IsRelativeCondExp hm μ f g)
     exact h.setIntegral_eq (ht.inter hs) (hfs.mono_set inter_subset_right)
       (hgs.mono_set inter_subset_right)
 
-/-- **Pull-out property for operator fields.** For an operator field `v` whose orbits
-`ω ↦ v ω x` are strongly `m`-measurable, and integrable `f` and `ω ↦ v ω (f ω)`, the conditional
-expectation of `ω ↦ v ω (f ω)` is `ω ↦ v ω (μ[f | m] ω)` almost everywhere. The field need not be
-strongly measurable for the operator norm, and no bound on `‖v ω‖` is assumed. -/
+/-- *Pull-out property for operator fields.* For an operator field {lean}`v` whose orbits
+$`\omega \mapsto v \omega x` are strongly {lean}`m`-measurable, and integrable {lean}`f` and
+$`\omega \mapsto v(\omega)(f(\omega))`, the conditional expectation of
+$`\omega \mapsto v(\omega)(f(\omega))` is $`\omega \mapsto v \omega (\mu[f | m] \omega)` almost
+everywhere. The field need not be strongly measurable for the operator norm, and no bound on
+$`\|v \omega\|` is assumed. -/
 theorem condExp_clm_apply_of_forall [CompleteSpace F] {v : α → E →L[ℝ] F}
     (hv : ∀ x, StronglyMeasurable[m] fun ω ↦ v ω x) (hf : Integrable f μ)
     (hvf : Integrable (fun ω ↦ v ω (f ω)) μ) :
@@ -376,11 +385,11 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {a : α → F}
 
 namespace IsRelativeCondExp
 
-/-- **Pull-out property.** Let `f` be σ-integrable with respect to `m` and let `g` be a relative
-conditional expectation of `f`. For a continuous bilinear map `B` and an almost everywhere strongly
-`m`-measurable `a`, the function `x ↦ B (a x) (g x)` is a relative conditional expectation of
-`x ↦ B (a x) (f x)`. Neither `a` nor `f` needs to be integrable or bounded, and `μ.trim hm` need
-not be σ-finite. -/
+/-- *Pull-out property.* Let {lean}`f` be σ-integrable with respect to {lean}`m` and let {lean}`g`
+be a relative conditional expectation of {lean}`f`. For a continuous bilinear map {lean}`B` and an
+almost everywhere strongly {lean}`m`-measurable {lean}`a`, the function $`x \mapsto B(a(x))(g(x))`
+is a relative conditional expectation of $`x \mapsto B(a(x))(f(x))`. Neither {lean}`a` nor {lean}`f`
+needs to be integrable or bounded, and {lean}`μ.trim hm` need not be σ-finite. -/
 theorem bilin_of_aestronglyMeasurable_left (h : IsRelativeCondExp hm μ f g)
     (B : F →L[ℝ] E →L[ℝ] G) (ha : AEStronglyMeasurable[m] a μ) (hf : SigmaIntegrable m f μ) :
     IsRelativeCondExp hm μ (fun x ↦ B (a x) (f x)) (fun x ↦ B (a x) (g x)) := by
@@ -394,21 +403,22 @@ theorem bilin_of_aestronglyMeasurable_left (h : IsRelativeCondExp hm μ f g)
   exact Continuous.comp_stronglyMeasurable (g := fun z ↦ B z y) (by fun_prop)
     ha.stronglyMeasurable_mk
 
-/-- **Pull-out property.** Let `f` be σ-integrable with respect to `m` and let `g` be a relative
-conditional expectation of `f`. For a continuous bilinear map `B` and an almost everywhere strongly
-`m`-measurable `a`, the function `x ↦ B (g x) (a x)` is a relative conditional expectation of
-`x ↦ B (f x) (a x)`. -/
+/-- *Pull-out property.* Let {lean}`f` be σ-integrable with respect to {lean}`m` and let {lean}`g`
+be a relative conditional expectation of {lean}`f`. For a continuous bilinear map {lean}`B` and an
+almost everywhere strongly {lean}`m`-measurable {lean}`a`, the function
+{lean}`fun x ↦ B (g x) (a x)` is a relative conditional expectation of
+{lean}`fun x ↦ B (f x) (a x)`. -/
 theorem bilin_of_aestronglyMeasurable_right (h : IsRelativeCondExp hm μ f g)
     (B : E →L[ℝ] F →L[ℝ] G) (ha : AEStronglyMeasurable[m] a μ) (hf : SigmaIntegrable m f μ) :
     IsRelativeCondExp hm μ (fun x ↦ B (f x) (a x)) (fun x ↦ B (g x) (a x)) := by
   simpa only [ContinuousLinearMap.flip_apply] using
     h.bilin_of_aestronglyMeasurable_left B.flip ha hf
 
-/-- **Conditioning either factor of a pairing.** Let `u` and `v` be relative conditional
-expectations of `f` and `k`, both σ-integrable with respect to `m`, and let `B` be a continuous
-bilinear map. On an `m`-measurable set `s` on which both mixed pairings `B f v` and `B u k` are
-integrable, the twice-conditioned pairing `B u v` is integrable, and the integrals of both mixed
-pairings are equal to its integral. -/
+/-- *Conditioning either factor of a pairing.* Let {lean}`u` and {lean}`v` be relative conditional
+expectations of {lean}`f` and {lean}`k`, both σ-integrable with respect to {lean}`m`, and let
+{lean}`B` be a continuous bilinear map. On an {lean}`m`-measurable set {lean}`s` on which both mixed
+pairings $`B(f, v)` and $`B(u, k)` are integrable, the twice-conditioned pairing $`B(u, v)` is
+integrable, and the integrals of both mixed pairings are equal to its integral. -/
 theorem setIntegral_bilin_eq [CompleteSpace F] (B : E →L[ℝ] F →L[ℝ] G)
     {u : α → E} {k v : α → F} (hu : IsRelativeCondExp hm μ f u) (hv : IsRelativeCondExp hm μ k v)
     (hf : SigmaIntegrable m f μ) (hk : SigmaIntegrable m k μ) {s : Set α}
@@ -443,12 +453,13 @@ open scoped InnerProductSpace
 
 variable {𝕜 : Type*} [RCLike 𝕜] [InnerProductSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E] {a : α → E}
 
-/-- **Orthogonality of the conditioning error.** Let `g` be a relative conditional expectation of
-a σ-integrable Hilbert-valued function `f` with respect to `m`, and let `a` be almost everywhere
-strongly `m`-measurable. Then the integral of the pairing `x ↦ ⟪a x, f x - g x⟫` vanishes. When
-this pairing is integrable, for instance when `a` and `f - g` are square integrable, this says that
-`f - g` is orthogonal to `a`; otherwise the integral is `0` by the convention for non-integrable
-functions, and the statement carries no information. -/
+/-- *Orthogonality of the conditioning error.* Let {lean}`g` be a relative conditional expectation
+of a σ-integrable Hilbert-valued function {lean}`f` with respect to {lean}`m`, and let {lean}`a` be
+almost everywhere strongly {lean}`m`-measurable. Then the integral of the pairing
+{lean}`fun x ↦ ⟪a x, f x - g x⟫_𝕜` vanishes. When this pairing is integrable, for instance when
+{lean}`a` and $`f - g` are square integrable, this says that $`f - g` is orthogonal to {lean}`a`;
+otherwise the integral is $`0` by the convention for non-integrable functions, and the statement
+carries no information. -/
 theorem IsRelativeCondExp.integral_inner_sub_eq_zero (h : IsRelativeCondExp hm μ f g)
     (hf : SigmaIntegrable m f μ) (ha : AEStronglyMeasurable[m] a μ) :
     ∫ x, ⟪a x, f x - g x⟫_𝕜 ∂μ = 0 := by

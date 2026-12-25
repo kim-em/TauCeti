@@ -7,50 +7,55 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
 public import TauCeti.Geometry.Manifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surfaces with boundary and punctures
 
-A *surface* in the sense of mapping class group theory is `Σ ∖ P`, where `Σ` is a compact connected
-oriented Hausdorff second-countable topological 2-manifold with boundary and `P` is a finite set of
-interior points of `Σ`, the punctures. This file records such a surface as the structure
-`TauCeti.PuncturedSurface X` on a charted space `X` modelled on the half-plane
-`EuclideanHalfSpace 2`: the topology and the boundary charts of `Σ = X` are the charted-space
-structure, and the orientation is a homological orientation of the interior of `X`, a manifold
-without boundary (`ModelWithCorners.instChartedSpaceInterior`). This is the orientation that, with
-a collar of the boundary, gives the fundamental class of `X` relative to its boundary
-(`TauCeti.HomologicalOrientation.fundamentalClassRel`).
+A _surface_ in the sense of mapping class group theory is $`\Sigma \setminus P`, where $`\Sigma` is
+a compact connected oriented Hausdorff second-countable topological 2-manifold with boundary and
+$`P` is a finite set of interior points of $`\Sigma`, the punctures. This file records such a
+surface as the structure {forward}`TauCeti.PuncturedSurface` $`X` on a charted space $`X` modelled
+on the half-plane {lean}`EuclideanHalfSpace 2`: the topology and the boundary charts of
+$`\Sigma = X` are the charted-space structure, and the orientation is a homological orientation of
+the interior of $`X`, a manifold without boundary
+({name}`ModelWithCorners.instChartedSpaceInterior`). This is the orientation that, with a collar of
+the boundary, gives the fundamental class of $`X` relative to its boundary
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass")}`TauCeti.HomologicalOrientation.fundamentalClassRel`).
 
-The surface itself is the open subset `S.carrier = X ∖ P` of `X`. It is a charted space modelled
-on the half-plane by restricting the charts of `X` (`TopologicalSpace.Opens.instChartedSpace`), and
-it is oriented by restricting the orientation of `X`
-(`TauCeti.PuncturedSurface.carrierOrientation`, through
-`TauCeti.HomologicalOrientation.restrictOpens`). Its manifold boundary is the boundary of `X`,
-since the punctures are interior points (`TauCeti.PuncturedSurface.image_boundary_carrier`).
+The surface itself is the open subset $`X \setminus P` of $`X`. It is a charted space modelled on
+the half-plane by restricting the charts of $`X` ({name}`TopologicalSpace.Opens.instChartedSpace`),
+and it is oriented by restricting the orientation of $`X`
+({forward}`TauCeti.PuncturedSurface.carrierOrientation`, through
+{name}`TauCeti.HomologicalOrientation.restrictOpens`). Its manifold boundary is the boundary of
+$`X`, since the punctures are interior points
+({forward}`TauCeti.PuncturedSurface.image_boundary_carrier`).
 
 Genus, Euler characteristic, homology and the intersection form are not part of the structure:
 they are invariants of it.
 
 ## Main definitions
 
-* `TauCeti.PuncturedSurface X`: the data of a punctured compact connected oriented surface with
-  boundary, with underlying compact surface `X`.
-* `TauCeti.PuncturedSurface.carrier`: the surface `X ∖ P`, an open subset of `X`.
-* `TauCeti.PuncturedSurface.carrierOrientation`: its orientation.
-* `TauCeti.PuncturedSurface.numPunctures`: the number of punctures.
+* {forward}`TauCeti.PuncturedSurface` $`X`: the data of a punctured compact connected oriented
+  surface with boundary, with underlying compact surface $`X`.
+* {forward}`TauCeti.PuncturedSurface.carrier`: the surface $`X \setminus P`, an open subset of $`X`.
+* {forward}`TauCeti.PuncturedSurface.carrierOrientation`: its orientation.
+* {forward}`TauCeti.PuncturedSurface.numPunctures`: the number of punctures.
 
 ## Main results
 
-* `TauCeti.PuncturedSurface.compactSpace`: the underlying surface `X` is compact.
-* `TauCeti.PuncturedSurface.connectedSpace`: the underlying surface `X` is connected.
-* `TauCeti.PuncturedSurface.image_boundary_carrier`: the boundary of `X ∖ P` is the boundary of
-  `X`.
+* {forward}`TauCeti.PuncturedSurface.compactSpace`: the underlying surface $`X` is compact.
+* {forward}`TauCeti.PuncturedSurface.connectedSpace`: the underlying surface $`X` is connected.
+* {forward}`TauCeti.PuncturedSurface.image_boundary_carrier`: the boundary of $`X \setminus P` is
+  the boundary of $`X`.
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press, 2012,
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press, 2012,
   Section 1.1.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), Section 8.1.
 -/
 
@@ -68,11 +73,11 @@ namespace TauCeti
 
 variable (X : Type) [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 2) X]
 
-/-- **A surface with boundary and punctures**, `Σ ∖ P`. The underlying compact surface `Σ` is the
-charted space `X`, modelled on the half-plane, so its boundary charts are actual topological
-data; it is compact, connected, Hausdorff and second countable, and it carries an orientation,
-a homological orientation of its interior. The punctures `P` form a finite set of interior points
-of `X`. The surface itself is `TauCeti.PuncturedSurface.carrier`. -/
+/-- *A surface with boundary and punctures*, $`\Sigma \setminus P`. The underlying compact surface
+$`\Sigma` is the charted space {lean}`X`, modelled on the half-plane, so its boundary charts are
+actual topological data; it is compact, connected, Hausdorff and second countable, and it carries an
+orientation, a homological orientation of its interior. The punctures $`P` form a finite set of
+interior points of {lean}`X`. The surface itself is {forward}`TauCeti.PuncturedSurface.carrier`. -/
 @[ext]
 structure PuncturedSurface where
   /-- The underlying surface is compact, connected, Hausdorff and second countable. -/
@@ -88,8 +93,8 @@ namespace PuncturedSurface
 
 variable {X} (S : PuncturedSurface X)
 
-/-- The surface `X ∖ P` obtained by removing the punctures, an open subset of `X`. It is a
-charted space modelled on the half-plane by the restricted charts of `X`. -/
+/-- The surface $`X \setminus P` obtained by removing the punctures, an open subset of {lean}`X`. It
+is a charted space modelled on the half-plane by the restricted charts of {lean}`X`. -/
 @[expose] def carrier : Opens X :=
   ⟨(S.punctures : Set X)ᶜ, S.punctures.finite_toSet.isClosed.isOpen_compl⟩
 
@@ -118,7 +123,8 @@ def numPunctures : ℕ :=
 theorem numPunctures_def : S.numPunctures = S.punctures.card :=
   (rfl)
 
-/-- The orientation of the surface `X ∖ P`, the restriction of the orientation of `X`. -/
+/-- The orientation of the surface $`X \setminus P`, the restriction of the orientation of
+{lean}`X`. -/
 def carrierOrientation :
     HomologicalOrientation ((𝓡∂ 2).interior S.carrier) (EuclideanSpace ℝ (Fin 2)) 2 :=
   S.orientation.restrictOpens S.carrier
@@ -127,8 +133,9 @@ theorem carrierOrientation_def :
     S.carrierOrientation = S.orientation.restrictOpens S.carrier :=
   (rfl)
 
-/-- **The boundary of `X ∖ P` is the boundary of `X`.** The punctures are interior points, so
-every boundary point of `X` lies in `X ∖ P`, where it is a boundary point. -/
+/-- *The boundary of $`X \setminus P` is the boundary of {lean}`X`.* The punctures are interior
+points, so every boundary point of {lean}`X` lies in $`X \setminus P`, where it is a boundary point.
+-/
 theorem image_boundary_carrier :
     Subtype.val '' (𝓡∂ 2).boundary S.carrier = (𝓡∂ 2).boundary X := by
   rw [ModelWithCorners.boundary_open, image_preimage_eq_inter_range, Subtype.range_coe,

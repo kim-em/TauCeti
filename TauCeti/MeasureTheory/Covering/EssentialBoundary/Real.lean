@@ -12,33 +12,37 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential boundary points on the line
 
-On an open interval `(a, b) ⊆ ℝ` without points of the essential boundary `∂ᵉs` of a
-null-measurable set `s`, the set is almost everywhere empty or almost everywhere full
-(`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`).
+On an open interval $`(a, b) \subseteq \mathbb{R}` without points of the essential boundary
+$`\partial^e s` of a null-measurable set $`s`, the set is almost everywhere empty or almost
+everywhere full ({forward}`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`).
 
 ## Proof
 
-Let `F y = ∫_a^y 1_s`. At a point of density zero, `|F (x + h) - F x| ≤ |s ∩ [x - |h|, x + |h|]|`
-is `o(h)`, so `F' x = 0`; at a point of density one the same argument for the complement gives
-`F' x = 1`. So the derivative of `F` takes only the values `0` and `1` on `(a, b)`, and by the mean
-value theorem so does the slope `|s ∩ (a, b]| / (b - a)`.
+Let $`F y = \int_a^y 1_s`. At a point of density zero,
+$`|F (x + h) - F x| \le |s \cap [x - |h|, x + |h|]|` is $`o(h)`, so $`F'(x) = 0`; at a point of
+density one the same argument for the complement gives $`F'(x) = 1`. So the derivative of $`F` takes
+only the values $`0` and $`1` on $`(a, b)`, and by the mean value theorem so does the slope
+$`|s \cap (a, b]| / (b - a)`.
 
 ## Main results
 
-* `TauCeti.Real.essentialBoundary_Ioo`, `TauCeti.Real.essentialBoundary_Ioo_union_Ioo`: the
-  essential boundary of one bounded open interval, or of two separated ones, is the set of
-  endpoints.
-* `TauCeti.Real.hasDerivAt_integral_indicator_of_hasDensityAt_zero` and
-  `TauCeti.Real.hasDerivAt_integral_indicator_of_hasDensityAt_one`: the primitive of `1_s` is
-  differentiable at points of density zero and one, with derivative the density.
-* `TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`: on an interval without
-  essential boundary points a null-measurable set is null or conull.
-* `TauCeti.Real.ball_subset_essentialInterior_or_essentialExterior`: a ball without essential
-  boundary points lies in the essential interior or in the essential exterior.
+* {forward}`TauCeti.Real.essentialBoundary_Ioo`,
+  {forward}`TauCeti.Real.essentialBoundary_Ioo_union_Ioo`: the essential boundary of one bounded
+  open interval, or of two separated ones, is the set of endpoints.
+* {forward}`TauCeti.Real.hasDerivAt_integral_indicator_of_hasDensityAt_zero` and
+  {forward}`TauCeti.Real.hasDerivAt_integral_indicator_of_hasDensityAt_one`: the primitive of $`1_s`
+  is differentiable at points of density zero and one, with derivative the density.
+* {forward}`TauCeti.Real.measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero`: on an interval
+  without essential boundary points a null-measurable set is null or conull.
+* {forward}`TauCeti.Real.ball_subset_essentialInterior_or_essentialExterior`: a ball without
+  essential boundary points lies in the essential interior or in the essential exterior.
 -/
 
 public section
@@ -88,7 +92,8 @@ theorem essentialBoundary_Ioo_union_Ioo {a b c d : ℝ} (hab : a < b) (hbc : b <
         (h₂ x hcx)).trans (union_empty _).eventuallyEqSet), essentialBoundary_Ioo hcd]
       rcases hx with rfl | rfl | rfl | rfl <;> simp <;> linarith
 
-/-- `TauCeti.Real.hasDerivAt_integral_indicator_of_hasDensityAt_zero` for a measurable set. -/
+/-- {forward}`TauCeti.Real.hasDerivAt_integral_indicator_of_hasDensityAt_zero` for a measurable set.
+-/
 private theorem hasDerivAt_integral_indicator_of_hasDensityAt_zero_aux (hs : MeasurableSet s)
     (a : ℝ)
     (h : HasDensityAt volume s x 0) :
@@ -126,8 +131,8 @@ private theorem hasDerivAt_integral_indicator_of_hasDensityAt_zero_aux (hs : Mea
             (by simp [Real.volume_closedBall, ENNReal.mul_eq_top]))
     _ ≤ c * |h| := ENNReal.toReal_le_of_le_ofReal (by positivity) hm
 
-/-- **The primitive of `1_s` at a point of density zero.** If a null-measurable set `s` has
-density zero at `x`, then `y ↦ ∫_a^y 1_s` has derivative `0` at `x`. -/
+/-- *The primitive of $`1_s` at a point of density zero.* If a null-measurable set {lean}`s` has
+density zero at {lean}`x`, then $`y \mapsto \int_a^y 1_s` has derivative $`0` at {lean}`x`. -/
 theorem hasDerivAt_integral_indicator_of_hasDensityAt_zero (hs : NullMeasurableSet s) (a : ℝ)
     (h : HasDensityAt volume s x 0) :
     HasDerivAt (fun y => ∫ t in a..y, s.indicator (1 : ℝ → ℝ) t) 0 x := by
@@ -136,8 +141,8 @@ theorem hasDerivAt_integral_indicator_of_hasDensityAt_zero (hs : NullMeasurableS
     (ae_restrict_of_ae (indicator_ae_eq_of_ae_eq_set (f := (1 : ℝ → ℝ)) hts.symm))]
   exact hasDerivAt_integral_indicator_of_hasDensityAt_zero_aux ht a (h.congr_ae hts.symm)
 
-/-- **The primitive of `1_s` at a point of density one.** If a null-measurable set `s` has
-density one at `x`, then `y ↦ ∫_a^y 1_s` has derivative `1` at `x`. -/
+/-- *The primitive of $`1_s` at a point of density one.* If a null-measurable set {lean}`s` has
+density one at {lean}`x`, then $`y \mapsto \int_a^y 1_s` has derivative $`1` at {lean}`x`. -/
 theorem hasDerivAt_integral_indicator_of_hasDensityAt_one (hs : NullMeasurableSet s) (a : ℝ)
     (h : HasDensityAt volume s x 1) :
     HasDerivAt (fun y => ∫ t in a..y, s.indicator (1 : ℝ → ℝ) t) 1 x := by
@@ -160,9 +165,9 @@ theorem hasDerivAt_integral_indicator_of_hasDensityAt_one (hs : NullMeasurableSe
     ((hasDerivAt_id' x).sub_const a).sub hc
   rwa [sub_zero] at h2
 
-/-- **A set without essential boundary points in an interval is null or conull there.** If no
-point of `(a, b)` lies in the essential boundary of a null-measurable set `s ⊆ ℝ`, then
-`s ∩ (a, b)` or `(a, b) \ s` is Lebesgue-null. -/
+/-- *A set without essential boundary points in an interval is null or conull there.* If no point of
+$`(a, b)` lies in the essential boundary of a null-measurable set $`s \subseteq \mathbb{R}`, then
+$`s \cap (a, b)` or {lean}`Ioo a b \ s` is Lebesgue-null. -/
 theorem measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero (hs : NullMeasurableSet s)
     {a b : ℝ} (h : ∀ y ∈ Ioo a b, y ∉ essentialBoundary volume s) :
     volume (s ∩ Ioo a b) = 0 ∨ volume (Ioo a b \ s) = 0 := by
@@ -211,9 +216,9 @@ theorem measure_inter_Ioo_eq_zero_or_measure_Ioo_sdiff_eq_zero (hs : NullMeasura
     refine measure_mono_null (inter_subset_inter_right _ Ioo_subset_Ioc_self) ?_
     rwa [measureReal_eq_zero_iff hfin] at hreal
 
-/-- **A ball without essential boundary points.** If no point of `B(x, ε)` lies in the essential
-boundary of a null-measurable `s ⊆ ℝ`, the ball lies in the essential interior or in the essential
-exterior of `s`. -/
+/-- *A ball without essential boundary points.* If no point of $`B(x, \varepsilon)` lies in the
+essential boundary of a null-measurable $`s \subseteq \mathbb{R}`, the ball lies in the essential
+interior or in the essential exterior of {lean}`s`. -/
 theorem ball_subset_essentialInterior_or_essentialExterior (hs : NullMeasurableSet s) {ε : ℝ}
     (h : ∀ y ∈ ball x ε, y ∉ essentialBoundary volume s) :
     ball x ε ⊆ essentialInterior volume s ∨ ball x ε ⊆ essentialExterior volume s := by

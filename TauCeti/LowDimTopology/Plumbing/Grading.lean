@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 public import TauCeti.LowDimTopology.Plumbing.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical grading of the lattice differential
@@ -15,14 +18,17 @@ The generators of Némethi's lattice complex are plumbing cubes, graded by the c
 their direction sets. This file splits the total plumbing-chain module into its cubical-degree
 submodules and restricts the lattice differential to maps
 
-`C_{q + 1} → C_q`.
+$`C_{q + 1} \to C_q`.
 
-Every term in the differential of a cube is one of its lower or upper codimension-one faces, so
-the degree drop follows from the face-dimension API. Restricting the already-proved total
-square-zero identity then shows that consecutive graded differentials compose to zero. These
-maps are the differentials of the `ℕ`-indexed lattice chain complex `latticeChainComplex` in
-`ChainComplex.lean`; the ungraded total homology `latticeHomology` in `Homology.lean` is instead
-the homology of a single short complex.
+Every term in the differential of a cube is one of its lower or upper codimension-one faces, so the
+degree drop follows from the face-dimension API. Restricting the already-proved total square-zero
+identity then shows that consecutive graded differentials compose to zero. These maps are the
+differentials of the $`\mathbb{N}`-indexed lattice chain complex
+{name (scope := "TauCeti.LowDimTopology.Plumbing.ChainComplex")}`TauCeti.LowDimTopology.Plumbing.latticeChainComplex`
+in {module -checked}`TauCeti.LowDimTopology.Plumbing.ChainComplex`; the ungraded total homology
+{name (scope := "TauCeti.LowDimTopology.Plumbing.Homology")}`TauCeti.LowDimTopology.Plumbing.latticeHomology`
+in {module -checked}`TauCeti.LowDimTopology.Plumbing.Homology` is instead the homology of a single
+short complex.
 
 Since a cube's directions form a finite subset of the plumbing vertices, this file also records
 the sharp bound on the nonzero cubical degrees and the resulting vanishing of differentials whose
@@ -30,22 +36,22 @@ source lies above that range.
 
 ## Main definitions
 
-* `TauCeti.PlumbingChain.degreePart`: chains supported on cubes of one cubical dimension.
-* `TauCeti.PlumbingGraph.latticeDifferentialDegree`: the lattice differential restricted from
-  cubical degree `q + 1` to degree `q`.
+* {forward}`TauCeti.PlumbingChain.degreePart`: chains supported on cubes of one cubical dimension.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialDegree`: the lattice differential restricted
+  from cubical degree $`q + 1` to degree $`q`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.latticeDifferentialOnGenerator_mem_degreePart`: every face term of a
-  degree-`q + 1` cube has degree `q`.
-* `TauCeti.PlumbingGraph.latticeDifferential_mem_degreePart`: the total differential maps the
-  degree-`q + 1` submodule into the degree-`q` submodule.
-* `TauCeti.PlumbingGraph.latticeDifferentialDegree_comp`: consecutive graded differentials
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialOnGenerator_mem_degreePart`: every face term of
+  a degree-$`q + 1` cube has degree $`q`.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferential_mem_degreePart`: the total differential maps
+  the degree-$`q + 1` submodule into the degree-$`q` submodule.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialDegree_comp`: consecutive graded differentials
   compose to zero.
-* `TauCeti.PlumbingChain.degreePart_eq_bot_iff_card_lt`: the degree-`q` chain group is zero
-  exactly when the plumbing graph has fewer than `q` vertices.
-* `TauCeti.PlumbingGraph.latticeDifferentialDegree_eq_zero_of_card_le`: no differential leaves
-  an impossible source degree above the number of vertices.
+* {forward}`TauCeti.PlumbingChain.degreePart_eq_bot_iff_card_lt`: the degree-$`q` chain group is
+  zero exactly when the plumbing graph has fewer than $`q` vertices.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialDegree_eq_zero_of_card_le`: no differential
+  leaves an impossible source degree above the number of vertices.
 
 ## References
 
@@ -61,19 +67,20 @@ namespace PlumbingChain
 
 variable (V : Type*)
 
-/-- The submodule of plumbing chains supported on cubes of cubical dimension `q`. -/
+/-- The submodule of plumbing chains supported on cubes of cubical dimension {lean}`q`. -/
 noncomputable def degreePart (q : ℕ) : Submodule PlumbingCoefficient (PlumbingChain V) :=
   Finsupp.supported PlumbingCoefficient PlumbingCoefficient {C | C.dimension = q}
 
-/-- A chain lies in cubical degree `q` exactly when every cube in its support has dimension
-`q`. -/
+/-- A chain lies in cubical degree {lean}`q` exactly when every cube in its support has dimension
+{lean}`q`. -/
 @[simp]
 theorem mem_degreePart (q : ℕ) (c : PlumbingChain V) :
     c ∈ degreePart V q ↔ ∀ C ∈ c.support, C.dimension = q := by
   rw [degreePart, Finsupp.mem_supported]
   rfl
 
-/-- A single cube of dimension `q` gives a chain in cubical degree `q`, with any coefficient. -/
+/-- A single cube of dimension {lean}`q` gives a chain in cubical degree {lean}`q`, with any
+coefficient. -/
 theorem single_mem_degreePart {q : ℕ} (C : PlumbingCube V) (a : PlumbingCoefficient)
     (hC : C.dimension = q) :
     Finsupp.single C a ∈ degreePart V q :=
@@ -83,8 +90,8 @@ section
 
 variable [Fintype V]
 
-/-- The degree-`q` part of the plumbing chain module is zero exactly when `q` is larger than the
-number of plumbing vertices. -/
+/-- The degree-{lean}`q` part of the plumbing chain module is zero exactly when {lean}`q` is larger
+than the number of plumbing vertices. -/
 @[simp]
 theorem degreePart_eq_bot_iff_card_lt (q : ℕ) :
     degreePart V q = ⊥ ↔ Fintype.card V < q := by
@@ -127,7 +134,7 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V]
 
-/-- The differential of a degree-`q + 1` cube is supported on cubes of degree `q`. -/
+/-- The differential of a degree-$`q + 1` cube is supported on cubes of degree {lean}`q`. -/
 theorem latticeDifferentialOnGenerator_mem_degreePart
     (P : PlumbingGraph V) (k : P.characteristicVectors) {q : ℕ} (C : PlumbingCube V)
     (hC : C.dimension = q + 1) :
@@ -149,7 +156,8 @@ theorem latticeDifferentialOnGenerator_mem_degreePart
       rw [C.dimension_upperFace_of_mem v.property, hC, Nat.add_sub_cancel]
     · simp at hDv
 
-/-- The lattice differential maps chains of cubical degree `q + 1` to chains of degree `q`. -/
+/-- The lattice differential maps chains of cubical degree $`q + 1` to chains of degree {lean}`q`.
+-/
 theorem latticeDifferential_mem_degreePart
     (P : PlumbingGraph V) (k : P.characteristicVectors) {q : ℕ} {c : PlumbingChain V}
     (hc : c ∈ PlumbingChain.degreePart V (q + 1)) :
@@ -168,7 +176,7 @@ theorem latticeDifferential_mem_degreePart
   · intro a x _ hx
     simpa only [map_smul] using Submodule.smul_mem _ a hx
 
-/-- The lattice differential restricted from cubical degree `q + 1` to cubical degree `q`. -/
+/-- The lattice differential restricted from cubical degree $`q + 1` to cubical degree {lean}`q`. -/
 noncomputable def latticeDifferentialDegree
     (P : PlumbingGraph V) (k : P.characteristicVectors) (q : ℕ) :
     PlumbingChain.degreePart V (q + 1) →ₗ[PlumbingCoefficient]
@@ -187,7 +195,7 @@ theorem latticeDifferentialDegree_apply
       P.latticeDifferential k c :=
   (rfl)
 
-/-- The degreewise differential is zero once its source degree `q + 1` lies above the number of
+/-- The degreewise differential is zero once its source degree $`q + 1` lies above the number of
 plumbing vertices. -/
 theorem latticeDifferentialDegree_eq_zero_of_card_le
     (P : PlumbingGraph V) (k : P.characteristicVectors) (q : ℕ)

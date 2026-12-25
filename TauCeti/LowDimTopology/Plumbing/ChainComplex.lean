@@ -9,29 +9,34 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.LowDimTopology.Plumbing.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubically graded lattice chain complex
 
 This file assembles the cubical-degree pieces of the plumbing chain module into an
-`ℕ`-indexed chain complex. In degree `q` its object is the free submodule supported on
-`q`-dimensional plumbing cubes, and its differential is the restriction of Némethi's weighted
-lattice differential from degree `q + 1` to degree `q`.
+$`\mathbb{N}`-indexed chain complex. In degree $`q` its object is the free submodule supported on
+$`q`-dimensional plumbing cubes, and its differential is the restriction of Némethi's weighted
+lattice differential from degree $`q + 1` to degree $`q`.
 
-The degreewise square-zero result from `Grading.lean` is exactly the compatibility required by
-Mathlib's `ChainComplex.of`. Consequently the standard homology API for homological complexes is
-available without introducing a parallel quotient construction. The homology in cubical degree
-`q` is named `latticeChainHomology`.
+The degreewise square-zero result from {module}`TauCeti.LowDimTopology.Plumbing.Grading` is exactly
+the compatibility required by Mathlib's {name}`ChainComplex.of`. Consequently the standard homology
+API for homological complexes is available without introducing a parallel quotient construction. The
+homology in cubical degree $`q` is named
+{forward (full := TauCeti.PlumbingGraph.latticeChainHomology)}`latticeChainHomology`.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.latticeChainComplex`: the cubically graded lattice chain complex over
-  `𝔽₂[U]`.
-* `TauCeti.PlumbingGraph.latticeChainHomology`: its homology in a specified cubical degree.
-* `TauCeti.PlumbingGraph.latticeChainMap`: the chain map given by an `𝔽₂[U]`-linear map of
-  plumbing chains which preserves the cubical degree and commutes with the lattice differentials.
-* `TauCeti.PlumbingGraph.latticeChainHomotopy`: the homotopy between two such chain maps given by
-  an `𝔽₂[U]`-linear map raising the cubical degree by one.
+* {forward}`TauCeti.PlumbingGraph.latticeChainComplex`: the cubically graded lattice chain complex
+  over $`\mathbb{F}_2[U]`.
+* {forward}`TauCeti.PlumbingGraph.latticeChainHomology`: its homology in a specified cubical degree.
+* {forward}`TauCeti.PlumbingGraph.latticeChainMap`: the chain map given by an
+  $`\mathbb{F}_2[U]`-linear map of plumbing chains which preserves the cubical degree and commutes
+  with the lattice differentials.
+* {forward}`TauCeti.PlumbingGraph.latticeChainHomotopy`: the homotopy between two such chain maps
+  given by an $`\mathbb{F}_2[U]`-linear map raising the cubical degree by one.
 
 ## References
 
@@ -52,7 +57,7 @@ universe u
 variable {V : Type u} [DecidableEq V] [Fintype V]
 
 /-- The cubically graded lattice chain complex of a plumbing graph and a characteristic
-covector. Its degree-`q` object consists of chains supported on `q`-dimensional cubes. -/
+covector. Its degree-$`q` object consists of chains supported on $`q`-dimensional cubes. -/
 noncomputable def latticeChainComplex
     (P : PlumbingGraph V) (k : P.characteristicVectors) :
     ChainComplex (ModuleCat PlumbingCoefficient) ℕ :=
@@ -63,8 +68,8 @@ noncomputable def latticeChainComplex
       rw [← ModuleCat.ofHom_comp, P.latticeDifferentialDegree_comp k q,
         ModuleCat.ofHom_zero]
 
-/-- The object in cubical degree `q` is the submodule of chains supported on
-`q`-dimensional cubes. -/
+/-- The object in cubical degree {lean}`q` is the submodule of chains supported on
+{lean}`q`-dimensional cubes. -/
 @[simp]
 theorem latticeChainComplex_X
     (P : PlumbingGraph V) (k : P.characteristicVectors) (q : ℕ) :
@@ -94,7 +99,7 @@ theorem latticeChainComplex_d
   unfold latticeChainComplex
   simp only [ChainComplex.of_d, eqToHom_refl, Category.id_comp, Category.comp_id]
 
-/-- The characteristic-two lattice homology in cubical degree `q`, obtained from Mathlib's
+/-- The characteristic-two lattice homology in cubical degree {lean}`q`, obtained from Mathlib's
 canonical homology object of the graded lattice chain complex. -/
 noncomputable def latticeChainHomology
     (P : PlumbingGraph V) (k : P.characteristicVectors) (q : ℕ) :
@@ -116,10 +121,10 @@ section Maps
 variable {W : Type u} [DecidableEq W] [Fintype W] {P : PlumbingGraph V}
   {k : P.characteristicVectors} {Q : PlumbingGraph W} {l : Q.characteristicVectors}
 
-/-- An `𝔽₂[U]`-linear map of plumbing chains which preserves the cubical degree and commutes with
-the lattice differentials, as a morphism of lattice chain complexes. Its degree-`q` component is
-the restriction of the map to the chains of cubical degree `q`
-(`TauCeti.PlumbingGraph.coe_latticeChainMap_f_apply`). -/
+/-- An $`\mathbb{F}_2[U]`-linear map of plumbing chains which preserves the cubical degree and
+commutes with the lattice differentials, as a morphism of lattice chain complexes. Its degree-$`q`
+component is the restriction of the map to the chains of cubical degree $`q`
+({forward}`TauCeti.PlumbingGraph.coe_latticeChainMap_f_apply`). -/
 noncomputable def latticeChainMap (f : PlumbingChain V →ₗ[PlumbingCoefficient] PlumbingChain W)
     (hf : ∀ q, PlumbingChain.degreePart V q ≤ (PlumbingChain.degreePart W q).comap f)
     (hd : Q.latticeDifferential l ∘ₗ f = f ∘ₗ P.latticeDifferential k) :
@@ -129,8 +134,8 @@ noncomputable def latticeChainMap (f : PlumbingChain V →ₗ[PlumbingCoefficien
     refine congrArg ModuleCat.ofHom (LinearMap.ext fun c => Subtype.ext ?_)
     simpa using LinearMap.congr_fun hd (c : PlumbingChain V)
 
-/-- The degree-`q` component of `TauCeti.PlumbingGraph.latticeChainMap` applies the underlying map
-of plumbing chains. -/
+/-- The degree-{lean}`q` component of {name}`TauCeti.PlumbingGraph.latticeChainMap` applies the
+underlying map of plumbing chains. -/
 @[simp]
 theorem coe_latticeChainMap_f_apply
     (f : PlumbingChain V →ₗ[PlumbingCoefficient] PlumbingChain W)
@@ -174,9 +179,9 @@ theorem latticeChainMap_comp {X : Type u} [DecidableEq X] [Fintype X] {R : Plumb
   ext q c : 3
   rfl
 
-/-- **A homotopy of lattice chain maps.** An `𝔽₂[U]`-linear map `H` of plumbing chains raising the
-cubical degree by one, with `f = H ∂ + ∂ H + g`, is a homotopy between the chain maps of `f` and
-of `g`. -/
+/-- *A homotopy of lattice chain maps.* An $`\mathbb{F}_2[U]`-linear map {lean}`H` of plumbing
+chains raising the cubical degree by one, with $`f = H \partial + \partial H + g`, is a homotopy
+between the chain maps of {lean}`f` and of {lean}`g`. -/
 noncomputable def latticeChainHomotopy
     {f g : PlumbingChain V →ₗ[PlumbingCoefficient] PlumbingChain W}
     {hf : ∀ q, PlumbingChain.degreePart V q ≤ (PlumbingChain.degreePart W q).comap f}

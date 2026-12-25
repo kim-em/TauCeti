@@ -12,98 +12,111 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.PowerBound
 import TauCeti.MeasureTheory.Measure.Regular
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eilenberg's inequality
 
-Let `f : X → Y` be `K`-Lipschitz on a set `A` of an extended metric space, where `Y` is a real
-normed space of finite dimension `m` carrying an additive Haar measure `μ`. For every real `t`,
-**Eilenberg's inequality** (the coarea inequality) bounds the Hausdorff measures of the fibers
-of `f` on average:
+Let $`f : X \to Y` be $`K`-Lipschitz on a set $`A` of an extended metric space, where $`Y` is a real
+normed space of finite dimension $`m` carrying an additive Haar measure $`\mu`. For every real $`t`,
+*Eilenberg's inequality* (the coarea inequality) bounds the Hausdorff measures of the fibers
+of $`f` on average:
 
-`∫* μH[t] (A ∩ f ⁻¹' {y}) dμ(y) ≤ μ (ball 0 1) * K ^ m * μH[m + t] A`.
+$`\int^* \mu_H[t](A \cap f^{-1}(\{y\}))\, d\mu(y) \le \mu(\operatorname{ball}(0, 1)) \cdot K^m \cdot \mu_H[m + t](A)`.
 
-No measurability of `A`, of the fibers, or of the fiber-measure function is assumed. The
-integral on the left is an upper integral: we produce a measurable majorant of
-`y ↦ μH[t] (A ∩ f ⁻¹' {y})` with integral bounded by the right-hand side. Consequently, if
-`μH[m + t] A = 0` then almost every fiber is `μH[t]`-null, and if `μH[m + t] A < ∞` then almost
-every fiber has finite `μH[t]` measure. A `μH[m + t]`-null set `A` is separable, so it is
-covered by countably many open pieces on which `f` is Lipschitz; this extends the null-fiber
-statement to maps that are only locally Lipschitz on `A`. These are the exceptional-set
-statements used in the proof of the coarea formula, where `X` is `n`-dimensional, `t = n - m`,
-and `μ` is Lebesgue measure. We also give them for the Euclidean-normalized Hausdorff measures
-`μHE[k]`. The almost-everywhere statements hold for any real normed space `Y`, reading `m` as
-`finrank ℝ Y`: if `Y` is infinite dimensional then `finrank ℝ Y = 0`, and they follow from
-monotonicity of `μH[t]`.
+No measurability of $`A`, of the fibers, or of the fiber-measure function is assumed. The integral
+on the left is an upper integral: we produce a measurable majorant of
+$`y \mapsto \mu_H[t](A \cap f^{-1}(\{y\}))` with integral bounded by the right-hand side.
+Consequently, if $`\mu_H[m + t](A) = 0` then almost every fiber is $`\mu_H[t]`-null, and if
+$`\mu_H[m + t](A) < \infty` then almost every fiber has finite $`\mu_H[t]` measure. A
+$`\mu_H[m + t]`-null set $`A` is separable, so it is covered by countably many open pieces on which
+$`f` is Lipschitz; this extends the null-fiber statement to maps that are only locally Lipschitz on
+$`A`. These are the exceptional-set statements used in the proof of the coarea formula, where $`X`
+is $`n`-dimensional, $`t = n - m`, and $`\mu` is Lebesgue measure. We also give them for the
+Euclidean-normalized Hausdorff measures $`\mu_{HE}[k]`. The almost-everywhere statements hold for
+any real normed space $`Y`, reading $`m` as $`\operatorname{finrank}(\mathbb{R}, Y)`: if $`Y` is
+infinite dimensional then $`\operatorname{finrank}(\mathbb{R}, Y) = 0`, and they follow from
+monotonicity of $`\mu_H[t]`.
 
-The constant is not sharp: it comes from enclosing a set of diameter `d` in a ball of radius
-`d`, whereas the isodiametric inequality would give the optimal constant.
+The constant is not sharp: it comes from enclosing a set of diameter $`d` in a ball of radius
+$`d`, whereas the isodiametric inequality would give the optimal constant.
 
-The only property of `μ` the argument uses is a power bound on closed balls,
-`μ (closedBall y r) ≤ C * r ^ α` for every center `y` and radius `r`, which an additive Haar
-measure satisfies with `α = m` and `C = μ (ball 0 1)`
-(`MeasureTheory.Measure.addHaar_closedBall_le_mul_rpow`). So the inequality is proved first for any
-measure with such a bound on a metric space `Y`, a Frostman measure for instance, in the form
-`∫* μH[t] (A ∩ f ⁻¹' {y}) dμ(y) ≤ C * K ^ α * μH[α + t] A`, and the Haar statements are derived
-from it. Applied with `t` slightly above `dimH A - α`, it gives **Marstrand's slicing theorem**:
-for `μ`-almost every `y` the fiber `A ∩ f ⁻¹' {y}` has Hausdorff dimension at most `dimH A - α`
-(truncated at `0`). For the first coordinate of the plane and Lebesgue measure on the line this
-bounds the dimension of almost every vertical slice of a plane set by `dimH A - 1`.
+The only property of $`\mu` the argument uses is a power bound on closed balls,
+$`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}` for every center $`y` and radius
+$`r`, which an additive Haar measure satisfies with $`\alpha = m` and
+$`C = \mu(\operatorname{ball}(0, 1))`
+({name}`MeasureTheory.Measure.addHaar_closedBall_le_mul_rpow`). So the inequality is proved first
+for any measure with such a bound on a metric space $`Y`, a Frostman measure for instance, in the
+form
+$`\int^* \mu_H[t](A \cap f^{-1}(\{y\}))\, d\mu(y) \le C \cdot K^{\alpha} \cdot \mu_H[\alpha + t](A)`,
+and the Haar statements are derived from it. Applied with $`t` slightly above
+$`\operatorname{dimH}(A) - \alpha`, it gives *Marstrand's slicing theorem*: for $`\mu`-almost every
+$`y` the fiber {forward_lean}`A ∩ f ⁻¹' {y}` has Hausdorff dimension at most
+$`\operatorname{dimH}(A) - \alpha` (truncated at $`0`). For the first coordinate of the plane and
+Lebesgue measure on the line this bounds the dimension of almost every vertical slice of a plane set
+by $`\operatorname{dimH}(A) - 1`.
 
 ## The argument
 
-We describe it for a measure `μ` with `μ (closedBall y r) ≤ C * r ^ α`. Cover `A` by sets `c i`
-of diameter at most `δ` whose `(α + t)`-dimensional Hausdorff sum is close to `μH[α + t] A`. For
-every `y`, the sets `c i ∩ A ∩ f ⁻¹' {y}` cover the fiber over `y`, so its `δ`-approximate
-`t`-dimensional Hausdorff content is at most
-`∑ i, ediam (c i ∩ A) ^ t * 1[y ∈ closure (f '' (c i ∩ A))]`. The closure of
-`f '' (c i ∩ A)` has diameter at most `K * ediam (c i ∩ A)`, hence lies in a closed ball of that
-radius and has measure at most `C * (K * ediam (c i ∩ A)) ^ α`, so the integral of this majorant
-is at most `C * K ^ α * ∑ i, ediam (c i) ^ (α + t)`. Letting `δ → 0`, Fatou's lemma bounds the
-integral of the lower limit of the majorants.
+We describe it for a measure $`\mu` with
+$`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}`. Cover $`A` by sets $`c(i)` of
+diameter at most $`\delta` whose $`(\alpha + t)`-dimensional Hausdorff sum is close to
+$`\mu_H[\alpha + t](A)`. For every $`y`, the sets $`c(i) \cap A \cap f^{-1}(\{y\})` cover the fiber
+over $`y`, so its $`\delta`-approximate $`t`-dimensional Hausdorff content is at most
+$`\sum_i \operatorname{ediam}(c(i) \cap A)^t \cdot 1[y \in \operatorname{closure}(f(c(i) \cap A))]`.
+The closure of $`f '' (c i \cap A)` has diameter at most
+$`K \cdot \operatorname{ediam}(c(i) \cap A)`, hence lies in a closed ball of that radius and has
+measure at most $`C \cdot (K \cdot \operatorname{ediam}(c(i) \cap A))^{\alpha}`, so the integral of
+this majorant is at most $`C \cdot K^{\alpha} \cdot \sum_i \operatorname{ediam}(c(i))^{\alpha + t}`.
+Letting $`\delta \to 0`, Fatou's lemma bounds the integral of the lower limit of the majorants.
 
-For `t < 0` the inequality is degenerate: `μH[t]` is infinite on every nonempty set, and either
-`μH[α + t] A = ∞` or `μH[α] A = 0`. In the second case the majorant for `t = 0` has integral zero
-and is positive on the image of `A`, so `∞` times it is a majorant with integral zero.
+For $`t < 0` the inequality is degenerate: $`\mu_H[t]` is infinite on every nonempty set, and either
+$`\mu_H[\alpha + t](A) = \infty` or $`\mu_H[\alpha](A) = 0`. In the second case the majorant for
+$`t = 0` has integral zero and is positive on the image of $`A`, so $`\infty` times it is a majorant
+with integral zero.
 
 ## Main declarations
 
-* `LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le`
-  and `LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le`:
+* {forward}`LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le`
+  and
+  {forward}`LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le`:
   Eilenberg's inequality for a target measure with a power bound on closed balls.
-* `LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_eq_zero_of_measure_closedBall_le` and
-  `LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_lt_top_of_measure_closedBall_le`: almost every
-  fiber is null, respectively of finite measure, for such a target measure.
-* `LipschitzOnWith.ae_dimH_inter_preimage_le`: Marstrand's slicing theorem, for a target measure
-  with a power bound on closed balls.
-* `TauCeti.ae_dimH_inter_preimage_le`: the same for the slices of a set in a Euclidean space by
-  the hyperplanes on which one coordinate is constant.
-* `LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le`: Eilenberg's inequality
-  with a measurable majorant of the fiber measures.
-* `LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le`: the integral form.
-* `LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_eq_zero` and
-  `LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_lt_top`: almost every fiber is null,
-  respectively of finite measure, under the corresponding hypothesis on `A`.
-* `LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero` and
-  `LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_lt_top`: the same for `μHE`.
-* `LocallyLipschitzOn.ae_hausdorffMeasure_inter_preimage_eq_zero` and
-  `LocallyLipschitzOn.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero`: almost every fiber is
-  null for maps locally Lipschitz on `A`.
-* `LocallyLipschitzOn.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_iff_forall_isCompact`:
-  for a map locally Lipschitz on a Lebesgue measurable subset `A` of an `n`-dimensional real inner
-  product space with `n ≤ m + k`, almost every fiber of `A` is `μHE[k]`-null if and only if almost
-  every fiber of every compact subset of `A` is `μHE[k]`-null.
-* `TauCeti.ae_finite_preimage_prodMk` and `TauCeti.ae_isDiscrete_preimage_prodMk`: the case
-  `t = 0` for the first projection of a product `P × X`. If `S ⊆ P × X` has finite, or locally
-  finite, `μH[dim P]` measure, then almost every slice `{x | (w, x) ∈ S}` is finite, respectively
-  discrete.
+* {forward}`LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_eq_zero_of_measure_closedBall_le` and
+  {forward}`LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_lt_top_of_measure_closedBall_le`:
+  almost every fiber is null, respectively of finite measure, for such a target measure.
+* {forward}`LipschitzOnWith.ae_dimH_inter_preimage_le`: Marstrand's slicing theorem, for a target
+  measure with a power bound on closed balls.
+* {forward}`TauCeti.ae_dimH_inter_preimage_le`: the same for the slices of a set in a Euclidean
+  space by the hyperplanes on which one coordinate is constant.
+* {forward}`LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le`: Eilenberg's
+  inequality with a measurable majorant of the fiber measures.
+* {forward}`LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le`: the integral form.
+* {forward}`LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_eq_zero` and
+  {forward}`LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_lt_top`: almost every fiber is null,
+  respectively of finite measure, under the corresponding hypothesis on $`A`.
+* {forward}`LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero` and
+  {forward}`LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_lt_top`: the same for
+  $`\mu_{HE}`.
+* {forward}`LocallyLipschitzOn.ae_hausdorffMeasure_inter_preimage_eq_zero` and
+  {forward}`LocallyLipschitzOn.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero`: almost every
+  fiber is null for maps locally Lipschitz on $`A`.
+* {forward}`LocallyLipschitzOn.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_iff_forall_isCompact`:
+  for a map locally Lipschitz on a Lebesgue measurable subset $`A` of an $`n`-dimensional real inner
+  product space with $`n \le m + k`, almost every fiber of $`A` is $`\mu_{HE}[k]`-null if and only
+  if almost every fiber of every compact subset of $`A` is $`\mu_{HE}[k]`-null.
+* {forward}`TauCeti.ae_finite_preimage_prodMk` and {forward}`TauCeti.ae_isDiscrete_preimage_prodMk`:
+  the case $`t = 0` for the first projection of a product $`P \times X`. If
+  $`S \subseteq P \times X` has finite, or locally finite, $`\mu_H[\dim P]` measure, then almost
+  every slice $`\{x \mid (w, x) \in S\}` is finite, respectively discrete.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 2.10.25.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* H. Federer, _Geometric Measure Theory_, 2.10.25.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.4.1 (the coarea formula, preliminaries).
-* C. J. Bishop, Y. Peres, *Fractals in Probability and Analysis*, Theorem 3.3.1 (Marstrand's
+* C. J. Bishop, Y. Peres, _Fractals in Probability and Analysis_, Theorem 3.3.1 (Marstrand's
   slicing theorem for a measure with a power bound on intervals) and Theorem 1.6.1.
 -/
 
@@ -129,10 +142,10 @@ private lemma constant_ne_top (C K α : ℝ≥0) : (C : ℝ≥0∞) * K ^ (α : 
 
 variable [OpensMeasurableSpace Y]
 
-/-- A single countable cover `c` of `A` yields a measurable function dominating, at every `y`,
-the approximate `t`-dimensional Hausdorff content of the fiber over `y` at every scale bounding
-the diameters of the cover. Its integral is controlled by the `(α + t)`-dimensional sum of the
-cover. -/
+/-- A single countable cover {lean}`c` of {lean}`A` yields a measurable function dominating, at
+every $`y`, the approximate {lean}`t`-dimensional Hausdorff content of the fiber over $`y` at every
+scale bounding the diameters of the cover. Its integral is controlled by the
+$`(\alpha + t)`-dimensional sum of the cover. -/
 private lemma exists_measurable_of_cover
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) (ht : 0 ≤ t) (c : ℕ → Set X) (hc : A ⊆ ⋃ n, c n) :
@@ -174,8 +187,8 @@ private lemma exists_measurable_of_cover
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-/-- Eilenberg's inequality when `μH[α + t] A` is finite: use covers of mesh `1 / k` whose
-Hausdorff sums are within `1 / k` of `μH[α + t] A`, and take the lower limit of the
+/-- Eilenberg's inequality when {lean}`μH[α + t] A` is finite: use covers of mesh $`1 / k` whose
+Hausdorff sums are within $`1 / k` of {lean}`μH[α + t] A`, and take the lower limit of the
 corresponding majorants. -/
 private lemma exists_measurable_of_ne_top
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
@@ -212,9 +225,10 @@ private lemma exists_measurable_of_ne_top
           (tendsto_const_nhds.add ENNReal.tendsto_inv_nat_nhds_zero)
           (Or.inr (constant_ne_top C K α))
 
-/-- Eilenberg's inequality when `t < 0` and `μH[α + t] A` is finite. Then `μH[α] A = 0`, so the
-majorant `G` for `t = 0` has integral zero; it is at least `1` on the image of `A`, so `∞ * G`
-dominates the fiber measures, which are infinite on nonempty fibers. -/
+/-- Eilenberg's inequality when $`t < 0` and {lean}`μH[α + t] A` is finite. Then
+{lean}`μH[α] A = 0`, so the majorant $`G` for $`t = 0` has integral zero; it is at least $`1` on the
+image of {lean}`A`, so $`\infty \cdot G` dominates the fiber measures, which are infinite on
+nonempty fibers. -/
 private lemma exists_measurable_of_neg
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) (ht : t < 0) (hA : μH[α + t] A ≠ ∞) :
@@ -233,11 +247,12 @@ private lemma exists_measurable_of_neg
     (measure_mono (singleton_subset_iff.2 hx)).trans (hle y)).ne'
   simp [ENNReal.top_mul hG]
 
-/-- **Eilenberg's inequality** for a target measure with a power bound on closed balls. Let `f` be
-`K`-Lipschitz on a set `A` with values in a metric space `Y`, and let `μ` be a measure on `Y` with
-`μ (closedBall y r) ≤ C * r ^ α` for every center `y` and radius `r`. For every real `t`, the fiber
-measures `y ↦ μH[t] (A ∩ f ⁻¹' {y})` have a measurable majorant whose integral is at most
-`C * K ^ α * μH[α + t] A`. Neither `A` nor the fibers need be measurable. -/
+/-- *Eilenberg's inequality* for a target measure with a power bound on closed balls. Let {lean}`f`
+be {lean}`K`-Lipschitz on a set {lean}`A` with values in a metric space {lean}`Y`, and let {lean}`μ`
+be a measure on {lean}`Y` with $`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}` for
+every center $`y` and radius $`r`. For every real {lean}`t`, the fiber measures
+$`y \mapsto \mu_H[t](A \cap f^{-1}(\{y\}))` have a measurable majorant whose integral is at most
+{lean}`C * K ^ (α : ℝ) * μH[α + t] A`. Neither {lean}`A` nor the fibers need be measurable. -/
 theorem exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) :
@@ -266,11 +281,13 @@ theorem exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBa
     · rw [ENNReal.mul_top hC]
       exact le_top
 
-/-- **Eilenberg's inequality**, integral form, for a target measure `μ` with
-`μ (closedBall y r) ≤ C * r ^ α`: for `f` `K`-Lipschitz on `A` and `t` real,
-`∫⁻ y, μH[t] (A ∩ f ⁻¹' {y}) ∂μ ≤ C * K ^ α * μH[α + t] A`. For a non-measurable integrand `∫⁻` is
-the lower Lebesgue integral; the upper-integral form is
-`LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le`. -/
+/-- *Eilenberg's inequality*, integral form, for a target measure {lean}`μ` with
+$`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}`: for {lean}`f` {lean}`K`-Lipschitz on
+{lean}`A` and {lean}`t` real,
+{lean}`∫⁻ y, μH[t] (A ∩ f ⁻¹' {y}) ∂μ ≤ C * K ^ (α : ℝ) * μH[α + t] A`. For a non-measurable
+integrand {name}`MeasureTheory.lintegral` is the lower Lebesgue integral; the upper-integral form is
+{name}`LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le`.
+-/
 theorem lintegral_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) :
@@ -279,9 +296,10 @@ theorem lintegral_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le
     hf.exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le hμ
   exact (lintegral_mono hle).trans hint
 
-/-- If `f` is Lipschitz on `A` with values in a metric space carrying a measure `μ` with
-`μ (closedBall y r) ≤ C * r ^ α`, and `μH[α + t] A = 0`, then for `μ`-almost every `y` the fiber
-`A ∩ f ⁻¹' {y}` is `μH[t]`-null. -/
+/-- If {lean}`f` is Lipschitz on {lean}`A` with values in a metric space carrying a measure
+{lean}`μ` with $`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}`, and
+{lean}`μH[α + t] A = 0`, then for {lean}`μ`-almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` is $`\mu_H[t]`-null. -/
 theorem ae_hausdorffMeasure_inter_preimage_eq_zero_of_measure_closedBall_le
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) (hA : μH[α + t] A = 0) :
@@ -292,9 +310,10 @@ theorem ae_hausdorffMeasure_inter_preimage_eq_zero_of_measure_closedBall_le
   filter_upwards [hint] with y hy
   exact nonpos_iff_eq_zero.1 ((hle y).trans_eq hy)
 
-/-- If `f` is Lipschitz on `A` with values in a metric space carrying a measure `μ` with
-`μ (closedBall y r) ≤ C * r ^ α`, and `μH[α + t] A < ∞`, then for `μ`-almost every `y` the fiber
-`A ∩ f ⁻¹' {y}` has finite `μH[t]` measure. -/
+/-- If {lean}`f` is Lipschitz on {lean}`A` with values in a metric space carrying a measure
+{lean}`μ` with $`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}`, and
+{lean}`μH[α + t] A < ∞`, then for {lean}`μ`-almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` has finite $`\mu_H[t]` measure. -/
 theorem ae_hausdorffMeasure_inter_preimage_lt_top_of_measure_closedBall_le
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) (hA : μH[α + t] A ≠ ∞) :
@@ -306,13 +325,14 @@ theorem ae_hausdorffMeasure_inter_preimage_lt_top_of_measure_closedBall_le
     with y hy
   exact (hle y).trans_lt hy
 
-/-- **Marstrand's slicing theorem.** Let `f` be Lipschitz on a set `A` of an extended metric
-space, with values in a metric space carrying a measure `μ` with `μ (closedBall y r) ≤ C * r ^ α`
-for every center `y` and radius `r`. Then for `μ`-almost every `y` the fiber `A ∩ f ⁻¹' {y}` has
-Hausdorff dimension at most `dimH A - α`, the difference being truncated at `0`. No measurability
-of `A` or of the fibers is assumed. For the first coordinate of the plane and Lebesgue measure on
-the line (`α = 1`) this says that almost every vertical slice of a plane set `A` has dimension at
-most `dimH A - 1`. -/
+/-- *Marstrand's slicing theorem.* Let {lean}`f` be Lipschitz on a set {lean}`A` of an extended
+metric space, with values in a metric space carrying a measure {lean}`μ` with
+$`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}` for every center $`y` and radius
+$`r`. Then for {lean}`μ`-almost every $`y` the fiber {forward_lean}`A ∩ f ⁻¹' {y}` has Hausdorff
+dimension at most {lean}`dimH A - α`, the difference being truncated at $`0`. No measurability of
+{lean}`A` or of the fibers is assumed. For the first coordinate of the plane and Lebesgue measure on
+the line ($`\alpha = 1`) this says that almost every vertical slice of a plane set {lean}`A` has
+dimension at most {lean}`dimH A - 1`. -/
 theorem ae_dimH_inter_preimage_le
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (hf : LipschitzOnWith K f A) :
@@ -358,11 +378,13 @@ namespace LipschitzOnWith
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-/-- **Eilenberg's inequality**, in its strong form. If `f` is `K`-Lipschitz on a set `A` with
-values in an `m`-dimensional real normed space with additive Haar measure `μ`, and `t` is real,
-then the fiber measures `y ↦ μH[t] (A ∩ f ⁻¹' {y})` have a measurable majorant whose integral is at
-most `μ (ball 0 1) * K ^ m * μH[m + t] A`. In other words, the upper integral of the fiber
-measures obeys this bound. Neither `A` nor the fibers need be measurable. -/
+/-- *Eilenberg's inequality*, in its strong form. If {lean}`f` is {lean}`K`-Lipschitz on a set
+{lean}`A` with values in an $`m`-dimensional real normed space with additive Haar measure {lean}`μ`,
+and {lean}`t` is real, then the fiber measures $`y \mapsto \mu_H[t](A \cap f^{-1}(\{y\}))` have a
+measurable majorant whose integral is at most
+$`\mu(\operatorname{ball}(0, 1)) \cdot K^m \cdot \mu_H[m + t](A)`. In other words, the upper
+integral of the fiber measures obeys this bound. Neither {lean}`A` nor the fibers need be
+measurable. -/
 theorem exists_measurable_hausdorffMeasure_inter_preimage_le (hf : LipschitzOnWith K f A) :
     ∃ G : Y → ℝ≥0∞, Measurable G ∧ (∀ y, μH[t] (A ∩ f ⁻¹' {y}) ≤ G y) ∧
       ∫⁻ y, G y ∂μ ≤ μ (ball 0 1) * K ^ finrank ℝ Y * μH[finrank ℝ Y + t] A := by
@@ -370,16 +392,18 @@ theorem exists_measurable_hausdorffMeasure_inter_preimage_le (hf : LipschitzOnWi
     hf.exists_measurable_hausdorffMeasure_inter_preimage_le_of_measure_closedBall_le (t := t)
       (addHaar_closedBall_le_mul_rpow μ)
 
-/-- **Eilenberg's inequality**, integral form: for `f` `K`-Lipschitz on `A` with values in an
-`m`-dimensional real normed space with additive Haar measure `μ`, and `t` real,
-`∫⁻ y, μH[t] (A ∩ f ⁻¹' {y}) ∂μ ≤ μ (ball 0 1) * K ^ m * μH[m + t] A`.
+/-- *Eilenberg's inequality*, integral form: for {lean}`f` {lean}`K`-Lipschitz on {lean}`A` with
+values in an $`m`-dimensional real normed space with additive Haar measure {lean}`μ`, and {lean}`t`
+real,
+$`\int \mu_H[t](A \cap f^{-1}(\{y\}))\, d\mu(y) \le \mu(\operatorname{ball}(0, 1)) \cdot K^m \cdot \mu_H[m + t](A)`.
 
-The fiber-measure function `y ↦ μH[t] (A ∩ f ⁻¹' {y})` need not be measurable, and for a
-non-measurable integrand `∫⁻` is the *lower* Lebesgue integral (the supremum of the integrals of
-the measurable functions below it). So this bounds the lower integral of the fiber measures. The
-upper-integral form is `LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le`: a
-measurable `G` dominating the fiber measures with
-`∫⁻ y, G y ∂μ ≤ μ (ball 0 1) * K ^ m * μH[m + t] A`. -/
+The fiber-measure function $`y \mapsto \mu_H[t](A \cap f^{-1}(\{y\}))` need not be measurable, and
+for a non-measurable integrand {name}`MeasureTheory.lintegral` is the _lower_ Lebesgue integral (the
+supremum of the integrals of the measurable functions below it). So this bounds the lower integral
+of the fiber measures. The upper-integral form is
+{name}`LipschitzOnWith.exists_measurable_hausdorffMeasure_inter_preimage_le`: a measurable $`G`
+dominating the fiber measures with
+$`\int G(y)\, d\mu(y) \le \mu(\operatorname{ball}(0, 1)) \cdot K^m \cdot \mu_H[m + t](A)`. -/
 theorem lintegral_hausdorffMeasure_inter_preimage_le (hf : LipschitzOnWith K f A) :
     ∫⁻ y, μH[t] (A ∩ f ⁻¹' {y}) ∂μ ≤
       μ (ball 0 1) * K ^ finrank ℝ Y * μH[finrank ℝ Y + t] A := by
@@ -387,9 +411,9 @@ theorem lintegral_hausdorffMeasure_inter_preimage_le (hf : LipschitzOnWith K f A
   exact (lintegral_mono hle).trans hint
 
 omit [FiniteDimensional ℝ Y] in
-/-- If `f` is Lipschitz on `A` with values in a real normed space `Y` and
-`μH[finrank ℝ Y + t] A = 0`, then for almost every `y` the fiber `A ∩ f ⁻¹' {y}` is
-`μH[t]`-null. -/
+/-- If {lean}`f` is Lipschitz on {lean}`A` with values in a real normed space {lean}`Y` and
+{lean}`μH[finrank ℝ Y + t] A = 0`, then for almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` is $`\mu_H[t]`-null. -/
 theorem ae_hausdorffMeasure_inter_preimage_eq_zero (hf : LipschitzOnWith K f A)
     (hA : μH[finrank ℝ Y + t] A = 0) : ∀ᵐ y ∂μ, μH[t] (A ∩ f ⁻¹' {y}) = 0 := by
   by_cases hY : FiniteDimensional ℝ Y
@@ -400,9 +424,9 @@ theorem ae_hausdorffMeasure_inter_preimage_eq_zero (hf : LipschitzOnWith K f A)
     (addHaar_closedBall_le_mul_rpow μ) (by simpa using hA)
 
 omit [FiniteDimensional ℝ Y] in
-/-- If `f` is Lipschitz on `A` with values in a real normed space `Y` and
-`μH[finrank ℝ Y + t] A < ∞`, then for almost every `y` the fiber `A ∩ f ⁻¹' {y}` has finite
-`μH[t]` measure. -/
+/-- If {lean}`f` is Lipschitz on {lean}`A` with values in a real normed space {lean}`Y` and
+{lean}`μH[finrank ℝ Y + t] A < ∞`, then for almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` has finite $`\mu_H[t]` measure. -/
 theorem ae_hausdorffMeasure_inter_preimage_lt_top (hf : LipschitzOnWith K f A)
     (hA : μH[finrank ℝ Y + t] A ≠ ∞) : ∀ᵐ y ∂μ, μH[t] (A ∩ f ⁻¹' {y}) < ∞ := by
   by_cases hY : FiniteDimensional ℝ Y
@@ -413,9 +437,9 @@ theorem ae_hausdorffMeasure_inter_preimage_lt_top (hf : LipschitzOnWith K f A)
     (addHaar_closedBall_le_mul_rpow μ) (by simpa using hA)
 
 omit [FiniteDimensional ℝ Y] in
-/-- If `f` is Lipschitz on `A` with values in a real normed space `Y` and
-`μHE[finrank ℝ Y + k] A = 0`, then for almost every `y` the fiber `A ∩ f ⁻¹' {y}` is
-`μHE[k]`-null. -/
+/-- If {lean}`f` is Lipschitz on {lean}`A` with values in a real normed space {lean}`Y` and
+{lean}`μHE[finrank ℝ Y + k] A = 0`, then for almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` is $`\mu_{HE}[k]`-null. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero (hf : LipschitzOnWith K f A)
     {k : ℕ} (hA : μHE[finrank ℝ Y + k] A = 0) : ∀ᵐ y ∂μ, μHE[k] (A ∩ f ⁻¹' {y}) = 0 := by
   rw [euclideanHausdorffMeasure_eq_zero_iff, Nat.cast_add] at hA
@@ -423,9 +447,9 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero (hf : LipschitzOnWit
   exact euclideanHausdorffMeasure_eq_zero_iff.2 hy
 
 omit [FiniteDimensional ℝ Y] in
-/-- If `f` is Lipschitz on `A` with values in a real normed space `Y` and
-`μHE[finrank ℝ Y + k] A < ∞`, then for almost every `y` the fiber `A ∩ f ⁻¹' {y}` has finite
-`μHE[k]` measure. -/
+/-- If {lean}`f` is Lipschitz on {lean}`A` with values in a real normed space {lean}`Y` and
+{lean}`μHE[finrank ℝ Y + k] A < ∞`, then for almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` has finite $`\mu_{HE}[k]` measure. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_lt_top (hf : LipschitzOnWith K f A)
     {k : ℕ} (hA : μHE[finrank ℝ Y + k] A ≠ ∞) : ∀ᵐ y ∂μ, μHE[k] (A ∩ f ⁻¹' {y}) < ∞ := by
   rw [← lt_top_iff_ne_top, euclideanHausdorffMeasure_lt_top_iff, Nat.cast_add,
@@ -440,9 +464,9 @@ namespace LocallyLipschitzOn
 variable [MeasurableSpace X] [BorelSpace X]
 
 omit [FiniteDimensional ℝ Y] in
-/-- If `f` is locally Lipschitz on `A` with values in a real normed space `Y` and
-`μH[finrank ℝ Y + t] A = 0`, then for almost every `y` the fiber `A ∩ f ⁻¹' {y}` is
-`μH[t]`-null. -/
+/-- If {lean}`f` is locally Lipschitz on {lean}`A` with values in a real normed space {lean}`Y` and
+{lean}`μH[finrank ℝ Y + t] A = 0`, then for almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` is $`\mu_H[t]`-null. -/
 theorem ae_hausdorffMeasure_inter_preimage_eq_zero (hf : LocallyLipschitzOn A f)
     (hA : μH[finrank ℝ Y + t] A = 0) : ∀ᵐ y ∂μ, μH[t] (A ∩ f ⁻¹' {y}) = 0 := by
   -- A set of finite Hausdorff measure is separable, so countably many Lipschitz pieces cover it.
@@ -456,9 +480,9 @@ theorem ae_hausdorffMeasure_inter_preimage_eq_zero (hf : LocallyLipschitzOn A f)
   exact measure_iUnion_null hy
 
 omit [FiniteDimensional ℝ Y] in
-/-- If `f` is locally Lipschitz on `A` with values in a real normed space `Y` and
-`μHE[finrank ℝ Y + k] A = 0`, then for almost every `y` the fiber `A ∩ f ⁻¹' {y}` is
-`μHE[k]`-null. -/
+/-- If {lean}`f` is locally Lipschitz on {lean}`A` with values in a real normed space {lean}`Y` and
+{lean}`μHE[finrank ℝ Y + k] A = 0`, then for almost every $`y` the fiber
+{forward_lean}`A ∩ f ⁻¹' {y}` is $`\mu_{HE}[k]`-null. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero (hf : LocallyLipschitzOn A f)
     {k : ℕ} (hA : μHE[finrank ℝ Y + k] A = 0) : ∀ᵐ y ∂μ, μHE[k] (A ∩ f ⁻¹' {y}) = 0 := by
   rw [euclideanHausdorffMeasure_eq_zero_iff, Nat.cast_add] at hA
@@ -466,10 +490,12 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero (hf : LocallyLipschi
   exact euclideanHausdorffMeasure_eq_zero_iff.2 hy
 
 omit [FiniteDimensional ℝ Y] in
-/-- For a map `f` locally Lipschitz on a Lebesgue measurable subset `A` of an `n`-dimensional real
-inner product space with values in a real normed space `Y` carrying an additive Haar measure `μ`,
-if `n ≤ finrank ℝ Y + k`, then `μ`-almost every fiber `A ∩ f ⁻¹' {y}` is `μHE[k]`-null if and
-only if `μ`-almost every fiber `K ∩ f ⁻¹' {y}` is `μHE[k]`-null for every compact `K ⊆ A`. -/
+/-- For a map {lean}`f` locally Lipschitz on a Lebesgue measurable subset {lean}`A` of an
+$`n`-dimensional real inner product space with values in a real normed space {lean}`Y` carrying an
+additive Haar measure {lean}`μ`, if $`n \le \operatorname{finrank}(\mathbb{R}, Y) + k`, then
+{lean}`μ`-almost every fiber {forward_lean}`A ∩ f ⁻¹' {y}` is $`\mu_{HE}[k]`-null if and only if
+{lean}`μ`-almost every fiber {forward_lean}`K ∩ f ⁻¹' {y}` is $`\mu_{HE}[k]`-null for every compact
+$`K \subseteq A`. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_iff_forall_isCompact {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {f : E → Y} {A : Set E}
@@ -496,10 +522,10 @@ end LocallyLipschitzOn
 
 /-! ### Finite and discrete slices
 
-For `t = 0` Eilenberg's inequality counts points: `μH[0]` is counting measure. Applied to the
-first projection of a product, which is `1`-Lipschitz, it says that the slices of a set
-`S ⊆ P × X` of finite `μH[dim P]` measure are almost all finite, and those of a set of locally
-finite `μH[dim P]` measure are almost all discrete. -/
+For $`t = 0` Eilenberg's inequality counts points: $`\mu_H[0]` is counting measure. Applied to the
+first projection of a product, which is $`1`-Lipschitz, it says that the slices of a set
+$`S \subseteq P \times X` of finite $`\mu_H[\dim P]` measure are almost all finite, and those of a
+set of locally finite $`\mu_H[\dim P]` measure are almost all discrete. -/
 
 open scoped Topology
 
@@ -509,9 +535,9 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
   [MeasurableSpace P] [BorelSpace P] (ν : Measure P) [ν.IsAddHaarMeasure]
   [MeasurableSpace X] [BorelSpace X] {S : Set (P × X)}
 
-/-- If `S ⊆ P × X` has finite `μH[dim P]` measure, where `P` is a finite-dimensional real normed
-space with an additive Haar measure `ν`, then for `ν`-almost every `w` the slice
-`{x | (w, x) ∈ S}` is finite. -/
+/-- If $`S \subseteq P \times X` has finite $`\mu_H[\dim P]` measure, where {lean}`P` is a
+finite-dimensional real normed space with an additive Haar measure {lean}`ν`, then for
+{lean}`ν`-almost every $`w` the slice $`\{x \mid (w, x) \in S\}` is finite. -/
 theorem ae_finite_preimage_prodMk (hS : μH[finrank ℝ P] S ≠ ∞) :
     ∀ᵐ w ∂ν, (Prod.mk w ⁻¹' S).Finite := by
   have hf : LipschitzOnWith 1 (Prod.fst : P × X → P) S := LipschitzWith.prod_fst.lipschitzOnWith
@@ -520,10 +546,11 @@ theorem ae_finite_preimage_prodMk (hS : μH[finrank ℝ P] S ≠ ∞) :
   rw [hausdorffMeasure_zero_eq_count, count_apply_lt_top] at hw
   exact (hw.preimage (Prod.mk_right_injective w).injOn).subset fun x hx ↦ ⟨hx, rfl⟩
 
-/-- If every point of `S ⊆ P × X` has a neighborhood meeting `S` in a set of finite `μH[dim P]`
-measure, where `P` is a finite-dimensional real normed space with an additive Haar measure `ν` and
-`X` is second countable, then for `ν`-almost every `w` the slice `{x | (w, x) ∈ S}` is discrete. In
-particular its compact subsets are finite (`IsCompact.finite`). -/
+/-- If every point of $`S \subseteq P \times X` has a neighborhood meeting {lean}`S` in a set of
+finite $`\mu_H[\dim P]` measure, where {lean}`P` is a finite-dimensional real normed space with an
+additive Haar measure {lean}`ν` and {lean}`X` is second countable, then for {lean}`ν`-almost every
+$`w` the slice $`\{x \mid (w, x) \in S\}` is discrete. In particular its compact subsets are finite
+({name}`IsCompact.finite`). -/
 theorem ae_isDiscrete_preimage_prodMk [SecondCountableTopology X]
     (hS : ∀ p ∈ S, ∃ U ∈ 𝓝 p, μH[finrank ℝ P] (S ∩ U) ≠ ∞) :
     ∀ᵐ w ∂ν, IsDiscrete (Prod.mk w ⁻¹' S) := by
@@ -551,11 +578,12 @@ end TauCeti
 
 namespace TauCeti
 
-/-- **Marstrand's slicing theorem** for the slices of a set `F` in a Euclidean space by the
-hyperplanes `{p | p i = x}`: if `μ` is a measure on `ℝ` with `μ (closedBall x r) ≤ C * r ^ α`
-for every center `x` and radius `r`, then for `μ`-almost every `x` the slice
-`F ∩ {p | p i = x}` has Hausdorff dimension at most `dimH F - α`, truncated at `0`. In the
-plane, with `i = 0`, these are the vertical slices. -/
+/-- *Marstrand's slicing theorem* for the slices of a set {lean}`F` in a Euclidean space by the
+hyperplanes $`\{p \mid p(i) = x\}`: if {lean}`μ` is a measure on $`\mathbb{R}` with
+$`\mu(\operatorname{closedBall}(x, r)) \le C \cdot r^{\alpha}` for every center $`x` and radius
+$`r`, then for {lean}`μ`-almost every $`x` the slice $`F \cap \{p \mid p(i) = x\}` has Hausdorff
+dimension at most {lean}`dimH F - α`, truncated at $`0`. In the plane, with $`i = 0`, these are the
+vertical slices. -/
 theorem ae_dimH_inter_preimage_le {ι : Type*} [Fintype ι] (i : ι) {μ : Measure ℝ} {C α : ℝ≥0}
     (hμ : ∀ x r, μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))
     (F : Set (EuclideanSpace ℝ ι)) :

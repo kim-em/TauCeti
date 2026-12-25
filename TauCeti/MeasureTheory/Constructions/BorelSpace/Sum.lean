@@ -6,20 +6,23 @@ Authors: Giada Franz, The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel σ-algebra of a disjoint union
 
-The σ-algebra of a disjoint union `α ⊕ β` of measurable spaces consists of the sets whose
-preimages under both inclusions are measurable. When `α` and `β` carry their Borel σ-algebras,
-this is the Borel σ-algebra of the disjoint union topology: open sets have open preimages, and the
-inclusions are open embeddings, so they map Borel sets to Borel sets.
+The σ-algebra of a disjoint union $`\alpha \oplus \beta` of measurable spaces consists of the sets
+whose preimages under both inclusions are measurable. When $`\alpha` and $`\beta` carry their Borel
+σ-algebras, this is the Borel σ-algebra of the disjoint union topology: open sets have open
+preimages, and the inclusions are open embeddings, so they map Borel sets to Borel sets.
 
-Adapted from Giada Franz's formalization in the `ForTauCeti` module.
+Adapted from Giada Franz's formalization in the ForTauCeti module.
 
 ## Main results
 
-* `Sum.borelSpace`: a disjoint union of Borel spaces is a Borel space.
+* {forward}`Sum.borelSpace`: a disjoint union of Borel spaces is a Borel space.
 -/
 
 public section

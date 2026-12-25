@@ -8,27 +8,31 @@ module
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Little-o remainders evaluated along variables bounded in probability
 
-Let `rᵢ → ∞` be rates and let the rescaled deviations `rᵢ (Tᵢ - θ)` be bounded in probability.
-If `φ(x) = o(‖x - θ‖ᵏ)` as `x → θ`, then `rᵢᵏ φ(Tᵢ) → 0` in probability. This is the step
-`o(‖Tᵢ - θ‖ᵏ) = o_P(rᵢ⁻ᵏ)` of the `o_P`/`O_P` calculus, used to discard Taylor remainders in delta
-method arguments.
+Let $`r_i \to \infty` be rates and let the rescaled deviations $`r_i (T_i - \theta)` be bounded in
+probability. If $`\varphi(x) = o(\|x - \theta\|^k)` as $`x \to \theta`, then
+$`r_i^k \varphi(T_i) \to 0` in probability. This is the step
+$`o(\|T_i - \theta\|^k) = o_P(r_i^{-k})` of the $`o_P`/$`O_P` calculus, used to discard Taylor
+remainders in delta method arguments.
 
 ## Main results
 
-* `TauCeti.tendstoInProbability_pow_smul_of_isLittleO`: if `φ = o(‖x - θ‖ᵏ)` at `θ`, `‖rᵢ‖ → ∞`
-  and `rᵢ (Tᵢ - θ)` is bounded in probability, on measure spaces that may vary with `i`, then
-  `rᵢᵏ φ(Tᵢ)` tends to `0` in probability.
-* `TauCeti.tendstoInMeasure_pow_smul_of_isLittleO`: if `φ = o(‖x - θ‖ᵏ)` at `θ`, `rᵢ → ∞` and
-  `rᵢ (Tᵢ - θ)` is bounded in probability, then `rᵢᵏ φ(Tᵢ)` tends to `0` in measure, for real
-  rates on one measure space.
+* {forward}`TauCeti.tendstoInProbability_pow_smul_of_isLittleO`: if $`\varphi = o(\|x - \theta\|^k)`
+  at $`\theta`, $`\|r_i\| \to \infty` and $`r_i (T_i - \theta)` is bounded in probability, on
+  measure spaces that may vary with $`i`, then $`r_i^k \varphi(T_i)` tends to $`0` in probability.
+* {forward}`TauCeti.tendstoInMeasure_pow_smul_of_isLittleO`: if $`\varphi = o(\|x - \theta\|^k)` at
+  $`\theta`, $`r_i \to \infty` and $`r_i (T_i - \theta)` is bounded in probability, then
+  $`r_i^k \varphi(T_i)` tends to $`0` in measure, for real rates on one measure space.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 2.12.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 2.12.
 -/
 
 public section
@@ -38,9 +42,10 @@ open scoped Topology ENNReal NNReal
 
 namespace TauCeti
 
-/-- Let `φ(x) = o(‖x - θ‖ᵏ)` at `θ`, let the rates satisfy `‖rᵢ‖ → ∞`, and let the rescaled
-deviations `rᵢ (Tᵢ - θ)`, on measure spaces that may vary with `i`, be bounded in probability: for
-every `γ > 0` some radius `R` has `μᵢ {‖rᵢ (Tᵢ - θ)‖ ≥ R} ≤ γ` eventually. Then `rᵢᵏ φ(Tᵢ) → 0` in
+/-- Let $`\varphi(x) = o(\|x - \theta\|^k)` at {lean}`θ`, let the rates satisfy
+$`\|r_i\| \to \infty`, and let the rescaled deviations $`r_i (T_i - \theta)`, on measure spaces that
+may vary with $`i`, be bounded in probability: for every $`\gamma > 0` some radius $`R` has
+$`\mu_i \{\|r_i (T_i - \theta)\| \ge R\} \le \gamma` eventually. Then $`r_i^k \varphi(T_i) \to 0` in
 probability. The measures need not be finite, and no measurability is required. -/
 theorem tendstoInProbability_pow_smul_of_isLittleO {ι 𝕜 E F : Type*} {Ω : ι → Type*}
     [∀ i, MeasurableSpace (Ω i)] {μ : ∀ i, Measure (Ω i)} {l : Filter ι} [NormedField 𝕜]
@@ -80,9 +85,10 @@ theorem tendstoInProbability_pow_smul_of_isLittleO {ι 𝕜 E F : Type*} {Ω : �
         nlinarith
   exact absurd hω (not_le.2 hsmall)
 
-/-- If `φ(x) = o(‖x - θ‖ᵏ)` at `θ` and the rescaled deviations `rᵢ (Tᵢ - θ)` are bounded in
-probability, with `rᵢ → ∞`, then `rᵢᵏ φ(Tᵢ) → 0` in probability. This is the case of real rates and
-one measure space of `TauCeti.tendstoInProbability_pow_smul_of_isLittleO`. -/
+/-- If $`\varphi(x) = o(\|x - \theta\|^k)` at {lean}`θ` and the rescaled deviations
+$`r_i (T_i - \theta)` are bounded in probability, with $`r_i \to \infty`, then
+$`r_i^k \varphi(T_i) \to 0` in probability. This is the case of real rates and one measure space of
+{name}`TauCeti.tendstoInProbability_pow_smul_of_isLittleO`. -/
 theorem tendstoInMeasure_pow_smul_of_isLittleO {ι Ω E F : Type*} {l : Filter ι}
     {_ : MeasurableSpace Ω} {μ : Measure Ω} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     [SeminormedAddCommGroup F] [NormedSpace ℝ F] {r : ι → ℝ} (hr : Tendsto r l atTop)

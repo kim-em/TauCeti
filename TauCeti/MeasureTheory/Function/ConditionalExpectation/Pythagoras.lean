@@ -8,18 +8,20 @@ module
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField
 import TauCeti.MeasureTheory.Function.L2Space
 
+set_option doc.verso true
+
 /-!
 # Pythagoras for relative conditional expectations
 
 The relative conditional expectation of a square-integrable Hilbert-valued function is
-orthogonal to its conditioning error. Consequently its squared `L²` seminorm and that of the
+orthogonal to its conditioning error. Consequently its squared $`L^2` seminorm and that of the
 error add up to the squared seminorm of the original function. Unlike a statement using the
-integrable conditional expectation, this applies to `L²` functions outside `L¹` on infinite
+integrable conditional expectation, this applies to $`L^2` functions outside $`L^1` on infinite
 measure spaces. This identity gives the energy balance for Hilbert-valued martingales on covers.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 3.5.
 -/
 
@@ -36,7 +38,7 @@ variable {Ω H : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 variable (𝕜 : Type*) [RCLike 𝕜] [InnerProductSpace 𝕜 H] [IsScalarTower ℝ 𝕜 H]
 
 include 𝕜 in
-/-- The squared `L²` seminorm of a Hilbert-valued function splits into the squared seminorms of
+/-- The squared $`L^2` seminorm of a Hilbert-valued function splits into the squared seminorms of
 its relative conditional expectation and its conditioning error. The conditioning level is
 σ-finite; the ambient measure may be infinite and the function need not be integrable. -/
 theorem eLpNorm_sq_eq_add_eLpNorm_sub_sq {hm : m ≤ m₀} [SigmaFinite (μ.trim hm)]

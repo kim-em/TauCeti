@@ -8,17 +8,21 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Topology.EMetricSpace.Weak
 public import TauCeti.Order.Interval.Set.RealGrid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of extended distances and uniform real grids
 
-## Extended distance on `ℝ≥0∞`
+## Extended distance on $`\mathbb{R}\ge0\infty`
 
-`ℝ≥0∞` carries the extended distance `edist a b = max (a - b) (b - a)` of a weak extended metric
-space, which is not jointly continuous for the order topology, so Mathlib's `measurable_edist`
-does not apply to it. The distance is nevertheless Borel measurable, because truncated
-subtraction is. This lets the Wasserstein distance be used for laws on `[0, ∞]`, such as the
-distribution of an extended-valued random variable.
+$`\mathbb{R}\ge0\infty` carries the extended distance
+{forward_lean}`edist a b = max (a - b) (b - a)` of a weak extended metric space, which is not
+jointly continuous for the order topology, so Mathlib's
+{forward (full := ENNReal.measurable_edist)}`measurable_edist` does not apply to it. The distance is
+nevertheless Borel measurable, because truncated subtraction is. This lets the Wasserstein distance
+be used for laws on $`[0, \infty]`, such as the distribution of an extended-valued random variable.
 
 ## Uniform real grids
 
@@ -27,15 +31,16 @@ measurable decompositions of the real line, including spectral measures.
 
 ## Measurable rescaling factors
 
-If a family of measurable functions `J f : X → ℝ≥0∞` changes at each point `y` only by a finite
-nonzero factor independent of `f`, these factors can be chosen measurably in `y`
-(`MeasureTheory.exists_measurable_mul_eq_of_scale`).
+If a family of measurable functions $`J f : X \to \mathbb{R}\ge0\infty` changes at each point $`y`
+only by a finite nonzero factor independent of $`f`, these factors can be chosen measurably in $`y`
+({forward}`MeasureTheory.exists_measurable_mul_eq_of_scale`).
 
 ## References
 
-`MeasureTheory.exists_measurable_mul_eq_of_scale` is adapted from grh-lean
+{forward}`MeasureTheory.exists_measurable_mul_eq_of_scale` is adapted from grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-`src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean` (`New.exists_measurable_mul_eq_of_scale`).
+[src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean)
+(the source's lemma of the same name in its namespace New).
 -/
 
 public section
@@ -43,7 +48,7 @@ public section
 open MeasureTheory
 open scoped ENNReal
 
-/-- The extended distance on `ℝ≥0∞` is jointly measurable. -/
+/-- The extended distance on $`\mathbb{R}\ge0\infty` is jointly measurable. -/
 @[fun_prop]
 theorem ENNReal.measurable_edist : Measurable fun z : ℝ≥0∞ × ℝ≥0∞ ↦ edist z.1 z.2 := by
   simp only [ENNReal.edist_eq_max]
@@ -62,11 +67,12 @@ end Real
 
 namespace MeasureTheory
 
-/-- **Measurable rescaling of a family of functions.** Let `J` send measurable functions
-`X → ℝ≥0∞` to measurable functions, and suppose that at each point `y` every `J f y` differs from
-`J f x₀` by the same finite nonzero factor `r y` (independent of `f`). Then for every measurable
-`β` there is a measurable `g` with `g y * J f y = β y * J f x₀` for all `y` and measurable `f`:
-the factors `y ↦ r y` can be chosen measurably. -/
+/-- *Measurable rescaling of a family of functions.* Let {lean}`J` send measurable functions
+$`X \to \mathbb{R}\ge0\infty` to measurable functions, and suppose that at each point $`y` every
+$`J(f, y)` differs from $`J f x_0` by the same finite nonzero factor $`r(y)` (independent of $`f`).
+Then for every measurable {lean}`β` there is a measurable $`g` with
+$`g(y) \cdot J(f, y) = \beta(y) \cdot J(f, x_0)` for all $`y` and measurable $`f`: the factors
+$`y \mapsto r y` can be chosen measurably. -/
 theorem exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
     {J : (X → ℝ≥0∞) → X → ℝ≥0∞} {x₀ : X} (hJ : ∀ f, Measurable f → Measurable (J f))
     (h_scale : ∀ y, ∃ r : ℝ≥0∞, r ≠ 0 ∧ r ≠ ∞ ∧ ∀ f, Measurable f → r * J f y = J f x₀)

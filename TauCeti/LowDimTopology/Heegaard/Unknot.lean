@@ -28,14 +28,14 @@ of the sphere, of Maslov index $`\mu = 2c` and multiplicity $`c` at every basepo
   $`n_z - n_w = 0` on every domain;
 * no domain has Maslov index one, so the hat differential vanishes
   ({forward}`TauCeti.HeegaardRegionSystem.hatDifferential_genusZero`);
-* the hat knot Floer homology `HFK̂` of the unknot has rank one
+* the hat knot Floer homology $`\widehat{HFK}` of the unknot has rank one
   ({forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_genusZero`), in bigrading $`(0, 0)`,
   and its graded Euler characteristic is $`1`
   ({forward}`TauCeti.HeegaardRegionSystem.finsum_finrank_hatHomologyGrading_piece_smul_genusZero`),
   the Alexander polynomial of the unknot;
 * the minus knot differential vanishes as well
-  ({forward}`TauCeti.HeegaardRegionSystem.knotMinusDifferential_genusZero`), so `HFK⁻` of the unknot
-  is the tower $`\mathbb{F}_2[U]` on the single generator, in Alexander grading $`0`, and
+  ({forward}`TauCeti.HeegaardRegionSystem.knotMinusDifferential_genusZero`), so $`HFK^-` of the
+  unknot is the tower $`\mathbb{F}_2[U]` on the single generator, in Alexander grading $`0`, and
   $`\tau = 0` ({forward}`TauCeti.HeegaardRegionSystem.tau_genusZero`).
 
 The identification of the knot, like that of the incidence data with the sphere, is geometric and
@@ -54,7 +54,7 @@ is not formalized here.
 * {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_genusZero`: the hat differential vanishes.
 * {forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_genusZero` and
   {forward}`TauCeti.HeegaardRegionSystem.finsum_finrank_hatHomologyGrading_piece_smul_genusZero`:
-  `HFK̂` of the unknot has rank one and graded Euler characteristic $`1`.
+  $`\widehat{HFK}` of the unknot has rank one and graded Euler characteristic $`1`.
 * {forward}`TauCeti.HeegaardRegionSystem.knotMinusDifferential_genusZero`: the minus knot
   differential vanishes.
 * {forward}`TauCeti.HeegaardRegionSystem.tau_genusZero`: the unknot has $`\tau = 0`.
@@ -123,7 +123,7 @@ theorem cornerCount_genusZero (r : Unit) : (genusZero B).cornerCount r = 0 := by
   simp [cornerCount_eq_card]
 
 /-- The Maslov index of a domain {lean}`D` of the genus-zero diagram, with region Euler
-characteristic $`2`, is `2 D`. -/
+characteristic $`2`, is $`2 D`. -/
 theorem maslovIndex_genusZero (x y : (genusZero B).Generator) (D : Unit → ℤ) :
     (genusZero B).maslovIndex (fun _ => 2) x y D = 2 * D () := by
   simp [maslovIndex_apply, eulerMeasure_apply, mul_comm]
@@ -139,7 +139,7 @@ theorem isKnotGrading_genusZero (w z : B) :
     simp
 
 /-- *The hat differential of the genus-zero diagram vanishes*: every domain has even Maslov
-index `2 D`, never one. -/
+index $`2 D`, never one. -/
 @[simp]
 theorem hatDifferential_genusZero : (genusZero B).hatDifferential (fun _ => 2) = 0 := by
   refine hatDifferential_eq_zero_iff.mpr fun x y => hatCoefficient_eq_zero_of_hatDomains_eq_empty ?_
@@ -155,16 +155,16 @@ theorem hatDifferential_genusZero_comp_self_eq_zero :
       0 := by
   rw [hatDifferential_genusZero, LinearMap.zero_comp]
 
-/-- *`HFK̂` of the unknot has rank one.* The hat differential of the genus-zero diagram vanishes,
-so the homology is the chain group, spanned by the single generator. -/
+/-- *$`\widehat{HFK}` of the unknot has rank one.* The hat differential of the genus-zero diagram
+vanishes, so the homology is the chain group, spanned by the single generator. -/
 theorem finrank_hatHomology_genusZero :
     Module.finrank (ZMod 2)
       ((genusZero B).hatHomology (fun _ => 2) hatDifferential_genusZero_comp_self_eq_zero) = 1 := by
   rw [(((genusZero B).hatDifferential fun _ => 2).homologyEquivOfEqZero _
       hatDifferential_genusZero).finrank_eq, Module.finrank_finsupp_self, Fintype.card_unique]
 
-/-- *The graded Euler characteristic of `HFK̂` of the unknot is $`1`*, its Alexander polynomial:
-the single generator has Maslov and Alexander gradings $`0`. -/
+/-- *The graded Euler characteristic of $`\widehat{HFK}` of the unknot is $`1`*, its Alexander
+polynomial: the single generator has Maslov and Alexander gradings $`0`. -/
 theorem finsum_finrank_hatHomologyGrading_piece_smul_genusZero (w z : B) :
     ∑ᶠ p : ℤ × ℤ, Module.finrank (ZMod 2)
         (((isKnotGrading_genusZero w z).hatHomologyGrading
@@ -175,7 +175,7 @@ theorem finsum_finrank_hatHomologyGrading_piece_smul_genusZero (w z : B) :
   simp
 
 /-- *The minus knot differential of the genus-zero diagram vanishes*: every domain has even
-Maslov index `2 D`, never one, so no domain is counted. -/
+Maslov index $`2 D`, never one, so no domain is counted. -/
 @[simp]
 theorem knotMinusDifferential_genusZero (w z : B) :
     (genusZero B).knotMinusDifferential (fun _ => 2) w z = 0 := by

@@ -12,19 +12,22 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps composed with absolutely continuous curves
 
 Locally Lipschitz maps preserve the absolute continuity of metric-valued curves under composition,
-and isometries moreover reflect it.
-In particular, a map that is continuously differentiable near every point of the compact trace of
-an absolutely continuous curve preserves absolute continuity: this gives the principal logarithm
-of a curve in the slit plane, the quotient of two curves with nonvanishing denominator, and the
-application `t ↦ Φ t (v t)` of an absolutely continuous path of operators to an absolutely
-continuous curve (`AbsolutelyContinuousOnInterval.clm_apply`). The star of a curve in a normed
-star group is absolutely continuous because `star` is an isometry, and the product of two curves in
-a seminormed ring is absolutely continuous because the norm is submultiplicative.
+and isometries moreover reflect it. In particular, a map that is continuously differentiable near
+every point of the compact trace of an absolutely continuous curve preserves absolute continuity:
+this gives the principal logarithm of a curve in the slit plane, the quotient of two curves with
+nonvanishing denominator, and the application $`t \mapsto \Phi(t)(v(t))` of an absolutely continuous
+path of operators to an absolutely continuous curve
+({forward}`AbsolutelyContinuousOnInterval.clm_apply`). The star of a curve in a normed star group is
+absolutely continuous because {name}`star` is an isometry, and the product of two curves in a
+seminormed ring is absolutely continuous because the norm is submultiplicative.
 -/
 
 public section
@@ -52,7 +55,7 @@ theorem Isometry.absolutelyContinuousOnInterval_comp_iff
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- Composing an absolutely continuous curve with a map that is `C¹` at every point of its trace
+/-- Composing an absolutely continuous curve with a map that is $`C^1` at every point of its trace
 preserves absolute continuity. The smoothness assumption is local to the trace. -/
 theorem comp_of_contDiffAt {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] {γ : ℝ → F} {φ : F → G} {a b : ℝ}
@@ -97,10 +100,11 @@ protected theorem star {E : Type*} [SeminormedAddCommGroup E] [StarAddMonoid E]
   star_isometry.absolutelyContinuousOnInterval_comp_iff.2 hf
 
 /-- The product of two absolutely continuous curves in a seminormed (not necessarily unital or
-commutative) ring is absolutely continuous. This generalizes `AbsolutelyContinuousOnInterval.mul`
-from real functions to rings whose norm is only submultiplicative, such as operator algebras.
-The proof is adapted from Mathlib's `AbsolutelyContinuousOnInterval.smul`, with `norm_mul_le`
-in place of the `NormSMulClass` hypothesis. -/
+commutative) ring is absolutely continuous. This generalizes
+{name}`AbsolutelyContinuousOnInterval.mul` from real functions to rings whose norm is only
+submultiplicative, such as operator algebras. The proof is adapted from Mathlib's
+{name}`AbsolutelyContinuousOnInterval.smul`, with {name}`norm_mul_le` in place of the
+{name}`NormSMulClass` hypothesis. -/
 @[to_fun]
 theorem mul' {A : Type*} [NonUnitalSeminormedRing A] {f g : ℝ → A} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) (hg : AbsolutelyContinuousOnInterval g a b) :

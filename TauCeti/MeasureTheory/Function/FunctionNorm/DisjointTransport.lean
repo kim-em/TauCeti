@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Function.DecreasingRearrangement
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.MeasureTheory.Function.DecreasingRearrangement.DisjointTransport
 
+set_option doc.verso true
+
 /-!
 # Common majorants for transported disjoint functions
 
@@ -20,10 +22,10 @@ Lotz's theorem as used in the proof for Marcinkiewicz spaces.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Lemma 3.23 and Theorem 5.5.
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, `GM.cond2` (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Space/Theorem55.lean#L201-L283>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's lemma GM.cond2 (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Space/Theorem55.lean#L201-L283`
 -/
 
 public noncomputable section
@@ -36,10 +38,11 @@ namespace TauCeti.FunctionNorm
 variable {α β ι : Type*} [MeasurableSpace α] [MeasurableSpace β] [Countable ι]
   {μ : Measure α} {ν : Measure β}
 
-/-- Suppose decreasing rearrangement domination transfers a norm bound from `ρ` to `σ`.
-For a countable a.e. disjoint family `f i` dominated in modulus by `g ∈ ρ.space` and
-measure-preserving maps `T i`, there is a nonnegative `v ∈ σ.space` which dominates each
-`‖f i ∘ T i‖` almost everywhere and satisfies `σ.eNormOf v ≤ ρ.eNormOf g`. -/
+/-- Suppose decreasing rearrangement domination transfers a norm bound from {lean}`ρ` to {lean}`σ`.
+For a countable a.e. disjoint family $`f(i)` dominated in modulus by
+{lean}`(g : α →ₘ[μ] ℝ) ∈ ρ.space` and measure-preserving maps $`T(i)`, there is a nonnegative $`v`
+in {lean}`σ.space` which dominates each $`\|f i \circ T i\|` almost everywhere and satisfies
+$`\|v\|_\sigma \le \|g\|_\rho`. -/
 theorem exists_transported_majorant
     (ρ : FunctionNorm μ) (σ : FunctionNorm ν)
     (hσρ : ∀ (f : β →ₘ[ν] ℝ≥0∞) (g : α →ₘ[μ] ℝ≥0∞),

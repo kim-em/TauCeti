@@ -10,27 +10,31 @@ import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Topology.EMetricSpace.Basic
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a limit of piecewise constant interpolants
 
-Implicit time discretizations, such as the minimizing movement scheme for gradient flows,
-produce for a time step `τ > 0` a sequence of points `U 0, U 1, U 2, …`, and the *piecewise
-constant interpolant* `t ↦ U ⌈t / τ⌉₊`. Its *discrete `p`-action* up to time `T` is
+Implicit time discretizations, such as the minimizing movement scheme for gradient flows, produce
+for a time step $`\tau > 0` a sequence of points $`U 0, U 1, U 2, \ldots`, and the *piecewise
+constant interpolant* $`t \mapsto U \lceil t / \tau\rceil_+`. Its _discrete $`p`-action_ up to time
+$`T` is
 
-`∑_{n < ⌈T / τ⌉₊} d(U n, U (n + 1)) ^ p / τ ^ (p - 1)`,
+$`\sum_{n < \lceil T / \tau\rceil_+} d(U n, U (n + 1))^p / \tau^{p - 1}`,
 
-that is, the sum of `τ (d(U n, U (n + 1)) / τ) ^ p`: the `p`-action of the curve that would
-cover each step at constant speed in time `τ`. The interpolants are not continuous, so the lower
+that is, the sum of $`\tau (d(U n, U (n + 1)) / \tau)^p`: the $`p`-action of the curve that would
+cover each step at constant speed in time $`\tau`. The interpolants are not continuous, so the lower
 semicontinuity of the action under pointwise convergence of absolutely continuous curves
-(`TauCeti.curveAction_le_liminf`) does not apply to them. This file proves its discrete
-counterpart: if the interpolants for time steps `τ i → 0` converge to a curve `u` on `[0, T]`, in
-the weak sense that
+({name}`TauCeti.curveAction_le_liminf`) does not apply to them. This file proves its discrete
+counterpart: if the interpolants for time steps $`\tau i \to 0` converge to a curve $`u` on
+$`[0, T]`, in the weak sense that
 
-`d(u s, u t) ≤ liminf_i d(U i ⌈s / τ i⌉₊, U i ⌈t / τ i⌉₊)`
+$`d(u s, u t) \le \liminf_i d(U i \lceil s / \tau i\rceil_+, U i \lceil t / \tau i\rceil_+)`
 
-for all `s, t ∈ [0, T]`, and their discrete `p`-actions have finite lower limit, for an exponent
-`1 < p`, then `u` is absolutely continuous on `[0, T]` and its `p`-action is at most that lower
+for all $`s, t \in [0, T]`, and their discrete $`p`-actions have finite lower limit, for an exponent
+$`1 < p`, then $`u` is absolutely continuous on $`[0, T]` and its $`p`-action is at most that lower
 limit. The weak form of convergence covers convergence for a topology weaker than that of the
 metric, for which the distance is lower semicontinuous, as for narrow convergence of
 probability measures and the Wasserstein distance. The discrete sequences may take values in
@@ -39,22 +43,24 @@ the comparison of distances is the only relation required between the two carrie
 of the time steps is required only eventually along the convergence filter.
 
 Both results rest on the discrete Hölder estimate: the distance between the interpolant at times
-`s ≤ t` is at most the sum of the steps taken in between, of which there are at most
-`(t - s) / τ + 1`, so that `d(U ⌈s / τ⌉₊, U ⌈t / τ⌉₊) ^ p ≤ ((t - s) / τ + 1) ^ (p - 1)` times the
-sum of the `p`-th powers of these steps. Summed over a disjoint family of intervals this gives the
-bound of `TauCeti.absolutelyContinuousOnInterval_of_sum_edist_rpow_le`, up to an error that
-vanishes with `τ`; integrated over the windows `[t, t + h]` it bounds the difference quotients of
-the action formula `AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow`.
+$`s \le t` is at most the sum of the steps taken in between, of which there are at most
+$`(t - s) / \tau + 1`, so that
+$`d(U \lceil s / \tau\rceil_+, U \lceil t / \tau\rceil_+)^p \le ((t - s) / \tau + 1)^{p - 1}` times
+the sum of the $`p`-th powers of these steps. Summed over a disjoint family of intervals this gives
+the bound of {name}`TauCeti.absolutelyContinuousOnInterval_of_sum_edist_rpow_le`, up to an error
+that vanishes with $`\tau`; integrated over the windows $`[t, t + h]` it bounds the difference
+quotients of the action formula
+{name}`AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow`.
 
 ## Main results
 
-* `TauCeti.sum_edist_ceil_div_rpow_le`: the discrete Hölder estimate for a disjoint family of
-  intervals in `[0, T]`.
-* `TauCeti.absolutelyContinuousOnInterval_of_liminf_sum_edist_rpow_ne_top`: a limit of piecewise
-  constant interpolants with bounded discrete `p`-actions is absolutely continuous.
-* `TauCeti.curveAction_le_liminf_sum_edist_rpow`: its `p`-action is at most the lower limit of
-  the discrete `p`-actions.
-* `TauCeti.curveAction_div_two_le_liminf_sum_edist_sq_div`: half its quadratic action is at
+* {forward}`TauCeti.sum_edist_ceil_div_rpow_le`: the discrete Hölder estimate for a disjoint family
+  of intervals in $`[0, T]`.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_of_liminf_sum_edist_rpow_ne_top`: a limit of
+  piecewise constant interpolants with bounded discrete $`p`-actions is absolutely continuous.
+* {forward}`TauCeti.curveAction_le_liminf_sum_edist_rpow`: its $`p`-action is at most the lower
+  limit of the discrete $`p`-actions.
+* {forward}`TauCeti.curveAction_div_two_le_liminf_sum_edist_sq_div`: half its quadratic action is at
   most the lower limit of the accumulated squared-distance penalties.
 
 ## References
@@ -80,9 +86,10 @@ section Step
 
 variable {τ : ℝ≥0} {U : ℕ → X}
 
-/-- **Discrete Hölder estimate** on one interval: for `s ≤ t`, the `p`-th power of the distance
-between the piecewise constant interpolant at times `s` and `t` is at most
-`((t - s) / τ + 1) ^ (p - 1)` times the sum of the `p`-th powers of the steps taken in between. -/
+/-- *Discrete Hölder estimate* on one interval: for $`s \le t`, the {lean}`p`-th power of the
+distance between the piecewise constant interpolant at times {lean}`s` and {lean}`t` is at most
+$`((t - s) / \tau + 1)^{p - 1}` times the sum of the {lean}`p`-th powers of the steps taken in
+between. -/
 private lemma edist_ceil_div_rpow_le (hp : 1 ≤ p) {s t : ℝ} (hst : s ≤ t) :
     edist (U ⌈s / τ⌉₊) (U ⌈t / τ⌉₊) ^ p ≤ ENNReal.ofReal ((t - s) / τ + 1) ^ (p - 1) *
       ∑ n ∈ Finset.Ico ⌈s / τ⌉₊ ⌈t / τ⌉₊, edist (U n) (U (n + 1)) ^ p := by
@@ -100,11 +107,12 @@ private lemma edist_ceil_div_rpow_le (hp : 1 ≤ p) {s t : ℝ} (hst : s ≤ t) 
         exact ENNReal.ofReal_le_ofReal
           (natCast_ceil_div_sub_ceil_div_lt (NNReal.coe_nonneg τ) hst).le
 
-/-- **Discrete Hölder estimate** for a disjoint family of intervals `(sᵢ, tᵢ]` in `[0, T]`: the
-`p`-th power of the sum of the distances between the piecewise constant interpolant at times `sᵢ`
-and `tᵢ` is at most `(|⋃ (sᵢ, tᵢ]| + k τ) ^ (p - 1)` times the discrete `p`-action up to time `T`,
-where `k` is the number of intervals. As `τ → 0` the factor tends to the one in the Hölder
-estimate `AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction` for curves. -/
+/-- *Discrete Hölder estimate* for a disjoint family of intervals $`(s_i, t_i]` in $`[0, T]`: the
+{lean}`p`-th power of the sum of the distances between the piecewise constant interpolant at times
+$`s_i` and $`t_i` is at most $`(|\bigcup (s_i, t_i]| + k \tau)^{p - 1}` times the discrete
+{lean}`p`-action up to time {lean}`T`, where $`k` is the number of intervals. As $`\tau \to 0` the
+factor tends to the one in the Hölder estimate
+{name}`AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction` for curves. -/
 theorem sum_edist_ceil_div_rpow_le (hp : 1 ≤ p) (hτ : 0 < τ) {T : ℝ} (hT : 0 ≤ T)
     {E : ℕ × (ℕ → ℝ × ℝ)} (hE : E ∈ AbsolutelyContinuousOnInterval.disjWithin 0 T) :
     (∑ i ∈ Finset.range E.1, edist (U ⌈(E.2 i).1 / τ⌉₊) (U ⌈(E.2 i).2 / τ⌉₊)) ^ p ≤
@@ -163,11 +171,11 @@ theorem sum_edist_ceil_div_rpow_le (hp : 1 ≤ p) (hτ : 0 < τ) {T : ℝ} (hT :
         simp only [div_eq_mul_inv]
         ring
 
-/-- **Discrete difference-quotient estimate.** For `t ≤ T - h`, the `p`-th power of the
-difference quotient over `[t, t + h]` of the piecewise constant interpolant is at most
-`((h + τ) / h) ^ (p - 1) / h` times the sum of `d(U n, U (n + 1)) ^ p / τ ^ (p - 1)` over the steps
-`n < ⌈T / τ⌉₊` whose window `(n τ - h, n τ]` contains `t`. Integrated over `t`, each step counts
-once with weight `h`. -/
+/-- *Discrete difference-quotient estimate.* For $`t \le T - h`, the {lean}`p`-th power of the
+difference quotient over $`[t, t + h]` of the piecewise constant interpolant is at most
+$`((h + \tau) / h)^{p - 1} / h` times the sum of $`d(U n, U (n + 1))^p / \tau^{p - 1}` over the
+steps $`n < \lceil T / \tau\rceil_+` whose window $`(n \tau - h, n \tau]` contains {lean}`t`.
+Integrated over {lean}`t`, each step counts once with weight {lean}`h`. -/
 private lemma edist_ceil_div_div_rpow_le (hp : 1 ≤ p) (hτ : 0 < τ) {T h t : ℝ} (hh : 0 < h)
     (ht : t ≤ T - h) :
     (edist (U ⌈t / τ⌉₊) (U ⌈(t + h) / τ⌉₊) / ENNReal.ofReal h) ^ p ≤
@@ -228,12 +236,13 @@ end Step
 variable {Y : Type*} {ι : Type*} {l : Filter ι} {τ : ι → ℝ≥0}
   {U : ι → ℕ → X} {u : ℝ → Y} {T : ℝ}
 
-/-- **Absolute continuity of a limit of piecewise constant interpolants.** Let `U i` be sequences
-of points in a weak extended pseudometric space with eventually positive time steps tending to
-`0`, and let `u` be a curve in a possibly different pseudometric space with
-`d(u s, u t) ≤ liminf_i d(U i ⌈s / τ i⌉₊, U i ⌈t / τ i⌉₊)` for all `s, t ∈ [0, T]`. If the discrete
-`p`-actions `∑_{n < ⌈T / τ i⌉₊} d(U i n, U i (n + 1)) ^ p / τ i ^ (p - 1)` have finite lower limit,
-for an exponent `1 < p`, then `u` is absolutely continuous on `[0, T]`. -/
+/-- *Absolute continuity of a limit of piecewise constant interpolants.* Let $`U i` be sequences of
+points in a weak extended pseudometric space with eventually positive time steps tending to $`0`,
+and let {lean}`u` be a curve in a possibly different pseudometric space with
+$`d(u s, u t) \le \liminf_i d(U i \lceil s / \tau i\rceil_+, U i \lceil t / \tau i\rceil_+)` for all
+$`s, t \in [0, T]`. If the discrete {lean}`p`-actions
+$`\sum_{n < \lceil T / \tau i\rceil_+} d(U i n, U i (n + 1))^p / \tau i^{p - 1}` have finite lower
+limit, for an exponent $`1 < p`, then {lean}`u` is absolutely continuous on $`[0, T]`. -/
 theorem absolutelyContinuousOnInterval_of_liminf_sum_edist_rpow_ne_top [PseudoMetricSpace Y]
     (hp : 1 < p) (hτ : ∀ᶠ i in l, 0 < τ i) (hτ0 : Tendsto τ l (𝓝 0)) (hT : 0 ≤ T)
     (hu : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T,
@@ -276,10 +285,11 @@ theorem absolutelyContinuousOnInterval_of_liminf_sum_edist_rpow_ne_top [PseudoMe
           ENNReal.rpow_ne_top_of_nonneg (by linarith) hV))
     _ = V ^ (p - 1) * liminf S l := by rw [hfac.limsup_eq]
 
-/-- For a fixed step `h > 0`, the integrated `p`-th powers of the difference quotients of a limit
-`u` of piecewise constant interpolants are at most the lower limit of their discrete `p`-actions:
-by the discrete Hölder estimate, each step of an interpolant contributes to the difference quotient
-at the times `t` of a window `(n τ - h, n τ]` of length `h`, and Fatou's lemma passes to the limit.
+/-- For a fixed step $`h > 0`, the integrated {lean}`p`-th powers of the difference quotients of a
+limit {lean}`u` of piecewise constant interpolants are at most the lower limit of their discrete
+{lean}`p`-actions: by the discrete Hölder estimate, each step of an interpolant contributes to the
+difference quotient at the times $`t` of a window $`(n \tau - h, n \tau]` of length {lean}`h`, and
+Fatou's lemma passes to the limit.
 -/
 private lemma lintegral_edist_div_rpow_le_liminf [EDist Y] [l.IsCountablyGenerated] (hp : 1 ≤ p)
     (hτ : ∀ᶠ i in l, 0 < τ i) (hτ0 : Tendsto τ l (𝓝 0))
@@ -345,14 +355,16 @@ private lemma lintegral_edist_div_rpow_le_liminf [EDist Y] [l.IsCountablyGenerat
         ENNReal.liminf_mul_le (Or.inl (by simp [hc.limsup_eq])) (Or.inl (by simp [hc.limsup_eq]))
     _ = liminf S l := by rw [hc.limsup_eq, one_mul]
 
-/-- **Lower semicontinuity of the action along piecewise constant interpolants.** Let `U i` be
+/-- *Lower semicontinuity of the action along piecewise constant interpolants.* Let $`U i` be
 sequences of points in a weak extended pseudometric space with eventually positive time steps
-tending to `0` along a countably generated filter, and let `u` be a curve in a possibly different
-pseudometric space with `d(u s, u t) ≤ liminf_i d(U i ⌈s / τ i⌉₊, U i ⌈t / τ i⌉₊)` for all
-`s, t ∈ [0, T]`. Then for `1 < p` the `p`-action of `u` over `[0, T]` is at most the lower limit of
-the discrete `p`-actions `∑_{n < ⌈T / τ i⌉₊} d(U i n, U i (n + 1)) ^ p / τ i ^ (p - 1)`. When this
-lower limit is finite, `u` is absolutely continuous on `[0, T]` by
-`TauCeti.absolutelyContinuousOnInterval_of_liminf_sum_edist_rpow_ne_top`. -/
+tending to $`0` along a countably generated filter, and let {lean}`u` be a curve in a possibly
+different pseudometric space with
+$`d(u s, u t) \le \liminf_i d(U i \lceil s / \tau i\rceil_+, U i \lceil t / \tau i\rceil_+)` for all
+$`s, t \in [0, T]`. Then for $`1 < p` the {lean}`p`-action of {lean}`u` over $`[0, T]` is at most
+the lower limit of the discrete {lean}`p`-actions
+$`\sum_{n < \lceil T / \tau i\rceil_+} d(U i n, U i (n + 1))^p / \tau i^{p - 1}`. When this lower
+limit is finite, {lean}`u` is absolutely continuous on $`[0, T]` by
+{name}`TauCeti.absolutelyContinuousOnInterval_of_liminf_sum_edist_rpow_ne_top`. -/
 theorem curveAction_le_liminf_sum_edist_rpow [PseudoMetricSpace Y] [l.IsCountablyGenerated]
     (hp : 1 < p) (hτ : ∀ᶠ i in l, 0 < τ i) (hτ0 : Tendsto τ l (𝓝 0)) (hT : 0 ≤ T)
     (hu : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T,
@@ -368,7 +380,7 @@ theorem curveAction_le_liminf_sum_edist_rpow [PseudoMetricSpace Y] [l.IsCountabl
   filter_upwards [self_mem_nhdsWithin] with h (hh : 0 < h)
   exact lintegral_edist_div_rpow_le_liminf hp.le hτ hτ0 hu hh
 
-/-- **Action bound by accumulated penalties.** Along eventually positive time steps tending
+/-- *Action bound by accumulated penalties.* Along eventually positive time steps tending
 to zero, half the quadratic action of a limit curve is bounded by the lower limit of the
 accumulated penalties of the piecewise constant interpolants. Only the lower-limit bound
 on pairwise distances is required, not the minimizing movement property. -/

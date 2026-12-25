@@ -7,54 +7,58 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.BlowUp
 public import TauCeti.LowDimTopology.Plumbing.Cube.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical section of a vertex blow-up and its homotopy
 
-The lattice of the blow-up of a plumbing graph at a vertex `v` is `Option V → ℤ`, the new vertex
-being `none`, and its cubes are the plumbing cubes on `Option V`. Forgetting the coordinate at
-`none` projects this cube complex onto the cube complex of `V → ℤ`
-(`TauCeti.PlumbingCube.dropNoneChain`). This file specializes the section and the homotopy of
-`TauCeti.LowDimTopology.Plumbing.Cube.Level` to the heights `x v + c` over a cube based at `x`,
-for an integer `c`; with the weight bounds of
-`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance` they become the homotopy equivalences of
-sublevel sets in Némethi's proof of blow-up invariance.
+The lattice of the blow-up of a plumbing graph at a vertex $`v` is {forward_lean}`Option V → ℤ`, the
+new vertex being {name}`none`, and its cubes are the plumbing cubes on {forward_lean}`Option V`.
+Forgetting the coordinate at {name}`none` projects this cube complex onto the cube complex of
+$`V \to \mathbb{Z}` ({name}`TauCeti.PlumbingCube.dropNoneChain`). This file specializes the section
+and the homotopy of {module}`TauCeti.LowDimTopology.Plumbing.Cube.Level` to the heights $`x(v) + c`
+over a cube based at $`x`, for an integer $`c`; with the weight bounds of
+{module -checked}`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance` they become the homotopy
+equivalences of sublevel sets in Némethi's proof of blow-up invariance.
 
-**The section** (`TauCeti.PlumbingCube.blowUpSection v c`) lifts a lattice point `x` of `V → ℤ` to
-the point `φ(x, c)` with the coordinate `x v + c` at `none` (`φ` is
-`TauCeti.PlumbingGraph.blowUpVertexEquiv`). A cube `(x, I)` with `v ∉ I` lifts to the cube
-`(φ(x, c), I)`. If `v ∈ I` the lifted vertices are not the vertices of a cube, since the coordinate
-at `none` follows the coordinate at `v`; there the edge from `x` to `x + E_v` lifts to the path
-going first along `E_v` and then along `E_none`, and the cube `(x, I)` lifts to the sum of
-`(φ(x, c), I)` and the cube `(φ(x, c) + E_v, I - v + none)`
-(`TauCeti.PlumbingCube.blowUpSection_single`). It is a cubical chain map
-(`TauCeti.PlumbingCube.cubicalBoundary_comp_levelSection`) and a right inverse of the projection
-(`TauCeti.PlumbingCube.dropNoneChain_comp_levelSection`).
+*The section* ({forward}`TauCeti.PlumbingCube.blowUpSection` applied to $`v` and $`c`) lifts a
+lattice point $`x` of $`V \to \mathbb{Z}` to the point $`\varphi(x, c)` with the coordinate
+$`x(v) + c` at {name}`none` ($`\varphi` is {name}`TauCeti.PlumbingGraph.blowUpVertexEquiv`). A cube
+$`(x, I)` with $`v \notin I` lifts to the cube $`(\varphi(x, c), I)`. If $`v \in I` the lifted
+vertices are not the vertices of a cube, since the coordinate at {name}`none` follows the coordinate
+at $`v`; there the edge from $`x` to $`x + E_v` lifts to the path going first along $`E_v` and then
+along $`E_{\operatorname{none}}`, and the cube $`(x, I)` lifts to the sum of $`(\varphi(x, c), I)`
+and the cube $`(\varphi(x, c) + E_v, I - v + \operatorname{none})`
+({forward}`TauCeti.PlumbingCube.blowUpSection_single`). It is a cubical chain map
+({name}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelSection`) and a right inverse of the
+projection ({name}`TauCeti.PlumbingCube.dropNoneChain_comp_levelSection`).
 
-**The homotopy** (`TauCeti.PlumbingCube.blowUpHomotopy v c`) sends a cube `C = (y, J)` without the
-direction `none` to the strip of cubes `(y[none ↦ j], J + none)` for the integers `j` between the
-section level `y v + c` and `y none`, and kills the other cubes
-(`TauCeti.PlumbingCube.blowUpHomotopy_single_of_none_notMem`). It contracts each fibre of the
-projection onto the section:
-`∂ H + H ∂ = id + σ π`
-(`TauCeti.PlumbingCube.cubicalBoundary_comp_levelHomotopy_add`), the
-cubical form of the statement that the projection is a homotopy equivalence. Both the section and
-the homotopy depend on the integer `c`, which the weight bounds fix in terms of the value of the
-characteristic covector on the exceptional class. Both are abbreviations for the level
-constructions, so the cubical identities, the dimension bounds and the other results of
-`TauCeti.LowDimTopology.Plumbing.Cube.Level` apply to them directly; this file only adds their
-values on single cubes.
+*The homotopy* ({forward}`TauCeti.PlumbingCube.blowUpHomotopy` applied to $`v` and $`c`) sends a
+cube $`C = (y, J)` without the direction {name}`none` to the strip of cubes
+$`(y[\operatorname{none} \mapsto j], J + \operatorname{none})` for the integers $`j` between the
+section level $`y(v) + c` and $`y(\operatorname{none})`, and kills the other cubes
+({forward}`TauCeti.PlumbingCube.blowUpHomotopy_single_of_none_notMem`). It contracts each fibre of
+the projection onto the section: $`\partial H + H \partial = id + \sigma \pi`
+({name}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelHomotopy_add`), the cubical form of the
+statement that the projection is a homotopy equivalence. Both the section and the homotopy depend on
+the integer $`c`, which the weight bounds fix in terms of the value of the characteristic covector
+on the exceptional class. Both are abbreviations for the level constructions, so the cubical
+identities, the dimension bounds and the other results of
+{module}`TauCeti.LowDimTopology.Plumbing.Cube.Level` apply to them directly; this file only adds
+their values on single cubes.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.blowUpSection`: the cubical section of the projection through the level
-  `x v + c`.
-* `TauCeti.PlumbingCube.blowUpHomotopy`: the homotopy between the identity and section after
-  projection.
+* {forward}`TauCeti.PlumbingCube.blowUpSection`: the cubical section of the projection through the
+  level $`x(v) + c`.
+* {forward}`TauCeti.PlumbingCube.blowUpHomotopy`: the homotopy between the identity and section
+  after projection.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Proposition 3.4.2 (blow-up invariance, by
   projection in the direction of the exceptional class).
 -/
@@ -71,12 +75,13 @@ open PlumbingGraph (blowUpVertexEquiv blowUpVertexEquiv_apply_none blowUpVertexE
 
 /-! ### The section -/
 
-/-- The **cubical section** of the projection through the level `x v + c`: the section
-`TauCeti.PlumbingCube.levelSection` through the height `x v + c` over a cube based at `x`. A cube
-`(x, I)` goes to the cube `(φ(x, c), I)`, where `φ(x, c)` is `x` with the coordinate `x v + c` at
-`none`; if `v ∈ I`, the cube `(φ(x, c) + E_v, I - v + none)` is added, so that the edge from `x` to
-`x + E_v` lifts to the path from `φ(x, c)` along `E_v` and then along `E_none` to
-`φ(x + E_v, c)`. -/
+/-- The *cubical section* of the projection through the level $`x(v) + c`: the section
+{name}`TauCeti.PlumbingCube.levelSection` through the height $`x(v) + c` over a cube based at $`x`.
+A cube $`(x, I)` goes to the cube $`(\varphi(x, c), I)`, where $`\varphi(x, c)` is $`x` with the
+coordinate $`x(v) + c` at {name}`none`; if $`v \in I`, the cube
+$`(\varphi(x, c) + E_v, I - v + \operatorname{none})` is added, so that the edge from $`x` to
+$`x + E_v` lifts to the path from $`\varphi(x, c)` along $`E_v` and then along
+$`E_{\operatorname{none}}` to $`\varphi(x + E_v, c)`. -/
 noncomputable abbrev blowUpSection (v : V) (c : ℤ) :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   levelSection fun D => D.base v + c
@@ -120,17 +125,18 @@ theorem blowUpSection_single (v : V) (c : ℤ) (D : PlumbingCube V) :
 
 /-! ### The homotopy -/
 
-/-- The **cubical homotopy** contracting the fibres of the projection onto the section through the
-level `x v + c`: the homotopy `TauCeti.PlumbingCube.levelHomotopy` for the heights `x v + c`. A
-cube `(y, J)` without the direction `none` goes to the strip of the cubes `(y[none ↦ j], J + none)`
-for the integers `j` from the section level `y v + c` to `y none` (either way round); a cube
-spanning the direction `none` goes to zero. -/
+/-- The *cubical homotopy* contracting the fibres of the projection onto the section through the
+level $`x(v) + c`: the homotopy {name}`TauCeti.PlumbingCube.levelHomotopy` for the heights
+$`x(v) + c`. A cube $`(y, J)` without the direction {name}`none` goes to the strip of the cubes
+$`(y[\operatorname{none} \mapsto j], J + \operatorname{none})` for the integers $`j` from the
+section level $`y(v) + c` to $`y(\operatorname{none})` (either way round); a cube spanning the
+direction {name}`none` goes to zero. -/
 noncomputable abbrev blowUpHomotopy (v : V) (c : ℤ) :
     (PlumbingCube (Option V) →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   levelHomotopy fun D => D.base v + c
 
-/-- The homotopy of a cube without the direction `none` is the strip of cubes between the section
-level and the cube. -/
+/-- The homotopy of a cube without the direction {name}`none` is the strip of cubes between the
+section level and the cube. -/
 theorem blowUpHomotopy_single_of_none_notMem (v : V) (c : ℤ) {C : PlumbingCube (Option V)}
     (h : none ∉ C.directions) :
     blowUpHomotopy v c (Finsupp.single C 1) =

@@ -10,56 +10,74 @@ public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 import TauCeti.Logic.Equiv.Set
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures solved in a block of coordinates
 
-Let `A` carry a measure `dx = volume`. For a set `R ⊆ A`, the *box* of `R` in `A^κ` is the set
-`univ.pi fun _ ↦ R` of vectors with all coordinates in `R`. For an injective `blk : B → κ`, a
-measure `ρ` on `A^κ` is *solved in the block `blk`* with bound `M` on the box of `R`
-(`TauCeti.IsSolvedIn`) if, after joining the coordinates `w` outside the block with those of the
-block, it is `dw ⊗ ζ`, where `ζ` is an s-finite kernel from `w` to measures on `A^B` with
-`ζ_w(box of R) ≤ M` for all `w`. Solved measures are the inputs of the kernel bounds
-`TauCeti.HermitianPlace.FourierSqNormLe` between measures on quadrics at a place; only the
-measure `dx` of `A` enters their definition, so it is stated for any measure space `A`.
+Let $`A` carry a measure $`dx` = {name}`MeasureTheory.MeasureSpace.volume`. For a set
+$`R \subseteq A`, the _box_ of $`R` in $`A^{\kappa}` is the set $`\prod_{i \in \kappa} R` of vectors
+with all coordinates in $`R`. For an injective $`\operatorname{blk} : B \to \kappa`, a measure
+$`\rho` on $`A^{\kappa}` is _solved in the block $`\operatorname{blk}`_ with bound $`M` on the box
+of $`R` ({forward}`TauCeti.IsSolvedIn`) if, after joining the coordinates $`w` outside the block
+with those of the block, it is $`dw \otimes \zeta`, where $`\zeta` is an s-finite kernel from $`w`
+to measures on $`A^B` with $`\zeta_w(\operatorname{box}(of, R)) \le M` for all $`w`. Solved measures
+are the inputs of the kernel bounds
+{name (scope := "TauCeti.MeasureTheory.Measure.HermitianPlace.Plancherel")}`TauCeti.HermitianPlace.FourierSqNormLe`
+between measures on quadrics at a place; only the measure $`dx` of $`A` enters their definition, so
+it is stated for any measure space $`A`.
 
 ## Main definitions and results
 
-* `TauCeti.IsSolvedIn`: the measure `ρ` is solved in the block `blk` with bound `M` on the box
-  of `R`.
-* `TauCeti.isSolvedIn_iff`: the defining property, for building and using solved measures.
-* `TauCeti.IsSolvedIn.mono`: the bound may be enlarged.
-* `TauCeti.IsSolvedIn.injective`: the block of a solved measure is injective.
-* `TauCeti.IsSolvedIn.sFinite`: a solved measure is s-finite.
-* `TauCeti.isSolvedIn_volume`: the product measure `volume` of `A^κ` is solved in every injective
-  block, with any bound `M ≥ vol(R)^|B|`.
-* `TauCeti.IsSolvedIn.exists_inner_chart`: given inner coordinates `inner : ι → κ` off the block,
-  the coordinates outside the block split into the inner ones and the rest, and `ρ` is the product
-  measure `volume` in both times the kernel in the block.
-* `TauCeti.card_eq_of_inner_chart`: such a chart has `|κ| - |ι| - |B|` outer coordinates.
-* `TauCeti.preimage_pi_of_inner_chart`: in such a chart the box of `R` is the product of the boxes
-  of `R` in the outer, inner and block coordinates.
-* `TauCeti.setLIntegral_pi_le_of_inner_chart`: in such a chart, for `ℝ≥0∞`-valued functions `T` and
-  `H`, `H` measurable, with `T ≤ H(y, w)` at outer coordinates `y` and inner coordinates `w`, the
-  integral of `T` over the box of `R` is at most `M` times that of `H` over the boxes of `R`.
-* `TauCeti.IsSolvedIn.setLIntegral_le`: for a nonnegative measurable function `G` on `A^ι`, with
-  values in `ℝ≥0∞`, the integral of `x ↦ G(x ∘ inner)` over the box of `R` is at most
-  `vol(R) ^ (|κ| - |ι| - |B|) · M` times the integral of `G` over the box of `R` in `A^ι`.
+* {forward}`TauCeti.IsSolvedIn`: the measure $`\rho` is solved in the block $`\operatorname{blk}`
+  with bound $`M` on the box of $`R`.
+* {forward}`TauCeti.isSolvedIn_iff`: the defining property, for building and using solved measures.
+* {forward}`TauCeti.IsSolvedIn.mono`: the bound may be enlarged.
+* {forward}`TauCeti.IsSolvedIn.injective`: the block of a solved measure is injective.
+* {forward}`TauCeti.IsSolvedIn.sFinite`: a solved measure is s-finite.
+* {forward}`TauCeti.isSolvedIn_volume`: the product measure
+  {name}`MeasureTheory.MeasureSpace.volume` of $`A^{\kappa}` is solved in every injective block,
+  with any bound $`M \ge \operatorname{vol}(R)^{|B|}`.
+* {forward}`TauCeti.IsSolvedIn.exists_inner_chart`: given inner coordinates
+  $`\operatorname{inner} : \iota \to \kappa` off the block, the coordinates outside the block split
+  into the inner ones and the rest, and $`\rho` is the product measure
+  {name}`MeasureTheory.MeasureSpace.volume` in both times the kernel in the block.
+* {forward}`TauCeti.card_eq_of_inner_chart`: such a chart has $`|\kappa| - |\iota| - |B|` outer
+  coordinates.
+* {forward}`TauCeti.preimage_pi_of_inner_chart`: in such a chart the box of $`R` is the product of
+  the boxes of $`R` in the outer, inner and block coordinates.
+* {forward}`TauCeti.setLIntegral_pi_le_of_inner_chart`: in such a chart, for
+  $`\mathbb{R}\ge0\infty`-valued functions $`T` and $`H`, $`H` measurable, with $`T \le H(y, w)` at
+  outer coordinates $`y` and inner coordinates $`w`, the integral of $`T` over the box of $`R` is at
+  most $`M` times that of $`H` over the boxes of $`R`.
+* {forward}`TauCeti.IsSolvedIn.setLIntegral_le`: for a nonnegative measurable function $`G` on
+  $`A^{\iota}`, with values in $`\mathbb{R}\ge0\infty`, the integral of
+  $`x \mapsto G(x \circ \operatorname{inner})` over the box of $`R` is at most
+  $`\operatorname{vol}(R)^{|\kappa| - |\iota| - |B|} \cdot M` times the integral of $`G` over the
+  box of $`R` in $`A^{\iota}`.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), folder
-  `grh`, file `src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean` (`New.Floors.Place.IsSolvedIn`,
-  `New.Floors.Place.isSolvedIn_volume`). Generalized from a place to any measure
-  space `A`; the box is Mathlib's `Set.pi`.
-* `TauCeti.IsSolvedIn.exists_inner_chart` and `TauCeti.IsSolvedIn.setLIntegral_le` are adapted
-  from the same commit, file `src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean`
-  (`New.Floors.Place.IsSolvedIn.exists_blockChart`, `New.Floors.Place.IsSolvedIn.setLIntegral_le`),
-  for any measure space `A` with σ-finite `dx`; the chart is written out instead of a named
-  `blockChart`, the change of base of the kernel is
-  `MeasureTheory.Measure.map_prodMap_compProd_comap`, and the estimate in the chart is
-  `TauCeti.setLIntegral_pi_le_of_inner_chart`.
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), folder grh,
+  file [src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean][QuadricBlocks] (the source's counterpart
+  of {forward}`TauCeti.IsSolvedIn`, the source's counterpart of
+  {forward}`TauCeti.isSolvedIn_volume`). Generalized from a place to any measure space $`A`; the box
+  is Mathlib's {name}`Set.pi`.
+* {forward}`TauCeti.IsSolvedIn.exists_inner_chart` and {forward}`TauCeti.IsSolvedIn.setLIntegral_le`
+  are adapted from the same commit, file
+  [src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean][FourierKernels]
+  ([New.Floors.Place.IsSolvedIn.exists\_blockChart][FourierKernels-349], the source's counterpart of
+  {forward}`TauCeti.IsSolvedIn.setLIntegral_le`), for any measure space $`A` with σ-finite $`dx`;
+  the chart is written out instead of a named block chart, the change of base of the kernel is
+  {name}`MeasureTheory.Measure.map_prodMap_compProd_comap`, and the estimate in the chart is
+  {forward}`TauCeti.setLIntegral_pi_le_of_inner_chart`.
+
+[QuadricBlocks]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean
+[FourierKernels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean
+[FourierKernels-349]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean#L349
 -/
 
 public section
@@ -73,11 +91,12 @@ namespace TauCeti
 
 variable {A : Type*} [MeasureSpace A] {B : Type*} {κ : Type u}
 
-/-- The measure `ρ` on `A^κ` is *solved in the block* `blk : B → κ` with bound `M` on the box of
-`R`: there are a finite type `η` of coordinates outside the block, a bijection `e : η ⊕ B ≃ κ`
-restricting to `blk` on `B`, and an s-finite kernel `ζ` from `A^η` to `A^B` with
-`ζ_w(univ.pi fun _ ↦ R) ≤ M` for all `w`, such that joining the coordinates along `e` carries
-`dw ⊗ ζ` to `ρ`. -/
+/-- The measure {lean}`ρ` on $`A^{\kappa}` is _solved in the block_ {lean}`blk : B → κ` with bound
+{lean}`M` on the box of {lean}`R`: there are a finite type $`\eta` of coordinates outside the block,
+a bijection $`e : \eta \oplus B \simeq \kappa` restricting to {lean}`blk` on {lean}`B`, and an
+s-finite kernel $`\zeta` from $`A^{\eta}` to $`A^B` with $`\zeta_w` of the box
+{lean}`univ.pi fun (_ : B) ↦ R` at most {lean}`M` for all $`w`, such that joining the coordinates
+along $`e` carries $`dw \otimes \zeta` to {lean}`ρ`. -/
 def IsSolvedIn (blk : B → κ) (ρ : Measure (κ → A)) (R : Set A) (M : ℝ≥0∞) : Prop :=
   ∃ (η : Type u) (_ : Fintype η) (e : η ⊕ B ≃ κ) (ζ : Kernel (η → A) (B → A)),
     e ∘ Sum.inr = blk ∧ IsSFiniteKernel ζ ∧
@@ -87,10 +106,12 @@ def IsSolvedIn (blk : B → κ) (ρ : Measure (κ → A)) (R : Set A) (M : ℝ�
 
 variable {blk : B → κ} {ρ : Measure (κ → A)} {R : Set A} {M : ℝ≥0∞}
 
-/-- Unfolding `IsSolvedIn`: the measure `ρ` is solved in the block `blk` with bound `M` on the box
-of `R` iff for some finite `η`, bijection `e : η ⊕ B ≃ κ` with `e ∘ Sum.inr = blk` and s-finite
-kernel `ζ` with `ζ_w(univ.pi fun _ ↦ R) ≤ M` for all `w`, joining the coordinates along `e`
-carries `dw ⊗ ζ` to `ρ`. -/
+/-- Unfolding {name}`IsSolvedIn`: the measure {lean}`ρ` is solved in the block {lean}`blk` with
+bound {lean}`M` on the box of {lean}`R` iff for some finite $`\eta`, bijection
+$`e : \eta \oplus B \simeq \kappa` with $`e \circ \operatorname{inr} = \operatorname{blk}` and
+s-finite kernel $`\zeta` with $`\zeta_w` of the box {lean}`univ.pi fun (_ : B) ↦ R` at most
+{lean}`M` for all $`w`, joining the coordinates along $`e` carries $`dw \otimes \zeta` to {lean}`ρ`.
+-/
 theorem isSolvedIn_iff :
     IsSolvedIn blk ρ R M ↔
       ∃ (η : Type u) (_ : Fintype η) (e : η ⊕ B ≃ κ) (ζ : Kernel (η → A) (B → A)),
@@ -118,9 +139,10 @@ theorem IsSolvedIn.sFinite (h : IsSolvedIn blk ρ R M) : SFinite ρ := by
   rw [← hρ.map_eq]
   infer_instance
 
-/-- The product measure `volume` of `A^κ` is solved in every injective block `blk : B → κ`, with
-any bound `M ≥ vol(R)^|B|` on the box of `R`: it is `dw ⊗ dy` for the constant kernel `dy`. When
-`A` is a locally compact group whose `volume` is a Haar measure, this is Haar measure of `A^κ`. -/
+/-- The product measure {name}`volume` of $`A^{\kappa}` is solved in every injective block
+{lean}`blk : B → κ`, with any bound $`M \ge \operatorname{vol}(R)^{|B|}` on the box of {lean}`R`: it
+is $`dw \otimes dy` for the constant kernel $`dy`. When {lean}`A` is a locally compact group whose
+{name}`volume` is a Haar measure, this is Haar measure of $`A^{\kappa}`. -/
 theorem isSolvedIn_volume [Fintype κ] [Fintype B] [SigmaFinite (volume : Measure A)]
     (hblk : Function.Injective blk) (hM : volume R ^ Fintype.card B ≤ M) :
     IsSolvedIn blk (volume : Measure (κ → A)) R M := by
@@ -132,12 +154,16 @@ theorem isSolvedIn_volume [Fintype κ] [Fintype B] [SigmaFinite (volume : Measur
     exact volume_measurePreserving_sumElim_comp_symm e
   · rwa [Kernel.const_apply, volume_pi_pi, Finset.prod_const, Finset.card_univ]
 
-/-- Splitting off inner coordinates. Let `ρ` be solved in the block `blk` with bound `M` on the box
-of `R`, and let `inner : ι → κ` be such that `inner` and `blk` together are injective. Then there
-are a finite type `η` of outer coordinates, a bijection `e : (η ⊕ ι) ⊕ B ≃ κ` restricting to
-`inner` on `ι` and to `blk` on `B`, and an s-finite kernel `ζ` from `A^η × A^ι` to `A^B` with
-`ζ_q(univ.pi fun _ ↦ R) ≤ M` for all `q`, such that joining the coordinates along `e` carries
-`(dy × dw) ⊗ ζ` to `ρ`. -/
+/-- Splitting off inner coordinates. Let {lean}`ρ` be solved in the block {lean}`blk` with bound
+{lean}`M` on the box of {lean}`R`, and let {lean}`inner : ι → κ` be such that
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` and {lean}`blk` together
+are injective. Then there are a finite type $`\eta` of outer coordinates, a bijection
+$`e : (\eta \oplus \iota) \oplus B \simeq \kappa` restricting to
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` on {lean}`ι` and to
+{lean}`blk` on {lean}`B`, and an s-finite kernel $`\zeta` from $`A^{\eta} \times A^{\iota}` to
+$`A^B` with $`\zeta_q` of the box {lean}`univ.pi fun (_ : B) ↦ R` at most {lean}`M` for all $`q`,
+such that joining the coordinates along $`e` carries $`(dy \times dw) \otimes \zeta` to {lean}`ρ`.
+-/
 theorem IsSolvedIn.exists_inner_chart [SigmaFinite (volume : Measure A)] {ι : Type*} [Fintype ι]
     {inner : ι → κ} (h : IsSolvedIn blk ρ R M)
     (h_inj : Function.Injective (Sum.elim inner blk)) :
@@ -177,16 +203,17 @@ theorem IsSolvedIn.exists_inner_chart [SigmaFinite (volume : Measure A)] {ι : T
   rw [h_eq]
   exact h_chart.comp h_base
 
-/-- The number of outer coordinates of a chart `e : (η ⊕ ι) ⊕ B ≃ κ`, as in
-`TauCeti.IsSolvedIn.exists_inner_chart`, is `|κ| - |ι| - |B|`. -/
+/-- The number of outer coordinates of a chart $`e : (\eta \oplus \iota) \oplus B \simeq \kappa`, as
+in {name}`TauCeti.IsSolvedIn.exists_inner_chart`, is $`|\kappa| - |\iota| - |B|`. -/
 theorem card_eq_of_inner_chart [Fintype κ] [Fintype B] {η ι : Type*} [Fintype η] [Fintype ι]
     (e : (η ⊕ ι) ⊕ B ≃ κ) :
     Fintype.card η = Fintype.card κ - Fintype.card ι - Fintype.card B := by
   rw [← Fintype.card_congr e, Fintype.card_sum, Fintype.card_sum]
   omega
 
-/-- In a chart `e : (η ⊕ ι) ⊕ B ≃ κ`, as in `TauCeti.IsSolvedIn.exists_inner_chart`, the box of `R`
-is the product of the boxes of `R` in the outer, the inner and the block coordinates. -/
+/-- In a chart $`e : (\eta \oplus \iota) \oplus B \simeq \kappa`, as in
+{name}`TauCeti.IsSolvedIn.exists_inner_chart`, the box of {lean}`R` is the product of the boxes of
+{lean}`R` in the outer, the inner and the block coordinates. -/
 theorem preimage_pi_of_inner_chart {A η ι : Type*} (e : (η ⊕ ι) ⊕ B ≃ κ) (R : Set A) :
     (fun p : ((η → A) × (ι → A)) × (B → A) ↦ Sum.elim (Sum.elim p.1.1 p.1.2) p.2 ∘ e.symm) ⁻¹'
         univ.pi (fun _ ↦ R) =
@@ -194,13 +221,16 @@ theorem preimage_pi_of_inner_chart {A η ι : Type*} (e : (η ⊕ ι) ⊕ B ≃ 
   ext p
   simp [e.surjective.forall, Sum.forall]
 
-/-- Let the measure of `A` be σ-finite and `κ` finite. Let `ρ` be the image of `(dy × dw) ⊗ ζ` under
-joining the coordinates along `e : (η ⊕ ι) ⊕ B ≃ κ`, as in `TauCeti.IsSolvedIn.exists_inner_chart`,
-where `ζ` is an s-finite kernel and `ζ_q` has mass at most `M` on the box of a measurable `R` for
-almost every `q`. Let `T` and `H` be functions with values in `ℝ≥0∞`, on `A^κ` and on `A^η × A^ι`,
-with `H` measurable. If `T` is at most `H(y, w)` at the vector joined from `y`, `w` and any block
-coordinates, then the integral of `T` over the box of `R` is at most `M` times the integral of `H`
-over the product of the boxes of `R` in `A^η` and `A^ι`. -/
+/-- Let the measure of {lean}`A` be σ-finite and {lean}`κ` finite. Let {lean}`ρ` be the image of
+$`(dy \times dw) \otimes \zeta` under joining the coordinates along
+$`e : (\eta \oplus \iota) \oplus B \simeq \kappa`, as in
+{name}`TauCeti.IsSolvedIn.exists_inner_chart`, where {lean}`ζ` is an s-finite kernel and $`\zeta_q`
+has mass at most {lean}`M` on the box of a measurable {lean}`R` for almost every $`q`. Let {lean}`T`
+and {lean}`H` be functions with values in $`\mathbb{R}\ge0\infty`, on $`A^{\kappa}` and on
+$`A^{\eta} \times A^{\iota}`, with {lean}`H` measurable. If {lean}`T` is at most $`H(y, w)` at the
+vector joined from $`y`, $`w` and any block coordinates, then the integral of {lean}`T` over the box
+of {lean}`R` is at most {lean}`M` times the integral of {lean}`H` over the product of the boxes of
+{lean}`R` in $`A^{\eta}` and $`A^{\iota}`. -/
 theorem setLIntegral_pi_le_of_inner_chart [Finite κ] [SigmaFinite (volume : Measure A)]
     {η ι : Type*} [Fintype η] [Fintype ι] (e : (η ⊕ ι) ⊕ B ≃ κ)
     {ζ : Kernel ((η → A) × (ι → A)) (B → A)} [IsSFiniteKernel ζ]
@@ -224,12 +254,14 @@ theorem setLIntegral_pi_le_of_inner_chart [Finite κ] [SigmaFinite (volume : Mea
     ((MeasurableSet.univ_pi fun _ ↦ hR).prod (.univ_pi fun _ ↦ hR)) (.univ_pi fun _ ↦ hR)
     (h_mass.mono fun _ h _ ↦ h) hH
 
-/-- Let the measure of `A` be σ-finite, let `ρ` be solved in the block `blk` with bound `M` on the
-box of a measurable `R`, and let `inner : ι → κ` be such that `inner` and `blk` together are
-injective, with `κ`, `ι` and `B` finite. For a nonnegative measurable function
-`G : (ι → A) → ℝ≥0∞` of the inner coordinates, the integral of `x ↦ G(x ∘ inner)` over the box of
-`R` is at most `vol(R) ^ (|κ| - |ι| - |B|) · M` times the integral of `G` over the box of `R` in
-`A^ι`. -/
+/-- Let the measure of {lean}`A` be σ-finite, let {lean}`ρ` be solved in the block {lean}`blk` with
+bound {lean}`M` on the box of a measurable {lean}`R`, and let {lean}`inner : ι → κ` be such that
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` and {lean}`blk` together
+are injective, with {lean}`κ`, {lean}`ι` and {lean}`B` finite. For a nonnegative measurable function
+$`G : (\iota \to A) \to \mathbb{R}\ge0\infty` of the inner coordinates, the integral of
+$`x \mapsto G(x \circ \operatorname{inner})` over the box of {lean}`R` is at most
+$`\operatorname{vol}(R)^{|\kappa| - |\iota| - |B|} \cdot M` times the integral of {lean}`G` over the
+box of {lean}`R` in $`A^{\iota}`. -/
 theorem IsSolvedIn.setLIntegral_le [Fintype κ] [Fintype B] [SigmaFinite (volume : Measure A)]
     {ι : Type*} [Fintype ι] {inner : ι → κ} (h : IsSolvedIn blk ρ R M) (hR : MeasurableSet R)
     (h_inj : Function.Injective (Sum.elim inner blk)) {G : (ι → A) → ℝ≥0∞} (hG : Measurable G) :

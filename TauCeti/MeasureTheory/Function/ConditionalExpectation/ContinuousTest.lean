@@ -11,18 +11,20 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.L1Projection
 import TauCeti.MeasureTheory.Integral.BoundedContinuousFunction
 
+set_option doc.verso true
+
 /-!
 # Testing conditional positivity with bounded continuous functions
 
-For a real integrable random variable `Y` and a measurable observation `X` in a
-pseudometrizable Borel space, assume the restriction of the measure to `σ(X)` is σ-finite.
-Then `E[Y | X] ≥ 0` almost everywhere if and only if
-`E[g(X) Y] ≥ 0` for every nonnegative bounded continuous `g`. This lets an identity
-available only for continuous tests give a sign on every event determined by `X`.
+For a real integrable random variable $`Y` and a measurable observation $`X` in a
+pseudometrizable Borel space, assume the restriction of the measure to $`\sigma(X)` is σ-finite.
+Then $`E[Y | X] \ge 0` almost everywhere if and only if
+$`E[g(X) Y] \ge 0` for every nonnegative bounded continuous $`g`. This lets an identity
+available only for continuous tests give a sign on every event determined by $`X`.
 
-The forward implication uses `TauCeti.MeasureTheory.integral_condExp_smul`. The converse
-uses `Integrable.setIntegral_preimage_nonneg_of_forall_integral_mul_nonneg` to test the
-conditional expectation on all measurable preimages.
+The forward implication uses {name}`TauCeti.MeasureTheory.integral_condExp_smul`. The converse uses
+{name (full := MeasureTheory.Integrable.setIntegral_preimage_nonneg_of_forall_integral_mul_nonneg)}`Integrable.setIntegral_preimage_nonneg_of_forall_integral_mul_nonneg`
+to test the conditional expectation on all measurable preimages.
 -/
 
 public section
@@ -34,8 +36,8 @@ namespace MeasureTheory
 variable {Ω E : Type*} [MeasurableSpace Ω] [TopologicalSpace E] [PseudoMetrizableSpace E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure Ω} {X : Ω → E} {Y : Ω → ℝ}
 
-/-- Conditional nonnegativity given `X` is equivalent to nonnegative pairings with every
-nonnegative bounded continuous function of `X`. -/
+/-- Conditional nonnegativity given {lean}`X` is equivalent to nonnegative pairings with every
+nonnegative bounded continuous function of {lean}`X`. -/
 theorem Integrable.condExp_comap_nonneg_iff (hY : Integrable Y μ) (hX : Measurable X)
     [SigmaFinite (μ.trim hX.comap_le)] :
     0 ≤ᵐ[μ] μ[Y | MeasurableSpace.comap X inferInstance] ↔

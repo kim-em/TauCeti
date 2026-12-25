@@ -9,34 +9,37 @@ public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
 import TauCeti.Analysis.Normed.Group.UniformContinuity
 import TauCeti.Topology.Algebra.Order.Field
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of bilinear products
 
-For a continuous bilinear map `B`, an essentially bounded `f` and a bounded `g`,
+For a continuous bilinear map $`B`, an essentially bounded $`f` and a bounded $`g`,
 
-`η_{B(f, g)}(r) ≤ ‖B‖ (2 N η_f(r) + M ε)`
+$`\eta_{B(f, g)}(r) \le \|B\| (2 N \eta_f(r) + M \varepsilon)`
 
-whenever `‖f‖ ≤ M` almost everywhere, `‖g‖ ≤ N`, and `g` varies by at most `ε` between points at
-distance less than `2 r` (`ContinuousLinearMap.vmoModulus_bilinear_le`). So `x ↦ B (f x) (g x)`
-has vanishing mean oscillation when `f` does and `g` is uniformly continuous
-(`TauCeti.MemVMO.bilinear`). Flattening the boundary of a domain multiplies the coefficients of
-an equation by derivatives of the chart, which are bounded and uniformly continuous; this result
-shows that coefficients of vanishing mean oscillation stay so. Applied twice, it bounds the mean
-oscillation of a two-sided product `x ↦ m x ∘ a x ∘ m' x` of operator fields by
-`4 N² η_a(r) + 3 M N ε` (`TauCeti.vmoModulus_clm_comp_comp_le`), the form in which an operator
-coefficient is conjugated by the derivative of a chart.
+whenever $`\|f\| \le M` almost everywhere, $`\|g\| \le N`, and $`g` varies by at most $`\varepsilon`
+between points at distance less than $`2 r` ({forward}`ContinuousLinearMap.vmoModulus_bilinear_le`).
+So $`x \mapsto B(f(x), g(x))` has vanishing mean oscillation when $`f` does and $`g` is uniformly
+continuous ({forward}`TauCeti.MemVMO.bilinear`). Flattening the boundary of a domain multiplies the
+coefficients of an equation by derivatives of the chart, which are bounded and uniformly continuous;
+this result shows that coefficients of vanishing mean oscillation stay so. Applied twice, it bounds
+the mean oscillation of a two-sided product $`x \mapsto m x \circ a x \circ m' x` of operator fields
+by $`4 N^2 \eta_a(r) + 3 M N \varepsilon` ({forward}`TauCeti.vmoModulus_clm_comp_comp_le`), the form
+in which an operator coefficient is conjugated by the derivative of a chart.
 
 ## The argument
 
-`B (f x) (g x) - B (f y) (g y) = B (f x - f y) (g x) + B (f y) (g x - g y)` bounds the average of
-`‖B (f x) (g x) - B (f y) (g y)‖` over pairs of points of a ball by
-`‖B‖ (N ⨍⨍ ‖f x - f y‖ + M ε)`, and the average of `‖f x - f y‖` over pairs is at most twice the
-mean oscillation of `f`.
+$`B(f(x), g(x)) - B(f(y), g(y)) = B(f(x) - f(y), g(x)) + B(f(y), g(x) - g(y))` bounds the average of
+$`\|B (f x) (g x) - B (f y) (g y)\|` over pairs of points of a ball by
+$`\|B\| \left(N \unicode{x2A0D}\!\!\unicode{x2A0D} \|f(x) - f(y)\| + M \varepsilon\right)`, and the
+average of $`\|f x - f y\|` over pairs is at most twice the mean oscillation of $`f`.
 
 ## References
 
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405.
 -/
 
@@ -54,10 +57,11 @@ variable {X F G H : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasu
   [NormedSpace ℝ G] [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H] {μ : Measure X}
   {f : X → F} {g : X → G}
 
-/-- **Mean oscillation of a product.** Let `B` be a continuous bilinear map, `f` bounded by `M`
-almost everywhere and `g` bounded by `N`, and suppose that `g` varies by at most `ε` between points
-at distance less than `2 r`. Then the mean oscillation of `x ↦ B (f x) (g x)` on balls of radius at
-most `r` is at most `‖B‖ (2 N η_f(r) + M ε)`. -/
+/-- *Mean oscillation of a product.* Let {lean}`B` be a continuous bilinear map, {lean}`f` bounded
+by {lean}`M` almost everywhere and {lean}`g` bounded by {lean}`N`, and suppose that {lean}`g` varies
+by at most {lean}`ε` between points at distance less than $`2 r`. Then the mean oscillation of
+$`x \mapsto B(f(x), g(x))` on balls of radius at most {lean}`r` is at most
+$`\|B\| (2 N \eta_f(r) + M \varepsilon)`. -/
 theorem _root_.ContinuousLinearMap.vmoModulus_bilinear_le (B : F →L[ℝ] G →L[ℝ] H)
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) {M N : ℝ≥0} {ε : ℝ≥0∞} {r : ℝ}
     (hfM : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ M) (hgN : ∀ x, ‖g x‖ₑ ≤ N)
@@ -106,9 +110,9 @@ theorem _root_.ContinuousLinearMap.vmoModulus_bilinear_le (B : F →L[ℝ] G →
         exact setLAverage_enorm_sub_setAverage_le_vmoModulus f μ c hs
     _ = ‖B‖ₑ * (2 * N * vmoModulus f μ r + M * ε) := by ring
 
-/-- **Products with uniformly continuous functions.** Let `B` be a continuous bilinear map. If `f`
-has vanishing mean oscillation and is essentially bounded, and `g` is bounded and uniformly
-continuous, then `x ↦ B (f x) (g x)` has vanishing mean oscillation. -/
+/-- *Products with uniformly continuous functions.* Let {lean}`B` be a continuous bilinear map. If
+{lean}`f` has vanishing mean oscillation and is essentially bounded, and {lean}`g` is bounded and
+uniformly continuous, then $`x \mapsto B(f(x), g(x))` has vanishing mean oscillation. -/
 theorem MemVMO.bilinear [SecondCountableTopology X] (B : F →L[ℝ] G →L[ℝ] H) (hf : MemVMO f μ)
     {M N : ℝ≥0} (hfM : ∀ᵐ x ∂μ, ‖f x‖ ≤ M) (hg : UniformContinuous g) (hgN : ∀ x, ‖g x‖ ≤ N) :
     MemVMO (fun x => B (f x) (g x)) μ := by
@@ -154,10 +158,11 @@ theorem MemVMO.bilinear [SecondCountableTopology X] (B : F →L[ℝ] G →L[ℝ]
     simp only [mul_zero, add_zero] at hlim
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ => zero_le) hη
 
-/-- **Mean oscillation of a two-sided product of operator fields.** Let `a` be a field of
-operators bounded by `M` almost everywhere, and let `m` and `m'` be fields of operators bounded by
-`N` that vary by at most `ε` between points at distance less than `2 r`. Then the mean oscillation
-of `x ↦ m x ∘ a x ∘ m' x` on balls of radius at most `r` is at most `4 N² η_a(r) + 3 M N ε`. -/
+/-- *Mean oscillation of a two-sided product of operator fields.* Let {lean}`a` be a field of
+operators bounded by {lean}`M` almost everywhere, and let {lean}`m` and {lean}`m'` be fields of
+operators bounded by {lean}`N` that vary by at most {lean}`ε` between points at distance less than
+$`2 r`. Then the mean oscillation of $`x \mapsto m x \circ a x \circ m' x` on balls of radius at
+most {lean}`r` is at most $`4 N^2 \eta_a(r) + 3 M N \varepsilon`. -/
 theorem vmoModulus_clm_comp_comp_le {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [CompleteSpace V] {a m m' : X → V →L[ℝ] V} (ha : AEStronglyMeasurable a μ)
     (hm : AEStronglyMeasurable m μ) (hm' : AEStronglyMeasurable m' μ) {M N : ℝ≥0} {ε : ℝ≥0∞}

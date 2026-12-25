@@ -12,43 +12,50 @@ import Mathlib.MeasureTheory.Integral.SetToL1.L1
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bochner `L¹` as a completed projective tensor product
+# Bochner $`L^1` as a completed projective tensor product
 
-For an arbitrary measure `μ` and a Banach space `X` over `𝕜 = ℝ` or `ℂ`, the bounded bilinear map
-`(φ, x) ↦ [s ↦ φ s • x]` from `L¹(μ) × X` to the Bochner space `L¹(μ; X)` extends to a linear
-isometric equivalence
+For an arbitrary measure $`\mu` and a Banach space $`X` over $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`, the bounded bilinear map $`(\varphi, x) \mapsto [s \mapsto \varphi s \cdot x]` from
+$`L^1(\mu) \times X` to the Bochner space $`L^1(\mu; X)` extends to a linear isometric equivalence
 
-`L¹(μ) ⊗̂π X ≃ₗᵢ L¹(μ; X)`
+$`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq_{\ell i} L^1(\mu; X)`
 
-between the completed projective tensor product and Bochner `L¹`. Thus every Bochner-integrable
-function is represented by a projective tensor, with the Bochner `L¹` norm equal to the projective
-norm, and bounded bilinear maps on `L¹(μ) × X` act on `L¹(μ; X)`.
+between the completed projective tensor product and Bochner $`L^1`. Thus every Bochner-integrable
+function is represented by a projective tensor, with the Bochner $`L^1` norm equal to the projective
+norm, and bounded bilinear maps on $`L^1(\mu) \times X` act on $`L^1(\mu; X)`.
 
 ## Main declarations
 
-* `TauCeti.lpOneTensorEquiv`: the linear isometric equivalence
-  `CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X ≃ₗᵢ[𝕜] Lp X 1 μ`.
-* `TauCeti.lpOneTensorEquiv_coe_tmul` and `TauCeti.coeFn_lpOneTensorEquiv_coe_tmul`: it sends
-  `φ ⊗ x` to the class of `s ↦ φ s • x`.
-* `TauCeti.lpOneTensorEquiv_symm_indicatorConstLp`: its inverse sends `𝟙_A x` to `𝟙_A ⊗ x`.
-* `TauCeti.lpOneTensorEquiv_mapL_id` and `TauCeti.lpOneTensorEquiv_mapL_compMeasurePreserving`:
-  naturality under bounded operators of the target and measure-preserving pullbacks.
+* {forward}`TauCeti.lpOneTensorEquiv`: the linear isometric equivalence
+  $`\operatorname{CompletedProjectiveTensor}(\mathbb{k}, \operatorname{Lp}(\mathbb{k}, 1, \mu), X) \simeq_{\ell i}^{\mathbb{k}} \operatorname{Lp}(X, 1, \mu)`.
+* {forward}`TauCeti.lpOneTensorEquiv_coe_tmul` and
+  {forward}`TauCeti.coeFn_lpOneTensorEquiv_coe_tmul`: it sends $`\varphi \otimes x` to the class of
+  $`s \mapsto \varphi s \cdot x`.
+* {forward}`TauCeti.lpOneTensorEquiv_symm_indicatorConstLp`: its inverse sends $`𝟙_A x` to
+  $`𝟙_A \otimes x`.
+* {forward}`TauCeti.lpOneTensorEquiv_mapL_id` and
+  {forward}`TauCeti.lpOneTensorEquiv_mapL_compMeasurePreserving`: naturality under bounded operators
+  of the target and measure-preserving pullbacks.
 
 ## Implementation notes
 
 The map is a contraction by the universal property of the completed projective tensor product,
-`TauCeti.CompletedProjectiveTensor.liftIsometry`. For the reverse inequality, a bounded functional
-`ℓ` on `L¹(μ) ⊗̂π X` gives the set function `A ↦ (x ↦ ℓ (𝟙_A ⊗ x))`, dominated by `‖ℓ‖ μ A`;
-Mathlib's extension of dominated set functions, `MeasureTheory.L1.setToL1'`, turns it into a
-functional on `L¹(μ; X)` of norm at most `‖ℓ‖` that recovers `ℓ`, and the Hahn–Banach theorem
-bounds the projective norm by the Bochner norm. Surjectivity follows from density of the simple
-functions in `L¹(μ; X)`.
+{name}`TauCeti.CompletedProjectiveTensor.liftIsometry`. For the reverse inequality, a bounded
+functional $`\mathcal{l}` on $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X` gives the set function
+$`A \mapsto (x \mapsto \mathcal{l} (𝟙_A \otimes x))`, dominated by $`\|\mathcal{l}\| \mu A`;
+Mathlib's extension of dominated set functions, {name}`MeasureTheory.L1.setToL1'`, turns it into a
+functional on $`L^1(\mu; X)` of norm at most $`\|\mathcal{l}\|` that recovers $`\mathcal{l}`, and
+the Hahn–Banach theorem bounds the projective norm by the Bochner norm. Surjectivity follows from
+density of the simple functions in $`L^1(\mu; X)`.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, Example 2.19.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, Example 2.19.
 -/
 
 public section
@@ -64,7 +71,7 @@ variable {𝕜 S S' X Y : Type*} [RCLike 𝕜] [MeasurableSpace S] [MeasurableSp
   {μ : Measure S} {μ' : Measure S'}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- A pure tensor whose `L¹` factor is an indicator `𝟙_A c` equals `𝟙_A ⊗ (c • x)`. -/
+/-- A pure tensor whose $`L^1` factor is an indicator $`𝟙_A c` equals $`𝟙_A \otimes (c \cdot x)`. -/
 private theorem tmul_indicatorConstLp {A : Set S} (hA : MeasurableSet A) (hμA : μ A ≠ ∞)
     (c : 𝕜) (x : X) :
     CompletedProjectiveTensor.tmulL (𝕜 := 𝕜) (indicatorConstLp 1 hA hμA c) x =
@@ -78,8 +85,9 @@ section SetFunction
 variable [NormedSpace ℝ X] [IsScalarTower ℝ 𝕜 X]
 
 open Classical in
-/-- The set function `A ↦ (x ↦ ℓ (𝟙_A ⊗ x))` attached to a functional `ℓ` on `L¹(μ) ⊗̂π X`, set
-to zero on sets that are not measurable of finite measure. -/
+/-- The set function $`A \mapsto (x \mapsto \mathcal{l} (𝟙_A \otimes x))` attached to a functional
+{lean}`ℓ` on $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X`, set to zero on sets that are not measurable
+of finite measure. -/
 private def tensorSetFunction (ℓ : StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X))
     (A : Set S) : X →L[ℝ] 𝕜 :=
   if h : MeasurableSet A ∧ μ A ≠ ∞ then
@@ -119,8 +127,9 @@ private theorem dominatedFinMeasAdditive_tensorSetFunction
           rw [norm_indicatorConstLp one_ne_zero ENNReal.one_ne_top]
           simp [mul_assoc]
 
-/-- The functional on `L¹(μ; X)` induced by a functional `ℓ` on `L¹(μ) ⊗̂π X`: the extension of
-the set function `A ↦ (x ↦ ℓ (𝟙_A ⊗ x))`. -/
+/-- The functional on $`L^1(\mu; X)` induced by a functional {lean}`ℓ` on
+$`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X`: the extension of the set function
+$`A \mapsto (x \mapsto \mathcal{l} (𝟙_A \otimes x))`. -/
 private def tensorFunctional (ℓ : StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X)) :
     StrongDual 𝕜 (Lp X 1 μ) :=
   L1.setToL1' 𝕜 (dominatedFinMeasAdditive_tensorSetFunction ℓ) (tensorSetFunction_smul ℓ)
@@ -144,7 +153,8 @@ end SetFunction
 variable [CompleteSpace X] [CompleteSpace Y]
 
 variable (𝕜 X μ) in
-/-- The contraction `L¹(μ) ⊗̂π X → L¹(μ; X)` sending `φ ⊗ x` to the class of `s ↦ φ s • x`. -/
+/-- The contraction $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \to L^1(\mu; X)` sending
+$`\varphi \otimes x` to the class of $`s \mapsto \varphi s \cdot x`. -/
 private def lpOneTensorL : CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X →L[𝕜] Lp X 1 μ :=
   CompletedProjectiveTensor.liftIsometry 𝕜 _ _ _
     (ContinuousLinearMap.compLpL₂ 1 μ (ContinuousLinearMap.lsmul 𝕜 𝕜).flip).flip
@@ -210,24 +220,28 @@ private theorem norm_lpOneTensorL (u : CompletedProjectiveTensor 𝕜 (Lp 𝕜 1
   exact norm_tensorFunctional_apply_le ℓ _
 
 variable (𝕜 X μ) in
-/-- **Bochner `L¹` is a completed projective tensor product.** For an arbitrary measure `μ` and a
-Banach space `X`, the map `φ ⊗ x ↦ [s ↦ φ s • x]` extends to a linear isometric equivalence
-`L¹(μ) ⊗̂π X ≃ₗᵢ L¹(μ; X)`. -/
+/-- *Bochner $`L^1` is a completed projective tensor product.* For an arbitrary measure {lean}`μ`
+and a Banach space {lean}`X`, the map $`\varphi \otimes x \mapsto [s \mapsto \varphi s \cdot x]`
+extends to a linear isometric equivalence
+$`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq_{\ell i} L^1(\mu; X)`. -/
 def lpOneTensorEquiv : CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X ≃ₗᵢ[𝕜] Lp X 1 μ :=
   LinearIsometryEquiv.ofSurjective
     { toLinearMap := (lpOneTensorL 𝕜 X μ).toLinearMap
       norm_map' := norm_lpOneTensorL }
     (surjective_lpOneTensorL <| AddMonoidHomClass.isometry_of_norm _ norm_lpOneTensorL)
 
-/-- The isometry `L¹(μ) ⊗̂π X ≃ L¹(μ; X)` sends `φ ⊗ x` to the class of `s ↦ φ s • x`, written as
-the composition of `φ` with `c ↦ c • x`. -/
+/-- The isometry $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq L^1(\mu; X)` sends
+$`\varphi \otimes x` to the class of $`s \mapsto \varphi s \cdot x`, written as the composition of
+{lean}`φ` with $`c \mapsto c \cdot x`.
+-/
 @[simp]
 theorem lpOneTensorEquiv_coe_tmul (φ : Lp 𝕜 1 μ) (x : X) :
     lpOneTensorEquiv 𝕜 X μ (⟨φ ⊗ₜ x⟩ : ProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X) =
       (ContinuousLinearMap.toSpanSingleton 𝕜 x).compLp φ :=
   lpOneTensorL_coe_tmul φ x
 
-/-- The isometry `L¹(μ) ⊗̂π X ≃ L¹(μ; X)` sends `φ ⊗ x` to the class of `s ↦ φ s • x`. -/
+/-- The isometry $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq L^1(\mu; X)` sends
+$`\varphi \otimes x` to the class of $`s \mapsto \varphi s \cdot x`. -/
 theorem coeFn_lpOneTensorEquiv_coe_tmul (φ : Lp 𝕜 1 μ) (x : X) :
     lpOneTensorEquiv 𝕜 X μ (⟨φ ⊗ₜ x⟩ : ProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X) =ᵐ[μ]
       fun s ↦ φ s • x := by
@@ -236,7 +250,8 @@ theorem coeFn_lpOneTensorEquiv_coe_tmul (φ : Lp 𝕜 1 μ) (x : X) :
     with s hs
   rw [hs, ContinuousLinearMap.toSpanSingleton_apply]
 
-/-- The isometry `L¹(μ) ⊗̂π X ≃ L¹(μ; X)` sends `𝟙_A c ⊗ x` to `𝟙_A (c • x)`. -/
+/-- The isometry $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq L^1(\mu; X)` sends
+$`𝟙_A c \otimes x` to $`𝟙_A (c \cdot x)`. -/
 theorem lpOneTensorEquiv_coe_tmul_indicatorConstLp {A : Set S} (hA : MeasurableSet A)
     (hμA : μ A ≠ ∞) (c : 𝕜) (x : X) :
     lpOneTensorEquiv 𝕜 X μ
@@ -245,8 +260,8 @@ theorem lpOneTensorEquiv_coe_tmul_indicatorConstLp {A : Set S} (hA : MeasurableS
   rw [lpOneTensorEquiv_coe_tmul, ContinuousLinearMap.compLp_indicatorConstLp,
     ContinuousLinearMap.toSpanSingleton_apply]
 
-/-- The inverse of the isometry `L¹(μ) ⊗̂π X ≃ L¹(μ; X)` sends the indicator `𝟙_A x` of a set of
-finite measure to the pure tensor `𝟙_A ⊗ x`. -/
+/-- The inverse of the isometry $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq L^1(\mu; X)` sends
+the indicator $`𝟙_A x` of a set of finite measure to the pure tensor $`𝟙_A \otimes x`. -/
 @[simp]
 theorem lpOneTensorEquiv_symm_indicatorConstLp {A : Set S} (hA : MeasurableSet A)
     (hμA : μ A ≠ ∞) (x : X) :
@@ -254,8 +269,10 @@ theorem lpOneTensorEquiv_symm_indicatorConstLp {A : Set S} (hA : MeasurableSet A
       (⟨indicatorConstLp 1 hA hμA (1 : 𝕜) ⊗ₜ x⟩ : ProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X) := by
   rw [LinearIsometryEquiv.symm_apply_eq, lpOneTensorEquiv_coe_tmul_indicatorConstLp, one_smul]
 
-/-- Naturality of `L¹(μ) ⊗̂π X ≃ L¹(μ; X)` in the target: a bounded operator `T : X → Y` acting on
-the second tensor factor corresponds to pointwise composition with `T` on Bochner `L¹`. -/
+/-- Naturality of $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq L^1(\mu; X)` in the target: a
+bounded operator $`T : X \to Y` acting on the second tensor factor corresponds to pointwise
+composition with {lean}`T` on Bochner $`L^1`.
+-/
 theorem lpOneTensorEquiv_mapL_id [NormedSpace ℝ Y] [IsScalarTower ℝ 𝕜 Y] (T : X →L[𝕜] Y)
     (u : CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X) :
     lpOneTensorEquiv 𝕜 Y μ (CompletedProjectiveTensor.mapL (.id 𝕜 _) T u) =
@@ -271,8 +288,9 @@ theorem lpOneTensorEquiv_mapL_id [NormedSpace ℝ Y] [IsScalarTower ℝ 𝕜 Y] 
     ContinuousLinearMap.compLpL_apply, ContinuousLinearMap.compLp_compLp,
     ContinuousLinearMap.comp_toSpanSingleton]
 
-/-- Naturality of `L¹(μ) ⊗̂π X ≃ L¹(μ; X)` under measure-preserving maps: pulling back the scalar
-factor along a measure-preserving `g` corresponds to pulling back Bochner `L¹` along `g`. -/
+/-- Naturality of $`L^1(\mu) \mathbin{\hat{\otimes}_\pi} X \simeq L^1(\mu; X)` under
+measure-preserving maps: pulling back the scalar factor along a measure-preserving {lean}`g`
+corresponds to pulling back Bochner $`L^1` along {lean}`g`. -/
 theorem lpOneTensorEquiv_mapL_compMeasurePreserving {g : S' → S} (hg : MeasurePreserving g μ' μ)
     (u : CompletedProjectiveTensor 𝕜 (Lp 𝕜 1 μ) X) :
     lpOneTensorEquiv 𝕜 X μ' (CompletedProjectiveTensor.mapL

@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.PiSystem
 public import TauCeti.Topology.MetricSpace.Ultra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls generate the Borel σ-algebra of an ultrametric space
@@ -18,10 +21,10 @@ nested or disjoint. Hence the closed balls of positive radius form a topological
 
 ## Main results
 
-* `IsUltrametricDist.borel_eq_generateFrom_closedBall`: the closed balls of positive radius (a
-  basis of the topology, `IsUltrametricDist.isTopologicalBasis_closedBall`) generate the Borel
-  σ-algebra of a second-countable ultrametric space.
-* `IsUltrametricDist.isPiSystem_closedBall`: they form a π-system.
+* {forward}`IsUltrametricDist.borel_eq_generateFrom_closedBall`: the closed balls of positive radius
+  (a basis of the topology, {name}`IsUltrametricDist.isTopologicalBasis_closedBall`) generate the
+  Borel σ-algebra of a second-countable ultrametric space.
+* {forward}`IsUltrametricDist.isPiSystem_closedBall`: they form a π-system.
 -/
 
 public section

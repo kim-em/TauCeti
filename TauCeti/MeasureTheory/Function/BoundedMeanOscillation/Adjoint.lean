@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of the adjoint of an operator field
 
 Taking adjoints of operators between complete inner product spaces is a real linear isometric
-equivalence (`ContinuousLinearMap.adjointRealLinearIsometryEquiv`), so it commutes with averages
-and preserves distances. Hence the field of adjoints `x ↦ (f x)†` of an operator field `f` has the
-same VMO modulus and the same BMO seminorm as `f`, and it has bounded or vanishing mean oscillation
-exactly when `f` does.
+equivalence ({name}`ContinuousLinearMap.adjointRealLinearIsometryEquiv`), so it commutes with
+averages and preserves distances. Hence the field of adjoints $`x \mapsto (f(x))^\dagger` of an
+operator field $`f` has the same VMO modulus and the same BMO seminorm as $`f`, and it has bounded
+or vanishing mean oscillation exactly when $`f` does.
 
 ## Main declarations
 
-* `ContinuousLinearMap.vmoModulus_adjoint`: the equality for the VMO modulus.
-* `ContinuousLinearMap.bmoSeminorm_adjoint`: the equality for the BMO seminorm.
-* `ContinuousLinearMap.memBMO_adjoint_iff`, `ContinuousLinearMap.memVMO_adjoint_iff`: bounded and
-  vanishing mean oscillation of the field of adjoints are those of `f`.
+* {forward}`ContinuousLinearMap.vmoModulus_adjoint`: the equality for the VMO modulus.
+* {forward}`ContinuousLinearMap.bmoSeminorm_adjoint`: the equality for the BMO seminorm.
+* {forward}`ContinuousLinearMap.memBMO_adjoint_iff`,
+  {forward}`ContinuousLinearMap.memVMO_adjoint_iff`: bounded and vanishing mean oscillation of the
+  field of adjoints are those of $`f`.
 -/
 
 public section

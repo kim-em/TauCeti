@@ -9,21 +9,24 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Linfty.Basic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Partition
 public import TauCeti.MeasureTheory.MeasurableSpace.Discrete
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conditional expectation on `L∞` for a finite partition
+# The conditional expectation on $`L^\infty` for a finite partition
 
 On a finite discrete space with counting measure, the σ-algebra pulled back along a map
-`q : α → β` is the σ-algebra of the partition of `α` into the fibres of `q`. The conditional
-expectation on `L∞` with respect to it averages over each fibre; the formula is derived from
-`TauCeti.condExp_comap_count` for Mathlib's `condExp`.
+$`q : \alpha \to \beta` is the σ-algebra of the partition of $`\alpha` into the fibres of $`q`. The
+conditional expectation on $`L^\infty` with respect to it averages over each fibre; the formula is
+derived from {name}`TauCeti.condExp_comap_count` for Mathlib's {name}`MeasureTheory.condExp`.
 
 ## Main declarations
 
-* `TauCeti.condExpLinftyCLM_comap_count_ae_eq_fiberAverage`: the formula
-  `E[g | q] = fiberAverage q g` for the conditional expectation on `L∞`.
-* `TauCeti.condExpLinftyCLM_comap_count_toLp`: the formula above for the `L∞` class
-  `MemLp.of_discrete.toLp f` of a function `f`.
+* {forward}`TauCeti.condExpLinftyCLM_comap_count_ae_eq_fiberAverage`: the formula
+  $`E[g \mid q] = \operatorname{fiberAverage}(q, g)` for the conditional expectation on $`L^\infty`.
+* {forward}`TauCeti.condExpLinftyCLM_comap_count_toLp`: the formula above for the $`L^\infty` class
+  {forward_lean (ns := MeasureTheory)}`MemLp.of_discrete.toLp f` of a function $`f`.
 -/
 
 public section
@@ -43,8 +46,8 @@ variable {α β : Type*} [Fintype α] [DecidableEq β] (q : α → β)
   [MeasurableSpace α] [DiscreteMeasurableSpace α] (𝕜 : Type*) [RCLike 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] [NormedSpace 𝕜 F]
 
-/-- On a finite discrete space with counting measure, the conditional expectation on `L∞` with
-respect to the σ-algebra pulled back along `q` averages over each fibre. -/
+/-- On a finite discrete space with counting measure, the conditional expectation on $`L^\infty`
+with respect to the σ-algebra pulled back along {lean}`q` averages over each fibre. -/
 theorem condExpLinftyCLM_comap_count_ae_eq_fiberAverage
     (g : Lp F ∞ (Measure.count : Measure α)) :
     (condExpLinftyCLM 𝕜 F (MeasurableSpace.le_of_discrete (MeasurableSpace.comap q ⊤))
@@ -52,8 +55,8 @@ theorem condExpLinftyCLM_comap_count_ae_eq_fiberAverage
   rw [← condExp_comap_count q]
   exact condExpLinftyCLM_ae_eq_condExp 𝕜 g Integrable.of_finite
 
-/-- On a finite discrete space with counting measure, the conditional expectation on `L∞` for
-the fibres of `q` of the class of `f` is the class of the fibre average of `f`. -/
+/-- On a finite discrete space with counting measure, the conditional expectation on $`L^\infty` for
+the fibres of {lean}`q` of the class of {lean}`f` is the class of the fibre average of {lean}`f`. -/
 @[simp]
 theorem condExpLinftyCLM_comap_count_toLp (f : α → F) :
     condExpLinftyCLM 𝕜 F (MeasurableSpace.le_of_discrete (MeasurableSpace.comap q ⊤))

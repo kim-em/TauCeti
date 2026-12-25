@@ -6,28 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.L0.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Indicator-constant classes in `L⁰(μ; E)`
+# Indicator-constant classes in $`L^0(\mu; E)`
 
-For a null-measurable set `s` and a constant `c : E`, `TauCeti.L0.indicatorConst hs c` is the
-class in `TauCeti.L0 E μ` of `s.indicator (fun _ ↦ c)`. Unlike `MeasureTheory.indicatorConstLp`,
-no finiteness assumption on `μ s` is required.
+For a null-measurable set $`s` and a constant $`c : E`, {forward}`TauCeti.L0.indicatorConst` applied
+to $`hs` and $`c` is the class in $`\operatorname{L0}(E, \mu)` of
+$`\operatorname{indicator}(s, \_ \mapsto c)`. Unlike {name}`MeasureTheory.indicatorConstLp`, no
+finiteness assumption on $`\mu s` is required.
 
-On a finite measure space, `TauCeti.L0.dist_indicatorConst_zero` evaluates the `L⁰` distance from
-an indicator-constant class to `0` as `μ.real s * (dist c 0 / (1 + dist c 0))`, yielding
-`μ.real s / 2` for a unit-height real indicator (`TauCeti.L0.dist_indicatorConst_one_zero`), in
-contrast to its disagreement measure `μ.real s` (`TauCeti.L0.measureReal_indicatorConst_ne_zero`).
+On a finite measure space, {forward}`TauCeti.L0.dist_indicatorConst_zero` evaluates the $`L^0`
+distance from an indicator-constant class to $`0` as
+$`\operatorname{real}(\mu)(s) \cdot \frac{\operatorname{dist}(c, 0)}{1 + \operatorname{dist}(c, 0)}`,
+yielding $`\operatorname{real}(\mu)(s) / 2` for a unit-height real indicator
+({forward}`TauCeti.L0.dist_indicatorConst_one_zero`), in contrast to its disagreement measure
+$`\operatorname{real}(\mu)(s)` ({forward}`TauCeti.L0.measureReal_indicatorConst_ne_zero`).
 
 ## Main declarations
 
-* `TauCeti.L0.indicatorConst`: class in `L0 E μ` of `s.indicator (fun _ ↦ c)` for a
-  null-measurable set `s`.
-* `TauCeti.L0.indicatorConst_add`, `indicatorConst_neg`, `indicatorConst_sub`,
-  `smul_indicatorConst`, `ofLp_indicatorConstLp`: algebraic and `Lᵖ` compatibility laws.
-* `TauCeti.L0.dist_indicatorConst_zero`, `measureReal_indicatorConst_ne_zero`,
-  `dist_indicatorConst_one_zero`: closed-form `L⁰` distance and support measure of indicator
-  classes.
+* {forward}`TauCeti.L0.indicatorConst`: class in $`L_0 E \mu` of
+  $`\operatorname{indicator}(s, \_ \mapsto c)` for a null-measurable set $`s`.
+* {forward}`TauCeti.L0.indicatorConst_add`,
+  {forward (full := TauCeti.L0.indicatorConst_neg)}`indicatorConst_neg`,
+  {forward (full := TauCeti.L0.indicatorConst_sub)}`indicatorConst_sub`,
+  {forward (full := TauCeti.L0.smul_indicatorConst)}`smul_indicatorConst`,
+  {forward (full := TauCeti.L0.ofLp_indicatorConstLp)}`ofLp_indicatorConstLp`: algebraic and $`L^p`
+  compatibility laws.
+* {forward}`TauCeti.L0.dist_indicatorConst_zero`,
+  {forward (full := TauCeti.L0.measureReal_indicatorConst_ne_zero)}`measureReal_indicatorConst_ne_zero`,
+  {forward (full := TauCeti.L0.dist_indicatorConst_one_zero)}`dist_indicatorConst_one_zero`:
+  closed-form $`L^0` distance and support measure of indicator classes.
 -/
 
 public noncomputable section
@@ -39,20 +50,22 @@ namespace TauCeti.L0
 
 variable {Ω E : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- Class in `L0 E μ` of the indicator `s.indicator (fun _ ↦ c)` of a null-measurable set `s`.
-Unlike `MeasureTheory.indicatorConstLp`, no finiteness hypothesis on `μ s` is required. -/
+/-- Class in {lean}`L0 E μ` of the indicator {lean}`s.indicator (fun _ ↦ c)` of a null-measurable
+set {lean}`s`. Unlike {name}`MeasureTheory.indicatorConstLp`, no finiteness hypothesis on
+{lean}`μ s` is required. -/
 def indicatorConst [TopologicalSpace E] [Zero E] {s : Set Ω} (hs : NullMeasurableSet s μ) (c : E) :
     L0 E μ :=
   ofFun (s.indicator fun _ ↦ c) (aestronglyMeasurable_const.indicator₀ hs)
 
-/-- `indicatorConst hs c` is the `L0.ofFun` class of `s.indicator (fun _ ↦ c)`. -/
+/-- {lean}`indicatorConst hs c` is the {name}`L0.ofFun` class of {lean}`s.indicator (fun _ ↦ c)`. -/
 theorem indicatorConst_eq_ofFun [TopologicalSpace E] [Zero E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c : E) :
     indicatorConst hs c =
       ofFun (s.indicator fun _ ↦ c) (aestronglyMeasurable_const.indicator₀ hs) :=
   (rfl)
 
-/-- Forgetting the wrapper on `indicatorConst` gives the native quotient class of the indicator. -/
+/-- Forgetting the wrapper on {name}`indicatorConst` gives the native quotient class of the
+indicator. -/
 @[simp]
 theorem toAEEqFun_indicatorConst [TopologicalSpace E] [Zero E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c : E) :
@@ -60,14 +73,14 @@ theorem toAEEqFun_indicatorConst [TopologicalSpace E] [Zero E] {s : Set Ω}
       AEEqFun.mk (s.indicator fun _ ↦ c) (aestronglyMeasurable_const.indicator₀ hs) :=
   toAEEqFun_ofFun _ _
 
-/-- The representative of `indicatorConst hs c` agrees with `s.indicator (fun _ ↦ c)` almost
-everywhere. -/
+/-- The representative of {lean}`indicatorConst hs c` agrees with {lean}`s.indicator (fun _ ↦ c)`
+almost everywhere. -/
 theorem coeFn_indicatorConst [TopologicalSpace E] [Zero E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c : E) :
     (indicatorConst hs c : Ω → E) =ᵐ[μ] s.indicator fun _ ↦ c :=
   coeFn_ofFun _ _
 
-/-- The indicator of the empty set in `L0` is `0`. -/
+/-- The indicator of the empty set in {name}`L0` is $`0`. -/
 @[simp]
 theorem indicatorConst_empty [TopologicalSpace E] [Zero E]
     (hs : NullMeasurableSet (∅ : Set Ω) μ) (c : E) :
@@ -75,7 +88,7 @@ theorem indicatorConst_empty [TopologicalSpace E] [Zero E]
   rw [indicatorConst_eq_ofFun, ofFun_eq_zero]
   simp [Pi.zero_def]
 
-/-- The indicator with value `0` in `L0` is `0`. -/
+/-- The indicator with value $`0` in {name}`L0` is $`0`. -/
 @[simp]
 theorem indicatorConst_zero [TopologicalSpace E] [Zero E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) :
@@ -83,7 +96,7 @@ theorem indicatorConst_zero [TopologicalSpace E] [Zero E] {s : Set Ω}
   rw [indicatorConst_eq_ofFun, ofFun_eq_zero]
   simp [Pi.zero_def]
 
-/-- The indicator of `Set.univ` in `L0` is the constant class `const μ c`. -/
+/-- The indicator of {name}`Set.univ` in {name}`L0` is the constant class {lean}`const μ c`. -/
 @[simp]
 theorem indicatorConst_univ [TopologicalSpace E] [Zero E]
     (hs : NullMeasurableSet (Set.univ : Set Ω) μ) (c : E) :
@@ -91,7 +104,7 @@ theorem indicatorConst_univ [TopologicalSpace E] [Zero E]
   rw [indicatorConst_eq_ofFun, ← ofFun_const, ofFun_eq_ofFun]
   simp
 
-/-- `indicatorConst` commutes with addition in the constant value. -/
+/-- {name}`indicatorConst` commutes with addition in the constant value. -/
 theorem indicatorConst_add [TopologicalSpace E] [AddZeroClass E] [ContinuousAdd E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c c' : E) :
     indicatorConst hs (c + c') = indicatorConst hs c + indicatorConst hs c' := by
@@ -99,14 +112,14 @@ theorem indicatorConst_add [TopologicalSpace E] [AddZeroClass E] [ContinuousAdd 
     ofFun_eq_ofFun]
   exact Filter.EventuallyEq.of_eq (Set.indicator_add _ _ _)
 
-/-- `indicatorConst` commutes with negation in the constant value. -/
+/-- {name}`indicatorConst` commutes with negation in the constant value. -/
 theorem indicatorConst_neg [TopologicalSpace E] [AddGroup E] [IsTopologicalAddGroup E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c : E) :
     indicatorConst hs (-c) = -indicatorConst hs c := by
   rw [indicatorConst_eq_ofFun, indicatorConst_eq_ofFun, neg_ofFun, ofFun_eq_ofFun]
   exact Filter.EventuallyEq.of_eq (Set.indicator_neg _ _)
 
-/-- `indicatorConst` commutes with subtraction in the constant value. -/
+/-- {name}`indicatorConst` commutes with subtraction in the constant value. -/
 theorem indicatorConst_sub [TopologicalSpace E] [AddGroup E] [IsTopologicalAddGroup E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c c' : E) :
     indicatorConst hs (c - c') = indicatorConst hs c - indicatorConst hs c' := by
@@ -114,14 +127,14 @@ theorem indicatorConst_sub [TopologicalSpace E] [AddGroup E] [IsTopologicalAddGr
     ofFun_eq_ofFun]
   exact Filter.EventuallyEq.of_eq (Set.indicator_sub _ _ _)
 
-/-- Scalar multiplication commutes with `indicatorConst`. -/
+/-- Scalar multiplication commutes with {name}`indicatorConst`. -/
 theorem smul_indicatorConst {𝕜 : Type*} [TopologicalSpace E] [Zero E] [SMulZeroClass 𝕜 E]
     [ContinuousConstSMul 𝕜 E] {s : Set Ω} (hs : NullMeasurableSet s μ) (a : 𝕜) (c : E) :
     a • indicatorConst hs c = indicatorConst hs (a • c) := by
   rw [indicatorConst_eq_ofFun, indicatorConst_eq_ofFun, smul_ofFun, ofFun_eq_ofFun]
   exact Filter.EventuallyEq.of_eq (Set.indicator_const_smul s a fun _ ↦ c).symm
 
-/-- Including `indicatorConstLp` into `L0` gives `indicatorConst`. -/
+/-- Including {name}`indicatorConstLp` into {name}`L0` gives {name}`indicatorConst`. -/
 @[simp]
 theorem ofLp_indicatorConstLp [NormedAddCommGroup E] {p : ℝ≥0∞} {s : Set Ω}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
@@ -131,8 +144,8 @@ theorem ofLp_indicatorConstLp [NormedAddCommGroup E] {p : ℝ≥0∞} {s : Set �
   exact (indicatorConstLp_coeFn (p := p) (hs := hs) (hμs := hμs) (c := c)).trans
     (coeFn_indicatorConst hs.nullMeasurableSet c).symm
 
-/-- Closed-form `L⁰` distance from an indicator-constant class `indicatorConst hs c` to `0`:
-`dist (indicatorConst hs c) 0 = μ.real s * (dist c 0 / (1 + dist c 0))`. -/
+/-- Closed-form $`L^0` distance from an indicator-constant class {lean}`indicatorConst hs c` to
+$`0`: {lean}`dist (indicatorConst hs c) 0 = μ.real s * (dist c 0 / (1 + dist c 0))`. -/
 theorem dist_indicatorConst_zero [PseudoMetricSpace E] [Zero E] [IsFiniteMeasure μ] {s : Set Ω}
     (hs : NullMeasurableSet s μ) (c : E) :
     dist (indicatorConst hs c) 0 = μ.real s * (dist c 0 / (1 + dist c 0)) := by
@@ -144,8 +157,8 @@ theorem dist_indicatorConst_zero [PseudoMetricSpace E] [Zero E] [IsFiniteMeasure
     by_cases hx : x ∈ s <;> simp [hx]
   rw [hpt, integral_indicator₀ hs, integral_const, measureReal_restrict_apply_univ, smul_eq_mul]
 
-/-- The real measure of the support `{x | indicatorConst hs c x ≠ 0}` equals `μ.real s` whenever
-`c ≠ 0`. -/
+/-- The real measure of the support {lean}`{x | indicatorConst hs c x ≠ 0}` equals {lean}`μ.real s`
+whenever $`c \ne 0`. -/
 theorem measureReal_indicatorConst_ne_zero [TopologicalSpace E] [Zero E] {s : Set Ω}
     (hs : NullMeasurableSet s μ) {c : E} (hc : c ≠ 0) :
     μ.real {x | indicatorConst hs c x ≠ 0} = μ.real s := by
@@ -154,8 +167,8 @@ theorem measureReal_indicatorConst_ne_zero [TopologicalSpace E] [Zero E] {s : Se
   rw [Set.mem_ofPred_eq, hx, Set.indicator_apply_ne_zero]
   simp [hc]
 
-/-- For a unit-height real indicator `1_s`, `dist (indicatorConst hs 1) 0 = μ.real s / 2`, half of
-the disagreement measure `μ.real {x | indicatorConst hs 1 x ≠ 0} = μ.real s`. -/
+/-- For a unit-height real indicator $`1_s`, {lean}`dist (indicatorConst hs 1) 0 = μ.real s / 2`,
+half of the disagreement measure {lean}`μ.real {x | indicatorConst hs 1 x ≠ 0} = μ.real s`. -/
 theorem dist_indicatorConst_one_zero [IsFiniteMeasure μ] {s : Set Ω}
     (hs : NullMeasurableSet s μ) :
     dist (indicatorConst hs (1 : ℝ)) 0 = μ.real s / 2 := by

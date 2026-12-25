@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenating tuples preserves product measures
 
-For σ-finite measures `μ i` on `T`, `i : Fin (m + k)`, concatenation of tuples
-`(s, u) ↦ Fin.append s u` carries the product of `Measure.pi` over the first `m` factors and
-`Measure.pi` over the last `k` factors to `Measure.pi μ` on `Fin (m + k) → T`. It lets an integral
-over `Fin (m + k) → T` be computed by Fubini's theorem over the first `m` and the last `k`
-coordinates.
+For σ-finite measures $`\mu i` on $`T`, {forward_lean}`fun (i : Fin (m + k)) => i`, concatenation of
+tuples {forward_lean}`fun (s : Fin m → T) (u : Fin k → T) => Fin.append s u` carries the product of
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` over the first $`m` factors and
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` over the last $`k` factors to the product
+measure {name (full := MeasureTheory.Measure.pi)}`Measure.pi` of all the $`\mu i` on
+{forward_lean}`Fin (m + k) → T`. It lets an integral over {forward_lean}`Fin (m + k) → T` be
+computed by Fubini's theorem over the first $`m` and the last $`k` coordinates.
 -/
 
 public section
@@ -23,8 +28,8 @@ namespace MeasureTheory
 
 variable {T : Type*} [MeasurableSpace T]
 
-/-- Concatenation of tuples carries the product of the product measures over the first `m` and
-the last `k` coordinates to the product measure over all `m + k` coordinates. -/
+/-- Concatenation of tuples carries the product of the product measures over the first {lean}`m` and
+the last {lean}`k` coordinates to the product measure over all $`m + k` coordinates. -/
 theorem measurePreserving_finAppend {m k : ℕ} (μ : Fin (m + k) → Measure T)
     [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (fun z : (Fin m → T) × (Fin k → T) ↦ Fin.append z.1 z.2)

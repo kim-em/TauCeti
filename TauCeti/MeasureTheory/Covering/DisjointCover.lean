@@ -8,16 +8,19 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Order.Disjointed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint measurable covers subordinate to neighbourhoods
 
-If every point `x` of a nonempty Lindelöf set `S` (for instance any set in a hereditarily
-Lindelöf space) has a measurable neighbourhood `N x`, then countably many of the `N x` already
-cover `S`, and making them disjoint gives a countable cover of `S` by pairwise disjoint
-measurable sets, each contained in one of the chosen neighbourhoods
-(`TauCeti.exists_disjoint_measurableSet_cover_of_mem_nhds`). This is the usual way to pass from
-a statement proved near every point of a set to the whole set, when the statement is additive
+If every point $`x` of a nonempty Lindelöf set $`S` (for instance any set in a hereditarily Lindelöf
+space) has a measurable neighbourhood $`N(x)`, then countably many of the $`N(x)` already cover
+$`S`, and making them disjoint gives a countable cover of $`S` by pairwise disjoint measurable sets,
+each contained in one of the chosen neighbourhoods
+({forward}`TauCeti.exists_disjoint_measurableSet_cover_of_mem_nhds`). This is the usual way to pass
+from a statement proved near every point of a set to the whole set, when the statement is additive
 over disjoint measurable pieces.
 -/
 
@@ -30,10 +33,10 @@ namespace TauCeti
 
 variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
 
-/-- If every point of a nonempty Lindelöf set `S` has a measurable neighbourhood `N x`, then `S`
-is covered by countably many pairwise disjoint measurable sets, each contained in one of these
-neighbourhoods. In a hereditarily Lindelöf space every set is Lindelöf
-(`HereditarilyLindelofSpace.isLindelof`). -/
+/-- If every point of a nonempty Lindelöf set {lean}`S` has a measurable neighbourhood $`N(x)`, then
+{lean}`S` is covered by countably many pairwise disjoint measurable sets, each contained in one of
+these neighbourhoods. In a hereditarily Lindelöf space every set is Lindelöf
+({name}`HereditarilyLindelofSpace.isLindelof`). -/
 theorem exists_disjoint_measurableSet_cover_of_mem_nhds {S : Set α} (hS : S.Nonempty)
     (hSL : IsLindelof S) (N : α → Set α) (hN : ∀ x ∈ S, N x ∈ 𝓝 x)
     (hNm : ∀ x ∈ S, MeasurableSet (N x)) :

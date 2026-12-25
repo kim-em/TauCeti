@@ -10,58 +10,64 @@ public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import TauCeti.LowDimTopology.Plumbing.Cube.Face.Exponent
 public import TauCeti.LowDimTopology.Plumbing.Cube.Orientation
 public import TauCeti.LowDimTopology.Plumbing.Signed.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The oriented lattice-homology differential over `R[U]`
+# The oriented lattice-homology differential over $`R[U]`
 
-This file constructs Némethi's oriented cubical differential of a plumbing lattice with
-coefficients in `R[U]`, for an arbitrary commutative ring `R`; the case `R = ℤ` is lattice
-homology over `ℤ[U]`. Order the vertices of the plumbing graph linearly. For a cube `(x, S)` and a
-direction `v ∈ S` in position `i` of `S` listed in increasing order (counting from one), the
+This file constructs Némethi's oriented cubical differential of a plumbing lattice with coefficients
+in $`R[U]`, for an arbitrary commutative ring $`R`; the case $`R = \mathbb{Z}` is lattice homology
+over $`\mathbb{Z}[U]`. Order the vertices of the plumbing graph linearly. For a cube $`(x, S)` and a
+direction $`v \in S` in position $`i` of $`S` listed in increasing order (counting from one), the
 differential has the term
 
-`(-1) ^ i (U ^ a_v (x, S \ v) - U ^ b_v (x + E_v, S \ v))`,
+$`(-1)^i \left(U^{a_v(x, S \setminus v)} - U^{b_v(x + E_v, S \setminus v)}\right)`,
 
-where `a_v` and `b_v` are the drops from the characteristic weight of the cube to the weights of
-its lower and upper faces in direction `v`.
+where $`a_v` and $`b_v` are the drops from the characteristic weight of the cube to the weights of
+its lower and upper faces in direction $`v`.
 
-It is the oriented cubical boundary of
-`TauCeti.LowDimTopology.Plumbing.Signed.Weighted` for the characteristic cube weight
-(`PlumbingGraph.signedLatticeDifferential_eq_signedWeightedBoundary`). That weight is face
-monotone, since the vertices of a face are vertices of the cube
-(`PlumbingGraph.isFaceMonotone_plumbingCube_characteristicWeight`), so the differential squares to
-zero over every coefficient ring (`PlumbingGraph.signedLatticeDifferential_comp_self`).
+It is the oriented cubical boundary of {module}`TauCeti.LowDimTopology.Plumbing.Signed.Weighted` for
+the characteristic cube weight
+({forward (full := TauCeti.PlumbingGraph.signedLatticeDifferential_eq_signedWeightedBoundary)}`PlumbingGraph.signedLatticeDifferential_eq_signedWeightedBoundary`).
+That weight is face monotone, since the vertices of a face are vertices of the cube
+({forward (full := TauCeti.PlumbingGraph.isFaceMonotone_plumbingCube_characteristicWeight)}`PlumbingGraph.isFaceMonotone_plumbingCube_characteristicWeight`),
+so the differential squares to zero over every coefficient ring
+({forward (full := TauCeti.PlumbingGraph.signedLatticeDifferential_comp_self)}`PlumbingGraph.signedLatticeDifferential_comp_self`).
 
-The construction is natural in the coefficient ring: a ring homomorphism `R →+* S`, applied to
-all coefficients, intertwines the two differentials
-(`PlumbingGraph.signedLatticeDifferential_mapRange`). In characteristic two the signs disappear,
-and the differential over `𝔽₂[U]` is the unsigned one of
-`TauCeti.LowDimTopology.Plumbing.Differential`.
+The construction is natural in the coefficient ring: a ring homomorphism from $`R` to $`S`, applied
+to all coefficients, intertwines the two differentials
+({forward (full := TauCeti.PlumbingGraph.signedLatticeDifferential_mapRange)}`PlumbingGraph.signedLatticeDifferential_mapRange`).
+In characteristic two the signs disappear, and the differential over $`\mathbb{F}_2[U]` is the
+unsigned one of {module -checked}`TauCeti.LowDimTopology.Plumbing.Differential`.
 
 The positions of directions and their sign rule are in
-`TauCeti.LowDimTopology.Plumbing.Cube.Orientation`.
+{module}`TauCeti.LowDimTopology.Plumbing.Cube.Orientation`.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.signedLatticeDifferentialOnGenerator`: the oriented weighted boundary of
-  one cube.
-* `TauCeti.PlumbingGraph.signedLatticeDifferential`: the `R[U]`-linear oriented lattice
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferentialOnGenerator`: the oriented weighted
+  boundary of one cube.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferential`: the $`R[U]`-linear oriented lattice
   differential.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.signedLatticeDifferential_single`: the differential on a basis cube.
-* `TauCeti.PlumbingGraph.signedLatticeDifferential_eq_signedWeightedBoundary`: the differential is
-  the oriented cubical boundary weighted by the characteristic cube weight.
-* `TauCeti.PlumbingGraph.signedLatticeDifferential_comp_self`: the oriented lattice differential
-  squares to zero.
-* `TauCeti.PlumbingGraph.signedLatticeDifferential_mapRange`: naturality in the coefficient ring.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferential_single`: the differential on a basis
+  cube.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferential_eq_signedWeightedBoundary`: the
+  differential is the oriented cubical boundary weighted by the characteristic cube weight.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferential_comp_self`: the oriented lattice
+  differential squares to zero.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeDifferential_mapRange`: naturality in the coefficient
+  ring.
 
 ## References
 
 The oriented cubical differential is that of A. Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Section 3, in its homological form over
-`ℤ[U]`.
+$`\mathbb{Z}[U]`.
 -/
 
 public section
@@ -74,9 +80,9 @@ namespace PlumbingGraph
 
 variable {V : Type*} [LinearOrder V] [Fintype V] (R : Type*) [CommRing R]
 
-/-- The oriented lattice differential of one plumbing-cube generator over `R[U]`.
+/-- The oriented lattice differential of one plumbing-cube generator over $`R[U]`.
 
-For every direction `v` of the cube, in position `i`, this is `(-1) ^ i` times the lower face
+For every direction $`v` of the cube, in position $`i`, this is $`(-1)^i` times the lower face
 minus the upper face, each weighted by the drop in characteristic cube weight. -/
 noncomputable def signedLatticeDifferentialOnGenerator
     (P : PlumbingGraph V) (k : P.characteristicVectors) (C : PlumbingCube V) :
@@ -100,15 +106,15 @@ theorem signedLatticeDifferentialOnGenerator_def
               (X ^ PlumbingCube.characteristicUpperFaceExponent P k C v.property)) :=
   by rw [signedLatticeDifferentialOnGenerator]
 
-/-- The `R[U]`-linear oriented lattice differential on plumbing chains with coefficients in
-`R[U]`. -/
+/-- The $`R[U]`-linear oriented lattice differential on plumbing chains with coefficients in
+$`R[U]`. -/
 noncomputable def signedLatticeDifferential
     (P : PlumbingGraph V) (k : P.characteristicVectors) :
     (PlumbingCube V →₀ R[X]) →ₗ[R[X]] PlumbingCube V →₀ R[X] :=
   Finsupp.linearCombination R[X] (P.signedLatticeDifferentialOnGenerator R k)
 
-/-- The oriented lattice differential sends a single cube with coefficient `a` to `a` times its
-oriented weighted sum of codimension-one faces. -/
+/-- The oriented lattice differential sends a single cube with coefficient {lean}`a` to {lean}`a`
+times its oriented weighted sum of codimension-one faces. -/
 @[simp]
 theorem signedLatticeDifferential_single
     (P : PlumbingGraph V) (k : P.characteristicVectors) (C : PlumbingCube V) (a : R[X]) :
@@ -194,9 +200,9 @@ theorem mapRange_signedLatticeDifferentialOnGenerator
     signedLatticeDifferentialOnGenerator_eq_signedWeightedBoundaryOnGenerator,
     PlumbingCube.mapRange_signedWeightedBoundaryOnGenerator]
 
-/-- Applying a ring homomorphism to all coefficients intertwines the oriented lattice
-differentials over the two coefficient rings. In particular the oriented complex over `ℤ[U]`
-reduces modulo two to the oriented complex over `𝔽₂[U]`. -/
+/-- Applying a ring homomorphism to all coefficients intertwines the oriented lattice differentials
+over the two coefficient rings. In particular the oriented complex over $`\mathbb{Z}[U]` reduces
+modulo two to the oriented complex over $`\mathbb{F}_2[U]`. -/
 @[simp]
 theorem signedLatticeDifferential_mapRange
     (P : PlumbingGraph V) (k : P.characteristicVectors) (c : PlumbingCube V →₀ R[X]) :

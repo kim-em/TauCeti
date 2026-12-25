@@ -8,37 +8,44 @@ module
 public import Mathlib.Algebra.Module.LinearMap.FiniteRange
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.Function.FactorsThrough
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conditional expectation as a contraction of `Lᵖ`
+# Conditional expectation as a contraction of $`L^p`
 
-For a finite measure `μ` and `1 ≤ p ≤ ∞`, the conditional expectation `μ[f | m]` of a function
-`f ∈ Lᵖ(μ)` is again in `Lᵖ(μ)`, with no larger norm (Mathlib's `MeasureTheory.MemLp.condExp` and
-`MeasureTheory.eLpNorm_condExp_le_eLpNorm`). Since `Lᵖ(μ) ⊆ L¹(μ)` for finite `μ`, conditional
-expectation is linear on `Lᵖ(μ)`, so it is a continuous linear map of norm at most one. This
-complements Mathlib's `MeasureTheory.condExpL1CLM` and `MeasureTheory.condExpL2`, which treat the
-exponents one and two.
+For a finite measure $`\mu` and $`1 \le p \le \infty`, the conditional expectation $`\mu[f | m]` of
+a function $`f \in L^p(\mu)` is again in $`L^p(\mu)`, with no larger norm (Mathlib's
+{name}`MeasureTheory.MemLp.condExp` and {name}`MeasureTheory.eLpNorm_condExp_le_eLpNorm`). Since
+$`L^p(\mu) \subseteq L^1(\mu)` for finite $`\mu`, conditional expectation is linear on $`L^p(\mu)`,
+so it is a continuous linear map of norm at most one. This complements Mathlib's
+{name}`MeasureTheory.condExpL1CLM` and {name}`MeasureTheory.condExpL2`, which treat the exponents
+one and two.
 
-When the σ-algebra `m` is pulled back from a finite discrete space along a measurable map `g`,
-every `m`-measurable function factors through `g`, so the conditional expectation has
+When the σ-algebra $`m` is pulled back from a finite discrete space along a measurable map $`g`,
+every $`m`-measurable function factors through $`g`, so the conditional expectation has
 finite-dimensional range when the values lie in a finite-dimensional space. Such finite-rank
-contractions are the approximating operators for the metric approximation property of `Lᵖ`.
+contractions are the approximating operators for the metric approximation property of $`L^p`.
 
 ## Main definitions
 
-* `MeasureTheory.condExpLpCLM`: the conditional expectation as a continuous linear map
-  `Lp F p μ →L[𝕜] Lp F p μ`.
+* {forward}`MeasureTheory.condExpLpCLM`: the conditional expectation as a continuous linear map on
+  $`\operatorname{Lp}(F, p, \mu)`, $`\Bbbk`-linear, from $`\operatorname{Lp}(F, p, \mu)` to
+  $`\operatorname{Lp}(F, p, \mu)`.
 
 ## Main results
 
-* `MeasureTheory.coeFn_condExpLpCLM`: `condExpLpCLM 𝕜 p m μ f` is a.e. equal to `μ[f | m]`.
-* `MeasureTheory.aestronglyMeasurable_condExpLpCLM`,
-  `MeasureTheory.condExpLpCLM_of_aestronglyMeasurable'` and
-  `MeasureTheory.condExpLpCLM_comp_self`: the conditional expectation is a projection onto the
-  classes of `m`-measurable functions.
-* `MeasureTheory.norm_condExpLpCLM_le`: the conditional expectation is a contraction of `Lᵖ`.
-* `MeasureTheory.hasFiniteRange_condExpLpCLM`: conditioning on a σ-algebra pulled back from a
-  finite discrete space gives a finite-rank operator.
+* {forward}`MeasureTheory.coeFn_condExpLpCLM`: $`\operatorname{condExpLpCLM}(\Bbbk, p, m, \mu, f)`
+  is a.e. equal to $`\mu[f | m]`.
+* {forward}`MeasureTheory.aestronglyMeasurable_condExpLpCLM`,
+  {forward}`MeasureTheory.condExpLpCLM_of_aestronglyMeasurable'` and
+  {forward}`MeasureTheory.condExpLpCLM_comp_self`: the conditional expectation is a projection onto
+  the classes of $`m`-measurable functions.
+* {forward}`MeasureTheory.norm_condExpLpCLM_le`: the conditional expectation is a contraction of
+  $`L^p`.
+* {forward}`MeasureTheory.hasFiniteRange_condExpLpCLM`: conditioning on a σ-algebra pulled back from
+  a finite discrete space gives a finite-rank operator.
 -/
 
 public section
@@ -57,9 +64,9 @@ variable {α F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpac
   (p : ℝ≥0∞) [Fact (1 ≤ p)] (m : MeasurableSpace α) {m0 : MeasurableSpace α} (μ : Measure α)
   [IsFiniteMeasure μ]
 
-/-- The conditional expectation with respect to a σ-algebra `m`, as a continuous linear map of
-`Lᵖ(μ)` for a finite measure `μ` and `1 ≤ p ≤ ∞`. It sends the class of `f` to the class of
-`μ[f | m]`; see `MeasureTheory.coeFn_condExpLpCLM`. -/
+/-- The conditional expectation with respect to a σ-algebra {lean}`m`, as a continuous linear map of
+$`L^p(\mu)` for a finite measure {lean}`μ` and $`1 \le p \le \infty`. It sends the class of $`f` to
+the class of $`\mu[f | m]`; see {forward}`MeasureTheory.coeFn_condExpLpCLM`. -/
 def condExpLpCLM : Lp F p μ →L[𝕜] Lp F p μ :=
   LinearMap.mkContinuous
     { toFun f := ((Lp.memLp f).condExp Fact.out).toLp (μ[f | m])
@@ -88,28 +95,28 @@ def condExpLpCLM : Lp F p μ →L[𝕜] Lp F p μ :=
 
 variable {𝕜 p m μ}
 
-/-- The conditional expectation on `Lᵖ` is represented by `μ[f | m]`. -/
+/-- The conditional expectation on $`L^p` is represented by $`\mu[f | m]`. -/
 theorem coeFn_condExpLpCLM (f : Lp F p μ) : condExpLpCLM 𝕜 p m μ f =ᵐ[μ] μ[f | m] :=
   MemLp.coeFn_toLp ((Lp.memLp f).condExp Fact.out)
 
-/-- The conditional expectation of the class of `f ∈ Lᵖ` is the class of `μ[f | m]`. -/
+/-- The conditional expectation of the class of $`f \in L^p` is the class of $`\mu[f | m]`. -/
 theorem condExpLpCLM_toLp {f : α → F} (hf : MemLp f p μ) :
     condExpLpCLM 𝕜 p m μ (hf.toLp f) = (hf.condExp Fact.out).toLp (μ[f | m]) :=
   Lp.ext <| (coeFn_condExpLpCLM _).trans <|
     (condExp_congr_ae hf.coeFn_toLp).trans (MemLp.coeFn_toLp _).symm
 
-/-- The conditional expectation on `Lᵖ` takes values in `m`-measurable classes. -/
+/-- The conditional expectation on $`L^p` takes values in {lean}`m`-measurable classes. -/
 theorem aestronglyMeasurable_condExpLpCLM (f : Lp F p μ) :
     AEStronglyMeasurable[m] (condExpLpCLM 𝕜 p m μ f) μ :=
   ⟨μ[f | m], stronglyMeasurable_condExp, coeFn_condExpLpCLM f⟩
 
-/-- The conditional expectation on `Lᵖ` fixes the classes of `m`-measurable functions. -/
+/-- The conditional expectation on $`L^p` fixes the classes of {lean}`m`-measurable functions. -/
 theorem condExpLpCLM_of_aestronglyMeasurable' (hm : m ≤ m0) {f : Lp F p μ}
     (hf : AEStronglyMeasurable[m] f μ) : condExpLpCLM 𝕜 p m μ f = f :=
   Lp.ext <| (coeFn_condExpLpCLM f).trans <|
     condExp_of_aestronglyMeasurable' hm hf ((Lp.memLp f).integrable Fact.out)
 
-/-- The conditional expectation on `Lᵖ` is idempotent. -/
+/-- The conditional expectation on $`L^p` is idempotent. -/
 @[simp]
 theorem condExpLpCLM_condExpLpCLM (f : Lp F p μ) :
     condExpLpCLM 𝕜 p m μ (condExpLpCLM 𝕜 p m μ f) = condExpLpCLM 𝕜 p m μ f := by
@@ -122,18 +129,18 @@ theorem condExpLpCLM_condExpLpCLM (f : Lp F p μ) :
       exact (Lp.coeFn_zero ..).symm
     rw [h0, map_zero]
 
-/-- The conditional expectation on `Lᵖ` is a projection. -/
+/-- The conditional expectation on $`L^p` is a projection. -/
 theorem condExpLpCLM_comp_self :
     (condExpLpCLM 𝕜 p m μ : Lp F p μ →L[𝕜] Lp F p μ).comp (condExpLpCLM 𝕜 p m μ) =
       condExpLpCLM 𝕜 p m μ :=
   ContinuousLinearMap.ext condExpLpCLM_condExpLpCLM
 
-/-- The conditional expectation is a contraction of `Lᵖ`. -/
+/-- The conditional expectation is a contraction of $`L^p`. -/
 theorem norm_condExpLpCLM_le : ‖(condExpLpCLM 𝕜 p m μ : Lp F p μ →L[𝕜] Lp F p μ)‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
 /-- Conditioning on a σ-algebra pulled back from a finite discrete space along a measurable map
-gives a finite-rank operator on `Lᵖ` with values in a finite-dimensional space: its values are
+gives a finite-rank operator on $`L^p` with values in a finite-dimensional space: its values are
 classes of functions that factor through the map. -/
 theorem hasFiniteRange_condExpLpCLM [FiniteDimensional 𝕜 F] {ι : Type*} [Finite ι]
     [mι : MeasurableSpace ι] [DiscreteMeasurableSpace ι] {g : α → ι} (hg : Measurable g)

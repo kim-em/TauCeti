@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positions of directions in an ordered plumbing cube
 
-Order the vertices of a plumbing graph linearly. The position of a direction `v` of a cube `C`,
-counted from one in the increasing listing of the directions of `C`, fixes the sign of the faces
-of `C` in direction `v` in Némethi's oriented cubical differential.
+Order the vertices of a plumbing graph linearly. The position of a direction $`v` of a cube $`C`,
+counted from one in the increasing listing of the directions of $`C`, fixes the sign of the faces
+of $`C` in direction $`v` in Némethi's oriented cubical differential.
 
 Removing two distinct directions in the two possible orders produces opposite products of
 position signs: removing the smaller one first lowers the position of the larger one by one,
@@ -21,12 +24,13 @@ sign rule behind the vanishing of the square of the oriented lattice differentia
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.directionIndex`: the position of a direction in the direction set of a cube.
+* {forward}`TauCeti.PlumbingCube.directionIndex`: the position of a direction in the direction set
+  of a cube.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.neg_one_pow_directionIndex_add_eraseDirection_eq_neg`: the sign rule for
-  removing two directions in either order.
+* {forward}`TauCeti.PlumbingCube.neg_one_pow_directionIndex_add_eraseDirection_eq_neg`: the sign
+  rule for removing two directions in either order.
 
 ## References
 
@@ -42,9 +46,10 @@ namespace PlumbingCube
 
 variable {V : Type*} [LinearOrder V]
 
-/-- The position of `v` among the directions of `C` listed in increasing order, counted from one
-when `v` is a direction: the number of directions of `C` that are at most `v`. It fixes the sign of
-the face of `C` in direction `v` in the oriented lattice differential. -/
+/-- The position of {lean}`v` among the directions of {lean}`C` listed in increasing order, counted
+from one when {lean}`v` is a direction: the number of directions of {lean}`C` that are at most
+{lean}`v`. It fixes the sign of the face of {lean}`C` in direction {lean}`v` in the oriented lattice
+differential. -/
 def directionIndex (C : PlumbingCube V) (v : V) : ℕ :=
   (C.directions.filter (· ≤ v)).card
 
@@ -105,8 +110,8 @@ theorem directionIndex_eraseDirection_of_lt (C : PlumbingCube V) {v w : V} (hvw 
   rw [directionIndex_def, directionIndex_def, eraseDirection_directions, Finset.filter_erase,
     Finset.erase_eq_of_notMem (by simp [hvw])]
 
-/-- The sign rule behind `∂² = 0`: removing two distinct directions in the two possible orders
-produces opposite products of position signs. -/
+/-- The sign rule behind $`\partial^2 = 0`: removing two distinct directions in the two possible
+orders produces opposite products of position signs. -/
 theorem neg_one_pow_directionIndex_add_eraseDirection_eq_neg (R : Type*) [Ring R]
     (C : PlumbingCube V) {v w : V} (hv : v ∈ C.directions) (hw : w ∈ C.directions) (hne : v ≠ w) :
     (-1 : R) ^ (C.directionIndex v + (C.eraseDirection v).directionIndex w) =

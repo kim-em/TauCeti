@@ -8,76 +8,84 @@ module
 public import TauCeti.MeasureTheory.Function.MetricDerivative.Basic
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.SlidingWindow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-action of a curve and its lower semicontinuity
+# The $`p`-action of a curve and its lower semicontinuity
 
-For a curve `γ : ℝ → X` in an extended pseudometric space and an exponent `p`, the *`p`-action*
-of `γ` over the interval between `a` and `b` is `A_p(γ) = ∫ |γ'|(t) ^ p dt`, the integral of the
-`p`-th power of the metric derivative `|γ'|`, with no factor `1 / p`. The curves of finite
-`p`-action among the absolutely continuous ones are the curves `ACᵖ` of Ambrosio–Gigli–Savaré, and
-the action measures the cost of a path in the dynamic formulation of optimal transport and in
-metric gradient flows.
+For a curve $`\gamma : \mathbb{R} \to X` in an extended pseudometric space and an exponent $`p`, the
+_$`p`-action_ of $`\gamma` over the interval between $`a` and $`b` is
+$`A_p(\gamma) = \int |\gamma'|(t)^p \, dt`, the integral of the $`p`-th power of the metric
+derivative $`|\gamma'|`, with no factor $`1 / p`. The curves of finite $`p`-action among the
+absolutely continuous ones are the curves $`AC^p` of Ambrosio–Gigli–Savaré, and the action measures
+the cost of a path in the dynamic formulation of optimal transport and in metric gradient flows.
 
-The main results concern an absolutely continuous curve `γ` on `[a, b]` and `1 ≤ p`.
+The main results concern an absolutely continuous curve $`\gamma` on $`[a, b]` and $`1 \le p`.
 
-* The **Hölder estimate** `d(γ s, γ u) ^ p ≤ |u - s| ^ (p - 1) * A_p(γ; s, u)`: for `1 < p`, a
-  curve of finite `p`-action is `(1 - 1 / p)`-Hölder continuous. Applied on each cell of a
-  uniform grid of step `h`, it bounds the discrete action
-  `∑ k, d(γ t_k, γ t_(k+1)) ^ p * h ^ (1 - p)` of the samples at the grid times by `A_p(γ)`.
-* The **difference-quotient formula**: the action is the limit, as `h → 0⁺`, of the integrated
-  difference quotients `∫_a^(b - h) (d(γ t, γ (t + h)) / h) ^ p dt`. Each of these is at most the
-  action, by the Hölder estimate on the windows `[t, t + h]` and Tonelli's theorem, and the action
-  is at most their lower limit by Fatou's lemma, since the quotients tend to `|γ'|(t)` at almost
-  every `t`.
-* **Lower semicontinuity**: if curves `γᵢ`, eventually absolutely continuous on `[a, b]`, converge
-  pointwise on `[a, b]`, along a countably generated filter, to an absolutely continuous curve `γ`,
-  then `A_p(γ) ≤ liminf A_p(γᵢ)`. For each step `h`, Fatou's lemma passes the integrated difference
-  quotients to the limit, and the difference-quotient formula recovers the action.
-* For `1 < p`, a pointwise limit of eventually absolutely continuous curves whose actions have
+* The *Hölder estimate* $`d(\gamma(s), \gamma(u))^p \le |u - s|^{p - 1} \cdot A_p(\gamma; s, u)`:
+  for $`1 < p`, a curve of finite $`p`-action is $`(1 - 1 / p)`-Hölder continuous. Applied on each
+  cell of a uniform grid of step $`h`, it bounds the discrete action
+  $`\sum_k d(\gamma(t_k), \gamma(t_{k+1}))^p \cdot h^{1 - p}` of the samples at the grid times by
+  $`A_p(\gamma)`.
+* The *difference-quotient formula*: the action is the limit, as $`h \to 0^+`, of the integrated
+  difference quotients $`\int_a^{b - h} (d(\gamma t, \gamma (t + h)) / h)^p dt`. Each of these is at
+  most the action, by the Hölder estimate on the windows $`[t, t + h]` and Tonelli's theorem, and
+  the action is at most their lower limit by Fatou's lemma, since the quotients tend to
+  $`|\gamma'|(t)` at almost every $`t`.
+* *Lower semicontinuity*: if curves $`\gamma_i`, eventually absolutely continuous on $`[a, b]`,
+  converge pointwise on $`[a, b]`, along a countably generated filter, to an absolutely continuous
+  curve $`\gamma`, then $`A_p(\gamma) \le \liminf A_p(\gamma_i)`. For each step $`h`, Fatou's lemma
+  passes the integrated difference quotients to the limit, and the difference-quotient formula
+  recovers the action.
+* For $`1 < p`, a pointwise limit of eventually absolutely continuous curves whose actions have
   finite lower limit is itself absolutely continuous, by the Hölder estimate on finite unions of
   intervals. Lower semicontinuity therefore holds with no hypothesis on the limit curve.
 
 The action is moreover a measurable function of the curve in a measurable family of continuous
-curves, in particular on the path space `C([a, b], X)` with its Borel structure, so that it can be
+curves, in particular on the path space $`C([a, b], X)` with its Borel structure, so that it can be
 integrated against a dynamic plan.
 
 The difference-quotient formula is the metric counterpart of the characterisation of the Sobolev
-space `W^{1,p}` on an interval by difference quotients.
+space $`W^{1,p}` on an interval by difference quotients.
 
 ## Main definitions
 
-* `TauCeti.curveAction p γ a b`: the `p`-action `∫ t in Ι a b, |γ'|(t) ^ p` of `γ`.
+* {forward_lean}`TauCeti.curveAction p γ a b`: the $`p`-action
+  $`\int_{t \in \operatorname{uIoc}(a, b)} |\gamma'|(t)^p` of $`\gamma`.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction`: the Hölder estimate, with
-  its real-valued form `AbsolutelyContinuousOnInterval.dist_rpow_le_mul_toReal_curveAction` and its
-  case `AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction` between the ends of `[0, 1]`,
-  also stated for paths in `C([0, 1], X)` as
-  `AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction_IccExtend`.
-* `TauCeti.curveAction_eq_sum_range`: the action splits over the cells of a uniform grid.
-* `TauCeti.sum_edist_rpow_mul_rpow_one_sub_le_curveAction`: the discrete action of the samples at
-  the grid times is at most the action.
-* `AbsolutelyContinuousOnInterval.lintegral_edist_div_rpow_le_curveAction` and
-  `AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow`: the integrated difference
-  quotients are bounded by the action and converge to it.
-* `TauCeti.absolutelyContinuousOnInterval_of_sum_edist_rpow_le`: for `1 < p`, a curve satisfying
-  the Hölder estimate on finite unions of intervals is absolutely continuous.
-* `TauCeti.absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top`: for `1 < p`, pointwise
-  limits of curves with bounded actions are absolutely continuous.
-* `TauCeti.curveAction_le_liminf` and `TauCeti.curveAction_le_liminf_of_one_lt`: lower
-  semicontinuity of the action under pointwise convergence.
-* `TauCeti.isClosed_setOfPred_absolutelyContinuousOnInterval_and_curveAction_le`: for `1 < p`, the
-  absolutely continuous paths of action at most `C < ∞` form a closed subset of `C([a, b], X)`.
-* `TauCeti.measurable_curveAction` and `TauCeti.measurable_curveAction_IccExtend`: measurability
-  of the action in a measurable family of continuous curves and on the path space `C([a, b], X)`.
+* {forward}`AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction`: the Hölder estimate, with
+  its real-valued form {forward}`AbsolutelyContinuousOnInterval.dist_rpow_le_mul_toReal_curveAction`
+  and its case {forward}`AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction` between the ends
+  of $`[0, 1]`, also stated for paths in $`C([0, 1], X)` as
+  {forward}`AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction_IccExtend`.
+* {forward}`TauCeti.curveAction_eq_sum_range`: the action splits over the cells of a uniform grid.
+* {forward}`TauCeti.sum_edist_rpow_mul_rpow_one_sub_le_curveAction`: the discrete action of the
+  samples at the grid times is at most the action.
+* {forward}`AbsolutelyContinuousOnInterval.lintegral_edist_div_rpow_le_curveAction` and
+  {forward}`AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow`: the integrated
+  difference quotients are bounded by the action and converge to it.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_of_sum_edist_rpow_le`: for $`1 < p`, a curve
+  satisfying the Hölder estimate on finite unions of intervals is absolutely continuous.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top`: for $`1 < p`,
+  pointwise limits of curves with bounded actions are absolutely continuous.
+* {forward}`TauCeti.curveAction_le_liminf` and {forward}`TauCeti.curveAction_le_liminf_of_one_lt`:
+  lower semicontinuity of the action under pointwise convergence.
+* {forward}`TauCeti.isClosed_setOfPred_absolutelyContinuousOnInterval_and_curveAction_le`: for
+  $`1 < p`, the absolutely continuous paths of action at most $`C < \infty` form a closed subset of
+  $`C([a, b], X)`.
+* {forward}`TauCeti.measurable_curveAction` and {forward}`TauCeti.measurable_curveAction_IccExtend`:
+  measurability of the action in a measurable family of continuous curves and on the path space
+  $`C([a, b], X)`.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, Definition 1.1.1 and Theorem 1.1.2.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer
   2011, Section 8.2.
 -/
 
@@ -94,44 +102,46 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {p : ℝ} {γ : ℝ → X}
 
-/-- The *`p`-action* `∫ |γ'|(t) ^ p dt` of a curve `γ : ℝ → X` over the interval between `a` and
-`b`: the integral of the `p`-th power of its metric derivative, with no factor `1 / p`. When `X`
-is a pseudometric space and `1 ≤ p`: for a curve absolutely continuous on `[a, b]` with `a ≤ b`,
-the integrated difference quotients converge to it as the step tends to `0⁺`
-(`AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow`); and it is lower
-semicontinuous under pointwise convergence on `[a, b]`, along a countably generated filter, of
+/-- The _{lean}`p`-action_ $`\int |\gamma'|(t)^p \, dt` of a curve $`\gamma : \mathbb{R} \to X` over
+the interval between {lean}`a` and {lean}`b`: the integral of the {lean}`p`-th power of its metric
+derivative, with no factor $`1 / p`. When {lean}`X` is a pseudometric space and $`1 \le p`: for a
+curve absolutely continuous on $`[a, b]` with $`a \le b`, the integrated difference quotients
+converge to it as the step tends to $`0^+`
+({forward}`AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow`); and it is lower
+semicontinuous under pointwise convergence on $`[a, b]`, along a countably generated filter, of
 eventually absolutely continuous curves to an absolutely continuous one
-(`TauCeti.curveAction_le_liminf`). -/
+({forward}`TauCeti.curveAction_le_liminf`). -/
 def curveAction (p : ℝ) (γ : ℝ → X) (a b : ℝ) : ℝ≥0∞ :=
   ∫⁻ t in Ι a b, metricDerivative γ t ^ p
 
-/-- The defining formula of the `p`-action, as an integral of a power of the metric derivative. -/
+/-- The defining formula of the {lean}`p`-action, as an integral of a power of the metric
+derivative. -/
 theorem curveAction_def (p : ℝ) (γ : ℝ → X) (a b : ℝ) :
     curveAction p γ a b = ∫⁻ t in Ι a b, metricDerivative γ t ^ p :=
   (rfl)
 
-/-- Post-composing a curve with an isometry leaves its `p`-action unchanged. -/
+/-- Post-composing a curve with an isometry leaves its {lean}`p`-action unchanged. -/
 theorem _root_.Isometry.curveAction_comp {Y : Type*} [PseudoEMetricSpace Y] {f : X → Y}
     (hf : Isometry f) (p : ℝ) (γ : ℝ → X) (a b : ℝ) :
     curveAction p (f ∘ γ) a b = curveAction p γ a b := by
   simp only [curveAction_def, hf.metricDerivative_comp]
 
-/-- The `p`-action does not depend on the orientation of the interval. -/
+/-- The {lean}`p`-action does not depend on the orientation of the interval. -/
 theorem curveAction_comm (p : ℝ) (γ : ℝ → X) (a b : ℝ) :
     curveAction p γ a b = curveAction p γ b a := by
   rw [curveAction_def, curveAction_def, uIoc_comm]
 
-/-- The `p`-action over a degenerate interval vanishes. -/
+/-- The {lean}`p`-action over a degenerate interval vanishes. -/
 @[simp]
 theorem curveAction_self (p : ℝ) (γ : ℝ → X) (a : ℝ) : curveAction p γ a a = 0 := by
   simp [curveAction_def]
 
-/-- The `p`-action is monotone in the interval. -/
+/-- The {lean}`p`-action is monotone in the interval. -/
 theorem curveAction_mono (p : ℝ) (γ : ℝ → X) {a b s u : ℝ} (h : Ι s u ⊆ Ι a b) :
     curveAction p γ s u ≤ curveAction p γ a b :=
   lintegral_mono_set h
 
-/-- The `p`-action is additive over adjacent intervals. -/
+/-- The {lean}`p`-action is additive over adjacent intervals. -/
 theorem curveAction_add (p : ℝ) (γ : ℝ → X) {a b c : ℝ} (hb : b ∈ uIcc a c) :
     curveAction p γ a b + curveAction p γ b c = curveAction p γ a c := by
   rw [curveAction_def, curveAction_def, curveAction_def, ← uIoc_union_uIoc hb,
@@ -142,28 +152,29 @@ theorem curveAction_add (p : ℝ) (γ : ℝ → X) {a b c : ℝ} (hb : b ∈ uIc
   · rw [uIoc_of_ge hba, uIoc_of_ge hcb]
     exact (Ioc_disjoint_Ioc_of_le le_rfl).symm
 
-/-- The grid time `a + k * h`, `k ≤ N`, of a uniform grid of step `h ≥ 0` lies in
-`[a, a + N * h]`. -/
+/-- The grid time $`a + k \cdot h`, $`k \le N`, of a uniform grid of step $`h \ge 0` lies in
+$`[a, a + N \cdot h]`. -/
 theorem add_natCast_mul_mem_Icc (a : ℝ) {h : ℝ} (hh : 0 ≤ h) {k N : ℕ} (hk : k ≤ N) :
     a + k * h ∈ Icc a (a + N * h) :=
   ⟨le_add_of_nonneg_right (by positivity), by gcongr⟩
 
-/-- The cell `[a + k * h, a + (k + 1) * h]`, `k < N`, of a uniform grid of step `h ≥ 0` lies in
-`[a, a + N * h]`. -/
+/-- The cell $`[a + k \cdot h, a + (k + 1) \cdot h]`, $`k < N`, of a uniform grid of step $`h \ge 0`
+lies in $`[a, a + N \cdot h]`. -/
 theorem Icc_add_natCast_mul_subset_Icc (a : ℝ) {h : ℝ} (hh : 0 ≤ h) {k N : ℕ} (hk : k < N) :
     Icc (a + k * h) (a + (k + 1) * h) ⊆ Icc a (a + N * h) := by
   have hsucc := add_natCast_mul_mem_Icc a hh hk
   rw [Nat.cast_succ] at hsucc
   exact Icc_subset_Icc (add_natCast_mul_mem_Icc a hh hk.le).1 hsucc.2
 
-/-- The last node `a + N * ((b - a) / N)` of the uniform grid of `[a, b]` with `N` cells is `b`. -/
+/-- The last node $`a + N \cdot ((b - a) / N)` of the uniform grid of $`[a, b]` with {lean}`N` cells
+is {lean}`b`. -/
 theorem add_natCast_mul_sub_div_natCast_self (a b : ℝ) {N : ℕ} (hN : 0 < N) :
     a + N * ((b - a) / N) = b := by
   rw [mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hN.ne')]
   ring
 
-/-- The `p`-action over `[a, a + n * h]` is the sum of the actions over the cells
-`[a + k * h, a + (k + 1) * h]` of the uniform grid of step `h`. -/
+/-- The {lean}`p`-action over $`[a, a + n \cdot h]` is the sum of the actions over the cells
+$`[a + k \cdot h, a + (k + 1) \cdot h]` of the uniform grid of step {lean}`h`. -/
 theorem curveAction_eq_sum_range (p : ℝ) (γ : ℝ → X) (a h : ℝ) (n : ℕ) :
     curveAction p γ a (a + n * h) =
       ∑ k ∈ Finset.range n, curveAction p γ (a + k * h) (a + (k + 1) * h) := by
@@ -175,8 +186,8 @@ theorem curveAction_eq_sum_range (p : ℝ) (γ : ℝ → X) (a h : ℝ) (n : ℕ
     · exact Icc_subset_uIcc (by exact_mod_cast add_natCast_mul_mem_Icc a hh (Nat.le_succ n))
     · refine Icc_subset_uIcc' ⟨?_, ?_⟩ <;> nlinarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 
-/-- The `p`-action of a `K`-Lipschitz curve over the interval between `a` and `b` is at most
-`K ^ p` times the length of the interval. -/
+/-- The {lean}`p`-action of a {lean}`K`-Lipschitz curve over the interval between {lean}`a` and
+{lean}`b` is at most $`K^p` times the length of the interval. -/
 theorem _root_.LipschitzWith.curveAction_le {K : ℝ≥0} (hγ : LipschitzWith K γ) (hp : 0 ≤ p)
     (a b : ℝ) : curveAction p γ a b ≤ (K : ℝ≥0∞) ^ p * edist a b := by
   calc curveAction p γ a b ≤ ∫⁻ _ in Ι a b, (K : ℝ≥0∞) ^ p :=
@@ -188,9 +199,9 @@ section Measurable
 
 variable {α : Type*} [MeasurableSpace α] {F : α → ℝ → X}
 
-/-- **Measurability of the action** in a measurable family of continuous curves: if each curve
-`F x` is continuous and the distances `edist (F x s) (F x u)` depend measurably on `x`, then
-`x ↦ A_p(F x)` is measurable. -/
+/-- *Measurability of the action* in a measurable family of continuous curves: if each curve $`F(x)`
+is continuous and the distances $`\operatorname{edist}(F(x, s), F(x, u))` depend measurably on $`x`,
+then $`x \mapsto A_p(F x)` is measurable. -/
 theorem measurable_curveAction (hF : ∀ x, Continuous (F x))
     (hm : ∀ s u, Measurable fun x ↦ edist (F x s) (F x u)) (p a b : ℝ) :
     Measurable fun x ↦ curveAction p (F x) a b := by
@@ -199,8 +210,8 @@ theorem measurable_curveAction (hF : ∀ x, Continuous (F x))
   simp only [curveAction_def]
   exact h.lintegral_prod_right' (ν := volume.restrict (Ι a b))
 
-/-- On the space `C([a, b], X)` of continuous paths with its Borel structure, the `p`-action over
-`[s, u]` of the path extended by constants outside `[a, b]` is a measurable function of the
+/-- On the space $`C([a, b], X)` of continuous paths with its Borel structure, the {lean}`p`-action
+over $`[s, u]` of the path extended by constants outside $`[a, b]` is a measurable function of the
 path. -/
 theorem measurable_curveAction_IccExtend {a b : ℝ} (hab : a ≤ b) (p s u : ℝ) :
     Measurable fun γ : C(Icc a b, X) ↦ curveAction p (IccExtend hab γ) s u := by
@@ -217,9 +228,10 @@ section AbsolutelyContinuous
 
 variable {X : Type*} [PseudoMetricSpace X] {p : ℝ} {γ : ℝ → X} {a b : ℝ}
 
-/-- **Hölder estimate** along a curve: if `γ` is absolutely continuous on `[a, b]` and `1 ≤ p`,
-then `edist (γ s) (γ u) ^ p ≤ edist s u ^ (p - 1) * curveAction p γ s u` for all `s, u ∈ [a, b]`.
-In particular a curve of finite `p`-action with `1 < p` is `(1 - 1 / p)`-Hölder continuous. -/
+/-- *Hölder estimate* along a curve: if {lean}`γ` is absolutely continuous on $`[a, b]` and
+$`1 \le p`, then {lean}`edist (γ s) (γ u) ^ p ≤ edist s u ^ (p - 1) * curveAction p γ s u` for all
+$`s, u \in [a, b]`. In particular a curve of finite {lean}`p`-action with $`1 < p` is
+$`(1 - 1 / p)`-Hölder continuous. -/
 theorem _root_.AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hp : 1 ≤ p) {s u : ℝ} (hs : s ∈ uIcc a b)
     (hu : u ∈ uIcc a b) :
@@ -232,9 +244,10 @@ theorem _root_.AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction
         rw [Measure.restrict_apply_univ, Real.volume_uIoc, curveAction_def, edist_dist s u,
           Real.dist_eq, abs_sub_comm]
 
-/-- The Hölder estimate with real distances: if `γ` is absolutely continuous on `[a, b]`, `1 ≤ p`,
-and `s ≤ u` are points of `[a, b]` such that the `p`-action of `γ` on `[s, u]` is finite, then
-`dist (γ s) (γ u) ^ p ≤ (u - s) ^ (p - 1) * A_p(γ; s, u)`. -/
+/-- The Hölder estimate with real distances: if {lean}`γ` is absolutely continuous on $`[a, b]`,
+$`1 \le p`, and $`s \le u` are points of $`[a, b]` such that the {lean}`p`-action of {lean}`γ` on
+$`[s, u]` is finite, then
+$`\operatorname{dist}(\gamma(s), \gamma(u))^p \le (u - s)^{p - 1} \cdot A_p(\gamma; s, u)`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.dist_rpow_le_mul_toReal_curveAction
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hp : 1 ≤ p) {s u : ℝ} (hs : s ∈ uIcc a b)
     (hu : u ∈ uIcc a b) (hsu : s ≤ u) (hfin : curveAction p γ s u ≠ ∞) :
@@ -246,8 +259,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.dist_rpow_le_mul_toReal_curveActio
   simpa [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, edist_dist, Real.dist_eq,
     abs_of_nonpos (sub_nonpos.2 hsu), sub_nonneg.2 hsu] using h
 
-/-- The Hölder estimate between the ends of `[0, 1]`: for `1 ≤ p`, the `p`-action of a curve
-absolutely continuous on `[0, 1]` is at least `d(γ 0, γ 1) ^ p`. -/
+/-- The Hölder estimate between the ends of $`[0, 1]`: for $`1 \le p`, the {lean}`p`-action of a
+curve absolutely continuous on $`[0, 1]` is at least $`d(\gamma 0, \gamma 1)^p`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction
     (hγ : AbsolutelyContinuousOnInterval γ 0 1) (hp : 1 ≤ p) :
     edist (γ 0) (γ 1) ^ p ≤ curveAction p γ 0 1 := by
@@ -255,18 +268,22 @@ theorem _root_.AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction
     right_mem_uIcc
   rwa [show edist (0 : ℝ) 1 = 1 by simp [edist_dist], ENNReal.one_rpow, one_mul] at h
 
-/-- The Hölder estimate along a path `c : C([0, 1], X)`: for `1 ≤ p`, if the extension of `c` to `ℝ`
-is absolutely continuous on `[0, 1]`, then its `p`-action is at least `d(c 0, c 1) ^ p`. -/
+/-- The Hölder estimate along a path $`c : C([0, 1], X)`: for $`1 \le p`, if the extension of
+{lean}`c` to $`\mathbb{R}` is absolutely continuous on $`[0, 1]`, then its {lean}`p`-action is at
+least $`d(c 0, c 1)^p`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.edist_rpow_le_curveAction_IccExtend
     {c : C(unitInterval, X)} (hc : AbsolutelyContinuousOnInterval (IccExtend zero_le_one c) 0 1)
     (hp : 1 ≤ p) : edist (c 0) (c 1) ^ p ≤ curveAction p (IccExtend zero_le_one c) 0 1 := by
   simpa using hc.edist_rpow_le_curveAction hp
 
-/-- **The discrete action of grid samples is at most the action.** For `1 ≤ p` and a curve `γ`
-absolutely continuous on `[a, a + N * h]` with `h > 0`, the samples at the grid times `a + k * h`
-satisfy `∑ k < N, d(γ (a + k * h), γ (a + (k + 1) * h)) ^ p * h ^ (1 - p) ≤ A_p(γ)`, by the Hölder
-estimate on each cell. The left side is the action of the polygonal interpolation of the samples
-(`TauCeti.curveAction_eq_sum_edist_rpow_mul_rpow_one_sub_of_eqOn_polygonalInterpolation`). -/
+/-- *The discrete action of grid samples is at most the action.* For $`1 \le p` and a curve
+{lean}`γ` absolutely continuous on $`[a, a + N \cdot h]` with $`h > 0`, the samples at the grid
+times $`a + k \cdot h` satisfy
+$`\sum_{k < N} d(\gamma(a + k \cdot h), \gamma(a + (k + 1) \cdot h))^p \cdot h^{1 - p} \le A_p(\gamma)`,
+by the Hölder estimate on each cell. The left side is the action of the polygonal interpolation of
+the samples
+({name (scope := "TauCeti.MeasureTheory.Function.CurveAction.Polygonal")}`TauCeti.curveAction_eq_sum_edist_rpow_mul_rpow_one_sub_of_eqOn_polygonalInterpolation`).
+-/
 theorem sum_edist_rpow_mul_rpow_one_sub_le_curveAction {h : ℝ} {N : ℕ} (hh : 0 < h) (hp : 1 ≤ p)
     (hγ : AbsolutelyContinuousOnInterval γ a (a + N * h)) :
     ∑ k ∈ Finset.range N,
@@ -292,15 +309,16 @@ theorem sum_edist_rpow_mul_rpow_one_sub_le_curveAction {h : ℝ} {N : ℕ} (hh :
         rw [mul_comm, ← mul_assoc, ← ENNReal.rpow_add _ _ hc0 ENNReal.ofReal_ne_top,
           sub_add_sub_cancel, sub_self, ENNReal.rpow_zero, one_mul]
 
-/-- The two endpoints of a window `[t, t + h]` starting at `t ∈ Ioc a (b - h)` lie in `[a, b]`. -/
+/-- The two endpoints of a window $`[t, t + h]` starting at {lean}`t ∈ Ioc a (b - h)` lie in
+$`[a, b]`. -/
 private lemma mem_uIcc_of_mem_Ioc_sub {h t : ℝ} (hh : 0 ≤ h) (ht : t ∈ Ioc a (b - h)) :
     t ∈ uIcc a b ∧ t + h ∈ uIcc a b :=
   ⟨mem_uIcc.2 (Or.inl ⟨ht.1.le, by linarith [ht.2]⟩),
     mem_uIcc.2 (Or.inl ⟨by linarith [ht.1], by linarith [ht.2]⟩)⟩
 
-/-- The difference quotients `(edist (γ t) (γ (t + h)) / h) ^ p` over the starting points of the
-windows `[t, t + h]` in `[a, b]` are almost everywhere measurable, as `γ` is continuous on
-`[a, b]`. -/
+/-- The difference quotients {lean}`fun t ↦ (edist (γ t) (γ (t + h)) / ENNReal.ofReal h) ^ p` over
+the starting points of the windows $`[t, t + h]` in $`[a, b]` are almost everywhere measurable, as
+{lean}`γ` is continuous on $`[a, b]`. -/
 private lemma aemeasurable_edist_div_rpow (hγ : AbsolutelyContinuousOnInterval γ a b) {h : ℝ}
     (hh : 0 ≤ h) :
     AEMeasurable (fun t ↦ (edist (γ t) (γ (t + h)) / ENNReal.ofReal h) ^ p)
@@ -313,8 +331,8 @@ private lemma aemeasurable_edist_div_rpow (hγ : AbsolutelyContinuousOnInterval 
   exact (by fun_prop : Measurable fun e : ℝ≥0∞ ↦ (e / ENNReal.ofReal h) ^ p).comp_aemeasurable
     (hc.aemeasurable measurableSet_Ioc)
 
-/-- The integrated `p`-th power of the difference quotients of an absolutely continuous curve over
-a step `h > 0` is at most its `p`-action, for `1 ≤ p`. -/
+/-- The integrated {lean}`p`-th power of the difference quotients of an absolutely continuous curve
+over a step $`h > 0` is at most its {lean}`p`-action, for $`1 \le p`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.lintegral_edist_div_rpow_le_curveAction
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hp : 1 ≤ p) {h : ℝ} (hh : 0 < h) :
     ∫⁻ t in Ioc a (b - h), (edist (γ t) (γ (t + h)) / ENNReal.ofReal h) ^ p ≤
@@ -348,9 +366,9 @@ theorem _root_.AbsolutelyContinuousOnInterval.lintegral_edist_div_rpow_le_curveA
         exact setLIntegral_setLIntegral_Ioc_add_le hF h
     _ = curveAction p γ a b := ENNReal.inv_mul_cancel_left hH ENNReal.ofReal_ne_top
 
-/-- The `p`-action of a curve absolutely continuous on `[a, b]` is at most the lower limit of its
-integrated difference quotients as `h → 0⁺`, by Fatou's lemma: at almost every time the difference
-quotients tend to the metric derivative. -/
+/-- The {lean}`p`-action of a curve absolutely continuous on $`[a, b]` is at most the lower limit of
+its integrated difference quotients as $`h \to 0^+`, by Fatou's lemma: at almost every time the
+difference quotients tend to the metric derivative. -/
 private lemma curveAction_le_liminf_lintegral_edist_div_rpow
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a ≤ b) :
     curveAction p γ a b ≤ liminf (fun h ↦
@@ -396,10 +414,10 @@ private lemma curveAction_le_liminf_lintegral_edist_div_rpow
     _ ≤ liminf (fun h ↦ ∫⁻ t in Ioc a b, f h t) (𝓝[>] 0) := lintegral_liminf_le' hf_meas
     _ = _ := liminf_congr hf_int
 
-/-- **Difference-quotient formula for the action.** For a curve `γ` absolutely continuous on
-`[a, b]` and `1 ≤ p`, the integrated `p`-th powers of the difference quotients
-`∫⁻ t in Ioc a (b - h), (edist (γ t) (γ (t + h)) / h) ^ p` converge to the `p`-action of `γ` as
-`h → 0⁺`. -/
+/-- *Difference-quotient formula for the action.* For a curve {lean}`γ` absolutely continuous on
+$`[a, b]` and $`1 \le p`, the integrated {lean}`p`-th powers of the difference quotients
+{lean}`fun h : ℝ ↦ ∫⁻ t in Ioc a (b - h), (edist (γ t) (γ (t + h)) / ENNReal.ofReal h) ^ p` converge
+to the {lean}`p`-action of {lean}`γ` as $`h \to 0^+`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hp : 1 ≤ p) (hab : a ≤ b) :
     Tendsto (fun h ↦ ∫⁻ t in Ioc a (b - h), (edist (γ t) (γ (t + h)) / ENNReal.ofReal h) ^ p)
@@ -409,9 +427,9 @@ theorem _root_.AbsolutelyContinuousOnInterval.tendsto_lintegral_edist_div_rpow
   filter_upwards [self_mem_nhdsWithin] with h hh using
     hγ.lintegral_edist_div_rpow_le_curveAction hp hh
 
-/-- The Hölder estimate on a finite disjoint family of intervals in `[a, b]`: the `p`-th power of
-the sum of the distances along `γ` across the intervals is at most the measure of their union to
-the power `p - 1`, times the `p`-action of `γ` over `[a, b]`. -/
+/-- The Hölder estimate on a finite disjoint family of intervals in $`[a, b]`: the {lean}`p`-th
+power of the sum of the distances along {lean}`γ` across the intervals is at most the measure of
+their union to the power $`p - 1`, times the {lean}`p`-action of {lean}`γ` over $`[a, b]`. -/
 private lemma _root_.AbsolutelyContinuousOnInterval.sum_edist_rpow_le_mul_curveAction
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hp : 1 ≤ p) {k : ℕ} {I : ℕ → ℝ × ℝ}
     (hE : (k, I) ∈ AbsolutelyContinuousOnInterval.disjWithin a b) :
@@ -431,10 +449,11 @@ private lemma _root_.AbsolutelyContinuousOnInterval.sum_edist_rpow_le_mul_curveA
         rw [Measure.restrict_apply_univ, curveAction_def]
         gcongr
 
-/-- **A criterion for absolute continuity.** For `1 < p`, a curve `γ` is absolutely continuous
-on `[a, b]` if, for some finite `C`, every finite disjoint family of intervals in `[a, b]` satisfies
-the Hölder-type bound `(∑ d(γ sᵢ, γ tᵢ)) ^ p ≤ |⋃ (sᵢ, tᵢ]| ^ (p - 1) * C`, as a curve of
-`p`-action at most `C` does. -/
+/-- *A criterion for absolute continuity.* For $`1 < p`, a curve {lean}`γ` is absolutely continuous
+on $`[a, b]` if, for some finite {lean}`C`, every finite disjoint family of intervals in $`[a, b]`
+satisfies the Hölder-type bound
+$`\left(\sum_i d(\gamma(s_i), \gamma(t_i))\right)^p \le \left|\bigcup_i (s_i, t_i]\right|^{p - 1} \cdot C`,
+as a curve of {lean}`p`-action at most {lean}`C` does. -/
 theorem absolutelyContinuousOnInterval_of_sum_edist_rpow_le (hp : 1 < p) {C : ℝ≥0∞}
     (hC : C ≠ ∞)
     (h : ∀ E ∈ AbsolutelyContinuousOnInterval.disjWithin a b,
@@ -484,8 +503,10 @@ section LowerSemicontinuous
 variable {X : Type*} [PseudoMetricSpace X] {p : ℝ} {γ : ℝ → X} {a b : ℝ} {ι : Type*}
   {l : Filter ι} {γs : ι → ℝ → X}
 
-/-- For `1 < p`, a pointwise limit on `[a, b]` of curves `γs i`, eventually absolutely continuous
-on `[a, b]`, whose `p`-actions have finite lower limit is absolutely continuous on `[a, b]`. -/
+/-- For $`1 < p`, a pointwise limit on $`[a, b]` of curves {lean}`fun i ↦ γs i`, eventually
+absolutely continuous on $`[a, b]`, whose {lean}`p`-actions have finite lower limit is absolutely
+continuous on $`[a, b]`.
+-/
 theorem absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top (hp : 1 < p)
     (hγs : ∀ᶠ i in l, AbsolutelyContinuousOnInterval (γs i) a b)
     (hlim : ∀ t ∈ uIcc a b, Tendsto (fun i ↦ γs i t) l (𝓝 (γ t)))
@@ -505,10 +526,10 @@ theorem absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top (hp : 1 < p)
     ((hfreq.and_eventually hγs).mono fun i hi ↦
       (hi.2.sum_edist_rpow_le_mul_curveAction hp.le hE).trans (by gcongr; exact hi.1.le))
 
-/-- **Lower semicontinuity of the action.** If curves `γs i`, eventually absolutely continuous on
-`[a, b]`, converge pointwise on `[a, b]` along a countably generated filter to a curve `γ`
-absolutely continuous on `[a, b]`, then the `p`-action of `γ` is at most the lower limit of their
-`p`-actions, for `1 ≤ p`. -/
+/-- *Lower semicontinuity of the action.* If curves {lean}`fun i ↦ γs i`, eventually absolutely
+continuous on $`[a, b]`, converge pointwise on $`[a, b]` along a countably generated filter to a
+curve {lean}`γ` absolutely continuous on $`[a, b]`, then the {lean}`p`-action of {lean}`γ` is at
+most the lower limit of their {lean}`p`-actions, for $`1 \le p`. -/
 theorem curveAction_le_liminf [l.IsCountablyGenerated] (hp : 1 ≤ p)
     (hγs : ∀ᶠ i in l, AbsolutelyContinuousOnInterval (γs i) a b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
@@ -550,11 +571,11 @@ theorem curveAction_le_liminf [l.IsCountablyGenerated] (hp : 1 ≤ p)
         liminf_le_liminf (Eventually.of_forall fun i ↦
           (hγs' i).lintegral_edist_div_rpow_le_curveAction hp hh)
 
-/-- **Lower semicontinuity of the action** for `1 < p`: if curves `γs i`, eventually absolutely
-continuous on `[a, b]`, converge pointwise on `[a, b]` along a countably generated filter to `γ`,
-then the `p`-action of `γ` is at most the lower limit of their `p`-actions. When that lower limit
-is finite, `γ` is absolutely continuous by
-`TauCeti.absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top`. -/
+/-- *Lower semicontinuity of the action* for $`1 < p`: if curves {lean}`fun i ↦ γs i`, eventually
+absolutely continuous on $`[a, b]`, converge pointwise on $`[a, b]` along a countably generated
+filter to {lean}`γ`, then the {lean}`p`-action of {lean}`γ` is at most the lower limit of their
+{lean}`p`-actions. When that lower limit is finite, {lean}`γ` is absolutely continuous by
+{name}`TauCeti.absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top`. -/
 theorem curveAction_le_liminf_of_one_lt [l.IsCountablyGenerated] (hp : 1 < p)
     (hγs : ∀ᶠ i in l, AbsolutelyContinuousOnInterval (γs i) a b)
     (hlim : ∀ t ∈ uIcc a b, Tendsto (fun i ↦ γs i t) l (𝓝 (γ t))) :
@@ -565,10 +586,10 @@ theorem curveAction_le_liminf_of_one_lt [l.IsCountablyGenerated] (hp : 1 < p)
   · exact curveAction_le_liminf hp.le hγs
       (absolutelyContinuousOnInterval_of_tendsto_of_liminf_ne_top hp hγs hlim hA) hlim
 
-/-- **Closedness of action sublevels in path space.** For `1 < p` and `C ≠ ∞`, the paths in
-`C([a, b], X)` that are absolutely continuous on `[a, b]` with `p`-action at most `C` form a closed
-set for the uniform topology. The bound `C ≠ ∞` is needed: uniform limits of absolutely continuous
-paths need not be absolutely continuous. -/
+/-- *Closedness of action sublevels in path space.* For $`1 < p` and $`C \ne \infty`, the paths in
+$`C([a, b], X)` that are absolutely continuous on $`[a, b]` with {lean}`p`-action at most {lean}`C`
+form a closed set for the uniform topology. The bound $`C \ne \infty` is needed: uniform limits of
+absolutely continuous paths need not be absolutely continuous. -/
 theorem isClosed_setOfPred_absolutelyContinuousOnInterval_and_curveAction_le (hab : a ≤ b)
     (hp : 1 < p) {C : ℝ≥0∞} (hC : C ≠ ∞) :
     IsClosed {γ : C(Icc a b, X) | AbsolutelyContinuousOnInterval (IccExtend hab γ) a b ∧

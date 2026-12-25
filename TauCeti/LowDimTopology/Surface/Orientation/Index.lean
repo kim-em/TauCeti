@@ -7,33 +7,37 @@ module
 
 public import TauCeti.LowDimTopology.Surface.Orientation.MappingClass
 public import TauCeti.GroupTheory.Index.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving mapping classes have index at most two
 
-The interior of the compact surface `Σ` underlying a punctured surface `S = Σ ∖ P` is a connected
-surface without boundary, so it has exactly the two orientations `±o`. A self-homeomorphism of
-`Σ` therefore either preserves the orientation `o` of `S` or reverses it
-(`TauCeti.PuncturedSurface.orientation_comap_eq_or_eq_neg`), and the composite of two reversing
-homeomorphisms preserves it. Hence the orientation-preserving homeomorphisms have index dividing
-two among all self-homeomorphisms of `Σ`, and the same holds for the orientation-preserving
-classes `Mod_{g,n}` among the mapping classes of `Σ` marked at `P`, and among the ambient mapping
-classes `Mod^±(S)` of the punctured surface. Ambient isotopies preserve the orientation, so the
-orientation-preserving homeomorphisms contain `Homeo₀(Σ)`.
+The interior of the compact surface $`\Sigma` underlying a punctured surface
+$`S = \Sigma \setminus P` is a connected surface without boundary, so it has exactly the two
+orientations $`\pm o`. A self-homeomorphism of $`\Sigma` therefore either preserves the orientation
+$`o` of $`S` or reverses it ({forward}`TauCeti.PuncturedSurface.orientation_comap_eq_or_eq_neg`),
+and the composite of two reversing homeomorphisms preserves it. Hence the orientation-preserving
+homeomorphisms have index dividing two among all self-homeomorphisms of $`\Sigma`, and the same
+holds for the orientation-preserving classes $`\operatorname{Mod}_{g,n}` among the mapping classes
+of $`\Sigma` marked at $`P`, and among the ambient mapping classes $`\operatorname{Mod}^{\pm}(S)` of
+the punctured surface. Ambient isotopies preserve the orientation, so the orientation-preserving
+homeomorphisms contain $`\operatorname{Homeo}_0(\Sigma)`.
 
 ## Main results
 
-* `TauCeti.PuncturedSurface.orientation_comap_eq_or_eq_neg`: a homeomorphism of `Σ` preserves or
-  reverses the orientation.
-* `TauCeti.PuncturedSurface.ambientIsotopicToIdSubgroup_le_orientationPreservingHomeomorphisms`:
-  `Homeo₀(Σ)` preserves the orientation.
-* `TauCeti.PuncturedSurface.index_orientationPreservingHomeomorphisms_dvd_two`,
-  `TauCeti.PuncturedSurface.index_orientationPreservingMappingClasses_dvd_two` and
-  `TauCeti.PuncturedSurface.index_orientationPreservingCarrierMappingClasses_dvd_two`: the
+* {forward}`TauCeti.PuncturedSurface.orientation_comap_eq_or_eq_neg`: a homeomorphism of $`\Sigma`
+  preserves or reverses the orientation.
+* {forward}`TauCeti.PuncturedSurface.ambientIsotopicToIdSubgroup_le_orientationPreservingHomeomorphisms`:
+  $`\operatorname{Homeo}_0(\Sigma)` preserves the orientation.
+* {forward}`TauCeti.PuncturedSurface.index_orientationPreservingHomeomorphisms_dvd_two`,
+  {forward}`TauCeti.PuncturedSurface.index_orientationPreservingMappingClasses_dvd_two` and
+  {forward}`TauCeti.PuncturedSurface.index_orientationPreservingCarrierMappingClasses_dvd_two`: the
   orientation-preserving homeomorphisms, marked mapping classes and ambient mapping classes of the
   punctured surface have index dividing two, and
-  `TauCeti.PuncturedSurface.index_orientationPreservingCarrierMappingClasses_le_two`: `Mod_{g,n}`
-  has index at most two in `Mod^±(S)`.
+  {forward}`TauCeti.PuncturedSurface.index_orientationPreservingCarrierMappingClasses_le_two`:
+  $`\operatorname{Mod}_{g,n}` has index at most two in $`\operatorname{Mod}^{\pm}(S)`.
 -/
 
 public section
@@ -46,7 +50,7 @@ namespace TauCeti.PuncturedSurface
 variable {X : Type} [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 2) X]
   (S : PuncturedSurface X)
 
-/-- **A homeomorphism preserves or reverses the orientation.** -/
+/-- *A homeomorphism preserves or reverses the orientation.* -/
 theorem orientation_comap_eq_or_eq_neg (e : X ≃ₜ X) :
     S.orientation.comap (e.restrictInterior (𝓡∂ 2)).isOpenEmbedding = S.orientation ∨
       S.orientation.comap (e.restrictInterior (𝓡∂ 2)).isOpenEmbedding = -S.orientation :=
@@ -60,7 +64,7 @@ theorem orientation_comap_eq_neg_of_notMem {e : X ≃ₜ X}
   (S.orientation_comap_eq_or_eq_neg e).resolve_left
     fun h ↦ he ((S.mem_orientationPreservingHomeomorphisms_iff e).2 h)
 
-/-- **The composite of two orientation-reversing homeomorphisms preserves the orientation.** -/
+/-- *The composite of two orientation-reversing homeomorphisms preserves the orientation.* -/
 theorem mul_mem_orientationPreservingHomeomorphisms_of_notMem {a b : X ≃ₜ X}
     (ha : a ∉ S.orientationPreservingHomeomorphisms)
     (hb : b ∉ S.orientationPreservingHomeomorphisms) :
@@ -70,22 +74,22 @@ theorem mul_mem_orientationPreservingHomeomorphisms_of_notMem {a b : X ≃ₜ X}
     S.orientation_comap_eq_neg_of_notMem ha, HomologicalOrientation.comap_neg,
     S.orientation_comap_eq_neg_of_notMem hb, neg_neg]
 
-/-- **`Homeo₀(Σ)` preserves the orientation**: the final map of an ambient isotopy preserves the
-orientation of the surface. -/
+/-- *$`\operatorname{Homeo}_0(\Sigma)` preserves the orientation*: the final map of an ambient
+isotopy preserves the orientation of the surface. -/
 theorem ambientIsotopicToIdSubgroup_le_orientationPreservingHomeomorphisms :
     ambientIsotopicToIdSubgroup X ≤ S.orientationPreservingHomeomorphisms := by
   intro e he
   obtain ⟨Φ, rfl⟩ := mem_ambientIsotopicToIdSubgroup.1 he
   exact (S.mem_orientationPreservingHomeomorphisms_iff _).2 (S.orientation_comap_finalHomeomorph Φ)
 
-/-- **The orientation-preserving homeomorphisms have index dividing two.** -/
+/-- *The orientation-preserving homeomorphisms have index dividing two.* -/
 theorem index_orientationPreservingHomeomorphisms_dvd_two :
     S.orientationPreservingHomeomorphisms.index ∣ 2 :=
   Subgroup.index_dvd_two_of_mul_mem fun _ _ ↦
     S.mul_mem_orientationPreservingHomeomorphisms_of_notMem
 
-/-- **The product of two orientation-reversing marked mapping classes preserves the
-orientation.** -/
+/-- *The product of two orientation-reversing marked mapping classes preserves the
+orientation.* -/
 theorem mul_mem_orientationPreservingMappingClasses_of_notMem
     {a b : homeomorphPreservingSet (S.punctures : Set X) ⧸
       ambientIsotopicToIdRelSubgroup (S.punctures : Set X)}
@@ -100,14 +104,14 @@ theorem mul_mem_orientationPreservingMappingClasses_of_notMem
     ← mem_orientationPreservingHomeomorphisms_iff]
   exact S.mul_mem_orientationPreservingHomeomorphisms_of_notMem ha hb
 
-/-- **The orientation-preserving marked mapping classes have index dividing two.** -/
+/-- *The orientation-preserving marked mapping classes have index dividing two.* -/
 theorem index_orientationPreservingMappingClasses_dvd_two :
     S.orientationPreservingMappingClasses.index ∣ 2 :=
   Subgroup.index_dvd_two_of_mul_mem fun _ _ ↦
     S.mul_mem_orientationPreservingMappingClasses_of_notMem
 
-/-- **The orientation-preserving ambient mapping classes of the punctured surface have index
-dividing two**: `Mod_{g,n}` has index at most two in `Mod^±(S)`. -/
+/-- *The orientation-preserving ambient mapping classes of the punctured surface have index dividing
+two*: $`\operatorname{Mod}_{g,n}` has index at most two in $`\operatorname{Mod}^{\pm}(S)`. -/
 theorem index_orientationPreservingCarrierMappingClasses_dvd_two :
     S.orientationPreservingCarrierMappingClasses.index ∣ 2 := by
   have h : S.orientationPreservingCarrierMappingClasses.comap
@@ -117,7 +121,7 @@ theorem index_orientationPreservingCarrierMappingClasses_dvd_two :
     S.restrictMappingClassEquiv.surjective, h]
   exact S.index_orientationPreservingMappingClasses_dvd_two
 
-/-- `Mod_{g,n}` has index at most two in `Mod^±(S)`. -/
+/-- $`\operatorname{Mod}_{g,n}` has index at most two in $`\operatorname{Mod}^{\pm}(S)`. -/
 theorem index_orientationPreservingCarrierMappingClasses_le_two :
     S.orientationPreservingCarrierMappingClasses.index ≤ 2 :=
   Nat.le_of_dvd two_pos S.index_orientationPreservingCarrierMappingClasses_dvd_two

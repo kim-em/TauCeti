@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak integrability
 
-A function `f : S → X` into a normed space is weakly integrable (`TauCeti.WeaklyIntegrable`) if
-`s ↦ x' (f s)` is integrable for every continuous linear functional `x'` on `X`. No measurability
-of `f` itself is required. Bochner-integrable functions are weakly integrable
-(`MeasureTheory.Integrable.weaklyIntegrable`), and weak integrability is preserved by sums,
-scalar multiples, multiplication by essentially bounded scalar functions,
-almost-everywhere equality, restriction of the measure and bounded linear maps. A function whose
-scalar tests lie in `Lᵖ` becomes weakly integrable after multiplication by any scalar function in
-`L^q`, for conjugate exponents `p` and `q` (`TauCeti.weaklyIntegrable_smul_of_memLp`).
+A function $`f : S \to X` into a normed space is weakly integrable
+({forward}`TauCeti.WeaklyIntegrable`) if $`s \mapsto x'(f(s))` is integrable for every continuous
+linear functional $`x'` on $`X`. No measurability of $`f` itself is required. Bochner-integrable
+functions are weakly integrable ({forward}`MeasureTheory.Integrable.weaklyIntegrable`), and weak
+integrability is preserved by sums, scalar multiples, multiplication by essentially bounded scalar
+functions, almost-everywhere equality, restriction of the measure and bounded linear maps. A
+function whose scalar tests lie in $`L^p` becomes weakly integrable after multiplication by any
+scalar function in $`L^q`, for conjugate exponents $`p` and $`q`
+({forward}`TauCeti.weaklyIntegrable_smul_of_memLp`).
 
 The weak, Dunford and weak-star set integrals of weakly integrable functions are developed in
-`TauCeti.MeasureTheory.Integral.WeakIntegral`.
+{module -checked}`TauCeti.MeasureTheory.Integral.WeakIntegral`.
 
 ## Attribution
 
@@ -29,8 +33,8 @@ The predicate and its basic API continue
 
 ## References
 
-* N. Dunford, J. T. Schwartz, *Linear Operators, Part I*, Interscience, 1958, §III.3.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* N. Dunford, J. T. Schwartz, _Linear Operators, Part I_, Interscience, 1958, §III.3.
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, §1.2.c.
 -/
 
@@ -46,8 +50,9 @@ variable {𝕜 X W S : Type*} [NontriviallyNormedField 𝕜]
   {mS : MeasurableSpace S} {μ : Measure S}
 
 variable (𝕜) in
-/-- A function `f : S → X` is weakly integrable if `s ↦ x' (f s)` is integrable for every
-continuous linear functional `x'` on `X`. No measurability of `f` itself is required. -/
+/-- A function $`f : S \to X` is weakly integrable if $`s \mapsto x'(f(s))` is integrable for every
+continuous linear functional $`x'` on {lean}`X`. No measurability of {lean}`f` itself is required.
+-/
 def WeaklyIntegrable (f : S → X) (μ : Measure S) : Prop :=
   ∀ x' : StrongDual 𝕜 X, Integrable (fun s ↦ x' (f s)) μ
 
@@ -90,11 +95,14 @@ theorem WeaklyIntegrable.const_smul (hf : WeaklyIntegrable 𝕜 f μ) (c : 𝕜)
     WeaklyIntegrable 𝕜 (c • f) μ :=
   fun x' ↦ by simpa using (hf x').const_mul c
 
-/-- If every scalar test `x' ∘ f` lies in `Lᵖ(μ)` and `φ ∈ L^q(μ)` for the conjugate exponent `q`,
-then `φ • f` is weakly integrable, by Hölder's inequality. Neither measurability of `f` nor
-completeness of `X` is needed; for `𝕜 = ℝ` or `ℂ`, `1 < p` (equivalently `q < ∞`), an almost
-everywhere strongly measurable `f` and a complete `X`, the function `φ • f` is even Pettis
-integrable (`TauCeti.pettisIntegrable_smul_of_weak_memLp`). -/
+/-- If every scalar test $`x' \circ f` lies in $`L^p(\mu)` and $`\varphi \in L^q(\mu)` for the
+conjugate exponent {lean}`q`, then $`\varphi \cdot f` is weakly integrable, by Hölder's inequality.
+Neither measurability of {lean}`f` nor completeness of {lean}`X` is needed; for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, $`1 < p` (equivalently $`q < \infty`), an almost
+everywhere strongly measurable {lean}`f` and a complete {lean}`X`, the function $`\varphi \cdot f`
+is even Pettis integrable
+({name (scope := "TauCeti.MeasureTheory.Integral.Pettis.ScalarLp")}`TauCeti.pettisIntegrable_smul_of_weak_memLp`).
+-/
 theorem weaklyIntegrable_smul_of_memLp {p q : ℝ≥0∞} [p.HolderConjugate q]
     (hfp : ∀ x' : StrongDual 𝕜 X, MemLp (fun s ↦ x' (f s)) p μ) {φ : S → 𝕜} (hφ : MemLp φ q μ) :
     WeaklyIntegrable 𝕜 (fun s ↦ φ s • f s) μ :=

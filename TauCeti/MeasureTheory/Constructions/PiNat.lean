@@ -7,18 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.Topology.MetricSpace.PiNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of maps into Baire space
 
-A criterion for measurability of a map `t : X → ℕ → ℕ` into Baire space, phrased through the
-cylinders `PiNat.cylinder w n` of sequences agreeing with `w` below `n`.
+A criterion for measurability of a map $`t : X \to \mathbb{N} \to \mathbb{N}` into Baire space,
+phrased through the cylinders {forward_lean}`PiNat.cylinder w n` of sequences agreeing with $`w`
+below $`n`.
 
 ## Main results
 
-* `PiNat.measurable_of_measurableSet_inter_preimage_cylinder`: a map `t : X → ℕ → ℕ` that is
-  constant off a set `A` is measurable if `A ∩ t ⁻¹' cylinder w n` is measurable for every `w` and
-  `n`.
+* {forward}`PiNat.measurable_of_measurableSet_inter_preimage_cylinder`: a map
+  $`t : X \to \mathbb{N} \to \mathbb{N}` that is constant off a set $`A` is measurable if
+  {forward_lean (ns := PiNat)}`A ∩ t ⁻¹' cylinder w n` is measurable for every $`w` and $`n`.
 -/
 
 public section
@@ -27,8 +31,9 @@ open Set
 
 namespace PiNat
 
-/-- A map `t : X → ℕ → ℕ` into Baire space is measurable if it is constant off a set `A` and the
-points of `A` whose image lies in any given cylinder form a measurable set. -/
+/-- A map $`t : X \to \mathbb{N} \to \mathbb{N}` into Baire space is measurable if it is constant
+off a set {lean}`A` and the points of {lean}`A` whose image lies in any given cylinder form a
+measurable set. -/
 theorem measurable_of_measurableSet_inter_preimage_cylinder {X : Type*} [MeasurableSpace X]
     {A : Set X} {t : X → ℕ → ℕ} {c : ℕ → ℕ} (hcyl : ∀ w n, MeasurableSet (A ∩ t ⁻¹' cylinder w n))
     (htc : ∀ x ∉ A, t x = c) : Measurable t := by

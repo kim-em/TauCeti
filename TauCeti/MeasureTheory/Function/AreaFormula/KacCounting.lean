@@ -10,40 +10,44 @@ public import TauCeti.Analysis.Calculus.FDeriv.EuclideanMatrix
 public import TauCeti.MeasureTheory.Function.AreaFormula.Multiplicity
 import TauCeti.Analysis.Calculus.ContDiff.IsOpen
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kac's counting formula
 
-Let `T` be a compact subset of a finite-dimensional real inner product space, `F` a map to the
-same space that is continuous on `T` and `C¹` on its interior, `g` a mark continuous on `T`, `B` a
-set of marks and `u` a level. Suppose that every solution of `F t = u` in `T` is an interior point
-of `T` at which the derivative of `F` is invertible and whose mark `g t` lies off the frontier of
-`B`. Then these solutions are finitely many, and for every small `ε > 0` the number of them whose
-mark lies in `B` is
+Let $`T` be a compact subset of a finite-dimensional real inner product space, $`F` a map to the
+same space that is continuous on $`T` and $`C^1` on its interior, $`g` a mark continuous on $`T`,
+$`B` a set of marks and $`u` a level. Suppose that every solution of $`F(t) = u` in $`T` is an
+interior point of $`T` at which the derivative of $`F` is invertible and whose mark $`g(t)` lies off
+the frontier of $`B`. Then these solutions are finitely many, and for every small $`\varepsilon > 0`
+the number of them whose mark lies in $`B` is
 
-`∫_T δ_ε(F t - u) 1_B(g t) |det DF(t)| dt`,
+$`\int_T \delta_\varepsilon(F(t) - u)\, 1_B(g(t))\, |\det DF(t)|\, dt`,
 
-where `δ_ε = |B(0, ε)|⁻¹ 1_{B(0, ε)}` is the normalized indicator of the ball of radius `ε`. This
-is Kac's counting formula, the deterministic step of the Kac–Rice formula.
+where $`\delta_\varepsilon = |B(0, \varepsilon)|^{-1} 1_{B(0, \varepsilon)}` is the normalized
+indicator of the ball of radius $`\varepsilon`. This is Kac's counting formula, the deterministic
+step of the Kac–Rice formula.
 
 The proof combines two facts. The area formula with multiplicity
-(`TauCeti.setIntegral_abs_det_fderiv_smul_comp_eq_integral_ncard_smul`) turns the integral into
-the average over the ball `B(u, ε)` of the number of marked solutions of `F t = v`. By the inverse
-function theorem this number does not depend on `v` near `u`
-(`IsCompact.eventually_encard_sep_eq_and_mem_eq`), since near each solution the marks stay inside,
-respectively outside, the set `B`.
+({name}`TauCeti.setIntegral_abs_det_fderiv_smul_comp_eq_integral_ncard_smul`) turns the integral
+into the average over the ball $`B(u, \varepsilon)` of the number of marked solutions of
+$`F(t) = v`. By the inverse function theorem this number does not depend on $`v` near $`u`
+({name}`IsCompact.eventually_encard_sep_eq_and_mem_eq`), since near each solution the marks stay
+inside, respectively outside, the set $`B`.
 
 ## Main results
 
-* `TauCeti.integral_bump_abs_det_fderiv_eq_ncard_levelSet`: Kac's counting formula, for a
+* {forward}`TauCeti.integral_bump_abs_det_fderiv_eq_ncard_levelSet`: Kac's counting formula, for a
   self-map of a finite-dimensional real inner product space.
-* `TauCeti.integral_bump_eq_ncard_levelSet`: the same for maps of `ℝⁿ`, with the determinant of
-  the matrix `TauCeti.derivMatrix F t` of partial derivatives.
+* {forward}`TauCeti.integral_bump_eq_ncard_levelSet`: the same for maps of $`\mathbb{R}^n`, with the
+  determinant of the matrix {forward_lean}`TauCeti.derivMatrix F t` of partial derivatives.
 
 ## References
 
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer Monographs in Mathematics,
-  2007, Theorem 11.2.3, (11.2.9), p. 269. The source takes `T` closed; compactness is what makes
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer Monographs in Mathematics,
+  2007, Theorem 11.2.3, (11.2.9), p. 269. The source takes $`T` closed; compactness is what makes
   the solutions finitely many.
 -/
 
@@ -59,10 +63,10 @@ section Stability
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Y] {F : E → E}
   {g : E → Y} {T : Set E} {B : Set Y} {u : E}
 
-/-- The stability step of Kac's counting formula: under its hypotheses the solutions of `F t = u`
-in `T` are finitely many, and for some `ε₀ > 0` every level `v` in the ball `B(u, ε₀)` has as many
-solutions in `T` with mark in `B` as `u`, and only solutions in `T` satisfying the regularity
-hypothesis made at `u`. -/
+/-- The stability step of Kac's counting formula: under its hypotheses the solutions of $`F(t) = u`
+in {lean}`T` are finitely many, and for some $`\varepsilon_0 > 0` every level $`v` in the ball
+$`B(u, \varepsilon_0)` has as many solutions in {lean}`T` with mark in {lean}`B` as {lean}`u`, and
+only solutions in {lean}`T` satisfying the regularity hypothesis made at {lean}`u`. -/
 private theorem finite_and_exists_pos_forall_mem_ball (hT : IsCompact T) (hFc : ContinuousOn F T)
     (hF : ContDiffOn ℝ 1 F (interior T)) (hg : ContinuousOn g T)
     (hreg : ∀ t ∈ T, F t = u → t ∈ interior T ∧ g t ∉ frontier B ∧ (fderiv ℝ F t).det ≠ 0) :
@@ -109,9 +113,9 @@ variable {E Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [TopologicalSpace Y] {F : E → E} {g : E → Y} {T : Set E}
   {B : Set Y} {u : E}
 
-/-- If every level in the ball `B(u, ε)` has exactly `N` solutions in a set `S` of regular points,
-then the integral over `S` of `|det DF|` times the indicator of `F t ∈ B(u, ε)` is `N` times the
-volume of the ball, by the area formula. -/
+/-- If every level in the ball $`B(u, \varepsilon)` has exactly {lean}`N` solutions in a set
+{lean}`S` of regular points, then the integral over {lean}`S` of $`|\det DF|` times the indicator of
+$`F t \in B(u, \varepsilon)` is {lean}`N` times the volume of the ball, by the area formula. -/
 private theorem setIntegral_abs_det_fderiv_smul_indicator_eq {S : Set E} {ε : ℝ} {N : ℕ}
     (hS : NullMeasurableSet S) (hdet : ∀ t ∈ S, (fderiv ℝ F t).det ≠ 0)
     (hfib : ∀ v ∈ ball u ε, (S ∩ F ⁻¹' {v}).encard = N) :
@@ -131,13 +135,14 @@ private theorem setIntegral_abs_det_fderiv_smul_indicator_eq {S : Set E} {ε : �
     · simp [hv]
   rw [harea, hcount, integral_indicator_const _ measurableSet_ball, smul_eq_mul]
 
-/-- **Kac's counting formula.** Let `T` be a compact subset of a finite-dimensional real inner
-product space, `F` a map to the same space that is continuous on `T` and `C¹` on the interior of
-`T`, `g` a mark, continuous on `T`, with values in a topological space, and `B` a set of marks. If
-every solution of `F t = u` in `T` is an interior point of `T` whose mark lies off the frontier of
-`B` and at which `det DF(t) ≠ 0`, then these solutions are finitely many, and for every small
-`ε > 0` the number of them with mark in `B` is
-`∫_T |B(u, ε)|⁻¹ 1_{B(u, ε)}(F t) 1_B(g t) |det DF(t)| dt`. -/
+/-- *Kac's counting formula.* Let {lean}`T` be a compact subset of a finite-dimensional real inner
+product space, {lean}`F` a map to the same space that is continuous on {lean}`T` and $`C^1` on the
+interior of {lean}`T`, {lean}`g` a mark, continuous on {lean}`T`, with values in a topological
+space, and {lean}`B` a set of marks. If every solution of $`F(t) = u` in {lean}`T` is an interior
+point of {lean}`T` whose mark lies off the frontier of {lean}`B` and at which $`\det DF(t) \ne 0`,
+then these solutions are finitely many, and for every small $`\varepsilon > 0` the number of them
+with mark in {lean}`B` is
+$`\int_T |B(u, \varepsilon)|^{-1} 1_{B(u, \varepsilon)}(F(t))\, 1_B(g(t))\, |\det DF(t)|\, dt`. -/
 theorem integral_bump_abs_det_fderiv_eq_ncard_levelSet (hT : IsCompact T)
     (hFc : ContinuousOn F T) (hF : ContDiffOn ℝ 1 F (interior T)) (hg : ContinuousOn g T)
     (hreg : ∀ t ∈ T, F t = u →
@@ -188,13 +193,15 @@ theorem integral_bump_abs_det_fderiv_eq_ncard_levelSet (hT : IsCompact T)
 
 end Kac
 
-/-- **Kac's counting formula** on `ℝⁿ`. Let `T ⊆ ℝⁿ` be compact, `F : ℝⁿ → ℝⁿ` continuous on `T`
-and `C¹` on its interior, `g` a mark, continuous on `T`, with values in a topological space, and
-`B` a set of marks. If every solution of `F t = u` in `T` is an interior point of `T` whose mark
-lies off the frontier of `B` and at which the matrix of partial derivatives is nonsingular, then
-these solutions are finitely many, and for every small `ε > 0` the number of them with mark in `B`
-is
-`∫_T |B(u, ε)|⁻¹ 1_{B(u, ε)}(F t) 1_B(g t) |det (∂ⱼ Fᵢ(t))| dt`. -/
+/-- *Kac's counting formula* on $`\mathbb{R}^n`. Let $`T \subseteq \mathbb{R}^n` be compact,
+$`F : \mathbb{R}^n \to \mathbb{R}^n` continuous on {lean}`T` and $`C^1` on its interior, {lean}`g` a
+mark, continuous on {lean}`T`, with values in a topological space, and {lean}`B` a set of marks. If
+every solution of $`F(t) = u` in {lean}`T` is an interior point of {lean}`T` whose mark lies off the
+frontier of {lean}`B` and at which the matrix of partial derivatives is nonsingular, then these
+solutions are finitely many, and for every small $`\varepsilon > 0` the number of them with mark in
+{lean}`B` is
+$`\int_T |B(u, \varepsilon)|^{-1} 1_{B(u, \varepsilon)}(F(t))\, 1_B(g(t))\, |\det (\partial_j F_i(t))|\, dt`.
+-/
 theorem integral_bump_eq_ncard_levelSet {n : ℕ} {Y : Type*} [TopologicalSpace Y]
     {F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)} {g : EuclideanSpace ℝ (Fin n) → Y}
     {T : Set (EuclideanSpace ℝ (Fin n))} (hT : IsCompact T) {B : Set Y}

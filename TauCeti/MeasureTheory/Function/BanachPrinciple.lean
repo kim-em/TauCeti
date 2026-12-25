@@ -7,45 +7,51 @@ module
 
 public import TauCeti.MeasureTheory.Function.AEEqFun
 public import TauCeti.MeasureTheory.Function.Lorentz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere convergence from a dense class
 
-Let `T i` be a countable directed family of additive maps from an additive group `X` with
-continuous subtraction to a.e. classes of functions `S →ₘ[μ] Y` with values in a Banach space
-`Y`. Suppose the pointwise limsup `s ↦ limsup_i ‖T i x s‖` is small in measure when `x` is
-small: for every level `t > 0`, the measure of `{s | t < limsup_i ‖T i x s‖}` tends to zero as
-`x → 0`. Then the set of `x` for which `T i x` converges almost everywhere is closed. So a.e.
-convergence on a dense class propagates to the whole space. This is Banach's principle in the
-form where smallness in measure of the pointwise limsup at zero is assumed, rather than derived
-from finiteness a.e. of the maximal operator by a Baire category argument.
+Let $`T(i)` be a countable directed family of additive maps from an additive group $`X` with
+continuous subtraction to a.e. classes of functions from $`S` to $`Y` modulo $`\mu`-a.e. equality
+with values in a Banach space $`Y`. Suppose the pointwise limsup $`s \mapsto \limsup_i \|T i x s\|`
+is small in measure when $`x` is small: for every level $`t > 0`, the measure of
+$`\{s \mid t < \limsup_i \|T(i, x, s)\|\}` tends to zero as $`x \to 0`. Then the set of $`x` for
+which $`T(i, x)` converges almost everywhere is closed. So a.e. convergence on a dense class
+propagates to the whole space. This is Banach's principle in the form where smallness in measure of
+the pointwise limsup at zero is assumed, rather than derived from finiteness a.e. of the maximal
+operator by a Baire category argument.
 
-A weak `Lᵖ` bound on the pointwise limsup, `‖limsup_i ‖T i x‖‖_{p, ∞} ≤ C ‖x‖`, gives the
-hypothesis by Chebyshev's inequality. For linear `T i`, the limit is then the unique linear map
-`U : X → S →ₘ[μ] Y` with `T i x → U x` a.e. (constructed in general by
-`TauCeti.existsUnique_linearMap_ae_tendsto`), and it satisfies the same weak bound
-`‖U x‖_{p, ∞} ≤ C ‖x‖`. Here `‖·‖_{p, ∞}` is the weak `Lᵖ` gauge `TauCeti.eLorentzNorm · p ∞ μ`.
+A weak $`L^p` bound on the pointwise limsup, $`\|\limsup_i \|T i x\|\|_{p, \infty} \le C \|x\|`,
+gives the hypothesis by Chebyshev's inequality. For linear $`T(i)`, the limit is then the unique
+linear map $`U` from $`X` to the a.e. classes of functions from $`S` to $`Y` (modulo $`\mu`) with
+$`T i x \to U x` a.e. (constructed in general by {name}`TauCeti.existsUnique_linearMap_ae_tendsto`),
+and it satisfies the same weak bound $`\|U x\|_{p, \infty} \le C \|x\|`. Here
+$`\|\cdot\|_{p, \infty}` is the weak $`L^p` gauge
+$`\operatorname{eLorentzNorm}(\cdot, p, \infty, \mu)`.
 
-The index type `ι` is any countable join-semilattice with the filter `atTop`, nonempty for the
-linear limit to be unique. This covers sequences (`ι = ℕ`) and joint limits in two indices
-(`ι = ℕ × ℕ`). Countability makes the a.e. identities `T i (x - d) = T i x - T i d` hold
-simultaneously for all `i`.
+The index type $`\iota` is any countable join-semilattice with the filter {name}`Filter.atTop`,
+nonempty for the linear limit to be unique. This covers sequences ($`\iota = \mathbb{N}`) and joint
+limits in two indices ($`\iota = \mathbb{N} \times \mathbb{N}`). Countability makes the a.e.
+identities $`T(i, x - d) = T(i, x) - T(i, d)` hold simultaneously for all $`i`.
 
 ## Main statements
 
-* `TauCeti.isClosed_setOf_ae_exists_tendsto`: the inputs with a.e. convergent images form a
+* {forward}`TauCeti.isClosed_setOf_ae_exists_tendsto`: the inputs with a.e. convergent images form a
   closed set when the pointwise limsup is small in measure for small inputs.
-* `TauCeti.ae_exists_tendsto_of_dense`: a.e. convergence on a dense set gives a.e. convergence
-  for every input.
-* `TauCeti.existsUnique_linearMap_ae_tendsto_of_dense`: under a weak `Lᵖ` bound on the
+* {forward}`TauCeti.ae_exists_tendsto_of_dense`: a.e. convergence on a dense set gives a.e.
+  convergence for every input.
+* {forward}`TauCeti.existsUnique_linearMap_ae_tendsto_of_dense`: under a weak $`L^p` bound on the
   pointwise limsup, a.e. convergence on a dense set gives a unique linear a.e. limit, which
-  obeys the same weak `Lᵖ` bound.
+  obeys the same weak $`L^p` bound.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 249,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 249,
   Springer, 2014, Theorem 2.1.14.
-* A. M. Garsia, *Topics in Almost Everywhere Convergence*, Markham, 1970, Chapter 1.
+* A. M. Garsia, _Topics in Almost Everywhere Convergence_, Markham, 1970, Chapter 1.
 -/
 
 public section
@@ -63,8 +69,8 @@ section Closed
 variable [AddGroup X] [FunLike F X (S →ₘ[μ] Y)]
   [AddMonoidHomClass F X (S →ₘ[μ] Y)]
 
-/-- If `T i d` converges a.e., then off a null set the oscillation of `T i x` stays below
-`3δ` wherever the limsup of `‖T i (x - d)‖` is at most `t < δ`. -/
+/-- If $`T(i, d)` converges a.e., then off a null set the oscillation of $`T(i, x)` stays below
+$`3\delta` wherever the limsup of $`\|T i (x - d)\|` is at most $`t < \delta`. -/
 private theorem measure_not_cauchy_le [Nonempty ι] (T : ι → F) {x d : X}
     (hd : ∀ᵐ s ∂μ, ∃ y, Tendsto (fun i ↦ T i d s) atTop (𝓝 y)) {δ : ℝ} (hδ : 0 < δ)
     {t : ℝ≥0} (htδ : (t : ℝ) < δ) :
@@ -96,9 +102,9 @@ private theorem measure_not_cauchy_le [Nonempty ι] (T : ι → F) {x d : X}
 
 variable [TopologicalSpace X] [ContinuousSub X] [CompleteSpace Y]
 
-/-- **Banach principle, closedness form.** Suppose that, for each level `t > 0`, the measure
-of `{s | t < limsup_i ‖T i x s‖}` tends to zero as `x → 0`. Then the set of inputs `x` for
-which `T i x` converges almost everywhere is closed. -/
+/-- *Banach principle, closedness form.* Suppose that, for each level $`t > 0`, the measure of
+$`\{s \mid t < \limsup_i \|T(i, x, s)\|\}` tends to zero as $`x \to 0`. Then the set of inputs $`x`
+for which $`T(i, x)` converges almost everywhere is closed. -/
 theorem isClosed_setOf_ae_exists_tendsto (T : ι → F)
     (hT : ∀ t : ℝ≥0, 0 < t → Tendsto
       (fun x ↦ μ {s | (t : ℝ≥0∞) < limsup (fun i ↦ ‖T i x s‖ₑ) atTop}) (𝓝 0) (𝓝 0)) :
@@ -134,9 +140,10 @@ theorem isClosed_setOf_ae_exists_tendsto (T : ι → F)
   obtain ⟨N, hN⟩ := not_not.1 fun h ↦ hs (mem_iUnion.2 ⟨n, h⟩)
   exact ⟨N, fun m hm k hk ↦ (hN m hm k hk).trans (by linarith)⟩
 
-/-- **Banach principle, dense form.** Suppose that, for each level `t > 0`, the measure of
-`{s | t < limsup_i ‖T i x s‖}` tends to zero as `x → 0`. If `T i x` converges almost everywhere
-for every `x` in a dense set, then it converges almost everywhere for every `x`. -/
+/-- *Banach principle, dense form.* Suppose that, for each level $`t > 0`, the measure of
+$`\{s \mid t < \limsup_i \|T(i, x, s)\|\}` tends to zero as $`x \to 0`. If $`T(i, x)` converges
+almost everywhere for every {lean}`x` in a dense set, then it converges almost everywhere for every
+{lean}`x`. -/
 theorem ae_exists_tendsto_of_dense (T : ι → F)
     (hT : ∀ t : ℝ≥0, 0 < t → Tendsto
       (fun x ↦ μ {s | (t : ℝ≥0∞) < limsup (fun i ↦ ‖T i x s‖ₑ) atTop}) (𝓝 0) (𝓝 0))
@@ -151,11 +158,11 @@ section Linear
 
 variable [Nonempty ι] {𝕜 : Type*} [Semiring 𝕜] [Module 𝕜 Y] [ContinuousConstSMul 𝕜 Y]
 
-/-- **Banach principle in weak `Lᵖ`.** Let `0 < p < ∞`, and let `T i` be a countable directed
-family of linear maps into a.e. classes. Suppose the pointwise limsup of `‖T i x‖` has weak
-`Lᵖ` gauge at most `C ‖x‖`. If `T i x` converges almost everywhere for every `x` in a dense
-set, then there is a unique linear map `U` with `T i x → U x` almost everywhere for every `x`.
-Moreover `U x` has weak `Lᵖ` gauge at most `C ‖x‖`. -/
+/-- *Banach principle in weak $`L^p`.* Let $`0 < p < \infty`, and let $`T(i)` be a countable
+directed family of linear maps into a.e. classes. Suppose the pointwise limsup of $`\|T i x\|` has
+weak $`L^p` gauge at most $`C \|x\|`. If $`T(i, x)` converges almost everywhere for every $`x` in a
+dense set, then there is a unique linear map $`U` with $`T i x \to U x` almost everywhere for every
+$`x`. Moreover $`U(x)` has weak $`L^p` gauge at most $`C \|x\|`. -/
 theorem existsUnique_linearMap_ae_tendsto_of_dense [SeminormedAddCommGroup X] [Module 𝕜 X]
     [CompleteSpace Y] {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) (C : ℝ≥0)
     (T : ι → X →ₗ[𝕜] (S →ₘ[μ] Y))

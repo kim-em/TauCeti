@@ -15,83 +15,99 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Sphere
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Unknot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving solid torus neighbourhoods in the three-sphere
 
-The surgery coefficient of a Dehn filling of a knot exterior is read in the framing of a solid
-torus neighbourhood `Φ : D² × S¹ → S³` (`TauCeti.FramedBoundaryTorus.value`): the slope `p / q` is
-the class `p · μ + q · λ`, where the meridian `μ` is `t ↦ Φ (exp (2πit), 1)` and the longitude `λ`
-is `t ↦ Φ (1, exp (2πit))`. Precomposing `Φ` with the reflection `(u, w) ↦ (conj u, w)` reverses
-`μ` and keeps `λ`, so it changes every coefficient `r` into `-r`. The same holds in the preferred
-framing (`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`), in which
-`TauCeti.IsSolidTorusLinkNeighborhood.surgerySlope` reads surgery coefficients: its longitude is
-`λ - n · μ` for the framing number `n` of `Φ`, and the reflection sends `μ` to `-μ` and `n` to
-`-n`, so it fixes the preferred longitude and still turns `r` into `-r`. Surgery coefficients
-therefore only have their usual meaning (Rolfsen, *Knots and Links*, 9F and 9G), and only
-distinguish a surgered manifold from its mirror image, once `Φ` is required to preserve
-orientation, for the orientation `(Re u, Im u, t)` of `D² × S¹ ∋ (u, exp (t i))`. With that
-orientation the meridian `μ` has linking number `+1` with the core `t ↦ Φ (0, exp (t i))`.
+The surgery coefficient of a Dehn filling of a knot exterior is read in the framing of a solid torus
+neighbourhood $`\Phi : D^2 \times S^1 \to S^3`
+({name (scope := "TauCeti.LowDimTopology.DehnSurgery.Slope")}`TauCeti.FramedBoundaryTorus.value`):
+the slope $`p / q` is the class $`p \cdot \mu + q \cdot \lambda`, where the meridian $`\mu` is
+$`t \mapsto \Phi(\exp(2\pi i t), 1)` and the longitude $`\lambda` is
+$`t \mapsto \Phi(1, \exp(2\pi i t))`. Precomposing $`\Phi` with the reflection
+$`(u, w) \mapsto (\operatorname{conj}(u), w)` reverses $`\mu` and keeps $`\lambda`, so it changes
+every coefficient $`r` into $`-r`. The same holds in the preferred framing
+({name (scope := "TauCeti.LowDimTopology.DehnSurgery.SeifertFraming")}`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`),
+in which
+{name (scope := "TauCeti.LowDimTopology.DehnSurgery.Link.Surgery")}`TauCeti.IsSolidTorusLinkNeighborhood.surgerySlope`
+reads surgery coefficients: its longitude is $`\lambda - n \cdot \mu` for the framing number $`n` of
+$`\Phi`, and the reflection sends $`\mu` to $`-\mu` and $`n` to $`-n`, so it fixes the preferred
+longitude and still turns $`r` into $`-r`. Surgery coefficients therefore only have their usual
+meaning (Rolfsen, _Knots and Links_, 9F and 9G), and only distinguish a surgered manifold from its
+mirror image, once $`\Phi` is required to preserve orientation, for the orientation
+$`(\operatorname{Re} u, \operatorname{Im} u, t)` of $`D^2 \times S^1 \ni (u, \exp(t(i)))`. With that
+orientation the meridian $`\mu` has linking number $`+1` with the core
+$`t \mapsto \Phi(0, \exp(t i))`.
 
-This file states that condition for a solid torus in the unit sphere `S³` of a four-dimensional
-real inner product space `E` with an orientation `o`. The sphere carries the boundary orientation
-of the unit ball: a basis `(v₁, v₂, v₃)` of the tangent space at `p` is positive when
-`(p, v₁, v₂, v₃)` is a positive basis of `E`, the outward normal `p` first. The map `Φ` is read
-near the point `(0, 1)` of its core through `(u, t) ↦ Φ (u, exp (t i))`
-(`TauCeti.SolidTorus.coreReading`), and `TauCeti.IsOrientationPreservingAtCore Φ o` asks that this
-reading be differentiable at the origin with derivative `L` satisfying
+This file states that condition for a solid torus in the unit sphere $`S^3` of a four-dimensional
+real inner product space $`E` with an orientation $`o`. The sphere carries the boundary orientation
+of the unit ball: a basis $`(v_1, v_2, v_3)` of the tangent space at $`p` is positive when
+$`(p, v_1, v_2, v_3)` is a positive basis of $`E`, the outward normal $`p` first. The map $`\Phi` is
+read near the point $`(0, 1)` of its core through $`(u, t) \mapsto \Phi(u, \exp(t i))`
+({name}`TauCeti.SolidTorus.coreReading`), and {forward}`TauCeti.IsOrientationPreservingAtCore`
+applied to $`\Phi` and $`o` asks that this reading be differentiable at the origin with derivative
+$`L` satisfying
 
-`0 < o.volumeForm ![Φ (0, 1), L (1, 0), L (i, 0), L (0, 1)]`.
+the value of {name}`Orientation.volumeForm` of $`o` on $`(\Phi(0, 1), L(1, 0), L(i, 0), L(0, 1))` is
+positive.
 
 A topological embedding of a connected manifold either preserves or reverses orientation at every
-point, and at a point where it is differentiable with invertible derivative it does so according
-to the sign of the Jacobian, so for an embedding `Φ` this pointwise condition is the global one.
+point, and at a point where it is differentiable with invertible derivative it does so according to
+the sign of the Jacobian, so for an embedding $`\Phi` this pointwise condition is the global one.
 Neither fact is formalized here; the condition is the one at the core point, which is all that
-surgery coefficients need. It is stated through a derivative in `E`, rather than through
-`TauCeti.Manifold.Orientation.IsOrientationPreservingAt`, because the solid torus neighbourhoods of
-`TauCeti.IsSolidTorusNeighborhood` are only topological embeddings, and neither `D² × S¹` nor `S³`
-carries a chosen manifold orientation in this library.
+surgery coefficients need. It is stated through a derivative in $`E`, rather than through
+{name (scope := "TauCeti.Geometry.Manifold.Orientation.Preserving")}`TauCeti.Manifold.Orientation.IsOrientationPreservingAt`,
+because the solid torus neighbourhoods of {name}`TauCeti.IsSolidTorusNeighborhood` are only
+topological embeddings, and neither $`D^2 \times S^1` nor $`S^3` carries a chosen manifold
+orientation in this library.
 
-The two orientations of `S³` give opposite answers
-(`TauCeti.IsOrientationPreservingAtCore.not_neg`), and the standard neighbourhood
-`TauCeti.unknotSolidTorus` of the unknot preserves the standard orientation of `ℝ⁴`
-(`TauCeti.isOrientationPreservingAtCore_unknotSolidTorus`): at its core point `(1, 0, 0, 0)` its
-derivative sends `(1, 0)`, `(i, 0)` and `(0, 1)` to the third, fourth and second basis vectors.
+The two orientations of $`S^3` give opposite answers
+({forward}`TauCeti.IsOrientationPreservingAtCore.not_neg`), and the standard neighbourhood
+{name}`TauCeti.unknotSolidTorus` of the unknot preserves the standard orientation of $`\mathbb{R}^4`
+({forward}`TauCeti.isOrientationPreservingAtCore_unknotSolidTorus`): at its core point
+$`(1, 0, 0, 0)` its derivative sends $`(1, 0)`, $`(i, 0)` and $`(0, 1)` to the third, fourth and
+second basis vectors.
 
-Every `C²` embedded circle in `S³` has orientation-preserving solid torus neighbourhoods, inside
+Every $`C^2` embedded circle in $`S^3` has orientation-preserving solid torus neighbourhoods, inside
 any neighbourhood of its image
-(`TauCeti.exists_isSolidTorusNeighborhood_isOrientationPreservingAtCore`). The tubular
-neighbourhood of `TauCeti.exists_isSolidTorusNeighborhood_sphere_hasFDerivAt_coreReading` has an
-injective derivative `L` at the core, valued in the tangent space of `S³`, so the outward normal
-followed by `L (1, 0)`, `L (i, 0)`, `L (0, 1)` is a basis of `E` and the volume form does not
-vanish on it. If it is negative, precomposing with the reflection `(u, w) ↦ (conj u, w)` negates
-`L (i, 0)` and fixes the other vectors, which makes it positive.
+({forward}`TauCeti.exists_isSolidTorusNeighborhood_isOrientationPreservingAtCore`). The tubular
+neighbourhood of {name}`TauCeti.exists_isSolidTorusNeighborhood_sphere_hasFDerivAt_coreReading` has
+an injective derivative $`L` at the core, valued in the tangent space of $`S^3`, so the outward
+normal followed by $`L(1, 0)`, $`L(i, 0)`, $`L(0, 1)` is a basis of $`E` and the volume form does
+not vanish on it. If it is negative, precomposing with the reflection
+$`(u, w) \mapsto (\operatorname{conj}(u), w)` negates $`L(i, 0)` and fixes the other vectors, which
+makes it positive.
 
 ## Main definitions
 
-* `TauCeti.IsOrientationPreservingAtCore Φ o`: the solid torus `Φ` preserves orientation at the
-  point `(0, 1)` of its core, for the boundary orientation of `S³` induced by `o`.
+* {forward}`TauCeti.IsOrientationPreservingAtCore` applied to Φ and o: the solid torus $`\Phi`
+  preserves orientation at the point $`(0, 1)` of its core, for the boundary orientation of $`S^3`
+  induced by $`o`.
 
 ## Main results
 
-* `TauCeti.isOrientationPreservingAtCore_iff`: the definition of
-  `TauCeti.IsOrientationPreservingAtCore`, restated.
-* `TauCeti.isOrientationPreservingAtCore_neg_iff`: `Φ` preserves the opposite orientation exactly
-  when its reading at the core has a derivative with negative volume form.
-* `TauCeti.IsOrientationPreservingAtCore.not_neg`: `Φ` does not preserve both orientations.
-* `TauCeti.isOrientationPreservingAtCore_unknotSolidTorus`: the standard solid torus
+* {forward}`TauCeti.isOrientationPreservingAtCore_iff`: the definition of
+  {forward}`TauCeti.IsOrientationPreservingAtCore`, restated.
+* {forward}`TauCeti.isOrientationPreservingAtCore_neg_iff`: $`\Phi` preserves the opposite
+  orientation exactly when its reading at the core has a derivative with negative volume form.
+* {forward}`TauCeti.IsOrientationPreservingAtCore.not_neg`: $`\Phi` does not preserve both
+  orientations.
+* {forward}`TauCeti.isOrientationPreservingAtCore_unknotSolidTorus`: the standard solid torus
   neighbourhood of the unknot preserves the standard orientation.
-* `TauCeti.isOrientationPreservingAtCore_comp_conjDisc_iff`: reflecting the disc of a solid torus
-  (`TauCeti.SolidTorus.conjDisc`) gives the opposite orientation at its core point.
-* `TauCeti.exists_isSolidTorusNeighborhood_isOrientationPreservingAtCore`: every `C²` embedded
-  circle in `S³` has solid torus neighbourhoods preserving either orientation at their core point,
-  inside any neighbourhood of its image.
+* {forward}`TauCeti.isOrientationPreservingAtCore_comp_conjDisc_iff`: reflecting the disc of a solid
+  torus ({name}`TauCeti.SolidTorus.conjDisc`) gives the opposite orientation at its core point.
+* {forward}`TauCeti.exists_isSolidTorusNeighborhood_isOrientationPreservingAtCore`: every $`C^2`
+  embedded circle in $`S^3` has solid torus neighbourhoods preserving either orientation at their
+  core point, inside any neighbourhood of its image.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Sections 2E, 9F and 9G (meridians and
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Sections 2E, 9F and 9G (meridians and
   longitudes of a framed solid torus, and the orientation conventions for surgery coefficients).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Chapter 15 (the boundary orientation, outward normal first).
 -/
 
@@ -108,17 +124,19 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 variable [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 4)]
 
-/-- A map `Φ : D² × S¹ → S³` into the unit sphere of `E` **preserves orientation at its core
-point** `(0, 1)` when its reading `(u, t) ↦ Φ (u, exp (t i))` (`TauCeti.SolidTorus.coreReading`)
-has a derivative `L` at the origin with
+/-- A map $`\Phi : D^2 \times S^1 \to S^3` into the unit sphere of {lean}`E` *preserves orientation
+at its core point* $`(0, 1)` when its reading $`(u, t) \mapsto \Phi(u, \exp(t i))`
+({name}`TauCeti.SolidTorus.coreReading`) has a derivative $`L` at the origin with
 
-`0 < o.volumeForm ![Φ (0, 1), L (1, 0), L (i, 0), L (0, 1)]`.
+the value of {name}`Orientation.volumeForm` of $`o` on $`(\Phi(0, 1), L(1, 0), L(i, 0), L(0, 1))` is
+positive.
 
-So the derivative carries the orientation `(Re u, Im u, t)` of the solid torus to the boundary
-orientation of `S³` as the unit sphere of `E` oriented by `o`, the outward normal `Φ (0, 1)` first.
-For a solid torus neighbourhood of a knot this is the orientation for which surgery coefficients
-read in the framing of `Φ` follow the usual conventions: the meridian `t ↦ Φ (exp (2πit), 1)` has
-linking number `+1` with the core. -/
+So the derivative carries the orientation $`(\operatorname{Re} u, \operatorname{Im} u, t)` of the
+solid torus to the boundary orientation of $`S^3` as the unit sphere of {lean}`E` oriented by
+{lean}`o`, the outward normal {lean}`Φ (0, 1)` first. For a solid torus neighbourhood of a knot this
+is the orientation for which surgery coefficients read in the framing of {lean}`Φ` follow the usual
+conventions: the meridian $`t \mapsto \Phi(\exp(2\pi i t), 1)` has linking number $`+1` with the
+core. -/
 def IsOrientationPreservingAtCore (Φ : SolidTorus → sphere (0 : E) 1)
     (o : Orientation ℝ E (Fin 4)) : Prop :=
   ∃ L : ℂ × ℝ →L[ℝ] E, HasFDerivAt (SolidTorus.coreReading fun q ↦ (Φ q : E)) L 0 ∧
@@ -126,16 +144,16 @@ def IsOrientationPreservingAtCore (Φ : SolidTorus → sphere (0 : E) 1)
 
 variable {Φ : SolidTorus → sphere (0 : E) 1} {o : Orientation ℝ E (Fin 4)}
 
-/-- `Φ` preserves orientation at its core point exactly when its reading there has a derivative
-on which the volume form of `o`, with the outward normal first, is positive. -/
+/-- {lean}`Φ` preserves orientation at its core point exactly when its reading there has a
+derivative on which the volume form of {lean}`o`, with the outward normal first, is positive. -/
 theorem isOrientationPreservingAtCore_iff :
     IsOrientationPreservingAtCore Φ o ↔ ∃ L : ℂ × ℝ →L[ℝ] E,
       HasFDerivAt (SolidTorus.coreReading fun q ↦ (Φ q : E)) L 0 ∧
         0 < o.volumeForm ![(Φ (0, 1) : E), L (1, 0), L (I, 0), L (0, 1)] :=
   Iff.rfl
 
-/-- `Φ` preserves the opposite orientation at its core point exactly when the volume form of `o`
-is negative on the outward normal and the derivative of its reading there. -/
+/-- {lean}`Φ` preserves the opposite orientation at its core point exactly when the volume form of
+{lean}`o` is negative on the outward normal and the derivative of its reading there. -/
 theorem isOrientationPreservingAtCore_neg_iff :
     IsOrientationPreservingAtCore Φ (-o) ↔ ∃ L : ℂ × ℝ →L[ℝ] E,
       HasFDerivAt (SolidTorus.coreReading fun q ↦ (Φ q : E)) L 0 ∧
@@ -143,8 +161,8 @@ theorem isOrientationPreservingAtCore_neg_iff :
   simp only [isOrientationPreservingAtCore_iff, o.volumeForm_neg_orientation,
     neg_apply, neg_pos]
 
-/-- A solid torus does not preserve both orientations of `S³` at its core point: the derivative
-there is unique, and reversing `o` negates its volume form. -/
+/-- A solid torus does not preserve both orientations of $`S^3` at its core point: the derivative
+there is unique, and reversing {lean}`o` negates its volume form. -/
 theorem IsOrientationPreservingAtCore.not_neg (h : IsOrientationPreservingAtCore Φ o) :
     ¬IsOrientationPreservingAtCore Φ (-o) := by
   rw [isOrientationPreservingAtCore_neg_iff]
@@ -157,16 +175,16 @@ theorem IsOrientationPreservingAtCore.not_neg (h : IsOrientationPreservingAtCore
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- The core point `(0, 1)` of the standard neighbourhood of the unknot is the first standard
-basis vector of `ℝ⁴`. -/
+/-- The core point $`(0, 1)` of the standard neighbourhood of the unknot is the first standard
+basis vector of $`\mathbb{R}^4`. -/
 private theorem coe_unknotSolidTorus_zero_one :
     (unknotSolidTorus (0, 1) : EuclideanSpace ℝ (Fin 4)) = EuclideanSpace.single 0 1 := by
   ext i
   fin_cases i <;> simp
 
-/-- The reading of the standard neighbourhood `(u, ζ) ↦ (ζ, u) / √(1 + ‖u‖ ^ 2)` of the unknot
-at its core has a derivative at the origin sending `(1, 0)`, `(i, 0)` and `(0, 1)` to the third,
-fourth and second standard basis vectors of `ℝ⁴`. -/
+/-- The reading of the standard neighbourhood $`(u, \zeta) \mapsto (\zeta, u) / \sqrt{1 + \|u\|^2}`
+of the unknot at its core has a derivative at the origin sending $`(1, 0)`, $`(i, 0)` and $`(0, 1)`
+to the third, fourth and second standard basis vectors of $`\mathbb{R}^4`. -/
 private theorem exists_hasFDerivAt_coreReading_unknotSolidTorus :
     ∃ L : ℂ × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 4),
       HasFDerivAt (SolidTorus.coreReading fun q ↦ (unknotSolidTorus q : EuclideanSpace ℝ (Fin 4)))
@@ -196,8 +214,8 @@ private theorem exists_hasFDerivAt_coreReading_unknotSolidTorus :
     ext i
     fin_cases i <;> simp [A, c, G]
 
-/-- In the standard orientation of `ℝ⁴`, the basis `(e₁, e₃, e₄, e₂)` is positive: its
-determinant is `1`. -/
+/-- In the standard orientation of $`\mathbb{R}^4`, the basis $`(e_1, e_3, e_4, e_2)` is positive:
+its determinant is $`1`. -/
 private theorem volumeForm_single_zero_two_three_one :
     (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.orientation.volumeForm
       ![EuclideanSpace.single 0 1, EuclideanSpace.single 2 1, EuclideanSpace.single 3 1,
@@ -205,10 +223,10 @@ private theorem volumeForm_single_zero_two_three_one :
   rw [Orientation.volumeForm_robust _ (EuclideanSpace.basisFun (Fin 4) ℝ) rfl]
   simp [Basis.det_apply, Basis.toMatrix_apply, Matrix.det_succ_row_zero, Fin.sum_univ_succ]
 
-/-- The standard solid torus neighbourhood `(u, ζ) ↦ (ζ, u) / √(1 + ‖u‖ ^ 2)` of the unknot
-preserves the standard orientation of `ℝ⁴` at its core point `(1, 0, 0, 0)`: the derivative of its
-reading there sends `(1, 0)`, `(i, 0)` and `(0, 1)` to the third, fourth and second standard
-basis vectors, and the determinant of `(e₁, e₃, e₄, e₂)` is `1`. -/
+/-- The standard solid torus neighbourhood $`(u, \zeta) \mapsto (\zeta, u) / \sqrt{1 + \|u\|^2}` of
+the unknot preserves the standard orientation of $`\mathbb{R}^4` at its core point $`(1, 0, 0, 0)`:
+the derivative of its reading there sends $`(1, 0)`, $`(i, 0)` and $`(0, 1)` to the third, fourth
+and second standard basis vectors, and the determinant of $`(e_1, e_3, e_4, e_2)` is $`1`. -/
 theorem isOrientationPreservingAtCore_unknotSolidTorus :
     IsOrientationPreservingAtCore unknotSolidTorus
       (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.orientation := by
@@ -219,7 +237,8 @@ theorem isOrientationPreservingAtCore_unknotSolidTorus :
 
 /-! ### Reflecting the disc -/
 
-/-- The reflection `(u, t) ↦ (conj u, t)` of `ℂ × ℝ`. -/
+/-- The reflection $`(u, t) \mapsto (\operatorname{conj}(u), t)` of $`\mathbb{C} \times \mathbb{R}`.
+-/
 private def conjProd : ℂ × ℝ →L[ℝ] ℂ × ℝ :=
   (Complex.conjCLE : ℂ →L[ℝ] ℂ).prodMap (ContinuousLinearMap.id ℝ ℝ)
 
@@ -228,8 +247,9 @@ private theorem conjProd_apply (v : ℂ × ℝ) : conjProd v = (conj v.1, v.2) :
   (rfl)
 
 omit [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 4)] in
-/-- The reading at the core of `Φ` precomposed with the reflection `(u, w) ↦ (conj u, w)` is the
-reading of `Φ` precomposed with `(u, t) ↦ (conj u, t)`. -/
+/-- The reading at the core of {lean}`Φ` precomposed with the reflection
+$`(u, w) \mapsto (\operatorname{conj}(u), w)` is the reading of {lean}`Φ` precomposed with
+$`(u, t) \mapsto (\operatorname{conj}(u), t)`. -/
 private theorem coreReading_comp_conjDisc (Φ : SolidTorus → E) :
     SolidTorus.coreReading (Φ ∘ SolidTorus.conjDisc) =
       SolidTorus.coreReading Φ ∘ conjProd := by
@@ -243,8 +263,8 @@ private theorem coreReading_comp_conjDisc (Φ : SolidTorus → E) :
     rw [SolidTorus.coreReading_of_not_norm_le _ hv, Function.comp_apply,
       SolidTorus.coreReading_of_not_norm_le _ hv']
 
-/-- If `Φ` preserves the opposite orientation at its core point, then its precomposition with the
-reflection `(u, w) ↦ (conj u, w)` preserves the orientation. -/
+/-- If {lean}`Φ` preserves the opposite orientation at its core point, then its precomposition with
+the reflection $`(u, w) \mapsto (\operatorname{conj}(u), w)` preserves the orientation. -/
 private theorem IsOrientationPreservingAtCore.comp_conjDisc_of_neg
     (h : IsOrientationPreservingAtCore Φ (-o)) :
     IsOrientationPreservingAtCore (Φ ∘ SolidTorus.conjDisc) o := by
@@ -265,9 +285,9 @@ private theorem IsOrientationPreservingAtCore.comp_conjDisc_of_neg
     rw [hw, o.volumeForm.map_update_neg, Function.update_eq_self]
     exact neg_pos.2 hneg
 
-/-- Reflecting the disc reverses orientation at the core: `Φ` precomposed with the reflection
-`(u, w) ↦ (conj u, w)` preserves the orientation `o` at its core point exactly when `Φ` preserves
-the opposite orientation `-o`. -/
+/-- Reflecting the disc reverses orientation at the core: {lean}`Φ` precomposed with the reflection
+$`(u, w) \mapsto (\operatorname{conj}(u), w)` preserves the orientation {lean}`o` at its core point
+exactly when {lean}`Φ` preserves the opposite orientation $`-o`. -/
 theorem isOrientationPreservingAtCore_comp_conjDisc_iff :
     IsOrientationPreservingAtCore (Φ ∘ SolidTorus.conjDisc) o ↔
       IsOrientationPreservingAtCore Φ (-o) := by
@@ -279,9 +299,10 @@ theorem isOrientationPreservingAtCore_comp_conjDisc_iff :
 
 /-! ### Orientation-preserving neighbourhoods of knots -/
 
-/-- **Orientation-preserving solid torus neighbourhoods of knots.** For either orientation `o` of
-`E`, every `C²` embedded circle `f` in the unit sphere `S³` of `E` has a solid torus neighbourhood
-inside any prescribed neighbourhood of its image which preserves orientation at its core point. -/
+/-- *Orientation-preserving solid torus neighbourhoods of knots.* For either orientation {lean}`o`
+of {lean}`E`, every $`C^2` embedded circle {lean}`f` in the unit sphere $`S^3` of {lean}`E` has a
+solid torus neighbourhood inside any prescribed neighbourhood of its image which preserves
+orientation at its core point. -/
 theorem exists_isSolidTorusNeighborhood_isOrientationPreservingAtCore
     {f : Circle → sphere (0 : E) 1} (hf : ContMDiff (𝓡 1) (𝓡 3) 2 f)
     (himm : ∀ z, Injective (mfderiv (𝓡 1) (𝓡 3) f z)) (hinj : Injective f)

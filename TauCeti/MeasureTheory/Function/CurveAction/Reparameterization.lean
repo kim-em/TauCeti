@@ -8,13 +8,15 @@ module
 public import TauCeti.MeasureTheory.Function.CurveAction.Basic
 public import TauCeti.MeasureTheory.Function.MetricDerivative.Reparameterization
 
+set_option doc.verso true
+
 /-!
 # Affine reparameterization of curve action
 
-Changing time by `t ↦ c * t + d`, with `c ≠ 0`, multiplies `p`-action by `|c| ^ (p - 1)`.
-Thus one can normalize a nondegenerate time interval to `[0, 1]`
-without losing finite action. Time reversal preserves action, and at `p = 1` every invertible
-affine change of time preserves action.
+Changing time by $`t \mapsto c \cdot t + d`, with $`c \ne 0`, multiplies $`p`-action by
+$`|c|^{p - 1}`. Thus one can normalize a nondegenerate time interval to $`[0, 1]` without losing
+finite action. Time reversal preserves action, and at $`p = 1` every invertible affine change of
+time preserves action.
 
 The action formula is valid for arbitrary curves in extended pseudometric spaces, with infinite
 values retained and no measurability assumption on the curve.
@@ -34,7 +36,7 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoEMetricSpace X]
 
-/-- An invertible affine change of time multiplies `p`-action by `|c| ^ (p - 1)`.
+/-- An invertible affine change of time multiplies {lean}`p`-action by $`|c|^{p - 1}`.
 This holds for every real exponent and retains infinite action. -/
 theorem curveAction_comp_mul_add (p : ℝ) (γ : ℝ → X) {c : ℝ} (hc : c ≠ 0)
     (d a b : ℝ) :
@@ -65,8 +67,8 @@ theorem curveAction_reverse (p : ℝ) (γ : ℝ → X) (a b : ℝ) :
   rw [hfun, ha, hb] at h
   simpa [curveAction_comm p γ b a] using h
 
-/-- Normalizing an interval to `[0, 1]` multiplies action by the interval length to the
-power `p - 1`. The two endpoints need not be in increasing order. -/
+/-- Normalizing an interval to $`[0, 1]` multiplies action by the interval length to the
+power $`p - 1`. The two endpoints need not be in increasing order. -/
 theorem curveAction_comp_mul_add_zero_one (p : ℝ) (γ : ℝ → X) {a b : ℝ} (hab : a ≠ b) :
     curveAction p (fun t ↦ γ ((b - a) * t + a)) 0 1 =
       ENNReal.ofReal |b - a| ^ (p - 1) * curveAction p γ a b := by

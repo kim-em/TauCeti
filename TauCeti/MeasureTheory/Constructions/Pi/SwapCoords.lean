@@ -7,15 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchanging coordinates between two samples of a product measure
 
-For `δ : ι → Bool`, `TauCeti.swapCoords δ` exchanges the coordinates `p.1 k` and `p.2 k` of a pair
-`p` of families for the indices `k` with `δ k = false`. It is a measurable involution
-(`TauCeti.swapCoordsEquiv`), and it preserves `Measure.pi μ ⊗ Measure.pi μ`
-(`TauCeti.measurePreserving_swapCoordsEquiv`): exchanging any chosen set of coordinates between two
-independent samples of a finite product measure does not change the law of the pair.
+For $`\delta : \iota \to \operatorname{Bool}`, {forward_lean}`TauCeti.swapCoords δ` exchanges the
+coordinates $`p_1(k)` and $`p_2(k)` of a pair $`p` of families for the indices $`k` with
+$`\delta(k) = \operatorname{false}`. It is a measurable involution
+({forward}`TauCeti.swapCoordsEquiv`), and it preserves
+$`\operatorname{Measure.pi}(\mu) \otimes \operatorname{Measure.pi}(\mu)`
+({forward}`TauCeti.measurePreserving_swapCoordsEquiv`): exchanging any chosen set of coordinates
+between two independent samples of a finite product measure does not change the law of the pair.
 -/
 
 public section
@@ -26,18 +31,21 @@ namespace TauCeti
 
 variable {ι E : Type*}
 
-/-- Exchange the coordinates `p.1 k` and `p.2 k` of a pair `p` of families for the indices `k` with
-`δ k = false`, and keep them for the indices with `δ k = true`. -/
+/-- Exchange the coordinates $`p_1(k)` and $`p_2(k)` of a pair {lean}`p` of families for the indices
+$`k` with $`\delta(k) = \operatorname{false}`, and keep them for the indices with
+$`\delta(k) = \operatorname{true}`. -/
 def swapCoords (δ : ι → Bool) (p : (ι → E) × (ι → E)) : (ι → E) × (ι → E) :=
   (fun k ↦ if δ k then p.1 k else p.2 k, fun k ↦ if δ k then p.2 k else p.1 k)
 
-/-- The first family of `swapCoords δ p` takes `p.1 k` where `δ k` holds and `p.2 k` elsewhere. -/
+/-- The first family of {lean}`swapCoords δ p` takes {lean}`p.1 k` where {lean}`δ k` holds and
+{lean}`p.2 k` elsewhere. -/
 @[simp]
 theorem swapCoords_fst (δ : ι → Bool) (p : (ι → E) × (ι → E)) (k : ι) :
     (swapCoords δ p).1 k = if δ k then p.1 k else p.2 k :=
   (rfl)
 
-/-- The second family of `swapCoords δ p` takes `p.2 k` where `δ k` holds and `p.1 k` elsewhere. -/
+/-- The second family of {lean}`swapCoords δ p` takes {lean}`p.2 k` where {lean}`δ k` holds and
+{lean}`p.1 k` elsewhere. -/
 @[simp]
 theorem swapCoords_snd (δ : ι → Bool) (p : (ι → E) × (ι → E)) (k : ι) :
     (swapCoords δ p).2 k = if δ k then p.2 k else p.1 k :=
@@ -51,26 +59,26 @@ theorem measurable_swapCoords [MeasurableSpace E] (δ : ι → Bool) :
   refine (Measurable.of_eval fun k ↦ ?_).prodMk (Measurable.of_eval fun k ↦ ?_) <;> cases δ k <;>
     exact (measurable_pi_apply k).comp (by first | exact measurable_fst | exact measurable_snd)
 
-/-- `swapCoords δ` as a measurable involution of `(ι → E) × (ι → E)`. -/
+/-- {lean}`swapCoords δ` as a measurable involution of $`(\iota \to E) \times (\iota \to E)`. -/
 noncomputable def swapCoordsEquiv [MeasurableSpace E] (δ : ι → Bool) :
     ((ι → E) × (ι → E)) ≃ᵐ ((ι → E) × (ι → E)) :=
   MeasurableEquiv.ofInvolutive (swapCoords δ) (involutive_swapCoords δ) (measurable_swapCoords δ)
 
-/-- The measurable equivalence `swapCoordsEquiv δ` applies `swapCoords δ`. -/
+/-- The measurable equivalence {lean}`swapCoordsEquiv (E := E) δ` applies {lean}`swapCoords δ`. -/
 @[simp]
 theorem coe_swapCoordsEquiv [MeasurableSpace E] (δ : ι → Bool) :
     ⇑(swapCoordsEquiv (E := E) δ) = swapCoords δ :=
   (rfl)
 
-/-- `swapCoordsEquiv δ` is its own inverse. -/
+/-- {lean}`swapCoordsEquiv (E := E) δ` is its own inverse. -/
 @[simp]
 theorem swapCoordsEquiv_symm [MeasurableSpace E] (δ : ι → Bool) :
     (swapCoordsEquiv (E := E) δ).symm = swapCoordsEquiv δ :=
   (rfl)
 
 /-- Exchanging any chosen set of coordinates between two independent samples of a finite product
-measure preserves the law of the pair: `swapCoordsEquiv δ` preserves
-`Measure.pi μ ⊗ Measure.pi μ`. -/
+measure preserves the law of the pair: {lean}`swapCoordsEquiv (E := E) δ` preserves
+{lean}`(Measure.pi μ).prod (Measure.pi μ)`. -/
 theorem measurePreserving_swapCoordsEquiv [MeasurableSpace E] [Fintype ι] (μ : ι → Measure E)
     [∀ k, SigmaFinite (μ k)] (δ : ι → Bool) :
     MeasurePreserving (swapCoordsEquiv (E := E) δ)

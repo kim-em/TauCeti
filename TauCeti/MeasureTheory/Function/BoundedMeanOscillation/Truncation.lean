@@ -9,40 +9,47 @@ public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Algebra.Order.Group.MinMax
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # BMO and VMO under clipping and truncation
 
-Clipping a real function via `max (-M) (min M (b x))` increases its BMO seminorm and VMO
-modulus by at most a factor of two (`TauCeti.bmoSeminorm_max_min_le`,
-`TauCeti.vmoModulus_max_min_le`). These estimates use `LipschitzWith.bmoSeminorm_comp_le` and
-`LipschitzWith.vmoModulus_comp_le` from `TauCeti.MeasureTheory.Function.BoundedMeanOscillation`.
-For nonnegative heights, clipping preserves BMO and VMO for arbitrary measures on
-second-countable pseudometric spaces (`TauCeti.MemBMO.max_min`, `TauCeti.MemVMO.max_min`),
-without the local-finiteness assumption of the general postcomposition preservation theorems.
+Clipping a real function via $`\max(-M, \min(M, b(x)))` increases its BMO seminorm and VMO modulus
+by at most a factor of two ({forward}`TauCeti.bmoSeminorm_max_min_le`,
+{forward}`TauCeti.vmoModulus_max_min_le`). These estimates use
+{name}`LipschitzWith.bmoSeminorm_comp_le` and {name}`LipschitzWith.vmoModulus_comp_le` from
+{module}`TauCeti.MeasureTheory.Function.BoundedMeanOscillation`. For nonnegative heights, clipping
+preserves BMO and VMO for arbitrary measures on second-countable pseudometric spaces
+({forward}`TauCeti.MemBMO.max_min`, {forward}`TauCeti.MemVMO.max_min`), without the local-finiteness
+assumption of the general postcomposition preservation theorems.
 
-For pointwise bounds and agreement, import `TauCeti.Algebra.Order.Group.MinMax`: the clipped
-value has norm at most `|M|` (`TauCeti.abs_max_min_le`), and for nonnegative heights at most the
-original norm (`TauCeti.abs_max_min_le_abs`). It equals the original value once its absolute
-value is at most the height (`TauCeti.max_neg_min_eq_self_of_abs_le`).
-`TauCeti.Algebra.Order.Group.MinMax` is re-exported by
-`TauCeti.MeasureTheory.Function.LpSeminorm.Clipping`, which also provides essential
-boundedness (`MeasureTheory.AEStronglyMeasurable.memLp_top_max_min`) and finite-exponent `Lᵖ`
-convergence of scalar products with the clipped multipliers to `b • f` when `b • f` lies in `Lᵖ`
-(`TauCeti.tendsto_eLpNorm_max_min_smul_sub`). Together these results permit passage from bounded
-multipliers to BMO multipliers in commutator estimates. This is not approximation in the BMO
-seminorm, which need not hold.
+For pointwise bounds and agreement, import {module}`TauCeti.Algebra.Order.Group.MinMax`: the clipped
+value has norm at most $`|M|` ({name}`TauCeti.abs_max_min_le`), and for nonnegative heights at most
+the original norm ({name}`TauCeti.abs_max_min_le_abs`). It equals the original value once its
+absolute value is at most the height ({name}`TauCeti.max_neg_min_eq_self_of_abs_le`).
+{module}`TauCeti.Algebra.Order.Group.MinMax` is re-exported by
+{module -checked}`TauCeti.MeasureTheory.Function.LpSeminorm.Clipping`, which also provides essential
+boundedness
+({name (scope := "TauCeti.MeasureTheory.Function.LpSeminorm.Clipping")}`MeasureTheory.AEStronglyMeasurable.memLp_top_max_min`)
+and finite-exponent $`L^p` convergence of scalar products with the clipped multipliers to
+$`b \cdot f` when $`b \cdot f` lies in $`L^p`
+({name (scope := "TauCeti.MeasureTheory.Function.LpSeminorm.Clipping")}`TauCeti.tendsto_eLpNorm_max_min_smul_sub`).
+Together these results permit passage from bounded multipliers to BMO multipliers in commutator
+estimates. This is not approximation in the BMO seminorm, which need not hold.
 
-Truncation from above controls logarithms. If `f ≥ 0` has bounded mean oscillation and its
-truncations `min f n` at every level `n ∈ ℕ` have vanishing mean oscillation, then `log (1 + f)` has
-vanishing mean oscillation (`TauCeti.memVMO_log_one_add_of_forall_memVMO_min`). The remainder
-`log (1 + f) - log (1 + min f n) = log⁺ ((1 + f) / (n + 1))` is an `(n + 1)⁻¹`-Lipschitz function
-of `f`, and functions of vanishing mean oscillation are closed in the BMO seminorm
-(`TauCeti.memVMO_of_tendsto_bmoSeminorm`).
+Truncation from above controls logarithms. If $`f \ge 0` has bounded mean oscillation and its
+truncations $`\min(f, n)` at every level $`n \in \mathbb{N}` have vanishing mean oscillation, then
+$`\log (1 + f)` has vanishing mean oscillation
+({forward}`TauCeti.memVMO_log_one_add_of_forall_memVMO_min`). The remainder
+$`\log(1 + f) - \log(1 + \min(f, n)) = \log^+((1 + f) / (n + 1))` is an $`(n + 1)^{-1}`-Lipschitz
+function of $`f`, and functions of vanishing mean oscillation are closed in the BMO seminorm
+({name}`TauCeti.memVMO_of_tendsto_bmoSeminorm`).
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Section 3.5: approximation of BMO
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Section 3.5: approximation of BMO
   multipliers in the Coifman–Rochberg–Weiss commutator theorem.
 -/
 
@@ -100,7 +107,7 @@ open scoped NNReal Topology
 
 variable [SecondCountableTopology X] [IsLocallyFiniteMeasure μ]
 
-/-- The map `t ↦ log⁺ ((1 + t) / c)` is `c⁻¹`-Lipschitz. -/
+/-- The map $`t \mapsto \log^+ ((1 + t) / c)` is $`c^{-1}`-Lipschitz. -/
 private theorem lipschitzWith_posLog_one_add_div {c : ℝ≥0} (hc : c ≠ 0) :
     LipschitzWith c⁻¹ fun t : ℝ => Real.posLog ((1 + t) / c) := by
   have hc' : (0 : ℝ) < c := by positivity
@@ -110,8 +117,8 @@ private theorem lipschitzWith_posLog_one_add_div {c : ℝ≥0} (hc : c ≠ 0) :
         abs_of_pos hc', NNReal.coe_inv, div_eq_inv_mul]
   simpa only [one_mul, Function.comp_def] using Real.lipschitzWith_posLog.comp h
 
-/-- For `t ≥ 0`, cutting `t` off at the level `n` lowers `log (1 + t)` by
-`log⁺ ((1 + t) / (n + 1))`. -/
+/-- For $`t \ge 0`, cutting {lean}`t` off at the level {lean}`n` lowers $`\log (1 + t)` by
+$`\log^+ ((1 + t) / (n + 1))`. -/
 private theorem log_one_add_sub_log_one_add_min {t : ℝ} (ht : 0 ≤ t) (n : ℕ) :
     Real.log (1 + t) - Real.log (1 + min t n) = Real.posLog ((1 + t) / ((n : ℝ≥0) + 1 : ℝ≥0)) := by
   have hn : (0 : ℝ) < n + 1 := by positivity
@@ -125,14 +132,14 @@ private theorem log_one_add_sub_log_one_add_min {t : ℝ} (ht : 0 ≤ t) (n : �
         linarith),
       Real.log_div (by linarith) hn.ne', add_comm (n : ℝ) 1]
 
-/-- **A logarithm of a function of bounded mean oscillation with vanishing truncations has
-vanishing mean oscillation.** Let `f ≥ 0` have bounded mean oscillation, and suppose that its
-truncations `min f n` at every level `n ∈ ℕ` have vanishing mean oscillation. Then `log (1 + f)`
-has vanishing mean oscillation.
+/-- *A logarithm of a function of bounded mean oscillation with vanishing truncations has vanishing
+mean oscillation.* Let $`f \ge 0` have bounded mean oscillation, and suppose that its truncations
+$`\min(f, n)` at every level $`n \in \mathbb{N}` have vanishing mean oscillation. Then
+$`\log (1 + f)` has vanishing mean oscillation.
 
-Indeed `log (1 + f)` differs from `log (1 + min f n)`, which has vanishing mean oscillation, by
-`log⁺ ((1 + f) / (n + 1))`, a `(n + 1)⁻¹`-Lipschitz function of `f`, whose BMO seminorm is at most
-`2 (n + 1)⁻¹ ‖f‖_{BMO}`. -/
+Indeed $`\log (1 + f)` differs from $`\log(1 + \min(f, n))`, which has vanishing mean oscillation,
+by $`\log^+ ((1 + f) / (n + 1))`, a $`(n + 1)^{-1}`-Lipschitz function of {lean}`f`, whose BMO
+seminorm is at most $`2 (n + 1)^{-1} \|f\|_{BMO}`. -/
 theorem memVMO_log_one_add_of_forall_memVMO_min {f : X → ℝ} (hf : MemBMO f μ)
     (hf0 : ∀ᵐ x ∂μ, 0 ≤ f x) (hmin : ∀ n : ℕ, MemVMO (fun x => min (f x) n) μ) :
     MemVMO (fun x => Real.log (1 + f x)) μ := by

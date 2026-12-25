@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.AreaFormula.Multiplicity
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
+set_option doc.verso true
+
 /-!
 # Real-valued area integration with multiplicity
 
@@ -19,7 +21,7 @@ on the target given by the sum over the fiber.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.3 (the area formula).
 -/
 
@@ -62,8 +64,8 @@ theorem ae_summable_fiber
 
 /-- Under the finite-integral hypothesis, the real weighted multiplicity is integrable on the
 target. Nonsummable fiber weights cause no totalization issue: by
-`LipschitzWith.ae_summable_fiber` they occur only on a Hausdorff-null set. Fibers themselves may
-be infinite, e.g. where the weight vanishes. -/
+{name}`LipschitzWith.ae_summable_fiber` they occur only on a Hausdorff-null set. Fibers themselves
+may be infinite, e.g. where the weight vanishes. -/
 theorem integrable_tsum_fiber
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s volume) (hg : Measurable g)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).normDet * (g x : ℝ)) s) :
@@ -79,7 +81,7 @@ theorem integrable_tsum_fiber
       (ENNReal.tsum_toReal_eq
         (f := fun x : ↥(s ∩ f ⁻¹' {y}) ↦ (g x : ℝ≥0∞)) fun _ ↦ ENNReal.coe_ne_top)
 
-/-- **The real weighted area formula with multiplicity.** If the nonnegative weighted
+/-- *The real weighted area formula with multiplicity.* If the nonnegative weighted
 Jacobian has finite integral, its ordinary integral equals the integral of the real sum of the
 weights over each fiber. Both real-valued integrands are integrable. -/
 theorem integral_normDet_fderiv_mul_eq_integral_tsum
@@ -141,7 +143,7 @@ theorem integrable_ncard_fiber (hf : LipschitzWith K f) (hs : NullMeasurableSet 
   simp
 
 /-- The real unweighted area formula: an integrable Jacobian integrates to the ordinary
-cardinality of the fiber. Almost every fiber is finite by `LipschitzWith.ae_finite_fiber`. -/
+cardinality of the fiber. Almost every fiber is finite by {name}`LipschitzWith.ae_finite_fiber`. -/
 theorem integral_normDet_fderiv_eq_integral_ncard
     (hf : LipschitzWith K f) (hs : NullMeasurableSet s volume)
     (hint : IntegrableOn (fun x ↦ (fderiv ℝ f x).normDet) s) :

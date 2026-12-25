@@ -8,29 +8,35 @@ module
 public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
 public import TauCeti.MeasureTheory.Function.SeparatedVariables
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of a function of fewer variables
 
-Splitting off the first coordinate identifies `ℝⁿ⁺¹` with `ℝ × ℝⁿ`
-(`EuclideanSpace.consEquivL ℝ n`). A function `f` on `ℝⁿ` defines the function
-`y = (t, x) ↦ f(x)` on `ℝⁿ⁺¹`, constant in `t`. This file shows that its mean oscillation over a
-ball of `ℝⁿ⁺¹` is controlled by the mean oscillation of `f` over a ball of `ℝⁿ` of the same radius:
+Splitting off the first coordinate identifies $`\mathbb{R}^{n+1}` with
+$`\mathbb{R} \times \mathbb{R}^n` ({forward_lean}`EuclideanSpace.consEquivL ℝ n`). A function $`f`
+on $`\mathbb{R}^n` defines the function $`y = (t, x) \mapsto f(x)` on $`\mathbb{R}^{n+1}`, constant
+in $`t`. This file shows that its mean oscillation over a ball of $`\mathbb{R}^{n+1}` is controlled
+by the mean oscillation of $`f` over a ball of $`\mathbb{R}^n` of the same radius:
 
-* `TauCeti.vmoModulus_comp_snd_consEquivL_symm_le`: its VMO modulus is at most `2ⁿ⁺²` times that
-  of `f`, at every radius;
-* `TauCeti.bmoSeminorm_comp_snd_consEquivL_symm_le`: the same for the BMO seminorm;
-* `TauCeti.MemVMO.comp_snd_consEquivL_symm`: it has vanishing mean oscillation when `f` has.
+* {forward}`TauCeti.vmoModulus_comp_snd_consEquivL_symm_le`: its VMO modulus is at most $`2^{n+2}`
+  times that of $`f`, at every radius;
+* {forward}`TauCeti.bmoSeminorm_comp_snd_consEquivL_symm_le`: the same for the BMO seminorm;
+* {forward}`TauCeti.MemVMO.comp_snd_consEquivL_symm`: it has vanishing mean oscillation when $`f`
+  has.
 
-The ball `B(c, s)` of `ℝⁿ⁺¹` lies in the cylinder `(t_c - s, t_c + s) × B(x_c, s)` and contains the
-cylinder of half the radius, so averages over `B(c, s)` of a function of `x` alone are at most
-`2ⁿ⁺¹` times averages over `B(x_c, s)`
-(`EuclideanSpace.setLAverage_ball_comp_snd_consEquivL_symm_le`).
-Measuring the oscillation about the average of `f` over `B(x_c, s)` instead of the optimal constant
-costs a further factor `2`.
+The ball $`B(c, s)` of $`\mathbb{R}^{n+1}` lies in the cylinder
+$`(t_c - s, t_c + s) \times B(x_c, s)` and contains the cylinder of half the radius, so averages
+over $`B(c, s)` of a function of $`x` alone are at most $`2^{n+1}` times averages over $`B(x_c, s)`
+({name}`EuclideanSpace.setLAverage_ball_comp_snd_consEquivL_symm_le`). Measuring the oscillation
+about the average of $`f` over $`B(x_c, s)` instead of the optimal constant costs a further factor
+$`2`.
 
-These bounds let a coefficient field of vanishing mean oscillation on `ℝⁿ` be extended to `ℝⁿ⁺¹`
-without leaving the class, as in Agmon's device of adding a variable to an elliptic operator.
+These bounds let a coefficient field of vanishing mean oscillation on $`\mathbb{R}^n` be extended to
+$`\mathbb{R}^{n+1}` without leaving the class, as in Agmon's device of adding a variable to an
+elliptic operator.
 -/
 
 public section
@@ -42,8 +48,8 @@ namespace TauCeti
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- The VMO modulus of the function `(t, x) ↦ f(x)` on `ℝⁿ⁺¹` is at most `2ⁿ⁺²` times that of `f`
-on `ℝⁿ`, at every radius. -/
+/-- The VMO modulus of the function $`(t, x) \mapsto f(x)` on $`\mathbb{R}^{n+1}` is at most
+$`2^{n+2}` times that of {lean}`f` on $`\mathbb{R}^n`, at every radius. -/
 theorem vmoModulus_comp_snd_consEquivL_symm_le {f : EuclideanSpace ℝ (Fin n) → F}
     (hf : LocallyIntegrable f volume) (r : ℝ) :
     vmoModulus (fun y => f ((EuclideanSpace.consEquivL ℝ n).symm y).2) volume r ≤
@@ -65,8 +71,8 @@ theorem vmoModulus_comp_snd_consEquivL_symm_le {f : EuclideanSpace ℝ (Fin n) �
         exact setLAverage_enorm_sub_setAverage_le_vmoModulus f volume x₀ hs
     _ = 2 ^ (n + 2) * vmoModulus f volume r := by ring
 
-/-- The BMO seminorm of the function `(t, x) ↦ f(x)` on `ℝⁿ⁺¹` is at most `2ⁿ⁺²` times that of
-`f` on `ℝⁿ`. -/
+/-- The BMO seminorm of the function $`(t, x) \mapsto f(x)` on $`\mathbb{R}^{n+1}` is at most
+$`2^{n+2}` times that of {lean}`f` on $`\mathbb{R}^n`. -/
 theorem bmoSeminorm_comp_snd_consEquivL_symm_le {f : EuclideanSpace ℝ (Fin n) → F}
     (hf : LocallyIntegrable f volume) :
     bmoSeminorm (fun y => f ((EuclideanSpace.consEquivL ℝ n).symm y).2) volume ≤
@@ -75,8 +81,8 @@ theorem bmoSeminorm_comp_snd_consEquivL_symm_le {f : EuclideanSpace ℝ (Fin n) 
   exact iSup_le fun r => (vmoModulus_comp_snd_consEquivL_symm_le hf r).trans
     (mul_le_mul_right (vmoModulus_le_bmoSeminorm f volume r) _)
 
-/-- If `f` has vanishing mean oscillation on `ℝⁿ`, so does the function `(t, x) ↦ f(x)` on
-`ℝⁿ⁺¹`. -/
+/-- If {lean}`f` has vanishing mean oscillation on $`\mathbb{R}^n`, so does the function
+$`(t, x) \mapsto f(x)` on $`\mathbb{R}^{n+1}`. -/
 theorem MemVMO.comp_snd_consEquivL_symm {f : EuclideanSpace ℝ (Fin n) → F}
     (hf : MemVMO f volume) :
     MemVMO (fun y => f ((EuclideanSpace.consEquivL ℝ n).symm y).2) volume := by

@@ -14,73 +14,88 @@ import Mathlib.Tactic.Abel
 import TauCeti.Algebra.Module.ZMod.Sign
 import TauCeti.Data.Finset.Option
 import TauCeti.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting an extra coordinate: cubical sections through prescribed levels
 
-Adjoin a coordinate `none` to a lattice `V → ℤ`, so that the cubes of `Option V → ℤ` lie over the
-cubes of `V → ℤ` under the projection `TauCeti.PlumbingCube.dropNoneChain` forgetting `none`. This
-file builds, for an arbitrary choice of a height `ℓ D` over every cube `D` of `V → ℤ`, a cubical
+Adjoin a coordinate {name}`none` to a lattice $`V \to \mathbb{Z}`, so that the cubes of
+{forward_lean}`Option V → ℤ` lie over the cubes of $`V \to \mathbb{Z}` under the projection
+{forward}`TauCeti.PlumbingCube.dropNoneChain` forgetting {name}`none`. This file builds, for an
+arbitrary choice of a height $`\mathcal{l} D` over every cube $`D` of $`V \to \mathbb{Z}`, a cubical
 section of the projection through these heights and a homotopy contracting the fibres of the
-projection onto it. All maps are on cubical chains over `𝔽₂`, and nothing about weights is used;
-the point of allowing an arbitrary height function is that a weight filtration may force the height
-over a cube to depend on the cube. This is the case for the blow-up of a plumbing graph along an
-edge (`TauCeti.LowDimTopology.Plumbing.EdgeBlowUp.Invariance`), where no section through a fixed
-affine function of the base point respects the weights. The blow-up of a vertex is the instance
-`ℓ D = D.base v + c` (`TauCeti.LowDimTopology.Plumbing.Cube.BlowUp`).
+projection onto it. All maps are on cubical chains over $`\mathbb{F}_2`, and nothing about weights
+is used; the point of allowing an arbitrary height function is that a weight filtration may force
+the height over a cube to depend on the cube. This is the case for the blow-up of a plumbing graph
+along an edge ({module -checked}`TauCeti.LowDimTopology.Plumbing.EdgeBlowUp.Invariance`), where no
+section through a fixed affine function of the base point respects the weights. The blow-up of a
+vertex is the instance
+{forward_lean (ns := TauCeti)}`fun (ℓ : PlumbingCube V → ℤ) (D : PlumbingCube V) (v : V) (c : ℤ) => ℓ D = D.base v + c`
+({module -checked}`TauCeti.LowDimTopology.Plumbing.Cube.BlowUp`).
 
-**The projection** (`TauCeti.PlumbingCube.dropNoneChain`) sends a cube without the direction `none`
-to its projection `TauCeti.PlumbingCube.dropNone`, and kills the cubes spanning the direction
-`none`, which project to lower-dimensional cubes. It is a cubical chain map
-(`TauCeti.PlumbingCube.dropNoneChain_comp_cubicalBoundary`): the two faces of a cube in the
-direction `none` have the same projection, and cancel over `𝔽₂`.
+*The projection* ({forward}`TauCeti.PlumbingCube.dropNoneChain`) sends a cube without the direction
+{name}`none` to its projection {name}`TauCeti.PlumbingCube.dropNone`, and kills the cubes spanning
+the direction {name}`none`, which project to lower-dimensional cubes. It is a cubical chain map
+({forward}`TauCeti.PlumbingCube.dropNoneChain_comp_cubicalBoundary`): the two faces of a cube in the
+direction {name}`none` have the same projection, and cancel over $`\mathbb{F}_2`.
 
-**Constant heights.** A cube `D` lifts to the cube `D.liftAt j` at the height `j` in the coordinate
-`none`, and spans the prism `D.prismAt j` from the height `j` to `j + 1`. Lifting to a constant
-height is a cubical chain map (`TauCeti.PlumbingCube.cubicalBoundary_comp_levelLift`), and the
-strips of prisms between the heights `a` and `b` (`TauCeti.PlumbingCube.levelStrip`) are homotopies
-between the lifts to `a` and to `b`: `∂ S + S ∂ = L_a + L_b` over `𝔽₂`
-(`TauCeti.PlumbingCube.cubicalBoundary_comp_levelStrip_add`). Strips add along heights,
-`S(a, b) + S(b, c) = S(a, c)` (`TauCeti.PlumbingCube.levelStrip_add_levelStrip`).
+*Constant heights.* A cube $`D` lifts to the cube
+{forward_lean (ns := TauCeti)}`fun (D : PlumbingCube V) (j : ℤ) => D.liftAt j` at the height $`j` in
+the coordinate {name}`none`, and spans the prism
+{forward_lean (ns := TauCeti)}`fun (D : PlumbingCube V) (j : ℤ) => D.prismAt j` from the height $`j`
+to $`j + 1`. Lifting to a constant height is a cubical chain map
+({forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelLift`), and the strips of prisms between
+the heights $`a` and $`b` ({forward}`TauCeti.PlumbingCube.levelStrip`) are homotopies between the
+lifts to $`a` and to $`b`: $`\partial S + S \partial = L_a + L_b` over $`\mathbb{F}_2`
+({forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelStrip_add`). Strips add along heights,
+$`S(a, b) + S(b, c) = S(a, c)` ({forward}`TauCeti.PlumbingCube.levelStrip_add_levelStrip`).
 
-**Varying heights.** For a height function `ℓ`, the section (`TauCeti.PlumbingCube.levelSection`)
-sends a cube `D` to its lift at the height `ℓ D` plus, for every face `F` of `D`, the strip over `F`
-from `ℓ F` to `ℓ D`:
+*Varying heights.* For a height function $`\mathcal{l}`, the section
+({forward}`TauCeti.PlumbingCube.levelSection`) sends a cube $`D` to its lift at the height
+$`\mathcal{l} D` plus, for every face $`F` of $`D`, the strip over $`F` from $`\mathcal{l} F` to
+$`\mathcal{l} D`:
 
-`σ(D) = L_{ℓ D}(D) + ∑_F S(ℓ F, ℓ D)(F)`.
+$`\sigma(D) = L_{\mathcal{l} D}(D) + \sum_F S(\mathcal{l} F, \mathcal{l} D)(F)`.
 
-The strips over the faces correct the boundary of the lift, whose faces sit at the height `ℓ D`
-rather than at their own heights; their own boundaries cancel in pairs over the codimension-two
-faces of `D`, by additivity of strips. So `σ` is a cubical chain map
-(`TauCeti.PlumbingCube.cubicalBoundary_comp_levelSection`) and a right inverse of the projection
-(`TauCeti.PlumbingCube.dropNoneChain_comp_levelSection`). The homotopy
-(`TauCeti.PlumbingCube.levelHomotopy`) sends a cube `C` without the direction `none`, at the height
-`c` over the cube `D`, to the strip over `D` from `c` to `ℓ D`, and the other cubes to zero. It
-satisfies `∂ H + H ∂ = id + σ π`
-(`TauCeti.PlumbingCube.cubicalBoundary_comp_levelHomotopy_add`).
+The strips over the faces correct the boundary of the lift, whose faces sit at the height
+$`\mathcal{l} D` rather than at their own heights; their own boundaries cancel in pairs over the
+codimension-two faces of $`D`, by additivity of strips. So $`\sigma` is a cubical chain map
+({forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelSection`) and a right inverse of the
+projection ({forward}`TauCeti.PlumbingCube.dropNoneChain_comp_levelSection`). The homotopy
+({forward}`TauCeti.PlumbingCube.levelHomotopy`) sends a cube $`C` without the direction
+{name}`none`, at the height $`c` over the cube $`D`, to the strip over $`D` from $`c` to
+$`\mathcal{l} D`, and the other cubes to zero. It satisfies
+$`\partial H + H \partial = id + \sigma \pi`
+({forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelHomotopy_add`).
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.dropNoneChain`: the cubical projection forgetting the coordinate `none`.
-* `TauCeti.PlumbingCube.liftAt`, `TauCeti.PlumbingCube.prismAt`: a cube lifted to a height, and
-  the prism over a cube from a height to the next one.
-* `TauCeti.PlumbingCube.levelLift`, `TauCeti.PlumbingCube.levelStrip`: lifting to a constant height
-  and the strips between two heights, on chains.
-* `TauCeti.PlumbingCube.levelSection`: the section through the heights of a height function.
-* `TauCeti.PlumbingCube.levelHomotopy`: the homotopy between the identity and the section after
-  the projection.
+* {forward}`TauCeti.PlumbingCube.dropNoneChain`: the cubical projection forgetting the coordinate
+  {name}`none`.
+* {forward}`TauCeti.PlumbingCube.liftAt`, {forward}`TauCeti.PlumbingCube.prismAt`: a cube lifted to
+  a height, and the prism over a cube from a height to the next one.
+* {forward}`TauCeti.PlumbingCube.levelLift`, {forward}`TauCeti.PlumbingCube.levelStrip`: lifting to
+  a constant height and the strips between two heights, on chains.
+* {forward}`TauCeti.PlumbingCube.levelSection`: the section through the heights of a height
+  function.
+* {forward}`TauCeti.PlumbingCube.levelHomotopy`: the homotopy between the identity and the section
+  after the projection.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.dropNoneChain_comp_cubicalBoundary`: the projection is a cubical chain map.
-* `TauCeti.PlumbingCube.cubicalBoundary_comp_levelSection`,
-  `TauCeti.PlumbingCube.dropNoneChain_comp_levelSection`: the section is a cubical chain map and a
-  right inverse of the projection.
-* `TauCeti.PlumbingCube.cubicalBoundary_comp_levelHomotopy_add`: `∂ H + H ∂ = id + σ π`.
+* {forward}`TauCeti.PlumbingCube.dropNoneChain_comp_cubicalBoundary`: the projection is a cubical
+  chain map.
+* {forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelSection`,
+  {forward}`TauCeti.PlumbingCube.dropNoneChain_comp_levelSection`: the section is a cubical chain
+  map and a right inverse of the projection.
+* {forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_levelHomotopy_add`:
+  $`\partial H + H \partial = id + \sigma \pi`.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Proposition 3.4.2 (blow-up invariance, by
   projection in the direction of the exceptional class).
 -/
@@ -95,13 +110,15 @@ variable {V : Type*}
 
 /-! ### Cubes at a height -/
 
-/-- The cube `D` lifted to the height `j` in the coordinate `none`: its base point is that of `D`
-with the value `j` at `none`, and its directions are those of `D`. -/
+/-- The cube {lean}`D` lifted to the height {lean}`j` in the coordinate {name}`none`: its base point
+is that of {lean}`D` with the value {lean}`j` at {name}`none`, and its directions are those of
+{lean}`D`. -/
 def liftAt (D : PlumbingCube V) (j : ℤ) : PlumbingCube (Option V) :=
   ⟨fun a => a.elim j D.base, D.directions.map Function.Embedding.some⟩
 
-/-- The prism over the cube `D` from the height `j` to `j + 1` in the coordinate `none`: its base
-point is that of `D` with the value `j` at `none`, and it spans the directions of `D` and `none`. -/
+/-- The prism over the cube {lean}`D` from the height {lean}`j` to $`j + 1` in the coordinate
+{name}`none`: its base point is that of {lean}`D` with the value {lean}`j` at {name}`none`, and it
+spans the directions of {lean}`D` and {name}`none`. -/
 def prismAt (D : PlumbingCube V) (j : ℤ) : PlumbingCube (Option V) :=
   ⟨fun a => a.elim j D.base, D.directions.insertNone⟩
 
@@ -133,13 +150,13 @@ theorem prismAt_directions (D : PlumbingCube V) (j : ℤ) :
     (D.prismAt j).directions = D.directions.insertNone :=
   (rfl)
 
-/-- A lifted cube does not span the direction `none`. -/
+/-- A lifted cube does not span the direction {name}`none`. -/
 theorem none_notMem_liftAt_directions (D : PlumbingCube V) (j : ℤ) :
     none ∉ (D.liftAt j).directions := by
   rw [liftAt_directions]
   simp
 
-/-- A prism spans the direction `none`. -/
+/-- A prism spans the direction {name}`none`. -/
 theorem none_mem_prismAt_directions (D : PlumbingCube V) (j : ℤ) :
     none ∈ (D.prismAt j).directions := by
   rw [prismAt_directions]
@@ -163,7 +180,7 @@ theorem dropNone_prismAt (D : PlumbingCube V) (j : ℤ) : (D.prismAt j).dropNone
     ext w
     simp
 
-/-- A cube without the direction `none` is the lift of its projection to its height. -/
+/-- A cube without the direction {name}`none` is the lift of its projection to its height. -/
 theorem liftAt_dropNone_of_none_notMem {C : PlumbingCube (Option V)} (h : none ∉ C.directions) :
     C.dropNone.liftAt (C.base none) = C := by
   classical
@@ -173,7 +190,7 @@ theorem liftAt_dropNone_of_none_notMem {C : PlumbingCube (Option V)} (h : none �
   · rw [liftAt_directions, dropNone_directions, Finset.map_some_eraseNone,
       Finset.erase_eq_of_notMem h]
 
-/-- A cube spanning the direction `none` is the prism over its projection from its height. -/
+/-- A cube spanning the direction {name}`none` is the prism over its projection from its height. -/
 theorem prismAt_dropNone_of_none_mem {C : PlumbingCube (Option V)} (h : none ∈ C.directions) :
     C.dropNone.prismAt (C.base none) = C := by
   classical
@@ -197,7 +214,8 @@ section Vertices
 
 variable [DecidableEq V] [DecidableEq (V → ℤ)] [DecidableEq (Option V → ℤ)]
 
-/-- The vertices of a cube lifted to the height `j` are the lifts of its vertices to that height. -/
+/-- The vertices of a cube lifted to the height {lean}`j` are the lifts of its vertices to that
+height. -/
 theorem mem_vertices_liftAt {D : PlumbingCube V} {j : ℤ} {Y : Option V → ℤ} :
     Y ∈ (D.liftAt j).vertices ↔ ∃ y ∈ D.vertices, (fun a => a.elim j y) = Y := by
   simp only [vertices_def, PlumbingGraph.mem_cubeVertices_iff_forall]
@@ -213,8 +231,8 @@ theorem mem_vertices_liftAt {D : PlumbingCube V} {j : ℤ} {Y : Option V → ℤ
     | none => exact Or.inl rfl
     | some w => simpa using hy w
 
-/-- The vertices of the prism over a cube from the height `j` are the points at the height `j` or
-`j + 1` over the vertices of the cube. -/
+/-- The vertices of the prism over a cube from the height {lean}`j` are the points at the height
+{lean}`j` or $`j + 1` over the vertices of the cube. -/
 theorem mem_vertices_prismAt {D : PlumbingCube V} {j : ℤ} {Y : Option V → ℤ} :
     Y ∈ (D.prismAt j).vertices ↔
       (Y none = j ∨ Y none = j + 1) ∧ (fun w => Y (some w)) ∈ D.vertices := by
@@ -244,30 +262,30 @@ private noncomputable def dropNoneCube (C : PlumbingCube (Option V)) : PlumbingC
   if none ∈ C.directions then 0 else Finsupp.single C.dropNone 1
 
 variable (V) in
-/-- The **cubical projection** forgetting the coordinate `none`: it sends a cube without the
-direction `none` to its projection `TauCeti.PlumbingCube.dropNone`, and a cube spanning the
-direction `none`, whose projection has lower dimension, to zero. -/
+/-- The *cubical projection* forgetting the coordinate {name}`none`: it sends a cube without the
+direction {name}`none` to its projection {name}`TauCeti.PlumbingCube.dropNone`, and a cube spanning
+the direction {name}`none`, whose projection has lower dimension, to zero. -/
 noncomputable def dropNoneChain :
     (PlumbingCube (Option V) →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube V →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) dropNoneCube
 
-/-- The projection of a cube without the direction `none` is its projected cube. -/
+/-- The projection of a cube without the direction {name}`none` is its projected cube. -/
 @[simp]
 theorem dropNoneChain_single_of_none_notMem {C : PlumbingCube (Option V)}
     (h : none ∉ C.directions) (a : ZMod 2) :
     dropNoneChain V (Finsupp.single C a) = Finsupp.single C.dropNone a := by
   simp [dropNoneChain, dropNoneCube, h]
 
-/-- The projection of a cube spanning the direction `none` vanishes. -/
+/-- The projection of a cube spanning the direction {name}`none` vanishes. -/
 @[simp]
 theorem dropNoneChain_single_of_none_mem {C : PlumbingCube (Option V)}
     (h : none ∈ C.directions) (a : ZMod 2) :
     dropNoneChain V (Finsupp.single C a) = 0 := by
   simp [dropNoneChain, dropNoneCube, h]
 
-/-- **The projection is a cubical chain map.** The two faces of a cube in the direction `none`
-have the same projection and cancel over `𝔽₂`; the faces in the other directions project to the
-faces of the projected cube. -/
+/-- *The projection is a cubical chain map.* The two faces of a cube in the direction {name}`none`
+have the same projection and cancel over $`\mathbb{F}_2`; the faces in the other directions project
+to the faces of the projected cube. -/
 theorem dropNoneChain_comp_cubicalBoundary :
     dropNoneChain V ∘ₗ cubicalBoundary (Option V) = cubicalBoundary V ∘ₗ dropNoneChain V := by
   refine Finsupp.lhom_ext' fun C => LinearMap.ext_ring ?_
@@ -311,7 +329,7 @@ end Projection
 /-! ### Lifting to a constant height, prisms and strips -/
 
 variable (V) in
-/-- **Lifting chains to the constant height `j`** in the coordinate `none`. -/
+/-- *Lifting chains to the constant height {lean}`j`* in the coordinate {name}`none`. -/
 noncomputable def levelLift (j : ℤ) :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   Finsupp.lmapDomain (ZMod 2) (ZMod 2) fun D => D.liftAt j
@@ -322,7 +340,7 @@ theorem levelLift_single (j : ℤ) (D : PlumbingCube V) (a : ZMod 2) :
   Finsupp.mapDomain_single
 
 variable (V) in
-/-- The **prisms** from the height `j` to `j + 1` over the cubes of a chain. -/
+/-- The *prisms* from the height {lean}`j` to $`j + 1` over the cubes of a chain. -/
 noncomputable def levelPrism (j : ℤ) :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   Finsupp.lmapDomain (ZMod 2) (ZMod 2) fun D => D.prismAt j
@@ -333,8 +351,9 @@ theorem levelPrism_single (j : ℤ) (D : PlumbingCube V) (a : ZMod 2) :
   Finsupp.mapDomain_single
 
 variable (V) in
-/-- The **strip between the heights `a` and `b`** over the cubes of a chain: the sum of the prisms
-from `j` to `j + 1` for the integers `j` from `a` to `b`, either way round. -/
+/-- The *strip between the heights {lean}`a` and {lean}`b`* over the cubes of a chain: the sum of
+the prisms from $`j` to $`j + 1` for the integers $`j` from {lean}`a` to {lean}`b`, either way
+round. -/
 noncomputable def levelStrip (a b : ℤ) :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   ∑ j ∈ Finset.Ico (min a b) (max a b), levelPrism V j
@@ -348,11 +367,11 @@ theorem levelStrip_single (a b : ℤ) (D : PlumbingCube V) :
       ∑ j ∈ Finset.Ico (min a b) (max a b), Finsupp.single (D.prismAt j) 1 := by
   simp only [levelStrip_apply, levelPrism_single]
 
-/-- The strip between `a` and `b` is the strip between `b` and `a`. -/
+/-- The strip between {lean}`a` and {lean}`b` is the strip between {lean}`b` and {lean}`a`. -/
 theorem levelStrip_comm (a b : ℤ) : levelStrip V a b = levelStrip V b a := by
   rw [levelStrip, levelStrip, min_comm, max_comm]
 
-/-- **Strips add along heights:** `S(a, b) + S(b, c) = S(a, c)` over `𝔽₂`. -/
+/-- *Strips add along heights:* $`S(a, b) + S(b, c) = S(a, c)` over $`\mathbb{F}_2`. -/
 theorem levelStrip_add_levelStrip (a b c : ℤ) :
     levelStrip V a b + levelStrip V b c = levelStrip V a c := by
   rw [levelStrip, levelStrip, levelStrip]
@@ -378,7 +397,7 @@ private theorem elim_add_single_none (x : V → ℤ) (j : ℤ) :
   funext a
   cases a <;> simp
 
-/-- **Lifting to a constant height is a cubical chain map.** -/
+/-- *Lifting to a constant height is a cubical chain map.* -/
 theorem cubicalBoundary_comp_levelLift (j : ℤ) :
     cubicalBoundary (Option V) ∘ₗ levelLift V j = levelLift V j ∘ₗ cubicalBoundary V := by
   refine Finsupp.lhom_ext' fun D => LinearMap.ext_ring ?_
@@ -394,8 +413,8 @@ theorem dropNoneChain_comp_levelLift (j : ℤ) : dropNoneChain V ∘ₗ levelLif
   refine Finsupp.lhom_ext' fun D => LinearMap.ext_ring ?_
   simp [dropNoneChain_single_of_none_notMem (none_notMem_liftAt_directions D j)]
 
-/-- **The boundary of a prism** consists of the cube lifted to its two ends and the prisms over
-the faces of the cube: `∂ P_j + P_j ∂ = L_j + L_{j + 1}` over `𝔽₂`. -/
+/-- *The boundary of a prism* consists of the cube lifted to its two ends and the prisms over
+the faces of the cube: $`\partial P_j + P_j \partial = L_j + L_{j + 1}` over $`\mathbb{F}_2`. -/
 theorem cubicalBoundary_comp_levelPrism_add (j : ℤ) :
     cubicalBoundary (Option V) ∘ₗ levelPrism V j + levelPrism V j ∘ₗ cubicalBoundary V =
       levelLift V j + levelLift V (j + 1) := by
@@ -414,7 +433,8 @@ theorem dropNoneChain_comp_levelPrism (j : ℤ) : dropNoneChain V ∘ₗ levelPr
   refine Finsupp.lhom_ext' fun D => LinearMap.ext_ring ?_
   simp [dropNoneChain_single_of_none_mem (none_mem_prismAt_directions D j)]
 
-/-- **Strips are homotopies between lifts:** `∂ S(a, b) + S(a, b) ∂ = L_a + L_b` over `𝔽₂`. -/
+/-- *Strips are homotopies between lifts:* $`\partial S(a, b) + S(a, b) \partial = L_a + L_b` over
+$`\mathbb{F}_2`. -/
 theorem cubicalBoundary_comp_levelStrip_add (a b : ℤ) :
     cubicalBoundary (Option V) ∘ₗ levelStrip V a b + levelStrip V a b ∘ₗ cubicalBoundary V =
       levelLift V a + levelLift V b := by
@@ -438,7 +458,8 @@ theorem dropNoneChain_comp_levelStrip (a b : ℤ) : dropNoneChain V ∘ₗ level
 
 variable (ℓ : PlumbingCube V → ℤ)
 
-/-- The strips over the cubes `G` of a chain from their heights `ℓ G` to the common height `z`. -/
+/-- The strips over the cubes $`G` of a chain from their heights $`\mathcal{l} G` to the common
+height {lean}`z`. -/
 noncomputable def levelStripTo (z : ℤ) :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) fun G => levelStrip V (ℓ G) z (Finsupp.single G 1)
@@ -451,7 +472,7 @@ theorem levelStripTo_single (z : ℤ) (G : PlumbingCube V) :
 
 omit [DecidableEq V] in
 /-- A strip between two common heights splits at the heights of the cubes:
-`S(a, b) = S(ℓ, a) + S(ℓ, b)`. -/
+$`S(a, b) = S(\mathcal{l}, a) + S(\mathcal{l}, b)`. -/
 theorem levelStrip_eq_levelStripTo_add (a b : ℤ) :
     levelStrip V a b = levelStripTo ℓ a + levelStripTo ℓ b := by
   refine Finsupp.lhom_ext' fun G => LinearMap.ext_ring ?_
@@ -466,8 +487,9 @@ theorem dropNoneChain_comp_levelStripTo (z : ℤ) : dropNoneChain V ∘ₗ level
     levelStripTo_single]
   exact LinearMap.congr_fun (dropNoneChain_comp_levelStrip (ℓ G) z) _
 
-/-- The **section of the projection through the heights `ℓ`**: a cube `D` goes to its lift to the
-height `ℓ D` plus the strips over its faces `F` from their heights `ℓ F` to `ℓ D`. -/
+/-- The *section of the projection through the heights {lean}`ℓ`*: a cube $`D` goes to its lift to
+the height $`\mathcal{l} D` plus the strips over its faces $`F` from their heights $`\mathcal{l} F`
+to $`\mathcal{l} D`. -/
 noncomputable def levelSection :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) fun D =>
@@ -478,7 +500,8 @@ theorem levelSection_single (D : PlumbingCube V) :
       Finsupp.single (D.liftAt (ℓ D)) 1 + levelStripTo ℓ (ℓ D) D.faceSum := by
   rw [levelSection, Finsupp.linearCombination_single, one_smul]
 
-/-- The boundary of the strips to a common height `z`: `∂ S(ℓ, z) = σ + L_z + S(ℓ, z) ∂`. -/
+/-- The boundary of the strips to a common height {lean}`z`:
+$`\partial S(\mathcal{l}, z) = \sigma + L_z + S(\mathcal{l}, z) \partial`. -/
 theorem cubicalBoundary_comp_levelStripTo (z : ℤ) :
     cubicalBoundary (Option V) ∘ₗ levelStripTo ℓ z =
       levelSection ℓ + levelLift V z + levelStripTo ℓ z ∘ₗ cubicalBoundary V := by
@@ -498,7 +521,7 @@ theorem cubicalBoundary_comp_levelStripTo (z : ℤ) :
     cubicalBoundary_single, one_smul]
   abel
 
-/-- **The section through prescribed heights is a cubical chain map.** -/
+/-- *The section through prescribed heights is a cubical chain map.* -/
 theorem cubicalBoundary_comp_levelSection :
     cubicalBoundary (Option V) ∘ₗ levelSection ℓ = levelSection ℓ ∘ₗ cubicalBoundary V := by
   refine Finsupp.lhom_ext' fun D => LinearMap.ext_ring ?_
@@ -511,7 +534,7 @@ theorem cubicalBoundary_comp_levelSection :
     cubicalBoundary_single, one_smul]
   rw [add_left_comm, ZModModule.add_self, add_zero]
 
-/-- **The section through prescribed heights is a right inverse of the projection.** -/
+/-- *The section through prescribed heights is a right inverse of the projection.* -/
 theorem dropNoneChain_comp_levelSection : dropNoneChain V ∘ₗ levelSection ℓ = LinearMap.id := by
   refine Finsupp.lhom_ext' fun D => LinearMap.ext_ring ?_
   have h := LinearMap.congr_fun (dropNoneChain_comp_levelStripTo ℓ (ℓ D)) D.faceSum
@@ -527,15 +550,16 @@ private noncomputable def levelHomotopyCube (C : PlumbingCube (Option V)) :
   if none ∈ C.directions then 0 else
     levelStrip V (C.base none) (ℓ C.dropNone) (Finsupp.single C.dropNone 1)
 
-/-- The **homotopy contracting the fibres of the projection** onto the section through the heights
-`ℓ`. A cube `C` without the direction `none`, at the height `c` over the cube `D`, goes to the strip
-over `D` from `c` to `ℓ D`; a cube spanning the direction `none` goes to zero. -/
+/-- The *homotopy contracting the fibres of the projection* onto the section through the heights
+{lean}`ℓ`. A cube $`C` without the direction {name}`none`, at the height $`c` over the cube $`D`,
+goes to the strip over $`D` from $`c` to $`\mathcal{l} D`; a cube spanning the direction
+{name}`none` goes to zero. -/
 noncomputable def levelHomotopy :
     (PlumbingCube (Option V) →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube (Option V) →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) (levelHomotopyCube ℓ)
 
-/-- The homotopy of a cube without the direction `none` is the strip over its projection from its
-height to the prescribed one. -/
+/-- The homotopy of a cube without the direction {name}`none` is the strip over its projection from
+its height to the prescribed one. -/
 theorem levelHomotopy_single_of_none_notMem {C : PlumbingCube (Option V)}
     (h : none ∉ C.directions) :
     levelHomotopy ℓ (Finsupp.single C 1) =
@@ -543,13 +567,13 @@ theorem levelHomotopy_single_of_none_notMem {C : PlumbingCube (Option V)}
   rw [levelHomotopy, Finsupp.linearCombination_single, one_smul, levelHomotopyCube]
   simp only [h, ↓reduceIte]
 
-/-- The homotopy vanishes on a cube spanning the direction `none`. -/
+/-- The homotopy vanishes on a cube spanning the direction {name}`none`. -/
 theorem levelHomotopy_single_of_none_mem {C : PlumbingCube (Option V)}
     (h : none ∈ C.directions) : levelHomotopy ℓ (Finsupp.single C 1) = 0 := by
   rw [levelHomotopy, Finsupp.linearCombination_single, one_smul, levelHomotopyCube]
   simp only [h, ↓reduceIte]
 
-/-- On the lifts to the height `z`, the homotopy is the strip to `z`. -/
+/-- On the lifts to the height {lean}`z`, the homotopy is the strip to {lean}`z`. -/
 theorem levelHomotopy_comp_levelLift (z : ℤ) :
     levelHomotopy ℓ ∘ₗ levelLift V z = levelStripTo ℓ z := by
   refine Finsupp.lhom_ext' fun G => LinearMap.ext_ring ?_
@@ -562,8 +586,8 @@ theorem levelHomotopy_comp_levelPrism (j : ℤ) : levelHomotopy ℓ ∘ₗ level
   refine Finsupp.lhom_ext' fun G => LinearMap.ext_ring ?_
   simp [levelHomotopy_single_of_none_mem ℓ (none_mem_prismAt_directions G j)]
 
-/-- **The homotopy contracts the fibres of the projection onto the section:**
-`∂ H + H ∂ = id + σ π` over `𝔽₂`. -/
+/-- *The homotopy contracts the fibres of the projection onto the section:*
+$`\partial H + H \partial = id + \sigma \pi` over $`\mathbb{F}_2`. -/
 theorem cubicalBoundary_comp_levelHomotopy_add :
     cubicalBoundary (Option V) ∘ₗ levelHomotopy ℓ + levelHomotopy ℓ ∘ₗ cubicalBoundary (Option V) =
       LinearMap.id + levelSection ℓ ∘ₗ dropNoneChain V := by

@@ -9,26 +9,31 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Linfty.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.MeasureTheory.Measure.WithDensity.Trim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conditional expectation on `L∞` under a change of density
+# The conditional expectation on $`L^\infty` under a change of density
 
-Let `m ≤ m0` be a sub-σ-algebra on which `μ` is σ-finite. For an `m`-measurable density
-`ρ : α → (0, ∞)`, the measure `ρ · μ` has the null sets of `μ`, is σ-finite on `m`
-(`MeasureTheory.Measure.sigmaFinite_trim_withDensity`), and has the same conditional
-expectation on `L∞` as `μ` (`TauCeti.condExpLinftyCLM_withDensity_ae_eq`): a bounded function
-`g` lies in `L∞` of both measures, and `E_{ρ·μ}[g | m] = E_μ[g | m]` almost everywhere.
+Let $`m \le m_0` be a sub-σ-algebra on which $`\mu` is σ-finite. For an $`m`-measurable density
+$`\rho : \alpha \to (0, \infty)`, the measure $`\rho \cdot \mu` has the null sets of $`\mu`, is
+σ-finite on $`m` ({name}`MeasureTheory.Measure.sigmaFinite_trim_withDensity`), and has the same
+conditional expectation on $`L^\infty` as $`\mu`
+({forward}`TauCeti.condExpLinftyCLM_withDensity_ae_eq`): a bounded function $`g` lies in $`L^\infty`
+of both measures, and $`E_{\rho\cdot\mu}[g | m] = E_{\mu}[g | m]` almost everywhere.
 
-Choosing for `ρ` an everywhere positive `m`-measurable function with finite integral, which exists
-because `μ` is σ-finite on `m`, gives a finite measure `w · μ` with the null sets of `μ` for which
-the conditional expectation on `L∞` is Mathlib's conditional expectation `(w · μ)[g | m]`
-(`TauCeti.exists_condExpLinftyCLM_ae_eq_condExp_withDensity`). This reduces statements about the
-conditional expectation on `L∞` to Mathlib's conditional expectation for a finite measure.
+Choosing for $`\rho` an everywhere positive $`m`-measurable function with finite integral, which
+exists because $`\mu` is σ-finite on $`m`, gives a finite measure $`w \cdot \mu` with the null sets
+of $`\mu` for which the conditional expectation on $`L^\infty` is Mathlib's conditional expectation
+$`(w \cdot \mu)[g | m]` ({forward}`TauCeti.exists_condExpLinftyCLM_ae_eq_condExp_withDensity`). This
+reduces statements about the conditional expectation on $`L^\infty` to Mathlib's conditional
+expectation for a finite measure.
 
 ## References
 
 * V. Lafforgue and M. de la Salle, *Noncommutative Lp-spaces without the completely bounded
-  approximation property*, Duke Math. J. **160** (2011), 71–116, for the reduction to a finite
+  approximation property*, Duke Math. J. *160* (2011), 71–116, for the reduction to a finite
   measure by a density measurable for the sub-σ-algebra.
 -/
 
@@ -45,9 +50,10 @@ variable {α : Type*} (𝕜 : Type*) [RCLike 𝕜] {F : Type*} [NormedAddCommGro
   [CompleteSpace F] [NormedSpace 𝕜 F]
   {m m0 : MeasurableSpace α} {hm : m ≤ m0} {μ : Measure α} [SigmaFinite (μ.trim hm)]
 
-/-- **Change of density.** For an everywhere positive `m`-measurable density `ρ`, the conditional
-expectation on `L∞` for `ρ · μ` agrees with that for `μ`. The σ-finiteness of `ρ · μ` on `m` is
-`MeasureTheory.Measure.sigmaFinite_trim_withDensity`. -/
+/-- *Change of density.* For an everywhere positive {lean}`m`-measurable density {lean}`ρ`, the
+conditional expectation on $`L^\infty` for $`\rho \cdot \mu` agrees with that for {lean}`μ`. The
+σ-finiteness of $`\rho \cdot \mu` on {lean}`m` is
+{name}`MeasureTheory.Measure.sigmaFinite_trim_withDensity`. -/
 theorem condExpLinftyCLM_withDensity_ae_eq {ρ : α → ℝ≥0} (hρm : Measurable[m] ρ)
     (hρ : ∀ x, 0 < ρ x) [SigmaFinite ((μ.withDensity fun x ↦ ρ x).trim hm)] {g : α → F}
     (hg : MemLp g ∞ μ) :
@@ -94,9 +100,10 @@ theorem condExpLinftyCLM_withDensity_ae_eq {ρ : α → ℝ≥0} (hρm : Measura
   filter_upwards [hμν.ae_le hgν.coeFn_toLp, hg.coeFn_toLp] with x h₁ h₂ _
   rw [h₁, h₂]
 
-/-- **A finite equivalent measure.** There is an everywhere positive `m`-measurable `w` such that
-`w · μ` is a finite measure with the null sets of `μ`, for which the conditional expectation on
-`L∞` of every bounded `g` is Mathlib's conditional expectation `(w · μ)[g | m]`. -/
+/-- *A finite equivalent measure.* There is an everywhere positive {lean}`m`-measurable $`w` such
+that $`w \cdot \mu` is a finite measure with the null sets of {lean}`μ`, for which the conditional
+expectation on $`L^\infty` of every bounded $`g` is Mathlib's conditional expectation
+$`(w \cdot \mu)[g | m]`. -/
 theorem exists_condExpLinftyCLM_ae_eq_condExp_withDensity :
     ∃ w : α → ℝ≥0, (∀ x, 0 < w x) ∧ Measurable[m] w ∧
       IsFiniteMeasure (μ.withDensity fun x ↦ w x) ∧ μ ≪ μ.withDensity (fun x ↦ w x) ∧

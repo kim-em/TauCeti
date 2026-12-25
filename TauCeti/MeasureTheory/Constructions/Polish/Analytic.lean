@@ -8,32 +8,38 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.SetTheory.Cardinal.Continuum
 import TauCeti.Data.Setoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties, the cardinality bound of analytic sets, and continuous images of Baire space
 
-Mathlib's analytic sets (`MeasureTheory.AnalyticSet`) are closed under countable unions and
+Mathlib's analytic sets ({name}`MeasureTheory.AnalyticSet`) are closed under countable unions and
 intersections, continuous images and continuous preimages from Polish spaces. This file adds the
 finite and relational closure properties used to manipulate analytic relations and analytic
-equivalence relations: binary intersections and unions, intersections with Borel sets, products
-and their images under jointly continuous binary maps, continuous preimages taken inside an
-analytic set, off-diagonals, projections, and images and preimages of an analytic set under an
-analytic relation `R : SetRel α β`. In a Hausdorff space the last of these show that the saturation
-`Quotient.mk E ⁻¹' (Quotient.mk E '' A)` of an analytic set `A` under an equivalence relation `E`
-with analytic graph is analytic, and so is the neighbourhood
-`{x | ∃ y ∈ A, (x, y) ∈ G ∨ (y, x) ∈ G}` of `A` under an analytic relation `G`, which is
-`(G ∪ G.inv).preimage A` and is analytic by `(hG.union hG.relInv).relPreimage hA`. Combined with
-Lusin separation (`MeasureTheory.AnalyticSet.measurablySeparable`), these are the inputs of
-separation arguments that alternate between Borel separators and their saturations or
-neighbourhoods.
+equivalence relations: binary intersections and unions, intersections with Borel sets, products and
+their images under jointly continuous binary maps, continuous preimages taken inside an analytic
+set, off-diagonals, projections, and images and preimages of an analytic set under an analytic
+relation {forward_lean}`(R : SetRel α β)`. In a Hausdorff space the last of these show that the
+saturation {forward_lean}`Quotient.mk E ⁻¹' (Quotient.mk E '' A)` of an analytic set $`A` under an
+equivalence relation $`E` with analytic graph is analytic, and so is the neighbourhood
+$`\{x \mid \exists y \in A, (x, y) \in G \lor (y, x) \in G\}` of $`A` under an analytic relation
+$`G`, which is the preimage {name}`SetRel.preimage` of $`A` under $`G \cup G^{-1}` (with $`G^{-1}`
+the inverse {name}`SetRel.inv`) and is analytic by {forward}`MeasureTheory.AnalyticSet.relPreimage`
+applied to hA and to {forward}`MeasureTheory.AnalyticSet.union` of hG with
+{forward}`MeasureTheory.AnalyticSet.relInv` of hG. Combined with Lusin separation
+({name}`MeasureTheory.AnalyticSet.measurablySeparable`), these are the inputs of separation
+arguments that alternate between Borel separators and their saturations or neighbourhoods.
 
-For a continuous action of a Polish group `G`, the saturation `⋃ g, g • A` of an analytic set is
-analytic (`MeasureTheory.AnalyticSet.iUnion_smul`): it is the image of `univ ×ˢ A` under the
-action. When the space acted on is also Polish, the orbit relation is analytic
-(`MeasureTheory.analyticSet_setOf_orbitRel`): it is the range of `(g, x) ↦ (g • x, x)`.
+For a continuous action of a Polish group $`G`, the saturation $`\bigcup g, g \cdot A` of an
+analytic set is analytic ({forward}`MeasureTheory.AnalyticSet.iUnion_smul`): it is the image of
+$`\operatorname{univ} \times A` under the action. When the space acted on is also Polish, the orbit
+relation is analytic ({forward}`MeasureTheory.analyticSet_setOf_orbitRel`): it is the range of
+$`(g, x) \mapsto (g \cdot x, x)`.
 
-As the continuous image of the Baire space `ℕ → ℕ`, an analytic set has at most continuum many
-points (`MeasureTheory.AnalyticSet.mk_le_continuum`).
+As the continuous image of the Baire space $`\mathbb{N} \to \mathbb{N}`, an analytic set has at most
+continuum many points ({forward}`MeasureTheory.AnalyticSet.mk_le_continuum`).
 
 Conversely, a nonempty space that is analytic in itself is a continuous image of Baire space. This
 holds when the space carries a reflexive relation with analytic graph, such as an analytic
@@ -43,52 +49,59 @@ Polish spaces every set of the product σ-algebra is analytic. These make the gr
 equivalence relation analytic even when only the product σ-algebra is known to contain it.
 
 Binary intersections are proved in a Hausdorff ambient space, as Mathlib's
-`MeasureTheory.AnalyticSet.iInter` is. Intersection with a Borel set needs no separation axiom: an
-analytic set is the continuous image of a Polish space, and the preimage of a Borel set there is
-Borel, hence analytic.
+{name}`MeasureTheory.AnalyticSet.iInter` is. Intersection with a Borel set needs no separation
+axiom: an analytic set is the continuous image of a Polish space, and the preimage of a Borel set
+there is Borel, hence analytic.
 
 ## Main results
 
-* `MeasureTheory.AnalyticSet.inter`, `MeasureTheory.AnalyticSet.union`: binary intersections (in a
-  Hausdorff space) and unions of analytic sets are analytic.
-* `MeasureTheory.AnalyticSet.inter_measurableSet`: the intersection of an analytic set with a Borel
-  set is analytic.
-* `MeasureTheory.AnalyticSet.prod`, `MeasureTheory.AnalyticSet.offDiag`: products of analytic
-  sets, and off-diagonals of analytic sets in a Hausdorff space, are analytic.
-* `MeasureTheory.AnalyticSet.image2`: the image of a product of analytic sets under a jointly
-  continuous binary map is analytic.
-* `MeasureTheory.AnalyticSet.inter_preimage`: within an analytic set, the preimage of an analytic
-  subset of a Hausdorff space under a continuous map is analytic.
-* `MeasureTheory.AnalyticSet.relImage`, `MeasureTheory.AnalyticSet.relPreimage`: the image and
-  preimage of an analytic set under an analytic relation are analytic.
-* `MeasureTheory.AnalyticSet.relImage_measurableSet`,
-  `MeasureTheory.AnalyticSet.relPreimage_measurableSet`: the image and preimage of a Borel set
-  under an analytic relation are analytic, with no separation axiom.
-* `MeasureTheory.AnalyticSet.preimage_image_quotientMk`,
-  `MeasureTheory.AnalyticSet.preimage_image_quotientMk_measurableSet`: the saturation of an analytic
-  set (in a Hausdorff space) or of a Borel set under an equivalence relation with analytic graph is
-  analytic.
-* `MeasureTheory.AnalyticSet.iUnion_smul`: under a continuous action of a Polish group, the
+* {forward}`MeasureTheory.AnalyticSet.inter`, {forward}`MeasureTheory.AnalyticSet.union`: binary
+  intersections (in a Hausdorff space) and unions of analytic sets are analytic.
+* {forward}`MeasureTheory.AnalyticSet.inter_measurableSet`: the intersection of an analytic set with
+  a Borel set is analytic.
+* {forward}`MeasureTheory.AnalyticSet.prod`, {forward}`MeasureTheory.AnalyticSet.offDiag`: products
+  of analytic sets, and off-diagonals of analytic sets in a Hausdorff space, are analytic.
+* {forward}`MeasureTheory.AnalyticSet.image2`: the image of a product of analytic sets under a
+  jointly continuous binary map is analytic.
+* {forward}`MeasureTheory.AnalyticSet.inter_preimage`: within an analytic set, the preimage of an
+  analytic subset of a Hausdorff space under a continuous map is analytic.
+* {forward}`MeasureTheory.AnalyticSet.relImage`, {forward}`MeasureTheory.AnalyticSet.relPreimage`:
+  the image and preimage of an analytic set under an analytic relation are analytic.
+* {forward}`MeasureTheory.AnalyticSet.relImage_measurableSet`,
+  {forward}`MeasureTheory.AnalyticSet.relPreimage_measurableSet`: the image and preimage of a Borel
+  set under an analytic relation are analytic, with no separation axiom.
+* {forward}`MeasureTheory.AnalyticSet.preimage_image_quotientMk`,
+  {forward}`MeasureTheory.AnalyticSet.preimage_image_quotientMk_measurableSet`: the saturation of an
+  analytic set (in a Hausdorff space) or of a Borel set under an equivalence relation with analytic
+  graph is analytic.
+* {forward}`MeasureTheory.AnalyticSet.iUnion_smul`: under a continuous action of a Polish group, the
   saturation of an analytic set is analytic.
-* `MeasureTheory.analyticSet_setOf_orbitRel`: the orbit relation of a continuous action of a Polish
-  group on a Polish space is analytic.
-* `MeasureTheory.AnalyticSet.mk_le_continuum`: an analytic set has at most `𝔠` points.
-* `MeasureTheory.AnalyticSet.exists_nat_nat_continuous_surjective_of_univ` and
-  `MeasureTheory.exists_nat_nat_continuous_surjective_of_analyticSet`: a nonempty space that is
-  analytic in itself, for instance one carrying a reflexive relation with analytic graph, is a
-  continuous image of Baire space.
-* `MeasurableSet.analyticSet_of_continuous_surjective` and
-  `MeasurableSet.analyticSet_of_continuous_surjective_prod`: in a continuous measurable image of a
-  Polish space every measurable set is analytic, and in the product of two continuous images of
-  Polish spaces so is every set of the product σ-algebra.
+* {forward}`MeasureTheory.analyticSet_setOf_orbitRel`: the orbit relation of a continuous action of
+  a Polish group on a Polish space is analytic.
+* {forward}`MeasureTheory.AnalyticSet.mk_le_continuum`: an analytic set has at most $`\mathfrak{c}`
+  points.
+* {forward}`MeasureTheory.AnalyticSet.exists_nat_nat_continuous_surjective_of_univ` and
+  {forward}`MeasureTheory.exists_nat_nat_continuous_surjective_of_analyticSet`: a nonempty space
+  that is analytic in itself, for instance one carrying a reflexive relation with analytic graph, is
+  a continuous image of Baire space.
+* {forward}`MeasurableSet.analyticSet_of_continuous_surjective` and
+  {forward}`MeasurableSet.analyticSet_of_continuous_surjective_prod`: in a continuous measurable
+  image of a Polish space every measurable set is analytic, and in the product of two continuous
+  images of Polish spaces so is every set of the product σ-algebra.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Proposition 14.4 (closure properties of analytic sets).
-* `inter`, `inter_measurableSet`, `prod` and `offDiag` are adapted from
-  `InfinitaryLogic/Descriptive/AnalyticClosure.lean` in `cameronfreer/infinitary-logic`
-  (Apache-2.0); the proofs of `inter` and `prod` follow it, and `inter_measurableSet` is stated
+* {forward (full := MeasureTheory.AnalyticSet.inter)}`inter`,
+  {forward (full := MeasureTheory.AnalyticSet.inter_measurableSet)}`inter_measurableSet`,
+  {forward (full := MeasureTheory.AnalyticSet.prod)}`prod` and
+  {forward (full := MeasureTheory.AnalyticSet.offDiag)}`offDiag` are adapted from
+  [InfinitaryLogic/Descriptive/AnalyticClosure.lean](https://github.com/cameronfreer/infinitary-logic/blob/main/InfinitaryLogic/Descriptive/AnalyticClosure.lean)
+  in [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (Apache-2.0);
+  the proofs of {forward (full := MeasureTheory.AnalyticSet.inter)}`inter` and
+  {forward (full := MeasureTheory.AnalyticSet.prod)}`prod` follow it, and
+  {forward (full := MeasureTheory.AnalyticSet.inter_measurableSet)}`inter_measurableSet` is stated
   there for Polish spaces only.
 -/
 
@@ -225,8 +238,8 @@ theorem AnalyticSet.preimage_image_quotientMk_measurableSet [MeasurableSpace α]
   rw [E.preimage_image_quotientMk_eq_relPreimage]
   exact hE.relPreimage_measurableSet hs
 
-/-- Under a continuous action of a Polish group, the saturation `⋃ g, g • s` of an analytic set
-is analytic: it is the image of `univ ×ˢ s` under the action. -/
+/-- Under a continuous action of a Polish group, the saturation $`\bigcup g, g \cdot s` of an
+analytic set is analytic: it is the image of {lean}`(Set.univ : Set G) ×ˢ s` under the action. -/
 theorem AnalyticSet.iUnion_smul {G : Type*} [TopologicalSpace G] [PolishSpace G] [SMul G α]
     [ContinuousSMul G α] {s : Set α} (hs : AnalyticSet s) : AnalyticSet (⋃ g : G, g • s) := by
   have h : (⋃ g : G, g • s) = image2 (· • ·) (univ : Set G) s := by
@@ -236,7 +249,7 @@ theorem AnalyticSet.iUnion_smul {G : Type*} [TopologicalSpace G] [PolishSpace G]
   exact isClosed_univ.analyticSet.image2 continuous_smul hs
 
 /-- The orbit relation of a continuous action of a Polish group on a Polish space is analytic: it
-is the range of the continuous map `(g, x) ↦ (g • x, x)`. -/
+is the range of the continuous map $`(g, x) \mapsto (g \cdot x, x)`. -/
 theorem analyticSet_setOf_orbitRel {G : Type*} [Group G] [TopologicalSpace G] [PolishSpace G]
     [MulAction G α] [ContinuousSMul G α] [PolishSpace α] :
     AnalyticSet {p : α × α | MulAction.orbitRel G α p.1 p.2} := by
@@ -290,9 +303,9 @@ theorem _root_.MeasurableSet.analyticSet_of_continuous_surjective {P : Type*}
   have h := (hfm hs).analyticSet.image_of_continuous hf
   rwa [image_preimage_eq s hfs] at h
 
-/-- If `α` and `β` are continuous images of Polish spaces, every set in the product σ-algebra of
-`α × β` is analytic. The product σ-algebra can be smaller than the Borel σ-algebra of the product
-topology. -/
+/-- If {lean}`α` and {lean}`β` are continuous images of Polish spaces, every set in the product
+σ-algebra of $`\alpha \times \beta` is analytic. The product σ-algebra can be smaller than the Borel
+σ-algebra of the product topology. -/
 theorem _root_.MeasurableSet.analyticSet_of_continuous_surjective_prod {P Q : Type*}
     [TopologicalSpace P] [PolishSpace P] [TopologicalSpace Q] [PolishSpace Q]
     [MeasurableSpace α] [BorelSpace α] [MeasurableSpace β] [BorelSpace β] {s : Set (α × β)}

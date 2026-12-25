@@ -10,19 +10,23 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pi
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectation given all coordinates but one
 
-On a finite product of σ-finite measures in which the factor at `i` is a probability measure,
-the conditional expectation of an integrable function `f` with values in a Banach space given
-the coordinates other than `i` is the partial integral `x ↦ ∫ f (update x i y) dμᵢ(y)`: it
-integrates out coordinate `i` and keeps the others.
+On a finite product of σ-finite measures in which the factor at $`i` is a probability measure, the
+conditional expectation of an integrable function $`f` with values in a Banach space given the
+coordinates other than $`i` is the partial integral
+$`x \mapsto \int f(\operatorname{update}(x, i, y)) \, d\mu_i(y)`: it integrates out coordinate $`i`
+and keeps the others.
 
 ## Main results
 
-* `TauCeti.condExp_comap_restrict_ae_eq`: the conditional expectation given the other coordinates
-  is the partial integral over coordinate `i`.
+* {forward}`TauCeti.condExp_comap_restrict_ae_eq`: the conditional expectation given the other
+  coordinates is the partial integral over coordinate $`i`.
 -/
 
 public section
@@ -35,10 +39,10 @@ variable {ι : Type*} [DecidableEq ι] {α : ι → Type*} [∀ i, MeasurableSpa
 
 variable [Fintype ι]
 
-/-- **Conditional expectation given all coordinates but one.** On a finite product of σ-finite
-measures whose factor at `i` is a probability measure, the conditional expectation of an
-integrable function `f` given the coordinates other than `i` is almost everywhere the partial
-integral `x ↦ ∫ f (update x i y) dμᵢ(y)`. -/
+/-- *Conditional expectation given all coordinates but one.* On a finite product of σ-finite
+measures whose factor at {lean}`i` is a probability measure, the conditional expectation of an
+integrable function {lean}`f` given the coordinates other than {lean}`i` is almost everywhere the
+partial integral $`x \mapsto \int f(\operatorname{update}(x, i, y)) \, d\mu_i(y)`. -/
 theorem condExp_comap_restrict_ae_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] (i : ι)
     [IsProbabilityMeasure (μ i)] {f : (∀ j, α j) → E} (hf : Integrable f (Measure.pi μ)) :

@@ -8,27 +8,32 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 public import Mathlib.Topology.Order.Basic
 import TauCeti.Topology.Order.LeftRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong measurability of right-hand limits of eventually right-continuous families
 
-Mathlib's `MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto` and
-`MeasureTheory.StronglyMeasurable.limUnder` apply to limits along filters on a countable index type.
-For an uncountable parameter `r > a` in a second-countable linear order `ι` with the order topology
-(such as `ℝ`), the right-hand limit `lim_{r → a⁺} f r x` need not be measurable from individual
-strong measurability of `f r` alone. When `f r` is eventually strongly measurable as `r → a⁺` and
-each trajectory `r ↦ f r x` is eventually right-continuous as `r → a⁺` (with a threshold that may
-depend on `x`), convergence and the limit along `𝓝[>] a` coincide with those along a single
-countable subset near `a⁺` (`TopologicalSpace.exists_countable_subset_tendsto_nhdsGT_iff`),
-reducing both results to the countable-index case.
+Mathlib's {name}`MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto` and
+{name}`MeasureTheory.StronglyMeasurable.limUnder` apply to limits along filters on a countable index
+type. For an uncountable parameter $`r > a` in a second-countable linear order $`\iota` with the
+order topology (such as $`\mathbb{R}`), the right-hand limit $`\lim_{r \to a^+} f r x` need not be
+measurable from individual strong measurability of $`f(r)` alone. When $`f(r)` is eventually
+strongly measurable as $`r \to a^+` and each trajectory $`r \mapsto f r x` is eventually
+right-continuous as $`r \to a^+` (with a threshold that may depend on $`x`), convergence and the
+limit along $`\mathcal{N}[>] a` coincide with those along a single countable subset near $`a^+`
+({name}`TopologicalSpace.exists_countable_subset_tendsto_nhdsGT_iff`), reducing both results to the
+countable-index case.
 
 ## Main statements
 
-* `MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto_nhdsGT`: measurability of
-  `{x | ∃ c, Tendsto (f · x) (𝓝[>] a) (𝓝 c)}` for families `f` with `f r` eventually strongly
-  measurable and `r ↦ f r x` eventually right-continuous along `𝓝[>] a`.
-* `MeasureTheory.StronglyMeasurable.limUnder_nhdsGT`: strong measurability of
-  `x ↦ limUnder (𝓝[>] a) (f · x)` under the same hypotheses.
+* {forward}`MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto_nhdsGT`: measurability of
+  $`\{x \mid \exists c,\ f(\cdot, x) \to c \text{ along } \mathcal{N}[>] a\}` for families $`f` with
+  $`f(r)` eventually strongly measurable and $`r \mapsto f r x` eventually right-continuous along
+  $`\mathcal{N}[>] a`.
+* {forward}`MeasureTheory.StronglyMeasurable.limUnder_nhdsGT`: strong measurability of
+  $`x \mapsto \operatorname{limUnder}(\mathcal{N}[>] a, f(\cdot, x))` under the same hypotheses.
 -/
 
 public section
@@ -42,9 +47,10 @@ variable {ι X E : Type*} [LinearOrder ι] [TopologicalSpace ι] [OrderTopology 
   [SecondCountableTopology ι] [MeasurableSpace X] [TopologicalSpace E]
   {a : ι} {f : ι → X → E}
 
-/-- If `f r : X → E` into a completely pseudo-metrizable space is eventually strongly measurable as
-`r → a⁺`, and for each `x` the trajectory `r ↦ f r x` is eventually right-continuous as `r → a⁺`,
-then the set of points `x` where `lim_{r → a⁺} f r x` exists is measurable. -/
+/-- If $`f r : X \to E` into a completely pseudo-metrizable space is eventually strongly measurable
+as $`r \to a^+`, and for each $`x` the trajectory $`r \mapsto f r x` is eventually right-continuous
+as $`r \to a^+`, then the set of points $`x` where $`\lim_{r \to a^+} f r x` exists is measurable.
+-/
 theorem measurableSet_exists_tendsto_nhdsGT [IsCompletelyPseudoMetrizableSpace E]
     (hf : ∀ᶠ r in 𝓝[>] a, StronglyMeasurable (f r))
     (hrc : ∀ x, ∀ᶠ r in 𝓝[>] a, ContinuousWithinAt (f · x) (Ioi r) r) :
@@ -60,9 +66,10 @@ theorem measurableSet_exists_tendsto_nhdsGT [IsCompletelyPseudoMetrizableSpace E
   rw [hiff (hrc x), nhdsWithin, ← subtypeVal_map_comap, tendsto_map'_iff]
   rfl
 
-/-- If `f r : X → E` into a nonempty completely metrizable space is eventually strongly measurable
-as `r → a⁺`, and for each `x` the trajectory `r ↦ f r x` is eventually right-continuous as `r → a⁺`,
-then the right-hand limit `x ↦ limUnder (𝓝[>] a) (f · x)` is strongly measurable. -/
+/-- If $`f r : X \to E` into a nonempty completely metrizable space is eventually strongly
+measurable as $`r \to a^+`, and for each $`x` the trajectory $`r \mapsto f r x` is eventually
+right-continuous as $`r \to a^+`, then the right-hand limit
+$`x \mapsto \operatorname{limUnder}(\mathcal{N}[>] a, f(\cdot, x))` is strongly measurable. -/
 protected theorem limUnder_nhdsGT [Nonempty E] [IsCompletelyMetrizableSpace E]
     (hf : ∀ᶠ r in 𝓝[>] a, StronglyMeasurable (f r))
     (hrc : ∀ x, ∀ᶠ r in 𝓝[>] a, ContinuousWithinAt (f · x) (Ioi r) r) :

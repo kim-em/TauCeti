@@ -9,32 +9,35 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.MeasureTheory.Function.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing local `Cⁿ` representatives
+# Gluing local $`C^n` representatives
 
-A function that agrees almost everywhere near each point of a set `Ω` with a `Cⁿ` function
-agrees almost everywhere on all of `Ω` with a single function that is `Cⁿ` on `Ω`. The set `Ω`
-is arbitrary; the typical case is an open domain.
-Two local representatives are continuous and agree almost everywhere on their common open
-domain, so for a measure that charges every nonempty open set they agree everywhere there. In a
-second-countable space every set is Lindelöf, so they glue to one representative on `Ω`
-(`IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn`).
+A function that agrees almost everywhere near each point of a set $`\Omega` with a $`C^n` function
+agrees almost everywhere on all of $`\Omega` with a single function that is $`C^n` on $`\Omega`. The
+set $`\Omega` is arbitrary; the typical case is an open domain. Two local representatives are
+continuous and agree almost everywhere on their common open domain, so for a measure that charges
+every nonempty open set they agree everywhere there. In a second-countable space every set is
+Lindelöf, so they glue to one representative on $`\Omega`
+({name}`IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn`).
 
 This is how regularity proved locally, for instance by multiplying a Sobolev function by cutoffs,
-becomes regularity of one representative on the whole domain. The case `n = 0` glues continuous
+becomes regularity of one representative on the whole domain. The case $`n = 0` glues continuous
 representatives.
 
-The same argument shows that `Cⁿ` representatives are unique together with their derivatives,
+The same argument shows that $`C^n` representatives are unique together with their derivatives,
 also at points outside the interior of the set, provided the set lies in the closure of its
-interior (as a half-disc `Ω ∩ {0 ≤ im}` does up to the real axis).
+interior (as a half-disc $`\Omega \cap \{0 \le \operatorname{im}\}` does up to the real axis).
 
 ## Main results
 
-* `TauCeti.exists_contDiffOn_ae_eq_of_locally`: local `Cⁿ` representatives glue to a `Cⁿ`
-  representative on `Ω`.
-* `TauCeti.eqOn_iteratedFDeriv_of_ae_eq`: two `Cⁿ` representatives on a set lying in the closure
-  of its interior have the same derivatives of every order `i ≤ n` on that set.
+* {forward}`TauCeti.exists_contDiffOn_ae_eq_of_locally`: local $`C^n` representatives glue to a
+  $`C^n` representative on $`\Omega`.
+* {forward}`TauCeti.eqOn_iteratedFDeriv_of_ae_eq`: two $`C^n` representatives on a set lying in the
+  closure of its interior have the same derivatives of every order $`i \le n` on that set.
 -/
 
 public section
@@ -47,10 +50,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [MeasurableSpace E] [SecondCountableTopology E]
   {μ : Measure E} [μ.IsOpenPosMeasure] {n : WithTop ℕ∞} {u : E → F} {Ω : Set E}
 
-/-- **Gluing local `Cⁿ` representatives.** If near each point of the set `Ω` the function `u`
-agrees almost everywhere with a function that is `Cⁿ` on a neighbourhood of that point, then `u`
-agrees almost everywhere on `Ω` with a single function that is `Cⁿ` on `Ω`. The measure must charge
-every nonempty open set. -/
+/-- *Gluing local $`C^n` representatives.* If near each point of the set {lean}`Ω` the function
+{lean}`u` agrees almost everywhere with a function that is $`C^n` on a neighbourhood of that point,
+then {lean}`u` agrees almost everywhere on {lean}`Ω` with a single function that is $`C^n` on
+{lean}`Ω`. The measure must charge every nonempty open set. -/
 theorem exists_contDiffOn_ae_eq_of_locally
     (h : ∀ x ∈ Ω, ∃ U ∈ 𝓝 x, ∃ g : E → F, ContDiffOn 𝕜 n g U ∧ u =ᵐ[μ.restrict U] g) :
     ∃ g : E → F, ContDiffOn 𝕜 n g Ω ∧ u =ᵐ[μ.restrict Ω] g := by
@@ -70,10 +73,11 @@ theorem exists_contDiffOn_ae_eq_of_locally
   exact ((hg x hx).mono inter_subset_right).congr fun y hy ↦ hG x hx ⟨hy.2, hy.1⟩
 
 omit [SecondCountableTopology E] in
-/-- **`Cⁿ` representatives are unique, with their derivatives.** Let `U` lie in the closure of
-its interior. If `g₁` and `g₂` are `Cⁿ` on open sets containing `U` and agree almost everywhere on
-`U`, then their derivatives of every order `i ≤ n` agree at every point of `U`, including the
-points of `U` outside its interior. The measure must charge every nonempty open set. -/
+/-- *$`C^n` representatives are unique, with their derivatives.* Let {lean}`U` lie in the closure of
+its interior. If {lean}`g₁` and {lean}`g₂` are $`C^n` on open sets containing {lean}`U` and agree
+almost everywhere on {lean}`U`, then their derivatives of every order $`i \le n` agree at every
+point of {lean}`U`, including the points of {lean}`U` outside its interior. The measure must charge
+every nonempty open set. -/
 theorem eqOn_iteratedFDeriv_of_ae_eq {U V₁ V₂ : Set E} {g₁ g₂ : E → F}
     (hU : U ⊆ closure (interior U)) (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂) (hUV₁ : U ⊆ V₁)
     (hUV₂ : U ⊆ V₂) (hg₁ : ContDiffOn 𝕜 n g₁ V₁) (hg₂ : ContDiffOn 𝕜 n g₂ V₂)

@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying a function by its set integrals when only one side is integrable
 
-Mathlib's `MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite` identifies two functions
-with the same integral over every set of finite measure, when both are integrable on every such
-set. Integrability of one of them is enough: if `g` is integrable on sets of finite measure and an
-a.e. strongly measurable `f` has the same set integrals, then `f = g` almost everywhere, and in
-particular `f` inherits the integrability of `g`. The Bochner integral of a non-integrable
-function is `0` by convention, so the content of the statement is that the set integrals of `f`
-over the sublevel sets `{‖f‖ ≤ n}`, where `f` is bounded, already determine `f`.
+Mathlib's {name}`MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite` identifies two
+functions with the same integral over every set of finite measure, when both are integrable on every
+such set. Integrability of one of them is enough: if $`g` is integrable on sets of finite measure
+and an a.e. strongly measurable $`f` has the same set integrals, then $`f = g` almost everywhere,
+and in particular $`f` inherits the integrability of $`g`. The Bochner integral of a non-integrable
+function is $`0` by convention, so the content of the statement is that the set integrals of $`f`
+over the sublevel sets $`\{\|f\| \le n\}`, where $`f` is bounded, already determine $`f`.
 
-This is how a function given only by a family of flux identities, such as a velocity field `w`
-with `∫ x in s, w x ∂ν = ∫ x in s, g x ∂ν` for every measurable `s`, is shown to be integrable.
+This is how a function given only by a family of flux identities, such as a velocity field $`w` with
+$`\int_{s} w(x) \, d\nu = \int_{s} g(x) \, d\nu` for every measurable $`s`, is shown to be
+integrable.
 
 ## Main results
 
-* `TauCeti.ae_eq_of_forall_setIntegral_eq_of_integrableOn_right`: an a.e. strongly measurable
-  function with the same set integrals as a function integrable on sets of finite measure agrees
-  with it almost everywhere, for a σ-finite measure.
+* {forward}`TauCeti.ae_eq_of_forall_setIntegral_eq_of_integrableOn_right`: an a.e. strongly
+  measurable function with the same set integrals as a function integrable on sets of finite measure
+  agrees with it almost everywhere, for a σ-finite measure.
 -/
 
 public section
@@ -38,11 +42,11 @@ namespace TauCeti
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- Let `μ` be σ-finite, `g` integrable on every set of finite measure, and `f` a.e. strongly
-measurable with `∫ x in s, f x ∂μ = ∫ x in s, g x ∂μ` for every measurable `s` of finite measure.
-Then `f = g` almost everywhere. Unlike
-`MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite`, no integrability of `f` is assumed:
-the identities on the sublevel sets `{‖f‖ ≤ n}` force it. -/
+/-- Let {lean}`μ` be σ-finite, {lean}`g` integrable on every set of finite measure, and {lean}`f`
+a.e. strongly measurable with $`\int_{s} f(x) \, d\mu = \int_{s} g(x) \, d\mu` for every measurable
+$`s` of finite measure. Then $`f = g` almost everywhere. Unlike
+{name}`MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite`, no integrability of {lean}`f`
+is assumed: the identities on the sublevel sets $`\{\|f\| \le n\}` force it. -/
 theorem ae_eq_of_forall_setIntegral_eq_of_integrableOn_right [SigmaFinite μ] {f g : α → E}
     (hf : AEStronglyMeasurable f μ) (hg : ∀ s, MeasurableSet s → μ s < ∞ → IntegrableOn g s μ)
     (hfg : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, f x ∂μ = ∫ x in s, g x ∂μ) :

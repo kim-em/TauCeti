@@ -11,27 +11,34 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.Topology.Algebra.Group.Subgroup
 public import TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Borel σ-algebra on `SL(n, ℝ)` and `PSL(n, ℝ)`
+# The Borel σ-algebra on $`\operatorname{SL}(n, \mathbb{R})` and
+$`\operatorname{PSL}(n, \mathbb{R})`
 
-The special linear group `SL(n, ℝ)` carries the topology induced from the matrices. This file
-equips it with the Borel σ-algebra of that topology, so it is a Borel space by definition. This is
-the measurable structure on which Haar measures of `SL(n, ℝ)` live.
+The special linear group $`\operatorname{SL}(n, \mathbb{R})` carries the topology induced from the
+matrices. This file equips it with the Borel σ-algebra of that topology, so it is a Borel space by
+definition. This is the measurable structure on which Haar measures of
+$`\operatorname{SL}(n, \mathbb{R})` live.
 
-The projective special linear group `PSL(n, ℝ) = SL(n, ℝ) ⧸ Z` is the quotient by the centre `Z`
-of `SL(n, ℝ)`. It carries the quotient σ-algebra, which is its Borel σ-algebra since `SL(n, ℝ)` is
-Polish and `Z` is closed.
+The projective special linear group
+$`\operatorname{PSL}(n, \mathbb{R}) = \operatorname{SL}(n, \mathbb{R}) / Z` is the quotient by the
+centre $`Z` of $`\operatorname{SL}(n, \mathbb{R})`. It carries the quotient σ-algebra, which is its
+Borel σ-algebra since $`\operatorname{SL}(n, \mathbb{R})` is Polish and $`Z` is closed.
 
 ## Main definitions
 
-* `Matrix.SpecialLinearGroup.instMeasurableSpace`, `instBorelSpace`: the Borel measurable
-  structure of `SL(n, ℝ)`.
+* {forward}`Matrix.SpecialLinearGroup.instMeasurableSpace`,
+  {forward}`Matrix.SpecialLinearGroup.instBorelSpace`: the Borel measurable structure of
+  $`\operatorname{SL}(n, \mathbb{R})`.
 
 ## Main results
 
-* `Matrix.ProjectiveSpecialLinearGroup.instBorelSpace`: the quotient σ-algebra of `PSL(n, ℝ)` is
-  its Borel σ-algebra.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.instBorelSpace`: the quotient σ-algebra of
+  $`\operatorname{PSL}(n, \mathbb{R})` is its Borel σ-algebra.
 -/
 
 public section
@@ -40,18 +47,18 @@ namespace Matrix.SpecialLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The Borel measurable structure of `SL(n, ℝ)`. -/
+/-- The Borel measurable structure of $`\operatorname{SL}(n, \mathbb{R})`. -/
 instance instMeasurableSpace : MeasurableSpace (SpecialLinearGroup n ℝ) := borel _
 
-/-- `SL(n, ℝ)` carries its Borel measurable structure. -/
+/-- $`\operatorname{SL}(n, \mathbb{R})` carries its Borel measurable structure. -/
 instance instBorelSpace : BorelSpace (SpecialLinearGroup n ℝ) := ⟨rfl⟩
 
 end Matrix.SpecialLinearGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- The quotient σ-algebra of `PSL(n, ℝ)` is its Borel σ-algebra: `SL(n, ℝ)` is Polish and its
-centre is closed. -/
+/-- The quotient σ-algebra of $`\operatorname{PSL}(n, \mathbb{R})` is its Borel σ-algebra:
+$`\operatorname{SL}(n, \mathbb{R})` is Polish and its centre is closed. -/
 instance instBorelSpace {n : Type*} [Fintype n] [DecidableEq n] :
     BorelSpace (ProjectiveSpecialLinearGroup n ℝ) :=
   QuotientGroup.borelSpace

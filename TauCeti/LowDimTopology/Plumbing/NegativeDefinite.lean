@@ -11,65 +11,71 @@ import Mathlib.Data.Int.Interval
 public import Mathlib.Data.Set.Finite.Basic
 public import TauCeti.LowDimTopology.Plumbing.IntersectionForm
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative-definiteness of the plumbing intersection form
 
 This file records what the negative-definiteness hypothesis buys at the level of the integral
 intersection form, rather than only at the level of its matrix. Lattice homology is built on a
-*negative-definite* plumbing, and the property used throughout the theory is that the form is
+_negative-definite_ plumbing, and the property used throughout the theory is that the form is
 strictly negative on every nonzero lattice vector, which in particular implies that it is
 nondegenerate, so the plumbing lattice carries no isotropic directions and the lattice points it
 indexes are separated by the form.
 
-The matrix-level definition `PlumbingGraph.IsNegativeDefinite` says that the negated intersection
-matrix is positive definite, i.e. `0 < xᵀ (-A) x` for every nonzero integer vector `x`. Here we
-transport that statement through `Matrix.toBilin'` to the bilinear form
-`PlumbingGraph.intersectionForm`, obtaining the self-pairing sign, the resulting vanishing
-criterion and nondegeneracy. The injectivity of multiplication by the intersection matrix, like
-the nonvanishing of its determinant below, follows directly from positive definiteness of the
-negated matrix (`PlumbingGraph.isNegativeDefinite_iff`).
+The matrix-level definition
+{name (full := TauCeti.PlumbingGraph.IsNegativeDefinite)}`PlumbingGraph.IsNegativeDefinite` says
+that the negated intersection matrix is positive definite, i.e. $`0 < x^T (-A) x` for every nonzero
+integer vector $`x`. Here we transport that statement through {name}`Matrix.toBilin'` to the
+bilinear form
+{name (full := TauCeti.PlumbingGraph.intersectionForm)}`PlumbingGraph.intersectionForm`, obtaining
+the self-pairing sign, the resulting vanishing criterion and nondegeneracy. The injectivity of
+multiplication by the intersection matrix, like the nonvanishing of its determinant below, follows
+directly from positive definiteness of the negated matrix
+({name (full := TauCeti.PlumbingGraph.isNegativeDefinite_iff)}`PlumbingGraph.isNegativeDefinite_iff`).
 
-Three further results are the quantitative half of the same hypothesis: nonvanishing of `det A`,
-Cauchy--Schwarz, and finiteness of the superlevel sets of the self-pairing. Cauchy--Schwarz for
-the form — which needs only that the self-pairing is nonpositive, so it is stated for that
-hypothesis alone — bounds every pairing by the two self-pairings, and applying it to the basis
-spheres bounds each coordinate of `A x` in terms of `P.intersectionForm x x`. Since `A` acts
-injectively, only finitely many lattice points can have their self-pairing above a fixed bound:
-the self-pairing is a proper function to `-∞`. This finiteness is what makes the sublevel sets of
-Némethi's weight function finite, hence what makes lattice homology a limit of finite
-computations.
+Three further results are the quantitative half of the same hypothesis: nonvanishing of $`\det A`,
+Cauchy--Schwarz, and finiteness of the superlevel sets of the self-pairing. Cauchy--Schwarz for the
+form — which needs only that the self-pairing is nonpositive, so it is stated for that hypothesis
+alone — bounds every pairing by the two self-pairings, and applying it to the basis spheres bounds
+each coordinate of $`A x` in terms of $`\operatorname{intersectionForm}_P(x, x)`. Since $`A` acts
+injectively, only finitely many lattice points can have their self-pairing above a fixed bound: the
+self-pairing is a proper function to $`-\infty`. This finiteness is what makes the sublevel sets of
+Némethi's weight function finite, hence what makes lattice homology a limit of finite computations.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_self_neg`: the intersection form is
-  strictly negative on every nonzero lattice vector.
-* `TauCeti.PlumbingGraph.isNegativeDefinite_iff_forall_intersectionForm_self_neg`: this strict
-  self-pairing inequality characterizes negative-definiteness.
-* `TauCeti.PlumbingGraph.isNegativeDefinite_iff_forall_dotProduct_map_intCast_mulVec_neg`: so does
-  the same inequality on nonzero rational vectors.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.dotProduct_map_intCast_mulVec_nonpos`: the form is
-  nonpositive on rational vectors.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_self_nonpos`: the self-pairing is
-  always nonpositive.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_self_eq_zero_iff`: the self-pairing
-  vanishes exactly at the origin.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_nondegenerate`: the form is
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_self_neg`: the intersection
+  form is strictly negative on every nonzero lattice vector.
+* {forward}`TauCeti.PlumbingGraph.isNegativeDefinite_iff_forall_intersectionForm_self_neg`: this
+  strict self-pairing inequality characterizes negative-definiteness.
+* {forward}`TauCeti.PlumbingGraph.isNegativeDefinite_iff_forall_dotProduct_map_intCast_mulVec_neg`:
+  so does the same inequality on nonzero rational vectors.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.dotProduct_map_intCast_mulVec_nonpos`: the form
+  is nonpositive on rational vectors.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_self_nonpos`: the self-pairing
+  is always nonpositive.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_self_eq_zero_iff`: the
+  self-pairing vanishes exactly at the origin.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.intersectionForm_nondegenerate`: the form is
   nondegenerate.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.mulVec_injective`: multiplication by the intersection
-  matrix is injective, so the lattice embeds along the form.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.det_intersectionMatrix_ne_zero`: the intersection
-  matrix has nonzero determinant.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.mulVec_map_intCast_injective`: over a field of
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.mulVec_injective`: multiplication by the
+  intersection matrix is injective, so the lattice embeds along the form.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.det_intersectionMatrix_ne_zero`: the
+  intersection matrix has nonzero determinant.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.mulVec_map_intCast_injective`: over a field of
   characteristic zero, multiplication by the intersection matrix is still injective.
-* `TauCeti.PlumbingGraph.sq_intersectionForm_le`: Cauchy--Schwarz for the intersection form.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_le_intersectionForm_self`: only
-  finitely many lattice points have self-pairing above a fixed bound.
+* {forward}`TauCeti.PlumbingGraph.sq_intersectionForm_le`: Cauchy--Schwarz for the intersection
+  form.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_le_intersectionForm_self`:
+  only finitely many lattice points have self-pairing above a fixed bound.
 
 ## References
 
-Némethi's lattice homology `ℍ⁻`/`ℍ⁰` and its weight functions are defined on, and finite because of,
-the negative-definite intersection lattice. See Némethi,
+Némethi's lattice homology $`\mathbb{H}^-`/$`\mathbb{H}^0` and its weight functions are defined on,
+and finite because of, the negative-definite intersection lattice. See Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), after Ozsváth--Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
@@ -85,8 +91,8 @@ namespace PlumbingGraph
 variable {V : Type*} [DecidableEq V] [Fintype V] {P : PlumbingGraph V}
 
 /-- On a negative-definite plumbing the intersection form is strictly negative on every nonzero
-lattice vector: the defining inequality `0 < xᵀ (-A) x` of the negated matrix is exactly
-`P.intersectionForm x x < 0`. -/
+lattice vector: the defining inequality $`0 < x^T (-A) x` of the negated matrix is exactly
+{lean}`P.intersectionForm x x < 0`. -/
 theorem IsNegativeDefinite.intersectionForm_self_neg (h : P.IsNegativeDefinite) {x : V → ℤ}
     (hx : x ≠ 0) : P.intersectionForm x x < 0 := by
   have hpos := Matrix.PosDef.dotProduct_mulVec_pos (P.isNegativeDefinite_iff.mp h) hx
@@ -109,7 +115,7 @@ theorem isNegativeDefinite_iff_forall_intersectionForm_self_neg :
   rw [hconv]
   linarith [h x hx]
 
-/-- **Negative-definiteness over `ℚ`.** A plumbing is negative definite exactly when its
+/-- *Negative-definiteness over $`\mathbb{Q}`.* A plumbing is negative definite exactly when its
 intersection matrix is strictly negative on every nonzero rational vector: positive definiteness of
 an integer matrix does not change when it is regarded as a rational matrix. -/
 theorem isNegativeDefinite_iff_forall_dotProduct_map_intCast_mulVec_neg :
@@ -156,14 +162,14 @@ theorem IsNegativeDefinite.intersectionForm_nondegenerate (h : P.IsNegativeDefin
   (LinearMap.IsRefl.nondegenerate_iff_separatingLeft P.intersectionForm_isSymm.isRefl).mpr
     fun x hx => (h.intersectionForm_self_eq_zero_iff x).mp (hx x)
 
-/-- A left-kernel form of `IsNegativeDefinite.intersectionForm_nondegenerate`: a lattice vector
-pairing to zero with every vector is zero. -/
+/-- A left-kernel form of {name}`IsNegativeDefinite.intersectionForm_nondegenerate`: a lattice
+vector pairing to zero with every vector is zero. -/
 theorem IsNegativeDefinite.eq_zero_of_intersectionForm_left (h : P.IsNegativeDefinite) {x : V → ℤ}
     (hx : ∀ y, P.intersectionForm x y = 0) : x = 0 :=
   h.intersectionForm_nondegenerate.1 x hx
 
-/-- A right-kernel form of `IsNegativeDefinite.intersectionForm_nondegenerate`: a lattice vector
-paired to zero by every vector is zero. -/
+/-- A right-kernel form of {name}`IsNegativeDefinite.intersectionForm_nondegenerate`: a lattice
+vector paired to zero by every vector is zero. -/
 theorem IsNegativeDefinite.eq_zero_of_intersectionForm_right (h : P.IsNegativeDefinite)
     {x : V → ℤ} (hx : ∀ y, P.intersectionForm y x = 0) : x = 0 :=
   h.intersectionForm_nondegenerate.2 x hx
@@ -199,7 +205,7 @@ nonpositive, the square of a pairing is at most the product of the two self-pair
 
 Only semidefiniteness is needed, so the hypothesis is the nonpositivity of the self-pairing
 rather than negative-definiteness; on a negative-definite plumbing it is supplied by
-`IsNegativeDefinite.intersectionForm_self_nonpos`. Both self-pairings being nonpositive, the
+{name}`IsNegativeDefinite.intersectionForm_self_nonpos`. Both self-pairings being nonpositive, the
 right-hand side is a product of two nonpositive integers. -/
 theorem sq_intersectionForm_le (hnonpos : ∀ u : V → ℤ, P.intersectionForm u u ≤ 0)
     (x y : V → ℤ) :
@@ -214,10 +220,11 @@ theorem sq_intersectionForm_le (hnonpos : ∀ u : V → ℤ, P.intersectionForm 
 /-- On a negative-definite plumbing only finitely many lattice points have intersection-form
 self-pairing above a fixed bound.
 
-Cauchy--Schwarz against the basis sphere `e v` bounds the square of the `v`-th coordinate of
-`A x` by `P.intersectionForm x x * P.weight v`, hence by a constant depending only on `c`; so
-`A x` ranges over a finite box, and `x ↦ A x` is injective. Equivalently, the self-pairing is a
-proper function `(V → ℤ) → ℤ` tending to `-∞`. -/
+Cauchy--Schwarz against the basis sphere $`e(v)` bounds the square of the $`v`-th coordinate of
+$`A x` by {lean}`fun (x : V → ℤ) (v : V) => P.intersectionForm x x * P.weight v`, hence by a
+constant depending only on {lean}`c`; so $`A x` ranges over a finite box, and $`x \mapsto A x` is
+injective. Equivalently, the self-pairing is a proper function $`(V \to \mathbb{Z}) \to \mathbb{Z}`
+tending to $`-\infty`. -/
 theorem IsNegativeDefinite.finite_setOfPred_le_intersectionForm_self (h : P.IsNegativeDefinite)
     (c : ℤ) : {x : V → ℤ | c ≤ P.intersectionForm x x}.Finite := by
   classical

@@ -12,24 +12,28 @@ import TauCeti.MeasureTheory.Integral.Average.Comparison
 -- open ball.
 import TauCeti.MeasureTheory.Measure.InterBall
 
+set_option doc.verso true
+
 /-!
 # Lebesgue points along concentric balls
 
-Mathlib's `IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub` states the Lebesgue
-differentiation theorem for a uniformly locally doubling measure along arbitrary families of
-closed balls shrinking to a point. This file records its most common special case: almost every
-point `x` is a Lebesgue point of a locally integrable function `f` in the sense that the mean
-oscillation `⨍_{closedBall x r} ‖f - f x‖` tends to zero as `r → 0⁺` (also in `ℝ≥0∞` form, and
-over open balls), and the analogous statement for the averages of an `ℝ≥0∞`-valued function whose
-integral is finite near every point, over closed balls and over open balls.
+Mathlib's {name}`IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub` states the Lebesgue
+differentiation theorem for a uniformly locally doubling measure along arbitrary families of closed
+balls shrinking to a point. This file records its most common special case: almost every point $`x`
+is a Lebesgue point of a locally integrable function $`f` in the sense that the mean oscillation
+$`\frac{1}{\mu(\operatorname{closedBall}(x, r))} \int_{\operatorname{closedBall}(x, r)} \|f - f(x)\|`
+tends to zero as $`r \to 0^+` (also in $`\mathbb{R}\ge0\infty` form, and over open balls), and the
+analogous statement for the averages of an $`\mathbb{R}\ge0\infty`-valued function whose integral is
+finite near every point, over closed balls and over open balls.
 
-The open-ball mean oscillation is reduced to the closed-ball one by doubling: for small `r`,
-`μ (closedBall x r) ≤ C μ (closedBall x (r / 2)) ≤ C μ (ball x r)`, so the mean oscillation over
-`ball x r` is at most `C` times that over `closedBall x r`. The open-ball statement for averages is
-reduced to the closed-ball one by exhaustion: the averages over the closed balls `closedBall x s`
-tend to the average over the open ball `ball x r` as `s → r⁻`
-(`MeasureTheory.tendsto_setLAverage_closedBall_nhdsLT` in
-`TauCeti.MeasureTheory.Measure.InterBall`).
+The open-ball mean oscillation is reduced to the closed-ball one by doubling: for small $`r`,
+$`\mu(\operatorname{closedBall}(x, r)) \le C(\mu, \operatorname{closedBall}(x, r / 2)) \le C(\mu, \operatorname{ball}(x, r))`,
+so the mean oscillation over $`\operatorname{ball}(x, r)` is at most $`C` times that over
+$`\operatorname{closedBall}(x, r)`. The open-ball statement for averages is reduced to the
+closed-ball one by exhaustion: the averages over the closed balls $`\operatorname{closedBall}(x, s)`
+tend to the average over the open ball $`\operatorname{ball}(x, r)` as $`s \to r^-`
+({name}`MeasureTheory.tendsto_setLAverage_closedBall_nhdsLT` in
+{module}`TauCeti.MeasureTheory.Measure.InterBall`).
 -/
 
 public section
@@ -43,25 +47,29 @@ variable {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace α] (μ : Measur
   [IsUnifLocDoublingMeasure μ] [SecondCountableTopology α] [BorelSpace α]
   [IsLocallyFiniteMeasure μ] [NormedAddCommGroup E]
 
-/-- For `0 ≤ K`, the closed balls `closedBall x r` centred at `x` tend to `x` along the Vitali
-family `vitaliFamily μ K` as `r → 0⁺`. -/
+/-- For $`0 \le K`, the closed balls $`\operatorname{closedBall}(x, r)` centred at {lean}`x` tend to
+{lean}`x` along the Vitali family {lean}`vitaliFamily μ K` as $`r \to 0^+`. -/
 theorem tendsto_closedBall_self_filterAt {K : ℝ} (hK : 0 ≤ K) (x : α) :
     Tendsto (closedBall x) (𝓝[>] 0) ((vitaliFamily μ K).filterAt x) :=
   tendsto_closedBall_filterAt μ (fun _ => x) id tendsto_id
     (eventually_mem_nhdsWithin.mono fun _ hr => mem_closedBall_self (mul_nonneg hK (le_of_lt hr)))
 
 
-/-- **Lebesgue differentiation theorem along concentric closed balls.** For a uniformly locally
-doubling measure, almost every point `x` is a Lebesgue point of a locally integrable function `f`:
-the mean oscillation `⨍_{closedBall x r} ‖f - f x‖` tends to zero as `r → 0⁺`. -/
+/-- *Lebesgue differentiation theorem along concentric closed balls.* For a uniformly locally
+doubling measure, almost every point $`x` is a Lebesgue point of a locally integrable function
+{lean}`f`: the mean oscillation
+$`\frac{1}{\mu(\operatorname{closedBall}(x, r))} \int_{\operatorname{closedBall}(x, r)} \|f - f(x)\|`
+tends to zero as $`r \to 0^+`. -/
 theorem ae_tendsto_average_closedBall_norm_sub {f : α → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun r => ⨍ y in closedBall x r, ‖f y - f x‖ ∂μ) (𝓝[>] 0) (𝓝 0) := by
   filter_upwards [(vitaliFamily μ 1).ae_tendsto_average_norm_sub hf] with x hx
   exact hx.comp (tendsto_closedBall_self_filterAt μ zero_le_one x)
 
-/-- **Lebesgue differentiation theorem along concentric open balls.** For a uniformly locally
-doubling measure, almost every point `x` is a Lebesgue point of a locally integrable function `f`
-for open balls: the mean oscillation `⨍_{ball x r} ‖f - f x‖` tends to zero as `r → 0⁺`. -/
+/-- *Lebesgue differentiation theorem along concentric open balls.* For a uniformly locally doubling
+measure, almost every point $`x` is a Lebesgue point of a locally integrable function {lean}`f` for
+open balls: the mean oscillation
+$`\frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} \|f - f(x)\|` tends to
+zero as $`r \to 0^+`. -/
 theorem ae_tendsto_average_ball_norm_sub {f : α → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun r => ⨍ y in ball x r, ‖f y - f x‖ ∂μ) (𝓝[>] 0) (𝓝 0) := by
   filter_upwards [ae_tendsto_average_closedBall_norm_sub μ hf] with x hx
@@ -98,10 +106,12 @@ theorem ae_tendsto_average_ball_norm_sub {f : α → E} (hf : LocallyIntegrable 
     _ ≤ C * ⨍ y in closedBall x r, ‖f y - f x‖ ∂μ :=
         mul_le_mul_of_nonneg_right hratio (average_nonneg fun _ => norm_nonneg _)
 
-/-- **Lebesgue differentiation theorem along concentric closed balls, for `ℝ≥0∞`-valued
-functions.** For a uniformly locally doubling measure and an a.e. measurable `f` whose integral
-is finite near every point (that is, `μ.withDensity f` is locally finite), the averages
-`⨍_{closedBall x r} f` tend to `f x` as `r → 0⁺` for almost every `x`. -/
+/-- *Lebesgue differentiation theorem along concentric closed balls, for
+$`\mathbb{R}\ge0\infty`-valued functions.* For a uniformly locally doubling measure and an a.e.
+measurable {lean}`f` whose integral is finite near every point (that is, {lean}`μ.withDensity f` is
+locally finite), the averages
+$`\frac{1}{\mu(\operatorname{closedBall}(x, r))} \int_{\operatorname{closedBall}(x, r)} f` tend to
+$`f(x)` as $`r \to 0^+` for almost every $`x`. -/
 theorem ae_tendsto_setLAverage_closedBall {f : α → ℝ≥0∞} (hf : AEMeasurable f μ)
     [IsLocallyFiniteMeasure (μ.withDensity f)] :
     ∀ᵐ x ∂μ, Tendsto (fun r => ⨍⁻ y in closedBall x r, f y ∂μ) (𝓝[>] 0) (𝓝 (f x)) := by
@@ -111,19 +121,25 @@ theorem ae_tendsto_setLAverage_closedBall {f : α → ℝ≥0∞} (hf : AEMeasur
   refine (hx.comp (tendsto_closedBall_self_filterAt μ zero_le_one x)).congr fun r => ?_
   rw [Function.comp_apply, setLAverage_eq, withDensity_apply _ measurableSet_closedBall]
 
-/-- **Lebesgue differentiation theorem along concentric closed balls, in `ℝ≥0∞` form.** For a
-uniformly locally doubling measure and a locally integrable `f`, for almost every `x` the ratio
-`(∫_{closedBall x r} ‖f - f x‖) / μ (closedBall x r)` tends to zero as `r → 0⁺`. -/
+/-- *Lebesgue differentiation theorem along concentric closed balls, in $`\mathbb{R}\ge0\infty`
+form.* For a uniformly locally doubling measure and a locally integrable {lean}`f`, for almost every
+$`x` the ratio
+$`\left(\int_{\operatorname{closedBall}(x, r)} \|f - f(x)\|\right) / \mu(\operatorname{closedBall}(x, r))`
+tends to zero as $`r \to 0^+`.
+-/
 theorem ae_tendsto_lintegral_closedBall_eNorm_sub_div {f : α → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun r => (∫⁻ y in closedBall x r, ‖f y - f x‖ₑ ∂μ) / μ (closedBall x r))
       (𝓝[>] 0) (𝓝 0) := by
   filter_upwards [(vitaliFamily μ 1).ae_tendsto_lintegral_eNorm_sub_div hf] with x hx
   exact hx.comp (tendsto_closedBall_self_filterAt μ zero_le_one x)
 
-/-- **Lebesgue differentiation theorem along concentric open balls, for `ℝ≥0∞`-valued
-functions.** For a uniformly locally doubling measure and an a.e. measurable `f` whose integral
-is finite near every point (that is, `μ.withDensity f` is locally finite), the averages
-`⨍_{ball x r} f` tend to `f x` as `r → 0⁺` for almost every `x`. -/
+/-- *Lebesgue differentiation theorem along concentric open balls, for
+$`\mathbb{R}\ge0\infty`-valued functions.* For a uniformly locally doubling measure and an a.e.
+measurable {lean}`f` whose integral is finite near every point (that is, {lean}`μ.withDensity f` is
+locally finite), the averages
+$`\frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} f` tend to $`f(x)` as
+$`r \to 0^+` for almost every $`x`.
+-/
 theorem ae_tendsto_setLAverage_ball {f : α → ℝ≥0∞} (hf : AEMeasurable f μ)
     [IsLocallyFiniteMeasure (μ.withDensity f)] :
     ∀ᵐ x ∂μ, Tendsto (fun r => ⨍⁻ y in ball x r, f y ∂μ) (𝓝[>] 0) (𝓝 (f x)) := by

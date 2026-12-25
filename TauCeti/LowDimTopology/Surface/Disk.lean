@@ -8,24 +8,28 @@ module
 public import TauCeti.AlgebraicTopology.Disk
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Interior
 public import TauCeti.LowDimTopology.Surface.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed disk as a surface
 
-The closed unit disk `D = closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1`, a manifold with boundary
-modelled on the half-plane (`TauCeti.instChartedSpaceClosedBallEuclideanSpace`), is a compact
-connected surface. Its interior is homeomorphic to the open unit disk
-(`TauCeti.closedBallInteriorHomeomorph`), which is contractible, so it is orientable. This file
-records the disk with a chosen orientation and no punctures
-(`TauCeti.PuncturedSurface.closedDisk`), and the disk punctured at its centre
-(`TauCeti.PuncturedSurface.puncturedDisk`), as surfaces in the sense of
-`TauCeti.PuncturedSurface`.
+The closed unit disk $`D =` {lean}`Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1`, a manifold
+with boundary modelled on the half-plane ({name}`TauCeti.instChartedSpaceClosedBallEuclideanSpace`),
+is a compact connected surface. Its interior is homeomorphic to the open unit disk
+({name}`TauCeti.closedBallInteriorHomeomorph`), which is contractible, so it is orientable. This
+file records the disk with a chosen orientation and no punctures
+({forward}`TauCeti.PuncturedSurface.closedDisk`), and the disk punctured at its centre
+({forward}`TauCeti.PuncturedSurface.puncturedDisk`), as surfaces in the sense of
+{name}`TauCeti.PuncturedSurface`.
 
 ## Main definitions
 
-* `TauCeti.closedDiskOrientation`: an orientation of the closed unit disk.
-* `TauCeti.PuncturedSurface.closedDisk`: the closed unit disk as a surface without punctures.
-* `TauCeti.PuncturedSurface.puncturedDisk`: the closed unit disk punctured at its centre.
+* {forward}`TauCeti.closedDiskOrientation`: an orientation of the closed unit disk.
+* {forward}`TauCeti.PuncturedSurface.closedDisk`: the closed unit disk as a surface without
+  punctures.
+* {forward}`TauCeti.PuncturedSurface.puncturedDisk`: the closed unit disk punctured at its centre.
 -/
 
 public section
@@ -57,7 +61,7 @@ def closedDiskOrientation :
 
 namespace PuncturedSurface
 
-/-- **The closed unit disk** as a surface without punctures. -/
+/-- *The closed unit disk* as a surface without punctures. -/
 def closedDisk : PuncturedSurface 𝕔𝔻 where
   isCompactConnectedSurface := isCompactConnectedSurface_closedDisk
   orientation := closedDiskOrientation
@@ -77,7 +81,7 @@ theorem numPunctures_closedDisk : closedDisk.numPunctures = 0 := by
   rw [PuncturedSurface.numPunctures_def, punctures_closedDisk]
   exact Finset.card_empty
 
-/-- **The closed unit disk punctured at its centre** `TauCeti.diskCenter`. -/
+/-- *The closed unit disk punctured at its centre* {name}`TauCeti.diskCenter`. -/
 def puncturedDisk : PuncturedSurface 𝕔𝔻 where
   isCompactConnectedSurface := isCompactConnectedSurface_closedDisk
   orientation := closedDiskOrientation

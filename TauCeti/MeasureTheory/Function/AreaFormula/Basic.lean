@@ -11,63 +11,73 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area formula for injective maps with injective derivative
 
-Let `U` and `V` be finite-dimensional real inner product spaces, `m = dim U`, and let `f : U → V`
-be injective on a measurable set `s`, differentiable at every point of `s` with injective
-derivative. This file proves the **area formula**
+Let $`U` and $`V` be finite-dimensional real inner product spaces, $`m = \dim U`, and let
+$`f : U \to V` be injective on a measurable set $`s`, differentiable at every point of $`s` with
+injective derivative. This file proves the *area formula*
 
-`∫⁻ x in s, J f x = μHE[m] (f '' s)`,
+$`\int^{-}_{x \in s} J(f, x) = \mu\mathrm{HE}[m](f '' s)`,
 
-where `J f x = (fderiv ℝ f x).normDet` is the `m`-dimensional Jacobian (`LinearMap.normDet`) and
-`μHE[m]` is the `m`-dimensional Euclidean Hausdorff measure on `V`, normalized to agree with
-Lebesgue measure on `m`-dimensional subspaces. For `V = U`, where `normDet` is `|det|` and
-`μHE[m]` is the volume, this is the case of Mathlib's change of variables formula
-`MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image` with invertible derivative; for
-`dim V > m` it measures `m`-dimensional surfaces in `V`, such as the graph `y ↦ (y, γ y)` of a
-differentiable function, whose derivative is always injective.
+where $`J(f, x) = \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))` is the
+$`m`-dimensional Jacobian ({name}`LinearMap.normDet`) and $`\mu\mathrm{HE}[m]` is the
+$`m`-dimensional Euclidean Hausdorff measure on $`V`, normalized to agree with Lebesgue measure on
+$`m`-dimensional subspaces. For $`V = U`, where {name (full := LinearMap.normDet)}`normDet` is
+$`|\det|` and $`\mu\mathrm{HE}[m]` is the volume, this is the case of Mathlib's change of variables
+formula {name}`MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image` with invertible derivative;
+for $`\dim V > m` it measures $`m`-dimensional surfaces in $`V`, such as the graph
+$`y \mapsto (y, \gamma y)` of a differentiable function, whose derivative is always injective.
 
-Differentiability is required at the points of `s`, not merely within `s`, so that the Jacobian is
-the measurable function `x ↦ (fderiv ℝ f x).normDet`. For a Lipschitz map, Rademacher's theorem
-provides this at almost every point.
+Differentiability is required at the points of $`s`, not merely within $`s`, so that the Jacobian is
+the measurable function
+$`x \mapsto \operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))`. For a Lipschitz map,
+Rademacher's theorem provides this at almost every point.
 
 ## The argument
 
-The linear case is Mathlib's `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`:
-`μHE[m] (A '' s) = J A · vol s`. If `f` is approximated on `s` by an injective linear map `A` up to
-`δ`, in the sense of `ApproximatesLinearOn`, and `‖x‖ ≤ K ‖A x‖`, then `f ∘ A⁻¹` is
-`(1 + δ K)`-Lipschitz on `A '' s` and `A ∘ f⁻¹` is `(1 - δ K)⁻¹`-Lipschitz on `f '' s`. Since a
-`L`-Lipschitz map increases `μHE[m]` by at most `Lᵐ`, the image measure `μHE[m] (f '' s)` lies
-between `(1 - δ K)ᵐ J A vol s` and `(1 + δ K)ᵐ J A vol s`
-(`ApproximatesLinearOn.euclideanHausdorffMeasure_image_le`,
-`ApproximatesLinearOn.ofReal_normDet_mul_volume_le`).
+The linear case is Mathlib's
+{name}`LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`:
+$`\mu\mathrm{HE}[m](A '' s) = J(A) \cdot \operatorname{vol}(s)`. If $`f` is approximated on $`s` by
+an injective linear map $`A` up to $`\delta`, in the sense of {name}`ApproximatesLinearOn`, and
+$`\|x\| \le K \|A x\|`, then $`f \circ A^{-1}` is $`(1 + \delta K)`-Lipschitz on $`A '' s` and
+$`A \circ f^{-1}` is $`(1 - \delta K)^{-1}`-Lipschitz on $`f '' s`. Since a $`L`-Lipschitz map
+increases $`\mu\mathrm{HE}[m]` by at most $`L^m`, the image measure $`\mu\mathrm{HE}[m](f '' s)`
+lies between $`(1 - \delta K)^m J A \operatorname{vol} s` and
+$`(1 + \delta K)^m J A \operatorname{vol} s`
+({forward}`ApproximatesLinearOn.euclideanHausdorffMeasure_image_le`,
+{forward}`ApproximatesLinearOn.ofReal_normDet_mul_volume_le`).
 
-To globalize, fix `τ > 1`. The injective linear maps form an open set, on which `J` is continuous
-and positive (`ContinuousLinearMap.continuous_normDet`); cover it by countably many balls on each
-of which `J` varies by a factor at most `τ` and the antilipschitz constant is uniform. Splitting
-`s` according to which ball contains `fderiv ℝ f x`, and then by Mathlib's partition
-`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`, gives countably many disjoint
-measurable pieces on which both the integral and the image measure are within a factor `τ³` of
-`J A vol`. The images of the pieces are disjoint and measurable (Lusin–Souslin), so summing gives
-the two inequalities up to `τ³`, and `τ → 1` gives the formula.
+To globalize, fix $`\tau > 1`. The injective linear maps form an open set, on which $`J` is
+continuous and positive ({name}`ContinuousLinearMap.continuous_normDet`); cover it by countably many
+balls on each of which $`J` varies by a factor at most $`\tau` and the antilipschitz constant is
+uniform. Splitting $`s` according to which ball contains $`\operatorname{fderiv}(\mathbb{R}, f, x)`,
+and then by Mathlib's partition {name}`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`,
+gives countably many disjoint measurable pieces on which both the integral and the image measure are
+within a factor $`\tau^3` of $`J(A) \operatorname{vol}`. The images of the pieces are disjoint and
+measurable (Lusin–Souslin), so summing gives the two inequalities up to $`\tau^3`, and $`\tau \to 1`
+gives the formula.
 
 ## Main declarations
 
-* `ApproximatesLinearOn.euclideanHausdorffMeasure_image_le`,
-  `ApproximatesLinearOn.ofReal_normDet_mul_volume_le`: the area formula up to a controlled factor
-  for a map approximated by an injective linear map.
-* `MeasureTheory.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`: the area formula.
-* `MeasureTheory.euclideanHausdorffMeasure_image_le_lintegral_normDet`: the resulting upper bound
-  for the image of a map that factors through a `1`-Lipschitz map.
+* {forward}`ApproximatesLinearOn.euclideanHausdorffMeasure_image_le`,
+  {forward}`ApproximatesLinearOn.ofReal_normDet_mul_volume_le`: the area formula up to a controlled
+  factor for a map approximated by an injective linear map.
+* {forward}`MeasureTheory.lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image`: the area
+  formula.
+* {forward}`MeasureTheory.euclideanHausdorffMeasure_image_le_lintegral_normDet`: the resulting upper
+  bound for the image of a map that factors through a $`1`-Lipschitz map.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   Section 3.3 (the area formula), whose proof for injective maps with positive Jacobian this
   follows.
-* H. Federer, *Geometric Measure Theory*, 3.2.3.
+* H. Federer, _Geometric Measure Theory_, 3.2.3.
 -/
 
 public section
@@ -83,9 +93,10 @@ variable {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteD
 variable [MeasurableSpace U] [BorelSpace U] [MeasurableSpace V] [BorelSpace V]
   {f : U → V} {A : U →L[ℝ] V} {s : Set U} {δ K : ℝ≥0}
 
-/-- **Upper area bound near a linear map.** If `f` is approximated on `s` up to `δ` by a linear map
-`A` with `‖x‖ ≤ K ‖A x‖`, then `μHE[m] (f '' s) ≤ (1 + δ K)ᵐ J A vol s`, where `m = dim U` and
-`J A = A.normDet`. -/
+/-- *Upper area bound near a linear map.* If {lean}`f` is approximated on {lean}`s` up to {lean}`δ`
+by a linear map {lean}`A` with $`\|x\| \le K \|A x\|`, then
+$`\mu\mathrm{HE}[m](f '' s) \le (1 + \delta K)^m J(A) \operatorname{vol}(s)`, where $`m = \dim U`
+and $`J(A) =` {lean}`A.normDet`. -/
 theorem ApproximatesLinearOn.euclideanHausdorffMeasure_image_le
     (hf : ApproximatesLinearOn f A s δ) (hA : AntilipschitzWith K A) :
     μHE[finrank ℝ U] (f '' s) ≤
@@ -110,9 +121,10 @@ theorem ApproximatesLinearOn.euclideanHausdorffMeasure_image_le
     ← (A : U →ₗ[ℝ] V).euclideanHausdorffMeasure_image_eq_normDet_mul_volume]
   exact hlip.euclideanHausdorffMeasure_image_le _
 
-/-- **Lower area bound near a linear map.** If `f` is approximated on `s` up to `δ` by a linear map
-`A` with `‖x‖ ≤ K ‖A x‖` and `δ K < 1`, then `J A vol s ≤ (1 - δ K)⁻ᵐ μHE[m] (f '' s)`, where
-`m = dim U` and `J A = A.normDet`. -/
+/-- *Lower area bound near a linear map.* If {lean}`f` is approximated on {lean}`s` up to {lean}`δ`
+by a linear map {lean}`A` with $`\|x\| \le K \|A x\|` and $`\delta K < 1`, then
+$`J(A) \operatorname{vol}(s) \le (1 - \delta K)^{-m} \mu\mathrm{HE}[m](f '' s)`, where $`m = \dim U`
+and $`J(A) =` {lean}`A.normDet`. -/
 theorem ApproximatesLinearOn.ofReal_normDet_mul_volume_le
     (hf : ApproximatesLinearOn f A s δ) (hA : AntilipschitzWith K A) (hδ : δ * K < 1) :
     ENNReal.ofReal A.normDet * volume s ≤
@@ -157,10 +169,10 @@ theorem ApproximatesLinearOn.ofReal_normDet_mul_volume_le
 
 namespace MeasureTheory
 
-/-- The area formula on one piece, up to factors: if `f` is approximated on `Q` by `A` with a
-precision `δ` for which `(1 + δ K)ᵐ` and `(1 - δ K)⁻ᵐ` are at most `τ`, and `j` agrees with `J A` on
-`Q` up to the factor `σ`, then `∫⁻ x in Q, j x` and `μHE[m] (f '' Q)` agree up to the factor
-`τ σ`. -/
+/-- The area formula on one piece, up to factors: if {lean}`f` is approximated on {lean}`Q` by
+{lean}`A` with a precision {lean}`δ` for which $`(1 + \delta K)^m` and $`(1 - \delta K)^{-m}` are at
+most {lean}`τ`, and {lean}`j` agrees with $`J(A)` on {lean}`Q` up to the factor {lean}`σ`, then
+{lean}`∫⁻ x in Q, j x` and $`\mu\mathrm{HE}[m](f '' Q)` agree up to the factor $`\tau \sigma`. -/
 private theorem euclideanHausdorffMeasure_image_le_and_lintegral_le {Q : Set U}
     (hQ : MeasurableSet Q) {j : U → ℝ≥0∞} {τ σ : ℝ} (hσ : 0 ≤ σ)
     (hf : ApproximatesLinearOn f A Q δ) (hA : AntilipschitzWith K A) (hδK : δ * K < 1)
@@ -200,10 +212,11 @@ private theorem euclideanHausdorffMeasure_image_le_and_lintegral_le {Q : Set U}
 variable [FiniteDimensional ℝ V]
 
 omit [MeasurableSpace U] [BorelSpace U] [MeasurableSpace V] [BorelSpace V] in
-/-- A nonempty set `W` of injective linear maps is covered by countably many balls
-`ball (B k) (ρ k)` on each of which the antilipschitz constant `K k` is uniform and the Jacobian
-varies by a factor at most `τ`, together with approximation precisions `δ k` for which the factors
-`(1 + δ k K k)ᵐ` and `(1 - δ k K k)⁻ᵐ` of the linear area bounds are at most `τ`. -/
+/-- A nonempty set {lean}`W` of injective linear maps is covered by countably many balls
+$`\operatorname{ball}(B(k), \rho(k))` on each of which the antilipschitz constant $`K(k)` is uniform
+and the Jacobian varies by a factor at most {lean}`τ`, together with approximation precisions
+$`\delta k` for which the factors $`(1 + \delta k K k)^m` and $`(1 - \delta k K k)^{-m}` of the
+linear area bounds are at most {lean}`τ`. -/
 private theorem exists_seq_ball_cover {W : Set (U →L[ℝ] V)} (hW : W.Nonempty)
     (hWinj : ∀ C ∈ W, Injective C) {τ : ℝ} (hτ : 1 < τ) :
     ∃ (B : ℕ → U →L[ℝ] V) (ρ : ℕ → ℝ) (K δ : ℕ → ℝ≥0),
@@ -261,9 +274,9 @@ private theorem exists_seq_ball_cover {W : Set (U →L[ℝ] V)} (hW : W.Nonempty
   obtain ⟨_, ⟨k, rfl⟩, hk⟩ := hcover C hC
   exact ⟨k, hk⟩
 
-/-- A measurable set `s` on which `f` is differentiable with injective derivative splits into
-countably many disjoint measurable pieces, on each of which the area formula holds up to the factor
-`τ³`. -/
+/-- A measurable set {lean}`s` on which {lean}`f` is differentiable with injective derivative splits
+into countably many disjoint measurable pieces, on each of which the area formula holds up to the
+factor $`\tau^3`. -/
 private theorem exists_partition_le_and_le (hs : MeasurableSet s)
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (hinj : ∀ x ∈ s, Injective (fderiv ℝ f x))
     (hsne : s.Nonempty) {τ : ℝ} (hτ : 1 < τ) :
@@ -325,8 +338,8 @@ private theorem exists_partition_le_and_le (hs : MeasurableSet s)
         _ ≤ τ * (τ * (A k n).normDet) := by gcongr
         _ = τ ^ 2 * (A k n).normDet := by ring
 
-/-- The area formula up to the factor `τ³`, for every `τ > 1`: sum the estimates on the pieces of
-`exists_partition_le_and_le`, whose images are disjoint and measurable. -/
+/-- The area formula up to the factor $`\tau^3`, for every $`\tau > 1`: sum the estimates on the
+pieces of {name}`exists_partition_le_and_le`, whose images are disjoint and measurable. -/
 private theorem euclideanHausdorffMeasure_image_le_and_lintegral_le_of_one_lt
     (hs : MeasurableSet s) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hinj : ∀ x ∈ s, Injective (fderiv ℝ f x)) (hf : InjOn f s) {τ : ℝ} (hτ : 1 < τ) :
@@ -350,11 +363,12 @@ private theorem euclideanHausdorffMeasure_image_le_and_lintegral_le_of_one_lt
     ← ENNReal.tsum_mul_left, ← ENNReal.tsum_mul_left]
   exact ⟨tsum_le_tsum fun p => (hpiece p).1, tsum_le_tsum fun p => (hpiece p).2⟩
 
-/-- **The area formula** for injective maps with injective derivative. Let `U` and `V` be
-finite-dimensional real inner product spaces and let `f : U → V` be injective on a measurable set
-`s`, differentiable at every point of `s` with injective derivative. Then the integral over `s`
-of the `dim U`-dimensional Jacobian `(fderiv ℝ f x).normDet` is the `dim U`-dimensional Euclidean
-Hausdorff measure of `f '' s`. -/
+/-- *The area formula* for injective maps with injective derivative. Let {lean}`U` and {lean}`V` be
+finite-dimensional real inner product spaces and let $`f : U \to V` be injective on a measurable set
+{lean}`s`, differentiable at every point of {lean}`s` with injective derivative. Then the integral
+over {lean}`s` of the $`\dim U`-dimensional Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, f, x))` is the $`\dim U`-dimensional
+Euclidean Hausdorff measure of $`f '' s`. -/
 theorem lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image (hs : MeasurableSet s)
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (hinj : ∀ x ∈ s, Injective (fderiv ℝ f x))
     (hf : InjOn f s) :
@@ -375,10 +389,12 @@ theorem lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image (hs : Measur
     (hlim fun _ hτ =>
       (euclideanHausdorffMeasure_image_le_and_lintegral_le_of_one_lt hs hd hinj hf hτ).1)
 
-/-- **Area bound through a `1`-Lipschitz factorization.** If `h` factors on a measurable set `s`
-as `p ∘ g`, where `p` is `1`-Lipschitz on `g '' s` and `g` is injective on `s` with injective
-derivatives `g' x`, then `μHE[m] (h '' s) ≤ ∫⁻ x in s, J (g' x)`, where `m = dim U` and
-`J = normDet`. The target of `h` is an arbitrary extended metric space. -/
+/-- *Area bound through a $`1`-Lipschitz factorization.* If {lean}`h` factors on a measurable set
+{lean}`s` as $`p \circ g`, where {lean}`p` is $`1`-Lipschitz on $`g '' s` and {lean}`g` is injective
+on {lean}`s` with injective derivatives $`g'(x)`, then
+$`\mu\mathrm{HE}[m](h '' s) \le \int^{-}_{x \in s} J(g'(x))`, where $`m = \dim U` and $`J =`
+{name (full := LinearMap.normDet)}`normDet`. The target of {lean}`h` is an arbitrary extended metric
+space. -/
 theorem euclideanHausdorffMeasure_image_le_lintegral_normDet {X : Type*} [EMetricSpace X]
     [MeasurableSpace X] [BorelSpace X] {h : U → X} {g : U → V} {g' : U → U →L[ℝ] V}
     {p : V → X} (hs : MeasurableSet s) (hp : LipschitzOnWith 1 p (g '' s))

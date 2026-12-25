@@ -10,6 +10,9 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Sets.Opens
 public import TauCeti.MeasureTheory.Measure.OpenPos
 public import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing functions from local pieces
@@ -17,7 +20,7 @@ public import TauCeti.Topology.MetricSpace.Holder
 Functions prescribed on a sequence of measurable sets, which agree almost everywhere on the
 pairwise intersections, come from a single function. This is the step which glues local limits,
 obtained on each member of a compact exhaustion, into one function, as in the diagonal argument
-for sequential compactness in `Lᵖ_loc`.
+for sequential compactness in $`L^p_{\mathrm{loc}}`.
 
 When the functions need not agree on overlaps, one can still choose between them measurably: a
 countable family of measurable functions, each with a measurable set, has a measurable selector on
@@ -25,39 +28,41 @@ the union of the sets, whose value at each point is that of a function whose set
 
 In a second-countable space, a property holding almost everywhere on each member of an open cover
 of a set holds almost everywhere on that set, even if the cover is uncountable: Mathlib's
-`TopologicalSpace.isOpen_iUnion_countable` extracts a countable subcover. Likewise, continuous
+{name}`TopologicalSpace.isOpen_iUnion_countable` extracts a countable subcover. Likewise, continuous
 local representatives of one function on the neighbourhoods of a Lindelöf set agree on overlaps and
 glue to one representative on the set.
 
-Pieces that are continuous up to the boundary are determined by their almost-everywhere values:
-for a measure charging every nonempty open set, two functions continuous on `closure U ∩ V`, for
-open `U` and `V`, which agree almost everywhere on `U ∩ V` agree on `closure U ∩ V`
-(`IsOpen.eqOn_closure_inter_of_ae_eq`). Consequently bounded Hölder functions on the balls of a
-cover of a compact closure `closure U`, each agreeing almost everywhere on `U` with one function
-`F`, glue along a finite subcover to a single bounded Hölder function on `closure U`. Its constant
-depends only on `U`, the radii and weights of the cover and the exponent, so it is uniform over all
-such families of pieces. This is the step that assembles local regularity estimates, in the
-interior and up to the boundary, into global ones.
+Pieces that are continuous up to the boundary are determined by their almost-everywhere values: for
+a measure charging every nonempty open set, two functions continuous on
+$`\operatorname{closure}(U) \cap V`, for open $`U` and $`V`, which agree almost everywhere on
+$`U \cap V` agree on $`\operatorname{closure}(U) \cap V`
+({name}`IsOpen.eqOn_closure_inter_of_ae_eq`). Consequently bounded Hölder functions on the balls of
+a cover of a compact closure $`\operatorname{closure}(U)`, each agreeing almost everywhere on $`U`
+with one function $`F`, glue along a finite subcover to a single bounded Hölder function on
+$`\operatorname{closure}(U)`. Its constant depends only on $`U`, the radii and weights of the cover
+and the exponent, so it is uniform over all such families of pieces. This is the step that assembles
+local regularity estimates, in the interior and up to the boundary, into global ones.
 
 ## Main results
 
-* `TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`: functions on a sequence of
-  measurable sets which agree almost everywhere on the pairwise intersections glue to a single
+* {forward}`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`: functions on a sequence
+  of measurable sets which agree almost everywhere on the pairwise intersections glue to a single
   function. The functions may be dependent, such as sections of a bundle.
-* `TauCeti.exists_measurable_eq_of_mem_iUnion`: a countable family of measurable functions on
-  measurable sets has a measurable selector on the union of the sets, with no compatibility required
-  on overlaps.
-* `TauCeti.exists_ae_eq_restrict_iSup_of_local`: fields characterized by a local property on
-  the members of an open cover glue to one field on the union.
-* `TauCeti.ae_restrict_of_subset_iUnion_isOpen`: almost-everywhere statements on the members of an
-  open cover hold almost everywhere on the covered set.
-* `IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn`: continuous local
+* {forward}`TauCeti.exists_measurable_eq_of_mem_iUnion`: a countable family of measurable functions
+  on measurable sets has a measurable selector on the union of the sets, with no compatibility
+  required on overlaps.
+* {forward}`TauCeti.exists_ae_eq_restrict_iSup_of_local`: fields characterized by a local property
+  on the members of an open cover glue to one field on the union.
+* {forward}`TauCeti.ae_restrict_of_subset_iUnion_isOpen`: almost-everywhere statements on the
+  members of an open cover hold almost everywhere on the covered set.
+* {forward}`IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn`: continuous local
   representatives of a function near the points of a Lindelöf set glue to a single representative
   agreeing with each of them on its domain within the set.
-* `IsOpen.exists_holderOnWith_closure_of_forall_ae_eq`: Hölder functions on the balls of a cover
-  of a compact closure `closure U`, each agreeing almost everywhere on `U` with one function `F`,
-  glue to a single Hölder function on `closure U`, with a constant uniform over all such pieces.
-  This is how local regularity estimates up to the boundary assemble into a global one.
+* {forward}`IsOpen.exists_holderOnWith_closure_of_forall_ae_eq`: Hölder functions on the balls of a
+  cover of a compact closure $`\operatorname{closure}(U)`, each agreeing almost everywhere on $`U`
+  with one function $`F`, glue to a single Hölder function on $`\operatorname{closure}(U)`, with a
+  constant uniform over all such pieces. This is how local regularity estimates up to the boundary
+  assemble into a global one.
 -/
 
 public section
@@ -91,10 +96,10 @@ theorem exists_measurable_eq_of_mem_iUnion {α β ι : Type*} [MeasurableSpace �
     (fun n ↦ (hS (s n)).union (MeasurableSet.iUnion hS).compl) hw, ?_⟩
   exact fun x hx ↦ ⟨s (Nat.find (hw x)), (Nat.find_spec (hw x)).resolve_right (fun h ↦ h hx), rfl⟩
 
-/-- **Gluing along a sequence of sets.** If `L` is a sequence of measurable sets and the functions
-`a m` are compatible, in the sense that `a k = a m` almost everywhere on `L k ∩ L m`, then a single
-function agrees almost everywhere on each `L m` with `a m`. The functions may be dependent, such as
-sections of a bundle. -/
+/-- *Gluing along a sequence of sets.* If {lean}`L` is a sequence of measurable sets and the
+functions $`a(m)` are compatible, in the sense that $`a(k) = a(m)` almost everywhere on
+$`L k \cap L m`, then a single function agrees almost everywhere on each $`L(m)` with $`a(m)`. The
+functions may be dependent, such as sections of a bundle. -/
 theorem exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter {Y : X → Type*} {L : ℕ → Set X}
     (hL : ∀ m, MeasurableSet (L m)) {a : ℕ → ∀ x, Y x}
     (ha : ∀ k m, ∀ᵐ x ∂μ.restrict (L k ∩ L m), a k x = a m x) :
@@ -111,12 +116,12 @@ theorem exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter {Y : X → Type*} {
   rw [dite_eq_left h]
   exact hy _ (Nat.find_spec h)
 
-/-- **Gluing fields characterized locally on an open cover.** In a second-countable space, let
-`P Ω w` be a property of fields `w` on open sets `Ω` that restricts to smaller open sets,
-determines the field almost everywhere, respects changes on null sets, and satisfies the
-open-cover locality law for a fixed field. Then fields satisfying `P` on the members of an open
-cover glue to one field satisfying `P` on the union, agreeing almost everywhere with each of them.
-The cover may be uncountable or empty. -/
+/-- *Gluing fields characterized locally on an open cover.* In a second-countable space, let
+$`P \Omega w` be a property of fields {lean}`w` on open sets $`\Omega` that restricts to smaller
+open sets, determines the field almost everywhere, respects changes on null sets, and satisfies the
+open-cover locality law for a fixed field. Then fields satisfying {lean}`P` on the members of an
+open cover glue to one field satisfying {lean}`P` on the union, agreeing almost everywhere with each
+of them. The cover may be uncountable or empty. -/
 theorem exists_ae_eq_restrict_iSup_of_local [TopologicalSpace X] [SecondCountableTopology X]
     [OpensMeasurableSpace X] {G : Type*} [Zero G] (P : TopologicalSpace.Opens X → (X → G) → Prop)
     (mono : ∀ {Ω Ω' : TopologicalSpace.Opens X} {w : X → G}, P Ω w → Ω' ≤ Ω → P Ω' w)
@@ -150,9 +155,9 @@ theorem exists_ae_eq_restrict_iSup_of_local [TopologicalSpace X] [SecondCountabl
   obtain ⟨w', hw'⟩ := hex
   exact ⟨w', hw', fun i ↦ ae_eq (mono hw' (le_iSup V i)) (h i)⟩
 
-/-- **Almost everywhere along an open cover.** In a second-countable space, a property holding
-almost everywhere on each member of a family of open sets covering `s` holds almost everywhere on
-`s`. The family may be uncountable. -/
+/-- *Almost everywhere along an open cover.* In a second-countable space, a property holding almost
+everywhere on each member of a family of open sets covering {lean}`s` holds almost everywhere on
+{lean}`s`. The family may be uncountable. -/
 theorem ae_restrict_of_subset_iUnion_isOpen [TopologicalSpace X] [SecondCountableTopology X]
     {ι : Type*} {s : Set X} {t : ι → Set X} (ht : ∀ i, IsOpen (t i)) (hs : s ⊆ ⋃ i, t i)
     {P : X → Prop} (h : ∀ i, ∀ᵐ x ∂μ.restrict (t i), P x) : ∀ᵐ x ∂μ.restrict s, P x := by
@@ -161,10 +166,10 @@ theorem ae_restrict_of_subset_iUnion_isOpen [TopologicalSpace X] [SecondCountabl
   rw [← hT, Set.biUnion_eq_iUnion] at hs
   exact ae_mono (Measure.restrict_mono_set μ hs) ((ae_restrict_iUnion_iff _ _).2 fun i => h i)
 
-/-- **Continuous local representatives glue.** Let `μ` charge every nonempty open set, and let
-every point `x` of a Lindelöf set `s` have an open neighbourhood `U x` on which `f` agrees
-`μ`-almost everywhere with a function `g x` continuous on `U x`. Then a single function agrees
-with every `g x` on `U x ∩ s`, and with `f` almost everywhere. -/
+/-- *Continuous local representatives glue.* Let {lean}`μ` charge every nonempty open set, and let
+every point $`x` of a Lindelöf set {lean}`s` have an open neighbourhood $`U(x)` on which {lean}`f`
+agrees {lean}`μ`-almost everywhere with a function $`g(x)` continuous on $`U(x)`. Then a single
+function agrees with every $`g(x)` on $`U x \cap s`, and with {lean}`f` almost everywhere. -/
 theorem _root_.IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn
     [TopologicalSpace X] [μ.IsOpenPosMeasure] {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     {s : Set X} (hs : IsLindelof s) {f : X → Y} {U : X → Set X} {g : X → X → Y}
@@ -200,15 +205,17 @@ theorem _root_.IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn
   exact nonpos_iff_eq_zero.1
     ((Measure.le_restrict_apply _ _).trans (ae_iff.1 (hfg x (hts x hx))).le)
 
-/-- **Gluing Hölder pieces that agree almost everywhere.** Let `U` be open with compact closure in
-a pseudometric space with a measure charging every nonempty open set, and assign to each
-`x ∈ closure U` a radius `ρ x > 0` and a weight `κ x`. Then there is a constant `A`, depending only
-on `U`, `ρ`, `κ` and `β`, with the following property. Suppose that, for each `x ∈ closure U`, a
-function `g x` is `β`-Hölder with constant `κ x * B` and bounded by `κ x * B` on
-`B(x, ρ x) ∩ closure U`, and agrees almost everywhere on `U ∩ B(x, ρ x)` with one function `F`.
-Then the pieces agree with each other where their balls overlap, and glue to a function `h` on
-`closure U` which is `β`-Hölder with constant `A * B`, bounded by `A * B`, agrees with every piece
-on its ball and agrees with `F` almost everywhere on `U`. -/
+/-- *Gluing Hölder pieces that agree almost everywhere.* Let {lean}`U` be open with compact closure
+in a pseudometric space with a measure charging every nonempty open set, and assign to each
+$`x \in \operatorname{closure}(U)` a radius $`\rho x > 0` and a weight $`\kappa x`. Then there is a
+constant $`A`, depending only on {lean}`U`, {lean}`ρ`, {lean}`κ` and {lean}`β`, with the following
+property. Suppose that, for each $`x \in \operatorname{closure}(U)`, a function $`g(x)` is
+{lean}`β`-Hölder with constant $`\kappa(x) \cdot B` and bounded by $`\kappa(x) \cdot B` on
+$`B(x, \rho(x)) \cap \operatorname{closure}(U)`, and agrees almost everywhere on
+$`U \cap B(x, \rho x)` with one function $`F`. Then the pieces agree with each other where their
+balls overlap, and glue to a function $`h` on {lean}`closure U` which is {lean}`β`-Hölder with
+constant $`A \cdot B`, bounded by $`A \cdot B`, agrees with every piece on its ball and agrees with
+$`F` almost everywhere on {lean}`U`. -/
 theorem _root_.IsOpen.exists_holderOnWith_closure_of_forall_ae_eq [PseudoMetricSpace X]
     [OpensMeasurableSpace X] [μ.IsOpenPosMeasure] {Y : Type*} [NormedAddCommGroup Y] {U : Set X}
     (hU : IsOpen U) (hc : IsCompact (closure U)) {β : ℝ≥0} (hβ : 0 < β) {ρ : X → ℝ}

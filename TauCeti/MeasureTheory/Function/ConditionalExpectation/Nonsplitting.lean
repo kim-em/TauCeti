@@ -10,47 +10,55 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 import Mathlib.MeasureTheory.Measure.WithDensityFinite
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Completion
 import TauCeti.MeasureTheory.MeasurableSpace.EventuallyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsplitting sets of a σ-algebra extension
 
-Let `m ≤ m'` be σ-algebras on `Ω` and `μ` a measure. A set `F` is *nonsplitting* for the
-extension of `m` by `m'` (`TauCeti.IsNonsplitting m m' μ F`) if every `m'`-measurable subset of
-`F` agrees `μ`-almost everywhere with an `m`-measurable set: on `F` the finer σ-algebra carries no
-new information modulo null sets. Subsets and countable unions of measurable nonsplitting sets are
-nonsplitting, and when `μ.trim hm` is s-finite there is a largest `m`-measurable one up to null
-sets (`TauCeti.exists_isNonsplitting_maximal`): an `m`-measurable nonsplitting set `N` such that
-every `m`-measurable nonsplitting set lies in `N` up to a null set. Off `N`, every `m`-measurable
-set of positive measure contains an `m'`-measurable set that agrees almost everywhere with no
-`m`-measurable set (`TauCeti.exists_subset_forall_not_ae_eq_of_measure_diff_ne_zero`). This is the
-hypothesis of `TauCeti.MeasureTheory.exists_difference_on_split`, which builds bounded mean-zero
-functions on such a set.
+Let $`m \le m'` be σ-algebras on $`\Omega` and $`\mu` a measure. A set $`F` is _nonsplitting_ for
+the extension of $`m` by $`m'` ({forward_lean}`TauCeti.IsNonsplitting m m' μ F`) if every
+$`m'`-measurable subset of $`F` agrees $`\mu`-almost everywhere with an $`m`-measurable set: on $`F`
+the finer σ-algebra carries no new information modulo null sets. Subsets and countable unions of
+measurable nonsplitting sets are nonsplitting, and when the restriction
+{name}`MeasureTheory.Measure.trim` of $`\mu` to $`m` (along hm) is s-finite there is a largest
+$`m`-measurable one up to null sets ({forward}`TauCeti.exists_isNonsplitting_maximal`): an
+$`m`-measurable nonsplitting set $`N` such that every $`m`-measurable nonsplitting set lies in $`N`
+up to a null set. Off $`N`, every $`m`-measurable set of positive measure contains an
+$`m'`-measurable set that agrees almost everywhere with no $`m`-measurable set
+({forward}`TauCeti.exists_subset_forall_not_ae_eq_of_measure_diff_ne_zero`). This is the hypothesis
+of
+{name (scope := "TauCeti.MeasureTheory.Function.ConditionalExpectation.Splitting")}`TauCeti.MeasureTheory.exists_difference_on_split`,
+which builds bounded mean-zero functions on such a set.
 
-On a nonsplitting set, every `m'`-measurable function is almost everywhere equal to an
-`m`-measurable one (`TauCeti.IsNonsplitting.aestronglyMeasurable_indicator`). Hence conditioning
-onto `m` does not change it there: a relative conditional expectation `g` of an `m'`-measurable
-function `f` agrees with `f` almost everywhere on every `m`-measurable nonsplitting set
-(`TauCeti.IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting`).
+On a nonsplitting set, every $`m'`-measurable function is almost everywhere equal to an
+$`m`-measurable one ({forward}`TauCeti.IsNonsplitting.aestronglyMeasurable_indicator`). Hence
+conditioning onto $`m` does not change it there: a relative conditional expectation $`g` of an
+$`m'`-measurable function $`f` agrees with $`f` almost everywhere on every $`m`-measurable
+nonsplitting set ({forward}`TauCeti.IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting`).
 
-For a martingale and a filtration `ℱ`, take `m = ℱⱼ₋₁` and `m' = ℱⱼ`. The martingale difference
-`dfⱼ` vanishes almost everywhere on the maximal nonsplitting set `N`
-(`TauCeti.MartingaleOnCover.ae_eq_restrict_of_isNonsplitting`), so in a martingale transform
-the coefficient of `dfⱼ` may be set to zero on `N` without changing the transform. On the
-complement of `N`, the coefficient can be tested against the mean-zero functions of
-`exists_difference_on_split`.
+For a martingale and a filtration $`\mathcal{F}`, take $`m = \mathcal{F}_{j-1}` and
+$`m' = \mathcal{F}_j`. The martingale difference $`df_j` vanishes almost everywhere on the maximal
+nonsplitting set $`N`
+({name (scope := "TauCeti.Probability.Martingale.OnCover")}`TauCeti.MartingaleOnCover.ae_eq_restrict_of_isNonsplitting`),
+so in a martingale transform the coefficient of $`df_j` may be set to zero on $`N` without changing
+the transform. On the complement of $`N`, the coefficient can be tested against the mean-zero
+functions of
+{name (scope := "TauCeti.MeasureTheory.Function.ConditionalExpectation.Splitting") (full := TauCeti.MeasureTheory.exists_difference_on_split)}`exists_difference_on_split`.
 
 ## Main results
 
-* `TauCeti.IsNonsplitting`: the nonsplitting sets of an extension `m ≤ m'`.
-* `TauCeti.IsNonsplitting.iUnion`: countable unions of measurable nonsplitting sets are
+* {forward}`TauCeti.IsNonsplitting`: the nonsplitting sets of an extension $`m \le m'`.
+* {forward}`TauCeti.IsNonsplitting.iUnion`: countable unions of measurable nonsplitting sets are
   nonsplitting.
-* `TauCeti.exists_isNonsplitting_maximal`: the essential union of all nonsplitting sets.
-* `TauCeti.exists_subset_forall_not_ae_eq_of_measure_diff_ne_zero`: off the essential union, every
-  set of positive measure is split by `m'`.
-* `TauCeti.IsNonsplitting.aestronglyMeasurable_indicator`: `m'`-measurable functions are
-  `m`-measurable on a nonsplitting set, up to null sets.
-* `TauCeti.IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting`: relative conditional expectation
-  fixes `m'`-measurable functions on nonsplitting sets.
+* {forward}`TauCeti.exists_isNonsplitting_maximal`: the essential union of all nonsplitting sets.
+* {forward}`TauCeti.exists_subset_forall_not_ae_eq_of_measure_diff_ne_zero`: off the essential
+  union, every set of positive measure is split by $`m'`.
+* {forward}`TauCeti.IsNonsplitting.aestronglyMeasurable_indicator`: $`m'`-measurable functions are
+  $`m`-measurable on a nonsplitting set, up to null sets.
+* {forward}`TauCeti.IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting`: relative conditional
+  expectation fixes $`m'`-measurable functions on nonsplitting sets.
 
 ## References
 
@@ -67,8 +75,9 @@ namespace TauCeti
 
 variable {Ω : Type*} {m m' m₀ : MeasurableSpace Ω} {μ : Measure[m₀] Ω} {F G : Set Ω}
 
-/-- A set `F` is **nonsplitting** for the extension of a σ-algebra `m` by `m'` if every
-`m'`-measurable subset of `F` agrees `μ`-almost everywhere with an `m`-measurable set. -/
+/-- A set {lean}`F` is *nonsplitting* for the extension of a σ-algebra {lean}`m` by {lean}`m'` if
+every {lean}`m'`-measurable subset of {lean}`F` agrees {lean}`μ`-almost everywhere with an
+{lean}`m`-measurable set. -/
 def IsNonsplitting (m m' : MeasurableSpace Ω) (μ : Measure[m₀] Ω) (F : Set Ω) : Prop :=
   ∀ B ⊆ F, MeasurableSet[m'] B → EventuallyMeasurableSet m (ae μ) B
 
@@ -76,8 +85,8 @@ theorem isNonsplitting_def :
     IsNonsplitting m m' μ F ↔ ∀ B ⊆ F, MeasurableSet[m'] B → EventuallyMeasurableSet m (ae μ) B :=
   Iff.rfl
 
-/-- A set is split by `m'` if and only if it has an `m'`-measurable subset that agrees almost
-everywhere with no `m`-measurable set. -/
+/-- A set is split by {lean}`m'` if and only if it has an {lean}`m'`-measurable subset that agrees
+almost everywhere with no {lean}`m`-measurable set. -/
 theorem not_isNonsplitting_iff : ¬ IsNonsplitting m m' μ F ↔
     ∃ G ⊆ F, MeasurableSet[m'] G ∧ ∀ A, MeasurableSet[m] A → ¬ A =ᵐ[μ] G := by
   simp only [IsNonsplitting, eventuallyMeasurableSet_iff, not_forall, not_exists, not_and,
@@ -101,28 +110,29 @@ namespace IsNonsplitting
 theorem mono (h : IsNonsplitting m m' μ F) (hGF : G ⊆ F) : IsNonsplitting m m' μ G :=
   fun B hBG hB ↦ h B (hBG.trans hGF) hB
 
-/-- The trace of an `m'`-measurable set on an `m'`-measurable nonsplitting set agrees almost
-everywhere with an `m`-measurable set. -/
+/-- The trace of an {lean}`m'`-measurable set on an {lean}`m'`-measurable nonsplitting set agrees
+almost everywhere with an {lean}`m`-measurable set. -/
 theorem eventuallyMeasurableSet_inter (h : IsNonsplitting m m' μ F) (hF : MeasurableSet[m'] F)
     {B : Set Ω} (hB : MeasurableSet[m'] B) : EventuallyMeasurableSet m (ae μ) (B ∩ F) :=
   h _ inter_subset_right (hB.inter hF)
 
-/-- A countable union of `m'`-measurable nonsplitting sets is nonsplitting. -/
+/-- A countable union of {lean}`m'`-measurable nonsplitting sets is nonsplitting. -/
 theorem iUnion {ι : Type*} [Countable ι] {F : ι → Set Ω} (hF : ∀ i, MeasurableSet[m'] (F i))
     (h : ∀ i, IsNonsplitting m m' μ (F i)) : IsNonsplitting m m' μ (⋃ i, F i) := by
   intro B hBF hB
   rw [← inter_eq_left.2 hBF, inter_iUnion]
   exact EventuallyMeasurableSet.iUnion fun i ↦ (h i).eventuallyMeasurableSet_inter (hF i) hB
 
-/-- The union of two `m'`-measurable nonsplitting sets is nonsplitting. -/
+/-- The union of two {lean}`m'`-measurable nonsplitting sets is nonsplitting. -/
 theorem union (hF : MeasurableSet[m'] F) (hG : MeasurableSet[m'] G) (hFs : IsNonsplitting m m' μ F)
     (hGs : IsNonsplitting m m' μ G) : IsNonsplitting m m' μ (F ∪ G) := by
   rw [union_eq_iUnion]
   exact iUnion (Bool.forall_bool.2 ⟨hG, hF⟩) (Bool.forall_bool.2 ⟨hGs, hFs⟩)
 
-/-- **Measurability on a nonsplitting set.** If `F` is an `m'`-measurable nonsplitting set, then
-the restriction to `F` of a strongly `m'`-measurable function with values in a completely
-metrizable space is almost everywhere equal to a strongly `m`-measurable function. -/
+/-- *Measurability on a nonsplitting set.* If {lean}`F` is an {lean}`m'`-measurable nonsplitting
+set, then the restriction to {lean}`F` of a strongly {lean}`m'`-measurable function with values in a
+completely metrizable space is almost everywhere equal to a strongly {lean}`m`-measurable function.
+-/
 theorem aestronglyMeasurable_indicator {E : Type*} [TopologicalSpace E]
     [TopologicalSpace.IsCompletelyMetrizableSpace E] [Zero E] {f : Ω → E}
     (h : IsNonsplitting m m' μ F) (hF : MeasurableSet[m'] F) (hf : StronglyMeasurable[m'] f) :
@@ -140,9 +150,9 @@ theorem aestronglyMeasurable_indicator {E : Type*} [TopologicalSpace E]
 
 end IsNonsplitting
 
-/-- **The essential union of the nonsplitting sets.** Let `m ≤ m'` and `m ≤ m₀` with `μ.trim hm`
-s-finite. There is an `m`-measurable nonsplitting set `N` containing every `m`-measurable
-nonsplitting set up to a `μ`-null set. -/
+/-- *The essential union of the nonsplitting sets.* Let $`m \le m'` and $`m \le m_0` with
+{lean}`μ.trim hm` s-finite. There is an {lean}`m`-measurable nonsplitting set $`N` containing every
+{lean}`m`-measurable nonsplitting set up to a {lean}`μ`-null set. -/
 theorem exists_isNonsplitting_maximal (hm : m ≤ m₀) (hmm' : m ≤ m') [SFinite (μ.trim hm)] :
     ∃ N, MeasurableSet[m] N ∧ IsNonsplitting m m' μ N ∧
       ∀ F, MeasurableSet[m] F → IsNonsplitting m m' μ F → μ (F \ N) = 0 := by
@@ -173,19 +183,20 @@ theorem exists_isNonsplitting_maximal (hm : m ≤ m₀) (hmm' : m ≤ m') [SFini
   rw [← trim_measurableSet_eq hm (hG.diff hNS.1)]
   exact absolutelyContinuous_toFinite _ hdiff
 
-/-- **Splitting off the essential union.** Let `N` contain every `m`-measurable nonsplitting set
-up to a `μ`-null set. Then every `m`-measurable set `F` with `μ (F \ N) ≠ 0` contains an
-`m'`-measurable subset of `F \ N` that agrees almost everywhere with no `m`-measurable set. -/
+/-- *Splitting off the essential union.* Let {lean}`N` contain every {lean}`m`-measurable
+nonsplitting set up to a {lean}`μ`-null set. Then every {lean}`m`-measurable set {lean}`F` with
+{lean}`μ (F \ N) ≠ 0` contains an {lean}`m'`-measurable subset of {lean}`F \ N` that agrees almost
+everywhere with no {lean}`m`-measurable set. -/
 theorem exists_subset_forall_not_ae_eq_of_measure_diff_ne_zero {N : Set Ω}
     (hN : ∀ F, MeasurableSet[m] F → IsNonsplitting m m' μ F → μ (F \ N) = 0)
     (hNm : MeasurableSet[m] N) (hF : MeasurableSet[m] F) (hFN : μ (F \ N) ≠ 0) :
     ∃ G ⊆ F \ N, MeasurableSet[m'] G ∧ ∀ A, MeasurableSet[m] A → ¬ A =ᵐ[μ] G :=
   not_isNonsplitting_iff.1 fun h ↦ hFN (by simpa using hN _ (hF.diff hNm) h)
 
-/-- **Conditioning fixes functions on nonsplitting sets.** Let `m ≤ m'` and let `g` be a relative
-conditional expectation onto `m` of a function `f` that is σ-integrable with respect to `m` and
-almost everywhere strongly `m'`-measurable. Then `f = g` almost everywhere on every `m`-measurable
-nonsplitting set. -/
+/-- *Conditioning fixes functions on nonsplitting sets.* Let $`m \le m'` and let {lean}`g` be a
+relative conditional expectation onto {lean}`m` of a function {lean}`f` that is σ-integrable with
+respect to {lean}`m` and almost everywhere strongly {lean}`m'`-measurable. Then $`f = g` almost
+everywhere on every {lean}`m`-measurable nonsplitting set. -/
 theorem IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {hm : m ≤ m₀} {f g : Ω → E}
     (h : IsRelativeCondExp hm μ f g) (hf : SigmaIntegrable m f μ) (hmm' : m ≤ m')

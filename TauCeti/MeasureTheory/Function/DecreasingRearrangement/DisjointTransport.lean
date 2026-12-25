@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Function.DecreasingRearrangement
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rearrangement bounds for transported disjoint functions
@@ -17,13 +20,13 @@ has decreasing rearrangement bounded by the rearrangement of the original majora
 
 ## Main result
 
-* `MeasureTheory.Measure.decreasingRearrangement_iSup_comp_le_of_ae_disjoint`
+* {forward}`MeasureTheory.Measure.decreasingRearrangement_iSup_comp_le_of_ae_disjoint`
 
 ## References
 
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, the distribution estimate in `GM.cond2`
-  (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Space/Theorem55.lean#L201-L250>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's distribution estimate
+  at the link below (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Space/Theorem55.lean#L201-L250`
 -/
 
 public section

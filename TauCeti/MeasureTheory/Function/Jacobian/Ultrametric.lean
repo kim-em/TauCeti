@@ -12,73 +12,77 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 public import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Ultrametric
 public import TauCeti.MeasureTheory.Measure.ChangeOfVariables
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables for Haar measure over ultrametric spaces
 
-Let `f` be a map between finite-dimensional normed spaces over a nonarchimedean field, injective
-on a Borel set `s` and strictly differentiable at every point of `s` with an invertible derivative
-`f' x`. If each `f' x` multiplies Haar measure by `J x`, then
+Let $`f` be a map between finite-dimensional normed spaces over a nonarchimedean field, injective
+on a Borel set $`s` and strictly differentiable at every point of $`s` with an invertible derivative
+$`f'(x)`. If each $`f'(x)` multiplies Haar measure by $`J(x)`, then
 
-```text
-ν (f '' s) = ∫⁻ x in s, J x ∂μ.
-```
+$$`\nu(f(s)) = \int^{-}_{s} J(x)\,d\mu.`
 
-Over `ℝ` this is Mathlib's `MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image`, with `J x =
-|det f' x|`. Over a nonarchimedean local field `K`, for `μ = ν` an additive Haar measure on `K ^ d`,
-the linear scaling law gives `J x = |det f' x|_K`, the normalized absolute value. The ultrametric
-argument is simpler than the real one, since no error term survives on small balls.
+Over $`\mathbb{R}` this is Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.Jacobian")}`MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image`,
+with $`J(x) = |\det f'(x)|`. Over a nonarchimedean local field $`K`, for $`\mu = \nu` an additive
+Haar measure on $`K^d`, the linear scaling law gives $`J x = |\det f' x|_K`, the normalized absolute
+value. The ultrametric argument is simpler than the real one, since no error term survives on small
+balls.
 
-A map approximating a linear equivalence `A` on an ultrametric closed ball maps it onto a
+A map approximating a linear equivalence $`A` on an ultrametric closed ball maps it onto a
 translate of the linear image of a ball
-(`ApproximatesLinearOn.image_closedBall_eq_vadd_image_of_isUltrametricDist`), so it multiplies
-the Haar measure of that ball and of each of its closed sub-balls by the scaling factor of `A`
-(`ApproximatesLinearOn.measure_image_closedBall_eq_mul_of_isUltrametricDist`). By strict
-differentiability, `f` approximates `f' x` on a small closed ball around each point `x` of `s`,
-and is injective there. On such a ball the scaling factor `J` is constant along `s`, and since
+({name}`ApproximatesLinearOn.image_closedBall_eq_vadd_image_of_isUltrametricDist`), so it multiplies
+the Haar measure of that ball and of each of its closed sub-balls by the scaling factor of $`A`
+({forward}`ApproximatesLinearOn.measure_image_closedBall_eq_mul_of_isUltrametricDist`). By strict
+differentiability, $`f` approximates $`f'(x)` on a small closed ball around each point $`x` of $`s`,
+and is injective there. On such a ball the scaling factor $`J` is constant along $`s`, and since
 closed balls of an ultrametric space are nested or disjoint, they form a π-system generating the
-Borel sets (`IsUltrametricDist.borel_eq_generateFrom_closedBall`), so the image measure agrees
-with `J x • μ` on the whole ball. Countably many such balls cover `s`.
+Borel sets ({name}`IsUltrametricDist.borel_eq_generateFrom_closedBall`), so the image measure agrees
+with $`J x \cdot \mu` on the whole ball. Countably many such balls cover $`s`.
 
-The same local constancy makes `J` continuous on `s`, which turns the measure identity into the
+The same local constancy makes $`J` continuous on $`s`, which turns the measure identity into the
 change of variables formulas for integrals,
 
-```text
+```
 ∫⁻ y in f '' s, g y ∂ν = ∫⁻ x in s, J x * g (f x) ∂μ,
 ∫ y in f '' s, g y ∂ν = ∫ x in s, (J x).toReal • g (f x) ∂μ,
 ```
 
-with no measurability assumption on `J` or `g`. These statements and their proofs, through
-`MeasurableEmbedding` and `map_comap_subtypeVal`, are adapted from Mathlib's real
-`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar`,
-`MeasureTheory.restrict_map_withDensity_abs_det_fderiv_eq_addHaar`,
-`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`,
-`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul` and
-`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`
-(`Mathlib.MeasureTheory.Function.Jacobian`).
-The pushforward and integral proofs use the abstract density transport lemmas in
-`TauCeti.MeasureTheory.Measure.ChangeOfVariables`.
+with no measurability assumption on $`J` or $`g`. These statements and their proofs, through
+{name}`MeasurableEmbedding` and {name}`map_comap_subtypeVal`, are adapted from Mathlib's real
+{name (scope := "Mathlib.MeasureTheory.Function.Jacobian")}`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar`,
+{name (scope := "Mathlib.MeasureTheory.Function.Jacobian")}`MeasureTheory.restrict_map_withDensity_abs_det_fderiv_eq_addHaar`,
+{name (scope := "Mathlib.MeasureTheory.Function.Jacobian")}`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`,
+{name (scope := "Mathlib.MeasureTheory.Function.Jacobian")}`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`
+and
+{name (scope := "Mathlib.MeasureTheory.Function.Jacobian")}`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`
+({module -checked}`Mathlib.MeasureTheory.Function.Jacobian`). The pushforward and integral proofs
+use the abstract density transport lemmas in
+{module}`TauCeti.MeasureTheory.Measure.ChangeOfVariables`.
 
 ## Main results
 
-* `ApproximatesLinearOn.measure_image_closedBall_eq_mul_of_isUltrametricDist`: the measure of the
-  image of an ultrametric closed ball under a map approximating a linear equivalence.
-* `MeasureTheory.lintegral_eq_addHaar_image_of_isUltrametricDist`: the change of variables
+* {forward}`ApproximatesLinearOn.measure_image_closedBall_eq_mul_of_isUltrametricDist`: the measure
+  of the image of an ultrametric closed ball under a map approximating a linear equivalence.
+* {forward}`MeasureTheory.lintegral_eq_addHaar_image_of_isUltrametricDist`: the change of variables
   formula for a map injective on a Borel set, with invertible strict derivatives on it.
-* `MeasureTheory.lintegral_eq_addHaar_image_of_isUltrametricDist_of_analyticOnNhd`: the same
-  for an analytic map with invertible derivatives.
-* `MeasureTheory.map_withDensity_eq_addHaar_of_isUltrametricDist`: the same as an equality of
-  measures, the pushforward of `μ` with density `J` on `s` being `ν` on `f '' s`.
-* `MeasureTheory.lintegral_image_eq_lintegral_mul_of_isUltrametricDist`,
-  `MeasureTheory.integrableOn_image_iff_integrableOn_toReal_smul_of_isUltrametricDist`,
-  `MeasureTheory.integral_image_eq_integral_toReal_smul_of_isUltrametricDist`: change of
+* {forward}`MeasureTheory.lintegral_eq_addHaar_image_of_isUltrametricDist_of_analyticOnNhd`: the
+  same for an analytic map with invertible derivatives.
+* {forward}`MeasureTheory.map_withDensity_eq_addHaar_of_isUltrametricDist`: the same as an equality
+  of measures, the pushforward of $`\mu` with density $`J` on $`s` being $`\nu` on $`f '' s`.
+* {forward}`MeasureTheory.lintegral_image_eq_lintegral_mul_of_isUltrametricDist`,
+  {forward}`MeasureTheory.integrableOn_image_iff_integrableOn_toReal_smul_of_isUltrametricDist`,
+  {forward}`MeasureTheory.integral_image_eq_integral_toReal_smul_of_isUltrametricDist`: change of
   variables in lower Lebesgue and Bochner integrals.
 
 ## References
 
-* V. Platonov, A. Rapinchuk, I. Rapinchuk, *Algebraic Groups and Number Theory*, 2nd ed.,
+* V. Platonov, A. Rapinchuk, I. Rapinchuk, _Algebraic Groups and Number Theory_, 2nd ed.,
   Vol. I (2023), §3.1, Theorem 3.2 and Proposition 3.3.
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. **58** (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. *58* (2012),
   §4.
 -/
 
@@ -94,10 +98,11 @@ namespace ApproximatesLinearOn
 
 variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
 
-/-- **The Haar measure of the image of an ultrametric closed ball.** If `f` approximates a linear
-equivalence `A` on `closedBall x r` as in `image_closedBall_eq_vadd_image_of_isUltrametricDist`,
-and `A` multiplies the Haar measure of `closedBall 0 r` by `J`, then `f` multiplies the Haar
-measure of `closedBall x r` by `J`. -/
+/-- *The Haar measure of the image of an ultrametric closed ball.* If {lean}`f` approximates a
+linear equivalence {lean}`A` on {lean}`closedBall x r` as in
+{name}`image_closedBall_eq_vadd_image_of_isUltrametricDist`, and {lean}`A` multiplies the Haar
+measure of {lean}`closedBall 0 r` by {lean}`J`, then {lean}`f` multiplies the Haar measure of
+{lean}`closedBall x r` by {lean}`J`. -/
 theorem measure_image_closedBall_eq_mul_of_isUltrametricDist [IsUltrametricDist E] [CompleteSpace E]
     (μ : Measure E) [μ.IsAddLeftInvariant] (ν : Measure F) [ν.IsAddLeftInvariant] {f : E → F}
     {A : E ≃L[𝕜] F} {x : E} {r : ℝ} {c : ℝ≥0}
@@ -119,8 +124,9 @@ section ChangeOfVariables
 variable [IsUltrametricDist E] [ProperSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
   (ν : Measure F) [ν.IsAddHaarMeasure] {f : E → F} {f' : E → E ≃L[𝕜] F} {J : E → ℝ≥0∞}
 
-/-- A closed ball around `x` of positive radius on which `f` approximates `f' x` closely enough
-for `ApproximatesLinearOn.image_closedBall_eq_vadd_image_of_isUltrametricDist`. -/
+/-- A closed ball around {lean}`x` of positive radius on which {lean}`f` approximates {lean}`f' x`
+closely enough for {name}`ApproximatesLinearOn.image_closedBall_eq_vadd_image_of_isUltrametricDist`.
+-/
 private def IsGoodBall (f : E → F) (f' : E → E ≃L[𝕜] F) (x : E) (r : ℝ) : Prop :=
   0 < r ∧ ∃ c : ℝ≥0, ‖((f' x).symm : F →L[𝕜] E)‖₊ * c < 1 ∧
     ApproximatesLinearOn f (f' x : E →L[𝕜] F) (closedBall x r) c
@@ -156,7 +162,8 @@ private theorem continuousOn_of_isGoodBall {x : E} {r : ℝ} (hgood : IsGoodBall
   hgood.2.choose_spec.2.continuousOn
 
 include μ ν in
-/-- On a good ball around `x`, every closed sub-ball has image measure `J x` times its measure. -/
+/-- On a good ball around {lean}`x`, every closed sub-ball has image measure {lean}`J x` times its
+measure. -/
 private theorem image_closedBall_of_isGoodBall {x : E} (hJ : ∀ s, ν (f' x '' s) = J x * μ s)
     {r : ℝ} (hgood : IsGoodBall f f' x r) {y : E} (hy : y ∈ closedBall x r) {t : ℝ}
     (ht : t ≤ r) : ν (f '' closedBall y t) = J x * μ (closedBall y t) := by
@@ -166,7 +173,8 @@ private theorem image_closedBall_of_isGoodBall {x : E} (hJ : ∀ s, ν (f' x '' 
   exact (hf.mono_set hsub).measure_image_closedBall_eq_mul_of_isUltrametricDist μ ν hc (hJ _)
 
 include μ ν in
-/-- The scaling factor at a point `y` of a good ball around `x` is the one at `x`. -/
+/-- The scaling factor at a point {lean}`y` of a good ball around {lean}`x` is the one at {lean}`x`.
+-/
 private theorem scale_eq_of_isGoodBall {x y : E} (hJx : ∀ s, ν (f' x '' s) = J x * μ s)
     (hJy : ∀ s, ν (f' y '' s) = J y * μ s) (hf' : HasStrictFDerivAt f (f' y : E →L[𝕜] F) y)
     {r : ℝ} (hgood : IsGoodBall f f' x r) (hy : y ∈ closedBall x r) : J y = J x := by
@@ -179,8 +187,8 @@ private theorem scale_eq_of_isGoodBall {x y : E} (hJx : ∀ s, ν (f' x '' s) = 
   exact (ENNReal.mul_left_inj (measure_closedBall_pos μ y ht).ne'
     measure_closedBall_lt_top.ne).1 h1
 
-/-- The image measure `s ↦ ν (f '' (s ∩ U))` on `E`, for `f` continuous and injective on a
-measurable set `U`. -/
+/-- The image measure $`s \mapsto \nu (f '' (s \cap U))` on {lean}`E`, for {lean}`f` continuous and
+injective on a measurable set {lean}`U`. -/
 private noncomputable def imageMeasure (U : Set E) (f : E → F) : Measure E :=
   (ν.comap (U.domRestrict f)).map ((↑) : U → E)
 
@@ -192,7 +200,8 @@ private theorem imageMeasure_apply {U : Set E} (hU : MeasurableSet U) (hcont : C
     image_domRestrict]
 
 include μ in
-/-- On a good ball `D` around `x`, the image measure of `f` on `D` is `J x • μ` on `D`. -/
+/-- On a good ball $`D` around {lean}`x`, the image measure of {lean}`f` on $`D` is {lean}`J x • μ`
+on $`D`. -/
 private theorem imageMeasure_of_isGoodBall {x : E} (hJ : ∀ s, ν (f' x '' s) = J x * μ s) {r : ℝ}
     (hgood : IsGoodBall f f' x r) :
     imageMeasure ν (closedBall x r) f = (J x • μ).restrict (closedBall x r) := by
@@ -230,13 +239,14 @@ private theorem imageMeasure_of_isGoodBall {x : E} (hJ : ∀ s, ν (f' x '' s) =
   · rw [happly, Measure.restrict_apply MeasurableSet.univ, smul_apply, smul_eq_mul, univ_inter]
     exact image_closedBall_of_isGoodBall μ ν hJ hgood (mem_closedBall_self hgood.1.le) le_rfl
 
-/-- **Change of variables for Haar measure over an ultrametric space.** Let `f` be injective on a
-measurable subset `s` of a proper ultrametric normed space `E`, with an invertible strict
-derivative `f' x` at every `x ∈ s`, and let `f' x` multiply Haar measure by `J x`, in the sense
-that `ν (f' x '' t) = J x * μ t` for every set `t`. Then `∫⁻ x in s, J x ∂μ = ν (f '' s)`.
+/-- *Change of variables for Haar measure over an ultrametric space.* Let {lean}`f` be injective on
+a measurable subset {lean}`s` of a proper ultrametric normed space {lean}`E`, with an invertible
+strict derivative $`f'(x)` at every $`x \in s`, and let $`f'(x)` multiply Haar measure by $`J(x)`,
+in the sense that $`\nu(f'(x) '' t) = J(x) \cdot \mu(t)` for every set $`t`. Then
+{lean}`∫⁻ x in s, J x ∂μ = ν (f '' s)`.
 
-Over a nonarchimedean local field `K`, with `μ = ν` an additive Haar measure on `K ^ d`, the
-linear scaling law makes `J x = |det f' x|_K`; for two different normalizations, `J x` also
+Over a nonarchimedean local field $`K`, with $`\mu = \nu` an additive Haar measure on $`K^d`, the
+linear scaling law makes $`J x = |\det f' x|_K`; for two different normalizations, $`J(x)` also
 carries their ratio. -/
 theorem lintegral_eq_addHaar_image_of_isUltrametricDist {s : Set E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x) (hinj : InjOn f s)
@@ -279,10 +289,10 @@ theorem lintegral_eq_addHaar_image_of_isUltrametricDist {s : Set E} (hs : Measur
   rw [← inter_self s, ← imageMeasure_apply ν hs hcont hinj, hext, Measure.restrict_apply hs,
     withDensity_apply _ (hs.inter hs), inter_self]
 
-/-- **Change of variables for Haar measure under an analytic map over an ultrametric space.**
-Let `f` be analytic and injective on a measurable subset `s` of a proper ultrametric normed space
-`E`, with invertible derivative `f' x` at every `x ∈ s`, and let `f' x` multiply Haar measure by
-`J x`. Then `∫⁻ x in s, J x ∂μ = ν (f '' s)`. -/
+/-- *Change of variables for Haar measure under an analytic map over an ultrametric space.* Let
+{lean}`f` be analytic and injective on a measurable subset {lean}`s` of a proper ultrametric normed
+space {lean}`E`, with invertible derivative $`f'(x)` at every $`x \in s`, and let $`f'(x)` multiply
+Haar measure by $`J(x)`. Then {lean}`∫⁻ x in s, J x ∂μ = ν (f '' s)`. -/
 theorem lintegral_eq_addHaar_image_of_isUltrametricDist_of_analyticOnNhd {s : Set E}
     (hs : MeasurableSet s) (hf : AnalyticOnNhd 𝕜 f s)
     (hf' : ∀ x ∈ s, HasFDerivAt f (f' x : E →L[𝕜] F) x) (hinj : InjOn f s)
@@ -302,7 +312,7 @@ private theorem scale_lt_top [IsFiniteMeasureOnCompacts ν] {x : E}
   exact ENNReal.lt_top_of_mul_ne_top_left h.ne (measure_closedBall_pos μ 0 one_pos).ne'
 
 include μ ν in
-/-- The scaling factor is locally constant along `s`, hence continuous on `s`. -/
+/-- The scaling factor is locally constant along {lean}`s`, hence continuous on {lean}`s`. -/
 private theorem continuousOn_scale {s : Set E}
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x)
     (hJ : ∀ x ∈ s, ∀ t, ν (f' x '' t) = J x * μ t) : ContinuousOn J s := by
@@ -315,13 +325,13 @@ private theorem continuousOn_scale {s : Set E}
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] [IsUltrametricDist E]
   [ProperSpace E] in
-/-- A map with a strict derivative at every point of `s` is continuous on `s`. -/
+/-- A map with a strict derivative at every point of {lean}`s` is continuous on {lean}`s`. -/
 private theorem continuousOn_of_hasStrictFDerivAt {s : Set E}
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x) : ContinuousOn f s :=
   continuousOn_of_forall_continuousAt fun x hx ↦ (hf' x hx).continuousAt
 
 include μ ν in
-/-- On `s`, the scaling factor is a.e.-measurable and a.e. finite, the side conditions of
+/-- On {lean}`s`, the scaling factor is a.e.-measurable and a.e. finite, the side conditions of
 Mathlib's change of density lemmas. -/
 private theorem aemeasurable_scale_and_ae_scale_lt_top {s : Set E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x)
@@ -330,9 +340,9 @@ private theorem aemeasurable_scale_and_ae_scale_lt_top {s : Set E} (hs : Measura
   ⟨(continuousOn_scale μ ν hf' hJ).aemeasurable hs,
     (ae_restrict_iff' hs).2 (ae_of_all _ fun x hx ↦ scale_lt_top μ ν (hJ x hx))⟩
 
-/-- **Change of variables for Haar measure over an ultrametric space, pushforward form.** Under
-the hypotheses of `MeasureTheory.lintegral_eq_addHaar_image_of_isUltrametricDist`, the
-pushforward under `f` of the measure with density `J` on `s` is `ν` on `f '' s`. -/
+/-- *Change of variables for Haar measure over an ultrametric space, pushforward form.* Under the
+hypotheses of {name}`MeasureTheory.lintegral_eq_addHaar_image_of_isUltrametricDist`, the pushforward
+under {lean}`f` of the measure with density {lean}`J` on {lean}`s` is {lean}`ν` on $`f '' s`. -/
 theorem map_withDensity_eq_addHaar_of_isUltrametricDist {s : Set E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x) (hinj : InjOn f s)
     (hJ : ∀ x ∈ s, ∀ t, ν (f' x '' t) = J x * μ t) :
@@ -343,10 +353,11 @@ theorem map_withDensity_eq_addHaar_of_isUltrametricDist {s : Set E} (hs : Measur
       (lintegral_eq_addHaar_image_of_isUltrametricDist μ ν ht (fun x hx ↦ hf' x (hts hx))
         (hinj.mono hts) (fun x hx ↦ hJ x (hts hx))).symm
 
-/-- **Change of variables for lower Lebesgue integrals over an ultrametric space.** Let `f` be
-injective on a measurable subset `s` of a proper ultrametric normed space `E`, with an invertible
-strict derivative `f' x` at every `x ∈ s` multiplying Haar measure by `J x`. Then for every
-`g : F → ℝ≥0∞`, `∫⁻ y in f '' s, g y ∂ν = ∫⁻ x in s, J x * g (f x) ∂μ`. -/
+/-- *Change of variables for lower Lebesgue integrals over an ultrametric space.* Let {lean}`f` be
+injective on a measurable subset {lean}`s` of a proper ultrametric normed space {lean}`E`, with an
+invertible strict derivative $`f'(x)` at every $`x \in s` multiplying Haar measure by $`J(x)`. Then
+for every $`g : F \to \mathbb{R}\ge0\infty`,
+{lean}`∫⁻ y in f '' s, g y ∂ν = ∫⁻ x in s, J x * g (f x) ∂μ`. -/
 theorem lintegral_image_eq_lintegral_mul_of_isUltrametricDist {s : Set E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x) (hinj : InjOn f s)
     (hJ : ∀ x ∈ s, ∀ t, ν (f' x '' t) = J x * μ t) (g : F → ℝ≥0∞) :
@@ -356,9 +367,10 @@ theorem lintegral_image_eq_lintegral_mul_of_isUltrametricDist {s : Set E} (hs : 
   exact setLIntegral_image_eq_of_map_withDensity hs (hcont.measurableEmbedding hs hinj) hJm hJt
     (map_withDensity_eq_addHaar_of_isUltrametricDist μ ν hs hf' hinj hJ) g
 
-/-- **Integrability in the change of variables over an ultrametric space.** Under the
-hypotheses of `MeasureTheory.lintegral_image_eq_lintegral_mul_of_isUltrametricDist`, a function
-`g` is integrable on `f '' s` if and only if `x ↦ (J x).toReal • g (f x)` is integrable on `s`. -/
+/-- *Integrability in the change of variables over an ultrametric space.* Under the hypotheses of
+{name}`MeasureTheory.lintegral_image_eq_lintegral_mul_of_isUltrametricDist`, a function {lean}`g` is
+integrable on $`f '' s` if and only if {lean}`fun x ↦ (J x).toReal • g (f x)` is integrable on
+{lean}`s`. -/
 theorem integrableOn_image_iff_integrableOn_toReal_smul_of_isUltrametricDist {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {s : Set E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x) (hinj : InjOn f s)
@@ -369,9 +381,9 @@ theorem integrableOn_image_iff_integrableOn_toReal_smul_of_isUltrametricDist {G 
   exact integrableOn_image_iff_of_map_withDensity hs (hcont.measurableEmbedding hs hinj) hJm hJt
     (map_withDensity_eq_addHaar_of_isUltrametricDist μ ν hs hf' hinj hJ) g
 
-/-- **Change of variables for Bochner integrals over an ultrametric space.** Under the
-hypotheses of `MeasureTheory.lintegral_image_eq_lintegral_mul_of_isUltrametricDist`, for every
-`g : F → G`, `∫ y in f '' s, g y ∂ν = ∫ x in s, (J x).toReal • g (f x) ∂μ`. -/
+/-- *Change of variables for Bochner integrals over an ultrametric space.* Under the
+hypotheses of {name}`MeasureTheory.lintegral_image_eq_lintegral_mul_of_isUltrametricDist`, for every
+$`g : F \to G`, {lean}`∫ y in f '' s, g y ∂ν = ∫ x in s, (J x).toReal • g (f x) ∂μ`. -/
 theorem integral_image_eq_integral_toReal_smul_of_isUltrametricDist {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {s : Set E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasStrictFDerivAt f (f' x : E →L[𝕜] F) x) (hinj : InjOn f s)

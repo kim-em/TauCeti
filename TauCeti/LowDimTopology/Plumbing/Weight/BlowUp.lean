@@ -9,72 +9,84 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Int.MulPred
 public import TauCeti.LowDimTopology.Plumbing.BlowUp
 public import TauCeti.LowDimTopology.Plumbing.Weight.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The plumbing-lattice weight function under a blow-up
 
-`Plumbing/BlowUp.lean` builds the first of Neumann's plumbing moves, blowing up a plumbing graph
-`P` at a vertex `v`, and splits the blown-up lattice and its covectors along the exceptional class:
-the total transform `blowUpVertexEquiv` identifies the blown-up lattice with `(V → ℤ) × ℤ`, under
-which the intersection form becomes the orthogonal direct sum `⟨(x, s), (y, t)⟩ = ⟨x, y⟩ - s * t`,
-and the dual identification `blowUpCovectorEquiv` pairs the lifted covector `(k, ε)` against the
-lifted lattice point `(x, s)` as `⟨k', φ(x, s)⟩ = ⟨k, x⟩ + ε * s`. This file carries that splitting
-through Némethi's weight function `χ_k`, the function whose sublevel sets filter the lattice
-complex.
+{module}`TauCeti.LowDimTopology.Plumbing.BlowUp` builds the first of Neumann's plumbing moves,
+blowing up a plumbing graph $`P` at a vertex $`v`, and splits the blown-up lattice and its covectors
+along the exceptional class: the total transform
+{forward_lean (ns := TauCeti.PlumbingGraph)}`blowUpVertexEquiv` identifies the blown-up lattice with
+$`(V \to \mathbb{Z}) \times \mathbb{Z}`, under which the intersection form becomes the orthogonal
+direct sum $`\langle(x, s), (y, t)\rangle = \langle x, y\rangle - s \cdot t`, and the dual
+identification {name}`TauCeti.PlumbingGraph.blowUpCovectorEquiv` pairs the lifted covector
+$`(k, \varepsilon)` against the lifted lattice point $`(x, s)` as
+$`\langle k', \varphi(x, s)\rangle = \langle k, x\rangle + \varepsilon \cdot s`. This file carries
+that splitting through Némethi's weight function $`\chi_k`, the function whose sublevel sets filter
+the lattice complex.
 
 Combining the two splittings gives the weight formula
 
-`2 χ_{k'}(φ(x, s)) = 2 χ_k(x) + s * (s - ε)`
+$`2 \chi_{k'}(\varphi(x, s)) = 2 \chi_k(x) + s \cdot (s - \varepsilon)`
 
-for the characteristic covector `blowUpCharacteristic` of the blow-up determined by `k` and an odd
-value `ε` on the exceptional class, so the weight of the blow-up is the old weight plus a
-one-variable term in the exceptional multiplicity alone.
+for the characteristic covector {name}`TauCeti.PlumbingGraph.blowUpCharacteristic` of the blow-up
+determined by $`k` and an odd value $`\varepsilon` on the exceptional class, so the weight of the
+blow-up is the old weight plus a one-variable term in the exceptional multiplicity alone.
 
-That extra term is where the arithmetic happens. It vanishes exactly at `s = 0` and `s = ε`, and
-it is *nonnegative for every* `s` once `ε` is a unit of `ℤ`, because no integer lies strictly
-between `0` and `±1`. Nonnegativity is what fails for the other odd values: `ε = 3` and the
-multiplicity `s = 1` already give `s * (s - ε) = -2`. So for a characteristic covector of the
-blow-up carrying a unit on the exceptional class — among them the canonical one, which carries
-`-1` — the weight function has the same infimum as the weight function downstairs. Hence
+That extra term is where the arithmetic happens. It vanishes exactly at $`s = 0` and
+$`s = \varepsilon`, and it is _nonnegative for every_ $`s` once $`\varepsilon` is a unit of
+$`\mathbb{Z}`, because no integer lies strictly between $`0` and $`\pm1`. Nonnegativity is what
+fails for the other odd values: $`\varepsilon = 3` and the multiplicity $`s = 1` already give
+$`s \cdot (s - \varepsilon) = -2`. So for a characteristic covector of the blow-up carrying a unit
+on the exceptional class — among them the canonical one, which carries $`-1` — the weight function
+has the same infimum as the weight function downstairs. Hence
 
-`inf χ_{k'} = inf χ_k`,
+$`\inf \chi_{k'} = \inf \chi_k`,
 
-the main result: **the infimum of the characteristic weights is unchanged by the blow-up move**.
-For a negative-definite plumbing this infimum is the minimal characteristic weight, the numerical
-`d`-invariant input of `Weight/Sublevel.lean`. Since the blow-down of a `-1`-framed vertex of
-degree one is Neumann's first move and `blowUpVertex_degree_none` exhibits the new vertex as such,
-this is the first Neumann-invariance statement for the lattice-homology data.
+the main result: *the infimum of the characteristic weights is unchanged by the blow-up move*. For a
+negative-definite plumbing this infimum is the minimal characteristic weight, the numerical
+$`d`-invariant input of {module}`TauCeti.LowDimTopology.Plumbing.Weight.Sublevel`. Since the
+blow-down of a $`-1`-framed vertex of degree one is Neumann's first move and
+{name (full := TauCeti.PlumbingGraph.blowUpVertex_degree_none)}`blowUpVertex_degree_none` exhibits
+the new vertex as such, this is the first Neumann-invariance statement for the lattice-homology
+data.
 
-The weight formula also holds at an arbitrary lattice point `y` of the blow-up, whose exceptional
-multiplicity is `s = y none - y v`. For the exceptional value `ε = 2 m + 1`, the term
-`s * (s - 2 m - 1)` is convex in `s` and minimal, equal to `-m (m + 1)`, exactly at `s = m` and
-`s = m + 1`; so the blown-up weight is at least the old weight minus `m (m + 1) / 2`. This bound
-is the weight input of the blow-up invariance of lattice homology, proved in
-`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance`; on cubes it follows from
-`TauCeti.PlumbingGraph.characteristicWeight_dropNone_le_add`.
+The weight formula also holds at an arbitrary lattice point $`y` of the blow-up, whose exceptional
+multiplicity is $`s = y(\operatorname{none}) - y(v)`. For the exceptional value
+$`\varepsilon = 2 m + 1`, the term $`s \cdot (s - 2 m - 1)` is convex in $`s` and minimal, equal to
+$`-m(m + 1)`, exactly at $`s = m` and $`s = m + 1`; so the blown-up weight is at least the old
+weight minus $`m(m + 1) / 2`. This bound is the weight input of the blow-up invariance of lattice
+homology, proved in {module -checked}`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance`; on cubes
+it follows from
+{name (scope := "TauCeti.LowDimTopology.Plumbing.Filtration.Projection")}`TauCeti.PlumbingGraph.characteristicWeight_dropNone_le_add`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpCharacteristic`: the weight formula
-  `2 χ_{k'}(φ(x, s)) = 2 χ_k(x) + s * (s - ε)` for every odd exceptional value `ε`.
-* `TauCeti.PlumbingGraph.characteristicWeight_blowUpCharacteristic_eq_iff`: the blown-up weight
-  agrees with the old one exactly at the exceptional multiplicities `s = 0` and `s = ε`, and
-  `TauCeti.PlumbingGraph.characteristicWeight_le_blowUpCharacteristic`: for unit `ε`, elsewhere it
-  is larger.
-* `TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpVertex`: the weight formula at an
-  arbitrary lattice point of the blow-up.
-* `TauCeti.PlumbingGraph.characteristicWeight_le_blowUpVertex_add`: for the exceptional value
-  `2 m + 1`, the blown-up weight is at least the old one minus `m (m + 1) / 2`.
-* `TauCeti.PlumbingGraph.sInfCharacteristicWeight_blowUpCharacteristic` and
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_canonicalCharacteristic_blowUpVertex`: the
-  infimum of the characteristic weights is unchanged by the blow-up move; for negative-definite
+* {forward}`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpCharacteristic`: the weight
+  formula $`2 \chi_{k'}(\varphi(x, s)) = 2 \chi_k(x) + s \cdot (s - \varepsilon)` for every odd
+  exceptional value $`\varepsilon`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_blowUpCharacteristic_eq_iff`: the blown-up
+  weight agrees with the old one exactly at the exceptional multiplicities $`s = 0` and
+  $`s = \varepsilon`, and
+  {forward}`TauCeti.PlumbingGraph.characteristicWeight_le_blowUpCharacteristic`: for unit
+  $`\varepsilon`, elsewhere it is larger.
+* {forward}`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpVertex`: the weight formula at
+  an arbitrary lattice point of the blow-up.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_le_blowUpVertex_add`: for the exceptional
+  value $`2 m + 1`, the blown-up weight is at least the old one minus $`m(m + 1) / 2`.
+* {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_blowUpCharacteristic` and
+  {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_canonicalCharacteristic_blowUpVertex`:
+  the infimum of the characteristic weights is unchanged by the blow-up move; for negative-definite
   plumbings, this is equality of the minimal weights.
 
 ## References
 
 The plumbing calculus is W. Neumann, *A calculus for plumbing applied to the topology of complex
-surface singularities and degenerating complex curves*, Trans. Amer. Math. Soc. **268** (1981),
-299--344; the weight conventions and the behaviour of `χ_k` under blowing up follow Némethi,
+surface singularities and degenerating complex curves*, Trans. Amer. Math. Soc. *268* (1981),
+299--344; the weight conventions and the behaviour of $`\chi_k` under blowing up follow Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Sections 2--3, after Ozsváth--Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
@@ -94,10 +106,10 @@ section Weight
 variable [Fintype V]
 
 /-- The characteristic-weight numerator of a blow-up, in total-transform coordinates: the old
-numerator corrected by the exceptional term `ε * s - s * s`.
+numerator corrected by the exceptional term $`\varepsilon \cdot s - s \cdot s`.
 
 The linear part comes from the duality of the two identifications and the quadratic part from the
-orthogonal splitting `intersectionForm_blowUpVertexEquiv` of the intersection form. No parity
+orthogonal splitting {name}`intersectionForm_blowUpVertexEquiv` of the intersection form. No parity
 hypothesis is needed, since the numerator is defined for arbitrary covectors. -/
 theorem characteristicWeightNumerator_blowUpCovectorEquiv (k x : V → ℤ) (ε s : ℤ) :
     (P.blowUpVertex v).characteristicWeightNumerator (blowUpCovectorEquiv v (k, ε))
@@ -107,14 +119,14 @@ theorem characteristicWeightNumerator_blowUpCovectorEquiv (k x : V → ℤ) (ε 
     sum_blowUpCovectorEquiv_mul_blowUpVertexEquiv, P.intersectionForm_blowUpVertexEquiv v x x s s]
   ring
 
-/-- **The weight function of a blow-up splits.** In total-transform coordinates the characteristic
-weight of the blow-up is the characteristic weight of `P` plus the exceptional term
-`s * (s - ε) / 2`, which depends on the exceptional multiplicity alone:
+/-- *The weight function of a blow-up splits.* In total-transform coordinates the characteristic
+weight of the blow-up is the characteristic weight of {lean}`P` plus the exceptional term
+$`s \cdot (s - \varepsilon) / 2`, which depends on the exceptional multiplicity alone:
 
-`2 χ_{k'}(φ(x, s)) = 2 χ_k(x) + s * (s - ε)`.
+$`2 \chi_{k'}(\varphi(x, s)) = 2 \chi_k(x) + s \cdot (s - \varepsilon)`.
 
 The identity is stated in doubled form, since the exceptional term is halved by the weight
-convention `χ_k = -(⟨k, x⟩ + x · x) / 2`. -/
+convention $`\chi_k = -(\langle k, x\rangle + x \cdot x) / 2`. -/
 theorem two_mul_characteristicWeight_blowUpCharacteristic (k : P.characteristicVectors) (ε : ℤ)
     (hε : Odd ε) (x : V → ℤ) (s : ℤ) :
     2 * (P.blowUpVertex v).characteristicWeight (P.blowUpCharacteristic v k ε hε)
@@ -124,8 +136,8 @@ theorem two_mul_characteristicWeight_blowUpCharacteristic (k : P.characteristicV
     characteristicWeightNumerator_blowUpCovectorEquiv]
   linear_combination -P.two_mul_characteristicWeight k x
 
-/-- The total transform preserves the characteristic weight: at exceptional multiplicity `0` the
-weight of the blow-up is the weight of `P`. -/
+/-- The total transform preserves the characteristic weight: at exceptional multiplicity $`0` the
+weight of the blow-up is the weight of {lean}`P`. -/
 @[simp]
 theorem characteristicWeight_blowUpCharacteristic_zero (k : P.characteristicVectors) (ε : ℤ)
     (hε : Odd ε) (x : V → ℤ) :
@@ -136,8 +148,8 @@ theorem characteristicWeight_blowUpCharacteristic_zero (k : P.characteristicVect
   omega
 
 /-- The blown-up weight agrees with the old weight exactly at the two exceptional multiplicities
-`0` and `ε`, the two lattice points of the exceptional direction where the term `s * (s - ε)`
-vanishes. -/
+$`0` and {lean}`ε`, the two lattice points of the exceptional direction where the term
+$`s \cdot (s - \varepsilon)` vanishes. -/
 @[simp]
 theorem characteristicWeight_blowUpCharacteristic_eq_iff (k : P.characteristicVectors) (ε : ℤ)
     (hε : Odd ε) (x : V → ℤ) (s : ℤ) :
@@ -156,9 +168,9 @@ theorem characteristicWeight_blowUpCharacteristic_eq_iff (k : P.characteristicVe
     · rw [sub_self, mul_zero, add_zero] at h
       omega
 
-/-- **The blow-up does not lower the weight.** With a unit on the exceptional class, every lattice
-point of the blow-up has characteristic weight at least that of the lattice point of `P` it lies
-over. -/
+/-- *The blow-up does not lower the weight.* With a unit on the exceptional class, every lattice
+point of the blow-up has characteristic weight at least that of the lattice point of {lean}`P` it
+lies over. -/
 theorem characteristicWeight_le_blowUpCharacteristic (k : P.characteristicVectors) (δ : ℤˣ)
     (x : V → ℤ) (s : ℤ) :
     P.characteristicWeight k x ≤
@@ -172,9 +184,11 @@ theorem characteristicWeight_le_blowUpCharacteristic (k : P.characteristicVector
   have hnn := Int.zero_le_mul_sub_of_abs_le_one (Int.isUnit_iff_abs_eq.mp δ.isUnit).le s
   linarith
 
-/-- The characteristic weight of an arbitrary lattice point `y` of the blow-up: twice it is twice
-the weight of the lattice point `fun w => y (some w)` of `P` below it plus `s * (s - ε)`, where
-`s = y none - y v` is the exceptional multiplicity of `y`. -/
+/-- The characteristic weight of an arbitrary lattice point {lean}`y` of the blow-up: twice it is
+twice the weight of the lattice point {lean}`fun w => y (some w)` of {lean}`P` below it plus
+$`s \cdot (s - \varepsilon)`, where $`s = y(\operatorname{none}) - y(v)` is the exceptional
+multiplicity of {lean}`y`.
+-/
 theorem two_mul_characteristicWeight_blowUpVertex (k : P.characteristicVectors) (ε : ℤ)
     (hε : Odd ε) (y : Option V → ℤ) :
     2 * (P.blowUpVertex v).characteristicWeight (P.blowUpCharacteristic v k ε hε) y =
@@ -184,9 +198,10 @@ theorem two_mul_characteristicWeight_blowUpVertex (k : P.characteristicVectors) 
     (fun w => y (some w)) (y none - y (some v))
   rwa [← blowUpVertexEquiv_symm_apply v y, LinearEquiv.apply_symm_apply] at h
 
-/-- **The blow-up lowers the weight by at most `m (m + 1) / 2`.** For the exceptional value
-`2 m + 1`, every lattice point of the blow-up has characteristic weight at least that of the lattice
-point of `P` below it minus `m (m + 1) / 2`. The shift vanishes for the exceptional values `±1`. -/
+/-- *The blow-up lowers the weight by at most $`m(m + 1) / 2`.* For the exceptional value
+$`2 m + 1`, every lattice point of the blow-up has characteristic weight at least that of the
+lattice point of {lean}`P` below it minus $`m(m + 1) / 2`. The shift vanishes for the exceptional
+values $`\pm1`. -/
 theorem characteristicWeight_le_blowUpVertex_add (k : P.characteristicVectors) (m : ℤ)
     (y : Option V → ℤ) :
     P.characteristicWeight k (fun w => y (some w)) ≤
@@ -196,16 +211,17 @@ theorem characteristicWeight_le_blowUpVertex_add (k : P.characteristicVectors) (
   have hm := Int.two_mul_ediv_two_of_even (Int.even_mul_succ_self m)
   nlinarith [Int.zero_le_mul_sub_one (y none - y (some v) - m)]
 
-/-- **The infimum of the characteristic weight is a blow-up invariant.** For a characteristic
+/-- *The infimum of the characteristic weight is a blow-up invariant.* For a characteristic
 covector carrying a unit on the exceptional class, the infimum of the characteristic weight of
 the blow-up equals the infimum for the original plumbing.
 
-The two weight functions have the same lower bounds, so no hypothesis on `P` is needed: every
-lattice point of the blow-up has weight at least that of the point of `P` it lies over, by
-`characteristicWeight_le_blowUpCharacteristic`, and every value downstairs is attained upstairs at
-the total transform of the same point, by `characteristicWeight_blowUpCharacteristic_zero`. On a
-negative-definite plumbing — the case the theory is stated for — the infimum is a genuine minimum
-and is the numerical `d`-invariant input of `Weight/Sublevel.lean`, so this is its invariance under
+The two weight functions have the same lower bounds, so no hypothesis on {lean}`P` is needed: every
+lattice point of the blow-up has weight at least that of the point of {lean}`P` it lies over, by
+{name}`characteristicWeight_le_blowUpCharacteristic`, and every value downstairs is attained
+upstairs at the total transform of the same point, by
+{name}`characteristicWeight_blowUpCharacteristic_zero`. On a negative-definite plumbing — the case
+the theory is stated for — the infimum is a genuine minimum and is the numerical $`d`-invariant
+input of {module}`TauCeti.LowDimTopology.Plumbing.Weight.Sublevel`, so this is its invariance under
 the first of Neumann's moves. -/
 theorem sInfCharacteristicWeight_blowUpCharacteristic
     (k : P.characteristicVectors) (δ : ℤˣ) :
@@ -226,7 +242,7 @@ theorem sInfCharacteristicWeight_blowUpCharacteristic
       (P.characteristicWeight_blowUpCharacteristic_zero v k (δ : ℤ) hδ x).le⟩
 
 /-- The infimum of the canonical characteristic weight — the adjunction class, which carries the
-unit `-1` on the exceptional class — is unchanged by the blow-up move. For negative-definite
+unit $`-1` on the exceptional class — is unchanged by the blow-up move. For negative-definite
 plumbings, this infimum is the minimal weight. -/
 theorem sInfCharacteristicWeight_canonicalCharacteristic_blowUpVertex :
     (P.blowUpVertex v).sInfCharacteristicWeight

@@ -12,64 +12,72 @@ import TauCeti.Analysis.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sarason's characterization of vanishing mean oscillation
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`. A function
-`f : E → F` has vanishing mean oscillation (`TauCeti.MemVMO`) when it has bounded mean oscillation
-and its VMO modulus `η_f(r)`, the supremum of its mean oscillations over balls of radius at most
-`r`, tends to `0` with `r`. **Sarason's theorem** identifies these functions as the closure, for
-the BMO seminorm, of the uniformly continuous functions of bounded mean oscillation:
-`f` has vanishing mean oscillation if and only if it is locally integrable and there are uniformly
-continuous `gₖ` of bounded mean oscillation with `‖f - gₖ‖_{BMO} → 0`
-(`TauCeti.memVMO_iff_exists_tendsto_bmoSeminorm_sub`). The reverse implication is the closedness
-of VMO (`TauCeti.memVMO_of_tendsto_bmoSeminorm`) together with `UniformContinuous.memVMO`; this
-file proves the forward one (`TauCeti.MemVMO.exists_tendsto_bmoSeminorm_sub`).
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`. A function
+$`f : E \to F` has vanishing mean oscillation ({name}`TauCeti.MemVMO`) when it has bounded mean
+oscillation and its VMO modulus $`\eta_f(r)`, the supremum of its mean oscillations over balls of
+radius at most $`r`, tends to $`0` with $`r`. *Sarason's theorem* identifies these functions as the
+closure, for the BMO seminorm, of the uniformly continuous functions of bounded mean oscillation:
+$`f` has vanishing mean oscillation if and only if it is locally integrable and there are uniformly
+continuous $`g_k` of bounded mean oscillation with $`\|f - g_k\|_{BMO} \to 0`
+({forward}`TauCeti.memVMO_iff_exists_tendsto_bmoSeminorm_sub`). The reverse implication is the
+closedness of VMO ({name}`TauCeti.memVMO_of_tendsto_bmoSeminorm`) together with
+{name}`UniformContinuous.memVMO`; this file proves the forward one
+({forward}`TauCeti.MemVMO.exists_tendsto_bmoSeminorm_sub`).
 
-The approximants are the mollifications `ψ ⋆ f` of `f`, and the forward implication rests on two
-estimates for a kernel `ψ`.
+The approximants are the mollifications $`\psi \star f` of $`f`, and the forward implication rests
+on two estimates for a kernel $`\psi`.
 
-* If `ψ ≥ 0` is continuous, has integral one, vanishes off the closed ball of radius `t` and is
-  bounded by `M`, then for every locally integrable `f`
-  `‖f - ψ ⋆ f‖_{BMO} ≤ (3 + 4ⁿ⁺¹ M μ(B(0, t))) η_f(t)`, where `n` is the dimension of `E`
-  (`TauCeti.bmoSeminorm_sub_convolution_le`). The factor `M μ(B(0, t))` is invariant under the
-  rescalings `t⁻ⁿ ψ(·/t)`, so the bound tends to `0` along such a family as `t → 0` exactly when
-  `η_f(t)` does.
-* If `ψ` is continuous with compact support and `f` has bounded mean oscillation, then `ψ ⋆ f` is
-  uniformly continuous (`TauCeti.MemBMO.uniformContinuous_convolution`): the increments of `ψ ⋆ f`
-  only see `f` minus its average on a ball, whose integral the BMO seminorm controls.
+* If $`\psi \ge 0` is continuous, has integral one, vanishes off the closed ball of radius $`t` and
+  is bounded by $`M`, then for every locally integrable $`f`
+  $`\|f - \psi \star f\|_{BMO} \le (3 + 4^{n+1} M \mu(B(0, t))) \eta_f(t)`, where $`n` is the
+  dimension of $`E` ({forward}`TauCeti.bmoSeminorm_sub_convolution_le`). The factor
+  $`M \mu(B(0, t))` is invariant under the rescalings $`t^{-n} \psi(\cdot/t)`, so the bound tends to
+  $`0` along such a family as $`t \to 0` exactly when $`\eta_f(t)` does.
+* If $`\psi` is continuous with compact support and $`f` has bounded mean oscillation, then
+  $`\psi \star f` is uniformly continuous ({forward}`TauCeti.MemBMO.uniformContinuous_convolution`):
+  the increments of $`\psi \star f` only see $`f` minus its average on a ball, whose integral the
+  BMO seminorm controls.
 
-On a ball `B(c, r)` with `r ≤ t`, both `f` and `ψ ⋆ f` oscillate by multiples of `η_f(t)`, the
-latter because `ψ ⋆ f` is an average of translates of `f`. On a ball with `r > t`, the mean
-oscillation of `f - ψ ⋆ f` is at most twice its mean size, and `|f x - (ψ ⋆ f) x|` is bounded by
-the average of `|f x - f w|` over `w ∈ closedBall x t`. Integrating over `x ∈ B(c, r)`, each pair
-`(x, w)` lies in `B(y, t)` for every `y` within `t / 2` of its midpoint, so averaging over `y`
-bounds the double integral by the mean oscillations of `f` on the balls `B(y, t)`.
+On a ball $`B(c, r)` with $`r \le t`, both $`f` and $`\psi \star f` oscillate by multiples of
+$`\eta_f(t)`, the latter because $`\psi \star f` is an average of translates of $`f`. On a ball with
+$`r > t`, the mean oscillation of $`f - \psi \star f` is at most twice its mean size, and
+$`|f(x) - (\psi \star f)(x)|` is bounded by the average of $`|f(x) - f(w)|` over
+$`w \in \operatorname{closedBall}(x, t)`. Integrating over $`x \in B(c, r)`, each pair $`(x, w)`
+lies in $`B(y, t)` for every $`y` within $`t / 2` of its midpoint, so averaging over $`y` bounds the
+double integral by the mean oscillations of $`f` on the balls $`B(y, t)`.
 
 ## Main declarations
 
-* `TauCeti.lintegral_lintegral_closedBall_enorm_sub_le`: the integral of `‖f x - f w‖` over the
-  pairs of points at distance at most `t` with `x` in a ball is controlled by `η_f(t)`.
-* `TauCeti.setLIntegral_enorm_sub_convolution_le`: the `L¹` norm of `f - ψ ⋆ f` on a ball of
-  radius `r ≥ t`, for a kernel `ψ` supported in `closedBall 0 t`, is controlled by `η_f(t)`.
-* `TauCeti.bmoSeminorm_sub_convolution_le`: the distance in BMO from `f` to its mollification is
-  controlled by the VMO modulus at the scale of the kernel.
-* `ContDiffBump.eLpNorm_normed_convolution_sub_le` and
-  `ContDiffBump.exists_tendsto_forall_eLpNorm_normed_convolution_sub_le`: on a bounded set, the
-  `L^q` distance, `1 ≤ q < ∞`, from a bounded function to its mollification is controlled by the
-  VMO modulus at the scale of the bump, uniformly in the function.
-* `ContDiffBump.vmoModulus_normed_convolution_le` and
-  `ContDiffBump.exists_tendsto_forall_vmoModulus_normed_convolution_le`: the mollifications by one
-  normalized bump of all functions bounded by `Λ` share one VMO modulus.
-* `TauCeti.MemBMO.uniformContinuous_convolution`: mollifying a function of bounded mean
+* {forward}`TauCeti.lintegral_lintegral_closedBall_enorm_sub_le`: the integral of $`\|f x - f w\|`
+  over the pairs of points at distance at most $`t` with $`x` in a ball is controlled by
+  $`\eta_f(t)`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_convolution_le`: the $`L^1` norm of $`f - \psi \star f`
+  on a ball of radius $`r \ge t`, for a kernel $`\psi` supported in
+  $`\operatorname{closedBall}(0, t)`, is controlled by $`\eta_f(t)`.
+* {forward}`TauCeti.bmoSeminorm_sub_convolution_le`: the distance in BMO from $`f` to its
+  mollification is controlled by the VMO modulus at the scale of the kernel.
+* {forward}`ContDiffBump.eLpNorm_normed_convolution_sub_le` and
+  {forward}`ContDiffBump.exists_tendsto_forall_eLpNorm_normed_convolution_sub_le`: on a bounded set,
+  the $`L^q` distance, $`1 \le q < \infty`, from a bounded function to its mollification is
+  controlled by the VMO modulus at the scale of the bump, uniformly in the function.
+* {forward}`ContDiffBump.vmoModulus_normed_convolution_le` and
+  {forward}`ContDiffBump.exists_tendsto_forall_vmoModulus_normed_convolution_le`: the mollifications
+  by one normalized bump of all functions bounded by $`\Lambda` share one VMO modulus.
+* {forward}`TauCeti.MemBMO.uniformContinuous_convolution`: mollifying a function of bounded mean
   oscillation by a continuous kernel with compact support gives a uniformly continuous function.
-* `TauCeti.MemVMO.exists_tendsto_bmoSeminorm_sub` and
-  `TauCeti.memVMO_iff_exists_tendsto_bmoSeminorm_sub`: Sarason's theorem.
+* {forward}`TauCeti.MemVMO.exists_tendsto_bmoSeminorm_sub` and
+  {forward}`TauCeti.memVMO_iff_exists_tendsto_bmoSeminorm_sub`: Sarason's theorem.
 
 ## References
 
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405, Theorem 1.
 -/
 
@@ -86,8 +94,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### Integrals over pairs of nearby points -/
 
-/-- The integral of `‖f x - f w‖ₑ` over pairs of points of a ball of radius `t` is at most
-`μ(B(0, t))² · 2 η_f(t)`. -/
+/-- The integral of $`\|f(x) - f(w)\|_{e}` over pairs of points of a ball of radius {lean}`t` is at
+most $`\mu(B(0, t))^2 \cdot 2 \eta_f(t)`. -/
 private theorem lintegral_lintegral_ball_enorm_sub_le (y : E) (t : ℝ) :
     ∫⁻ x in ball y t, ∫⁻ w in ball y t, ‖f x - f w‖ₑ ∂μ ∂μ ≤
       μ (ball (0 : E) t) ^ 2 * (2 * vmoModulus f μ t) := by
@@ -105,8 +113,9 @@ private theorem lintegral_lintegral_ball_enorm_sub_le (y : E) (t : ℝ) :
         rw [Measure.addHaar_ball_center μ y t, ← mul_assoc, sq]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `y` within `t / 2` of the midpoint of `x ∈ B(c, r)` and `w ∈ closedBall x t`, both `x`
-and `w` lie in `B(y, t)`, and `y ∈ B(c, r + t)`. -/
+/-- For {lean}`y` within $`t / 2` of the midpoint of $`x \in B(c, r)` and
+{lean}`w ∈ closedBall x t`, both {lean}`x` and {lean}`w` lie in $`B(y, t)`, and
+$`y \in B(c, r + t)`. -/
 private theorem dist_lt_of_mem_ball_midpoint {c x w y : E} {r t : ℝ} (hx : x ∈ ball c r)
     (hw : w ∈ closedBall x t) (hy : y ∈ ball (midpoint ℝ x w) (t / 2)) :
     dist y c < r + t ∧ dist x y < t ∧ dist w y < t := by
@@ -125,8 +134,8 @@ private theorem dist_lt_of_mem_ball_midpoint {c x w y : E} {r t : ℝ} (hx : x �
   · linarith [dist_triangle x (midpoint ℝ x w) y, dist_comm (midpoint ℝ x w) y]
   · linarith [dist_triangle w (midpoint ℝ x w) y, dist_comm (midpoint ℝ x w) y]
 
-/-- The integrand of the averaging argument below: `‖f x - f w‖ₑ` when `y ∈ B(c, r + t)` and
-`x, w ∈ B(y, t)`, and `0` otherwise. -/
+/-- The integrand of the averaging argument below: {lean}`‖f x - f w‖ₑ` when $`y \in B(c, r + t)`
+and $`x, w \in B(y, t)`, and $`0` otherwise. -/
 private noncomputable def nearPairIntegrand (f : E → F) (c : E) (r t : ℝ) (y x w : E) : ℝ≥0∞ :=
   if dist y c < r + t ∧ dist x y < t ∧ dist w y < t then ‖f x - f w‖ₑ else 0
 
@@ -139,8 +148,8 @@ private theorem measurable_nearPairIntegrand (hf : StronglyMeasurable f) (c : E)
     ((measurableSet_lt (measurable_fst.snd.dist measurable_fst.fst) measurable_const).inter
       (measurableSet_lt (measurable_snd.dist measurable_fst.fst) measurable_const))
 
-/-- For fixed `y ∈ B(c, r + t)`, the double integral of `nearPairIntegrand f c r t y` is the
-integral of `‖f x - f w‖ₑ` over `B(y, t) × B(y, t)`. -/
+/-- For fixed $`y \in B(c, r + t)`, the double integral of {lean}`nearPairIntegrand f c r t y` is
+the integral of $`\|f(x) - f(w)\|_{e}` over $`B(y, t) \times B(y, t)`. -/
 private theorem lintegral_lintegral_nearPairIntegrand_le (c : E) (r t : ℝ) (y : E) :
     ∫⁻ x, ∫⁻ w, nearPairIntegrand f c r t y x w ∂μ ∂μ ≤
       (ball c (r + t)).indicator (fun _ => μ (ball (0 : E) t) ^ 2 * (2 * vmoModulus f μ t)) y := by
@@ -159,8 +168,9 @@ private theorem lintegral_lintegral_nearPairIntegrand_le (c : E) (r t : ℝ) (y 
   · simp [nearPairIntegrand, hy]
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- For `x ∈ B(c, r)` and `w ∈ closedBall x t`, the integral of `nearPairIntegrand f c r t · x w`
-is at least `μ(B(0, t / 2)) ‖f x - f w‖ₑ`. -/
+/-- For $`x \in B(c, r)` and {lean}`w ∈ closedBall x t`, the integral of
+{lean}`fun y => nearPairIntegrand f c r t y x w` is at least
+$`\mu(B(0, t / 2)) \|f(x) - f(w)\|_{e}`. -/
 private theorem mul_enorm_sub_le_lintegral_nearPairIntegrand {c x w : E} {r t : ℝ}
     (hx : x ∈ ball c r) (hw : w ∈ closedBall x t) :
     μ (ball (0 : E) (t / 2)) * ‖f x - f w‖ₑ ≤ ∫⁻ y, nearPairIntegrand f c r t y x w ∂μ := by
@@ -173,8 +183,9 @@ private theorem mul_enorm_sub_le_lintegral_nearPairIntegrand {c x w : E} {r t : 
   have h := lintegral_mono (μ := μ) hle
   rwa [lintegral_indicator_const measurableSet_ball, Measure.addHaar_ball_center, mul_comm] at h
 
-/-- `TauCeti.lintegral_lintegral_closedBall_enorm_sub_le` with the bound
-`μ(B(0, t / 2))⁻¹ μ(B(c, r + t)) μ(B(0, t))² · 2 η_f(t)` given by the averaging argument. -/
+/-- {forward}`TauCeti.lintegral_lintegral_closedBall_enorm_sub_le` with the bound
+$`\mu(B(0, t / 2))^{-1} \mu(B(c, r + t)) \mu(B(0, t))^2 \cdot 2 \eta_f(t)` given by the averaging
+argument. -/
 private theorem lintegral_lintegral_closedBall_enorm_sub_le_inv_mul (hf : StronglyMeasurable f)
     {t : ℝ} (ht : 0 < t) (c : E) (r : ℝ) :
     ∫⁻ x in ball c r, ∫⁻ w in closedBall x t, ‖f x - f w‖ₑ ∂μ ∂μ ≤
@@ -216,9 +227,10 @@ private theorem lintegral_lintegral_closedBall_enorm_sub_le_inv_mul (hf : Strong
         refine (lintegral_mono (lintegral_lintegral_nearPairIntegrand_le c r t)).trans ?_
         rw [lintegral_indicator_const measurableSet_ball, mul_comm]
 
-/-- **Integrals over pairs of nearby points.** For `t > 0`, the integral of `‖f x - f w‖ₑ` over
-the pairs `x ∈ B(c, r)`, `w ∈ closedBall x t` is at most `2ⁿ⁺¹ η_f(t) μ(B(0, t)) μ(B(c, r + t))`,
-where `n` is the dimension of `E`, so it is controlled by the VMO modulus at scale `t`. -/
+/-- *Integrals over pairs of nearby points.* For $`t > 0`, the integral of $`\|f(x) - f(w)\|_{e}`
+over the pairs $`x \in B(c, r)`, $`w \in \operatorname{closedBall}(x, t)` is at most
+$`2^{n+1} \eta_f(t) \mu(B(0, t)) \mu(B(c, r + t))`, where $`n` is the dimension of {lean}`E`, so it
+is controlled by the VMO modulus at scale {lean}`t`. -/
 theorem lintegral_lintegral_closedBall_enorm_sub_le (hf : StronglyMeasurable f) {t : ℝ}
     (ht : 0 < t) (c : E) (r : ℝ) :
     ∫⁻ x in ball c r, ∫⁻ w in closedBall x t, ‖f x - f w‖ₑ ∂μ ∂μ ≤
@@ -237,8 +249,9 @@ theorem lintegral_lintegral_closedBall_enorm_sub_le (hf : StronglyMeasurable f) 
 
 /-! ### Mollification -/
 
-/-- On a ball of radius at most `r`, the average of `‖g x - g y‖ₑ` over pairs of points, for
-`g = ψ ⋆ f`, is at most `2 η_f(r)`: `g` is an average of translates of `f`. -/
+/-- On a ball of radius at most {lean}`r`, the average of $`\|g(x) - g(y)\|_{e}` over pairs of
+points, for $`g = \psi \star f`, is at most $`2 \eta_f(r)`: $`g` is an average of translates of
+{lean}`f`. -/
 private theorem setLAverage_setLAverage_enorm_convolution_sub_le {ψ : E → ℝ} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) (hψ0 : ∀ x, 0 ≤ ψ x) (hψ1 : ∫ x, ψ x ∂μ = 1)
     (hf : StronglyMeasurable f) (hfi : LocallyIntegrable f μ) (c : E) {s r : ℝ} (hs : s ≤ r) :
@@ -283,11 +296,13 @@ private theorem setLAverage_setLAverage_enorm_convolution_sub_le {ψ : E → ℝ
     _ = 2 * vmoModulus f μ r := by
         rw [lintegral_mul_const _ hψ.measurable.ennreal_ofReal, hψl, one_mul]
 
-/-! ### The distance in BMO from `f` to its mollification -/
+/-! ### The distance in BMO from $`f` to its mollification -/
 
 variable [CompleteSpace F]
 
-/-- On a ball of radius `r ≤ t`, the mean oscillation of `f - ψ ⋆ f` is at most `3 η_f(t)`. -/
+/-- On a ball of radius $`r \le t`, the mean oscillation of $`f - \psi \star f` is at most
+$`3 \eta_f(t)`.
+-/
 private theorem setLAverage_enorm_sub_convolution_sub_setAverage_le_of_le {ψ : E → ℝ}
     (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) (hψ0 : ∀ x, 0 ≤ ψ x)
     (hψ1 : ∫ x, ψ x ∂μ = 1) (hf : StronglyMeasurable f) (hfi : LocallyIntegrable f μ) (c : E)
@@ -314,9 +329,10 @@ private theorem setLAverage_enorm_sub_convolution_sub_setAverage_le_of_le {ψ : 
         (setLAverage_enorm_sub_setAverage_le_vmoModulus f μ c hrt) hosc_g)
     _ = 3 * vmoModulus f μ t := by ring
 
-/-- Let `ψ ≥ 0` be a continuous kernel with compact support in `closedBall 0 t`, integral one and
-`ψ ≤ M`, and let `n = finrank ℝ E`. On a ball of radius `r ≥ t`, the integral of `‖f - ψ ⋆ f‖ₑ` is
-at most `2 · 4ⁿ M μ(B(0, t)) η_f(t)` times the measure of the ball. -/
+/-- Let $`\psi \ge 0` be a continuous kernel with compact support in {lean}`closedBall 0 t`,
+integral one and $`\psi \le M`, and let $`n = \operatorname{finrank}(\mathbb{R}, E)`. On a ball of
+radius $`r \ge t`, the integral of $`\|f - \psi \star f\|_{e}` is at most
+$`2 \cdot 4^n M \mu(B(0, t)) \eta_f(t)` times the measure of the ball. -/
 theorem setLIntegral_enorm_sub_convolution_le {ψ : E → ℝ} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) (hψ0 : ∀ x, 0 ≤ ψ x)
     (hψ1 : ∫ x, ψ x ∂μ = 1) {t : ℝ} (ht : 0 < t) (hψt : Function.support ψ ⊆ closedBall 0 t)
@@ -348,7 +364,7 @@ theorem setLIntegral_enorm_sub_convolution_le {ψ : E → ℝ} (hψ : Continuous
         rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num, mul_pow]
         ring
 
-/-- `TauCeti.bmoSeminorm_sub_convolution_le` for a strongly measurable `f`. -/
+/-- {forward}`TauCeti.bmoSeminorm_sub_convolution_le` for a strongly measurable {lean}`f`. -/
 private theorem bmoSeminorm_sub_convolution_le_of_stronglyMeasurable {ψ : E → ℝ}
     (hψ : Continuous ψ) (hψ0 : ∀ x, 0 ≤ ψ x) (hψ1 : ∫ x, ψ x ∂μ = 1) {t : ℝ} (ht : 0 < t)
     (hψt : Function.support ψ ⊆ closedBall 0 t) {M : ℝ} (hψM : ∀ x, ψ x ≤ M)
@@ -385,10 +401,11 @@ private theorem bmoSeminorm_sub_convolution_le_of_stronglyMeasurable {ψ : E →
         gcongr
         exact le_add_self
 
-/-- **The distance in BMO from a function to its mollification.** Let `ψ ≥ 0` be continuous with
-integral one, bounded by `M` and vanishing off the closed ball of radius `t > 0`. For every locally
-integrable `f`, the BMO seminorm of `f - ψ ⋆ f` is at most `3 + 4ⁿ⁺¹ M μ(B(0, t))` times the VMO
-modulus `η_f(t)`, where `n` is the dimension of `E`. -/
+/-- *The distance in BMO from a function to its mollification.* Let $`\psi \ge 0` be continuous with
+integral one, bounded by {lean}`M` and vanishing off the closed ball of radius $`t > 0`. For every
+locally integrable {lean}`f`, the BMO seminorm of $`f - \psi \star f` is at most
+$`3 + 4^{n+1} M \mu(B(0, t))` times the VMO modulus $`\eta_f(t)`, where $`n` is the dimension of
+{lean}`E`. -/
 theorem bmoSeminorm_sub_convolution_le {ψ : E → ℝ} (hψ : Continuous ψ) (hψ0 : ∀ x, 0 ≤ ψ x)
     (hψ1 : ∫ x, ψ x ∂μ = 1) {t : ℝ} (ht : 0 < t) (hψt : Function.support ψ ⊆ closedBall 0 t)
     {M : ℝ} (hψM : ∀ x, ψ x ≤ M) (hf : LocallyIntegrable f μ) :
@@ -403,11 +420,11 @@ theorem bmoSeminorm_sub_convolution_le {ψ : E → ℝ} (hψ : Continuous ψ) (h
 
 /-! ### Uniform continuity of mollifications -/
 
-/-- For a kernel `ψ` vanishing off `closedBall 0 t`, `f` of bounded mean oscillation and
-`dist x y < t`, if `ψ (x - ·)` and `ψ (y - ·)` differ by at most `η` everywhere, then
-`(ψ ⋆ f) x` and `(ψ ⋆ f) y` differ by at most `η μ(B(0, 2t)) ‖f‖_{BMO}`. Subtracting the average
-`m` of `f` on `B(x, 2t)` costs nothing, since `ψ (x - ·)` and `ψ (y - ·)` have the same
-integral. -/
+/-- For a kernel {lean}`ψ` vanishing off {lean}`closedBall 0 t`, {lean}`f` of bounded mean
+oscillation and {lean}`dist x y < t`, if $`\psi (x - \cdot)` and $`\psi (y - \cdot)` differ by at
+most {lean}`η` everywhere, then $`(\psi \star f)(x)` and $`(\psi \star f)(y)` differ by at most
+$`\eta \mu(B(0, 2t)) \|f\|_{BMO}`. Subtracting the average $`m` of {lean}`f` on $`B(x, 2t)` costs
+nothing, since $`\psi (x - \cdot)` and $`\psi (y - \cdot)` have the same integral. -/
 private theorem edist_convolution_le (hf : MemBMO f μ) {ψ : E → ℝ} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) {t : ℝ} (hψ0 : ∀ z, t < ‖z‖ → ψ z = 0) {x y : E}
     (hxy : dist x y < t) {η : ℝ≥0∞} (hη : ∀ w, ‖ψ (x - w) - ψ (y - w)‖ₑ ≤ η) :
@@ -461,9 +478,9 @@ private theorem edist_convolution_le (hf : MemBMO f μ) {ψ : E → ℝ} (hψ : 
         exact setLAverage_enorm_sub_setAverage_le_bmoSeminorm f μ x _
     _ = η * μ (ball (0 : E) (2 * t)) * bmoSeminorm f μ := by ring
 
-/-- **Mollifications of functions of bounded mean oscillation are uniformly continuous.** If `f`
-has bounded mean oscillation and `ψ` is continuous with compact support, then `ψ ⋆ f` is uniformly
-continuous. -/
+/-- *Mollifications of functions of bounded mean oscillation are uniformly continuous.* If {lean}`f`
+has bounded mean oscillation and {lean}`ψ` is continuous with compact support, then $`\psi \star f`
+is uniformly continuous. -/
 theorem MemBMO.uniformContinuous_convolution (hf : MemBMO f μ) {ψ : E → ℝ} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) :
     UniformContinuous (ψ ⋆[lsmul ℝ ℝ, μ] f) := by
@@ -497,11 +514,12 @@ theorem MemBMO.uniformContinuous_convolution (hf : MemBMO f μ) {ψ : E → ℝ}
 
 /-! ### Mollifying bounded functions -/
 
-/-- The `L^q(Ω)` distance, `1 ≤ q < ∞`, from a function bounded by `Λ` to its mollification by a
-normalized bump with `rOut ≤ 2 rIn`, for `Ω ⊆ B(c, R)` with `rOut ≤ R`: by logarithmic convexity of
-the `Lᵖ` norms it is at most `‖φ ⋆ f - f‖_{L¹(Ω)} ^ (1/q) (2 Λ) ^ (1 - 1/q)`, and
-`TauCeti.setLIntegral_enorm_sub_convolution_le` bounds the `L¹` norm by the VMO modulus at the
-radius `rOut`. -/
+/-- The $`L^q(\Omega)` distance, $`1 \le q < \infty`, from a function bounded by {lean}`Λ` to its
+mollification by a normalized bump with {lean}`φ.rOut ≤ 2 * φ.rIn`, for $`\Omega \subseteq B(c, R)`
+with {forward_lean (ns := ContDiffBump)}`rOut ≤ R`: by logarithmic convexity of the $`L^p` norms it
+is at most $`\|\varphi \star f - f\|_{L^1(\Omega)}^{1/q} (2 \Lambda)^{1 - 1/q}`, and
+{name}`TauCeti.setLIntegral_enorm_sub_convolution_le` bounds the $`L^1` norm by the VMO modulus at
+the radius {forward_lean (ns := ContDiffBump)}`rOut`. -/
 theorem _root_.ContDiffBump.eLpNorm_normed_convolution_sub_le (φ : ContDiffBump (0 : E))
     (hφ : φ.rOut ≤ 2 * φ.rIn) (hf : AEStronglyMeasurable f μ) {Λ : ℝ≥0}
     (hfΛ : ∀ᵐ y ∂μ, ‖f y‖ ≤ Λ) {Ω : Set E} {c : E} {R : ℝ} (hΩR : Ω ⊆ ball c R)
@@ -550,9 +568,10 @@ theorem _root_.ContDiffBump.eLpNorm_normed_convolution_sub_le (φ : ContDiffBump
       (norm_sub_le _ _).trans ?_)
     linarith [φ.norm_normed_convolution_le hfΛ x]
 
-/-- The `L^q(Ω)` distance, `1 ≤ q < ∞`, from a function bounded by `Λ` to its mollification by a
-normalized bump with `rOut ≤ 2 rIn`, on a bounded set `Ω`, tends to zero with the VMO modulus of
-the function at the radius `rOut`, uniformly in the function. -/
+/-- The $`L^q(\Omega)` distance, $`1 \le q < \infty`, from a function bounded by {lean}`Λ` to its
+mollification by a normalized bump with {lean}`φ.rOut ≤ 2 * φ.rIn`, on a bounded set {lean}`Ω`,
+tends to zero with the VMO modulus of the function at the radius
+{forward_lean (ns := ContDiffBump)}`rOut`, uniformly in the function. -/
 theorem _root_.ContDiffBump.exists_tendsto_forall_eLpNorm_normed_convolution_sub_le
     (φ : ContDiffBump (0 : E)) (hφ : φ.rOut ≤ 2 * φ.rIn) (Λ : ℝ≥0) {Ω : Set E}
     (hΩ : Bornology.IsBounded Ω) {q : ℝ≥0∞} (hq1 : 1 ≤ q) (hq : q ≠ ⊤) :
@@ -598,9 +617,9 @@ theorem _root_.ContDiffBump.exists_tendsto_forall_eLpNorm_normed_convolution_sub
     refine (φ.eLpNorm_normed_convolution_sub_le hφ hg hgΛ hΩR (le_max_right _ _) hq1 hq).trans ?_
     gcongr
 
-/-- The VMO modulus of the mollification of a function bounded by `Λ` by a normalized bump with
-Lipschitz constant `L`, at the radius `r`, is at most `2 Λ L (2 r) μ(B(0, rOut + 2 r))`, uniformly
-in the function. -/
+/-- The VMO modulus of the mollification of a function bounded by {lean}`Λ` by a normalized bump
+with Lipschitz constant {lean}`L`, at the radius {lean}`r`, is at most
+$`2 \Lambda L (2 r) \mu(B(0, \operatorname{rOut} + 2 r))`, uniformly in the function. -/
 theorem _root_.ContDiffBump.vmoModulus_normed_convolution_le (φ : ContDiffBump (0 : E))
     {L : ℝ≥0} (hL : LipschitzWith L (φ.normed μ)) (hf : AEStronglyMeasurable f μ) {Λ : ℝ≥0}
     (hfΛ : ∀ᵐ y ∂μ, ‖f y‖ ≤ Λ) (r : ℝ) :
@@ -619,8 +638,8 @@ theorem _root_.ContDiffBump.vmoModulus_normed_convolution_le (φ : ContDiffBump 
   gcongr
   nlinarith [L.coe_nonneg]
 
-/-- The mollifications by one normalized bump of all functions bounded by `Λ` share one VMO
-modulus `η`, with `η(r) → 0` as `r → 0⁺`. -/
+/-- The mollifications by one normalized bump of all functions bounded by {lean}`Λ` share one VMO
+modulus $`\eta`, with $`\eta(r) \to 0` as $`r \to 0^+`. -/
 theorem _root_.ContDiffBump.exists_tendsto_forall_vmoModulus_normed_convolution_le
     (φ : ContDiffBump (0 : E)) (Λ : ℝ≥0) :
     ∃ η : ℝ → ℝ≥0∞, Tendsto η (𝓝[>] 0) (𝓝 0) ∧ ∀ {g : E → F},
@@ -655,8 +674,8 @@ theorem _root_.ContDiffBump.exists_tendsto_forall_vmoModulus_normed_convolution_
 
 /-! ### Sarason's theorem -/
 
-/-- Mollifying by the normalized bump `φ.normed μ` of outer radius `φ.rOut ≤ 2 φ.rIn` moves `f`
-in BMO by at most `(3 + 4ⁿ⁺¹ 2ⁿ) η_f(φ.rOut)`. -/
+/-- Mollifying by the normalized bump {lean}`φ.normed μ` of outer radius {lean}`φ.rOut ≤ 2 * φ.rIn`
+moves {lean}`f` in BMO by at most $`(3 + 4^{n+1} 2^n) \eta_f(r)` with $`r` = {lean}`φ.rOut`. -/
 theorem bmoSeminorm_sub_normed_convolution_le (φ : ContDiffBump (0 : E))
     (hφ : φ.rOut ≤ 2 * φ.rIn) (hf : LocallyIntegrable f μ) :
     bmoSeminorm (f - φ.normed μ ⋆[lsmul ℝ ℝ, μ] f) μ ≤
@@ -681,9 +700,9 @@ theorem bmoSeminorm_sub_normed_convolution_le (φ : ContDiffBump (0 : E))
           ENNReal.ofReal_toReal hcbtop, ENNReal.div_mul_cancel hcb hcbtop,
           ENNReal.ofReal_pow zero_le_two, ENNReal.ofReal_ofNat]
 
-/-- **Sarason's theorem**, the approximation half: a function of vanishing mean oscillation is a
+/-- *Sarason's theorem*, the approximation half: a function of vanishing mean oscillation is a
 limit, in the BMO seminorm, of uniformly continuous functions of bounded mean oscillation. The
-approximants are mollifications of `f` at scales tending to `0`. -/
+approximants are mollifications of {lean}`f` at scales tending to $`0`. -/
 theorem MemVMO.exists_tendsto_bmoSeminorm_sub (hf : MemVMO f μ) :
     ∃ g : ℕ → E → F, (∀ k, UniformContinuous (g k)) ∧ (∀ k, MemBMO (g k) μ) ∧
       Tendsto (fun k => bmoSeminorm (f - g k) μ) atTop (𝓝 0) := by
@@ -719,7 +738,7 @@ theorem MemVMO.exists_tendsto_bmoSeminorm_sub (hf : MemVMO f μ) :
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => zero_le)
       hbound
 
-/-- **Sarason's theorem.** A function has vanishing mean oscillation if and only if it is locally
+/-- *Sarason's theorem.* A function has vanishing mean oscillation if and only if it is locally
 integrable and a limit, in the BMO seminorm, of uniformly continuous functions of bounded mean
 oscillation. -/
 theorem memVMO_iff_exists_tendsto_bmoSeminorm_sub :

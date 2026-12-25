@@ -8,35 +8,44 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential weights across the `L²` pairing
+# Exponential weights across the $`L^2` pairing
 
-Let `φ` be a real function on a measure space. The weights `exp(c φ)` and `exp(-c φ)` are
-reciprocal, so either can be moved across the `L²` pairing:
-`|⟪e, f⟫| ≤ ‖exp(-c φ) e‖₂ ‖exp(c φ) f‖₂` (`TauCeti.abs_inner_le_of_memLp_exp_mul_smul`). So if
-`‖u‖₂² ≤ |⟪e, A⟫|`, where the weight `exp(-c φ)` costs at most `q ‖u‖₂` on `e` and the weight
-`exp(c φ)` at most `a` on `u`, then `‖exp(c φ) u‖₂ ≤ a q ‖exp(c φ) A‖₂`
-(`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner`). More generally, if
-`‖u‖₂² ≤ ∑ᵢ |⟪eᵢ, Aᵢ⟫|` with `‖exp(-c φ) eᵢ‖₂ ≤ qᵢ ‖u‖₂`, then
-`‖exp(c φ) u‖₂ ≤ a ∑ᵢ qᵢ ‖exp(c φ) Aᵢ‖₂` (`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner`).
+Let $`\varphi` be a real function on a measure space. The weights $`\exp(c \varphi)` and
+$`\exp(-c \varphi)` are reciprocal, so either can be moved across the $`L^2` pairing:
+$`|\langle e, f \rangle| \le \|\exp(-c \varphi) e\|_2 \, \|\exp(c \varphi) f\|_2`
+({forward}`TauCeti.abs_inner_le_of_memLp_exp_mul_smul`). So if
+$`\|u\|_2^2 \le |\langle e, A \rangle|`, where the weight $`\exp(-c \varphi)` costs at most
+$`q \|u\|_2` on $`e` and the weight $`\exp(c \varphi)` at most $`a` on $`u`, then
+$`\|\exp(c \varphi) u\|_2 \le a q \|\exp(c \varphi) A\|_2`
+({forward}`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner`). More generally, if
+$`\|u\|_2^2 \le \sum_i |\langle e_i, A_i \rangle|` with
+$`\|\exp(-c \varphi) e_i\|_2 \le q_i \|u\|_2`, then
+$`\|\exp(c \varphi) u\|_2 \le a \sum_i q_i \|\exp(c \varphi) A_i\|_2`
+({forward}`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner`).
 
-Typically `u` lies in a space of decaying functions on which every weight costs a bounded factor,
+Typically $`u` lies in a space of decaying functions on which every weight costs a bounded factor,
 and the pairing inequality comes from an orthogonality relation. The basic instance is the
-orthogonal projection `Π` onto a subspace `V` of `L²`: if `φ ≥ 0` and the weight `exp(|c| φ)` costs
-at most `K` on every element of `V`, then `p = Π f` satisfies `‖p‖₂² = ⟪p, f⟫`, and of the weights
-`exp(± c φ)` on `p` one is at most one while the other costs at most `K`. Hence projection onto `V`
-and onto its orthogonal complement preserve decay at the rate `c`:
-`‖exp(c φ) Π f‖₂ ≤ K ‖exp(c φ) f‖₂` (`Submodule.eLpNorm_exp_mul_smul_starProjection_le`) and
-`‖exp(c φ) (f - Π f)‖₂ ≤ (1 + K) ‖exp(c φ) f‖₂`
-(`Submodule.eLpNorm_exp_mul_smul_sub_starProjection_le`). Elliptic operators on noncompact spaces
-whose essential spectrum avoids zero, such as gauge-fixed vortex operators, have finite-dimensional
-kernels of exponentially decaying functions, and these estimates carry the decay of the kernel to
-the projections that split off the kernel; the weight `φ` may be the
+orthogonal projection $`\Pi` onto a subspace $`V` of $`L^2`: if $`\varphi \ge 0` and the weight
+$`\exp(|c| \varphi)` costs at most $`K` on every element of $`V`, then $`p = \Pi f` satisfies
+$`\|p\|_2^2 = \langle p, f \rangle`, and of the weights $`\exp(\pm c \varphi)` on $`p` one is at
+most one while the other costs at most $`K`. Hence projection onto $`V` and onto its orthogonal
+complement preserve decay at the rate $`c`:
+$`\|\exp(c \varphi) \Pi f\|_2 \le K \|\exp(c \varphi) f\|_2`
+({forward}`Submodule.eLpNorm_exp_mul_smul_starProjection_le`) and
+$`\|\exp(c \varphi) (f - \Pi f)\|_2 \le (1 + K) \|\exp(c \varphi) f\|_2`
+({forward}`Submodule.eLpNorm_exp_mul_smul_sub_starProjection_le`). Elliptic operators on noncompact
+spaces whose essential spectrum avoids zero, such as gauge-fixed vortex operators, have
+finite-dimensional kernels of exponentially decaying functions, and these estimates carry the decay
+of the kernel to the projections that split off the kernel; the weight $`\varphi` may be the
 distance to a finite set, centred where the kernel functions concentrate.
 
-The radial weights `exp(c √(b + ‖z‖²))` are the case `φ z = √(b + ‖z‖²)`, studied in
-`TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Exp`.
+The radial weights $`\exp(c \sqrt{b + \|z\|^2})` are the case $`\varphi(z) = \sqrt{b + \|z\|^2}`,
+studied in {module -checked}`TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Exp`.
 -/
 
 public section
@@ -49,9 +58,10 @@ namespace TauCeti
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] {φ : X → ℝ}
 
-/-- **Moving an exponential weight across the `L²` pairing.** Let `φ` be a real function and let
-`e`, `f` be `L²` functions such that `exp(-c φ) e` and `exp(c φ) f` are square integrable. Then
-the `L²` pairing satisfies `|⟪e, f⟫| ≤ ‖exp(-c φ) e‖₂ ‖exp(c φ) f‖₂`. -/
+/-- *Moving an exponential weight across the $`L^2` pairing.* Let {lean}`φ` be a real function and
+let {lean}`e`, {lean}`f` be $`L^2` functions such that $`\exp(-c \varphi) e` and
+$`\exp(c \varphi) f` are square integrable. Then the $`L^2` pairing satisfies
+$`|\langle e, f \rangle| \le \|\exp(-c \varphi) e\|_2 \, \|\exp(c \varphi) f\|_2`. -/
 theorem abs_inner_le_of_memLp_exp_mul_smul {c : ℝ} {e f : Lp F 2 μ}
     (he : MemLp (fun z ↦ Real.exp (-c * φ z) • e z) 2 μ)
     (hf : MemLp (fun z ↦ Real.exp (c * φ z) • f z) 2 μ) :
@@ -67,9 +77,10 @@ theorem abs_inner_le_of_memLp_exp_mul_smul {c : ℝ} {e f : Lp F 2 μ}
   rw [hinner, ← Lp.norm_toLp _ he, ← Lp.norm_toLp _ hf]
   exact abs_real_inner_le_norm _ _
 
-/-- **Moving an exponential weight across the `L²` pairing, in `ℝ≥0∞`.** Let `φ` be a real
-function. For `L²` functions `e` and `f`, `|⟪e, f⟫| ≤ ‖exp(-c φ) e‖₂ ‖exp(c φ) f‖₂`, where the
-right side may be infinite. -/
+/-- *Moving an exponential weight across the $`L^2` pairing, in $`\mathbb{R}\ge0\infty`.* Let
+{lean}`φ` be a real function. For $`L^2` functions {lean}`e` and {lean}`f`,
+$`|\langle e, f \rangle| \le \|\exp(-c \varphi) e\|_2 \, \|\exp(c \varphi) f\|_2`, where the right
+side may be infinite. -/
 theorem ofReal_abs_inner_le_eLpNorm_exp_mul_smul_mul (c : ℝ) (e f : Lp F 2 μ) :
     ENNReal.ofReal |⟪e, f⟫| ≤ eLpNorm (fun z ↦ Real.exp (-c * φ z) • e z) 2 μ *
       eLpNorm (fun z ↦ Real.exp (c * φ z) • f z) 2 μ := by
@@ -100,10 +111,13 @@ theorem ofReal_abs_inner_le_eLpNorm_exp_mul_smul_mul (c : ℝ) (e f : Lp F 2 μ)
       rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal he',
         ENNReal.ofReal_toReal hf']
 
-/-- **A weighted bound from several pairing inequalities.** Let `φ` be a real function and let
-`u`, `e i`, `A i` be `L²` functions with `‖u‖₂² ≤ ∑ i ∈ s, |⟪e i, A i⟫|`. Suppose that the weight
-`exp(c φ)` costs at most `a` on `u` and that `‖exp(-c φ) e i‖₂ ≤ q i ‖u‖₂` for every `i ∈ s`. Then
-`‖exp(c φ) u‖₂ ≤ a ∑ i ∈ s, q i ‖exp(c φ) A i‖₂`, where either side may be infinite. -/
+/-- *A weighted bound from several pairing inequalities.* Let {lean}`φ` be a real function and let
+{lean}`u`, $`e(i)`, $`A(i)` be $`L^2` functions with
+$`\|u\|_2^2 \le \sum_{i \in s} |\langle e(i), A(i) \rangle|`. Suppose that the weight
+$`\exp(c \varphi)` costs at most {lean}`a` on {lean}`u` and that
+$`\|\exp(-c \varphi) e(i)\|_2 \le q(i) \|u\|_2` for every $`i \in s`. Then
+$`\|\exp(c \varphi) u\|_2 \le a \sum_{i \in s} q(i) \|\exp(c \varphi) A(i)\|_2`, where either side
+may be infinite. -/
 theorem eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner {ι : Type*} {s : Finset ι} {c : ℝ}
     {u : Lp F 2 μ} {e A : ι → Lp F 2 μ} {a : ℝ≥0} {q : ι → ℝ≥0}
     (hu : eLpNorm (fun z ↦ Real.exp (c * φ z) • u z) 2 μ ≤ a * eLpNorm u 2 μ)
@@ -136,12 +150,13 @@ theorem eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner {ι : Type*} {s : Finset 
     · exact (ENNReal.mul_le_mul_iff_right h (Lp.eLpNorm_ne_top u)).1 h₁
   exact hu.trans (by gcongr)
 
-/-- **A weighted bound from a pairing inequality.** Let `φ` be a real function and let `u`, `e`,
-`A` be `L²` functions with `‖u‖₂² ≤ |⟪e, A⟫|`. Suppose that the weight `exp(c φ)` costs at most `a`
-on `u` and that `‖exp(-c φ) e‖₂ ≤ q ‖u‖₂`. Then `‖exp(c φ) u‖₂ ≤ a q ‖exp(c φ) A‖₂`, where either
-side may be infinite.
+/-- *A weighted bound from a pairing inequality.* Let {lean}`φ` be a real function and let
+{lean}`u`, {lean}`e`, {lean}`A` be $`L^2` functions with $`\|u\|_2^2 \le |\langle e, A \rangle|`.
+Suppose that the weight $`\exp(c \varphi)` costs at most {lean}`a` on {lean}`u` and that
+$`\|\exp(-c \varphi) e\|_2 \le q \|u\|_2`. Then
+$`\|\exp(c \varphi) u\|_2 \le a q \|\exp(c \varphi) A\|_2`, where either side may be infinite.
 
-Typically `u` lies in a finite-dimensional space of decaying functions, on which every weight
+Typically {lean}`u` lies in a finite-dimensional space of decaying functions, on which every weight
 costs a bounded factor, and the pairing inequality comes from an orthogonality relation. -/
 theorem eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner {c : ℝ} {u e A : Lp F 2 μ} {a q : ℝ≥0}
     (hu : eLpNorm (fun z ↦ Real.exp (c * φ z) • u z) 2 μ ≤ a * eLpNorm u 2 μ)
@@ -153,8 +168,8 @@ theorem eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner {c : ℝ} {u e A : Lp F 2 μ}
     (e := fun _ : Unit ↦ e) (A := fun _ ↦ A) (q := fun _ ↦ q) hu (fun _ _ ↦ hqe)
     (by simpa using hinner)
 
-/-- For a nonnegative weight `φ`, the weighted norm `‖exp(c φ) g‖₂` is nondecreasing in the
-rate `c`. -/
+/-- For a nonnegative weight {lean}`φ`, the weighted norm $`\|\exp(c \varphi) g\|_2` is
+nondecreasing in the rate {lean}`c`. -/
 theorem eLpNorm_exp_mul_smul_mono (hφ : AEStronglyMeasurable φ μ) (hφ₀ : 0 ≤ᵐ[μ] φ)
     {c c' : ℝ} (hc : c ≤ c') (g : Lp F 2 μ) :
     eLpNorm (fun z ↦ Real.exp (c * φ z) • g z) 2 μ ≤
@@ -174,15 +189,17 @@ open TauCeti
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] {φ : X → ℝ}
 
-/-- **Projection onto a subspace of decaying functions preserves decay.** Let `φ ≥ 0` be a weight
-and `V` a subspace of `L²(μ; F)` with an orthogonal projection `Π`, on which the weight
-`exp(|c| φ)` costs at most `K`: `‖exp(|c| φ) u‖₂ ≤ K ‖u‖₂` for `u ∈ V`. Then every `f` satisfies
+/-- *Projection onto a subspace of decaying functions preserves decay.* Let $`\varphi \ge 0` be a
+weight and {lean}`V` a subspace of $`L^2(\mu; F)` with an orthogonal projection $`\Pi`, on which the
+weight $`\exp(|c| \varphi)` costs at most {lean}`K`: $`\|\exp(|c| \varphi) u\|_2 \le K \|u\|_2` for
+$`u \in V`. Then every {lean}`f` satisfies
 
-`‖exp(c φ) Π f‖₂ ≤ K ‖exp(c φ) f‖₂`,
+$`\|\exp(c \varphi) \Pi f\|_2 \le K \|\exp(c \varphi) f\|_2`,
 
-where either side may be infinite. For `c ≥ 0` the projection maps functions decaying like
-`exp(-c φ)` in `L²` to functions decaying at the same rate; for `c ≤ 0` it bounds
-`‖exp(-|c| φ) Π f‖₂` by `K ‖exp(-|c| φ) f‖₂`, which is control in the weaker weighted norm. -/
+where either side may be infinite. For $`c \ge 0` the projection maps functions decaying like
+$`\exp(-c \varphi)` in $`L^2` to functions decaying at the same rate; for $`c \le 0` it bounds
+$`\|\exp(-|c| \varphi) \Pi f\|_2` by $`K \|\exp(-|c| \varphi) f\|_2`, which is control in the weaker
+weighted norm. -/
 theorem eLpNorm_exp_mul_smul_starProjection_le (V : Submodule ℝ (Lp F 2 μ))
     [V.HasOrthogonalProjection] (hφ : AEStronglyMeasurable φ μ) (hφ₀ : 0 ≤ᵐ[μ] φ) {c : ℝ}
     {K : ℝ≥0} (hK : ∀ u ∈ V, eLpNorm (fun z ↦ Real.exp (|c| * φ z) • u z) 2 μ ≤ K * eLpNorm u 2 μ)
@@ -209,10 +226,11 @@ theorem eLpNorm_exp_mul_smul_starProjection_le (V : Submodule ℝ (Lp F 2 μ))
   · simpa using eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner (hw₀ c h0) (hw (-c) (neg_le_abs c))
       hpf
 
-/-- **Projection onto the orthogonal complement of a subspace of decaying functions preserves
-decay.** Under the hypotheses of `Submodule.eLpNorm_exp_mul_smul_starProjection_le`, the component
-`f - Π f` orthogonal to `V` satisfies `‖exp(c φ) (f - Π f)‖₂ ≤ (1 + K) ‖exp(c φ) f‖₂`, where either
-side may be infinite. -/
+/-- *Projection onto the orthogonal complement of a subspace of decaying functions preserves decay.*
+Under the hypotheses of {name}`Submodule.eLpNorm_exp_mul_smul_starProjection_le`, the component
+$`f - \Pi f` orthogonal to {lean}`V` satisfies
+$`\|\exp(c \varphi) (f - \Pi f)\|_2 \le (1 + K) \|\exp(c \varphi) f\|_2`, where either side may be
+infinite. -/
 theorem eLpNorm_exp_mul_smul_sub_starProjection_le (V : Submodule ℝ (Lp F 2 μ))
     [V.HasOrthogonalProjection] (hφ : AEStronglyMeasurable φ μ) (hφ₀ : 0 ≤ᵐ[μ] φ) {c : ℝ}
     {K : ℝ≥0} (hK : ∀ u ∈ V, eLpNorm (fun z ↦ Real.exp (|c| * φ z) • u z) 2 μ ≤ K * eLpNorm u 2 μ)

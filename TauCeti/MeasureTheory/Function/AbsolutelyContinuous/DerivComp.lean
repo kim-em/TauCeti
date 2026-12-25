@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Reparam
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousSubstitution.Antitone
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
+set_option doc.verso true
+
 /-!
 # The almost-everywhere chain rule for absolutely continuous curves
 

@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face weights for plumbing-lattice cubes
 
 This file adds the codimension-one face bookkeeping needed for the cubical boundary in
-Némethi's lattice homology. A cube with base point `x` and directions `S` has two faces in a
-direction `v`: the lower face with the same base point and directions `S.erase v`, and the
-upper face with base point `x + E_v` and directions `S.erase v`.
+Némethi's lattice homology. A cube with base point $`x` and directions $`S` has two faces in a
+direction $`v`: the lower face with the same base point and directions $`S \setminus \{v\}`, and the
+upper face with base point $`x + E_v` and directions {name}`Finset.erase` of $`S` and $`v`.
 
 The cube weight is the maximum of the point weights over all vertices, so each face weight is
 bounded above by the ambient cube weight. The resulting nonnegative differences are the
-exponents of the `U`-powers in the lattice-homology differential (`Plumbing/Differential`).
+exponents of the $`U`-powers in the lattice-homology differential
+({module -checked}`TauCeti.LowDimTopology.Plumbing.Differential`).
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.cubeVertices_upperFace_subset`: the upper face's vertices are
-  vertices of the ambient cube, when `v ∈ S`.
-* `TauCeti.PlumbingGraph.characteristicUpperFaceWeight_le`: the upper face weight is bounded by
-  the ambient cube weight.
-* `TauCeti.PlumbingGraph.characteristicLowerFaceExponent` and
-  `TauCeti.PlumbingGraph.characteristicUpperFaceExponent`: the corresponding natural-number
+* {forward}`TauCeti.PlumbingGraph.cubeVertices_upperFace_subset`: the upper face's vertices are
+  vertices of the ambient cube, when $`v \in S`.
+* {forward}`TauCeti.PlumbingGraph.characteristicUpperFaceWeight_le`: the upper face weight is
+  bounded by the ambient cube weight.
+* {forward}`TauCeti.PlumbingGraph.characteristicLowerFaceExponent` and
+  {forward}`TauCeti.PlumbingGraph.characteristicUpperFaceExponent`: the corresponding natural-number
   weight differences.
 
 ## References
@@ -68,14 +72,14 @@ theorem characteristicUpperFaceWeight_le {x : V → ℤ} {S : Finset V} {v : V} 
   exact P.characteristicWeight_le_characteristicCubeWeight k
     (cubeVertices_upperFace_subset hv hy)
 
-/-- The nonnegative `U`-exponent contributed by the lower face in a cube direction. -/
+/-- The nonnegative $`U`-exponent contributed by the lower face in a cube direction. -/
 noncomputable def characteristicLowerFaceExponent
     (x : V → ℤ) (S : Finset V) (v : V) : ℕ :=
   Int.toNat (P.characteristicCubeWeight k x S -
     P.characteristicCubeWeight k x (S.erase v))
 
-/-- The lower-face exponent, cast back to `ℤ`, is the difference between the ambient cube weight
-and the lower face weight. -/
+/-- The lower-face exponent, cast back to $`\mathbb{Z}`, is the difference between the ambient cube
+weight and the lower face weight. -/
 @[simp]
 theorem characteristicLowerFaceExponent_natCast
     {x : V → ℤ} {S : Finset V} {v : V} :
@@ -99,14 +103,14 @@ theorem characteristicLowerFaceExponent_eq_zero_iff
   · intro h
     rw [characteristicLowerFaceExponent, h, sub_self, Int.toNat_zero]
 
-/-- The nonnegative `U`-exponent contributed by the upper face in a direction. -/
+/-- The nonnegative $`U`-exponent contributed by the upper face in a direction. -/
 noncomputable def characteristicUpperFaceExponent
     (x : V → ℤ) (S : Finset V) {v : V} (_hv : v ∈ S) : ℕ :=
   Int.toNat (P.characteristicCubeWeight k x S -
     P.characteristicCubeWeight k (x + Pi.single v (1 : ℤ)) (S.erase v))
 
-/-- The upper-face exponent, cast back to `ℤ`, is the difference between the ambient cube weight
-and the upper face weight. -/
+/-- The upper-face exponent, cast back to $`\mathbb{Z}`, is the difference between the ambient cube
+weight and the upper face weight. -/
 @[simp]
 theorem characteristicUpperFaceExponent_natCast
     {x : V → ℤ} {S : Finset V} {v : V} (hv : v ∈ S) :

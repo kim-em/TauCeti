@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Compactness.SigmaCompact
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous functions and the product σ-algebra
@@ -22,20 +25,21 @@ are σ-compact and the second is Hausdorff, or when the first is σ-compact and 
 without separation assumptions. Neither factor needs to be second countable. In the second case
 the function is also strongly measurable, its range being separable.
 
-We first treat a compact second factor. Currying gives a continuous map into the metrizable
-space of continuous functions on that factor. Its σ-compact range is separable; evaluation on
-this range is measurable by Mathlib's Carathéodory theorem
-`MeasureTheory.measurable_uncurry_of_continuous_of_measurable`. A countable compact cover of the
-second factor then gives the general result.
+We first treat a compact second factor. Currying gives a continuous map into the metrizable space of
+continuous functions on that factor. Its σ-compact range is separable; evaluation on this range is
+measurable by Mathlib's Carathéodory theorem
+{name}`MeasureTheory.measurable_uncurry_of_continuous_of_measurable`. A countable compact cover of
+the second factor then gives the general result.
 
 In particular, on a σ-compact Hausdorff topological group, the scalar function
-`(x, y) ↦ f (y⁻¹ * x)` is product-measurable for continuous real `f`. This supplies the
+$`(x, y) \mapsto f(y^{-1} x)` is product-measurable for continuous real $`f`. This supplies the
 continuous-generator step in measurable convolution arguments, without asserting that group
 multiplication itself is measurable for the product Borel σ-algebra.
 
-The lemmas `OpensMeasurableSpace.of_prod_left` and `OpensMeasurableSpace.of_prod_right` show that
-if the product σ-algebra contains the open sets of `X × Y`, then each factor has measurable open
-sets provided the other factor is nonempty.
+The lemmas {forward}`OpensMeasurableSpace.of_prod_left` and
+{forward}`OpensMeasurableSpace.of_prod_right` show that if the product σ-algebra contains the open
+sets of $`X \times Y`, then each factor has measurable open sets provided the other factor is
+nonempty.
 -/
 
 public section
@@ -116,8 +120,8 @@ theorem Continuous.measurable_prod_of_sigmaCompact
         (hlocal n hs)
 
 /-- If the product of two topological spaces, the second nonempty, has the Borel property
-`OpensMeasurableSpace` for the product σ-algebra, so does the first factor: an open set `s` is
-the preimage of the measurable open set `s ×ˢ univ` under `x ↦ (x, b)`. -/
+{name}`OpensMeasurableSpace` for the product σ-algebra, so does the first factor: an open set $`s`
+is the preimage of the measurable open set {forward_lean}`s ×ˢ univ` under $`x \mapsto (x, b)`. -/
 theorem OpensMeasurableSpace.of_prod_left {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [TopologicalSpace Y] [MeasurableSpace Y] [Nonempty Y] [OpensMeasurableSpace (X × Y)] :
     OpensMeasurableSpace X := by
@@ -127,8 +131,8 @@ theorem OpensMeasurableSpace.of_prod_left {X Y : Type*} [TopologicalSpace X] [Me
   rw [this]
   exact (hs.prod isOpen_univ).measurableSet.preimage (measurable_prodMk_right)
 
-/-- If the product σ-algebra on `X × Y` contains every open set and `X` is nonempty, then every
-open set of `Y` is measurable. -/
+/-- If the product σ-algebra on $`X \times Y` contains every open set and {lean}`X` is nonempty,
+then every open set of {lean}`Y` is measurable. -/
 theorem OpensMeasurableSpace.of_prod_right {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [TopologicalSpace Y] [MeasurableSpace Y] [Nonempty X] [OpensMeasurableSpace (X × Y)] :
     OpensMeasurableSpace Y := by

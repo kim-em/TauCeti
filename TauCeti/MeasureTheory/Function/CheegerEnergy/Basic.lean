@@ -9,58 +9,66 @@ public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.MeasureTheory.Function.LocalLipschitzConstant
 public import TauCeti.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cheeger energy of a metric-measure space
 
-Let `X` be an extended pseudometric space with a measure `m`. The *Cheeger energy* of a function
-`f ∈ L²(X, m)` is the relaxation of the Dirichlet energy of Lipschitz functions,
+Let $`X` be an extended pseudometric space with a measure $`m`. The _Cheeger energy_ of a function
+$`f \in L^2(X, m)` is the relaxation of the Dirichlet energy of Lipschitz functions,
 
-`Ch(f) = ½ inf { liminf_n ∫ |D uₙ|² dm | uₙ Lipschitz, uₙ → f in L²(X, m) }`,
+$`\operatorname{Ch}(f) = \frac{1}{2} \inf \{ \liminf_n \int |D u_n|^2 \, dm \mid u_n \text{ Lipschitz}, u_n \to f \text{ in } L^2(X, m) \}`,
 
-where `|D u|` is the local Lipschitz constant `TauCeti.localLipschitzConstant u` of `u`. It is the
-energy whose `L²` gradient flow is the heat flow of a metric-measure space; a metric-measure space
-is *infinitesimally Hilbertian* when it is a quadratic form, and the Riemannian curvature-dimension
-condition `RCD(K, ∞)` asks for this on top of the curvature-dimension condition `CD(K, ∞)`.
+where $`|D u|` is the local Lipschitz constant {name}`TauCeti.localLipschitzConstant` $`u` of $`u`.
+It is the energy whose $`L^2` gradient flow is the heat flow of a metric-measure space; a
+metric-measure space is _infinitesimally Hilbertian_ when it is a quadratic form, and the Riemannian
+curvature-dimension condition $`\operatorname{RCD}(K, \infty)` asks for this on top of the
+curvature-dimension condition $`\operatorname{CD}(K, \infty)`.
 
-The definition `TauCeti.cheegerEnergy m` is the lower semicontinuous envelope on `L²(X, m)` of the
-functional equal to `½ ∫ |D u|² dm` on the classes of Lipschitz functions `u` (minimized over the
-Lipschitz representatives) and to `∞` elsewhere: at `f` it is the supremum over the
-neighbourhoods `s` of `f` of the infimum of `½ ∫ |D u|² dm` over the Lipschitz `u` whose class lies
-in `s`. It is therefore lower semicontinuous on `L²(X, m)`
-(`TauCeti.lowerSemicontinuous_cheegerEnergy`), and the formula of Ambrosio–Gigli–Savaré, an
-infimum over sequences of Lipschitz functions converging in `L²`, is a theorem
-(`TauCeti.cheegerEnergy_eq_iInf_liminf`): the Cheeger energy is at most the lower limit of the
-energies along every such sequence, and is the limit of the energies along a suitable one.
+The definition {forward}`TauCeti.cheegerEnergy` with respect to $`m` is the lower semicontinuous
+envelope on $`L^2(X, m)` of the functional equal to $`\frac{1}{2} \int |D u|^2 \, dm` on the classes
+of Lipschitz functions $`u` (minimized over the Lipschitz representatives) and to $`\infty`
+elsewhere: at $`f` it is the supremum over the neighbourhoods $`s` of $`f` of the infimum of
+$`\frac{1}{2} \int |D u|^2 \, dm` over the Lipschitz $`u` whose class lies in $`s`. It is therefore
+lower semicontinuous on $`L^2(X, m)` ({forward}`TauCeti.lowerSemicontinuous_cheegerEnergy`), and the
+formula of Ambrosio–Gigli–Savaré, an infimum over sequences of Lipschitz functions converging in
+$`L^2`, is a theorem ({forward}`TauCeti.cheegerEnergy_eq_iInf_liminf`): the Cheeger energy is at
+most the lower limit of the energies along every such sequence, and is the limit of the energies
+along a suitable one.
 
-The Cheeger energy is convex (`TauCeti.convexOn_cheegerEnergy`), since the local Lipschitz
+The Cheeger energy is convex ({forward}`TauCeti.convexOn_cheegerEnergy`), since the local Lipschitz
 constant is subadditive and positively homogeneous and the square is convex, and it is
-`2`-homogeneous: `Ch(c f) = |c|² Ch(f)` (`TauCeti.cheegerEnergy_smul`).
+$`2`-homogeneous: $`\operatorname{Ch}(c f) = |c|^2 \operatorname{Ch}(f)`
+({forward}`TauCeti.cheegerEnergy_smul`).
 
 ## Main definitions
 
-* `TauCeti.cheegerEnergy m f`: the Cheeger energy of `f ∈ L²(X, m)`.
-* `TauCeti.cheegerEnergyDomain m`: its domain, the classes of finite Cheeger energy.
+* {forward}`TauCeti.cheegerEnergy` with respect to $`m` at $`f`: the Cheeger energy of
+  $`f \in L^2(X, m)`.
+* {forward}`TauCeti.cheegerEnergyDomain` with respect to $`m`: its domain, the classes of finite
+  Cheeger energy.
 
 ## Main results
 
-* `TauCeti.cheegerEnergy_le_lintegral`: the Cheeger energy of a Lipschitz function is at most
-  `½ ∫ |D u|² dm`.
-* `TauCeti.lowerSemicontinuous_cheegerEnergy`: lower semicontinuity on `L²(X, m)`.
-* `TauCeti.cheegerEnergy_le_liminf` and `TauCeti.exists_tendsto_cheegerEnergy`: the lower bound
-  along Lipschitz approximations, and an optimal approximating sequence.
-* `TauCeti.cheegerEnergy_eq_iInf_liminf`: the sequential formula.
-* `TauCeti.convexOn_cheegerEnergy` and `TauCeti.cheegerEnergy_smul`: convexity and
-  `2`-homogeneity.
-* `TauCeti.cheegerEnergyDomain`: the Sobolev space `W^{1,2}(X, d, m)` of classes of finite Cheeger
-  energy, a linear subspace of `L²(X, m)`.
+* {forward}`TauCeti.cheegerEnergy_le_lintegral`: the Cheeger energy of a Lipschitz function is at
+  most $`\frac{1}{2} \int |D u|^2 \, dm`.
+* {forward}`TauCeti.lowerSemicontinuous_cheegerEnergy`: lower semicontinuity on $`L^2(X, m)`.
+* {forward}`TauCeti.cheegerEnergy_le_liminf` and {forward}`TauCeti.exists_tendsto_cheegerEnergy`:
+  the lower bound along Lipschitz approximations, and an optimal approximating sequence.
+* {forward}`TauCeti.cheegerEnergy_eq_iInf_liminf`: the sequential formula.
+* {forward}`TauCeti.convexOn_cheegerEnergy` and {forward}`TauCeti.cheegerEnergy_smul`: convexity and
+  $`2`-homogeneity.
+* {forward}`TauCeti.cheegerEnergyDomain`: the Sobolev space $`W^{1,2}(X, d, m)` of classes of finite
+  Cheeger energy, a linear subspace of $`L^2(X, m)`.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Calculus and heat flow in metric measure spaces and
   applications to spaces with Ricci bounds from below*, Invent. Math. 195 (2014), 289--391,
   Section 4.1.
-* J. Cheeger, *Differentiability of Lipschitz functions on metric measure spaces*, Geom. Funct.
+* J. Cheeger, _Differentiability of Lipschitz functions on metric measure spaces_, Geom. Funct.
   Anal. 9 (1999), 428--517.
 -/
 
@@ -76,10 +84,11 @@ namespace TauCeti
 variable {X : Type*} [PseudoEMetricSpace X] [MeasurableSpace X] {m : Measure X}
 
 variable (m) in
-/-- The *Cheeger energy* of `f ∈ L²(X, m)`: the lower semicontinuous envelope on `L²(X, m)` of
-`½ ∫ |D u|² dm` over the Lipschitz functions `u`, where `|D u|` is the local Lipschitz constant.
-At `f` it is the supremum, over the neighbourhoods `s` of `f`, of the infimum of
-`½ ∫ |D u|² dm` over the Lipschitz functions `u` whose class lies in `s`. -/
+/-- The _Cheeger energy_ of $`f \in L^2(X, m)`: the lower semicontinuous envelope on $`L^2(X, m)` of
+$`\frac{1}{2} \int |D u|^2 \, dm` over the Lipschitz functions $`u`, where $`|D u|` is the local
+Lipschitz constant. At {lean}`f` it is the supremum, over the neighbourhoods $`s` of {lean}`f`, of
+the infimum of $`\frac{1}{2} \int |D u|^2 \, dm` over the Lipschitz functions $`u` whose class lies
+in $`s`. -/
 def cheegerEnergy (f : Lp ℝ 2 m) : ℝ≥0∞ :=
   ⨆ s ∈ 𝓝 f, ⨅ (u : X → ℝ) (_ : ∃ K, LipschitzWith K u) (hu : MemLp u 2 m) (_ : hu.toLp u ∈ s),
     (∫⁻ x, localLipschitzConstant u x ^ 2 ∂m) / 2
@@ -91,7 +100,8 @@ theorem cheegerEnergy_def (f : Lp ℝ 2 m) :
       (_ : hu.toLp u ∈ s), (∫⁻ x, localLipschitzConstant u x ^ 2 ∂m) / 2 :=
   (rfl)
 
-/-- The Cheeger energy of the class of a Lipschitz function `u` is at most `½ ∫ |D u|² dm`. -/
+/-- The Cheeger energy of the class of a Lipschitz function {lean}`u` is at most
+$`\frac{1}{2} \int |D u|^2 \, dm`. -/
 theorem cheegerEnergy_le_lintegral {u : X → ℝ} {K : ℝ≥0} (hK : LipschitzWith K u)
     (hu : MemLp u 2 m) :
     cheegerEnergy m (hu.toLp u) ≤ (∫⁻ x, localLipschitzConstant u x ^ 2 ∂m) / 2 := by
@@ -99,20 +109,20 @@ theorem cheegerEnergy_le_lintegral {u : X → ℝ} {K : ℝ≥0} (hK : Lipschitz
   exact iSup₂_le fun s hs ↦ iInf_le_of_le u <| iInf_le_of_le ⟨K, hK⟩ <| iInf_le_of_le hu <|
     iInf_le_of_le (mem_of_mem_nhds hs) le_rfl
 
-/-- The Cheeger energy of `0` is `0`. -/
+/-- The Cheeger energy of $`0` is $`0`. -/
 @[simp]
 theorem cheegerEnergy_zero : cheegerEnergy m 0 = 0 := by
   have h := cheegerEnergy_le_lintegral (m := m) (u := 0) (LipschitzWith.const (0 : ℝ)) MemLp.zero
   rw [MemLp.toLp_zero] at h
   exact nonpos_iff_eq_zero.1 (h.trans (by simp [Pi.zero_def]))
 
-/-- The Cheeger energy is lower semicontinuous on `L²(X, m)`. -/
+/-- The Cheeger energy is lower semicontinuous on $`L^2(X, m)`. -/
 theorem lowerSemicontinuous_cheegerEnergy : LowerSemicontinuous (cheegerEnergy m) := by
   rw [funext (cheegerEnergy_def m)]
   exact lowerSemicontinuous_iSup_nhds _
 
-/-- Along Lipschitz functions `uᵢ` whose classes converge to `f` in `L²(X, m)`, the Cheeger energy
-of `f` is at most the lower limit of `½ ∫ |D uᵢ|² dm`. -/
+/-- Along Lipschitz functions $`u_i` whose classes converge to {lean}`f` in $`L^2(X, m)`, the
+Cheeger energy of {lean}`f` is at most the lower limit of $`\frac{1}{2} \int |D u_i|^2 \, dm`. -/
 theorem cheegerEnergy_le_liminf {ι : Type*} {l : Filter ι} {u : ι → X → ℝ}
     (hlip : ∀ i, ∃ K, LipschitzWith K (u i)) (hu : ∀ i, MemLp (u i) 2 m) {f : Lp ℝ 2 m}
     (hf : Tendsto (fun i ↦ (hu i).toLp (u i)) l (𝓝 f)) :
@@ -123,8 +133,9 @@ theorem cheegerEnergy_le_liminf {ι : Type*} {l : Filter ι} {u : ι → X → �
   exact iInf_le_of_le (u i) <| iInf_le_of_le (hlip i) <| iInf_le_of_le (hu i) <|
     iInf_le_of_le hi le_rfl
 
-/-- A function of finite Cheeger energy is the limit in `L²(X, m)` of the classes of Lipschitz
-functions `uₙ` whose energies `½ ∫ |D uₙ|² dm` converge to its Cheeger energy. -/
+/-- A function of finite Cheeger energy is the limit in $`L^2(X, m)` of the classes of Lipschitz
+functions $`u_n` whose energies $`\frac{1}{2} \int |D u_n|^2 \, dm` converge to its Cheeger energy.
+-/
 theorem exists_tendsto_cheegerEnergy {f : Lp ℝ 2 m} (hf : cheegerEnergy m f ≠ ∞) :
     ∃ (u : ℕ → X → ℝ) (hu : ∀ n, MemLp (u n) 2 m), (∀ n, ∃ K, LipschitzWith K (u n)) ∧
       Tendsto (fun n ↦ (hu n).toLp (u n)) atTop (𝓝 f) ∧
@@ -154,9 +165,10 @@ theorem exists_tendsto_cheegerEnergy {f : Lp ℝ 2 m} (hf : cheegerEnergy m f �
     simpa using tendsto_const_nhds.add ENNReal.tendsto_inv_nat_nhds_zero
   exact (limsup_le_limsup (Eventually.of_forall fun n ↦ (hE n).le)).trans hlim.limsup_eq.le
 
-/-- The **Cheeger energy** of `f ∈ L²(X, m)` is the infimum, over the sequences of Lipschitz
-functions `uₙ` whose classes converge to `f` in `L²(X, m)`, of the lower limit of
-`½ ∫ |D uₙ|² dm`. This is the formula by which Ambrosio–Gigli–Savaré define the Cheeger energy.
+/-- The *Cheeger energy* of $`f \in L^2(X, m)` is the infimum, over the sequences of Lipschitz
+functions $`u_n` whose classes converge to {lean}`f` in $`L^2(X, m)`, of the lower limit of
+$`\frac{1}{2} \int |D u_n|^2 \, dm`. This is the formula by which Ambrosio–Gigli–Savaré define the
+Cheeger energy.
 -/
 theorem cheegerEnergy_eq_iInf_liminf (f : Lp ℝ 2 m) :
     cheegerEnergy m f = ⨅ (u : ℕ → X → ℝ) (_ : ∀ n, ∃ K, LipschitzWith K (u n))
@@ -172,15 +184,15 @@ theorem cheegerEnergy_eq_iInf_liminf (f : Lp ℝ 2 m) :
 
 /-! ### Convexity and homogeneity -/
 
-/-- Scaling `u` by `c` scales `½ ∫ |D u|² dm` by `|c|²`. -/
+/-- Scaling {lean}`u` by {lean}`c` scales $`\frac{1}{2} \int |D u|^2 \, dm` by $`|c|^2`. -/
 private theorem lintegral_localLipschitzConstant_smul_sq_div_two (c : ℝ) (u : X → ℝ) :
     (∫⁻ x, localLipschitzConstant (c • u) x ^ 2 ∂m) / 2 =
       ‖c‖ₑ ^ 2 * ((∫⁻ x, localLipschitzConstant u x ^ 2 ∂m) / 2) := by
   simp_rw [localLipschitzConstant_const_smul, mul_pow]
   rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top eNorm_ne_top), mul_div_assoc]
 
-/-- For a convex combination of a continuous `u` and any `v`, the energy `½ ∫ |D ·|² dm` is at most
-the convex combination of the energies. -/
+/-- For a convex combination of a continuous {lean}`u` and any {lean}`v`, the energy
+$`\frac{1}{2} \int |D \cdot|^2 \, dm` is at most the convex combination of the energies. -/
 private theorem lintegral_localLipschitzConstant_smul_add_smul_sq_div_two_le
     [OpensMeasurableSpace X] {u : X → ℝ} (hu : Continuous u) (v : X → ℝ) {a b : ℝ≥0}
     (hab : a + b = 1) :
@@ -263,7 +275,8 @@ private theorem cheegerEnergy_smul_le (c : ℝ) (f : Lp ℝ 2 m) :
   simp_rw [lintegral_localLipschitzConstant_smul_sq_div_two]
   exact (ENNReal.Tendsto.const_mul hE (Or.inr (ENNReal.pow_ne_top eNorm_ne_top))).liminf_eq
 
-/-- The Cheeger energy is `2`-homogeneous: `Ch(c f) = |c|² Ch(f)`. -/
+/-- The Cheeger energy is $`2`-homogeneous: $`\operatorname{Ch}(c f) = |c|^2 \operatorname{Ch}(f)`.
+-/
 @[simp]
 theorem cheegerEnergy_smul (c : ℝ) (f : Lp ℝ 2 m) :
     cheegerEnergy m (c • f) = ‖c‖ₑ ^ 2 * cheegerEnergy m f := by
@@ -278,17 +291,17 @@ theorem cheegerEnergy_smul (c : ℝ) (f : Lp ℝ 2 m) :
         rw [← mul_assoc, ← mul_pow, eNorm_inv hc,
           ENNReal.mul_inv_cancel (eNorm_ne_zero.2 hc) eNorm_ne_top, one_pow, one_mul]
 
-/-- The Cheeger energy of `-f` is that of `f`. -/
+/-- The Cheeger energy of $`-f` is that of {lean}`f`. -/
 @[simp]
 theorem cheegerEnergy_neg (f : Lp ℝ 2 m) : cheegerEnergy m (-f) = cheegerEnergy m f := by
   simpa using cheegerEnergy_smul (-1) f
 
-/-! ### The Sobolev space `W^{1,2}` -/
+/-! ### The Sobolev space $`W^{1,2}` -/
 
 variable (m) in
-/-- The *domain* of the Cheeger energy: the classes `f ∈ L²(X, m)` of finite Cheeger energy. This
-is the Sobolev space `W^{1,2}(X, d, m)` of the metric-measure space; it is a linear subspace of
-`L²(X, m)` since the Cheeger energy is convex and `2`-homogeneous. -/
+/-- The _domain_ of the Cheeger energy: the classes $`f \in L^2(X, m)` of finite Cheeger energy.
+This is the Sobolev space $`W^{1,2}(X, d, m)` of the metric-measure space; it is a linear subspace
+of $`L^2(X, m)` since the Cheeger energy is convex and $`2`-homogeneous. -/
 def cheegerEnergyDomain [OpensMeasurableSpace X] : Submodule ℝ (Lp ℝ 2 m) where
   carrier := {f | cheegerEnergy m f ≠ ∞}
   zero_mem' := by simp

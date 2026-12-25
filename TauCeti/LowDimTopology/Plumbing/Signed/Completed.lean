@@ -12,99 +12,105 @@ public import TauCeti.RingTheory.PowerSeries.Basic
 public import TauCeti.RingTheory.PowerSeries.CompletedLinearCombination
 import Mathlib.RingTheory.ZMod
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed oriented lattice complex and its reduction modulo two
 
-The oriented lattice complex of a plumbing graph (`TauCeti.PlumbingGraph.signedLatticeDifferential`)
-is the free `R[U]`-module on the cubes `(x, S)` of the lattice `V → ℤ`. This file constructs its
-**completion** over `R[[U]]`: a completed chain is an arbitrary function from the cubes to
-`R[[U]]`, the full direct product over the cubes, with no condition on its support. This is the
-carrier on which Zemke compares lattice homology with Heegaard Floer homology, here for an
-arbitrary coefficient ring and with Némethi's signs.
+The oriented lattice complex of a plumbing graph
+({name}`TauCeti.PlumbingGraph.signedLatticeDifferential`) is the free $`R[U]`-module on the cubes
+$`(x, S)` of the lattice $`V \to \mathbb{Z}`. This file constructs its *completion* over $`R[[U]]`:
+a completed chain is an arbitrary function from the cubes to $`R[[U]]`, the full direct product over
+the cubes, with no condition on its support. This is the carrier on which Zemke compares lattice
+homology with Heegaard Floer homology, here for an arbitrary coefficient ring and with Némethi's
+signs.
 
 The differential extends to the product because every cube is a face of only finitely many cubes:
-`(y, T)` is the lower face of `(y, T ∪ {v})` and the upper face of `(y - E_v, T ∪ {v})` for
-`v ∉ T`, and of no other cube
-(`TauCeti.PlumbingCube.finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero`). So the
+$`(y, T)` is the lower face of $`(y, T \cup \{v\})` and the upper face of $`(y - E_v, T \cup \{v\})`
+for $`v \notin T`, and of no other cube
+({name}`TauCeti.PlumbingCube.finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero`). So the
 completed boundary
 
-`(∂ c) D = ∑ᶠ C, ⟨∂ C, D⟩ c C`
+$`(\partial c)(D) = \sum^{f}_{C} \langle \partial C, D \rangle \, c(C)`
 
-(`TauCeti.PlumbingCube.completedSignedWeightedBoundary`), where `⟨∂ C, D⟩ ∈ R[U]` is the
-coefficient of `D` in the oriented weighted boundary of `C`, is a finite sum in every component:
-it is the completion `TauCeti.completedLinearCombination` of the column-finite boundary.
-It is constructed for every cube weight, squares to zero for a face-monotone weight
-(`TauCeti.PlumbingCube.completedSignedWeightedBoundary_comp_self`), extends the boundary of
-finitely supported chains (`TauCeti.PlumbingCube.completedSignedWeightedBoundary_coe`), and is
-natural in the coefficient ring
-(`TauCeti.PlumbingCube.completedSignedWeightedBoundary_completedChainMap`). For the characteristic
-weight it is the completed oriented lattice differential
-(`TauCeti.PlumbingGraph.completedSignedLatticeDifferential`).
+({forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary`), where
+$`\langle\partial C, D\rangle \in R[U]` is the coefficient of $`D` in the oriented weighted boundary
+of $`C`, is a finite sum in every component: it is the completion
+{name}`TauCeti.completedLinearCombination` of the column-finite boundary. It is constructed for
+every cube weight, squares to zero for a face-monotone weight
+({forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_comp_self`), extends the boundary of
+finitely supported chains ({forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_coe`), and
+is natural in the coefficient ring
+({forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_completedChainMap`). For the
+characteristic weight it is the completed oriented lattice differential
+({forward}`TauCeti.PlumbingGraph.completedSignedLatticeDifferential`).
 
-The second half of the file reduces the completed complex over `ℤ[[U]]` modulo two. Reducing
-every coefficient of a power series modulo two is onto, with kernel the multiples of `2`
-(`PowerSeries.ker_map_of_ker_eq_span_singleton`), and `2` acts injectively on the completed
+The second half of the file reduces the completed complex over $`\mathbb{Z}[[U]]` modulo two.
+Reducing every coefficient of a power series modulo two is onto, with kernel the multiples of $`2`
+({name}`PowerSeries.ker_map_of_ker_eq_span_singleton`), and $`2` acts injectively on the completed
 integral chains, so there is a short exact sequence of completed complexes
 
-`0 → C(ℤ[[U]]) --2--> C(ℤ[[U]]) --> C(𝔽₂[[U]]) → 0`.
+$`0 \to C(\mathbb{Z}[[U]]) --2-\to C(\mathbb{Z}[[U]]) -\to C(\mathbb{F}_2[[U]]) \to 0`.
 
-Writing `H_ℤ` and `H_𝔽₂` for the homologies of the completed complexes over `ℤ[[U]]` and
-`𝔽₂[[U]]`, the reduction on homology
-(`TauCeti.PlumbingGraph.completedLatticeHomologyReduction`) and the Bockstein map
-(`TauCeti.PlumbingGraph.completedLatticeBockstein`) form an exact sequence
+Writing $`H_{\mathbb{Z}}` and $`H_{\mathbb{F}_2}` for the homologies of the completed complexes over
+$`\mathbb{Z}[[U]]` and $`\mathbb{F}_2[[U]]`, the reduction on homology
+({forward}`TauCeti.PlumbingGraph.completedLatticeHomologyReduction`) and the Bockstein map
+({forward}`TauCeti.PlumbingGraph.completedLatticeBockstein`) form an exact sequence
 
-`H_ℤ --2--> H_ℤ --> H_𝔽₂ --β--> H_ℤ --2--> H_ℤ`,
+$`H_{\mathbb{Z}} \xrightarrow{2} H_{\mathbb{Z}} \to H_{\mathbb{F}_2} \xrightarrow{\beta} H_{\mathbb{Z}} \xrightarrow{2} H_{\mathbb{Z}}`,
 
 and there is a universal coefficient sequence
 
-`0 → H_ℤ ⧸ 2 H_ℤ → H_𝔽₂ → Tor₁^{ℤ[[U]]}(H_ℤ, ℤ[[U]] ⧸ (2)) → 0`,
+$`0 \to H_{\mathbb{Z}} / 2 H_{\mathbb{Z}} \to H_{\mathbb{F}_2} \to \operatorname{Tor}_1^{\mathbb{Z}[[U]]}(H_{\mathbb{Z}}, \mathbb{Z}[[U]] / (2)) \to 0`,
 
-with last map `TauCeti.PlumbingGraph.completedLatticeTorOneMap`. So the completed
-characteristic-two lattice homology is the reduction of the completed integral one exactly when
-the latter has no `2`-torsion (`TauCeti.PlumbingGraph.completedLatticeBockstein_eq_zero_iff`). This
-is the completed counterpart of the comparison of the finitely supported complexes in
-`TauCeti.LowDimTopology.Plumbing.Signed.Reduction`; it compares the chain complexes and does not
-assume that completion commutes with homology.
+with last map {forward}`TauCeti.PlumbingGraph.completedLatticeTorOneMap`. So the completed
+characteristic-two lattice homology is the reduction of the completed integral one exactly when the
+latter has no $`2`-torsion ({forward}`TauCeti.PlumbingGraph.completedLatticeBockstein_eq_zero_iff`).
+This is the completed counterpart of the comparison of the finitely supported complexes in
+{module -checked}`TauCeti.LowDimTopology.Plumbing.Signed.Reduction`; it compares the chain complexes
+and does not assume that completion commutes with homology.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.completedSignedWeightedBoundary`: the completed oriented weighted
-  boundary on the functions from the cubes to `R[[U]]`.
-* `TauCeti.PlumbingGraph.completedSignedLatticeDifferential`: the completed oriented lattice
-  differential.
-* `TauCeti.PlumbingGraph.completedLatticeHomologyReduction`,
-  `TauCeti.PlumbingGraph.completedLatticeBockstein` and
-  `TauCeti.PlumbingGraph.completedLatticeTorOneMap`: the reduction modulo two, the Bockstein map
-  and the `Tor₁` map of the completed lattice homology.
+* {forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary`: the completed oriented weighted
+  boundary on the functions from the cubes to $`R[[U]]`.
+* {forward}`TauCeti.PlumbingGraph.completedSignedLatticeDifferential`: the completed oriented
+  lattice differential.
+* {forward}`TauCeti.PlumbingGraph.completedLatticeHomologyReduction`,
+  {forward}`TauCeti.PlumbingGraph.completedLatticeBockstein` and
+  {forward}`TauCeti.PlumbingGraph.completedLatticeTorOneMap`: the reduction modulo two, the
+  Bockstein map and the $`\operatorname{Tor}_1` map of the completed lattice homology.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.completedSignedWeightedBoundary_apply`: the components of the completed
-  boundary.
-* `TauCeti.PlumbingCube.completedSignedWeightedBoundary_comp_self`: `∂ ∘ ∂ = 0` for a
-  face-monotone weight.
-* `TauCeti.PlumbingCube.completedSignedWeightedBoundary_coe`: the completed boundary extends the
-  boundary of finitely supported chains.
-* `TauCeti.PlumbingCube.completedSignedWeightedBoundary_completedChainMap`: naturality in the
-  coefficient ring.
-* `TauCeti.PlumbingGraph.exact_two_smul_completedLatticeHomologyReduction`,
-  `TauCeti.PlumbingGraph.exact_completedLatticeHomologyReduction_completedLatticeBockstein` and
-  `TauCeti.PlumbingGraph.exact_completedLatticeBockstein_two_smul`: the Bockstein triangle.
-* `TauCeti.PlumbingGraph.completedLatticeBockstein_eq_zero_iff`: every completed
+* {forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_apply`: the components of the
+  completed boundary.
+* {forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_comp_self`:
+  $`\partial \circ \partial = 0` for a face-monotone weight.
+* {forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_coe`: the completed boundary
+  extends the boundary of finitely supported chains.
+* {forward}`TauCeti.PlumbingCube.completedSignedWeightedBoundary_completedChainMap`: naturality in
+  the coefficient ring.
+* {forward}`TauCeti.PlumbingGraph.exact_two_smul_completedLatticeHomologyReduction`,
+  {forward}`TauCeti.PlumbingGraph.exact_completedLatticeHomologyReduction_completedLatticeBockstein`
+  and {forward}`TauCeti.PlumbingGraph.exact_completedLatticeBockstein_two_smul`: the Bockstein
+  triangle.
+* {forward}`TauCeti.PlumbingGraph.completedLatticeBockstein_eq_zero_iff`: every completed
   characteristic-two class is a reduction exactly when the completed integral lattice homology
-  has no `2`-torsion.
-* `TauCeti.PlumbingGraph.exact_completedLatticeHomologyReduction_completedLatticeTorOneMap`: the
-  `Tor₁` term of the universal coefficient sequence.
+  has no $`2`-torsion.
+* {forward}`TauCeti.PlumbingGraph.exact_completedLatticeHomologyReduction_completedLatticeTorOneMap`:
+  the $`\operatorname{Tor}_1` term of the universal coefficient sequence.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*, Publ. Res. Inst. Math. Sci.
-  **44** (2008), [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Section 3 (the oriented
-  lattice complex over `ℤ[U]`).
-* I. Zemke, *The equivalence of lattice and Heegaard Floer homology*,
-  [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (the lattice complex over `𝔽[[U]]`,
-  as a direct product over the generators).
+* A. Némethi, _Lattice cohomology of normal surface singularities_, Publ. Res. Inst. Math. Sci.
+  *44* (2008), [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Section 3 (the oriented
+  lattice complex over $`\mathbb{Z}[U]`).
+* I. Zemke, _The equivalence of lattice and Heegaard Floer homology_,
+  [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (the lattice complex over
+  $`\mathbb{F}[[U]]`, as a direct product over the generators).
 -/
 
 public section
@@ -119,11 +125,11 @@ variable {V : Type*} [LinearOrder V] [Finite V] (R : Type*) [CommRing R]
 
 /-! ### Completed chains and the completed boundary -/
 
-/-- The **completed oriented weighted boundary** on the completed chains, the functions from the
-cubes to `R[[U]]`: the completion (`TauCeti.completedLinearCombination`) of the oriented weighted
-boundary, whose component at a cube `D` is the finite sum, over the cubes `C` whose boundary
-involves `D`, of the coefficient of `D` in the boundary of `C` times the component of the chain at
-`C` (`completedSignedWeightedBoundary_apply`). -/
+/-- The *completed oriented weighted boundary* on the completed chains, the functions from the cubes
+to $`R[[U]]`: the completion ({name}`TauCeti.completedLinearCombination`) of the oriented weighted
+boundary, whose component at a cube $`D` is the finite sum, over the cubes {name}`C` whose boundary
+involves $`D`, of the coefficient of $`D` in the boundary of {name}`C` times the component of the
+chain at {name}`C` ({forward}`completedSignedWeightedBoundary_apply`). -/
 noncomputable def completedSignedWeightedBoundary (w : PlumbingCube V → ℤ) :
     (PlumbingCube V → PowerSeries R) →ₗ[PowerSeries R] PlumbingCube V → PowerSeries R :=
   completedLinearCombination (signedWeightedBoundaryOnGenerator R w)
@@ -138,18 +144,18 @@ theorem completedSignedWeightedBoundary_eq_completedLinearCombination (w : Plumb
 
 variable {R}
 
-/-- **The components of the completed boundary.** The component at `D` is the sum, over all cubes
-`C`, of the coefficient of `D` in the boundary of `C` times the component of the chain at `C`;
-only finitely many terms are nonzero
-(`finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero`). -/
+/-- *The components of the completed boundary.* The component at {lean}`D` is the sum, over all
+cubes {name}`C`, of the coefficient of {lean}`D` in the boundary of {name}`C` times the component of
+the chain at {name}`C`; only finitely many terms are nonzero
+({name}`finite_setOf_signedWeightedBoundaryOnGenerator_apply_ne_zero`). -/
 theorem completedSignedWeightedBoundary_apply (w : PlumbingCube V → ℤ)
     (c : PlumbingCube V → PowerSeries R) (D : PlumbingCube V) :
     completedSignedWeightedBoundary R w c D =
       ∑ᶠ C, (signedWeightedBoundaryOnGenerator R w C D : PowerSeries R) * c C :=
   completedLinearCombination_apply _ c D
 
-/-- The completed boundary of the completed chain supported at a single cube `C` with value `φ`
-is `φ` times the boundary of `C`, read as power series. -/
+/-- The completed boundary of the completed chain supported at a single cube {name}`C` with value
+{lean}`φ` is {lean}`φ` times the boundary of {name}`C`, read as power series. -/
 @[simp]
 theorem completedSignedWeightedBoundary_single [DecidableEq (PlumbingCube V)]
     (w : PlumbingCube V → ℤ) (C : PlumbingCube V) (φ : PowerSeries R) :
@@ -157,7 +163,7 @@ theorem completedSignedWeightedBoundary_single [DecidableEq (PlumbingCube V)]
       fun D => φ * (signedWeightedBoundaryOnGenerator R w C D : PowerSeries R) :=
   completedLinearCombination_single _ C φ
 
-/-- **The completed boundary extends the boundary of finitely supported chains**: reading the
+/-- *The completed boundary extends the boundary of finitely supported chains*: reading the
 coefficients of a finitely supported chain as power series intertwines the two boundaries. -/
 theorem completedSignedWeightedBoundary_coe (w : PlumbingCube V → ℤ)
     (x : PlumbingCube V →₀ R[X]) :
@@ -166,8 +172,8 @@ theorem completedSignedWeightedBoundary_coe (w : PlumbingCube V → ℤ)
   rw [signedWeightedBoundary_eq_linearCombination]
   exact completedLinearCombination_coe _ x
 
-/-- **The completed boundary squares to zero** for a face-monotone weight, since the boundary of
-finitely supported chains does (`signedWeightedBoundary_comp_self`). -/
+/-- *The completed boundary squares to zero* for a face-monotone weight, since the boundary of
+finitely supported chains does ({name}`signedWeightedBoundary_comp_self`). -/
 theorem completedSignedWeightedBoundary_comp_self {w : PlumbingCube V → ℤ}
     (hw : IsFaceMonotone w) :
     completedSignedWeightedBoundary R w ∘ₗ completedSignedWeightedBoundary R w = 0 :=
@@ -189,7 +195,7 @@ section ChangeOfCoefficients
 
 variable {S : Type*} [CommRing S] (f : R →+* S)
 
-/-- **Naturality of the completed boundary in the coefficient ring**: applying a ring
+/-- *Naturality of the completed boundary in the coefficient ring*: applying a ring
 homomorphism to all coefficients intertwines the completed boundaries over the two rings. -/
 @[simp]
 theorem completedSignedWeightedBoundary_completedChainMap (w : PlumbingCube V → ℤ)
@@ -215,8 +221,8 @@ variable {V : Type*} [LinearOrder V] [Fintype V] (R : Type*) [CommRing R]
 
 /-! ### The completed oriented lattice differential -/
 
-/-- The **completed oriented lattice differential** over `R[[U]]` on the functions from the
-plumbing cubes to `R[[U]]`: the completed oriented weighted boundary for the characteristic cube
+/-- The *completed oriented lattice differential* over $`R[[U]]` on the functions from the
+plumbing cubes to $`R[[U]]`: the completed oriented weighted boundary for the characteristic cube
 weight. -/
 noncomputable def completedSignedLatticeDifferential (P : PlumbingGraph V)
     (k : P.characteristicVectors) :
@@ -231,9 +237,9 @@ theorem completedSignedLatticeDifferential_eq_completedSignedWeightedBoundary
       PlumbingCube.completedSignedWeightedBoundary R (PlumbingCube.characteristicWeight P k) := by
   rw [completedSignedLatticeDifferential]
 
-/-- The components of the completed oriented lattice differential: the component at `D` is the
-sum, over all cubes `C`, of the coefficient of `D` in the oriented lattice differential of `C`
-times the component of the chain at `C`. -/
+/-- The components of the completed oriented lattice differential: the component at {lean}`D` is the
+sum, over all cubes {name}`C`, of the coefficient of {lean}`D` in the oriented lattice differential
+of {name}`C` times the component of the chain at {name}`C`. -/
 theorem completedSignedLatticeDifferential_apply (P : PlumbingGraph V)
     (k : P.characteristicVectors) (c : PlumbingCube V → PowerSeries R) (D : PlumbingCube V) :
     P.completedSignedLatticeDifferential R k c D =
@@ -243,7 +249,8 @@ theorem completedSignedLatticeDifferential_apply (P : PlumbingGraph V)
     signedLatticeDifferentialOnGenerator_eq_signedWeightedBoundaryOnGenerator]
 
 /-- The completed oriented lattice differential of the completed chain supported at a single cube
-`C` with value `φ` is `φ` times the oriented lattice differential of `C`, read as power series. -/
+{name}`C` with value {lean}`φ` is {lean}`φ` times the oriented lattice differential of {name}`C`,
+read as power series. -/
 @[simp]
 theorem completedSignedLatticeDifferential_single [DecidableEq (PlumbingCube V)]
     (P : PlumbingGraph V) (k : P.characteristicVectors) (C : PlumbingCube V) (φ : PowerSeries R) :
@@ -253,7 +260,7 @@ theorem completedSignedLatticeDifferential_single [DecidableEq (PlumbingCube V)]
     PlumbingCube.completedSignedWeightedBoundary_single,
     signedLatticeDifferentialOnGenerator_eq_signedWeightedBoundaryOnGenerator]
 
-/-- **The completed oriented lattice differential squares to zero.** -/
+/-- *The completed oriented lattice differential squares to zero.* -/
 theorem completedSignedLatticeDifferential_comp_self (P : PlumbingGraph V)
     (k : P.characteristicVectors) :
     P.completedSignedLatticeDifferential R k ∘ₗ P.completedSignedLatticeDifferential R k = 0 :=
@@ -268,7 +275,7 @@ theorem completedSignedLatticeDifferential_completedSignedLatticeDifferential
     P.completedSignedLatticeDifferential R k (P.completedSignedLatticeDifferential R k c) = 0 :=
   LinearMap.congr_fun (P.completedSignedLatticeDifferential_comp_self R k) c
 
-/-- **The completed oriented lattice differential extends the oriented lattice differential**:
+/-- *The completed oriented lattice differential extends the oriented lattice differential*:
 reading the coefficients of a finitely supported chain as power series is a chain map. -/
 theorem completedSignedLatticeDifferential_coe (P : PlumbingGraph V)
     (k : P.characteristicVectors) (x : PlumbingCube V →₀ R[X]) :
@@ -301,8 +308,9 @@ theorem completedChainMap_comp_completedSignedLatticeDifferential {S : Type*} [C
 
 omit [LinearOrder V] [Fintype V] in
 /-- The completed integral chains that reduce to zero modulo two are the doubles of completed
-integral chains: the case `u = 2` of
-`TauCeti.exact_smul_completedChainMap_of_ker_eq_span_singleton`, with `C 2` written as `2`. -/
+integral chains: the case $`u = 2` of
+{name}`TauCeti.exact_smul_completedChainMap_of_ker_eq_span_singleton`, with {lean}`C 2` written as
+$`2`. -/
 private theorem exact_two_smul_completedChainMap :
     Function.Exact ((2 : PowerSeries ℤ) • · : (PlumbingCube V → PowerSeries ℤ) → _)
       (completedChainMap (PlumbingCube V) (Int.castRingHom (ZMod 2))) := by
@@ -311,9 +319,9 @@ private theorem exact_two_smul_completedChainMap :
 
 variable (P : PlumbingGraph V) (k : P.characteristicVectors)
 
-/-- The **reduction modulo two on completed homology**: the map from the homology of the completed
-oriented lattice complex over `ℤ[[U]]` to that over `𝔽₂[[U]]` induced by reducing the
-coefficients of completed cycles modulo two. -/
+/-- The *reduction modulo two on completed homology*: the map from the homology of the completed
+oriented lattice complex over $`\mathbb{Z}[[U]]` to that over $`\mathbb{F}_2[[U]]` induced by
+reducing the coefficients of completed cycles modulo two. -/
 noncomputable def completedLatticeHomologyReduction :
     (P.completedSignedLatticeDifferential ℤ k).homology
         (P.completedSignedLatticeDifferential_comp_self ℤ k) →ₛₗ[
@@ -337,10 +345,11 @@ theorem completedLatticeHomologyReduction_homologyπ {a : PlumbingCube V → Pow
         ⟨completedChainMap (PlumbingCube V) (Int.castRingHom (ZMod 2)) a, ha'⟩ :=
   LinearMap.homologyMap_homologyπ _ _ _ _ ha
 
-/-- The **Bockstein map** from the completed characteristic-two lattice homology to the completed
-integral one: the class of the reduction of a completed integral chain `b` with `∂ b = 2 a` goes
-to the class of `a` (`completedLatticeBockstein_homologyπ`). It is the connecting map of the short
-exact sequence of completed complexes `0 → C(ℤ[[U]]) --2--> C(ℤ[[U]]) --> C(𝔽₂[[U]]) → 0`. -/
+/-- The *Bockstein map* from the completed characteristic-two lattice homology to the completed
+integral one: the class of the reduction of a completed integral chain $`b` with $`\partial b = 2 a`
+goes to the class of $`a` ({forward}`completedLatticeBockstein_homologyπ`). It is the connecting map
+of the short exact sequence of completed complexes
+$`0 \to C(\mathbb{Z}[[U]]) --2-\to C(\mathbb{Z}[[U]]) -\to C(\mathbb{F}_2[[U]]) \to 0`. -/
 noncomputable def completedLatticeBockstein :
     (P.completedSignedLatticeDifferential (ZMod 2) k).homology
         (P.completedSignedLatticeDifferential_comp_self (ZMod 2) k) →+
@@ -352,8 +361,9 @@ noncomputable def completedLatticeBockstein :
     (completedChainMap_surjective ZMod.intCast_surjective) exact_two_smul_completedChainMap
     (completedChainMap_comp_completedSignedLatticeDifferential _ P k)
 
-/-- **The Bockstein map on classes.** If the completed integral chains `a` and `b` satisfy
-`∂ b = 2 a`, the Bockstein of the class of the reduction of `b` is the class of `a`. -/
+/-- *The Bockstein map on classes.* If the completed integral chains {lean}`a` and {lean}`b` satisfy
+$`\partial b = 2 a`, the Bockstein of the class of the reduction of {lean}`b` is the class of
+{lean}`a`. -/
 theorem completedLatticeBockstein_homologyπ {a b : PlumbingCube V → PowerSeries ℤ}
     (hab : P.completedSignedLatticeDifferential ℤ k b = (2 : PowerSeries ℤ) • a)
     (hb : completedChainMap (PlumbingCube V) (Int.castRingHom (ZMod 2)) b ∈
@@ -364,8 +374,9 @@ theorem completedLatticeBockstein_homologyπ {a b : PlumbingCube V → PowerSeri
       (P.completedSignedLatticeDifferential ℤ k).homologyπ _ ⟨a, ha⟩ :=
   LinearMap.bockstein_homologyπ _ _ _ _ _ _ hab hb ha
 
-/-- **The Bockstein map is semilinear in the reverse direction**: scaling a completed
-characteristic-two class by the reduction of `s ∈ ℤ[[U]]` scales its Bockstein by `s`. -/
+/-- *The Bockstein map is semilinear in the reverse direction*: scaling a completed
+characteristic-two class by the reduction of $`s \in \mathbb{Z}[[U]]` scales its Bockstein by
+{lean}`s`. -/
 theorem completedLatticeBockstein_smul (s : PowerSeries ℤ)
     (x : (P.completedSignedLatticeDifferential (ZMod 2) k).homology
       (P.completedSignedLatticeDifferential_comp_self (ZMod 2) k)) :
@@ -373,7 +384,7 @@ theorem completedLatticeBockstein_smul (s : PowerSeries ℤ)
       s • P.completedLatticeBockstein k x :=
   LinearMap.bockstein_smul _ _ _ _ _ _ s x
 
-/-- **Exactness at the completed integral homology.** A completed integral class reduces to zero
+/-- *Exactness at the completed integral homology.* A completed integral class reduces to zero
 modulo two exactly when it is twice a completed integral class. -/
 theorem exact_two_smul_completedLatticeHomologyReduction :
     Function.Exact
@@ -386,14 +397,14 @@ theorem exact_two_smul_completedLatticeHomologyReduction :
   LinearMap.exact_smul_homologyMap _ _ (IsSMulRegular.of_ne_zero two_ne_zero)
     (completedChainMap_surjective ZMod.intCast_surjective) exact_two_smul_completedChainMap _
 
-/-- **Exactness at the completed characteristic-two homology.** A completed characteristic-two
+/-- *Exactness at the completed characteristic-two homology.* A completed characteristic-two
 class is the reduction of a completed integral class exactly when its Bockstein vanishes. -/
 theorem exact_completedLatticeHomologyReduction_completedLatticeBockstein :
     Function.Exact (P.completedLatticeHomologyReduction k) (P.completedLatticeBockstein k) :=
   LinearMap.exact_homologyMap_bockstein _ _ _ _ _ _
 
-/-- **Exactness at the target of the Bockstein map.** The Bocksteins of the completed
-characteristic-two classes are exactly the completed integral classes killed by `2`. -/
+/-- *Exactness at the target of the Bockstein map.* The Bocksteins of the completed
+characteristic-two classes are exactly the completed integral classes killed by $`2`. -/
 theorem exact_completedLatticeBockstein_two_smul :
     Function.Exact (P.completedLatticeBockstein k)
       ((2 : PowerSeries ℤ) • · :
@@ -403,9 +414,9 @@ theorem exact_completedLatticeBockstein_two_smul :
             (P.completedSignedLatticeDifferential_comp_self ℤ k)) :=
   LinearMap.exact_bockstein_smul _ _ _ _ _ _
 
-/-- **Reducing modulo two commutes with completed lattice homology exactly without `2`-torsion.**
+/-- *Reducing modulo two commutes with completed lattice homology exactly without $`2`-torsion.*
 The Bockstein map vanishes, so that every completed characteristic-two class is the reduction of
-a completed integral class, exactly when `2` acts injectively on the completed integral lattice
+a completed integral class, exactly when $`2` acts injectively on the completed integral lattice
 homology. -/
 theorem completedLatticeBockstein_eq_zero_iff :
     P.completedLatticeBockstein k = 0 ↔
@@ -415,7 +426,7 @@ theorem completedLatticeBockstein_eq_zero_iff :
         (2 : PowerSeries ℤ) :=
   LinearMap.bockstein_eq_zero_iff _ _ _ _ _ _
 
-/-- **The reduction modulo two on completed homology is onto exactly without `2`-torsion.** -/
+/-- *The reduction modulo two on completed homology is onto exactly without $`2`-torsion.* -/
 theorem completedLatticeHomologyReduction_surjective_iff :
     Function.Surjective (P.completedLatticeHomologyReduction k) ↔
       IsSMulRegular
@@ -427,11 +438,11 @@ theorem completedLatticeHomologyReduction_surjective_iff :
 
 end PlumbingGraph
 
-/-! ### The `Tor` term
+/-! ### The $`\operatorname{Tor}` term
 
-Mathlib's `Tor` is defined for modules in the universe of the ring, so this section takes the
-vertices, on which the completed integral lattice homology is built as a `ℤ[[U]]`-module, in
-`Type`. -/
+Mathlib's $`\operatorname{Tor}` is defined for modules in the universe of the ring, so this section
+takes the vertices, on which the completed integral lattice homology is built as a
+$`\mathbb{Z}[[U]]`-module, in {lean}`Type`. -/
 
 namespace PlumbingGraph
 
@@ -439,13 +450,15 @@ open CategoryTheory
 
 variable {V : Type} [LinearOrder V] [Fintype V] (P : PlumbingGraph V) (k : P.characteristicVectors)
 
-/-- **The derived reduction modulo two of completed lattice homology.** The map from the completed
-characteristic-two lattice homology to `Tor₁^{ℤ[[U]]}(H_ℤ, ℤ[[U]] ⧸ (2))`, where `H_ℤ` is the
-homology of the completed oriented lattice complex over `ℤ[[U]]`: the Bockstein map
-`completedLatticeBockstein`, whose values are the `2`-torsion of `H_ℤ`, followed by the
-identification of that torsion with `Tor₁` (`ModuleCat.torOneQuotientSpanSingletonIso`). It is
-onto (`completedLatticeTorOneMap_surjective`), and its kernel is the image of `H_ℤ`
-(`exact_completedLatticeHomologyReduction_completedLatticeTorOneMap`). -/
+/-- *The derived reduction modulo two of completed lattice homology.* The map from the completed
+characteristic-two lattice homology to
+$`\operatorname{Tor}_1^{\mathbb{Z}[[U]]}(H_{\mathbb{Z}}, \mathbb{Z}[[U]] / (2))`, where
+$`H_{\mathbb{Z}}` is the homology of the completed oriented lattice complex over $`\mathbb{Z}[[U]]`:
+the Bockstein map {name}`completedLatticeBockstein`, whose values are the $`2`-torsion of
+$`H_{\mathbb{Z}}`, followed by the identification of that torsion with $`\operatorname{Tor}_1`
+({name}`ModuleCat.torOneQuotientSpanSingletonIso`). It is onto
+({forward}`completedLatticeTorOneMap_surjective`), and its kernel is the image of $`H_{\mathbb{Z}}`
+({forward}`exact_completedLatticeHomologyReduction_completedLatticeTorOneMap`). -/
 noncomputable def completedLatticeTorOneMap :
     (P.completedSignedLatticeDifferential (ZMod 2) k).homology
         (P.completedSignedLatticeDifferential_comp_self (ZMod 2) k) →+
@@ -461,9 +474,9 @@ noncomputable def completedLatticeTorOneMap :
     exact_two_smul_completedChainMap
     (completedChainMap_comp_completedSignedLatticeDifferential _ P k)
 
-/-- The identification of `Tor₁` with the `2`-torsion of the completed integral lattice homology
-(`ModuleCat.torOneQuotientSpanSingletonIso`) sends the `Tor₁` class of a completed
-characteristic-two class to its Bockstein. -/
+/-- The identification of $`\operatorname{Tor}_1` with the $`2`-torsion of the completed integral
+lattice homology ({name}`ModuleCat.torOneQuotientSpanSingletonIso`) sends the
+$`\operatorname{Tor}_1` class of a completed characteristic-two class to its Bockstein. -/
 @[simp]
 theorem coe_torOneQuotientSpanSingletonIso_completedLatticeTorOneMap
     (x : (P.completedSignedLatticeDifferential (ZMod 2) k).homology
@@ -479,14 +492,14 @@ theorem coe_torOneQuotientSpanSingletonIso_completedLatticeTorOneMap
   LinearMap.coe_torOneQuotientSpanSingletonIso_bocksteinTorOneMap _ _ _ _ _ _ _ x
 
 /-- The map from the completed characteristic-two lattice homology to
-`Tor₁^{ℤ[[U]]}(H_ℤ, ℤ[[U]] ⧸ (2))` is onto. -/
+$`\operatorname{Tor}_1^{\mathbb{Z}[[U]]}(H_{\mathbb{Z}}, \mathbb{Z}[[U]] / (2))` is onto. -/
 theorem completedLatticeTorOneMap_surjective :
     Function.Surjective (P.completedLatticeTorOneMap k) :=
   LinearMap.bocksteinTorOneMap_surjective _ _ _ _ _ _ _
 
-/-- **Exactness at the completed characteristic-two homology, through `Tor₁`.** A completed
-characteristic-two class is the reduction of a completed integral class exactly when its `Tor₁`
-class vanishes. -/
+/-- *Exactness at the completed characteristic-two homology, through $`\operatorname{Tor}_1`.* A
+completed characteristic-two class is the reduction of a completed integral class exactly when its
+$`\operatorname{Tor}_1` class vanishes. -/
 theorem exact_completedLatticeHomologyReduction_completedLatticeTorOneMap :
     Function.Exact (P.completedLatticeHomologyReduction k) (P.completedLatticeTorOneMap k) :=
   LinearMap.exact_homologyMap_bocksteinTorOneMap _ _ _ _ _ _ _

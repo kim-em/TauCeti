@@ -15,6 +15,9 @@ import TauCeti.Algebra.BigOperators.Group.Finset.Equiv
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate projections of finite product measures
@@ -22,212 +25,235 @@ import TauCeti.MeasureTheory.Measure.Prod
 This file records measure-preserving coordinate projections and refreshes for finite product
 measures.
 
-**Projecting along an embedding.** If `e : ι ↪ κ`, restriction of an assignment on `κ` to the
-coordinates in the image of `e` pushes the product measure `Measure.pi μ` forward to the product
-measure `Measure.pi fun i ↦ μ (e i)` on `ι`. The retained factors are arbitrary measures, and the
-discarded factors are σ-finite but need not be probability measures: it suffices that their
-product is one. For probability factors this is the
+*Projecting along an embedding.* If $`e : \iota \hookrightarrow \kappa`, restriction of an
+assignment on $`\kappa` to the coordinates in the image of $`e` pushes the product measure
+$`\bigotimes_k \mu(k)` forward to the product measure $`\bigotimes_i \mu(e(i))` on $`\iota`. The
+retained factors are arbitrary measures, and the discarded factors are σ-finite but need not be
+probability measures: it suffices that their product is one. For probability factors this is the
 finite-family form of the fact that a subfamily of independent coordinates is still independent,
 with the same laws.
 
-**Splitting off the first coordinate.** `MeasurableEquiv.piFinSuccAbove` at `0` is `Fin.cons` in
-the reverse direction (`MeasurableEquiv.piFinSuccAbove_zero_symm_apply_eq_cons`). Read forwards,
-`Fin.cons` carries the product of a measure `μ` on `α 0` with the product measure `Measure.pi ν`
-on `∀ i : Fin n, α i.succ` to the product measure `Measure.pi (Fin.cons μ ν)` on
-`∀ i : Fin (n + 1), α i`; this is Mathlib's `MeasureTheory.measurePreserving_piFinSuccAbove` at
-`0`, stated for `Fin.cons`; for `volume` in every factor it is
-`MeasureTheory.volume_preserving_finCons`. Applied to both points of a pair, it carries
-`(μ ⊗ μ) ⊗ (Measure.pi ν ⊗ Measure.pi ν)` to the square of `Measure.pi (Fin.cons μ ν)`, which
-splits an integral over pairs of points into one over pairs of first coordinates and one over pairs
-of remaining coordinates.
+*Splitting off the first coordinate.* {name}`MeasurableEquiv.piFinSuccAbove` at $`0` is
+{name}`Fin.cons` in the reverse direction
+({name}`MeasurableEquiv.piFinSuccAbove_zero_symm_apply_eq_cons`). Read forwards, {name}`Fin.cons`
+carries the product of a measure $`\mu` on $`\alpha 0` with the product measure
+$`\bigotimes_i \nu(i)` on $`\forall i : \operatorname{Fin}(n), \alpha(\operatorname{succ}(i))` to
+the product measure $`\bigotimes_i \operatorname{cons}(\mu, \nu)(i)` on
+$`\forall i : \operatorname{Fin}(n + 1), \alpha(i)`; this is Mathlib's
+{name}`MeasureTheory.measurePreserving_piFinSuccAbove` at $`0`, stated for {name}`Fin.cons`; for
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` in every factor it is
+{forward}`MeasureTheory.volume_preserving_finCons`. Applied to both points of a pair, it carries
+$`(\mu \otimes \mu) \otimes (\bigotimes_i \nu(i) \otimes \bigotimes_i \nu(i))` to the square of
+$`\bigotimes_i \operatorname{cons}(\mu, \nu)(i)`, which splits an integral over pairs of points into
+one over pairs of first coordinates and one over pairs of remaining coordinates.
 
-**Currying.** A product measure over the pairs `⟨i, j⟩` of a sigma type is the product over `i`
-of the product measures over `j`: `MeasurableEquiv.piCurry` carries one to the other. Mathlib has
-this for products of probability measures (`MeasureTheory.Measure.infinitePi_map_piCurry`); here
-the factors are σ-finite. It regroups the coordinates of a product of products, for instance when
-an orthonormal basis is chosen in each factor of a Euclidean product.
+*Currying.* A product measure over the pairs $`\langle i, j\rangle` of a sigma type is the product
+over $`i` of the product measures over $`j`: {name}`MeasurableEquiv.piCurry` carries one to the
+other. Mathlib has this for products of probability measures
+({name (scope := "Mathlib.Probability.ProductMeasure")}`MeasureTheory.Measure.infinitePi_map_piCurry`);
+here the factors are σ-finite. It regroups the coordinates of a product of products, for instance
+when an orthonormal basis is chosen in each factor of a Euclidean product.
 
-**Fibrewise maps.** Grouping coordinates along a finite map and applying a measure-preserving
+*Fibrewise maps.* Grouping coordinates along a finite map and applying a measure-preserving
 map to each fibre gives the product of the fibre laws. In particular, sums over disjoint fibres
 remain independent, so distribution-specific aggregation reduces to the law of each fibre sum.
 
-**Reading off a pair of coordinates.** The evaluation map `x ↦ (x a, x b)` at two distinct indices
-pushes `Measure.pi μ` forward to the product measure `μ a ⊗ μ b`. It is the restriction along the
-embedding `![a, b]` of `Fin 2`, so it suffices that the product of the factors other than `μ a`
-and `μ b` is one. This is what transports an almost-everywhere statement about a pair back to the
-product space. For probability factors it says that distinct coordinates are independent, each
-with its own law; it is then the two-variable companion of Mathlib's `measurePreserving_eval`.
+*Reading off a pair of coordinates.* The evaluation map $`x \mapsto (x a, x b)` at two distinct
+indices pushes $`\bigotimes_i \mu(i)` forward to the product measure $`\mu a \otimes \mu b`. It is
+the restriction along the embedding {forward_lean}`![a, b]` of {lean}`Fin 2`, so it suffices that
+the product of the factors other than $`\mu a` and $`\mu b` is one. This is what transports an
+almost-everywhere statement about a pair back to the product space. For probability factors it says
+that distinct coordinates are independent, each with its own law; it is then the two-variable
+companion of Mathlib's
+{name (full := MeasureTheory.measurePreserving_eval)}`measurePreserving_eval`.
 
-**Splitting off one coordinate.** `MeasurableEquiv.piSplitAt` pushes `Measure.pi μ` forward to
-`μ i₀ ⊗ Measure.pi fun j : {i // i ≠ i₀} ↦ μ j`. Mathlib splits a product measure along a
-predicate and leaves both halves as products over subtypes; a construction that singles out one
+*Splitting off one coordinate.* {name}`MeasurableEquiv.piSplitAt` pushes $`\bigotimes_i \mu(i)`
+forward to $`\mu(i_0) \otimes \bigotimes_{j \ne i_0} \mu(j)`. Mathlib splits a product measure along
+a predicate and leaves both halves as products over subtypes; a construction that singles out one
 index wants the one-element half collapsed to the factor itself.
 
-**Shearing one coordinate by another.** For a right-invariant measure on an additive group,
-`x ↦ Function.update x j (x j - x i)` with `i ≠ j` preserves the product of copies of it: in the
-splitting at `j` it is a skew product whose fibre maps are translations.
-Shearing two coordinates `j` and `k` by a third coordinate `i` bounds the measure of the
-assignments whose coordinates `j` and `k` lie in a set `S` relative to the coordinate `i` by the
+*Shearing one coordinate by another.* For a right-invariant measure on an additive group,
+$`x \mapsto \operatorname{update}(x, j, x(j) - x(i))` with $`i \ne j` preserves the product of
+copies of it: in the splitting at $`j` it is a skew product whose fibre maps are translations.
+Shearing two coordinates $`j` and $`k` by a third coordinate $`i` bounds the measure of the
+assignments whose coordinates $`j` and $`k` lie in a set $`S` relative to the coordinate $`i` by the
 measure of a box.
 
-**Refreshing a pair of coordinates.** Overwriting two coordinates by an independent pair whose law
-`μ a ⊗ μ b` is a probability measure samples the same law: the map
+*Refreshing a pair of coordinates.* Overwriting two coordinates by an independent pair whose law
+$`\mu a \otimes \mu b` is a probability measure samples the same law: the map
 
-`(z, s, t) ↦ Function.update (Function.update z a s) b t`
+$$`(z, s, t) \mapsto \operatorname{update}(\operatorname{update}(z, a, s), b, t)`
 
-pushes `(Measure.pi μ) ⊗ (μ a ⊗ μ b)` forward to `Measure.pi μ`. The two overwritten coordinates
-carry the fresh samples and the remaining coordinates keep the ones they had, which is the product
-law again. The coordinates need not be distinct: for `a = b` the second update overwrites the
-first, and the map is a single refresh.
+pushes $`(\bigotimes_i \mu(i)) \otimes (\mu a \otimes \mu b)` forward to $`\bigotimes_i \mu(i)`. The
+two overwritten coordinates carry the fresh samples and the remaining coordinates keep the ones they
+had, which is the product law again. The coordinates need not be distinct: for $`a = b` the second
+update overwrites the first, and the map is a single refresh.
 
-**Splitting a box.** Cutting a closed box `Set.Icc a b` in a product of partial orders along
-coordinate `k` at `t` produces two sub-boxes that are almost-everywhere disjoint for any product
-measure whose `k`-th factor has no atoms, as their intersection lies in the coordinate hyperplane
-`x k = t`, which is null by Mathlib's `MeasureTheory.Measure.pi_hyperplane`.
+*Splitting a box.* Cutting a closed box $`[a, b]` in a product of partial orders along
+coordinate $`k` at $`t` produces two sub-boxes that are almost-everywhere disjoint for any product
+measure whose $`k`-th factor has no atoms, as their intersection lies in the coordinate hyperplane
+$`x(k) = t`, which is null by Mathlib's {name}`MeasureTheory.Measure.pi_hyperplane`.
 
-**Mixing two samples.** For independent samples `x⁰`, `x¹` of a product of probability measures
-and a set of indices `s`, the point `s.piecewise x¹ x⁰` reading the coordinates in `s` from `x¹`
-and the others from `x⁰` is again a sample of the product. The vertices of the box spanned by two
-independent points of a product space are of this form, one for each `s`.
+*Mixing two samples.* For independent samples $`x^0`, $`x^1` of a product of probability measures
+and a set of indices $`s`, the point $`s.\operatorname{piecewise}(x^1, x^0)` reading the coordinates
+in $`s` from $`x^1` and the others from $`x^0` is again a sample of the product. The vertices of the
+box spanned by two independent points of a product space are of this form, one for each $`s`.
 
-**Three and four coordinates.** Mathlib identifies `Fin 2 → β` with `β × β`
-(`MeasurableEquiv.finTwoArrow`, `measurePreserving_finTwoArrow`). `finThreeArrow`
-and `finFourArrow` are the next two cases, identifying `Fin 3 → β` and `Fin 4 → β`
-with the right-nested products `β × β × β` and `β × β × β × β`; under them the product measure
-`Measure.pi μ` becomes the iterated product of the factors `μ i`. The paired version,
-`finFourArrowPairPair`, groups alternate coordinates as `((x 0, x 2), (x 1, x 3))` and carries
-the product measure to `(μ 0 ⊗ μ 2) ⊗ (μ 1 ⊗ μ 3)`.
+*Three and four coordinates.* Mathlib identifies {forward_lean}`Fin 2 → β` with
+$`\beta \times \beta` ({name}`MeasurableEquiv.finTwoArrow`,
+{name (full := MeasureTheory.measurePreserving_finTwoArrow)}`measurePreserving_finTwoArrow`).
+{forward (full := TauCeti.finThreeArrow)}`finThreeArrow` and
+{forward (full := TauCeti.finFourArrow)}`finFourArrow` are the next two cases, identifying
+{forward_lean}`Fin 3 → β` and {forward_lean}`Fin 4 → β` with the right-nested products
+$`\beta \times \beta \times \beta` and $`\beta \times \beta \times \beta \times \beta`; under them
+the product measure $`\bigotimes_i \mu(i)` becomes the iterated product of the factors $`\mu i`. The
+paired version, {forward (full := TauCeti.finFourArrowPairPair)}`finFourArrowPairPair`, groups
+alternate coordinates as $`((x(0), x(2)), (x(1), x(3)))` and carries the product measure to
+$`(\mu 0 \otimes \mu 2) \otimes (\mu 1 \otimes \mu 3)`.
 
-**Nonzero products.** A finite product of nonzero σ-finite measures is nonzero, since its total
-mass is the product of the nonzero total masses of the factors. Mathlib has no such `NeZero`
-instance for `Measure.pi`. Likewise a finite product of measures that are each zero or a
-probability measure is zero or a probability measure. The factors `Fin.tail μ i = μ i.succ` of
-the tail of a family of σ-finite or probability measures are again σ-finite or probability
-measures.
+*Nonzero products.* A finite product of nonzero σ-finite measures is nonzero, since its total mass
+is the product of the nonzero total masses of the factors. Mathlib has no such {name}`NeZero`
+instance for {name (full := MeasureTheory.Measure.pi)}`Measure.pi`. Likewise a finite product of
+measures that are each zero or a probability measure is zero or a probability measure. The factors
+{forward_lean}`Fin.tail μ i = μ i.succ` of the tail of a family of σ-finite or probability measures
+are again σ-finite or probability measures.
 
-**Boxes without σ-finiteness.** A finite product measure gives a box `Set.univ.pi s` at most the
-product of the measures of its sides, for arbitrary factors and sides. Mathlib's
-`MeasureTheory.Measure.pi_pi` computes the measure of a box exactly, but only for σ-finite factors.
+*Boxes without σ-finiteness.* A finite product measure gives a box {forward_lean}`Set.univ.pi s` at
+most the product of the measures of its sides, for arbitrary factors and sides. Mathlib's
+{name}`MeasureTheory.Measure.pi_pi` computes the measure of a box exactly, but only for σ-finite
+factors.
 
-**Extensionality from boxes.** A finite measure on a finite product space, which need not be a
-product measure, is determined by its values on measurable boxes `Set.univ.pi s`, because boxes
-form a π-system generating the product σ-algebra and contain the whole space. The same holds on
-`γ × (∀ i, α i)` for the products `S ×ˢ Set.univ.pi s`. These are the box analogues of Mathlib's
-`MeasureTheory.Measure.ext_prod`; Mathlib's `MeasureTheory.Measure.pi_eq` covers only the case
-where one side is a product measure.
+*Extensionality from boxes.* A finite measure on a finite product space, which need not be a product
+measure, is determined by its values on measurable boxes {forward_lean}`Set.univ.pi s`, because
+boxes form a π-system generating the product σ-algebra and contain the whole space. The same holds
+on $`\gamma \times (\forall i, \alpha(i))` for the products {forward_lean}`S ×ˢ Set.univ.pi s`.
+These are the box analogues of Mathlib's {name}`MeasureTheory.Measure.ext_prod`; Mathlib's
+{name}`MeasureTheory.Measure.pi_eq` covers only the case where one side is a product measure.
 
-**Integrating over fibres.** Splitting the coordinates along a predicate `p` with Mathlib's
-`MeasurableEquiv.piEquivPiSubtypeProd`, the product measure of a measurable set is the integral,
-over the coordinates outside `p`, of the product measures of its fibres. This is the
-finite-product form of `MeasureTheory.Measure.prod_apply_symm`.
+*Integrating over fibres.* Splitting the coordinates along a predicate $`p` with Mathlib's
+{name}`MeasurableEquiv.piEquivPiSubtypeProd`, the product measure of a measurable set is the
+integral, over the coordinates outside $`p`, of the product measures of its fibres. This is the
+finite-product form of {name}`MeasureTheory.Measure.prod_apply_symm`.
 
-**Sums and multiples of factors.** A product of finite sums of measures expands, as in
-`Finset.prod_univ_sum`, into the sum of the products of one summand from each factor, and scaling
-the factors by `c i : ℝ≥0` scales the product measure by `∏ i, c i`. Together they expand the
-`n`-fold product of a mixture of laws into products of its components. Enlarging the factors
-enlarges the product measure, for arbitrary factors; with scaling, bounds `μ i ≤ c i • ν i` with
-finite `c i : ℝ≥0` and σ-finite `ν i` give `Measure.pi μ ≤ (∏ i, c i) • Measure.pi ν`.
+*Sums and multiples of factors.* A product of finite sums of measures expands, as in
+{name}`Finset.prod_univ_sum`, into the sum of the products of one summand from each factor, and
+scaling the factors by $`c i : \mathbb{R}\ge0` scales the product measure by $`\prod_i c(i)`.
+Together they expand the $`n`-fold product of a mixture of laws into products of its components.
+Enlarging the factors enlarges the product measure, for arbitrary factors; with scaling, bounds
+$`\mu i \le c i \cdot \nu i` with finite $`c i : \mathbb{R}\ge0` and σ-finite $`\nu i` give
+$`\bigotimes_i \mu(i) \le (\prod_i c(i)) \cdot \bigotimes_i \nu(i)`.
 
-**Restriction to a box.** The restriction of a product measure to a box with measurable sides is
+*Restriction to a box.* The restriction of a product measure to a box with measurable sides is
 the product of the restrictions, for arbitrary factors. Mathlib's
-`MeasureTheory.Measure.restrict_pi_pi` allows arbitrary sides but asks for σ-finite factors.
+{name}`MeasureTheory.Measure.restrict_pi_pi` allows arbitrary sides but asks for σ-finite factors.
 
-**Volume of a product of pairs.** On `∀ i, α i × β i`, the volume is the product over `i` of the
-product volumes `volume ⊗ volume` on the factors `α i × β i`, combining Mathlib's `volume_pi` and
-`MeasureTheory.Measure.volume_eq_prod`.
+*Volume of a product of pairs.* On $`\forall i, \alpha(i) \times \beta(i)`, the volume is the
+product over $`i` of the product volumes $`\operatorname{volume} \otimes \operatorname{volume}` on
+the factors $`\alpha i \times \beta i`, combining Mathlib's {name}`MeasureTheory.volume_pi` and
+{name}`MeasureTheory.Measure.volume_eq_prod`.
 
 ## Main statements
 
-* `TauCeti.measurePreserving_pi_comp_embedding` — restricting a product assignment along an
+* {forward}`TauCeti.measurePreserving_pi_comp_embedding` — restricting a product assignment along an
   embedding is measure preserving;
-* `TauCeti.measurePreserving_pi_comp_equiv` — relabelling a product assignment along a bijection
-  is measure preserving;
-* `MeasureTheory.Measure.measurePreserving_finCons` — prepending a coordinate with `Fin.cons` is
+* {forward}`TauCeti.measurePreserving_pi_comp_equiv` — relabelling a product assignment along a
+  bijection is measure preserving;
+* {forward}`MeasureTheory.Measure.measurePreserving_finCons` — prepending a coordinate with
+  {name}`Fin.cons` is measure preserving;
+* {forward}`MeasureTheory.Measure.measurePreserving_finCons_succ` — the same for a product measure
+  $`\bigotimes_i \mu(i)` given in advance, whose first factor $`\mu 0` is split off;
+* {forward}`MeasureTheory.Measure.measurePreserving_finCons_prod` — prepending first coordinates to
+  both points of a pair is measure preserving;
+* {forward}`TauCeti.measurePreserving_piCurry` — currying a product measure over a sigma type is
   measure preserving;
-* `MeasureTheory.Measure.measurePreserving_finCons_succ` — the same for a product measure
-  `Measure.pi μ` given in advance, whose first factor `μ 0` is split off;
-* `MeasureTheory.Measure.measurePreserving_finCons_prod` — prepending first coordinates to both
-  points of a pair is measure preserving;
-* `TauCeti.measurePreserving_piCurry` — currying a product measure over a sigma type is measure
+* {forward}`TauCeti.measurePreserving_pi_fiberwise` — applying measure-preserving maps to disjoint
+  fibres gives the product of their laws;
+* {forward}`TauCeti.measurePreserving_eval_pair` — reading off two distinct coordinates is measure
   preserving;
-* `TauCeti.measurePreserving_pi_fiberwise` — applying measure-preserving maps to disjoint fibres
-  gives the product of their laws;
-* `TauCeti.measurePreserving_eval_pair` — reading off two distinct coordinates is measure
-  preserving;
-* `MeasureTheory.Measure.quasiMeasurePreserving_eval_pair` — reading off two distinct coordinates
-  is quasi-measure-preserving for arbitrary σ-finite factors;
-* `TauCeti.measurePreserving_piSplitAt` — separating the coordinate `i₀` from the rest is
+* {forward}`MeasureTheory.Measure.quasiMeasurePreserving_eval_pair` — reading off two distinct
+  coordinates is quasi-measure-preserving for arbitrary σ-finite factors;
+* {forward}`TauCeti.measurePreserving_piSplitAt` — separating the coordinate $`i_0` from the rest is
   measure preserving;
-* `TauCeti.measurePreserving_piFinsetSplitAt` — separating the coordinate `i ∈ s` of a product
-  indexed by a finset `s` from its coordinates on `s.erase i` is measure preserving;
-* `TauCeti.measurePreserving_update_sub` — subtracting one coordinate from another preserves a
-  product of copies of a right-invariant measure;
-* `TauCeti.pi_sub_mem_sub_mem_le` — the assignments whose coordinates `j` and `k` lie in a set `S`
-  relative to the coordinate `i` and all of whose values lie in `K` have measure at most
-  `μ K ^ (card ι - 2) * μ S ^ 2`;
-* `TauCeti.map_update_prod_pi`, `TauCeti.measurePreserving_update_prod_pi` — a one-coordinate
-  refresh scales the product measure by the total mass of the refreshed factor, and so is measure
-  preserving for a probability factor;
-* `TauCeti.measurePreserving_update_update` — the two-coordinate refresh is measure
+* {forward}`TauCeti.measurePreserving_piFinsetSplitAt` — separating the coordinate $`i \in s` of a
+  product indexed by a finset $`s` from its coordinates on {name}`Finset.erase` of $`s` and $`i` is
+  measure preserving;
+* {forward}`TauCeti.measurePreserving_update_sub` — subtracting one coordinate from another
+  preserves a product of copies of a right-invariant measure;
+* {forward}`TauCeti.pi_sub_mem_sub_mem_le` — the assignments whose coordinates $`j` and $`k` lie in
+  a set $`S` relative to the coordinate $`i` and all of whose values lie in $`K` have measure at
+  most $`\mu(K)^{\operatorname{card} \iota - 2} \cdot \mu(S)^2`;
+* {forward}`TauCeti.map_update_prod_pi`, {forward}`TauCeti.measurePreserving_update_prod_pi` — a
+  one-coordinate refresh scales the product measure by the total mass of the refreshed factor, and
+  so is measure preserving for a probability factor;
+* {forward}`TauCeti.measurePreserving_update_update` — the two-coordinate refresh is measure
   preserving;
-* `TauCeti.measurable_piecewise_snd_fst` — reading the coordinates in a set `s` from the second
-  component of a pair of points and the others from the first is measurable;
-* `TauCeti.measurePreserving_piecewise` — choosing each coordinate from one of two independent
-  samples of a product of probability measures is measure preserving;
-* `TauCeti.aeDisjoint_Icc_update` — the two halves of a box cut along a coordinate hyperplane
-  are almost-everywhere disjoint;
-* `TauCeti.finThreeArrow` and `TauCeti.finFourArrow`, with
-  `TauCeti.measurePreserving_finThreeArrow` and `TauCeti.measurePreserving_finFourArrow` — functions
-  on `Fin 3` and `Fin 4` as iterated products, carrying `Measure.pi` to the iterated product
-  measure;
-* `TauCeti.finFourArrowPairPair` and `TauCeti.measurePreserving_finFourArrowPairPair` — functions
-  on `Fin 4` as two pairs of alternate coordinates, carrying `Measure.pi` to a product of two
-  product measures.
-* `MeasureTheory.Measure.instNeZeroPi` — a finite product of nonzero σ-finite measures is
+* {forward}`TauCeti.measurable_piecewise_snd_fst` — reading the coordinates in a set $`s` from the
+  second component of a pair of points and the others from the first is measurable;
+* {forward}`TauCeti.measurePreserving_piecewise` — choosing each coordinate from one of two
+  independent samples of a product of probability measures is measure preserving;
+* {forward}`TauCeti.aeDisjoint_Icc_update` — the two halves of a box cut along a coordinate
+  hyperplane are almost-everywhere disjoint;
+* {forward}`TauCeti.finThreeArrow` and {forward}`TauCeti.finFourArrow`, with
+  {forward}`TauCeti.measurePreserving_finThreeArrow` and
+  {forward}`TauCeti.measurePreserving_finFourArrow` — functions on {lean}`Fin 3` and {lean}`Fin 4`
+  as iterated products, carrying {name (full := MeasureTheory.Measure.pi)}`Measure.pi` to the
+  iterated product measure;
+* {forward}`TauCeti.finFourArrowPairPair` and
+  {forward}`TauCeti.measurePreserving_finFourArrowPairPair` — functions on {lean}`Fin 4` as two
+  pairs of alternate coordinates, carrying {name (full := MeasureTheory.Measure.pi)}`Measure.pi` to
+  a product of two product measures.
+* {forward}`MeasureTheory.Measure.instNeZeroPi` — a finite product of nonzero σ-finite measures is
   nonzero;
-* `MeasureTheory.Measure.pi_pi_le` — a finite product measure gives a box at most the product of
-  the measures of its sides, with no σ-finiteness assumption;
-* `MeasureTheory.Measure.ae_pi_of_ae` — coordinate predicates holding almost everywhere in the
-  factors hold simultaneously almost everywhere under the finite product;
-* `MeasureTheory.Measure.ext_pi` — two finite measures on a finite product that agree on
+* {forward}`MeasureTheory.Measure.pi_pi_le` — a finite product measure gives a box at most the
+  product of the measures of its sides, with no σ-finiteness assumption;
+* {forward}`MeasureTheory.Measure.ae_pi_of_ae` — coordinate predicates holding almost everywhere in
+  the factors hold simultaneously almost everywhere under the finite product;
+* {forward}`MeasureTheory.Measure.ext_pi` — two finite measures on a finite product that agree on
   measurable boxes are equal;
-* `MeasureTheory.Measure.ext_prod_pi` — two finite measures on `γ × (∀ i, α i)` that agree
-  on products of a measurable set and a measurable box are equal;
-* `MeasureTheory.Measure.pi_finsetSum` — a product of finite sums of measures is the sum of the
-  products of the summands;
-* `MeasureTheory.Measure.pi_smul` — scaling the factors scales the product measure;
-* `MeasureTheory.Measure.pi_mono` — the product measure is monotone in its factors, with no
+* {forward}`MeasureTheory.Measure.ext_prod_pi` — two finite measures on
+  $`\gamma \times (\forall i, \alpha(i))` that agree on products of a measurable set and a
+  measurable box are equal;
+* {forward}`MeasureTheory.Measure.pi_finsetSum` — a product of finite sums of measures is the sum of
+  the products of the summands;
+* {forward}`MeasureTheory.Measure.pi_smul` — scaling the factors scales the product measure;
+* {forward}`MeasureTheory.Measure.pi_mono` — the product measure is monotone in its factors, with no
   σ-finiteness assumption;
-* `MeasureTheory.Measure.pi_eq_zero_of_eq_zero` — a product measure with a zero factor is zero,
-  with no σ-finiteness assumption;
-* `MeasureTheory.Measure.restrict_pi_pi_of_measurableSet` — the restriction of a product measure
-  to a box with measurable sides is the product of the restrictions, with no σ-finiteness
+* {forward}`MeasureTheory.Measure.pi_eq_zero_of_eq_zero` — a product measure with a zero factor is
+  zero, with no σ-finiteness assumption;
+* {forward}`MeasureTheory.Measure.restrict_pi_pi_of_measurableSet` — the restriction of a product
+  measure to a box with measurable sides is the product of the restrictions, with no σ-finiteness
   assumption;
-* `MeasureTheory.Measure.pi_apply_eq_lintegral_piEquivPiSubtypeProd_symm` — the product measure
-  of a set is the integral of the measures of its fibres over the coordinates satisfying a
+* {forward}`MeasureTheory.Measure.pi_apply_eq_lintegral_piEquivPiSubtypeProd_symm` — the product
+  measure of a set is the integral of the measures of its fibres over the coordinates satisfying a
   predicate;
-* `MeasureTheory.volume_pi_prod_eq_pi` — the volume on a finite product of pairs is the product of
-  the product volumes;
-* `MeasureTheory.volume_preserving_sumFinOne` — combining two scalar coordinates and an `ι`-indexed
-  vector into a function on `Fin 1 ⊕ ι ⊕ Fin 1` preserves `volume`.
-* `MeasureTheory.measurePreserving_piOptionEquivProd_symm`,
-  `MeasureTheory.measurePreserving_piOptionEquivProd_symm_restrict_pi` — adjoining the coordinate
-  at `none` carries `Measure.pi (μ ∘ some) ⊗ μ none` to `Measure.pi μ`, also for the restrictions
-  to boxes.
+* {forward}`MeasureTheory.volume_pi_prod_eq_pi` — the volume on a finite product of pairs is the
+  product of the product volumes;
+* {forward}`MeasureTheory.volume_preserving_sumFinOne` — combining two scalar coordinates and an
+  $`\iota`-indexed vector into a function on {forward_lean}`Fin 1 ⊕ ι ⊕ Fin 1` preserves
+  {name (full := MeasureTheory.MeasureSpace.volume)}`volume`.
+* {forward}`MeasureTheory.measurePreserving_piOptionEquivProd_symm`,
+  {forward}`MeasureTheory.measurePreserving_piOptionEquivProd_symm_restrict_pi` — adjoining the
+  coordinate at {name}`none` carries
+  $`\bigotimes_i \mu(\operatorname{some}(i)) \otimes \mu(\operatorname{none})` to
+  $`\bigotimes_i \mu(i)`, also for the restrictions to boxes.
 
 ## Implementation
 
-`measurePreserving_pi_comp_embedding` allows non-σ-finite retained factors, for which Mathlib's
-`Measure.pi` lemmas are unavailable, so it works with the construction of `Measure.pi` from the
-maximal outer measure `OuterMeasure.pi` that is at most the product of the side measures on boxes
-(`OuterMeasure.le_pi`). The pushforward of `Measure.pi μ` along the restriction satisfies this
-bound on boxes over `ι`, since the discarded sides of a preimage box have total mass one.
-Conversely, `Measure.pi (μ ∘ e) ⊗ Measure.pi (discarded factors)`, carried back to the coordinates
-on `κ`, satisfies it on boxes over `κ`, and it gives the preimage of a measurable set `A` of
-assignments on `ι` the mass `Measure.pi (μ ∘ e) A`.
+{forward (full := TauCeti.measurePreserving_pi_comp_embedding)}`measurePreserving_pi_comp_embedding`
+allows non-σ-finite retained factors, for which Mathlib's
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` lemmas are unavailable, so it works with the
+construction of {name (full := MeasureTheory.Measure.pi)}`Measure.pi` from the maximal outer measure
+{name (full := MeasureTheory.OuterMeasure.pi)}`OuterMeasure.pi` that is at most the product of the
+side measures on boxes ({name (full := MeasureTheory.OuterMeasure.le_pi)}`OuterMeasure.le_pi`). The
+pushforward of $`\bigotimes_i \mu(i)` along the restriction satisfies this bound on boxes over
+$`\iota`, since the discarded sides of a preimage box have total mass one. Conversely,
+$`\bigotimes_i \mu(e(i)) \otimes \bigotimes_{k \notin \operatorname{range}(e)} \mu(k)`, carried back
+to the coordinates on $`\kappa`, satisfies it on boxes over $`\kappa`, and it gives the preimage of
+a measurable set $`A` of assignments on $`\iota` the mass $`(\bigotimes_i \mu(e(i)))(A)`.
 
-`measurePreserving_update_update` compares the two measures on boxes. For `a = b` the factor
-`μ a` is a probability measure, and the map is two one-coordinate refreshes in a row.
+{forward (full := TauCeti.measurePreserving_update_update)}`measurePreserving_update_update`
+compares the two measures on boxes. For $`a = b` the factor $`\mu a` is a probability measure, and
+the map is two one-coordinate refreshes in a row.
 -/
 
 public section
@@ -240,8 +266,8 @@ namespace TauCeti
 
 /-- A finite product measure gives a box at most the product of the measures of its sides, for
 arbitrary factors and sides. This is the measure form of Mathlib's
-`MeasureTheory.OuterMeasure.pi_pi_le`; Mathlib's `MeasureTheory.Measure.pi_pi` computes the measure
-of a box exactly, for σ-finite factors. -/
+{name}`MeasureTheory.OuterMeasure.pi_pi_le`; Mathlib's {name}`MeasureTheory.Measure.pi_pi` computes
+the measure of a box exactly, for σ-finite factors. -/
 theorem _root_.MeasureTheory.Measure.pi_pi_le {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) (s : ∀ i, Set (α i)) :
     Measure.pi μ (univ.pi s) ≤ ∏ i, μ i (s i) :=
@@ -266,10 +292,10 @@ theorem _root_.MeasureTheory.Measure.ae_pi_of_ae {ι : Type*} [Fintype ι] {α :
   exact hi
 
 open Classical in
-/-- One inequality of `measurePreserving_pi_comp_embedding`, for arbitrary factors whose discarded
-total masses multiply to `1`: the pushforward of `Measure.pi μ` along the restriction is at most
-the product outer measure on `ι`, since the preimage of a box lies in a box whose discarded sides
-are full. -/
+/-- One inequality of {forward}`measurePreserving_pi_comp_embedding`, for arbitrary factors whose
+discarded total masses multiply to $`1`: the pushforward of {lean}`Measure.pi μ` along the
+restriction is at most the product outer measure on {lean}`ι`, since the preimage of a box lies in a
+box whose discarded sides are full. -/
 private theorem pi_preimage_comp_embedding_le {ι κ : Type*} [Fintype ι] [Fintype κ]
     {α : κ → Type*} [∀ j, MeasurableSpace (α j)] (μ : ∀ j, Measure (α j)) (e : ι ↪ κ)
     (hone : ∏ j : {j // j ∉ range e}, μ j univ = 1) {A : Set (∀ i, α (e i))}
@@ -296,11 +322,11 @@ private theorem pi_preimage_comp_embedding_le {ι κ : Type*} [Fintype ι] [Fint
 
 open Classical in
 /-- Restricting a finite product-distributed assignment along an embedding of index types is
-measure preserving: the product measure `Measure.pi μ` is pushed forward to the product of the
-factors `μ (e i)` selected by the embedding. The retained factors are arbitrary. The discarded
+measure preserving: the product measure {lean}`Measure.pi μ` is pushed forward to the product of the
+factors $`\mu(e(i))` selected by the embedding. The retained factors are arbitrary. The discarded
 factors, those outside the range of the embedding, are σ-finite but need not be probability
 measures; it suffices that their product is one, that is, that their total masses multiply
-to `1`. -/
+to $`1`. -/
 theorem measurePreserving_pi_comp_embedding {ι κ : Type*} [Fintype ι] [Fintype κ]
     {α : κ → Type*} [∀ j, MeasurableSpace (α j)] (μ : ∀ j, Measure (α j)) (e : ι ↪ κ)
     [∀ j : {j // j ∉ range e}, SigmaFinite (μ j)]
@@ -349,10 +375,10 @@ theorem measurePreserving_pi_comp_embedding {ι κ : Type*} [Fintype ι] [Fintyp
       _ ≤ OuterMeasure.pi (fun j ↦ (μ j).toOuterMeasure) (r ⁻¹' A) := h _
       _ = Measure.pi μ (r ⁻¹' A) := by rw [Measure.pi, toMeasure_apply _ _ (hr hA)]
 
-/-- **Relabelling coordinates.** Relabelling a finite product assignment along a bijection
-`e : ι ≃ κ` of index types is measure preserving: `x ↦ fun i ↦ x (e i)` pushes the product measure
-`Measure.pi μ` forward to the product of the relabelled factors `μ (e i)`. The factors are
-arbitrary. -/
+/-- *Relabelling coordinates.* Relabelling a finite product assignment along a bijection
+$`e : \iota \simeq \kappa` of index types is measure preserving:
+{lean}`fun x : ∀ j, α j => fun i => x (e i)` pushes the product measure {lean}`Measure.pi μ` forward
+to the product of the relabelled factors $`\mu(e(i))`. The factors are arbitrary. -/
 theorem measurePreserving_pi_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
     {α : κ → Type*} [∀ j, MeasurableSpace (α j)] (μ : ∀ j, Measure (α j)) (e : ι ≃ κ) :
     MeasurePreserving (fun x : ∀ j, α j => fun i => x (e i))
@@ -366,10 +392,10 @@ theorem measurePreserving_pi_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ
     infer_instance
   exact measurePreserving_pi_comp_embedding μ e.toEmbedding
 
-/-- **Prepending a coordinate.** `Fin.cons` carries the product of a measure `μ` on `α 0` with the
-product measure `Measure.pi ν` on `∀ i : Fin n, α i.succ` to the product measure
-`Measure.pi (Fin.cons μ ν)` on `∀ i : Fin (n + 1), α i`, whose first factor is `μ` and whose
-other factors are the `ν i`. -/
+/-- *Prepending a coordinate.* {name}`Fin.cons` carries the product of a measure {lean}`μ` on
+{lean}`α 0` with the product measure {lean}`Measure.pi ν` on {lean}`∀ i : Fin n, α i.succ` to the
+product measure {lean}`Measure.pi (Fin.cons μ ν)` on {lean}`∀ i : Fin (n + 1), α i`, whose first
+factor is {lean}`μ` and whose other factors are the $`\nu i`. -/
 theorem _root_.MeasureTheory.Measure.measurePreserving_finCons {n : ℕ}
     {α : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (α i)] (μ : Measure (α 0))
     (ν : ∀ i : Fin n, Measure (α i.succ)) [SigmaFinite μ] [∀ i, SigmaFinite (ν i)] :
@@ -386,10 +412,10 @@ theorem _root_.MeasureTheory.Measure.measurePreserving_finCons {n : ℕ}
   exact h.congr measurable_id.comp_finCons <| .of_forall fun p ↦
     MeasurableEquiv.piFinSuccAbove_zero_symm_apply_eq_cons p.1 p.2
 
-/-- **Splitting off the first factor of a product measure.** `Fin.cons` carries the product of
-`μ 0` with the product measure of the remaining factors `μ i.succ` to `Measure.pi μ`. In
-particular, for a single measure `P`, it carries `P.prod (Measure.pi fun _ : Fin n ↦ P)` to
-`Measure.pi fun _ : Fin (n + 1) ↦ P`. -/
+/-- *Splitting off the first factor of a product measure.* {name}`Fin.cons` carries the product of
+{lean}`μ 0` with the product measure of the remaining factors {lean}`fun i : Fin n => μ i.succ` to
+{lean}`Measure.pi μ`. In particular, for a single measure $`P`, it carries
+$`P \otimes P^{\otimes n}` to $`P^{\otimes (n + 1)}`. -/
 theorem _root_.MeasureTheory.Measure.measurePreserving_finCons_succ {n : ℕ}
     {α : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i))
     [∀ i, SigmaFinite (μ i)] :
@@ -398,9 +424,9 @@ theorem _root_.MeasureTheory.Measure.measurePreserving_finCons_succ {n : ℕ}
   have hμ : (Fin.cons (μ 0) fun i ↦ μ i.succ : ∀ i, Measure (α i)) = μ := Fin.cons_self_tail μ
   simpa only [hμ] using Measure.measurePreserving_finCons (μ 0) fun i : Fin n ↦ μ i.succ
 
-/-- **Prepending a coordinate, for volume.** `Fin.cons` carries the volume of `β × (Fin n → β)`
-to the volume of `Fin (n + 1) → β`: `MeasureTheory.Measure.measurePreserving_finCons_succ` with
-`volume` in every factor. -/
+/-- *Prepending a coordinate, for volume.* {name}`Fin.cons` carries the volume of
+{lean}`β × (Fin n → β)` to the volume of {lean}`Fin (n + 1) → β`:
+{name}`MeasureTheory.Measure.measurePreserving_finCons_succ` with {name}`volume` in every factor. -/
 theorem _root_.MeasureTheory.volume_preserving_finCons (β : Type*) [MeasureSpace β]
     [SigmaFinite (volume : Measure β)] (n : ℕ) :
     MeasurePreserving (fun p : β × (Fin n → β) ↦ (Fin.cons p.1 p.2 : Fin (n + 1) → β))
@@ -408,12 +434,13 @@ theorem _root_.MeasureTheory.volume_preserving_finCons (β : Type*) [MeasureSpac
   simpa only [Measure.volume_eq_prod, volume_pi] using
     Measure.measurePreserving_finCons_succ fun _ : Fin (n + 1) ↦ (volume : Measure β)
 
-/-- **Prepending first coordinates to a pair of points.** Applying `Fin.cons` in each factor,
-`((a, a'), (y, y')) ↦ (Fin.cons a y, Fin.cons a' y')` carries
-`(μ.prod μ).prod ((Measure.pi ν).prod (Measure.pi ν))` to the square of
-`Measure.pi (Fin.cons μ ν)`: the two `Fin.cons` maps of
-`MeasureTheory.Measure.measurePreserving_finCons`, after regrouping the factors with
-`MeasureTheory.measurePreserving_prodProdProdComm`. -/
+/-- *Prepending first coordinates to a pair of points.* Applying {name}`Fin.cons` in each factor,
+{lean}`fun ((a, a'), (y, y')) ↦ ((Fin.cons a y : ∀ i, α i), (Fin.cons a' y' : ∀ i, α i))`
+carries
+{lean}`(μ.prod μ).prod ((Measure.pi ν).prod (Measure.pi ν))` to the square of
+{lean}`Measure.pi (Fin.cons μ ν)`: the two {name}`Fin.cons` maps of
+{name}`MeasureTheory.Measure.measurePreserving_finCons`, after regrouping the factors with
+{name}`MeasureTheory.measurePreserving_prodProdProdComm`. -/
 theorem _root_.MeasureTheory.Measure.measurePreserving_finCons_prod {n : ℕ}
     {α : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (α i)] (μ : Measure (α 0))
     (ν : ∀ i : Fin n, Measure (α i.succ)) [SigmaFinite μ] [∀ i, SigmaFinite (ν i)] :
@@ -425,12 +452,14 @@ theorem _root_.MeasureTheory.Measure.measurePreserving_finCons_prod {n : ℕ}
   have h := Measure.measurePreserving_finCons μ ν
   (h.prod h).comp (measurePreserving_prodProdProdComm _ _ _ _)
 
-/-- **Currying a finite product measure.** A product measure indexed by the pairs `⟨i, j⟩` with
-`j : κ i` is carried by `MeasurableEquiv.piCurry` to the product over `i` of the product measures
-over `j`.
+/-- *Currying a finite product measure.* A product measure indexed by the pairs
+$`\langle i, j\rangle` with $`j : \kappa i` is carried by {name}`MeasurableEquiv.piCurry` to the
+product over $`i` of the product measures over $`j`.
 
-Mathlib's `MeasureTheory.Measure.infinitePi_map_piCurry` is the corresponding statement for
-products of probability measures; here the factors are only σ-finite. -/
+Mathlib's
+{name (scope := "Mathlib.Probability.ProductMeasure")}`MeasureTheory.Measure.infinitePi_map_piCurry`
+is the corresponding statement for products of probability measures; here the factors are only
+σ-finite. -/
 theorem measurePreserving_piCurry {ι : Type*} {κ : ι → Type*} [Fintype ι] [∀ i, Fintype (κ i)]
     {X : ∀ i, κ i → Type*} [∀ i j, MeasurableSpace (X i j)] (μ : ∀ i j, Measure (X i j))
     [∀ i j, SigmaFinite (μ i j)] :
@@ -485,13 +514,13 @@ theorem measurePreserving_pi_fiberwise {ι κ : Type*} [Fintype ι] [Fintype κ]
     (measurePreserving_piCurry fun (j : κ) (i : {i // f i = j}) => μ i)).comp h₁
 
 open Classical in
-/-- **Two distinct coordinates of a product measure.** Reading off the coordinates `a ≠ b` of a
-product-distributed assignment pushes `Measure.pi μ` forward to the product measure `μ a ⊗ μ b`.
-The other factors need not be probability measures; it suffices that their product is one, that
-is, that their total masses multiply to `1`.
+/-- *Two distinct coordinates of a product measure.* Reading off the coordinates $`a \ne b` of a
+product-distributed assignment pushes {lean}`Measure.pi μ` forward to the product measure
+$`\mu a \otimes \mu b`. The other factors need not be probability measures; it suffices that their
+product is one, that is, that their total masses multiply to $`1`.
 
 For probability factors this says that two distinct coordinates are independent, each with its
-own law (the one-coordinate statement is Mathlib's `MeasureTheory.measurePreserving_eval`). -/
+own law (the one-coordinate statement is Mathlib's {name}`MeasureTheory.measurePreserving_eval`). -/
 theorem measurePreserving_eval_pair {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] {a b : ι}
     [IsProbabilityMeasure (Measure.pi fun i : {i // i ≠ a ∧ i ≠ b} ↦ μ i)] (hab : a ≠ b) :
@@ -508,13 +537,13 @@ theorem measurePreserving_eval_pair {ι : Type*} [Fintype ι] {α : ι → Type*
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*}
   [∀ i, MeasurableSpace (α i)]
 
-/-- **Splitting off one coordinate of a finite product measure.** `MeasurableEquiv.piSplitAt`,
-which reads a product-distributed assignment as its value at `i₀` paired with its values at the
-remaining indices, pushes `Measure.pi μ` forward to
-`μ i₀ ⊗ Measure.pi fun j : {i // i ≠ i₀} => μ j`.
+/-- *Splitting off one coordinate of a finite product measure.* {name}`MeasurableEquiv.piSplitAt`,
+which reads a product-distributed assignment as its value at {lean}`i₀` paired with its values at
+the remaining indices, pushes {lean}`Measure.pi μ` forward to
+{lean}`(μ i₀).prod (Measure.pi fun j : {i // i ≠ i₀} => μ j)`.
 
-This is Mathlib's `MeasureTheory.measurePreserving_piEquivPiSubtypeProd` for the predicate
-`(· = i₀)`, with the one-element factor collapsed to `μ i₀`. -/
+This is Mathlib's {name}`MeasureTheory.measurePreserving_piEquivPiSubtypeProd` for the predicate
+$`(\cdot = i_0)`, with the one-element factor collapsed to {lean}`μ i₀`. -/
 theorem measurePreserving_piSplitAt (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] (i₀ : ι) :
     MeasurePreserving (MeasurableEquiv.piSplitAt i₀ α)
       (Measure.pi μ) ((μ i₀).prod (Measure.pi fun j : {i // i ≠ i₀} => μ j)) := by
@@ -534,10 +563,11 @@ theorem measurePreserving_piSplitAt (μ : ∀ i, Measure (α i)) [∀ i, SigmaFi
     (measurePreserving_piEquivPiSubtypeProd μ (· = i₀))
 
 omit [Fintype ι] in
-/-- **Splitting off one coordinate of a finite product measure indexed by a finset.**
-`MeasurableEquiv.piFinsetSplitAt` pushes `Measure.pi fun j : s ↦ μ j` forward to
-`μ i ⊗ Measure.pi fun j : s.erase i ↦ μ j`. This is the form in which Fubini's theorem splits off
-one direction of a coordinate box `∏_{j ∈ s} [aⱼ, bⱼ]`, leaving a box indexed by `s.erase i`. -/
+/-- *Splitting off one coordinate of a finite product measure indexed by a finset.*
+{name}`MeasurableEquiv.piFinsetSplitAt` pushes {lean}`Measure.pi fun j : s ↦ μ j` forward to
+{lean}`(μ i).prod (Measure.pi fun j : s.erase i ↦ μ j)`. This is the form in which Fubini's theorem
+splits off one direction of a coordinate box $`\prod_{j \in s} [a_j, b_j]`, leaving a box indexed by
+{lean}`s.erase i`. -/
 theorem measurePreserving_piFinsetSplitAt (μ : ∀ j, Measure (α j)) [∀ j, SigmaFinite (μ j)]
     {s : Finset ι} {i : ι} (hi : i ∈ s) :
     MeasurePreserving (MeasurableEquiv.piFinsetSplitAt hi α) (Measure.pi fun j : s ↦ μ j)
@@ -557,10 +587,10 @@ theorem measurePreserving_piFinsetSplitAt (μ : ∀ j, Measure (α j)) [∀ j, S
     (measurePreserving_piCongrLeft (fun j : s.erase i ↦ μ j) _)).comp
     (measurePreserving_piSplitAt (fun j : s ↦ μ j) ⟨i, hi⟩)
 
-/-- **Shearing one coordinate by another.** Subtracting the coordinate `i` from a different
-coordinate `j` preserves a finite product of copies of a right-invariant measure: after separating
-the coordinate `j` with `MeasurableEquiv.piSplitAt`, the map translates each fibre over the
-remaining coordinates. -/
+/-- *Shearing one coordinate by another.* Subtracting the coordinate {lean}`i` from a different
+coordinate {lean}`j` preserves a finite product of copies of a right-invariant measure: after
+separating the coordinate {lean}`j` with {name}`MeasurableEquiv.piSplitAt`, the map translates each
+fibre over the remaining coordinates. -/
 theorem measurePreserving_update_sub {β : Type*} [MeasurableSpace β] [AddGroup β]
     [MeasurableAdd β] [MeasurableSub₂ β] (μ : Measure β) [SigmaFinite μ] [μ.IsAddRightInvariant]
     {i j : ι} (hij : i ≠ j) :
@@ -581,11 +611,13 @@ theorem measurePreserving_update_sub {β : Type*} [MeasurableSpace β] [AddGroup
   · simp [e, hl, MeasurableEquiv.piSplitAt_symm_apply_ne _ _ l hl]
 
 omit [DecidableEq ι] in
-/-- **Two coordinates near a third.** In a product of copies of a right-invariant measure, the
-assignments with all values in `K` whose coordinates `j` and `k` differ from the coordinate `i` by
-elements of `S` have measure at most `μ K ^ (card ι - 2) * μ S ^ 2`, for distinct `i`, `j`, `k`.
-Shearing `j` and `k` by `i` (`TauCeti.measurePreserving_update_sub`) carries these assignments into
-the box with sides `S` at `j` and `k` and `K` elsewhere. -/
+/-- *Two coordinates near a third.* In a product of copies of a right-invariant measure, the
+assignments with all values in {lean}`K` whose coordinates {lean}`j` and {lean}`k` differ from the
+coordinate {lean}`i` by elements of {lean}`S` have measure at most
+$`\mu(K)^{\operatorname{card} \iota - 2} \cdot \mu(S)^2`, for distinct {lean}`i`, {lean}`j`,
+{lean}`k`. Shearing {lean}`j` and {lean}`k` by {lean}`i`
+({name}`TauCeti.measurePreserving_update_sub`) carries these assignments into the box with sides
+{lean}`S` at {lean}`j` and {lean}`k` and {lean}`K` elsewhere. -/
 theorem pi_sub_mem_sub_mem_le {β : Type*} [MeasurableSpace β] [AddGroup β] [MeasurableAdd β]
     [MeasurableSub₂ β] (μ : Measure β) [SigmaFinite μ] [μ.IsAddRightInvariant] {i j k : ι}
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (K S : Set β) :
@@ -620,9 +652,10 @@ theorem pi_sub_mem_sub_mem_le {β : Type*} [MeasurableSpace β] [AddGroup β] [M
       simp only [Measure.pi_pi, box, apply_ite μ, Finset.prod_ite, Finset.prod_const, hcard,
         hcard', mul_comm]
 
-/-- **Resampling one coordinate.** Overwriting the `i`-th coordinate of a product sample by an
-independent draw from `μ i` pushes `Measure.pi μ ⊗ μ i` forward to `μ i univ • Measure.pi μ`: the
-discarded old coordinate contributes its total mass, which may be infinite. -/
+/-- *Resampling one coordinate.* Overwriting the {lean}`i`-th coordinate of a product sample by an
+independent draw from {lean}`μ i` pushes {lean}`(Measure.pi μ).prod (μ i)` forward to
+{lean}`μ i univ • Measure.pi μ`: the discarded old coordinate contributes its total mass, which may
+be infinite. -/
 theorem map_update_prod_pi (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] (i : ι) :
     Measure.map (fun q : (∀ j, α j) × α i => Function.update q.1 i q.2)
       ((Measure.pi μ).prod (μ i)) = μ i Set.univ • Measure.pi μ := by
@@ -654,10 +687,11 @@ theorem measurePreserving_update_prod_pi (μ : ∀ i, Measure (α i)) [∀ i, Si
       ((Measure.pi μ).prod (μ i)) (Measure.pi μ) :=
   ⟨measurable_update', by rw [map_update_prod_pi, measure_univ, one_smul]⟩
 
-/-- Overwriting the coordinates `a` and `b` of a product-distributed assignment by an independent
-pair leaves the product law unchanged. The coordinates need not be distinct: for `a = b` the second
-update overwrites the first. The two factors need not be probability measures; it suffices that
-the law `μ a ⊗ μ b` of the fresh pair is one, that is, that their total masses multiply to `1`. -/
+/-- Overwriting the coordinates {lean}`a` and {lean}`b` of a product-distributed assignment by an
+independent pair leaves the product law unchanged. The coordinates need not be distinct: for
+$`a = b` the second update overwrites the first. The two factors need not be probability measures;
+it suffices that the law $`\mu a \otimes \mu b` of the fresh pair is one, that is, that their total
+masses multiply to $`1`. -/
 theorem measurePreserving_update_update (μ : ∀ i, Measure (α i))
     [∀ i, SigmaFinite (μ i)] (a b : ι) [IsProbabilityMeasure ((μ a).prod (μ b))] :
     MeasurePreserving
@@ -707,9 +741,9 @@ theorem measurePreserving_update_update (μ : ∀ i, Measure (α i))
         ∏ j ∈ (Finset.univ.erase b).erase a, μ j (s j))) := by ring
     _ = _ := by rw [hmass, one_mul]
 
-/-- The two sub-boxes obtained by splitting `Set.Icc a b` along coordinate `k` at `t` meet in the
-hyperplane slice `x k = t`, which is null for a product measure whose `k`-th factor has no atoms;
-hence they are almost-everywhere disjoint. -/
+/-- The two sub-boxes obtained by splitting {lean}`Set.Icc a b` along coordinate {lean}`k` at
+{lean}`t` meet in the hyperplane slice $`x(k) = t`, which is null for a product measure whose
+{lean}`k`-th factor has no atoms; hence they are almost-everywhere disjoint. -/
 theorem aeDisjoint_Icc_update [∀ i, PartialOrder (α i)] {μ : ∀ i, Measure (α i)}
     [∀ i, SigmaFinite (μ i)] (a b : ∀ i, α i) (k : ι) [NullSingletonClass (μ k)] (t : α k) :
     AEDisjoint (Measure.pi μ) (Icc a (update b k t)) (Icc (update a k t) b) :=
@@ -717,8 +751,9 @@ theorem aeDisjoint_Icc_update [∀ i, PartialOrder (α i)] {μ : ∀ i, Measure 
     le_antisymm (by simpa using hx₁ k) (by simpa using hx₂ k)) (Measure.pi_hyperplane μ k t)
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- Reading the coordinates in `s` from the second component of a pair of points and the others
-from the first, `x ↦ s.piecewise x.2 x.1`, is measurable. -/
+/-- Reading the coordinates in {lean}`s` from the second component of a pair of points and the
+others from the first, {lean}`fun x : (∀ i, α i) × (∀ i, α i) => s.piecewise x.2 x.1`, is
+measurable. -/
 @[fun_prop]
 theorem measurable_piecewise_snd_fst {s : Set ι} [DecidablePred (· ∈ s)] :
     Measurable fun x : (∀ i, α i) × (∀ i, α i) => s.piecewise x.2 x.1 := by
@@ -730,11 +765,12 @@ theorem measurable_piecewise_snd_fst {s : Set ι} [DecidablePred (· ∈ s)] :
     fun_prop
 
 omit [DecidableEq ι] in
-/-- **Choosing each coordinate from one of two independent samples.** If `x⁰` and `x¹` are
-independent samples of a finite product of probability measures, the point `s.piecewise x¹ x⁰`,
-with the coordinates of `x¹` on `s` and those of `x⁰` off `s`, is again a sample of the product:
-each of its coordinates is a coordinate of `x⁰` or of `x¹`, and distinct coordinates stay
-independent. -/
+/-- *Choosing each coordinate from one of two independent samples.* If $`x^0` and $`x^1` are
+independent samples of a finite product of probability measures, the point
+$`s.\operatorname{piecewise}(x^1, x^0)`, with
+the coordinates of $`x^1` on {lean}`s` and those of $`x^0` off {lean}`s`, is again a sample of the
+product: each of its coordinates is a coordinate of $`x^0` or of $`x^1`, and distinct coordinates
+stay independent. -/
 theorem measurePreserving_piecewise (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
     (s : Set ι) [DecidablePred (· ∈ s)] :
     MeasurePreserving (fun x : (∀ i, α i) × (∀ i, α i) => s.piecewise x.2 x.1)
@@ -756,75 +792,76 @@ section FinArrow
 
 variable {β : Type*} [MeasurableSpace β]
 
-/-- Functions on `Fin 3` are triples, reading off the three coordinates. Mathlib has the
-two-coordinate version, `MeasurableEquiv.finTwoArrow`. -/
+/-- Functions on {lean}`Fin 3` are triples, reading off the three coordinates. Mathlib has the
+two-coordinate version, {name}`MeasurableEquiv.finTwoArrow`. -/
 def finThreeArrow : (Fin 3 → β) ≃ᵐ β × β × β :=
   (MeasurableEquiv.piFinSuccAbove (fun _ : Fin 3 => β) 0).trans
     (MeasurableEquiv.prodCongr (MeasurableEquiv.refl β) MeasurableEquiv.finTwoArrow)
 
-/-- `finThreeArrow` reads off the three coordinates. -/
+/-- {name}`finThreeArrow` reads off the three coordinates. -/
 @[simp]
 theorem finThreeArrow_apply (x : Fin 3 → β) :
     finThreeArrow x = (x 0, x 1, x 2) := (rfl)
 
-/-- The inverse of `finThreeArrow` sends a triple to the corresponding vector. -/
+/-- The inverse of {name}`finThreeArrow` sends a triple to the corresponding vector. -/
 @[simp]
 theorem finThreeArrow_symm_apply (p : β × β × β) :
     finThreeArrow.symm p = ![p.1, p.2.1, p.2.2] :=
   finThreeArrow.symm_apply_eq.2 (by simp)
 
-/-- Under `finThreeArrow` the product measure `Measure.pi μ` on `Fin 3 → β` is the iterated
-product `μ 0 ⊗ (μ 1 ⊗ μ 2)`. -/
+/-- Under {name}`finThreeArrow` the product measure {lean}`Measure.pi μ` on {lean}`Fin 3 → β` is the
+iterated product $`\mu 0 \otimes (\mu 1 \otimes \mu 2)`. -/
 theorem measurePreserving_finThreeArrow (μ : Fin 3 → Measure β) [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (finThreeArrow (β := β)) (Measure.pi μ) ((μ 0).prod ((μ 1).prod (μ 2))) :=
   ((MeasurePreserving.id (μ 0)).prod (measurePreserving_piFinTwo fun i => μ i.succ)).comp
     (measurePreserving_piFinSuccAbove μ 0)
 
-/-- Functions on `Fin 4` are quadruples, reading off the four coordinates. -/
+/-- Functions on {lean}`Fin 4` are quadruples, reading off the four coordinates. -/
 def finFourArrow : (Fin 4 → β) ≃ᵐ β × β × β × β :=
   (MeasurableEquiv.piFinSuccAbove (fun _ : Fin 4 => β) 0).trans
     (MeasurableEquiv.prodCongr (MeasurableEquiv.refl β) finThreeArrow)
 
-/-- `finFourArrow` reads off the four coordinates. -/
+/-- {name}`finFourArrow` reads off the four coordinates. -/
 @[simp]
 theorem finFourArrow_apply (x : Fin 4 → β) :
     finFourArrow x = (x 0, x 1, x 2, x 3) := (rfl)
 
-/-- The inverse of `finFourArrow` sends a quadruple to the corresponding
+/-- The inverse of {name}`finFourArrow` sends a quadruple to the corresponding
 vector. -/
 @[simp]
 theorem finFourArrow_symm_apply (p : β × β × β × β) :
     finFourArrow.symm p = ![p.1, p.2.1, p.2.2.1, p.2.2.2] :=
   finFourArrow.symm_apply_eq.2 (by simp)
 
-/-- Under `finFourArrow` the product measure `Measure.pi μ` on `Fin 4 → β` is the iterated
-product `μ 0 ⊗ (μ 1 ⊗ (μ 2 ⊗ μ 3))`. -/
+/-- Under {name}`finFourArrow` the product measure {lean}`Measure.pi μ` on {lean}`Fin 4 → β` is the
+iterated product $`\mu 0 \otimes (\mu 1 \otimes (\mu 2 \otimes \mu 3))`. -/
 theorem measurePreserving_finFourArrow (μ : Fin 4 → Measure β) [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (finFourArrow (β := β)) (Measure.pi μ)
       ((μ 0).prod ((μ 1).prod ((μ 2).prod (μ 3)))) :=
   ((MeasurePreserving.id (μ 0)).prod (measurePreserving_finThreeArrow fun i => μ i.succ)).comp
     (measurePreserving_piFinSuccAbove μ 0)
 
-/-- Functions on `Fin 4` are two pairs of alternate coordinates. -/
+/-- Functions on {lean}`Fin 4` are two pairs of alternate coordinates. -/
 def finFourArrowPairPair : (Fin 4 → β) ≃ᵐ (β × β) × (β × β) :=
   ((MeasurableEquiv.piCongrLeft (fun _ : Fin 4 => β) (Equiv.swap 1 2)).trans
     finFourArrow).trans MeasurableEquiv.prodAssoc.symm
 
-/-- `finFourArrowPairPair` groups the zeroth and second coordinates, then the first and third. -/
+/-- {name}`finFourArrowPairPair` groups the zeroth and second coordinates, then the first and third.
+-/
 @[simp]
 theorem finFourArrowPairPair_apply (x : Fin 4 → β) :
     finFourArrowPairPair x = ((x 0, x 2), (x 1, x 3)) := by
   simp [finFourArrowPairPair, finFourArrow_apply, MeasurableEquiv.prodAssoc,
     MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft_apply, Equiv.swap_apply_def]
 
-/-- The inverse of `finFourArrowPairPair` interleaves the two pairs. -/
+/-- The inverse of {name}`finFourArrowPairPair` interleaves the two pairs. -/
 @[simp]
 theorem finFourArrowPairPair_symm_apply (p : (β × β) × (β × β)) :
     finFourArrowPairPair.symm p = ![p.1.1, p.2.1, p.1.2, p.2.2] :=
   finFourArrowPairPair.symm_apply_eq.2 (by simp)
 
-/-- Under `finFourArrowPairPair` the product measure `Measure.pi μ` on `Fin 4 → β` is
-`(μ 0 ⊗ μ 2) ⊗ (μ 1 ⊗ μ 3)`. -/
+/-- Under {name}`finFourArrowPairPair` the product measure {lean}`Measure.pi μ` on {lean}`Fin 4 → β`
+is $`(\mu 0 \otimes \mu 2) \otimes (\mu 1 \otimes \mu 3)`. -/
 theorem measurePreserving_finFourArrowPairPair (μ : Fin 4 → Measure β) [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (finFourArrowPairPair (β := β)) (Measure.pi μ)
       (((μ 0).prod (μ 2)).prod ((μ 1).prod (μ 3))) := by
@@ -839,8 +876,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- **Two distinct coordinates of a product of σ-finite measures.** Reading off the coordinates
-`a ≠ b` maps null sets of `μ a ⊗ μ b` to null sets of `Measure.pi μ`. -/
+/-- *Two distinct coordinates of a product of σ-finite measures.* Reading off the coordinates
+$`a \ne b` maps null sets of $`\mu a \otimes \mu b` to null sets of {lean}`Measure.pi μ`. -/
 theorem quasiMeasurePreserving_eval_pair {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] {a b : ι}
     (hab : a ≠ b) :
@@ -873,7 +910,7 @@ instance instNeZeroPi {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, Meas
   ⟨measure_univ_ne_zero.1 <| by simp [pi_univ, Finset.prod_ne_zero_iff, NeZero.ne]⟩
 
 /-- A finite product of measures that are each zero or a probability measure is zero or a
-probability measure: its total mass is the product of the total masses, each `0` or `1`. -/
+probability measure: its total mass is the product of the total masses, each $`0` or $`1`. -/
 instance instIsZeroOrProbabilityMeasurePi {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] {μ : ∀ i, Measure (α i)}
     [∀ i, IsZeroOrProbabilityMeasure (μ i)] : IsZeroOrProbabilityMeasure (Measure.pi μ) := by
@@ -886,15 +923,15 @@ instance instIsZeroOrProbabilityMeasurePi {ι : Type*} [Fintype ι] {α : ι →
   · exact Or.inr (Finset.prod_eq_one fun i _ ↦
       (IsZeroOrProbabilityMeasure.measure_univ (μ := μ i)).resolve_left fun hi ↦ h ⟨i, hi⟩)
 
-/-- The factors of `Fin.tail μ` are σ-finite when those of `μ` are: `Fin.tail μ i` unfolds to
-`μ i.succ`. -/
+/-- The factors of {lean}`Fin.tail μ` are σ-finite when those of {lean}`μ` are: {lean}`Fin.tail μ i`
+unfolds to {lean}`μ i.succ`. -/
 instance instSigmaFiniteFinTail {n : ℕ} {α : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (α i)]
     (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] (i : Fin n) :
     SigmaFinite (Fin.tail μ i) :=
   inferInstanceAs (SigmaFinite (μ i.succ))
 
-/-- The factors of `Fin.tail μ` are probability measures when those of `μ` are: `Fin.tail μ i`
-unfolds to `μ i.succ`. -/
+/-- The factors of {lean}`Fin.tail μ` are probability measures when those of {lean}`μ` are:
+{lean}`Fin.tail μ i` unfolds to {lean}`μ i.succ`. -/
 instance instIsProbabilityMeasureFinTail {n : ℕ} {α : Fin (n + 1) → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
     (i : Fin n) : IsProbabilityMeasure (Fin.tail μ i) :=
@@ -902,9 +939,9 @@ instance instIsProbabilityMeasureFinTail {n : ℕ} {α : Fin (n + 1) → Type*}
 
 variable {ι : Type*} [Finite ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
 
-/-- **Finite measures on a finite product are determined by boxes.** Two measures on
-`∀ i, α i` agreeing on every measurable box `Set.univ.pi s` are equal, provided the first is finite;
-the box `Set.univ` then makes the second finite too. -/
+/-- *Finite measures on a finite product are determined by boxes.* Two measures on {lean}`∀ i, α i`
+agreeing on every measurable box {forward_lean}`Set.univ.pi s` are equal, provided the first is
+finite; the box {name}`Set.univ` then makes the second finite too. -/
 theorem ext_pi {μ ν : Measure (∀ i, α i)} [IsFiniteMeasure μ]
     (h : ∀ s : ∀ i, Set (α i), (∀ i, MeasurableSet (s i)) → μ (univ.pi s) = ν (univ.pi s)) :
     μ = ν := by
@@ -913,9 +950,9 @@ theorem ext_pi {μ ν : Measure (∀ i, α i)} [IsFiniteMeasure μ]
     exact h s fun i ↦ hs i (mem_univ i)
   · simpa using h (fun _ ↦ univ) fun _ ↦ .univ
 
-/-- **Finite measures on `γ × (∀ i, α i)` are determined by box rectangles.** Two measures agreeing
-on every product `S ×ˢ Set.univ.pi s` of a measurable set and a measurable box are equal, provided
-the first is finite. -/
+/-- *Finite measures on {lean}`γ × (∀ i, α i)` are determined by box rectangles.* Two measures
+agreeing on every product {forward_lean}`S ×ˢ Set.univ.pi s` of a measurable set and a measurable
+box are equal, provided the first is finite. -/
 theorem ext_prod_pi {γ : Type*} [MeasurableSpace γ] {μ ν : Measure (γ × ∀ i, α i)}
     [IsFiniteMeasure μ]
     (h : ∀ S : Set γ, MeasurableSet S → ∀ s : ∀ i, Set (α i), (∀ i, MeasurableSet (s i)) →
@@ -931,10 +968,11 @@ theorem ext_prod_pi {γ : Type*} [MeasurableSpace γ] {μ ν : Measure (γ × �
     exact h S hS s fun i ↦ hs i (mem_univ i)
   · simpa using h univ .univ (fun _ ↦ univ) fun _ ↦ .univ
 
-/-- **Expanding a product of finite sums of measures.** The product of the finite sums
-`∑ j ∈ t i, μ i j` is the sum, over the choices `x ∈ Fintype.piFinset t` of one summand in each
-coordinate, of the product measures `Measure.pi fun i ↦ μ i (x i)`. This is the measure form of
-`Finset.prod_univ_sum`. -/
+/-- *Expanding a product of finite sums of measures.* The product of the finite sums
+{lean}`fun i ↦ ∑ j ∈ t i, μ i j` is the sum, over the choices $`x` in {lean}`Fintype.piFinset t` of
+one summand in each coordinate, of the product measures
+{lean}`fun x : ∀ i, κ i => Measure.pi fun i ↦ μ i (x i)`. This is the measure form of
+{name}`Finset.prod_univ_sum`. -/
 theorem pi_finsetSum {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] {κ : ι → Type*} (t : ∀ i, Finset (κ i))
     (μ : ∀ i, κ i → Measure (α i)) [∀ i j, SigmaFinite (μ i j)] :
@@ -946,17 +984,17 @@ theorem pi_finsetSum {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Typ
   refine pi_eq fun s _ ↦ ?_
   simp only [FunLike.coe_sum, Finset.sum_apply, pi_pi, Finset.prod_univ_sum]
 
-/-- **Scaling the factors of a product measure.** Multiplying each factor of a finite product
-measure by a scalar `c i` multiplies the product measure by `∏ i, c i`. -/
+/-- *Scaling the factors of a product measure.* Multiplying each factor of a finite product
+measure by a scalar $`c(i)` multiplies the product measure by {lean}`∏ i, c i`. -/
 theorem pi_smul {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
     (c : ι → ℝ≥0) (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] :
     Measure.pi (fun i ↦ c i • μ i) = (∏ i, c i) • Measure.pi μ := by
   refine pi_eq fun s _ ↦ ?_
   simp only [pi_pi, coe_nnreal_smul_apply, Finset.prod_mul_distrib, ENNReal.ofNNReal_finsetProd]
 
-/-- **Monotonicity of a product measure in its factors.** If `μ i ≤ ν i` for every `i`, then
-`Measure.pi μ ≤ Measure.pi ν`, for arbitrary factors: both sides come from Mathlib's outer
-measure `MeasureTheory.OuterMeasure.pi`, the largest outer measure bounded on boxes by the
+/-- *Monotonicity of a product measure in its factors.* If $`\mu i \le \nu i` for every $`i`, then
+{lean}`Measure.pi μ ≤ Measure.pi ν`, for arbitrary factors: both sides come from Mathlib's outer
+measure {name}`MeasureTheory.OuterMeasure.pi`, the largest outer measure bounded on boxes by the
 product of the side measures. -/
 @[gcongr]
 theorem pi_mono {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
@@ -966,8 +1004,8 @@ theorem pi_mono {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, Measurable
   refine OuterMeasure.le_pi.2 (fun t _ ↦ ?_) s
   exact (OuterMeasure.pi_pi_le _ t).trans (Finset.prod_le_prod fun i _ ↦ h i (t i))
 
-/-- **A product measure with a zero factor is zero.** If one factor `μ k` of a finite product
-measure vanishes, then so does `Measure.pi μ`, for arbitrary factors. -/
+/-- *A product measure with a zero factor is zero.* If one factor {lean}`μ k` of a finite product
+measure vanishes, then so does {lean}`Measure.pi μ`, for arbitrary factors. -/
 theorem pi_eq_zero_of_eq_zero {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] {μ : ∀ i, Measure (α i)} {k : ι} (hk : μ k = 0) :
     Measure.pi μ = 0 := by
@@ -975,10 +1013,10 @@ theorem pi_eq_zero_of_eq_zero {ι : Type*} [Fintype ι] {α : ι → Type*}
   refine le_antisymm ((pi_pi_le _ _).trans_eq ?_) bot_le
   exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])
 
-/-- **Restricting a product measure to a box.** For arbitrary factors and measurable sides `s i`,
-the restriction of `Measure.pi μ` to the box `univ.pi s` is the product of the restrictions of the
-factors. Mathlib's `MeasureTheory.Measure.restrict_pi_pi` is the version for σ-finite factors and
-arbitrary sides. -/
+/-- *Restricting a product measure to a box.* For arbitrary factors and measurable sides $`s(i)`,
+the restriction of {lean}`Measure.pi μ` to the box {lean}`univ.pi s` is the product of the
+restrictions of the factors. Mathlib's {name}`MeasureTheory.Measure.restrict_pi_pi` is the version
+for σ-finite factors and arbitrary sides. -/
 theorem restrict_pi_pi_of_measurableSet {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) {s : ∀ i, Set (α i)}
     (hs : ∀ i, MeasurableSet (s i)) :
@@ -998,10 +1036,10 @@ theorem restrict_pi_pi_of_measurableSet {ι : Type*} [Fintype ι] {α : ι → T
     rw [← Measure.restrict_eq_self_of_ae_mem hmem]
     exact Measure.restrict_mono_measure (pi_mono fun i ↦ Measure.restrict_le_self) _
 
-/-- **Fibres over a set of coordinates.** The measure of a set under a finite product measure is
-the integral, over the coordinates outside `p`, of the product measures of its fibres over the
-coordinates in `p`. This is `MeasureTheory.Measure.prod_apply_symm` transported along Mathlib's
-splitting `MeasurableEquiv.piEquivPiSubtypeProd` of the coordinates. -/
+/-- *Fibres over a set of coordinates.* The measure of a set under a finite product measure is the
+integral, over the coordinates outside {lean}`p`, of the product measures of its fibres over the
+coordinates in {lean}`p`. This is {name}`MeasureTheory.Measure.prod_apply_symm` transported along
+Mathlib's splitting {name}`MeasurableEquiv.piEquivPiSubtypeProd` of the coordinates. -/
 theorem pi_apply_eq_lintegral_piEquivPiSubtypeProd_symm {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)]
     (p : ι → Prop) [DecidablePred p] {s : Set (∀ i, α i)} (hs : MeasurableSet s) :
@@ -1043,8 +1081,8 @@ theorem volume_pi_prod_eq_pi {ι : Type*} [Fintype ι] {α β : ι → Type*} [�
   rw [volume_pi]
   exact congrArg Measure.pi (funext fun _ ↦ Measure.volume_eq_prod _ _)
 
-/-- Combining two scalar coordinates and an `ι`-indexed vector into a function on
-`Fin 1 ⊕ ι ⊕ Fin 1` preserves `volume`. -/
+/-- Combining two scalar coordinates and an {lean}`ι`-indexed vector into a function on
+{lean}`Fin 1 ⊕ ι ⊕ Fin 1` preserves {name}`volume`. -/
 theorem volume_preserving_sumFinOne {ι : Type*} [Fintype ι] {α : Type*} [MeasureSpace α]
     [SigmaFinite (volume : Measure α)] :
     MeasurePreserving
@@ -1061,8 +1099,8 @@ theorem volume_preserving_sumFinOne {ι : Type*} [Fintype ι] {α : Type*} [Meas
   ext r i
   rcases i with _ | i | _ <;> simp [MeasurableEquiv.sumPiEquivProdPi, Equiv.sumPiEquivProdPi]
 
-/-- Joining two coordinate vectors along an equivalence `e : η ⊕ B ≃ κ` preserves product
-measures `Measure.pi μ`. -/
+/-- Joining two coordinate vectors along an equivalence $`e : \eta \oplus B \simeq \kappa` preserves
+product measures {lean}`Measure.pi μ`. -/
 theorem measurePreserving_sumElim_comp_symm {A η B κ : Type*} [MeasurableSpace A] [Fintype η]
     [Fintype B] [Fintype κ] (μ : κ → Measure A) [∀ i, SigmaFinite (μ i)] (e : η ⊕ B ≃ κ) :
     MeasurePreserving (fun p : (η → A) × (B → A) ↦ Sum.elim p.1 p.2 ∘ e.symm)
@@ -1071,7 +1109,8 @@ theorem measurePreserving_sumElim_comp_symm {A η B κ : Type*} [MeasurableSpace
   (measurePreserving_arrowCongr' (fun i ↦ μ (e i)) μ e (.refl A) (fun _ ↦ .id _)).comp
     (measurePreserving_sumPiEquivProdPi_symm (X := fun _ ↦ A) (fun i ↦ μ (e i)))
 
-/-- Joining two coordinate vectors along an equivalence `e : η ⊕ B ≃ κ` preserves `volume`. -/
+/-- Joining two coordinate vectors along an equivalence $`e : \eta \oplus B \simeq \kappa` preserves
+{name}`volume`. -/
 theorem volume_measurePreserving_sumElim_comp_symm {A η B κ : Type*} [MeasureSpace A] [Fintype η]
     [Fintype B] [Fintype κ] [SigmaFinite (volume : Measure A)] (e : η ⊕ B ≃ κ) :
     MeasurePreserving (fun p : (η → A) × (B → A) ↦ Sum.elim p.1 p.2 ∘ e.symm)
@@ -1084,17 +1123,18 @@ namespace MeasureTheory
 
 variable {ι : Type*} [Fintype ι] {β : Option ι → Type*} [∀ i, MeasurableSpace (β i)]
 
-/-- Adjoining the coordinate at `none` carries the product of `Measure.pi fun i ↦ μ (some i)` and
-`μ none` to the product measure `Measure.pi μ`. -/
+/-- Adjoining the coordinate at {name}`none` carries the product of
+{lean}`Measure.pi fun i ↦ μ (some i)` and {lean}`μ none` to the product measure
+{lean}`Measure.pi μ`. -/
 theorem measurePreserving_piOptionEquivProd_symm (μ : ∀ i, Measure (β i))
     [∀ i, SigmaFinite (μ i)] :
     MeasurePreserving (MeasurableEquiv.piOptionEquivProd β).symm
       ((Measure.pi fun i ↦ μ (some i)).prod (μ none)) (Measure.pi μ) :=
   ⟨(MeasurableEquiv.piOptionEquivProd β).symm.measurable, Measure.pi_map_piOptionEquivProd μ⟩
 
-/-- Adjoining the coordinate at `none` carries the product of the restrictions of
-`Measure.pi fun i ↦ μ (some i)` and of `μ none` to the sides of a box to the restriction of
-`Measure.pi μ` to the box. -/
+/-- Adjoining the coordinate at {name}`none` carries the product of the restrictions of
+{lean}`Measure.pi fun i ↦ μ (some i)` and of {lean}`μ none` to the sides of a box to the restriction
+of {lean}`Measure.pi μ` to the box. -/
 theorem measurePreserving_piOptionEquivProd_symm_restrict_pi (μ : ∀ i, Measure (β i))
     [∀ i, SigmaFinite (μ i)] (s : ∀ i, Set (β i)) :
     MeasurePreserving (MeasurableEquiv.piOptionEquivProd β).symm

@@ -13,15 +13,20 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded Borel symbols
 
-Bounded measurable complex functions form a commutative C⋆-algebra under pointwise operations
-and the supremum norm. They are realised as the star subalgebra of `ℓ^∞(X, ℂ)`, Mathlib's
-`lp (fun _ : X ↦ ℂ) ∞`, cut out by measurability, so the supremum norm, the normed star algebra
-structure and the C⋆-identity are those of `ℓ^∞`. Uniform limits of measurable functions are
-measurable, so this subalgebra is closed and the symbols form a complete space.
+Bounded measurable complex functions form a commutative C⋆-algebra under pointwise operations and
+the supremum norm. They are realised as the star subalgebra of
+$`\mathcal{l}^{\infty}(X, \mathbb{C})`, Mathlib's
+$`\operatorname{lp}(\lambda \_ : X \mapsto \mathbb{C}, \infty)`, cut out by measurability, so the
+supremum norm, the normed star algebra structure and the C⋆-identity are those of
+$`\mathcal{l}^{\infty}`. Uniform limits of measurable functions are measurable, so this subalgebra
+is closed and the symbols form a complete space.
 
 Equality is pointwise; no measure or almost-everywhere quotient is involved. On a topological
 space equipped with its Borel measurable space these are bounded Borel functions. The domain may
@@ -33,31 +38,38 @@ along a measurable map is a star algebra homomorphism (hence norm-nonincreasing,
 homomorphism between C⋆-algebras), and convergence in norm is uniform convergence.
 
 Simple functions embed as a star subalgebra of symbols, and this subalgebra is dense: every symbol
-is the uniform limit of simple symbols bounded by its norm (`exists_seq_tendsto_ofSimpleFunc`).
-Since a simple symbol is a finite combination of indicators of disjoint measurable sets, this is
-the approximation through which a functional calculus defined on indicators extends by
-continuity to all bounded Borel symbols.
+is the uniform limit of simple symbols bounded by its norm
+({forward (full := TauCeti.BoundedBorelFunction.exists_seq_tendsto_ofSimpleFunc)}`exists_seq_tendsto_ofSimpleFunc`).
+Since a simple symbol is a finite combination of indicators of disjoint measurable sets, this is the
+approximation through which a functional calculus defined on indicators extends by continuity to all
+bounded Borel symbols.
 
 On a compact space whose open sets are measurable, continuous complex functions are bounded Borel
-symbols (`ofContinuousMap`). This embedding of `C(X, ℂ)` is a unital star algebra homomorphism, is
-isometric for the two supremum norms, and is compatible with pullback along continuous measurable
-maps. It is how a Borel functional calculus is compared with a continuous one, for instance with
-a star representation of `C(X, ℂ)` or with Mathlib's continuous functional calculus `cfcHom`.
+symbols ({forward (full := TauCeti.BoundedBorelFunction.ofContinuousMap)}`ofContinuousMap`). This
+embedding of $`C(X, \mathbb{C})` is a unital star algebra homomorphism, is isometric for the two
+supremum norms, and is compatible with pullback along continuous measurable maps. It is how a Borel
+functional calculus is compared with a continuous one, for instance with a star representation of
+$`C(X, \mathbb{C})` or with Mathlib's continuous functional calculus
+{name (scope := "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital")}`cfcHom`.
 
-Pointwise evaluation at `x : X` is a continuous unital star algebra homomorphism
-`evalStarAlgHom x : BoundedBorelFunction X →⋆ₐ[ℂ] ℂ`. Self-adjointness is pointwise
-(`isSelfAdjoint_iff`), and every bounded measurable real-valued function bundles as a self-adjoint
-symbol `ofRealFunction`, which factors as `star s * s` whenever it is nonnegative
-(`exists_star_mul_self_ofRealFunction`).
+Pointwise evaluation at $`x : X` is a continuous unital star $`\mathbb{C}`-algebra homomorphism
+{forward (full := TauCeti.BoundedBorelFunction.evalStarAlgHom)}`evalStarAlgHom` from the bounded
+Borel symbols on $`X` to $`\mathbb{C}`. Self-adjointness is pointwise
+({name}`isSelfAdjoint_iff`), and every bounded measurable real-valued function bundles as a
+self-adjoint symbol {forward (full := TauCeti.BoundedBorelFunction.ofRealFunction)}`ofRealFunction`,
+which factors as $`\operatorname{star}(s) \cdot s` whenever it is nonnegative
+({forward (full := TauCeti.BoundedBorelFunction.exists_star_mul_self_ofRealFunction)}`exists_star_mul_self_ofRealFunction`).
 
-An arbitrary measurable complex function `f : X → ℂ` restricts on each norm sublevel
-`{x | ‖f x‖ ≤ M}` to a bounded Borel symbol (`BoundedBorelFunction.truncate`). As `M` increases,
-these level-set truncations have monotone extended norms and converge pointwise to `f`, providing
-the bounded approximations through which an unbounded Borel functional calculus is constructed from
-a bounded one.
+An arbitrary measurable complex function $`f : X \to \mathbb{C}` restricts on each norm sublevel
+$`\{x \mid \|f(x)\| \le M\}` to a bounded Borel symbol
+({forward (full := TauCeti.BoundedBorelFunction.truncate)}`BoundedBorelFunction.truncate`). As $`M`
+increases, these level-set truncations have monotone extended norms and converge pointwise to $`f`,
+providing the bounded approximations through which an unbounded Borel functional calculus is
+constructed from a bounded one.
 
-For nonreal `z`, the resolvent function `s ↦ (z - s)⁻¹` on `ℝ` is a bounded Borel symbol
-(`resolventSymbol`), bounded by `|Im z|⁻¹`.
+For nonreal $`z`, the resolvent function $`s \mapsto (z - s)^{-1}` on $`\mathbb{R}` is a bounded
+Borel symbol ({forward (full := TauCeti.BoundedBorelFunction.resolventSymbol)}`resolventSymbol`),
+bounded by $`|\operatorname{Im} z|^{-1}`.
 -/
 
 public section
@@ -71,7 +83,8 @@ namespace TauCeti
 
 variable (X : Type*) [MeasurableSpace X]
 
-/-- The star subalgebra of `ℓ^∞(X, ℂ)` consisting of the measurable bounded functions. -/
+/-- The star subalgebra of $`\mathcal{l}^{\infty}(X, \mathbb{C})` consisting of the measurable
+bounded functions. -/
 def boundedBorelSubalgebra : StarSubalgebra ℂ (lp (fun _ : X ↦ ℂ) ∞) where
   carrier := {f | Measurable (f : X → ℂ)}
   zero_mem' := measurable_const
@@ -81,28 +94,31 @@ def boundedBorelSubalgebra : StarSubalgebra ℂ (lp (fun _ : X ↦ ℂ) ∞) whe
   algebraMap_mem' _ := measurable_const
   star_mem' hf := Complex.continuous_conj.measurable.comp hf
 
-/-- An element of `ℓ^∞(X, ℂ)` is a bounded Borel symbol exactly when it is measurable. -/
+/-- An element of $`\mathcal{l}^{\infty}(X, \mathbb{C})` is a bounded Borel symbol exactly when it
+is measurable. -/
 @[simp] theorem mem_boundedBorelSubalgebra (f : lp (fun _ : X ↦ ℂ) ∞) :
     f ∈ boundedBorelSubalgebra X ↔ Measurable (f : X → ℂ) := (Iff.rfl)
 
 /-- Uniform limits of measurable functions are measurable, so the bounded Borel symbols form a
-closed subalgebra of `ℓ^∞(X, ℂ)`. -/
+closed subalgebra of $`\mathcal{l}^{\infty}(X, \mathbb{C})`. -/
 theorem isClosed_boundedBorelSubalgebra :
     IsClosed (boundedBorelSubalgebra X : Set (lp (fun _ : X ↦ ℂ) ∞)) :=
   IsSeqClosed.isClosed fun _ _ hF hFf ↦
     measurable_of_tendsto_metrizable hF ((lp.uniformContinuous_coe.continuous.tendsto _).comp hFf)
 
-/-- Bounded Borel symbols, with the pointwise algebra and the supremum norm of `ℓ^∞`. -/
+/-- Bounded Borel symbols, with the pointwise algebra and the supremum norm of
+$`\mathcal{l}^{\infty}`. -/
 abbrev BoundedBorelFunction : Type _ := ↥(boundedBorelSubalgebra X)
 
 namespace BoundedBorelFunction
 
-/-- Bounded Borel symbols form a Banach space, since they form a closed subspace of `ℓ^∞`. -/
+/-- Bounded Borel symbols form a Banach space, since they form a closed subspace of
+$`\mathcal{l}^{\infty}`. -/
 instance : CompleteSpace (BoundedBorelFunction X) :=
   (isClosed_boundedBorelSubalgebra X).completeSpace_coe
 
 /-- Bounded Borel symbols form a commutative unital C⋆-algebra, as a closed star subalgebra of
-`ℓ^∞(X, ℂ)`. -/
+$`\mathcal{l}^{\infty}(X, \mathbb{C})`. -/
 instance : CommCStarAlgebra (BoundedBorelFunction X) :=
   StarSubalgebra.commCStarAlgebra _ (h_closed := isClosed_boundedBorelSubalgebra X)
 
@@ -112,7 +128,7 @@ instance : FunLike (BoundedBorelFunction X) X ℂ where
   coe f := (f : lp (fun _ : X ↦ ℂ) ∞)
   coe_injective _ _ h := Subtype.ext (lp.ext h)
 
-/-- Evaluating the underlying element of `ℓ^∞` is evaluating the symbol. -/
+/-- Evaluating the underlying element of $`\mathcal{l}^{\infty}` is evaluating the symbol. -/
 @[simp] theorem coe_val (f : BoundedBorelFunction X) :
     ⇑(f : lp (fun _ : X ↦ ℂ) ∞) = ⇑f := (rfl)
 
@@ -120,8 +136,9 @@ instance : FunLike (BoundedBorelFunction X) X ℂ where
 theorem coe_injective : Function.Injective
     (DFunLike.coe : BoundedBorelFunction X → X → ℂ) := DFunLike.coe_injective
 
-/-! Evaluation is pointwise for the algebraic operations, so Mathlib's generic `FunLike`
-lemmas (`FunLike.coe_add`, `add_apply`, `FunLike.coe_sum`, `sum_apply`, ...) apply. -/
+/-! Evaluation is pointwise for the algebraic operations, so Mathlib's generic {name}`FunLike`
+lemmas ({name}`FunLike.coe_add`, {name}`add_apply`, {name}`FunLike.coe_sum`, {name}`sum_apply`, ...)
+apply. -/
 
 /-- Evaluating the zero symbol gives zero. -/
 instance : IsZeroApply (BoundedBorelFunction X) where
@@ -225,7 +242,7 @@ theorem algebraMap_apply (c : ℂ) (x : X) :
 @[simp] theorem star_apply (f : BoundedBorelFunction X) (x : X) :
     (star f) x = star (f x) := (rfl)
 
-/-- Pointwise evaluation at `x : X`, as a unital star algebra homomorphism on bounded Borel
+/-- Pointwise evaluation at $`x : X`, as a unital star algebra homomorphism on bounded Borel
 symbols. -/
 def evalStarAlgHom (x : X) : BoundedBorelFunction X →⋆ₐ[ℂ] ℂ where
   toFun f := f x
@@ -236,13 +253,13 @@ def evalStarAlgHom (x : X) : BoundedBorelFunction X →⋆ₐ[ℂ] ℂ where
   commutes' _ := (rfl)
   map_star' _ := (rfl)
 
-/-- Evaluating `evalStarAlgHom x` on a symbol evaluates the symbol at `x`. -/
+/-- Evaluating {lean}`evalStarAlgHom x` on a symbol evaluates the symbol at {lean}`x`. -/
 @[simp]
 theorem evalStarAlgHom_apply (x : X) (f : BoundedBorelFunction X) :
     evalStarAlgHom x f = f x :=
   (rfl)
 
-/-- Pointwise evaluation at `x` is continuous for the supremum norm. -/
+/-- Pointwise evaluation at {lean}`x` is continuous for the supremum norm. -/
 @[fun_prop]
 theorem continuous_eval (x : X) : Continuous fun f : BoundedBorelFunction X ↦ f x :=
   (continuous_apply x).comp (lp.uniformContinuous_coe.continuous.comp continuous_subtypeVal)
@@ -260,13 +277,13 @@ def ofRealFunction (g : X → ℝ) (hg : Measurable g)
     let ⟨M, hM, hgM⟩ := hbound
     ⟨M, hM, fun x ↦ by simpa only [Complex.norm_real, Real.norm_eq_abs] using hgM x⟩
 
-/-- Evaluating `ofRealFunction` at `x` gives `(g x : ℂ)`. -/
+/-- Evaluating {name}`ofRealFunction` at {lean}`x` gives {lean}`(g x : ℂ)`. -/
 @[simp]
 theorem ofRealFunction_apply (g : X → ℝ) (hg : Measurable g) (hbound) (x : X) :
     ofRealFunction g hg hbound x = g x := by
   simp [ofRealFunction]
 
-/-- Coercing `ofRealFunction` gives the real-to-complex cast of the underlying function. -/
+/-- Coercing {name}`ofRealFunction` gives the real-to-complex cast of the underlying function. -/
 theorem coe_ofRealFunction (g : X → ℝ) (hg : Measurable g) (hbound) :
     ⇑(ofRealFunction g hg hbound) = fun x ↦ (g x : ℂ) :=
   funext (ofRealFunction_apply g hg hbound)
@@ -276,15 +293,16 @@ theorem isSelfAdjoint_ofRealFunction (g : X → ℝ) (hg : Measurable g) (hbound
     IsSelfAdjoint (ofRealFunction g hg hbound) :=
   isSelfAdjoint_iff.2 fun x ↦ by simp
 
-/-- A nonnegative constant bounds the norm of `ofRealFunction g` iff it bounds `|g x|` everywhere.
+/-- A nonnegative constant bounds the norm of {lean}`ofRealFunction g` iff it bounds $`|g(x)|`
+everywhere.
 -/
 theorem norm_ofRealFunction_le {g : X → ℝ} {hg : Measurable g} {hbound} {C : ℝ} (hC : 0 ≤ C) :
     ‖ofRealFunction g hg hbound‖ ≤ C ↔ ∀ x, |g x| ≤ C := by
   rw [norm_le hC]
   simp
 
-/-- A nonnegative real-valued bounded Borel symbol is a square `star s * s` of a real-valued
-bounded Borel symbol, namely its pointwise square root. -/
+/-- A nonnegative real-valued bounded Borel symbol is a square $`\operatorname{star}(s) \cdot s` of
+a real-valued bounded Borel symbol, namely its pointwise square root. -/
 theorem exists_star_mul_self_ofRealFunction {g : X → ℝ} (hg : Measurable g) (hbound)
     (h0 : ∀ x, 0 ≤ g x) :
     ∃ s : BoundedBorelFunction X, ofRealFunction g hg hbound = star s * s := by
@@ -364,13 +382,13 @@ theorem indicator_mul_indicator (s t : Set X) (hs : MeasurableSet s) (ht : Measu
   simp only [_root_.mul_apply, indicator_apply]
   exact (Set.inter_indicator_mul _ _ x).symm
 
-/-- Multiplying a symbol on the left by `indicator s hs 1` restricts it to `s`. -/
+/-- Multiplying a symbol on the left by {lean}`indicator s hs 1` restricts it to {lean}`s`. -/
 @[simp] theorem indicator_one_mul (s : Set X) (hs : MeasurableSet s)
     (f : BoundedBorelFunction X) : indicator s hs 1 * f = indicator s hs f := by
   ext x
   by_cases hx : x ∈ s <;> simp [hx]
 
-/-- Multiplying a symbol on the right by `indicator s hs 1` restricts it to `s`. -/
+/-- Multiplying a symbol on the right by {lean}`indicator s hs 1` restricts it to {lean}`s`. -/
 @[simp] theorem mul_indicator_one (s : Set X) (hs : MeasurableSet s)
     (f : BoundedBorelFunction X) : f * indicator s hs 1 = indicator s hs f := by
   rw [mul_comm, indicator_one_mul]
@@ -384,8 +402,8 @@ theorem compStarAlgHom'_indicator (g : X → Y) (hg : Measurable g) (s : Set Y)
   simp only [compStarAlgHom'_apply, indicator_apply]
   exact (Set.indicator_comp_right g (g := (f : Y → ℂ)) (s := s) (x := x)).symm
 
-/-- The level-set truncation `{x | ‖f x‖ ≤ M}.indicator f` of a measurable function `f : X → ℂ`
-at threshold `M : ℝ`, bundled as a bounded Borel symbol. -/
+/-- The level-set truncation {lean}`{x | ‖f x‖ ≤ M}.indicator f` of a measurable function
+$`f : X \to \mathbb{C}` at threshold $`M : \mathbb{R}`, bundled as a bounded Borel symbol. -/
 noncomputable def truncate (f : X → ℂ) (hf : Measurable f) (M : ℝ) : BoundedBorelFunction X :=
   ofFunction ({x | ‖f x‖ ≤ M}.indicator f)
     (hf.indicator (measurableSet_le hf.norm measurable_const))
@@ -395,15 +413,15 @@ noncomputable def truncate (f : X → ℂ) (hf : Measurable f) (M : ℝ) : Bound
         exact (Set.mem_ofPred.1 hx).trans (le_max_left _ _)
       · simp [Set.indicator_of_notMem hx]⟩
 
-/-- Level-set truncation coerces to the indicator of `{x | ‖f x‖ ≤ M}`. -/
+/-- Level-set truncation coerces to the indicator of {lean}`{x | ‖f x‖ ≤ M}`. -/
 @[simp] theorem coe_truncate (f : X → ℂ) (hf : Measurable f) (M : ℝ) :
     ⇑(truncate f hf M) = {x | ‖f x‖ ≤ M}.indicator f := (rfl)
 
-/-- Evaluating a level-set truncation evaluates `{y | ‖f y‖ ≤ M}.indicator f`. -/
+/-- Evaluating a level-set truncation evaluates {lean}`{y | ‖f y‖ ≤ M}.indicator f`. -/
 @[simp] theorem truncate_apply (f : X → ℂ) (hf : Measurable f) (M : ℝ) (x : X) :
     truncate f hf M x = {y | ‖f y‖ ≤ M}.indicator f x := (rfl)
 
-/-- At a negative threshold `M < 0`, the level-set truncation vanishes identically. -/
+/-- At a negative threshold $`M < 0`, the level-set truncation vanishes identically. -/
 theorem truncate_of_neg {f : X → ℂ} (hf : Measurable f) {M : ℝ} (hM : M < 0) :
     truncate f hf M = 0 := by
   ext x
@@ -415,13 +433,14 @@ theorem norm_truncate_apply_le (f : X → ℂ) (hf : Measurable f) (M : ℝ) (x 
     ‖truncate f hf M x‖ ≤ ‖f x‖ :=
   norm_indicator_le_norm_self f x
 
-/-- For `0 ≤ M`, the supremum norm of `truncate f hf M` is at most `M`. -/
+/-- For $`0 \le M`, the supremum norm of {lean}`truncate f hf M` is at most {lean}`M`. -/
 theorem norm_truncate_le {f : X → ℂ} (hf : Measurable f) {M : ℝ} (hM : 0 ≤ M) :
     ‖truncate f hf M‖ ≤ M :=
   (norm_le hM).2 fun x => by
     by_cases hx : ‖f x‖ ≤ M <;> simp [hx, hM]
 
-/-- The pointwise extended norm of `truncate f hf M` is monotone in the threshold `M`. -/
+/-- The pointwise extended norm of {lean}`truncate f hf` applied to $`M` is monotone in the
+threshold $`M`. -/
 theorem enorm_truncate_apply_mono {f : X → ℂ} (hf : Measurable f) :
     Monotone fun (M : ℝ) (x : X) => ‖truncate f hf M x‖ₑ := by
   intro M₁ M₂ hM x
@@ -430,7 +449,7 @@ theorem enorm_truncate_apply_mono {f : X → ℂ} (hf : Measurable f) :
   · simp [h₁]
 
 /-- The supremum over natural thresholds of any natural power of the extended norm of
-`truncate f hf n x` is `‖f x‖ₑ ^ k`. -/
+{lean}`truncate f hf` at threshold $`n`, evaluated at {lean}`x` is {lean}`‖f x‖ₑ ^ k`. -/
 theorem iSup_enorm_pow_truncate_apply {f : X → ℂ} (hf : Measurable f) (k : ℕ) (x : X) :
     (⨆ n : ℕ, ‖truncate f hf n x‖ₑ ^ k) = ‖f x‖ₑ ^ k := by
   refine le_antisymm (iSup_le fun n =>
@@ -438,13 +457,14 @@ theorem iSup_enorm_pow_truncate_apply {f : X → ℂ} (hf : Measurable f) (k : �
   obtain ⟨N, hN⟩ := exists_nat_ge ‖f x‖
   exact le_iSup_of_le N (by simp [hN])
 
-/-- The supremum over natural thresholds of `‖truncate f hf n x‖ₑ` is `‖f x‖ₑ`. -/
+/-- The supremum over natural thresholds of {lean}`fun n : ℕ => ‖truncate f hf n x‖ₑ` is
+{lean}`‖f x‖ₑ`. -/
 theorem iSup_enorm_truncate_apply {f : X → ℂ} (hf : Measurable f) (x : X) :
     (⨆ n : ℕ, ‖truncate f hf n x‖ₑ) = ‖f x‖ₑ := by
   simpa using iSup_enorm_pow_truncate_apply hf 1 x
 
 /-- By monotone convergence, the supremum over natural thresholds of
-`∫⁻ x, ‖truncate f hf n x‖ₑ ^ k` equals `∫⁻ x, ‖f x‖ₑ ^ k`. -/
+{lean}`fun n : ℕ => ∫⁻ x, ‖truncate f hf n x‖ₑ ^ k ∂μ` equals {lean}`∫⁻ x, ‖f x‖ₑ ^ k ∂μ`. -/
 theorem iSup_lintegral_enorm_pow_truncate {f : X → ℂ} (hf : Measurable f) (k : ℕ)
     (μ : MeasureTheory.Measure X) :
     (⨆ n : ℕ, ∫⁻ x, ‖truncate f hf n x‖ₑ ^ k ∂μ) = ∫⁻ x, ‖f x‖ₑ ^ k ∂μ := by
@@ -454,7 +474,8 @@ theorem iSup_lintegral_enorm_pow_truncate {f : X → ℂ} (hf : Measurable f) (k
       (enorm_truncate_apply_mono hf (Nat.cast_le.2 hmn) x) k)]
   exact MeasureTheory.lintegral_congr fun x => iSup_enorm_pow_truncate_apply hf k x
 
-/-- As `M → ∞`, `truncate f hf M x` is eventually constant and converges to `f x`. -/
+/-- As $`M \to \infty`, {lean}`fun M : ℝ => truncate f hf M x` is eventually constant and converges
+to {lean}`f x`. -/
 theorem tendsto_truncate_apply {f : X → ℂ} (hf : Measurable f) (x : X) :
     Tendsto (fun M : ℝ => truncate f hf M x) atTop (𝓝 (f x)) := by
   refine tendsto_const_nhds.congr' ?_
@@ -469,7 +490,7 @@ theorem tendsto_truncate_apply {f : X → ℂ} (hf : Measurable f) (x : X) :
   simp only [star_apply, truncate_apply, Pi.star_apply, norm_star]
   exact map_indicator (starAddEquiv : ℂ ≃+ ℂ) {y | ‖f y‖ ≤ M} f x
 
-/-- Restricting `truncate f hf M` to `{x | ‖f x‖ ≤ M}` leaves it unchanged. -/
+/-- Restricting {lean}`truncate f hf M` to {lean}`{x | ‖f x‖ ≤ M}` leaves it unchanged. -/
 @[simp] theorem indicator_norm_le_truncate (f : X → ℂ) (hf : Measurable f) (M : ℝ)
     {hs : MeasurableSet {x | ‖f x‖ ≤ M}} :
     indicator {x | ‖f x‖ ≤ M} hs (truncate f hf M) = truncate f hf M := by
@@ -504,15 +525,15 @@ noncomputable def ofSimpleFunc : MeasureTheory.SimpleFunc X ℂ →⋆ₐ[ℂ] B
 @[simp] theorem ofSimpleFunc_apply (f : MeasureTheory.SimpleFunc X ℂ) (x : X) :
     ofSimpleFunc f x = f x := (rfl)
 
-/-- The simple function equal to `c` on a measurable set `s` and to zero off `s` is the symbol
-`c • indicator s hs 1`. -/
+/-- The simple function equal to {lean}`c` on a measurable set {lean}`s` and to zero off {lean}`s`
+is the symbol {lean}`c • indicator s hs 1`. -/
 theorem ofSimpleFunc_piecewise_const_zero (s : Set X) (hs : MeasurableSet s) (c : ℂ) :
     ofSimpleFunc (MeasureTheory.SimpleFunc.piecewise s hs (MeasureTheory.SimpleFunc.const X c) 0) =
       c • indicator s hs 1 := by
   ext x
   by_cases hx : x ∈ s <;> simp [MeasureTheory.SimpleFunc.piecewise_apply, hx]
 
-/-- **Uniform approximation by simple symbols.** Every bounded Borel symbol is the limit, in the
+/-- *Uniform approximation by simple symbols.* Every bounded Borel symbol is the limit, in the
 supremum norm, of simple symbols whose values are bounded by its norm. -/
 theorem exists_seq_tendsto_ofSimpleFunc (f : BoundedBorelFunction X) :
     ∃ g : ℕ → MeasureTheory.SimpleFunc X ℂ, (∀ n x, ‖g n x‖ ≤ ‖f‖) ∧
@@ -536,7 +557,8 @@ variable [TopologicalSpace X] [OpensMeasurableSpace X] [CompactSpace X]
 
 /-- On a compact space whose open sets are measurable, every continuous complex function is a
 bounded Borel symbol. This embedding is a unital star algebra homomorphism for the pointwise
-operations on `C(X, ℂ)`, and it is isometric for the supremum norms (`norm_ofContinuousMap`). -/
+operations on $`C(X, \mathbb{C})`, and it is isometric for the supremum norms
+({forward}`norm_ofContinuousMap`). -/
 noncomputable def ofContinuousMap : C(X, ℂ) →⋆ₐ[ℂ] BoundedBorelFunction X where
   toFun f := ofFunction f f.measurable ⟨‖f‖, norm_nonneg f, f.norm_coe_le_norm⟩
   map_one' := (rfl)
@@ -569,9 +591,9 @@ gives the symbol of the composite continuous function. -/
 
 end ContinuousMap
 
-/-- For nonreal `z`, the resolvent function `s ↦ (z - s)⁻¹` on `ℝ` as a bounded Borel symbol: it
-is bounded by `|Im z|⁻¹`. Its spectral integral against a self-adjoint operator is the
-resolvent of that operator. -/
+/-- For nonreal {lean}`z`, the resolvent function $`s \mapsto (z - s)^{-1}` on $`\mathbb{R}` as a
+bounded Borel symbol: it is bounded by $`|\operatorname{Im} z|^{-1}`. Its spectral integral against
+a self-adjoint operator is the resolvent of that operator. -/
 def resolventSymbol (z : ℂ) (hz : z.im ≠ 0) : BoundedBorelFunction ℝ :=
   ofFunction (fun s : ℝ ↦ (z - s)⁻¹) (by fun_prop) <| by
     refine ⟨|z.im|⁻¹, by positivity, fun s ↦ ?_⟩
@@ -579,7 +601,7 @@ def resolventSymbol (z : ℂ) (hz : z.im ≠ 0) : BoundedBorelFunction ℝ :=
     refine inv_anti₀ (abs_pos.2 hz) ?_
     simpa using Complex.abs_im_le_norm (z - s)
 
-/-- The resolvent symbol takes the value `(z - s)⁻¹` at `s`. -/
+/-- The resolvent symbol takes the value $`(z - s)^{-1}` at {lean}`s`. -/
 @[simp] theorem resolventSymbol_apply (z : ℂ) (hz : z.im ≠ 0) (s : ℝ) :
     resolventSymbol z hz s = (z - s)⁻¹ := (rfl)
 

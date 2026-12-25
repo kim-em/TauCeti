@@ -11,104 +11,118 @@ public import TauCeti.LowDimTopology.Plumbing.OneVertex
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.CharP.Two
 import TauCeti.RingTheory.PowerSeries.XPowRecursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lattice complex of one vertex, and the completed lattice homology of the `(-1)`-framed vertex
+# The lattice complex of one vertex, and the completed lattice homology of the $`(-1)`-framed vertex
 
-**The generators and the differential of the `n`-framed vertex.** The characteristic covectors of
-the one-vertex plumbing with framing `n` (`TauCeti.oneVertexPlumbing n`) are the integers
-`K ≡ n (mod 2)`, written `K_s = 2 s - n` for `s ∈ ℤ` (`TauCeti.oneVertexCovector`,
-`TauCeti.exists_oneVertexCovector_eq`), and its generators are the `[K_s, ∅]` and `[K_s, {v}]`
-(`TauCeti.exists_oneVertexCovector_covectorCube_eq`). Since `f_{K_s}(v) = (K_s + n) / 2 = s` and
-`K_s + 2 v* = K_{s + n}`, the differential of a one-dimensional generator is
+*The generators and the differential of the $`n`-framed vertex.* The characteristic covectors of the
+one-vertex plumbing with framing $`n` ({forward_lean}`TauCeti.oneVertexPlumbing n`) are the integers
+$`K \equiv n(\operatorname{mod}(2))`, written $`K_s = 2 s - n` for $`s \in \mathbb{Z}`
+({forward}`TauCeti.oneVertexCovector`, {forward}`TauCeti.exists_oneVertexCovector_eq`), and its
+generators are the $`[K_s, \emptyset]` and $`[K_s, \{v\}]`
+({forward}`TauCeti.exists_oneVertexCovector_covectorCube_eq`). Since
+$`f_{K_s}(v) = (K_s + n) / 2 = s` and $`K_s + 2 v^* = K_{s + n}`, the differential of a
+one-dimensional generator is
 
-`∂ [K_s, {v}] = U ^ max(0, -s) [K_s, ∅] + U ^ max(0, s) [K_{s + n}, ∅]`
+$`\partial [K_s, \{v\}] = U^{\max(0, -s)} [K_s, \emptyset] + U^{\max(0, s)} [K_{s + n}, \emptyset]`
 
-(`TauCeti.covectorDifferentialOnGenerator_oneVertexPlumbing_singleton`), and no differential
-reaches a one-dimensional generator. So the component of the completed differential of a chain at
-`[K_t, ∅]` is `U ^ max(0, -t) b_t + U ^ max(0, t - n) b_{t - n}`, where `b_s` is its component at
-`[K_s, {v}]` (`TauCeti.completedCovectorDifferential_oneVertexPlumbing_apply_empty`), and its
-components at the one-dimensional generators vanish
-(`TauCeti.completedCovectorDifferential_oneVertexPlumbing_apply_singleton`).
+({forward}`TauCeti.covectorDifferentialOnGenerator_oneVertexPlumbing_singleton`), and no
+differential reaches a one-dimensional generator. So the component of the completed differential of
+a chain at $`[K_t, \emptyset]` is $`U^{\max(0, -t)} b_t + U^{\max(0, t - n)} b_{t - n}`, where
+$`b_s` is its component at $`[K_s, \{v\}]`
+({forward}`TauCeti.completedCovectorDifferential_oneVertexPlumbing_apply_empty`), and its components
+at the one-dimensional generators vanish
+({forward}`TauCeti.completedCovectorDifferential_oneVertexPlumbing_apply_singleton`).
 
-**The zero-framed vertex.** For `n = 0` the form vanishes, so `K + 2 v* = K` and every
+*The zero-framed vertex.* For $`n = 0` the form vanishes, so $`K + 2 v^* = K` and every
 characteristic orbit consists of a single covector
-(`TauCeti.oneVertexPlumbing_zero_characteristicOrbit_eq_iff`). Writing `K(v) = 2 r`, the
-differential of `[K, {v}]` is `(1 + U ^ |r|) [K, ∅]`
-(`TauCeti.oneVertexPlumbing_zero_covectorDifferential_single_mk_singleton`). For `K = 0` the two
-faces cancel over `𝔽₂`: the summand of the orbit of `0`, spanned by `[0, ∅]` and `[0, {v}]`, has
-zero differential (`TauCeti.oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero`), so its
-homology is the whole summand (`TauCeti.oneVertexPlumbingZeroCovectorOrbitHomologyEquiv`).
+({forward}`TauCeti.oneVertexPlumbing_zero_characteristicOrbit_eq_iff`). Writing $`K(v) = 2 r`, the
+differential of $`[K, \{v\}]` is $`(1 + U^{|r|}) [K, \emptyset]`
+({forward}`TauCeti.oneVertexPlumbing_zero_covectorDifferential_single_mk_singleton`). For $`K = 0`
+the two faces cancel over $`\mathbb{F}_2`: the summand of the orbit of $`0`, spanned by
+$`[0, \emptyset]` and $`[0, \{v\}]`, has zero differential
+({forward}`TauCeti.oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero`), so its homology is
+the whole summand ({forward}`TauCeti.oneVertexPlumbingZeroCovectorOrbitHomologyEquiv`).
 
-**The `(-1)`-framed vertex.** The one-vertex plumbing with framing `-1`
-(`TauCeti.oneVertexPlumbing (-1)`) is the disc bundle over the sphere with Euler number `-1`, whose
-boundary is the three-sphere. This file computes its completed lattice homology over `𝔽₂[[U]]`
-(`TauCeti.PlumbingGraph.completedCovectorHomology`): it is a single `𝔽₂[[U]]`-tower,
+*The $`(-1)`-framed vertex.* The one-vertex plumbing with framing $`-1`
+({lean}`TauCeti.oneVertexPlumbing (-1)`) is the disc bundle over the sphere with Euler number $`-1`,
+whose boundary is the three-sphere. This file computes its completed lattice homology over
+$`\mathbb{F}_2[[U]]` ({name}`TauCeti.PlumbingGraph.completedCovectorHomology`): it is a single
+$`\mathbb{F}_2[[U]]`-tower,
 
-`𝔽₂[[U]] ≅ ℍ̂(P)` (`TauCeti.powerSeriesEquivOneVertexPlumbingNegOneCompletedCovectorHomology`),
+$`\mathbb{F}_2[[U]] \cong \hat{\mathbb{H}}(P)`
+({forward}`TauCeti.powerSeriesEquivOneVertexPlumbingNegOneCompletedCovectorHomology`),
 
-generated by the class of the generator `[K₀, ∅]` of the canonical characteristic covector
-`K₀ = -1`. This agrees with the completed minus Heegaard Floer homology of `S³`.
+generated by the class of the generator $`[K_0, \emptyset]` of the canonical characteristic covector
+$`K_0 = -1`. This agrees with the completed minus Heegaard Floer homology of $`S^3`.
 
-Its characteristic covectors are the odd integers `2 m + 1 = K_m`, all spin^c equivalent, and the
-generators are the `[2 m + 1, ∅]` and `[2 m + 1, {v}]`. Since `2 v* = -2` and
-`f_K(v) = (K - 1) / 2`, the differential of a one-dimensional generator is
+Its characteristic covectors are the odd integers $`2 m + 1 = K_m`, all spin^c equivalent, and the
+generators are the $`[2 m + 1, \emptyset]` and $`[2 m + 1, \{v\}]`. Since $`2 v^* = -2` and
+$`f_K(v) = (K - 1) / 2`, the differential of a one-dimensional generator is
 
-`∂ [2 m + 1, {v}] = U ^ max(0, -m) [2 m + 1, ∅] + U ^ max(0, m) [2 m - 1, ∅]`,
+$`\partial [2 m + 1, \{v\}] = U^{\max(0, -m)} [2 m + 1, \emptyset] + U^{\max(0, m)} [2 m - 1, \emptyset]`,
 
 so the complex is a zigzag along the odd integers, with exponents growing in both directions from
-the two generators `[±1, ∅]`, which are joined by `∂ [1, {v}] = [1, ∅] + [-1, ∅]`. Write
-`a_m` and `b_m` for the components of a completed chain at `[2 m + 1, ∅]` and `[2 m + 1, {v}]`.
-The component of its differential at `[2 m + 1, ∅]` is
-`U ^ max(0, -m) b_m + U ^ max(0, m + 1) b_{m + 1}`, and all its components at one-dimensional
+the two generators $`[\pm1, \emptyset]`, which are joined by
+$`\partial [1, \{v\}] = [1, \emptyset] + [-1, \emptyset]`. Write $`a_m` and $`b_m` for the
+components of a completed chain at $`[2 m + 1, \emptyset]` and $`[2 m + 1, \{v\}]`. The component of
+its differential at $`[2 m + 1, \emptyset]` is
+$`U^{\max(0, -m)} b_m + U^{\max(0, m + 1)} b_{m + 1}`, and all its components at one-dimensional
 generators vanish.
 
-* **No cycles of dimension one.** If the differential vanishes at every `[2 m + 1, ∅]` other than
-  `[-1, ∅]`, then `b_m = U ^ (m + 1) b_{m + 1}` for `m ≥ 0` and `b_m = U ^ (1 - m) b_{m - 1}` for
-  `m ≤ -1`, so every `b_m` is divisible by every power of `U` and vanishes
-  (`PowerSeries.eq_zero_of_forall_eq_X_pow_mul`). In particular every completed cycle is supported
-  on the zero-dimensional generators
-  (`TauCeti.oneVertexPlumbing_neg_one_apply_eq_zero_of_completedCovectorDifferential_eq_zero`),
-  and a multiple of `[K₀, ∅]` that is a boundary is the boundary of a cycle, hence zero.
-* **Every zero-chain is a multiple of `[K₀, ∅]` up to a boundary.** Given the `a_m`, the equations
-  `a_m = b_m + U ^ (m + 1) b_{m + 1}` for `m ≥ 0` and `a_m = U ^ (-m) b_m + b_{m + 1}` for
-  `m ≤ -2` are recursions running away from `[±1, ∅]` with positive exponents. They have
-  `U`-adically convergent solutions (`PowerSeries.existsUnique_forall_eq_add_X_pow_mul`), and the
-  remaining equation at `m = -1` determines the multiple of `[K₀, ∅]`.
+* *No cycles of dimension one.* If the differential vanishes at every $`[2 m + 1, \emptyset]` other
+  than $`[-1, \emptyset]`, then $`b_m = U^{m + 1} b_{m + 1}` for $`m \ge 0` and
+  $`b_m = U^{1 - m} b_{m - 1}` for $`m \le -1`, so every $`b_m` is divisible by every power of $`U`
+  and vanishes ({name}`PowerSeries.eq_zero_of_forall_eq_X_pow_mul`). In particular every completed
+  cycle is supported on the zero-dimensional generators
+  ({forward}`TauCeti.oneVertexPlumbing_neg_one_apply_eq_zero_of_completedCovectorDifferential_eq_zero`),
+  and a multiple of $`[K_0, \emptyset]` that is a boundary is the boundary of a cycle, hence zero.
+* *Every zero-chain is a multiple of $`[K_0, \emptyset]` up to a boundary.* Given the $`a_m`, the
+  equations $`a_m = b_m + U^{m + 1} b_{m + 1}` for $`m \ge 0` and $`a_m = U^{-m} b_m + b_{m + 1}`
+  for $`m \le -2` are recursions running away from $`[\pm1, \emptyset]` with positive exponents.
+  They have $`U`-adically convergent solutions
+  ({name}`PowerSeries.existsUnique_forall_eq_add_X_pow_mul`), and the remaining equation at
+  $`m = -1` determines the multiple of $`[K_0, \emptyset]`.
 
 The second step is where the completion enters: a completed zero-chain may have infinitely many
-nonzero components, and the `b_m` are then infinite series in `U`. The finite-support computation
-of the lattice homology of a one-vertex plumbing, over `𝔽₂[U]` and in Némethi's model, is
-`TauCeti.coefficientEquivOneVertexPlumbingLatticeHomology`.
+nonzero components, and the $`b_m` are then infinite series in $`U`. The finite-support computation
+of the lattice homology of a one-vertex plumbing, over $`\mathbb{F}_2[U]` and in Némethi's model, is
+{name}`TauCeti.coefficientEquivOneVertexPlumbingLatticeHomology`.
 
 ## Main definitions
 
-* `TauCeti.oneVertexCovector n s`: the characteristic covector `2 s - n` of the `n`-framed vertex.
+* {forward_lean}`TauCeti.oneVertexCovector n s`: the characteristic covector $`2 s - n` of the
+  $`n`-framed vertex.
 
 ## Main results
 
-* `TauCeti.covectorDifferentialOnGenerator_oneVertexPlumbing_singleton`: the differential of a
-  one-dimensional generator of the `n`-framed vertex.
-* `TauCeti.oneVertexPlumbing_zero_covectorDifferential_single_mk_singleton`,
-  `TauCeti.oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero`: the differential of the
-  zero-framed vertex, and its vanishing on the summand of the covector `0`.
-* `TauCeti.completedCovectorDifferential_oneVertexPlumbing_apply_empty`: the completed
-  differential of the `n`-framed vertex.
-* `TauCeti.oneVertexPlumbing_neg_one_apply_eq_zero_of_completedCovectorDifferential_eq_zero`:
+* {forward}`TauCeti.covectorDifferentialOnGenerator_oneVertexPlumbing_singleton`: the differential
+  of a one-dimensional generator of the $`n`-framed vertex.
+* {forward}`TauCeti.oneVertexPlumbing_zero_covectorDifferential_single_mk_singleton`,
+  {forward}`TauCeti.oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero`: the differential of
+  the zero-framed vertex, and its vanishing on the summand of the covector $`0`.
+* {forward}`TauCeti.completedCovectorDifferential_oneVertexPlumbing_apply_empty`: the completed
+  differential of the $`n`-framed vertex.
+* {forward}`TauCeti.oneVertexPlumbing_neg_one_apply_eq_zero_of_completedCovectorDifferential_eq_zero`:
   every completed cycle vanishes on the one-dimensional generators.
-* `TauCeti.oneVertexPlumbing_neg_one_completedCovectorHomologyCycleMap_bijective`: the class of
-  `[K₀, ∅]` freely generates the completed lattice homology over `𝔽₂[[U]]`.
-* `TauCeti.powerSeriesEquivOneVertexPlumbingNegOneCompletedCovectorHomology`: the completed lattice
-  homology is `𝔽₂[[U]]`.
+* {forward}`TauCeti.oneVertexPlumbing_neg_one_completedCovectorHomologyCycleMap_bijective`: the
+  class of $`[K_0, \emptyset]` freely generates the completed lattice homology over
+  $`\mathbb{F}_2[[U]]`.
+* {forward}`TauCeti.powerSeriesEquivOneVertexPlumbingNegOneCompletedCovectorHomology`: the completed
+  lattice homology is $`\mathbb{F}_2[[U]]`.
 
 ## References
 
-* I. Zemke, *The equivalence of lattice and Heegaard Floer homology*,
+* I. Zemke, _The equivalence of lattice and Heegaard Floer homology_,
   [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (the complex on the generators
-  `[K, E]` over `𝔽[[U]]`).
+  $`[K, E]` over $`\mathbb{F}[[U]]`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. 159 (2004), [arXiv:math/0101206](https://arxiv.org/abs/math/0101206)
-  (the Heegaard Floer homology of `S³`, a single tower).
+  three-manifolds*, Ann. of Math. 159 (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206) (the Heegaard Floer homology of $`S^3`, a
+  single tower).
 -/
 
 public section
@@ -117,11 +131,11 @@ open PowerSeries
 
 namespace TauCeti
 
-/-! ### The characteristic covectors and generators of the `n`-framed vertex -/
+/-! ### The characteristic covectors and generators of the $`n`-framed vertex -/
 
-/-- The characteristic covector `K_s = 2 s - n` of the `n`-framed vertex. Every characteristic
-covector of this vertex is one of these (`TauCeti.exists_oneVertexCovector_eq`), and
-`f_{K_s}(v) = (K_s + n) / 2 = s`. -/
+/-- The characteristic covector $`K_s = 2 s - n` of the {lean}`n`-framed vertex. Every
+characteristic covector of this vertex is one of these
+({forward}`TauCeti.exists_oneVertexCovector_eq`), and $`f_{K_s}(v) = (K_s + n) / 2 = s`. -/
 def oneVertexCovector (n s : ℤ) : (oneVertexPlumbing n).characteristicVectors :=
   ⟨fun _ => 2 * s - n, ((oneVertexPlumbing n).isCharacteristicVector_iff _).2 fun _ => by
     rw [oneVertexPlumbing_weight, Int.ModEq]
@@ -141,8 +155,8 @@ theorem oneVertexCovector_injective (n : ℤ) : Function.Injective (oneVertexCov
 theorem oneVertexCovector_inj {n s t : ℤ} : oneVertexCovector n s = oneVertexCovector n t ↔ s = t :=
   (oneVertexCovector_injective n).eq_iff
 
-/-- Every characteristic covector of the `n`-framed vertex is `K_s = 2 s - n` for
-`s = (K + n) / 2`. -/
+/-- Every characteristic covector of the {lean}`n`-framed vertex is $`K_s = 2 s - n` for
+$`s = (K + n) / 2`. -/
 theorem exists_oneVertexCovector_eq {n : ℤ} (K : (oneVertexPlumbing n).characteristicVectors) :
     ∃ s, oneVertexCovector n s = K := by
   have hK := ((oneVertexPlumbing n).isCharacteristicVector_iff K.val).1 K.property 0
@@ -151,7 +165,7 @@ theorem exists_oneVertexCovector_eq {n : ℤ} (K : (oneVertexPlumbing n).charact
   rw [Subsingleton.elim i 0, oneVertexCovector_val]
   omega
 
-/-- Shifting `K_s` by `2 v* = 2 n` gives `K_{s + n}`. -/
+/-- Shifting $`K_s` by $`2 v^* = 2 n` gives $`K_{s + n}`. -/
 @[simp]
 theorem addTwoMulVec_oneVertexCovector (n s : ℤ) :
     (oneVertexPlumbing n).addTwoMulVec (oneVertexCovector n s) (Pi.single 0 1) =
@@ -161,7 +175,7 @@ theorem addTwoMulVec_oneVertexCovector (n s : ℤ) :
   simp [Matrix.mulVec, dotProduct]
   ring
 
-/-- Every generator of the `n`-framed vertex is `[K_s, ∅]` or `[K_s, {v}]`. -/
+/-- Every generator of the {lean}`n`-framed vertex is $`[K_s, \emptyset]` or $`[K_s, \{v\}]`. -/
 theorem exists_oneVertexCovector_covectorCube_eq {n : ℤ} (C : (oneVertexPlumbing n).CovectorCube) :
     ∃ s, C = ⟨oneVertexCovector n s, ∅⟩ ∨ C = ⟨oneVertexCovector n s, {0}⟩ := by
   obtain ⟨K, E⟩ := C
@@ -171,7 +185,7 @@ theorem exists_oneVertexCovector_covectorCube_eq {n : ℤ} (C : (oneVertexPlumbi
     (show E ⊆ {0} from fun i _ => Finset.mem_singleton.2 (Subsingleton.elim i 0)) with h | h <;>
     simp [h]
 
-/-! ### The differential of the `n`-framed vertex -/
+/-! ### The differential of the $`n`-framed vertex -/
 
 open PlumbingGraph in
 /-- No generator of the one-vertex plumbing has a one-dimensional generator in its differential:
@@ -188,8 +202,8 @@ theorem covectorDifferentialOnGenerator_oneVertexPlumbing_apply_singleton {n : �
   simp only [Fintype.card_fin] at this
   omega
 
-/-- **The differential of `[K_s, {v}]`** is
-`U ^ max(0, -s) [K_s, ∅] + U ^ max(0, s) [K_{s + n}, ∅]`. -/
+/-- *The differential of $`[K_s, \{v\}]`* is
+$`U^{\max(0, -s)} [K_s, \emptyset] + U^{\max(0, s)} [K_{s + n}, \emptyset]`. -/
 theorem covectorDifferentialOnGenerator_oneVertexPlumbing_singleton (n s : ℤ) :
     (oneVertexPlumbing n).covectorDifferentialOnGenerator ⟨oneVertexCovector n s, {0}⟩ =
       Finsupp.single ⟨oneVertexCovector n s, ∅⟩ (Polynomial.X ^ (-s).toNat) +
@@ -202,8 +216,9 @@ theorem covectorDifferentialOnGenerator_oneVertexPlumbing_singleton (n s : ℤ) 
     addTwoMulVec_oneVertexCovector] at h
 
 open scoped Classical in
-/-- The coefficient of `[K_t, ∅]` in the differential of a generator `C`: it is `U ^ max(0, -t)`
-for `C = [K_t, {v}]` plus `U ^ max(0, t - n)` for `C = [K_{t - n}, {v}]`. -/
+/-- The coefficient of $`[K_t, \emptyset]` in the differential of a generator {name}`C`: it is
+$`U^{\max(0, -t)}` for $`C = [K_t, \{v\}]` plus $`U^{\max(0, t - n)}` for $`C = [K_{t - n}, \{v\}]`.
+-/
 private theorem covectorDifferentialOnGenerator_oneVertexPlumbing_apply_empty {n : ℤ}
     (C : (oneVertexPlumbing n).CovectorCube) (t : ℤ) :
     (oneVertexPlumbing n).covectorDifferentialOnGenerator C ⟨oneVertexCovector n t, ∅⟩ =
@@ -225,8 +240,8 @@ private theorem covectorDifferentialOnGenerator_oneVertexPlumbing_apply_empty {n
       simp [h, show t ≠ t - n by omega]
     · simp [h, h', Ne.symm h, show t ≠ s + n by omega]
 
-/-- The components of the completed differential of the `n`-framed vertex at the one-dimensional
-generators vanish. -/
+/-- The components of the completed differential of the {lean}`n`-framed vertex at the
+one-dimensional generators vanish. -/
 @[simp]
 theorem completedCovectorDifferential_oneVertexPlumbing_apply_singleton {n : ℤ}
     (c : (oneVertexPlumbing n).CompletedCovectorChain)
@@ -236,9 +251,9 @@ theorem completedCovectorDifferential_oneVertexPlumbing_apply_singleton {n : ℤ
     fun C hC => absurd (covectorDifferentialOnGenerator_oneVertexPlumbing_apply_singleton C K) hC,
     Finset.sum_empty]
 
-/-- **The completed differential of the `n`-framed vertex.** Its component at `[K_t, ∅]` is
-`U ^ max(0, -t) b_t + U ^ max(0, t - n) b_{t - n}`, where `b_s` is the component of the chain at
-`[K_s, {v}]`. -/
+/-- *The completed differential of the {lean}`n`-framed vertex.* Its component at
+$`[K_t, \emptyset]` is $`U^{\max(0, -t)} b_t + U^{\max(0, t - n)} b_{t - n}`, where $`b_s` is the
+component of the chain at $`[K_s, \{v\}]`. -/
 @[simp]
 theorem completedCovectorDifferential_oneVertexPlumbing_apply_empty {n : ℤ}
     (c : (oneVertexPlumbing n).CompletedCovectorChain) (t : ℤ) :
@@ -261,7 +276,7 @@ theorem completedCovectorDifferential_oneVertexPlumbing_apply_empty {n : ℤ}
 
 /-! ### The zero-framed vertex -/
 
-/-- On the zero-framed vertex every shift `K + 2 A x` of a characteristic covector is `K`. -/
+/-- On the zero-framed vertex every shift $`K + 2 A x` of a characteristic covector is {lean}`K`. -/
 @[simp]
 theorem oneVertexPlumbing_zero_addTwoMulVec (K : (oneVertexPlumbing 0).characteristicVectors)
     (x : Fin 1 → ℤ) : (oneVertexPlumbing 0).addTwoMulVec K x = K := by
@@ -275,9 +290,9 @@ theorem oneVertexPlumbing_zero_characteristicOrbit_eq_iff
       K = K' := by
   simp [PlumbingGraph.isSpinCEquivalent_iff]
 
-/-- **The edges of the zero-framed vertex.** Writing `K(v) = 2 r`, the dual vector `v*` vanishes,
-so both faces of `[K, {v}]` are `[K, ∅]`, with the exponents `0` and `|r|`: the differential of
-`[K, {v}]` is `(1 + U ^ |r|) [K, ∅]`. -/
+/-- *The edges of the zero-framed vertex.* Writing $`K(v) = 2 r`, the dual vector $`v^*` vanishes,
+so both faces of $`[K, \{v\}]` are $`[K, \emptyset]`, with the exponents $`0` and $`|r|`: the
+differential of $`[K, \{v\}]` is $`(1 + U^{|r|}) [K, \emptyset]`. -/
 theorem oneVertexPlumbing_zero_covectorDifferential_single_mk_singleton
     (K : (oneVertexPlumbing 0).characteristicVectors) :
     (oneVertexPlumbing 0).covectorDifferential (Finsupp.single ⟨K, {0}⟩ 1) =
@@ -290,8 +305,9 @@ theorem oneVertexPlumbing_zero_covectorDifferential_single_mk_singleton
   · rw [show (-(K.val 0 / 2)).toNat = (K.val 0 / 2).natAbs by omega,
       show (K.val 0 / 2).toNat = 0 by omega, pow_zero, add_comm]
 
-/-- On the zero-framed vertex, every generator `[K, E]` with `K = 0` has zero differential: for
-`E = {v}` its two faces are both `[0, ∅]`, with exponent `0`, and cancel over `𝔽₂`. -/
+/-- On the zero-framed vertex, every generator $`[K, E]` with $`K = 0` has zero differential: for
+$`E = \{v\}` its two faces are both $`[0, \emptyset]`, with exponent $`0`, and cancel over
+$`\mathbb{F}_2`. -/
 theorem oneVertexPlumbing_zero_covectorDifferentialOnGenerator_eq_zero
     {K : (oneVertexPlumbing 0).characteristicVectors} (hK : K.val = 0) (E : Finset (Fin 1)) :
     (oneVertexPlumbing 0).covectorDifferentialOnGenerator ⟨K, E⟩ = 0 := by
@@ -301,8 +317,8 @@ theorem oneVertexPlumbing_zero_covectorDifferentialOnGenerator_eq_zero
     rw [PlumbingGraph.covectorDifferential_single, one_smul, hK] at h
     simp [h, CharTwo.add_self_eq_zero]
 
-/-- **The sector of the covector `0` on the zero-framed vertex has zero differential.** Its only
-covector is `0`, and every generator `[0, E]` is a cycle. -/
+/-- *The sector of the covector $`0` on the zero-framed vertex has zero differential.* Its only
+covector is $`0`, and every generator $`[0, E]` is a cycle. -/
 theorem oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero
     {K : (oneVertexPlumbing 0).characteristicVectors} (hK : K.val = 0) :
     (oneVertexPlumbing 0).covectorOrbitDifferential
@@ -318,11 +334,11 @@ theorem oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero
   simp only [PlumbingGraph.covectorDifferential_single,
     oneVertexPlumbing_zero_covectorDifferentialOnGenerator_eq_zero hK, smul_zero]
 
-/-- **The homology of the sector of `0` on the zero-framed vertex is the whole sector**, spanned
-by the generators `[0, ∅]` of cube degree `0` and `[0, {v}]` of cube degree `1`: the two faces of
-`[0, {v}]` cancel, so neither generator is a boundary. By
-`TauCeti.PlumbingGraph.latticeQuotientHomologyEquiv` this is also the homology of the quotient of
-Némethi's complex of `0` by all translations. -/
+/-- *The homology of the sector of $`0` on the zero-framed vertex is the whole sector*, spanned by
+the generators $`[0, \emptyset]` of cube degree $`0` and $`[0, \{v\}]` of cube degree $`1`: the two
+faces of $`[0, \{v\}]` cancel, so neither generator is a boundary. By
+{name (scope := "TauCeti.LowDimTopology.Plumbing.Covector.Degenerate")}`TauCeti.PlumbingGraph.latticeQuotientHomologyEquiv`
+this is also the homology of the quotient of Némethi's complex of $`0` by all translations. -/
 noncomputable def oneVertexPlumbingZeroCovectorOrbitHomologyEquiv
     {K : (oneVertexPlumbing 0).characteristicVectors} (hK : K.val = 0) :
     LinearMap.homology
@@ -336,19 +352,19 @@ noncomputable def oneVertexPlumbingZeroCovectorOrbitHomologyEquiv
       ((oneVertexPlumbing 0).characteristicOrbit K)) _ _
     (oneVertexPlumbing_zero_covectorOrbitDifferential_eq_zero hK)
 
-/-! ### The `(-1)`-framed vertex -/
+/-! ### The $`(-1)`-framed vertex -/
 
-/-- The canonical characteristic covector `-weight - 2` of the `(-1)`-framed vertex is
-`-1 = K_{-1}`. -/
+/-- The canonical characteristic covector $`-\operatorname{weight} - 2` of the $`(-1)`-framed vertex
+is $`-1 = K_{-1}`. -/
 private theorem canonicalCharacteristic_eq_oneVertexCovector :
     (⟨_, (oneVertexPlumbing (-1)).isCharacteristicVector_canonicalCharacteristic⟩ :
       (oneVertexPlumbing (-1)).characteristicVectors) = oneVertexCovector (-1) (-1) := by
   refine Subtype.ext (funext fun i => ?_)
   simp
 
-/-- The component of the completed differential of the `(-1)`-framed vertex at `[2 m + 1, ∅]` is
-`U ^ max(0, -m) b_m + U ^ max(0, m + 1) b_{m + 1}`, where `b_j` is the component of the chain at
-`[2 j + 1, {v}]`. -/
+/-- The component of the completed differential of the $`(-1)`-framed vertex at
+$`[2 m + 1, \emptyset]` is $`U^{\max(0, -m)} b_m + U^{\max(0, m + 1)} b_{m + 1}`, where $`b_j` is
+the component of the chain at $`[2 j + 1, \{v\}]`. -/
 private theorem completedCovectorDifferential_neg_one_apply_empty
     (c : (oneVertexPlumbing (-1)).CompletedCovectorChain) (m : ℤ) :
     (oneVertexPlumbing (-1)).completedCovectorDifferential c ⟨oneVertexCovector (-1) m, ∅⟩ =
@@ -356,15 +372,15 @@ private theorem completedCovectorDifferential_neg_one_apply_empty
         X ^ (m + 1).toNat * c ⟨oneVertexCovector (-1) (m + 1), {0}⟩ := by
   rw [completedCovectorDifferential_oneVertexPlumbing_apply_empty, sub_neg_eq_add]
 
-/-- The zigzag combination `U ^ max(0, -m) x + U ^ max(0, m + 1) y` at an index `m = k ≥ 0` is
-`x + U ^ (k + 1) y`. -/
+/-- The zigzag combination $`U^{\max(0, -m)} x + U^{\max(0, m + 1)} y` at an index $`m = k \ge 0` is
+$`x + U^{k + 1} y`. -/
 private theorem X_pow_toNat_neg_natCast_mul_add {R : Type*} [Semiring R] (k : ℕ) (x y : R⟦X⟧) :
     X ^ (-(k : ℤ)).toNat * x + X ^ ((k : ℤ) + 1).toNat * y = x + X ^ (k + 1) * y := by
   rw [show (-(k : ℤ)).toNat = 0 by omega, show ((k : ℤ) + 1).toNat = k + 1 by omega, pow_zero,
     one_mul]
 
-/-- The zigzag combination `U ^ max(0, -m) x + U ^ max(0, m + 1) y` at an index
-`m = -(k + 2) < -1` is `U ^ (k + 2) x + y`. -/
+/-- The zigzag combination $`U^{\max(0, -m)} x + U^{\max(0, m + 1)} y` at an index
+$`m = -(k + 2) < -1` is $`U^{k + 2} x + y`. -/
 private theorem X_pow_toNat_neg_neg_natCast_add_two_mul_add {R : Type*} [Semiring R] (k : ℕ)
     (x y : R⟦X⟧) :
     X ^ (-(-((k : ℤ) + 2))).toNat * x + X ^ (-((k : ℤ) + 2) + 1).toNat * y =
@@ -374,10 +390,10 @@ private theorem X_pow_toNat_neg_neg_natCast_add_two_mul_add {R : Type*} [Semirin
 
 /-! ### Completed cycles of dimension one -/
 
-/-- **A completed chain whose differential vanishes away from `[-1, ∅]` has no one-dimensional
-components.** The vanishing components give `b_m = U ^ (m + 1) b_{m + 1}` for `m ≥ 0` and
-`b_{-(k + 1)} = U ^ (k + 2) b_{-(k + 2)}` for `k ≥ 0`, homogeneous recursions with positive
-exponents in both directions. -/
+/-- *A completed chain whose differential vanishes away from $`[-1, \emptyset]` has no
+one-dimensional components.* The vanishing components give $`b_m = U^{m + 1} b_{m + 1}` for
+$`m \ge 0` and $`b_{-(k + 1)} = U^{k + 2} b_{-(k + 2)}` for $`k \ge 0`, homogeneous recursions with
+positive exponents in both directions. -/
 private theorem apply_singleton_eq_zero_of_forall_ne
     (c : (oneVertexPlumbing (-1)).CompletedCovectorChain)
     (hc : ∀ m ≠ -1,
@@ -406,9 +422,9 @@ private theorem apply_singleton_eq_zero_of_forall_ne
     rw [show -(((k + 1 : ℕ) : ℤ) + 1) = -((k : ℤ) + 2) by push_cast; ring]
     exact (CharTwo.add_eq_zero.1 h).symm
 
-/-- **Every completed cycle of the `(-1)`-framed vertex vanishes on the one-dimensional
-generators**: the completed differential is injective on the chains of the generators
-`[K, {v}]`. -/
+/-- *Every completed cycle of the $`(-1)`-framed vertex vanishes on the one-dimensional
+generators*: the completed differential is injective on the chains of the generators
+$`[K, \{v\}]`. -/
 theorem oneVertexPlumbing_neg_one_apply_eq_zero_of_completedCovectorDifferential_eq_zero
     {c : (oneVertexPlumbing (-1)).CompletedCovectorChain}
     (hc : (oneVertexPlumbing (-1)).completedCovectorDifferential c = 0)
@@ -419,18 +435,19 @@ theorem oneVertexPlumbing_neg_one_apply_eq_zero_of_completedCovectorDifferential
 
 /-! ### The completed lattice homology -/
 
-/-- The generator `[K₀, ∅]` of the canonical characteristic covector `K₀ = -1`. -/
+/-- The generator $`[K_0, \emptyset]` of the canonical characteristic covector $`K_0 = -1`. -/
 private abbrev canonicalCube : (oneVertexPlumbing (-1)).CovectorCube :=
   ⟨⟨_, (oneVertexPlumbing (-1)).isCharacteristicVector_canonicalCharacteristic⟩, ∅⟩
 
 private theorem canonicalCube_eq : canonicalCube = ⟨oneVertexCovector (-1) (-1), ∅⟩ := by
   rw [canonicalCube, canonicalCharacteristic_eq_oneVertexCovector]
 
-/-- **The zigzag equations of the `(-1)`-framed vertex are solvable away from `m = -1`.** For every
-`a : ℤ → 𝔽₂[[U]]` there are `b_m` with `a_m = U ^ max(0, -m) b_m + U ^ max(0, m + 1) b_{m + 1}`
-for all `m ≠ -1`: for `m ≥ 0` this is the recursion `b_m = a_m + U ^ (m + 1) b_{m + 1}`, and for
-`m = -(k + 2)` it is `b_{-(k + 1)} = a_{-(k + 2)} + U ^ (k + 2) b_{-(k + 2)}`, both running away
-from `m = -1` with positive exponents. -/
+/-- *The zigzag equations of the $`(-1)`-framed vertex are solvable away from $`m = -1`.* For every
+$`a : \mathbb{Z} \to \mathbb{F}_2[[U]]` there are $`b_m` with
+$`a_m = U^{\max(0, -m)} b_m + U^{\max(0, m + 1)} b_{m + 1}` for all $`m \ne -1`: for $`m \ge 0` this
+is the recursion $`b_m = a_m + U^{m + 1} b_{m + 1}`, and for $`m = -(k + 2)` it is
+$`b_{-(k + 1)} = a_{-(k + 2)} + U^{k + 2} b_{-(k + 2)}`, both running away from $`m = -1` with
+positive exponents. -/
 private theorem exists_forall_ne_eq_X_pow_mul_add_X_pow_mul (a : ℤ → PowerSeries (ZMod 2)) :
     ∃ b : ℤ → PowerSeries (ZMod 2), ∀ m ≠ -1,
       a m = X ^ (-m).toNat * b m + X ^ (m + 1).toNat * b (m + 1) := by
@@ -459,10 +476,10 @@ private theorem exists_forall_ne_eq_X_pow_mul_add_X_pow_mul (a : ℤ → PowerSe
       hb_nonneg, hb_nonneg, hβ k]
     linear_combination -CharTwo.add_self_eq_zero (X ^ (k + 1) * β (k + 1))
 
-/-- Modulo completed boundaries, every completed cycle is a multiple of `[K₀, ∅]`. It has no
-one-dimensional components, and its zero-dimensional components `a_m` are matched by the
-boundary of a chain with one-dimensional components `b_m` solving the zigzag equations away from
-`m = -1`; the remaining equation at `m = -1` fixes the multiple. -/
+/-- Modulo completed boundaries, every completed cycle is a multiple of $`[K_0, \emptyset]`. It has
+no one-dimensional components, and its zero-dimensional components $`a_m` are matched by the
+boundary of a chain with one-dimensional components $`b_m` solving the zigzag equations away from
+$`m = -1`; the remaining equation at $`m = -1` fixes the multiple. -/
 private theorem exists_sub_smul_single_canonicalCube_mem_range
     [DecidableEq (oneVertexPlumbing (-1)).CovectorCube]
     {z : (oneVertexPlumbing (-1)).CompletedCovectorChain}
@@ -494,9 +511,10 @@ private theorem exists_sub_smul_single_canonicalCube_mem_range
         (Finset.singleton_nonempty 0),
       Pi.single_eq_of_ne (by simp [canonicalCube]), smul_zero, sub_zero]
 
-/-- **The completed lattice homology of the `(-1)`-framed vertex is a single `𝔽₂[[U]]`-tower.**
-The class of the generator `[K₀, ∅]` of the canonical characteristic covector `K₀ = -1` generates
-it freely: `φ ↦ [φ [K₀, ∅]]` is a bijection from `𝔽₂[[U]]`. -/
+/-- *The completed lattice homology of the $`(-1)`-framed vertex is a single
+$`\mathbb{F}_2[[U]]`-tower.* The class of the generator $`[K_0, \emptyset]` of the canonical
+characteristic covector $`K_0 = -1` generates it freely:
+$`\varphi \mapsto [\varphi [K_0, \emptyset]]` is a bijection from $`\mathbb{F}_2[[U]]`. -/
 theorem oneVertexPlumbing_neg_one_completedCovectorHomologyCycleMap_bijective
     [DecidableEq (oneVertexPlumbing (-1)).CovectorCube] :
     Function.Bijective
@@ -521,17 +539,18 @@ theorem oneVertexPlumbing_neg_one_completedCovectorHomologyCycleMap_bijective
     completedCovectorDifferential_neg_one_apply_empty, hw0, hw0] at h
   simpa using h.symm
 
-/-- **The completed lattice homology of the `(-1)`-framed vertex is `𝔽₂[[U]]`**, the class of the
-generator `[K₀, ∅]` of the canonical characteristic covector corresponding to `1`. The boundary of
-this plumbing is the three-sphere, whose completed minus Heegaard Floer homology is likewise a
-single `𝔽₂[[U]]`-tower. -/
+/-- *The completed lattice homology of the $`(-1)`-framed vertex is $`\mathbb{F}_2[[U]]`*, the class
+of the generator $`[K_0, \emptyset]` of the canonical characteristic covector corresponding to $`1`.
+The boundary of this plumbing is the three-sphere, whose completed minus Heegaard Floer homology is
+likewise a single $`\mathbb{F}_2[[U]]`-tower. -/
 noncomputable def powerSeriesEquivOneVertexPlumbingNegOneCompletedCovectorHomology
     [DecidableEq (oneVertexPlumbing (-1)).CovectorCube] :
     PowerSeries (ZMod 2) ≃ₗ[PowerSeries (ZMod 2)]
       (oneVertexPlumbing (-1)).completedCovectorHomology :=
   LinearEquiv.ofBijective _ oneVertexPlumbing_neg_one_completedCovectorHomologyCycleMap_bijective
 
-/-- The isomorphism `𝔽₂[[U]] ≅ ℍ̂` sends `φ` to the class of `φ [K₀, ∅]`. -/
+/-- The isomorphism $`\mathbb{F}_2[[U]] \cong \hat{\mathbb{H}}` sends {lean}`φ` to the class of
+$`\varphi [K_0, \emptyset]`. -/
 @[simp]
 theorem powerSeriesEquivOneVertexPlumbingNegOneCompletedCovectorHomology_apply
     [DecidableEq (oneVertexPlumbing (-1)).CovectorCube] (φ : PowerSeries (ZMod 2)) :

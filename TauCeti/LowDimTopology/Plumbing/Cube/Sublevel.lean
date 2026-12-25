@@ -8,11 +8,13 @@ module
 public import TauCeti.LowDimTopology.Plumbing.Cube.Generator
 public import TauCeti.LowDimTopology.Plumbing.Weight.Sublevel
 
+set_option doc.verso true
+
 /-!
 # Characteristic-weight sublevels of plumbing cubes
 
-For a characteristic covector `k` and an integer `N`, this file defines the plumbing cubes whose
-characteristic cube weight is at most `N`. These sublevels are closed under cubical faces and are
+For a characteristic covector $`k` and an integer $`N`, this file defines the plumbing cubes whose
+characteristic cube weight is at most $`N`. These sublevels are closed under cubical faces and are
 finite when the plumbing form is negative definite.
 
 ## References
@@ -29,7 +31,7 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V]
 
-/-- The set of plumbing cubes whose characteristic weight is at most `N`. -/
+/-- The set of plumbing cubes whose characteristic weight is at most {lean}`N`. -/
 def characteristicCubeWeightSublevel (P : PlumbingGraph V) (k : P.characteristicVectors)
     (N : ℤ) : Set (PlumbingCube V) :=
   {C | C.characteristicWeight P k ≤ N}
@@ -69,7 +71,7 @@ theorem upperFace_mem_characteristicCubeWeightSublevel (P : PlumbingGraph V)
 /-- On a negative-definite plumbing every characteristic cube-weight sublevel set is finite.
 
 A cube in the sublevel has its base point in the point-weight sublevel, while its direction set
-belongs to the finite type `Finset V`. The pair of these data determines the cube. -/
+belongs to the finite type {lean}`Finset V`. The pair of these data determines the cube. -/
 theorem finite_characteristicCubeWeightSublevel (P : PlumbingGraph V)
     (h : P.IsNegativeDefinite) (k : P.characteristicVectors) (N : ℤ) :
     (P.characteristicCubeWeightSublevel k N).Finite := by

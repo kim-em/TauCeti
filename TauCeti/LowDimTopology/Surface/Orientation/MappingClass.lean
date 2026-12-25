@@ -11,40 +11,46 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Boundary.Relative
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Subdomain
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Topological
 import TauCeti.Geometry.Manifold.Boundary.PunctureBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving mapping classes of punctured surfaces
 
-For a punctured surface `S = Σ ∖ P`, this file defines the subgroup of self-homeomorphisms of the
-compact surface `Σ` that preserve its orientation, and the orientation-preserving subgroup of the
-mapping class group of `Σ` marked at the punctures. A homeomorphism preserves orientation when it
-fixes the fundamental class of `Σ` relative to its boundary. Ambient isotopies act trivially on
-this relative homology, so orientation preservation is well defined on marked mapping classes.
+For a punctured surface $`S = \Sigma \setminus P`, this file defines the subgroup of
+self-homeomorphisms of the compact surface $`\Sigma` that preserve its orientation, and the
+orientation-preserving subgroup of the mapping class group of $`\Sigma` marked at the punctures. A
+homeomorphism preserves orientation when it fixes the fundamental class of $`\Sigma` relative to its
+boundary. Ambient isotopies act trivially on this relative homology, so orientation preservation is
+well defined on marked mapping classes.
 
 ## Main declarations
 
-* `TauCeti.PuncturedSurface.fundamentalClassRel`: the fundamental class `[Σ, ∂Σ]` of the
-  compact surface relative to its boundary.
-* `TauCeti.PuncturedSurface.orientationPreservingHomeomorphisms`: the stabilizer of `[Σ, ∂Σ]` under
-  the action of self-homeomorphisms on homology relative to the boundary.
-* `TauCeti.PuncturedSurface.mem_orientationPreservingHomeomorphisms_iff_boundaryRelHomologyMap`,
-  `TauCeti.PuncturedSurface.mem_orientationPreservingHomeomorphisms_iff`: a homeomorphism is
-  orientation preserving exactly when it fixes `[Σ, ∂Σ]`, or equivalently when its restriction to
-  the interior preserves the orientation.
-* `TauCeti.PuncturedSurface.orientationPreservingMappingClasses`: the orientation-preserving
-  subgroup of the marked mapping class group.
-* `TauCeti.PuncturedSurface.restrictCarrier`: the restriction of a homeomorphism preserving the
-  punctures to the punctured surface.
-* `TauCeti.PuncturedSurface.restrictMappingClassEquiv`: the corresponding equivalence on ambient
-  mapping classes.
-* `TauCeti.PuncturedSurface.restrictOrientationPreservingMappingClassEquiv`: its restriction to
-  the orientation-preserving subgroups.
-* `TauCeti.PuncturedSurface.mk_mem_orientationPreservingMappingClasses_iff` and
-  `TauCeti.PuncturedSurface.mk_mem_orientationPreservingMappingClasses_iff_carrier`: a marked
-  mapping class is orientation preserving exactly when a representative preserves the orientation
-  of the interior of `Σ`, or equivalently that of the punctured surface itself.
-* `TauCeti.PuncturedSurface.hasConnectedPunctureBasis`: the punctures have connected punctured
-  neighbourhoods, so marked homeomorphisms correspond to homeomorphisms of the punctured surface.
+* {forward}`TauCeti.PuncturedSurface.fundamentalClassRel`: the fundamental class
+  $`[\Sigma, \partial\Sigma]` of the compact surface relative to its boundary.
+* {forward}`TauCeti.PuncturedSurface.orientationPreservingHomeomorphisms`: the stabilizer of
+  $`[\Sigma, \partial\Sigma]` under the action of self-homeomorphisms on homology relative to the
+  boundary.
+* {forward}`TauCeti.PuncturedSurface.mem_orientationPreservingHomeomorphisms_iff_boundaryRelHomologyMap`,
+  {forward}`TauCeti.PuncturedSurface.mem_orientationPreservingHomeomorphisms_iff`: a homeomorphism
+  is orientation preserving exactly when it fixes $`[\Sigma, \partial\Sigma]`, or equivalently when
+  its restriction to the interior preserves the orientation.
+* {forward}`TauCeti.PuncturedSurface.orientationPreservingMappingClasses`: the
+  orientation-preserving subgroup of the marked mapping class group.
+* {forward}`TauCeti.PuncturedSurface.restrictCarrier`: the restriction of a homeomorphism preserving
+  the punctures to the punctured surface.
+* {forward}`TauCeti.PuncturedSurface.restrictMappingClassEquiv`: the corresponding equivalence on
+  ambient mapping classes.
+* {forward}`TauCeti.PuncturedSurface.restrictOrientationPreservingMappingClassEquiv`: its
+  restriction to the orientation-preserving subgroups.
+* {forward}`TauCeti.PuncturedSurface.mk_mem_orientationPreservingMappingClasses_iff` and
+  {forward}`TauCeti.PuncturedSurface.mk_mem_orientationPreservingMappingClasses_iff_carrier`: a
+  marked mapping class is orientation preserving exactly when a representative preserves the
+  orientation of the interior of $`\Sigma`, or equivalently that of the punctured surface itself.
+* {forward}`TauCeti.PuncturedSurface.hasConnectedPunctureBasis`: the punctures have connected
+  punctured neighbourhoods, so marked homeomorphisms correspond to homeomorphisms of the punctured
+  surface.
 -/
 
 public section
@@ -134,7 +140,7 @@ theorem hasConnectedPunctureBasis : HasConnectedPunctureBasis (S.punctures : Set
     (by rw [← Module.finrank_eq_rank]; norm_num) S.punctures_subset_interior
 
 /-- Restrict a homeomorphism preserving the punctures to the punctured surface: the restriction
-`restrictComplHomeomorph` to the complement of the punctures, which is the carrier. -/
+{name}`restrictComplHomeomorph` to the complement of the punctures, which is the carrier. -/
 def restrictCarrier :
     homeomorphPreservingSet (S.punctures : Set X) →* (S.carrier ≃ₜ S.carrier) :=
   restrictComplHomeomorph (S.punctures : Set X)

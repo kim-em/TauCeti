@@ -7,33 +7,36 @@ module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Algebra.QuadraticDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real square-integrable functions: affine combinations and second-moment comparisons
 
-For real functions `f` and `g` in `L²(μ)`, the second moment of `f + t g` is a quadratic
-polynomial in `t`. If `t = 0` minimises it, then `f` and `g` are orthogonal: this is the
+For real functions $`f` and $`g` in $`L^2(\mu)`, the second moment of $`f + t g` is a quadratic
+polynomial in $`t`. If $`t = 0` minimises it, then $`f` and $`g` are orthogonal: this is the
 variational form of the normal equations of a least-squares problem. Comparing these quadratics
 under two measures gives Cleveland's inequality and ratio bounds, used for prediction under a
 misspecified second-order structure. Finite affine combinations and their residuals remain in
-`L²` under a finite measure; the closure lemmas here supply such lines in applications.
+$`L^2` under a finite measure; the closure lemmas here supply such lines in applications.
 
 ## Main results
 
-* `MeasureTheory.MemLp.integral_add_const_mul_sq`:
-  `∫ (f + t g)² = ∫ f² + 2 t ∫ f g + t² ∫ g²`.
-* `MeasureTheory.MemLp.integral_mul_eq_zero_of_forall_integral_sq_le`: if
-  `∫ f² ≤ ∫ (f + t g)²` for every `t`, then `∫ f g = 0`.
-* `MeasureTheory.MemLp.four_mul_mul_mul_integral_sq_le`: Cleveland's inequality for two
+* {forward}`MeasureTheory.MemLp.integral_add_const_mul_sq`:
+  $`\int (f + t g)^2 = \int f^2 + 2 t \int f g + t^2 \int g^2`.
+* {forward}`MeasureTheory.MemLp.integral_mul_eq_zero_of_forall_integral_sq_le`: if
+  $`\int f^2 \le \int (f + t g)^2` for every $`t`, then $`\int f g = 0`.
+* {forward}`MeasureTheory.MemLp.four_mul_mul_mul_integral_sq_le`: Cleveland's inequality for two
   comparable second moments.
-* `MeasureTheory.MemLp.integral_add_sq_div_bounds`: Pythagoras and the corresponding ratio
-  bounds, assuming `0 < a` and `0 < ∫ ω, e ω ^ 2 ∂P₀`.
-* `TauCeti.memLp_const_add_sum_mul`, `TauCeti.memLp_sub_sub_sum_mul`: square integrability
-  of finite affine combinations and their residuals under a finite measure.
+* {forward}`MeasureTheory.MemLp.integral_add_sq_div_bounds`: Pythagoras and the corresponding ratio
+  bounds, assuming $`0 < a` and $`0 < \int e(\omega)^2 \, dP_0(\omega)`.
+* {forward}`TauCeti.memLp_const_add_sum_mul`, {forward}`TauCeti.memLp_sub_sub_sum_mul`: square
+  integrability of finite affine combinations and their residuals under a finite measure.
 
-The expansion and comparison bounds are adapted from `MSSS/Geostatistics/Equivalence.lean`
-in B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), following Stein, *Interpolation of Spatial Data*,
+The expansion and comparison bounds are adapted from MSSS/Geostatistics/Equivalence.lean
+in B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), following Stein, _Interpolation of Spatial Data_,
 §3.2, Theorem 1, pp. 60–61.
 -/
 
@@ -43,8 +46,8 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {f g : α → ℝ}
 
-/-- The second moment of `f + t g`, for real `f` and `g` in `L²`, is the quadratic polynomial
-`∫ f² + 2 t ∫ f g + t² ∫ g²` in `t`. -/
+/-- The second moment of $`f + t g`, for real {lean}`f` and {lean}`g` in $`L^2`, is the quadratic
+polynomial $`\int f^2 + 2 t \int f g + t^2 \int g^2` in {lean}`t`. -/
 theorem MemLp.integral_add_const_mul_sq (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (t : ℝ) :
     ∫ x, (f x + t * g x) ^ 2 ∂μ =
       ∫ x, f x ^ 2 ∂μ + 2 * t * ∫ x, f x * g x ∂μ + t ^ 2 * ∫ x, g x ^ 2 ∂μ := by
@@ -58,8 +61,8 @@ theorem MemLp.integral_add_const_mul_sq (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) 
           integral_add hf.integrable_sq (hfg.const_mul (2 * t)), integral_const_mul,
           integral_const_mul]
 
-/-- If `t = 0` minimises the second moment of `f + t g`, for real `f` and `g` in `L²`, then
-`f` and `g` are orthogonal. -/
+/-- If $`t = 0` minimises the second moment of $`f + t g`, for real {lean}`f` and {lean}`g` in
+$`L^2`, then {lean}`f` and {lean}`g` are orthogonal. -/
 theorem MemLp.integral_mul_eq_zero_of_forall_integral_sq_le (hf : MemLp f 2 μ)
     (hg : MemLp g 2 μ) (h : ∀ t : ℝ, ∫ x, f x ^ 2 ∂μ ≤ ∫ x, (f x + t * g x) ^ 2 ∂μ) :
     ∫ x, f x * g x ∂μ = 0 := by
@@ -74,10 +77,10 @@ theorem MemLp.integral_mul_eq_zero_of_forall_integral_sq_le (hf : MemLp f 2 μ)
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P₀ P₁ : Measure Ω}
 
-/-- **Cleveland's inequality.** Let `e` and `d` be square integrable under `P₀` and `P₁`, with
-`e ⊥ d` under `P₀` and `e + d ⊥ d` under `P₁`. If the second moments under `P₁` of the functions
-`e + t d` lie between `a` and `b` times those under `P₀`, then
-`4 a b E₀ d² ≤ (b − a)² E₀ e²`. -/
+/-- *Cleveland's inequality.* Let {lean}`e` and {lean}`d` be square integrable under {lean}`P₀` and
+{lean}`P₁`, with $`e \bot d` under {lean}`P₀` and $`e + d \bot d` under {lean}`P₁`. If the second
+moments under {lean}`P₁` of the functions $`e + t d` lie between {lean}`a` and {lean}`b` times those
+under {lean}`P₀`, then $`4 a b E_0 d^2 \le (b - a)^2 E_0 e^2`. -/
 theorem MemLp.four_mul_mul_mul_integral_sq_le {e d : Ω → ℝ} (he₀ : MemLp e 2 P₀)
     (he₁ : MemLp e 2 P₁)
     (hd₀ : MemLp d 2 P₀) (hd₁ : MemLp d 2 P₁) (hor₀ : ∫ ω, e ω * d ω ∂P₀ = 0)
@@ -102,12 +105,12 @@ theorem MemLp.four_mul_mul_mul_integral_sq_le {e d : Ω → ℝ} (he₀ : MemLp 
       at ht
     constructor <;> linarith [ht.1, ht.2]
 
-/-- **Pythagoras, Cleveland's bound and the presumed-error bounds**, for functions `e` and `d`
-square integrable under `P₀` and `P₁` with `e ⊥ d` under `P₀` and `e + d ⊥ d` under `P₁`. If the
-second moments under `P₁` of the functions `e + t d` lie between `a` and `b` times those under
-`P₀`, with `a > 0`, and `E₀ e² > 0`, then
-`1 ≤ E₀ (e + d)² / E₀ e² = 1 + E₀ d² / E₀ e² ≤ 1 + (b − a)² / (4ab)` and
-`a ≤ E₁ (e + d)² / E₀ (e + d)² ≤ b`. -/
+/-- *Pythagoras, Cleveland's bound and the presumed-error bounds*, for functions {lean}`e` and
+{lean}`d` square integrable under {lean}`P₀` and {lean}`P₁` with $`e \bot d` under {lean}`P₀` and
+$`e + d \bot d` under {lean}`P₁`. If the second moments under {lean}`P₁` of the functions $`e + t d`
+lie between {lean}`a` and {lean}`b` times those under {lean}`P₀`, with $`a > 0`, and $`E_0 e^2 > 0`,
+then $`1 \le E_0 (e + d)^2 / E_0 e^2 = 1 + E_0 d^2 / E_0 e^2 \le 1 + (b - a)^2 / (4ab)` and
+$`a \le E_1 (e + d)^2 / E_0 (e + d)^2 \le b`. -/
 theorem MemLp.integral_add_sq_div_bounds {e d : Ω → ℝ} (he₀ : MemLp e 2 P₀) (he₁ : MemLp e 2 P₁)
     (hd₀ : MemLp d 2 P₀) (hd₁ : MemLp d 2 P₁) (hor₀ : ∫ ω, e ω * d ω ∂P₀ = 0)
     (hor₁ : ∫ ω, (e ω + d ω) * d ω ∂P₁ = 0) {a b : ℝ} (ha : 0 < a)
@@ -156,8 +159,8 @@ theorem memLp_const_add_sum_mul {Y : ι → Ω → ℝ} (hY : ∀ i, MemLp (Y i)
     (c : ℝ) (w : ι → ℝ) : MemLp (fun ω ↦ c + ∑ i, w i * Y i ω) 2 P :=
   (memLp_const c).add (memLp_finsetSum Finset.univ fun i _ ↦ (hY i).const_mul (w i))
 
-/-- The residual `ψ − c − ∑ wᵢ Yᵢ` of square-integrable real functions is square integrable
-under a finite measure. -/
+/-- The residual $`\psi - c - \sum_i w_i Y_i` of square-integrable real functions is square
+integrable under a finite measure. -/
 theorem memLp_sub_sub_sum_mul {Y : ι → Ω → ℝ} (hY : ∀ i, MemLp (Y i) 2 P) {ψ : Ω → ℝ}
     (hψ : MemLp ψ 2 P) (c : ℝ) (w : ι → ℝ) :
     MemLp (fun ω ↦ ψ ω - c - ∑ i, w i * Y i ω) 2 P := by

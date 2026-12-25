@@ -8,13 +8,15 @@ module
 public import TauCeti.Data.EReal.Quantale
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 
+set_option doc.verso true
+
 /-!
 # Measurability of extended real additive residuation
 
-The residual `AddQuantale.rightAddResiduation a c`, the largest `b` satisfying `a + b ≤ c`,
-is Borel measurable in both arguments. Consequently Borel extended costs and potentials give
-Borel residual integrands, even at infinite values. Infimal transforms of these integrands
-can then use analytic projections to obtain completion measurability.
+The residual {name}`AddQuantale.rightAddResiduation` of $`a` and $`c`, the largest $`b` satisfying
+$`a + b \le c`, is Borel measurable in both arguments. Consequently Borel extended costs and
+potentials give Borel residual integrands, even at infinite values. Infimal transforms of these
+integrands can then use analytic projections to obtain completion measurability.
 -/
 
 public section

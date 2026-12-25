@@ -15,66 +15,70 @@ import TauCeti.MeasureTheory.Function.Coarea.Measurability
 import TauCeti.MeasureTheory.Function.LusinN.MeasurableImage
 import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarea formula for maps with surjective derivative
 
-Let `E` and `F` be finite-dimensional real inner product spaces of dimensions `n` and `m`, and let
-`f : E → F` be differentiable at every point of a Lebesgue-measurable set `s`, with surjective
-derivative. This file proves the **coarea formula**
+Let $`E` and $`F` be finite-dimensional real inner product spaces of dimensions $`n` and $`m`, and
+let $`f : E \to F` be differentiable at every point of a Lebesgue-measurable set $`s`, with
+surjective derivative. This file proves the *coarea formula*
 
-`∫⁻ y, μHE[n - m] (s ∩ f ⁻¹' {y}) = ∫⁻ x in s, J f x`,
+$`\int^- y, \mu_{H}^{E}[n - m](s \cap f^{-1}\{y\}) = \int^-_{x \in s} J f(x)`,
 
-where `J f x = (fderiv ℝ f x)†.normDet` is the coarea Jacobian, the norm determinant
-(`LinearMap.normDet`) of the adjoint of the derivative, and the fibres carry the normalized
-Hausdorff measure `μHE[n - m]` of `E`. For a Lipschitz map this is the coarea formula on the set
-of points where the derivative exists and has full rank; for a submersion it holds on every
-measurable set.
+where $`J(f, x) = \operatorname{normDet}((\operatorname{fderiv}(\mathbb{R}, f, x))^\dagger)` is the
+coarea Jacobian, the norm determinant ({name}`LinearMap.normDet`) of the adjoint of the derivative,
+and the fibres carry the normalized Hausdorff measure $`\mu\mathrm{HE}[n - m]` of $`E`. For a
+Lipschitz map this is the coarea formula on the set of points where the derivative exists and has
+full rank; for a submersion it holds on every measurable set.
 
 ## The argument
 
-Suppose that `f` is approximated on `s` by a linear map `L` up to `δ`, in the sense of
-`ApproximatesLinearOn`, and that `M` is a continuous linear right inverse of `L`. The map
-`h x = x + M (f x - L x)` satisfies `L ∘ h = f`, and it is approximated on `s` by the identity up to
-`c = δ ‖M‖` (`TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic`). When `c < 1`, it distorts
-distances on `s` by factors between `1 - c` and `1 + c`, and it maps each fibre `s ∩ f ⁻¹' {y}`
-onto the fibre `h '' s ∩ L ⁻¹' {y}` of the linear map `L`. The linear coarea formula
-`LinearMap.lintegral_euclideanHausdorffMeasure_inter_preimage_singleton` for `h '' s` then gives the
-coarea formula for `f` on `s` up to factors close to `1`
-(`ApproximatesLinearOn.lintegral_euclideanHausdorffMeasure_inter_preimage_le`,
-`ApproximatesLinearOn.ofReal_normDet_adjoint_mul_volume_le`).
+Suppose that $`f` is approximated on $`s` by a linear map $`L` up to $`\delta`, in the sense of
+{name}`ApproximatesLinearOn`, and that $`M` is a continuous linear right inverse of $`L`. The map
+$`h(x) = x + M(f(x) - L(x))` satisfies $`L \circ h = f`, and it is approximated on $`s` by the
+identity up to $`c = \delta \|M\|` ({module}`TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic`).
+When $`c < 1`, it distorts distances on $`s` by factors between $`1 - c` and $`1 + c`, and it maps
+each fibre {forward_lean}`s ∩ f ⁻¹' {y}` onto the fibre {forward_lean}`h '' s ∩ L ⁻¹' {y}` of the
+linear map $`L`. The linear coarea formula
+{name}`LinearMap.lintegral_euclideanHausdorffMeasure_inter_preimage_singleton` for $`h '' s` then
+gives the coarea formula for $`f` on $`s` up to factors close to $`1`
+({forward}`ApproximatesLinearOn.lintegral_euclideanHausdorffMeasure_inter_preimage_le`,
+{forward}`ApproximatesLinearOn.ofReal_normDet_adjoint_mul_volume_le`).
 
-To globalize, fix `τ > 1`. Splitting `s` into the level sets `τ ^ j ≤ J f x < τ ^ (j + 1)`,
-`j ∈ ℤ`, and then by Mathlib's partition
-`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt` gives countably many disjoint
-measurable pieces on which both sides of the formula agree up to the factor `τ²`. The fibre
+To globalize, fix $`\tau > 1`. Splitting $`s` into the level sets
+$`\tau^j \le J f x < \tau^{j + 1}`, $`j \in \mathbb{Z}`, and then by Mathlib's partition
+{name}`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt` gives countably many disjoint
+measurable pieces on which both sides of the formula agree up to the factor $`\tau^2`. The fibre
 measures of the pieces are measurable functions of the fibre up to null sets
-(`LocallyLipschitzOn.aemeasurable_euclideanHausdorffMeasure_inter_preimage`), so the estimates add
-up, and `τ → 1` gives the formula for measurable `s`. A Lebesgue-null set has null fibres for
-almost every `y` by Eilenberg's inequality, which extends the formula to Lebesgue-measurable `s`.
-The structure follows the proof of the area formula in
-`TauCeti.MeasureTheory.Function.AreaFormula.Basic`.
+({name}`LocallyLipschitzOn.aemeasurable_euclideanHausdorffMeasure_inter_preimage`), so the estimates
+add up, and $`\tau \to 1` gives the formula for measurable $`s`. A Lebesgue-null set has null fibres
+for almost every $`y` by Eilenberg's inequality, which extends the formula to Lebesgue-measurable
+$`s`. The structure follows the proof of the area formula in
+{module -checked}`TauCeti.MeasureTheory.Function.AreaFormula.Basic`.
 
 ## Main declarations
 
-* `ApproximatesLinearOn.lintegral_euclideanHausdorffMeasure_inter_preimage_le`,
-  `ApproximatesLinearOn.ofReal_normDet_adjoint_mul_volume_le`: the coarea formula up to a
+* {forward}`ApproximatesLinearOn.lintegral_euclideanHausdorffMeasure_inter_preimage_le`,
+  {forward}`ApproximatesLinearOn.ofReal_normDet_adjoint_mul_volume_le`: the coarea formula up to a
   controlled factor for a map approximated by a linear map with a right inverse.
-* `TauCeti.measurable_normDet_adjoint_fderiv`,
-  `TauCeti.measurable_ofReal_normDet_adjoint_fderiv`,
-  `TauCeti.measurableSet_setOf_differentiableAt_normDet_adjoint_ne_zero`,
-  `TauCeti.measurableSet_setOf_differentiableAt_surjective_fderiv`: measurability of the coarea
-  Jacobian and Borel measurability of the regular coarea locus.
-* `lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv`:
+* {forward}`TauCeti.measurable_normDet_adjoint_fderiv`,
+  {forward}`TauCeti.measurable_ofReal_normDet_adjoint_fderiv`,
+  {forward}`TauCeti.measurableSet_setOf_differentiableAt_normDet_adjoint_ne_zero`,
+  {forward}`TauCeti.measurableSet_setOf_differentiableAt_surjective_fderiv`: measurability of the
+  coarea Jacobian and Borel measurability of the regular coarea locus.
+* {forward (full := MeasureTheory.lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv)}`lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv`:
   the coarea formula for maps with surjective derivative.
-* `ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt`: almost every
-  fibre of a Lebesgue-null set is null for a map differentiable on it.
+* {forward (full := MeasureTheory.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt)}`ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt`:
+  almost every fibre of a Lebesgue-null set is null for a map differentiable on it.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4 (the coarea formula).
-* H. Federer, *Geometric Measure Theory*, §3.2 (the area and coarea formulas).
+* H. Federer, _Geometric Measure Theory_, §3.2 (the area and coarea formulas).
 -/
 
 public section
@@ -92,8 +96,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace E] [BorelSpace E]
   {f : E → F} {L : E →L[ℝ] F} {M : F →L[ℝ] E} {s : Set E} {δ : ℝ≥0}
 
-/-- If `δ ‖M‖ < 1`, then the map `x ↦ x + M (f x - L x)` shrinks the `d`-dimensional measure of
-subsets of `s` by at most the factor `(1 - δ ‖M‖)ᵈ`. -/
+/-- If $`\delta \|M\| < 1`, then the map {lean}`fun x ↦ x + M (f x - L x)` shrinks the
+{lean}`d`-dimensional measure of subsets of {lean}`s` by at most the factor $`(1 - \delta \|M\|)^d`.
+-/
 private theorem euclideanHausdorffMeasure_le_image_straighten
     (hf : ApproximatesLinearOn f L s δ) (hδ : δ * ‖M‖₊ < 1) {t : Set E} (ht : t ⊆ s) (d : ℕ) :
     μHE[d] t ≤ ((1 - δ * ‖M‖₊)⁻¹ ^ d : ℝ≥0) * μHE[d] ((fun x ↦ x + M (f x - L x)) '' t) := by
@@ -109,11 +114,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {s : Set E} {δ : ℝ≥0} [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **Upper coarea bound near a linear map.** If `f` is approximated on `s` up to `δ` by a linear
-map `L` with a right inverse `M`, and `δ ‖M‖ < 1`, then the integral of the
-`(n - m)`-dimensional measures of the fibres of `f` on `s` is at most
-`((1 - δ ‖M‖)⁻¹)^(n - m) (1 + δ ‖M‖)ⁿ J L vol s`, where `n = dim E`, `m = dim F` and `J L` is
-the norm determinant of the adjoint of `L`. No measurability of `s` is needed. -/
+/-- *Upper coarea bound near a linear map.* If {lean}`f` is approximated on {lean}`s` up to
+{lean}`δ` by a linear map {lean}`L` with a right inverse {lean}`M`, and $`\delta \|M\| < 1`, then
+the integral of the $`(n - m)`-dimensional measures of the fibres of {lean}`f` on {lean}`s` is at
+most $`((1 - \delta \|M\|)^{-1})^{n - m} (1 + \delta \|M\|)^n J L \operatorname{vol} s`, where
+$`n = \dim E`, $`m = \dim F` and $`J L` is the norm determinant of the adjoint of {lean}`L`. No
+measurability of {lean}`s` is needed. -/
 theorem lintegral_euclideanHausdorffMeasure_inter_preimage_le
     (hf : ApproximatesLinearOn f L s δ) (hM : RightInverse M L) (hδ : δ * ‖M‖₊ < 1) :
     ∫⁻ y, μHE[finrank ℝ E - finrank ℝ F] (s ∩ f ⁻¹' {y}) ≤
@@ -143,11 +149,12 @@ theorem lintegral_euclideanHausdorffMeasure_inter_preimage_le
           (((1 + δ * ‖M‖₊) ^ finrank ℝ E : ℝ≥0) * volume s)) := by gcongr
     _ = _ := by rw [ENNReal.coe_mul]; ring
 
-/-- **Lower coarea bound near a linear map.** If `f` is approximated on a Lebesgue-measurable set
-`s` up to `δ` by a linear map `L` with a right inverse `M`, and `δ ‖M‖ < 1`, then `J L vol s` is
-at most `((1 - δ ‖M‖)⁻¹)ⁿ (1 + δ ‖M‖)^(n - m)` times the integral of the `(n - m)`-dimensional
-measures of the fibres of `f` on `s`, where `n = dim E`, `m = dim F` and `J L` is the norm
-determinant of the adjoint of `L`. -/
+/-- *Lower coarea bound near a linear map.* If {lean}`f` is approximated on a Lebesgue-measurable
+set {lean}`s` up to {lean}`δ` by a linear map {lean}`L` with a right inverse {lean}`M`, and
+$`\delta \|M\| < 1`, then $`J L \operatorname{vol} s` is at most
+$`((1 - \delta \|M\|)^{-1})^n (1 + \delta \|M\|)^{n - m}` times the integral of the
+$`(n - m)`-dimensional measures of the fibres of {lean}`f` on {lean}`s`, where $`n = \dim E`,
+$`m = \dim F` and $`J L` is the norm determinant of the adjoint of {lean}`L`. -/
 theorem ofReal_normDet_adjoint_mul_volume_le
     (hf : ApproximatesLinearOn f L s δ) (hM : RightInverse M L) (hδ : δ * ‖M‖₊ < 1)
     (hs : NullMeasurableSet s) :
@@ -185,8 +192,8 @@ end ApproximatesLinearOn
 
 namespace TauCeti
 
-/-- The coarea Jacobian `x ↦ (fderiv ℝ f x)†.normDet` of a map between finite-dimensional real
-inner product spaces is measurable. -/
+/-- The coarea Jacobian {lean}`fun x ↦ (fderiv ℝ f x).adjoint.normDet` of a map between
+finite-dimensional real inner product spaces is measurable. -/
 @[fun_prop]
 theorem measurable_normDet_adjoint_fderiv {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
@@ -194,8 +201,9 @@ theorem measurable_normDet_adjoint_fderiv {E F : Type*} [NormedAddCommGroup E]
     Measurable fun x ↦ (fderiv ℝ f x).adjoint.normDet :=
   ContinuousLinearMap.continuous_normDet_adjoint.measurable.comp (measurable_fderiv ℝ f)
 
-/-- The `ℝ≥0∞`-valued coarea Jacobian `x ↦ ENNReal.ofReal (fderiv ℝ f x)†.normDet` of a map between
-finite-dimensional real inner product spaces is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued coarea Jacobian
+{lean}`fun x ↦ ENNReal.ofReal (fderiv ℝ f x).adjoint.normDet` of a map between finite-dimensional
+real inner product spaces is measurable. -/
 @[fun_prop]
 theorem measurable_ofReal_normDet_adjoint_fderiv {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
@@ -212,7 +220,7 @@ theorem measurableSet_setOf_differentiableAt_normDet_adjoint_ne_zero {E F : Type
   (measurableSet_of_differentiableAt ℝ f).inter
     (measurableSet_eq_fun (measurable_normDet_adjoint_fderiv f) measurable_const).compl
 
-/-- The regular coarea locus, where `f` is differentiable with surjective derivative, is Borel
+/-- The regular coarea locus, where {lean}`f` is differentiable with surjective derivative, is Borel
 measurable. -/
 theorem measurableSet_setOf_differentiableAt_surjective_fderiv {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
@@ -234,10 +242,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {s : Set E} {δ : ℝ≥0} [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
 
-/-- The coarea formula on one piece, up to factors: if `f` is approximated on `Q` by a linear map
-`L` with a right inverse `M`, with a precision for which the factors of the two linear coarea
-bounds are at most `τ`, and `j` agrees with `J L` on `Q` up to the factor `σ`, then the integral of
-the fibre measures of `Q` and `∫⁻ x in Q, j x` agree up to the factor `τ σ`. -/
+/-- The coarea formula on one piece, up to factors: if {lean}`f` is approximated on {lean}`Q` by a
+linear map {lean}`L` with a right inverse {lean}`M`, with a precision for which the factors of the
+two linear coarea bounds are at most {lean}`τ`, and {lean}`j` agrees with $`J L` on {lean}`Q` up to
+the factor {lean}`σ`, then the integral of the fibre measures of {lean}`Q` and
+{lean}`∫⁻ x in Q, j x` agree up to the factor $`\tau \sigma`. -/
 private theorem lintegral_le_and_setLIntegral_le {Q : Set E} (hQ : MeasurableSet Q)
     {j : E → ℝ≥0∞} {τ σ : ℝ≥0} (hf : ApproximatesLinearOn f L Q δ) (hM : RightInverse M L)
     (hδ : δ * ‖M‖₊ < 1)
@@ -267,10 +276,11 @@ private theorem lintegral_le_and_setLIntegral_le {Q : Set E} (hQ : MeasurableSet
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F]
   [BorelSpace F] in
-/-- For `1 < τ`, every continuous linear map `A` has a precision `δ > 0` and a map `M` such that,
-if `A` is surjective, `M` is a right inverse of `A`, `δ ‖M‖ < 1`, and the two distortion factors
-`(1 - δ ‖M‖)⁻¹ ^ a * (1 + δ ‖M‖) ^ b`, for `(a, b) = (m - k, m)` and `(m, m - k)`, where `m = dim E`
-and `k = dim F`, are at most `τ`. -/
+/-- For $`1 < \tau`, every continuous linear map {lean}`A` has a precision $`\delta > 0` and a map
+$`M` such that, if {lean}`A` is surjective, $`M` is a right inverse of {lean}`A`,
+$`\delta \|M\| < 1`, and the two distortion factors
+$`(1 - \delta \|M\|)^{-1})^a (1 + \delta \|M\|)^b`, for $`(a, b) = (m - k, m)` and $`(m, m - k)`,
+where $`m = \dim E` and $`k = \dim F`, are at most {lean}`τ`. -/
 private theorem exists_rightInverse_and_precision {τ : ℝ≥0} (hτ : 1 < τ) (A : E →L[ℝ] F) :
     ∃ (M : F →L[ℝ] E) (δ : ℝ≥0), 0 < δ ∧ (Surjective A →
       RightInverse M A ∧ δ * ‖M‖₊ < 1 ∧
@@ -296,9 +306,9 @@ private theorem exists_rightInverse_and_precision {τ : ℝ≥0} (hτ : 1 < τ) 
       ⟨hR.rightInverse_rightInverse, h₃, h₁.le, h₂.le⟩⟩
   · exact ⟨0, 1, one_pos, fun h' ↦ (h h').elim⟩
 
-/-- A measurable set `s` on which `f` is differentiable with surjective derivative splits into
-countably many disjoint measurable pieces, on each of which `f` is Lipschitz and the coarea formula
-holds up to the factor `τ²`. -/
+/-- A measurable set {lean}`s` on which {lean}`f` is differentiable with surjective derivative
+splits into countably many disjoint measurable pieces, on each of which {lean}`f` is Lipschitz and
+the coarea formula holds up to the factor $`\tau^2`. -/
 private theorem exists_partition_le_and_le (hs : MeasurableSet s)
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
     {τ : ℝ≥0} (hτ : 1 < τ) :
@@ -357,8 +367,8 @@ private theorem exists_partition_le_and_le (hs : MeasurableSet s)
     exact ⟨ENNReal.ofReal_le_ofReal (by nlinarith [hAJ.2, hxJ.1]),
       ENNReal.ofReal_le_ofReal (by nlinarith [hAJ.1, hxJ.2])⟩
 
-/-- The coarea formula up to the factor `τ²`, for every `τ > 1`: sum the estimates on the pieces
-of `exists_partition_le_and_le`, whose fibres are disjoint and measurable. -/
+/-- The coarea formula up to the factor $`\tau^2`, for every $`\tau > 1`: sum the estimates on the
+pieces of {name}`exists_partition_le_and_le`, whose fibres are disjoint and measurable. -/
 private theorem lintegral_le_and_setLIntegral_le_of_one_lt (hs : MeasurableSet s)
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x))
     {τ : ℝ≥0} (hτ : 1 < τ) :
@@ -387,7 +397,7 @@ private theorem lintegral_le_and_setLIntegral_le_of_one_lt (hs : MeasurableSet s
   exact ⟨tsum_le_tsum fun p ↦ (hpiece p).1, tsum_le_tsum fun p ↦ (hpiece p).2⟩
 
 /-- The coarea formula for maps with surjective derivative on a measurable set: both
-inequalities hold up to the factor `τ²` for every `τ > 1`; let `τ → 1`. -/
+inequalities hold up to the factor $`\tau^2` for every $`\tau > 1`; let $`\tau \to 1`. -/
 private theorem lintegral_eq_setLIntegral_normDet_adjoint_fderiv (hs : MeasurableSet s)
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) :
     ∫⁻ y, μHE[finrank ℝ E - finrank ℝ F] (s ∩ f ⁻¹' {y}) =
@@ -405,9 +415,9 @@ private theorem lintegral_eq_setLIntegral_normDet_adjoint_fderiv (hs : Measurabl
     (hlim fun _ hτ ↦ (lintegral_le_and_setLIntegral_le_of_one_lt hs hd hsurj hτ).1)
     (hlim fun _ hτ ↦ (lintegral_le_and_setLIntegral_le_of_one_lt hs hd hsurj hτ).2)
 
-/-- If `f` has a derivative within a Lebesgue-null set `N` at each of its points, then almost
-every fibre `N ∩ f ⁻¹' {y}` is null for the `(dim E - dim F)`-dimensional Euclidean Hausdorff
-measure. -/
+/-- If {lean}`f` has a derivative within a Lebesgue-null set {lean}`N` at each of its points, then
+almost every fibre {forward_lean}`N ∩ f ⁻¹' {y}` is null for the $`(\dim E - \dim F)`-dimensional
+Euclidean Hausdorff measure. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt {N : Set E}
     {f' : E → E →L[ℝ] F} (hN : volume N = 0) (hd : ∀ x ∈ N, HasFDerivWithinAt f (f' x) N x) :
     ∀ᵐ y, μHE[finrank ℝ E - finrank ℝ F] (N ∩ f ⁻¹' {y}) = 0 := by
@@ -424,12 +434,12 @@ theorem ae_euclideanHausdorffMeasure_inter_preimage_eq_zero_of_hasFDerivWithinAt
   rw [← inter_eq_left.2 hcover, inter_iUnion, iUnion_inter]
   exact measure_iUnion_null hy
 
-/-- **The coarea formula** for maps with surjective derivative. Let `E` and `F` be
-finite-dimensional real inner product spaces and let `f : E → F` be differentiable at every point
-of a Lebesgue-measurable set `s`, with surjective derivative. Then integrating over `F` the
-`(dim E - dim F)`-dimensional Euclidean Hausdorff measures of the fibres `s ∩ f ⁻¹' {y}` gives the
-integral over `s` of the coarea Jacobian, the norm determinant of the adjoint of
-`fderiv ℝ f x`. -/
+/-- *The coarea formula* for maps with surjective derivative. Let {lean}`E` and {lean}`F` be
+finite-dimensional real inner product spaces and let $`f : E \to F` be differentiable at every point
+of a Lebesgue-measurable set {lean}`s`, with surjective derivative. Then integrating over {lean}`F`
+the $`(\dim E - \dim F)`-dimensional Euclidean Hausdorff measures of the fibres
+{forward_lean}`s ∩ f ⁻¹' {y}` gives the integral over {lean}`s` of the coarea Jacobian, the norm
+determinant of the adjoint of $`\operatorname{fderiv}(\mathbb{R}, f, x)`. -/
 theorem lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
     (hs : NullMeasurableSet s) (hd : ∀ x ∈ s, DifferentiableAt ℝ f x)
     (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) :

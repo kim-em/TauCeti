@@ -6,22 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere equality from matching second moments
 
 Two real functions with integrable second and mixed moments, all of which agree, are almost
-everywhere equal: the function `(g₂ - g₁)²` has integral `T - 2 T + T = 0`, hence vanishes almost
-everywhere (`TauCeti.ae_eq_of_integral_mul_eq_of_integral_sq_eq`). The same holds for two
-a.e.-measurable `ℝ≥0∞`-valued functions whose moments `∫⁻ u * u`, `∫⁻ u * v`, `∫⁻ v * v` all equal
-the same finite value (`TauCeti.ae_eq_of_lintegral_mul_eq`).
+everywhere equal: the function $`(g_2 - g_1)^2` has integral $`T - 2 T + T = 0`, hence vanishes
+almost everywhere ({forward}`TauCeti.ae_eq_of_integral_mul_eq_of_integral_sq_eq`). The same holds
+for two a.e.-measurable $`\mathbb{R}\ge0\infty`-valued functions whose moments
+$`\int^{-} u \cdot u`, $`\int^{-} u \cdot v`, $`\int^{-} v \cdot v` all equal the same finite value
+({forward}`TauCeti.ae_eq_of_lintegral_mul_eq`).
 
 For square-integrable real functions it also suffices that each second moment is at most that
-of their arithmetic mean (`TauCeti.ae_eq_of_integral_sq_le_integral_sq_midpoint`).
+of their arithmetic mean ({forward}`TauCeti.ae_eq_of_integral_sq_le_integral_sq_midpoint`).
 
-The polarisation lemma `TauCeti.ae_eq_of_integral_mul_eq_of_integral_sq_eq` is adapted from
-`cameronfreer/exchangeability` (`Probability/CondExp.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`).
+The polarisation lemma {forward}`TauCeti.ae_eq_of_integral_mul_eq_of_integral_sq_eq` is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+([Probability/CondExp.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/Probability/CondExp.lean),
+pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
 -/
 
 public section
@@ -33,11 +39,11 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- Two real functions with equal integrals of their squares (`∫ g₁² = ∫ g₂²`) and matching cross
-integral (`∫ g₂ g₁ = ∫ g₁²`) are a.e. equal: the `L²` distance polarises to
-`∫ (g₂ - g₁)² = ∫ g₂² - 2 ∫ g₂ g₁ + ∫ g₁² = 0`. The squares `g₁²`, `g₂²` are assumed
-integrable; the product `g₂ g₁` is then integrable or has integral `0`, which forces both squares
-to have integral `0`. -/
+/-- Two real functions with equal integrals of their squares ($`\int g_1^2 = \int g_2^2`) and
+matching cross integral ($`\int g_2 g_1 = \int g_1^2`) are a.e. equal: the $`L^2` distance polarises
+to $`\int (g_2 - g_1)^2 = \int g_2^2 - 2 \int g_2 g_1 + \int g_1^2 = 0`. The squares $`g_1^2`,
+$`g_2^2` are assumed integrable; the product $`g_2 g_1` is then integrable or has integral $`0`,
+which forces both squares to have integral $`0`. -/
 lemma ae_eq_of_integral_mul_eq_of_integral_sq_eq {g₁ g₂ : Ω → ℝ}
     (hg₁sq : Integrable (fun ω ↦ g₁ ω * g₁ ω) μ)
     (hg₂sq : Integrable (fun ω ↦ g₂ ω * g₂ ω) μ)
@@ -100,9 +106,9 @@ theorem ae_eq_of_integral_sq_le_integral_sq_midpoint {a b : Ω → ℝ}
   filter_upwards [(integral_eq_zero_iff_of_nonneg (fun ω ↦ sq_nonneg _) I3).1 h0] with ω hω
   exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hω)
 
-/-- Two almost everywhere measurable functions `u v : Ω → ℝ≥0∞` whose second moments `∫⁻ u * u`,
-`∫⁻ v * v` and mixed moment `∫⁻ u * v` all equal the same finite number `T` are almost everywhere
-equal. -/
+/-- Two almost everywhere measurable functions $`u v : \Omega \to \mathbb{R}\ge0\infty` whose second
+moments $`\int^{-} u \cdot u`, $`\int^{-} v \cdot v` and mixed moment $`\int^{-} u \cdot v` all
+equal the same finite number {lean}`T` are almost everywhere equal. -/
 theorem ae_eq_of_lintegral_mul_eq {u v : Ω → ℝ≥0∞} (hu : AEMeasurable u μ)
     (hv : AEMeasurable v μ) {T : ℝ≥0∞} (hT : T ≠ ∞)
     (huu : ∫⁻ ω, u ω * u ω ∂μ = T) (huv : ∫⁻ ω, u ω * v ω ∂μ = T)

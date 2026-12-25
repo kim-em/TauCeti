@@ -8,11 +8,14 @@ module
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Basic
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solid torus neighbourhoods of knots in the three-sphere
 
-A `C²` embedded circle in the unit three-sphere has a solid torus neighbourhood inside any
+A $`C^2` embedded circle in the unit three-sphere has a solid torus neighbourhood inside any
 prescribed neighbourhood of its image. Stereographic projection from a point omitted by the
 circle reduces the construction to the Euclidean tubular-neighbourhood theorem. The closed
 solid torus is transported back by inverse stereographic projection.
@@ -20,22 +23,22 @@ solid torus is transported back by inverse stereographic projection.
 Removing its open image gives a compact exterior with torus frontier. The neighbourhood carries
 an explicit framing; no preferred longitude is selected.
 
-Read in the ambient space at its core point (`TauCeti.SolidTorus.coreReading`), the neighbourhood
-is differentiable with injective derivative, valued in the tangent space of the sphere: the
-Euclidean neighbourhood is, and the inverse stereographic projection is smooth with injective
-derivative. This is the input for choosing the neighbourhood to preserve orientation.
+Read in the ambient space at its core point ({name}`TauCeti.SolidTorus.coreReading`), the
+neighbourhood is differentiable with injective derivative, valued in the tangent space of the
+sphere: the Euclidean neighbourhood is, and the inverse stereographic projection is smooth with
+injective derivative. This is the input for choosing the neighbourhood to preserve orientation.
 
 ## Main results
 
-* `TauCeti.exists_isSolidTorusNeighborhood_sphere_hasFDerivAt_coreReading`: a `C²` embedded circle
-  in `S³` has solid torus neighbourhoods, inside any neighbourhood of its image, with an injective
-  derivative at the core point.
-* `TauCeti.exists_isSolidTorusNeighborhood_sphere`: the same without the derivative.
+* {forward}`TauCeti.exists_isSolidTorusNeighborhood_sphere_hasFDerivAt_coreReading`: a $`C^2`
+  embedded circle in $`S^3` has solid torus neighbourhoods, inside any neighbourhood of its image,
+  with an injective derivative at the core point.
+* {forward}`TauCeti.exists_isSolidTorusNeighborhood_sphere`: the same without the derivative.
 
 ## References
 
-* D. Rolfsen, *Knots and Links* (1976), Sections 2E and 9F.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed. (2013), Theorem 6.24.
+* D. Rolfsen, _Knots and Links_ (1976), Sections 2E and 9F.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed. (2013), Theorem 6.24.
 -/
 
 public section
@@ -48,10 +51,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = 3 + 1)]
 
-/-- If the reading of `Ψ : D² × S¹ → ℝ³` at its core point (`TauCeti.SolidTorus.coreReading`) has
-an injective derivative at the origin, then so has the reading in `E` of its image under an inverse
-stereographic chart, and that derivative is valued in the tangent space of the sphere at the core
-point. -/
+/-- If the reading of $`\Psi : D^2 \times S^1 \to \mathbb{R}^3` at its core point
+({name}`TauCeti.SolidTorus.coreReading`) has an injective derivative at the origin, then so has the
+reading in {lean}`E` of its image under an inverse stereographic chart, and that derivative is
+valued in the tangent space of the sphere at the core point. -/
 private theorem exists_hasFDerivAt_coreReading_stereographic'_symm_comp (p : sphere (0 : E) 1)
     {Ψ : SolidTorus → EuclideanSpace ℝ (Fin 3)} {LΨ : ℂ × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)}
     (hLΨ : HasFDerivAt (SolidTorus.coreReading Ψ) LΨ 0) (hinj : Injective LΨ) :
@@ -71,12 +74,13 @@ private theorem exists_hasFDerivAt_coreReading_stereographic'_symm_comp (p : sph
   exact IsLocalExtr.inner_fderiv_eq_zero (ψ := G) (w := Ψ (0, 1))
     (isLocalExtr_const.congr (.of_forall fun y ↦ (norm_eq_of_mem_sphere _).symm)) (LΨ v)
 
-/-- **Solid torus neighbourhoods of knots in the three-sphere, with their derivative at the core.**
-Every `C²` embedded circle `f` in a unit three-sphere has a solid torus neighbourhood `Φ` inside
-any prescribed neighbourhood of its image, whose reading `(u, t) ↦ Φ (u, exp (t i))` at the core
-point `(0, 1)` (`TauCeti.SolidTorus.coreReading`), taken in the ambient space, is differentiable at
-the origin with injective derivative valued in the tangent space `(ℝ ∙ Φ (0, 1))ᗮ` of the
-sphere. -/
+/-- *Solid torus neighbourhoods of knots in the three-sphere, with their derivative at the core.*
+Every $`C^2` embedded circle {lean}`f` in a unit three-sphere has a solid torus neighbourhood
+$`\Phi` inside any prescribed neighbourhood of its image, whose reading
+$`(u, t) \mapsto \Phi(u, \exp(t i))` at the core point $`(0, 1)`
+({name}`TauCeti.SolidTorus.coreReading`), taken in the ambient space, is differentiable at the
+origin with injective derivative valued in the tangent space
+$`(\mathbb{R} \cdot \Phi(0, 1))^{\perp}` of the sphere. -/
 theorem exists_isSolidTorusNeighborhood_sphere_hasFDerivAt_coreReading
     {f : Circle → sphere (0 : E) 1} (hf : ContMDiff (𝓡 1) (𝓡 3) 2 f)
     (himm : ∀ z, Injective (mfderiv (𝓡 1) (𝓡 3) f z)) (hinj : Injective f)
@@ -126,7 +130,7 @@ theorem exists_isSolidTorusNeighborhood_sphere_hasFDerivAt_coreReading
   rw [hcΨ]
   exact horth v
 
-/-- Every `C²` embedded circle in a unit three-sphere has a solid torus neighbourhood inside
+/-- Every $`C^2` embedded circle in a unit three-sphere has a solid torus neighbourhood inside
 any prescribed neighbourhood of its image. -/
 theorem exists_isSolidTorusNeighborhood_sphere {f : Circle → sphere (0 : E) 1}
     (hf : ContMDiff (𝓡 1) (𝓡 3) 2 f)

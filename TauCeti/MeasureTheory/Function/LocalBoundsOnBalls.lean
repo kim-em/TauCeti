@@ -10,40 +10,43 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.SpecificLimits.Absorption
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local bounds in `Lᵖ` from local bounds in `L²`
+# Local bounds in $`L^p` from local bounds in $`L^2`
 
-Let `w ≥ 0` be square integrable on a ball `B(x₀, R)` in a proper metric space, and suppose
-that on every ball `B(y, s) ⊆ B(x₀, R)` the supremum of `w` on the half ball is controlled by its
-`L²` norm:
+Let $`w \ge 0` be square integrable on a ball $`B(x_0, R)` in a proper metric space, and suppose
+that on every ball $`B(y, s) \subseteq B(x_0, R)` the supremum of $`w` on the half ball is
+controlled by its $`L^2` norm:
 
-`w ≤ D s^e ‖w‖_{L²(B(y, s))}` almost everywhere on `B(y, s/2)`.
+$`w \le D s^e \|w\|_{L^2(B(y, s))}` almost everywhere on $`B(y, s/2)`.
 
-This file shows that the `L²` norm on the right can then be replaced by any `Lᵖ` norm with
-`0 < p ≤ 2`, at the cost of the exponent `e` becoming `2e/p`:
+This file shows that the $`L^2` norm on the right can then be replaced by any $`L^p` norm with
+$`0 < p \le 2`, at the cost of the exponent $`e` becoming $`2e/p`:
 
-`w ≤ C R^{2e/p} ‖w‖_{Lᵖ(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+$`w \le C R^{2e/p} \|w\|_{L^p(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
 This is how local boundedness of subsolutions, proved by De Giorgi's or Moser's iteration with
-the `L²` norm on the right, is upgraded to the small exponents that Moser's proof of the Harnack
+the $`L^2` norm on the right, is upgraded to the small exponents that Moser's proof of the Harnack
 inequality needs.
 
-Writing `F(r)` for the essential supremum of `w` on `B(x₀, r)`, the `L²` bound on concentric
-balls `r < ρ` and the interpolation `‖w‖²_{L²} ≤ F(ρ)^{2-p} ‖w‖ᵖ_{Lᵖ}` give
-`F(r) ≤ F(ρ)/2 + C (ρ - r)^{2e/p} ‖w‖_{Lᵖ}`, and the absorption lemma
-`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add` removes the term `F(ρ)/2`.
+Writing $`F(r)` for the essential supremum of $`w` on $`B(x_0, r)`, the $`L^2` bound on concentric
+balls $`r < \rho` and the interpolation $`\|w\|_{L^2}^2 \le F(\rho)^{2-p} \|w\|_{L^p}^p` give
+$`F(r) \le F(\rho)/2 + C (\rho - r)^{2e/p} \|w\|_{L^p}`, and the absorption lemma
+{name}`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add` removes the term $`F(\rho)/2`.
 
 ## Main declarations
 
-* `TauCeti.exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball`: local `L²` bounds for
-  the supremum on half balls imply the same bounds with any `Lᵖ` norm, `0 < p ≤ 2`.
+* {forward}`TauCeti.exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball`: local $`L^2` bounds
+  for the supremum on half balls imply the same bounds with any $`L^p` norm, $`0 < p \le 2`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   the proof of Theorem 8.17.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 -/
 
 public section
@@ -58,10 +61,11 @@ namespace TauCeti
 variable {X : Type*} [PseudoMetricSpace X] [ProperSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] {mu : Measure X}
 
-/-- **From half balls to concentric balls.** Suppose that on every ball `B(y, s) ⊆ B(x₀, R)`,
-`w ≤ D s^e ‖w‖_{L²(B(y, s))}` almost everywhere on `B(y, s/2)`. Then for `r < ρ ≤ R`,
-`w ≤ D (ρ - r)^e ‖w‖_{L²(B(x₀, ρ))}` almost everywhere on `B(x₀, r)`: the ball `B(x₀, r)` is
-covered by the half balls `B(y, (ρ - r)/2)` with `y ∈ B(x₀, r)`. -/
+/-- *From half balls to concentric balls.* Suppose that on every ball
+$`B(y, s) \subseteq B(x_0, R)`, $`w \le D s^e \|w\|_{L^2(B(y, s))}` almost everywhere on
+$`B(y, s/2)`. Then for $`r < \rho \le R`, $`w \le D (\rho - r)^e \|w\|_{L^2(B(x_0, \rho))}` almost
+everywhere on $`B(x_0, r)`: the ball $`B(x_0, r)` is covered by the half balls $`B(y, (\rho - r)/2)`
+with $`y \in B(x_0, r)`. -/
 private theorem ae_le_mul_sub_rpow_mul_sqrt_setIntegral {w : X → ℝ}
     {x₀ : X} {R D e : ℝ} (hD : 0 ≤ D)
     (hint : IntegrableOn (fun x => w x ^ 2) (Metric.ball x₀ R) mu)
@@ -88,9 +92,10 @@ private theorem ae_le_mul_sub_rpow_mul_sqrt_setIntegral {w : X → ℝ}
     (hint.mono_set (Metric.ball_subset_ball hρR)) (Eventually.of_forall fun x => sq_nonneg (w x))
     hsub.eventuallySubset)) (mul_nonneg hD (Real.rpow_nonneg (sub_pos.2 hrρ).le e))
 
-/-- In the setting of `ae_le_mul_sub_rpow_mul_sqrt_setIntegral`, for `w ≥ 0` and `r < ρ ≤ R`,
-the essential supremum of `w` on `B(x₀, r)` is a real number at most
-`D (ρ - r)^e ‖w‖_{L²(B(x₀, ρ))}`, and it bounds `w` almost everywhere on `B(x₀, r)`. -/
+/-- In the setting of {name}`ae_le_mul_sub_rpow_mul_sqrt_setIntegral`, for $`w \ge 0` and
+$`r < \rho \le R`, the essential supremum of {lean}`w` on $`B(x_0, r)` is a real number at most
+$`D (\rho - r)^e \|w\|_{L^2(B(x_0, \rho))}`, and it bounds {lean}`w` almost everywhere on
+$`B(x_0, r)`. -/
 private theorem toReal_eLpNormEssSup_le_and_ae_le {w : X → ℝ}
     {x₀ : X} {R D e : ℝ} (hD : 0 ≤ D) (hw0 : ∀ x, 0 ≤ w x)
     (hint : IntegrableOn (fun x => w x ^ 2) (Metric.ball x₀ R) mu)
@@ -113,12 +118,12 @@ private theorem toReal_eLpNormEssSup_le_and_ae_le {w : X → ℝ}
   calc w x = ‖w x‖ₑ.toReal := by rw [toReal_eNorm, Real.norm_of_nonneg (hw0 x)]
     _ ≤ _ := ENNReal.toReal_mono (ne_top_of_le_ne_top ENNReal.ofReal_ne_top h1) hx
 
-/-- **The absorption step.** In the setting of `ae_le_mul_sub_rpow_mul_sqrt_setIntegral`, let
-`F r` be the essential supremum of `w ≥ 0` on `B(x₀, r)` and `J = ∫_{B(x₀, R)} wᵖ` with
-`0 < p ≤ 2`. Interpolating `‖w‖²_{L²} ≤ F^{2-p} J` and splitting the product with the weighted
-arithmetic-geometric mean inequality gives, for `r < ρ < R`,
+/-- *The absorption step.* In the setting of {name}`ae_le_mul_sub_rpow_mul_sqrt_setIntegral`, let
+$`F(r)` be the essential supremum of $`w \ge 0` on $`B(x_0, r)` and $`J = \int_{B(x_0, R)} w^p` with
+$`0 < p \le 2`. Interpolating $`\|w\|_{L^2}^2 \le F^{2-p} J` and splitting the product with the
+weighted arithmetic-geometric mean inequality gives, for $`r < \rho < R`,
 
-`F r ≤ F ρ / 2 + (2^{1-p/2} D √J)^{2/p} (ρ - r)^{2e/p}`. -/
+$`F r \le F \rho / 2 + (2^{1-p/2} D \sqrt{J})^{2/p} (\rho - r)^{2e/p}`. -/
 private theorem toReal_eLpNormEssSup_le_half_add {w : X → ℝ}
     {x₀ : X} {R D e p : ℝ} (hD : 0 ≤ D) (hp : 0 < p) (hp2 : p ≤ 2)
     (hw0 : ∀ x, 0 ≤ w x) (hint : IntegrableOn (fun x => w x ^ 2) (Metric.ball x₀ R) mu)
@@ -176,9 +181,9 @@ private theorem toReal_eLpNormEssSup_le_half_add {w : X → ℝ}
   nlinarith
 
 omit [OpensMeasurableSpace X] in
-/-- **A positive power of the radius forces vanishing.** If `w ≥ 0` is `L²` on `B(x₀, R)` and
-`w ≤ D s^e ‖w‖_{L²(B(y, s))}` a.e. on `B(y, s/2)` for all `B(y, s) ⊆ B(x₀, R)`, `0 < e`, then
-`w = 0` a.e. on `B(x₀, R/2)`. -/
+/-- *A positive power of the radius forces vanishing.* If $`w \ge 0` is $`L^2` on $`B(x_0, R)` and
+$`w \le D s^e \|w\|_{L^2(B(y, s))}` a.e. on $`B(y, s/2)` for all $`B(y, s) \subseteq B(x_0, R)`,
+$`0 < e`, then $`w = 0` a.e. on $`B(x_0, R/2)`. -/
 private theorem ae_eq_zero_of_forall_ball_le_mul_rpow {e : ℝ} (he : 0 < e) (D : ℝ)
     {w : X → ℝ} {x₀ : X} {R : ℝ}
     (hw0 : ∀ x, 0 ≤ w x) (hint : IntegrableOn (fun x => w x ^ 2) (Metric.ball x₀ R) mu)
@@ -224,17 +229,17 @@ section L2ToLp
 
 variable [IsFiniteMeasureOnCompacts mu]
 
-/-- **`Lᵖ` local bounds from `L²` local bounds.** Fix `e`, `D` and `0 < p ≤ 2`. There is
-`C > 0`, depending only on these, such that the following holds. Let `w ≥ 0` be square
-integrable on `B(x₀, R)` and suppose that on every ball `B(y, s) ⊆ B(x₀, R)`,
+/-- *$`L^p` local bounds from $`L^2` local bounds.* Fix {lean}`e`, {lean}`D` and $`0 < p \le 2`.
+There is $`C > 0`, depending only on these, such that the following holds. Let $`w \ge 0` be square
+integrable on $`B(x_0, R)` and suppose that on every ball $`B(y, s) \subseteq B(x_0, R)`,
 
-`w ≤ D s^e ‖w‖_{L²(B(y, s))}` almost everywhere on `B(y, s/2)`.
+$`w \le D s^e \|w\|_{L^2(B(y, s))}` almost everywhere on $`B(y, s/2)`.
 
-Then `w ≤ C R^{2e/p} ‖w‖_{Lᵖ(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+Then $`w \le C R^{2e/p} \|w\|_{L^p(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
 This is how local boundedness of subsolutions, proved by De Giorgi's or Moser's iteration with
-the `L²` norm on the right, is upgraded to every `Lᵖ` norm with `0 < p < 2`: for Lebesgue
-measure on `ℝⁿ`, the scaling exponent `e = -n/2` of the `L²` bound becomes `-n/p`. -/
+the $`L^2` norm on the right, is upgraded to every $`L^p` norm with $`0 < p < 2`: for Lebesgue
+measure on $`\mathbb{R}^n`, the scaling exponent $`e = -n/2` of the $`L^2` bound becomes $`-n/p`. -/
 theorem exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball (e : ℝ) (D : ℝ)
     {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ C : ℝ, 0 < C ∧ ∀ {w : X → ℝ} {x₀ : X} {R : ℝ},

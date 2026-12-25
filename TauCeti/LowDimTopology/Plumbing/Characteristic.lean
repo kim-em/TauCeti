@@ -8,14 +8,17 @@ module
 import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Int.ModEq
 public import TauCeti.LowDimTopology.Plumbing.IntersectionForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic covectors of a plumbing lattice
 
-This file adds the characteristic-covector parity condition for the integral lattice attached
-to a plumbing graph. For a plumbing graph `P`, a covector `k : V → ℤ` is characteristic when its
-value on each basis sphere is congruent modulo two to the sphere's self-intersection, namely
-`P.weight v`.
+This file adds the characteristic-covector parity condition for the integral lattice attached to a
+plumbing graph. For a plumbing graph $`P`, a covector $`k : V \to \mathbb{Z}` is characteristic when
+its value on each basis sphere is congruent modulo two to the sphere's self-intersection, namely
+{name}`TauCeti.PlumbingGraph.weight` of $`P` at $`v`.
 
 This is the parity condition used in Némethi's lattice homology: the chain groups are indexed by
 lattice points together with characteristic covectors, and the weight functions are built from these
@@ -23,22 +26,23 @@ covectors and the plumbing intersection form.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.IsCharacteristicVector`: the vertex-wise parity condition
-  `k v ≡ P.weight v [ZMOD 2]`.
-* `TauCeti.PlumbingGraph.characteristicVectors`: the subtype of characteristic covectors.
-* `TauCeti.PlumbingGraph.canonicalCharacteristic`: the canonical covector satisfying the
-  adjunction coordinates `K(E_v) + E_v · E_v = -2`.
-* `TauCeti.PlumbingGraph.conjugate`: spin^c conjugation, negating a characteristic covector.
+* {forward}`TauCeti.PlumbingGraph.IsCharacteristicVector`: the vertex-wise parity condition
+  $`k(v) \equiv \operatorname{weight}_P(v) \pmod{2}`.
+* {forward}`TauCeti.PlumbingGraph.characteristicVectors`: the subtype of characteristic covectors.
+* {forward}`TauCeti.PlumbingGraph.canonicalCharacteristic`: the canonical covector satisfying the
+  adjunction coordinates $`K(E_v) + E_v \cdot E_v = -2`.
+* {forward}`TauCeti.PlumbingGraph.conjugate`: spin^c conjugation, negating a characteristic
+  covector.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.isCharacteristicVector_iff_intersection_single`: the parity condition
-  can be read from the self-pairing of each basis vector.
-* `TauCeti.PlumbingGraph.isCharacteristicVector_iff_forall_modEq_intersectionForm`: the
+* {forward}`TauCeti.PlumbingGraph.isCharacteristicVector_iff_intersection_single`: the parity
+  condition can be read from the self-pairing of each basis vector.
+* {forward}`TauCeti.PlumbingGraph.isCharacteristicVector_iff_forall_modEq_intersectionForm`: the
   characteristic condition against every lattice vector.
 * Characteristic covectors are stable under adding twice an integral covector, and the
   difference of two characteristic covectors is pointwise even.
-* `TauCeti.PlumbingGraph.conjugate_conjugate`: spin^c conjugation is an involution.
+* {forward}`TauCeti.PlumbingGraph.conjugate_conjugate`: spin^c conjugation is an involution.
 
 ## References
 
@@ -56,8 +60,9 @@ namespace PlumbingGraph
 variable {V : Type*} (P : PlumbingGraph V)
 
 /-- A covector of the plumbing lattice is characteristic when its value on every basis sphere is
-congruent modulo two to that sphere's self-intersection. For the plumbing basis this is the
-usual condition `k(v) ≡ v · v (mod 2)`, since `v · v = P.weight v`. -/
+congruent modulo two to that sphere's self-intersection. For the plumbing basis this is the usual
+condition $`k(v) \equiv v \cdot v(\operatorname{mod}(2))`, since
+$`v \cdot v = \operatorname{weight}_P(v)`. -/
 def IsCharacteristicVector (k : V → ℤ) : Prop :=
   ∀ v : V, k v ≡ P.weight v [ZMOD 2]
 
@@ -65,30 +70,31 @@ def IsCharacteristicVector (k : V → ℤ) : Prop :=
 abbrev characteristicVectors :=
   { k : V → ℤ // P.IsCharacteristicVector k }
 
-/-- Characteristic covectors are exactly the covectors satisfying the vertex-wise parity
-condition. This is a `_def`-style restatement: it is not a `@[simp]` lemma, so that the
-per-instance characteristic lemmas (such as `isCharacteristicVector_canonicalCharacteristic`)
-keep their `IsCharacteristicVector` head for `simp` to match; it is exposed to `grind` for
-unfolding the predicate. -/
+/-- Characteristic covectors are exactly the covectors satisfying the vertex-wise parity condition.
+This is a {lit}`_def`-style restatement: it is not a {attr}`@[simp]` lemma, so that the per-instance
+characteristic lemmas (such as {forward}`isCharacteristicVector_canonicalCharacteristic`) keep their
+{name}`IsCharacteristicVector` head for {tactic}`simp` to match; it is exposed to {tactic}`grind`
+for unfolding the predicate. -/
 @[grind =]
 theorem isCharacteristicVector_iff (k : V → ℤ) :
     P.IsCharacteristicVector k ↔ ∀ v : V, k v ≡ P.weight v [ZMOD 2] :=
   Iff.rfl
 
 /-- The canonical characteristic covector, in the plumbing convention
-`K(E_v) + E_v · E_v = -2`. Since `E_v · E_v = P.weight v`, its coordinate at `v` is
-`-P.weight v - 2`. The body is not part of the interface: use `canonicalCharacteristic_apply`
-for its coordinates and the characteristic/adjunction lemmas below. -/
+$`K(E_v) + E_v \cdot E_v = -2`. Since $`E_v \cdot E_v = \operatorname{weight}_P(v)`, its coordinate
+at $`v` is $`-\operatorname{weight}_P(v) - 2`. The body is not part of the interface: use
+{forward}`canonicalCharacteristic_apply` for its coordinates and the characteristic/adjunction
+lemmas below. -/
 def canonicalCharacteristic : V → ℤ :=
   fun v => -P.weight v - 2
 
-/-- The canonical characteristic covector has coordinates `-P.weight v - 2`. -/
+/-- The canonical characteristic covector has coordinates {lean}`-P.weight v - 2`. -/
 @[simp]
 theorem canonicalCharacteristic_apply (v : V) :
     P.canonicalCharacteristic v = -P.weight v - 2 := by
   simp only [canonicalCharacteristic]
 
-/-- If every plumbing framing is `-2`, the canonical characteristic covector is zero. -/
+/-- If every plumbing framing is $`-2`, the canonical characteristic covector is zero. -/
 theorem canonicalCharacteristic_eq_zero_of_weight_eq_neg_two
     (hweight : ∀ v : V, P.weight v = -2) : P.canonicalCharacteristic = 0 := by
   funext v
@@ -183,7 +189,7 @@ theorem isCharacteristicVector_iff_forall_modEq_intersectionForm (k : V → ℤ)
     simpa using hv
 
 /-- The canonical characteristic covector satisfies the adjunction coordinate equation
-`K(E_v) + E_v · E_v = -2`. -/
+$`K(E_v) + E_v \cdot E_v = -2`. -/
 theorem canonicalCharacteristic_apply_add_intersection_single (v : V) :
     P.canonicalCharacteristic v +
       P.intersectionForm (Pi.single v 1) (Pi.single v 1) = -2 := by
@@ -214,9 +220,9 @@ theorem IsCharacteristicVector.neg {k : V → ℤ}
   exact (hk v).neg.trans hweight
 
 /-- Spin^c conjugation on characteristic covectors: negate the covector. Characteristicness is
-preserved because `-1 ≡ 1 [ZMOD 2]` (see `IsCharacteristicVector.neg`), so this is a well-defined
-involution of `characteristicVectors`. On the level of spin^c structures it is the conjugation
-involution. -/
+preserved because {lean}`-1 ≡ 1 [ZMOD 2]` (see {name}`IsCharacteristicVector.neg`), so this is a
+well-defined involution of {name}`characteristicVectors`. On the level of spin^c structures it is
+the conjugation involution. -/
 def conjugate (k : P.characteristicVectors) : P.characteristicVectors :=
   ⟨-k.val, k.property.neg⟩
 
@@ -259,24 +265,25 @@ theorem IsCharacteristicVector.even_sub_canonical {k : V → ℤ}
   PlumbingGraph.IsCharacteristicVector.even_sub (P := P) hk
     P.isCharacteristicVector_canonicalCharacteristic v
 
-/-- The characteristic covector `k + 2 * x`, the shift of `k` by twice an arbitrary lattice
-point `x`. -/
+/-- The characteristic covector $`k + 2 \cdot x`, the shift of {lean}`k` by twice an arbitrary
+lattice point {lean}`x`. -/
 def addTwoMul (k : P.characteristicVectors) (x : V → ℤ) : P.characteristicVectors :=
   ⟨fun v => k.val v + 2 * x v, k.property.add_two_mul⟩
 
-/-- The value of the shifted covector `k + 2 * x`. -/
+/-- The value of the shifted covector $`k + 2 \cdot x`. -/
 @[simp]
 theorem addTwoMul_val (k : P.characteristicVectors) (x : V → ℤ) :
     (P.addTwoMul k x).val = fun v => k.val v + 2 * x v :=
   (rfl)
 
-/-- Shifting by `2 * 0` does nothing. -/
+/-- Shifting by $`2 \cdot 0` does nothing. -/
 @[simp]
 theorem addTwoMul_zero (k : P.characteristicVectors) : P.addTwoMul k 0 = k := by
   ext v
   simp
 
-/-- Shifts compose by addition: shifting `k + 2 * x` by `2 * y` gives `k + 2 * (x + y)`. -/
+/-- Shifts compose by addition: shifting $`k + 2 \cdot x` by $`2 \cdot y` gives
+$`k + 2 \cdot (x + y)`. -/
 @[simp]
 theorem addTwoMul_addTwoMul (k : P.characteristicVectors) (x y : V → ℤ) :
     P.addTwoMul (P.addTwoMul k x) y = P.addTwoMul k (x + y) := by
@@ -284,12 +291,12 @@ theorem addTwoMul_addTwoMul (k : P.characteristicVectors) (x y : V → ℤ) :
   simp only [addTwoMul_val, Pi.add_apply]
   ring
 
-/-- Half the difference `(l - k) / 2` of two characteristic covectors, an integral covector since
+/-- Half the difference $`(l - k) / 2` of two characteristic covectors, an integral covector since
 the difference is even. -/
 def halfSub (l k : P.characteristicVectors) : V → ℤ :=
   fun v => (l.val v - k.val v) / 2
 
-/-- The value of `halfSub`. -/
+/-- The value of {name}`halfSub`. -/
 theorem halfSub_apply (l k : P.characteristicVectors) (v : V) :
     P.halfSub l k v = (l.val v - k.val v) / 2 :=
   (rfl)
@@ -303,7 +310,7 @@ theorem addTwoMul_halfSub (l k : P.characteristicVectors) : P.addTwoMul k (P.hal
   simp only [addTwoMul_val, halfSub_apply, h]
   ring
 
-/-- The half difference of `k + 2 * x` and `k` is `x`. -/
+/-- The half difference of $`k + 2 \cdot x` and {lean}`k` is {lean}`x`. -/
 @[simp]
 theorem halfSub_addTwoMul (k : P.characteristicVectors) (x : V → ℤ) :
     P.halfSub (P.addTwoMul k x) k = x := by

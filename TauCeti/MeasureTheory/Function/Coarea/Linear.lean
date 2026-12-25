@@ -12,67 +12,70 @@ import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarea formula for linear maps
 
-Let `L : E →ₗ[ℝ] F` be a linear map between finite-dimensional real inner product spaces of
-dimensions `n` and `m`. Every nonempty fibre `L ⁻¹' {y}` is a translate of `ker L`; when `L` is
-surjective it has dimension `n - m`. Slicing Lebesgue measure on `E` by these fibres gives the
-linear coarea formula
-`∫⁻ y, ∫⁻ x in L ⁻¹' {y}, g x ∂μHE[n - m] = J L * ∫⁻ x, g x`,
-whose Jacobian `J L = (L.adjoint).normDet` is the norm determinant of the adjoint, together with
-its Bochner-integral counterpart `∫ y, ∫ x in L ⁻¹' {y}, g x ∂μHE[n - m] = J L • ∫ x, g x` for
-Banach-space-valued integrands.
-The fibres carry the normalized Hausdorff measure `μHE[n - m]` of the ambient space.
-The formula holds for every linear map and every a.e.-measurable weight (or Bochner-integrable
-function). When `L` is not surjective, both sides vanish: the Jacobian is zero and almost every
-fibre is empty.
+Let $`L : E \to F` be a linear map between finite-dimensional real inner product spaces of
+dimensions $`n` and $`m`. Every nonempty fibre {forward_lean}`L ⁻¹' {y}` is a translate of
+$`\ker L`; when $`L` is surjective it has dimension $`n - m`. Slicing Lebesgue measure on $`E` by
+these fibres gives the linear coarea formula
+$`\int^{-}_{F} \int^{-}_{L^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[n - m](x)\, dy = J(L) \cdot \int^{-}_{E} g(x)\, dx`,
+whose Jacobian $`J(L) = \operatorname{normDet}(\operatorname{adjoint}(L))` is the norm determinant
+of the adjoint, together with its Bochner-integral counterpart
+$`\int_{F} \int_{L^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[n - m](x)\, dy = J(L) \cdot \int_{E} g(x)\, dx`
+for Banach-space-valued integrands. The fibres carry the normalized Hausdorff measure
+$`\mu\mathrm{HE}[n - m]` of the ambient space. The formula holds for every linear map and every
+a.e.-measurable weight (or Bochner-integrable function). When $`L` is not surjective, both sides
+vanish: the Jacobian is zero and almost every fibre is empty.
 
 For the orthogonal projection onto a subspace the Jacobian is one. Its fibres are the affine
-subspaces orthogonal to the subspace, so integrals over `E` slice along those subspaces.
-Mathlib's `AffineSubspace.euclideanHausdorffMeasure_eq_lintegral` is the corresponding statement
-for measurable sets, indexed by an affine subspace rather than by the projection.
+subspaces orthogonal to the subspace, so integrals over $`E` slice along those subspaces. Mathlib's
+{name}`AffineSubspace.euclideanHausdorffMeasure_eq_lintegral` is the corresponding statement for
+measurable sets, indexed by an affine subspace rather than by the projection.
 
-The proof decomposes `E` orthogonally as `ker L × (ker L)ᗮ`. Mathlib's
-`Submodule.measurePreserving_measurableEquivProd` then reduces the formula to Tonelli's and
-Fubini's theorems. The restriction of `L` to `(ker L)ᗮ` is an isomorphism onto `F`, whose Jacobian
-is computed by `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`.
+The proof decomposes $`E` orthogonally as $`\ker L \times (\ker L)^{\perp}`. Mathlib's
+{name}`Submodule.measurePreserving_measurableEquivProd` then reduces the formula to Tonelli's and
+Fubini's theorems. The restriction of $`L` to $`(\ker L)^{\perp}` is an isomorphism onto $`F`, whose
+Jacobian is computed by {name}`LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`.
 
 ## Main statements
 
-* `LinearMap.restrict_preimage_singleton_eq_map_ker`,
-  `LinearMap.setLIntegral_preimage_singleton_eq_lintegral_ker`,
-  `LinearMap.integrableOn_preimage_singleton_iff_integrable_ker`,
-  `LinearMap.setIntegral_preimage_singleton_eq_integral_ker`: restricted Hausdorff measure and
-  Lebesgue and Bochner integrals on an affine fibre `L ⁻¹' {L w}` as translations of Lebesgue
-  measure on `ker L`.
-* `LinearMap.lintegral_setLIntegral_preimage_singleton`: the linear coarea formula.
-* `LinearMap.lintegral_euclideanHausdorffMeasure_inter_preimage_singleton`: its form for
+* {forward}`LinearMap.restrict_preimage_singleton_eq_map_ker`,
+  {forward}`LinearMap.setLIntegral_preimage_singleton_eq_lintegral_ker`,
+  {forward}`LinearMap.integrableOn_preimage_singleton_iff_integrable_ker`,
+  {forward}`LinearMap.setIntegral_preimage_singleton_eq_integral_ker`: restricted Hausdorff measure
+  and Lebesgue and Bochner integrals on an affine fibre {forward_lean}`L ⁻¹' {L w}` as translations
+  of Lebesgue measure on $`\ker L`.
+* {forward}`LinearMap.lintegral_setLIntegral_preimage_singleton`: the linear coarea formula.
+* {forward}`LinearMap.lintegral_euclideanHausdorffMeasure_inter_preimage_singleton`: its form for
   measurable sets.
-* `LinearMap.measurable_setLIntegral_preimage_singleton`: measurability of the fibre integrals
-  of a surjective linear map.
-* `LinearMap.ae_euclideanHausdorffMeasure_inter_preimage_singleton_eq_zero`: almost every fibre
-  of a Lebesgue-null set is Hausdorff-null.
-* `LinearMap.ae_ae_eq_restrict_preimage_singleton`: ambient a.e. equality descends to almost
-  every fibre.
-* `LinearMap.aemeasurable_setLIntegral_preimage_singleton`: a.e.-measurable
+* {forward}`LinearMap.measurable_setLIntegral_preimage_singleton`: measurability of the fibre
+  integrals of a surjective linear map.
+* {forward}`LinearMap.ae_euclideanHausdorffMeasure_inter_preimage_singleton_eq_zero`: almost every
+  fibre of a Lebesgue-null set is Hausdorff-null.
+* {forward}`LinearMap.ae_ae_eq_restrict_preimage_singleton`: ambient a.e. equality descends to
+  almost every fibre.
+* {forward}`LinearMap.aemeasurable_setLIntegral_preimage_singleton`: a.e.-measurable
   weights have a.e.-measurable fibre integrals.
-* `LinearMap.ae_nullMeasurableSet_restrict_preimage_singleton`: Lebesgue-measurable sets are
-  Hausdorff measurable on almost every fibre.
-* `LinearMap.ae_integrableOn_preimage_singleton`,
-  `LinearMap.integrable_setIntegral_preimage_singleton`,
-  `LinearMap.integral_setIntegral_preimage_singleton`: fibre integrability, integrability of fibre
-  integrals, and the Bochner coarea formula for linear maps.
-* `Submodule.lintegral_setLIntegral_preimage_orthogonalProjectionOnto`,
-  `Submodule.ae_integrableOn_preimage_orthogonalProjectionOnto`,
-  `Submodule.integrable_setIntegral_preimage_orthogonalProjectionOnto`,
-  `Submodule.integral_setIntegral_preimage_orthogonalProjectionOnto`: Lebesgue and Bochner slicing
-  by orthogonal projections.
+* {forward}`LinearMap.ae_nullMeasurableSet_restrict_preimage_singleton`: Lebesgue-measurable sets
+  are Hausdorff measurable on almost every fibre.
+* {forward}`LinearMap.ae_integrableOn_preimage_singleton`,
+  {forward}`LinearMap.integrable_setIntegral_preimage_singleton`,
+  {forward}`LinearMap.integral_setIntegral_preimage_singleton`: fibre integrability, integrability
+  of fibre integrals, and the Bochner coarea formula for linear maps.
+* {forward}`Submodule.lintegral_setLIntegral_preimage_orthogonalProjectionOnto`,
+  {forward}`Submodule.ae_integrableOn_preimage_orthogonalProjectionOnto`,
+  {forward}`Submodule.integrable_setIntegral_preimage_orthogonalProjectionOnto`,
+  {forward}`Submodule.integral_setIntegral_preimage_orthogonalProjectionOnto`: Lebesgue and Bochner
+  slicing by orthogonal projections.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4.2 (the coarea formula for linear maps).
 -/
 
@@ -91,13 +94,14 @@ section Module
 variable [AddCommGroup F] [Module ℝ F]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Translation of `ker L` by `w` into `E` is an isometry. -/
+/-- Translation of {lean}`ker L` by {lean}`w` into {lean}`E` is an isometry. -/
 private theorem isometry_add_ker (L : E →ₗ[ℝ] F) (w : E) :
     Isometry fun a : ker L ↦ w + (a : E) :=
   (isometry_add_left w).comp isometry_subtypeVal
 
-/-- The normalized Hausdorff measure of dimension `dim (ker L)` restricted to the affine fibre
-`L ⁻¹' {L w}` is the pushforward of Lebesgue measure on `ker L` by translation by `w`. -/
+/-- The normalized Hausdorff measure of dimension $`\dim(\ker L)` restricted to the affine fibre
+{lean}`L ⁻¹' {L w}` is the pushforward of Lebesgue measure on {lean}`ker L` by translation by
+{lean}`w`. -/
 theorem restrict_preimage_singleton_eq_map_ker (L : E →ₗ[ℝ] F)
     [FiniteDimensional ℝ (ker L)] (w : E) :
     μHE[finrank ℝ (ker L)].restrict (L ⁻¹' {L w}) =
@@ -110,19 +114,20 @@ theorem restrict_preimage_singleton_eq_map_ker (L : E →ₗ[ℝ] F)
   rw [← hrange, ← (L.isometry_add_ker w).map_euclideanHausdorffMeasure,
     InnerProductSpace.euclideanHausdorffMeasure_eq_volume]
 
-/-- The integral of `g` over the fibre `L ⁻¹' {L w}`, with Hausdorff measure of the dimension of
-`ker L`, equals the Lebesgue integral over `ker L` of `a ↦ g (w + a)`. Only the kernel needs to
-be finite-dimensional; the codomain is an arbitrary real module. -/
+/-- The integral of {lean}`g` over the fibre {lean}`L ⁻¹' {L w}`, with Hausdorff measure of the
+dimension of {lean}`ker L`, equals the Lebesgue integral over {lean}`ker L` of
+$`a \mapsto g (w + a)`. Only the kernel needs to be finite-dimensional; the codomain is an arbitrary
+real module. -/
 theorem setLIntegral_preimage_singleton_eq_lintegral_ker (L : E →ₗ[ℝ] F)
     [FiniteDimensional ℝ (ker L)] (w : E) (g : E → ℝ≥0∞) :
     ∫⁻ x in L ⁻¹' {L w}, g x ∂μHE[finrank ℝ (ker L)] = ∫⁻ a : ker L, g (w + a) := by
   rw [L.restrict_preimage_singleton_eq_map_ker w,
     (L.isometry_add_ker w).isClosedEmbedding.measurableEmbedding.lintegral_map]
 
-/-- A function `g` is integrable on the affine fibre `L ⁻¹' {L w}` with respect to Hausdorff
-measure of dimension `dim (ker L)` if and only if `a ↦ g (w + a)` is Lebesgue integrable on
-`ker L`. Only the kernel needs to be finite-dimensional; the codomain is an arbitrary real
-module. -/
+/-- A function {lean}`g` is integrable on the affine fibre {lean}`L ⁻¹' {L w}` with respect to
+Hausdorff measure of dimension $`\dim(\ker L)` if and only if $`a \mapsto g (w + a)` is Lebesgue
+integrable on {lean}`ker L`. Only the kernel needs to be finite-dimensional; the codomain is an
+arbitrary real module. -/
 theorem integrableOn_preimage_singleton_iff_integrable_ker (L : E →ₗ[ℝ] F)
     [FiniteDimensional ℝ (ker L)] (w : E) {V : Type*} [NormedAddCommGroup V] (g : E → V) :
     IntegrableOn g (L ⁻¹' {L w}) μHE[finrank ℝ (ker L)] ↔
@@ -131,9 +136,10 @@ theorem integrableOn_preimage_singleton_iff_integrable_ker (L : E →ₗ[ℝ] F)
     (L.isometry_add_ker w).isClosedEmbedding.measurableEmbedding.integrable_map_iff,
     Function.comp_def]
 
-/-- The Bochner integral of `g` over the affine fibre `L ⁻¹' {L w}`, with Hausdorff measure of
-dimension `dim (ker L)`, equals the Lebesgue Bochner integral over `ker L` of `a ↦ g (w + a)`.
-Only the kernel needs to be finite-dimensional; the codomain is an arbitrary real module. -/
+/-- The Bochner integral of {lean}`g` over the affine fibre {lean}`L ⁻¹' {L w}`, with Hausdorff
+measure of dimension $`\dim(\ker L)`, equals the Lebesgue Bochner integral over {lean}`ker L` of
+$`a \mapsto g (w + a)`. Only the kernel needs to be finite-dimensional; the codomain is an arbitrary
+real module. -/
 theorem setIntegral_preimage_singleton_eq_integral_ker (L : E →ₗ[ℝ] F)
     [FiniteDimensional ℝ (ker L)] (w : E) {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (g : E → V) :
@@ -146,9 +152,9 @@ end Module
 variable [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- A surjective linear map restricts to an isomorphism `e` from the orthogonal complement of its
+/-- A surjective linear map restricts to an isomorphism $`e` from the orthogonal complement of its
 kernel onto its codomain. The isomorphism scales Lebesgue measure by the Jacobian of the adjoint,
-and `e.symm` is a continuous linear right inverse of `L`. -/
+and {name}`ContinuousLinearEquiv.symm` of $`e` is a continuous linear right inverse of {lean}`L`. -/
 private theorem exists_orthogonal_ker_equiv (L : E →ₗ[ℝ] F) (hL : Function.Surjective L) :
     ∃ e : (ker L)ᗮ ≃L[ℝ] F,
       (volume : Measure F) = ENNReal.ofReal L.adjoint.normDet •
@@ -199,9 +205,10 @@ theorem measurable_setLIntegral_preimage_singleton (L : E →ₗ[ℝ] F) (hL : F
     (hg.comp (measurable_fst.subtypeVal.add measurable_snd.subtypeVal))).comp
     e.symm.continuous.measurable
 
-/-- **The coarea formula for linear maps.** Integrating over the fibres of `L`, each with the
-normalized Hausdorff measure of dimension `dim E - dim F`, gives the Jacobian `normDet` of the
-adjoint of `L` times the Lebesgue integral. Both sides vanish when `L` is not surjective. -/
+/-- *The coarea formula for linear maps.* Integrating over the fibres of {lean}`L`, each with the
+normalized Hausdorff measure of dimension $`\dim E - \dim F`, gives the Jacobian {name}`normDet` of
+the adjoint of {lean}`L` times the Lebesgue integral. Both sides vanish when {lean}`L` is not
+surjective. -/
 theorem lintegral_setLIntegral_preimage_singleton (L : E →ₗ[ℝ] F) {g : E → ℝ≥0∞}
     (hg : AEMeasurable g) :
     ∫⁻ y, ∫⁻ x in L ⁻¹' {y}, g x ∂μHE[finrank ℝ E - finrank ℝ F] =
@@ -242,7 +249,7 @@ private theorem lintegral_euclideanHausdorffMeasure_inter_preimage_singleton_of_
     L.lintegral_setLIntegral_preimage_singleton (measurable_one.indicator ht).aemeasurable
 
 /-- Almost every fibre of a Lebesgue-null set is null for Hausdorff measure of dimension
-`dim E - dim F`. No measurability assumption on the set is needed. -/
+$`\dim E - \dim F`. No measurability assumption on the set is needed. -/
 theorem ae_euclideanHausdorffMeasure_inter_preimage_singleton_eq_zero (L : E →ₗ[ℝ] F)
     {s : Set E} (hs : volume s = 0) :
     ∀ᵐ y : F, μHE[finrank ℝ E - finrank ℝ F] (s ∩ L ⁻¹' {y}) = 0 := by
@@ -270,8 +277,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **The coarea formula for linear maps**, for Lebesgue-measurable sets: integrating the
-`(dim E - dim F)`-dimensional measures of the fibres of a set gives the Jacobian of the adjoint
+/-- *The coarea formula for linear maps*, for Lebesgue-measurable sets: integrating the
+$`(\dim E - \dim F)`-dimensional measures of the fibres of a set gives the Jacobian of the adjoint
 times its volume. -/
 theorem lintegral_euclideanHausdorffMeasure_inter_preimage_singleton (L : E →ₗ[ℝ] F) {s : Set E}
     (hs : NullMeasurableSet s) :
@@ -303,8 +310,8 @@ namespace Submodule
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Slicing by orthogonal projections.** Integrating over the fibres of the orthogonal
-projection onto `K`, which are the affine subspaces parallel to `Kᗮ`, recovers the Lebesgue
+/-- *Slicing by orthogonal projections.* Integrating over the fibres of the orthogonal projection
+onto {lean}`K`, which are the affine subspaces parallel to {lean}`Kᗮ`, recovers the Lebesgue
 integral. -/
 theorem lintegral_setLIntegral_preimage_orthogonalProjectionOnto (K : Submodule ℝ E)
     {g : E → ℝ≥0∞} (hg : AEMeasurable g) :
@@ -360,8 +367,9 @@ theorem ae_nullMeasurableSet_restrict_preimage_singleton (L : E →ₗ[ℝ] F)
   exact (measurableSet_toMeasurable volume s).nullMeasurableSet.congr
     (hy.mono fun _ h ↦ Iff.of_eq h)
 
-/-- Every Bochner-integrable function `g : E → V` is `μHE[dim E - dim F]`-integrable on almost
-every fibre `L ⁻¹' {y}` of any linear map `L : E →ₗ[ℝ] F`. -/
+/-- Every Bochner-integrable function $`g : E \to V` is
+$`\mu\mathrm{HE}[\dim E - \dim F]`-integrable on almost every fibre {forward_lean}`L ⁻¹' {y}` of any
+linear map {lean}`L : E →ₗ[ℝ] F`. -/
 theorem ae_integrableOn_preimage_singleton (L : E →ₗ[ℝ] F) {V : Type*} [NormedAddCommGroup V]
     {g : E → V} (hg : Integrable g) :
     ∀ᵐ y : F, IntegrableOn g (L ⁻¹' {y}) μHE[finrank ℝ E - finrank ℝ F] := by
@@ -388,8 +396,9 @@ private theorem setIntegral_preimage_singleton_eq_integral_ker_of_section (L : E
       ∫ a : ker L, g ((e.symm y : E) + a) := by
   rw [← L.setIntegral_preimage_singleton_eq_integral_ker (e.symm y), hsec y, hdim]
 
-/-- For any linear map `L : E →ₗ[ℝ] F` and Bochner-integrable `g : E → V`, the fibre integral
-`y ↦ ∫ x in L ⁻¹' {y}, g x ∂μHE[dim E - dim F]` is Bochner integrable on `F`. -/
+/-- For any linear map {lean}`L : E →ₗ[ℝ] F` and Bochner-integrable $`g : E \to V`, the fibre
+integral $`y \mapsto \int_{L^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[\dim E - \dim F](x)` is Bochner
+integrable on {lean}`F`. -/
 theorem integrable_setIntegral_preimage_singleton (L : E →ₗ[ℝ] F) {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] {g : E → V} (hg : Integrable g) :
     Integrable (fun y : F ↦ ∫ x in L ⁻¹' {y}, g x ∂μHE[finrank ℝ E - finrank ℝ F]) volume := by
@@ -406,9 +415,9 @@ theorem integrable_setIntegral_preimage_singleton (L : E →ₗ[ℝ] F) {V : Typ
     filter_upwards [L.ae_preimage_singleton_eq_empty volume hL] with y hy
     simp [hy]
 
-/-- **Bochner coarea formula for linear maps.** Integrating a Bochner-integrable `V`-valued
-function over the affine fibres `L ⁻¹' {y}` gives `L.adjoint.normDet • ∫ x, g x`. Both sides vanish
-when `L` is not surjective. -/
+/-- *Bochner coarea formula for linear maps.* Integrating a Bochner-integrable {lean}`V`-valued
+function over the affine fibres {forward_lean}`L ⁻¹' {y}` gives
+{lean}`L.adjoint.normDet • ∫ x, g x`. Both sides vanish when {lean}`L` is not surjective. -/
 theorem integral_setIntegral_preimage_singleton (L : E →ₗ[ℝ] F) {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] {g : E → V} (hg : Integrable g) :
     ∫ y : F, ∫ x in L ⁻¹' {y}, g x ∂μHE[finrank ℝ E - finrank ℝ F] =
@@ -437,26 +446,27 @@ namespace Submodule
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Every Bochner-integrable function `g : E → V` is `μHE[dim E - dim K]`-integrable on almost
-every affine fibre `K.orthogonalProjectionOnto ⁻¹' {y}` parallel to `Kᗮ`. -/
+/-- Every Bochner-integrable function $`g : E \to V` is
+$`\mu\mathrm{HE}[\dim E - \dim K]`-integrable on almost every affine fibre
+$`\operatorname{orthogonalProjectionOnto}_K^{-1}(\{y\})` parallel to {lean}`Kᗮ`. -/
 theorem ae_integrableOn_preimage_orthogonalProjectionOnto (K : Submodule ℝ E) {V : Type*}
     [NormedAddCommGroup V] {g : E → V} (hg : Integrable g) :
     ∀ᵐ y : K, IntegrableOn g (K.orthogonalProjectionOnto ⁻¹' {y})
       μHE[finrank ℝ E - finrank ℝ K] :=
   (K.orthogonalProjectionOnto : E →ₗ[ℝ] K).ae_integrableOn_preimage_singleton hg
 
-/-- For a subspace `K ≤ E` and Bochner-integrable `g : E → V`, the affine-slice integral
-`y ↦ ∫ x in K.orthogonalProjectionOnto ⁻¹' {y}, g x ∂μHE[dim E - dim K]` is Bochner integrable on
-`K`. -/
+/-- For a subspace $`K \le E` and Bochner-integrable $`g : E \to V`, the affine-slice integral
+$`y \mapsto \int_{\operatorname{orthogonalProjectionOnto}_K^{-1}(\{y\})} g(x)\, d\mu\mathrm{HE}[\dim E - \dim K](x)`
+is Bochner integrable on {lean}`K`. -/
 theorem integrable_setIntegral_preimage_orthogonalProjectionOnto (K : Submodule ℝ E) {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] {g : E → V} (hg : Integrable g) :
     Integrable (fun y : K ↦ ∫ x in K.orthogonalProjectionOnto ⁻¹' {y}, g x
       ∂μHE[finrank ℝ E - finrank ℝ K]) volume :=
   (K.orthogonalProjectionOnto : E →ₗ[ℝ] K).integrable_setIntegral_preimage_singleton hg
 
-/-- **Bochner slicing by orthogonal projections.** Integrating a Bochner-integrable `V`-valued
-function over the affine subspaces `K.orthogonalProjectionOnto ⁻¹' {y}` parallel to `Kᗮ` recovers
-its Lebesgue Bochner integral over `E`. -/
+/-- *Bochner slicing by orthogonal projections.* Integrating a Bochner-integrable {lean}`V`-valued
+function over the affine subspaces $`\operatorname{orthogonalProjectionOnto}_K^{-1}(\{y\})` parallel
+to {lean}`Kᗮ` recovers its Lebesgue Bochner integral over {lean}`E`. -/
 theorem integral_setIntegral_preimage_orthogonalProjectionOnto (K : Submodule ℝ E) {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] {g : E → V} (hg : Integrable g) :
     ∫ y : K, ∫ x in K.orthogonalProjectionOnto ⁻¹' {y}, g x ∂μHE[finrank ℝ E - finrank ℝ K] =

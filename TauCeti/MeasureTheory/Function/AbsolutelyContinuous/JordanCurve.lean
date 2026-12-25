@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic
 public import TauCeti.Topology.JordanCurve.Basic
 import TauCeti.Topology.JordanCurve.Interval
 
+set_option doc.verso true
+
 /-!
 # Jordan traces of absolutely continuous curves
 
@@ -21,8 +23,8 @@ public section
 
 open Set
 
-/-- The trace of a simple closed absolutely continuous curve on `[a, b]` (`a < b`, `γ a = γ b`,
-`InjOn γ (Ico a b)`) is a Jordan curve. -/
+/-- The trace of a simple closed absolutely continuous curve on $`[a, b]` ($`a < b`,
+{lean}`γ a = γ b`, {lean}`InjOn γ (Ico a b)`) is a Jordan curve. -/
 theorem AbsolutelyContinuousOnInterval.isJordanCurve_image_uIcc
     {X : Type*} [PseudoMetricSpace X] [T2Space X] {γ : ℝ → X} {a b : ℝ}
     (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b) (hclosed : γ a = γ b)

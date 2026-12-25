@@ -14,52 +14,60 @@ import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 -- `TauCeti.MeasureTheory.Integral.Average.Oscillation` supplies
 -- `TauCeti.setLAverage_enorm_sub_const_rpow_eq_top` for `TauCeti.bmoSeminormLp_add_const`.
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mean oscillation of order `p`
+# Mean oscillation of order $`p`
 
-Let `μ` be a measure on a pseudometric space `X` and `0 < p < ∞`. The **`BMO^p` seminorm** of
-`f : X → F` is the supremum over all open balls of the `p`-th order mean oscillation of `f` about
-its average,
+Let $`\mu` be a measure on a pseudometric space $`X` and $`0 < p < \infty`. The *$`\mathrm{BMO}^p`
+seminorm* of $`f : X \to F` is the supremum over all open balls of the $`p`-th order mean
+oscillation of $`f` about its average,
 
-`‖f‖_{BMO^p} = sup_B (⨍_B ‖f - f_B‖ ^ p) ^ (1 / p)`, where `f_B = ⨍_B f`,
+$`\|f\|_{\mathrm{BMO}^p} = \sup_B \left(\frac{1}{\mu(B)}\int_B \|f - f_B\|^p\right)^{1 / p}`, where
+$`f_B = \frac{1}{\mu(B)}\int_B f`,
 
-taken in `ℝ≥0∞` (`TauCeti.bmoSeminormLp`). For `p = 1` it is the BMO seminorm
-`TauCeti.bmoSeminorm` (`TauCeti.bmoSeminormLp_one`). On `ℝⁿ = ι → ℝ` with the sup distance the
-open balls are the open axis-parallel cubes, so this is the mean oscillation of order `p` on cubes.
-These are the quantities that the John–Nirenberg inequality for adapted sequences compares across
-orders, applied to the dyadic filtration rooted at a cube.
+taken in $`\mathbb{R}\ge0\infty` ({forward}`TauCeti.bmoSeminormLp`). For $`p = 1` it is the BMO
+seminorm {name}`TauCeti.bmoSeminorm` ({forward}`TauCeti.bmoSeminormLp_one`). On
+$`\mathbb{R}^n = \iota \to \mathbb{R}` with the sup distance the open balls are the open
+axis-parallel cubes, so this is the mean oscillation of order $`p` on cubes. These are the
+quantities that the John–Nirenberg inequality for adapted sequences compares across orders, applied
+to the dyadic filtration rooted at a cube.
 
-By Jensen's inequality on each ball the seminorm increases with the order: for `0 < q ≤ p`,
-`‖f‖_{BMO^q} ≤ ‖f‖_{BMO^p}` (`TauCeti.bmoSeminormLp_le_bmoSeminormLp_of_exponent_le`), with no
-measurability or integrability assumption on `f`; in particular `‖f‖_{BMO} ≤ ‖f‖_{BMO^p}` for
-`p ≥ 1`. In the other direction, for a Banach space `F`, an additive Haar measure on `ℝⁿ`
-(`n ≥ 1`) and a locally integrable `f` with `‖f‖_{BMO} ≤ M < ∞`, the John–Nirenberg inequality
-bounds the average of `‖f - f_B‖ ^ p` over every cube `B` by a multiple of `M ^ p`, for every
-`0 < p` (`TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le`).
+By Jensen's inequality on each ball the seminorm increases with the order: for $`0 < q \le p`,
+$`\|f\|_{\mathrm{BMO}^q} \le \|f\|_{\mathrm{BMO}^p}`
+({forward}`TauCeti.bmoSeminormLp_le_bmoSeminormLp_of_exponent_le`), with no measurability or
+integrability assumption on $`f`; in particular $`\|f\|_{\mathrm{BMO}} \le \|f\|_{\mathrm{BMO}^p}`
+for $`p \ge 1`. In the other direction, for a Banach space $`F`, an additive Haar measure on
+$`\mathbb{R}^n` ($`n \ge 1`) and a locally integrable $`f` with
+$`\|f\|_{\mathrm{BMO}} \le M < \infty`, the John–Nirenberg inequality bounds the average of
+$`\|f - f_B\|^p` over every cube $`B` by a multiple of $`M^p`, for every $`0 < p`
+({name (scope := "TauCeti.MeasureTheory.Integral.JohnNirenberg.HigherOscillation")}`TauCeti.setLAverage_enorm_sub_setAverage_rpow_le_of_bmoSeminorm_le`).
 
-Like the BMO seminorm, `‖f‖_{BMO^p}` depends only on the a.e. class of `f`, vanishes on constants
-and is homogeneous (for `0 < p`), is unchanged by adding a constant to an a.e. strongly
-measurable `f` (for `1 ≤ p`), is invariant under translation for a right-invariant measure, and
-is invariant under dilation for an additive Haar measure on a finite-dimensional real normed
-space. A set that agrees a.e. with a ball, such as a half-open cube of `ℝⁿ`, satisfies the same
+Like the BMO seminorm, $`\|f\|_{\mathrm{BMO}^p}` depends only on the a.e. class of $`f`, vanishes on
+constants and is homogeneous (for $`0 < p`), is unchanged by adding a constant to an a.e. strongly
+measurable $`f` (for $`1 \le p`), is invariant under translation for a right-invariant measure, and
+is invariant under dilation for an additive Haar measure on a finite-dimensional real normed space.
+A set that agrees a.e. with a ball, such as a half-open cube of $`\mathbb{R}^n`, satisfies the same
 oscillation bound.
 
 ## Main declarations
 
-* `TauCeti.bmoSeminormLp`: the `BMO^p` seminorm, with `TauCeti.bmoSeminormLp_le_iff` and
-  `TauCeti.bmoSeminormLp_le_iff_rpow` characterizing its upper bounds.
-* `TauCeti.bmoSeminormLp_one`: the order `1` is the BMO seminorm.
-* `TauCeti.bmoSeminormLp_le_bmoSeminormLp_of_exponent_le`: monotonicity in the order.
-* `TauCeti.bmoSeminormLp_comp_add_right`, `TauCeti.bmoSeminormLp_comp_smul`: translation and
-  dilation invariance.
-* `TauCeti.setLAverage_enorm_sub_setAverage_rpow_comp_smul_add_ball`: the mean oscillation on a
-  single ball under an affine change of variables.
+* {forward}`TauCeti.bmoSeminormLp`: the $`\mathrm{BMO}^p` seminorm, with
+  {forward}`TauCeti.bmoSeminormLp_le_iff` and {forward}`TauCeti.bmoSeminormLp_le_iff_rpow`
+  characterizing its upper bounds.
+* {forward}`TauCeti.bmoSeminormLp_one`: the order $`1` is the BMO seminorm.
+* {forward}`TauCeti.bmoSeminormLp_le_bmoSeminormLp_of_exponent_le`: monotonicity in the order.
+* {forward}`TauCeti.bmoSeminormLp_comp_add_right`, {forward}`TauCeti.bmoSeminormLp_comp_smul`:
+  translation and dilation invariance.
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_rpow_comp_smul_add_ball`: the mean oscillation
+  on a single ball under an affine change of variables.
 
 ## References
 
-* F. John and L. Nirenberg, *On functions of bounded mean oscillation*, Comm. Pure Appl. Math.
-  **14** (1961), 415–426.
+* F. John and L. Nirenberg, _On functions of bounded mean oscillation_, Comm. Pure Appl. Math.
+  *14* (1961), 415–426.
 * T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces I: Martingales and
   Littlewood–Paley Theory*, Springer, 2016, Section 3.2, pp. 196–199.
 -/
@@ -76,73 +84,75 @@ section PseudoMetricSpace
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {μ : Measure X} {f g : X → F} {a : ℝ≥0∞} {p q : ℝ}
 
-/-- The **`BMO^p` seminorm** of `f` with respect to `μ`: the supremum, over all open balls `B`, of
-the `p`-th order mean oscillation `(⨍_B ‖f - f_B‖ₑ ^ p) ^ (1 / p)` of `f` on `B` about its average
-`f_B = ⨍_B f`.
+/-- The *$`\mathrm{BMO}^p` seminorm* of {lean}`f` with respect to {lean}`μ`: the supremum, over all
+open balls $`B`, of the {lean}`p`-th order mean oscillation
+$`\left(\frac{1}{\mu(B)}\int_B \|f - f_B\|_e^p\right)^{1 / p}` of {lean}`f` on $`B` about its
+average $`f_B = \frac{1}{\mu(B)}\int_B f`.
 
-It takes values in `ℝ≥0∞`, so it is defined for every `f`. It is meaningful for `0 < p`, where
-balls of radius `r ≤ 0` are empty and contribute `0`, and for `p = 1` it is
-`TauCeti.bmoSeminorm`. For `p ≤ 0` the value is junk: an empty ball contributes `0 ^ p⁻¹`, which
-is `⊤` for `p < 0` and `1` for `p = 0`. -/
+It takes values in $`\mathbb{R}\ge0\infty`, so it is defined for every {lean}`f`. It is meaningful
+for $`0 < p`, where balls of radius $`r \le 0` are empty and contribute $`0`, and for $`p = 1` it is
+{name}`TauCeti.bmoSeminorm`. For $`p \le 0` the value is junk: an empty ball contributes
+{lean}`(0 : ℝ≥0∞) ^ p⁻¹`, which is {lean}`(⊤ : ℝ≥0∞)` for $`p < 0` and $`1` for $`p = 0`. -/
 noncomputable def bmoSeminormLp (f : X → F) (p : ℝ) (μ : Measure X) : ℝ≥0∞ :=
   ⨆ (c : X) (r : ℝ), (⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ) ^ p⁻¹
 
-/-- The defining formula of `TauCeti.bmoSeminormLp`. -/
+/-- The defining formula of {name}`TauCeti.bmoSeminormLp`. -/
 theorem bmoSeminormLp_def (f : X → F) (p : ℝ) (μ : Measure X) :
     bmoSeminormLp f p μ =
       ⨆ (c : X) (r : ℝ), (⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ) ^ p⁻¹ := by
   simp only [bmoSeminormLp]
 
-/-- The `p`-th order mean oscillation of `f` on any open ball is at most its `BMO^p` seminorm. -/
+/-- The {lean}`p`-th order mean oscillation of {lean}`f` on any open ball is at most its
+$`\mathrm{BMO}^p` seminorm. -/
 theorem setLAverage_enorm_sub_setAverage_rpow_rpow_inv_le_bmoSeminormLp (f : X → F) (p : ℝ)
     (μ : Measure X) (c : X) (r : ℝ) :
     (⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ) ^ p⁻¹ ≤ bmoSeminormLp f p μ :=
   le_iSup₂_of_le c r le_rfl
 
-/-- The `BMO^p` seminorm is at most `a` exactly when the `p`-th order mean oscillation of `f` on
-every open ball is. -/
+/-- The $`\mathrm{BMO}^p` seminorm is at most {lean}`a` exactly when the {lean}`p`-th order mean
+oscillation of {lean}`f` on every open ball is. -/
 theorem bmoSeminormLp_le_iff :
     bmoSeminormLp f p μ ≤ a ↔
       ∀ c r, (⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ) ^ p⁻¹ ≤ a :=
   iSup₂_le_iff
 
-/-- A bound on the `p`-th order mean oscillation of `f` on every open ball bounds its `BMO^p`
-seminorm. -/
+/-- A bound on the {lean}`p`-th order mean oscillation of {lean}`f` on every open ball bounds its
+$`\mathrm{BMO}^p` seminorm. -/
 theorem bmoSeminormLp_le
     (h : ∀ c r, (⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ) ^ p⁻¹ ≤ a) :
     bmoSeminormLp f p μ ≤ a :=
   bmoSeminormLp_le_iff.2 h
 
-/-- For `0 < p`, the `BMO^p` seminorm is at most `a` exactly when the average of `‖f - f_B‖ₑ ^ p`
-over every open ball `B` is at most `a ^ p`. -/
+/-- For $`0 < p`, the $`\mathrm{BMO}^p` seminorm is at most {lean}`a` exactly when the average of
+$`\|f - f_B\|_e^p` over every open ball $`B` is at most $`a^p`. -/
 theorem bmoSeminormLp_le_iff_rpow (hp : 0 < p) :
     bmoSeminormLp f p μ ≤ a ↔
       ∀ c r, ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ ≤ a ^ p := by
   simp only [bmoSeminormLp_le_iff, ENNReal.rpow_inv_le_iff hp]
 
-/-- For `0 < p`, the average of `‖f - f_B‖ₑ ^ p` over any open ball `B` is at most the `p`-th power
-of the `BMO^p` seminorm. -/
+/-- For $`0 < p`, the average of $`\|f - f_B\|_e^p` over any open ball $`B` is at most the
+{lean}`p`-th power of the $`\mathrm{BMO}^p` seminorm. -/
 theorem setLAverage_enorm_sub_setAverage_rpow_le_bmoSeminormLp_rpow (hp : 0 < p) (f : X → F)
     (μ : Measure X) (c : X) (r : ℝ) :
     ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ ≤ bmoSeminormLp f p μ ^ p :=
   (bmoSeminormLp_le_iff_rpow hp).1 le_rfl c r
 
-/-- A set `s` that agrees a.e. with an open ball, such as a half-open cube of `ℝⁿ`, has `p`-th
-order mean oscillation at most the `BMO^p` seminorm. -/
+/-- A set {lean}`s` that agrees a.e. with an open ball, such as a half-open cube of $`\mathbb{R}^n`,
+has {lean}`p`-th order mean oscillation at most the $`\mathrm{BMO}^p` seminorm. -/
 theorem setLAverage_enorm_sub_setAverage_rpow_rpow_inv_le_bmoSeminormLp_of_ae_eq_ball
     {s : Set X} {c : X} {r : ℝ} (hs : s =ᵐ[μ] ball c r) :
     (⨍⁻ y in s, ‖f y - ⨍ z in s, f z ∂μ‖ₑ ^ p ∂μ) ^ p⁻¹ ≤ bmoSeminormLp f p μ := by
   rw [setAverage_congr hs, setLAverage_congr hs]
   exact setLAverage_enorm_sub_setAverage_rpow_rpow_inv_le_bmoSeminormLp f p μ c r
 
-/-- The `BMO^1` seminorm is the BMO seminorm. -/
+/-- The $`\mathrm{BMO}^1` seminorm is the BMO seminorm. -/
 @[simp]
 theorem bmoSeminormLp_one : bmoSeminormLp f 1 μ = bmoSeminorm f μ := by
   refine le_antisymm (bmoSeminormLp_le fun c r => ?_) (bmoSeminorm_le fun c r => ?_)
   · simpa using setLAverage_enorm_sub_setAverage_le_bmoSeminorm f μ c r
   · simpa using setLAverage_enorm_sub_setAverage_rpow_rpow_inv_le_bmoSeminormLp f 1 μ c r
 
-/-- The `BMO^p` seminorm depends only on the a.e. class of `f`. -/
+/-- The $`\mathrm{BMO}^p` seminorm depends only on the a.e. class of {lean}`f`. -/
 theorem bmoSeminormLp_congr_ae (h : f =ᵐ[μ] g) : bmoSeminormLp f p μ = bmoSeminormLp g p μ := by
   have hball (c : X) (r : ℝ) :
       ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ^ p ∂μ =
@@ -151,7 +161,8 @@ theorem bmoSeminormLp_congr_ae (h : f =ᵐ[μ] g) : bmoSeminormLp f p μ = bmoSe
     exact laverage_congr (ae_restrict_of_ae (h.mono fun y hy => by simp only [hy]))
   simp only [bmoSeminormLp_def, hball]
 
-/-- For `0 < p`, the `BMO^p` seminorm of a constant with values in a Banach space vanishes. -/
+/-- For $`0 < p`, the $`\mathrm{BMO}^p` seminorm of a constant with values in a Banach space
+vanishes. -/
 @[simp]
 theorem bmoSeminormLp_const [CompleteSpace F] (hp : 0 < p) (b : F) :
     bmoSeminormLp (fun _ : X => b) p μ = 0 := by
@@ -163,12 +174,13 @@ theorem bmoSeminormLp_const [CompleteSpace F] (hp : 0 < p) (b : F) :
   · rw [setLAverage_eq, htop, ENNReal.div_top]
   simp [setAverage_const h0 htop, ENNReal.zero_rpow_of_pos hp]
 
-/-- For `0 < p`, the `BMO^p` seminorm of the zero function vanishes. -/
+/-- For $`0 < p`, the $`\mathrm{BMO}^p` seminorm of the zero function vanishes. -/
 @[simp]
 theorem bmoSeminormLp_zero (hp : 0 < p) : bmoSeminormLp (0 : X → F) p μ = 0 := by
   simp [bmoSeminormLp_def, ENNReal.zero_rpow_of_pos hp, ENNReal.zero_rpow_of_pos (inv_pos.2 hp)]
 
-/-- For `0 < p`, the `BMO^p` seminorm is homogeneous: `‖k • f‖_{BMO^p} = ‖k‖ₑ ‖f‖_{BMO^p}`. -/
+/-- For $`0 < p`, the $`\mathrm{BMO}^p` seminorm is homogeneous:
+$`\|k \cdot f\|_{\mathrm{BMO}^p} = \|k\|_e \|f\|_{\mathrm{BMO}^p}`. -/
 @[simp]
 theorem bmoSeminormLp_const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] [Module 𝕜 F]
     [NormSMulClass 𝕜 F] [SMulCommClass ℝ 𝕜 F] (hp : 0 < p) (k : 𝕜) :
@@ -183,7 +195,7 @@ theorem bmoSeminormLp_const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] [Modul
       mul_inv_cancel₀ hp.ne', ENNReal.rpow_one]
   simp only [bmoSeminormLp_def, hball, ENNReal.mul_iSup]
 
-/-- The `BMO^p` seminorm of `-f` is that of `f`. -/
+/-- The $`\mathrm{BMO}^p` seminorm of $`-f` is that of {lean}`f`. -/
 @[simp]
 theorem bmoSeminormLp_neg : bmoSeminormLp (-f) p μ = bmoSeminormLp f p μ := by
   have hball (c : X) (r : ℝ) :
@@ -193,10 +205,10 @@ theorem bmoSeminormLp_neg : bmoSeminormLp (-f) p μ = bmoSeminormLp f p μ := by
     simp_rw [havg, Pi.neg_apply, neg_sub_neg, eNorm_sub_rev]
   simp only [bmoSeminormLp_def, hball]
 
-/-- For `1 ≤ p`, the `BMO^p` seminorm of an a.e. strongly measurable function with values in a
-Banach space is unchanged by adding a constant. The bound `1 ≤ p` makes a ball on which `f` is not
-integrable contribute `⊤` both before and after the shift; for `p < 1` the `p`-th moments can stay
-finite there, and the shift may change them. -/
+/-- For $`1 \le p`, the $`\mathrm{BMO}^p` seminorm of an a.e. strongly measurable function with
+values in a Banach space is unchanged by adding a constant. The bound $`1 \le p` makes a ball on
+which {lean}`f` is not integrable contribute {lean}`(⊤ : ℝ≥0∞)` both before and after the shift; for
+$`p < 1` the {lean}`p`-th moments can stay finite there, and the shift may change them. -/
 @[simp]
 theorem bmoSeminormLp_add_const [CompleteSpace F] (hp : 1 ≤ p) (hf : AEStronglyMeasurable f μ)
     (b : F) : bmoSeminormLp (fun y => f y + b) p μ = bmoSeminormLp f p μ := by
@@ -220,10 +232,10 @@ theorem bmoSeminormLp_add_const [CompleteSpace F] (hp : 1 ≤ p) (hf : AEStrongl
           (fun h => hfs (integrable_add_const_iff.1 h))]
   simp only [bmoSeminormLp_def, hball]
 
-/-- **The `BMO^p` seminorm increases with the order.** For `0 < q ≤ p`,
-`‖f‖_{BMO^q} ≤ ‖f‖_{BMO^p}`: on each ball, Jensen's inequality for the convex power
-`t ↦ t ^ (p / q)` compares the two mean oscillations. No measurability or integrability of `f` is
-needed. -/
+/-- *The $`\mathrm{BMO}^p` seminorm increases with the order.* For $`0 < q \le p`,
+$`\|f\|_{\mathrm{BMO}^q} \le \|f\|_{\mathrm{BMO}^p}`: on each ball, Jensen's inequality for the
+convex power $`t \mapsto t^{p / q}` compares the two mean oscillations. No measurability or
+integrability of {lean}`f` is needed. -/
 theorem bmoSeminormLp_le_bmoSeminormLp_of_exponent_le (hq : 0 < q) (hqp : q ≤ p) :
     bmoSeminormLp f q μ ≤ bmoSeminormLp f p μ := by
   have hp : 0 < p := hq.trans_le hqp
@@ -242,7 +254,7 @@ theorem bmoSeminormLp_le_bmoSeminormLp_of_exponent_le (hq : 0 < q) (hqp : q ≤ 
         field_simp
     _ ≤ (⨍⁻ y in ball c r, u y ^ p ∂μ) ^ p⁻¹ := ENNReal.rpow_le_rpow hJ (inv_nonneg.2 hp.le)
 
-/-- For `1 ≤ p`, the BMO seminorm is at most the `BMO^p` seminorm. -/
+/-- For $`1 \le p`, the BMO seminorm is at most the $`\mathrm{BMO}^p` seminorm. -/
 theorem bmoSeminorm_le_bmoSeminormLp (hp : 1 ≤ p) : bmoSeminorm f μ ≤ bmoSeminormLp f p μ :=
   by simpa using bmoSeminormLp_le_bmoSeminormLp_of_exponent_le (f := f) (μ := μ) one_pos hp
 
@@ -256,9 +268,9 @@ variable {X Y F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [PseudoMetric
   [MeasurableSpace Y] [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure X} {ν : Measure Y}
   {a : ℝ≥0∞} {p : ℝ}
 
-/-- The `BMO^p` seminorm is unchanged under composition with a measurable equivalence `e` that
-pushes `μ` forward to a positive finite multiple of `ν` and induces a bijection between the open
-balls of `X` and of `Y` by preimage. -/
+/-- The $`\mathrm{BMO}^p` seminorm is unchanged under composition with a measurable equivalence
+{lean}`e` that pushes {lean}`μ` forward to a positive finite multiple of {lean}`ν` and induces a
+bijection between the open balls of {lean}`X` and of {lean}`Y` by preimage. -/
 private theorem bmoSeminormLp_comp_of_map_eq_smul {e : X ≃ᵐ Y} (he : μ.map e = a • ν)
     (ha : a ≠ 0) (ha' : a ≠ ∞) (hball : ∀ c r, ∃ c' r', ball c r = e ⁻¹' ball c' r')
     (hball' : ∀ c' r', ∃ c r, ball c r = e ⁻¹' ball c' r') (f : Y → F) :
@@ -274,7 +286,7 @@ private theorem bmoSeminormLp_comp_of_map_eq_smul {e : X ≃ᵐ Y} (he : μ.map 
     have := setLAverage_enorm_sub_setAverage_rpow_rpow_inv_le_bmoSeminormLp (f ∘ e) p μ c r
     simpa only [Function.comp_apply, h, hosc] using this
 
-/-- The `BMO^p` seminorm is invariant under translation for a right-invariant measure. -/
+/-- The $`\mathrm{BMO}^p` seminorm is invariant under translation for a right-invariant measure. -/
 @[simp]
 theorem bmoSeminormLp_comp_add_right {G : Type*} [SeminormedAddCommGroup G] [MeasurableSpace G]
     [MeasurableAdd G] {μ : Measure G} [μ.IsAddRightInvariant] (f : G → F) (b : G) :
@@ -284,8 +296,8 @@ theorem bmoSeminormLp_comp_add_right {G : Type*} [SeminormedAddCommGroup G] [Mea
     (fun c r => ⟨c + b, r, by simp [preimage_add_right_ball]⟩)
     (fun c' r' => ⟨c' - b, r', by simp [preimage_add_right_ball]⟩) f
 
-/-- The `BMO^p` seminorm is invariant under dilation `x ↦ t • x`, `t ≠ 0`, for an additive Haar
-measure on a finite-dimensional real normed space. -/
+/-- The $`\mathrm{BMO}^p` seminorm is invariant under dilation $`x \mapsto t \cdot x`, $`t \ne 0`,
+for an additive Haar measure on a finite-dimensional real normed space. -/
 @[simp]
 theorem bmoSeminormLp_comp_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E}
@@ -299,9 +311,10 @@ theorem bmoSeminormLp_comp_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     (fun c' r' => ⟨t⁻¹ • c', ‖t⁻¹‖ * r', ?_⟩) f
   rw [MeasurableEquiv.coe_smul₀, Set.preimage_smul₀ ht, smul_ball (inv_ne_zero ht)]
 
-/-- **Mean oscillations of order `p` under an affine change of variables.** For an additive Haar
-measure on a finite-dimensional real normed space and `t ≠ 0`, the `p`-th order mean oscillation of
-`x ↦ f (t • x + b)` on the ball `B(c, ρ)` is that of `f` on its image `B(t • c + b, ‖t‖ ρ)`. -/
+/-- *Mean oscillations of order {lean}`p` under an affine change of variables.* For an additive Haar
+measure on a finite-dimensional real normed space and $`t \ne 0`, the {lean}`p`-th order mean
+oscillation of $`x \mapsto f (t \cdot x + b)` on the ball $`B(c, \rho)` is that of {lean}`f` on its
+image $`B(t \cdot c + b, \|t\| \rho)`. -/
 theorem setLAverage_enorm_sub_setAverage_rpow_comp_smul_add_ball {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] (f : E → F) (p : ℝ) {t : ℝ}

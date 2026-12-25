@@ -8,12 +8,14 @@ module
 public import TauCeti.MeasureTheory.Function.BoundedBorel.Basic
 public import TauCeti.Analysis.Normed.Module.Normalize.Measurable
 
+set_option doc.verso true
+
 /-!
 # Bounded phases of measurable complex functions
 
-The phase is `f x / ‖f x‖`, with value zero at a zero of `f`. Its norm is at most
-one even when `f` is unbounded. Multiplying by the complex-valued modulus
-recovers `f`; its adjoint square is the indicator of the nonzero set.
+The phase is $`f x / \|f x\|`, with value zero at a zero of $`f`. Its norm is at most
+one even when $`f` is unbounded. Multiplying by the complex-valued modulus
+recovers $`f`; its adjoint square is the indicator of the nonzero set.
 -/
 
 public noncomputable section

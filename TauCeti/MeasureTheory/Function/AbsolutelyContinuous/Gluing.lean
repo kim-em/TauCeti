@@ -7,15 +7,18 @@ module
 
 public import TauCeti.MeasureTheory.Function.MetricDerivative.Basic
 import Mathlib.Analysis.Normed.Affine.AddTorsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing absolutely continuous curves
 
 Absolute continuity on adjacent intervals implies absolute continuity on their union in a
-pseudometric space. This permits splitting and reassembling raw curves with either orientation,
-and gluing finite subdivisions, including subdivisions into affine cells
-(`TauCeti.absolutelyContinuousOnInterval_add_smul`) in a real seminormed space. In particular a
-polygonal curve (`TauCeti.IsPolygonalOnInterval`) is absolutely continuous.
+pseudometric space. This permits splitting and reassembling raw curves with either orientation, and
+gluing finite subdivisions, including subdivisions into affine cells
+({forward}`TauCeti.absolutelyContinuousOnInterval_add_smul`) in a real seminormed space. In
+particular a polygonal curve ({forward}`TauCeti.IsPolygonalOnInterval`) is absolutely continuous.
 -/
 
 public section
@@ -102,8 +105,8 @@ theorem of_subdivision {N : ℕ} {s : Fin (N + 1) → ℝ}
       ih (s := fun j ↦ s j.castSucc) hprev
     exact hp.trans (h (Fin.last N))
 
-/-- An affine curve `t ↦ c + t • v` in a real seminormed space is absolutely continuous on every
-parameter interval. -/
+/-- An affine curve $`t \mapsto c + t \cdot v` in a real seminormed space is absolutely continuous
+on every parameter interval. -/
 theorem _root_.TauCeti.absolutelyContinuousOnInterval_add_smul {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] (c v : E) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (fun t : ℝ ↦ c + t • v) a b :=

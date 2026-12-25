@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.Analysis.Normed.Module.RelativeApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective pieces of a differentiable map
@@ -16,18 +19,17 @@ partition on which the map is bi-Lipschitz. This decomposition permits summation
 injective change-of-variables and area formulas with multiplicity, without requiring
 the original map to be injective.
 
-The construction uses Mathlib's
-`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`, with an absolute error scaled to
-each candidate linear map, so that on every piece the map is within any prescribed relative error
-`δ` of an injective linear map
-(`TauCeti.exists_partition_linear_approximation_of_hasFDerivWithinAt`).
-For `δ < 1` such a piece has a Lipschitz inverse
-(`TauCeti.exists_antilipschitzWith_domRestrict_of_approx`), which gives the bi-Lipschitz partition
-`TauCeti.exists_partition_lipschitz_antilipschitz_of_hasFDerivWithinAt`.
+The construction uses Mathlib's {name}`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`,
+with an absolute error scaled to each candidate linear map, so that on every piece the map is within
+any prescribed relative error $`\delta` of an injective linear map
+({forward}`TauCeti.exists_partition_linear_approximation_of_hasFDerivWithinAt`). For $`\delta < 1`
+such a piece has a Lipschitz inverse
+({name}`TauCeti.exists_antilipschitzWith_domRestrict_of_approx`), which gives the bi-Lipschitz
+partition {forward}`TauCeti.exists_partition_lipschitz_antilipschitz_of_hasFDerivWithinAt`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.3 (decomposition into injective pieces in the area formula).
 -/
 
@@ -38,10 +40,10 @@ open scoped NNReal ENNReal
 
 namespace TauCeti
 
-/-- A measurable set on which the derivative is injective has, for every `δ > 0`, a countable
-measurable partition into pieces `p n`, each with a linear map `A n` that is injective whenever
-the piece is nonempty and satisfies `‖f x - f y - A n (x - y)‖ ≤ δ ‖A n (x - y)‖` on the piece.
-No global Lipschitz assumption is needed. -/
+/-- A measurable set on which the derivative is injective has, for every $`\delta > 0`, a countable
+measurable partition into pieces $`p(n)`, each with a linear map $`A(n)` that is injective whenever
+the piece is nonempty and satisfies $`\|f x - f y - A n (x - y)\| \le \delta \|A n (x - y)\|` on the
+piece. No global Lipschitz assumption is needed. -/
 theorem exists_partition_linear_approximation_of_hasFDerivWithinAt
     {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
     [MeasurableSpace U] [BorelSpace U]

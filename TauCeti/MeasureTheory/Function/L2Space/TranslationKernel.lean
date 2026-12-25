@@ -12,36 +12,42 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Group.Convolution.Support
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
-# Vanishing of translation-kernel matrix coefficients on `L²(G, H)`
+# Vanishing of translation-kernel matrix coefficients on $`L^2(G, H)`
 
-Let `G` be a topological group with a left-invariant measure `μ`, finite on compact sets and
-positive on nonempty open sets, and let `H` be a complex inner product space. An operator-valued
-kernel `K : G → G → (H →L[ℂ] H)` pairs `ξ, η ∈ L²(G, H)` by the iterated integral
+Let $`G` be a topological group with a left-invariant measure $`\mu`, finite on compact sets and
+positive on nonempty open sets, and let $`H` be a complex inner product space. An operator-valued
+kernel $`K \colon G \to G \to (H \to_{L}[\mathbb{C}] H)` pairs $`\xi, \eta \in L^2(G, H)` by the
+iterated integral
 
-`∫ s, ∫ r, ⟪η r, K s r (ξ (s⁻¹ * r))⟫ dr ds`.
+$`\int \int \langle \eta(r), K(s, r)(\xi(s^{-1} r)) \rangle \, dr \, ds`.
 
 This is the form of the matrix coefficients of the integrated regular representations of crossed
-products, untwisted or twisted by a cocycle, where `K s r` combines the coefficient `f s` with the
-translation by `s` and any twisting factor. If `K` is strongly continuous jointly in both variables
-and vanishes for `s` outside a compact set, and all these pairings vanish, then `K s 1 = 0` for
-every `s`. The proof tests the pairing on scalar multiples `φ • v` and `g • w` of fixed vectors by
-continuous compactly supported functions: choosing `φ x = conj ⟪w, K x⁻¹ 1 v⟫` and
-`g r = ∫ s, φ (s⁻¹ r) ⟪w, K s r v⟫`, the pairing becomes `∫ conj (g r) g r`, so `g = 0`, and
-`g 1 = ∫ conj ⟪w, K s 1 v⟫ ⟪w, K s 1 v⟫`. No σ-finiteness of `μ` is used: the iterated integrals
-are swapped by Fubini's theorem for continuous compactly supported integrands.
+products, untwisted or twisted by a cocycle, where $`K(s, r)` combines the coefficient $`f(s)` with
+the translation by $`s` and any twisting factor. If $`K` is strongly continuous jointly in both
+variables and vanishes for $`s` outside a compact set, and all these pairings vanish, then
+$`K(s, 1) = 0` for every $`s`. The proof tests the pairing on scalar multiples $`\varphi \cdot v`
+and $`g \cdot w` of fixed vectors by continuous compactly supported functions: choosing
+$`\varphi(x) = \overline{\langle w, K(x^{-1}, 1) v \rangle}` and
+$`g(r) = \int \varphi(s^{-1} r) \langle w, K(s, r) v \rangle \, ds`, the pairing becomes
+$`\int \overline{g(r)} g(r) \, dr`, so $`g = 0`, and
+$`g(1) = \int \overline{\langle w, K(s, 1) v \rangle} \langle w, K(s, 1) v \rangle \, ds`. No
+σ-finiteness of $`\mu` is used: the iterated integrals are swapped by Fubini's theorem for
+continuous compactly supported integrands.
 
 The resulting statement is what makes regular representations of crossed products faithful on
 compactly supported functions when the coefficient representation is faithful.
 
 ## Main statements
 
-* `TauCeti.apply_one_eq_zero_of_forall_integral_integral_inner_eq_zero`: if every translation
-  kernel pairing of `K` on `L²(G, H)` vanishes, then `K s 1 = 0` for every `s`.
+* {forward}`TauCeti.apply_one_eq_zero_of_forall_integral_integral_inner_eq_zero`: if every translation
+  kernel pairing of $`K` on $`L^2(G, H)` vanishes, then $`K(s, 1) = 0` for every $`s`.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2 (regular representations of
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2 (regular representations of
   crossed products).
 -/
 
@@ -56,9 +62,10 @@ variable {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Me
   [BorelSpace G] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   {μ : Measure G} [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ]
 
-/-- On scalar test vectors `ξ r = φ r • v` and `η r = ψ r • w`, with `φ` continuous and `ψ`
-continuous and compactly supported, the translation-kernel pairing of `K` is
-`∫ r, conj (ψ r) * ∫ s, φ (s⁻¹ r) * ⟪w, K s r v⟫ ds dr`. -/
+/-- On scalar test vectors $`\xi r = \varphi r \cdot v` and $`\eta r = \psi r \cdot w`, with
+{lean}`φ` continuous and {lean}`ψ` continuous and compactly supported, the translation-kernel
+pairing of {lean}`K` is
+$`\int \overline{\psi(r)} \int \varphi(s^{-1} r) \langle w, K(s, r)(v) \rangle \, ds \, dr`. -/
 private theorem integral_integral_inner_toLp_smul {K : G → G → (H →L[ℂ] H)}
     (hKc : ∀ v, Continuous fun p : G × G => K p.1 p.2 v) (hKs : HasCompactSupport K)
     {φ ψ : G → ℂ} (hφ : Continuous φ) (hψ : Continuous ψ) (hψs : HasCompactSupport ψ) {v w : H}
@@ -89,10 +96,10 @@ private theorem integral_integral_inner_toLp_smul {K : G → G → (H →L[ℂ] 
 
 variable [μ.IsOpenPosMeasure]
 
-/-- Let `K : G → G → (H →L[ℂ] H)` be jointly strongly continuous and vanish for `s` outside a
-compact set. If the translation-kernel pairing
-`∫ s, ∫ r, ⟪η r, K s r (ξ (s⁻¹ * r))⟫ dr ds` vanishes for all `ξ, η ∈ L²(G, H)`, then
-`K s 1 = 0` for every `s`. -/
+/-- Let {lean}`K : G → G → (H →L[ℂ] H)` be jointly strongly continuous and vanish for {lean}`s`
+outside a compact set. If the translation-kernel pairing
+$`\int \int \langle \eta(r), K(s, r)(\xi(s^{-1} r)) \rangle \, dr \, ds` vanishes for all
+$`\xi, \eta \in L^2(G, H)`, then {lean}`K s 1 = 0` for every {lean}`s`. -/
 theorem apply_one_eq_zero_of_forall_integral_integral_inner_eq_zero {K : G → G → (H →L[ℂ] H)}
     (hKc : ∀ v, Continuous fun p : G × G => K p.1 p.2 v) (hKs : HasCompactSupport K)
     (h : ∀ ξ η : Lp H 2 μ, ∫ s, ∫ r, ⟪η r, K s r (ξ (s⁻¹ * r))⟫_ℂ ∂μ ∂μ = 0) (s : G) :

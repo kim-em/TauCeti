@@ -12,64 +12,72 @@ import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators on scalar `L¹` and dominated vector measures
+# Operators on scalar $`L^1` and dominated vector measures
 
-Let `μ` be a finite measure and `X` a Banach space. A bounded operator `T : L¹(μ) → X` on scalar
-`L¹` defines the vector measure `m_T(s) = T 𝟙_s`, whose variation satisfies `|m_T| ≤ ‖T‖ μ`.
-Conversely, a vector measure `m` with `|m| ≤ C μ` integrates scalar `L¹(μ)` functions,
-`φ ↦ ∫ φ dm`, with operator norm at most `C`; this needs no finiteness of `μ`. The two
-constructions are mutually inverse, so on a finite measure space bounded operators `L¹(μ) → X` are
-the same as `X`-valued vector measures dominated by a multiple of `μ`, and `‖T‖` is the least
-such multiple.
+Let $`\mu` be a finite measure and $`X` a Banach space. A bounded operator $`T : L^1(\mu) \to X` on
+scalar $`L^1` defines the vector measure $`m_T(s) = T 𝟙_s`, whose variation satisfies
+$`|m_T| \le \|T\| \mu`. Conversely, a vector measure $`m` with $`|m| \le C \mu` integrates scalar
+$`L^1(\mu)` functions, $`\varphi \mapsto \int \varphi \, dm`, with operator norm at most $`C`; this
+needs no finiteness of $`\mu`. The two constructions are mutually inverse, so on a finite measure
+space bounded operators $`L^1(\mu) \to X` are the same as $`X`-valued vector measures dominated by a
+multiple of $`\mu`, and $`\|T\|` is the least such multiple.
 
-An integrable density `f` of `m_T` is essentially bounded by `‖T‖`, and the integrable densities
-of `m_T` are exactly the functions `f` with `T φ = ∫ φ • f` for every `φ`. This reduces the
-representability of operators on `L¹` by essentially bounded densities to the existence of
-densities of dominated vector measures, which is the Radon–Nikodým property of `X`.
+An integrable density $`f` of $`m_T` is essentially bounded by $`\|T\|`, and the integrable
+densities of $`m_T` are exactly the functions $`f` with $`T(\varphi) = \int \varphi \cdot f` for
+every $`\varphi`. This reduces the representability of operators on $`L^1` by essentially bounded
+densities to the existence of densities of dominated vector measures, which is the Radon–Nikodým
+property of $`X`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.toVectorMeasure`: the vector measure `s ↦ T 𝟙_s` of a bounded operator
-  `T : L¹(μ) → X`, for a finite measure `μ`.
-* `ContinuousLinearMap.variation_toVectorMeasure_le`: `|m_T| ≤ ‖T‖ μ`.
-* `ContinuousLinearMap.restrict_toVectorMeasure`: for `L¹` of a restricted measure `μ|_s`, the
-  vector measure is carried by `s`.
-* `ContinuousLinearMap.toVectorMeasure_injective`: an operator is determined by its vector measure;
-  `T ↦ m_T` is additive and `𝕜`-homogeneous (`ContinuousLinearMap.toVectorMeasure_add`, …) and
-  natural in the target (`ContinuousLinearMap.toVectorMeasure_comp`).
-* `ContinuousLinearMap.opNNNorm_le_iff_variation_toVectorMeasure_le`: `‖T‖ ≤ C` if and only if
-  `|m_T| ≤ C μ`.
-* `MeasureTheory.VectorMeasure.integralL1CLM`: for `|m| ≤ C μ`, the operator `φ ↦ ∫ φ dm` on
-  scalar `L¹(μ)`, of norm at most `C` (`MeasureTheory.VectorMeasure.norm_integralL1CLM_le`). By
-  `MeasureTheory.VectorMeasure.integralL1CLM_apply` it is Mathlib's integral against `m`, and by
-  `MeasureTheory.VectorMeasure.eq_integralL1CLM_iff` it is the only operator sending `𝟙_s` to
-  `m s` for every measurable set `s` of finite `μ`-measure; it is additive, homogeneous and natural
-  in `m`.
-* `MeasureTheory.VectorMeasure.toVectorMeasure_integralL1CLM` and
-  `ContinuousLinearMap.integralL1CLM_toVectorMeasure`: the two constructions are inverse.
-* `ContinuousLinearMap.ae_eNorm_le_of_toVectorMeasure_eq_withDensityᵥ`: an integrable density of
-  `m_T` is essentially bounded by `‖T‖`.
-* `ContinuousLinearMap.toVectorMeasure_eq_withDensityᵥ_iff`: an integrable `f` is a density of
-  `m_T` if and only if `T φ = ∫ φ • f` for every `φ ∈ L¹(μ)`.
+* {forward}`ContinuousLinearMap.toVectorMeasure`: the vector measure $`s \mapsto T 𝟙_s` of a bounded
+  operator $`T : L^1(\mu) \to X`, for a finite measure $`\mu`.
+* {forward}`ContinuousLinearMap.variation_toVectorMeasure_le`: $`|m_T| \le \|T\| \mu`.
+* {forward}`ContinuousLinearMap.restrict_toVectorMeasure`: for $`L^1` of a restricted measure
+  $`\mu|_s`, the vector measure is carried by $`s`.
+* {forward}`ContinuousLinearMap.toVectorMeasure_injective`: an operator is determined by its vector
+  measure; $`T \mapsto m_T` is additive and $`\mathbb{k}`-homogeneous
+  ({forward}`ContinuousLinearMap.toVectorMeasure_add`, …) and natural in the target
+  ({forward}`ContinuousLinearMap.toVectorMeasure_comp`).
+* {forward}`ContinuousLinearMap.opNNNorm_le_iff_variation_toVectorMeasure_le`: $`\|T\| \le C` if and
+  only if $`|m_T| \le C \mu`.
+* {forward}`MeasureTheory.VectorMeasure.integralL1CLM`: for $`|m| \le C \mu`, the operator
+  $`\varphi \mapsto \int \varphi \, dm` on scalar $`L^1(\mu)`, of norm at most $`C`
+  ({forward}`MeasureTheory.VectorMeasure.norm_integralL1CLM_le`). By
+  {forward}`MeasureTheory.VectorMeasure.integralL1CLM_apply` it is Mathlib's integral against $`m`,
+  and by {forward}`MeasureTheory.VectorMeasure.eq_integralL1CLM_iff` it is the only operator sending
+  $`𝟙_s` to $`m(s)` for every measurable set $`s` of finite $`\mu`-measure; it is additive,
+  homogeneous and natural in $`m`.
+* {forward}`MeasureTheory.VectorMeasure.toVectorMeasure_integralL1CLM` and
+  {forward}`ContinuousLinearMap.integralL1CLM_toVectorMeasure`: the two constructions are inverse.
+* {forward}`ContinuousLinearMap.ae_eNorm_le_of_toVectorMeasure_eq_withDensityᵥ`: an integrable
+  density of $`m_T` is essentially bounded by $`\|T\|`.
+* {forward}`ContinuousLinearMap.toVectorMeasure_eq_withDensityᵥ_iff`: an integrable $`f` is a
+  density of $`m_T` if and only if $`T(\varphi) = \int \varphi \cdot f` for every
+  $`\varphi \in L^1(\mu)`.
 
 ## Provenance
 
-The forward construction `ContinuousLinearMap.toVectorMeasure`, its basic API and the helper lemmas
-it uses (the indicator bound `ContinuousLinearMap.eNorm_apply_indicatorConstLp_le`, the extension
-principle `ContinuousLinearMap.ext_indicatorConstLp`, the disjoint-support additivity
-`Disjoint.eLpNorm_one_add` and the domination
-`MeasureTheory.VectorMeasure.dominatedFinMeasAdditive_transpose_of_variation_le`) are adapted from
-the Lean formalization in the closed pull request
+The forward construction {forward}`ContinuousLinearMap.toVectorMeasure`, its basic API and the
+helper lemmas it uses (the indicator bound
+{name}`ContinuousLinearMap.eNorm_apply_indicatorConstLp_le`, the extension principle
+{name}`ContinuousLinearMap.ext_indicatorConstLp`, the disjoint-support additivity
+{name}`Disjoint.eLpNorm_one_add` and the domination
+{name}`MeasureTheory.VectorMeasure.dominatedFinMeasAdditive_transpose_of_variation_le`) are adapted
+from the Lean formalization in the closed pull request
 [TauCetiProject/TauCeti#46804](https://github.com/TauCetiProject/TauCeti/pull/46804), written by
 another Tau Ceti contributor.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, AMS, 1977,
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, AMS, 1977,
   Chapter III, §1.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I, Springer,
   2016, §1.3.
 -/
 
@@ -89,16 +97,17 @@ section ToVectorMeasure
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 X] [IsFiniteMeasure μ] (T : Lp 𝕜 1 μ →L[𝕜] X)
 
 omit [IsFiniteMeasure μ] in
-/-- The bound `‖T 𝟙_s‖ ≤ ‖T‖ μ(s)`, stated against the measure `‖T‖ μ` that dominates the vector
-measure of `T`. -/
+/-- The bound $`\|T 𝟙_s\| \le \|T\| \mu(s)`, stated against the measure $`\|T\| \mu` that dominates
+the vector measure of {lean}`T`. -/
 private theorem eNorm_apply_indicatorConstLp_one_le_smul {s : Set S} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) : ‖T (indicatorConstLp 1 hs hμs (1 : 𝕜))‖ₑ ≤ (‖T‖₊ • μ) s :=
   (T.eNorm_apply_indicatorConstLp_one_le hs hμs).trans_eq <| by
     rw [smul_apply, ENNReal.smul_def, smul_eq_mul, eNorm_eq_nnNorm]
 
 open Classical in
-/-- The vector measure `s ↦ T 𝟙_s` of a bounded operator `T` on scalar `L¹` of a finite measure.
-It is countably additive because it is dominated by the finite measure `‖T‖ μ`. -/
+/-- The vector measure $`s \mapsto T 𝟙_s` of a bounded operator {lean}`T` on scalar $`L^1` of a
+finite measure. It is countably additive because it is dominated by the finite measure $`\|T\| \mu`.
+-/
 def toVectorMeasure : VectorMeasure S X :=
   VectorMeasure.of_additive_of_le_measure (μ := ‖T‖₊ • μ)
     (fun s ↦ if hs : MeasurableSet s then T (indicatorConstLp 1 hs (measure_ne_top μ s) 1) else 0)
@@ -112,7 +121,8 @@ def toVectorMeasure : VectorMeasure S X :=
         map_add])
     (fun _ hs ↦ by simp [hs])
 
-/-- The vector measure of `T` evaluates `T` on the indicator class of a measurable set. -/
+/-- The vector measure of {lean}`T` evaluates {lean}`T` on the indicator class of a measurable set.
+-/
 @[simp]
 theorem toVectorMeasure_apply {s : Set S} (hs : MeasurableSet s) :
     T.toVectorMeasure s = T (indicatorConstLp 1 hs (measure_ne_top μ s) 1) := by
@@ -120,8 +130,8 @@ theorem toVectorMeasure_apply {s : Set S} (hs : MeasurableSet s) :
   -- the given set function, so we unfold it.
   simp [toVectorMeasure, VectorMeasure.of_additive_of_le_measure, hs]
 
-/-- An operator on scalar `L¹` sends the indicator class `c 𝟙_s` to `c` times the value of its
-vector measure at `s`. -/
+/-- An operator on scalar $`L^1` sends the indicator class $`c 𝟙_s` to {lean}`c` times the value of
+its vector measure at {lean}`s`. -/
 theorem apply_indicatorConstLp_eq_smul_toVectorMeasure {s : Set S} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) (c : 𝕜) :
     T (indicatorConstLp 1 hs hμs c) = c • T.toVectorMeasure s := by
@@ -160,7 +170,8 @@ theorem toVectorMeasure_sub (T' : Lp 𝕜 1 μ →L[𝕜] X) :
   ext s hs
   simp [toVectorMeasure_apply _ hs]
 
-/-- Composing with a bounded operator `L` on the target applies `L` to the vector measure. -/
+/-- Composing with a bounded operator {lean}`L` on the target applies {lean}`L` to the vector
+measure. -/
 @[simp]
 theorem toVectorMeasure_comp {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] (L : X →L[𝕜] Y) :
     (L ∘L T).toVectorMeasure = VectorMeasure.mapRangeL L T.toVectorMeasure := by
@@ -168,23 +179,24 @@ theorem toVectorMeasure_comp {Y : Type*} [NormedAddCommGroup Y] [NormedSpace �
   rw [toVectorMeasure_apply _ hs, VectorMeasure.mapRangeL_apply, toVectorMeasure_apply _ hs,
     comp_apply]
 
-/-- The variation of the vector measure of `T` is at most `‖T‖ μ`. -/
+/-- The variation of the vector measure of {lean}`T` is at most $`\|T\| \mu`. -/
 theorem variation_toVectorMeasure_le : T.toVectorMeasure.variation ≤ ‖T‖₊ • μ :=
   VectorMeasure.variation_le_of_forall_eNorm_le fun s hs ↦ by
     rw [toVectorMeasure_apply T hs]
     exact T.eNorm_apply_indicatorConstLp_one_le_smul hs (measure_ne_top μ s)
 
-/-- The vector measure of `T` has finite variation. -/
+/-- The vector measure of {lean}`T` has finite variation. -/
 instance isFiniteMeasure_variation_toVectorMeasure :
     IsFiniteMeasure T.toVectorMeasure.variation :=
   isFiniteMeasure_of_le _ T.variation_toVectorMeasure_le
 
-/-- The variation of the vector measure of `T` is absolutely continuous with respect to `μ`. -/
+/-- The variation of the vector measure of {lean}`T` is absolutely continuous with respect to
+{lean}`μ`. -/
 theorem variation_toVectorMeasure_absolutelyContinuous : T.toVectorMeasure.variation ≪ μ :=
   Measure.absolutelyContinuous_of_le_smul (by
     simpa only [ENNReal.smul_def] using T.variation_toVectorMeasure_le)
 
-/-- An operator on scalar `L¹` of a finite measure is determined by its vector measure. -/
+/-- An operator on scalar $`L^1` of a finite measure is determined by its vector measure. -/
 theorem toVectorMeasure_injective :
     Function.Injective (toVectorMeasure : (Lp 𝕜 1 μ →L[𝕜] X) → VectorMeasure S X) := by
   intro T T' h
@@ -192,14 +204,14 @@ theorem toVectorMeasure_injective :
   rw [apply_indicatorConstLp_eq_smul_toVectorMeasure,
     apply_indicatorConstLp_eq_smul_toVectorMeasure, h]
 
-/-- The vector measure of `T` determines `T`. -/
+/-- The vector measure of {lean}`T` determines {lean}`T`. -/
 @[simp]
 theorem toVectorMeasure_inj {T' : Lp 𝕜 1 μ →L[𝕜] X} :
     T.toVectorMeasure = T'.toVectorMeasure ↔ T = T' :=
   toVectorMeasure_injective.eq_iff
 
-/-- The operator norm of `T` is at most `C` if and only if the variation of its vector measure is
-at most `C μ`. -/
+/-- The operator norm of {lean}`T` is at most {lean}`C` if and only if the variation of its vector
+measure is at most $`C \mu`. -/
 theorem opNNNorm_le_iff_variation_toVectorMeasure_le {C : ℝ≥0} :
     ‖T‖₊ ≤ C ↔ T.toVectorMeasure.variation ≤ C • μ := by
   refine ⟨fun h ↦ T.variation_toVectorMeasure_le.trans fun s ↦ ?_, fun h ↦ ?_⟩
@@ -231,8 +243,8 @@ section Restrict
 
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 X] {s : Set S} [IsFiniteMeasure (μ.restrict s)]
 
-/-- The vector measure of an operator on scalar `L¹` of a restricted measure `μ|_s` is carried
-by `s`. -/
+/-- The vector measure of an operator on scalar $`L^1` of a restricted measure $`\mu|_s` is carried
+by {lean}`s`. -/
 @[simp]
 theorem restrict_toVectorMeasure (hs : MeasurableSet s) (T : Lp 𝕜 1 (μ.restrict s) →L[𝕜] X) :
     T.toVectorMeasure.restrict s = T.toVectorMeasure := by
@@ -255,9 +267,10 @@ variable [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X] [Module 
   [IsScalarTower ℝ 𝕜 X] [CompleteSpace X] (m : VectorMeasure S X) {C : ℝ≥0}
 
 variable (𝕜) in
-/-- The bounded operator `φ ↦ ∫ φ dm` on scalar `L¹(μ)` defined by a vector measure `m` with
-`|m| ≤ C μ`. It is the extension to `L¹(μ)` of `c 𝟙_s ↦ c • m s`; its values do not depend on the
-bound `C` (`MeasureTheory.VectorMeasure.integralL1CLM_apply`). -/
+/-- The bounded operator $`\varphi \mapsto \int \varphi \, dm` on scalar $`L^1(\mu)` defined by a
+vector measure {lean}`m` with $`|m| \le C \mu`. It is the extension to $`L^1(\mu)` of
+$`c 𝟙_s \mapsto c \cdot m s`; its values do not depend on the bound {lean}`C`
+({forward}`MeasureTheory.VectorMeasure.integralL1CLM_apply`). -/
 def integralL1CLM (hm : m.variation ≤ C • μ) : Lp 𝕜 1 μ →L[𝕜] X :=
   L1.setToL1' 𝕜 (m.dominatedFinMeasAdditive_transpose_of_variation_le
       (ContinuousLinearMap.lsmul ℝ 𝕜) hm) fun c s x ↦ by
@@ -265,7 +278,7 @@ def integralL1CLM (hm : m.variation ≤ C • μ) : Lp 𝕜 1 μ →L[𝕜] X :=
 
 variable {m}
 
-/-- The operator `integralL1CLM` sends `c 𝟙_s` to `c • m s`. -/
+/-- The operator {name}`integralL1CLM` sends $`c 𝟙_s` to {lean}`c • m s`. -/
 @[simp]
 theorem integralL1CLM_indicatorConstLp (hm : m.variation ≤ C • μ) {s : Set S}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : 𝕜) :
@@ -273,7 +286,7 @@ theorem integralL1CLM_indicatorConstLp (hm : m.variation ≤ C • μ) {s : Set 
   rw [integralL1CLM, ← L1.setToL1_eq_setToL1', L1.setToL1_indicatorConstLp,
     transpose_lsmul_apply]
 
-/-- The operator `integralL1CLM` is the integral against the vector measure `m`. -/
+/-- The operator {name}`integralL1CLM` is the integral against the vector measure {lean}`m`. -/
 theorem integralL1CLM_apply (hm : m.variation ≤ C • μ) (φ : Lp 𝕜 1 μ) :
     m.integralL1CLM 𝕜 hm φ = ∫ᵛ x, φ x ∂[ContinuousLinearMap.lsmul ℝ 𝕜; m] := by
   rw [integralL1CLM, ← L1.setToL1_eq_setToL1', ← L1.setToFun_eq_setToL1,
@@ -281,7 +294,7 @@ theorem integralL1CLM_apply (hm : m.variation ≤ C • μ) (φ : Lp 𝕜 1 μ) 
   exact setToFun_congr_measure_of_integrable C ENNReal.coe_ne_top
     (by simpa only [ENNReal.smul_def] using hm) _ _ _ (L1.integrable_coeFn φ)
 
-/-- The operator `integralL1CLM` multiplies norms by at most `C`. -/
+/-- The operator {name}`integralL1CLM` multiplies norms by at most {lean}`C`. -/
 theorem norm_integralL1CLM_apply_le (hm : m.variation ≤ C • μ) (φ : Lp 𝕜 1 μ) :
     ‖m.integralL1CLM 𝕜 hm φ‖ ≤ C * ‖φ‖ := by
   have hB : ‖(ContinuousLinearMap.lsmul ℝ 𝕜 : 𝕜 →L[ℝ] X →L[ℝ] X)‖ ≤ 1 :=
@@ -291,8 +304,8 @@ theorem norm_integralL1CLM_apply_le (hm : m.variation ≤ C • μ) (φ : Lp �
   gcongr
   exact mul_le_of_le_one_right C.coe_nonneg hB
 
-/-- A bounded operator on scalar `L¹(μ)` is the integral against `m` if and only if it sends the
-indicator class of every measurable set `s` of finite measure to `m s`. -/
+/-- A bounded operator on scalar $`L^1(\mu)` is the integral against {lean}`m` if and only if it
+sends the indicator class of every measurable set $`s` of finite measure to $`m(s)`. -/
 theorem eq_integralL1CLM_iff (hm : m.variation ≤ C • μ) {T : Lp 𝕜 1 μ →L[𝕜] X} :
     T = m.integralL1CLM 𝕜 hm ↔
       ∀ (s : Set S) (hs : MeasurableSet s) (hμs : μ s ≠ ∞), T (indicatorConstLp 1 hs hμs 1) = m s :=
@@ -302,7 +315,7 @@ theorem eq_integralL1CLM_iff (hm : m.variation ≤ C • μ) {T : Lp 𝕜 1 μ �
   rw [integralL1CLM_indicatorConstLp, TauCeti.indicatorConstLp_eq_smul_one, _root_.map_smul,
     h s hs hμs]
 
-/-- The operator `integralL1CLM` does not depend on the bound used to define it. -/
+/-- The operator {name}`integralL1CLM` does not depend on the bound used to define it. -/
 theorem integralL1CLM_congr_bound {C' : ℝ≥0} (hm : m.variation ≤ C • μ)
     (hm' : m.variation ≤ C' • μ) : m.integralL1CLM 𝕜 hm = m.integralL1CLM 𝕜 hm' :=
   (eq_integralL1CLM_iff hm').2 fun s hs hμs ↦ by rw [integralL1CLM_indicatorConstLp, one_smul]
@@ -331,8 +344,8 @@ theorem integralL1CLM_sub {m' : VectorMeasure S X} {C' C'' : ℝ≥0} (hm : m.va
     (m - m').integralL1CLM 𝕜 hmm' = m.integralL1CLM 𝕜 hm - m'.integralL1CLM 𝕜 hm' :=
   ((eq_integralL1CLM_iff hmm').2 fun s hs hμs ↦ by simp).symm
 
-/-- Integration against the image of `m` under a bounded operator `L` is `L` composed with the
-integral against `m`. -/
+/-- Integration against the image of {lean}`m` under a bounded operator {lean}`L` is {lean}`L`
+composed with the integral against {lean}`m`. -/
 theorem integralL1CLM_mapRangeL {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [Module 𝕜 Y]
     [IsBoundedSMul 𝕜 Y] [IsScalarTower ℝ 𝕜 Y] [CompleteSpace Y] (L : X →L[𝕜] Y) {C' : ℝ≥0}
     (hm : m.variation ≤ C • μ) (hLm : (mapRangeL L m).variation ≤ C' • μ) :
@@ -353,11 +366,11 @@ section NontriviallyNormedField
 variable [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X] [NormedSpace 𝕜 X]
   [IsScalarTower ℝ 𝕜 X] [CompleteSpace X] {m : VectorMeasure S X} {C : ℝ≥0}
 
-/-- The operator `integralL1CLM` has norm at most `C`. -/
+/-- The operator {name}`integralL1CLM` has norm at most {lean}`C`. -/
 theorem norm_integralL1CLM_le (hm : m.variation ≤ C • μ) : ‖m.integralL1CLM 𝕜 hm‖ ≤ C :=
   ContinuousLinearMap.opNorm_le_bound _ C.coe_nonneg (norm_integralL1CLM_apply_le hm)
 
-/-- On a finite measure space, the vector measure of `integralL1CLM` is `m`. -/
+/-- On a finite measure space, the vector measure of {name}`integralL1CLM` is {lean}`m`. -/
 @[simp]
 theorem toVectorMeasure_integralL1CLM [IsFiniteMeasure μ] (hm : m.variation ≤ C • μ) :
     (m.integralL1CLM 𝕜 hm).toVectorMeasure = m := by
@@ -375,8 +388,8 @@ section RoundTrip
 variable [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace ℝ X] [NormedSpace 𝕜 X]
   [IsScalarTower ℝ 𝕜 X] [CompleteSpace X] [IsFiniteMeasure μ] (T : Lp 𝕜 1 μ →L[𝕜] X)
 
-/-- On a finite measure space, integrating against the vector measure of `T` recovers `T`, for any
-bound `C` on its variation. -/
+/-- On a finite measure space, integrating against the vector measure of {lean}`T` recovers
+{lean}`T`, for any bound {lean}`C` on its variation. -/
 @[simp]
 theorem integralL1CLM_toVectorMeasure {C : ℝ≥0} (hT : T.toVectorMeasure.variation ≤ C • μ) :
     T.toVectorMeasure.integralL1CLM 𝕜 hT = T :=
@@ -389,7 +402,8 @@ section Density
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 X] [NormedSpace ℝ X] [CompleteSpace X]
   [IsFiniteMeasure μ] (T : Lp 𝕜 1 μ →L[𝕜] X)
 
-/-- An integrable density `f` of the vector measure of `T` is essentially bounded by `‖T‖`. -/
+/-- An integrable density {lean}`f` of the vector measure of {lean}`T` is essentially bounded by
+$`\|T\|`. -/
 theorem ae_eNorm_le_of_toVectorMeasure_eq_withDensityᵥ {f : S → X} (hf : Integrable f μ)
     (hT : T.toVectorMeasure = μ.withDensityᵥ f) : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖T‖₊ := by
   rw [← Measure.variation_withDensityᵥ_le_smul_iff hf, ← hT, ← ENNReal.smul_def]
@@ -397,8 +411,9 @@ theorem ae_eNorm_le_of_toVectorMeasure_eq_withDensityᵥ {f : S → X} (hf : Int
 
 variable [SMulCommClass ℝ 𝕜 X]
 
-/-- An integrable function `f` is a density of the vector measure of `T` if and only if `f`
-represents `T`, that is, `T φ = ∫ φ • f` for every `φ ∈ L¹(μ)`. -/
+/-- An integrable function {lean}`f` is a density of the vector measure of {lean}`T` if and only if
+{lean}`f` represents {lean}`T`, that is, $`T(\varphi) = \int \varphi \cdot f` for every
+$`\varphi \in L^1(\mu)`. -/
 theorem toVectorMeasure_eq_withDensityᵥ_iff {f : S → X} (hf : Integrable f μ) :
     T.toVectorMeasure = μ.withDensityᵥ f ↔ ∀ φ : Lp 𝕜 1 μ, T φ = ∫ x, φ x • f x ∂μ := by
   refine ⟨fun hT ↦ ?_, fun h ↦ ?_⟩

@@ -8,15 +8,19 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward integrals of weighted measures on standard Borel carriers
 
-This file gives `MeasureTheory.lintegral_map_withDensity_of_injOn`: the pushforward Lebesgue
-integral of a weighted measure `μ.withDensity d` under a map `f` that is measurable and injective
-on a standard Borel carrier `s` of `d`, into a countably separated codomain, valid for any
-nonnegative integrand without measurability assumptions. It sits in `Constructions/Polish/`
-because the proof uses Lusin–Souslin (`Measurable.measurableEmbedding`).
+This file gives {forward}`MeasureTheory.lintegral_map_withDensity_of_injOn`: the pushforward
+Lebesgue integral of a weighted measure {name}`MeasureTheory.Measure.withDensity` of μ with density
+d under a map $`f` that is measurable and injective on a standard Borel carrier $`s` of $`d`, into a
+countably separated codomain, valid for any nonnegative integrand without measurability assumptions.
+It sits in the Constructions/Polish directory because the proof uses Lusin–Souslin
+({name}`Measurable.measurableEmbedding`).
 -/
 
 public section
@@ -25,9 +29,9 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- **Pushforward integral of a weighted measure into a countably separated codomain**, for an
+/-- *Pushforward integral of a weighted measure into a countably separated codomain*, for an
 a.e.-measurable, a.e.-finite density and a map measurable and injective on a standard Borel carrier
-of the density, valid for any nonnegative integrand `g` without measurability assumptions. -/
+of the density, valid for any nonnegative integrand {lean}`g` without measurability assumptions. -/
 theorem lintegral_map_withDensity_of_injOn
     {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace.CountablySeparated β]
     {μ : Measure α} {s : Set α} [StandardBorelSpace s]

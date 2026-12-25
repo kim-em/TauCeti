@@ -7,43 +7,49 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.SpinC
 public import TauCeti.LowDimTopology.Plumbing.Weight.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spin^c translation equivariance of the plumbing-lattice weight function
 
-Némethi's lattice homology is built from the local weight function `χ_k(x)` for a characteristic
-covector `k` and lattice point `x`. Two characteristic covectors index the *same* spin^c structure
-exactly when they differ by an element of `2 · A(V)`, where `A` is the intersection form: the
-covectors `k` and `k + 2 · A l` for `l : V → ℤ` are two representatives of one spin^c structure.
-The lattice homology attached to the two representatives must agree, and the isomorphism between
-them is the translation of the lattice argument by `l`.
+Némethi's lattice homology is built from the local weight function $`\chi_k(x)` for a characteristic
+covector $`k` and lattice point $`x`. Two characteristic covectors index the _same_ spin^c structure
+exactly when they differ by an element of $`2 \cdot A(V)`, where $`A` is the intersection form: the
+covectors $`k` and $`k + 2 \cdot A l` for $`l : V \to \mathbb{Z}` are two representatives of one
+spin^c structure. The lattice homology attached to the two representatives must agree, and the
+isomorphism between them is the translation of the lattice argument by $`l`.
 
 This file proves the weight-level statement underlying that isomorphism: shifting the covector by
-`2 · A l` translates the weight function by `l`, up to the additive constant `χ_k(l)`,
+$`2 \cdot A l` translates the weight function by $`l`, up to the additive constant $`\chi_k(l)`,
 
-`χ_{k + 2·A l}(x) = χ_k(x + l) - χ_k(l)`.
+$`\chi_{k + 2\cdot A l}(x) = \chi_k(x + l) - \chi_k(l)`.
 
-The proof combines the covector-shift formula `characteristicWeight_addTwoMul` (`Weight/Basic`)
-with the polarization identity `characteristicWeight_add` (`Weight/Polarization`): both sides
-reduce to `χ_k(x) - A(x, l)`. Reading the identity through the weight grading, the sublevel sets of
-the two representatives correspond under the `l`-translation with a constant grading shift, which is
+The proof combines the covector-shift formula
+{name (full := TauCeti.PlumbingGraph.characteristicWeight_addTwoMul)}`characteristicWeight_addTwoMul`
+({module}`TauCeti.LowDimTopology.Plumbing.Weight.Basic`) with the polarization identity
+{name (full := TauCeti.PlumbingGraph.characteristicWeight_add)}`characteristicWeight_add`
+({module}`TauCeti.LowDimTopology.Plumbing.Weight.Polarization`): both sides reduce to
+$`\chi_k(x) - A(x, l)`. Reading the identity through the weight grading, the sublevel sets of the
+two representatives correspond under the $`l`-translation with a constant grading shift, which is
 exactly the degree-preserving bijection of cubical generators that the spin^c invariance of lattice
 homology uses.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec`: shifting the covector by `2 · A l`
-  subtracts the intersection pairing `A(x, l)` from the weight.
-* `TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec_eq_sub`: the translation equivariance
-  `χ_{k + 2·A l}(x) = χ_k(x + l) - χ_k(l)`.
-* `TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec_le_iff`: the sublevel sets of the two
-  spin^c representatives correspond under the `l`-translation, with the constant grading shift
-  `χ_k(l)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec`: shifting the covector by
+  $`2 \cdot A l` subtracts the intersection pairing $`A(x, l)` from the weight.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec_eq_sub`: the translation
+  equivariance $`\chi_{k + 2\cdot A l}(x) = \chi_k(x + l) - \chi_k(l)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec_le_iff`: the sublevel sets of
+  the two spin^c representatives correspond under the $`l`-translation, with the constant grading
+  shift $`\chi_k(l)`.
 
 ## References
 
-The equivariance `χ_{k + 2·A l}(x) = χ_k(x + l) - χ_k(l)` is the weight-level form of the
-translation isomorphism between representatives of a spin^c structure; see Némethi,
+The equivariance $`\chi_{k + 2\cdot A l}(x) = \chi_k(x + l) - \chi_k(l)` is the weight-level form of
+the translation isomorphism between representatives of a spin^c structure; see Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), after Ozsváth--Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
@@ -56,8 +62,8 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
-/-- Shifting a characteristic covector by `2 · A l`, the covector representing the same spin^c
-structure translated by `l`, subtracts the intersection pairing `A(x, l)` from the weight. This is
+/-- Shifting a characteristic covector by $`2 \cdot A l`, the covector representing the same spin^c
+structure translated by $`l`, subtracts the intersection pairing $`A(x, l)` from the weight. This is
 the covector-shift half of the translation equivariance. -/
 theorem characteristicWeight_addTwoMulVec (k : P.characteristicVectors) (m x : V → ℤ) :
     P.characteristicWeight (P.addTwoMulVec k m) x =
@@ -65,23 +71,24 @@ theorem characteristicWeight_addTwoMulVec (k : P.characteristicVectors) (m x : V
   rw [← addTwoMul_mulVec, characteristicWeight_addTwoMul, sum_intersectionMatrix_mulVec_mul]
 
 /-- Spin^c translation equivariance of Némethi's weight function: shifting the characteristic
-covector by `2 · A l` translates the weight by `l`, up to the additive constant `χ_k(l)`,
+covector by $`2 \cdot A l` translates the weight by $`l`, up to the additive constant $`\chi_k(l)`,
 
-`χ_{k + 2·A l}(x) = χ_k(x + l) - χ_k(l)`.
+$`\chi_{k + 2\cdot A l}(x) = \chi_k(x + l) - \chi_k(l)`.
 
-The two representatives `k` and `k + 2·A l` of one spin^c structure therefore have weight functions
-that agree after translating the lattice argument by `l`; this is the weight-level statement behind
-the translation isomorphism of the associated lattice homologies. -/
+The two representatives {lean}`k` and $`k + 2\cdot A l` of one spin^c structure therefore have
+weight functions that agree after translating the lattice argument by $`l`; this is the weight-level
+statement behind the translation isomorphism of the associated lattice homologies. -/
 theorem characteristicWeight_addTwoMulVec_eq_sub (k : P.characteristicVectors) (m x : V → ℤ) :
     P.characteristicWeight (P.addTwoMulVec k m) x =
       P.characteristicWeight k (x + m) - P.characteristicWeight k m := by
   rw [characteristicWeight_addTwoMulVec, characteristicWeight_add]
   ring
 
-/-- The sublevel sets of two spin^c representatives correspond under the `l`-translation, with a
-constant grading shift by `χ_k(l)`: a point `x` has shifted-covector weight at most `n` exactly when
-its `l`-translate has original weight at most `n + χ_k(l)`. This is the degree-preserving bijection
-of cubical generators underlying the spin^c invariance of lattice homology. -/
+/-- The sublevel sets of two spin^c representatives correspond under the $`l`-translation, with a
+constant grading shift by $`\chi_k(l)`: a point {lean}`x` has shifted-covector weight at most
+{lean}`n` exactly when its $`l`-translate has original weight at most $`n + \chi_k(l)`. This is the
+degree-preserving bijection of cubical generators underlying the spin^c invariance of lattice
+homology. -/
 theorem characteristicWeight_addTwoMulVec_le_iff (k : P.characteristicVectors) (m x : V → ℤ)
     (n : ℤ) :
     P.characteristicWeight (P.addTwoMulVec k m) x ≤ n ↔

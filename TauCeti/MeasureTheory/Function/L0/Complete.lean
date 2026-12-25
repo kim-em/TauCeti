@@ -9,11 +9,13 @@ public import TauCeti.MeasureTheory.Function.L0.Convergence
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Completeness of convergence in measure
 
-For a complete pseudometric target `E`, the bounded integral pseudometric on
-`TauCeti.L0 E μ` is complete for every finite measure `μ`.
+For a complete pseudometric target $`E`, the bounded integral pseudometric on
+$`\operatorname{L0}(E, \mu)` is complete for every finite measure $`\mu`.
 Thus Cauchy sequences of random variables have limits without integrability assumptions
 on the random variables themselves.
 -/

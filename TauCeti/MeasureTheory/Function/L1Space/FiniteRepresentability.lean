@@ -9,18 +9,20 @@ public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Basic
 public import TauCeti.Analysis.Normed.Lp.Basic
 public import TauCeti.MeasureTheory.Function.SimpleFunc.L1
 
+set_option doc.verso true
+
 /-!
 # Finite representability of real L¹ in ℓ¹
 
-Every finite-dimensional subspace of real `L¹(μ)` embeds into `ℓ¹(ℕ)` with arbitrarily small
-norm distortion, for an arbitrary measure `μ`. Thus estimates inherited under finite
-representability can be transferred from the sequence space to the function space.
+Every finite-dimensional subspace of real $`L^1(\mu)` embeds into $`\mathcal{l}^1(\mathbb{N})` with
+arbitrarily small norm distortion, for an arbitrary measure $`\mu`. Thus estimates inherited under
+finite representability can be transferred from the sequence space to the function space.
 
 A finite family of integrable simple functions has one common finite partition. Weighting
 its values by the masses of the cells preserves the L¹ norm of every linear combination.
 Approximating a finite-dimensional inclusion by a simple-function-valued operator gives the
-finite representability theorem via `LinearIsometry.finitelyRepresentable_of_denseRange`.
-No finiteness or σ-finiteness assumption on `μ` is needed.
+finite representability theorem via {name}`LinearIsometry.finitelyRepresentable_of_denseRange`.
+No finiteness or σ-finiteness assumption on $`\mu` is needed.
 
 ## References
 
@@ -42,9 +44,9 @@ namespace ContinuousLinearMap
 variable {Ω V : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A simple-function-valued operator on a finite-dimensional real space has the same
-pointwise norms as an operator into `ℓ¹(ℕ)`. In particular, an injective such operator can
-be realized inside the sequence space without changing its distortion. -/
+/-- A simple-function-valued operator on a finite-dimensional real space has the same pointwise
+norms as an operator into $`\mathcal{l}^1(\mathbb{N})`. In particular, an injective such operator
+can be realized inside the sequence space without changing its distortion. -/
 theorem exists_norm_eq_lp_of_simpleFunc (U : V →L[ℝ] Lp.simpleFunc ℝ 1 μ) :
     ∃ T : V →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 1, ∀ x, ‖T x‖ = ‖U x‖ := by
   classical
@@ -79,7 +81,7 @@ namespace TauCeti
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- Real `L¹` over any measure is finitely representable in real `ℓ¹(ℕ)`. -/
+/-- Real $`L^1` over any measure is finitely representable in real $`\mathcal{l}^1(\mathbb{N})`. -/
 theorem finitelyRepresentable_L1_lp (μ : Measure Ω) :
     FinitelyRepresentable ℝ (Lp ℝ 1 μ) (lp (fun _ : ℕ ↦ ℝ) 1) := by
   let I : Lp.simpleFunc ℝ 1 μ →ₗᵢ[ℝ] Lp ℝ 1 μ :=

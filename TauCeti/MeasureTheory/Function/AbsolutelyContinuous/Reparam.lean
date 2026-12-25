@@ -12,6 +12,8 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Order.MinMax
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Absolutely continuous monotone changes of parameter
 
@@ -19,7 +21,7 @@ Composing an absolutely continuous metric-valued curve with an absolutely contin
 change of parameter preserves absolute continuity. Monotonicity is required only on the parameter
 interval, and the change of parameter may have constant pieces or unbounded speed. Affine changes
 of parameter, of any slope, both preserve and reflect absolute continuity; in particular so does
-the affine normalization of the parameter interval to `[0, 1]`.
+the affine normalization of the parameter interval to $`[0, 1]`.
 -/
 
 public section
@@ -140,9 +142,9 @@ theorem absolutelyContinuousOnInterval_comp_mul_add_iff (γ : ℝ → X) (c d a 
     rwa [ha, hb]
   simpa only [hinv] using h₁.comp_mul_add
 
-/-- A metric-valued curve is absolutely continuous on `uIcc a b` exactly when its affine
-normalization to the unit interval is absolutely continuous on `uIcc 0 1`. Reversed and constant
-parameter intervals are allowed. -/
+/-- A metric-valued curve is absolutely continuous on {lean}`uIcc a b` exactly when its affine
+normalization to the unit interval is absolutely continuous on {lean}`uIcc 0 1`. Reversed and
+constant parameter intervals are allowed. -/
 @[simp]
 theorem absolutelyContinuousOnInterval_comp_lineMap_iff {γ : ℝ → X} {a b : ℝ} :
     AbsolutelyContinuousOnInterval (γ ∘ AffineMap.lineMap a b) 0 1 ↔

@@ -14,14 +14,22 @@ public import Mathlib.Algebra.Ring.TransferInstance
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic operations on random variables
 
 Algebraic operations are inherited from the native almost-everywhere classes at their natural
 topological assumptions, giving monoid, group, semiring, ring, module, and algebra instances
-together with bundled equivalences (`addEquivAEEqFun`, `linearEquivAEEqFun`, `ringEquivAEEqFun`,
-`algEquivAEEqFun`) and bundled `Lᵖ` embeddings (`ofLpAddMonoidHom`, `ofLpLinearMap`, `ofLpCLM`).
+together with bundled equivalences ({forward (full := TauCeti.L0.addEquivAEEqFun)}`addEquivAEEqFun`,
+{forward (full := TauCeti.L0.linearEquivAEEqFun)}`linearEquivAEEqFun`,
+{forward (full := TauCeti.L0.ringEquivAEEqFun)}`ringEquivAEEqFun`,
+{forward (full := TauCeti.L0.algEquivAEEqFun)}`algEquivAEEqFun`) and bundled $`L^p` embeddings
+({forward (full := TauCeti.L0.ofLpAddMonoidHom)}`ofLpAddMonoidHom`,
+{forward (full := TauCeti.L0.ofLpLinearMap)}`ofLpLinearMap`,
+{forward (full := TauCeti.L0.ofLpCLM)}`ofLpCLM`).
 
 On finite measure spaces the bounded integral pseudometric is invariant under isometric scalar
 actions and left/right translations, lifts uniform additive groups, Lipschitz addition, and
@@ -80,7 +88,7 @@ instance instNatCast [NatCast E] : NatCast (L0 E μ) :=
 instance instIntCast [IntCast E] : IntCast (L0 E μ) :=
   ⟨fun n ↦ equivAEEqFun.symm (n : Ω →ₘ[μ] E)⟩
 
-/-- The additive monoid of native almost-everywhere classes, transported to `L0`. -/
+/-- The additive monoid of native almost-everywhere classes, transported to {name}`L0`. -/
 instance instAddMonoid [AddMonoid E] [ContinuousAdd E] : AddMonoid (L0 E μ) :=
   equivAEEqFun.addMonoid
 
@@ -88,27 +96,27 @@ instance instAddMonoid [AddMonoid E] [ContinuousAdd E] : AddMonoid (L0 E μ) :=
 instance instAddCommMonoid [AddCommMonoid E] [ContinuousAdd E] :
     AddCommMonoid (L0 E μ) := equivAEEqFun.addCommMonoid
 
-/-- The additive group of native almost-everywhere classes, transported to `L0`. -/
+/-- The additive group of native almost-everywhere classes, transported to {name}`L0`. -/
 instance instAddGroup [AddGroup E] [IsTopologicalAddGroup E] : AddGroup (L0 E μ) :=
   equivAEEqFun.addGroup
 
-/-- The additive group of native almost-everywhere classes, transported to `L0`. -/
+/-- The additive group of native almost-everywhere classes, transported to {name}`L0`. -/
 instance instAddCommGroup [AddCommGroup E] [IsTopologicalAddGroup E] :
     AddCommGroup (L0 E μ) := equivAEEqFun.addCommGroup
 
-/-- The monoid of native almost-everywhere classes, transported to `L0`. -/
+/-- The monoid of native almost-everywhere classes, transported to {name}`L0`. -/
 instance instMonoid [Monoid E] [ContinuousMul E] : Monoid (L0 E μ) := equivAEEqFun.monoid
 
-/-- The commutative monoid of native almost-everywhere classes, transported to `L0`. -/
+/-- The commutative monoid of native almost-everywhere classes, transported to {name}`L0`. -/
 instance instCommMonoid [CommMonoid E] [ContinuousMul E] : CommMonoid (L0 E μ) :=
   equivAEEqFun.commMonoid
 
-/-- The zero class in `L0` is the native zero class. -/
+/-- The zero class in {name}`L0` is the native zero class. -/
 @[simp]
 theorem toAEEqFun_zero [Zero E] : (0 : L0 E μ).toAEEqFun = 0 := by
   simp only [← equivAEEqFun_apply, Equiv.zero_def, Equiv.apply_symm_apply]
 
-/-- The unit class in `L0` is the native unit class. -/
+/-- The unit class in {name}`L0` is the native unit class. -/
 @[simp]
 theorem toAEEqFun_one [One E] : (1 : L0 E μ).toAEEqFun = 1 := by
   simp only [← equivAEEqFun_apply, Equiv.one_def, Equiv.apply_symm_apply]
@@ -135,38 +143,38 @@ theorem const_one [One E] : const μ (1 : E) = 1 := by
   apply toAEEqFun_injective
   simp only [toAEEqFun_const, toAEEqFun_one, AEEqFun.one_def, AEEqFun.const]
 
-/-- Addition on `L0` is inherited from the native almost-everywhere quotient. -/
+/-- Addition on {name}`L0` is inherited from the native almost-everywhere quotient. -/
 @[simp]
 theorem toAEEqFun_add [Add E] [ContinuousAdd E] (f g : L0 E μ) :
     (f + g).toAEEqFun = f.toAEEqFun + g.toAEEqFun := by
   simp only [← equivAEEqFun_apply, Equiv.add_def, Equiv.apply_symm_apply]
 
-/-- Negation on `L0` is inherited from the native almost-everywhere quotient. -/
+/-- Negation on {name}`L0` is inherited from the native almost-everywhere quotient. -/
 @[simp]
 theorem toAEEqFun_neg [AddGroup E] [IsTopologicalAddGroup E] (f : L0 E μ) :
     (-f).toAEEqFun = -f.toAEEqFun := by
   simp only [← equivAEEqFun_apply, Equiv.neg_def, Equiv.apply_symm_apply]
 
-/-- Subtraction on `L0` is inherited from the native almost-everywhere quotient. -/
+/-- Subtraction on {name}`L0` is inherited from the native almost-everywhere quotient. -/
 @[simp]
 theorem toAEEqFun_sub [AddGroup E] [IsTopologicalAddGroup E] (f g : L0 E μ) :
     (f - g).toAEEqFun = f.toAEEqFun - g.toAEEqFun := by
   simp only [← equivAEEqFun_apply, Equiv.sub_def, Equiv.apply_symm_apply]
 
-/-- Multiplication on `L0` is inherited from the native almost-everywhere quotient. -/
+/-- Multiplication on {name}`L0` is inherited from the native almost-everywhere quotient. -/
 @[simp]
 theorem toAEEqFun_mul [Mul E] [ContinuousMul E] (f g : L0 E μ) :
     (f * g).toAEEqFun = f.toAEEqFun * g.toAEEqFun := by
   simp only [← equivAEEqFun_apply, Equiv.mul_def, Equiv.apply_symm_apply]
 
-/-- Natural powers on `L0` are inherited from the native almost-everywhere quotient. -/
+/-- Natural powers on {name}`L0` are inherited from the native almost-everywhere quotient. -/
 @[simp]
 theorem toAEEqFun_pow [Monoid E] [ContinuousMul E] (f : L0 E μ) (n : ℕ) :
     (f ^ n).toAEEqFun = f.toAEEqFun ^ n := by
   simpa only [Equiv.mulEquiv_apply, equivAEEqFun_apply] using
     map_pow (equivAEEqFun (μ := μ)).mulEquiv f n
 
-/-- Scalar multiplication on `L0` is inherited from the native almost-everywhere quotient. -/
+/-- Scalar multiplication on {name}`L0` is inherited from the native almost-everywhere quotient. -/
 @[simp]
 theorem toAEEqFun_smul [SMul 𝕜 E] [ContinuousConstSMul 𝕜 E] (c : 𝕜) (f : L0 E μ) :
     (c • f).toAEEqFun = c • f.toAEEqFun := by
@@ -184,23 +192,23 @@ theorem toAEEqFun_intCast [IntCast E] (n : ℤ) :
     (n : L0 E μ).toAEEqFun = AEEqFun.const Ω (n : E) :=
   toAEEqFun_equivAEEqFun_symm (n : Ω →ₘ[μ] E)
 
-/-- Natural-number cast on `L0 E μ` is the constant class `const μ n`. -/
+/-- Natural-number cast on {lean}`L0 E μ` is the constant class {lean}`const μ n`. -/
 theorem natCast_def [NatCast E] (n : ℕ) : (n : L0 E μ) = const μ (n : E) :=
   toAEEqFun_injective (by rw [toAEEqFun_natCast, toAEEqFun_const])
 
-/-- Integer cast on `L0 E μ` is the constant class `const μ n`. -/
+/-- Integer cast on {lean}`L0 E μ` is the constant class {lean}`const μ n`. -/
 theorem intCast_def [IntCast E] (n : ℤ) : (n : L0 E μ) = const μ (n : E) :=
   toAEEqFun_injective (by rw [toAEEqFun_intCast, toAEEqFun_const])
 
-/-- The semiring of almost-everywhere classes, transported to `L0`. -/
+/-- The semiring of almost-everywhere classes, transported to {name}`L0`. -/
 instance instSemiring [Semiring E] [IsTopologicalSemiring E] : Semiring (L0 E μ) :=
   equivAEEqFun.semiring
 
-/-- The commutative semiring of almost-everywhere classes, transported to `L0`. -/
+/-- The commutative semiring of almost-everywhere classes, transported to {name}`L0`. -/
 instance instCommSemiring [CommSemiring E] [IsTopologicalSemiring E] : CommSemiring (L0 E μ) :=
   equivAEEqFun.commSemiring
 
-/-- The ring of almost-everywhere classes, transported to `L0`. -/
+/-- The ring of almost-everywhere classes, transported to {name}`L0`. -/
 instance instRing [Ring E] [IsTopologicalRing E] : Ring (L0 E μ) :=
   equivAEEqFun.ring
 
@@ -208,7 +216,7 @@ instance instRing [Ring E] [IsTopologicalRing E] : Ring (L0 E μ) :=
 instance instCommRing [CommRing E] [IsTopologicalRing E] : CommRing (L0 E μ) :=
   equivAEEqFun.commRing
 
-/-- Canonical additive equivalence between `L0 E μ` and `Ω →ₘ[μ] E`. -/
+/-- Canonical additive equivalence between {lean}`L0 E μ` and {lean}`Ω →ₘ[μ] E`. -/
 def addEquivAEEqFun [Add E] [ContinuousAdd E] : L0 E μ ≃+ (Ω →ₘ[μ] E) where
   toFun := toAEEqFun
   invFun := equivAEEqFun.symm
@@ -216,17 +224,17 @@ def addEquivAEEqFun [Add E] [ContinuousAdd E] : L0 E μ ≃+ (Ω →ₘ[μ] E) w
   right_inv := toAEEqFun_equivAEEqFun_symm
   map_add' := toAEEqFun_add
 
-/-- Applying `addEquivAEEqFun` forgets the wrapper. -/
+/-- Applying {name}`addEquivAEEqFun` forgets the wrapper. -/
 @[simp]
 theorem addEquivAEEqFun_apply [Add E] [ContinuousAdd E] (f : L0 E μ) :
     addEquivAEEqFun f = f.toAEEqFun := (rfl)
 
-/-- The inverse of `addEquivAEEqFun` wraps a native almost-everywhere class. -/
+/-- The inverse of {name}`addEquivAEEqFun` wraps a native almost-everywhere class. -/
 @[simp]
 theorem addEquivAEEqFun_symm_apply [Add E] [ContinuousAdd E] (f : Ω →ₘ[μ] E) :
     (addEquivAEEqFun (E := E) (μ := μ)).symm f = equivAEEqFun.symm f := (rfl)
 
-/-- Canonical ring equivalence between `L0 E μ` and `Ω →ₘ[μ] E`. -/
+/-- Canonical ring equivalence between {lean}`L0 E μ` and {lean}`Ω →ₘ[μ] E`. -/
 def ringEquivAEEqFun [Add E] [Mul E] [ContinuousAdd E] [ContinuousMul E] :
     L0 E μ ≃+* (Ω →ₘ[μ] E) where
   toFun := toAEEqFun
@@ -236,12 +244,12 @@ def ringEquivAEEqFun [Add E] [Mul E] [ContinuousAdd E] [ContinuousMul E] :
   map_mul' := toAEEqFun_mul
   map_add' := toAEEqFun_add
 
-/-- Applying `ringEquivAEEqFun` forgets the wrapper. -/
+/-- Applying {name}`ringEquivAEEqFun` forgets the wrapper. -/
 @[simp]
 theorem ringEquivAEEqFun_apply [Add E] [Mul E] [ContinuousAdd E] [ContinuousMul E] (f : L0 E μ) :
     ringEquivAEEqFun f = f.toAEEqFun := (rfl)
 
-/-- The inverse of `ringEquivAEEqFun` wraps a native almost-everywhere class. -/
+/-- The inverse of {name}`ringEquivAEEqFun` wraps a native almost-everywhere class. -/
 @[simp]
 theorem ringEquivAEEqFun_symm_apply [Add E] [Mul E] [ContinuousAdd E] [ContinuousMul E]
     (f : Ω →ₘ[μ] E) :
@@ -297,7 +305,7 @@ instance instModule [Semiring 𝕜] [AddCommMonoid E] [ContinuousAdd E] [Module 
     { toFun := toAEEqFun, map_zero' := toAEEqFun_zero, map_add' := toAEEqFun_add }
     toAEEqFun_smul
 
-/-- Canonical `𝕜`-linear equivalence between `L0 E μ` and `Ω →ₘ[μ] E`. -/
+/-- Canonical {lean}`𝕜`-linear equivalence between {lean}`L0 E μ` and {lean}`Ω →ₘ[μ] E`. -/
 def linearEquivAEEqFun (𝕜 : Type*) [Semiring 𝕜] [AddCommMonoid E] [ContinuousAdd E] [Module 𝕜 E]
     [ContinuousConstSMul 𝕜 E] : L0 E μ ≃ₗ[𝕜] (Ω →ₘ[μ] E) where
   toFun := toAEEqFun
@@ -307,20 +315,20 @@ def linearEquivAEEqFun (𝕜 : Type*) [Semiring 𝕜] [AddCommMonoid E] [Continu
   map_add' := toAEEqFun_add
   map_smul' _ _ := toAEEqFun_smul _ _
 
-/-- Applying `linearEquivAEEqFun` forgets the wrapper. -/
+/-- Applying {name}`linearEquivAEEqFun` forgets the wrapper. -/
 @[simp]
 theorem linearEquivAEEqFun_apply [Semiring 𝕜] [AddCommMonoid E] [ContinuousAdd E] [Module 𝕜 E]
     [ContinuousConstSMul 𝕜 E] (f : L0 E μ) :
     linearEquivAEEqFun 𝕜 f = f.toAEEqFun := (rfl)
 
-/-- The inverse of `linearEquivAEEqFun` wraps a native almost-everywhere class. -/
+/-- The inverse of {name}`linearEquivAEEqFun` wraps a native almost-everywhere class. -/
 @[simp]
 theorem linearEquivAEEqFun_symm_apply [Semiring 𝕜] [AddCommMonoid E] [ContinuousAdd E]
     [Module 𝕜 E] [ContinuousConstSMul 𝕜 E] (f : Ω →ₘ[μ] E) :
     (linearEquivAEEqFun (E := E) (μ := μ) 𝕜).symm f = equivAEEqFun.symm f := (rfl)
 
-/-- The algebra structure on `L0 E μ`, transferred from `Ω →ₘ[μ] E` so `algebraMap` agrees
-definitionally with `NatCast`/`IntCast`. -/
+/-- The algebra structure on {lean}`L0 E μ`, transferred from {lean}`Ω →ₘ[μ] E` so
+{name}`algebraMap` agrees definitionally with {name}`NatCast`/{name}`IntCast`. -/
 instance instAlgebra [CommSemiring 𝕜] [Semiring E] [IsTopologicalSemiring E] [Algebra 𝕜 E] :
     Algebra 𝕜 (L0 E μ) where
   algebraMap :=
@@ -348,7 +356,7 @@ theorem toAEEqFun_algebraMap [CommSemiring 𝕜] [Semiring E] [IsTopologicalSemi
     (algebraMap 𝕜 (L0 E μ) c).toAEEqFun = AEEqFun.const Ω (algebraMap 𝕜 E c) :=
   toAEEqFun_equivAEEqFun_symm (algebraMap 𝕜 (Ω →ₘ[μ] E) c)
 
-/-- Canonical `𝕜`-algebra equivalence between `L0 E μ` and `Ω →ₘ[μ] E`. -/
+/-- Canonical {lean}`𝕜`-algebra equivalence between {lean}`L0 E μ` and {lean}`Ω →ₘ[μ] E`. -/
 def algEquivAEEqFun (𝕜 : Type*) [CommSemiring 𝕜] [Semiring E] [IsTopologicalSemiring E]
     [Algebra 𝕜 E] : L0 E μ ≃ₐ[𝕜] (Ω →ₘ[μ] E) where
   toFun := toAEEqFun
@@ -359,13 +367,13 @@ def algEquivAEEqFun (𝕜 : Type*) [CommSemiring 𝕜] [Semiring E] [IsTopologic
   map_add' := toAEEqFun_add
   map_smul' := toAEEqFun_smul
 
-/-- Applying `algEquivAEEqFun` forgets the wrapper. -/
+/-- Applying {name}`algEquivAEEqFun` forgets the wrapper. -/
 @[simp]
 theorem algEquivAEEqFun_apply [CommSemiring 𝕜] [Semiring E] [IsTopologicalSemiring E]
     [Algebra 𝕜 E] (f : L0 E μ) :
     algEquivAEEqFun 𝕜 f = f.toAEEqFun := (rfl)
 
-/-- The inverse of `algEquivAEEqFun` wraps a native almost-everywhere class. -/
+/-- The inverse of {name}`algEquivAEEqFun` wraps a native almost-everywhere class. -/
 @[simp]
 theorem algEquivAEEqFun_symm_apply [CommSemiring 𝕜] [Semiring E] [IsTopologicalSemiring E]
     [Algebra 𝕜 E] (f : Ω →ₘ[μ] E) :
@@ -381,7 +389,7 @@ theorem coeFn_algebraMap [CommSemiring 𝕜] [Semiring E] [IsTopologicalSemiring
 theorem coeFn_zero [Zero E] : ((0 : L0 E μ) : Ω → E) =ᵐ[μ] 0 := by
   simpa only [← toAEEqFun_zero] using (AEEqFun.coeFn_zero (α := Ω) (β := E) (μ := μ))
 
-/-- On a nonzero measure space, the chosen representative of `0` is identically `0`. -/
+/-- On a nonzero measure space, the chosen representative of $`0` is identically $`0`. -/
 theorem coeFn_zero_eq [NeZero μ] [Zero E] (x : Ω) : (0 : L0 E μ) x = 0 := by
   rw [← const_zero, coeFn_const_eq]
 
@@ -389,7 +397,7 @@ theorem coeFn_zero_eq [NeZero μ] [Zero E] (x : Ω) : (0 : L0 E μ) x = 0 := by
 theorem coeFn_one [One E] : ((1 : L0 E μ) : Ω → E) =ᵐ[μ] 1 := by
   simpa only [← toAEEqFun_one] using (AEEqFun.coeFn_one (α := Ω) (β := E) (μ := μ))
 
-/-- On a nonzero measure space, the chosen representative of `1` is identically `1`. -/
+/-- On a nonzero measure space, the chosen representative of $`1` is identically $`1`. -/
 theorem coeFn_one_eq [NeZero μ] [One E] (x : Ω) : (1 : L0 E μ) x = 1 := by
   rw [← const_one, coeFn_const_eq]
 
@@ -432,7 +440,8 @@ theorem coeFn_natCast [NatCast E] (n : ℕ) :
   rw [natCast_def]
   exact coeFn_const (n : E)
 
-/-- On a nonzero measure space, the chosen representative of `(n : L0 E μ)` is identically `n`. -/
+/-- On a nonzero measure space, the chosen representative of {lean}`(n : L0 E μ)` is identically
+{lean}`n`. -/
 theorem coeFn_natCast_eq [NeZero μ] [NatCast E] (n : ℕ) (x : Ω) : (n : L0 E μ) x = n := by
   rw [natCast_def, coeFn_const_eq]
 
@@ -442,7 +451,8 @@ theorem coeFn_intCast [IntCast E] (n : ℤ) :
   rw [intCast_def]
   exact coeFn_const (n : E)
 
-/-- On a nonzero measure space, the chosen representative of `(n : L0 E μ)` is identically `n`. -/
+/-- On a nonzero measure space, the chosen representative of {lean}`(n : L0 E μ)` is identically
+{lean}`n`. -/
 theorem coeFn_intCast_eq [NeZero μ] [IntCast E] (n : ℤ) (x : Ω) : (n : L0 E μ) x = n := by
   rw [intCast_def, coeFn_const_eq]
 
@@ -595,53 +605,53 @@ theorem const_smul [SMul 𝕜 E] [ContinuousConstSMul 𝕜 E] (c : 𝕜) (a : E)
 
 end Topological
 
-/-- The image of the zero `Lp` function is zero. -/
+/-- The image of the zero {name}`Lp` function is zero. -/
 @[simp]
 theorem ofLp_zero [NormedAddCommGroup E] {p : ℝ≥0∞} : ofLp (0 : Lp E p μ) = (0 : L0 E μ) := by
   apply equivAEEqFun.injective
   simp [equivAEEqFun_apply]
 
-/-- The `Lp` inclusion detects zero. -/
+/-- The {name}`Lp` inclusion detects zero. -/
 @[simp]
 theorem ofLp_eq_zero [NormedAddCommGroup E] {p : ℝ≥0∞} {f : Lp E p μ} :
     ofLp f = 0 ↔ f = 0 := by
   rw [← ofLp_zero, ofLp_inj]
 
-/-- The `Lp` inclusion preserves natural multiples. -/
+/-- The {name}`Lp` inclusion preserves natural multiples. -/
 @[simp]
 theorem ofLp_nsmul [NormedAddCommGroup E] {p : ℝ≥0∞} (n : ℕ) (f : Lp E p μ) :
     ofLp (n • f) = n • ofLp f := by
   apply toAEEqFun_injective
   simp
 
-/-- The inclusion of `Lp` preserves addition. -/
+/-- The inclusion of {name}`Lp` preserves addition. -/
 @[simp]
 theorem ofLp_add [NormedAddCommGroup E] {p : ℝ≥0∞} (f g : Lp E p μ) :
     ofLp (f + g) = ofLp f + ofLp g := by
   apply equivAEEqFun.injective
   simp [equivAEEqFun_apply]
 
-/-- The inclusion of `Lp` preserves finite sums. -/
+/-- The inclusion of {name}`Lp` preserves finite sums. -/
 @[simp]
 theorem ofLp_sum [NormedAddCommGroup E] {p : ℝ≥0∞} {ι : Type*} (s : Finset ι) (f : ι → Lp E p μ) :
     ofLp (∑ i ∈ s, f i) = ∑ i ∈ s, ofLp (f i) := by
   apply toAEEqFun_injective
   simp
 
-/-- The inclusion of `Lp` preserves negation. -/
+/-- The inclusion of {name}`Lp` preserves negation. -/
 @[simp]
 theorem ofLp_neg [NormedAddCommGroup E] {p : ℝ≥0∞} (f : Lp E p μ) : ofLp (-f) = -ofLp f := by
   apply equivAEEqFun.injective
   simp [equivAEEqFun_apply]
 
-/-- The inclusion of `Lp` preserves subtraction. -/
+/-- The inclusion of {name}`Lp` preserves subtraction. -/
 @[simp]
 theorem ofLp_sub [NormedAddCommGroup E] {p : ℝ≥0∞} (f g : Lp E p μ) :
     ofLp (f - g) = ofLp f - ofLp g := by
   apply equivAEEqFun.injective
   simp [equivAEEqFun_apply]
 
-/-- The inclusion of `Lp` preserves scalar multiplication. -/
+/-- The inclusion of {name}`Lp` preserves scalar multiplication. -/
 @[simp]
 theorem ofLp_smul [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} (c : 𝕜) (f : Lp E p μ) : ofLp (c • f) = c • ofLp f := by
@@ -650,25 +660,25 @@ theorem ofLp_smul [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
   simp only [coeFn_ofLp] at h ⊢
   exact (Lp.coeFn_smul c f).trans h.symm
 
-/-- `L0.ofLp` bundled as an additive monoid homomorphism. -/
+/-- {name}`L0.ofLp` bundled as an additive monoid homomorphism. -/
 def ofLpAddMonoidHom [NormedAddCommGroup E] {p : ℝ≥0∞} : Lp E p μ →+ L0 E μ where
   toFun := ofLp
   map_zero' := ofLp_zero
   map_add' := ofLp_add
 
-/-- Applying `ofLpAddMonoidHom` computes `ofLp`. -/
+/-- Applying {name}`ofLpAddMonoidHom` computes {name}`ofLp`. -/
 @[simp]
 theorem ofLpAddMonoidHom_apply [NormedAddCommGroup E] {p : ℝ≥0∞} (f : Lp E p μ) :
     ofLpAddMonoidHom f = ofLp f := (rfl)
 
-/-- `L0.ofLp` bundled as a `𝕜`-linear map. -/
+/-- {name}`L0.ofLp` bundled as a {lean}`𝕜`-linear map. -/
 def ofLpLinearMap (𝕜 : Type*) [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} : Lp E p μ →ₗ[𝕜] L0 E μ where
   toFun := ofLp
   map_add' := ofLp_add
   map_smul' := ofLp_smul
 
-/-- Applying `ofLpLinearMap` computes `ofLp`. -/
+/-- Applying {name}`ofLpLinearMap` computes {name}`ofLp`. -/
 @[simp]
 theorem ofLpLinearMap_apply [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} (f : Lp E p μ) :
@@ -678,21 +688,21 @@ section FiniteMeasure
 
 variable [IsFiniteMeasure μ]
 
-/-- Including a constant `Lp` function gives the corresponding constant random variable. -/
+/-- Including a constant {name}`Lp` function gives the corresponding constant random variable. -/
 @[simp]
 theorem ofLp_const [NormedAddCommGroup E] {p : ℝ≥0∞} (c : E) :
     ofLp (Lp.const p μ c) = const μ c := by
   apply toAEEqFun_injective
   simp only [toAEEqFun_ofLp, Lp.const_val, toAEEqFun_const]
 
-/-- Continuous `𝕜`-linear embedding of `Lp E p μ` into `L0 E μ` for `1 ≤ p` on a finite measure
-space. -/
+/-- Continuous {lean}`𝕜`-linear embedding of {lean}`Lp E p μ` into {lean}`L0 E μ` for $`1 \le p` on
+a finite measure space. -/
 def ofLpCLM (𝕜 : Type*) [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] : Lp E p μ →L[𝕜] L0 E μ where
   toLinearMap := ofLpLinearMap 𝕜
   cont := continuous_ofLp
 
-/-- Applying `ofLpCLM` computes `ofLp`. -/
+/-- Applying {name}`ofLpCLM` computes {name}`ofLp`. -/
 @[simp]
 theorem ofLpCLM_apply [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (f : Lp E p μ) :
@@ -727,7 +737,8 @@ instance instContinuousNeg [AddGroup E] [IsTopologicalAddGroup E] : ContinuousNe
 instance instIsTopologicalAddGroup [AddGroup E] [IsTopologicalAddGroup E] :
     IsTopologicalAddGroup (L0 E μ) where
 
-/-- An isometric scalar action on `E` lifts to an isometric scalar action on `L0 E μ`. -/
+/-- An isometric scalar action on {lean}`E` lifts to an isometric scalar action on {lean}`L0 E μ`.
+-/
 instance instIsIsometricSMul [SMul 𝕜 E] [IsIsometricSMul 𝕜 E] :
     IsIsometricSMul 𝕜 (L0 E μ) where
   isometry_smul c := Isometry.of_dist_eq fun f g ↦ by
@@ -747,7 +758,8 @@ instance instIsIsometricVAdd [Add E] [ContinuousAdd E]
     filter_upwards [coeFn_add f g, coeFn_add f h] with x hx hy
     simp only [hx, hy, Pi.add_apply, dist_add_left]
 
-/-- Isometric right translation on `E` lifts to isometric right translation on `L0 E μ`. -/
+/-- Isometric right translation on {lean}`E` lifts to isometric right translation on {lean}`L0 E μ`.
+-/
 instance instIsIsometricVAddOp [Add E] [ContinuousAdd E]
     [IsIsometricVAdd Eᵃᵒᵖ E] : IsIsometricVAdd (L0 E μ)ᵃᵒᵖ (L0 E μ) where
   isometry_vadd h := Isometry.of_dist_eq fun f g ↦ by
@@ -757,8 +769,8 @@ instance instIsIsometricVAddOp [Add E] [ContinuousAdd E]
     filter_upwards [coeFn_add f h.unop, coeFn_add g h.unop] with x hfh hgh
     simp only [hfh, hgh, Pi.add_apply, dist_add_right]
 
-/-- In `L0 E μ` over a topological additive group with isometric right translation,
-`dist f g = dist (f - g) 0`. -/
+/-- In {lean}`L0 E μ` over a topological additive group with isometric right translation,
+{lean}`dist f g = dist (f - g) 0`. -/
 theorem dist_eq_dist_sub_zero [AddGroup E] [IsTopologicalAddGroup E]
     [IsIsometricVAdd Eᵃᵒᵖ E] (f g : L0 E μ) :
     dist f g = dist (f - g) 0 := by
@@ -819,8 +831,8 @@ instance instIsUniformAddGroup [AddGroup E] [IsUniformAddGroup E] :
       (f.1 - f.2) (g.1 - g.2) hη.le
     linarith
 
-/-- On a finite measure space, addition on `L0 E μ` is Lipschitz whenever addition on `E` is
-Lipschitz. -/
+/-- On a finite measure space, addition on {lean}`L0 E μ` is Lipschitz whenever addition on
+{lean}`E` is Lipschitz. -/
 instance instLipschitzAdd [AddMonoid E] [LipschitzAdd E] : LipschitzAdd (L0 E μ) where
   lipschitz_add := by
     let K : ℝ≥0 := max (LipschitzAdd.C E) 1
@@ -882,8 +894,8 @@ instance instContinuousConstSMul [SMul 𝕜 E] [ContinuousConstSMul 𝕜 E] :
     rw [heq]
     exact continuous_comp _ _
 
-/-- On a finite measure space, constant scalar multiplication on `L0 E μ` is uniformly continuous
-whenever constant scalar multiplication on `E` is uniformly continuous. -/
+/-- On a finite measure space, constant scalar multiplication on {lean}`L0 E μ` is uniformly
+continuous whenever constant scalar multiplication on {lean}`E` is uniformly continuous. -/
 instance instUniformContinuousConstSMul [SMul 𝕜 E] [UniformContinuousConstSMul 𝕜 E] :
     UniformContinuousConstSMul 𝕜 (L0 E μ) where
   uniformContinuous_const_smul c := Metric.uniformContinuous_iff.mpr fun η hη ↦ by
@@ -944,8 +956,9 @@ instance instContinuousSMul [PseudoMetricSpace 𝕜] [SMul 𝕜 E] [ContinuousSM
 
 end PseudoMetric
 
-/-- In `L0 ℝ μ` on a finite measure space, the distance from the natural-number constant class
-`(n : L0 ℝ μ)` to `0` converges to the total mass `μ.real Set.univ` as `n → ∞`. -/
+/-- In {lean}`L0 ℝ μ` on a finite measure space, the distance from the natural-number constant class
+$`(n : L_0 \mathbb{R} \mu)` to $`0` converges to the total mass {lean}`μ.real Set.univ` as
+$`n \to \infty`. -/
 theorem tendsto_dist_natCast_zero_nhds_measureReal_univ :
     Tendsto (fun n : ℕ ↦ dist (n : L0 ℝ μ) 0) atTop (𝓝 (μ.real Set.univ)) := by
   have hratio : Tendsto (fun n : ℕ ↦ (n : ℝ) / (1 + (n : ℝ))) atTop (𝓝 1) := by
@@ -957,8 +970,9 @@ theorem tendsto_dist_natCast_zero_nhds_measureReal_univ :
   rw [natCast_def, ← const_zero, dist_const, Real.dist_eq, sub_zero,
     abs_of_nonneg (Nat.cast_nonneg n)]
 
-/-- On a nonzero finite measure space, the sequence of constant classes `(n : L0 ℝ μ)` diverges in
-`L0 ℝ μ`, even though `L0 ℝ μ` is bounded in diameter by `μ.real Set.univ`. -/
+/-- On a nonzero finite measure space, the sequence of constant classes $`(n : L_0 \mathbb{R} \mu)`
+diverges in {lean}`L0 ℝ μ`, even though {lean}`L0 ℝ μ` is bounded in diameter by
+{lean}`μ.real Set.univ`. -/
 theorem not_exists_tendsto_natCast [NeZero μ] :
     ¬ ∃ f : L0 ℝ μ, Tendsto (fun n : ℕ ↦ (n : L0 ℝ μ)) atTop (𝓝 f) := by
   rintro ⟨f, hf⟩

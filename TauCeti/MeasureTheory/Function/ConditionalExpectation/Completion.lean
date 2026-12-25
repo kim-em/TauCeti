@@ -9,6 +9,9 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.MeasurePreserving
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.Completion
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectations across completion
@@ -19,14 +22,15 @@ conditional expectation unchanged almost everywhere. These identities allow mart
 identities to be transported to a completed stochastic basis without identifying its
 measurable space with the original one.
 
-For the conditional-expectation identities, null-set augmentation requires sigma-finiteness
-on the original conditioning σ-algebra; ambient completion alone does not. In the two
-completion-invariance identities
-`condExp_completion` and `condExp_eventuallyMeasurableSpace_completion`, observables are assumed
-almost everywhere strongly measurable for the original measure; integrability is not required,
-consistently with the zero convention for nonintegrable conditional expectations. Null augmentation
-also preserves `lpMeas` for complete normed spaces at every exponent, without finiteness assumptions
-on the measure.
+For the conditional-expectation identities, null-set augmentation requires sigma-finiteness on the
+original conditioning σ-algebra; ambient completion alone does not. In the two completion-invariance
+identities {forward (full := TauCeti.MeasureTheory.condExp_completion)}`condExp_completion` and
+{forward (full := TauCeti.MeasureTheory.condExp_eventuallyMeasurableSpace_completion)}`condExp_eventuallyMeasurableSpace_completion`,
+observables are assumed almost everywhere strongly measurable for the original measure;
+integrability is not required, consistently with the zero convention for nonintegrable conditional
+expectations. Null augmentation also preserves
+{forward_lean (ns := MeasureTheory.Measure.completion)}`lpMeas` for complete normed spaces at every
+exponent, without finiteness assumptions on the measure.
 -/
 
 public section
@@ -116,7 +120,7 @@ theorem condExp_eventuallyMeasurableSpace_completion (hm : m ≤ m₀)
     le_eventuallyMeasurableSpace hle (fun _ hs => hs)
   exact hce.trans (condExp_completion hm hf)
 
-/-- Adjoining ambient null sets does not change the almost everywhere measurable `Lᵖ` classes
+/-- Adjoining ambient null sets does not change the almost everywhere measurable $`L^p` classes
 with values in a complete normed space. This holds at every exponent and needs no finiteness
 assumption or inclusion between the two original σ-algebras. -/
 theorem lpMeas_eventuallyMeasurableSpace {F 𝕜 : Type*} [RCLike 𝕜]

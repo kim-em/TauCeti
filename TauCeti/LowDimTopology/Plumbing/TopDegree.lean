@@ -7,48 +7,54 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.Bounded
 import Mathlib.Algebra.Polynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice complex has no homology in top cubical degree
 
-`Bounded.lean` locates Némethi's lattice homology below the number of plumbing vertices only
-because the chain groups themselves vanish there. This file removes the remaining top degree,
-where the chain group is as large as it ever gets: the lattice differential is *injective* on
-chains all of whose cubes carry the same nonempty direction set, and the top-degree chain group
-`C_{card V}` is exactly such a piece. So `ℍ_q` vanishes for every `q ≥ Fintype.card V` as soon as
-the plumbing has a vertex, and a one-vertex plumbing has its whole lattice homology concentrated
-in cubical degree zero.
+{module}`TauCeti.LowDimTopology.Plumbing.Bounded` locates Némethi's lattice homology below the
+number of plumbing vertices only because the chain groups themselves vanish there. This file removes
+the remaining top degree, where the chain group is as large as it ever gets: the lattice
+differential is _injective_ on chains all of whose cubes carry the same nonempty direction set, and
+the top-degree chain group $`C_{\operatorname{card} V}` is exactly such a piece. So $`\mathbb{H}_q`
+vanishes for every {lean}`∀ (V : Type) [Fintype V] (q : ℕ), q ≥ Fintype.card V` as soon as the
+plumbing has a vertex, and a one-vertex plumbing has its whole lattice homology concentrated in
+cubical degree zero.
 
 The mechanism is a maximal-coordinate argument, not a weight argument, so it needs no
-negative-definiteness and no properness of the characteristic weight. Fix a direction `v` and a
-cube `C₀` in the support whose base point has the largest `v`-coordinate. Its upper face
-`(x₀ + E_v, S \ v)` in the direction `v` can be reached by only two cubes with direction set `S`:
-as the upper face of `(x₀, S)` and as the lower face of `(x₀ + E_v, S)`. The second is barred by
-maximality, so the coefficient of that face in the differential is a single power of `U` times the
-coefficient of `C₀`, and multiplying by a power of `U` annihilates no nonzero polynomial. The
-argument really does use a common direction set, and so does not run in lower degrees: there a
-single codimension-one face is shared by cubes of different direction sets, and their
-contributions can cancel.
+negative-definiteness and no properness of the characteristic weight. Fix a direction $`v` and a
+cube $`C_0` in the support whose base point has the largest $`v`-coordinate. Its upper face
+$`(x_0 + E_v, S \setminus v)` in the direction $`v` can be reached by only two cubes with direction
+set $`S`: as the upper face of $`(x_0, S)` and as the lower face of $`(x_0 + E_v, S)`. The second is
+barred by maximality, so the coefficient of that face in the differential is a single power of $`U`
+times the coefficient of $`C_0`, and multiplying by a power of $`U` annihilates no nonzero
+polynomial. The argument really does use a common direction set, and so does not run in lower
+degrees: there a single codimension-one face is shared by cubes of different direction sets, and
+their contributions can cancel.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.latticeDifferentialOnGenerator_apply`: the coefficient of the weighted
-  face sum of a cube at another cube.
-* `TauCeti.PlumbingGraph.latticeDifferential_ne_zero_of_directions_eq`: the lattice differential
-  does not annihilate a nonzero chain whose cubes share a nonempty direction set, so it is
-  injective on those chains.
-* `TauCeti.PlumbingGraph.latticeDifferentialDegree_injective_of_succ_eq_card`: in the top cubical
-  degree the graded lattice differential is injective.
-* `TauCeti.PlumbingGraph.exactAt_latticeChainComplex_of_card_le` and
-  `TauCeti.PlumbingGraph.isZero_latticeChainHomology_of_card_le`: the complex is exact, and
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialOnGenerator_apply`: the coefficient of the
+  weighted face sum of a cube at another cube.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferential_ne_zero_of_directions_eq`: the lattice
+  differential does not annihilate a nonzero chain whose cubes share a nonempty direction set, so it
+  is injective on those chains.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialDegree_injective_of_succ_eq_card`: in the top
+  cubical degree the graded lattice differential is injective.
+* {forward}`TauCeti.PlumbingGraph.exactAt_latticeChainComplex_of_card_le` and
+  {forward}`TauCeti.PlumbingGraph.isZero_latticeChainHomology_of_card_le`: the complex is exact, and
   lattice homology vanishes, in every cubical degree at least the number of plumbing vertices,
   provided there is one.
 
 That vanishing is not vacuous, and it is a statement about the differential rather than about the
-chain groups: `isZero_latticeChainComplex_X_iff_card_lt` read at `q = Fintype.card V` says the
-chain group in the top degree is nonzero. Read at `Fintype.card V = 1`,
-`isZero_latticeChainHomology_of_card_le` says the whole lattice homology of a one-vertex plumbing
-sits in cubical degree zero.
+chain groups:
+{name (full := TauCeti.PlumbingGraph.isZero_latticeChainComplex_X_iff_card_lt)}`isZero_latticeChainComplex_X_iff_card_lt`
+read at {lean}`∀ (V : Type) [Fintype V] (q : ℕ), q = Fintype.card V` says the chain group in the top
+degree is nonzero. Read at {lean}`∀ (V : Type) [Fintype V], Fintype.card V = 1`,
+{forward (full := TauCeti.PlumbingGraph.isZero_latticeChainHomology_of_card_le)}`isZero_latticeChainHomology_of_card_le`
+says the whole lattice homology of a one-vertex plumbing sits in cubical degree zero.
 
 ## References
 
@@ -66,8 +72,9 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V]
 
-/-- The coefficient of the weighted face sum of a cube `C` at a cube `D`: each direction of `C`
-contributes its lower-face and upper-face powers of `U`, and only when that face is `D`. -/
+/-- The coefficient of the weighted face sum of a cube {lean}`C` at a cube {lean}`D`: each direction
+of {lean}`C` contributes its lower-face and upper-face powers of $`U`, and only when that face is
+{lean}`D`. -/
 theorem latticeDifferentialOnGenerator_apply [DecidableEq (PlumbingCube V)]
     (P : PlumbingGraph V) (k : P.characteristicVectors) (C D : PlumbingCube V) :
     P.latticeDifferentialOnGenerator k C D =
@@ -99,8 +106,9 @@ private theorem lowerFace_ne_upperFace {C C₀ : PlumbingCube V} {w : V}
   omega
 
 omit [Fintype V] in
-/-- The upper face of a cube in a direction `w` is the upper face of `C₀` in the direction `v`
-only for the same direction and the same cube, once both cubes carry the direction set `T`. -/
+/-- The upper face of a cube in a direction {lean}`w` is the upper face of {lean}`C₀` in the
+direction {lean}`v` only for the same direction and the same cube, once both cubes carry the
+direction set {lean}`T`. -/
 private theorem eq_of_upperFace_eq {C C₀ : PlumbingCube V} {w : V}
     (hCdir : C.directions = T) (hC₀dir : C₀.directions = T) (hv : v ∈ T)
     (hw : w ∈ C.directions) (hvC₀ : v ∈ C₀.directions)
@@ -119,9 +127,9 @@ private theorem eq_of_upperFace_eq {C C₀ : PlumbingCube V} {w : V}
 /-- The lattice differential does not annihilate a nonzero chain all of whose cubes carry the same
 nonempty direction set.
 
-Choosing a cube `C₀` in the support whose base point is furthest along a direction `v` of that
-set, the coefficient of the upper face of `C₀` in the direction `v` is a single power of `U`
-times the coefficient of `C₀`. -/
+Choosing a cube $`C_0` in the support whose base point is furthest along a direction {lean}`v` of
+that set, the coefficient of the upper face of $`C_0` in the direction {lean}`v` is a single power
+of $`U` times the coefficient of $`C_0`. -/
 theorem latticeDifferential_ne_zero_of_directions_eq
     (P : PlumbingGraph V) (k : P.characteristicVectors) (hv : v ∈ T)
     {c : PlumbingChain V} (hdir : ∀ C ∈ c.support, C.directions = T) (hc : c ≠ 0) :
@@ -214,7 +222,7 @@ theorem exactAt_latticeChainComplex_of_card_le [Nonempty V]
 
 /-- Lattice homology vanishes in every cubical degree at least the number of vertices of a
 plumbing graph with at least one vertex. This is sharp in the sense that the chain group in the
-top degree `Fintype.card V` is nonzero: the vanishing is a statement about the differential,
+top degree {lean}`Fintype.card V` is nonzero: the vanishing is a statement about the differential,
 not about the chain groups. -/
 theorem isZero_latticeChainHomology_of_card_le [Nonempty V]
     (P : PlumbingGraph V) (k : P.characteristicVectors) {q : ℕ}

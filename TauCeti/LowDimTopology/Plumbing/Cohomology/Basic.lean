@@ -8,97 +8,106 @@ module
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.Algebra.Polynomial.Laurent.Tower
 public import TauCeti.LowDimTopology.Plumbing.Signed.Genus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Némethi's lattice cohomology cochain complex
 
-Let `w` be a weight on the cubes of the lattice `V → ℤ`, face monotone: a face never weighs more
-than the cube (`TauCeti.PlumbingCube.IsFaceMonotone`). Némethi's lattice cohomology of `w`
-(Némethi, §3.1.4) is the cohomology of the cochains
+Let $`w` be a weight on the cubes of the lattice $`V \to \mathbb{Z}`, face monotone: a face never
+weighs more than the cube ({name}`TauCeti.PlumbingCube.IsFaceMonotone`). Némethi's lattice
+cohomology of $`w` (Némethi, §3.1.4) is the cohomology of the cochains
 
-`F^q = Hom(C_q, T⁺)`,
+$`F^q = \operatorname{Hom}(C_q, T^+)`,
 
-the *full* linear dual of the free module `C_q` on the oriented `q`-cubes, with values in the tower
-`T⁺ = R[U, U⁻¹] ⧸ U · R[U]` (`TauCeti.TowerPlus`). Such a cochain is an arbitrary function from
-the `q`-cubes to `T⁺`, with no finiteness condition on its support, and here the cochains of all
-dimensions are the functions `PlumbingCube V → TowerPlus R`; those of dimension `q` are the
-functions vanishing off the `q`-cubes (`TauCeti.PlumbingCube.latticeCochains`). They form an
-`R[U]`-module through the action of `U` on values, and the coboundary evaluates a cochain on the
-weighted faces of a cube (`TauCeti.PlumbingCube.latticeCoboundary`):
+the _full_ linear dual of the free module $`C_q` on the oriented $`q`-cubes, with values in the
+tower $`T^+ = R[U, U^{-1}] / U \cdot R[U]` ({name}`TauCeti.TowerPlus`). Such a cochain is an
+arbitrary function from the $`q`-cubes to $`T^+`, with no finiteness condition on its support, and
+here the cochains of all dimensions are the functions
+$`\operatorname{PlumbingCube}(V) \to \operatorname{TowerPlus}(R)`; those of dimension $`q` are the
+functions vanishing off the $`q`-cubes ({forward}`TauCeti.PlumbingCube.latticeCochains`). They form
+an $`R[U]`-module through the action of $`U` on values, and the coboundary evaluates a cochain on
+the weighted faces of a cube ({forward}`TauCeti.PlumbingCube.latticeCoboundary`):
 
-`(δ_w φ)(C) = Σ_v (-1) ^ i (U ^ (w C - w C⁻ᵥ) φ(C⁻ᵥ) - U ^ (w C - w C⁺ᵥ) φ(C⁺ᵥ))`,
+$`(\delta_w \varphi)(C) = \Sigma_v (-1)^i (U^{w C - w C^-_v} \varphi(C^-_v) - U^{w C - w C^+_v} \varphi(C^+_v))`,
 
-where `C⁻ᵥ` and `C⁺ᵥ` are the lower and upper faces of `C` in its direction `v`, in position `i` of
-the directions of `C`. This is Némethi's `δ_w`, with the orientation sign `(-1) ^ i` of the
-homological complex `TauCeti.PlumbingCube.signedWeightedBoundary`, which counts the position `i`
-from one; the convention `(-1) ^ (i - 1)` negates every coboundary and gives an isomorphic complex.
+where $`C^-_v` and $`C^+_v` are the lower and upper faces of $`C` in its direction $`v`, in position
+$`i` of the directions of $`C`. This is Némethi's $`\delta_w`, with the orientation sign $`(-1)^i`
+of the homological complex {name}`TauCeti.PlumbingCube.signedWeightedBoundary`, which counts the
+position $`i` from one; the convention $`(-1)^{i - 1}` negates every coboundary and gives an
+isomorphic complex.
 
-**The coboundary is the dual of the weighted boundary.** Evaluating a cochain `φ` on chains, by
-`Finsupp.linearCombination`, makes it an `R[U]`-linear map `C_* ⊗ R[U] → T⁺`, and evaluating
-`δ_w φ` is evaluating `φ` after the weighted boundary
-(`TauCeti.PlumbingCube.linearCombination_latticeCoboundary`). So `δ_w ∘ δ_w = 0`
-(`TauCeti.PlumbingCube.latticeCoboundary_comp_self`) because the weighted boundary squares to zero,
-which is Némethi's Lemma 3.1.5. The coboundary raises the dimension of cochains by one
-(`TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochains`), and the cochains form a cochain
-complex of `R[U]`-modules (`TauCeti.PlumbingCube.latticeCochainComplex`), whose cohomology is the
-lattice cohomology (`TauCeti.PlumbingCube.latticeCohomology`).
+*The coboundary is the dual of the weighted boundary.* Evaluating a cochain $`\varphi` on chains, by
+{name}`Finsupp.linearCombination`, makes it an $`R[U]`-linear map $`C_* \otimes R[U] \to T^+`, and
+evaluating $`\delta_w \varphi` is evaluating $`\varphi` after the weighted boundary
+({forward}`TauCeti.PlumbingCube.linearCombination_latticeCoboundary`). So
+$`\delta_w \circ \delta_w = 0` ({forward}`TauCeti.PlumbingCube.latticeCoboundary_comp_self`) because
+the weighted boundary squares to zero, which is Némethi's Lemma 3.1.5. The coboundary raises the
+dimension of cochains by one
+({forward}`TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochains`), and the cochains form a
+cochain complex of $`R[U]`-modules ({forward}`TauCeti.PlumbingCube.latticeCochainComplex`), whose
+cohomology is the lattice cohomology ({forward}`TauCeti.PlumbingCube.latticeCohomology`).
 
-**The grading.** A cochain is homogeneous of degree `n` when its value on every cube `C` is
-homogeneous of degree `n - 2 w(C)` in `T⁺`, where `U⁻ᵈ` has degree `2 d`
-(`TauCeti.PlumbingCube.latticeCochainGrading`). The coboundary is homogeneous of degree zero
-(`TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochainGrading`), since the drop of weight
-along a face is the power of `U` it carries, and `U` lowers degrees by two.
+*The grading.* A cochain is homogeneous of degree $`n` when its value on every cube $`C` is
+homogeneous of degree $`n - 2 w(C)` in $`T^+`, where $`U^{-d}` has degree $`2 d`
+({forward}`TauCeti.PlumbingCube.latticeCochainGrading`). The coboundary is homogeneous of degree
+zero ({forward}`TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochainGrading`), since the drop
+of weight along a face is the power of $`U` it carries, and $`U` lowers degrees by two.
 
-**The augmentation.** For an integer `m` bounding the weights of the lattice points from below, the
-augmentation sends `t ∈ T⁺` to the `0`-cochain `l ↦ U ^ (w(l) - m) t`
-(`TauCeti.PlumbingCube.latticeCochainAugmentation`). Its coboundary vanishes, and it is injective
-when `m` is attained
-(`TauCeti.PlumbingCube.latticeCoboundary_comp_latticeCochainAugmentation`,
-`TauCeti.PlumbingCube.latticeCochainAugmentation_injective`): this is Némethi's Lemma 3.1.7, for his
-`m_w = min w`. It raises degrees by `2 m`, matching Némethi's source `T⁺_{2 m}`.
+*The augmentation.* For an integer $`m` bounding the weights of the lattice points from below, the
+augmentation sends $`t \in T^+` to the $`0`-cochain $`l \mapsto U^{w(l) - m} t`
+({forward}`TauCeti.PlumbingCube.latticeCochainAugmentation`). Its coboundary vanishes, and it is
+injective when $`m` is attained
+({forward}`TauCeti.PlumbingCube.latticeCoboundary_comp_latticeCochainAugmentation`,
+{forward}`TauCeti.PlumbingCube.latticeCochainAugmentation_injective`): this is Némethi's Lemma
+3.1.7, for his $`m_w = \min w`. It raises degrees by $`2 m`, matching Némethi's source $`T^+_{2 m}`.
 
-**Plumbing graphs.** For a plumbing graph with a characteristic covector `k` and genus decorations
-`g`, Némethi's weights are the genus-corrected cube weights
-`TauCeti.PlumbingGraph.genusCubeWeight` of the integral chain model (§3.2.1): the lattice point `l`
-weighs `χ_k(l)`, the edge from `l` to `l + E_v` weighs
-`max (χ_k(l), χ_k(l + E_v)) + M^(g_v)(|χ_k(l + E_v) - χ_k(l)|)`, and a higher cube weighs the most
-of its edges. The resulting cochain complex is
-`TauCeti.PlumbingGraph.genusLatticeCochainComplex`, with cohomology
-`TauCeti.PlumbingGraph.genusLatticeCohomology`, Némethi's `H^*(Γ, k)` over `R`. On a
-negative-definite plumbing only finitely many cubes have weight at most `n`
-(`TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_genusCubeWeight_le`), so every
+*Plumbing graphs.* For a plumbing graph with a characteristic covector $`k` and genus decorations
+$`g`, Némethi's weights are the genus-corrected cube weights
+{name}`TauCeti.PlumbingGraph.genusCubeWeight` of the integral chain model (§3.2.1): the lattice
+point $`l` weighs $`\chi_k(l)`, the edge from $`l` to $`l + E_v` weighs
+$`\max (\chi_k(l), \chi_k(l + E_v)) + M^{g_v}(|\chi_k(l + E_v) - \chi_k(l)|)`, and a higher cube
+weighs the most of its edges. The resulting cochain complex is
+{forward}`TauCeti.PlumbingGraph.genusLatticeCochainComplex`, with cohomology
+{forward}`TauCeti.PlumbingGraph.genusLatticeCohomology`, Némethi's $`H^*(\Gamma, k)` over $`R`. On a
+negative-definite plumbing only finitely many cubes have weight at most $`n`
+({name}`TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_genusCubeWeight_le`), so every
 sublevel set is a finite cube complex: Némethi's finiteness condition (3.1.4)(a), for cubes.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.latticeCochains`: the cochains of dimension `q`, vanishing off the
-  `q`-cubes.
-* `TauCeti.PlumbingCube.latticeCoboundary`: Némethi's weighted coboundary `δ_w`.
-* `TauCeti.PlumbingCube.latticeCochainComplex`: the cochain complex of `R[U]`-modules.
-* `TauCeti.PlumbingCube.latticeCohomology`: its cohomology.
-* `TauCeti.PlumbingCube.latticeCochainGrading`: the homogeneous cochains of degree `n`.
-* `TauCeti.PlumbingCube.latticeCochainAugmentation`: the augmentation `T⁺ → F⁰`.
-* `TauCeti.PlumbingGraph.genusLatticeCochainComplex` and
-  `TauCeti.PlumbingGraph.genusLatticeCohomology`: the complex and cohomology of a plumbing graph
-  with genus decorations.
+* {forward}`TauCeti.PlumbingCube.latticeCochains`: the cochains of dimension $`q`, vanishing off the
+  $`q`-cubes.
+* {forward}`TauCeti.PlumbingCube.latticeCoboundary`: Némethi's weighted coboundary $`\delta_w`.
+* {forward}`TauCeti.PlumbingCube.latticeCochainComplex`: the cochain complex of $`R[U]`-modules.
+* {forward}`TauCeti.PlumbingCube.latticeCohomology`: its cohomology.
+* {forward}`TauCeti.PlumbingCube.latticeCochainGrading`: the homogeneous cochains of degree $`n`.
+* {forward}`TauCeti.PlumbingCube.latticeCochainAugmentation`: the augmentation $`T^+ \to F^0`.
+* {forward}`TauCeti.PlumbingGraph.genusLatticeCochainComplex` and
+  {forward}`TauCeti.PlumbingGraph.genusLatticeCohomology`: the complex and cohomology of a plumbing
+  graph with genus decorations.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.latticeCoboundary_apply_eq_sum`: the face-evaluation formula for `δ_w`.
-* `TauCeti.PlumbingCube.linearCombination_latticeCoboundary`: `δ_w` is dual to the weighted
-  boundary.
-* `TauCeti.PlumbingCube.latticeCoboundary_comp_self`: `δ_w ∘ δ_w = 0`.
-* `TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochains`: `δ_w` raises the dimension by one.
-* `TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochainGrading`: `δ_w` preserves degrees.
-* `TauCeti.PlumbingCube.latticeCoboundary_comp_latticeCochainAugmentation` and
-  `TauCeti.PlumbingCube.latticeCochainAugmentation_injective`: the augmentation is injective with
-  vanishing coboundary.
+* {forward}`TauCeti.PlumbingCube.latticeCoboundary_apply_eq_sum`: the face-evaluation formula for
+  $`\delta_w`.
+* {forward}`TauCeti.PlumbingCube.linearCombination_latticeCoboundary`: $`\delta_w` is dual to the
+  weighted boundary.
+* {forward}`TauCeti.PlumbingCube.latticeCoboundary_comp_self`: $`\delta_w \circ \delta_w = 0`.
+* {forward}`TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochains`: $`\delta_w` raises the
+  dimension by one.
+* {forward}`TauCeti.PlumbingCube.latticeCoboundary_mem_latticeCochainGrading`: $`\delta_w` preserves
+  degrees.
+* {forward}`TauCeti.PlumbingCube.latticeCoboundary_comp_latticeCochainAugmentation` and
+  {forward}`TauCeti.PlumbingCube.latticeCochainAugmentation_injective`: the augmentation is
+  injective with vanishing coboundary.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*, Publ. RIMS **44** (2008),
-  [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3.1.2–§3.1.8 (the tower `T⁺`, the cochains
-  `F^q`, the coboundary `δ_w`, the grading and the augmentation) and §3.2.1 (the weights of a
+* A. Némethi, _Lattice cohomology of normal surface singularities_, Publ. RIMS *44* (2008),
+  [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3.1.2–§3.1.8 (the tower $`T^+`, the cochains
+  $`F^q`, the coboundary $`\delta_w`, the grading and the augmentation) and §3.2.1 (the weights of a
   plumbing graph).
 -/
 
@@ -115,9 +124,9 @@ variable {V : Type*} {R : Type*} [CommRing R]
 /-! ### Cochains of a fixed dimension -/
 
 variable (R) in
-/-- The **cochains of dimension `q`**, Némethi's `F^q = Hom(C_q, T⁺)`: the functions on cubes
-vanishing off the cubes of dimension `q`. The index is an integer, so that the cochains of negative
-dimension are zero. -/
+/-- The *cochains of dimension {lean}`q`*, Némethi's $`F^q = \operatorname{Hom}(C_q, T^+)`: the
+functions on cubes vanishing off the cubes of dimension {lean}`q`. The index is an integer, so that
+the cochains of negative dimension are zero. -/
 def latticeCochains (q : ℤ) : Submodule R[X] (PlumbingCube V → TowerPlus R) where
   carrier := {φ | ∀ C : PlumbingCube V, (C.dimension : ℤ) ≠ q → φ C = 0}
   add_mem' hφ hψ C hC := by rw [Pi.add_apply, hφ C hC, hψ C hC, add_zero]
@@ -131,8 +140,8 @@ theorem mem_latticeCochains_iff {q : ℤ} {φ : PlumbingCube V → TowerPlus R} 
 /-! ### The grading -/
 
 variable (R) in
-/-- The **homogeneous cochains of degree `n`**: the cochains whose value on each cube `C` is
-homogeneous of degree `n - 2 w(C)` in the tower, where `U⁻ᵈ` has degree `2 d`. -/
+/-- The *homogeneous cochains of degree {lean}`n`*: the cochains whose value on each cube {name}`C`
+is homogeneous of degree $`n - 2 w(C)` in the tower, where $`U^{-d}` has degree $`2 d`. -/
 def latticeCochainGrading (w : PlumbingCube V → ℤ) (n : ℤ) :
     Submodule R (PlumbingCube V → TowerPlus R) where
   carrier := {φ | ∀ C : PlumbingCube V, φ C ∈ TowerPlus.piece (n - 2 * w C)}
@@ -145,7 +154,7 @@ theorem mem_latticeCochainGrading_iff {w : PlumbingCube V → ℤ} {n : ℤ}
     φ ∈ latticeCochainGrading R w n ↔ ∀ C : PlumbingCube V, φ C ∈ TowerPlus.piece (n - 2 * w C) :=
   Iff.rfl
 
-/-- `U` lowers the degree of cochains by two. -/
+/-- $`U` lowers the degree of cochains by two. -/
 theorem X_smul_mem_latticeCochainGrading {w : PlumbingCube V → ℤ} {n : ℤ}
     {φ : PlumbingCube V → TowerPlus R} (hφ : φ ∈ latticeCochainGrading R w n) :
     (X : R[X]) • φ ∈ latticeCochainGrading R w (n - 2) := fun C => by
@@ -155,9 +164,10 @@ theorem X_smul_mem_latticeCochainGrading {w : PlumbingCube V → ℤ} {n : ℤ}
 /-! ### The augmentation -/
 
 variable (R) in
-/-- The **augmentation** of the lattice cochains for an integer `m`, meant to bound the weights of
-the lattice points from below: it sends `t ∈ T⁺` to the `0`-cochain `l ↦ U ^ (w(l) - m) t`. For
-`m = min w` this is Némethi's augmentation `T⁺_{2m} → F⁰`, with `t` standing for `U⁻ᵐ t`. -/
+/-- The *augmentation* of the lattice cochains for an integer {lean}`m`, meant to bound the weights
+of the lattice points from below: it sends $`t \in T^+` to the $`0`-cochain
+$`l \mapsto U^{w(l) - m} t`. For {lean}`m = min w` this is Némethi's augmentation
+$`T^+_{2m} \to F^0`, with $`t` standing for $`U^{-m} t`. -/
 noncomputable def latticeCochainAugmentation (w : PlumbingCube V → ℤ) (m : ℤ) :
     TowerPlus R →ₗ[R[X]] PlumbingCube V → TowerPlus R :=
   LinearMap.pi fun C =>
@@ -178,7 +188,7 @@ theorem latticeCochainAugmentation_mem_latticeCochains (w : PlumbingCube V → �
     (t : TowerPlus R) : latticeCochainAugmentation R w m t ∈ latticeCochains R 0 := fun C hC =>
   latticeCochainAugmentation_apply_of_dimension_ne_zero w m t (by exact_mod_cast hC)
 
-/-- **The augmentation is injective** when `m` is the weight of some lattice point. -/
+/-- *The augmentation is injective* when {lean}`m` is the weight of some lattice point. -/
 theorem latticeCochainAugmentation_injective (w : PlumbingCube V → ℤ) {m : ℤ} {C : PlumbingCube V}
     (hC : C.dimension = 0) (hm : w C = m) :
     Function.Injective (latticeCochainAugmentation R w m) := fun s t h => by
@@ -187,8 +197,8 @@ theorem latticeCochainAugmentation_injective (w : PlumbingCube V → ℤ) {m : �
     latticeCochainAugmentation_apply_of_dimension_eq_zero w m t hC, hm, sub_self, Int.toNat_zero,
     pow_zero, one_smul, one_smul] at h'
 
-/-- **The augmentation raises degrees by `2 m`**, for `m` bounding the weights of the lattice points
-from below: it is homogeneous of degree zero from Némethi's `T⁺_{2m}`. -/
+/-- *The augmentation raises degrees by $`2 m`*, for {lean}`m` bounding the weights of the lattice
+points from below: it is homogeneous of degree zero from Némethi's $`T^+_{2m}`. -/
 theorem latticeCochainAugmentation_mem_latticeCochainGrading (w : PlumbingCube V → ℤ) {m : ℤ}
     (hm : ∀ C : PlumbingCube V, C.dimension = 0 → m ≤ w C) {n : ℤ} {t : TowerPlus R}
     (ht : t ∈ TowerPlus.piece n) :
@@ -206,9 +216,10 @@ variable [LinearOrder V]
 /-! ### The coboundary -/
 
 variable (R) in
-/-- **Némethi's weighted coboundary** `δ_w` on the cochains `PlumbingCube V → T⁺`: the value of
-`δ_w φ` on a cube `C` is the value of `φ` on the weighted oriented boundary of `C`,
-`Σ_v (-1) ^ i (U ^ (w C - w C⁻ᵥ) φ(C⁻ᵥ) - U ^ (w C - w C⁺ᵥ) φ(C⁺ᵥ))`. -/
+/-- *Némethi's weighted coboundary* $`\delta_w` on the cochains
+$`\operatorname{PlumbingCube}(V) \to T^+`: the value of $`\delta_w \varphi` on a cube {name}`C` is
+the value of $`\varphi` on the weighted oriented boundary of {name}`C`,
+$`\Sigma_v (-1)^i (U^{w C - w C^-_v} \varphi(C^-_v) - U^{w C - w C^+_v} \varphi(C^+_v))`. -/
 noncomputable def latticeCoboundary (w : PlumbingCube V → ℤ) :
     (PlumbingCube V → TowerPlus R) →ₗ[R[X]] PlumbingCube V → TowerPlus R where
   toFun φ C := Finsupp.linearCombination R[X] φ (signedWeightedBoundaryOnGenerator R w C)
@@ -218,17 +229,18 @@ noncomputable def latticeCoboundary (w : PlumbingCube V → ℤ) :
     simp only [Finsupp.linearCombination_apply, Pi.smul_apply, RingHom.id_apply, Finsupp.smul_sum]
     exact Finsupp.sum_congr fun _ _ => smul_comm _ _ _
 
-/-- The value of `δ_w φ` on a cube is the value of `φ`, extended linearly, on the weighted oriented
-boundary of the cube. -/
+/-- The value of $`\delta_w \varphi` on a cube is the value of {lean}`φ`, extended linearly, on the
+weighted oriented boundary of the cube. -/
 theorem latticeCoboundary_apply (w : PlumbingCube V → ℤ) (φ : PlumbingCube V → TowerPlus R)
     (C : PlumbingCube V) :
     latticeCoboundary R w φ C =
       Finsupp.linearCombination R[X] φ (signedWeightedBoundaryOnGenerator R w C) :=
   (rfl)
 
-/-- **The face-evaluation formula** for Némethi's coboundary: the value of `δ_w φ` on `C` is the
-signed sum, over the directions `v` of `C`, of the values of `φ` on its two faces in the direction
-`v`, each multiplied by the power of `U` given by the drop in weight. -/
+/-- *The face-evaluation formula* for Némethi's coboundary: the value of $`\delta_w \varphi` on
+{name}`C` is the signed sum, over the directions $`v` of {name}`C`, of the values of {lean}`φ` on
+its two faces in the direction $`v`, each multiplied by the power of $`U` given by the drop in
+weight. -/
 theorem latticeCoboundary_apply_eq_sum (w : PlumbingCube V → ℤ) (φ : PlumbingCube V → TowerPlus R)
     (C : PlumbingCube V) :
     latticeCoboundary R w φ C =
@@ -241,8 +253,8 @@ theorem latticeCoboundary_apply_eq_sum (w : PlumbingCube V → ℤ) (φ : Plumbi
   simp only [latticeCoboundary_apply, signedWeightedBoundaryOnGenerator_def, map_sum, map_smul,
     map_sub, Finsupp.linearCombination_single]
 
-/-- **The coboundary is dual to the weighted boundary**: evaluating `δ_w φ` on chains is evaluating
-`φ` on their weighted boundary. -/
+/-- *The coboundary is dual to the weighted boundary*: evaluating $`\delta_w \varphi` on chains is
+evaluating {lean}`φ` on their weighted boundary. -/
 theorem linearCombination_latticeCoboundary (w : PlumbingCube V → ℤ)
     (φ : PlumbingCube V → TowerPlus R) :
     Finsupp.linearCombination R[X] (latticeCoboundary R w φ) =
@@ -251,7 +263,7 @@ theorem linearCombination_latticeCoboundary (w : PlumbingCube V → ℤ)
   rw [LinearMap.comp_apply, signedWeightedBoundary_single, map_smul,
     Finsupp.linearCombination_single, latticeCoboundary_apply]
 
-/-- **`δ_w ∘ δ_w = 0`** for a face-monotone weight (Némethi, Lemma 3.1.5). -/
+/-- *$`\delta_w \circ \delta_w = 0`* for a face-monotone weight (Némethi, Lemma 3.1.5). -/
 theorem latticeCoboundary_comp_self {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w) :
     latticeCoboundary R w ∘ₗ latticeCoboundary R w = 0 := by
   refine LinearMap.ext fun φ => funext fun C => ?_
@@ -259,7 +271,7 @@ theorem latticeCoboundary_comp_self {w : PlumbingCube V → ℤ} (hw : IsFaceMon
     LinearMap.comp_apply, signedWeightedBoundary_signedWeightedBoundaryOnGenerator_eq_zero hw,
     map_zero, LinearMap.zero_apply, Pi.zero_apply]
 
-/-- `δ_w (δ_w φ) = 0` for a face-monotone weight. -/
+/-- $`\delta_w(\delta_w \varphi) = 0` for a face-monotone weight. -/
 @[simp]
 theorem latticeCoboundary_latticeCoboundary {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w)
     (φ : PlumbingCube V → TowerPlus R) :
@@ -267,7 +279,7 @@ theorem latticeCoboundary_latticeCoboundary {w : PlumbingCube V → ℤ} (hw : I
   LinearMap.congr_fun (latticeCoboundary_comp_self hw) φ
 
 
-/-- **The coboundary raises the dimension of cochains by one**: the faces of a cube have one
+/-- *The coboundary raises the dimension of cochains by one*: the faces of a cube have one
 dimension less. -/
 theorem latticeCoboundary_mem_latticeCochains (w : PlumbingCube V → ℤ) {q : ℤ}
     {φ : PlumbingCube V → TowerPlus R} (hφ : φ ∈ latticeCochains R q) :
@@ -285,27 +297,27 @@ theorem isHomogeneous_latticeCoboundary (w : PlumbingCube V → ℤ) :
   LinearMap.isHomogeneous_def.mpr fun _ _ hφ => latticeCoboundary_mem_latticeCochains w hφ
 
 variable (R) in
-/-- **Némethi's lattice cochain complex** of a face-monotone weight: the cochains of dimension `q`
-in degree `q`, with the weighted coboundary `δ_w`. -/
+/-- *Némethi's lattice cochain complex* of a face-monotone weight: the cochains of dimension $`q`
+in degree $`q`, with the weighted coboundary $`\delta_w`. -/
 noncomputable def latticeCochainComplex {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w) :
     CochainComplex (ModuleCat R[X]) ℤ :=
   gradedCochainComplex (latticeCochains R) (latticeCoboundary R w)
     (isHomogeneous_latticeCoboundary w) fun _ φ =>
       latticeCoboundary_latticeCoboundary hw (φ : PlumbingCube V → TowerPlus R)
 
-/-- The term of degree `q` of the lattice cochain complex is the module of cochains of dimension
-`q`. -/
+/-- The term of degree {lean}`q` of the lattice cochain complex is the module of cochains of
+dimension {lean}`q`. -/
 theorem latticeCochainComplex_X {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w) (q : ℤ) :
     (latticeCochainComplex R hw).X q = ModuleCat.of R[X] (latticeCochains (V := V) R q) :=
   gradedCochainComplex_X q
 
-/-- The term of degree `q` of the lattice cochain complex, as a linear equivalence with the
-cochains of dimension `q`. -/
+/-- The term of degree {lean}`q` of the lattice cochain complex, as a linear equivalence with the
+cochains of dimension {lean}`q`. -/
 noncomputable def latticeCochainComplexXEquiv {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w)
     (q : ℤ) : (latticeCochainComplex R hw).X q ≃ₗ[R[X]] latticeCochains (V := V) R q :=
   gradedCochainComplexXEquiv q
 
-/-- Under `TauCeti.PlumbingCube.latticeCochainComplexXEquiv`, the differential of the lattice
+/-- Under {name}`TauCeti.PlumbingCube.latticeCochainComplexXEquiv`, the differential of the lattice
 cochain complex is the weighted coboundary. -/
 theorem latticeCochainComplexXEquiv_d {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w) (q : ℤ)
     (φ : (latticeCochainComplex R hw).X q) :
@@ -315,7 +327,7 @@ theorem latticeCochainComplexXEquiv_d {w : PlumbingCube V → ℤ} (hw : IsFaceM
   gradedCochainComplexXEquiv_d q φ
 
 variable (R) in
-/-- **Némethi's lattice cohomology** `H^q` of a face-monotone weight, an `R[U]`-module. -/
+/-- *Némethi's lattice cohomology* $`H^q` of a face-monotone weight, an $`R[U]`-module. -/
 noncomputable def latticeCohomology {w : PlumbingCube V → ℤ} (hw : IsFaceMonotone w) (q : ℤ) :
     ModuleCat R[X] :=
   (latticeCochainComplex R hw).homology q
@@ -336,8 +348,8 @@ private theorem X_pow_smul_mem_piece_sub {w : PlumbingCube V → ℤ} {n : ℤ}
   rwa [Int.toNat_of_nonneg (by omega), show n - 2 * w F - 2 * (w C - w F) = n - 2 * w C by ring]
     at h
 
-/-- **The coboundary preserves degrees** for a face-monotone weight: the drop of weight along a
-face is the power of `U` it carries, and `U` lowers degrees by two. -/
+/-- *The coboundary preserves degrees* for a face-monotone weight: the drop of weight along a
+face is the power of $`U` it carries, and $`U` lowers degrees by two. -/
 theorem latticeCoboundary_mem_latticeCochainGrading {w : PlumbingCube V → ℤ}
     (hw : IsFaceMonotone w) {n : ℤ} {φ : PlumbingCube V → TowerPlus R}
     (hφ : φ ∈ latticeCochainGrading R w n) :
@@ -347,9 +359,9 @@ theorem latticeCoboundary_mem_latticeCochainGrading {w : PlumbingCube V → ℤ}
   · exact X_pow_smul_mem_piece_sub hφ ((isFaceMonotone_iff w).1 hw C v v.property).1
   · exact X_pow_smul_mem_piece_sub hφ ((isFaceMonotone_iff w).1 hw C v v.property).2
 
-/-- **The coboundary of the augmentation vanishes** (Némethi, Lemma 3.1.7): along an edge from `a`
-to `b`, both faces contribute `U ^ (w(edge) - m) t`, for a face-monotone weight bounded below by
-`m` on the lattice points. -/
+/-- *The coboundary of the augmentation vanishes* (Némethi, Lemma 3.1.7): along an edge from $`a` to
+$`b`, both faces contribute $`U^{w(\mathrm{edge}) - m} t`, for a face-monotone weight bounded below
+by {lean}`m` on the lattice points. -/
 theorem latticeCoboundary_comp_latticeCochainAugmentation {w : PlumbingCube V → ℤ}
     (hw : IsFaceMonotone w) {m : ℤ} (hm : ∀ C : PlumbingCube V, C.dimension = 0 → m ≤ w C) :
     latticeCoboundary R w ∘ₗ latticeCochainAugmentation R w m = 0 := by
@@ -386,14 +398,14 @@ namespace PlumbingGraph
 variable {V : Type*} [LinearOrder V] [Fintype V] (P : PlumbingGraph V)
   (k : P.characteristicVectors) (g : V → ℕ) (R : Type*) [CommRing R]
 
-/-- **Némethi's lattice cochain complex** of a plumbing graph with genus decorations `g`, for a
-characteristic covector `k`: the cochains of the cubes of the lattice with values in the tower
-`T⁺`, with the coboundary weighted by the genus-corrected cube weights (Némethi, §3.2.1). -/
+/-- *Némethi's lattice cochain complex* of a plumbing graph with genus decorations {lean}`g`, for a
+characteristic covector {lean}`k`: the cochains of the cubes of the lattice with values in the tower
+$`T^+`, with the coboundary weighted by the genus-corrected cube weights (Némethi, §3.2.1). -/
 noncomputable def genusLatticeCochainComplex : CochainComplex (ModuleCat R[X]) ℤ :=
   PlumbingCube.latticeCochainComplex R (P.isFaceMonotone_genusCubeWeight k g)
 
-/-- **Némethi's lattice cohomology** `H^q(Γ, k)` over `R` of a plumbing graph with genus
-decorations `g`. -/
+/-- *Némethi's lattice cohomology* $`H^q(\Gamma, k)` over {lean}`R` of a plumbing graph with genus
+decorations {lean}`g`. -/
 noncomputable def genusLatticeCohomology (q : ℤ) : ModuleCat R[X] :=
   PlumbingCube.latticeCohomology R (P.isFaceMonotone_genusCubeWeight k g) q
 

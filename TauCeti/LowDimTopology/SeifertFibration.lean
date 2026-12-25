@@ -11,63 +11,67 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 public import TauCeti.Analysis.Complex.Circle.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Algebra.Group.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seifert fibrations
 
-A *Seifert fibration* of a 3-manifold `M` is a decomposition of `M` into disjoint circles, the
+A _Seifert fibration_ of a 3-manifold $`M` is a decomposition of $`M` into disjoint circles, the
 fibres, such that every fibre has a neighbourhood which is a union of fibres and is isomorphic,
 fibres to fibres, to a model fibred solid torus. Seifert-fibred pieces are, together with the
 atoroidal ones, the pieces of the JSJ decomposition of a 3-manifold, and six of Thurston's eight
 geometries are the geometries of Seifert-fibred spaces.
 
-The model fibred solid torus `V(p, q)`, for an integer `q > 0` and an integer `p` coprime to `q`,
-is the solid torus `D² × S¹` decomposed into the orbits of the circle action
-`t • (z, w) = (t ^ p * z, t ^ q * w)`. The core `{0} × S¹` is one fibre; every other fibre winds
-`q` times around the core direction. Cutting along a meridian disc presents `V(p, q)` as
-`[0, 1] × D²`, decomposed into the segments `[0, 1] × {x}`, with its ends identified by the
-rotation through `2πp/q`; this is the description of Hatcher and Scott.
+The model fibred solid torus $`V(p, q)`, for an integer $`q > 0` and an integer $`p` coprime to
+$`q`, is the solid torus $`D^2 \times S^1` decomposed into the orbits of the circle action
+$`t \cdot (z, w) = (t^p \cdot z, t^q \cdot w)`. The core $`\{0\} \times S^1` is one fibre; every
+other fibre winds $`q` times around the core direction. Cutting along a meridian disc presents
+$`V(p, q)` as $`[0, 1] \times D^2`, decomposed into the segments $`[0, 1] \times \{x\}`, with its
+ends identified by the rotation through $`2\pi p/q`; this is the description of Hatcher and Scott.
 
-The decomposition is recorded as a `Setoid M` whose classes are the fibres. The local condition is
-stated with open partial homeomorphisms onto open subsets of the closed model `V(p, q)`, so that
-fibres in the boundary of `M` (modelled on fibres in the boundary torus of `V(p, q)`) are allowed
-and no separate model for boundary fibres is needed. Both the chart's source and its target are
-required to be unions of fibres; it follows that every fibre is a circle
-(`TauCeti.IsSeifertFibration.nonempty_homeomorph_circle`).
+The decomposition is recorded as a {forward_lean}`Setoid M` whose classes are the fibres. The local
+condition is stated with open partial homeomorphisms onto open subsets of the closed model
+$`V(p, q)`, so that fibres in the boundary of $`M` (modelled on fibres in the boundary torus of
+$`V(p, q)`) are allowed and no separate model for boundary fibres is needed. Both the chart's source
+and its target are required to be unions of fibres; it follows that every fibre is a circle
+({forward}`TauCeti.IsSeifertFibration.nonempty_homeomorph_circle`).
 
 Only fibred solid tori occur as local models, as in Seifert's original definition. Scott also
 allows fibred solid Klein bottles, which are nonorientable; in an orientable 3-manifold, the case
 relevant to the JSJ decomposition and geometrization, the two definitions agree.
 
-The predicate is a property of the decomposition alone. It forces `M` to be locally homeomorphic to
-open subsets of `D² × S¹`, but separation and countability hypotheses are kept separate, as in
-`TauCeti.IsCompactConnectedThreeManifold`.
+The predicate is a property of the decomposition alone. It forces $`M` to be locally homeomorphic to
+open subsets of $`D^2 \times S^1`, but separation and countability hypotheses are kept separate, as
+in {name (scope := "TauCeti.Geometry.Manifold.Basic")}`TauCeti.IsCompactConnectedThreeManifold`.
 
 ## Main definitions
 
-* `TauCeti.SolidTorus`: the closed solid torus `D² × S¹`.
-* `TauCeti.SolidTorus.fiberSetoid p q`: the fibres of the model fibred solid torus `V(p, q)`.
-* `TauCeti.IsSeifertChart r p q e`: the chart `e` carries the classes of `r` in its source onto the
-  fibres of `V(p, q)` in its target.
-* `TauCeti.IsSeifertFibration r`: the classes of `r` form a Seifert fibration.
-* `TauCeti.IsSeifertFibered M`: `M` admits a Seifert fibration.
+* {forward}`TauCeti.SolidTorus`: the closed solid torus $`D^2 \times S^1`.
+* {forward_lean}`TauCeti.SolidTorus.fiberSetoid p q`: the fibres of the model fibred solid torus
+  $`V(p, q)`.
+* {forward}`TauCeti.IsSeifertChart` applied to $`r`, $`p`, $`q` and $`e`: the chart $`e` carries the
+  classes of $`r` in its source onto the fibres of $`V(p, q)` in its target.
+* {forward}`TauCeti.IsSeifertFibration` of $`r`: the classes of $`r` form a Seifert fibration.
+* {forward}`TauCeti.IsSeifertFibered` of $`M`: $`M` admits a Seifert fibration.
 
 ## Main results
 
-* `TauCeti.IsSeifertFibration.nonempty_homeomorph_circle`: every fibre of a Seifert fibration is
-  homeomorphic to a circle.
-* `TauCeti.SolidTorus.isSeifertFibration_fiberSetoid`: the model `V(p, q)`, for `q ≠ 0`, is Seifert
-  fibred.
-* `TauCeti.isSeifertFibration_ker_fst`: for a boundaryless surface `F`, the circles `{x} × S¹`
-  form a Seifert fibration of `F × S¹`.
-* `Homeomorph.isSeifertFibered_iff`: being Seifert fibred is invariant under homeomorphism.
+* {forward}`TauCeti.IsSeifertFibration.nonempty_homeomorph_circle`: every fibre of a Seifert
+  fibration is homeomorphic to a circle.
+* {forward}`TauCeti.SolidTorus.isSeifertFibration_fiberSetoid`: the model $`V(p, q)`, for
+  $`q \ne 0`, is Seifert fibred.
+* {forward}`TauCeti.isSeifertFibration_ker_fst`: for a boundaryless surface $`F`, the circles
+  $`\{x\} \times S^1` form a Seifert fibration of $`F \times S^1`.
+* {forward}`Homeomorph.isSeifertFibered_iff`: being Seifert fibred is invariant under homeomorphism.
 
 ## References
 
-* H. Seifert, *Topologie dreidimensionaler gefaserter Räume*, Acta Math. 60 (1933), 147–238.
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487,
+* H. Seifert, _Topologie dreidimensionaler gefaserter Räume_, Acta Math. 60 (1933), 147–238.
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487,
   Section 3.
-* A. Hatcher, *Notes on Basic 3-Manifold Topology*, Section 2.1.
+* A. Hatcher, _Notes on Basic 3-Manifold Topology_, Section 2.1.
 -/
 
 public section
@@ -76,13 +80,14 @@ open Set Metric Topology
 
 namespace TauCeti
 
-/-- The closed solid torus `D² × S¹`, where `D²` is the closed unit disc of `ℂ`. -/
+/-- The closed solid torus $`D^2 \times S^1`, where $`D^2` is the closed unit disc of $`\mathbb{C}`.
+-/
 abbrev SolidTorus : Type := closedBall (0 : ℂ) 1 × Circle
 
 namespace SolidTorus
 
 /-- The solid torus identified with the product of the closed unit disc and the unit sphere
-of `ℂ`, for use with APIs stated in terms of metric balls and spheres. -/
+of $`\mathbb{C}`, for use with APIs stated in terms of metric balls and spheres. -/
 noncomputable def homeomorphBallSphere :
     SolidTorus ≃ₜ closedBall (0 : ℂ) 1 × sphere (0 : ℂ) 1 :=
   (Homeomorph.refl _).prodCongr Circle.homeomorphSphere
@@ -97,11 +102,12 @@ theorem homeomorphBallSphere_symm_apply (p : closedBall (0 : ℂ) 1 × sphere (0
     homeomorphBallSphere.symm p = (p.1, Circle.homeomorphSphere.symm p.2) :=
   (rfl)
 
-/-- The fibres of the model fibred solid torus `V(p, q)`: two points of `D² × S¹` lie in the same
-fibre when they lie in the same orbit of the circle action `t • (z, w) = (t ^ p * z, t ^ q * w)`.
-For `q ≠ 0` the core `{0} × S¹` is a single fibre. When moreover `p` is coprime to `q`, every
-other fibre winds `q` times around the core direction and `p` times around the meridian of the
-torus `{|z| = r} × S¹` containing it.
+/-- The fibres of the model fibred solid torus $`V(p, q)`: two points of $`D^2 \times S^1` lie in
+the same fibre when they lie in the same orbit of the circle action
+$`t \cdot (z, w) = (t^p \cdot z, t^q \cdot w)`. For $`q \ne 0` the core $`\{0\} \times S^1` is a
+single fibre. When moreover {lean}`p` is coprime to {lean}`q`, every other fibre winds {lean}`q`
+times around the core direction and {lean}`p` times around the meridian of the torus
+$`\{|z| = r\} \times S^1` containing it.
 -/
 def fiberSetoid (p q : ℤ) : Setoid SolidTorus where
   r a b := ∃ t : Circle, ((t ^ p : Circle) : ℂ) * a.1 = b.1 ∧ t ^ q * a.2 = b.2
@@ -119,20 +125,20 @@ def fiberSetoid (p q : ℤ) : Setoid SolidTorus where
         · rw [← h₁', ← h₁, mul_zpow, Circle.coe_mul, mul_assoc]
         · rw [← h₂', ← h₂, mul_zpow, mul_assoc] }
 
-/-- The defining orbit condition of the fibres of `V(p, q)`. -/
+/-- The defining orbit condition of the fibres of $`V(p, q)`. -/
 theorem fiberSetoid_iff {p q : ℤ} {a b : SolidTorus} :
     fiberSetoid p q a b ↔ ∃ t : Circle, ((t ^ p : Circle) : ℂ) * a.1 = b.1 ∧ t ^ q * a.2 = b.2 :=
   Iff.rfl
 
-/-- The fibres of `V(0, 1)` are the circles `{z} × S¹` of the product fibration. -/
+/-- The fibres of $`V(0, 1)` are the circles $`\{z\} \times S^1` of the product fibration. -/
 @[simp]
 theorem fiberSetoid_zero_one {a b : SolidTorus} : fiberSetoid 0 1 a b ↔ a.1 = b.1 := by
   refine ⟨fun ⟨t, h, _⟩ ↦ Subtype.ext (by simpa using h), fun h ↦ ⟨b.2 * a.2⁻¹, ?_, ?_⟩⟩
   · simp [h]
   · rw [zpow_one, inv_mul_cancel_right]
 
-/-- Scaling both exponents by a nonzero integer does not change the fibres of `V(p, q)`: the
-`g`-th power map of the circle is onto. -/
+/-- Scaling both exponents by a nonzero integer does not change the fibres of $`V(p, q)`: the
+{lean}`g`-th power map of the circle is onto. -/
 theorem fiberSetoid_mul_left {g : ℤ} (hg : g ≠ 0) (p q : ℤ) :
     fiberSetoid (g * p) (g * q) = fiberSetoid p q := by
   refine Setoid.ext fun a b ↦ ?_
@@ -145,8 +151,9 @@ theorem fiberSetoid_mul_left {g : ℤ} (hg : g ≠ 0) (p q : ℤ) :
     obtain ⟨t, rfl⟩ := (Circle.isQuotientCoveringMap_zpow g).surjective s
     exact ⟨t, by rwa [zpow_mul], by rwa [zpow_mul]⟩
 
-/-- For `q ≠ 0`, the fibres of `V(p, q)` are those of a model `V(p', q')` with `p'` coprime to `q'`
-and `q' > 0`, obtained by dividing out the greatest common divisor and, if `q < 0`, the sign. -/
+/-- For $`q \ne 0`, the fibres of $`V(p, q)` are those of a model $`V(p', q')` with $`p'` coprime to
+$`q'` and $`q' > 0`, obtained by dividing out the greatest common divisor and, if $`q < 0`, the
+sign. -/
 theorem exists_isCoprime_fiberSetoid_eq {p q : ℤ} (hq : q ≠ 0) :
     ∃ p' q' : ℤ, 0 < q' ∧ IsCoprime p' q' ∧ fiberSetoid p q = fiberSetoid p' q' := by
   obtain ⟨g, p', q', hg, hpq, rfl, rfl⟩ := Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_right p hq)
@@ -158,8 +165,8 @@ theorem exists_isCoprime_fiberSetoid_eq {p q : ℤ} (hq : q ≠ 0) :
     rw [← fiberSetoid_mul_left (g := -1) (by norm_num) p' q', neg_one_mul, neg_one_mul]
   · exact ⟨p', q', hpos, hcop, rfl⟩
 
-/-- Every fibre of the model fibred solid torus `V(p, q)`, for `q ≠ 0` and `p` coprime to `q`, is
-homeomorphic to a circle. -/
+/-- Every fibre of the model fibred solid torus $`V(p, q)`, for $`q \ne 0` and {lean}`p` coprime to
+{lean}`q`, is homeomorphic to a circle. -/
 private theorem nonempty_homeomorph_circle_of_isCoprime {p q : ℤ} (hq : q ≠ 0)
     (hpq : IsCoprime p q) (a : SolidTorus) :
     Nonempty ({b | fiberSetoid p q a b} ≃ₜ Circle) := by
@@ -198,7 +205,7 @@ private theorem nonempty_homeomorph_circle_of_isCoprime {p q : ℤ} (hq : q ≠ 
       exact ⟨fun ⟨t, ht⟩ ↦ ⟨t, by rw [← ht], by rw [← ht]⟩,
         fun ⟨t, h₁, h₂⟩ ↦ ⟨t, Prod.ext (Subtype.ext h₁) h₂⟩⟩
 
-/-- Every fibre of the model fibred solid torus `V(p, q)`, for `q ≠ 0`, is homeomorphic to a
+/-- Every fibre of the model fibred solid torus $`V(p, q)`, for $`q \ne 0`, is homeomorphic to a
 circle. -/
 theorem nonempty_homeomorph_circle {p q : ℤ} (hq : q ≠ 0) (a : SolidTorus) :
     Nonempty ({b | fiberSetoid p q a b} ≃ₜ Circle) := by
@@ -212,19 +219,20 @@ open SolidTorus
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 
-/-- An open partial homeomorphism `e` from `M` to the solid torus is a **Seifert chart** of `r`
-onto the model `V(p, q)` when its source is a union of classes of `r`, its target is a union of
-fibres of `V(p, q)`, and on its source `e` carries the classes of `r` onto fibres of `V(p, q)`. -/
+/-- An open partial homeomorphism {lean}`e` from {lean}`M` to the solid torus is a *Seifert chart*
+of {lean}`r` onto the model $`V(p, q)` when its source is a union of classes of {lean}`r`, its
+target is a union of fibres of $`V(p, q)`, and on its source {lean}`e` carries the classes of
+{lean}`r` onto fibres of $`V(p, q)`. -/
 structure IsSeifertChart (r : Setoid M) (p q : ℤ) (e : OpenPartialHomeomorph M SolidTorus) :
     Prop where
-  /-- The source of the chart is a union of classes of `r`. -/
+  /-- The source of the chart is a union of classes of {lean}`r`. -/
   source_saturated : ∀ x ∈ e.source, ∀ y, r x y → y ∈ e.source
-  /-- The target of the chart is a union of fibres of `V(p, q)`. -/
+  /-- The target of the chart is a union of fibres of $`V(p, q)`. -/
   target_saturated : ∀ a ∈ e.target, ∀ b, fiberSetoid p q a b → b ∈ e.target
-  /-- On its source the chart carries the classes of `r` onto the fibres of `V(p, q)`. -/
+  /-- On its source the chart carries the classes of {lean}`r` onto the fibres of $`V(p, q)`. -/
   rel_iff : ∀ x ∈ e.source, ∀ y ∈ e.source, r x y ↔ fiberSetoid p q (e x) (e y)
 
-/-- A Seifert chart maps the class of a point of its source onto the fibre of `V(p, q)` through its
+/-- A Seifert chart maps the class of a point of its source onto the fibre of $`V(p, q)` through its
 image. -/
 theorem IsSeifertChart.image_setOf_rel {r : Setoid M} {p q : ℤ}
     {e : OpenPartialHomeomorph M SolidTorus} (he : IsSeifertChart r p q e) {x : M}
@@ -238,9 +246,9 @@ theorem IsSeifertChart.image_setOf_rel {r : Setoid M} {p q : ℤ}
     refine ⟨e.symm b, (he.rel_iff x hx _ (e.map_target hbt)).2 ?_, e.right_inv hbt⟩
     rwa [e.right_inv hbt]
 
-/-- An equivalence relation on `M` is a **Seifert fibration** when every point of `M` lies in the
-source of a Seifert chart of `r` onto a model fibred solid torus `V(p, q)`, with `q > 0` and `p`
-coprime to `q`. Its classes, the fibres, are then circles. -/
+/-- An equivalence relation on {lean}`M` is a *Seifert fibration* when every point of {lean}`M` lies
+in the source of a Seifert chart of {lean}`r` onto a model fibred solid torus $`V(p, q)`, with
+$`q > 0` and $`p` coprime to $`q`. Its classes, the fibres, are then circles. -/
 def IsSeifertFibration (r : Setoid M) : Prop :=
   ∀ x : M, ∃ p q : ℤ, 0 < q ∧ IsCoprime p q ∧
     ∃ e : OpenPartialHomeomorph M SolidTorus, x ∈ e.source ∧ IsSeifertChart r p q e
@@ -252,7 +260,7 @@ theorem isSeifertFibration_iff {r : Setoid M} :
   Iff.rfl
 
 variable (M) in
-/-- A space is **Seifert fibred** when it admits a Seifert fibration. -/
+/-- A space is *Seifert fibred* when it admits a Seifert fibration. -/
 def IsSeifertFibered : Prop :=
   ∃ r : Setoid M, IsSeifertFibration r
 
@@ -291,7 +299,7 @@ theorem _root_.Homeomorph.isSeifertFibered_iff (φ : N ≃ₜ M) :
 
 namespace SolidTorus
 
-/-- The model fibred solid torus `V(p, q)`, for `q ≠ 0`, is Seifert fibred. -/
+/-- The model fibred solid torus $`V(p, q)`, for $`q \ne 0`, is Seifert fibred. -/
 theorem isSeifertFibration_fiberSetoid {p q : ℤ} (hq : q ≠ 0) :
     IsSeifertFibration (fiberSetoid p q) := fun _ ↦ by
   obtain ⟨p', q', hq', hpq, h⟩ := exists_isCoprime_fiberSetoid_eq (p := p) hq
@@ -304,8 +312,9 @@ theorem isSeifertFibered : IsSeifertFibered SolidTorus :=
 
 end SolidTorus
 
-/-- For a boundaryless surface `F`, the circles `{x} × S¹` form a Seifert fibration of `F × S¹`:
-near each fibre, a chart of `F` identifies it with the product fibration `V(0, 1)`. -/
+/-- For a boundaryless surface {lean}`F`, the circles $`\{x\} \times S^1` form a Seifert fibration
+of $`F \times S^1`: near each fibre, a chart of {lean}`F` identifies it with the product fibration
+$`V(0, 1)`. -/
 theorem isSeifertFibration_ker_fst {F : Type*} [TopologicalSpace F]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) F] :
     IsSeifertFibration (Setoid.ker (Prod.fst : F × Circle → F)) := by

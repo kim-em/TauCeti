@@ -7,51 +7,61 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Dual
 public import TauCeti.LowDimTopology.Instanton.ReducedHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frøyshov's cohomological reducible maps and their dual
 
-Frøyshov writes the instanton complex of an integral homology sphere as a `ZMod 8`-graded cochain
-complex `CF` with `d : CFⁱ → CFⁱ⁺¹`. His reducible maps are
+Frøyshov writes the instanton complex of an integral homology sphere as a {lean}`ZMod 8`-graded
+cochain complex $`CF` with $`d : CF^i \to CF^{i+1}`. His reducible maps are
 
-`δ_F : CF⁴ → R`,  `δ'_F ∈ CF¹`,  `v_F : CFⁱ → CFⁱ⁺⁴`,
+$`\delta_F : CF^4 \to R`,  $`\delta'_F \in CF^1`,  $`v_F : CF^i \to CF^{i+4}`,
 
-subject to `δ_F d = 0`, `d δ'_F = 0` and `d v_F - v_F d + 2 δ_F ⊗ δ'_F = 0`, where
-`δ_F ⊗ δ'_F` is the map `x ↦ δ_F(x) δ'_F` (`TauCeti.Instanton.CochainReducibleMaps`).
+subject to $`\delta_F d = 0`, $`d \delta'_F = 0` and
+$`d v_F - v_F d + 2 \delta_F \otimes \delta'_F = 0`, where $`\delta_F \otimes \delta'_F` is the map
+$`x \mapsto \delta_F(x) \delta'_F` ({forward}`TauCeti.Instanton.CochainReducibleMaps`).
 
-The homological package `TauCeti.Instanton.ReducibleMaps` lives on the dual chain complex
-`Cᵢ = (CFⁱ)^∨` (`HomologicalComplex.dual`), whose differential `∂` is the transpose of `d`.
-Transposing reverses composition, so it turns the commutator `d v_F - v_F d` into `ν ∂ - ∂ ν` for
-`ν = v_F^∨`, and the extra term into `2 (δ_F)^∨ (δ'_F)^∨`. The adapter
-`TauCeti.Instanton.CochainReducibleMaps.dual` therefore takes
+The homological package {name}`TauCeti.Instanton.ReducibleMaps` lives on the dual chain complex
+$`C_i = (CF^i)^\vee` ({name}`HomologicalComplex.dual`), whose differential $`\partial` is the
+transpose of $`d`. Transposing reverses composition, so it turns the commutator $`d v_F - v_F d`
+into $`\nu \partial - \partial \nu` for $`\nu = v_F^\vee`, and the extra term into
+$`2 (\delta_F)^\vee (\delta'_F)^\vee`. The adapter
+{forward}`TauCeti.Instanton.CochainReducibleMaps.dual` therefore takes
 
-`ν = v_F^∨`,  `δ = (δ'_F)^∨`, the evaluation `f ↦ f(δ'_F)`,  `δ'(1) = -δ_F`,
+$`\nu = v_F^\vee`, $`\delta = (\delta'_F)^\vee`, the evaluation $`f \mapsto f(\delta'_F)`,
+$`\delta'(1) = -\delta_F`,
 
-and the sign of `δ'` is forced: with `δ'(1) = +δ_F` the relation would read
-`∂ ν - ν ∂ - 2 δ' δ = 0`. The iterates correspond as
-`δ νᵏ = evaluation at v_Fᵏ δ'_F` and `νᵏ δ'(1) = -δ_F v_Fᵏ`
-(`TauCeti.Instanton.CochainReducibleMaps.dual_δIter`,
-`TauCeti.Instanton.CochainReducibleMaps.dual_δ'Iter`). So, of the data defining the reduced
-homology of the dual package, the maps `δⱼ` are the transposes of the iterates `v_Fᵏ δ'_F`, and
-the classes `δ'ⱼ` are the negatives of the transposes of the iterates `δ_F v_Fᵏ`.
+and the sign of {forward (full := TauCeti.Instanton.CochainReducibleMaps.δ')}`δ'` is forced: with
+$`\delta'(1) = +\delta_F` the relation would read
+$`\partial \nu - \nu \partial - 2 \delta' \delta = 0`. The iterates correspond as
+$`\delta(\nu^k) = \operatorname{evaluation}(at, v_F^k, \delta'_F)` and
+$`\nu^k \delta'(1) = -\delta_F v_F^k` ({forward}`TauCeti.Instanton.CochainReducibleMaps.dual_δIter`,
+{forward}`TauCeti.Instanton.CochainReducibleMaps.dual_δ'Iter`). So, of the data defining the reduced
+homology of the dual package, the maps $`\delta_j` are the transposes of the iterates
+$`v_F^k \delta'_F`, and the classes $`\delta'_j` are the negatives of the transposes of the iterates
+$`\delta_F v_F^k`.
 
 The cochain complex and its maps are dualized before homology is taken. The homology of the dual
-complex is not the dual of the cohomology of `CF` over `ℤ`: the two differ by `Ext` terms, and so
-do the two reduced groups.
+complex is not the dual of the cohomology of $`CF` over $`\mathbb{Z}`: the two differ by
+$`\operatorname{Ext}` terms, and so do the two reduced groups.
 
 ## Main definitions and results
 
-* `TauCeti.Instanton.CochainReducibleMaps`: Frøyshov's maps `δ_F`, `δ'_F` and `v_F` with their
-  relations.
-* `TauCeti.Instanton.CochainReducibleMaps.δIter`, `TauCeti.Instanton.CochainReducibleMaps.δ'Iter`:
-  the iterates `δ_F v_Fᵏ` and `v_Fᵏ δ'_F`.
-* `TauCeti.Instanton.CochainReducibleMaps.dual`: the reducible maps on the dual chain complex.
-* `TauCeti.Instanton.CochainReducibleMaps.dual_δIter`,
-  `TauCeti.Instanton.CochainReducibleMaps.dual_δ'Iter`: the iterates of the dual package.
+* {forward}`TauCeti.Instanton.CochainReducibleMaps`: Frøyshov's maps $`\delta_F`, $`\delta'_F` and
+  $`v_F` with their relations.
+* {forward}`TauCeti.Instanton.CochainReducibleMaps.δIter`,
+  {forward}`TauCeti.Instanton.CochainReducibleMaps.δ'Iter`: the iterates $`\delta_F v_F^k` and
+  $`v_F^k \delta'_F`.
+* {forward}`TauCeti.Instanton.CochainReducibleMaps.dual`: the reducible maps on the dual chain
+  complex.
+* {forward}`TauCeti.Instanton.CochainReducibleMaps.dual_δIter`,
+  {forward}`TauCeti.Instanton.CochainReducibleMaps.dual_δ'Iter`: the iterates of the dual package.
 
 ## References
 
-* K. A. Frøyshov, *Equivariant aspects of Yang–Mills Floer theory*, Topology 41 (2002),
+* K. A. Frøyshov, _Equivariant aspects of Yang–Mills Floer theory_, Topology 41 (2002),
   Section 2, Theorem 4 and Proposition 2.
 -/
 
@@ -68,28 +78,29 @@ section Ring
 variable [Ring R]
 
 variable (CF : CochainComplex (ModuleCat R) (ZMod 8)) in
-/-- **Frøyshov's reducible maps** on a `ZMod 8`-graded cochain complex `CF` with
-`d : CFⁱ → CFⁱ⁺¹`: the maps `δ_F : CF⁴ → R`, `δ'_F ∈ CF¹` and `v_F : CFⁱ → CFⁱ⁺⁴`, satisfying
-`δ_F d = 0`, `d δ'_F = 0` and `d v_F - v_F d + 2 δ_F ⊗ δ'_F = 0`. Each map is recorded as a family
-over all degrees which vanishes off its degree, so that a structure is determined by `δ_F` on
-`CF⁴`, `δ'_F` in `CF¹` and the maps `CFⁱ → CFⁱ⁺⁴`. -/
+/-- *Frøyshov's reducible maps* on a {lean}`ZMod 8`-graded cochain complex {lean}`CF` with
+$`d : CF^i \to CF^{i+1}`: the maps $`\delta_F : CF^4 \to R`, $`\delta'_F \in CF^1` and
+$`v_F : CF^i \to CF^{i+4}`, satisfying $`\delta_F d = 0`, $`d \delta'_F = 0` and
+$`d v_F - v_F d + 2 \delta_F \otimes \delta'_F = 0`. Each map is recorded as a family over all
+degrees which vanishes off its degree, so that a structure is determined by $`\delta_F` on $`CF^4`,
+$`\delta'_F` in $`CF^1` and the maps $`CF^i \to CF^{i+4}`. -/
 @[ext]
 structure CochainReducibleMaps where
-  /-- The map `δ_F`, as a family vanishing outside degree `4`. -/
+  /-- The map $`\delta_F`, as a family vanishing outside degree $`4`. -/
   δ (i : ZMod 8) : CF.X i →ₗ[R] R
-  /-- The element `δ'_F`, as a family vanishing outside degree `1`. -/
+  /-- The element $`\delta'_F`, as a family vanishing outside degree $`1`. -/
   δ' (i : ZMod 8) : CF.X i
-  /-- The map `v_F`, as a family `CFⁱ → CFʲ` vanishing unless `j = i + 4`. -/
+  /-- The map $`v_F`, as a family $`CF^i \to CF^j` vanishing unless $`j = i + 4`. -/
   v (i j : ZMod 8) : CF.X i →ₗ[R] CF.X j
   δ_eq_zero (i : ZMod 8) (hi : i ≠ 4) : δ i = 0
   δ'_eq_zero (i : ZMod 8) (hi : i ≠ 1) : δ' i = 0
   v_eq_zero (i j : ZMod 8) (hij : j ≠ i + 4) : v i j = 0
-  /-- `δ_F d = 0`. -/
+  /-- $`\delta_F d = 0`. -/
   δ_comp_d (i j : ZMod 8) : δ j ∘ₗ (CF.d i j).hom = 0
-  /-- `d δ'_F = 0`. -/
+  /-- $`d \delta'_F = 0`. -/
   d_δ' (i j : ZMod 8) : (CF.d i j).hom (δ' i) = 0
-  /-- `d v_F - v_F d + 2 δ_F ⊗ δ'_F = 0`, as maps `CFⁱ → CFʲ`; only `j = i + 5` carries
-  information. -/
+  /-- $`d v_F - v_F d + 2 \delta_F \otimes \delta'_F = 0`, as maps $`CF^i \to CF^j`; only
+  $`j = i + 5` carries information. -/
   comm (i j : ZMod 8) : (CF.d (j - 1) j).hom ∘ₗ v i (j - 1) - v (i + 1) j ∘ₗ (CF.d i (i + 1)).hom +
     2 • (δ i).smulRight (δ' j) = 0
 
@@ -97,8 +108,8 @@ namespace CochainReducibleMaps
 
 variable {CF : CochainComplex (ModuleCat R) (ZMod 8)} (F : CochainReducibleMaps CF)
 
-/-- The relation `d v_F - v_F d + 2 δ_F ⊗ δ'_F = 0` on an element, for any presentation of the
-degrees. -/
+/-- The relation $`d v_F - v_F d + 2 \delta_F \otimes \delta'_F = 0` on an element, for any
+presentation of the degrees. -/
 lemma d_v_apply {i m n j : ZMod 8} (hm : i + 1 = m) (hn : n + 1 = j) (x : CF.X i) :
     (CF.d n j).hom (F.v i n x) = F.v m j ((CF.d i m).hom x) - (2 * F.δ i x) • F.δ' j := by
   subst hm
@@ -109,18 +120,18 @@ lemma d_v_apply {i m n j : ZMod 8} (hm : i + 1 = m) (hn : n + 1 = j) (x : CF.X i
   rw [mul_smul, two_smul]
   linear_combination (norm := abel) h
 
-/-- The relation `v_F d = d v_F + 2 δ_F ⊗ δ'_F` on an element, for any presentation of the
-degrees. -/
+/-- The relation $`v_F d = d v_F + 2 \delta_F \otimes \delta'_F` on an element, for any presentation
+of the degrees. -/
 lemma v_d_apply {i m n j : ZMod 8} (hm : i + 1 = m) (hn : n + 1 = j) (x : CF.X i) :
     F.v m j ((CF.d i m).hom x) = (CF.d n j).hom (F.v i n x) + (2 * F.δ i x) • F.δ' j := by
   rw [F.d_v_apply hm hn, sub_add_cancel]
 
-/-- The iterate `δ_F v_Fᵏ : CFⁱ → R`, vanishing unless `i + 4 k = 4`. -/
+/-- The iterate $`\delta_F v_F^k : CF^i \to R`, vanishing unless $`i + 4k = 4`. -/
 def δIter : ℕ → (i : ZMod 8) → CF.X i →ₗ[R] R
   | 0, i => F.δ i
   | k + 1, i => δIter k (i + 4) ∘ₗ F.v i (i + 4)
 
-/-- The iterate `v_Fᵏ δ'_F`, an element of `CFⁱ` vanishing unless `i = 1 + 4 k`. -/
+/-- The iterate $`v_F^k \delta'_F`, an element of $`CF^i` vanishing unless $`i = 1 + 4k`. -/
 def δ'Iter : ℕ → (i : ZMod 8) → CF.X i
   | 0, i => F.δ' i
   | k + 1, i => F.v (i - 4) i (δ'Iter k (i - 4))
@@ -134,7 +145,7 @@ lemma δIter_succ (k : ℕ) (i : ZMod 8) :
 @[simp]
 lemma δ'Iter_zero (i : ZMod 8) : F.δ'Iter 0 i = F.δ' i := (rfl)
 
-/-- `v_Fᵏ⁺¹ δ'_F = v_F (v_Fᵏ δ'_F)`, for any presentation of the degrees. -/
+/-- $`v_F^{k+1} \delta'_F = v_F(v_F^k \delta'_F)`, for any presentation of the degrees. -/
 lemma δ'Iter_succ (k : ℕ) {i j : ZMod 8} (h : i + 4 = j) :
     F.δ'Iter (k + 1) j = F.v i j (F.δ'Iter k i) := by
   obtain rfl : i = j - 4 := eq_sub_of_add_eq h
@@ -161,9 +172,9 @@ namespace CochainReducibleMaps
 
 variable [CommRing R] {CF : CochainComplex (ModuleCat R) (ZMod 8)} (F : CochainReducibleMaps CF)
 
-/-- The **dual** of Frøyshov's reducible maps: the reducible maps on the dual chain complex
-`Cᵢ = (CFⁱ)^∨` given by `ν = v_F^∨`, `δ = (δ'_F)^∨`, the evaluation at `δ'_F`, and
-`δ'(1) = -δ_F`. -/
+/-- The *dual* of Frøyshov's reducible maps: the reducible maps on the dual chain complex
+$`C_i = (CF^i)^\vee` given by $`\nu = v_F^\vee`, $`\delta = (\delta'_F)^\vee`, the evaluation at
+$`\delta'_F`, and $`\delta'(1) = -\delta_F`. -/
 def dual : ReducibleMaps CF.dual where
   δ i := Module.Dual.eval R (CF.X i) (F.δ' i)
   δ' i := -F.δ i
@@ -199,7 +210,7 @@ lemma dual_δ' (i : ZMod 8) : F.dual.δ' i = -F.δ i := (rfl)
 @[simp]
 lemma dual_ν (i j : ZMod 8) : F.dual.ν i j = (F.v j i).dualMap := (rfl)
 
-/-- The iterate `δ νᵏ` of the dual package is the evaluation at `v_Fᵏ δ'_F`. -/
+/-- The iterate $`\delta \nu^k` of the dual package is the evaluation at $`v_F^k \delta'_F`. -/
 @[simp]
 theorem dual_δIter (k : ℕ) (i : ZMod 8) :
     F.dual.δIter k i = Module.Dual.eval R (CF.X i) (F.δ'Iter k i) := by
@@ -209,7 +220,7 @@ theorem dual_δIter (k : ℕ) (i : ZMod 8) :
     ext f
     simp [ReducibleMaps.δIter_succ, ih, F.δ'Iter_succ k (sub_add_cancel i 4)]
 
-/-- The iterate `νᵏ δ'(1)` of the dual package is `-δ_F v_Fᵏ`. -/
+/-- The iterate $`\nu^k \delta'(1)` of the dual package is $`-\delta_F v_F^k`. -/
 @[simp]
 theorem dual_δ'Iter (k : ℕ) (i : ZMod 8) : F.dual.δ'Iter k i = -F.δIter k i := by
   induction k generalizing i with

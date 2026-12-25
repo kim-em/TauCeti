@@ -11,17 +11,19 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # The Cheeger Sobolev norm
 
 The finite domain of Cheeger energy carries the Sobolev norm
-`‖f‖² = ‖f‖₂² + 2 Ch(f)`. This is a complete norm even when Cheeger energy is not quadratic.
-The inclusion in `L²` is a continuous linear injection. Convergence in the Sobolev norm is
-precisely convergence in `L²` together with vanishing Cheeger energy of the differences.
+$`\|f\|^2 = \|f\|_2^2 + 2 \operatorname{Ch}(f)`. This is a complete norm even when Cheeger energy is
+not quadratic. The inclusion in $`L^2` is a continuous linear injection. Convergence in the Sobolev
+norm is precisely convergence in $`L^2` together with vanishing Cheeger energy of the differences.
 
-The carrier is a copy of `cheegerEnergyDomain`, so its topology is independent of the topology
-that this submodule inherits from `L²`. No Hilbertianity of the underlying metric-measure space
-is assumed.
+The carrier is a copy of {name}`TauCeti.cheegerEnergyDomain`, so its topology is independent of the
+topology that this submodule inherits from $`L^2`. No Hilbertianity of the underlying metric-measure
+space is assumed.
 
 ## References
 
@@ -42,7 +44,7 @@ variable {X : Type*} [PseudoEMetricSpace X] [MeasurableSpace X] [OpensMeasurable
   (m : Measure X)
 
 /-- The finite Cheeger-energy domain, equipped with its Sobolev topology rather than the
-subspace topology from `L²`. -/
+subspace topology from $`L^2`. -/
 def CheegerSobolevSpace := ↥(cheegerEnergyDomain m)
 
 namespace CheegerSobolevSpace
@@ -53,19 +55,19 @@ instance : AddCommGroup (CheegerSobolevSpace m) :=
 instance : Module ℝ (CheegerSobolevSpace m) :=
   inferInstanceAs (Module ℝ ↥(cheegerEnergyDomain m))
 
-/-- The underlying `L²` class of a Cheeger Sobolev function. -/
+/-- The underlying $`L^2` class of a Cheeger Sobolev function. -/
 def toLp : CheegerSobolevSpace m →ₗ[ℝ] Lp ℝ 2 m := (cheegerEnergyDomain m).subtype
 
 variable {m}
 
-/-- A class in `L²` of finite Cheeger energy defines a Sobolev function. -/
+/-- A class in $`L^2` of finite Cheeger energy defines a Sobolev function. -/
 def mk (f : Lp ℝ 2 m) (hf : cheegerEnergy m f ≠ ∞) : CheegerSobolevSpace m :=
   ⟨f, mem_cheegerEnergyDomain.2 hf⟩
 
 @[simp]
 theorem toLp_mk (f : Lp ℝ 2 m) (hf) : toLp m (mk f hf) = f := (rfl)
 
-/-- The inclusion in `L²` is injective. -/
+/-- The inclusion in $`L^2` is injective. -/
 theorem toLp_injective : Function.Injective (toLp m) := Subtype.val_injective
 
 @[ext]
@@ -120,7 +122,7 @@ private theorem normSq_smul (c : ℝ) (f : CheegerSobolevSpace m) :
 instance : Norm (CheegerSobolevSpace m) :=
   ⟨fun f ↦ √(‖toLp m f‖ ^ 2 + 2 * (cheegerEnergy m (toLp m f)).toReal)⟩
 
-/-- The Sobolev norm is the square root of the sum of the squared `L²` norm and twice the
+/-- The Sobolev norm is the square root of the sum of the squared $`L^2` norm and twice the
 Cheeger energy. -/
 theorem norm_def (f : CheegerSobolevSpace m) :
     ‖f‖ = √(‖toLp m f‖ ^ 2 + 2 * (cheegerEnergy m (toLp m f)).toReal) := (rfl)
@@ -155,7 +157,7 @@ theorem norm_sq (f : CheegerSobolevSpace m) :
     ‖f‖ ^ 2 = ‖toLp m f‖ ^ 2 + 2 * (cheegerEnergy m (toLp m f)).toReal :=
   Real.sq_sqrt (normSq_nonneg f)
 
-/-- The inclusion in `L²` decreases the norm. -/
+/-- The inclusion in $`L^2` decreases the norm. -/
 theorem norm_toLp_le (f : CheegerSobolevSpace m) : ‖toLp m f‖ ≤ ‖f‖ := by
   have h := norm_sq f
   nlinarith [norm_nonneg f, norm_nonneg (toLp m f),
@@ -170,7 +172,7 @@ theorem two_mul_cheegerEnergy_le (f : CheegerSobolevSpace m) :
     ENNReal.toReal_ofReal (sq_nonneg _)]
   nlinarith [norm_sq f, sq_nonneg ‖toLp m f‖]
 
-/-- The continuous linear inclusion of the Cheeger Sobolev space in `L²`. -/
+/-- The continuous linear inclusion of the Cheeger Sobolev space in $`L^2`. -/
 def toLpCLM : CheegerSobolevSpace m →L[ℝ] Lp ℝ 2 m :=
   (toLp m).mkContinuous 1 (fun f ↦ by simpa using norm_toLp_le (m := m) f)
 
@@ -194,7 +196,7 @@ private theorem lowerSemicontinuous_enorm_sq_add_cheegerEnergy :
   exact (ENNReal.continuous_const_mul (by norm_num : (2 : ℝ≥0∞) ≠ ∞)).comp_lowerSemicontinuous
     lowerSemicontinuous_cheegerEnergy (fun _ _ h ↦ by dsimp only; gcongr)
 
-/-- An `L²` limit of functions with a common Sobolev norm bound has finite Cheeger energy
+/-- An $`L^2` limit of functions with a common Sobolev norm bound has finite Cheeger energy
 and satisfies the same bound. The convergence filter may be arbitrary and nontrivial. -/
 theorem exists_toLp_eq_norm_le_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {u : ι → CheegerSobolevSpace m} {f : Lp ℝ 2 m} {r : ℝ}
@@ -225,7 +227,7 @@ theorem exists_toLp_eq_norm_le_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     ENNReal.ofReal_le_ofReal_iff (sq_nonneg _)] at hle
   nlinarith [norm_nonneg (mk f hf)]
 
-/-- Sobolev convergence is exactly `L²` convergence together with vanishing Cheeger energy
+/-- Sobolev convergence is exactly $`L^2` convergence together with vanishing Cheeger energy
 of the differences. No sequentiality assumption on the convergence filter is needed. -/
 theorem tendsto_iff_toLp_cheegerEnergy {ι : Type*} {l : Filter ι}
     {u : ι → CheegerSobolevSpace m} {f : CheegerSobolevSpace m} :

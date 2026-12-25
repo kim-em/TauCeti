@@ -10,56 +10,61 @@ public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import TauCeti.LowDimTopology.Plumbing.Conjugation
 public import TauCeti.LowDimTopology.Plumbing.NegativeDefinite
 public import TauCeti.LowDimTopology.Plumbing.Weight.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublevel sets of the plumbing-lattice weight function
 
-Némethi builds lattice homology out of the sublevel sets `S_c = {x | χ_k(x) ≤ c}` of the
-characteristic weight function of a **negative-definite** plumbing: the lattice complex is
-filtered by them, and the invariants read off from that filtration — including the `d`-invariant
-analogues — only make sense because each `S_c` is a *finite* set of lattice points and because
-`χ_k` attains a minimum. This file proves both facts.
+Némethi builds lattice homology out of the sublevel sets $`S_c = \{x \mid \chi_k(x) \le c\}` of the
+characteristic weight function of a *negative-definite* plumbing: the lattice complex is
+filtered by them, and the invariants read off from that filtration — including the $`d`-invariant
+analogues — only make sense because each $`S_c` is a _finite_ set of lattice points and because
+$`\chi_k` attains a minimum. This file proves both facts.
 
-The mechanism is completing the square. Write `A` for the intersection matrix, `d = det A`, and
-`u = adjugate A *ᵥ k`, so that `A *ᵥ u = d • k` and hence `A(x, u) = d ⟪k, x⟫`. Expanding the
-self-pairing of `2d • x + u` therefore gives
+The mechanism is completing the square. Write $`A` for the intersection matrix, $`d = \det A`, and
+$`u = \operatorname{adjugate}(A) \cdot k`, so that $`A \cdot u = d \cdot k` and hence
+$`A(x, u) = d \langle k, x \rangle`. Expanding the self-pairing of $`2d \cdot x + u` therefore gives
 
-`A(2d • x + u, 2d • x + u) = 4 d² (⟪k, x⟫ + A(x, x)) + A(u, u)`,
+$`A(2d \cdot x + u, 2d \cdot x + u) = 4 d^2 (\langle k, x \rangle + A(x, x)) + A(u, u)`,
 
-whose middle factor `⟪k, x⟫ + A(x, x)` is exactly the weight numerator
-`characteristicWeightNumerator k x`, which is `-2 χ_k(x)`. So a sublevel set of `χ_k` is carried,
-by the injective affine map `x ↦ 2d • x + u`, into a superlevel set of the intersection-form
-self-pairing, and those are finite on a negative-definite plumbing by
-`IsNegativeDefinite.finite_setOfPred_le_intersectionForm_self`. Negative-definiteness enters twice:
-it makes `d ≠ 0`, so the affine map is injective, and it makes the target set finite.
+whose middle factor $`\langle k, x \rangle + A(x, x)` is exactly the weight numerator
+$`\operatorname{characteristicWeightNumerator}(k, x)`, which is $`-2 \chi_k(x)`. So a sublevel set
+of $`\chi_k` is carried, by the injective affine map $`x \mapsto 2d \cdot x + u`, into a superlevel
+set of the intersection-form self-pairing, and those are finite on a negative-definite plumbing by
+{name (full := TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_le_intersectionForm_self)}`IsNegativeDefinite.finite_setOfPred_le_intersectionForm_self`.
+Negative-definiteness enters twice: it makes $`d \ne 0`, so the affine map is injective, and it
+makes the target set finite.
 
-Finiteness immediately yields a minimizer: the lattice points with `χ_k(x) ≤ χ_k(0)` form a finite
-nonempty set, and a minimum over it is a global minimum. That minimum is the numerical input to the
-`d`-invariant of the plumbed three-manifold in the spin^c structure recorded by `k`, and it
-transforms under the two moves that change the representative `k` of a spin^c structure: passing
-to `k + 2 · A m` shifts it by `-χ_k(m)`, and spin^c conjugation leaves it fixed.
+Finiteness immediately yields a minimizer: the lattice points with $`\chi_k(x) \le \chi_k(0)` form a
+finite nonempty set, and a minimum over it is a global minimum. That minimum is the numerical input
+to the $`d`-invariant of the plumbed three-manifold in the spin^c structure recorded by $`k`, and it
+transforms under the two moves that change the representative $`k` of a spin^c structure: passing to
+$`k + 2 \cdot A m` shifts it by $`-\chi_k(m)`, and spin^c conjugation leaves it fixed.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.finite_setOfPred_le_characteristicWeightNumerator`: superlevel sets of the
-  weight numerator are finite.
-* `TauCeti.PlumbingGraph.finite_setOfPred_characteristicWeight_le`: sublevel sets of the
+* {forward}`TauCeti.PlumbingGraph.finite_setOfPred_le_characteristicWeightNumerator`: superlevel
+  sets of the weight numerator are finite.
+* {forward}`TauCeti.PlumbingGraph.finite_setOfPred_characteristicWeight_le`: sublevel sets of the
   characteristic weight are finite.
-* `TauCeti.PlumbingGraph.exists_forall_characteristicWeight_le`: the characteristic weight attains
-  a global minimum, and `TauCeti.PlumbingGraph.bddBelow_range_characteristicWeight`: its range is
-  bounded below.
-* `TauCeti.PlumbingGraph.sInfCharacteristicWeight`: the infimum of the weight as an integer, with
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_def` unfolding it,
-  `TauCeti.PlumbingGraph.le_sInfCharacteristicWeight` the greatest-lower-bound rule, and
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_le` and
-  `TauCeti.PlumbingGraph.exists_characteristicWeight_eq_sInfCharacteristicWeight` saying that on a
-  negative-definite plumbing it is a lower bound, and that it is attained on every plumbing;
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_nonpos` that it is never positive.
-* `TauCeti.PlumbingGraph.sInfCharacteristicWeight_addTwoMulVec` and
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_conjugate`: how that value transforms under the
-  two moves on the representative of a spin^c structure.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.not_bddAbove_range_characteristicWeight`: on a nonempty
-  vertex set the weight is unbounded above, so the sublevel sets are proper.
+* {forward}`TauCeti.PlumbingGraph.exists_forall_characteristicWeight_le`: the characteristic weight
+  attains a global minimum, and
+  {forward}`TauCeti.PlumbingGraph.bddBelow_range_characteristicWeight`: its range is bounded below.
+* {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight`: the infimum of the weight as an
+  integer, with {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_def` unfolding it,
+  {forward}`TauCeti.PlumbingGraph.le_sInfCharacteristicWeight` the greatest-lower-bound rule, and
+  {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_le` and
+  {forward}`TauCeti.PlumbingGraph.exists_characteristicWeight_eq_sInfCharacteristicWeight` saying
+  that on a negative-definite plumbing it is a lower bound, and that it is attained on every
+  plumbing; {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_nonpos` that it is never
+  positive.
+* {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_addTwoMulVec` and
+  {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_conjugate`: how that value transforms
+  under the two moves on the representative of a spin^c structure.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.not_bddAbove_range_characteristicWeight`: on a
+  nonempty vertex set the weight is unbounded above, so the sublevel sets are proper.
 
 ## References
 
@@ -78,12 +83,12 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
-/-- The completed square for the characteristic-weight numerator: with `d = det A` and
-`u = adjugate A *ᵥ k`, the self-pairing of `2d • x + u` is `4 d²` times the weight numerator at
-`x`, up to the constant `A(u, u)`.
+/-- The completed square for the characteristic-weight numerator: with $`d = \det A` and
+$`u = \operatorname{adjugate}(A) \cdot k`, the self-pairing of $`2d \cdot x + u` is $`4 d^2` times
+the weight numerator at {lean}`x`, up to the constant $`A(u, u)`.
 
-Every dependence on `x` is now inside a single self-pairing, which is what turns a level set of the
-weight into a level set of the intersection form. -/
+Every dependence on {lean}`x` is now inside a single self-pairing, which is what turns a level set
+of the weight into a level set of the intersection form. -/
 private theorem intersectionForm_self_smul_add_adjugate_mulVec (k x : V → ℤ) :
     P.intersectionForm
         ((2 * P.intersectionMatrix.det) • x + P.intersectionMatrix.adjugate *ᵥ k)
@@ -104,9 +109,9 @@ private theorem intersectionForm_self_smul_add_adjugate_mulVec (k x : V → ℤ)
 /-- On a negative-definite plumbing only finitely many lattice points have characteristic-weight
 numerator above a fixed bound.
 
-The affine map `x ↦ 2 (det A) • x + adjugate A *ᵥ k` is injective because negative-definiteness
-forces `det A ≠ 0`, and by the completed square it carries the superlevel set into a superlevel
-set of the intersection-form self-pairing, which is finite. -/
+The affine map $`x \mapsto 2 (\det A) \cdot x + \operatorname{adjugate}(A) \cdot k` is injective
+because negative-definiteness forces $`\det A \ne 0`, and by the completed square it carries the
+superlevel set into a superlevel set of the intersection-form self-pairing, which is finite. -/
 theorem finite_setOfPred_le_characteristicWeightNumerator (h : P.IsNegativeDefinite) (k : V → ℤ)
     (c : ℤ) : {x : V → ℤ | c ≤ P.characteristicWeightNumerator k x}.Finite := by
   have hd : P.intersectionMatrix.det ≠ 0 := h.det_intersectionMatrix_ne_zero
@@ -127,10 +132,10 @@ theorem finite_setOfPred_le_characteristicWeightNumerator (h : P.IsNegativeDefin
   linarith [mul_le_mul_of_nonneg_left hx hsq]
 
 /-- On a negative-definite plumbing every sublevel set of the characteristic weight function is
-finite: only finitely many lattice points satisfy `χ_k(x) ≤ N`.
+finite: only finitely many lattice points satisfy $`\chi_k(x) \le N`.
 
 This is the finiteness that makes Némethi's filtration of the lattice complex by weight sublevel
-sets a filtration by *finitely generated* pieces. -/
+sets a filtration by _finitely generated_ pieces. -/
 theorem finite_setOfPred_characteristicWeight_le (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) (N : ℤ) :
     {x : V → ℤ | P.characteristicWeight k x ≤ N}.Finite := by
@@ -142,9 +147,10 @@ theorem finite_setOfPred_characteristicWeight_le (h : P.IsNegativeDefinite)
 
 /-- On a negative-definite plumbing the characteristic weight function attains a global minimum.
 
-The lattice points with `χ_k(x) ≤ χ_k(0)` form a finite nonempty set, and a point minimizing `χ_k`
-over it minimizes `χ_k` everywhere. The value at such a point is the numerical input to the
-`d`-invariant of the plumbed three-manifold in the spin^c structure recorded by `k`. -/
+The lattice points with $`\chi_k(x) \le \chi_k(0)` form a finite nonempty set, and a point
+minimizing $`\chi_k` over it minimizes $`\chi_k` everywhere. The value at such a point is the
+numerical input to the $`d`-invariant of the plumbed three-manifold in the spin^c structure recorded
+by {lean}`k`. -/
 theorem exists_forall_characteristicWeight_le (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) :
     ∃ x₀ : V → ℤ, ∀ x : V → ℤ, P.characteristicWeight k x₀ ≤ P.characteristicWeight k x := by
@@ -167,13 +173,13 @@ theorem bddBelow_range_characteristicWeight (h : P.IsNegativeDefinite)
 
 /-- The infimum of the characteristic weight function, as an integer.
 
-On a negative-definite plumbing this is a genuine minimum — `sInfCharacteristicWeight_le` bounds
-the weight below by it and `exists_characteristicWeight_eq_sInfCharacteristicWeight` attains it
-(on every plumbing) —
-and it is the numerical input to the `d`-invariant of the plumbed three-manifold in the spin^c
-structure recorded by `k`. Without negative-definiteness the range need not be bounded below and
-the value is the junk value `0` of `Int.csInf_of_not_bddBelow`, which is why the name records the
-infimum rather than a minimum. -/
+On a negative-definite plumbing this is a genuine minimum — {forward}`sInfCharacteristicWeight_le`
+bounds the weight below by it and {forward}`exists_characteristicWeight_eq_sInfCharacteristicWeight`
+attains it (on every plumbing) — and it is the numerical input to the $`d`-invariant of the plumbed
+three-manifold in the spin^c structure recorded by {lean}`k`. Without negative-definiteness the
+range need not be bounded below and the value is the junk value $`0` of
+{name}`Int.csInf_of_not_bddBelow`, which is why the name records the infimum rather than a minimum.
+-/
 noncomputable def sInfCharacteristicWeight (k : P.characteristicVectors) : ℤ :=
   sInf (Set.range (P.characteristicWeight k))
 
@@ -197,7 +203,7 @@ theorem sInfCharacteristicWeight_le (h : P.IsNegativeDefinite) (k : P.characteri
 
 /-- The infimum of the characteristic weight is attained: some lattice point has that exact
 weight. When the weight is bounded below, as on a negative-definite plumbing, this is a minimum;
-when it is unbounded below, the infimum is the junk value `0`, which the origin attains. -/
+when it is unbounded below, the infimum is the junk value $`0`, which the origin attains. -/
 theorem exists_characteristicWeight_eq_sInfCharacteristicWeight (k : P.characteristicVectors) :
     ∃ x : V → ℤ, P.characteristicWeight k x = P.sInfCharacteristicWeight k := by
   by_cases hb : BddBelow (Set.range (P.characteristicWeight k))
@@ -208,7 +214,7 @@ theorem exists_characteristicWeight_eq_sInfCharacteristicWeight (k : P.character
 
 /-- The infimum of the characteristic weight is nonpositive, since the weight vanishes at the
 origin. This holds on every plumbing: when the weight is unbounded below, the infimum is the junk
-value `0`. -/
+value $`0`. -/
 theorem sInfCharacteristicWeight_nonpos (k : P.characteristicVectors) :
     P.sInfCharacteristicWeight k ≤ 0 := by
   rw [sInfCharacteristicWeight_def]
@@ -216,12 +222,13 @@ theorem sInfCharacteristicWeight_nonpos (k : P.characteristicVectors) :
   · exact (csInf_le hb ⟨0, rfl⟩).trans_eq (P.characteristicWeight_zero k)
   · rw [Int.csInf_of_not_bddBelow hb]
 
-/-- Passing to the other representative `k + 2 · A m` of the same spin^c structure shifts the
-minimal characteristic weight by the constant `-χ_k(m)`.
+/-- Passing to the other representative $`k + 2 \cdot A m` of the same spin^c structure shifts the
+minimal characteristic weight by the constant $`-\chi_k(m)`.
 
-The two weight functions differ by the translation `χ_{k + 2·A m}(x) = χ_k(x + m) - χ_k(m)` of
-`characteristicWeight_addTwoMulVec_eq_sub`, and translating the lattice argument permutes the
-range; so the minimum picks up exactly the constant. This is what lets a `d`-invariant computed
+The two weight functions differ by the translation
+$`\chi_{k + 2\cdot A m}(x) = \chi_k(x + m) - \chi_k(m)` of
+{name}`characteristicWeight_addTwoMulVec_eq_sub`, and translating the lattice argument permutes the
+range; so the minimum picks up exactly the constant. This is what lets a $`d`-invariant computed
 from a chosen representative be transported to any other. -/
 theorem sInfCharacteristicWeight_addTwoMulVec (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) (m : V → ℤ) :
@@ -242,8 +249,8 @@ theorem sInfCharacteristicWeight_addTwoMulVec (h : P.IsNegativeDefinite)
 covector and the lattice point together preserves the weight, so it permutes the range.
 
 Conjugation is an involution on characteristic covectors, and
-`characteristicWeight_conjugate_neg` says `χ_{-k}(-x) = χ_k(x)`; hence the two weight functions
-have the same range, and in particular the same infimum. -/
+{name}`characteristicWeight_conjugate_neg` says $`\chi_{-k}(-x) = \chi_k(x)`; hence the two weight
+functions have the same range, and in particular the same infimum. -/
 @[simp]
 theorem sInfCharacteristicWeight_conjugate (k : P.characteristicVectors) :
     P.sInfCharacteristicWeight (P.conjugate k) = P.sInfCharacteristicWeight k := by
@@ -263,8 +270,8 @@ theorem sInfCharacteristicWeight_conjugate (k : P.characteristicVectors) :
 unbounded above: a bound would make every lattice point lie in one sublevel set, which is finite
 while the lattice is infinite.
 
-Together with `finite_setOfPred_characteristicWeight_le` this says that the weight sublevel sets
-form a genuine exhaustion of the lattice by finite subsets each of which is *proper*: no single
+Together with {name}`finite_setOfPred_characteristicWeight_le` this says that the weight sublevel
+sets form a genuine exhaustion of the lattice by finite subsets each of which is _proper_: no single
 sublevel set is the whole lattice. -/
 theorem IsNegativeDefinite.not_bddAbove_range_characteristicWeight (h : P.IsNegativeDefinite)
     [Nonempty V] (k : P.characteristicVectors) :

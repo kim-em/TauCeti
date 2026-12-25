@@ -13,70 +13,80 @@ public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.LowDimTopology.SeifertFibration
 public import TauCeti.Topology.ConnectedComponents
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atoroidal 3-manifolds and the JSJ decomposition
 
 The JSJ decomposition theorem of Jaco–Shalen and Johannson says that a closed orientable
-irreducible 3-manifold `M` can be cut along finitely many disjoint incompressible tori into pieces
+irreducible 3-manifold $`M` can be cut along finitely many disjoint incompressible tori into pieces
 each of which is Seifert fibred or atoroidal, and that a minimal such family of tori is unique up
-to isotopy (Hatcher, *Notes on Basic 3-Manifold Topology*, Theorem 1.9). This file states that
+to isotopy (Hatcher, _Notes on Basic 3-Manifold Topology_, Theorem 1.9). This file states that
 theorem.
 
-As in the statement of the geometrization conjecture (`TauCeti.GeometrizationConjecture`), the
-pieces are the connected components of the complement `M \ ⋃ i, T i (S¹ × S¹)` of the tori. Such a
-component `U` is the interior of the compact piece `N` obtained by cutting `M` along the tori, and
-it is open in `M`.
+As in the statement of the geometrization conjecture
+({name (scope := "TauCeti.LowDimTopology.Geometrization")}`TauCeti.GeometrizationConjecture`), the
+pieces are the connected components of the complement $`M \setminus \bigcup_i T_i(S^1 \times S^1)`
+of the tori. Such a component $`U` is the interior of the compact piece $`N` obtained by cutting
+$`M` along the tori, and it is open in $`M`.
 
-A compact piece `N` is *atoroidal* when every incompressible torus in `N` is boundary parallel:
-it cobounds with a boundary torus of `N` a product region `T² × [0, 1]`. In the interior `U` of `N`
-such a region becomes a product end `T² × [0, 1)`. So a torus `S : S¹ × S¹ → U` is called
-*peripheral* (`TauCeti.IsPeripheralTorus S`) when it is the end `T² × {0}` of a closed embedding
-of the half-open product `T² × [0, ∞)` into `U`, and `U` is *atoroidal* (`TauCeti.IsAtoroidal U`)
-when every locally flat incompressible torus in `U` is peripheral. Since `T² × [0, ∞)` is not
-compact, a compact space has no peripheral torus, and being atoroidal then means having no locally
-flat incompressible torus at all (`TauCeti.isAtoroidal_iff_of_compactSpace`). A simply connected
-space has no incompressible torus, so it is atoroidal
-(`TauCeti.isAtoroidal_of_simplyConnectedSpace`).
+A compact piece $`N` is _atoroidal_ when every incompressible torus in $`N` is boundary parallel: it
+cobounds with a boundary torus of $`N` a product region $`T^2 \times [0, 1]`. In the interior $`U`
+of $`N` such a region becomes a product end $`T^2 \times [0, 1)`. So a torus
+$`S : S^1 \times S^1 \to U` is called _peripheral_ ({forward}`TauCeti.IsPeripheralTorus` of $`S`)
+when it is the end $`T^2 \times \{0\}` of a closed embedding of the half-open product
+$`T^2 \times [0, \infty)` into $`U`, and $`U` is _atoroidal_ ({forward}`TauCeti.IsAtoroidal` of
+$`U`) when every locally flat incompressible torus in $`U` is peripheral. Since
+$`T^2 \times [0, \infty)` is not compact, a compact space has no peripheral torus, and being
+atoroidal then means having no locally flat incompressible torus at all
+({forward}`TauCeti.isAtoroidal_iff_of_compactSpace`). A simply connected space has no incompressible
+torus, so it is atoroidal ({forward}`TauCeti.isAtoroidal_of_simplyConnectedSpace`).
 
-A *torus decomposition* (`TauCeti.IsTorusDecomposition T`) is a finite family of disjoint locally
-flat incompressible tori whose complementary components are Seifert fibred or atoroidal, and a
-*JSJ decomposition* (`TauCeti.IsJSJDecomposition T`) is a torus decomposition no proper
-subfamily of which is a torus decomposition. `TauCeti.JSJTheorem` asserts that every closed
-orientable irreducible 3-manifold has a JSJ decomposition and that any two JSJ decompositions are
-carried onto each other by an ambient isotopy. The theorem is stated, not proved.
+A _torus decomposition_ ({forward}`TauCeti.IsTorusDecomposition` of $`T`) is a finite family of
+disjoint locally flat incompressible tori whose complementary components are Seifert fibred or
+atoroidal, and a _JSJ decomposition_ ({forward}`TauCeti.IsJSJDecomposition` of $`T`) is a torus
+decomposition no proper subfamily of which is a torus decomposition. {forward}`TauCeti.JSJTheorem`
+asserts that every closed orientable irreducible 3-manifold has a JSJ decomposition and that any two
+JSJ decompositions are carried onto each other by an ambient isotopy. The theorem is stated, not
+proved.
 
 ## Main definitions
 
-* `TauCeti.IsPeripheralTorus S`: the torus `S` is the end of a closed product end `T² × [0, ∞)`.
-* `TauCeti.IsAtoroidal N`: every locally flat incompressible torus in `N` is peripheral.
-* `TauCeti.IsTorusDecomposition T`: a finite family of disjoint locally flat incompressible tori
-  cutting a 3-manifold into Seifert-fibred and atoroidal pieces.
-* `TauCeti.IsJSJDecomposition T`: a torus decomposition that is minimal under inclusion.
-* `TauCeti.JSJTheorem`: existence and uniqueness up to ambient isotopy of JSJ decompositions of
-  closed orientable irreducible 3-manifolds.
+* {forward}`TauCeti.IsPeripheralTorus` of $`S`: the torus $`S` is the end of a closed product end
+  $`T^2 \times [0, \infty)`.
+* {forward}`TauCeti.IsAtoroidal` of $`N`: every locally flat incompressible torus in $`N` is
+  peripheral.
+* {forward}`TauCeti.IsTorusDecomposition` of $`T`: a finite family of disjoint locally flat
+  incompressible tori cutting a 3-manifold into Seifert-fibred and atoroidal pieces.
+* {forward}`TauCeti.IsJSJDecomposition` of $`T`: a torus decomposition that is minimal under
+  inclusion.
+* {forward}`TauCeti.JSJTheorem`: existence and uniqueness up to ambient isotopy of JSJ
+  decompositions of closed orientable irreducible 3-manifolds.
 
 ## Main results
 
-* `Homeomorph.isAtoroidal_iff`: being atoroidal is invariant under homeomorphism.
-* `TauCeti.isPeripheralTorus_prodMk_zero`: the slice `T² × {0}` of `T² × ℝ` is peripheral.
-* `TauCeti.isAtoroidal_iff_of_compactSpace`: a compact space is atoroidal exactly when it has no
-  locally flat incompressible torus.
-* `TauCeti.isAtoroidal_of_simplyConnectedSpace`: simply connected spaces are atoroidal.
-* `TauCeti.isJSJDecomposition_of_isEmpty`: a connected Seifert-fibred or atoroidal 3-manifold has
-  the empty JSJ decomposition.
-* `TauCeti.JSJTheorem.exists_isJSJDecomposition` and
-  `TauCeti.JSJTheorem.exists_ambientIsotopy_image_eq`: applying the theorem.
-* `TauCeti.JSJTheorem.card_eq`: the theorem makes the number of tori of a JSJ decomposition an
-  invariant of the manifold, since the tori are the connected components of their union.
+* {forward}`Homeomorph.isAtoroidal_iff`: being atoroidal is invariant under homeomorphism.
+* {forward}`TauCeti.isPeripheralTorus_prodMk_zero`: the slice $`T^2 \times \{0\}` of
+  $`T^2 \times \mathbb{R}` is peripheral.
+* {forward}`TauCeti.isAtoroidal_iff_of_compactSpace`: a compact space is atoroidal exactly when it
+  has no locally flat incompressible torus.
+* {forward}`TauCeti.isAtoroidal_of_simplyConnectedSpace`: simply connected spaces are atoroidal.
+* {forward}`TauCeti.isJSJDecomposition_of_isEmpty`: a connected Seifert-fibred or atoroidal
+  3-manifold has the empty JSJ decomposition.
+* {forward}`TauCeti.JSJTheorem.exists_isJSJDecomposition` and
+  {forward}`TauCeti.JSJTheorem.exists_ambientIsotopy_image_eq`: applying the theorem.
+* {forward}`TauCeti.JSJTheorem.card_eq`: the theorem makes the number of tori of a JSJ decomposition
+  an invariant of the manifold, since the tori are the connected components of their union.
 
 ## References
 
-* W. H. Jaco, P. B. Shalen, *Seifert fibered spaces in 3-manifolds*, Mem. Amer. Math. Soc. 21
+* W. H. Jaco, P. B. Shalen, _Seifert fibered spaces in 3-manifolds_, Mem. Amer. Math. Soc. 21
   (1979), no. 220.
-* K. Johannson, *Homotopy equivalences of 3-manifolds with boundaries*, Lecture Notes in Math.
+* K. Johannson, _Homotopy equivalences of 3-manifolds with boundaries_, Lecture Notes in Math.
   761, Springer (1979).
-* A. Hatcher, *Notes on Basic 3-Manifold Topology*, Section 1.2, Theorem 1.9.
+* A. Hatcher, _Notes on Basic 3-Manifold Topology_, Section 1.2, Theorem 1.9.
 -/
 
 public section
@@ -92,11 +102,11 @@ section Atoroidal
 
 variable {N N' : Type*} [TopologicalSpace N] [TopologicalSpace N']
 
-/-- A torus `S : S¹ × S¹ → N` is **peripheral** when it is the end `T² × {0}` of a closed embedding
-of the half-open product `T² × [0, ∞)` into `N`. When `N` is the interior of a compact 3-manifold
-with torus boundary, these are the tori parallel to a boundary torus: the product region between
-the torus and the boundary becomes the closed product end `T² × [0, 1) ≃ T² × [0, ∞)` of the
-interior. -/
+/-- A torus $`S : S^1 \times S^1 \to N` is *peripheral* when it is the end $`T^2 \times \{0\}` of a
+closed embedding of the half-open product $`T^2 \times [0, \infty)` into {lean}`N`. When {lean}`N`
+is the interior of a compact 3-manifold with torus boundary, these are the tori parallel to a
+boundary torus: the product region between the torus and the boundary becomes the closed product end
+$`T^2 \times [0, 1) \simeq T^2 \times [0, \infty)` of the interior. -/
 def IsPeripheralTorus (S : C(Circle × Circle, N)) : Prop :=
   ∃ E : C((Circle × Circle) × ℝ≥0, N), IsClosedEmbedding E ∧ ∀ x, E (x, 0) = S x
 
@@ -112,16 +122,16 @@ theorem IsPeripheralTorus.homeomorph_comp {S : C(Circle × Circle, N)} (h : IsPe
   obtain ⟨E, hE, hES⟩ := h
   exact ⟨e.toContinuousMap.comp E, e.isClosedEmbedding.comp hE, fun x ↦ by simp [hES]⟩
 
-/-- The slice `T² × {0}` of the product `T² × ℝ` is peripheral: it is the end of the closed half
-`T² × [0, ∞)`. -/
+/-- The slice $`T^2 \times \{0\}` of the product $`T^2 \times \mathbb{R}` is peripheral: it is the
+end of the closed half $`T^2 \times [0, \infty)`. -/
 theorem isPeripheralTorus_prodMk_zero :
     IsPeripheralTorus (ContinuousMap.prodMk (ContinuousMap.id (Circle × Circle))
       (ContinuousMap.const (Circle × Circle) (0 : ℝ))) :=
   ⟨ContinuousMap.prodMap (ContinuousMap.id _) ⟨NNReal.toReal, NNReal.continuous_coe⟩,
     IsClosedEmbedding.id.prodMap NNReal.isClosedEmbedding_coe, fun _ ↦ rfl⟩
 
-/-- No torus in a compact space is peripheral: a closed embedding of `T² × [0, ∞)` into a compact
-space would make `[0, ∞)` compact. -/
+/-- No torus in a compact space is peripheral: a closed embedding of $`T^2 \times [0, \infty)` into
+a compact space would make $`[0, \infty)` compact. -/
 theorem not_isPeripheralTorus_of_compactSpace [CompactSpace N] (S : C(Circle × Circle, N)) :
     ¬ IsPeripheralTorus S := by
   rintro ⟨E, hE, -⟩
@@ -133,10 +143,10 @@ theorem not_isPeripheralTorus_of_compactSpace [CompactSpace N] (S : C(Circle × 
   linarith [le_max_left (b + 1) 0]
 
 variable (N) in
-/-- A space is **atoroidal** when every locally flat incompressible torus in it is peripheral. For
+/-- A space is *atoroidal* when every locally flat incompressible torus in it is peripheral. For
 the interior of a compact 3-manifold with torus boundary components this is the usual condition
 that every incompressible torus is boundary parallel; for a compact space it says that there is no
-locally flat incompressible torus (`TauCeti.isAtoroidal_iff_of_compactSpace`). -/
+locally flat incompressible torus ({forward}`TauCeti.isAtoroidal_iff_of_compactSpace`). -/
 def IsAtoroidal : Prop :=
   ∀ S : C(Circle × Circle, N), IsLocallyFlat (EuclideanSpace ℝ (Fin 2)) ℝ S →
     IsIncompressible S → IsPeripheralTorus S
@@ -185,16 +195,17 @@ section Decomposition
 
 variable {M : Type*} [TopologicalSpace M] {ι : Type*}
 
-/-- A family of maps `T i : S¹ × S¹ → M` is a **torus decomposition** of the 3-manifold `M` when
-there are finitely many maps, they are disjoint locally flat incompressible embeddings of the
-torus, and every connected component of the complement of their images is Seifert fibred or
-atoroidal. In a Hausdorff 3-manifold the components are open
-(`TauCeti.exists_opens_eq_connectedComponentIn_compl_iUnion_range`): they are the interiors of the
-pieces of `M` cut along the tori. -/
+/-- A family of maps $`T i : S^1 \times S^1 \to M` is a *torus decomposition* of the 3-manifold
+{lean}`M` when there are finitely many maps, they are disjoint locally flat incompressible
+embeddings of the torus, and every connected component of the complement of their images is Seifert
+fibred or atoroidal. In a Hausdorff 3-manifold the components are open
+({name (scope := "TauCeti.LowDimTopology.Geometrization")}`TauCeti.exists_opens_eq_connectedComponentIn_compl_iUnion_range`):
+they are the interiors of the pieces of {lean}`M` cut along the tori. -/
 structure IsTorusDecomposition (T : ι → C(Circle × Circle, M)) : Prop where
   /-- There are finitely many tori. -/
   finite : Finite ι
-  /-- Each torus is locally flat, flattened by charts of `M` onto `ℝ² × {0} ⊆ ℝ² × ℝ`. -/
+  /-- Each torus is locally flat, flattened by charts of {lean}`M` onto
+  $`\mathbb{R}^2 \times \{0\} \subseteq \mathbb{R}^2 \times \mathbb{R}`. -/
   isLocallyFlat (i : ι) : IsLocallyFlat (EuclideanSpace ℝ (Fin 2)) ℝ (T i)
   /-- Each torus is incompressible. -/
   isIncompressible (i : ι) : IsIncompressible (T i)
@@ -205,7 +216,7 @@ structure IsTorusDecomposition (T : ι → C(Circle × Circle, M)) : Prop where
     (hU : (U : Set M) = connectedComponentIn (⋃ i, range (T i))ᶜ x) :
     IsSeifertFibered U ∨ IsAtoroidal U
 
-/-- A family of tori is a **JSJ decomposition** of `M` when it is a torus decomposition and no
+/-- A family of tori is a *JSJ decomposition* of {lean}`M` when it is a torus decomposition and no
 proper subfamily is a torus decomposition. -/
 structure IsJSJDecomposition (T : ι → C(Circle × Circle, M)) : Prop where
   /-- The family is a torus decomposition. -/
@@ -239,11 +250,11 @@ theorem isJSJDecomposition_of_isEmpty [IsEmpty ι] [ConnectedSpace M]
 
 end Decomposition
 
-/-- The **JSJ decomposition theorem** (Jaco–Shalen, Johannson): every closed orientable irreducible
-3-manifold `M`, that is a compact connected orientable smooth 3-manifold without boundary in which
+/-- The *JSJ decomposition theorem* (Jaco–Shalen, Johannson): every closed orientable irreducible
+3-manifold $`M`, that is a compact connected orientable smooth 3-manifold without boundary in which
 every locally flat 2-sphere bounds a ball, has a JSJ decomposition, a minimal family of disjoint
-locally flat incompressible tori cutting `M` into Seifert-fibred and atoroidal pieces; and any two
-JSJ decompositions of `M` are isotopic: some ambient isotopy of `M` carries the union of the tori
+locally flat incompressible tori cutting $`M` into Seifert-fibred and atoroidal pieces; and any two
+JSJ decompositions of $`M` are isotopic: some ambient isotopy of $`M` carries the union of the tori
 of one onto the union of the tori of the other. -/
 def JSJTheorem : Prop :=
   ∀ (M : Type u) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]

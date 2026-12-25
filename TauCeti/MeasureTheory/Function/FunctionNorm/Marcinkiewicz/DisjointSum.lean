@@ -9,39 +9,46 @@ public import TauCeti.Analysis.Convex.DilationGap
 public import TauCeti.Analysis.Normed.Order.DisjointSumWeakNull
 public import TauCeti.MeasureTheory.Function.FunctionNorm.Marcinkiewicz.Basic
 import TauCeti.Analysis.Convex.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint sums in Marcinkiewicz spaces
 
-Let `ψ` be concave and nonnegative on `(0, ∞)`. If `f` and `g` are disjoint and
-`∫₀ʳ f*, ∫₀ʳ g* ≤ C ψ(r)` for every `r > 0`, then `∫₀ᵗ (f + g)* ≤ 2 C ψ(t / 2)` for every
-`t > 0`. To see this, take a supporting line `r ↦ k r + d` of `ψ` at `t / 2`, with `k, d ≥ 0`.
-Truncating at the level `C k` gives `∫ (f - C k) ≤ C d`, and likewise for `g`. Truncating `f + g`
-at the same level adds these two bounds, by disjointness, and the truncation formula
-`∫₀ᵗ (f + g)* ≤ ∫ (f + g - C k) + t C k` gives `∫₀ᵗ (f + g)* ≤ 2 C d + t C k = 2 C ψ(t / 2)`.
+Let $`\psi` be concave and nonnegative on $`(0, \infty)`. If $`f` and $`g` are disjoint and
+$`\int_0^r f^*, \int_0^r g^* \le C \psi(r)` for every $`r > 0`, then
+$`\int_0^t (f + g)^* \le 2 C \psi(t / 2)` for every $`t > 0`. To see this, take a supporting line
+$`r \mapsto k r + d` of $`\psi` at $`t / 2`, with $`k, d \ge 0`. Truncating at the level $`C k`
+gives $`\int (f - C k) \le C d`, and likewise for $`g`. Truncating $`f + g` at the same level adds
+these two bounds, by disjointness, and the truncation formula
+$`\int_0^t (f + g)^* \le \int (f + g - C k) + t C k` gives
+$`\int_0^t (f + g)^* \le 2 C d + t C k = 2 C \psi(t / 2)`.
 
-Under a dilation bound `c ψ(r) ≤ ψ(2 r)` this gives
-`‖f + g‖_{M_ψ} ≤ (2 / c) max(‖f‖_{M_ψ}, ‖g‖_{M_ψ})` for disjoint `f` and `g`. When `ψ` has a
-uniform lower dilation gap, some `c > 1` works, so the factor `2 / c` is below `2`. Hence every
-norm-bounded disjoint sequence in the Marcinkiewicz space `M_ψ(μ)` is weakly null, for every
-measure `μ`.
+Under a dilation bound $`c \psi(r) \le \psi(2 r)` this gives
+$`\|f + g\|_{M_{\psi}} \le (2 / c) \max(\|f\|_{M_{\psi}}, \|g\|_{M_{\psi}})` for disjoint $`f` and
+$`g`. When $`\psi` has a uniform lower dilation gap, some $`c > 1` works, so the factor $`2 / c` is
+below $`2`. Hence every norm-bounded disjoint sequence in the Marcinkiewicz space $`M_{\psi}(\mu)`
+is weakly null, for every measure $`\mu`.
 
 ## Main results
 
-* `MeasureTheory.Measure.integratedDecreasingRearrangement_add_le_two_mul_of_ae_disjoint`:
-  `∫₀ᵗ (f + g)* ≤ 2 C ψ(t / 2)` for a.e. disjoint `f` and `g` with `∫₀ʳ f*, ∫₀ʳ g* ≤ C ψ(r)`.
-* `TauCeti.FunctionNorm.marcinkiewicz_add_le_of_ae_disjoint`: the bound
-  `‖f + g‖_{M_ψ} ≤ (2 / c) max(‖f‖_{M_ψ}, ‖g‖_{M_ψ})` for a.e. disjoint `f` and `g`.
-* `TauCeti.FunctionNorm.marcinkiewicz_norm_add_le_of_disjoint`: the same bound for disjoint
-  elements of the Banach lattice `M_ψ(μ)`.
-* `TauCeti.FunctionNorm.marcinkiewicz_tendsto_toWeakSpace_zero_of_disjoint`: under a uniform
-  lower dilation gap, norm-bounded disjoint sequences in `M_ψ(μ)` are weakly null.
+* {forward}`MeasureTheory.Measure.integratedDecreasingRearrangement_add_le_two_mul_of_ae_disjoint`:
+  $`\int_0^t (f + g)^* \le 2 C \psi(t / 2)` for a.e. disjoint $`f` and $`g` with
+  $`\int_0^r f^*, \int_0^r g^* \le C \psi(r)`.
+* {forward}`TauCeti.FunctionNorm.marcinkiewicz_add_le_of_ae_disjoint`: the bound
+  $`\|f + g\|_{M_{\psi}} \le (2 / c) \max(\|f\|_{M_{\psi}}, \|g\|_{M_{\psi}})` for a.e. disjoint
+  $`f` and $`g`.
+* {forward}`TauCeti.FunctionNorm.marcinkiewicz_norm_add_le_of_disjoint`: the same bound for disjoint
+  elements of the Banach lattice $`M_{\psi}(\mu)`.
+* {forward}`TauCeti.FunctionNorm.marcinkiewicz_tendsto_toWeakSpace_zero_of_disjoint`: under a
+  uniform lower dilation gap, norm-bounded disjoint sequences in $`M_{\psi}(\mu)` are weakly null.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Lemmas 2.8 and 3.27 and Theorem 5.1.
-* B. de Pagter and F. A. Sukochev, *The Grothendieck property in Marcinkiewicz spaces*,
+* B. de Pagter and F. A. Sukochev, _The Grothendieck property in Marcinkiewicz spaces_,
   arXiv:1912.01162, §5.
 -/
 
@@ -54,9 +61,9 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α] (μ : Measure α) {f g : α → ℝ≥0∞} {ψ : ℝ → ℝ} {t : ℝ}
 
-/-- Let `ψ` be concave and nonnegative on `(0, ∞)`, and let `f` and `g` be a.e. disjoint with
-`∫₀ʳ f* ≤ C ψ(r)` and `∫₀ʳ g* ≤ C ψ(r)` for every `r > 0`. Then `∫₀ᵗ (f + g)* ≤ 2 C ψ(t / 2)`
-for every `t > 0`. -/
+/-- Let {lean}`ψ` be concave and nonnegative on $`(0, \infty)`, and let {lean}`f` and {lean}`g` be
+a.e. disjoint with $`\int_0^r f^* \le C \psi(r)` and $`\int_0^r g^* \le C \psi(r)` for every
+$`r > 0`. Then $`\int_0^t (f + g)^* \le 2 C \psi(t / 2)` for every $`t > 0`. -/
 theorem integratedDecreasingRearrangement_add_le_two_mul_of_ae_disjoint
     (hψ : ConcaveOn ℝ (Ioi 0) ψ) (hψ₀ : ∀ r, 0 < r → 0 ≤ ψ r) (hf : AEMeasurable f μ)
     (hg : AEMeasurable g μ) (hfg : ∀ᵐ y ∂μ, f y = 0 ∨ g y = 0) {C : ℝ≥0∞}
@@ -102,9 +109,9 @@ open MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {ψ : ℝ → ℝ} {c : ℝ}
 
-/-- Let `ψ` be concave and nonnegative on `(0, ∞)` with `c ψ(r) ≤ ψ(2 r)` for every `r > 0`, where
-`c > 0`. For a.e. disjoint `f` and `g`,
-`‖f + g‖_{M_ψ} ≤ (2 / c) max(‖f‖_{M_ψ}, ‖g‖_{M_ψ})`. -/
+/-- Let {lean}`ψ` be concave and nonnegative on $`(0, \infty)` with $`c \psi(r) \le \psi(2 r)` for
+every $`r > 0`, where $`c > 0`. For a.e. disjoint {lean}`f` and {lean}`g`,
+$`\|f + g\|_{M_{\psi}} \le (2 / c) \max(\|f\|_{M_{\psi}}, \|g\|_{M_{\psi}})`. -/
 theorem marcinkiewicz_add_le_of_ae_disjoint (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ r, 0 < r → 0 ≤ ψ r) (hc : 0 < c) (hgap : ∀ r, 0 < r → c * ψ r ≤ ψ (2 * r))
     {f g : α →ₘ[μ] ℝ≥0∞} (hfg : ∀ᵐ y ∂μ, f y = 0 ∨ g y = 0) :
@@ -133,9 +140,9 @@ theorem marcinkiewicz_add_le_of_ae_disjoint (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     _ ≤ M * (ENNReal.ofReal (2 / c) * ENNReal.ofReal (ψ t)) := by gcongr
     _ = ENNReal.ofReal (2 / c) * M * ENNReal.ofReal (ψ t) := by ring
 
-/-- Let `ψ` be concave and nonnegative on `(0, ∞)` with `c ψ(r) ≤ ψ(2 r)` for every `r > 0`, where
-`c > 0`. Disjoint elements `u` and `v` of the Marcinkiewicz space `M_ψ(μ)` satisfy
-`‖u + v‖ ≤ (2 / c) max(‖u‖, ‖v‖)`. -/
+/-- Let {lean}`ψ` be concave and nonnegative on $`(0, \infty)` with $`c \psi(r) \le \psi(2 r)` for
+every $`r > 0`, where $`c > 0`. Disjoint elements {lean}`u` and {lean}`v` of the Marcinkiewicz space
+$`M_{\psi}(\mu)` satisfy $`\|u + v\| \le (2 / c) \max(\|u\|, \|v\|)`. -/
 theorem marcinkiewicz_norm_add_le_of_disjoint (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ r, 0 < r → 0 ≤ ψ r) (hc : 0 < c) (hgap : ∀ r, 0 < r → c * ψ r ≤ ψ (2 * r))
     {u v : (marcinkiewicz μ ψ).space} (huv : |u| ⊓ |v| = 0) :
@@ -159,8 +166,9 @@ theorem marcinkiewicz_norm_add_le_of_disjoint (hψ : ConcaveOn ℝ (Ioi 0) ψ)
         marcinkiewicz_add_le_of_ae_disjoint hψ hψ₀ hc hgap hdis
     _ = _ := by rw [eNormOf_def, eNormOf_def]
 
-/-- If `ψ` is concave and nonnegative on `(0, ∞)` with a uniform lower dilation gap, then every
-norm-bounded disjoint sequence in the Marcinkiewicz space `M_ψ(μ)` converges weakly to zero. -/
+/-- If {lean}`ψ` is concave and nonnegative on $`(0, \infty)` with a uniform lower dilation gap,
+then every norm-bounded disjoint sequence in the Marcinkiewicz space $`M_{\psi}(\mu)` converges
+weakly to zero. -/
 theorem marcinkiewicz_tendsto_toWeakSpace_zero_of_disjoint (hψ : ConcaveOn ℝ (Ioi 0) ψ)
     (hψ₀ : ∀ r, 0 < r → 0 ≤ ψ r) (hgap : HasLowerDilationGap ψ (𝓟 (Ioi 0)))
     (u : ℕ → (marcinkiewicz μ ψ).space) (hu : Bornology.IsBounded (range u))

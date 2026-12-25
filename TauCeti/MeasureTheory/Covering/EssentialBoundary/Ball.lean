@@ -9,22 +9,26 @@ public import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.RationalPoints
 import TauCeti.Analysis.Normed.Affine.AddTorsor.TangentBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential boundary of a ball
 
 Against an additive Haar measure on a finite-dimensional real normed space, the essential boundary
-of the open ball `ball c r`, `r ≠ 0`, is the sphere `sphere c r`
-(`TauCeti.essentialBoundary_ball`): interior points of the ball and points outside the closed ball
-have density `1` and `0`, while at a point `x` of the sphere both the ball and its complement
-contain a ball of radius `ρ / 2` inside `ball x ρ`, so the density of the ball at `x` is neither
-`0` nor `1`.
+of the open ball $`\operatorname{ball}(c, r)`, $`r \ne 0`, is the sphere
+$`\operatorname{sphere}(c, r)` ({forward}`TauCeti.essentialBoundary_ball`): interior points of the
+ball and points outside the closed ball have density $`1` and $`0`, while at a point $`x` of the
+sphere both the ball and its complement contain a ball of radius $`\rho / 2` inside
+$`\operatorname{ball}(x, \rho)`, so the density of the ball at $`x` is neither $`0` nor $`1`.
 
 The essential boundary only depends on the set up to null sets, so the punctured ball
-`ball c r \ {c}` and, in `EuclideanSpace ℝ (Fin n)`, the union of `ball c r` with the countable set
-of points with rational coordinates (`TauCeti.EuclideanSpace.rationalPoints`, a null dense set),
-also have essential boundary `sphere c r`, although their frontiers are larger: unlike the
-frontier, the essential boundary ignores null sets.
+{forward_lean}`Metric.ball (c : EuclideanSpace ℝ (Fin 2)) r \ {c}` and, in
+{forward_lean}`EuclideanSpace ℝ (Fin n)`, the union of $`\operatorname{ball}(c, r)` with the
+countable set of points with rational coordinates ({name}`TauCeti.EuclideanSpace.rationalPoints`, a
+null dense set), also have essential boundary $`\operatorname{sphere}(c, r)`, although their
+frontiers are larger: unlike the frontier, the essential boundary ignores null sets.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The essential boundary of a ball is its sphere.** For `r ≠ 0`, the open ball `ball c r` has
-essential boundary `sphere c r`. -/
+/-- *The essential boundary of a ball is its sphere.* For $`r \ne 0`, the open ball {lean}`ball c r`
+has essential boundary {lean}`sphere c r`. -/
 theorem essentialBoundary_ball {c : E} {r : ℝ} (hr : r ≠ 0) :
     essentialBoundary μ (ball c r) = sphere c r := by
   refine (essentialBoundary_subset_frontier.trans (frontier_ball c hr).subset).antisymm
@@ -66,14 +70,15 @@ theorem essentialBoundary_ball {c : E} {r : ℝ} (hr : r ≠ 0) :
     rw [two_mul, add_halves] at h
     exact ⟨_, by rwa [inv_mul_eq_div]⟩
 
-/-- The punctured ball `ball c r \ {c}`, `r ≠ 0`, has essential boundary `sphere c r`. -/
+/-- The punctured ball {lean}`ball c r \ {c}`, $`r \ne 0`, has essential boundary
+{lean}`sphere c r`. -/
 theorem essentialBoundary_ball_sdiff_singleton [Nontrivial E] {c : E} {r : ℝ} (hr : r ≠ 0) :
     essentialBoundary μ (ball c r \ {c}) = sphere c r := by
   rw [essentialBoundary_congr_ae (sdiff_null_ae_eq_self (measure_singleton c)),
     essentialBoundary_ball hr]
 
-/-- In `EuclideanSpace ℝ (Fin n)`, the union of the ball `ball c r`, `r ≠ 0`, with the points of
-rational coordinates has essential boundary `sphere c r`. -/
+/-- In {lean}`EuclideanSpace ℝ (Fin n)`, the union of the ball {lean}`ball c r`, $`r \ne 0`, with
+the points of rational coordinates has essential boundary {lean}`sphere c r`. -/
 theorem essentialBoundary_ball_union_rational {n : ℕ} [NeZero n]
     {c : EuclideanSpace ℝ (Fin n)} {r : ℝ} (hr : r ≠ 0) :
     essentialBoundary volume (ball c r ∪ EuclideanSpace.rationalPoints n) = sphere c r := by

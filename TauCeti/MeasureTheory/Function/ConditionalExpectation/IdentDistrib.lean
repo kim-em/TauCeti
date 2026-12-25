@@ -9,45 +9,50 @@ public import Mathlib.Probability.IdentDistrib
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.Probability.IdentDistrib.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative conditional expectations and equality of joint laws
 
-Let `Y` be a random variable and `m` a σ-algebra of events determined by `Y`, that is
-`m ≤ σ(Y)`. Every `m`-measurable event is `{Y ∈ B}` for a measurable `B`, so if `(f, Y)` and
-`(f', Y)` have the same joint law, then `f` and `f'` are integrable on the same `m`-measurable
-events, with the same integrals there. Hence they have the same `m`-measurable covers on which
-they are integrable (`TauCeti.SigmaIntegrable.of_identDistrib`) and the same relative conditional
-expectations (`TauCeti.IsRelativeCondExp.of_identDistrib`). The measure is arbitrary.
+Let $`Y` be a random variable and $`m` a σ-algebra of events determined by $`Y`, that is
+$`m \le \sigma(Y)`. Every $`m`-measurable event is $`\{Y \in B\}` for a measurable $`B`, so if
+$`(f, Y)` and $`(f', Y)` have the same joint law, then $`f` and $`f'` are integrable on the same
+$`m`-measurable events, with the same integrals there. Hence they have the same $`m`-measurable
+covers on which they are integrable ({forward}`TauCeti.SigmaIntegrable.of_identDistrib`) and the
+same relative conditional expectations ({forward}`TauCeti.IsRelativeCondExp.of_identDistrib`). The
+measure is arbitrary.
 
-The main application is to the sample mean. Let `ξ i`, `i ∈ ι`, be finitely many random variables
-with mean `M = (card ι)⁻¹ ∑ ξ i`, and suppose that the pairs `(ξ j, M)` all have the same joint
-law. If one coordinate is σ-integrable with respect to `σ(M)`, then so is every coordinate, and
+The main application is to the sample mean. Let $`\xi i`, $`i \in \iota`, be finitely many random
+variables with mean $`M = (\operatorname{card} \iota)^{-1} \sum \xi i`, and suppose that the pairs
+$`(\xi j, M)` all have the same joint law. If one coordinate is σ-integrable with respect to
+$`\sigma(M)`, then so is every coordinate, and
 
-`𝔼(ξ j | σ(M)) = M` for every `j`
+$`\mathbb{E}(\xi j | \sigma(M)) = M` for every $`j`
 
-(`TauCeti.isRelativeCondExp_sampleMean`). Indeed, every coordinate has the integral of `ξ j` over
-each event `{M ∈ B}` on which `ξ j` is integrable, and these integrals sum to the integral of
-`(card ι) • M`. No finiteness of the measure is needed, and `σ(M)` need not be σ-finite for it.
-The joint-law hypothesis holds for exchangeable families
-(`TauCeti.Probability.ExchangeableFamily.identDistrib_prod_sampleMean`).
+({forward}`TauCeti.isRelativeCondExp_sampleMean`). Indeed, every coordinate has the integral of
+$`\xi j` over each event $`\{M \in B\}` on which $`\xi j` is integrable, and these integrals sum to
+the integral of $`(\operatorname{card} \iota) \cdot M`. No finiteness of the measure is needed, and
+$`\sigma(M)` need not be σ-finite for it. The joint-law hypothesis holds for exchangeable families
+({name (scope := "TauCeti.Probability.Exchangeability.SampleMean")}`TauCeti.Probability.ExchangeableFamily.identDistrib_prod_sampleMean`).
 
 ## Main results
 
-* `TauCeti.SigmaIntegrable.of_identDistrib`: σ-integrability with respect to `m ≤ σ(Y)` depends
-  only on the joint law with `Y`.
-* `TauCeti.IsRelativeCondExp.of_identDistrib`: so do relative conditional expectations with
-  respect to `m`.
-* `TauCeti.isRelativeCondExp_sampleMean`: if every coordinate has the same joint law with the
-  sample mean `M`, then `M` is a relative conditional expectation of every coordinate given
-  `σ(M)`.
+* {forward}`TauCeti.SigmaIntegrable.of_identDistrib`: σ-integrability with respect to
+  $`m \le \sigma(Y)` depends only on the joint law with $`Y`.
+* {forward}`TauCeti.IsRelativeCondExp.of_identDistrib`: so do relative conditional expectations with
+  respect to $`m`.
+* {forward}`TauCeti.isRelativeCondExp_sampleMean`: if every coordinate has the same joint law with
+  the sample mean $`M`, then $`M` is a relative conditional expectation of every coordinate given
+  $`\sigma(M)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.6, 2.6.36–2.6.39 (independence and the sample mean for σ-integrable
   functions).
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Chapter 8
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Chapter 8
   (conditional expectations).
 -/
 
@@ -60,10 +65,10 @@ namespace TauCeti
 variable {Ω β E : Type*} {m m0 : MeasurableSpace Ω} {μ : Measure Ω} {mβ : MeasurableSpace β}
   [NormedAddCommGroup E] [mE : MeasurableSpace E] [BorelSpace E] {Y : Ω → β} {f f' g : Ω → E}
 
-/-- **σ-integrability depends only on the joint law with the conditioning variable.** If every
-`m`-measurable event is of the form `{Y ∈ B}` (that is, `m ≤ σ(Y)`) and `(f, Y)` and `(f', Y)` have
-the same joint law, then `f'` is σ-integrable with respect to `m` whenever `f` is, with the same
-`m`-measurable cover. -/
+/-- *σ-integrability depends only on the joint law with the conditioning variable.* If every
+{lean}`m`-measurable event is of the form $`\{Y \in B\}` (that is, $`m \le \sigma(Y)`) and $`(f, Y)`
+and $`(f', Y)` have the same joint law, then {lean}`f'` is σ-integrable with respect to {lean}`m`
+whenever {lean}`f` is, with the same {lean}`m`-measurable cover. -/
 theorem SigmaIntegrable.of_identDistrib (hmY : m ≤ mβ.comap Y)
     (h : IdentDistrib (fun ω ↦ (f ω, Y ω)) (fun ω ↦ (f' ω, Y ω)) μ μ)
     (hf : SigmaIntegrable m f μ) : SigmaIntegrable m f' μ := by
@@ -74,10 +79,10 @@ theorem SigmaIntegrable.of_identDistrib (hmY : m ≤ mβ.comap Y)
   rw [← hBA] at hfAn ⊢
   exact (h.integrableOn_preimage_iff hB).1 hfAn
 
-/-- **Relative conditional expectations depend only on the joint law with the conditioning
-variable.** If every `m`-measurable event is of the form `{Y ∈ B}` (that is, `m ≤ σ(Y)`) and
-`(f, Y)` and `(f', Y)` have the same joint law, then every relative conditional expectation of
-`f` with respect to `m` is one of `f'`. -/
+/-- *Relative conditional expectations depend only on the joint law with the conditioning variable.*
+If every {lean}`m`-measurable event is of the form $`\{Y \in B\}` (that is, $`m \le \sigma(Y)`) and
+$`(f, Y)` and $`(f', Y)` have the same joint law, then every relative conditional expectation of
+{lean}`f` with respect to {lean}`m` is one of {lean}`f'`. -/
 theorem IsRelativeCondExp.of_identDistrib [NormedSpace ℝ E] {hm : m ≤ m0} (hmY : m ≤ mβ.comap Y)
     (h : IdentDistrib (fun ω ↦ (f ω, Y ω)) (fun ω ↦ (f' ω, Y ω)) μ μ)
     (hg : IsRelativeCondExp hm μ f g) : IsRelativeCondExp hm μ f' g := by
@@ -86,11 +91,12 @@ theorem IsRelativeCondExp.of_identDistrib [NormedSpace ℝ E] {hm : m ≤ m0} (h
   rw [hg.setIntegral_eq hs ((h.integrableOn_preimage_iff hB).2 hf's) hgs,
     h.setIntegral_preimage_eq hB]
 
-/-- **Each coordinate conditions to the sample mean.** Let `ξ i`, `i ∈ ι`, be finitely many
-functions with mean `M = (card ι)⁻¹ ∑ i, ξ i`, and suppose that every pair `(ξ j, M)` has the same
-joint law as `(ξ i₀, M)`. If `ξ i₀` is σ-integrable with respect to `σ(M)`, then every
-coordinate `ξ j` is σ-integrable with respect to `σ(M)` and `M` is a relative conditional
-expectation of `ξ j` given `σ(M)`. The measure is arbitrary. -/
+/-- *Each coordinate conditions to the sample mean.* Let $`\xi i`, $`i \in \iota`, be finitely many
+functions with mean {lean}`M = (Fintype.card ι : ℝ)⁻¹ • ∑ i, ξ i`, and suppose that every pair
+{lean}`(ξ j, M)` has the same joint law as {lean}`(ξ i₀, M)`. If {lean}`ξ i₀` is σ-integrable with
+respect to $`\sigma(M)`, then every coordinate {lean}`ξ j` is σ-integrable with respect to
+$`\sigma(M)` and {lean}`M` is a relative conditional expectation of {lean}`ξ j` given $`\sigma(M)`.
+The measure is arbitrary. -/
 theorem isRelativeCondExp_sampleMean [NormedSpace ℝ E] {ι : Type*} [Fintype ι] {ξ : ι → Ω → E}
     {M : Ω → E} {hm : mE.comap M ≤ m0} (hM : AEStronglyMeasurable M μ)
     (hMξ : M = (Fintype.card ι : ℝ)⁻¹ • ∑ i, ξ i) {i₀ : ι}

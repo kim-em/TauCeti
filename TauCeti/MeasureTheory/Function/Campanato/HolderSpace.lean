@@ -9,44 +9,55 @@ public import TauCeti.Analysis.Holder.Normed
 public import TauCeti.MeasureTheory.Function.Campanato
 import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Campanato's characterization with equivalent norms
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension
-`n`, let `p ≥ 1` and `α > 0`, and let `Ω ⊆ E` have the measure density property below a scale
-`ρ > 0`: `c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)` for `x ∈ Ω` and `0 < r ≤ ρ`. Campanato's theorem
-(`TauCeti.MeasureTheory.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`) identifies the
-Campanato space `𝓛^{p,λ}(Ω)`, `λ = n + p α`, with the functions agreeing almost everywhere on
-`Ω` with an `α`-Hölder function. This file adds the norms: on `Lᵖ(Ω) ∩ 𝓛^{p,λ}(Ω)`, the norm
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of dimension
+$`n`, let $`p \ge 1` and $`\alpha > 0`, and let $`\Omega \subseteq E` have the measure density
+property below a scale $`\rho > 0`: $`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)` for
+$`x \in \Omega` and $`0 < r \le \rho`. Campanato's theorem
+({name}`TauCeti.MeasureTheory.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`) identifies
+the Campanato space $`\mathcal{L}^{p,\lambda}(\Omega)`, $`\lambda = n + p \alpha`, with the
+functions agreeing almost everywhere on $`\Omega` with an $`\alpha`-Hölder function. This file adds
+the norms: on $`L^p(\Omega) \cap \mathcal{L}^{p,\lambda}(\Omega)`, the norm
 
-`‖f‖_{Lᵖ(Ω)} + [f]_{p,λ}`
+$`\|f\|_{L^p(\Omega)} + [f]_{p,\lambda}`
 
-bounds, up to a constant, the norm `‖g‖_∞ + [g]_α` of the bounded Hölder space
-`C^{0,α}(closure Ω)` (`TauCeti.HolderSpace α (closure Ω) F`) of the continuous representative `g`
-of `f`, where `[f]_{p,λ}` is the `p`-th root of `TauCeti.MeasureTheory.campanatoSeminormPow`. When
-`μ(Ω) < ∞` the converse bound is finite too, so the two norms are equivalent; when `μ(Ω) = ∞` only
-the first bound carries information. In the namespace `TauCeti.MeasureTheory`:
+bounds, up to a constant, the norm $`\|g\|_{\infty} + [g]_{\alpha}` of the bounded Hölder space
+$`C^{0,\alpha}(\operatorname{closure}(\Omega))` ({name}`TauCeti.HolderSpace` with exponent α, domain
+$`\operatorname{closure}(\Omega)` (closure Ω) and codomain F) of the continuous representative $`g`
+of $`f`, where $`[f]_{p,\lambda}` is the $`p`-th root of
+{name}`TauCeti.MeasureTheory.campanatoSeminormPow`. When $`\mu(\Omega) < \infty` the converse bound
+is finite too, so the two norms are equivalent; when $`\mu(\Omega) = \infty` only the first bound
+carries information. In the namespace TauCeti.MeasureTheory:
 
-* `exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow`: there is
-  a constant `C` such that every `f ∈ Lᵖ(Ω)` with `[f]_{p,λ} < ∞` agrees almost everywhere on
-  `Ω` with some `g ∈ C^{0,α}(closure Ω)` with `‖g‖ ≤ C (‖f‖_{Lᵖ(Ω)} + [f]_{p,λ})`;
-* `eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm`: conversely, for every null-measurable
-  set `Ω` and every `p > 0`, a function agreeing almost everywhere on `Ω` with a bounded `α`-Hölder
-  function `g` on a set containing `Ω` satisfies
-  `‖f‖_{Lᵖ(Ω)} + [f]_{p,λ} ≤ (μ(Ω)^{1/p} + 2^α μ(B(0, 1))^{1/p}) ‖g‖`.
+* {forward (full := TauCeti.MeasureTheory.exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow)}`exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow`:
+  there is a constant $`C` such that every $`f \in L^p(\Omega)` with $`[f]_{p,\lambda} < \infty`
+  agrees almost everywhere on $`\Omega` with some
+  $`g \in C^{0,\alpha}(\operatorname{closure}(\Omega))` with
+  $`\|g\| \le C (\|f\|_{L^p(\Omega)} + [f]_{p,\lambda})`;
+* {forward (full := TauCeti.MeasureTheory.eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm)}`eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm`:
+  conversely, for every null-measurable set $`\Omega` and every $`p > 0`, a function agreeing almost
+  everywhere on $`\Omega` with a bounded $`\alpha`-Hölder function $`g` on a set containing
+  $`\Omega` satisfies
+  $`\|f\|_{L^p(\Omega)} + [f]_{p,\lambda} \le (\mu(\Omega)^{1/p} + 2^\alpha \mu(B(0, 1))^{1/p}) \|g\|`.
 
-On a bounded set `Ω` the Lebesgue norm is needed on the left: the Campanato seminorm vanishes on
-constants. The first estimate also bounds the supremum of `g`, from the average of `f` over a ball
-of radius `ρ`, which the Lebesgue norm controls through the measure density property
-(`TauCeti.MeasureTheory.enorm_setAverage_closedBall_restrict_le_mul_eLpNorm`). Bounded Lipschitz
-domains have the measure density property at every scale, and there the two estimates are
-Campanato's characterization `𝓛^{p,λ}(Ω) = C^{0,α}(closure Ω)` with equivalent norms, for
-`n < λ ≤ n + p`.
+On a bounded set $`\Omega` the Lebesgue norm is needed on the left: the Campanato seminorm vanishes
+on constants. The first estimate also bounds the supremum of $`g`, from the average of $`f` over a
+ball of radius $`\rho`, which the Lebesgue norm controls through the measure density property
+({name}`TauCeti.MeasureTheory.enorm_setAverage_closedBall_restrict_le_mul_eLpNorm`). Bounded
+Lipschitz domains have the measure density property at every scale, and there the two estimates are
+Campanato's characterization
+$`\mathcal{L}^{p,\lambda}(\Omega) = C^{0,\alpha}(\operatorname{closure}(\Omega))` with equivalent
+norms, for $`n < \lambda \le n + p`.
 
 ## References
 
-* S. Campanato, *Proprietà di hölderianità di alcune classi di funzioni*, Ann. Scuola Norm. Sup.
+* S. Campanato, _Proprietà di hölderianità di alcune classi di funzioni_, Ann. Scuola Norm. Sup.
   Pisa (3) 17 (1963), 175–188.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Theorem 5.5.
@@ -68,12 +79,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {Ω : Set E} {c : ℝ≥0} {p : ℝ}
 
 /-- The Hölder representative behind
-`exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow`. With real
-bounds `L` on the Lebesgue norm of `f` and `M` on its mean oscillation constant below the scale
-`ρ`, the precise representative of `f` for `μ.restrict Ω` agrees on `Ω` with an element of
-`C^{0,α}(closure Ω)` of norm at most `a L + D M ρ^α + 2 · 2^α (D M + a L ρ^(-α))`, where
-`a = (c ρⁿ μ(B(0, 1)))^(-1/p)` and `D = 2ⁿ / (c (1 - 2^(-α)))`: the first two terms bound its
-supremum and the last its Hölder constant. -/
+{forward}`exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow`. With
+real bounds {lean}`L` on the Lebesgue norm of {lean}`f` and {lean}`M` on its mean oscillation
+constant below the scale {lean}`ρ`, the precise representative of {lean}`f` for {lean}`μ.restrict Ω`
+agrees on {lean}`Ω` with an element of $`C^{0,\alpha}(\operatorname{closure}(\Omega))` of norm at
+most $`a L + D M \rho^{\alpha} + 2 \cdot 2^{\alpha} (D M + a L \rho^{-\alpha})`, where
+$`a = (c \rho^n \mu(B(0, 1)))^{-1/p}` and $`D = 2^n / (c (1 - 2^{-\alpha}))`: the first two terms
+bound its supremum and the last its Hölder constant. -/
 private lemma exists_holderSpace_eq_preciseRepresentative_and_norm_le [CompleteSpace F]
     {α : ℝ≥0} {ρ L M : ℝ} (hα : 0 < α) (hp : 1 ≤ p) (hc : 0 < c) (hρ : 0 < ρ)
     (hdens : ∀ x ∈ Ω, ∀ r : ℝ, 0 < r → r ≤ ρ →
@@ -115,16 +127,18 @@ private lemma exists_holderSpace_eq_preciseRepresentative_and_norm_le [CompleteS
       hdens (fun x _ ↦ hfρ x) hosc havg)
   exact ⟨g, hg, hgS.trans_eq (by rw [Real.coe_toNNReal _ (by positivity)])⟩
 
-/-- **Campanato's characterization with norms, from the Campanato space to the Hölder space.**
-Let `α > 0`, `p ≥ 1`, `c > 0` and `ρ > 0`, and let `Ω` be a null-measurable set with density at
-least `c` in every closed ball centred in `Ω` of radius `0 < r ≤ ρ`:
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`. There is a constant `C` such that every `f ∈ Lᵖ(Ω)` lying in the
-Campanato space `𝓛^{p,λ}(Ω)`, `λ = n + p α` with `n` the dimension, agrees almost everywhere on `Ω`
-with an element `g` of the bounded Hölder space `C^{0,α}(closure Ω)` of norm
+/-- *Campanato's characterization with norms, from the Campanato space to the Hölder space.* Let
+$`\alpha > 0`, $`p \ge 1`, $`c > 0` and $`\rho > 0`, and let {lean}`Ω` be a null-measurable set with
+density at least {lean}`c` in every closed ball centred in {lean}`Ω` of radius $`0 < r \le \rho`:
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`. There is a constant $`C` such that every
+$`f \in L^p(\Omega)` lying in the Campanato space $`\mathcal{L}^{p,\lambda}(\Omega)`,
+$`\lambda = n + p \alpha` with $`n` the dimension, agrees almost everywhere on {lean}`Ω` with an
+element $`g` of the bounded Hölder space $`C^{0,\alpha}(\operatorname{closure}(\Omega))` of norm
 
-`‖g‖_∞ + [g]_α ≤ C (‖f‖_{Lᵖ(Ω)} + [f]_{p,λ})`,
+$`\|g\|_\infty + [g]_\alpha \le C (\|f\|_{L^p(\Omega)} + [f]_{p,\lambda})`,
 
-where `[f]_{p,λ}` is the `p`-th root of `campanatoSeminormPow`. The set `Ω` need not be bounded.
+where $`[f]_{p,\lambda}` is the {lean}`p`-th root of {name}`campanatoSeminormPow`. The set {lean}`Ω`
+need not be bounded.
 -/
 theorem exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow
     [CompleteSpace F] {α : ℝ≥0} {ρ : ℝ} (hα : 0 < α) (hp : 1 ≤ p) (hc : 0 < c) (hρ : 0 < ρ)
@@ -186,14 +200,15 @@ theorem exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormP
     _ = _ := by rw [ENNReal.ofReal_mul (add_nonneg hC₁ hC₂), ENNReal.ofReal_add hL0 hm0, ← hL,
       ← hcamp, ENNReal.ofNNReal_toNNReal]
 
-/-- **Campanato's characterization with norms, from the Hölder space to the Campanato space.** Let
-`p > 0` and let `Ω ⊆ s` be a null-measurable set. If `f` agrees almost everywhere on `Ω` with an
-element `g` of the bounded Hölder space `C^{0,α}(s)`, then
+/-- *Campanato's characterization with norms, from the Hölder space to the Campanato space.* Let
+$`p > 0` and let $`\Omega \subseteq s` be a null-measurable set. If {lean}`f` agrees almost
+everywhere on {lean}`Ω` with an element {lean}`g` of the bounded Hölder space $`C^{0,\alpha}(s)`,
+then
 
-`‖f‖_{Lᵖ(Ω)} + [f]_{p,λ} ≤ (μ(Ω)^(1/p) + 2^α μ(B(0, 1))^(1/p)) (‖g‖_∞ + [g]_α)`,
+$`\|f\|_{L^p(\Omega)} + [f]_{p,\lambda} \le (\mu(\Omega)^{1/p} + 2^\alpha \mu(B(0, 1))^{1/p}) (\|g\|_\infty + [g]_\alpha)`,
 
-where `λ = n + p α` with `n` the dimension and `[f]_{p,λ}` is the `p`-th root of
-`campanatoSeminormPow`. -/
+where $`\lambda = n + p \alpha` with $`n` the dimension and $`[f]_{p,\lambda}` is the {lean}`p`-th
+root of {name}`campanatoSeminormPow`. -/
 theorem eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm [CompleteSpace F] {α : ℝ≥0} {s : Set E}
     (hp : 0 < p) (hΩ : NullMeasurableSet Ω μ) (hΩs : Ω ⊆ s) (g : HolderSpace α s F)
     (hfg : ∀ᵐ x ∂μ.restrict Ω, ∀ hx : x ∈ s, g ⟨x, hx⟩ = f x) :

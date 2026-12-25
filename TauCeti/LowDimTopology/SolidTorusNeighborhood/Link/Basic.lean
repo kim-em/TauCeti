@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.SmoothLink.Basic
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint solid-torus neighbourhoods of links
@@ -14,24 +17,26 @@ public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Basic
 The images of the components of a finite link in a Hausdorff space are pairwise disjoint compact
 circles, so they have pairwise disjoint open neighbourhoods. When each component has a solid-torus
 neighbourhood inside every neighbourhood of its image, choosing one inside each of these
-neighbourhoods gives pairwise disjoint solid-torus neighbourhoods of the link. In `ℝ³` this
-applies to `C²` embedded circles through the tubular-neighbourhood theorem.
+neighbourhoods gives pairwise disjoint solid-torus neighbourhoods of the link. In $`\mathbb{R}^3`
+this applies to $`C^2` embedded circles through the tubular-neighbourhood theorem.
 
 ## Main declarations
 
-* `TauCeti.IsSolidTorusLinkNeighborhood` records solid-torus neighbourhoods of every component
-  together with pairwise disjoint images of the closed solid tori.
-* `TauCeti.exists_isSolidTorusLinkNeighborhood_of_forall_nhdsSet` constructs them in a Hausdorff
-  space from solid-torus neighbourhoods of the individual components, and
-  `TauCeti.exists_isSolidTorusLinkNeighborhood_and_of_forall_nhdsSet` keeps a chosen property of
-  each component's neighbourhood, such as preserving orientation.
-* `TauCeti.exists_isSolidTorusLinkNeighborhood` constructs these neighbourhoods for a finite
-  family of pairwise disjoint `C²` embedded circles in `ℝ³`.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood` records solid-torus neighbourhoods of every
+  component together with pairwise disjoint images of the closed solid tori.
+* {forward}`TauCeti.exists_isSolidTorusLinkNeighborhood_of_forall_nhdsSet` constructs them in a
+  Hausdorff space from solid-torus neighbourhoods of the individual components, and
+  {forward}`TauCeti.exists_isSolidTorusLinkNeighborhood_and_of_forall_nhdsSet` keeps a chosen
+  property of each component's neighbourhood, such as preserving orientation.
+* {forward}`TauCeti.exists_isSolidTorusLinkNeighborhood` constructs these neighbourhoods for a
+  finite family of pairwise disjoint $`C^2` embedded circles in $`\mathbb{R}^3`.
 
-The resulting disjoint solid-torus images provide the componentwise neighborhoods used when
-forming a link exterior. The canonical `SmoothLinkEmbedding` presentation has the same
-existence result via `SmoothLinkEmbedding.exists_isSolidTorusLinkNeighborhood`. Links in the
-unit three-sphere are treated in `TauCeti.LowDimTopology.SolidTorusNeighborhood.Link.Sphere`.
+The resulting disjoint solid-torus images provide the componentwise neighborhoods used when forming
+a link exterior. The canonical {name}`TauCeti.SmoothLinkEmbedding` presentation has the same
+existence result via
+{forward (full := TauCeti.SmoothLinkEmbedding.exists_isSolidTorusLinkNeighborhood)}`SmoothLinkEmbedding.exists_isSolidTorusLinkNeighborhood`.
+Links in the unit three-sphere are treated in
+{module -checked}`TauCeti.LowDimTopology.SolidTorusNeighborhood.Link.Sphere`.
 -/
 
 public section
@@ -71,12 +76,12 @@ theorem comp {Y : Type*} [TopologicalSpace Y] {e : X → Y} (he : IsOpenEmbeddin
     simp only [range_comp]
     exact disjoint_image_of_injective he.injective (h.pairwiseDisjoint_range hij)
 
-/-- The `i`-th component lies in the open image of its solid torus. -/
+/-- The {lean}`i`-th component lies in the open image of its solid torus. -/
 theorem range_subset_image (h : IsSolidTorusLinkNeighborhood f Φ) (i : ι) :
     range (f i) ⊆ Φ i '' {p : SolidTorus | ‖(p.1 : ℂ)‖ < 1} :=
   (h.neighborhood i).range_subset_image
 
-/-- The `i`-th solid torus is a neighbourhood of its component. -/
+/-- The {lean}`i`-th solid torus is a neighbourhood of its component. -/
 theorem range_mem_nhdsSet (h : IsSolidTorusLinkNeighborhood f Φ) (i : ι) :
     range (Φ i) ∈ 𝓝ˢ (range (f i)) :=
   (h.neighborhood i).range_mem_nhdsSet
@@ -85,10 +90,10 @@ end IsSolidTorusLinkNeighborhood
 
 /-! ### Existence from neighbourhoods of the components -/
 
-/-- **Disjoint solid-torus neighbourhoods of a link, with a property of each.** In a Hausdorff
-space, let `f` be a finite family of circles with pairwise disjoint images, each of which has a
-solid-torus neighbourhood with the property `P i` inside every neighbourhood of its image. Then the
-family has solid-torus neighbourhoods with pairwise disjoint images, each with its property. -/
+/-- *Disjoint solid-torus neighbourhoods of a link, with a property of each.* In a Hausdorff space,
+let {lean}`f` be a finite family of circles with pairwise disjoint images, each of which has a
+solid-torus neighbourhood with the property $`P(i)` inside every neighbourhood of its image. Then
+the family has solid-torus neighbourhoods with pairwise disjoint images, each with its property. -/
 theorem exists_isSolidTorusLinkNeighborhood_and_of_forall_nhdsSet [T2Space X] [Finite ι]
     {f : ι → Circle → X} (hdisj : Pairwise (Disjoint on fun i => range (f i)))
     {P : ι → (SolidTorus → X) → Prop}
@@ -105,7 +110,7 @@ theorem exists_isSolidTorusLinkNeighborhood_and_of_forall_nhdsSet [T2Space X] [F
   choose Φ hΦ hP hΦU using fun i => hf i (U i) (hU i)
   exact ⟨Φ, ⟨hΦ, fun i j hij => (hUdisj hij).mono (hΦU i) (hΦU j)⟩, hP⟩
 
-/-- **Disjoint solid-torus neighbourhoods of a link.** In a Hausdorff space, let `f` be a finite
+/-- *Disjoint solid-torus neighbourhoods of a link.* In a Hausdorff space, let {lean}`f` be a finite
 family of circles with pairwise disjoint images, each of which has a solid-torus neighbourhood
 inside every neighbourhood of its image. Then the family has solid-torus neighbourhoods with
 pairwise disjoint images. -/
@@ -125,8 +130,8 @@ local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 variable [Finite ι]
 variable {f : ι → Circle → ℝ³}
 
-/-- A finite family of pairwise disjoint `C²` embedded circles in `ℝ³` has pairwise disjoint
-solid-torus neighbourhoods. -/
+/-- A finite family of pairwise disjoint $`C^2` embedded circles in $`\mathbb{R}^3` has pairwise
+disjoint solid-torus neighbourhoods. -/
 theorem exists_isSolidTorusLinkNeighborhood
     (hf : ∀ i, ContMDiff (𝓡 1) 𝓘(ℝ, ℝ³) 2 (f i))
     (himm : ∀ i z, Injective (mfderiv (𝓡 1) 𝓘(ℝ, ℝ³) (f i) z))

@@ -11,30 +11,36 @@ public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.MeasureTheory.Integral.LayerCake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail integrals of distribution functions
 
-For `1 ≤ q < ∞` and a measure `μ`, the *tail integral* of an a.e. measurable function `u ≥ 0` is
-`D_q(u) = ∫₀^∞ μ {u > t} ^ (1 / q) dt`, the normalized Lorentz gauge `‖u‖_{q, 1} / q`. When the
-essential supremum `‖u‖_∞` is finite, the distribution function vanishes beyond it, so the
-integral runs over `(0, ‖u‖_∞]` only, and Hölder's inequality on that interval dominates `D_q(u)`
-by the *mixed norm* `‖u‖₁ ^ (1 / q) ‖u‖_∞ ^ (1 - 1 / q)`; when `‖u‖_∞ = ∞` the bound is trivial
-unless `q = 1`, where it is the layer-cake formula. The two are not comparable in the other
-direction in general when `q > 1`; at `q = 1` they coincide.
+For $`1 \le q < \infty` and a measure $`\mu`, the _tail integral_ of an a.e. measurable function
+$`u \ge 0` is $`D_q(u) = \int_0^\infty \mu\{u > t\}^{1/q} \, dt`, the normalized Lorentz gauge
+$`\|u\|_{q, 1} / q`. When the essential supremum $`\|u\|_{\infty}` is finite, the distribution
+function vanishes beyond it, so the integral runs over $`(0, \|u\|_{\infty}]` only, and Hölder's
+inequality on that interval dominates $`D_q(u)` by the _mixed norm_
+$`\|u\|_1^{1/q} \|u\|_{\infty}^{1 - 1/q}`; when $`\|u\|_{\infty} = \infty` the bound is trivial
+unless $`q = 1`, where it is the layer-cake formula. The two are not comparable in the other
+direction in general when $`q > 1`; at $`q = 1` they coincide.
 
-Conversely, tail integrals are approximated from below by cutting a function into layers. The
-layer of `g : α → E` between the heights `s ≤ r`, the difference of its radial retractions at
-`r` and at `s`, has `L¹` norm at most `(r - s) μ {‖g‖ > s}`; summing over equally spaced heights
-gives a Riemann sum of the distribution function.
+Conversely, tail integrals are approximated from below by cutting a function into layers. The layer
+of $`g : \alpha \to E` between the heights $`s \le r`, the difference of its radial retractions at
+$`r` and at $`s`, has $`L^1` norm at most $`(r - s) \, \mu\{\|g\| > s\}`; summing over equally
+spaced heights gives a Riemann sum of the distribution function.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_Ioi_measure_rpow_eq_Ioc`: for a finite essential supremum, the integral
-  of a power of the distribution function over `(0, ∞)` reduces to `(0, ess sup u]`.
-* `TauCeti.setLIntegral_measure_rpow_le_lintegral_rpow_mul_essSup_rpow`: the tail integral is at
-  most the mixed norm.
-* `TauCeti.lintegral_enorm_radialRetraction_sub_radialRetraction_le`: the `L¹` bound on a layer.
+* {forward}`TauCeti.setLIntegral_Ioi_measure_rpow_eq_Ioc`: for a finite essential supremum, the
+  integral of a power of the distribution function over $`(0, \infty)` reduces to
+  $`(0, \operatorname{ess\,sup} u]`.
+* {forward}`TauCeti.setLIntegral_measure_rpow_le_lintegral_rpow_mul_essSup_rpow`: the tail integral
+  is at most the mixed norm.
+* {forward}`TauCeti.lintegral_enorm_radialRetraction_sub_radialRetraction_le`: the $`L^1` bound on a
+  layer.
 -/
 
 public section
@@ -46,9 +52,9 @@ namespace TauCeti
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- Beyond a finite essential supremum of `u`, the distribution function `t ↦ μ {u > t}`
-vanishes, so for `r > 0` the integral of its `r`-th power over `(0, ∞)` reduces to the bounded
-interval `(0, ess sup u]`. -/
+/-- Beyond a finite essential supremum of {lean}`u`, the distribution function
+$`t \mapsto \mu\{u > t\}` vanishes, so for $`r > 0` the integral of its {lean}`r`-th power over
+$`(0, \infty)` reduces to the bounded interval $`(0, \operatorname{ess\,sup} u]`. -/
 theorem setLIntegral_Ioi_measure_rpow_eq_Ioc {u : α → ℝ≥0∞} (hM : essSup u μ ≠ ∞)
     {r : ℝ} (hr : 0 < r) :
     ∫⁻ t in Ioi (0 : ℝ), μ {x | ENNReal.ofReal t < u x} ^ r =
@@ -66,9 +72,10 @@ theorem setLIntegral_Ioi_measure_rpow_eq_Ioc {u : α → ℝ≥0∞} (hM : essSu
   rw [← setLIntegral_eq_of_support_subset hsupp, Measure.restrict_restrict measurableSet_Iic,
     Iic_inter_Ioi]
 
-/-- **The tail integral is at most the mixed norm.** For `1 ≤ q` and an a.e. measurable
-`u : α → ℝ≥0∞`, `∫₀^∞ μ {u > t} ^ (1 / q) dt ≤ (∫ u dμ) ^ (1 / q) (ess sup u) ^ (1 - 1 / q)`.
-The left side is the normalized Lorentz gauge `‖u‖_{q, 1} / q`. -/
+/-- *The tail integral is at most the mixed norm.* For $`1 \le q` and an a.e. measurable
+$`u : \alpha \to \mathbb{R}\ge0\infty`,
+$`\int_0^\infty \mu\{u > t\}^{1/q} \, dt \le \left(\int u \, d\mu\right)^{1/q} (\operatorname{ess\,sup} u)^{1 - 1/q}`.
+The left side is the normalized Lorentz gauge $`\|u\|_{q, 1} / q`. -/
 theorem setLIntegral_measure_rpow_le_lintegral_rpow_mul_essSup_rpow {u : α → ℝ≥0∞}
     (hu : AEMeasurable u μ) {q : ℝ} (hq : 1 ≤ q) :
     ∫⁻ t in Ioi (0 : ℝ), μ {x | ENNReal.ofReal t < u x} ^ (1 / q) ≤
@@ -105,8 +112,9 @@ theorem setLIntegral_measure_rpow_le_lintegral_rpow_mul_essSup_rpow {u : α → 
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The layer of `g : α → E` between the heights `s ≤ r`, the difference of its radial
-retractions at `r` and at `s`, has `L¹` norm at most `(r - s) μ {‖g‖ > s}`. -/
+/-- The layer of $`g : \alpha \to E` between the heights $`s \le r`, the difference of its radial
+retractions at {lean}`r` and at {lean}`s`, has $`L^1` norm at most $`(r - s) \, \mu\{\|g\| > s\}`.
+-/
 theorem lintegral_enorm_radialRetraction_sub_radialRetraction_le (μ : Measure α) (g : α → E)
     {s r : ℝ≥0} (hsr : s ≤ r) :
     ∫⁻ x, ‖radialRetraction r (g x) - radialRetraction s (g x)‖ₑ ∂μ ≤

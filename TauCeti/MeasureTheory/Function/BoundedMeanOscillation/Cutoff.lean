@@ -10,59 +10,63 @@ import Mathlib.Analysis.Convex.Integral
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Ramp
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing a function to a ball in BMO
 
-Let `μ` be an additive Haar measure on a real normed space `E` of finite dimension `n`, and let
-`b : E → F` be locally integrable. Multiplying `b` minus its average over a ball `B(x₀, R)` by a
-cutoff `ψ` that vanishes off that ball gives a function
+Let $`\mu` be an additive Haar measure on a real normed space $`E` of finite dimension $`n`, and let
+$`b : E \to F` be locally integrable. Multiplying $`b` minus its average over a ball $`B(x_0, R)` by
+a cutoff $`\psi` that vanishes off that ball gives a function
 
-`b' = ψ • (b - b_{B(x₀, R)})`
+$`b' = \psi \cdot (b - b_{B(x_0, R)})`
 
-whose BMO seminorm is controlled by the mean oscillation of `b` on balls of radius at most `8 R`
-alone: if `ψ` is `K`-Lipschitz and bounded by `L`, then
+whose BMO seminorm is controlled by the mean oscillation of $`b` on balls of radius at most $`8 R`
+alone: if $`\psi` is $`K`-Lipschitz and bounded by $`L`, then
 
-`‖b'‖_{BMO} ≤ 2 (L + 5 · 8ⁿ K R) η_b(8 R)`
+$`\|b'\|_{BMO} \le 2 (L + 5 \cdot 8^n K R) \eta_b(8 R)`
 
-(`TauCeti.bmoSeminorm_smul_sub_setAverage_le`), where `η_b` is the VMO modulus. Where `ψ = 1`, the
-function `b'` is `b` up to an additive constant. This is how a statement about functions of
-bounded mean oscillation is localized: an estimate in terms of `‖b'‖_{BMO}` becomes, near `x₀`, an
-estimate in terms of `η_b(8 R)`, which is small for small `R` when `b` has vanishing mean
-oscillation. In particular commutators `[b, T]` of singular integrals restricted to a small ball
-are small for such `b`.
+({forward}`TauCeti.bmoSeminorm_smul_sub_setAverage_le`), where $`\eta_b` is the VMO modulus. Where
+$`\psi = 1`, the function $`b'` is $`b` up to an additive constant. This is how a statement about
+functions of bounded mean oscillation is localized: an estimate in terms of $`\|b'\|_{BMO}` becomes,
+near $`x_0`, an estimate in terms of $`\eta_b(8 R)`, which is small for small $`R` when $`b` has
+vanishing mean oscillation. In particular commutators $`[b, T]` of singular integrals restricted to
+a small ball are small for such $`b`.
 
 ## The argument
 
-On a ball `B(c, s)` with `s ≥ R`, the mean oscillation of `b'` is at most twice its mean size,
-which is at most `L` times the mean oscillation of `b` on `B(x₀, R)`. On a ball `B(c, s)` with
-`s < R` meeting the support of `ψ`, compare `b'` with the constant
-`ψ(c) (b_{B(c, s)} - b_{B(x₀, R)})`: the error is at most
-`L |b - b_{B(c, s)}| + K s |b_{B(c, s)} - b_{B(x₀, R)}|`. The averages of `b` over the concentric
-balls `B(c, 2ʲ s)` drift by at most `2ⁿ η_b` per doubling, so
-`|b_{B(c, s)} - b_{B(x₀, R)}|` grows only like `log (R / s)`, and the factor `s` absorbs it.
+On a ball $`B(c, s)` with $`s \ge R`, the mean oscillation of $`b'` is at most twice its mean size,
+which is at most $`L` times the mean oscillation of $`b` on $`B(x_0, R)`. On a ball $`B(c, s)` with
+$`s < R` meeting the support of $`\psi`, compare $`b'` with the constant
+$`\psi(c) (b_{B(c, s)} - b_{B(x_0, R)})`: the error is at most
+$`L |b - b_{B(c, s)}| + K s |b_{B(c, s)} - b_{B(x_0, R)}|`. The averages of $`b` over the concentric
+balls $`B(c, 2^j s)` drift by at most $`2^n \eta_b` per doubling, so
+$`|b_{B(c, s)} - b_{B(x_0, R)}|` grows only like $`\log (R / s)`, and the factor $`s` absorbs it.
 
-Taking for `ψ` the ramp from `1` on `B(x₀, r)` to `0` off `B(x₀, 2 r)` shows that `b` agrees on
-`B(x₀, r)`, up to a constant, with an integrable function of BMO seminorm at most
-`(2 + 20 · 8ⁿ) η_b(16 r)` (`MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn`).
-Adding the constant back gives `ψ b + (1 - ψ) b_{B(x₀, 2 r)}`, which agrees with `b` on `B(x₀, r)`
-and takes its values in every closed convex set containing the values of `b` on `B(x₀, 2 r)`
-(`MeasureTheory.LocallyIntegrable.exists_forall_mem_and_bmoSeminorm_le_and_eqOn`). For a field of
-coefficient matrices and the closed convex set of uniformly elliptic matrices, this extends a
-field of small mean oscillation on small balls from a ball to the whole space, keeping it
+Taking for $`\psi` the ramp from $`1` on $`B(x_0, r)` to $`0` off $`B(x_0, 2 r)` shows that $`b`
+agrees on $`B(x_0, r)`, up to a constant, with an integrable function of BMO seminorm at most
+$`(2 + 20 \cdot 8^n) \eta_b(16 r)`
+({forward}`MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn`). Adding the constant
+back gives $`\psi b + (1 - \psi) b_{B(x_0, 2 r)}`, which agrees with $`b` on $`B(x_0, r)` and takes
+its values in every closed convex set containing the values of $`b` on $`B(x_0, 2 r)`
+({forward}`MeasureTheory.LocallyIntegrable.exists_forall_mem_and_bmoSeminorm_le_and_eqOn`). For a
+field of coefficient matrices and the closed convex set of uniformly elliptic matrices, this extends
+a field of small mean oscillation on small balls from a ball to the whole space, keeping it
 uniformly elliptic.
 
 ## Main declarations
 
-* `TauCeti.bmoSeminorm_smul_sub_setAverage_le`: the BMO bound for the localized function.
-* `MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn`: extension from a ball, up to a
-  constant, with control by the VMO modulus.
-* `MeasureTheory.LocallyIntegrable.exists_forall_mem_and_bmoSeminorm_le_and_eqOn`: extension from
-  a ball with values in a closed convex set, with control by the VMO modulus.
+* {forward}`TauCeti.bmoSeminorm_smul_sub_setAverage_le`: the BMO bound for the localized function.
+* {forward}`MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn`: extension from a ball,
+  up to a constant, with control by the VMO modulus.
+* {forward}`MeasureTheory.LocallyIntegrable.exists_forall_mem_and_bmoSeminorm_le_and_eqOn`:
+  extension from a ball with values in a closed convex set, with control by the VMO modulus.
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Section 3.1 (the averages of a function of
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Section 3.1 (the averages of a function of
   bounded mean oscillation over nested balls).
 -/
 
@@ -77,9 +81,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Averages over a small ball and a large ball.** If `0 < s ≤ R` and `dist c x₀ < 2 R`, the
-averages of `b` over `B(c, s)` and over `B(x₀, R)` differ by at most a multiple of
-`log (R / s) η_b(8 R)`; multiplied by `s`, this is at most `5 · 8ⁿ R η_b(8 R)`. -/
+/-- *Averages over a small ball and a large ball.* If $`0 < s \le R` and
+$`\operatorname{dist} c x_0 < 2 R`, the averages of {lean}`b` over $`B(c, s)` and over $`B(x_0, R)`
+differ by at most a multiple of $`\log (R / s) \eta_b(8 R)`; multiplied by {lean}`s`, this is at
+most $`5 \cdot 8^n R \eta_b(8 R)`. -/
 private theorem ofReal_mul_enorm_setAverage_ball_sub_le {b : E → F}
     (hb : AEStronglyMeasurable b μ) {c x₀ : E} {s R : ℝ} (hs : 0 < s) (hsR : s ≤ R)
     (hc : dist c x₀ < 2 * R) :
@@ -131,8 +136,9 @@ private theorem ofReal_mul_enorm_setAverage_ball_sub_le {b : E → F}
 variable {b : E → F} {ψ : E → ℝ} {K L : ℝ≥0} {x₀ c : E} {R s : ℝ}
 
 omit [CompleteSpace F] in
-/-- A Lipschitz `ψ` vanishing off `B(x₀, R)` has compact support, so `ψ • (b - κ)` is integrable
-for a locally integrable `b` and a constant `κ`. -/
+/-- A Lipschitz {lean}`ψ` vanishing off $`B(x_0, R)` has compact support, so
+$`\psi \cdot (b - \kappa)` is integrable for a locally integrable {lean}`b` and a constant
+{lean}`κ`. -/
 private theorem integrable_smul_sub_of_lipschitzWith (hb : LocallyIntegrable b μ)
     (hψ : LipschitzWith K ψ) (hψ0 : ∀ x, R ≤ dist x x₀ → ψ x = 0) (κ : F) :
     Integrable (fun x => ψ x • (b x - κ)) μ :=
@@ -140,7 +146,8 @@ private theorem integrable_smul_sub_of_lipschitzWith (hb : LocallyIntegrable b �
     (HasCompactSupport.intro (isCompact_closedBall x₀ R) fun x hx =>
       hψ0 x (not_le.1 (by simpa using hx)).le)
 
-/-- The mean oscillation of `ψ • (b - b_{B(x₀, R)})` on a ball `B(c, s)` of radius `s ≥ R`. -/
+/-- The mean oscillation of $`\psi \cdot (b - b_{B(x_0, R)})` on a ball $`B(c, s)` of radius
+$`s \ge R`. -/
 private theorem setLAverage_enorm_smul_sub_le_of_le
     (hint : Integrable (fun x => ψ x • (b x - ⨍ y in ball x₀ R, b y ∂μ)) μ)
     (hψL : ∀ x, ‖ψ x‖ₑ ≤ L) (hψ0 : ∀ x, R ≤ dist x x₀ → ψ x = 0) (hRs : R ≤ s) :
@@ -176,7 +183,8 @@ private theorem setLAverage_enorm_smul_sub_le_of_le
   gcongr
   exact ENNReal.div_le_of_le_mul hlint
 
-/-- The mean oscillation of `ψ • (b - b_{B(x₀, R)})` on a ball `B(c, s)` of radius `0 < s < R`. -/
+/-- The mean oscillation of $`\psi \cdot (b - b_{B(x_0, R)})` on a ball $`B(c, s)` of radius
+$`0 < s < R`. -/
 private theorem setLAverage_enorm_smul_sub_le_of_lt
     (hint : Integrable (fun x => ψ x • (b x - ⨍ y in ball x₀ R, b y ∂μ)) μ)
     (hb : AEStronglyMeasurable b μ) (hψ : LipschitzWith K ψ) (hψL : ∀ x, ‖ψ x‖ₑ ≤ L)
@@ -226,10 +234,11 @@ private theorem setLAverage_enorm_smul_sub_le_of_lt
     _ = (L + 5 * 8 ^ Module.finrank ℝ E * K * ENNReal.ofReal R) * vmoModulus b μ (8 * R) := by
         ring
 
-/-- **Localizing a function to a ball in BMO.** Let `ψ : E → ℝ` be `K`-Lipschitz, bounded by `L`
-and zero off the ball `B(x₀, R)`. For a locally integrable `b`, the function
-`ψ • (b - b_{B(x₀, R)})` has BMO seminorm at most `2 (L + 5 · 8ⁿ K R) η_b(8 R)`, where `n` is the
-dimension of `E` and `η_b` the VMO modulus of `b`. -/
+/-- *Localizing a function to a ball in BMO.* Let $`\psi : E \to \mathbb{R}` be {lean}`K`-Lipschitz,
+bounded by {lean}`L` and zero off the ball $`B(x_0, R)`. For a locally integrable {lean}`b`, the
+function $`\psi \cdot (b - b_{B(x_0, R)})` has BMO seminorm at most
+$`2 (L + 5 \cdot 8^n K R) \eta_b(8 R)`, where $`n` is the dimension of {lean}`E` and $`\eta_b` the
+VMO modulus of {lean}`b`. -/
 theorem bmoSeminorm_smul_sub_setAverage_le (hb : LocallyIntegrable b μ) (hψ : LipschitzWith K ψ)
     (hψL : ∀ x, ‖ψ x‖ ≤ L) (hψ0 : ∀ x, R ≤ dist x x₀ → ψ x = 0) :
     bmoSeminorm (fun x => ψ x • (b x - ⨍ y in ball x₀ R, b y ∂μ)) μ ≤
@@ -254,7 +263,7 @@ theorem bmoSeminorm_smul_sub_setAverage_le (hb : LocallyIntegrable b μ) (hψ : 
     exact mul_le_mul' le_self_add (monotone_vmoModulus b μ (by linarith))
   · exact setLAverage_enorm_smul_sub_le_of_lt hint hb.aestronglyMeasurable hψ hψL' hψ0 hs hsR
 
-/-- The ramp from `1` on `B(x₀, r)` to `0` off `B(x₀, 2 r)`. -/
+/-- The ramp from $`1` on $`B(x_0, r)` to $`0` off $`B(x_0, 2 r)`. -/
 private noncomputable def ballRamp (x₀ : E) (r : ℝ) (y : E) : ℝ :=
   ramp (-(2 * r)) r (-dist y x₀)
 
@@ -279,8 +288,9 @@ private theorem ballRamp_eq_one (hr : 0 < r) {y : E} (hy : y ∈ ball x₀ r) :
     ballRamp x₀ r y = 1 :=
   ramp_eq_one hr (by rw [mem_ball] at hy; linarith)
 
-/-- The cutoff of `b` minus its average over `B(x₀, 2 r)` by the ramp from `1` on `B(x₀, r)` to
-`0` off `B(x₀, 2 r)` is integrable, with BMO seminorm at most `(2 + 20 · 8ⁿ) η_b(16 r)`. -/
+/-- The cutoff of {lean}`b` minus its average over $`B(x_0, 2 r)` by the ramp from $`1` on
+$`B(x_0, r)` to $`0` off $`B(x_0, 2 r)` is integrable, with BMO seminorm at most
+$`(2 + 20 \cdot 8^n) \eta_b(16 r)`. -/
 private theorem integrable_ballRamp_smul_sub_and_bmoSeminorm_le (hb : LocallyIntegrable b μ)
     (hr : 0 < r) :
     Integrable (fun y => ballRamp x₀ r y • (b y - ⨍ z in ball x₀ (2 * r), b z ∂μ)) μ ∧
@@ -302,9 +312,10 @@ private theorem integrable_ballRamp_smul_sub_and_bmoSeminorm_le (hb : LocallyInt
   push_cast
   ring
 
-/-- **Extension from a ball in BMO.** A locally integrable `b` agrees on the ball `B(x₀, r)`, up
-to an additive constant, with an integrable function whose BMO seminorm is at most
-`(2 + 20 · 8ⁿ) η_b(16 r)`, where `n` is the dimension of `E` and `η_b` the VMO modulus of `b`. -/
+/-- *Extension from a ball in BMO.* A locally integrable {lean}`b` agrees on the ball $`B(x_0, r)`,
+up to an additive constant, with an integrable function whose BMO seminorm is at most
+$`(2 + 20 \cdot 8^n) \eta_b(16 r)`, where $`n` is the dimension of {lean}`E` and $`\eta_b` the VMO
+modulus of {lean}`b`. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn
     (hb : LocallyIntegrable b μ) (x₀ : E) (r : ℝ) :
     ∃ (b' : E → F) (c : F), Integrable b' μ ∧
@@ -316,12 +327,12 @@ theorem _root_.MeasureTheory.LocallyIntegrable.exists_bmoSeminorm_le_and_eqOn
   refine ⟨_, ⨍ z in ball x₀ (2 * r), b z ∂μ, hint, hbmo, fun y hy => ?_⟩
   simp only [ballRamp_eq_one hr hy, one_smul]
 
-/-- **Extension from a ball inside a closed convex set.** Let `b` be locally integrable, with
-values in a closed convex set `S` on the ball `B(x₀, 2 r)`, `r > 0`. Then `b` agrees on `B(x₀, r)`
-with a locally integrable function with values in `S` everywhere, whose BMO seminorm is at most
-`(2 + 20 · 8ⁿ) η_b(16 r)`, where `n` is the dimension of `E` and `η_b` the VMO modulus of `b`. The
-function is `ψ b + (1 - ψ) b_{B(x₀, 2 r)}` for the ramp `ψ` from `1` on `B(x₀, r)` to `0` off
-`B(x₀, 2 r)`. -/
+/-- *Extension from a ball inside a closed convex set.* Let {lean}`b` be locally integrable, with
+values in a closed convex set {lean}`S` on the ball $`B(x_0, 2 r)`, $`r > 0`. Then {lean}`b` agrees
+on $`B(x_0, r)` with a locally integrable function with values in {lean}`S` everywhere, whose BMO
+seminorm is at most $`(2 + 20 \cdot 8^n) \eta_b(16 r)`, where $`n` is the dimension of {lean}`E` and
+$`\eta_b` the VMO modulus of {lean}`b`. The function is $`\psi b + (1 - \psi) b_{B(x_0, 2 r)}` for
+the ramp $`\psi` from $`1` on $`B(x_0, r)` to $`0` off $`B(x_0, 2 r)`. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.exists_forall_mem_and_bmoSeminorm_le_and_eqOn
     {S : Set F} (hS : Convex ℝ S) (hSc : IsClosed S) (hb : LocallyIntegrable b μ) (hr : 0 < r)
     (hbS : ∀ y ∈ ball x₀ (2 * r), b y ∈ S) :

@@ -7,13 +7,16 @@ module
 
 public import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables along a differentiable involution
 
-A differentiable involution `f` of a finite-dimensional real normed space maps an additive Haar
-measure `μ` to the measure with density `|det f'|` with respect to `μ`, where `f'` is the
-derivative of `f` (`Differentiable.map_eq_withDensity_abs_det_fderiv_of_involutive`).
+A differentiable involution $`f` of a finite-dimensional real normed space maps an additive Haar
+measure $`\mu` to the measure with density $`|\det f'|` with respect to $`\mu`, where $`f'` is the
+derivative of $`f` ({forward}`Differentiable.map_eq_withDensity_abs_det_fderiv_of_involutive`).
 -/
 
 public section
@@ -25,8 +28,9 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] {f : E → E}
 
-/-- **Change of variables along a differentiable involution.** A differentiable involution `f`
-maps an additive Haar measure `μ` to the measure with density `|det f'|` with respect to `μ`. -/
+/-- *Change of variables along a differentiable involution.* A differentiable involution {lean}`f`
+maps an additive Haar measure {lean}`μ` to the measure with density $`|\det f'|` with respect to
+{lean}`μ`. -/
 theorem _root_.Differentiable.map_eq_withDensity_abs_det_fderiv_of_involutive
     (hf : Differentiable ℝ f) (hff : Function.Involutive f) :
     μ.map f = μ.withDensity fun x ↦ ENNReal.ofReal |(fderiv ℝ f x).det| := by

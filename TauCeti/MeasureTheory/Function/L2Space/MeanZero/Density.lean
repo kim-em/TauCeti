@@ -10,21 +10,24 @@ public import Mathlib.MeasureTheory.Measure.Regular
 public import TauCeti.MeasureTheory.Function.L2Space.MeanZero
 import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
 import TauCeti.MeasureTheory.Function.Lp.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of bounded continuous mean-zero functions in `L²₀`
+# Density of bounded continuous mean-zero functions in $`L^2_0`
 
-On a normal space `X` with its Borel σ-algebra, a weakly regular finite measure `P`, and a Hilbert
-space `E` such that either `X` or `E` is second-countable (`SecondCountableTopologyEither X E`),
-centering the dense subspace `BoundedContinuousFunction.toLp_denseRange` along the orthogonal
-projection onto `MeasureTheory.Measure.meanZeroL2` shows that bounded continuous mean-zero
-functions are dense in `L²₀(P)`.
+On a normal space $`X` with its Borel σ-algebra, a weakly regular finite measure $`P`, and a Hilbert
+space $`E` such that either $`X` or $`E` is second-countable ({name}`SecondCountableTopologyEither`
+of $`X` and $`E`), centering the dense subspace {name}`BoundedContinuousFunction.toLp_denseRange`
+along the orthogonal projection onto {name}`MeasureTheory.Measure.meanZeroL2` shows that bounded
+continuous mean-zero functions are dense in $`L^2_0(P)`.
 
 ## Main results
 
-* `MeasureTheory.Measure.meanZeroL2_subset_closure_boundedContinuous`: density of bounded
-  continuous mean-zero elements in `L²₀(P)`, obtained by centering
-  `BoundedContinuousFunction.toLp_denseRange` when `X` or `E` is second-countable.
+* {forward}`MeasureTheory.Measure.meanZeroL2_subset_closure_boundedContinuous`: density of bounded
+  continuous mean-zero elements in $`L^2_0(P)`, obtained by centering
+  {name}`BoundedContinuousFunction.toLp_denseRange` when $`X` or $`E` is second-countable.
 -/
 
 public section
@@ -38,10 +41,10 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- On a normal space `X` with its Borel σ-algebra, a weakly regular finite measure `P`, and a
-Hilbert space `E` such that either `X` or `E` is second-countable
-(`SecondCountableTopologyEither X E`), bounded continuous mean-zero functions are dense in
-`L²₀(P)`, obtained by centering `BoundedContinuousFunction.toLp_denseRange`. -/
+/-- On a normal space {lean}`X` with its Borel σ-algebra, a weakly regular finite measure {lean}`P`,
+and a Hilbert space {lean}`E` such that either {lean}`X` or {lean}`E` is second-countable
+({lean}`SecondCountableTopologyEither X E`), bounded continuous mean-zero functions are dense in
+$`L^2_0(P)`, obtained by centering {name}`BoundedContinuousFunction.toLp_denseRange`. -/
 theorem meanZeroL2_subset_closure_boundedContinuous (P : Measure X) [IsFiniteMeasure P]
     (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [CompleteSpace E] [NormedSpace ℝ E]

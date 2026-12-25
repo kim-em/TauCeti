@@ -9,26 +9,29 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.Order
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bayes' formula for integrable random variables
 
-For a finite measure `Q = μ.withDensity w`, conditional expectation under `Q` is
-conditional expectation of the density-weighted variable under `μ`, divided by the
-conditional density. The multiplication identity holds `μ`-almost everywhere, even
-where the density vanishes. The division identity holds `Q`-almost everywhere; no
+For a finite measure $`Q` equal to {name}`MeasureTheory.Measure.withDensity` applied to $`\mu` and
+$`w`, conditional expectation under $`Q` is conditional expectation of the density-weighted variable
+under $`\mu`, divided by the conditional density. The multiplication identity holds $`\mu`-almost
+everywhere, even where the density vanishes. The division identity holds $`Q`-almost everywhere; no
 strict positivity or equivalence assumption is needed.
 
 The observable may take values in any real Banach space and need only be integrable
-under `Q`, not under `μ`. These identities allow conditional prices and martingale
+under $`Q`, not under $`\mu`. These identities allow conditional prices and martingale
 identities to be transported across a change of measure. We use native conditional
 expectation, its integral characterization and its unbounded-multiplier pull-out rule.
 For equivalent finite measures, the conditional mean of the reciprocal terminal density
-is the reciprocal conditional density (`AEMeasurable.condExp_inv_toReal_withDensity`).
+is the reciprocal conditional density ({forward}`AEMeasurable.condExp_inv_toReal_withDensity`).
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5.
 -/
 
@@ -42,7 +45,7 @@ variable {Ω E : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {w : Ω → ℝ≥0∞} {f : Ω → E}
 
-/-- **Bayes' formula, multiplication form.** The conditional density times the
+/-- *Bayes' formula, multiplication form.* The conditional density times the
 new-measure conditional expectation is the old-measure conditional expectation of
 the weighted variable. The observable need not be integrable under the old measure. -/
 theorem condExp_toReal_smul_condExp_withDensity (hm : m ≤ mΩ)
@@ -91,7 +94,7 @@ theorem condExp_toReal_pos_withDensity (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm
     (Filter.Eventually.of_forall fun _ ↦ ENNReal.toReal_nonneg)] with x hxt hpos hx
   exact hpos (ENNReal.toReal_pos hx hxt.ne)
 
-/-- **Bayes' formula** for a Banach-valued integrable observable. Division is expressed
+/-- *Bayes' formula* for a Banach-valued integrable observable. Division is expressed
 as scalar multiplication by the inverse conditional density. Equality is under the
 new measure, so the formula also permits densities which vanish. -/
 theorem condExp_withDensity (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)]
@@ -105,7 +108,7 @@ theorem condExp_withDensity (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)]
   filter_upwards [hmul, condExp_toReal_pos_withDensity hm hw] with x hx hpos
   rw [← hx, smul_smul, inv_mul_cancel₀ hpos.ne', one_smul]
 
-/-- **Bayes' formula** for a real integrable observable, in quotient notation.
+/-- *Bayes' formula* for a real integrable observable, in quotient notation.
 The new-measure conditional mean is the density-weighted conditional mean divided
 by the conditional density. -/
 theorem condExp_withDensity_eq_div {f : Ω → ℝ} (hm : m ≤ mΩ)
@@ -116,7 +119,7 @@ theorem condExp_withDensity_eq_div {f : Ω → ℝ} (hm : m ≤ mΩ)
         μ[fun y ↦ (w y).toReal | m] x := by
   simpa only [smul_eq_mul, div_eq_inv_mul] using condExp_withDensity hm hw hf
 
-/-- A variable known in `m` up to `μ`-almost-everywhere equality, integrable under the
+/-- A variable known in {lean}`m` up to {lean}`μ`-almost-everywhere equality, integrable under the
 changed measure, remains integrable under the original measure after multiplication by the
 conditional density. -/
 theorem AEStronglyMeasurable.integrable_condExp_toReal_smul
@@ -132,9 +135,9 @@ theorem AEStronglyMeasurable.integrable_condExp_toReal_smul
     (condExp_smul_of_aestronglyMeasurable_right
       (integrable_toReal_of_lintegral_ne_top hw hmass) hweighted hf)
 
-/-- On events in `m`, integration against the conditional density is integration
+/-- On events in {lean}`m`, integration against the conditional density is integration
 under the changed measure, for an observable integrable under that measure and
-`m`-strongly measurable up to `μ`-almost-everywhere equality. -/
+{lean}`m`-strongly measurable up to {lean}`μ`-almost-everywhere equality. -/
 theorem AEStronglyMeasurable.setIntegral_condExp_toReal_smul
     (hf : AEStronglyMeasurable[m] f μ)
     (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)] (hw : AEMeasurable w μ)

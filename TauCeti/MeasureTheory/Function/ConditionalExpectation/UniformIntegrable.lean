@@ -9,35 +9,41 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 public import Mathlib.MeasureTheory.Function.UnifTight
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform Lᵖ integrability of conditional expectations
 
-Fix a function `f ∈ Lᵖ(μ)`, `1 ≤ p < ∞`, on an arbitrary measure space, and consider relative
-conditional expectations `g i` of `f` (`TauCeti.IsRelativeCondExp`) over a family of
-sub-σ-algebras `ℱ i`, each with σ-finite trimmed measure. The σ-algebras need not be ordered.
+Fix a function $`f \in L^p(\mu)`, $`1 \le p < \infty`, on an arbitrary measure space, and consider
+relative conditional expectations $`g_i` of $`f` ({name}`TauCeti.IsRelativeCondExp`) over a family
+of sub-σ-algebras $`\mathcal{F} i`, each with σ-finite trimmed measure. The σ-algebras need not be
+ordered.
 
-* The family `g` is uniformly `Lᵖ` integrable (`TauCeti.uniformIntegrable_of_isRelativeCondExp`):
-  its `Lᵖ` seminorms are bounded by that of `f`, and the parts of the `g i` above a common cutoff
-  have uniformly small `Lᵖ` seminorm. By Markov's inequality the level sets above the cutoff have
-  uniformly small measure; they are `ℱ i`-measurable, so on each of them `g i` is a relative
-  conditional expectation of the restriction of `f`, whose `Lᵖ` seminorm is small by absolute
-  continuity.
-* If the `ℱ i` all contain a common sub-σ-algebra `m` on which `μ` is σ-finite, the `g i` also
-  concentrate on a single `m`-measurable set of finite measure
-  (`TauCeti.exists_measurableSet_eLpNorm_indicator_compl_lt_of_isRelativeCondExp`), namely on any
-  such set off which `f` is small. In particular the family is uniformly tight
-  (`TauCeti.unifTight_of_isRelativeCondExp`), so Vitali's convergence theorem
-  `MeasureTheory.tendsto_Lp_of_tendsto_ae` applies to it. The common σ-algebra cannot be dropped:
-  see `TauCeti.Examples.not_unifTight_of_isRelativeCondExp_comap_update`.
+* The family $`g` is uniformly $`L^p` integrable
+  ({forward}`TauCeti.uniformIntegrable_of_isRelativeCondExp`): its $`L^p` seminorms are bounded by
+  that of $`f`, and the parts of the $`g_i` above a common cutoff have uniformly small $`L^p`
+  seminorm. By Markov's inequality the level sets above the cutoff have uniformly small measure;
+  they are $`\mathcal{F} i`-measurable, so on each of them $`g_i` is a relative conditional
+  expectation of the restriction of $`f`, whose $`L^p` seminorm is small by absolute continuity.
+* If the $`\mathcal{F} i` all contain a common sub-σ-algebra $`m` on which $`\mu` is σ-finite, the
+  $`g_i` also concentrate on a single $`m`-measurable set of finite measure
+  ({forward}`TauCeti.exists_measurableSet_eLpNorm_indicator_compl_lt_of_isRelativeCondExp`), namely
+  on any such set off which $`f` is small. In particular the family is uniformly tight
+  ({forward}`TauCeti.unifTight_of_isRelativeCondExp`), so Vitali's convergence theorem
+  {name}`MeasureTheory.tendsto_Lp_of_tendsto_ae` applies to it. The common σ-algebra cannot be
+  dropped: see
+  {name (scope := "TauCeti.Examples.MeasureTheory.Function.ConditionalExpectation.UniformIntegrable")}`TauCeti.Examples.not_unifTight_of_isRelativeCondExp_comap_update`.
 
-For a finite measure and an integrable `f`, Mathlib's conditional expectation is a relative one, so
-`MeasureTheory.MemLp.uniformIntegrable_condExp` is a special case. Mathlib proves it for real
-random variables at `p = 1` (`MeasureTheory.Integrable.uniformIntegrable_condExp`).
+For a finite measure and an integrable $`f`, Mathlib's conditional expectation is a relative one, so
+{forward}`MeasureTheory.MemLp.uniformIntegrable_condExp` is a special case. Mathlib proves it for
+real random variables at $`p = 1`
+({name (scope := "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real")}`MeasureTheory.Integrable.uniformIntegrable_condExp`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.6 (uniform integrability of conditional expectations on general measure
   spaces).
 -/
@@ -54,10 +60,10 @@ open MeasureTheory
 variable {α E ι : Type*} {m0 : MeasurableSpace α} {μ : Measure α}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {p : ℝ≥0∞} {f : α → E}
 
-/-- **Uniform integrability of conditional expectations.** Relative conditional expectations of one
-function in `Lᵖ`, `1 ≤ p < ∞`, over any family of sub-σ-algebras with σ-finite trimmed measures
-form a uniformly `Lᵖ` integrable family. The σ-algebras need not be ordered and the measure may be
-infinite. -/
+/-- *Uniform integrability of conditional expectations.* Relative conditional expectations of one
+function in $`L^p`, $`1 \le p < \infty`, over any family of sub-σ-algebras with σ-finite trimmed
+measures form a uniformly $`L^p` integrable family. The σ-algebras need not be ordered and the
+measure may be infinite. -/
 theorem uniformIntegrable_of_isRelativeCondExp {ℱ : ι → MeasurableSpace α} (hℱ : ∀ i, ℱ i ≤ m0)
     [∀ i, SigmaFinite (μ.trim (hℱ i))] {g : ι → α → E}
     (hg : ∀ i, IsRelativeCondExp (hℱ i) μ f (g i)) (hf : MemLp f p μ) (hp : 1 ≤ p)
@@ -102,10 +108,11 @@ theorem uniformIntegrable_of_isRelativeCondExp {ℱ : ι → MeasurableSpace α}
   exact (((hg₀ i).indicator hs).eLpNorm_le hp).trans
     (hfδ s (hℱ i _ hs).nullMeasurableSet hμs)
 
-/-- **Concentration of conditional expectations on a common set.** Let the sub-σ-algebras `ℱ i`
-all contain a sub-σ-algebra `m` on which `μ` is σ-finite. For a function in `Lᵖ`, `1 ≤ p < ∞`, and
-every `ε > 0`, there is a single `m`-measurable set of finite measure off which every relative
-conditional expectation of `f` over an `ℱ i` has `Lᵖ` seminorm less than `ε`. -/
+/-- *Concentration of conditional expectations on a common set.* Let the sub-σ-algebras
+$`\mathcal{F} i` all contain a sub-σ-algebra {lean}`m` on which {lean}`μ` is σ-finite. For a
+function in $`L^p`, $`1 \le p < \infty`, and every $`\varepsilon > 0`, there is a single
+{lean}`m`-measurable set of finite measure off which every relative conditional expectation of
+{lean}`f` over an $`\mathcal{F} i` has $`L^p` seminorm less than {lean}`ε`. -/
 theorem exists_measurableSet_eLpNorm_indicator_compl_lt_of_isRelativeCondExp
     {m : MeasurableSpace α} (hm : m ≤ m0) [SigmaFinite (μ.trim hm)] {ℱ : ι → MeasurableSpace α}
     (hℱ : ∀ i, ℱ i ≤ m0) (hmℱ : ∀ i, m ≤ ℱ i) {g : ι → α → E}
@@ -117,8 +124,9 @@ theorem exists_measurableSet_eLpNorm_indicator_compl_lt_of_isRelativeCondExp
   have : SigmaFinite (μ.trim (hℱ i)) := sigmaFiniteTrim_mono (hℱ i) (hmℱ i)
   exact ((((hg i).indicator (hmℱ i _ hs.compl)).eLpNorm_le hp)).trans_lt hfs
 
-/-- Relative conditional expectations of one function in `Lᵖ`, `1 ≤ p < ∞`, over sub-σ-algebras
-containing a common sub-σ-algebra on which `μ` is σ-finite, form a uniformly tight family. -/
+/-- Relative conditional expectations of one function in $`L^p`, $`1 \le p < \infty`, over
+sub-σ-algebras containing a common sub-σ-algebra on which {lean}`μ` is σ-finite, form a uniformly
+tight family. -/
 theorem unifTight_of_isRelativeCondExp {m : MeasurableSpace α} (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {ℱ : ι → MeasurableSpace α} (hℱ : ∀ i, ℱ i ≤ m0)
     (hmℱ : ∀ i, m ≤ ℱ i) {g : ι → α → E} (hg : ∀ i, IsRelativeCondExp (hℱ i) μ f (g i))

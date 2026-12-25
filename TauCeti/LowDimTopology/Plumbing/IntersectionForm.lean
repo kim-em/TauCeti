@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbing graphs and their intersection forms
@@ -20,50 +23,54 @@ A plumbing graph records the combinatorial data of a plumbing of disk bundles ov
 simple graph whose vertices are the spheres, whose edges record which spheres are plumbed, and
 an integer weight on each vertex giving its self-intersection (the framing / Euler number).
 
-The fundamental algebraic object attached to this data is the **intersection form**, the
-symmetric `ℤ`-bilinear form on `V → ℤ` whose matrix is the framing on the diagonal and the
-adjacency indicator off the diagonal. This is the lattice on which Némethi's lattice homology
-of a (negative-definite) plumbed three-manifold is built. Here we set up the matrix, its
-entry formulas and symmetry, the bilinear form and its self-pairing expansion as a quadratic
-form, and the negative-definiteness predicate, recording that a negative-definite plumbing has
-every framing negative.
+The fundamental algebraic object attached to this data is the *intersection form*, the symmetric
+$`\mathbb{Z}`-bilinear form on $`V \to \mathbb{Z}` whose matrix is the framing on the diagonal and
+the adjacency indicator off the diagonal. This is the lattice on which Némethi's lattice homology of
+a (negative-definite) plumbed three-manifold is built. Here we set up the matrix, its entry formulas
+and symmetry, the bilinear form and its self-pairing expansion as a quadratic form, and the
+negative-definiteness predicate, recording that a negative-definite plumbing has every framing
+negative.
 
-We model the underlying combinatorics with a `SimpleGraph`: one edge between two distinct
-spheres, no edge multiplicities or signs. The matrix-level definitions make sense for any
-vertex type; the bilinear form on the lattice `V → ℤ` is introduced under `[Fintype V]`, since
-lattice homology is built from finite plumbing graphs. This is the standard starting point (the
-plumbing trees of Seifert-fibred examples); edge multiplicities are not modelled here.
+We model the underlying combinatorics with a {name}`SimpleGraph`: one edge between two distinct
+spheres, no edge multiplicities or signs. The matrix-level definitions make sense for any vertex
+type; the bilinear form on the lattice $`V \to \mathbb{Z}` is introduced under
+{forward_lean}`[Fintype V]`, since lattice homology is built from finite plumbing graphs. This is
+the standard starting point (the plumbing trees of Seifert-fibred examples); edge multiplicities are
+not modelled here.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph`: a simple graph with an integer weight on each vertex.
-* `TauCeti.PlumbingGraph.intersectionMatrix`: the framing-diagonal adjacency matrix.
-* `TauCeti.PlumbingGraph.intersectionForm`: the associated symmetric `ℤ`-bilinear form.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite`: negative-definiteness of the intersection matrix.
+* {forward}`TauCeti.PlumbingGraph`: a simple graph with an integer weight on each vertex.
+* {forward}`TauCeti.PlumbingGraph.intersectionMatrix`: the framing-diagonal adjacency matrix.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm`: the associated symmetric $`\mathbb{Z}`-bilinear
+  form.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite`: negative-definiteness of the intersection
+  matrix.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.intersectionMatrix_diag` and
-  `TauCeti.PlumbingGraph.intersectionMatrix_apply_of_ne`: the diagonal entry is the framing and
-  an off-diagonal entry is the adjacency indicator.
-* `TauCeti.PlumbingGraph.intersectionMatrix_isSymm`,
-  `TauCeti.PlumbingGraph.intersectionForm_isSymm`: the intersection form is symmetric.
-* `TauCeti.PlumbingGraph.intersectionForm_apply_weight_add_adj`: the bilinear form expanded
+* {forward}`TauCeti.PlumbingGraph.intersectionMatrix_diag` and
+  {forward}`TauCeti.PlumbingGraph.intersectionMatrix_apply_of_ne`: the diagonal entry is the framing
+  and an off-diagonal entry is the adjacency indicator.
+* {forward}`TauCeti.PlumbingGraph.intersectionMatrix_isSymm`,
+  {forward}`TauCeti.PlumbingGraph.intersectionForm_isSymm`: the intersection form is symmetric.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_apply_weight_add_adj`: the bilinear form expanded
   as framing terms plus adjacency terms.
-* `TauCeti.PlumbingGraph.intersectionForm_self`: the self-pairing as a quadratic form, the
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_self`: the self-pairing as a quadratic form, the
   framing-weighted sum of squares plus the adjacency cross terms.
-* `TauCeti.PlumbingGraph.dotProduct_map_intCast_mulVec_self`: the same expansion for vectors with
-  coefficients in any commutative ring.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.weight_neg`: a negative-definite plumbing has every
-  framing negative.
-* `TauCeti.PlumbingGraph.intersectionForm_self_add`: a symmetric-pairing expansion for the
+* {forward}`TauCeti.PlumbingGraph.dotProduct_map_intCast_mulVec_self`: the same expansion for
+  vectors with coefficients in any commutative ring.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.weight_neg`: a negative-definite plumbing has
+  every framing negative.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_self_add`: a symmetric-pairing expansion for the
   intersection form on a sum.
-* `TauCeti.PlumbingGraph.intersectionForm_self_smul`: the self-pairing scales by the square of the
-  multiplier.
-* `TauCeti.PlumbingGraph.intersectionForm_single_right_eq_mulVec_apply`: pairing against a basis
-  sphere reads off one coordinate of the matrix-vector product.
-* `TauCeti.PlumbingGraph.intersectionForm_adjugate_mulVec_right`: pairing against the covector
-  `adjugate A *ᵥ k` computes `det A` times the linear form `⟪k, -⟫`.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_self_smul`: the self-pairing scales by the square
+  of the multiplier.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_single_right_eq_mulVec_apply`: pairing against a
+  basis sphere reads off one coordinate of the matrix-vector product.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_adjugate_mulVec_right`: pairing against the
+  covector $`\operatorname{adjugate}(A)\, k` computes $`\det A` times the linear form
+  $`\langle k, - \rangle`.
 
 ## References
 
@@ -78,11 +85,11 @@ namespace TauCeti
 
 /-- A plumbing graph: a simple graph together with an integer weight on each vertex.
 
-The vertices are the plumbed spheres, the edges record which pairs of spheres are plumbed
-together, and `weight v` is the self-intersection number (the framing / Euler number) of the
-sphere `v`. The combinatorics is modelled by a `SimpleGraph`: at most one edge between two
-distinct vertices, and no self-loops. The finite lattice API is provided by declarations that
-assume `[Fintype V]`. -/
+The vertices are the plumbed spheres, the edges record which pairs of spheres are plumbed together,
+and {forward_lean (ns := TauCeti.PlumbingGraph.IsNegativeDefinite)}`weight v` is the
+self-intersection number (the framing / Euler number) of the sphere $`v`. The combinatorics is
+modelled by a {name}`SimpleGraph`: at most one edge between two distinct vertices, and no
+self-loops. The finite lattice API is provided by declarations that assume {lean}`[Fintype V]`. -/
 structure PlumbingGraph (V : Type*) where
   /-- The underlying simple graph: an edge for each pair of plumbed spheres. -/
   toSimpleGraph : SimpleGraph V
@@ -140,7 +147,7 @@ theorem intersectionMatrix_isSymm : P.intersectionMatrix.IsSymm :=
   (Matrix.isSymm_diagonal P.weight).add
     (SimpleGraph.isSymm_adjMatrix (α := ℤ) P.toSimpleGraph)
 
-/-- A plumbing graph is **negative definite** when its intersection matrix is negative
+/-- A plumbing graph is *negative definite* when its intersection matrix is negative
 definite, equivalently when the negated intersection matrix is positive definite. For finite
 plumbed three-manifolds this is the standing hypothesis under which lattice homology computes
 the Heegaard Floer invariant. -/
@@ -163,8 +170,8 @@ section Form
 
 variable [Fintype V]
 
-/-- The intersection form of a plumbing graph: the symmetric `ℤ`-bilinear form on `V → ℤ` with
-matrix `intersectionMatrix`. -/
+/-- The intersection form of a plumbing graph: the symmetric $`\mathbb{Z}`-bilinear form on
+$`V \to \mathbb{Z}` with matrix {name}`intersectionMatrix`. -/
 noncomputable def intersectionForm : LinearMap.BilinForm ℤ (V → ℤ) :=
   Matrix.toBilin' P.intersectionMatrix
 
@@ -208,16 +215,17 @@ theorem intersectionForm_single_right (x : V → ℤ) (v : V) :
     (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
     (fun hv => absurd (Finset.mem_univ v) hv), Pi.single_eq_same, mul_one]
 
-/-- The linear pairing of the covector `A m` against a lattice point `x` is the intersection
-pairing `A(x, m)`: summing `intersectionMatrix.mulVec m` against `x` is the dot product
-`(A m) ⬝ᵥ x`, which the symmetry of the dot product turns into the bilinear form `A(x, m)`. -/
+/-- The linear pairing of the covector $`A m` against a lattice point {lean}`x` is the intersection
+pairing $`A(x, m)`: summing {lean}`P.intersectionMatrix.mulVec m` against {lean}`x` is the dot
+product $`(A m) \cdot x`, which the symmetry of the dot product turns into the bilinear form
+$`A(x, m)`. -/
 theorem sum_intersectionMatrix_mulVec_mul (m x : V → ℤ) :
     ∑ v, (P.intersectionMatrix.mulVec m) v * x v = P.intersectionForm x m := by
   rw [intersectionForm, Matrix.toBilin'_apply']
   exact dotProduct_comm _ _
 
 /-- The intersection pairing of a lattice point against a basis sphere is the corresponding
-coordinate of the matrix-vector product `A x`: this is how a single coordinate of `A x` is read
+coordinate of the matrix-vector product $`A x`: this is how a single coordinate of $`A x` is read
 off as a pairing, so that facts about the form transfer to the coordinates. -/
 theorem intersectionForm_single_right_eq_mulVec_apply (x : V → ℤ) (v : V) :
     P.intersectionForm x (Pi.single v 1) = P.intersectionMatrix.mulVec x v := by
@@ -225,11 +233,11 @@ theorem intersectionForm_single_right_eq_mulVec_apply (x : V → ℤ) (v : V) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [P.intersectionMatrix_isSymm.apply i v, mul_comm]
 
-/-- Pairing a lattice point against the covector `adjugate A *ᵥ k` computes `det A` times the
-linear form `⟪k, -⟫`.
+/-- Pairing a lattice point against the covector $`\operatorname{adjugate}(A)\, k` computes
+$`\det A` times the linear form $`\langle k, - \rangle`.
 
-This is the integral substitute for "`k` is `A` applied to a rational vector": multiplying by the
-adjugate clears the denominators, at the cost of the factor `det A`. -/
+This is the integral substitute for "{lean}`k` is $`A` applied to a rational vector": multiplying by
+the adjugate clears the denominators, at the cost of the factor $`\det A`. -/
 theorem intersectionForm_adjugate_mulVec_right (k x : V → ℤ) :
     P.intersectionForm x (P.intersectionMatrix.adjugate.mulVec k) =
       P.intersectionMatrix.det * ∑ v, k v * x v := by
@@ -283,10 +291,10 @@ theorem intersectionForm_apply_weight_add_adj (x y : V → ℤ) :
     split_ifs <;> ring
 
 open scoped Matrix in
-/-- The quadratic form of the intersection matrix over any commutative ring: for a vector `x` with
-coefficients in `R`, `x ⬝ᵥ A x` is the framing-weighted sum of squares together with the adjacency
-cross terms. For integer vectors this is `intersectionForm_self`; over `ℚ` it evaluates the form on
-rational cycles. -/
+/-- The quadratic form of the intersection matrix over any commutative ring: for a vector {lean}`x`
+with coefficients in {lean}`R`, $`x \cdot A x` is the framing-weighted sum of squares together with
+the adjacency cross terms. For integer vectors this is {forward}`intersectionForm_self`; over
+$`\mathbb{Q}` it evaluates the form on rational cycles. -/
 theorem dotProduct_map_intCast_mulVec_self {R : Type*} [CommRing R] (x : V → R) :
     x ⬝ᵥ (P.intersectionMatrix.map (Int.cast : ℤ → R) *ᵥ x) =
       (∑ i, (P.weight i : R) * x i ^ 2) +
@@ -317,15 +325,16 @@ end Form
 
 end PlumbingGraph
 
-/-- The two-vertex plumbing with a single edge and both framings `-2`: the `A₂` plumbing, whose
-intersection form is the negative of the `A₂` Cartan matrix. A self-validating example for the
+/-- The two-vertex plumbing with a single edge and both framings $`-2`: the $`A_2` plumbing, whose
+intersection form is the negative of the $`A_2` Cartan matrix. A self-validating example for the
 entry formulas. -/
 def a2Plumbing : PlumbingGraph (Fin 2) where
   toSimpleGraph := ⊤
   decidableAdj := inferInstance
   weight := fun _ => -2
 
-/-- The intersection matrix of the `A₂` plumbing is the standard `[-2, 1; 1, -2]` matrix. -/
+/-- The intersection matrix of the $`A_2` plumbing is the standard
+{lean}`(!![(-2 : ℤ), 1; 1, -2] : Matrix (Fin 2) (Fin 2) ℤ)` matrix. -/
 @[simp]
 theorem a2Plumbing_intersectionMatrix :
     a2Plumbing.intersectionMatrix = !![(-2 : ℤ), 1; 1, -2] := by

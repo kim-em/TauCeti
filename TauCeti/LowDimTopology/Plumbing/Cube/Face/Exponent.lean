@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower-face exponent as a weight difference
 
-The cubical generators for lattice homology have two codimension-one faces in each direction:
-a lower face and an upper face. The `U`-exponents attached to these faces are differences between
-the cube weight and the face weight. `Cube/Generator` states the lower-face exponent through the
-cube with a direction erased; this file restates it through the lower face itself, matching the
-statement of the upper-face exponent.
+The cubical generators for lattice homology have two codimension-one faces in each direction: a
+lower face and an upper face. The $`U`-exponents attached to these faces are differences between the
+cube weight and the face weight. {module}`TauCeti.LowDimTopology.Plumbing.Cube.Generator` states the
+lower-face exponent through the cube with a direction erased; this file restates it through the
+lower face itself, matching the statement of the upper-face exponent.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.characteristicLowerFaceExponent_natCast_lowerFace`: the lower-face
-  exponent, cast to `ℤ`, is the cube weight minus the lower-face weight.
+* {forward}`TauCeti.PlumbingCube.characteristicLowerFaceExponent_natCast_lowerFace`: the lower-face
+  exponent, cast to $`\mathbb{Z}`, is the cube weight minus the lower-face weight.
 
 ## References
 
@@ -36,8 +39,8 @@ variable {V : Type*} [DecidableEq V] [Fintype V]
 variable (P : PlumbingGraph V) (k : P.characteristicVectors)
 variable (C : PlumbingCube V) {v : V}
 
-/-- The lower-face exponent, cast back to `ℤ`, is the difference between the bundled cube weight
-and the lower face weight. -/
+/-- The lower-face exponent, cast back to $`\mathbb{Z}`, is the difference between the bundled cube
+weight and the lower face weight. -/
 theorem characteristicLowerFaceExponent_natCast_lowerFace
     (hv : v ∈ C.directions) :
     (characteristicLowerFaceExponent P k C v : ℤ) =

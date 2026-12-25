@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrating conditional probabilities
 

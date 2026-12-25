@@ -13,12 +13,14 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Approximation by interval step functions
 
 Sampling a continuous function at the left nodes of a sufficiently fine uniform subdivision
 approximates it uniformly on a compact interval. Together with the density of continuous functions
-in `L¹`, this gives approximation of an integrable function by interval step functions.
+in $`L^1`, this gives approximation of an integrable function by interval step functions.
 -/
 
 public section
@@ -32,8 +34,8 @@ namespace MeasureTheory
 
 variable {E : Type*}
 
-/-- Sampling at the left endpoints of intervals of width `δ` starting at `a`.
-Points to the left of `a` are sampled at `a` when `0 < δ`. -/
+/-- Sampling at the left endpoints of intervals of width {lean}`δ` starting at {lean}`a`.
+Points to the left of {lean}`a` are sampled at {lean}`a` when $`0 < \delta`. -/
 def intervalStep (a δ : ℝ) (g : ℝ → E) (t : ℝ) : E :=
   g (a + (⌊(t - a) / δ⌋₊ : ℝ) * δ)
 
@@ -67,8 +69,9 @@ private theorem sample_bounds {a δ t : ℝ} (hδ : 0 < δ) (hat : a ≤ t) :
   rw [div_mul_cancel₀ _ hδ.ne'] at hlo hhi
   exact ⟨le_add_of_nonneg_right (by positivity), by linarith, by linarith⟩
 
-/-- Left-node sampling of a function continuous on `Icc a b`, on the uniform subdivision of
-`Icc a b` into `N` cells, converges to the function uniformly on `Icc a b` as `N → ∞`. -/
+/-- Left-node sampling of a function continuous on {lean}`Icc a b`, on the uniform subdivision of
+{lean}`Icc a b` into $`N` cells, converges to the function uniformly on {lean}`Icc a b` as
+$`N \to \infty`. -/
 theorem tendstoUniformlyOn_intervalStep [UniformSpace E] {g : ℝ → E} {a b : ℝ}
     (hg : ContinuousOn g (Icc a b)) :
     TendstoUniformlyOn (fun N : ℕ ↦ intervalStep a ((b - a) / N) g) g atTop (Icc a b) := by
@@ -105,7 +108,7 @@ theorem intervalStep_eq {a δ t : ℝ} (g : ℝ → E) (i : ℕ)
     linarith [ht.2]⟩
   simp only [intervalStep, hf]
 
-/-- An integrable function on a finite interval can be approximated in `L¹` by finite interval
+/-- An integrable function on a finite interval can be approximated in $`L^1` by finite interval
 step functions. -/
 theorem IntegrableOn.exists_intervalStep_integral_norm_sub_le
     [NormedAddCommGroup E] [NormedSpace ℝ E]

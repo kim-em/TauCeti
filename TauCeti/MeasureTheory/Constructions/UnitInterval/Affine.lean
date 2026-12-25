@@ -7,22 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 import TauCeti.MeasureTheory.Measure.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine images of the unit interval
 
-The affine map `s ↦ b + L s`, `L > 0`, carries the unit interval `I` onto the cell
-`[b, b + L]` of the line. It is a measurable embedding, and it pushes Lebesgue measure on `I`
-forward to `L⁻¹` times Lebesgue measure on the half-open cell `[b, b + L)`. Since the right
-endpoint of `I` is a null set, almost every point of `I` lies in `[0, 1)`.
+The affine map $`s \mapsto b + L s`, $`L > 0`, carries the unit interval $`I` onto the cell
+$`[b, b + L]` of the line. It is a measurable embedding, and it pushes Lebesgue measure on $`I`
+forward to $`L^{-1}` times Lebesgue measure on the half-open cell $`[b, b + L)`. Since the right
+endpoint of $`I` is a null set, almost every point of $`I` lies in $`[0, 1)`.
 
 ## Main results
 
-* `TauCeti.unitInterval.ae_coe_lt_one`: almost every point of `I` is below `1`.
-* `TauCeti.map_volume_unitInterval_add_mul`: the pushforward of Lebesgue measure on `I` under
-  `s ↦ b + L s` is `L⁻¹` times Lebesgue measure on `[b, b + L)`.
-* `TauCeti.measurableEmbedding_unitInterval_add_mul`: `s ↦ b + L s` is a measurable embedding
-  of `I` into the line.
+* {forward}`TauCeti.unitInterval.ae_coe_lt_one`: almost every point of $`I` is below $`1`.
+* {forward}`TauCeti.map_volume_unitInterval_add_mul`: the pushforward of Lebesgue measure on $`I`
+  under $`s \mapsto b + L s` is $`L^{-1}` times Lebesgue measure on $`[b, b + L)`.
+* {forward}`TauCeti.measurableEmbedding_unitInterval_add_mul`: $`s \mapsto b + L s` is a measurable
+  embedding of $`I` into the line.
 -/
 
 public section

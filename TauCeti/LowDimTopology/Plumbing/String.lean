@@ -8,49 +8,54 @@ module
 public import TauCeti.Algebra.ContinuedFractions.HirzebruchJung
 public import TauCeti.Combinatorics.SimpleGraph.PathGraph.Basic
 public import TauCeti.LowDimTopology.Plumbing.DiagonalDominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # String plumbings
 
-A **string** (or linear chain) of spheres `C₁, …, Cₗ` with `Cᵢ² = -bᵢ`, consecutive spheres
-meeting once and no other intersections, is the plumbing graph on the path graph `pathGraph ℓ`
-with framings `-bᵢ`. Such strings are the exceptional configurations of the minimal resolutions
-of cyclic quotient surface singularities, where `[b₁, …, bₗ]` is the Hirzebruch–Jung continued
-fraction of the singularity type, and they plumb the lens spaces.
+A *string* (or linear chain) of spheres $`C_1, \ldots, C_l` with $`C_i^2 = -b_i`, consecutive
+spheres meeting once and no other intersections, is the plumbing graph on the path graph
+$`\operatorname{pathGraph}(\mathcal{l})` with framings $`-b_i`. Such strings are the exceptional
+configurations of the minimal resolutions of cyclic quotient surface singularities, where
+$`[b_1, \ldots, b_l]` is the Hirzebruch–Jung continued fraction of the singularity type, and they
+plumb the lens spaces.
 
 This file sets up the string attached to a digit list, proves that it is negative definite as soon
-as every digit is at least `2`, computes its intersection matrix against a vector as a second
-difference, and identifies the string of the reversed list with the reindexed string. It also
-solves `A v = -e₁` for the first basis vector `e₁`, with `v₁ = [[L]]⁻¹`, and completes the square
-on the first sphere: `yᵀ A y ≤ -2 t y₁ + t² [[L]]⁻¹` for all rational `y` and `t`. This is the
-contribution of a string attached to another sphere through its first sphere, as the legs of a
-star-shaped plumbing are (`TauCeti.LowDimTopology.Plumbing.Seifert`).
+as every digit is at least $`2`, computes its intersection matrix against a vector as a second
+difference, and identifies the string of the reversed list with the reindexed string. It also solves
+$`A v = -e_1` for the first basis vector $`e_1`, with $`v_1 = [[L]]^{-1}`, and completes the square
+on the first sphere: $`y^T A y \le -2 t y_1 + t^2 [[L]]^{-1}` for all rational $`y` and $`t`. This
+is the contribution of a string attached to another sphere through its first sphere, as the legs of
+a star-shaped plumbing are ({module -checked}`TauCeti.LowDimTopology.Plumbing.Seifert`).
 
 ## Main definitions
 
-* `TauCeti.stringPlumbing L`: the string of spheres with framings `-L[i]` on `pathGraph L.length`.
+* {forward_lean}`TauCeti.stringPlumbing L`: the string of spheres with framings $`-L[i]` on
+  $`\operatorname{pathGraph}(\operatorname{length}(L))`.
 
 ## Main results
 
-* `TauCeti.isNegativeDefinite_stringPlumbing`: a string whose digits are all at least `2` is
-  negative definite.
-* `TauCeti.stringPlumbing_mulVec_apply`: the intersection numbers of `∑ f (i + 1) Cᵢ` with the
-  spheres are the second differences `f j + f (j + 2) - L[j] * f (j + 1)` when `f` vanishes at
-  both ends.
-* `TauCeti.intersectionMatrix_stringPlumbing_reverse`: the string of `L.reverse` is the string of
-  `L` read backwards.
-* `TauCeti.eq_comp_stringReverseEquiv_of_mulVec_eq`: on the reversed string, the solution of the
-  reindexed equations is the original solution read backwards.
-* `TauCeti.stringPlumbing_mulVec_hjSeq`: the recurrence `u₀ = 1`, `u₁ = [[L]]⁻¹`,
-  `uⱼ₊₂ = L[j] uⱼ₊₁ - uⱼ` gives the solution `v` of `A v = -e₁`, whose first coordinate is
-  `[[L]]⁻¹` (`TauCeti.sum_ite_hjSeq_eq_inv_hjEval`).
-* `TauCeti.dotProduct_mulVec_stringPlumbing_le`: the completed square
-  `yᵀ A y ≤ -2 t y₁ + t² [[L]]⁻¹`, the Schur complement of the first sphere.
+* {forward}`TauCeti.isNegativeDefinite_stringPlumbing`: a string whose digits are all at least $`2`
+  is negative definite.
+* {forward}`TauCeti.stringPlumbing_mulVec_apply`: the intersection numbers of $`\sum_i f(i + 1) C_i`
+  with the spheres are the second differences $`f(j) + f(j + 2) - L[j] \cdot f(j + 1)` when $`f`
+  vanishes at both ends.
+* {forward}`TauCeti.intersectionMatrix_stringPlumbing_reverse`: the string of
+  $`\operatorname{reverse}(L)` is the string of $`L` read backwards.
+* {forward}`TauCeti.eq_comp_stringReverseEquiv_of_mulVec_eq`: on the reversed string, the solution
+  of the reindexed equations is the original solution read backwards.
+* {forward}`TauCeti.stringPlumbing_mulVec_hjSeq`: the recurrence $`u_0 = 1`, $`u_1 = [[L]]^{-1}`,
+  $`u_{j+2} = L[j] u_{j+1} - u_j` gives the solution $`v` of $`A v = -e_1`, whose first coordinate
+  is $`[[L]]^{-1}` ({forward}`TauCeti.sum_ite_hjSeq_eq_inv_hjEval`).
+* {forward}`TauCeti.dotProduct_mulVec_stringPlumbing_le`: the completed square
+  $`y^T A y \le -2 t y_1 + t^2 [[L]]^{-1}`, the Schur complement of the first sphere.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Princeton Univ. Press (1993), §2.6.
-* F. Hirzebruch, *Hilbert modular surfaces*, L'Enseignement Mathématique 19 (1973), §2.5.
+* W. Fulton, _Introduction to Toric Varieties_, Princeton Univ. Press (1993), §2.6.
+* F. Hirzebruch, _Hilbert modular surfaces_, L'Enseignement Mathématique 19 (1973), §2.5.
 -/
 
 open scoped Matrix
@@ -61,8 +66,8 @@ namespace TauCeti
 
 open SimpleGraph HirzebruchJung
 
-/-- The **string plumbing** of a digit list `L = [b₁, …, bₗ]`: the path graph on `ℓ` spheres, the
-`i`-th of framing `-bᵢ`. -/
+/-- The *string plumbing* of a digit list $`L = [b_1, \ldots, b_l]`: the path graph on
+$`\mathcal{l}` spheres, the $`i`-th of framing $`-b_i`. -/
 def stringPlumbing (L : List ℕ) : PlumbingGraph (Fin L.length) where
   toSimpleGraph := pathGraph L.length
   decidableAdj := inferInstance
@@ -81,8 +86,8 @@ theorem stringPlumbing_adj (L : List ℕ) (i j : Fin L.length) :
 theorem stringPlumbing_weight (L : List ℕ) (i : Fin L.length) :
     (stringPlumbing L).weight i = -(L[i] : ℤ) := (rfl)
 
-/-- The entries of the intersection matrix of a string: `-bᵢ` on the diagonal, `1` between
-consecutive spheres and `0` otherwise. -/
+/-- The entries of the intersection matrix of a string: $`-b_i` on the diagonal, $`1` between
+consecutive spheres and $`0` otherwise. -/
 theorem stringPlumbing_intersectionMatrix_apply (L : List ℕ) (i j : Fin L.length) :
     (stringPlumbing L).intersectionMatrix i j =
       (if i = j then -(L[i] : ℤ) else 0) +
@@ -95,7 +100,7 @@ theorem stringPlumbing_degree (L : List ℕ) (i : Fin L.length) :
       (if 0 < (i : ℕ) then 1 else 0) + (if (i : ℕ) + 1 < L.length then 1 else 0) :=
   degree_pathGraph i
 
-/-- **A string of spheres of framing at most `-2` is negative definite.** -/
+/-- *A string of spheres of framing at most $`-2` is negative definite.* -/
 theorem isNegativeDefinite_stringPlumbing {L : List ℕ} (hL : ∀ b ∈ L, 2 ≤ b) :
     (stringPlumbing L).IsNegativeDefinite := by
   -- The path graph is connected, every framing is at most minus the degree, and an end sphere,
@@ -115,9 +120,9 @@ theorem isNegativeDefinite_stringPlumbing {L : List ℕ} (hL : ∀ b ∈ L, 2 �
       rw [stringPlumbing_weight, stringPlumbing_degree, h0]
       split_ifs <;> push_cast <;> omega
 
-/-- **The intersection numbers of a string as second differences.** For `f : ℕ → R` vanishing at
-`0` and at `ℓ + 1`, the cycle `∑ᵢ f (i + 1) Cᵢ` meets the `j`-th sphere in
-`f j + f (j + 2) - L[j] * f (j + 1)`. -/
+/-- *The intersection numbers of a string as second differences.* For $`f : \mathbb{N} \to R`
+vanishing at $`0` and at $`\mathcal{l} + 1`, the cycle $`\sum_i f(i + 1) C_i` meets the {lean}`j`-th
+sphere in {lean}`f j + f (j + 2) - L[j] * f (j + 1)`. -/
 theorem stringPlumbing_mulVec_apply {R : Type*} [CommRing R] (L : List ℕ) {f : ℕ → R}
     (h₀ : f 0 = 0) (hℓ : f (L.length + 1) = 0) (j : Fin L.length) :
     ((stringPlumbing L).intersectionMatrix.map (Int.cast : ℤ → R) *ᵥ fun i => f (i + 1)) j =
@@ -147,8 +152,8 @@ theorem stringPlumbing_mulVec_apply {R : Type*} [CommRing R] (L : List ℕ) {f :
   · rw [hlo h₁, hhi h₂]
     ring
 
-/-- The reindexing `i ↦ ℓ - 1 - i` from the spheres of the string of `L.reverse` to those of the
-string of `L`. -/
+/-- The reindexing $`i \mapsto \mathcal{l} - 1 - i` from the spheres of the string of
+{lean}`L.reverse` to those of the string of {lean}`L`. -/
 def stringReverseEquiv (L : List ℕ) : Fin L.reverse.length ≃ Fin L.length :=
   (finCongr L.length_reverse).trans Fin.revPerm
 
@@ -158,12 +163,12 @@ theorem val_stringReverseEquiv_apply (L : List ℕ) (i : Fin L.reverse.length) :
   simp [stringReverseEquiv, Fin.val_rev]
   omega
 
-/-- The digit of `L.reverse` at a sphere is the digit of `L` at the reindexed sphere. -/
+/-- The digit of {lean}`L.reverse` at a sphere is the digit of {lean}`L` at the reindexed sphere. -/
 theorem getElem_reverse_stringReverseEquiv (L : List ℕ) (i : Fin L.reverse.length) :
     L.reverse[i] = L[stringReverseEquiv L i] := by
   simp only [Fin.getElem_fin, List.getElem_reverse, val_stringReverseEquiv_apply]
 
-/-- **The string of the reversed list is the string read backwards.** -/
+/-- *The string of the reversed list is the string read backwards.* -/
 theorem intersectionMatrix_stringPlumbing_reverse (L : List ℕ) :
     (stringPlumbing L.reverse).intersectionMatrix =
       (stringPlumbing L).intersectionMatrix.submatrix (stringReverseEquiv L)
@@ -175,9 +180,9 @@ theorem intersectionMatrix_stringPlumbing_reverse (L : List ℕ) :
     getElem_reverse_stringReverseEquiv, Fin.ext_iff, val_stringReverseEquiv_apply]
   congr 1 <;> split_ifs <;> first | rfl | omega
 
-/-- **Solving on the reversed string.** On a string whose digits are all at least `2`, if `z`
-solves `A z = w` on the string of `L`, then the solution of the reindexed equations on the string
-of `L.reverse` is `z` read backwards. -/
+/-- *Solving on the reversed string.* On a string whose digits are all at least $`2`, if {lean}`z`
+solves $`A z = w` on the string of {lean}`L`, then the solution of the reindexed equations on the
+string of {lean}`L.reverse` is {lean}`z` read backwards. -/
 theorem eq_comp_stringReverseEquiv_of_mulVec_eq {K : Type*} [Field K] [CharZero K] {L : List ℕ}
     (hL : ∀ b ∈ L, 2 ≤ b) {w z : Fin L.length → K} {z' : Fin L.reverse.length → K}
     (hz : (stringPlumbing L).intersectionMatrix.map (Int.cast : ℤ → K) *ᵥ z = w)
@@ -191,10 +196,10 @@ theorem eq_comp_stringReverseEquiv_of_mulVec_eq {K : Type*} [Field K] [CharZero 
 
 /-! ### Completing the square on a string -/
 
-/-- **The solution of `A v = -e₁` on a string.** For a digit list `L` with every digit at least
-`2`, the vector `vⱼ = uⱼ₊₁` of the recurrence `u₀ = 1`, `u₁ = [[L]]⁻¹`, `uⱼ₊₂ = L[j] uⱼ₊₁ - uⱼ`
-(`TauCeti.HirzebruchJung.hjSeq`) satisfies `A v = -e₁` for the intersection matrix `A` of the
-string, where `e₁` is the first basis vector. -/
+/-- *The solution of $`A v = -e_1` on a string.* For a digit list {lean}`L` with every digit at
+least $`2`, the vector $`v_j = u_{j+1}` of the recurrence $`u_0 = 1`, $`u_1 = [[L]]^{-1}`,
+$`u_{j+2} = L[j] u_{j+1} - u_j` ({name}`TauCeti.HirzebruchJung.hjSeq`) satisfies $`A v = -e_1` for
+the intersection matrix $`A` of the string, where $`e_1` is the first basis vector. -/
 theorem stringPlumbing_mulVec_hjSeq {L : List ℕ} (hL : ∀ c ∈ L, 2 ≤ c) :
     (stringPlumbing L).intersectionMatrix.map (Int.cast : ℤ → ℚ) *ᵥ
         (fun j : Fin L.length => hjSeq L 1 (hjEval L)⁻¹ (j + 1)) =
@@ -212,8 +217,8 @@ theorem stringPlumbing_mulVec_hjSeq {L : List ℕ} (hL : ∀ c ∈ L, 2 ≤ c) :
     ring
   · ring
 
-/-- The first coordinate of the solution `v` of `A v = -e₁` on a string is `[[L]]⁻¹`; for the
-empty string both sides are `0`. -/
+/-- The first coordinate of the solution $`v` of $`A v = -e_1` on a string is $`[[L]]^{-1}`; for the
+empty string both sides are $`0`. -/
 theorem sum_ite_hjSeq_eq_inv_hjEval (L : List ℕ) :
     (∑ j : Fin L.length, if (j : ℕ) = 0 then hjSeq L (1 : ℚ) (hjEval L)⁻¹ (j + 1) else 0) =
       (hjEval L)⁻¹ := by
@@ -224,7 +229,7 @@ theorem sum_ite_hjSeq_eq_inv_hjEval (L : List ℕ) :
       absurd (Fin.ext h) hj) (by simp)]
     simp
 
-/-- Pairing with the solution `v` of `A v = -e₁` on a string reads off minus the first
+/-- Pairing with the solution $`v` of $`A v = -e_1` on a string reads off minus the first
 coordinate. -/
 theorem dotProduct_stringPlumbing_mulVec_hjSeq {L : List ℕ} (hL : ∀ c ∈ L, 2 ≤ c)
     (z : Fin L.length → ℚ) :
@@ -235,10 +240,11 @@ theorem dotProduct_stringPlumbing_mulVec_hjSeq {L : List ℕ} (hL : ∀ c ∈ L,
   refine Finset.sum_congr rfl fun j _ => ?_
   split_ifs <;> ring
 
-/-- **The completed square on a string.** For a digit list `L` with every digit at least `2`, a
-rational vector `y` on the string and `t : ℚ`, `yᵀ A y ≤ -2 t y₁ + t² [[L]]⁻¹`, where `y₁` is the
-first coordinate of `y` (and `0` for the empty string). Equality holds at `y = t v` for the
-solution `v` of `A v = -e₁` (`TauCeti.stringPlumbing_mulVec_hjSeq`). -/
+/-- *The completed square on a string.* For a digit list {lean}`L` with every digit at least $`2`, a
+rational vector {lean}`y` on the string and $`t : \mathbb{Q}`,
+$`y^T A y \le -2 t y_1 + t^2 [[L]]^{-1}`, where $`y_1` is the first coordinate of {lean}`y` (and
+$`0` for the empty string). Equality holds at $`y = t v` for the solution $`v` of $`A v = -e_1`
+({name}`TauCeti.stringPlumbing_mulVec_hjSeq`). -/
 theorem dotProduct_mulVec_stringPlumbing_le {L : List ℕ} (hL : ∀ c ∈ L, 2 ≤ c)
     (y : Fin L.length → ℚ) (t : ℚ) :
     y ⬝ᵥ ((stringPlumbing L).intersectionMatrix.map (Int.cast : ℤ → ℚ) *ᵥ y) ≤

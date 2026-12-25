@@ -10,45 +10,51 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Splitting
 public import Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import TauCeti.MeasureTheory.Function.EssSup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential bounds for multipliers from test bounds
 
-Let `m ≤ m₀` be σ-algebras on `Ω` and let `w : Ω → Y` be strongly measurable for the coarser
-σ-algebra `m`. This file bounds `‖w‖` almost everywhere by testing the multiplication `d ↦ d • w`
-against real functions `d`. These are the coefficient bounds of a predictable martingale transform
-obtained by testing the transform on a process with a single difference, or on a process that is
-constant in time.
+Let $`m \le m_0` be σ-algebras on $`\Omega` and let $`w : \Omega \to Y` be strongly measurable for
+the coarser σ-algebra $`m`. This file bounds $`\|w\|` almost everywhere by testing the
+multiplication $`d \mapsto d \cdot w` against real functions $`d`. These are the coefficient bounds
+of a predictable martingale transform obtained by testing the transform on a process with a single
+difference, or on a process that is constant in time.
 
-*Tests on indicators.* If `‖1_A w‖_{p, ∞} ≤ K μ(A) ^ (1 / p)` for every `m`-measurable `A` of
-finite measure, with `0 < p < ∞`, then `‖w‖ ≤ K` almost everywhere on the σ-finite part of `μ` on
-`m`, the set `(μ.trim hm).sigmaFiniteSet`
-(`TauCeti.MeasureTheory.ae_restrict_sigmaFiniteSet_eNorm_le_of_eLorentzNorm_indicator_le`). When
-`μ.trim hm` is s-finite, every `m`-measurable subset of its complement has measure `0` or `∞`
-(`MeasureTheory.measure_eq_zero_or_top_of_subset_compl_sigmaFiniteSet`), so these tests say
-nothing there.
+_Tests on indicators._ If $`\|1_A w\|_{p, \infty} \le K \mu(A)^{1 / p}` for every $`m`-measurable
+$`A` of finite measure, with $`0 < p < \infty`, then $`\|w\| \le K` almost everywhere on the
+σ-finite part of $`\mu` on $`m`, the set {name}`MeasureTheory.Measure.sigmaFiniteSet` of the
+trimmed measure
+({forward}`TauCeti.MeasureTheory.ae_restrict_sigmaFiniteSet_eNorm_le_of_eLorentzNorm_indicator_le`).
+When the trimmed measure {name}`MeasureTheory.Measure.trim` of $`\mu` to $`m` (along
+$`hm : m \le m_0`) is s-finite, every $`m`-measurable subset of its complement has measure $`0` or
+$`\infty` ({name}`MeasureTheory.measure_eq_zero_or_top_of_subset_compl_sigmaFiniteSet`), so these
+tests say nothing there.
 
-*Tests on mean-zero functions.* Let `m ≤ m' ≤ m₀` with `μ` σ-finite on `m`, and test against the
-`m'`-measurable functions `d` with `|d| ≤ 1` and `E[d | m] = 0`, the differences of a martingale
-passing from `m` to `m'`. Such a test says nothing about `w` on the part of `Ω` where `m'` adds no
-sets to `m` modulo null sets, because every such `d` vanishes there
-(`TauCeti.IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting`). Let `N` be an `m`-measurable set
-containing every `m`-measurable nonsplitting set up to a null set, for instance the essential union
-of `TauCeti.exists_isNonsplitting_maximal`. Off `N` the test controls `w` pointwise:
+_Tests on mean-zero functions._ Let $`m \le m' \le m_0` with $`\mu` σ-finite on $`m`, and test
+against the $`m'`-measurable functions $`d` with $`|d| \le 1` and $`E[d \mid m] = 0`, the
+differences of a martingale passing from $`m` to $`m'`. Such a test says nothing about $`w` on the
+part of $`\Omega` where $`m'` adds no sets to $`m` modulo null sets, because every such $`d`
+vanishes there ({name}`TauCeti.IsRelativeCondExp.ae_eq_restrict_of_isNonsplitting`). Let $`N` be an
+$`m`-measurable set containing every $`m`-measurable nonsplitting set up to a null set, for instance
+the essential union of {name}`TauCeti.exists_isNonsplitting_maximal`. Off $`N` the test controls
+$`w` pointwise:
 
-* `TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_of_eLpNorm_smul_le`: if
-  `‖d • w‖_p ≤ K ‖d‖_p` for every such `d`, with `p ≠ 0` (possibly `p = ∞`), then `‖w‖ ≤ K`
-  almost everywhere off `N`.
-* `TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_two_rpow_mul_of_eLorentzNorm_smul_le`: if
-  `‖d • w‖_{p, ∞} ≤ K ‖d‖_p` for every such `d`, with `0 < p < ∞`, then `‖w‖ ≤ 2 ^ (1 / p) K`
-  almost everywhere off `N`.
+* {forward}`TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_of_eLpNorm_smul_le`: if
+  $`\|d \cdot w\|_p \le K \|d\|_p` for every such $`d`, with $`p \ne 0` (possibly $`p = \infty`),
+  then $`\|w\| \le K` almost everywhere off $`N`.
+* {forward}`TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_two_rpow_mul_of_eLorentzNorm_smul_le`:
+  if $`\|d \cdot w\|_{p, \infty} \le K \|d\|_p` for every such $`d`, with $`0 < p < \infty`, then
+  $`\|w\| \le 2^{1 / p} K` almost everywhere off $`N`.
 
-In both cases, if `‖w‖` exceeds some `c` on a set of positive measure outside `N`, that set is
-split by `m'`, and `TauCeti.MeasureTheory.exists_difference_on_split` supplies a nonzero mean-zero
-`d` supported where `‖w‖ > c`. Then `c ‖d‖ ≤ ‖d • w‖` pointwise, which together with the test
-bound gives `c ≤ K`. In the weak-type case `d` takes two nearly constant absolute values, so
-`‖d‖_p ≤ 2 ^ (1 / p) r ‖d‖_{p, ∞}` for a prescribed `r > 1`, and letting `r` tend to `1` gives
-the factor `2 ^ (1 / p)`.
+In both cases, if $`\|w\|` exceeds some $`c` on a set of positive measure outside $`N`, that set is
+split by $`m'`, and {name}`TauCeti.MeasureTheory.exists_difference_on_split` supplies a nonzero
+mean-zero $`d` supported where $`\|w\| > c`. Then $`c \|d\| \le \|d \cdot w\|` pointwise, which
+together with the test bound gives $`c \le K`. In the weak-type case $`d` takes two nearly constant
+absolute values, so $`\|d\|_p \le 2^{1 / p} r \|d\|_{p, \infty}` for a prescribed $`r > 1`, and
+letting $`r` tend to $`1` gives the factor $`2^{1 / p}`.
 
 ## References
 
@@ -67,10 +73,11 @@ namespace MeasureTheory
 
 variable {Ω Y : Type*} {m m' m₀ : MeasurableSpace Ω} {μ : Measure Ω} [NormedAddCommGroup Y]
 
-/-- **Tests on indicators bound a multiplier on the σ-finite part.** Let `m ≤ m₀`, and let `w` be
-strongly `m`-measurable. If `‖1_A w‖_{p, ∞} ≤ K μ(A) ^ (1 / p)` for
-every `m`-measurable set `A` of finite measure, where `0 < p < ∞`, then `‖w‖ ≤ K` almost
-everywhere on the σ-finite part `(μ.trim hm).sigmaFiniteSet` of `μ` on `m`. -/
+/-- *Tests on indicators bound a multiplier on the σ-finite part.* Let $`m \le m_0`, and let
+{lean}`w` be strongly {lean}`m`-measurable. If $`\|1_A w\|_{p, \infty} \le K \mu(A)^{1 / p}` for
+every {lean}`m`-measurable set $`A` of finite measure, where $`0 < p < \infty`, then $`\|w\| \le K`
+almost everywhere on the σ-finite part {lean}`(μ.trim hm).sigmaFiniteSet` of {lean}`μ` on {lean}`m`.
+-/
 theorem ae_restrict_sigmaFiniteSet_eNorm_le_of_eLorentzNorm_indicator_le (hm : m ≤ m₀)
     {w : Ω → Y} (hw : StronglyMeasurable[m] w) {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hptop : p ≠ ∞) {K : ℝ≥0∞}
@@ -112,10 +119,11 @@ theorem ae_restrict_sigmaFiniteSet_eNorm_le_of_eLorentzNorm_indicator_le (hm : m
 
 variable [NormedSpace ℝ Y]
 
-/-- A test function supported where `‖w‖ > c`, off a set `N` containing every nonsplitting set:
-if `‖w‖ > c` on a set of positive measure outside `N`, then for every `r > 1` there is a nonzero
-`m'`-measurable `d` with `|d| ≤ 1` and `E[d | m] = 0`, lying in every `Lᵖ`, with
-`‖c • d‖ ≤ ‖d • w‖` pointwise and `‖d‖_p ≤ 2 ^ (1 / p) r ‖d‖_{p, ∞}` for `0 < p < ∞`. -/
+/-- A test function supported where $`\|w\| > c`, off a set {lean}`N` containing every nonsplitting
+set: if $`\|w\| > c` on a set of positive measure outside {lean}`N`, then for every $`r > 1` there
+is a nonzero {lean}`m'`-measurable $`d` with $`|d| \le 1` and $`E[d \mid m] = 0`, lying in every
+$`L^p`, with $`\|c \cdot d\| \le \|d \cdot w\|` pointwise and
+$`\|d\|_p \le 2^{1 / p} r \|d\|_{p, \infty}` for $`0 < p < \infty`. -/
 private theorem exists_test_of_measure_ne_zero (hmm' : m ≤ m') (hm' : m' ≤ m₀)
     [SigmaFinite (μ.trim (hmm'.trans hm'))] {N : Set Ω} (hNm : MeasurableSet[m] N)
     (hN : ∀ F, MeasurableSet[m] F → IsNonsplitting m m' μ F → μ (F \ N) = 0) {w : Ω → Y}
@@ -145,11 +153,12 @@ private theorem exists_test_of_measure_ne_zero (hmm' : m ≤ m') (hm' : m' ≤ m
       exact (hAF hω).1.le
     · simp [hdA ω hω]
 
-/-- **Strong tests bound a multiplier off the nonsplitting part.** Let `m ≤ m' ≤ m₀` with `μ`
-σ-finite on `m`, let `N` be an `m`-measurable set containing every `m`-measurable nonsplitting set
-up to a null set, and let `w` be strongly `m`-measurable. If `‖d • w‖_p ≤ K ‖d‖_p` for every
-`m'`-measurable `d` with `|d| ≤ 1`, `d` integrable and `E[d | m] = 0`, where `p ≠ 0`, then
-`‖w‖ ≤ K` almost everywhere off `N`. -/
+/-- *Strong tests bound a multiplier off the nonsplitting part.* Let $`m \le m' \le m_0` with
+{lean}`μ` σ-finite on {lean}`m`, let {lean}`N` be an {lean}`m`-measurable set containing every
+{lean}`m`-measurable nonsplitting set up to a null set, and let {lean}`w` be strongly
+{lean}`m`-measurable. If $`\|d \cdot w\|_p \le K \|d\|_p` for every {lean}`m'`-measurable $`d` with
+$`|d| \le 1`, $`d` integrable and $`E[d \mid m] = 0`, where $`p \ne 0`, then $`\|w\| \le K` almost
+everywhere off {lean}`N`. -/
 theorem ae_restrict_compl_eNorm_le_of_eLpNorm_smul_le (hmm' : m ≤ m') (hm' : m' ≤ m₀)
     [SigmaFinite (μ.trim (hmm'.trans hm'))] {N : Set Ω} (hNm : MeasurableSet[m] N)
     (hN : ∀ F, MeasurableSet[m] F → IsNonsplitting m m' μ F → μ (F \ N) = 0) {w : Ω → Y}
@@ -172,11 +181,12 @@ theorem ae_restrict_compl_eNorm_le_of_eLpNorm_smul_le (hmm' : m ≤ m') (hm' : m
   exact (ENNReal.mul_le_mul_iff_left (by rwa [Ne, eLpNorm_eq_zero_iff hp])
     (hdp p).eLpNorm_ne_top).1 hle
 
-/-- **Weak-type tests bound a multiplier off the nonsplitting part.** Let `m ≤ m' ≤ m₀` with `μ`
-σ-finite on `m`, let `N` be an `m`-measurable set containing every `m`-measurable nonsplitting set
-up to a null set, and let `w` be strongly `m`-measurable. If `‖d • w‖_{p, ∞} ≤ K ‖d‖_p` for every
-`m'`-measurable `d` with `|d| ≤ 1`, `d` integrable and `E[d | m] = 0`, where `0 < p < ∞`, then
-`‖w‖ ≤ 2 ^ (1 / p) K` almost everywhere off `N`. -/
+/-- *Weak-type tests bound a multiplier off the nonsplitting part.* Let $`m \le m' \le m_0` with
+{lean}`μ` σ-finite on {lean}`m`, let {lean}`N` be an {lean}`m`-measurable set containing every
+{lean}`m`-measurable nonsplitting set up to a null set, and let {lean}`w` be strongly
+{lean}`m`-measurable. If $`\|d \cdot w\|_{p, \infty} \le K \|d\|_p` for every {lean}`m'`-measurable
+$`d` with $`|d| \le 1`, $`d` integrable and $`E[d \mid m] = 0`, where $`0 < p < \infty`, then
+$`\|w\| \le 2^{1 / p} K` almost everywhere off {lean}`N`. -/
 theorem ae_restrict_compl_eNorm_le_two_rpow_mul_of_eLorentzNorm_smul_le (hmm' : m ≤ m')
     (hm' : m' ≤ m₀) [SigmaFinite (μ.trim (hmm'.trans hm'))] {N : Set Ω}
     (hNm : MeasurableSet[m] N)

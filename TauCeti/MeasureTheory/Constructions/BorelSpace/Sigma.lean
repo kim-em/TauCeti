@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import TauCeti.MeasureTheory.MeasurableSpace.Sigma
 import Mathlib.Data.Set.Sigma
 
+set_option doc.verso true
+
 /-!
 # Borel σ-algebra of a countable dependent sum
 

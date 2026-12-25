@@ -8,55 +8,59 @@ module
 public import TauCeti.LowDimTopology.Plumbing.Cube.Sublevel
 public import TauCeti.LowDimTopology.Plumbing.OneVertex
 public import TauCeti.LowDimTopology.Plumbing.Signed.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral lattice complex of a plumbing graph with genus decorations
 
-A plumbing graph may carry a genus `g_v ≥ 0` at each vertex, the genus of the surface plumbed
-there. Némethi's lattice cohomology of such a graph keeps the vertex weights `χ_k` but corrects the
-weight of every edge of the lattice by a term depending on the genus of its direction
-(Némethi, arXiv:0709.0841, §3.2.1). This file constructs the corresponding integral chain model:
-the free `ℤ[U]`-module (more generally `R[U]`-module) on the cubes of the lattice `V → ℤ`, with the
-oriented cubical boundary weighted by the genus-corrected cube weight.
+A plumbing graph may carry a genus $`g_v \ge 0` at each vertex, the genus of the surface plumbed
+there. Némethi's lattice cohomology of such a graph keeps the vertex weights $`\chi_k` but corrects
+the weight of every edge of the lattice by a term depending on the genus of its direction (Némethi,
+arXiv:0709.0841, §3.2.1). This file constructs the corresponding integral chain model: the free
+$`\mathbb{Z}[U]`-module (more generally $`R[U]`-module) on the cubes of the lattice
+$`V \to \mathbb{Z}`, with the oriented cubical boundary weighted by the genus-corrected cube weight.
 
-**The genus correction.** Némethi's `M^g(n)` is the largest dimension of `H¹(C, L)` for a compact
-Riemann surface `C` of genus `g` and a holomorphic line bundle `L` on `C` with
-`χ(L) = n ≥ 0`. By Riemann–Roch and Serre duality, `h¹(L) = h⁰(K_C - L)`, where `K_C - L` has
-degree `g - 1 - n`; this vanishes when `n ≥ g`, and otherwise Clifford's theorem bounds it by
-`⌊(g - 1 - n) / 2⌋ + 1`. The bound is attained: in degree `0` by the trivial bundle, and for
-`g ≥ 2` on a hyperelliptic curve by a multiple of the hyperelliptic pencil, plus a point in odd
-degree. So
-`M^g(n) = ⌊(g - 1 - n) / 2⌋ + 1` for `n < g` and `M^g(n) = 0` for `n ≥ g`. This closed form is the
-definition `TauCeti.genusCorrection` used here; its identification with the maximum of `h¹`
-is algebraic geometry of curves that is not formalized. It gives the values that Némethi records:
-`M⁰ = 0`, `M¹(0) = 1` and `M¹(n) = 0` for `n ≥ 1` (§3.2.2), and `M^g(n) ≤ g`.
+*The genus correction.* Némethi's $`M^g(n)` is the largest dimension of $`H^1(C, L)` for a compact
+Riemann surface $`C` of genus $`g` and a holomorphic line bundle $`L` on $`C` with
+$`\chi(L) = n \ge 0`. By Riemann–Roch and Serre duality, $`h^1(L) = h^0(K_C - L)`, where $`K_C - L`
+has degree $`g - 1 - n`; this vanishes when $`n \ge g`, and otherwise Clifford's theorem bounds it
+by $`\lfloor(g - 1 - n) / 2\rfloor + 1`. The bound is attained: in degree $`0` by the trivial
+bundle, and for $`g \ge 2` on a hyperelliptic curve by a multiple of the hyperelliptic pencil, plus
+a point in odd degree. So $`M^g(n) = \lfloor(g - 1 - n) / 2\rfloor + 1` for $`n < g` and
+$`M^g(n) = 0` for $`n \ge g`. This closed form is the definition {forward}`TauCeti.genusCorrection`
+used here; its identification with the maximum of $`h^1` is algebraic geometry of curves that is not
+formalized. It gives the values that Némethi records: $`M^0 = 0`, $`M^1(0) = 1` and $`M^1(n) = 0`
+for $`n \ge 1` (§3.2.2), and $`M^g(n) \le g`.
 
-**The weights.** For a characteristic covector `k` with weight function `χ = χ_k`, a lattice point
-`l` keeps the weight `χ(l)`; the edge from `l` to `l + E_v` has the weight
-(`TauCeti.PlumbingGraph.genusEdgeWeight`)
+*The weights.* For a characteristic covector $`k` with weight function $`\chi = \chi_k`, a lattice
+point $`l` keeps the weight $`\chi(l)`; the edge from $`l` to $`l + E_v` has the weight
+({forward}`TauCeti.PlumbingGraph.genusEdgeWeight`)
 
-`max (χ(l), χ(l + E_v)) + M^(g_v)(|χ(l + E_v) - χ(l)|)`,
+$`\max (\chi(l), \chi(l + E_v)) + M^{g_v}(|\chi(l + E_v) - \chi(l)|)`,
 
 and a cube of positive dimension has the largest weight of its edges
-(`TauCeti.PlumbingGraph.genusCubeWeight`). The genus correction is a fixed function of the genus
-and of the jump of `χ` along the edge, not a free choice. In genus zero it vanishes, the weight of
-an edge is the larger weight of its endpoints, and the weight of a cube is the largest weight of
-its vertices: the characteristic cube weight
-(`TauCeti.PlumbingGraph.genusCubeWeight_zero`). In general the corrected cube weight is at least
-the characteristic one, and it can be larger: on a genus-one `(-1)`-vertex with `k(E) = 1` the
-two endpoints of the edge `[0, E]` have weight `0`, while the edge has weight `0 + M¹(0) = 1`.
+({forward}`TauCeti.PlumbingGraph.genusCubeWeight`). The genus correction is a fixed function of the
+genus and of the jump of $`\chi` along the edge, not a free choice. In genus zero it vanishes, the
+weight of an edge is the larger weight of its endpoints, and the weight of a cube is the largest
+weight of its vertices: the characteristic cube weight
+({forward}`TauCeti.PlumbingGraph.genusCubeWeight_zero`). In general the corrected cube weight is at
+least the characteristic one, and it can be larger: on a genus-one $`(-1)`-vertex with $`k(E) = 1`
+the two endpoints of the edge $`[0, E]` have weight $`0`, while the edge has weight
+$`0 + M^1(0) = 1`.
 
-**The complex.** The genus-corrected weight is face monotone
-(`TauCeti.PlumbingGraph.isFaceMonotone_genusCubeWeight`): the edges of a face are edges of the
-cube, and a vertex of an edge weighs at most the edge since `M^g ≥ 0`. So its oriented weighted
-cubical boundary (`TauCeti.PlumbingCube.signedWeightedBoundary`) has natural-number exponents and
-squares to zero over every commutative ring
-(`TauCeti.PlumbingGraph.genusLatticeDifferential_comp_self`). On genus-zero graphs it is the
-oriented lattice differential `TauCeti.PlumbingGraph.signedLatticeDifferential`
-(`TauCeti.PlumbingGraph.genusLatticeDifferential_zero`). Its sign `(-1) ^ i` counts the position `i`
-of a direction from one; the convention `(-1) ^ (i - 1)` is the negated boundary, and the two
-complexes are isomorphic through the dimension sign `(-1) ^ q` on cubes of dimension `q`
-(`TauCeti.PlumbingCube.signedWeightedBoundary_comp_dimensionSign`).
+*The complex.* The genus-corrected weight is face monotone
+({forward}`TauCeti.PlumbingGraph.isFaceMonotone_genusCubeWeight`): the edges of a face are edges of
+the cube, and a vertex of an edge weighs at most the edge since $`M^g \ge 0`. So its oriented
+weighted cubical boundary ({name}`TauCeti.PlumbingCube.signedWeightedBoundary`) has natural-number
+exponents and squares to zero over every commutative ring
+({forward}`TauCeti.PlumbingGraph.genusLatticeDifferential_comp_self`). On genus-zero graphs it is
+the oriented lattice differential {name}`TauCeti.PlumbingGraph.signedLatticeDifferential`
+({forward}`TauCeti.PlumbingGraph.genusLatticeDifferential_zero`). Its sign $`(-1)^i` counts the
+position $`i` of a direction from one; the convention $`(-1)^{i - 1}` is the negated boundary, and
+the two complexes are isomorphic through the dimension sign $`(-1)^q` on cubes of dimension $`q`
+({name}`TauCeti.PlumbingCube.signedWeightedBoundary_comp_dimensionSign`).
 
 No hypothesis on the graph is made: it may have cycles, and its intersection form need not be
 definite. Invariance of the homology under blow-ups is a property of Némethi's negative-definite
@@ -64,33 +68,35 @@ domain and is not claimed here.
 
 ## Main definitions
 
-* `TauCeti.genusCorrection`: Némethi's genus correction `M^g(n)`.
-* `TauCeti.PlumbingGraph.genusEdgeWeight`: the genus-corrected weight of a lattice edge.
-* `TauCeti.PlumbingGraph.genusCubeWeight`: the genus-corrected weight of a lattice cube.
-* `TauCeti.PlumbingGraph.genusLatticeDifferential`: the oriented lattice differential over `R[U]`
-  with the genus-corrected weights.
+* {forward}`TauCeti.genusCorrection`: Némethi's genus correction $`M^g(n)`.
+* {forward}`TauCeti.PlumbingGraph.genusEdgeWeight`: the genus-corrected weight of a lattice edge.
+* {forward}`TauCeti.PlumbingGraph.genusCubeWeight`: the genus-corrected weight of a lattice cube.
+* {forward}`TauCeti.PlumbingGraph.genusLatticeDifferential`: the oriented lattice differential over
+  $`R[U]` with the genus-corrected weights.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.genusCubeWeight_le_iff`: the cube weight is the largest of the weight of
-  its base point and of the weights of its edges.
-* `TauCeti.PlumbingGraph.isFaceMonotone_genusCubeWeight`: faces weigh at most the cube.
-* `TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_genusCubeWeight_le`: on a
+* {forward}`TauCeti.PlumbingGraph.genusCubeWeight_le_iff`: the cube weight is the largest of the
+  weight of its base point and of the weights of its edges.
+* {forward}`TauCeti.PlumbingGraph.isFaceMonotone_genusCubeWeight`: faces weigh at most the cube.
+* {forward}`TauCeti.PlumbingGraph.IsNegativeDefinite.finite_setOfPred_genusCubeWeight_le`: on a
   negative-definite plumbing the sublevel sets of the genus-corrected weights are finite.
-* `TauCeti.PlumbingGraph.genusLatticeDifferential_comp_self`: the differential squares to zero.
-* `TauCeti.PlumbingGraph.genusLatticeDifferential_mapRange`: naturality in the coefficient ring.
-* `TauCeti.PlumbingGraph.genusCubeWeight_zero` and
-  `TauCeti.PlumbingGraph.genusLatticeDifferential_zero`: in genus zero the weights and the
+* {forward}`TauCeti.PlumbingGraph.genusLatticeDifferential_comp_self`: the differential squares to
+  zero.
+* {forward}`TauCeti.PlumbingGraph.genusLatticeDifferential_mapRange`: naturality in the coefficient
+  ring.
+* {forward}`TauCeti.PlumbingGraph.genusCubeWeight_zero` and
+  {forward}`TauCeti.PlumbingGraph.genusLatticeDifferential_zero`: in genus zero the weights and the
   differential are the characteristic ones.
-* `TauCeti.genusLatticeDifferential_oneVertexPlumbing_neg_one`: on a `(-1)`-vertex of genus `g`
-  with `k(E) = 1`, both faces of the edge `[0, E]` carry `U ^ M^g(0)`.
-* `TauCeti.genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_one`: on a genus-one
-  `(-1)`-vertex with `k(E) = 1`, both faces of the edge `[0, E]` carry `U`.
+* {forward}`TauCeti.genusLatticeDifferential_oneVertexPlumbing_neg_one`: on a $`(-1)`-vertex of
+  genus $`g` with $`k(E) = 1`, both faces of the edge $`[0, E]` carry $`U^{M^g}(0)`.
+* {forward}`TauCeti.genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_one`: on a genus-one
+  $`(-1)`-vertex with $`k(E) = 1`, both faces of the edge $`[0, E]` carry $`U`.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*, Publ. RIMS **44** (2008),
-  [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3.2.1 (the genus correction `M^g` and the
+* A. Némethi, _Lattice cohomology of normal surface singularities_, Publ. RIMS *44* (2008),
+  [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3.2.1 (the genus correction $`M^g` and the
   weights) and §3.2.2 (its values in genus zero and one).
 -/
 
@@ -100,10 +106,11 @@ open Polynomial
 
 namespace TauCeti
 
-/-- Némethi's genus correction `M^g(n)`: the largest dimension of `H¹(C, L)` for a line bundle `L`
-with holomorphic Euler characteristic `n` on a compact Riemann surface `C` of genus `g`. It is
-defined here by its closed form `⌊(g - 1 - n) / 2⌋ + 1` for `n < g` and `0` for `n ≥ g`, which
-follows from Riemann–Roch and Clifford's theorem (see the module docstring). -/
+/-- Némethi's genus correction $`M^g(n)`: the largest dimension of $`H^1(C, L)` for a line bundle
+$`L` with holomorphic Euler characteristic {lean}`n` on a compact Riemann surface {name}`C` of genus
+{lean}`g`. It is defined here by its closed form $`\lfloor(g - 1 - n) / 2\rfloor + 1` for $`n < g`
+and $`0` for $`n \ge g`, which follows from Riemann–Roch and Clifford's theorem (see the module
+docstring). -/
 def genusCorrection (g n : ℕ) : ℕ :=
   if n < g then (g - 1 - n) / 2 + 1 else 0
 
@@ -112,8 +119,8 @@ theorem genusCorrection_of_lt {g n : ℕ} (h : n < g) :
     genusCorrection g n = (g - 1 - n) / 2 + 1 := by
   simp [genusCorrection, h]
 
-/-- The genus correction vanishes from the genus on: a line bundle `L` with `χ(L) ≥ g` has
-`h¹(L) = 0`. -/
+/-- The genus correction vanishes from the genus on: a line bundle $`L` with $`\chi(L) \ge g` has
+$`h^1(L) = 0`. -/
 theorem genusCorrection_eq_zero_of_le {g n : ℕ} (h : g ≤ n) : genusCorrection g n = 0 := by
   simp [genusCorrection, Nat.not_lt.mpr h]
 
@@ -122,8 +129,8 @@ theorem genusCorrection_eq_zero_of_le {g n : ℕ} (h : g ≤ n) : genusCorrectio
 theorem genusCorrection_zero_left (n : ℕ) : genusCorrection 0 n = 0 :=
   genusCorrection_eq_zero_of_le (Nat.zero_le n)
 
-/-- In genus one the correction is `1` for a jump `0`: the trivial bundle on an elliptic curve
-has `h¹ = 1`. -/
+/-- In genus one the correction is $`1` for a jump $`0`: the trivial bundle on an elliptic curve
+has $`h^1 = 1`. -/
 @[simp]
 theorem genusCorrection_one_zero : genusCorrection 1 0 = 1 :=
   genusCorrection_of_lt Nat.one_pos
@@ -138,9 +145,9 @@ namespace PlumbingGraph
 variable {V : Type*} [LinearOrder V] [Fintype V] (P : PlumbingGraph V)
   (k : P.characteristicVectors) (g : V → ℕ)
 
-/-- The genus-corrected weight of the lattice edge from `x` to `x + E_v`: the larger weight of its
-endpoints, plus the genus correction `M^(g_v)` of the jump of the characteristic weight along the
-edge. -/
+/-- The genus-corrected weight of the lattice edge from {lean}`x` to $`x + E_v`: the larger weight
+of its endpoints, plus the genus correction $`M^{g_v}` of the jump of the characteristic weight
+along the edge. -/
 noncomputable def genusEdgeWeight (x : V → ℤ) (v : V) : ℤ :=
   max (P.characteristicWeight k x) (P.characteristicWeight k (x + Pi.single v 1)) +
     genusCorrection (g v)
@@ -169,8 +176,8 @@ theorem characteristicWeight_add_single_le_genusEdgeWeight (x : V → ℤ) (v : 
   omega
 
 /-- The weights from which the genus-corrected weight of a cube is the largest: the weight of its
-base point and the weights of its edges, the edge in direction `v` from the vertex indexed by `T`
-for every `T ⊆ S \ {v}`. -/
+base point and the weights of its edges, the edge in direction $`v` from the vertex indexed by $`T`
+for every $`T \subseteq S \setminus \{v\}`. -/
 private noncomputable def genusCubeWeightValues (C : PlumbingCube V) : Finset ℤ :=
   insert (P.characteristicWeight k C.base)
     (C.directions.biUnion fun v =>
@@ -182,8 +189,8 @@ otherwise the largest weight of its edges. -/
 noncomputable def genusCubeWeight (C : PlumbingCube V) : ℤ :=
   (genusCubeWeightValues P k g C).max' (Finset.insert_nonempty _ _)
 
-/-- The genus-corrected cube weight is at most `t` exactly when the base point and all edges
-of the cube weigh at most `t`. -/
+/-- The genus-corrected cube weight is at most {lean}`t` exactly when the base point and all edges
+of the cube weigh at most {lean}`t`. -/
 theorem genusCubeWeight_le_iff {C : PlumbingCube V} {t : ℤ} :
     P.genusCubeWeight k g C ≤ t ↔ P.characteristicWeight k C.base ≤ t ∧
       ∀ v ∈ C.directions, ∀ T ⊆ C.directions.erase v,
@@ -284,9 +291,10 @@ theorem plumbingCube_characteristicWeight_le_genusCubeWeight (C : PlumbingCube V
   obtain ⟨T, hT, rfl⟩ := (mem_cubeVertices _ _ _).1 hy
   exact P.characteristicWeight_cubeVertex_le_genusCubeWeight k g hT
 
-/-- **Némethi's finiteness condition** for the genus-corrected weights: on a negative-definite
-plumbing only finitely many cubes weigh at most `n`, since the genus-corrected weight of a cube is
-at least its characteristic weight. So every sublevel set `S_n` is a finite cube complex. -/
+/-- *Némethi's finiteness condition* for the genus-corrected weights: on a negative-definite
+plumbing only finitely many cubes weigh at most {lean}`n`, since the genus-corrected weight of a
+cube is at least its characteristic weight. So every sublevel set $`S_n` is a finite cube complex.
+-/
 theorem IsNegativeDefinite.finite_setOfPred_genusCubeWeight_le (h : P.IsNegativeDefinite) (n : ℤ) :
     {C : PlumbingCube V | P.genusCubeWeight k g C ≤ n}.Finite :=
   (P.finite_characteristicCubeWeightSublevel h k n).subset fun C hC =>
@@ -313,8 +321,8 @@ theorem genusCubeWeight_zero :
 
 variable (R : Type*) [CommRing R]
 
-/-- The oriented lattice differential over `R[U]` of a plumbing graph with genus decorations `g`:
-the oriented cubical boundary weighted by the genus-corrected cube weight. -/
+/-- The oriented lattice differential over $`R[U]` of a plumbing graph with genus decorations
+{lean}`g`: the oriented cubical boundary weighted by the genus-corrected cube weight. -/
 noncomputable def genusLatticeDifferential :
     (PlumbingCube V →₀ R[X]) →ₗ[R[X]] PlumbingCube V →₀ R[X] :=
   PlumbingCube.signedWeightedBoundary R (P.genusCubeWeight k g)
@@ -348,8 +356,8 @@ theorem genusLatticeDifferential_zero :
 
 variable {R} {S : Type*} [CommRing S] (f : R →+* S) in
 /-- Applying a ring homomorphism to all coefficients intertwines the genus-corrected lattice
-differentials over the two coefficient rings. In particular the complex over `ℤ[U]` reduces
-modulo two to the complex over `𝔽₂[U]`. -/
+differentials over the two coefficient rings. In particular the complex over $`\mathbb{Z}[U]`
+reduces modulo two to the complex over $`\mathbb{F}_2[U]`. -/
 @[simp]
 theorem genusLatticeDifferential_mapRange (c : PlumbingCube V →₀ R[X]) :
     P.genusLatticeDifferential k g S
@@ -362,10 +370,10 @@ end PlumbingGraph
 
 /-! ### A genus-one vertex -/
 
-/-- On a `(-1)`-vertex of any genus `g` with `k(E) = 1`, both endpoints of the edge `[0, E]` have
-weight `0` and the jump of the weight along it is `0`, so the edge has the weight `M^g(0)` and its
-boundary is `-(U ^ M^g(0) · [0] - U ^ M^g(0) · [E])`, with the sign `(-1) ^ 1` of the only
-direction. -/
+/-- On a $`(-1)`-vertex of any genus {lean}`g` with $`k(E) = 1`, both endpoints of the edge
+$`[0, E]` have weight $`0` and the jump of the weight along it is $`0`, so the edge has the weight
+$`M^g(0)` and its boundary is $`-(U^{M^g}(0) \cdot [0] - U^{M^g}(0) \cdot [E])`, with the sign
+$`(-1)^1` of the only direction. -/
 theorem genusLatticeDifferential_oneVertexPlumbing_neg_one (g : Fin 1 → ℕ) (R : Type*)
     [CommRing R] :
     (oneVertexPlumbing (-1)).genusLatticeDifferential
@@ -382,11 +390,11 @@ theorem genusLatticeDifferential_oneVertexPlumbing_neg_one (g : Fin 1 → ℕ) (
   simp [PlumbingCube.directionIndex_def, PlumbingGraph.genusEdgeWeight_def, h0,
     characteristicWeight_oneVertexPlumbing_neg_one_single]
 
-/-- On a genus-one `(-1)`-vertex with `k(E) = 1`, the edge `[0, E]` has the weight
-`0 + M¹(0) = 1` while both its endpoints have weight `0`. So both faces of the edge carry `U`:
-its boundary is `-(U · [0] - U · [E])`, with the sign `(-1) ^ 1` of the only direction. The
-spherical rule, which forgets the genus, gives the exponents `0` instead
-(`TauCeti.genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_zero`). -/
+/-- On a genus-one $`(-1)`-vertex with $`k(E) = 1`, the edge $`[0, E]` has the weight
+$`0 + M^1(0) = 1` while both its endpoints have weight $`0`. So both faces of the edge carry $`U`:
+its boundary is $`-(U \cdot [0] - U \cdot [E])`, with the sign $`(-1)^1` of the only direction. The
+spherical rule, which forgets the genus, gives the exponents $`0` instead
+({forward}`TauCeti.genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_zero`). -/
 theorem genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_one (R : Type*) [CommRing R] :
     (oneVertexPlumbing (-1)).genusLatticeDifferential
         ⟨fun _ => 1, isCharacteristicVector_oneVertexPlumbing_neg_one_one⟩ (fun _ => 1) R
@@ -394,8 +402,8 @@ theorem genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_one (R : Type*)
       -(Finsupp.single ⟨0, ∅⟩ X - Finsupp.single ⟨Pi.single 0 1, ∅⟩ X) := by
   simpa using genusLatticeDifferential_oneVertexPlumbing_neg_one (fun _ => 1) R
 
-/-- On the `(-1)`-vertex of genus zero with `k(E) = 1`, the edge `[0, E]` and its endpoints all
-have weight `0`, so its boundary is `-([0] - [E])`, with no power of `U`. -/
+/-- On the $`(-1)`-vertex of genus zero with $`k(E) = 1`, the edge $`[0, E]` and its endpoints all
+have weight $`0`, so its boundary is $`-([0] - [E])`, with no power of $`U`. -/
 theorem genusLatticeDifferential_oneVertexPlumbing_neg_one_genus_zero (R : Type*) [CommRing R] :
     (oneVertexPlumbing (-1)).genusLatticeDifferential
         ⟨fun _ => 1, isCharacteristicVector_oneVertexPlumbing_neg_one_one⟩ 0 R

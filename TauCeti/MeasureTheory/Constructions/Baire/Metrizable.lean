@@ -9,24 +9,28 @@ public import Mathlib.Topology.Metrizable.Basic
 public import TauCeti.MeasureTheory.Constructions.Baire.Basic
 import Mathlib.Topology.GDelta.MetrizableSpace
 import Mathlib.Topology.Separation.PerfectlyNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back Borel sets along maps into pseudometrizable spaces
 
-On a pseudometrizable space `Y`, every closed set is the zero set of a continuous real-valued
-function (`PerfectlyNormalSpace`), so the Baire σ-algebra `TauCeti.baire Y` coincides with the
-Borel σ-algebra `borel Y` (`TauCeti.baire_eq_borel`). Pulling back along any continuous map
-`q : X → Y` from an arbitrary topological space `X` into `Y` therefore maps every Borel set of `Y`
-into `TauCeti.baire X`.
+On a pseudometrizable space $`Y`, every closed set is the zero set of a continuous real-valued
+function ({name}`PerfectlyNormalSpace`), so the Baire σ-algebra {name}`TauCeti.baire` of $`Y`
+coincides with the Borel σ-algebra $`\operatorname{borel}(Y)` ({name}`TauCeti.baire_eq_borel`).
+Pulling back along any continuous map $`q : X \to Y` from an arbitrary topological space $`X` into
+$`Y` therefore maps every Borel set of $`Y` into {name}`TauCeti.baire` of $`X`.
 
 ## Main results
 
-* `Continuous.comap_borel_le_baire`: for a continuous map `q : X → Y` into a pseudometrizable
-  space `Y`, `MeasurableSpace.comap q (borel Y) ≤ TauCeti.baire X`.
+* {forward}`Continuous.comap_borel_le_baire`: for a continuous map $`q : X \to Y` into a
+  pseudometrizable space $`Y`,
+  $`\operatorname{comap}(q, \operatorname{borel}(Y)) \le \operatorname{baire}(X)`.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, Vol. 4, Torres Fremlin (2003), §4A3K.
+* D. H. Fremlin, _Measure Theory_, Vol. 4, Torres Fremlin (2003), §4A3K.
 -/
 
 public section

@@ -9,22 +9,24 @@ public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.InProbability
 import Mathlib.MeasureTheory.Function.AlmostCompactRange
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 
+set_option doc.verso true
+
 /-!
 # Uniform boundedness in probability
 
-The predicate `TauCeti.IsBoundedInProbabilityAlong` with filter `⊤` bounds the tails
-uniformly over the entire family. For a sequence of measurable random vectors on finite
-measure spaces, eventual boundedness in probability already gives this uniform bound.
-Consequently, a sequence converging in measure to a random vector is uniformly bounded in
-probability. A uniform positive finite moment bound gives the same conclusion by Markov's
-inequality, without requiring the measures to be finite.
+The predicate {name}`TauCeti.IsBoundedInProbabilityAlong` with filter {lean}`(⊤ : Filter _)` bounds
+the tails uniformly over the entire family. For a sequence of measurable random vectors on finite
+measure spaces, eventual boundedness in probability already gives this uniform bound. Consequently,
+a sequence converging in measure to a random vector is uniformly bounded in probability. A uniform
+positive finite moment bound gives the same conclusion by Markov's inequality, without requiring the
+measures to be finite.
 
 These criteria apply in particular to partial sums of random series. They impose neither
 independence nor symmetry, and the targets may be incomplete seminormed groups.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.4, pp. 40–43.
 -/
 
@@ -90,7 +92,7 @@ theorem isBoundedInProbabilityAlong_top_iff_atTop {Ω : ℕ → Type*}
       exact (measureReal_mono fun ω hω ↦ hRn.trans_lt hω).trans (hbound n)
 
 /-- An eventual bound on a positive finite moment norm bounds a family in probability.
-Taking the filter to be `⊤` gives uniform boundedness over arbitrary index sets.
+Taking the filter to be {lean}`(⊤ : Filter _)` gives uniform boundedness over arbitrary index sets.
 Neither measurability assumptions nor finiteness of the measures are needed. -/
 theorem isBoundedInProbabilityAlong_of_eLpNorm_le {ι : Type*} {Ω : ι → Type*}
     [∀ i, MeasurableSpace (Ω i)] {μ : ∀ i, Measure (Ω i)} {E : Type*}

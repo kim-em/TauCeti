@@ -14,42 +14,47 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.Order
 import TauCeti.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 import TauCeti.MeasureTheory.Measure.GeometricBands
 import TauCeti.MeasureTheory.Measure.Restrict.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-zero functions on a splitting set
 
-Let `m ≤ m' ≤ m₀` be σ-algebras on `Ω` such that `μ.trim m` is σ-finite, let `F` be measurable for
-`m`, and let `G ⊆ F` be measurable for `m'`. If `G` agrees `μ`-almost everywhere with no
-`m`-measurable set, then the finer σ-algebra `m'` genuinely splits `F`. This file produces a
-quantitative witness of that splitting: a nonzero, `m'`-strongly measurable real function `d`,
-bounded by `1` and vanishing outside an `m`-measurable subset of `F` of finite measure, whose
-conditional expectation `E[d | m]` vanishes. Moreover, for any prescribed `r > 1`, `d` satisfies
-the reverse weak-type inequality `‖d‖_p ≤ 2 ^ (1 / p) r ‖d‖_{p, ∞}` simultaneously for every
-`0 < p < ∞`.
+Let $`m \le m' \le m_0` be σ-algebras on $`\Omega` such that the trimmed measure
+{name}`MeasureTheory.Measure.trim` of μ to m is σ-finite, let $`F` be measurable for $`m`, and let
+$`G \subseteq F` be measurable for $`m'`. If $`G` agrees $`\mu`-almost everywhere with no
+$`m`-measurable set, then the finer σ-algebra $`m'` genuinely splits $`F`. This file produces a
+quantitative witness of that splitting: a nonzero, $`m'`-strongly measurable real function $`d`,
+bounded by $`1` and vanishing outside an $`m`-measurable subset of $`F` of finite measure, whose
+conditional expectation $`E[d \mid m]` vanishes. Moreover, for any prescribed $`r > 1`, $`d`
+satisfies the reverse weak-type inequality $`\|d\|_p \le 2^{1 / p} r \|d\|_{p, \infty}`
+simultaneously for every $`0 < p < \infty`.
 
-Such a `d` is a martingale difference for a filtration passing from `m` to `m'`, localized to `F`.
-In the application to predictable martingale transforms, the coefficient of the transform is first
-set to zero on the part of `F` where `m'` does not split; testing a weak-type estimate for the
-transform against these functions then bounds this effective coefficient on `F` by `2 ^ (1 / p)`
+Such a $`d` is a martingale difference for a filtration passing from $`m` to $`m'`, localized to
+$`F`. In the application to predictable martingale transforms, the coefficient of the transform is
+first set to zero on the part of $`F` where $`m'` does not split; testing a weak-type estimate for
+the transform against these functions then bounds this effective coefficient on $`F` by $`2^{1 / p}`
 times the weak-type constant.
 
-The construction first replaces `G` by `G ∩ S` for an `m`-measurable `S ⊆ F` of finite measure on
-which `G` still agrees almost everywhere with no `m`-measurable set
-(`TauCeti.exists_subset_measure_ne_top_not_eventuallyMeasurableSet_inter`). It then takes
-`h = E[𝟙_G | m]`, which satisfies `0 ≤ h ≤ 1`. The set of `x ∈ S` where `0 < h x < 1` has positive
-measure, since otherwise `G` would agree almost everywhere with `S ∩ {h > 0}`
-(`TauCeti.MeasureTheory.measure_inter_condExp_indicator_preimage_Ioo_ne_zero`). It contains an
-`m`-measurable band `A` of positive measure in which both `h` and `1 - h` vary by at most the
-factor `r` (`TauCeti.MeasureTheory.exists_measure_inter_preimage_Ioc_zpow_ne_zero`). The function
-`d = 𝟙_A (𝟙_G - h)` takes two nearly constant absolute values, and
-`TauCeti.eLpNorm_le_mul_eLorentzNorm_top_of_bands` gives the norm comparison.
+The construction first replaces $`G` by $`G \cap S` for an $`m`-measurable $`S \subseteq F` of
+finite measure on which $`G` still agrees almost everywhere with no $`m`-measurable set
+({name}`TauCeti.exists_subset_measure_ne_top_not_eventuallyMeasurableSet_inter`). It then takes
+$`h = E[𝟙_G | m]`, which satisfies $`0 \le h \le 1`. The set of $`x \in S` where $`0 < h(x) < 1` has
+positive measure, since otherwise $`G` would agree almost everywhere with $`S \cap \{h > 0\}`
+({forward}`TauCeti.MeasureTheory.measure_inter_condExp_indicator_preimage_Ioo_ne_zero`). It contains
+an $`m`-measurable band $`A` of positive measure in which both $`h` and $`1 - h` vary by at most the
+factor $`r` ({name}`TauCeti.MeasureTheory.exists_measure_inter_preimage_Ioc_zpow_ne_zero`). The
+function $`d = 𝟙_A (𝟙_G - h)` takes two nearly constant absolute values, and
+{name}`TauCeti.eLpNorm_le_mul_eLorentzNorm_top_of_bands` gives the norm comparison.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.exists_difference_on_split`: the mean-zero function on a splitting set.
-* `TauCeti.MeasureTheory.measure_inter_condExp_indicator_preimage_Ioo_ne_zero`: a set that is not
-  measurable modulo null sets has conditional probability strictly between `0` and `1` on a set
-  of positive measure.
+* {forward}`TauCeti.MeasureTheory.exists_difference_on_split`: the mean-zero function on a splitting
+  set.
+* {forward}`TauCeti.MeasureTheory.measure_inter_condExp_indicator_preimage_Ioo_ne_zero`: a set that
+  is not measurable modulo null sets has conditional probability strictly between $`0` and $`1` on a
+  set of positive measure.
 
 ## References
 
@@ -68,9 +73,10 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {m m' m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Conditional probabilities of a set that is not measurable modulo null sets.** Let `G ⊆ S`
-with `S` measurable for `m` of finite measure. If `G` agrees almost everywhere with no
-`m`-measurable set, then `0 < E[𝟙_G | m] < 1` on a subset of `S` of positive measure. -/
+/-- *Conditional probabilities of a set that is not measurable modulo null sets.* Let
+$`G \subseteq S` with {lean}`S` measurable for {lean}`m` of finite measure. If {lean}`G` agrees
+almost everywhere with no {lean}`m`-measurable set, then $`0 < E[𝟙_G | m] < 1` on a subset of
+{lean}`S` of positive measure. -/
 theorem measure_inter_condExp_indicator_preimage_Ioo_ne_zero (hm : m ≤ m₀)
     [SigmaFinite (μ.trim hm)] {S G : Set Ω} (hS : MeasurableSet[m] S) (hμS : μ S ≠ ∞)
     (hG : MeasurableSet G) (hGS : G ⊆ S) (hsplit : ¬ EventuallyMeasurableSet m (ae μ) G) :
@@ -99,9 +105,9 @@ theorem measure_inter_condExp_indicator_preimage_Ioo_ne_zero (hm : m ≤ m₀)
   simp only [Pi.sub_apply, indicator_of_mem hxS, Pi.one_apply, sub_pos] at h1
   exact hxU ⟨hxS, hxh, h1⟩
 
-/-- On a set `A` where `h ∈ (r ^ n, r ^ (n + 1)]` and `1 - h ∈ (r ^ l, r ^ (l + 1)]`, the function
-`d = 𝟙_A (𝟙_G - h)` satisfies `‖d‖_p ≤ 2 ^ (1 / p) r ‖d‖_{p, ∞}`, since `|d| = 1 - h` on `A ∩ G`
-and `|d| = h` on `A \ G`. -/
+/-- On a set {lean}`A` where $`h \in (r^n, r^{n + 1}]` and $`1 - h \in (r^l, r^{l + 1}]`, the
+function $`d = 𝟙_A (𝟙_G - h)` satisfies $`\|d\|_p \le 2^{1 / p} r \|d\|_{p, \infty}`, since
+$`|d| = 1 - h` on $`A \cap G` and $`|d| = h` on {lean}`A \ G`. -/
 private lemma eLpNorm_indicator_indicator_sub_le {A G : Set Ω} {h : Ω → ℝ}
     (hd : AEStronglyMeasurable (A.indicator (G.indicator 1 - h)) μ) {r : ℝ} (hr : 1 < r)
     {n l : ℤ}
@@ -139,7 +145,7 @@ private lemma eLpNorm_indicator_indicator_sub_le {A G : Set Ω} {h : Ω → ℝ}
       · exact hx (mem_iUnion.2 ⟨false, hxA, hxG⟩)
     simp [indicator_of_notMem hxA]
 
-/-- The construction of `exists_difference_on_split` when `F` has finite measure. -/
+/-- The construction of {forward}`exists_difference_on_split` when {lean}`F` has finite measure. -/
 private lemma exists_difference_on_split_of_measure_ne_top (hmm' : m ≤ m') (hm' : m' ≤ m₀)
     [SigmaFinite (μ.trim (hmm'.trans hm'))] {F G : Set Ω} (hF : MeasurableSet[m] F)
     (hμF : μ F ≠ ∞) (hG : MeasurableSet[m'] G) (hGF : G ⊆ F)
@@ -193,12 +199,14 @@ private lemma exists_difference_on_split_of_measure_ne_top (hmm' : m ≤ m') (hm
       exact hx'
     · exact indicator_of_notMem hxA _
 
-/-- **Mean-zero functions on a splitting set.** Let `m ≤ m' ≤ m₀` with `μ.trim m` σ-finite, let
-`F` be measurable for `m`, and let `G ⊆ F` be measurable for `m'` but agree almost everywhere
-with no `m`-measurable set. Then for every `r > 1` there are an `m`-measurable set `A ⊆ F` of
-finite measure and a function `d : Ω → ℝ` that is strongly measurable for `m'`, bounded by `1`,
-integrable, zero outside `A`, not almost everywhere zero, and has `E[d | m] = 0` almost
-everywhere, such that `‖d‖_p ≤ 2 ^ (1 / p) r ‖d‖_{p, ∞}` for every `0 < p < ∞`. -/
+/-- *Mean-zero functions on a splitting set.* Let $`m \le m' \le m_0` with the trimmed measure
+{name}`MeasureTheory.Measure.trim` of μ to m σ-finite, let {lean}`F` be measurable for {lean}`m`,
+and let $`G \subseteq F` be measurable for {lean}`m'` but agree almost everywhere with no
+{lean}`m`-measurable set. Then for every $`r > 1` there are an {lean}`m`-measurable set
+$`A \subseteq F` of finite measure and a function $`d : \Omega \to \mathbb{R}` that is strongly
+measurable for {lean}`m'`, bounded by $`1`, integrable, zero outside $`A`, not almost everywhere
+zero, and has $`E[d \mid m] = 0` almost everywhere, such that
+$`\|d\|_p \le 2^{1 / p} r \|d\|_{p, \infty}` for every $`0 < p < \infty`. -/
 theorem exists_difference_on_split (hmm' : m ≤ m') (hm' : m' ≤ m₀)
     [SigmaFinite (μ.trim (hmm'.trans hm'))] {F G : Set Ω} (hF : MeasurableSet[m] F)
     (hG : MeasurableSet[m'] G) (hGF : G ⊆ F) (hsplit : ∀ A, MeasurableSet[m] A → ¬ A =ᵐ[μ] G)

@@ -9,57 +9,62 @@ public import TauCeti.LowDimTopology.Plumbing.Cube.BlowUp
 import TauCeti.Data.Int.MulPred
 public import TauCeti.LowDimTopology.Plumbing.Filtration.Projection
 public import TauCeti.LowDimTopology.Plumbing.Weight.BlowUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice homology is invariant under blowing up a vertex
 
-Let `P'` be the blow-up of a plumbing graph `P` at a vertex `v`, and `k'` the characteristic
-covector of `P'` extending a characteristic covector `k` of `P` by an odd value `2 m + 1` on the
-exceptional class. This file proves that the lattice homology of `(P', k')` is isomorphic to that
-of `(P, k)` as an `𝔽₂[U]`-module in every cubical degree
-(`TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpVertex`), by a homotopy equivalence of
-lattice complexes (`TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv`). No negative-definiteness
-is needed.
+Let $`P'` be the blow-up of a plumbing graph $`P` at a vertex $`v`, and $`k'` the characteristic
+covector of $`P'` extending a characteristic covector $`k` of $`P` by an odd value $`2m + 1` on the
+exceptional class. This file proves that the lattice homology of $`(P', k')` is isomorphic to that
+of $`(P, k)` as an $`\mathbb{F}_2[U]`-module in every cubical degree
+({forward}`TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpVertex`), by a homotopy
+equivalence of lattice complexes ({forward}`TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv`). No
+negative-definiteness is needed.
 
-**The weights.** In total-transform coordinates the weight of a lattice point of `P'` is the
-weight of the point of `P` below it plus `s (s - 2 m - 1) / 2`, where `s` is the exceptional
-multiplicity (`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpVertex`). Along each fibre
-of the projection this is a convex function of `s`, minimal, with value `-κ` for
-`κ = m (m + 1) / 2`, exactly at the two multiplicities `m` and `m + 1`. Hence:
+*The weights.* In total-transform coordinates the weight of a lattice point of $`P'` is the weight
+of the point of $`P` below it plus $`s(s - 2m - 1) / 2`, where $`s` is the exceptional multiplicity
+({name}`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpVertex`). Along each fibre of the
+projection this is a convex function of $`s`, minimal, with value $`-\kappa` for
+$`\kappa = m (m + 1) / 2`, exactly at the two multiplicities $`m` and $`m + 1`. Hence:
 
-* the cubical projection `TauCeti.PlumbingCube.dropNoneChain` raises weights by at most `κ`
-  (`TauCeti.PlumbingGraph.characteristicWeight_le_blowUpVertex_add`, at every lattice point);
-* the cubical section `TauCeti.PlumbingCube.blowUpSection v (m + 1)`, which lifts to the
-  multiplicities `m` and `m + 1`, lowers weights by `κ`
-  (`TauCeti.PlumbingGraph.blowUpSection_single_mem_sublevelCubeChains`);
-* the cubical homotopy `TauCeti.PlumbingCube.blowUpHomotopy v (m + 1)`, which fills each fibre
-  between the section and a cube, does not raise weights
-  (`TauCeti.PlumbingGraph.blowUpHomotopy_single_mem_sublevelCubeChains`), by convexity.
+* the cubical projection {name}`TauCeti.PlumbingCube.dropNoneChain` raises weights by at most
+  $`\kappa` ({name}`TauCeti.PlumbingGraph.characteristicWeight_le_blowUpVertex_add`, at every
+  lattice point);
+* the cubical section {name}`TauCeti.PlumbingCube.blowUpSection` at $`v` with height $`m + 1`, which
+  lifts to the multiplicities $`m` and $`m + 1`, lowers weights by $`\kappa`
+  ({forward}`TauCeti.PlumbingGraph.blowUpSection_single_mem_sublevelCubeChains`);
+* the cubical homotopy {name}`TauCeti.PlumbingCube.blowUpHomotopy` at $`v` with height $`m + 1`,
+  which fills each fibre between the section and a cube, does not raise weights
+  ({forward}`TauCeti.PlumbingGraph.blowUpHomotopy_single_mem_sublevelCubeChains`), by convexity.
 
-So the projection maps each sublevel set `S_n(P', k')` into `S_{n + κ}(P, k)`, the section maps
-`S_n(P, k)` back into `S_{n - κ}(P', k')`, and the homotopy stays inside each `S_n(P', k')`: these
-are Némethi's homotopy equivalences of sublevel sets, compatible with all the inclusions. Since the
-section and the homotopy are those of `TauCeti.LowDimTopology.Plumbing.Cube.Level` for the heights
-`x v + m + 1`, these three bounds are the hypotheses of
-`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`, which lifts the maps with
-`TauCeti.PlumbingGraph.liftCubicalMap` to a homotopy equivalence of `𝔽₂[U]`-lattice complexes.
+So the projection maps each sublevel set $`S_n(P', k')` into $`S_{n + \kappa}(P, k)`, the section
+maps $`S_n(P, k)` back into $`S_{n - \kappa}(P', k')`, and the homotopy stays inside each
+$`S_n(P', k')`: these are Némethi's homotopy equivalences of sublevel sets, compatible with all the
+inclusions. Since the section and the homotopy are those of
+{module}`TauCeti.LowDimTopology.Plumbing.Cube.Level` for the heights $`x(v) + m + 1`, these three
+bounds are the hypotheses of {name}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`, which lifts the
+maps with {name}`TauCeti.PlumbingGraph.liftCubicalMap` to a homotopy equivalence of
+$`\mathbb{F}_2[U]`-lattice complexes.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv`: the homotopy equivalence between the lattice
-  complex of the blow-up and that of `P`.
+* {forward}`TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv`: the homotopy equivalence between the
+  lattice complex of the blow-up and that of $`P`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpVertex`: **blow-up invariance of
-  lattice homology** at a vertex, for every odd value on the exceptional class.
+* {forward}`TauCeti.PlumbingGraph.nonempty_latticeChainHomology_blowUpVertex`: *blow-up invariance
+  of lattice homology* at a vertex, for every odd value on the exceptional class.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Proposition 3.4.2 (invariance under the
   blow-up of a vertex, by projection in the direction of the exceptional class) and
-  Remark 3.4.3(a) (the homological form over `𝔽₂[U]`).
+  Remark 3.4.3(a) (the homological form over $`\mathbb{F}_2[U]`).
 -/
 
 public section
@@ -93,9 +98,9 @@ private theorem characteristicCubeWeight_blowUpVertex_le {y : Option V → ℤ}
   have hle := P.characteristicWeight_le_characteristicCubeWeight k hzI
   rcases hs with hs | hs <;> rw [hs] at hw <;> nlinarith
 
-/-- **The section lowers weights by `m (m + 1) / 2`.** The section through the multiplicity
-`m + 1` sends a cube `D` of `P` into the sublevel set of the blow-up at level
-`w(D) - m (m + 1) / 2`, for the exceptional value `2 m + 1`. -/
+/-- *The section lowers weights by $`m(m + 1) / 2`.* The section through the multiplicity
+$`m + 1` sends a cube {lean}`D` of {lean}`P` into the sublevel set of the blow-up at level
+$`w(D) - m(m + 1) / 2`, for the exceptional value $`2m + 1`. -/
 theorem blowUpSection_single_mem_sublevelCubeChains (D : PlumbingCube V) :
     blowUpSection v (m + 1) (Finsupp.single D 1) ∈
       (P.blowUpVertex v).sublevelCubeChains
@@ -156,9 +161,10 @@ private theorem cubeVertex_none_sub_some_between {y : Option V → ℤ} {T : Fin
     not_false_eq_true, true_and]
   split_ifs <;> omega
 
-/-- **The homotopy does not raise weights.** It sends a cube `C` of the blow-up into the sublevel
-set of the weight of `C`: along each fibre the weight is convex in the exceptional multiplicity and
-minimal at the section, so it is no larger between the section and `C` than at `C`. -/
+/-- *The homotopy does not raise weights.* It sends a cube {lean}`C` of the blow-up into the
+sublevel set of the weight of {lean}`C`: along each fibre the weight is convex in the exceptional
+multiplicity and minimal at the section, so it is no larger between the section and {lean}`C` than
+at {lean}`C`. -/
 theorem blowUpHomotopy_single_mem_sublevelCubeChains (C : PlumbingCube (Option V)) :
     blowUpHomotopy v (m + 1) (Finsupp.single C 1) ∈
       (P.blowUpVertex v).sublevelCubeChains
@@ -195,12 +201,12 @@ theorem blowUpHomotopy_single_mem_sublevelCubeChains (C : PlumbingCube (Option V
 
 /-! ### The homotopy equivalence of lattice complexes -/
 
-/-- **The lattice complex of a vertex blow-up is homotopy equivalent to the original one.** For the
-characteristic covector of the blow-up with the odd value `2 m + 1` on the exceptional class, the
+/-- *The lattice complex of a vertex blow-up is homotopy equivalent to the original one.* For the
+characteristic covector of the blow-up with the odd value $`2m + 1` on the exceptional class, the
 lift of the cubical projection forgetting the exceptional coordinate is a homotopy equivalence of
-`𝔽₂[U]`-lattice complexes. Its homotopy inverse is the lift of the cubical section through the
-exceptional multiplicity `m + 1`; the section followed by the projection is the identity on the
-nose. -/
+$`\mathbb{F}_2[U]`-lattice complexes. Its homotopy inverse is the lift of the cubical section
+through the exceptional multiplicity $`m + 1`; the section followed by the projection is the
+identity on the nose. -/
 noncomputable def blowUpVertexHomotopyEquiv :
     HomotopyEquiv ((P.blowUpVertex v).latticeChainComplex
         (P.blowUpCharacteristic v k (2 * m + 1) (odd_two_mul_add_one m)))
@@ -209,9 +215,9 @@ noncomputable def blowUpVertexHomotopyEquiv :
     (P.blowUpSection_single_mem_sublevelCubeChains v k m)
     (P.blowUpHomotopy_single_mem_sublevelCubeChains v k m)
 
-/-- The homotopy equivalence `TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv` is, in each cubical
-degree, the lift of the cubical projection `TauCeti.PlumbingCube.dropNoneChain` with weight shift
-`m (m + 1) / 2`. -/
+/-- The homotopy equivalence {name}`TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv` is, in each
+cubical degree, the lift of the cubical projection {name}`TauCeti.PlumbingCube.dropNoneChain` with
+weight shift $`m(m + 1) / 2`. -/
 theorem coe_blowUpVertexHomotopyEquiv_hom_f_apply (q : ℕ)
     (c : ((P.blowUpVertex v).latticeChainComplex
       (P.blowUpCharacteristic v k (2 * m + 1) (odd_two_mul_add_one m))).X q) :
@@ -223,9 +229,9 @@ theorem coe_blowUpVertexHomotopyEquiv_hom_f_apply (q : ℕ)
         (eqToHom ((P.blowUpVertex v).latticeChainComplex_X _ q) c : PlumbingChain (Option V)) :=
   P.coe_dropNoneHomotopyEquiv_hom_f_apply k _ _ _ q c
 
-/-- The homotopy inverse of `TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv` is, in each cubical
-degree, the lift of the cubical section `TauCeti.PlumbingCube.blowUpSection v (m + 1)` with weight
-shift `-(m (m + 1) / 2)`. -/
+/-- The homotopy inverse of {name}`TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv` is, in each
+cubical degree, the lift of the cubical section {lean}`TauCeti.PlumbingCube.blowUpSection v (m + 1)`
+with weight shift $`-(m(m + 1) / 2)`. -/
 theorem coe_blowUpVertexHomotopyEquiv_inv_f_apply (q : ℕ) (c : (P.latticeChainComplex k).X q) :
     (eqToHom ((P.blowUpVertex v).latticeChainComplex_X
         (P.blowUpCharacteristic v k (2 * m + 1) (odd_two_mul_add_one m)) q)
@@ -235,18 +241,19 @@ theorem coe_blowUpVertexHomotopyEquiv_inv_f_apply (q : ℕ) (c : (P.latticeChain
         (blowUpSection v (m + 1)) (eqToHom (P.latticeChainComplex_X k q) c : PlumbingChain V) :=
   P.coe_dropNoneHomotopyEquiv_inv_f_apply k _ _ _ q c
 
-/-- The homotopy inverse of `TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv` is a right inverse on
-the nose: the section followed by the projection is the identity of the lattice complex of `P`. -/
+/-- The homotopy inverse of {name}`TauCeti.PlumbingGraph.blowUpVertexHomotopyEquiv` is a right
+inverse on the nose: the section followed by the projection is the identity of the lattice complex
+of {lean}`P`. -/
 @[simp]
 theorem blowUpVertexHomotopyEquiv_inv_hom_id :
     (P.blowUpVertexHomotopyEquiv v k m).inv ≫ (P.blowUpVertexHomotopyEquiv v k m).hom =
       𝟙 (P.latticeChainComplex k) :=
   P.dropNoneHomotopyEquiv_inv_hom_id k _ _ _
 
-/-- **Lattice homology is invariant under blowing up a vertex.** For every odd value `ε` on the
-exceptional class, the lattice homology of the blow-up of `P` at `v`, for the characteristic
-covector extending `k` by `ε`, is isomorphic to the lattice homology of `P` for `k`, as an
-`𝔽₂[U]`-module in every cubical degree. -/
+/-- *Lattice homology is invariant under blowing up a vertex.* For every odd value {lean}`ε` on the
+exceptional class, the lattice homology of the blow-up of {lean}`P` at {lean}`v`, for the
+characteristic covector extending {lean}`k` by {lean}`ε`, is isomorphic to the lattice homology of
+{lean}`P` for {lean}`k`, as an $`\mathbb{F}_2[U]`-module in every cubical degree. -/
 theorem nonempty_latticeChainHomology_blowUpVertex (ε : ℤ) (hε : Odd ε) (q : ℕ) :
     Nonempty ((P.blowUpVertex v).latticeChainHomology (P.blowUpCharacteristic v k ε hε) q ≅
       P.latticeChainHomology k q) := by

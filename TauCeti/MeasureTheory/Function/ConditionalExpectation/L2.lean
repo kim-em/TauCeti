@@ -11,39 +11,43 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.CondexpL2
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonality of the conditional expectation in `L²`
+# Orthogonality of the conditional expectation in $`L^2`
 
-For functions with values in a real inner product space, the residual `g - μ[g | m]` of an
-integrable `g` is orthogonal to every `m`-measurable `f`: `∫ ⟪f, g - μ[g | m]⟫ = 0`. For square
-integrable functions and a finite measure this gives the Pythagorean identity
+For functions with values in a real inner product space, the residual $`g - \mu[g | m]` of an
+integrable $`g` is orthogonal to every $`m`-measurable $`f`:
+$`\int \langle f, g - \mu[g | m] \rangle = 0`. For square integrable functions and a finite measure
+this gives the Pythagorean identity
 
-`∫ ‖f - g‖² = ∫ ‖f - μ[g | m]‖² + ∫ ‖μ[g | m] - g‖²`
+$`\int \|f - g\|^2 = \int \|f - \mu[g | m]\|^2 + \int \|\mu[g | m] - g\|^2`
 
-for every square integrable `m`-measurable `f`, so `μ[g | m]` is the best `L²` approximation of
-`g` by `m`-measurable functions. Written with lower integrals of `‖·‖ₑ ^ 2`, the identity holds in
-`[0, ∞]` for every integrable `g` and every `m`-measurable `f`, with no square integrability: the
-left side is infinite exactly when one of the two terms on the right is. Mathlib states the
-projection property for classes in `L²` with `MeasureTheory.condExpL2`; these are the forms for
-functions and the pointwise conditional expectation `μ[g | m]`, which is how least-squares
-objectives in probability are written.
+for every square integrable $`m`-measurable $`f`, so $`\mu[g | m]` is the best $`L^2` approximation
+of $`g` by $`m`-measurable functions. Written with lower integrals of $`\|\cdot\|_{e} ^ 2`, the
+identity holds in $`[0, \infty]` for every integrable $`g` and every $`m`-measurable $`f`, with no
+square integrability: the left side is infinite exactly when one of the two terms on the right is.
+Mathlib states the projection property for classes in $`L^2` with {name}`MeasureTheory.condExpL2`;
+these are the forms for functions and the pointwise conditional expectation $`\mu[g | m]`, which is
+how least-squares objectives in probability are written.
 
-Such an identity typically shows that a least-squares objective in `g(Y)` is the mean squared
-distance to a fixed `k(Y)` plus a constant; the last result turns this into the statement that the
-minimizers are exactly the functions equal to `k` almost everywhere for the law of `Y`.
+Such an identity typically shows that a least-squares objective in $`g(Y)` is the mean squared
+distance to a fixed $`k(Y)` plus a constant; the last result turns this into the statement that the
+minimizers are exactly the functions equal to $`k` almost everywhere for the law of $`Y`.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.integral_inner_sub_condExp`: the residual of the conditional expectation
-  is orthogonal to every `m`-measurable function.
-* `TauCeti.MeasureTheory.integral_norm_sub_sq_eq_add_condExp`: the Pythagorean identity for the
-  conditional expectation.
-* `TauCeti.MeasureTheory.lintegral_eNorm_sub_sq_eq_add_condExp`: the same identity in `[0, ∞]`,
-  for an integrable `g`.
-* `TauCeti.MeasureTheory.isMinOn_iff_ae_eq_of_eq_integral_add`: a functional equal to the mean
-  squared distance between `g(Y)` and `k(Y)` plus a constant is minimized exactly at the functions
-  equal to `k` almost everywhere for the law of `Y`.
+* {forward}`TauCeti.MeasureTheory.integral_inner_sub_condExp`: the residual of the conditional
+  expectation is orthogonal to every $`m`-measurable function.
+* {forward}`TauCeti.MeasureTheory.integral_norm_sub_sq_eq_add_condExp`: the Pythagorean identity for
+  the conditional expectation.
+* {forward}`TauCeti.MeasureTheory.lintegral_eNorm_sub_sq_eq_add_condExp`: the same identity in
+  $`[0, \infty]`, for an integrable $`g`.
+* {forward}`TauCeti.MeasureTheory.isMinOn_iff_ae_eq_of_eq_integral_add`: a functional equal to the
+  mean squared distance between $`g(Y)` and $`k(Y)` plus a constant is minimized exactly at the
+  functions equal to $`k` almost everywhere for the law of $`Y`.
 -/
 
 public section
@@ -62,21 +66,23 @@ section Orthogonality
 variable {Ω E : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **Orthogonality of the conditional-expectation residual.** If `f` is a.e. `m`-measurable and
-`g` is integrable, with values in a real inner product space, then the residual `g - μ[g | m]` is
-orthogonal to `f`: `∫ ⟪f, g - μ[g | m]⟫ = 0`. No integrability of the inner product is assumed:
-without it the integral is `0` by convention. This is
-`TauCeti.MeasureTheory.integral_bilin_sub_condExp` for the inner product; for real-valued
-functions it is `TauCeti.MeasureTheory.integral_mul_sub_condExp`. -/
+/-- *Orthogonality of the conditional-expectation residual.* If {lean}`f` is a.e.
+{lean}`m`-measurable and {lean}`g` is integrable, with values in a real inner product space, then
+the residual $`g - \mu[g | m]` is orthogonal to {lean}`f`:
+$`\int \langle f, g - \mu[g | m] \rangle = 0`. No integrability of the inner product is assumed:
+without it the integral is $`0` by convention. This is
+{name}`TauCeti.MeasureTheory.integral_bilin_sub_condExp` for the inner product; for real-valued
+functions it is {name}`TauCeti.MeasureTheory.integral_mul_sub_condExp`. -/
 theorem integral_inner_sub_condExp (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)] {f g : Ω → E}
     (hf : AEStronglyMeasurable[m] f μ) (hg : Integrable g μ) :
     ∫ ω, inner ℝ (f ω) (g ω - μ[g | m] ω) ∂μ = 0 :=
   integral_bilin_sub_condExp (innerSL ℝ) hm hf hg
 
-/-- **Pythagoras for the conditional expectation.** For a finite measure, a square integrable `g`
-and a square integrable a.e. `m`-measurable `f`, with values in a real inner product space,
-`∫ ‖f - g‖² = ∫ ‖f - μ[g | m]‖² + ∫ ‖μ[g | m] - g‖²`. So `μ[g | m]` minimizes the mean squared
-distance to `g` among square integrable `m`-measurable functions. -/
+/-- *Pythagoras for the conditional expectation.* For a finite measure, a square integrable
+{lean}`g` and a square integrable a.e. {lean}`m`-measurable {lean}`f`, with values in a real inner
+product space, $`\int \|f - g\|^2 = \int \|f - \mu[g | m]\|^2 + \int \|\mu[g | m] - g\|^2`. So
+$`\mu[g | m]` minimizes the mean squared distance to {lean}`g` among square integrable
+{lean}`m`-measurable functions. -/
 theorem integral_norm_sub_sq_eq_add_condExp [IsFiniteMeasure μ] (hm : m ≤ mΩ) {f g : Ω → E}
     (hf : AEStronglyMeasurable[m] f μ) (hf₂ : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     ∫ ω, ‖f ω - g ω‖ ^ 2 ∂μ =
@@ -103,10 +109,13 @@ theorem integral_norm_sub_sq_eq_add_condExp [IsFiniteMeasure μ] (hm : m ≤ mΩ
   rw [integral_add h₁₂ (hb.integrable_norm_pow two_ne_zero), integral_add h₁ h₂,
     integral_const_mul, hcross, mul_zero, add_zero]
 
-/-- **Pythagoras for the conditional expectation, in `[0, ∞]`.** For a finite measure, an
-integrable `g` and an a.e. `m`-measurable `f`, with values in a complete real inner product space,
-`∫⁻ ‖f - g‖ₑ² = ∫⁻ ‖f - μ[g | m]‖ₑ² + ∫⁻ ‖μ[g | m] - g‖ₑ²`. No square integrability is assumed:
-the left side is infinite exactly when one of the terms on the right is. -/
+/-- *Pythagoras for the conditional expectation, in $`[0, \infty]`.* For a finite measure, an
+integrable {lean}`g` and an a.e. {lean}`m`-measurable {lean}`f`, with values in a complete real
+inner product space,
+$`\int^{-} \|f - g\|_{e}^2 = \int^{-} \|f - \mu[g | m]\|_{e}^2 + \int^{-} \|\mu[g | m] - g\|_{e}^2`.
+No square integrability is assumed: the left side is infinite exactly when one of the terms on the
+right is.
+-/
 theorem lintegral_eNorm_sub_sq_eq_add_condExp [IsFiniteMeasure μ] (hm : m ≤ mΩ) {f g : Ω → E}
     (hf : AEStronglyMeasurable[m] f μ) (hg : Integrable g μ) :
     ∫⁻ ω, ‖f ω - g ω‖ₑ ^ 2 ∂μ =
@@ -153,11 +162,11 @@ section LeastSquares
 variable {Ω α F : Type*} [MeasurableSpace Ω] {P : Measure Ω} [MeasurableSpace α]
   [NormedAddCommGroup F] [MeasurableSpace F] [MeasurableEq F]
 
-/-- **Minimizers of a least-squares objective.** Let `Y` be measurable and `k` measurable with
-`k(Y)` square integrable. If a functional `J` of measurable `g` with `g(Y)` square integrable
-differs by a constant `C` from the mean squared distance `∫ ‖g(Y) - k(Y)‖²`, then a measurable
-`f` with `f(Y)` square integrable minimizes `J` among all such `g` if and only if `f = k` almost
-everywhere for the law of `Y`. -/
+/-- *Minimizers of a least-squares objective.* Let {lean}`Y` be measurable and {lean}`k` measurable
+with $`k(Y)` square integrable. If a functional {lean}`J` of measurable $`g` with $`g(Y)` square
+integrable differs by a constant {lean}`C` from the mean squared distance $`\int \|g(Y) - k(Y)\|^2`,
+then a measurable {lean}`f` with $`f(Y)` square integrable minimizes {lean}`J` among all such $`g`
+if and only if $`f = k` almost everywhere for the law of {lean}`Y`. -/
 theorem isMinOn_iff_ae_eq_of_eq_integral_add {Y : Ω → α} (hY : Measurable Y)
     {J : (α → F) → ℝ} {C : ℝ} {f k : α → F} (hk : Measurable k)
     (hkY : MemLp (fun ω ↦ k (Y ω)) 2 P) (hf : Measurable f) (hfY : MemLp (fun ω ↦ f (Y ω)) 2 P)

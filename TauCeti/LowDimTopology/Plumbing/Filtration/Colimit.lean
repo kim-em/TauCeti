@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import TauCeti.Algebra.Category.ModuleCat.DirectedUnion
 public import TauCeti.LowDimTopology.Plumbing.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice chain complex as a filtered colimit
 
-For a plumbing graph `P` and characteristic covector `k`, the characteristic-weight sublevel
-complexes form an increasing diagram indexed by `ℤ`. This file compares that diagram with the
-untruncated lattice chain complex. The canonical map from each sublevel is inclusion on every
+For a plumbing graph $`P` and characteristic covector $`k`, the characteristic-weight sublevel
+complexes form an increasing diagram indexed by $`\mathbb{Z}`. This file compares that diagram with
+the untruncated lattice chain complex. The canonical map from each sublevel is inclusion on every
 cubical-degree chain group, and these maps form a cocone.
 
 The weight filtration is exhaustive in every cubical degree. We use the universal property of a
@@ -22,18 +25,19 @@ directed supremum of submodules to prove that the cocone is a colimit degreewise
 Mathlib's pointwise criterion for colimits of homological complexes. Thus the full lattice chain
 complex is canonically the filtered colimit of its weight truncations.
 
-This is the chain-level direct-limit presentation used to pass finite sublevel computations to
-the full lattice complex. The colimit is passed through homology in
-`TauCeti.LowDimTopology.Plumbing.Filtration.Homology`; identifying the result with `ℍ⁻` is not
-done here.
+This is the chain-level direct-limit presentation used to pass finite sublevel computations to the
+full lattice complex. The colimit is passed through homology in
+{module -checked}`TauCeti.LowDimTopology.Plumbing.Filtration.Homology`; identifying the result with
+$`\mathbb{H}^-` is not done here.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.latticeWeightSublevelToChainComplex`: inclusion of a weight sublevel into
-  the full lattice chain complex.
-* `TauCeti.PlumbingGraph.latticeWeightSublevelCocone`: the resulting cocone over all levels.
-* `TauCeti.PlumbingGraph.latticeWeightSublevelCoconeIsColimit`: the full lattice chain complex is
-  the colimit of its weight sublevels.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelToChainComplex`: inclusion of a weight
+  sublevel into the full lattice chain complex.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelCocone`: the resulting cocone over all
+  levels.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelCoconeIsColimit`: the full lattice chain
+  complex is the colimit of its weight sublevels.
 
 ## References
 
@@ -142,8 +146,8 @@ theorem latticeWeightSublevelCocone_pt (P : PlumbingGraph V)
     (P.latticeWeightSublevelCocone k).pt = P.latticeChainComplex k :=
   (rfl)
 
-/-- The leg from level `N` of the weight-sublevel cocone is the canonical inclusion into the full
-lattice chain complex. -/
+/-- The leg from level {lean}`N` of the weight-sublevel cocone is the canonical inclusion into the
+full lattice chain complex. -/
 @[simp]
 theorem latticeWeightSublevelCocone_ι_app (P : PlumbingGraph V)
     (k : P.characteristicVectors) (N : ℤ) :

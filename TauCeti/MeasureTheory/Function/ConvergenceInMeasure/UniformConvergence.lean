@@ -11,34 +11,37 @@ public import Mathlib.Topology.UniformSpace.Equicontinuity
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence in measure and uniform convergence
 
 Uniform convergence implies convergence in measure for any measure, since eventually the
-exceptional sets are empty (`TendstoUniformly.tendstoInMeasure`).
+exceptional sets are empty ({forward}`TendstoUniformly.tendstoInMeasure`).
 
-Let `U` be a totally bounded open subset of a pseudometric space `X`, and let `μ` be a measure on
-`X` that charges every nonempty open set. For functions on `U` with a common modulus of
-continuity, closeness in measure forces uniform closeness: every point of `U` lies in one of
-finitely many small balls covering `U`, and each such ball meets `U` in a set of positive measure,
+Let $`U` be a totally bounded open subset of a pseudometric space $`X`, and let $`\mu` be a measure
+on $`X` that charges every nonempty open set. For functions on $`U` with a common modulus of
+continuity, closeness in measure forces uniform closeness: every point of $`U` lies in one of
+finitely many small balls covering $`U`, and each such ball meets $`U` in a set of positive measure,
 so it contains a point where the two functions are close.
 
-Hence a family of functions uniformly equicontinuous on `U` that converges in measure on `U`
-converges uniformly on `U` when its limit is uniformly continuous on `U`
-(`MeasureTheory.TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn`), and is uniformly
-Cauchy on `U` whatever its limit
-(`MeasureTheory.TendstoInMeasure.uniformCauchySeqOn_of_uniformEquicontinuousOn`). This is how
-`L²` convergence of functions with uniform Hölder bounds, such as the solutions of elliptic
+Hence a family of functions uniformly equicontinuous on $`U` that converges in measure on $`U`
+converges uniformly on $`U` when its limit is uniformly continuous on $`U`
+({forward}`MeasureTheory.TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn`), and is
+uniformly Cauchy on $`U` whatever its limit
+({forward}`MeasureTheory.TendstoInMeasure.uniformCauchySeqOn_of_uniformEquicontinuousOn`). This is
+how $`L^2` convergence of functions with uniform Hölder bounds, such as the solutions of elliptic
 equations, is upgraded to uniform convergence.
 
 ## Main declarations
 
-* `TendstoUniformly.tendstoInMeasure`: uniform convergence implies convergence in measure.
-* `MeasureTheory.exists_pos_forall_dist_lt_of_measure_lt`: the quantitative estimate.
-* `MeasureTheory.TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn` and
-  `MeasureTheory.TendstoInMeasure.uniformCauchySeqOn_of_uniformEquicontinuousOn`: convergence in
-  measure of a uniformly equicontinuous family is uniform.
+* {forward}`TendstoUniformly.tendstoInMeasure`: uniform convergence implies convergence in measure.
+* {forward}`MeasureTheory.exists_pos_forall_dist_lt_of_measure_lt`: the quantitative estimate.
+* {forward}`MeasureTheory.TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn` and
+  {forward}`MeasureTheory.TendstoInMeasure.uniformCauchySeqOn_of_uniformEquicontinuousOn`:
+  convergence in measure of a uniformly equicontinuous family is uniform.
 -/
 
 public section
@@ -66,10 +69,12 @@ theorem _root_.TendstoUniformly.tendstoInMeasure {α ι E : Type*} {_ : Measurab
 variable {X Y ι : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X}
   [μ.IsOpenPosMeasure] [PseudoMetricSpace Y] {U : Set X}
 
-/-- **Closeness in measure gives uniform closeness.** Let `U` be a totally bounded open set and
-`δ > 0`. There is `η > 0` such that any two functions `f, g` whose values move by at most `c`
-between points of `U` at distance less than `δ`, and with `ε ≤ dist (f x) (g x)` only on a set of
-measure less than `η` in `U`, satisfy `dist (f x) (g x) < ε + 2 c` at every point `x ∈ U`. -/
+/-- *Closeness in measure gives uniform closeness.* Let {lean}`U` be a totally bounded open set and
+$`\delta > 0`. There is $`\eta > 0` such that any two functions $`f, g` whose values move by at most
+$`c` between points of {lean}`U` at distance less than {lean}`δ`, and with
+$`\varepsilon \le \operatorname{dist}(f(x), g(x))` only on a set of measure less than $`\eta` in
+{lean}`U`, satisfy $`\operatorname{dist}(f(x), g(x)) < \varepsilon + 2 c` at every point $`x \in U`.
+-/
 theorem exists_pos_forall_dist_lt_of_measure_lt (hU : IsOpen U) (hUt : TotallyBounded U)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ≥0∞, 0 < η ∧ ∀ (f g : X → Y) (ε c : ℝ),
@@ -102,9 +107,10 @@ theorem exists_pos_forall_dist_lt_of_measure_lt (hU : IsOpen U) (hUt : TotallyBo
         linarith [hf x hx z hzU hxz, hg z hzU x hx (by rwa [dist_comm])]
     _ = ε + 2 * c := by ring
 
-/-- **Convergence in measure of a uniformly equicontinuous family is uniform.** Let `U` be a
-totally bounded open set. If functions `F i`, uniformly equicontinuous on `U`, converge in measure
-on `U` to a function `g` uniformly continuous on `U`, then they converge to `g` uniformly on `U`. -/
+/-- *Convergence in measure of a uniformly equicontinuous family is uniform.* Let {lean}`U` be a
+totally bounded open set. If functions $`F(i)`, uniformly equicontinuous on {lean}`U`, converge in
+measure on {lean}`U` to a function {lean}`g` uniformly continuous on {lean}`U`, then they converge
+to {lean}`g` uniformly on {lean}`U`. -/
 theorem TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn (hU : IsOpen U)
     (hUt : TotallyBounded U) {l : Filter ι} {F : ι → X → Y} {g : X → Y}
     (hF : UniformEquicontinuousOn F U) (hg : UniformContinuousOn g U)
@@ -125,10 +131,10 @@ theorem TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn (hU : IsO
           (fun x hx y hy hxy ↦ (hg' x hx y hy (hxy.trans_le (min_le_right _ _))).le) hi x hx
     _ = ε := by ring
 
-/-- **Convergence in measure of a uniformly equicontinuous family is uniformly Cauchy.** Let `U`
-be a totally bounded open set. If functions `F i`, uniformly equicontinuous on `U`, converge in
-measure on `U` to some function `g`, then they are uniformly Cauchy on `U`. No regularity of `g` is
-needed. -/
+/-- *Convergence in measure of a uniformly equicontinuous family is uniformly Cauchy.* Let {lean}`U`
+be a totally bounded open set. If functions $`F(i)`, uniformly equicontinuous on {lean}`U`, converge
+in measure on {lean}`U` to some function {lean}`g`, then they are uniformly Cauchy on {lean}`U`. No
+regularity of {lean}`g` is needed. -/
 theorem TendstoInMeasure.uniformCauchySeqOn_of_uniformEquicontinuousOn (hU : IsOpen U)
     (hUt : TotallyBounded U) {l : Filter ι} {F : ι → X → Y} {g : X → Y}
     (hF : UniformEquicontinuousOn F U) (h : TendstoInMeasure (μ.restrict U) F l g) :

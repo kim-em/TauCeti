@@ -7,24 +7,27 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lorentz
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distribution formula for the Lorentz gauge
 
-For positive finite exponents `p` and `q`, the `q`-th power of the Lorentz gauge is
-`p ∫₀^∞ t^(q-1) μ {‖f‖ > t}^(q/p) dt`. This identity expresses the rearrangement-based
-gauge directly in terms of the distribution of the norm. It applies to arbitrary measures,
-including when the integrals are infinite, and supplies the tail-integral description of
-`L^(p,1)` used in domination estimates.
+For positive finite exponents $`p` and $`q`, the $`q`-th power of the Lorentz gauge is
+$`p \int_0^\infty t^{q-1} \mu(\{\|f\| > t\})^{q/p} \, dt`. This identity expresses the
+rearrangement-based gauge directly in terms of the distribution of the norm. It applies to arbitrary
+measures, including when the integrals are infinite, and supplies the tail-integral description of
+$`L^{p,1}` used in domination estimates.
 
-By dominated convergence in the distribution formula, the parts of a function of `L^(p,q)`
-above height `n` tend to zero in the Lorentz gauge as `n → ∞`, for positive finite `p` and `q`
-(`TauCeti.MemLorentz.tendsto_eLorentzNorm_indicator_lt`). Thus bounded functions are dense in
-`L^(p,q)`.
+By dominated convergence in the distribution formula, the parts of a function of $`L^{p,q}` above
+height $`n` tend to zero in the Lorentz gauge as $`n \to \infty`, for positive finite $`p` and $`q`
+({forward}`TauCeti.MemLorentz.tendsto_eLorentzNorm_indicator_lt`). Thus bounded functions are dense
+in $`L^{p,q}`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Appendix F, §F.3.
 -/
 
@@ -38,8 +41,8 @@ namespace TauCeti
 variable {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε] [ENorm ε]
   {μ : Measure α} {f : α → ε}
 
-/-- **Distribution formula for the Lorentz gauge** at positive finite exponents. The equality
-holds in `ℝ≥0∞`, with no finiteness assumption on the measure or on either integral. -/
+/-- *Distribution formula for the Lorentz gauge* at positive finite exponents. The equality holds in
+$`\mathbb{R}\ge0\infty`, with no finiteness assumption on the measure or on either integral. -/
 theorem eLorentzNorm_rpow_eq_lintegral_distribution
     (hf : AEStronglyMeasurable f μ) {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
     eLorentzNorm f (ENNReal.ofReal p) (ENNReal.ofReal q) μ ^ q =
@@ -77,7 +80,7 @@ theorem eLorentzNorm_rpow_eq_lintegral_distribution
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ← mul_assoc, hconstant]
 
 /-- At secondary exponent one, the Lorentz gauge divided by its primary exponent is the
-integral of the `1 / p`-th power of the measures of the norm superlevel sets. -/
+integral of the $`1 / p`-th power of the measures of the norm superlevel sets. -/
 theorem eLorentzNorm_one_eq_lintegral_distribution
     (hf : AEStronglyMeasurable f μ) {p : ℝ} (hp : 0 < p) :
     eLorentzNorm f (ENNReal.ofReal p) 1 μ =
@@ -89,8 +92,8 @@ section Truncation
 
 variable {E : Type*} [NormedAddCommGroup E] {g : α → E}
 
-/-- For `g ∈ L^(p,q)(μ)` with `0 < p < ∞` and `q ≠ 0`, the superlevel sets `{‖g‖ > n}` have
-measure tending to zero. -/
+/-- For $`g \in L^{p,q}(\mu)` with $`0 < p < \infty` and $`q \ne 0`, the superlevel sets
+$`\{\|g\| > n\}` have measure tending to zero. -/
 theorem MemLorentz.tendsto_measure_lt_eNorm {p q : ℝ≥0∞} (hp0 : p ≠ 0) (hptop : p ≠ ∞)
     (hq : q ≠ 0) (hg : MemLorentz g p q μ) :
     Tendsto (fun n : ℕ ↦ μ {x | (n : ℝ≥0∞) < ‖g x‖ₑ}) atTop (𝓝 0) := by
@@ -115,8 +118,8 @@ theorem MemLorentz.tendsto_measure_lt_eNorm {p q : ℝ≥0∞} (hp0 : p ≠ 0) (
   simpa [hempty, Function.comp_def] using tendsto_measure_iInter_atTop hs hanti ⟨1, hfin⟩
 
 /-- Dominated convergence in the distribution formula: cutting the superlevel sets of
-`g ∈ L^(p,q)(μ)` down to sets of measure tending to zero makes the distribution integral tend to
-zero. -/
+$`g \in L^{p,q}(\mu)` down to sets of measure tending to zero makes the distribution integral tend
+to zero. -/
 private theorem tendsto_setLIntegral_distribution_inter {p q : ℝ} (hp : 0 < p) (hq : 0 < q)
     (hg : MemLorentz g (ENNReal.ofReal p) (ENNReal.ofReal q) μ) {s : ℕ → Set α}
     (hs : Tendsto (fun n ↦ μ (s n)) atTop (𝓝 0)) :
@@ -153,9 +156,9 @@ private theorem tendsto_setLIntegral_distribution_inter {p q : ℝ} (hp : 0 < p)
     (fun n ↦ ae_of_all _ fun t ↦ mul_le_mul_right
       (ENNReal.rpow_le_rpow (measure_mono inter_subset_left) hqp.le) _) h_fin (ae_of_all _ h_lim)
 
-/-- **Truncation in Lorentz classes.** For positive finite exponents `p` and `q` and
-`g ∈ L^(p,q)(μ)`, the parts `g 1_{‖g‖ > n}` of `g` above height `n` tend to zero in the Lorentz
-gauge `‖·‖_(p,q)`. -/
+/-- *Truncation in Lorentz classes.* For positive finite exponents {lean}`p` and {lean}`q` and
+$`g \in L^{p,q}(\mu)`, the parts $`g 1_{\|g\| > n}` of {lean}`g` above height $`n` tend to zero in
+the Lorentz gauge $`\|\cdot\|_{p,q}`. -/
 theorem MemLorentz.tendsto_eLorentzNorm_indicator_lt {p q : ℝ} (hp : 0 < p) (hq : 0 < q)
     (hg : MemLorentz g (ENNReal.ofReal p) (ENNReal.ofReal q) μ) :
     Tendsto (fun n : ℕ ↦ eLorentzNorm ({x | (n : ℝ≥0∞) < ‖g x‖ₑ}.indicator g)

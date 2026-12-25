@@ -10,47 +10,56 @@ public import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mean-zero subspace of `L²`
+# Mean-zero subspace of $`L^2`
 
-On a finite measure space `(X, P)` and for a Hilbert space `E` over `𝕜`, the closed subspace
-`L²₀(P)` (`MeasureTheory.Measure.meanZeroL2 P 𝕜`) consists of square-integrable `E`-valued functions
-with vanishing integral, defined as the orthogonal complement of the constant functions
-`LinearMap.range (Lp.constₗ 2 P 𝕜 : E →ₗ[𝕜] Lp E 2 P)` in `Lp E 2 P`.
+On a finite measure space $`(X, P)` and for a Hilbert space $`E` over $`\mathbb{k}`, the closed
+subspace $`L^2_0(P)` ({forward}`MeasureTheory.Measure.meanZeroL2` applied to $`P` and 𝕜) consists of
+square-integrable $`E`-valued functions with vanishing integral, defined as the orthogonal
+complement in $`\operatorname{Lp}(E, 2, P)` of the constant functions, the range of the
+𝕜-linear map {name (full := MeasureTheory.Lp.constₗ)}`Lp.constₗ` from $`E` to
+$`\operatorname{Lp}(E, 2, P)`.
 
-`L²₀(P)` complements the subspace of constant functions and is complete, so it admits an orthogonal
-projection. On a finite measure space, the orthogonal projection onto `L²₀(P)` subtracts the
-`P`-average; on a probability space it subtracts the integral. Transferring `Lp.simpleFunc.dense`
-by centering along this projection shows that bounded mean-zero functions are dense in `L²₀(P)`
-(`MeasureTheory.Measure.meanZeroL2_subset_closure_bounded`); see
-`TauCeti.MeasureTheory.Function.L2Space.MeanZero.Density` for bounded continuous density.
+$`L^2_0(P)` complements the subspace of constant functions and is complete, so it admits an
+orthogonal projection. On a finite measure space, the orthogonal projection onto $`L^2_0(P)`
+subtracts the $`P`-average; on a probability space it subtracts the integral. Transferring
+{name (full := MeasureTheory.Lp.simpleFunc.dense)}`Lp.simpleFunc.dense` by centering along this
+projection shows that bounded mean-zero functions are dense in $`L^2_0(P)`
+({forward}`MeasureTheory.Measure.meanZeroL2_subset_closure_bounded`); see
+{module -checked}`TauCeti.MeasureTheory.Function.L2Space.MeanZero.Density` for bounded continuous
+density.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.meanZeroL2`: the closed subspace `L²₀(P)` of mean-zero elements of
-  `Lp E 2 P`.
+* {forward}`MeasureTheory.Measure.meanZeroL2`: the closed subspace $`L^2_0(P)` of mean-zero elements
+  of $`\operatorname{Lp}(E, 2, P)`.
 
 ## Main results
 
-* `MeasureTheory.Measure.mem_meanZeroL2_iff`: `f ∈ P.meanZeroL2 𝕜 ↔ ∫ x, f x ∂P = 0`.
-* `MeasureTheory.Measure.isClosed_meanZeroL2`, `MeasureTheory.Measure.completeSpace_meanZeroL2`:
-  `L²₀(P)` is closed and complete.
-* `MeasureTheory.Measure.hasOrthogonalProjection_range_constₗ`,
-  `MeasureTheory.Measure.starProjection_range_constₗ`: the constant functions admit an
-  orthogonal projection equal to the `P`-average.
-* `MeasureTheory.Measure.isCompl_range_constₗ_meanZeroL2`: `Lp E 2 P` splits into the constant
-  functions and `L²₀(P)`.
-* `MeasureTheory.Measure.starProjection_meanZeroL2_eq_sub_const_average`,
-  `MeasureTheory.Measure.starProjection_meanZeroL2`: the orthogonal projection onto `L²₀(P)`
-  subtracts the average (the mean on a probability space).
-* `MeasureTheory.Measure.meanZeroL2_subset_closure_bounded`: density of bounded mean-zero elements
-  in `L²₀(P)`, obtained by centering `Lp.simpleFunc.dense`.
+* {forward}`MeasureTheory.Measure.mem_meanZeroL2_iff`:
+  $`f \in L^2_0(P) \iff \int f(x) \, dP(x) = 0`.
+* {forward}`MeasureTheory.Measure.isClosed_meanZeroL2`,
+  {forward}`MeasureTheory.Measure.completeSpace_meanZeroL2`: $`L^2_0(P)` is closed and complete.
+* {forward}`MeasureTheory.Measure.hasOrthogonalProjection_range_constₗ`,
+  {forward}`MeasureTheory.Measure.starProjection_range_constₗ`: the constant functions admit an
+  orthogonal projection equal to the $`P`-average.
+* {forward}`MeasureTheory.Measure.isCompl_range_constₗ_meanZeroL2`: $`\operatorname{Lp}(E, 2, P)`
+  splits into the constant functions and $`L^2_0(P)`.
+* {forward}`MeasureTheory.Measure.starProjection_meanZeroL2_eq_sub_const_average`,
+  {forward}`MeasureTheory.Measure.starProjection_meanZeroL2`: the orthogonal projection onto
+  $`L^2_0(P)` subtracts the average (the mean on a probability space).
+* {forward}`MeasureTheory.Measure.meanZeroL2_subset_closure_bounded`: density of bounded mean-zero
+  elements in $`L^2_0(P)`, obtained by centering
+  {name (full := MeasureTheory.Lp.simpleFunc.dense)}`Lp.simpleFunc.dense`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.2,
-  pp. 360–362, for the orthogonal decomposition into constants and `L²₀(P)` and the centering
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.2,
+  pp. 360–362, for the orthogonal decomposition into constants and $`L^2_0(P)` and the centering
   projection on probability spaces.
 -/
 
@@ -65,8 +74,9 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The closed subspace `L²₀(P)` of mean-zero elements of `Lp E 2 P`, defined as the orthogonal
-complement of the constant functions `LinearMap.range (Lp.constₗ 2 P 𝕜 : E →ₗ[𝕜] Lp E 2 P)`. -/
+/-- The closed subspace $`L^2_0(P)` of mean-zero elements of {lean}`Lp E 2 P`, defined as the
+orthogonal complement of the constant functions
+{lean}`LinearMap.range (Lp.constₗ 2 P 𝕜 : E →ₗ[𝕜] Lp E 2 P)`. -/
 def meanZeroL2 (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] : Submodule 𝕜 (Lp E 2 P) :=
   (LinearMap.range (Lp.constₗ 2 P 𝕜 : E →ₗ[𝕜] Lp E 2 P))ᗮ
@@ -76,7 +86,8 @@ theorem meanZeroL2_def (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*) {E : T
     meanZeroL2 P 𝕜 (E := E) = (LinearMap.range (Lp.constₗ 2 P 𝕜 : E →ₗ[𝕜] Lp E 2 P))ᗮ :=
   (rfl)
 
-/-- An element of `Lp E 2 P` lies in `meanZeroL2 P 𝕜` if and only if its integral vanishes. -/
+/-- An element of {lean}`Lp E 2 P` lies in {lean}`(meanZeroL2 P 𝕜 : Submodule 𝕜 (Lp E 2 P))` if and
+only if its integral vanishes. -/
 @[simp]
 theorem mem_meanZeroL2_iff {P : Measure X} [IsFiniteMeasure P] {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
@@ -87,19 +98,19 @@ theorem mem_meanZeroL2_iff {P : Measure X} [IsFiniteMeasure P] {𝕜 E : Type*} 
     L2.inner_const_left]
   exact ⟨fun h ↦ inner_self_eq_zero.mp (h _), fun h c ↦ by rw [h, inner_zero_right]⟩
 
-/-- The mean-zero subspace `L²₀(P)` is closed in `Lp E 2 P`. -/
+/-- The mean-zero subspace $`L^2_0(P)` is closed in {lean}`Lp E 2 P`. -/
 theorem isClosed_meanZeroL2 (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] :
     IsClosed (meanZeroL2 P 𝕜 (E := E) : Set (Lp E 2 P)) :=
   Submodule.isClosed_orthogonal _
 
-/-- The mean-zero subspace `L²₀(P)` is complete, and hence admits orthogonal projections. -/
+/-- The mean-zero subspace $`L^2_0(P)` is complete, and hence admits orthogonal projections. -/
 instance completeSpace_meanZeroL2 (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*) {E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] :
     CompleteSpace (meanZeroL2 P 𝕜 (E := E)) :=
   (isClosed_meanZeroL2 P 𝕜).isComplete.completeSpace_coe
 
-/-- Subtracting the `P`-average yields an element of `L²₀(P)`. -/
+/-- Subtracting the {lean}`P`-average yields an element of $`L^2_0(P)`. -/
 theorem sub_const_average_mem_meanZeroL2 {P : Measure X} [IsFiniteMeasure P] {𝕜 E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
     (f : Lp E 2 P) :
@@ -107,7 +118,7 @@ theorem sub_const_average_mem_meanZeroL2 {P : Measure X} [IsFiniteMeasure P] {�
   rw [mem_meanZeroL2_iff, integral_congr_ae (Lp.coeFn_sub_const f (⨍ x, f x ∂P))]
   exact integral_sub_average P (f : X → E)
 
-/-- The subspace of constant functions in `Lp E 2 P` admits an orthogonal projection. -/
+/-- The subspace of constant functions in {lean}`Lp E 2 P` admits an orthogonal projection. -/
 instance hasOrthogonalProjection_range_constₗ (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*)
     {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] :
@@ -115,7 +126,7 @@ instance hasOrthogonalProjection_range_constₗ (P : Measure X) [IsFiniteMeasure
   ⟨fun f ↦ ⟨Lp.const 2 P (⨍ x, f x ∂P), ⟨_, rfl⟩, sub_const_average_mem_meanZeroL2 f⟩⟩
 
 /-- On a finite measure space, the orthogonal projection onto the constant functions is the
-`P`-average. -/
+{lean}`P`-average. -/
 theorem starProjection_range_constₗ {P : Measure X} [IsFiniteMeasure P]
     {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] (f : Lp E 2 P) :
@@ -123,7 +134,7 @@ theorem starProjection_range_constₗ {P : Measure X} [IsFiniteMeasure P]
       Lp.const 2 P (⨍ x, f x ∂P) :=
   Submodule.eq_starProjection_of_mem_orthogonal ⟨_, rfl⟩ (sub_const_average_mem_meanZeroL2 f)
 
-/-- `Lp E 2 P` decomposes as the direct sum of the constant functions and `L²₀(P)`. -/
+/-- {lean}`Lp E 2 P` decomposes as the direct sum of the constant functions and $`L^2_0(P)`. -/
 theorem isCompl_range_constₗ_meanZeroL2 (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*)
     {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] :
@@ -131,7 +142,7 @@ theorem isCompl_range_constₗ_meanZeroL2 (P : Measure X) [IsFiniteMeasure P] (�
   rw [meanZeroL2_def]
   exact Submodule.isCompl_orthogonal _
 
-/-- For a Dirac measure, every mean-zero element of `L²` vanishes. -/
+/-- For a Dirac measure, every mean-zero element of $`L^2` vanishes. -/
 @[simp]
 theorem meanZeroL2_dirac (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E] (x : X) :
@@ -148,7 +159,8 @@ theorem meanZeroL2_dirac (𝕜 : Type*) {E : Type*} [RCLike 𝕜] [NormedAddComm
     (ae_eq_dirac' (a := x) hg.measurable).mono fun _ h ↦ h.trans hgx
   exact Lp.ext (hfg.trans (hg0.trans (Lp.coeFn_zero E 2 (dirac x)).symm))
 
-/-- On a finite measure space, the orthogonal projection onto `L²₀(P)` subtracts the `P`-average. -/
+/-- On a finite measure space, the orthogonal projection onto $`L^2_0(P)` subtracts the
+{lean}`P`-average. -/
 theorem starProjection_meanZeroL2_eq_sub_const_average {P : Measure X} [IsFiniteMeasure P]
     {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] (f : Lp E 2 P) :
@@ -157,7 +169,7 @@ theorem starProjection_meanZeroL2_eq_sub_const_average {P : Measure X} [IsFinite
   simp_rw [meanZeroL2_def]
   rw [Submodule.starProjection_orthogonal_val, starProjection_range_constₗ]
 
-/-- On a probability space, subtracting the mean yields an element of `L²₀(P)`. -/
+/-- On a probability space, subtracting the mean yields an element of $`L^2_0(P)`. -/
 theorem sub_const_integral_mem_meanZeroL2 {P : Measure X} [IsProbabilityMeasure P] {𝕜 E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
     (f : Lp E 2 P) :
@@ -165,15 +177,15 @@ theorem sub_const_integral_mem_meanZeroL2 {P : Measure X} [IsProbabilityMeasure 
   rw [← average_eq_integral]
   exact sub_const_average_mem_meanZeroL2 f
 
-/-- On a probability space, the orthogonal projection onto `L²₀(P)` subtracts the mean. -/
+/-- On a probability space, the orthogonal projection onto $`L^2_0(P)` subtracts the mean. -/
 theorem starProjection_meanZeroL2 {P : Measure X} [IsProbabilityMeasure P] {𝕜 E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
     (f : Lp E 2 P) :
     (meanZeroL2 P 𝕜).starProjection f = f - Lp.const 2 P (∫ x, f x ∂P) := by
   rw [starProjection_meanZeroL2_eq_sub_const_average, average_eq_integral]
 
-/-- Bounded mean-zero elements are dense in `L²₀(P)`, obtained by centering
-`Lp.simpleFunc.dense`. -/
+/-- Bounded mean-zero elements are dense in $`L^2_0(P)`, obtained by centering
+{name}`Lp.simpleFunc.dense`. -/
 theorem meanZeroL2_subset_closure_bounded (P : Measure X) [IsFiniteMeasure P] (𝕜 : Type*)
     {E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedSpace ℝ E] :

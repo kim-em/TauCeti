@@ -7,31 +7,38 @@ module
 
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Linfty.Basic
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tower law, real-linear maps and the module property of the conditional expectation on `L∞`
+# Tower law, real-linear maps and the module property of the conditional expectation on $`L^\infty`
 
 This file proves four properties of the conditional expectation
-`TauCeti.condExpLinftyCLM 𝕜 F hm μ` on `L∞(μ; F)`, for a sub-σ-algebra `m ≤ m0` on which `μ` is
-σ-finite:
+$`\operatorname{condExpLinftyCLM}(\mathbb{k}, F, hm, \mu)` on $`L^\infty(\mu; F)`, for a
+sub-σ-algebra $`m \le m_0` on which $`\mu` is σ-finite:
 
-* the **tower law** for nested sub-σ-algebras `m' ≤ m` on which `μ` is σ-finite:
-  `E[E[g | m] | m'] = E[g | m']` (`TauCeti.condExpLinftyCLM_condExpLinftyCLM_of_le`);
-* it **commutes with continuous real-linear maps** `L : F → G`:
-  `E[L ∘ g | m] = L ∘ E[g | m]` (`TauCeti.condExpLinftyCLM_compLp`); for scalar-valued classes,
-  in particular, `E[conj g | m] = conj E[g | m]` (`TauCeti.condExpLinftyCLM_conj_ae_eq`);
-* it preserves integrals against `m`-measurable integrable functions `ψ : α → 𝕜'` with values in
-  any `RCLike` field `𝕜'` acting on `F`, `∫ ψ • E[g | m] = ∫ ψ • g`
-  (`TauCeti.integral_smul_condExpLinftyCLM_of_aestronglyMeasurable'`), generalising the
-  real-valued case `TauCeti.integral_smul_condExpLinftyCLM_of_aestronglyMeasurable`;
-* the **module property** against the `L²` projection: for `φ ∈ L∞(μ)` and an `m`-measurable
-  `k ∈ L²(μ)`, `condExpL2 (φ k) = E[φ | m] k` (`TauCeti.condExpL2_mul_ae_eq`).
+* the *tower law* for nested sub-σ-algebras $`m' \le m` on which $`\mu` is σ-finite:
+  $`E[E[g | m] | m'] = E[g | m']` ({forward}`TauCeti.condExpLinftyCLM_condExpLinftyCLM_of_le`);
+* it *commutes with continuous real-linear maps* $`L : F \to G`:
+  $`E[L \circ g | m] = L \circ E[g | m]` ({forward}`TauCeti.condExpLinftyCLM_compLp`); for
+  scalar-valued classes, in particular, $`E[\overline{g} | m] = \overline{E[g | m]}`
+  ({forward}`TauCeti.condExpLinftyCLM_conj_ae_eq`);
+* it preserves integrals against $`m`-measurable integrable functions
+  $`\psi : \alpha \to \mathbb{k}'` with values in any {name}`RCLike` field $`\mathbb{k}'` acting on
+  $`F`, $`\int \psi \bullet E[g | m] = \int \psi \bullet g`
+  ({forward}`TauCeti.integral_smul_condExpLinftyCLM_of_aestronglyMeasurable'`), generalising the
+  real-valued case {name}`TauCeti.integral_smul_condExpLinftyCLM_of_aestronglyMeasurable`;
+* the *module property* against the $`L^2` projection: for $`\varphi \in L^\infty(\mu)` and an
+  $`m`-measurable $`k \in L^2(\mu)`, $`\operatorname{condExpL2}(\varphi k) = E[\varphi | m] k`
+  ({forward}`TauCeti.condExpL2_mul_ae_eq`).
 
 The tower law and the commutation with real-linear maps follow from the characterisation of
-`E[· | m]` by `m`-measurability and its integrals over `m`-measurable sets of finite measure
-(`TauCeti.ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq`). The scalar integral identity reduces
-to the real-valued case by splitting `ψ` into its real and imaginary parts, and the module property
-follows from it and the characterisation of `condExpL2` by set integrals.
+$`E[\cdot | m]` by $`m`-measurability and its integrals over $`m`-measurable sets of finite measure
+({name}`TauCeti.ae_eq_condExpLinftyCLM_of_forall_setIntegral_eq`). The scalar integral identity
+reduces to the real-valued case by splitting $`\psi` into its real and imaginary parts, and the
+module property follows from it and the characterisation of {name}`MeasureTheory.condExpL2` by set
+integrals.
 -/
 
 public section
@@ -47,8 +54,8 @@ variable {α : Type*} (𝕜 : Type*) [RCLike 𝕜] {F : Type*} [NormedAddCommGro
   [CompleteSpace F] [NormedSpace 𝕜 F]
   {m' m m0 : MeasurableSpace α} {hm : m ≤ m0} {μ : Measure α} [SigmaFinite (μ.trim hm)]
 
-/-- **Tower law.** For sub-σ-algebras `m' ≤ m ≤ m0` on which `μ` is σ-finite,
-`E[E[g | m] | m'] = E[g | m']`. -/
+/-- *Tower law.* For sub-σ-algebras $`m' \le m \le m_0` on which {lean}`μ` is σ-finite,
+$`E[E[g | m] | m'] = E[g | m']`. -/
 theorem condExpLinftyCLM_condExpLinftyCLM_of_le (hm' : m' ≤ m)
     [SigmaFinite (μ.trim (hm'.trans hm))] (g : Lp F ∞ μ) :
     condExpLinftyCLM 𝕜 F (hm'.trans hm) μ (condExpLinftyCLM 𝕜 F hm μ g) =
@@ -61,8 +68,8 @@ theorem condExpLinftyCLM_condExpLinftyCLM_of_le (hm' : m' ≤ m)
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] [NormedSpace 𝕜 G]
 
-/-- **The conditional expectation commutes with continuous real-linear maps**:
-`E[L ∘ g | m] = L ∘ E[g | m]`. -/
+/-- *The conditional expectation commutes with continuous real-linear maps*:
+$`E[L \circ g | m] = L \circ E[g | m]`. -/
 theorem condExpLinftyCLM_compLp (L : F →L[ℝ] G) (g : Lp F ∞ μ) :
     condExpLinftyCLM 𝕜 G hm μ (L.compLp g) = L.compLp (condExpLinftyCLM 𝕜 F hm μ g) := by
   refine Lp.ext (EventuallyEq.trans ?_ (EventuallyEq.symm (L.coeFn_compLp _)))
@@ -75,7 +82,7 @@ theorem condExpLinftyCLM_compLp (L : F →L[ℝ] G) (g : Lp F ∞ μ) :
     exact setIntegral_congr_ae (hm s hs) ((L.coeFn_compLp g).mono fun x hx _ ↦ hx.symm)
   · exact L.continuous.comp_aestronglyMeasurable (aestronglyMeasurable_condExpLinftyCLM 𝕜 g)
 
-/-- **Conjugation.** For a scalar-valued class, `E[conj g | m] = conj E[g | m]`. -/
+/-- *Conjugation.* For a scalar-valued class, $`E[\overline{g} | m] = \overline{E[g | m]}`. -/
 theorem condExpLinftyCLM_conj_ae_eq (g : Lp 𝕜 ∞ μ) :
     condExpLinftyCLM 𝕜 𝕜 hm μ ((RCLike.conjCLE (K := 𝕜) : 𝕜 →L[ℝ] 𝕜).compLp g) =ᵐ[μ]
       fun x ↦ conj (condExpLinftyCLM 𝕜 𝕜 hm μ g x) := by
@@ -84,8 +91,9 @@ theorem condExpLinftyCLM_conj_ae_eq (g : Lp 𝕜 ∞ μ) :
     with x hx
   simp [hx]
 
-/-- The conditional expectation on `L∞` preserves integrals against integrable `m`-measurable
-functions `ψ` with values in any `RCLike` field `𝕜'` acting on `F`: `∫ ψ • E[g | m] = ∫ ψ • g`. -/
+/-- The conditional expectation on $`L^\infty` preserves integrals against integrable
+{lean}`m`-measurable functions {lean}`ψ` with values in any {name}`RCLike` field {lean}`𝕜'` acting
+on {lean}`F`: $`\int \psi \bullet E[g | m] = \int \psi \bullet g`. -/
 theorem integral_smul_condExpLinftyCLM_of_aestronglyMeasurable' {𝕜' : Type*} [RCLike 𝕜']
     [NormedSpace 𝕜' F] [IsScalarTower ℝ 𝕜' F] (g : Lp F ∞ μ) {ψ : α → 𝕜'}
     (hψm : AEStronglyMeasurable[m] ψ μ) (hψ : Integrable ψ μ) :
@@ -121,8 +129,9 @@ theorem integral_smul_condExpLinftyCLM_of_aestronglyMeasurable' {𝕜' : Type*} 
         integral_congr_ae ((L.coeFn_compLp g).mono fun x hx ↦ by simp only [hx, L,
           ContinuousLinearMap.lsmul_apply])
 
-/-- **Module property.** For `φ ∈ L∞(μ)` and an `m`-measurable `k ∈ L²(μ)`, the `L²` projection
-onto the `m`-measurable classes sends `φ k` to `E[φ | m] k`. -/
+/-- *Module property.* For $`\varphi \in L^\infty(\mu)` and an {lean}`m`-measurable
+$`k \in L^2(\mu)`, the $`L^2` projection onto the {lean}`m`-measurable classes sends $`\varphi k` to
+$`E[\varphi | m] k`. -/
 theorem condExpL2_mul_ae_eq (φ : Lp 𝕜 ∞ μ) {k : α → 𝕜} (hk : MemLp k 2 μ)
     (hkm : AEStronglyMeasurable[m] k μ) :
     (condExpL2 𝕜 𝕜 hm (((Lp.memLp φ).mul hk).toLp (⇑φ * k)) : α → 𝕜) =ᵐ[μ]

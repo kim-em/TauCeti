@@ -10,29 +10,33 @@ public import Mathlib.MeasureTheory.Measure.WithDensityFinite
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deterministic eventual bounds for almost everywhere small sequences
 
-If real functions `Y n` are almost everywhere eventually below every positive constant, then a
-single deterministic sequence `δ n → 0` eventually bounds them almost everywhere.
+If real functions $`Y(n)` are almost everywhere eventually below every positive constant, then a
+single deterministic sequence $`\delta n \to 0` eventually bounds them almost everywhere.
 
 Truncation arguments for random matrices use this to replace a random truncation level by a
 deterministic one, so that the truncated entries remain independent and identically distributed.
 
 The measure only needs to be s-finite: an s-finite measure has the same null sets as the finite
-measure `Measure.toFinite`.
+measure {name (full := MeasureTheory.Measure.toFinite)}`Measure.toFinite`.
 
 ## Main statements
 
-* `TauCeti.MeasureTheory.exists_tendsto_zero_ae_eventually_le`: a deterministic null sequence
-  eventually bounds functions that are almost everywhere eventually below every positive constant.
+* {forward}`TauCeti.MeasureTheory.exists_tendsto_zero_ae_eventually_le`: a deterministic null
+  sequence eventually bounds functions that are almost everywhere eventually below every positive
+  constant.
 
 ## Implementation notes
 
-For each level `1 / (k + 1)`, continuity from above yields an index after which the level is
-exceeded only on a set of measure at most `2⁻ᵏ`. The first Borel–Cantelli lemma then lets `δ n`
-step down through these levels.
+For each level $`1 / (k + 1)`, continuity from above yields an index after which the level is
+exceeded only on a set of measure at most $`2^{-k}`. The first Borel–Cantelli lemma then lets
+$`\delta n` step down through these levels.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace TauCeti.MeasureTheory
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {Y : ℕ → Ω → ℝ}
 
-/-- The finite-measure case of `exists_tendsto_zero_ae_eventually_le`. -/
+/-- The finite-measure case of {forward}`exists_tendsto_zero_ae_eventually_le`. -/
 private theorem exists_tendsto_zero_ae_eventually_le_of_isFiniteMeasure [IsFiniteMeasure μ]
     (hY : ∀ n, AEMeasurable (Y n) μ) (h : ∀ ε > 0, ∀ᵐ ω ∂μ, ∀ᶠ n in atTop, Y n ω ≤ ε) :
     ∃ δ : ℕ → ℝ, Tendsto δ atTop (𝓝 0) ∧ ∀ᵐ ω ∂μ, ∀ᶠ n in atTop, Y n ω ≤ δ n := by
@@ -82,9 +86,9 @@ private theorem exists_tendsto_zero_ae_eventually_le_of_isFiniteMeasure [IsFinit
   simp only [hB, mem_iUnion, mem_ofPred_eq, exists_prop, not_exists, not_and, not_lt] at this
   exact this n hNκ
 
-/-- If real functions `Y n` are almost everywhere eventually below every positive constant, then
-some deterministic sequence `δ n → 0` almost everywhere eventually bounds `Y n`. The measure is
-only required to be s-finite. -/
+/-- If real functions $`Y(n)` are almost everywhere eventually below every positive constant, then
+some deterministic sequence $`\delta n \to 0` almost everywhere eventually bounds $`Y(n)`. The
+measure is only required to be s-finite. -/
 theorem exists_tendsto_zero_ae_eventually_le [SFinite μ] (hY : ∀ n, AEMeasurable (Y n) μ)
     (h : ∀ ε > 0, ∀ᵐ ω ∂μ, ∀ᶠ n in atTop, Y n ω ≤ ε) :
     ∃ δ : ℕ → ℝ, Tendsto δ atTop (𝓝 0) ∧ ∀ᵐ ω ∂μ, ∀ᶠ n in atTop, Y n ω ≤ δ n := by

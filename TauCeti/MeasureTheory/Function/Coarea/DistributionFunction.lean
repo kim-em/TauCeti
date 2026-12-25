@@ -15,60 +15,64 @@ import Mathlib.Topology.Perfect
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distribution function and regular level integrals
 
-Let `h : E → ℝ` be a function on a finite-dimensional real inner product space of dimension `n`,
-and let `R = {x | Dh(x) ≠ 0}` be its regular set, where `Dh` is the totalized Fréchet derivative
-(zero at points of nondifferentiability). Weighting the regular part of the level surface
-`{h = t}` by the reciprocal gradient norm gives the level integral
+Let $`h : E \to \mathbb{R}` be a function on a finite-dimensional real inner product space of
+dimension $`n`, and let $`R = \{x \mid Dh(x) \ne 0\}` be its regular set, where $`Dh` is the
+totalized Fréchet derivative (zero at points of nondifferentiability). Weighting the regular part of
+the level surface $`\{h = t\}` by the reciprocal gradient norm gives the level integral
 
-`m(t) = ∫_{R ∩ {h = t}} ‖Dh‖⁻¹ dHⁿ⁻¹`,
+$`m(t) = \int_{R \cap \{h = t\}} \|Dh\|^{-1} \, dH^{n-1}`,
 
-for the normalized Euclidean Hausdorff measure `Hⁿ⁻¹ = μHE[n - 1]`. By the coarea formula these
-level integrals recover the volume of the regular part of every preimage:
+for the normalized Euclidean Hausdorff measure $`H^{n-1} = \mu\mathrm{HE}[n - 1]`. By the coarea
+formula these level integrals recover the volume of the regular part of every preimage:
 
-`|h⁻¹(I) ∩ R| = ∫_I m(t) dt`
+$`|h^{-1}(I) \cap R| = \int_I m(t) dt`
 
-for every measurable `I ⊆ ℝ` (`MeasureTheory.volume_preimage_inter_setOf_fderiv_ne_zero`, in
-`TauCeti.MeasureTheory.Function.Coarea.Integral`). No measurability, continuity or Lipschitz
-hypothesis on `h` is needed.
+for every measurable $`I \subseteq \mathbb{R}`
+({name}`MeasureTheory.volume_preimage_inter_setOf_fderiv_ne_zero`, in
+{module}`TauCeti.MeasureTheory.Function.Coarea.Integral`). No measurability, continuity or Lipschitz
+hypothesis on $`h` is needed.
 
-The critical set `{Dh = 0}` can only add volume to the superlevel sets. So if the distribution
-function `μ(t) = |{h > t}|` is finite for `t > 0`, it is differentiable at almost every `t > 0`,
-and there
+The critical set $`\{Dh = 0\}` can only add volume to the superlevel sets. So if the distribution
+function $`\mu(t) = |\{h > t\}|` is finite for $`t > 0`, it is differentiable at almost every
+$`t > 0`, and there
 
-`m(t) ≤ -μ'(t)`
+$`m(t) \le -\mu'(t)`
 
-(`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv`). This is the comparison of
-the level integrals of a function with the derivative of its distribution function used in proofs
-of the Pólya–Szegő inequality: by the coarea formula, a convex integral of the gradient
-`∫ Φ(‖∇h‖)` is an integral over levels, and on each level Jensen's inequality and the
-isoperimetric inequality bound the level contribution below in terms of `m(t)` and the perimeter
-of `{h > t}`.
+({forward}`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv`). This is the
+comparison of the level integrals of a function with the derivative of its distribution function
+used in proofs of the Pólya–Szegő inequality: by the coarea formula, a convex integral of the
+gradient $`\int \Phi(\|\nabla h\|)` is an integral over levels, and on each level Jensen's
+inequality and the isoperimetric inequality bound the level contribution below in terms of $`m(t)`
+and the perimeter of $`\{h > t\}`.
 
-Equality holds when the critical values are negligible. If `h` is almost everywhere measurable
-and the image `h({Dh = 0})` is a null set, then `m(t) = -μ'(t)` at almost every `t > 0`
-(`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv`). The critical set may
-still have positive volume. Its contribution to the distribution function is the cumulative
-function of the pushforward of volume on it under `h`. That measure is carried by the null set of
-critical values, so it is singular, and by the Vitali differentiation theorem its ratio to
-Lebesgue measure on small intervals tends to zero almost everywhere. This is the case of a radial
+Equality holds when the critical values are negligible. If $`h` is almost everywhere measurable and
+the image $`h(\{Dh = 0\})` is a null set, then $`m(t) = -\mu'(t)` at almost every $`t > 0`
+({forward}`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv`). The critical set
+may still have positive volume. Its contribution to the distribution function is the cumulative
+function of the pushforward of volume on it under $`h`. That measure is carried by the null set of
+critical values, so it is singular, and by the Vitali differentiation theorem its ratio to Lebesgue
+measure on small intervals tends to zero almost everywhere. This is the case of a radial
 rearrangement, whose critical values form a null set.
 
 ## Main results
 
-* `MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv`: `m(t) ≤ -μ'(t)` for almost
-  every `t > 0`.
-* `MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv`: `m(t) = -μ'(t)` for almost
-  every `t > 0` when the critical values form a null set.
+* {forward}`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv`:
+  $`m(t) \le -\mu'(t)` for almost every $`t > 0`.
+* {forward}`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv`: $`m(t) = -\mu'(t)`
+  for almost every $`t > 0` when the critical values form a null set.
 
 ## References
 
 * G. Bianchi, R. J. Gardner, P. Gronchi, M. Kiderlen, *The Pólya–Szegő inequality for smoothing
   rearrangements*, arXiv:2206.09833, the proof of Theorem 5.8.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4 (the coarea formula).
 -/
 
@@ -82,9 +86,9 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {h : E → ℝ}
 
-/-- The critical set only adds volume between two levels: for `u ≤ v`, the superlevel set
-`{h > u}` contains `{h > v}` and the regular part of the slab `{u < h ≤ v}`, whose volume is the
-integral of the level integrals over `(u, v]`. -/
+/-- The critical set only adds volume between two levels: for $`u \le v`, the superlevel set
+$`\{h > u\}` contains $`\{h > v\}` and the regular part of the slab $`\{u < h \le v\}`, whose volume
+is the integral of the level integrals over $`(u, v]`. -/
 private theorem measureReal_setOf_lt_add_toReal_setLIntegral_le {u v : ℝ} (huv : u ≤ v)
     (hu : volume {x | u < h x} ≠ ∞) :
     volume.real {x | v < h x} + (∫⁻ t in Ioc u v,
@@ -115,8 +119,8 @@ private theorem aemeasurable_setLIntegral_inv_enorm_fderiv :
     (measurable_fderiv ℝ h).eNorm.inv.aemeasurable.restrict
   simpa only [finrank_self, Pi.inv_apply] using this
 
-/-- Above a positive level `c`, the level integrals are a.e. finite and their real parts form an
-integrable function whose interval integrals are the integrals of the level integrals. -/
+/-- Above a positive level {lean}`c`, the level integrals are a.e. finite and their real parts form
+an integrable function whose interval integrals are the integrals of the level integrals. -/
 private theorem integrable_indicator_Ioi_toReal_setLIntegral_inv_enorm_fderiv {c : ℝ}
     (hfin : volume {x | c < h x} ≠ ∞) :
     (∀ᵐ t ∂volume.restrict (Ioi c),
@@ -144,7 +148,7 @@ private theorem integrable_indicator_Ioi_toReal_setLIntegral_inv_enorm_fderiv {c
     setIntegral_congr_fun measurableSet_Ioc fun t ht ↦ indicator_of_mem (hsub ht) _,
     integral_toReal hm.restrict (ae_restrict_of_ae_restrict_of_subset hsub hfinite)]
 
-/-- The comparison `m(t) ≤ -μ'(t)` at almost every `t > c`, for a fixed `c > 0`. -/
+/-- The comparison $`m(t) \le -\mu'(t)` at almost every $`t > c`, for a fixed $`c > 0`. -/
 private theorem ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv_of_lt {c : ℝ} (hc : 0 < c)
     (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞) :
     ∀ᵐ t, c < t →
@@ -183,13 +187,14 @@ private theorem ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv_of_lt {c : 
   calc m t = ENNReal.ofReal (m t).toReal := (ENNReal.ofReal_toReal (hfin_t hct).ne).symm
     _ ≤ ENNReal.ofReal (-deriv μr t) := ENNReal.ofReal_le_ofReal hle
 
-/-- **The level integrals are bounded by the derivative of the distribution function.** If the
-superlevel sets `{h > t}` have finite volume for `t > 0`, then at almost every `t > 0`
+/-- *The level integrals are bounded by the derivative of the distribution function.* If the
+superlevel sets $`\{h > t\}` have finite volume for $`t > 0`, then at almost every $`t > 0`
 
-`∫_{{h = t} ∩ {Dh ≠ 0}} ‖Dh‖⁻¹ dHⁿ⁻¹ ≤ -μ'(t)`,
+$`\int_{\{h = t\} \cap \{Dh \ne 0\}} \|Dh\|^{-1} \, dH^{n-1} \le -\mu'(t)`,
 
-where `μ(t) = |{h > t}|` is the distribution function. Since `μ` is antitone on `(0, ∞)`, it is
-differentiable at almost every `t > 0`, so `deriv` is its actual derivative there. -/
+where $`\mu(t) = |\{h > t\}|` is the distribution function. Since $`\mu` is antitone on
+$`(0, \infty)`, it is differentiable at almost every $`t > 0`, so {name}`deriv` is its actual
+derivative there. -/
 theorem ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv
     (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞) :
     ∀ᵐ t, 0 < t →
@@ -201,9 +206,11 @@ theorem ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv
   obtain ⟨k, hk⟩ := exists_nat_one_div_lt htpos
   exact ht k hk
 
-/-- The exact drop of the distribution function between two levels `c ≤ u ≤ v`: the regular part
-of the slab `{u < h ≤ v}` contributes the integral of the level integrals over `(u, v]`, and its
-critical part is measured by the pushforward under `h` of volume on `{Dh = 0} ∩ {h > c}`. -/
+/-- The exact drop of the distribution function between two levels $`c \le u \le v`: the regular
+part of the slab $`\{u < h \le v\}` contributes the integral of the level integrals over $`(u, v]`,
+and its critical part is measured by the pushforward under {lean}`h` of volume on
+$`\{Dh = 0\} \cap \{h > c\}`.
+-/
 private theorem measureReal_setOf_lt_eq_add_add {c u v : ℝ} (hh : AEMeasurable h)
     (hcu : c ≤ u) (huv : u ≤ v) (hu : volume {x | u < h x} ≠ ∞) :
     volume.real {x | u < h x} = volume.real {x | v < h x} +
@@ -241,8 +248,8 @@ private theorem measureReal_setOf_lt_eq_add_add {c u v : ℝ} (hh : AEMeasurable
     ENNReal.toReal_add (ne_top_of_le_ne_top hfin (le_self_add.trans le_self_add))
       (ne_top_of_le_ne_top hfin (le_add_self.trans le_self_add))]
 
-/-- The equality `m(t) = -μ'(t)` at almost every `t > c`, for a fixed `c > 0`, when the critical
-values of `h` form a null set. -/
+/-- The equality $`m(t) = -\mu'(t)` at almost every $`t > c`, for a fixed $`c > 0`, when the
+critical values of {lean}`h` form a null set. -/
 private theorem ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv_of_lt (hh : AEMeasurable h)
     {c : ℝ} (hc : 0 < c) (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞)
     (hcrit : volume (h '' {x | fderiv ℝ h x = 0}) = 0) :
@@ -301,16 +308,16 @@ private theorem ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv_of_lt (hh :
   calc m t = ENNReal.ofReal (m t).toReal := (ENNReal.ofReal_toReal (hfin_t hct).ne).symm
     _ = ENNReal.ofReal (-deriv μr t) := by congr 1; linarith
 
-/-- **The level integrals equal the derivative of the distribution function** when the critical
-values are negligible. Let `h` be almost everywhere measurable, with superlevel sets `{h > t}` of
-finite volume for `t > 0`, and suppose that the image under `h` of its critical set `{Dh = 0}` is
-a null set. Then at almost every `t > 0`
+/-- *The level integrals equal the derivative of the distribution function* when the critical values
+are negligible. Let {lean}`h` be almost everywhere measurable, with superlevel sets $`\{h > t\}` of
+finite volume for $`t > 0`, and suppose that the image under {lean}`h` of its critical set
+$`\{Dh = 0\}` is a null set. Then at almost every $`t > 0`
 
-`∫_{{h = t} ∩ {Dh ≠ 0}} ‖Dh‖⁻¹ dHⁿ⁻¹ = -μ'(t)`,
+$`\int_{\{h = t\} \cap \{Dh \ne 0\}} \|Dh\|^{-1} \, dH^{n-1} = -\mu'(t)`,
 
-where `μ(t) = |{h > t}|` is the distribution function. The critical set may have positive volume;
-its contribution to `μ` is then a singular function of the level, with derivative zero almost
-everywhere. -/
+where $`\mu(t) = |\{h > t\}|` is the distribution function. The critical set may have positive
+volume; its contribution to $`\mu` is then a singular function of the level, with derivative zero
+almost everywhere. -/
 theorem ae_setLIntegral_inv_enorm_fderiv_eq_ofReal_neg_deriv (hh : AEMeasurable h)
     (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞)
     (hcrit : volume (h '' {x | fderiv ℝ h x = 0}) = 0) :

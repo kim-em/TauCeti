@@ -15,11 +15,13 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
+set_option doc.verso true
+
 /-!
 # Polygonal approximation of absolutely continuous curves
 
 Absolutely continuous curves in finite-dimensional real normed spaces admit polygonal
-approximations with the same endpoints, converging uniformly and with their derivatives in `L¹`.
+approximations with the same endpoints, converging uniformly and with their derivatives in $`L^1`.
 The construction integrates finite interval step functions and corrects their average velocity.
 -/
 
@@ -146,7 +148,8 @@ private theorem exists_polygonal_error_le [FiniteDimensional ℝ E] {γ : ℝ �
 
 omit [CompleteSpace E] in
 /-- Every absolutely continuous curve in a finite-dimensional real normed space admits polygonal
-approximations with the same endpoints, converging uniformly and with their derivatives in `L¹`. -/
+approximations with the same endpoints, converging uniformly and with their derivatives in $`L^1`.
+-/
 theorem exists_polygonal_approximation [FiniteDimensional ℝ E] {γ : ℝ → E}
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a < b) :
     ∃ γn : ℕ → ℝ → E,

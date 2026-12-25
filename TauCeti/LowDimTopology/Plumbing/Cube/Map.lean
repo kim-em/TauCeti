@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling plumbing cubes along an equivalence
 
-An equivalence `e : V ≃ W` of vertex sets identifies the lattices `V → ℤ` and `W → ℤ`, the
-coordinate of `x` at `v` becoming the coordinate of `x ∘ e.symm` at `e v`, and with them the
-cubes of the two lattices: `TauCeti.PlumbingCube.map e` sends the cube `(x, S)` to the cube
-`(x ∘ e.symm, e(S))`. This relabelling is a bijection on cubes, inverted by `e.symm`, preserves
-dimensions, and commutes with taking lower and upper faces. It is the identification of cubes
-behind isomorphisms of plumbing graphs and changes of the order of the vertices.
+An equivalence $`e : V \simeq W` of vertex sets identifies the lattices $`V \to \mathbb{Z}` and
+$`W \to \mathbb{Z}`, the coordinate of $`x` at $`v` becoming the coordinate of $`x \circ e^{-1}` at
+$`e(v)`, and with them the cubes of the two lattices: {forward_lean}`TauCeti.PlumbingCube.map e`
+sends the cube $`(x, S)` to the cube $`(x \circ e^{-1}, e(S))`. This relabelling is a bijection on
+cubes, inverted by {name}`Equiv.symm` of $`e`, preserves dimensions, and commutes with taking lower
+and upper faces. It is the identification of cubes behind isomorphisms of plumbing graphs and
+changes of the order of the vertices.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.map`: the relabelling of a cube along an equivalence of vertex sets.
+* {forward}`TauCeti.PlumbingCube.map`: the relabelling of a cube along an equivalence of vertex
+  sets.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.map_map`, `TauCeti.PlumbingCube.map_symm_map`,
-  `TauCeti.PlumbingCube.map_map_symm`: functoriality, and the inverse relabelling.
-* `TauCeti.PlumbingCube.map_lowerFace`, `TauCeti.PlumbingCube.map_upperFace`: relabelling commutes
-  with taking faces.
-* `TauCeti.PlumbingGraph.cubeVertex_comp_symm`: relabelling commutes with taking the vertices of
-  a cube.
+* {forward}`TauCeti.PlumbingCube.map_map`, {forward}`TauCeti.PlumbingCube.map_symm_map`,
+  {forward}`TauCeti.PlumbingCube.map_map_symm`: functoriality, and the inverse relabelling.
+* {forward}`TauCeti.PlumbingCube.map_lowerFace`, {forward}`TauCeti.PlumbingCube.map_upperFace`:
+  relabelling commutes with taking faces.
+* {forward}`TauCeti.PlumbingGraph.cubeVertex_comp_symm`: relabelling commutes with taking the
+  vertices of a cube.
 -/
 
 public section
@@ -39,13 +44,14 @@ namespace PlumbingCube
 
 variable {V W X : Type*}
 
-/-- The relabelling of a cube along an equivalence `e : V ≃ W` of vertex sets: the cube `(x, S)`
-goes to `(x ∘ e.symm, e(S))`, whose base point has coordinate `x v` at `e v`. -/
+/-- The relabelling of a cube along an equivalence $`e : V \simeq W` of vertex sets: the cube
+$`(x, S)` goes to $`(x \circ e^{-1}, e(S))`, whose base point has coordinate $`x(v)` at $`e(v)`. -/
 def map (e : V ≃ W) (C : PlumbingCube V) : PlumbingCube W where
   base := C.base ∘ e.symm
   directions := C.directions.map e.toEmbedding
 
-/-- The base point of the relabelled cube is the base point of the cube read through `e.symm`. -/
+/-- The base point of the relabelled cube is the base point of the cube read through {lean}`e.symm`.
+-/
 @[simp]
 theorem map_base (e : V ≃ W) (C : PlumbingCube V) : (C.map e).base = C.base ∘ e.symm :=
   (rfl)
@@ -79,12 +85,12 @@ theorem map_map (e : V ≃ W) (f : W ≃ X) (C : PlumbingCube V) :
   · rfl
   · simp only [map_directions, Finset.map_map, Equiv.trans_toEmbedding]
 
-/-- Relabelling along `e` and then along `e.symm` gives the cube back. -/
+/-- Relabelling along {lean}`e` and then along {lean}`e.symm` gives the cube back. -/
 @[simp]
 theorem map_symm_map (e : V ≃ W) (C : PlumbingCube V) : (C.map e).map e.symm = C := by
   rw [map_map, Equiv.self_trans_symm, map_refl]
 
-/-- Relabelling along `e.symm` and then along `e` gives the cube back. -/
+/-- Relabelling along {lean}`e.symm` and then along {lean}`e` gives the cube back. -/
 @[simp]
 theorem map_map_symm (e : V ≃ W) (D : PlumbingCube W) : (D.map e.symm).map e = D := by
   rw [map_map, Equiv.symm_trans_self, map_refl]
@@ -110,8 +116,8 @@ theorem map_lowerFace (e : V ≃ W) (C : PlumbingCube V) {v : V} (hv : v ∈ C.d
     (C.lowerFace v hv).map e = (C.map e).lowerFace (e v) ((C.apply_mem_map_directions e).2 hv) := by
   rw [lowerFace_def, lowerFace_def, map_eraseDirection]
 
-/-- Relabelling commutes with taking the upper face in a direction: a step along `E_v` becomes a
-step along `E_(e v)`. -/
+/-- Relabelling commutes with taking the upper face in a direction: a step along $`E_v` becomes a
+step along $`E_{e v}`. -/
 theorem map_upperFace (e : V ≃ W) (C : PlumbingCube V) {v : V} (hv : v ∈ C.directions) :
     (C.upperFace v hv).map e = (C.map e).upperFace (e v) ((C.apply_mem_map_directions e).2 hv) := by
   ext1

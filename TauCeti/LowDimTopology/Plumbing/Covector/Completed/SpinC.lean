@@ -7,72 +7,77 @@ module
 
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.LowDimTopology.Plumbing.Covector.Completed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed lattice complex splits over the spin^c structures
 
-Let `P` be a plumbing graph. The completed lattice complex on characteristic covectors
-(`TauCeti.PlumbingGraph.completedCovectorDifferential`) has as chains the arbitrary functions
-from the generators `[K, E]` to `𝔽₂⟦U⟧`. The characteristic covectors `K` modulo `2 A (V → ℤ)`
-form the characteristic orbits `TauCeti.PlumbingGraph.characteristicOrbits`, which for a
-negative-definite plumbing index the (torsion) spin^c structures of the boundary three-manifold.
-Zemke's comparison of lattice homology with Heegaard Floer homology identifies the two theories
-one spin^c structure at a time, so it needs the completed lattice complex and its homology as a
-product of one summand for each orbit. This file constructs that splitting.
+Let $`P` be a plumbing graph. The completed lattice complex on characteristic covectors
+({name}`TauCeti.PlumbingGraph.completedCovectorDifferential`) has as chains the arbitrary functions
+from the generators $`[K, E]` to $`\mathbb{F}_2[[U]]`. The characteristic covectors $`K` modulo
+$`2 A (V \to \mathbb{Z})` form the characteristic orbits
+{name}`TauCeti.PlumbingGraph.characteristicOrbits`, which for a negative-definite plumbing index the
+(torsion) spin^c structures of the boundary three-manifold. Zemke's comparison of lattice homology
+with Heegaard Floer homology identifies the two theories one spin^c structure at a time, so it needs
+the completed lattice complex and its homology as a product of one summand for each orbit. This file
+constructs that splitting.
 
-* **The differential preserves the orbits.** A generator `D` occurs in the differential of a
-  generator `C` only when the covectors of `C` and `D` lie in the same orbit
-  (`characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero`
-  in the namespace `TauCeti.PlumbingGraph`, proved with the finitely supported complex in
-  `TauCeti.LowDimTopology.Plumbing.Covector.Cube`): the faces of `[K, E]` are `[K, E ∖ v]` and
-  `[K + 2 v*, E ∖ v]`. This is the input of the splitting below.
-* **The summand of an orbit.** The completed chains of the orbit `o` are the arbitrary functions
-  from the generators whose covector lies in `o` to `𝔽₂⟦U⟧`
-  (`TauCeti.PlumbingGraph.CompletedCovectorOrbitChain`), with the restricted differential
-  (`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential`), whose components are the same
-  finite sums as those of the completed differential
-  (`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential_apply`). It squares to zero
-  (`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential_comp_self`).
-* **The splitting of the chains.** Restricting a completed chain to each orbit is an isomorphism
-  of `𝔽₂⟦U⟧`-modules from the completed chains onto the product of the summands
-  (`TauCeti.PlumbingGraph.completedCovectorChainEquivPi`), and it carries the completed
+* *The differential preserves the orbits.* A generator $`D` occurs in the differential of a
+  generator $`C` only when the covectors of $`C` and $`D` lie in the same orbit
+  ({name (full := TauCeti.PlumbingGraph.characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero)}`characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero`
+  in the namespace {name}`TauCeti.PlumbingGraph`, proved with the finitely supported complex in
+  {module}`TauCeti.LowDimTopology.Plumbing.Covector.Cube`): the faces of $`[K, E]` are
+  $`[K, E \setminus v]` and $`[K + 2 v^*, E \setminus v]`. This is the input of the splitting below.
+* *The summand of an orbit.* The completed chains of the orbit $`o` are the arbitrary functions from
+  the generators whose covector lies in $`o` to $`\mathbb{F}_2[[U]]`
+  ({forward}`TauCeti.PlumbingGraph.CompletedCovectorOrbitChain`), with the restricted differential
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential`), whose components are the
+  same finite sums as those of the completed differential
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential_apply`). It squares to zero
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential_comp_self`).
+* *The splitting of the chains.* Restricting a completed chain to each orbit is an isomorphism of
+  $`\mathbb{F}_2[[U]]`-modules from the completed chains onto the product of the summands
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorChainEquivPi`), and it carries the completed
   differential to the product of the restricted differentials
-  (`TauCeti.PlumbingGraph.completedCovectorChainEquivPi_comp_completedCovectorDifferential`).
-* **The splitting of the homology.** Hence the completed lattice homology is, as an
-  `𝔽₂⟦U⟧`-module, the product over the orbits of the homologies of the summands
-  (`TauCeti.PlumbingGraph.completedCovectorHomologyEquivPiOrbit`), the class of a completed cycle
-  going to the family of the classes of its restrictions
-  (`TauCeti.PlumbingGraph.completedCovectorHomologyEquivPiOrbit_mk`).
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorChainEquivPi_comp_completedCovectorDifferential`).
+* *The splitting of the homology.* Hence the completed lattice homology is, as an
+  $`\mathbb{F}_2[[U]]`-module, the product over the orbits of the homologies of the summands
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorHomologyEquivPiOrbit`), the class of a completed
+  cycle going to the family of the classes of its restrictions
+  ({forward}`TauCeti.PlumbingGraph.completedCovectorHomologyEquivPiOrbit_mk`).
 
 On the generators of one orbit the absolute grading of the lattice complex is integral up to a
-constant (`TauCeti.PlumbingGraph.exists_intCast_eq_covectorGrading_sub_covectorGrading`), so each
-summand carries an integral relative grading with a rational absolute lift, as `HF⁻` of one spin^c
-structure does.
+constant
+({name (scope := "TauCeti.LowDimTopology.Plumbing.Covector.Grading")}`TauCeti.PlumbingGraph.exists_intCast_eq_covectorGrading_sub_covectorGrading`),
+so each summand carries an integral relative grading with a rational absolute lift, as $`HF^-` of
+one spin^c structure does.
 
-The product is over all orbits; no finiteness is assumed. For a negative-definite plumbing there
-are `|det A|` orbits (`TauCeti.PlumbingGraph.natCard_characteristicOrbits`), finitely many, and the
-product is a finite one. Since the completed chains are a full direct product over the
+The product is over all orbits; no finiteness is assumed. For a negative-definite plumbing there are
+$`|\det A|` orbits ({name}`TauCeti.PlumbingGraph.natCard_characteristicOrbits`), finitely many, and
+the product is a finite one. Since the completed chains are a full direct product over the
 generators, no completion argument is involved: the splitting is a regrouping of the generators by
 orbit, and the content is that the differential respects it.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.CompletedCovectorOrbitChain`: the completed chains of one orbit.
-* `TauCeti.PlumbingGraph.completedCovectorChainEquivPi`: the completed chains as the product of
-  the completed chains of the orbits.
-* `TauCeti.PlumbingGraph.completedCovectorOrbitDifferential`: the completed differential of one
-  orbit.
-* `TauCeti.PlumbingGraph.completedCovectorHomologyEquivPiOrbit`: the completed lattice homology as
-  the product of the homologies of the orbits.
+* {forward}`TauCeti.PlumbingGraph.CompletedCovectorOrbitChain`: the completed chains of one orbit.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorChainEquivPi`: the completed chains as the
+  product of the completed chains of the orbits.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorOrbitDifferential`: the completed differential of
+  one orbit.
+* {forward}`TauCeti.PlumbingGraph.completedCovectorHomologyEquivPiOrbit`: the completed lattice
+  homology as the product of the homologies of the orbits.
 
 ## References
 
-* I. Zemke, *The equivalence of lattice and Heegaard Floer homology*,
+* I. Zemke, _The equivalence of lattice and Heegaard Floer homology_,
   [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (the complex on the generators
-  `[K, E]` over `𝔽[[U]]`, and its decomposition over the spin^c structures).
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+  $`[K, E]` over $`\mathbb{F}[[U]]`, and its decomposition over the spin^c structures).
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §2.2.2 (characteristic covectors modulo
-  `2 L` as the spin^c structures of the boundary).
+  $`2 L` as the spin^c structures of the boundary).
 -/
 
 public section
@@ -85,22 +90,22 @@ variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
 /-! ### The completed chains of one orbit -/
 
-/-- The completed chains of the characteristic orbit `o`: the arbitrary functions to `𝔽₂⟦U⟧` from
-the generators `[K, E]` whose covector `K` lies in `o`. -/
+/-- The completed chains of the characteristic orbit {lean}`o`: the arbitrary functions to
+$`\mathbb{F}_2[[U]]` from the generators $`[K, E]` whose covector $`K` lies in {lean}`o`. -/
 abbrev CompletedCovectorOrbitChain (o : P.characteristicOrbits) : Type _ :=
   {C : P.CovectorCube // P.characteristicOrbit C.covector = o} → PowerSeries (ZMod 2)
 
-/-- **The completed chains split over the orbits.** A completed chain is the family of its
+/-- *The completed chains split over the orbits.* A completed chain is the family of its
 restrictions to the generators of each characteristic orbit
-(`completedCovectorChainEquivPi_apply`). -/
+({forward}`completedCovectorChainEquivPi_apply`). -/
 noncomputable def completedCovectorChainEquivPi :
     P.CompletedCovectorChain ≃ₗ[PowerSeries (ZMod 2)] ∀ o, P.CompletedCovectorOrbitChain o :=
   (LinearEquiv.piCongrLeft (PowerSeries (ZMod 2)) (fun _ => PowerSeries (ZMod 2))
       (Equiv.sigmaFiberEquiv fun C : P.CovectorCube => P.characteristicOrbit C.covector)).symm.trans
     (LinearEquiv.piCurry (PowerSeries (ZMod 2)) fun _ _ => PowerSeries (ZMod 2))
 
-/-- The component of the orbit `o` of a completed chain is its restriction to the generators of
-`o`. -/
+/-- The component of the orbit {lean}`o` of a completed chain is its restriction to the generators
+of {lean}`o`. -/
 @[simp]
 theorem completedCovectorChainEquivPi_apply (c : P.CompletedCovectorChain)
     (o : P.characteristicOrbits)
@@ -121,9 +126,9 @@ theorem completedCovectorChainEquivPi_symm_apply (c : ∀ o, P.CompletedCovector
   rw [LinearEquiv.apply_symm_apply] at h
   exact h.symm
 
-/-- The completed differential of the orbit `o`: extend a completed chain of `o` by zero to the
-other orbits, apply the completed differential, and restrict to `o` again. Its components are the
-finite sums of `completedCovectorOrbitDifferential_apply`. -/
+/-- The completed differential of the orbit {lean}`o`: extend a completed chain of {lean}`o` by zero
+to the other orbits, apply the completed differential, and restrict to {lean}`o` again. Its
+components are the finite sums of {forward}`completedCovectorOrbitDifferential_apply`. -/
 noncomputable def completedCovectorOrbitDifferential (o : P.characteristicOrbits) :
     P.CompletedCovectorOrbitChain o →ₗ[PowerSeries (ZMod 2)] P.CompletedCovectorOrbitChain o := by
   classical
@@ -131,10 +136,10 @@ noncomputable def completedCovectorOrbitDifferential (o : P.characteristicOrbits
     P.completedCovectorDifferential ∘ₗ P.completedCovectorChainEquivPi.symm.toLinearMap ∘ₗ
       LinearMap.single (PowerSeries (ZMod 2)) _ o
 
-/-- The component at a generator `D` of the completed differential of a chain is a sum over the
-generators of the orbit of `D` only: by
-`characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero` the other terms
-vanish. -/
+/-- The component at a generator {lean}`D` of the completed differential of a chain is a sum over
+the generators of the orbit of {lean}`D` only: by
+{name}`characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero` the other
+terms vanish. -/
 private theorem completedCovectorDifferential_apply_eq_finsum_orbit
     (c : P.CompletedCovectorChain) {o : P.characteristicOrbits}
     (D : {C : P.CovectorCube // P.characteristicOrbit C.covector = o}) :
@@ -151,10 +156,10 @@ private theorem completedCovectorDifferential_apply_eq_finsum_orbit
   exact (P.characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero
     hCD).symm.trans D.property
 
-/-- **The components of the completed differential of an orbit.** The component at a generator
-`D` of the orbit `o` is the sum, over the generators `C` of `o`, of the coefficient of `D` in the
-differential of `C` times the component of the chain at `C`; only finitely many terms are
-nonzero. -/
+/-- *The components of the completed differential of an orbit.* The component at a generator
+{lean}`D` of the orbit {lean}`o` is the sum, over the generators $`C` of {lean}`o`, of the
+coefficient of {lean}`D` in the differential of $`C` times the component of the chain at $`C`; only
+finitely many terms are nonzero. -/
 theorem completedCovectorOrbitDifferential_apply {o : P.characteristicOrbits}
     (c : P.CompletedCovectorOrbitChain o)
     (D : {C : P.CovectorCube // P.characteristicOrbit C.covector = o}) :
@@ -169,7 +174,7 @@ theorem completedCovectorOrbitDifferential_apply {o : P.characteristicOrbits}
   obtain ⟨C, rfl⟩ := C
   rw [completedCovectorChainEquivPi_symm_apply, LinearMap.single_apply, Pi.single_eq_same]
 
-/-- **The completed differential splits over the orbits.** Restricting to the orbits carries the
+/-- *The completed differential splits over the orbits.* Restricting to the orbits carries the
 completed differential to the product of the completed differentials of the orbits. -/
 theorem completedCovectorChainEquivPi_comp_completedCovectorDifferential :
     P.completedCovectorChainEquivPi.toLinearMap ∘ₗ P.completedCovectorDifferential =
@@ -190,7 +195,7 @@ theorem completedCovectorOrbitDifferential_completedCovectorChainEquivPi
     (LinearMap.congr_fun P.completedCovectorChainEquivPi_comp_completedCovectorDifferential c)
     o).symm
 
-/-- **The completed differential of each orbit squares to zero**, since it is the restriction of
+/-- *The completed differential of each orbit squares to zero*, since it is the restriction of
 the completed differential to the generators of the orbit. -/
 theorem completedCovectorOrbitDifferential_comp_self (o : P.characteristicOrbits) :
     P.completedCovectorOrbitDifferential o ∘ₗ P.completedCovectorOrbitDifferential o = 0 := by
@@ -205,11 +210,11 @@ theorem completedCovectorOrbitDifferential_comp_self (o : P.characteristicOrbits
 
 /-! ### The splitting of the completed lattice homology -/
 
-/-- **The completed lattice homology splits over the spin^c structures.** The homology of the
-completed lattice complex is, as an `𝔽₂⟦U⟧`-module, the product over the characteristic orbits of
-the homologies of the completed complexes of the orbits. The class of a completed cycle goes to the
-family of the classes of its restrictions to the orbits
-(`completedCovectorHomologyEquivPiOrbit_mk`). -/
+/-- *The completed lattice homology splits over the spin^c structures.* The homology of the
+completed lattice complex is, as an $`\mathbb{F}_2[[U]]`-module, the product over the characteristic
+orbits of the homologies of the completed complexes of the orbits. The class of a completed cycle
+goes to the family of the classes of its restrictions to the orbits
+({forward}`completedCovectorHomologyEquivPiOrbit_mk`). -/
 noncomputable def completedCovectorHomologyEquivPiOrbit :
     P.completedCovectorDifferential.homology P.completedCovectorDifferential_comp_self ≃ₗ[
         PowerSeries (ZMod 2)]
@@ -220,8 +225,8 @@ noncomputable def completedCovectorHomologyEquivPiOrbit :
       P.completedCovectorChainEquivPi_comp_completedCovectorDifferential).trans
     (LinearMap.homologyPiEquiv _ P.completedCovectorOrbitDifferential_comp_self)
 
-/-- The component at the orbit `o` of the class of a completed cycle is the class of its
-restriction to the generators of `o`. -/
+/-- The component at the orbit {lean}`o` of the class of a completed cycle is the class of its
+restriction to the generators of {lean}`o`. -/
 @[simp]
 theorem completedCovectorHomologyEquivPiOrbit_mk
     (z : LinearMap.ker P.completedCovectorDifferential) (o : P.characteristicOrbits) :

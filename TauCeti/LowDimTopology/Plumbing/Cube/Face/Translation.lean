@@ -8,29 +8,32 @@ module
 public import TauCeti.LowDimTopology.Plumbing.Cube.Face.Basic
 public import TauCeti.LowDimTopology.Plumbing.SpinC
 import TauCeti.LowDimTopology.Plumbing.Weight.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation invariance of plumbing-lattice cube weights
 
-Shifting a characteristic covector `k` by `2 * A m`, for the intersection matrix `A` and a lattice
-point `m`, translates Némethi's weight function by `m` up to a constant,
-`χ_{k + 2 A m}(y) = χ_k(y + m) - χ_k(m)`
-(`TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec_eq_sub`).
-Taking maxima over the vertices of a cube, the same holds for the cube weights, and the constant
-cancels in the face exponents, which are differences of cube weights. So the cube based at `x`
-for `k + 2 A m` carries the same face exponents as the cube based at `x + m` for `k`.
+Shifting a characteristic covector $`k` by $`2 \cdot A(m)`, for the intersection matrix $`A` and a
+lattice point $`m`, translates Némethi's weight function by $`m` up to a constant,
+$`\chi_{k + 2 A m}(y) = \chi_k(y + m) - \chi_k(m)`
+({name}`TauCeti.PlumbingGraph.characteristicWeight_addTwoMulVec_eq_sub`). Taking maxima over the
+vertices of a cube, the same holds for the cube weights, and the constant cancels in the face
+exponents, which are differences of cube weights. So the cube based at $`x` for
+$`k + 2 \cdot A(m)` carries the same face exponents as the cube based at $`x + m` for $`k`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicCubeWeight_addTwoMulVec_eq_sub`: translation invariance
-  of the cube weights up to the constant `χ_k(m)`.
-* `TauCeti.PlumbingGraph.characteristicLowerFaceExponent_addTwoMulVec`,
-  `TauCeti.PlumbingGraph.characteristicUpperFaceExponent_addTwoMulVec`: translation invariance of
-  the face exponents.
+* {forward}`TauCeti.PlumbingGraph.characteristicCubeWeight_addTwoMulVec_eq_sub`: translation
+  invariance of the cube weights up to the constant $`\chi_k(m)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicLowerFaceExponent_addTwoMulVec`,
+  {forward}`TauCeti.PlumbingGraph.characteristicUpperFaceExponent_addTwoMulVec`: translation
+  invariance of the face exponents.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3 (the weight function and the cube
   weights).
 -/
@@ -43,9 +46,9 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
-/-- Shifting a characteristic covector by `2 A m` translates the cube weights by `m`, up to the
-constant `χ_k(m)`: the cube based at `x` for `k + 2 A m` has the weight of the cube based at
-`x + m` for `k`, minus `χ_k(m)`. -/
+/-- Shifting a characteristic covector by $`2 \cdot A(m)` translates the cube weights by {lean}`m`,
+up to the constant $`\chi_k(m)`: the cube based at {lean}`x` for $`k + 2 \cdot A(m)` has the weight
+of the cube based at $`x + m` for {lean}`k`, minus $`\chi_k(m)`. -/
 theorem characteristicCubeWeight_addTwoMulVec_eq_sub (k : P.characteristicVectors)
     (m x : V → ℤ) (S : Finset V) :
     P.characteristicCubeWeight (P.addTwoMulVec k m) x S =
@@ -63,7 +66,7 @@ theorem characteristicCubeWeight_addTwoMulVec_eq_sub (k : P.characteristicVector
     linarith
 
 /-- The lower-face exponent is invariant under the translation of
-`characteristicCubeWeight_addTwoMulVec_eq_sub`. -/
+{name}`characteristicCubeWeight_addTwoMulVec_eq_sub`. -/
 theorem characteristicLowerFaceExponent_addTwoMulVec (k : P.characteristicVectors)
     (m x : V → ℤ) (S : Finset V) (v : V) :
     P.characteristicLowerFaceExponent (P.addTwoMulVec k m) x S v =
@@ -73,7 +76,7 @@ theorem characteristicLowerFaceExponent_addTwoMulVec (k : P.characteristicVector
     characteristicCubeWeight_addTwoMulVec_eq_sub, sub_sub_sub_cancel_right]
 
 /-- The upper-face exponent is invariant under the translation of
-`characteristicCubeWeight_addTwoMulVec_eq_sub`. -/
+{name}`characteristicCubeWeight_addTwoMulVec_eq_sub`. -/
 theorem characteristicUpperFaceExponent_addTwoMulVec (k : P.characteristicVectors)
     (m x : V → ℤ) {S : Finset V} {v : V} (hv : v ∈ S) :
     P.characteristicUpperFaceExponent (P.addTwoMulVec k m) x S hv =

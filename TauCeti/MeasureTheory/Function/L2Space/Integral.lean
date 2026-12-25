@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` pairings and `L²` membership
+# $`L^2` pairings and $`L^2` membership
 
-The `L²` inner product of real functions `f` and `d` is `∫ f g` for any `g` equal to `d` almost
-everywhere (`MeasureTheory.L2.inner_eq_integral_mul`). A real function bounded in `L¹ ∩ L^∞` is
-in `L²`, with `‖f‖₂ ≤ √(M A)` when `∫ |f| ≤ A` and `|f| ≤ M` almost everywhere
-(`TauCeti.memLp_two_of_bounds`). A bounded function on a set of finite measure, extended by zero,
-is in `L²` (`TauCeti.memLp_two_indicator`). For functions with values in a real or complex inner
-product space, the integral of the pointwise inner product is recovered from integrals of squared
-norms by polarization (`MeasureTheory.MemLp.integral_inner_eq_sum_integral_norm_sq_div_four`).
+The $`L^2` inner product of real functions $`f` and $`d` is $`\int f g` for any $`g` equal to $`d`
+almost everywhere ({forward}`MeasureTheory.L2.inner_eq_integral_mul`). A real function bounded in
+$`L^1 \cap L^{\infty}` is in $`L^2`, with $`\|f\|_2 \le \sqrt{M A}` when $`\int |f| \le A` and
+$`|f| \le M` almost everywhere ({forward}`TauCeti.memLp_two_of_bounds`). A bounded function on a set
+of finite measure, extended by zero, is in $`L^2` ({forward}`TauCeti.memLp_two_indicator`). For
+functions with values in a real or complex inner product space, the integral of the pointwise inner
+product is recovered from integrals of squared norms by polarization
+({forward}`MeasureTheory.MemLp.integral_inner_eq_sum_integral_norm_sq_div_four`).
 -/
 
 public section
@@ -26,7 +30,7 @@ open scoped ENNReal InnerProductSpace
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- The `L²` pairing with an element equal almost everywhere to `g` is `∫ f g`. -/
+/-- The $`L^2` pairing with an element equal almost everywhere to {lean}`g` is $`\int f g`. -/
 theorem MeasureTheory.L2.inner_eq_integral_mul {f d : Lp ℝ 2 μ} {g : α → ℝ}
     (hd : (d : α → ℝ) =ᵐ[μ] g) : ⟪f, d⟫_ℝ = ∫ x, f x * g x ∂μ := by
   rw [L2.inner_def]
@@ -35,7 +39,8 @@ theorem MeasureTheory.L2.inner_eq_integral_mul {f d : Lp ℝ 2 μ} {g : α → �
 
 namespace TauCeti
 
-/-- A real function bounded in `L¹ ∩ L^∞` is in `L²`, with `‖f‖₂ ≤ √(M A)`. -/
+/-- A real function bounded in $`L^1 \cap L^{\infty}` is in $`L^2`, with $`\|f\|_2 \le \sqrt{M A}`.
+-/
 theorem memLp_two_of_bounds {f : α → ℝ} {A M : ℝ} (hM0 : 0 ≤ M) (hf : Integrable f μ)
     (hA : ∫ y, ‖f y‖ ∂μ ≤ A) (hM : ∀ᵐ y ∂μ, ‖f y‖ ≤ M) :
     ∃ hm : MemLp f 2 μ, ‖hm.toLp f‖ ≤ √(M * A) := by
@@ -53,7 +58,7 @@ theorem memLp_two_of_bounds {f : α → ℝ} {A M : ℝ} (hM0 : 0 ≤ M) (hf : I
         (hle.mono fun y hy ↦ (Real.le_norm_self _).trans hy)
     _ ≤ M * A := by rw [integral_const_mul]; exact mul_le_mul_of_nonneg_left hA hM0
 
-/-- A bounded function on a set of finite measure, extended by zero, is in `L²`. -/
+/-- A bounded function on a set of finite measure, extended by zero, is in $`L^2`. -/
 theorem memLp_two_indicator {g : α → ℝ} {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ∞)
     (hg : AEStronglyMeasurable g μ) {C : ℝ} (hC : ∀ y ∈ s, ‖g y‖ ≤ C) :
     MemLp (s.indicator g) 2 μ := by
@@ -64,9 +69,10 @@ theorem memLp_two_indicator {g : α → ℝ} {s : Set α} (hs : MeasurableSet s)
 end TauCeti
 
 open RCLike in
-/-- **Polarization for integrals of inner products**: for `f, g ∈ L²`, the integral of the
-pointwise inner product is the combination of the integrals of `‖f ± g‖ ^ 2` and `‖f ± I • g‖ ^ 2`
-given by the polarization identity. Over `ℝ` the terms with `I` vanish. -/
+/-- *Polarization for integrals of inner products*: for $`f, g \in L^2`, the integral of the
+pointwise inner product is the combination of the integrals of $`\|f \pm g\|^2` and
+$`\|f \pm I \cdot g\|^2` given by the polarization identity. Over $`\mathbb{R}` the terms with
+{name}`I` vanish. -/
 theorem MeasureTheory.MemLp.integral_inner_eq_sum_integral_norm_sq_div_four {𝕜 E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {f g : α → E} (hf : MemLp f 2 μ)
     (hg : MemLp g 2 μ) :

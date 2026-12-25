@@ -18,79 +18,89 @@ import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Truncation
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Measure.Haar.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms of the norm and mean oscillation
 
-On a finite-dimensional real normed space `E` of dimension `n ≥ 1` with an additive Haar
-measure `μ`, the function `x ↦ log ‖x‖` is the basic example separating the space of functions of
-bounded mean oscillation from the bounded functions and from the functions of vanishing mean
+On a finite-dimensional real normed space $`E` of dimension $`n \ge 1` with an additive Haar measure
+$`\mu`, the function $`x \mapsto \log \|x\|` is the basic example separating the space of functions
+of bounded mean oscillation from the bounded functions and from the functions of vanishing mean
 oscillation:
 
-* it has bounded mean oscillation, with `‖log ‖·‖‖_{BMO} ≤ 2 · 3ⁿ`
-  (`TauCeti.bmoSeminorm_log_norm_le`, `TauCeti.memBMO_log_norm`);
+* it has bounded mean oscillation, with $`\|\log \|\cdot\|\|_{\mathrm{BMO}} \le 2 \cdot 3^n`
+  ({forward}`TauCeti.bmoSeminorm_log_norm_le`, {forward}`TauCeti.memBMO_log_norm`);
 * it is not essentially bounded, not even on a neighbourhood of the origin
-  (`TauCeti.not_memLp_top_log_norm_restrict`, `TauCeti.not_memLp_top_log_norm`), so the inclusion
-  `L^∞ ⊆ BMO` of `MeasureTheory.MemLp.memBMO` is strict;
-* its mean oscillation on every ball centred at the origin is at least `log 2 / (2 · 8ⁿ)`, however
-  small the ball (`TauCeti.ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero`), so it
-  does not have vanishing mean oscillation (`TauCeti.not_memVMO_log_norm`).
+  ({forward}`TauCeti.not_memLp_top_log_norm_restrict`, {forward}`TauCeti.not_memLp_top_log_norm`),
+  so the inclusion $`L^\infty \subseteq \mathrm{BMO}` of {name}`MeasureTheory.MemLp.memBMO` is
+  strict;
+* its mean oscillation on every ball centred at the origin is at least $`\log 2 / (2 \cdot 8^n)`,
+  however small the ball
+  ({forward}`TauCeti.ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero`), so it does not
+  have vanishing mean oscillation ({forward}`TauCeti.not_memVMO_log_norm`).
 
-One more logarithm separates the functions of vanishing mean oscillation from the bounded ones.
-The function `log (1 + log⁺ ‖x‖⁻¹)`, which vanishes for `‖x‖ ≥ 1` and near the origin is
-`log log (1 / ‖x‖)` up to a bounded error:
+One more logarithm separates the functions of vanishing mean oscillation from the bounded ones. The
+function $`\log (1 + \log^+ \|x\|^{-1})`, which vanishes for $`\|x\| \ge 1` and near the origin is
+$`\log \log (1 / \|x\|)` up to a bounded error:
 
-* has vanishing mean oscillation (`TauCeti.memVMO_log_one_add_posLog_norm_inv`);
-* tends to `∞` at the origin (`TauCeti.tendsto_log_one_add_posLog_norm_inv`), so in positive
-  dimension it is not essentially bounded (`TauCeti.not_memLp_top_log_one_add_posLog_norm_inv`).
+* has vanishing mean oscillation ({forward}`TauCeti.memVMO_log_one_add_posLog_norm_inv`);
+* tends to $`\infty` at the origin ({forward}`TauCeti.tendsto_log_one_add_posLog_norm_inv`), so in
+  positive dimension it is not essentially bounded
+  ({forward}`TauCeti.not_memLp_top_log_one_add_posLog_norm_inv`).
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_enorm_log_norm_sub_log_le`: `∫_{B(0, R)} |log ‖y‖ - log R| ≤ μ(B(0, R))`.
-* `TauCeti.bmoSeminorm_log_norm_le`, `TauCeti.memBMO_log_norm`: `log ‖·‖` has bounded mean
+* {forward}`TauCeti.setLIntegral_enorm_log_norm_sub_log_le`:
+  $`\int_{B(0, R)} |\log \|y\| - \log R| \le \mu(B(0, R))`.
+* {forward}`TauCeti.bmoSeminorm_log_norm_le`, {forward}`TauCeti.memBMO_log_norm`: $`\log \|\cdot\|`
+  has bounded mean oscillation.
+* {forward}`TauCeti.not_memLp_top_log_norm_restrict`, {forward}`TauCeti.not_memLp_top_log_norm`:
+  $`\log \|\cdot\|` is not essentially bounded near the origin, nor on the whole space.
+* {forward}`TauCeti.ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero`,
+  {forward}`TauCeti.not_memVMO_log_norm`: $`\log \|\cdot\|` does not have vanishing mean
   oscillation.
-* `TauCeti.not_memLp_top_log_norm_restrict`, `TauCeti.not_memLp_top_log_norm`: `log ‖·‖` is not
-  essentially bounded near the origin, nor on the whole space.
-* `TauCeti.ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero`,
-  `TauCeti.not_memVMO_log_norm`: `log ‖·‖` does not have vanishing mean oscillation.
-* `TauCeti.setLAverage_enorm_log_norm_sub_setAverage_ball_zero_eq`: the mean oscillation of
-  `log ‖·‖` on `B(0, r)` does not depend on `r > 0`.
-* `TauCeti.memBMO_posLog_norm_inv`: `log⁺ ‖·‖⁻¹` has bounded mean oscillation.
-* `TauCeti.memVMO_log_one_add_posLog_norm_inv`,
-  `TauCeti.not_memLp_top_log_one_add_posLog_norm_inv`: `log (1 + log⁺ ‖·‖⁻¹)` has vanishing mean
-  oscillation and is not essentially bounded.
+* {forward}`TauCeti.setLAverage_enorm_log_norm_sub_setAverage_ball_zero_eq`: the mean oscillation of
+  $`\log \|\cdot\|` on $`B(0, r)` does not depend on $`r > 0`.
+* {forward}`TauCeti.memBMO_posLog_norm_inv`: $`\log^+ \|\cdot\|^{-1}` has bounded mean oscillation.
+* {forward}`TauCeti.memVMO_log_one_add_posLog_norm_inv`,
+  {forward}`TauCeti.not_memLp_top_log_one_add_posLog_norm_inv`: $`\log (1 + \log^+ \|\cdot\|^{-1})`
+  has vanishing mean oscillation and is not essentially bounded.
 
 ## The bounds
 
-The upper bound distinguishes two kinds of balls `B = B(c, r)`. If `‖c‖ ≥ 2r`, the ball stays
-away from the origin and `‖y‖ / ‖c‖` lies between `1/2` and `3/2` on it, so `log ‖·‖` differs from
-the constant `log ‖c‖` by at most `1` there. Otherwise `B ⊆ B(0, 3r)`, and the layer cake formula
-computes the mean of `log (3r / ‖y‖)` over `B(0, 3r)`: its superlevel set at height `t > 0` lies in
-the ball `B(0, 3r e^{-t})`, of measure at most `e^{-t} μ(B(0, 3r))`, so the mean is at most `1`, and
-the mean over `B` is at most `μ(B(0, 3r)) / μ(B) = 3ⁿ` times as large. Replacing the constant by
-the average of `log ‖·‖` over `B` costs a factor `2`.
+The upper bound distinguishes two kinds of balls $`B = B(c, r)`. If $`\|c\| \ge 2r`, the ball stays
+away from the origin and $`\|y\| / \|c\|` lies between $`1/2` and $`3/2` on it, so $`\log \|\cdot\|`
+differs from the constant $`\log \|c\|` by at most $`1` there. Otherwise $`B \subseteq B(0, 3r)`,
+and the layer cake formula computes the mean of $`\log (3r / \|y\|)` over $`B(0, 3r)`: its
+superlevel set at height $`t > 0` lies in the ball $`B(0, 3r e^{-t})`, of measure at most
+$`e^{-t} \mu(B(0, 3r))`, so the mean is at most $`1`, and the mean over $`B` is at most
+$`\mu(B(0, 3r)) / \mu(B) = 3^n` times as large. Replacing the constant by the average of
+$`\log \|\cdot\|` over $`B` costs a factor $`2`.
 
-The lower bound is scale invariant. The ball `B(0, r)` contains two balls of radius `r / 8`, each
-of measure `8⁻ⁿ μ(B(0, r))`, one on which `log ‖·‖ < log (r / 4)` and one on which
-`log ‖·‖ > log (r / 2)`. No constant is within `log 2 / 2` of both ranges.
+The lower bound is scale invariant. The ball $`B(0, r)` contains two balls of radius $`r / 8`, each
+of measure $`8^{-n} \mu(B(0, r))`, one on which $`\log \|\cdot\| < \log (r / 4)` and one on which
+$`\log \|\cdot\| > \log (r / 2)`. No constant is within $`\log 2 / 2` of both ranges.
 
-The vanishing mean oscillation of `log (1 + L)`, `L = log⁺ ‖·‖⁻¹`, comes from the slow growth of
-the outer logarithm rather than from a bound on balls. `L` has bounded mean oscillation, as a
-`1`-Lipschitz function of `log ‖·‖`. Its truncation `min L n` agrees away from the origin with the
-continuous compactly supported function `log⁺ (max ‖·‖ e⁻ⁿ)⁻¹`, so `log (1 + min L n)` has
-vanishing mean oscillation. What remains,
-`log (1 + L) - log (1 + min L n) = log⁺ ((1 + L) / (n + 1))`, is an `(n + 1)⁻¹`-Lipschitz function
-of `L`, so its BMO seminorm is at most `2 (n + 1)⁻¹ ‖L‖_{BMO}`. As `n → ∞` this tends to `0`, and
-functions of vanishing mean oscillation are closed in the BMO seminorm. This is the general
-truncation criterion `TauCeti.memVMO_log_one_add_of_forall_memVMO_min` of
-`TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Truncation`.
+The vanishing mean oscillation of $`\log (1 + L)`, $`L = \log^+ \|\cdot\|^{-1}`, comes from the slow
+growth of the outer logarithm rather than from a bound on balls. $`L` has bounded mean oscillation,
+as a $`1`-Lipschitz function of $`\log \|\cdot\|`. Its truncation $`\min(L, n)` agrees away from the
+origin with the continuous compactly supported function $`\log^+ (\max \|\cdot\| e^{-n})^{-1}`, so
+$`\log(1 + \min(L, n))` has vanishing mean oscillation. What remains,
+$`\log(1 + L) - \log(1 + \min(L, n)) = \log^+((1 + L) / (n + 1))`, is an $`(n + 1)^{-1}`-Lipschitz
+function of $`L`, so its BMO seminorm is at most $`2 (n + 1)^{-1} \|L\|_{\mathrm{BMO}}`. As
+$`n \to \infty` this tends to $`0`, and functions of vanishing mean oscillation are closed in the
+BMO seminorm. This is the general truncation criterion
+{name}`TauCeti.memVMO_log_one_add_of_forall_memVMO_min` of
+{module}`TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Truncation`.
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Section 3.1.
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Section 3.1.
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405.
-* E. M. Stein, *Harmonic Analysis*, Chapter IV, §1.1.
+* E. M. Stein, _Harmonic Analysis_, Chapter IV, §1.1.
 -/
 
 public section
@@ -104,9 +114,9 @@ open scoped ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {μ : Measure E}
 
-/-- **`log ‖x‖` is not essentially bounded near the origin**: on a nontrivial real normed space,
-for any measure that is positive on nonempty open sets, `log ‖x‖` is not essentially bounded for the
-restriction of the measure to any neighbourhood of `0`, since it tends to `-∞` there. -/
+/-- *$`\log \|x\|` is not essentially bounded near the origin*: on a nontrivial real normed space,
+for any measure that is positive on nonempty open sets, $`\log \|x\|` is not essentially bounded for
+the restriction of the measure to any neighbourhood of $`0`, since it tends to $`-\infty` there. -/
 theorem not_memLp_top_log_norm_restrict [Nontrivial E] [μ.IsOpenPosMeasure] {Ω : Set E}
     (hΩ : Ω ∈ 𝓝 0) : ¬ MemLp (fun x : E => Real.log ‖x‖) ∞ (μ.restrict Ω) := by
   intro h
@@ -143,18 +153,18 @@ theorem not_memLp_top_log_norm_restrict [Nontrivial E] [μ.IsOpenPosMeasure] {Ω
     exact (hU.measure_pos μ hUne).trans_le h
   exact hpos.ne' (measure_mono_null hUsub ae_le_eLpNormEssSup)
 
-/-- **`log ‖x‖` is not essentially bounded** on a nontrivial real normed space, for any measure that
-is positive on nonempty open sets. With `TauCeti.memBMO_log_norm`, this shows that the inclusion
-`L^∞ ⊆ BMO` is strict. -/
+/-- *$`\log \|x\|` is not essentially bounded* on a nontrivial real normed space, for any measure
+that is positive on nonempty open sets. With {forward}`TauCeti.memBMO_log_norm`, this shows that the
+inclusion $`L^\infty \subseteq \mathrm{BMO}` is strict. -/
 theorem not_memLp_top_log_norm [Nontrivial E] [μ.IsOpenPosMeasure] :
     ¬ MemLp (fun x : E => Real.log ‖x‖) ∞ μ := by
   simpa using not_memLp_top_log_norm_restrict (μ := μ) univ_mem
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure]
 
-/-- On a ball `B(0, R)` of a nontrivial finite-dimensional real normed space with an additive Haar
-measure, the function `log (R / ‖y‖)` has mean at most `1`:
-`∫_{B(0, R)} |log ‖y‖ - log R| ≤ μ(B(0, R))`. -/
+/-- On a ball $`B(0, R)` of a nontrivial finite-dimensional real normed space with an additive Haar
+measure, the function $`\log (R / \|y\|)` has mean at most $`1`:
+$`\int_{B(0, R)} |\log \|y\| - \log R| \le \mu(B(0, R))`. -/
 theorem setLIntegral_enorm_log_norm_sub_log_le [Nontrivial E] {R : ℝ} (hR : 0 < R) :
     ∫⁻ y in ball (0 : E) R, ‖Real.log ‖y‖ - Real.log R‖ₑ ∂μ ≤ μ (ball 0 R) := by
   set g : E → ℝ := fun y => Real.log R - Real.log ‖y‖
@@ -205,8 +215,8 @@ theorem setLIntegral_enorm_log_norm_sub_log_le [Nontrivial E] {R : ℝ} (hR : 0 
         rw [lintegral_mul_const' _ _ measure_ball_lt_top.ne, hexp, one_mul]
 
 omit [NormedSpace ℝ E] [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- Away from the origin `log ‖·‖` is nearly constant: if `‖y - c‖ < r` and `2r ≤ ‖c‖`, then
-`|log ‖y‖ - log ‖c‖| ≤ 1`. -/
+/-- Away from the origin $`\log \|\cdot\|` is nearly constant: if $`\|y - c\| < r` and
+$`2r \le \|c\|`, then $`|\log \|y\| - \log \|c\|| \le 1`. -/
 private theorem abs_log_norm_sub_log_norm_le_one {y c : E} {r : ℝ} (hyc : ‖y - c‖ < r)
     (hc : 2 * r ≤ ‖c‖) : |Real.log ‖y‖ - Real.log ‖c‖| ≤ 1 := by
   have hc0 : 0 < ‖c‖ := by linarith [(norm_nonneg _).trans_lt hyc]
@@ -226,7 +236,8 @@ private theorem abs_log_norm_sub_log_norm_le_one {y c : E} {r : ℝ} (hyc : ‖y
       linarith
     linarith [Real.log_le_sub_one_of_pos hq]
 
-/-- The mean of `|log ‖·‖ - a|` over a ball, for a suitable constant `a`, is at most `3ⁿ`. -/
+/-- The mean of $`|\log \|\cdot\| - a|` over a ball, for a suitable constant $`a`, is at most
+$`3^n`. -/
 private theorem exists_setLAverage_enorm_log_norm_sub_le [Nontrivial E] (c : E) {r : ℝ}
     (hr : 0 < r) :
     ∃ a : ℝ, ⨍⁻ y in ball c r, ‖Real.log ‖y‖ - a‖ₑ ∂μ ≤ 3 ^ finrank ℝ E := by
@@ -256,8 +267,9 @@ private theorem exists_setLAverage_enorm_log_norm_sub_le [Nontrivial E] (c : E) 
       _ ≤ μ (ball (0 : E) (3 * r)) := setLIntegral_enorm_log_norm_sub_log_le (by positivity)
       _ = 3 ^ finrank ℝ E * μ (ball c r) := hball
 
-/-- **`log ‖x‖` has bounded mean oscillation**, with `‖log ‖·‖‖_{BMO} ≤ 2 · 3ⁿ` on a
-finite-dimensional real normed space of dimension `n` with an additive Haar measure. -/
+/-- *$`\log \|x\|` has bounded mean oscillation*, with
+$`\|\log \|\cdot\|\|_{\mathrm{BMO}} \le 2 \cdot 3^n` on a finite-dimensional real normed space of
+dimension $`n` with an additive Haar measure. -/
 theorem bmoSeminorm_log_norm_le :
     bmoSeminorm (fun x : E => Real.log ‖x‖) μ ≤ 2 * 3 ^ finrank ℝ E := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -275,14 +287,14 @@ theorem bmoSeminorm_log_norm_le :
       ball_subset_closedBall
   exact (setLAverage_enorm_sub_setAverage_le hint a).trans (by gcongr)
 
-/-- **`log ‖x‖` has bounded mean oscillation** on a finite-dimensional real normed space with an
+/-- *$`\log \|x\|` has bounded mean oscillation* on a finite-dimensional real normed space with an
 additive Haar measure. -/
 theorem memBMO_log_norm : MemBMO (fun x : E => Real.log ‖x‖) μ :=
   memBMO_iff.2 ⟨locallyIntegrable_log_norm, bmoSeminorm_log_norm_le.trans_lt (by finiteness)⟩
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- For every constant `a`, the ball `B(0, r)` contains a ball of radius `r / 8` on which `log ‖·‖`
-stays at distance at least `log 2 / 2` from `a`. -/
+/-- For every constant {lean}`a`, the ball $`B(0, r)` contains a ball of radius $`r / 8` on which
+$`\log \|\cdot\|` stays at distance at least $`\log 2 / 2` from {lean}`a`. -/
 private theorem exists_forall_mem_ball_ofReal_le_enorm_log_norm_sub [Nontrivial E] (a : ℝ)
     {r : ℝ} (hr : 0 < r) : ∃ z : E, ball z (r / 8) ⊆ ball 0 r ∧
       ∀ y ∈ ball z (r / 8), ENNReal.ofReal (Real.log 2 / 2) ≤ ‖Real.log ‖y‖ - a‖ₑ := by
@@ -312,9 +324,10 @@ private theorem exists_forall_mem_ball_ofReal_le_enorm_log_norm_sub [Nontrivial 
     rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal ((by linarith : δ ≤ Real.log ‖y‖ - a).trans (le_abs_self _))
 
-/-- **The mean oscillation of `log ‖x‖` does not vanish on small balls.** On a nontrivial
-finite-dimensional real normed space of dimension `n` with an additive Haar measure, the mean
-oscillation of `log ‖·‖` on every ball centred at the origin is at least `log 2 / (2 · 8ⁿ)`. -/
+/-- *The mean oscillation of $`\log \|x\|` does not vanish on small balls.* On a nontrivial
+finite-dimensional real normed space of dimension $`n` with an additive Haar measure, the mean
+oscillation of $`\log \|\cdot\|` on every ball centred at the origin is at least
+$`\log 2 / (2 \cdot 8^n)`. -/
 theorem ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero [Nontrivial E] {r : ℝ}
     (hr : 0 < r) :
     ENNReal.ofReal (Real.log 2 / (2 * 8 ^ finrank ℝ E)) ≤
@@ -326,11 +339,11 @@ theorem ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero [Nontrivia
   rwa [← ENNReal.ofReal_mul (by positivity), show r / 8 / r = 8⁻¹ by field_simp, inv_pow,
     ← div_eq_mul_inv, div_div] at h
 
-/-- **The mean oscillation of `log ‖x‖` is dilation invariant.** On a nontrivial
+/-- *The mean oscillation of $`\log \|x\|` is dilation invariant.* On a nontrivial
 finite-dimensional real normed space with an additive Haar measure, the mean oscillation of
-`log ‖x‖` on the ball `B(0, r)` does not depend on `r > 0`: the dilation `y ↦ r • y` carries
-`B(0, 1)` onto `B(0, r)`, and `log ‖r • y‖ = log ‖y‖ + log r` differs from `log ‖y‖` by a
-constant. -/
+$`\log \|x\|` on the ball $`B(0, r)` does not depend on $`r > 0`: the dilation
+$`y \mapsto r \cdot y` carries $`B(0, 1)` onto $`B(0, r)`, and
+$`\log \|r \cdot y\| = \log \|y\| + \log r` differs from $`\log \|y\|` by a constant. -/
 theorem setLAverage_enorm_log_norm_sub_setAverage_ball_zero_eq [Nontrivial E] {r : ℝ}
     (hr : 0 < r) :
     ⨍⁻ y in ball (0 : E) r, ‖Real.log ‖y‖ - ⨍ z in ball (0 : E) r, Real.log ‖z‖ ∂μ‖ₑ ∂μ =
@@ -349,7 +362,7 @@ theorem setLAverage_enorm_log_norm_sub_setAverage_ball_zero_eq [Nontrivial E] {r
   rw [← h, setLAverage_enorm_sub_setAverage_congr_ae hae, setLAverage_enorm_add_const_sub]
   exact (Real.measurable_log.comp measurable_norm).aestronglyMeasurable
 
-/-- **`log ‖x‖` does not have vanishing mean oscillation** on a nontrivial finite-dimensional real
+/-- *$`\log \|x\|` does not have vanishing mean oscillation* on a nontrivial finite-dimensional real
 normed space with an additive Haar measure. -/
 theorem not_memVMO_log_norm [Nontrivial E] :
     ¬ MemVMO (fun x : E => Real.log ‖x‖) μ := by
@@ -366,8 +379,8 @@ theorem not_memVMO_log_norm [Nontrivial E] :
 /-! ### An unbounded function of vanishing mean oscillation -/
 
 omit [NormedSpace ℝ E] [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The function `log (1 + log⁺ ‖x‖⁻¹)`, which near the origin is `log log (1 / ‖x‖)` up to a
-bounded error, tends to `∞` at the origin. -/
+/-- The function $`\log (1 + \log^+ \|x\|^{-1})`, which near the origin is $`\log \log (1 / \|x\|)`
+up to a bounded error, tends to $`\infty` at the origin. -/
 theorem tendsto_log_one_add_posLog_norm_inv :
     Tendsto (fun x : E => Real.log (1 + Real.posLog ‖x‖⁻¹)) (𝓝[≠] 0) atTop := by
   have hpos : Tendsto Real.posLog atTop atTop :=
@@ -376,7 +389,7 @@ theorem tendsto_log_one_add_posLog_norm_inv :
   exact Real.tendsto_log_atTop.comp (tendsto_atTop_add_const_left _ 1
     (hpos.comp (tendsto_inv_nhdsGT_zero.comp tendsto_norm_nhdsNE_zero)))
 
-/-- **`log⁺ (1 / ‖x‖)` has bounded mean oscillation** on a finite-dimensional real normed space
+/-- *$`\log^+ (1 / \|x\|)` has bounded mean oscillation* on a finite-dimensional real normed space
 with an additive Haar measure. -/
 theorem memBMO_posLog_norm_inv : MemBMO (fun x : E => Real.posLog ‖x‖⁻¹) μ := by
   have h : (fun x : E => Real.posLog ‖x‖⁻¹) = (fun t : ℝ => t⁻) ∘ fun x => Real.log ‖x‖ := by
@@ -385,9 +398,9 @@ theorem memBMO_posLog_norm_inv : MemBMO (fun x : E => Real.posLog ‖x‖⁻¹) 
   rw [h]
   exact memBMO_log_norm.comp_lipschitz lipschitzWith_negPart
 
-/-- The truncations of `log⁺ (1 / ‖x‖)` have vanishing mean oscillation: away from the origin,
-`min (log⁺ ‖x‖⁻¹) n` is the continuous compactly supported function
-`log⁺ (max ‖x‖ (exp (-n)))⁻¹`. -/
+/-- The truncations of $`\log^+ (1 / \|x\|)` have vanishing mean oscillation: away from the origin,
+$`\min(\log^+ \|x\|^{-1}, n)` is the continuous compactly supported function
+$`\log^+ (\max \|x\| (\exp (-n)))^{-1}`. -/
 private theorem memVMO_min_posLog_norm_inv [Nontrivial E] (n : ℕ) :
     MemVMO (fun x : E => min (Real.posLog ‖x‖⁻¹) n) μ := by
   have hpos (x : E) : 0 < max ‖x‖ (Real.exp (-n)) := lt_max_of_lt_right (Real.exp_pos _)
@@ -419,12 +432,12 @@ private theorem memVMO_min_posLog_norm_inv [Nontrivial E] (n : ℕ) :
     rw [max_eq_left h, min_eq_left]
     exact hn ▸ Real.posLog_le_posLog (by linarith [inv_pos.2 hx0]) hinv
 
-/-- **`log log (1 / ‖x‖)`, cut off away from the origin, has vanishing mean oscillation.** On a
+/-- *$`\log \log (1 / \|x\|)`, cut off away from the origin, has vanishing mean oscillation.* On a
 finite-dimensional real normed space with an additive Haar measure, the function
-`log (1 + log⁺ ‖x‖⁻¹)`, which vanishes for `‖x‖ ≥ 1` and is `log log (1 / ‖x‖)` up to a bounded
-error near the origin, has vanishing mean oscillation. In positive dimension it is not
-essentially bounded (`TauCeti.not_memLp_top_log_one_add_posLog_norm_inv`), unlike the continuous
-functions with compact support of `Continuous.memVMO_of_hasCompactSupport`. -/
+$`\log (1 + \log^+ \|x\|^{-1})`, which vanishes for $`\|x\| \ge 1` and is $`\log \log (1 / \|x\|)`
+up to a bounded error near the origin, has vanishing mean oscillation. In positive dimension it is
+not essentially bounded ({forward}`TauCeti.not_memLp_top_log_one_add_posLog_norm_inv`), unlike the
+continuous functions with compact support of {name}`Continuous.memVMO_of_hasCompactSupport`. -/
 theorem memVMO_log_one_add_posLog_norm_inv :
     MemVMO (fun x : E => Real.log (1 + Real.posLog ‖x‖⁻¹)) μ := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -437,11 +450,12 @@ theorem memVMO_log_one_add_posLog_norm_inv :
     (.of_forall fun _ => Real.posLog_nonneg) memVMO_min_posLog_norm_inv
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- **`log log (1 / ‖x‖)`, cut off away from the origin, is not essentially bounded.** For a
+/-- *$`\log \log (1 / \|x\|)`, cut off away from the origin, is not essentially bounded.* For a
 measure that is positive on nonempty open sets and vanishes on points, such as an additive Haar
-measure in positive dimension, the function `log (1 + log⁺ ‖x‖⁻¹)` is not essentially bounded.
-Since it has vanishing mean oscillation (`TauCeti.memVMO_log_one_add_posLog_norm_inv`), functions
-of vanishing mean oscillation need not be bounded. -/
+measure in positive dimension, the function $`\log (1 + \log^+ \|x\|^{-1})` is not essentially
+bounded. Since it has vanishing mean oscillation
+({name}`TauCeti.memVMO_log_one_add_posLog_norm_inv`), functions of vanishing mean oscillation need
+not be bounded. -/
 theorem not_memLp_top_log_one_add_posLog_norm_inv [μ.IsOpenPosMeasure] [NullSingletonClass μ] :
     ¬ MemLp (fun x : E => Real.log (1 + Real.posLog ‖x‖⁻¹)) ∞ μ := by
   intro h

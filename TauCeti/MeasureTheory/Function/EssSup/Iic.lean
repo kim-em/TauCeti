@@ -8,42 +8,53 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Topology.Order.LeftRightNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A function is bounded by its essential suprema on left half-lines
 
-For every measure `μ` on `ℝ` and any `u : ℝ → ℝ≥0∞`, almost every `t` satisfies
-`u t ≤ eLpNormEssSup ((Iic t).indicator u) μ`: the value at `t` is at most the essential supremum
-of `u` on the half-line ending at `t`. Since `eLpNorm f ∞ μ` is at least `eLpNormEssSup f μ` (it is
-equal for almost everywhere strongly measurable `f` and `∞` otherwise), the same bound holds with
-`eLpNorm ((Iic t).indicator u) ∞ μ`.
+For every measure $`\mu` on $`\mathbb{R}` and any $`u : \mathbb{R} \to \mathbb{R}\ge0\infty`, almost
+every $`t` satisfies
+{forward_lean}`u t ≤ MeasureTheory.eLpNormEssSup ((Set.Iic t).indicator (u : ℝ → ENNReal)) μ`: the
+value at $`t` is at most the essential supremum of $`u` on the half-line ending at $`t`. Since
+$`\operatorname{eLpNorm}(f, \infty, \mu)` is at least $`\operatorname{eLpNormEssSup}(f, \mu)` (it is
+equal for almost everywhere strongly measurable $`f` and $`\infty` otherwise), the same bound holds
+with {forward_lean}`MeasureTheory.eLpNorm ((Set.Iic t).indicator (u : ℝ → ENNReal)) ⊤ μ`.
 
-More generally, the half-lines may be pulled back along any function `φ` on a measure space
-`(α, ν)` with values in a linear order with a second-countable order topology: for each fixed `φ`
-and `f : α → ℝ≥0∞`, almost every `y` satisfies `f y ≤ essSup f (ν.restrict (φ ⁻¹' Iic (φ y)))`,
-with no measurability assumption on `f` or `φ`. For `φ = -‖·‖` on a normed space this bounds a
-function almost everywhere by its essential supremum outside the ball through the point, which is
-how radially decreasing majorants of kernels are built.
+More generally, the half-lines may be pulled back along any function $`\varphi` on a measure space
+$`(\alpha, \nu)` with values in a linear order with a second-countable order topology: for each
+fixed $`\varphi` and $`f : \alpha \to \mathbb{R}\ge0\infty`, almost every $`y` satisfies
+$`f(y) \le \operatorname{essSup}(f, \operatorname{restrict}(\nu, \varphi^{-1}(\operatorname{Iic}(\varphi(y)))))`,
+with no measurability assumption on $`f` or $`\varphi`. For $`\varphi = -\|\cdot\|` on a normed
+space this bounds a function almost everywhere by its essential supremum outside the ball through
+the point, which is how radially decreasing majorants of kernels are built.
 
 ## Main results
 
-* `TauCeti.measure_eq_zero_of_forall_inter_preimage_Iic`: a set `S` whose truncations
-  `S ∩ φ ⁻¹' (-∞, φ t]`, `t ∈ S`, are all null is null.
-* `TauCeti.ae_le_essSup_restrict_preimage_Iic`: `f y ≤ essSup f (ν.restrict (φ ⁻¹' Iic (φ y)))`
-  for `ν`-almost every `y`.
-* `TauCeti.ae_le_eLpNormEssSup_indicator_Iic`: `u t ≤ eLpNormEssSup ((Iic t).indicator u) μ` for
-  `μ`-almost every `t`.
-* `TauCeti.ae_le_eLpNorm_top_indicator_Iic`: `u t ≤ eLpNorm ((Iic t).indicator u) ∞ μ` for
-  `μ`-almost every `t`.
+* {forward}`TauCeti.measure_eq_zero_of_forall_inter_preimage_Iic`: a set $`S` whose truncations
+  $`S \cap \varphi^{-1}((-\infty, \varphi(t)])`, $`t \in S`, are all null is null.
+* {forward}`TauCeti.ae_le_essSup_restrict_preimage_Iic`:
+  $`f(y) \le \operatorname{essSup}(f, \operatorname{restrict}(\nu, \varphi^{-1}(\operatorname{Iic}(\varphi(y)))))`
+  for $`\nu`-almost every $`y`.
+* {forward}`TauCeti.ae_le_eLpNormEssSup_indicator_Iic`:
+  {forward_lean}`u t ≤ MeasureTheory.eLpNormEssSup ((Set.Iic t).indicator (u : ℝ → ENNReal)) μ` for
+  $`\mu`-almost every $`t`.
+* {forward}`TauCeti.ae_le_eLpNorm_top_indicator_Iic`:
+  {forward_lean}`u t ≤ MeasureTheory.eLpNorm ((Set.Iic t).indicator (u : ℝ → ENNReal)) ⊤ μ` for
+  $`\mu`-almost every $`t`.
 
 ## Proof
 
-Write `g t = eLpNormEssSup ((Iic t).indicator u) μ`. The exceptional set is the union over
-rationals `r` of `S_r = {t | g t < r < u t}`. For `t ∈ S_r`, every `s ∈ S_r` with `s ≤ t` has
-`u s > r > g t`, so `S_r ∩ (-∞, t]` is null. A set `S` all of whose truncations
-`S ∩ φ ⁻¹' (-∞, φ t]`, `t ∈ S`, are null is null: Mathlib supplies a countable subset
-of `φ '' S` with a point at least as large as each value in `φ '' S`. Choosing preimages in `S`
-gives a countable cover by null truncations. The indicator statement follows by taking `φ = id`.
+Write
+$`g(t) = \operatorname{eLpNormEssSup}(\operatorname{indicator}(\operatorname{Iic}(t), u), \mu)`. The
+exceptional set is the union over rationals $`r` of $`S_r = \{t \mid g(t) < r < u(t)\}`. For
+$`t \in S_r`, every $`s \in S_r` with $`s \le t` has $`u(s) > r > g(t)`, so $`S_r \cap (-\infty, t]`
+is null. A set $`S` all of whose truncations $`S \cap \varphi^{-1}((-\infty, \varphi(t)])`,
+$`t \in S`, are null is null: Mathlib supplies a countable subset of $`\varphi '' S` with a point at
+least as large as each value in $`\varphi '' S`. Choosing preimages in $`S` gives a countable cover
+by null truncations. The indicator statement follows by taking $`\varphi = id`.
 -/
 
 public section
@@ -60,8 +71,9 @@ section Preimage
 variable {α β : Type*} [MeasurableSpace α] {ν : Measure α} [LinearOrder β]
   [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
 
-/-- Let `φ` take values in a linear order with a second-countable order topology. A set `S` whose
-truncations `S ∩ φ ⁻¹' (-∞, φ t]`, `t ∈ S`, are all null is null. -/
+/-- Let {lean}`φ` take values in a linear order with a second-countable order topology. A set
+{lean}`S` whose truncations $`S \cap \varphi^{-1}((-\infty, \varphi(t)])`, $`t \in S`, are all null
+is null. -/
 theorem measure_eq_zero_of_forall_inter_preimage_Iic (φ : α → β) {S : Set α}
     (h : ∀ t ∈ S, ν (S ∩ φ ⁻¹' Iic (φ t)) = 0) : ν S = 0 := by
   obtain ⟨d, hds, hdc, hd⟩ := exists_countable_subset_mem_closure_inter_Ici (φ '' S)
@@ -74,9 +86,11 @@ theorem measure_eq_zero_of_forall_inter_preimage_Iic (φ : α → β) {S : Set �
   obtain ⟨u, hud, hsu⟩ := closure_nonempty_iff.mp ⟨φ s, hd _ (mem_image_of_mem φ hs)⟩
   exact mem_iUnion.2 ⟨⟨u, hud⟩, hs, by simpa only [mem_preimage, mem_Iic, mem_Ici, hφ] using hsu⟩
 
-/-- Let `φ` take values in a linear order with a second-countable order topology. Every
-`f : α → ℝ≥0∞` is almost everywhere at most its essential supremum on the sublevel set of `φ`
-through the point: `f y ≤ essSup f (ν.restrict (φ ⁻¹' Iic (φ y)))` for `ν`-almost every `y`. -/
+/-- Let {lean}`φ` take values in a linear order with a second-countable order topology. Every
+$`f : \alpha \to \mathbb{R}\ge0\infty` is almost everywhere at most its essential supremum on the
+sublevel set of {lean}`φ` through the point:
+$`f(y) \le \operatorname{essSup}(f, \operatorname{restrict}(\nu, \varphi^{-1}(\operatorname{Iic}(\varphi(y)))))`
+for {lean}`ν`-almost every $`y`. -/
 theorem ae_le_essSup_restrict_preimage_Iic (φ : α → β) (f : α → ℝ≥0∞) :
     ∀ᵐ y ∂ν, f y ≤ essSup f (ν.restrict (φ ⁻¹' Iic (φ y))) := by
   set g : α → ℝ≥0∞ := fun y ↦ essSup f (ν.restrict (φ ⁻¹' Iic (φ y)))
@@ -96,8 +110,8 @@ theorem ae_le_essSup_restrict_preimage_Iic (φ : α → β) (f : α → ℝ≥0�
 
 end Preimage
 
-/-- For every measure `μ` on `ℝ`, almost every `t` satisfies
-`u t ≤ eLpNormEssSup ((Iic t).indicator u) μ`. -/
+/-- For every measure {lean}`μ` on $`\mathbb{R}`, almost every $`t` satisfies
+{forward_lean}`u t ≤ MeasureTheory.eLpNormEssSup ((Set.Iic t).indicator (u : ℝ → ENNReal)) μ`. -/
 theorem ae_le_eLpNormEssSup_indicator_Iic (u : ℝ → ℝ≥0∞) :
     ∀ᵐ t ∂μ, u t ≤ eLpNormEssSup ((Iic t).indicator u) μ := by
   filter_upwards [ae_le_essSup_restrict_preimage_Iic (ν := μ) id u] with t ht
@@ -105,8 +119,8 @@ theorem ae_le_eLpNormEssSup_indicator_Iic (u : ℝ → ℝ≥0∞) :
     ENNReal.essSup_indicator_eq_essSup_restrict measurableSet_Iic.nullMeasurableSet,
     preimage_id, id_eq] using ht
 
-/-- For every measure `μ` on `ℝ`, almost every `t` satisfies
-`u t ≤ eLpNorm ((Iic t).indicator u) ∞ μ`. -/
+/-- For every measure {lean}`μ` on $`\mathbb{R}`, almost every $`t` satisfies
+{forward_lean}`u t ≤ MeasureTheory.eLpNorm ((Set.Iic t).indicator (u : ℝ → ENNReal)) ⊤ μ`. -/
 theorem ae_le_eLpNorm_top_indicator_Iic (u : ℝ → ℝ≥0∞) :
     ∀ᵐ t ∂μ, u t ≤ eLpNorm ((Iic t).indicator u) ∞ μ :=
   (ae_le_eLpNormEssSup_indicator_Iic u).mono fun _ ht ↦ ht.trans eLpNormEssSup_le_eLpNorm_top

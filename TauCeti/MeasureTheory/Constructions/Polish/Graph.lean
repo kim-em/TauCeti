@@ -8,70 +8,82 @@ module
 public import TauCeti.Data.Set.Graph
 public import TauCeti.MeasureTheory.Constructions.Polish.Analytic
 public import TauCeti.MeasureTheory.MeasurableSpace.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel graph theorem
 
 A map between standard Borel spaces is measurable if and only if its graph is measurable, and a
 map between Polish spaces is measurable if and only if its graph is analytic. One direction holds
-for every countably separated target (`Measurable.measurableSet_graph`); this file proves the
+for every countably separated target ({name}`Measurable.measurableSet_graph`); this file proves the
 converses.
 
-The measurable form is the Lusin–Souslin theorem. If `G ⊆ X × Y` is a measurable set with at most
-one point above each `x` (`InjOn Prod.fst G`), the projection `G → X` is a measurable injection
-from a standard Borel space, hence a measurable embedding
-(`MeasurableSet.measurableEmbedding_domRestrict_fst`). So a map into `X × Y` with values in `G` is
-measurable as soon as its first coordinate is (`MeasurableSet.measurable_iff_measurable_fst`).
-Applied to `x ↦ (x, f x)`, this recovers `f` from its graph. The same argument applies to maps
-defined on a subset `s ⊆ X`: the graph `s.graphOn f` is measurable if and only if `s` is
-measurable and `f` is measurable on `s` (`TauCeti.measurableSet_graphOn_iff`). When `Y` is
-nonempty, every set `G` with `InjOn Prod.fst G` is of the form `graphOn f (Prod.fst '' G)`
-(`Set.exists_eq_graphOn_image_fst`), so this describes all measurable sets with at most one point
-in each vertical section: their domain is measurable (`MeasurableSet.of_graphOn`) and the partial
-function they name is measurable on it (`MeasurableSet.measurable_domRestrict_of_graphOn`). The
-projection embedding above needs no such hypothesis. Without extending outside the domain,
-`Set.InjOn.graphValue` names the partial function even when `Y` is empty;
-`Set.InjOn.measurable_graphValue` proves it measurable. The measurable equivalence
-`MeasurableSet.graphDomainEquiv` identifies `G` with `Prod.fst '' G` by first projection, with
-inverse `x ↦ (x, graphValue x)`. Applied to `(t, x) ↦ (t, φ t x)` for a measurable family of
-bijections `φ t`, the projection embedding shows that the fibrewise inverse `(t, y) ↦ (φ t)⁻¹ y`
-is measurable (`TauCeti.measurable_uncurry_invFun`).
+The measurable form is the Lusin–Souslin theorem. If $`G \subseteq X \times Y` is a measurable set
+with at most one point above each $`x` ({forward_lean (ns := Set.InjOn)}`InjOn Prod.fst G`), the
+projection $`G \to X` is a measurable injection from a standard Borel space, hence a measurable
+embedding ({forward}`MeasurableSet.measurableEmbedding_domRestrict_fst`). So a map into
+$`X \times Y` with values in $`G` is measurable as soon as its first coordinate is
+({forward}`MeasurableSet.measurable_iff_measurable_fst`). Applied to $`x \mapsto (x, f x)`, this
+recovers $`f` from its graph. The same argument applies to maps defined on a subset
+$`s \subseteq X`: the graph {forward_lean}`Set.graphOn f s` is measurable if and only if $`s` is
+measurable and $`f` is measurable on $`s` ({forward}`TauCeti.measurableSet_graphOn_iff`). When $`Y`
+is nonempty, every set $`G` with {forward_lean (ns := Set.InjOn)}`InjOn Prod.fst G` is of the form
+{forward_lean (ns := Set.InjOn)}`graphOn f (Prod.fst '' G)`
+({name}`Set.exists_eq_graphOn_image_fst`), so this describes all measurable sets with at most one
+point in each vertical section: their domain is measurable ({forward}`MeasurableSet.of_graphOn`) and
+the partial function they name is measurable on it
+({forward}`MeasurableSet.measurable_domRestrict_of_graphOn`). The projection embedding above needs
+no such hypothesis. Without extending outside the domain, {name}`Set.InjOn.graphValue` names the
+partial function even when $`Y` is empty; {forward}`Set.InjOn.measurable_graphValue` proves it
+measurable. The measurable equivalence {forward}`MeasurableSet.graphDomainEquiv` identifies $`G`
+with {forward_lean}`Prod.fst '' G` by first projection, with inverse
+$`x \mapsto (x, \operatorname{graphValue}(x))` (see {name}`Set.InjOn.graphValue`). Applied to
+$`(t, x) \mapsto (t, \varphi t x)` for a measurable family of bijections $`\varphi t`, the
+projection embedding shows that the fibrewise inverse $`(t, y) \mapsto (\varphi t)^{-1} y` is
+measurable ({forward}`TauCeti.measurable_uncurry_invFun`).
 
-The analytic form is Souslin's theorem. If the graph of `f` is analytic, the preimage
-`f ⁻¹' t = (Function.graph f).preimage t` of a Borel set is analytic, and so is the preimage of
-its complement; a set that is analytic with analytic complement is Borel.
+The analytic form is Souslin's theorem. If the graph of $`f` is analytic, the preimage
+{forward_lean}`f ⁻¹' t = (Function.graph f).preimage t` of a Borel set is analytic, and so is the
+preimage of its complement; a set that is analytic with analytic complement is Borel.
 
 ## Main results
 
-* `MeasurableSet.measurableEmbedding_domRestrict_fst`: the projection of a measurable set with at
-  most one point above each `x` is a measurable embedding.
-* `MeasurableSet.measurable_iff_measurable_fst`: a map with values in such a set is measurable if
-  and only if its first coordinate is.
-* `Set.InjOn.measurable_graphValue`: the function defined by a functional Borel graph is
+* {forward}`MeasurableSet.measurableEmbedding_domRestrict_fst`: the projection of a measurable set
+  with at most one point above each $`x` is a measurable embedding.
+* {forward}`MeasurableSet.measurable_iff_measurable_fst`: a map with values in such a set is
+  measurable if and only if its first coordinate is.
+* {forward}`Set.InjOn.measurable_graphValue`: the function defined by a functional Borel graph is
   measurable on its domain, with no nonemptiness assumption.
-* `MeasurableSet.graphDomainEquiv`: a functional Borel graph is measurably equivalent to its
-  domain by first projection.
-* `TauCeti.measurableSet_graphOn_iff`: a partial map between standard Borel spaces has
+* {forward}`MeasurableSet.graphDomainEquiv`: a functional Borel graph is measurably equivalent to
+  its domain by first projection.
+* {forward}`TauCeti.measurableSet_graphOn_iff`: a partial map between standard Borel spaces has
   measurable graph if and only if its domain is measurable and it is measurable on its domain.
-* `TauCeti.measurableSet_graph_iff_measurable`: a map between standard Borel spaces is
+* {forward}`TauCeti.measurableSet_graph_iff_measurable`: a map between standard Borel spaces is
   measurable if and only if its graph is measurable.
-* `TauCeti.measurable_uncurry_invFun`: the fibrewise inverse `(t, y) ↦ (φ t)⁻¹ y` of a
-  measurable family of bijections between standard Borel spaces is measurable.
-* `MeasureTheory.AnalyticSet.measurable_of_graph`, `TauCeti.analyticSet_graph_iff_measurable`:
-  a map between Polish spaces is measurable if and only if its graph is analytic.
+* {forward}`TauCeti.measurable_uncurry_invFun`: the fibrewise inverse
+  $`(t, y) \mapsto (\varphi t)^{-1} y` of a measurable family of bijections between standard Borel
+  spaces is measurable.
+* {forward}`MeasureTheory.AnalyticSet.measurable_of_graph`,
+  {forward}`TauCeti.analyticSet_graph_iff_measurable`: a map between Polish spaces is measurable if
+  and only if its graph is analytic.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 14.12 (the Borel graph theorem) and Theorem 15.1 (Lusin–Souslin).
-* The statements of `MeasureTheory.AnalyticSet.measurable_of_graph` and
-  `TauCeti.analyticSet_graph_iff_measurable` follow `measurable_of_analyticSet_graph` and
-  `analyticSet_graph_iff_measurable` in Mathlib PR 41945,
-  `feat(Polish): add analyticSet_graph_iff_measurable` (generantao, with Zelong Li, Aaron Liu and
-  Wojciech Nawrocki), whose proof of the analytic direction is adapted here.
-* The treatment of measurable sets with at most one point above each `x` through the projection
-  embedding is adapted from `InfinitaryLogic/Descriptive/BorelFunctionalGraph.lean` in
-  `cameronfreer/infinitary-logic` (Apache-2.0), which bundles these sets in a structure.
+* The statements of {forward}`MeasureTheory.AnalyticSet.measurable_of_graph` and
+  {forward}`TauCeti.analyticSet_graph_iff_measurable` follow the PR's lemma deriving measurability
+  from an analytic graph and
+  {forward (full := TauCeti.analyticSet_graph_iff_measurable)}`analyticSet_graph_iff_measurable` in
+  Mathlib PR 41945, a feature PR for Polish spaces that adds that lemma (generantao, with Zelong
+  Li, Aaron Liu and Wojciech Nawrocki), whose proof of the analytic direction is adapted here.
+* The treatment of measurable sets with at most one point above each $`x` through the projection
+  embedding is adapted from
+  [InfinitaryLogic/Descriptive/BorelFunctionalGraph.lean](https://github.com/cameronfreer/infinitary-logic/blob/main/InfinitaryLogic/Descriptive/BorelFunctionalGraph.lean)
+  in [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (Apache-2.0),
+  which bundles these sets in a structure.
 -/
 
 public section
@@ -84,8 +96,8 @@ section StandardBorel
 
 variable [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y] [StandardBorelSpace Y]
 
-/-- **Lusin–Souslin for vertical sections.** If a measurable subset `G` of a product of standard
-Borel spaces has at most one point above each `x`, its projection `G → X` is a measurable
+/-- *Lusin–Souslin for vertical sections.* If a measurable subset {lean}`G` of a product of standard
+Borel spaces has at most one point above each $`x`, its projection $`G \to X` is a measurable
 embedding. -/
 theorem MeasurableSet.measurableEmbedding_domRestrict_fst {G : Set (X × Y)}
     (hG : MeasurableSet G) (hinj : InjOn Prod.fst G) :
@@ -93,8 +105,8 @@ theorem MeasurableSet.measurableEmbedding_domRestrict_fst {G : Set (X × Y)}
   have := hG.standardBorel
   (measurable_fst.comp measurable_subtypeVal).measurableEmbedding (injOn_iff_injective.1 hinj)
 
-/-- A map with values in a measurable subset `G` of a product of standard Borel spaces with at
-most one point above each `x` is measurable if and only if its first coordinate is. -/
+/-- A map with values in a measurable subset {lean}`G` of a product of standard Borel spaces with at
+most one point above each $`x` is measurable if and only if its first coordinate is. -/
 theorem MeasurableSet.measurable_iff_measurable_fst {Z : Type*} [MeasurableSpace Z]
     {G : Set (X × Y)} (hG : MeasurableSet G) (hinj : InjOn Prod.fst G) {φ : Z → X × Y}
     (hφ : ∀ z, φ z ∈ G) : Measurable φ ↔ Measurable fun z ↦ (φ z).1 := by
@@ -135,15 +147,15 @@ theorem MeasurableSet.graphDomainEquiv_symm_apply {G : Set (X × Y)} (hG : Measu
     (hG.graphDomainEquiv hinj).symm x =
       ⟨((x : X), hinj.graphValue x), hinj.graphValue_mem x⟩ := (rfl)
 
-/-- **The domain of a measurable graph is measurable.** If the graph of `f` on `s` is a measurable
-subset of a product of standard Borel spaces, then `s` is measurable. -/
+/-- *The domain of a measurable graph is measurable.* If the graph of {lean}`f` on {lean}`s` is a
+measurable subset of a product of standard Borel spaces, then {lean}`s` is measurable. -/
 theorem MeasurableSet.of_graphOn {s : Set X} {f : X → Y} (h : MeasurableSet (s.graphOn f)) :
     MeasurableSet s := by
   simpa only [image_fst_graphOn] using h.image_of_measurable_injOn measurable_fst fst_injOn_graph
 
-/-- **A partial map with measurable graph is measurable on its domain.** If the graph of `f` on
-`s` is a measurable subset of a product of standard Borel spaces, then `f` is measurable on
-`s`. -/
+/-- *A partial map with measurable graph is measurable on its domain.* If the graph of {lean}`f` on
+{lean}`s` is a measurable subset of a product of standard Borel spaces, then {lean}`f` is measurable
+on {lean}`s`. -/
 theorem MeasurableSet.measurable_domRestrict_of_graphOn {s : Set X} {f : X → Y}
     (h : MeasurableSet (s.graphOn f)) : Measurable (s.domRestrict f) := by
   have : Measurable fun x : s ↦ ((x : X), f x) :=
@@ -152,14 +164,14 @@ theorem MeasurableSet.measurable_domRestrict_of_graphOn {s : Set X} {f : X → Y
 
 namespace TauCeti
 
-/-- **The Borel graph theorem for partial maps.** The graph of `f` on `s`, for standard Borel
-spaces `X` and `Y`, is measurable if and only if `s` is measurable and `f` is measurable on
-`s`. -/
+/-- *The Borel graph theorem for partial maps.* The graph of {lean}`f` on {lean}`s`, for standard
+Borel spaces {lean}`X` and {lean}`Y`, is measurable if and only if {lean}`s` is measurable and
+{lean}`f` is measurable on {lean}`s`. -/
 theorem measurableSet_graphOn_iff {s : Set X} {f : X → Y} :
     MeasurableSet (s.graphOn f) ↔ MeasurableSet s ∧ Measurable (s.domRestrict f) :=
   ⟨fun h ↦ ⟨h.of_graphOn, h.measurable_domRestrict_of_graphOn⟩, fun h ↦ h.1.graphOn h.2⟩
 
-/-- **The Borel graph theorem.** A map between standard Borel spaces is measurable if and only if
+/-- *The Borel graph theorem.* A map between standard Borel spaces is measurable if and only if
 its graph is measurable. -/
 theorem measurableSet_graph_iff_measurable {f : X → Y} :
     MeasurableSet f.graph ↔ Measurable f := by
@@ -169,10 +181,11 @@ theorem measurableSet_graph_iff_measurable {f : X → Y} :
       measurable_id
   exact measurable_snd.comp this
 
-/-- **Measurability of fibrewise inverses.** Let `φ t : X → Y` be a bijection between standard
-Borel spaces for every `t` in a standard Borel space `T`, with `(t, x) ↦ φ t x` measurable. Then
-`(t, y) ↦ (φ t)⁻¹ y` is measurable: by Lusin–Souslin the measurable injection
-`(t, x) ↦ (t, φ t x)` is a measurable embedding, and `(t, y) ↦ (t, (φ t)⁻¹ y)` is its inverse. -/
+/-- *Measurability of fibrewise inverses.* Let $`\varphi t : X \to Y` be a bijection between
+standard Borel spaces for every {lean}`t` in a standard Borel space {lean}`T`, with
+$`(t, x) \mapsto \varphi t x` measurable. Then $`(t, y) \mapsto (\varphi t)^{-1} y` is measurable:
+by Lusin–Souslin the measurable injection $`(t, x) \mapsto (t, \varphi t x)` is a measurable
+embedding, and $`(t, y) \mapsto (t, (\varphi t)^{-1} y)` is its inverse. -/
 theorem measurable_uncurry_invFun {T : Type*} [MeasurableSpace T] [StandardBorelSpace T]
     [Nonempty X] {φ : T → X → Y} (hφ : Measurable (uncurry φ)) (hbij : ∀ t, Bijective (φ t)) :
     Measurable (uncurry fun t ↦ invFun (φ t)) := by
@@ -191,7 +204,7 @@ end TauCeti
 
 end StandardBorel
 
-/-- **Souslin's theorem for graphs.** A map from a Hausdorff space with its Borel sets measurable
+/-- *Souslin's theorem for graphs.* A map from a Hausdorff space with its Borel sets measurable
 to a Polish space, whose graph is analytic, is measurable. -/
 @[fun_prop]
 theorem MeasureTheory.AnalyticSet.measurable_of_graph [TopologicalSpace X] [T2Space X]
@@ -206,7 +219,7 @@ theorem MeasureTheory.AnalyticSet.measurable_of_graph [TopologicalSpace X] [T2Sp
 
 namespace TauCeti
 
-/-- **The Borel graph theorem, analytic form.** A map between Polish spaces is measurable if and
+/-- *The Borel graph theorem, analytic form.* A map between Polish spaces is measurable if and
 only if its graph is analytic. -/
 theorem analyticSet_graph_iff_measurable [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X]
     [BorelSpace X] [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]

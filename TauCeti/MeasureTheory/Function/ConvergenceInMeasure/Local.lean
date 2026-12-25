@@ -9,40 +9,44 @@ public import TauCeti.MeasureTheory.Function.L0.Complete
 import Mathlib.MeasureTheory.Measure.WithDensityFinite
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local convergence in measure on σ-finite measure spaces
 
-A family of functions converges *locally in measure* for `μ` if it converges in measure for
-`μ.restrict A` for every measurable set `A` of finite `μ`-measure. This is the natural mode of
-convergence for a.e. classes on an infinite measure space, where convergence in `μ`-measure
-itself is too strong.
+A family of functions converges _locally in measure_ for $`\mu` if it converges in measure for
+{forward_lean}`MeasureTheory.Measure.restrict μ A` for every measurable set $`A` of finite
+$`\mu`-measure. This is the natural mode of convergence for a.e. classes on an infinite measure
+space, where convergence in $`\mu`-measure itself is too strong.
 
-On a σ-finite measure space, local convergence in measure is ordinary convergence in measure
-for any finite measure `κ` equivalent to `μ`, for instance Mathlib's `μ.toFinite`. Convergence
-in `κ`-measure restricts to every set of finite `μ`-measure since `μ.restrict A ≪ κ`; for the
-converse, exhaust the space by sets of finite `μ`-measure and use that `κ` gives their
-complements vanishing mass. Consequently the bounded integral pseudometric of `TauCeti.L0 E κ`
-induces local convergence in measure (it is a metric when `E` is a `T0Space`), and for a complete
-target `E` a sequence that is Cauchy in measure on every set of finite measure converges locally
-in measure to a strongly measurable limit.
+On a σ-finite measure space, local convergence in measure is ordinary convergence in measure for any
+finite measure $`\kappa` equivalent to $`\mu`, for instance Mathlib's
+{name}`MeasureTheory.Measure.toFinite` μ. Convergence in $`\kappa`-measure restricts to every set of
+finite $`\mu`-measure since $`\mu|_A \ll \kappa`; for the converse, exhaust the space by sets of
+finite $`\mu`-measure and use that $`\kappa` gives their complements vanishing mass. Consequently
+the bounded integral pseudometric of {name}`TauCeti.L0` E κ induces local convergence in measure (it
+is a metric when $`E` is a {name}`T0Space`), and for a complete target $`E` a sequence that is
+Cauchy in measure on every set of finite measure converges locally in measure to a strongly
+measurable limit.
 
 ## Main results
 
-* `MeasureTheory.tendstoInMeasure_of_forall_restrict`: local convergence in `μ`-measure gives
-  convergence in `κ`-measure for every finite `κ ≪ μ`.
-* `MeasureTheory.tendstoInMeasure_iff_forall_restrict`: for an equivalent finite measure `κ`,
-  convergence in `κ`-measure is local convergence in `μ`-measure.
-* `MeasureTheory.tendstoInMeasure_restrict_of_tendsto_ae`: almost everywhere convergence of a
-  sequence gives local convergence in measure.
-* `MeasureTheory.exists_seq_tendsto_ae_of_forall_restrict`: local convergence in measure along a
-  nontrivial countably generated filter gives almost everywhere convergence along a sequence
+* {forward}`MeasureTheory.tendstoInMeasure_of_forall_restrict`: local convergence in $`\mu`-measure
+  gives convergence in $`\kappa`-measure for every finite $`\kappa \ll \mu`.
+* {forward}`MeasureTheory.tendstoInMeasure_iff_forall_restrict`: for an equivalent finite measure
+  $`\kappa`, convergence in $`\kappa`-measure is local convergence in $`\mu`-measure.
+* {forward}`MeasureTheory.tendstoInMeasure_restrict_of_tendsto_ae`: almost everywhere convergence of
+  a sequence gives local convergence in measure.
+* {forward}`MeasureTheory.exists_seq_tendsto_ae_of_forall_restrict`: local convergence in measure
+  along a nontrivial countably generated filter gives almost everywhere convergence along a sequence
   tending to that filter.
-* `TauCeti.L0.tendsto_iff_forall_tendstoInMeasure_restrict`: the pseudometric of `L0 E κ`
-  induces local convergence in `μ`-measure.
-* `TauCeti.L0.cauchySeq_of_forall_restrict`: local Cauchy sequences in measure are Cauchy in
-  `L0 E κ`.
-* `MeasureTheory.exists_tendstoInMeasure_restrict_of_cauchy`: completeness of local
+* {forward}`TauCeti.L0.tendsto_iff_forall_tendstoInMeasure_restrict`: the pseudometric of
+  $`L_0 E \kappa` induces local convergence in $`\mu`-measure.
+* {forward}`TauCeti.L0.cauchySeq_of_forall_restrict`: local Cauchy sequences in measure are Cauchy
+  in $`L_0 E \kappa`.
+* {forward}`MeasureTheory.exists_tendstoInMeasure_restrict_of_cauchy`: completeness of local
   convergence in measure for functions with values in a complete pseudometric space.
 -/
 
@@ -56,16 +60,16 @@ namespace MeasureTheory
 variable {α ι E : Type*} {m : MeasurableSpace α} {μ κ : Measure α} {l : Filter ι} [EDist E]
   {f : ι → α → E} {g : α → E}
 
-/-- On a σ-finite measure space, local convergence in `μ`-measure implies convergence in measure
-for every finite measure `κ ≪ μ`. -/
+/-- On a σ-finite measure space, local convergence in {lean}`μ`-measure implies convergence in
+measure for every finite measure $`\kappa \ll \mu`. -/
 theorem tendstoInMeasure_of_forall_restrict [IsFiniteMeasure κ] [SigmaFinite μ] (hκμ : κ ≪ μ)
     (h : ∀ A, MeasurableSet A → μ A < ∞ → TendstoInMeasure (μ.restrict A) f l g) :
     TendstoInMeasure κ f l g :=
   fun ε hε ↦ hκμ.tendsto_measure_zero_of_forall_restrict fun A hA hμA ↦ h A hA hμA ε hε
 
-/-- On a σ-finite measure space, convergence in measure for a finite measure `κ` equivalent to
-`μ` is local convergence in `μ`-measure: convergence in measure on every measurable set of
-finite `μ`-measure. -/
+/-- On a σ-finite measure space, convergence in measure for a finite measure {lean}`κ` equivalent to
+{lean}`μ` is local convergence in {lean}`μ`-measure: convergence in measure on every measurable set
+of finite {lean}`μ`-measure. -/
 theorem tendstoInMeasure_iff_forall_restrict [IsFiniteMeasure κ] [SigmaFinite μ] (hμκ : μ ≪ κ)
     (hκμ : κ ≪ μ) :
     TendstoInMeasure κ f l g ↔
@@ -111,17 +115,17 @@ open MeasureTheory
 variable {α ι E : Type*} {m : MeasurableSpace α} {μ κ : Measure α} {l : Filter ι}
   [PseudoMetricSpace E] [IsFiniteMeasure κ] [SigmaFinite μ]
 
-/-- For a finite measure `κ` equivalent to a σ-finite measure `μ`, convergence for the bounded
-integral pseudometric of `L0 E κ` is local convergence in `μ`-measure. -/
+/-- For a finite measure {lean}`κ` equivalent to a σ-finite measure {lean}`μ`, convergence for the
+bounded integral pseudometric of {lean}`L0 E κ` is local convergence in {lean}`μ`-measure. -/
 theorem tendsto_iff_forall_tendstoInMeasure_restrict (hμκ : μ ≪ κ) (hκμ : κ ≪ μ)
     {f : ι → L0 E κ} {g : L0 E κ} :
     Tendsto f l (𝓝 g) ↔ ∀ A, MeasurableSet A → μ A < ∞ →
       TendstoInMeasure (μ.restrict A) (fun i ↦ (f i : α → E)) l g := by
   rw [tendsto_iff_tendstoInMeasure, tendstoInMeasure_iff_forall_restrict hμκ hκμ]
 
-/-- For a finite measure `κ ≪ μ`, with `μ` σ-finite, a family of random variables in `L0 E κ`
-is Cauchy as soon as its representatives are Cauchy in measure on every measurable set of
-finite `μ`-measure. -/
+/-- For a finite measure $`\kappa \ll \mu`, with {lean}`μ` σ-finite, a family of random variables in
+{lean}`L0 E κ` is Cauchy as soon as its representatives are Cauchy in measure on every measurable
+set of finite {lean}`μ`-measure. -/
 theorem cauchySeq_of_forall_restrict [Nonempty ι] [SemilatticeSup ι] (hκμ : κ ≪ μ)
     {f : ι → L0 E κ}
     (h : ∀ A, MeasurableSet A → μ A < ∞ → ∀ ε, 0 < ε →

@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.DecreasingRearrangement.Band.Transp
 public import TauCeti.MeasureTheory.Measure.Mod0MeasureIso.Partition
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Gluing the geometric transports of a decreasing rearrangement
 
@@ -18,7 +20,7 @@ its rearrangement within any factor greater than one. This is the finite-superle
 case of the repaired Lemma 4.2 in
 P. van den Bosch's formalization (Apache-2.0).
 
-<https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Measure/Lemma42.lean>
+{url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Measure/Lemma42.lean`
 -/
 
 public section

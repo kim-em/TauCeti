@@ -18,57 +18,63 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.UniformConvex
 import TauCeti.MeasureTheory.Integral.Bochner.DisjointSequence
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dunford–Pettis weak compactness criterion and weak sequential completeness of `L¹`
+# The Dunford–Pettis weak compactness criterion and weak sequential completeness of $`L^1`
 
-For a finite measure `μ`, a subset `A` of scalar `L¹(μ)` is relatively weakly compact exactly when
-it is norm bounded and uniformly integrable: for every `ε > 0` there is `δ > 0` such that
-`∫ x in s, ‖f x‖ ∂μ ≤ ε` for all `f ∈ A` and all measurable `s` with `μ s ≤ δ`. Here relative
-weak compactness means compactness of the weak closure of `A`, and uniform integrability is
-Mathlib's `MeasureTheory.UnifIntegrable` at exponent `1` for the representatives of the classes
-in `A`; together with the norm bound it is `MeasureTheory.UniformIntegrable`. By
-`MeasureTheory.uniformIntegrable_iff`, the latter is also the uniform tail-integral condition.
+For a finite measure $`\mu`, a subset $`A` of scalar $`L^1(\mu)` is relatively weakly compact
+exactly when it is norm bounded and uniformly integrable: for every $`\varepsilon > 0` there is
+$`\delta > 0` such that $`\int_{s} \|f(x)\| \, d\mu \le \varepsilon` for all $`f \in A` and all
+measurable $`s` with $`\mu s \le \delta`. Here relative weak compactness means compactness of the
+weak closure of $`A`, and uniform integrability is Mathlib's {name}`MeasureTheory.UnifIntegrable` at
+exponent $`1` for the representatives of the classes in $`A`; together with the norm bound it is
+{name}`MeasureTheory.UniformIntegrable`. By {name}`MeasureTheory.uniformIntegrable_iff`, the latter
+is also the uniform tail-integral condition.
 
-If `A` is uniformly integrable, then for each `ε > 0` a truncation level `C` exists such that each
-`f ∈ A` lies within `ε` of its truncation `f · 1_{‖f‖ < C}`. The truncations lie in the image of a
-ball of `L²(μ)` under the inclusion `L² → L¹`, which is weakly compact because `L²` is reflexive.
-Grothendieck's lemma (`TauCeti.isCompact_closure_toWeakSpace_of_forall_exists_isCompact`) then
-makes `A` relatively weakly compact.
+If $`A` is uniformly integrable, then for each $`\varepsilon > 0` a truncation level $`C` exists
+such that each $`f \in A` lies within $`\varepsilon` of its truncation $`f \cdot 1_{\|f\| < C}`. The
+truncations lie in the image of a ball of $`L^2(\mu)` under the inclusion $`L^2 \to L^1`, which is
+weakly compact because $`L^2` is reflexive. Grothendieck's lemma
+({name}`TauCeti.isCompact_closure_toWeakSpace_of_forall_exists_isCompact`) then makes $`A`
+relatively weakly compact.
 
 Conversely, a relatively weakly compact set is bounded. If it were not uniformly integrable, there
-would be `fₙ ∈ A` and measurable sets of measure tending to zero on which the integrals of `‖fₙ‖`
-stay above some `ε > 0`. By Šmulian's theorem a subsequence converges weakly to some `f`, so the
-integrals of `fₙ - f` over each fixed measurable set tend to zero. Shrinking the sets to disjoint
-ones and applying the gliding hump lemma
-`MeasureTheory.tendsto_setLIntegral_enorm_of_tendsto_setIntegral` gives a contradiction.
+would be $`f_n \in A` and measurable sets of measure tending to zero on which the integrals of
+$`\|f_n\|` stay above some $`\varepsilon > 0`. By Šmulian's theorem a subsequence converges weakly
+to some $`f`, so the integrals of $`f_n - f` over each fixed measurable set tend to zero. Shrinking
+the sets to disjoint ones and applying the gliding hump lemma
+{name}`MeasureTheory.tendsto_setLIntegral_enorm_of_tendsto_setIntegral` gives a contradiction.
 
-The same gliding hump argument shows that a sequence whose integrals over every measurable set
-form Cauchy sequences, in particular a weakly Cauchy sequence in `L¹`, is uniformly integrable
-(`MeasureTheory.unifIntegrable_of_forall_cauchySeq_setIntegral`). For a finite measure, a weakly
-Cauchy sequence is moreover bounded, hence relatively weakly compact by the Dunford–Pettis
-theorem; by Šmulian's theorem a subsequence converges weakly, and then so does the whole
-sequence. Thus `L¹(μ)` is weakly sequentially complete.
+The same gliding hump argument shows that a sequence whose integrals over every measurable set form
+Cauchy sequences, in particular a weakly Cauchy sequence in $`L^1`, is uniformly integrable
+({name}`MeasureTheory.unifIntegrable_of_forall_cauchySeq_setIntegral`). For a finite measure, a
+weakly Cauchy sequence is moreover bounded, hence relatively weakly compact by the Dunford–Pettis
+theorem; by Šmulian's theorem a subsequence converges weakly, and then so does the whole sequence.
+Thus $`L^1(\mu)` is weakly sequentially complete.
 
 ## Main statements
 
-* `MeasureTheory.Lp.isCompact_closure_toWeakSpace_of_uniformIntegrable`: uniformly integrable
-  bounded subsets of `L¹(μ)` are relatively weakly compact.
-* `MeasureTheory.Lp.uniformIntegrable_of_isCompact_closure_toWeakSpace`: relatively weakly compact
-  subsets of `L¹(μ)` are bounded and uniformly integrable, for any measure `μ`.
-* `MeasureTheory.Lp.isCompact_closure_toWeakSpace_iff_uniformIntegrable` and
-  `MeasureTheory.Lp.isCompact_closure_toWeakSpace_iff_isBounded_and_unifIntegrable`: the
-  **Dunford–Pettis theorem**, with and without the bound bundled into uniform integrability.
-* `MeasureTheory.Lp.isCompact_closure_toWeakSpace_iff_isBounded_and_forall_setIntegral_le`: the
-  same with the uniform absolute continuity of the integrals `∫ x in s, ‖f x‖ ∂μ` spelled out.
-* `MeasureTheory.Lp.exists_tendsto_toWeakSpace_of_forall_cauchySeq`: **weak sequential
-  completeness** of `L¹(μ)` for a finite measure `μ`.
+* {forward}`MeasureTheory.Lp.isCompact_closure_toWeakSpace_of_uniformIntegrable`: uniformly
+  integrable bounded subsets of $`L^1(\mu)` are relatively weakly compact.
+* {forward}`MeasureTheory.Lp.uniformIntegrable_of_isCompact_closure_toWeakSpace`: relatively weakly
+  compact subsets of $`L^1(\mu)` are bounded and uniformly integrable, for any measure $`\mu`.
+* {forward}`MeasureTheory.Lp.isCompact_closure_toWeakSpace_iff_uniformIntegrable` and
+  {forward}`MeasureTheory.Lp.isCompact_closure_toWeakSpace_iff_isBounded_and_unifIntegrable`: the
+  *Dunford–Pettis theorem*, with and without the bound bundled into uniform integrability.
+* {forward}`MeasureTheory.Lp.isCompact_closure_toWeakSpace_iff_isBounded_and_forall_setIntegral_le`:
+  the same with the uniform absolute continuity of the integrals $`\int_{s} \|f(x)\| \, d\mu`
+  spelled out.
+* {forward}`MeasureTheory.Lp.exists_tendsto_toWeakSpace_of_forall_cauchySeq`: *weak sequential
+  completeness* of $`L^1(\mu)` for a finite measure $`\mu`.
 
 ## References
 
-* N. Dunford and B. J. Pettis, *Linear operations on summable functions*, Trans. Amer. Math. Soc.
-  **47** (1940), 323–392.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §5.2.
+* N. Dunford and B. J. Pettis, _Linear operations on summable functions_, Trans. Amer. Math. Soc.
+  *47* (1940), 323–392.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §5.2.
 -/
 
 public section
@@ -80,8 +86,8 @@ namespace MeasureTheory.Lp
 
 variable {α 𝕜 : Type*} [RCLike 𝕜] {m : MeasurableSpace α} {μ : Measure α}
 
-/-- If `u n` tends weakly to `f` in `L¹`, the integrals of `u n` over every set tend to the
-integral of `f` over that set. -/
+/-- If $`u(n)` tends weakly to {lean}`f` in $`L^1`, the integrals of $`u(n)` over every set tend to
+the integral of {lean}`f` over that set. -/
 theorem tendsto_setIntegral_of_tendsto_toWeakSpace {ι : Type*} {l : Filter ι}
     {u : ι → Lp 𝕜 1 μ} {f : Lp 𝕜 1 μ}
     (hlim : Tendsto (fun n ↦ toWeakSpace 𝕜 (Lp 𝕜 1 μ) (u n)) l
@@ -93,8 +99,8 @@ theorem tendsto_setIntegral_of_tendsto_toWeakSpace {ι : Type*} {l : Filter ι}
 
 variable [IsFiniteMeasure μ]
 
-/-- **Dunford–Pettis theorem**, sufficiency: for a finite measure, a bounded uniformly integrable
-subset of scalar `L¹` has weakly compact closure. -/
+/-- *Dunford–Pettis theorem*, sufficiency: for a finite measure, a bounded uniformly integrable
+subset of scalar $`L^1` has weakly compact closure. -/
 theorem isCompact_closure_toWeakSpace_of_uniformIntegrable {A : Set (Lp 𝕜 1 μ)}
     (hA : UniformIntegrable (fun f : A ↦ (f : α → 𝕜)) 1 μ) :
     IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A)) := by
@@ -134,7 +140,7 @@ theorem isCompact_closure_toWeakSpace_of_uniformIntegrable {A : Set (Lp 𝕜 1 �
       exact ENNReal.toReal_le_of_le_ofReal hε.le (hC ⟨f, hf⟩)
 
 omit [IsFiniteMeasure μ] in
-/-- **Dunford–Pettis theorem**, necessity: a subset of scalar `L¹` with weakly compact closure is
+/-- *Dunford–Pettis theorem*, necessity: a subset of scalar $`L^1` with weakly compact closure is
 bounded and uniformly integrable. No finiteness of the measure is needed. -/
 theorem uniformIntegrable_of_isCompact_closure_toWeakSpace {A : Set (Lp 𝕜 1 μ)}
     (hA : IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A))) :
@@ -194,7 +200,7 @@ theorem uniformIntegrable_of_isCompact_closure_toWeakSpace {A : Set (Lp 𝕜 1 �
     (ENNReal.half_pos hε.ne')).and (eventually_ge_atTop K)).exists
   exact (hbig' k hKk).not_ge hk
 
-/-- **Dunford–Pettis theorem.** For a finite measure, a subset of scalar `L¹` has weakly compact
+/-- *Dunford–Pettis theorem.* For a finite measure, a subset of scalar $`L^1` has weakly compact
 closure exactly when it is uniformly integrable together with a uniform norm bound. -/
 theorem isCompact_closure_toWeakSpace_iff_uniformIntegrable {A : Set (Lp 𝕜 1 μ)} :
     IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A)) ↔
@@ -202,7 +208,7 @@ theorem isCompact_closure_toWeakSpace_iff_uniformIntegrable {A : Set (Lp 𝕜 1 
   ⟨uniformIntegrable_of_isCompact_closure_toWeakSpace,
     isCompact_closure_toWeakSpace_of_uniformIntegrable⟩
 
-/-- **Dunford–Pettis theorem.** For a finite measure, a subset of scalar `L¹` has weakly compact
+/-- *Dunford–Pettis theorem.* For a finite measure, a subset of scalar $`L^1` has weakly compact
 closure exactly when it is norm bounded and uniformly integrable. -/
 theorem isCompact_closure_toWeakSpace_iff_isBounded_and_unifIntegrable {A : Set (Lp 𝕜 1 μ)} :
     IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A)) ↔
@@ -219,10 +225,11 @@ theorem isCompact_closure_toWeakSpace_iff_isBounded_and_unifIntegrable {A : Set 
     rw [← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (hR f f.property)
 
-/-- **Dunford–Pettis theorem**, classical form. For a finite measure, a subset `A` of scalar `L¹`
-has weakly compact closure exactly when it is norm bounded and the integrals of `‖f‖` are
-uniformly absolutely continuous: for every `ε > 0` there is `δ > 0` such that
-`∫ x in s, ‖f x‖ ∂μ ≤ ε` for all `f ∈ A` and all measurable `s` with `μ s ≤ δ`. -/
+/-- *Dunford–Pettis theorem*, classical form. For a finite measure, a subset {lean}`A` of scalar
+$`L^1` has weakly compact closure exactly when it is norm bounded and the integrals of $`\|f\|` are
+uniformly absolutely continuous: for every $`\varepsilon > 0` there is $`\delta > 0` such that
+$`\int_{s} \|f(x)\| \, d\mu \le \varepsilon` for all $`f \in A` and all measurable $`s` with
+$`\mu s \le \delta`. -/
 theorem isCompact_closure_toWeakSpace_iff_isBounded_and_forall_setIntegral_le
     {A : Set (Lp 𝕜 1 μ)} :
     IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A)) ↔
@@ -257,8 +264,8 @@ theorem isCompact_closure_toWeakSpace_iff_isBounded_and_forall_setIntegral_le
     rw [heq]
     exact (ENNReal.ofReal_le_ofReal (hδA f f.property s hs hμs)).trans hε'
 
-/-- **Weak sequential completeness of `L¹`.** For a finite measure, every weakly Cauchy sequence
-in scalar `L¹(μ)`, one whose values under every continuous linear functional form a Cauchy
+/-- *Weak sequential completeness of $`L^1`.* For a finite measure, every weakly Cauchy sequence
+in scalar $`L^1(\mu)`, one whose values under every continuous linear functional form a Cauchy
 sequence, converges weakly. -/
 theorem exists_tendsto_toWeakSpace_of_forall_cauchySeq {u : ℕ → Lp 𝕜 1 μ}
     (hu : ∀ φ : StrongDual 𝕜 (Lp 𝕜 1 μ), CauchySeq fun n ↦ φ (u n)) :

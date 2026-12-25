@@ -8,52 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Sigma
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Exterior
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Link.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Link exteriors from disjoint solid-torus neighbourhoods
 
 The exterior of a link is the complement of the open solid tori of a family of pairwise disjoint
-solid-torus neighbourhoods of its components (`TauCeti.IsSolidTorusLinkNeighborhood`). This file
-names that complement and shows that, after shrinking every solid torus to half its radius, it is
-a topological manifold with boundary whose manifold boundary is the union of the boundary tori,
+solid-torus neighbourhoods of its components ({name}`TauCeti.IsSolidTorusLinkNeighborhood`). This
+file names that complement and shows that, after shrinking every solid torus to half its radius, it
+is a topological manifold with boundary whose manifold boundary is the union of the boundary tori,
 one for each component.
 
-The construction is the knot case (`TauCeti.IsSolidTorusNeighborhood.exteriorChartedSpace`) run on
-all components at once. Each half-radius boundary torus has the bicollar
-`TauCeti.halveBicollar (Φ i)` swept out by the annuli of `Φ i`, inside the image of `Φ i`. Since
-the solid tori are pairwise disjoint, these bicollars assemble into one bicollar of the disjoint
-union `Σ i, S¹ × S¹` of the boundary tori (`TauCeti.IsBicollar.sigma`), charted on `ℝ²` through
-`ChartedSpace.sigma`. The link exterior is the outer side of that bicollar, so
-`TauCeti.IsBicollar.sideChartedSpace` charts it on the half-space `EuclideanHalfSpace 3`. Finitely
-many components are needed for the exterior to be open away from the boundary tori.
+The construction is the knot case ({name}`TauCeti.IsSolidTorusNeighborhood.exteriorChartedSpace`)
+run on all components at once. Each half-radius boundary torus has the bicollar
+{name}`TauCeti.halveBicollar` of $`\Phi i`, swept out by the annuli of $`\Phi i`, inside the image
+of $`\Phi i`.
+Since the solid tori are pairwise disjoint, these bicollars assemble into one bicollar of the
+disjoint union $`\Sigma i, S^1 \times S^1` of the boundary tori ({name}`TauCeti.IsBicollar.sigma`),
+charted on $`\mathbb{R}^2` through {name}`ChartedSpace.sigma`. The link exterior is the outer side
+of that bicollar, so {name}`TauCeti.IsBicollar.sideChartedSpace` charts it on the half-space
+{lean}`EuclideanHalfSpace 3`. Finitely many components are needed for the exterior to be open away
+from the boundary tori.
 
 ## Main definitions
 
-* `TauCeti.linkExterior Φ`: the complement of the open solid tori of a family `Φ`.
-* `TauCeti.IsSolidTorusLinkNeighborhood.exteriorBoundaryInclusion`: the boundary torus of each
-  component, parametrized by `S¹ × S¹`, as a map into the link exterior.
-* `TauCeti.IsSolidTorusLinkNeighborhood.exteriorChartedSpace`: the exterior of the half-radius
-  neighbourhoods of a finite link in a Hausdorff topological `3`-manifold, charted on the
-  Euclidean half-space.
-* `TauCeti.IsSolidTorusLinkNeighborhood.boundaryHomeomorph`: the manifold boundary of that
-  exterior is homeomorphic to `Σ i, S¹ × S¹`, one torus for each component.
+* {forward_lean}`TauCeti.linkExterior Φ`: the complement of the open solid tori of a family $`\Phi`.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.exteriorBoundaryInclusion`: the boundary torus of
+  each component, parametrized by $`S^1 \times S^1`, as a map into the link exterior.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.exteriorChartedSpace`: the exterior of the
+  half-radius neighbourhoods of a finite link in a Hausdorff topological $`3`-manifold, charted on
+  the Euclidean half-space.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.boundaryHomeomorph`: the manifold boundary of that
+  exterior is homeomorphic to $`\Sigma i, S^1 \times S^1`, one torus for each component.
 
 ## Main results
 
-* `TauCeti.IsSolidTorusLinkNeighborhood.isCompact_linkExterior`: in a compact ambient space the
-  link exterior is compact.
-* `TauCeti.IsSolidTorusLinkNeighborhood.frontier_linkExterior`: for a finite link in a Hausdorff
-  space, the frontier of the exterior is the union of the boundary tori.
-* `TauCeti.IsSolidTorusLinkNeighborhood.isBicollared_comp_halve_comp_boundaryInclusion`: the
-  half-radius boundary tori are jointly bicollared.
-* `TauCeti.IsSolidTorusLinkNeighborhood.boundary_exteriorChartedSpace` and
-  `TauCeti.IsSolidTorusLinkNeighborhood.interior_exteriorChartedSpace`: the manifold boundary of
-  the exterior is the union of the half-radius boundary tori, and its manifold interior is the
-  complement of the closed half-radius solid tori.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.isCompact_linkExterior`: in a compact ambient space
+  the link exterior is compact.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.frontier_linkExterior`: for a finite link in a
+  Hausdorff space, the frontier of the exterior is the union of the boundary tori.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.isBicollared_comp_halve_comp_boundaryInclusion`:
+  the half-radius boundary tori are jointly bicollared.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.boundary_exteriorChartedSpace` and
+  {forward}`TauCeti.IsSolidTorusLinkNeighborhood.interior_exteriorChartedSpace`: the manifold
+  boundary of the exterior is the union of the half-radius boundary tori, and its manifold interior
+  is the complement of the closed half-radius solid tori.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Sections 2E and 9F (link exteriors and
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Sections 2E and 9F (link exteriors and
   their boundary tori, the setting of Dehn surgery on links).
 -/
 
@@ -141,13 +146,14 @@ theorem apply_boundaryInclusion_mem_linkExterior (h : IsSolidTorusLinkNeighborho
   · exact mem_knotExterior.2 fun hj => (h.pairwiseDisjoint_range hij).ne_of_mem
       (image_subset_range _ _ hj) (mem_range_self _) rfl
 
-/-- The boundary torus of the `i`-th component of the link exterior, parametrized by `S¹ × S¹`
-through the solid torus neighbourhood: `q ↦ Φ i (q.1, q.2)`. -/
+/-- The boundary torus of the {lean}`i`-th component of the link exterior, parametrized by
+$`S^1 \times S^1` through the solid torus neighbourhood: $`q \mapsto \Phi(i)(q_1, q_2)`. -/
 def exteriorBoundaryInclusion (h : IsSolidTorusLinkNeighborhood f Φ) (i : ι)
     (q : Circle × Circle) : linkExterior Φ :=
   ⟨Φ i (SolidTorus.boundaryInclusion q), h.apply_boundaryInclusion_mem_linkExterior i q⟩
 
-/-- The parametrized `i`-th boundary torus of the link exterior is `q ↦ Φ i (q.1, q.2)`. -/
+/-- The parametrized {lean}`i`-th boundary torus of the link exterior is
+$`q \mapsto \Phi(i)(q_1, q_2)`. -/
 @[simp]
 theorem coe_exteriorBoundaryInclusion_apply (h : IsSolidTorusLinkNeighborhood f Φ) (i : ι)
     (q : Circle × Circle) :
@@ -173,8 +179,8 @@ theorem comp_halve (h : IsSolidTorusLinkNeighborhood f Φ) :
     (h.pairwiseDisjoint_range hij).mono (range_comp_subset_range _ _)
       (range_comp_subset_range _ _)
 
-/-- The bicollars `TauCeti.halveBicollar (Φ i)` of the half-radius boundary tori assemble into a
-bicollar of the disjoint union of those tori. -/
+/-- The bicollars {name}`TauCeti.halveBicollar` of the components of {lean}`Φ`, one for each
+half-radius boundary torus, assemble into a bicollar of the disjoint union of those tori. -/
 private theorem isBicollar_sigma (h : IsSolidTorusLinkNeighborhood f Φ) :
     IsBicollar (fun x : Σ _ : ι, Circle × Circle =>
         (Φ x.1 ∘ SolidTorus.halve ∘ SolidTorus.boundaryInclusion) x.2)
@@ -184,7 +190,7 @@ private theorem isBicollar_sigma (h : IsSolidTorusLinkNeighborhood f Φ) :
       (range_halveBicollar_subset _)
 
 /-- The half-radius boundary tori of a link neighbourhood are jointly bicollared: their disjoint
-union `Σ i, S¹ × S¹` has a bicollar in the ambient space. -/
+union $`\Sigma i, S^1 \times S^1` has a bicollar in the ambient space. -/
 theorem isBicollared_comp_halve_comp_boundaryInclusion (h : IsSolidTorusLinkNeighborhood f Φ) :
     IsBicollared fun x : Σ _ : ι, Circle × Circle =>
       (Φ x.1 ∘ SolidTorus.halve ∘ SolidTorus.boundaryInclusion) x.2 :=
@@ -229,10 +235,10 @@ private theorem isOpen_linkExterior_halve_sdiff_range [T2Space X] [Finite ι]
 variable [T2Space X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [Finite ι]
 
 /-- The exterior of the half-radius solid tori of a finite link neighbourhood, in a Hausdorff
-topological `3`-manifold, as a topological manifold with boundary: it is the outer side of the
-joint bicollar of its boundary tori, charted by `TauCeti.IsBicollar.sideChartedSpace`. Its
+topological $`3`-manifold, as a topological manifold with boundary: it is the outer side of the
+joint bicollar of its boundary tori, charted by {name}`TauCeti.IsBicollar.sideChartedSpace`. Its
 manifold boundary is the union of the boundary tori
-(`TauCeti.IsSolidTorusLinkNeighborhood.boundary_exteriorChartedSpace`). -/
+({forward}`TauCeti.IsSolidTorusLinkNeighborhood.boundary_exteriorChartedSpace`). -/
 @[instance_reducible]
 noncomputable def exteriorChartedSpace (h : IsSolidTorusLinkNeighborhood f Φ) :
     ChartedSpace (EuclideanHalfSpace 3) (linkExterior fun i => Φ i ∘ SolidTorus.halve) :=
@@ -263,8 +269,8 @@ theorem interior_exteriorChartedSpace (h : IsSolidTorusLinkNeighborhood f Φ) :
   simp_rw [Function.comp_assoc]
 
 /-- The manifold boundary of the exterior of the half-radius solid tori of a finite link is a
-disjoint union of tori, one for each component: the `i`-th copy of `S¹ × S¹` parametrizes the
-`i`-th half-radius boundary torus through the framing `Φ i`. -/
+disjoint union of tori, one for each component: the $`i`-th copy of $`S^1 \times S^1` parametrizes
+the $`i`-th half-radius boundary torus through the framing $`\Phi i`. -/
 noncomputable def boundaryHomeomorph (h : IsSolidTorusLinkNeighborhood f Φ) :
     letI := h.exteriorChartedSpace
     (Σ _ : ι, Circle × Circle) ≃ₜ (𝓡∂ 3).boundary (linkExterior fun i => Φ i ∘ SolidTorus.halve) :=
@@ -273,8 +279,8 @@ noncomputable def boundaryHomeomorph (h : IsSolidTorusLinkNeighborhood f Φ) :
     (Homeomorph.setCongr (by
       rw [h.boundary_exteriorChartedSpace, range_codRestrict, range_sigma_eq_iUnion_range]))
 
-/-- The boundary parametrization sends `⟨i, q⟩` to the point `Φ i (q₁ / 2, q₂)` of the `i`-th
-half-radius boundary torus. -/
+/-- The boundary parametrization sends $`\langle i, q\rangle` to the point $`\Phi i (q_1 / 2, q_2)`
+of the $`i`-th half-radius boundary torus. -/
 @[simp]
 theorem coe_boundaryHomeomorph_apply (h : IsSolidTorusLinkNeighborhood f Φ)
     (x : Σ _ : ι, Circle × Circle) :

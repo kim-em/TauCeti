@@ -12,60 +12,66 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.LebesgueBochner
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.MeasureTheory.MeasurableSpace.Maximizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative conditional expectations and changes of measure
 
-This file supplies the tower and measurable-multiplier laws for native `condLExp`, and
-Bayes' formula for a measure given by a nonnegative density. The multiplication form does
-not require the density to be strictly positive. The quotient form holds almost everywhere
-for the new measure when its restriction to the conditioning sigma-algebra is sigma-finite.
-Observables may have infinite expectation.
-On a sigma-finite sub-sigma-algebra, an `m`-measurable function is dominated by another in set
-integrals over the `m`-measurable sets exactly when it lies almost everywhere below the
-conditional expectation of the other
-(`TauCeti.MeasureTheory.ae_le_condLExp_iff_forall_setLIntegral_le`). This domination is preserved
-by truncating both functions at a constant level, and by countable suprema
-(`TauCeti.MeasureTheory.setLIntegral_iSup_le_of_forall_setLIntegral_le`).
-For a finite measure, the real conditional probability of a set agrees almost everywhere with
-the nonnegative conditional expectation of its indicator, and the lower integral of a measurable
-multiplier over a measurable set is its lower integral against that conditional probability.
+This file supplies the tower and measurable-multiplier laws for native
+{name (full := MeasureTheory.condLExp)}`condLExp`, and Bayes' formula for a measure given by a
+nonnegative density. The multiplication form does not require the density to be strictly positive.
+The quotient form holds almost everywhere for the new measure when its restriction to the
+conditioning sigma-algebra is sigma-finite. Observables may have infinite expectation. On a
+sigma-finite sub-sigma-algebra, an $`m`-measurable function is dominated by another in set integrals
+over the $`m`-measurable sets exactly when it lies almost everywhere below the conditional
+expectation of the other
+({forward}`TauCeti.MeasureTheory.ae_le_condLExp_iff_forall_setLIntegral_le`). This domination is
+preserved by truncating both functions at a constant level, and by countable suprema
+({forward}`TauCeti.MeasureTheory.setLIntegral_iSup_le_of_forall_setLIntegral_le`). For a finite
+measure, the real conditional probability of a set agrees almost everywhere with the nonnegative
+conditional expectation of its indicator, and the lower integral of a measurable multiplier over a
+measurable set is its lower integral against that conditional probability.
 
-The density-restriction identity identifies the conditional density on a sub-sigma-algebra.
-It allows weighted integral identities to be used before any integrability or cancellation
-argument, as needed for changes of probability measure.
-Testing against conditional expectations is symmetric: `∫ E[Y | m] Z = ∫ Y E[Z | m]`
-(`TauCeti.MeasureTheory.lintegral_condLExp_mul`). Splitting a function `φ` among the
-maximizers of `E[h | ℱ i]`, `i ∈ s` (ties broken arbitrarily), turns `∫ φ ⨆ i ∈ s, E[h | ℱ i]`
-into such a pairing (`TauCeti.MeasureTheory.exists_sum_eq_lintegral_sum_condLExp_mul_eq`), as in
-duality arguments for maximal inequalities.
+The density-restriction identity identifies the conditional density on a sub-sigma-algebra. It
+allows weighted integral identities to be used before any integrability or cancellation argument, as
+needed for changes of probability measure. Testing against conditional expectations is symmetric:
+$`\int E[Y | m] Z = \int Y E[Z | m]` ({forward}`TauCeti.MeasureTheory.lintegral_condLExp_mul`).
+Splitting a function $`\varphi` among the maximizers of $`E[h | \mathcal{F} i]`, $`i \in s` (ties
+broken arbitrarily), turns $`\int \varphi \sup_{i \in s} E[h | \mathcal{F} i]` into such a pairing
+({forward}`TauCeti.MeasureTheory.exists_sum_eq_lintegral_sum_condLExp_mul_eq`), as in duality
+arguments for maximal inequalities.
 
-The construction uses Mathlib's `condLExp`, `ae_eq_condLExp` and `Measure.withDensity`.
-For the classical measure-change formula, see Karatzas and Shreve,
-*Brownian Motion and Stochastic Calculus*, second edition, §3.5.
+The construction uses Mathlib's {name (full := MeasureTheory.condLExp)}`condLExp`,
+{name (full := MeasureTheory.ae_eq_condLExp)}`ae_eq_condLExp` and
+{name (full := MeasureTheory.Measure.withDensity)}`Measure.withDensity`. For the classical
+measure-change formula, see Karatzas and Shreve, _Brownian Motion and Stochastic Calculus_, second
+edition, §3.5.
 
 Bounds on set integrals over conditioning sets become pointwise conditional bounds. If
-`∫_A X ≤ C (∫_A Z) ^ r P(A) ^ (1 - r)` for every conditioning set `A` of finite measure, with
-`0 ≤ r`, then `E[X | m] ≤ C E[Z | m] ^ r` almost everywhere
-(`TauCeti.MeasureTheory.condLExp_le_mul_condLExp_rpow_of_setLIntegral_le`); the proof compares
-the averages on the level sets of `E[Z | m]`. Combined with Kolmogorov's inequality
-`TauCeti.lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow`, a weak-type bound
-`P (A ∩ {φ > t}) ≤ t ^ (-p) ∫_A h` on conditioning sets gives
-`E[φ ^ s | m] ≤ p / (p - s) E[h | m] ^ (s / p)` for `0 ≤ s < p`
-(`TauCeti.MeasureTheory.condLExp_rpow_le_of_measure_lt_le`). Hölder's inequality on conditioning
-sets gives the conditional Jensen inequality `E[X | m] ≤ E[X ^ p | m] ^ (1 / p)` for `1 ≤ p`
-(`TauCeti.MeasureTheory.condLExp_le_rpow_condLExp_rpow`), so `E[· | m]` is a contraction on `Lᵖ`
-for `1 ≤ p ≤ ∞` (`TauCeti.MeasureTheory.eLpNorm_condLExp_le`). For Banach-valued functions the
-extended norm of the Bochner conditional expectation is at most the nonnegative conditional
-expectation of the extended norm (`TauCeti.MeasureTheory.eNorm_condExp_le`), so the conditional
-expectation of `‖f - E[f | m]‖` is at most twice that of `‖f‖`
-(`TauCeti.MeasureTheory.condLExp_eNorm_sub_condExp_le`), and for `0 < δ ≤ 1`
-every `m`-measurable `y` satisfies
-`‖y‖ ≤ 2 ^ (1 / δ - 1) (E[‖g‖ ^ δ | m] ^ (1 / δ) + E[‖g - y‖ ^ δ | m] ^ (1 / δ))`
-(`TauCeti.MeasureTheory.ae_eNorm_le_mul_rpow_condLExp_add_rpow_condLExp`), by subadditivity of
-`t ↦ t ^ δ` and convexity of `t ↦ t ^ (1 / δ)`. These are the conditional estimates behind
-Cotlar's inequality for martingale transforms; see T. Hytönen, J. van Neerven, M. Veraar and
-L. Weis, *Analysis in Banach Spaces*, Vol. I, §3.5, pp. 235–238.
+$`\int_A X \le C \left(\int_A Z\right)^r P(A)^{1 - r}` for every conditioning set $`A` of finite
+measure, with $`0 \le r`, then $`E[X | m] \le C E[Z | m]^r` almost everywhere
+({forward}`TauCeti.MeasureTheory.condLExp_le_mul_condLExp_rpow_of_setLIntegral_le`); the proof
+compares the averages on the level sets of $`E[Z | m]`. Combined with Kolmogorov's inequality
+{name}`TauCeti.lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow`, a weak-type bound
+$`P(A \cap \{\varphi > t\}) \le t^{-p} \int_A h` on conditioning sets gives
+$`E[\varphi^s | m] \le p / (p - s) E[h | m]^{s / p}` for $`0 \le s < p`
+({forward}`TauCeti.MeasureTheory.condLExp_rpow_le_of_measure_lt_le`). Hölder's inequality on
+conditioning sets gives the conditional Jensen inequality $`E[X | m] \le E[X^p | m]^{1 / p}` for
+$`1 \le p` ({forward}`TauCeti.MeasureTheory.condLExp_le_rpow_condLExp_rpow`), so $`E[\cdot | m]` is
+a contraction on $`L^p` for $`1 \le p \le \infty`
+({forward}`TauCeti.MeasureTheory.eLpNorm_condLExp_le`). For Banach-valued functions the extended
+norm of the Bochner conditional expectation is at most the nonnegative conditional expectation of
+the extended norm ({forward}`TauCeti.MeasureTheory.eNorm_condExp_le`), so the conditional
+expectation of $`\|f - E[f | m]\|` is at most twice that of $`\|f\|`
+({forward}`TauCeti.MeasureTheory.condLExp_eNorm_sub_condExp_le`), and for $`0 < \delta \le 1` every
+$`m`-measurable $`y` satisfies
+$`\|y\| \le 2^{1 / \delta - 1} (E[\|g\|^{\delta} | m]^{1 / \delta} + E[\|g - y\|^{\delta} | m]^{1 / \delta})`
+({forward}`TauCeti.MeasureTheory.ae_eNorm_le_mul_rpow_condLExp_add_rpow_condLExp`), by subadditivity
+of $`t \mapsto t^{\delta}` and convexity of $`t \mapsto t^{1 / \delta}`. These are the conditional
+estimates behind Cotlar's inequality for martingale transforms; see T. Hytönen, J. van Neerven, M.
+Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I, §3.5, pp. 235–238.
 -/
 
 public section
@@ -117,8 +123,8 @@ theorem lintegral_mul_condLExp (hm : m ≤ m₀) [SigmaFinite (P.trim hm)]
       lintegral_withDensity_eq_lintegral_mul₀ hZ (hG.mono hm le_rfl).aemeasurable
     _ = _ := by simp_rw [mul_comm]
 
-/-- **Self-adjointness of the nonnegative conditional expectation.** For a.e. measurable `Y` and
-`Z`, `∫ E[Y | m] Z = ∫ Y E[Z | m]`, including infinite integrals. -/
+/-- *Self-adjointness of the nonnegative conditional expectation.* For a.e. measurable {lean}`Y` and
+{lean}`Z`, $`\int E[Y | m] Z = \int Y E[Z | m]`, including infinite integrals. -/
 theorem lintegral_condLExp_mul (hm : m ≤ m₀) [SigmaFinite (P.trim hm)] {Y : Ω → ℝ≥0∞}
     (hY : AEMeasurable[m₀] Y P) (hZ : AEMeasurable[m₀] Z P) :
     ∫⁻ ω, P⁻[Y | m] ω * Z ω ∂P = ∫⁻ ω, Y ω * P⁻[Z | m] ω ∂P := by
@@ -126,11 +132,13 @@ theorem lintegral_condLExp_mul (hm : m ≤ m₀) [SigmaFinite (P.trim hm)] {Y : 
   simp_rw [mul_comm (P⁻[Y | m] _), mul_comm (Y _)]
   exact lintegral_mul_condLExp hm hY (measurable_condLExp m P Z)
 
-/-- **Linearizing a maximum of conditional expectations.** For finitely many sub-σ-algebras
-`ℱ i`, `i ∈ s`, on which the measure is σ-finite, and measurable `φ ≥ 0`, there are measurable
-`gᵢ` with `∑ᵢ∈s gᵢ = φ` and `∫ (∑ᵢ E[gᵢ | ℱ i]) h = ∫ φ M`, where `M = ⨆ i ∈ s, E[h | ℱ i]`.
-The proof splits `φ` among the indices at which `E[h | ℱ i]` attains `M`, with ties broken by an
-arbitrary ranking of `s` (`TauCeti.firstMaxSet`). The `ℱ i` need not be nested. -/
+/-- *Linearizing a maximum of conditional expectations.* For finitely many sub-σ-algebras
+$`\mathcal{F} i`, $`i \in s`, on which the measure is σ-finite, and measurable $`\varphi \ge 0`,
+there are measurable $`g_i` with $`\sum_{i \in s} g_i = \varphi` and
+$`\int \left(\sum_i E[g_i | \mathcal{F} i]\right) h = \int \varphi M`, where
+$`M = \sup_{i \in s} E[h | \mathcal{F} i]`. The proof splits {lean}`φ` among the indices at which
+$`E[h | \mathcal{F} i]` attains $`M`, with ties broken by an arbitrary ranking of {lean}`s`
+({name}`TauCeti.firstMaxSet`). The $`\mathcal{F} i` need not be nested. -/
 theorem exists_sum_eq_lintegral_sum_condLExp_mul_eq {ι : Type*} {ℱ : ι → MeasurableSpace Ω}
     {s : Finset ι} (hℱ : ∀ i ∈ s, ℱ i ≤ m₀) (hσ : ∀ i (hi : i ∈ s), SigmaFinite (P.trim (hℱ i hi)))
     (hs : s.Nonempty) {h : Ω → ℝ≥0∞} (hh : AEMeasurable[m₀] h P) {φ : Ω → ℝ≥0∞}
@@ -166,8 +174,9 @@ theorem setLIntegral_mul_condLExp (hm : m ≤ m₀) [SigmaFinite (P.trim hm)]
   simpa only [← Set.indicator_mul_left, lintegral_indicator (hm s hs)] using
     lintegral_mul_condLExp hm hZ (hG.indicator hs)
 
-/-- For a finite measure, the real conditional probability `P[1_A | m]` of a null-measurable set
-`A`, read in `ℝ≥0∞`, is almost everywhere the nonnegative conditional expectation of `1_A`. -/
+/-- For a finite measure, the real conditional probability $`P[1_A | m]` of a null-measurable set
+{lean}`A`, read in $`\mathbb{R}\ge0\infty`, is almost everywhere the nonnegative conditional
+expectation of $`1_A`. -/
 theorem ofReal_condExp_indicator_ae_eq_condLExp [IsFiniteMeasure P] {A : Set Ω}
     (hA : @NullMeasurableSet Ω m₀ A P) :
     (fun ω ↦ ENNReal.ofReal (P[A.indicator (1 : Ω → ℝ) | m] ω)) =ᵐ[P]
@@ -179,9 +188,9 @@ theorem ofReal_condExp_indicator_ae_eq_condLExp [IsFiniteMeasure P] {A : Set Ω}
   exact (condLExp_ofReal m ((integrable_const 1).indicator₀ hA)
     (.of_forall fun ω ↦ Set.indicator_nonneg (fun _ _ ↦ zero_le_one) ω)).symm
 
-/-- Over a measurable set `A`, the lower integral of an `m`-measurable function `G` equals its
-lower integral against the conditional probability `P[1_A | m]`, for a finite measure and a
-sub-sigma-algebra `m`. -/
+/-- Over a measurable set {lean}`A`, the lower integral of an {lean}`m`-measurable function
+{lean}`G` equals its lower integral against the conditional probability $`P[1_A | m]`, for a finite
+measure and a sub-sigma-algebra {lean}`m`. -/
 theorem setLIntegral_eq_lintegral_ofReal_condExp_mul [IsFiniteMeasure P] (hm : m ≤ m₀)
     {A : Set Ω} (hA : MeasurableSet[m₀] A) (hG : Measurable[m] G) :
     ∫⁻ ω in A, G ω ∂P = ∫⁻ ω, ENNReal.ofReal (P[A.indicator (1 : Ω → ℝ) | m] ω) * G ω ∂P := by
@@ -253,9 +262,10 @@ theorem condLExp_withDensity (hm : m ≤ m₀) [SigmaFinite (P.trim hm)]
     (withDensity_absolutelyContinuous P Z).ae_le (ae_of_ae_trim hm htop)] with ω hmul hzero hfinite
   exact (ENNReal.eq_div_iff hzero hfinite).2 hmul
 
-/-- **Domination by a conditional expectation.** On a sigma-finite sub-sigma-algebra, an
-`m`-measurable `X` lies almost everywhere below `E[Y | m]` exactly when it is dominated by `Y` in
-set integrals over the `m`-measurable sets: `∫_s X ≤ ∫_s Y`. -/
+/-- *Domination by a conditional expectation.* On a sigma-finite sub-sigma-algebra, an
+{lean}`m`-measurable {lean}`X` lies almost everywhere below {forward_lean}`E[Y | m]` exactly when it
+is dominated by {lean}`Y` in set integrals over the {lean}`m`-measurable sets:
+$`\int_s X \le \int_s Y`. -/
 theorem ae_le_condLExp_iff_forall_setLIntegral_le (hm : m ≤ m₀) [SigmaFinite (P.trim hm)]
     {Y : Ω → ℝ≥0∞} (hX : Measurable[m] X) :
     X ≤ᵐ[P] P⁻[Y | m] ↔
@@ -268,11 +278,12 @@ theorem ae_le_condLExp_iff_forall_setLIntegral_le (hm : m ≤ m₀) [SigmaFinite
     rw [setLIntegral_trim hm hX ht, setLIntegral_condLExp_trim hm P Y ht]
     exact hXY t ht
 
-/-- **Suprema preserve domination in set integrals.** On a sigma-finite sub-sigma-algebra, let
-`X i` and `Y i` be countable families of functions, each `X i` being `m`-measurable and dominated
-by `Y i` in set integrals over the `m`-measurable sets. Then `⨆ i, X i` is dominated by
-`⨆ i, Y i` in the same sense. For instance, the supremum of countably many nonnegative
-submartingales is dominated by its value at a later time, as Doob's inequalities require. -/
+/-- *Suprema preserve domination in set integrals.* On a sigma-finite sub-sigma-algebra, let $`X(i)`
+and $`Y(i)` be countable families of functions, each $`X(i)` being {lean}`m`-measurable and
+dominated by $`Y(i)` in set integrals over the {lean}`m`-measurable sets. Then {lean}`⨆ i, X i` is
+dominated by {lean}`⨆ i, Y i` in the same sense. For instance, the supremum of countably many
+nonnegative submartingales is dominated by its value at a later time, as Doob's inequalities
+require. -/
 theorem setLIntegral_iSup_le_of_forall_setLIntegral_le {ι : Type*} [Countable ι] (hm : m ≤ m₀)
     [SigmaFinite (P.trim hm)] {X Y : ι → Ω → ℝ≥0∞} (hX : ∀ i, Measurable[m] (X i))
     (hXY : ∀ i s, MeasurableSet[m] s → ∫⁻ ω in s, X i ω ∂P ≤ ∫⁻ ω in s, Y i ω ∂P)
@@ -286,12 +297,13 @@ theorem setLIntegral_iSup_le_of_forall_setLIntegral_le {ι : Type*} [Countable �
     _ = ∫⁻ ω in s, ⨆ i, Y i ω ∂P := setLIntegral_condLExp hm P _ hs
 
 /-- On a sigma-finite sub-sigma-algebra, domination in set integrals survives truncation at a
-constant. If `X` is `m`-measurable and `∫_s X ≤ ∫_s Y` for every `m`-measurable set `s`, then
-`∫_s (X - c) ≤ ∫_s (Y - c)` for every such `s` and every `c`, with truncated subtraction.
+constant. If {lean}`X` is {lean}`m`-measurable and $`\int_s X \le \int_s Y` for every
+{lean}`m`-measurable set {lean}`s`, then $`\int_s (X - c) \le \int_s (Y - c)` for every such
+{lean}`s` and every {lean}`c`, with truncated subtraction.
 
 Sigma-finiteness is needed: for the trivial sigma-algebra under a measure of infinite mass, the
-constants `X = 2` and `Y = 1` satisfy the hypothesis, while `X - 1` has infinite integral and
-`Y - 1` vanishes. -/
+constants $`X = 2` and $`Y = 1` satisfy the hypothesis, while $`X - 1` has infinite integral and
+$`Y - 1` vanishes. -/
 theorem setLIntegral_tsub_le_of_forall_setLIntegral_le (hm : m ≤ m₀) [SigmaFinite (P.trim hm)]
     {Y : Ω → ℝ≥0∞} (hX : Measurable[m] X)
     (hXY : ∀ s, MeasurableSet[m] s → ∫⁻ ω in s, X ω ∂P ≤ ∫⁻ ω in s, Y ω ∂P) (c : ℝ≥0∞)
@@ -311,9 +323,10 @@ theorem setLIntegral_tsub_le_of_forall_setLIntegral_le (hm : m ≤ m₀) [SigmaF
         exact tsub_le_iff_right.2 (h₁.trans h₂)
     _ = ∫⁻ ω in s, (Y ω - c) ∂P := setLIntegral_condLExp hm P _ hs
 
-/-- **A localized conditional bound from set integrals.** On a conditioning set `S`, a bound
-`∫_A X ≤ b P(A)` on the sets `A ⊆ S` of the conditioning sigma-algebra of finite measure bounds
-the conditional expectation of `X` by `b` almost everywhere on `S`. -/
+/-- *A localized conditional bound from set integrals.* On a conditioning set {lean}`S`, a bound
+$`\int_A X \le b P(A)` on the sets $`A \subseteq S` of the conditioning sigma-algebra of finite
+measure bounds the conditional expectation of {lean}`X` by {lean}`b` almost everywhere on {lean}`S`.
+-/
 theorem ae_condLExp_le_of_setLIntegral_le (hm : m ≤ m₀) [SigmaFinite (P.trim hm)]
     {S : Set Ω} (hS : MeasurableSet[m] S) (b : ℝ≥0∞)
     (h : ∀ A, MeasurableSet[m] A → A ⊆ S → P A < ∞ → ∫⁻ ω in A, X ω ∂P ≤ b * P A) :
@@ -331,18 +344,18 @@ theorem ae_condLExp_le_of_setLIntegral_le (hm : m ≤ m₀) [SigmaFinite (P.trim
   filter_upwards [ae_le_of_ae_le_trim hle] with ω hω hωS
   simpa [indicator_of_mem hωS] using hω
 
-/-- **A conditional bound from set integrals.** Let `0 ≤ r` and `C ≥ 0`. If on every set `A`
+/-- *A conditional bound from set integrals.* Let $`0 \le r` and $`C \ge 0`. If on every set $`A`
 of the conditioning sigma-algebra of finite measure
 
-`∫_A X dP ≤ C (∫_A Z dP) ^ r P(A) ^ (1 - r)`,
+$`\int_A X \, dP \le C \left(\int_A Z \, dP\right)^r P(A)^{1 - r}`,
 
-then `E[X | m] ≤ C E[Z | m] ^ r` almost everywhere. When `m ≤ m₀` and `P.trim hm` is
-sigma-finite, for `0 ≤ r ≤ 1` the converse holds by Hölder's inequality, so the set inequalities
-characterize the conditional one. This is how a
-bound for the averages of `X` over conditioning sets, such as a localized weak-type estimate
-combined with Kolmogorov's inequality, becomes a pointwise bound for its conditional
-expectation. Off the sigma-finite setting the conditional expectation vanishes and the bound
-is trivial. -/
+then $`E[X | m] \le C E[Z | m]^r` almost everywhere. When $`m \le m_0` and
+{name}`MeasureTheory.Measure.trim` of $`P` along the hypothesis hm is sigma-finite, for
+$`0 \le r \le 1` the converse holds by Hölder's inequality, so the set inequalities characterize the
+conditional one. This is how a bound for the averages of {lean}`X` over conditioning sets, such as a
+localized weak-type estimate combined with Kolmogorov's inequality, becomes a pointwise bound for
+its conditional expectation. Off the sigma-finite setting the conditional expectation vanishes and
+the bound is trivial. -/
 theorem condLExp_le_mul_condLExp_rpow_of_setLIntegral_le {r : ℝ} (hr : 0 ≤ r) (C : ℝ≥0)
     (h : ∀ A, MeasurableSet[m] A → P A < ∞ →
       ∫⁻ ω in A, X ω ∂P ≤ C * (∫⁻ ω in A, Z ω ∂P) ^ r * P A ^ (1 - r)) :
@@ -386,11 +399,11 @@ theorem condLExp_le_mul_condLExp_rpow_of_setLIntegral_le {r : ℝ} (hr : 0 ≤ r
   obtain ⟨q, -, hzq, hqu⟩ := ENNReal.lt_iff_exists_rat_btwn.1 hu
   exact (hsub ⟨hzq.le, hqu⟩).not_ge (hq q hzq.le)
 
-/-- **Conditional Jensen inequality for powers.** For `1 ≤ p`,
-`E[X | m] ≤ E[X ^ p | m] ^ (1 / p)` almost everywhere. On each conditioning set `A` of finite
-measure Hölder's inequality gives `∫_A X ≤ (∫_A X ^ p) ^ (1 / p) P(A) ^ (1 - 1 / p)`, and
-`TauCeti.MeasureTheory.condLExp_le_mul_condLExp_rpow_of_setLIntegral_le` turns these bounds into
-the conditional one. -/
+/-- *Conditional Jensen inequality for powers.* For $`1 \le p`, $`E[X | m] \le E[X^p | m]^{1 / p}`
+almost everywhere. On each conditioning set $`A` of finite measure Hölder's inequality gives
+$`\int_A X \le (\int_A X^p)^{1 / p} P(A)^{1 - 1 / p}`, and
+{name}`TauCeti.MeasureTheory.condLExp_le_mul_condLExp_rpow_of_setLIntegral_le` turns these bounds
+into the conditional one. -/
 theorem condLExp_le_rpow_condLExp_rpow (hX : AEMeasurable[m₀] X P) {p : ℝ} (hp : 1 ≤ p) :
     P⁻[X | m] ≤ᵐ[P] fun ω ↦ P⁻[fun ω ↦ X ω ^ p | m] ω ^ p⁻¹ := by
   have hp0 : 0 < p := zero_lt_one.trans_le hp
@@ -404,10 +417,11 @@ theorem condLExp_le_rpow_condLExp_rpow (hX : AEMeasurable[m₀] X P) {p : ℝ} (
       ENNReal.toReal_ofReal hp0.le] at h
     simpa [one_div] using h
 
-/-- **The nonnegative conditional expectation is a contraction on `Lᵖ`** for `1 ≤ p ≤ ∞`:
-`‖E[X | m]‖ₚ ≤ ‖X‖ₚ`, including infinite norms. For finite `p` this integrates the conditional
-Jensen inequality `TauCeti.MeasureTheory.condLExp_le_rpow_condLExp_rpow`; for `p = ∞` the
-conditional expectation of `X` is at most that of the constant `‖X‖_∞`. -/
+/-- *The nonnegative conditional expectation is a contraction on $`L^p`* for $`1 \le p \le \infty`:
+$`\|E[X | m]\|_p \le \|X\|_p`, including infinite norms. For finite {lean}`p` this integrates the
+conditional Jensen inequality {name}`TauCeti.MeasureTheory.condLExp_le_rpow_condLExp_rpow`; for
+$`p = \infty` the conditional expectation of {lean}`X` is at most that of the constant
+$`\|X\|_{\infty}`. -/
 theorem eLpNorm_condLExp_le (hm : m ≤ m₀) [SigmaFinite (P.trim hm)] (hX : AEMeasurable[m₀] X P)
     {p : ℝ≥0∞} (hp : 1 ≤ p) : eLpNorm P⁻[X | m] p P ≤ eLpNorm X p P := by
   have hE := (measurable_condLExp' m P X).aestronglyMeasurable (μ := P)
@@ -429,7 +443,7 @@ theorem eLpNorm_condLExp_le (hm : m ≤ m₀) [SigmaFinite (P.trim hm)] (hX : AE
         grw [hω, ← ENNReal.rpow_mul, inv_mul_cancel₀ (by positivity), ENNReal.rpow_one]
     _ = _ := lintegral_condLExp hm P _
 
-/-- **Conditional Jensen inequality for the extended norm.** The extended norm of the Bochner
+/-- *Conditional Jensen inequality for the extended norm.* The extended norm of the Bochner
 conditional expectation is at most the nonnegative conditional expectation of the extended norm.
 No integrability is needed: otherwise the Bochner conditional expectation vanishes. -/
 theorem eNorm_condExp_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -442,8 +456,8 @@ theorem eNorm_condExp_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
   · filter_upwards with ω
     simp [condExp_of_not_integrable hf]
 
-/-- **Conditional oscillation about the conditional expectation.** The nonnegative conditional
-expectation of `‖f - E[f | m]‖` is at most twice that of `‖f‖`. -/
+/-- *Conditional oscillation about the conditional expectation.* The nonnegative conditional
+expectation of $`\|f - E[f | m]\|` is at most twice that of $`\|f\|`. -/
 theorem condLExp_eNorm_sub_condExp_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (f : Ω → E) :
     P⁻[fun x => ‖f x - P[f | m] x‖ₑ | m] ≤ᵐ[P] 2 * P⁻[fun x => ‖f x‖ₑ | m] := by
@@ -468,17 +482,17 @@ theorem condLExp_eNorm_sub_condExp_le {E : Type*} [NormedAddCommGroup E] [Normed
         exact add_le_add_right hcontr _
     _ = (2 * P⁻[fun x => ‖f x‖ₑ | m]) ω := by rw [Pi.mul_apply, Pi.ofNat_apply, two_mul]
 
-/-! ### Conditional moments from set integrals -/
+/-! ## Conditional moments from set integrals -/
 
-/-- **Conditional Kolmogorov inequality.** Let `0 ≤ s < p`. If on every set `A` of the
-conditioning sigma-algebra with finite measure the superlevel sets of `φ` satisfy the weak-type
-bound `P (A ∩ {φ > t}) ≤ t ^ (-p) ∫_A h` at every height `t > 0`, then
+/-- *Conditional Kolmogorov inequality.* Let $`0 \le s < p`. If on every set $`A` of the
+conditioning sigma-algebra with finite measure the superlevel sets of {lean}`φ` satisfy the
+weak-type bound $`P(A \cap \{\varphi > t\}) \le t^{-p} \int_A h` at every height $`t > 0`, then
 
-`E[φ ^ s | m] ≤ p / (p - s) · E[h | m] ^ (s / p)`
+$`E[\varphi^s | m] \le p / (p - s) \cdot E[h | m]^{s / p}`
 
-almost everywhere. Kolmogorov's inequality on each such set bounds the average of `φ ^ s` there,
-and `TauCeti.MeasureTheory.condLExp_le_mul_condLExp_rpow_of_setLIntegral_le` turns these
-averages into the conditional bound. -/
+almost everywhere. Kolmogorov's inequality on each such set bounds the average of $`\varphi^s`
+there, and {name}`TauCeti.MeasureTheory.condLExp_le_mul_condLExp_rpow_of_setLIntegral_le` turns
+these averages into the conditional bound. -/
 theorem condLExp_rpow_le_of_measure_lt_le {s p : ℝ} (hs : 0 ≤ s) (hsp : s < p)
     {φ h : Ω → ℝ≥0∞}
     (hφ : ∀ A, MeasurableSet[m] A → P A < ∞ → ∀ t, 0 < t →
@@ -493,15 +507,16 @@ theorem condLExp_rpow_le_of_measure_lt_le {s p : ℝ} (hs : 0 ≤ s) (hsp : s < 
   exact @lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow Ω m₀ (P.restrict A) _ _ _ hs hsp _
     (hφ A hA hAP)
 
-/-- **A pointwise bound by conditional `δ`-moments.** Let `0 < δ ≤ 1`, let `‖g‖ ^ δ` be
-almost everywhere measurable and let `‖y‖ ^ δ` be almost everywhere measurable for the
-conditioning sigma-algebra `m`, on which `P` is sigma-finite. Then almost everywhere
+/-- *A pointwise bound by conditional {lean}`δ`-moments.* Let $`0 < \delta \le 1`, let
+$`\|g\|^{\delta}` be almost everywhere measurable and let $`\|y\|^{\delta}` be almost everywhere
+measurable for the conditioning sigma-algebra {lean}`m`, on which {lean}`P` is sigma-finite. Then
+almost everywhere
 
-`‖y‖ ≤ 2 ^ (1 / δ - 1) ((E[‖g‖ ^ δ | m]) ^ (1 / δ) + (E[‖g - y‖ ^ δ | m]) ^ (1 / δ))`.
+$`\|y\| \le 2^{1 / \delta - 1} ((E[\|g\|^{\delta} | m])^{1 / \delta} + (E[\|g - y\|^{\delta} | m])^{1 / \delta})`.
 
-For `y = E[g | m]` the second term is a conditional oscillation of `g`, which gives the
-conditional sharp maximal bound for martingales; other choices of `y`, such as a truncation of a
-martingale transform, give the corresponding estimate for them. -/
+For {forward_lean}`y = E[g | m]` the second term is a conditional oscillation of {lean}`g`, which
+gives the conditional sharp maximal bound for martingales; other choices of {lean}`y`, such as a
+truncation of a martingale transform, give the corresponding estimate for them. -/
 theorem ae_eNorm_le_mul_rpow_condLExp_add_rpow_condLExp {E : Type*} [NormedAddCommGroup E]
     (hm : m ≤ m₀) [SigmaFinite (P.trim hm)] {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {g y : Ω → E}
     (hg : AEMeasurable[m₀] (fun x => ‖g x‖ₑ ^ δ) P)

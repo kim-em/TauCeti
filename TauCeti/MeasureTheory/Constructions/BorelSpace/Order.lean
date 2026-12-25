@@ -12,42 +12,45 @@ public import Mathlib.MeasureTheory.VectorMeasure.Basic
 import Mathlib.Order.Cofinal
 import TauCeti.MeasureTheory.Measure.BooleanPartition
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability and measure extensionality on ordered Borel spaces
 
-Let `α` be a second-countable linear order with its order topology and Borel σ-algebra. A lower
-semicontinuous function `f : δ → α` on a topological space `δ` whose open sets are measurable is
-measurable (`LowerSemicontinuous.measurable`). If moreover the singletons of `δ` are measurable,
-the same holds when lower semicontinuity fails at countably many points: the restriction of `f`
-to the complement of these points is lower semicontinuous, hence measurable, and with measurable
-singletons a function measurable off a countable set is measurable
-(`measurable_of_measurable_on_compl_countable`).
+Let $`\alpha` be a second-countable linear order with its order topology and Borel σ-algebra. A
+lower semicontinuous function $`f : \delta \to \alpha` on a topological space $`\delta` whose open
+sets are measurable is measurable ({name}`LowerSemicontinuous.measurable`). If moreover the
+singletons of $`\delta` are measurable, the same holds when lower semicontinuity fails at countably
+many points: the restriction of $`f` to the complement of these points is lower semicontinuous,
+hence measurable, and with measurable singletons a function measurable off a countable set is
+measurable ({name}`measurable_of_measurable_on_compl_countable`).
 
-Such functions arise, for instance, as the perimeter of the superlevel sets `{u > t}` of a
-function `u` as a function of the level `t`, which is lower semicontinuous at every level whose
+Such functions arise, for instance, as the perimeter of the superlevel sets $`\{u > t\}` of a
+function $`u` as a function of the level $`t`, which is lower semicontinuous at every level whose
 level set is null, hence off a countable set.
 
-On a linearly ordered additive group with measurable negation, `|t| = max t (-t)` is measurable as
-soon as the open sets are measurable (`TauCeti.measurable_abs_of_measurableNeg`), and the law of
-`|X|` has null singletons when the law of `X` has
-(`MeasureTheory.Measure.nullSingletonClass_map_abs`).
+On a linearly ordered additive group with measurable negation, {forward_lean}`|t| = max t (-t)` is
+measurable as soon as the open sets are measurable
+({forward}`TauCeti.measurable_abs_of_measurableNeg`), and the law of $`|X|` has null singletons when
+the law of $`X` has ({forward}`MeasureTheory.Measure.nullSingletonClass_map_abs`).
 
 ## Main results
 
-* `TauCeti.measurable_of_countable_not_lowerSemicontinuousAt`: a function, on a space whose open
-  sets and singletons are measurable, that is lower semicontinuous at all but countably many
+* {forward}`TauCeti.measurable_of_countable_not_lowerSemicontinuousAt`: a function, on a space whose
+  open sets and singletons are measurable, that is lower semicontinuous at all but countably many
   points is measurable.
-* `TauCeti.measurable_iSup_of_isRightContinuous`: on a second-countable linear order, the
+* {forward}`TauCeti.measurable_iSup_of_isRightContinuous`: on a second-countable linear order, the
   supremum of an arbitrary family of right-continuous functions is measurable.
-* `TauCeti.measurable_abs_of_measurableNeg`: the absolute value is measurable on a linearly
+* {forward}`TauCeti.measurable_abs_of_measurableNeg`: the absolute value is measurable on a linearly
   ordered additive group with measurable negation whose open sets are measurable.
-* `MeasureTheory.Measure.nullSingletonClass_map_abs`: the law of `|X|` has null singletons when
-  the law of `X` has.
-* `MeasureTheory.Measure.ext_of_Iic'`: measures finite on initial intervals are determined by
-  their masses on those intervals, without a finite-total-mass assumption.
-* `MeasureTheory.VectorMeasure.ext_of_Iic`: vector measures are determined by their values on the
-  initial intervals and on the whole space.
+* {forward}`MeasureTheory.Measure.nullSingletonClass_map_abs`: the law of $`|X|` has null singletons
+  when the law of $`X` has.
+* {forward}`MeasureTheory.Measure.ext_of_Iic'`: measures finite on initial intervals are determined
+  by their masses on those intervals, without a finite-total-mass assumption.
+* {forward}`MeasureTheory.VectorMeasure.ext_of_Iic`: vector measures are determined by their values
+  on the initial intervals and on the whole space.
 -/
 
 public section
@@ -61,9 +64,10 @@ variable {α δ : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace 
   [LinearOrder α] [OrderTopology α] [SecondCountableTopology α]
   [TopologicalSpace δ] [MeasurableSpace δ] [OpensMeasurableSpace δ] [MeasurableSingletonClass δ]
 
-/-- Let `δ` be a topological space whose open sets and singletons are measurable, and `α` a
-second-countable linear order with its order topology and Borel σ-algebra. A function `f : δ → α`
-that is lower semicontinuous at all but countably many points is measurable. -/
+/-- Let {lean}`δ` be a topological space whose open sets and singletons are measurable, and
+{lean}`α` a second-countable linear order with its order topology and Borel σ-algebra. A function
+$`f : \delta \to \alpha` that is lower semicontinuous at all but countably many points is
+measurable. -/
 theorem measurable_of_countable_not_lowerSemicontinuousAt {f : δ → α}
     (hf : {x | ¬LowerSemicontinuousAt f x}.Countable) : Measurable f := by
   -- Off the countable exceptional set, `f` is lower semicontinuous, hence measurable.
@@ -85,8 +89,9 @@ theorem measurable_iSup_of_isRightContinuous {ι β : Type*} [CompleteLinearOrde
 
 /-- The absolute value on a linearly ordered additive group with measurable negation and an
 order-closed, second-countable topology whose open sets are measurable is measurable. Unlike
-`measurable_abs`, this does not need `MeasurableSup₂`, which is available for a Borel σ-algebra
-but not for one that only contains the open sets. -/
+{name (scope := "TauCeti.Probability.Distributions.Folding")}`measurable_abs`, this does not need
+{name}`MeasurableSup₂`, which is available for a Borel σ-algebra but not for one that only contains
+the open sets. -/
 theorem measurable_abs_of_measurableNeg {β : Type*} [AddGroup β] [LinearOrder β]
     [TopologicalSpace β] [OrderClosedTopology β] [SecondCountableTopology β] [MeasurableSpace β]
     [OpensMeasurableSpace β] [MeasurableNeg β] : Measurable fun t : β ↦ |t| := by
@@ -106,8 +111,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- The law of `|X|` has null singletons when the law of `X` has: the fibre of `t` under `|·|` is
-contained in `{t, -t}`. -/
+/-- The law of $`|X|` has null singletons when the law of $`X` has: the fibre of $`t` under
+$`|\cdot|` is contained in $`\{t, -t\}`. -/
 theorem nullSingletonClass_map_abs {β : Type*} [AddGroup β] [LinearOrder β] [TopologicalSpace β]
     [OrderClosedTopology β] [SecondCountableTopology β] [MeasurableSpace β]
     [OpensMeasurableSpace β] [MeasurableNeg β] (μ : Measure β) [NullSingletonClass μ] :
@@ -117,7 +122,7 @@ theorem nullSingletonClass_map_abs {β : Type*} [AddGroup β] [LinearOrder β] [
       ((toFinite {t, -t}).subset fun _ hs ↦ eq_or_eq_neg_of_abs_eq hs).countable
 
 /-- Two measures finite on initial intervals are equal if they agree on all initial intervals.
-Unlike `Measure.ext_of_Iic`, this does not require finite total mass. -/
+Unlike {name}`Measure.ext_of_Iic`, this does not require finite total mass. -/
 theorem ext_of_Iic' {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α]
     (μ ν : Measure α) (hμ : ∀ a, μ (Iic a) ≠ ∞)

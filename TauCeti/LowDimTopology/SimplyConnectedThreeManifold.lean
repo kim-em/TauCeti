@@ -10,26 +10,29 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.TopHomology
 import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.CodimensionOne
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Topology.Instances.Shrink
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first homotopy groups of a closed simply connected three-manifold
 
-A closed simply connected topological three-manifold `M` is 2-connected and has infinite
-cyclic third homotopy group. Poincaré duality gives `H₂(M; ℤ) = 0`, so the Hurewicz theorem
+A closed simply connected topological three-manifold $`M` is 2-connected and has infinite cyclic
+third homotopy group. Poincaré duality gives $`H_2(M; \mathbb{Z}) = 0`, so the Hurewicz theorem
 applies first in degree two and then in degree three.
 
 ## Main results
 
-* `TauCeti.subsingleton_homotopyGroup_threeManifold_of_lt` gives trivial homotopy groups
-  in degrees below three at every basepoint `x`. In particular, `π₂(M, x) = 0`.
-* `TauCeti.homotopyGroupThreeManifoldAddEquiv` gives `π₃(M, x) ≃+ ℤ` by taking the
-  Hurewicz image in top homology and reading its integer coordinate in the transported
-  chart at a fixed reference point `z`.
+* {forward}`TauCeti.subsingleton_homotopyGroup_threeManifold_of_lt` gives trivial homotopy groups
+  in degrees below three at every basepoint $`x`. In particular, $`\pi_2(M, x) = 0`.
+* {forward}`TauCeti.homotopyGroupThreeManifoldAddEquiv` gives $`\pi_3(M, x) \simeq_{+} \mathbb{Z}`
+  by taking the Hurewicz image in top homology and reading its integer coordinate in the transported
+  chart at a fixed reference point $`z`.
 
 ## References
 
-* A. Hatcher, *Notes on Basic 3-Manifold Topology*, §3.1, proof of Proposition 3.7.
-* A. Hatcher, *Algebraic Topology*, Theorems 3.26, 3.30 and 4.32.
+* A. Hatcher, _Notes on Basic 3-Manifold Topology_, §3.1, proof of Proposition 3.7.
+* A. Hatcher, _Algebraic Topology_, Theorems 3.26, 3.30 and 4.32.
 -/
 
 public section
@@ -67,11 +70,12 @@ theorem subsingleton_homotopyGroup_threeManifold_of_lt (hd : finrank ℝ E = 3) 
         (E := Fin 3 → ℝ) (by simp) (ModuleCat.of ℤ (ULift.{0} ℤ))
   exact (HomotopyGroup.homeomorphEquiv (N := Fin 2) e x).subsingleton
 
-/-- The third homotopy group of a closed simply connected three-manifold is infinite cyclic.
-The degree-three `HomotopyGroup.hurewiczUliftAddEquiv` sends a based class at `x` to its
-Hurewicz image. The integer assigned by `TauCeti.singularHomologyTopAddEquivOfSimplyConnectedSpace`
-uses the chart at the reference point `z` transported by `ContinuousLinearEquiv.ofFinrankEq`.
-The sign depends on both choices. -/
+/-- The third homotopy group of a closed simply connected three-manifold is infinite cyclic. The
+degree-three {name}`HomotopyGroup.hurewiczUliftAddEquiv` sends a based class at {lean}`x` to its
+Hurewicz image. The integer assigned by
+{name}`TauCeti.singularHomologyTopAddEquivOfSimplyConnectedSpace` uses the chart at the reference
+point {lean}`z` transported by {name}`ContinuousLinearEquiv.ofFinrankEq`. The sign depends on both
+choices. -/
 def homotopyGroupThreeManifoldAddEquiv (hd : finrank ℝ E = 3) (z x : M) :
     Additive (HomotopyGroup (Fin 3) M x) ≃+ ℤ :=
   haveI : FiniteDimensional ℝ E := .of_finrank_pos (by omega)
@@ -79,7 +83,8 @@ def homotopyGroupThreeManifoldAddEquiv (hd : finrank ℝ E = 3) (z x : M) :
     (fun _ ↦ subsingleton_homotopyGroup_threeManifold_of_lt hd x)).trans
     (singularHomologyTopAddEquivOfSimplyConnectedSpace hd z)
 
-/-- The integer coordinate is the local coordinate at `z` of the Hurewicz image evaluated at one. -/
+/-- The integer coordinate is the local coordinate at {lean}`z` of the Hurewicz image evaluated at
+one. -/
 theorem homotopyGroupThreeManifoldAddEquiv_apply (hd : finrank ℝ E = 3) (z x : M)
     (a : Additive (HomotopyGroup (Fin 3) M x)) :
     haveI : FiniteDimensional ℝ E := .of_finrank_pos (by omega)

@@ -8,66 +8,72 @@ module
 public import TauCeti.MeasureTheory.Function.CurveAction.Basic
 public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Gluing
 import TauCeti.Analysis.SpecialFunctions.Hat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygonal interpolation on a uniform grid and its action
 
-Given points `x 0, x 1, …, x N` of a real vector space and the uniform grid `t_k = a + k * h`
-with step `h > 0`, the *polygonal interpolation* `TauCeti.polygonalInterpolation a h N x` is the
-curve that passes through `x k` at time `t_k` and is affine on each cell `[t_k, t_(k+1)]`. It is
-written as the sum `∑ k ≤ N, φ ((t - t_k) / h) • x k` against the hat function
-`φ s = max 0 (1 - |s|)`. It depends continuously on the points and on the time jointly when
+Given points $`x 0, x 1, \ldots, x N` of a real vector space and the uniform grid
+$`t_k = a + k \cdot h` with step $`h > 0`, the _polygonal interpolation_
+{forward}`TauCeti.polygonalInterpolation` applied to $`a`, $`h`, $`N` and $`x` is the
+curve that passes through $`x(k)` at time $`t_k` and is affine on each cell $`[t_k, t_{k+1}]`.
+It is written as the sum
+$`\sum_{k \le N} \varphi((t - t_k) / h) \cdot x(k)` against the hat function
+$`\varphi s = \max 0 (1 - |s|)`. It depends continuously on the points and on the time jointly when
 addition and real scalar multiplication are continuous.
 
-In a real seminormed space, on the cell `[t_k, t_(k+1)]` the curve moves at the constant speed
-`‖x (k + 1) - x k‖ / h`, so its `p`-action over `[a, a + N * h]`, for every real `p`, is the
-discrete action
+In a real seminormed space, on the cell $`[t_k, t_{k+1}]` the curve moves at the constant speed
+$`\|x (k + 1) - x k\| / h`, so its $`p`-action over $`[a, a + N \cdot h]`, for every real $`p`, is
+the discrete action
 
-`∑ k < N, edist (x k) (x (k + 1)) ^ p * ENNReal.ofReal h ^ (1 - p)`
+$$`\sum_{k < N} \operatorname{edist}(x(k), x(k + 1))^p \cdot \operatorname{ofReal}(h)^{1 - p}`
 
-of the points, with powers in `ℝ≥0∞`. For `1 ≤ p`, Hölder's inequality on each cell bounds the
-discrete action of the samples of an absolutely continuous curve at the grid times by the action
-of the curve (`TauCeti.sum_edist_rpow_mul_rpow_one_sub_le_curveAction`). The facts
-about the interpolation are stated for every curve agreeing with the interpolation on
-`[a, a + N * h]`, such as its restriction to that interval extended by constants. Interpolating
-the points of a law on sequences turns it into a law on paths whose expected action is the
-expected discrete action; this is how laws of random curves are built from couplings at finitely
-many times, in the superposition principle for absolutely continuous curves of probability
-measures.
+of the points, with powers in $`\mathbb{R}\ge0\infty`. For $`1 \le p`, Hölder's inequality on each
+cell bounds the discrete action of the samples of an absolutely continuous curve at the grid times
+by the action of the curve ({name}`TauCeti.sum_edist_rpow_mul_rpow_one_sub_le_curveAction`). The
+facts about the interpolation are stated for every curve agreeing with the interpolation on
+$`[a, a + N \cdot h]`, such as its restriction to that interval extended by constants. Interpolating
+the points of a law on sequences turns it into a law on paths whose expected action is the expected
+discrete action; this is how laws of random curves are built from couplings at finitely many times,
+in the superposition principle for absolutely continuous curves of probability measures.
 
 ## Main definitions
 
-* `TauCeti.polygonalInterpolation a h N x`: the polygonal interpolation of `x 0, …, x N` on the
-  grid `a + k * h`.
+* {forward}`TauCeti.polygonalInterpolation` applied to $`a`, $`h`, $`N` and $`x`: the polygonal
+  interpolation of $`x 0, \ldots, x N` on the grid $`a + k \cdot h`.
 
 ## Main results
 
-* `TauCeti.exists_lt_mem_Icc_add_natCast_mul`: the cells `[a + k * h, a + (k + 1) * h]`, `k < N`,
-  cover `[a, a + N * h]`.
-* `TauCeti.polygonalInterpolation_eq_of_mem_Icc`: the affine formula on each cell, and
-  `TauCeti.polygonalInterpolation_eq_of_le`, `TauCeti.polygonalInterpolation_eq_of_add_mul_le`:
-  before `a` and after `a + N * h` only the hat function of `x 0`, respectively `x N`, remains.
-* `TauCeti.polygonalInterpolation_apply_grid`: the interpolation passes through `x k` at time
-  `a + k * h`.
-* `TauCeti.map_polygonalInterpolation`, `TauCeti.polygonalInterpolation_zero`,
-  `TauCeti.polygonalInterpolation_add`, `TauCeti.polygonalInterpolation_neg`,
-  `TauCeti.polygonalInterpolation_sub`, `TauCeti.polygonalInterpolation_smul`: linearity in the
-  points.
-* `TauCeti.continuous_polygonalInterpolation`: joint continuity in the points and the time.
-* `TauCeti.norm_max_zero_one_sub_abs_div_smul_le`: the hat weights do not increase norms.
-* `TauCeti.norm_polygonalInterpolation_le`, `TauCeti.norm_polygonalInterpolation_sub_le`: a bound
-  on the points bounds the interpolation everywhere, and a bound `L` on consecutive differences
-  makes it Lipschitz with constant `L / h` on `[a, a + N * h]`.
-* `TauCeti.exists_continuousMap_IccExtend_eqOn_polygonalInterpolation`: the polygonal paths
-  through sequences are the values of a continuous map into `C(Icc a b, E)`.
-* `TauCeti.isPolygonalOnInterval_of_eqOn_polygonalInterpolation`: the interpolation is polygonal
-  on `[a, a + N * h]`, hence absolutely continuous in a normed space.
-* `TauCeti.curveAction_eq_sum_edist_rpow_mul_rpow_one_sub_of_eqOn_polygonalInterpolation`: its
-  `p`-action is the discrete action of the points.
+* {forward}`TauCeti.exists_lt_mem_Icc_add_natCast_mul`: the cells
+  $`[a + k \cdot h, a + (k + 1) \cdot h]`, $`k < N`, cover $`[a, a + N \cdot h]`.
+* {forward}`TauCeti.polygonalInterpolation_eq_of_mem_Icc`: the affine formula on each cell, and
+  {forward}`TauCeti.polygonalInterpolation_eq_of_le`,
+  {forward}`TauCeti.polygonalInterpolation_eq_of_add_mul_le`: before $`a` and after $`a + N \cdot h`
+  only the hat function of $`x(0)`, respectively $`x(N)`, remains.
+* {forward}`TauCeti.polygonalInterpolation_apply_grid`: the interpolation passes through $`x(k)` at
+  time $`a + k \cdot h`.
+* {forward}`TauCeti.map_polygonalInterpolation`, {forward}`TauCeti.polygonalInterpolation_zero`,
+  {forward}`TauCeti.polygonalInterpolation_add`, {forward}`TauCeti.polygonalInterpolation_neg`,
+  {forward}`TauCeti.polygonalInterpolation_sub`, {forward}`TauCeti.polygonalInterpolation_smul`:
+  linearity in the points.
+* {forward}`TauCeti.continuous_polygonalInterpolation`: joint continuity in the points and the time.
+* {forward}`TauCeti.norm_max_zero_one_sub_abs_div_smul_le`: the hat weights do not increase norms.
+* {forward}`TauCeti.norm_polygonalInterpolation_le`,
+  {forward}`TauCeti.norm_polygonalInterpolation_sub_le`: a bound on the points bounds the
+  interpolation everywhere, and a bound $`L` on consecutive differences makes it Lipschitz with
+  constant $`L / h` on $`[a, a + N \cdot h]`.
+* {forward}`TauCeti.exists_continuousMap_IccExtend_eqOn_polygonalInterpolation`: the polygonal paths
+  through sequences are the values of a continuous map into $`C([a, b], E)`.
+* {forward}`TauCeti.isPolygonalOnInterval_of_eqOn_polygonalInterpolation`: the interpolation is
+  polygonal on $`[a, a + N \cdot h]`, hence absolutely continuous in a normed space.
+* {forward}`TauCeti.curveAction_eq_sum_edist_rpow_mul_rpow_one_sub_of_eqOn_polygonalInterpolation`:
+  its $`p`-action is the discrete action of the points.
 
 ## References
 
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120, proof of Theorem 5.
 -/
 
@@ -86,11 +92,11 @@ section Module
 
 variable [AddCommGroup E] [Module ℝ E] {x : ℕ → E}
 
-/-- The *polygonal interpolation* of the points `x 0, …, x N` on the uniform grid `a + k * h`,
-defined for every real `h` as the sum of the `x k` against the hat functions
-`max 0 (1 - |t - (a + k * h)| / h)`. For a step `h > 0`, it is the curve taking the value `x k` at
-time `a + k * h` and affine between consecutive grid times, and outside `[a, a + N * h]` it decays
-to `0` within one step. -/
+/-- The _polygonal interpolation_ of the points $`x 0, \ldots, x N` on the uniform grid
+$`a + k \cdot h`, defined for every real {lean}`h` as the sum of the $`x(k)` against the hat
+functions $`\max(0, 1 - |t - (a + k \cdot h)| / h)`. For a step $`h > 0`, it is the curve taking the
+value $`x(k)` at time $`a + k \cdot h` and affine between consecutive grid times, and outside
+$`[a, a + N \cdot h]` it decays to $`0` within one step. -/
 def polygonalInterpolation (a h : ℝ) (N : ℕ) (x : ℕ → E) (t : ℝ) : E :=
   ∑ k ∈ Finset.range (N + 1), max 0 (1 - |t - (a + k * h)| / h) • x k
 
@@ -135,15 +141,15 @@ theorem polygonalInterpolation_neg (a h : ℝ) (N : ℕ) (x : ℕ → E) (t : �
     polygonalInterpolation a h N (-x) t = -polygonalInterpolation a h N x t := by
   simp only [polygonalInterpolation_def, Pi.neg_apply, smul_neg, Finset.sum_neg_distrib]
 
-/-- The polygonal interpolation of the points scaled by `c` is the interpolation scaled by
-`c`. -/
+/-- The polygonal interpolation of the points scaled by {lean}`c` is the interpolation scaled by
+{lean}`c`. -/
 @[simp]
 theorem polygonalInterpolation_smul (a h : ℝ) (N : ℕ) (c : ℝ) (x : ℕ → E) (t : ℝ) :
     polygonalInterpolation a h N (c • x) t = c • polygonalInterpolation a h N x t := by
   simp only [polygonalInterpolation_def, Pi.smul_apply, Finset.smul_sum, smul_comm c]
 
-/-- **The affine formula on a cell.** On `[a + k * h, a + (k + 1) * h]`, for `k < N`, the
-polygonal interpolation is the affine segment from `x k` to `x (k + 1)`. -/
+/-- *The affine formula on a cell.* On $`[a + k \cdot h, a + (k + 1) \cdot h]`, for $`k < N`, the
+polygonal interpolation is the affine segment from {lean}`x k` to {lean}`x (k + 1)`. -/
 theorem polygonalInterpolation_eq_of_mem_Icc (x : ℕ → E) (hh : 0 < h) (hk : k < N)
     (ht : t ∈ Icc (a + k * h) (a + (k + 1) * h)) :
     polygonalInterpolation a h N x t = x k + ((t - (a + k * h)) / h) • (x (k + 1) - x k) := by
@@ -177,8 +183,8 @@ theorem polygonalInterpolation_eq_of_mem_Icc (x : ℕ → E) (hh : 0 < h) (hk : 
         mul_le_mul_of_nonneg_right (by exact_mod_cast hkj) hh.le
       exact le_abs.2 (Or.inr (by linarith))
 
-/-- **The interpolation passes through the points.** At the grid time `a + k * h`, for `k ≤ N`,
-the polygonal interpolation takes the value `x k`. -/
+/-- *The interpolation passes through the points.* At the grid time $`a + k \cdot h`, for
+$`k \le N`, the polygonal interpolation takes the value {lean}`x k`. -/
 @[simp]
 theorem polygonalInterpolation_apply_grid (x : ℕ → E) (hh : 0 < h) (hk : k ≤ N) :
     polygonalInterpolation a h N x (a + k * h) = x k := by
@@ -207,9 +213,9 @@ theorem continuous_polygonalInterpolation [TopologicalSpace E] [ContinuousAdd E]
   simp_rw [polygonalInterpolation_def]
   fun_prop
 
-/-- **The interpolation is polygonal.** For `N ≠ 0` and `h > 0`, a curve that agrees with a
-polygonal interpolation on `[a, a + N * h]` is polygonal there, with vertices at the grid times.
-In a normed space this also implies absolute continuity. -/
+/-- *The interpolation is polygonal.* For $`N \ne 0` and $`h > 0`, a curve that agrees with a
+polygonal interpolation on $`[a, a + N \cdot h]` is polygonal there, with vertices at the grid
+times. In a normed space this also implies absolute continuity. -/
 theorem isPolygonalOnInterval_of_eqOn_polygonalInterpolation {f : ℝ → E} (hN : N ≠ 0)
     (hh : 0 < h) (hf : EqOn f (polygonalInterpolation a h N x) (Icc a (a + N * h))) :
     IsPolygonalOnInterval f a (a + N * h) := by
@@ -228,9 +234,9 @@ theorem isPolygonalOnInterval_of_eqOn_polygonalInterpolation {f : ℝ → E} (hN
     congr 2
     ring
 
-/-- The polygonal paths through sequences of points, defined on `[a, b]` where
-`a + N * h = b`, depend continuously on the sequence: they are the values of a continuous map
-`C(ℕ → E, C(Icc a b, E))`. -/
+/-- The polygonal paths through sequences of points, defined on $`[a, b]` where
+$`a + N \cdot h = b`, depend continuously on the sequence: they are the values of a continuous map
+{lean}`C(ℕ → E, C(Icc a b, E))`. -/
 theorem exists_continuousMap_IccExtend_eqOn_polygonalInterpolation [TopologicalSpace E]
     [ContinuousAdd E] [ContinuousSMul ℝ E] {b : ℝ} (hab : a ≤ b) (N : ℕ) (hNh : a + N * h = b) :
     ∃ Φ : C(ℕ → E, C(Icc a b, E)),
@@ -242,9 +248,9 @@ theorem exists_continuousMap_IccExtend_eqOn_polygonalInterpolation [TopologicalS
   rw [hNh] at ht
   rw [IccExtend_of_mem hab _ ht, ContinuousMap.curry_apply, ContinuousMap.coe_mk]
 
-/-- **The cells cover the interval.** For `N ≠ 0`, every time of `[a, a + N * h]` lies in one of
-the `N` cells `[a + k * h, a + (k + 1) * h]`, `k < N`. For `h < 0` the interval is empty, and for
-`h = 0` it is the single cell `{a}`. -/
+/-- *The cells cover the interval.* For $`N \ne 0`, every time of $`[a, a + N \cdot h]` lies in one
+of the {lean}`N` cells $`[a + k \cdot h, a + (k + 1) \cdot h]`, $`k < N`. For $`h < 0` the interval
+is empty, and for $`h = 0` it is the single cell $`\{a\}`. -/
 theorem exists_lt_mem_Icc_add_natCast_mul (hN : N ≠ 0) (ht : t ∈ Icc a (a + N * h)) :
     ∃ k < N, t ∈ Icc (a + k * h) (a + (k + 1) * h) := by
   rcases le_or_gt h 0 with hh | hh
@@ -265,9 +271,9 @@ theorem exists_lt_mem_Icc_add_natCast_mul (hN : N ≠ 0) (ht : t ∈ Icc a (a + 
     · rw [min_eq_right hle, Nat.cast_sub (by omega), Nat.cast_one, sub_add_cancel]
       exact ht.2
 
-/-- **Before the first grid time.** For `t ≤ a` only the hat function of the first point is
-nonzero: the interpolation is `x 0` scaled by `max 0 (1 - |t - a| / h)`, which decreases from `1`
-at `a` to `0` at `a - h`. -/
+/-- *Before the first grid time.* For $`t \le a` only the hat function of the first point is
+nonzero: the interpolation is {lean}`x 0` scaled by {lean}`max 0 (1 - |t - a| / h)`, which decreases
+from $`1` at {lean}`a` to $`0` at $`a - h`. -/
 theorem polygonalInterpolation_eq_of_le (x : ℕ → E) (hh : 0 < h) (ht : t ≤ a) :
     polygonalInterpolation a h N x t = max 0 (1 - |t - a| / h) • x 0 := by
   rw [polygonalInterpolation_def, Finset.sum_eq_single 0 (fun k _ hk ↦ ?_) (by simp)]
@@ -275,9 +281,9 @@ theorem polygonalInterpolation_eq_of_le (x : ℕ → E) (hh : 0 < h) (ht : t ≤
   · have : (1 : ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hk
     rw [max_zero_one_sub_abs_div_eq_zero_of_le hh (le_abs.2 (Or.inr (by nlinarith))), zero_smul]
 
-/-- **After the last grid time.** For `t ≥ a + N * h` only the hat function of the last point is
-nonzero: the interpolation is `x N` scaled by `max 0 (1 - |t - (a + N * h)| / h)`, which decreases
-from `1` at `a + N * h` to `0` at `a + (N + 1) * h`. -/
+/-- *After the last grid time.* For $`t \ge a + N \cdot h` only the hat function of the last point
+is nonzero: the interpolation is {lean}`x N` scaled by {lean}`max 0 (1 - |t - (a + N * h)| / h)`,
+which decreases from $`1` at $`a + N \cdot h` to $`0` at $`a + (N + 1) \cdot h`. -/
 theorem polygonalInterpolation_eq_of_add_mul_le (x : ℕ → E) (hh : 0 < h)
     (ht : a + N * h ≤ t) :
     polygonalInterpolation a h N x t = max 0 (1 - |t - (a + N * h)| / h) • x N := by
@@ -292,17 +298,17 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E] [NormedSpace ℝ E] {x : ℕ → E} {s C L : ℝ}
 
-/-- **Hat weights do not increase norms.** For `h ≥ 0` the hat weight `max 0 (1 - |s| / h)` of
-the interpolation lies in `[0, 1]`, so scaling by it does not increase the norm. -/
+/-- *Hat weights do not increase norms.* For $`h \ge 0` the hat weight {lean}`max 0 (1 - |s| / h)`
+of the interpolation lies in $`[0, 1]`, so scaling by it does not increase the norm. -/
 theorem norm_max_zero_one_sub_abs_div_smul_le (hh : 0 ≤ h) (s : ℝ) (y : E) :
     ‖max 0 (1 - |s| / h) • y‖ ≤ ‖y‖ := by
   rw [norm_smul, Real.norm_of_nonneg (le_max_left _ _)]
   exact mul_le_of_le_one_left (norm_nonneg y)
     (max_le zero_le_one (by linarith [div_nonneg (abs_nonneg s) hh]))
 
-/-- **A bound on the points bounds the interpolation.** For a step `h > 0`, the polygonal
+/-- *A bound on the points bounds the interpolation.* For a step $`h > 0`, the polygonal
 interpolation is at every time a combination of the points with nonnegative weights of sum at
-most one, so a bound on `‖x k‖` for `k ≤ N` bounds it everywhere. -/
+most one, so a bound on $`\|x k\|` for $`k \le N` bounds it everywhere. -/
 theorem norm_polygonalInterpolation_le (hh : 0 < h) (hx : ∀ k ≤ N, ‖x k‖ ≤ C) (t : ℝ) :
     ‖polygonalInterpolation a h N x t‖ ≤ C := by
   rcases lt_or_ge t a with hta | hta
@@ -322,7 +328,7 @@ theorem norm_polygonalInterpolation_le (hh : 0 < h) (hx : ∀ k ≤ N, ‖x k‖
   nlinarith [mul_le_mul_of_nonneg_left (hx k hk.le) (by linarith : (0 : ℝ) ≤ 1 - _),
     mul_le_mul_of_nonneg_left (hx (k + 1) hk) hθ]
 
-/-- On a single cell the interpolation is affine with slope `(x (k + 1) - x k) / h`. -/
+/-- On a single cell the interpolation is affine with slope $`(x(k + 1) - x(k)) / h`. -/
 private lemma norm_polygonalInterpolation_sub_le_of_mem_Icc (hh : 0 < h) (hk : k < N)
     (hL : ‖x (k + 1) - x k‖ ≤ L) (hs : s ∈ Icc (a + k * h) (a + (k + 1) * h))
     (ht : t ∈ Icc (a + k * h) (a + (k + 1) * h)) :
@@ -335,8 +341,8 @@ private lemma norm_polygonalInterpolation_sub_le_of_mem_Icc (hh : 0 < h) (hk : k
     abs_div, abs_of_pos hh, div_mul_comm]
   gcongr
 
-/-- The Lipschitz bound between a time of the cell `k` and a later time of the cell `k + d`, by
-induction on `d` through the grid times in between. -/
+/-- The Lipschitz bound between a time of the cell {lean}`k` and a later time of the cell $`k + d`,
+by induction on {lean}`d` through the grid times in between. -/
 private lemma norm_polygonalInterpolation_sub_le_of_le (hh : 0 < h)
     (hx : ∀ k < N, ‖x (k + 1) - x k‖ ≤ L) (d : ℕ) :
     ∀ k, k + d < N → ∀ s ∈ Icc (a + k * h) (a + (k + 1) * h),
@@ -364,8 +370,8 @@ private lemma norm_polygonalInterpolation_sub_le_of_le (hh : 0 < h)
       _ ≤ _ := add_le_add h1 h2
       _ = L / h * (t - s) := by ring
 
-/-- **Lipschitz bound.** If consecutive points differ by at most `L`, then on `[a, a + N * h]`
-the polygonal interpolation is Lipschitz with constant `L / h`. -/
+/-- *Lipschitz bound.* If consecutive points differ by at most {lean}`L`, then on
+$`[a, a + N \cdot h]` the polygonal interpolation is Lipschitz with constant $`L / h`. -/
 theorem norm_polygonalInterpolation_sub_le (hx : ∀ k < N, ‖x (k + 1) - x k‖ ≤ L) {s : ℝ}
     (hs : s ∈ Icc a (a + N * h)) (ht : t ∈ Icc a (a + N * h)) :
     ‖polygonalInterpolation a h N x t - polygonalInterpolation a h N x s‖ ≤ L / h * |t - s| := by
@@ -388,7 +394,7 @@ theorem norm_polygonalInterpolation_sub_le (hx : ∀ k < N, ‖x (k + 1) - x k�
   exact norm_polygonalInterpolation_sub_le_of_le hh hx d k hk' s hks t (by exact_mod_cast hkt)
 
 /-- On the interior of a cell, a curve agreeing with a polygonal interpolation moves at the
-constant speed `‖x (k + 1) - x k‖ / h`. -/
+constant speed {lean}`‖x (k + 1) - x k‖ / h`. -/
 private lemma metricDerivative_of_eqOn_polygonalInterpolation {f : ℝ → E} (hh : 0 < h)
     (hf : EqOn f (polygonalInterpolation a h N x) (Icc a (a + N * h))) (hk : k < N)
     (ht : t ∈ Ioo (a + k * h) (a + (k + 1) * h)) :
@@ -408,10 +414,11 @@ private lemma metricDerivative_of_eqOn_polygonalInterpolation {f : ℝ → E} (h
   rw [eDist_eq_eNorm_sub (f s), hdiff, eNorm_smul (s - t), ← eDist_eq_eNorm_sub s t,
     ENNReal.div_eq_inv_mul, ENNReal.inv_mul_cancel_left (by simpa using hst) (edist_ne_top s t)]
 
-/-- **The action of a polygonal interpolation is the discrete action.** For every real `p`, the
-`p`-action over `[a, a + N * h]` of a curve agreeing there with the polygonal interpolation of
-`x 0, …, x N` is `∑ k < N, d(x k, x (k + 1)) ^ p * h ^ (1 - p)`, with powers in `ℝ≥0∞`.
-For negative `p`, a zero-length edge contributes `∞`. -/
+/-- *The action of a polygonal interpolation is the discrete action.* For every real {lean}`p`, the
+{lean}`p`-action over $`[a, a + N \cdot h]` of a curve agreeing there with the polygonal
+interpolation of $`x 0, \ldots, x N` is $`\sum_{k < N} d(x(k), x(k + 1))^p \cdot h^{1 - p}`, with
+powers in $`\mathbb{R}\ge0\infty`. For negative {lean}`p`, a zero-length edge contributes $`\infty`.
+-/
 theorem curveAction_eq_sum_edist_rpow_mul_rpow_one_sub_of_eqOn_polygonalInterpolation {f : ℝ → E}
     {p : ℝ} (hh : 0 < h)
     (hf : EqOn f (polygonalInterpolation a h N x) (Icc a (a + N * h))) :

@@ -11,23 +11,26 @@ public import TauCeti.MeasureTheory.Function.BoundedBorel.Basic
 public import TauCeti.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous continuous approximation for finitely many measures
 
-Let `α` be a normal topological space with its Borel σ-algebra, for instance a compact Hausdorff
-space, and let `μ i` be finitely many weakly regular measures on `α`. A function `f : α → E`
-with values in a real normed space that is integrable for every `μ i` is approximated in
-`L¹(μ i)`, simultaneously for all `i`, by a single bounded continuous function `g`: approximate
-`f` in `L¹` of the sum measure `∑ i, μ i`, which is again weakly regular, and use monotonicity of
-the integral in the measure.
+Let $`\alpha` be a normal topological space with its Borel σ-algebra, for instance a compact
+Hausdorff space, and let $`\mu i` be finitely many weakly regular measures on $`\alpha`. A function
+$`f : \alpha \to E` with values in a real normed space that is integrable for every $`\mu i` is
+approximated in $`L^1(\mu i)`, simultaneously for all $`i`, by a single bounded continuous function
+$`g`: approximate $`f` in $`L^1` of the sum measure $`\sum_i \mu i`, which is again weakly regular,
+and use monotonicity of the integral in the measure.
 
-If moreover `‖f x‖ ≤ M` everywhere, the approximant can be chosen with the same bound. Composing
-`g` with the radial retraction onto the closed ball of radius `M` keeps it continuous and
-integrable, does not move the values of `f`, and at most doubles the distance from them, so it
-costs only a factor of two in each `L¹` error. A sequence of such approximants then has `L¹`
-errors tending to zero for every `μ i`. When `f` vanishes outside a closed set `K`, multiplying
-the approximant by an Urysohn function cuts it off outside a given neighbourhood of `K` without
+If moreover $`\|f x\| \le M` everywhere, the approximant can be chosen with the same bound.
+Composing $`g` with the radial retraction onto the closed ball of radius $`M` keeps it continuous
+and integrable, does not move the values of $`f`, and at most doubles the distance from them, so it
+costs only a factor of two in each $`L^1` error. A sequence of such approximants then has $`L^1`
+errors tending to zero for every $`\mu i`. When $`f` vanishes outside a closed set $`K`, multiplying
+the approximant by an Urysohn function cuts it off outside a given neighbourhood of $`K` without
 increasing the error.
 
 This is the approximation step that extends a representation of the continuous functions on a
@@ -37,32 +40,33 @@ operators bounded.
 
 ## Main results
 
-* `MeasureTheory.exists_boundedContinuous_forall_integral_norm_sub_le`: an integrable function is
-  approximated in `L¹(μ i)` for all `i` at once by one bounded continuous function.
-* `MeasureTheory.exists_continuous_norm_le_forall_integral_norm_sub_le`: an integrable function
-  bounded by `M` is approximated in this way by a continuous function bounded by `M`.
-* `MeasureTheory.exists_seq_continuous_norm_le_tendsto_integral_norm_sub`: a sequence of
-  continuous functions bounded by `M` whose `L¹(μ i)` distances to `f` tend to zero for all `i`.
-* `MeasureTheory.exists_continuous_norm_le_support_subset_integral_norm_sub_le`: a function bounded
-  by `M` and vanishing outside a closed set `K` is approximated in `L¹(ν)` by continuous functions
-  bounded by `M` vanishing outside a given neighbourhood of `K`.
-* `MeasureTheory.IntegrableOn.exists_continuous_setIntegral_norm_sub_le`: on a set of finite
-  measure for a regular measure on a normal, weakly locally compact `R₁` space, a function
-  integrable on the set is approximated in `L¹` on it by continuous functions.
-* `TauCeti.BoundedBorelFunction.eq_of_forall_ofContinuousMap_eq`: on a compact normal space, two
-  maps on bounded Borel symbols that are Lipschitz for `L¹` distances against finite weakly
-  regular measures and agree on continuous symbols are equal.
+* {forward}`MeasureTheory.exists_boundedContinuous_forall_integral_norm_sub_le`: an integrable
+  function is approximated in $`L^1(\mu i)` for all $`i` at once by one bounded continuous function.
+* {forward}`MeasureTheory.exists_continuous_norm_le_forall_integral_norm_sub_le`: an integrable
+  function bounded by $`M` is approximated in this way by a continuous function bounded by $`M`.
+* {forward}`MeasureTheory.exists_seq_continuous_norm_le_tendsto_integral_norm_sub`: a sequence of
+  continuous functions bounded by $`M` whose $`L^1(\mu i)` distances to $`f` tend to zero for all
+  $`i`.
+* {forward}`MeasureTheory.exists_continuous_norm_le_support_subset_integral_norm_sub_le`: a function
+  bounded by $`M` and vanishing outside a closed set $`K` is approximated in $`L^1(\nu)` by
+  continuous functions bounded by $`M` vanishing outside a given neighbourhood of $`K`.
+* {forward}`MeasureTheory.IntegrableOn.exists_continuous_setIntegral_norm_sub_le`: on a set of
+  finite measure for a regular measure on a normal, weakly locally compact $`R_1` space, a function
+  integrable on the set is approximated in $`L^1` on it by continuous functions.
+* {forward}`TauCeti.BoundedBorelFunction.eq_of_forall_ofContinuousMap_eq`: on a compact normal
+  space, two maps on bounded Borel symbols that are Lipschitz for $`L^1` distances against finite
+  weakly regular measures and agree on continuous symbols are equal.
 
 ## Provenance
 
-The sum-measure argument for a finite family is adapted from
-`ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean` in the Kitware DKPS
+The sum-measure argument for a finite family is adapted from the polarization file
+ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean in the Kitware DKPS
 formalization.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), Theorem 3.14 (density of
-  continuous functions in `L^p`) and Lusin's theorem 2.24 (radial truncation of approximants).
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), Theorem 3.14 (density of
+  continuous functions in $`L^p`) and Lusin's theorem 2.24 (radial truncation of approximants).
 -/
 
 public section
@@ -75,10 +79,10 @@ variable {α : Type*} [TopologicalSpace α] [NormalSpace α] [MeasurableSpace α
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} [Finite ι] {μ : ι → Measure α} [∀ i, (μ i).WeaklyRegular]
 
-/-- **Simultaneous continuous approximation in `L¹`.** On a normal Borel space, a function that is
-integrable for each of finitely many weakly regular measures `μ i` is approximated in
-`L¹(μ i)`, for all `i` at once, by a single bounded continuous function integrable for every
-`μ i`. -/
+/-- *Simultaneous continuous approximation in $`L^1`.* On a normal Borel space, a function that is
+integrable for each of finitely many weakly regular measures $`\mu i` is approximated in
+$`L^1(\mu i)`, for all $`i` at once, by a single bounded continuous function integrable for every
+$`\mu i`. -/
 theorem exists_boundedContinuous_forall_integral_norm_sub_le {f : α → E}
     (hf : ∀ i, Integrable f (μ i)) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : α →ᵇ E, ∀ i, Integrable g (μ i) ∧ ∫ x, ‖f x - g x‖ ∂μ i ≤ ε := by
@@ -92,10 +96,10 @@ theorem exists_boundedContinuous_forall_integral_norm_sub_le {f : α → E}
   exact ⟨hg.mono_measure hle, (integral_mono_measure hle (.of_forall fun _ ↦ norm_nonneg _)
     (hfμ.sub hg).norm).trans hfg⟩
 
-/-- **Simultaneous bounded continuous approximation in `L¹`.** On a normal Borel space, a
-function bounded by `M` and integrable for each of finitely many weakly regular measures `μ i` is
-approximated in `L¹(μ i)`, for all `i` at once, by a single continuous function that is also
-bounded by `M` and integrable for every `μ i`. -/
+/-- *Simultaneous bounded continuous approximation in $`L^1`.* On a normal Borel space, a function
+bounded by {lean}`M` and integrable for each of finitely many weakly regular measures $`\mu i` is
+approximated in $`L^1(\mu i)`, for all $`i` at once, by a single continuous function that is also
+bounded by {lean}`M` and integrable for every $`\mu i`. -/
 theorem exists_continuous_norm_le_forall_integral_norm_sub_le {f : α → E}
     (hf : ∀ i, Integrable f (μ i)) {M : ℝ} (hfM : ∀ x, ‖f x‖ ≤ M) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : C(α, E), (∀ x, ‖g x‖ ≤ M) ∧
@@ -124,10 +128,10 @@ theorem exists_continuous_norm_le_forall_integral_norm_sub_le {f : α → E}
     _ = 2 * ∫ x, ‖f x - g x‖ ∂μ i := integral_const_mul _ _
     _ ≤ ε := by linarith [(hg i).2]
 
-/-- **Bounded continuous approximating sequences.** On a normal Borel space, a function bounded by
-`M` and integrable for each of finitely many weakly regular measures `μ i` is the limit in
-`L¹(μ i)`, for all `i` at once, of a sequence of continuous functions bounded by `M` and
-integrable for every `μ i`. -/
+/-- *Bounded continuous approximating sequences.* On a normal Borel space, a function bounded by
+{lean}`M` and integrable for each of finitely many weakly regular measures $`\mu i` is the limit in
+$`L^1(\mu i)`, for all $`i` at once, of a sequence of continuous functions bounded by {lean}`M` and
+integrable for every $`\mu i`. -/
 theorem exists_seq_continuous_norm_le_tendsto_integral_norm_sub {f : α → E}
     (hf : ∀ i, Integrable f (μ i)) {M : ℝ} (hfM : ∀ x, ‖f x‖ ≤ M) :
     ∃ g : ℕ → C(α, E), (∀ n x, ‖g n x‖ ≤ M) ∧ (∀ n i, Integrable (g n) (μ i)) ∧
@@ -138,10 +142,10 @@ theorem exists_seq_continuous_norm_le_tendsto_integral_norm_sub {f : α → E}
   exact squeeze_zero (fun _ ↦ integral_nonneg fun _ ↦ norm_nonneg _) (fun n ↦ (hg n i).2)
     tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **Bounded continuous approximation with a cutoff.** On a normal Borel space, a function bounded
-by `M`, integrable for a weakly regular measure `ν` and vanishing outside a closed set `K`, is
-approximated in `L¹(ν)` by continuous functions bounded by `M` that vanish outside any given open
-neighbourhood `U` of `K`. -/
+/-- *Bounded continuous approximation with a cutoff.* On a normal Borel space, a function bounded by
+{lean}`M`, integrable for a weakly regular measure {lean}`ν` and vanishing outside a closed set
+{lean}`K`, is approximated in $`L^1(\nu)` by continuous functions bounded by {lean}`M` that vanish
+outside any given open neighbourhood {lean}`U` of {lean}`K`. -/
 theorem exists_continuous_norm_le_support_subset_integral_norm_sub_le {ν : Measure α}
     [ν.WeaklyRegular] {f : α → E} (hf : Integrable f ν) {M : ℝ} (hfM : ∀ x, ‖f x‖ ≤ M)
     {K U : Set α} (hK : IsClosed K) (hU : IsOpen U) (hKU : K ⊆ U)
@@ -169,9 +173,9 @@ theorem exists_continuous_norm_le_support_subset_integral_norm_sub_le {ν : Meas
   · exact (integral_mono_of_nonneg (.of_forall fun _ ↦ norm_nonneg _) (hf.sub hgi).norm
       (.of_forall hfχ)).trans hgε
 
-/-- **Continuous approximation on a set of finite measure.** For a regular measure `ν` on a
-weakly locally compact `R₁` space, a function integrable on a set `s` with `ν s < ∞` is
-approximated in `L¹(s, ν)` by continuous functions integrable on `s`. -/
+/-- *Continuous approximation on a set of finite measure.* For a regular measure {lean}`ν` on a
+weakly locally compact $`R_1` space, a function integrable on a set {lean}`s` with $`\nu s < \infty`
+is approximated in $`L^1(s, \nu)` by continuous functions integrable on {lean}`s`. -/
 theorem IntegrableOn.exists_continuous_setIntegral_norm_sub_le {X : Type*} [TopologicalSpace X]
     [R1Space X] [WeaklyLocallyCompactSpace X] [MeasurableSpace X] [BorelSpace X]
     {ν : Measure X} [ν.Regular] {f : X → E} {s : Set X} (hf : IntegrableOn f s ν) (hs : ν s ≠ ⊤)
@@ -190,11 +194,11 @@ open MeasureTheory
 variable {α : Type*} [TopologicalSpace α] [NormalSpace α] [CompactSpace α] [MeasurableSpace α]
   [BorelSpace α] {F : Type*} [MetricSpace F]
 
-/-- **Extension from continuous symbols.** Let `ν₁` and `ν₂` be finite weakly regular measures on a
-compact normal Borel space. If `Φ` is Lipschitz for the `L¹(ν₁)` distance of bounded Borel
-symbols, `Ψ` is Lipschitz for the `L¹(ν₂)` distance, and `Φ` and `Ψ` agree on continuous symbols,
-then they agree on every bounded Borel symbol: continuous symbols bounded by `‖f‖` approximate `f`
-in `L¹(ν₁)` and `L¹(ν₂)` at once. -/
+/-- *Extension from continuous symbols.* Let {lean}`ν₁` and {lean}`ν₂` be finite weakly regular
+measures on a compact normal Borel space. If {lean}`Φ` is Lipschitz for the $`L^1(\nu_1)` distance
+of bounded Borel symbols, {lean}`Ψ` is Lipschitz for the $`L^1(\nu_2)` distance, and {lean}`Φ` and
+{lean}`Ψ` agree on continuous symbols, then they agree on every bounded Borel symbol: continuous
+symbols bounded by $`\|f\|` approximate $`f` in $`L^1(\nu_1)` and $`L^1(\nu_2)` at once. -/
 theorem eq_of_forall_ofContinuousMap_eq {ν₁ ν₂ : Measure α} [IsFiniteMeasure ν₁]
     [IsFiniteMeasure ν₂] [ν₁.WeaklyRegular] [ν₂.WeaklyRegular]
     {Φ Ψ : BoundedBorelFunction α → F} {C₁ C₂ : ℝ}

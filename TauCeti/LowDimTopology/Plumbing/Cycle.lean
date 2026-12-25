@@ -11,68 +11,77 @@ public import TauCeti.LowDimTopology.Plumbing.NegativeDefinite
 
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles of rational curves
 
-A **cycle** of `n` rational curves `S₀, …, S_{n-1}` is a configuration in which each curve meets
-the next one, cyclically, and there are no other intersections. We describe it by integer
-*weights* `c₀, …, c_{n-1}`. For `n ≥ 2` the weight is the self-intersection number, `Sᵢ² = cᵢ`;
-for `n = 1` the single curve is nodal and `S₀² = c₀ + 2`. Such cycles are the exceptional divisors
-of the minimal resolutions of the cusp singularities of Hilbert modular surfaces, with weights
-`cᵢ = -bᵢ` read off the period `[b₀, …, b_{d-1}]` of a Hirzebruch–Jung continued fraction.
+A *cycle* of $`n` rational curves $`S_0, \ldots, S_{n-1}` is a configuration in which each curve
+meets the next one, cyclically, and there are no other intersections. We describe it by integer
+_weights_ $`c_0, \ldots, c_{n-1}`. For $`n \ge 2` the weight is the self-intersection number,
+$`S_i^2 = c_i`; for $`n = 1` the single curve is nodal and $`S_0^2 = c_0 + 2`. Such cycles are the
+exceptional divisors of the minimal resolutions of the cusp singularities of Hilbert modular
+surfaces, with weights $`c_i = -b_i` read off the period $`[b_0, \ldots, b_{d-1}]` of a
+Hirzebruch–Jung continued fraction.
 
-For `n ≥ 3` the curves are smooth and meet transversally once, so the intersection matrix is that
-of the plumbing graph on the cycle graph. The two small cases are not simple graphs: for `n = 2`
-the two curves meet transversally in two points, and for `n = 1` the single curve is a rational
-curve with one ordinary double point, whose self-intersection is `c₀ + 2`. All three cases are
-the matrix `diag(c) + P + Pᵀ`, where `P` is the permutation matrix of the cyclic rotation: the
-curve `Sⱼ` meets `Sᵢ` once for each occurrence of `j` among the cyclic neighbours `i ± 1`.
+For $`n \ge 3` the curves are smooth and meet transversally once, so the intersection matrix is that
+of the plumbing graph on the cycle graph. The two small cases are not simple graphs: for $`n = 2`
+the two curves meet transversally in two points, and for $`n = 1` the single curve is a rational
+curve with one ordinary double point, whose self-intersection is $`c_0 + 2`. All three cases are the
+matrix $`\operatorname{diag}(c) + P + P^T`, where $`P` is the permutation matrix of the cyclic
+rotation: the curve $`S_j` meets $`S_i` once for each occurrence of $`j` among the cyclic neighbours
+$`i \pm 1`.
 
 The self-pairing of this matrix is
 
-`x · x = ∑ᵢ (cᵢ + 2) xᵢ² - ∑ᵢ (xᵢ - xᵢ₊₁)²`,
+$`x \cdot x = \sum_i (c_i + 2) x_i^2 - \sum_i (x_i - x_{i+1})^2`,
 
-with indices taken cyclically. If every `cᵢ ≤ -2` both sums have the sign that makes the form
-negative semidefinite, and if moreover some `cᵢ ≤ -3` it is negative definite, since a vector
+with indices taken cyclically. If every $`c_i \le -2` both sums have the sign that makes the form
+negative semidefinite, and if moreover some $`c_i \le -3` it is negative definite, since a vector
 with vanishing self-pairing is then constant along the cycle and vanishes at a curve with
-`cᵢ ≤ -3`. When the cycle is nonempty and every `cᵢ = -2`, the sum `Z = ∑ᵢ Sᵢ` of all the curves
-is a nonzero vector with `Z · Z = 0`, so the form is degenerate. The period of a reduced
-quadratic irrational always contains a digit at least `3`
-(`TauCeti.HirzebruchJung.IsReduced.exists_mem_hjPeriod_two_lt`), so the cycle read off any
+$`c_i \le -3`. When the cycle is nonempty and every $`c_i = -2`, the sum $`Z = \sum_i S_i` of all
+the curves is a nonzero vector with $`Z \cdot Z = 0`, so the form is degenerate. The period of a
+reduced quadratic irrational always contains a digit at least $`3`
+({name}`TauCeti.HirzebruchJung.IsReduced.exists_mem_hjPeriod_two_lt`), so the cycle read off any
 number of repetitions of such a period is negative definite: the cycle contracts to a normal
 singularity.
 
 ## Main definitions
 
-* `TauCeti.cycleIntersectionMatrix c`: the intersection matrix of a cycle of rational curves with
-  weights `c`.
-* `TauCeti.cyclePlumbing c`: the plumbing graph on the cycle graph with framings `c`, whose
-  intersection matrix is `cycleIntersectionMatrix c` once there are at least three curves.
+* {forward_lean}`TauCeti.cycleIntersectionMatrix c`: the intersection matrix of a cycle of rational
+  curves with weights $`c`.
+* {forward_lean}`TauCeti.cyclePlumbing c`: the plumbing graph on the cycle graph with framings $`c`,
+  whose intersection matrix is
+  {forward_lean (ns := TauCeti.HirzebruchJung.IsReduced)}`cycleIntersectionMatrix c` once there are
+  at least three curves.
 
 ## Main results
 
-* `TauCeti.cycleIntersectionMatrix_singleton`, `TauCeti.cycleIntersectionMatrix_pair`: the nodal
-  curve `(c₀ + 2)` and the double edge `(c₀, 2; 2, c₁)`.
-* `TauCeti.intersectionMatrix_cyclePlumbing`: for at least three curves, the plumbing graph on the
-  cycle graph has intersection matrix `cycleIntersectionMatrix c`.
-* `TauCeti.dotProduct_cycleIntersectionMatrix_mulVec`: the self-pairing as the dominance sum
-  `∑ᵢ (cᵢ + 2) xᵢ²` minus the sum of squared cyclic differences.
-* `TauCeti.dotProduct_cycleIntersectionMatrix_mulVec_one`: the sum `Z` of all the curves has
-  `Z · Z = ∑ᵢ cᵢ + 2n`.
-* `TauCeti.posSemidef_neg_cycleIntersectionMatrix`,
-  `TauCeti.posDef_neg_cycleIntersectionMatrix`,
-  `TauCeti.posDef_neg_cycleIntersectionMatrix_iff`: when every `cᵢ ≤ -2` the cycle is negative
-  semidefinite, it is negative definite if some `cᵢ ≤ -3`, and for a nonempty cycle this
-  condition is also necessary.
-* `TauCeti.HirzebruchJung.IsReduced.posDef_neg_cycleIntersectionMatrix`: the cycle with weights
-  `-bᵢ` read off any number of repetitions of the period of a reduced quadratic irrational is
-  negative definite.
+* {forward}`TauCeti.cycleIntersectionMatrix_singleton`,
+  {forward}`TauCeti.cycleIntersectionMatrix_pair`: the nodal curve $`(c_0 + 2)` and the double edge
+  $`\begin{pmatrix} c_0 & 2 \\ 2 & c_1 \end{pmatrix}`.
+* {forward}`TauCeti.intersectionMatrix_cyclePlumbing`: for at least three curves, the plumbing graph
+  on the cycle graph has intersection matrix
+  {forward_lean (ns := TauCeti.HirzebruchJung.IsReduced)}`cycleIntersectionMatrix c`.
+* {forward}`TauCeti.dotProduct_cycleIntersectionMatrix_mulVec`: the self-pairing as the dominance
+  sum $`\sum_i (c_i + 2) x_i^2` minus the sum of squared cyclic differences.
+* {forward}`TauCeti.dotProduct_cycleIntersectionMatrix_mulVec_one`: the sum $`Z` of all the curves
+  has $`Z \cdot Z = \sum_i c_i + 2n`.
+* {forward}`TauCeti.posSemidef_neg_cycleIntersectionMatrix`,
+  {forward}`TauCeti.posDef_neg_cycleIntersectionMatrix`,
+  {forward}`TauCeti.posDef_neg_cycleIntersectionMatrix_iff`: when every $`c_i \le -2` the cycle is
+  negative semidefinite, it is negative definite if some $`c_i \le -3`, and for a nonempty cycle
+  this condition is also necessary.
+* {forward}`TauCeti.HirzebruchJung.IsReduced.posDef_neg_cycleIntersectionMatrix`: the cycle with
+  weights $`-b_i` read off any number of repetitions of the period of a reduced quadratic irrational
+  is negative definite.
 
 ## References
 
-* F. Hirzebruch, *Hilbert modular surfaces*, Enseign. Math. 19 (1973), 183–281, §2.4.
-* G. van der Geer, *Hilbert Modular Surfaces*, Springer, 1988, Chapter II.
+* F. Hirzebruch, _Hilbert modular surfaces_, Enseign. Math. 19 (1973), 183–281, §2.4.
+* G. van der Geer, _Hilbert Modular Surfaces_, Springer, 1988, Chapter II.
 -/
 
 open scoped Matrix
@@ -83,11 +92,12 @@ namespace TauCeti
 
 open HirzebruchJung
 
-/-- The intersection matrix of a cycle of rational curves `S₀, …, S_{n-1}` with weights `cᵢ`: the
-`(i, j)` entry is `cᵢ` if `i = j`, plus `1` for each occurrence of `j` among the cyclic
-neighbours `i ± 1`. For `n ≥ 3` this is `cᵢ` on the diagonal and `1` between cyclically
-consecutive curves; for `n = 2` the two curves meet twice and `Sᵢ² = cᵢ`; for `n = 1` the single
-nodal curve has self-intersection `S₀² = c₀ + 2`, so its weight is not its self-intersection. -/
+/-- The intersection matrix of a cycle of rational curves $`S_0, \ldots, S_{n-1}` with weights
+$`c_i`: the $`(i, j)` entry is $`c_i` if $`i = j`, plus $`1` for each occurrence of $`j` among the
+cyclic neighbours $`i \pm 1`. For $`n \ge 3` this is $`c_i` on the diagonal and $`1` between
+cyclically consecutive curves; for $`n = 2` the two curves meet twice and $`S_i^2 = c_i`; for
+$`n = 1` the single nodal curve has self-intersection $`S_0^2 = c_0 + 2`, so its weight is not its
+self-intersection. -/
 def cycleIntersectionMatrix (c : List ℤ) : Matrix (Fin c.length) (Fin c.length) ℤ :=
   Matrix.of fun i j =>
     (if i = j then c[i] else 0) + (if finRotate _ i = j then 1 else 0) +
@@ -109,8 +119,8 @@ theorem isHermitian_cycleIntersectionMatrix (c : List ℤ) :
     (cycleIntersectionMatrix c).IsHermitian :=
   Matrix.isHermitian_iff_isSymm.mpr (cycleIntersectionMatrix_isSymm c)
 
-/-- The intersection numbers of a cycle `∑ⱼ xⱼ Sⱼ` with the curve `Sᵢ`:
-`cᵢ xᵢ + xᵢ₊₁ + xᵢ₋₁`, with indices taken cyclically. -/
+/-- The intersection numbers of a cycle $`\sum_j x_j S_j` with the curve $`S_i`:
+$`c_i x_i + x_{i+1} + x_{i-1}`, with indices taken cyclically. -/
 theorem cycleIntersectionMatrix_mulVec_apply (c : List ℤ) (x : Fin c.length → ℤ)
     (i : Fin c.length) :
     (cycleIntersectionMatrix c *ᵥ x) i =
@@ -121,7 +131,7 @@ theorem cycleIntersectionMatrix_mulVec_apply (c : List ℤ) (x : Fin c.length �
     one_mul, zero_mul, Finset.sum_add_distrib, hback, Finset.sum_ite_eq, Finset.mem_univ,
     ite_true]
 
-/-- A single nodal rational curve of weight `c₀` has self-intersection `S₀² = c₀ + 2`. -/
+/-- A single nodal rational curve of weight $`c_0` has self-intersection $`S_0^2 = c_0 + 2`. -/
 @[simp]
 theorem cycleIntersectionMatrix_singleton (a : ℤ) : cycleIntersectionMatrix [a] = !![a + 2] := by
   ext i j
@@ -136,11 +146,11 @@ theorem cycleIntersectionMatrix_pair (a b : ℤ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [cycleIntersectionMatrix_apply]
 
-/-- The **plumbing graph of a cycle**: the cycle graph on `Fin c.length` with framings `cᵢ`. For
-at least three curves its intersection matrix is `TauCeti.cycleIntersectionMatrix c`
-(`TauCeti.intersectionMatrix_cyclePlumbing`); for one or two curves the cycle graph has no loop or
-double edge, and the intersection matrix of the cycle is `TauCeti.cycleIntersectionMatrix c`
-instead. -/
+/-- The *plumbing graph of a cycle*: the cycle graph on {lean}`Fin c.length` with framings $`c_i`.
+For at least three curves its intersection matrix is {lean}`TauCeti.cycleIntersectionMatrix c`
+({forward}`TauCeti.intersectionMatrix_cyclePlumbing`); for one or two curves the cycle graph has no
+loop or double edge, and the intersection matrix of the cycle is
+{lean}`TauCeti.cycleIntersectionMatrix c` instead. -/
 def cyclePlumbing (c : List ℤ) : PlumbingGraph (Fin c.length) where
   toSimpleGraph := SimpleGraph.cycleGraph c.length
   decidableAdj := inferInstance
@@ -181,9 +191,9 @@ theorem intersectionMatrix_cyclePlumbing {c : List ℤ} (hc : 3 ≤ c.length) :
 
 /-! ### The self-pairing -/
 
-/-- **The self-pairing of a cycle.** For a cycle `∑ᵢ xᵢ Sᵢ`, the self-intersection is the
-dominance sum `∑ᵢ (cᵢ + 2) xᵢ²` minus the sum of the squared cyclic differences
-`(xᵢ - xᵢ₊₁)²`. -/
+/-- *The self-pairing of a cycle.* For a cycle $`\sum_i x_i S_i`, the self-intersection is the
+dominance sum $`\sum_i (c_i + 2) x_i^2` minus the sum of the squared cyclic differences
+$`(x_i - x_{i+1})^2`. -/
 theorem dotProduct_cycleIntersectionMatrix_mulVec (c : List ℤ) (x : Fin c.length → ℤ) :
     x ⬝ᵥ (cycleIntersectionMatrix c *ᵥ x) =
       ∑ i, (c[i] + 2) * x i ^ 2 - ∑ i, (x i - x (finRotate _ i)) ^ 2 := by
@@ -201,9 +211,10 @@ theorem dotProduct_cycleIntersectionMatrix_mulVec (c : List ℤ) (x : Fin c.leng
   refine Finset.sum_eq_zero fun i _ => ?_
   ring
 
-/-- The sum `Z = ∑ᵢ Sᵢ` of all the curves of a cycle has `Z · Z = ∑ᵢ cᵢ + 2n`. Combined with the
-adjunction values `K · Sᵢ = -2 - cᵢ`, valid both for a smooth rational curve and for a nodal one,
-this is the numerical identity `Z · Z + K · Z = 0` behind the arithmetic genus one of the cycle. -/
+/-- The sum $`Z = \sum_i S_i` of all the curves of a cycle has $`Z \cdot Z = \sum_i c_i + 2n`.
+Combined with the adjunction values $`K \cdot S_i = -2 - c_i`, valid both for a smooth rational
+curve and for a nodal one, this is the numerical identity $`Z \cdot Z + K \cdot Z = 0` behind the
+arithmetic genus one of the cycle. -/
 theorem dotProduct_cycleIntersectionMatrix_mulVec_one (c : List ℤ) :
     1 ⬝ᵥ (cycleIntersectionMatrix c *ᵥ 1) = c.sum + 2 * c.length := by
   rw [dotProduct_cycleIntersectionMatrix_mulVec]
@@ -216,7 +227,7 @@ theorem dotProduct_cycleIntersectionMatrix_mulVec_one (c : List ℤ) :
 /-! ### Negative definiteness -/
 
 /-- The pairing of the negated intersection form of a cycle, in the form used by
-`Matrix.posSemidef_iff_dotProduct_mulVec` and `Matrix.posDef_iff_dotProduct_mulVec`. -/
+{name}`Matrix.posSemidef_iff_dotProduct_mulVec` and {name}`Matrix.posDef_iff_dotProduct_mulVec`. -/
 private theorem star_dotProduct_neg_cycleIntersectionMatrix_mulVec (c : List ℤ)
     (x : Fin c.length → ℤ) :
     star x ⬝ᵥ (-cycleIntersectionMatrix c *ᵥ x) =
@@ -224,14 +235,14 @@ private theorem star_dotProduct_neg_cycleIntersectionMatrix_mulVec (c : List ℤ
   rw [Matrix.neg_mulVec, dotProduct_neg, star_trivial, dotProduct_cycleIntersectionMatrix_mulVec,
     neg_sub]
 
-/-- Each term of the dominance sum is nonpositive when every `cᵢ ≤ -2`. -/
+/-- Each term of the dominance sum is nonpositive when every $`c_i \le -2`. -/
 private theorem dominance_term_nonpos {c : List ℤ} (h : ∀ a ∈ c, a ≤ -2) (x : Fin c.length → ℤ)
     (i : Fin c.length) : (c[i] + 2) * x i ^ 2 ≤ 0 := by
   have hi : c[i] ≤ -2 := h _ (List.getElem_mem _)
   exact mul_nonpos_of_nonpos_of_nonneg (by linarith) (sq_nonneg _)
 
-/-- **A cycle with all weights at most `-2` is negative semidefinite.** The hypothesis bounds the
-weights `cᵢ`, which are the self-intersections only for at least two curves. -/
+/-- *A cycle with all weights at most $`-2` is negative semidefinite.* The hypothesis bounds the
+weights $`c_i`, which are the self-intersections only for at least two curves. -/
 theorem posSemidef_neg_cycleIntersectionMatrix {c : List ℤ} (h : ∀ a ∈ c, a ≤ -2) :
     (-cycleIntersectionMatrix c).PosSemidef := by
   rw [Matrix.posSemidef_iff_dotProduct_mulVec]
@@ -240,9 +251,9 @@ theorem posSemidef_neg_cycleIntersectionMatrix {c : List ℤ} (h : ∀ a ∈ c, 
   exact (Finset.sum_nonpos fun i _ => dominance_term_nonpos h x i).trans
     (Finset.sum_nonneg fun i _ => sq_nonneg _)
 
-/-- **A cycle with all weights at most `-2`, one of them at most `-3`, is negative definite.**
+/-- *A cycle with all weights at most $`-2`, one of them at most $`-3`, is negative definite.*
 A vector with nonnegative self-pairing has vanishing cyclic differences, so it is
-constant along the cycle, and it vanishes at a curve with `cᵢ ≤ -3`. -/
+constant along the cycle, and it vanishes at a curve with $`c_i \le -3`. -/
 theorem posDef_neg_cycleIntersectionMatrix {c : List ℤ} (h : ∀ a ∈ c, a ≤ -2)
     (h₃ : ∃ a ∈ c, a ≤ -3) : (-cycleIntersectionMatrix c).PosDef := by
   rw [Matrix.posDef_iff_dotProduct_mulVec]
@@ -271,9 +282,9 @@ theorem posDef_neg_cycleIntersectionMatrix {c : List ℤ} (h : ∀ a ∈ c, a �
       ((mul_eq_zero.mp this).resolve_left (by simp only [Fin.getElem_fin]; omega))
   exact funext fun i => (hconst i ⟨k, hk⟩).trans h0
 
-/-- **Negative definiteness of a cycle.** For a nonempty cycle with all weights `cᵢ ≤ -2`, the
-intersection form is negative definite exactly when some weight satisfies `cᵢ ≤ -3`. When every
-`cᵢ = -2` the sum of all the curves is nonzero and has square zero. -/
+/-- *Negative definiteness of a cycle.* For a nonempty cycle with all weights $`c_i \le -2`, the
+intersection form is negative definite exactly when some weight satisfies $`c_i \le -3`. When every
+$`c_i = -2` the sum of all the curves is nonzero and has square zero. -/
 theorem posDef_neg_cycleIntersectionMatrix_iff {c : List ℤ} (h : ∀ a ∈ c, a ≤ -2)
     (hc : c ≠ []) : (-cycleIntersectionMatrix c).PosDef ↔ ∃ a ∈ c, a ≤ -3 := by
   refine ⟨fun hpos => ?_, posDef_neg_cycleIntersectionMatrix h⟩
@@ -290,7 +301,7 @@ theorem posDef_neg_cycleIntersectionMatrix_iff {c : List ℤ} (h : ∀ a ∈ c, 
   linarith
 
 /-- For at least three curves, the plumbing of a cycle of curves of self-intersection at most
-`-2`, one of them at most `-3`, is negative definite; here the weights are the
+$`-2`, one of them at most $`-3`, is negative definite; here the weights are the
 self-intersections. -/
 theorem isNegativeDefinite_cyclePlumbing {c : List ℤ} (hc : 3 ≤ c.length) (h : ∀ a ∈ c, a ≤ -2)
     (h₃ : ∃ a ∈ c, a ≤ -3) : (cyclePlumbing c).IsNegativeDefinite := by
@@ -299,11 +310,11 @@ theorem isNegativeDefinite_cyclePlumbing {c : List ℤ} (hc : 3 ≤ c.length) (h
 
 /-! ### Cycles of Hirzebruch–Jung periods -/
 
-/-- **The cycle of a reduced quadratic irrational is negative definite.** For a reduced `w` and
-any number `k` of repetitions, the cycle of rational curves with weights `-bᵢ`, read off `k`
-copies of the Hirzebruch–Jung period `[b₀, …, b_{d-1}]` of `w`, has negative definite
-intersection form: every digit is at least `2` and some digit is at least `3`. When the cycle has
-a single curve, its self-intersection is `2 - b₀`. -/
+/-- *The cycle of a reduced quadratic irrational is negative definite.* For a reduced {lean}`w` and
+any number {lean}`k` of repetitions, the cycle of rational curves with weights $`-b_i`, read off
+{lean}`k` copies of the Hirzebruch–Jung period $`[b_0, \ldots, b_{d-1}]` of {lean}`w`, has negative
+definite intersection form: every digit is at least $`2` and some digit is at least $`3`. When the
+cycle has a single curve, its self-intersection is $`2 - b_0`. -/
 theorem HirzebruchJung.IsReduced.posDef_neg_cycleIntersectionMatrix {F : Type*} [Field F]
     {v₁ v₂ : F →+* ℝ} {w : F} (hw : IsReduced v₁ v₂ w) (k : ℕ) :
     (-cycleIntersectionMatrix

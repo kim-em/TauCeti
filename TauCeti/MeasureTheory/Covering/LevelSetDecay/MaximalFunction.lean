@@ -8,38 +8,44 @@ module
 public import TauCeti.MeasureTheory.Covering.LevelSetDecay
 public import TauCeti.MeasureTheory.Integral.MaximalFunction.SetLIntegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of the level sets of a maximal function
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension `n`.
-This file specializes the `Lᵖ` bound of the Byun–Wang covering lemma
-(`TauCeti.setLIntegral_rpow_le_of_forall_ball`) to the situation of the Caffarelli–Peral and
-Byun–Wang `W^{1,p}` estimates: the function whose level sets spread is a maximal function
-`f = M h`, and the spreading holds at every height `t` rather than only at the powers of `N`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of dimension
+$`n`. This file specializes the $`L^p` bound of the Byun–Wang covering lemma
+({name}`TauCeti.setLIntegral_rpow_le_of_forall_ball`) to the situation of the Caffarelli–Peral and
+Byun–Wang $`W^{1,p}` estimates: the function whose level sets spread is a maximal function
+$`f = M h`, and the spreading holds at every height $`t` rather than only at the powers of $`N`.
 
-* **The spreading at the rescaled heights** (`TauCeti.subset_union_of_forall_measure_lt`). If the
-  level sets of `f` spread at every height `t` given `g ≤ D t` as well as `f ≤ t` at a point of
-  the ball, then the level sets of `f / s` spread at the heights `Nᵏ` relative to `g / (D s)`, as
-  the covering lemma requires.
-* **The rescaled covering argument**
-  (`TauCeti.setLIntegral_maximalFunction_rpow_le_of_forall_measure_lt`). If moreover
-  `4ⁿ ∫ h ≤ s ε μ(B(0, R))`, then `∫_S (M h)^q ≤ K (s^q μ S + ∫_S g^q)` with an explicit `K`.
-* **The bound for a function and a datum**
-  (`TauCeti.setLIntegral_enorm_rpow_le_of_forall_measure_lt`). For `h = ‖1_S F‖^r` and
-  `g = M(‖1_S G‖^r)`, the maximal inequalities turn the previous bound into
-  `∫_S ‖F‖^{rq} ≤ K' (s^q μ S + ∫_S ‖G‖^{rq})`.
-* **Normalization** (`TauCeti.eLpNorm_le_of_forall_setLIntegral_le`). If the bound
-  `∫_S ‖F‖ᵖ ≤ K (s^(p/2) μ S + ∫_S ‖G‖ᵖ)` holds for every `s` with
-  `4ⁿ ‖F‖²_{L²(S)} ≤ s ε μ(B(0, ρ))`, then the choice `s = 4ⁿ ‖F‖²_{L²(S)} / (ε μ(B(0, ρ)))` gives
-  `‖F‖_{Lᵖ(S)} ≤ C (‖G‖_{Lᵖ(S)} + μ(S)^(1/p) μ(B(0, R₀))^(-1/2) ‖F‖_{L²(S)})`, `R₀ = a ρ`.
+* *The spreading at the rescaled heights* ({forward}`TauCeti.subset_union_of_forall_measure_lt`). If
+  the level sets of $`f` spread at every height $`t` given $`g \le D t` as well as $`f \le t` at a
+  point of the ball, then the level sets of $`f / s` spread at the heights $`N^k` relative to
+  $`g / (D s)`, as the covering lemma requires.
+* *The rescaled covering argument*
+  ({forward}`TauCeti.setLIntegral_maximalFunction_rpow_le_of_forall_measure_lt`). If moreover
+  $`4^n \int h \le s \varepsilon \mu(B(0, R))`, then
+  $`\int_S (M h)^q \le K (s^q \mu S + \int_S g^q)` with an explicit $`K`.
+* *The bound for a function and a datum*
+  ({forward}`TauCeti.setLIntegral_enorm_rpow_le_of_forall_measure_lt`). For $`h = \|1_S F\|^r` and
+  $`g = M(\|1_S G\|^r)`, the maximal inequalities turn the previous bound into
+  $`\int_S \|F\|^{rq} \le K' (s^q \mu S + \int_S \|G\|^{rq})`.
+* *Normalization* ({forward}`TauCeti.eLpNorm_le_of_forall_setLIntegral_le`). If the bound
+  $`\int_S \|F\|^p \le K (s^{p/2} \mu S + \int_S \|G\|^p)` holds for every $`s` with
+  $`4^n \|F\|^2_{L^2(S)} \le s \varepsilon \mu(B(0, \rho))`, then the choice
+  $`s = 4^n \|F\|^2_{L^2(S)} / (\varepsilon \mu(B(0, \rho)))` gives
+  $`\|F\|_{L^p(S)} \le C (\|G\|_{L^p(S)} + \mu(S)^{1/p} \mu(B(0, R_0))^{-1/2} \|F\|_{L^2(S)})`,
+  $`R_0 = a \rho`.
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, proof of Theorem 1.5.
-* L. A. Caffarelli, I. Peral, *On `W^{1,p}` estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, proof of Theorem 1.5.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
 -/
 
 public section
@@ -53,11 +59,12 @@ section Spreading
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X}
 
-/-- **The spreading hypothesis of the covering lemma at the rescaled heights.** Suppose that the
-level sets of `f` spread at every height `t` and every ball `B(x, r)` with `x ∈ S` and `r ≤ R`: if
-`f(y) ≤ t` and `g(y) ≤ D t` at some `y ∈ B(x, r)`, then `{f > N t}` fills less than a fraction `ε`
-of `B(x, r)`. Then a ball `B(x, r)`, `x ∈ S`, `r ≤ R`, which `S ∩ {f / s > N^{k+1}}` fills to a
-fraction at least `ε` has its part in `S` inside `{f / s > Nᵏ} ∪ {g / (D s) > Nᵏ}`. -/
+/-- *The spreading hypothesis of the covering lemma at the rescaled heights.* Suppose that the level
+sets of {lean}`f` spread at every height $`t` and every ball $`B(x, r)` with $`x \in S` and
+$`r \le R`: if $`f(y) \le t` and $`g(y) \le D t` at some $`y \in B(x, r)`, then $`\{f > N t\}` fills
+less than a fraction {lean}`ε` of $`B(x, r)`. Then a ball $`B(x, r)`, $`x \in S`, $`r \le R`, which
+$`S \cap \{f / s > N^{k+1}\}` fills to a fraction at least {lean}`ε` has its part in {lean}`S`
+inside $`\{f / s > N^k\} \cup \{g / (D s) > N^k\}`. -/
 theorem subset_union_of_forall_measure_lt {S : Set X} {f g : X → ℝ≥0∞} {N D s ε : ℝ≥0∞} {R : ℝ}
     (hD : D ≠ 0) (hD' : D ≠ ∞) (hs : s ≠ 0) (hs' : s ≠ ∞)
     (hspread : ∀ {x y : X} {r : ℝ} {t : ℝ≥0∞}, x ∈ S → r ≤ R → y ∈ ball x r → f y ≤ t →
@@ -85,17 +92,18 @@ section Haar
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup V]
 
-/-- **The covering argument for a maximal function, rescaled.** Let `S` have density at least `c`
-at its points below the scale `R`, let `N > 1` with `θ = 4ⁿ ε c⁻¹ N^q < 1`, `n` the dimension, and
-suppose that the level sets of the maximal function `f = M h` spread at every height `t` and every
-ball centred in `S` of radius at most `R`, given `g ≤ D t` as well as `f ≤ t` at a point of the
-ball. If `4ⁿ ∫ h ≤ s ε μ(B(0, R))`, then
+/-- *The covering argument for a maximal function, rescaled.* Let {lean}`S` have density at least
+{lean}`c` at its points below the scale {lean}`R`, let $`N > 1` with
+$`\theta = 4^n \varepsilon c^{-1} N^q < 1`, $`n` the dimension, and suppose that the level sets of
+the maximal function $`f = M h` spread at every height $`t` and every ball centred in {lean}`S` of
+radius at most {lean}`R`, given $`g \le D t` as well as $`f \le t` at a point of the ball. If
+$`4^n \int h \le s \varepsilon \mu(B(0, R))`, then
 
-`∫_S f^q ≤ (1 + A (1 + B D^{-q})) (s^q μ S + ∫_S g^q)`
+$`\int_S f^q \le (1 + A (1 + B D^{-q})) (s^q \mu S + \int_S g^q)`
 
-with `A = N^q (1 - θ)⁻¹` and `B = θ (1 - N^{-q})⁻¹`: the `Lᵖ` bound of the covering lemma
-`TauCeti.setLIntegral_rpow_le_of_forall_ball` for `f / s` and `g / (D s)`, multiplied back by
-`s^q`. -/
+with $`A = N^q (1 - \theta)^{-1}` and $`B = \theta (1 - N^{-q})^{-1}`: the $`L^p` bound of the
+covering lemma {name}`TauCeti.setLIntegral_rpow_le_of_forall_ball` for $`f / s` and $`g / (D s)`,
+multiplied back by $`s^q`. -/
 theorem setLIntegral_maximalFunction_rpow_le_of_forall_measure_lt {S : Set E} {h g : E → ℝ≥0∞}
     {N D s ε c : ℝ≥0∞} {R q : ℝ} (hg : AEMeasurable g (μ.restrict S)) (hq : 0 < q) (hN : 1 < N)
     (hNt : N ≠ ∞) (hD : D ≠ 0) (hD' : D ≠ ∞) (hs : s ≠ 0) (hs' : s ≠ ∞)
@@ -145,15 +153,16 @@ theorem setLIntegral_maximalFunction_rpow_le_of_forall_measure_lt {S : Set E} {h
         exacts [le_self_add, le_self_add, le_add_self]
     _ = _ := by ring
 
-/-- **The covering argument for a function and a datum.** Let `r > 0` and `q > 1`. Under the
-hypotheses of `TauCeti.setLIntegral_maximalFunction_rpow_le_of_forall_measure_lt` for
-`h = ‖1_S F‖^r` and `g = M(‖1_S G‖^r)`,
+/-- *The covering argument for a function and a datum.* Let $`r > 0` and $`q > 1`. Under the
+hypotheses of {name}`TauCeti.setLIntegral_maximalFunction_rpow_le_of_forall_measure_lt` for
+$`h = \|1_S F\|^r` and $`g = M(\|1_S G\|^r)`,
 
-`∫_S ‖F‖^{rq} ≤ K (s^q μ S + ∫_S ‖G‖^{rq})`
+$`\int_S \|F\|^{rq} \le K (s^q \mu S + \int_S \|G\|^{rq})`
 
-with `K = (1 + A (1 + B D^{-q})) max(1, C_M)`, where `C_M = TauCeti.maximalFunctionConst n q` is
-the constant of the strong-type maximal inequality: the maximal function dominates `‖1_S F‖^r`,
-and the strong-type inequality bounds `∫_S g^q`. -/
+with $`K = (1 + A (1 + B D^{-q})) \max(1, C_M)`, where $`C_M`, the value of
+{name}`TauCeti.maximalFunctionConst` at $`n` and $`q`, is the constant of the strong-type maximal
+inequality: the maximal function dominates $`\|1_S F\|^r`, and the strong-type inequality bounds
+$`\int_S g^q`. -/
 theorem setLIntegral_enorm_rpow_le_of_forall_measure_lt {S : Set E} (hS : MeasurableSet S)
     {F G : E → V} (hF : AEStronglyMeasurable F (μ.restrict S))
     (hG : AEStronglyMeasurable G (μ.restrict S)) {N D s ε c : ℝ≥0∞} {R r q : ℝ} (hr : 0 < r)
@@ -190,8 +199,8 @@ theorem setLIntegral_enorm_rpow_le_of_forall_measure_lt {S : Set E} (hS : Measur
           (by gcongr; exact le_max_right _ _)
     _ = _ := by ring
 
-/-- **Taking `p`-th roots.** If `X ≤ C ((κ I / V)^(p/2) |S| + J)` with `p ≥ 1`, then
-`X^(1/p) ≤ C^(1/p) (1 + κ^(1/2)) (J^(1/p) + |S|^(1/p) V^(-1/2) I^(1/2))`. -/
+/-- *Taking {lean}`p`-th roots.* If $`X \le C ((\kappa I / V)^{p/2} |S| + J)` with $`p \ge 1`, then
+$`X^{1/p} \le C^{1/p} (1 + \kappa^{1/2}) (J^{1/p} + |S|^{1/p} V^{-1/2} I^{1/2})`. -/
 private theorem rpow_inv_le_of_le_mul {X J I V κ μS C : ℝ≥0∞} {p : ℝ} (hp : 1 ≤ p)
     (h : X ≤ C * ((κ * (I * V⁻¹)) ^ (p / 2) * μS + J)) :
     X ^ p⁻¹ ≤ C ^ p⁻¹ * (1 + κ ^ (2⁻¹ : ℝ)) *
@@ -222,17 +231,18 @@ private theorem rpow_inv_le_of_le_mul {X J I V κ μS C : ℝ≥0∞} {p : ℝ} 
           _ = _ := by ring
     _ = _ := by ring
 
-/-- **Normalizing and taking `p`-th roots.** Let `1 ≤ p < ∞`, `ε > 0`, `R₀ > 0` and `a > 0`, let
-`F ∈ L²(S)` and `I = ‖1_S F‖²_{L²}`, and suppose that
+/-- *Normalizing and taking {lean}`p`-th roots.* Let $`1 \le p < \infty`, $`\varepsilon > 0`,
+$`R_0 > 0` and $`a > 0`, let $`F \in L^2(S)` and $`I = \|1_S F\|^2_{L^2}`, and suppose that
 
-`∫_S ‖F‖ᵖ ≤ K (s^(p/2) μ S + ∫_S ‖G‖ᵖ)`
+$`\int_S \|F\|^p \le K (s^{p/2} \mu S + \int_S \|G\|^p)`
 
-for every `s ∈ (0, ∞)` with `4ⁿ I ≤ s ε μ(B(0, R₀ / a))`, `n` the dimension. Then, with
-`κ = 4ⁿ aⁿ / ε`,
+for every $`s \in (0, \infty)` with $`4^n I \le s \varepsilon \mu(B(0, R_0 / a))`, $`n` the
+dimension. Then, with $`\kappa = 4^n a^n / \varepsilon`,
 
-`‖F‖_{Lᵖ(S)} ≤ K^(1/p) (1 + κ^(1/2)) (‖G‖_{Lᵖ(S)} + μ(S)^(1/p) μ(B(0, R₀))^(-1/2) ‖F‖_{L²(S)})`,
+$`\|F\|_{L^p(S)} \le K^{1/p} (1 + \kappa^{1/2}) (\|G\|_{L^p(S)} + \mu(S)^{1/p} \mu(B(0, R_0))^{-1/2} \|F\|_{L^2(S)})`,
 
-by the choice `s = κ I / μ(B(0, R₀))`, for which `4ⁿ I = s ε μ(B(0, R₀ / a))`. -/
+by the choice $`s = \kappa I / \mu(B(0, R_0))`, for which
+$`4^n I = s \varepsilon \mu(B(0, R_0 / a))`. -/
 theorem eLpNorm_le_of_forall_setLIntegral_le {S : Set E} (hS : MeasurableSet S) {F G : E → V}
     (hF2 : MemLp F 2 (μ.restrict S)) (hG : AEStronglyMeasurable G (μ.restrict S)) {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hp_top : p ≠ ⊤) {K : ℝ≥0∞} {ε R₀ a : ℝ} (hε : 0 < ε) (hR₀ : 0 < R₀)

@@ -8,26 +8,28 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Monomial.Finsupp
 public import TauCeti.LowDimTopology.Plumbing.Differential
 
+set_option doc.verso true
+
 /-!
 # Relative Maslov grading of plumbing chains
 
-For a characteristic covector `k`, the monomial `U ^ j C` has integer degree
-`C.dimension - 2 * characteristicWeight P k C - 2 * j`. The chain module carries the
-resulting internal grading over `ZMod 2`: homogeneous pieces are coefficient submodules,
-since multiplication by `U` lowers degree by two. The weighted differential lowers degree
-by one. Neither construction requires negative definiteness.
+For a characteristic covector $`k`, the monomial $`U^j C` has integer degree
+$`\operatorname{dimension}(C) - 2 \operatorname{characteristicWeight}(P, k, C) - 2j`. The chain
+module carries the resulting internal grading over {lean}`ZMod 2`: homogeneous pieces are
+coefficient submodules, since multiplication by $`U` lowers degree by two. The weighted differential
+lowers degree by one. Neither construction requires negative definiteness.
 
-The grading is the instance `TauCeti.monomialGrading` of the monomial grading of a free
-polynomial module for the degree of `U ^ j C`; the differential is checked to respect degrees
-monomial by monomial (`TauCeti.map_mem_of_forall_single_monomial_mem`).
+The grading is the instance {name}`TauCeti.monomialGrading` of the monomial grading of a free
+polynomial module for the degree of $`U^j C`; the differential is checked to respect degrees
+monomial by monomial ({name}`TauCeti.map_mem_of_forall_single_monomial_mem`).
 
 ## References
 
 The homological degree convention follows P. Ozsváth, A. Stipsicz and Z. Szabó,
-*Knots in lattice homology*, §2.3, Lemma 2.5,
+_Knots in lattice homology_, §2.3, Lemma 2.5,
 [arXiv:1208.2617](https://arxiv.org/abs/1208.2617). The overall rational normalization
 involving the covector square is omitted here. The cubical weight model follows A. Némethi,
-*Lattice cohomology of normal surface singularities*, §3.1,
+_Lattice cohomology of normal surface singularities_, §3.1,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841); its cohomological plus tower uses a
 different grading convention.
 -/
@@ -40,7 +42,7 @@ variable {V : Type*} [DecidableEq V] [Fintype V]
 
 namespace PlumbingCube
 
-/-- The relative Maslov degree of the monomial `U ^ j C` for the characteristic weight. -/
+/-- The relative Maslov degree of the monomial $`U^j C` for the characteristic weight. -/
 noncomputable def maslovDegree (P : PlumbingGraph V) (k : P.characteristicVectors)
     (C : PlumbingCube V) (j : ℕ) : ℤ :=
   (C.dimension : ℤ) - 2 * characteristicWeight P k C - 2 * (j : ℤ)
@@ -51,7 +53,7 @@ theorem maslovDegree_def (P : PlumbingGraph V) (k : P.characteristicVectors)
     maslovDegree P k C j =
       (C.dimension : ℤ) - 2 * characteristicWeight P k C - 2 * (j : ℤ) := (rfl)
 
-/-- Multiplication by `U` lowers the relative monomial degree by two. -/
+/-- Multiplication by $`U` lowers the relative monomial degree by two. -/
 @[simp]
 theorem maslovDegree_succ (P : PlumbingGraph V) (k : P.characteristicVectors)
     (C : PlumbingCube V) (j : ℕ) :
@@ -59,7 +61,7 @@ theorem maslovDegree_succ (P : PlumbingGraph V) (k : P.characteristicVectors)
   simp only [maslovDegree_def, Nat.cast_add, Nat.cast_one]
   omega
 
-/-- A lattice point with coefficient `U ^ j` has degree `-2 * χ_k(x) - 2 * j`. -/
+/-- A lattice point with coefficient $`U^j` has degree $`-2 \cdot \chi_k(x) - 2 \cdot j`. -/
 @[simp]
 theorem maslovDegree_mk_empty (P : PlumbingGraph V) (k : P.characteristicVectors)
     (x : V → ℤ) (j : ℕ) :
@@ -92,7 +94,7 @@ end PlumbingCube
 namespace PlumbingGraph
 
 /-- The internal relative Maslov grading of plumbing chains over the coefficient field.
-The monomial `U ^ j C` lies in degree `C.dimension - 2 * w(C) - 2 * j`. -/
+The monomial $`U^j C` lies in degree $`\operatorname{dimension}(C) - 2 w(C) - 2j`. -/
 noncomputable def latticeChainMaslovGrading (P : PlumbingGraph V)
     (k : P.characteristicVectors) : InternalGrading (ZMod 2) (PlumbingChain V) ℤ :=
   monomialGrading (ZMod 2) (PlumbingCube.maslovDegree P k)
@@ -114,7 +116,7 @@ theorem single_monomial_mem_latticeChainMaslovGrading_piece (P : PlumbingGraph V
   rw [latticeChainMaslovGrading, monomialGrading_piece]
   exact single_monomial_mem_monomialGradedPiece C j a
 
-/-- Multiplication by `U` lowers relative Maslov degree by two. -/
+/-- Multiplication by $`U` lowers relative Maslov degree by two. -/
 theorem X_smul_mem_latticeChainMaslovGrading_piece (P : PlumbingGraph V)
     (k : P.characteristicVectors) {p : ℤ} {c : PlumbingChain V}
     (hc : c ∈ (P.latticeChainMaslovGrading k).piece p) :
@@ -149,7 +151,7 @@ theorem latticeDifferential_mem_latticeChainMaslovGrading_piece (P : PlumbingGra
     (deg := fun C j => PlumbingCube.maslovDegree P k C j - 1)
     (P.latticeDifferential_single_monomial_mem_maslov_piece k) fun C j hj => by rw [hc C j hj]
 
-/-- The lattice differential is a homogeneous map of relative Maslov degree `-1`. -/
+/-- The lattice differential is a homogeneous map of relative Maslov degree $`-1`. -/
 theorem latticeDifferential_isHomogeneous_maslov (P : PlumbingGraph V)
     (k : P.characteristicVectors) :
     LinearMap.IsHomogeneous (P.latticeDifferential k)

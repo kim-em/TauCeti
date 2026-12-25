@@ -12,11 +12,13 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Reparam
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Absolutely continuous paths
 
 Absolute continuity of the standard real extension of a path is preserved by reversal,
-concatenation, and truncation. These facts use the existing `Path` operations.
+concatenation, and truncation. These facts use the existing {name}`Path` operations.
 -/
 
 public section

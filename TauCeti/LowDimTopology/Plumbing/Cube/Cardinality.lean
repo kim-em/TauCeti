@@ -7,13 +7,16 @@ module
 
 public import TauCeti.LowDimTopology.Plumbing.Cube.Weight.Basic
 public import Mathlib.Data.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinality of plumbing-lattice cube vertex sets
 
 This file records the finite combinatorics of the vertex set of a plumbing-lattice cube. A cube
-with direction set `S` has one vertex for each subset of `S`, so its vertex set has cardinality
-`2 ^ S.card`.
+with direction set $`S` has one vertex for each subset of $`S`, so its vertex set has cardinality
+{forward_lean (ns := TauCeti.PlumbingGraph)}`2 ^ (S : Finset V).card`.
 
 The result is independent of the plumbing graph and of the characteristic weight function: it is
 the cubical bookkeeping underneath the lattice-homology chain groups, where a generator is a
@@ -21,13 +24,14 @@ lattice cube indexed by a base point and a finite set of basis directions.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.cubeVertex_injective`: different direction subsets give different
+* {forward}`TauCeti.PlumbingGraph.cubeVertex_injective`: different direction subsets give different
   vertices.
-* `TauCeti.PlumbingGraph.cubeVertexSubsetEquiv`: vertices of an `S`-cube are equivalent to
-  subsets of `S`.
-* `TauCeti.PlumbingGraph.cubeVertices_eq_image_powerset`: the vertex set is the image of the
-  powerset of the direction set.
-* `TauCeti.PlumbingGraph.card_cubeVertices`: an `S`-cube has `2 ^ S.card` vertices.
+* {forward}`TauCeti.PlumbingGraph.cubeVertexSubsetEquiv`: vertices of an $`S`-cube are equivalent to
+  subsets of $`S`.
+* {forward}`TauCeti.PlumbingGraph.cubeVertices_eq_image_powerset`: the vertex set is the image of
+  the powerset of the direction set.
+* {forward}`TauCeti.PlumbingGraph.card_cubeVertices`: an $`S`-cube has
+  {forward_lean (ns := TauCeti.PlumbingGraph)}`2 ^ (S : Finset V).card` vertices.
 
 ## References
 
@@ -45,7 +49,7 @@ variable {V : Type*} [DecidableEq V]
 
 /-- Distinct subsets of basis directions determine distinct vertices of a plumbing-lattice cube.
 
-At coordinate `v`, the vertex remembers whether `v` was selected by adding `1` precisely in the
+At coordinate $`v`, the vertex remembers whether $`v` was selected by adding $`1` precisely in the
 selected directions, so equality of vertices recovers membership in the subset. -/
 theorem cubeVertex_injective (x : V → ℤ) : Function.Injective (cubeVertex x) := by
   intro T U hTU
@@ -95,8 +99,8 @@ theorem cubeVertexSubsetEquiv_apply_symm_apply (x : V → ℤ) (S : Finset V)
     cubeVertex x ((cubeVertexSubsetEquiv x S).symm y).val = y.val := by
   exact Subtype.ext_iff.mp ((cubeVertexSubsetEquiv x S).right_inv y)
 
-/-- The vertex set of the cube with direction set `S` is exactly the image of the powerset of
-`S` under the subset-to-vertex map. -/
+/-- The vertex set of the cube with direction set {lean}`S` is exactly the image of the powerset of
+{lean}`S` under the subset-to-vertex map. -/
 theorem cubeVertices_eq_image_powerset (x : V → ℤ) (S : Finset V) :
     cubeVertices x S = S.powerset.image (cubeVertex x) := by
   ext y
@@ -107,7 +111,8 @@ theorem cubeVertices_eq_image_powerset (x : V → ℤ) (S : Finset V) :
   · rintro ⟨T, hT, rfl⟩
     exact ⟨T, Finset.mem_powerset.mp hT, rfl⟩
 
-/-- A plumbing-lattice cube with direction set `S` has one vertex for each subset of `S`. -/
+/-- A plumbing-lattice cube with direction set {lean}`S` has one vertex for each subset of
+{lean}`S`. -/
 @[simp]
 theorem card_cubeVertices (x : V → ℤ) (S : Finset V) :
     (cubeVertices x S).card = 2 ^ S.card := by

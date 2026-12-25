@@ -6,48 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Surface.Puncture.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of model for mapping class groups of punctured surfaces
 
-A homeomorphism of pairs `e : (X, P) → (X', P')` between the compact surfaces of two punctured
-surfaces `S` and `S'`, preserving their orientations, restricts to a homeomorphism of the punctured
-carriers and so induces an isomorphism of their orientation-preserving mapping class groups,
-`[f] ↦ [e f e⁻¹]`. This isomorphism intertwines the permutations of the punctures through the
-bijection `P ≃ P'` induced by `e`. Two such homeomorphisms induce isomorphisms differing by an inner
-automorphism, conjugation by the class of `e₁⁻¹ e₂`; in particular, homeomorphisms whose
-difference is ambient isotopic to the identity on the carrier induce the same isomorphism, and
-a self-homeomorphism of pairs induces conjugation by its own class.
+A homeomorphism of pairs $`e : (X, P) \to (X', P')` between the compact surfaces of two punctured
+surfaces $`S` and $`S'`, preserving their orientations, restricts to a homeomorphism of the
+punctured carriers and so induces an isomorphism of their orientation-preserving mapping class
+groups, $`[f] \mapsto [e f e^{-1}]`. This isomorphism intertwines the permutations of the punctures
+through the bijection $`P \simeq P'` induced by $`e`. Two such homeomorphisms induce isomorphisms
+differing by an inner automorphism, conjugation by the class of $`e_1^{-1} e_2`; in particular,
+homeomorphisms whose difference is ambient isotopic to the identity on the carrier induce the same
+isomorphism, and a self-homeomorphism of pairs induces conjugation by its own class.
 
 ## Main declarations
 
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph S S'`: homeomorphisms `X ≃ₜ X'` carrying the
-  punctures of `S` onto those of `S'` and pulling the orientation of `S'` back to that of `S`, with
-  `refl`, `symm` and `trans`.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.carrierHomeomorph`: the restriction to the
-  punctured carriers.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr`: the induced isomorphism
-  `Mod(S) ≃* Mod(S')` of orientation-preserving mapping class groups.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClass`: the orientation-preserving
-  mapping class of a self-homeomorphism of pairs.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph` of $`S` and $`S'`: homeomorphisms from
+  $`X` to $`X'` carrying the punctures of $`S` onto those of $`S'` and pulling the orientation of
+  $`S'` back to that of $`S`, with {name}`refl`, {name}`symm` and
+  {forward (full := TauCeti.PuncturedSurface.OrientedPairHomeomorph.trans)}`trans`.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.carrierHomeomorph`: the restriction to
+  the punctured carriers.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr`: the induced
+  isomorphism $`\operatorname{Mod}(S) \simeq_{*} \operatorname{Mod}(S')` of orientation-preserving
+  mapping class groups.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClass`: the
+  orientation-preserving mapping class of a self-homeomorphism of pairs.
 
 ## Main results
 
-* `OrientedPairHomeomorph.orientationPreservingPuncturePerm_mappingClassCongr`: the induced
-  isomorphism intertwines the puncture permutations.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_refl`,
-  `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_trans`,
-  `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_symm`: functoriality.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_self`: a self-homeomorphism
-  of pairs induces conjugation by its class, an inner automorphism.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_eq_conj_trans`: two choices
-  of `e` induce isomorphisms differing by an inner automorphism.
-* `TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_eq_of_mappingClass_eq_one`:
+* {forward (full := TauCeti.PuncturedSurface.OrientedPairHomeomorph.orientationPreservingPuncturePerm_mappingClassCongr)}`OrientedPairHomeomorph.orientationPreservingPuncturePerm_mappingClassCongr`:
+  the induced isomorphism intertwines the puncture permutations.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_refl`,
+  {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_trans`,
+  {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_symm`: functoriality.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_self`: a
+  self-homeomorphism of pairs induces conjugation by its class, an inner automorphism.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_eq_conj_trans`: two
+  choices of $`e` induce isomorphisms differing by an inner automorphism.
+* {forward}`TauCeti.PuncturedSurface.OrientedPairHomeomorph.mappingClassCongr_eq_of_mappingClass_eq_one`:
   choices whose difference has trivial mapping class induce the same isomorphism.
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press, 2012,
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press, 2012,
   Chapter 2, Section 2.1.
 -/
 
@@ -66,10 +71,10 @@ variable {X X' X'' : Type} [TopologicalSpace X] [T2Space X]
   [ChartedSpace (EuclideanHalfSpace 2) X'']
   (S : PuncturedSurface X) (S' : PuncturedSurface X') (S'' : PuncturedSurface X'')
 
-/-- **An orientation-preserving homeomorphism of pairs** `(X, P) → (X', P')` between the compact
-surfaces of two punctured surfaces: a homeomorphism carrying the punctures of `S` exactly onto
-those of `S'` whose restriction to the interiors pulls the orientation of `S'` back to that of
-`S`. -/
+/-- *An orientation-preserving homeomorphism of pairs* $`(X, P) \to (X', P')` between the compact
+surfaces of two punctured surfaces: a homeomorphism carrying the punctures of {lean}`S` exactly onto
+those of {lean}`S'` whose restriction to the interiors pulls the orientation of {lean}`S'` back to
+that of {lean}`S`. -/
 @[ext]
 structure OrientedPairHomeomorph where
   /-- The underlying homeomorphism of the compact surfaces. -/
@@ -222,8 +227,8 @@ theorem coe_punctureEquiv_symm_apply (e : OrientedPairHomeomorph S S') (p : S'.p
     (e.punctureEquiv.symm p : X) = e.toHomeomorph.symm p := by
   rw [punctureEquiv_symm, coe_punctureEquiv_apply, symm_toHomeomorph]
 
-/-- **Conjugation preserves orientation-preserving classes.** The class of `e f e⁻¹` preserves
-the orientation of `S'` exactly when the class of `f` preserves that of `S`. -/
+/-- *Conjugation preserves orientation-preserving classes.* The class of $`e f e^{-1}` preserves
+the orientation of {lean}`S'` exactly when the class of $`f` preserves that of {lean}`S`. -/
 theorem congr_mem_orientationPreservingCarrierMappingClasses_iff
     (e : OrientedPairHomeomorph S S') (a : AmbientMappingClassGroup S.carrier) :
     AmbientMappingClassGroup.congr e.carrierHomeomorph a ∈
@@ -247,8 +252,8 @@ theorem congr_mem_orientationPreservingCarrierMappingClasses_iff
   exact (HomologicalOrientation.comap_injective_of_denseRange k.symm.isOpenEmbedding
     k.symm.surjective.denseRange).eq_iff
 
-/-- Conjugation by the restriction of `e` carries the orientation-preserving classes of `S` onto
-those of `S'`. -/
+/-- Conjugation by the restriction of {lean}`e` carries the orientation-preserving classes of
+{lean}`S` onto those of {lean}`S'`. -/
 theorem map_congr_orientationPreservingCarrierMappingClasses (e : OrientedPairHomeomorph S S') :
     S.orientationPreservingCarrierMappingClasses.map
         (AmbientMappingClassGroup.congr e.carrierHomeomorph).toMonoidHom =
@@ -258,9 +263,9 @@ theorem map_congr_orientationPreservingCarrierMappingClasses (e : OrientedPairHo
   rw [Subgroup.mem_map_equiv, MulEquiv.symm_apply_apply,
     e.congr_mem_orientationPreservingCarrierMappingClasses_iff]
 
-/-- **Change of model.** An orientation-preserving homeomorphism of pairs `e` induces an
-isomorphism `Mod(S) ≃* Mod(S')` of orientation-preserving mapping class groups,
-`[f] ↦ [e f e⁻¹]`. -/
+/-- *Change of model.* An orientation-preserving homeomorphism of pairs {lean}`e` induces an
+isomorphism $`\operatorname{Mod}(S) \simeq_{*} \operatorname{Mod}(S')` of orientation-preserving
+mapping class groups, $`[f] \mapsto [e f e^{-1}]`. -/
 noncomputable def mappingClassCongr (e : OrientedPairHomeomorph S S') :
     S.orientationPreservingCarrierMappingClasses ≃*
       S'.orientationPreservingCarrierMappingClasses :=
@@ -275,7 +280,7 @@ theorem coe_mappingClassCongr_apply (e : OrientedPairHomeomorph S S')
       AmbientMappingClassGroup.congr e.carrierHomeomorph a :=
   (rfl)
 
-/-- **The identity model change is the identity.** -/
+/-- *The identity model change is the identity.* -/
 @[simp]
 theorem mappingClassCongr_refl (S : PuncturedSurface X) :
     (refl S).mappingClassCongr = MulEquiv.refl _ := by
@@ -339,23 +344,24 @@ theorem mappingClass_symm (k : OrientedPairHomeomorph S S) :
     k.symm.mappingClass = k.mappingClass⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← mappingClass_trans, self_trans_symm, mappingClass_refl])
 
-/-- **A self-homeomorphism of pairs induces an inner automorphism**: the model change along
-`k : (X, P) → (X, P)` is conjugation by the mapping class of `k`. -/
+/-- *A self-homeomorphism of pairs induces an inner automorphism*: the model change along
+$`k : (X, P) \to (X, P)` is conjugation by the mapping class of {lean}`k`. -/
 theorem mappingClassCongr_self (k : OrientedPairHomeomorph S S) :
     k.mappingClassCongr = MulAut.conj k.mappingClass := by
   ext a : 2
   simp [AmbientMappingClassGroup.congr_self_apply, MulAut.conj_apply]
 
-/-- **Two model changes differ by an inner automorphism**: the model change along `e₂` is the
-model change along `e₁` precomposed with conjugation by the mapping class of `e₁⁻¹ e₂`. -/
+/-- *Two model changes differ by an inner automorphism*: the model change along {lean}`e₂` is the
+model change along {lean}`e₁` precomposed with conjugation by the mapping class of $`e_1^{-1} e_2`.
+-/
 theorem mappingClassCongr_eq_conj_trans (e₁ e₂ : OrientedPairHomeomorph S S') :
     e₂.mappingClassCongr =
       (MulAut.conj (e₂.trans e₁.symm).mappingClass).trans e₁.mappingClassCongr := by
   rw [← mappingClassCongr_self, ← mappingClassCongr_trans, trans_assoc, symm_trans_self,
     trans_refl]
 
-/-- **Isotopic choices induce the same model change**: if `e₁⁻¹ e₂` has trivial mapping class,
-then `e₁` and `e₂` induce the same isomorphism. -/
+/-- *Isotopic choices induce the same model change*: if $`e_1^{-1} e_2` has trivial mapping class,
+then {lean}`e₁` and {lean}`e₂` induce the same isomorphism. -/
 theorem mappingClassCongr_eq_of_mappingClass_eq_one {e₁ e₂ : OrientedPairHomeomorph S S'}
     (h : (e₂.trans e₁.symm).mappingClass = 1) :
     e₂.mappingClassCongr = e₁.mappingClassCongr := by
@@ -363,8 +369,8 @@ theorem mappingClassCongr_eq_of_mappingClass_eq_one {e₁ e₂ : OrientedPairHom
   ext a : 1
   rw [MulEquiv.trans_apply, MulEquiv.refl_apply]
 
-/-- **Model changes intertwine the puncture permutations** through the bijection of the
-punctures induced by `e`. -/
+/-- *Model changes intertwine the puncture permutations* through the bijection of the
+punctures induced by {lean}`e`. -/
 theorem orientationPreservingPuncturePerm_mappingClassCongr (e : OrientedPairHomeomorph S S')
     (a : S.orientationPreservingCarrierMappingClasses) :
     S'.orientationPreservingPuncturePerm (e.mappingClassCongr a) =

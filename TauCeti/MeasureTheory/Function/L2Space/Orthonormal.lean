@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthonormal families of functions in `L²`
+# Orthonormal families of functions in $`L^2`
 
-A family `φ : ι → E → 𝕜` of real or complex functions is orthonormal on a set `I` of indices with
-respect to a measure `μ` (`TauCeti.IsOrthonormalOn φ I μ`) when the functions `φ k`, `k ∈ I`, are
-measurable and orthonormal in `L²(μ)`. Nothing is asked of `φ k` for `k ∉ I`. The predicate speaks
-about functions rather than classes in `Lp`, so it can be used for kernels that are evaluated at
-points.
+A family $`\varphi : \iota \to E \to \mathbb{k}` of real or complex functions is orthonormal on a
+set $`I` of indices with respect to a measure $`\mu` ({forward}`TauCeti.IsOrthonormalOn` of φ, I and
+μ) when the functions $`\varphi k`, $`k \in I`, are measurable and orthonormal in $`L^2(\mu)`.
+Nothing is asked of $`\varphi k` for $`k \notin I`. The predicate speaks about functions rather than
+classes in {name (full := MeasureTheory.Lp)}`Lp`, so it can be used for kernels that are evaluated
+at points.
 
 ## Main definitions
 
-* `TauCeti.IsOrthonormalOn φ I μ`: the `φ k`, `k ∈ I`, are measurable and orthonormal in `L²(μ)`.
+* {forward}`TauCeti.IsOrthonormalOn` of φ, I and μ: the $`\varphi k`, $`k \in I`, are measurable and
+  orthonormal in $`L^2(\mu)`.
 
 ## Main results
 
-* `TauCeti.isOrthonormalOn_iff`: the defining properties.
-* `TauCeti.IsOrthonormalOn.mono`: orthonormality passes to smaller index sets.
-* `TauCeti.IsOrthonormalOn.integral_mul_star_self`: `∫ φ k * star (φ k) = 1` for `k ∈ I`.
+* {forward}`TauCeti.isOrthonormalOn_iff`: the defining properties.
+* {forward}`TauCeti.IsOrthonormalOn.mono`: orthonormality passes to smaller index sets.
+* {forward}`TauCeti.IsOrthonormalOn.integral_mul_star_self`:
+  $`\int \varphi(k) \cdot \operatorname{star}(\varphi(k)) = 1` for $`k \in I`.
 -/
 
 public section
@@ -35,8 +41,8 @@ namespace TauCeti
 
 variable {ι E 𝕜 : Type*} [DecidableEq ι] [RCLike 𝕜] [MeasurableSpace E]
 
-/-- The functions `φ k`, `k ∈ I`, are measurable and orthonormal in `L²(μ)`; nothing is asked of
-`φ k` for `k ∉ I`. -/
+/-- The functions $`\varphi k`, $`k \in I`, are measurable and orthonormal in $`L^2(\mu)`; nothing
+is asked of $`\varphi k` for $`k \notin I`. -/
 def IsOrthonormalOn (φ : ι → E → 𝕜) (I : Set ι) (μ : Measure E) : Prop :=
   (∀ k ∈ I, Measurable (φ k)) ∧ (∀ k ∈ I, MemLp (φ k) 2 μ) ∧
     ∀ i ∈ I, ∀ j ∈ I, ∫ x, conj (φ i x) * φ j x ∂μ = if i = j then 1 else 0
@@ -53,7 +59,8 @@ theorem IsOrthonormalOn.mono {φ : ι → E → 𝕜} {I J : Set ι} {μ : Measu
   ⟨fun k hk ↦ h.1 k (hJI hk), fun k hk ↦ h.2.1 k (hJI hk),
     fun i hi j hj ↦ h.2.2 i (hJI hi) j (hJI hj)⟩
 
-/-- The functions of an orthonormal family have unit norm, in the form `∫ φ k * star (φ k) = 1`. -/
+/-- The functions of an orthonormal family have unit norm, in the form
+$`\int \varphi(k) \cdot \operatorname{star}(\varphi(k)) = 1`. -/
 theorem IsOrthonormalOn.integral_mul_star_self {φ : ι → E → 𝕜} {I : Set ι} {μ : Measure E}
     (h : IsOrthonormalOn φ I μ) {k : ι} (hk : k ∈ I) : ∫ x, φ k x * star (φ k x) ∂μ = 1 := by
   simpa [mul_comm] using h.2.2 k hk k hk

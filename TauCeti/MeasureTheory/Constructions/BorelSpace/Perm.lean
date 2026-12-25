@@ -7,19 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import TauCeti.Topology.Algebra.Group.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel σ-algebra on permutation groups
 
-For every topological space `α`, the permutation type `Equiv.Perm α` carries the Borel σ-algebra
-of its pointwise topology `Equiv.Perm.instTopologicalSpace`, so it is a Borel space by definition.
-For a countable discrete `α`, in particular for `α = ℕ`, the topology is Polish
-(`Equiv.Perm.instPolishSpace`), so Mathlib's `standardBorel_of_polish` makes `Equiv.Perm α` a
-standard Borel space. Forward and inverse evaluations are measurable.
+For every topological space $`\alpha`, the permutation type {forward_lean}`Equiv.Perm α` carries the
+Borel σ-algebra of its pointwise topology {name}`Equiv.Perm.instTopologicalSpace`, so it is a Borel
+space by definition. For a countable discrete $`\alpha`, in particular for $`\alpha = \mathbb{N}`,
+the topology is Polish ({name}`Equiv.Perm.instPolishSpace`), so Mathlib's
+{name}`standardBorel_of_polish` makes {forward_lean}`Equiv.Perm α` a standard Borel space. Forward
+and inverse evaluations are measurable.
 
-This is the σ-algebra of the Borel `S∞`-spaces of descriptive set theory: a standard Borel space
-`X` with an action `[MulAction (Equiv.Perm ℕ) X]` that is jointly measurable,
-`[MeasurableSMul₂ (Equiv.Perm ℕ) X]`.
+This is the σ-algebra of the Borel $`S_\infty`-spaces of descriptive set theory: a standard Borel
+space $`X` with an action {forward_lean}`[MulAction (Equiv.Perm ℕ) X]` that is jointly measurable
+({name}`MeasurableSMul₂`, for {lean}`Equiv.Perm ℕ` acting on $`X`).
 -/
 
 public section

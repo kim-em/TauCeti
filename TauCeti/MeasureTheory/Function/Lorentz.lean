@@ -13,85 +13,102 @@ import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.AntitoneWeight
 import TauCeti.MeasureTheory.Integral.Lebesgue.BiUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentz gauges and Lorentz function classes
 
-For a measure `μ` on `α`, a function `f : α → ε`, and exponents `p, q ∈ [0, ∞]`, the **Lorentz
-gauge** `TauCeti.eLorentzNorm f p q μ` (`‖f‖_{p, q}`) is the `L^q(dt / t)` seminorm of
-`t ↦ t ^ (1 / p) f*(t)`, where `f*` is `μ.decreasingRearrangement (‖f ·‖ₑ)` and `dt / t` is
-`TauCeti.multHaar`. A function belongs to `TauCeti.MemLorentz f p q μ` when
-`eLorentzNorm f p q μ < ∞`.
+For a measure $`\mu` on $`\alpha`, a function $`f : \alpha \to \varepsilon`, and exponents
+$`p, q \in [0, \infty]`, the *Lorentz gauge* $`\operatorname{eLorentzNorm}(f, p, q, \mu)`
+($`\|f\|_{p, q}`) is the $`L^q(dt / t)` seminorm of $`t \mapsto t^{1/p} f^*(t)`, where $`f^*` is the
+decreasing rearrangement of $`\|f(\cdot)\|_e` with respect to $`\mu` and $`dt / t` is
+{name}`TauCeti.multHaar`. A function belongs to $`\operatorname{MemLorentz}(f, p, q, \mu)` when
+$`\operatorname{eLorentzNorm}(f, p, q, \mu) < \infty`.
 
-Following `MeasureTheory.eLpNorm`, `eLorentzNorm f p q μ` is `∞` when `f` is not `μ`-a.e. strongly
-measurable, and `0` when `f` is a.e. strongly measurable and `p = 0` or `q = 0`. On the diagonal
-`q = p`, equimeasurability gives `eLorentzNorm f p p μ = eLpNorm f p μ` unconditionally
-(`TauCeti.eLorentzNorm_self`). For `μ`-a.e. strongly measurable `f` at `q = ∞`, right continuity
-identifies `‖f‖_{p, ∞}` with `⨆ t > 0, t ^ (1 / p) f*(t)` when `p ≠ 0`
-(`TauCeti.eLorentzNorm_top_eq_iSup_Ioi`), and with `⨆ c, c * μ {‖f‖ > c} ^ (1 / p)` when
-`0 < p < ∞` (`TauCeti.eLorentzNorm_top_eq_iSup_mul_measure_rpow`). Monotonicity of `f*` and
-log-convexity give `‖f‖_{p, q₁} ≤ (q₀ / p) ^ (1 / q₀ - 1 / q₁) ‖f‖_{p, q₀}` for `0 < p < ∞` and
-`0 < q₀ ≤ q₁ ≤ ∞` (`TauCeti.eLorentzNorm_le_of_exponent_le`).
+Following {name}`MeasureTheory.eLpNorm`, $`\operatorname{eLorentzNorm}(f, p, q, \mu)` is $`\infty`
+when $`f` is not $`\mu`-a.e. strongly measurable, and $`0` when $`f` is a.e. strongly measurable and
+$`p = 0` or $`q = 0`. On the diagonal $`q = p`, equimeasurability gives
+$`\operatorname{eLorentzNorm}(f, p, p, \mu) = \operatorname{eLpNorm}(f, p, \mu)` unconditionally
+({forward}`TauCeti.eLorentzNorm_self`). For $`\mu`-a.e. strongly measurable $`f` at $`q = \infty`,
+right continuity identifies $`\|f\|_{p, \infty}` with $`\sup_{t > 0} t^{1/p} f^*(t)` when $`p \ne 0`
+({forward}`TauCeti.eLorentzNorm_top_eq_iSup_Ioi`), and with $`\sup_c c \cdot \mu\{\|f\| > c\}^{1/p}`
+when $`0 < p < \infty` ({forward}`TauCeti.eLorentzNorm_top_eq_iSup_mul_measure_rpow`). Monotonicity
+of $`f^*` and log-convexity give $`\|f\|_{p, q_1} \le (q_0 / p)^{1 / q_0 - 1 / q_1} \|f\|_{p, q_0}`
+for $`0 < p < \infty` and $`0 < q_0 \le q_1 \le \infty`
+({forward}`TauCeti.eLorentzNorm_le_of_exponent_le`).
 
-Shifted subadditivity gives the quasi-triangle inequality with constant `2 ^ (1 / p)` for
-`1 ≤ q ≤ ∞` (`TauCeti.eLorentzNorm_add_le`), while cyclic shifts on `Fin 3` show non-subadditivity
-at `q = ∞` (`TauCeti.exists_lt_eLorentzNorm_add_top`). At `q = 1` the gauge is the weighted integral
-`∫_{(0, ∞)} t ^ (1 / p - 1) f*(t) dt`
-(`TauCeti.eLorentzNorm_one_eq_lintegral_decreasingRearrangement`). For `1 ≤ p ≤ ∞` the weight is
-antitone, so Hardy's lemma turns the subadditivity of `∫₀ᵗ f*` into the triangle inequality with
-constant one (`TauCeti.eLorentzNorm_one_add_le`). On `(0, ∞)`, `t ↦ t ^ (-1 / p)` separates
-`L^p` from `L^{p, ∞}` (`TauCeti.eLorentzNorm_rpow_neg_inv_Ioi`, `TauCeti.eLpNorm_rpow_neg_inv_Ioi`),
-and so does `t ↦ t ^ (-1 / p) • x` for every nonzero vector `x` of a normed fibre, whose gauge is
-`‖x‖` (`TauCeti.memLorentz_rpow_neg_inv_smul_Ioi`, `TauCeti.not_memLp_rpow_neg_inv_smul_Ioi`).
+Shifted subadditivity gives the quasi-triangle inequality with constant $`2^{1 / p}` for
+$`1 \le q \le \infty` ({forward}`TauCeti.eLorentzNorm_add_le`), while cyclic shifts on {lean}`Fin 3`
+show non-subadditivity at $`q = \infty` ({forward}`TauCeti.exists_lt_eLorentzNorm_add_top`). At
+$`q = 1` the gauge is the weighted integral $`\int_{(0, \infty)} t^{1/p - 1} f^*(t) \, dt`
+({forward}`TauCeti.eLorentzNorm_one_eq_lintegral_decreasingRearrangement`). For
+$`1 \le p \le \infty` the weight is antitone, so Hardy's lemma turns the subadditivity of
+$`\int_0^t f^*` into the triangle inequality with constant one
+({forward}`TauCeti.eLorentzNorm_one_add_le`). On $`(0, \infty)`, $`t \mapsto t^{-1 / p}` separates
+$`L^p` from $`L^{p, \infty}` ({forward}`TauCeti.eLorentzNorm_rpow_neg_inv_Ioi`,
+{forward}`TauCeti.eLpNorm_rpow_neg_inv_Ioi`), and so does $`t \mapsto t^{-1 / p} \cdot x` for every
+nonzero vector $`x` of a normed fibre, whose gauge is $`\|x\|`
+({forward}`TauCeti.memLorentz_rpow_neg_inv_smul_Ioi`,
+{forward}`TauCeti.not_memLp_rpow_neg_inv_smul_Ioi`).
 
 ## Main declarations
 
-* `TauCeti.eLorentzNorm`, `TauCeti.eLorentzNorm_def`, `TauCeti.MemLorentz`: Lorentz gauge
-  `‖f‖_{p, q}` and membership class.
-* `TauCeti.eLorentzNorm_self`, `TauCeti.memLorentz_self`: `‖f‖_{p, p} = ‖f‖_p`.
-* `TauCeti.eLorentzNorm_decreasingRearrangement_eNorm`, `TauCeti.eLorentzNorm_eNorm_rpow`:
-  rearrangement invariance and power rescaling.
-* `TauCeti.eLorentzNorm_indicator_const`: explicit formula for `‖c 1_A‖_{p, q}`.
-* `TauCeti.eLorentzNorm_top_eq_iSup_Ioi`, `TauCeti.eLorentzNorm_top_eq_iSup_mul_measure_rpow`,
-  `TauCeti.measure_gt_le_eLorentzNorm_top_div_rpow`,
-  `TauCeti.measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top`: weak-`L^p` formulas and
-  Chebyshev's bound, also at a real height with a real exponent.
-* `TauCeti.rpow_mul_measure_le_eLorentzNorm_top_rpow`: Chebyshev's bound in the product form
-  `t ^ p μ {‖f‖ > t} ≤ ‖f‖_{p, ∞} ^ p`.
-* `TauCeti.eLorentzNorm_top_rpow_le_of_rpow_mul_measure_le`: conversely, a bound on
-  `t ^ p μ {‖f‖ > t}` uniform in the height `t > 0` bounds `‖f‖_{p, ∞} ^ p`.
-* `TauCeti.eLpNorm_le_mul_eLorentzNorm_top_of_bands`: conversely to `L^p ⊆ L^{p, ∞}`, for
-  `0 < p < ∞` an a.e. strongly measurable function whose norm is a.e. nearly constant on each of
-  `n` sets and a.e. vanishes off them has `‖f‖_p ≤ n ^ (1 / p) r ‖f‖_{p, ∞}`, where `r` bounds
-  the ratio of its values on each set.
-* `TauCeti.eLorentzNorm_le_of_exponent_le`, `TauCeti.MemLorentz.mono_exponent`: secondary-exponent
-  embeddings `L^{p, q₀} ⊆ L^{p, q₁}`.
-* `MeasureTheory.MemLp.memLorentz_top`, `TauCeti.eLorentzNorm_top_le_eLpNorm`: the embedding
-  `Lᵖ ⊆ L^{p, ∞}`, with norm at most `1` (the norm bound at every exponent `p`).
-* `TauCeti.rpow_mul_decreasingRearrangement_le_eLpNorm`,
-  `MeasureTheory.MemLp.decreasingRearrangement_lt_top`,
-  `MeasureTheory.MemLp.tendsto_decreasingRearrangement_atTop_nhds_zero`: size of the decreasing
-  rearrangement of an `Lᵖ` function.
-* `TauCeti.tsum_rpow_mul_decreasingRearrangement_sq_le`: the dyadic form of `L^q ⊆ L^{q, 2}` for
-  `q ≤ 2`, square summability of the normalized levels `2^{k/q} f*(2ᵏ)`.
-* `TauCeti.eLorentzNorm_add_le`, `TauCeti.eLorentzNorm_add_le'`, `TauCeti.MemLorentz.add`:
-  quasi-triangle inequalities and closure under addition.
-* `TauCeti.eLorentzNorm_one_eq_lintegral_decreasingRearrangement`: `‖f‖_{p, 1}` as a weighted
-  integral of `f*`.
-* `TauCeti.eLorentzNorm_one_add_le`, `TauCeti.eLorentzNorm_one_sub_le`: the triangle inequality
-  for `‖·‖_{p, 1}`, `1 ≤ p ≤ ∞`, with constant one.
-* `TauCeti.eLorentzNorm_rpow_neg_inv_Ioi`, `TauCeti.eLpNorm_rpow_neg_inv_Ioi`,
-  `TauCeti.exists_lt_eLorentzNorm_add_top`: concrete separation and non-subadditivity witnesses.
-* `TauCeti.eLorentzNorm_rpow_neg_inv_smul_Ioi`, `TauCeti.memLorentz_rpow_neg_inv_smul_Ioi`,
-  `TauCeti.eLpNorm_rpow_neg_inv_smul_Ioi`, `TauCeti.not_memLp_rpow_neg_inv_smul_Ioi`: the
-  vector-valued separation witness `t ↦ t ^ (-1 / p) • x`.
+* {forward}`TauCeti.eLorentzNorm`, {forward}`TauCeti.eLorentzNorm_def`,
+  {forward}`TauCeti.MemLorentz`: Lorentz gauge $`\|f\|_{p, q}` and membership class.
+* {forward}`TauCeti.eLorentzNorm_self`, {forward}`TauCeti.memLorentz_self`:
+  $`\|f\|_{p, p} = \|f\|_p`.
+* {forward}`TauCeti.eLorentzNorm_decreasingRearrangement_eNorm`,
+  {forward}`TauCeti.eLorentzNorm_eNorm_rpow`: rearrangement invariance and power rescaling.
+* {forward}`TauCeti.eLorentzNorm_indicator_const`: explicit formula for $`\|c 1_A\|_{p, q}`.
+* {forward}`TauCeti.eLorentzNorm_top_eq_iSup_Ioi`,
+  {forward}`TauCeti.eLorentzNorm_top_eq_iSup_mul_measure_rpow`,
+  {forward}`TauCeti.measure_gt_le_eLorentzNorm_top_div_rpow`,
+  {forward}`TauCeti.measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top`: weak-$`L^p` formulas
+  and Chebyshev's bound, also at a real height with a real exponent.
+* {forward}`TauCeti.rpow_mul_measure_le_eLorentzNorm_top_rpow`: Chebyshev's bound in the product
+  form $`t^p \mu\{\|f\| > t\} \le \|f\|_{p, \infty}^p`.
+* {forward}`TauCeti.eLorentzNorm_top_rpow_le_of_rpow_mul_measure_le`: conversely, a bound on
+  $`t^p \mu\{\|f\| > t\}` uniform in the height $`t > 0` bounds $`\|f\|_{p, \infty}^p`.
+* {forward}`TauCeti.eLpNorm_le_mul_eLorentzNorm_top_of_bands`: conversely to
+  $`L^p \subseteq L^{p, \infty}`, for $`0 < p < \infty` an a.e. strongly measurable function whose
+  norm is a.e. nearly constant on each of $`n` sets and a.e. vanishes off them has
+  $`\|f\|_p \le n^{1 / p} r \|f\|_{p, \infty}`, where $`r` bounds the ratio of its values on each
+  set.
+* {forward}`TauCeti.eLorentzNorm_le_of_exponent_le`, {forward}`TauCeti.MemLorentz.mono_exponent`:
+  secondary-exponent embeddings $`L^{p, q_0} \subseteq L^{p, q_1}`.
+* {forward}`MeasureTheory.MemLp.memLorentz_top`, {forward}`TauCeti.eLorentzNorm_top_le_eLpNorm`: the
+  embedding $`L^p \subseteq L^{p, \infty}`, with norm at most $`1` (the norm bound at every exponent
+  $`p`).
+* {forward}`TauCeti.rpow_mul_decreasingRearrangement_le_eLpNorm`,
+  {forward}`MeasureTheory.MemLp.decreasingRearrangement_lt_top`,
+  {forward}`MeasureTheory.MemLp.tendsto_decreasingRearrangement_atTop_nhds_zero`: size of the
+  decreasing rearrangement of an $`L^p` function.
+* {forward}`TauCeti.tsum_rpow_mul_decreasingRearrangement_sq_le`: the dyadic form of
+  $`L^q \subseteq L^{q, 2}` for $`q \le 2`, square summability of the normalized levels
+  $`2^{k/q} f^*(2^k)`.
+* {forward}`TauCeti.eLorentzNorm_add_le`, {forward}`TauCeti.eLorentzNorm_add_le'`,
+  {forward}`TauCeti.MemLorentz.add`: quasi-triangle inequalities and closure under addition.
+* {forward}`TauCeti.eLorentzNorm_one_eq_lintegral_decreasingRearrangement`: $`\|f\|_{p, 1}` as a
+  weighted integral of $`f^*`.
+* {forward}`TauCeti.eLorentzNorm_one_add_le`, {forward}`TauCeti.eLorentzNorm_one_sub_le`: the
+  triangle inequality for $`\|\cdot\|_{p, 1}`, $`1 \le p \le \infty`, with constant one.
+* {forward}`TauCeti.eLorentzNorm_rpow_neg_inv_Ioi`, {forward}`TauCeti.eLpNorm_rpow_neg_inv_Ioi`,
+  {forward}`TauCeti.exists_lt_eLorentzNorm_add_top`: concrete separation and non-subadditivity
+  witnesses.
+* {forward}`TauCeti.eLorentzNorm_rpow_neg_inv_smul_Ioi`,
+  {forward}`TauCeti.memLorentz_rpow_neg_inv_smul_Ioi`,
+  {forward}`TauCeti.eLpNorm_rpow_neg_inv_smul_Ioi`,
+  {forward}`TauCeti.not_memLp_rpow_neg_inv_smul_Ioi`: the vector-valued separation witness
+  $`t \mapsto t^{-1 / p} \cdot x`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §1.3.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., GTM 249, Springer, 2014, §1.4.
-* R. A. Hunt, *On L(p, q) spaces*, Enseign. Math. (2) **12** (1966), 249–276.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., GTM 249, Springer, 2014, §1.4.
+* R. A. Hunt, _On L(p, q) spaces_, Enseign. Math. (2) *12* (1966), 249–276.
 -/
 
 public section
@@ -106,11 +123,13 @@ section Defs
 variable {α ε : Type*} {mα : MeasurableSpace α} [TopologicalSpace ε] [ENorm ε]
   {μ : Measure α} {f g : α → ε} {p q : ℝ≥0∞}
 
-/-- The **Lorentz gauge** `‖f‖_{p, q}` of `f : α → ε` with respect to `μ`, valued in `ℝ≥0∞`:
-for `p ≠ 0` and an almost everywhere strongly measurable `f`, the `L^q(dt / t)` seminorm of
-`t ↦ t ^ (1 / p) f*(t)`, where `f*` is the decreasing rearrangement of `‖f ·‖ₑ` and `dt / t` is
-`TauCeti.multHaar`. It equals `0` when `p = 0` and `f` is a.e. strongly measurable, and `∞` when
-`f` is not a.e. strongly measurable. -/
+/-- The *Lorentz gauge* $`\|f\|_{p, q}` of $`f : \alpha \to \varepsilon` with respect to {lean}`μ`,
+valued in $`\mathbb{R}\ge0\infty`: for $`p \ne 0` and an almost everywhere strongly measurable
+{lean}`f`, the $`L^q(dt / t)` seminorm of $`t \mapsto t^{1/p} f^*(t)`, where $`f^*` is the
+decreasing rearrangement of {lean}`fun x => ‖f x‖ₑ` and $`dt / t` is {name}`TauCeti.multHaar`. It
+equals $`0` when $`p = 0` and {lean}`f` is a.e. strongly measurable, and $`\infty` when {lean}`f` is
+not a.e. strongly measurable.
+-/
 noncomputable def eLorentzNorm (f : α → ε) (p q : ℝ≥0∞)
     (μ : Measure α := by volume_tac) : ℝ≥0∞ :=
   open scoped Classical in
@@ -120,7 +139,7 @@ noncomputable def eLorentzNorm (f : α → ε) (p q : ℝ≥0∞)
       ENNReal.ofReal (t ^ (p⁻¹).toReal) * μ.decreasingRearrangement (‖f ·‖ₑ) t) q multHaar
   else ∞
 
-/-- The defining case split of `TauCeti.eLorentzNorm`. -/
+/-- The defining case split of {name}`TauCeti.eLorentzNorm`. -/
 theorem eLorentzNorm_def (f : α → ε) (p q : ℝ≥0∞) (μ : Measure α) :
     eLorentzNorm f p q μ = open scoped Classical in
       if AEStronglyMeasurable f μ then
@@ -129,9 +148,10 @@ theorem eLorentzNorm_def (f : α → ε) (p q : ℝ≥0∞) (μ : Measure α) :
           ENNReal.ofReal (t ^ (p⁻¹).toReal) * μ.decreasingRearrangement (‖f ·‖ₑ) t) q multHaar
       else ∞ := (rfl)
 
-/-- Membership in the **Lorentz class** `L^{p, q}(μ)`: `eLorentzNorm f p q μ < ∞`. Because
-`eLorentzNorm` assigns `∞` to functions that are not a.e. strongly measurable, `MemLorentz f p q μ`
-implies `AEStronglyMeasurable f μ` (`TauCeti.MemLorentz.aestronglyMeasurable`). -/
+/-- Membership in the *Lorentz class* $`L^{p, q}(\mu)`: {lean}`eLorentzNorm f p q μ < ∞`. Because
+{name}`eLorentzNorm` assigns $`\infty` to functions that are not a.e. strongly measurable,
+{lean}`MemLorentz f p q μ` implies {lean}`AEStronglyMeasurable f μ`
+({forward}`TauCeti.MemLorentz.aestronglyMeasurable`). -/
 def MemLorentz (f : α → ε) (p q : ℝ≥0∞) (μ : Measure α := by volume_tac) : Prop :=
   eLorentzNorm f p q μ < ∞
 
@@ -251,7 +271,9 @@ theorem MemLorentz.of_le_eNorm {ε' : Type*} [TopologicalSpace ε'] [ENorm ε'] 
     MemLorentz f p q μ :=
   (eLorentzNorm_mono_eNorm_ae hf h).trans_lt hg
 
-/-- Taking the decreasing rearrangement of `‖f ·‖ₑ` onto `(0, ∞)` preserves the Lorentz gauge. -/
+/-- Taking the decreasing rearrangement of {lean}`fun x => ‖f x‖ₑ` onto $`(0, \infty)` preserves the
+Lorentz gauge.
+-/
 theorem eLorentzNorm_decreasingRearrangement_eNorm (hf : AEStronglyMeasurable f μ) :
     eLorentzNorm (μ.decreasingRearrangement (‖f ·‖ₑ)) p q (volume.restrict (Ioi 0)) =
       eLorentzNorm f p q μ := by
@@ -260,8 +282,8 @@ theorem eLorentzNorm_decreasingRearrangement_eNorm (hf : AEStronglyMeasurable f 
   simp only [eLorentzNorm_def, hm, hf, ↓reduceIte, eNorm_eq_self,
     μ.decreasingRearrangement_decreasingRearrangement]
 
-/-- **Diagonal identity:** at `q = p`, the Lorentz gauge agrees with the `L^p` seminorm for every
-function, exponent `p ∈ [0, ∞]`, and measure `μ`. -/
+/-- *Diagonal identity:* at $`q = p`, the Lorentz gauge agrees with the $`L^p` seminorm for every
+function, exponent $`p \in [0, \infty]`, and measure {lean}`μ`. -/
 @[simp]
 theorem eLorentzNorm_self {ε' : Type*} [TopologicalSpace ε'] [ContinuousENorm ε'] (f : α → ε')
     (p : ℝ≥0∞) (μ : Measure α) :
@@ -275,15 +297,15 @@ theorem eLorentzNorm_self {ε' : Type*} [TopologicalSpace ε'] [ContinuousENorm 
   rw [← eLpNorm_volume_Ioi_eq_eLpNorm_multHaar (μ.decreasingRearrangement (‖f ·‖ₑ)),
     Measure.eLpNorm_decreasingRearrangement μ hf.eNorm, eLpNorm_eNorm _ hf]
 
-/-- On the diagonal `q = p`, membership in `L^{p, p}(μ)` coincides with `MemLp f p μ`, for a
-nonzero exponent. -/
+/-- On the diagonal $`q = p`, membership in $`L^{p, p}(\mu)` coincides with {lean}`MemLp f p μ`, for
+a nonzero exponent. -/
 @[simp]
 theorem memLorentz_self {ε' : Type*} [TopologicalSpace ε'] [ContinuousENorm ε'] {f : α → ε'}
     (hp : p ≠ 0) : MemLorentz f p p μ ↔ MemLp f p μ := by
   rw [MemLorentz, memLp_iff_eLpNorm_of_ne_zero hp, eLorentzNorm_self]
 
 /-- Positive powers of the extended norm rescale both Lorentz exponents:
-`‖‖f ·‖ₑ ^ r‖_{p, q} = ‖f‖_{p r, q r} ^ r`. -/
+$`\| \|f(\cdot)\|_e^r \|_{p, q} = \|f\|_{p r, q r}^r`. -/
 theorem eLorentzNorm_eNorm_rpow {ε' : Type*} [TopologicalSpace ε'] [ContinuousENorm ε']
     (f : α → ε') (hf : AEStronglyMeasurable f μ) {r : ℝ} (hr : 0 < r) :
     eLorentzNorm (‖f ·‖ₑ ^ r) p q μ =
@@ -308,9 +330,9 @@ theorem eLorentzNorm_eNorm_rpow {ε' : Type*} [TopologicalSpace ε'] [Continuous
   exact (eLpNorm_congr_ae hae).trans <|
     eLpNorm_eNorm_rpow g (μ.measurable_rpow_mul_decreasingRearrangement _ _).aestronglyMeasurable hr
 
-/-- At secondary exponent `1` the Lorentz gauge is a weighted integral of the decreasing
-rearrangement: `‖f‖_{p, 1} = ∫_{(0, ∞)} t ^ (1 / p - 1) f*(t) dt` for `p ≠ 0` and `μ`-a.e.
-strongly measurable `f`. -/
+/-- At secondary exponent $`1` the Lorentz gauge is a weighted integral of the decreasing
+rearrangement: $`\|f\|_{p, 1} = \int_{(0, \infty)} t^{1/p - 1} f^*(t) \, dt` for $`p \ne 0` and
+{lean}`μ`-a.e. strongly measurable {lean}`f`. -/
 theorem eLorentzNorm_one_eq_lintegral_decreasingRearrangement (hf : AEStronglyMeasurable f μ)
     (hp : p ≠ 0) :
     eLorentzNorm f p 1 μ = ∫⁻ t in Ioi 0,
@@ -322,10 +344,10 @@ theorem eLorentzNorm_one_eq_lintegral_decreasingRearrangement (hf : AEStronglyMe
   rw [Pi.mul_apply, eNorm_eq_self, ← mul_assoc, ← ENNReal.ofReal_mul (inv_nonneg.2 ht.le),
     Real.rpow_sub_one ht.ne', div_eq_inv_mul]
 
-/-! ### Weak `L^p` (`q = ∞`) and Chebyshev's inequality -/
+/-! ### Weak $`L^p` ($`q = \infty`) and Chebyshev's inequality -/
 
-/-- For `p ≠ 0` and an a.e. strongly measurable `f`, `‖f‖_{p, ∞}` is the pointwise supremum of
-`t ^ (1 / p) f*(t)` over `t > 0`. -/
+/-- For $`p \ne 0` and an a.e. strongly measurable {lean}`f`, $`\|f\|_{p, \infty}` is the pointwise
+supremum of $`t^{1/p} f^*(t)` over $`t > 0`. -/
 theorem eLorentzNorm_top_eq_iSup_Ioi (hf : AEStronglyMeasurable f μ) (hp : p ≠ 0) :
     eLorentzNorm f p ∞ μ =
       ⨆ t > 0, ENNReal.ofReal (t ^ (p⁻¹).toReal) * μ.decreasingRearrangement (‖f ·‖ₑ) t := by
@@ -335,8 +357,8 @@ theorem eLorentzNorm_top_eq_iSup_Ioi (hf : AEStronglyMeasurable f μ) (hp : p �
   exact essSup_multHaar_eq_iSup_Ioi fun t ht ↦
     μ.continuousWithinAt_rpow_mul_decreasingRearrangement _ _ ht
 
-/-- **Distribution-function formula for weak `L^p`.** For `0 < p < ∞` and an a.e. strongly
-measurable `f`, `‖f‖_{p, ∞} = ⨆ c, c * μ {‖f‖ > c} ^ (1 / p)`. -/
+/-- *Distribution-function formula for weak $`L^p`.* For $`0 < p < \infty` and an a.e. strongly
+measurable {lean}`f`, $`\|f\|_{p, \infty} = \sup_c c \cdot \mu\{\|f\| > c\}^{1/p}`. -/
 theorem eLorentzNorm_top_eq_iSup_mul_measure_rpow (hf : AEStronglyMeasurable f μ)
     (hp0 : p ≠ 0) (hptop : p ≠ ∞) :
     eLorentzNorm f p ∞ μ = ⨆ c : ℝ≥0∞, c * μ {y | c < ‖f y‖ₑ} ^ (p⁻¹).toReal := by
@@ -370,8 +392,9 @@ theorem eLorentzNorm_top_eq_iSup_mul_measure_rpow (hf : AEStronglyMeasurable f �
     refine iSup₂_le fun t ht0 ↦ iSup_le fun htM ↦ le_iSup₂_of_le t ht0 ?_
     exact mul_comm c _ ▸ mul_le_mul_right (μ.lt_decreasingRearrangement_iff.2 htM).le _
 
-/-- **Chebyshev's inequality for weak `L^p`.** For `0 < p < ∞` and finite `c > 0`,
-`μ {‖f‖ > c} ≤ (‖f‖_{p, ∞} / c) ^ p`. No measurability hypothesis on `f` is needed. -/
+/-- *Chebyshev's inequality for weak $`L^p`.* For $`0 < p < \infty` and finite $`c > 0`,
+$`\mu\{\|f\| > c\} \le (\|f\|_{p, \infty} / c)^p`. No measurability hypothesis on {lean}`f` is
+needed. -/
 theorem measure_gt_le_eLorentzNorm_top_div_rpow (hp0 : p ≠ 0) (hptop : p ≠ ∞)
     {c : ℝ≥0∞} (hc0 : c ≠ 0) (hctop : c ≠ ∞) :
     μ {y | c < ‖f y‖ₑ} ≤ (eLorentzNorm f p ∞ μ / c) ^ p.toReal := by
@@ -387,8 +410,9 @@ theorem measure_gt_le_eLorentzNorm_top_div_rpow (hp0 : p ≠ 0) (hptop : p ≠ �
   exact (ENNReal.rpow_le_rpow hdiv hp.le).trans' <| by
     rw [← ENNReal.rpow_mul, ENNReal.toReal_inv, inv_mul_cancel₀ hp.ne', ENNReal.rpow_one]
 
-/-- **Chebyshev's inequality for weak `L^r` at a real height.** For real `r > 0` and `t > 0`,
-`μ {‖f‖ > t} ≤ t ^ (-r) ‖f‖_{r, ∞} ^ r`. No measurability hypothesis on `f` is needed. -/
+/-- *Chebyshev's inequality for weak $`L^r` at a real height.* For real $`r > 0` and $`t > 0`,
+$`\mu\{\|f\| > t\} \le t^{-r} \|f\|_{r, \infty}^r`. No measurability hypothesis on {lean}`f` is
+needed. -/
 theorem measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top {r : ℝ} (hr : 0 < r) {t : ℝ}
     (ht : 0 < t) :
     μ {y | ENNReal.ofReal t < ‖f y‖ₑ} ≤
@@ -406,9 +430,11 @@ theorem measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top {r : ℝ} (hr :
         rw [div_eq_mul_inv, ENNReal.mul_rpow_of_nonneg _ _ hr.le, mul_comm]
     _ = ENNReal.ofReal (t ^ (-r)) * eLorentzNorm f (ENNReal.ofReal r) ∞ μ ^ r := by rw [hinv]
 
-/-- **Chebyshev's inequality for weak `L^r`, in product form.** For real `r > 0` and every real
-height `t`, `t ^ r μ {‖f‖ > t} ≤ ‖f‖_{r, ∞} ^ r`. No measurability hypothesis on `f` is needed.
-This is the converse of `TauCeti.eLorentzNorm_top_rpow_le_of_rpow_mul_measure_le`. -/
+/-- *Chebyshev's inequality for weak $`L^r`, in product form.* For real $`r > 0` and every real
+height {lean}`t`, $`t^r \mu\{\|f\| > t\} \le \|f\|_{r, \infty}^r`. No measurability hypothesis on
+{lean}`f` is needed. This is the converse of
+{forward}`TauCeti.eLorentzNorm_top_rpow_le_of_rpow_mul_measure_le`.
+-/
 theorem rpow_mul_measure_le_eLorentzNorm_top_rpow {r : ℝ} (hr : 0 < r) (t : ℝ) :
     ENNReal.ofReal t ^ r * μ {y | ENNReal.ofReal t < ‖f y‖ₑ} ≤
       eLorentzNorm f (ENNReal.ofReal r) ∞ μ ^ r := by
@@ -424,10 +450,10 @@ theorem rpow_mul_measure_le_eLorentzNorm_top_rpow {r : ℝ} (hr : 0 < r) (t : �
         mul_le_mul_right (measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top hr ht) _
     _ = eLorentzNorm f (ENNReal.ofReal r) ∞ μ ^ r := by rw [← mul_assoc, hcancel, one_mul]
 
-/-- **Weak `L^r` from the distribution function.** For real `r > 0` and an a.e. strongly
-measurable `f`, if `t ^ r μ {‖f‖ > t} ≤ K` at every height `t > 0`, then `‖f‖_{r, ∞} ^ r ≤ K`.
-This is the converse of Chebyshev's inequality
-`TauCeti.measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top`. -/
+/-- *Weak $`L^r` from the distribution function.* For real $`r > 0` and an a.e. strongly measurable
+{lean}`f`, if $`t^r \mu\{\|f\| > t\} \le K` at every height $`t > 0`, then
+$`\|f\|_{r, \infty}^r \le K`. This is the converse of Chebyshev's inequality
+{name}`TauCeti.measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top`. -/
 theorem eLorentzNorm_top_rpow_le_of_rpow_mul_measure_le {r : ℝ} (hr : 0 < r) {K : ℝ≥0∞}
     (hf : AEStronglyMeasurable f μ)
     (h : ∀ t : ℝ, 0 < t → ENNReal.ofReal t ^ r * μ {y | ENNReal.ofReal t < ‖f y‖ₑ} ≤ K) :
@@ -450,10 +476,11 @@ theorem eLorentzNorm_top_rpow_le_of_rpow_mul_measure_le {r : ℝ} (hr : 0 < r) {
       inv_mul_cancel₀ hr.ne', ENNReal.rpow_one]
     exact h t ht
 
-/-! ### Scalar multiplication in `ℝ≥0∞`, indicators, and secondary-exponent embeddings -/
+/-! ### Scalar multiplication in $`\mathbb{R}\ge0\infty`, indicators, and secondary-exponent
+embeddings -/
 
-/-- Multiplication by a constant in `ℝ≥0∞` commutes with the Lorentz gauge of an a.e. measurable
-function. -/
+/-- Multiplication by a constant in $`\mathbb{R}\ge0\infty` commutes with the Lorentz gauge of an
+a.e. measurable function. -/
 theorem eLorentzNorm_const_mul_ennreal {h : α → ℝ≥0∞} (c : ℝ≥0∞)
     (hh : AEStronglyMeasurable h μ) :
     eLorentzNorm (fun x ↦ c * h x) p q μ = c * eLorentzNorm h p q μ := by
@@ -516,8 +543,8 @@ private theorem eLorentzNorm_indicator_one {A : Set α} (hA : NullMeasurableSet 
       ENNReal.ofReal_rpow_of_pos (div_pos hrp hrq), ← ENNReal.rpow_mul, mul_assoc,
       mul_inv_cancel₀ hrq.ne', mul_one]
 
-/-- Pointwise control of the rearrangement by any Lorentz gauge: for `0 < p < ∞`, `q₀ ≠ 0`, and
-`t > 0`, `t ^ (1 / p) f*(t) ≤ (q₀ / p) ^ (1 / q₀) ‖f‖_{p, q₀}`. -/
+/-- Pointwise control of the rearrangement by any Lorentz gauge: for $`0 < p < \infty`,
+$`q_0 \ne 0`, and $`t > 0`, $`t^{1/p} f^*(t) \le (q_0 / p)^{1/q_0} \|f\|_{p, q_0}`. -/
 theorem rpow_mul_decreasingRearrangement_le_eLorentzNorm (hf : AEStronglyMeasurable f μ)
     (hp0 : p ≠ 0) (hptop : p ≠ ∞) {q₀ : ℝ≥0∞} (hq₀ : q₀ ≠ 0) {t : ℝ} (ht : 0 < t) :
     ENNReal.ofReal (t ^ (p⁻¹).toReal) * μ.decreasingRearrangement (‖f ·‖ₑ) t ≤
@@ -552,8 +579,8 @@ theorem rpow_mul_decreasingRearrangement_le_eLorentzNorm (hf : AEStronglyMeasura
   exact (mul_le_mul_right hstep _).trans' <| by
     rw [mul_left_comm c, ← mul_assoc, hinv, one_mul, mul_comm]
 
-/-- Weak-`L^p` embedding `‖f‖_{p, ∞} ≤ (q₀ / p) ^ (1 / q₀) ‖f‖_{p, q₀}` for `0 < p < ∞` and
-`q₀ ≠ 0`. -/
+/-- Weak-$`L^p` embedding $`\|f\|_{p, \infty} \le (q_0 / p)^{1 / q_0} \|f\|_{p, q_0}` for
+$`0 < p < \infty` and $`q_0 \ne 0`. -/
 theorem eLorentzNorm_top_le_eLorentzNorm (hp0 : p ≠ 0) (hptop : p ≠ ∞) {q₀ : ℝ≥0∞}
     (hq₀ : q₀ ≠ 0) :
     eLorentzNorm f p ∞ μ ≤
@@ -567,9 +594,10 @@ theorem eLorentzNorm_top_le_eLorentzNorm (hp0 : p ≠ 0) (hptop : p ≠ ∞) {q�
       simp [eLorentzNorm_of_not_aestronglyMeasurable hf,
         ENNReal.mul_top (ENNReal.ofReal_pos.2 (Real.rpow_pos_of_pos hpos _)).ne']
 
-/-- **Secondary-exponent embedding** for Lorentz gauges: for `0 < p < ∞` and `0 < q₀ ≤ q₁ ≤ ∞`,
-`‖f‖_{p, q₁} ≤ (q₀ / p) ^ (1 / q₀ - 1 / q₁) ‖f‖_{p, q₀}`. The constant `(q₀ / p) ^ (1 / q₀)` at
-`q₁ = ∞` is attained by every indicator function of finite positive measure. -/
+/-- *Secondary-exponent embedding* for Lorentz gauges: for $`0 < p < \infty` and
+$`0 < q_0 \le q_1 \le \infty`, $`\|f\|_{p, q_1} \le (q_0 / p)^{1 / q_0 - 1 / q_1} \|f\|_{p, q_0}`.
+The constant $`(q_0 / p)^{1 / q_0}` at $`q_1 = \infty` is attained by every indicator function of
+finite positive measure. -/
 theorem eLorentzNorm_le_of_exponent_le (hp0 : p ≠ 0) (hptop : p ≠ ∞) {q₀ q₁ : ℝ≥0∞}
     (hq₀ : q₀ ≠ 0) (hq : q₀ ≤ q₁) :
     eLorentzNorm f p q₁ μ ≤
@@ -615,16 +643,17 @@ theorem eLorentzNorm_le_of_exponent_le (hp0 : p ≠ 0) (hptop : p ≠ ∞) {q₀
         simp only [θ]
         field_simp
 
-/-- **Secondary-exponent embedding** for Lorentz classes: for `0 < p < ∞` (`p ≠ 0`, `p ≠ ∞`) and
-`0 < q₀ ≤ q₁ ≤ ∞` (`q₀ ≠ 0`, `q₀ ≤ q₁`), `L^{p, q₀}(μ)` embeds into `L^{p, q₁}(μ)`. -/
+/-- *Secondary-exponent embedding* for Lorentz classes: for $`0 < p < \infty` ($`p \ne 0`,
+$`p \ne \infty`) and $`0 < q_0 \le q_1 \le \infty` ($`q_0 \ne 0`, $`q_0 \le q_1`),
+$`L^{p, q_0}(\mu)` embeds into $`L^{p, q_1}(\mu)`. -/
 theorem MemLorentz.mono_exponent (hp0 : p ≠ 0) (hptop : p ≠ ∞) {q₀ q₁ : ℝ≥0∞}
     (hq₀ : q₀ ≠ 0) (hq : q₀ ≤ q₁) (hf : MemLorentz f p q₀ μ) :
     MemLorentz f p q₁ μ :=
   (eLorentzNorm_le_of_exponent_le hp0 hptop hq₀ hq).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
 
-/-- **`Lᵖ` embeds into weak `Lᵖ`.** For `0 < p < ∞` (`p ≠ 0`, `p ≠ ∞`), a function in `Lᵖ(μ)`
-lies in `L^{p, ∞}(μ)`. -/
+/-- *$`L^p` embeds into weak $`L^p`.* For $`0 < p < \infty` ($`p \ne 0`, $`p \ne \infty`), a
+function in $`L^p(\mu)` lies in $`L^{p, \infty}(\mu)`. -/
 theorem _root_.MeasureTheory.MemLp.memLorentz_top {ε' : Type*} [TopologicalSpace ε']
     [ContinuousENorm ε'] {f : α → ε'} (hf : MemLp f p μ) (hp0 : p ≠ 0) (hptop : p ≠ ∞) :
     MemLorentz f p ∞ μ :=
@@ -632,25 +661,27 @@ theorem _root_.MeasureTheory.MemLp.memLorentz_top {ε' : Type*} [TopologicalSpac
 
 end Defs
 
-/-! ### Size of the decreasing rearrangement of an `Lᵖ` function -/
+/-! ### Size of the decreasing rearrangement of an $`L^p` function -/
 
 section Lp
 
 variable {α ε : Type*} {mα : MeasurableSpace α} [TopologicalSpace ε] [ContinuousENorm ε]
   {μ : Measure α} {f : α → ε} {p : ℝ≥0∞}
 
-/-- **Chebyshev's inequality for the decreasing rearrangement**: for `0 < p < ∞` and `t > 0`,
-`t ^ (1 / p) f*(t) ≤ ‖f‖_p`. This is `TauCeti.rpow_mul_decreasingRearrangement_le_eLorentzNorm` at
-the secondary exponent `p`, where the Lorentz gauge is the `Lᵖ` norm. -/
+/-- *Chebyshev's inequality for the decreasing rearrangement*: for $`0 < p < \infty` and $`t > 0`,
+$`t^{1/p} f^*(t) \le \|f\|_p`. This is
+{name}`TauCeti.rpow_mul_decreasingRearrangement_le_eLorentzNorm` at the secondary exponent
+{lean}`p`, where the Lorentz gauge is the $`L^p` norm. -/
 theorem rpow_mul_decreasingRearrangement_le_eLpNorm (hf : AEStronglyMeasurable f μ) (hp0 : p ≠ 0)
     (hptop : p ≠ ∞) {t : ℝ} (ht : 0 < t) :
     ENNReal.ofReal (t ^ (p⁻¹).toReal) * μ.decreasingRearrangement (‖f ·‖ₑ) t ≤ eLpNorm f p μ := by
   have h := rpow_mul_decreasingRearrangement_le_eLorentzNorm hf hp0 hptop hp0 ht
   simpa [(ENNReal.toReal_pos hp0 hptop).ne'] using h
 
-/-- **Weak `Lᵖ` embedding**: `‖f‖_{p, ∞} ≤ ‖f‖_p` for every exponent `p`. At `p = 0` and at
-`p = ∞` the two sides agree: both are `∞` when `f` is not a.e. strongly measurable, and otherwise
-both are `0` at `p = 0` and the essential supremum at `p = ∞`. -/
+/-- *Weak $`L^p` embedding*: $`\|f\|_{p, \infty} \le \|f\|_p` for every exponent {lean}`p`. At
+$`p = 0` and at $`p = \infty` the two sides agree: both are $`\infty` when {lean}`f` is not a.e.
+strongly measurable, and otherwise both are $`0` at $`p = 0` and the essential supremum at
+$`p = \infty`. -/
 theorem eLorentzNorm_top_le_eLpNorm : eLorentzNorm f p ∞ μ ≤ eLpNorm f p μ := by
   by_cases hf : AEStronglyMeasurable f μ; swap
   · rw [eLorentzNorm_of_not_aestronglyMeasurable hf, eLpNorm_of_not_aestronglyMeasurable hf]
@@ -662,8 +693,8 @@ theorem eLorentzNorm_top_le_eLpNorm : eLorentzNorm f p ∞ μ ≤ eLpNorm f p μ
   have h := eLorentzNorm_top_le_eLorentzNorm (f := f) (μ := μ) hp0 hptop hp0
   simpa [(ENNReal.toReal_pos hp0 hptop).ne'] using h
 
-/-- The decreasing rearrangement of a function in `Lᵖ`, `p ≠ 0`, is finite at positive
-arguments. For `p = ∞` it is bounded by the essential supremum of `‖f‖ₑ`. -/
+/-- The decreasing rearrangement of a function in $`L^p`, $`p \ne 0`, is finite at positive
+arguments. For $`p = \infty` it is bounded by the essential supremum of $`\|f\|_e`. -/
 theorem _root_.MeasureTheory.MemLp.decreasingRearrangement_lt_top (hf : MemLp f p μ)
     (hp0 : p ≠ 0) {t : ℝ} (ht : 0 < t) :
     μ.decreasingRearrangement (‖f ·‖ₑ) t < ∞ := by
@@ -676,7 +707,8 @@ theorem _root_.MeasureTheory.MemLp.decreasingRearrangement_lt_top (hf : MemLp f 
       hf.eLpNorm_lt_top).ne
     (ENNReal.ofReal_pos.2 (Real.rpow_pos_of_pos ht _)).ne'
 
-/-- The decreasing rearrangement of a function in `Lᵖ`, `0 < p < ∞`, tends to zero at infinity. -/
+/-- The decreasing rearrangement of a function in $`L^p`, $`0 < p < \infty`, tends to zero at
+infinity. -/
 theorem _root_.MeasureTheory.MemLp.tendsto_decreasingRearrangement_atTop_nhds_zero
     (hf : MemLp f p μ) (hp0 : p ≠ 0) (hptop : p ≠ ∞) :
     Tendsto (μ.decreasingRearrangement (‖f ·‖ₑ)) atTop (𝓝 0) := by
@@ -696,8 +728,8 @@ theorem _root_.MeasureTheory.MemLp.tendsto_decreasingRearrangement_atTop_nhds_ze
 
 /-! ### Square summability of the dyadic levels -/
 
-/-- Dyadic sum and Lorentz gauge: with `φ(t) = t^{1/q} f*(t)`, the shifted levels
-`2^{(k-1)/q} f*(2ᵏ)` have squared sum at most `(log 2)⁻¹ ∫ φ² dt / t`. -/
+/-- Dyadic sum and Lorentz gauge: with $`\varphi(t) = t^{1/q} f^*(t)`, the shifted levels
+$`2^{(k-1)/q} f^*(2^k)` have squared sum at most $`(\log 2)^{-1} \int \varphi^2 \, dt / t`. -/
 private theorem ofReal_log_two_mul_tsum_le_eLpNorm_multHaar {f : α → ε} {q : ℝ≥0∞}
     (hq : 0 < q.toReal) :
     ENNReal.ofReal (Real.log 2) * ∑' k : ℤ, (ENNReal.ofReal ((2 : ℝ) ^ (k - 1)) ^ q.toReal⁻¹ *
@@ -727,7 +759,7 @@ private theorem ofReal_log_two_mul_tsum_le_eLpNorm_multHaar {f : α → ε} {q :
         (inv_nonneg.2 hq.le))) (μ.antitone_decreasingRearrangement _ hr.2.le)
   rwa [abs_one, one_mul, hφ2] at hcmp
 
-/-- `(2^{k/q} a)² = 2^{2/q} (2^{(k-1)/q} a)²`. -/
+/-- $`(2^{k/q} a)^2 = 2^{2/q} (2^{(k-1)/q} a)^2`. -/
 private theorem ofReal_two_zpow_rpow_mul_rpow_two {q : ℝ} (hq : 0 < q) (k : ℤ) (a : ℝ≥0∞) :
     (ENNReal.ofReal ((2 : ℝ) ^ k) ^ q⁻¹ * a) ^ (2 : ℝ) =
       ENNReal.ofReal (2 ^ (2 / q)) * (ENNReal.ofReal ((2 : ℝ) ^ (k - 1)) ^ q⁻¹ * a) ^ (2 : ℝ) := by
@@ -738,14 +770,14 @@ private theorem ofReal_two_zpow_rpow_mul_rpow_two {q : ℝ} (hq : 0 < q) (k : �
     mul_assoc, ENNReal.mul_rpow_of_nonneg _ _ zero_le_two, ← ENNReal.rpow_mul,
     ENNReal.ofReal_rpow_of_nonneg zero_le_two (by positivity), inv_mul_eq_div]
 
-/-- **Square summability of the normalized dyadic levels.** For `0 < q ≤ 2` and an almost
-everywhere strongly measurable `f`, the levels `f*(2ᵏ)` of the decreasing rearrangement of `‖f‖ₑ`
-satisfy
+/-- *Square summability of the normalized dyadic levels.* For $`0 < q \le 2` and an almost
+everywhere strongly measurable {lean}`f`, the levels $`f\cdot(2^k)` of the decreasing rearrangement
+of $`\|f\|_e` satisfy
 
-`∑ₖ (2^{k/q} f*(2ᵏ))² ≤ 2^{2/q} (log 2)⁻¹ ‖f‖_q²`.
+$`\sum_k (2^{k/q} f^*(2^k))^2 \le 2^{2/q} (\log 2)^{-1} \|f\|_q^2`.
 
-The left side is a dyadic discretization of the square of the Lorentz gauge `‖f‖_{q,2}`, which is
-at most `‖f‖_q` since `q ≤ 2`. -/
+The left side is a dyadic discretization of the square of the Lorentz gauge $`\|f\|_{q,2}`, which is
+at most $`\|f\|_q` since $`q \le 2`. -/
 theorem tsum_rpow_mul_decreasingRearrangement_sq_le {f : α → ε} (hf : AEStronglyMeasurable f μ)
     {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq2 : q ≤ 2) :
     ∑' k : ℤ, (ENNReal.ofReal ((2 : ℝ) ^ k) ^ q.toReal⁻¹ *
@@ -797,7 +829,7 @@ theorem eLorentzNorm_zero : eLorentzNorm (0 : α → ε) p q μ = 0 := by
 @[simp]
 theorem MemLorentz.zero : MemLorentz (0 : α → ε) p q μ := by simp [MemLorentz]
 
-/-- **Definiteness of Lorentz gauges.** For `p ≠ 0` and `q ≠ 0`, an a.e. strongly measurable
+/-- *Definiteness of Lorentz gauges.* For $`p \ne 0` and $`q \ne 0`, an a.e. strongly measurable
 function has vanishing Lorentz gauge exactly when it vanishes almost everywhere. -/
 theorem eLorentzNorm_eq_zero_iff {ε' : Type*} [TopologicalSpace ε'] [ENormedAddMonoid ε']
     {f : α → ε'} (hf : AEStronglyMeasurable f μ) (hp : p ≠ 0) (hq : q ≠ 0) :
@@ -817,9 +849,10 @@ theorem eLorentzNorm_eq_zero_iff {ε' : Type*} [TopologicalSpace ε'] [ENormedAd
   filter_upwards [(μ.integratedDecreasingRearrangement_eq_zero_iff one_pos).1 hint] with x hx
   exact eNorm_eq_zero.1 hx
 
-/-- **Indicator formula for Lorentz gauges.** For `0 < p < ∞`, `0 < q ≤ ∞`, and a `μ`-null
-measurable set `A`, `‖c 1_A‖_{p, q} = ‖c‖ₑ * (p / q) ^ (1 / q) * (μ A) ^ (1 / p)` (where the
-middle factor is `1` at `q = ∞`). -/
+/-- *Indicator formula for Lorentz gauges.* For $`0 < p < \infty`, $`0 < q \le \infty`, and a
+{lean}`μ`-null measurable set {lean}`A`,
+$`\|c 1_A\|_{p, q} = \|c\|_e \cdot (p / q)^{1/q} \cdot \mu(A)^{1/p}` (where the middle factor is
+$`1` at $`q = \infty`). -/
 theorem eLorentzNorm_indicator_const {A : Set α} (hA : NullMeasurableSet A μ) (c : ε)
     (hp0 : p ≠ 0) (hptop : p ≠ ∞) (hq0 : q ≠ 0) :
     eLorentzNorm (A.indicator fun _ ↦ c) p q μ =
@@ -831,7 +864,8 @@ theorem eLorentzNorm_indicator_const {A : Set α} (hA : NullMeasurableSet A μ) 
     eLorentzNorm_const_mul_ennreal ‖c‖ₑ (aestronglyMeasurable_const.indicator₀ hA),
     eLorentzNorm_indicator_one hA hp0 hptop hq0, mul_assoc]
 
-/-- At `q = ∞` and `0 < p < ∞`, `‖c 1_A‖_{p, ∞} = ‖c‖ₑ * (μ A) ^ (1 / p)`. -/
+/-- At $`q = \infty` and $`0 < p < \infty`, $`\|c 1_A\|_{p, \infty} = \|c\|_e \cdot \mu(A)^{1/p}`.
+-/
 theorem eLorentzNorm_indicator_const_top {A : Set α} (hA : NullMeasurableSet A μ) (c : ε)
     (hp0 : p ≠ 0) (hptop : p ≠ ∞) :
     eLorentzNorm (A.indicator fun _ ↦ c) p ∞ μ = ‖c‖ₑ * μ A ^ (p⁻¹).toReal := by
@@ -848,8 +882,8 @@ theorem MemLorentz.indicator {A : Set α} (hA : NullMeasurableSet A μ) (hf : Me
     MemLorentz (A.indicator f) p q μ :=
   (eLorentzNorm_indicator_le f hA).trans_lt hf
 
-/-- The indicator of a `μ`-null measurable set of finite measure with a finite-norm value belongs
-to `L^{p, q}(μ)` whenever `p ≠ ∞` or `q = ∞`. -/
+/-- The indicator of a {lean}`μ`-null measurable set of finite measure with a finite-norm value
+belongs to $`L^{p, q}(\mu)` whenever $`p \ne \infty` or $`q = \infty`. -/
 theorem memLorentz_indicator_const {A : Set α} (hA : NullMeasurableSet A μ) (c : ε)
     (hp : p ≠ ∞ ∨ q = ∞) (hc : ‖c‖ₑ ≠ ∞) (hμA : μ A ≠ ∞) :
     MemLorentz (A.indicator fun _ ↦ c) p q μ := by
@@ -895,8 +929,9 @@ section ContinuousAdd
 
 variable [ContinuousAdd ε]
 
-/-- **Quasi-triangle inequality for Lorentz gauges** across all `p, q ∈ [0, ∞]`:
-`‖f + g‖_{p, q} ≤ LpAddConst q * 2 ^ (1 / p) * (‖f‖_{p, q} + ‖g‖_{p, q})`. -/
+/-- *Quasi-triangle inequality for Lorentz gauges* across all $`p, q \in [0, \infty]`:
+$`\|f + g\|_{p, q} \le \operatorname{LpAddConst}(q) \cdot 2^{1/p} \cdot (\|f\|_{p, q} + \|g\|_{p, q})`.
+-/
 theorem eLorentzNorm_add_le' (p q : ℝ≥0∞) :
     eLorentzNorm (f + g) p q μ ≤
       ENNReal.LpAddConst q * ENNReal.ofReal (2 ^ (p⁻¹).toReal) *
@@ -939,15 +974,15 @@ theorem eLorentzNorm_add_le' (p q : ℝ≥0∞) :
           eLpNorm_comp_mul_left_multHaar G (by positivity),
           ← mul_assoc, mul_comm (ENNReal.ofReal (2 ^ r))]
 
-/-- For `1 ≤ q ≤ ∞`, the Lorentz gauge satisfies the quasi-triangle inequality with constant
-`2 ^ (1 / p)`: `‖f + g‖_{p, q} ≤ 2 ^ (1 / p) (‖f‖_{p, q} + ‖g‖_{p, q})`. -/
+/-- For $`1 \le q \le \infty`, the Lorentz gauge satisfies the quasi-triangle inequality with
+constant $`2^{1 / p}`: $`\|f + g\|_{p, q} \le 2^{1 / p} (\|f\|_{p, q} + \|g\|_{p, q})`. -/
 theorem eLorentzNorm_add_le (hq : 1 ≤ q) :
     eLorentzNorm (f + g) p q μ ≤
       ENNReal.ofReal (2 ^ (p⁻¹).toReal) * (eLorentzNorm f p q μ + eLorentzNorm g p q μ) := by
   simpa [ENNReal.LpAddConst_of_one_le hq] using eLorentzNorm_add_le' (f := f) (g := g) (μ := μ) p q
 
-/-- **Triangle inequality for `‖·‖_{p, 1}`.** For `1 ≤ p ≤ ∞` the Lorentz gauge with secondary
-exponent `1` is subadditive: `‖f + g‖_{p, 1} ≤ ‖f‖_{p, 1} + ‖g‖_{p, 1}`. -/
+/-- *Triangle inequality for $`\|\cdot\|_{p, 1}`.* For $`1 \le p \le \infty` the Lorentz gauge with
+secondary exponent $`1` is subadditive: $`\|f + g\|_{p, 1} \le \|f\|_{p, 1} + \|g\|_{p, 1}`. -/
 theorem eLorentzNorm_one_add_le (hp : 1 ≤ p) (f g : α → ε) :
     eLorentzNorm (f + g) p 1 μ ≤ eLorentzNorm f p 1 μ + eLorentzNorm g p 1 μ := by
   by_cases hf : AEStronglyMeasurable f μ; swap
@@ -977,7 +1012,7 @@ theorem eLorentzNorm_one_add_le (hp : 1 ≤ p) (f g : α → ε) :
     (ae_of_all _ fun x ↦ eNorm_add_le (f x) (g x)) t).trans
       (μ.integratedDecreasingRearrangement_add_le _ _ t)
 
-/-- The Lorentz class `L^{p, q}(μ)` is closed under addition for all `p, q ∈ [0, ∞]`. -/
+/-- The Lorentz class $`L^{p, q}(\mu)` is closed under addition for all $`p, q \in [0, \infty]`. -/
 theorem MemLorentz.add (hf : MemLorentz f p q μ) (hg : MemLorentz g p q μ) :
     MemLorentz (f + g) p q μ :=
   (eLorentzNorm_add_le' p q).trans_lt <| ENNReal.mul_lt_top
@@ -1019,7 +1054,7 @@ theorem eLorentzNorm_sub_le (hq : 1 ≤ q) :
       ENNReal.ofReal (2 ^ (p⁻¹).toReal) * (eLorentzNorm f p q μ + eLorentzNorm g p q μ) := by
   simpa [ENNReal.LpAddConst_of_one_le hq] using eLorentzNorm_sub_le' (f := f) (g := g) (μ := μ) p q
 
-/-- For `1 ≤ p ≤ ∞`, `‖f - g‖_{p, 1} ≤ ‖f‖_{p, 1} + ‖g‖_{p, 1}`. -/
+/-- For $`1 \le p \le \infty`, $`\|f - g\|_{p, 1} \le \|f\|_{p, 1} + \|g\|_{p, 1}`. -/
 theorem eLorentzNorm_one_sub_le (hp : 1 ≤ p) (f g : α → F) :
     eLorentzNorm (f - g) p 1 μ ≤ eLorentzNorm f p 1 μ + eLorentzNorm g p 1 μ := by
   simpa only [sub_eq_add_neg, eLorentzNorm_neg] using eLorentzNorm_one_add_le (μ := μ) hp f (-g)
@@ -1083,10 +1118,11 @@ section Bands
 variable {α ε : Type*} {mα : MeasurableSpace α} [TopologicalSpace ε] [ENorm ε] {μ : Measure α}
   {f : α → ε} {p : ℝ≥0∞}
 
-/-- **Reverse weak-type inequality on bands.** Let `0 < p < ∞` and let `f` be almost everywhere
-strongly measurable. Suppose that almost everywhere `‖f‖ₑ` vanishes outside the union of finitely
-many sets `s i`, which need not be measurable, and takes values in `[a i, r * a i]` on each `s i`.
-Then `‖f‖_p ≤ n ^ (1 / p) * r * ‖f‖_{p, ∞}`, where `n` is the number of sets. -/
+/-- *Reverse weak-type inequality on bands.* Let $`0 < p < \infty` and let {lean}`f` be almost
+everywhere strongly measurable. Suppose that almost everywhere $`\|f\|_e` vanishes outside the union
+of finitely many sets $`s(i)`, which need not be measurable, and takes values in
+$`[a(i), r \cdot a(i)]` on each $`s(i)`. Then
+$`\|f\|_p \le n^{1 / p} \cdot r \cdot \|f\|_{p, \infty}`, where $`n` is the number of sets. -/
 theorem eLpNorm_le_mul_eLorentzNorm_top_of_bands {ι : Type*} [Fintype ι] {s : ι → Set α}
     {a : ι → ℝ≥0∞} {r : ℝ≥0∞} (hf : AEStronglyMeasurable f μ)
     (hlow : ∀ i, ∀ᵐ x ∂μ, x ∈ s i → a i ≤ ‖f x‖ₑ)
@@ -1143,11 +1179,13 @@ theorem eLpNorm_le_mul_eLorentzNorm_top_of_bands {ι : Type*} [Fintype ι] {s : 
 
 end Bands
 
-/-! ### Concrete checks: `L^p` vs. `L^{p, ∞}` and non-subadditivity of `‖·‖_{2, ∞}` -/
+/-! ### Concrete checks: $`L^p` vs. $`L^{p, \infty}` and non-subadditivity of
+$`\|\cdot\|_{2, \infty}` -/
 
 section Checks
 
-/-- On `(0, ∞)`, the power `t ↦ t ^ (-1 / p)` (`0 < p < ∞`) has weak-`L^p` gauge equal to `1`. -/
+/-- On $`(0, \infty)`, the power $`t \mapsto t^{-1 / p}` ($`0 < p < \infty`) has weak-$`L^p` gauge
+equal to $`1`. -/
 theorem eLorentzNorm_rpow_neg_inv_Ioi {p : ℝ≥0∞} (hp0 : p ≠ 0) (hptop : p ≠ ∞) :
     eLorentzNorm (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal)) p ∞ (volume.restrict (Ioi 0)) = 1 := by
   set r := (p⁻¹).toReal
@@ -1164,8 +1202,8 @@ theorem eLorentzNorm_rpow_neg_inv_Ioi {p : ℝ≥0∞} (hp0 : p ≠ 0) (hptop : 
   exact le_antisymm (iSup₂_le fun s hs ↦ (hterm s hs).le)
     ((hterm 1 one_pos).symm.le.trans (le_iSup₂_of_le 1 one_pos le_rfl))
 
-/-- On `(0, ∞)`, the power `t ↦ t ^ (-1 / p)` (`0 < p < ∞`) has infinite `L^p` norm, separating
-`L^p` from `L^{p, ∞}`. -/
+/-- On $`(0, \infty)`, the power $`t \mapsto t^{-1 / p}` ($`0 < p < \infty`) has infinite $`L^p`
+norm, separating $`L^p` from $`L^{p, \infty}`. -/
 theorem eLpNorm_rpow_neg_inv_Ioi {p : ℝ≥0∞} (hp0 : p ≠ 0) (hptop : p ≠ ∞) :
     eLpNorm (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal)) p (volume.restrict (Ioi 0)) = ∞ := by
   have hp : 0 < p.toReal := ENNReal.toReal_pos hp0 hptop
@@ -1184,18 +1222,18 @@ section WeakPower
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞}
 
-/-- The power `t ↦ t ^ (-1 / p)` is a.e. strongly measurable on `(0, ∞)`. -/
+/-- The power $`t \mapsto t^{-1 / p}` is a.e. strongly measurable on $`(0, \infty)`. -/
 private theorem aestronglyMeasurable_rpow_neg_inv_Ioi :
     AEStronglyMeasurable (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal)) (volume.restrict (Ioi 0)) :=
   (measurable_id.pow_const _).aestronglyMeasurable
 
-/-- `‖t ^ a • x‖ₑ = ‖‖x‖ • t ^ a‖ₑ`, which turns the vector-valued power into a scalar multiple of
-the scalar one. -/
+/-- {lean}`‖t ^ a • x‖ₑ = ‖‖x‖ • t ^ a‖ₑ`, which turns the vector-valued power into a scalar
+multiple of the scalar one. -/
 private theorem eNorm_rpow_smul_eq (a t : ℝ) (x : E) : ‖t ^ a • x‖ₑ = ‖‖x‖ • t ^ a‖ₑ := by
   simp [eNorm_smul, mul_comm]
 
-/-- On `(0, ∞)`, the vector-valued power `t ↦ t ^ (-1 / p) • x` (`0 < p < ∞`) has weak-`L^p`
-gauge `‖x‖`. -/
+/-- On $`(0, \infty)`, the vector-valued power $`t \mapsto t^{-1 / p} \cdot x` ($`0 < p < \infty`)
+has weak-$`L^p` gauge $`\|x\|`. -/
 theorem eLorentzNorm_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) (x : E) :
     eLorentzNorm (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal) • x) p ∞ (volume.restrict (Ioi 0)) = ‖x‖ₑ := by
   have hf := aestronglyMeasurable_rpow_neg_inv_Ioi (p := p)
@@ -1203,8 +1241,8 @@ theorem eLorentzNorm_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) (
       (.of_forall fun t ↦ eNorm_rpow_smul_eq _ t x),
     eLorentzNorm_const_smul, eLorentzNorm_rpow_neg_inv_Ioi hp0 hptop, mul_one, eNorm_norm]
 
-/-- On `(0, ∞)`, the vector-valued power `t ↦ t ^ (-1 / p) • x` (`0 < p < ∞`) lies in weak
-`L^p`. -/
+/-- On $`(0, \infty)`, the vector-valued power $`t \mapsto t^{-1 / p} \cdot x` ($`0 < p < \infty`)
+lies in weak $`L^p`. -/
 theorem memLorentz_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) (x : E) :
     MemLorentz (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal) • x) p ∞ (volume.restrict (Ioi 0)) := by
   rw [memLorentz_iff, eLorentzNorm_rpow_neg_inv_smul_Ioi hp0 hptop]
@@ -1212,8 +1250,8 @@ theorem memLorentz_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) (x 
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On `(0, ∞)`, the vector-valued power `t ↦ t ^ (-1 / p) • x` (`0 < p < ∞`, `x ≠ 0`) has
-infinite `L^p` norm. -/
+/-- On $`(0, \infty)`, the vector-valued power $`t \mapsto t^{-1 / p} \cdot x` ($`0 < p < \infty`,
+$`x \ne 0`) has infinite $`L^p` norm. -/
 theorem eLpNorm_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) {x : F} (hx : x ≠ 0) :
     eLpNorm (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal) • x) p (volume.restrict (Ioi 0)) = ∞ := by
   have hf := aestronglyMeasurable_rpow_neg_inv_Ioi (p := p)
@@ -1222,8 +1260,8 @@ theorem eLpNorm_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) {x : F
     eLpNorm_const_smul, eLpNorm_rpow_neg_inv_Ioi hp0 hptop, eNorm_norm,
     ENNReal.mul_top (eNorm_ne_zero.2 hx)]
 
-/-- On `(0, ∞)`, the vector-valued power `t ↦ t ^ (-1 / p) • x` (`0 < p < ∞`, `x ≠ 0`) does not
-lie in `L^p`. -/
+/-- On $`(0, \infty)`, the vector-valued power $`t \mapsto t^{-1 / p} \cdot x` ($`0 < p < \infty`,
+$`x \ne 0`) does not lie in $`L^p`. -/
 theorem not_memLp_rpow_neg_inv_smul_Ioi (hp0 : p ≠ 0) (hptop : p ≠ ∞) {x : F} (hx : x ≠ 0) :
     ¬MemLp (fun t : ℝ ↦ t ^ (-(p⁻¹).toReal) • x) p (volume.restrict (Ioi 0)) := fun h ↦
   h.eLpNorm_ne_top (eLpNorm_rpow_neg_inv_smul_Ioi hp0 hptop hx)
@@ -1277,9 +1315,9 @@ private theorem eLorentzNorm_fin_three_le (f : Fin 3 → ℝ) (σ : Equiv.Perm (
   · exact hstep 2 3 (by norm_num) hc2.le ((measure_mono (subset_univ _)).trans_eq (by simp))
       (by norm_num)
 
-/-- The rearrangement gauge `eLorentzNorm · 2 ∞` fails the constant-`1` triangle inequality:
-cyclic shifts of `![4, 3, 2]` on `Fin 3` satisfy
-`‖f‖_{2, ∞} + ‖g‖_{2, ∞} < ‖f + g‖_{2, ∞}` (`2 √18 < 5 √3`). -/
+/-- The rearrangement gauge {name}`TauCeti.eLorentzNorm` with $`p = 2` and $`q = \infty` fails the
+constant-$`1` triangle inequality: cyclic shifts of {lean}`![4, 3, 2]` on {lean}`Fin 3` satisfy
+$`\|f\|_{2, \infty} + \|g\|_{2, \infty} < \|f + g\|_{2, \infty}` ($`2 \sqrt{18} < 5 \sqrt{3}`). -/
 theorem exists_lt_eLorentzNorm_add_top :
     ∃ f g : Fin 3 → ℝ,
       eLorentzNorm f 2 ∞ Measure.count + eLorentzNorm g 2 ∞ Measure.count <

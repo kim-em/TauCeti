@@ -18,69 +18,80 @@ import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.Group.SigmaCompact
 import TauCeti.Topology.GDelta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion regularity of Haar measure
 
 On a locally compact Hausdorff group without second countability, the Baire σ-algebra
-`TauCeti.baire G` can be strictly smaller than `borel G`, and `borel (G × G)` can be strictly larger
-than `borel G × borel G`. While `MeasureTheory.NullMeasurableSet.exists_baire_ae_eq` gives a Baire
-representative modulo a `μ`-null symmetric difference, that exceptional null set is a priori only
-Borel, so it need not pull back to a measurable set in `borel X × borel Y` along continuous maps
-`Φ : X × Y → G` out of σ-compact products (such as group multiplication in convolution).
+{name}`TauCeti.baire` $`G` can be strictly smaller than $`\operatorname{borel}(G)`, and
+$`\operatorname{borel}(G \times G)` can be strictly larger than
+$`\operatorname{borel}(G) \times \operatorname{borel}(G)`. While
+{name}`MeasureTheory.NullMeasurableSet.exists_baire_ae_eq` gives a Baire representative modulo a
+$`\mu`-null symmetric difference, that exceptional null set is a priori only Borel, so it need not
+pull back to a measurable set in $`\operatorname{borel}(X) \times \operatorname{borel}(Y)` along
+continuous maps $`\Phi : X \times Y \to G` out of σ-compact products (such as group multiplication
+in convolution).
 
-This file proves that a `[μ.Regular]` Haar measure `μ` on a locally compact Hausdorff group `G`
-is *completion regular* on `μ`-null sets and sets of σ-finite restriction (covering Halmos's
-σ-bounded Borel sets, and all of `borel G` when `G` is σ-compact; Fremlin §443M's unrestricted
-Borel statement uses inner-regular Radon Haar measure): every open set `U` with
-`[SigmaFinite (μ.restrict U)]` has an open Baire superset almost everywhere equal to it, every
-`μ`-null set is contained in a `Gδ` Baire `μ`-null set, every `μ`-null-measurable set `s` with
-`[SigmaFinite (μ.restrict s)]` differs from a σ-compact Baire set by a subset of a `Gδ` Baire
-`μ`-null set, and on σ-compact groups every almost everywhere strongly measurable function agrees
-outside a `Gδ` Baire `μ`-null set with a function strongly measurable for `TauCeti.baire G`.
-Enclosing exceptional sets inside Baire `μ`-null sets lets continuous maps into `G` pull both the
-representative and the null error back into the product σ-algebra.
+This file proves that a regular (an instance of {name}`MeasureTheory.Measure.Regular` for $`\mu`)
+Haar measure $`\mu` on a locally compact Hausdorff group $`G` is _completion regular_ on $`\mu`-null
+sets and sets of σ-finite restriction (covering Halmos's σ-bounded Borel sets, and all of
+$`\operatorname{borel}(G)` when $`G` is σ-compact; Fremlin §443M's unrestricted Borel statement uses
+inner-regular Radon Haar measure): every open set $`U` with σ-finite restriction $`\mu|_U` has an
+open Baire superset almost everywhere equal to it, every $`\mu`-null set is contained in a
+$`G_\delta` Baire $`\mu`-null set, every $`\mu`-null-measurable set $`s` with σ-finite restriction
+$`\mu|_s` differs from a σ-compact Baire set by a subset of a $`G_\delta` Baire $`\mu`-null set, and
+on σ-compact groups every almost everywhere strongly measurable function agrees outside a
+$`G_\delta` Baire $`\mu`-null set with a function strongly measurable for {name}`TauCeti.baire`
+$`G`. Enclosing exceptional sets inside Baire $`\mu`-null sets lets continuous maps into $`G` pull
+both the representative and the null error back into the product σ-algebra.
 
-When `G` is σ-compact, an open Baire superset almost everywhere equal to an open set `U ⊆ G` is
-constructed as follows:
+When $`G` is σ-compact, an open Baire superset almost everywhere equal to an open set
+$`U \subseteq G` is constructed as follows:
 
-1. Choose a Baire set `V =ᵐ[μ] U` (`MeasureTheory.NullMeasurableSet.exists_baire_ae_eq`), written as
-   the preimage of a Borel subset of `ℕ → ℝ` under a sequence `f : ℕ → C(G, ℝ)`.
-2. Let `N = ⨅ k, TauCeti.rightTranslationStabilizer (f k)`. Right translation descends to a
-   continuous injection from `G ⧸ N` into the metrizable space `ℕ → C(G, ℝ)`.
-3. The saturated open set `W = π ⁻¹' (π '' U)` (`π : G → G ⧸ N`) has σ-compact complement image in
-   `ℕ → C(G, ℝ)`, so `W` is Baire measurable; inner regularity and right quasi-invariance of `μ`
-   force `μ (W \ V) = 0` (`IsOpen.measure_mul_sdiff_eq_zero`), hence `W =ᵐ[μ] U`.
+1. Choose a Baire set $`V =_{\mu\text{-a.e.}} U`
+   ({name}`MeasureTheory.NullMeasurableSet.exists_baire_ae_eq`), written as the preimage of a Borel
+   subset of $`\mathbb{N} \to \mathbb{R}` under a sequence $`f : \mathbb{N} \to C(G, \mathbb{R})`.
+2. Let $`N = \bigcap_k` {name}`TauCeti.rightTranslationStabilizer` $`(f(k))`. Right translation
+   descends to a continuous injection from $`G / N` into the metrizable space
+   $`\mathbb{N} \to C(G, \mathbb{R})`.
+3. The saturated open set {forward_lean}`W = π ⁻¹' (π '' U)` ($`\pi : G \to G / N`) has σ-compact
+   complement image in $`\mathbb{N} \to C(G, \mathbb{R})`, so $`W` is Baire measurable; inner
+   regularity and right quasi-invariance of $`\mu` force $`\mu(W \setminus V) = 0`
+   ({name}`IsOpen.measure_mul_sdiff_eq_zero`), hence $`W =_{\mu\text{-a.e.}} U`.
 
-On an arbitrary (not necessarily σ-compact) locally compact Hausdorff group, every set `s` with
-`[SigmaFinite (μ.restrict s)]`—in particular every finite-measure open set and every `μ`-null
+On an arbitrary (not necessarily σ-compact) locally compact Hausdorff group, every set $`s` with
+σ-finite restriction $`\mu|_s`—in particular every finite-measure open set and every $`\mu`-null
 set—lies in a single σ-compact open subgroup
-(`MeasureTheory.exists_openSubgroup_isSigmaCompact_of_sigmaFinite_restrict`), transferring open
-Baire hulls, Baire null envelopes, and Baire representatives without ambient σ-compactness.
+({name}`MeasureTheory.exists_openSubgroup_isSigmaCompact_of_sigmaFinite_restrict`), transferring
+open Baire hulls, Baire null envelopes, and Baire representatives without ambient σ-compactness.
 
 ## Main results
 
-* `IsOpen.exists_isOpen_baire_superset_ae_eq`: on any locally compact Hausdorff group with a regular
-  Haar measure `μ`, every open set `U` with `[SigmaFinite (μ.restrict U)]` has an open Baire
-  superset almost everywhere equal to it.
-* `MeasureTheory.exists_baire_superset_of_null`: on any locally compact Hausdorff group, every null
-  set for a regular Haar measure `μ` is contained in a `Gδ` Baire `μ`-null set.
-* `MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null`,
-  `MeasurableSet.exists_baire_symmDiff_subset_null`, and
-  `MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null_of_subset_isSigmaCompact`:
-  on any locally compact Hausdorff group with a regular Haar measure `μ`, every `μ`-null-measurable
-  (or Borel) set `s` with `[SigmaFinite (μ.restrict s)]`—in particular when `G` is σ-compact or `s`
-  lies in a σ-compact set—differs from a σ-compact Baire set by a subset of a `Gδ` Baire `μ`-null
+* {forward}`IsOpen.exists_isOpen_baire_superset_ae_eq`: on any locally compact Hausdorff group with
+  a regular Haar measure $`\mu`, every open set $`U` with σ-finite restriction $`\mu|_U` has an open
+  Baire superset almost everywhere equal to it.
+* {forward}`MeasureTheory.exists_baire_superset_of_null`: on any locally compact Hausdorff group,
+  every null set for a regular Haar measure $`\mu` is contained in a $`G_\delta` Baire $`\mu`-null
   set.
-* `MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_baire`: on a σ-compact locally
-  compact Hausdorff group with a regular Haar measure `μ`, every `μ`-almost everywhere strongly
-  measurable function agrees outside a `Gδ` Baire `μ`-null set with a Baire strongly measurable
-  function.
+* {forward}`MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null`,
+  {forward}`MeasurableSet.exists_baire_symmDiff_subset_null`, and
+  {forward}`MeasureTheory.NullMeasurableSet.exists_baire_symmDiff_subset_null_of_subset_isSigmaCompact`:
+  on any locally compact Hausdorff group with a regular Haar measure $`\mu`, every
+  $`\mu`-null-measurable (or Borel) set $`s` with σ-finite restriction $`\mu|_s`—in particular when
+  $`G` is σ-compact or $`s` lies in a σ-compact set—differs from a σ-compact Baire set by a subset
+  of a $`G_\delta` Baire $`\mu`-null set.
+* {forward}`MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_baire`: on a σ-compact
+  locally compact Hausdorff group with a regular Haar measure $`\mu`, every $`\mu`-almost everywhere
+  strongly measurable function agrees outside a $`G_\delta` Baire $`\mu`-null set with a Baire
+  strongly measurable function.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, Vol. 4, Torres Fremlin (2003), §443M.
-* P. R. Halmos, *Measure Theory*, Van Nostrand (1950), §64.
+* D. H. Fremlin, _Measure Theory_, Vol. 4, Torres Fremlin (2003), §443M.
+* P. R. Halmos, _Measure Theory_, Van Nostrand (1950), §64.
 -/
 
 public section
@@ -95,9 +106,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [MeasurableSpace G] [BorelSpace G]
 
 omit [T2Space G] [MeasurableSpace G] [BorelSpace G] in
-/-- Saturating an open set `U` along the joint right-translation stabilizer of a sequence
-`f : ℕ → C(G, ℝ)` produces a Baire-measurable set, because the σ-compact quotient embeds
-continuously and injectively into the metrizable space `ℕ → C(G, ℝ)`. -/
+/-- Saturating an open set {lean}`U` along the joint right-translation stabilizer of a sequence
+$`f : \mathbb{N} \to C(G, \mathbb{R})` produces a Baire-measurable set, because the σ-compact
+quotient embeds continuously and injectively into the metrizable space
+$`\mathbb{N} \to C(G, \mathbb{R})`. -/
 private theorem measurableSet_baire_saturation (f : ℕ → C(G, ℝ)) {U : Set G} (hU : IsOpen U) :
     let N : Subgroup G := ⨅ k, TauCeti.rightTranslationStabilizer (f k)
     let π : G → G ⧸ N := QuotientGroup.mk
@@ -176,9 +188,9 @@ private theorem measurableSet_baire_image_openSubgroup_coe (H : OpenSubgroup G) 
   (@MeasurableEmbedding.measurableSet_image' H G (TauCeti.baire H) (TauCeti.baire G) _
     H.isClopen.measurableEmbedding_baire_subtype_coe) hs
 
-/-- **Open Baire hull of an open set.** On any locally compact Hausdorff group with a regular Haar
-measure `μ`, every open set `U` with `[SigmaFinite (μ.restrict U)]` is contained in an open
-Baire-measurable set `W` with `W =ᵐ[μ] U`. -/
+/-- *Open Baire hull of an open set.* On any locally compact Hausdorff group with a regular Haar
+measure {lean}`μ`, every open set {lean}`U` with {lean}`[SigmaFinite (μ.restrict U)]` is contained
+in an open Baire-measurable set $`W` with $`W =_{\mu\text{-a.e.}} U`. -/
 theorem _root_.IsOpen.exists_isOpen_baire_superset_ae_eq {U : Set G} (hU : IsOpen U)
     (μ : Measure G) [μ.IsHaarMeasure] [μ.Regular] [SigmaFinite (μ.restrict U)] :
     ∃ W : Set G, U ⊆ W ∧ IsOpen W ∧ MeasurableSet[TauCeti.baire G] W ∧ W =ᵐ[μ] U := by
@@ -199,9 +211,9 @@ theorem _root_.IsOpen.exists_isOpen_baire_superset_ae_eq {U : Set G} (hU : IsOpe
     ← hcoe.comap_apply, measure_symmDiff_eq_zero_iff]
   exact hW₀ae
 
-/-- **Haar completion regularity (null sets).** On any locally compact Hausdorff group with a
-regular Haar measure `μ`, every `μ`-null set is contained in a `Gδ` Baire-measurable `μ`-null
-set. -/
+/-- *Haar completion regularity (null sets).* On any locally compact Hausdorff group with a regular
+Haar measure {lean}`μ`, every {lean}`μ`-null set is contained in a $`G_\delta` Baire-measurable
+{lean}`μ`-null set. -/
 theorem exists_baire_superset_of_null {s : Set G} (hs : μ s = 0) :
     ∃ N : Set G, s ⊆ N ∧ IsGδ N ∧ MeasurableSet[TauCeti.baire G] N ∧ μ N = 0 := by
   have hopen (k : ℕ) : ∃ U ⊇ s, IsOpen U ∧ μ U < ((k + 1 : ℕ) : ℝ≥0∞)⁻¹ :=
@@ -226,10 +238,10 @@ private theorem exists_baire_symmDiff_subset_null_of_sigmaCompact [SigmaCompactS
     exists_baire_superset_of_null (measure_symmDiff_eq_zero_iff.2 hBs.symm)
   exact ⟨B, N, hB_sc, hB_baire, hNg, hNb, hN0, hNB⟩
 
-/-- **Haar completion regularity (null-measurable sets).** On any locally compact Hausdorff group
-with a regular Haar measure `μ`, every `μ`-null-measurable set `s` with
-`[SigmaFinite (μ.restrict s)]` differs from a σ-compact Baire set by a subset of a `Gδ` Baire
-`μ`-null set. -/
+/-- *Haar completion regularity (null-measurable sets).* On any locally compact Hausdorff group with
+a regular Haar measure {lean}`μ`, every {lean}`μ`-null-measurable set {lean}`s` with
+{lean}`[SigmaFinite (μ.restrict s)]` differs from a σ-compact Baire set by a subset of a $`G_\delta`
+Baire {lean}`μ`-null set. -/
 theorem NullMeasurableSet.exists_baire_symmDiff_subset_null {s : Set G}
     (hs : NullMeasurableSet s μ) [SigmaFinite (μ.restrict s)] :
     ∃ B N : Set G, IsSigmaCompact B ∧ MeasurableSet[TauCeti.baire G] B ∧
@@ -256,18 +268,18 @@ theorem NullMeasurableSet.exists_baire_symmDiff_subset_null {s : Set G}
   rw [← hs_img, ← image_symmDiff Subtype.coe_injective]
   exact image_mono hsymm₀
 
-/-- **Haar completion regularity (Borel sets).** On any locally compact Hausdorff group with a
-regular Haar measure `μ`, every measurable set `s` with `[SigmaFinite (μ.restrict s)]` differs from
-a σ-compact Baire set by a subset of a `Gδ` Baire `μ`-null set. -/
+/-- *Haar completion regularity (Borel sets).* On any locally compact Hausdorff group with a regular
+Haar measure {lean}`μ`, every measurable set {lean}`s` with {lean}`[SigmaFinite (μ.restrict s)]`
+differs from a σ-compact Baire set by a subset of a $`G_\delta` Baire {lean}`μ`-null set. -/
 theorem _root_.MeasurableSet.exists_baire_symmDiff_subset_null {s : Set G} (hs : MeasurableSet s)
     (μ : Measure G) [μ.IsHaarMeasure] [μ.Regular] [SigmaFinite (μ.restrict s)] :
     ∃ B N : Set G, IsSigmaCompact B ∧ MeasurableSet[TauCeti.baire G] B ∧
       IsGδ N ∧ MeasurableSet[TauCeti.baire G] N ∧ μ N = 0 ∧ s ∆ B ⊆ N :=
   hs.nullMeasurableSet.exists_baire_symmDiff_subset_null
 
-/-- On an arbitrary locally compact Hausdorff group with a regular Haar measure `μ`, any
-`μ`-null-measurable subset of a σ-compact set differs from a σ-compact Baire set by a subset of a
-`Gδ` Baire `μ`-null set. -/
+/-- On an arbitrary locally compact Hausdorff group with a regular Haar measure {lean}`μ`, any
+{lean}`μ`-null-measurable subset of a σ-compact set differs from a σ-compact Baire set by a subset
+of a $`G_\delta` Baire {lean}`μ`-null set. -/
 theorem NullMeasurableSet.exists_baire_symmDiff_subset_null_of_subset_isSigmaCompact {s t : Set G}
     (hs : NullMeasurableSet s μ) (ht : IsSigmaCompact t) (hst : s ⊆ t) :
     ∃ B N : Set G, IsSigmaCompact B ∧ MeasurableSet[TauCeti.baire G] B ∧
@@ -290,10 +302,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [MeasurableSpace G] [BorelSpace G]
   {μ : Measure G} [μ.IsHaarMeasure] [μ.Regular]
 
-/-- **Baire representatives of almost everywhere strongly measurable functions.** On a σ-compact
-locally compact Hausdorff group with a regular Haar measure `μ`, every `μ`-almost everywhere
-strongly measurable function `f : G → β` agrees outside a `Gδ` Baire `μ`-null set `N` with a
-function `g : G → β` that is strongly measurable for `TauCeti.baire G`. -/
+/-- *Baire representatives of almost everywhere strongly measurable functions.* On a σ-compact
+locally compact Hausdorff group with a regular Haar measure {lean}`μ`, every {lean}`μ`-almost
+everywhere strongly measurable function $`f : G \to \beta` agrees outside a $`G_\delta` Baire
+{lean}`μ`-null set $`N` with a function $`g : G \to \beta` that is strongly measurable for
+{lean}`TauCeti.baire G`. -/
 theorem AEStronglyMeasurable.exists_stronglyMeasurable_baire {β : Type*} [TopologicalSpace β]
     {f : G → β} (hf : AEStronglyMeasurable f μ) :
     ∃ (g : G → β) (N : Set G), StronglyMeasurable[TauCeti.baire G] g ∧

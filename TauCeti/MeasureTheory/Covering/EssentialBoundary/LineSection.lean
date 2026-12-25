@@ -10,56 +10,62 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
 import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.Baire.RealSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential boundaries of line sections
 
-Let `s` be a Lebesgue-measurable set in a finite-dimensional real inner product space and `e` a
-unit vector. For almost every `y` in the orthogonal hyperplane `(ℝ ∙ e)ᗮ`, a point of the
-one-dimensional essential boundary of the line section `{t | y + t • e ∈ s}` either lies on the
-essential boundary `∂ᵉs` of `s` or is an accumulation point of the parameters `t` at which the line
-meets `∂ᵉs`. In particular, if a line meets `∂ᵉs` in finitely many points, the essential boundary
-of its section consists of some of these points
-(`TauCeti.ae_essentialBoundary_lineSection_subset`), and the same holds inside any open set of
-parameters (`TauCeti.ae_essentialBoundary_lineSection_inter_subset`).
+Let $`s` be a Lebesgue-measurable set in a finite-dimensional real inner product space and $`e` a
+unit vector. For almost every $`y` in the orthogonal hyperplane $`(\mathbb{R} \cdot e)^\perp`, a
+point of the one-dimensional essential boundary of the line section
+$`\{t \mid y + t \cdot e \in s\}` either lies on the essential boundary $`\partial^e s` of $`s` or
+is an accumulation point of the parameters $`t` at which the line meets $`\partial^e s`. In
+particular, if a line meets $`\partial^e s` in finitely many points, the essential boundary of its
+section consists of some of these points
+({forward}`TauCeti.ae_essentialBoundary_lineSection_subset`), and the same holds inside any open set
+of parameters ({forward}`TauCeti.ae_essentialBoundary_lineSection_inter_subset`).
 
-The finiteness hypothesis cannot be dropped. In the plane, let `S` be the union over `j` of the
-strips `A_j × [r_j, 2 r_j]`, where `r_j → 0` quickly and the sets `A_j ⊆ ℝ` are periodic with
-periods much smaller than `r_j`, have densities tending to `0`, and are arranged in blocks so that
-every vertical line meets infinitely many of them. Then `(y, 0)` is a point of density one of
-`s = Sᶜ` for every `y`, while `0` lies on the essential boundary of every vertical line section.
-Such a set has infinite perimeter near the horizontal axis; for a set whose essential boundary has
-locally finite `Hⁿ⁻¹` measure, almost every line meets `∂ᵉs` in a locally finite set.
+The finiteness hypothesis cannot be dropped. In the plane, let $`S` be the union over $`j` of the
+strips $`A_j \times [r_j, 2 r_j]`, where $`r_j \to 0` quickly and the sets
+$`A_j \subseteq \mathbb{R}` are periodic with periods much smaller than $`r_j`, have densities
+tending to $`0`, and are arranged in blocks so that every vertical line meets infinitely many of
+them. Then $`(y, 0)` is a point of density one of $`s = S^c` for every $`y`, while $`0` lies on the
+essential boundary of every vertical line section. Such a set has infinite perimeter near the
+horizontal axis; for a set whose essential boundary has locally finite $`H^{n-1}` measure, almost
+every line meets $`\partial^e s` in a locally finite set.
 
-The proof follows Evans and Gariepy. Let `I` and `O` be the essential interior and exterior of `s`.
-Their points lie in closed sets `G k` around which `sᶜ`, respectively `s`, fills at most a small
-fraction `c` of every ball of radius below `1 / (k + 1)`. The key estimate
-(`volume_setOf_exists_eq_zero`) is that the points of such a closed set from which a segment
-parallel to `e` runs into `O` (respectively `I`) lie on a null set of lines: in every ball of the
-hyperplane, stacking these segments above the points of almost maximal height produces a set of
-volume comparable to the ball, inside a ball where `sᶜ` is sparse. On any other line, an open
-interval of parameters avoiding `∂ᵉs` lies in `I` or in `O`. Otherwise, by Baire's theorem applied
-to the parameters in the closures of both parts, some `G k` contains all such parameters near one
-of them, and the end of a maximal run of `O` next to it starts a segment in `O` from a point of
-`G k`. Lebesgue's density theorem then shows that, near every parameter outside the closure of the
-parameters at which the line meets `∂ᵉs`, the line section is almost everywhere full or almost
-everywhere empty.
+The proof follows Evans and Gariepy. Let $`I` and $`O` be the essential interior and exterior of
+$`s`. Their points lie in closed sets $`G(k)` around which $`s^c`, respectively $`s`, fills at most
+a small fraction $`c` of every ball of radius below $`1 / (k + 1)`. The key estimate
+({forward}`TauCeti.volume_setOf_exists_eq_zero`) is that the points of such a closed set from which
+a segment parallel to $`e` runs into $`O` (respectively $`I`) lie on a null set of lines: in every
+ball of the hyperplane, stacking these segments above the points of almost maximal height produces a
+set of volume comparable to the ball, inside a ball where $`s^c` is sparse. On any other line, an
+open interval of parameters avoiding $`\partial^e s` lies in $`I` or in $`O`. Otherwise, by Baire's
+theorem applied to the parameters in the closures of both parts, some $`G(k)` contains all such
+parameters near one of them, and the end of a maximal run of $`O` next to it starts a segment in
+$`O` from a point of $`G(k)`. Lebesgue's density theorem then shows that, near every parameter
+outside the closure of the parameters at which the line meets $`\partial^e s`, the line section is
+almost everywhere full or almost everywhere empty.
 
 ## Main results
 
-* `TauCeti.ae_essentialBoundary_lineSection_subset_closure`: for almost every line parallel to
-  `e`, the essential boundary of the line section lies in the closure of the parameters at which
-  the line meets `∂ᵉs`.
-* `TauCeti.ae_essentialBoundary_lineSection_inter_subset`: for almost every line parallel to `e`
-  and every open set `U ⊆ ℝ` of parameters at which the line meets `∂ᵉs` finitely often, the
-  essential boundary of the line section inside `U` lies on `∂ᵉs`.
-* `TauCeti.ae_essentialBoundary_lineSection_subset`: the version with `U = ℝ`.
+* {forward}`TauCeti.ae_essentialBoundary_lineSection_subset_closure`: for almost every line parallel
+  to $`e`, the essential boundary of the line section lies in the closure of the parameters at which
+  the line meets $`\partial^e s`.
+* {forward}`TauCeti.ae_essentialBoundary_lineSection_inter_subset`: for almost every line parallel
+  to $`e` and every open set $`U \subseteq \mathbb{R}` of parameters at which the line meets
+  $`\partial^e s` finitely often, the essential boundary of the line section inside $`U` lies on
+  $`\partial^e s`.
+* {forward}`TauCeti.ae_essentialBoundary_lineSection_subset`: the version with $`U = \mathbb{R}`.
 
 ## References
 
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.11, proof of Theorem 5.23 (Claims 1 and 2).
-* H. Federer, *Geometric Measure Theory*, 4.5.11.
+* H. Federer, _Geometric Measure Theory_, 4.5.11.
 -/
 
 public section
@@ -74,39 +80,41 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Lines leaving a point of small density into a set -/
 
-/-- For each `0 < r < ρ`, the volume of `A ∩ ball x r` is at most `c` times the volume of
-`closedBall (0 : E) r`. -/
+/-- For each $`0 < r < \rho`, the volume of $`A \cap \operatorname{ball}(x, r)` is at most {lean}`c`
+times the volume of $`\operatorname{closedBall}(0 : E, r)`. -/
 private def SparseAt (c : ℝ≥0∞) (ρ : ℝ) (A : Set E) (x : E) : Prop :=
   ∀ r ∈ Ioo 0 ρ, volume (A ∩ ball x r) ≤ c * volume (closedBall (0 : E) r)
 
-/-- The point `y + t • e` is a point around which `A` is sparse below scale `ρ`, and from which the
-segment of length `δ` in the direction `σ • e` lies in `C`. -/
+/-- The point $`y + t \cdot e` is a point around which {lean}`A` is sparse below scale {lean}`ρ`,
+and from which the segment of length {lean}`δ` in the direction $`\sigma \cdot e` lies in {lean}`C`.
+-/
 private def SparseStart (c : ℝ≥0∞) (ρ : ℝ) (A C : Set E) (δ σ : ℝ) {e : E} (y : (ℝ ∙ e)ᗮ)
     (t : ℝ) : Prop :=
   SparseAt c ρ A ((y : E) + t • e) ∧ ∀ τ ∈ Ioo 0 δ, (y : E) + (t + σ * τ) • e ∈ C
 
-/-- The point `y + t • e` is a `SparseStart` whose height `σ * t` lies in the `j`-th slab
-`[j * (δ / 2), (j + 1) * (δ / 2))`. -/
+/-- The point $`y + t \cdot e` is a {name}`SparseStart` whose height $`\sigma \cdot t` lies in the
+{lean}`j`-th slab $`[j \cdot (\delta / 2), (j + 1) \cdot (\delta / 2))`. -/
 private def SlabStart (c : ℝ≥0∞) (ρ : ℝ) (A C : Set E) (δ σ : ℝ) (j : ℤ) {e : E}
     (y : (ℝ ∙ e)ᗮ) (t : ℝ) : Prop :=
   SparseStart c ρ A C δ σ y t ∧ σ * t ∈ Ico (j * (δ / 2)) ((j + 1) * (δ / 2))
 
-/-- No point of the line through `y` is a `SparseStart` at scales `1 / (k + 1)` and
-`1 / (m + 1)`, in either direction along `e`. -/
+/-- No point of the line through {lean}`y` is a {name}`SparseStart` at scales $`1 / (k + 1)` and
+$`1 / (m + 1)`, in either direction along {lean}`e`. -/
 private def NoSparseStart (c : ℝ≥0∞) (A C : Set E) {e : E} (y : (ℝ ∙ e)ᗮ) : Prop :=
   ∀ σ : ℝ, (σ = 1 ∨ σ = -1) → ∀ k m : ℕ, ∀ t : ℝ,
     ¬ SparseStart c (1 / (k + 1)) A C (1 / (m + 1)) σ y t
 
-/-- The constant `c` is small enough for the dimension count in `volume_le_inv_two_mul`. -/
+/-- The constant {lean}`c` is small enough for the dimension count in
+{forward}`TauCeti.volume_le_inv_two_mul`. -/
 private def IsSmallConst (e : E) (c : ℝ≥0∞) : Prop :=
   c * volume (ball (0 : E) 1) * ENNReal.ofReal (2 * 4 ^ finrank ℝ E) ≤
     2⁻¹ * volume (ball (0 : (ℝ ∙ e)ᗮ) 1)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A point `q + τ • e` above a base point `q` lies in `C`, and near a point `yb + tb • e`, when
-`q` is close to `yb` and the heights `σ * tq` and `σ * τ` sit just below and just above
-`σ * tb`, for a point `q + tq • e` from which the segment of length `δ` in the direction `σ • e`
-lies in `C`. -/
+/-- A point $`q + \tau \cdot e` above a base point {lean}`q` lies in {lean}`C`, and near a point
+$`yb + tb \cdot e`, when {lean}`q` is close to {lean}`yb` and the heights $`\sigma \cdot tq` and
+$`\sigma \cdot \tau` sit just below and just above $`\sigma \cdot tb`, for a point $`q + tq \cdot e`
+from which the segment of length {lean}`δ` in the direction $`\sigma \cdot e` lies in {lean}`C`. -/
 private theorem add_smul_mem_inter_ball (e : E) (he : ‖e‖ = 1) {C : Set E} {δ σ r : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hr : 0 < r) (hrδ : 2 * r < δ) {q yb : (ℝ ∙ e)ᗮ} {tq tb τ : ℝ}
     (hCq : ∀ τ ∈ Ioo 0 δ, (q : E) + (tq + σ * τ) • e ∈ C) (hlow : σ * tb - δ / 2 < σ * tq)
@@ -135,9 +143,10 @@ private theorem add_smul_mem_inter_ball (e : E) (he : ‖e‖ = 1) {C : Set E} {
           rw [hq, hτn]
       _ < 4 * r := by linarith
 
-/-- The dimension count behind `volume_inter_closedBall_le`: if a set `S` of the hyperplane times
-a segment of length `r / 2` has volume at most `c` times that of a ball of radius `4 r` in `E`,
-then `S` fills at most half of a ball of radius `r` of the hyperplane, for `c` small enough. -/
+/-- The dimension count behind {forward}`TauCeti.volume_inter_closedBall_le`: if a set {lean}`S` of
+the hyperplane times a segment of length $`r / 2` has volume at most {lean}`c` times that of a ball
+of radius $`4 r` in {lean}`E`, then {lean}`S` fills at most half of a ball of radius {lean}`r` of
+the hyperplane, for {lean}`c` small enough. -/
 private theorem volume_le_inv_two_mul (e : E) (he : ‖e‖ = 1) {c : ℝ≥0∞} (hc : IsSmallConst e c)
     {S : Set (ℝ ∙ e)ᗮ} (z : (ℝ ∙ e)ᗮ) {r : ℝ} (hr : 0 < r)
     (h : volume S * ENNReal.ofReal (r / 2) ≤ c * volume (closedBall (0 : E) (4 * r))) :
@@ -165,13 +174,14 @@ private theorem volume_le_inv_two_mul (e : E) (he : ‖e‖ = 1) {c : ℝ≥0∞
     _ = 2⁻¹ * (ENNReal.ofReal (r ^ d) * volume (ball (0 : (ℝ ∙ e)ᗮ) 1)) *
           ENNReal.ofReal (r / 2) := by ring
 
-/-- The core estimate. Points `y + t • e` around which `A` is sparse below scale `ρ`, and from
-which the segment of length `δ` in the direction `σ • e` lies in `C ⊆ A`, are sorted by the height
-`σ * t` into slabs of thickness `δ / 2`. In every closed ball of radius `r` of the hyperplane, the
-base points `y` coming from one slab fill at most half of the ball. Indeed, take a point `b` of the
-slab over the ball at almost maximal height. Above every such base point, the segment of heights
-between `σ * t_b + r / 2` and `σ * t_b + r` lies in `C` and in the ball of radius `4 r` around `b`,
-where `A` is sparse. -/
+/-- The core estimate. Points $`y + t \cdot e` around which {lean}`A` is sparse below scale
+{lean}`ρ`, and from which the segment of length {lean}`δ` in the direction $`\sigma \cdot e` lies in
+$`C \subseteq A`, are sorted by the height $`\sigma \cdot t` into slabs of thickness $`\delta / 2`.
+In every closed ball of radius {lean}`r` of the hyperplane, the base points $`y` coming from one
+slab fill at most half of the ball. Indeed, take a point $`b` of the slab over the ball at almost
+maximal height. Above every such base point, the segment of heights between
+$`\sigma \cdot t_b + r / 2` and $`\sigma \cdot t_b + r` lies in {lean}`C` and in the ball of radius
+$`4 r` around $`b`, where {lean}`A` is sparse. -/
 private theorem volume_inter_closedBall_le (e : E) (he : ‖e‖ = 1) {A C : Set E}
     (hCA : C ≤ᵐ[volume] A) {c : ℝ≥0∞} (hc : IsSmallConst e c)
     {ρ δ σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (j : ℤ) (z : (ℝ ∙ e)ᗮ) {r : ℝ} (hr : 0 < r)
@@ -224,9 +234,10 @@ private theorem volume_inter_closedBall_le (e : E) (he : ‖e‖ = 1) {A C : Set
         measure_mono_ae (hCA.inter Filter.EventuallySubset.rfl)
     _ ≤ c * volume (closedBall (0 : E) (4 * r)) := hLb.1 _ ⟨by linarith, hrρ⟩
 
-/-- The points `y + t • e` around which `A` is sparse below scale `ρ`, and from which the segment
-of length `δ` in the direction `σ • e` lies in `C ⊆ A`, lie over a null set of the hyperplane.
-This is Claim 1 in the proof of Evans–Gariepy, Theorem 5.23. -/
+/-- The points $`y + t \cdot e` around which {lean}`A` is sparse below scale {lean}`ρ`, and from
+which the segment of length {lean}`δ` in the direction $`\sigma \cdot e` lies in $`C \subseteq A`,
+lie over a null set of the hyperplane. This is Claim 1 in the proof of Evans–Gariepy, Theorem 5.23.
+-/
 private theorem volume_setOf_exists_eq_zero (e : E) (he : ‖e‖ = 1) {A C : Set E}
     (hCA : C ≤ᵐ[volume] A) {c : ℝ≥0∞} (hc : IsSmallConst e c)
     {ρ δ σ : ℝ} (hρ : 0 < ρ) (hδ : 0 < δ) (hσ : σ = 1 ∨ σ = -1) :
@@ -247,8 +258,8 @@ private theorem volume_setOf_exists_eq_zero (e : E) (he : ‖e‖ = 1) {A C : Se
     have h2 := hr.2.trans_le (min_le_right _ _)
     exact volume_inter_closedBall_le e he hCA hc hσ j z hr.1 (by linarith) (by linarith)
 
-/-- A constant `c` small enough for `volume_setOf_exists_eq_zero` and for
-`not_sparseAt_compl_and_sparseAt`. -/
+/-- A constant $`c` small enough for {name}`volume_setOf_exists_eq_zero` and for
+{forward}`TauCeti.not_sparseAt_compl_and_sparseAt`. -/
 private theorem exists_const (e : E) :
     ∃ c : ℝ≥0∞, c ≠ 0 ∧ 2 * c < 1 ∧ IsSmallConst e c := by
   unfold IsSmallConst
@@ -264,8 +275,8 @@ private theorem exists_const (e : E) :
     calc min 4⁻¹ (Y / X) * X ≤ Y / X * X := by gcongr; exact min_le_right _ _
       _ = Y := ENNReal.div_mul_cancel hX0 hX
 
-/-- Around a point of the essential interior of a null-measurable set `s`, the complement is
-sparse at some scale `1 / (k + 1)`. -/
+/-- Around a point of the essential interior of a null-measurable set {lean}`s`, the complement is
+sparse at some scale $`1 / (k + 1)`. -/
 private theorem exists_nat_sparseAt_compl {s : Set E} (hs : NullMeasurableSet s volume) {x : E}
     (hx : x ∈ essentialInterior volume s) {c : ℝ≥0∞} (hc : c ≠ 0) :
     ∃ k : ℕ, SparseAt c (1 / (k + 1)) sᶜ x := by
@@ -287,7 +298,7 @@ private theorem exists_nat_sparseAt_compl {s : Set E} (hs : NullMeasurableSet s 
     _ ≤ c * volume (closedBall x r) := hlt.le
     _ = c * volume (closedBall (0 : E) r) := by rw [Measure.addHaar_closedBall_center]
 
-/-- A set and its complement cannot both be sparse around a point for `c < 1 / 2`. -/
+/-- A set and its complement cannot both be sparse around a point for $`c < 1 / 2`. -/
 private theorem not_sparseAt_compl_and_sparseAt [Nontrivial E] {s : Set E} {c : ℝ≥0∞}
     (hc : 2 * c < 1) {x : E} {ρ ρ' : ℝ} (hρ : 0 < ρ) (hρ' : 0 < ρ')
     (h : SparseAt c ρ sᶜ x) (h' : SparseAt c ρ' s x) : False := by
@@ -312,9 +323,9 @@ private theorem not_sparseAt_compl_and_sparseAt [Nontrivial E] {s : Set E} {c : 
 
 /-! ### Separating essential interior and exterior points on a line -/
 
-/-- On a line `t ↦ y + t • e` that avoids the null sets of `volume_setOf_exists_eq_zero` for the
-essential interior `I` and exterior `O` of `s`, an open interval of parameters covered by `I` and
-`O` misses one of them. -/
+/-- On a line $`t \mapsto y + t \cdot e` that avoids the null sets of
+{name}`volume_setOf_exists_eq_zero` for the essential interior $`I` and exterior $`O` of {lean}`s`,
+an open interval of parameters covered by $`I` and $`O` misses one of them. -/
 private theorem disjoint_or_disjoint_of_isPreconnected_lineSection [Nontrivial E] {s : Set E}
     (hs : NullMeasurableSet s volume) {c : ℝ≥0∞} (hc0 : c ≠ 0) (hc2 : 2 * c < 1) {e : E}
     {y : (ℝ ∙ e)ᗮ}
@@ -349,8 +360,8 @@ private theorem disjoint_or_disjoint_of_isPreconnected_lineSection [Nontrivial E
   · obtain ⟨m, hm⟩ := exists_nat_one_div_lt hδ
     exact hI σ hσ k m a ⟨ha, fun τ hτ => hall τ ⟨hτ.1, hτ.2.trans hm⟩⟩
 
-/-- The lines meeting a set of `volume_setOf_exists_eq_zero` at some scales `1 / (k + 1)` and
-`1 / (m + 1)` form a null set. -/
+/-- The lines meeting a set of {name}`volume_setOf_exists_eq_zero` at some scales $`1 / (k + 1)` and
+$`1 / (m + 1)` form a null set. -/
 private theorem ae_noSparseStart (e : E) (he : ‖e‖ = 1) {A C : Set E}
     (hCA : C ≤ᵐ[volume] A) {c : ℝ≥0∞} (hc : IsSmallConst e c) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ, NoSparseStart c A C y := by
@@ -364,13 +375,14 @@ private theorem ae_noSparseStart (e : E) (he : ‖e‖ = 1) {A C : Set E}
   rcases hσ with rfl | rfl
   exacts [h₁, hm₁]
 
-/-- **Essential boundaries of line sections.** Let `s` be a null-measurable set and `e` a unit
-vector. For almost every `y` in the orthogonal hyperplane, every point of the one-dimensional
-essential boundary of the line section `{t | y + t • e ∈ s}` lies in the closure of the set of
-parameters at which the line `t ↦ y + t • e` meets the essential boundary `∂ᵉs`.
+/-- *Essential boundaries of line sections.* Let {lean}`s` be a null-measurable set and {lean}`e` a
+unit vector. For almost every $`y` in the orthogonal hyperplane, every point of the one-dimensional
+essential boundary of the line section $`\{t \mid y + t \cdot e \in s\}` lies in the closure of the
+set of parameters at which the line $`t \mapsto y + t \cdot e` meets the essential boundary
+$`\partial^e s`.
 
-The closure cannot be dropped: there is a planar set `s` such that on every vertical line, a point
-of density one of `s` lies on the essential boundary of the line section (see the module
+The closure cannot be dropped: there is a planar set {lean}`s` such that on every vertical line, a
+point of density one of {lean}`s` lies on the essential boundary of the line section (see the module
 docstring). -/
 theorem ae_essentialBoundary_lineSection_subset_closure {s : Set E}
     (hs : NullMeasurableSet s volume) (e : E) (he : ‖e‖ = 1) :
@@ -408,15 +420,16 @@ theorem ae_essentialBoundary_lineSection_subset_closure {s : Set E}
     exact (mem_essentialBoundary.1 ht).1
       (essentialInterior_mono_ae hsub (interior_subset_essentialInterior htT))
 
-/-- **Essential boundaries of line sections.** Let `s` be a null-measurable set and `e` a unit
-vector. For almost every `y` in the orthogonal hyperplane, the following holds for every open set
-`U ⊆ ℝ`: if the line `t ↦ y + t • e` meets the essential boundary `∂ᵉs` at only finitely many
-parameters `t ∈ U`, then every point of `U` in the one-dimensional essential boundary of the line
-section `{t | y + t • e ∈ s}` is one of them.
+/-- *Essential boundaries of line sections.* Let {lean}`s` be a null-measurable set and {lean}`e` a
+unit vector. For almost every $`y` in the orthogonal hyperplane, the following holds for every open
+set $`U \subseteq \mathbb{R}`: if the line $`t \mapsto y + t \cdot e` meets the essential boundary
+$`\partial^e s` at only finitely many parameters $`t \in U`, then every point of $`U` in the
+one-dimensional essential boundary of the line section $`\{t \mid y + t \cdot e \in s\}` is one of
+them.
 
-The finiteness hypothesis cannot be dropped: there is a planar set `s` such that on every
-vertical line, a point of density one of `s` lies on the essential boundary of the line section
-(see the module docstring). -/
+The finiteness hypothesis cannot be dropped: there is a planar set {lean}`s` such that on every
+vertical line, a point of density one of {lean}`s` lies on the essential boundary of the line
+section (see the module docstring). -/
 theorem ae_essentialBoundary_lineSection_inter_subset {s : Set E}
     (hs : NullMeasurableSet s volume) (e : E) (he : ‖e‖ = 1) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ, ∀ U : Set ℝ, IsOpen U →
@@ -433,10 +446,11 @@ theorem ae_essentialBoundary_lineSection_inter_subset {s : Set E}
   rw [← hsep, hfin.isClosed.closure_eq] at h
   exact h.2
 
-/-- **Essential boundaries of line sections.** Let `s` be a null-measurable set and `e` a unit
-vector. For almost every `y` in the orthogonal hyperplane, if the line `t ↦ y + t • e` meets the
-essential boundary `∂ᵉs` in finitely many points, then the one-dimensional essential boundary of
-the line section `{t | y + t • e ∈ s}` consists of some of these points. -/
+/-- *Essential boundaries of line sections.* Let {lean}`s` be a null-measurable set and {lean}`e` a
+unit vector. For almost every $`y` in the orthogonal hyperplane, if the line
+$`t \mapsto y + t \cdot e` meets the essential boundary $`\partial^e s` in finitely many points,
+then the one-dimensional essential boundary of the line section $`\{t \mid y + t \cdot e \in s\}`
+consists of some of these points. -/
 theorem ae_essentialBoundary_lineSection_subset {s : Set E} (hs : NullMeasurableSet s volume)
     (e : E) (he : ‖e‖ = 1) :
     ∀ᵐ y : (ℝ ∙ e)ᗮ, {t : ℝ | (y : E) + t • e ∈ essentialBoundary volume s}.Finite →

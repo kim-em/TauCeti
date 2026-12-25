@@ -10,48 +10,55 @@ public import Mathlib.Probability.ConditionalProbability
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.ConditionalProbability
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning a finite product measure on the coordinates that leave a set
 
-Let `μ` be a finite measure on `α` and `S` a measurable set with `μ S ≠ 0`. Under the product
-`Measure.pi fun _ : ι ↦ μ`, the set of coordinates lying outside `S` is random. Fixing it to be
-exactly `T`, the coordinates outside `T` become independent with the conditional law `μ[|S]`.
-This file records that factorization and the truncation bound it yields.
+Let $`\mu` be a finite measure on $`\alpha` and $`S` a measurable set with $`\mu S \ne 0`. Under the
+product {name}`MeasureTheory.Measure.pi` of copies of $`\mu`
+indexed by $`\iota`, the set of coordinates lying outside $`S` is random. Fixing it
+to be exactly $`T`, the coordinates outside $`T` become independent with the conditional law
+$`\mu[|S]`. This file records that factorization and the truncation bound it yields.
 
 ## Main results
 
-* `MeasureTheory.Measure.pi_restrict_eq_pow_smul_pi_cond`: for `μ S ≠ ∞`, the product of copies
-  of `μ` restricted to `S` is `μ S ^ card ι` times the product of copies of `μ[|S]`.
-* `MeasureTheory.Measure.pi_inter_setOf_forall_mem_iff_eq_mul`: for an event `A` that does not
-  depend on the coordinates in `T`, the product measure of `A` together with the configuration
-  "the coordinates outside `S` are exactly those in `T`" is the measure of the configuration
-  times the measure of `A` under `Measure.pi fun _ ↦ μ[|S]`.
-* `MeasureTheory.Measure.pi_le_pi_lt_card_add_of_forall_card_le`: an event that forces, for
-  each configuration `T` with at most `M` elements, an event `A T` not depending on the
-  coordinates in `T`, has probability at most the probability of more than `M` coordinates
-  outside `S` plus a uniform bound on the probabilities of the `A T` under the conditional
+* {forward}`MeasureTheory.Measure.pi_restrict_eq_pow_smul_pi_cond`: for $`\mu S \ne \infty`, the
+  product of copies of $`\mu` restricted to $`S` is $`\mu(S)^{\operatorname{card} \iota}` times the
+  product of copies of $`\mu[|S]`.
+* {forward}`MeasureTheory.Measure.pi_inter_setOf_forall_mem_iff_eq_mul`: for an event $`A` that does
+  not depend on the coordinates in $`T`, the product measure of $`A` together with the configuration
+  "the coordinates outside $`S` are exactly those in $`T`" is the measure of the configuration times
+  the measure of $`A` under the product measure {name}`MeasureTheory.Measure.pi` of copies of
+  $`\mu[|S]`.
+* {forward}`MeasureTheory.Measure.pi_le_pi_lt_card_add_of_forall_card_le`: an event that forces, for
+  each configuration $`T` with at most $`M` elements, an event $`A(T)` not depending on the
+  coordinates in $`T`, has probability at most the probability of more than $`M` coordinates
+  outside $`S` plus a uniform bound on the probabilities of the $`A(T)` under the conditional
   product.
-* `MeasureTheory.Measure.pi_le_choose_mul_pow_add_of_forall_card_le`: the same bound with the
-  probability of more than `M` coordinates outside `S` replaced by
-  `(card ι).choose (M + 1) * μ Sᶜ ^ (M + 1)`.
-* `MeasureTheory.Measure.pi_le_pi_cond_add_card_mul`: the case `M = 0`, for arbitrary sets: an
-  event has probability at most its probability under `Measure.pi fun _ ↦ μ[|S]` plus
-  `card ι * μ Sᶜ`.
-* `ProbabilityTheory.cond_pi_real_singleton`: the real mass of a point under a finite product
-  measure conditioned on an event `s` is the product of the masses of the coordinates divided by
-  the mass of `s` when the point is in `s`, and `0` otherwise.
+* {forward}`MeasureTheory.Measure.pi_le_choose_mul_pow_add_of_forall_card_le`: the same bound with
+  the probability of more than $`M` coordinates outside $`S` replaced by
+  $`\binom{\operatorname{card} \iota}{M + 1} \cdot \mu(S^c)^{M + 1}`.
+* {forward}`MeasureTheory.Measure.pi_le_pi_cond_add_card_mul`: the case $`M = 0`, for arbitrary
+  sets: an event has probability at most its probability under the product measure
+  {name}`MeasureTheory.Measure.pi` of copies of $`\mu[|S]` plus
+  $`\operatorname{card} \iota \cdot \mu(S^c)`.
+* {forward}`ProbabilityTheory.cond_pi_real_singleton`: the real mass of a point under a finite
+  product measure conditioned on an event $`s` is the product of the masses of the coordinates
+  divided by the mass of $`s` when the point is in $`s`, and $`0` otherwise.
 
 ## Implementation notes
 
 This is the conditioning step in the truncation arguments for random vectors with finite
-variance entries: Tao and Vu, *Random matrices: the circular law* (2008), Proposition 5.1, and
-Bordenave and Chafaï, *Around the circular law* (2012), Lemma 4.13, condition on the set of
+variance entries: Tao and Vu, _Random matrices: the circular law_ (2008), Proposition 5.1, and
+Bordenave and Chafaï, _Around the circular law_ (2012), Lemma 4.13, condition on the set of
 large entries of a random vector and apply a concentration inequality to the remaining
-entries, whose conditional law is bounded. A union bound over all possible sets `T` would lose
+entries, whose conditional law is bounded. A union bound over all possible sets $`T` would lose
 a factor of the number of such sets; conditioning on the exact configuration avoids it, since
-the configurations are disjoint. The binomial bound on the number of coordinates outside `S`
-comes from `TauCeti.Probability.measure_exists_le_card_filter_mem_le`.
+the configurations are disjoint. The binomial bound on the number of coordinates outside $`S`
+comes from {name}`TauCeti.Probability.measure_exists_le_card_filter_mem_le`.
 -/
 
 public section
@@ -65,9 +72,9 @@ namespace MeasureTheory.Measure
 
 variable {ι α : Type*} [Fintype ι] [MeasurableSpace α]
 
-/-- For a set `S` of finite measure, the product of copies of the restriction of `μ` to `S` is
-the product of copies of the conditional law `μ[|S]`, scaled by `μ S` to the power of the number
-of factors. -/
+/-- For a set {lean}`S` of finite measure, the product of copies of the restriction of {lean}`μ` to
+{lean}`S` is the product of copies of the conditional law $`\mu[|S]`, scaled by {lean}`μ S` to the
+power of the number of factors. -/
 theorem pi_restrict_eq_pow_smul_pi_cond (μ : Measure α) (S : Set α) (hμS : μ S ≠ ∞) :
     Measure.pi (fun _ : ι ↦ μ.restrict S) =
       μ S ^ Fintype.card ι • Measure.pi (fun _ : ι ↦ μ[|S]) := by
@@ -79,10 +86,10 @@ theorem pi_restrict_eq_pow_smul_pi_cond (μ : Measure α) (S : Set α) (hμS : �
   rw [hrestrict, Measure.pi_smul, Finset.prod_const, Finset.card_univ, ENNReal.smul_def,
     ENNReal.coe_pow, ENNReal.coe_toNNReal hμS]
 
-/-- Conditioning a product of copies of `μ` on the exact set `T` of coordinates outside `S`:
-for an event `A` that does not depend on the coordinates in `T`, the product measure of
-`A` together with this configuration factors as the measure of the configuration times the
-probability of `A` when every coordinate has the conditional law `μ[|S]`. -/
+/-- Conditioning a product of copies of {lean}`μ` on the exact set {lean}`T` of coordinates outside
+{lean}`S`: for an event {lean}`A` that does not depend on the coordinates in {lean}`T`, the product
+measure of {lean}`A` together with this configuration factors as the measure of the configuration
+times the probability of {lean}`A` when every coordinate has the conditional law $`\mu[|S]`. -/
 theorem pi_inter_setOf_forall_mem_iff_eq_mul (μ : Measure α) [IsFiniteMeasure μ]
     {S : Set α} (hS : MeasurableSet S) (hμS : μ S ≠ 0) (T : Finset ι) {A : Set (ι → α)}
     (hA : MeasurableSet A) (hAT : DependsOn (· ∈ A) (↑T : Set ι)ᶜ) :
@@ -147,12 +154,12 @@ theorem pi_inter_setOf_forall_mem_iff_eq_mul (μ : Measure α) [IsFiniteMeasure 
   simp only [Measure.pi_pi, Finset.prod_const, Finset.card_univ]
 
 open scoped Classical in
-/-- Truncation by conditioning on the set of large coordinates. Let `E` be an event in the
-product of copies of `μ` such that, on `E`, whenever the set `T` of coordinates outside `S`
-has at most `M` elements, the event `A T` occurs, where `A T` does not depend on the
-coordinates in `T`. If each such `A T` has probability at most `b` when every coordinate has
-the conditional law `μ[|S]`, then `E` has probability at most `b` plus the probability that
-more than `M` coordinates lie outside `S`. -/
+/-- Truncation by conditioning on the set of large coordinates. Let {lean}`E` be an event in the
+product of copies of {lean}`μ` such that, on {lean}`E`, whenever the set $`T` of coordinates outside
+{lean}`S` has at most {lean}`M` elements, the event $`A(T)` occurs, where $`A(T)` does not depend on
+the coordinates in $`T`. If each such $`A(T)` has probability at most {lean}`b` when every
+coordinate has the conditional law $`\mu[|S]`, then {lean}`E` has probability at most {lean}`b` plus
+the probability that more than {lean}`M` coordinates lie outside {lean}`S`. -/
 theorem pi_le_pi_lt_card_add_of_forall_card_le (μ : Measure α) [IsProbabilityMeasure μ]
     {S : Set α} (hS : MeasurableSet S) (hμS : μ S ≠ 0) (M : ℕ) {E : Set (ι → α)}
     (A : Finset ι → Set (ι → α)) (hA : ∀ T : Finset ι, T.card ≤ M → MeasurableSet (A T))
@@ -201,10 +208,10 @@ theorem pi_le_pi_lt_card_add_of_forall_card_le (μ : Measure α) [IsProbabilityM
         exact mul_le_of_le_one_left' prob_le_one
 
 open scoped Classical in
-/-- Truncation by conditioning on the set of large coordinates, with the number of large
-coordinates bounded by the union bound over `(M + 1)`-element sets of coordinates: under the
-hypotheses of `MeasureTheory.Measure.pi_le_pi_lt_card_add_of_forall_card_le`, the event `E` has
-probability at most `(card ι).choose (M + 1) * μ Sᶜ ^ (M + 1) + b`. -/
+/-- Truncation by conditioning on the set of large coordinates, with the number of large coordinates
+bounded by the union bound over $`(M + 1)`-element sets of coordinates: under the hypotheses of
+{name}`MeasureTheory.Measure.pi_le_pi_lt_card_add_of_forall_card_le`, the event {lean}`E` has
+probability at most {lean}`(Fintype.card ι).choose (M + 1) * μ Sᶜ ^ (M + 1) + b`. -/
 theorem pi_le_choose_mul_pow_add_of_forall_card_le (μ : Measure α) [IsProbabilityMeasure μ]
     {S : Set α} (hS : MeasurableSet S) (hμS : μ S ≠ 0) (M : ℕ) {E : Set (ι → α)}
     (A : Finset ι → Set (ι → α)) (hA : ∀ T : Finset ι, T.card ≤ M → MeasurableSet (A T))
@@ -231,10 +238,10 @@ theorem pi_le_choose_mul_pow_add_of_forall_card_le (μ : Measure α) [IsProbabil
     _ ≤ _ := hcount
     _ = _ := by rw [Fintype.sum_unique]
 
-/-- **Truncating every coordinate.** Replacing the law `μ` of each of the i.i.d. coordinates by
-its conditioning `μ[|S]` on a set `S` lowers the probability of an event by at most
-`card ι * μ Sᶜ`, the union bound on the probability that some coordinate leaves `S`. Neither the
-event nor `S` need be measurable. -/
+/-- *Truncating every coordinate.* Replacing the law {lean}`μ` of each of the i.i.d. coordinates by
+its conditioning $`\mu[|S]` on a set {lean}`S` lowers the probability of an event by at most
+$`\operatorname{card} \iota \cdot \mu(S^c)`, the union bound on the probability that some coordinate
+leaves {lean}`S`. Neither the event nor {lean}`S` need be measurable. -/
 theorem pi_le_pi_cond_add_card_mul (μ : Measure α) [IsProbabilityMeasure μ] (S : Set α)
     (E : Set (ι → α)) :
     Measure.pi (fun _ : ι ↦ μ) E ≤ Measure.pi (fun _ : ι ↦ μ[|S]) E + Fintype.card ι * μ Sᶜ := by
@@ -275,9 +282,10 @@ end MeasureTheory.Measure
 
 namespace ProbabilityTheory
 
-/-- The real mass of a point `w` under a finite product of σ-finite measures conditioned on an
-event `s` is the product of the real masses of the coordinates of `w` divided by the real mass
-of `s` when `w ∈ s`, and `0` otherwise. The event `s` need not be measurable. -/
+/-- The real mass of a point {lean}`w` under a finite product of σ-finite measures conditioned on an
+event {lean}`s` is the product of the real masses of the coordinates of {lean}`w` divided by the
+real mass of {lean}`s` when $`w \in s`, and $`0` otherwise. The event {lean}`s` need not be
+measurable. -/
 theorem cond_pi_real_singleton {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] [∀ i, MeasurableSingletonClass (α i)]
     (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] (s : Set (∀ i, α i)) (w : ∀ i, α i)

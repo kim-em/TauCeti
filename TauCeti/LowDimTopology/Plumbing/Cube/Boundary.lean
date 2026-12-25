@@ -9,34 +9,39 @@ public import Mathlib.Algebra.CharP.Two
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.LowDimTopology.Plumbing.Cube.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cubical boundary of plumbing cubes over `𝔽₂`
+# The cubical boundary of plumbing cubes over $`\mathbb{F}_2`
 
-The cubical boundary over `𝔽₂` (`TauCeti.PlumbingCube.cubicalBoundary`) sends a plumbing cube to
-the sum of its codimension-one faces (`TauCeti.PlumbingCube.faceSum`), its lower and upper face in
-each of its directions, without the powers of `U` of the lattice differential. It does not depend
-on a plumbing graph or on characteristic weights.
+The cubical boundary over $`\mathbb{F}_2` ({forward}`TauCeti.PlumbingCube.cubicalBoundary`) sends a
+plumbing cube to the sum of its codimension-one faces ({forward}`TauCeti.PlumbingCube.faceSum`), its
+lower and upper face in each of its directions, without the powers of $`U` of the lattice
+differential. It does not depend on a plumbing graph or on characteristic weights.
 
-It squares to zero (`TauCeti.PlumbingCube.cubicalBoundary_comp_self`): the boundary of the faces of
-a cube reaches each codimension-two face twice, once through each of the two directions it misses,
-and the two contributions cancel over `𝔽₂`. The faces of a `(q + 1)`-dimensional cube are
-`q`-dimensional (`TauCeti.PlumbingCube.dimension_of_mem_support_faceSum`), so the boundary lowers
-the dimension of cubes by one.
+It squares to zero ({forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_self`): the boundary of the
+faces of a cube reaches each codimension-two face twice, once through each of the two directions it
+misses, and the two contributions cancel over $`\mathbb{F}_2`. The faces of a $`(q + 1)`-dimensional
+cube are $`q`-dimensional ({forward}`TauCeti.PlumbingCube.dimension_of_mem_support_faceSum`), so the
+boundary lowers the dimension of cubes by one.
 
 ## Main definitions
 
-* `TauCeti.PlumbingCube.faceSum`: the sum over `𝔽₂` of the codimension-one faces of a cube.
-* `TauCeti.PlumbingCube.cubicalBoundary`: the cubical boundary over `𝔽₂`.
+* {forward}`TauCeti.PlumbingCube.faceSum`: the sum over $`\mathbb{F}_2` of the codimension-one faces
+  of a cube.
+* {forward}`TauCeti.PlumbingCube.cubicalBoundary`: the cubical boundary over $`\mathbb{F}_2`.
 
 ## Main results
 
-* `TauCeti.PlumbingCube.cubicalBoundary_eq_zero_of_forall_directions_eq_empty`: a chain on
+* {forward}`TauCeti.PlumbingCube.cubicalBoundary_eq_zero_of_forall_directions_eq_empty`: a chain on
   zero-dimensional cubes has vanishing boundary.
-* `TauCeti.PlumbingCube.cubicalBoundary_faceSum`: the boundary of the faces of a cube vanishes.
-* `TauCeti.PlumbingCube.cubicalBoundary_comp_self`: the cubical boundary squares to zero.
-* `TauCeti.PlumbingCube.dimension_of_mem_support_faceSum`: the faces of a `(q + 1)`-dimensional
-  cube are `q`-dimensional.
+* {forward}`TauCeti.PlumbingCube.cubicalBoundary_faceSum`: the boundary of the faces of a cube
+  vanishes.
+* {forward}`TauCeti.PlumbingCube.cubicalBoundary_comp_self`: the cubical boundary squares to zero.
+* {forward}`TauCeti.PlumbingCube.dimension_of_mem_support_faceSum`: the faces of a
+  $`(q + 1)`-dimensional cube are $`q`-dimensional.
 -/
 
 public section
@@ -47,20 +52,20 @@ namespace PlumbingCube
 
 variable {V : Type*} [DecidableEq V]
 
-/-- The sum over `𝔽₂` of the codimension-one faces of a cube: its lower and its upper face in
-each of its directions. -/
+/-- The sum over $`\mathbb{F}_2` of the codimension-one faces of a cube: its lower and its upper
+face in each of its directions. -/
 noncomputable def faceSum (C : PlumbingCube V) : PlumbingCube V →₀ ZMod 2 :=
   C.directions.attach.sum fun v =>
     Finsupp.single (C.lowerFace v v.property) 1 + Finsupp.single (C.upperFace v v.property) 1
 
-/-- The defining formula of `TauCeti.PlumbingCube.faceSum`. -/
+/-- The defining formula of {name}`TauCeti.PlumbingCube.faceSum`. -/
 theorem faceSum_def (C : PlumbingCube V) :
     C.faceSum = C.directions.attach.sum fun v =>
       Finsupp.single (C.lowerFace v v.property) 1 + Finsupp.single (C.upperFace v v.property) 1 :=
   (rfl)
 
-/-- The faces of a cube with base point `x`: in each of its directions `v`, the cubes with `v`
-erased and base point `x` or `x + E_v`. -/
+/-- The faces of a cube with base point $`x`: in each of its directions $`v`, the cubes with $`v`
+erased and base point $`x` or $`x + E_v`. -/
 theorem faceSum_eq_sum (C : PlumbingCube V) :
     C.faceSum = ∑ v ∈ C.directions,
       (Finsupp.single ⟨C.base, C.directions.erase v⟩ 1 +
@@ -71,8 +76,9 @@ theorem faceSum_eq_sum (C : PlumbingCube V) :
   congr 2 <;> ext1 <;> simp
 
 variable (V) in
-/-- The **cubical boundary** over `𝔽₂` of chains of plumbing cubes: the `𝔽₂`-linear map sending a
-cube to the sum of its codimension-one faces (`TauCeti.PlumbingCube.faceSum`). -/
+/-- The *cubical boundary* over $`\mathbb{F}_2` of chains of plumbing cubes: the
+$`\mathbb{F}_2`-linear map sending a cube to the sum of its codimension-one faces
+({name}`TauCeti.PlumbingCube.faceSum`). -/
 noncomputable def cubicalBoundary :
     (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube V →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) faceSum
@@ -145,12 +151,12 @@ theorem cubicalBoundary_cubicalBoundary (c : PlumbingCube V →₀ ZMod 2) :
   | add c d hc hd => simp [hc, hd]
   | single C a => simp
 
-/-- **The cubical boundary squares to zero.** -/
+/-- *The cubical boundary squares to zero.* -/
 theorem cubicalBoundary_comp_self : (cubicalBoundary V).comp (cubicalBoundary V) = 0 :=
   LinearMap.ext cubicalBoundary_cubicalBoundary
 
 
-/-- The faces of a `(q + 1)`-dimensional cube are `q`-dimensional. -/
+/-- The faces of a $`(q + 1)`-dimensional cube are {lean}`q`-dimensional. -/
 theorem dimension_of_mem_support_faceSum {q : ℕ}
     {C D : PlumbingCube V} (hC : C.dimension = q + 1) (hD : D ∈ C.faceSum.support) :
     D.dimension = q := by

@@ -8,43 +8,49 @@ module
 public import Mathlib.Dynamics.SymbolicDynamics.Basic
 public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylinder sets of the full shift as measurable sets
 
-Mathlib's cylinder set `SymbolicDynamics.FullShift.cylinder U x = {y : y = x on U}`, for a finite
-set `U` of indices, is the cylinder event `MeasureTheory.cylinder U {x|_U}` of a single pattern.
-This file records that cylinder sets are measurable when the alphabet has measurable singletons,
-that the intersection of two cylinder sets is a cylinder set on the union of their supports, and
-that the cylinder sets, and those of a fixed configuration, form π-systems. Under a product of
-probability measures `μ i` on the coordinates, the cylinder set of `x` on `U` has measure
-`∏ i ∈ U, μ i {x i}`; for a constant family `μ i = p` this is the Bernoulli measure of a cylinder.
-Over the alphabet `Bool`, the cylinder sets `{x : x = 1 on F}` of the constant `1` alone generate
-the product σ-algebra, so a finite measure on `I → Bool` is determined by its values on them, and a
-finite measure on a set of such configurations by its values on their traces. On two-sided paths
-`ℤ → A` over a countable alphabet with measurable singletons, a finite measure is determined by
-the masses of the events fixing finitely many consecutive coordinates, the form in which the laws
-of stationary Markov chains are specified.
+Mathlib's cylinder set {name}`SymbolicDynamics.FullShift.cylinder` applied to $`U` and $`x`, which
+is $`\{y : y = x \text{ on } U\}`, for a finite set $`U` of indices, is the cylinder event
+{name}`MeasureTheory.cylinder` applied to $`U` and the single pattern $`\{x|_U\}`. This file
+records that cylinder sets are measurable when the alphabet has measurable singletons, that the
+intersection of two cylinder sets is a cylinder set on the union of their supports, and that the
+cylinder sets, and those of a fixed configuration, form π-systems. Under a product of probability
+measures $`\mu i` on the coordinates, the cylinder set of $`x` on $`U` has measure
+$`\prod_{i \in U} \mu(i)(\{x(i)\})`; for a constant family $`\mu i = p` this is the Bernoulli
+measure of a cylinder. Over the alphabet {name}`Bool`, the cylinder sets
+$`\{x : x = 1 \text{ on } F\}` of the constant $`1` alone generate the product σ-algebra, so
+a finite measure on {forward_lean}`I → Bool` is determined by its values on them, and a finite
+measure on a set of such configurations by its values on their traces. On two-sided paths
+$`\mathbb{Z} \to A` over a countable alphabet with measurable singletons, a finite measure is
+determined by the masses of the events fixing finitely many consecutive coordinates, the form in
+which the laws of stationary Markov chains are specified.
 
 ## Main results
 
-* `SymbolicDynamics.FullShift.cylinder_eq_cylinder_singleton`
-* `SymbolicDynamics.FullShift.measurableSet_cylinder`
-* `SymbolicDynamics.FullShift.cylinder_inter_cylinder`
-* `SymbolicDynamics.FullShift.isPiSystem_cylinder`
-* `SymbolicDynamics.FullShift.isPiSystem_cylinder_fixed`
-* `SymbolicDynamics.FullShift.infinitePi_cylinder`
-* `SymbolicDynamics.FullShift.measure_ext_of_cylinder`: over a countable alphabet with measurable
-  singletons, a finite measure is determined by its values on the cylinder sets.
-* `TauCeti.measure_ext_of_forall_setOf_add_eq`: on integer-indexed paths over a countable
+* {forward}`SymbolicDynamics.FullShift.cylinder_eq_cylinder_singleton`
+* {forward}`SymbolicDynamics.FullShift.measurableSet_cylinder`
+* {forward}`SymbolicDynamics.FullShift.cylinder_inter_cylinder`
+* {forward}`SymbolicDynamics.FullShift.isPiSystem_cylinder`
+* {forward}`SymbolicDynamics.FullShift.isPiSystem_cylinder_fixed`
+* {forward}`SymbolicDynamics.FullShift.infinitePi_cylinder`
+* {forward}`SymbolicDynamics.FullShift.measure_ext_of_cylinder`: over a countable alphabet with
+  measurable singletons, a finite measure is determined by its values on the cylinder sets.
+* {forward}`TauCeti.measure_ext_of_forall_setOf_add_eq`: on integer-indexed paths over a countable
   alphabet with measurable singletons, a finite measure is determined by the masses of
   consecutive-coordinate windows.
-* `TauCeti.measurableSpace_pi_eq_generateFrom_cylinder_true`: the cylinder sets of the constant
-  `1` generate the product σ-algebra on `I → Bool`.
-* `TauCeti.measure_ext_of_cylinder_true`: a finite measure on `I → Bool` is determined by its
-  values on the cylinder sets of the constant `1`.
-* `TauCeti.measure_ext_of_preimage_cylinder_true`: a finite measure on a set of `Bool`-valued
-  configurations is determined by its values on the traces of these cylinder sets.
+* {forward}`TauCeti.measurableSpace_pi_eq_generateFrom_cylinder_true`: the cylinder sets of the
+  constant $`1` generate the product σ-algebra on {forward_lean}`I → Bool`.
+* {forward}`TauCeti.measure_ext_of_cylinder_true`: a finite measure on {forward_lean}`I → Bool` is
+  determined by its values on the cylinder sets of the constant $`1`.
+* {forward}`TauCeti.measure_ext_of_preimage_cylinder_true`: a finite measure on a set of
+  {name}`Bool`-valued configurations is determined by its values on the traces of these cylinder
+  sets.
 -/
 
 public section
@@ -55,8 +61,8 @@ namespace SymbolicDynamics.FullShift
 
 variable {G A : Type*}
 
-/-- A cylinder set is the cylinder event, in the sense of `MeasureTheory.cylinder`, of the single
-pattern `x|_U`. -/
+/-- A cylinder set is the cylinder event, in the sense of {name}`MeasureTheory.cylinder`, of the
+single pattern $`x|_U`. -/
 theorem cylinder_eq_cylinder_singleton (U : Finset G) (x : G → A) :
     FullShift.cylinder U x = MeasureTheory.cylinder (α := fun _ : G => A) U {U.restrict x} := by
   ext y
@@ -102,19 +108,20 @@ theorem isPiSystem_cylinder_fixed (x : G → A) :
   rintro _ ⟨U, rfl⟩ _ ⟨V, rfl⟩ -
   exact ⟨U ∪ V, (cylinder_union U V x).symm⟩
 
-/-- **Measure of a cylinder set.** Under the product `Measure.infinitePi μ` of probability measures,
-the cylinder set of configurations agreeing with `x` on a finite set `U` of coordinates has measure
-`∏ i ∈ U, μ i {x i}`. For `μ = fun _ ↦ p` this is the Bernoulli measure of a cylinder. -/
+/-- *Measure of a cylinder set.* Under the product {lean}`Measure.infinitePi μ` of probability
+measures, the cylinder set of configurations agreeing with {lean}`x` on a finite set {lean}`U` of
+coordinates has measure {lean}`∏ i ∈ U, μ i {x i}`. For {forward_lean}`μ = fun _ ↦ p` this is the
+Bernoulli measure of a cylinder. -/
 theorem infinitePi_cylinder [MeasurableSpace A] [MeasurableSingletonClass A] (μ : G → Measure A)
     [∀ i, IsProbabilityMeasure (μ i)] (U : Finset G) (x : G → A) :
     Measure.infinitePi μ (FullShift.cylinder U x) = ∏ i ∈ U, μ i {x i} := by
   rw [cylinder_eq_set_pi]
   exact Measure.infinitePi_pi _ fun i _ ↦ measurableSet_singleton (x i)
 
-/-- **A finite measure is determined by its cylinder sets.** Over a countable alphabet with
+/-- *A finite measure is determined by its cylinder sets.* Over a countable alphabet with
 measurable singletons, two measures, the first finite, that agree on every cylinder set are equal:
-the law of the restriction to a finite set `U` of coordinates is determined by its values on
-singletons, whose preimages are cylinder sets on `U`, and a finite measure on `G → A` is the
+the law of the restriction to a finite set $`U` of coordinates is determined by its values on
+singletons, whose preimages are cylinder sets on $`U`, and a finite measure on $`G \to A` is the
 projective limit of these laws. -/
 theorem measure_ext_of_cylinder [MeasurableSpace A] [MeasurableSingletonClass A] [Countable A]
     {μ ν : Measure (G → A)} [IsFiniteMeasure μ]
@@ -141,7 +148,7 @@ open SymbolicDynamics
 
 variable {I : Type*} {X : Set (I → Bool)}
 
-/-- The cylinder sets of the constant `1` generate the product σ-algebra on `Bool`-valued
+/-- The cylinder sets of the constant $`1` generate the product σ-algebra on {name}`Bool`-valued
 configurations. -/
 theorem measurableSpace_pi_eq_generateFrom_cylinder_true :
     (inferInstance : MeasurableSpace (I → Bool)) = MeasurableSpace.generateFrom
@@ -164,9 +171,9 @@ theorem measurableSpace_pi_eq_generateFrom_cylinder_true :
   · rintro _ ⟨F, rfl⟩
     exact FullShift.measurableSet_cylinder _ _
 
-/-- **The cylinder sets of the constant `1` determine a finite measure.** Two measures on
-`Bool`-valued configurations, the first finite, that give equal mass to the set of configurations
-equal to `1` on `F`, for every finite set `F` of indices, are equal. -/
+/-- *The cylinder sets of the constant $`1` determine a finite measure.* Two measures on
+{name}`Bool`-valued configurations, the first finite, that give equal mass to the set of
+configurations equal to $`1` on $`F`, for every finite set $`F` of indices, are equal. -/
 theorem measure_ext_of_cylinder_true {μ ν : Measure (I → Bool)} [IsFiniteMeasure μ]
     (h : ∀ F : Finset I,
       μ (FullShift.cylinder F fun _ => true) = ν (FullShift.cylinder F fun _ => true)) :
@@ -177,9 +184,9 @@ theorem measure_ext_of_cylinder_true {μ ν : Measure (I → Bool)} [IsFiniteMea
   ext
   simp [eq_comm]
 
-/-- **The traces of the cylinder sets of the constant `1` determine a finite measure.** Two
-measures on a set of `Bool`-valued configurations, the first finite, that give equal mass to the
-set of configurations equal to `1` on `F`, for every finite set `F` of indices, are equal. -/
+/-- *The traces of the cylinder sets of the constant $`1` determine a finite measure.* Two measures
+on a set of {name}`Bool`-valued configurations, the first finite, that give equal mass to the set of
+configurations equal to $`1` on $`F`, for every finite set $`F` of indices, are equal. -/
 theorem measure_ext_of_preimage_cylinder_true {μ ν : Measure X} [IsFiniteMeasure μ]
     (h : ∀ F : Finset I, μ ((↑) ⁻¹' FullShift.cylinder F fun _ => true) =
       ν ((↑) ⁻¹' FullShift.cylinder F fun _ => true)) :
@@ -194,9 +201,9 @@ theorem measure_ext_of_preimage_cylinder_true {μ ν : Measure X} [IsFiniteMeasu
   rw [← Measure.map_apply measurable_subtypeVal ht, hmap,
     Measure.map_apply measurable_subtypeVal ht]
 
-/-- **A finite measure on two-sided paths is determined by its window cylinders.** Over a
-countable alphabet with measurable singletons, two measures on `ℤ → A`, the first finite, that
-give the same mass to every event `ω (i + k) = x k` for `k = 0, …, n` are equal. -/
+/-- *A finite measure on two-sided paths is determined by its window cylinders.* Over a countable
+alphabet with measurable singletons, two measures on $`\mathbb{Z} \to A`, the first finite, that
+give the same mass to every event $`\omega (i + k) = x k` for $`k = 0, \ldots, n` are equal. -/
 theorem measure_ext_of_forall_setOf_add_eq {A : Type*} [MeasurableSpace A]
     [MeasurableSingletonClass A] [Countable A] {μ ν : Measure (ℤ → A)} [IsFiniteMeasure μ]
     (h : ∀ (i : ℤ) (n : ℕ) (x : Fin (n + 1) → A),

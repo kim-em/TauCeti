@@ -8,43 +8,51 @@ module
 public import TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic
 public import TauCeti.Probability.Martingale.BinaryModel
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary digits of the unit interval
 
-The binary digit `TauCeti.unitInterval.binaryDigit i x` of a point `x` of the unit interval `I` is
-the parity of the index `cellIdx (2 ^ (i + 1)) x` of the dyadic cell of level `i + 1` containing
-`x`: it is `true` when `x` lies in the right half of its dyadic cell of level `i`. These are the
-usual binary digits of `x`, except at `x = 1`, which lies in the top cell of every level and so has
-all digits `true`; this keeps the prefix cells equal, not just almost equal, to the dyadic cells.
+The binary digit {forward_lean}`TauCeti.unitInterval.binaryDigit i x` of a point $`x` of the unit
+interval $`I` is the parity of the index
+{forward_lean (ns := TauCeti.unitInterval)}`cellIdx (2 ^ (i + 1)) x` of the dyadic cell of level
+$`i + 1` containing $`x`: it is {name}`true` when $`x` lies in the right half of its dyadic cell of
+level $`i`. These are the usual binary digits of $`x`, except at $`x = 1`, which lies in the top
+cell of every level and so has all digits {name}`true`; this keeps the prefix cells equal, not just
+almost equal, to the dyadic cells.
 
-The first `j` digits (`TauCeti.bitPrefix binaryDigit j`) determine exactly the dyadic cell of
-level `j`. Each word of length `j` is the prefix of exactly the points of one cell
-(`TauCeti.unitInterval.exists_bitPrefix_binaryDigit_preimage_singleton`), so the first `j`
-digits are uniformly distributed on the sign cube: the digits are independent fair bits. The atom
-of the dyadic filtration at step `2 ^ j` containing `x` is the set of points sharing the first `j`
-digits of `x`, so conditioning on that step averages over these prefix cells.
+The first $`j` digits ({forward_lean (ns := TauCeti.unitInterval)}`TauCeti.bitPrefix binaryDigit j`)
+determine exactly the dyadic cell of level $`j`. Each word of length $`j` is the prefix of exactly
+the points of one cell
+({forward}`TauCeti.unitInterval.exists_bitPrefix_binaryDigit_preimage_singleton`), so the first $`j`
+digits are uniformly distributed on the sign cube: the digits are independent fair bits. The atom of
+the dyadic filtration at step $`2^j` containing $`x` is the set of points sharing the first $`j`
+digits of $`x`, so conditioning on that step averages over these prefix cells.
 
 ## Main definitions
 
-* `TauCeti.unitInterval.binaryDigit`: the binary digits of a point of the unit interval.
+* {forward}`TauCeti.unitInterval.binaryDigit`: the binary digits of a point of the unit interval.
 
 ## Main results
 
-* `TauCeti.unitInterval.exists_bitPrefix_binaryDigit_preimage_singleton`: the points with
-  prescribed first `j` digits form a dyadic cell of level `j`.
-* `TauCeti.unitInterval.volume_bitPrefix_binaryDigit_preimage_singleton` and
-  `TauCeti.unitInterval.map_bitPrefix_binaryDigit`: these cells have volume `2⁻¹ ^ j`, so the first
-  `j` digits are uniformly distributed on the sign cube.
-* `TauCeti.unitInterval.memLp_comp_bitPrefix_binaryDigit`: a function of the first `j` digits lies
-  in every `Lᵖ`.
-* `TauCeti.unitInterval.dyadicCell_dyadicAtom_two_pow`: the atom of `dyadicFiltration (2 ^ j)`
-  containing `x` is the set of points with the same first `j` digits.
-* `TauCeti.unitInterval.condExp_dyadicFiltration_two_pow_ae_eq`: conditioning on
-  `dyadicFiltration (2 ^ j)` averages over the points with the same first `j` digits.
-* `MeasureTheory.Martingale.binaryModel_two_pow`: the full binary generations
-  `g 1, g 2, g 4, …, g (2 ^ N)` of a martingale for the dyadic filtration form a binary model
-  (`TauCeti.BinaryModel`) with the binary digits as bits.
+* {forward}`TauCeti.unitInterval.exists_bitPrefix_binaryDigit_preimage_singleton`: the points with
+  prescribed first $`j` digits form a dyadic cell of level $`j`.
+* {forward}`TauCeti.unitInterval.volume_bitPrefix_binaryDigit_preimage_singleton` and
+  {forward}`TauCeti.unitInterval.map_bitPrefix_binaryDigit`: these cells have volume $`{2^{-1}}^j`,
+  so the first $`j` digits are uniformly distributed on the sign cube.
+* {forward}`TauCeti.unitInterval.memLp_comp_bitPrefix_binaryDigit`: a function of the first $`j`
+  digits lies in every $`L^p`.
+* {forward}`TauCeti.unitInterval.dyadicCell_dyadicAtom_two_pow`: the atom of
+  {forward_lean (ns := TauCeti.unitInterval)}`dyadicFiltration (2 ^ j)` containing $`x` is the set
+  of points with the same first $`j` digits.
+* {forward}`TauCeti.unitInterval.condExp_dyadicFiltration_two_pow_ae_eq`: conditioning on
+  {forward_lean (ns := TauCeti.unitInterval)}`dyadicFiltration (2 ^ j)` averages over the points
+  with the same first $`j` digits.
+* {forward}`MeasureTheory.Martingale.binaryModel_two_pow`: the full binary generations
+  $`g 1, g 2, g 4, \ldots, g (2^N)` of a martingale for the dyadic filtration form a binary model
+  ({name}`TauCeti.BinaryModel`) with the binary digits as bits.
 -/
 
 public section
@@ -57,19 +65,20 @@ open scoped ENNReal unitInterval
 
 namespace TauCeti.unitInterval
 
-/-- The binary digit `i` of a point `x` of the unit interval: `true` when the index of the dyadic
-cell of level `i + 1` containing `x` is odd, that is, when `x` lies in the right half of its dyadic
-cell of level `i`. The point `1` lies in the top cell of every level, so all its digits are
-`true`. -/
+/-- The binary digit {lean}`i` of a point {lean}`x` of the unit interval: {name}`true` when the
+index of the dyadic cell of level $`i + 1` containing {lean}`x` is odd, that is, when {lean}`x` lies
+in the right half of its dyadic cell of level {lean}`i`. The point $`1` lies in the top cell of
+every level, so all its digits are {name}`true`. -/
 def binaryDigit (i : ℕ) (x : I) : Bool := decide (cellIdx (2 ^ (i + 1)) x % 2 = 1)
 
-/-- The binary digit `i` of `x` is `true` exactly when the index of the dyadic cell of level
-`i + 1` containing `x` is odd. -/
+/-- The binary digit {lean}`i` of {lean}`x` is {name}`true` exactly when the index of the dyadic
+cell of level $`i + 1` containing {lean}`x` is odd. -/
 theorem binaryDigit_eq_true_iff (i : ℕ) (x : I) :
     binaryDigit i x = true ↔ cellIdx (2 ^ (i + 1)) x % 2 = 1 :=
   decide_eq_true_iff
 
-/-- The point `1` lies in the top cell of every level, so all its binary digits are `true`. -/
+/-- The point $`1` lies in the top cell of every level, so all its binary digits are {name}`true`.
+-/
 @[simp]
 theorem binaryDigit_one (i : ℕ) : binaryDigit i 1 = true := by
   have h : cellIdx (2 ^ (i + 1)) 1 = 2 ^ (i + 1) - 1 :=
@@ -85,9 +94,9 @@ theorem measurable_binaryDigit (i : ℕ) : Measurable (binaryDigit i) :=
   -- The digit is the parity of the measurable cell index, and every map out of `ℕ` is measurable.
   (measurable_from_nat (f := fun n ↦ decide (n % 2 = 1))).comp measurable_cellIdx
 
-/-- **Prefix cells are dyadic cells.** The points of the unit interval whose first `j` binary
-digits are the word `e` form the dyadic cell `cellIdx (2 ^ j) ⁻¹' {c}` of level `j` for some
-`c < 2 ^ j`. -/
+/-- *Prefix cells are dyadic cells.* The points of the unit interval whose first {lean}`j` binary
+digits are the word {lean}`e` form the dyadic cell {forward_lean}`cellIdx (2 ^ j) ⁻¹' {c}` of level
+{lean}`j` for some $`c < 2^j`. -/
 theorem exists_bitPrefix_binaryDigit_preimage_singleton (j : ℕ) (e : Fin j → Bool) :
     ∃ c < 2 ^ j, bitPrefix binaryDigit j ⁻¹' {e} = cellIdx (2 ^ j) ⁻¹' {c} := by
   induction j with
@@ -110,21 +119,21 @@ theorem exists_bitPrefix_binaryDigit_preimage_singleton (j : ℕ) (e : Fin j →
     rw [hinit, ← hdiv, binaryDigit]
     cases e (Fin.last j) <;> simp <;> omega
 
-/-- The points with prescribed first `j` binary digits have volume `2⁻¹ ^ j`. -/
+/-- The points with prescribed first {lean}`j` binary digits have volume $`{2^{-1}}^j`. -/
 theorem volume_bitPrefix_binaryDigit_preimage_singleton (j : ℕ) (e : Fin j → Bool) :
     volume (bitPrefix binaryDigit j ⁻¹' {e}) = 2⁻¹ ^ j := by
   obtain ⟨c, hc, hce⟩ := exists_bitPrefix_binaryDigit_preimage_singleton j e
   rw [hce, volume_preimage_cellIdx hc, Nat.cast_pow, Nat.cast_ofNat, ENNReal.inv_pow]
 
-/-- The first `j` binary digits of a point of the unit interval are uniformly distributed on the
-sign cube. -/
+/-- The first {lean}`j` binary digits of a point of the unit interval are uniformly distributed on
+the sign cube. -/
 theorem map_bitPrefix_binaryDigit (j : ℕ) :
     volume.map (bitPrefix binaryDigit j) = uniformOn Set.univ :=
   map_bitPrefix_eq_uniformOn_of_measure_preimage_singleton measurable_binaryDigit
     (volume_bitPrefix_binaryDigit_preimage_singleton j)
 
-/-- A function of the first `j` binary digits of a point of the unit interval lies in every
-`Lᵖ`. -/
+/-- A function of the first {lean}`j` binary digits of a point of the unit interval lies in every
+$`L^p`. -/
 theorem memLp_comp_bitPrefix_binaryDigit {E : Type*} [NormedAddCommGroup E] (j : ℕ)
     (F : (Fin j → Bool) → E) (q : ℝ≥0∞) :
     MemLp (fun x ↦ F (bitPrefix binaryDigit j x)) q volume := by
@@ -133,8 +142,8 @@ theorem memLp_comp_bitPrefix_binaryDigit {E : Type*} [NormedAddCommGroup E] (j :
   rw [map_bitPrefix_binaryDigit]
   exact .of_discrete
 
-/-- The points sharing the first `j` binary digits of `x` are those in the dyadic cell of level `j`
-containing `x`. -/
+/-- The points sharing the first {lean}`j` binary digits of {lean}`x` are those in the dyadic cell
+of level {lean}`j` containing {lean}`x`. -/
 theorem bitPrefix_binaryDigit_preimage_singleton_bitPrefix (j : ℕ) (x : I) :
     bitPrefix binaryDigit j ⁻¹' {bitPrefix binaryDigit j x} =
       cellIdx (2 ^ j) ⁻¹' {cellIdx (2 ^ j) x} := by
@@ -157,8 +166,8 @@ theorem bitPrefix_binaryDigit_eq_of_mem_dyadicCell {n : ℕ} {x y : I}
   rw [← h] at hy'
   exact hy'.symm
 
-/-- The atom of `dyadicFiltration (2 ^ j)` containing `x` is the set of points with the same first
-`j` binary digits as `x`. -/
+/-- The atom of {lean}`dyadicFiltration (2 ^ j)` containing {lean}`x` is the set of points with the
+same first {lean}`j` binary digits as {lean}`x`. -/
 theorem dyadicCell_dyadicAtom_two_pow (j : ℕ) (x : I) :
     dyadicCell (dyadicAtom (2 ^ j) x) =
       bitPrefix binaryDigit j ⁻¹' {bitPrefix binaryDigit j x} := by
@@ -170,9 +179,9 @@ theorem dyadicCell_dyadicAtom_two_pow (j : ℕ) (x : I) :
     log_dyadicNum] at hmem ⊢
   rw [bitPrefix_binaryDigit_preimage_singleton_bitPrefix, hmem]
 
-/-- **Dyadic conditional expectations at full generations.** Conditioning an integrable function
-on `dyadicFiltration (2 ^ j)` replaces it at `x` by its average over the points with the same
-first `j` binary digits as `x`. -/
+/-- *Dyadic conditional expectations at full generations.* Conditioning an integrable function
+on {lean}`dyadicFiltration (2 ^ j)` replaces it at $`x` by its average over the points with the same
+first {lean}`j` binary digits as $`x`. -/
 theorem condExp_dyadicFiltration_two_pow_ae_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (j : ℕ) {f : I → E} (hf : Integrable f) :
     volume[f | dyadicFiltration (2 ^ j)] =ᵐ[volume]
@@ -182,10 +191,10 @@ theorem condExp_dyadicFiltration_two_pow_ae_eq {E : Type*} [NormedAddCommGroup E
 
 end TauCeti.unitInterval
 
-/-- **The full binary generations of a dyadic martingale form a binary model.** For a martingale
-`g` for the dyadic filtration of the unit interval and a horizon `N`, the values
-`g 1, g 2, g 4, …, g (2 ^ N)` at the full binary generations form a binary model of length `N` on
-the whole interval, with the binary digits as bits. -/
+/-- *The full binary generations of a dyadic martingale form a binary model.* For a martingale
+{lean}`g` for the dyadic filtration of the unit interval and a horizon {lean}`N`, the values
+$`g 1, g 2, g 4, \ldots, g (2^N)` at the full binary generations form a binary model of length
+{lean}`N` on the whole interval, with the binary digits as bits. -/
 theorem MeasureTheory.Martingale.binaryModel_two_pow {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [CompleteSpace X] {g : ℕ → I → X}
     (hg : Martingale g TauCeti.unitInterval.dyadicFiltration volume) (N : ℕ) :

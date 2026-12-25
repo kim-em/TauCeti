@@ -8,40 +8,47 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.LowDimTopology.Plumbing.Signed.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lattice homology over `R[U]`
+# Lattice homology over $`R[U]`
 
-This file packages the oriented plumbing-lattice differential with coefficients in `R[U]` as a
-short complex and defines its homology, Némethi's lattice homology with coefficients in `R[U]`;
-for `R = ℤ` it is lattice homology over `ℤ[U]`. For a plumbing graph `P` with linearly ordered
-vertices and a characteristic covector `k`, the oriented differential occurs on both sides of the
-short complex
+This file packages the oriented plumbing-lattice differential with coefficients in $`R[U]` as a
+short complex and defines its homology, Némethi's lattice homology with coefficients in $`R[U]`; for
+$`R = \mathbb{Z}` it is lattice homology over $`\mathbb{Z}[U]`. For a plumbing graph $`P` with
+linearly ordered vertices and a characteristic covector $`k`, the oriented differential occurs on
+both sides of the short complex
 
-`(PlumbingCube V →₀ R[U]) → (PlumbingCube V →₀ R[U]) → (PlumbingCube V →₀ R[U])`,
+a function of two finitely supported functions from $`\operatorname{PlumbingCube}(V)` to $`R[U]`,
+returning a third such function,
 
 which is a short complex because the oriented differential squares to zero. Its homology is the
 kernel of the differential modulo its range. As for the characteristic-two theory of
-`TauCeti.LowDimTopology.Plumbing.Homology`, this is the ungraded total module obtained from all
-cubical dimensions, and Mathlib's `ShortComplex` homology API applies to it directly.
+{module -checked}`TauCeti.LowDimTopology.Plumbing.Homology`, this is the ungraded total module
+obtained from all cubical dimensions, and Mathlib's
+{name (full := CategoryTheory.ShortComplex)}`ShortComplex` homology API applies to it directly.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.signedLatticeShortComplex`: the short complex with the oriented lattice
-  differential in both positions.
-* `TauCeti.PlumbingGraph.signedLatticeHomology`: its homology, an `R[U]`-module.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeShortComplex`: the short complex with the oriented
+  lattice differential in both positions.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeHomology`: its homology, an $`R[U]`-module.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.signedLatticeShortComplex_exact_iff_range_eq_ker`: the short complex is
-  exact exactly when the boundaries of the oriented lattice differential are all of its cycles.
-* `TauCeti.PlumbingGraph.signedLatticeShortComplex_eq_shortComplex`: it is the short complex
-  `LinearMap.shortComplex` of the oriented differential, so `LinearMap.homologyIso` identifies its
-  homology with the concrete homology `ker ∂ ⧸ im ∂`.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeShortComplex_exact_iff_range_eq_ker`: the short
+  complex is exact exactly when the boundaries of the oriented lattice differential are all of its
+  cycles.
+* {forward}`TauCeti.PlumbingGraph.signedLatticeShortComplex_eq_shortComplex`: it is the short
+  complex {name}`LinearMap.shortComplex` of the oriented differential, so
+  {name}`LinearMap.homologyIso` identifies its homology with the concrete homology
+  $`\ker \partial / im \partial`.
 
 ## References
 
-The oriented cubical complex and its homology over `ℤ[U]` are those of A. Némethi,
+The oriented cubical complex and its homology over $`\mathbb{Z}[U]` are those of A. Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Section 3.
 -/
 
@@ -55,10 +62,10 @@ namespace PlumbingGraph
 
 variable {V : Type*} [LinearOrder V] [Fintype V] (R : Type*) [CommRing R]
 
-/-- The short complex whose two maps are the oriented lattice differential over `R[U]`.
+/-- The short complex whose two maps are the oriented lattice differential over $`R[U]`.
 
 The three objects are the total plumbing-chain module on all cubical dimensions. The
-short-complex condition is exactly `signedLatticeDifferential_comp_self`. -/
+short-complex condition is exactly {name}`signedLatticeDifferential_comp_self`. -/
 noncomputable def signedLatticeShortComplex
     (P : PlumbingGraph V) (k : P.characteristicVectors) : ShortComplex (ModuleCat R[X]) :=
   ShortComplex.moduleCatMk (P.signedLatticeDifferential R k) (P.signedLatticeDifferential R k)
@@ -105,26 +112,27 @@ theorem signedLatticeShortComplex_exact_iff_range_eq_ker (P : PlumbingGraph V)
         LinearMap.ker (P.signedLatticeDifferential R k) :=
   ShortComplex.moduleCat_exact_iff_range_eq_ker _
 
-/-- The oriented lattice short complex is the short complex `LinearMap.shortComplex` of the
-square-zero oriented differential. So `LinearMap.homologyIso` identifies lattice homology over
-`R[U]` with the concrete homology `ker ∂ ⧸ im ∂` (`LinearMap.homology`) of the differential. -/
+/-- The oriented lattice short complex is the short complex {name}`LinearMap.shortComplex` of the
+square-zero oriented differential. So {name}`LinearMap.homologyIso` identifies lattice homology over
+$`R[U]` with the concrete homology $`\ker \partial / im \partial` ({name}`LinearMap.homology`) of
+the differential. -/
 theorem signedLatticeShortComplex_eq_shortComplex (P : PlumbingGraph V)
     (k : P.characteristicVectors) :
     P.signedLatticeShortComplex R k =
       (P.signedLatticeDifferential R k).shortComplex (P.signedLatticeDifferential_comp_self R k) :=
   (rfl)
 
-/-- **Lattice homology over `R[U]`**: the homology of the oriented weighted plumbing-lattice
-short complex. For `R = ℤ` this is Némethi's lattice homology over `ℤ[U]`.
+/-- *Lattice homology over $`R[U]`*: the homology of the oriented weighted plumbing-lattice
+short complex. For $`R = \mathbb{Z}` this is Némethi's lattice homology over $`\mathbb{Z}[U]`.
 
-This is Mathlib's canonical homology object, so the generic `ShortComplex.cycles`,
-`ShortComplex.homologyπ`, and homology-map API can be used directly via
-`signedLatticeHomology_def`. -/
+This is Mathlib's canonical homology object, so the generic {name}`ShortComplex.cycles`,
+{name}`ShortComplex.homologyπ`, and homology-map API can be used directly via
+{forward}`signedLatticeHomology_def`. -/
 noncomputable def signedLatticeHomology
     (P : PlumbingGraph V) (k : P.characteristicVectors) : ModuleCat R[X] :=
   (P.signedLatticeShortComplex R k).homology
 
-/-- Lattice homology over `R[U]` is the canonical homology object of the oriented lattice short
+/-- Lattice homology over $`R[U]` is the canonical homology object of the oriented lattice short
 complex. -/
 @[simp]
 theorem signedLatticeHomology_def (P : PlumbingGraph V) (k : P.characteristicVectors) :

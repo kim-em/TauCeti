@@ -8,36 +8,42 @@ module
 public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Log
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The John–Nirenberg rate is sharp for `log ‖x‖`
+# The John–Nirenberg rate is sharp for $`\log \|x\|`
 
 The John–Nirenberg inequality says that a function of bounded mean oscillation has exponentially
 small distribution tails on every ball,
-`|{x ∈ B : |f x - f_B| > t}| ≤ C₁ |B| exp (-C₂ t / ‖f‖_{BMO})`, and hence is exponentially
-integrable on `B` at every rate below `C₂ / ‖f‖_{BMO}`. The function `log ‖x‖` shows that the rate
-cannot be arbitrary. On a finite-dimensional real normed space `E` of dimension `n ≥ 1` with an
-additive Haar measure `μ`, near the origin `exp (c |log ‖x‖ - a|)` is comparable to `‖x‖ ^ (-c)`,
-whatever the constant `a`, and `‖x‖ ^ (-c)` is integrable near the origin exactly when `c < n`.
-So:
+$`|\{x \in B : |f(x) - f_B| > t\}| \le C_1 |B| \exp(-C_2 t / \|f\|_{BMO})`, and hence is
+exponentially integrable on $`B` at every rate below $`C_2 / \|f\|_{BMO}`. The function
+$`\log \|x\|` shows that the rate cannot be arbitrary. On a finite-dimensional real normed space
+$`E` of dimension $`n \ge 1` with an additive Haar measure $`\mu`, near the origin
+$`\exp (c |\log \|x\| - a|)` is comparable to $`\|x\|^{-c}`, whatever the constant $`a`, and
+$`\|x\|^{-c}` is integrable near the origin exactly when $`c < n`. So:
 
-* `exp (c |log ‖x‖ - a|)` is integrable on a ball centred at the origin exactly when `c < n`
-  (`TauCeti.integrableOn_exp_mul_abs_log_norm_sub_iff`);
-* an exponential tail bound `μ {x ∈ B(0, r) : |log ‖x‖ - a| > t} ≤ C e^{-κ t} μ(B(0, r))`, even
-  only for large `t`, forces `κ ≤ n`
-  (`TauCeti.le_finrank_of_eventually_measure_lt_abs_log_norm_sub_le`), since the set contains the
-  ball `B(0, e^{-t - |log r - a|} r)`, of measure `e^{-n (t + |log r - a|)} μ(B(0, r))`;
-* consequently every John–Nirenberg constant `C₂` valid for `log ‖·‖` on a ball centred at the
-  origin satisfies `C₂ ≤ n ‖log ‖·‖‖_{BMO}`
-  (`TauCeti.le_finrank_mul_toReal_bmoSeminorm_log_norm`), a non-vacuous bound on the constant,
-  since `‖log ‖·‖‖_{BMO}` is finite and positive by `TauCeti.bmoSeminorm_log_norm_le` and
-  `TauCeti.ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero`.
+* $`\exp (c |\log \|x\| - a|)` is integrable on a ball centred at the origin exactly when $`c < n`
+  ({forward}`TauCeti.integrableOn_exp_mul_abs_log_norm_sub_iff`);
+* an exponential tail bound
+  $`\mu \{x \in B(0, r) : |\log \|x\| - a| > t\} \le C e^{-\kappa t} \mu(B(0, r))`, even only for
+  large $`t`, forces $`\kappa \le n`
+  ({forward}`TauCeti.le_finrank_of_eventually_measure_lt_abs_log_norm_sub_le`), since the set
+  contains the ball $`B(0, e^{-t - |\log r - a|} r)`, of measure
+  $`e^{-n (t + |\log r - a|)} \mu(B(0, r))`;
+* consequently every John–Nirenberg constant $`C_2` valid for $`\log \|\cdot\|` on a ball centred at
+  the origin satisfies $`C_2 \le n \|\log \|\cdot\|\|_{BMO}`
+  ({forward}`TauCeti.le_finrank_mul_toReal_bmoSeminorm_log_norm`), a non-vacuous bound on the
+  constant, since $`\|\log \|\cdot\|\|_{BMO}` is finite and positive by
+  {name}`TauCeti.bmoSeminorm_log_norm_le` and
+  {name}`TauCeti.ofReal_le_setLAverage_enorm_log_norm_sub_setAverage_ball_zero`.
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Theorem 3.1.6 and Section 3.1.
-* F. John, L. Nirenberg, *On functions of bounded mean oscillation*, Comm. Pure Appl. Math.
-  **14** (1961), 415–426.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Theorem 3.1.6 and Section 3.1.
+* F. John, L. Nirenberg, _On functions of bounded mean oscillation_, Comm. Pure Appl. Math.
+  *14* (1961), 415–426.
 -/
 
 public section
@@ -50,18 +56,20 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- For `L ≤ b`, the distance from `L` to `a` is `b - L` up to the error `|b - a|`. -/
+/-- For $`L \le b`, the distance from {lean}`L` to {lean}`a` is $`b - L` up to the error $`|b - a|`.
+-/
 private theorem abs_sub_mem_Icc {L a b : ℝ} (hL : L ≤ b) :
     |L - a| ∈ Icc (b - L - |b - a|) (b - L + |b - a|) := by
   have h₁ := le_abs_self (b - a)
   have h₂ := neg_abs_le (b - a)
   exact ⟨by linarith [neg_abs_le (L - a)], abs_le.2 ⟨by linarith, by linarith⟩⟩
 
-/-- **Exponential integrability of `log ‖x‖` is sharp.** On a nontrivial finite-dimensional real
-normed space of dimension `n` with an additive Haar measure, for every constant `a`, the function
-`exp (c |log ‖x‖ - a|)` is integrable on a ball of positive radius centred at the origin exactly
-when `c < n`. Taking for `a` the mean of `log ‖·‖` over the ball, this shows that the
-exponential integrability given by the John–Nirenberg inequality holds only up to a finite rate. -/
+/-- *Exponential integrability of $`\log \|x\|` is sharp.* On a nontrivial finite-dimensional real
+normed space of dimension $`n` with an additive Haar measure, for every constant {lean}`a`, the
+function $`\exp (c |\log \|x\| - a|)` is integrable on a ball of positive radius centred at the
+origin exactly when $`c < n`. Taking for {lean}`a` the mean of $`\log \|\cdot\|` over the ball, this
+shows that the exponential integrability given by the John–Nirenberg inequality holds only up to a
+finite rate. -/
 theorem integrableOn_exp_mul_abs_log_norm_sub_iff [Nontrivial E] {r : ℝ} (hr : 0 < r)
     (a c : ℝ) :
     IntegrableOn (fun x : E => Real.exp (c * |Real.log ‖x‖ - a|)) (ball 0 r) μ ↔
@@ -106,13 +114,13 @@ theorem integrableOn_exp_mul_abs_log_norm_sub_iff [Nontrivial E] {r : ℝ} (hr :
     have := mul_le_mul_of_nonneg_left (abs_sub_mem_Icc (a := a) hlog).2 hc
     exact Real.exp_le_exp.2 (by nlinarith)
 
-/-- **The exponential tail rate of `log ‖x‖` is at most the dimension.** On a nontrivial
-finite-dimensional real normed space of dimension `n` with an additive Haar measure, let `a` be a
-constant and `B = B(0, r)` a ball of positive radius. If for all large `t`
+/-- *The exponential tail rate of $`\log \|x\|` is at most the dimension.* On a nontrivial
+finite-dimensional real normed space of dimension $`n` with an additive Haar measure, let {lean}`a`
+be a constant and $`B = B(0, r)` a ball of positive radius. If for all large $`t`
 
-`μ {x ∈ B : t < |log ‖x‖ - a|} ≤ C exp (-κ t) μ(B)`,
+$`\mu \{x \in B : t < |\log \|x\| - a|\} \le C \exp(-\kappa t) \mu(B)`,
 
-then `κ ≤ n`. -/
+then $`\kappa \le n`. -/
 theorem le_finrank_of_eventually_measure_lt_abs_log_norm_sub_le [Nontrivial E] {r : ℝ}
     (hr : 0 < r) (a : ℝ) {C κ : ℝ}
     (h : ∀ᶠ t in atTop, μ {x ∈ ball (0 : E) r | t < |Real.log ‖x‖ - a|} ≤
@@ -159,14 +167,15 @@ theorem le_finrank_of_eventually_measure_lt_abs_log_norm_sub_le [Nontrivial E] {
   obtain ⟨t, ht₁, ht₂⟩ := (hkey.and (htend.eventually_gt_atTop (C * Real.exp (n * δ)))).exists
   exact ht₁.not_gt ht₂
 
-/-- **A bound on the John–Nirenberg constant.** On a nontrivial finite-dimensional real normed
-space of dimension `n` with an additive Haar measure, write `‖log‖_{BMO}` for the BMO seminorm
-of `log ‖·‖`, which is finite and positive. If the John–Nirenberg inequality holds for `log ‖·‖`
-on a ball `B = B(0, r)` of positive radius with constants `C₁` and `C₂`, for all large `t`,
+/-- *A bound on the John–Nirenberg constant.* On a nontrivial finite-dimensional real normed space
+of dimension $`n` with an additive Haar measure, write $`\|\log\|_{BMO}` for the BMO seminorm of
+$`\log \|\cdot\|`, which is finite and positive. If the John–Nirenberg inequality holds for
+$`\log \|\cdot\|` on a ball $`B = B(0, r)` of positive radius with constants {lean}`C₁` and
+{lean}`C₂`, for all large $`t`,
 
-`μ {x ∈ B : t < |log ‖x‖ - (log ‖·‖)_B|} ≤ C₁ exp (-C₂ t / ‖log‖_{BMO}) μ(B)`,
+$`\mu \{x \in B : t < |\log \|x\| - (\log \|\cdot\|)_B|\} \le C_1 \exp(-C_2 t / \|\log\|_{BMO}) \mu(B)`,
 
-then `C₂ ≤ n ‖log‖_{BMO}`. -/
+then $`C_2 \le n \|\log\|_{BMO}`. -/
 theorem le_finrank_mul_toReal_bmoSeminorm_log_norm [Nontrivial E] {r : ℝ} (hr : 0 < r)
     {C₁ C₂ : ℝ}
     (h : ∀ᶠ t in atTop, μ {x ∈ ball (0 : E) r |

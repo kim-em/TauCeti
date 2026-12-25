@@ -7,31 +7,38 @@ module
 
 public import Mathlib.Tactic.NoncommRing
 public import TauCeti.LowDimTopology.Instanton.ReducedHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps of Frøyshov's reduced instanton homology
 
 A continuation map, or more generally the map of a negative definite cobordism between integral
-homology spheres, is a chain map `f : C → C'` between instanton complexes carrying reducible maps
-`(δ, δ', ν)`; following Frøyshov, the maps of both complexes are written with the same letters.
-It does not intertwine these maps exactly: counting trajectories on the cobordism with the
-trivial connection at one end gives corrections `Δ : C₀ → R` and
-`Δ' ∈ C'₅`, and moving the base point of the point class across the cobordism gives a homotopy
-`K : Cᵢ → C'ᵢ₋₃`, subject to
+homology spheres, is a chain map $`f : C \to C'` between instanton complexes carrying reducible maps
+$`(\delta, \delta', \nu)`; following Frøyshov, the maps of both complexes are written with the same
+letters. It does not intertwine these maps exactly: counting trajectories on the cobordism with the
+trivial connection at one end gives corrections $`\Delta : C_0 \to R` and $`\Delta' \in C'_5`, and
+moving the base point of the point class across the cobordism gives a homotopy
+$`K : C_i \to C'_{i-3}`, subject to
 
-`δ f = δ + Δ d`,  `f δ'(1) = δ'(1) + d Δ'`,  `ν f - f ν = 2 δ' Δ + 2 Δ' δ + d K + K d`.
+$`\delta f = \delta + \Delta d`, $`f \delta'(1) = \delta'(1) + d \Delta'`,
+$`\nu f - f \nu = 2 \delta' \Delta + 2 \Delta' \delta + d K + K d`.
 
-Given the first two relations and the relations of `ReducibleMaps`, the coefficients `2` in the
-third are the ones for which `ν f - f ν - 2 δ' Δ - 2 Δ' δ` commutes with the differentials, as the
-null-homotopic map `d K + K d` does.
+Given the first two relations and the relations of {name}`TauCeti.Instanton.ReducibleMaps`, the
+coefficients $`2` in the third are the ones for which
+$`\nu f - f \nu - 2 \delta' \Delta - 2 \Delta' \delta` commutes with the differentials, as the
+null-homotopic map $`d K + K d` does.
 
-This file shows that such a map changes the iterates of Frøyshov's construction only
-triangularly: on homology `δⱼ f_* = δⱼ + Σ_{k < j} δₖ aₖ` and `f_* δ'ⱼ = δ'ⱼ + Σ_{k < j} bₖ δ'ₖ`
-for some scalars `aₖ`, `bₖ`. Consequently `f_*⁻¹ Z(I') = Z(I)` and `f_* B(I) = B(I')`, so `f`
-induces a map `Î → Î'` of reduced homology that commutes with the point maps `u`, and that is
-injective or surjective in every degree where `f_*` is. Since continuation maps are
-quasi-isomorphisms, this is the independence of `Z(I)`, `B(I)`, `Î` and `u` from the choices
-made to define them. Of the individual iterates, only `δ₀` and `δ'₀` are preserved exactly.
+This file shows that such a map changes the iterates of Frøyshov's construction only triangularly:
+on homology $`\delta_j f_* = \delta_j + \sum_{k < j} \delta_k a_k` and
+$`f_* \delta'_j = \delta'_j + \sum_{k < j} b_k \delta'_k` for some scalars $`a_k`, $`b_k`.
+Consequently $`f_*^{-1} Z(I') = Z(I)` and $`f_* B(I) = B(I')`, so
+{forward (full := TauCeti.Instanton.ReducibleMaps.Hom.f)}`f` induces a map {forward_lean}`Î → Î'` of
+reduced homology that commutes with the point maps $`u`, and that is injective or surjective in
+every degree where $`f_*` is. Since continuation maps are quasi-isomorphisms, this is the
+independence of $`Z(I)`, $`B(I)`, {forward_lean}`Î` and $`u` from the choices made to define them.
+Of the individual iterates, only $`\delta_0` and $`\delta'_0` are preserved exactly.
 
 The corrections and the homotopy are recorded as families over all degrees that vanish off their
 degree, like the reducible maps themselves, so that a morphism is determined by its data in the
@@ -39,28 +46,33 @@ geometric degrees.
 
 ## Main definitions and results
 
-* `TauCeti.Instanton.ReducibleMaps.Hom`: a chain map with the corrections `Δ`, `Δ'` and `K`,
-  with its identity `TauCeti.Instanton.ReducibleMaps.Hom.id` and composition
-  `TauCeti.Instanton.ReducibleMaps.Hom.comp`.
-* `TauCeti.Instanton.ReducibleMaps.Hom.exists_homologyδ_homologyMap`,
-  `TauCeti.Instanton.ReducibleMaps.Hom.exists_homologyMap_homologyδ'`: the triangular change of
-  the maps `δⱼ` and of the classes `δ'ⱼ`.
-* `TauCeti.Instanton.ReducibleMaps.Hom.comap_homologyMap_reducedCycles`,
-  `TauCeti.Instanton.ReducibleMaps.Hom.map_homologyMap_reducedBoundaries`: `f_*⁻¹ Z(I') = Z(I)`
-  and `f_* B(I) = B(I')`.
-* `TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology`: the induced map `Î → Î'`, with
-  `TauCeti.Instanton.ReducibleMaps.Hom.reducedPointMap_comp_mapReducedHomology`,
-  `TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_injective` and
-  `TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_surjective`.
-* `TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomologyEquiv`: the isomorphism `Î ≃ Î'` in a
-  degree where `f_*` is bijective, with
-  `TauCeti.Instanton.ReducibleMaps.Hom.reducedPointMap_comp_mapReducedHomologyEquiv`.
-* `TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_id`,
-  `TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_comp`: functoriality of `Î`.
+* {forward}`TauCeti.Instanton.ReducibleMaps.Hom`: a chain map with the corrections
+  {forward (full := TauCeti.Instanton.ReducibleMaps.Hom.Δ)}`Δ`,
+  {forward (full := TauCeti.Instanton.ReducibleMaps.Hom.Δ')}`Δ'` and
+  {forward (full := TauCeti.Instanton.ReducibleMaps.Hom.K)}`K`, with its identity
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.id` and composition
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.comp`.
+* {forward}`TauCeti.Instanton.ReducibleMaps.Hom.exists_homologyδ_homologyMap`,
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.exists_homologyMap_homologyδ'`: the triangular
+  change of the maps $`\delta_j` and of the classes $`\delta'_j`.
+* {forward}`TauCeti.Instanton.ReducibleMaps.Hom.comap_homologyMap_reducedCycles`,
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.map_homologyMap_reducedBoundaries`:
+  $`f_*^{-1} Z(I') = Z(I)` and $`f_* B(I) = B(I')`.
+* {forward}`TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology`: the induced map
+  {forward_lean}`Î → Î'`, with
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.reducedPointMap_comp_mapReducedHomology`,
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_injective` and
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_surjective`.
+* {forward}`TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomologyEquiv`: the isomorphism
+  {forward_lean}`Î ≃ Î'` in a degree where $`f_*` is bijective, with
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.reducedPointMap_comp_mapReducedHomologyEquiv`.
+* {forward}`TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_id`,
+  {forward}`TauCeti.Instanton.ReducibleMaps.Hom.mapReducedHomology_comp`: functoriality of
+  {forward_lean}`Î`.
 
 ## References
 
-* K. A. Frøyshov, *Equivariant aspects of Yang–Mills Floer theory*, Topology 41 (2002),
+* K. A. Frøyshov, _Equivariant aspects of Yang–Mills Floer theory_, Topology 41 (2002),
   Section 3: Lemma 1 and Theorems 6–8, in the dual cohomological convention.
 -/
 
@@ -76,33 +88,36 @@ namespace ReducibleMaps
 
 variable {R : Type*} [Ring R] {C C' C'' : ChainComplex (ModuleCat R) (ZMod 8)}
 
-/-- A **morphism of reducible maps** from `D` on `C` to `D'` on `C'`: a chain map `f : C → C'`
-with corrections `Δ : C₀ → R`, `Δ' ∈ C'₅` and a homotopy `K : Cᵢ → C'ᵢ₋₃` such that
-`δ f = δ + Δ d`, `f δ'(1) = δ'(1) + d Δ'` and `ν f - f ν = 2 δ' Δ + 2 Δ' δ + d K + K d`. Here
-each of `δ`, `ν`, `δ'(1)` is that of `D` when it is a map out of `C` or an element of `C`, and
-that of `D'` when it is a map out of `C'` or an element of `C'`. This is the algebraic structure
-of the map of a continuation or of a negative definite cobordism between integral homology
-spheres, whose corrections count trajectories on the cobordism with the trivial connection at one
-end. -/
+/-- A *morphism of reducible maps* from {lean}`D` on {lean}`C` to {lean}`D'` on {lean}`C'`: a chain
+map $`f : C \to C'` with corrections $`\Delta : C_0 \to R`, $`\Delta' \in C'_5` and a homotopy
+$`K : C_i \to C'_{i-3}` such that $`\delta f = \delta + \Delta d`,
+$`f \delta'(1) = \delta'(1) + d \Delta'` and
+$`\nu f - f \nu = 2 \delta' \Delta + 2 \Delta' \delta + d K + K d`. Here each of {name}`δ`,
+{name}`ν`, $`\delta'(1)` is that of {lean}`D` when it is a map out of {lean}`C` or an element of
+{lean}`C`, and that of {lean}`D'` when it is a map out of {lean}`C'` or an element of {lean}`C'`.
+This is the algebraic structure of the map of a continuation or of a negative definite cobordism
+between integral homology spheres, whose corrections count trajectories on the cobordism with the
+trivial connection at one end. -/
 @[ext]
 structure Hom (D : ReducibleMaps C) (D' : ReducibleMaps C') where
-  /-- The chain map `f : C → C'`. -/
+  /-- The chain map $`f : C \to C'`. -/
   f : C ⟶ C'
-  /-- The correction `Δ : C₀ → R` of `δ`, zero outside degree `0`. -/
+  /-- The correction $`\Delta : C_0 \to R` of {name}`δ`, zero outside degree $`0`. -/
   Δ (i : ZMod 8) : C.X i →ₗ[R] R
-  /-- The correction `Δ' ∈ C'₅` of `δ'(1)`, zero outside degree `5`. -/
+  /-- The correction $`\Delta' \in C'_5` of $`\delta'(1)`, zero outside degree $`5`. -/
   Δ' (i : ZMod 8) : C'.X i
-  /-- The homotopy `K : Cᵢ → C'ⱼ`, zero unless `j = i - 3`. -/
+  /-- The homotopy $`K : C_i \to C'_j`, zero unless $`j = i - 3`. -/
   K (i j : ZMod 8) : C.X i →ₗ[R] C'.X j
   Δ_eq_zero (i : ZMod 8) (hi : i ≠ 0) : Δ i = 0
   Δ'_eq_zero (i : ZMod 8) (hi : i ≠ 5) : Δ' i = 0
   K_eq_zero (i j : ZMod 8) (hij : i ≠ j + 3) : K i j = 0
-  /-- `δ f = δ + Δ d`. -/
+  /-- $`\delta f = \delta + \Delta d`. -/
   δ_comp_f (i : ZMod 8) :
     D'.δ i ∘ₗ (f.f i).hom = D.δ i + Δ (i - 1) ∘ₗ (C.d i (i - 1)).hom
-  /-- `f δ'(1) = δ'(1) + d Δ'`. -/
+  /-- $`f \delta'(1) = \delta'(1) + d \Delta'`. -/
   f_δ' (i : ZMod 8) : (f.f i).hom (D.δ' i) = D'.δ' i + (C'.d (i + 1) i).hom (Δ' (i + 1))
-  /-- `ν f - f ν = 2 δ' Δ + 2 Δ' δ + d K + K d`, as maps `Cᵢ → C'ⱼ`. -/
+  /-- $`\nu f - f \nu = 2 \delta' \Delta + 2 \Delta' \delta + d K + K d`, as maps $`C_i \to C'_j`.
+-/
   comm (i j : ZMod 8) :
     D'.ν i j ∘ₗ (f.f i).hom - (f.f j).hom ∘ₗ D.ν i j =
       2 • (Δ i).smulRight (D'.δ' j) + 2 • (D.δ i).smulRight (Δ' j) +
@@ -112,13 +127,13 @@ namespace Hom
 
 variable {D : ReducibleMaps C} {D' : ReducibleMaps C'} {D'' : ReducibleMaps C''} (φ : Hom D D')
 
-/-- `δ f = δ + Δ d` on an element. -/
+/-- $`\delta f = \delta + \Delta d` on an element. -/
 lemma δ_f_apply (i : ZMod 8) (x : C.X i) :
     D'.δ i (φ.f.f i x) = D.δ i x + φ.Δ (i - 1) ((C.d i (i - 1)).hom x) :=
   LinearMap.congr_fun (φ.δ_comp_f i) x
 
-/-- `ν f = f ν + 2 δ' Δ + 2 Δ' δ + d K + K d` on an element, for any presentation of the
-degrees. -/
+/-- $`\nu f = f \nu + 2 \delta' \Delta + 2 \Delta' \delta + d K + K d` on an element, for any
+presentation of the degrees. -/
 lemma ν_f_apply {i m n j : ZMod 8} (hm : m + 1 = i) (hn : j + 1 = n) (x : C.X i) :
     D'.ν i j (φ.f.f i x) = φ.f.f j (D.ν i j x) + (2 * φ.Δ i x) • D'.δ' j +
       (2 * D.δ i x) • φ.Δ' j + (C'.d n j).hom (φ.K i n x) + φ.K m j ((C.d i m).hom x) := by
@@ -157,8 +172,9 @@ variable (D) in
 variable (D) in
 @[simp] lemma id_K (i j : ZMod 8) : (Hom.id D).K i j = 0 := (rfl)
 
-/-- The composite `ψ φ` of morphisms of reducible maps, with corrections `Δ_φ + Δ_ψ f_φ` and
-`f_ψ Δ'_φ + Δ'_ψ` and homotopy `K_ψ f_φ + f_ψ K_φ + 2 Δ'_ψ Δ_φ`. -/
+/-- The composite $`\psi \varphi` of morphisms of reducible maps, with corrections
+$`\Delta_{\varphi} + \Delta_{\psi} f_{\varphi}` and $`f_{\psi} \Delta'_{\varphi} + \Delta'_{\psi}`
+and homotopy $`K_{\psi} f_{\varphi} + f_{\psi} K_{\varphi} + 2 \Delta'_{\psi} \Delta_{\varphi}`. -/
 def comp (ψ : Hom D' D'') (φ : Hom D D') : Hom D D'' where
   f := φ.f ≫ ψ.f
   Δ i := φ.Δ i + ψ.Δ i ∘ₗ (φ.f.f i).hom
@@ -204,8 +220,8 @@ def comp (ψ : Hom D' D'') (φ : Hom D D') : Hom D D'' where
     (ψ.comp φ).K i j = ψ.K i j ∘ₗ (φ.f.f i).hom + (ψ.f.f j).hom ∘ₗ φ.K i j +
       2 • (φ.Δ i).smulRight (ψ.Δ' j) := (rfl)
 
-/-- On chains, `δ νᵏ f` differs from `δ νᵏ` by a combination of the lower iterates `δ νˡ`,
-`l < k`, and a map vanishing on cycles. -/
+/-- On chains, $`\delta \nu^k f` differs from $`\delta \nu^k` by a combination of the lower iterates
+$`\delta \nu^l`, $`l < k`, and a map vanishing on cycles. -/
 theorem exists_δIter_f (k : ℕ) (i : ZMod 8) :
     ∃ (a : ℕ → R) (G : C.X (i - 1) →ₗ[R] R), ∀ x : C.X i,
       D'.δIter k i (φ.f.f i x) =
@@ -228,8 +244,8 @@ theorem exists_δIter_f (k : ℕ) (i : ZMod 8) :
       δIter_zero, Nat.rec_zero]
     noncomm_ring
 
-/-- On chains, `f νᵏ δ'(1)` differs from `νᵏ δ'(1)` by a combination of the lower iterates
-`νˡ δ'(1)`, `l < k`, and a boundary. -/
+/-- On chains, $`f \nu^k \delta'(1)` differs from $`\nu^k \delta'(1)` by a combination of the lower
+iterates $`\nu^l \delta'(1)`, $`l < k`, and a boundary. -/
 theorem exists_f_δ'Iter (k : ℕ) (i : ZMod 8) :
     ∃ (b : ℕ → R) (y : C'.X (i + 1)),
       φ.f.f i (D.δ'Iter k i) =
@@ -264,8 +280,8 @@ theorem exists_f_δ'Iter (k : ℕ) (i : ZMod 8) :
 
 /-! ### The triangular change of the iterates on homology -/
 
-/-- **Triangular change of the maps `δⱼ`**: `δⱼ f_* = δⱼ + Σ_{k < j} δₖ aₖ` for some scalars
-`aₖ`. -/
+/-- *Triangular change of the maps $`\delta_j`*:
+$`\delta_j f_* = \delta_j + \sum_{k < j} \delta_k a_k` for some scalars $`a_k`. -/
 theorem exists_homologyδ_homologyMap (k : ℕ) (i : ZMod 8) :
     ∃ a : ℕ → R, ∀ x : C.homology i,
       D'.homologyδ k i (homologyMap φ.f i x) =
@@ -276,8 +292,8 @@ theorem exists_homologyδ_homologyMap (k : ℕ) (i : ZMod 8) :
   simp only [homologyMap_moduleCatKerHomologyClass, homologyδ_moduleCatKerHomologyClass, h,
     LinearMap.mem_ker.1 z.property, map_zero, add_zero]
 
-/-- **Triangular change of the classes `δ'ⱼ`**: `f_* δ'ⱼ = δ'ⱼ + Σ_{k < j} bₖ δ'ₖ` for some
-scalars `bₖ`. -/
+/-- *Triangular change of the classes $`\delta'_j`*:
+$`f_* \delta'_j = \delta'_j + \sum_{k < j} b_k \delta'_k` for some scalars $`b_k`. -/
 theorem exists_homologyMap_homologyδ' (k : ℕ) (i : ZMod 8) :
     ∃ b : ℕ → R, homologyMap φ.f i (D.homologyδ' k i) =
       D'.homologyδ' k i + ∑ l ∈ range k, b l • D'.homologyδ' l i := by
@@ -297,14 +313,14 @@ theorem exists_homologyMap_homologyδ' (k : ℕ) (i : ZMod 8) :
     add_zero]
   simp only [map_smul, ← homologyδ'_def]
 
-/-- `δ₀ f_* = δ₀`. -/
+/-- $`\delta_0 f_* = \delta_0`. -/
 @[simp]
 theorem homologyδ_zero_homologyMap (i : ZMod 8) (x : C.homology i) :
     D'.homologyδ 0 i (homologyMap φ.f i x) = D.homologyδ 0 i x := by
   obtain ⟨a, h⟩ := φ.exists_homologyδ_homologyMap 0 i
   simpa using h x
 
-/-- `f_* δ'₀ = δ'₀`. -/
+/-- $`f_* \delta'_0 = \delta'_0`. -/
 @[simp]
 theorem homologyMap_homologyδ'_zero (i : ZMod 8) :
     homologyMap φ.f i (D.homologyδ' 0 i) = D'.homologyδ' 0 i := by
@@ -313,7 +329,7 @@ theorem homologyMap_homologyδ'_zero (i : ZMod 8) :
 
 /-! ### Invariance of the reduced subquotient -/
 
-/-- `f_*⁻¹ Z(I') = Z(I)`: a class lies in `Z(I)` exactly when its image lies in `Z(I')`. -/
+/-- $`f_*^{-1} Z(I') = Z(I)`: a class lies in $`Z(I)` exactly when its image lies in $`Z(I')`. -/
 theorem comap_homologyMap_reducedCycles (i : ZMod 8) :
     (D'.reducedCycles i).comap (homologyMap φ.f i).hom = D.reducedCycles i := by
   ext x
@@ -329,7 +345,7 @@ theorem comap_homologyMap_reducedCycles (i : ZMod 8) :
   · obtain ⟨a, ha⟩ := φ.exists_homologyδ_homologyMap k i
     rw [ha, h k, sum_eq_zero fun l _ ↦ by rw [h l, zero_mul], add_zero]
 
-/-- `f_* B(I) = B(I')`. -/
+/-- $`f_* B(I) = B(I')`. -/
 theorem map_homologyMap_reducedBoundaries (i : ZMod 8) :
     (D.reducedBoundaries i).map (homologyMap φ.f i).hom = D'.reducedBoundaries i := by
   refine le_antisymm ?_ (D'.reducedBoundaries_le_iff.2 fun k ↦ ?_)
@@ -347,13 +363,13 @@ theorem map_homologyMap_reducedBoundaries (i : ZMod 8) :
         (D.homologyδ'_mem_reducedBoundaries k i))
         (sum_mem fun l hl ↦ Submodule.smul_mem _ _ (ih l (mem_range.1 hl)))
 
-/-- The map `Î → Î'` of reduced homology induced by a morphism of reducible maps. -/
+/-- The map {forward_lean}`Î → Î'` of reduced homology induced by a morphism of reducible maps. -/
 def mapReducedHomology (i : ZMod 8) : D.reducedHomology i →ₗ[R] D'.reducedHomology i :=
   Submodule.mapQ _ _
     ((homologyMap φ.f i).hom.restrict fun _ hx ↦ (φ.comap_homologyMap_reducedCycles i).ge hx)
     fun _ hx ↦ (φ.map_homologyMap_reducedBoundaries i).le (Submodule.mem_map_of_mem hx)
 
-/-- `f̂ [x] = [f_* x]` for a class `x ∈ Z(I)`. -/
+/-- $`\hat{f} [x] = [f_* x]` for a class $`x \in Z(I)`. -/
 @[simp]
 theorem mapReducedHomology_mk {i : ZMod 8} (x : D.reducedCycles i) :
     φ.mapReducedHomology i (Submodule.Quotient.mk x) =
@@ -361,7 +377,7 @@ theorem mapReducedHomology_mk {i : ZMod 8} (x : D.reducedCycles i) :
         (φ.comap_homologyMap_reducedCycles i).ge x.property⟩ :=
   Submodule.mapQ_apply _ _ _ _
 
-/-- `f̂` sends the class of a cycle `z` to the class of `f z`. -/
+/-- $`\hat{f}` sends the class of a cycle {lean}`z` to the class of $`f(z)`. -/
 lemma mapReducedHomology_mk_moduleCatKerHomologyClass {i : ZMod 8}
     (z : LinearMap.ker (C.d i (i - 1)).hom)
     (hz : C.moduleCatKerHomologyClass (ChainComplex.next _ i) z ∈ D.reducedCycles i) :
@@ -376,7 +392,7 @@ lemma mapReducedHomology_mk_moduleCatKerHomologyClass {i : ZMod 8}
   congr 2
   exact homologyMap_moduleCatKerHomologyClass _ φ.f z
 
-/-- **The reduced map commutes with the point maps**: `u' f̂ = f̂ u`. -/
+/-- *The reduced map commutes with the point maps*: $`u' \hat{f} = \hat{f} u`. -/
 theorem reducedPointMap_comp_mapReducedHomology (i : ZMod 8) :
     D'.reducedPointMap i ∘ₗ φ.mapReducedHomology i =
       φ.mapReducedHomology (i - 4) ∘ₗ D.reducedPointMap i := by
@@ -411,7 +427,8 @@ theorem reducedPointMap_comp_mapReducedHomology (i : ZMod 8) :
       (Submodule.mem_sup_right (LinearMap.mem_range_self _ _))
   exact key _ (by simp only [Submodule.coe_sub, hν]; abel)
 
-/-- In a degree where `f_*` is injective on homology, the induced map `Î → Î'` is injective. -/
+/-- In a degree where $`f_*` is injective on homology, the induced map {forward_lean}`Î → Î'` is
+injective. -/
 theorem mapReducedHomology_injective {i : ZMod 8}
     (h : Function.Injective (homologyMap φ.f i)) :
     Function.Injective (φ.mapReducedHomology i) := by
@@ -424,7 +441,8 @@ theorem mapReducedHomology_injective {i : ZMod 8}
   rw [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap, Submodule.subtype_apply, ← h hyx]
   exact hy
 
-/-- In a degree where `f_*` is surjective on homology, the induced map `Î → Î'` is surjective. -/
+/-- In a degree where $`f_*` is surjective on homology, the induced map {forward_lean}`Î → Î'` is
+surjective. -/
 theorem mapReducedHomology_surjective {i : ZMod 8}
     (h : Function.Surjective (homologyMap φ.f i)) :
     Function.Surjective (φ.mapReducedHomology i) := by
@@ -435,8 +453,8 @@ theorem mapReducedHomology_surjective {i : ZMod 8}
   exact ⟨Submodule.Quotient.mk ⟨x, (φ.comap_homologyMap_reducedCycles i).le hy⟩,
     φ.mapReducedHomology_mk _⟩
 
-/-- In a degree where `f_*` is bijective on homology, for instance for a quasi-isomorphism, the
-induced map is an isomorphism `Î ≃ Î'`. -/
+/-- In a degree where $`f_*` is bijective on homology, for instance for a quasi-isomorphism, the
+induced map is an isomorphism {forward_lean}`Î ≃ Î'`. -/
 def mapReducedHomologyEquiv {i : ZMod 8} (h : Function.Bijective (homologyMap φ.f i)) :
     D.reducedHomology i ≃ₗ[R] D'.reducedHomology i :=
   LinearEquiv.ofBijective (φ.mapReducedHomology i)
@@ -447,7 +465,7 @@ theorem coe_mapReducedHomologyEquiv {i : ZMod 8} (h : Function.Bijective (homolo
     ⇑(φ.mapReducedHomologyEquiv h) = φ.mapReducedHomology i :=
   funext fun _ ↦ LinearEquiv.ofBijective_apply _ _
 
-/-- The isomorphism `Î ≃ Î'` carries the point map `u` to `u'`. -/
+/-- The isomorphism {forward_lean}`Î ≃ Î'` carries the point map $`u` to $`u'`. -/
 theorem reducedPointMap_comp_mapReducedHomologyEquiv {i : ZMod 8}
     (h : Function.Bijective (homologyMap φ.f i))
     (h' : Function.Bijective (homologyMap φ.f (i - 4))) :
@@ -457,7 +475,7 @@ theorem reducedPointMap_comp_mapReducedHomologyEquiv {i : ZMod 8}
 
 /-! ### Functoriality -/
 
-/-- The identity induces the identity of `Î`. -/
+/-- The identity induces the identity of {forward_lean}`Î`. -/
 @[simp]
 theorem mapReducedHomology_id (i : ZMod 8) :
     (Hom.id D).mapReducedHomology i = LinearMap.id :=
@@ -469,7 +487,7 @@ theorem mapReducedHomology_comp (ψ : Hom D' D'') (i : ZMod 8) :
     (ψ.comp φ).mapReducedHomology i = ψ.mapReducedHomology i ∘ₗ φ.mapReducedHomology i :=
   Submodule.linearMap_qext _ (LinearMap.ext fun _ ↦ by simp [homologyMap_comp])
 
-/-- The identity induces the identity isomorphism of `Î`. -/
+/-- The identity induces the identity isomorphism of {forward_lean}`Î`. -/
 @[simp]
 theorem mapReducedHomologyEquiv_id {i : ZMod 8}
     (h : Function.Bijective (homologyMap (Hom.id D).f i)) :

@@ -8,23 +8,28 @@ module
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.MeasureTheory.Integral.Average
 public import TauCeti.MeasureTheory.MeasurableSpace.Collapse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectation with respect to a collapsed set
 
-For a measurable set `s`, the σ-algebra `m.collapse s` keeps every measurable subset of `sᶜ`
-but sees `s` only as a whole. This file shows that the trimmed measure stays σ-finite when `s`
-has finite measure, and that conditioning on `m.collapse s` replaces an integrable function on
-`s` by its average over `s`.
+For a measurable set $`s`, the σ-algebra {name}`MeasurableSpace.collapse` of $`m` and $`s` keeps
+every measurable subset of $`s^c` but sees $`s` only as a whole. This file shows that the trimmed
+measure stays σ-finite when $`s` has finite measure, and that conditioning on
+{name}`MeasurableSpace.collapse` of $`m` and $`s` replaces an integrable function on $`s` by its
+average over $`s`.
 
 ## Main declarations
 
-* `MeasureTheory.sigmaFinite_trim_collapse`: if `μ` is σ-finite and `μ s < ∞`, then `μ` trimmed
-  to `m.collapse s` is σ-finite.
-* `MeasureTheory.measure_ne_top_of_sigmaFinite_trim_collapse`: conversely, if the trimmed measure
-  is σ-finite, then `μ s < ∞`.
-* `MeasureTheory.condExp_collapse_of_mem`: on `s`, the conditional expectation of an integrable
-  function with respect to `m.collapse s` is its average over `s`.
+* {forward}`MeasureTheory.sigmaFinite_trim_collapse`: if $`\mu` is σ-finite and $`\mu s < \infty`,
+  then $`\mu` trimmed to {name}`MeasurableSpace.collapse` of $`m` and $`s` is σ-finite.
+* {forward}`MeasureTheory.measure_ne_top_of_sigmaFinite_trim_collapse`: conversely, if the trimmed
+  measure is σ-finite, then $`\mu s < \infty`.
+* {forward}`MeasureTheory.condExp_collapse_of_mem`: on $`s`, the conditional expectation of an
+  integrable function with respect to {name}`MeasurableSpace.collapse` of $`m` and $`s` is its
+  average over $`s`.
 -/
 
 public section
@@ -35,8 +40,8 @@ namespace MeasureTheory
 
 variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {s : Set Ω}
 
-/-- If `μ` is σ-finite and `s` has finite measure, then `μ` trimmed to the σ-algebra collapsing
-`s` is σ-finite. -/
+/-- If {lean}`μ` is σ-finite and {lean}`s` has finite measure, then {lean}`μ` trimmed to the
+σ-algebra collapsing {lean}`s` is σ-finite. -/
 theorem sigmaFinite_trim_collapse [SigmaFinite μ] (hμs : μ s ≠ ⊤) :
     SigmaFinite (μ.trim (m.collapse_le s)) := by
   -- Adjoin a measurable hull of `s` to each spanning set of `μ`.
@@ -52,7 +57,8 @@ theorem sigmaFinite_trim_collapse [SigmaFinite μ] (hμs : μ s ≠ ⊤) :
   exact (measure_union_le _ _).trans_lt (ENNReal.add_lt_top.2
     ⟨measure_spanningSets_lt_top μ n, (measure_toMeasurable s).symm ▸ hμs.lt_top⟩)
 
-/-- If `μ` trimmed to the σ-algebra collapsing `s` is σ-finite, then `s` has finite measure. -/
+/-- If {lean}`μ` trimmed to the σ-algebra collapsing {lean}`s` is σ-finite, then {lean}`s` has
+finite measure. -/
 theorem measure_ne_top_of_sigmaFinite_trim_collapse
     [SigmaFinite (μ.trim (m.collapse_le s))] : μ s ≠ ⊤ := by
   rcases s.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
@@ -69,9 +75,10 @@ theorem measure_ne_top_of_sigmaFinite_trim_collapse
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {f : Ω → E}
 
-/-- **Conditional expectation on a collapsed set.** If `s` is a measurable set of positive
-measure and `μ` trimmed to `m.collapse s` is σ-finite, then at every point of `s` the conditional
-expectation of an integrable `f` with respect to `m.collapse s` is the average of `f` over `s`. -/
+/-- *Conditional expectation on a collapsed set.* If {lean}`s` is a measurable set of positive
+measure and {lean}`μ` trimmed to {lean}`m.collapse s` is σ-finite, then at every point of {lean}`s`
+the conditional expectation of an integrable {lean}`f` with respect to {lean}`m.collapse s` is the
+average of {lean}`f` over {lean}`s`. -/
 theorem condExp_collapse_of_mem [SigmaFinite (μ.trim (m.collapse_le s))] (hs : MeasurableSet s)
     (hμs : μ s ≠ 0) (hf : Integrable f μ) {x : Ω} (hx : x ∈ s) :
     μ[f | m.collapse s] x = ⨍ y in s, f y ∂μ := by

@@ -8,36 +8,42 @@ module
 public import Mathlib.RingTheory.Finiteness.Finsupp
 public import TauCeti.LowDimTopology.Plumbing.ChainComplex
 public import TauCeti.LowDimTopology.Plumbing.Cube.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight filtration on the lattice chain complex
 
-For a characteristic covector `k` and an integer `N`, this file restricts Némethi's lattice
-chain complex to the plumbing cubes whose characteristic cube weight is at most `N`. The lower
+For a characteristic covector $`k` and an integer $`N`, this file restricts Némethi's lattice
+chain complex to the plumbing cubes whose characteristic cube weight is at most $`N`. The lower
 and upper faces of such a cube have no larger weight, so the weighted lattice differential
 preserves this submodule. Restricting in every cubical degree therefore gives a chain complex
-`latticeWeightSublevelComplex P k N`.
+$`\operatorname{latticeWeightSublevelComplex}(P, k, N)`.
 
 When the plumbing form is negative definite, every weight sublevel contains only finitely many
 cubes. Indeed, a cube's base point is one of its vertices and hence has weight at most the cube
-weight; the possible base points are finite by the properness theorem for the characteristic
-weight, and the possible direction sets form the finite type `Finset V`. Consequently every
-chain group of the restricted complex is a finitely generated `𝔽₂[U]`-module.
+weight; the possible base points are finite by the properness theorem for the characteristic weight,
+and the possible direction sets form the finite type {forward_lean}`Finset V`. Consequently every
+chain group of the restricted complex is a finitely generated $`\mathbb{F}_2[U]`-module.
 
-The inclusions for `N ≤ M` make these complexes the filtered system whose direct limit is the
+The inclusions for $`N \le M` make these complexes the filtered system whose direct limit is the
 untruncated lattice complex. That direct limit is constructed in
-`TauCeti.LowDimTopology.Plumbing.Filtration.Colimit`; identifying its homology with Némethi's
-`ℍ⁻` is not done here.
+{module -checked}`TauCeti.LowDimTopology.Plumbing.Filtration.Colimit`; identifying its homology with
+Némethi's $`\mathbb{H}^-` is not done here.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.characteristicCubeWeightSublevel`: cubes of weight at most `N`.
-* `TauCeti.PlumbingChain.supportedCharacteristicWeightSublevel`: chains supported on those cubes.
-* `TauCeti.PlumbingChain.characteristicWeightDegreePart`: the weight-`≤ N`,
-  cubical-degree-`q` chain group.
-* `TauCeti.PlumbingGraph.latticeDifferentialWeightDegree`: the restricted differential.
-* `TauCeti.PlumbingGraph.latticeWeightSublevelComplex`: the filtered chain complex at level `N`.
-* `TauCeti.PlumbingGraph.latticeWeightSublevelInclusion`: the inclusion between filtration levels.
+* {name}`TauCeti.PlumbingGraph.characteristicCubeWeightSublevel`: cubes of weight at most $`N`.
+* {forward}`TauCeti.PlumbingChain.supportedCharacteristicWeightSublevel`: chains supported on those
+  cubes.
+* {forward}`TauCeti.PlumbingChain.characteristicWeightDegreePart`: the weight-$`\le N`,
+  cubical-degree-$`q` chain group.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferentialWeightDegree`: the restricted differential.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelComplex`: the filtered chain complex at level
+  $`N`.
+* {forward}`TauCeti.PlumbingGraph.latticeWeightSublevelInclusion`: the inclusion between filtration
+  levels.
 
 ## References
 
@@ -60,7 +66,8 @@ private theorem fg_supported_of_finite {R α : Type*} [Semiring R] (s : Set α)
   rw [Finsupp.supported_eq_span_single]
   exact Submodule.fg_span (hs.image fun a ↦ Finsupp.single a 1)
 
-/-- The `𝔽₂[U]`-submodule of plumbing chains supported on cubes of weight at most `N`. -/
+/-- The $`\mathbb{F}_2[U]`-submodule of plumbing chains supported on cubes of weight at most
+{lean}`N`. -/
 noncomputable def supportedCharacteristicWeightSublevel (P : PlumbingGraph V)
     (k : P.characteristicVectors) (N : ℤ) :
     Submodule PlumbingCoefficient (PlumbingChain V) :=
@@ -85,7 +92,8 @@ theorem mem_supportedCharacteristicWeightSublevel (P : PlumbingGraph V)
   rw [supportedCharacteristicWeightSublevel_def, Finsupp.mem_supported]
   simp only [Set.subset_def, Finset.mem_coe, P.mem_characteristicCubeWeightSublevel]
 
-/-- A single cube of weight at most `N`, with any coefficient, belongs to the weight sublevel. -/
+/-- A single cube of weight at most {lean}`N`, with any coefficient, belongs to the weight sublevel.
+-/
 theorem single_mem_supportedCharacteristicWeightSublevel (P : PlumbingGraph V)
     (k : P.characteristicVectors) (N : ℤ) (C : PlumbingCube V) (a : PlumbingCoefficient)
     (hC : C.characteristicWeight P k ≤ N) :
@@ -118,14 +126,14 @@ theorem iSup_supportedCharacteristicWeightSublevel_eq_top (P : PlumbingGraph V)
   exact Submodule.mem_iSup_of_mem N hc
 
 /-- On a negative-definite plumbing, each chain-level weight submodule is finitely generated over
-`𝔽₂[U]`. -/
+$`\mathbb{F}_2[U]`. -/
 theorem supportedCharacteristicWeightSublevel_fg (P : PlumbingGraph V)
     (h : P.IsNegativeDefinite) (k : P.characteristicVectors) (N : ℤ) :
     (supportedCharacteristicWeightSublevel P k N).FG := by
   rw [supportedCharacteristicWeightSublevel_def]
   exact fg_supported_of_finite _ (P.finite_characteristicCubeWeightSublevel h k N)
 
-/-- The chains simultaneously lying in cubical degree `q` and weight at most `N`. -/
+/-- The chains simultaneously lying in cubical degree {lean}`q` and weight at most {lean}`N`. -/
 noncomputable def characteristicWeightDegreePart (P : PlumbingGraph V)
     (k : P.characteristicVectors) (N : ℤ) (q : ℕ) :
     Submodule PlumbingCoefficient (PlumbingChain V) :=
@@ -182,8 +190,8 @@ theorem characteristicWeightDegreePart_eq_supported (P : PlumbingGraph V)
   ext C
   simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, P.mem_characteristicCubeWeightSublevel]
 
-/-- A basis cube of dimension `q` and weight at most `N` belongs to the corresponding filtered
-chain group. -/
+/-- A basis cube of dimension {lean}`q` and weight at most {lean}`N` belongs to the corresponding
+filtered chain group. -/
 theorem single_mem_characteristicWeightDegreePart (P : PlumbingGraph V)
     (k : P.characteristicVectors) (N : ℤ) (q : ℕ) (C : PlumbingCube V)
     (a : PlumbingCoefficient)
@@ -210,7 +218,7 @@ theorem iSup_characteristicWeightDegreePart_eq_degreePart (P : PlumbingGraph V)
     exact Submodule.mem_iSup_of_mem N ⟨hc, hN⟩
 
 /-- On a negative-definite plumbing, every filtered cubical-degree chain group is finitely
-generated over `𝔽₂[U]`. -/
+generated over $`\mathbb{F}_2[U]`. -/
 theorem characteristicWeightDegreePart_fg (P : PlumbingGraph V) (h : P.IsNegativeDefinite)
     (k : P.characteristicVectors) (N : ℤ) (q : ℕ) :
     (characteristicWeightDegreePart P k N q).FG := by
@@ -269,8 +277,8 @@ theorem latticeDifferential_mem_supportedCharacteristicWeightSublevel (P : Plumb
   · intro a x _ hx
     simpa only [map_smul] using Submodule.smul_mem _ a hx
 
-/-- The lattice differential sends filtered chains of cubical degree `q + 1` to filtered chains
-of cubical degree `q`. -/
+/-- The lattice differential sends filtered chains of cubical degree $`q + 1` to filtered chains
+of cubical degree {lean}`q`. -/
 theorem latticeDifferential_mem_characteristicWeightDegreePart (P : PlumbingGraph V)
     (k : P.characteristicVectors) {N : ℤ} {q : ℕ} {c : PlumbingChain V}
     (hc : c ∈ PlumbingChain.characteristicWeightDegreePart P k N (q + 1)) :
@@ -341,7 +349,7 @@ theorem latticeDifferentialDegree_comp_inclusion (P : PlumbingGraph V)
     latticeDifferentialDegree_apply, latticeDifferentialWeightDegree_apply]
 
 /-- The cubically graded lattice chain complex restricted to cubes of characteristic weight at
-most `N`. -/
+most {lean}`N`. -/
 noncomputable def latticeWeightSublevelComplex (P : PlumbingGraph V)
     (k : P.characteristicVectors) (N : ℤ) : ChainComplex (ModuleCat PlumbingCoefficient) ℕ :=
   ChainComplex.of
@@ -353,7 +361,7 @@ noncomputable def latticeWeightSublevelComplex (P : PlumbingGraph V)
       rw [← ModuleCat.ofHom_comp, P.latticeDifferentialWeightDegree_comp k N q,
         ModuleCat.ofHom_zero]
 
-/-- The degree-`q` object of the weight-sublevel complex is the corresponding filtered
+/-- The degree-{lean}`q` object of the weight-sublevel complex is the corresponding filtered
 cubical-degree chain group. -/
 @[simp]
 theorem latticeWeightSublevelComplex_X (P : PlumbingGraph V)
@@ -383,7 +391,7 @@ theorem latticeWeightSublevelComplex_d (P : PlumbingGraph V)
   unfold latticeWeightSublevelComplex
   simp only [ChainComplex.of_d, eqToHom_refl, Category.id_comp, Category.comp_id]
 
-/-- The chain-complex inclusion from weight level `N` to a larger level `M`. -/
+/-- The chain-complex inclusion from weight level {lean}`N` to a larger level {lean}`M`. -/
 noncomputable def latticeWeightSublevelInclusion (P : PlumbingGraph V)
     (k : P.characteristicVectors) {N M : ℤ} (hNM : N ≤ M) :
     P.latticeWeightSublevelComplex k N ⟶ P.latticeWeightSublevelComplex k M :=
@@ -466,7 +474,7 @@ noncomputable def latticeWeightSublevelFunctor (P : PlumbingGraph V)
   map_id N := P.latticeWeightSublevelInclusion_id k N
   map_comp f g := (P.latticeWeightSublevelInclusion_comp k (leOfHom f) (leOfHom g)).symm
 
-/-- The object at level `N` in the characteristic-weight filtration diagram is the
+/-- The object at level {lean}`N` in the characteristic-weight filtration diagram is the
 corresponding weight-sublevel complex. -/
 @[simp]
 theorem latticeWeightSublevelFunctor_obj (P : PlumbingGraph V)

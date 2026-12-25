@@ -8,23 +8,26 @@ module
 public import TauCeti.MeasureTheory.Function.CurveAction.Basic
 public import TauCeti.Topology.MetricSpace.GeodesicPath
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a geodesic segment
 
 A constant-speed geodesic has constant metric derivative on the interior of its parameter
-interval. Consequently its `p`-action is exactly the `p`th power of the distance between its
+interval. Consequently its $`p`-action is exactly the $`p`th power of the distance between its
 endpoints. This is the pathwise identity used when dynamic plans are concentrated on minimizing
 geodesics.
 
-Conversely, the Hölder estimate bounds the `p`-action of every absolutely continuous curve on
-`[0, 1]` below by `d(γ 0, γ 1) ^ p`, and for `1 < p` the curves attaining this bound are exactly
-the constant-speed geodesic segments
-(`AbsolutelyContinuousOnInterval.isGeodesicSegment_of_curveAction_le`). This rigidity is what
-forces the paths of a dynamic plan of minimal action to be geodesics
-(`TauCeti.ae_mem_geodesicPaths_of_lintegral_curveAction_le`): a law on paths absolutely
-continuous on `[0, 1]` whose expected `p`-action is finite and at most the expected `p`-th power
-of the distance between the endpoints is concentrated on geodesic paths. It fails for `p = 1`,
+Conversely, the Hölder estimate bounds the $`p`-action of every absolutely continuous curve on
+$`[0, 1]` below by $`d(\gamma 0, \gamma 1)^p`, and for $`1 < p` the curves attaining this bound are
+exactly the constant-speed geodesic segments
+({forward}`AbsolutelyContinuousOnInterval.isGeodesicSegment_of_curveAction_le`). This rigidity is
+what forces the paths of a dynamic plan of minimal action to be geodesics
+({forward}`TauCeti.ae_mem_geodesicPaths_of_lintegral_curveAction_le`): a law on paths absolutely
+continuous on $`[0, 1]` whose expected $`p`-action is finite and at most the expected $`p`-th power
+of the distance between the endpoints is concentrated on geodesic paths. It fails for $`p = 1`,
 where every monotone reparametrisation of a geodesic has the same action.
 -/
 
@@ -57,9 +60,9 @@ theorem IsGeodesicSegment.metricDerivative_eq (h : IsGeodesicSegment γ x y)
       ENNReal.ofReal_ne_top
   exact tendsto_const_nhds.congr' hquot.symm
 
-/-- The `p`-action of a constant-speed geodesic segment is the `p`th power of the distance
-between its endpoints. The values of the metric derivative at the two endpoints do not affect the
-integral. -/
+/-- The {lean}`p`-action of a constant-speed geodesic segment is the {lean}`p`th power of the
+distance between its endpoints. The values of the metric derivative at the two endpoints do not
+affect the integral. -/
 theorem IsGeodesicSegment.curveAction_eq (h : IsGeodesicSegment γ x y) (p : ℝ) :
     curveAction p γ 0 1 = ENNReal.ofReal (dist x y) ^ p := by
   rw [curveAction_def]
@@ -73,7 +76,7 @@ theorem IsGeodesicSegment.curveAction_eq (h : IsGeodesicSegment γ x y) (p : ℝ
   rw [lintegral_congr_ae hderiv, setLIntegral_const, Real.volume_uIoc]
   simp
 
-/-- A geodesic segment is absolutely continuous on `[0, 1]`, being Lipschitz there. -/
+/-- A geodesic segment is absolutely continuous on $`[0, 1]`, being Lipschitz there. -/
 theorem IsGeodesicSegment.absolutelyContinuousOnInterval (h : IsGeodesicSegment γ x y) :
     AbsolutelyContinuousOnInterval γ 0 1 := by
   have hL := h.lipschitzOnWith
@@ -84,11 +87,12 @@ section Rigidity
 
 variable {p : ℝ}
 
-/-- The strict convexity estimate behind `curveAction_zero_eq_mul_of_curveAction_le`. Let
-`1 < p` and `0 < s < 1`. If a total length `a + c ≥ D` is split into pieces with
-`a ^ p ≤ s ^ (p - 1) * α` and `c ^ p ≤ (1 - s) ^ (p - 1) * β`, while `α + β ≤ D ^ p`, then
-`α = s * D ^ p`: the budget `D ^ p` leaves room only for the affine split, by strict convexity of
-`x ↦ x ^ p`. -/
+/-- The strict convexity estimate behind
+{forward (full := AbsolutelyContinuousOnInterval.curveAction_zero_eq_mul_of_curveAction_le)}`curveAction_zero_eq_mul_of_curveAction_le`.
+Let $`1 < p` and $`0 < s < 1`. If a total length $`a + c \ge D` is split into pieces with
+$`a^p \le s^{p - 1} \cdot \alpha` and $`c^p \le (1 - s)^{p - 1} \cdot \beta`, while
+$`\alpha + \beta \le D^p`, then $`\alpha = s \cdot D^p`: the budget $`D^p` leaves room only for the
+affine split, by strict convexity of $`x \mapsto x^p`. -/
 private theorem eq_mul_rpow_of_rpow_le_rpow_sub_one_mul {s a c D α β : ℝ} (hp : 1 < p)
     (hs0 : 0 < s) (hs1 : s < 1) (ha : 0 ≤ a) (hc : 0 ≤ c) (hD : 0 ≤ D) (hDac : D ≤ a + c)
     (hα : a ^ p ≤ s ^ (p - 1) * α) (hβ : c ^ p ≤ (1 - s) ^ (p - 1) * β)
@@ -121,9 +125,9 @@ private theorem eq_mul_rpow_of_rpow_le_rpow_sub_one_mul {s a c D α β : ℝ} (h
     simp only [smul_eq_mul] at hlt
     linarith
 
-/-- **Minimal action is spent at a constant rate.** For `1 < p`, if a curve absolutely
-continuous on `[0, 1]` has `p`-action at most `d(γ 0, γ 1) ^ p`, then its `p`-action on `[0, s]`
-is `s * d(γ 0, γ 1) ^ p` for every `s ∈ [0, 1]`. -/
+/-- *Minimal action is spent at a constant rate.* For $`1 < p`, if a curve absolutely continuous on
+$`[0, 1]` has {lean}`p`-action at most $`d(\gamma 0, \gamma 1)^p`, then its {lean}`p`-action on
+$`[0, s]` is $`s \cdot d(\gamma 0, \gamma 1)^p` for every $`s \in [0, 1]`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.curveAction_zero_eq_mul_of_curveAction_le
     (hγ : AbsolutelyContinuousOnInterval γ 0 1) (hp : 1 < p)
     (h : curveAction p γ 0 1 ≤ edist (γ 0) (γ 1) ^ p) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
@@ -154,11 +158,12 @@ theorem _root_.AbsolutelyContinuousOnInterval.curveAction_zero_eq_mul_of_curveAc
   rw [← ENNReal.toReal_add h0s hs1, hsplit]
   exact ENNReal.toReal_le_of_le_ofReal (Real.rpow_nonneg dist_nonneg _) h
 
-/-- **Curves of minimal action are geodesics.** For `1 < p`, an absolutely continuous curve on
-`[0, 1]` whose `p`-action is at most `d(γ 0, γ 1) ^ p` is a constant-speed geodesic segment from
-`γ 0` to `γ 1`. Together with the Hölder estimate and `IsGeodesicSegment.curveAction_eq`, the
-geodesic segments are exactly the absolutely continuous curves on `[0, 1]` attaining the lower
-bound `d(γ 0, γ 1) ^ p ≤ A_p(γ)`. -/
+/-- *Curves of minimal action are geodesics.* For $`1 < p`, an absolutely continuous curve on
+$`[0, 1]` whose {lean}`p`-action is at most $`d(\gamma 0, \gamma 1)^p` is a constant-speed geodesic
+segment from {lean}`γ 0` to {lean}`γ 1`. Together with the Hölder estimate and
+{name}`IsGeodesicSegment.curveAction_eq`, the geodesic segments are exactly the absolutely
+continuous curves on $`[0, 1]` attaining the lower bound $`d(\gamma 0, \gamma 1)^p \le A_p(\gamma)`.
+-/
 theorem _root_.AbsolutelyContinuousOnInterval.isGeodesicSegment_of_curveAction_le
     (hγ : AbsolutelyContinuousOnInterval γ 0 1) (hp : 1 < p)
     (h : curveAction p γ 0 1 ≤ edist (γ 0) (γ 1) ^ p) : IsGeodesicSegment γ (γ 0) (γ 1) := by
@@ -182,11 +187,11 @@ theorem _root_.AbsolutelyContinuousOnInterval.isGeodesicSegment_of_curveAction_l
   rwa [hrhs, Real.rpow_le_rpow_iff dist_nonneg
     (mul_nonneg (sub_nonneg.2 hst) dist_nonneg) (zero_lt_one.trans hp)] at hle
 
-/-- **A law on paths of minimal expected action is concentrated on geodesic paths.** Let `η` be a
-measure on the paths `C(I, X)`, concentrated on paths absolutely continuous on `[0, 1]`, and let
-`1 < p`. If the expected `p`-action of its paths is finite and at most the expected `p`-th power
-`edist (c 0) (c 1) ^ p` of the distance between their endpoints, then `η`-almost every path is a
-geodesic path. -/
+/-- *A law on paths of minimal expected action is concentrated on geodesic paths.* Let {lean}`η` be
+a measure on the paths $`C(I, X)`, concentrated on paths absolutely continuous on $`[0, 1]`, and let
+$`1 < p`. If the expected {lean}`p`-action of its paths is finite and at most the expected
+{lean}`p`-th power {lean}`fun c : C(I, X) => edist (c 0) (c 1) ^ p` of the distance between their
+endpoints, then {lean}`η`-almost every path is a geodesic path. -/
 theorem ae_mem_geodesicPaths_of_lintegral_curveAction_le {η : Measure C(I, X)} (hp : 1 < p)
     (hηAC : ∀ᵐ c : C(I, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend zero_le_one c) 0 1)
     (hfin : ∫⁻ c, curveAction p (IccExtend zero_le_one c) 0 1 ∂η ≠ ∞)

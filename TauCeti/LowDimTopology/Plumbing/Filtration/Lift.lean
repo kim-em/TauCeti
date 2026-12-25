@@ -6,56 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Filtration.Cubical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting weight-filtered cubical maps to the lattice complex
 
-The lattice complex of a plumbing graph `P` and a characteristic covector `k` is, as an
-`𝔽₂[U]`-module with its differential, the direct sum of the cubical chain complexes of the sublevel
-sets `S_n`, with `U` the inclusions `S_n ⊆ S_{n + 1}`
-(`TauCeti.LowDimTopology.Plumbing.Filtration.Cubical`). So a map of cubical chains over `𝔽₂` which
-sends every sublevel set `S_n(P, k)` into a sublevel set `S_{n + κ}(Q, l)`, for a fixed shift `κ`,
-induces an `𝔽₂[U]`-linear map of lattice complexes. This file builds that map and its calculus.
+The lattice complex of a plumbing graph $`P` and a characteristic covector $`k` is, as an
+$`\mathbb{F}_2[U]`-module with its differential, the direct sum of the cubical chain complexes of
+the sublevel sets $`S_n`, with $`U` the inclusions $`S_n \subseteq S_{n + 1}`
+({module}`TauCeti.LowDimTopology.Plumbing.Filtration.Cubical`). So a map of cubical chains over
+$`\mathbb{F}_2` which sends every sublevel set $`S_n(P, k)` into a sublevel set
+$`S_{n + \kappa}(Q, l)`, for a fixed shift $`\kappa`, induces an $`\mathbb{F}_2[U]`-linear map of
+lattice complexes. This file builds that map and its calculus.
 
-**The lift.** For an `𝔽₂`-linear map `f` of cubical chains,
-`TauCeti.PlumbingGraph.liftCubicalMap P k Q l κ f` sends a cube `C` to the weight-`(w(C) + κ)`
-embedding of `f(C)`: each cube `D` of `f(C)` appears with the monomial `U ^ (w(C) + κ - w(D))`. The
-filtration hypothesis used throughout is that `f(C)` is a chain on `S_{w(C) + κ}(Q, l)`, so that
-these exponents are honest. Under it, the lift of `f` restricts on the weight-`n` part to `f` itself
-followed by the weight-`(n + κ)` embedding
-(`TauCeti.PlumbingGraph.liftCubicalMap_characteristicWeightEmbedding`).
+*The lift.* For an $`\mathbb{F}_2`-linear map $`f` of cubical chains,
+{forward_lean}`TauCeti.PlumbingGraph.liftCubicalMap P k Q l κ f` sends a cube $`C` to the
+weight-$`(w(C) + \kappa)` embedding of $`f(C)`: each cube $`D` of $`f(C)` appears with the monomial
+$`U^{w(C) + \kappa - w(D)}`. The filtration hypothesis used throughout is that $`f(C)` is a chain on
+$`S_{w(C) + \kappa}(Q, l)`, so that these exponents are honest. Under it, the lift of $`f` restricts
+on the weight-$`n` part to $`f` itself followed by the weight-$`(n + \kappa)` embedding
+({forward}`TauCeti.PlumbingGraph.liftCubicalMap_characteristicWeightEmbedding`).
 
-**Its calculus.** Lifting is additive (`TauCeti.PlumbingGraph.liftCubicalMap_add`), sends the
-identity to the identity (`TauCeti.PlumbingGraph.liftCubicalMap_id`), and sends compositions of
-filtered maps to compositions, adding the shifts (`TauCeti.PlumbingGraph.liftCubicalMap_comp`). The
-lift of the cubical boundary is the lattice differential
-(`TauCeti.PlumbingGraph.liftCubicalMap_cubicalBoundary`), so the lift of a filtered cubical chain
-map commutes with the lattice differentials
-(`TauCeti.PlumbingGraph.latticeDifferential_comp_liftCubicalMap`). Thus cubical chain maps and
-cubical chain homotopies of the sublevel complexes, compatible with all the inclusions at once,
-become `𝔽₂[U]`-linear chain maps and chain homotopies of lattice complexes. This is how the
-cubical homotopy equivalences of Némethi's proof of blow-up invariance act on lattice homology.
+*Its calculus.* Lifting is additive ({forward}`TauCeti.PlumbingGraph.liftCubicalMap_add`), sends the
+identity to the identity ({forward}`TauCeti.PlumbingGraph.liftCubicalMap_id`), and sends
+compositions of filtered maps to compositions, adding the shifts
+({forward}`TauCeti.PlumbingGraph.liftCubicalMap_comp`). The lift of the cubical boundary is the
+lattice differential ({forward}`TauCeti.PlumbingGraph.liftCubicalMap_cubicalBoundary`), so the lift
+of a filtered cubical chain map commutes with the lattice differentials
+({forward}`TauCeti.PlumbingGraph.latticeDifferential_comp_liftCubicalMap`). Thus cubical chain maps
+and cubical chain homotopies of the sublevel complexes, compatible with all the inclusions at once,
+become $`\mathbb{F}_2[U]`-linear chain maps and chain homotopies of lattice complexes. This is how
+the cubical homotopy equivalences of Némethi's proof of blow-up invariance act on lattice homology.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.liftCubicalMap`: the `𝔽₂[U]`-linear lift of a cubical map with a weight
-  shift.
+* {forward}`TauCeti.PlumbingGraph.liftCubicalMap`: the $`\mathbb{F}_2[U]`-linear lift of a cubical
+  map with a weight shift.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.liftCubicalMap_comp`: lifting turns compositions of filtered maps into
-  compositions.
-* `TauCeti.PlumbingGraph.liftCubicalMap_cubicalBoundary`: the lattice differential is the lift of
-  the cubical boundary.
-* `TauCeti.PlumbingGraph.latticeDifferential_comp_liftCubicalMap`: the lift of a filtered cubical
-  chain map is a chain map of lattice complexes.
-* `TauCeti.PlumbingGraph.liftCubicalMap_mem_degreePart`: the lift shifts cubical degrees as the
-  cubical map does.
+* {forward}`TauCeti.PlumbingGraph.liftCubicalMap_comp`: lifting turns compositions of filtered maps
+  into compositions.
+* {forward}`TauCeti.PlumbingGraph.liftCubicalMap_cubicalBoundary`: the lattice differential is the
+  lift of the cubical boundary.
+* {forward}`TauCeti.PlumbingGraph.latticeDifferential_comp_liftCubicalMap`: the lift of a filtered
+  cubical chain map is a chain map of lattice complexes.
+* {forward}`TauCeti.PlumbingGraph.liftCubicalMap_mem_degreePart`: the lift shifts cubical degrees as
+  the cubical map does.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
-  [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3.1.11 (the sublevel cube complexes `S_n`)
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
+  [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3.1.11 (the sublevel cube complexes $`S_n`)
   and Proposition 3.4.2 (homotopy equivalences of sublevel sets compatible with the inclusions).
 -/
 
@@ -73,10 +77,11 @@ variable {V W X : Type*} [DecidableEq V] [Fintype V] [DecidableEq W] [Fintype W]
 variable (P : PlumbingGraph V) (k : P.characteristicVectors) (Q : PlumbingGraph W)
   (l : Q.characteristicVectors)
 
-/-- The **lift of a cubical map** with weight shift `κ`: the `𝔽₂[U]`-linear map of lattice
-complexes sending a cube `C` to the weight-`(w(C) + κ)` embedding of `f(C)`, so that a cube `D` of
-`f(C)` appears with the monomial `U ^ (w(C) + κ - w(D))`. It is meaningful when `f(C)` is a chain on
-the sublevel set `S_{w(C) + κ}(Q, l)` for every cube `C`, the hypothesis of the results below. -/
+/-- The *lift of a cubical map* with weight shift {lean}`κ`: the $`\mathbb{F}_2[U]`-linear map of
+lattice complexes sending a cube {name}`C` to the weight-$`(w(C) + \kappa)` embedding of $`f(C)`, so
+that a cube $`D` of $`f(C)` appears with the monomial $`U^{w(C) + \kappa - w(D)}`. It is meaningful
+when $`f(C)` is a chain on the sublevel set $`S_{w(C) + \kappa}(Q, l)` for every cube {name}`C`, the
+hypothesis of the results below. -/
 noncomputable def liftCubicalMap (κ : ℤ)
     (f : (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube W →₀ ZMod 2) :
     PlumbingChain V →ₗ[PlumbingCoefficient] PlumbingChain W :=
@@ -86,8 +91,8 @@ noncomputable def liftCubicalMap (κ : ℤ)
 
 variable {P k Q l}
 
-/-- The lift of a cubical map sends `p C` to `p` times the weight-`(w(C) + κ)` embedding of
-`f(C)`. -/
+/-- The lift of a cubical map sends {lean}`Finsupp.single C p` to {lean}`p` times the
+weight-$`(w(C) + \kappa)` embedding of $`f(C)`. -/
 @[simp]
 theorem liftCubicalMap_single (κ : ℤ)
     (f : (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube W →₀ ZMod 2) (C : PlumbingCube V)
@@ -108,9 +113,9 @@ theorem liftCubicalMap_add (κ : ℤ)
 theorem liftCubicalMap_id : P.liftCubicalMap k P k 0 LinearMap.id = LinearMap.id :=
   Finsupp.lhom_ext fun C p => by simp
 
-/-- **The lift of a filtered map on a weight part.** If `f` sends every cube `C` into
-`S_{w(C) + κ}(Q, l)`, then on the weight-`n` part of the lattice complex its lift is `f` followed by
-the weight-`(n + κ)` embedding. -/
+/-- *The lift of a filtered map on a weight part.* If {lean}`f` sends every cube {name}`C` into
+$`S_{w(C) + \kappa}(Q, l)`, then on the weight-{lean}`n` part of the lattice complex its lift is
+{lean}`f` followed by the weight-$`(n + \kappa)` embedding. -/
 theorem liftCubicalMap_characteristicWeightEmbedding {κ : ℤ}
     {f : (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube W →₀ ZMod 2}
     (hf : ∀ C, f (Finsupp.single C 1) ∈ Q.sublevelCubeChains l (C.characteristicWeight P k + κ))
@@ -128,9 +133,9 @@ theorem liftCubicalMap_characteristicWeightEmbedding {κ : ℤ}
 
 variable {R : PlumbingGraph X} {m : R.characteristicVectors}
 
-/-- **Lifting turns compositions into compositions.** For cubical maps `f` and `g` which send
-every cube into the sublevel set of its weight shifted by `κ` and `κ'`, the composite of their lifts
-is the lift of `g ∘ f` with shift `κ + κ'`. -/
+/-- *Lifting turns compositions into compositions.* For cubical maps {lean}`f` and {lean}`g` which
+send every cube into the sublevel set of its weight shifted by {lean}`κ` and {lean}`κ'`, the
+composite of their lifts is the lift of $`g \circ f` with shift $`\kappa + \kappa'`. -/
 theorem liftCubicalMap_comp {κ κ' : ℤ}
     {f : (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube W →₀ ZMod 2}
     {g : (PlumbingCube W →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube X →₀ ZMod 2}
@@ -141,8 +146,8 @@ theorem liftCubicalMap_comp {κ κ' : ℤ}
   Finsupp.lhom_ext fun C p => by
     simp [liftCubicalMap_characteristicWeightEmbedding hg (hf C), add_assoc]
 
-/-- **The lattice differential is the lift of the cubical boundary**, without weight shift: the
-`U`-exponent of each face is the drop of the weight. -/
+/-- *The lattice differential is the lift of the cubical boundary*, without weight shift: the
+$`U`-exponent of each face is the drop of the weight. -/
 theorem liftCubicalMap_cubicalBoundary :
     P.liftCubicalMap k P k 0 (PlumbingCube.cubicalBoundary V) = P.latticeDifferential k :=
   Finsupp.lhom_ext fun C p => by
@@ -153,9 +158,9 @@ theorem liftCubicalMap_cubicalBoundary :
     rw [liftCubicalMap_single, add_zero, ← h, ← map_smul, Finsupp.smul_single, smul_eq_mul,
       mul_one]
 
-/-- **The lift of a filtered cubical chain map is a chain map.** If `f` commutes with the cubical
-boundaries and sends every cube `C` into `S_{w(C) + κ}(Q, l)`, its lift commutes with the lattice
-differentials. -/
+/-- *The lift of a filtered cubical chain map is a chain map.* If {lean}`f` commutes with the
+cubical boundaries and sends every cube {name}`C` into $`S_{w(C) + \kappa}(Q, l)`, its lift commutes
+with the lattice differentials. -/
 theorem latticeDifferential_comp_liftCubicalMap {κ : ℤ}
     {f : (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube W →₀ ZMod 2}
     (hf : ∀ C, f (Finsupp.single C 1) ∈ Q.sublevelCubeChains l (C.characteristicWeight P k + κ))
@@ -174,9 +179,9 @@ theorem latticeDifferential_comp_liftCubicalMap {κ : ℤ}
   rw [← liftCubicalMap_cubicalBoundary, ← liftCubicalMap_cubicalBoundary, liftCubicalMap_comp hf hQ,
     liftCubicalMap_comp hP hf, hfd, zero_add, add_zero]
 
-/-- **The lift shifts cubical degrees as the cubical map does.** If `f` sends every cube of
-dimension `q` to a chain of cubes of dimension `q + r`, its lift sends chains of cubical degree `q`
-to chains of cubical degree `q + r`. -/
+/-- *The lift shifts cubical degrees as the cubical map does.* If {lean}`f` sends every cube of
+dimension {lean}`q` to a chain of cubes of dimension $`q + r`, its lift sends chains of cubical
+degree {lean}`q` to chains of cubical degree $`q + r`. -/
 theorem liftCubicalMap_mem_degreePart {κ : ℤ}
     {f : (PlumbingCube V →₀ ZMod 2) →ₗ[ZMod 2] PlumbingCube W →₀ ZMod 2} {r : ℕ}
     (hf : ∀ C, ∀ D ∈ (f (Finsupp.single C 1)).support, D.dimension = C.dimension + r) {q : ℕ}

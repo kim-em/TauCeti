@@ -7,45 +7,52 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness in probability along a filter, and the algebra of convergence in probability
 
-`TauCeti.TendstoInProbability μ X l c` says that the maps `X i : Ω i → E`, on measure spaces
-`(Ω i, μ i)` that vary with the index, converge in probability to the constant `c` along the
-filter `l`. This file adds the companion notion of boundedness in probability,
-`TauCeti.IsBoundedInProbabilityAlong μ X l`, and the algebra of the two notions. No
-measurability of the maps `X i` is assumed: all sets are measured by the outer measure.
+{forward_lean (ns := TauCeti)}`TendstoInProbability μ X l c` says that the maps
+$`X i : \Omega i \to E`, on measure spaces $`(\Omega i, \mu i)` that vary with the index, converge
+in probability to the constant $`c` along the filter $`l`. This file adds the companion notion of
+boundedness in probability, {forward_lean (ns := TauCeti)}`IsBoundedInProbabilityAlong μ X l`, and
+the algebra of the two notions. No measurability of the maps $`X i` is assumed: all sets are
+measured by the outer measure.
 
 ## Main definitions
 
-* `TauCeti.IsBoundedInProbabilityAlong μ X l`: for every `ε > 0` there is `C > 0` with
-  `μ i {ω | C < ‖X i ω‖} ≤ ε` eventually along `l`. The measure of the set is read by
-  `Measure.real`, so the condition says nothing where that measure is infinite.
+* {forward_lean (ns := TauCeti)}`IsBoundedInProbabilityAlong μ X l`: for every $`\varepsilon > 0`
+  there is $`C > 0` with $`\mu(i)(\{\omega \mid C < \|X(i)(\omega)\|\}) \le \varepsilon` eventually
+  along $`l`. The measure of the set is read by
+  {name (full := MeasureTheory.Measure.real)}`Measure.real`, so the condition says nothing where
+  that measure is infinite.
 
 ## Main results
 
-* `TauCeti.TendstoInProbability.continuousAt_comp`: continuous mapping at a constant.
-* `TauCeti.TendstoInProbability.prodMk`, `TauCeti.TendstoInProbability.add`,
-  `TauCeti.TendstoInProbability.const_smul`: pairs, sums and constant multiples.
-* `TauCeti.isBoundedInProbabilityAlong_of_norm_le`,
-  `TauCeti.TendstoInProbability.isBoundedInProbabilityAlong`: families with one bound on their
-  norms, and families that converge in probability, are bounded in probability.
-* `TauCeti.isBoundedInProbabilityAlong_of_ae_exists_forall_norm_le`: an almost surely bounded
-  family of maps with almost everywhere measurable norms on one finite measure space is bounded
-  in probability.
-* `TauCeti.IsBoundedInProbabilityAlong.add`, `TauCeti.IsBoundedInProbabilityAlong.const_smul`:
-  for finite measures, sums and constant scalar multiples preserve boundedness in probability.
-* `TauCeti.IsBoundedInProbabilityAlong.smul_tendstoInProbability_zero`: for finite measures, a
-  family bounded in probability times a family tending to `0` in probability tends to `0` in
-  probability.
-* `TauCeti.tendstoInProbability_pi_iff`, `TauCeti.tendstoInProbability_piLp_iff`: in a finite
-  product, and in `PiLp` such as `EuclideanSpace ℝ (Fin k)`, convergence in probability is
-  coordinatewise.
+* {forward}`TauCeti.TendstoInProbability.continuousAt_comp`: continuous mapping at a constant.
+* {forward}`TauCeti.TendstoInProbability.prodMk`, {forward}`TauCeti.TendstoInProbability.add`,
+  {forward}`TauCeti.TendstoInProbability.const_smul`: pairs, sums and constant multiples.
+* {forward}`TauCeti.isBoundedInProbabilityAlong_of_norm_le`,
+  {forward}`TauCeti.TendstoInProbability.isBoundedInProbabilityAlong`: families with one bound on
+  their norms, and families that converge in probability, are bounded in probability.
+* {forward}`TauCeti.isBoundedInProbabilityAlong_of_ae_exists_forall_norm_le`: an almost surely
+  bounded family of maps with almost everywhere measurable norms on one finite measure space is
+  bounded in probability.
+* {forward}`TauCeti.IsBoundedInProbabilityAlong.add`,
+  {forward}`TauCeti.IsBoundedInProbabilityAlong.const_smul`: for finite measures, sums and constant
+  scalar multiples preserve boundedness in probability.
+* {forward}`TauCeti.IsBoundedInProbabilityAlong.smul_tendstoInProbability_zero`: for finite
+  measures, a family bounded in probability times a family tending to $`0` in probability tends to
+  $`0` in probability.
+* {forward}`TauCeti.tendstoInProbability_pi_iff`, {forward}`TauCeti.tendstoInProbability_piLp_iff`:
+  in a finite product, and in {name}`PiLp` such as {forward_lean}`EuclideanSpace ℝ (Fin k)`,
+  convergence in probability is coordinatewise.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998: §2.2,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998: §2.2,
   pp. 12–13.
 -/
 
@@ -63,8 +70,8 @@ section TendstoInProbability
 
 variable {E F : Type*} [PseudoMetricSpace E] [PseudoMetricSpace F]
 
-/-- **Continuous mapping at a constant.** If `X i → c` in probability and `g` is continuous at
-`c`, then `g (X i) → g c` in probability. -/
+/-- *Continuous mapping at a constant.* If $`X i \to c` in probability and {lean}`g` is continuous
+at {lean}`c`, then $`g(X i) \to g(c)` in probability. -/
 theorem TendstoInProbability.continuousAt_comp {X : ∀ i, Ω i → E} {c : E} {g : E → F}
     (h : TendstoInProbability μ X l c) (hg : ContinuousAt g c) :
     TendstoInProbability μ (fun i ω ↦ g (X i ω)) l (g c) := by
@@ -76,7 +83,8 @@ theorem TendstoInProbability.continuousAt_comp {X : ∀ i, Ω i → E} {c : E} {
   simp only [Set.mem_ofPred_eq] at hω ⊢
   exact le_of_not_gt fun hlt ↦ absurd (hgδ hlt) (not_lt.2 hω)
 
-/-- If `X i → a` and `Y i → b` in probability, then `(X i, Y i) → (a, b)` in probability. -/
+/-- If $`X i \to a` and $`Y i \to b` in probability, then $`(X i, Y i) \to (a, b)` in probability.
+-/
 theorem TendstoInProbability.prodMk {X : ∀ i, Ω i → E} {Y : ∀ i, Ω i → F} {a : E} {b : F}
     (hX : TendstoInProbability μ X l a) (hY : TendstoInProbability μ Y l b) :
     TendstoInProbability μ (fun i ω ↦ (X i ω, Y i ω)) l (a, b) := by
@@ -90,28 +98,29 @@ theorem TendstoInProbability.prodMk {X : ∀ i, Ω i → E} {Y : ∀ i, Ω i →
 
 end TendstoInProbability
 
-/-- If `X i → a` and `Y i → b` in probability, then `X i + Y i → a + b` in probability. -/
+/-- If $`X i \to a` and $`Y i \to b` in probability, then $`X i + Y i \to a + b` in probability. -/
 theorem TendstoInProbability.add {E : Type*} [PseudoMetricSpace E] [Add E] [ContinuousAdd E]
     {X Y : ∀ i, Ω i → E}
     {a b : E} (hX : TendstoInProbability μ X l a) (hY : TendstoInProbability μ Y l b) :
     TendstoInProbability μ (fun i ω ↦ X i ω + Y i ω) l (a + b) :=
   (hX.prodMk hY).continuousAt_comp (g := fun p : E × E ↦ p.1 + p.2) continuous_add.continuousAt
 
-/-- If `X i → a` in probability, then `c • X i → c • a` in probability. -/
+/-- If $`X i \to a` in probability, then $`c \cdot X i \to c \cdot a` in probability. -/
 theorem TendstoInProbability.const_smul {𝕜 E : Type*} [PseudoMetricSpace E] [SMul 𝕜 E]
     [ContinuousConstSMul 𝕜 E] {X : ∀ i, Ω i → E} {a : E} (hX : TendstoInProbability μ X l a)
     (c : 𝕜) : TendstoInProbability μ (fun i ω ↦ c • X i ω) l (c • a) :=
   hX.continuousAt_comp (continuous_const_smul c).continuousAt
 
-/-- Boundedness in probability along a filter, on measure spaces that vary with the index: for
-every `ε > 0` there is a bound `C > 0` such that `μ i {ω | C < ‖X i ω‖} ≤ ε` eventually along
-`l`. The sets are measured by the outer measure, so no measurability of `X i` is required; the
-measure is read by `Measure.real`, which is `0` where it is infinite. -/
+/-- Boundedness in probability along a filter, on measure spaces that vary with the index: for every
+$`\varepsilon > 0` there is a bound $`C > 0` such that
+$`\mu(i)(\{\omega \mid C < \|X(i)(\omega)\|\}) \le \varepsilon` eventually along {lean}`l`. The sets
+are measured by the outer measure, so no measurability of $`X i` is required; the measure is read by
+{name}`Measure.real`, which is $`0` where it is infinite. -/
 def IsBoundedInProbabilityAlong (μ : ∀ i, Measure (Ω i)) {E : Type*} [SeminormedAddCommGroup E]
     (X : ∀ i, Ω i → E) (l : Filter ι) : Prop :=
   ∀ ε > 0, ∃ C > 0, ∀ᶠ i in l, (μ i).real {ω | C < ‖X i ω‖} ≤ ε
 
-/-- Unfolding `IsBoundedInProbabilityAlong`. -/
+/-- Unfolding {name}`IsBoundedInProbabilityAlong`. -/
 theorem isBoundedInProbabilityAlong_iff {E : Type*} [SeminormedAddCommGroup E] {X : ∀ i, Ω i → E} :
     IsBoundedInProbabilityAlong μ X l ↔
       ∀ ε > 0, ∃ C > 0, ∀ᶠ i in l, (μ i).real {ω | C < ‖X i ω‖} ≤ ε :=
@@ -237,8 +246,8 @@ theorem TendstoInProbability.isBoundedInProbabilityAlong {E : Type*} [Seminormed
   simp only [Set.mem_ofPred_eq] at hω ⊢
   linarith [norm_le_norm_add_norm_sub' (X i ω) c, dist_eq_norm (X i ω) c]
 
-/-- **`O_P(1) · o_P(1) = o_P(1)`.** For finite measures, if `X i` is bounded in probability and
-`Y i → 0` in probability, then `X i • Y i → 0` in probability. -/
+/-- *$`O_P(1) \cdot o_P(1) = o_P(1)`.* For finite measures, if $`X i` is bounded in probability and
+$`Y i \to 0` in probability, then $`X i \cdot Y i \to 0` in probability. -/
 theorem IsBoundedInProbabilityAlong.smul_tendstoInProbability_zero {𝕜 E : Type*}
     [SeminormedAddCommGroup 𝕜] [SeminormedAddGroup E] [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E]
     [∀ i, IsFiniteMeasure (μ i)]
@@ -272,9 +281,9 @@ theorem IsBoundedInProbabilityAlong.smul_tendstoInProbability_zero {𝕜 E : Typ
     _ = δ := by
         rw [← ENNReal.ofReal_add hη.le hη.le, add_halves, ENNReal.ofReal_toReal hδtop]
 
-/-- **Coordinatewise convergence in probability.** A family of random elements of a finite
-product of pseudometric spaces, with the sup metric, converges in probability to `c` exactly when
-each coordinate converges in probability to the matching coordinate of `c`. -/
+/-- *Coordinatewise convergence in probability.* A family of random elements of a finite product of
+pseudometric spaces, with the sup metric, converges in probability to {lean}`c` exactly when each
+coordinate converges in probability to the matching coordinate of {lean}`c`. -/
 theorem tendstoInProbability_pi_iff {κ : Type*} [Fintype κ] {E : κ → Type*}
     [∀ j, PseudoMetricSpace (E j)] {X : ∀ i, Ω i → ∀ j, E j} {c : ∀ j, E j} :
     TendstoInProbability μ X l c ↔ ∀ j, TendstoInProbability μ (fun i ω ↦ X i ω j) l (c j) := by
@@ -288,10 +297,10 @@ theorem tendstoInProbability_pi_iff {κ : Type*} [Fintype κ] {E : κ → Type*}
   by_contra! hlt
   exact (not_lt.2 hω) ((dist_pi_lt_iff hε).2 hlt)
 
-/-- **Coordinatewise convergence in probability in `PiLp`**, for instance in
-`EuclideanSpace ℝ (Fin k) = PiLp 2 (fun _ ↦ ℝ)`: a family of random vectors converges in
-probability to `c` exactly when each coordinate converges in probability to the matching
-coordinate of `c`. -/
+/-- *Coordinatewise convergence in probability in {name}`PiLp`*, for instance in
+{forward_lean}`EuclideanSpace ℝ (Fin k) = PiLp 2 (fun _ ↦ ℝ)`: a family of random vectors converges
+in probability to {lean}`c` exactly when each coordinate converges in probability to the matching
+coordinate of {lean}`c`. -/
 theorem tendstoInProbability_piLp_iff (p : ℝ≥0∞) [Fact (1 ≤ p)] {κ : Type*} [Fintype κ]
     {E : κ → Type*} [∀ j, PseudoMetricSpace (E j)] {X : ∀ i, Ω i → PiLp p E} {c : PiLp p E} :
     TendstoInProbability μ X l c ↔ ∀ j, TendstoInProbability μ (fun i ω ↦ X i ω j) l (c j) := by

@@ -9,37 +9,44 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpOrder
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projection formula for box constraints in `L²`
+# The projection formula for box constraints in $`L^2`
 
-For `a ≤ b` in the real Hilbert space `L²(μ)`, the box `{u | a ≤ u ≤ b}` is the admissible set of
-a control problem with pointwise bounds on the control. The first-order optimality condition of
-such a problem with control cost `(α / 2) ‖u‖²`, `α > 0`, is a variational inequality
-`0 ≤ ⟪α • ū + w, u - ū⟫` for all `u` of the box, where `α • ū + w` is the gradient of the reduced
-cost at `ū`. This file solves it: the solution is the clamp of `-w / α` to the box,
+For $`a \le b` in the real Hilbert space $`L^2(\mu)`, the box $`\{u \mid a \le u \le b\}` is the
+admissible set of a control problem with pointwise bounds on the control. The first-order optimality
+condition of such a problem with control cost $`(\alpha / 2) \|u\|^2`, $`\alpha > 0`, is a
+variational inequality $`0 \le \langle \alpha \cdot \bar{u} + w, u - \bar{u} \rangle` for all $`u`
+of the box, where $`\alpha \cdot \bar{u} + w` is the gradient of the reduced cost at
+{forward_lean}`ū`. This file solves it: the solution is the clamp of $`-w / \alpha` to the box,
 
-`ū = b ⊓ (a ⊔ (-α⁻¹) • w)`,
+$`\bar{u} = b \sqcap (a \sqcup (-\alpha^{-1}) \cdot w)`,
 
-which is `min (b x) (max (a x) (-w x / α))` at almost every point `x`.
+which is $`\min(b(x), \max(a(x), -w(x) / \alpha))` at almost every point $`x`.
 
-The clamp `b ⊓ (a ⊔ z)` of any `z` to the box satisfies the variational inequality
-`⟪z - b ⊓ (a ⊔ z), u - b ⊓ (a ⊔ z)⟫ ≤ 0` of a nearest point, because the integrand is nonpositive
-almost everywhere (`TauCeti.sub_min_max_mul_sub_min_max_nonpos`). Two solutions of this
-variational inequality coincide (`TauCeti.norm_sub_le_norm_sub_of_inner_sub_le_zero`), and the
-inequality with the gradient `α • ū + w` is the one with `z = (-α⁻¹) • w`, up to the factor `α`.
+The clamp $`b \sqcap (a \sqcup z)` of any $`z` to the box satisfies the variational inequality
+$`\langle z - b \sqcap (a \sqcup z), u - b \sqcap (a \sqcup z) \rangle \le 0` of a nearest point,
+because the integrand is nonpositive almost everywhere
+({name}`TauCeti.sub_min_max_mul_sub_min_max_nonpos`). Two solutions of this variational inequality
+coincide ({name}`TauCeti.norm_sub_le_norm_sub_of_inner_sub_le_zero`), and the inequality with the
+gradient $`\alpha \cdot \bar{u} + w` is the one with $`z = (-\alpha^{-1}) \cdot w`, up to the factor
+$`\alpha`.
 
 ## Main results
 
-* `MeasureTheory.L2.inner_sub_inf_sup_sub_inf_sup_nonpos`: the clamp of `z` to the box satisfies
-  `⟪z - b ⊓ (a ⊔ z), u - b ⊓ (a ⊔ z)⟫ ≤ 0` for every `u` of the box.
-* `MeasureTheory.L2.eq_inf_sup_iff`: a point `p` of the box is the clamp of `z` exactly when
-  `⟪z - p, u - p⟫ ≤ 0` for every `u` of the box.
-* `MeasureTheory.L2.variationalInequality_box_iff`: the projection formula.
+* {forward}`MeasureTheory.L2.inner_sub_inf_sup_sub_inf_sup_nonpos`: the clamp of $`z` to the box
+  satisfies $`\langle z - b \sqcap (a \sqcup z), u - b \sqcap (a \sqcup z) \rangle \le 0` for every
+  $`u` of the box.
+* {forward}`MeasureTheory.L2.eq_inf_sup_iff`: a point $`p` of the box is the clamp of $`z` exactly
+  when $`\langle z - p, u - p \rangle \le 0` for every $`u` of the box.
+* {forward}`MeasureTheory.L2.variationalInequality_box_iff`: the projection formula.
 
 ## References
 
-* M. Hinze, R. Pinnau, M. Ulbrich and S. Ulbrich, *Optimization with PDE Constraints*,
+* M. Hinze, R. Pinnau, M. Ulbrich and S. Ulbrich, _Optimization with PDE Constraints_,
   Mathematical Modelling: Theory and Applications 23, Springer, 2009: Lemma 1.12, pp. 71–72.
 -/
 
@@ -51,8 +58,10 @@ namespace MeasureTheory.L2
 
 variable {X : Type*} {m : MeasurableSpace X} {μ : Measure X}
 
-/-- The clamp `b ⊓ (a ⊔ z)` of `z` to a box of real `L²` satisfies the variational inequality of
-a nearest point of the box: `⟪z - b ⊓ (a ⊔ z), u - b ⊓ (a ⊔ z)⟫ ≤ 0` for `a ≤ u ≤ b`. -/
+/-- The clamp $`b \sqcap (a \sqcup z)` of {lean}`z` to a box of real $`L^2` satisfies the
+variational inequality of a nearest point of the box:
+$`\langle z - b \sqcap (a \sqcup z), u - b \sqcap (a \sqcup z) \rangle \le 0` for $`a \le u \le b`.
+-/
 theorem inner_sub_inf_sup_sub_inf_sup_nonpos {a b u : Lp ℝ 2 μ} (hau : a ≤ u) (hub : u ≤ b)
     (z : Lp ℝ 2 μ) : ⟪z - b ⊓ (a ⊔ z), u - b ⊓ (a ⊔ z)⟫_ℝ ≤ 0 := by
   rw [L2.inner_def]
@@ -64,8 +73,9 @@ theorem inner_sub_inf_sup_sub_inf_sup_nonpos {a b u : Lp ℝ 2 μ} (hau : a ≤ 
     Real.inner_apply, Pi.zero_apply]
   exact TauCeti.sub_min_max_mul_sub_min_max_nonpos hau hub (z x)
 
-/-- A point `p` of a box of real `L²` is the clamp `b ⊓ (a ⊔ z)` of `z` to the box exactly when
-it satisfies the variational inequality `⟪z - p, u - p⟫ ≤ 0` for every `u` of the box. -/
+/-- A point {lean}`p` of a box of real $`L^2` is the clamp $`b \sqcap (a \sqcup z)` of {lean}`z` to
+the box exactly when it satisfies the variational inequality $`\langle z - p, u - p \rangle \le 0`
+for every $`u` of the box. -/
 theorem eq_inf_sup_iff {a b p : Lp ℝ 2 μ} (hap : a ≤ p) (hpb : p ≤ b) (z : Lp ℝ 2 μ) :
     p = b ⊓ (a ⊔ z) ↔ ∀ u, a ≤ u → u ≤ b → ⟪z - p, u - p⟫_ℝ ≤ 0 := by
   refine ⟨fun h u hau hub ↦ h ▸ inner_sub_inf_sup_sub_inf_sup_nonpos hau hub z, fun h ↦ ?_⟩
@@ -76,10 +86,11 @@ theorem eq_inf_sup_iff {a b p : Lp ℝ 2 μ} (hap : a ≤ p) (hpb : p ≤ b) (z 
   rw [sub_self, norm_zero] at hle
   exact sub_eq_zero.mp (norm_le_zero_iff.mp hle)
 
-/-- **The projection formula for box constraints** (Hinze, Pinnau, Ulbrich and Ulbrich,
-Lemma 1.12). For `a ≤ b` in real `L²` and `α > 0`, a point `ub` of the box `a ≤ ub ≤ b` satisfies
-the variational inequality `0 ≤ ⟪α • ub + w, u - ub⟫` for every `u` of the box if and only if it
-is the clamp `b ⊓ (a ⊔ (-α⁻¹) • w)` of `(-α⁻¹) • w` to the box. -/
+/-- *The projection formula for box constraints* (Hinze, Pinnau, Ulbrich and Ulbrich, Lemma 1.12).
+For $`a \le b` in real $`L^2` and $`\alpha > 0`, a point {lean}`ub` of the box $`a \le ub \le b`
+satisfies the variational inequality $`0 \le \langle \alpha \cdot ub + w, u - ub \rangle` for every
+$`u` of the box if and only if it is the clamp $`b \sqcap (a \sqcup (-\alpha^{-1}) \cdot w)` of
+$`(-\alpha^{-1}) \cdot w` to the box. -/
 theorem variationalInequality_box_iff {a b : Lp ℝ 2 μ} (hab : a ≤ b) {α : ℝ} (hα : 0 < α)
     (ub w : Lp ℝ 2 μ) :
     ((a ≤ ub ∧ ub ≤ b) ∧ ∀ u, a ≤ u → u ≤ b → 0 ≤ ⟪α • ub + w, u - ub⟫_ℝ) ↔

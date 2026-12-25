@@ -10,25 +10,31 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.Calculus.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives and integrals along complex curves
 
-For a complex curve `σ` of bounded variation that stays in the slit plane, almost everywhere the
-derivative of `Complex.log ∘ σ` is `deriv σ t / σ t`. For the quotient `f / g` of two such curves,
-this is the difference of the two logarithmic derivatives. Absolute continuity of `Complex.log ∘ σ`
-itself is `AbsolutelyContinuousOnInterval.clog`; an absolutely continuous curve is of bounded
-variation, `AbsolutelyContinuousOnInterval.boundedVariationOn`.
+For a complex curve $`\sigma` of bounded variation that stays in the slit plane, almost everywhere
+the derivative of {forward_lean}`Complex.log ∘ σ` is $`\operatorname{deriv}(\sigma, t) / \sigma(t)`.
+For the quotient $`f / g` of two such curves, this is the difference of the two logarithmic
+derivatives. Absolute continuity of {forward_lean}`Complex.log ∘ σ` itself is
+{name}`AbsolutelyContinuousOnInterval.clog`; an absolutely continuous curve is of bounded variation,
+{name}`AbsolutelyContinuousOnInterval.boundedVariationOn`.
 
 ## Main results
 
-* `BoundedVariationOn.ae_hasDerivAt_clog`: the almost-everywhere derivative of `Complex.log ∘ σ`.
-* `BoundedVariationOn.ae_hasDerivAt_clog_div`: the same for a quotient `f / g`.
-* `AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_div`: integrability of the
+* {forward}`BoundedVariationOn.ae_hasDerivAt_clog`: the almost-everywhere derivative of
+  {forward_lean}`Complex.log ∘ σ`.
+* {forward}`BoundedVariationOn.ae_hasDerivAt_clog_div`: the same for a quotient $`f / g`.
+* {forward}`AbsolutelyContinuousOnInterval.intervalIntegrable_deriv_div`: integrability of the
   logarithmic derivative of a nonvanishing absolutely continuous curve.
-* `AbsolutelyContinuousOnInterval.integral_deriv_div_sub_integral_deriv_div_eq_log_div_sub_log_div`:
+* {forward}`AbsolutelyContinuousOnInterval.integral_deriv_div_sub_integral_deriv_div_eq_log_div_sub_log_div`:
   the complex logarithmic FTC for two absolutely continuous curves with slit-plane ratio.
-* `AbsolutelyContinuousOnInterval.integral_deriv_div_eq_log_sub_log`: its single-curve form.
+* {forward}`AbsolutelyContinuousOnInterval.integral_deriv_div_eq_log_sub_log`: its single-curve
+  form.
 -/
 
 public section
@@ -38,7 +44,7 @@ open Complex MeasureTheory Set
 namespace BoundedVariationOn
 
 /-- Almost everywhere, the principal logarithm of a complex curve of bounded variation in the
-slit plane has derivative `deriv σ t / σ t`. -/
+slit plane has derivative $`\operatorname{deriv}(\sigma, t) / \sigma(t)`. -/
 theorem ae_hasDerivAt_clog {σ : ℝ → ℂ} {a b : ℝ} (hσ : BoundedVariationOn σ (uIcc a b))
     (h : ∀ t ∈ uIcc a b, σ t ∈ slitPlane) :
     ∀ᵐ t, t ∈ uIoc a b → HasDerivAt (fun t ↦ Complex.log (σ t)) (deriv σ t / σ t) t := by

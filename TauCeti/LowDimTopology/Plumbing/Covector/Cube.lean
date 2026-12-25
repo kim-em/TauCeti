@@ -14,92 +14,100 @@ import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.LowDimTopology.Plumbing.Cube.Face.Translation
 import TauCeti.LowDimTopology.Plumbing.OneVertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice complex on characteristic covectors
 
-Let `P` be a plumbing graph with intersection form `A`. Besides Némethi's complex of the lattice
-`V → ℤ` for one characteristic covector `k` (`TauCeti.PlumbingGraph.latticeDifferential`), lattice
-homology has a second model, used by Zemke, in which the characteristic covector varies and the
-cubes sit at the origin. It is generated over `𝔽₂[U]` by
-the pairs `[K, E]` of a characteristic covector `K` and a finite set `E` of vertices
-(`TauCeti.PlumbingGraph.CovectorCube`). For `I ⊆ E` write `E_I = ∑_{v ∈ I} E_v` and
+Let $`P` be a plumbing graph with intersection form $`A`. Besides Némethi's complex of the lattice
+$`V \to \mathbb{Z}` for one characteristic covector $`k`
+({name}`TauCeti.PlumbingGraph.latticeDifferential`), lattice homology has a second model, used by
+Zemke, in which the characteristic covector varies and the cubes sit at the origin. It is generated
+over $`\mathbb{F}_2[U]` by the pairs $`[K, E]` of a characteristic covector $`K` and a finite set
+$`E` of vertices ({forward}`TauCeti.PlumbingGraph.CovectorCube`). For $`I \subseteq E` write
+$`E_I = \sum_{v \in I} E_v` and
 
-`f_K(I) = (K(E_I) + E_I · E_I) / 2`,  `g(K, E) = min_{I ⊆ E} f_K(I)`,
+$`f_K(I) = (K(E_I) + E_I \cdot E_I) / 2`,  $`g(K, E) = \min_{I \subseteq E} f_K(I)`,
 
-`A_v(K, E) = g(K, E ∖ v)`,  `B_v(K, E) = min_{v ∈ I ⊆ E} f_K(I)`.
+$`A_v(K, E) = g(K, E \setminus v)`,  $`B_v(K, E) = \min_{v \in I \subseteq E} f_K(I)`.
 
 The differential is
 
-`∂ [K, E] = ∑_{v ∈ E} (U ^ (A_v - g) [K, E ∖ v] + U ^ (B_v - g) [K + 2 v*, E ∖ v])`,
+$`\partial [K, E] = \sum_{v \in E} (U^{A_v - g} [K, E \setminus v] + U^{B_v - g} [K + 2 v^*, E \setminus v])`,
 
-where `v* = A E_v` is the covector dual to the vertex `v`
-(`TauCeti.PlumbingGraph.covectorDifferential`). Since `f_K(I) = -χ_K(E_I)` for Némethi's weight
-`χ_K`, the minimum `g(K, E)` is minus the weight of the cube of the lattice based at the origin
-with directions `E`, and `A_v - g` and `B_v - g` are the exponents of its lower and upper faces in
-direction `v`. The definition below uses those exponents
-(`TauCeti.PlumbingGraph.characteristicLowerFaceExponent`,
-`TauCeti.PlumbingGraph.characteristicUpperFaceExponent`), so both are natural numbers by
+where $`v^* = A E_v` is the covector dual to the vertex $`v`
+({forward}`TauCeti.PlumbingGraph.covectorDifferential`). Since $`f_K(I) = -\chi_K(E_I)` for
+Némethi's weight $`\chi_K`, the minimum $`g(K, E)` is minus the weight of the cube of the lattice
+based at the origin with directions $`E`, and $`A_v - g` and $`B_v - g` are the exponents of its
+lower and upper faces in direction $`v`. The definition below uses those exponents
+({name}`TauCeti.PlumbingGraph.characteristicLowerFaceExponent`,
+{name}`TauCeti.PlumbingGraph.characteristicUpperFaceExponent`), so both are natural numbers by
 construction, and at least one of them vanishes in each direction
-(`TauCeti.PlumbingCube.min_characteristicFaceExponent_eq_zero`).
+({name}`TauCeti.PlumbingCube.min_characteristicFaceExponent_eq_zero`).
 
-The two models are compared by translation. Shifting a characteristic covector by `2 A m`
-translates the weight function by `m` up to a constant,
-`χ_{k + 2 A m}(y) = χ_k(y + m) - χ_k(m)`, so the cube weights and their face exponents are
-translation invariant (`TauCeti.PlumbingGraph.characteristicCubeWeight_addTwoMulVec_eq_sub`, for
-the shift `TauCeti.PlumbingGraph.addTwoMulVec`). Hence sending the cube `(x, E)` of the complex of
-`k` to the generator `[k + 2 A x, E]` is a chain map
-(`TauCeti.PlumbingGraph.covectorDifferential_comp_toCovectorChain`). Every generator `[K, E]` is
-the image of the cube `(0, E)` under the map for `K`, so the relation `∂ ∘ ∂ = 0` of Némethi's
-complex gives the same relation here (`TauCeti.PlumbingGraph.covectorDifferential_comp_self`).
+The two models are compared by translation. Shifting a characteristic covector by $`2 A m`
+translates the weight function by $`m` up to a constant,
+$`\chi_{k + 2 A m}(y) = \chi_k(y + m) - \chi_k(m)`, so the cube weights and their face exponents are
+translation invariant ({name}`TauCeti.PlumbingGraph.characteristicCubeWeight_addTwoMulVec_eq_sub`,
+for the shift {name}`TauCeti.PlumbingGraph.addTwoMulVec`). Hence sending the cube $`(x, E)` of the
+complex of $`k` to the generator $`[k + 2 A x, E]` is a chain map
+({forward}`TauCeti.PlumbingGraph.covectorDifferential_comp_toCovectorChain`). Every generator
+$`[K, E]` is the image of the cube $`(0, E)` under the map for $`K`, so the relation
+$`\partial \circ \partial = 0` of Némethi's complex gives the same relation here
+({forward}`TauCeti.PlumbingGraph.covectorDifferential_comp_self`).
 
-The differential preserves the classes of the covectors modulo `2 A (V → ℤ)`
-(`TauCeti.PlumbingGraph.characteristicOrbits`), and the chain map for `k` has as image exactly the
-chains supported on the orbit of `k` (`TauCeti.PlumbingGraph.range_toCovectorChain`). When
-`det A ≠ 0`, for instance for a negative-definite plumbing
-(`TauCeti.PlumbingGraph.IsNegativeDefinite.det_intersectionMatrix_ne_zero`), the chain map is
+The differential preserves the classes of the covectors modulo $`2 A (V \to \mathbb{Z})`
+({name}`TauCeti.PlumbingGraph.characteristicOrbits`), and the chain map for $`k` has as image
+exactly the chains supported on the orbit of $`k`
+({forward}`TauCeti.PlumbingGraph.range_toCovectorChain`). When $`\det A \ne 0`, for instance for a
+negative-definite plumbing
+({name}`TauCeti.PlumbingGraph.IsNegativeDefinite.det_intersectionMatrix_ne_zero`), the chain map is
 injective, so the summand of an orbit is isomorphic to Némethi's complex of any representative
-(`TauCeti.PlumbingGraph.latticeChainEquivCovectorOrbitPart`).
-For a degenerate form the two models differ: on the vertex with framing `0` the vector `v*`
-vanishes, the two faces of `[0, {v}]` coincide and cancel, and `[0, {v}]` is a cycle.
+({forward}`TauCeti.PlumbingGraph.latticeChainEquivCovectorOrbitPart`). For a degenerate form the two
+models differ: on the vertex with framing $`0` the vector $`v^*` vanishes, the two faces of
+$`[0, \{v\}]` coincide and cancel, and $`[0, \{v\}]` is a cycle.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.CovectorCube`: a generator `[K, E]`.
-* `TauCeti.PlumbingGraph.CovectorChain`: the free `𝔽₂[U]`-module on the generators.
-* `TauCeti.PlumbingGraph.covectorDifferential`: the differential.
-* `TauCeti.PlumbingGraph.toCovectorChain`: the map `(x, E) ↦ [k + 2 A x, E]` from Némethi's
-  complex of `k`.
-* `TauCeti.PlumbingGraph.covectorOrbitPart`: the summand of the chains supported on one orbit.
-* `TauCeti.PlumbingGraph.covectorOrbitDifferential`: the differential restricted to the summand
-  of an orbit.
-* `TauCeti.PlumbingGraph.latticeChainEquivCovectorOrbitPart`: for `det A ≠ 0`, the isomorphism
-  of Némethi's complex of `k` with the summand of the orbit of `k`.
+* {forward}`TauCeti.PlumbingGraph.CovectorCube`: a generator $`[K, E]`.
+* {forward}`TauCeti.PlumbingGraph.CovectorChain`: the free $`\mathbb{F}_2[U]`-module on the
+  generators.
+* {forward}`TauCeti.PlumbingGraph.covectorDifferential`: the differential.
+* {forward}`TauCeti.PlumbingGraph.toCovectorChain`: the map $`(x, E) \mapsto [k + 2 A x, E]` from
+  Némethi's complex of $`k`.
+* {forward}`TauCeti.PlumbingGraph.covectorOrbitPart`: the summand of the chains supported on one
+  orbit.
+* {forward}`TauCeti.PlumbingGraph.covectorOrbitDifferential`: the differential restricted to the
+  summand of an orbit.
+* {forward}`TauCeti.PlumbingGraph.latticeChainEquivCovectorOrbitPart`: for $`\det A \ne 0`, the
+  isomorphism of Némethi's complex of $`k` with the summand of the orbit of $`k`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.covectorDifferential_comp_toCovectorChain`: the comparison map is a
-  chain map.
-* `TauCeti.PlumbingGraph.covectorDifferential_comp_self`: `∂ ∘ ∂ = 0`.
-* `TauCeti.PlumbingGraph.covectorDifferentialOnGenerator_mk_empty`: a generator `[K, ∅]` with no
-  directions has zero differential.
-* `TauCeti.PlumbingGraph.covectorDifferential_single_mk_singleton`: the differential of a
-  one-dimensional generator, with exponents `max(0, -f_K(v))` and `max(0, f_K(v))`.
-* `TauCeti.PlumbingGraph.covectorDifferential_mem_covectorOrbitPart`: the differential preserves
-  the summand of each orbit.
-* `characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero` (in the
-  namespace `TauCeti.PlumbingGraph`): a generator occurs in the differential of another only when
-  their covectors lie in the same orbit.
-* `TauCeti.PlumbingGraph.range_toCovectorChain`,
-  `TauCeti.PlumbingGraph.toCovectorChain_injective`: the image of the comparison map is the
-  summand of an orbit, and the map is injective when `det A ≠ 0`.
+* {forward}`TauCeti.PlumbingGraph.covectorDifferential_comp_toCovectorChain`: the comparison map is
+  a chain map.
+* {forward}`TauCeti.PlumbingGraph.covectorDifferential_comp_self`: $`\partial \circ \partial = 0`.
+* {forward}`TauCeti.PlumbingGraph.covectorDifferentialOnGenerator_mk_empty`: a generator
+  $`[K, \emptyset]` with no directions has zero differential.
+* {forward}`TauCeti.PlumbingGraph.covectorDifferential_single_mk_singleton`: the differential of a
+  one-dimensional generator, with exponents $`\max(0, -f_K(v))` and $`\max(0, f_K(v))`.
+* {forward}`TauCeti.PlumbingGraph.covectorDifferential_mem_covectorOrbitPart`: the differential
+  preserves the summand of each orbit.
+* {forward (full := TauCeti.PlumbingGraph.characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero)}`characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero`
+  (in the namespace {name}`TauCeti.PlumbingGraph`): a generator occurs in the differential of
+  another only when their covectors lie in the same orbit.
+* {forward}`TauCeti.PlumbingGraph.range_toCovectorChain`,
+  {forward}`TauCeti.PlumbingGraph.toCovectorChain_injective`: the image of the comparison map is the
+  summand of an orbit, and the map is injective when $`\det A \ne 0`.
 
 ## References
 
-* I. Zemke, *The equivalence of lattice and Heegaard Floer homology*,
+* I. Zemke, _The equivalence of lattice and Heegaard Floer homology_,
   [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (the complex on the generators
-  `[K, E]`, the quantities `f_K`, `g`, `A_v`, `B_v` and the differential).
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+  $`[K, E]`, the quantities $`f_K`, $`g`, $`A_v`, $`B_v` and the differential).
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), §3 (the weight function and the complex of
   one characteristic covector).
 -/
@@ -115,23 +123,23 @@ variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 /-! ### Generators and the differential -/
 
 omit [DecidableEq V] [Fintype V] in
-/-- A generator `[K, E]` of the lattice complex on characteristic covectors: a characteristic
-covector `K` together with a finite set `E` of vertices. It plays the role of the cube of the
-lattice based at the origin with directions `E`, read with the covector `K`. -/
+/-- A generator $`[K, E]` of the lattice complex on characteristic covectors: a characteristic
+covector $`K` together with a finite set $`E` of vertices. It plays the role of the cube of the
+lattice based at the origin with directions $`E`, read with the covector $`K`. -/
 @[ext]
 structure CovectorCube where
-  /-- The characteristic covector `K`. -/
+  /-- The characteristic covector $`K`. -/
   covector : P.characteristicVectors
-  /-- The set `E` of vertices, the directions of the cube. -/
+  /-- The set $`E` of vertices, the directions of the cube. -/
   directions : Finset V
 
 omit [DecidableEq V] [Fintype V] in
-/-- The free `𝔽₂[U]`-module on the generators `[K, E]`. -/
+/-- The free $`\mathbb{F}_2[U]`-module on the generators $`[K, E]`. -/
 abbrev CovectorChain : Type _ := P.CovectorCube →₀ PlumbingCoefficient
 
-/-- The differential of one generator `[K, E]`: for each `v ∈ E`, the face `[K, E ∖ v]` with the
-lower-face exponent and the face `[K + 2 A E_v, E ∖ v]` with the upper-face exponent of the cube
-based at the origin with directions `E`, for the covector `K`. -/
+/-- The differential of one generator $`[K, E]`: for each $`v \in E`, the face $`[K, E \setminus v]`
+with the lower-face exponent and the face $`[K + 2 A E_v, E \setminus v]` with the upper-face
+exponent of the cube based at the origin with directions $`E`, for the covector $`K`. -/
 noncomputable def covectorDifferentialOnGenerator (C : P.CovectorCube) : P.CovectorChain :=
   C.directions.attach.sum fun v =>
     Finsupp.single ⟨C.covector, C.directions.erase v⟩
@@ -140,7 +148,8 @@ noncomputable def covectorDifferentialOnGenerator (C : P.CovectorCube) : P.Covec
         ⟨P.addTwoMulVec C.covector (Pi.single v 1), C.directions.erase v⟩
         (Polynomial.X ^ P.characteristicUpperFaceExponent C.covector 0 C.directions v.property)
 
-/-- The differential of a generator, written with its covector `K` and its directions `E`. -/
+/-- The differential of a generator, written with its covector {lean}`K` and its directions
+{lean}`E`. -/
 theorem covectorDifferentialOnGenerator_mk (K : P.characteristicVectors) (E : Finset V) :
     P.covectorDifferentialOnGenerator ⟨K, E⟩ =
       E.attach.sum fun v =>
@@ -151,13 +160,14 @@ theorem covectorDifferentialOnGenerator_mk (K : P.characteristicVectors) (E : Fi
             (Polynomial.X ^ P.characteristicUpperFaceExponent K 0 E v.property) :=
   (rfl)
 
-/-- A generator `[K, ∅]` with no directions has zero differential. -/
+/-- A generator $`[K, \emptyset]` with no directions has zero differential. -/
 @[simp]
 theorem covectorDifferentialOnGenerator_mk_empty (K : P.characteristicVectors) :
     P.covectorDifferentialOnGenerator ⟨K, ∅⟩ = 0 := by
   simp [covectorDifferentialOnGenerator_mk]
 
-/-- The `𝔽₂[U]`-linear differential of the lattice complex on characteristic covectors. -/
+/-- The $`\mathbb{F}_2[U]`-linear differential of the lattice complex on characteristic covectors.
+-/
 noncomputable def covectorDifferential :
     P.CovectorChain →ₗ[PlumbingCoefficient] P.CovectorChain :=
   Finsupp.linearCombination PlumbingCoefficient P.covectorDifferentialOnGenerator
@@ -168,14 +178,15 @@ theorem covectorDifferential_eq_linearCombination :
       Finsupp.linearCombination PlumbingCoefficient P.covectorDifferentialOnGenerator := by
   rw [covectorDifferential]
 
-/-- The differential sends a generator with coefficient `a` to `a` times its differential. -/
+/-- The differential sends a generator with coefficient {lean}`a` to {lean}`a` times its
+differential. -/
 @[simp]
 theorem covectorDifferential_single (C : P.CovectorCube) (a : PlumbingCoefficient) :
     P.covectorDifferential (Finsupp.single C a) = a • P.covectorDifferentialOnGenerator C :=
   Finsupp.linearCombination_single _ _ _
 
-/-- The component at `D` of the differential of a finitely supported chain is a sum over any finite
-set containing the generators whose differential involves `D`. -/
+/-- The component at {lean}`D` of the differential of a finitely supported chain is a sum over any
+finite set containing the generators whose differential involves {lean}`D`. -/
 theorem covectorDifferential_apply_eq_sum (x : P.CovectorChain) (D : P.CovectorCube)
     {s : Finset P.CovectorCube}
     (hs : ∀ C, P.covectorDifferentialOnGenerator C D ≠ 0 → C ∈ s) :
@@ -186,28 +197,30 @@ theorem covectorDifferential_apply_eq_sum (x : P.CovectorChain) (D : P.CovectorC
 
 /-! ### Comparison with Némethi's complex -/
 
-/-- The generator `[k + 2 A x, E]` attached to the cube `(x, E)` of Némethi's complex of `k`. -/
+/-- The generator $`[k + 2 A x, E]` attached to the cube $`(x, E)` of Némethi's complex of
+{lean}`k`.
+-/
 def toCovectorCube (k : P.characteristicVectors) (C : PlumbingCube V) : P.CovectorCube :=
   ⟨P.addTwoMulVec k C.base, C.directions⟩
 
-/-- The generator attached to the cube `(x, E)` is `[k + 2 A x, E]`. -/
+/-- The generator attached to the cube $`(x, E)` is $`[k + 2 A x, E]`. -/
 @[simp]
 theorem toCovectorCube_mk (k : P.characteristicVectors) (x : V → ℤ) (E : Finset V) :
     P.toCovectorCube k ⟨x, E⟩ = ⟨P.addTwoMulVec k x, E⟩ :=
   (rfl)
 
-/-- The generator attached to the cube `(0, E)` is `[k, E]`. -/
+/-- The generator attached to the cube $`(0, E)` is $`[k, E]`. -/
 theorem toCovectorCube_zero (k : P.characteristicVectors) (E : Finset V) :
     P.toCovectorCube k ⟨0, E⟩ = ⟨k, E⟩ := by
   ext v <;> simp
 
-/-- The comparison map from Némethi's complex of `k`, sending the cube `(x, E)` to the generator
-`[k + 2 A x, E]`. -/
+/-- The comparison map from Némethi's complex of {lean}`k`, sending the cube $`(x, E)` to the
+generator $`[k + 2 A x, E]`. -/
 noncomputable def toCovectorChain (k : P.characteristicVectors) :
     PlumbingChain V →ₗ[PlumbingCoefficient] P.CovectorChain :=
   Finsupp.lmapDomain PlumbingCoefficient PlumbingCoefficient (P.toCovectorCube k)
 
-/-- The comparison map is the relabelling of the cubes `(x, E) ↦ [k + 2 A x, E]`. -/
+/-- The comparison map is the relabelling of the cubes $`(x, E) \mapsto [k + 2 A x, E]`. -/
 theorem toCovectorChain_def (k : P.characteristicVectors) :
     P.toCovectorChain k =
       Finsupp.lmapDomain PlumbingCoefficient PlumbingCoefficient (P.toCovectorCube k) :=
@@ -229,9 +242,9 @@ theorem covectorDifferential_toCovectorChain_single (k : P.characteristicVectors
   simp [covectorDifferentialOnGenerator_mk, latticeDifferentialOnGenerator_def,
     characteristicLowerFaceExponent_addTwoMulVec, characteristicUpperFaceExponent_addTwoMulVec]
 
-/-- **The comparison map is a chain map**: sending the cube `(x, E)` of Némethi's complex of `k`
-to the generator `[k + 2 A x, E]` intertwines Némethi's differential with the differential on
-characteristic covectors. -/
+/-- *The comparison map is a chain map*: sending the cube $`(x, E)` of Némethi's complex of
+{lean}`k` to the generator $`[k + 2 A x, E]` intertwines Némethi's differential with the
+differential on characteristic covectors. -/
 theorem covectorDifferential_comp_toCovectorChain (k : P.characteristicVectors) :
     P.covectorDifferential ∘ₗ P.toCovectorChain k =
       P.toCovectorChain k ∘ₗ P.latticeDifferential k :=
@@ -244,8 +257,8 @@ theorem covectorDifferential_toCovectorChain (k : P.characteristicVectors) (c : 
       P.toCovectorChain k (P.latticeDifferential k c) :=
   LinearMap.congr_fun (P.covectorDifferential_comp_toCovectorChain k) c
 
-/-- **The differential squares to zero.** The generator `[K, E]` is the image of the cube
-`(0, E)` under the comparison chain map for `K`, so this is inherited from Némethi's complex. -/
+/-- *The differential squares to zero.* The generator $`[K, E]` is the image of the cube
+$`(0, E)` under the comparison chain map for $`K`, so this is inherited from Némethi's complex. -/
 theorem covectorDifferential_comp_self :
     P.covectorDifferential ∘ₗ P.covectorDifferential = 0 := by
   refine Finsupp.lhom_ext' fun C => LinearMap.ext_ring ?_
@@ -266,9 +279,10 @@ theorem covectorDifferential_covectorDifferential (c : P.CovectorChain) :
 
 /-! ### One-dimensional generators -/
 
-/-- **The differential of a one-dimensional generator.** Writing `f_K(v) = (K(v) + v · v) / 2`,
-the differential of `[K, {v}]` is `U ^ max(0, -f_K(v)) [K, ∅] + U ^ max(0, f_K(v)) [K + 2 v*, ∅]`.
-Since `f_K(∅) = 0`, these exponents are `A_v - g` and `B_v - g` for `g = min(0, f_K(v))`. -/
+/-- *The differential of a one-dimensional generator.* Writing $`f_K(v) = (K(v) + v \cdot v) / 2`,
+the differential of $`[K, \{v\}]` is
+$`U^{\max(0, -f_K(v))} [K, \emptyset] + U^{\max(0, f_K(v))} [K + 2 v^*, \emptyset]`. Since
+$`f_K(\emptyset) = 0`, these exponents are $`A_v - g` and $`B_v - g` for $`g = \min(0, f_K(v))`. -/
 theorem covectorDifferential_single_mk_singleton (K : P.characteristicVectors) (v : V) :
     P.covectorDifferential (Finsupp.single ⟨K, {v}⟩ 1) =
       Finsupp.single ⟨K, ∅⟩ (Polynomial.X ^ (-((K.val v + P.weight v) / 2)).toNat) +
@@ -284,8 +298,9 @@ theorem covectorDifferential_single_mk_singleton (K : P.characteristicVectors) (
 
 /-! ### Faces of a generator -/
 
-/-- **The differential removes one direction.** If the generator `D` occurs in the differential of
-the generator `C`, then the directions of `D` are those of `C` with one of them removed. -/
+/-- *The differential removes one direction.* If the generator {lean}`D` occurs in the differential
+of the generator {lean}`C`, then the directions of {lean}`D` are those of {lean}`C` with one of them
+removed. -/
 theorem exists_mem_directions_eq_erase_of_covectorDifferentialOnGenerator_apply_ne_zero
     {C D : P.CovectorCube} (h : P.covectorDifferentialOnGenerator C D ≠ 0) :
     ∃ v ∈ C.directions, D.directions = C.directions.erase v := by
@@ -299,10 +314,10 @@ theorem exists_mem_directions_eq_erase_of_covectorDifferentialOnGenerator_apply_
     fun h ↦ hD (by rw [← h])
   simp [h₁, h₂] at hne
 
-/-- **The coefficient of a codimension-one face.** For `v ∈ E`, the coefficient of `[K', E ∖ v]` in
-the differential of `[K, E]` is that of `K'` in `U ^ (A_v - g) K + U ^ (B_v - g) (K + 2 v*)`: the
-lower face `[K, E ∖ v]` and the upper face `[K + 2 v*, E ∖ v]` are the only faces in the direction
-`v`. -/
+/-- *The coefficient of a codimension-one face.* For $`v \in E`, the coefficient of
+$`[K', E \setminus v]` in the differential of $`[K, E]` is that of {lean}`K'` in
+$`U^{A_v - g} K + U^{B_v - g} (K + 2 v^*)`: the lower face $`[K, E \setminus v]` and the upper face
+$`[K + 2 v^*, E \setminus v]` are the only faces in the direction {lean}`v`. -/
 theorem covectorDifferentialOnGenerator_mk_apply_mk_erase {K K' : P.characteristicVectors}
     {E : Finset V} {v : V} (hv : v ∈ E) :
     P.covectorDifferentialOnGenerator ⟨K, E⟩ ⟨K', E.erase v⟩ =
@@ -321,8 +336,8 @@ theorem covectorDifferentialOnGenerator_mk_apply_mk_erase {K K' : P.characterist
 
 /-! ### Orbits of characteristic covectors -/
 
-/-- The summand of the chains supported on the generators `[K, E]` whose covector `K` lies in the
-orbit `o`, modulo `2 A (V → ℤ)`. -/
+/-- The summand of the chains supported on the generators $`[K, E]` whose covector $`K` lies in the
+orbit {lean}`o`, modulo $`2 A (V \to \mathbb{Z})`. -/
 noncomputable def covectorOrbitPart (o : P.characteristicOrbits) :
     Submodule PlumbingCoefficient P.CovectorChain :=
   Finsupp.supported PlumbingCoefficient PlumbingCoefficient
@@ -336,9 +351,9 @@ theorem mem_covectorOrbitPart_iff {o : P.characteristicOrbits} {c : P.CovectorCh
     simp only [Set.mem_ofPred_eq, Finsupp.mem_support_iff]
     exact forall_congr' fun C => not_imp_comm
 
-/-- **The image of the comparison map is the summand of an orbit**: the chains in the image of the
-comparison map for `k` are exactly those supported on the generators whose covector lies in the
-orbit of `k`. -/
+/-- *The image of the comparison map is the summand of an orbit*: the chains in the image of the
+comparison map for {lean}`k` are exactly those supported on the generators whose covector lies in
+the orbit of {lean}`k`. -/
 theorem range_toCovectorChain (k : P.characteristicVectors) :
     LinearMap.range (P.toCovectorChain k) = P.covectorOrbitPart (P.characteristicOrbit k) := by
   have hrange : Set.range (P.toCovectorCube k) =
@@ -366,7 +381,7 @@ theorem covectorDifferential_mem_covectorOrbitPart {o : P.characteristicOrbits}
   exact ⟨P.latticeDifferential k b, (P.covectorDifferential_toCovectorChain k b).symm⟩
 
 /-- The differential on the characteristic covectors, restricted to the summand of the orbit
-`o`. -/
+{lean}`o`. -/
 noncomputable def covectorOrbitDifferential (o : P.characteristicOrbits) :
     P.covectorOrbitPart o →ₗ[PlumbingCoefficient] P.covectorOrbitPart o :=
   P.covectorDifferential.restrict fun _ => P.covectorDifferential_mem_covectorOrbitPart
@@ -383,8 +398,9 @@ theorem covectorOrbitDifferential_comp_self (o : P.characteristicOrbits) :
     P.covectorOrbitDifferential o ∘ₗ P.covectorOrbitDifferential o = 0 :=
   LinearMap.ext fun c => Subtype.ext <| by simp
 
-/-- **The differential preserves the characteristic orbits.** If the generator `D` occurs in the
-differential of the generator `C`, then the covectors of `C` and `D` lie in the same orbit. -/
+/-- *The differential preserves the characteristic orbits.* If the generator {lean}`D` occurs in the
+differential of the generator {lean}`C`, then the covectors of {lean}`C` and {lean}`D` lie in the
+same orbit. -/
 theorem characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply_ne_zero
     {C D : P.CovectorCube} (h : P.covectorDifferentialOnGenerator C D ≠ 0) :
     P.characteristicOrbit D.covector = P.characteristicOrbit C.covector := by
@@ -396,8 +412,8 @@ theorem characteristicOrbit_covector_eq_of_covectorDifferentialOnGenerator_apply
   rw [covectorDifferential_single, one_smul] at hD
   exact hD (Finsupp.mem_support_iff.mpr h)
 
-/-- **The comparison map is injective for a nondegenerate form.** When `det A ≠ 0`, distinct
-lattice points `x` give distinct covectors `k + 2 A x`. -/
+/-- *The comparison map is injective for a nondegenerate form.* When $`\det A \ne 0`, distinct
+lattice points $`x` give distinct covectors $`k + 2 A x`. -/
 theorem toCovectorChain_injective (k : P.characteristicVectors)
     (h : P.intersectionMatrix.det ≠ 0) : Function.Injective (P.toCovectorChain k) := by
   refine Finsupp.mapDomain_injective fun C D hCD => ?_
@@ -409,18 +425,18 @@ theorem toCovectorChain_injective (k : P.characteristicVectors)
   simp only [addTwoMulVec_val] at this ⊢
   omega
 
-/-- **Némethi's complex of `k` is the summand of the orbit of `k`** when `det A ≠ 0`: the
-comparison map identifies the free module on the cubes of the lattice with the chains supported on
-the generators whose covector lies in the orbit of `k`
-(`TauCeti.PlumbingGraph.coe_latticeChainEquivCovectorOrbitPart_apply`). By
-`covectorDifferential_toCovectorChain` it intertwines the two differentials. -/
+/-- *Némethi's complex of {lean}`k` is the summand of the orbit of {lean}`k`* when $`\det A \ne 0`:
+the comparison map identifies the free module on the cubes of the lattice with the chains supported
+on the generators whose covector lies in the orbit of {lean}`k`
+({forward}`TauCeti.PlumbingGraph.coe_latticeChainEquivCovectorOrbitPart_apply`). By
+{name}`covectorDifferential_toCovectorChain` it intertwines the two differentials. -/
 noncomputable def latticeChainEquivCovectorOrbitPart (k : P.characteristicVectors)
     (h : P.intersectionMatrix.det ≠ 0) :
     PlumbingChain V ≃ₗ[PlumbingCoefficient] P.covectorOrbitPart (P.characteristicOrbit k) :=
   (LinearEquiv.ofInjective _ (P.toCovectorChain_injective k h)).trans
     (LinearEquiv.ofEq _ _ (P.range_toCovectorChain k))
 
-/-- The isomorphism of `latticeChainEquivCovectorOrbitPart` is the comparison map. -/
+/-- The isomorphism of {name}`latticeChainEquivCovectorOrbitPart` is the comparison map. -/
 @[simp]
 theorem coe_latticeChainEquivCovectorOrbitPart_apply (k : P.characteristicVectors)
     (h : P.intersectionMatrix.det ≠ 0) (c : PlumbingChain V) :

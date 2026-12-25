@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Lebesgue values under affine changes of coordinates
 
@@ -20,7 +22,7 @@ almost everywhere. The target can be any normed additive group and the measure a
 Haar measure on a finite-dimensional real normed space.
 
 The quantitative estimate compares the image of a ball with its containing ball. Its constant
-is `(‖A‖ + 1)^n / |det A|`, where `n` is the dimension, and comes from the ratio of the
+is $`(\|A\| + 1)^n / |\det A|`, where $`n` is the dimension, and comes from the ratio of the
 containing ball's measure to that of the image. It is independent of the radius.
 This allows Fourier symbols to be restricted to nonorthogonal lattices using Euclidean
 Lebesgue-point hypotheses.

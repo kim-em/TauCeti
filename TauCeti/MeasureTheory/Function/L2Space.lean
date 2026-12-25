@@ -21,88 +21,101 @@ import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.DenseSpan
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner products of square-integrable functions
 
-The pointwise inner product of two square-integrable functions with values in an inner product
-space is integrable. Mathlib states this for elements of `L²` (`MeasureTheory.L2.integrable_inner`);
-this file gives the form for functions satisfying `MemLp f 2 μ`, which is how second-moment
-hypotheses on random vectors are usually stated, together with the special case of a quadratic
-form `⟪B (f x), f x⟫` of a matrix `B` on a Euclidean-valued function. Likewise the weighted
-squared norm `V² ‖g‖²` of a square-integrable `g` against an essentially bounded weight `V` is
-integrable (`MeasureTheory.MemLp.integrable_sq_mul_norm_sq`), and the squared norm `‖u‖²` of an
-element `u` of `L²` is integrable (`MeasureTheory.Lp.integrable_sq_norm`). The `L²` seminorm of
-`V • g` is the square root of `∫⁻ V² ‖g‖²` (`TauCeti.eLpNorm_two_smul_eq_lintegral_ofReal_rpow`),
-so a bound `∫⁻ V² ‖g‖² ≤ K ∫ ‖g‖²` gives `‖V • g‖₂ ≤ √K ‖g‖₂`
-(`MeasureTheory.MemLp.eLpNorm_two_smul_le_of_lintegral_le`), and a bound
-`∫⁻ W² ‖y‖² ≤ K₀ ∫⁻ W² ‖f‖²` passes to any weight `w` comparable to `W`
-(`TauCeti.eLpNorm_two_smul_le_of_lintegral_le_of_sq_le`). The `Lᵖ` seminorm of the pairing
-`x ↦ ⟪f x, c⟫` of a function with a constant vector is at most `‖c‖ₑ` times that of `f`
-(`MeasureTheory.eLpNorm_inner_const_le`), and for `f ∈ Lᵖ` the same holds for the real norms
-(`MeasureTheory.MemLp.toReal_eLpNorm_inner_const_le`).
-For counting measure, singleton-supported vectors separate L² functions and determine
-continuous linear maps out of L². On a compact space with a finite measure, the L² pairing of an
-L² function with a continuous function is an integral
-(`MeasureTheory.L2.inner_toLp_continuousMap`), extending Mathlib's `ContinuousMap.inner_toLp`.
-For real continuous functions the square of the L² norm is the integral of the square
-(`ContinuousMap.norm_toLp_two_sq`), and the integral of a product is bounded in absolute
-value by the product of their L² norms (`ContinuousMap.abs_integral_mul_le_norm_toLp_two`).
-More generally, the L² pairing of an L² function with the class of any square-integrable
-function is the integral of their pointwise inner product (`MeasureTheory.L2.inner_toLp`), also
-in the other order for an L² function given by an almost-everywhere representative
-(`MeasureTheory.L2.toLp_inner_of_ae_eq`), and it is bounded by the `L¹` seminorm of any function
-dominating the product of the pointwise norms (`MeasureTheory.L2.enorm_inner_le_eLpNorm_of_ae_le`).
-Integration against a square-integrable real function
-`h` is the inner product with `h`, hence Lipschitz on `Lp ℝ 2 μ` with constant `‖h‖₂`
-(`MeasureTheory.MemLp.lipschitzWith_integral_mul`). On a finite measure space the pairing of a
-constant class `c` with `f` is `⟪c, ∫ f⟫` (`MeasureTheory.L2.inner_const_left`), in the other
-order `⟪∫ f, c⟫` (`MeasureTheory.L2.inner_const_right`), and for the scalar constant `1` it
-equals `∫ f ∂μ` (`MeasureTheory.L2.inner_const_one`). The zero class pairs to zero with every
-function
-(`MeasureTheory.Lp.integral_inner_coeFn_zero_left`), and composition with a measure-preserving map
-preserves the L² inner product (`MeasureTheory.Lp.inner_compMeasurePreserving`).
-An L² function orthogonal to every L² function vanishing outside a measurable set vanishes
-almost everywhere on that set (`MeasureTheory.L2.ae_restrict_eq_zero_of_forall_inner_eq_zero`).
-The second moment of a finite sum of pairwise orthogonal functions with values in a real inner
-product space is the sum of their second moments
-(`TauCeti.integral_norm_sum_sq_of_pairwise_integral_inner_eq_zero`), with a scalar specialization
-`TauCeti.integral_sq_sum_of_pairwise_integral_mul_eq_zero`. A weak equation
-`∫ ⟪y, p⟫ = ∫ ⟪g, η⟫` whose left side differs pointwise from `⟪y, p₀⟫` by `⟪w, η⟫` becomes
-`∫ ⟪y, p₀⟫ = ∫ ⟪g - w, η⟫` (`TauCeti.integral_inner_eq_integral_inner_sub_of_inner_eq_add`).
-If `‖b‖ ≤ w`, then `|⟪b, g⟫ f| ≤ w ‖g‖ |f|` (`TauCeti.norm_inner_mul_le_of_norm_le`), and
-integrating, `-∫ ⟪b, g⟫ f ≤ ∫ w ‖g‖ |f|` (`TauCeti.neg_integral_inner_mul_le`); this bounds the
-drift term of the weak form of an elliptic operator. If `W` is square integrable and the operator
-field `A` is essentially bounded, then `|∫ ⟪W, A W⟫| ≤ ‖A‖_∞ ∫ ‖W‖²`
-(`TauCeti.abs_integral_inner_apply_le`).
-The integral of `⟪f x, c⟫` is `⟪∫ f, c⟫` (`integral_inner_left`), the counterpart of Mathlib's
-`integral_inner` with the integrand in the left slot, the pairing `∫ ⟪f, g⟫` is conjugate
-symmetric (`integral_inner_conj_symm`), and the integral of the Hilbert space
-adjoints `(f x)†` of an operator-valued function is `(∫ f)†`
-(`ContinuousLinearMap.integral_adjoint`).
-Indicators of any countably spanning generating π-system of finite-measure sets have
-dense real linear span in L². For initial intervals of a second-countable linear order, a
-continuous linear map out of `L²` therefore takes almost everywhere `m`-measurable values
-once it does so on the indicators (`TauCeti.aestronglyMeasurable_of_indicatorConstLp_Iic`).
+The pointwise inner product of two square-integrable functions with values in an inner product space
+is integrable. Mathlib states this for elements of $`L^2`
+({name}`MeasureTheory.L2.integrable_inner`); this file gives the form for functions satisfying
+$`\operatorname{MemLp}(f, 2, \mu)`, which is how second-moment hypotheses on random vectors are
+usually stated, together with the special case of a quadratic form $`\langle B(f(x)), f(x) \rangle`
+of a matrix $`B` on a Euclidean-valued function. Likewise the weighted squared norm $`V^2 \|g\|^2`
+of a square-integrable $`g` against an essentially bounded weight $`V` is integrable
+({forward}`MeasureTheory.MemLp.integrable_sq_mul_norm_sq`), and the squared norm $`\|u\|^2` of an
+element $`u` of $`L^2` is integrable ({forward}`MeasureTheory.Lp.integrable_sq_norm`). The $`L^2`
+seminorm of $`V \cdot g` is the square root of $`\int^{-} V^2 \|g\|^2`
+({forward}`TauCeti.eLpNorm_two_smul_eq_lintegral_ofReal_rpow`), so a bound
+$`\int^{-} V^2 \|g\|^2 \le K \int \|g\|^2` gives $`\|V \cdot g\|_2 \le \sqrt{K} \|g\|_2`
+({forward}`MeasureTheory.MemLp.eLpNorm_two_smul_le_of_lintegral_le`), and a bound
+$`\int^{-} W^2 \|y\|^2 \le K_0 \int^{-} W^2 \|f\|^2` passes to any weight $`w` comparable to $`W`
+({forward}`TauCeti.eLpNorm_two_smul_le_of_lintegral_le_of_sq_le`). The $`L^p` seminorm of the
+pairing $`x \mapsto \langle f(x), c \rangle` of a function with a constant vector is at most
+$`\|c\|_e` times that of $`f` ({forward}`MeasureTheory.eLpNorm_inner_const_le`), and for
+$`f \in L^p` the same holds for the real norms
+({forward}`MeasureTheory.MemLp.toReal_eLpNorm_inner_const_le`). For counting measure,
+singleton-supported vectors separate L² functions and determine continuous linear maps out of L². On
+a compact space with a finite measure, the L² pairing of an L² function with a continuous function
+is an integral ({forward}`MeasureTheory.L2.inner_toLp_continuousMap`), extending Mathlib's
+{name (full := MeasureTheory.ContinuousMap.inner_toLp)}`ContinuousMap.inner_toLp`. For real
+continuous functions the square of the L² norm is the integral of the square
+({forward}`ContinuousMap.norm_toLp_two_sq`), and the integral of a product is bounded in absolute
+value by the product of their L² norms ({forward}`ContinuousMap.abs_integral_mul_le_norm_toLp_two`).
+More generally, the L² pairing of an L² function with the class of any square-integrable function is
+the integral of their pointwise inner product ({forward}`MeasureTheory.L2.inner_toLp`), also in the
+other order for an L² function given by an almost-everywhere representative
+({forward}`MeasureTheory.L2.toLp_inner_of_ae_eq`), and it is bounded by the $`L^1` seminorm of any
+function dominating the product of the pointwise norms
+({forward}`MeasureTheory.L2.enorm_inner_le_eLpNorm_of_ae_le`). Integration against a
+square-integrable real function $`h` is the inner product with $`h`, hence Lipschitz on
+{forward_lean (ns := MeasureTheory.MemLp)}`Lp ℝ 2 μ` with constant $`\|h\|_2`
+({forward}`MeasureTheory.MemLp.lipschitzWith_integral_mul`). On a finite measure space the pairing
+of a constant class $`c` with $`f` is $`\langle c, \int f \rangle`
+({forward}`MeasureTheory.L2.inner_const_left`), in the other order $`\langle \int f, c \rangle`
+({forward}`MeasureTheory.L2.inner_const_right`), and for the scalar constant $`1` it equals
+$`\int f \, d\mu` ({forward}`MeasureTheory.L2.inner_const_one`). The zero class pairs to zero with
+every function ({forward}`MeasureTheory.Lp.integral_inner_coeFn_zero_left`), and composition with a
+measure-preserving map preserves the L² inner product
+({forward}`MeasureTheory.Lp.inner_compMeasurePreserving`). An L² function orthogonal to every L²
+function vanishing outside a measurable set vanishes almost everywhere on that set
+({forward}`MeasureTheory.L2.ae_restrict_eq_zero_of_forall_inner_eq_zero`). The second moment of a
+finite sum of pairwise orthogonal functions with values in a real inner product space is the sum of
+their second moments ({forward}`TauCeti.integral_norm_sum_sq_of_pairwise_integral_inner_eq_zero`),
+with a scalar specialization {forward}`TauCeti.integral_sq_sum_of_pairwise_integral_mul_eq_zero`. A
+weak equation $`\int \langle y, p \rangle = \int \langle g, \eta \rangle` whose left side differs
+pointwise from $`\langle y, p_0 \rangle` by $`\langle w, \eta \rangle` becomes
+$`\int \langle y, p_0 \rangle = \int \langle g - w, \eta \rangle`
+({forward}`TauCeti.integral_inner_eq_integral_inner_sub_of_inner_eq_add`). If $`\|b\| \le w`, then
+$`|\langle b, g \rangle f| \le w \|g\| |f|` ({forward}`TauCeti.norm_inner_mul_le_of_norm_le`), and
+integrating, $`-\int \langle b, g \rangle f \le \int w \|g\| |f|`
+({forward}`TauCeti.neg_integral_inner_mul_le`); this bounds the drift term of the weak form of an
+elliptic operator. If $`W` is square integrable and the operator field $`A` is essentially bounded,
+then $`|\int \langle W, A W \rangle| \le \|A\|_\infty \int \|W\|^2`
+({forward}`TauCeti.abs_integral_inner_apply_le`). The integral of $`\langle f(x), c \rangle` is
+$`\langle \int f, c \rangle` ({forward}`integral_inner_left`), the counterpart of Mathlib's
+{name}`integral_inner` with the integrand in the left slot, the pairing $`\int \langle f, g \rangle`
+is conjugate symmetric ({forward}`integral_inner_conj_symm`), and the integral of the Hilbert space
+adjoints $`(f(x))^\dagger` of an operator-valued function is $`(\int f)^\dagger`
+({forward}`ContinuousLinearMap.integral_adjoint`). Indicators of any countably spanning generating
+π-system of finite-measure sets have dense real linear span in L². For initial intervals of a
+second-countable linear order, a continuous linear map out of $`L^2` therefore takes almost
+everywhere $`m`-measurable values once it does so on the indicators
+({forward}`TauCeti.aestronglyMeasurable_of_indicatorConstLp_Iic`).
 
-The space `L²` of an open-positive, locally finite measure restricted to a nonempty open subset
-of a nontrivial real normed space is infinite-dimensional
-(`MeasureTheory.L2.not_finiteDimensional_restrict_of_isOpen`), which applies to Lebesgue measure
-on a nonempty open subset of `ℝⁿ`, `n ≥ 1`: the indicators of disjoint annuli are linearly
-independent (`TauCeti.not_finiteDimensional_Lp_of_pairwise_disjoint`).
+The space $`L^2` of an open-positive, locally finite measure restricted to a nonempty open subset of
+a nontrivial real normed space is infinite-dimensional
+({forward}`MeasureTheory.L2.not_finiteDimensional_restrict_of_isOpen`), which applies to Lebesgue
+measure on a nonempty open subset of $`\mathbb{R}^n`, $`n \ge 1`: the indicators of disjoint annuli
+are linearly independent ({name}`TauCeti.not_finiteDimensional_Lp_of_pairwise_disjoint`).
 
-For a complex inner product space `F` regarded as a real one (`InnerProductSpace.complexToReal`),
-the real inner product on `L²(α, F)` is the real part of the complex one
-(`MeasureTheory.L2.real_inner_eq_re_inner`), so the real adjoint of a complex-linear operator
-on `L²` is its complex adjoint (`MeasureTheory.L2.adjoint_restrictScalars`). For a family of
-inner product spaces `G i`, evaluating coordinate `i` of an `L²(α, ℓ²(G))` function is adjoint to
-placing an `L²(α, G i)` function in coordinate `i` (`MeasureTheory.L2.inner_evalCLM_compLpL`).
+For a complex inner product space $`F` regarded as a real one
+({name}`InnerProductSpace.complexToReal`), the real inner product on $`L^2(\alpha, F)` is the real
+part of the complex one ({forward}`MeasureTheory.L2.real_inner_eq_re_inner`), so the real adjoint of
+a complex-linear operator on $`L^2` is its complex adjoint
+({forward}`MeasureTheory.L2.adjoint_restrictScalars`). For a family of inner product spaces $`G(i)`,
+evaluating coordinate $`i` of an $`L^2(\alpha, \mathcal{l}^2(G))` function is adjoint to placing an
+$`L^2(\alpha, G i)` function in coordinate $`i` ({forward}`MeasureTheory.L2.inner_evalCLM_compLpL`).
 
-On real `L²`, the squared norm of the positive part, `g ↦ ‖g⁺‖²`, is Fréchet differentiable with
-derivative `k ↦ 2 ⟪f⁺, k⟫` at `f` (`MeasureTheory.Lp.hasFDerivAt_norm_posPart_sq`), and so is the
-squared norm `g ↦ ‖(g - k)⁺‖²` of the truncation above a level `k ≥ 0`, with derivative
-`h ↦ 2 ⟪(f - k)⁺, h⟫` (`MeasureTheory.Lp.hasFDerivAt_norm_posPartAbove_sq`). Truncation
-arguments for evolution equations use them to differentiate `‖(u(t) - k)⁺‖²` in time.
+On real $`L^2`, the squared norm of the positive part, $`g \mapsto \|g^+\|^2`, is Fréchet
+differentiable with derivative $`k \mapsto 2 \langle f^+, k \rangle` at $`f`
+({forward}`MeasureTheory.Lp.hasFDerivAt_norm_posPart_sq`), and so is the squared norm
+$`g \mapsto \|(g - k)^+\|^2` of the truncation above a level $`k \ge 0`, with derivative
+$`h \mapsto 2 \langle (f - k)^+, h \rangle`
+({forward}`MeasureTheory.Lp.hasFDerivAt_norm_posPartAbove_sq`). Truncation arguments for evolution
+equations use them to differentiate $`\|(u(t) - k)^+\|^2` in time.
 -/
 
 public section
@@ -147,8 +160,8 @@ theorem MemLp.integrable_inner_toEuclideanLin {ι : Type*} [Fintype ι] [Decidab
   (hf.continuousLinearMap_comp (LinearMap.toContinuousLinearMap B.toEuclideanLin)).integrable_inner
     hf
 
-/-- The weighted squared norm `V² ‖g‖²` of a square-integrable function `g` against an
-essentially bounded measurable weight `V` is integrable. -/
+/-- The weighted squared norm $`V^2 \|g\|^2` of a square-integrable function {lean}`g` against an
+essentially bounded measurable weight {lean}`V` is integrable. -/
 theorem MemLp.integrable_sq_mul_norm_sq {F : Type*} [NormedAddCommGroup F] {g : α → F}
     (hg : MemLp g 2 μ) {V : α → ℝ} (hV : AEStronglyMeasurable V μ) {C : ℝ}
     (hVC : ∀ᵐ x ∂μ, V x ^ 2 ≤ C) :
@@ -156,8 +169,8 @@ theorem MemLp.integrable_sq_mul_norm_sq {F : Type*} [NormedAddCommGroup F] {g : 
   hg.norm.integrable_sq.bdd_mul (hV.pow 2)
     (hVC.mono fun _ hx ↦ (Real.norm_of_nonneg (sq_nonneg _)).trans_le hx)
 
-/-- The `Lᵖ` seminorm of the pairing `x ↦ ⟪f x, c⟫` of a function `f` with a constant vector `c`
-is at most `‖c‖ₑ` times that of `f`. -/
+/-- The $`L^p` seminorm of the pairing $`x \mapsto \langle f(x), c \rangle` of a function {lean}`f`
+with a constant vector {lean}`c` is at most {lean}`‖c‖ₑ` times that of {lean}`f`. -/
 theorem eLpNorm_inner_const_le (f : α → E) (c : E) (p : ℝ≥0∞) :
     eLpNorm (fun x ↦ ⟪f x, c⟫_𝕜) p μ ≤ ‖c‖ₑ * eLpNorm f p μ := by
   by_cases hf : AEStronglyMeasurable f μ
@@ -167,20 +180,20 @@ theorem eLpNorm_inner_const_le (f : α → E) (c : E) (p : ℝ≥0∞) :
   · simp
   simp [eLpNorm_of_not_aestronglyMeasurable hf, hc]
 
-/-- For `f ∈ Lᵖ`, the real `Lᵖ` norm of the pairing `x ↦ ⟪f x, c⟫` with a constant vector `c` is
-at most `‖c‖` times that of `f`. -/
+/-- For $`f \in L^p`, the real $`L^p` norm of the pairing $`x \mapsto \langle f(x), c \rangle` with
+a constant vector {lean}`c` is at most $`\|c\|` times that of {lean}`f`. -/
 theorem MemLp.toReal_eLpNorm_inner_const_le {f : α → E} (hf : MemLp f p μ) (c : E) :
     (eLpNorm (fun x ↦ ⟪f x, c⟫_𝕜) p μ).toReal ≤ ‖c‖ * (eLpNorm f p μ).toReal := by
   simpa using ENNReal.toReal_mono (ENNReal.mul_ne_top eNorm_ne_top hf.eLpNorm_ne_top)
     (eLpNorm_inner_const_le f c p)
 
-/-- The squared norm `‖u‖²` of an element of `L²` is integrable. -/
+/-- The squared norm $`\|u\|^2` of an element of $`L^2` is integrable. -/
 theorem Lp.integrable_sq_norm {F : Type*} [NormedAddCommGroup F] (u : Lp F 2 μ) :
     Integrable (fun x ↦ ‖u x‖ ^ 2) μ :=
   (Lp.memLp u).norm.integrable_sq
 
-/-- The `L²` seminorm of `V • g` for a real weight `V` is the square root of
-`∫⁻ V² ‖g‖²`. -/
+/-- The $`L^2` seminorm of $`V \cdot g` for a real weight {lean}`V` is the square root of
+$`\int^{-} V^2 \|g\|^2`. -/
 theorem _root_.TauCeti.eLpNorm_two_smul_eq_lintegral_ofReal_rpow {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {V : α → ℝ} {g : α → F}
     (hVg : AEStronglyMeasurable (fun x ↦ V x • g x) μ) :
@@ -193,8 +206,8 @@ theorem _root_.TauCeti.eLpNorm_two_smul_eq_lintegral_ofReal_rpow {F : Type*}
   rw [← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) zero_le_two, norm_smul,
     Real.norm_eq_abs, Real.rpow_two, mul_pow, sq_abs]
 
-/-- **A weighted `L²` bound from a weighted integral bound.** If `g ∈ L²` and
-`∫⁻ V² ‖g‖² ≤ K ∫ ‖g‖²`, then `‖V • g‖₂ ≤ √K ‖g‖₂`. -/
+/-- *A weighted $`L^2` bound from a weighted integral bound.* If $`g \in L^2` and
+$`\int^{-} V^2 \|g\|^2 \le K \int \|g\|^2`, then $`\|V \cdot g\|_2 \le \sqrt{K} \|g\|_2`. -/
 theorem MemLp.eLpNorm_two_smul_le_of_lintegral_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : α → F} (hg : MemLp g 2 μ) {V : α → ℝ}
     (hVg : AEStronglyMeasurable (fun x ↦ V x • g x) μ) {K : ℝ} (hK : 0 ≤ K)
@@ -206,9 +219,10 @@ theorem MemLp.eLpNorm_two_smul_le_of_lintegral_le {F : Type*} [NormedAddCommGrou
     ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num), ← Real.sqrt_eq_rpow,
     Real.sqrt_mul hK, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
-/-- **Changing a weight to a comparable one in a weighted `L²` bound.** If the real weights `w`
-and `W` satisfy `w² ≤ E W²` and `W² ≤ E w²`, a bound `∫⁻ W² ‖y‖² ≤ K₀ ∫⁻ W² ‖f‖²` gives
-`‖w • y‖₂ ≤ √(E² K₀) ‖w • f‖₂`, where either side may be infinite. -/
+/-- *Changing a weight to a comparable one in a weighted $`L^2` bound.* If the real weights
+{lean}`w` and {lean}`W` satisfy $`w^2 \le E W^2` and $`W^2 \le E w^2`, a bound
+$`\int^{-} W^2 \|y\|^2 \le K_0 \int^{-} W^2 \|f\|^2` gives
+$`\|w \cdot y\|_2 \le \sqrt{E^2 K_0} \|w \cdot f\|_2`, where either side may be infinite. -/
 theorem _root_.TauCeti.eLpNorm_two_smul_le_of_lintegral_le_of_sq_le {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {w W : α → ℝ} (hw : AEStronglyMeasurable w μ)
     {E K₀ : ℝ} (hE : 0 ≤ E) (hK₀ : 0 ≤ K₀) (hwW : ∀ x, w x ^ 2 ≤ E * W x ^ 2)
@@ -255,8 +269,8 @@ theorem Lp.eq_zero_of_inner_indicatorConstLp_singleton [MeasurableSingletonClass
   have hf' : f =ᵐ[Measure.count] fun _ => 0 := Filter.Eventually.of_forall hf
   exact Lp.ext (hf'.trans (Lp.coeFn_zero E 2 Measure.count).symm)
 
-/-- On a compact space with a finite measure, the L² inner product of an L² function `f` with a
-continuous function `g` is the integral of their pointwise inner product. -/
+/-- On a compact space with a finite measure, the L² inner product of an L² function {lean}`f` with
+a continuous function {lean}`g` is the integral of their pointwise inner product. -/
 theorem L2.inner_toLp_continuousMap [TopologicalSpace α] [BorelSpace α] [CompactSpace α]
     [IsFiniteMeasure μ] (f : Lp 𝕜 2 μ) (g : C(α, 𝕜)) :
     ⟪f, ContinuousMap.toLp 2 μ 𝕜 g⟫_𝕜 = ∫ x, g x * conj (f x) ∂μ := by
@@ -265,10 +279,10 @@ theorem L2.inner_toLp_continuousMap [TopologicalSpace α] [BorelSpace α] [Compa
   filter_upwards [ContinuousMap.coeFn_toLp (p := 2) (𝕜 := 𝕜) μ g] with x hx
   rw [hx, RCLike.inner_apply]
 
-/-- **`L²` of a nonempty open set is infinite-dimensional.** For an open-positive, locally finite
-measure on a nontrivial real normed space, `L²` of its restriction to a nonempty open set `U` is
-not finite-dimensional. The witnesses are indicators of disjoint concentric annuli in a small
-ball inside `U`. -/
+/-- *$`L^2` of a nonempty open set is infinite-dimensional.* For an open-positive, locally finite
+measure on a nontrivial real normed space, $`L^2` of its restriction to a nonempty open set
+{lean}`U` is not finite-dimensional. The witnesses are indicators of disjoint concentric annuli in a
+small ball inside {lean}`U`. -/
 theorem L2.not_finiteDimensional_restrict_of_isOpen {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Nontrivial E] [MeasurableSpace E] [OpensMeasurableSpace E]
     (μ : Measure E) [μ.IsOpenPosMeasure] [IsLocallyFiniteMeasure μ] {U : Set E} (hU : IsOpen U)
@@ -305,8 +319,8 @@ theorem L2.not_finiteDimensional_restrict_of_isOpen {E : Type*} [NormedAddCommGr
       exact_mod_cast Nat.add_le_add_right (Nat.succ_le_of_lt hlt) 1
     exact div_le_div_of_nonneg_left hr.le (by positivity) hjk'
 
-/-- For a complex inner product space `F` with its induced real structure, the real inner product
-on `L²(α, F)` is the real part of the complex one. -/
+/-- For a complex inner product space {lean}`F` with its induced real structure, the real inner
+product on $`L^2(\alpha, F)` is the real part of the complex one. -/
 theorem L2.real_inner_eq_re_inner {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (f g : Lp F 2 μ) :
     letI : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -315,9 +329,9 @@ theorem L2.real_inner_eq_re_inner {F : Type*} [NormedAddCommGroup F] [InnerProdu
   rw [L2.inner_def, L2.inner_def]
   exact integral_re (L2.integrable_inner (𝕜 := ℂ) f g)
 
-/-- For complex inner product spaces `F` and `G` with their induced real structures, the adjoint
-of a complex-linear operator `L²(α, F) → L²(β, G)` regarded as a real-linear one is its complex
-adjoint regarded as a real-linear operator. -/
+/-- For complex inner product spaces {lean}`F` and {lean}`G` with their induced real structures, the
+adjoint of a complex-linear operator $`L^2(\alpha, F) \to L^2(\beta, G)` regarded as a real-linear
+one is its complex adjoint regarded as a real-linear operator. -/
 theorem L2.adjoint_restrictScalars {β F G : Type*} [MeasurableSpace β] {ν : Measure β}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] [NormedAddCommGroup G]
     [InnerProductSpace ℂ G] [CompleteSpace G] (T : Lp F 2 μ →L[ℂ] Lp G 2 ν) :
@@ -332,8 +346,8 @@ theorem L2.adjoint_restrictScalars {β F G : Type*} [MeasurableSpace β] {ν : M
     ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.coe_restrictScalars',
     ContinuousLinearMap.adjoint_inner_left]
 
-/-- Evaluating coordinate `i` of an `L²(α, ℓ²(G))` function is adjoint to placing an
-`L²(α, G i)` function in coordinate `i`. -/
+/-- Evaluating coordinate {lean}`i` of an $`L^2(\alpha, \mathcal{l}^2(G))` function is adjoint to
+placing an $`L^2(\alpha, G i)` function in coordinate {lean}`i`. -/
 theorem L2.inner_evalCLM_compLpL {ι : Type*} [DecidableEq ι] {G : ι → Type*}
     [∀ i, NormedAddCommGroup (G i)] [∀ i, InnerProductSpace 𝕜 (G i)] (i : ι)
     (g : Lp (lp G 2) 2 μ) (u : Lp (G i) 2 μ) :
@@ -346,8 +360,8 @@ theorem L2.inner_evalCLM_compLpL {ι : Type*} [DecidableEq ι] {G : ι → Type*
   rw [h₁, h₂, lp.singleContinuousLinearMap_apply, lp.inner_single_right]
   rfl
 
-/-- The L² inner product of an L² function `f` with the class of a square-integrable function
-`g` is the integral of their pointwise inner product. -/
+/-- The L² inner product of an L² function {lean}`f` with the class of a square-integrable function
+{lean}`g` is the integral of their pointwise inner product. -/
 theorem L2.inner_toLp (f : Lp E 2 μ) {g : α → E} (hg : MemLp g 2 μ) :
     ⟪f, hg.toLp g⟫_𝕜 = ∫ x, ⟪f x, g x⟫_𝕜 ∂μ := by
   rw [L2.inner_def]
@@ -355,8 +369,9 @@ theorem L2.inner_toLp (f : Lp E 2 μ) {g : α → E} (hg : MemLp g 2 μ) :
   filter_upwards [hg.coeFn_toLp] with x hx
   rw [hx]
 
-/-- The L² inner product of the class of a square-integrable function `g` with an L² function `f`
-that is almost everywhere equal to `w` is the integral of `⟪g x, w x⟫`. -/
+/-- The L² inner product of the class of a square-integrable function {lean}`g` with an L² function
+{lean}`f` that is almost everywhere equal to {lean}`w` is the integral of
+{lean}`fun x ↦ ⟪g x, w x⟫_𝕜`. -/
 theorem L2.toLp_inner_of_ae_eq {g : α → E} (hg : MemLp g 2 μ) {f : Lp E 2 μ} {w : α → E}
     (hfw : f =ᵐ[μ] w) : ⟪hg.toLp g, f⟫_𝕜 = ∫ x, ⟪g x, w x⟫_𝕜 ∂μ := by
   rw [L2.inner_def]
@@ -364,8 +379,9 @@ theorem L2.toLp_inner_of_ae_eq {g : α → E} (hg : MemLp g 2 μ) {f : Lp E 2 μ
   filter_upwards [hg.coeFn_toLp, hfw] with x hx hx'
   rw [hx, hx']
 
-/-- The L² inner product of `u₁` and `u₂` is bounded by the `L¹` seminorm of any function `g`
-dominating almost everywhere the product `‖f₁‖ ‖f₂‖` of the norms of their representatives. -/
+/-- The L² inner product of {lean}`u₁` and {lean}`u₂` is bounded by the $`L^1` seminorm of any
+function {lean}`g` dominating almost everywhere the product $`\|f_1\| \|f_2\|` of the norms of their
+representatives. -/
 theorem L2.enorm_inner_le_eLpNorm_of_ae_le {u₁ u₂ : Lp E 2 μ} {f₁ f₂ : α → E} {g : α → ℝ}
     (h₁ : u₁ =ᵐ[μ] f₁) (h₂ : u₂ =ᵐ[μ] f₂) (hgm : AEStronglyMeasurable g μ)
     (hg : ∀ᵐ x ∂μ, ‖f₁ x‖ * ‖f₂ x‖ ≤ g x) :
@@ -376,8 +392,9 @@ theorem L2.enorm_inner_le_eLpNorm_of_ae_le {u₁ u₂ : Lp E 2 μ} {f₁ f₂ : 
   rw [hx₁, hx₂, eNorm_le_iff_norm_le]
   exact (norm_inner_le_norm _ _).trans (hx.trans (le_abs_self _))
 
-/-- For a square-integrable real function `h`, integration against `h` is Lipschitz on
-`Lp ℝ 2 μ`, with constant the `L²` norm of `h`: it is the inner product with `h`. -/
+/-- For a square-integrable real function {lean}`h`, integration against {lean}`h` is Lipschitz on
+{lean}`Lp ℝ 2 μ`, with constant the $`L^2` norm of {lean}`h`: it is the inner product with
+{lean}`h`. -/
 theorem MemLp.lipschitzWith_integral_mul {h : α → ℝ} (hh : MemLp h 2 μ) :
     LipschitzWith (eLpNorm h 2 μ).toNNReal fun F : Lp ℝ 2 μ ↦ ∫ x, F x * h x ∂μ := by
   convert (innerSL ℝ (hh.toLp h)).lipschitzWith using 1
@@ -386,34 +403,34 @@ theorem MemLp.lipschitzWith_integral_mul {h : α → ℝ} (hh : MemLp h 2 μ) :
   · ext F
     simp [L2.toLp_inner_of_ae_eq hh (Filter.EventuallyEq.refl _ (F : α → ℝ)), mul_comm]
 
-/-- On a finite measure space, the L² inner product of the constant class `c` with an L² function
-`f` is the inner product of `c` with `∫ f`. -/
+/-- On a finite measure space, the L² inner product of the constant class {lean}`c` with an L²
+function {lean}`f` is the inner product of {lean}`c` with {lean}`∫ x, f x ∂μ`. -/
 @[simp]
 theorem L2.inner_const_left [IsFiniteMeasure μ] [CompleteSpace E] [NormedSpace ℝ E] (c : E)
     (f : Lp E 2 μ) : ⟪Lp.const 2 μ c, f⟫_𝕜 = ⟪c, ∫ x, f x ∂μ⟫_𝕜 := by
   rw [← indicatorConstLp_univ, L2.inner_indicatorConstLp_eq_inner_setIntegral, setIntegral_univ]
 
-/-- On a finite measure space, the L² inner product of an L² function `f` with the constant class
-`c` is the inner product of `∫ f` with `c`. -/
+/-- On a finite measure space, the L² inner product of an L² function {lean}`f` with the constant
+class {lean}`c` is the inner product of {lean}`∫ x, f x ∂μ` with {lean}`c`. -/
 @[simp]
 theorem L2.inner_const_right [IsFiniteMeasure μ] [CompleteSpace E] [NormedSpace ℝ E] (c : E)
     (f : Lp E 2 μ) : ⟪f, Lp.const 2 μ c⟫_𝕜 = ⟪∫ x, f x ∂μ, c⟫_𝕜 := by
   rw [← inner_conj_symm, L2.inner_const_left, inner_conj_symm]
 
-/-- The pointwise inner product of the zero class of `Lᵖ` with any function integrates to zero. -/
+/-- The pointwise inner product of the zero class of $`L^p` with any function integrates to zero. -/
 theorem Lp.integral_inner_coeFn_zero_left {p : ℝ≥0∞} (g : α → E) :
     ∫ x, ⟪(0 : Lp E p μ) x, g x⟫_𝕜 ∂μ = 0 := by
   rw [integral_congr_ae ((Lp.coeFn_zero E p μ).mono fun x hx ↦ by
     rw [hx, Pi.zero_apply, inner_zero_left]), integral_zero]
 
-/-- On a finite measure space, the `L²` inner product of the constant function `1` with a scalar
-`L²` function `f` is its integral. -/
+/-- On a finite measure space, the $`L^2` inner product of the constant function $`1` with a scalar
+$`L^2` function {lean}`f` is its integral. -/
 theorem L2.inner_const_one [IsFiniteMeasure μ] (f : Lp 𝕜 2 μ) :
     ⟪Lp.const 2 μ (1 : 𝕜), f⟫_𝕜 = ∫ x, f x ∂μ := by
   rw [L2.inner_const_left]
   simp
 
-/-- Composition with a measure-preserving map preserves the `L²` inner product. -/
+/-- Composition with a measure-preserving map preserves the $`L^2` inner product. -/
 @[simp]
 theorem Lp.inner_compMeasurePreserving {β : Type*} [MeasurableSpace β] {ν : Measure β}
     {f : α → β} (hf : MeasurePreserving f μ ν) (u v : Lp E 2 ν) :
@@ -421,8 +438,8 @@ theorem Lp.inner_compMeasurePreserving {β : Type*} [MeasurableSpace β] {ν : M
   simpa only [Lp.compMeasurePreservingₗᵢ_apply] using
     (Lp.compMeasurePreservingₗᵢ 𝕜 f hf).inner_map_map u v
 
-/-- An L² function orthogonal to every L² function vanishing outside a measurable set `A`
-vanishes almost everywhere on `A`: it is orthogonal to its own restriction to `A`. -/
+/-- An L² function orthogonal to every L² function vanishing outside a measurable set {lean}`A`
+vanishes almost everywhere on {lean}`A`: it is orthogonal to its own restriction to {lean}`A`. -/
 theorem L2.ae_restrict_eq_zero_of_forall_inner_eq_zero {A : Set α} (hA : MeasurableSet A)
     (f : Lp E 2 μ) (h : ∀ φ : Lp E 2 μ, (∀ᵐ x ∂μ, x ∉ A → φ x = 0) → ⟪φ, f⟫_𝕜 = 0) :
     f =ᵐ[μ.restrict A] 0 := by
@@ -443,8 +460,9 @@ theorem L2.ae_restrict_eq_zero_of_forall_inner_eq_zero {A : Set α} (hA : Measur
   rwa [Set.indicator_of_mem hxA] at hx
 
 open Filter in
-/-- **The squared `L²` norm of a truncation is differentiable**: on real `L²`, for a level
-`k ≥ 0`, the map `g ↦ ‖(g - k)⁺‖²` has derivative `h ↦ 2 ⟪(f - k)⁺, h⟫` at `f`. -/
+/-- *The squared $`L^2` norm of a truncation is differentiable*: on real $`L^2`, for a level
+$`k \ge 0`, the map $`g \mapsto \|(g - k)^+\|^2` has derivative
+$`h \mapsto 2 \langle (f - k)^+, h \rangle` at {lean}`f`. -/
 theorem Lp.hasFDerivAt_norm_posPartAbove_sq {k : ℝ} (hk : 0 ≤ k) (f : Lp ℝ 2 μ) :
     HasFDerivAt (fun g : Lp ℝ 2 μ ↦ ‖Lp.posPartAbove hk g‖ ^ 2)
       ((2 : ℝ) • innerSL ℝ (Lp.posPartAbove hk f)) f := by
@@ -486,8 +504,8 @@ theorem Lp.hasFDerivAt_norm_posPartAbove_sq {k : ℝ} (hk : 0 ≤ k) (f : Lp ℝ
     (by simpa only [RCLike.inner_apply, conj_trivial] using L2.integrable_inner (𝕜 := ℝ) h h)
     (hφ.mono fun x hx ↦ hx.2)
 
-/-- **The squared `L²` norm of the positive part is differentiable**: on real `L²`, the map
-`g ↦ ‖g⁺‖²` has derivative `k ↦ 2 ⟪f⁺, k⟫` at `f`. -/
+/-- *The squared $`L^2` norm of the positive part is differentiable*: on real $`L^2`, the map
+$`g \mapsto \|g^+\|^2` has derivative $`k \mapsto 2 \langle f^+, k \rangle` at {lean}`f`. -/
 theorem Lp.hasFDerivAt_norm_posPart_sq (f : Lp ℝ 2 μ) :
     HasFDerivAt (fun g : Lp ℝ 2 μ ↦ ‖Lp.posPart g‖ ^ 2)
       ((2 : ℝ) • innerSL ℝ (Lp.posPart f)) f := by
@@ -526,11 +544,14 @@ theorem integral_sq_sum_of_pairwise_integral_mul_eq_zero
       (fun i hi j hj ↦ (hX i hi).integrable_inner (hX j hj))
       (by simpa only [Real.inner_apply] using horth)
 
-/-- **Moving a term of a weak equation to the right-hand side.** If the pairings of `y` with `p`
-and with `p₀` differ pointwise by `⟪w, η⟫`, then `∫ ⟪y, p⟫ = ∫ ⟪g, η⟫` gives
-`∫ ⟪y, p₀⟫ = ∫ ⟪g - w, η⟫`, as soon as `⟪y, p₀⟫`, `⟪g, η⟫` and `⟪w, η⟫` are integrable. In a weak
-formulation `p` and `p₀` are the formal adjoints of two operators applied to a test function `η`,
-and `w` is the difference of the operators applied to the weak solution `y`. -/
+/-- *Moving a term of a weak equation to the right-hand side.* If the pairings of {lean}`y` with
+{lean}`p` and with {lean}`p₀` differ pointwise by $`\langle w, \eta \rangle`, then
+$`\int \langle y, p \rangle = \int \langle g, \eta \rangle` gives
+$`\int \langle y, p_0 \rangle = \int \langle g - w, \eta \rangle`, as soon as
+$`\langle y, p_0 \rangle`, $`\langle g, \eta \rangle` and $`\langle w, \eta \rangle` are integrable.
+In a weak formulation {lean}`p` and {lean}`p₀` are the formal adjoints of two operators applied to a
+test function {lean}`η`, and {lean}`w` is the difference of the operators applied to the weak
+solution {lean}`y`. -/
 theorem integral_inner_eq_integral_inner_sub_of_inner_eq_add
     {α 𝕜 E : Type*} [MeasurableSpace α] {μ : Measure α} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {y p p₀ g w η : α → E}
@@ -545,8 +566,8 @@ theorem integral_inner_eq_integral_inner_sub_of_inner_eq_add
   rw [integral_add hp₀ hw]
   ring
 
-/-- **Bounding a weighted inner product pointwise.** If `‖b‖ ≤ w`, then
-`|⟪b, g⟫ f| ≤ w ‖g‖ |f|`. -/
+/-- *Bounding a weighted inner product pointwise.* If $`\|b\| \le w`, then
+$`|\langle b, g \rangle f| \le w \|g\| |f|`. -/
 theorem norm_inner_mul_le_of_norm_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {b : E} {w : ℝ} (hb : ‖b‖ ≤ w) (g : E) (f : ℝ) :
     ‖⟪b, g⟫_ℝ * f‖ ≤ w * (‖g‖ * ‖f‖) := by
@@ -554,9 +575,10 @@ theorem norm_inner_mul_le_of_norm_le {E : Type*} [NormedAddCommGroup E] [InnerPr
   exact mul_le_mul_of_nonneg_right ((norm_inner_le_norm _ _).trans
     (mul_le_mul_of_nonneg_right hb (norm_nonneg _))) (norm_nonneg _)
 
-/-- **Bounding an integrated inner product.** If `‖b‖ ≤ w` almost everywhere, then minus the
-pairing `∫ ⟪b, g⟫ f` of vector fields `b` and `g` weighted by a function `f` is at most
-`∫ w ‖g‖ |f|`. In a weak formulation, `b` is a drift and this bounds the drift term. -/
+/-- *Bounding an integrated inner product.* If $`\|b\| \le w` almost everywhere, then minus the
+pairing $`\int \langle b, g \rangle f` of vector fields {lean}`b` and {lean}`g` weighted by a
+function {lean}`f` is at most $`\int w \|g\| |f|`. In a weak formulation, {lean}`b` is a drift and
+this bounds the drift term. -/
 theorem neg_integral_inner_mul_le {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {b g : α → E} {f w : α → ℝ}
     (hint : Integrable (fun x ↦ w x * (‖g x‖ * ‖f x‖)) μ) (hb : ∀ᵐ x ∂μ, ‖b x‖ ≤ w x) :
@@ -566,10 +588,11 @@ theorem neg_integral_inner_mul_le {α E : Type*} [MeasurableSpace α] {μ : Meas
   exact norm_integral_le_of_norm_le hint
     (hb.mono fun x hx ↦ norm_inner_mul_le_of_norm_le hx (g x) (f x))
 
-/-- **Bounding a quadratic form by an essentially bounded operator field.** If `W` is square
-integrable and the operator field `A` is essentially bounded, then
-`|∫ ⟪W, A W⟫| ≤ ‖A‖_∞ ∫ ‖W‖²`. With `A = ∇U` this bounds the stretching term `∫ ⟪W, (W·∇)U⟫`
-of an `L²` energy estimate for a difference of velocity fields. -/
+/-- *Bounding a quadratic form by an essentially bounded operator field.* If {lean}`W` is square
+integrable and the operator field {lean}`A` is essentially bounded, then
+$`|\int \langle W, A W \rangle| \le \|A\|_\infty \int \|W\|^2`. With $`A = \nabla U` this bounds the
+stretching term $`\int \langle W, (W \cdot \nabla) U \rangle` of an $`L^2` energy estimate for a
+difference of velocity fields. -/
 theorem abs_integral_inner_apply_le {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {A : α → E →L[ℝ] E} {W : α → E}
     (hW : MemLp W 2 μ) (hA : MemLp A ∞ μ) :
@@ -591,23 +614,25 @@ variable {α 𝕜 E : Type*} [MeasurableSpace α] {μ : Measure α} [RCLike 𝕜
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
 
 /-- Integration commutes with the inner product against a fixed vector in the right slot:
-`∫ ⟪f x, c⟫ = ⟪∫ f, c⟫`. This is `integral_inner` with the integrand in the left slot. -/
+{lean}`∫ x, ⟪f x, c⟫_𝕜 ∂μ = ⟪∫ x, f x ∂μ, c⟫_𝕜`. This is {name}`integral_inner` with the integrand
+in the left slot. -/
 theorem integral_inner_left {f : α → E} (hf : Integrable f μ) (c : E) :
     ∫ x, ⟪f x, c⟫_𝕜 ∂μ = ⟪∫ x, f x ∂μ, c⟫_𝕜 := by
   simpa only [innerSLFlip_apply_apply] using
     (innerSLFlip 𝕜 c).integral_comp_commSL RCLike.conj_smul hf
 
 omit [CompleteSpace E] [NormedSpace ℝ E] in
-/-- Conjugate symmetry of the pairing `∫ ⟪f, g⟫` of two functions:
-`conj (∫ ⟪g, f⟫) = ∫ ⟪f, g⟫`. No integrability is needed, since conjugation commutes with the
-integral (`integral_conj`). -/
+/-- Conjugate symmetry of the pairing $`\int \langle f, g \rangle` of two functions:
+{lean}`conj (∫ x, ⟪g x, f x⟫_𝕜 ∂μ) = ∫ x, ⟪f x, g x⟫_𝕜 ∂μ`. No integrability is needed, since
+conjugation commutes with the integral ({name}`integral_conj`). -/
 theorem integral_inner_conj_symm (f g : α → E) :
     conj (∫ x, ⟪g x, f x⟫_𝕜 ∂μ) = ∫ x, ⟪f x, g x⟫_𝕜 ∂μ := by
   simp_rw [← integral_conj, inner_conj_symm]
 
 /-- The Hilbert space adjoint commutes with the integral of an operator-valued function:
-`∫ (f x)† = (∫ f)†`, the counterpart of Mathlib's `integral_conj`. No integrability is needed,
-since the adjoint is a real-linear isometric equivalence. -/
+{lean}`∫ x, ContinuousLinearMap.adjoint (f x) ∂μ = ContinuousLinearMap.adjoint (∫ x, f x ∂μ)`, the
+counterpart of Mathlib's {name}`integral_conj`. No integrability is needed, since the adjoint is a
+real-linear isometric equivalence. -/
 theorem ContinuousLinearMap.integral_adjoint {V W : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W]
     [CompleteSpace W] (f : α → V →L[ℂ] W) :
@@ -642,7 +667,7 @@ theorem topologicalClosure_span_indicatorConstLp_eq_top_of_isPiSystem
   rintro _ ⟨s, hs, -, -, c, rfl, rfl⟩
   exact Submodule.subset_span ⟨s, hs, rfl⟩
 
-/-- Initial-interval indicators have dense real linear span in `L²` for a Borel measure
+/-- Initial-interval indicators have dense real linear span in $`L^2` for a Borel measure
 finite on initial intervals of a second-countable linearly ordered space. -/
 theorem topologicalClosure_span_indicatorConstLp_Iic_eq_top
     {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [SecondCountableTopology α]
@@ -683,8 +708,8 @@ theorem topologicalClosure_span_indicatorConstLp_Iic_eq_top
       exact ⟨Set.Iic a, Set.mem_range_self a, rfl⟩
   rwa [hset] at hdense
 
-/-- A continuous linear map out of real `L²` of a Borel measure finite on initial intervals of a
-second-countable linearly ordered space takes almost everywhere `m`-measurable values as soon
+/-- A continuous linear map out of real $`L^2` of a Borel measure finite on initial intervals of a
+second-countable linearly ordered space takes almost everywhere {lean}`m`-measurable values as soon
 as it does so on the initial-interval indicators. -/
 theorem aestronglyMeasurable_of_indicatorConstLp_Iic
     {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [SecondCountableTopology α]

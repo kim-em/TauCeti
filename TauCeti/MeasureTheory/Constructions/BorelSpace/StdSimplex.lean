@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.ConvexSpace.NNReal
 public import TauCeti.MeasureTheory.MeasurableSpace.StdSimplex
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 
+set_option doc.verso true
+
 /-!
 # Measurable simplex embeddings and the nonnegative-real Borel structure
 
@@ -16,8 +18,9 @@ For finite coordinate types with topologically measurable coefficients, the weig
 measurable embedding. Its inverse extends measurably to all weight vectors by choosing a
 fallback simplex point; this permits mixing distributions against simplex-supported laws.
 
-The weight-coordinate measurable structure on `Convexity.StdSimplex ℝ≥0 ι` agrees with the
-Borel structure of its coordinate topology when `ι` is finite. Thus continuous families of
+The weight-coordinate measurable structure on the standard simplex {name}`Convexity.StdSimplex`
+with {name}`NNReal` coefficients over $`\iota` agrees with the Borel structure of its coordinate
+topology when $`\iota` is finite. Thus continuous families of
 probability vectors also give measurable parameters for finite laws.
 -/
 

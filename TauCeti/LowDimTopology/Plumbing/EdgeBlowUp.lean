@@ -11,90 +11,104 @@ public import Mathlib.Data.Fintype.BigOperators
 public import TauCeti.LowDimTopology.Plumbing.Characteristic
 public import TauCeti.LowDimTopology.Plumbing.NegativeDefinite
 public import TauCeti.LowDimTopology.Plumbing.Weight.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowing up a plumbing graph along an edge
 
 This file adds the second of Neumann's plumbing moves: blowing up a plumbing graph along an edge.
-Given a plumbing graph `P` on vertex type `V` and two adjacent vertices `u` and `v` with edge
-witness `h : P.toSimpleGraph.Adj u v`, the edge blow-up `P.blowUpEdge u v h` is the plumbing
-graph on `Option V` obtained by adjoining a new exceptional vertex `none` with framing `-1`,
-joining `none` to both `some u` and `some v`, removing the direct edge between `some u` and
-`some v`, and decreasing the framings of both `some u` and `some v` by one.
+Given a plumbing graph $`P` on vertex type $`V` and two adjacent vertices $`u` and $`v` with edge
+witness {forward_lean (ns := TauCeti)}`(h : (P : PlumbingGraph V).toSimpleGraph.Adj u v)`, the edge
+blow-up {forward}`TauCeti.PlumbingGraph.blowUpEdge` applied to $`P`, $`u`, $`v` and $`h` is the
+plumbing graph on {forward_lean}`Option V` obtained by adjoining a new exceptional vertex
+{name}`none` with framing $`-1`, joining {name}`none` to both {forward_lean}`some u` and
+{forward_lean}`some v`, removing the direct edge between {forward_lean}`some u` and
+{forward_lean}`some v`, and decreasing the framings of both {forward_lean}`some u` and
+{forward_lean}`some v` by one.
 
-Geometrically this corresponds to blowing up a point of intersection of the two spheres `u` and `v`
-inside the plumbed four-manifold. The smooth boundary three-manifold is unchanged; the exceptional
-divisor in the four-manifold is a `-1`-sphere intersecting the proper transforms of `u` and `v`
-transversely at one point each, so the new vertex `none` has framing `-1` and degree two. In
-Neumann's calculus, the reverse operation is blowing down a `-1`-framed vertex of degree two.
+Geometrically this corresponds to blowing up a point of intersection of the two spheres $`u` and
+$`v` inside the plumbed four-manifold. The smooth boundary three-manifold is unchanged; the
+exceptional divisor in the four-manifold is a $`-1`-sphere intersecting the proper transforms of
+$`u` and $`v` transversely at one point each, so the new vertex {name}`none` has framing $`-1` and
+degree two. In Neumann's calculus, the reverse operation is blowing down a $`-1`-framed vertex of
+degree two.
 
 The core of the file is the lattice-level and weight-level content:
 
-1. **The total-transform lattice identification:**
-   The linear equivalence
-   `blowUpEdgeEquiv u v : ((V → ℤ) × ℤ) ≃ₗ[ℤ] (Option V → ℤ)`
-   sends `(x, s)` to `a ↦ a.elim (x u + x v + s) x`. On basis vectors, the old basis spheres `e_u`
-   and `e_v` map to their total transforms `e_u + e_none` and `e_v + e_none`, every other basis
-   sphere `e_w` maps to `e_w`, and `(0, 1)` maps to the exceptional class `e_none`.
+1. *The total-transform lattice identification:* The linear equivalence
+   {forward_lean (ns := TauCeti.PlumbingGraph)}`(blowUpEdgeEquiv u v : ((V → ℤ) × ℤ) ≃ₗ[ℤ] (Option V → ℤ))`
+   sends $`(x, s)` to
+   {forward_lean (ns := TauCeti.PlumbingGraph)}`fun (a : Option V) => a.elim ((x : V → ℤ) u + x v + (s : ℤ)) x`.
+   On basis vectors, the old basis spheres $`e_u` and $`e_v` map to their total transforms
+   $`e_u + e_{\operatorname{none}}` and $`e_v + e_{\operatorname{none}}`, every other basis sphere
+   $`e_w` maps to $`e_w`, and $`(0, 1)` maps to the exceptional class $`e_{\operatorname{none}}`.
 
-2. **Orthogonal splitting of the intersection form:**
-   Under `blowUpEdgeEquiv`, the blown-up intersection form splits as the orthogonal direct sum of
-   the original intersection form on `V` with the rank-one form `⟨-1⟩` on the exceptional class:
-   `⟨(x, s), (y, t)⟩ = ⟨x, y⟩ - s * t`.
-   Consequently, the edge blow-up is negative definite if and only if `P` is negative definite.
+2. *Orthogonal splitting of the intersection form:* Under
+   {forward (full := TauCeti.PlumbingGraph.blowUpEdgeEquiv)}`blowUpEdgeEquiv`, the blown-up
+   intersection form splits as the orthogonal direct sum of the original intersection form on $`V`
+   with the rank-one form $`\langle-1\rangle` on the exceptional class:
+   $`\langle(x, s), (y, t)\rangle = \langle x, y\rangle - s \cdot t`. Consequently, the edge blow-up
+   is negative definite if and only if $`P` is negative definite.
 
-3. **Dual identification of covectors and characteristic covectors:**
-   The dual equivalence `blowUpEdgeCovectorEquiv u v : ((V → ℤ) × ℤ) ≃ₗ[ℤ] (Option V → ℤ)` pairs
-   against total transforms via `⟨k', φ(x, s)⟩ = ⟨k, x⟩ + ε * s`. It is characteristic for the
-   blow-up exactly when `k` is characteristic for `P` and `ε` is odd (`blowUpEdgeCharacteristic`).
-   The canonical characteristic covector of the edge blow-up is the canonical one of `P` carrying
-   `-1` on the exceptional class.
+3. *Dual identification of covectors and characteristic covectors:* The dual equivalence
+   {forward_lean (ns := TauCeti.PlumbingGraph)}`(blowUpEdgeCovectorEquiv u v : ((V → ℤ) × ℤ) ≃ₗ[ℤ] (Option V → ℤ))`
+   pairs against total transforms via
+   $`\langle k', \varphi(x, s)\rangle = \langle k, x\rangle + \varepsilon \cdot s`. It is
+   characteristic for the blow-up exactly when $`k` is characteristic for $`P` and $`\varepsilon` is
+   odd
+   ({forward (full := TauCeti.PlumbingGraph.blowUpEdgeCharacteristic)}`blowUpEdgeCharacteristic`).
+   The canonical characteristic covector of the edge blow-up is the canonical one of $`P` carrying
+   $`-1` on the exceptional class.
 
-4. **Weight splitting and infimum invariance:**
-   Under `blowUpEdgeCharacteristic`, the characteristic weight satisfies
-   `2 χ_{k'}(φ(x, s)) = 2 χ_k(x) + s * (s - ε)`.
-   For a unit exceptional value `δ ∈ ℤˣ` (such as `δ = -1` for the canonical covector), the term
-   `s * (s - δ)` is nonnegative for all integers `s` and vanishes precisely at `s ∈ {0, δ}`.
-   Consequently, the infimum of the characteristic weight (and for negative-definite plumbings, the
-   minimal characteristic weight that serves as numerical input to the `d`-invariant) is invariant
-   under the edge blow-up move.
+4. *Weight splitting and infimum invariance:* Under
+   {forward (full := TauCeti.PlumbingGraph.blowUpEdgeCharacteristic)}`blowUpEdgeCharacteristic`, the
+   characteristic weight satisfies
+   $`2\chi_{k'}(\varphi(x, s)) = 2\chi_k(x) + s \cdot (s - \varepsilon)`. For a unit exceptional
+   value $`\delta \in \mathbb{Z}^x` (such as $`\delta = -1` for the canonical covector), the term
+   $`s \cdot (s - \delta)` is nonnegative for all integers $`s` and vanishes precisely at
+   $`s \in \{0, \delta\}`. Consequently, the infimum of the characteristic weight (and for
+   negative-definite plumbings, the minimal characteristic weight that serves as numerical input to
+   the $`d`-invariant) is invariant under the edge blow-up move.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.blowUpEdge`: the blow-up of a plumbing graph along an edge.
-* `TauCeti.PlumbingGraph.blowUpEdgeEquiv`: the total-transform identification of the blown-up
-  lattice with `(V → ℤ) × ℤ`.
-* `TauCeti.PlumbingGraph.blowUpEdgeCovectorEquiv`: the total-transform identification of covectors,
-  dual to `blowUpEdgeEquiv`.
-* `TauCeti.PlumbingGraph.blowUpEdgeCharacteristic`: the characteristic covector of the edge blow-up
-  determined by a characteristic covector of `P` and an odd value on the exceptional class.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdge`: the blow-up of a plumbing graph along an edge.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdgeEquiv`: the total-transform identification of the
+  blown-up lattice with $`(V \to \mathbb{Z}) \times \mathbb{Z}`.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdgeCovectorEquiv`: the total-transform identification of
+  covectors, dual to {forward (full := TauCeti.PlumbingGraph.blowUpEdgeEquiv)}`blowUpEdgeEquiv`.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdgeCharacteristic`: the characteristic covector of the edge
+  blow-up determined by a characteristic covector of $`P` and an odd value on the exceptional class.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.blowUpEdge_weight_none`: the new vertex has framing `-1`.
-* `TauCeti.PlumbingGraph.blowUpEdge_degree_none`: the new vertex has degree two, matching (together
-  with framing `-1`) the local configuration of Neumann's degree-two blow-down move.
-* `TauCeti.PlumbingGraph.intersectionForm_blowUpEdgeEquiv`: the blown-up intersection form is the
-  orthogonal direct sum of the original form with `⟨-1⟩`.
-* `TauCeti.PlumbingGraph.sum_blowUpEdgeCovectorEquiv_mul_blowUpEdgeEquiv`: duality of the two
-  total-transform identifications.
-* `TauCeti.PlumbingGraph.isCharacteristicVector_blowUpEdgeCovectorEquiv_iff`: the characteristic
-  covectors of the edge blow-up are parametrized by pairs of a characteristic covector of `P`
-  and an odd exceptional value.
-* `TauCeti.PlumbingGraph.isNegativeDefinite_blowUpEdge_iff`: the edge blow-up preserves and reflects
-  negative-definiteness.
-* `TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpEdgeCharacteristic`: the characteristic
-  weight splits into the old weight plus `s * (s - ε) / 2`; in the coordinates of the blow-up this
-  is `TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpEdge`.
-* `TauCeti.PlumbingGraph.sInfCharacteristicWeight_blowUpEdgeCharacteristic` and
-  `TauCeti.PlumbingGraph.sInfCharacteristicWeight_canonicalCharacteristic_blowUpEdge`: the infimum
-  of the characteristic weight is invariant under the edge blow-up move.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdge_weight_none`: the new vertex has framing $`-1`.
+* {forward}`TauCeti.PlumbingGraph.blowUpEdge_degree_none`: the new vertex has degree two, matching
+  (together with framing $`-1`) the local configuration of Neumann's degree-two blow-down move.
+* {forward}`TauCeti.PlumbingGraph.intersectionForm_blowUpEdgeEquiv`: the blown-up intersection form
+  is the orthogonal direct sum of the original form with $`\langle-1\rangle`.
+* {forward}`TauCeti.PlumbingGraph.sum_blowUpEdgeCovectorEquiv_mul_blowUpEdgeEquiv`: duality of the
+  two total-transform identifications.
+* {forward}`TauCeti.PlumbingGraph.isCharacteristicVector_blowUpEdgeCovectorEquiv_iff`: the
+  characteristic covectors of the edge blow-up are parametrized by pairs of a characteristic
+  covector of $`P` and an odd exceptional value.
+* {forward}`TauCeti.PlumbingGraph.isNegativeDefinite_blowUpEdge_iff`: the edge blow-up preserves and
+  reflects negative-definiteness.
+* {forward}`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpEdgeCharacteristic`: the
+  characteristic weight splits into the old weight plus $`s \cdot (s - \varepsilon) / 2`; in the
+  coordinates of the blow-up this is
+  {forward}`TauCeti.PlumbingGraph.two_mul_characteristicWeight_blowUpEdge`.
+* {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_blowUpEdgeCharacteristic` and
+  {forward}`TauCeti.PlumbingGraph.sInfCharacteristicWeight_canonicalCharacteristic_blowUpEdge`: the
+  infimum of the characteristic weight is invariant under the edge blow-up move.
 
 ## References
 
 The plumbing calculus is W. Neumann, *A calculus for plumbing applied to the topology of complex
-surface singularities and degenerating complex curves*, Trans. Amer. Math. Soc. **268** (1981),
-299--344; the weight conventions and the behaviour of `χ_k` under blowing up follow Némethi,
+surface singularities and degenerating complex curves*, Trans. Amer. Math. Soc. *268* (1981),
+299--344; the weight conventions and the behaviour of $`\chi_k` under blowing up follow Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Sections 2--3, after Ozsváth--Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
@@ -113,13 +127,14 @@ variable {V : Type*}
 
 /-- The total-transform identification of the edge-blown-up plumbing lattice.
 
-A pair `(x, s)` consisting of a lattice point `x` of the original plumbing and a multiple `s` of
+A pair $`(x, s)` consisting of a lattice point $`x` of the original plumbing and a multiple $`s` of
 the exceptional class is sent to the lattice point of the edge blow-up whose coordinate at the new
-vertex `none` is `x u + x v + s` and whose coordinate at an old vertex `some w` is `x w`. On basis
-vectors this is `e_u ↦ e_u + e_none`, `e_v ↦ e_v + e_none`, `e_w ↦ e_w` for `w ∉ {u, v}`, and
-`(0, 1) ↦ e_none`.
+vertex {name}`none` is $`x(u) + x(v) + s` and whose coordinate at an old vertex
+{forward_lean}`some w` is $`x(w)`. On basis vectors this is
+$`e_u \mapsto e_u + e_{\operatorname{none}}`, $`e_v \mapsto e_v + e_{\operatorname{none}}`,
+$`e_w \mapsto e_w` for $`w \notin \{u, v\}`, and $`(0, 1) \mapsto e_{\operatorname{none}}`.
 
-The map depends only on the endpoints `u` and `v` of the blown-up edge. -/
+The map depends only on the endpoints {lean}`u` and {lean}`v` of the blown-up edge. -/
 def blowUpEdgeEquiv (u v : V) : ((V → ℤ) × ℤ) ≃ₗ[ℤ] (Option V → ℤ) where
   toFun p a := a.elim (p.1 u + p.1 v + p.2) p.1
   map_add' p q := by
@@ -170,7 +185,7 @@ theorem blowUpEdgeEquiv_symm_apply (u v : V) (y : Option V → ℤ) :
       (fun w => y (some w), y none - y (some u) - y (some v)) :=
   (rfl)
 
-/-- The pair `(0, 1)` is the exceptional class, the basis vector at the new vertex. -/
+/-- The pair $`(0, 1)` is the exceptional class, the basis vector at the new vertex. -/
 theorem blowUpEdgeEquiv_zero_one [DecidableEq V] (u v : V) :
     blowUpEdgeEquiv u v (0, 1) = Pi.single (none : Option V) (1 : ℤ) := by
   funext a
@@ -180,9 +195,9 @@ theorem blowUpEdgeEquiv_zero_one [DecidableEq V] (u v : V) :
 
 /-! ### The edge blow-up construction -/
 
-/-- The adjacency relation of the edge blow-up: the new vertex `none` is joined to `some u` and
-`some v`, the direct edge between `some u` and `some v` is removed, and all other adjacencies are
-preserved. -/
+/-- The adjacency relation of the edge blow-up: the new vertex {name}`none` is joined to
+{lean}`some u` and {lean}`some v`, the direct edge between {lean}`some u` and {lean}`some v` is
+removed, and all other adjacencies are preserved. -/
 private def BlowUpEdgeAdj (P : PlumbingGraph V) (u v : V) : Option V → Option V → Prop
   | none, none => False
   | none, some w => w = u ∨ w = v
@@ -216,9 +231,10 @@ private theorem blowUpEdgeAdj_irrefl (P : PlumbingGraph V) (u v : V) :
     · exact h
     · exact P.toSimpleGraph.irrefl (h.1 : P.toSimpleGraph.Adj a a)⟩
 
-/-- The blow-up of a plumbing graph along an edge `_h : P.toSimpleGraph.Adj u v`: adjoin a new
-exceptional vertex `none` with framing `-1`, connect it to `some u` and `some v`, remove the direct
-edge between `some u` and `some v`, and decrease the framings of `some u` and `some v` by one. -/
+/-- The blow-up of a plumbing graph along an edge {lean}`_h : P.toSimpleGraph.Adj u v`: adjoin a new
+exceptional vertex {name}`none` with framing $`-1`, connect it to {lean}`some u` and {lean}`some v`,
+remove the direct edge between {lean}`some u` and {lean}`some v`, and decrease the framings of
+{lean}`some u` and {lean}`some v` by one. -/
 def blowUpEdge [DecidableEq V] (P : PlumbingGraph V) (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     PlumbingGraph (Option V) where
   toSimpleGraph :=
@@ -230,50 +246,51 @@ def blowUpEdge [DecidableEq V] (P : PlumbingGraph V) (u v : V) (_h : P.toSimpleG
 
 variable [DecidableEq V] (P : PlumbingGraph V)
 
-/-- The new vertex is joined exactly to `some u` and `some v`. -/
+/-- The new vertex is joined exactly to {lean}`some u` and {lean}`some v`. -/
 @[simp]
 theorem blowUpEdge_adj_none_some (u v : V) (_h : P.toSimpleGraph.Adj u v) (w : V) :
     (P.blowUpEdge u v _h).toSimpleGraph.Adj none (some w) ↔ w = u ∨ w = v :=
   Iff.rfl
 
-/-- The new vertex is joined exactly to `some u` and `some v`. -/
+/-- The new vertex is joined exactly to {lean}`some u` and {lean}`some v`. -/
 @[simp]
 theorem blowUpEdge_adj_some_none (u v : V) (_h : P.toSimpleGraph.Adj u v) (w : V) :
     (P.blowUpEdge u v _h).toSimpleGraph.Adj (some w) none ↔ w = u ∨ w = v :=
   Iff.rfl
 
-/-- Adjacency between old vertices in the edge blow-up: the edge between `u` and `v` is removed,
-and all other adjacencies are retained. -/
+/-- Adjacency between old vertices in the edge blow-up: the edge between {lean}`u` and {lean}`v` is
+removed, and all other adjacencies are retained. -/
 @[simp]
 theorem blowUpEdge_adj_some_some (u v : V) (_h : P.toSimpleGraph.Adj u v) (w w' : V) :
     (P.blowUpEdge u v _h).toSimpleGraph.Adj (some w) (some w') ↔
       P.toSimpleGraph.Adj w w' ∧ ¬((w = u ∧ w' = v) ∨ (w = v ∧ w' = u)) :=
   Iff.rfl
 
-/-- The direct edge between `some u` and `some v` is removed by the edge blow-up. -/
+/-- The direct edge between {lean}`some u` and {lean}`some v` is removed by the edge blow-up. -/
 theorem blowUpEdge_not_adj_some_some_of_edge (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     ¬ (P.blowUpEdge u v _h).toSimpleGraph.Adj (some u) (some v) := by
   simp
 
-/-- The new vertex is `-1`-framed. -/
+/-- The new vertex is $`-1`-framed. -/
 @[simp]
 theorem blowUpEdge_weight_none (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v _h).weight none = -1 :=
   (rfl)
 
-/-- The framings of the old vertices in the edge blow-up, with `u` and `v` dropped by one. -/
+/-- The framings of the old vertices in the edge blow-up, with {lean}`u` and {lean}`v` dropped by
+one. -/
 @[simp]
 theorem blowUpEdge_weight_some (u v : V) (_h : P.toSimpleGraph.Adj u v) (w : V) :
     (P.blowUpEdge u v _h).weight (some w) =
       if w = u ∨ w = v then P.weight w - 1 else P.weight w :=
   (rfl)
 
-/-- Blowing up along the edge drops the framing of `u` by one. -/
+/-- Blowing up along the edge drops the framing of {lean}`u` by one. -/
 theorem blowUpEdge_weight_some_u (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v _h).weight (some u) = P.weight u - 1 := by
   simp
 
-/-- Blowing up along the edge drops the framing of `v` by one. -/
+/-- Blowing up along the edge drops the framing of {lean}`v` by one. -/
 theorem blowUpEdge_weight_some_v (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v _h).weight (some v) = P.weight v - 1 := by
   simp
@@ -284,7 +301,7 @@ theorem blowUpEdge_weight_some_of_ne (u v : V) (_h : P.toSimpleGraph.Adj u v)
     (P.blowUpEdge u v _h).weight (some w) = P.weight w := by
   simp [hu, hv]
 
-/-- The new vertex has exactly two neighbours, `some u` and `some v`. -/
+/-- The new vertex has exactly two neighbours, {lean}`some u` and {lean}`some v`. -/
 theorem blowUpEdge_neighborSet_none (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v _h).toSimpleGraph.neighborSet none = {some u, some v} := by
   ext a
@@ -292,7 +309,7 @@ theorem blowUpEdge_neighborSet_none (u v : V) (_h : P.toSimpleGraph.Adj u v) :
   | none => simp
   | some w => simp
 
-/-- The new vertex has degree two. Together with framing `-1`, this is the local configuration
+/-- The new vertex has degree two. Together with framing $`-1`, this is the local configuration
 removed by Neumann's degree-two blow-down move. -/
 theorem blowUpEdge_degree_none [Fintype V] (u v : V) (h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v h).toSimpleGraph.degree none = 2 := by
@@ -305,13 +322,14 @@ theorem blowUpEdge_degree_none [Fintype V] (u v : V) (h : P.toSimpleGraph.Adj u 
     | some w => simp
   rw [SimpleGraph.degree, hset, Finset.card_pair hne']
 
-/-- The exceptional sphere has self-intersection `-1`. -/
+/-- The exceptional sphere has self-intersection $`-1`. -/
 @[simp 1100]
 theorem blowUpEdge_intersectionMatrix_none_none (u v : V) (_h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v _h).intersectionMatrix none none = -1 := by
   rw [intersectionMatrix_diag, blowUpEdge_weight_none]
 
-/-- The exceptional sphere meets `some u` and `some v` once and other spheres not at all. -/
+/-- The exceptional sphere meets {lean}`some u` and {lean}`some v` once and other spheres not at
+all. -/
 @[simp]
 theorem blowUpEdge_intersectionMatrix_none_some (u v : V) (_h : P.toSimpleGraph.Adj u v)
     (w : V) :
@@ -321,7 +339,8 @@ theorem blowUpEdge_intersectionMatrix_none_some (u v : V) (_h : P.toSimpleGraph.
     (by simp : (none : Option V) ≠ some w)]
   simp
 
-/-- The exceptional sphere meets `some u` and `some v` once and other spheres not at all. -/
+/-- The exceptional sphere meets {lean}`some u` and {lean}`some v` once and other spheres not at
+all. -/
 @[simp]
 theorem blowUpEdge_intersectionMatrix_some_none (u v : V) (_h : P.toSimpleGraph.Adj u v)
     (w : V) :
@@ -332,7 +351,7 @@ theorem blowUpEdge_intersectionMatrix_some_none (u v : V) (_h : P.toSimpleGraph.
   simp
 
 /-- Between old vertices the intersection matrix changes by subtracting the rank-one correction
-`[w ∈ {u, v}] * [w' ∈ {u, v}]`. -/
+$`[w \in \{u, v\}] \cdot [w' \in \{u, v\}]`. -/
 @[simp]
 theorem blowUpEdge_intersectionMatrix_some_some (u v : V) (h : P.toSimpleGraph.Adj u v)
     (w w' : V) :
@@ -381,8 +400,9 @@ theorem blowUpEdge_intersectionMatrix_some_some (u v : V) (h : P.toSimpleGraph.A
 
 /-- The total-transform identification of the covectors of the edge blow-up.
 
-A pair `(k, ε)` is sent to the covector taking value `ε` at `none` and `k w - [w ∈ {u, v}] ε` at
-`some w`. This is dual to `blowUpEdgeEquiv`. -/
+A pair $`(k, \varepsilon)` is sent to the covector taking value $`\varepsilon` at {name}`none` and
+$`k(w) - [w \in \{u, v\}]\,\varepsilon` at {forward_lean}`some w`. This is dual to
+{name}`blowUpEdgeEquiv`. -/
 def blowUpEdgeCovectorEquiv (u v : V) : ((V → ℤ) × ℤ) ≃ₗ[ℤ] (Option V → ℤ) where
   toFun p a := a.elim p.2 fun w => p.1 w - if w = u ∨ w = v then p.2 else 0
   map_add' p q := by
@@ -428,7 +448,7 @@ theorem blowUpEdgeCovectorEquiv_apply_some (u v : V) (k : V → ℤ) (ε : ℤ) 
   (rfl)
 
 /-- The inverse identification reads off the value on the exceptional class and undoes the
-correction at `u` and `v`. -/
+correction at {lean}`u` and {lean}`v`. -/
 @[simp]
 theorem blowUpEdgeCovectorEquiv_symm_apply (u v : V) (k : Option V → ℤ) :
     (blowUpEdgeCovectorEquiv u v).symm k =
@@ -436,7 +456,7 @@ theorem blowUpEdgeCovectorEquiv_symm_apply (u v : V) (k : Option V → ℤ) :
   (rfl)
 
 /-- The canonical characteristic covector of the edge blow-up is the canonical characteristic
-covector of `P` carrying `-1` on the exceptional class. -/
+covector of {lean}`P` carrying $`-1` on the exceptional class. -/
 @[simp]
 theorem blowUpEdgeCovectorEquiv_canonicalCharacteristic (u v : V)
     (_h : P.toSimpleGraph.Adj u v) :
@@ -451,7 +471,7 @@ theorem blowUpEdgeCovectorEquiv_canonicalCharacteristic (u v : V)
       split_ifs <;> ring
 
 /-- A lifted covector is characteristic for the edge blow-up exactly when the original covector is
-characteristic for `P` and the exceptional value is odd. -/
+characteristic for {lean}`P` and the exceptional value is odd. -/
 @[simp]
 theorem isCharacteristicVector_blowUpEdgeCovectorEquiv_iff (u v : V)
     (_h : P.toSimpleGraph.Adj u v) (k : V → ℤ) (ε : ℤ) :
@@ -475,7 +495,7 @@ theorem isCharacteristicVector_blowUpEdgeCovectorEquiv_iff (u v : V)
         split_ifs <;> omega
 
 /-- Every characteristic covector of an edge blow-up is the lift of a characteristic covector of
-`P` carrying an odd value on the exceptional class. -/
+{lean}`P` carrying an odd value on the exceptional class. -/
 theorem exists_blowUpEdgeCovectorEquiv_eq (u v : V) (h : P.toSimpleGraph.Adj u v)
     (k : (P.blowUpEdge u v h).characteristicVectors) :
     ∃ (l : P.characteristicVectors) (ε : ℤ), Odd ε ∧
@@ -485,15 +505,15 @@ theorem exists_blowUpEdgeCovectorEquiv_eq (u v : V) (h : P.toSimpleGraph.Adj u v
     (P.isCharacteristicVector_blowUpEdgeCovectorEquiv_iff u v h p.1 p.2).mp (hp ▸ k.property)
   exact ⟨⟨p.1, hl⟩, p.2, hε, hp⟩
 
-/-- The characteristic covector of the edge blow-up determined by a characteristic covector `k` of
-`P` and an odd value `ε` on the exceptional class. -/
+/-- The characteristic covector of the edge blow-up determined by a characteristic covector
+{lean}`k` of {lean}`P` and an odd value {lean}`ε` on the exceptional class. -/
 def blowUpEdgeCharacteristic (u v : V) (h : P.toSimpleGraph.Adj u v)
     (k : P.characteristicVectors) (ε : ℤ) (hε : Odd ε) :
     (P.blowUpEdge u v h).characteristicVectors :=
   ⟨blowUpEdgeCovectorEquiv u v (k.val, ε),
     (P.isCharacteristicVector_blowUpEdgeCovectorEquiv_iff u v h k.val ε).mpr ⟨k.property, hε⟩⟩
 
-/-- The underlying covector of `blowUpEdgeCharacteristic` is the lift of the underlying
+/-- The underlying covector of {name}`blowUpEdgeCharacteristic` is the lift of the underlying
 covector. -/
 @[simp]
 theorem blowUpEdgeCharacteristic_val (u v : V) (h : P.toSimpleGraph.Adj u v)
@@ -503,7 +523,7 @@ theorem blowUpEdgeCharacteristic_val (u v : V) (h : P.toSimpleGraph.Adj u v)
   (rfl)
 
 /-- The canonical characteristic covector of an edge blow-up is the canonical characteristic
-covector of `P` with `-1` on the exceptional class. -/
+covector of {lean}`P` with $`-1` on the exceptional class. -/
 @[simp]
 theorem blowUpEdgeCharacteristic_canonicalCharacteristic (u v : V)
     (h : P.toSimpleGraph.Adj u v) :
@@ -522,7 +542,7 @@ section Lattice
 
 variable [Fintype V]
 
-/-- Sum of a function supported on two distinct elements `u` and `v`. -/
+/-- Sum of a function supported on two distinct elements {lean}`u` and {lean}`v`. -/
 private theorem sum_ite_or_eq (u v : V) (hne : u ≠ v) (f : V → ℤ) :
     ∑ w : V, (if w = u ∨ w = v then f w else 0) = f u + f v := by
   have h_cases : ∀ w : V, (if w = u ∨ w = v then f w else 0) =
@@ -537,7 +557,7 @@ private theorem sum_ite_or_eq (u v : V) (hne : u ≠ v) (f : V → ℤ) :
   rw [Finset.sum_ite_eq' Finset.univ u f, Finset.sum_ite_eq' Finset.univ v f]
   simp
 
-/-- The `none`-coordinate of the image of a lifted lattice point under the edge-blown-up
+/-- The {name}`none`-coordinate of the image of a lifted lattice point under the edge-blown-up
 intersection matrix. -/
 private theorem blowUpEdge_mulVec_apply_none (u v : V) (h : P.toSimpleGraph.Adj u v)
     (y : V → ℤ) (t : ℤ) :
@@ -548,7 +568,7 @@ private theorem blowUpEdge_mulVec_apply_none (u v : V) (h : P.toSimpleGraph.Adj 
   rw [sum_ite_or_eq u v h.ne y]
   ring
 
-/-- The `some`-coordinates of the image of a lifted lattice point under the edge-blown-up
+/-- The {name}`some`-coordinates of the image of a lifted lattice point under the edge-blown-up
 intersection matrix. -/
 private theorem blowUpEdge_mulVec_apply_some (u v : V) (h : P.toSimpleGraph.Adj u v)
     (y : V → ℤ) (t : ℤ) (w : V) :
@@ -573,9 +593,10 @@ private theorem blowUpEdge_mulVec_apply_some (u v : V) (h : P.toSimpleGraph.Adj 
   rw [hsum]
   split_ifs <;> ring
 
-/-- **The edge blow-up splits the intersection form.** Under the total-transform identification
-`blowUpEdgeEquiv`, the intersection form of the edge blow-up is the orthogonal direct sum of the
-intersection form of `P` with the rank-one form `⟨-1⟩` spanned by the exceptional class. -/
+/-- *The edge blow-up splits the intersection form.* Under the total-transform identification
+{name}`blowUpEdgeEquiv`, the intersection form of the edge blow-up is the orthogonal direct sum of
+the intersection form of {lean}`P` with the rank-one form $`\langle-1\rangle` spanned by the
+exceptional class. -/
 theorem intersectionForm_blowUpEdgeEquiv (u v : V) (h : P.toSimpleGraph.Adj u v)
     (x y : V → ℤ) (s t : ℤ) :
     (P.blowUpEdge u v h).intersectionForm (blowUpEdgeEquiv u v (x, s))
@@ -598,7 +619,8 @@ theorem intersectionForm_blowUpEdgeEquiv (u v : V) (h : P.toSimpleGraph.Adj u v)
   ring
 
 /-- The two total-transform identifications are dual to one another: the pairing of the lifted
-covector `(k, ε)` against the lifted lattice point `(x, s)` is `⟨k, x⟩ + ε * s`. -/
+covector $`(k, \varepsilon)` against the lifted lattice point $`(x, s)` is
+$`\langle k, x\rangle + \varepsilon \cdot s`. -/
 theorem sum_blowUpEdgeCovectorEquiv_mul_blowUpEdgeEquiv (u v : V) (hne : u ≠ v)
     (k x : V → ℤ) (ε s : ℤ) :
     ∑ a, blowUpEdgeCovectorEquiv u v (k, ε) a * blowUpEdgeEquiv u v (x, s) a =
@@ -609,7 +631,7 @@ theorem sum_blowUpEdgeCovectorEquiv_mul_blowUpEdgeEquiv (u v : V) (hne : u ≠ v
   rw [Finset.sum_sub_distrib, sum_ite_or_eq u v hne fun w => ε * x w]
   ring
 
-/-- The exceptional class has self-intersection `-1`. -/
+/-- The exceptional class has self-intersection $`-1`. -/
 theorem intersectionForm_blowUpEdge_single_none_self (u v : V) (h : P.toSimpleGraph.Adj u v) :
     (P.blowUpEdge u v h).intersectionForm (Pi.single (none : Option V) (1 : ℤ))
         (Pi.single (none : Option V) (1 : ℤ)) = -1 := by
@@ -626,7 +648,7 @@ theorem intersectionForm_blowUpEdgeEquiv_single_none (u v : V) (h : P.toSimpleGr
 
 end Lattice
 
-/-- **Blowing up along an edge preserves and reflects negative-definiteness.** -/
+/-- *Blowing up along an edge preserves and reflects negative-definiteness.* -/
 @[grind =]
 theorem isNegativeDefinite_blowUpEdge_iff [Finite V] (u v : V)
     (h : P.toSimpleGraph.Adj u v) :
@@ -671,8 +693,8 @@ theorem characteristicWeightNumerator_blowUpEdgeCovectorEquiv (u v : V)
     P.intersectionForm_blowUpEdgeEquiv u v h x x s s]
   ring
 
-/-- **The weight function of an edge blow-up splits.** In total-transform coordinates:
-`2 χ_{k'}(φ(x, s)) = 2 χ_k(x) + s * (s - ε)`. -/
+/-- *The weight function of an edge blow-up splits.* In total-transform coordinates:
+$`2\chi_{k'}(\varphi(x, s)) = 2\chi_k(x) + s \cdot (s - \varepsilon)`. -/
 theorem two_mul_characteristicWeight_blowUpEdgeCharacteristic (u v : V)
     (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) (ε : ℤ)
     (hε : Odd ε) (x : V → ℤ) (s : ℤ) :
@@ -684,9 +706,10 @@ theorem two_mul_characteristicWeight_blowUpEdgeCharacteristic (u v : V)
     P.characteristicWeightNumerator_blowUpEdgeCovectorEquiv u v h]
   linear_combination -P.two_mul_characteristicWeight k x
 
-/-- The characteristic weight of an arbitrary lattice point `y` of the edge blow-up: twice it is
-twice the weight of the lattice point `fun w => y (some w)` of `P` below it plus `s * (s - ε)`,
-where `s = y none - y u - y v` is the exceptional multiplicity of `y`. -/
+/-- The characteristic weight of an arbitrary lattice point {lean}`y` of the edge blow-up: twice it
+is twice the weight of the lattice point {lean}`fun w => y (some w)` of {lean}`P` below it plus
+$`s \cdot (s - \varepsilon)`, where $`s = y(\operatorname{none}) - y(u) - y(v)` is the exceptional
+multiplicity of {lean}`y`. -/
 theorem two_mul_characteristicWeight_blowUpEdge (u v : V) (h : P.toSimpleGraph.Adj u v)
     (k : P.characteristicVectors) (ε : ℤ) (hε : Odd ε) (y : Option V → ℤ) :
     2 * (P.blowUpEdge u v h).characteristicWeight (P.blowUpEdgeCharacteristic u v h k ε hε) y =
@@ -696,10 +719,10 @@ theorem two_mul_characteristicWeight_blowUpEdge (u v : V) (h : P.toSimpleGraph.A
     (fun w => y (some w)) (y none - y (some u) - y (some v))
   rwa [← blowUpEdgeEquiv_symm_apply u v y, LinearEquiv.apply_symm_apply] at h'
 
-/-- **The edge blow-up lowers the weight by at most `m (m + 1) / 2`.** For the exceptional value
-`2 m + 1`, every lattice point of the edge blow-up has characteristic weight at least that of the
-lattice point of `P` below it minus `m (m + 1) / 2`. The shift vanishes for the exceptional values
-`±1`. -/
+/-- *The edge blow-up lowers the weight by at most $`m(m + 1) / 2`.* For the exceptional value
+{lean}`2 * m + 1`, every lattice point of the edge blow-up has characteristic weight at least that
+of the lattice point of {lean}`P` below it minus $`m(m + 1) / 2`. The shift vanishes for the
+exceptional values $`\pm1`. -/
 theorem characteristicWeight_le_blowUpEdge_add (u v : V) (h : P.toSimpleGraph.Adj u v)
     (k : P.characteristicVectors) (m : ℤ) (y : Option V → ℤ) :
     P.characteristicWeight k (fun w => y (some w)) ≤
@@ -710,8 +733,8 @@ theorem characteristicWeight_le_blowUpEdge_add (u v : V) (h : P.toSimpleGraph.Ad
   have hm := Int.two_mul_ediv_two_of_even (Int.even_mul_succ_self m)
   nlinarith [Int.zero_le_mul_sub_one (y none - y (some u) - y (some v) - m)]
 
-/-- The total transform preserves the characteristic weight: at exceptional multiplicity `0` the
-weight of the edge blow-up is the weight of `P`. -/
+/-- The total transform preserves the characteristic weight: at exceptional multiplicity $`0` the
+weight of the edge blow-up is the weight of {lean}`P`. -/
 @[simp]
 theorem characteristicWeight_blowUpEdgeCharacteristic_zero (u v : V)
     (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) (ε : ℤ)
@@ -724,7 +747,7 @@ theorem characteristicWeight_blowUpEdgeCharacteristic_zero (u v : V)
   omega
 
 /-- The edge-blown-up weight agrees with the old weight exactly at the exceptional multiplicities
-`0` and `ε`. -/
+$`0` and {lean}`ε`. -/
 @[simp]
 theorem characteristicWeight_blowUpEdgeCharacteristic_eq_iff (u v : V)
     (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) (ε : ℤ)
@@ -745,7 +768,7 @@ theorem characteristicWeight_blowUpEdgeCharacteristic_eq_iff (u v : V)
     · rw [sub_self, mul_zero, add_zero] at h'
       omega
 
-/-- **The edge blow-up does not lower the weight.** -/
+/-- *The edge blow-up does not lower the weight.* -/
 theorem characteristicWeight_le_blowUpEdgeCharacteristic (u v : V)
     (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) (δ : ℤˣ)
     (x : V → ℤ) (s : ℤ) :
@@ -760,7 +783,7 @@ theorem characteristicWeight_le_blowUpEdgeCharacteristic (u v : V)
   have hnn := Int.zero_le_mul_sub_of_abs_le_one (Int.isUnit_iff_abs_eq.mp δ.isUnit).le s
   linarith
 
-/-- **The infimum of the characteristic weight is an edge-blow-up invariant.** -/
+/-- *The infimum of the characteristic weight is an edge-blow-up invariant.* -/
 theorem sInfCharacteristicWeight_blowUpEdgeCharacteristic (u v : V)
     (h : P.toSimpleGraph.Adj u v) (k : P.characteristicVectors) (δ : ℤˣ) :
     (P.blowUpEdge u v h).sInfCharacteristicWeight
@@ -795,9 +818,9 @@ end Weight
 
 end PlumbingGraph
 
-/-! ### Self-validating example on the `A₂` plumbing -/
+/-! ### Self-validating example on the $`A_2` plumbing -/
 
-/-- The unique edge of the `A₂` plumbing. -/
+/-- The unique edge of the $`A_2` plumbing. -/
 private theorem a2Plumbing_adj_zero_one : a2Plumbing.toSimpleGraph.Adj 0 1 := by
   by_contra h
   have hM := a2Plumbing.intersectionMatrix_apply_of_ne (by decide : (0 : Fin 2) ≠ 1)

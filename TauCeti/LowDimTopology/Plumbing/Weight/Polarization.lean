@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polarization identity for the plumbing-lattice weight function
 
-Némethi's local weight function `χ_k(x) = -(⟨k, x⟩ + x · x) / 2` is a quadratic function of the
-lattice point `x`, whose associated symmetric bilinear form is the negated intersection form. This
-file records that quadratic behaviour as a polarization identity: for a characteristic covector `k`
-and lattice points `x`, `y`,
+Némethi's local weight function $`\chi_k(x) = -(\langle k, x\rangle + x \cdot x) / 2` is a quadratic
+function of the lattice point $`x`, whose associated symmetric bilinear form is the negated
+intersection form. This file records that quadratic behaviour as a polarization identity: for a
+characteristic covector $`k` and lattice points $`x`, $`y`,
 
-`χ_k(x + y) = χ_k(x) + χ_k(y) - x · y`.
+$`\chi_k(x + y) = \chi_k(x) + \chi_k(y) - x \cdot y`.
 
-The single-direction specialization `y = E_v` is the first-difference recursion that drives the
+The single-direction specialization $`y = E_v` is the first-difference recursion that drives the
 cube-weight comparisons of Némethi's lattice homology: moving one lattice step in the basis
-direction `v` changes the weight by `χ_k(E_v)` minus the pairing of the current point against the
-`v`-th sphere.
+direction $`v` changes the weight by $`\chi_k(E_v)` minus the pairing of the current point against
+the $`v`-th sphere.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicWeightNumerator_add_right`: the weight numerator is quadratic
-  in the lattice point, gaining `2 (x · y)` on a sum.
-* `TauCeti.PlumbingGraph.characteristicWeight_add`: the polarization identity for `χ_k`.
-* `TauCeti.PlumbingGraph.characteristicWeight_add_single`: the first-difference recursion of `χ_k`
-  along a basis direction.
-* `TauCeti.PlumbingGraph.characteristicWeight_single_add_single`: the value of `χ_k` on a sum of two
-  basis spheres in terms of their intersection-matrix entry.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeightNumerator_add_right`: the weight numerator is
+  quadratic in the lattice point, gaining $`2 (x \cdot y)` on a sum.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_add`: the polarization identity for
+  $`\chi_k`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_add_single`: the first-difference recursion
+  of $`\chi_k` along a basis direction.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_single_add_single`: the value of $`\chi_k` on
+  a sum of two basis spheres in terms of their intersection-matrix entry.
 
 ## References
 
-The convention `χ_k(x) = -(⟨k, x⟩ + x · x) / 2` and its quadratic behaviour follow Némethi,
-[arXiv:0709.0841](https://arxiv.org/abs/0709.0841), after Ozsváth--Szabó,
+The convention $`\chi_k(x) = -(\langle k, x\rangle + x \cdot x) / 2` and its quadratic behaviour
+follow Némethi, [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), after Ozsváth--Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
 
@@ -60,7 +64,7 @@ theorem characteristicWeightNumerator_add_right (k x y : V → ℤ) :
     characteristicWeightNumerator_def, P.intersectionForm_self_add x y, hlin]
   ring
 
-/-- The polarization identity for Némethi's weight function: `χ_k` is quadratic, with associated
+/-- The polarization identity for Némethi's weight function: $`\chi_k` is quadratic, with associated
 symmetric bilinear form the negated intersection form. -/
 theorem characteristicWeight_add (k : P.characteristicVectors) (x y : V → ℤ) :
     P.characteristicWeight k (x + y) =
@@ -73,9 +77,10 @@ theorem characteristicWeight_add (k : P.characteristicVectors) (x y : V → ℤ)
     ring
   exact mul_left_cancel₀ (by norm_num) h
 
-/-- The first-difference recursion of `χ_k` along a basis direction: taking one lattice step in the
-direction `v` subtracts `(k_v + weight v) / 2` and the pairing of the current point against the
-`v`-th sphere. This is the step that drives the cube-weight comparisons of lattice homology. -/
+/-- The first-difference recursion of $`\chi_k` along a basis direction: taking one lattice step in
+the direction {lean}`v` subtracts $`(k_v + \operatorname{weight}(v)) / 2` and the pairing of the
+current point against the {lean}`v`-th sphere. This is the step that drives the cube-weight
+comparisons of lattice homology. -/
 @[simp]
 theorem characteristicWeight_add_single (k : P.characteristicVectors) (x : V → ℤ) (v : V) :
     P.characteristicWeight k (x + Pi.single v 1) =
@@ -84,8 +89,8 @@ theorem characteristicWeight_add_single (k : P.characteristicVectors) (x : V →
   rw [characteristicWeight_add, characteristicWeight_single, P.intersectionForm_single_right x v]
   ring
 
-/-- The value of `χ_k` on a sum of two basis spheres, with the interaction term given by their
-intersection-matrix entry: for adjacent spheres this entry is `1`, otherwise `0` off-diagonal. -/
+/-- The value of $`\chi_k` on a sum of two basis spheres, with the interaction term given by their
+intersection-matrix entry: for adjacent spheres this entry is $`1`, otherwise $`0` off-diagonal. -/
 theorem characteristicWeight_single_add_single (k : P.characteristicVectors) (v w : V) :
     P.characteristicWeight k (Pi.single v 1 + Pi.single w 1) =
       P.characteristicWeight k (Pi.single v 1) + P.characteristicWeight k (Pi.single w 1) -

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 
+set_option doc.verso true
+
 /-!
 # Absolute continuity and the complex exponential
 

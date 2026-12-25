@@ -6,47 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Plumbing.Characteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic weight function of a plumbing lattice
 
 This file adds the integer-valued quadratic weight attached to a characteristic covector on the
-integral lattice of a plumbing graph. For a characteristic covector `k` and a lattice point
-`x : V → ℤ`, the numerator
+integral lattice of a plumbing graph. For a characteristic covector $`k` and a lattice point
+$`x : V \to \mathbb{Z}`, the numerator
 
-`∑ v, k v * x v + P.intersectionForm x x`
+$`\sum_v k(v) x(v) + \operatorname{intersectionForm}(P)(x, x)`
 
 is even, so the lattice-homology weight
 
-`-(∑ v, k v * x v + P.intersectionForm x x) / 2`
+$`-\left(\sum_v k(v) x(v) + \operatorname{intersectionForm}(P)(x, x)\right) / 2`
 
-is an integer. This is the weight function `χ_k(x)` on lattice points from which Némethi builds
-the weights of lattice cubes and the `ℤ[U]`-complexes of lattice homology.
+is an integer. This is the weight function $`\chi_k(x)` on lattice points from which Némethi builds
+the weights of lattice cubes and the $`\mathbb{Z}[U]`-complexes of lattice homology.
 
 The numerator is defined for arbitrary covectors, while the weight itself is restricted to
-characteristic covectors so that the division by `2` has the expected integer meaning.
+characteristic covectors so that the division by $`2` has the expected integer meaning.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.characteristicWeightNumerator`: the even numerator
-  `⟨k, x⟩ + x · x`.
-* `TauCeti.PlumbingGraph.characteristicWeight`: the integer weight `χ_k(x)` for characteristic
-  covectors.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeightNumerator`: the even numerator
+  $`\langle k, x\rangle + x \cdot x`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight`: the integer weight $`\chi_k(x)` for
+  characteristic covectors.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.even_characteristicWeightNumerator`: characteristicness makes the
+* {forward}`TauCeti.PlumbingGraph.even_characteristicWeightNumerator`: characteristicness makes the
   numerator even.
-* `TauCeti.PlumbingGraph.two_mul_characteristicWeight`: the defining equation
-  `2 * χ_k(x) = - (⟨k, x⟩ + x · x)`.
-* `TauCeti.PlumbingGraph.characteristicWeight_addTwoMul`: shifting a covector by `2l`
-  subtracts `⟨l, x⟩` from the weight.
-* `TauCeti.PlumbingGraph.characteristicWeight_canonical_single`: the canonical characteristic
-  covector gives weight `1` on each basis sphere.
+* {forward}`TauCeti.PlumbingGraph.two_mul_characteristicWeight`: the defining equation
+  $`2 \cdot \chi_k(x) = - (\langle k, x\rangle + x \cdot x)`.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_addTwoMul`: shifting a covector by $`2l`
+  subtracts $`\langle l, x\rangle` from the weight.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_canonical_single`: the canonical
+  characteristic covector gives weight $`1` on each basis sphere.
 
 ## References
 
-The convention `χ_k(x) = -(k(x) + x · x) / 2` follows Némethi,
+The convention $`\chi_k(x) = -(k(x) + x \cdot x) / 2` follows Némethi,
 [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), after Ozsváth--Szabó,
 [arXiv:math/0203265](https://arxiv.org/abs/math/0203265).
 -/
@@ -59,9 +62,9 @@ namespace PlumbingGraph
 
 variable {V : Type*} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
-/-- The numerator of the characteristic weight function:
-`⟨k, x⟩ + x · x`, where `x · x` is the plumbing intersection form. For a characteristic covector
-`k`, this numerator is even; see `even_characteristicWeightNumerator`. -/
+/-- The numerator of the characteristic weight function: $`\langle k, x\rangle + x \cdot x`, where
+$`x \cdot x` is the plumbing intersection form. For a characteristic covector {lean}`k`, this
+numerator is even; see {forward}`even_characteristicWeightNumerator`. -/
 noncomputable def characteristicWeightNumerator (k x : V → ℤ) : ℤ :=
   (∑ v, k v * x v) + P.intersectionForm x x
 
@@ -70,7 +73,7 @@ theorem characteristicWeightNumerator_def (k x : V → ℤ) :
     P.characteristicWeightNumerator k x = (∑ v, k v * x v) + P.intersectionForm x x :=
   (rfl)
 
-/-- The characteristic-weight numerator is even when `k` is characteristic. This is the
+/-- The characteristic-weight numerator is even when {lean}`k` is characteristic. This is the
 integer-valuedness input for the lattice-homology weight function. -/
 theorem even_characteristicWeightNumerator {k : V → ℤ} (hk : P.IsCharacteristicVector k)
     (x : V → ℤ) : Even (P.characteristicWeightNumerator k x) := by
@@ -91,9 +94,9 @@ theorem even_characteristicWeightNumerator {k : V → ℤ} (hk : P.IsCharacteris
       ring
 
 /-- The characteristic-weight expression obtained by integer-dividing
-`-(⟨k, x⟩ + x · x)` by `2`. For a characteristic covector, the numerator is even by
-`even_characteristicWeightNumerator`, and `two_mul_characteristicWeight` states its exact
-doubling equation. -/
+$`-(\langle k, x\rangle + x \cdot x)` by $`2`. For a characteristic covector, the numerator is even
+by {name}`even_characteristicWeightNumerator`, and {forward}`two_mul_characteristicWeight` states
+its exact doubling equation. -/
 noncomputable def characteristicWeight (k : P.characteristicVectors) (x : V → ℤ) : ℤ :=
   -(P.characteristicWeightNumerator k.val x / 2)
 
@@ -121,8 +124,8 @@ theorem characteristicWeight_zero (k : P.characteristicVectors) :
   rw [map_zero]
   simp
 
-/-- The numerator is additive in its covector argument: shifting `k` by `l` adds the linear
-pairing `⟨l, x⟩`. -/
+/-- The numerator is additive in its covector argument: shifting {lean}`k` by {lean}`l` adds the
+linear pairing $`\langle l, x\rangle`. -/
 theorem characteristicWeightNumerator_add (k l x : V → ℤ) :
     P.characteristicWeightNumerator (fun v => k v + l v) x =
       P.characteristicWeightNumerator k x + ∑ v, l v * x v := by
@@ -140,7 +143,7 @@ theorem characteristicWeightNumerator_add_two_mul (k l x : V → ℤ) :
   refine Finset.sum_congr rfl fun v _ => ?_
   ring
 
-/-- Shifting a covector by `2l` subtracts the linear pairing `⟨l, x⟩` from the
+/-- Shifting a covector by $`2l` subtracts the linear pairing $`\langle l, x\rangle` from the
 characteristic weight. -/
 theorem characteristicWeight_addTwoMul (k : P.characteristicVectors) (l x : V → ℤ) :
     P.characteristicWeight (P.addTwoMul k l) x =
@@ -158,7 +161,7 @@ theorem characteristicWeightNumerator_single (k : V → ℤ) (v : V) :
   rw [characteristicWeightNumerator_def, intersectionForm_single, intersectionMatrix_diag]
   simp [Pi.single_apply, Finset.sum_ite_eq']
 
-/-- The numerator of the canonical characteristic covector on a basis sphere is `-2`. -/
+/-- The numerator of the canonical characteristic covector on a basis sphere is $`-2`. -/
 theorem characteristicWeightNumerator_canonical_single (v : V) :
     P.characteristicWeightNumerator P.canonicalCharacteristic (Pi.single v 1) = -2 := by
   rw [characteristicWeightNumerator_single]
@@ -170,7 +173,7 @@ theorem characteristicWeight_single (k : P.characteristicVectors) (v : V) :
     P.characteristicWeight k (Pi.single v 1) = -((k.val v + P.weight v) / 2) := by
   rw [characteristicWeight_def, characteristicWeightNumerator_single]
 
-/-- The canonical characteristic covector has characteristic weight `1` on each basis sphere. -/
+/-- The canonical characteristic covector has characteristic weight $`1` on each basis sphere. -/
 @[simp]
 theorem characteristicWeight_canonical_single (v : V) :
     P.characteristicWeight

@@ -14,71 +14,80 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of level sets by a Vitali covering on a set of positive density
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension `n`.
-This file proves the covering lemma of Byun and Wang, the measure-theoretic engine of the
-Caffarelli–Peral and Byun–Wang approach to `W^{1,p}` estimates, and the `Lᵖ` bound it yields.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of dimension
+$`n`. This file proves the covering lemma of Byun and Wang, the measure-theoretic engine of the
+Caffarelli–Peral and Byun–Wang approach to $`W^{1,p}` estimates, and the $`L^p` bound it yields.
 
-**The covering lemma** (`TauCeti.mul_measure_le_mul_measure_of_forall_ball`). Let `ε < 1`, `R`
-and `C, D, S ⊆ E`. Suppose that `C` is small, `μ C < ε μ(B(0, R))`; that `S` has density at
-least `c` at the points of `C` below the scale `R`, `c μ(B(x, r)) ≤ μ(B(x, r) ∩ S)`; and that every
-ball `B(x, r)`, `x ∈ C`, `r ≤ R`, which `C` fills to a fraction at least `ε` has its part in `S`
-inside `D`. Then
+*The covering lemma* ({forward}`TauCeti.mul_measure_le_mul_measure_of_forall_ball`). Let
+$`\varepsilon < 1`, $`R` and $`C, D, S \subseteq E`. Suppose that $`C` is small,
+$`\mu C < \varepsilon \mu(B(0, R))`; that $`S` has density at least $`c` at the points of $`C` below
+the scale $`R`, $`c \mu(B(x, r)) \le \mu(B(x, r) \cap S)`; and that every ball $`B(x, r)`,
+$`x \in C`, $`r \le R`, which $`C` fills to a fraction at least $`\varepsilon` has its part in $`S`
+inside $`D`. Then
 
-`c μ C ≤ 4ⁿ ε μ D`.
+$`c \mu C \le 4^n \varepsilon \mu D`.
 
-No measurability of `C`, `D` or `S` is needed. The point is that `S` need not be open or contain the
-balls: on a domain with a rough boundary, such as a Reifenberg-flat domain, `S` is the domain and
-the density hypothesis is the measure density of the domain at its boundary.
+No measurability of $`C`, $`D` or $`S` is needed. The point is that $`S` need not be open or contain
+the balls: on a domain with a rough boundary, such as a Reifenberg-flat domain, $`S` is the domain
+and the density hypothesis is the measure density of the domain at its boundary.
 
-**The `Lᵖ` bound** (`TauCeti.setLIntegral_rpow_le_of_forall_ball`). Let `N > 1` and `p > 0`, and let
-`f, g : E → ℝ≥0∞`. Suppose `S` has density at least `c` below the scale `R` at each of its points,
-`μ (S ∩ {N < f}) < ε μ(B(0, R))`, and the level sets of `f` spread at every height `Nᵏ`: a ball
-`B(x, r)` about a point of `S ∩ {N^{k+1} < f}`, `r ≤ R`, which `S ∩ {N^{k+1} < f}` fills to a
-fraction at least `ε` has its part in `S` inside `{Nᵏ < f} ∪ {Nᵏ < g}`. If `θ = 4ⁿ ε c⁻¹ Nᵖ < 1`,
-then
+*The $`L^p` bound* ({forward}`TauCeti.setLIntegral_rpow_le_of_forall_ball`). Let $`N > 1` and
+$`p > 0`, and let $`f, g : E \to \mathbb{R}\ge0\infty`. Suppose $`S` has density at least $`c` below
+the scale $`R` at each of its points, $`\mu (S \cap \{N < f\}) < \varepsilon \mu(B(0, R))`, and the
+level sets of $`f` spread at every height $`N^k`: a ball $`B(x, r)` about a point of
+$`S \cap \{N^{k+1} < f\}`, $`r \le R`, which $`S \cap \{N^{k+1} < f\}` fills to a fraction at least
+$`\varepsilon` has its part in $`S` inside $`\{N^k < f\} \cup \{N^k < g\}`. If
+$`\theta = 4^n \varepsilon c^{-1} N^p < 1`, then
 
-`∫_S fᵖ ≤ μ S + Nᵖ (1 - θ)⁻¹ (μ S + θ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ)`.
+$`\int_S f^p \le \mu S + N^p (1 - \theta)^{-1} (\mu S + \theta (1 - N^{-p})^{-1} \int_S g^p)`.
 
-The same bound at a height `t`, `∫_S fᵖ ≤ tᵖ μ S + Nᵖ (1 - θ)⁻¹ (tᵖ μ S + θ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ)`,
-holds when `μ(S ∩ {N t < f}) < ε μ(B(0, R))` and the level sets spread at every height
-(`TauCeti.setLIntegral_rpow_le_of_forall_measure_inter_ball_lt`).
+The same bound at a height $`t`,
+$`\int_S f^p \le t^p \mu S + N^p (1 - \theta)^{-1} (t^p \mu S + \theta (1 - N^{-p})^{-1} \int_S g^p)`,
+holds when $`\mu(S \cap \{N t < f\}) < \varepsilon \mu(B(0, R))` and the level sets spread at every
+height ({forward}`TauCeti.setLIntegral_rpow_le_of_forall_measure_inter_ball_lt`).
 
-In the applications `f` and `g` are the maximal functions of `|∇u|²` and of a multiple of the
-square of the datum, and the spreading of the level sets is the comparison of `u` with the solution
-of a nearby constant-coefficient problem on each ball. The covering lemma turns the spreading into
-the decay `μ(S ∩ {N^{k+1} < f}) ≤ q (μ(S ∩ {Nᵏ < f}) + μ(S ∩ {Nᵏ < g}))` with `q = 4ⁿ ε c⁻¹`, and
-summing the level sets against the weights `N^{kp}` gives the bound, because `q Nᵖ < 1`. The two
-sums are compared with the integrals by the dyadic layer-cake bounds
-`∫_S fᵖ ≤ μ S + Nᵖ ∑ₖ N^{kp} μ(S ∩ {Nᵏ < f})`
-(`TauCeti.setLIntegral_rpow_le_add_mul_tsum`) and
-`∑ₖ N^{kp} μ(S ∩ {Nᵏ < g}) ≤ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ`
-(`TauCeti.tsum_mul_measure_inter_le_setLIntegral_rpow`), which hold for every measure.
+In the applications $`f` and $`g` are the maximal functions of $`|\nabla u|^2` and of a multiple of
+the square of the datum, and the spreading of the level sets is the comparison of $`u` with the
+solution of a nearby constant-coefficient problem on each ball. The covering lemma turns the
+spreading into the decay
+$`\mu(S \cap \{N^{k+1} < f\}) \le q (\mu(S \cap \{N^k < f\}) + \mu(S \cap \{N^k < g\}))` with
+$`q = 4^n \varepsilon c^{-1}`, and summing the level sets against the weights $`N^{kp}` gives the
+bound, because $`q N^p < 1`. The two sums are compared with the integrals by the dyadic layer-cake
+bounds $`\int_S f^p \le \mu S + N^p \sum_k N^{kp} \mu(S \cap \{N^k < f\})`
+({name}`TauCeti.setLIntegral_rpow_le_add_mul_tsum`) and
+$`\sum_k N^{kp} \mu(S \cap \{N^k < g\}) \le (1 - N^{-p})^{-1} \int_S g^p`
+({name}`TauCeti.tsum_mul_measure_inter_le_setLIntegral_rpow`), which hold for every measure.
 
 ## The argument
 
-At a point `x ∈ C` where `C` has Lebesgue density one, the fraction of `B(x, R 4⁻ᵏ)` filled by `C`
-is below `ε` at `k = 0`, by the smallness of `C`, and above `ε` for large `k`. At the first `k`
-where it reaches `ε`, the ball `B(x, r)`, `r = R 4⁻ᵏ`, is filled to a fraction at least `ε`, so
-`B(x, r) ∩ S ⊆ D`, while the fourfold ball `B(x, 4r)` is filled to a fraction less than `ε`. So
+At a point $`x \in C` where $`C` has Lebesgue density one, the fraction of $`B(x, R 4^{-k})` filled
+by $`C` is below $`\varepsilon` at $`k = 0`, by the smallness of $`C`, and above $`\varepsilon` for
+large $`k`. At the first $`k` where it reaches $`\varepsilon`, the ball $`B(x, r)`, $`r = R 4^{-k}`,
+is filled to a fraction at least $`\varepsilon`, so $`B(x, r) \cap S \subseteq D`, while the
+fourfold ball $`B(x, 4r)` is filled to a fraction less than $`\varepsilon`. So
 
-`c μ(C ∩ B(x, 4r)) ≤ c ε 4ⁿ μ(B(x, r)) ≤ 4ⁿ ε μ(B(x, r) ∩ S) ≤ 4ⁿ ε μ(D ∩ B(x, r))`,
+$`c \mu(C \cap B(x, 4r)) \le c \varepsilon 4^n \mu(B(x, r)) \le 4^n \varepsilon \mu(B(x, r) \cap S) \le 4^n \varepsilon \mu(D \cap B(x, r))`,
 
-and the Vitali covering estimate `TauCeti.mul_measure_le_lintegral_of_forall_exists_ball`, applied
-to the measure `μ` restricted to `C`, sums these bounds over a disjoint subfamily of the balls.
+and the Vitali covering estimate {name}`TauCeti.mul_measure_le_lintegral_of_forall_exists_ball`,
+applied to the measure $`\mu` restricted to $`C`, sums these bounds over a disjoint subfamily of the
+balls.
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310, Lemma 3.4 (the covering lemma) and the proof of
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310, Lemma 3.4 (the covering lemma) and the proof of
   Theorem 1.5.
-* L. A. Caffarelli, I. Peral, *On `W^{1,p}` estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* L. A. Caffarelli, X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium Publications
-  **43**, 1995, Lemma 7.3 (the dyadic layer-cake bounds).
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* L. A. Caffarelli, X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium Publications
+  *43*, 1995, Lemma 7.3 (the dyadic layer-cake bounds).
 -/
 
 public section
@@ -95,9 +104,10 @@ section Covering
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- At a point of density one of `C`, if the fraction of `B(x, R)` filled by `C` is below `ε < 1`,
-then among the radii `R 4⁻ᵏ` there is one, `r`, at which `B(x, r)` is filled to a fraction at least
-`ε` while `B(x, 4r)` is filled to a fraction less than `ε`. -/
+/-- At a point of density one of {lean}`C`, if the fraction of $`B(x, R)` filled by {lean}`C` is
+below $`\varepsilon < 1`, then among the radii $`R 4^{-k}` there is one, $`r`, at which $`B(x, r)`
+is filled to a fraction at least {lean}`ε` while $`B(x, 4r)` is filled to a fraction less than
+{lean}`ε`. -/
 private theorem exists_radius_of_tendsto {C : Set E} {x : E} {R : ℝ} {ε : ℝ≥0∞} (hR : 0 < R)
     (hε : ε < 1)
     (hx : Tendsto (fun r => μ (C ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 1))
@@ -137,17 +147,17 @@ private theorem exists_radius_of_tendsto {C : Set E} {x : E} {R : ℝ} {ε : ℝ
   rw [h4]
   exact not_le.1 (Nat.find_min hex (show j < Nat.find hex by omega))
 
-/-- **The covering lemma of Byun and Wang.** Let `μ` be an additive Haar measure on a
-finite-dimensional real normed space `E` of dimension `n`, let `0 ≤ ε < 1`, and let
-`C, D, S ⊆ E` and `R`. Suppose that
+/-- *The covering lemma of Byun and Wang.* Let {lean}`μ` be an additive Haar measure on a
+finite-dimensional real normed space {lean}`E` of dimension $`n`, let $`0 \le \varepsilon < 1`, and
+let $`C, D, S \subseteq E` and {lean}`R`. Suppose that
 
-* `C` is small: `μ C < ε μ(B(0, R))`;
-* `S` has density at least `c` at the points of `C` below the scale `R`: for `x ∈ C` and
-  `0 < r ≤ R`, `c μ(B(x, r)) ≤ μ(B(x, r) ∩ S)`;
-* a ball about a point of `C` of radius at most `R` which `C` fills to a fraction at least `ε` has
-  its part in `S` inside `D`.
+* {lean}`C` is small: $`\mu C < \varepsilon \mu(B(0, R))`;
+* {lean}`S` has density at least {lean}`c` at the points of {lean}`C` below the scale {lean}`R`: for
+  $`x \in C` and $`0 < r \le R`, $`c \mu(B(x, r)) \le \mu(B(x, r) \cap S)`;
+* a ball about a point of {lean}`C` of radius at most {lean}`R` which {lean}`C` fills to a fraction
+  at least {lean}`ε` has its part in {lean}`S` inside {lean}`D`.
 
-Then `c μ C ≤ 4ⁿ ε μ D`. -/
+Then $`c \mu C \le 4^n \varepsilon \mu D`. -/
 theorem mul_measure_le_mul_measure_of_forall_ball {C D S : Set E} {R : ℝ} {c ε : ℝ≥0∞}
     (hε : ε < 1) (hC : μ C < ε * μ (ball 0 R))
     (hS : ∀ x ∈ C, ∀ r ∈ Ioc 0 R, c * μ (ball x r) ≤ μ (ball x r ∩ S))
@@ -194,7 +204,8 @@ theorem mul_measure_le_mul_measure_of_forall_ball {C D S : Set E} {R : ℝ} {c �
           ⟨subset_toMeasurable μ D (hD x hxC r hr hfill hy), hy.1⟩)
     _ = ∫⁻ y in ball x r, g y ∂μ := (hgs _).symm
 
-/-- The covering lemma in the form `μ C ≤ 4ⁿ ε c⁻¹ μ D`, for a finite density constant `c ≠ 0`. -/
+/-- The covering lemma in the form $`\mu C \le 4^n \varepsilon c^{-1} \mu D`, for a finite density
+constant $`c \ne 0`. -/
 private theorem measure_le_div_mul_measure_of_forall_ball {C D S : Set E} {R : ℝ} {c ε : ℝ≥0∞}
     (hc : c ≠ 0) (hct : c ≠ ⊤) (hε : ε < 1) (hC : μ C < ε * μ (ball 0 R))
     (hS : ∀ x ∈ C, ∀ r ∈ Ioc 0 R, c * μ (ball x r) ≤ μ (ball x r ∩ S))
@@ -208,15 +219,16 @@ private theorem measure_le_div_mul_measure_of_forall_ball {C D S : Set E} {R : �
 
 end Covering
 
-/-! ### The `Lᵖ` bound -/
+/-! ### The $`L^p` bound -/
 
 section Decay
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The covering lemma at the height `N^{k+1}`: the decay
-`μ(S ∩ {N^{k+1} < f}) ≤ 4ⁿ ε c⁻¹ (μ(S ∩ {Nᵏ < f}) + μ(S ∩ {Nᵏ < g}))`. -/
+/-- The covering lemma at the height $`N^{k+1}`: the decay
+$`\mu(S \cap \{N^{k+1} < f\}) \le 4^n \varepsilon c^{-1} (\mu(S \cap \{N^k < f\}) + \mu(S \cap \{N^k < g\}))`.
+-/
 private theorem measure_inter_setOf_pow_succ_lt_le {S : Set E} {R : ℝ} {c ε N : ℝ≥0∞}
     {f g : E → ℝ≥0∞} (hN : 1 ≤ N) (hc : c ≠ 0) (hct : c ≠ ⊤) (hε : ε < 1)
     (hS : ∀ x ∈ S, ∀ r ∈ Ioc 0 R, c * μ (ball x r) ≤ μ (ball x r ∩ S))
@@ -235,19 +247,22 @@ private theorem measure_inter_setOf_pow_succ_lt_le {S : Set E} {R : ℝ} {c ε N
   rw [inter_union_distrib_left]
   exact measure_union_le _ _
 
-/-- **The `Lᵖ` bound from the spreading of level sets.** Let `μ` be an additive Haar measure on a
-finite-dimensional real normed space `E` of dimension `n`, let `S ⊆ E`, `N > 1`, `p > 0`, and let
-`f, g : E → ℝ≥0∞` be almost everywhere measurable on `S`. Suppose that
+/-- *The $`L^p` bound from the spreading of level sets.* Let {lean}`μ` be an additive Haar measure
+on a finite-dimensional real normed space {lean}`E` of dimension $`n`, let $`S \subseteq E`,
+$`N > 1`, $`p > 0`, and let $`f, g : E \to \mathbb{R}\ge0\infty` be almost everywhere measurable on
+{lean}`S`. Suppose that
 
-* `S` has density at least `c` at its points below the scale `R`: `c μ(B(x, r)) ≤ μ(B(x, r) ∩ S)`
-  for `x ∈ S` and `0 < r ≤ R`;
-* `f` is large only on a small part of `S`: `μ(S ∩ {N < f}) < ε μ(B(0, R))`;
-* the level sets of `f` spread at every height: for each `k`, a ball `B(x, r)` with
-  `x ∈ S ∩ {N^{k+1} < f}` and `0 < r ≤ R`, which `S ∩ {N^{k+1} < f}` fills to a fraction at least
-  `ε`, has its part in `S` inside `{Nᵏ < f} ∪ {Nᵏ < g}`;
-* `θ = 4ⁿ ε c⁻¹ Nᵖ < 1`.
+* {lean}`S` has density at least {lean}`c` at its points below the scale {lean}`R`:
+  $`c \mu(B(x, r)) \le \mu(B(x, r) \cap S)` for $`x \in S` and $`0 < r \le R`;
+* {lean}`f` is large only on a small part of {lean}`S`:
+  $`\mu(S \cap \{N < f\}) < \varepsilon \mu(B(0, R))`;
+* the level sets of {lean}`f` spread at every height: for each $`k`, a ball $`B(x, r)` with
+  $`x \in S \cap \{N^{k+1} < f\}` and $`0 < r \le R`, which $`S \cap \{N^{k+1} < f\}` fills to a
+  fraction at least {lean}`ε`, has its part in {lean}`S` inside $`\{N^k < f\} \cup \{N^k < g\}`;
+* $`\theta = 4^n \varepsilon c^{-1} N^p < 1`.
 
-Then `∫_S fᵖ ≤ μ S + Nᵖ (1 - θ)⁻¹ (μ S + θ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ)`. -/
+Then $`\int_S f^p \le \mu S + N^p (1 - \theta)^{-1} (\mu S + \theta (1 - N^{-p})^{-1} \int_S g^p)`.
+-/
 theorem setLIntegral_rpow_le_of_forall_ball {S : Set E} {R : ℝ} {c ε N : ℝ≥0∞} {p : ℝ}
     {f g : E → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict S)) (hg : AEMeasurable g (μ.restrict S))
     (hp : 0 < p) (hN : 1 < N) (hθ : 4 ^ finrank ℝ E * ε / c * N ^ p < 1)
@@ -295,19 +310,22 @@ theorem setLIntegral_rpow_le_of_forall_ball {S : Set E} {R : ℝ} {c ε N : ℝ�
         · exact tsum_mul_measure_inter_le_setLIntegral_rpow hg hp hN
     _ = _ := by ring
 
-/-- **The `Lᵖ` bound at a height `t`, from the spreading of the level sets at every height.** Let
-`μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension `n`, let
-`S ⊆ E`, `N > 1`, `p > 0`, `0 < t < ∞`, and let `f, g : E → ℝ≥0∞` be almost everywhere measurable on
-`S`. Suppose that `S` has density at least `c` at its points below the scale `R`, that
-`μ(S ∩ {N t < f}) < ε μ(B(0, R))`, and that the level sets of `f` spread at every height `s`: if a
-point `y ∈ B(x, r) ∩ S`, with `x ∈ S` and `0 < r ≤ R`, has `f y ≤ s` and `g y ≤ s`, then
-`μ(S ∩ {N s < f} ∩ B(x, r)) < ε μ(B(x, r))`. If `θ = 4ⁿ ε c⁻¹ Nᵖ < 1`, then
+/-- *The $`L^p` bound at a height {lean}`t`, from the spreading of the level sets at every height.*
+Let {lean}`μ` be an additive Haar measure on a finite-dimensional real normed space {lean}`E` of
+dimension $`n`, let $`S \subseteq E`, $`N > 1`, $`p > 0`, $`0 < t < \infty`, and let
+$`f, g : E \to \mathbb{R}\ge0\infty` be almost everywhere measurable on {lean}`S`. Suppose that
+{lean}`S` has density at least {lean}`c` at its points below the scale {lean}`R`, that
+$`\mu(S \cap \{N t < f\}) < \varepsilon \mu(B(0, R))`, and that the level sets of {lean}`f` spread
+at every height $`s`: if a point $`y \in B(x, r) \cap S`, with $`x \in S` and $`0 < r \le R`, has
+$`f y \le s` and $`g y \le s`, then
+$`\mu(S \cap \{N s < f\} \cap B(x, r)) < \varepsilon \mu(B(x, r))`. If
+$`\theta = 4^n \varepsilon c^{-1} N^p < 1`, then
 
-`∫_S fᵖ ≤ tᵖ μ S + Nᵖ (1 - θ)⁻¹ (tᵖ μ S + θ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ)`.
+$`\int_S f^p \le t^p \mu S + N^p (1 - \theta)^{-1} (t^p \mu S + \theta (1 - N^{-p})^{-1} \int_S g^p)`.
 
-This is `TauCeti.setLIntegral_rpow_le_of_forall_ball` for `f / t` and `g / t`, in the form in which
-the spreading of level sets is proved for the maximal functions of solutions of elliptic
-equations: at an arbitrary height, with the height `t` of the smallness hypothesis a free
+This is {name}`TauCeti.setLIntegral_rpow_le_of_forall_ball` for $`f / t` and $`g / t`, in the form
+in which the spreading of level sets is proved for the maximal functions of solutions of elliptic
+equations: at an arbitrary height, with the height {lean}`t` of the smallness hypothesis a free
 normalization. -/
 theorem setLIntegral_rpow_le_of_forall_measure_inter_ball_lt {S : Set E} {R : ℝ}
     {c ε N t : ℝ≥0∞} {p : ℝ} {f g : E → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict S))

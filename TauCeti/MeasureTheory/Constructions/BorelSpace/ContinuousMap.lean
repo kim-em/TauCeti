@@ -12,12 +12,14 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Topology.Sequences
 
+set_option doc.verso true
+
 /-!
 # Measurable evaluations of continuous maps
 
 Evaluations on a dense subset generate the Borel sigma algebra of continuous maps
 when the domain is second-countable and locally compact and the codomain is second-countable
-and regular, the assumptions of Mathlib's `ContinuousMap.borel_eq_iSup_comap_eval`.
+and regular, the assumptions of Mathlib's {name}`ContinuousMap.borel_eq_iSup_comap_eval`.
 A random continuous map is a.e. measurable exactly when all its evaluations are a.e.
 measurable under the same topological assumptions. The evaluation criteria and measurable
 finite-dimensional restrictions are also available for based continuous maps.
@@ -152,8 +154,8 @@ end TauCeti.BasedMap
 
 namespace TauCeti
 
-/-- On the space `C([a, b], X)` of continuous maps, evaluating the map extended by endpoint
-values outside the order interval `[a, b]` at a fixed point is measurable. -/
+/-- On the space $`C([a, b], X)` of continuous maps, evaluating the map extended by endpoint
+values outside the order interval $`[a, b]` at a fixed point is measurable. -/
 theorem measurable_IccExtend_apply {α X : Type*} [LinearOrder α] [TopologicalSpace α]
     [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] {a b : α} (hab : a ≤ b) (t : α) :
     Measurable fun γ : C(Icc a b, X) ↦ IccExtend hab γ t := by

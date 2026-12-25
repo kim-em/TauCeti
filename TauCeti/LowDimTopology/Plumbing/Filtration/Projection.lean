@@ -8,54 +8,60 @@ module
 public import TauCeti.LowDimTopology.Plumbing.ChainComplex
 public import TauCeti.LowDimTopology.Plumbing.Cube.Level
 public import TauCeti.LowDimTopology.Plumbing.Filtration.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice complexes related by forgetting one coordinate
 
-Let `P` be a plumbing graph on `V` with a characteristic covector `k`, and `P'` a plumbing graph on
-`Option V` with a characteristic covector `k'`, as for the blow-up of `P` at a vertex or along an
-edge, the new vertex being `none`. Forgetting the coordinate at `none` projects the cubes of `P'`
-onto those of `P` (`TauCeti.PlumbingCube.dropNoneChain`), and for every choice of heights
-`ℓ : PlumbingCube V → ℤ` the section `TauCeti.PlumbingCube.levelSection ℓ` and the homotopy
-`TauCeti.PlumbingCube.levelHomotopy ℓ` of `TauCeti.LowDimTopology.Plumbing.Cube.Level` satisfy the
-cubical identities `π σ = id` and `∂ H + H ∂ = id + σ π`. This file turns these identities into a
-homotopy equivalence of `𝔽₂[U]`-lattice complexes, once the three maps respect the weights up to a
-common shift `κ`:
+Let $`P` be a plumbing graph on $`V` with a characteristic covector $`k`, and $`P'` a plumbing graph
+on {forward_lean}`Option V` with a characteristic covector $`k'`, as for the blow-up of $`P` at a
+vertex or along an edge, the new vertex being {name}`none`. Forgetting the coordinate at
+{name}`none` projects the cubes of $`P'` onto those of $`P`
+({name}`TauCeti.PlumbingCube.dropNoneChain`), and for every choice of heights
+{forward_lean (ns := TauCeti)}`(ℓ : PlumbingCube V → ℤ)` the section
+{name}`TauCeti.PlumbingCube.levelSection` and the homotopy
+{name}`TauCeti.PlumbingCube.levelHomotopy` of {module}`TauCeti.LowDimTopology.Plumbing.Cube.Level`
+at these heights satisfy the cubical identities $`\pi \sigma = id` and
+$`\partial H + H \partial = id + \sigma \pi`. This file turns these identities into a
+homotopy equivalence of $`\mathbb{F}_2[U]`-lattice complexes, once the three maps respect the
+weights up to a common shift $`\kappa`:
 
-* every lattice point of `P'` has weight at least that of the point of `P` below it minus `κ`,
-  so the projection raises weights by at most `κ`
-  (`TauCeti.PlumbingGraph.characteristicWeight_dropNone_le_add`,
-  `TauCeti.PlumbingGraph.dropNoneChain_single_mem_sublevelCubeChains`);
-* the section sends each cube `D` of `P` into the sublevel set of `P'` at level `w(D) - κ`;
-* the homotopy sends each cube `C` of `P'` into the sublevel set of `P'` at level `w(C)`.
+* every lattice point of $`P'` has weight at least that of the point of $`P` below it minus
+  $`\kappa`, so the projection raises weights by at most $`\kappa`
+  ({forward}`TauCeti.PlumbingGraph.characteristicWeight_dropNone_le_add`,
+  {forward}`TauCeti.PlumbingGraph.dropNoneChain_single_mem_sublevelCubeChains`);
+* the section sends each cube $`D` of $`P` into the sublevel set of $`P'` at level $`w(D) - \kappa`;
+* the homotopy sends each cube $`C` of $`P'` into the sublevel set of $`P'` at level $`w(C)`.
 
-Then the projection maps each sublevel set `S_n(P', k')` into `S_{n + κ}(P, k)`, the section maps
-`S_n(P, k)` back into `S_{n - κ}(P', k')`, and the homotopy stays inside each `S_n(P', k')`.
-Lifting them with `TauCeti.PlumbingGraph.liftCubicalMap`, the shifts `κ` and `-κ` cancel, which
-gives the homotopy equivalence `TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`. The weight bounds
-are where the two blow-ups differ: they are proved in
-`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance` and
-`TauCeti.LowDimTopology.Plumbing.EdgeBlowUp.Invariance`.
+Then the projection maps each sublevel set $`S_n(P', k')` into $`S_{n + \kappa}(P, k)`, the section
+maps $`S_n(P, k)` back into $`S_{n - \kappa}(P', k')`, and the homotopy stays inside each
+$`S_n(P', k')`. Lifting them with {name}`TauCeti.PlumbingGraph.liftCubicalMap`, the shifts $`\kappa`
+and $`-\kappa` cancel, which gives the homotopy equivalence
+{forward}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`. The weight bounds are where the two blow-ups
+differ: they are proved in {module -checked}`TauCeti.LowDimTopology.Plumbing.BlowUp.Invariance` and
+{module -checked}`TauCeti.LowDimTopology.Plumbing.EdgeBlowUp.Invariance`.
 
 ## Main definitions
 
-* `TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`: the homotopy equivalence of lattice complexes
-  given by the projection forgetting the coordinate `none`, with homotopy inverse the section
-  through the heights `ℓ`.
+* {forward}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv`: the homotopy equivalence of lattice
+  complexes given by the projection forgetting the coordinate {name}`none`, with homotopy inverse
+  the section through the heights $`\mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.PlumbingGraph.characteristicWeight_dropNone_le_add`: a pointwise weight bound gives the
-  bound on cubes.
-* `TauCeti.PlumbingGraph.dropNoneHomotopyEquiv_inv_hom_id`: the section followed by the projection
-  is the identity on the nose.
+* {forward}`TauCeti.PlumbingGraph.characteristicWeight_dropNone_le_add`: a pointwise weight bound
+  gives the bound on cubes.
+* {forward}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv_inv_hom_id`: the section followed by the
+  projection is the identity on the nose.
 
 ## References
 
-* A. Némethi, *Lattice cohomology of normal surface singularities*,
+* A. Némethi, _Lattice cohomology of normal surface singularities_,
   [arXiv:0709.0841](https://arxiv.org/abs/0709.0841), Proposition 3.4.2 (homotopy equivalences of
   sublevel sets compatible with the inclusions, by projection in the direction of the exceptional
-  class) and Remark 3.4.3(a) (the homological form over `𝔽₂[U]`).
+  class) and Remark 3.4.3(a) (the homological form over $`\mathbb{F}_2[U]`).
 -/
 
 public section
@@ -74,8 +80,8 @@ variable {V : Type u} [DecidableEq V] [Fintype V] (P : PlumbingGraph V)
 
 /-! ### The projection -/
 
-/-- **Forgetting the coordinate `none` raises weights by at most `κ`**, if it does so at every
-lattice point. This includes cubes containing the direction `none`. -/
+/-- *Forgetting the coordinate {name}`none` raises weights by at most {lean}`κ`*, if it does so at
+every lattice point. This includes cubes containing the direction {name}`none`. -/
 theorem characteristicWeight_dropNone_le_add
     (hw : ∀ y : Option V → ℤ,
       P.characteristicWeight k (fun w => y (some w)) ≤ P'.characteristicWeight k' y + κ)
@@ -93,8 +99,9 @@ theorem characteristicWeight_dropNone_le_add
     P'.characteristicWeight_le_characteristicCubeWeight _
       (by simpa only [PlumbingCube.vertices_def] using hy)
 
-/-- **The projection raises weights by at most `κ`**, if it does so at every lattice point: it
-sends a cube `C` of `P'` into the sublevel set of `P` at level `w(C) + κ`. -/
+/-- *The projection raises weights by at most {lean}`κ`*, if it does so at every lattice point: it
+sends a cube {lean}`C` of {lean}`P'` into the sublevel set of {lean}`P` at level $`w(C) + \kappa`.
+-/
 theorem dropNoneChain_single_mem_sublevelCubeChains
     (hw : ∀ y : Option V → ℤ,
       P.characteristicWeight k (fun w => y (some w)) ≤ P'.characteristicWeight k' y + κ)
@@ -157,13 +164,13 @@ private theorem eq_liftCubicalMap_levelHomotopy_add (x : PlumbingChain (Option V
   rw [add_comm (P'.liftCubicalMap k' P' k' 0 (levelHomotopy ℓ) _), hx, add_assoc,
     ZModModule.add_self, add_zero]
 
-/-- **Forgetting the coordinate `none` is a homotopy equivalence of lattice complexes**, if the
-projection raises weights by at most `κ` at every lattice point, the section through the heights
-`ℓ` lowers the weights of cubes by `κ`, and the homotopy through the heights `ℓ` does not raise
-them. The equivalence is the lift of the cubical projection
-`TauCeti.PlumbingCube.dropNoneChain` with weight shift `κ`, and its homotopy inverse is the lift of
-the cubical section `TauCeti.PlumbingCube.levelSection ℓ` with weight shift `-κ`; the section
-followed by the projection is the identity on the nose. -/
+/-- *Forgetting the coordinate {name}`none` is a homotopy equivalence of lattice complexes*, if the
+projection raises weights by at most {lean}`κ` at every lattice point, the section through the
+heights {lean}`ℓ` lowers the weights of cubes by {lean}`κ`, and the homotopy through the heights
+{lean}`ℓ` does not raise them. The equivalence is the lift of the cubical projection
+{name}`TauCeti.PlumbingCube.dropNoneChain` with weight shift {lean}`κ`, and its homotopy inverse is
+the lift of the cubical section {lean}`TauCeti.PlumbingCube.levelSection ℓ` with weight shift
+$`-\kappa`; the section followed by the projection is the identity on the nose. -/
 noncomputable def dropNoneHomotopyEquiv :
     HomotopyEquiv (P'.latticeChainComplex k') (P.latticeChainComplex k) where
   hom := latticeChainMap (P'.liftCubicalMap k' P k κ (dropNoneChain V))
@@ -186,9 +193,9 @@ noncomputable def dropNoneHomotopyEquiv :
     simp only [P.liftCubicalMap_dropNoneChain_comp_liftCubicalMap_levelSection k hw hσ]
     exact latticeChainMap_id)
 
-/-- The homotopy equivalence `TauCeti.PlumbingGraph.dropNoneHomotopyEquiv` is, in each cubical
-degree, the lift of the cubical projection `TauCeti.PlumbingCube.dropNoneChain` with weight shift
-`κ`. -/
+/-- The homotopy equivalence {name}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv` is, in each cubical
+degree, the lift of the cubical projection {name}`TauCeti.PlumbingCube.dropNoneChain` with weight
+shift {lean}`κ`. -/
 theorem coe_dropNoneHomotopyEquiv_hom_f_apply (q : ℕ) (c : (P'.latticeChainComplex k').X q) :
     (eqToHom (P.latticeChainComplex_X k q) ((P.dropNoneHomotopyEquiv k hw hσ hH).hom.f q c) :
         PlumbingChain V) =
@@ -196,9 +203,9 @@ theorem coe_dropNoneHomotopyEquiv_hom_f_apply (q : ℕ) (c : (P'.latticeChainCom
         (eqToHom (P'.latticeChainComplex_X k' q) c : PlumbingChain (Option V)) :=
   coe_latticeChainMap_f_apply _ _ _ q c
 
-/-- The homotopy inverse of `TauCeti.PlumbingGraph.dropNoneHomotopyEquiv` is, in each cubical
-degree, the lift of the cubical section `TauCeti.PlumbingCube.levelSection ℓ` with weight shift
-`-κ`. -/
+/-- The homotopy inverse of {name}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv` is, in each cubical
+degree, the lift of the cubical section {lean}`TauCeti.PlumbingCube.levelSection ℓ` with weight
+shift $`-\kappa`. -/
 theorem coe_dropNoneHomotopyEquiv_inv_f_apply (q : ℕ) (c : (P.latticeChainComplex k).X q) :
     (eqToHom (P'.latticeChainComplex_X k' q) ((P.dropNoneHomotopyEquiv k hw hσ hH).inv.f q c) :
         PlumbingChain (Option V)) =
@@ -206,8 +213,9 @@ theorem coe_dropNoneHomotopyEquiv_inv_f_apply (q : ℕ) (c : (P.latticeChainComp
         (eqToHom (P.latticeChainComplex_X k q) c : PlumbingChain V) :=
   coe_latticeChainMap_f_apply _ _ _ q c
 
-/-- The homotopy inverse of `TauCeti.PlumbingGraph.dropNoneHomotopyEquiv` is a right inverse on
-the nose: the section followed by the projection is the identity of the lattice complex of `P`. -/
+/-- The homotopy inverse of {name}`TauCeti.PlumbingGraph.dropNoneHomotopyEquiv` is a right inverse
+on the nose: the section followed by the projection is the identity of the lattice complex of
+{lean}`P`. -/
 @[simp]
 theorem dropNoneHomotopyEquiv_inv_hom_id :
     (P.dropNoneHomotopyEquiv k hw hσ hH).inv ≫ (P.dropNoneHomotopyEquiv k hw hσ hH).hom =
