@@ -10,43 +10,59 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertibility and lattice transport for unit-diagonal period matrices
 
-For a commutative semiring `R`, an `R`-algebra `K` (such as `B_dR⁺ ⊆ B_dR`), an invertible matrix
-`W : (Matrix ι ι R)ˣ`, and a family of units `d : ι → Kˣ`, the product
-`H = W.map (algebraMap R K) * diag (d i)` is a unit in `Matrix ι ι K`
-(`Matrix.mapMulDiagonalUnit`). Left multiplication by its inverse defines a canonical
-`K`-linear automorphism `Matrix.mapMulDiagonalEquiv W d : (ι → K) ≃ₗ[K] (ι → K)` that maps `R^ι`
-onto `∏ i, (d i)⁻¹ · R` (`Matrix.exists_mapMulDiagonalEquiv_comp_iff`) and intertwines any twisted
-coordinate action preserving `H` with the corresponding entrywise action
-(`Matrix.mapMulDiagonalEquiv_mulVec_comp`).
+For a commutative semiring $`R`, an $`R`-algebra $`K` (such as $`B_{dR}^+ \subseteq B_{dR}`), an
+invertible matrix $`W : \operatorname{Matrix}(\iota, \iota, R)^\times`, and a family of units
+$`d : \iota \to K^x`, the product
+$`H = \operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))` is a
+unit in {forward_lean}`Matrix ι ι K` ({forward}`Matrix.mapMulDiagonalUnit`). Left multiplication by
+its inverse defines a canonical $`K`-linear automorphism {forward}`Matrix.mapMulDiagonalEquiv` $`W`,
+$`d` of $`\iota \to K` that maps $`R^{\iota}` onto
+$`\prod_i d(i)^{-1} \cdot R` ({forward}`Matrix.exists_mapMulDiagonalEquiv_comp_iff`) and intertwines
+any twisted coordinate action preserving $`H` with the corresponding entrywise action
+({forward}`Matrix.mapMulDiagonalEquiv_mulVec_comp`).
 
 ## Main definitions and results
 
-* `Matrix.mapMulDiagonalUnit`: the product `W.map (algebraMap R K) * diag (d i)` as a unit of
-  `Matrix ι ι K`, with `Matrix.mapMulDiagonalUnit_val` and `Matrix.mapMulDiagonalUnit_inv_val`.
-* `Matrix.mapMulDiagonalEquiv`: the `K`-linear automorphism of `ι → K` given by left multiplication
-  by `(mapMulDiagonalUnit W d)⁻¹`, with `Matrix.mapMulDiagonalEquiv_apply` and
-  `Matrix.mapMulDiagonalEquiv_symm_apply`.
-* `Matrix.mul_diagonal_mulVec_mul_inv`: left multiplication by
-  `W.map (algebraMap R K) * diag (d i)` sends `i ↦ algebraMap R K (f i) * (d i)⁻¹` to
-  `algebraMap R K ∘ (W *ᵥ f)`.
-* `Matrix.exists_comp_eq_mul_diagonal_mulVec_iff`: a vector `b : ι → K` has `H *ᵥ b` in the image
-  of `ι → R` if and only if each coordinate `b i` lies in `(d i)⁻¹ · R`.
-* `Matrix.mapMulDiagonalEquiv_mulVec_comp`: if `M * H.map φ = H`, then `mapMulDiagonalEquiv W d`
-  intertwines `y ↦ M *ᵥ (φ ∘ y)` with `y ↦ φ ∘ y`.
-* `Matrix.exists_mapMulDiagonalEquiv_comp_iff`: `mapMulDiagonalEquiv W d` maps the image of `ι → R`
-  onto `∏ i, (d i)⁻¹ · R`.
+* {forward}`Matrix.mapMulDiagonalUnit`: the product
+  $`\operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))` as a
+  unit of {forward_lean}`Matrix ι ι K`, with {forward}`Matrix.mapMulDiagonalUnit_val` and
+  {forward}`Matrix.mapMulDiagonalUnit_inv_val`.
+* {forward}`Matrix.mapMulDiagonalEquiv`: the $`K`-linear automorphism of $`\iota \to K` given by
+  left multiplication by the inverse of {forward}`Matrix.mapMulDiagonalUnit` $`W`, $`d`, with
+  {forward}`Matrix.mapMulDiagonalEquiv_apply` and {forward}`Matrix.mapMulDiagonalEquiv_symm_apply`.
+* {forward}`Matrix.mul_diagonal_mulVec_mul_inv`: left multiplication by
+  $`\operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))` sends
+  $`i \mapsto \operatorname{algebraMap}(R, K)(f(i)) \cdot d(i)^{-1}` to
+  $`\operatorname{algebraMap}(R, K) \circ (W \cdot f)`.
+* {forward}`Matrix.exists_comp_eq_mul_diagonal_mulVec_iff`: a vector $`b : \iota \to K` has
+  $`H \cdot b` in the image of $`\iota \to R` if and only if each coordinate $`b(i)` lies in
+  $`(d i)^{-1} \cdot R`.
+* {forward}`Matrix.mapMulDiagonalEquiv_mulVec_comp`: if
+  $`M \cdot \operatorname{map}(H, \varphi) = H`, then {forward}`Matrix.mapMulDiagonalEquiv` $`W`,
+  $`d` intertwines $`y \mapsto M \cdot (\varphi \circ y)` with $`y \mapsto \varphi \circ y`.
+* {forward}`Matrix.exists_mapMulDiagonalEquiv_comp_iff`: {forward}`Matrix.mapMulDiagonalEquiv` $`W`,
+  $`d` maps the image of $`\iota \to R` onto $`\prod_i d(i)^{-1} \cdot R`.
 
 ## Provenance
 
-Adapted and generalized from `New.Period.hodgeMatrix_mulVec_mul_zpow_inv`,
-`New.Period.exists_comp_eq_hodgeMatrix_mulVec_iff`, and the algebraic basis-change steps of
-`New.Period.IsPotentiallyCrystalline.exists_hodge_basis` in `src/Lib/PadicHodge/BlochKato.lean` of
-grh-lean (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on multiplying the Hodge matrix by inverse powers,
+the source's characterization of vectors with integral image under the Hodge matrix, and the
+algebraic basis-change steps of
+[New.Period.IsPotentiallyCrystalline.exists_hodge_basis][BlochKato-168] in
+[src/Lib/PadicHodge/BlochKato.lean][BlochKato] of grh-lean (https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
+[BlochKato-168]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean#L168
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,7 +72,9 @@ namespace Matrix
 variable {ι R K : Type*} [Fintype ι] [DecidableEq ι]
   [CommSemiring R] [CommSemiring K] [Algebra R K]
 
-/-- The matrix `W.map (algebraMap R K) * diag (d i)` as a unit of `Matrix ι ι K`. -/
+/-- The matrix
+$`\operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))` as a unit
+of {lean}`Matrix ι ι K`. -/
 def mapMulDiagonalUnit (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ) : (Matrix ι ι K)ˣ :=
   Units.map (algebraMap R K).mapMatrix.toMonoidHom W * Matrix.GeneralLinearGroup.diagonal d
 
@@ -73,8 +91,8 @@ theorem mapMulDiagonalUnit_inv_val (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ) :
   rw [mapMulDiagonalUnit, _root_.mul_inv_rev]
   simp [← map_inv, RingHom.mapMatrix_apply]
 
-/-- The `K`-linear automorphism of `ι → K` given by left multiplication by the inverse of
-`W.map (algebraMap R K) * diag (d i)`. -/
+/-- The {lean}`K`-linear automorphism of $`\iota \to K` given by left multiplication by the inverse
+of $`\operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))`. -/
 def mapMulDiagonalEquiv (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ) : (ι → K) ≃ₗ[K] (ι → K) :=
   LinearMap.GeneralLinearGroup.generalLinearEquiv K (ι → K)
     (Units.map Matrix.mulVecModuleEnd (mapMulDiagonalUnit W d)⁻¹)
@@ -93,8 +111,10 @@ theorem mapMulDiagonalEquiv_symm_apply (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ)
   simp only [LinearEquiv.apply_symm_apply, mapMulDiagonalEquiv_apply, Matrix.mulVec_mulVec,
     ← mapMulDiagonalUnit_val, Units.inv_mul, Matrix.one_mulVec]
 
-/-- Left multiplication by `W.map (algebraMap R K) * diag (d i)` sends the vector with coordinates
-`algebraMap R K (f i) * (d i)⁻¹` to `algebraMap R K ∘ (W *ᵥ f)`. -/
+/-- Left multiplication by
+$`\operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))` sends the
+vector with coordinates $`\operatorname{algebraMap}(R, K)(f(i)) \cdot d(i)^{-1}` to
+{lean}`algebraMap R K ∘ (W *ᵥ f)`. -/
 theorem mul_diagonal_mulVec_mul_inv (W : Matrix ι ι R) (d : ι → Kˣ) (f : ι → R) :
     (W.map (algebraMap R K) * Matrix.diagonal fun i ↦ (d i : K)) *ᵥ
         (fun i ↦ algebraMap R K (f i) * (↑(d i)⁻¹ : K)) =
@@ -106,9 +126,10 @@ theorem mul_diagonal_mulVec_mul_inv (W : Matrix ι ι R) (d : ι → Kˣ) (f : �
   rw [← Matrix.mulVec_mulVec, hdiag]
   exact (funext ((algebraMap R K).map_mulVec W f)).symm
 
-/-- For an invertible matrix `W : (Matrix ι ι R)ˣ`, a vector `b : ι → K` has
-`(W.map (algebraMap R K) * diag (d i)) *ᵥ b` in the image of `ι → R` if and only if each coordinate
-`b i` lies in `(d i)⁻¹ · R`. -/
+/-- For an invertible matrix {lean}`W : (Matrix ι ι R)ˣ`, a vector $`b : \iota \to K` has
+$`(\operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))) \cdot b`
+in the image of $`\iota \to R` if and only if each coordinate $`b(i)` lies in $`(d i)^{-1} \cdot R`.
+-/
 theorem exists_comp_eq_mul_diagonal_mulVec_iff (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ) (b : ι → K) :
     (∃ x : ι → R, algebraMap R K ∘ x =
         (W.val.map (algebraMap R K) * Matrix.diagonal fun i ↦ (d i : K)) *ᵥ b) ↔
@@ -129,8 +150,10 @@ theorem exists_comp_eq_mul_diagonal_mulVec_iff (W : (Matrix ι ι R)ˣ) (d : ι 
       rw [← mul_diagonal_mulVec_mul_inv W.val d f]
       exact congrArg _ (funext fun i ↦ (hf i).symm)⟩
 
-/-- If `M * H.map φ = H` for `H = W.map (algebraMap R K) * diag (d i)`, then
-`mapMulDiagonalEquiv W d` intertwines `y ↦ M *ᵥ (φ ∘ y)` with `y ↦ φ ∘ y`. -/
+/-- If $`M \cdot \operatorname{map}(H, \varphi) = H` for
+$`H = \operatorname{map}(W, \operatorname{algebraMap}(R, K)) \cdot \operatorname{diag}(d(i))`, then
+{lean}`mapMulDiagonalEquiv W d` intertwines $`y \mapsto M \cdot (\varphi \circ y)` with
+$`y \mapsto \varphi \circ y`. -/
 theorem mapMulDiagonalEquiv_mulVec_comp (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ)
     {M : Matrix ι ι K} {φ : K →+* K}
     (hinv : M * (W.val.map (algebraMap R K) * Matrix.diagonal fun i ↦ (d i : K)).map φ =
@@ -141,7 +164,8 @@ theorem mapMulDiagonalEquiv_mulVec_comp (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ
     inv_mulVec_mulVec_comp (mapMulDiagonalUnit W d)
       (by simpa only [mapMulDiagonalUnit_val] using hinv) y
 
-/-- `mapMulDiagonalEquiv W d` maps the image of `ι → R` onto `∏ i, (d i)⁻¹ · R`. -/
+/-- {lean}`mapMulDiagonalEquiv W d` maps the image of $`\iota \to R` onto
+$`\prod_i d(i)^{-1} \cdot R`. -/
 theorem exists_mapMulDiagonalEquiv_comp_iff (W : (Matrix ι ι R)ˣ) (d : ι → Kˣ) (b : ι → K) :
     (∃ x : ι → R, mapMulDiagonalEquiv W d (algebraMap R K ∘ x) = b) ↔
       ∀ i : ι, ∃ r : R, b i = algebraMap R K r * (↑(d i)⁻¹ : K) := by

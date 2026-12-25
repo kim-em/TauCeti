@@ -8,20 +8,23 @@ module
 public import Mathlib.Data.Finsupp.Weight
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 public import TauCeti.LinearAlgebra.Matrix.FinsuppBilinForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric form on the root lattice of a symmetrizable datum
 
-The symmetrized Cartan matrix with entries `dᵢ aᵢⱼ` gives the integral form that determines the
+The symmetrized Cartan matrix with entries $`d_i a_{ij}` gives the integral form that determines the
 braiding between homogeneous degrees in Lusztig's half algebra. Its square norms are even,
 and its evaluation on nonnegative degrees is a weighted sum of simple-coroot pairings.
 
-`TauCeti.SymmetrizableDatum.corootPairing` evaluates a simple coroot on `Λ - β`, for a dominant
-weight `Λ` and a positive root-lattice element `β`.
+{forward}`TauCeti.SymmetrizableDatum.corootPairing` evaluates a simple coroot on $`\Lambda - \beta`,
+for a dominant weight $`\Lambda` and a positive root-lattice element $`\beta`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.1.
 -/
 
@@ -73,22 +76,24 @@ theorem finsuppBilinForm_symmetrizedMatrix_mapRange_natCast (μ ν : I →₀ �
       simp [Finsupp.weight_single]
       ring
 
-/-- The value `⟨hᵢ, Λ - β⟩ = Λᵢ - ∑ⱼ aᵢⱼ βⱼ` of the coroot `hᵢ` on the weight `Λ - β`, for a
-dominant weight `Λ : I → ℕ` and `β` in the positive root lattice. -/
+/-- The value $`\langle h_i, \Lambda - \beta \rangle = \Lambda_i - \sum_j a_{ij} \beta_j` of the
+coroot $`h_i` on the weight $`\Lambda - \beta`, for a dominant weight $`\Lambda : I \to \mathbb{N}`
+and {lean}`β` in the positive root lattice. -/
 def corootPairing (Λ : I → ℕ) (β : I →₀ ℕ) (i : I) : ℤ :=
   Λ i - β.sum fun j b ↦ A.cartan i j * b
 
-/-- Unfold `⟨hᵢ, Λ - β⟩`. -/
+/-- Unfold $`\langle h_i, \Lambda - \beta\rangle`. -/
 theorem corootPairing_def (Λ : I → ℕ) (β : I →₀ ℕ) (i : I) :
     A.corootPairing Λ β i = Λ i - β.sum fun j b ↦ A.cartan i j * b :=
   (rfl)
 
-/-- On the highest weight, `⟨hᵢ, Λ⟩ = Λᵢ`. -/
+/-- On the highest weight, $`\langle h_i, \Lambda\rangle = \Lambda_i`. -/
 @[simp]
 theorem corootPairing_zero (Λ : I → ℕ) (i : I) : A.corootPairing Λ 0 i = Λ i := by
   simp [corootPairing_def]
 
-/-- Removing `β'` from the weight lowers `⟨hᵢ, Λ - β⟩` by `⟨hᵢ, β'⟩`. -/
+/-- Removing {lean}`β'` from the weight lowers $`\langle h_i, \Lambda - \beta\rangle` by
+$`\langle h_i, \beta'\rangle`. -/
 theorem corootPairing_add (Λ : I → ℕ) (β β' : I →₀ ℕ) (i : I) :
     A.corootPairing Λ (β + β') i =
       A.corootPairing Λ β i - β'.sum fun j b ↦ A.cartan i j * b := by
@@ -96,14 +101,16 @@ theorem corootPairing_add (Λ : I → ℕ) (β β' : I →₀ ℕ) (i : I) :
     Finsupp.sum_add_index' (fun _ ↦ by simp) fun _ _ _ ↦ by push_cast; ring]
   ring
 
-/-- Adding `m` copies of the simple root indexed by `j` lowers `⟨hᵢ, Λ - β⟩` by `aᵢⱼ m`. -/
+/-- Adding {lean}`m` copies of the simple root indexed by {lean}`j` lowers
+$`\langle h_i, \Lambda - \beta\rangle` by $`a_{ij} m`. -/
 @[simp]
 theorem corootPairing_add_single (Λ : I → ℕ) (β : I →₀ ℕ) (i j : I) (m : ℕ) :
     A.corootPairing Λ (β + Finsupp.single j m) i = A.corootPairing Λ β i - A.cartan i j * m := by
   simp [corootPairing_add]
 
-/-- The shifts `dᵢ(m(1 - ⟨hᵢ, Λ - β⟩) + 2 binom(m, 2))` are additive along `β`: the shift for
-`β + mαᵢ` and `1`, plus the shift for `β` and `m`, is the shift for `β` and `m + 1`. -/
+/-- The shifts $`d_i(m(1 - \langle h_i, \Lambda - \beta \rangle) + 2 \binom{m}{2})` are additive
+along {lean}`β`: the shift for $`\beta + m\alpha_i` and $`1`, plus the shift for {lean}`β` and
+{lean}`m`, is the shift for {lean}`β` and $`m + 1`. -/
 theorem symmetrizer_mul_add_symmetrizer_mul (Λ : I → ℕ) (β : I →₀ ℕ) (i : I) (m : ℕ) :
     (A.symmetrizer i : ℤ) * (1 - A.corootPairing Λ (β + Finsupp.single i m) i) +
         (A.symmetrizer i : ℤ) * (m * (1 - A.corootPairing Λ β i) + 2 * m.choose 2) =

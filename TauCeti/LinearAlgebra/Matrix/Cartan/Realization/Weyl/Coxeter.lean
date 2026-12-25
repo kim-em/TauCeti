@@ -13,55 +13,65 @@ import TauCeti.GroupTheory.Coxeter.Dihedral
 import TauCeti.GroupTheory.Coxeter.Geometric.Basic
 import TauCeti.GroupTheory.Coxeter.Length
 import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.CoxeterSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of a Kac–Moody realization is a Coxeter group
 
-Let `A : Matrix I I ℤ` be a generalized Cartan matrix (`A i i = 2`, `A i j ≤ 0` for `i ≠ j`, and
-`A i j = 0 ↔ A j i = 0`) and let `R : CartanRealization (A.map Int.cast) H` be a realization of
-`A` over a field `K`. No symmetrizability, nonsingularity, finiteness of `I`, or finite
-dimensionality of `H` is assumed.
+Let $`A`, a {forward_lean (ns := TauCeti)}`Matrix I I ℤ` be a generalized Cartan matrix
+({forward_lean (ns := TauCeti)}`(A : Matrix I I ℤ) i i = 2`, $`A i j \le 0` for $`i \ne j`, and
+$`A i j = 0 \leftrightarrow A j i = 0`) and let $`R`, a
+{forward_lean (ns := TauCeti)}`CartanRealization ((A : Matrix I I ℤ).map (Int.cast : ℤ → K)) H` be a
+realization of $`A` over a field $`K`. No symmetrizability, nonsingularity, finiteness of $`I`, or
+finite dimensionality of $`H` is assumed.
 
 The simple reflections satisfy the Coxeter relations of
-`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` over any field
-(`TauCeti.CartanRealization.pow_simpleReflection_mul_simpleReflection_eq_one`), so the homomorphism
-`TauCeti.CartanRealization.coxeterHom` from the Coxeter group corestricts to a surjection onto the
-Weyl group. From the sign criterion
-`TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone`, this file proves Kac's
-**Lemma 3.11** and **Proposition 3.13** over any field of characteristic zero:
+{name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` $`A` over any field
+({name}`TauCeti.CartanRealization.pow_simpleReflection_mul_simpleReflection_eq_one`), so the
+homomorphism {name}`TauCeti.CartanRealization.coxeterHom` from the Coxeter group corestricts to a
+surjection onto the Weyl group. From the sign criterion
+{name}`TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone`, this file proves Kac's
+*Lemma 3.11* and *Proposition 3.13* over any field of characteristic zero:
 
-* `ℓ(w sᵢ) < ℓ(w)` if and only if `-w(αᵢ) ∈ Q₊`, and `ℓ(w sᵢ) = ℓ(w) + 1` if and only if
-  `w(αᵢ) ∈ Q₊`;
-* the surjection `(coxeterMatrixOfGeneralizedCartanMatrix A).Group →* R.weylGroup _` is an
-  isomorphism of groups, equipping `R.weylGroup _` with a `CoxeterSystem` whose Coxeter length
-  agrees with `R.weylLength _`;
-* the action of `R.weylGroup _` on the root lattice `Q` is faithful even when `A` is singular or
-  `H` has central directions, and any two characteristic-zero realizations of `A` have canonically
-  isomorphic Weyl groups matching simple reflections index-by-index.
+* $`\mathcal{l}(w s_i) < \mathcal{l}(w)` if and only if $`-w(\alpha_i) \in Q_+`, and
+  $`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1` if and only if $`w(\alpha_i) \in Q_+`;
+* the surjection from {name}`CoxeterMatrix.Group` of
+  {name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` $`A` onto
+  {name}`TauCeti.CartanRealization.weylGroup` of $`R` is an isomorphism of groups, equipping
+  {name}`TauCeti.CartanRealization.weylGroup` of $`R` with a {name}`CoxeterSystem` whose Coxeter
+  length agrees with {name}`TauCeti.CartanRealization.weylLength` of $`R`;
+* the action of {name}`TauCeti.CartanRealization.weylGroup` of $`R` on the root lattice $`Q` is
+  faithful even when $`A` is singular or $`H` has central directions, and any two
+  characteristic-zero realizations of $`A` have canonically isomorphic Weyl groups matching simple
+  reflections index-by-index.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.weylCoxeterHom`: the corestriction of
-  `TauCeti.CartanRealization.coxeterHom` to the Weyl group, over any field.
-* `TauCeti.CartanRealization.weylCoxeterEquiv`,
-  `TauCeti.CartanRealization.weylCoxeterSystem`: the Coxeter group isomorphism and `CoxeterSystem`
-  on `R.weylGroup _` in characteristic zero.
-* `TauCeti.CartanRealization.weylGroupEquiv`: the canonical isomorphism between the Weyl groups of
-  any two characteristic-zero realizations of `A`.
+* {forward}`TauCeti.CartanRealization.weylCoxeterHom`: the corestriction of
+  {name}`TauCeti.CartanRealization.coxeterHom` to the Weyl group, over any field.
+* {forward}`TauCeti.CartanRealization.weylCoxeterEquiv`,
+  {forward}`TauCeti.CartanRealization.weylCoxeterSystem`: the Coxeter group isomorphism and
+  {name}`CoxeterSystem` on {name}`TauCeti.CartanRealization.weylGroup` of $`R` in characteristic
+  zero.
+* {forward}`TauCeti.CartanRealization.weylGroupEquiv`: the canonical isomorphism between the Weyl
+  groups of any two characteristic-zero realizations of $`A`.
 
 ## Main results
 
-* `TauCeti.CartanRealization.weylCoxeterHom_surjective`,
-  `TauCeti.CartanRealization.weylCoxeterHom_injective`: the Coxeter group maps onto the Weyl group
-  over any field, and injectively in characteristic zero.
-* `TauCeti.CartanRealization.weylLength_mul_weylSimple_lt_iff`,
-  `TauCeti.CartanRealization.weylLength_mul_weylSimple_eq_add_one_iff`: Kac's Lemma 3.11.
-* `TauCeti.CartanRealization.weylCoxeterSystem_length`: Coxeter length equals `R.weylLength _`.
-* `TauCeti.CartanRealization.rootLatticeAction_injective`: `W` acts faithfully on `Q`.
+* {forward}`TauCeti.CartanRealization.weylCoxeterHom_surjective`,
+  {forward}`TauCeti.CartanRealization.weylCoxeterHom_injective`: the Coxeter group maps onto the
+  Weyl group over any field, and injectively in characteristic zero.
+* {forward}`TauCeti.CartanRealization.weylLength_mul_weylSimple_lt_iff`,
+  {forward}`TauCeti.CartanRealization.weylLength_mul_weylSimple_eq_add_one_iff`: Kac's Lemma 3.11.
+* {forward}`TauCeti.CartanRealization.weylCoxeterSystem_length`: Coxeter length equals
+  {name}`TauCeti.CartanRealization.weylLength` of $`R`.
+* {forward}`TauCeti.CartanRealization.rootLatticeAction_injective`: $`W` acts faithfully on $`Q`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   §§3.7–3.13 (Lemma 3.11 and Proposition 3.13).
 -/
 
@@ -81,8 +91,9 @@ variable {I K H : Type*} [DecidableEq I] [Field K] [AddCommGroup H] [Module K H]
   {A : Matrix I I ℤ} (R : CartanRealization (A.map (Int.cast : ℤ → K)) H)
 
 /-- The canonical group homomorphism from the Coxeter group of
-`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` onto `R.weylGroup`, sending each generator to
-`R.weylSimple _ i`: the corestriction of `TauCeti.CartanRealization.coxeterHom` to its range. -/
+{lean}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` onto {lean}`R.weylGroup`, sending each
+generator $`i` to {lean}`R.weylSimple _` $`i`: the corestriction of
+{name}`TauCeti.CartanRealization.coxeterHom` to its range. -/
 noncomputable def weylCoxeterHom (hdiag : ∀ i, A i i = 2)
     (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) :
     (coxeterMatrixOfGeneralizedCartanMatrix A).Group →* R.weylGroup (diag_map_intCast hdiag) :=
@@ -112,7 +123,7 @@ theorem weylCoxeterHom_wordProd (hdiag : ∀ i, A i i = 2)
   exact congrArg List.prod (congrArg (fun f ↦ l.map f)
     (funext (R.weylCoxeterHom_simple hdiag hzero)))
 
-/-- `weylCoxeterHom` is surjective onto `R.weylGroup`. -/
+/-- {name}`weylCoxeterHom` is surjective onto {lean}`R.weylGroup`. -/
 theorem weylCoxeterHom_surjective (hdiag : ∀ i, A i i = 2)
     (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) :
     Function.Surjective (R.weylCoxeterHom hdiag hzero) := fun w ↦ by
@@ -120,9 +131,9 @@ theorem weylCoxeterHom_surjective (hdiag : ∀ i, A i i = 2)
   exact ⟨(coxeterMatrixOfGeneralizedCartanMatrix A).toCoxeterSystem.wordProd l,
     R.weylCoxeterHom_wordProd hdiag hzero l⟩
 
-/-- Key step of Kac's Lemma 3.11: if `i` is not a right descent of `w` in the presented Coxeter
-group, then `w(αᵢ) ∈ Q₊` (over any field `K`!). This is the sign criterion
-`TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone`. -/
+/-- Key step of Kac's Lemma 3.11: if {lean}`i` is not a right descent of {lean}`w` in the presented
+Coxeter group, then $`w(\alpha_i) \in Q_+` (over any field {lean}`K`!). This is the sign criterion
+{name}`TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone`. -/
 private theorem apply_root_mem_posRootCone_of_not_isRightDescent
     (hdiag : ∀ i, A i i = 2) (hoff : ∀ i j, i ≠ j → A i j ≤ 0)
     (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) {w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group}
@@ -164,7 +175,7 @@ private theorem isRightDescent_toCoxeterSystem_iff
     have hpos := R.apply_root_mem_posRootCone_of_not_isRightDescent hdiag hoff hzero hnd
     exact hne (R.isPointed_posRootCone _ hpos hneg)
 
-/-- `weylCoxeterHom` is injective over any field of characteristic zero. -/
+/-- {name}`weylCoxeterHom` is injective over any field of characteristic zero. -/
 theorem weylCoxeterHom_injective (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) :
     Function.Injective (R.weylCoxeterHom hdiag hzero) := by
@@ -177,9 +188,9 @@ theorem weylCoxeterHom_injective (hdiag : ∀ i, A i i = 2)
   exact R.root_linearIndependent.ne_zero i
     (R.isPointed_posRootCone _ (R.root_mem_posRootCone i) hneg)
 
-/-- **Kac's Proposition 3.13 (group isomorphism form).** The presented Coxeter group of
-`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` maps isomorphically onto the Weyl group
-`R.weylGroup _`. -/
+/-- *Kac's Proposition 3.13 (group isomorphism form).* The presented Coxeter group of
+{lean}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` maps isomorphically onto the Weyl group
+{lean}`R.weylGroup _`. -/
 noncomputable def weylCoxeterEquiv (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) :
     (coxeterMatrixOfGeneralizedCartanMatrix A).Group ≃* R.weylGroup (diag_map_intCast hdiag) :=
@@ -201,10 +212,10 @@ theorem weylCoxeterEquiv_symm_weylSimple (hdiag : ∀ i, A i i = 2)
   (R.weylCoxeterEquiv hdiag hoff hzero).symm_apply_eq.mpr
     (R.weylCoxeterEquiv_simple hdiag hoff hzero i).symm
 
-/-- **Kac's Proposition 3.13 (`CoxeterSystem` form).** The Weyl group of a realization of a
-generalized Cartan matrix over a characteristic-zero field forms a `CoxeterSystem` with Coxeter
-matrix `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` and simple reflections
-`R.weylSimple _`. -/
+/-- *Kac's Proposition 3.13 ({name}`CoxeterSystem` form).* The Weyl group of a realization of a
+generalized Cartan matrix over a characteristic-zero field forms a {name}`CoxeterSystem` with
+Coxeter matrix {lean}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` and simple reflections
+{lean}`R.weylSimple _`. -/
 noncomputable def weylCoxeterSystem (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) :
     CoxeterSystem (coxeterMatrixOfGeneralizedCartanMatrix A)
@@ -227,8 +238,8 @@ theorem weylCoxeterSystem_wordProd (hdiag : ∀ i, A i i = 2)
   rw [weylCoxeterSystem, CoxeterSystem.wordProd_map]
   exact R.weylCoxeterHom_wordProd hdiag hzero l
 
-/-- The Coxeter length of `R.weylCoxeterSystem` agrees with the generator word length
-`R.weylLength`. -/
+/-- The Coxeter length of {lean}`R.weylCoxeterSystem` agrees with the generator word length
+{lean}`R.weylLength`. -/
 @[simp]
 theorem weylCoxeterSystem_length (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0)
@@ -245,8 +256,8 @@ theorem weylCoxeterSystem_length (hdiag : ∀ i, A i i = 2)
     exact R.weylLength_le_of_prod_eq (diag_map_intCast hdiag)
       (R.weylCoxeterSystem_wordProd hdiag hoff hzero ω).symm
 
-/-- **Kac's Lemma 3.11 (right-descent form).** Index `i` is a right descent of `w` if and only if
-`-w(αᵢ) ∈ Q₊`. -/
+/-- *Kac's Lemma 3.11 (right-descent form).* Index {lean}`i` is a right descent of {lean}`w` if and
+only if $`-w(\alpha_i) \in Q_+`. -/
 theorem isRightDescent_weylCoxeterSystem_iff (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0)
     (w : R.weylGroup (diag_map_intCast hdiag)) (i : I) :
@@ -262,8 +273,8 @@ theorem isRightDescent_weylCoxeterSystem_iff (hdiag : ∀ i, A i i = 2)
       CoxeterSystem.length_map, CoxeterSystem.length_map]
   exact hdesc.trans (R.isRightDescent_toCoxeterSystem_iff hdiag hoff hzero u i)
 
-/-- **Kac's Lemma 3.11 (right-ascent form).** Index `i` is not a right descent of `w` if and only
-if `w(αᵢ) ∈ Q₊`. -/
+/-- *Kac's Lemma 3.11 (right-ascent form).* Index {lean}`i` is not a right descent of {lean}`w` if
+and only if $`w(\alpha_i) \in Q_+`. -/
 theorem not_isRightDescent_weylCoxeterSystem_iff (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0)
     (w : R.weylGroup (diag_map_intCast hdiag)) (i : I) :
@@ -275,14 +286,15 @@ theorem not_isRightDescent_weylCoxeterSystem_iff (hdiag : ∀ i, A i i = 2)
 
 end CoxeterPresentation
 
-/-! ### `[DecidableEq I]`-free consequences and realization independence -/
+/-! ### {forward_lean}`[DecidableEq I]`-free consequences and realization independence -/
 
 section Consequences
 
 variable {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
   {A : Matrix I I ℤ} (R : CartanRealization (A.map (Int.cast : ℤ → K)) H)
 
-/-- **Kac's Lemma 3.11 (`weylLength` descent form)**: `ℓ(w sᵢ) < ℓ(w) ↔ -w(αᵢ) ∈ Q₊`. -/
+/-- *Kac's Lemma 3.11 ({name}`weylLength` descent form)*:
+$`\mathcal{l}(w s_i) < \mathcal{l}(w) \leftrightarrow -w(\alpha_i) \in Q_+`. -/
 theorem weylLength_mul_weylSimple_lt_iff (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0)
     (w : R.weylGroup (diag_map_intCast hdiag)) (i : I) :
@@ -294,7 +306,8 @@ theorem weylLength_mul_weylSimple_lt_iff (hdiag : ∀ i, A i i = 2)
     ← R.weylCoxeterSystem_simple hdiag hoff hzero]
   exact R.isRightDescent_weylCoxeterSystem_iff hdiag hoff hzero w i
 
-/-- **Kac's Lemma 3.11 (`weylLength` ascent form)**: `ℓ(w sᵢ) = ℓ(w) + 1 ↔ w(αᵢ) ∈ Q₊`. -/
+/-- *Kac's Lemma 3.11 ({name}`weylLength` ascent form)*:
+$`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1 \leftrightarrow w(\alpha_i) \in Q_+`. -/
 theorem weylLength_mul_weylSimple_eq_add_one_iff (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0)
     (w : R.weylGroup (diag_map_intCast hdiag)) (i : I) :
@@ -307,8 +320,8 @@ theorem weylLength_mul_weylSimple_eq_add_one_iff (hdiag : ∀ i, A i i = 2)
     ← (R.weylCoxeterSystem hdiag hoff hzero).not_isRightDescent_iff]
   exact R.not_isRightDescent_weylCoxeterSystem_iff hdiag hoff hzero w i
 
-/-- **Sign dichotomy of `W`-translates of simple roots**: for every `w ∈ W` and `i : I`, either
-`w(αᵢ) ∈ Q₊` or `-w(αᵢ) ∈ Q₊`. -/
+/-- *Sign dichotomy of $`W`-translates of simple roots*: for every $`w \in W` and $`i : I`, either
+$`w(\alpha_i) \in Q_+` or $`-w(\alpha_i) \in Q_+`. -/
 theorem apply_root_mem_posRootCone_or_neg_mem_posRootCone (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0)
     (w : R.weylGroup (diag_map_intCast hdiag)) (i : I) :
@@ -319,8 +332,8 @@ theorem apply_root_mem_posRootCone_or_neg_mem_posRootCone (hdiag : ∀ i, A i i 
   · exact Or.inr ((R.isRightDescent_weylCoxeterSystem_iff hdiag hoff hzero w i).mp hd)
   · exact Or.inl ((R.not_isRightDescent_weylCoxeterSystem_iff hdiag hoff hzero w i).mp hd)
 
-/-- **The action of the Weyl group on the root lattice `Q` is faithful**, even when `A` is
-singular or `H` has central directions. -/
+/-- *The action of the Weyl group on the root lattice $`Q` is faithful*, even when {lean}`A` is
+singular or {lean}`H` has central directions. -/
 theorem rootLatticeAction_injective (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) :
     Function.Injective (R.rootLatticeAction (diag_map_intCast hdiag)) := by
@@ -337,8 +350,8 @@ theorem rootLatticeAction_injective (hdiag : ∀ i, A i i = 2)
   exact R.root_linearIndependent.ne_zero i
     (R.isPointed_posRootCone _ (R.root_mem_posRootCone i) hneg)
 
-/-- **Realization independence of the Weyl group.** Any two realizations of the same generalized
-Cartan matrix `A` over fields of characteristic zero (even of different dimensions or over
+/-- *Realization independence of the Weyl group.* Any two realizations of the same generalized
+Cartan matrix {lean}`A` over fields of characteristic zero (even of different dimensions or over
 different scalar fields) have canonically isomorphic Weyl groups matching simple reflections
 index-by-index. -/
 noncomputable def weylGroupEquiv {K' H' : Type*} [Field K'] [CharZero K'] [AddCommGroup H']
@@ -415,7 +428,7 @@ theorem weylLength_weylGroupEquiv {K' H' : Type*} [Field K'] [CharZero K'] [AddC
 end Consequences
 
 /-- When the index type, scalar field, and ambient space lie in a common universe, the Weyl group
-carries an `IsCoxeterGroup` proof. -/
+carries an {name}`IsCoxeterGroup` proof. -/
 theorem isCoxeterGroup_weylGroup.{u} {I K H : Type u} [Field K] [CharZero K]
     [AddCommGroup H] [Module K H] {A : Matrix I I ℤ}
     (R : CartanRealization (A.map (Int.cast : ℤ → K)) H)
@@ -425,7 +438,7 @@ theorem isCoxeterGroup_weylGroup.{u} {I K H : Type u} [Field K] [CharZero K]
   classical
   exact ⟨I, (coxeterMatrixOfGeneralizedCartanMatrix A), ⟨R.weylCoxeterSystem hdiag hoff hzero⟩⟩
 
-/-! ### Concrete checks in type `A₁` and in empty rank -/
+/-! ### Concrete checks in type $`A_1` and in empty rank -/
 
 section Examples
 

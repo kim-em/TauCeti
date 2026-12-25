@@ -13,6 +13,8 @@ public import Mathlib.Data.Fintype.Perm
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.LinearAlgebra.Matrix.Determinant.PermutationProducts
 
+set_option doc.verso true
+
 /-!
 # Coordinate-ratio covers from powered permutation products
 
@@ -20,8 +22,8 @@ When every square array of points from a set has a collision of powered permutat
 one can cover the set by loci with a fixed ratio between two coordinates. The bound on the
 number of loci accounts for the number of permutations and the number of roots of each powered
 ratio. This is the coordinate-ratio step of the determinant method for small points in the work of
-W. M. Schmidt, *Heights of points on subvarieties of G_m^n*, Theorem 4, and E. Bombieri and
-U. Zannier, *Algebraic points on subvarieties of G_m^n*, Theorem 1.
+W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 4, and E. Bombieri
+and U. Zannier, _Algebraic points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 1.
 -/
 
 public section
@@ -30,9 +32,9 @@ open Finset
 
 namespace Set
 
-/-- If every square array of rows from `S` has a collision between the `q`-th powers of two
-products associated to distinct column permutations, then `S` is covered by at most `(n!)² q`
-fixed coordinate-ratio loci, where `n` is the number of coordinates and `q > 0`. -/
+/-- If every square array of rows from {lean}`S` has a collision between the {lean}`q`-th powers of
+two products associated to distinct column permutations, then {lean}`S` is covered by at most
+$`(n!)^2 q` fixed coordinate-ratio loci, where $`n` is the number of coordinates and $`q > 0`. -/
 theorem exists_finset_coordinate_eq_mul_cover_of_not_injective_perm_prod_pow
     {ι K : Type*} [Fintype ι] [CommRing K] [IsDomain K] (S : Set (ι → Kˣ)) {q : ℕ}
     (hq : 0 < q) (h : ∀ x : ι → ι → Kˣ, (∀ i, x i ∈ S) →

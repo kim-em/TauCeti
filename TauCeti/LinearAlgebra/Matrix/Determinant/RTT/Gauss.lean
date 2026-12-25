@@ -11,6 +11,8 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Gauss decomposition of a two-by-two RTT family
 
@@ -19,10 +21,10 @@ next spectral parameter is the quantum determinant. This gives the upper–diago
 factorization with the quantum determinant in the first diagonal factor. The lower Gauss
 coordinate satisfies the quadratic exchange relation in Drinfeld's presentation.
 
-For the Gauss coordinates of the RTT presentation, see J. Ding and I. B. Frenkel,
-*Isomorphism of two realizations of quantum affine algebra* (1993), and A. Molev,
-*Yangians and Classical Lie Algebras* (2007), Chapter 1. We use the size-two adjacent-parameter
-identities in `TauCeti.IsRTT`, which use the column-ordered convention for the quantum determinant.
+For the Gauss coordinates of the RTT presentation, see J. Ding and I. B. Frenkel, _Isomorphism of
+two realizations of quantum affine algebra_ (1993), and A. Molev, _Yangians and Classical Lie
+Algebras_ (2007), Chapter 1. We use the size-two adjacent-parameter identities in
+{name}`TauCeti.IsRTT`, which use the column-ordered convention for the quantum determinant.
 -/
 
 public section
@@ -31,8 +33,9 @@ open scoped Matrix Ring
 
 namespace TauCeti
 
-/-- The lower Gauss coordinate `t₁₁(v)⁻¹ t₁₀(v)` of a size-two family, with `Ring.inverse` as
-the inverse, so it is junk (zero) when the pivot `t v 1 1` is not a unit. -/
+/-- The lower Gauss coordinate $`t_{11}(v)^{-1} t_{10}(v)` of a size-two family, with
+{name}`Ring.inverse` as the inverse, so it is junk (zero) when the pivot {lean}`t v 1 1` is not a
+unit. -/
 noncomputable def lowerGaussTwo {K A : Type*} [Ring A] (t : K → Matrix (Fin 2) (Fin 2) A)
     (v : K) : A :=
   (t v 1 1)⁻¹ʳ * t v 1 0
@@ -48,8 +51,8 @@ theorem mul_lowerGaussTwo {K A : Type*} [Ring A] {t : K → Matrix (Fin 2) (Fin 
 
 namespace IsRTT
 
-/-- The Schur complement at `v`, multiplied on the right by the pivot at `v + 1`, is the
-quantum determinant at `v`. The shifted pivot need not be invertible. -/
+/-- The Schur complement at {lean}`v`, multiplied on the right by the pivot at $`v + 1`, is the
+quantum determinant at {lean}`v`. The shifted pivot need not be invertible. -/
 theorem schurComplement_mul_eq_quantumDetTwo {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
     {t : K → Matrix (Fin 2) (Fin 2) A} (ht : IsRTT t) (v : K) (h : IsUnit (t v 1 1)) :
     (t v 0 0 - t v 0 1 * (t v 1 1)⁻¹ʳ * t v 1 0) * t (v + 1) 1 1 = quantumDetTwo t v := by
@@ -79,9 +82,9 @@ theorem eq_gauss_decomposition {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
   simp [lowerGaussTwo_def, ← mul_assoc, Ring.inverse_mul_cancel_right _ _ h,
     Ring.mul_inverse_cancel _ h]
 
-/-- The mixed exchange relation between the pivot `t u 1 1` at `u` and the lower Gauss
-coordinate at `v`. If the pivot at `u` is also a unit, the right-hand side is
-`t u 1 1 * (lowerGaussTwo t v - lowerGaussTwo t u)`. -/
+/-- The mixed exchange relation between the pivot {lean}`t u 1 1` at {lean}`u` and the lower Gauss
+coordinate at {lean}`v`. If the pivot at {lean}`u` is also a unit, the right-hand side is
+{lean}`t u 1 1 * (lowerGaussTwo t v - lowerGaussTwo t u)`. -/
 theorem smul_commutator_pivot_lowerGaussTwo {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
     {t : K → Matrix (Fin 2) (Fin 2) A} (ht : IsRTT t) (u v : K) (hv : IsUnit (t v 1 1)) :
     (u - v) • (t u 1 1 * lowerGaussTwo t v - lowerGaussTwo t v * t u 1 1) =
@@ -103,9 +106,9 @@ theorem smul_commutator_pivot_lowerGaussTwo {K A : Type*} [CommRing K] [Ring A] 
       noncomm_ring
     _ = _ := by rw [hd, hc, ← hl]; noncomm_ring
 
-/-- The lower Gauss coordinate `l = t₁₁⁻¹ t₁₀` satisfies the quadratic Drinfeld relation
-`(u - v) • [l u, l v] = (l u - l v) ^ 2`. It holds at coincident parameters as well, since the
-formula does not divide by `u - v`. -/
+/-- The lower Gauss coordinate $`l = t_{11}^{-1} t_{10}` satisfies the quadratic Drinfeld relation
+$`(u - v) \cdot [l u, l v] = (l u - l v)^2`. It holds at coincident parameters as well, since the
+formula does not divide by $`u - v`. -/
 theorem smul_commutator_lowerGaussTwo_eq_sq {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
     {t : K → Matrix (Fin 2) (Fin 2) A} (ht : IsRTT t) (h₂ : IsSMulRegular A (2 : K))
     (u v : K) (hu : IsUnit (t u 1 1)) (hv : IsUnit (t v 1 1)) :

@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of matrix cokernels
@@ -19,12 +22,13 @@ in the standard bases. The equivalence keeps track of the quotient generators, s
 used to descend module presentations to smaller coefficient rings.
 
 The construction uses Mathlib's finite-product tensor equivalence and the cokernel
-base-change equivalence in `TauCeti.LinearAlgebra.TensorProduct.Quotient`.
+base-change equivalence in {module}`TauCeti.LinearAlgebra.TensorProduct.Quotient`.
 
-In the other direction, the `R`-rational solutions of a system `A x = 0` over `S`, that is the
-vectors `x : n → R` with `A *ᵥ (algebraMap R S ∘ x) = 0`, form the kernel of the `R`-linear map
-`A.mulVecLin.restrictScalars R ∘ₗ Pi.algebraMap n R S`
-(`Matrix.mem_ker_mulVecLin_restrictScalars_comp_piAlgebraMap_iff`).
+In the other direction, the $`R`-rational solutions of a system $`A x = 0` over $`S`, that is the
+vectors $`x : n \to R` with $`A \mathbin{*_v} (\operatorname{algebraMap}(R, S) \circ x) = 0`, form
+the kernel of the $`R`-linear map
+$`\operatorname{restrictScalars}_R(\operatorname{mulVecLin}(A)) \circ \operatorname{algebraMap}_{n, R, S}`
+({forward}`Matrix.mem_ker_mulVecLin_restrictScalars_comp_piAlgebraMap_iff`).
 -/
 
 public section
@@ -55,9 +59,9 @@ section RationalSolutions
 
 variable {R S m n : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S] [Fintype n]
 
-/-- A vector `x : n → R` lies in the kernel of
-`A.mulVecLin.restrictScalars R ∘ₗ Pi.algebraMap n R S` exactly when its coordinatewise image in
-`n → S` solves `A x = 0`. -/
+/-- A vector $`x : n \to R` lies in the kernel of
+{lean}`A.mulVecLin.restrictScalars R ∘ₗ Pi.algebraMap n R S` exactly when its coordinatewise image
+in $`n \to S` solves $`A x = 0`. -/
 theorem mem_ker_mulVecLin_restrictScalars_comp_piAlgebraMap_iff (A : Matrix m n S) (x : n → R) :
     x ∈ LinearMap.ker (A.mulVecLin.restrictScalars R ∘ₗ Pi.algebraMap n R S) ↔
       A *ᵥ (fun i ↦ algebraMap R S (x i)) = 0 := by

@@ -11,23 +11,27 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 -- Non-public: `TauCeti.mem_range_scalar_fin_two_iff` turns being scalar into entry equations, in
 -- the proof only.
 import TauCeti.LinearAlgebra.Matrix.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The centre of `GL₂` in terms of matrix entries
+# The centre of $`\operatorname{GL}_2` in terms of matrix entries
 
-The centre of `GL n R` consists of the scalar matrices, which is Mathlib's
-`Matrix.GeneralLinearGroup.mem_center_iff_val_mem_range_scalar`. In size two a matrix is scalar
-exactly when three entry equations hold, so centrality of an invertible `2 × 2` matrix is decided
-by reading off its two off-diagonal entries and its two diagonal entries.
+The centre of $`\operatorname{GL}(n, R)` consists of the scalar matrices, which is Mathlib's
+{name}`Matrix.GeneralLinearGroup.mem_center_iff_val_mem_range_scalar`. In size two a matrix is
+scalar exactly when three entry equations hold, so centrality of an invertible $`2 \times 2` matrix
+is decided by reading off its two off-diagonal entries and its two diagonal entries.
 
-This entry form is what a group acting through `2 × 2` coefficient matrices needs: the kernel of
-such an action is computed by equations on the coefficients, and matching it with the centre turns
-the action into a faithful action of `PGL₂`.
+This entry form is what a group acting through $`2 \times 2` coefficient matrices needs: the kernel
+of such an action is computed by equations on the coefficients, and matching it with the centre
+turns the action into a faithful action of $`\operatorname{PGL}_2`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.mem_center_iff_entries`: an element of `GL (Fin 2) R` is central
-  exactly when its off-diagonal entries vanish and its two diagonal entries agree.
+* {forward}`Matrix.GeneralLinearGroup.mem_center_iff_entries`: an element of
+  $`\operatorname{GL}_2(R)` is central exactly when its off-diagonal entries vanish and its two
+  diagonal entries agree.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace Matrix.GeneralLinearGroup
 
 variable {R : Type*} [CommRing R] {A : GL (Fin 2) R}
 
-/-- **An invertible `2 × 2` matrix is central exactly when it is scalar**, in entries: its
+/-- *An invertible $`2 \times 2` matrix is central exactly when it is scalar*, in entries: its
 off-diagonal entries vanish and its two diagonal entries agree. -/
 theorem mem_center_iff_entries :
     A ∈ Subgroup.center (GL (Fin 2) R) ↔

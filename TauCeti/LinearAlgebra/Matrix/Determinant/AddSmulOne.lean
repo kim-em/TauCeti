@@ -8,32 +8,37 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Minor
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant of `M + t • 1` as a sum of principal minors
+# The determinant of $`M + t \cdot 1` as a sum of principal minors
 
-For a square matrix `M` over a commutative ring and a scalar `t`, the determinant of `M + t • 1`
-is `∑ s, t ^ (n - #s) * M.principalMinor s`, where `n` is the size of `M` and `s` runs over all
-sets of indices. For a matrix `A` on an arbitrary index type and a finite set `S` of indices,
-the same expansion of the restriction `A_S` runs over the subsets of `S`. Over an ordered
-commutative ring this gives a lower bound: if every principal minor of `M` on a subset of `s` is
-nonnegative and `0 ≤ t`, then the principal minor of `M + t • 1` on `s` is at least `t ^ #s`, the
-term of the empty minor. Before the terms are grouped into minors, `det (A - x • 1)` is a sum over
-permutations `σ` and sets `S` of positions where the factor `A (σ i) i` is taken.
+For a square matrix $`M` over a commutative ring and a scalar $`t`, the determinant of
+$`M + t \cdot 1` is $`\sum_{s} t^{n - \#s} \operatorname{principalMinor}(M, s)`, where $`n` is the
+size of $`M` and $`s` runs over all sets of indices. For a matrix $`A` on an arbitrary index type
+and a finite set $`S` of indices, the same expansion of the restriction $`A_S` runs over the subsets
+of $`S`. Over an ordered commutative ring this gives a lower bound: if every principal minor of $`M`
+on a subset of $`s` is nonnegative and $`0 \le t`, then the principal minor of $`M + t \cdot 1` on
+$`s` is at least $`t^{\#s}`, the term of the empty minor. Before the terms are grouped into minors,
+$`\det (A - x \cdot 1)` is a sum over permutations $`\sigma` and sets $`S` of positions where the
+factor $`A(\sigma(i), i)` is taken.
 
-The expansion comes from Mathlib's `Matrix.charpoly_coeff_eq_sum_minors`, the coefficients of the
-characteristic polynomial as signed sums of principal minors.
+The expansion comes from Mathlib's {name}`Matrix.charpoly_coeff_eq_sum_minors`, the coefficients of
+the characteristic polynomial as signed sums of principal minors.
 
 ## Main statements
 
-* `Matrix.det_add_smul_one_eq_sum_principalMinor`: the expansion of `det (M + t • 1)` into the
-  principal minors of `M`.
-* `Matrix.det_submatrix_add_smul_one_eq_sum_principalMinor`: the expansion of `det (A_S + t • 1)`
-  into the principal minors of `A` on the subsets of a finite set `S`.
-* `Matrix.pow_card_le_principalMinor_add_smul_one`: if every principal minor of `M` on a subset
-  of `s` is nonnegative and `0 ≤ t`, then `t ^ #s ≤ (M + t • 1).principalMinor s`.
-* `Matrix.det_sub_smul_one_eq_sum`: the expansion of `det (A - x • 1)` over permutations and
-  sets of positions.
+* {forward}`Matrix.det_add_smul_one_eq_sum_principalMinor`: the expansion of $`\det (M + t \cdot 1)`
+  into the principal minors of $`M`.
+* {forward}`Matrix.det_submatrix_add_smul_one_eq_sum_principalMinor`: the expansion of
+  $`\det (A_S + t \cdot 1)` into the principal minors of $`A` on the subsets of a finite set $`S`.
+* {forward}`Matrix.pow_card_le_principalMinor_add_smul_one`: if every principal minor of $`M` on a
+  subset of $`s` is nonnegative and $`0 \le t`, then
+  $`t^{\#s} \le \operatorname{principalMinor}(M + t \cdot 1, s)`.
+* {forward}`Matrix.det_sub_smul_one_eq_sum`: the expansion of $`\det (A - x \cdot 1)` over
+  permutations and sets of positions.
 -/
 
 public section
@@ -44,8 +49,8 @@ namespace Matrix
 
 variable {ι R : Type*} [DecidableEq ι]
 
-/-- The determinant of `M + t • 1` is the sum over all sets `s` of indices of
-`t ^ (n - #s)` times the principal minor of `M` on `s`, where `n` is the number of indices. -/
+/-- The determinant of $`M + t \cdot 1` is the sum over all sets $`s` of indices of $`t^{n - \#s}`
+times the principal minor of {lean}`M` on $`s`, where $`n` is the number of indices. -/
 theorem det_add_smul_one_eq_sum_principalMinor [Fintype ι] [CommRing R] (M : Matrix ι ι R)
     (t : R) :
     (M + t • 1).det = ∑ s : Finset ι, t ^ (Fintype.card ι - #s) * M.principalMinor s := by
@@ -80,9 +85,9 @@ theorem det_add_smul_one_eq_sum_principalMinor [Fintype ι] [CommRing R] (M : Ma
     _ = ∑ s : Finset ι, t ^ (Fintype.card ι - #s) * M.principalMinor s := by
         rw [← powerset_univ, sum_powerset, card_univ]
 
-/-- For a finite set `S` of indices, the determinant of `A_S + t • 1`, where `A_S` is the
-restriction of `A` to the rows and columns in `S`, is the sum over the subsets `s` of `S` of
-`t ^ (#S - #s)` times the principal minor of `A` on `s`. -/
+/-- For a finite set {lean}`S` of indices, the determinant of $`A_S + t \cdot 1`, where $`A_S` is
+the restriction of {lean}`A` to the rows and columns in {lean}`S`, is the sum over the subsets $`s`
+of {lean}`S` of $`t^{\#S - \#s}` times the principal minor of {lean}`A` on $`s`. -/
 theorem det_submatrix_add_smul_one_eq_sum_principalMinor [CommRing R] (A : Matrix ι ι R)
     (S : Finset ι) (t : R) :
     (A.submatrix (Subtype.val : S → ι) Subtype.val + t • 1).det =
@@ -99,8 +104,8 @@ theorem det_submatrix_add_smul_one_eq_sum_principalMinor [CommRing R] (A : Matri
   · rw [card_map]
     exact congrArg (t ^ (#S - #u) * ·) (principalMinor_submatrix A e u)
 
-/-- If every principal minor of `M` on a subset of `s` is nonnegative and `0 ≤ t`, then the
-principal minor of `M + t • 1` on `s` is at least `t ^ #s`. -/
+/-- If every principal minor of {lean}`M` on a subset of {lean}`s` is nonnegative and $`0 \le t`,
+then the principal minor of $`M + t \cdot 1` on {lean}`s` is at least {lean}`t ^ #s`. -/
 theorem pow_card_le_principalMinor_add_smul_one [CommRing R] [PartialOrder R] [IsOrderedRing R]
     {M : Matrix ι ι R} {s : Finset ι} (hM : ∀ u ⊆ s, 0 ≤ M.principalMinor u) {t : R}
     (ht : 0 ≤ t) : t ^ #s ≤ (M + t • 1).principalMinor s := by
@@ -117,8 +122,8 @@ theorem pow_card_le_principalMinor_add_smul_one [CommRing R] [PartialOrder R] [I
     _ = (M + t • 1).principalMinor s := by
         rw [hsub, det_submatrix_add_smul_one_eq_sum_principalMinor]
 
-/-- `det (A - x • 1)` expanded over permutations `σ` and over the set `S` of positions `i` where
-the factor `A (σ i) i` is taken rather than `-x δ_{σ i, i}`. -/
+/-- {lean}`det (A - x • 1)` expanded over permutations $`\sigma` and over the set $`S` of positions
+$`i` where the factor $`A(\sigma(i), i)` is taken rather than $`-x \delta_{\sigma i, i}`. -/
 theorem det_sub_smul_one_eq_sum [Fintype ι] [CommRing R] (A : Matrix ι ι R) (x : R) :
     (A - x • 1).det = ∑ σ : Equiv.Perm ι, ((Equiv.Perm.sign σ : ℤ) : R) *
       ∑ S : Finset ι, (∏ i ∈ S, A (σ i) i) * ∏ i ∈ Sᶜ, -x * if σ i = i then 1 else 0 := by

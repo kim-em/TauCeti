@@ -15,33 +15,41 @@ import TauCeti.Data.Fintype.Fin
 import TauCeti.Data.Multiset.CountLE
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lowest-order coefficients of `det ((X + 1) ^ (α i * β j))`
+# Lowest-order coefficients of $`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})`
 
-This file computes the lowest-order coefficients of `det (X ^ (α i * β j))` shifted to `X = 1`,
-used in proving Chebotarëv's theorem on minors of root-of-unity matrices. For exponent tuples
-`α, β : Fin n → ℕ` and any commutative ring `R`, expanding `(X + 1) ^ (α i * β j)` by the binomial
-theorem and using row multilinearity expresses the degree-`m` coefficient of
-`det ((X + 1) ^ (α i * β j))` as a sum of determinants `det (choose (α i * β j) (r i))` over tuples
-`r : Fin n → ℕ` summing to `m`. Over `ℚ`, each row `j ↦ choose (α i * β j) (r i)` evaluates a
-polynomial of degree at most `r i` at `β j`, so the determinant vanishes whenever
-`∑ i, r i ≤ n * (n - 1) / 2` unless `r` is a permutation of `Fin n`. Evaluating the permutation
-terms via Vandermonde factorization, pulling back from `ℚ` to `ℤ`, and mapping along
-`Int.castRingHom R` yields the vanishing of all coefficients below degree `n * (n - 1) / 2` (for
-any finite index type `ι` of cardinality `n`) and the cleared-denominator lowest-order coefficient
-identity at degree `n * (n - 1) / 2`.
+This file computes the lowest-order coefficients of $`\det(X^{\alpha(i) \cdot \beta(j)})` shifted to
+$`X = 1`, used in proving Chebotarëv's theorem on minors of root-of-unity matrices. For exponent
+tuples $`\alpha, \beta : \operatorname{Fin}(n) \to \mathbb{N}` and any commutative ring $`R`,
+expanding $`(X + 1)^{\alpha(i) \cdot \beta(j)}` by the binomial theorem and using row multilinearity
+expresses the degree-$`m` coefficient of $`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})` as a sum of
+determinants $`\det\left(\binom{\alpha(i) \cdot \beta(j)}{r(i)}\right)` over tuples
+$`r : \operatorname{Fin}(n) \to \mathbb{N}` summing to $`m`. Over $`\mathbb{Q}`, each row
+$`j \mapsto \binom{\alpha(i) \cdot \beta(j)}{r(i)}` evaluates a polynomial of degree at most $`r(i)`
+at $`\beta j`, so the determinant vanishes whenever $`\sum_i r(i) \le n \cdot (n - 1) / 2` unless
+$`r` is a permutation of {forward_lean}`Fin n`. Evaluating the permutation terms via Vandermonde
+factorization, pulling back from $`\mathbb{Q}` to $`\mathbb{Z}`, and mapping along
+{name}`Int.castRingHom` to $`R` yields the vanishing of all coefficients below degree
+$`n \cdot (n - 1) / 2` (for any finite index type $`\iota` of cardinality $`n`) and the
+cleared-denominator lowest-order coefficient identity at degree $`n \cdot (n - 1) / 2`.
 
 ## Main results
 
-* `TauCeti.det_pow_mul_comp_X_add_one`: shifting `X ↦ X + 1` in `det (X ^ (α i * β j))` yields
-  `det ((X + 1) ^ (α i * β j))`.
-* `TauCeti.coeff_det_X_add_one_pow_mul_eq_zero`: over any commutative ring `R` and finite index
-  type `ι`, every coefficient of `det ((X + 1) ^ (α i * β j))` of degree strictly less than
-  `Fintype.card ι * (Fintype.card ι - 1) / 2` is zero.
-* `TauCeti.coeff_det_X_add_one_pow_mul_mul_prod_factorial`: the degree-`n * (n - 1) / 2`
-  coefficient of `det ((X + 1) ^ (α i * β j))` multiplied by `∏ k : Fin n, k!` equals
-  `det (Matrix.vandermonde α) * det (Matrix.vandermonde β)` over any commutative ring `R`.
+* {forward}`TauCeti.det_pow_mul_comp_X_add_one`: shifting $`X \mapsto X + 1` in
+  $`\det(X^{\alpha(i) \cdot \beta(j)})` yields $`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})`.
+* {forward}`TauCeti.coeff_det_X_add_one_pow_mul_eq_zero`: over any commutative ring $`R` and finite
+  index type $`\iota`, every coefficient of $`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})` of degree
+  strictly less than $`\operatorname{card}(\iota) \cdot (\operatorname{card}(\iota) - 1) / 2` is
+  zero.
+* {forward}`TauCeti.coeff_det_X_add_one_pow_mul_mul_prod_factorial`: the
+  degree-$`n \cdot (n - 1) / 2` coefficient of $`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})`
+  multiplied by $`\prod_{k : \operatorname{Fin}(n)} k!` equals
+  $`\det(\operatorname{vandermonde}(\alpha)) \cdot \det(\operatorname{vandermonde}(\beta))` (see
+  {name}`Matrix.vandermonde`) over any commutative ring $`R`.
 
 ## References
 
@@ -209,7 +217,8 @@ private lemma intCast_coeff_det_shiftPowMat {R : Type*} [CommRing R] {n : ℕ} (
     simp [shiftPowMat, RingHom.mapMatrix_apply]
   rw [← hmap, Polynomial.coeff_map, eq_intCast]
 
-/-- Shifting `X ↦ X + 1` in `det (X ^ (α i * β j))` yields `det ((X + 1) ^ (α i * β j))`. -/
+/-- Shifting $`X \mapsto X + 1` in $`\det(X^{\alpha(i) \cdot \beta(j)})` yields
+$`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})`. -/
 theorem det_pow_mul_comp_X_add_one {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
     (α β : ι → ℕ) :
     (Matrix.of fun i j : ι ↦ (Polynomial.X : Polynomial R) ^ (α i * β j)).det.comp (X + 1) =
@@ -220,9 +229,10 @@ theorem det_pow_mul_comp_X_add_one {R ι : Type*} [CommRing R] [Fintype ι] [Dec
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
     Polynomial.coe_compRingHom, pow_comp, X_comp]
 
-/-- For any commutative ring `R`, finite index type `ι`, and exponent families `α, β : ι → ℕ`,
-every coefficient of `det ((X + 1) ^ (α i * β j))` of degree strictly less than
-`Fintype.card ι * (Fintype.card ι - 1) / 2` vanishes. -/
+/-- For any commutative ring {lean}`R`, finite index type {lean}`ι`, and exponent families
+$`\alpha, \beta : \iota \to \mathbb{N}`, every coefficient of
+$`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})` of degree strictly less than
+{lean}`Fintype.card ι * (Fintype.card ι - 1) / 2` vanishes. -/
 theorem coeff_det_X_add_one_pow_mul_eq_zero {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
     (α β : ι → ℕ) {m : ℕ} (hm : m < Fintype.card ι * (Fintype.card ι - 1) / 2) :
     (Matrix.of fun i j : ι ↦ (Polynomial.X + 1 : Polynomial R) ^ (α i * β j)).det.coeff m =
@@ -262,9 +272,11 @@ private lemma intCast_coeff_det_shiftPowMat_mul_prod_factorial {R : Type*} [Comm
    by simp only [Int.cast_mul, Matrix.det_vandermonde, Int.cast_prod, Int.cast_sub,
      Int.cast_natCast]⟩
 
-/-- For any commutative ring `R` and exponent tuples `α, β : Fin n → ℕ`, the coefficient of
-`det ((X + 1) ^ (α i * β j))` at degree `n * (n - 1) / 2` multiplied by `∏ k : Fin n, k!` equals
-the product of the Vandermonde determinants of `α` and `β`. -/
+/-- For any commutative ring {lean}`R` and exponent tuples
+$`\alpha, \beta : \operatorname{Fin}(n) \to \mathbb{N}`, the coefficient of
+$`\det ((X + 1)^{\alpha(i) \cdot \beta(j)})` at degree $`n \cdot (n - 1) / 2` multiplied by
+$`\prod_{k : \operatorname{Fin}(n)} k!` equals the product of the Vandermonde determinants of
+{lean}`α` and {lean}`β`. -/
 theorem coeff_det_X_add_one_pow_mul_mul_prod_factorial {R : Type*} [CommRing R] {n : ℕ}
     (α β : Fin n → ℕ) :
     (Matrix.of fun i j : Fin n ↦ (Polynomial.X + 1 : Polynomial R) ^ (α i * β j)).det.coeff

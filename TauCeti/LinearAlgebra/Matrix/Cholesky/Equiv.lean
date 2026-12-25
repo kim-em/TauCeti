@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Cholesky.Basic
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cholesky equivalence
@@ -17,14 +20,15 @@ between positive-definite symmetric matrices and positive-diagonal lower-triangu
 
 ## Main results
 
-* `TauCeti.eq_cholesky_of_mul_transpose_self_eq` identifies any positive-diagonal lower-triangular
-  Gram factor with the Cholesky factor.
-* `TauCeti.cholesky_choleskyReconstruction` is the inverse identity from factors to matrices.
-* `TauCeti.choleskyEquiv` is the resulting equivalence.
+* {forward}`TauCeti.eq_cholesky_of_mul_transpose_self_eq` identifies any positive-diagonal
+  lower-triangular Gram factor with the Cholesky factor.
+* {forward}`TauCeti.cholesky_choleskyReconstruction` is the inverse identity from factors to
+  matrices.
+* {forward}`TauCeti.choleskyEquiv` is the resulting equivalence.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.2.
 -/
 
@@ -63,13 +67,13 @@ noncomputable def choleskyEquiv {p : ℕ} :
   left_inv := choleskyReconstruction_cholesky
   right_inv := cholesky_choleskyReconstruction
 
-/-- The forward map of `choleskyEquiv` is `cholesky`. -/
+/-- The forward map of {name}`choleskyEquiv` is {name}`cholesky`. -/
 @[simp]
 theorem choleskyEquiv_apply {p : ℕ} (A : PosDefMatrix p) :
     choleskyEquiv A = cholesky A :=
   (rfl)
 
-/-- The inverse map of `choleskyEquiv` is `choleskyReconstruction`. -/
+/-- The inverse map of {name}`choleskyEquiv` is {name}`choleskyReconstruction`. -/
 @[simp]
 theorem choleskyEquiv_symm_apply {p : ℕ} (L : PosDiagLowerTriangular p) :
     choleskyEquiv.symm L = choleskyReconstruction L :=

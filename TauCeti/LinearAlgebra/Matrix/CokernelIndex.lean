@@ -19,54 +19,73 @@ import TauCeti.GroupTheory.Index.Endomorphism
 import TauCeti.GroupTheory.Index.Pi
 import TauCeti.SetTheory.Cardinal.Finite
 import Mathlib.Data.ZMod.QuotientRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cokernels of square matrices: finite ideals, finite-index subrings, and orders
 
-Let `A` be a square matrix over a commutative ring. This file establishes comparisons for the
-cokernel `(ι → R) ⧸ LinearMap.range A.mulVecLin` and assembles them to compute its cardinality over
-finite-index subrings of finite products of principal ideal domains:
+Let $`A` be a square matrix over a commutative ring. This file establishes comparisons for the
+cokernel $`(\iota \to R) / \operatorname{range}(\operatorname{mulVecLin}(A))` and assembles them to
+compute its cardinality over finite-index subrings of finite products of principal ideal domains:
 
-1. **Reduction modulo a finite ideal.** If `I` is an ideal of `R` whose underlying set is finite and
-   `A.det ∈ nonZeroDivisors R`, then `A.mulVecLin` restricts to a bijection on the finite submodule
-   `I^ι`, so `I^ι ≤ LinearMap.range A.mulVecLin` (`Matrix.piIdeal_le_range_mulVecLin_of_finite`) and
-   reducing modulo `I` induces an `R`-linear isomorphism between `(ι → R) ⧸ range A.mulVecLin` and
-   `(ι → R ⧸ I) ⧸ range (A.map (Ideal.Quotient.mk I)).mulVecLin`
-   (`Matrix.cokernelQuotientEquivOfFinite`). Finiteness of `I` itself (not merely of `R ⧸ I`) is
-   necessary, as witnessed at the end of the file for `R = ℤ`, `I = 2ℤ`, and `A = !![4]`.
+1. *Reduction modulo a finite ideal.* If $`I` is an ideal of $`R` whose underlying set is finite and
+   $`\det A \in \operatorname{nonZeroDivisors}(R)`, then {name}`Matrix.mulVecLin` of $`A` restricts
+   to a bijection on the finite submodule $`I^{\iota}`, so
+   $`I^{\iota} \le \operatorname{range}(\operatorname{mulVecLin}(A))`
+   ({forward}`Matrix.piIdeal_le_range_mulVecLin_of_finite`) and reducing modulo $`I` induces an
+   $`R`-linear isomorphism between
+   $`(\iota \to R) / \operatorname{range}(\operatorname{mulVecLin}(A))` and
+   $`(\iota \to R / I) / \operatorname{range}(\operatorname{mulVecLin}(\bar{A}))`, where $`\bar{A}`
+   is the image of $`A` under {name}`Ideal.Quotient.mk` $`I`
+   ({forward}`Matrix.cokernelQuotientEquivOfFinite`). Finiteness of $`I` itself (not merely of
+   $`R / I`) is necessary, as witnessed at the end of the file for $`R = \mathbb{Z}`,
+   $`I = 2\mathbb{Z}`, and {forward_lean}`A = !![4]`.
 
-2. **Passage to a finite-index subring.** If `S` is a subring of finite additive index in `R` and
-   `A : Matrix ι ι S` has `(A.det : R) ∈ nonZeroDivisors R`, then `(A.map S.subtype).mulVecLin` is
-   an injective additive endomorphism of `ι → R` stabilizing the finite-index subgroup `S^ι`, so the
-   cokernels over `S` and over `R` have the same `Nat.card`
-   (`Matrix.card_quotient_range_mulVecLin_subring`).
+2. *Passage to a finite-index subring.* If $`S` is a subring of finite additive index in $`R` and
+   $`A \in \operatorname{Matrix}(\iota, \iota, S)` has
+   $`(\det A : R) \in \operatorname{nonZeroDivisors}(R)`, then
+   $`\operatorname{mulVecLin}(\operatorname{map}(A, \operatorname{subtype}(S)))` is an injective
+   additive endomorphism of $`\iota \to R` stabilizing the finite-index subgroup $`S^{\iota}`, so
+   the cokernels over $`S` and over $`R` have the same {name}`Nat.card`
+   ({forward}`Matrix.card_quotient_range_mulVecLin_subring`).
 
-3. **Products and finite-index orders.** Over a product `∏ k, R k`, the cokernel decomposes
-   coordinatewise (`Matrix.cokernelPiLinearEquiv`). Combining (1)–(3) with
-   `Subring.restrictInfiniteHom` and Smith normal form on each factor
-   (`Matrix.card_quotient_range_mulVecLin_eq_card_quotient_span_det`) proves that for a finite-index
-   subring `S` of a finite product of principal ideal domains and `A : Matrix ι ι S` with
-   `A.det ∈ nonZeroDivisors S`, `(ι → S) ⧸ range A.mulVecLin` and `S ⧸ Ideal.span {A.det}` have the
-   same `Nat.card` (`Matrix.card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi`).
+3. *Products and finite-index orders.* Over a product $`\prod_{k} R(k)`, the cokernel decomposes
+   coordinatewise ({forward}`Matrix.cokernelPiLinearEquiv`). Combining (1)–(3) with
+   {name}`Subring.restrictInfiniteHom` and Smith normal form on each factor
+   ({name}`Matrix.card_quotient_range_mulVecLin_eq_card_quotient_span_det`) proves that for a
+   finite-index subring $`S` of a finite product of principal ideal domains and
+   $`A \in \operatorname{Matrix}(\iota, \iota, S)` with
+   $`\det A \in \operatorname{nonZeroDivisors}(S)`,
+   $`(\iota \to S) / \operatorname{range}(\operatorname{mulVecLin}(A))` and
+   $`S / \operatorname{Ideal.span}(\{\det A\})`
+   have the same {name}`Nat.card`
+   ({forward}`Matrix.card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi`).
 
 ## Main definitions and results
 
-* `Matrix.piIdeal_le_range_mulVecLin_of_finite`, `Matrix.cokernelQuotientEquivOfFinite`,
-  `Matrix.card_quotient_range_mulVecLin_map_mk_of_finite`: cokernel invariance modulo a finite
-  ideal.
-* `Matrix.cokernelMapRingEquiv`: additive equivalence of cokernels induced by a ring equivalence.
-* `Matrix.subsingleton_quotient_range_mulVecLin_of_isUnit_det`: the cokernel of a square matrix
-  with unit determinant is trivial.
-* `Matrix.cardQuot_range_mulVecLin_ne_zero`: `C R^ι` has finite index if `(det C)` has.
-* `Matrix.relIndex_comap_mulVecLin_map_eq_cardQuot`: along an injective algebra `R ⊆ T`, for `C`
-  over `R` invertible over `T`, the index of `R^ι` in `{y : C y ∈ R^ι}` is the order of the
-  cokernel of `C` over `R`.
-* `Matrix.finite_quotient_range_mulVecLin_subring_iff`,
-  `Matrix.card_quotient_range_mulVecLin_subring`: cokernel comparison along a finite-index subring.
-* `Matrix.cokernelPiLinearEquiv`: coordinatewise decomposition of a matrix cokernel over `∏ k, R k`.
-* `Matrix.card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi`,
-  `Matrix.finite_quotient_range_mulVecLin_iff_finite_quotient_span_det_of_subring_pi`: cokernel
-  order over a finite-index subring of a finite product of PIDs.
+* {forward}`Matrix.piIdeal_le_range_mulVecLin_of_finite`,
+  {forward}`Matrix.cokernelQuotientEquivOfFinite`,
+  {forward}`Matrix.card_quotient_range_mulVecLin_map_mk_of_finite`: cokernel invariance modulo a
+  finite ideal.
+* {forward}`Matrix.cokernelMapRingEquiv`: additive equivalence of cokernels induced by a ring
+  equivalence.
+* {forward}`Matrix.subsingleton_quotient_range_mulVecLin_of_isUnit_det`: the cokernel of a square
+  matrix with unit determinant is trivial.
+* {forward}`Matrix.cardQuot_range_mulVecLin_ne_zero`: $`C R^{\iota}` has finite index if $`(\det C)`
+  has.
+* {forward}`Matrix.relIndex_comap_mulVecLin_map_eq_cardQuot`: along an injective algebra
+  $`R \subseteq T`, for $`C` over $`R` invertible over $`T`, the index of $`R^{\iota}` in
+  $`\{y : C y \in R^{\iota}\}` is the order of the cokernel of $`C` over $`R`.
+* {forward}`Matrix.finite_quotient_range_mulVecLin_subring_iff`,
+  {forward}`Matrix.card_quotient_range_mulVecLin_subring`: cokernel comparison along a finite-index
+  subring.
+* {forward}`Matrix.cokernelPiLinearEquiv`: coordinatewise decomposition of a matrix cokernel over
+  $`\prod_{k} R(k)`.
+* {forward}`Matrix.card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi`,
+  {forward}`Matrix.finite_quotient_range_mulVecLin_iff_finite_quotient_span_det_of_subring_pi`:
+  cokernel order over a finite-index subring of a finite product of PIDs.
 -/
 
 public section
@@ -78,9 +97,9 @@ section FiniteIdeal
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
   (I : Ideal R) [Finite I]
 
-/-- If `I` is a finite ideal of `R` and `A.det ∈ nonZeroDivisors R`, then `I^ι` is contained in the
-image of `A.mulVecLin`: `A.mulVecLin` restricts to an injective self-map of the finite submodule
-`I^ι`, hence a bijection. -/
+/-- If {lean}`I` is a finite ideal of {lean}`R` and {lean}`A.det ∈ nonZeroDivisors R`, then
+$`I^{\iota}` is contained in the image of {lean}`A.mulVecLin`: {lean}`A.mulVecLin` restricts to an
+injective self-map of the finite submodule $`I^{\iota}`, hence a bijection. -/
 theorem piIdeal_le_range_mulVecLin_of_finite {A : Matrix ι ι R}
     (hA : A.det ∈ nonZeroDivisors R) :
     Submodule.pi Set.univ (fun _ : ι ↦ I) ≤ LinearMap.range A.mulVecLin := by
@@ -95,9 +114,9 @@ theorem piIdeal_le_range_mulVecLin_of_finite {A : Matrix ι ι R}
   have heq := P.map_eq_self_of_finite (mulVec_injective_of_det_mem_nonZeroDivisors hA) hmap
   exact heq.symm.trans_le LinearMap.map_le_range
 
-/-- **Cokernel isomorphism modulo a finite ideal.** When `I : Ideal R` is finite and
-`A.det ∈ nonZeroDivisors R`, reducing coordinates modulo `I` identifies the cokernel of `A` with the
-cokernel of `A.map (Ideal.Quotient.mk I)`. -/
+/-- *Cokernel isomorphism modulo a finite ideal.* When {lean}`I : Ideal R` is finite and
+{lean}`A.det ∈ nonZeroDivisors R`, reducing coordinates modulo {lean}`I` identifies the cokernel of
+{lean}`A` with the cokernel of {lean}`A.map (Ideal.Quotient.mk I)`. -/
 noncomputable def cokernelQuotientEquivOfFinite {A : Matrix ι ι R}
     (hA : A.det ∈ nonZeroDivisors R) :
     ((ι → R) ⧸ LinearMap.range A.mulVecLin) ≃ₗ[R]
@@ -136,7 +155,8 @@ noncomputable def cokernelQuotientEquivOfFinite {A : Matrix ι ι R}
       simpa using Submodule.add_mem _ hrange ⟨v, rfl⟩
   exact (Submodule.quotEquivOfEq _ _ hker).trans (q.quotKerEquivOfSurjective hq_surj)
 
-/-- `cokernelQuotientEquivOfFinite` acts coordinatewise by `Ideal.Quotient.mk I` on representatives.
+/-- {name}`cokernelQuotientEquivOfFinite` acts coordinatewise by {lean}`Ideal.Quotient.mk I` on
+representatives.
 -/
 @[simp]
 theorem cokernelQuotientEquivOfFinite_mk {A : Matrix ι ι R} (hA : A.det ∈ nonZeroDivisors R)
@@ -145,7 +165,9 @@ theorem cokernelQuotientEquivOfFinite_mk {A : Matrix ι ι R} (hA : A.det ∈ no
       Submodule.Quotient.mk (fun i ↦ Ideal.Quotient.mk I (v i)) :=
   (rfl)
 
-/-- The inverse of `cokernelQuotientEquivOfFinite` lifts `fun i ↦ mk I (v i)` to `mk v`. -/
+/-- The inverse of {name}`cokernelQuotientEquivOfFinite` lifts
+{lean}`fun i ↦ Ideal.Quotient.mk I (v i)` to
+{lean}`(Submodule.Quotient.mk v : _ ⧸ LinearMap.range A.mulVecLin)`. -/
 @[simp]
 theorem cokernelQuotientEquivOfFinite_symm_mk {A : Matrix ι ι R} (hA : A.det ∈ nonZeroDivisors R)
     (v : ι → R) :
@@ -154,16 +176,16 @@ theorem cokernelQuotientEquivOfFinite_symm_mk {A : Matrix ι ι R} (hA : A.det �
       Submodule.Quotient.mk v :=
   (cokernelQuotientEquivOfFinite I hA).symm_apply_eq.mpr (rfl)
 
-/-- If `I` is a finite ideal and `A.det ∈ nonZeroDivisors R`, the cokernel of
-`A.map (Ideal.Quotient.mk I)` is finite if and only if the cokernel of `A` is finite. -/
+/-- If {lean}`I` is a finite ideal and {lean}`A.det ∈ nonZeroDivisors R`, the cokernel of
+{lean}`A.map (Ideal.Quotient.mk I)` is finite if and only if the cokernel of {lean}`A` is finite. -/
 theorem finite_quotient_range_mulVecLin_map_mk_iff_of_finite {A : Matrix ι ι R}
     (hA : A.det ∈ nonZeroDivisors R) :
     Finite ((ι → R ⧸ I) ⧸ LinearMap.range (A.map (Ideal.Quotient.mk I)).mulVecLin) ↔
       Finite ((ι → R) ⧸ LinearMap.range A.mulVecLin) :=
   (cokernelQuotientEquivOfFinite I hA).symm.toEquiv.finite_iff
 
-/-- If `I` is a finite ideal and `A.det ∈ nonZeroDivisors R`, reducing `A` modulo `I` preserves the
-`Nat.card` of its cokernel (`0` when infinite). -/
+/-- If {lean}`I` is a finite ideal and {lean}`A.det ∈ nonZeroDivisors R`, reducing {lean}`A` modulo
+{lean}`I` preserves the {name}`Nat.card` of its cokernel ($`0` when infinite). -/
 theorem card_quotient_range_mulVecLin_map_mk_of_finite {A : Matrix ι ι R}
     (hA : A.det ∈ nonZeroDivisors R) :
     Nat.card ((ι → R ⧸ I) ⧸ LinearMap.range (A.map (Ideal.Quotient.mk I)).mulVecLin) =
@@ -193,14 +215,15 @@ noncomputable def cokernelMapRingEquiv (e : R₁ ≃+* R₂) (A : Matrix m n R�
         refine ⟨A.mulVecLin fun j ↦ e.symm (u j), ⟨_, rfl⟩, funext fun i ↦ ?_⟩
         simp [mulVec, dotProduct]
 
-/-- `cokernelMapRingEquiv e A` acts coordinatewise by `e` on representatives. -/
+/-- {lean}`cokernelMapRingEquiv e A` acts coordinatewise by {lean}`e` on representatives. -/
 @[simp]
 theorem cokernelMapRingEquiv_mk (e : R₁ ≃+* R₂) (A : Matrix m n R₁) (v : m → R₁) :
     cokernelMapRingEquiv e A (Submodule.Quotient.mk v) =
       Submodule.Quotient.mk (fun i ↦ e (v i)) :=
   (rfl)
 
-/-- `(cokernelMapRingEquiv e A).symm` acts coordinatewise by `e.symm` on representatives. -/
+/-- {lean}`(cokernelMapRingEquiv e A).symm` acts coordinatewise by {lean}`e.symm` on
+representatives. -/
 @[simp]
 theorem cokernelMapRingEquiv_symm_mk (e : R₁ ≃+* R₂) (A : Matrix m n R₁) (v : m → R₂) :
     (cokernelMapRingEquiv e A).symm (Submodule.Quotient.mk v) =
@@ -209,16 +232,17 @@ theorem cokernelMapRingEquiv_symm_mk (e : R₁ ≃+* R₂) (A : Matrix m n R₁)
 
 end RingEquiv
 
-/-- The cokernel `R^ι ⧸ A R^ι` of a square matrix `A` over a commutative ring with unit
-determinant is trivial, since `A` is then invertible. -/
+/-- The cokernel $`R^{\iota} / A R^{\iota}` of a square matrix {lean}`A` over a commutative ring
+with unit determinant is trivial, since {lean}`A` is then invertible. -/
 theorem subsingleton_quotient_range_mulVecLin_of_isUnit_det {R ι : Type*} [CommRing R]
     [Fintype ι] [DecidableEq ι] {A : Matrix ι ι R} (hA : IsUnit A.det) :
     Subsingleton ((ι → R) ⧸ LinearMap.range A.mulVecLin) :=
   Submodule.Quotient.subsingleton_iff.2 <| LinearMap.range_eq_top.2 <|
     mulVec_surjective_iff_isUnit.2 <| (isUnit_iff_isUnit_det A).2 hA
 
-/-- If the ideal `(det C)` of a commutative ring `R` has finite index, then so has the image
-`C R^ι` of the square matrix `C`: it contains `(det C) R^ι` by Cramer's rule. -/
+/-- If the ideal {lean}`(det C)` of a commutative ring {lean}`R` has finite index, then so has the
+image $`C R^{\iota}` of the square matrix {lean}`C`: it contains $`(\det C) R^{\iota}` by Cramer's
+rule. -/
 theorem cardQuot_range_mulVecLin_ne_zero {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
     {C : Matrix ι ι R} (h : (Ideal.span {C.det}).cardQuot ≠ 0) :
     (LinearMap.range C.mulVecLin).cardQuot ≠ 0 := by
@@ -243,9 +267,10 @@ section Algebra
 
 variable {R T ι : Type*} [CommRing R] [CommRing T] [Algebra R T] [Fintype ι] [DecidableEq ι]
 
-/-- Let `R ⊆ T` be an injective algebra and `C` a square matrix over `R` that is invertible over
-`T`. The index of `R^ι` in `{y ∈ T^ι : C y ∈ R^ι}` is the order of the cokernel of `C` over `R`:
-multiplication by `C` maps the pair onto `(R^ι, C R^ι)`. -/
+/-- Let $`R \subseteq T` be an injective algebra and {lean}`C` a square matrix over {lean}`R` that
+is invertible over {lean}`T`. The index of $`R^{\iota}` in
+$`\{y \in T^{\iota} : C y \in R^{\iota}\}` is the order of the cokernel of {lean}`C` over {lean}`R`:
+multiplication by {lean}`C` maps the pair onto $`(R^{\iota}, C R^{\iota})`. -/
 theorem relIndex_comap_mulVecLin_map_eq_cardQuot (hf : Function.Injective (algebraMap R T))
     {C : Matrix ι ι R} (hC : IsUnit (C.map (algebraMap R T)).det) :
     (LinearMap.range ((Algebra.linearMap R T).compLeft ι)).toAddSubgroup.relIndex
@@ -303,9 +328,12 @@ section Subring
 variable {R ι : Type*} [CommRing R] [Fintype ι]
   {S : Subring R} [S.toAddSubgroup.FiniteIndex]
 
-/-- **Cokernel cardinality along a finite-index subring.** If `S` has finite additive index in `R`
-and `(A.det : R) ∈ nonZeroDivisors R`, then `(ι → S) ⧸ range A.mulVecLin` and
-`(ι → R) ⧸ range (A.map S.subtype).mulVecLin` have the same `Nat.card` (`0` when infinite). -/
+/-- *Cokernel cardinality along a finite-index subring.* If {lean}`S` has finite additive index in
+{lean}`R` and {lean}`(A.det : R) ∈ nonZeroDivisors R`, then
+$`(\iota \to S) / \operatorname{range}(\operatorname{mulVecLin}(A))` and
+$`(\iota \to R) / \operatorname{range}(\operatorname{mulVecLin}(\operatorname{map}(A, \operatorname{subtype}(S))))`
+have the same {name}`Nat.card` ($`0` when infinite).
+-/
 theorem card_quotient_range_mulVecLin_subring [DecidableEq ι] {A : Matrix ι ι S}
     (hA : (A.det : R) ∈ nonZeroDivisors R) :
     Nat.card ((ι → S) ⧸ LinearMap.range A.mulVecLin) =
@@ -335,8 +363,9 @@ theorem card_quotient_range_mulVecLin_subring [DecidableEq ι] {A : Matrix ι ι
     AddSubgroup.index_range_eq_of_comp_subtype (H := H) hinj hcomp,
     ← LinearMap.range_toAddSubgroup, ← Submodule.cardQuot, Submodule.cardQuot_apply]
 
-/-- If `S` has finite additive index in `R` and `(A.det : R) ∈ nonZeroDivisors R`, the cokernel of
-`A` over `S` is finite if and only if the cokernel of `A.map S.subtype` over `R` is finite. -/
+/-- If {lean}`S` has finite additive index in {lean}`R` and {lean}`(A.det : R) ∈ nonZeroDivisors R`,
+the cokernel of {lean}`A` over {lean}`S` is finite if and only if the cokernel of
+{lean}`A.map S.subtype` over {lean}`R` is finite. -/
 theorem finite_quotient_range_mulVecLin_subring_iff [DecidableEq ι] {A : Matrix ι ι S}
     (hA : (A.det : R) ∈ nonZeroDivisors R) :
     Finite ((ι → S) ⧸ LinearMap.range A.mulVecLin) ↔
@@ -349,9 +378,10 @@ section Pi
 
 variable {κ m n : Type*} {R : κ → Type*} [∀ k, CommRing (R k)] [Fintype n]
 
-/-- Over a product of commutative rings `∏ k, R k`, the cokernel of a matrix `A` decomposes as the
-product of the cokernels of its projections `A.map (Pi.evalRingHom R k)`. Neither decidable
-equality nor finiteness of `m` or `κ` is needed. -/
+/-- Over a product of commutative rings $`\prod_{k} R(k)`, the cokernel of a matrix {lean}`A`
+decomposes as the product of the cokernels of its projections
+{lean}`fun k ↦ A.map (Pi.evalRingHom R k)`. Neither decidable equality nor finiteness of {lean}`m`
+or {lean}`κ` is needed. -/
 noncomputable def cokernelPiLinearEquiv (A : Matrix m n (∀ k, R k)) :
     ((m → ∀ k, R k) ⧸ LinearMap.range A.mulVecLin) ≃ₗ[∀ k, R k]
       ∀ k, ((m → R k) ⧸ LinearMap.range (A.map (Pi.evalRingHom R k)).mulVecLin) := by
@@ -384,15 +414,18 @@ noncomputable def cokernelPiLinearEquiv (A : Matrix m n (∀ k, R k)) :
       simpa [mulVec, dotProduct] using hik
   exact (Submodule.quotEquivOfEq _ _ hker).trans (φ.quotKerEquivOfSurjective hsurj)
 
-/-- Evaluating `cokernelPiLinearEquiv A` on `mk v` at factor `k` gives `mk (fun i ↦ v i k)`. -/
+/-- Evaluating {lean}`cokernelPiLinearEquiv A` on
+{lean}`(Submodule.Quotient.mk v : _ ⧸ LinearMap.range A.mulVecLin)` at factor {lean}`k` gives
+{lean}`(Submodule.Quotient.mk (fun i ↦ v i k) : _ ⧸ LinearMap.range (A.map (Pi.evalRingHom R k)).mulVecLin)`.
+-/
 @[simp]
 theorem cokernelPiLinearEquiv_mk (A : Matrix m n (∀ k, R k)) (v : m → ∀ k, R k) (k : κ) :
     cokernelPiLinearEquiv A (Submodule.Quotient.mk v) k =
       Submodule.Quotient.mk (fun i ↦ v i k) :=
   (rfl)
 
-/-- `(cokernelPiLinearEquiv A).symm` assembles factorwise classes `mk (v k)` into
-`mk (fun i k ↦ v k i)`. -/
+/-- {lean}`(cokernelPiLinearEquiv A).symm` assembles factorwise classes $`\operatorname{mk}(v(k))`
+into {lean}`(Submodule.Quotient.mk (fun i k ↦ v k i) : _ ⧸ LinearMap.range A.mulVecLin)`. -/
 @[simp]
 theorem cokernelPiLinearEquiv_symm_mk (A : Matrix m n (∀ k, R k)) (v : ∀ k, m → R k) :
     (cokernelPiLinearEquiv A).symm (fun k ↦ Submodule.Quotient.mk (v k)) =
@@ -407,7 +440,7 @@ variable {κ ι : Type*} [Finite κ] {D : κ → Type*}
   [∀ k, CommRing (D k)] [∀ k, IsDomain (D k)] [∀ k, IsPrincipalIdealRing (D k)]
   [Fintype ι] [DecidableEq ι]
 
-/-- Helper case where every factor `D k` is already an infinite principal ideal domain. -/
+/-- Helper case where every factor $`D(k)` is already an infinite principal ideal domain. -/
 private theorem card_quotient_range_mulVecLin_eq_of_infinite_pid [∀ k, Infinite (D k)]
     {S : Subring (∀ k, D k)} [S.toAddSubgroup.FiniteIndex]
     {A : Matrix ι ι S} (hA : A.det ∈ nonZeroDivisors S) :
@@ -437,11 +470,11 @@ private theorem card_quotient_range_mulVecLin_eq_of_infinite_pid [∀ k, Infinit
     _ = Nat.card (S ⧸ Ideal.span {A.det}) :=
         (S.natCard_quotient_span_singleton hdet_coe).symm
 
-/-- **Cokernel order over a finite-index subring of a finite product of principal ideal domains.**
-If `S` has finite additive index in `∏ k, D k` (each `D k` a principal ideal domain, finite or
-infinite) and `A : Matrix ι ι S` has `A.det ∈ nonZeroDivisors S`, then
-`(ι → S) ⧸ LinearMap.range A.mulVecLin` and `S ⧸ Ideal.span {A.det}` have the same `Nat.card`
-(`0` when infinite). -/
+/-- *Cokernel order over a finite-index subring of a finite product of principal ideal domains.* If
+{lean}`S` has finite additive index in {lean}`∀ k, D k` (each $`D(k)` a principal ideal domain,
+finite or infinite) and {lean}`A : Matrix ι ι S` has {lean}`A.det ∈ nonZeroDivisors S`, then
+{lean}`(ι → S) ⧸ LinearMap.range A.mulVecLin` and {lean}`S ⧸ Ideal.span {A.det}` have the same
+{name}`Nat.card` ($`0` when infinite). -/
 theorem card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi
     {S : Subring (∀ k, D k)} [S.toAddSubgroup.FiniteIndex]
     {A : Matrix ι ι S} (hA : A.det ∈ nonZeroDivisors S) :
@@ -477,8 +510,9 @@ theorem card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi
     _ = Nat.card (S ⧸ Ideal.span {A.det}) :=
         Nat.card_congr (K.quotientSpanSingletonQuotientEquivOfFinite hA).toEquiv
 
-/-- Under the hypotheses of `card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi`,
-the cokernel of `A` is finite if and only if `S ⧸ Ideal.span {A.det}` is finite. -/
+/-- Under the hypotheses of
+{name}`card_quotient_range_mulVecLin_eq_card_quotient_span_det_of_subring_pi`, the cokernel of
+{lean}`A` is finite if and only if {lean}`S ⧸ Ideal.span {A.det}` is finite. -/
 theorem finite_quotient_range_mulVecLin_iff_finite_quotient_span_det_of_subring_pi
     {S : Subring (∀ k, D k)} [S.toAddSubgroup.FiniteIndex]
     {A : Matrix ι ι S} (hA : A.det ∈ nonZeroDivisors S) :

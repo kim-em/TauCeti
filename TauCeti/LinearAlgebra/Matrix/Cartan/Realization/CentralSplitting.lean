@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central splittings of Cartan realizations
@@ -14,13 +17,17 @@ Every realization contains a minimal sub-realization, with a complementary
 subspace annihilated by all simple roots. Thus an arbitrary realization differs from a minimal
 one only by central directions. We compute the dimension of these extra central directions.
 
-For the construction `CartanRealization.restrict` in `Realization/Basic.lean`, we characterize
-minimality by `cartanCenter ⊓ M ≤ corootSpan` in `isMinimal_restrict_iff`. We then prove the
-central splitting and compute the dimension of a complement to any minimal sub-realization.
-The realization morphisms `Hom.ofRestrict` and `Hom.toRestrict` give the inclusion and projection
-along a central complement.
+For the construction {name (full := TauCeti.CartanRealization.restrict)}`CartanRealization.restrict`
+in {module}`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic`, we characterize minimality by
+$`\operatorname{cartanCenter} \sqcap M \le \operatorname{corootSpan}` in
+{forward (full := TauCeti.CartanRealization.isMinimal_restrict_iff)}`isMinimal_restrict_iff`. We
+then prove the central splitting and compute the dimension of a complement to any minimal
+sub-realization. The realization morphisms
+{forward (full := TauCeti.CartanRealization.Hom.ofRestrict)}`Hom.ofRestrict` and
+{forward (full := TauCeti.CartanRealization.Hom.toRestrict)}`Hom.toRestrict` give the inclusion and
+projection along a central complement.
 
-The mathematical source is V. G. Kac, *Infinite-dimensional Lie algebras*, third edition,
+The mathematical source is V. G. Kac, _Infinite-dimensional Lie algebras_, third edition,
 §1.1, Proposition 1.1 and Proposition 1.6.
 -/
 

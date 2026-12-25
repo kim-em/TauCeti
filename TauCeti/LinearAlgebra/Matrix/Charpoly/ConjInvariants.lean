@@ -17,65 +17,72 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Univ
 import Mathlib.LinearAlgebra.Vandermonde
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugation invariants of square matrices are the characteristic polynomial coefficients
 
-Let `n` be a finite index type with `d = Fintype.card n` elements. The coefficients
-`c₀, …, c_{d-1}` of the characteristic polynomial of the generic matrix `(X i j)` are polynomial
-functions on the square matrices `Matrix n n R` invariant under conjugation. This file shows that
-they are algebraically independent over every commutative ring, and that over an infinite field
-`K` they generate the ring of conjugation invariants:
+Let $`n` be a finite index type with $`d` the cardinality {name}`Fintype.card` of $`n` elements. The
+coefficients $`c_0, \ldots, c_{d-1}` of the characteristic polynomial of the generic matrix
+$`(X(i, j))` are polynomial functions on the square matrices {forward_lean}`Matrix n n R` invariant
+under conjugation. This file shows that they are algebraically independent over every commutative
+ring, and that over an infinite field $`K` they generate the ring of conjugation invariants:
 
-`K[c₀, …, c_{d-1}] ≅ K[gl_n]^{GL_n}`
+$`K[c_0, \ldots, c_{d-1}] \cong K[gl_n]^{\operatorname{GL}_n}`
 
-(`TauCeti.Matrix.conjInvariantsEquiv`). This is Chevalley restriction for `gl_n`: the adjoint
-quotient of `gl_n` is the affine space `𝔸^d`, with quotient map the non-leading coefficients of the
-characteristic polynomial, recorded from the constant coefficient upward.
+({forward}`TauCeti.Matrix.conjInvariantsEquiv`). This is Chevalley restriction for $`gl_n`: the
+adjoint quotient of $`gl_n` is the affine space $`\mathbb{A}^d`, with quotient map the non-leading
+coefficients of the characteristic polynomial, recorded from the constant coefficient upward.
 
 Both halves use the companion matrix of the free monic polynomial
-`T ^ d + c_{d-1} T ^ (d-1) + ⋯ + c₀`, indexed by `n` along `Fintype.equivFin n`, which is a section
-of the characteristic polynomial map. Its characteristic
-polynomial has coefficients `c₀, …, c_{d-1}`, so the coefficient map has a left inverse, the
-pullback along this section. Conversely, a matrix `Z` with a cyclic vector is conjugate to the
-companion matrix of its characteristic polynomial
-(`Matrix.exists_mul_mul_inv_eq_reindex_companion`), so a conjugation invariant `P` and the
-pullback of its restriction to companion matrices agree at `Z`. A matrix has the cyclic vector
-`(1, …, 1)` when the determinant of the vectors `Z ^ k (1, …, 1)` is nonzero; this determinant is
-a polynomial function of `Z` which is nonzero, because at a diagonal matrix with distinct entries
-it is a Vandermonde determinant. Over an infinite field the two polynomial functions therefore
-agree after multiplication by a nonzero polynomial, hence agree.
+$`T^d + c_{d-1} T^{d-1} + \cdots + c_0`, indexed by $`n` along {name}`Fintype.equivFin` of $`n`,
+which is a section of the characteristic polynomial map. Its characteristic polynomial has
+coefficients $`c_0, \ldots, c_{d-1}`, so the coefficient map has a left inverse, the pullback along
+this section. Conversely, a matrix $`Z` with a cyclic vector is conjugate to the companion matrix of
+its characteristic polynomial ({name}`Matrix.exists_mul_mul_inv_eq_reindex_companion`), so a
+conjugation invariant $`P` and the pullback of its restriction to companion matrices agree at $`Z`.
+A matrix has the cyclic vector $`(1, \ldots, 1)` when the determinant of the vectors
+$`Z^k (1, \ldots, 1)` is nonzero; this determinant is a polynomial function of $`Z` which is
+nonzero, because at a diagonal matrix with distinct entries it is a Vandermonde determinant. Over an
+infinite field the two polynomial functions therefore agree after multiplication by a nonzero
+polynomial, hence agree.
 
-The field must be infinite, because `TauCeti.Matrix.conjInvariants` asks for invariance only at
-the points with values in the field. Over `𝔽₂` in size two, `X₀₀ ^ 2 - X₀₀` vanishes at every
-point, so it is a conjugation invariant. It is not a polynomial in `c₀, c₁`: over `𝔽₄ = 𝔽₂(ω)` the
-matrices `diag(ω, 0)` and `diag(0, ω)` have the same characteristic polynomial, but it takes the
-values `1` and `0` there.
+The field must be infinite, because {name}`TauCeti.Matrix.conjInvariants` asks for invariance only
+at the points with values in the field. Over $`\mathbb{F}_2` in size two, $`X_{00}^2 - X_{00}`
+vanishes at every point, so it is a conjugation invariant. It is not a polynomial in $`c_0, c_1`:
+over $`\mathbb{F}_4 = \mathbb{F}_2(\omega)` the matrices $`\operatorname{diag}(\omega, 0)` and
+$`\operatorname{diag}(0, \omega)` have the same characteristic polynomial, but it takes the values
+$`1` and $`0` there.
 
 ## Main definitions
 
-* `TauCeti.Matrix.charpolyCoeffAlgHom`: the algebra map `R[c₀, …, c_{d-1}] → R[gl_n]` sending
-  `cᵢ` to the `i`-th coefficient of the characteristic polynomial of the generic matrix.
-* `TauCeti.Matrix.companionSection`: the companion matrix of the free monic polynomial, a section
-  of the characteristic polynomial coefficients.
-* `TauCeti.Matrix.companionPullback`: restriction of polynomial functions on `gl_n` to companion
-  matrices, a left inverse of `TauCeti.Matrix.charpolyCoeffAlgHom`.
-* `TauCeti.Matrix.conjInvariantsEquiv`: over an infinite field, the isomorphism
-  `K[c₀, …, c_{d-1}] ≃ K[gl_n]^{GL_n}`, with inverse restriction to companion matrices.
+* {forward}`TauCeti.Matrix.charpolyCoeffAlgHom`: the algebra map
+  $`R[c_0, \ldots, c_{d-1}] \to R[gl_n]` sending $`c_i` to the $`i`-th coefficient of the
+  characteristic polynomial of the generic matrix.
+* {forward}`TauCeti.Matrix.companionSection`: the companion matrix of the free monic polynomial, a
+  section of the characteristic polynomial coefficients.
+* {forward}`TauCeti.Matrix.companionPullback`: restriction of polynomial functions on $`gl_n` to
+  companion matrices, a left inverse of {forward}`TauCeti.Matrix.charpolyCoeffAlgHom`.
+* {forward}`TauCeti.Matrix.conjInvariantsEquiv`: over an infinite field, the isomorphism
+  $`K[c_0, \ldots, c_{d-1}] \simeq K[gl_n]^{\operatorname{GL}_n}`, with inverse restriction to
+  companion matrices.
 
 ## Main results
 
-* `TauCeti.Matrix.eval_charpolyCoeffAlgHom`: the value at a matrix `Z` of the image of `Q` is the
-  value of `Q` at the coefficients of the characteristic polynomial of `Z`.
-* `TauCeti.Matrix.charpolyCoeffAlgHom_injective`: the coefficients are algebraically independent.
-* `TauCeti.Matrix.range_charpolyCoeffAlgHom`: over an infinite field, they generate the
+* {forward}`TauCeti.Matrix.eval_charpolyCoeffAlgHom`: the value at a matrix $`Z` of the image of
+  $`Q` is the value of $`Q` at the coefficients of the characteristic polynomial of $`Z`.
+* {forward}`TauCeti.Matrix.charpolyCoeffAlgHom_injective`: the coefficients are algebraically
+  independent.
+* {forward}`TauCeti.Matrix.range_charpolyCoeffAlgHom`: over an infinite field, they generate the
   conjugation invariants.
 
 ## References
 
-* B. C. Ngô, *Le lemme fondamental pour les algèbres de Lie*, Publ. Math. IHÉS 111 (2010), §1.1,
+* B. C. Ngô, _Le lemme fondamental pour les algèbres de Lie_, Publ. Math. IHÉS 111 (2010), §1.1,
   Théorème 1.1.1 (Chevalley restriction) and the description of the characteristic map of
-  `gl_n`, arXiv:0801.0446.
+  $`gl_n`, arXiv:0801.0446.
 -/
 
 public section
@@ -89,25 +96,27 @@ section CommRing
 
 variable (R : Type*) [CommRing R] (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- The algebra map `R[c₀, …, c_{d-1}] → R[gl_n]`, with `d = Fintype.card n`, sending the variable
-`cᵢ` to the `i`-th coefficient of the characteristic polynomial of the generic matrix
-`Matrix.mvPolynomialX n n R`. Over an infinite field it is an isomorphism onto the conjugation
-invariants (`TauCeti.Matrix.conjInvariantsEquiv`). -/
+/-- The algebra map $`R[c_0, \ldots, c_{d-1}] \to R[gl_n]`, with $`d` the cardinality
+{name}`Fintype.card` of $`n`, sending the variable $`c_i` to the $`i`-th coefficient of the
+characteristic polynomial of the generic matrix {lean}`Matrix.mvPolynomialX n n R`. Over an infinite
+field it is an isomorphism onto the conjugation invariants
+({forward}`TauCeti.Matrix.conjInvariantsEquiv`). -/
 noncomputable def charpolyCoeffAlgHom :
     MvPolynomial (Fin (Fintype.card n)) R →ₐ[R] MvPolynomial (n × n) R :=
   aeval fun i ↦ (Matrix.mvPolynomialX n n R).charpoly.coeff i
 
 variable {R n}
 
-/-- `TauCeti.Matrix.charpolyCoeffAlgHom` sends `cᵢ` to the `i`-th coefficient of the
+/-- {name}`TauCeti.Matrix.charpolyCoeffAlgHom` sends $`c_i` to the {lean}`i`-th coefficient of the
 characteristic polynomial of the generic matrix. -/
 @[simp]
 theorem charpolyCoeffAlgHom_X (i : Fin (Fintype.card n)) :
     charpolyCoeffAlgHom R n (X i) = (Matrix.mvPolynomialX n n R).charpoly.coeff i :=
   aeval_X _ _
 
-/-- The value at a matrix `Z` of the image of `Q` under `TauCeti.Matrix.charpolyCoeffAlgHom` is the
-value of `Q` at the coefficients of the characteristic polynomial of `Z`. -/
+/-- The value at a matrix {lean}`Z` of the image of {lean}`Q` under
+{name}`TauCeti.Matrix.charpolyCoeffAlgHom` is the value of {lean}`Q` at the coefficients of the
+characteristic polynomial of {lean}`Z`. -/
 @[simp]
 theorem eval_charpolyCoeffAlgHom {Z : Matrix n n R} (Q : MvPolynomial (Fin (Fintype.card n)) R) :
     eval (fun p ↦ Z p.1 p.2) (charpolyCoeffAlgHom R n Q) =
@@ -130,29 +139,31 @@ theorem charpolyCoeffAlgHom_mem_conjInvariants (Q : MvPolynomial (Fin (Fintype.c
 
 variable (R n) in
 /-- The companion section: the companion matrix of the free monic polynomial
-`T ^ d + c_{d-1} T ^ (d-1) + ⋯ + c₀` (`Polynomial.freeMonic`), `d = Fintype.card n`, with
-coefficients the variables `c = (c₀, …, c_{d-1})`, indexed by `n` along `Fintype.equivFin n`.
-Its characteristic polynomial is the free monic polynomial, so it is a section of the
-characteristic polynomial coefficients. -/
+$`T^d + c_{d-1} T^{d-1} + \cdots + c_0` ({name}`Polynomial.freeMonic`), $`d` the cardinality
+{name}`Fintype.card` of $`n`, with coefficients the variables $`c = (c_0, \ldots, c_{d-1})`, indexed
+by {lean}`n` along {lean}`Fintype.equivFin n`. Its characteristic polynomial is the free monic
+polynomial, so it is a section of the characteristic polynomial coefficients. -/
 noncomputable def companionSection [Nontrivial R] :
     Matrix n n (MvPolynomial (Fin (Fintype.card n)) R) :=
   let e := (finCongr (Polynomial.natDegree_freeMonic R _)).trans (Fintype.equivFin n).symm
   Matrix.reindex e e (Polynomial.freeMonic R (Fintype.card n)).companion
 
 variable (R n) in
-/-- The pullback of polynomial functions on `gl_n` along the companion section
-`TauCeti.Matrix.companionSection`, which sends `c = (c₀, …, c_{d-1})`, `d = Fintype.card n`, to the
-companion matrix of the free monic polynomial `T ^ d + c_{d-1} T ^ (d-1) + ⋯ + c₀`. It is a left
-inverse of `TauCeti.Matrix.charpolyCoeffAlgHom`
-(`TauCeti.Matrix.companionPullback_comp_charpolyCoeffAlgHom`), and over an infinite field it
-induces the inverse of `TauCeti.Matrix.conjInvariantsEquiv`. -/
+/-- The pullback of polynomial functions on $`gl_n` along the companion section
+{name}`TauCeti.Matrix.companionSection`, which sends $`c = (c_0, \ldots, c_{d-1})`, $`d` the
+cardinality {name}`Fintype.card` of $`n`, to the companion matrix of the free monic polynomial
+$`T^d + c_{d-1} T^{d-1} + \cdots + c_0`. It is a left inverse of
+{name}`TauCeti.Matrix.charpolyCoeffAlgHom`
+({forward}`TauCeti.Matrix.companionPullback_comp_charpolyCoeffAlgHom`), and over an infinite field
+it induces the inverse of {forward}`TauCeti.Matrix.conjInvariantsEquiv`. -/
 noncomputable def companionPullback [Nontrivial R] :
     MvPolynomial (n × n) R →ₐ[R] MvPolynomial (Fin (Fintype.card n)) R :=
   aeval fun p ↦ companionSection R n p.1 p.2
 
 omit [DecidableEq n] in
-/-- The companion section `TauCeti.Matrix.companionSection` is the companion matrix of the free
-monic polynomial `Polynomial.freeMonic`, indexed by `n` along `Fintype.equivFin n`. -/
+/-- The companion section {name}`TauCeti.Matrix.companionSection` is the companion matrix of the
+free monic polynomial {name}`Polynomial.freeMonic`, indexed by {lean}`n` along
+{lean}`Fintype.equivFin n`. -/
 theorem companionSection_eq_reindex [Nontrivial R] :
     companionSection R n =
       Matrix.reindex
@@ -162,23 +173,23 @@ theorem companionSection_eq_reindex [Nontrivial R] :
   rw [companionSection]
 
 omit [DecidableEq n] in
-/-- `TauCeti.Matrix.companionPullback` sends the variable `X (a, b)` to the `(a, b)` entry of the
-companion section. -/
+/-- {name}`TauCeti.Matrix.companionPullback` sends the variable $`X(a, b)` to the $`(a, b)` entry of
+the companion section. -/
 @[simp]
 theorem companionPullback_X [Nontrivial R] (p : n × n) :
     companionPullback R n (X p) = companionSection R n p.1 p.2 :=
   aeval_X _ _
 
 omit [DecidableEq n] in
-/-- `TauCeti.Matrix.companionPullback` sends the generic matrix to the companion section. -/
+/-- {name}`TauCeti.Matrix.companionPullback` sends the generic matrix to the companion section. -/
 @[simp]
 theorem mvPolynomialX_map_companionPullback [Nontrivial R] :
     (Matrix.mvPolynomialX n n R).map (companionPullback R n) = companionSection R n := by
   ext a b
   simp
 
-/-- The characteristic polynomial of the companion section `TauCeti.Matrix.companionSection` is the
-free monic polynomial `Polynomial.freeMonic`. -/
+/-- The characteristic polynomial of the companion section {name}`TauCeti.Matrix.companionSection`
+is the free monic polynomial {name}`Polynomial.freeMonic`. -/
 @[simp]
 theorem charpoly_companionSection [Nontrivial R] :
     (companionSection R n).charpoly = Polynomial.freeMonic R (Fintype.card n) := by
@@ -186,9 +197,10 @@ theorem charpoly_companionSection [Nontrivial R] :
     Polynomial.charpoly_companion (Polynomial.monic_freeMonic R _)]
 
 omit [DecidableEq n] in
-/-- `TauCeti.Matrix.companionPullback` is restriction to companion matrices: its value at the
-coefficients of a polynomial `q` of degree `Fintype.card n` is the value of the original polynomial
-at the companion matrix of `q`, indexed by `n` along `Fintype.equivFin n`. -/
+/-- {name}`TauCeti.Matrix.companionPullback` is restriction to companion matrices: its value at the
+coefficients of a polynomial {lean}`q` of degree {lean}`Fintype.card n` is the value of the original
+polynomial at the companion matrix of {lean}`q`, indexed by {lean}`n` along
+{lean}`Fintype.equivFin n`. -/
 theorem eval_coeff_companionPullback [Nontrivial R] (q : R[X])
     (hq : q.natDegree = Fintype.card n) (P : MvPolynomial (n × n) R) :
     eval (fun i : Fin (Fintype.card n) ↦ q.coeff i) (companionPullback R n P) =
@@ -201,7 +213,8 @@ theorem eval_coeff_companionPullback [Nontrivial R] (q : R[X])
     apply_ite (eval _)]
 
 /-- The companion section is a section of the characteristic polynomial coefficients, so
-`TauCeti.Matrix.companionPullback` is a left inverse of `TauCeti.Matrix.charpolyCoeffAlgHom`. -/
+{name}`TauCeti.Matrix.companionPullback` is a left inverse of
+{name}`TauCeti.Matrix.charpolyCoeffAlgHom`. -/
 @[simp]
 theorem companionPullback_comp_charpolyCoeffAlgHom [Nontrivial R] :
     (companionPullback R n).comp (charpolyCoeffAlgHom R n) = AlgHom.id R _ := by
@@ -212,16 +225,16 @@ theorem companionPullback_comp_charpolyCoeffAlgHom [Nontrivial R] :
     charpoly_companionSection, Polynomial.coeff_map] at h
   simpa [Polynomial.coeff_freeMonic] using h.symm
 
-/-- `TauCeti.Matrix.companionPullback` undoes `TauCeti.Matrix.charpolyCoeffAlgHom`. -/
+/-- {name}`TauCeti.Matrix.companionPullback` undoes {name}`TauCeti.Matrix.charpolyCoeffAlgHom`. -/
 @[simp]
 theorem companionPullback_charpolyCoeffAlgHom [Nontrivial R]
     (Q : MvPolynomial (Fin (Fintype.card n)) R) :
     companionPullback R n (charpolyCoeffAlgHom R n Q) = Q :=
   AlgHom.congr_fun companionPullback_comp_charpolyCoeffAlgHom Q
 
-/-- **The characteristic polynomial coefficients are algebraically independent.** Over every
-commutative ring, `TauCeti.Matrix.charpolyCoeffAlgHom` is injective: the restriction to companion
-matrices is a left inverse. -/
+/-- *The characteristic polynomial coefficients are algebraically independent.* Over every
+commutative ring, {name}`TauCeti.Matrix.charpolyCoeffAlgHom` is injective: the restriction to
+companion matrices is a left inverse. -/
 theorem charpolyCoeffAlgHom_injective : Function.Injective (charpolyCoeffAlgHom R n) := by
   nontriviality R
   exact Function.LeftInverse.injective companionPullback_charpolyCoeffAlgHom
@@ -233,8 +246,9 @@ section Field
 variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
 variable (K n) in
-/-- The determinant of the vectors `Z ^ k (1, …, 1)`, `k < Fintype.card n`, as a polynomial
-function of `Z`: a matrix at which it does not vanish has the cyclic vector `(1, …, 1)`. -/
+/-- The determinant of the vectors $`Z^k (1, \ldots, 1)`, $`k` less than {name}`Fintype.card` of
+$`n`, as a polynomial function of $`Z`: a matrix at which it does not vanish has the cyclic vector
+$`(1, \ldots, 1)`. -/
 private noncomputable def krylovDet : MvPolynomial (n × n) K :=
   (Matrix.of fun a b : n ↦
     ((Matrix.mvPolynomialX n n K ^ (Fintype.equivFin n b : ℕ)) *ᵥ (fun _ ↦ 1)) a).det
@@ -247,7 +261,7 @@ private theorem eval_krylovDet {Z : Matrix n n K} :
   ext a b
   simp [Matrix.mulVec, dotProduct]
 
-/-- At a diagonal matrix with distinct entries the polynomial `krylovDet` is a Vandermonde
+/-- At a diagonal matrix with distinct entries the polynomial {name}`krylovDet` is a Vandermonde
 determinant, so it is a nonzero polynomial over an infinite field. -/
 private theorem krylovDet_ne_zero [Infinite K] : krylovDet K n ≠ 0 := by
   intro h
@@ -265,7 +279,7 @@ private theorem krylovDet_ne_zero [Infinite K] : krylovDet K n ≠ 0 := by
   exact Matrix.det_vandermonde_ne_zero_iff.2 ht h0
 
 /-- A conjugation invariant agrees with the pullback of its restriction to companion matrices at
-every matrix with the cyclic vector `(1, …, 1)`. -/
+every matrix with the cyclic vector $`(1, \ldots, 1)`. -/
 private theorem eval_charpolyCoeffAlgHom_companionPullback {P : MvPolynomial (n × n) K}
     (hP : P ∈ conjInvariants K n) {Z : Matrix n n K}
     (hZ : eval (fun p ↦ Z p.1 p.2) (krylovDet K n) ≠ 0) :
@@ -291,7 +305,7 @@ private theorem eval_charpolyCoeffAlgHom_companionPullback {P : MvPolynomial (n 
   exact mem_conjInvariants_iff.1 hP g Z
 
 /-- Over an infinite field, a conjugation invariant is the image under
-`TauCeti.Matrix.charpolyCoeffAlgHom` of its restriction to companion matrices. -/
+{name}`TauCeti.Matrix.charpolyCoeffAlgHom` of its restriction to companion matrices. -/
 private theorem charpolyCoeffAlgHom_companionPullback [Infinite K] {P : MvPolynomial (n × n) K}
     (hP : P ∈ conjInvariants K n) : charpolyCoeffAlgHom K n (companionPullback K n P) = P := by
   -- Multiply by `krylovDet`: the identity then holds at every point.
@@ -305,7 +319,7 @@ private theorem charpolyCoeffAlgHom_companionPullback [Infinite K] {P : MvPolyno
   · rw [h, zero_mul, zero_mul]
   · rw [eval_charpolyCoeffAlgHom_companionPullback hP h]
 
-/-- **Chevalley restriction for `gl_n`.** Over an infinite field, the polynomial functions on square
+/-- *Chevalley restriction for $`gl_n`.* Over an infinite field, the polynomial functions on square
 matrices invariant under conjugation are exactly the polynomials in the coefficients of the
 characteristic polynomial of the generic matrix. -/
 theorem range_charpolyCoeffAlgHom [Infinite K] :
@@ -314,10 +328,10 @@ theorem range_charpolyCoeffAlgHom [Infinite K] :
     fun _ hP ↦ ⟨_, charpolyCoeffAlgHom_companionPullback hP⟩
 
 variable (K n) in
-/-- **The adjoint quotient of `gl_n` is affine space.** Over an infinite field `K`,
-`TauCeti.Matrix.charpolyCoeffAlgHom` is an isomorphism from the polynomial ring
-`K[c₀, …, c_{d-1}]`, `d = Fintype.card n`, onto the conjugation-invariant polynomial functions on
-square matrices. -/
+/-- *The adjoint quotient of $`gl_n` is affine space.* Over an infinite field {lean}`K`,
+{name}`TauCeti.Matrix.charpolyCoeffAlgHom` is an isomorphism from the polynomial ring
+$`K[c_0, \ldots, c_{d-1}]`, $`d` the cardinality {name}`Fintype.card` of $`n`, onto the
+conjugation-invariant polynomial functions on square matrices. -/
 noncomputable def conjInvariantsEquiv [Infinite K] :
     MvPolynomial (Fin (Fintype.card n)) K ≃ₐ[K] conjInvariants K n :=
   (AlgEquiv.ofInjective _ charpolyCoeffAlgHom_injective).trans
@@ -328,8 +342,8 @@ theorem coe_conjInvariantsEquiv_apply [Infinite K] (Q : MvPolynomial (Fin (Finty
     (conjInvariantsEquiv K n Q : MvPolynomial (n × n) K) = charpolyCoeffAlgHom K n Q := by
   simp [conjInvariantsEquiv]
 
-/-- The inverse of `TauCeti.Matrix.conjInvariantsEquiv` is restriction to companion matrices,
-`TauCeti.Matrix.companionPullback`. -/
+/-- The inverse of {name}`TauCeti.Matrix.conjInvariantsEquiv` is restriction to companion matrices,
+{name}`TauCeti.Matrix.companionPullback`. -/
 @[simp]
 theorem conjInvariantsEquiv_symm_apply [Infinite K] (P : conjInvariants K n) :
     (conjInvariantsEquiv K n).symm P = companionPullback K n P :=

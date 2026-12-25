@@ -7,32 +7,40 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Column reduction steps for diagonal-power matrix factorizations
 
-Given a commutative ring `R`, a field `K` with `Algebra R K`, and a diagonal-power factorization
-`U * Y = W * diag(π ^ k)` with `W : Matrix ι ι R` and `Y ∈ SL_ι(R)`, this file establishes the
-elementary column-reduction step replacing column `i` of `W` by `v` (where `W *ᵥ a = π • v` and
-`a` is supported on columns of weight `k i`), raising `k i` by `1`, and strictly lowering `W.det`
-under divisibility when `1.updateCol i a` lies in a prescribed submonoid `H ≤ SL_ι(R)`.
+Given a commutative ring $`R`, a field $`K` with an {name}`Algebra` structure over $`R` on $`K`, and
+a diagonal-power factorization $`U \cdot Y = W \cdot \operatorname{diag}(\pi^k)` with $`W` an
+$`\iota \times \iota` {name}`Matrix` over $`R` and $`Y \in \operatorname{SL}_{\iota}(R)`, this file
+establishes the elementary column-reduction step replacing column $`i` of $`W` by $`v` (where
+$`W \mathbin{*_v} a = \pi \bullet v` and $`a` is supported on columns of weight $`k(i)`), raising
+$`k(i)` by $`1`, and strictly lowering $`\det W` under divisibility when {name}`Matrix.updateCol`
+applied to $`1`, $`i` and $`a` lies in a prescribed submonoid $`H \le \operatorname{SL}_{\iota}(R)`.
 
 ## Main results
 
-* `TauCeti.mul_diagonal_zpow_mul_updateCol`: elementary column step on `W * diag(π ^ k)`.
-* `IsUnit.det_ne_zero_of_mul_eq_mul_diagonal_zpow`: the integral factor `W` in
-  `U * Y = W * diag(π ^ k)` has nonzero determinant when `U` is invertible and `Y ∈ SL_ι(R)`.
-* `TauCeti.exists_dvdNotUnit_det_mul_diagonal_zpow`: one-step descent in `H ≤ SL_ι(R)` strictly
-  lowering `W.det` under divisibility.
+* {forward}`TauCeti.mul_diagonal_zpow_mul_updateCol`: elementary column step on
+  $`W \cdot \operatorname{diag}(\pi^k)`.
+* {forward}`IsUnit.det_ne_zero_of_mul_eq_mul_diagonal_zpow`: the integral factor $`W` in
+  $`U \cdot Y = W \cdot \operatorname{diag}(\pi^k)` has nonzero determinant when $`U` is invertible
+  and $`Y \in \operatorname{SL}_{\iota}(R)`.
+* {forward}`TauCeti.exists_dvdNotUnit_det_mul_diagonal_zpow`: one-step descent in
+  $`H \le \operatorname{SL}_{\iota}(R)` strictly lowering $`\det W` under divisibility.
 
 ## Provenance
 
-Adapted from `New.Period.hodgeMatrix_mul_map_updateCol`,
-`New.Period.exists_dvdNotUnit_det_of_mem_ker_thetaBdR`, and the nonzero-determinant step of
-`New.Period.exists_isHodgeFrame` in `src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` from
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `B_dR⁺` and `SL_ι(ℚ_p^alg)` to an arbitrary commutative ring `R`, field `K`, and
-submonoid `H ≤ SL_ι(R)`.
+Adapted from the source's column-update lemma for Hodge matrices, the source's determinant-descent
+lemma for vectors in the kernel of $`\theta` on $`B_{\mathrm{dR}}`, and the nonzero-determinant step
+of the source's existence theorem for Hodge frames in the file HodgeTateJumps.lean (under
+src/Lib/PadicHodge/Crystalline) from [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from $`B_{\mathrm{dR}}^{+}` and
+$`\operatorname{SL}_{\iota}(\mathbb{Q}_p^{\mathrm{alg}})` to an arbitrary commutative ring $`R`,
+field $`K`, and submonoid $`H \le \operatorname{SL}_{\iota}(R)`.
 -/
 
 public section
@@ -41,9 +49,10 @@ open Matrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
-/-- Column step on a diagonal-power factorization: if `a` is supported where `k x = k i` and
-`W *ᵥ a = π • v`, right-multiplying `W * diag(π ^ k)` by `1.updateCol i a` replaces column `i` of
-`W` by `v` and raises `k i` by `1`. -/
+/-- Column step on a diagonal-power factorization: if {lean}`a` is supported where $`k(x) = k(i)`
+and {lean}`W *ᵥ a = π • v`, right-multiplying $`W \cdot \operatorname{diag}(\pi^k)` by
+{name}`Matrix.updateCol` applied to $`1`, $`i` and $`a` replaces column {lean}`i` of {lean}`W` by
+{lean}`v` and raises {lean}`k i` by $`1`. -/
 theorem TauCeti.mul_diagonal_zpow_mul_updateCol {K : Type*} [Field K] [Algebra R K]
     {π : R} (hπ : algebraMap R K π ≠ 0) {W : Matrix ι ι R} {k : ι → ℤ} {i : ι}
     {a v : ι → R} (h_supp : ∀ x, k x = k i ∨ a x = 0) (hv : W *ᵥ a = π • v) :
@@ -70,8 +79,9 @@ theorem TauCeti.mul_diagonal_zpow_mul_updateCol {K : Type*} [Field K] [Algebra R
           simp [hl, Matrix.mul_apply, Matrix.diagonal, zpow_add_one₀ hπ]; ring
   · simp [hl, Matrix.mul_apply, Matrix.diagonal, Matrix.one_apply]
 
-/-- If an invertible matrix `U` over `K` satisfies `U * Y = W * diag(π ^ k)` with `Y ∈ SL_ι(R)`,
-then the integral factor `W` has nonzero determinant. -/
+/-- If an invertible matrix {lean}`U` over {lean}`K` satisfies
+$`U \cdot Y = W \cdot \operatorname{diag}(\pi^k)` with $`Y \in \operatorname{SL}_{\iota}(R)`, then
+the integral factor {lean}`W` has nonzero determinant. -/
 theorem IsUnit.det_ne_zero_of_mul_eq_mul_diagonal_zpow {K : Type*} [Field K] [Algebra R K]
     {π : R} {U : Matrix ι ι K} (hU : IsUnit U)
     {Y : Matrix.SpecialLinearGroup ι R} {W : Matrix ι ι R} {k : ι → ℤ}
@@ -88,9 +98,11 @@ theorem IsUnit.det_ne_zero_of_mul_eq_mul_diagonal_zpow {K : Type*} [Field K] [Al
   rw [hYdet, mul_one, hWdet, zero_mul] at hdet
   exact (hU.map Matrix.detMonoidHom).ne_zero hdet
 
-/-- Single column-reduction step in `H ≤ SL_ι(R)`: given `U * Y = W * diag(π ^ k)` with `Y ∈ H`,
-`W.det ≠ 0`, and `a : ι → R` supported where `k x = k i`, mapping into `π • R^ι` under `W`, and
-with `1.updateCol i a ∈ H`, produces a factorization with `DvdNotUnit W'.det W.det`. -/
+/-- Single column-reduction step in $`H \le \operatorname{SL}_{\iota}(R)`: given
+$`U \cdot Y = W \cdot \operatorname{diag}(\pi^k)` with $`Y \in H`, {lean}`W.det ≠ 0`, and
+$`a : \iota \to R` supported where $`k(x) = k(i)`, mapping into $`\pi \cdot R^{\iota}` under
+{lean}`W`, and with {name}`Matrix.updateCol` applied to $`1`, $`i` and $`a` lying in $`H`, produces
+a factorization with {lean}`∃ W' : Matrix ι ι R, DvdNotUnit W'.det W.det`. -/
 theorem TauCeti.exists_dvdNotUnit_det_mul_diagonal_zpow {K : Type*} [Field K] [Algebra R K]
     {π : R} (hπ : ¬IsUnit π) (hπK : algebraMap R K π ≠ 0)
     {H : Submonoid (Matrix.SpecialLinearGroup ι R)} {U : Matrix ι ι K}

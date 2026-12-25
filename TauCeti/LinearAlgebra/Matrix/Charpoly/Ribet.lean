@@ -7,52 +7,61 @@ module
 
 public import Mathlib.RingTheory.TwoSidedIdeal.Basic
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.PolynomialExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ribet's polynomial
 
-Let `R` be a commutative ring, `L` a commutative `R`-algebra, `Λ` an `R`-algebra and
-`ρ : Λ →ₐ[R] Matrix σ σ L` an `R`-algebra homomorphism such that `Λ` is spanned over `R` by
-elements `w` for which the characteristic polynomial of `ρ w` has all coefficients in the image of
-`R`. Let `𝔞` be a two-sided ideal of `Λ` containing the kernel of `ρ`, `y : N → Λ` a finite family
-spanning the left ideal `I`, `ρ₀ ∈ Λ`, and `B` a square matrix over `Λ` whose rows are tied to `y`
-modulo `𝔞` and `I ρ₀`: `(B *ᵥ y) i ∈ 𝔞 + I ρ₀` for every `i`.
+Let $`R` be a commutative ring, $`L` a commutative $`R`-algebra, $`\Lambda` an $`R`-algebra and
+$`\rho` from $`\Lambda` to $`\operatorname{Matrix}(\sigma, \sigma, L)`, an $`R`-algebra homomorphism
+such that $`\Lambda` is spanned over $`R` by elements $`w` for which the characteristic polynomial
+of $`\rho w` has all coefficients in the image of $`R`. Let $`\mathfrak{a}` be a two-sided ideal of
+$`\Lambda` containing the kernel of $`\rho`, $`y : N \to \Lambda` a finite family spanning the left
+ideal $`I`, $`\rho_0 \in \Lambda`, and $`B` a square matrix over $`\Lambda` whose rows are tied to
+$`y` modulo $`\mathfrak{a}` and $`I \rho_0`: $`(B *_v y)(i) \in \mathfrak{a} + I \rho_0` for every
+$`i`.
 
-`AlgHom.exists_ribet_polynomial` produces a polynomial `P ∈ R[X]` whose constant term is the
-determinant of the block matrix `(ρ (B i j))_{i,j}` and such that `z * P(ρ₀) ∈ 𝔞` for every
-`z ∈ I`; moreover the traces `tr ρ (ρ₁ * P(ρ₀))` lie in the image of `R`, and if `ρ z` is the
-scalar `δ ∈ R` for some `z ∈ I`, then `δ * tr ρ (ρ₁ * P(ρ₀))` is the trace of the image of an
-element of `𝔞`. This is the polynomial of Ribet's method for constructing congruences between
-Galois representations, where `Λ` is a group algebra and `𝔞` an ideal of elements whose traces
-lie in a prescribed module.
+{forward}`AlgHom.exists_ribet_polynomial` produces a polynomial $`P \in R[X]` whose constant term is
+the determinant of the block matrix $`(\rho (B i j))_{i,j}` and such that
+$`z \cdot P(\rho_0) \in \mathfrak{a}` for every $`z \in I`; moreover the traces
+$`tr(\rho, \rho_1 \cdot P(\rho_0))` lie in the image of $`R`, and if $`\rho z` is the scalar
+$`\delta \in R` for some $`z \in I`, then $`\delta \cdot tr(\rho, \rho_1 \cdot P(\rho_0))` is the
+trace of the image of an element of $`\mathfrak{a}`. This is the polynomial of Ribet's method for
+constructing congruences between Galois representations, where $`\Lambda` is a group algebra and
+$`\mathfrak{a}` an ideal of elements whose traces lie in a prescribed module.
 
 ## Implementation notes
 
-Writing `(B *ᵥ y) i = a i + (B₁ *ᵥ y) i * ρ₀` with `a i ∈ 𝔞`, the matrix `B - X • B₁` over the
-polynomial ring `Λ[X]`, with `X` central, kills `y` modulo `𝔞` when `Λ[X]` acts on `Λ` by left
-multiplication on the coefficients and right multiplication by `ρ₀` on `X`. Amitsur's theorem
-over the base ring `R[X]` (`AlgHom.charpoly_coeff_mem_range_of_span`) and its block form
-(`AlgHom.charpoly_comp_map_coeff_mem_range`) show that the block matrix of `B - X • B₁` has
-characteristic polynomial over `R[X]`, so the Cayley–Hamilton theorem
-(`AlgHom.exists_mul_eq_smul_one_of_charpoly_coeff_mem_range`) gives a matrix `V` over `Λ[X]` and
-`P ∈ R[X]`, the determinant of that block matrix, with `V * (B - X • B₁) = P` up to the kernel of
-`ρ`. Applied to `y`, this gives `y i * P(ρ₀) ∈ 𝔞`, and at `X = 0` the determinant is that of the
-block matrix of `B`.
+Writing $`(B *_v y)(i) = a(i) + (B_1 *_v y)(i) \cdot \rho_0` with $`a i \in \mathfrak{a}`, the
+matrix $`B - X \cdot B_1` over the polynomial ring $`\Lambda[X]`, with $`X` central, kills $`y`
+modulo $`\mathfrak{a}` when $`\Lambda[X]` acts on $`\Lambda` by left multiplication on the
+coefficients and right multiplication by $`\rho_0` on $`X`. Amitsur's theorem over the base ring
+$`R[X]` ({name}`AlgHom.charpoly_coeff_mem_range_of_span`) and its block form
+({name}`AlgHom.charpoly_comp_map_coeff_mem_range`) show that the block matrix of $`B - X \cdot B_1`
+has characteristic polynomial over $`R[X]`, so the Cayley–Hamilton theorem
+({name}`AlgHom.exists_mul_eq_smul_one_of_charpoly_coeff_mem_range`) gives a matrix $`V` over
+$`\Lambda[X]` and $`P \in R[X]`, the determinant of that block matrix, with
+$`V \cdot (B - X \cdot B_1) = P` up to the kernel of $`\rho`. Applied to $`y`, this gives
+$`y(i) \cdot P(\rho_0) \in \mathfrak{a}`, and at $`X = 0` the determinant is that of the block
+matrix of $`B`.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of `ℚ(μ_p)`*, Invent. Math.
-  **34** (1976), 151–162.
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
-  Astérisque **324** (2009), Chapter 1.
-* S. A. Amitsur, *On the characteristic polynomial of a sum of matrices*, Linear and Multilinear
-  Algebra **8** (1980), no. 3, 177–182.
+* K. A. Ribet, _A modular construction of unramified p-extensions of $`\mathbb{Q}(\mu_p)`_, Invent.
+  Math. *34* (1976), 151–162.
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
+  Astérisque *324* (2009), Chapter 1.
+* S. A. Amitsur, _On the characteristic polynomial of a sum of matrices_, Linear and Multilinear
+  Algebra *8* (1980), no. 3, 177–182.
 
 ## Provenance
 
-The statement and the route through the polynomial ring `Λ[X]` follow
-`New.Selmer.exists_ribet_polynomial` (file `src/New/Congruences/FirstOrder/RibetMethod.lean`) in
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The statement and the route through the polynomial ring $`\Lambda[X]` follow the source's theorem on
+Ribet's polynomial (file
+[src/New/Congruences/FirstOrder/RibetMethod.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Congruences/FirstOrder/RibetMethod.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -70,9 +79,10 @@ variable [Ring Λ] [Algebra R Λ] [DecidableEq N]
 
 attribute [local instance] Polynomial.algebra
 
-/-- The core of Ribet's polynomial: if `(B *ᵥ y) i - (B₁ *ᵥ y) i * ρ₀ ∈ 𝔞` for every `i`, some
-`P ∈ R[X]` has constant term the determinant of the block matrix of `B` and `y i * P(ρ₀) ∈ 𝔞`
-for every `i`. -/
+/-- The core of Ribet's polynomial: if
+$`(B *_v y)(i) - (B_1 *_v y)(i) \cdot \rho_0 \in \mathfrak{a}` for every $`i`, some $`P \in R[X]`
+has constant term the determinant of the block matrix of {lean}`B` and
+$`y(i) \cdot P(\rho_0) \in \mathfrak{a}` for every $`i`. -/
 private theorem exists_polynomial_of_mulVec_sub_mem (ρ : Λ →ₐ[R] Matrix σ σ L)
     (hρ : ∀ (w : Λ) (k : ℕ), (ρ w).charpoly.coeff k ∈ (algebraMap R L).range)
     (𝔞 : TwoSidedIdeal Λ) (h𝔞 : ∀ w, ρ w = 0 → w ∈ 𝔞) (y : N → Λ) (ρ₀ : Λ)
@@ -116,17 +126,20 @@ private theorem exists_polynomial_of_mulVec_sub_mem (ρ : Λ →ₐ[R] Matrix σ
       simpa only [map_sub, LinearMap.sub_apply, Pi.sub_apply] using 𝔞.sub_mem hVBX hKy
     simpa only [hsub, matrixPolynomialMulRightAction_algebraMap] using h
 
-/-- **Ribet's polynomial.** Let `ρ : Λ →ₐ[R] Matrix σ σ L` be an `R`-algebra homomorphism such
-that `Λ` is spanned over `R` by elements `w` for which the characteristic polynomial of `ρ w` has
-all coefficients in the image of `R`. Let `𝔞` be a two-sided ideal of `Λ` containing the kernel of
-`ρ`, `y : N → Λ` with left span `I`, `ρ₀ ∈ Λ`, and `B` a square matrix over `Λ` with
-`(B *ᵥ y) i ∈ 𝔞 + I ρ₀` for every `i`. Then some `P ∈ R[X]` satisfies:
+/-- *Ribet's polynomial.* Let {lean}`ρ : Λ →ₐ[R] Matrix σ σ L` be an {lean}`R`-algebra homomorphism
+such that {lean}`Λ` is spanned over {lean}`R` by elements $`w` for which the characteristic
+polynomial of $`\rho w` has all coefficients in the image of {lean}`R`. Let {lean}`𝔞` be a two-sided
+ideal of {lean}`Λ` containing the kernel of {lean}`ρ`, $`y : N \to \Lambda` with left span $`I`,
+$`\rho_0 \in \Lambda`, and {lean}`B` a square matrix over {lean}`Λ` with
+$`(B *_v y)(i) \in \mathfrak{a} + I \rho_0` for every $`i`. Then some $`P \in R[X]` satisfies:
 
-* its constant term is the determinant of the block matrix `(ρ (B i j))_{i,j}`;
-* `z * P(ρ₀) ∈ 𝔞` for every `z ∈ I`;
-* `tr ρ (ρ₁ * P(ρ₀))` lies in the image of `R` for every `ρ₁ ∈ Λ`;
-* if `ρ z` is the scalar `δ ∈ R` for some `z ∈ I`, then for every `ρ₁ ∈ Λ`,
-  `δ * tr ρ (ρ₁ * P(ρ₀))` is the trace of `ρ a` for some `a ∈ 𝔞`. -/
+* its constant term is the determinant of the block matrix $`(\rho (B i j))_{i,j}`;
+* $`z \cdot P(\rho_0) \in \mathfrak{a}` for every $`z \in I`;
+* $`tr(\rho, \rho_1 \cdot P(\rho_0))` lies in the image of {lean}`R` for every
+  $`\rho_1 \in \Lambda`;
+* if $`\rho z` is the scalar $`\delta \in R` for some $`z \in I`, then for every
+  $`\rho_1 \in \Lambda`, $`\delta \cdot tr(\rho, \rho_1 \cdot P(\rho_0))` is the trace of $`\rho a`
+  for some $`a \in \mathfrak{a}`. -/
 theorem exists_ribet_polynomial (ρ : Λ →ₐ[R] Matrix σ σ L)
     (hρ : Submodule.span R {w : Λ | ∀ k, (ρ w).charpoly.coeff k ∈ (algebraMap R L).range} = ⊤)
     (𝔞 : TwoSidedIdeal Λ) (h𝔞 : ∀ w, ρ w = 0 → w ∈ 𝔞) (y : N → Λ) (ρ₀ : Λ) (B : Matrix N N Λ)

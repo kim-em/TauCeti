@@ -9,30 +9,35 @@ public import Mathlib.Algebra.CharP.Reduced
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Matrix.CharP
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The characteristic polynomial of a `p ^ k`-th power in characteristic `p`
+# The characteristic polynomial of a $`p^k`-th power in characteristic $`p`
 
-Over a commutative ring `K` of exponential characteristic `p`, the characteristic polynomial of
-`M ^ (p ^ k)` is that of `M` with its coefficients raised to the power `p ^ k`, in the form
-`expand K (p ^ k) (M ^ p ^ k).charpoly = M.charpoly ^ p ^ k`
-(`Matrix.expand_charpoly_pow_char_pow`, `LinearMap.expand_charpoly_pow_char_pow`): the
-characteristic matrices satisfy `(X - M) ^ (p ^ k) = X ^ (p ^ k) - M ^ (p ^ k)`, since `X` commutes
-with `M`. This generalizes Mathlib's `FiniteField.Matrix.charpoly_pow_card` from finite fields, and
-the proof of `Matrix.expand_charpoly_pow_char_pow` is adapted from the proof of that lemma.
+Over a commutative ring $`K` of exponential characteristic $`p`, the characteristic polynomial of
+$`M^{p^k}` is that of $`M` with its coefficients raised to the power $`p^k`, in the form
+$`\operatorname{expand}_K(p^k, \operatorname{charpoly}(M^{p^k})) = \operatorname{charpoly}(M)^{p^k}`
+({forward}`Matrix.expand_charpoly_pow_char_pow`, {forward}`LinearMap.expand_charpoly_pow_char_pow`):
+the characteristic matrices satisfy $`(X - M)^{p^k} = X^{p^k} - M^{p^k}`, since $`X` commutes with
+$`M`. This generalizes Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField")}`FiniteField.Matrix.charpoly_pow_card`
+from finite fields, and the proof of {forward}`Matrix.expand_charpoly_pow_char_pow` is adapted from
+the proof of that lemma.
 
-Over a field, `p ^ k`-th powers are injective on `K[X]`, so the characteristic polynomial of
-`M ^ (p ^ k)` determines that of `M` (`LinearMap.charpoly_eq_of_charpoly_pow_char_pow_eq`). For a
-representation of a finite group in characteristic `p` this reduces the characteristic polynomial
-at an element `g` to the one at the `p`-regular element `g ^ (p ^ k)`, for `p ^ k` the `p`-part of
-the order of `g`.
+Over a field, $`p^k`-th powers are injective on $`K[X]`, so the characteristic polynomial of
+$`M^{p^k}` determines that of $`M` ({forward}`LinearMap.charpoly_eq_of_charpoly_pow_char_pow_eq`).
+For a representation of a finite group in characteristic $`p` this reduces the characteristic
+polynomial at an element $`g` to the one at the $`p`-regular element $`g^{p^k}`, for $`p^k` the
+$`p`-part of the order of $`g`.
 
 ## Main results
 
-* `Matrix.expand_charpoly_pow_char_pow`, `LinearMap.expand_charpoly_pow_char_pow`:
-  `expand K (p ^ k) (M ^ p ^ k).charpoly = M.charpoly ^ p ^ k`.
-* `LinearMap.charpoly_eq_of_charpoly_pow_char_pow_eq`: endomorphisms whose `p ^ k`-th powers have
-  the same characteristic polynomial have the same characteristic polynomial.
+* {forward}`Matrix.expand_charpoly_pow_char_pow`, {forward}`LinearMap.expand_charpoly_pow_char_pow`:
+  $`\operatorname{expand}_K(p^k, \operatorname{charpoly}(M^{p^k})) = \operatorname{charpoly}(M)^{p^k}`.
+* {forward}`LinearMap.charpoly_eq_of_charpoly_pow_char_pow_eq`: endomorphisms whose $`p^k`-th powers
+  have the same characteristic polynomial have the same characteristic polynomial.
 -/
 
 public section
@@ -43,9 +48,10 @@ namespace Matrix
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [CommRing K] (p : ℕ) [ExpChar K p]
 
-/-- In exponential characteristic `p`, the characteristic polynomial of `M ^ (p ^ k)`, evaluated
-at `X ^ (p ^ k)`, is the `p ^ k`-th power of that of `M`. The proof is adapted from Mathlib's
-`FiniteField.Matrix.charpoly_pow_card`. -/
+/-- In exponential characteristic {lean}`p`, the characteristic polynomial of $`M^{p^k}`, evaluated
+at $`X^{p^k}`, is the $`p^k`-th power of that of {lean}`M`. The proof is adapted from Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField")}`FiniteField.Matrix.charpoly_pow_card`.
+-/
 theorem expand_charpoly_pow_char_pow (k : ℕ) (M : Matrix n n K) :
     expand K (p ^ k) (M ^ p ^ k).charpoly = M.charpoly ^ p ^ k := by
   obtain hn | hn := isEmpty_or_nonempty n
@@ -69,8 +75,8 @@ section CommRing
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M] (p : ℕ) [ExpChar R p]
 
-/-- In exponential characteristic `p`, the characteristic polynomial of `f ^ (p ^ k)`, evaluated
-at `X ^ (p ^ k)`, is the `p ^ k`-th power of that of `f`. -/
+/-- In exponential characteristic {lean}`p`, the characteristic polynomial of $`f^{p^k}`, evaluated
+at $`X^{p^k}`, is the $`p^k`-th power of that of {lean}`f`. -/
 theorem expand_charpoly_pow_char_pow (k : ℕ) (f : Module.End R M) :
     expand R (p ^ k) (f ^ p ^ k).charpoly = f.charpoly ^ p ^ k := by
   classical
@@ -83,7 +89,7 @@ end CommRing
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   (p : ℕ) [ExpChar K p]
 
-/-- In exponential characteristic `p`, endomorphisms whose `p ^ k`-th powers have the same
+/-- In exponential characteristic {lean}`p`, endomorphisms whose $`p^k`-th powers have the same
 characteristic polynomial have the same characteristic polynomial. -/
 theorem charpoly_eq_of_charpoly_pow_char_pow_eq {W : Type*} [AddCommGroup W] [Module K W]
     [FiniteDimensional K W] {k : ℕ} {f : Module.End K V} {g : Module.End K W}

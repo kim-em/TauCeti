@@ -11,31 +11,40 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Trace.Defs
 import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of invertible finite order over a ring with a local retraction
 
-Let `R` be a commutative `A`-algebra with an `A`-algebra retraction `ε : R → A` that is a local
-homomorphism, i.e. `x` is a unit as soon as `ε x` is. A typical example is a group algebra
-`A[Q]` of a finite `p`-group `Q` over a local ring `A` of residue characteristic `p`, with `ε` the
-augmentation.
+Let $`R` be a commutative $`A`-algebra with an $`A`-algebra retraction $`\varepsilon : R \to A` that
+is a local homomorphism, i.e. $`x` is a unit as soon as $`\varepsilon x` is. A typical example is a
+group algebra $`A[Q]` of a finite $`p`-group $`Q` over a local ring $`A` of residue characteristic
+$`p`, with $`\varepsilon` the augmentation.
 
-If a square matrix `M` over `R` satisfies `M ^ m = 1`, where `m` is invertible in `A`, then `M` is
-conjugate to its *constant part* `N`, the matrix obtained by applying `algebraMap A R ∘ ε` to
-the entries of `M`. The intertwiner is the averaging sum `T = ∑_{i < m} M ^ i * N ^ (m - 1 - i)`,
-which satisfies `M * T = T * N`; its image under `ε` is `m • ε(M) ^ (m - 1)`, which is invertible,
-so `T` is invertible because `ε` is local. In particular the trace of `M` lies in `A`.
+If a square matrix $`M` over $`R` satisfies $`M^m = 1`, where $`m` is invertible in $`A`, then $`M`
+is conjugate to its _constant part_ $`N`, the matrix obtained by applying
+$`\operatorname{algebraMap}_{A,R} \circ \varepsilon` to the entries of $`M`. The intertwiner is the
+averaging sum $`T = \sum_{i < m} M^i \cdot N^{m - 1 - i}`, which satisfies $`M \cdot T = T \cdot N`;
+its image under $`\varepsilon` is $`m \cdot \varepsilon(M)^{m - 1}`, which is invertible, so $`T` is
+invertible because $`\varepsilon` is local. In particular the trace of $`M` lies in $`A`.
 
-In other words, a representation over `R` of a cyclic group whose order is invertible in `A` is
-isomorphic to the base change along `algebraMap A R` of its image under `ε`.
+In other words, a representation over $`R` of a cyclic group whose order is invertible in $`A` is
+isomorphic to the base change along {name}`algebraMap` from $`A` to $`R` of its image under
+$`\varepsilon`.
 
 ## Main results
 
-* `Matrix.exists_isUnit_mul_eq_mul_map_of_pow_eq_one`: `M` is conjugate to its constant part.
-* `Matrix.trace_eq_algebraMap_of_pow_eq_one`: the trace of `M` is the constant `ε (trace M)`.
-* `LinearMap.trace_eq_algebraMap_of_pow_eq_one`: the same for an endomorphism of a free module.
-* `LinearMap.trace_restrictScalars_smul_of_pow_eq_one`: if moreover `R` is free over `A`, the
-  `A`-trace of `c • f` is `ε (trace f) * Tr_{R/A}(c)`.
+* {forward}`Matrix.exists_isUnit_mul_eq_mul_map_of_pow_eq_one`: $`M` is conjugate to its constant
+  part.
+* {forward}`Matrix.trace_eq_algebraMap_of_pow_eq_one`: the trace of $`M` is the constant
+  $`\varepsilon(\operatorname{trace}(M))`.
+* {forward}`LinearMap.trace_eq_algebraMap_of_pow_eq_one`: the same for an endomorphism of a free
+  module.
+* {forward}`LinearMap.trace_restrictScalars_smul_of_pow_eq_one`: if moreover $`R` is free over $`A`,
+  the $`A`-trace of $`c \cdot f` is
+  $`\varepsilon(\operatorname{trace}(f)) \cdot \operatorname{Tr}_{R/A}(c)`.
 -/
 
 public section
@@ -46,9 +55,10 @@ namespace Matrix
 
 variable {A R n : Type*} [CommRing A] [CommRing R] [Algebra A R] [Fintype n] [DecidableEq n]
 
-/-- **A matrix of invertible finite order is conjugate to its constant part.** If `ε : R → A` is
-a local `A`-algebra retraction and `M ^ m = 1` with `m` invertible in `A`, then `M` is conjugate,
-by an invertible matrix over `R`, to the matrix of constants `algebraMap A R (ε (M i j))`. -/
+/-- *A matrix of invertible finite order is conjugate to its constant part.* If
+$`\varepsilon : R \to A` is a local {lean}`A`-algebra retraction and $`M^m = 1` with {lean}`m`
+invertible in {lean}`A`, then {lean}`M` is conjugate, by an invertible matrix over {lean}`R`, to the
+matrix of constants {lean}`fun i j => algebraMap A R (ε (M i j))`. -/
 theorem exists_isUnit_mul_eq_mul_map_of_pow_eq_one (M : Matrix n n R) (ε : R →ₐ[A] A)
     [IsLocalHom ε] {m : ℕ} (hm : IsUnit (m : A)) (hM : M ^ m = 1) :
     ∃ T : Matrix n n R, IsUnit T ∧ M * T = T * M.map (algebraMap A R ∘ ε) := by
@@ -83,9 +93,9 @@ theorem exists_isUnit_mul_eq_mul_map_of_pow_eq_one (M : Matrix n n R) (ε : R �
   · have h := TauCeti.mul_geom_sum₂_add_pow M N m
     rwa [hM, hNm, add_left_inj] at h
 
-/-- **The trace of a matrix of invertible finite order is constant.** If `ε : R → A` is a local
-`A`-algebra retraction and `M ^ m = 1` with `m` invertible in `A`, then the trace of `M` is the
-image of `ε (trace M)` in `R`. -/
+/-- *The trace of a matrix of invertible finite order is constant.* If $`\varepsilon : R \to A` is a
+local {lean}`A`-algebra retraction and $`M^m = 1` with {lean}`m` invertible in {lean}`A`, then the
+trace of {lean}`M` is the image of {lean}`ε (trace M)` in {lean}`R`. -/
 theorem trace_eq_algebraMap_of_pow_eq_one (M : Matrix n n R) (ε : R →ₐ[A] A) [IsLocalHom ε]
     {m : ℕ} (hm : IsUnit (m : A)) (hM : M ^ m = 1) : M.trace = algebraMap A R (ε M.trace) := by
   obtain ⟨T, hT, hMT⟩ := exists_isUnit_mul_eq_mul_map_of_pow_eq_one M ε hm hM
@@ -102,9 +112,10 @@ namespace LinearMap
 variable {A R M : Type*} [CommRing A] [CommRing R] [Algebra A R] [AddCommMonoid M]
   [Module R M] [Module.Free R M]
 
-/-- **The trace of an endomorphism of invertible finite order is constant.** If `ε : R → A` is a
-local `A`-algebra retraction and `f ^ m = 1` with `m` invertible in `A`, then the trace of the
-endomorphism `f` of a free `R`-module is the image of `ε (trace f)` in `R`. -/
+/-- *The trace of an endomorphism of invertible finite order is constant.* If
+$`\varepsilon : R \to A` is a local {lean}`A`-algebra retraction and $`f^m = 1` with {lean}`m`
+invertible in {lean}`A`, then the trace of the endomorphism {lean}`f` of a free {lean}`R`-module is
+the image of $`\varepsilon(\operatorname{trace}(f))` in {lean}`R`. -/
 theorem trace_eq_algebraMap_of_pow_eq_one (f : M →ₗ[R] M) (ε : R →ₐ[A] A) [IsLocalHom ε]
     {m : ℕ} (hm : IsUnit (m : A)) (hf : f ^ m = 1) :
     trace R M f = algebraMap A R (ε (trace R M f)) := by
@@ -121,10 +132,10 @@ theorem trace_eq_algebraMap_of_pow_eq_one (f : M →ₗ[R] M) (ε : R →ₐ[A] 
   have h := congrArg (toMatrixAlgEquiv b) hf
   rwa [map_pow, map_one] at h
 
-/-- **The trace over `A` of a multiple of an endomorphism of invertible finite order.** If `R` is
-free over `A`, `ε : R → A` is a local `A`-algebra retraction and `f ^ m = 1` with `m` invertible
-in `A`, then for every `c ∈ R` the `A`-trace of `c • f` is `ε (trace f)` times the algebra trace
-of `c`. -/
+/-- *The trace over {lean}`A` of a multiple of an endomorphism of invertible finite order.* If
+{lean}`R` is free over {lean}`A`, $`\varepsilon : R \to A` is a local {lean}`A`-algebra retraction
+and $`f^m = 1` with {lean}`m` invertible in {lean}`A`, then for every $`c \in R` the {lean}`A`-trace
+of $`c \cdot f` is $`\varepsilon(\operatorname{trace}(f))` times the algebra trace of {lean}`c`. -/
 theorem trace_restrictScalars_smul_of_pow_eq_one [Module.Free A R]
     [Module A M] [IsScalarTower A R M] (f : M →ₗ[R] M) (ε : R →ₐ[A] A) [IsLocalHom ε] {m : ℕ}
     (hm : IsUnit (m : A)) (hf : f ^ m = 1) (c : R) :

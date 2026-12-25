@@ -8,41 +8,53 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-adjoint entries, signature bounds, and reindexing for diagonal sign matrices
 
-For a sign vector `s : n → ℤˣ`, the diagonal matrix `Matrix.diagonal (fun i ↦ (s i : 𝕜))`
-represents an indefinite hermitian form of signature `(card (s ⁻¹' {1}), card (s ⁻¹' {-1}))`.
-Over any star-ordered field `𝕜`, the rank of an isotropic matrix `X` (`Xᴴ * diag(s) * X = 0`) is
-bounded above by the multiplicity of each sign `ε : ℤˣ`. Conversely, whenever each sign occurs at
-least `Fintype.card p` times in `s`, `diag(s)` reindexes to the block-diagonal form
-`diag(1_p, -1_p) ⊕ diag(s₀)`. A skew-adjoint matrix for this form is skew-conjugate within
-sign blocks and conjugate across opposite signs.
+For a sign vector $`s : n \to \mathbb{Z}^x`, the diagonal matrix
+$`\operatorname{diagonal}(i \mapsto (s(i) : \mathbb{k}))` represents an indefinite hermitian form of
+signature $`(\operatorname{card}(s^{-1}\{1\}), \operatorname{card}(s^{-1}\{-1\}))`. Over any
+star-ordered field $`\mathbb{k}`, the rank of an isotropic matrix $`X`
+($`X^H \operatorname{diag}(s) X = 0`) is bounded above by the multiplicity of each sign
+$`\varepsilon : \mathbb{Z}^x`. Conversely, whenever each sign occurs at least {name}`Fintype.card`
+of $`p` times in $`s`, $`\operatorname{diag}(s)` reindexes to the block-diagonal form
+$`\operatorname{diag}(1_p, -1_p) \oplus \operatorname{diag}(s_0)`. A skew-adjoint matrix for this
+form is skew-conjugate within sign blocks and conjugate across opposite signs.
 
 ## Main results
 
-* `TauCeti.diagonal_intCast_units_mem_unitary`: over a star ring, `diag(s)` is unitary.
-* `Matrix.apply_eq_ite_of_conjTranspose_mul_diagonal_add_eq_zero`: the entrywise rule for a matrix
-  skew-adjoint for `diag(s)`.
-* `TauCeti.rank_le_card_preimage_of_isotropic`: over a star-ordered field, the rank of a matrix
-  isotropic for `diag(s)` is at most `Fintype.card (s ⁻¹' {ε})` for either sign `ε : ℤˣ`.
-* `TauCeti.card_le_card_preimage_of_leftInv_of_isotropic`: a left-invertible `n × p` isotropic
-  matrix forces `Fintype.card p ≤ Fintype.card (s ⁻¹' {ε})` for both signs `ε : ℤˣ`.
-* `TauCeti.exists_equiv_comp_eq_sumElim_one_neg_one`: if each sign occurs at least
-  `Fintype.card p` times in `s : n → ℤˣ`, then `n` reindexes along `(p ⊕ p) ⊕ Fin m ≃ n` so that
-  `s ∘ e` is `1` on the first copy of `p`, `-1` on the second copy, and some `s₀` on `Fin m`.
-* `TauCeti.two_smul_conjTranspose_submatrix_mul_submatrix_eq`: over any ring with a star, restrict
-  the rows of `A` and `B` to the coordinates of sign `c`; twice the product `A_cᴴ B_c` of the
-  restrictions is `Aᴴ B + c Aᴴ diag(s) B`.
-* `TauCeti.exists_submatrix_diagonal_eq_fromBlocks`: under the same multiplicity bound over any
-  ring `R`, `diag(s)` reindexes to `fromBlocks (fromBlocks 1 0 0 (-1)) 0 0 (diagonal s₀)`.
+* {forward}`TauCeti.diagonal_intCast_units_mem_unitary`: over a star ring, $`\operatorname{diag}(s)`
+  is unitary.
+* {forward}`Matrix.apply_eq_ite_of_conjTranspose_mul_diagonal_add_eq_zero`: the entrywise rule for a
+  matrix skew-adjoint for $`\operatorname{diag}(s)`.
+* {forward}`TauCeti.rank_le_card_preimage_of_isotropic`: over a star-ordered field, the rank of a
+  matrix isotropic for $`\operatorname{diag}(s)` is at most
+  $`\operatorname{card}(s^{-1}\{\varepsilon\})` for either sign $`\varepsilon : \mathbb{Z}^x`.
+* {forward}`TauCeti.card_le_card_preimage_of_leftInv_of_isotropic`: a left-invertible $`n \times p`
+  isotropic matrix forces $`\operatorname{card}(p) \le \operatorname{card}(s^{-1}\{\varepsilon\})`
+  for both signs $`\varepsilon : \mathbb{Z}^x`.
+* {forward}`TauCeti.exists_equiv_comp_eq_sumElim_one_neg_one`: if each sign occurs at least
+  {name}`Fintype.card` of $`p` times in $`s : n \to \mathbb{Z}^x`, then $`n` reindexes along
+  {forward_lean}`(p ⊕ p) ⊕ Fin m ≃ n` so that $`s \circ e` is $`1` on the first copy of $`p`, $`-1`
+  on the second copy, and some $`s_0` on {forward_lean}`Fin m`.
+* {forward}`TauCeti.two_smul_conjTranspose_submatrix_mul_submatrix_eq`: over any ring with a star,
+  restrict the rows of $`A` and $`B` to the coordinates of sign $`c`; twice the product $`A_c^H B_c`
+  of the restrictions is $`A^H B + c\, A^H \operatorname{diag}(s) B`.
+* {forward}`TauCeti.exists_submatrix_diagonal_eq_fromBlocks`: under the same multiplicity bound over
+  any ring $`R`, $`\operatorname{diag}(s)` reindexes to
+  $`\operatorname{fromBlocks}(\operatorname{fromBlocks}(1, 0, 0, -1), 0, 0, \operatorname{diagonal}(s_0))`.
 
 ## Provenance
 
-Adapted from `New.rank_le_card_preimage_of_isotropic` and `New.exists_equiv_hyperbolicSigns` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's rank bound for isotropic matrices and the source's hyperbolic-signs
+reindexing lemma in [src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
 -/
 
 public section
@@ -77,8 +89,8 @@ open Matrix Fintype
 
 namespace TauCeti
 
-/-- Over a star ring `R`, the diagonal matrix `diag(s)` of a sign vector `s : n → ℤˣ`
-is unitary: each entry is `±1`, its own star and inverse. -/
+/-- Over a star ring {lean}`R`, the diagonal matrix $`\operatorname{diag}(s)` of a sign vector
+$`s : n \to \mathbb{Z}^x` is unitary: each entry is $`\pm1`, its own star and inverse. -/
 theorem diagonal_intCast_units_mem_unitary {R : Type*} [Ring R] [StarRing R] {n : Type*}
     [Fintype n] [DecidableEq n] (s : n → ℤˣ) :
     diagonal (fun i ↦ ((s i : ℤ) : R)) ∈ unitary (Matrix n n R) := by
@@ -87,9 +99,9 @@ theorem diagonal_intCast_units_mem_unitary {R : Type*} [Ring R] [StarRing R] {n 
   rcases Int.units_eq_one_or (s i) with h | h <;> simp [h, Unitary.mem_iff]
 
 open scoped Classical in
-/-- Over a star-ordered field `𝕜`, if a matrix `X` is isotropic for the diagonal sign matrix
-`diag(s)`, then its rank is at most the number of coordinates with sign `ε`, for either sign
-`ε : ℤˣ`. -/
+/-- Over a star-ordered field {lean}`𝕜`, if a matrix {lean}`X` is isotropic for the diagonal sign
+matrix $`\operatorname{diag}(s)`, then its rank is at most the number of coordinates with sign
+{lean}`ε`, for either sign $`\varepsilon : \mathbb{Z}^x`. -/
 theorem rank_le_card_preimage_of_isotropic {𝕜 : Type*} [Field 𝕜] [PartialOrder 𝕜] [StarRing 𝕜]
     [StarOrderedRing 𝕜] {n p : Type*} [Fintype n] [DecidableEq n] [Finite p] {s : n → ℤˣ}
     {X : Matrix n p 𝕜} (hiso : Xᴴ * diagonal (fun i ↦ (s i : 𝕜)) * X = 0) (ε : ℤˣ) :
@@ -115,8 +127,9 @@ theorem rank_le_card_preimage_of_isotropic {𝕜 : Type*} [Field 𝕜] [PartialO
     _ ≤ card (s ⁻¹' {ε}) := card_subtype_mono _ _ hsupp
 
 open scoped Classical in
-/-- Over a star-ordered field `𝕜`, if a left-invertible `n × p` matrix `X` is isotropic for
-`diag(s)`, then each sign `ε : ℤˣ` occurs at least `Fintype.card p` times in `s`. -/
+/-- Over a star-ordered field {lean}`𝕜`, if a left-invertible $`n \times p` matrix {lean}`X` is
+isotropic for $`\operatorname{diag}(s)`, then each sign $`\varepsilon : \mathbb{Z}^x` occurs at
+least {lean}`Fintype.card p` times in {lean}`s`. -/
 theorem card_le_card_preimage_of_leftInv_of_isotropic {𝕜 : Type*} [Field 𝕜] [PartialOrder 𝕜]
     [StarRing 𝕜] [StarOrderedRing 𝕜] {n p : Type*} [Fintype n] [DecidableEq n] [Fintype p]
     [DecidableEq p] {s : n → ℤˣ} {X : Matrix n p 𝕜} (hX : ∃ L : Matrix p n 𝕜, L * X = 1)
@@ -128,9 +141,10 @@ theorem card_le_card_preimage_of_leftInv_of_isotropic {𝕜 : Type*} [Field 𝕜
   exact hrank.trans (rank_le_card_preimage_of_isotropic hiso ε)
 
 open scoped Classical in
-/-- If each sign `ε : ℤˣ` occurs at least `Fintype.card p` times in `s : n → ℤˣ`, then `n` can be
-reindexed by `(p ⊕ p) ⊕ Fin m` so that `s` takes the value `1` on the first copy of `p`, `-1` on
-the second copy, and some sign function `s₀` on `Fin m`. -/
+/-- If each sign $`\varepsilon : \mathbb{Z}^x` occurs at least {lean}`Fintype.card p` times in
+$`s : n \to \mathbb{Z}^x`, then {lean}`n` can be reindexed by {forward_lean}`(p ⊕ p) ⊕ Fin m` so
+that {lean}`s` takes the value $`1` on the first copy of {lean}`p`, $`-1` on the second copy, and
+some sign function $`s_0` on {forward_lean}`Fin m`. -/
 theorem exists_equiv_comp_eq_sumElim_one_neg_one {n p : Type*} [Fintype n] [Fintype p]
     {s : n → ℤˣ} (hcard : ∀ ε : ℤˣ, card p ≤ card (s ⁻¹' {ε})) :
     ∃ (m : ℕ) (s₀ : Fin m → ℤˣ) (e : (p ⊕ p) ⊕ Fin m ≃ n),
@@ -149,8 +163,9 @@ theorem exists_equiv_comp_eq_sumElim_one_neg_one {n p : Type*} [Fintype n] [Fint
   rcases x with (i | i) | i <;> simp [e, φ, hf]
 
 open scoped Classical in
-/-- If each sign `ε : ℤˣ` occurs at least `Fintype.card p` times in `s : n → ℤˣ`, then the
-diagonal sign matrix `diag(s)` reindexes to the block-diagonal form `diag(1_p, -1_p) ⊕ diag(s₀)`. -/
+/-- If each sign $`\varepsilon : \mathbb{Z}^x` occurs at least {lean}`Fintype.card p` times in
+$`s : n \to \mathbb{Z}^x`, then the diagonal sign matrix $`\operatorname{diag}(s)` reindexes to the
+block-diagonal form $`\operatorname{diag}(1_p, -1_p) \oplus \operatorname{diag}(s_0)`. -/
 theorem exists_submatrix_diagonal_eq_fromBlocks {R : Type*} [Ring R] {n p : Type*} [Fintype n]
     [Fintype p] [DecidableEq n] [DecidableEq p] {s : n → ℤˣ}
     (hcard : ∀ ε : ℤˣ, card p ≤ card (s ⁻¹' {ε})) :
@@ -169,8 +184,9 @@ theorem exists_submatrix_diagonal_eq_fromBlocks {R : Type*} [Ring R] {n p : Type
   · simp [hxy, e.injective.eq_iff]
 
 
-/-- For a sign vector `s`, restrict the rows of `A` and `B` to the coordinates of sign `c`. Twice
-the product `A_cᴴ B_c` of the restrictions is `Aᴴ B + c Aᴴ diag(s) B`. -/
+/-- For a sign vector {lean}`s`, restrict the rows of {lean}`A` and {lean}`B` to the coordinates of
+sign {lean}`c`. Twice the product $`A_c^H B_c` of the restrictions is
+$`A^H B + c\, A^H \operatorname{diag}(s) B`. -/
 theorem two_smul_conjTranspose_submatrix_mul_submatrix_eq {R : Type*} [Ring R] [Star R]
     {n p q : Type*} [Fintype n] [DecidableEq n] (s : n → ℤˣ) (c : ℤˣ) (A : Matrix n p R)
     (B : Matrix n q R) :

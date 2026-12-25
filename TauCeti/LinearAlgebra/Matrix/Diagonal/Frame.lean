@@ -13,46 +13,59 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Span.Basic
 import TauCeti.Algebra.Algebra.IsUnit
 import TauCeti.LinearAlgebra.Matrix.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal-power frames, entry bounds, and coordinate conjugation
 
 This file develops the matrix algebra for diagonal-power factorizations
-`B * Q = P * diag (t ^ k i)` and `U.map fRK * Y = W.map fRK * diag d` arising in the construction
-of period matrices from Hodge frames:
+$`B Q = P \operatorname{diag}(t^{k(i)})` and
+$`\operatorname{map}(U, \mathrm{fRK}) \cdot Y = \operatorname{map}(W, \mathrm{fRK}) \cdot \operatorname{diag}(d)`
+arising in the construction of period matrices from Hodge frames:
 
-- **Inversion and entry bounds** (`Matrix.GeneralLinearGroup.inv_mul_eq_mul_diagonal_neg_zpow`,
-  `Matrix.apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow`,
-  `Matrix.GeneralLinearGroup.inv_apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow`):
-  inverting `M * Y = W * diag (t ^ k i)` gives `M⁻¹ * W = Y * diag (t ^ (-k i))`; when `P` has
-  entries in `R`, `Q ∈ GL_ι(R)`, `t : Kˣ` lies in the image of `R`, and `s ≤ k i` for all `i`,
-  every entry of `B` lies in `R ∙ (t ^ s : K)`, and dually `k i ≤ b` places every entry of `M⁻¹`
-  in `R ∙ (t ^ (-b) : K)`.
-- **Coordinatewise conjugation through a diagonal frame**
-  (`Matrix.mul_diagonal_mul_inv_mulVec_of_mul_eq_mul_diagonal`,
-  `Matrix.dvd_mulVec_apply_of_mul_eq_mul_diagonal`): if
-  `U : Matrix ι ι R` satisfies `U.map fRK * Y = W.map fRK * diag d` (`W ∈ GL_ι(R)`, `Y ∈ GL_ι(K)`,
-  `fRK : R →+* K` injective) and `v v' : ι → R` satisfy that each coordinate
-  `(Y⁻¹ *ᵥ (fRK ∘ v')) l` equals `fRK (s l) * (Y⁻¹ *ᵥ (fRK ∘ v)) l`, then
-  `(W * diag s * W⁻¹) *ᵥ (U *ᵥ v) = U *ᵥ v'`, preserving entrywise divisibility by any `e : R`.
+- *Inversion and entry bounds*
+  ({forward}`Matrix.GeneralLinearGroup.inv_mul_eq_mul_diagonal_neg_zpow`,
+  {forward}`Matrix.apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow`,
+  {forward}`Matrix.GeneralLinearGroup.inv_apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow`):
+  inverting $`M Y = W \operatorname{diag}(t^{k(i)})` gives
+  $`M^{-1} W = Y \operatorname{diag}(t^{-k(i)})`; when $`P` has entries in $`R`,
+  $`Q \in \operatorname{GL}_{\iota}(R)`, $`t : K^x` lies in the image of $`R`, and $`s \le k i` for
+  all $`i`, every entry of $`B` lies in $`R \cdot (t^s : K)`, and dually $`k i \le b` places every
+  entry of $`M^{-1}` in $`R \cdot (t^{-b} : K)`.
+- *Coordinatewise conjugation through a diagonal frame*
+  ({forward}`Matrix.mul_diagonal_mul_inv_mulVec_of_mul_eq_mul_diagonal`,
+  {forward}`Matrix.dvd_mulVec_apply_of_mul_eq_mul_diagonal`): if
+  $`U : \operatorname{Matrix}(\iota, \iota, R)` satisfies
+  $`\operatorname{map}(U, \mathrm{fRK}) \cdot Y = \operatorname{map}(W, \mathrm{fRK}) \cdot \operatorname{diag}(d)`
+  ($`W \in \operatorname{GL}_{\iota}(R)`, $`Y \in \operatorname{GL}_{\iota}(K)`, $`\mathrm{fRK}`, a
+  ring homomorphism from $`R` to $`K`, injective) and $`v v' : \iota \to R` satisfy that each
+  coordinate $`(Y^{-1} \mathbin{*_v} (\mathrm{fRK} \circ v'))(l)` equals
+  $`\mathrm{fRK}(s(l)) \cdot (Y^{-1} \mathbin{*_v} (\mathrm{fRK} \circ v))(l)`, then
+  $`(W \operatorname{diag}(s) W^{-1}) \mathbin{*_v} (U \mathbin{*_v} v) = U \mathbin{*_v} v'`,
+  preserving entrywise divisibility by any $`e : R`.
 
 ## References
 
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  file `src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean`
-  (`New.Period.mem_hodgeFil_of_mul_eq_hodgeMatrix`,
-  `New.Lift.Chart.exists_map_eq_pow_smul_of_hasInvariantColumns`,
-  `New.Lift.Chart.mulVec_extendToBPlus_eq_of_hodge_frame`,
-  `New.Lift.Chart.IsChartOf.exists_mulVec_extendToBPlus_eq_smul`).
+* Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis] (the source's
+  lemma on membership in the Hodge filtration from a Hodge-matrix factorization, the source's chart
+  lemma producing a power-scaled map from invariant columns, the source's chart lemma on the
+  extension to the B-plus ring of a matrix-vector product through a Hodge frame, the source's chart
+  lemma giving a scalar multiple of the extended matrix-vector product).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
 -/
 
 public section
 
 namespace Matrix
 
-/-- Inverting a diagonal-power factorization `M * Y = W * diag (t ^ k i)` gives
-`M⁻¹ * W = Y * diag (t ^ (-k i))`. -/
+/-- Inverting a diagonal-power factorization $`M Y = W \operatorname{diag}(t^{k(i)})` gives
+$`M^{-1} W = Y \operatorname{diag}(t^{-k(i)})`. -/
 theorem GeneralLinearGroup.inv_mul_eq_mul_diagonal_neg_zpow
     {ι K : Type*} [Fintype ι] [DecidableEq ι] [Semiring K]
     {M : GeneralLinearGroup ι K} {W Y : Matrix ι ι K} {t : Kˣ} {k : ι → ℤ}
@@ -69,8 +82,9 @@ section DiagonalZPow
 variable {ι R K : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R] [Semiring K]
   [Algebra R K]
 
-/-- If `B * Q = P * diag (t ^ k i)` over `K` with `P` over `R`, `Q ∈ GL_ι(R)`, `t : Kˣ` in the
-image of `R`, and `s ≤ k i` for all `i`, then every entry of `B` lies in `R ∙ (t ^ s : K)`. -/
+/-- If $`B Q = P \operatorname{diag}(t^{k(i)})` over {lean}`K` with {lean}`P` over {lean}`R`,
+$`Q \in \operatorname{GL}_{\iota}(R)`, $`t : K^x` in the image of {lean}`R`, and $`s \le k i` for
+all {lean}`i`, then every entry of {lean}`B` lies in $`R \cdot (t^s : K)`. -/
 theorem apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow
     {ρ : Type*} {t₀ : R} {t : Kˣ} (ht : algebraMap R K t₀ = t)
     {B : Matrix ρ ι K} {P : Matrix ρ ι R} {Q : GeneralLinearGroup ι R} {k : ι → ℤ} {s : ℤ}
@@ -92,9 +106,10 @@ theorem apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow
   rw [mul_assoc, Algebra.commutes (Q⁻¹.val m l), ← mul_assoc,
     mul_assoc (algebraMap R K (P i m)), Algebra.commutes (t₀ ^ (k m - s).toNat)]
 
-/-- If `M * Y = W * diag (t ^ k i)` with `M ∈ GL_ι(K)`, `W ∈ GL_ι(R)`, `Y` over `R`, `t : Kˣ` in
-the image of `R`, and `k i ≤ b` for all `i`, then every entry of `M⁻¹` lies in
-`R ∙ (t ^ (-b) : K)`. -/
+/-- If $`M Y = W \operatorname{diag}(t^{k(i)})` with $`M \in \operatorname{GL}_{\iota}(K)`,
+$`W \in \operatorname{GL}_{\iota}(R)`, {lean}`Y` over {lean}`R`, $`t : K^x` in the image of
+{lean}`R`, and {lean}`k i ≤ b` for all {lean}`i`, then every entry of $`M^{-1}` lies in
+$`R \cdot (t^{-b} : K)`. -/
 theorem GeneralLinearGroup.inv_apply_mem_span_singleton_zpow_of_mul_eq_mul_diagonal_zpow
     {t₀ : R} {t : Kˣ} (ht : algebraMap R K t₀ = t)
     {M : GeneralLinearGroup ι K} {W : GeneralLinearGroup ι R} {Y : Matrix ι ι R}
@@ -111,10 +126,13 @@ section DiagonalConjugation
 
 open scoped Matrix
 
-/-- If `U : Matrix ι ι R` satisfies `U.map fRK * Y = W.map fRK * diag d` with `W ∈ GL_ι(R)`,
-`Y ∈ GL_ι(K)`, and `fRK : R →+* K` injective, and `v v' : ι → R` satisfy that each coordinate
-`(Y⁻¹ *ᵥ (fRK ∘ v')) l` equals `fRK (s l) * (Y⁻¹ *ᵥ (fRK ∘ v)) l`, then
-`(W * diag s * W⁻¹) *ᵥ (U *ᵥ v) = U *ᵥ v'`. -/
+/-- If {lean}`U : Matrix ι ι R` satisfies
+$`\operatorname{map}(U, \mathrm{fRK}) \cdot Y = \operatorname{map}(W, \mathrm{fRK}) \cdot \operatorname{diag}(d)`
+with $`W \in \operatorname{GL}_{\iota}(R)`, $`Y \in \operatorname{GL}_{\iota}(K)`, and
+{lean}`fRK : R →+* K` injective, and $`v v' : \iota \to R` satisfy that each coordinate
+$`(Y^{-1} \mathbin{*_v} (\mathrm{fRK} \circ v'))(l)` equals
+$`\mathrm{fRK}(s(l)) \cdot (Y^{-1} \mathbin{*_v} (\mathrm{fRK} \circ v))(l)`, then
+$`(W \operatorname{diag}(s) W^{-1}) \mathbin{*_v} (U \mathbin{*_v} v) = U \mathbin{*_v} v'`. -/
 theorem mul_diagonal_mul_inv_mulVec_of_mul_eq_mul_diagonal
     {ι R K : Type*} [Fintype ι] [DecidableEq ι] [Semiring R] [CommSemiring K]
     {fRK : R →+* K} (hfRK : Function.Injective fRK)
@@ -153,8 +171,8 @@ theorem mul_diagonal_mul_inv_mulVec_of_mul_eq_mul_diagonal
   rw [hlhs, hrhs, hU', Matrix.mulVec_mulVec, hmat]
   simp only [← Matrix.mulVec_mulVec, hrows]
 
-/-- Under the hypotheses of `mul_diagonal_mul_inv_mulVec_of_mul_eq_mul_diagonal`, any common
-divisor `e : R` of the entries of `U *ᵥ v` also divides every entry of `U *ᵥ v'`. -/
+/-- Under the hypotheses of {name}`mul_diagonal_mul_inv_mulVec_of_mul_eq_mul_diagonal`, any common
+divisor $`e : R` of the entries of {lean}`U *ᵥ v` also divides every entry of {lean}`U *ᵥ v'`. -/
 theorem dvd_mulVec_apply_of_mul_eq_mul_diagonal
     {ι R K : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R] [CommSemiring K]
     {fRK : R →+* K} (hfRK : Function.Injective fRK)

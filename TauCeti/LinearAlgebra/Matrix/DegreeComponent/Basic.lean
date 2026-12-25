@@ -8,52 +8,60 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree components of rectangular matrices
 
-For coordinate modules graded by integers, the component of a matrix of degree `d` is the
-matrix obtained by keeping just the entries that shift degree by `d`. If two submodules
+For coordinate modules graded by integers, the component of a matrix of degree $`d` is the
+matrix obtained by keeping just the entries that shift degree by $`d`. If two submodules
 are stable under projection onto the individual grades, each degree component of a matrix
 carrying one to the other also carries one to the other. The submodules can be over a smaller
 coefficient ring than the matrix entries, as in applications to integral lattices.
 
-`ofGradeBlocks` assembles a matrix from blocks at a fixed grade gap. The file also gives
-formulas for a block of a product with a block triangular matrix when the other factor
-vanishes below a grade gap. In these formulas the triangular factor contributes only a
-diagonal block.
+{forward (full := Matrix.ofGradeBlocks)}`ofGradeBlocks` assembles a matrix from blocks at a fixed
+grade gap. The file also gives formulas for a block of a product with a block triangular matrix when
+the other factor vanishes below a grade gap. In these formulas the triangular factor contributes
+only a diagonal block.
 
-Taking degree components is multiplicative on matrices whose entries vanish below the degrees
-taken (`Matrix.degreeComponent_mul`). It commutes with the conjugate transpose, which negates
-and exchanges the source and target degree functions and keeps the component degree `d`
-(`Matrix.degreeComponent_conjTranspose`). In particular, when an invertible
-`G` and its inverse vanish on the entries of positive, respectively negative, total weight, the
-part of `G⁻¹` between opposite weights inverts that of `G`
-(`Matrix.degreeComponent_nonsing_inv_mul_degreeComponent`).
+Taking degree components is multiplicative on matrices whose entries vanish below the degrees taken
+({forward}`Matrix.degreeComponent_mul`). It commutes with the conjugate transpose, which negates and
+exchanges the source and target degree functions and keeps the component degree $`d`
+({forward}`Matrix.degreeComponent_conjTranspose`). In particular, when an invertible $`G` and its
+inverse vanish on the entries of positive, respectively negative, total weight, the part of
+$`G^{-1}` between opposite weights inverts that of $`G`
+({forward}`Matrix.degreeComponent_nonsing_inv_mul_degreeComponent`).
 
 A degree component commutes with the grade projections, carrying the part of a vector in source
-grade `p` to the part of its image in target grade `p + d`
-(`Matrix.degreeComponent_mulVec_indicator`), and with zero-preserving maps applied to the entries
-(`Matrix.degreeComponent_map`).
+grade $`p` to the part of its image in target grade $`p + d`
+({forward}`Matrix.degreeComponent_mulVec_indicator`), and with zero-preserving maps applied to the
+entries ({forward}`Matrix.degreeComponent_map`).
 
 ## Attribution
 
-The degree-component preservation argument follows `New.Grading.mulVec_mem_of_homogeneous`
-in `New/UpperBound/Seesaw/Frequency.lean` of [lsernau/grh-lean][short-proof].
+The degree-component preservation argument follows the source's lemma that matrix-vector
+multiplication preserves homogeneous components in [New/UpperBound/Seesaw/Frequency.lean][Frequency]
+of [lsernau/grh-lean][short-proof].
 
-`Matrix.degreeComponent_one`, `Matrix.degreeComponent_mul` and
-`Matrix.degreeComponent_conjTranspose` are adapted from grh-lean
-(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `grh/src/Lib/Weil/Periods/GradedLattice.lean`,
-declarations `New.degreeZeroPart_one`, `New.degreeZeroPart_mul`,
-`New.degreeZeroPart_conjTranspose`.
+{forward}`Matrix.degreeComponent_one`, {forward}`Matrix.degreeComponent_mul` and
+{forward}`Matrix.degreeComponent_conjTranspose` are adapted from grh-lean
+(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC), file [grh/src/Lib/Weil/Periods/GradedLattice.lean][GradedLattice],
+declarations the source's lemma on the degree-zero part of the identity matrix, the source's lemma
+on the degree-zero part of a product, the source's lemma on the degree-zero part of a conjugate
+transpose.
 
-`Matrix.degreeComponent_mulVec_indicator` is adapted from leanprover-community/riemann-hypothesis
-(at commit bc0e48a9c6, Apache 2.0, descending from grh-lean), file
-`src/Lib/Weil/Periods/GradedLattice.lean`, declaration
-`New.Grading.degreeZeroPart_mulVec_gradeProj`.
+{forward}`Matrix.degreeComponent_mulVec_indicator` is adapted from
+leanprover-community/riemann-hypothesis (at commit bc0e48a9c6, Apache 2.0, descending from
+grh-lean), file [src/Lib/Weil/Periods/GradedLattice.lean][GradedLattice], declaration
+the source's lemma on the degree-zero part of a matrix-vector product with a grade projection.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Frequency.lean
+
+[Frequency]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Frequency.lean
+[GradedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/GradedLattice.lean
 -/
 
 public section
@@ -64,7 +72,7 @@ open Set
 
 variable {ι κ A : Type*}
 
-/-- Keep the entries of `M` taking source degree `p` to target degree `p + d`. -/
+/-- Keep the entries of {lean}`M` taking source degree $`p` to target degree $`p + d`. -/
 def degreeComponent [Zero A] (M : Matrix κ ι A) (src : ι → ℤ) (dst : κ → ℤ) (d : ℤ) :
     Matrix κ ι A :=
   of fun i j ↦ if dst i = src j + d then M i j else 0
@@ -124,7 +132,7 @@ theorem degreeComponent_eq_iff [Zero A] {M B : Matrix κ ι A} {src : ι → ℤ
     · simpa [hij] using heq i j hij
     · simpa [hij] using (hzero i j hij).symm
 
-/-- Assemble the blocks whose column grade exceeds their row grade by `d`, with zeros
+/-- Assemble the blocks whose column grade exceeds their row grade by {lean}`d`, with zeros
 at all other entries. -/
 def ofGradeBlocks [Zero A] (row : κ → ℤ) (col : ι → ℤ) (d : ℤ)
     (X : (a : ℤ) → Matrix {i // row i = a} {j // col j = a + d} A) : Matrix κ ι A :=
@@ -163,8 +171,8 @@ section Mul
 
 variable {ν : Type*} [Fintype ν] [NonUnitalNonAssocSemiring A]
 
-/-- On the block at grade gap `n - m`, right multiplication of a matrix vanishing below
-that gap by a block triangular matrix uses only the latter's diagonal block at `n`. -/
+/-- On the block at grade gap $`n - m`, right multiplication of a matrix vanishing below
+that gap by a block triangular matrix uses only the latter's diagonal block at {lean}`n`. -/
 theorem BlockTriangular.toBlock_mul_of_left_support {row : κ → ℤ} {col : ν → ℤ}
     {D : Matrix κ ν A} {B : Matrix ν ν A} (hB : B.BlockTriangular col) (m n : ℤ)
     (hD : ∀ i j, col j - row i < n - m → D i j = 0) :
@@ -175,8 +183,8 @@ theorem BlockTriangular.toBlock_mul_of_left_support {row : κ → ℤ} {col : ν
   · rw [hD i k (by omega), zero_mul]
   · rw [hB (by omega : col j < col k), mul_zero]
 
-/-- On the block at grade gap `n - m`, left multiplication of a matrix vanishing below
-that gap by a block triangular matrix uses only the latter's diagonal block at `m`. -/
+/-- On the block at grade gap $`n - m`, left multiplication of a matrix vanishing below
+that gap by a block triangular matrix uses only the latter's diagonal block at {lean}`m`. -/
 theorem BlockTriangular.toBlock_mul_of_right_support {row : ν → ℤ} {col : ι → ℤ}
     {B : Matrix ν ν A} {D : Matrix ν ι A} (hB : B.BlockTriangular row) (m n : ℤ)
     (hD : ∀ i j, col j - row i < n - m → D i j = 0) :
@@ -189,16 +197,17 @@ theorem BlockTriangular.toBlock_mul_of_right_support {row : ν → ℤ} {col : �
 
 end Mul
 
-/-- The degree `0` component of the identity matrix, for equal source and target degrees, is the
+/-- The degree $`0` component of the identity matrix, for equal source and target degrees, is the
 identity matrix. -/
 @[simp] theorem degreeComponent_one [DecidableEq ι] [Zero A] [One A] (deg : ι → ℤ) :
     (1 : Matrix ι ι A).degreeComponent deg deg 0 = 1 := by
   ext i j
   obtain rfl | h := eq_or_ne i j <;> simp [one_apply_ne, *]
 
-/-- **Degree components are multiplicative** on matrices vanishing below the degrees taken: if
-`M` has no entries of degree below `d` and `N` none below `d'`, the component of `M * N` of degree
-`d + d'` is the product of the components of degrees `d` and `d'`. -/
+/-- *Degree components are multiplicative* on matrices vanishing below the degrees taken: if
+{lean}`M` has no entries of degree below {lean}`d` and {lean}`N` none below {lean}`d'`, the
+component of $`M \cdot N` of degree $`d + d'` is the product of the components of degrees {lean}`d`
+and {lean}`d'`. -/
 theorem degreeComponent_mul {μ : Type*} [Fintype μ] [NonUnitalNonAssocSemiring A]
     {src : ι → ℤ} {mid : μ → ℤ} {dst : κ → ℤ} {d d' : ℤ} {M : Matrix κ μ A}
     {N : Matrix μ ι A} (hM : ∀ i l, dst i < mid l + d → M i l = 0)
@@ -224,9 +233,10 @@ theorem degreeComponent_conjTranspose [AddMonoid A] [StarAddMonoid A] (M : Matri
   · have h' : ¬-src j = -dst i + d := by omega
     simp [h, h']
 
-/-- Let `G` be invertible, give the indices weights `w`, and let the entries of `G` vanish where
-`w i + w j > 0` and those of `G⁻¹` where `w i + w j < 0`. Then the part of `G⁻¹` between opposite
-weights inverts the part of `G` between opposite weights. -/
+/-- Let {lean}`G` be invertible, give the indices weights {lean}`w`, and let the entries of
+{lean}`G` vanish where $`w(i) + w(j) > 0` and those of $`G^{-1}` where $`w(i) + w(j) < 0`. Then the
+part of $`G^{-1}` between opposite weights inverts the part of {lean}`G` between opposite weights.
+-/
 theorem degreeComponent_nonsing_inv_mul_degreeComponent [Fintype ι] [DecidableEq ι] [CommRing A]
     {G : Matrix ι ι A} (hdet : IsUnit G.det) {w : ι → ℤ}
     (hG_zero : ∀ i j, 0 < w i + w j → G i j = 0)
@@ -237,8 +247,8 @@ theorem degreeComponent_nonsing_inv_mul_degreeComponent [Fintype ι] [DecidableE
     (fun l j h ↦ hG_zero l j (by simp only [Pi.neg_apply] at h; omega))
   rwa [add_zero, nonsing_inv_mul G hdet, degreeComponent_one, eq_comm] at this
 
-/-- Applying the degree component is the sum of the maps from a source grade `p` to the
-corresponding target grade `p + d`. Only the grades present in the source are needed. -/
+/-- Applying the degree component is the sum of the maps from a source grade $`p` to the
+corresponding target grade $`p + d`. Only the grades present in the source are needed. -/
 theorem degreeComponent_mulVec [NonUnitalNonAssocSemiring A] [Fintype ι]
     (M : Matrix κ ι A) (src : ι → ℤ) (dst : κ → ℤ) (d : ℤ) (v : ι → A) :
     M.degreeComponent src dst d *ᵥ v = ∑ p ∈ Finset.univ.image src,
@@ -268,8 +278,8 @@ theorem degreeComponent_mulVec [NonUnitalNonAssocSemiring A] [Fintype ι]
         simp [Ne.symm hp]
       · exact fun hp ↦ (hp (Finset.mem_image_of_mem src (Finset.mem_univ j))).elim
 
-/-- A degree component carries the part of `v` in source grade `p` to the part in target grade
-`p + d` of its image of `v`. -/
+/-- A degree component carries the part of {lean}`v` in source grade {lean}`p` to the part in target
+grade $`p + d` of its image of {lean}`v`. -/
 theorem degreeComponent_mulVec_indicator [NonUnitalNonAssocSemiring A] [Fintype ι]
     (M : Matrix κ ι A) (src : ι → ℤ) (dst : κ → ℤ) (d p : ℤ) (v : ι → A) :
     M.degreeComponent src dst d *ᵥ (src ⁻¹' {p}).indicator v =
@@ -288,8 +298,8 @@ theorem degreeComponent_mulVec_indicator [NonUnitalNonAssocSemiring A] [Fintype 
     · simp [show dst i ≠ src j + d by omega]
     · rw [indicator_of_notMem (by simpa using hj), mul_zero]
 
-/-- If a matrix carries `L` into `L'` and both are closed under projection onto each grade, then
-so does each degree component of the matrix. -/
+/-- If a matrix carries {lean}`L` into {lean}`L'` and both are closed under projection onto each
+grade, then so does each degree component of the matrix. -/
 theorem mapsTo_degreeComponent_mulVec {R : Type*} [Semiring R] [NonUnitalNonAssocSemiring A]
     [Module R A] [Fintype ι] (M : Matrix κ ι A) {src : ι → ℤ} {dst : κ → ℤ}
     {L : Submodule R (ι → A)} {L' : Submodule R (κ → A)}

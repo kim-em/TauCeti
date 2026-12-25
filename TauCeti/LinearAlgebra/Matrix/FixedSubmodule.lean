@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.FixedSubmodule
 public import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Fixed spaces of square matrices
 

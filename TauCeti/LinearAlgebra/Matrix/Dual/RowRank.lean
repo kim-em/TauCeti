@@ -8,41 +8,55 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence and rank bounds from dual matrix rows
 
-If columns `j ∈ s` of a matrix `Q : Matrix Y E O` have dual rows in `R : Matrix E Y O` after
-applying a ring homomorphism `φ : O →+* k` (that is, `φ ((R * Q) i j) = δᵢⱼ` on `s × s`), then the
-images of those columns under `φ` are `k`-linearly independent
-(`Matrix.linearIndependent_map_col_of_dual_rows`).
+If columns $`j \in s` of a matrix {forward_lean}`(Q : Matrix Y E O)` have dual rows in
+{forward_lean}`(R : Matrix E Y O)` after applying a ring homomorphism $`\varphi` from $`O` to $`k`
+(that is, $`\varphi((R \cdot Q)(i, j)) = \delta_{ij}` on $`s \times s`), then the images of those
+columns under $`\varphi` are $`k`-linearly independent
+({forward}`Matrix.linearIndependent_map_col_of_dual_rows`).
 
-When the row index splits as `X × I` and every block `i ↦ φ (Q (x, i) j)` lands in a subspace
-`S ≤ (I → k)` over a field `k`, comparing dimensions yields `#s ≤ Fintype.card X * finrank k S`
-(`Matrix.card_le_mul_finrank_of_dual_rows`). Applied to a left-invertible `Q` together with columns
-of an invertible matrix `U ∈ GL (X × I) O` annihilated by `R`, this bounds
-`Fintype.card E + #J ≤ Fintype.card X * finrank k S`
-(`Matrix.card_add_card_le_mul_finrank_of_left_inv`).
+When the row index splits as $`X \times I` and every block $`i \mapsto \varphi (Q (x, i) j)` lands
+in a subspace $`S \le (I \to k)` over a field $`k`, comparing dimensions yields
+$`\#s \le \operatorname{card}(X) \cdot \operatorname{finrank}_k(S)`
+({forward}`Matrix.card_le_mul_finrank_of_dual_rows`). Applied to a left-invertible $`Q` together
+with columns of an invertible matrix $`U \in \operatorname{GL} (X \times I) O` annihilated by $`R`,
+this bounds
+$`\operatorname{card}(E) + \#J \le \operatorname{card}(X) \cdot \operatorname{finrank}_k(S)`
+({forward}`Matrix.card_add_card_le_mul_finrank_of_left_inv`).
 
 ## Main results
 
-* `Matrix.linearIndependent_map_col_of_dual_rows`: columns with dual rows modulo `φ` are linearly
-  independent.
-* `Matrix.card_le_mul_finrank_of_dual_rows`: cardinality bound `#s ≤ #X * finrank k S` from dual
-  rows and block-subspace membership.
-* `Matrix.card_add_card_le_mul_finrank_of_left_inv`: joint cardinality bound
-  `#E + #J ≤ #X * finrank k S` for a left-invertible matrix `Q` and `R`-annihilated columns of `U`.
+* {forward}`Matrix.linearIndependent_map_col_of_dual_rows`: columns with dual rows modulo $`\varphi`
+  are linearly independent.
+* {forward}`Matrix.card_le_mul_finrank_of_dual_rows`: cardinality bound
+  $`\#s \le \#X \cdot \operatorname{finrank}_k(S)` from dual rows and block-subspace membership.
+* {forward}`Matrix.card_add_card_le_mul_finrank_of_left_inv`: joint cardinality bound
+  $`\#E + \#J \le \#X \cdot \operatorname{finrank}_k(S)` for a left-invertible matrix $`Q` and
+  $`R`-annihilated columns of $`U`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/New/UpperBound/ElementaryDivisors/Edges.lean`
-(`card_le_mul_finrank_of_dual_rows`) and
-`grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean`
-(`card_add_card_le_mul_finrank`), generalized from `IsLocalRing.residue` over a local / valuation
-domain to an arbitrary ring homomorphism `φ : O →+* k` from a `[NonAssocSemiring O]` /
-`[Semiring O]` into a `[CommSemiring k]` / `[Field k]`, with the underlying linear-independence
-lemma exposed.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/New/UpperBound/ElementaryDivisors/Edges.lean][Edges]
+({forward (full := Matrix.card_le_mul_finrank_of_dual_rows)}`card_le_mul_finrank_of_dual_rows`) and
+[grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean][ElementaryDivisorTheorem]
+(the source's joint cardinality bound lemma), generalized from
+{name (scope := "Mathlib.RingTheory.LocalRing.ResidueField.Defs")}`IsLocalRing.residue` over a local
+/ valuation domain to an arbitrary ring homomorphism $`\varphi : O \to k` from a
+{forward_lean}`[NonAssocSemiring O]` / {forward_lean}`[Semiring O]` into a
+{forward_lean}`[CommSemiring k]` / {forward_lean}`[Field k]`, with the underlying
+linear-independence lemma exposed.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Edges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
+[ElementaryDivisorTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
 -/
 
 public section
@@ -51,8 +65,9 @@ open Finset
 
 namespace Matrix
 
-/-- Columns `j ∈ s` of `Q : Matrix Y E O` that have dual rows in `R : Matrix E Y O` after applying
-`φ : O →+* k` (`φ ((R * Q) i j) = δᵢⱼ` on `s × s`) map to `k`-linearly independent vectors. -/
+/-- Columns $`j \in s` of {lean}`Q : Matrix Y E O` that have dual rows in {lean}`R : Matrix E Y O`
+after applying {lean}`φ : O →+* k` ($`\varphi((R \cdot Q)(i, j)) = \delta_{ij}` on $`s \times s`)
+map to {lean}`k`-linearly independent vectors. -/
 theorem linearIndependent_map_col_of_dual_rows {O k Y E : Type*} [NonAssocSemiring O]
     [CommSemiring k] [Fintype Y] (Q : Matrix Y E O) (R : Matrix E Y O) (φ : O →+* k) {s : Finset E}
     (h_diag : ∀ i ∈ s, φ ((R * Q) i i) = 1)
@@ -65,9 +80,9 @@ theorem linearIndependent_map_col_of_dual_rows {O k Y E : Type*} [NonAssocSemiri
       simpa [dotProduct, Matrix.mul_apply, mul_comm] using
         h_off i i.property j j.property (Subtype.coe_ne_coe.mpr hji.symm))
 
-/-- If columns `j ∈ s` of `Q : Matrix (X × I) E O` have dual rows in `R` modulo `φ : O →+* k` and
-each `x`-block `i ↦ φ (Q (x, i) j)` lies in a subspace `S ≤ (I → k)`, then
-`#s ≤ Fintype.card X * Module.finrank k S`. -/
+/-- If columns $`j \in s` of {lean}`Q : Matrix (X × I) E O` have dual rows in {lean}`R` modulo
+{lean}`φ : O →+* k` and each $`x`-block $`i \mapsto \varphi (Q (x, i) j)` lies in a subspace
+$`S \le (I \to k)`, then {lean}`#s ≤ Fintype.card X * Module.finrank k S`. -/
 theorem card_le_mul_finrank_of_dual_rows {O k X I E : Type*} [NonAssocSemiring O] [Field k]
     [Fintype X] [Fintype I] (Q : Matrix (X × I) E O) (R : Matrix E (X × I) O) (φ : O →+* k)
     {s : Finset E} {S : Submodule k (I → k)}
@@ -85,9 +100,10 @@ theorem card_le_mul_finrank_of_dual_rows {O k X I E : Type*} [NonAssocSemiring O
     (hfv ▸ Q.linearIndependent_map_col_of_dual_rows R φ h_diag h_off).of_comp f
   simpa [Module.finrank_pi_fintype] using h_indep.fintype_card_le_finrank
 
-/-- If `Q` has left inverse `R`, `U ∈ GL (X × I) O` has columns `j ∈ J` annihilated by `R`, and
-every `x`-block of the columns of `Q` and of those columns of `U` maps under `φ : O →+* k` into
-`S ≤ (I → k)`, then `Fintype.card E + #J ≤ Fintype.card X * Module.finrank k S`. -/
+/-- If {lean}`Q` has left inverse {lean}`R`, $`U \in \operatorname{GL} (X \times I) O` has columns
+$`j \in J` annihilated by {lean}`R`, and every $`x`-block of the columns of {lean}`Q` and of those
+columns of {lean}`U` maps under {lean}`φ : O →+* k` into $`S \le (I \to k)`, then
+{lean}`Fintype.card E + #J ≤ Fintype.card X * Module.finrank k S`. -/
 theorem card_add_card_le_mul_finrank_of_left_inv {O k X I E : Type*} [Semiring O] [Field k]
     [Fintype X] [Fintype I] [DecidableEq X] [DecidableEq I] [Fintype E] [DecidableEq E]
     (Q : Matrix (X × I) E O) (φ : O →+* k) {R : Matrix E (X × I) O} {U : GL (X × I) O}

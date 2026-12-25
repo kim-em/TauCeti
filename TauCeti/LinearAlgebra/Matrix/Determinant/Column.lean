@@ -13,22 +13,27 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.List.ProdOfFn
 import TauCeti.GroupTheory.Perm.Basic
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The column determinant over a noncommutative ring
 
-`Matrix.columnDet` is the signed Leibniz sum with factors multiplied in increasing column order.
-Without commutativity the order matters: in the first-column expansion the selected entry is
+{forward}`Matrix.columnDet` is the signed Leibniz sum with factors multiplied in increasing column
+order. Without commutativity the order matters: in the first-column expansion the selected entry is
 on the left, and in the last-column expansion it is on the right. Both formulas apply without
-relations among the entries. The construction is alternating in rows, but not in columns in
-general. Over a commutative ring it recovers `Matrix.det`, and when the entries of a matrix
-pairwise commute over an arbitrary ring it lifts to a matrix over a commutative subring
-(`Matrix.exists_isMulCommutative_subring_map_eq`), so `columnDet` is also alternating in columns
-(`Matrix.columnDet_eq_zero_of_column_eq`, `Matrix.columnDet_submatrix_eq_zero_of_not_injective`,
-`Matrix.columnDet_permute'`) and invariant under transposition
-(`Matrix.columnDet_transpose_of_commute`).
+relations among the entries. The construction is alternating in rows, but not in columns in general.
+Over a commutative ring it recovers {name}`Matrix.det`, and when the entries of a matrix pairwise
+commute over an arbitrary ring it lifts to a matrix over a commutative subring
+({forward}`Matrix.exists_isMulCommutative_subring_map_eq`), so
+{forward (full := Matrix.columnDet)}`columnDet` is also alternating in columns
+({forward}`Matrix.columnDet_eq_zero_of_column_eq`,
+{forward}`Matrix.columnDet_submatrix_eq_zero_of_not_injective`,
+{forward}`Matrix.columnDet_permute'`) and invariant under transposition
+({forward}`Matrix.columnDet_transpose_of_commute`).
 
-See A. Chervov, G. Falqui and V. Rubtsov, *Algebraic properties of Manin matrices I*, §3.1.
+See A. Chervov, G. Falqui and V. Rubtsov, _Algebraic properties of Manin matrices I_, §3.1.
 -/
 
 public section

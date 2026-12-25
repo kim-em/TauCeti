@@ -11,63 +11,77 @@ public import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Polynomial.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The confluent Vandermonde determinant
 
-For nodes `a : Fin r → R` in a semiring and multiplicities `m : Fin r → ℕ`, the confluent
-Vandermonde matrix `Matrix.confluentVandermonde a m` is the square matrix of size
-`M = ∑ i, m i` whose row `ρ`, with `⟨i, k⟩ = finSigmaFinEquiv.symm ρ`, lists the Hasse jets
-`D^[k] (X ^ j) (a i) = choose j k * a i ^ (j - k)` of the monomials `X ^ j`, `j < M`, in increasing
-degree. Rows are in the lexicographic order of the jets `(i, k)`, `k < m i`, so the row of
-`⟨i, k⟩` is `∑_{i' < i} m i' + k`. Over a commutative semiring, this is the matrix of the Hermite
-jet map `Polynomial.hermiteJet a m` on polynomials of degree below `M` in the monomial basis (see
-`Polynomial.toMatrix_hermiteJet` in `TauCeti.LinearAlgebra.HermiteInterpolation`).
+For nodes {forward_lean}`a : Fin r → R` in a semiring and multiplicities
+{forward_lean}`m : Fin r → ℕ`, the confluent Vandermonde matrix
+{forward}`Matrix.confluentVandermonde` of $`a` and $`m` is the square matrix of size
+$`M = \sum_{i} m(i)` whose row $`\rho`, with {forward_lean}`⟨i, k⟩ = finSigmaFinEquiv.symm ρ`, lists
+the Hasse jets $`D^{[k]}(X^j)(a(i)) = \operatorname{choose}(j, k) \cdot a(i)^{j - k}` of the
+monomials $`X^j`, $`j < M`, in increasing degree. Rows are in the lexicographic order of the jets
+$`(i, k)`, $`k < m(i)`, so the row of $`\langle i, k\rangle` is $`\sum_{i' < i} m i' + k`. Over a
+commutative semiring, this is the matrix of the Hermite jet map
+{name (scope := "TauCeti.LinearAlgebra.HermiteInterpolation")}`Polynomial.hermiteJet` of $`a` and
+$`m` on polynomials of degree below $`M` in the monomial basis (see
+{name (scope := "TauCeti.LinearAlgebra.HermiteInterpolation")}`Polynomial.toMatrix_hermiteJet` in
+{module -checked}`TauCeti.LinearAlgebra.HermiteInterpolation`).
 
-Over any commutative ring, the determinant is `∏_{i < j} (a j - a i) ^ (m i * m j)` with no
+Over any commutative ring, the determinant is $`\prod_{i < j} (a(j) - a(i))^{m(i) m(j)}` with no
 injectivity hypothesis on the nodes. The proof changes basis from the monomials to the
-Newton–Hermite polynomials `(X - a i) ^ k * ∏_{i' < i} (X - a i') ^ m i'`: the change of basis is
-upper unitriangular, and the jet matrix of the new basis is lower triangular with diagonal entry
-`∏_{i' < i} (a i - a i') ^ m i'` at the jet `⟨i, k⟩`.
+Newton–Hermite polynomials $`(X - a(i))^k \prod_{i' < i} (X - a(i'))^{m(i')}`: the change of basis
+is upper unitriangular, and the jet matrix of the new basis is lower triangular with diagonal entry
+$`\prod_{i' < i} (a i - a i')^m i'` at the jet $`\langle i, k\rangle`.
 
 ## Main definitions
 
-* `Matrix.confluentVandermonde a m`: the Hasse confluent Vandermonde matrix.
-* `Matrix.confluentNodePerm m σ`: the permutation of the jet positions induced by reordering the
-  nodes along `σ`.
+* {forward}`Matrix.confluentVandermonde` of $`a` and $`m`: the Hasse confluent Vandermonde matrix.
+* {forward_lean}`Matrix.confluentNodePerm m σ`: the permutation of the jet positions induced by
+  reordering the nodes along $`\sigma`.
 
 ## Main results
 
-* `Matrix.det_confluentVandermonde`: `det (confluentVandermonde a m) = ∏_{i < j} (a j - a i) ^
-  (m i * m j)`; for `a = (1, 0)` and `m = (1, 1)` it is `-1`, which pins the sign.
-* `Matrix.confluentVandermonde_map` and `Matrix.confluentVandermonde_mul`: functoriality under
-  semiring homomorphisms, and expressing the jet matrix of a family of polynomials of degree below
-  `M` as the confluent Vandermonde matrix times their coefficient matrix.
-* `Matrix.of_eval_iterate_derivative_X_pow_eq_diagonal_mul_confluentVandermonde` and
-  `Matrix.det_iterate_derivative_eq_prod_factorial_mul_det_confluentVandermonde`: with ordinary
-  derivatives `D^k` in place of Hasse derivatives, row `⟨i, k⟩` is scaled by `k !` and the
-  determinant gains the factor `∏ i, ∏_{k < m i} k !`.
-* `Matrix.confluentVandermonde_fin_one_apply` and
-  `Matrix.isUpperUnitriangular_confluentVandermonde_fin_one`: at a single node the confluent
-  Vandermonde matrix has entries `choose j ρ * a 0 ^ (j - ρ)` and is upper unitriangular.
-* `Matrix.confluentVandermonde_one`, `Matrix.det_confluentVandermonde_one`: for simple nodes the
-  matrix is `Matrix.vandermonde a` and the formula is `Matrix.det_vandermonde`.
-* `Matrix.confluentNodePerm_cast_finSigmaFinEquiv`: `confluentNodePerm m σ` sends the jet
-  `⟨i, k⟩` for `m ∘ σ` to the jet `⟨σ i, k⟩` for `m`.
-* `Matrix.det_confluentVandermonde_comp`: reordering the nodes multiplies the determinant by the
-  sign of the induced permutation of the rows.
-* `Matrix.det_confluentVandermonde_add`, `Matrix.det_confluentVandermonde_smul`:
-  translation invariance and homogeneity of degree `∑_{i < j} m i * m j`.
-* `Matrix.isUnit_det_confluentVandermonde_iff`, `Matrix.isUnit_confluentVandermonde_iff`, and
-  `Matrix.isUnit_det_iterate_derivative_iff`: over any commutative ring, exact characterizations of
-  when the Hasse and ordinary confluent Vandermonde matrices have unit determinant.
-* `Matrix.det_confluentVandermonde_ne_zero_iff`: over a domain the determinant is nonzero iff
-  `a i ≠ a j` whenever `i ≠ j` and `m i`, `m j` are both nonzero; a repeated node of
-  multiplicity `0` is allowed.
+* {forward}`Matrix.det_confluentVandermonde`:
+  $`\det(\operatorname{confluentVandermonde}(a, m)) = \prod_{i < j} (a(j) - a(i))^{m(i) m(j)}`; for
+  $`a = (1, 0)` and $`m = (1, 1)` it is $`-1`, which pins the sign.
+* {forward}`Matrix.confluentVandermonde_map` and {forward}`Matrix.confluentVandermonde_mul`:
+  functoriality under semiring homomorphisms, and expressing the jet matrix of a family of
+  polynomials of degree below $`M` as the confluent Vandermonde matrix times their coefficient
+  matrix.
+* {forward}`Matrix.of_eval_iterate_derivative_X_pow_eq_diagonal_mul_confluentVandermonde` and
+  {forward}`Matrix.det_iterate_derivative_eq_prod_factorial_mul_det_confluentVandermonde`: with
+  ordinary derivatives $`D^k` in place of Hasse derivatives, row $`\langle i, k\rangle` is scaled by
+  $`k!` and the determinant gains the factor $`\prod_{i} \prod_{k < m(i)} k!`.
+* {forward}`Matrix.confluentVandermonde_fin_one_apply` and
+  {forward}`Matrix.isUpperUnitriangular_confluentVandermonde_fin_one`: at a single node the
+  confluent Vandermonde matrix has entries $`\operatorname{choose}(j, \rho) \cdot a(0)^{j - \rho}`
+  and is upper unitriangular.
+* {forward}`Matrix.confluentVandermonde_one`, {forward}`Matrix.det_confluentVandermonde_one`: for
+  simple nodes the matrix is {name}`Matrix.vandermonde` of $`a` and the formula is
+  {name}`Matrix.det_vandermonde`.
+* {forward}`Matrix.confluentNodePerm_cast_finSigmaFinEquiv`:
+  {forward_lean (ns := Matrix)}`confluentNodePerm m σ` sends the jet $`\langle i, k\rangle` for
+  $`m \circ \sigma` to the jet $`\langle\sigma i, k\rangle` for $`m`.
+* {forward}`Matrix.det_confluentVandermonde_comp`: reordering the nodes multiplies the determinant
+  by the sign of the induced permutation of the rows.
+* {forward}`Matrix.det_confluentVandermonde_add`, {forward}`Matrix.det_confluentVandermonde_smul`:
+  translation invariance and homogeneity of degree $`\sum_{i < j} m(i) m(j)`.
+* {forward}`Matrix.isUnit_det_confluentVandermonde_iff`,
+  {forward}`Matrix.isUnit_confluentVandermonde_iff`, and
+  {forward}`Matrix.isUnit_det_iterate_derivative_iff`: over any commutative ring, exact
+  characterizations of when the Hasse and ordinary confluent Vandermonde matrices have unit
+  determinant.
+* {forward}`Matrix.det_confluentVandermonde_ne_zero_iff`: over a domain the determinant is nonzero
+  iff $`a i \ne a j` whenever $`i \ne j` and $`m(i)`, $`m(j)` are both nonzero; a repeated node of
+  multiplicity $`0` is allowed.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups* (Grundlehren 326, 2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_ (Grundlehren 326, 2000),
   proof of Lemma 3.24, p. 100, and Exercise 3.11, p. 111 (the transposed matrix, determinant up to
   sign).
 -/
@@ -83,23 +97,25 @@ section Semiring
 
 variable {R : Type*} [Semiring R] {r : ℕ}
 
-/-- The Hasse confluent Vandermonde matrix: rows indexed by `Fin (∑ i, m i)` in the lexicographic
-order `finSigmaFinEquiv ⟨i, k⟩` of the jets `(i, k)`, `k < m i`, columns by the monomials `X ^ j`
-in increasing degree, entry `(hasseDeriv k (X ^ j)).eval (a i)`. -/
+/-- The Hasse confluent Vandermonde matrix: rows indexed by {lean}`Fin (∑ i, m i)` in the
+lexicographic order {forward_lean}`finSigmaFinEquiv ⟨i, k⟩` of the jets $`(i, k)`, $`k < m(i)`,
+columns by the monomials $`X^j` in increasing degree, entry $`\operatorname{hasseDeriv}(k)(X^j)`
+evaluated at $`a(i)`. -/
 noncomputable def confluentVandermonde (a : Fin r → R) (m : Fin r → ℕ) :
     Matrix (Fin (∑ i, m i)) (Fin (∑ i, m i)) R :=
   of fun ρ j =>
     (hasseDeriv ((finSigmaFinEquiv.symm ρ).2 : ℕ) (X ^ (j : ℕ) : R[X])).eval
       (a (finSigmaFinEquiv.symm ρ).1)
 
-/-- Unfolding the entries of `confluentVandermonde`. -/
+/-- Unfolding the entries of {name}`confluentVandermonde`. -/
 theorem confluentVandermonde_apply (a : Fin r → R) (m : Fin r → ℕ) (ρ j : Fin (∑ i, m i)) :
     confluentVandermonde a m ρ j =
       (hasseDeriv ((finSigmaFinEquiv.symm ρ).2 : ℕ) (X ^ (j : ℕ) : R[X])).eval
         (a (finSigmaFinEquiv.symm ρ).1) := (rfl)
 
-/-- The entry in the row of the jet `⟨i, k⟩` and the column of `X ^ j` is
-`choose j k * a i ^ (j - k)`, which is `0` for `k > j` (Mathlib's `hasseDeriv_monomial`). -/
+/-- The entry in the row of the jet $`\langle i, k\rangle` and the column of $`X^j` is
+$`\operatorname{choose}(j, k) \cdot a(i)^{j - k}`, which is $`0` for $`k > j` (Mathlib's
+{name}`hasseDeriv_monomial`). -/
 @[simp]
 theorem confluentVandermonde_finSigmaFinEquiv (a : Fin r → R) (m : Fin r → ℕ)
     (x : (i : Fin r) × Fin (m i)) (j : Fin (∑ i, m i)) :
@@ -108,8 +124,8 @@ theorem confluentVandermonde_finSigmaFinEquiv (a : Fin r → R) (m : Fin r → �
   rw [confluentVandermonde_apply, Equiv.symm_apply_apply]
   simp [← monomial_one_right_eq_X_pow, hasseDeriv_monomial]
 
-/-- Mapping the nodes along a semiring homomorphism `ψ` maps the entries of
-`confluentVandermonde a m` by `ψ`. -/
+/-- Mapping the nodes along a semiring homomorphism {lean}`ψ` maps the entries of
+{lean}`confluentVandermonde a m` by {lean}`ψ`. -/
 theorem confluentVandermonde_map {S : Type*} [Semiring S] (ψ : R →+* S) (a : Fin r → R)
     (m : Fin r → ℕ) :
     confluentVandermonde (fun i => ψ (a i)) m = (confluentVandermonde a m).map ψ := by
@@ -117,9 +133,9 @@ theorem confluentVandermonde_map {S : Type*} [Semiring S] (ψ : R →+* S) (a : 
   obtain ⟨x, rfl⟩ := finSigmaFinEquiv.surjective ρ
   simp
 
-/-- The confluent Vandermonde matrix with ordinary derivatives `D^k (X ^ j) (a i)` in place of
-Hasse derivatives is obtained from `confluentVandermonde a m` by scaling row `ρ` by `k !`, where
-`⟨i, k⟩ = finSigmaFinEquiv.symm ρ`. -/
+/-- The confluent Vandermonde matrix with ordinary derivatives $`D^k (X^j) (a i)` in place of Hasse
+derivatives is obtained from {lean}`confluentVandermonde a m` by scaling row $`\rho` by
+{forward_lean}`k !`, where {forward_lean}`⟨i, k⟩ = finSigmaFinEquiv.symm ρ`. -/
 theorem of_eval_iterate_derivative_X_pow_eq_diagonal_mul_confluentVandermonde
     (a : Fin r → R) (m : Fin r → ℕ) :
     (of fun ρ (j : Fin (∑ i, m i)) =>
@@ -131,8 +147,8 @@ theorem of_eval_iterate_derivative_X_pow_eq_diagonal_mul_confluentVandermonde
   rw [diagonal_mul, of_apply, confluentVandermonde_apply, ← factorial_smul_hasseDeriv]
   simp
 
-/-- At a single node `a : Fin 1 → R` of multiplicity `m 0`, entry `(ρ, j)` of
-`confluentVandermonde a m` is `choose j ρ * a 0 ^ (j - ρ)`. -/
+/-- At a single node {lean}`a : Fin 1 → R` of multiplicity {lean}`m 0`, entry $`(\rho, j)` of
+{lean}`confluentVandermonde a m` is $`\operatorname{choose}(j, \rho) \cdot a(0)^{j - \rho}`. -/
 theorem confluentVandermonde_fin_one_apply (a : Fin 1 → R) (m : Fin 1 → ℕ)
     (ρ j : Fin (∑ i, m i)) :
     confluentVandermonde a m ρ j = ((j : ℕ).choose ρ : R) * a 0 ^ ((j : ℕ) - ρ) := by
@@ -143,8 +159,8 @@ theorem confluentVandermonde_fin_one_apply (a : Fin 1 → R) (m : Fin 1 → ℕ)
   rw [confluentVandermonde_apply, hρ]
   simp [← monomial_one_right_eq_X_pow, hasseDeriv_monomial]
 
-/-- At a single node, `confluentVandermonde a m` is upper unitriangular: below the diagonal
-`D^[k] (X ^ j) = 0` for `j < k`, and on the diagonal `D^[k] (X ^ k) = 1`. -/
+/-- At a single node, {lean}`confluentVandermonde a m` is upper unitriangular: below the diagonal
+$`D^k (X^j) = 0` for $`j < k`, and on the diagonal $`D^k (X^k) = 1`. -/
 theorem isUpperUnitriangular_confluentVandermonde_fin_one (a : Fin 1 → R) (m : Fin 1 → ℕ) :
     (confluentVandermonde a m).IsUpperUnitriangular := by
   rw [isUpperUnitriangular_def]
@@ -154,16 +170,17 @@ theorem isUpperUnitriangular_confluentVandermonde_fin_one (a : Fin 1 → R) (m :
   · rw [confluentVandermonde_fin_one_apply, Nat.choose_self, Nat.sub_self, pow_zero, Nat.cast_one,
       one_mul]
 
-/-- The permutation of the jet positions induced by reordering the nodes along `σ`: the position
-of `⟨i, k⟩` for the multiplicities `m ∘ σ`, read in `Fin (∑ i, m i)` through
-`∑ i, m (σ i) = ∑ i, m i`, goes to the position of `⟨σ i, k⟩` for `m`. -/
+/-- The permutation of the jet positions induced by reordering the nodes along {lean}`σ`: the
+position of $`\langle i, k\rangle` for the multiplicities $`m \circ \sigma`, read in
+{lean}`Fin (∑ i, m i)` through {lean}`∑ i, m (σ i) = ∑ i, m i`, goes to the position of
+$`\langle\sigma i, k\rangle` for {lean}`m`. -/
 def confluentNodePerm (m : Fin r → ℕ) (σ : Equiv.Perm (Fin r)) : Equiv.Perm (Fin (∑ i, m i)) :=
   (finCongr (Equiv.sum_comp σ m)).symm.trans
     (finSigmaFinEquiv.symm.trans
       ((Equiv.sigmaCongrLeft (β := fun i => Fin (m i)) σ).trans finSigmaFinEquiv))
 
-/-- `confluentNodePerm m σ` sends the jet `⟨i, k⟩` for the multiplicities `m ∘ σ` to the jet
-`⟨σ i, k⟩` for `m`. -/
+/-- {lean}`confluentNodePerm m σ` sends the jet $`\langle i, k\rangle` for the multiplicities
+$`m \circ \sigma` to the jet $`\langle\sigma i, k\rangle` for {lean}`m`. -/
 @[simp]
 theorem confluentNodePerm_cast_finSigmaFinEquiv (m : Fin r → ℕ) (σ : Equiv.Perm (Fin r))
     (x : (i : Fin r) × Fin (m (σ i))) :
@@ -171,8 +188,8 @@ theorem confluentNodePerm_cast_finSigmaFinEquiv (m : Fin r → ℕ) (σ : Equiv.
       finSigmaFinEquiv (⟨σ x.1, x.2⟩ : (i : Fin r) × Fin (m i)) := by
   simp [confluentNodePerm]
 
-/-- Reordering the nodes and multiplicities along `σ` permutes the rows of the confluent
-Vandermonde matrix by `confluentNodePerm m σ`. -/
+/-- Reordering the nodes and multiplicities along {lean}`σ` permutes the rows of the confluent
+Vandermonde matrix by {lean}`confluentNodePerm m σ`. -/
 theorem confluentVandermonde_comp (a : Fin r → R) (m : Fin r → ℕ) (σ : Equiv.Perm (Fin r)) :
     confluentVandermonde (a ∘ σ) (m ∘ σ) =
       ((confluentVandermonde a m).submatrix (confluentNodePerm m σ) id).submatrix
@@ -190,7 +207,7 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {r : ℕ}
 
-/-- The matrix of jets of a family of polynomials of degree below `∑ i, m i` is the confluent
+/-- The matrix of jets of a family of polynomials of degree below {lean}`∑ i, m i` is the confluent
 Vandermonde matrix times the matrix of their coefficients. -/
 theorem confluentVandermonde_mul (a : Fin r → R) (m : Fin r → ℕ) {n : Type*}
     (p : n → R[X]) (hp : ∀ c, (p c).natDegree < ∑ i, m i) :
@@ -209,8 +226,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {r : ℕ}
 
-/-- The Newton–Hermite polynomial `(X - a i) ^ k * ∏_{i' < i} (X - a i') ^ m i'` attached to the
-jet `⟨i, k⟩`. -/
+/-- The Newton–Hermite polynomial $`(X - a(i))^k \prod_{i' < i} (X - a(i'))^{m(i')}` attached to the
+jet $`\langle i, k\rangle`. -/
 private noncomputable def newtonHermite (a : Fin r → R) (m : Fin r → ℕ)
     (x : (i : Fin r) × Fin (m i)) : R[X] :=
   (X - C (a x.1)) ^ (x.2 : ℕ) * ∏ i ∈ univ.filter (· < x.1), (X - C (a i)) ^ m i
@@ -228,7 +245,7 @@ private theorem natDegree_newtonHermite [Nontrivial R] (a : Fin r → R) (m : Fi
     val_finSigmaFinEquiv_eq_sum_filter]
   simp [(monic_X_sub_C _).natDegree_pow, add_comm]
 
-/-- Jets of `newtonHermite` at later jets vanish. -/
+/-- Jets of {name}`newtonHermite` at later jets vanish. -/
 private theorem eval_hasseDeriv_newtonHermite_of_lt (a : Fin r → R) (m : Fin r → ℕ)
     {x y : (i : Fin r) × Fin (m i)} (h : finSigmaFinEquiv x < finSigmaFinEquiv y) :
     (hasseDeriv x.2 (newtonHermite a m y)).eval (a x.1) = 0 := by
@@ -250,9 +267,9 @@ private theorem eval_hasseDeriv_newtonHermite_self (a : Fin r → R) (m : Fin r 
   rw [← taylor_coeff, newtonHermite, taylor_mul, taylor_pow]
   simp [coeff_X_pow_mul', taylor_coeff_zero, eval_prod]
 
-/-- **The confluent Vandermonde determinant**: over every commutative ring,
-`det (confluentVandermonde a m) = ∏_{i < j} (a j - a i) ^ (m i * m j)`, with the sign fixed by
-the lexicographic row order and no injectivity hypothesis on `a`. -/
+/-- *The confluent Vandermonde determinant*: over every commutative ring,
+$`\det(\operatorname{confluentVandermonde}(a, m)) = \prod_{i < j} (a(j) - a(i))^{m(i) m(j)}`, with
+the sign fixed by the lexicographic row order and no injectivity hypothesis on {lean}`a`. -/
 theorem det_confluentVandermonde (a : Fin r → R) (m : Fin r → ℕ) :
     (confluentVandermonde a m).det =
       ∏ i : Fin r, ∏ j : Fin r, if i < j then (a j - a i) ^ (m i * m j) else 1 := by
@@ -277,8 +294,9 @@ theorem det_confluentVandermonde (a : Fin r → R) (m : Fin r → ℕ) :
   refine prod_congr rfl fun j _ => ?_
   rw [prod_filter]
 
-/-- The confluent Vandermonde matrix with ordinary derivatives `D^k (X ^ j) (a i)` in place of
-Hasse derivatives: row `⟨i, k⟩` is `k !` times that of `confluentVandermonde a m`. -/
+/-- The confluent Vandermonde matrix with ordinary derivatives $`D^k (X^j) (a i)` in place of Hasse
+derivatives: row $`\langle i, k\rangle` is {forward_lean}`k !` times that of
+{lean}`confluentVandermonde a m`. -/
 theorem det_iterate_derivative_eq_prod_factorial_mul_det_confluentVandermonde (a : Fin r → R)
     (m : Fin r → ℕ) :
     (of fun ρ (j : Fin (∑ i, m i)) => (derivative^[(finSigmaFinEquiv.symm ρ).2] (X ^ (j : ℕ) :
@@ -289,8 +307,8 @@ theorem det_iterate_derivative_eq_prod_factorial_mul_det_confluentVandermonde (a
   rw [finSigmaFinEquiv.symm.prod_comp (fun x => ((x.2 : ℕ) ! : R)), Fintype.prod_sigma]
   exact prod_congr rfl fun i _ => Fin.prod_univ_eq_prod_range (fun k => (k ! : R)) (m i)
 
-/-- With every multiplicity `1`, the confluent Vandermonde matrix is Mathlib's Vandermonde
-matrix, reindexed along `∑ i, 1 = r`. -/
+/-- With every multiplicity $`1`, the confluent Vandermonde matrix is Mathlib's Vandermonde
+matrix, reindexed along $`\sum_{i} 1 = r`. -/
 theorem confluentVandermonde_one (a : Fin r → R) :
     confluentVandermonde a (fun _ => 1) =
       (vandermonde a).submatrix (finCongr (by simp)) (finCongr (by simp)) := by
@@ -302,13 +320,13 @@ theorem confluentVandermonde_one (a : Fin r → R) :
   rw [confluentVandermonde_apply, hρ]
   simp
 
-/-- For simple nodes the confluent Vandermonde determinant is Mathlib's `det_vandermonde`. -/
+/-- For simple nodes the confluent Vandermonde determinant is Mathlib's {name}`det_vandermonde`. -/
 theorem det_confluentVandermonde_one (a : Fin r → R) :
     (confluentVandermonde a (fun _ => 1)).det = ∏ i : Fin r, ∏ j ∈ Ioi i, (a j - a i) := by
   rw [confluentVandermonde_one, det_submatrix_equiv_self, det_vandermonde]
 
-/-- Reordering the nodes and multiplicities along `σ` multiplies the determinant by the sign of
-the induced permutation of the jet positions. -/
+/-- Reordering the nodes and multiplicities along {lean}`σ` multiplies the determinant by the sign
+of the induced permutation of the jet positions. -/
 theorem det_confluentVandermonde_comp (a : Fin r → R) (m : Fin r → ℕ) (σ : Equiv.Perm (Fin r)) :
     (confluentVandermonde (a ∘ σ) (m ∘ σ)).det =
       Equiv.Perm.sign (confluentNodePerm m σ) * (confluentVandermonde a m).det := by
@@ -319,7 +337,7 @@ theorem det_confluentVandermonde_add (a : Fin r → R) (m : Fin r → ℕ) (c : 
     (confluentVandermonde (fun i => a i + c) m).det = (confluentVandermonde a m).det := by
   simp only [det_confluentVandermonde, add_sub_add_right_eq_sub]
 
-/-- Scaling the nodes by `u` multiplies the determinant by `u ^ (∑_{i < j} m i * m j)`. -/
+/-- Scaling the nodes by {lean}`u` multiplies the determinant by $`u^{\sum_{i < j} m(i) m(j)}`. -/
 theorem det_confluentVandermonde_smul (a : Fin r → R) (m : Fin r → ℕ) (u : R) :
     (confluentVandermonde (u • a) m).det =
       u ^ (∑ i : Fin r, ∑ j : Fin r, if i < j then m i * m j else 0) *
@@ -330,8 +348,8 @@ theorem det_confluentVandermonde_smul (a : Fin r → R) (m : Fin r → ℕ) (u :
   split_ifs <;> simp [mul_pow]
 
 /-- Over any commutative ring, the confluent Vandermonde determinant is a unit if and only if
-`a i - a j` is a unit whenever `i ≠ j` and both `m i` and `m j` are nonzero. Repeated nodes of
-multiplicity `0` are allowed. -/
+$`a(i) - a(j)` is a unit whenever $`i \ne j` and both $`m(i)` and $`m(j)` are nonzero. Repeated
+nodes of multiplicity $`0` are allowed. -/
 theorem isUnit_det_confluentVandermonde_iff (a : Fin r → R) (m : Fin r → ℕ) :
     IsUnit (confluentVandermonde a m).det ↔
       ∀ i j, i ≠ j → m i ≠ 0 → m j ≠ 0 → IsUnit (a i - a j) := by
@@ -352,7 +370,7 @@ theorem isUnit_det_confluentVandermonde_iff (a : Fin r → R) (m : Fin r → ℕ
     · exact isUnit_one
 
 /-- Over any commutative ring, the confluent Vandermonde matrix is invertible if and only if
-`a i - a j` is a unit whenever `i ≠ j` and both `m i` and `m j` are nonzero. -/
+$`a(i) - a(j)` is a unit whenever $`i \ne j` and both $`m(i)` and $`m(j)` are nonzero. -/
 theorem isUnit_confluentVandermonde_iff (a : Fin r → R) (m : Fin r → ℕ) :
     IsUnit (confluentVandermonde a m) ↔
       ∀ i j, i ≠ j → m i ≠ 0 → m j ≠ 0 → IsUnit (a i - a j) :=
@@ -373,8 +391,8 @@ theorem isUnit_confluentVandermonde {a : Fin r → R}
   (isUnit_iff_isUnit_det _).2 (isUnit_det_confluentVandermonde ha m)
 
 /-- Over any commutative ring, the ordinary-derivative confluent Vandermonde determinant is a unit
-if and only if `k !` is a unit for every order `k < m i` that occurs and `a i - a j` is a unit
-whenever `i ≠ j` and both `m i` and `m j` are nonzero. -/
+if and only if {forward_lean}`k !` is a unit for every order $`k < m(i)` that occurs and
+$`a(i) - a(j)` is a unit whenever $`i \ne j` and both $`m(i)` and $`m(j)` are nonzero. -/
 theorem isUnit_det_iterate_derivative_iff (a : Fin r → R) (m : Fin r → ℕ) :
     IsUnit (of fun ρ (j : Fin (∑ i, m i)) =>
       (derivative^[(finSigmaFinEquiv.symm ρ).2] (X ^ (j : ℕ) : R[X])).eval

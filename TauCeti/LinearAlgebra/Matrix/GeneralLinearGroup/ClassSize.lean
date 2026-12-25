@@ -19,49 +19,55 @@ import Mathlib.FieldTheory.Finite.Extension
 -- Non-public: the identification of a three-element field with `ZMod 3` is used only in the proof
 -- of the class equation.
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sizes of the conjugacy classes of `GL₂(𝔽_q)`
+# Sizes of the conjugacy classes of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-The four named normal forms of `GL₂(F)` over a finite field `F` with `q` elements have classes of
-sizes `1` (central), `q (q + 1)` (split semisimple), `q² - 1` (non-semisimple) and `q (q - 1)`
-(elliptic): these are `TauCeti.ncard_carrier_mk_scalar`, `TauCeti.ncard_carrier_mk_diagGL`,
-`TauCeti.ncard_carrier_mk_jordanGL` and
-`TauCeti.GL2NonSplitTorus.ncard_carrier_mk_gl2NonSplitTorusHom`. This file reads the size of the
-class of an *arbitrary* non-central element off its characteristic polynomial `X² - t X + d`,
-where `t` is the trace and `d` the determinant:
+The four named normal forms of $`\operatorname{GL}_2(F)` over a finite field $`F` with $`q` elements
+have classes of sizes $`1` (central), $`q(q + 1)` (split semisimple), $`q^2 - 1` (non-semisimple)
+and $`q(q - 1)` (elliptic): these are {name}`TauCeti.ncard_carrier_mk_scalar`,
+{name}`TauCeti.ncard_carrier_mk_diagGL`, {name}`TauCeti.ncard_carrier_mk_jordanGL` and
+{name}`TauCeti.GL2NonSplitTorus.ncard_carrier_mk_gl2NonSplitTorusHom`. This file reads the size of
+the class of an _arbitrary_ non-central element off its characteristic polynomial $`X^2 - t X + d`,
+where $`t` is the trace and $`d` the determinant:
 
-* two distinct roots `a ≠ b` in `F` give a class of `q (q + 1)` elements
-  (`TauCeti.ncard_carrier_mk_of_trace_eq_add_of_det_eq_mul`);
-* a repeated root, for a non-scalar element, gives `q² - 1` elements
-  (`TauCeti.ncard_carrier_mk_of_trace_eq_two_mul_of_det_eq_mul_self`);
-* no root in `F` gives `q (q - 1)` elements (`TauCeti.ncard_carrier_mk_of_forall_mul_self_ne`).
+* two distinct roots $`a \ne b` in $`F` give a class of $`q(q + 1)` elements
+  ({forward}`TauCeti.ncard_carrier_mk_of_trace_eq_add_of_det_eq_mul`);
+* a repeated root, for a non-scalar element, gives $`q^2 - 1` elements
+  ({forward}`TauCeti.ncard_carrier_mk_of_trace_eq_two_mul_of_det_eq_mul_self`);
+* no root in $`F` gives $`q(q - 1)` elements
+  ({forward}`TauCeti.ncard_carrier_mk_of_forall_mul_self_ne`).
 
 Each is the class size of the normal form the element is conjugate to, by the normal-form theorems
-of `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/NormalForm.lean`. Only the elliptic case needs
-a quadratic extension `E/F`, to supply the element of the non-split torus; since the class size
-does not depend on it, the statement makes no mention of `E`.
+of {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm`. Only the elliptic case
+needs a quadratic extension $`E/F`, to supply the element of the non-split torus; since the class
+size does not depend on it, the statement makes no mention of $`E`.
 
-These sizes are what is needed to write down the columns of the character table of `GL₂(𝔽_q)` for
-a given `q`. The last section does this for the uniform worked case `q = 3`: `GL₂(𝔽₃)` has
-`48` elements in eight conjugacy classes, two central classes of size `1`, three elliptic classes of
-size `6`, two non-semisimple classes of size `8` and one split semisimple class of size `12`
-(`TauCeti.map_ncard_carrier_conjClasses_GL2_of_card_eq_three`). The eight irreducible characters
-these classes are paired with, of degrees `1, 1, 2, 2, 2, 3, 3, 4`, are counted in
-`TauCeti/RepresentationTheory/CharacterTable/GL2/DegreeCounts.lean`.
+These sizes are what is needed to write down the columns of the character table of
+$`\operatorname{GL}_2(\mathbb{F}_q)` for a given $`q`. The last section does this for the uniform
+worked case $`q = 3`: $`\operatorname{GL}_2(\mathbb{F}_3)` has $`48` elements in eight conjugacy
+classes, two central classes of size $`1`, three elliptic classes of size $`6`, two non-semisimple
+classes of size $`8` and one split semisimple class of size $`12`
+({forward}`TauCeti.map_ncard_carrier_conjClasses_GL2_of_card_eq_three`). The eight irreducible
+characters these classes are paired with, of degrees $`1, 1, 2, 2, 2, 3, 3, 4`, are counted in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.DegreeCounts`.
 
 ## Main results
 
-* `TauCeti.ncard_carrier_mk_of_trace_eq_add_of_det_eq_mul`,
-  `TauCeti.ncard_carrier_mk_of_trace_eq_two_mul_of_det_eq_mul_self` and
-  `TauCeti.ncard_carrier_mk_of_forall_mul_self_ne`: the size of the conjugacy class of a
-  non-central element of `GL₂(𝔽_q)`, according to how its characteristic polynomial factors.
-* `TauCeti.map_ncard_carrier_conjClasses_GL2_of_card_eq_three`: the class sizes of `GL₂(𝔽₃)` are
-  `1, 1, 6, 6, 6, 8, 8, 12`.
+* {forward}`TauCeti.ncard_carrier_mk_of_trace_eq_add_of_det_eq_mul`,
+  {forward}`TauCeti.ncard_carrier_mk_of_trace_eq_two_mul_of_det_eq_mul_self` and
+  {forward}`TauCeti.ncard_carrier_mk_of_forall_mul_self_ne`: the size of the conjugacy class of a
+  non-central element of $`\operatorname{GL}_2(\mathbb{F}_q)`, according to how its characteristic
+  polynomial factors.
+* {forward}`TauCeti.map_ncard_carrier_conjClasses_GL2_of_card_eq_three`: the class sizes of
+  $`\operatorname{GL}_2(\mathbb{F}_3)` are $`1, 1, 6, 6, 6, 8, 8, 12`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
 -/
 
 public section
@@ -72,9 +78,9 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- **The class of a split regular semisimple element of `GL₂(𝔽_q)` has `q (q + 1)` elements**:
-an element whose characteristic polynomial has two distinct roots `a ≠ b` in `F` is conjugate to
-`GeneralLinearGroup.diagonal ![a, b]`. -/
+/-- *The class of a split regular semisimple element of $`\operatorname{GL}_2(\mathbb{F}_q)` has
+$`q(q + 1)` elements*: an element whose characteristic polynomial has two distinct roots $`a \ne b`
+in {lean}`F` is conjugate to $`\operatorname{diag}(a, b)`. -/
 theorem ncard_carrier_mk_of_trace_eq_add_of_det_eq_mul {g : GL (Fin 2) F} {a b : F}
     (hab : a ≠ b) (htrace : (g : Matrix (Fin 2) (Fin 2) F).trace = a + b)
     (hdet : (g : Matrix (Fin 2) (Fin 2) F).det = a * b) :
@@ -85,9 +91,9 @@ theorem ncard_carrier_mk_of_trace_eq_add_of_det_eq_mul {g : GL (Fin 2) F} {a b :
   rw [ConjClasses.mk_eq_mk_iff_isConj.2 (isConj_diagGL_of_trace_of_det hab' htrace hdet)]
   exact ncard_carrier_mk_diagGL (by simpa using hab')
 
-/-- **The class of a non-semisimple element of `GL₂(𝔽_q)` has `q² - 1` elements**: a non-scalar
-element whose characteristic polynomial is `(X - a)²` is conjugate to the Jordan block
-`jordanGL a 1`. -/
+/-- *The class of a non-semisimple element of $`\operatorname{GL}_2(\mathbb{F}_q)` has $`q^2 - 1`
+elements*: a non-scalar element whose characteristic polynomial is $`(X - a)^2` is conjugate to the
+Jordan block $`\operatorname{jordanGL}(a, 1)`. -/
 theorem ncard_carrier_mk_of_trace_eq_two_mul_of_det_eq_mul_self {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2))) {a : F}
     (htrace : (g : Matrix (Fin 2) (Fin 2) F).trace = 2 * a)
@@ -99,9 +105,10 @@ theorem ncard_carrier_mk_of_trace_eq_two_mul_of_det_eq_mul_self {g : GL (Fin 2) 
     (isConj_jordanGL_one_of_trace_of_det hg (a := Units.mk0 a ha) htrace hdet)]
   exact ncard_carrier_mk_jordanGL one_ne_zero
 
-/-- **The class of an elliptic element of `GL₂(𝔽_q)` has `q (q - 1)` elements**: an element whose
-characteristic polynomial `X² - t X + d` has no root in `F` is conjugate to an element of the
-non-split torus, multiplication by a root of that polynomial in the quadratic extension of `F`. -/
+/-- *The class of an elliptic element of $`\operatorname{GL}_2(\mathbb{F}_q)` has $`q(q - 1)`
+elements*: an element whose characteristic polynomial $`X^2 - t X + d` has no root in {lean}`F` is
+conjugate to an element of the non-split torus, multiplication by a root of that polynomial in the
+quadratic extension of {lean}`F`. -/
 theorem ncard_carrier_mk_of_forall_mul_self_ne {g : GL (Fin 2) F}
     (hroot : ∀ a : F, a * a ≠ (g : Matrix (Fin 2) (Fin 2) F).trace * a -
       (g : Matrix (Fin 2) (Fin 2) F).det) :
@@ -119,19 +126,20 @@ theorem ncard_carrier_mk_of_forall_mul_self_ne {g : GL (Fin 2) F}
     (x := Units.mk0 x hx0) hxF hx2 rfl rfl)]
   exact GL2NonSplitTorus.ncard_carrier_mk_gl2NonSplitTorusHom hxF
 
-/-! ### The class equation of `GL₂(𝔽₃)`
+/-! ### The class equation of $`\operatorname{GL}_2(\mathbb{F}_3)`
 
 Over the field with three elements the classes are indexed, through
-`TauCeti.conjClassesGLFinTwoEquiv`, by the two central units and the six pairs `(t, d)` of a trace
-and a unit determinant. Reading the field as `ZMod 3`, the six polynomials `X² - t X + d` are
-`X² + 1`, `X² - X - 1` and `X² + X - 1`, which have no root; `(X + 1)²` and `(X - 1)²`, which have a
-repeated one; and `X² - 1 = (X - 1) (X + 1)`, which splits. -/
+{name}`TauCeti.conjClassesGLFinTwoEquiv`, by the two central units and the six pairs $`(t, d)` of a
+trace and a unit determinant. Reading the field as {lean}`ZMod 3`, the six polynomials
+$`X^2 - t X + d` are $`X^2 + 1`, $`X^2 - X - 1` and $`X^2 + X - 1`, which have no root; $`(X + 1)^2`
+and $`(X - 1)^2`, which have a repeated one; and $`X^2 - 1 = (X - 1) (X + 1)`, which splits. -/
 
-/-- **The class equation of `GL₂(𝔽₃)`**: the eight conjugacy classes of `GL₂(F)`, for a field `F`
-with three elements, have sizes `1, 1, 6, 6, 6, 8, 8, 12`. The two classes of size `1` are the
-central ones, the three of size `q (q - 1) = 6` the elliptic ones, the two of size `q² - 1 = 8` the
-non-semisimple ones, and the one of size `q (q + 1) = 12` the split semisimple one; together they
-exhaust the `48` elements of `GL₂(𝔽₃)`. -/
+/-- *The class equation of $`\operatorname{GL}_2(\mathbb{F}_3)`*: the eight conjugacy classes of
+$`\operatorname{GL}_2(F)`, for a field {lean}`F` with three elements, have sizes
+$`1, 1, 6, 6, 6, 8, 8, 12`. The two classes of size $`1` are the central ones, the three of size
+$`q(q - 1) = 6` the elliptic ones, the two of size $`q^2 - 1 = 8` the non-semisimple ones, and the
+one of size $`q(q + 1) = 12` the split semisimple one; together they exhaust the $`48` elements of
+$`\operatorname{GL}_2(\mathbb{F}_3)`. -/
 theorem map_ncard_carrier_conjClasses_GL2_of_card_eq_three (hF : Fintype.card F = 3)
     [Fintype (ConjClasses (GL (Fin 2) F))] :
     (Finset.univ : Finset (ConjClasses (GL (Fin 2) F))).val.map (fun C => C.carrier.ncard) =

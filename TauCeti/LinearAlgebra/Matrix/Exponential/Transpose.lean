@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Transpose
 public import TauCeti.RingTheory.Nilpotent.Log
 
+set_option doc.verso true
+
 /-!
 # Transposition of finite matrix logarithms and exponentials
 

@@ -19,13 +19,17 @@ public import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.LinearAlgebra.Matrix.Rank
 -- `AdjoinRoot.minpoly_root_of_monic`: a monic `p` is the minimal polynomial of its root.
 import TauCeti.RingTheory.AdjoinRoot.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The companion matrix of a polynomial
 
-For a polynomial `p` of natural degree `d` over a ring `R`, the companion matrix
-`Polynomial.companion p` is the `d × d` matrix, indexed by `Fin p.natDegree`, with `1` on the
-subdiagonal, `-p.coeff i` in row `i` of the last column, and `0` elsewhere:
+For a polynomial $`p` of natural degree $`d` over a ring $`R`, the companion matrix
+{forward}`Polynomial.companion` of $`p` is the $`d \times d` matrix, indexed by
+$`\operatorname{Fin}(\operatorname{natDegree}(p))`, with $`1` on the subdiagonal,
+$`-\operatorname{coeff}(p, i)` in row $`i` of the last column, and $`0` elsewhere:
 
 ```
 ⎛ 0  0  ⋯  0  -c₀   ⎞
@@ -35,55 +39,59 @@ subdiagonal, `-p.coeff i` in row `i` of the last column, and `0` elsewhere:
 ⎝ 0  0  ⋯  1  -cₙ₋₁ ⎠
 ```
 
-with `cᵢ = p.coeff i` and `n = d`.
+with $`c_i = \operatorname{coeff}(p, i)` and $`n = d`.
 
-For monic `p` it is the matrix of multiplication by `X` on `R[X] ⧸ (p)` in the basis
-`1, X, …, X ^ (d - 1)`, that is, of multiplication by the root of `AdjoinRoot p` in the power basis
-`AdjoinRoot.powerBasis'` (`Polynomial.leftMulMatrix_root_eq_companion`). This identification gives
-the characteristic polynomial, the determinant, the minimal polynomial and the spectrum of the
-companion matrix of a monic polynomial, over any commutative ring and without extending scalars,
-and its eigenvalues over a domain.
-The companion matrix of `1` is the empty matrix.
+For monic $`p` it is the matrix of multiplication by $`X` on $`R[X] / (p)` in the basis
+$`1, X, \ldots, X^{d - 1}`, that is, of multiplication by the root of {name}`AdjoinRoot` $`p` in the
+power basis {name}`AdjoinRoot.powerBasis'` ({forward}`Polynomial.leftMulMatrix_root_eq_companion`).
+This identification gives the characteristic polynomial, the determinant, the minimal polynomial and
+the spectrum of the companion matrix of a monic polynomial, over any commutative ring and without
+extending scalars, and its eigenvalues over a domain. The companion matrix of $`1` is the empty
+matrix.
 
-The orientation is the one of `TauCeti.companionFinTwo` in size two: ones below the diagonal and
-the coefficients in the last column. The transpose, with the coefficients in the last row, is the
-state-transition matrix of the linear recurrence with characteristic polynomial `p`.
+The orientation is the one of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.RationalCanonicalFormFinTwo")}`TauCeti.companionFinTwo`
+in size two: ones below the diagonal and the coefficients in the last column. The transpose, with
+the coefficients in the last row, is the state-transition matrix of the linear recurrence with
+characteristic polynomial $`p`.
 
 Companion matrices are the normal form of cyclic endomorphisms, and in a suitable basis the local
-monodromies `h_∞` and `h_0⁻¹` of a hypergeometric differential equation are companion matrices
-(Levelt's theorem; Beukers–Heckman, Theorem 3.5).
+monodromies $`h_{\infty}` and $`h_0^{-1}` of a hypergeometric differential equation are companion
+matrices (Levelt's theorem; Beukers–Heckman, Theorem 3.5).
 
 ## Main definitions
 
-* `Polynomial.companion`: the companion matrix of a polynomial.
+* {forward}`Polynomial.companion`: the companion matrix of a polynomial.
 
 ## Main results
 
-* `Polynomial.leftMulMatrix_root_eq_companion`: for monic `p`, the matrix of multiplication by the
-  root of `AdjoinRoot p` in the power basis `1, root p, …` is the companion matrix.
-* `Polynomial.charpoly_companion`: for monic `p` over any commutative ring, the characteristic
-  polynomial of the companion matrix is `p`.
-* `Polynomial.det_companion`: its determinant is `(-1) ^ d * p.coeff 0`.
-* `Polynomial.minpoly_companion`: its minimal polynomial is `p`, so a companion matrix is
+* {forward}`Polynomial.leftMulMatrix_root_eq_companion`: for monic $`p`, the matrix of
+  multiplication by the root of {name}`AdjoinRoot` $`p` in the power basis
+  $`1, \operatorname{root}(p), \ldots` is the companion matrix.
+* {forward}`Polynomial.charpoly_companion`: for monic $`p` over any commutative ring, the
+  characteristic polynomial of the companion matrix is $`p`.
+* {forward}`Polynomial.det_companion`: its determinant is $`(-1)^d \operatorname{coeff}(p, 0)`.
+* {forward}`Polynomial.minpoly_companion`: its minimal polynomial is $`p`, so a companion matrix is
   non-derogatory.
-* `Polynomial.mem_spectrum_companion_iff`, `Polynomial.hasEigenvalue_toLin'_companion_iff`: its
-  spectrum consists of the `μ` at which `p` takes a non-unit value; over a domain its eigenvalues
-  are the roots of `p` in the coefficient ring.
-* `Polynomial.rank_reindex_companion_sub_companion_eq_one`: the difference of the companion
+* {forward}`Polynomial.mem_spectrum_companion_iff`,
+  {forward}`Polynomial.hasEigenvalue_toLin'_companion_iff`: its spectrum consists of the $`\mu` at
+  which $`p` takes a non-unit value; over a domain its eigenvalues are the roots of $`p` in the
+  coefficient ring.
+* {forward}`Polynomial.rank_reindex_companion_sub_companion_eq_one`: the difference of the companion
   matrices of distinct monic polynomials of equal degree has rank one over a domain.
-* `Polynomial.rank_reindex_companion_mul_inv_companion_sub_one_eq_one`: the ratio of the companion
-  matrices of distinct monic polynomials of equal degree, minus the identity, has rank one when
-  the denominator companion matrix is invertible over a domain.
-* `LinearMap.toMatrix_eq_companion_of_basis_shift`: an endomorphism that shifts each basis vector
-  to the next has the companion matrix of its characteristic polynomial in that basis.
-* `Matrix.exists_mul_mul_inv_eq_reindex_companion`: over a field, a matrix with a cyclic vector is
-  conjugate to the companion matrix of its characteristic polynomial.
+* {forward}`Polynomial.rank_reindex_companion_mul_inv_companion_sub_one_eq_one`: the ratio of the
+  companion matrices of distinct monic polynomials of equal degree, minus the identity, has rank one
+  when the denominator companion matrix is invertible over a domain.
+* {forward}`LinearMap.toMatrix_eq_companion_of_basis_shift`: an endomorphism that shifts each basis
+  vector to the next has the companion matrix of its characteristic polynomial in that basis.
+* {forward}`Matrix.exists_mul_mul_inv_eq_reindex_companion`: over a field, a matrix with a cyclic
+  vector is conjugate to the companion matrix of its characteristic polynomial.
 
 ## References
 
-* J. Hefferon, *Linear Algebra*, fourth edition, Topic: Linear Recurrences.
-* F. Beukers and G. Heckman, *Monodromy for the hypergeometric function `ₙFₙ₋₁`*, Invent. Math. 95
-  (1989), 325–354, §3, for companion matrices in Levelt's theorem.
+* J. Hefferon, _Linear Algebra_, fourth edition, Topic: Linear Recurrences.
+* F. Beukers and G. Heckman, _Monodromy for the hypergeometric function $`{}_nF_{n-1}`_, Invent.
+  Math. 95 (1989), 325–354, §3, for companion matrices in Levelt's theorem.
 -/
 
 public section
@@ -96,25 +104,26 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- **The companion matrix** of a polynomial `p` of natural degree `d`: the `d × d` matrix with `1`
-on the subdiagonal, `-p.coeff i` in row `i` of the last column, and `0` elsewhere. For monic `p`
-it is the matrix of multiplication by `X` on `R[X] ⧸ (p)` in the basis `1, X, …, X ^ (d - 1)`
-(`Polynomial.leftMulMatrix_root_eq_companion`). The definition does not need `p` to be monic, but
-the results about it do. -/
+/-- *The companion matrix* of a polynomial {lean}`p` of natural degree $`d`: the $`d \times d`
+matrix with $`1` on the subdiagonal, $`-\operatorname{coeff}(p, i)` in row $`i` of the last column,
+and $`0` elsewhere. For monic {lean}`p` it is the matrix of multiplication by {name}`X` on
+$`R[X] / (p)` in the basis $`1, X, \ldots, X^{d - 1}`
+({forward}`Polynomial.leftMulMatrix_root_eq_companion`). The definition does not need {lean}`p` to
+be monic, but the results about it do. -/
 def companion (p : R[X]) : Matrix (Fin p.natDegree) (Fin p.natDegree) R :=
   Matrix.of fun i j ↦
     if (i : ℕ) = j + 1 then 1 else if (j : ℕ) + 1 = p.natDegree then -p.coeff i else 0
 
-/-- The entries of the companion matrix: `1` on the subdiagonal, `-p.coeff i` in the last column,
-`0` elsewhere. The comparisons are between natural numbers, so no index wraps around. -/
+/-- The entries of the companion matrix: $`1` on the subdiagonal, {lean}`-p.coeff i` in the last
+column, $`0` elsewhere. The comparisons are between natural numbers, so no index wraps around. -/
 @[simp]
 theorem companion_apply (p : R[X]) (i j : Fin p.natDegree) :
     p.companion i j =
       if (i : ℕ) = j + 1 then 1 else if (j : ℕ) + 1 = p.natDegree then -p.coeff i else 0 :=
   (rfl)
 
-/-- Mapping the entries of the companion matrix of a monic polynomial `p` along a ring
-homomorphism gives the companion matrix of the image of `p`, reindexed along the equality of
+/-- Mapping the entries of the companion matrix of a monic polynomial {lean}`p` along a ring
+homomorphism gives the companion matrix of the image of {lean}`p`, reindexed along the equality of
 degrees. -/
 theorem map_companion {S : Type*} [Ring S] [Nontrivial S] {p : R[X]} (hp : p.Monic)
     (φ : R →+* S) :
@@ -131,7 +140,7 @@ theorem reindex_companion_eq {p q : R[X]} {d : ℕ}
   subst q
   rfl
 
-/-- At a column `j` other than the last, companion matrices reindexed to the same size
+/-- At a column {lean}`j` other than the last, companion matrices reindexed to the same size
 have equal columns, regardless of the coefficients. -/
 theorem col_reindex_companion_eq_of_ne {p q : R[X]} {d : ℕ}
     (hp : p.natDegree = d) (hq : q.natDegree = d) {j : Fin d}
@@ -192,8 +201,10 @@ theorem vecMul_companion_of_isRoot (hp : p.Monic) {x : R} (hx : p.IsRoot x) :
       simp [hne, hj]
     · simp
 
-/-- For a monic polynomial `p`, the matrix of multiplication by the root of `AdjoinRoot p` in the
-power basis `1, root p, …, root p ^ (d - 1)` is the companion matrix of `p`. -/
+/-- For a monic polynomial {lean}`p`, the matrix of multiplication by the root of
+{lean}`AdjoinRoot p` in the power basis
+$`1, \operatorname{root}(p), \ldots, \operatorname{root}(p)^{d - 1}` is the companion matrix of
+{lean}`p`. -/
 theorem leftMulMatrix_root_eq_companion (hp : p.Monic) :
     Algebra.leftMulMatrix (AdjoinRoot.powerBasis' hp).basis (AdjoinRoot.root p) = p.companion := by
   have h := (AdjoinRoot.powerBasis' hp).leftMulMatrix
@@ -208,22 +219,22 @@ theorem leftMulMatrix_root_eq_companion (hp : p.Monic) :
   dsimp only
   split_ifs <;> first | rfl | omega
 
-/-- **The characteristic polynomial of the companion matrix** of a monic polynomial `p`, over any
-commutative ring, is `p`. -/
+/-- *The characteristic polynomial of the companion matrix* of a monic polynomial {lean}`p`, over
+any commutative ring, is {lean}`p`. -/
 @[simp]
 theorem charpoly_companion (hp : p.Monic) : p.companion.charpoly = p := by
   rw [← leftMulMatrix_root_eq_companion hp]
   exact (charpoly_leftMulMatrix (AdjoinRoot.powerBasis' hp)).trans
     (AdjoinRoot.minpoly_root_of_monic hp)
 
-/-- The determinant of the companion matrix of a monic polynomial `p` of natural degree `d` is
-`(-1) ^ d * p.coeff 0`. -/
+/-- The determinant of the companion matrix of a monic polynomial {lean}`p` of natural degree $`d`
+is $`(-1)^d \operatorname{coeff}(p, 0)`. -/
 @[simp]
 theorem det_companion (hp : p.Monic) : p.companion.det = (-1) ^ p.natDegree * p.coeff 0 := by
   rw [det_eq_sign_charpoly_coeff, charpoly_companion hp, Fintype.card_fin]
 
-/-- **The minimal polynomial of the companion matrix** of a monic polynomial `p`, over any
-commutative ring, is `p`: it equals the characteristic polynomial, so a companion matrix is
+/-- *The minimal polynomial of the companion matrix* of a monic polynomial {lean}`p`, over any
+commutative ring, is {lean}`p`: it equals the characteristic polynomial, so a companion matrix is
 non-derogatory. -/
 @[simp]
 theorem minpoly_companion (hp : p.Monic) : minpoly R p.companion = p := by
@@ -231,14 +242,14 @@ theorem minpoly_companion (hp : p.Monic) : minpoly R p.companion = p := by
   exact (minpoly.algHom_eq _ (Algebra.leftMulMatrix_injective _) _).trans
     (AdjoinRoot.minpoly_root_of_monic hp)
 
-/-- The spectrum of the companion matrix of a monic polynomial `p` consists of the `μ` at which
-`p` takes a non-unit value. -/
+/-- The spectrum of the companion matrix of a monic polynomial {lean}`p` consists of the {lean}`μ`
+at which {lean}`p` takes a non-unit value. -/
 theorem mem_spectrum_companion_iff (hp : p.Monic) {μ : R} :
     μ ∈ spectrum R p.companion ↔ ¬IsUnit (p.eval μ) := by
   rw [mem_spectrum_iff_not_isUnit_eval_charpoly, charpoly_companion hp]
 
-/-- Over a domain, the eigenvalues of the companion matrix of a monic polynomial `p` are the roots
-of `p` in the coefficient ring: no extension of scalars is needed. -/
+/-- Over a domain, the eigenvalues of the companion matrix of a monic polynomial {lean}`p` are the
+roots of {lean}`p` in the coefficient ring: no extension of scalars is needed. -/
 theorem hasEigenvalue_toLin'_companion_iff [IsDomain R] (hp : p.Monic) {μ : R} :
     Module.End.HasEigenvalue (toLin' p.companion) μ ↔ p.IsRoot μ := by
   rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.toLin'_apply', Matrix.charpoly_mulVecLin,
@@ -252,8 +263,8 @@ theorem rank_reindex_companion_sub_companion_le_one {q : R[X]}
   simpa only [Matrix.map_id, finCongr_refl, Matrix.reindex_refl_refl] using
     rank_reindex_companion_map_sub_le_one hdegree rfl (id : R → R)
 
-/-- The companion matrices of distinct monic polynomials `p` and `q` of equal degree differ
-by a rank-one matrix over a domain: after reindexing they differ only in the last column. -/
+/-- The companion matrices of distinct monic polynomials {lean}`p` and {lean}`q` of equal degree
+differ by a rank-one matrix over a domain: after reindexing they differ only in the last column. -/
 theorem rank_reindex_companion_sub_companion_eq_one [IsDomain R] {q : R[X]}
     (hp : p.Monic) (hq : q.Monic) (hdegree : q.natDegree = p.natDegree) (hne : p ≠ q) :
     (Matrix.reindex (finCongr hdegree) (finCongr hdegree) q.companion - p.companion).rank = 1 := by
@@ -271,7 +282,7 @@ theorem rank_reindex_companion_sub_companion_eq_one [IsDomain R] {q : R[X]}
   exact hrank ▸
     rank_submatrix_le_of_finite_width (Q - p.companion) (fun _ : Fin 1 ↦ i) (fun _ : Fin 1 ↦ j)
 
-/-- Multiplying the reindexed companion of `q` by the inverse of the companion of `p`
+/-- Multiplying the reindexed companion of {lean}`q` by the inverse of the companion of {lean}`p`
 gives the identity outside the first column, provided the latter companion is invertible. -/
 theorem reindex_companion_mul_inv_companion_sub_one_apply_eq_zero_of_ne_zero
     {q : R[X]} (hdegree : q.natDegree = p.natDegree) (hdet : IsUnit p.companion.det)
@@ -300,10 +311,11 @@ theorem reindex_companion_mul_inv_companion_sub_one_apply_eq_zero_of_ne_zero
       rw [hmul, Matrix.sub_apply, sub_eq_zero]
       simpa only [Matrix.col_apply] using congrFun hcol i
 
-/-- For distinct monic polynomials `p` and `q` of equal degree over a domain, if `p` has unit
-constant coefficient, the product of the companion of `q` with the inverse companion of `p`,
-minus the identity, has rank one. The companion of `q` is reindexed using `hdegree`.
-This is the rank-one calculation used in Levelt's theorem (Beukers–Heckman, Theorem 3.5). -/
+/-- For distinct monic polynomials {lean}`p` and {lean}`q` of equal degree over a domain, if
+{lean}`p` has unit constant coefficient, the product of the companion of {lean}`q` with the inverse
+companion of {lean}`p`, minus the identity, has rank one. The companion of {lean}`q` is reindexed
+using {lean}`hdegree`. This is the rank-one calculation used in Levelt's theorem (Beukers–Heckman,
+Theorem 3.5). -/
 theorem rank_reindex_companion_mul_inv_companion_sub_one_eq_one [IsDomain R] {q : R[X]}
     (hp : p.Monic) (hq : q.Monic)
     (hdegree : q.natDegree = p.natDegree) (hne : p ≠ q) (hunit : IsUnit (p.coeff 0)) :
@@ -371,11 +383,11 @@ open Module Polynomial
 
 variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **A matrix with a cyclic vector is conjugate to its companion matrix.** If for some vector `v`
-the vectors `v, Z v, …, Z ^ (d - 1) v` are linearly independent, where `d = Fintype.card n` is the
-degree of the characteristic polynomial, then `Z` is conjugate by an element of `GL n K` to the
-companion matrix of its characteristic polynomial, reindexed along any bijection `e` from `Fin d`
-to the index type. -/
+/-- *A matrix with a cyclic vector is conjugate to its companion matrix.* If for some vector
+{lean}`v` the vectors $`v, Z v, \ldots, Z^{d - 1} v` are linearly independent, where $`d` =
+{lean}`Fintype.card n` is the degree of the characteristic polynomial, then {lean}`Z` is conjugate
+by an element of {lean}`GL n K` to the companion matrix of its characteristic polynomial, reindexed
+along any bijection {lean}`e` from {forward_lean}`Fin d` to the index type. -/
 theorem exists_mul_mul_inv_eq_reindex_companion (Z : Matrix n n K) {v : n → K}
     (e : Fin Z.charpoly.natDegree ≃ n)
     (hv : LinearIndependent K fun k : Fin Z.charpoly.natDegree ↦ (Z ^ (k : ℕ)) *ᵥ v) :

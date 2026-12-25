@@ -18,53 +18,60 @@ import TauCeti.Analysis.Normed.Algebra.GelfandRadius
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.Topology.Algebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinite-horizon linear-quadratic regulator
 
-A controller steers the time-invariant system `x (k + 1) = A x k + B u k` and pays at every time
-`k` the stage cost `x kᵀ Q x k + u kᵀ R u k`, with `Q` positive semidefinite and `R` positive
-definite. The infinite-horizon cost `TauCeti.lqrCostInf A B Q R x₀ u` is the sum of the stage
-costs in `ℝ≥0∞`, and may be `∞`.
+A controller steers the time-invariant system $`x(k + 1) = A x(k) + B u(k)` and pays at every time
+$`k` the stage cost $`x k^T Q x k + u k^T R u k`, with $`Q` positive semidefinite and $`R` positive
+definite. The infinite-horizon cost $`\operatorname{lqrCostInf}(A, B, Q, R, x_0, u)` is the sum of
+the stage costs in $`\mathbb{R}\ge0\infty`, and may be $`\infty`.
 
-If the iterates `(riccatiMap Aᵀ Bᵀ Q R)^[j] 0` of the control Riccati map converge to `P`, then the
-least infinite-horizon cost from `x₀` is `x₀ᵀ P x₀`, and an input attains it exactly when it is the
-stationary feedback `u k = K x k` with `K = Matrix.lqrGain A B R P`. Convergence of the iterates is
-equivalent to the existence of some finite-cost input from each initial state. Indeed, these
-inputs bound the increasing finite-horizon values, and polarization recovers the limits of the
-matrix entries. A stabilizing feedback supplies such inputs by geometric decay.
+If the iterates $`\operatorname{riccatiMap}(A^T, B^T, Q, R)^{[j]}(0)` of the control Riccati map
+converge to $`P`, then the least infinite-horizon cost from $`x_0` is $`x_0^T P x_0`, and an input
+attains it exactly when it is the stationary feedback $`u(k) = K x(k)` with $`K` equal to
+{forward_lean}`Matrix.lqrGain A B R P`. Convergence of the iterates is equivalent to the existence
+of some finite-cost input from each initial state. Indeed, these inputs bound the increasing
+finite-horizon values, and polarization recovers the limits of the matrix entries. A stabilizing
+feedback supplies such inputs by geometric decay.
 
-The lower bound holds because every input costs at least its cost over the first `j` steps, which
-is at least `x₀ᵀ (riccatiMap Aᵀ Bᵀ Q R)^[j] 0 x₀` by the finite-horizon regulator
-(`TauCeti.isLeast_lqrCost`), and these values tend to `x₀ᵀ P x₀`. The limit `P` solves the algebraic
-Riccati equation (`Matrix.dare_of_tendsto`), so the completion of the square telescopes with `P` at
-every time (`TauCeti.lqrCost_eq_add_sum_of_riccatiMap_eq`): the cost over `j` steps plus
-`x jᵀ P x j` is `x₀ᵀ P x₀` plus the deviations from the feedback, weighted by `R + Bᵀ P B`. For the
-feedback the deviations vanish, which gives the upper bound; for an optimal input the cost from
-time `j` on is at least `x jᵀ P x j`, which forces every deviation to vanish.
+The lower bound holds because every input costs at least its cost over the first $`j` steps, which
+is at least $`x_0^T \operatorname{riccatiMap}(A^T, B^T, Q, R)^{[j]}(0) x_0` by the finite-horizon
+regulator ({name}`TauCeti.isLeast_lqrCost`), and these values tend to $`x_0^T P x_0`. The limit $`P`
+solves the algebraic Riccati equation ({name}`Matrix.dare_of_tendsto`), so the completion of the
+square telescopes with $`P` at every time ({name}`TauCeti.lqrCost_eq_add_sum_of_riccatiMap_eq`): the
+cost over $`j` steps plus $`x j^T P x j` is $`x_0^T P x_0` plus the deviations from the feedback,
+weighted by $`R + B^T P B`. For the feedback the deviations vanish, which gives the upper bound; for
+an optimal input the cost from time $`j` on is at least $`x j^T P x j`, which forces every deviation
+to vanish.
 
 ## Main definitions
 
-* `TauCeti.lqrCostInf A B Q R x₀ u`: the infinite-horizon cost of the input `u` from `x₀`.
+* $`\operatorname{lqrCostInf}(A, B, Q, R, x_0, u)`: the infinite-horizon cost of the input $`u` from
+  $`x_0`.
 
 ## Main results
 
-* `IsTopologicallyNilpotent.summable_norm_ltvState`: the norms of the states under stabilizing
-  feedback form a summable sequence.
-* `IsTopologicallyNilpotent.lqrCostInf_ne_top`: stabilizing feedback has finite cost.
-* `Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero_iff`: the finite-cost criterion for
+* {forward}`IsTopologicallyNilpotent.summable_norm_ltvState`: the norms of the states under
+  stabilizing feedback form a summable sequence.
+* {forward}`IsTopologicallyNilpotent.lqrCostInf_ne_top`: stabilizing feedback has finite cost.
+* {forward}`Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero_iff`: the finite-cost criterion
+  for convergence.
+* {forward}`Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero`: stabilizability implies
   convergence.
-* `Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero`: stabilizability implies
-  convergence.
-* `TauCeti.isLeast_lqrCostInf`: the least infinite-horizon cost is `x₀ᵀ P x₀`.
-* `TauCeti.lqrCostInf_eq_iff`: an input attains it exactly when it is the stationary feedback.
+* {forward}`TauCeti.isLeast_lqrCostInf`: the least infinite-horizon cost is $`x_0^T P x_0`.
+* {forward}`TauCeti.lqrCostInf_eq_iff`: an input attains it exactly when it is the stationary
+  feedback.
 
 ## References
 
-* B. D. O. Anderson and J. B. Moore, *Optimal Filtering*, Prentice-Hall, 1979, §4.4,
+* B. D. O. Anderson and J. B. Moore, _Optimal Filtering_, Prentice-Hall, 1979, §4.4,
   pp. 78–80. The stabilizing-feedback bound is dual to their use of a stable suboptimal
   filter to bound the optimal error covariance.
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Lemma/Exercise 8.4.4, and Theorem 41, the continuous-time
   analogue, whose proof this follows.
 -/
@@ -80,9 +87,10 @@ namespace TauCeti
 
 variable {n m : Type*} [Fintype n] [Fintype m]
 
-/-- The infinite-horizon cost of the input sequence `u` from the initial state `x₀`: the sum in
-`ℝ≥0∞` of the stage costs `x kᵀ Q x k + u kᵀ R u k` along the state `x` of the time-invariant
-system `x (k + 1) = A x k + B u k`, each sent to `ℝ≥0∞` by `ENNReal.ofReal`. -/
+/-- The infinite-horizon cost of the input sequence {lean}`u` from the initial state {lean}`x₀`: the
+sum in $`\mathbb{R}\ge0\infty` of the stage costs $`x k^T Q x k + u k^T R u k` along the state $`x`
+of the time-invariant system $`x(k + 1) = A x(k) + B u(k)`, each sent to $`\mathbb{R}\ge0\infty` by
+{name}`ENNReal.ofReal`. -/
 def lqrCostInf (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ) (R : Matrix m m ℝ)
     (x₀ : n → ℝ) (u : ℕ → m → ℝ) : ℝ≥0∞ :=
   ∑' k, ENNReal.ofReal (ltvState (fun _ => A) (fun _ => B) x₀ u k ⬝ᵥ
@@ -101,8 +109,8 @@ private theorem stageCost_nonneg (hQ : Q.PosSemidef) (hR : R.PosSemidef) (x : n 
   add_nonneg (by simpa only [star_trivial] using hQ.dotProduct_mulVec_nonneg x)
     (by simpa only [star_trivial] using hR.dotProduct_mulVec_nonneg v)
 
-/-- The infinite-horizon cost is the cost of the first `j` steps plus the infinite-horizon cost
-from the state at time `j` of the input shifted by `j`. -/
+/-- The infinite-horizon cost is the cost of the first {lean}`j` steps plus the infinite-horizon
+cost from the state at time {lean}`j` of the input shifted by {lean}`j`. -/
 theorem lqrCostInf_eq_sum_add_lqrCostInf (j : ℕ) : lqrCostInf A B Q R x₀ u =
     ∑ k ∈ range j, ENNReal.ofReal (ltvState (fun _ => A) (fun _ => B) x₀ u k ⬝ᵥ
       Q *ᵥ ltvState (fun _ => A) (fun _ => B) x₀ u k + u k ⬝ᵥ R *ᵥ u k) +
@@ -164,7 +172,7 @@ theorem _root_.IsTopologicallyNilpotent.lqrCostInf_ne_top [DecidableEq n] {F : M
 
 variable [DecidableEq m]
 
-/-- The optimal cost over `j` steps with zero terminal cost bounds every infinite-horizon
+/-- The optimal cost over {lean}`j` steps with zero terminal cost bounds every infinite-horizon
 cost from below, even when the value iterates do not converge. -/
 theorem _root_.Matrix.PosSemidef.ofReal_riccatiMap_iterate_zero_le_lqrCostInf
     (hQ : Q.PosSemidef) (hR : R.PosDef)
@@ -185,8 +193,8 @@ variable (hQ : Q.PosSemidef) (hR : R.PosDef)
   (h : Tendsto (fun j => (riccatiMap Aᵀ Bᵀ Q R)^[j] 0) atTop (𝓝 P))
 include hQ hR h
 
-/-- If the iterates of the control Riccati map from `0` converge to `P`, every input costs at
-least `x₀ᵀ P x₀`. -/
+/-- If the iterates of the control Riccati map from $`0` converge to {lean}`P`, every input costs at
+least $`x_0^T P x_0`. -/
 theorem ofReal_le_lqrCostInf (x₀ : n → ℝ) (u : ℕ → m → ℝ) :
     ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀) ≤ lqrCostInf A B Q R x₀ u := by
   have hlim : Tendsto (fun j => ENNReal.ofReal (x₀ ⬝ᵥ (riccatiMap Aᵀ Bᵀ Q R)^[j] 0 *ᵥ x₀)) atTop
@@ -195,15 +203,17 @@ theorem ofReal_le_lqrCostInf (x₀ : n → ℝ) (u : ℕ → m → ℝ) :
       (continuous_id.matrix_mulVec continuous_const))).continuousAt.tendsto.comp h
   exact le_of_tendsto' hlim (hQ.ofReal_riccatiMap_iterate_zero_le_lqrCostInf hR x₀ u)
 
-/-- If the iterates of the control Riccati map from `0` converge to `P`, then `P` is a positive
-semidefinite solution of the algebraic Riccati equation and `R + Bᵀ P B` is positive definite. -/
+/-- If the iterates of the control Riccati map from $`0` converge to {lean}`P`, then {lean}`P` is a
+positive semidefinite solution of the algebraic Riccati equation and $`R + B^T P B` is positive
+definite. -/
 private theorem dare_and_posDef_of_tendsto :
     P.PosSemidef ∧ riccatiMap Aᵀ Bᵀ Q R P = P ∧ (R + Bᵀ * P * B).PosDef := by
   obtain ⟨hP, hfix, -⟩ := dare_of_tendsto hQ hR h
   exact ⟨hP, hfix, hP.posDef_add_transpose_mul_mul hR B⟩
 
-/-- If the iterates of the control Riccati map from `0` converge to `P`, the stationary feedback
-`u k = K x k`, with `K = lqrGain A B R P`, costs at most `x₀ᵀ P x₀`. -/
+/-- If the iterates of the control Riccati map from $`0` converge to {lean}`P`, the stationary
+feedback $`u(k) = K x(k)`, with $`K = \operatorname{lqrGain}(A, B, R, P)`, costs at most
+$`x_0^T P x_0`. -/
 private theorem lqrCostInf_le_of_forall_eq
     (hu : ∀ k, u k = lqrGain A B R P *ᵥ ltvState (fun _ => A) (fun _ => B) x₀ u k) :
     lqrCostInf A B Q R x₀ u ≤ ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀) := by
@@ -218,11 +228,11 @@ private theorem lqrCostInf_le_of_forall_eq
   simp only [star_trivial] at this
   linarith
 
-/-- **The infinite-horizon regulator: an input is optimal exactly when it is the stationary
-feedback.** If `Q` is positive semidefinite, `R` positive definite and the iterates
-`(riccatiMap Aᵀ Bᵀ Q R)^[j] 0` converge to `P`, an input sequence `u` attains the
-infinite-horizon cost `x₀ᵀ P x₀` exactly when `u k = K x k` for every `k`, where
-`K = lqrGain A B R P` and `x` is the state driven by `u`. -/
+/-- *The infinite-horizon regulator: an input is optimal exactly when it is the stationary
+feedback.* If {lean}`Q` is positive semidefinite, {lean}`R` positive definite and the iterates
+$`\operatorname{riccatiMap}(A^T, B^T, Q, R)^{[j]}(0)` converge to {lean}`P`, an input sequence
+{lean}`u` attains the infinite-horizon cost $`x_0^T P x_0` exactly when $`u(k) = K x(k)` for every
+$`k`, where $`K = \operatorname{lqrGain}(A, B, R, P)` and $`x` is the state driven by {lean}`u`. -/
 theorem lqrCostInf_eq_iff (x₀ : n → ℝ) (u : ℕ → m → ℝ) :
     lqrCostInf A B Q R x₀ u = ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀) ↔
       ∀ k, u k = lqrGain A B R P *ᵥ ltvState (fun _ => A) (fun _ => B) x₀ u k := by
@@ -252,9 +262,10 @@ theorem lqrCostInf_eq_iff (x₀ : n → ℝ) (u : ℕ → m → ℝ) :
     (le_antisymm hle (sum_nonneg fun i _ => hd i)) k (self_mem_range_succ k)
   exact sub_eq_zero.1 (hM.dotProduct_mulVec_eq_zero_iff.1 (by rwa [star_trivial]))
 
-/-- **The infinite-horizon regulator: the least cost.** If `Q` is positive semidefinite, `R`
-positive definite and the iterates `(riccatiMap Aᵀ Bᵀ Q R)^[j] 0` converge to `P`, the least
-infinite-horizon cost from `x₀` over all input sequences is `x₀ᵀ P x₀`. -/
+/-- *The infinite-horizon regulator: the least cost.* If {lean}`Q` is positive semidefinite,
+{lean}`R` positive definite and the iterates $`\operatorname{riccatiMap}(A^T, B^T, Q, R)^{[j]}(0)`
+converge to {lean}`P`, the least infinite-horizon cost from {lean}`x₀` over all input sequences is
+$`x_0^T P x_0`. -/
 theorem isLeast_lqrCostInf (x₀ : n → ℝ) :
     IsLeast (Set.range (lqrCostInf A B Q R x₀)) (ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀)) := by
   refine ⟨?_, ?_⟩
@@ -287,7 +298,7 @@ theorem _root_.Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero_iff
   exact (ENNReal.ofReal_le_iff_le_toReal hu).mp
     (hQ.ofReal_riccatiMap_iterate_zero_le_lqrCostInf hR x u j)
 
-/-- **Convergence of value iteration under stabilizability.** It suffices to have one
+/-- *Convergence of value iteration under stabilizability.* It suffices to have one
 feedback gain for which the powers of the closed-loop state matrix tend to zero. -/
 theorem _root_.Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero [DecidableEq n]
     (hQ : Q.PosSemidef) (hR : R.PosDef) {F : Matrix m n ℝ}

@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of the conjugate transpose
 
-Over a commutative star ring `R`, the conjugate transpose `Mᴴ` of a square matrix `M` is the
-transpose of `M` with `star` applied to its entries, so its characteristic polynomial is that of
-`M` with `star` applied to its coefficients.
+Over a commutative star ring $`R`, the conjugate transpose $`M^{\mathsf{H}}` of a square matrix $`M`
+is the transpose of $`M` with {name}`star` applied to its entries, so its characteristic polynomial
+is that of $`M` with {name}`star` applied to its coefficients.
 
 ## Main results
 
-* `Matrix.charpoly_conjTranspose`: `Mᴴ.charpoly = M.charpoly.map (starRingEnd R)`.
+* {forward}`Matrix.charpoly_conjTranspose`:
+  $`\operatorname{charpoly}(M^{\mathsf{H}}) = \operatorname{map}(\operatorname{starRingEnd}(R), \operatorname{charpoly}(M))`.
 -/
 
 public section
@@ -25,8 +29,8 @@ namespace Matrix
 
 variable {R n : Type*} [CommRing R] [StarRing R] [Fintype n] [DecidableEq n]
 
-/-- The characteristic polynomial of the conjugate transpose of `M` is the characteristic
-polynomial of `M` with `star` applied to its coefficients. -/
+/-- The characteristic polynomial of the conjugate transpose of {lean}`M` is the characteristic
+polynomial of {lean}`M` with {name}`star` applied to its coefficients. -/
 @[simp]
 theorem charpoly_conjTranspose (M : Matrix n n R) :
     Mᴴ.charpoly = M.charpoly.map (starRingEnd R) := by

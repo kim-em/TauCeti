@@ -8,53 +8,60 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl.Coxeter
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import TauCeti.GroupTheory.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real roots and inversion sets of a Cartan realization
 
-Let `R` be a realization of a matrix `A` with `2` on the diagonal, with simple roots `αᵢ` and
-Weyl group `W`. The *real roots* are the `W`-translates `w(αᵢ)` of the simple roots. They form a
-`W`-stable set closed under negation, and for an integral matrix they lie in the root lattice
-`Q`.
+Let $`R` be a realization of a matrix $`A` with $`2` on the diagonal, with simple roots $`\alpha_i`
+and Weyl group $`W`. The _real roots_ are the $`W`-translates $`w(\alpha_i)` of the simple roots.
+They form a $`W`-stable set closed under negation, and for an integral matrix they lie in the root
+lattice $`Q`.
 
 For an integral matrix over a field of characteristic zero, the only multiples of a real root
-`β` that are again real roots are `±β`. For a generalized Cartan matrix, every real root lies in
-`Q₊` or in `-Q₊`, and the simple reflection `sᵢ` permutes the positive real roots other than `αᵢ`.
+$`\beta` that are again real roots are $`\pm\beta`. For a generalized Cartan matrix, every real root
+lies in $`Q_+` or in $`-Q_+`, and the simple reflection $`s_i` permutes the positive real roots
+other than $`\alpha_i`.
 
-The *inversion set* of `w ∈ W` is the set of positive real roots `β` with `w(β)` negative; its
-negation is the set of negative real roots that `w` makes positive.
-Along a length-increasing step `w → w sᵢ` it grows by the single root `αᵢ` and is otherwise
-transported by `sᵢ`. Consequently the inversion set of `w` is finite and has exactly `ℓ(w)`
-elements, even when `W` is infinite, and it is read off from any reduced word for `w`.
+The _inversion set_ of $`w \in W` is the set of positive real roots $`\beta` with $`w(\beta)`
+negative; its negation is the set of negative real roots that $`w` makes positive. Along a
+length-increasing step $`w \to w s_i` it grows by the single root $`\alpha_i` and is otherwise
+transported by $`s_i`. Consequently the inversion set of $`w` is finite and has exactly
+$`\mathcal{l}(w)` elements, even when $`W` is infinite, and it is read off from any reduced word for
+$`w`.
 
 Imaginary roots, which are roots of the Kac–Moody algebra that are not real, are not treated
 here: this file depends only on the realization and its Weyl group.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.realRoots`: the set of real roots `W · {αᵢ}`.
-* `TauCeti.CartanRealization.inversionSet`: the positive real roots made negative by `w`.
+* {forward}`TauCeti.CartanRealization.realRoots`: the set of real roots $`W \cdot \{\alpha_i\}`.
+* {forward}`TauCeti.CartanRealization.inversionSet`: the positive real roots made negative by $`w`.
 
 ## Main results
 
-* `TauCeti.CartanRealization.mem_neg_inversionSet_iff`: `-N(w)` is the set of negative real
-  roots `β` with `w(β)` positive.
-* `TauCeti.CartanRealization.inversionSet_inv`: `N(w⁻¹) = -w(N(w))`.
-* `TauCeti.CartanRealization.eq_one_or_eq_neg_one_of_smul_mem_realRoots`: if `β` and `c • β` are
-  real roots then `c = ±1`.
-* `TauCeti.CartanRealization.mem_posRootCone_or_neg_mem_posRootCone_of_mem_realRoots`: every real
-  root is positive or negative.
-* `TauCeti.CartanRealization.weylSimple_smul_mem_posRootCone_of_mem_realRoots`: `sᵢ` permutes the
-  positive real roots other than `αᵢ`.
-* `TauCeti.CartanRealization.inversionSet_mul_weylSimple`: the inversion set of `w sᵢ` when
-  `ℓ(w sᵢ) = ℓ(w) + 1`.
-* `TauCeti.CartanRealization.ncard_inversionSet`: the inversion set of `w` has `ℓ(w)` elements.
-* `TauCeti.CartanRealization.inversionSet_inv_prod`: for a reduced word `w = s_{i₁} ⋯ s_{iₖ}`, the
-  inversion set of `w⁻¹` consists of the roots `s_{i₁} ⋯ s_{i_{j-1}}(α_{i_j})`.
+* {forward}`TauCeti.CartanRealization.mem_neg_inversionSet_iff`: $`-N(w)` is the set of negative
+  real roots $`\beta` with $`w(\beta)` positive.
+* {forward}`TauCeti.CartanRealization.inversionSet_inv`: $`N(w^{-1}) = -w(N(w))`.
+* {forward}`TauCeti.CartanRealization.eq_one_or_eq_neg_one_of_smul_mem_realRoots`: if $`\beta` and
+  $`c \cdot \beta` are real roots then $`c = \pm1`.
+* {forward}`TauCeti.CartanRealization.mem_posRootCone_or_neg_mem_posRootCone_of_mem_realRoots`:
+  every real root is positive or negative.
+* {forward}`TauCeti.CartanRealization.weylSimple_smul_mem_posRootCone_of_mem_realRoots`: $`s_i`
+  permutes the positive real roots other than $`\alpha_i`.
+* {forward}`TauCeti.CartanRealization.inversionSet_mul_weylSimple`: the inversion set of $`w s_i`
+  when $`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1`.
+* {forward}`TauCeti.CartanRealization.ncard_inversionSet`: the inversion set of $`w` has
+  $`\mathcal{l}(w)` elements.
+* {forward}`TauCeti.CartanRealization.inversionSet_inv_prod`: for a reduced word
+  $`w = s_{i_1} \cdots s_{i_k}`, the inversion set of $`w^{-1}` consists of the roots
+  $`s_{i_1} \cdots s_{i_{j-1}}(\alpha_{i_j})`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   §§3.6–3.11 (Lemma 3.7 and Lemma 3.11) and §5.1.
 -/
 
@@ -72,11 +79,12 @@ section Basic
 
 variable {A : Matrix I I K} (R : CartanRealization A H) (hA : ∀ i, A i i = 2)
 
-/-- The real roots of a realization: the translates `w(αᵢ)` of the simple roots by the Weyl
+/-- The real roots of a realization: the translates $`w(\alpha_i)` of the simple roots by the Weyl
 group. -/
 def realRoots : Set (Dual K H) := {β | ∃ (w : R.weylGroup hA) (i : I), w • R.root i = β}
 
-/-- The inversion set of `w ∈ W`: the positive real roots `β` such that `w(β)` is negative. -/
+/-- The inversion set of $`w \in W`: the positive real roots $`\beta` such that $`w(\beta)` is
+negative. -/
 def inversionSet (w : R.weylGroup hA) : Set (Dual K H) :=
   {β | β ∈ R.realRoots hA ∧ β ∈ R.posRootCone ∧ -(w • β) ∈ R.posRootCone}
 
@@ -116,14 +124,15 @@ theorem neg_mem_realRoots_iff {β : Dual K H} : -β ∈ R.realRoots hA ↔ β �
   rintro _ ⟨w, i, rfl⟩
   exact ⟨w * R.weylSimple hA i, i, by rw [mul_smul, weylSimple_smul_root_self, smul_neg]⟩
 
-/-- The negated inversion set `-N(w)` consists of the negative real roots `β` such that `w(β)` is
-positive. -/
+/-- The negated inversion set $`-N(w)` consists of the negative real roots {lean}`β` such that
+$`w(\beta)` is positive. -/
 theorem mem_neg_inversionSet_iff (w : R.weylGroup hA) {β : Dual K H} :
     β ∈ -R.inversionSet hA w ↔
       β ∈ R.realRoots hA ∧ -β ∈ R.posRootCone ∧ w • β ∈ R.posRootCone := by
   simp only [Set.mem_neg, mem_inversionSet_iff, neg_mem_realRoots_iff, smul_neg, neg_neg]
 
-/-- The inversion set of `w⁻¹` is `-w(N(w))`: `β ↦ -w(β)` maps `N(w)` onto `N(w⁻¹)`. -/
+/-- The inversion set of $`w^{-1}` is $`-w(N(w))`: $`\beta \mapsto -w(\beta)` maps $`N(w)` onto
+$`N(w^{-1})`. -/
 theorem inversionSet_inv (w : R.weylGroup hA) :
     R.inversionSet hA w⁻¹ = -(w • R.inversionSet hA w) := by
   ext γ
@@ -168,8 +177,8 @@ theorem realRoots_subset_rootLattice : R.realRoots hA ⊆ R.rootLattice := by
 
 variable [CharZero K]
 
-/-- **Real roots are primitive.** For an integral matrix over a field of characteristic zero, if
-`β` and `c • β` are both real roots then `c = 1` or `c = -1`. -/
+/-- *Real roots are primitive.* For an integral matrix over a field of characteristic zero, if
+{lean}`β` and $`c \cdot \beta` are both real roots then $`c = 1` or $`c = -1`. -/
 theorem eq_one_or_eq_neg_one_of_smul_mem_realRoots {β : Dual K H} {c : K}
     (hβ : β ∈ R.realRoots hA) (hc : c • β ∈ R.realRoots hA) : c = 1 ∨ c = -1 := by
   obtain ⟨w, i, rfl⟩ := hβ
@@ -209,7 +218,7 @@ local notation "Φ" => R.realRoots (diag_map_intCast hdiag)
 local notation "s" => R.weylSimple (diag_map_intCast hdiag)
 
 include hoff hzero in
-/-- **Sign dichotomy of real roots**: every real root lies in `Q₊` or in `-Q₊`. -/
+/-- *Sign dichotomy of real roots*: every real root lies in $`Q_+` or in $`-Q_+`. -/
 theorem mem_posRootCone_or_neg_mem_posRootCone_of_mem_realRoots {β : Dual K H} (hβ : β ∈ Φ) :
     β ∈ R.posRootCone ∨ -β ∈ R.posRootCone := by
   obtain ⟨w, i, rfl⟩ := hβ
@@ -217,7 +226,7 @@ theorem mem_posRootCone_or_neg_mem_posRootCone_of_mem_realRoots {β : Dual K H} 
     R.apply_root_mem_posRootCone_or_neg_mem_posRootCone hdiag hoff hzero w i
 
 include hoff hzero in
-/-- **The simple reflection `sᵢ` permutes the positive real roots other than `αᵢ`** (Kac,
+/-- *The simple reflection $`s_i` permutes the positive real roots other than $`\alpha_i`* (Kac,
 Lemma 3.7, for real roots). -/
 theorem weylSimple_smul_mem_posRootCone_of_mem_realRoots {β : Dual K H} (hβ : β ∈ Φ)
     (hpos : β ∈ R.posRootCone) {i : I} (hne : β ≠ R.root i) : s i • β ∈ R.posRootCone := by
@@ -249,8 +258,8 @@ theorem weylSimple_smul_mem_posRootCone_of_mem_realRoots {β : Dual K H} (hβ : 
     exact absurd (Nat.cast_eq_zero.mp h') (Nat.succ_ne_zero _)
 
 include hoff hzero in
-/-- A simple root `αᵢ` is an inversion of `w` exactly when `i` is a right descent of `w`, that is
-`ℓ(w sᵢ) < ℓ(w)`. -/
+/-- A simple root $`\alpha_i` is an inversion of {lean}`w` exactly when {lean}`i` is a right descent
+of {lean}`w`, that is $`\mathcal{l}(w s_i) < \mathcal{l}(w)`. -/
 theorem root_mem_inversionSet_iff {w : W} {i : I} :
     R.root i ∈ R.inversionSet _ w ↔
       R.weylLength (diag_map_intCast hdiag) (w * s i) <
@@ -260,8 +269,10 @@ theorem root_mem_inversionSet_iff {w : W} {i : I} :
   simp only [root_mem_realRoots, root_mem_posRootCone, true_and]
 
 include hoff hzero in
-/-- **Inversion sets along a length-increasing step.** If `w(αᵢ) ∈ Q₊`, that is
-`ℓ(w sᵢ) = ℓ(w) + 1`, then the inversion set of `w sᵢ` is `{αᵢ} ∪ sᵢ(N(w))`. -/
+/-- *Inversion sets along a length-increasing step.* If $`w(\alpha_i) \in Q_+`, that is
+$`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1`, then the inversion set of $`w s_i` is
+$`\{\alpha_i\} \cup s_i(N(w))`.
+-/
 theorem inversionSet_mul_weylSimple {w : W} {i : I} (hw : w • R.root i ∈ R.posRootCone) :
     R.inversionSet _ (w * s i) = insert (R.root i) (s i • R.inversionSet _ w) := by
   ext β
@@ -286,7 +297,7 @@ theorem inversionSet_mul_weylSimple {w : W} {i : I} (hw : w • R.root i ∈ R.p
       simpa [smul_smul] using R.weylSimple_smul_mem_posRootCone_of_mem_realRoots hdiag hoff hzero
         ((R.smul_mem_realRoots_iff _ _).mpr hβ) hpos hne
 
-/-- The simple root `αᵢ` is not the `sᵢ`-translate of an inversion of `w`. -/
+/-- The simple root $`\alpha_i` is not the $`s_i`-translate of an inversion of {lean}`w`. -/
 private theorem root_notMem_weylSimple_smul_inversionSet (w : W) (i : I) :
     R.root i ∉ s i • R.inversionSet _ w := by
   rw [Set.mem_smul_set_iff_inv_smul_mem, weylSimple_inv, weylSimple_smul_root_self]
@@ -318,13 +329,13 @@ private theorem finite_inversionSet_and_ncard_eq (w : W) :
       hfin.smul_set, Set.ncard_smul_set, hcard, hvw, ← hlen]
 
 include hoff hzero in
-/-- The inversion set of every element of the Weyl group is finite, even when `W` is infinite. -/
+/-- The inversion set of every element of the Weyl group is finite, even when $`W` is infinite. -/
 theorem finite_inversionSet (w : W) : (R.inversionSet _ w).Finite :=
   (R.finite_inversionSet_and_ncard_eq hdiag hoff hzero w).1
 
 include hoff hzero in
-/-- **The length of `w` is the number of its inversions** (Kac, Lemma 3.11): the positive real
-roots `β` with `w(β)` negative are exactly `ℓ(w)` in number. -/
+/-- *The length of {lean}`w` is the number of its inversions* (Kac, Lemma 3.11): the positive real
+roots $`\beta` with $`w(\beta)` negative are exactly $`\mathcal{l}(w)` in number. -/
 theorem ncard_inversionSet (w : W) :
     (R.inversionSet _ w).ncard = R.weylLength (diag_map_intCast hdiag) w :=
   (R.finite_inversionSet_and_ncard_eq hdiag hoff hzero w).2
@@ -339,15 +350,16 @@ theorem inversionSet_eq_empty_iff {w : W} : R.inversionSet _ w = ∅ ↔ w = 1 :
   exact (Group.Generators.wordLength_eq_zero_iff _).mp h0
 
 include hoff hzero in
-/-- The only inversion of a simple reflection `sᵢ` is `αᵢ`. -/
+/-- The only inversion of a simple reflection $`s_i` is $`\alpha_i`. -/
 @[simp]
 theorem inversionSet_weylSimple (i : I) : R.inversionSet _ (s i) = {R.root i} := by
   simpa using R.inversionSet_mul_weylSimple hdiag hoff hzero (w := 1)
     (by simpa using R.root_mem_posRootCone i)
 
 include hoff hzero in
-/-- **Inversion sets of a reduced word.** If `w = s_{i₁} ⋯ s_{iₖ}` is a reduced expression, the
-inversion set of `w⁻¹` is `{s_{i₁} ⋯ s_{i_{j-1}}(α_{i_j}) : 1 ≤ j ≤ k}`. -/
+/-- *Inversion sets of a reduced word.* If $`w = s_{i_1} \cdots s_{i_k}` is a reduced expression,
+the inversion set of $`w^{-1}` is $`\{s_{i_1} \cdots s_{i_{j-1}}(\alpha_{i_j}) : 1 \le j \le k\}`.
+-/
 theorem inversionSet_inv_prod {l : List I}
     (hl : R.weylLength (diag_map_intCast hdiag) (l.map s).prod = l.length) :
     R.inversionSet _ (l.map s).prod⁻¹ =

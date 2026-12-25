@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Analysis.Matrix.SingularValues
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The KAK decomposition of the real and complex general linear groups
 
-Every invertible real or complex matrix is `U * diagonal d * V`, with `U`, `V` orthogonal or
-unitary and `d` positive and decreasing. The diagonal `d` is unique, even when entries repeat;
-the two compact factors need not be unique. Thus the closed positive chamber parametrizes
-the double cosets of the maximal compact subgroup.
+Every invertible real or complex matrix is $`U \cdot \operatorname{diagonal}(d) \cdot V`, with $`U`,
+$`V` orthogonal or unitary and $`d` positive and decreasing. The diagonal $`d` is unique, even when
+entries repeat; the two compact factors need not be unique. Thus the closed positive chamber
+parametrizes the double cosets of the maximal compact subgroup.
 
-`Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary`
+{forward}`Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary`
 gives existence and chamber uniqueness.
-`Matrix.GeneralLinearGroup.mem_doubleCoset_unitarySubgroup_iff_singularValues_eq` identifies
-compact double cosets by the existing operator singular values. These statements include
-`GL₀`, and require no choices of compact factors in their interfaces.
+{forward}`Matrix.GeneralLinearGroup.mem_doubleCoset_unitarySubgroup_iff_singularValues_eq`
+identifies compact double cosets by the existing operator singular values. These statements include
+$`\operatorname{GL}_0`, and require no choices of compact factors in their interfaces.
 
 The analytic input is the operator singular value decomposition in
-`TauCeti.Analysis.InnerProductSpace.SingularValues`.
+{module}`TauCeti.Analysis.InnerProductSpace.SingularValues`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Chapter VII.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Section 2.6.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Chapter VII.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Section 2.6.
 -/
 
 public section
@@ -59,9 +62,10 @@ theorem mem_doubleCoset_unitarySubgroup_iff_singularValues_eq
     -- Equality of units is equality of their underlying matrices.
     exact Units.ext hh
 
-/-- The KAK decomposition of `GLₙ(ℝ)` and `GLₙ(ℂ)`: each invertible matrix has a unique
-positive decreasing diagonal factor between two compact factors. Uniqueness concerns the
-diagonal only, so repeated singular values are allowed. -/
+/-- The KAK decomposition of $`\operatorname{GL}_n(\mathbb{R})` and
+$`\operatorname{GL}_n(\mathbb{C})`: each invertible matrix has a unique positive decreasing diagonal
+factor between two compact factors. Uniqueness concerns the diagonal only, so repeated singular
+values are allowed. -/
 theorem existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary (g : GL (Fin n) 𝕜) :
     ∃! d : Fin n → ℝ, (∀ i, 0 < d i) ∧ Antitone d ∧
       ∃ U V : unitaryGroup (Fin n) 𝕜,

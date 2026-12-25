@@ -11,31 +11,36 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.GroupTheory.Index
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting vectors on an affine slice by a dot product
 
-Let `k` be a division ring with `q` elements and `ι` a finite type with `n` elements. Fix
-`i ∈ ι` and `x ∈ k`. The affine slice `{w : ι → k | w i = x}` has `q^{n-1}` elements
-(`TauCeti.natCard_apply_eq`, in `TauCeti.SetTheory.Cardinal.Finite`). For `v : ι → k` the number
-of `w` in the slice with `w ⬝ᵥ v ≠ 0` is:
+Let $`k` be a division ring with $`q` elements and $`\iota` a finite type with $`n` elements. Fix
+$`i \in \iota` and $`x \in k`. The affine slice $`\{w : \iota \to k \mid w(i) = x\}` has $`q^{n-1}`
+elements ({name}`TauCeti.natCard_apply_eq`, in {module}`TauCeti.SetTheory.Cardinal.Finite`). For
+$`v : \iota \to k` the number of $`w` in the slice with $`w \cdot v \ne 0` is:
 
-* `q^{n-1} - q^{n-2}` if `v` is not a multiple of `eᵢ`, since then `w ↦ (w i, w ⬝ᵥ v)` maps
-  `ι → k` onto `k²` and its fibre over `(x, 0)` has `q^{n-2}` elements
-  (`TauCeti.natCard_apply_eq_dotProduct_ne_zero`); over any infinite ring there are infinitely
-  many such `w` (`TauCeti.infinite_apply_eq_dotProduct_ne_zero`);
-* `q^{n-1}` if `v` is a nonzero multiple of `eᵢ` and `x ≠ 0`, since then `w ⬝ᵥ v = x vᵢ`
-  (`TauCeti.natCard_apply_eq_dotProduct_ne_zero_of_forall`).
+* $`q^{n-1} - q^{n-2}` if $`v` is not a multiple of $`e_i`, since then
+  $`w \mapsto (w(i), w \cdot v)` maps $`\iota \to k` onto $`k^2` and its fibre over $`(x, 0)` has
+  $`q^{n-2}` elements ({forward}`TauCeti.natCard_apply_eq_dotProduct_ne_zero`); over any infinite
+  ring there are infinitely many such $`w`
+  ({forward}`TauCeti.infinite_apply_eq_dotProduct_ne_zero`);
+* $`q^{n-1}` if $`v` is a nonzero multiple of $`e_i` and $`x \ne 0`, since then $`w \cdot v = x v_i`
+  ({forward}`TauCeti.natCard_apply_eq_dotProduct_ne_zero_of_forall`).
 
-These count the vectors `eᵢ + c`, `c` supported off `i`, that are not orthogonal to `v`, as in the
-coset count for the stabiliser of a line modulo a prime
-(`HeckeRing.GLn.sum_indicator_doubleCoset_inv_lineParahoric`).
+These count the vectors $`e_i + c`, $`c` supported off $`i`, that are not orthogonal to $`v`, as in
+the coset count for the stabiliser of a line modulo a prime
+({name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.LineParahoric.Basic")}`TauCeti.HeckeRing.GLn.sum_indicator_doubleCoset_inv_lineParahoric`).
 
 ## References
 
-The counting argument follows grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0,
-Copyright 2026 Anthropic PBC), `Lib/Adelic/TraceFormula/LineCount.lean`
-(`New.card_forms_missing_line`).
+The counting argument follows grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0,
+Copyright 2026 Anthropic PBC),
+[Lib/Adelic/TraceFormula/LineCount.lean](https://github.com/lsernau/grh-lean/blob/main/Lib/Adelic/TraceFormula/LineCount.lean)
+(the source's lemma counting forms that miss a line).
 -/
 
 public section
@@ -46,12 +51,13 @@ namespace TauCeti
 
 variable {ι k : Type*} [Fintype ι]
 
-/-- **Infinitely many vectors on an affine slice are not orthogonal to `v`.** Over an infinite
-ring, if `v : ι → k` is not a multiple of `eᵢ`, then for every `x` infinitely many `w` with
-`w i = x` satisfy `w ⬝ᵥ v ≠ 0`: for `vₐ ≠ 0` with `a ≠ i`, the vectors `x eᵢ + s eₐ` with
-`x vᵢ + s vₐ ≠ 0`, which form an infinite set, since otherwise some `s` and `s + 1` would both
-be zeros, giving `vₐ = 0`. This distinguishes the count
-`TauCeti.natCard_apply_eq_dotProduct_ne_zero`, whose `Nat.card` is then `0`, from an empty set. -/
+/-- *Infinitely many vectors on an affine slice are not orthogonal to {lean}`v`.* Over an infinite
+ring, if $`v : \iota \to k` is not a multiple of $`e_i`, then for every {lean}`x` infinitely many
+$`w` with $`w(i) = x` satisfy $`w \cdot v \ne 0`: for $`v_a \ne 0` with $`a \ne i`, the vectors
+$`x e_i + s e_a` with $`x v_i + s v_a \ne 0`, which form an infinite set, since otherwise some $`s`
+and $`s + 1` would both be zeros, giving $`v_a = 0`. This distinguishes the count
+{forward}`TauCeti.natCard_apply_eq_dotProduct_ne_zero`, whose {name}`Nat.card` is then $`0`, from an
+empty set. -/
 theorem infinite_apply_eq_dotProduct_ne_zero [Ring k] [Infinite k] {i : ι} {v : ι → k}
     (hv : ∃ a, a ≠ i ∧ v a ≠ 0) (x : k) :
     Infinite {w : ι → k // w i = x ∧ w ⬝ᵥ v ≠ 0} := by
@@ -75,11 +81,11 @@ theorem infinite_apply_eq_dotProduct_ne_zero [Ring k] [Infinite k] {i : ι} {v :
       by rw [hdot]; exact s.property⟩) fun s s' h ↦ Subtype.ext <| by
         simpa [Pi.single_eq_of_ne ha] using congrFun (congrArg Subtype.val h) a
 
-/-- **Vectors on an affine slice not orthogonal to `v`.** Over a finite division ring `k` with `q`
-elements, if `v : ι → k` is not a multiple of `eᵢ`, then for every `x` exactly `q^{n-1} - q^{n-2}`
-of the `q^{n-1}` vectors `w` with `w i = x` satisfy `w ⬝ᵥ v ≠ 0`, where `n = |ι|`: the map
-`w ↦ (w i, w ⬝ᵥ v)` is onto `k²`, so its fibre over `(x, 0)` has `q^{n-2}` elements. For `k`
-infinite both sides are `0`. -/
+/-- *Vectors on an affine slice not orthogonal to {lean}`v`.* Over a finite division ring {lean}`k`
+with $`q` elements, if $`v : \iota \to k` is not a multiple of $`e_i`, then for every {lean}`x`
+exactly $`q^{n-1} - q^{n-2}` of the $`q^{n-1}` vectors $`w` with $`w(i) = x` satisfy
+$`w \cdot v \ne 0`, where $`n = |\iota|`: the map $`w \mapsto (w(i), w \cdot v)` is onto $`k^2`, so
+its fibre over $`(x, 0)` has $`q^{n-2}` elements. For {lean}`k` infinite both sides are $`0`. -/
 theorem natCard_apply_eq_dotProduct_ne_zero [DivisionRing k] {i : ι} {v : ι → k}
     (hv : ∃ a, a ≠ i ∧ v a ≠ 0) (x : k) :
     Nat.card {w : ι → k // w i = x ∧ w ⬝ᵥ v ≠ 0} =
@@ -123,8 +129,8 @@ theorem natCard_apply_eq_dotProduct_ne_zero [DivisionRing k] {i : ι} {v : ι �
   rw [hn]
   exact Nat.eq_sub_of_add_eq hsplit
 
-/-- When `v` is a nonzero multiple of `eᵢ` and `x ≠ 0`, every vector `w` with `w i = x` has
-`w ⬝ᵥ v = x vᵢ ≠ 0`, so all `|k|^{|ι| - 1}` of them are counted. -/
+/-- When {lean}`v` is a nonzero multiple of $`e_i` and $`x \ne 0`, every vector $`w` with
+$`w(i) = x` has $`w \cdot v = x v_i \ne 0`, so all $`|k|^{|\iota| - 1}` of them are counted. -/
 theorem natCard_apply_eq_dotProduct_ne_zero_of_forall [NonUnitalNonAssocSemiring k]
     [NoZeroDivisors k] {i : ι}
     {v : ι → k} (hvi : v i ≠ 0) (hv : ∀ a, a ≠ i → v a = 0) {x : k} (hx : x ≠ 0) :

@@ -10,28 +10,37 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import TauCeti.FieldTheory.Minpoly.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small factors of the characteristic polynomial
 
-Let `y` be a square matrix over an integrally closed domain `R`. If the matrices
-`1, y, …, y ^ (m - 1)` are linearly dependent, then the minimal polynomial of `y` has degree less
-than `m` (`TauCeti.minpoly.isIntegrallyClosed_natDegree_lt_of_not_linearIndependent`) and divides
-`y.charpoly`, so `y.charpoly` has a monic factor of degree less than `m` that has `y` as a root.
-By `Matrix.forall_powMinor_eq_zero_iff`, the linear dependence is equivalent to the vanishing of
-the minors `Matrix.powMinor y m a`.
+Let $`y` be a square matrix over an integrally closed domain $`R`. If the matrices
+$`1, y, \ldots, y^{m - 1}` are linearly dependent, then the minimal polynomial of $`y` has degree
+less than $`m` ({name}`TauCeti.minpoly.isIntegrallyClosed_natDegree_lt_of_not_linearIndependent`)
+and divides {name}`Matrix.charpoly` of $`y`, so {name}`Matrix.charpoly` of $`y` has a monic factor
+of degree less than $`m` that has $`y` as a root. By
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Rank.PowMinor")}`Matrix.forall_powMinor_eq_zero_iff`,
+the linear dependence is equivalent to the vanishing of the minors
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Rank.PowMinor")}`Matrix.powMinor` of $`y`, $`m` and
+$`a`.
 
 ## Main results
 
-* `Matrix.exists_monic_dvd_charpoly_natDegree_lt_and_aeval_eq_zero`: if `1, y, …, y ^ (m - 1)`
-  are linearly dependent, then there is a monic factor `p` of `y.charpoly` of degree less than `m`
-  with `p(y) = 0` (namely `minpoly R y`).
+* {forward}`Matrix.exists_monic_dvd_charpoly_natDegree_lt_and_aeval_eq_zero`: if
+  $`1, y, \ldots, y^{m - 1}` are linearly dependent, then there is a monic factor $`p` of
+  {name}`Matrix.charpoly` of $`y` of degree less than $`m` with $`p(y) = 0` (namely
+  $`\operatorname{minpoly}(R, y)`).
 
 ## Provenance
 
-`Matrix.exists_monic_dvd_charpoly_natDegree_lt_and_aeval_eq_zero` is adapted from
-`New.exists_factor_charpoly` in `grh/src/Lib/GaloisRep/KillingPolynomials` of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC). There the
+{forward}`Matrix.exists_monic_dvd_charpoly_natDegree_lt_and_aeval_eq_zero` is adapted from the
+source's lemma on factors of the characteristic polynomial in
+[grh/src/Lib/GaloisRep/KillingPolynomials](https://github.com/lsernau/grh-lean/tree/main/grh/src/Lib/GaloisRep)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC). There the
 factor is not stated to be monic and the hypothesis is the vanishing of the minors.
 -/
 
@@ -44,9 +53,9 @@ namespace Matrix
 variable {N R : Type*} [Fintype N] [DecidableEq N] [CommRing R] [IsDomain R]
   [IsIntegrallyClosed R]
 
-/-- Over an integrally closed domain, if the matrices `y ^ j` for `j < m` are linearly dependent,
-then there is a monic factor `p` of `y.charpoly` of degree less than `m` with `p(y) = 0` (namely
-`minpoly R y`). -/
+/-- Over an integrally closed domain, if the matrices $`y^j` for $`j < m` are linearly dependent,
+then there is a monic factor $`p` of {lean}`y.charpoly` of degree less than {lean}`m` with
+$`p(y) = 0` (namely {lean}`minpoly R y`). -/
 theorem exists_monic_dvd_charpoly_natDegree_lt_and_aeval_eq_zero {y : Matrix N N R} {m : ℕ}
     (hy : ¬LinearIndependent R fun j : Fin m ↦ y ^ (j : ℕ)) :
     ∃ p : R[X], p.Monic ∧ p ∣ y.charpoly ∧ p.natDegree < m ∧ aeval y p = 0 :=

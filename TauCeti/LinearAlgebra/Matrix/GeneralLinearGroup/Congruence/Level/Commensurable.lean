@@ -16,43 +16,53 @@ import TauCeti.GroupTheory.GroupAction.Orbit.Card
 import TauCeti.RingTheory.FractionalIdeal.Basic
 import TauCeti.RingTheory.FractionalIdeal.Inverse
 import TauCeti.RingTheory.Ideal.Quotient.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commensurability of the component groups `Γ₀(𝔫, 𝔞)`
+# Commensurability of the component groups $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`
 
-Let `A` be a domain with fraction field `K` in which every nonzero ideal has finite index, such as
-the ring of integers of a number field. For a nonzero fractional ideal `𝔞`, the column submodule
-`A ⊕ 𝔞` of `K²` (`TauCeti.Gamma0Component.lattice 𝔞`) lies between `t (A ⊕ A)` and
-`t⁻¹ (A ⊕ A)` for a nonzero `t ∈ A`. Any two such submodules `L` and `L'` have commensurable
-stabilizers in `GL₂(K)`: the stabilizer of `L` carries `L'` to submodules lying between
-`t³ (A ⊕ A)` and `t⁻³ (A ⊕ A)`, and there are only finitely many of these, since they correspond to
-submodules of the finite module `(A ⧸ t⁶)²`. So the orbit of `L'` is finite, and the stabilizer of
-`L'` has finite index in the stabilizer of `L`.
+Let $`A` be a domain with fraction field $`K` in which every nonzero ideal has finite index, such as
+the ring of integers of a number field. For a nonzero fractional ideal $`\mathfrak{a}`, the column
+submodule $`A \oplus \mathfrak{a}` of $`K^2` ({name}`TauCeti.Gamma0Component.lattice` 𝔞) lies
+between $`t (A \oplus A)` and $`t^{-1} (A \oplus A)` for a nonzero $`t \in A`. Any two such
+submodules $`L` and $`L'` have commensurable stabilizers in $`\operatorname{GL}_2(K)`: the
+stabilizer of $`L` carries $`L'` to submodules lying between $`t^3 (A \oplus A)` and
+$`t^{-3} (A \oplus A)`, and there are only finitely many of these, since they correspond to
+submodules of the finite module $`(A / t^6)^2`. So the orbit of $`L'` is finite, and the stabilizer
+of $`L'` has finite index in the stabilizer of $`L`.
 
-The stabilizer of `A ⊕ A` is the image of `GL₂(A)`
-(`TauCeti.Gamma0Component.stabilizer_lattice_one`), and the component group `Γ₀(𝔫, 𝔞)` meets that
-image in the stabilizer of the pair `A ⊕ 𝔞 ⊇ A ⊕ 𝔞𝔫`
-(`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice_inf_range`). Hence for nonzero
-`𝔫` and `𝔞` the group `Γ₀(𝔫, 𝔞)` is commensurable with the image of `GL₂(A)`, and any two
-component groups are commensurable with each other. For an imaginary quadratic field this lets
-properties of the Bianchi group `GL₂(𝓞_K)` that pass to commensurable groups, such as having
-finitely many cusps (`TauCeti.Gamma0Component.finite_orbitRel_quotient`), hold for every component
-group.
+The stabilizer of $`A \oplus A` is the image of $`\operatorname{GL}_2(A)`
+({name}`TauCeti.Gamma0Component.stabilizer_lattice_one`), and the component group
+$`\Gamma_0(\mathfrak{n}, \mathfrak{a})` meets that image in the stabilizer of the pair
+$`A \oplus \mathfrak{a} \supseteq A \oplus \mathfrak{a}\mathfrak{n}`
+({name}`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice_inf_range`). Hence for
+nonzero $`\mathfrak{n}` and $`\mathfrak{a}` the group $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` is
+commensurable with the image of $`\operatorname{GL}_2(A)`, and any two component groups are
+commensurable with each other. For an imaginary quadratic field this lets properties of the Bianchi
+group $`\operatorname{GL}_2(\mathcal{O}_K)` that pass to commensurable groups, such as having
+finitely many cusps
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Cusp.Basic")}`TauCeti.Gamma0Component.finite_orbitRel_quotient`),
+hold for every component group.
 
 ## Main results
 
-* `TauCeti.Gamma0Component.commensurable_stabilizer_lattice`: for nonzero fractional ideals `𝔞`
-  and `𝔟`, the stabilizers of `A ⊕ 𝔞` and `A ⊕ 𝔟` in `GL₂(K)` are commensurable.
-* `TauCeti.Gamma0Component.commensurable_range_map`: for `𝔫 ≠ 0` and `𝔞 ≠ 0`, the component group
-  `Γ₀(𝔫, 𝔞)` is commensurable with the image of `GL₂(A)` in `GL₂(K)`.
-* `TauCeti.Gamma0Component.commensurable`: any two component groups `Γ₀(𝔫, 𝔞)` and `Γ₀(𝔪, 𝔟)`
-  with nonzero levels and nonzero components are commensurable.
+* {forward}`TauCeti.Gamma0Component.commensurable_stabilizer_lattice`: for nonzero fractional ideals
+  $`\mathfrak{a}` and $`\mathfrak{b}`, the stabilizers of $`A \oplus \mathfrak{a}` and
+  $`A \oplus \mathfrak{b}` in $`\operatorname{GL}_2(K)` are commensurable.
+* {forward}`TauCeti.Gamma0Component.commensurable_range_map`: for $`\mathfrak{n} \ne 0` and
+  $`\mathfrak{a} \ne 0`, the component group $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` is
+  commensurable with the image of $`\operatorname{GL}_2(A)` in $`\operatorname{GL}_2(K)`.
+* {forward}`TauCeti.Gamma0Component.commensurable`: any two component groups
+  $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` and $`\Gamma_0(\mathfrak{m}, \mathfrak{b})` with nonzero
+  levels and nonzero components are commensurable.
 
 ## References
 
-* J. Elstrodt, F. Grunewald, J. Mennicke, *Groups acting on hyperbolic space*, Springer, 1998,
+* J. Elstrodt, F. Grunewald, J. Mennicke, _Groups acting on hyperbolic space_, Springer, 1998,
   Chapter 7, §2.
-* J. Bygott, *Modular forms and modular symbols over imaginary quadratic fields*, PhD thesis,
+* J. Bygott, _Modular forms and modular symbols over imaginary quadratic fields_, PhD thesis,
   University of Exeter, 1998.
 -/
 
@@ -65,10 +75,11 @@ namespace TauCeti.Gamma0Component
 
 variable {A K : Type*} [CommRing A] [Field K] [Algebra A K] [IsDomain A] [IsFractionRing A K]
 
-/-! ### Submodules of `K²` near `A ⊕ A` -/
+/-! ### Submodules of $`K^2` near $`A \oplus A` -/
 
 omit [IsDomain A] [IsFractionRing A K] in
-/-- For `t = s ∈ A` with `s ∈ 𝔞`, the translate `t (A ⊕ A)` lies in `A ⊕ 𝔞`. -/
+/-- For $`t = s \in A` with $`s \in \mathfrak{a}`, the translate $`t (A \oplus A)` lies in
+$`A \oplus \mathfrak{a}`. -/
 private theorem smul_lattice_one_le {𝔞 : FractionalIdeal A⁰ K} {s : A} {t : Kˣ}
     (ht : (t : K) = algebraMap A K s) (hs : algebraMap A K s ∈ 𝔞) : t • lattice 1 ≤ lattice 𝔞 := by
   intro v hv
@@ -77,7 +88,8 @@ private theorem smul_lattice_one_le {𝔞 : FractionalIdeal A⁰ K} {s : A} {t :
   simp only [Units.smul_def, Pi.smul_apply, smul_eq_mul, ht]
   exact ⟨mul_mem_of_mem_one_left (coe_mem_one _ _) hw.1, mul_mem_of_mem_one_right hs hw.2⟩
 
-/-- For `t = s ∈ A` with `s 𝔞 ⊆ A`, the translate `t (A ⊕ 𝔞)` lies in `A ⊕ A`. -/
+/-- For $`t = s \in A` with $`s \mathfrak{a} \subseteq A`, the translate
+$`t (A \oplus \mathfrak{a})` lies in $`A \oplus A`. -/
 private theorem smul_lattice_le_lattice_one {𝔞 : FractionalIdeal A⁰ K} (h𝔞 : 𝔞 ≠ 0) {s : A}
     {t : Kˣ} (ht : (t : K) = algebraMap A K s) (hs : algebraMap A K s ∈ 𝔞⁻¹) :
     t • lattice 𝔞 ≤ lattice 1 := by
@@ -90,8 +102,9 @@ private theorem smul_lattice_le_lattice_one {𝔞 : FractionalIdeal A⁰ K} (h�
 variable [Ring.HasFiniteQuotients A]
 
 omit [IsFractionRing A K] in
-/-- **Finiteness of orbits.** If `L` and `L'` both lie between `t (A ⊕ A)` and `t⁻¹ (A ⊕ A)` for
-`t = s ∈ A` nonzero, the stabilizer of `L` moves `L'` to only finitely many submodules. -/
+/-- *Finiteness of orbits.* If {lean}`L` and {lean}`L'` both lie between $`t (A \oplus A)` and
+$`t^{-1} (A \oplus A)` for $`t = s \in A` nonzero, the stabilizer of {lean}`L` moves {lean}`L'` to
+only finitely many submodules. -/
 private theorem finite_orbit_stabilizer {L L' : Submodule A (Fin 2 → K)} {s : A} (hs : s ≠ 0)
     {t : Kˣ} (ht : (t : K) = algebraMap A K s) (h₁ : t • lattice 1 ≤ L) (h₂ : t • L ≤ lattice 1)
     (h₃ : t • lattice 1 ≤ L') (h₄ : t • L' ≤ lattice 1) :
@@ -131,8 +144,9 @@ private theorem finite_orbit_stabilizer {L L' : Submodule A (Fin 2 → K)} {s : 
     exact hg ▸ Submodule.pointwise_smul_le_pointwise_smul_iff.mpr hL'
 
 omit [IsFractionRing A K] in
-/-- If `L` and `L'` lie between `t (A ⊕ A)` and `t⁻¹ (A ⊕ A)` for `t = s ∈ A` nonzero, the
-stabilizer of `L'` has finite index in the stabilizer of `L`. -/
+/-- If {lean}`L` and {lean}`L'` lie between $`t (A \oplus A)` and $`t^{-1} (A \oplus A)` for
+$`t = s \in A` nonzero, the stabilizer of {lean}`L'` has finite index in the stabilizer of
+{lean}`L`. -/
 private theorem isFiniteRelIndex_stabilizer {L L' : Submodule A (Fin 2 → K)} {s : A} (hs : s ≠ 0)
     {t : Kˣ} (ht : (t : K) = algebraMap A K s) (h₁ : t • lattice 1 ≤ L) (h₂ : t • L ≤ lattice 1)
     (h₃ : t • lattice 1 ≤ L') (h₄ : t • L' ≤ lattice 1) :
@@ -142,8 +156,9 @@ private theorem isFiniteRelIndex_stabilizer {L L' : Submodule A (Fin 2 → K)} {
 
 /-! ### Commensurability -/
 
-/-- **Stabilizers of the column submodules are commensurable**: for nonzero fractional ideals
-`𝔞` and `𝔟`, the stabilizers of `A ⊕ 𝔞` and `A ⊕ 𝔟` in `GL₂(K)` are commensurable. -/
+/-- *Stabilizers of the column submodules are commensurable*: for nonzero fractional ideals
+{lean}`𝔞` and {lean}`𝔟`, the stabilizers of $`A \oplus \mathfrak{a}` and $`A \oplus \mathfrak{b}` in
+$`\operatorname{GL}_2(K)` are commensurable. -/
 theorem commensurable_stabilizer_lattice {𝔞 𝔟 : FractionalIdeal A⁰ K} (h𝔞 : 𝔞 ≠ 0)
     (h𝔟 : 𝔟 ≠ 0) :
     (stabilizer (GL (Fin 2) K) (lattice 𝔞)).Commensurable
@@ -168,9 +183,10 @@ theorem commensurable_stabilizer_lattice {𝔞 𝔟 : FractionalIdeal A⁰ K} (h
   exact ⟨isFiniteRelIndex_stabilizer hs ht h𝔟₁ h𝔟₂ h𝔞₁ h𝔞₂,
     isFiniteRelIndex_stabilizer hs ht h𝔞₁ h𝔞₂ h𝔟₁ h𝔟₂⟩
 
-/-- **`Γ₀(𝔫, 𝔞)` is commensurable with `GL₂(A)`**: for a nonzero level `𝔫` and a nonzero
-fractional ideal `𝔞`, the component group `Γ₀(𝔫, 𝔞)` meets the image of `GL₂(A)` in `GL₂(K)` in a
-subgroup of finite index in both. -/
+/-- *$`\Gamma_0(\mathfrak{n}, \mathfrak{a})` is commensurable with $`\operatorname{GL}_2(A)`*: for a
+nonzero level {lean}`𝔫` and a nonzero fractional ideal {lean}`𝔞`, the component group
+$`\Gamma_0(\mathfrak{n}, \mathfrak{a})` meets the image of $`\operatorname{GL}_2(A)` in
+$`\operatorname{GL}_2(K)` in a subgroup of finite index in both. -/
 theorem commensurable_range_map {𝔫 : Ideal A} (h𝔫 : 𝔫 ≠ ⊥) {𝔞 : FractionalIdeal A⁰ K}
     (h𝔞 : 𝔞 ≠ 0) :
     (Gamma0Component 𝔫 𝔞).Commensurable (GeneralLinearGroup.map (algebraMap A K)).range := by
@@ -191,8 +207,9 @@ theorem commensurable_range_map {𝔫 : Ideal A} (h𝔫 : 𝔫 ≠ ⊥) {𝔞 : 
     exact Subgroup.isFiniteRelIndex_of_le_right _ (L := stabilizer (GL (Fin 2) K) (lattice 𝔞))
       fun γ hγ ↦ MulAction.mem_stabilizer_iff.mpr (smul_lattice hγ)
 
-/-- **Any two component groups are commensurable**: `Γ₀(𝔫, 𝔞)` and `Γ₀(𝔪, 𝔟)` are commensurable
-in `GL₂(K)` for nonzero levels `𝔫`, `𝔪` and nonzero fractional ideals `𝔞`, `𝔟`. -/
+/-- *Any two component groups are commensurable*: $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` and
+$`\Gamma_0(\mathfrak{m}, \mathfrak{b})` are commensurable in $`\operatorname{GL}_2(K)` for nonzero
+levels {lean}`𝔫`, {lean}`𝔪` and nonzero fractional ideals {lean}`𝔞`, {lean}`𝔟`. -/
 theorem commensurable {𝔫 𝔪 : Ideal A} (h𝔫 : 𝔫 ≠ ⊥) (h𝔪 : 𝔪 ≠ ⊥) {𝔞 𝔟 : FractionalIdeal A⁰ K}
     (h𝔞 : 𝔞 ≠ 0) (h𝔟 : 𝔟 ≠ 0) :
     (Gamma0Component 𝔫 𝔞).Commensurable (Gamma0Component 𝔪 𝔟) :=

@@ -13,31 +13,39 @@ import TauCeti.Algebra.Polynomial.DivX
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.RingTheory.Polynomial.Tower
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjugate from the positive-degree characteristic coefficients
 
-The formula `Matrix.adjugate_eq_smul_aeval_charpoly_divX` recovers the actual adjugate from
-the positive-degree characteristic coefficients, even for singular matrices.
-Thus `AlgHom.adjugate_mem_range_of_charpoly_coeff_succ_mem_range` descends the adjugate without
-having to lift the determinant, and `Commute.adjugate_left` shows that the adjugate commutes with
-every matrix commuting with the original one.
+The formula {forward}`Matrix.adjugate_eq_smul_aeval_charpoly_divX` recovers the actual adjugate from
+the positive-degree characteristic coefficients, even for singular matrices. Thus
+{forward}`AlgHom.adjugate_mem_range_of_charpoly_coeff_succ_mem_range` descends the adjugate without
+having to lift the determinant, and {forward}`Commute.adjugate_left` shows that the adjugate
+commutes with every matrix commuting with the original one.
 
 ## References
 
-The signed evaluation formula for the actual adjugate is proved independently.
-The related determinant multiplier theorem is `New.exists_adjugate_of_charpoly_mem` in
-[ShortProof], `grh-lean` (https://github.com/lsernau/grh-lean),
-file `grh/src/Lib/General/LinearAlgebra/Eigenvalues.lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+The signed evaluation formula for the actual adjugate is proved independently. The related
+determinant multiplier theorem is [New.exists_adjugate_of_charpoly_mem][Eigenvalues-628] in
+\[ShortProof\], [grh-lean](https://github.com/lsernau/grh-lean), file
+[grh/src/Lib/General/LinearAlgebra/Eigenvalues.lean][Eigenvalues] at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[Eigenvalues]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/Eigenvalues.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Eigenvalues-628]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/Eigenvalues.lean#L628
 -/
 
 public section
 
 open Polynomial
 
-/-- Over a commutative ring, the adjugate of `M` is the signed evaluation of
-`M.charpoly.divX` at `M`. The formula also holds for singular matrices. -/
+/-- Over a commutative ring, the adjugate of {lean}`M` is the signed evaluation of
+{lean}`M.charpoly.divX` at {lean}`M`. The formula also holds for singular matrices. -/
 theorem Matrix.adjugate_eq_smul_aeval_charpoly_divX {R n : Type*} [CommRing R] [Fintype n]
     [DecidableEq n] (M : Matrix n n R) :
     M.adjugate = ((-1 : R) ^ (Fintype.card n - 1)) • aeval M M.charpoly.divX := by
@@ -68,16 +76,17 @@ theorem Matrix.adjugate_eq_smul_aeval_charpoly_divX {R n : Type*} [CommRing R] [
   rw [heval, hcoeff, ← neg_one_smul R M, Matrix.adjugate_smul, smul_smul, ← mul_pow]
   simp only [neg_mul_neg, one_mul, one_pow, one_smul]
 
-/-- A matrix commuting with `A` commutes with the adjugate of `A`, which is a polynomial in `A`
-(`Matrix.adjugate_eq_smul_aeval_charpoly_divX`). No invertibility of `A` is needed. -/
+/-- A matrix commuting with {lean}`A` commutes with the adjugate of {lean}`A`, which is a polynomial
+in {lean}`A` ({name}`Matrix.adjugate_eq_smul_aeval_charpoly_divX`). No invertibility of {lean}`A` is
+needed. -/
 theorem Commute.adjugate_left {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
     {A B : Matrix n n R} (h : Commute A B) : Commute A.adjugate B := by
   rw [Matrix.adjugate_eq_smul_aeval_charpoly_divX]
   exact (Algebra.commute_of_mem_adjoin_singleton_of_commute
     (aeval_mem_adjoin_singleton R A) h.symm).symm.smul_left _
 
-/-- If the positive-degree characteristic coefficients of `ρ w` come from `B`, its adjugate
-lies in the range of `ρ` without any assumption on the determinant. -/
+/-- If the positive-degree characteristic coefficients of {lean}`ρ w` come from {lean}`B`, its
+adjugate lies in the range of {lean}`ρ` without any assumption on the determinant. -/
 theorem AlgHom.adjugate_mem_range_of_charpoly_coeff_succ_mem_range {B A n Λ : Type*}
     [CommRing B] [CommRing A] [Fintype n] [DecidableEq n] [Algebra B A] [Semiring Λ]
     [Algebra B Λ] (ρ : Λ →ₐ[B] Matrix n n A) {w : Λ}

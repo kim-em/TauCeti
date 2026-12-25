@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.GroupTheory.GroupAction.Quotient
 import TauCeti.Geometry.Convex.Cone.Face.Simplicial
 
+set_option doc.verso true
+
 /-!
 # The fundamental domain of a Cartan realization
 
@@ -19,13 +21,14 @@ the chamber in a unique weight. The stabilizer of that weight is the standard pa
 subgroup on the simple coroots where it vanishes, so its orbit identifies with the
 corresponding parabolic quotient.
 
-Along a length-increasing step `v → v sᵢ`, the difference between the two images of a
-weight `λ` is `v(λ) - v sᵢ(λ) = λ(hᵢ) • v(αᵢ)`. The right-descent criterion puts `v(αᵢ)`
-in the positive root monoid. This also gives the root-order bound on dominant integral Weyl orbits.
+Along a length-increasing step $`v \to v s_i`, the difference between the two images of a weight
+$`\lambda` is $`v(\lambda) - v s_i(\lambda) = \lambda(h_i) \cdot v(\alpha_i)`. The right-descent
+criterion puts $`v(\alpha_i)` in the positive root monoid. This also gives the root-order bound on
+dominant integral Weyl orbits.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Proposition 3.12(a).
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Proposition 3.12(a).
 -/
 
 public section
@@ -230,7 +233,7 @@ noncomputable def parabolicQuotientEquivOrbit {lam : Dual K H} (hlam : R.IsDomin
   (Subgroup.quotientEquivOfEq (R.parabolic_eq_stabilizer hdiag hoff hzero hlam)).trans
     (MulAction.orbitEquivQuotientStabilizer W lam).symm
 
-/-- The equivalence sends the coset of `w` to its action on the chosen weight. -/
+/-- The equivalence sends the coset of {lean}`w` to its action on the chosen weight. -/
 @[simp]
 theorem coe_parabolicQuotientEquivOrbit_mk {lam : Dual K H} (hlam : R.IsDominant lam) (w : W) :
     (R.parabolicQuotientEquivOrbit hdiag hoff hzero hlam ↑w : Dual K H) = w • lam := by

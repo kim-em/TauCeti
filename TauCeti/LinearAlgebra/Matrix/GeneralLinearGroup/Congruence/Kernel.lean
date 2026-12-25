@@ -15,61 +15,71 @@ import TauCeti.GroupTheory.Torsion.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.AdicCompletion.Pi
 import TauCeti.RingTheory.RootsOfUnity.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsion-free congruence subgroups of `GL n`
+# Torsion-free congruence subgroups of $`\operatorname{GL} n`
 
-Let `ℓ` be prime and `R` a commutative ring in which `ℓ` is a non-zero-divisor and which is
-`ℓ`-adically separated, such as `ℤ` or `ℤ_[ℓ]`. For `3 ≤ ℓ ^ k`, the kernel of reduction modulo
-`ℓ ^ k` on `GL n R` is torsion-free, so reduction is injective on every finite subgroup.
-Over `ℤ` this holds for every modulus `m ≥ 3`. In particular, every finite subgroup of `GL n ℤ`
-embeds into `GL n (ZMod 3)`.
-This bounds, for instance, the finite image of a Galois group acting on a lattice of rank `n` by
-`|GL n (ZMod 3)|`.
+Let $`\mathcal{l}` be prime and $`R` a commutative ring in which $`\mathcal{l}` is a
+non-zero-divisor and which is $`\mathcal{l}`-adically separated, such as $`\mathbb{Z}` or
+$`\mathbb{Z}_{\mathcal{l}}`. For $`3 \le \mathcal{l}^k`, the kernel of reduction modulo
+$`\mathcal{l}^k` on $`\operatorname{GL}(n, R)` is torsion-free, so reduction is injective on every
+finite subgroup. Over $`\mathbb{Z}` this holds for every modulus $`m \ge 3`. In particular, every
+finite subgroup of $`\operatorname{GL} n \mathbb{Z}` embeds into
+$`\operatorname{GL}(n, \mathbb{Z}/3\mathbb{Z})`. This bounds, for instance, the finite image of a
+Galois group acting on a lattice of rank $`n` by $`|\operatorname{GL}(n, \mathbb{Z}/3\mathbb{Z})|`.
 
-The modulus `2` is excluded: `-1 ∈ GL 1 ℤ` reduces to `1` modulo `2` and has order `2`
-(`Matrix.GeneralLinearGroup.not_isMulTorsionFree_ker_map_intCast_two`).
+The modulus $`2` is excluded: $`-1 \in \operatorname{GL} 1 \mathbb{Z}` reduces to $`1` modulo $`2`
+and has order $`2` ({forward}`Matrix.GeneralLinearGroup.not_isMulTorsionFree_ker_map_intCast_two`).
 
 ## Main results
 
-* `Matrix.isLeftRegular_scalar`, `Matrix.eq_zero_of_forall_scalar_pow_dvd`: regularity and
-  `r`-adic separatedness of `R` pass to the scalar matrix `r` in `Matrix n n R`.
-* `Matrix.GeneralLinearGroup.map_eq_one_iff_mapMatrix_sub_one_eq_zero`,
-  `Matrix.GeneralLinearGroup.natCast_dvd_sub_one_of_map_eq_one`: entrywise reduction to the
-  identity implies divisibility in the matrix ring when the kernel is contained in `m R`.
-* `Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map`: if `φ : R →+* S` has kernel contained in
-  `ℓ ^ k R` with `3 ≤ ℓ ^ k`, the kernel of `GL n R → GL n S` is torsion-free.
-* `Matrix.GeneralLinearGroup.injective_domRestrict_map`,
-  `Matrix.GeneralLinearGroup.natCard_le_natCard_map`: under the same hypotheses,
-  `GL n R → GL n S` is injective on every finite subgroup, which therefore has at most
-  `|GL n S|` elements.
-* `Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map_toZMod`,
-  `Matrix.GeneralLinearGroup.injective_domRestrict_map_toZMod`: the first congruence subgroup of
-  `GL n ℤ_[ℓ]` is torsion-free, and reduction `GL n ℤ_[ℓ] → GL n (ZMod ℓ)` is injective on every
-  finite subgroup.
-* `Matrix.GeneralLinearGroup.map_intCast_eq_one_iff_natCast_dvd_sub_one`: reduction to the
-  identity modulo any `m` is equivalent to divisibility of `g - 1` by `m` in the matrix ring.
-* `Matrix.GeneralLinearGroup.eq_one_of_isOfFinOrder_of_map_intCast_eq_one`: Minkowski’s lemma
-  gives torsion-freeness of the integer congruence kernel for every `3 ≤ m`, including even `m`.
-* `Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map_intCast`,
-  `Matrix.GeneralLinearGroup.injective_domRestrict_map_intCast`: for `3 ≤ m`, the kernel of
-  reduction `GL n ℤ → GL n (ZMod m)` is torsion-free, and the reduction is injective on every
-  finite subgroup.
-* `Matrix.GeneralLinearGroup.natCard_le_natCard_zmod_three`: a finite subgroup of `GL n ℤ` has at
-  most `|GL n (ZMod 3)|` elements.
+* {forward}`Matrix.isLeftRegular_scalar`, {forward}`Matrix.eq_zero_of_forall_scalar_pow_dvd`:
+  regularity and $`r`-adic separatedness of $`R` pass to the scalar matrix $`r` in
+  {forward_lean}`Matrix n n R`.
+* {forward}`Matrix.GeneralLinearGroup.map_eq_one_iff_mapMatrix_sub_one_eq_zero`,
+  {forward}`Matrix.GeneralLinearGroup.natCast_dvd_sub_one_of_map_eq_one`: entrywise reduction to the
+  identity implies divisibility in the matrix ring when the kernel is contained in $`m R`.
+* {forward}`Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map`: if a ring homomorphism
+  $`\varphi : R \to S` has kernel contained in $`\mathcal{l}^k R` with $`3 \le \mathcal{l}^k`, the
+  kernel of $`\operatorname{GL} n R \to \operatorname{GL} n S` is torsion-free.
+* {forward}`Matrix.GeneralLinearGroup.injective_domRestrict_map`,
+  {forward}`Matrix.GeneralLinearGroup.natCard_le_natCard_map`: under the same hypotheses,
+  $`\operatorname{GL} n R \to \operatorname{GL} n S` is injective on every finite subgroup, which
+  therefore has at most $`|\operatorname{GL}(n, S)|` elements.
+* {forward}`Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map_toZMod`,
+  {forward}`Matrix.GeneralLinearGroup.injective_domRestrict_map_toZMod`: the first congruence
+  subgroup of $`\operatorname{GL}(n, \mathbb{Z}_{\mathcal{l}})` is torsion-free, and reduction
+  $`\operatorname{GL}(n, \mathbb{Z}_{\mathcal{l}}) \to \operatorname{GL}(n, \mathbb{Z}/\mathcal{l}\mathbb{Z})`
+  is injective on every finite subgroup.
+* {forward}`Matrix.GeneralLinearGroup.map_intCast_eq_one_iff_natCast_dvd_sub_one`: reduction to the
+  identity modulo any $`m` is equivalent to divisibility of $`g - 1` by $`m` in the matrix ring.
+* {forward}`Matrix.GeneralLinearGroup.eq_one_of_isOfFinOrder_of_map_intCast_eq_one`: Minkowski’s
+  lemma gives torsion-freeness of the integer congruence kernel for every $`3 \le m`, including even
+  $`m`.
+* {forward}`Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map_intCast`,
+  {forward}`Matrix.GeneralLinearGroup.injective_domRestrict_map_intCast`: for $`3 \le m`, the kernel
+  of reduction $`\operatorname{GL}(n, \mathbb{Z}) \to \operatorname{GL}(n, \mathbb{Z}/m\mathbb{Z})`
+  is torsion-free, and the reduction is injective on every finite subgroup.
+* {forward}`Matrix.GeneralLinearGroup.natCard_le_natCard_zmod_three`: a finite subgroup of
+  $`\operatorname{GL} n \mathbb{Z}` has at most $`|\operatorname{GL}(n, \mathbb{Z}/3\mathbb{Z})|`
+  elements.
 
 ## Implementation notes
 
 Torsion-freeness of the congruence kernel is Serre's lemma
-`TauCeti.eq_one_of_isOfFinOrder_of_pow_dvd_sub_one`, applied in the matrix ring `Matrix n n R`
-at the prime power `ℓ ^ k`. For integer moduli `m ≥ 3`, the kernel of `ℤ → ZMod m` is contained
-in the ideal generated by a prime power `p ^ k ≥ 3` dividing `m`.
+{name}`TauCeti.eq_one_of_isOfFinOrder_of_pow_dvd_sub_one`, applied in the matrix ring
+{forward_lean}`Matrix n n R` at the prime power $`\mathcal{l}^k`. For integer moduli $`m \ge 3`, the
+kernel of {forward_lean}`ℤ → ZMod m` is contained in the ideal generated by a prime power
+$`p^k \ge 3` dividing $`m`.
 
 ## References
 
-* H. Minkowski, *Zur Theorie der positiven quadratischen Formen*, J. Reine Angew. Math. 101 (1887),
+* H. Minkowski, _Zur Theorie der positiven quadratischen Formen_, J. Reine Angew. Math. 101 (1887),
   196–202.
-* D. Huybrechts, *Lectures on K3 surfaces*, Cambridge Stud. Adv. Math. 158, Chapter 17, proof of
+* D. Huybrechts, _Lectures on K3 surfaces_, Cambridge Stud. Adv. Math. 158, Chapter 17, proof of
   Lemma 2.6.
 -/
 
@@ -79,13 +89,13 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- Left multiplication by the scalar matrix `r` is injective when multiplication by `r` is
-injective on `R`. -/
+/-- Left multiplication by the scalar matrix {lean}`r` is injective when multiplication by {lean}`r`
+is injective on {lean}`R`. -/
 theorem isLeftRegular_scalar {r : R} (h : IsSMulRegular R r) : IsLeftRegular (scalar n r) :=
   fun x y hxy ↦ h.matrix (by simpa only [scalar_apply, ← smul_eq_diagonal_mul] using hxy)
 
-/-- If `R` is `r`-adically separated, the only matrix over `R` divisible by every power of the
-scalar matrix `r` is `0`. -/
+/-- If {lean}`R` is {lean}`r`-adically separated, the only matrix over {lean}`R` divisible by every
+power of the scalar matrix {lean}`r` is $`0`. -/
 theorem eq_zero_of_forall_scalar_pow_dvd {r : R} (h : IsHausdorff (Ideal.span {r}) R)
     {x : Matrix n n R} (hx : ∀ k : ℕ, scalar n r ^ k ∣ x) : x = 0 := by
   have := h
@@ -100,15 +110,16 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n R S : Type*} [Fintype n] [DecidableEq n] [CommRing R] [CommRing S]
 
-/-- A matrix in `GL n R` maps to the identity under `φ` if and only if its difference from
-the identity maps to zero under `RingHom.mapMatrix`. -/
+/-- A matrix in {lean}`GL n R` maps to the identity under {lean}`φ` if and only if its difference
+from the identity maps to zero under {name}`RingHom.mapMatrix`. -/
 theorem map_eq_one_iff_mapMatrix_sub_one_eq_zero (g : GL n R) (φ : R →+* S) :
     map φ g = 1 ↔ φ.mapMatrix ((g : Matrix n n R) - 1) = 0 := by
   rw [Units.ext_iff, Units.val_one, val_map_apply]
   rw [map_sub, map_one, sub_eq_zero, RingHom.mapMatrix_apply]
 
-/-- If the kernel of `φ` is contained in the ideal generated by `m`, then a matrix in the
-kernel of `GeneralLinearGroup.map φ` differs from the identity by a multiple of `m`. -/
+/-- If the kernel of {lean}`φ` is contained in the ideal generated by {lean}`m`, then a matrix in
+the kernel of {name}`Matrix.GeneralLinearGroup.map` applied to {lean}`φ` differs from the identity
+by a multiple of {lean}`m`. -/
 theorem natCast_dvd_sub_one_of_map_eq_one (g : GL n R) (φ : R →+* S) {m : ℕ}
     (hφ : RingHom.ker φ ≤ Ideal.span {(m : R)}) (hg : map φ g = 1) :
     (m : Matrix n n R) ∣ (g : Matrix n n R) - 1 := by
@@ -123,10 +134,10 @@ theorem natCast_dvd_sub_one_of_map_eq_one (g : GL n R) (φ : R →+* S) {m : ℕ
   ext i j
   simpa only [Matrix.smul_apply, Matrix.of_apply, nsmul_eq_mul] using hY i j
 
-/-- **The congruence kernel is torsion-free.** Let `ℓ` be prime with `3 ≤ ℓ ^ k` and let
-`R` be a commutative ring in which `ℓ` is a non-zero-divisor and which is `ℓ`-adically separated.
-If the ring homomorphism `φ : R →+* S` has kernel contained in `ℓ ^ k R`, the kernel of
-`GL n R → GL n S` is torsion-free. -/
+/-- *The congruence kernel is torsion-free.* Let {lean}`ℓ` be prime with $`3 \le \mathcal{l}^k` and
+let {lean}`R` be a commutative ring in which {lean}`ℓ` is a non-zero-divisor and which is
+{lean}`ℓ`-adically separated. If the ring homomorphism {lean}`φ : R →+* S` has kernel contained in
+$`\mathcal{l}^k R`, the kernel of {lean}`GL n R → GL n S` is torsion-free. -/
 theorem isMulTorsionFree_ker_map {ℓ k : ℕ} (hℓ : ℓ.Prime) (hk : 3 ≤ ℓ ^ k)
     (hreg : IsSMulRegular R (ℓ : R)) (hsep : IsHausdorff (Ideal.span {(ℓ : R)}) R) (φ : R →+* S)
     (hφ : RingHom.ker φ ≤ Ideal.span {((ℓ ^ k : ℕ) : R)}) :
@@ -148,9 +159,9 @@ theorem isMulTorsionFree_ker_map {ℓ k : ℕ} (hℓ : ℓ.Prime) (hk : 3 ≤ �
     TauCeti.eq_one_of_isOfFinOrder_of_pow_dvd_sub_one hℓ hregM hsepM hk hgfin hdvd
   exact hne (Subtype.ext (Units.ext hg1))
 
-/-- **Reduction is injective on finite subgroups.** Under the hypotheses of
-`Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map`, the map `GL n R → GL n S` induced by `φ` is
-injective on every finite subgroup of `GL n R`. -/
+/-- *Reduction is injective on finite subgroups.* Under the hypotheses of
+{name}`Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map`, the map {lean}`GL n R → GL n S` induced
+by {lean}`φ` is injective on every finite subgroup of {lean}`GL n R`. -/
 theorem injective_domRestrict_map {ℓ k : ℕ} (hℓ : ℓ.Prime) (hk : 3 ≤ ℓ ^ k)
     (hreg : IsSMulRegular R (ℓ : R)) (hsep : IsHausdorff (Ideal.span {(ℓ : R)}) R) (φ : R →+* S)
     (hφ : RingHom.ker φ ≤ Ideal.span {((ℓ ^ k : ℕ) : R)}) (G : Subgroup (GL n R)) [Finite G] :
@@ -158,8 +169,9 @@ theorem injective_domRestrict_map {ℓ k : ℕ} (hℓ : ℓ.Prime) (hk : 3 ≤ �
   have := isMulTorsionFree_ker_map (n := n) hℓ hk hreg hsep φ hφ
   (map φ).injective_domRestrict_of_isMulTorsion isMulTorsion_of_finite
 
-/-- Under the hypotheses of `Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map`, a finite subgroup
-of `GL n R` has at most `|GL n S|` elements, since it embeds into `GL n S`. -/
+/-- Under the hypotheses of {name}`Matrix.GeneralLinearGroup.isMulTorsionFree_ker_map`, a finite
+subgroup of {lean}`GL n R` has at most $`|\operatorname{GL}(n, S)|` elements, since it embeds into
+{lean}`GL n S`. -/
 theorem natCard_le_natCard_map {ℓ k : ℕ} (hℓ : ℓ.Prime) (hk : 3 ≤ ℓ ^ k)
     (hreg : IsSMulRegular R (ℓ : R)) (hsep : IsHausdorff (Ideal.span {(ℓ : R)}) R) (φ : R →+* S)
     (hφ : RingHom.ker φ ≤ Ideal.span {((ℓ ^ k : ℕ) : R)}) [Finite S]
@@ -171,8 +183,9 @@ section Padic
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **The first congruence subgroup of `GL n ℤ_[p]` is torsion-free** for an odd prime `p`: the
-kernel of reduction `GL n ℤ_[p] → GL n (ZMod p)` has no nontrivial element of finite order. -/
+/-- *The first congruence subgroup of {lean}`GL n ℤ_[p]` is torsion-free* for an odd prime
+{lean}`p`: the kernel of reduction {lean}`GL n ℤ_[p] → GL n (ZMod p)` has no nontrivial element of
+finite order. -/
 theorem isMulTorsionFree_ker_map_toZMod (hp : Odd p) :
     IsMulTorsionFree (map (n := n) (PadicInt.toZMod : ℤ_[p] →+* ZMod p)).ker := by
   have hprime : p.Prime := Fact.out
@@ -181,8 +194,8 @@ theorem isMulTorsionFree_ker_map_toZMod (hp : Odd p) :
     (.of_ne_zero (by exact_mod_cast hprime.ne_zero)) inferInstance _
     (by rw [pow_one, PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p])
 
-/-- **Finite subgroups of `GL n ℤ_[p]` inject modulo `p`** for an odd prime `p`: reduction
-`GL n ℤ_[p] → GL n (ZMod p)` is injective on every finite subgroup. -/
+/-- *Finite subgroups of {lean}`GL n ℤ_[p]` inject modulo {lean}`p`* for an odd prime {lean}`p`:
+reduction {lean}`GL n ℤ_[p] → GL n (ZMod p)` is injective on every finite subgroup. -/
 theorem injective_domRestrict_map_toZMod (hp : Odd p) (G : Subgroup (GL n ℤ_[p])) [Finite G] :
     Function.Injective ((map (PadicInt.toZMod : ℤ_[p] →+* ZMod p)).domRestrict G) :=
   have := isMulTorsionFree_ker_map_toZMod (n := n) hp
@@ -192,8 +205,8 @@ end Padic
 
 section Int
 
-/-- Reduction of `g : GL n ℤ` modulo `m` is the identity exactly when `g - 1` is divisible by
-the scalar matrix `m` in the ring of integer matrices. -/
+/-- Reduction of {lean}`g : GL n ℤ` modulo {lean}`m` is the identity exactly when $`g - 1` is
+divisible by the scalar matrix {lean}`m` in the ring of integer matrices. -/
 theorem map_intCast_eq_one_iff_natCast_dvd_sub_one (g : GL n ℤ) (m : ℕ) :
     map (Int.castRingHom (ZMod m)) g = 1 ↔ (m : Matrix n n ℤ) ∣ (g : Matrix n n ℤ) - 1 := by
   refine ⟨natCast_dvd_sub_one_of_map_eq_one g _ (ZMod.ker_intCastRingHom m).le, ?_⟩
@@ -203,8 +216,8 @@ theorem map_intCast_eq_one_iff_natCast_dvd_sub_one (g : GL n ℤ) (m : ℕ) :
   apply (map_eq_one_iff_mapMatrix_sub_one_eq_zero g _).mpr
   rw [hY, map_mul, map_natCast, hcast, zero_mul]
 
-/-- **The kernel of `GL n ℤ → GL n (ZMod m)` is torsion-free** for `3 ≤ m`:
-an integer matrix of finite order congruent to `1` modulo `m` is `1`. -/
+/-- *The kernel of {lean}`GL n ℤ → GL n (ZMod m)` is torsion-free* for $`3 \le m`:
+an integer matrix of finite order congruent to $`1` modulo {lean}`m` is $`1`. -/
 theorem isMulTorsionFree_ker_map_intCast {m : ℕ} (hm : 3 ≤ m) :
     IsMulTorsionFree (map (n := n) (Int.castRingHom (ZMod m))).ker := by
   obtain ⟨p, k, hp, hk, hpm⟩ := Nat.exists_prime_pow_dvd_of_three_le hm
@@ -215,9 +228,9 @@ theorem isMulTorsionFree_ker_map_intCast {m : ℕ} (hm : 3 ≤ m) :
   rw [ZMod.ker_intCastRingHom, Ideal.span_singleton_le_span_singleton]
   exact_mod_cast hpm
 
-/-- **Minkowski’s lemma.** An element of finite order in `GL n ℤ` that reduces to the identity
-in `GL n (ZMod m)` for `3 ≤ m` is the identity. See H. Minkowski,
-*Zur Theorie der positiven quadratischen Formen*, J. Reine Angew. Math. 101 (1887), 196–202. -/
+/-- *Minkowski’s lemma.* An element of finite order in {lean}`GL n ℤ` that reduces to the identity
+in {lean}`GL n (ZMod m)` for $`3 \le m` is the identity. See H. Minkowski,
+_Zur Theorie der positiven quadratischen Formen_, J. Reine Angew. Math. 101 (1887), 196–202. -/
 theorem eq_one_of_isOfFinOrder_of_map_intCast_eq_one (g : GL n ℤ) {m : ℕ} (hm : 3 ≤ m)
     (hg : IsOfFinOrder g)
     (hmap : map (Int.castRingHom (ZMod m)) g = 1) : g = 1 := by
@@ -226,22 +239,23 @@ theorem eq_one_of_isOfFinOrder_of_map_intCast_eq_one (g : GL n ℤ) {m : ℕ} (h
   have hx : IsOfFinOrder x := (Subgroup.subtype_injective _).isOfFinOrder_iff.mp hg
   exact congrArg Subtype.val ((isOfFinOrder_iff_eq_one x).mp hx)
 
-/-- **Finite subgroups of `GL n ℤ` inject modulo `m`** for `3 ≤ m`: reduction
-`GL n ℤ → GL n (ZMod m)` is injective on every finite subgroup. -/
+/-- *Finite subgroups of {lean}`GL n ℤ` inject modulo {lean}`m`* for $`3 \le m`: reduction
+{lean}`GL n ℤ → GL n (ZMod m)` is injective on every finite subgroup. -/
 theorem injective_domRestrict_map_intCast {m : ℕ} (hm : 3 ≤ m)
     (G : Subgroup (GL n ℤ)) [Finite G] :
     Function.Injective ((map (Int.castRingHom (ZMod m))).domRestrict G) :=
   have := isMulTorsionFree_ker_map_intCast (n := n) hm
   (map _).injective_domRestrict_of_isMulTorsion isMulTorsion_of_finite
 
-/-- A finite subgroup of `GL n ℤ` has at most `|GL n (ZMod 3)|` elements, since it embeds into
-`GL n (ZMod 3)` by reduction. -/
+/-- A finite subgroup of {lean}`GL n ℤ` has at most
+$`|\operatorname{GL}(n, \mathbb{Z}/3\mathbb{Z})|` elements, since it embeds into
+{lean}`GL n (ZMod 3)` by reduction. -/
 theorem natCard_le_natCard_zmod_three {G : Subgroup (GL n ℤ)} [Finite G] :
     Nat.card G ≤ Nat.card (GL n (ZMod 3)) :=
   Nat.card_le_card_of_injective _ (injective_domRestrict_map_intCast (m := 3) le_rfl G)
 
-/-- The modulus `2` is excluded: the kernel of `GL n ℤ → GL n (ZMod 2)` contains `-1`, of order
-`2` when `n` is nonempty. -/
+/-- The modulus $`2` is excluded: the kernel of {lean}`GL n ℤ → GL n (ZMod 2)` contains $`-1`, of
+order $`2` when {lean}`n` is nonempty. -/
 theorem not_isMulTorsionFree_ker_map_intCast_two [Nonempty n] :
     ¬IsMulTorsionFree (map (n := n) (Int.castRingHom (ZMod 2))).ker := by
   rw [not_isMulTorsionFree_iff_isOfFinOrder]

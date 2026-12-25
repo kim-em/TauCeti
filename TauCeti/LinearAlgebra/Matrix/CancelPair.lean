@@ -10,26 +10,30 @@ public import Mathlib.Data.Matrix.Mul
 
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling a pair of generators of a matrix
 
-Gaussian elimination cancels a pair of generators `p`, `q` whose entry `a = D p q` of a square
-matrix `D` is a unit. Writing `D` in the block form `[[a, v], [w, N]]` with respect to the pair,
-over any ring, the **Schur complement** `N - w a⁻¹ v` (`Matrix.cancelPair`) on the remaining
-generators `{j // j ≠ p ∧ j ≠ q}` has entries `D j l - D j q * a⁻¹ * D p l`, the inverse being
-`Ring.inverse`. It squares to zero when `D` does (`Matrix.cancelPair_mul_self_eq_zero`). The
-matrix `Matrix.cancelPairInclusion D p q`, read by rows, sends each remaining generator `j` to
-`j - D j q a⁻¹ p`; it intertwines the Schur complement with `D`
-(`Matrix.cancelPair_mul_cancelPairInclusion`).
+Gaussian elimination cancels a pair of generators $`p`, $`q` whose entry $`a = D(p, q)` of a square
+matrix $`D` is a unit. Writing $`D` in the block form $`[[a, v], [w, N]]` with respect to the pair,
+over any ring, the *Schur complement* $`N - w a^{-1} v` ({forward}`Matrix.cancelPair`) on the
+remaining generators {forward_lean}`{j // j ≠ p ∧ j ≠ q}` has entries
+$`D(j, l) - D(j, q) \cdot a^{-1} \cdot D(p, l)`, the inverse being {name}`Ring.inverse`. It squares
+to zero when $`D` does ({forward}`Matrix.cancelPair_mul_self_eq_zero`). The matrix
+{forward}`Matrix.cancelPairInclusion` of $`D`, $`p`, $`q`, read by rows, sends each remaining
+generator $`j` to $`j - D j q a^{-1} p`; it intertwines the Schur complement with $`D`
+({forward}`Matrix.cancelPair_mul_cancelPairInclusion`).
 
 Read as differentials of complexes of free modules, these give the complex after the
-cancellation and the comparison chain map to the complex of `D`; see
-`TauCeti.Algebra.Homology.ModuleCat.GradedMatrix`.
+cancellation and the comparison chain map to the complex of $`D`; see
+{module -checked}`TauCeti.Algebra.Homology.ModuleCat.GradedMatrix`.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, §3, on cancelling a pair of generators.
 -/
 
@@ -41,15 +45,15 @@ namespace Matrix
 
 variable {ι R : Type*} [Ring R]
 
-/-- **Cancelling a pair of generators.** The Schur complement `N - w a⁻¹ v` of the entry
-`a = D p q` of a square matrix `D`, in the block form `[[a, v], [w, N]]` with respect to the pair
-`(p, q)`: the matrix on the generators other than `p` and `q` with entries
-`D j l - D j q * a⁻¹ * D p l`, the inverse being `Ring.inverse`. -/
+/-- *Cancelling a pair of generators.* The Schur complement $`N - w a^{-1} v` of the entry
+$`a = D(p, q)` of a square matrix {lean}`D`, in the block form $`[[a, v], [w, N]]` with respect to
+the pair $`(p, q)`: the matrix on the generators other than {lean}`p` and {lean}`q` with entries
+$`D(j, l) - D(j, q) \cdot a^{-1} \cdot D(p, l)`, the inverse being {name}`Ring.inverse`. -/
 def cancelPair (D : Matrix ι ι R) (p q : ι) :
     Matrix {j // j ≠ p ∧ j ≠ q} {j // j ≠ p ∧ j ≠ q} R :=
   of fun j l ↦ D j l - D j q * Ring.inverse (D p q) * D p l
 
-/-- The entries of the Schur complement of `D p q`. -/
+/-- The entries of the Schur complement of {lean}`D p q`. -/
 @[simp]
 theorem cancelPair_apply (D : Matrix ι ι R) (p q : ι) (j l : {j // j ≠ p ∧ j ≠ q}) :
     D.cancelPair p q j l = D j l - D j q * Ring.inverse (D p q) * D p l :=
@@ -57,12 +61,12 @@ theorem cancelPair_apply (D : Matrix ι ι R) (p q : ι) (j l : {j // j ≠ p �
 
 variable [DecidableEq ι]
 
-/-- The matrix comparing the Schur complement of `a = D p q` with `D`, read by rows: it sends each
-generator `j` other than `p` and `q` to `j - D j q a⁻¹ p`. -/
+/-- The matrix comparing the Schur complement of $`a = D(p, q)` with {lean}`D`, read by rows: it
+sends each generator $`j` other than {lean}`p` and {lean}`q` to $`j - D j q a^{-1} p`. -/
 def cancelPairInclusion (D : Matrix ι ι R) (p q : ι) : Matrix {j // j ≠ p ∧ j ≠ q} ι R :=
   of fun j k ↦ (if (j : ι) = k then 1 else 0) - if k = p then D j q * Ring.inverse (D p q) else 0
 
-/-- The entries of the matrix comparing the Schur complement of `D p q` with `D`. -/
+/-- The entries of the matrix comparing the Schur complement of {lean}`D p q` with {lean}`D`. -/
 @[simp]
 theorem cancelPairInclusion_apply (D : Matrix ι ι R) (p q : ι) (j : {j // j ≠ p ∧ j ≠ q})
     (k : ι) : D.cancelPairInclusion p q j k =
@@ -71,8 +75,8 @@ theorem cancelPairInclusion_apply (D : Matrix ι ι R) (p q : ι) (j : {j // j �
 
 variable [Fintype ι] {D : Matrix ι ι R} {p q : ι}
 
-/-- **The Schur complement of a differential is a differential.** If `D * D = 0` and the entry
-`D p q` is a unit, then the Schur complement of `D p q` squares to zero. -/
+/-- *The Schur complement of a differential is a differential.* If $`D \cdot D = 0` and the entry
+{lean}`D p q` is a unit, then the Schur complement of {lean}`D p q` squares to zero. -/
 theorem cancelPair_mul_self_eq_zero (hDD : D * D = 0) (ha : IsUnit (D p q)) :
     D.cancelPair p q * D.cancelPair p q = 0 := by
   ext j l
@@ -95,9 +99,10 @@ theorem cancelPair_mul_self_eq_zero (hDD : D * D = 0) (ha : IsUnit (D p q)) :
         exact Finset.sum_congr rfl fun m _ ↦ by noncomm_ring
     _ = 0 := by simp [← Matrix.mul_apply, hDD]
 
-/-- **The comparison with the Schur complement commutes with the differentials.** If `D * D = 0`
-and the entry `D p q` is a unit, then `cancelPair D p q * Φ = Φ * D` for the matrix `Φ` sending
-each remaining generator `j` to `j - D j q a⁻¹ p`. -/
+/-- *The comparison with the Schur complement commutes with the differentials.* If $`D \cdot D = 0`
+and the entry {lean}`D p q` is a unit, then
+$`\operatorname{cancelPair}(D, p, q) \cdot \Phi = \Phi \cdot D` for the matrix $`\Phi` sending each
+remaining generator $`j` to $`j - D j q a^{-1} p`. -/
 theorem cancelPair_mul_cancelPairInclusion (hDD : D * D = 0) (ha : IsUnit (D p q)) :
     D.cancelPair p q * D.cancelPairInclusion p q = D.cancelPairInclusion p q * D := by
   ext j k

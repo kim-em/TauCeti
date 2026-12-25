@@ -8,31 +8,36 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.AEvalBaseChange
 import TauCeti.RingTheory.KrullSchmidt.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similarity and conjugacy descent over finite field extensions (Noether–Deuring theorem)
 
-Two square matrices over a field `k₀` that become similar over a finite field extension `k₀ ⊆ k'`
-are already similar over `k₀` (the matrix case of the **Noether–Deuring theorem**); in particular,
-two elements of `GL_n(k₀)` that are conjugate in `GL_n(k')` are already conjugate in `GL_n(k₀)`.
+Two square matrices over a field $`k_0` that become similar over a finite field extension
+$`k_0 \subseteq k'` are already similar over $`k_0` (the matrix case of the *Noether–Deuring
+theorem*); in particular, two elements of $`\operatorname{GL}_n(k_0)` that are conjugate in
+$`\operatorname{GL}_n(k')` are already conjugate in $`\operatorname{GL}_n(k_0)`.
 
-The proof restricts scalars of the associated `k'[X]`-module `Module.AEval'` to `k₀[X]`,
-identifies it with `[k' : k₀]` copies of the base evaluation module
-(`Matrix.nonempty_aeval_map_linearEquiv_fun`), and cancels the direct-power factor by
-Krull–Schmidt (`LinearEquiv.nonempty_linearEquiv_of_fun_linearEquiv`).
+The proof restricts scalars of the associated $`k'[X]`-module {name}`Module.AEval'` to $`k_0[X]`,
+identifies it with $`[k' : k_0]` copies of the base evaluation module
+({name}`Matrix.nonempty_aeval_map_linearEquiv_fun`), and cancels the direct-power factor by
+Krull–Schmidt ({name}`LinearEquiv.nonempty_linearEquiv_of_fun_linearEquiv`).
 
 ## Main results
 
-* `Matrix.exists_gl_mul_eq_mul_of_map`: similarity descent for square matrices over a finite field
-  extension `k₀ ⊆ k'` (Noether–Deuring).
-* `Matrix.GeneralLinearGroup.isConj_of_isConj_map`: conjugacy in `GL_n(k')` implies conjugacy in
-  `GL_n(k₀)` for a finite field extension `k₀ ⊆ k'`.
-* `Matrix.GeneralLinearGroup.isConj_map_iff`: two elements of `GL_n(k₀)` are conjugate in
-  `GL_n(k')` if and only if they are conjugate in `GL_n(k₀)`.
+* {forward}`Matrix.exists_gl_mul_eq_mul_of_map`: similarity descent for square matrices over a
+  finite field extension $`k_0 \subseteq k'` (Noether–Deuring).
+* {forward}`Matrix.GeneralLinearGroup.isConj_of_isConj_map`: conjugacy in $`\operatorname{GL}_n(k')`
+  implies conjugacy in $`\operatorname{GL}_n(k_0)` for a finite field extension $`k_0 \subseteq k'`.
+* {forward}`Matrix.GeneralLinearGroup.isConj_map_iff`: two elements of $`\operatorname{GL}_n(k_0)`
+  are conjugate in $`\operatorname{GL}_n(k')` if and only if they are conjugate in
+  $`\operatorname{GL}_n(k_0)`.
 
 ## References
 
-* C. W. Curtis, I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*,
+* C. W. Curtis, I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_,
   Theorem 29.7 (Noether–Deuring).
 -/
 
@@ -45,9 +50,9 @@ namespace Matrix
 variable {k₀ k' n : Type*} [Field k₀] [Field k'] [Algebra k₀ k'] [Module.Finite k₀ k']
   [Fintype n] [DecidableEq n]
 
-/-- **Noether–Deuring similarity descent for square matrices.** If `A, B : Matrix n n k₀` are
-intertwined by an invertible matrix over a finite field extension `k₀ ⊆ k'`, then they are
-already intertwined by an invertible matrix over `k₀`. -/
+/-- *Noether–Deuring similarity descent for square matrices.* If {lean}`(A : Matrix n n k₀)`,
+{lean}`(B : Matrix n n k₀)` are intertwined by an invertible matrix over a finite field extension
+$`k_0 \subseteq k'`, then they are already intertwined by an invertible matrix over {lean}`k₀`. -/
 theorem exists_gl_mul_eq_mul_of_map {A B : Matrix n n k₀}
     (h : ∃ P : GL n k', (P : Matrix n n k') * A.map (algebraMap k₀ k') =
       B.map (algebraMap k₀ k') * (P : Matrix n n k')) :
@@ -88,8 +93,9 @@ theorem exists_gl_mul_eq_mul_of_map {A B : Matrix n n k₀}
 
 namespace GeneralLinearGroup
 
-/-- Two elements of `GL_n(k₀)` that are conjugate in `GL_n(k')` for a finite field extension
-`k₀ ⊆ k'` are already conjugate in `GL_n(k₀)`. -/
+/-- Two elements of $`\operatorname{GL}_n(k_0)` that are conjugate in $`\operatorname{GL}_n(k')` for
+a finite field extension $`k_0 \subseteq k'` are already conjugate in $`\operatorname{GL}_n(k_0)`.
+-/
 theorem isConj_of_isConj_map {γ₁ γ₂ : GL n k₀}
     (h : IsConj (γ₁.map (algebraMap k₀ k')) (γ₂.map (algebraMap k₀ k'))) : IsConj γ₁ γ₂ := by
   obtain ⟨P, hP⟩ := isConj_iff.mp h
@@ -100,8 +106,9 @@ theorem isConj_of_isConj_map {γ₁ γ₂ : GL n k₀}
   obtain ⟨Q, hQ⟩ := exists_gl_mul_eq_mul_of_map ⟨P, hPmul⟩
   exact isConj_iff.mpr ⟨Q, mul_inv_eq_iff_eq_mul.mpr (Units.ext hQ)⟩
 
-/-- Two elements of `GL_n(k₀)` are conjugate in `GL_n(k')` for a finite field extension `k₀ ⊆ k'`
-if and only if they are already conjugate in `GL_n(k₀)`. -/
+/-- Two elements of $`\operatorname{GL}_n(k_0)` are conjugate in $`\operatorname{GL}_n(k')` for a
+finite field extension $`k_0 \subseteq k'` if and only if they are already conjugate in
+$`\operatorname{GL}_n(k_0)`. -/
 theorem isConj_map_iff {γ₁ γ₂ : GL n k₀} :
     IsConj (γ₁.map (algebraMap k₀ k')) (γ₂.map (algebraMap k₀ k')) ↔ IsConj γ₁ γ₂ :=
   ⟨isConj_of_isConj_map, fun h ↦ (GeneralLinearGroup.map (algebraMap k₀ k')).map_isConj h⟩

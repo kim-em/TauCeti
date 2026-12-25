@@ -10,41 +10,48 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Matrix
 import TauCeti.LinearAlgebra.Reflection
 import TauCeti.RingTheory.Polynomial.Chebyshev.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite entries of the Coxeter matrix of an integer matrix
 
-For an integer matrix `A : Matrix I I ℤ`, the Coxeter matrix
-`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` has entry `1` on the diagonal and, at two
-distinct nodes, `TauCeti.coxeterOrder (A i j * A j i)` (`2, 3, 4, 6` for
-`A i j * A j i = 0, 1, 2, 3`) when `A i j * A j i < 4`, and `0` (Mathlib's encoding of `∞`)
-otherwise. This file characterizes the infinite entries off the diagonal: they are exactly the
-pairs whose Cartan product lies outside `{0, 1, 2, 3}`, that is, for a nonnegative Cartan product,
-the pairs with `4 ≤ A i j * A j i`. It also proves the Coxeter relation `(r₁ r₂)^mᵢⱼ = 1` for two
-reflections whose cross values are the entries `aᵢⱼ`, `aⱼᵢ`, over any commutative ring.
+For an integer matrix {forward_lean}`(A : Matrix I I ℤ)`, the Coxeter matrix
+{name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` of $`A` has entry $`1` on the diagonal and,
+at two distinct nodes, {name}`TauCeti.coxeterOrder` of $`A(i, j) \cdot A(j, i)` ($`2, 3, 4, 6` for
+$`A(i, j) \cdot A(j, i) = 0, 1, 2, 3`) when $`A(i, j) \cdot A(j, i) < 4`, and $`0` (Mathlib's
+encoding of $`\infty`) otherwise. This file characterizes the infinite entries off the diagonal:
+they are exactly the pairs whose Cartan product lies outside {lean}`({0, 1, 2, 3} : Set ℤ)`, that
+is, for a nonnegative Cartan product, the pairs with $`4 \le A(i, j) \cdot A(j, i)`. It also proves
+the Coxeter relation $`(r_1 r_2)^m_{ij} = 1` for two reflections whose cross values are the entries
+$`a_{ij}`, $`a_{ji}`, over any commutative ring.
 
 This file also exports the rank-two Chebyshev nonnegativity inequalities attached to an integer
-`c : ℤ` and its Coxeter order `coxeterOrder c`: over any ordered commutative ring `R`, the
-rescaled Chebyshev evaluations `(Polynomial.Chebyshev.S R k).eval ((c : R) - 2)` and their
-consecutive sums are nonnegative below the sharp `coxeterOrder c` threshold (and for all `k : ℕ`
-when `3 < c`).
+$`c : \mathbb{Z}` and its Coxeter order {forward_lean (ns := TauCeti)}`coxeterOrder c`: over any
+ordered commutative ring $`R`, the rescaled Chebyshev evaluations {name}`Polynomial.eval` at
+$`(c : R) - 2` of {name}`Polynomial.Chebyshev.S` $`R` $`k` and their consecutive sums are
+nonnegative below the sharp {forward_lean (ns := TauCeti)}`coxeterOrder c` threshold (and for all
+$`k : \mathbb{N}` when $`3 < c`).
 
 ## Main results
 
-* `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff_not_mem`,
-  `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff`: characterization of the
-  infinite (`0`) entries of `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A`.
-* `TauCeti.cartan_product_cases`: a Cartan product in `[0, 4)` is `0`, `1`, `2` or `3`.
-* `TauCeti.reflection_mul_reflection_pow_coxeterMatrixOfGeneralizedCartanMatrix`: two reflections
-  whose cross values are entries of `A` satisfy the Coxeter relation of
-  `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A`.
-* `TauCeti.chebyshevS_eval_sub_two_nonneg`, `TauCeti.chebyshevS_sub_one_eval_sub_two_nonneg`,
-  `TauCeti.chebyshevS_add_sub_one_eval_sub_two_nonneg`: nonnegativity of rescaled Chebyshev
-  evaluations at `(c : R) - 2` below the rank-two Coxeter bound.
+* {forward}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff_not_mem`,
+  {forward}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff`: characterization of
+  the infinite ($`0`) entries of $`\operatorname{coxeterMatrixOfGeneralizedCartanMatrix}(A)`.
+* {forward}`TauCeti.cartan_product_cases`: a Cartan product in $`[0, 4)` is $`0`, $`1`, $`2` or
+  $`3`.
+* {forward}`TauCeti.reflection_mul_reflection_pow_coxeterMatrixOfGeneralizedCartanMatrix`: two
+  reflections whose cross values are entries of $`A` satisfy the Coxeter relation of
+  $`\operatorname{coxeterMatrixOfGeneralizedCartanMatrix}(A)`.
+* {forward}`TauCeti.chebyshevS_eval_sub_two_nonneg`,
+  {forward}`TauCeti.chebyshevS_sub_one_eval_sub_two_nonneg`,
+  {forward}`TauCeti.chebyshevS_add_sub_one_eval_sub_two_nonneg`: nonnegativity of rescaled Chebyshev
+  evaluations at $`(c : R) - 2` below the rank-two Coxeter bound.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   §3.13.
 -/
 
@@ -58,8 +65,8 @@ section CoxeterMatrixEntries
 
 variable {I : Type*} [DecidableEq I] (A : Matrix I I ℤ)
 
-/-- Off the diagonal, the Coxeter entry vanishes (representing `∞`) exactly when the Cartan
-product does not lie in `{0, 1, 2, 3}`. -/
+/-- Off the diagonal, the Coxeter entry vanishes (representing $`\infty`) exactly when the Cartan
+product does not lie in {lean}`({0, 1, 2, 3} : Set ℤ)`. -/
 theorem coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff_not_mem {i j : I} (hij : i ≠ j) :
     coxeterMatrixOfGeneralizedCartanMatrix A i j = 0 ↔
       A i j * A j i ∉ ({0, 1, 2, 3} : Set ℤ) := by
@@ -71,8 +78,8 @@ theorem coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff_not_mem {i j : 
   · simp only [true_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
     omega
 
-/-- When `0 ≤ A i j * A j i` and `i ≠ j`, the Coxeter entry vanishes (representing `∞`) exactly
-when the Cartan product is at least `4`. -/
+/-- When {lean}`0 ≤ A i j * A j i` and $`i \ne j`, the Coxeter entry vanishes (representing
+$`\infty`) exactly when the Cartan product is at least $`4`. -/
 theorem coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff {i j : I} (hij : i ≠ j)
     (hnonneg : 0 ≤ A i j * A j i) :
     coxeterMatrixOfGeneralizedCartanMatrix A i j = 0 ↔ 4 ≤ A i j * A j i := by
@@ -81,8 +88,8 @@ theorem coxeterMatrixOfGeneralizedCartanMatrix_apply_eq_zero_iff {i j : I} (hij 
   omega
 
 omit [DecidableEq I] in
-/-- A Cartan product in `[0, 4)` of entries vanishing together is one of `0`, `1`, `2`, `3`, the
-first only when both entries vanish. -/
+/-- A Cartan product in $`[0, 4)` of entries vanishing together is one of $`0`, $`1`, $`2`, $`3`,
+the first only when both entries vanish. -/
 theorem cartan_product_cases {i j : I} (hzero : A i j = 0 ↔ A j i = 0)
     (h0 : 0 ≤ A i j * A j i) (h4 : A i j * A j i < 4) :
     (A i j = 0 ∧ A j i = 0) ∨ A i j * A j i = 1 ∨ A i j * A j i = 2 ∨ A i j * A j i = 3 := by
@@ -91,10 +98,11 @@ theorem cartan_product_cases {i j : I} (hzero : A i j = 0 ↔ A j i = 0)
     exact .inl ⟨hij0, hzero.mp hij0⟩
   · omega
 
-/-- **The Coxeter relation for two reflections.** Let `r₁ z = z − f(z) x` and `r₂ z = z − g(z) y`
-be reflections of a module over a commutative ring, whose cross values `f(y) = aᵢⱼ` and
-`g(x) = aⱼᵢ` are two entries of an integer matrix `A` that vanish together. Then
-`(r₁ r₂)^mᵢⱼ = 1` for the entry `mᵢⱼ` of `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A`. -/
+/-- *The Coxeter relation for two reflections.* Let $`r_1 z = z - f(z) x` and $`r_2 z = z - g(z) y`
+be reflections of a module over a commutative ring, whose cross values $`f(y) = a_{ij}` and
+$`g(x) = a_{ji}` are two entries of an integer matrix {lean}`A` that vanish together. Then
+$`(r_1 r_2)^m_{ij} = 1` for the entry $`m_{ij}` of
+{lean}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A`. -/
 theorem reflection_mul_reflection_pow_coxeterMatrixOfGeneralizedCartanMatrix {R M : Type*}
     [CommRing R] [AddCommGroup M] [Module R M] {i j : I} (hij : i ≠ j)
     (hzero : A i j = 0 ↔ A j i = 0) {x y : M} {f g : Module.Dual R M} (hf : f x = 2)
@@ -130,9 +138,9 @@ open Polynomial.Chebyshev
 
 variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R]
 
-/-- For any integer `c : ℤ`, the rescaled Chebyshev evaluation `(S R k).eval ((c : R) - 2)` is
-nonnegative whenever `2 * k + 1 < coxeterOrder c` for `c ≤ 3` (and for every `k : ℕ` when
-`3 < c`). -/
+/-- For any integer $`c : \mathbb{Z}`, the rescaled Chebyshev evaluation
+{lean}`(S R k).eval ((c : R) - 2)` is nonnegative whenever {lean}`2 * k + 1 < coxeterOrder c` for
+$`c \le 3` (and for every $`k : \mathbb{N}` when $`3 < c`). -/
 theorem chebyshevS_eval_sub_two_nonneg {c : ℤ} {k : ℕ}
     (hk : c ≤ 3 → 2 * k + 1 < coxeterOrder c) :
     0 ≤ (S R k).eval ((c : R) - 2) := by
@@ -171,9 +179,9 @@ theorem chebyshevS_eval_sub_two_nonneg {c : ℤ} {k : ℕ}
       simpa [sub_sub, show (2 : R) + 2 = 4 by norm_num] using h0
     exact le_trans zero_le_one (one_le_S_eval ht k)
 
-/-- For any integer `c : ℤ`, the shifted rescaled Chebyshev evaluation
-`(S R ((k : ℤ) - 1)).eval ((c : R) - 2)` is nonnegative whenever `2 * k ≤ coxeterOrder c` for
-`c ≤ 3` (and for every `k : ℕ` when `3 < c`). -/
+/-- For any integer $`c : \mathbb{Z}`, the shifted rescaled Chebyshev evaluation
+{lean}`(S R ((k : ℤ) - 1)).eval ((c : R) - 2)` is nonnegative whenever
+{lean}`2 * k ≤ coxeterOrder c` for $`c \le 3` (and for every $`k : \mathbb{N}` when $`3 < c`). -/
 theorem chebyshevS_sub_one_eval_sub_two_nonneg {c : ℤ} {k : ℕ}
     (hk : c ≤ 3 → 2 * k ≤ coxeterOrder c) :
     0 ≤ (S R ((k : ℤ) - 1)).eval ((c : R) - 2) := by
@@ -185,9 +193,9 @@ theorem chebyshevS_sub_one_eval_sub_two_nonneg {c : ℤ} {k : ℕ}
       omega
     simpa [Nat.cast_add, add_sub_cancel_right] using h
 
-/-- For any integer `c : ℤ`, the consecutive rescaled Chebyshev sum
-`(S R k).eval ((c : R) - 2) + (S R ((k : ℤ) - 1)).eval ((c : R) - 2)` is nonnegative whenever
-`2 * k < coxeterOrder c` for `c ≤ 3` (and for every `k : ℕ` when `3 < c`). -/
+/-- For any integer $`c : \mathbb{Z}`, the consecutive rescaled Chebyshev sum
+{lean}`(S R k).eval ((c : R) - 2) + (S R ((k : ℤ) - 1)).eval ((c : R) - 2)` is nonnegative whenever
+{lean}`2 * k < coxeterOrder c` for $`c \le 3` (and for every $`k : \mathbb{N}` when $`3 < c`). -/
 theorem chebyshevS_add_sub_one_eval_sub_two_nonneg {c : ℤ} {k : ℕ}
     (hk : c ≤ 3 → 2 * k < coxeterOrder c) :
     0 ≤ (S R k).eval ((c : R) - 2) + (S R ((k : ℤ) - 1)).eval ((c : R) - 2) := by

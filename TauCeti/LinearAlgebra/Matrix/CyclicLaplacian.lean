@@ -14,41 +14,47 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.MonoidAlgebra.Circulant
 import TauCeti.LinearAlgebra.Matrix.Circulant
 
+set_option doc.verso true
+
 /-!
 # The cyclic Laplacian
 
-For a natural number `m`, the *cyclic Laplacian* `TauCeti.cyclicLaplacian m R` is the circulant
-matrix indexed by `ZMod m` of the element `2 - u - u⁻¹` of the group ring `R[ℤ/m]`, where `u` is
-the generator `1` of `ℤ/m`. Its entry in row `i` and column `j` is
-`2 δ_{i,j} - δ_{i,j+1} - δ_{i,j-1}`, counted with multiplicity when the two neighbours `j + 1` and
-`j - 1` coincide. So it is the Laplacian of the cycle with `m` vertices, where for `m = 2` the
-two edges join the same two vertices (the first row is `(2, -2)`) and for `m = 1` the edge is a
-loop (the matrix is zero).
+For a natural number $`m`, the _cyclic Laplacian_
+{forward_lean (ns := TauCeti)}`cyclicLaplacian m R` is the circulant matrix indexed by
+{forward_lean (ns := TauCeti)}`ZMod m` of the element $`2 - u - u^{-1}` of the group ring
+$`R[\mathbb{Z}/m]`, where $`u` is the generator $`1` of $`\mathbb{Z}/m`. Its entry in row $`i`
+and column $`j` is
+$`2 \delta_{i,j} - \delta_{i,j+1} - \delta_{i,j-1}`, counted with multiplicity when the two
+neighbours $`j + 1` and $`j - 1` coincide. So it is the Laplacian of the cycle with $`m` vertices,
+where for $`m = 2` the two edges join the same two vertices (the first row is $`(2, -2)`) and for
+$`m = 1` the edge is a loop (the matrix is zero).
 
-Let `C → B` be the cyclic cover of degree `m` of an elliptic curve with two branch points, with
-an integral symplectic basis `(a_i, b_i)_{i ∈ ℤ/m}` of its first homology on which the deck
-generator acts by `i ↦ i + 1`. The local monodromies at two degenerations of the family are then
-the block matrices `[[1, σ L], [0, 1]]` and `[[1, 0], [τ L, 1]]`, for `L` the cyclic Laplacian
-and signs `σ, τ`, as in Theorem 4.5 of the OpenAI preprint. This file develops the cyclic
+Let $`C \to B` be the cyclic cover of degree $`m` of an elliptic curve with two branch points,
+with an integral symplectic basis $`(a_i, b_i)_{i \in \mathbb{Z}/m}` of its first homology on
+which the deck generator acts by $`i \mapsto i + 1`. The local monodromies at two degenerations of
+the family are then the block matrices $`\begin{pmatrix} 1 & \sigma L \\ 0 & 1 \end{pmatrix}` and
+$`\begin{pmatrix} 1 & 0 \\ \tau L & 1 \end{pmatrix}`, for $`L` the cyclic Laplacian and signs
+$`\sigma, \tau`, as in Theorem 4.5 of the OpenAI preprint. This file develops the cyclic
 Laplacian as a matrix over an arbitrary ring.
 
-* It acts on a vector by `(L x)_i = 2 x_i - x_{i-1} - x_{i+1}`
-  (`TauCeti.cyclicLaplacian_mulVec_apply`), so it kills the constant vectors
-  (`TauCeti.cyclicLaplacian_mulVec_const`).
+* It acts on a vector by $`(L x)_i = 2 x_i - x_{i-1} - x_{i+1}`
+  ({forward}`TauCeti.cyclicLaplacian_mulVec_apply`), so it kills the constant vectors
+  ({forward}`TauCeti.cyclicLaplacian_mulVec_const`).
 * It is symmetric, and its quadratic form is the sum of the squared differences of adjacent
-  coordinates: `∑ i, x_i (L y)_i = ∑ i, (x_i - x_{i+1}) (y_i - y_{i+1})`
-  (`TauCeti.dotProduct_cyclicLaplacian_mulVec`).
-* It is the matrix of multiplication by `2 - u - u⁻¹` on `R[ℤ/m]` in the basis of group
-  elements (`TauCeti.leftMulMatrix_basis_eq_cyclicLaplacian`).
-* It multiplies an additive character `ψ` of `ℤ/m`, viewed as a vector, by `2 - ψ 1 - ψ (-1)`
-  (`TauCeti.cyclicLaplacian_mulVec_addChar`). This is the value of
-  `2 - u - u⁻¹` at `u = ψ 1`.
+  coordinates: $`\sum_i x_i (L y)_i = \sum_i (x_i - x_{i+1})(y_i - y_{i+1})`
+  ({forward}`TauCeti.dotProduct_cyclicLaplacian_mulVec`).
+* It is the matrix of multiplication by $`2 - u - u^{-1}` on $`R[\mathbb{Z}/m]` in the basis of
+  group elements ({forward}`TauCeti.leftMulMatrix_basis_eq_cyclicLaplacian`).
+* It multiplies an additive character $`\psi` of $`\mathbb{Z}/m`, viewed as a vector, by
+  $`2 - \psi(1) - \psi(-1)` ({forward}`TauCeti.cyclicLaplacian_mulVec_addChar`). This is the
+  value of $`2 - u - u^{-1}` at $`u = \psi(1)`.
 
 ## References
 
-* OpenAI, [*Modularity of elliptic curves over imaginary quadratic fields*](
-  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf),
+* OpenAI, [_Modularity of elliptic curves over imaginary quadratic fields_][modularity],
   Theorem 4.5.
+
+[modularity]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf
 -/
 
 public section
@@ -61,8 +67,8 @@ section Ring
 
 variable (m : ℕ) (R : Type*) [Ring R]
 
-/-- The *cyclic Laplacian*: the circulant matrix indexed by `ZMod m` of `2 - u - u⁻¹`, with
-entries `2 δ_{i,j} - δ_{i,j+1} - δ_{i,j-1}` counted with multiplicity. -/
+/-- The _cyclic Laplacian_: the circulant matrix indexed by {lean}`ZMod m` of $`2 - u - u^{-1}`,
+with entries $`2 \delta_{i,j} - \delta_{i,j+1} - \delta_{i,j-1}` counted with multiplicity. -/
 def cyclicLaplacian : Matrix (ZMod m) (ZMod m) R :=
   circulant (Pi.single 0 2 - Pi.single 1 1 - Pi.single (-1) 1)
 
@@ -91,7 +97,7 @@ theorem isSymm_cyclicLaplacian : (cyclicLaplacian m R).IsSymm := by
 theorem cyclicLaplacian_transpose : (cyclicLaplacian m R)ᵀ = cyclicLaplacian m R :=
   isSymm_cyclicLaplacian
 
-/-- For `m = 1` the cyclic Laplacian is zero. -/
+/-- For $`m = 1` the cyclic Laplacian is zero. -/
 @[simp]
 theorem cyclicLaplacian_one : cyclicLaplacian 1 R = 0 := by
   ext i j
@@ -100,7 +106,7 @@ theorem cyclicLaplacian_one : cyclicLaplacian 1 R = 0 := by
 
 variable [NeZero m]
 
-/-- The cyclic Laplacian acts by `(L x)_i = 2 x_i - x_{i-1} - x_{i+1}`. -/
+/-- The cyclic Laplacian acts by $`(L x)_i = 2 x_i - x_{i-1} - x_{i+1}`. -/
 @[simp]
 theorem cyclicLaplacian_mulVec_apply (x : ZMod m → R) (i : ZMod m) :
     (cyclicLaplacian m R *ᵥ x) i = 2 * x i - x (i - 1) - x (i + 1) := by
@@ -114,8 +120,8 @@ theorem cyclicLaplacian_mulVec_const (c : R) : cyclicLaplacian m R *ᵥ (fun _ �
   ext i
   rw [cyclicLaplacian_mulVec_apply, Pi.zero_apply, two_mul, add_sub_cancel_right, sub_self]
 
-/-- **The quadratic form of the cyclic Laplacian**:
-`∑ i, x_i (L y)_i = ∑ i, (x_i - x_{i+1}) (y_i - y_{i+1})`. -/
+/-- *The quadratic form of the cyclic Laplacian*:
+$`\sum_i x_i (L y)_i = \sum_i (x_i - x_{i+1})(y_i - y_{i+1})`. -/
 theorem dotProduct_cyclicLaplacian_mulVec (x y : ZMod m → R) :
     x ⬝ᵥ (cyclicLaplacian m R *ᵥ y) = ∑ i, (x i - x (i + 1)) * (y i - y (i + 1)) := by
   have h₁ : ∑ i, x (i + 1) * y (i + 1) = ∑ i, x i * y i :=
@@ -126,9 +132,9 @@ theorem dotProduct_cyclicLaplacian_mulVec (x y : ZMod m → R) :
     Finset.sum_sub_distrib, Finset.sum_add_distrib, h₁, h₂]
   abel
 
-/-- The cyclic Laplacian multiplies an additive character `ψ` of `ℤ/m`, viewed as a vector, by
-`2 - ψ 1 - ψ (-1)`. Over a nontrivial ring `ψ` is nonzero, since `ψ 0 = 1`, so it is an
-eigenvector. -/
+/-- The cyclic Laplacian multiplies an additive character {lean}`ψ` of $`\mathbb{Z}/m`, viewed as a
+vector, by {lean}`2 - ψ 1 - ψ (-1)`. Over a nontrivial ring {lean}`ψ` is nonzero, since
+{lean}`ψ 0 = 1`, so it is an eigenvector. -/
 theorem cyclicLaplacian_mulVec_addChar (ψ : AddChar (ZMod m) R) :
     cyclicLaplacian m R *ᵥ ⇑ψ = (2 - ψ 1 - ψ (-1)) • ⇑ψ := by
   rw [cyclicLaplacian_def, circulant_mulVec_addChar]
@@ -144,8 +150,9 @@ section CommRing
 
 variable {m : ℕ} [NeZero m] {R : Type*} [CommRing R]
 
-/-- The cyclic Laplacian is the matrix of multiplication by `2 - u - u⁻¹` on the group ring
-`R[ℤ/m]`, in its basis of group elements, where `u` is the generator `1` of `ℤ/m`. -/
+/-- The cyclic Laplacian is the matrix of multiplication by $`2 - u - u^{-1}` on the group ring
+$`R[\mathbb{Z}/m]`, in its basis of group elements, where $`u` is the generator $`1` of
+$`\mathbb{Z}/m`. -/
 theorem leftMulMatrix_basis_eq_cyclicLaplacian :
     Algebra.leftMulMatrix (AddMonoidAlgebra.basis (ZMod m) R)
         (2 - AddMonoidAlgebra.single 1 1 - AddMonoidAlgebra.single (-1) 1) =

@@ -12,68 +12,77 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces and determinant pencils under rectangular congruence
 
-For a rectangular matrix `M`, congruence `A ↦ M * A * Mᵀ` can be moved across a trace pairing
-or a determinant pencil `det (1 + c • (B * _))` by congruating the test matrix `B` with the
-transpose instead. These identities transport Wishart trace transforms along congruence. The file
-also records the scalar regrouping that produces a congruence in the first place: expanding the
-two weights of a doubly indexed family along the rows of `M` replaces the weight matrix by its
-congruate. The basis substitution `r ↦ r + a + b` has determinant one when `r` differs
-from `a` and `b`; its action on a bilinear form is computed entrywise below. Congruence by a
-product, twisted entrywise by a ring endomorphism `σ` as for sesquilinear forms, is congruence by
-one factor after the other.
+For a rectangular matrix $`M`, congruence $`A \mapsto M \cdot A \cdot M^T` can be moved across a
+trace pairing or a determinant pencil $`\det(1 + c \cdot (B \cdot \_))` by congruating the test
+matrix $`B` with the transpose instead. These identities transport Wishart trace transforms along
+congruence. The file also records the scalar regrouping that produces a congruence in the first
+place: expanding the two weights of a doubly indexed family along the rows of $`M` replaces the
+weight matrix by its congruate. The basis substitution $`r \mapsto r + a + b` has determinant one
+when $`r` differs from $`a` and $`b`; its action on a bilinear form is computed entrywise below.
+Congruence by a product, twisted entrywise by a ring endomorphism $`\sigma` as for sesquilinear
+forms, is congruence by one factor after the other.
 
 ## Main results
 
-* `Matrix.trace_mul_congruence` — `trace (B * (M * A * Mᵀ)) = trace ((Mᵀ * B * M) * A)`.
-* `Matrix.sum_sum_smul_congruence` — expanding the weights of `∑ x y, A x y • T x y` along the
-  rows of `M` congruates `A`.
-* `Matrix.det_one_add_smul_transpose_mul_mul`,
-  `Matrix.det_one_sub_smul_transpose_mul_mul` — the corresponding determinant pencil identities,
-  instances of the Weinstein--Aronszajn identity `Matrix.det_one_add_mul_comm`.
-* `Matrix.submatrix_one_mul_mul_submatrix_one` — congruence by a selection matrix is the
+* {forward}`Matrix.trace_mul_congruence` —
+  $`\operatorname{trace}(B \cdot (M \cdot A \cdot M^T)) = \operatorname{trace}((M^T \cdot B \cdot M) \cdot A)`.
+* {forward}`Matrix.sum_sum_smul_congruence` — expanding the weights of
+  $`\sum_{x, y} A(x, y) \cdot T(x, y)` along the rows of $`M` congruates $`A`.
+* {forward}`Matrix.det_one_add_smul_transpose_mul_mul`,
+  {forward}`Matrix.det_one_sub_smul_transpose_mul_mul` — the corresponding determinant pencil
+  identities, instances of the Weinstein--Aronszajn identity {name}`Matrix.det_one_add_mul_comm`.
+* {forward}`Matrix.submatrix_one_mul_mul_submatrix_one` — congruence by a selection matrix is the
   corresponding submatrix.
-* `Matrix.det_one_add_vecMulVec_single_add_single` and
-  `Matrix.one_add_vecMulVec_single_add_single_mul_mul_transpose_apply` — the determinant and
-  entries of congruence under the basis substitution `r ↦ r + a + b`.
-* `Matrix.transpose_map_mul_mul_mul` — `((M N) ^ σ)ᵀ Q (M N) = (N ^ σ)ᵀ ((M ^ σ)ᵀ Q M) N`.
-* `Matrix.det_transpose_map_mul_mul_mul` — for a ring endomorphism `σ` of a commutative ring, the
-  change of basis `det (((k C) ^ σ)ᵀ J (k C)) = σ (det C) * det ((k ^ σ)ᵀ J k) * det C`.
-* `Matrix.det_star_mul_map_mul`: for a square matrix `g` over a commutative star ring and a ring
-  homomorphism `f`, the congruence determinant `det (g* f(J) g) = det g · conj(det g) · f(det J)`.
-* `Matrix.det_conjTranspose_fromCols_mul_mul_add_fromBlocks`: over a commutative star ring, a
-  change of basis `k ↦ k C` in a Gram matrix `(k | p)ᴴ J (k | p)` with an added block multiplies
-  its determinant by `star (det C) · det C`.
-* `Matrix.transpose_map_transpose_map_mul_mul` — for an involutive non-unital ring endomorphism `σ`
-  of a commutative non-unital semiring, the twisted transpose of `(X ^ σ)ᵀ J Y` is
-  `(Y ^ σ)ᵀ (J ^ σ)ᵀ X`.
-* `Matrix.mul_mul_transpose_apply` — entrywise expansion of `(P * M * Qᵀ) i j` as a double sum.
-* `Matrix.mul_mul_mul_transpose_sub_mul_smul` and
-  `Matrix.mul_mul_transpose_sub_smul_of_mul_eq_one`: the similitude defect
-  `f(X, r) = X D Xᵀ - r D` of a product and of a left inverse, the identities behind closure of
+* {forward}`Matrix.det_one_add_vecMulVec_single_add_single` and
+  {forward}`Matrix.one_add_vecMulVec_single_add_single_mul_mul_transpose_apply` — the determinant
+  and entries of congruence under the basis substitution $`r \mapsto r + a + b`.
+* {forward}`Matrix.transpose_map_mul_mul_mul` —
+  $`((M N)^{\sigma})^T Q (M N) = (N^{\sigma})^T ((M^{\sigma})^T Q M) N`.
+* {forward}`Matrix.det_transpose_map_mul_mul_mul` — for a ring endomorphism $`\sigma` of a
+  commutative ring, the change of basis
+  $`\det(((k C)^{\sigma})^T J (k C)) = \sigma(\det C) \cdot \det((k^{\sigma})^T J k) \cdot \det C`.
+* {forward}`Matrix.det_star_mul_map_mul`: for a square matrix $`g` over a commutative star ring and
+  a ring homomorphism $`f`, the congruence determinant
+  $`\det(g^* f(J) g) = \det g \cdot \operatorname{conj}(\det g) \cdot f(\det J)`.
+* {forward}`Matrix.det_conjTranspose_fromCols_mul_mul_add_fromBlocks`: over a commutative star ring,
+  a change of basis $`k \mapsto k C` in a Gram matrix $`(k \mid p)^H J (k \mid p)` with an added
+  block multiplies its determinant by $`\operatorname{star}(\det C) \cdot \det C`.
+* {forward}`Matrix.transpose_map_transpose_map_mul_mul` — for an involutive non-unital ring
+  endomorphism $`\sigma` of a commutative non-unital semiring, the twisted transpose of
+  $`(X^{\sigma})^T J Y` is $`(Y^{\sigma})^T (J^{\sigma})^T X`.
+* {forward}`Matrix.mul_mul_transpose_apply` — entrywise expansion of $`(P \cdot M \cdot Q^T)(i, j)`
+  as a double sum.
+* {forward}`Matrix.mul_mul_mul_transpose_sub_mul_smul` and
+  {forward}`Matrix.mul_mul_transpose_sub_smul_of_mul_eq_one`: the similitude defect
+  $`f(X, r) = X D X^T - r D` of a product and of a left inverse, the identities behind closure of
   similitude groups under multiplication and inversion.
-* `Matrix.transpose_mul_mul_eq_smul_of_mul_mul_transpose_eq_smul`: for a form with `J * J = -1`,
-  a similitude `M J Mᵀ = r J` with unit multiplier satisfies `Mᵀ J M = r J`.
-* `TauCeti.transpose_smul_transpose_inv_mul_inv_mul_eq_smul`: the contragredient twisted by `θ`
-  scales the inverse Gram matrix by `μ⁻¹ θ²`.
-* `Matrix.smul_transpose_map_mul_mul_mul_eq` and
-  `Matrix.smul_transpose_map_mul_mul_eq_of_mul_eq_one`: twisted similitudes
-  `a • (g ^ σ)ᵀ Q g = e • Q'` between Gram matrices, possibly on different index types, compose,
-  and a right inverse of one is one in the opposite direction; for `Q = Q'` they are closed under
-  products and right inverses.
-* `Matrix.transpose_mul_scalar_mul_mul_scalar`: `(M a)ᵀ A (M a) = a² Mᵀ A M` for a scalar `a`.
-* `Matrix.transpose_mul_fromBlocks_zero_mul`: the congruate of `fromBlocks A 0 0 0` by `g`
-  in terms of the first block row of `g`.
-* `Matrix.map_map_algebraMap`, `Matrix.map_transpose_mul_mul_sub_smul` and
-  `Matrix.map_transpose_mul_mul_sub`: a matrix over `R` read in an `R`-algebra, and the defect
-  `gᵀ M g - c M`, under an algebra morphism.
+* {forward}`Matrix.transpose_mul_mul_eq_smul_of_mul_mul_transpose_eq_smul`: for a form with
+  $`J \cdot J = -1`, a similitude $`M J M^T = r J` with unit multiplier satisfies $`M^T J M = r J`.
+* {forward}`TauCeti.transpose_smul_transpose_inv_mul_inv_mul_eq_smul`: the contragredient twisted by
+  $`\theta` scales the inverse Gram matrix by $`\mu^{-1} \theta^2`.
+* {forward}`Matrix.smul_transpose_map_mul_mul_mul_eq` and
+  {forward}`Matrix.smul_transpose_map_mul_mul_eq_of_mul_eq_one`: twisted similitudes
+  $`a \cdot (g^{\sigma})^T Q g = e \cdot Q'` between Gram matrices, possibly on different index
+  types, compose, and a right inverse of one is one in the opposite direction; for $`Q = Q'` they
+  are closed under products and right inverses.
+* {forward}`Matrix.transpose_mul_scalar_mul_mul_scalar`: $`(M a)^T A (M a) = a^2 M^T A M` for a
+  scalar $`a`.
+* {forward}`Matrix.transpose_mul_fromBlocks_zero_mul`: the congruate of
+  $`\operatorname{fromBlocks}(A, 0, 0, 0)` by $`g` in terms of the first block row of $`g`.
+* {forward}`Matrix.map_map_algebraMap`, {forward}`Matrix.map_transpose_mul_mul_sub_smul` and
+  {forward}`Matrix.map_transpose_mul_mul_sub`: a matrix over $`R` read in an $`R`-algebra, and the
+  defect $`g^T M g - c M`, under an algebra morphism.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapters 2–3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapters 2–3.
 -/
 
 public section
@@ -81,7 +90,7 @@ public section
 namespace Matrix
 
 /-- Moving a rectangular congruence across a trace pairing transposes the congruence matrix.
-No symmetry hypotheses on `A` or `B` are needed. -/
+No symmetry hypotheses on {lean}`A` or {lean}`B` are needed. -/
 theorem trace_mul_congruence {m n R : Type*} [Fintype m] [Fintype n]
     [NonUnitalCommSemiring R]
     (B : Matrix m m R) (M : Matrix m n R) (A : Matrix n n R) :
@@ -102,8 +111,8 @@ theorem det_one_add_smul_transpose_mul_mul {m n R : Type*} [Fintype m] [Fintype 
     _ = det (1 + c • (B * (M * A * Mᵀ))) := by
       simp only [Matrix.smul_mul, Matrix.mul_assoc]
 
-/-- The subtractive form of `Matrix.det_one_add_smul_transpose_mul_mul`. This is the form of the
-determinant pencil occurring in Wishart moment-generating functions. -/
+/-- The subtractive form of {name}`Matrix.det_one_add_smul_transpose_mul_mul`. This is the form of
+the determinant pencil occurring in Wishart moment-generating functions. -/
 theorem det_one_sub_smul_transpose_mul_mul {m n R : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] [CommRing R] (c : R) (B : Matrix m m R)
     (M : Matrix m n R) (A : Matrix n n R) :
@@ -111,10 +120,10 @@ theorem det_one_sub_smul_transpose_mul_mul {m n R : Type*} [Fintype m] [Fintype 
   simpa only [sub_eq_add_neg, neg_smul] using
     det_one_add_smul_transpose_mul_mul (-c) B M A
 
-/-- **Congruence by a selection matrix reads off a submatrix.** The matrix
-`(1 : Matrix n n R).submatrix f id` keeps the rows named by `f` and its transpose
-`(1 : Matrix n n R).submatrix id f` keeps the columns, so congruating with it keeps exactly the
-rows and columns named by `f`. -/
+/-- *Congruence by a selection matrix reads off a submatrix.* The matrix
+{lean}`(1 : Matrix n n R).submatrix f id` keeps the rows named by {lean}`f` and its transpose
+{lean}`(1 : Matrix n n R).submatrix id f` keeps the columns, so congruating with it keeps exactly
+the rows and columns named by {lean}`f`. -/
 @[simp]
 theorem submatrix_one_mul_mul_submatrix_one {m n R : Type*} [Fintype n] [DecidableEq n]
     [NonAssocSemiring R] (f : m → n) (A : Matrix n n R) :
@@ -122,11 +131,11 @@ theorem submatrix_one_mul_mul_submatrix_one {m n R : Type*} [Fintype n] [Decidab
       A.submatrix f f := by
   rw [submatrix_mul_mul_submatrix, Matrix.one_mul, Matrix.mul_one]
 
-/-- **Congruence from a double expansion of the weights.** Pushing a matrix `M` through both
-indices of a doubly indexed family `T` in a module turns the weight matrix `A` into the congruate
-`M * A * Mᵀ`. The family is arbitrary, so the regrouping serves both a bivector in a tensor square
-and two slots of a larger tensor power, where those two slots cannot be split off as a tensor
-square. -/
+/-- *Congruence from a double expansion of the weights.* Pushing a matrix {lean}`M` through both
+indices of a doubly indexed family {lean}`T` in a module turns the weight matrix {lean}`A` into the
+congruate $`M \cdot A \cdot M^T`. The family is arbitrary, so the regrouping serves both a bivector
+in a tensor square and two slots of a larger tensor power, where those two slots cannot be split off
+as a tensor square. -/
 theorem sum_sum_smul_congruence {m n R P : Type*} [Fintype m] [Fintype n] [CommSemiring R]
     [AddCommMonoid P] [Module R P] (M : Matrix m n R) (A : Matrix n n R) (T : m → m → P) :
     ∑ x : n, ∑ y : n, A x y • ∑ a : m, ∑ b : m, (M a x * M b y) • T a b =
@@ -142,15 +151,17 @@ theorem sum_sum_smul_congruence {m n R P : Type*} [Fintype m] [Fintype n] [CommS
         simp only [Matrix.mul_apply, transpose_apply, Finset.mul_sum, Finset.sum_smul]
 
 /-- Twisted congruence by a product is congruence by one factor after the other:
-`((M N) ^ σ)ᵀ Q (M N) = (N ^ σ)ᵀ ((M ^ σ)ᵀ Q M) N`, where `^ σ` applies `σ` to every entry. -/
+$`((M N)^{\sigma})^T Q (M N) = (N^{\sigma})^T ((M^{\sigma})^T Q M) N`, where $`(\cdot)^{\sigma}`
+applies {lean}`σ` to every entry. -/
 theorem transpose_map_mul_mul_mul {l m n R : Type*} [Fintype l] [Fintype m] [CommSemiring R]
     (σ : R →+* R) (Q : Matrix l l R) (M : Matrix l m R) (N : Matrix m n R) :
     ((M * N).map σ)ᵀ * Q * (M * N) = (N.map σ)ᵀ * ((M.map σ)ᵀ * Q * M) * N := by
   rw [Matrix.map_mul, transpose_mul]
   simp only [Matrix.mul_assoc]
 
-/-- **Change of basis in a twisted Gram determinant.** For a ring endomorphism `σ` of a commutative
-ring and a square matrix `C`, `det (((k C) ^ σ)ᵀ J (k C)) = σ (det C) * det ((k ^ σ)ᵀ J k) * det C`.
+/-- *Change of basis in a twisted Gram determinant.* For a ring endomorphism {lean}`σ` of a
+commutative ring and a square matrix {lean}`C`,
+$`\det(((k C)^{\sigma})^T J (k C)) = \sigma(\det C) \cdot \det((k^{\sigma})^T J k) \cdot \det C`.
 -/
 theorem det_transpose_map_mul_mul_mul {m n R S : Type*} [Fintype m] [Fintype n] [DecidableEq n]
     [CommRing R] [FunLike S R R] [RingHomClass S R R] (σ : S) (J : Matrix m m R)
@@ -159,8 +170,9 @@ theorem det_transpose_map_mul_mul_mul {m n R S : Type*} [Fintype m] [Fintype n] 
   rw [← RingHom.coe_coe σ, transpose_map_mul_mul_mul, det_mul, det_mul, det_transpose,
     RingHom.map_det, RingHom.mapMatrix_apply]
 
-/-- The congruence `g* f(J) g` of the image of a matrix `J` under a ring homomorphism `f` by a
-square matrix `g` has determinant `det g · conj(det g) · f(det J)`. -/
+/-- The congruence $`g^* f(J) g` of the image of a matrix {lean}`J` under a ring homomorphism
+{lean}`f` by a square matrix {lean}`g` has determinant
+$`\det g \cdot \operatorname{conj}(\det g) \cdot f(\det J)`. -/
 theorem det_star_mul_map_mul {n R S : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     [StarRing R] [CommRing S] (f : S →+* R) (g : Matrix n n R) (J : Matrix n n S) :
     (star g * J.map f * g).det = g.det * star g.det * f J.det := by
@@ -168,9 +180,11 @@ theorem det_star_mul_map_mul {n R S : Type*} [Fintype n] [DecidableEq n] [CommRi
     ← RingHom.map_det]
   ring
 
-/-- **Change of basis in a Gram matrix with an added block.** For `F = k C` with `C` square, the
-Gram matrix `(F | p)ᴴ J (F | p)` with `d` added on the block of `p` has determinant
-`star (det C) · det C` times that of `(k | p)ᴴ J (k | p)` with `d` added. -/
+/-- *Change of basis in a Gram matrix with an added block.* For $`F = k C` with {lean}`C` square,
+the Gram matrix $`(F \mid p)^H J (F \mid p)` with {lean}`d` added on the block of {lean}`p` has
+determinant $`\operatorname{star}(\det C) \cdot \det C` times that of $`(k \mid p)^H J (k \mid p)`
+with {lean}`d` added.
+-/
 theorem det_conjTranspose_fromCols_mul_mul_add_fromBlocks {ν α ρ R : Type*} [Fintype ν]
     [Fintype α] [DecidableEq α] [Fintype ρ] [DecidableEq ρ] [CommRing R] [StarRing R]
     (k : Matrix ν α R) (C : Matrix α α R) (p : Matrix ν ρ R) (J : Matrix ν ν R)
@@ -191,16 +205,16 @@ theorem det_conjTranspose_fromCols_mul_mul_add_fromBlocks {ν α ρ R : Type*} [
   rw [hN, det_mul, det_mul, det_conjTranspose, det_fromBlocks_zero₂₁, det_one, mul_one,
     mul_right_comm]
 
-/-- For an involutive non-unital ring endomorphism `σ` of a commutative non-unital semiring, the
-`σ`-twisted transpose of `(X ^ σ)ᵀ J Y` is `(Y ^ σ)ᵀ (J ^ σ)ᵀ X`; so `(X ^ σ)ᵀ J X` is
-`σ`-hermitian when `J` is. -/
+/-- For an involutive non-unital ring endomorphism {lean}`σ` of a commutative non-unital semiring,
+the {lean}`σ`-twisted transpose of $`(X^{\sigma})^T J Y` is $`(Y^{\sigma})^T (J^{\sigma})^T X`; so
+$`(X^{\sigma})^T J X` is {lean}`σ`-hermitian when {lean}`J` is. -/
 theorem transpose_map_transpose_map_mul_mul {l m n p R S : Type*} [Fintype l] [Fintype n]
     [NonUnitalCommSemiring R] [FunLike S R R] [NonUnitalRingHomClass S R R] {σ : S}
     (hσ : Function.Involutive σ) (J : Matrix l n R) (X : Matrix l m R) (Y : Matrix n p R) :
     ((((X.map σ)ᵀ * J * Y).map σ)ᵀ) = (Y.map σ)ᵀ * (J.map σ)ᵀ * X := by
   rw [transpose_map_mul, transpose_map_mul, transpose_map_transpose_map hσ, Matrix.mul_assoc]
 
-/-- Entrywise expansion of a bilinear congruence `(P * M * Qᵀ) i j` as a double sum over the
+/-- Entrywise expansion of a bilinear congruence {lean}`(P * M * Qᵀ) i j` as a double sum over the
 inner indices. -/
 theorem mul_mul_transpose_apply {l m n p R : Type*} [Fintype m] [Fintype n]
     [NonUnitalNonAssocSemiring R] (P : Matrix l m R) (M : Matrix m n R) (Q : Matrix p n R)
@@ -209,7 +223,8 @@ theorem mul_mul_transpose_apply {l m n p R : Type*} [Fintype m] [Fintype n]
   simp only [Matrix.mul_apply, transpose_apply, Finset.sum_mul]
   exact Finset.sum_comm
 
-/-- Congruence by a left inverse undoes congruence: if `W X = 1`, then `W (X D Xᵀ) Wᵀ = D`. -/
+/-- Congruence by a left inverse undoes congruence: if {lean}`W * X = 1`, then
+{lean}`W * (X * D * Xᵀ) * Wᵀ = D`. -/
 theorem mul_mul_mul_transpose_mul_transpose_of_mul_eq_one {n R : Type*} [Fintype n]
     [DecidableEq n] [CommSemiring R] {W X : Matrix n n R} (hW : W * X = 1) (D : Matrix n n R) :
     W * (X * D * Xᵀ) * Wᵀ = D := by
@@ -220,8 +235,8 @@ section Similitude
 
 variable {n R : Type*} [Fintype n] [CommRing R]
 
-/-- **The similitude defect of a product**: for `f(X, r) = X D Xᵀ - r D`,
-`f(Y Z, r₁ r₂) = Y f(Z, r₂) Yᵀ + r₂ f(Y, r₁)`. -/
+/-- *The similitude defect of a product*: for $`f(X, r) = X D X^T - r D`,
+$`f(Y Z, r_1 r_2) = Y f(Z, r_2) Y^T + r_2 f(Y, r_1)`. -/
 theorem mul_mul_mul_transpose_sub_mul_smul (Y Z D : Matrix n n R) (r₁ r₂ : R) :
     Y * Z * D * (Y * Z)ᵀ - (r₁ * r₂) • D =
       Y * (Z * D * Zᵀ - r₂ • D) * Yᵀ + r₂ • (Y * D * Yᵀ - r₁ • D) := by
@@ -230,16 +245,16 @@ theorem mul_mul_mul_transpose_sub_mul_smul (Y Z D : Matrix n n R) (r₁ r₂ : R
   simp only [Matrix.mul_assoc]
   abel
 
-/-- **The similitude defect of a left inverse**: for `f(X, r) = X D Xᵀ - r D`, if `W X = 1` and
-`s r = 1`, then `f(W, s) = -(s W f(X, r) Wᵀ)`. -/
+/-- *The similitude defect of a left inverse*: for $`f(X, r) = X D X^T - r D`, if {lean}`W * X = 1`
+and {lean}`s * r = 1`, then $`f(W, s) = -(s W f(X, r) W^T)`. -/
 theorem mul_mul_transpose_sub_smul_of_mul_eq_one [DecidableEq n] {W X : Matrix n n R} {r s : R}
     (hW : W * X = 1) (hs : s * r = 1) (D : Matrix n n R) :
     W * D * Wᵀ - s • D = -(s • (W * (X * D * Xᵀ - r • D) * Wᵀ)) := by
   rw [Matrix.mul_sub, Matrix.sub_mul, mul_mul_mul_transpose_mul_transpose_of_mul_eq_one hW,
     Matrix.mul_smul, Matrix.smul_mul, smul_sub, smul_smul, hs, one_smul, neg_sub]
 
-/-- **Row and column similitudes agree for a form squaring to `-1`**: if `J * J = -1` and
-`M J Mᵀ = r J` with `r` a unit, then `Mᵀ J M = r J`. -/
+/-- *Row and column similitudes agree for a form squaring to $`-1`*: if $`J \cdot J = -1` and
+$`M J M^T = r J` with {lean}`r` a unit, then $`M^T J M = r J`. -/
 theorem transpose_mul_mul_eq_smul_of_mul_mul_transpose_eq_smul [DecidableEq n]
     {J M : Matrix n n R} (hJ : J * J = -1) (r : Rˣ) (h : M * J * Mᵀ = (r : R) • J) :
     Mᵀ * J * M = (r : R) • J := by
@@ -258,8 +273,9 @@ theorem transpose_mul_mul_eq_smul_of_mul_mul_transpose_eq_smul [DecidableEq n]
     _ = (r : R) • J := by
         rw [hJM, Matrix.mul_smul, Matrix.mul_one, neg_smul, neg_neg]
 
-/-- If a similitude `r` has multiplier `μ` for the Gram matrix `J`, its contragredient twisted
-by `θ` scales `J⁻¹` by `μ⁻¹ θ²`. The identity uses the totalized inverse for singular matrices. -/
+/-- If a similitude {lean}`r` has multiplier {lean}`μ` for the Gram matrix {lean}`J`, its
+contragredient twisted by {lean}`θ` scales $`J^{-1}` by $`\mu^{-1} \theta^2`. The identity uses the
+totalized inverse for singular matrices. -/
 theorem _root_.TauCeti.transpose_smul_transpose_inv_mul_inv_mul_eq_smul {n R : Type*}
     [Fintype n] [DecidableEq n] [CommRing R] {r J : Matrix n n R} {μ : Rˣ} (θ : R)
     (h : rᵀ * J * r = (μ : R) • J) :
@@ -279,9 +295,11 @@ section Twisted
 
 variable {S : Type*} [CommSemiring S] (σ : S →+* S) {l m p : Type*} [Fintype l] [Fintype m]
 
-/-- **Twisted similitudes compose**: for forms `Q`, `Q'`, `Q''` on `l`, `m`, `p`, if
-`a • σ(g)ᵀ Q g = e • Q'` and `b • σ(h)ᵀ Q' h = f • Q''`, then
-`(a b) • σ(g h)ᵀ Q (g h) = (e f) • Q''`, where `σ(g)` applies `σ` to every entry. -/
+/-- *Twisted similitudes compose*: for forms {lean}`Q`, {lean}`Q'`, {lean}`Q''` on {lean}`l`,
+{lean}`m`, {lean}`p`, if $`a \cdot \sigma(g)^T Q g = e \cdot Q'` and
+$`b \cdot \sigma(h)^T Q' h = f \cdot Q''`, then
+$`(a b) \cdot \sigma(g h)^T Q (g h) = (e f) \cdot Q''`, where $`\sigma(g)` applies {lean}`σ` to
+every entry. -/
 theorem smul_transpose_map_mul_mul_mul_eq {Q : Matrix l l S} {Q' : Matrix m m S}
     {Q'' : Matrix p p S} {a b e f : S} {g : Matrix l m S} {h : Matrix m p S}
     (hg : a • ((g.map σ)ᵀ * Q * g) = e • Q') (hh : b • ((h.map σ)ᵀ * Q' * h) = f • Q'') :
@@ -292,8 +310,9 @@ theorem smul_transpose_map_mul_mul_mul_eq {Q : Matrix l l S} {Q' : Matrix m m S}
     _ = (e * f) • Q'' := by
         rw [hg, Matrix.mul_smul, Matrix.smul_mul, smul_comm, hh, smul_smul]
 
-/-- **A right inverse of a twisted similitude is a similitude**: for forms `Q` on `l` and `Q'` on
-`m`, if `g g' = 1` and `a • σ(g)ᵀ Q g = e • Q'`, then `e • σ(g')ᵀ Q' g' = a • Q`. -/
+/-- *A right inverse of a twisted similitude is a similitude*: for forms {lean}`Q` on {lean}`l` and
+{lean}`Q'` on {lean}`m`, if {lean}`g * g' = 1` and $`a \cdot \sigma(g)^T Q g = e \cdot Q'`, then
+$`e \cdot \sigma(g')^T Q' g' = a \cdot Q`. -/
 theorem smul_transpose_map_mul_mul_eq_of_mul_eq_one [DecidableEq l] {Q : Matrix l l S}
     {Q' : Matrix m m S} {a e : S} {g : Matrix l m S} {g' : Matrix m l S} (hgg' : g * g' = 1)
     (hg : a • ((g.map σ)ᵀ * Q * g) = e • Q') :
@@ -312,13 +331,15 @@ section ScalarAndBlocks
 
 variable {n R : Type*} [Fintype n] [CommSemiring R]
 
-/-- Rescaling a matrix `M` by a scalar `a` rescales the congruate `Mᵀ A M` by `a²`. -/
+/-- Rescaling a matrix {lean}`M` by a scalar {lean}`a` rescales the congruate $`M^T A M` by $`a^2`.
+-/
 theorem transpose_mul_scalar_mul_mul_scalar [DecidableEq n] (A M : Matrix n n R) (a : R) :
     (M * scalar n a)ᵀ * A * (M * scalar n a) = (a * a) • (Mᵀ * A * M) := by
   simp only [scalar_apply, ← smul_one_eq_diagonal, Matrix.mul_smul, Matrix.mul_one, transpose_smul,
     Matrix.smul_mul, smul_smul]
 
-/-- The congruate of `fromBlocks A 0 0 0` by `g` only involves the first block row of `g`. -/
+/-- The congruate of {lean}`fromBlocks A 0 0 0` by {lean}`g` only involves the first block row of
+{lean}`g`. -/
 theorem transpose_mul_fromBlocks_zero_mul {ι κ : Type*} [Fintype ι] [Fintype κ]
     (A : Matrix ι ι R) (g : Matrix (ι ⊕ κ) (ι ⊕ κ) R) :
     gᵀ * fromBlocks A 0 0 (0 : Matrix κ κ R) * g =
@@ -334,8 +355,8 @@ section AlgebraMap
 
 variable {R A B : Type*} [CommSemiring R]
 
-/-- Reading a matrix over `R` in an `R`-algebra `A` and then mapping it by an algebra morphism
-`phi : A → B` reads it in `B`. -/
+/-- Reading a matrix over {lean}`R` in an {lean}`R`-algebra {lean}`A` and then mapping it by an
+algebra morphism {lean}`phi : A → B` reads it in {lean}`B`. -/
 theorem map_map_algebraMap {m n : Type*} [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
     (phi : A →ₐ[R] B) (M : Matrix m n R) :
     (M.map (algebraMap R A)).map phi = M.map (algebraMap R B) := by
@@ -344,8 +365,9 @@ theorem map_map_algebraMap {m n : Type*} [Semiring A] [Algebra R A] [Semiring B]
 
 variable {n : Type*} [Fintype n] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
 
-/-- **The similitude defect `gᵀ M g - c M` under an algebra morphism**: for a matrix `M` over `R`
-read in `A` and in `B`, mapping by `phi : A → B` applies `phi` to `g` and to `c`. -/
+/-- *The similitude defect $`g^T M g - c M` under an algebra morphism*: for a matrix {lean}`M` over
+{lean}`R` read in {lean}`A` and in {lean}`B`, mapping by {lean}`phi : A → B` applies {lean}`phi` to
+{lean}`g` and to {lean}`c`. -/
 theorem map_transpose_mul_mul_sub_smul (phi : A →ₐ[R] B) (M : Matrix n n R)
     (g : Matrix n n A) (c : A) :
     (gᵀ * M.map (algebraMap R A) * g - c • M.map (algebraMap R A)).map phi =
@@ -353,8 +375,8 @@ theorem map_transpose_mul_mul_sub_smul (phi : A →ₐ[R] B) (M : Matrix n n R)
   rw [Matrix.map_sub _ (map_sub phi), Matrix.map_mul, Matrix.map_mul,
     Matrix.map_smul' _ _ _ (map_mul phi), map_map_algebraMap, Matrix.transpose_map]
 
-/-- The isometry defect `gᵀ M g - M` under an algebra morphism: the case `c = 1` of
-`Matrix.map_transpose_mul_mul_sub_smul`. -/
+/-- The isometry defect $`g^T M g - M` under an algebra morphism: the case $`c = 1` of
+{name}`Matrix.map_transpose_mul_mul_sub_smul`. -/
 theorem map_transpose_mul_mul_sub (phi : A →ₐ[R] B) (M : Matrix n n R) (g : Matrix n n A) :
     (gᵀ * M.map (algebraMap R A) * g - M.map (algebraMap R A)).map phi =
       (g.map phi)ᵀ * M.map (algebraMap R B) * g.map phi - M.map (algebraMap R B) := by
@@ -366,14 +388,14 @@ section BasisSubstitution
 
 variable {R κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- Replacing the basis vector `r` by `r + a + b` is unimodular. -/
+/-- Replacing the basis vector {lean}`r` by $`r + a + b` is unimodular. -/
 theorem det_one_add_vecMulVec_single_add_single [CommRing R] {r a b : κ} (ha : r ≠ a)
     (hb : r ≠ b) :
     (1 + vecMulVec (Pi.single r (1 : R)) (Pi.single a 1 + Pi.single b 1)).det = 1 := by
   rw [vecMulVec_eq Unit, det_one_add_replicateCol_mul_replicateRow, dotProduct_single]
   simp [Ne.symm ha, Ne.symm hb]
 
-/-- The entries of a bilinear form after replacing the basis vector `r` by `r + a + b`. -/
+/-- The entries of a bilinear form after replacing the basis vector {lean}`r` by $`r + a + b`. -/
 theorem one_add_vecMulVec_single_add_single_mul_mul_transpose_apply [NonAssocSemiring R]
     (M : Matrix κ κ R) (r a b x y : κ) :
     ((1 + vecMulVec (Pi.single r 1) (Pi.single a 1 + Pi.single b 1)) * M *

@@ -8,42 +8,49 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading terms of determinants modulo a power of an ideal
 
-Let `I` be an ideal of a commutative ring `R` and `m` a finite type with `r` elements.
+Let $`I` be an ideal of a commutative ring $`R` and $`m` a finite type with $`r` elements.
 
-If every entry of `M` lies in `I` and every entry of `N` lies in `I * J`, then
-`det (M + N) ≡ det M` modulo `I ^ r * J`: in the Leibniz expansion of `det (M + N)`, every term
-other than those of `det M` takes at least one factor from `N` and its other factors from `M`.
-For `J = I` this says that perturbing a matrix with entries in `I` by a matrix with entries in
-`I ^ 2` does not change its determinant modulo `I ^ (r + 1)`.
+If every entry of $`M` lies in $`I` and every entry of $`N` lies in $`I \cdot J`, then
+$`\det (M + N) \equiv \det M` modulo $`I^r \cdot J`: in the Leibniz expansion of $`\det (M + N)`,
+every term other than those of $`\det M` takes at least one factor from $`N` and its other factors
+from $`M`. For $`J = I` this says that perturbing a matrix with entries in $`I` by a matrix with
+entries in $`I^2` does not change its determinant modulo $`I^{r + 1}`.
 
-If `z * e i = 0` for every `i`, the determinant of `z • a + diagonal e * b`, whose `(i, j)` entry
-is `z * a i j + e i * b i j`, is exactly `z ^ r * det a + (∏ i, e i) * det b` when `m` is
-nonempty: every term of the expansion which mixes a factor `z` with a factor `e i` vanishes. For an
-empty `m` the determinant is `1`, while the right-hand side is `2`.
+If $`z \cdot e(i) = 0` for every $`i`, the determinant of
+$`z \cdot a + \operatorname{diagonal}(e) \cdot b`, whose $`(i, j)` entry is
+$`z \cdot a(i, j) + e(i) \cdot b(i, j)`, is exactly
+$`z^r \cdot \det a + \left(\prod_i e(i)\right) \cdot \det b` when $`m` is nonempty: every term of
+the expansion which mixes a factor $`z` with a factor $`e(i)` vanishes. For an empty $`m` the
+determinant is $`1`, while the right-hand side is $`2`.
 
-Together, for `z` and the `e i` in `I` and `N` with entries in `I ^ 2`,
-`det (z • a + diagonal e * b + N) ≡ z ^ r * det a + (∏ i, e i) * det b` modulo `I ^ (r + 1)`.
-This is the determinant computation in the proof of the Gross–Stark conjecture by Dasgupta, Kakde
-and Ventullo: there `R` is an Artin algebra with maximal ideal `I`, `z` is the weight coordinate
-(`π`, or `π - y`), the `e i` are the infinitesimal Hecke operators `ε_i` with `z ε_i = 0`, `a` and
-`b` are the matrices of logarithms and valuations of `p`-units, and `N` collects the errors.
+Together, for $`z` and the $`e(i)` in $`I` and $`N` with entries in $`I^2`,
+$`\det(z \cdot a + \operatorname{diagonal}(e) \cdot b + N) \equiv z^r \cdot \det a + \left(\prod_i e(i)\right) \cdot \det b`
+modulo $`I^{r + 1}`. This is the determinant computation in the proof of the Gross–Stark conjecture
+by Dasgupta, Kakde and Ventullo: there $`R` is an Artin algebra with maximal ideal $`I`, $`z` is the
+weight coordinate ($`\pi`, or $`\pi - y`), the $`e(i)` are the infinitesimal Hecke operators
+$`\varepsilon_i` with $`z \varepsilon_i = 0`, $`a` and $`b` are the matrices of logarithms and
+valuations of $`p`-units, and $`N` collects the errors.
 
 ## Main results
 
-* `Matrix.det_add_sub_det_mem_pow_mul`: `det (M + N) - det M ∈ I ^ r * J` when the entries of `M`
-  lie in `I` and those of `N` in `I * J`.
-* `Matrix.det_smul_add_diagonal_mul`: `det (z • a + diagonal e * b) = z ^ r * det a +
-  (∏ i, e i) * det b` when `z * e i = 0` for every `i`.
-* `Matrix.det_smul_add_diagonal_mul_add_sub_mem_pow_succ`: the combination of the two, modulo
-  `I ^ (r + 1)`.
+* {forward}`Matrix.det_add_sub_det_mem_pow_mul`: $`\det (M + N) - \det M \in I^r \cdot J` when the
+  entries of $`M` lie in $`I` and those of $`N` in $`I \cdot J`.
+* {forward}`Matrix.det_smul_add_diagonal_mul`:
+  $`\det(z \cdot a + \operatorname{diagonal}(e) \cdot b) = z^r \cdot \det a + \left(\prod_i e(i)\right) \cdot \det b`
+  when $`z \cdot e(i) = 0` for every $`i`.
+* {forward}`Matrix.det_smul_add_diagonal_mul_add_sub_mem_pow_succ`: the combination of the two,
+  modulo $`I^{r + 1}`.
 
 ## References
 
-* S. Dasgupta, M. Kakde and K. Ventullo, *On the Gross–Stark conjecture*, Annals of Mathematics
+* S. Dasgupta, M. Kakde and K. Ventullo, _On the Gross–Stark conjecture_, Annals of Mathematics
   188 (2018), §5.1, (85)–(87), pp. 866–867.
 -/
 
@@ -55,9 +62,9 @@ open Finset
 
 variable {m R : Type*} [CommRing R] [Fintype m] [DecidableEq m]
 
-/-- **The determinant of a perturbation.** If every entry of `M` lies in `I` and every entry of
-`N` lies in `I * J`, then `det (M + N) - det M ∈ I ^ r * J`, where `r` is the size of the
-matrices. -/
+/-- *The determinant of a perturbation.* If every entry of {lean}`M` lies in {lean}`I` and every
+entry of {lean}`N` lies in $`I \cdot J`, then $`\det (M + N) - \det M \in I^r \cdot J`, where $`r`
+is the size of the matrices. -/
 theorem det_add_sub_det_mem_pow_mul (M N : Matrix m m R) {I J : Ideal R}
     (hM : ∀ i j, M i j ∈ I) (hN : ∀ i j, N i j ∈ I * J) :
     (M + N).det - M.det ∈ I ^ Fintype.card m * J := by
@@ -82,9 +89,10 @@ theorem det_add_sub_det_mem_pow_mul (M N : Matrix m m R) {I J : Ideal R}
   rw [← hcard, pow_add, mul_assoc]
   exact Ideal.mul_mem_mul hx hy
 
-/-- **The determinant of `z • a + diagonal e * b` when `z` kills every `e i`.** Over a nonempty
-index type, if `z * e i = 0` for every `i`, the determinant of the matrix with `(i, j)` entry
-`z * a i j + e i * b i j` is `z ^ r * det a + (∏ i, e i) * det b`. -/
+/-- *The determinant of {lean}`z • a + diagonal e * b` when {lean}`z` kills every $`e(i)`.* Over a
+nonempty index type, if $`z \cdot e(i) = 0` for every $`i`, the determinant of the matrix with
+$`(i, j)` entry $`z \cdot a(i, j) + e(i) \cdot b(i, j)` is
+$`z^r \cdot \det a + \left(\prod_i e(i)\right) \cdot \det b`. -/
 theorem det_smul_add_diagonal_mul [Nonempty m] (a b : Matrix m m R) {z : R} {e : m → R}
     (h : ∀ i, z * e i = 0) :
     (z • a + diagonal e * b).det = z ^ Fintype.card m * a.det + (∏ i, e i) * b.det := by
@@ -99,11 +107,11 @@ theorem det_smul_add_diagonal_mul [Nonempty m] (a b : Matrix m m R) {z : R} {e :
     rw [mul_mul_mul_comm, h, zero_mul]
   rw [hdet, det_smul, det_mul, det_diagonal]
 
-/-- **The leading term of a determinant modulo `I ^ (r + 1)`.** Over a nonempty index type with
-`r` elements, if `z` and every `e i` lie in `I`, `z * e i = 0` for every `i`, and every entry of
-`N` lies in `I ^ 2`, then the determinant of the matrix with `(i, j)` entry
-`z * a i j + e i * b i j + N i j` is congruent to `z ^ r * det a + (∏ i, e i) * det b` modulo
-`I ^ (r + 1)`. -/
+/-- *The leading term of a determinant modulo $`I^{r + 1}`.* Over a nonempty index type with $`r`
+elements, if {lean}`z` and every $`e(i)` lie in {lean}`I`, $`z \cdot e(i) = 0` for every $`i`, and
+every entry of {lean}`N` lies in $`I^2`, then the determinant of the matrix with $`(i, j)` entry
+$`z \cdot a(i, j) + e(i) \cdot b(i, j) + N(i, j)` is congruent to
+$`z^r \cdot \det a + \left(\prod_i e(i)\right) \cdot \det b` modulo $`I^{r + 1}`. -/
 theorem det_smul_add_diagonal_mul_add_sub_mem_pow_succ [Nonempty m] (a b N : Matrix m m R)
     {I : Ideal R} {z : R} {e : m → R} (hz : z ∈ I) (he : ∀ i, e i ∈ I) (hze : ∀ i, z * e i = 0)
     (hN : ∀ i j, N i j ∈ I ^ 2) :

@@ -16,37 +16,42 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RankOne
 import TauCeti.LinearAlgebra.Matrix.Pfaffian.Determinant
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of skew-symmetric matrices and of even symmetric matrices
 
-The determinant of a skew-symmetric matrix `M` (`Mᵀ = -M`) with zero diagonal over a
-commutative ring is a square: by Cayley's identity `det M = Pf(M)²` (`Matrix.pfaffian_sq`). When
-zero is the only element that doubles to zero, as over `ℤ`, the diagonal vanishes automatically.
-In size two the Pfaffian is the single entry `S 0 1`, and congruence multiplies it by the
-determinant: `M S Mᵀ = det M • S`.
+The determinant of a skew-symmetric matrix $`M` ($`M^T = -M`) with zero diagonal over a commutative
+ring is a square: by Cayley's identity $`\det M = \operatorname{Pf}(M)^2`
+({name}`Matrix.pfaffian_sq`). When zero is the only element that doubles to zero, as over
+$`\mathbb{Z}`, the diagonal vanishes automatically. In size two the Pfaffian is the single entry
+$`S(0, 1)`, and congruence multiplies it by the determinant: $`M S M^T = \det M \cdot S`.
 
-A symmetric integer matrix `A` with even diagonal, of size `2k`, splits as `A = S + Sᵀ`. The
-polynomial `q(X) = det (X • Sᵀ + S)` has degree at most `2k` and is its own reflection at `2k`,
-because reflecting the entries transposes the matrix; its coefficients are therefore palindromic.
-Comparing `q(1) = det (S + Sᵀ)` with `q(-1) = det (S - Sᵀ)` through the palindromic coefficients
-shows that `(-1)^k det (S + Sᵀ) ≡ det (S - Sᵀ)` modulo `4`, over any commutative ring. Since
-`S - Sᵀ` is skew-symmetric its determinant is a square, so `(-1)^k det A ≡ 0` or `1` modulo `4`:
-the signed determinant of an even symmetric integer matrix of even size is a discriminant. For
-the Gram matrix `!![2a, b; b, 2c]` of a binary form this is `b² - 4ac ≡ b² (mod 4)`.
+A symmetric integer matrix $`A` with even diagonal, of size $`2k`, splits as $`A = S + S^T`. The
+polynomial $`q(X) = \det (X \cdot S^T + S)` has degree at most $`2k` and is its own reflection at
+$`2k`, because reflecting the entries transposes the matrix; its coefficients are therefore
+palindromic. Comparing $`q(1) = \det (S + S^T)` with $`q(-1) = \det (S - S^T)` through the
+palindromic coefficients shows that $`(-1)^k \det (S + S^T) \equiv \det (S - S^T)` modulo $`4`, over
+any commutative ring. Since $`S - S^T` is skew-symmetric its determinant is a square, so
+$`(-1)^k \det A \equiv 0` or $`1` modulo $`4`: the signed determinant of an even symmetric integer
+matrix of even size is a discriminant. For the Gram matrix
+$`\begin{pmatrix} 2a & b \\ b & 2c \end{pmatrix}` of a binary form this is
+$`b^2 - 4ac \equiv b^2(\operatorname{mod}(4))`.
 
 ## Main results
 
-* `Matrix.isSquare_det_of_transpose_eq_neg_of_diag_eq_zero`: a skew-symmetric matrix with zero
-  diagonal over a commutative ring has square determinant.
-* `Matrix.isSquare_det_of_transpose_eq_neg`: a skew-symmetric matrix has square determinant when
-  zero is the only element that doubles to zero, for instance over `ℤ`.
-* `Matrix.mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero`: for a `2 × 2`
-  skew-symmetric matrix `S` with zero diagonal, `M S Mᵀ = det M • S`.
-* `Matrix.four_dvd_neg_one_pow_mul_det_add_transpose_sub_det_sub_transpose`: in dimension `2k`,
-  `(-1)^k det (S + Sᵀ) ≡ det (S - Sᵀ)` modulo `4`.
-* `Matrix.IsSymm.neg_one_pow_mul_det_modEq_zero_or_one`: for a symmetric integer matrix `A` of
-  size `2k` with even diagonal, `(-1)^k det A ≡ 0` or `1` modulo `4`.
+* {forward}`Matrix.isSquare_det_of_transpose_eq_neg_of_diag_eq_zero`: a skew-symmetric matrix with
+  zero diagonal over a commutative ring has square determinant.
+* {forward}`Matrix.isSquare_det_of_transpose_eq_neg`: a skew-symmetric matrix has square determinant
+  when zero is the only element that doubles to zero, for instance over $`\mathbb{Z}`.
+* {forward}`Matrix.mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero`: for a
+  $`2 \times 2` skew-symmetric matrix $`S` with zero diagonal, $`M S M^T = \det M \cdot S`.
+* {forward}`Matrix.four_dvd_neg_one_pow_mul_det_add_transpose_sub_det_sub_transpose`: in dimension
+  $`2k`, $`(-1)^k \det (S + S^T) \equiv \det (S - S^T)` modulo $`4`.
+* {forward}`Matrix.IsSymm.neg_one_pow_mul_det_modEq_zero_or_one`: for a symmetric integer matrix
+  $`A` of size $`2k` with even diagonal, $`(-1)^k \det A \equiv 0` or $`1` modulo $`4`.
 -/
 
 public section
@@ -59,8 +64,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Skew-symmetric matrices -/
 
-/-- **The determinant of a skew-symmetric matrix with zero diagonal is a square.** Over any
-commutative ring it is the square of the Pfaffian (`Matrix.pfaffian_sq`). -/
+/-- *The determinant of a skew-symmetric matrix with zero diagonal is a square.* Over any
+commutative ring it is the square of the Pfaffian ({name}`Matrix.pfaffian_sq`). -/
 theorem isSquare_det_of_transpose_eq_neg_of_diag_eq_zero {R : Type*} [CommRing R]
     {M : Matrix ι ι R} (hM : Mᵀ = -M) (hd : ∀ i, M i i = 0) : IsSquare M.det := by
   let e := Fintype.equivFin ι
@@ -69,16 +74,16 @@ theorem isSquare_det_of_transpose_eq_neg_of_diag_eq_zero {R : Type*} [CommRing R
     (transpose_submatrix_of_transpose_eq_neg hM _) fun i ↦ hd _
   exact ⟨_, hpf.symm.trans (sq _)⟩
 
-/-- **The determinant of a skew-symmetric matrix is a square** over a commutative ring in which
-zero is the only element that doubles to zero, such as `ℤ`: the diagonal then vanishes. -/
+/-- *The determinant of a skew-symmetric matrix is a square* over a commutative ring in which
+zero is the only element that doubles to zero, such as $`\mathbb{Z}`: the diagonal then vanishes. -/
 theorem isSquare_det_of_transpose_eq_neg {R : Type*} [CommRing R] {M : Matrix ι ι R}
     (hM : Mᵀ = -M) (h2 : ∀ x : R, x + x = 0 → x = 0) : IsSquare M.det :=
   isSquare_det_of_transpose_eq_neg_of_diag_eq_zero hM (diag_eq_zero_of_transpose_eq_neg hM h2)
 
-/-- **Congruence of a `2 × 2` skew-symmetric matrix multiplies it by the determinant.** For a
-skew-symmetric matrix `S` with zero diagonal and any `M`, `M S Mᵀ = det M • S`: `S` is a multiple
-of the standard alternating form `JFin 1`, for which this is
-`Matrix.mul_JFin_one_mul_transpose_eq_det_smul`. -/
+/-- *Congruence of a $`2 \times 2` skew-symmetric matrix multiplies it by the determinant.* For a
+skew-symmetric matrix {lean}`S` with zero diagonal and any {lean}`M`, $`M S M^T = \det M \cdot S`:
+{lean}`S` is a multiple of the standard alternating form {lean}`TauCeti.JFin 1 R`, for which this is
+{name}`Matrix.mul_JFin_one_mul_transpose_eq_det_smul`. -/
 theorem mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero {R : Type*}
     [CommRing R] (M : Matrix (Fin 2) (Fin 2) R) {S : Matrix (Fin 2) (Fin 2) R} (hS : Sᵀ = -S)
     (hd : ∀ i, S i i = 0) : M * S * Mᵀ = M.det • S := by
@@ -89,14 +94,14 @@ theorem mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero {R : T
   rw [hJ, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.mul_JFin_one_mul_transpose_eq_det_smul, smul_comm]
 
-/-! ### The determinant of `S + Sᵀ` modulo `4` -/
+/-! ### The determinant of $`S + S^T` modulo $`4` -/
 
 section Reflect
 
 variable {R : Type*} [CommRing R]
 
-/-- **`det (S + Sᵀ)` modulo `4`.** For a square matrix `S` of size `2k` over a commutative ring,
-`(-1)^k det (S + Sᵀ) ≡ det (S - Sᵀ)` modulo `4`. -/
+/-- *{lean}`det (S + Sᵀ)` modulo $`4`.* For a square matrix {lean}`S` of size $`2k` over a
+commutative ring, $`(-1)^k \det (S + S^T) \equiv \det (S - S^T)` modulo $`4`. -/
 theorem four_dvd_neg_one_pow_mul_det_add_transpose_sub_det_sub_transpose {k : ℕ}
     (hk : Fintype.card ι = 2 * k) (S : Matrix ι ι R) :
     4 ∣ (-1) ^ k * (S + Sᵀ).det - (S - Sᵀ).det := by
@@ -132,9 +137,9 @@ end Reflect
 
 /-! ### Even symmetric integer matrices -/
 
-/-- **The signed determinant of an even symmetric integer matrix is a discriminant.** If `A` is a
-symmetric integer matrix of size `2k` with even diagonal entries, then `(-1)^k det A` is
-congruent to `0` or `1` modulo `4`. -/
+/-- *The signed determinant of an even symmetric integer matrix is a discriminant.* If {lean}`A` is
+a symmetric integer matrix of size $`2k` with even diagonal entries, then $`(-1)^k \det A` is
+congruent to $`0` or $`1` modulo $`4`. -/
 theorem IsSymm.neg_one_pow_mul_det_modEq_zero_or_one {A : Matrix ι ι ℤ} (hA : A.IsSymm)
     (hd : ∀ i, Even (A i i)) {k : ℕ} (hk : Fintype.card ι = 2 * k) :
     (-1) ^ k * A.det ≡ 0 [ZMOD 4] ∨ (-1) ^ k * A.det ≡ 1 [ZMOD 4] := by

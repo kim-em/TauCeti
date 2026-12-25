@@ -11,43 +11,49 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Finset.Max
 public import TauCeti.Logic.Relation
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong connectivity of the directed graph of a matrix
 
-A square matrix `A` with entries in a partially ordered type determines a directed graph on its
-index set, with an edge from `i` to a distinct `j` when `0 < A i j`. When the off-diagonal
+A square matrix $`A` with entries in a partially ordered type determines a directed graph on its
+index set, with an edge from $`i` to a distinct $`j` when $`0 < A(i, j)`. When the off-diagonal
 entries are nonnegative, strong connectivity of this directed graph is the same as the absence of
 a disconnecting cut: no nonempty proper set of indices has all of its outgoing entries zero.
 
-For a symmetric `A` the directed graph is an ordinary graph and strong connectivity is ordinary
+For a symmetric $`A` the directed graph is an ordinary graph and strong connectivity is ordinary
 connectedness; the cut condition is then the form in which
 [Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) states the connectedness condition
 on the intersection matrix of a numerical type.
 
 ## Main results
 
-* `Matrix.forall_reflTransGen_ne_and_pos_iff`: for a matrix with nonnegative off-diagonal
+* {forward}`Matrix.forall_reflTransGen_ne_and_pos_iff`: for a matrix with nonnegative off-diagonal
   entries, strong connectivity of its directed graph is the absence of a disconnecting cut.
-* `Matrix.eq_smul_of_mulVec_eq_zero`: if a matrix over a linear ordered field has nonnegative
-  off-diagonal entries and strongly connected positive-entry graph, then every vector in its
-  kernel is proportional to any strictly positive vector in its kernel.
-* `Matrix.reflTransGen_of_pow_apply_ne_zero`: a nonzero entry of a power of a matrix over any
-  semiring is joined to its row index by a walk along nonzero entries.
+* {forward}`Matrix.eq_smul_of_mulVec_eq_zero`: if a matrix over a linear ordered field has
+  nonnegative off-diagonal entries and strongly connected positive-entry graph, then every vector in
+  its kernel is proportional to any strictly positive vector in its kernel.
+* {forward}`Matrix.reflTransGen_of_pow_apply_ne_zero`: a nonzero entry of a power of a matrix over
+  any semiring is joined to its row index by a walk along nonzero entries.
 -/
 
 public section
 
 namespace Matrix
 
-/-- For a matrix `A` whose off-diagonal entries are nonnegative, strong connectivity of the
-directed graph with an edge from `i` to a distinct `j` when `0 < A i j` is equivalent to the
-absence of a disconnecting cut: no nonempty proper set of indices `s` has all of its outgoing
-entries `A i j`, for `i ∈ s` and `j ∉ s`, zero. No symmetry of `A` is assumed, so the left-hand
-side is connectedness of an ordinary graph only when `A` is symmetric, as the intersection matrix
-of a numerical type is. The right-hand side is then the form in which
-[Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) states the connectedness condition
-on a numerical type, so this is what supplies the `connected` field of `TauCeti.NumericalType`
+/-- For a matrix {lean}`A` whose off-diagonal entries are nonnegative, strong connectivity of the
+directed graph with an edge from $`i` to a distinct $`j` when $`0 < A(i, j)` is equivalent to the
+absence of a disconnecting cut: no nonempty proper set of indices $`s` has all of its outgoing
+entries $`A(i, j)`, for $`i \in s` and $`j \notin s`, zero. No symmetry of {lean}`A` is assumed, so
+the left-hand side is connectedness of an ordinary graph only when {lean}`A` is symmetric, as the
+intersection matrix of a numerical type is. The right-hand side is then the form in which [Stacks,
+Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) states the connectedness condition on a
+numerical type, so this is what supplies the
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Basic")}`TauCeti.NumericalType.connected`
+field of
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Basic")}`TauCeti.NumericalType`
 when one is constructed.
 
 The nonnegativity hypothesis is what turns a nonzero cross-entry into a positive one, and so
@@ -69,9 +75,9 @@ lemma forall_reflTransGen_ne_and_pos_iff {C R : Type*} [PartialOrder R] [Zero R]
     exact hcon ⟨i, hi, j, hj, hij, lt_of_le_of_ne (hA i j hij) (Ne.symm hne)⟩
 
 /-- The weighted maximum principle for a matrix over a linear ordered field: if its off-diagonal
-entries are nonnegative, its positive-entry graph is strongly connected, and its kernel contains
-a strictly positive vector `m`, then every kernel vector is a scalar multiple of `m`. This is
-useful for proving that kernels of connected intersection matrices have rank one. -/
+entries are nonnegative, its positive-entry graph is strongly connected, and its kernel contains a
+strictly positive vector {lean}`m`, then every kernel vector is a scalar multiple of {lean}`m`. This
+is useful for proving that kernels of connected intersection matrices have rank one. -/
 lemma eq_smul_of_mulVec_eq_zero {C K : Type*} [Fintype C]
     [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (A : Matrix C C K)
@@ -119,10 +125,10 @@ lemma eq_smul_of_mulVec_eq_zero {C K : Type*} [Fintype C]
   refine ⟨r i, funext fun j ↦ ?_⟩
   rw [Pi.smul_apply, smul_eq_mul, ← hr_eq j, hx_eq]
 
-/-- **Walks from nonzero entries of powers.** If the `(i, j)` entry of a power `A ^ n` of a
-square matrix over a semiring is nonzero, then `j` is reachable from `i` along the nonzero entries
-of `A`: some summand `(A ^ (n - 1)) i l * A l j` of the entry is nonzero, so both of its factors
-are. No order or absence of zero divisors is needed in this direction. -/
+/-- *Walks from nonzero entries of powers.* If the $`(i, j)` entry of a power $`A^n` of a square
+matrix over a semiring is nonzero, then {lean}`j` is reachable from {lean}`i` along the nonzero
+entries of {lean}`A`: some summand $`(A^{n - 1})(i, l) \cdot A(l, j)` of the entry is nonzero, so
+both of its factors are. No order or absence of zero divisors is needed in this direction. -/
 theorem reflTransGen_of_pow_apply_ne_zero {C R : Type*} [Fintype C] [DecidableEq C]
     [Semiring R] {A : Matrix C C R} {n : ℕ} {i j : C} (h : (A ^ n) i j ≠ 0) :
     Relation.ReflTransGen (fun a b ↦ A a b ≠ 0) i j := by

@@ -6,37 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated Frobenius kernel chains for matrices
 
-Given a matrix relation `Q * B.map i = ρ * Q.map φA` over a semiring `A` and a reduction
-`π : A →+* F` into a commutative ring `F` intertwining `φA` with a `q`-th-power Frobenius
-endomorphism `frob`, this module builds an iterated `q`-th-power kernel chain for `Q.map π`
-(`Matrix.exists_dvd_pow_and_mulVec_mulVec_pow_eq_zero`).
+Given a matrix relation
+$`Q \cdot \operatorname{map}(B, i) = \rho \cdot \operatorname{map}(Q, \varphi_A)` over a semiring
+$`A` and a reduction $`\pi`, a ring homomorphism from $`A` to $`F`, into a commutative ring $`F`
+intertwining $`\varphi_A` with a $`q`-th-power Frobenius endomorphism $`\operatorname{frob}`, this
+module builds an iterated $`q`-th-power kernel chain for $`\operatorname{map}(Q, \pi)`
+({forward}`Matrix.exists_dvd_pow_and_mulVec_mulVec_pow_eq_zero`).
 
-Starting from a kernel vector `a` of `Q.map π`, each step produces a matrix `C` over `S` that
-carries the Frobenius-twisted vector `a ^ q ^ n` back into the kernel of `Q.map π`, while its
-determinant satisfies `π (i B.det) * π (i C.det) ∣ π (i B.det) ^ q ^ n`. This is used in
-period-matrix frame arguments to propagate a nontrivial kernel vector modulo `p` along iterated
-Frobenius twists and deduce non-divisibility of determinants.
+Starting from a kernel vector $`a` of $`\operatorname{map}(Q, \pi)`, each step produces a matrix
+$`C` over $`S` that carries the Frobenius-twisted vector $`a^{q^n}` back into the kernel of
+$`\operatorname{map}(Q, \pi)`, while its determinant satisfies
+$`\pi(i(\det B)) \cdot \pi(i(\det C)) \mid \pi(i(\det B))^{q^n}`. This is used in period-matrix
+frame arguments to propagate a nontrivial kernel vector modulo $`p` along iterated Frobenius twists
+and deduce non-divisibility of determinants.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean` (`exists_dvd_pow_and_mulVec_pow_eq_zero`).
+Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean][PeriodMatrixFrame]
+(the source's corresponding lemma).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixFrame]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean
 -/
 
 public section
 
 namespace Matrix
 
-/-- Given `Q * B.map i = ρ * Q.map φA` and a reduction `π : A →+* F` intertwining `φA` with a
-`q`-th-power endomorphism `frob`, every kernel vector `a` of `Q.map π` generates an iterated
-kernel chain: for each `n : ℕ`, there is a matrix `C` over `S` carrying the Frobenius-twisted
-vector `a ^ q ^ n` back into the kernel of `Q.map π` whose determinant satisfies
-`π (i B.det) * π (i C.det) ∣ π (i B.det) ^ q ^ n`. -/
+/-- Given {lean}`Q * B.map i = ρ * Q.map φA` and a reduction {lean}`π : A →+* F` intertwining
+{lean}`φA` with a {lean}`q`-th-power endomorphism {lean}`frob`, every kernel vector {lean}`a` of
+{lean}`Q.map π` generates an iterated kernel chain: for each $`n : \mathbb{N}`, there is a matrix
+$`C` over {lean}`S` carrying the Frobenius-twisted vector $`a^{q^n}` back into the kernel of
+{lean}`Q.map π` whose determinant satisfies
+$`\pi(i(\det B)) \cdot \pi(i(\det C)) \mid \pi(i(\det B))^{q^n}`. -/
 theorem exists_dvd_pow_and_mulVec_mulVec_pow_eq_zero {d A S F : Type*} [Fintype d] [DecidableEq d]
     [Semiring A] [CommRing S] [CommRing F] {i : S →+* A} {π : A →+* F} {φA : A →+* A}
     {frob : F →+* F} {q : ℕ} (hfrob : ∀ x : F, frob x = x ^ q)

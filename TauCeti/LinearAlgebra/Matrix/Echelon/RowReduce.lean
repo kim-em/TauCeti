@@ -6,82 +6,88 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computable Gauss-Jordan elimination
 
 Mathlib says what it means for a matrix to be in (reduced) row echelon form
-(`Matrix.IsRowEchelon`, `Matrix.IsReducedRowEchelon`, `Matrix.IsPivotedBy`) but has no algorithm
-producing one. This file supplies the algorithm, as a genuine `def` on
-`[DivisionRing F] [DecidableEq F]` data, together with its two correctness statements: the output
-is in reduced row echelon form, and it spans the same subspace as the input.
+({name}`Matrix.IsRowEchelon`, {name}`Matrix.IsReducedRowEchelon`, {name}`Matrix.IsPivotedBy`) but
+has no algorithm producing one. This file supplies the algorithm, as a genuine
+computable definition on data over a type $`F` with instances {name}`DivisionRing` and
+{name}`DecidableEq`, together with its two correctness statements: the output is in reduced row
+echelon form, and it spans the same subspace as the input.
 
-The rows are carried as a `List (Fin n → F)` rather than as a matrix, because elimination changes
-the number of rows it keeps: `TauCeti.rowReduce L` returns a list of pairs
-`(pivot column, reduced row)`, one for each pivot, so the pivot data is part of the output rather
-than something to be recovered from it afterwards.
+The rows are carried as a {forward_lean}`List (Fin n → F)` rather than as a matrix, because
+elimination changes the number of rows it keeps: {forward}`TauCeti.rowReduce` applied to $`L`
+returns a list of pairs $`(\text{pivot column}, \text{reduced row})`, one for each pivot, so the
+pivot data is part of the output rather than something to be recovered from it afterwards.
 
 The algorithm is Gauss-Jordan rather than plain Gaussian elimination: at each column a pivot row is
-scaled to have a `1` there and is then subtracted from *every* other row, the rows already retained
+scaled to have a $`1` there and is then subtracted from _every_ other row, the rows already retained
 included. So there is no back-substitution pass, and the invariant is maintained in one sweep over
 the columns.
 
 ## Main definitions
 
-* `TauCeti.rowReduce`: the reduced row echelon form of a list of rows, as a list of
-  `(pivot column, row)` pairs.
-* `TauCeti.rowReduceMatrix` and `TauCeti.rowReducePivot`: that output read as a matrix together
-  with its pivot map.
+* {forward}`TauCeti.rowReduce`: the reduced row echelon form of a list of rows, as a list of
+  $`(\text{pivot column}, \text{row})` pairs.
+* {forward}`TauCeti.rowReduceMatrix` and {forward}`TauCeti.rowReducePivot`: that output read as a
+  matrix together with its pivot map.
 
 ## Main results
 
-* `TauCeti.isReducedRowEchelon_rowReduceMatrix`: **the output is in reduced row echelon form**, and
-  `TauCeti.isPivotedBy_rowReduceMatrix` identifies its pivots as the recorded columns. Since
-  `Matrix.IsPivotedBy.rank_eq` reads the rank off the pivots, this gives
-  `TauCeti.rank_rowReduceMatrix`: the reduced matrix has full row rank.
-* `TauCeti.span_rowReduce`: **elimination preserves the row space**; the reduced rows span exactly
-  what the original rows span.
-* `TauCeti.length_rowReduce_ofFn`: the two together say that **the sweep computes the rank**, the
-  number of pivots it records in the rows of a matrix being `Matrix.rank` of that matrix.
+* {forward}`TauCeti.isReducedRowEchelon_rowReduceMatrix`: *the output is in reduced row echelon
+  form*, and {forward}`TauCeti.isPivotedBy_rowReduceMatrix` identifies its pivots as the recorded
+  columns. Since {name}`Matrix.IsPivotedBy.rank_eq` reads the rank off the pivots, this gives
+  {forward}`TauCeti.rank_rowReduceMatrix`: the reduced matrix has full row rank.
+* {forward}`TauCeti.span_rowReduce`: *elimination preserves the row space*; the reduced rows span
+  exactly what the original rows span.
+* {forward}`TauCeti.length_rowReduce_ofFn`: the two together say that *the sweep computes the rank*,
+  the number of pivots it records in the rows of a matrix being {name}`Matrix.rank` of that matrix.
 
 ## Implementation notes
 
 The sweep, the state it threads, and the invariant it maintains are all private, and no definition
-here exposes its body: the supported interface is `TauCeti.rowReduce` together with the results
-above, `TauCeti.rowReduceMatrix_apply` and `TauCeti.rowReducePivot_apply` standing in for the two
-wrappers' bodies. So nothing downstream is committed to how the sweep represents its intermediate
-data.
+here exposes its body: the supported interface is {forward}`TauCeti.rowReduce` together with the
+results above, {forward}`TauCeti.rowReduceMatrix_apply` and {forward}`TauCeti.rowReducePivot_apply`
+standing in for the two wrappers' bodies. So nothing downstream is committed to how the sweep
+represents its intermediate data.
 
 That state is a pair: the pivot rows found so far, each tagged with its pivot column, and the rows
 not yet used as a pivot. A row that is used as a pivot is not removed from the second component;
 subtracting the scaled pivot from it turns it into the zero row, which is harmless and saves the
 algorithm (and every proof about it) from having to delete a list element. When the sweep reaches
 the last column every row of the second component vanishes identically, which is what
-`TauCeti.span_rowReduce` uses to discard it.
+{forward}`TauCeti.span_rowReduce` uses to discard it.
 
-Only the columns are indexed by `Fin n`; the rows are an arbitrary list. Restricting the columns is
-deliberate: the sweep must visit them in increasing order, and `List.finRange n` is the enumeration
-that comes with the proof `List.pairwise_lt_finRange` that it does. The auxiliary sweep takes the
-column list as an argument and the results about it assume only that the list is strictly
-increasing, so the choice is confined to `TauCeti.rowReduce` itself.
+Only the columns are indexed by {forward_lean}`Fin n`; the rows are an arbitrary list. Restricting
+the columns is deliberate: the sweep must visit them in increasing order, and
+{forward_lean}`List.finRange n` is the enumeration that comes with the proof
+{name}`List.pairwise_lt_finRange` that it does. The auxiliary sweep takes the column list as an
+argument and the results about it assume only that the list is strictly increasing, so the choice is
+confined to {forward}`TauCeti.rowReduce` itself.
 
 The algebraic assumptions reflect the different parts of the argument. The invariant
-`IsRowReduceState` and the lemma that starts a sweep in it need only `[Zero F] [One F]`: the state
-records a `1` in each pivot column and a `0` elsewhere, and reads nothing else of `F`. Extending
-the invariant across a pivoting step needs `[NonAssocRing F]`, to subtract a multiple of the pivot
-row; it never divides, so it is stated for an arbitrary already-normalised row. The row space
-`rowSpan` of a state, with the three lemmas characterising it as the span of the rows the state
-carries, needs only `[Semiring F]`: those only take and reflect a span. Preserving the row space
-across a pivoting step needs `[Ring F]`, and is likewise stated for an arbitrary pivot row lying in
-the row space. The sweep itself needs `[DivisionRing F]` and `[DecidableEq F]`, to scale a row by
-`(v j)⁻¹` and to test entries against zero, so every result about what the sweep *does* to the
-invariant or to the row space is stated there. Only
-`TauCeti.rank_rowReduceMatrix` and `TauCeti.length_rowReduce_ofFn` need `F` commutative,
-`Matrix.rank` being defined over a commutative semiring.
+{forward}`TauCeti.IsRowReduceState` and the lemma that starts a sweep in it need only
+{name}`Zero` and {name}`One` on $`F`: the state records a $`1` in each pivot column and a $`0`
+elsewhere, and reads nothing else of $`F`. Extending the invariant across a pivoting step needs
+{forward_lean}`[NonAssocRing F]`, to subtract a multiple of the pivot row; it never divides, so it
+is stated for an arbitrary already-normalised row. The row space {forward}`TauCeti.rowSpan` of a
+state, with the three lemmas characterising it as the span of the rows the state carries, needs only
+{forward_lean}`[Semiring F]`: those only take and reflect a span. Preserving the row space across a
+pivoting step needs {forward_lean}`[Ring F]`, and is likewise stated for an arbitrary pivot row
+lying in the row space. The sweep itself needs {forward_lean}`[DivisionRing F]` and
+{forward_lean}`[DecidableEq F]`, to scale a row by $`(v j)^{-1}` and to test entries against zero,
+so every result about what the sweep _does_ to the invariant or to the row space is stated there.
+Only {forward}`TauCeti.rank_rowReduceMatrix` and {forward}`TauCeti.length_rowReduce_ofFn` need $`F`
+commutative, {name}`Matrix.rank` being defined over a commutative semiring.
 
 The reduced form also determines a basis of the kernel: each free column supplies one basis
 vector, with the reduced rows giving its coordinates in the pivot columns. This construction is
-implemented in `TauCeti.LinearAlgebra.Matrix.Echelon.KernelBasis`.
+implemented in {module -checked}`TauCeti.LinearAlgebra.Matrix.Echelon.KernelBasis`.
 -/
 
 public section
@@ -101,9 +107,9 @@ column, together with the rows not yet used as a pivot. -/
 private abbrev RowReduceState (F : Type u) (n : ℕ) : Type u :=
   List (Fin n × (Fin n → F)) × List (Fin n → F)
 
-/-- One column of a Gauss-Jordan sweep. If some unused row is nonzero in column `j`, scale the
-first such row to have a `1` there, record it as the pivot row of column `j`, and subtract the
-appropriate multiple of it from every other row, retained or not. Otherwise do nothing. -/
+/-- One column of a Gauss-Jordan sweep. If some unused row is nonzero in column {lean}`j`, scale the
+first such row to have a $`1` there, record it as the pivot row of column {lean}`j`, and subtract
+the appropriate multiple of it from every other row, retained or not. Otherwise do nothing. -/
 private def rowReduceStep (j : Fin n) (s : RowReduceState F n) : RowReduceState F n :=
   match s.2.find? fun w => decide (w j ≠ 0) with
   | none => s
@@ -111,16 +117,16 @@ private def rowReduceStep (j : Fin n) (s : RowReduceState F n) : RowReduceState 
     let p := (v j)⁻¹ • v
     (s.1.map (fun q => (q.1, q.2 - q.2 j • p)) ++ [(j, p)], s.2.map fun w => w - w j • p)
 
-/-- The idle branch of `TauCeti.rowReduceStep`: if no unused row is nonzero in column `j`, that
-column of the sweep leaves the state alone. -/
+/-- The idle branch of {name}`TauCeti.rowReduceStep`: if no unused row is nonzero in column
+{lean}`j`, that column of the sweep leaves the state alone. -/
 private theorem rowReduceStep_of_find?_eq_none {j : Fin n} {s : RowReduceState F n}
     (h : s.2.find? (fun w => decide (w j ≠ 0)) = none) : rowReduceStep j s = s := by
   unfold rowReduceStep
   rw [h]
 
-/-- The pivoting branch of `TauCeti.rowReduceStep`: if `v` is the first unused row nonzero in
-column `j`, that column of the sweep records `(v j)⁻¹ • v` as the pivot row of `j` and clears
-column `j` from every other row. -/
+/-- The pivoting branch of {name}`TauCeti.rowReduceStep`: if {lean}`v` is the first unused row
+nonzero in column {lean}`j`, that column of the sweep records {lean}`(v j)⁻¹ • v` as the pivot row
+of {lean}`j` and clears column {lean}`j` from every other row. -/
 private theorem rowReduceStep_of_find?_eq_some {j : Fin n} {s : RowReduceState F n}
     {v : Fin n → F} (h : s.2.find? (fun w => decide (w j ≠ 0)) = some v) :
     rowReduceStep j s =
@@ -129,13 +135,14 @@ private theorem rowReduceStep_of_find?_eq_some {j : Fin n} {s : RowReduceState F
   unfold rowReduceStep
   rw [h]
 
-/-- A Gauss-Jordan sweep over the columns `cs`, taken in the order they are listed. -/
+/-- A Gauss-Jordan sweep over the columns $`cs`, taken in the order they are listed. -/
 private def rowReduceAux : List (Fin n) → RowReduceState F n → RowReduceState F n
   | [], s => s
   | j :: cs, s => rowReduceAux cs (rowReduceStep j s)
 
-/-- **The reduced row echelon form** of a list of rows: the list of pairs
-`(pivot column, reduced row)`, one for each pivot, in increasing order of pivot column. -/
+/-- *The reduced row echelon form* of a list of rows: the list of pairs
+$`(\text{pivot column}, \text{reduced row})`, one for each pivot, in increasing order of pivot
+column. -/
 def rowReduce (L : List (Fin n → F)) : List (Fin n × (Fin n → F)) :=
   (rowReduceAux (List.finRange n) (([], L) : RowReduceState F n)).1
 
@@ -149,17 +156,17 @@ variable {F : Type u} [Zero F] [One F] {n : ℕ}
 
 -- The state is spelled out below rather than written `RowReduceState F n`: a private structure
 -- whose signature names a private abbreviation is not resolvable by the environment linters.
-/-- The invariant a Gauss-Jordan sweep maintains, `cs` being the columns still to be visited: the
-recorded pivot columns are strictly increasing and already visited, each recorded row has a `1` in
-its own pivot column and a `0` in every other pivot column and everywhere to the left of its own,
-and every unused row vanishes in every visited column. -/
+/-- The invariant a Gauss-Jordan sweep maintains, {lean}`cs` being the columns still to be visited:
+the recorded pivot columns are strictly increasing and already visited, each recorded row has a $`1`
+in its own pivot column and a $`0` in every other pivot column and everywhere to the left of its
+own, and every unused row vanishes in every visited column. -/
 private structure IsRowReduceState (cs : List (Fin n))
     (s : List (Fin n × (Fin n → F)) × List (Fin n → F)) : Prop where
   /-- Every recorded pivot column precedes every column still to be visited. -/
   pivot_lt : ∀ q ∈ s.1, ∀ j ∈ cs, q.1 < j
   /-- The recorded pivot columns are strictly increasing. -/
   pivot_pairwise : (s.1.map Prod.fst).Pairwise (· < ·)
-  /-- Each recorded row has a `1` in its own pivot column. -/
+  /-- Each recorded row has a $`1` in its own pivot column. -/
   self : ∀ q ∈ s.1, q.2 q.1 = 1
   /-- Each recorded row vanishes to the left of its own pivot column. -/
   eq_zero_of_lt : ∀ q ∈ s.1, ∀ d, d < q.1 → q.2 d = 0
@@ -184,14 +191,14 @@ section NonAssocRing
 
 variable {F : Type u} [NonAssocRing F] {n : ℕ}
 
-/-- Recording a pivot row for a column preserves the invariant, and strikes that column off the
-ones still to visit: if `p` has a `1` in column `j` and vanishes in every column already visited,
-then appending `(j, p)` to the recorded rows and subtracting the appropriate multiple of `p` from
-every other row, recorded or not, again satisfies the invariant.
+/-- Recording a pivot row for a column preserves the invariant, and strikes that column off the ones
+still to visit: if {lean}`p` has a $`1` in column {lean}`j` and vanishes in every column already
+visited, then appending $`(j, p)` to the recorded rows and subtracting the appropriate multiple of
+{lean}`p` from every other row, recorded or not, again satisfies the invariant.
 
-This is the pivoting branch of `TauCeti.rowReduceStep`, stated for an arbitrary normalised row
-rather than for the `(v j)⁻¹ • v` that the sweep builds: no part of the argument uses how the row
-was normalised, only that it is. -/
+This is the pivoting branch of {name}`TauCeti.rowReduceStep`, stated for an arbitrary normalised row
+rather than for the $`(v j)^{-1} \cdot v` that the sweep builds: no part of the argument uses how
+the row was normalised, only that it is. -/
 private theorem isRowReduceState_append_pivot {cs : List (Fin n)} {j : Fin n}
     {s : RowReduceState F n} {p : Fin n → F} (hs : IsRowReduceState (j :: cs) s)
     (hgt : ∀ c ∈ cs, j < c) (hpj : p j = 1) (hp0 : ∀ d, d ∉ j :: cs → p d = 0) :
@@ -284,11 +291,11 @@ section Rows
 
 variable (L : List (Fin n → F))
 
-/-- The pivot columns of `TauCeti.rowReduce` are strictly increasing. -/
+/-- The pivot columns of {name}`TauCeti.rowReduce` are strictly increasing. -/
 theorem pairwise_map_fst_rowReduce : ((rowReduce L).map Prod.fst).Pairwise (· < ·) :=
   (isRowReduceState_rowReduceAux_finRange L).pivot_pairwise
 
-/-- Each reduced row has a `1` in its own pivot column. -/
+/-- Each reduced row has a $`1` in its own pivot column. -/
 theorem rowReduce_self {q : Fin n × (Fin n → F)} (hq : q ∈ rowReduce L) : q.2 q.1 = 1 :=
   (isRowReduceState_rowReduceAux_finRange L).self q hq
 
@@ -313,12 +320,13 @@ end Rows
 
 /-! ## The output as a matrix in reduced row echelon form -/
 
-/-- The reduced rows of `L`, read as a matrix. -/
+/-- The reduced rows of {lean}`L`, read as a matrix. -/
 def rowReduceMatrix (L : List (Fin n → F)) :
     Matrix (Fin (rowReduce L).length) (Fin n) F :=
   Matrix.of fun i => ((rowReduce L).get i).2
 
-/-- The pivot map of `TauCeti.rowReduceMatrix`; no row is zero, so it never takes the value `⊤`. -/
+/-- The pivot map of {name}`TauCeti.rowReduceMatrix`; no row is zero, so it never takes the value
+{lean}`(⊤ : WithTop (Fin n))`. -/
 def rowReducePivot (L : List (Fin n → F)) : Fin (rowReduce L).length → WithTop (Fin n) :=
   fun i => (((rowReduce L).get i).1 : WithTop (Fin n))
 
@@ -326,12 +334,12 @@ section Echelon
 
 variable (L : List (Fin n → F))
 
-/-- The `i`-th row of the reduced matrix is the `i`-th reduced row. -/
+/-- The {lean}`i`-th row of the reduced matrix is the {lean}`i`-th reduced row. -/
 @[simp] theorem rowReduceMatrix_apply (i : Fin (rowReduce L).length) :
     rowReduceMatrix L i = ((rowReduce L).get i).2 := by
   rfl
 
-/-- The pivot of the `i`-th row of the reduced matrix is its recorded column. -/
+/-- The pivot of the {lean}`i`-th row of the reduced matrix is its recorded column. -/
 @[simp] theorem rowReducePivot_apply (i : Fin (rowReduce L).length) :
     rowReducePivot L i = (((rowReduce L).get i).1 : WithTop (Fin n)) := by
   rfl
@@ -348,7 +356,7 @@ theorem isLeadingEntry_rowReduceMatrix (i : Fin (rowReduce L).length) :
     rw [rowReduceMatrix_apply, rowReduce_self L (List.get_mem _ _)]
     exact one_ne_zero⟩
 
-/-- **The pivots of the reduced matrix are the recorded columns.** -/
+/-- *The pivots of the reduced matrix are the recorded columns.* -/
 theorem isPivotedBy_rowReduceMatrix :
     (rowReduceMatrix L).IsPivotedBy (rowReducePivot L) := by
   refine Matrix.isPivotedBy_iff'.mpr ⟨?_, ?_, fun i => Or.inr ⟨_, rfl, ?_⟩⟩
@@ -356,7 +364,7 @@ theorem isPivotedBy_rowReduceMatrix :
   · exact fun i _ i' _ hii' => WithTop.coe_lt_coe.mpr (strictMono_fst_get_rowReduce L hii')
   · exact isLeadingEntry_rowReduceMatrix L i
 
-/-- **The output of Gauss-Jordan elimination is in reduced row echelon form.** -/
+/-- *The output of Gauss-Jordan elimination is in reduced row echelon form.* -/
 theorem isReducedRowEchelon_rowReduceMatrix :
     (rowReduceMatrix L).IsReducedRowEchelon where
   isRowEchelon := (isPivotedBy_rowReduceMatrix L).isRowEchelon
@@ -370,7 +378,7 @@ theorem isReducedRowEchelon_rowReduceMatrix :
     exact rowReduce_eq_zero_of_ne L (List.get_mem _ _) (List.get_mem _ _)
       ((strictMono_fst_get_rowReduce L).injective.ne hii'.ne')
 
-/-- The rows of `TauCeti.rowReduceMatrix` are exactly the reduced rows. -/
+/-- The rows of {name}`TauCeti.rowReduceMatrix` are exactly the reduced rows. -/
 theorem range_row_rowReduceMatrix :
     Set.range (rowReduceMatrix L).row = {v | v ∈ (rowReduce L).map Prod.snd} := by
   ext v
@@ -417,11 +425,11 @@ section Ring
 
 variable {F : Type u} [Ring F] {n : ℕ}
 
-/-- Recording a row `p` of the row space as a pivot row, and subtracting multiples of it from
+/-- Recording a row {lean}`p` of the row space as a pivot row, and subtracting multiples of it from
 every other row, recorded or not, preserves the row space.
 
-This is the pivoting branch of `TauCeti.rowReduceStep`, stated for an arbitrary row of the row space
-rather than for the `(v j)⁻¹ • v` that the sweep builds. -/
+This is the pivoting branch of {name}`TauCeti.rowReduceStep`, stated for an arbitrary row of the row
+space rather than for the $`(v j)^{-1} \cdot v` that the sweep builds. -/
 private theorem rowSpan_append_pivot {s : RowReduceState F n} {j : Fin n} {p : Fin n → F}
     (hp : p ∈ rowSpan s) :
     rowSpan ((s.1.map (fun q => (q.1, q.2 - q.2 j • p)) ++ [(j, p)],
@@ -464,7 +472,7 @@ private theorem rowSpan_rowReduceAux (cs : List (Fin n)) (s : RowReduceState F n
   | nil => rfl
   | cons j cs ih => rw [rowReduceAux, ih, rowSpan_rowReduceStep]
 
-/-- **Gauss-Jordan elimination preserves the row space**: the reduced rows span exactly what the
+/-- *Gauss-Jordan elimination preserves the row space*: the reduced rows span exactly what the
 original rows span. -/
 theorem span_rowReduce (L : List (Fin n → F)) :
     Submodule.span F {v | v ∈ (rowReduce L).map Prod.snd} = Submodule.span F {v | v ∈ L} := by
@@ -483,8 +491,8 @@ end DivisionRing
 
 /-! ## The sweep computes the rank
 
-`Matrix.rank` is defined over a commutative semiring, so these two results, alone in this file, ask
-`F` to be a field. -/
+{name}`Matrix.rank` is defined over a commutative semiring, so these two results, alone in this
+file, ask $`F` to be a field. -/
 
 section Field
 
@@ -495,7 +503,7 @@ theorem rank_rowReduceMatrix : (rowReduceMatrix L).rank = (rowReduce L).length :
   rw [(isPivotedBy_rowReduceMatrix L).rank_eq]
   simp
 
-/-- **Gauss-Jordan elimination computes the rank**: the number of pivots the sweep records in the
+/-- *Gauss-Jordan elimination computes the rank*: the number of pivots the sweep records in the
 rows of a matrix is the rank of that matrix. -/
 theorem length_rowReduce_ofFn {m : ℕ} (A : Matrix (Fin m) (Fin n) F) :
     (rowReduce (List.ofFn A)).length = A.rank := by

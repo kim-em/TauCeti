@@ -16,47 +16,62 @@ import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Semilocal
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic and column-frame stabilizer indices in general linear groups
 
-For an injection `u : r ↪ n` of finite index types and a commutative ring `R`, the two-block
-parabolic subgroup `TauCeti.blockTriangularGroup R (fun i ↦ decide (i ∉ Set.range u))` of
-`GL n R` acts on the standard basis columns `(1 : Matrix n n R).submatrix id u` through its
-`(u, u)`-block. This map is surjective by `BlockTriangularGroup.diagBlocks_surjective`
+For an injection $`u : r \hookrightarrow n` of finite index types and a commutative ring $`R`, the
+two-block parabolic subgroup
+{forward_lean}`TauCeti.blockTriangularGroup R (fun i ↦ decide (i ∉ Set.range u))` of
+$`\operatorname{GL}(n, R)` acts on the standard basis columns
+$`\operatorname{submatrix}(1, \operatorname{id}, u)` through its $`(u, u)`-block. This map is
+surjective by
+{name (full := TauCeti.BlockTriangularGroup.diagBlocks_surjective)}`BlockTriangularGroup.diagBlocks_surjective`
 and its kernel is the column-frame stabilizer. Consequently, the parabolic index times
-`Nat.card (GL r R)` equals the
-index of the stabilizer (`TauCeti.index_blockTriangularGroup_notMem_range_mul_card`).
+{forward_lean}`Nat.card (GL r R)` equals the index of the stabilizer
+({forward}`TauCeti.index_blockTriangularGroup_notMem_range_mul_card`).
 
-Over a field `k`, the stabilizer index equals the number of full-column-rank `n × r` matrices,
-`∏ i ∈ Finset.range (Fintype.card r), (Nat.card k ^ Fintype.card n - Nat.card k ^ i)`
-(`TauCeti.index_stabilizer_submatrix_one`, valid without assuming `Finite k`). In any field `K`
-with `q = (Nat.card k : K) ≠ 0`, this factors as
-`q ^ (card n * card r) * ∏ i ∈ Icc (card n - card r + 1) (card n), (1 - q⁻¹ ^ i)`
-(`TauCeti.cast_index_stabilizer_submatrix_one`).
+Over a field $`k`, the stabilizer index equals the number of full-column-rank $`n \times r`
+matrices,
+{forward_lean}`∏ i ∈ Finset.range (Fintype.card r), (Nat.card k ^ Fintype.card n - Nat.card k ^ i)`
+({forward}`TauCeti.index_stabilizer_submatrix_one`, valid without assuming
+{forward_lean}`Finite k`). In any field $`K` with {forward_lean}`(Nat.card k : K) ≠ 0`, writing
+$`q` for {forward_lean}`(Nat.card k : K)`, this factors as
+$`q^{\operatorname{card}(n) \cdot \operatorname{card}(r)} \cdot \prod_{i \in \operatorname{Icc}(\operatorname{card}(n) - \operatorname{card}(r) + 1, \operatorname{card}(n))} (1 - (q^{-1})^i)`
+({forward}`TauCeti.cast_index_stabilizer_submatrix_one`).
 
 ## Main results
 
-* `TauCeti.index_blockTriangularGroup_notMem_range_mul_card`: relates the index of the two-block
-  parabolic subgroup times `Nat.card (GL r R)` to the index of the column-frame stabilizer.
-* `TauCeti.index_stabilizer_submatrix_one`: computes the index of the column-frame stabilizer over
-  any field `k`.
-* `TauCeti.cast_index_stabilizer_submatrix_one`: factored form of the stabilizer index in any
-  field `K` with `(Nat.card k : K) ≠ 0`.
+* {forward}`TauCeti.index_blockTriangularGroup_notMem_range_mul_card`: relates the index of the
+  two-block parabolic subgroup times {forward_lean}`Nat.card (GL r R)` to the index of the
+  column-frame stabilizer.
+* {forward}`TauCeti.index_stabilizer_submatrix_one`: computes the index of the column-frame
+  stabilizer over any field $`k`.
+* {forward}`TauCeti.cast_index_stabilizer_submatrix_one`: factored form of the stabilizer index in
+  any field $`K` with {forward_lean}`(Nat.card k : K) ≠ 0`.
 
 ## Provenance
 
-Adapted from `New.index_rangeParabolic_mul_card_GL`, `New.index_stabilizer_inclMatrix`, and
-`New.cast_index_stabilizer_inclMatrix` in
+Adapted from the source's parabolic-index lemma, the source's stabilizer-index lemma, and the
+source's cast stabilizer-index lemma in
 [BlockEmbeddings.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/BlockEmbeddings.lean)
-of `grh-lean` (commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026
-Anthropic, PBC), reusing `TauCeti.BlockTriangularGroup.diagBlock`,
-`TauCeti.BlockTriangularGroup.diagBlocks_surjective`, and `TauCeti.orbit_submatrix_one`,
-`Matrix.submatrix_one_mul_submatrix_one` and `Matrix.mulVec_submatrix_one_injective` from
-`TauCeti.LinearAlgebra.Matrix.Submatrix.Basic`, and `TauCeti.blockTriangularGroup`. Generalizes
-`index_stabilizer_submatrix_one` to arbitrary fields `k` (dropping `[Finite k]`) and
-`cast_index_stabilizer_submatrix_one` from `ℂ` to any field `K` with `(Nat.card k : K) ≠ 0`
-(also dropping `[Finite k]`).
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), reusing {name}`TauCeti.BlockTriangularGroup.diagBlock`,
+{name}`TauCeti.BlockTriangularGroup.diagBlocks_surjective`, and {name}`TauCeti.orbit_submatrix_one`,
+{name}`Matrix.submatrix_one_mul_submatrix_one` and {name}`Matrix.mulVec_submatrix_one_injective`
+from {module}`TauCeti.LinearAlgebra.Matrix.Submatrix.Basic`, and
+{name}`TauCeti.blockTriangularGroup`. Generalizes
+{forward (full := TauCeti.index_stabilizer_submatrix_one)}`index_stabilizer_submatrix_one` to
+arbitrary fields $`k` (dropping {forward_lean}`[Finite k]`) and
+{forward (full := TauCeti.cast_index_stabilizer_submatrix_one)}`cast_index_stabilizer_submatrix_one`
+from $`\mathbb{C}` to any field $`K` with {forward_lean}`(Nat.card k : K) ≠ 0` (also dropping
+{forward_lean}`[Finite k]`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -93,9 +108,9 @@ private theorem mem_blockTriangularGroup_notMem_range_iff (u : r ↪ n)
     have h_ne (l : r) : i ≠ u l := fun h ↦ hi ⟨l, h.symm⟩
     simpa [Matrix.mul_apply, Matrix.one_apply, h_ne] using hx i k
 
-/-- In `GL n R`, the index of the two-block parabolic subgroup preserving the span of the basis
-vectors indexed by `u` times `Nat.card (GL r R)` equals the index of the stabilizer of the
-standard basis columns `(1 : Matrix n n R).submatrix id u`. -/
+/-- In {lean}`GL n R`, the index of the two-block parabolic subgroup preserving the span of the
+basis vectors indexed by {lean}`u` times {lean}`Nat.card (GL r R)` equals the index of the
+stabilizer of the standard basis columns {lean}`(1 : Matrix n n R).submatrix id u`. -/
 theorem index_blockTriangularGroup_notMem_range_mul_card (u : r ↪ n)
     [DecidablePred (· ∉ range u)] :
     (blockTriangularGroup R fun i : n ↦ decide (i ∉ range u)).index * Nat.card (GL r R) =
@@ -154,10 +169,11 @@ section Field
 variable {r n : Type*} [Fintype r] [Fintype n] [DecidableEq n]
 variable (k : Type*) [Field k]
 
-/-- Over a field `k`, the stabilizer in `GL n k` of the standard basis columns indexed by
-`u : r ↪ n` has index
-`∏ i ∈ Finset.range (Fintype.card r), (Nat.card k ^ Fintype.card n - Nat.card k ^ i)` (both sides
-are `0` when `k` is infinite and `r` is nonempty, and `1` when `r` is empty). -/
+/-- Over a field {lean}`k`, the stabilizer in {lean}`GL n k` of the standard basis columns indexed
+by $`u : r \hookrightarrow n` has index
+{lean}`∏ i ∈ Finset.range (Fintype.card r), (Nat.card k ^ Fintype.card n - Nat.card k ^ i)` (both
+sides are $`0` when {lean}`k` is infinite and {lean}`r` is nonempty, and $`1` when {lean}`r` is
+empty). -/
 theorem index_stabilizer_submatrix_one (u : r ↪ n) :
     (MulAction.stabilizer (GL n k) ((1 : Matrix n n k).submatrix id u)).index =
       ∏ i ∈ Finset.range (Fintype.card r),
@@ -203,9 +219,11 @@ theorem index_stabilizer_submatrix_one (u : r ↪ n) :
       rw [MulAction.index_stabilizer, h_orbit, ← Nat.card_coe_set_eq,
         Nat.card_eq_zero_of_infinite, hprod]
 
-/-- Over a field `k`, the index of the stabilizer in `GL n k` of the standard basis columns indexed
-by `u : r ↪ n` casts in any field `K` with `q = (Nat.card k : K) ≠ 0` to
-`q ^ (card n * card r) * ∏ i ∈ Icc (card n - card r + 1) (card n), (1 - q⁻¹ ^ i)`. -/
+/-- Over a field {lean}`k`, the index of the stabilizer in {lean}`GL n k` of the standard basis
+columns indexed by $`u : r \hookrightarrow n` casts in any field {lean}`K` with
+{lean}`(Nat.card k : K) ≠ 0`, writing $`q` for {lean}`(Nat.card k : K)`, to
+$`q^{\operatorname{card}(n) \cdot \operatorname{card}(r)} \cdot \prod_{i \in \operatorname{Icc}(\operatorname{card}(n) - \operatorname{card}(r) + 1, \operatorname{card}(n))} (1 - (q^{-1})^i)`.
+-/
 theorem cast_index_stabilizer_submatrix_one {K : Type*} [Field K]
     (hq : (Nat.card k : K) ≠ 0) (u : r ↪ n) :
     ((MulAction.stabilizer (GL n k) ((1 : Matrix n n k).submatrix id u)).index : K) =

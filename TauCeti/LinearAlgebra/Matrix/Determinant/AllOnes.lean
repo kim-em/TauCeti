@@ -10,18 +10,23 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.Tactic.FieldSimp
 import TauCeti.LinearAlgebra.Charpoly.Nilpotent
 import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with a power equal to the all-ones matrix
 
-Let `A` be a square matrix on `N` indices over a field whose rows and columns all sum to `k`, and
-some power of which is the all-ones matrix `J`, as for the adjacency matrix of a de Bruijn graph.
-Removing from `A` its component `(k / N) • J` leaves a nilpotent matrix
-(`Matrix.isNilpotent_sub_div_smul`), and so the Laplacian `k • 1 - A` plus `J` has determinant
-`N * k ^ (N - 1)` (`Matrix.det_smul_one_sub_add_of_one`), with no eigenvalue computation.
+Let $`A` be a square matrix on $`N` indices over a field whose rows and columns all sum to $`k`, and
+some power of which is the all-ones matrix $`J`, as for the adjacency matrix of a de Bruijn graph.
+Removing from $`A` its component $`(k / N) \cdot J` leaves a nilpotent matrix
+({forward}`Matrix.isNilpotent_sub_div_smul`), and so the Laplacian $`k \cdot 1 - A` plus $`J` has
+determinant $`N \cdot k^{N - 1}` ({forward}`Matrix.det_smul_one_sub_add_of_one`), with no eigenvalue
+computation.
 
-The determinant comes from the factorization of `k • 1 - A + J` as the product of
-`k • 1 - B`, for the nilpotent `B = A - (k / N) • J`, and a rank-one perturbation of the identity.
+The determinant comes from the factorization of $`k \cdot 1 - A + J` as the product of
+$`k \cdot 1 - B`, for the nilpotent $`B = A - (k / N) \cdot J`, and a rank-one perturbation of the
+identity.
 -/
 
 public section
@@ -32,8 +37,8 @@ namespace Matrix
 
 variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K] {A J : Matrix ι ι K} {k N : K}
 
-/-- If `J * A = k • J`, `J * J = N • J` and `A ^ n = J`, then removing from `A` its component
-`(k / N) • J` leaves a nilpotent matrix. -/
+/-- If $`J \cdot A = k \cdot J`, $`J \cdot J = N \cdot J` and $`A^n = J`, then removing from
+{lean}`A` its component $`(k / N) \cdot J` leaves a nilpotent matrix. -/
 theorem isNilpotent_sub_div_smul {n : ℕ} (hN : N ≠ 0) (hJA : J * A = k • J)
     (hJJ : J * J = N • J) (hpow : A ^ n = J) : IsNilpotent (A - (k / N) • J) := by
   have hJB : J * (A - (k / N) • J) = 0 := by
@@ -47,8 +52,8 @@ theorem isNilpotent_sub_div_smul {n : ℕ} (hN : N ≠ 0) (hJA : J * A = k • J
     | succ m ih => rw [pow_succ, ih, Matrix.mul_assoc, hBB, ← Matrix.mul_assoc, ← pow_succ]
   exact ⟨n + 1, by rw [hpowB, hpow, hJB]⟩
 
-/-- If `J * A = k • J` and `A ^ n = J` for the all-ones matrix `J` on `N` indices, with
-`k ≠ 0` and `N ≠ 0` in the field, then `det (k • 1 - A + J) = N * k ^ (N - 1)`. -/
+/-- If $`J \cdot A = k \cdot J` and $`A^n = J` for the all-ones matrix $`J` on $`N` indices, with
+$`k \ne 0` and $`N \ne 0` in the field, then $`\det (k \cdot 1 - A + J) = N \cdot k^{N - 1}`. -/
 theorem det_smul_one_sub_add_of_one {n : ℕ} (hk : k ≠ 0)
     (hN : (Fintype.card ι : K) ≠ 0)
     (hJA : of (fun _ _ ↦ 1) * A = k • of (fun _ _ ↦ 1)) (hpow : A ^ n = of fun _ _ ↦ 1) :

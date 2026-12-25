@@ -23,86 +23,99 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Ba
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Block
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Borel subgroup of `GL₂`
+# The Borel subgroup of $`\operatorname{GL}_2`
 
-The **Borel subgroup** `B` of `GL₂` is the `Fin 2` specialization of
-`TauCeti.upperTriangularGroup`, the subgroup of invertible upper-triangular matrices. It is the
-standard minimal parabolic: over a finite field it is the subgroup from which the principal
-series `Ind_B^{GL₂}(α ⊗ β)` is induced, and its index `q + 1` is the dimension of that induced
-representation.
+The *Borel subgroup* $`B` of $`\operatorname{GL}_2` is the {lean}`Fin 2` specialization of
+{name}`TauCeti.upperTriangularGroup`, the subgroup of invertible upper-triangular matrices. It is
+the standard minimal parabolic: over a finite field it is the subgroup from which the principal
+series $`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` is induced, and its index
+$`q + 1` is the dimension of that induced representation.
 
 Everything except the two counting results is proved over an arbitrary commutative ring, where the
 subgroup already makes sense: upper-triangular matrices are closed under multiplication, and the
 inverse of an invertible one is again upper triangular by
-`Matrix.blockTriangular_inv_of_blockTriangular`. The constructor `TauCeti.GL2Borel.mk`, which does
-not mention the subgroup, needs only a ring. Two facts organize the subgroup:
+{name}`Matrix.blockTriangular_inv_of_blockTriangular`. The constructor
+{forward}`TauCeti.GL2Borel.mk`, which does not mention the subgroup, needs only a ring. Two facts
+organize the subgroup:
 
-* the two diagonal entries of an element of `B` are units, and reading them off is a **group
-  homomorphism** `TauCeti.GL2Borel.diag : B →* Rˣ × Rˣ`, the diagonal projection; it is split by
-  the **split torus** `T`, the diagonal matrices `TauCeti.GL2Borel.torusHom : Rˣ × Rˣ →* B`, which
-  is a section of it, and it is by composing with `TauCeti.GL2Borel.diag` that a pair of characters
-  `α, β` of `Rˣ` inflates to a character of `B`;
-* the kernel of the diagonal projection is the **unipotent radical** `U`, the image of
-  `TauCeti.GL2Borel.unipotentHom`, and every element of `B` factors as a torus element times a
-  unipotent one (`TauCeti.GL2Borel.eq_torusHom_mul_unipotentHom`) — the decomposition `B = T U`.
-  Coordinatewise this is the bijection `B ≃ (Rˣ × Rˣ) × R` (`TauCeti.GL2Borel.equivProd`), the
-  upper-right entry being the free coordinate.
+* the two diagonal entries of an element of $`B` are units, and reading them off is a *group
+  homomorphism* {forward}`TauCeti.GL2Borel.diag` $`B \to R^x \times R^x`, the diagonal projection;
+  it is split by the *split torus* $`T`, the diagonal matrices {forward}`TauCeti.GL2Borel.torusHom`
+  $`R^x \times R^x \to B`, which is a section of it, and it is by composing with
+  {forward}`TauCeti.GL2Borel.diag` that a pair of characters $`\alpha, \beta` of $`R^x` inflates to
+  a character of $`B`;
+* the kernel of the diagonal projection is the *unipotent radical* $`U`, the image of
+  {forward}`TauCeti.GL2Borel.unipotentHom`, and every element of $`B` factors as a torus element
+  times a unipotent one ({forward}`TauCeti.GL2Borel.eq_torusHom_mul_unipotentHom`) — the
+  decomposition $`B = T U`. Coordinatewise this is the bijection
+  $`B \simeq (R^x \times R^x) \times R` ({forward}`TauCeti.GL2Borel.equivProd`), the upper-right
+  entry being the free coordinate.
 
-Over a finite field with `q` elements these give `|B| = q (q - 1)²` and hence `[GL₂(𝔽_q) : B] =
-q + 1`, the number of points of the projective line.
+Over a finite field with $`q` elements these give $`|B| = q (q - 1)^2` and hence
+$`[\operatorname{GL}_2(\mathbb{F}_q) : B] = q + 1`, the number of points of the projective line.
 
-The kernel of the upper-left diagonal coordinate is the subgroup `TauCeti.GL2Gamma1` of matrices
-`!![1, b; 0, d]`, of relative index `#Rˣ` in `B`. Over `ℤ / N`, the congruence subgroups `Γ₀(N)`
-and `Γ₁(N)` are the preimages of `B` and `TauCeti.GL2Gamma1` under the reduction
-`SL(2, ℤ) → GL₂(ℤ / N)`, and these are the levels of the modular curves `X₀(N)` and `X₁(N)`; both
-map onto the units under the determinant.
+The kernel of the upper-left diagonal coordinate is the subgroup {forward}`TauCeti.GL2Gamma1` of
+matrices {forward_lean}`!![1, b; 0, d]`, of relative index $`\#R^x` in $`B`. Over $`\mathbb{Z} / N`,
+the congruence subgroups $`\Gamma_0(N)` and $`\Gamma_1(N)` are the preimages of $`B` and
+{forward}`TauCeti.GL2Gamma1` under the reduction
+$`\operatorname{SL}(2, \mathbb{Z}) \to \operatorname{GL}_2(\mathbb{Z} / N)`, and these are the
+levels of the modular curves $`X_0(N)` and $`X_1(N)`; both map onto the units under the determinant.
 
 ## Main definitions
 
-* `TauCeti.GL2Borel R`: the upper-triangular subgroup of `GL (Fin 2) R`.
-* `TauCeti.GL2Borel.mk`: the element of `GL (Fin 2) R` with prescribed diagonal units and
-  upper-right entry; it lies in `TauCeti.GL2Borel R`.
-* `TauCeti.GL2Borel.diag`: the two diagonal entries of an element of the Borel subgroup, as a
-  homomorphism to `Rˣ × Rˣ`, and `TauCeti.GL2Borel.torusHom`, the split torus, its homomorphic
-  section.
-* `TauCeti.GL2Borel.unipotentHom`: the unipotent radical, `Matrix.GeneralLinearGroup.upperRightHom`
-  seen as an additive character valued in the Borel subgroup.
-* `TauCeti.GL2Borel.equivProd`: the bijection `B ≃ (Rˣ × Rˣ) × R`.
-* `TauCeti.GL2Gamma1 R`: the subgroup of `GL (Fin 2) R` of matrices `!![1, b; 0, d]`.
+* {forward}`TauCeti.GL2Borel` $`R`: the upper-triangular subgroup of
+  $`\operatorname{GL}(\operatorname{Fin}(2), R)`.
+* {forward}`TauCeti.GL2Borel.mk`: the element of $`\operatorname{GL}(\operatorname{Fin}(2), R)` with
+  prescribed diagonal units and upper-right entry; it lies in {forward}`TauCeti.GL2Borel` $`R`.
+* {forward}`TauCeti.GL2Borel.diag`: the two diagonal entries of an element of the Borel subgroup, as
+  a homomorphism to $`R^x \times R^x`, and {forward}`TauCeti.GL2Borel.torusHom`, the split torus,
+  its homomorphic section.
+* {forward}`TauCeti.GL2Borel.unipotentHom`: the unipotent radical,
+  {name}`Matrix.GeneralLinearGroup.upperRightHom` seen as an additive character valued in the Borel
+  subgroup.
+* {forward}`TauCeti.GL2Borel.equivProd`: the bijection $`B \simeq (R^x \times R^x) \times R`.
+* {forward}`TauCeti.GL2Gamma1` $`R`: the subgroup of $`\operatorname{GL}(\operatorname{Fin}(2), R)`
+  of matrices {forward_lean}`!![1, b; 0, d]`.
 
 ## Main results
 
-* `TauCeti.GL2Borel.mem_iff_exists_mk`: an element of `GL₂` is upper triangular exactly when it is
-  `!![a, b; 0, d]` for units `a`, `d`.
-* `TauCeti.GL2Borel.mem_ker_diag_iff`: the kernel of `TauCeti.GL2Borel.diag` is the unipotent
-  radical, the image of `TauCeti.GL2Borel.unipotentHom`.
-* `TauCeti.GL2Borel.eq_torusHom_mul_unipotentHom`: the decomposition `B = T U`.
-* `TauCeti.GL2Borel.det_diag`: the determinant of an element of `B` is the product of its two
-  diagonal entries.
-* `TauCeti.GL2Borel.exists_det_sub_algebraMap_eq_zero`: a matrix with an upper-triangular conjugate
-  has an eigenvalue in the base ring.
-* `TauCeti.GL2Borel.card_eq`: `|B| = q (q - 1)²` over a finite field with `q` elements.
-* `TauCeti.GL2Borel.index_eq`: `[GL₂(𝔽_q) : B] = q + 1`.
-* `TauCeti.GL2Gamma1.relIndex_GL2Borel`: `[B : Γ₁] = #Rˣ`.
-* `TauCeti.GL2Borel.map_det`, `TauCeti.GL2Gamma1.map_det`: the determinant maps `B` and `Γ₁` onto
-  `Rˣ`.
+* {forward}`TauCeti.GL2Borel.mem_iff_exists_mk`: an element of $`\operatorname{GL}_2` is upper
+  triangular exactly when it is {forward_lean}`!![a, b; 0, d]` for units $`a`, $`d`.
+* {forward}`TauCeti.GL2Borel.mem_ker_diag_iff`: the kernel of {forward}`TauCeti.GL2Borel.diag` is
+  the unipotent radical, the image of {forward}`TauCeti.GL2Borel.unipotentHom`.
+* {forward}`TauCeti.GL2Borel.eq_torusHom_mul_unipotentHom`: the decomposition $`B = T U`.
+* {forward}`TauCeti.GL2Borel.det_diag`: the determinant of an element of $`B` is the product of its
+  two diagonal entries.
+* {forward}`TauCeti.GL2Borel.exists_det_sub_algebraMap_eq_zero`: a matrix with an upper-triangular
+  conjugate has an eigenvalue in the base ring.
+* {forward}`TauCeti.GL2Borel.card_eq`: $`|B| = q (q - 1)^2` over a finite field with $`q` elements.
+* {forward}`TauCeti.GL2Borel.index_eq`: $`[\operatorname{GL}_2(\mathbb{F}_q) : B] = q + 1`.
+* {forward}`TauCeti.GL2Gamma1.relIndex_GL2Borel`: $`[B : \Gamma_1] = \#R^x`.
+* {forward}`TauCeti.GL2Borel.map_det`, {forward}`TauCeti.GL2Gamma1.map_det`: the determinant maps
+  $`B` and $`\Gamma_1` onto $`R^x`.
 
 ## Implementation notes
 
-The name follows the `GL2` prefix shared by this family of objects (`TauCeti.GL2Borel`,
-`TauCeti.GL2PrincipalSeries`, `TauCeti.GL2Steinberg`, `TauCeti.GL2NonSplitTorus`), rather than being
-placed in the `Matrix.GeneralLinearGroup` namespace.
+The name follows the {lit}`GL2` prefix shared by this family of objects
+({forward}`TauCeti.GL2Borel`,
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Basic")}`TauCeti.GL2PrincipalSeries`,
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Steinberg")}`TauCeti.GL2Steinberg`,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonSplitTorus.Basic")}`TauCeti.GL2NonSplitTorus`),
+rather than being placed in the {name}`Matrix.GeneralLinearGroup` namespace.
 
-The subgroup is the `Fin 2` specialization of `TauCeti.upperTriangularGroup`. Its public membership
-lemma is nevertheless stated as the concrete condition `g 1 0 = 0`, because that is what the
-coordinate proofs below use; `TauCeti.blockTriangular_id_iff` identifies this condition with the
-general upper-triangular predicate.
+The subgroup is the {lean}`Fin 2` specialization of {name}`TauCeti.upperTriangularGroup`. Its public
+membership lemma is nevertheless stated as the concrete condition $`g(1, 0) = 0`, because that is
+what the coordinate proofs below use; {forward}`TauCeti.blockTriangular_id_iff` identifies this
+condition with the general upper-triangular predicate.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
 -/
 
 public section
@@ -113,8 +126,8 @@ open Matrix
 
 universe u
 
-/-- In size `2`, block triangularity for `id : Fin 2 → Fin 2` is the single vanishing condition on
-the lower-left entry. -/
+/-- In size $`2`, block triangularity for {lean}`id : Fin 2 → Fin 2` is the single vanishing
+condition on the lower-left entry. -/
 @[simp]
 theorem blockTriangular_id_iff {R : Type u} [Zero R] {M : Matrix (Fin 2) (Fin 2) R} :
     M.BlockTriangular id ↔ M 1 0 = 0 := by
@@ -127,8 +140,8 @@ section Ring
 
 variable {R : Type u} [Ring R]
 
-/-- The invertible upper-triangular matrix `!![a, b; 0, d]` with prescribed diagonal units `a`, `d`
-and prescribed upper-right entry `b`. -/
+/-- The invertible upper-triangular matrix {forward_lean}`!![a, b; 0, d]` with prescribed diagonal
+units {lean}`a`, {lean}`d` and prescribed upper-right entry {lean}`b`. -/
 def mk (a d : Rˣ) (b : R) : GL (Fin 2) R where
   val := !![(a : R), b; 0, (d : R)]
   -- The inverse is written out, so no invertibility side condition is discharged twice.
@@ -148,20 +161,21 @@ theorem coe_mk (a d : Rˣ) (b : R) :
   (rfl)
 
 /-- Upper-triangular matrices multiply diagonal entry by diagonal entry, and the upper-right entry
-of the product is `a b' + b d'`. -/
+of the product is {lean}`a * b' + b * d'`. -/
 @[simp]
 theorem mk_mul_mk (a d a' d' : Rˣ) (b b' : R) :
     (mk a d b * mk a' d' b' : GL (Fin 2) R) = mk (a * a') (d * d') (a * b' + b * d') := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The identity matrix is `!![1, 0; 0, 1]`. -/
+/-- The identity matrix is {lean}`!![1, 0; 0, 1]`. -/
 @[simp]
 theorem mk_one_one_zero : (mk 1 1 0 : GL (Fin 2) R) = 1 := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   fin_cases i <;> fin_cases j <;> simp
 
-/-- The inverse of `!![a, b; 0, d]` is `!![a⁻¹, -a⁻¹ b d⁻¹; 0, d⁻¹]`. -/
+/-- The inverse of {forward_lean}`!![a, b; 0, d]` is
+$`\begin{pmatrix} a^{-1} & -a^{-1} b d^{-1} \\ 0 & d^{-1} \end{pmatrix}`. -/
 @[simp]
 theorem inv_mk (a d : Rˣ) (b : R) :
     (mk a d b : GL (Fin 2) R)⁻¹ = mk a⁻¹ d⁻¹ (-((a⁻¹ : Rˣ) * b * (d⁻¹ : Rˣ))) :=
@@ -175,8 +189,8 @@ section CommRing
 
 variable (R : Type u) [CommRing R]
 
-/-- The **Borel subgroup** of `GL₂`, obtained by specializing the general upper-triangular
-subgroup to `Fin 2`. -/
+/-- The *Borel subgroup* of $`\operatorname{GL}_2`, obtained by specializing the general
+upper-triangular subgroup to {lean}`Fin 2`. -/
 abbrev GL2Borel : Subgroup (GL (Fin 2) R) := upperTriangularGroup (Fin 2) R
 
 namespace GL2Borel
@@ -209,8 +223,8 @@ theorem apply_one_zero (g : GL2Borel R) :
 
 variable (R)
 
-/-- The unipotent radical sits inside the Borel subgroup: `Matrix.GeneralLinearGroup.upperRightHom`
-sends `b` to `!![1, b; 0, 1]`. -/
+/-- The unipotent radical sits inside the Borel subgroup:
+{name}`Matrix.GeneralLinearGroup.upperRightHom` sends {lean}`b` to {lean}`!![1, b; 0, 1]`. -/
 theorem upperRightHom_mem (b : R) :
     Matrix.GeneralLinearGroup.upperRightHom b ∈ GL2Borel R := by
   apply mem_iff.mpr
@@ -227,8 +241,8 @@ theorem mk_mem (a d : Rˣ) (b : R) : mk a d b ∈ GL2Borel R := by
   apply mem_iff.mpr
   simp
 
-/-- The **diagonal projection**: the general diagonal projection specialized to `Fin 2`, with its
-two coordinates packaged as a pair of units. -/
+/-- The *diagonal projection*: the general diagonal projection specialized to {lean}`Fin 2`, with
+its two coordinates packaged as a pair of units. -/
 def diag : GL2Borel R →* Rˣ × Rˣ :=
   (MonoidHom.mk' (fun t : Fin 2 → Rˣ ↦ (t 0, t 1)) fun _ _ ↦ rfl).comp
     (UpperTriangularGroup.diag (m := Fin 2) (R := R))
@@ -267,14 +281,14 @@ theorem det_diag (g : GL2Borel R) :
     Matrix.det_of_isUpperTriangular (blockTriangular_id_iff.mpr (apply_one_zero g)),
     Fin.prod_univ_two]
 
-/-- The determinant of `!![a, b; 0, d]` is `a * d`. -/
+/-- The determinant of {forward_lean}`!![a, b; 0, d]` is $`a \cdot d`. -/
 @[simp]
 theorem det_mk (a d : Rˣ) (b : R) : Matrix.GeneralLinearGroup.det (mk a d b) = a * d := by
   simpa using det_diag ⟨mk a d b, mk_mem a d b⟩
 
-/-- The **split torus** `T`, as a homomorphic section of `TauCeti.GL2Borel.diag`: the diagonal
-matrix `!![a, 0; 0, d]`. Its existence is what upgrades the bijection
-`TauCeti.GL2Borel.equivProd` to a genuine splitting `B = T U`. -/
+/-- The *split torus* $`T`, as a homomorphic section of {name}`TauCeti.GL2Borel.diag`: the diagonal
+matrix {forward_lean}`!![a, 0; 0, d]`. Its existence is what upgrades the bijection
+{forward}`TauCeti.GL2Borel.equivProd` to a genuine splitting $`B = T U`. -/
 def torusHom : Rˣ × Rˣ →* GL2Borel R :=
   (UpperTriangularGroup.diagonalHom (m := Fin 2) (R := R)).comp <|
     MonoidHom.mk' (fun p : Rˣ × Rˣ ↦ ![p.1, p.2]) fun _ _ ↦ by
@@ -293,14 +307,14 @@ theorem coe_torusHom (p : Rˣ × Rˣ) :
 theorem diag_torusHom (p : Rˣ × Rˣ) : diag (torusHom p) = p := by
   ext <;> simp
 
-/-- The diagonal projection is surjective: the diagonal matrix `!![a, 0; 0, d]` realizes
-`(a, d)`. -/
+/-- The diagonal projection is surjective: the diagonal matrix {forward_lean}`!![a, 0; 0, d]`
+realizes $`(a, d)`. -/
 theorem diag_surjective : Function.Surjective (diag (R := R)) := fun p ↦
   ⟨torusHom p, diag_torusHom p⟩
 
-/-- The **unipotent radical** `U`, as an additive character valued in the Borel subgroup: `b` is
-sent to `!![1, b; 0, 1]`. It is `Matrix.GeneralLinearGroup.upperRightHom` with its codomain
-restricted to `B`. -/
+/-- The *unipotent radical* $`U`, as an additive character valued in the Borel subgroup: $`b` is
+sent to {forward_lean}`!![1, b; 0, 1]`. It is {name}`Matrix.GeneralLinearGroup.upperRightHom` with
+its codomain restricted to $`B`. -/
 def unipotentHom : AddChar R (GL2Borel R) where
   toFun b := ⟨Matrix.GeneralLinearGroup.upperRightHom b, upperRightHom_mem R b⟩
   map_zero_eq_one' := Subtype.ext (Matrix.GeneralLinearGroup.upperRightHom.map_zero_eq_one)
@@ -312,15 +326,15 @@ theorem coe_unipotentHom (b : R) :
     ((unipotentHom b : GL2Borel R) : GL (Fin 2) R) = Matrix.GeneralLinearGroup.upperRightHom b :=
   (rfl)
 
-/-- The unipotent radical is diagonally trivial: both diagonal entries of `!![1, b; 0, 1]`
-are `1`. -/
+/-- The unipotent radical is diagonally trivial: both diagonal entries of {lean}`!![1, b; 0, 1]`
+are $`1`. -/
 @[simp]
 theorem diag_unipotentHom (b : R) : diag (unipotentHom b) = 1 := by
   ext <;> simp [Matrix.GeneralLinearGroup.upperRightHom]
 
-/-- The kernel of the diagonal projection is the **unipotent radical**: the elements of the Borel
-subgroup with both diagonal entries `1`, that is, the image of
-`TauCeti.GL2Borel.unipotentHom`. -/
+/-- The kernel of the diagonal projection is the *unipotent radical*: the elements of the Borel
+subgroup with both diagonal entries $`1`, that is, the image of
+{name}`TauCeti.GL2Borel.unipotentHom`. -/
 theorem mem_ker_diag_iff (g : GL2Borel R) :
     g ∈ (diag (R := R)).ker ↔ ∃ b : R, g = unipotentHom b := by
   constructor
@@ -338,7 +352,7 @@ theorem mem_ker_diag_iff (g : GL2Borel R) :
   · rintro ⟨b, rfl⟩
     exact MonoidHom.mem_ker.mpr (diag_unipotentHom b)
 
-/-- **The Borel subgroup is `T U`**: every element of `B` is the diagonal matrix carrying its two
+/-- *The Borel subgroup is $`T U`*: every element of $`B` is the diagonal matrix carrying its two
 torus coordinates times the unipotent matrix carrying the remaining upper-right coordinate. -/
 theorem eq_torusHom_mul_unipotentHom (g : GL2Borel R) :
     g = torusHom (diag g) *
@@ -356,10 +370,10 @@ theorem eq_torusHom_mul_unipotentHom (g : GL2Borel R) :
     simp [diag_eq, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.GeneralLinearGroup.upperRightHom, h]
 
-/-- **Coordinates on the Borel subgroup**: an element of `B` is exactly a pair of diagonal units
+/-- *Coordinates on the Borel subgroup*: an element of $`B` is exactly a pair of diagonal units
 together with a free upper-right entry. This is the set-level form of the decomposition
-`TauCeti.GL2Borel.eq_torusHom_mul_unipotentHom` into the split torus and the unipotent radical; it
-is what the cardinality count below runs on. -/
+{name}`TauCeti.GL2Borel.eq_torusHom_mul_unipotentHom` into the split torus and the unipotent
+radical; it is what the cardinality count below runs on. -/
 def equivProd : GL2Borel R ≃ (Rˣ × Rˣ) × R where
   toFun g := (diag g, ((g : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1)
   invFun p := ⟨mk p.1.1 p.1.2 p.2, mk_mem _ _ _⟩
@@ -382,8 +396,8 @@ theorem equivProd_symm_apply (p : (Rˣ × Rˣ) × R) :
     (equivProd (R := R)).symm p = ⟨mk p.1.1 p.1.2 p.2, mk_mem _ _ _⟩ :=
   (rfl)
 
-/-- **Normal form**: an element of `GL₂` is upper triangular exactly when it is `!![a, b; 0, d]`
-for two units `a`, `d` and a scalar `b`. -/
+/-- *Normal form*: an element of $`\operatorname{GL}_2` is upper triangular exactly when it is
+{forward_lean}`!![a, b; 0, d]` for two units $`a`, $`d` and a scalar $`b`. -/
 theorem mem_iff_exists_mk {g : GL (Fin 2) R} :
     g ∈ GL2Borel R ↔ ∃ (a d : Rˣ) (b : R), g = mk a d b := by
   refine ⟨fun hg => ⟨(diag ⟨g, hg⟩).1, (diag ⟨g, hg⟩).2,
@@ -392,9 +406,10 @@ theorem mem_iff_exists_mk {g : GL (Fin 2) R} :
   · rintro ⟨a, d, b, rfl⟩
     exact mk_mem a d b
 
-/-- If some conjugate of `u : GL (Fin 2) R` is upper triangular then `u` has an eigenvalue in the
-base ring: writing `a` for the upper-left entry of that conjugate, `det (u - a) = 0`. This is the
-eigenvalue that an element of the non-split torus has to be shown not to have. -/
+/-- If some conjugate of {lean}`u : GL (Fin 2) R` is upper triangular then {lean}`u` has an
+eigenvalue in the base ring: writing $`a` for the upper-left entry of that conjugate,
+$`\det (u - a) = 0`. This is the eigenvalue that an element of the non-split torus has to be shown
+not to have. -/
 theorem exists_det_sub_algebraMap_eq_zero {u g : GL (Fin 2) R}
     (h : g * u * g⁻¹ ∈ GL2Borel R) :
     ∃ a : R,
@@ -419,7 +434,7 @@ theorem exists_det_sub_algebraMap_eq_zero {u g : GL (Fin 2) R}
 
 variable (R)
 
-/-- The Borel subgroup is proper: the swap `!![0, 1; 1, 0]` is invertible but not upper
+/-- The Borel subgroup is proper: the swap {lean}`!![0, 1; 1, 0]` is invertible but not upper
 triangular. -/
 theorem ne_top [Nontrivial R] : GL2Borel R ≠ ⊤ := by
   have hdet : IsUnit (Matrix.det !![(0 : R), 1; 1, 0]) := by
@@ -431,17 +446,18 @@ theorem ne_top [Nontrivial R] : GL2Borel R ≠ ⊤ := by
 
 variable {R}
 
-/-- The Borel subgroup contains `-1`. -/
+/-- The Borel subgroup contains $`-1`. -/
 theorem neg_one_mem : (-1 : GL (Fin 2) R) ∈ GL2Borel R :=
   mem_iff.mpr (by simp)
 
 end GL2Borel
 
-/-- **`Γ₁` in `GL₂`**: the invertible matrices `!![1, b; 0, d]`, the kernel of the upper-left
-diagonal coordinate of the Borel subgroup. Under the adjugate right action
-`(P, Q)ᵀ · !![a, b; c, d] = (d P - b Q, -c P + a Q)ᵀ` on column frames `(P, Q)ᵀ` of a free module of
-rank two, it is the stabiliser of the second vector `Q`. Over `ℤ / N` its preimage in `SL(2, ℤ)` is
-the congruence subgroup `Γ₁(N)`, and it is the level of the points of exact order `N`. -/
+/-- *$`\Gamma_1` in $`\operatorname{GL}_2`*: the invertible matrices {forward_lean}`!![1, b; 0, d]`,
+the kernel of the upper-left diagonal coordinate of the Borel subgroup. Under the adjugate right
+action $`(P, Q)^T \cdot \begin{pmatrix} a & b \\ c & d \end{pmatrix} = (d P - b Q, -c P + a Q)^T` on
+column frames $`(P, Q)^T` of a free module of rank two, it is the stabiliser of the second vector
+$`Q`. Over $`\mathbb{Z} / N` its preimage in $`\operatorname{SL}(2, \mathbb{Z})` is the congruence
+subgroup $`\Gamma_1(N)`, and it is the level of the points of exact order $`N`. -/
 def GL2Gamma1 : Subgroup (GL (Fin 2) R) :=
   ((MonoidHom.fst Rˣ Rˣ).comp (GL2Borel.diag (R := R))).ker.map (GL2Borel R).subtype
 
@@ -464,24 +480,25 @@ theorem mem_iff {g : GL (Fin 2) R} :
 theorem le_GL2Borel : GL2Gamma1 R ≤ GL2Borel R :=
   fun _ hg ↦ GL2Borel.mem_iff.mpr (mem_iff.mp hg).2
 
-/-- Inside the Borel subgroup, `Γ₁` is the kernel of the upper-left diagonal coordinate. -/
+/-- Inside the Borel subgroup, $`\Gamma_1` is the kernel of the upper-left diagonal coordinate. -/
 theorem subgroupOf_GL2Borel :
     (GL2Gamma1 R).subgroupOf (GL2Borel R) =
       ((MonoidHom.fst Rˣ Rˣ).comp (GL2Borel.diag (R := R))).ker :=
   Subgroup.comap_map_eq_self_of_injective (GL2Borel R).subtype_injective _
 
-/-- **`[B : Γ₁] = #Rˣ`**: the upper-left diagonal coordinate maps the Borel subgroup onto the
-units, with kernel `Γ₁`. -/
+/-- *$`[B : \Gamma_1] = \#R^x`*: the upper-left diagonal coordinate maps the Borel subgroup onto the
+units, with kernel $`\Gamma_1`. -/
 theorem relIndex_GL2Borel : (GL2Gamma1 R).relIndex (GL2Borel R) = Nat.card Rˣ := by
   rw [Subgroup.relIndex, subgroupOf_GL2Borel, Subgroup.index_ker,
     MonoidHom.range_eq_top_of_surjective _ (Prod.fst_surjective.comp GL2Borel.diag_surjective),
     Subgroup.card_top]
 
-/-- The determinant maps `Γ₁` onto the units: `!![1, 0; 0, u]` has determinant `u`. -/
+/-- The determinant maps $`\Gamma_1` onto the units: {forward_lean}`!![1, 0; 0, u]` has determinant
+$`u`. -/
 theorem map_det : (GL2Gamma1 R).map Matrix.GeneralLinearGroup.det = ⊤ :=
   eq_top_iff.mpr fun u _ ↦ ⟨GL2Borel.mk 1 u 0, mem_iff.mpr (by simp), by simp⟩
 
-/-- `-1` lies in `Γ₁` exactly when `-1 = 1` in `R`. -/
+/-- $`-1` lies in $`\Gamma_1` exactly when $`-1 = 1` in {lean}`R`. -/
 theorem neg_one_mem_iff : (-1 : GL (Fin 2) R) ∈ GL2Gamma1 R ↔ (-1 : R) = 1 := by
   simp
 
@@ -500,16 +517,17 @@ variable (F : Type u) [Field F] [Fintype F]
 
 namespace GL2Borel
 
-/-- **The order of the Borel subgroup** of `GL₂(𝔽_q)` is `q (q - 1)²`: two diagonal units and one
-free upper-right entry. -/
+/-- *The order of the Borel subgroup* of $`\operatorname{GL}_2(\mathbb{F}_q)` is $`q (q - 1)^2`: two
+diagonal units and one free upper-right entry. -/
 theorem card_eq :
     Nat.card (GL2Borel F) = Fintype.card F * (Fintype.card F - 1) ^ 2 := by
   rw [Nat.card_congr (equivProd (R := F)), Nat.card_prod, Nat.card_prod, Nat.card_units,
     Nat.card_eq_fintype_card]
   ring
 
-/-- **The index of the Borel subgroup** of `GL₂(𝔽_q)` is `q + 1`, the number of points of the
-projective line — hence the dimension of the principal series induced from `B`. -/
+/-- *The index of the Borel subgroup* of $`\operatorname{GL}_2(\mathbb{F}_q)` is $`q + 1`, the
+number of points of the projective line — hence the dimension of the principal series induced from
+$`B`. -/
 theorem index_eq : (GL2Borel F).index = Fintype.card F + 1 := by
   have hq2 : 2 ≤ Fintype.card F := Fintype.one_lt_card
   have hpos : 0 < Fintype.card F * (Fintype.card F - 1) ^ 2 :=

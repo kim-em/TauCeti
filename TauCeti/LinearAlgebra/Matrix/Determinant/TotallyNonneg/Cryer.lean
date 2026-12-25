@@ -11,37 +11,41 @@ public import TauCeti.LinearAlgebra.Matrix.LU
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
 import TauCeti.LinearAlgebra.Matrix.Determinant.TotallyNonneg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cryer's leading-minor lemma for totally nonnegative matrices
 
-If `A` is a totally nonnegative square matrix over a strictly ordered commutative ring and
-`det A ≠ 0`, then every leading principal minor of `A` is strictly positive. This is the basic
+If $`A` is a totally nonnegative square matrix over a strictly ordered commutative ring and
+$`\det A \ne 0`, then every leading principal minor of $`A` is strictly positive. This is the basic
 nonsingularity step for the Gauss / bidiagonal factorization of invertible totally nonnegative
 matrices (Cryer 1973, 1976).
 
 ## Main results
 
-* `Matrix.leadingMinor_pos_of_isTotallyNonneg`: every leading principal minor of a totally
+* {forward}`Matrix.leadingMinor_pos_of_isTotallyNonneg`: every leading principal minor of a totally
   nonnegative matrix with nonzero determinant over a strictly ordered commutative ring is strictly
   positive.
 
 ## References
 
-* C. W. Cryer, *The LU-factorization of totally positive matrices*, Linear Algebra Appl. **7**
+* C. W. Cryer, _The LU-factorization of totally positive matrices_, Linear Algebra Appl. *7*
   (1973), 83–92.
-* C. W. Cryer, *Some properties of totally positive matrices*, Linear Algebra Appl. **15**
+* C. W. Cryer, _Some properties of totally positive matrices_, Linear Algebra Appl. *15*
   (1976), 1–25.
-* S. Fomin and A. Zelevinsky, *Total Positivity: Tests and Parametrizations*, Math. Intelligencer
-  **22** (2000), Lemma 15.
+* S. Fomin and A. Zelevinsky, _Total Positivity: Tests and Parametrizations_, Math. Intelligencer
+  *22* (2000), Lemma 15.
 -/
 
 public section
 
 namespace Matrix
 
-/-- For an `(n + 2) × (n + 2)` totally nonnegative matrix with nonzero determinant over a strictly
-ordered commutative ring, the leading `(n + 1) × (n + 1)` principal minor is strictly positive. -/
+/-- For an $`(n + 2) \times (n + 2)` totally nonnegative matrix with nonzero determinant over a
+strictly ordered commutative ring, the leading $`(n + 1) \times (n + 1)` principal minor is strictly
+positive. -/
 private theorem det_submatrix_succAbove_last_pos {R : Type*} [CommRing R] [PartialOrder R]
     [IsStrictOrderedRing R] {n : ℕ} {A : Matrix (Fin (n + 2)) (Fin (n + 2)) R}
     (hA : A.IsTotallyNonneg) (hdet : A.det ≠ 0) :
@@ -84,7 +88,7 @@ private theorem det_submatrix_succAbove_last_pos {R : Type*} [CommRing R] [Parti
     neg_nonneg.mp (hneg.symm ▸ mul_nonneg hA.det_nonneg hminor_nonneg)
   exact not_lt_of_ge hle (mul_pos hMi hMj)
 
-/-- **Cryer's lemma**: every leading principal minor of a totally nonnegative matrix with nonzero
+/-- *Cryer's lemma*: every leading principal minor of a totally nonnegative matrix with nonzero
 determinant over a strictly ordered commutative ring is strictly positive. -/
 theorem leadingMinor_pos_of_isTotallyNonneg {R : Type*} [CommRing R] [PartialOrder R]
     [IsStrictOrderedRing R] {n : ℕ} {A : Matrix (Fin n) (Fin n) R}

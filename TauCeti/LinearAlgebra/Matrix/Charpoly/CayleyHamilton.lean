@@ -10,29 +10,33 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Univ
 import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cayley–Hamilton identities
 
-By the Cayley–Hamilton theorem a square matrix `y` over a commutative ring `R` is a root of its
-characteristic polynomial `P`, so polynomials congruent modulo `P` take the same value at `y`. This
-file records the form of this in which the polynomials have coefficients in a commutative
-`R`-algebra `A` and are evaluated at the image of `y` over `A`: if `p * q ≡ δ` modulo the image of
-`P` in `A[X]`, with `δ` over `R`, then `p(y) * q(y)` is the image of `δ(y)`
-(`Matrix.aeval_map_mul_aeval_map_of_dvd`). In particular, when `δ(y)` is invertible so is `q(y)`
-(`Matrix.isUnit_aeval_map_of_dvd`): a polynomial in `y` with a polynomial inverse modulo `P` up to
-an invertible factor is an invertible frame over `A`.
+By the Cayley–Hamilton theorem a square matrix $`y` over a commutative ring $`R` is a root of its
+characteristic polynomial $`P`, so polynomials congruent modulo $`P` take the same value at $`y`.
+This file records the form of this in which the polynomials have coefficients in a commutative
+$`R`-algebra $`A` and are evaluated at the image of $`y` over $`A`: if $`p \cdot q \equiv \delta`
+modulo the image of $`P` in $`A[X]`, with $`\delta` over $`R`, then $`p(y) \cdot q(y)` is the image
+of $`\delta(y)` ({forward}`Matrix.aeval_map_mul_aeval_map_of_dvd`). In particular, when $`\delta(y)`
+is invertible so is $`q(y)` ({forward}`Matrix.isUnit_aeval_map_of_dvd`): a polynomial in $`y` with a
+polynomial inverse modulo $`P` up to an invertible factor is an invertible frame over $`A`.
 
 Over a commutative semiring, splitting the integer coefficients of the universal characteristic
 polynomial gives a positive-negative Cayley–Hamilton identity.
 
 ## Main results
 
-* `Matrix.exists_pow_card_add_sum_eq_sum`: a positive-negative Cayley–Hamilton identity over a
-  commutative semiring.
-* `Matrix.aeval_map_mul_aeval_map_of_dvd`: if `p * q ≡ δ` modulo the characteristic polynomial of
-  `y`, then `p(y) * q(y) = δ(y)` over `A`.
-* `Matrix.isUnit_aeval_map_of_dvd`: then `q(y)` is invertible over `A` when `δ(y)` is.
+* {forward}`Matrix.exists_pow_card_add_sum_eq_sum`: a positive-negative Cayley–Hamilton identity
+  over a commutative semiring.
+* {forward}`Matrix.aeval_map_mul_aeval_map_of_dvd`: if $`p \cdot q \equiv \delta` modulo the
+  characteristic polynomial of $`y`, then $`p(y) \cdot q(y) = \delta(y)` over $`A`.
+* {forward}`Matrix.isUnit_aeval_map_of_dvd`: then $`q(y)` is invertible over $`A` when $`\delta(y)`
+  is.
 -/
 
 public section
@@ -46,11 +50,10 @@ section Semiring
 variable {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
 
 /-- Positive-negative Cayley–Hamilton identity over any commutative semiring. The proof uses the
-weak transfer principle of Akian, Gaubert and Guterman,
-[*Linear independence over tropical semirings and beyond*](https://arxiv.org/abs/0812.3496),
-Theorem 3.3 and Example 3.9, starting from Mathlib's `Matrix.charpoly.univ` and
-`Matrix.aeval_self_charpoly`. Splitting the integer coefficients gives an identity over natural
-coefficients, which can be evaluated at `A`. -/
+weak transfer principle of Akian, Gaubert and Guterman, [_Linear independence over tropical
+semirings and beyond_](https://arxiv.org/abs/0812.3496), Theorem 3.3 and Example 3.9, starting from
+Mathlib's {name}`Matrix.charpoly.univ` and {name}`Matrix.aeval_self_charpoly`. Splitting the integer
+coefficients gives an identity over natural coefficients, which can be evaluated at {lean}`A`. -/
 theorem exists_pow_card_add_sum_eq_sum (A : Matrix n n R) :
     ∃ c₁ c₂ : Fin (Fintype.card n) → R,
       A ^ Fintype.card n + ∑ j : Fin (Fintype.card n), c₁ j • A ^ (j : ℕ) =
@@ -100,9 +103,9 @@ end Semiring
 
 variable {n R A : Type*} [Fintype n] [DecidableEq n] [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Products modulo the characteristic polynomial.** If `p * q ≡ δ` modulo the image in `A[X]` of
-the characteristic polynomial of `y`, then `p(y) * q(y)` is the image of `δ(y)` over `A`, by the
-Cayley–Hamilton theorem. -/
+/-- *Products modulo the characteristic polynomial.* If $`p \cdot q \equiv \delta` modulo the image
+in $`A[X]` of the characteristic polynomial of {lean}`y`, then $`p(y) \cdot q(y)` is the image of
+$`\delta(y)` over {lean}`A`, by the Cayley–Hamilton theorem. -/
 theorem aeval_map_mul_aeval_map_of_dvd {y : Matrix n n R} {p q : A[X]} {δ : R[X]}
     (h : y.charpoly.map (algebraMap R A) ∣ p * q - δ.map (algebraMap R A)) :
     aeval (y.map (algebraMap R A)) p * aeval (y.map (algebraMap R A)) q =
@@ -111,9 +114,9 @@ theorem aeval_map_mul_aeval_map_of_dvd {y : Matrix n n R} {p q : A[X]} {δ : R[X
     rwa [charpoly_map]
   rw [← map_mul, aeval_eq_aeval_of_dvd_sub (aeval_self_charpoly _) hY, aeval_map]
 
-/-- **A polynomial factor of an invertible matrix is invertible.** If `δ(y)` is invertible and
-`p * q ≡ δ` modulo the image in `A[X]` of the characteristic polynomial of `y`, then `q(y)` is
-invertible over `A`. -/
+/-- *A polynomial factor of an invertible matrix is invertible.* If $`\delta(y)` is invertible and
+$`p \cdot q \equiv \delta` modulo the image in $`A[X]` of the characteristic polynomial of
+{lean}`y`, then $`q(y)` is invertible over {lean}`A`. -/
 theorem isUnit_aeval_map_of_dvd {y : Matrix n n R} {δ : R[X]} {p q : A[X]}
     (hδ : IsUnit (aeval y δ))
     (h : y.charpoly.map (algebraMap R A) ∣ p * q - δ.map (algebraMap R A)) :

@@ -8,29 +8,36 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Constructions
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrizable matrix data of Cartan data
 
-Every `TauCeti.CartanDatum` carries a generalized Cartan matrix `cartan i j = ⟨αⱼ, hᵢ⟩` and a
-positive symmetrizer `dᵢ`, which assemble into a `TauCeti.SymmetrizableDatum` by forgetting the
-weight and coweight lattices (`TauCeti.CartanDatum.toSymmetrizableDatum`). Conversely, a
-nonsingular `TauCeti.SymmetrizableDatum` on a finite index type determines its simply connected
-`TauCeti.CartanDatum` (`TauCeti.SymmetrizableDatum.simplyConnectedCartanDatum`).
+Every {name}`TauCeti.CartanDatum` carries a generalized Cartan matrix
+$`\operatorname{cartan}(i, j) = \langle\alpha_j, h_i\rangle` and a positive symmetrizer $`d_i`,
+which assemble into a {name}`TauCeti.SymmetrizableDatum` by forgetting the weight and coweight
+lattices ({forward}`TauCeti.CartanDatum.toSymmetrizableDatum`). Conversely, a nonsingular
+{name}`TauCeti.SymmetrizableDatum` on a finite index type determines its simply connected
+{name}`TauCeti.CartanDatum` ({forward}`TauCeti.SymmetrizableDatum.simplyConnectedCartanDatum`).
 
-Dividing the symmetrizer of a `TauCeti.CartanDatum` on a finite index type by the greatest common
-divisor of its entries leaves the lattices, pairing, roots, coroots and reflections unchanged
-(`TauCeti.CartanDatum.normalizeSymmetrizer`), matching
-`TauCeti.SymmetrizableDatum.normalizeSymmetrizer` on the underlying matrix datum.
+Dividing the symmetrizer of a {name}`TauCeti.CartanDatum` on a finite index type by the greatest
+common divisor of its entries leaves the lattices, pairing, roots, coroots and reflections unchanged
+({forward}`TauCeti.CartanDatum.normalizeSymmetrizer`), matching
+{name}`TauCeti.SymmetrizableDatum.normalizeSymmetrizer` on the underlying matrix datum.
 
 ## Main definitions
 
-* `TauCeti.CartanDatum.toSymmetrizableDatum`: the underlying `SymmetrizableDatum` of a
-  `CartanDatum`.
-* `TauCeti.CartanDatum.normalizeSymmetrizer`: the same `CartanDatum` with its symmetrizer divided
-  by the greatest common divisor of its entries.
-* `TauCeti.SymmetrizableDatum.simplyConnectedCartanDatum`: the simply connected `CartanDatum` of a
-  nonsingular `SymmetrizableDatum`.
+* {forward}`TauCeti.CartanDatum.toSymmetrizableDatum`: the underlying
+  {forward_lean (ns := TauCeti.CartanDatum.Hom)}`SymmetrizableDatum` of a
+  {forward_lean (ns := TauCeti.CartanDatum.Hom)}`CartanDatum`.
+* {forward}`TauCeti.CartanDatum.normalizeSymmetrizer`: the same
+  {forward_lean (ns := TauCeti.CartanDatum.Hom)}`CartanDatum` with its symmetrizer divided by the
+  greatest common divisor of its entries.
+* {forward}`TauCeti.SymmetrizableDatum.simplyConnectedCartanDatum`: the simply connected
+  {forward_lean (ns := TauCeti.CartanDatum.Hom)}`CartanDatum` of a nonsingular
+  {forward_lean (ns := TauCeti.CartanDatum.Hom)}`SymmetrizableDatum`.
 -/
 
 public section
@@ -42,7 +49,7 @@ namespace CartanDatum
 variable {ι X Y X' Y' : Type*} [AddCommGroup X] [AddCommGroup Y]
   [AddCommGroup X'] [AddCommGroup Y'] (D : CartanDatum ι X Y)
 
-/-- The underlying `SymmetrizableDatum` of a Cartan datum, retaining its Cartan matrix and
+/-- The underlying {name}`SymmetrizableDatum` of a Cartan datum, retaining its Cartan matrix and
 symmetrizer while forgetting the lattices. -/
 def toSymmetrizableDatum : SymmetrizableDatum ι where
   cartan := D.cartan
@@ -61,7 +68,7 @@ lemma toSymmetrizableDatum_cartan : D.toSymmetrizableDatum.cartan = D.cartan := 
 lemma toSymmetrizableDatum_symmetrizer :
     D.toSymmetrizableDatum.symmetrizer = D.symmetrizer := (rfl)
 
-/-- A morphism of Cartan data preserves the underlying `SymmetrizableDatum`. -/
+/-- A morphism of Cartan data preserves the underlying {name}`SymmetrizableDatum`. -/
 lemma Hom.toSymmetrizableDatum_eq {D : CartanDatum ι X Y} {D' : CartanDatum ι X' Y'}
     (f : Hom D D') : D'.toSymmetrizableDatum = D.toSymmetrizableDatum := by
   ext : 1
@@ -72,8 +79,8 @@ section Normalize
 
 variable [Fintype ι]
 
-/-- The Cartan datum with the same weight and coweight lattices, pairing, roots and coroots as `D`,
-and with the symmetrizer divided by the greatest common divisor of its entries. -/
+/-- The Cartan datum with the same weight and coweight lattices, pairing, roots and coroots as
+{lean}`D`, and with the symmetrizer divided by the greatest common divisor of its entries. -/
 def normalizeSymmetrizer : CartanDatum ι X Y where
   pairing := D.pairing
   root := D.root
@@ -145,8 +152,9 @@ open Module
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (A : SymmetrizableDatum ι)
 
-/-- The simply connected Cartan datum associated to a nonsingular `SymmetrizableDatum`, on the
-coweight lattice `ℤ^ι` and its dual weight lattice `Hom(ℤ^ι, ℤ)`. -/
+/-- The simply connected Cartan datum associated to a nonsingular {name}`SymmetrizableDatum`, on the
+coweight lattice $`\mathbb{Z}^{\iota}` and its dual weight lattice
+$`\operatorname{Hom}(\mathbb{Z}^{\iota}, \mathbb{Z})`. -/
 def simplyConnectedCartanDatum (hdet : A.cartan.det ≠ 0) :
     CartanDatum ι (Dual ℤ (ι → ℤ)) (ι → ℤ) :=
   CartanDatum.simplyConnected A.cartan A.symmetrizer A.isGeneralizedCartan.diag

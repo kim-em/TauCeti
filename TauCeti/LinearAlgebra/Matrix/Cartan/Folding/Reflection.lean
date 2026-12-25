@@ -10,24 +10,26 @@ public import TauCeti.LinearAlgebra.FixedSubmodule.Permutation
 public import Mathlib.LinearAlgebra.Reflection
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral reflections on the diagram-fixed Cartan lattice
 
-For a simply laced Gram matrix `B` and a diagram permutation `σ`, regard the fixed
+For a simply laced Gram matrix $`B` and a diagram permutation $`\sigma`, regard the fixed
 coordinate lattice as a Cartan lattice. Its normalized folded simple coroot is
-`H'_O = c_O ∑_{i ∈ O} h_i`, where `c_O = Matrix.foldingScale B σ O`.
-The corresponding simple root functional evaluates `B *ᵥ v` at a vertex of `O`.
-Their pairing is two, so Mathlib's `Module.reflection` constructs the integral
+$`H'_O = c_O \sum_{i \in O} h_i`, where $`c_O` is {forward_lean}`Matrix.foldingScale B σ O`.
+The corresponding simple root functional evaluates $`B v` at a vertex of $`O`.
+Their pairing is two, so Mathlib's {name}`Module.reflection` constructs the integral
 simple reflection on this actual fixed lattice, without dividing by orbit sizes.
 
-The pairing of root `O` with coroot `P` is `C_{P,O}`: the folded matrix `C`
-has Cartan (`H`) rows, not root rows. In particular, these reflections use the
+The pairing of root $`O` with coroot $`P` is $`C_{P,O}`: the folded matrix $`C`
+has Cartan ($`H`) rows, not root rows. In particular, these reflections use the
 normalized coroots, not the unscaled orbit sums. This distinction matters for
 adjacent orbits, where the coroot has an extra factor of two.
 
-The construction follows V. G. Kac, *Infinite dimensional Lie algebras*, third
-edition, §7.9, and uses `Equiv.Perm.permutationFixedBasis` for the integral
-fixed lattice and `Matrix.foldingScale_mul_sum` for the normalization.
+The construction follows V. G. Kac, _Infinite dimensional Lie algebras_, third
+edition, §7.9, and uses {name}`Equiv.Perm.permutationFixedBasis` for the integral
+fixed lattice and {name}`Matrix.foldingScale_mul_sum` for the normalization.
 -/
 
 public noncomputable section
@@ -44,7 +46,8 @@ def foldedCoroot (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
     (funCongrLeft ℤ ℤ σ).toLinearMap.fixedSubmodule :=
   B.foldingScale σ O • σ.permutationFixedBasis O
 
-/-- A normalized folded simple coroot scales the orbit indicator basis vector by `foldingScale`. -/
+/-- A normalized folded simple coroot scales the orbit indicator basis vector by
+{name}`foldingScale`. -/
 theorem foldedCoroot_def (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
     B.foldedCoroot σ O = B.foldingScale σ O • σ.permutationFixedBasis O :=
   (rfl)

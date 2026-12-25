@@ -10,37 +10,43 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.FieldSimp
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.GaussianElimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's determinant
 
-For `a b : Fin n → K` over a field `K` with `a i + b j ≠ 0` for all `i` and `j`, the Cauchy
-matrix `of fun i j ↦ (a i + b j)⁻¹` has the determinant
-`(∏ i, ∏ j ∈ Ioi i, (a j - a i) * (b j - b i)) / ∏ i, ∏ j, (a i + b j)`.
+For $`a, b : \operatorname{Fin}(n) \to K` over a field $`K` with $`a i + b j \ne 0` for all $`i` and
+$`j`, the Cauchy matrix $`\operatorname{of}\left((i, j) \mapsto (a(i) + b(j))^{-1}\right)` has the
+determinant
+$`\frac{\prod_{i} \prod_{j \in \operatorname{Ioi}(i)} (a(j) - a(i)) (b(j) - b(i))}{\prod_{i} \prod_{j} (a(i) + b(j))}`.
 
 ## Main results
 
-Each result below has the hypothesis `a i + b j ≠ 0` for all `i` and `j`.
+Each result below has the hypothesis $`a i + b j \ne 0` for all $`i` and $`j`.
 
-* `Matrix.det_cauchy_succ`: the determinant of the Cauchy matrix of `a b : Fin (n + 1) → K` is
-  `(a 0 + b 0)⁻¹ * (∏ i, (a i.succ - a 0) / (a i.succ + b 0)) *
-  (∏ j, (b j.succ - b 0) / (a 0 + b j.succ))` times the determinant of the Cauchy matrix of
-  `fun i ↦ a i.succ` and `fun j ↦ b j.succ`.
-* `Matrix.det_cauchy`: Cauchy's determinant formula.
-* `Matrix.det_cauchy_ne_zero_iff`: over any finite index type, the determinant is not zero if and
-  only if `a` and `b` are injective.
-* `Matrix.det_cauchy_eq_zero_iff`: over any finite index type, the determinant is zero if and only
-  if `a i = a j` or `b i = b j` for two distinct indices `i` and `j`.
+* {forward}`Matrix.det_cauchy_succ`: the determinant of the Cauchy matrix of
+  $`a, b : \operatorname{Fin}(n + 1) \to K` is
+  $`(a(0) + b(0))^{-1} \cdot \left(\prod_{i} \frac{a(i + 1) - a(0)}{a(i + 1) + b(0)}\right) \cdot \left(\prod_{j} \frac{b(j + 1) - b(0)}{a(0) + b(j + 1)}\right)`
+  times the determinant of the Cauchy matrix of $`i \mapsto a(i + 1)` and $`j \mapsto b(j + 1)`.
+* {forward}`Matrix.det_cauchy`: Cauchy's determinant formula.
+* {forward}`Matrix.det_cauchy_ne_zero_iff`: over any finite index type, the determinant is not zero
+  if and only if $`a` and $`b` are injective.
+* {forward}`Matrix.det_cauchy_eq_zero_iff`: over any finite index type, the determinant is zero if
+  and only if $`a(i) = a(j)` or $`b(i) = b(j)` for two distinct indices $`i` and $`j`.
 
-The two vanishing criteria follow the model of `Matrix.det_vandermonde_ne_zero_iff` and
-`Matrix.det_vandermonde_eq_zero_iff` in Mathlib.
+The two vanishing criteria follow the model of
+{name (scope := "Mathlib.LinearAlgebra.Vandermonde")}`Matrix.det_vandermonde_ne_zero_iff` and
+{name (scope := "Mathlib.LinearAlgebra.Vandermonde")}`Matrix.det_vandermonde_eq_zero_iff` in
+Mathlib.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Grundlehren der mathematischen
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Grundlehren der mathematischen
   Wissenschaften 303, Springer, Berlin, 1993, Chapter 11, (5.9), p. 346.
-* J. M. Borwein and T. Erdélyi, *Polynomials and Polynomial Inequalities*, Graduate Texts in
-  Mathematics 161, Springer, New York, 1995, §4.2, E.2 b], p. 177.
+* J. M. Borwein and T. Erdélyi, _Polynomials and Polynomial Inequalities_, Graduate Texts in
+  Mathematics 161, Springer, New York, 1995, §4.2, E.2 b\], p. 177.
 -/
 
 public section
@@ -49,10 +55,10 @@ open Finset
 
 namespace Matrix
 
-/-- The determinant of the Cauchy matrix of `a b : Fin (n + 1) → K` is
-`(a 0 + b 0)⁻¹ * (∏ i, (a i.succ - a 0) / (a i.succ + b 0)) *
-(∏ j, (b j.succ - b 0) / (a 0 + b j.succ))` times the determinant of the Cauchy matrix of
-`fun i ↦ a i.succ` and `fun j ↦ b j.succ`. This needs `a i + b j ≠ 0` for all `i` and `j`. -/
+/-- The determinant of the Cauchy matrix of $`a, b : \operatorname{Fin}(n + 1) \to K` is
+$`(a(0) + b(0))^{-1} \cdot \left(\prod_{i} \frac{a(i + 1) - a(0)}{a(i + 1) + b(0)}\right) \cdot \left(\prod_{j} \frac{b(j + 1) - b(0)}{a(0) + b(j + 1)}\right)`
+times the determinant of the Cauchy matrix of $`i \mapsto a(i + 1)` and $`j \mapsto b(j + 1)`. This
+needs $`a i + b j \ne 0` for all $`i` and $`j`. -/
 theorem det_cauchy_succ {K : Type*} [Field K] {n : ℕ} (a b : Fin (n + 1) → K)
     (h : ∀ i j, a i + b j ≠ 0) :
     (of fun i j ↦ (a i + b j)⁻¹).det =
@@ -84,9 +90,9 @@ theorem det_cauchy_succ {K : Type*} [Field K] {n : ℕ} (a b : Fin (n + 1) → K
   rw [det_succ_eq_mul_det_submatrix_of_column_zero B hcol, hB0, hsub, h1, h2]
   ring
 
-/-- **Cauchy's determinant**: over a field, if `a i + b j ≠ 0` for all `i` and `j`, then the
-determinant of `of fun i j ↦ (a i + b j)⁻¹` is
-`(∏ i, ∏ j ∈ Ioi i, (a j - a i) * (b j - b i)) / ∏ i, ∏ j, (a i + b j)`. -/
+/-- *Cauchy's determinant*: over a field, if $`a i + b j \ne 0` for all $`i` and $`j`, then the
+determinant of {lean}`of fun i j ↦ (a i + b j)⁻¹` is
+{lean}`(∏ i, ∏ j ∈ Ioi i, (a j - a i) * (b j - b i)) / ∏ i, ∏ j, (a i + b j)`. -/
 theorem det_cauchy {K : Type*} [Field K] {n : ℕ} (a b : Fin n → K)
     (h : ∀ i j, a i + b j ≠ 0) :
     (Matrix.of fun i j ↦ (a i + b j)⁻¹).det =
@@ -99,8 +105,9 @@ theorem det_cauchy {K : Type*} [Field K] {n : ℕ} (a b : Fin n → K)
       prod_inv_distrib, div_eq_mul_inv, mul_inv]
     ring
 
-/-- If `a i + b j ≠ 0` for all `i` and `j`, then the determinant of the Cauchy matrix
-`of fun i j ↦ (a i + b j)⁻¹` is not zero if and only if `a` and `b` are injective. -/
+/-- If $`a i + b j \ne 0` for all $`i` and $`j`, then the determinant of the Cauchy matrix
+{lean}`of fun i j ↦ (a i + b j)⁻¹` is not zero if and only if {lean}`a` and {lean}`b` are injective.
+-/
 theorem det_cauchy_ne_zero_iff {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι] {a b : ι → K}
     (h : ∀ i j, a i + b j ≠ 0) :
     (of fun i j ↦ (a i + b j)⁻¹).det ≠ 0 ↔ Function.Injective a ∧ Function.Injective b := by
@@ -120,9 +127,9 @@ theorem det_cauchy_ne_zero_iff {K ι : Type*} [Field K] [Fintype ι] [DecidableE
   have hji : e j ≠ e i := e.injective.ne (mem_Ioi.1 hj).ne'
   exact mul_ne_zero (sub_ne_zero.2 (ha.ne hji)) (sub_ne_zero.2 (hb.ne hji))
 
-/-- If `a i + b j ≠ 0` for all `i` and `j`, then the determinant of the Cauchy matrix
-`of fun i j ↦ (a i + b j)⁻¹` is zero if and only if `a i = a j` or `b i = b j` for some
-`i ≠ j`. -/
+/-- If $`a i + b j \ne 0` for all $`i` and $`j`, then the determinant of the Cauchy matrix
+{lean}`of fun i j ↦ (a i + b j)⁻¹` is zero if and only if $`a(i) = a(j)` or $`b(i) = b(j)` for some
+$`i \ne j`. -/
 theorem det_cauchy_eq_zero_iff {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι] {a b : ι → K}
     (h : ∀ i j, a i + b j ≠ 0) :
     (of fun i j ↦ (a i + b j)⁻¹).det = 0 ↔ ∃ i j, (a i = a j ∨ b i = b j) ∧ i ≠ j := by

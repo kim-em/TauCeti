@@ -8,18 +8,20 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Affine
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 
+set_option doc.verso true
+
 /-!
 # General linear groups fixing standard columns and rows
 
-The subgroup `columnRowFixingSubgroup R P Q` consists of invertible matrices fixing the
-standard columns indexed by `P` and the standard rows indexed by `Q`. Fixing additional
-coordinates gives smaller subgroups; in particular, fixing the same set `P ∪ Q` on both sides
+The subgroup $`\operatorname{columnRowFixingSubgroup}(R, P, Q)` consists of invertible matrices
+fixing the standard columns indexed by $`P` and the standard rows indexed by $`Q`. Fixing additional
+coordinates gives smaller subgroups; in particular, fixing the same set $`P \cup Q` on both sides
 gives the square subgroup obtained by imposing the fewest additional row and column conditions.
 These groups describe stabilizers of standard frames in the study of homological stability.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. **60** (1980),
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. *60* (1980),
   269–295, §3.2.
 -/
 
@@ -32,8 +34,8 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (R : Type*) [Semiring R]
 
-/-- The group `G^(P,Q)` of invertible matrices fixing the standard columns indexed by `P`
-and the standard rows indexed by `Q`. -/
+/-- The group $`G^{P,Q}` of invertible matrices fixing the standard columns indexed by {lean}`P`
+and the standard rows indexed by {lean}`Q`. -/
 def columnRowFixingSubgroup (P Q : Set ι) : Subgroup (GL ι R) where
   carrier := {g | (g : Matrix ι ι R) * (1 : Matrix ι ι R).submatrix id (Subtype.val : P → ι) =
       (1 : Matrix ι ι R).submatrix id Subtype.val ∧
@@ -65,8 +67,8 @@ theorem mem_columnRowFixingSubgroup_iff : g ∈ columnRowFixingSubgroup R P Q �
   simp only [Subtype.forall]
   rfl
 
-/-- If an invertible matrix fixes the standard columns in `P`, the entries outside
-`P` of any remaining column have no common nonunit divisor. -/
+/-- If an invertible matrix fixes the standard columns in {lean}`P`, the entries outside
+{lean}`P` of any remaining column have no common nonunit divisor. -/
 theorem dvd_one_of_dvd_column {S : Type*} [CommSemiring S] {M : GL ι S}
     (hM : M ∈ columnRowFixingSubgroup S P Q) {p : ι} (hp : p ∉ P)
     {a : S} (hd : ∀ i ∉ P, a ∣ (M : Matrix ι ι S) i p) : a ∣ 1 := by
@@ -92,7 +94,7 @@ theorem columnRowFixingSubgroup_le (hP : P ⊆ P') (hQ : Q ⊆ Q') :
   exact mem_columnRowFixingSubgroup_iff.mpr
     ⟨fun j hj ↦ hc j (hP hj), fun i hi ↦ hr i (hQ hi)⟩
 
-/-- With neither rows nor columns prescribed, the group is all of `GL`. -/
+/-- With neither rows nor columns prescribed, the group is all of $`\operatorname{GL}`. -/
 @[simp]
 theorem columnRowFixingSubgroup_empty_empty :
     columnRowFixingSubgroup R (∅ : Set ι) ∅ = ⊤ := by
@@ -122,7 +124,7 @@ theorem columnRowFixingSubgroup_univ_right (P : Set ι) :
   refine eq_bot_iff.mpr fun g hg ↦ Subgroup.mem_bot.mpr (Units.ext (Matrix.ext fun i j ↦ ?_))
   exact (mem_columnRowFixingSubgroup_iff.mp hg).2 i (Set.mem_univ _) j
 
-/-- Fixing `P ∪ Q` on both sides gives the square subgroup of `G^(P,Q)`. -/
+/-- Fixing $`P \cup Q` on both sides gives the square subgroup of $`G^{P,Q}`. -/
 theorem columnRowFixingSubgroup_square_le :
     columnRowFixingSubgroup R (P ∪ Q) (P ∪ Q) ≤ columnRowFixingSubgroup R P Q :=
   columnRowFixingSubgroup_le Set.subset_union_left Set.subset_union_right
@@ -166,9 +168,10 @@ private theorem reindexGL_eq_affineInclusion_of_mem_square (e : ι ≃ a ⊕ b) 
       hr (e.symm (Sum.inr i)) (Set.mem_range_self (f := e.symm ∘ Sum.inr) i) (e.symm (Sum.inl j))
   conv_lhs => rw [coe_eq_fromBlocks_of_mem_affineGroup hcol, hzero]
 
-/-- For a coordinate splitting `ι ≃ a ⊕ b`, the subgroup fixing all rows and columns of the
-second summand is isomorphic to `GL a A`. Taking the splitting by a set and its complement
-identifies the square subgroup with the general linear group on the unfixed coordinates. -/
+/-- For a coordinate splitting $`\iota \simeq a \oplus b`, the subgroup fixing all rows and columns
+of the second summand is isomorphic to {lean}`GL a A`. Taking the splitting by a set and its
+complement identifies the square subgroup with the general linear group on the unfixed coordinates.
+-/
 noncomputable def columnRowFixingSubgroupSquareEquiv (e : ι ≃ a ⊕ b) : GL a A ≃*
     columnRowFixingSubgroup A (Set.range (e.symm ∘ Sum.inr)) (Set.range (e.symm ∘ Sum.inr)) :=
   MulEquiv.ofBijective
@@ -215,7 +218,7 @@ section Stabilization
 variable {A : Type*} [Ring A] {m n : ℕ} (h : m ≤ n) {P Q : Set (Fin m)}
 
 /-- Stabilization preserves and reflects the fixed-column and fixed-row conditions, using the
-initial-coordinate embedding of `Fin m` into `Fin n`. -/
+initial-coordinate embedding of {lean}`Fin m` into {lean}`Fin n`. -/
 @[simp]
 theorem stabilizeGL_mem_columnRowFixingSubgroup_iff {g : GL (Fin m) A} :
     stabilizeGL A h g ∈ columnRowFixingSubgroup A (Fin.castLE h '' P) (Fin.castLE h '' Q) ↔
@@ -264,8 +267,8 @@ section Stabilizer
 
 variable {A : Type*} [CommRing A] {P Q : Set ι} {κ : Type*} (e : κ → ι)
 
-/-- The stabilizer of standard columns with indices in the image of `e` inside `G^(P,Q)` fixes
-precisely the additional columns indexed by `Set.range e`. -/
+/-- The stabilizer of standard columns with indices in the image of {lean}`e` inside $`G^{P,Q}`
+fixes precisely the additional columns indexed by {lean}`Set.range e`. -/
 theorem stabilizer_standardColumns :
     MulAction.stabilizer (columnRowFixingSubgroup A P Q) ((1 : Matrix ι ι A).submatrix id e) =
       (columnRowFixingSubgroup A (P ∪ Set.range e) Q).comap
@@ -279,8 +282,8 @@ theorem stabilizer_standardColumns :
   exact ⟨fun hg ↦ ⟨fun j hj i ↦ hj.elim (fun hj ↦ hc j hj i)
     (fun ⟨k, hk⟩ ↦ hk ▸ hg i k), hr⟩, fun hg i k ↦ hg.1 (e k) (Or.inr ⟨k, rfl⟩) i⟩
 
-/-- On the transposed standard rows, use the contragredient action `g ↦ (g⁻¹)ᵀ`.
-Their stabilizer inside `G^(P,Q)` fixes the additional standard rows indexed by `Set.range e`. -/
+/-- On the transposed standard rows, use the contragredient action $`g \mapsto (g^{-1})^T`. Their
+stabilizer inside $`G^{P,Q}` fixes the additional standard rows indexed by {lean}`Set.range e`. -/
 theorem stabilizer_standardRows :
     (MulAction.stabilizer (GL ι A) ((1 : Matrix ι ι A).submatrix id e)).comap
         (GeneralLinearGroup.inverseTranspose.toMonoidHom.comp

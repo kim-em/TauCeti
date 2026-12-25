@@ -17,78 +17,99 @@ public import TauCeti.Order.Hom.PowersetCard
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 import TauCeti.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compound matrices and higher adjugates
 
-For a matrix `A : Matrix ι κ R` over a commutative ring `R` with linearly ordered row and column
-index types, the `r`-th compound matrix `A.compound r` is indexed by `r`-element subsets
-`S : Set.powersetCard ι r` and `T : Set.powersetCard κ r`, with `(S, T)`-entry the `r × r` minor
-on the rows `S` and columns `T` listed in increasing order via
-`Set.powersetCard.ofFinEmbEquiv.symm`. When `ι` and `κ` are finite, `A.compound r` is the matrix
-of the exterior-power map `exteriorPower.map r A.toLin'` in the exterior-power bases associated to
-the standard bases.
+For a matrix $`A` of type {forward_lean (ns := Matrix)}`Matrix ι κ R` over a commutative ring $`R`
+with linearly ordered row and column index types, the $`r`-th compound matrix
+{forward}`Matrix.compound` $`A` $`r` is indexed by $`r`-element subsets $`S` in
+{forward_lean (ns := Matrix)}`Set.powersetCard ι r` and $`T` in
+{forward_lean (ns := Matrix)}`Set.powersetCard κ r`, with $`(S, T)`-entry the $`r \times r` minor on
+the rows $`S` and columns $`T` listed in increasing order via the inverse of
+{name}`Set.powersetCard.ofFinEmbEquiv`. When $`\iota` and $`\kappa` are finite,
+{forward}`Matrix.compound` $`A` $`r` is the matrix of the exterior-power map
+{name}`exteriorPower.map` $`r` applied to {name}`Matrix.toLin'` $`A`, in the exterior-power bases
+associated to the standard bases.
 
-For a square matrix `A : Matrix ι ι R` on a finite linearly ordered index type `ι`, the `r`-th
-higher adjugate `A.higherAdjugate r` has `(T, S)`-entry equal to the signed complementary
-`(#ι - r) × (#ι - r)` minor `(sign S * sign T) • det A[Sᶜ, Tᶜ]`. Over `ι = Fin m`, the sign
-`sign S * sign T` is `(-1) ^ (∑ i ∈ S, i + ∑ j ∈ T, j)`. Generalised Laplace expansion yields
-higher Cramer's rule `A.compound r * A.higherAdjugate r = A.det • 1` (and
-`A.higherAdjugate r * A.compound r = A.det • 1`), showing that for any endomorphism `φ` of a
-finite free module `F`, `LinearMap.det φ` multiplies `⋀[R]^r F` into
-`LinearMap.range (exteriorPower.map r φ)` to control exterior-power cokernels via Fitting ideals.
+For a square matrix $`A` of type {forward_lean (ns := Matrix)}`Matrix ι ι R` on a finite linearly
+ordered index type $`\iota`, the $`r`-th higher adjugate {forward}`Matrix.higherAdjugate` $`A` $`r`
+has $`(T, S)`-entry equal to the signed complementary $`(\#\iota - r) \times (\#\iota - r)` minor
+$`(\operatorname{sign}(S) \cdot \operatorname{sign}(T)) \cdot \det A[S^c, T^c]`. Over
+{forward_lean}`ι = Fin m`, the sign $`\operatorname{sign}(S) \cdot \operatorname{sign}(T)` is
+{forward_lean}`(-1) ^ (∑ i ∈ S, i + ∑ j ∈ T, j)`. Generalised Laplace expansion yields higher
+Cramer's rule
+$`\operatorname{compound}_r(A) \cdot \operatorname{higherAdjugate}_r(A) = \det(A) \cdot 1` (and
+$`\operatorname{higherAdjugate}_r(A) \cdot \operatorname{compound}_r(A) = \det(A) \cdot 1`), showing
+that for any endomorphism $`\varphi` of a finite free module $`F`, the determinant
+{name}`LinearMap.det` of $`\varphi` multiplies $`{\bigwedge}_R^r F` into
+the range {name}`LinearMap.range` of {name}`exteriorPower.map` $`r` $`\varphi` to control
+exterior-power cokernels via Fitting ideals.
 
 ## Main definitions
 
-* `Matrix.compound`: the `r`-th compound matrix of `A`, indexed by `r`-subsets of the row and
-  column index types.
-* `Matrix.higherAdjugate`: the `r`-th higher adjugate of a square matrix `A` on a finite linearly
-  ordered index type.
+* {forward}`Matrix.compound`: the $`r`-th compound matrix of $`A`, indexed by $`r`-subsets of the
+  row and column index types.
+* {forward}`Matrix.higherAdjugate`: the $`r`-th higher adjugate of a square matrix $`A` on a finite
+  linearly ordered index type.
 
 ## Main results
 
-* `Module.Basis.toMatrix_exteriorPower_map_eq_compound` and
-  `Matrix.toMatrix_exteriorPower_map_toLin'`: `A.compound r` represents `exteriorPower.map r` in
-  the exterior-power bases.
-* `Matrix.compound_mul`: the Cauchy–Binet formula
-  `(A * B).compound r = A.compound r * B.compound r`, from `Matrix.det_submatrix_mul_eq_sum`.
-* `Matrix.compound_zero`, `Matrix.compound_one`, `Matrix.compound_diagonal`,
-  `Matrix.compound_zero_right`, `Matrix.compound_ofSingleton`, `Matrix.compound_two_eq_pairMinor`,
-  `Matrix.compound_card`: the zero, unit, and diagonal rules and the cases `r = 0, 1, 2, #ι`.
-* `Matrix.trace_compound`: the trace of the `r`-th compound matrix is the sum of the `r × r`
-  principal minors.
-* `Matrix.sum_sign_compound_mul_compound_compl`, `Matrix.sum_compound_mul_compound_compl`,
-  `Matrix.det_eq_sum_compound_mul_compound_compl`,
-  `Matrix.sum_compound_mul_compound_compl_eq_zero`: the generalised Laplace expansion along an
-  `r`-element set of rows.
-* `Matrix.compound_mul_higherAdjugate`, `Matrix.higherAdjugate_mul_compound`,
-  `Matrix.higherAdjugate_eq_det_smul_compound_inv`, and
-  `Matrix.compound_compl_eq_det_mul_compound_inv_transpose`: higher Cramer's rule and Jacobi's
-  complementary minor identity for invertible matrices.
-* `Matrix.compound_mul_revPerm_eq_sign_mul_topBlock`: right-multiplying by the order-reversing
-  permutation matrix moves the initial `r`-block to the complementary top block up to a sign.
-* `Matrix.higherAdjugate_zero`, `Matrix.higherAdjugate_one`, `Matrix.higherAdjugate_diagonal`,
-  `Matrix.higherAdjugate_smul`, and `Matrix.higherAdjugate_mul_distrib`: zero, unit, diagonal,
-  scalar, and multiplicative laws for `Matrix.higherAdjugate`.
-* `Matrix.submatrix_higherAdjugate_ofSingleton`, `Matrix.reindex_ofSingleton_symm_higherAdjugate`,
-  and `Matrix.higherAdjugate_ofSingleton`: for `r = 1`, the higher adjugate agrees with
-  `Matrix.adjugate` on any finite linearly ordered index type.
-* `LinearMap.det_smul_mem_range_exteriorPower_map`: for an endomorphism `φ` of a finite free
-  module `F`, `LinearMap.det φ` multiplies `⋀[R]^r F` into
-  `LinearMap.range (exteriorPower.map r φ)`.
+* {forward}`Module.Basis.toMatrix_exteriorPower_map_eq_compound` and
+  {forward}`Matrix.toMatrix_exteriorPower_map_toLin'`: {forward}`Matrix.compound` $`A` $`r`
+  represents {name}`exteriorPower.map` $`r` in the exterior-power bases.
+* {forward}`Matrix.compound_mul`: the Cauchy–Binet formula
+  $`\operatorname{compound}_r(AB) = \operatorname{compound}_r(A) \cdot \operatorname{compound}_r(B)`,
+  from {name}`Matrix.det_submatrix_mul_eq_sum`.
+* {forward}`Matrix.compound_zero`, {forward}`Matrix.compound_one`,
+  {forward}`Matrix.compound_diagonal`, {forward}`Matrix.compound_zero_right`,
+  {forward}`Matrix.compound_ofSingleton`, {forward}`Matrix.compound_two_eq_pairMinor`,
+  {forward}`Matrix.compound_card`: the zero, unit, and diagonal rules and the cases
+  $`r = 0, 1, 2, \#\iota`.
+* {forward}`Matrix.trace_compound`: the trace of the $`r`-th compound matrix is the sum of the
+  $`r \times r` principal minors.
+* {forward}`Matrix.sum_sign_compound_mul_compound_compl`,
+  {forward}`Matrix.sum_compound_mul_compound_compl`,
+  {forward}`Matrix.det_eq_sum_compound_mul_compound_compl`,
+  {forward}`Matrix.sum_compound_mul_compound_compl_eq_zero`: the generalised Laplace expansion along
+  an $`r`-element set of rows.
+* {forward}`Matrix.compound_mul_higherAdjugate`, {forward}`Matrix.higherAdjugate_mul_compound`,
+  {forward}`Matrix.higherAdjugate_eq_det_smul_compound_inv`, and
+  {forward}`Matrix.compound_compl_eq_det_mul_compound_inv_transpose`: higher Cramer's rule and
+  Jacobi's complementary minor identity for invertible matrices.
+* {forward}`Matrix.compound_mul_revPerm_eq_sign_mul_topBlock`: right-multiplying by the
+  order-reversing permutation matrix moves the initial $`r`-block to the complementary top block up
+  to a sign.
+* {forward}`Matrix.higherAdjugate_zero`, {forward}`Matrix.higherAdjugate_one`,
+  {forward}`Matrix.higherAdjugate_diagonal`, {forward}`Matrix.higherAdjugate_smul`, and
+  {forward}`Matrix.higherAdjugate_mul_distrib`: zero, unit, diagonal, scalar, and multiplicative
+  laws for {forward}`Matrix.higherAdjugate`.
+* {forward}`Matrix.submatrix_higherAdjugate_ofSingleton`,
+  {forward}`Matrix.reindex_ofSingleton_symm_higherAdjugate`, and
+  {forward}`Matrix.higherAdjugate_ofSingleton`: for $`r = 1`, the higher adjugate agrees with
+  {name}`Matrix.adjugate` on any finite linearly ordered index type.
+* {forward}`LinearMap.det_smul_mem_range_exteriorPower_map`: for an endomorphism $`\varphi` of a
+  finite free module $`F`, the determinant {name}`LinearMap.det` of $`\varphi` multiplies
+  $`{\bigwedge}_R^r F` into the range ({name}`LinearMap.range`) of {name}`exteriorPower.map` applied
+  to $`r` and $`\varphi`.
 
 ## Implementation notes
 
-`Matrix.higherAdjugate` is defined for any finite linearly ordered index type `ι` and any `r : ℕ`,
-without a cardinality side-condition `r ≤ Fintype.card ι`: every element `S : Set.powersetCard ι r`
-carries the bound `r ≤ Fintype.card ι` (`Set.powersetCard.sub_add_eq_card`), while for
-`r > Fintype.card ι` the index type is empty and the identity
-`A.compound r * A.higherAdjugate r = A.det • 1` holds unconditionally.
+{forward}`Matrix.higherAdjugate` is defined for any finite linearly ordered index type $`\iota` and
+any $`r : \mathbb{N}`, without a cardinality side-condition $`r \le \operatorname{card}(\iota)`:
+every element $`S` in {forward_lean (ns := Matrix)}`Set.powersetCard ι r` carries the bound
+$`r \le \operatorname{card}(\iota)` ({name}`Set.powersetCard.sub_add_eq_card`), while for
+$`r > \operatorname{card}(\iota)` the index type is empty and the identity
+$`\operatorname{compound}_r(A) \cdot \operatorname{higherAdjugate}_r(A) = \det(A) \cdot 1` holds
+unconditionally.
 
 ## References
 
-* N. Bourbaki, *Algebra I, Chapters 1–3*, Chapter III, §8.
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023), Lemma 3.9.
+* N. Bourbaki, _Algebra I, Chapters 1–3_, Chapter III, §8.
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023), Lemma 3.9.
 -/
 
 public section
@@ -103,16 +124,16 @@ section Compound
 
 variable {ι κ ν : Type*} [LinearOrder ι] [LinearOrder κ] [LinearOrder ν]
 
-/-- **The `r`-th compound matrix** of `A : Matrix ι κ R`, indexed by `r`-subsets of `ι` and `κ`,
-whose `(S, T)`-entry is the `r × r` minor of `A` on the rows `S` and columns `T` listed in
-increasing order. -/
+/-- *The {lean}`r`-th compound matrix* of {lean}`A : Matrix ι κ R`, indexed by {lean}`r`-subsets of
+{lean}`ι` and {lean}`κ`, whose $`(S, T)`-entry is the $`r \times r` minor of {lean}`A` on the rows
+$`S` and columns $`T` listed in increasing order. -/
 noncomputable def compound (A : Matrix ι κ R) (r : ℕ) :
     Matrix (Set.powersetCard ι r) (Set.powersetCard κ r) R :=
   Matrix.of fun S T ↦
     (A.submatrix (ofFinEmbEquiv.symm S) (ofFinEmbEquiv.symm T)).det
 
-/-- The `(S, T)`-entry of `A.compound r` is the `r × r` minor on the increasing enumerations of
-`S` and `T`. -/
+/-- The $`(S, T)`-entry of {lean}`A.compound r` is the $`r \times r` minor on the increasing
+enumerations of {lean}`S` and {lean}`T`. -/
 theorem compound_apply (A : Matrix ι κ R) (r : ℕ)
     (S : Set.powersetCard ι r) (T : Set.powersetCard κ r) :
     A.compound r S T = (A.submatrix (ofFinEmbEquiv.symm S) (ofFinEmbEquiv.symm T)).det := by
@@ -137,7 +158,7 @@ theorem compound_map {R' : Type*} [CommRing R'] (φ : R →+* R') (A : Matrix ι
   rw [compound_apply, conjTranspose_apply, compound_apply, ← det_conjTranspose,
     conjTranspose_submatrix]
 
-/-- Submatrices along order embeddings commute with `Matrix.compound`. -/
+/-- Submatrices along order embeddings commute with {name}`Matrix.compound`. -/
 @[simp]
 theorem compound_submatrix_orderEmbedding {ι' κ' : Type*} [LinearOrder ι'] [LinearOrder κ']
     (e : ι' ↪o ι) (f : κ' ↪o κ) (A : Matrix ι κ R) (r : ℕ) :
@@ -147,7 +168,7 @@ theorem compound_submatrix_orderEmbedding {ι' κ' : Type*} [LinearOrder ι'] [L
   ext S T
   simp [compound_apply, submatrix_submatrix, Function.comp_def]
 
-/-- Submatrices along order isomorphisms commute with `Matrix.compound`. -/
+/-- Submatrices along order isomorphisms commute with {name}`Matrix.compound`. -/
 @[simp]
 theorem compound_submatrix_orderIso {ι' κ' : Type*} [LinearOrder ι'] [LinearOrder κ']
     (e : ι' ≃o ι) (f : κ' ≃o κ) (A : Matrix ι κ R) (r : ℕ) :
@@ -157,22 +178,23 @@ theorem compound_submatrix_orderIso {ι' κ' : Type*} [LinearOrder ι'] [LinearO
   simpa only [OrderIso.coe_toOrderEmbedding, OrderIso.toOrderEmbedding_toEmbedding] using
     compound_submatrix_orderEmbedding e.toOrderEmbedding f.toOrderEmbedding A r
 
-/-- Scaling a matrix by `c` scales its `r`-th compound matrix by `c ^ r`. -/
+/-- Scaling a matrix by {lean}`c` scales its {lean}`r`-th compound matrix by $`c^r`. -/
 @[simp]
 theorem compound_smul (c : R) (A : Matrix ι κ R) (r : ℕ) :
     (c • A).compound r = c ^ r • A.compound r := by
   ext S T
   simp [compound_apply, submatrix_smul]
 
-/-- **The Cauchy–Binet formula in compound-matrix form**: the `r`-th compound of a product is the
-product of the `r`-th compounds. -/
+/-- *The Cauchy–Binet formula in compound-matrix form*: the {lean}`r`-th compound of a product is
+the product of the {lean}`r`-th compounds. -/
 theorem compound_mul [Fintype κ] (A : Matrix ι κ R) (B : Matrix κ ν R) (r : ℕ) :
     (A * B).compound r = A.compound r * B.compound r := by
   ext S U
   simp only [compound_apply, det_submatrix_mul_eq_sum, Matrix.mul_apply]
 
-/-- **The Cauchy–Binet formula for Plücker coordinates**: applying a matrix `A` to each vector of a
-family of `p` vectors multiplies its Plücker coordinates by the `p`-th compound matrix of `A`. -/
+/-- *The Cauchy–Binet formula for Plücker coordinates*: applying a matrix {lean}`A` to each vector
+of a family of {lean}`p` vectors multiplies its Plücker coordinates by the {lean}`p`-th compound
+matrix of {lean}`A`. -/
 theorem compound_mulVec_plucker [Fintype κ] {p : ℕ} (A : Matrix ι κ R) (x : Fin p → κ → R) :
     A.compound p *ᵥ TauCeti.plucker x = TauCeti.plucker fun i ↦ A *ᵥ x i := by
   ext S
@@ -187,15 +209,15 @@ theorem compound_mulVec_plucker [Fintype κ] {p : ℕ} (A : Matrix ι κ R) (x :
     TauCeti.plucker_apply]
   congr 2
 
-/-- For `r ≠ 0`, the `r`-th compound of the zero matrix is `0`. -/
+/-- For $`r \ne 0`, the {lean}`r`-th compound of the zero matrix is $`0`. -/
 @[simp]
 theorem compound_zero {r : ℕ} (hr : r ≠ 0) : (0 : Matrix ι κ R).compound r = 0 := by
   ext S T
   have : Nonempty (Fin r) := ⟨⟨0, Nat.pos_of_ne_zero hr⟩⟩
   simp [compound_apply]
 
-/-- The `r`-th compound of a diagonal matrix is diagonal with entries the products of `d` over
-each `r`-subset. -/
+/-- The {lean}`r`-th compound of a diagonal matrix is diagonal with entries the products of
+{lean}`d` over each {lean}`r`-subset. -/
 @[simp]
 theorem compound_diagonal (d : ι → R) (r : ℕ) :
     (diagonal d).compound r =
@@ -214,7 +236,7 @@ theorem compound_diagonal (d : ι → R) (r : ℕ) :
       hxT ((Set.powersetCard.mem_range_ofFinEmbEquiv_symm_iff_mem T _).mp ⟨b, heq.symm⟩)
     simp [diagonal_apply_ne _ hne]
 
-/-- The `r`-th compound of the identity matrix is the identity matrix. -/
+/-- The {lean}`r`-th compound of the identity matrix is the identity matrix. -/
 @[simp]
 theorem compound_one (r : ℕ) : (1 : Matrix ι ι R).compound r = 1 := by
   rw [← diagonal_one, compound_diagonal]
@@ -234,39 +256,41 @@ theorem compound_pow [Fintype ι] (A : Matrix ι ι R) (r k : ℕ) :
   | zero => simp
   | succ k ih => rw [pow_succ, compound_mul, ih, pow_succ]
 
-/-- Every entry of the `0`-th compound matrix is `1`. -/
+/-- Every entry of the $`0`-th compound matrix is $`1`. -/
 theorem compound_zero_right_apply (A : Matrix ι κ R)
     (S : Set.powersetCard ι 0) (T : Set.powersetCard κ 0) :
     A.compound 0 S T = 1 := by
   simp [compound_apply]
 
-/-- The `0`-th compound of a square matrix is `1`. -/
+/-- The $`0`-th compound of a square matrix is $`1`. -/
 @[simp]
 theorem compound_zero_right (A : Matrix ι ι R) : A.compound 0 = 1 := by
   ext S T
   obtain rfl : S = T := Subsingleton.elim S T
   rw [compound_zero_right_apply, one_apply_eq]
 
-/-- The first compound matrix evaluates on singletons `{i}` and `{k}` to `A i k`. -/
+/-- The first compound matrix evaluates on singletons $`\{i\}` and $`\{k\}` to {lean}`A i k`. -/
 @[simp]
 theorem compound_ofSingleton (A : Matrix ι κ R) (i : ι) (k : κ) :
     A.compound 1 (ofSingleton i) (ofSingleton k) = A i k := by
   simp [compound_apply]
 
-/-- Pulling back the first compound matrix along `Set.powersetCard.ofSingleton` recovers `A`. -/
+/-- Pulling back the first compound matrix along {name}`Set.powersetCard.ofSingleton` recovers
+{lean}`A`. -/
 @[simp]
 theorem submatrix_compound_ofSingleton (A : Matrix ι κ R) :
     (A.compound 1).submatrix ofSingleton ofSingleton = A := by
   ext i k
   simp
 
-/-- Reindexing the first compound matrix along `Set.powersetCard.ofSingleton.symm` recovers `A`. -/
+/-- Reindexing the first compound matrix along {lean}`Set.powersetCard.ofSingleton.symm` recovers
+{lean}`A`. -/
 theorem reindex_ofSingleton_symm_compound (A : Matrix ι κ R) :
     Matrix.reindex ofSingleton.symm ofSingleton.symm (A.compound 1) = A := by
   simp
 
-/-- The second compound matrix evaluates on `{i, j}` (`i < j`) and `{k, l}` (`k < l`) to
-`Matrix.pairMinor A (i, j) (k, l)`. -/
+/-- The second compound matrix evaluates on $`\{i, j\}` ($`i < j`) and $`\{k, l\}` ($`k < l`) to
+{lean}`Matrix.pairMinor A (i, j) (k, l)`. -/
 theorem compound_two_eq_pairMinor (A : Matrix ι κ R)
     {S : Set.powersetCard ι 2} {T : Set.powersetCard κ 2} {i j : ι} {k l : κ}
     (hij : i < j) (hkl : k < l) (hS : S.val = {i, j}) (hT : T.val = {k, l}) :
@@ -275,8 +299,8 @@ theorem compound_two_eq_pairMinor (A : Matrix ι κ R)
     det_fin_two, pairMinor_eq]
   simp
 
-/-- On a square matrix indexed by a finite type `ι`, the top compound `A.compound (Fintype.card ι)`
-has sole entry `A.det`. -/
+/-- On a square matrix indexed by a finite type {lean}`ι`, the top compound
+{lean}`A.compound (Fintype.card ι)` has sole entry {lean}`A.det`. -/
 theorem compound_card_apply [Fintype ι] (A : Matrix ι ι R)
     (S T : Set.powersetCard ι (Fintype.card ι)) :
     A.compound (Fintype.card ι) S T = A.det := by
@@ -286,8 +310,8 @@ theorem compound_card_apply [Fintype ι] (A : Matrix ι ι R)
       ⟨(ofFinEmbEquiv.symm S).injective, Fintype.card_fin _⟩
   exact det_submatrix_equiv_self (Equiv.ofBijective _ hbij) A
 
-/-- On a square matrix indexed by a finite type `ι`, the top compound `A.compound (Fintype.card ι)`
-is `A.det • 1`. -/
+/-- On a square matrix indexed by a finite type {lean}`ι`, the top compound
+{lean}`A.compound (Fintype.card ι)` is $`\det(A) \cdot 1`. -/
 @[simp]
 theorem compound_card [Fintype ι] (A : Matrix ι ι R) :
     A.compound (Fintype.card ι) = A.det • 1 := by
@@ -295,33 +319,33 @@ theorem compound_card [Fintype ι] (A : Matrix ι ι R) :
   obtain rfl : S = T := Subsingleton.elim S T
   simp [compound_card_apply]
 
-/-- When `d = Fintype.card ι`, every entry of `A.compound d` equals `A.det`. -/
+/-- When {lean}`d = Fintype.card ι`, every entry of {lean}`A.compound d` equals {lean}`A.det`. -/
 theorem compound_eq_det_of_card_eq [Fintype ι] {d : ℕ} (hd : d = Fintype.card ι)
     (A : Matrix ι ι R) (S T : Set.powersetCard ι d) :
     A.compound d S T = A.det := by
   subst hd
   exact compound_card_apply A S T
 
-/-- When `d = Fintype.card ι`, `A.compound d = A.det • 1`. -/
+/-- When {lean}`d = Fintype.card ι`, {lean}`A.compound d = A.det • 1`. -/
 theorem compound_eq_det_smul_one_of_card_eq [Fintype ι] {d : ℕ} (hd : d = Fintype.card ι)
     (A : Matrix ι ι R) :
     A.compound d = A.det • 1 := by
   subst hd
   exact compound_card A
 
-/-- On `Fin m`, the `m`-th compound matrix has sole entry `A.det`. -/
+/-- On {lean}`Fin m`, the {lean}`m`-th compound matrix has sole entry {lean}`A.det`. -/
 theorem compound_self_fin_apply {m : ℕ} (A : Matrix (Fin m) (Fin m) R)
     (S T : Set.powersetCard (Fin m) m) :
     A.compound m S T = A.det :=
   compound_eq_det_of_card_eq (Fintype.card_fin m).symm A S T
 
-/-- On `Fin m`, the `m`-th compound matrix is `A.det • 1`. -/
+/-- On {lean}`Fin m`, the {lean}`m`-th compound matrix is $`\det(A) \cdot 1`. -/
 @[simp]
 theorem compound_self_fin {m : ℕ} (A : Matrix (Fin m) (Fin m) R) :
     A.compound m = A.det • 1 :=
   compound_eq_det_smul_one_of_card_eq (Fintype.card_fin m).symm A
 
-/-- **The trace of a compound matrix** is the sum of the principal minors of the same size. -/
+/-- *The trace of a compound matrix* is the sum of the principal minors of the same size. -/
 theorem trace_compound [Fintype ι] (A : Matrix ι ι R) (r : ℕ) :
     (A.compound r).trace = ∑ s ∈ Finset.univ.powersetCard r,
       (A.submatrix (Subtype.val : s → ι) Subtype.val).det := by
@@ -355,9 +379,9 @@ end Matrix
 
 namespace Module.Basis
 
-/-- **Exterior-power maps have compound matrices**: the matrix of `exteriorPower.map r f` with
-respect to `b.exteriorPower r` and `c.exteriorPower r` is the `r`-th compound of the matrix of `f`
-with respect to `b` and `c`. -/
+/-- *Exterior-power maps have compound matrices*: the matrix of {lean}`exteriorPower.map r f` with
+respect to {lean}`b.exteriorPower r` and {lean}`c.exteriorPower r` is the {lean}`r`-th compound of
+the matrix of {lean}`f` with respect to {lean}`b` and {lean}`c`. -/
 theorem toMatrix_exteriorPower_map_eq_compound {R M N ι κ : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [LinearOrder ι] [Finite ι] [LinearOrder κ] [Fintype κ]
@@ -376,8 +400,8 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- For `A : Matrix ι κ R`, the exterior-power map `exteriorPower.map r A.toLin'` has matrix
-`A.compound r` in the exterior-power bases of the standard bases. -/
+/-- For {lean}`A : Matrix ι κ R`, the exterior-power map {lean}`exteriorPower.map r A.toLin'` has
+matrix {lean}`A.compound r` in the exterior-power bases of the standard bases. -/
 theorem toMatrix_exteriorPower_map_toLin' {ι κ : Type*} [LinearOrder ι] [Finite ι]
     [LinearOrder κ] [Fintype κ] (A : Matrix ι κ R) (r : ℕ) :
     LinearMap.toMatrix ((Pi.basisFun R κ).exteriorPower r) ((Pi.basisFun R ι).exteriorPower r)
@@ -390,8 +414,8 @@ section LaplaceAndHigherAdjugate
 
 variable {ι : Type*} [LinearOrder ι] [Fintype ι]
 
-/-- Expanding `exteriorPower.map d Aᵀ.toLin'` on the standard exterior-power basis vector at `X`
-produces the `X`-th row of `A.compound d`. -/
+/-- Expanding {lean}`exteriorPower.map d Aᵀ.toLin'` on the standard exterior-power basis vector at
+{lean}`X` produces the {lean}`X`-th row of {lean}`A.compound d`. -/
 private theorem exteriorPower_map_toLin'_transpose_apply (A : Matrix ι ι R) {d : ℕ}
     (X : Set.powersetCard ι d) :
     exteriorPower.map d Aᵀ.toLin' ((Pi.basisFun R ι).exteriorPower d X) =
@@ -403,10 +427,11 @@ private theorem exteriorPower_map_toLin'_transpose_apply (A : Matrix ι ι R) {d
   rw [LinearMap.toMatrix_apply, ← compound_transpose, transpose_apply] at hmat
   rw [hmat]
 
-/-- **Generalised Laplace expansion (general index form).** For a square matrix `A : Matrix ι ι R`
-on a finite linearly ordered index type `ι`, `k + r = Fintype.card ι`, and `r`-subsets `S, S'` of
-`ι`, summing `(sign S' * sign T) • (det A[S, T] * det A[S'ᶜ, Tᶜ])` over all `r`-subsets `T` gives
-`A.det` when `S = S'` and `0` when `S ≠ S'`. -/
+/-- *Generalised Laplace expansion (general index form).* For a square matrix
+{lean}`A : Matrix ι ι R` on a finite linearly ordered index type {lean}`ι`,
+{lean}`k + r = Fintype.card ι`, and {lean}`r`-subsets $`S, S'` of {lean}`ι`, summing
+$`(\operatorname{sign}(S') \cdot \operatorname{sign}(T)) \cdot (\det A[S, T] \cdot \det A[S'^c, T^c])`
+over all {lean}`r`-subsets $`T` gives {lean}`A.det` when $`S = S'` and $`0` when $`S \ne S'`. -/
 theorem sum_sign_compound_mul_compound_compl (A : Matrix ι ι R) {k r : ℕ}
     (hk : k + r = Fintype.card ι) (S S' : Set.powersetCard ι r) :
     ∑ T : Set.powersetCard ι r,
@@ -456,9 +481,10 @@ theorem sum_sign_compound_mul_compound_compl (A : Matrix ι ι R) {k r : ℕ}
     simpa [smul_smul, Int.units_mul_self] using hmul
   · simpa using hmul
 
-/-- **Generalised Laplace expansion.** For an `m × m` matrix `A` and `r`-subsets `S, S'` of
-`Fin m`, summing `(-1) ^ (∑ i ∈ S', i + ∑ j ∈ T, j) * det A[S, T] * det A[S'ᶜ, Tᶜ]` over all
-`r`-subsets `T` gives `A.det` when `S = S'` and `0` when `S ≠ S'`. -/
+/-- *Generalised Laplace expansion.* For an $`m \times m` matrix {lean}`A` and {lean}`r`-subsets
+$`S, S'` of {lean}`Fin m`, summing
+$`(-1)^{\sum_{i \in S'} i + \sum_{j \in T} j} \cdot \det A[S, T] \cdot \det A[S'^c, T^c]` over all
+{lean}`r`-subsets $`T` gives {lean}`A.det` when $`S = S'` and $`0` when $`S \ne S'`. -/
 theorem sum_compound_mul_compound_compl {m k r : ℕ} (A : Matrix (Fin m) (Fin m) R)
     (hk : k + r = Fintype.card (Fin m)) (S S' : Set.powersetCard (Fin m) r) :
     ∑ T : Set.powersetCard (Fin m) r,
@@ -470,9 +496,9 @@ theorem sum_compound_mul_compound_compl {m k r : ℕ} (A : Matrix (Fin m) (Fin m
   rw [Set.powersetCard.sign_mul_sign_fin]
   simp [Units.smul_def, mul_assoc]
 
-/-- **Generalised Laplace expansion along the rows `S`.** For an `r`-subset `S` of `Fin m` and
-`k + r = Fintype.card (Fin m)`, `A.det` is the signed sum over `r`-subsets `T` of
-`det A[S, T] * det A[Sᶜ, Tᶜ]`. -/
+/-- *Generalised Laplace expansion along the rows {lean}`S`.* For an {lean}`r`-subset {lean}`S` of
+{lean}`Fin m` and {lean}`k + r = Fintype.card (Fin m)`, {lean}`A.det` is the signed sum over
+{lean}`r`-subsets $`T` of $`\det A[S, T] \cdot \det A[S^c, T^c]`. -/
 theorem det_eq_sum_compound_mul_compound_compl {m k r : ℕ} (A : Matrix (Fin m) (Fin m) R)
     (hk : k + r = Fintype.card (Fin m)) (S : Set.powersetCard (Fin m) r) :
     A.det =
@@ -481,8 +507,9 @@ theorem det_eq_sum_compound_mul_compound_compl {m k r : ℕ} (A : Matrix (Fin m)
           A.compound r S T * A.compound k (compl hk S) (compl hk T) := by
   simpa using (sum_compound_mul_compound_compl A hk S S).symm
 
-/-- **Off-diagonal generalised Laplace expansion.** For distinct `r`-subsets `S ≠ S'` of `Fin m`,
-the signed sum of `det A[S, T] * det A[S'ᶜ, Tᶜ]` over `r`-subsets `T` vanishes. -/
+/-- *Off-diagonal generalised Laplace expansion.* For distinct {lean}`r`-subsets $`S \ne S'` of
+{lean}`Fin m`, the signed sum of $`\det A[S, T] \cdot \det A[S'^c, T^c]` over {lean}`r`-subsets $`T`
+vanishes. -/
 theorem sum_compound_mul_compound_compl_eq_zero {m k r : ℕ} (A : Matrix (Fin m) (Fin m) R)
     (hk : k + r = Fintype.card (Fin m)) {S S' : Set.powersetCard (Fin m) r} (hSS' : S ≠ S') :
     ∑ T : Set.powersetCard (Fin m) r,
@@ -490,10 +517,12 @@ theorem sum_compound_mul_compound_compl_eq_zero {m k r : ℕ} (A : Matrix (Fin m
         A.compound r S T * A.compound k (compl hk S') (compl hk T) = 0 := by
   simpa [hSS'] using sum_compound_mul_compound_compl A hk S S'
 
-/-- **The `r`-th higher adjugate** of a square matrix `A : Matrix ι ι R` on a finite linearly
-ordered index type `ι`. Its `(T, S)`-entry is `(sign S * sign T) • det A[Sᶜ, Tᶜ]`; over
-`ι = Fin m`, this is `(-1) ^ (∑ i ∈ S, i + ∑ j ∈ T, j) * det A[Sᶜ, Tᶜ]`
-(`Matrix.higherAdjugate_fin_apply`). -/
+/-- *The {lean}`r`-th higher adjugate* of a square matrix {lean}`A : Matrix ι ι R` on a finite
+linearly ordered index type {lean}`ι`. Its $`(T, S)`-entry is
+$`(\operatorname{sign}(S) \cdot \operatorname{sign}(T)) \cdot \det A[S^c, T^c]`; over
+{forward_lean}`ι = Fin m`, this is
+$`(-1)^{\sum_{i \in S} i + \sum_{j \in T} j} \cdot \det A[S^c, T^c]`
+({forward}`Matrix.higherAdjugate_fin_apply`). -/
 noncomputable def higherAdjugate (A : Matrix ι ι R) (r : ℕ) :
     Matrix (Set.powersetCard ι r) (Set.powersetCard ι r) R :=
   Matrix.of fun T S ↦
@@ -502,8 +531,8 @@ noncomputable def higherAdjugate (A : Matrix ι ι R) (r : ℕ) :
         (compl (Set.powersetCard.sub_add_eq_card S) S)
         (compl (Set.powersetCard.sub_add_eq_card T) T)
 
-/-- The `(T, S)`-entry of `A.higherAdjugate r` written with any proof
-`hk : k + r = Fintype.card ι`. -/
+/-- The $`(T, S)`-entry of {lean}`A.higherAdjugate r` written with any proof
+{lean}`hk : k + r = Fintype.card ι`. -/
 theorem higherAdjugate_apply_of_add_eq (A : Matrix ι ι R) {k r : ℕ}
     (hk : k + r = Fintype.card ι) (T S : Set.powersetCard ι r) :
     A.higherAdjugate r T S =
@@ -512,7 +541,7 @@ theorem higherAdjugate_apply_of_add_eq (A : Matrix ι ι R) {k r : ℕ}
   obtain rfl : k = Fintype.card ι - r := by omega
   rfl
 
-/-- The `(T, S)`-entry of `A.higherAdjugate r`. -/
+/-- The $`(T, S)`-entry of {lean}`A.higherAdjugate r`. -/
 theorem higherAdjugate_apply (A : Matrix ι ι R) (r : ℕ) (T S : Set.powersetCard ι r) :
     A.higherAdjugate r T S =
       (Set.powersetCard.sign S * Set.powersetCard.sign T) •
@@ -521,8 +550,8 @@ theorem higherAdjugate_apply (A : Matrix ι ι R) (r : ℕ) (T S : Set.powersetC
           (compl (Set.powersetCard.sub_add_eq_card T) T) := by
   rfl
 
-/-- On `Fin m`, the `(T, S)`-entry of `A.higherAdjugate r` is
-`(-1) ^ (∑ i ∈ S, i + ∑ j ∈ T, j) * det A[Sᶜ, Tᶜ]`. -/
+/-- On {lean}`Fin m`, the $`(T, S)`-entry of {lean}`A.higherAdjugate r` is
+$`(-1)^{\sum_{i \in S} i + \sum_{j \in T} j} \cdot \det A[S^c, T^c]`. -/
 theorem higherAdjugate_fin_apply {m : ℕ} (A : Matrix (Fin m) (Fin m) R) (r : ℕ)
     (T S : Set.powersetCard (Fin m) r) :
     A.higherAdjugate r T S =
@@ -547,7 +576,8 @@ theorem higherAdjugate_map {R' : Type*} [CommRing R'] (φ : R →+* R') (A : Mat
   ext T S
   simp [higherAdjugate_apply, compound_map, Units.smul_def]
 
-/-- Reindexing a square matrix along an order isomorphism commutes with `Matrix.higherAdjugate`. -/
+/-- Reindexing a square matrix along an order isomorphism commutes with
+{name}`Matrix.higherAdjugate`. -/
 @[simp]
 theorem higherAdjugate_submatrix_orderIso {ι' : Type*} [LinearOrder ι'] [Fintype ι']
     (e : ι' ≃o ι) (A : Matrix ι ι R) (r : ℕ) :
@@ -566,7 +596,8 @@ theorem higherAdjugate_submatrix_orderIso {ι' : Type*} [LinearOrder ι'] [Finty
     higherAdjugate_apply_of_add_eq A hk, Set.powersetCard.sign_map_orderIso,
     Set.powersetCard.sign_map_orderIso, hlhs]
 
-/-- Scaling `A` by `c` scales `A.higherAdjugate r` by `c ^ (Fintype.card ι - r)`. -/
+/-- Scaling {lean}`A` by {lean}`c` scales {lean}`A.higherAdjugate r` by
+{lean}`c ^ (Fintype.card ι - r)`. -/
 @[simp]
 theorem higherAdjugate_smul (c : R) (A : Matrix ι ι R) (r : ℕ) :
     (c • A).higherAdjugate r = c ^ (Fintype.card ι - r) • A.higherAdjugate r := by
@@ -574,7 +605,7 @@ theorem higherAdjugate_smul (c : R) (A : Matrix ι ι R) (r : ℕ) :
   simp [higherAdjugate_apply, mul_smul_comm]
 
 /-- Higher adjugates reverse multiplication:
-`(A * B).higherAdjugate r = B.higherAdjugate r * A.higherAdjugate r`. -/
+{lean}`(A * B).higherAdjugate r = B.higherAdjugate r * A.higherAdjugate r`. -/
 theorem higherAdjugate_mul_distrib (A B : Matrix ι ι R) (r : ℕ) :
     (A * B).higherAdjugate r = B.higherAdjugate r * A.higherAdjugate r := by
   ext T S
@@ -594,8 +625,8 @@ theorem higherAdjugate_mul_distrib (A B : Matrix ι ι R) (r : ℕ) :
             rw [Int.units_mul_self, mul_one]
   rw [smul_mul_smul_comm, hsign, mul_comm (B.compound _ _ _)]
 
-/-- **Cramer's rule for compound matrices (right)**:
-`A.compound r * A.higherAdjugate r = A.det • 1`. -/
+/-- *Cramer's rule for compound matrices (right)*:
+{lean}`A.compound r * A.higherAdjugate r = A.det • 1`. -/
 theorem compound_mul_higherAdjugate (A : Matrix ι ι R) (r : ℕ) :
     A.compound r * A.higherAdjugate r = A.det • (1 : Matrix _ _ R) := by
   ext S S'
@@ -605,15 +636,15 @@ theorem compound_mul_higherAdjugate (A : Matrix ι ι R) (r : ℕ) :
   refine Finset.sum_congr rfl fun T _ ↦ ?_
   rw [higherAdjugate_apply_of_add_eq A hk T S', mul_smul_comm]
 
-/-- **Cramer's rule for compound matrices (left)**:
-`A.higherAdjugate r * A.compound r = A.det • 1`. -/
+/-- *Cramer's rule for compound matrices (left)*:
+{lean}`A.higherAdjugate r * A.compound r = A.det • 1`. -/
 theorem higherAdjugate_mul_compound (A : Matrix ι ι R) (r : ℕ) :
     A.higherAdjugate r * A.compound r = A.det • (1 : Matrix _ _ R) := by
   apply transpose_injective
   rw [transpose_mul, compound_transpose, higherAdjugate_transpose, compound_mul_higherAdjugate,
     det_transpose, transpose_smul, transpose_one]
 
-/-- For `r ≠ Fintype.card ι`, the `r`-th higher adjugate of the zero matrix is `0`. -/
+/-- For {lean}`r ≠ Fintype.card ι`, the {lean}`r`-th higher adjugate of the zero matrix is $`0`. -/
 @[simp]
 theorem higherAdjugate_zero {r : ℕ} (hr : r ≠ Fintype.card ι) :
     (0 : Matrix ι ι R).higherAdjugate r = 0 := by
@@ -623,8 +654,8 @@ theorem higherAdjugate_zero {r : ℕ} (hr : r ≠ Fintype.card ι) :
     omega
   simp [higherAdjugate_apply, compound_zero hsub]
 
-/-- The `r`-th higher adjugate of a diagonal matrix is diagonal with entries the products of `d`
-over the complement of each `r`-subset. -/
+/-- The {lean}`r`-th higher adjugate of a diagonal matrix is diagonal with entries the products of
+{lean}`d` over the complement of each {lean}`r`-subset. -/
 @[simp]
 theorem higherAdjugate_diagonal (d : ι → R) (r : ℕ) :
     (diagonal d).higherAdjugate r =
@@ -651,12 +682,13 @@ theorem higherAdjugate_pow (A : Matrix ι ι R) (r k : ℕ) :
   | zero => simp
   | succ k ih => rw [pow_succ', higherAdjugate_mul_distrib, ih, pow_succ]
 
-/-- The `0`-th higher adjugate of `A` is `A.det • 1`. -/
+/-- The $`0`-th higher adjugate of {lean}`A` is $`\det(A) \cdot 1`. -/
 @[simp]
 theorem higherAdjugate_zero_right (A : Matrix ι ι R) : A.higherAdjugate 0 = A.det • 1 := by
   simpa using compound_mul_higherAdjugate A 0
 
-/-- The top higher adjugate `A.higherAdjugate (Fintype.card ι)` is the `1 × 1` identity matrix. -/
+/-- The top higher adjugate {lean}`A.higherAdjugate (Fintype.card ι)` is the $`1 \times 1` identity
+matrix. -/
 @[simp]
 theorem higherAdjugate_card (A : Matrix ι ι R) :
     A.higherAdjugate (Fintype.card ι) = 1 := by
@@ -665,13 +697,15 @@ theorem higherAdjugate_card (A : Matrix ι ι R) :
   rw [higherAdjugate_apply_of_add_eq A (Nat.zero_add (Fintype.card ι)) T T]
   simp [Int.units_mul_self]
 
-/-- When `d = Fintype.card ι`, `A.higherAdjugate d` is the `1 × 1` identity matrix. -/
+/-- When {lean}`d = Fintype.card ι`, {lean}`A.higherAdjugate d` is the $`1 \times 1` identity
+matrix. -/
 theorem higherAdjugate_eq_one_of_card_eq {d : ℕ} (hd : d = Fintype.card ι) (A : Matrix ι ι R) :
     A.higherAdjugate d = 1 := by
   subst hd
   exact higherAdjugate_card A
 
-/-- On `Fin m`, the `m`-th higher adjugate `A.higherAdjugate m` is the `1 × 1` identity matrix. -/
+/-- On {lean}`Fin m`, the {lean}`m`-th higher adjugate {lean}`A.higherAdjugate m` is the
+$`1 \times 1` identity matrix. -/
 @[simp]
 theorem higherAdjugate_self_fin {m : ℕ} (A : Matrix (Fin m) (Fin m) R) :
     A.higherAdjugate m = 1 :=
@@ -689,8 +723,8 @@ private theorem higherAdjugate_ofSingleton_fin {m : ℕ} (A : Matrix (Fin m) (Fi
       adjugate_fin_succ_eq_det_submatrix]
     simp
 
-/-- The first higher adjugate evaluated at singletons `{i}` and `{j}` agrees with
-`Matrix.adjugate A i j`. -/
+/-- The first higher adjugate evaluated at singletons $`\{i\}` and $`\{j\}` agrees with
+{lean}`Matrix.adjugate A i j`. -/
 @[simp]
 theorem higherAdjugate_ofSingleton (A : Matrix ι ι R) (i j : ι) :
     A.higherAdjugate 1 (ofSingleton i) (ofSingleton j) = A.adjugate i j := by
@@ -703,16 +737,16 @@ theorem higherAdjugate_ofSingleton (A : Matrix ι ι R) (i j : ι) :
     Set.powersetCard.map_ofSingleton, hadj] at h
   simpa using h
 
-/-- Pulling back the first higher adjugate of `A` along `Set.powersetCard.ofSingleton` recovers
-`A.adjugate`. -/
+/-- Pulling back the first higher adjugate of {lean}`A` along {name}`Set.powersetCard.ofSingleton`
+recovers {lean}`A.adjugate`. -/
 @[simp]
 theorem submatrix_higherAdjugate_ofSingleton (A : Matrix ι ι R) :
     (A.higherAdjugate 1).submatrix ofSingleton ofSingleton = A.adjugate := by
   ext i j
   simp
 
-/-- Reindexing the first higher adjugate of `A` along `Set.powersetCard.ofSingleton.symm` recovers
-`A.adjugate`. -/
+/-- Reindexing the first higher adjugate of {lean}`A` along
+{lean}`Set.powersetCard.ofSingleton.symm` recovers {lean}`A.adjugate`. -/
 theorem reindex_ofSingleton_symm_higherAdjugate (A : Matrix ι ι R) :
     Matrix.reindex ofSingleton.symm ofSingleton.symm (A.higherAdjugate 1) = A.adjugate := by
   simp
@@ -736,9 +770,9 @@ end Matrix
 
 namespace LinearMap
 
-/-- **Determinant control of exterior-power ranges.** For an endomorphism `φ` of a finite free
-module `F` over a commutative ring `R`, `LinearMap.det φ` multiplies every element of `⋀[R]^r F`
-into the range of `exteriorPower.map r φ`. -/
+/-- *Determinant control of exterior-power ranges.* For an endomorphism {lean}`φ` of a finite free
+module {lean}`F` over a commutative ring {lean}`R`, {lean}`LinearMap.det φ` multiplies every element
+of {lean}`⋀[R]^r F` into the range of {lean}`exteriorPower.map r φ`. -/
 theorem det_smul_mem_range_exteriorPower_map {R F : Type*} [CommRing R] [AddCommGroup F]
     [Module R F] [Module.Free R F] [Module.Finite R F] (φ : F →ₗ[R] F) (r : ℕ)
     (z : ⋀[R]^r F) :
@@ -760,15 +794,15 @@ end LinearMap
 
 namespace Matrix
 
-/-- For a square matrix `A` on a finite index type `ι`, `A.det` multiplies every element of
-`⋀[R]^r (ι → R)` into the range of `exteriorPower.map r A.toLin'`. -/
+/-- For a square matrix {lean}`A` on a finite index type {lean}`ι`, {lean}`A.det` multiplies every
+element of {lean}`⋀[R]^r (ι → R)` into the range of {lean}`exteriorPower.map r A.toLin'`. -/
 theorem det_smul_mem_range_exteriorPower_map_toLin' {R ι : Type*} [CommRing R] [Fintype ι]
     [DecidableEq ι] (A : Matrix ι ι R) (r : ℕ) (z : ⋀[R]^r (ι → R)) :
     A.det • z ∈ LinearMap.range (exteriorPower.map r A.toLin') := by
   simpa [Matrix.det_mulVecLin] using LinearMap.det_smul_mem_range_exteriorPower_map A.toLin' r z
 
-/-- For a square matrix `A` with invertible determinant, its `r`-th higher adjugate equals
-`A.det • A⁻¹.compound r`. -/
+/-- For a square matrix {lean}`A` with invertible determinant, its {lean}`r`-th higher adjugate
+equals {lean}`A.det • A⁻¹.compound r`. -/
 theorem higherAdjugate_eq_det_smul_compound_inv {R ι : Type*} [CommRing R] [LinearOrder ι]
     [Fintype ι] {A : Matrix ι ι R} (hA : IsUnit A.det) (r : ℕ) :
     A.higherAdjugate r = A.det • A⁻¹.compound r := by
@@ -780,9 +814,9 @@ theorem higherAdjugate_eq_det_smul_compound_inv {R ι : Type*} [CommRing R] [Lin
     _ = A.det • A⁻¹.compound r := by
         rw [Matrix.compound_mul_higherAdjugate, Matrix.mul_smul, Matrix.mul_one]
 
-/-- **Jacobi's complementary-minor identity** in compound-matrix form: for an invertible square
-matrix `A` and `a`-element subsets `S, T`, the signed complementary `b × b` minor of `A` equals
-`A.det` times the `(S, T)` minor of `A⁻¹ᵀ`. -/
+/-- *Jacobi's complementary-minor identity* in compound-matrix form: for an invertible square matrix
+{lean}`A` and {lean}`a`-element subsets $`S, T`, the signed complementary $`b \times b` minor of
+{lean}`A` equals {lean}`A.det` times the $`(S, T)` minor of $`A^{-1T}`. -/
 theorem compound_compl_eq_det_mul_compound_inv_transpose {R ι : Type*} [CommRing R] [LinearOrder ι]
     [Fintype ι] {a b : ℕ} (hab : b + a = Fintype.card ι) {A : Matrix ι ι R} (hA : IsUnit A.det)
     (S T : Set.powersetCard ι a) :
@@ -796,9 +830,10 @@ theorem compound_compl_eq_det_mul_compound_inv_transpose {R ι : Type*} [CommRin
     Matrix.transpose_apply, mul_comm (Set.powersetCard.sign T)] at hentry
   simpa [smul_eq_mul] using hentry
 
-/-- Right-multiplying `A` by the order-reversal permutation matrix `Fin.revPerm.toPEquiv.toMatrix`
-carries the leading `a`-column minor on rows `S` to `(Fin.revPerm : Equiv.Perm (Fin a)).sign`
-times the minor on rows `S` and the top block `TauCeti.topBlock hab`. -/
+/-- Right-multiplying {lean}`A` by the order-reversal permutation matrix
+{lean}`(Fin.revPerm.toPEquiv.toMatrix : Matrix (Fin N) (Fin N) R)` carries the leading
+{lean}`a`-column minor on rows {lean}`S` to {lean}`(Fin.revPerm : Equiv.Perm (Fin a)).sign` times
+the minor on rows {lean}`S` and the top block {lean}`TauCeti.topBlock hab`. -/
 theorem compound_mul_revPerm_eq_sign_mul_topBlock {R : Type*} [CommRing R] {N a b : ℕ}
     (hab : b + a = N) (A : Matrix (Fin N) (Fin N) R) (S : Set.powersetCard (Fin N) a) :
     (A * (Fin.revPerm.toPEquiv.toMatrix : Matrix (Fin N) (Fin N) R)).compound a S

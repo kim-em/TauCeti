@@ -10,33 +10,39 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.RingTheory.Derivation.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a characteristic polynomial
 
-Jacobi's formula `D (det A) = trace (adj A * D A)` for a derivation `D` (`Derivation.leibniz_det`),
-applied to the polynomial derivative and the characteristic matrix `X • 1 - M` of a square
-matrix `M`, whose entrywise derivative is the identity, gives `χ_M' = trace (adj (X • 1 - M))`
-(`Matrix.derivative_charpoly_eq_trace_adjugate`). The diagonal entries of the adjugate are the
-principal minors of order `n - 1`, so `χ_M'` is the sum over `v` of the characteristic polynomials
-of the principal submatrices of `M` obtained by deleting the row and the column of `v`:
-`χ_M' = ∑_v χ_{M[V∖v]}`. For the adjacency matrix of a graph this reads `χ_G' = ∑_v χ_{G - v}`.
+Jacobi's formula $`D(\det A) = \operatorname{trace}(\operatorname{adj}(A) \cdot D(A))` for a
+derivation $`D` ({name}`Derivation.leibniz_det`), applied to the polynomial derivative and the
+characteristic matrix $`X \cdot 1 - M` of a square matrix $`M`, whose entrywise derivative is the
+identity, gives $`\chi_M' = \operatorname{trace}(\operatorname{adj}(X \cdot 1 - M))`
+({forward}`Matrix.derivative_charpoly_eq_trace_adjugate`). The diagonal entries of the adjugate are
+the principal minors of order $`n - 1`, so $`\chi_M'` is the sum over $`v` of the characteristic
+polynomials of the principal submatrices of $`M` obtained by deleting the row and the column of
+$`v`: $`\chi_M' = \sum_v \chi_{M[V\setminus v]}`. For the adjacency matrix of a graph this reads
+$`\chi_G' = \sum_v \chi_{G - v}`.
 
 ## Main results
 
-* `Matrix.derivative_charpoly_eq_trace_adjugate`: `χ_M' = trace (adj (X • 1 - M))`.
-* `Matrix.derivative_charpoly`: `χ_M' = ∑_v χ_{M[V∖v]}`.
+* {forward}`Matrix.derivative_charpoly_eq_trace_adjugate`:
+  $`\chi_M' = \operatorname{trace}(\operatorname{adj}(X \cdot 1 - M))`.
+* {forward}`Matrix.derivative_charpoly`: $`\chi_M' = \sum_v \chi_{M[V\setminus v]}`.
 
 ## References
 
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Theorem 2.3.1, p. 35.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993), Additional
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993), Additional
   result 2d, p. 11.
 
-The statement of `Matrix.derivative_charpoly` is adapted from `ASGT.Matrix.derivative_charpoly`
-in `ASGT/GraphPolynomials/Characteristic.lean` of the project `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT).
+The statement of {forward}`Matrix.derivative_charpoly` is adapted from the project's own theorem of
+the same name (namespace ASGT.Matrix) in the file ASGT/GraphPolynomials/Characteristic.lean of the
+project lean-ASGT (https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -55,17 +61,17 @@ theorem map_derivative_charmatrix (M : Matrix n n R) : M.charmatrix.map derivati
   · simp [charmatrix_apply_eq]
   · simp [charmatrix_apply_ne _ _ _ h, one_apply_ne h]
 
-/-- The derivative of the characteristic polynomial of `M` is the trace of the adjugate of the
-characteristic matrix `X • 1 - M`. -/
+/-- The derivative of the characteristic polynomial of {lean}`M` is the trace of the adjugate of the
+characteristic matrix $`X \cdot 1 - M`. -/
 theorem derivative_charpoly_eq_trace_adjugate (M : Matrix n n R) :
     derivative M.charpoly = M.charmatrix.adjugate.trace := by
   have h : ⇑(derivative' : Derivation R R[X] R[X]) = derivative := funext derivative'_apply
   rw [charpoly, ← derivative'_apply, Derivation.leibniz_det, h, map_derivative_charmatrix,
     Matrix.mul_one]
 
-/-- **The derivative of a characteristic polynomial.** For a square matrix `M` over a commutative
-ring, `χ_M'` is the sum over the indices `v` of the characteristic polynomials of the principal
-submatrices of `M` obtained by deleting row and column `v`. -/
+/-- *The derivative of a characteristic polynomial.* For a square matrix {lean}`M` over a
+commutative ring, $`\chi_M'` is the sum over the indices $`v` of the characteristic polynomials of
+the principal submatrices of {lean}`M` obtained by deleting row and column $`v`. -/
 theorem derivative_charpoly (M : Matrix n n R) :
     derivative M.charpoly =
       ∑ v : n, (M.submatrix (Subtype.val : {x // x ≠ v} → n) Subtype.val).charpoly := by

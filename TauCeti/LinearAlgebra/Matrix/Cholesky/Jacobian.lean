@@ -14,35 +14,40 @@ import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobian of Cholesky reconstruction
 
-Cholesky reconstruction sends a lower-triangular matrix `L` to the symmetric matrix `L * Lᵀ`.
+Cholesky reconstruction sends a lower-triangular matrix $`L` to the symmetric matrix $`L \cdot L^T`.
 Both sides are determined by their on-or-below-diagonal entries, so in the coordinates of
-`TauCeti.lowerTriangle` the reconstruction becomes a quadratic self-map
-`TauCeti.choleskyReconstructionCoordinates` of a Euclidean space. This file computes its
-derivative and the determinant `2 ^ p * ∏ i, (L i i) ^ (p - i)` of that derivative.
+{name}`TauCeti.lowerTriangle` the reconstruction becomes a quadratic self-map
+{forward}`TauCeti.choleskyReconstructionCoordinates` of a Euclidean space. This file computes its
+derivative and the determinant $`2^p \prod_i L_{ii}^{\,p - i}` of that derivative.
 
-This determinant is the Jacobian factor of the change of variables `S = L * Lᵀ`, which runs from
-the positive-diagonal lower-triangular matrices to the positive-definite cone carrying Lebesgue
-measure in symmetric coordinates. Substituting it into an integral over the cone — the
-multivariate Gamma integral, and through it the Wishart normalizing constant — turns that integral
-into a product of independent one-dimensional integrals.
+This determinant is the Jacobian factor of the change of variables $`S = L \cdot L^T`, which runs
+from the positive-diagonal lower-triangular matrices to the positive-definite cone carrying Lebesgue
+measure in symmetric coordinates. Substituting it into an integral over the cone — the multivariate
+Gamma integral, and through it the Wishart normalizing constant — turns that integral into a product
+of independent one-dimensional integrals.
 
-The determinant is computed by ordering the lower-triangular positions by column and then by row.
-In that order the derivative is triangular, and its diagonal entry at position `(i, j)` is `L j j`,
-doubled when `i = j`.
+The determinant is computed by ordering the lower-triangular positions by column and then by row. In
+that order the derivative is triangular, and its diagonal entry at position $`(i, j)` is $`L_{jj}`,
+doubled when $`i = j`.
 
 ## Main declarations
 
-* `TauCeti.choleskyReconstructionCoordinates` — reconstruction read in triangular coordinates.
-* `TauCeti.fderivCholeskyReconstructionCoordinates` — its derivative, `H ↦ L * Hᵀ + H * Lᵀ`.
-* `TauCeti.abs_det_fderiv_choleskyReconstructionCoordinates` — the Jacobian factor.
+* {forward}`TauCeti.choleskyReconstructionCoordinates` — reconstruction read in triangular
+  coordinates.
+* {forward}`TauCeti.fderivCholeskyReconstructionCoordinates` — its derivative,
+  $`H \mapsto L \cdot H^T + H \cdot L^T`.
+* {forward}`TauCeti.abs_det_fderiv_choleskyReconstructionCoordinates` — the Jacobian factor.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Theorem 2.1.9.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Theorem 2.1.9.
 -/
 
 public section
@@ -56,15 +61,15 @@ namespace TauCeti
 
 variable (p : ℕ)
 
-/-- Cholesky reconstruction `L ↦ L * Lᵀ` read in lower-triangular coordinates on both sides: the
-input lists the on-or-below-diagonal entries of `L`, and the output lists those of `L * Lᵀ`, which
-determine that symmetric matrix. -/
+/-- Cholesky reconstruction $`L \mapsto L \cdot L^T` read in lower-triangular coordinates on both
+sides: the input lists the on-or-below-diagonal entries of $`L`, and the output lists those of
+$`L \cdot L^T`, which determine that symmetric matrix. -/
 def choleskyReconstructionCoordinates (x : lowerTriangle p → ℝ) : lowerTriangle p → ℝ :=
   fun ij ↦ (lowerTriangleMatrix p x * (lowerTriangleMatrix p x)ᵀ) ij.val.1 ij.val.2
 
-/-- The derivative of `TauCeti.choleskyReconstructionCoordinates` at `x`: writing `L` for the
-lower-triangular matrix of `x`, it sends the lower-triangular matrix `H` of an increment to the
-on-or-below-diagonal entries of `L * Hᵀ + H * Lᵀ`. -/
+/-- The derivative of {name}`TauCeti.choleskyReconstructionCoordinates` at {lean}`x`: writing $`L`
+for the lower-triangular matrix of {lean}`x`, it sends the lower-triangular matrix $`H` of an
+increment to the on-or-below-diagonal entries of $`L \cdot H^T + H \cdot L^T`. -/
 def fderivCholeskyReconstructionCoordinates (x : lowerTriangle p → ℝ) :
     (lowerTriangle p → ℝ) →L[ℝ] (lowerTriangle p → ℝ) :=
   LinearMap.toContinuousLinearMap
@@ -90,7 +95,7 @@ theorem choleskyReconstructionCoordinates_apply (x : lowerTriangle p → ℝ)
   Matrix.mul_apply.trans (by simp [Matrix.transpose_apply])
 
 /-- On the coordinates of a positive-diagonal lower-triangular matrix, the coordinate form of
-Cholesky reconstruction reads off `TauCeti.choleskyReconstruction`. -/
+Cholesky reconstruction reads off {name}`TauCeti.choleskyReconstruction`. -/
 theorem choleskyReconstructionCoordinates_lowerTriangleCoordinatesHomeomorph
     (L : PosDiagLowerTriangular p) (ij : lowerTriangle p) :
     choleskyReconstructionCoordinates p (lowerTriangleCoordinatesHomeomorph p L).val ij =
@@ -106,7 +111,7 @@ theorem fderivCholeskyReconstructionCoordinates_apply (x h : lowerTriangle p →
         lowerTriangleMatrix p h * (lowerTriangleMatrix p x)ᵀ) ij.val.1 ij.val.2 :=
   (rfl)
 
-/-- The coordinate functional reading off the `(i, j)` entry of the lower-triangular matrix of a
+/-- The coordinate functional reading off the $`(i, j)` entry of the lower-triangular matrix of a
 coordinate vector. -/
 private def lowerTriangleEntryL (i j : Fin p) : (lowerTriangle p → ℝ) →L[ℝ] ℝ :=
   if h : j ≤ i then ContinuousLinearMap.proj ⟨(i, j), h⟩ else 0
@@ -162,8 +167,8 @@ theorem differentiable_choleskyReconstructionCoordinates :
     Differentiable ℝ (choleskyReconstructionCoordinates p) :=
   fun x ↦ (hasFDerivAt_choleskyReconstructionCoordinates x).differentiableAt
 
-/-- The Fréchet derivative of `TauCeti.choleskyReconstructionCoordinates` at `x` is
-`TauCeti.fderivCholeskyReconstructionCoordinates p x`. -/
+/-- The Fréchet derivative of {name}`TauCeti.choleskyReconstructionCoordinates` at {lean}`x` is
+{lean}`TauCeti.fderivCholeskyReconstructionCoordinates p x`. -/
 @[simp]
 theorem fderiv_choleskyReconstructionCoordinates (x : lowerTriangle p → ℝ) :
     fderiv ℝ (choleskyReconstructionCoordinates p) x =
@@ -262,8 +267,8 @@ private theorem prod_column_toMatrix_fderiv_diag (x : lowerTriangle p → ℝ) (
     Finset.prod_ite_eq' univ j fun _ ↦ (2 : ℝ), ite_eq_left (Finset.mem_univ j),
     ← Finset.prod_filter, Finset.prod_const, Finset.filter_le_eq_Ici, Fin.card_Ici]
 
-/-- **The Jacobian determinant of Cholesky reconstruction.** In lower-triangular coordinates the
-derivative of `L ↦ L * Lᵀ` has determinant `2 ^ p * ∏ i, (L i i) ^ (p - i)`. -/
+/-- *The Jacobian determinant of Cholesky reconstruction.* In lower-triangular coordinates the
+derivative of $`L \mapsto L \cdot L^T` has determinant $`2^p \prod_i L_{ii}^{\,p - i}`. -/
 theorem det_fderiv_choleskyReconstructionCoordinates (x : lowerTriangle p → ℝ) :
     (fderiv ℝ (choleskyReconstructionCoordinates p) x).det =
       2 ^ p * ∏ i : Fin p, x ⟨(i, i), le_rfl⟩ ^ (p - i.val) := by
@@ -284,7 +289,7 @@ theorem det_fderiv_choleskyReconstructionCoordinates (x : lowerTriangle p → �
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   simp [mul_comm]
 
-/-- **The absolute Jacobian factor of Cholesky reconstruction.** On the positive-diagonal region,
+/-- *The absolute Jacobian factor of Cholesky reconstruction.* On the positive-diagonal region,
 which is where the Cholesky factors live, the determinant above is positive and is therefore the
 density appearing in the change-of-variables formula. -/
 theorem abs_det_fderiv_choleskyReconstructionCoordinates (x : lowerTriangle p → ℝ)

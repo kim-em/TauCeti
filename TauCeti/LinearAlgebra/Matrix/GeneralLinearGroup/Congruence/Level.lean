@@ -17,59 +17,68 @@ import Mathlib.Order.Setoid.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The congruence levels `K₀(I)` and `K₁(I)` of `GL₂`
+# The congruence levels $`K_0(I)` and $`K_1(I)` of $`\operatorname{GL}_2`
 
-Let `A` be a commutative ring and `I` an ideal of `A`. The **congruence levels** of `GL₂(A)` are
+Let $`A` be a commutative ring and $`I` an ideal of $`A`. The *congruence levels* of
+$`\operatorname{GL}_2(A)` are
 
-* `K₀(I) = {(a b; c d) ∈ GL₂(A) : c ∈ I}`, the preimage under reduction modulo `I` of the Borel
-  subgroup `TauCeti.GL2Borel` of `GL₂(A ⧸ I)`, and
-* `K₁(I) = {γ ∈ K₀(I) : d - 1 ∈ I}`, the kernel of the lower-right character
-  `TauCeti.GL2K0.lowerRight : K₀(I) →* (A ⧸ I)ˣ`, which is the second diagonal entry of the
-  reduction modulo `I`.
+* $`K_0(I) = \{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{GL}_2(A) : c \in I\}`,
+  the preimage under reduction modulo $`I` of the Borel subgroup {name}`TauCeti.GL2Borel` of
+  $`\operatorname{GL}_2(A / I)`, and
+* $`K_1(I) = \{\gamma \in K_0(I) : d - 1 \in I\}`, the kernel of the lower-right character
+  {forward}`TauCeti.GL2K0.lowerRight` from $`K_0(I)` to $`(A / I)^\times`, which is the second
+  diagonal entry of the reduction modulo $`I`.
 
-When `A` is the valuation ring of a nonarchimedean local field and `I = 𝔭ᵉ`, these are the levels
-at which newforms and Hecke operators for `GL₂` are defined, and `K₀(𝔭ᵉ)` is the unit group of
-the standard Eichler order of level `𝔭ᵉ`.
+When $`A` is the valuation ring of a nonarchimedean local field and $`I = \mathfrak{p}^e`, these are
+the levels at which newforms and Hecke operators for $`\operatorname{GL}_2` are defined, and
+$`K_0(\mathfrak{p}^e)` is the unit group of the standard Eichler order of level $`\mathfrak{p}^e`.
 
-Both levels are read off from the **bottom row modulo `I`** (`TauCeti.bottomRowMod`). The bottom
-row of an invertible matrix is unimodular, and the bottom row of `γ' γ⁻¹` is the bottom row of
-`γ'` times `γ⁻¹`. So, over every commutative ring, `γ` and `γ'` lie in one right coset of `K₁(I)`
-exactly when their bottom rows agree modulo `I`, and in one right coset of `K₀(I)` exactly when
-they agree up to a unit of `A ⧸ I`. When `A ⧸ I` has Bass stable range at most one, as it does when
-it is semilocal, elementary matrices act transitively on its unimodular rows and lift to
-elementary matrices over `A`. This supplies a lift for the coset equivalences, which identify
+Both levels are read off from the *bottom row modulo $`I`* ({forward}`TauCeti.bottomRowMod`). The
+bottom row of an invertible matrix is unimodular, and the bottom row of $`\gamma' \gamma^{-1}` is
+the bottom row of $`\gamma'` times $`\gamma^{-1}`. So, over every commutative ring, $`\gamma` and
+$`\gamma'` lie in one right coset of $`K_1(I)` exactly when their bottom rows agree modulo $`I`, and
+in one right coset of $`K_0(I)` exactly when they agree up to a unit of $`A / I`. When $`A / I` has
+Bass stable range at most one, as it does when it is semilocal, elementary matrices act transitively
+on its unimodular rows and lift to elementary matrices over $`A`. This supplies a lift for the coset
+equivalences, which identify
 
-* `K₁(I)\GL₂(A)` with the unimodular rows of `(A ⧸ I)²` (`TauCeti.GL2K1.rightCosetEquiv`), and
-* `K₀(I)\GL₂(A)` with the projective line `ℙ¹(A ⧸ I)`, the unimodular rows modulo `(A ⧸ I)ˣ`
-  (`TauCeti.GL2K0.rightCosetEquiv`), modelled as the orbits of `(A ⧸ I)ˣ` on
-  `TauCeti.Module.unimodularSubMulAction`.
+* $`K_1(I) \backslash \operatorname{GL}_2(A)` with the unimodular rows of $`(A / I)^2`
+  ({forward}`TauCeti.GL2K1.rightCosetEquiv`), and
+* $`K_0(I) \backslash \operatorname{GL}_2(A)` with the projective line $`\mathbb{P}^1(A / I)`, the
+  unimodular rows modulo $`(A / I)^x` ({forward}`TauCeti.GL2K0.rightCosetEquiv`), modelled as the
+  orbits of $`(A / I)^x` on {name}`TauCeti.Module.unimodularSubMulAction`.
 
-The relative index `[K₀(I) : K₁(I)]` is the number of units of `A ⧸ I`.
+The relative index $`[K_0(I) : K_1(I)]` is the number of units of $`A / I`.
 
 ## Main definitions
 
-* `TauCeti.GL2K0 I`, `TauCeti.GL2K1 I`: the congruence levels of `GL₂(A)`.
-* `TauCeti.GL2K0.lowerRight`: the lower-right entry modulo `I`, a character of `K₀(I)` with kernel
-  `K₁(I)`.
-* `TauCeti.bottomRowMod I γ`: the bottom row of `γ` modulo `I`.
+* {forward}`TauCeti.GL2K0` applied to $`I`, {forward}`TauCeti.GL2K1` applied to $`I`: the congruence
+  levels of $`\operatorname{GL}_2(A)`.
+* {forward}`TauCeti.GL2K0.lowerRight`: the lower-right entry modulo $`I`, a character of $`K_0(I)`
+  with kernel $`K_1(I)`.
+* {forward}`TauCeti.bottomRowMod` applied to $`I` and $`\gamma`: the bottom row of $`\gamma`
+  modulo $`I`.
 
 ## Main results
 
-* `TauCeti.GL2K0.mem_iff`, `TauCeti.GL2K1.mem_iff`: the entry conditions.
-* `TauCeti.GL2K0_mono`, `TauCeti.GL2K1_mono`: the levels are monotone in `I`.
-* `TauCeti.GL2K1.ker_map_le`: the kernel of reduction modulo `I` lies in `K₁(I)`.
-* `TauCeti.GL2K1.rightRel_iff`, `TauCeti.GL2K0.rightRel_iff`: right cosets are determined by the
-  bottom row modulo `I`, exactly or up to a unit, over every commutative ring.
-* `TauCeti.GL2K1.rightCosetEquiv`, `TauCeti.GL2K0.rightCosetEquiv`: if unimodular rows lift
-  to bottom rows, the right cosets are the unimodular rows of `(A ⧸ I)²` and the points of
-  `ℙ¹(A ⧸ I)`. The lift exists when the quotient has stable range at most one
-  (`TauCeti.exists_bottomRowMod_eq_of_hasStableRangeLE`).
+* {forward}`TauCeti.GL2K0.mem_iff`, {forward}`TauCeti.GL2K1.mem_iff`: the entry conditions.
+* {forward}`TauCeti.GL2K0_mono`, {forward}`TauCeti.GL2K1_mono`: the levels are monotone in $`I`.
+* {forward}`TauCeti.GL2K1.ker_map_le`: the kernel of reduction modulo $`I` lies in $`K_1(I)`.
+* {forward}`TauCeti.GL2K1.rightRel_iff`, {forward}`TauCeti.GL2K0.rightRel_iff`: right cosets are
+  determined by the bottom row modulo $`I`, exactly or up to a unit, over every commutative ring.
+* {forward}`TauCeti.GL2K1.rightCosetEquiv`, {forward}`TauCeti.GL2K0.rightCosetEquiv`: if unimodular
+  rows lift to bottom rows, the right cosets are the unimodular rows of $`(A / I)^2` and the points
+  of $`\mathbb{P}^1(A / I)`. The lift exists when the quotient has stable range at most one
+  ({forward}`TauCeti.exists_bottomRowMod_eq_of_hasStableRangeLE`).
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, GTM 288, §26.4, for the projective line over a ring.
+* J. Voight, _Quaternion Algebras_, GTM 288, §26.4, for the projective line over a ring.
 -/
 
 public section
@@ -82,8 +91,9 @@ universe u
 
 variable {A : Type u} [CommRing A] (I : Ideal A)
 
-/-- The congruence level `K₀(I)` of `GL₂(A)`: the matrices whose lower-left entry lies in `I`,
-that is, the preimage of the Borel subgroup of `GL₂(A ⧸ I)` under reduction modulo `I`. -/
+/-- The congruence level $`K_0(I)` of $`\operatorname{GL}_2(A)`: the matrices whose lower-left entry
+lies in {lean}`I`, that is, the preimage of the Borel subgroup of $`\operatorname{GL}_2(A / I)`
+under reduction modulo {lean}`I`. -/
 def GL2K0 : Subgroup (GL (Fin 2) A) :=
   (GL2Borel (A ⧸ I)).comap (Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I))
 
@@ -91,7 +101,7 @@ namespace GL2K0
 
 variable {I}
 
-/-- `g ∈ K₀(I)` exactly when its lower-left entry lies in `I`. -/
+/-- $`g \in K_0(I)` exactly when its lower-left entry lies in {lean}`I`. -/
 @[simp]
 theorem mem_iff {g : GL (Fin 2) A} :
     g ∈ GL2K0 I ↔ (g : Matrix (Fin 2) (Fin 2) A) 1 0 ∈ I := by
@@ -100,9 +110,9 @@ theorem mem_iff {g : GL (Fin 2) A} :
 
 variable (I)
 
-/-- The **lower-right character** of `K₀(I)`: the lower-right entry modulo `I`, which is a unit
-of `A ⧸ I`. It is the second diagonal entry of the reduction modulo `I`, an element of the Borel
-subgroup of `GL₂(A ⧸ I)`. -/
+/-- The *lower-right character* of $`K_0(I)`: the lower-right entry modulo {lean}`I`, which is a
+unit of $`A / I`. It is the second diagonal entry of the reduction modulo {lean}`I`, an element of
+the Borel subgroup of $`\operatorname{GL}_2(A / I)`. -/
 def lowerRight : GL2K0 I →* (A ⧸ I)ˣ :=
   (MonoidHom.snd _ _).comp <| GL2Borel.diag.comp <|
     (Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I)).subgroupComap (GL2Borel (A ⧸ I))
@@ -117,9 +127,9 @@ theorem val_lowerRight (g : GL2K0 I) :
 
 end GL2K0
 
-/-- The congruence level `K₁(I)` of `GL₂(A)`: the matrices whose lower-left entry lies in `I`
-and whose lower-right entry is `1` modulo `I`, that is, the kernel of the lower-right character of
-`K₀(I)`. -/
+/-- The congruence level $`K_1(I)` of $`\operatorname{GL}_2(A)`: the matrices whose lower-left entry
+lies in {lean}`I` and whose lower-right entry is $`1` modulo {lean}`I`, that is, the kernel of the
+lower-right character of $`K_0(I)`. -/
 def GL2K1 : Subgroup (GL (Fin 2) A) :=
   (GL2K0.lowerRight I).ker.map (GL2K0 I).subtype
 
@@ -127,8 +137,8 @@ namespace GL2K1
 
 variable {I}
 
-/-- `g ∈ K₁(I)` exactly when its lower-left entry lies in `I` and its lower-right entry is `1`
-modulo `I`. -/
+/-- $`g \in K_1(I)` exactly when its lower-left entry lies in {lean}`I` and its lower-right entry is
+$`1` modulo {lean}`I`. -/
 @[simp]
 theorem mem_iff {g : GL (Fin 2) A} :
     g ∈ GL2K1 I ↔ (g : Matrix (Fin 2) (Fin 2) A) 1 0 ∈ I ∧
@@ -149,7 +159,7 @@ variable (I)
 theorem le_GL2K0 : GL2K1 I ≤ GL2K0 I :=
   Subgroup.map_subtype_le _
 
-/-- Inside `K₀(I)`, the level `K₁(I)` is the kernel of the lower-right character. -/
+/-- Inside $`K_0(I)`, the level $`K_1(I)` is the kernel of the lower-right character. -/
 theorem subgroupOf_GL2K0 : (GL2K1 I).subgroupOf (GL2K0 I) = (GL2K0.lowerRight I).ker :=
   Subgroup.comap_map_eq_self_of_injective (GL2K0 I).subtype_injective _
 
@@ -157,7 +167,7 @@ instance normal_subgroupOf_GL2K0 : ((GL2K1 I).subgroupOf (GL2K0 I)).Normal := by
   rw [subgroupOf_GL2K0]
   infer_instance
 
-/-- The index of `K₁(I)` in `K₀(I)` is the number of values of the lower-right character. -/
+/-- The index of $`K_1(I)` in $`K_0(I)` is the number of values of the lower-right character. -/
 theorem relIndex_GL2K0 :
     (GL2K1 I).relIndex (GL2K0 I) = Nat.card (GL2K0.lowerRight I).range := by
   rw [Subgroup.relIndex, subgroupOf_GL2K0, Subgroup.index_ker]
@@ -166,35 +176,35 @@ end GL2K1
 
 /-! ### Monotonicity and the kernel of reduction -/
 
-/-- `K₀` is monotone in the ideal. -/
+/-- $`K_0` is monotone in the ideal. -/
 theorem GL2K0_mono : Monotone (GL2K0 (A := A)) :=
   fun _ _ hIJ _ hg ↦ GL2K0.mem_iff.mpr (hIJ (GL2K0.mem_iff.mp hg))
 
-/-- `K₁` is monotone in the ideal. -/
+/-- $`K_1` is monotone in the ideal. -/
 theorem GL2K1_mono : Monotone (GL2K1 (A := A)) := fun _ _ hIJ _ hg ↦
   GL2K1.mem_iff.mpr ⟨hIJ (GL2K1.mem_iff.mp hg).1, hIJ (GL2K1.mem_iff.mp hg).2⟩
 
-/-- `K₀` of the unit ideal is all of `GL₂(A)`. -/
+/-- $`K_0` of the unit ideal is all of $`\operatorname{GL}_2(A)`. -/
 @[simp]
 theorem GL2K0_top : GL2K0 (⊤ : Ideal A) = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ GL2K0.mem_iff.mpr Submodule.mem_top
 
-/-- `K₁` of the unit ideal is all of `GL₂(A)`. -/
+/-- $`K_1` of the unit ideal is all of $`\operatorname{GL}_2(A)`. -/
 @[simp]
 theorem GL2K1_top : GL2K1 (⊤ : Ideal A) = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ GL2K1.mem_iff.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩
 
-/-- The kernel of reduction modulo `I` is contained in `K₁(I)`. -/
+/-- The kernel of reduction modulo {lean}`I` is contained in $`K_1(I)`. -/
 theorem GL2K1.ker_map_le :
     (Matrix.GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker ≤ GL2K1 I := by
   intro g hg
   rw [Matrix.GeneralLinearGroup.mem_ker_map_quotientMk_iff] at hg
   simpa using And.intro (hg 1 0) (hg 1 1)
 
-/-! ### The bottom row modulo `I` -/
+/-! ### The bottom row modulo $`I` -/
 
-/-- The bottom row of `g ∈ GL₂(A)`, reduced modulo `I`. It determines the right coset of `g`
-modulo `K₁(I)`. -/
+/-- The bottom row of $`g \in \operatorname{GL}_2(A)`, reduced modulo {lean}`I`. It determines the
+right coset of {lean}`g` modulo $`K_1(I)`. -/
 def bottomRowMod (g : GL (Fin 2) A) : Fin 2 → A ⧸ I :=
   fun j ↦ Ideal.Quotient.mk I ((g : Matrix (Fin 2) (Fin 2) A) 1 j)
 
@@ -203,7 +213,7 @@ theorem bottomRowMod_apply (g : GL (Fin 2) A) (j : Fin 2) :
     bottomRowMod I g j = Ideal.Quotient.mk I ((g : Matrix (Fin 2) (Fin 2) A) 1 j) :=
   (rfl)
 
-/-- The bottom row modulo `I` is the bottom row of the reduction modulo `I`. -/
+/-- The bottom row modulo {lean}`I` is the bottom row of the reduction modulo {lean}`I`. -/
 theorem bottomRowMod_eq (g : GL (Fin 2) A) :
     bottomRowMod I g =
       ((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I) g : GL (Fin 2) (A ⧸ I)) :
@@ -226,7 +236,8 @@ theorem isUnimodular_bottomRowMod (g : GL (Fin 2) A) :
   exact Matrix.isUnimodular_apply_of_isUnit_det
     (Matrix.isUnits_det_units (Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I) g)) 1
 
-/-- The bottom row of `g` modulo `I` is the unit row `(0, 1)` times the reduction of `g`. -/
+/-- The bottom row of {lean}`g` modulo {lean}`I` is the unit row $`(0, 1)` times the reduction of
+{lean}`g`. -/
 private theorem single_one_vecMul_map (g : GL (Fin 2) A) :
     Pi.single 1 1 ᵥ* ((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I) g :
       GL (Fin 2) (A ⧸ I)) : Matrix (Fin 2) (Fin 2) (A ⧸ I)) = bottomRowMod I g := by
@@ -237,14 +248,14 @@ namespace GL2K1
 
 variable {I}
 
-/-- An element lies in `K₁(I)` exactly when its bottom row is `(0, 1)` modulo `I`. -/
+/-- An element lies in $`K_1(I)` exactly when its bottom row is $`(0, 1)` modulo {lean}`I`. -/
 theorem mem_iff_bottomRowMod {g : GL (Fin 2) A} :
     g ∈ GL2K1 I ↔ bottomRowMod I g = Pi.single 1 1 := by
   simp [funext_iff, Fin.forall_fin_two, Ideal.Quotient.eq_zero_iff_mem,
     ← Ideal.Quotient.eq]
 
-/-- **Right cosets of `K₁(I)`**: over every commutative ring, `g` and `g'` lie in one right coset
-`K₁(I) g` exactly when their bottom rows agree modulo `I`. -/
+/-- *Right cosets of $`K_1(I)`*: over every commutative ring, {lean}`g` and {lean}`g'` lie in one
+right coset $`K_1(I) g` exactly when their bottom rows agree modulo {lean}`I`. -/
 theorem rightRel_iff {g g' : GL (Fin 2) A} :
     QuotientGroup.rightRel (GL2K1 I) g g' ↔ bottomRowMod I g = bottomRowMod I g' := by
   rw [QuotientGroup.rightRel_apply, mem_iff_bottomRowMod, bottomRowMod_mul, map_inv,
@@ -256,8 +267,8 @@ namespace GL2K0
 
 variable {I}
 
-/-- An element lies in `K₀(I)` exactly when its bottom row is a unit multiple of `(0, 1)`
-modulo `I`. -/
+/-- An element lies in $`K_0(I)` exactly when its bottom row is a unit multiple of $`(0, 1)`
+modulo {lean}`I`. -/
 theorem mem_iff_bottomRowMod {g : GL (Fin 2) A} :
     g ∈ GL2K0 I ↔ ∃ u : (A ⧸ I)ˣ, bottomRowMod I g = u • Pi.single 1 1 := by
   constructor
@@ -272,8 +283,9 @@ theorem mem_iff_bottomRowMod {g : GL (Fin 2) A} :
       Ideal.Quotient.eq_zero_iff_mem] at h0
     exact mem_iff.mpr h0
 
-/-- **Right cosets of `K₀(I)`**: over every commutative ring, `g` and `g'` lie in one right coset
-`K₀(I) g` exactly when their bottom rows agree modulo `I` up to a unit of `A ⧸ I`. -/
+/-- *Right cosets of $`K_0(I)`*: over every commutative ring, {lean}`g` and {lean}`g'` lie in one
+right coset $`K_0(I) g` exactly when their bottom rows agree modulo {lean}`I` up to a unit of
+$`A / I`. -/
 theorem rightRel_iff {g g' : GL (Fin 2) A} :
     QuotientGroup.rightRel (GL2K0 I) g g' ↔
       ∃ u : (A ⧸ I)ˣ, u • bottomRowMod I g = bottomRowMod I g' := by
@@ -286,9 +298,9 @@ end GL2K0
 
 /-! ### The image of the lower-right character -/
 
-/-- The lower-right character of `K₀(I)` is surjective over every commutative ring: for lifts `a`
-of `w⁻¹` and `d` of `w`, the matrix `(a 1; ad - 1 d)` has determinant `1`, lies in `K₀(I)` and has
-lower-right entry `d`. -/
+/-- The lower-right character of $`K_0(I)` is surjective over every commutative ring: for lifts $`a`
+of $`w^{-1}` and $`d` of $`w`, the matrix $`\begin{pmatrix} a & 1 \\ ad - 1 & d \end{pmatrix}` has
+determinant $`1`, lies in $`K_0(I)` and has lower-right entry $`d`. -/
 theorem GL2K0.lowerRight_surjective : Function.Surjective (GL2K0.lowerRight I) := by
   intro w
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective ((w⁻¹ : (A ⧸ I)ˣ) : A ⧸ I)
@@ -299,14 +311,14 @@ theorem GL2K0.lowerRight_surjective : Function.Surjective (GL2K0.lowerRight I) :
     GL2K0.mem_iff.mpr (by simpa using hc)⟩, Units.ext ?_⟩
   simp [hd]
 
-/-- **The index of `K₁(I)` in `K₀(I)`** is the number of units of `A ⧸ I`. -/
+/-- *The index of $`K_1(I)` in $`K_0(I)`* is the number of units of $`A / I`. -/
 theorem GL2K1.relIndex_GL2K0_eq_card_units :
     (GL2K1 I).relIndex (GL2K0 I) = Nat.card (A ⧸ I)ˣ := by
   rw [GL2K1.relIndex_GL2K0, MonoidHom.range_eq_top_of_surjective _
     (GL2K0.lowerRight_surjective I), Subgroup.card_top]
 
-/-- The index of `K₁(I)` in `GL₂(A)` is the number of units of `A ⧸ I` times the index of
-`K₀(I)` in `GL₂(A)`. -/
+/-- The index of $`K_1(I)` in $`\operatorname{GL}_2(A)` is the number of units of $`A / I` times the
+index of $`K_0(I)` in $`\operatorname{GL}_2(A)`. -/
 theorem GL2K1.index_eq_card_units_mul_index_GL2K0 :
     (GL2K1 I).index = Nat.card (A ⧸ I)ˣ * (GL2K0 I).index := by
   rw [← GL2K1.relIndex_GL2K0_eq_card_units, Subgroup.relIndex_mul_index (GL2K1.le_GL2K0 I)]
@@ -322,8 +334,8 @@ theorem exists_bottomRowMod_eq_of_hasStableRangeLE (h : HasStableRangeLE (A ⧸ 
     (by simp) (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective hv 1
   exact ⟨g, hg⟩
 
-/-- When every unimodular row lifts to a bottom row, the bottom row modulo `I` identifies
-the right cosets of `K₁(I)` with the unimodular rows of `(A ⧸ I)²`. -/
+/-- When every unimodular row lifts to a bottom row, the bottom row modulo {lean}`I` identifies
+the right cosets of $`K_1(I)` with the unimodular rows of $`(A / I)^2`. -/
 noncomputable def GL2K1.rightCosetEquiv
     (hlift : ∀ v : Fin 2 → A ⧸ I, Module.IsUnimodular (A ⧸ I) v →
       ∃ g : GL (Fin 2) A, bottomRowMod I g = v) :
@@ -339,7 +351,7 @@ noncomputable def GL2K1.rightCosetEquiv
     obtain ⟨g, hg⟩ := hlift v.val v.property
     exact ⟨g, Subtype.ext hg⟩
 
-/-- The right coset of a matrix maps to its bundled bottom row modulo `I`. -/
+/-- The right coset of a matrix maps to its bundled bottom row modulo {lean}`I`. -/
 @[simp]
 theorem GL2K1.rightCosetEquiv_mk
     (hlift : ∀ v : Fin 2 → A ⧸ I, Module.IsUnimodular (A ⧸ I) v →
@@ -349,7 +361,7 @@ theorem GL2K1.rightCosetEquiv_mk
   (rfl)
 
 /-- A matrix represents the inverse image of a unimodular row exactly when its bottom row
-modulo `I` is that row. -/
+modulo {lean}`I` is that row. -/
 @[simp]
 theorem GL2K1.rightCosetEquiv_symm_eq_mk_iff
     (hlift : ∀ v : Fin 2 → A ⧸ I, Module.IsUnimodular (A ⧸ I) v →
@@ -358,8 +370,9 @@ theorem GL2K1.rightCosetEquiv_symm_eq_mk_iff
     (GL2K1.rightCosetEquiv I hlift).symm v = Quotient.mk _ g ↔ v.val = bottomRowMod I g := by
   rw [Equiv.symm_apply_eq, GL2K1.rightCosetEquiv_mk, Subtype.ext_iff]
 
-/-- When every unimodular row lifts to a bottom row, the bottom row modulo `I` identifies the
-right cosets of `K₀(I)` with the points of `ℙ¹(A ⧸ I)`, the rows up to a unit of `A ⧸ I`. -/
+/-- When every unimodular row lifts to a bottom row, the bottom row modulo {lean}`I` identifies the
+right cosets of $`K_0(I)` with the points of $`\mathbb{P}^1(A / I)`, the rows up to a unit of
+$`A / I`. -/
 noncomputable def GL2K0.rightCosetEquiv
     (hlift : ∀ v : Fin 2 → A ⧸ I, Module.IsUnimodular (A ⧸ I) v →
       ∃ g : GL (Fin 2) A, bottomRowMod I g = v) :
@@ -381,7 +394,7 @@ noncomputable def GL2K0.rightCosetEquiv
     obtain ⟨g, hg⟩ := hlift v.val (TauCeti.Module.mem_unimodularSubMulAction.mp v.property)
     exact ⟨g, congrArg (Quotient.mk _) (Subtype.ext hg)⟩
 
-/-- A matrix's right coset maps to the unit orbit of its bottom row modulo `I`. -/
+/-- A matrix's right coset maps to the unit orbit of its bottom row modulo {lean}`I`. -/
 @[simp]
 theorem GL2K0.rightCosetEquiv_mk
     (hlift : ∀ v : Fin 2 → A ⧸ I, Module.IsUnimodular (A ⧸ I) v →
@@ -392,7 +405,7 @@ theorem GL2K0.rightCosetEquiv_mk
   (rfl)
 
 /-- A matrix represents the inverse image of a projective point exactly when its bottom row
-modulo `I` is a unit multiple of the chosen row of the point. -/
+modulo {lean}`I` is a unit multiple of the chosen row of the point. -/
 @[simp]
 theorem GL2K0.rightCosetEquiv_symm_eq_mk_iff
     (hlift : ∀ v : Fin 2 → A ⧸ I, Module.IsUnimodular (A ⧸ I) v →

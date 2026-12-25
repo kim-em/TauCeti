@@ -9,16 +9,19 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Lattice
 
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan data from realizations
 
-A rational realization of a symmetrizable generalized Cartan matrix `A`, together with a coweight
-lattice `Y` in it, is a Cartan datum: the coweight lattice and its weight lattice `P` are in perfect
-duality, they contain the simple coroots and roots, these stay linearly independent over `ℤ`, and
-`⟨αⱼ, hᵢ⟩ = aᵢⱼ`. This file records that datum, compares data coming from nested coweight
-lattices, and proves that every Cartan datum on a free coweight lattice of finite rank arises in
-this way.
+A rational realization of a symmetrizable generalized Cartan matrix $`A`, together with a coweight
+lattice $`Y` in it, is a Cartan datum: the coweight lattice and its weight lattice $`P` are in
+perfect duality, they contain the simple coroots and roots, these stay linearly independent over
+$`\mathbb{Z}`, and $`\langle\alpha_j, h_i\rangle = a_{ij}`. This file records that datum, compares
+data coming from nested coweight lattices, and proves that every Cartan datum on a free coweight
+lattice of finite rank arises in this way.
 
 The comparison lets the theory of realizations (roots and coroots in a rational vector space, the
 Weyl group acting on it) be read on the full lattices of a Cartan datum, and conversely: the data
@@ -26,36 +29,40 @@ attached to a realization keep its Cartan matrix, roots, coroots, pairing and re
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.CoweightLattice.toCartanDatum`: the Cartan datum
-  `(P, L, αᵢ, hᵢ)` of a coweight lattice `L` of a rational realization, for a chosen symmetrizer.
-* `TauCeti.CartanRealization.CoweightLattice.homOfLE`: the morphism of Cartan data induced by an
-  inclusion of coweight lattices of the same realization.
-* `TauCeti.CartanDatum.realization`: the rational realization of the Cartan matrix of a datum on
-  `ℚ^κ`, through a `ℤ`-basis of the coweight lattice indexed by `κ`.
-* `TauCeti.CartanDatum.coweightLattice`: the image of the coweight lattice in it.
-* `TauCeti.CartanDatum.realizationHom`: the morphism from a datum to the datum of its realization.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.toCartanDatum`: the Cartan datum
+  $`(P, L, \alpha_i, h_i)` of a coweight lattice $`L` of a rational realization, for a chosen
+  symmetrizer.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.homOfLE`: the morphism of Cartan data induced
+  by an inclusion of coweight lattices of the same realization.
+* {forward}`TauCeti.CartanDatum.realization`: the rational realization of the Cartan matrix of a
+  datum on $`\mathbb{Q}^{\kappa}`, through a $`\mathbb{Z}`-basis of the coweight lattice indexed by
+  $`\kappa`.
+* {forward}`TauCeti.CartanDatum.coweightLattice`: the image of the coweight lattice in it.
+* {forward}`TauCeti.CartanDatum.realizationHom`: the morphism from a datum to the datum of its
+  realization.
 
 ## Main results
 
-* `TauCeti.CartanRealization.CoweightLattice.cartan_toCartanDatum`: the Cartan matrix of the
-  datum of a coweight lattice is the matrix that was realized.
-* `TauCeti.CartanRealization.CoweightLattice.coe_coreflection_toCartanDatum`: its simple
-  coreflections are the restrictions of the reflections `y ↦ y − αᵢ(y) hᵢ` of the realization.
-* `TauCeti.CartanRealization.CoweightLattice.coe_weightMap_homOfLE`: the induced map of weight
-  lattices is the inclusion of functionals.
-* `TauCeti.CartanDatum.mem_coweightLattice_iff`: the coweight lattice of the realization of a datum
-  consists of the coordinate vectors of its coweights.
-* `TauCeti.CartanDatum.realizationHom_toLinearMap_bijective`: every Cartan datum whose coweight
-  lattice has a finite basis is isomorphic to the datum of a coweight lattice of a rational
-  realization of its Cartan matrix, with inverse `TauCeti.CartanDatum.Hom.inverse`.
-* `TauCeti.CartanDatum.realizationHom_weightMap_bijective`: this isomorphism is also bijective on
-  weights.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.cartan_toCartanDatum`: the Cartan matrix of
+  the datum of a coweight lattice is the matrix that was realized.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.coe_coreflection_toCartanDatum`: its simple
+  coreflections are the restrictions of the reflections $`y \mapsto y - \alpha_i(y) h_i` of the
+  realization.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.coe_weightMap_homOfLE`: the induced map of
+  weight lattices is the inclusion of functionals.
+* {forward}`TauCeti.CartanDatum.mem_coweightLattice_iff`: the coweight lattice of the realization of
+  a datum consists of the coordinate vectors of its coweights.
+* {forward}`TauCeti.CartanDatum.realizationHom_toLinearMap_bijective`: every Cartan datum whose
+  coweight lattice has a finite basis is isomorphic to the datum of a coweight lattice of a rational
+  realization of its Cartan matrix, with inverse {name}`TauCeti.CartanDatum.Hom.inverse`.
+* {forward}`TauCeti.CartanDatum.realizationHom_weightMap_bijective`: this isomorphism is also
+  bijective on weights.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §1.1 (realizations) and §10.1
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §1.1 (realizations) and §10.1
   (the lattice of integral weights).
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.1 (Cartan data) and §2.2 (root data).
 -/
 
@@ -74,10 +81,11 @@ variable {I H : Type*} [AddCommGroup H] [Module ℚ H] {A : Matrix I I ℤ}
   (d : I → ℕ) (hdiag : ∀ i, A i i = 2) (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hd : ∀ i, 0 < d i)
   (hsymm : ∀ i j, (d i : ℤ) * A i j = d j * A j i)
 
-/-- The **Cartan datum of a coweight lattice** `L` of a rational realization of a symmetrizable
-generalized Cartan matrix `A` (diagonal `2`, nonpositive off-diagonal entries, symmetrizer `d`):
-the weight lattice `P` and the coweight lattice `L` with the evaluation pairing, the simple roots
-`αᵢ ∈ P` and the simple coroots `hᵢ ∈ L`, and the symmetrizer `d`. -/
+/-- The *Cartan datum of a coweight lattice* {lean}`L` of a rational realization of a symmetrizable
+generalized Cartan matrix {lean}`A` (diagonal $`2`, nonpositive off-diagonal entries, symmetrizer
+{lean}`d`): the weight lattice $`P` and the coweight lattice {lean}`L` with the evaluation pairing,
+the simple roots $`\alpha_i \in P` and the simple coroots $`h_i \in L`, and the symmetrizer
+{lean}`d`. -/
 noncomputable def toCartanDatum : CartanDatum I L.weightLattice L.lattice where
   pairing := L.pairing
   root := L.root
@@ -117,7 +125,7 @@ theorem cartan_toCartanDatum : (L.toCartanDatum d hdiag hoff hd hsymm).cartan = 
   simp [CartanDatum.cartan_apply]
 
 /-- The simple coreflections of the datum of a coweight lattice are the restrictions of the
-reflections `y ↦ y − αᵢ(y) hᵢ` of the realization. -/
+reflections $`y \mapsto y - \alpha_i(y) h_i` of the realization. -/
 @[simp]
 theorem coe_coreflection_toCartanDatum (i : I) (y : L.lattice) :
     (((L.toCartanDatum d hdiag hoff hd hsymm).coreflection i y : L.lattice) : H) =
@@ -125,16 +133,17 @@ theorem coe_coreflection_toCartanDatum (i : I) (y : L.lattice) :
   simp [CartanDatum.coreflection_apply, ← Int.cast_smul_eq_zsmul ℚ]
 
 /-- The simple reflections of the datum of a coweight lattice are the restrictions of the
-reflections `φ ↦ φ − φ(hᵢ) αᵢ` of the dual of the realization. -/
+reflections $`\varphi \mapsto \varphi - \varphi(h_i) \alpha_i` of the dual of the realization. -/
 @[simp]
 theorem coe_reflection_toCartanDatum (i : I) (φ : L.weightLattice) :
     (((L.toCartanDatum d hdiag hoff hd hsymm).reflection i φ : L.weightLattice) : Dual ℚ H) =
       φ - (φ : Dual ℚ H) (R.coroot i) • R.root i := by
   simp [CartanDatum.reflection_apply, ← Int.cast_smul_eq_zsmul ℚ]
 
-/-! The simp lemmas above rewrite the roots, coroots and pairing of `L.toCartanDatum` to those of
-`L`, so the general simp lemmas about `TauCeti.CartanDatum` stated with `D.root` and `D.coroot`
-no longer apply to them. The following lemmas restate those general lemmas in this normal form. -/
+/-! The simp lemmas above rewrite the roots, coroots and pairing of {lean}`L.toCartanDatum` to those
+of $`L`, so the general simp lemmas about {name}`TauCeti.CartanDatum` stated with
+{name}`TauCeti.CartanDatum.root` of $`D` and {name}`TauCeti.CartanDatum.coroot` of $`D` no longer
+apply to them. The following lemmas restate those general lemmas in this normal form. -/
 
 @[simp]
 theorem coreflection_toCartanDatum_coroot_self (i : I) :
@@ -175,10 +184,11 @@ end Hom
 
 /-! ### Nested coweight lattices -/
 
-/-- The **morphism of Cartan data induced by an inclusion** `L ⊆ L'` of coweight lattices of the
-same realization, such as `ℤ h ⊆ ℤ (h / 2)` in type `A₁`: the inclusion of coweight lattices. Its
-transpose `TauCeti.CartanDatum.Hom.weightMap` is the inclusion of the weight lattices, which
-reverses the inclusion (`TauCeti.CartanRealization.CoweightLattice.coe_weightMap_homOfLE`). -/
+/-- The *morphism of Cartan data induced by an inclusion* $`L \subseteq L'` of coweight lattices of
+the same realization, such as $`\mathbb{Z} h \subseteq \mathbb{Z} (h / 2)` in type $`A_1`: the
+inclusion of coweight lattices. Its transpose {name}`TauCeti.CartanDatum.Hom.weightMap` is the
+inclusion of the weight lattices, which reverses the inclusion
+({forward}`TauCeti.CartanRealization.CoweightLattice.coe_weightMap_homOfLE`). -/
 noncomputable def homOfLE {L L' : R.CoweightLattice} (h : L.lattice ≤ L'.lattice) :
     CartanDatum.Hom (L.toCartanDatum d hdiag hoff hd hsymm)
       (L'.toCartanDatum d hdiag hoff hd hsymm) where
@@ -239,22 +249,24 @@ private theorem sum_repr_mul_pairing_root [Fintype κ] (j : ι) (y : Y) :
 
 variable [Finite κ]
 
-/-- The simple coroots of a datum stay independent over `ℚ` in coordinates. -/
+/-- The simple coroots of a datum stay independent over $`\mathbb{Q}` in coordinates. -/
 private theorem linearIndependent_repr_coroot :
     LinearIndependent ℚ fun i k ↦ (b.repr (D.coroot i) k : ℚ) := by
   simpa [Function.comp_def] using (linearIndependent_algebraMap_comp_iff (S := ℚ)).mpr
     (D.linearIndependent_coroot.map' b.equivFun.toLinearMap b.equivFun.ker)
 
-/-- The values `(⟨αⱼ, bₖ⟩)ₖ` of the simple roots of a datum on a basis stay independent over `ℚ`. -/
+/-- The values $`(\langle\alpha_j, b_k\rangle)_k` of the simple roots of a datum on a basis stay
+independent over $`\mathbb{Q}`. -/
 private theorem linearIndependent_pairing_root_basis :
     LinearIndependent ℚ fun j k ↦ (D.pairing (D.root j) (b k) : ℚ) := by
   let e := D.pairing.toPerfPair.trans (b.constr ℤ).symm
   simpa [e, Function.comp_def] using (linearIndependent_algebraMap_comp_iff (S := ℚ)).mpr
     (D.linearIndependent_root.map' e.toLinearMap e.ker)
 
-/-- The **rational realization of the Cartan matrix of a datum** on `ℚ^κ`, through a `ℤ`-basis `b`
-of the coweight lattice: the simple coroot `hᵢ` is its coordinate vector `(bₖ*(hᵢ))ₖ`, and the
-simple root `αⱼ` is the functional `x ↦ Σₖ xₖ ⟨αⱼ, bₖ⟩`. -/
+/-- The *rational realization of the Cartan matrix of a datum* on $`\mathbb{Q}^{\kappa}`, through a
+$`\mathbb{Z}`-basis {lean}`b` of the coweight lattice: the simple coroot $`h_i` is its coordinate
+vector $`(b_k\cdot(h_i))_k`, and the simple root $`\alpha_j` is the functional
+$`x \mapsto \Sigma_k x_k \langle\alpha_j, b_k\rangle`. -/
 noncomputable def realization : CartanRealization (D.cartan.map (Int.cast : ℤ → ℚ)) (κ → ℚ) where
   coroot i k := b.repr (D.coroot i) k
   root j := (Pi.basisFun ℚ κ).constr ℚ fun k ↦ (D.pairing (D.root j) (b k) : ℚ)
@@ -275,16 +287,17 @@ theorem realization_root_apply [Fintype κ] (j : ι) (x : κ → ℚ) :
     (D.realization b).root j x = ∑ k, x k * D.pairing (D.root j) (b k) := by
   simp [realization, Basis.constr_apply_fintype]
 
-/-- The simple root `αⱼ` of the realization takes the value `⟨αⱼ, y⟩` on the coordinate vector of
-a coweight `y`. -/
+/-- The simple root $`\alpha_j` of the realization takes the value $`\langle\alpha_j, y\rangle` on
+the coordinate vector of a coweight {lean}`y`. -/
 @[simp]
 theorem realization_root_apply_repr (j : ι) (y : Y) :
     (D.realization b).root j (fun k ↦ (b.repr y k : ℚ)) = D.pairing (D.root j) y := by
   have := Fintype.ofFinite κ
   simp [realization_root_apply, sum_repr_mul_pairing_root]
 
-/-- The coweight lattice of a datum inside its realization: the integral vectors of `ℚ^κ`, which
-are the coordinate vectors of the coweights (`TauCeti.CartanDatum.mem_coweightLattice_iff`). -/
+/-- The coweight lattice of a datum inside its realization: the integral vectors of
+$`\mathbb{Q}^{\kappa}`, which are the coordinate vectors of the coweights
+({forward}`TauCeti.CartanDatum.mem_coweightLattice_iff`). -/
 noncomputable def coweightLattice : (D.realization b).CoweightLattice :=
   .ofBasis (Pi.basisFun ℚ κ)
     (fun i ↦ by simp [realization_coroot, Basis.mem_span_iff_repr_mem])
@@ -311,11 +324,11 @@ theorem mem_coweightLattice_iff {x : κ → ℚ} :
   · rintro ⟨y, rfl⟩ k
     simp
 
-/-- The **morphism from a Cartan datum to the datum of its realization**: a coweight goes to its
+/-- The *morphism from a Cartan datum to the datum of its realization*: a coweight goes to its
 coordinate vector. It is bijective on coweights
-(`TauCeti.CartanDatum.realizationHom_toLinearMap_bijective`) and on weights
-(`TauCeti.CartanDatum.realizationHom_weightMap_bijective`), so it is an isomorphism, with inverse
-`TauCeti.CartanDatum.Hom.inverse`. -/
+({forward}`TauCeti.CartanDatum.realizationHom_toLinearMap_bijective`) and on weights
+({forward}`TauCeti.CartanDatum.realizationHom_weightMap_bijective`), so it is an isomorphism, with
+inverse {name}`TauCeti.CartanDatum.Hom.inverse`. -/
 noncomputable def realizationHom :
     Hom D ((D.coweightLattice b).toCartanDatum D.symmetrizer D.cartan_apply_self
       (fun _ _ ↦ D.cartan_nonpos) D.symmetrizer_pos D.symmetrizer_mul_cartan) where
@@ -334,11 +347,11 @@ theorem coe_realizationHom_toLinearMap (y : Y) :
   ext
   simp [realizationHom, Pi.algebraMap]
 
-/-- **Every Cartan datum on a coweight lattice with a finite basis comes from a realization**: the
+/-- *Every Cartan datum on a coweight lattice with a finite basis comes from a realization*: the
 coordinates in a basis are a bijection from its coweight lattice onto the coweight lattice of the
-datum of a rational realization of its Cartan matrix. Since `TauCeti.CartanDatum.realizationHom`
-is a morphism of Cartan data, this makes it an isomorphism, with inverse
-`TauCeti.CartanDatum.Hom.inverse`. -/
+datum of a rational realization of its Cartan matrix. Since
+{name}`TauCeti.CartanDatum.realizationHom` is a morphism of Cartan data, this makes it an
+isomorphism, with inverse {name}`TauCeti.CartanDatum.Hom.inverse`. -/
 theorem realizationHom_toLinearMap_bijective :
     Function.Bijective (D.realizationHom b).toLinearMap := by
   refine ⟨fun y z h ↦ b.repr.injective <| Finsupp.ext fun k ↦ ?_, fun x ↦ ?_⟩

@@ -13,51 +13,62 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The half-determinant of `A + Aᵀ` in odd size
+# The half-determinant of $`A + A^T` in odd size
 
-For a square matrix `A` of odd size `l`, the determinant of the symmetric matrix `A + Aᵀ` is
-divisible by `2`, universally: read as a polynomial in the entries of `A` over `ℤ`, it is `2` times
-a unique integer polynomial. Indeed modulo `2` the matrix `A + Aᵀ` is symmetric with zero diagonal,
-and in characteristic two such a matrix of odd size has determinant zero: in the permutation
-expansion the terms of `σ` and `σ⁻¹` agree and cancel in pairs, while an involution of a set of odd
-size has a fixed point, which contributes a diagonal entry. The *half-determinant* `halfDet A` is
-the value of the quotient polynomial at the entries of `A`, so `2 * halfDet A = det (A + Aᵀ)` over
-every commutative ring, even where `2` is a zero divisor.
+For a square matrix $`A` of odd size $`l`, the determinant of the symmetric matrix $`A + A^T` is
+divisible by $`2`, universally: read as a polynomial in the entries of $`A` over $`\mathbb{Z}`, it
+is $`2` times a unique integer polynomial. Indeed modulo $`2` the matrix $`A + A^T` is symmetric
+with zero diagonal, and in characteristic two such a matrix of odd size has determinant zero: in the
+permutation expansion the terms of $`\sigma` and $`\sigma^{-1}` agree and cancel in pairs, while an
+involution of a set of odd size has a fixed point, which contributes a diagonal entry. The
+_half-determinant_ {forward}`Matrix.halfDet` $`A` is the value of the quotient polynomial at the
+entries of $`A`, so $`2 \cdot \operatorname{halfDet}(A) = \det(A + A^T)` over every commutative
+ring, even where $`2` is a zero divisor.
 
-This is the matrix input of the half-discriminant `disc'(q)` of a quadratic form of odd rank: in a
-basis, `q(x) = xᵀ A x` for an upper triangular `A`, and the Gram matrix of the polar form is
-`A + Aᵀ`. The identities below are proved in the polynomial ring over `ℤ`, where `2` cancels, and
-specialized: `halfDet` commutes with ring homomorphisms, `halfDet (Pᵀ A P) = det P ^ 2 * halfDet A`,
-`halfDet` is unchanged by adding `Z - Zᵀ` (which does not change the quadratic form `xᵀ A x`) and by
-reindexing, and for a block-diagonal matrix with an even block `A` and any block `D` it is
-`det (A + Aᵀ) * halfDet D`.
+This is the matrix input of the half-discriminant $`\operatorname{disc}'(q)` of a quadratic form of
+odd rank: in a basis, $`q(x) = x^T A x` for an upper triangular $`A`, and the Gram matrix of the
+polar form is $`A + A^T`. The identities below are proved in the polynomial ring over $`\mathbb{Z}`,
+where $`2` cancels, and specialized: {forward (full := Matrix.halfDet)}`halfDet` commutes with ring
+homomorphisms, $`\operatorname{halfDet}(P^T A P) = \det(P)^2 \cdot \operatorname{halfDet}(A)`,
+{forward (full := Matrix.halfDet)}`halfDet` is unchanged by adding $`Z - Z^T` (which does not change
+the quadratic form $`x^T A x`) and by reindexing, and for a block-diagonal matrix with an even block
+$`A` and any block $`D` it is $`\det(A + A^T) \cdot \operatorname{halfDet}(D)`.
 
 ## Main definitions
 
-* `Matrix.halfDetPoly ι`: the integer polynomial `det (X + Xᵀ) / 2` in the entries of the generic
-  matrix `X`, for `ι` of odd cardinality.
-* `Matrix.halfDet A`: its value at the entries of `A`.
+* {forward}`Matrix.halfDetPoly` ι: the integer polynomial $`\det (X + X^T) / 2` in the entries of
+  the generic matrix $`X`, for $`\iota` of odd cardinality.
+* {forward}`Matrix.halfDet` $`A`: its value at the entries of $`A`.
 
 ## Main results
 
-* `Matrix.det_eq_zero_of_isSymm_of_diag_eq_zero`: in characteristic two, a symmetric matrix of odd
-  size with zero diagonal has determinant zero.
-* `Matrix.two_mul_halfDet`: `2 * halfDet A = det (A + Aᵀ)`; in even size `halfDet` is `0`
-  (`Matrix.halfDet_of_not_odd`).
-* `Matrix.map_halfDet`: `halfDet` commutes with ring homomorphisms.
-* `Matrix.halfDet_transpose_mul_mul`: `halfDet (Pᵀ * A * P) = det P ^ 2 * halfDet A`.
-* `Matrix.halfDet_add_sub_transpose`: `halfDet (A + (Z - Zᵀ)) = halfDet A`.
-* `Matrix.halfDet_submatrix_equiv_self`: `halfDet` is invariant under reindexing.
-* `Matrix.halfDet_fromBlocks_zero₁₂_zero₂₁`:
-  `halfDet (fromBlocks A 0 0 D) = det (A + Aᵀ) * halfDet D` for `A` of even size.
-* `Matrix.halfDet_unique`, `Matrix.halfDet_fin_three`: the formulas in sizes one and three.
+* {forward}`Matrix.det_eq_zero_of_isSymm_of_diag_eq_zero`: in characteristic two, a symmetric matrix
+  of odd size with zero diagonal has determinant zero.
+* {forward}`Matrix.two_mul_halfDet`: $`2 \cdot \operatorname{halfDet}(A) = \det(A + A^T)`; in even
+  size {forward (full := Matrix.halfDet)}`halfDet` is $`0` ({forward}`Matrix.halfDet_of_not_odd`).
+* {forward}`Matrix.map_halfDet`: {forward (full := Matrix.halfDet)}`halfDet` commutes with ring
+  homomorphisms.
+* {forward}`Matrix.halfDet_transpose_mul_mul`:
+  $`\operatorname{halfDet}(P^T A P) = \det(P)^2 \cdot \operatorname{halfDet}(A)`.
+* {forward}`Matrix.halfDet_add_sub_transpose`:
+  $`\operatorname{halfDet}(A + (Z - Z^T)) = \operatorname{halfDet}(A)`.
+* {forward}`Matrix.halfDet_submatrix_equiv_self`: {forward (full := Matrix.halfDet)}`halfDet` is
+  invariant under reindexing.
+* {forward}`Matrix.halfDet_fromBlocks_zero₁₂_zero₂₁`:
+  $`\operatorname{halfDet}(\operatorname{fromBlocks}(A, 0, 0, D)) = \det(A + A^T) \cdot \operatorname{halfDet}(D)`
+  for $`A` of even size.
+* {forward}`Matrix.halfDet_unique`, {forward}`Matrix.halfDet_fin_three`: the formulas in sizes one
+  and three.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C.1 (the half-discriminant, (C.1.3)).
-* M.-A. Knus, *Quadratic and Hermitian forms over rings*, Chapter IV, §3.
+* B. Conrad, _Reductive group schemes_, Appendix C.1 (the half-discriminant, (C.1.3)).
+* M.-A. Knus, _Quadratic and Hermitian forms over rings_, Chapter IV, §3.
 -/
 
 public section
@@ -86,8 +97,8 @@ theorem det_eq_zero_of_isSymm_of_diag_eq_zero {R : Type*} [CommRing R] [CharP R 
         exact mul_eq_one_iff_eq_inv.mpr hinv.symm)
     exact hσ (by rw [Finset.prod_eq_zero (Finset.mem_univ i) (by rw [hi, hd]), smul_zero])
 
-/-- The determinant of `X + Xᵀ`, for the generic matrix `X` over `ℤ` of odd size, is divisible by
-`2`. -/
+/-- The determinant of $`X + X^T`, for the generic matrix {name}`X` over $`\mathbb{Z}` of odd size,
+is divisible by $`2`. -/
 theorem two_dvd_det_mvPolynomialX_add_transpose (hι : Odd (Fintype.card ι)) :
     (2 : MvPolynomial (ι × ι) ℤ) ∣ (mvPolynomialX ι ι ℤ + (mvPolynomialX ι ι ℤ)ᵀ).det := by
   have h2 : (2 : MvPolynomial (ι × ι) ℤ) = C 2 := (map_ofNat C 2).symm
@@ -98,41 +109,43 @@ theorem two_dvd_det_mvPolynomialX_add_transpose (hι : Odd (Fintype.card ι)) :
   · simp [RingHom.mapMatrix_apply, ← two_mul, CharTwo.two_eq_zero]
 
 variable (ι) in
-/-- The polynomial `det (X + Xᵀ) / 2` in the entries of the generic matrix `X` over `ℤ`, for `ι` of
-odd cardinality; it is `0` for `ι` of even cardinality. -/
+/-- The polynomial $`\det (X + X^T) / 2` in the entries of the generic matrix {name}`X` over
+$`\mathbb{Z}`, for {lean}`ι` of odd cardinality; it is $`0` for {lean}`ι` of even cardinality. -/
 noncomputable def halfDetPoly : MvPolynomial (ι × ι) ℤ :=
   if h : Odd (Fintype.card ι) then (two_dvd_det_mvPolynomialX_add_transpose h).choose else 0
 
-/-- The defining property of `Matrix.halfDetPoly`: `det (X + Xᵀ) = 2 * halfDetPoly ι`. -/
+/-- The defining property of {name}`Matrix.halfDetPoly`:
+$`\det(X + X^T) = 2 \cdot \operatorname{halfDetPoly}(\iota)`. -/
 theorem det_mvPolynomialX_add_transpose_eq (hι : Odd (Fintype.card ι)) :
     (mvPolynomialX ι ι ℤ + (mvPolynomialX ι ι ℤ)ᵀ).det = 2 * halfDetPoly ι := by
   rw [halfDetPoly, dite_eq_left hι]
   exact (two_dvd_det_mvPolynomialX_add_transpose hι).choose_spec
 
-/-- The half-determinant of a square matrix `A` of odd size: the value at the entries of `A` of the
-integer polynomial `det (X + Xᵀ) / 2`, so that `2 * halfDet A = det (A + Aᵀ)`
-(`Matrix.two_mul_halfDet`). It is `0` in even size. -/
+/-- The half-determinant of a square matrix {lean}`A` of odd size: the value at the entries of
+{lean}`A` of the integer polynomial $`\det (X + X^T) / 2`, so that
+{lean}`2 * halfDet A = det (A + Aᵀ)` ({forward}`Matrix.two_mul_halfDet`). It is $`0` in even size.
+-/
 noncomputable def halfDet {R : Type*} [CommRing R] (A : Matrix ι ι R) : R :=
   eval₂ (Int.castRingHom R) (fun p => A p.1 p.2) (halfDetPoly ι)
 
-/-- `halfDet A` is the value of `Matrix.halfDetPoly` at the entries of `A`. -/
+/-- {lean}`halfDet A` is the value of {name}`Matrix.halfDetPoly` at the entries of {lean}`A`. -/
 theorem halfDet_def {R : Type*} [CommRing R] (A : Matrix ι ι R) :
     A.halfDet = eval₂ (Int.castRingHom R) (fun p => A p.1 p.2) (halfDetPoly ι) :=
   (rfl)
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- `halfDet` commutes with ring homomorphisms. -/
+/-- {name}`halfDet` commutes with ring homomorphisms. -/
 theorem map_halfDet (f : R →+* S) (A : Matrix ι ι R) : f A.halfDet = (A.map f).halfDet := by
   rw [halfDet, halfDet, eval₂_comp_left, RingHom.ext_int (f.comp (Int.castRingHom R))
     (Int.castRingHom S)]
   simp only [Function.comp_def, map_apply]
 
-/-- In even size, `halfDet` is `0` by convention. -/
+/-- In even size, {name}`halfDet` is $`0` by convention. -/
 theorem halfDet_of_not_odd (hι : ¬Odd (Fintype.card ι)) (A : Matrix ι ι R) : A.halfDet = 0 := by
   simp [halfDet, halfDetPoly, hι]
 
-/-- `2 * halfDet A = det (A + Aᵀ)` for `A` of odd size. -/
+/-- {lean}`2 * halfDet A = det (A + Aᵀ)` for {lean}`A` of odd size. -/
 theorem two_mul_halfDet (hι : Odd (Fintype.card ι)) (A : Matrix ι ι R) :
     2 * A.halfDet = (A + Aᵀ).det := by
   have h := congrArg (eval₂Hom (Int.castRingHom R) fun p : ι × ι => A p.1 p.2)
@@ -143,17 +156,17 @@ theorem two_mul_halfDet (hι : Odd (Fintype.card ι)) (A : Matrix ι ι R) :
   ext i j
   simp [RingHom.mapMatrix_apply]
 
-/-- In the polynomial ring over `ℤ`, `2` cancels. -/
+/-- In the polynomial ring over $`\mathbb{Z}`, $`2` cancels. -/
 private theorem eq_of_two_mul_eq {σ : Type*} {a b : MvPolynomial σ ℤ} (h : 2 * a = 2 * b) :
     a = b :=
   mul_left_cancel₀ two_ne_zero h
 
-/-- The generic matrix with entries the variables `X (inl (i, j))`. -/
+/-- The generic matrix with entries the variables $`X(\operatorname{inl}(i, j))`. -/
 private noncomputable def genericLeft (ι κ : Type*) :
     Matrix ι ι (MvPolynomial ((ι × ι) ⊕ (κ × κ)) ℤ) :=
   of fun i j => X (Sum.inl (i, j))
 
-/-- The generic matrix with entries the variables `X (inr (i, j))`. -/
+/-- The generic matrix with entries the variables $`X(\operatorname{inr}(i, j))`. -/
 private noncomputable def genericRight (ι κ : Type*) :
     Matrix κ κ (MvPolynomial ((ι × ι) ⊕ (κ × κ)) ℤ) :=
   of fun i j => X (Sum.inr (i, j))
@@ -183,7 +196,7 @@ private theorem evalPair_X_inl (A : Matrix ι ι R) (B : Matrix κ κ R) (p : ι
 
 attribute [local simp] genericLeft_map genericRight_map evalPair_X_inl
 
-/-- `halfDet (Pᵀ * A * P) = det P ^ 2 * halfDet A`. -/
+/-- {lean}`halfDet (Pᵀ * A * P) = det P ^ 2 * halfDet A`. -/
 theorem halfDet_transpose_mul_mul (A P : Matrix ι ι R) :
     (Pᵀ * A * P).halfDet = P.det ^ 2 * A.halfDet := by
   by_cases hι : Odd (Fintype.card ι)
@@ -197,15 +210,15 @@ theorem halfDet_transpose_mul_mul (A P : Matrix ι ι R) :
     simpa [map_halfDet, RingHom.map_det, transpose_map] using congrArg (evalPair A P) key
   · rw [halfDet_of_not_odd hι, halfDet_of_not_odd hι, mul_zero]
 
-/-- The half-determinant of the zero matrix is `0`. -/
+/-- The half-determinant of the zero matrix is $`0`. -/
 @[simp]
 theorem halfDet_zero : (0 : Matrix ι ι R).halfDet = 0 := by
   rcases isEmpty_or_nonempty ι with _ | _
   · exact halfDet_of_not_odd (by simp) _
   · simpa using halfDet_transpose_mul_mul (0 : Matrix ι ι R) 0
 
-/-- Adding `Z - Zᵀ`, which does not change the quadratic form `x ↦ xᵀ A x`, does not change
-`halfDet`. -/
+/-- Adding $`Z - Z^T`, which does not change the quadratic form $`x \mapsto x^T A x`, does not
+change {name}`halfDet`. -/
 theorem halfDet_add_sub_transpose (A Z : Matrix ι ι R) :
     (A + (Z - Zᵀ)).halfDet = A.halfDet := by
   by_cases hι : Odd (Fintype.card ι)
@@ -220,7 +233,7 @@ theorem halfDet_add_sub_transpose (A Z : Matrix ι ι R) :
       congrArg (evalPair A Z) key
   · rw [halfDet_of_not_odd hι, halfDet_of_not_odd hι]
 
-/-- `halfDet` is invariant under reindexing. -/
+/-- {name}`halfDet` is invariant under reindexing. -/
 @[simp]
 theorem halfDet_submatrix_equiv_self (e : κ ≃ ι) (A : Matrix ι ι R) :
     (A.submatrix e e).halfDet = A.halfDet := by
@@ -234,8 +247,8 @@ theorem halfDet_submatrix_equiv_self (e : κ ≃ ι) (A : Matrix ι ι R) :
   · have hκ : ¬Odd (Fintype.card κ) := Fintype.card_congr e ▸ hι
     rw [halfDet_of_not_odd hι, halfDet_of_not_odd hκ]
 
-/-- For `A` of even size, the half-determinant of the block-diagonal matrix `fromBlocks A 0 0 D` is
-`det (A + Aᵀ) * halfDet D`. -/
+/-- For {lean}`A` of even size, the half-determinant of the block-diagonal matrix
+{lean}`fromBlocks A 0 0 D` is {lean}`det (A + Aᵀ) * halfDet D`. -/
 theorem halfDet_fromBlocks_zero₁₂_zero₂₁ (hι : Even (Fintype.card ι)) (A : Matrix ι ι R)
     (D : Matrix κ κ R) :
     (fromBlocks A 0 0 D).halfDet = (A + Aᵀ).det * D.halfDet := by
@@ -257,7 +270,7 @@ theorem halfDet_fromBlocks_zero₁₂_zero₂₁ (hι : Even (Fintype.card ι)) 
       exact hι.add (Nat.not_odd_iff_even.mp hκ)
     rw [halfDet_of_not_odd hικ, halfDet_of_not_odd hκ, mul_zero]
 
-/-- In size one, `halfDet A` is the single entry of `A`. -/
+/-- In size one, {lean}`halfDet A` is the single entry of {lean}`A`. -/
 @[simp]
 theorem halfDet_unique [Unique ι] (A : Matrix ι ι R) : A.halfDet = A default default := by
   have hι : Odd (Fintype.card ι) := by simp
@@ -267,8 +280,9 @@ theorem halfDet_unique [Unique ι] (A : Matrix ι ι R) : A.halfDet = A default 
     simp [genericLeft_apply, two_mul]
   simpa [map_halfDet] using congrArg (evalPair A A) key
 
-/-- In size three, with `a, b, c` the diagonal entries of `A` and `d, e, f` the entries
-`(0, 1)`, `(0, 2)`, `(1, 2)` of `A + Aᵀ`, `halfDet A = 4abc + def - af² - be² - cd²`. -/
+/-- In size three, with $`a, b, c` the diagonal entries of {lean}`A` and $`d, e, f` the entries
+$`(0, 1)`, $`(0, 2)`, $`(1, 2)` of $`A + A^T`,
+$`\operatorname{halfDet}(A) = 4abc + def - af^2 - be^2 - cd^2`. -/
 theorem halfDet_fin_three (A : Matrix (Fin 3) (Fin 3) R) :
     A.halfDet = 4 * A 0 0 * A 1 1 * A 2 2 + (A 0 1 + A 1 0) * (A 0 2 + A 2 0) * (A 1 2 + A 2 1)
       - A 0 0 * (A 1 2 + A 2 1) ^ 2 - A 1 1 * (A 0 2 + A 2 0) ^ 2

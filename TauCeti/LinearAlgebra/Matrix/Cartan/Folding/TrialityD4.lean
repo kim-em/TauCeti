@@ -8,41 +8,49 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Folding.Reflection
 public import TauCeti.LinearAlgebra.Matrix.NormTwoShell.TrialityD4
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folding the D₄ Cartan datum and Weyl reflections along triality to G₂
 
-Under the vertex-orbit enumeration `TauCeti.D4Triality.vertexOrbitEquiv` (`0` for the outer
-three-cycle `{0, 1, 3}` and `1` for the central fixed node `{2}`), folding `CartanMatrix.D 4`
-along `TauCeti.trialityPermD4` produces `CartanMatrix.G₂` on the nose, with Bourbaki's short simple
-root at index `0` and long simple root at index `1`. Both orbits have folding scale `1`.
+Under the vertex-orbit enumeration {forward}`TauCeti.D4Triality.vertexOrbitEquiv` ($`0` for the
+outer three-cycle {lean}`({0, 1, 3} : Finset (Fin 4))` and $`1` for the central fixed node
+{lean}`({2} : Finset (Fin 4))`), folding {lean}`CartanMatrix.D 4` along
+{name}`TauCeti.trialityPermD4` produces {name}`CartanMatrix.G₂` on the nose, with Bourbaki's short
+simple root at index $`0` and long simple root at index $`1`. Both orbits have folding scale $`1`.
 
 Specifically:
-* `TauCeti.D4Triality.vertexOrbit`, `TauCeti.D4Triality.vertexRepresentative`, and
-  `TauCeti.D4Triality.vertexOrbitEquiv` enumerate the two `TauCeti.trialityPermD4`-orbits on
-  `Fin 4`, and `TauCeti.D4Triality.simpleOrbit` embeds them as the two simple root-orbit indices
-  `0` and `1` in `Fin 6`.
-* `TauCeti.D4Triality.foldingScale_eq_one`,
-  `TauCeti.D4Triality.foldedCartanMatrix_vertexOrbitEquiv`, and
-  `TauCeti.D4Triality.submatrix_transpose_foldedCartanMatrix_vertexOrbitEquiv` compute the folding
-  scales and identify `(CartanMatrix.D 4).foldedCartanMatrix trialityPermD4` along
-  `vertexOrbitEquiv` with `CartanMatrix.G₂` and its transpose with
-  `TauCeti.DynkinType.G2.cartanMatrix`.
-* `TauCeti.D4Triality.invariantCartanVec`, `TauCeti.D4Triality.coe_foldedCoroot_vertexOrbitEquiv`,
-  and `TauCeti.D4Triality.foldedRootFunctional_foldedCoroot_vertexOrbitEquiv` identify the
-  normalized folded coroots `Matrix.foldedCoroot` on the `trialityPermD4`-fixed Cartan coordinate
-  lattice with the primitive orbit sums `![1, 0, 1, 1]` and `![0, 1, 0, 0]`
-  (`Equiv.Perm.permutationFixedBasis`) and evaluate their pairings with
-  `Matrix.foldedRootFunctional`.
-* `TauCeti.D4Triality.trialityFoldedReflection` and
-  `TauCeti.D4Triality.orderOf_trialityFoldedReflection_mul` construct the two integral folded Weyl
-  reflections on the fixed Cartan coordinate lattice and prove that their product has Coxeter order
-  `6` (acting by `-1` at its cube).
+* {forward}`TauCeti.D4Triality.vertexOrbit`, {forward}`TauCeti.D4Triality.vertexRepresentative`, and
+  {forward}`TauCeti.D4Triality.vertexOrbitEquiv` enumerate the two
+  {name}`TauCeti.trialityPermD4`-orbits on {lean}`Fin 4`, and
+  {forward}`TauCeti.D4Triality.simpleOrbit` embeds them as the two simple root-orbit indices $`0`
+  and $`1` in {lean}`Fin 6`.
+* {forward}`TauCeti.D4Triality.foldingScale_eq_one`,
+  {forward}`TauCeti.D4Triality.foldedCartanMatrix_vertexOrbitEquiv`, and
+  {forward}`TauCeti.D4Triality.submatrix_transpose_foldedCartanMatrix_vertexOrbitEquiv` compute the
+  folding scales and identify
+  {forward_lean (ns := TauCeti.D4Triality)}`(CartanMatrix.D 4).foldedCartanMatrix trialityPermD4`
+  along {forward (full := TauCeti.D4Triality.vertexOrbitEquiv)}`vertexOrbitEquiv` with
+  {name}`CartanMatrix.G₂` and its transpose with {lean}`TauCeti.DynkinType.G2.cartanMatrix`.
+* {forward}`TauCeti.D4Triality.invariantCartanVec`,
+  {forward}`TauCeti.D4Triality.coe_foldedCoroot_vertexOrbitEquiv`, and
+  {forward}`TauCeti.D4Triality.foldedRootFunctional_foldedCoroot_vertexOrbitEquiv` identify the
+  normalized folded coroots {name}`Matrix.foldedCoroot` on the
+  {forward_lean (ns := TauCeti.D4Triality)}`trialityPermD4`-fixed Cartan coordinate lattice with the
+  primitive orbit sums {lean}`![1, 0, 1, 1]` and {lean}`![0, 1, 0, 0]`
+  ({name}`Equiv.Perm.permutationFixedBasis`) and evaluate their pairings with
+  {name}`Matrix.foldedRootFunctional`.
+* {forward}`TauCeti.D4Triality.trialityFoldedReflection` and
+  {forward}`TauCeti.D4Triality.orderOf_trialityFoldedReflection_mul` construct the two integral
+  folded Weyl reflections on the fixed Cartan coordinate lattice and prove that their product has
+  Coxeter order $`6` (acting by $`-1` at its cube).
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates IV and IX.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates IV and IX.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public section
@@ -53,11 +61,13 @@ open _root_.Matrix
 
 /-! ### Vertex orbits, simple-orbit embedding, and invariant Cartan coordinates -/
 
-/-- Orbit labels for `trialityPermD4`: `0` is the outer three-cycle `{0, 1, 3}` and `1` is the
-central fixed vertex `{2}`. -/
+/-- Orbit labels for {name}`trialityPermD4`: $`0` is the outer three-cycle
+{lean}`({0, 1, 3} : Finset (Fin 4))` and $`1` is the central fixed vertex
+{lean}`({2} : Finset (Fin 4))`. -/
 @[expose] def vertexOrbit : Fin 4 → Fin 2 := ![0, 0, 1, 0]
 
-/-- Chosen representatives `3` and `2` of the two `trialityPermD4`-orbits on `Fin 4`. -/
+/-- Chosen representatives $`3` and $`2` of the two {name}`trialityPermD4`-orbits on {lean}`Fin 4`.
+-/
 @[expose] def vertexRepresentative : Fin 2 → Fin 4 := ![3, 2]
 
 @[simp]
@@ -70,7 +80,7 @@ theorem vertexOrbit_trialityPermD4 (i : Fin 4) :
     vertexOrbit (trialityPermD4 i) = vertexOrbit i := by
   fin_cases i <;> simp [vertexOrbit]
 
-/-- `vertexOrbit` distinguishes exactly the cycles of `trialityPermD4`. -/
+/-- {name}`vertexOrbit` distinguishes exactly the cycles of {name}`trialityPermD4`. -/
 theorem sameCycle_trialityPermD4_iff (i j : Fin 4) :
     trialityPermD4.SameCycle i j ↔ vertexOrbit i = vertexOrbit j := by
   constructor
@@ -85,8 +95,9 @@ theorem sameCycle_trialityPermD4_iff (i j : Fin 4) :
       | exact h02 | exact h02.symm | exact h23 | exact h23.symm | exact h03 | exact h03.symm
       | exact absurd h (by decide)
 
-/-- Explicit enumeration of the two vertex orbits of `trialityPermD4`: `0` corresponds to the
-outer three-cycle `{0, 1, 3}` and `1` to the central fixed vertex `{2}`. -/
+/-- Explicit enumeration of the two vertex orbits of {name}`trialityPermD4`: $`0` corresponds to the
+outer three-cycle {lean}`({0, 1, 3} : Finset (Fin 4))` and $`1` to the central fixed vertex
+{lean}`({2} : Finset (Fin 4))`. -/
 def vertexOrbitEquiv : Fin 2 ≃ Quotient (Equiv.Perm.SameCycle.setoid trialityPermD4) where
   toFun k := Quotient.mk _ (vertexRepresentative k)
   invFun O := Quotient.liftOn O vertexOrbit fun _ _ h ↦ (sameCycle_trialityPermD4_iff _ _).mp h
@@ -114,8 +125,8 @@ theorem sameCycle_vertexOrbitEquiv_out_iff (i : Fin 4) (k : Fin 2) :
     trialityPermD4.SameCycle i (vertexOrbitEquiv k).out ↔ vertexOrbit i = k := by
   rw [sameCycle_trialityPermD4_iff, vertexOrbit_out_vertexOrbitEquiv]
 
-/-- Embedding of the two `trialityPermD4` vertex-orbit indices (`0` outer three-cycle, `1` central
-vertex) as the two simple root-orbit indices `0` and `1` in `Fin 6`. -/
+/-- Embedding of the two {name}`trialityPermD4` vertex-orbit indices ($`0` outer three-cycle, $`1`
+central vertex) as the two simple root-orbit indices $`0` and $`1` in {lean}`Fin 6`. -/
 @[expose] def simpleOrbit (k : Fin 2) : Fin 6 :=
   k.castLE (by decide)
 
@@ -131,8 +142,8 @@ theorem simpleOrbit_one : simpleOrbit 1 = 1 :=
 theorem coe_simpleOrbit (k : Fin 2) : (simpleOrbit k : ℕ) = k :=
   rfl
 
-/-- Coordinates of the two primitive `trialityPermD4`-invariant Cartan vectors:
-`![1, 1, 0, 1]` for the outer three-cycle and `![0, 0, 1, 0]` for the central vertex. -/
+/-- Coordinates of the two primitive {name}`trialityPermD4`-invariant Cartan vectors:
+{lean}`![1, 1, 0, 1]` for the outer three-cycle and {lean}`![0, 0, 1, 0]` for the central vertex. -/
 @[expose] def invariantCartanVec : Fin 2 → Fin 4 → ℤ :=
   ![![1, 1, 0, 1], ![0, 0, 1, 0]]
 
@@ -146,8 +157,9 @@ theorem invariantCartanVec_comp_trialityPermD4_symm (k : Fin 2) :
 
 /-! ### Folded Cartan matrix and folding scale -/
 
-/-- Both vertex orbits of `trialityPermD4` on `CartanMatrix.D 4` have folding scale `1`: the outer
-three-cycle consists of pairwise non-adjacent vertices and the central vertex is a singleton. -/
+/-- Both vertex orbits of {name}`trialityPermD4` on {lean}`CartanMatrix.D 4` have folding scale
+$`1`: the outer three-cycle consists of pairwise non-adjacent vertices and the central vertex is a
+singleton. -/
 @[simp]
 theorem foldingScale_eq_one
     (O : Quotient (Equiv.Perm.SameCycle.setoid trialityPermD4)) :
@@ -159,8 +171,8 @@ theorem foldingScale_eq_one
   simp only [sameCycle_vertexOrbitEquiv_out_iff]
   fin_cases k <;> decide
 
-/-- Under `vertexOrbitEquiv`, the `H`-row folded Cartan matrix of `D₄` triality is
-`CartanMatrix.G₂`, with `0` the short simple root and `1` the long simple root. -/
+/-- Under {name}`vertexOrbitEquiv`, the $`H`-row folded Cartan matrix of $`D_4` triality is
+{name}`CartanMatrix.G₂`, with $`0` the short simple root and $`1` the long simple root. -/
 @[simp]
 theorem foldedCartanMatrix_vertexOrbitEquiv (i j : Fin 2) :
     (CartanMatrix.D 4).foldedCartanMatrix trialityPermD4
@@ -173,7 +185,7 @@ theorem foldedCartanMatrix_vertexOrbitEquiv (i j : Fin 2) :
   simp only [sameCycle_vertexOrbitEquiv_out_iff]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- Matrix form of `foldedCartanMatrix_vertexOrbitEquiv`. -/
+/-- Matrix form of {name}`foldedCartanMatrix_vertexOrbitEquiv`. -/
 @[simp]
 theorem submatrix_foldedCartanMatrix_vertexOrbitEquiv :
     ((CartanMatrix.D 4).foldedCartanMatrix trialityPermD4).submatrix
@@ -182,8 +194,8 @@ theorem submatrix_foldedCartanMatrix_vertexOrbitEquiv :
   ext i j
   exact foldedCartanMatrix_vertexOrbitEquiv i j
 
-/-- Transposing the `H`-row folded Cartan matrix gives Bourbaki's root-row `G₂` Cartan matrix
-`DynkinType.G2.cartanMatrix` without permuting the short and long nodes. -/
+/-- Transposing the $`H`-row folded Cartan matrix gives Bourbaki's root-row $`G_2` Cartan matrix
+{lean}`DynkinType.G2.cartanMatrix` without permuting the short and long nodes. -/
 @[simp]
 theorem submatrix_transpose_foldedCartanMatrix_vertexOrbitEquiv :
     ((CartanMatrix.D 4).foldedCartanMatrix trialityPermD4)ᵀ.submatrix
@@ -195,8 +207,8 @@ theorem submatrix_transpose_foldedCartanMatrix_vertexOrbitEquiv :
 
 /-! ### Folded coroots, root functionals, and integral Weyl reflections -/
 
-/-- The normalized folded simple coroots of `D₄` triality are `invariantCartanVec 0 = ![1, 1, 0, 1]`
-and `invariantCartanVec 1 = ![0, 0, 1, 0]`. -/
+/-- The normalized folded simple coroots of $`D_4` triality are
+{lean}`invariantCartanVec 0 = ![1, 1, 0, 1]` and {lean}`invariantCartanVec 1 = ![0, 0, 1, 0]`. -/
 @[simp]
 theorem coe_foldedCoroot_vertexOrbitEquiv (k : Fin 2) :
     ((CartanMatrix.D 4).foldedCoroot trialityPermD4 (vertexOrbitEquiv k) : Fin 4 → ℤ) =
@@ -206,16 +218,16 @@ theorem coe_foldedCoroot_vertexOrbitEquiv (k : Fin 2) :
   simp only [sameCycle_vertexOrbitEquiv_out_iff, Finset.sum_apply, Pi.single_apply]
   fin_cases k <;> fin_cases j <;> decide
 
-/-- The normalized folded coroots of `D₄` triality coincide with the integral permutation-fixed
-basis of the `D₄` Cartan coordinate lattice. -/
+/-- The normalized folded coroots of $`D_4` triality coincide with the integral permutation-fixed
+basis of the $`D_4` Cartan coordinate lattice. -/
 theorem foldedCoroot_eq_permutationFixedBasis
     (O : Quotient (Equiv.Perm.SameCycle.setoid trialityPermD4)) :
     (CartanMatrix.D 4).foldedCoroot trialityPermD4 O =
       trialityPermD4.permutationFixedBasis O := by
   simp [foldedCoroot_def]
 
-/-- Pairing the `i`-th folded simple root functional with the `j`-th folded simple coroot produces
-Bourbaki's `DynkinType.G2.cartanMatrix i j`. -/
+/-- Pairing the {lean}`i`-th folded simple root functional with the {lean}`j`-th folded simple
+coroot produces Bourbaki's {lean}`DynkinType.G2.cartanMatrix i j`. -/
 @[simp]
 theorem foldedRootFunctional_foldedCoroot_vertexOrbitEquiv (i j : Fin 2) :
     (CartanMatrix.D 4).foldedRootFunctional trialityPermD4 (vertexOrbitEquiv i)
@@ -225,8 +237,8 @@ theorem foldedRootFunctional_foldedCoroot_vertexOrbitEquiv (i j : Fin 2) :
     foldedCartanMatrix_vertexOrbitEquiv]
   fin_cases i <;> fin_cases j <;> simp [DynkinType.cartanMatrix_G2, CartanMatrix.G₂]
 
-/-- The two integral folded simple reflections (`0` short, `1` long) on the `trialityPermD4`-fixed
-Cartan coordinate lattice. -/
+/-- The two integral folded simple reflections ($`0` short, $`1` long) on the
+{name}`trialityPermD4`-fixed Cartan coordinate lattice. -/
 noncomputable def trialityFoldedReflection (k : Fin 2) :
     (LinearEquiv.funCongrLeft ℤ ℤ trialityPermD4).toLinearMap.fixedSubmodule ≃ₗ[ℤ]
       (LinearEquiv.funCongrLeft ℤ ℤ trialityPermD4).toLinearMap.fixedSubmodule :=
@@ -241,7 +253,7 @@ theorem trialityFoldedReflection_foldedCoroot_self (k : Fin 2) :
       -(CartanMatrix.D 4).foldedCoroot trialityPermD4 (vertexOrbitEquiv k) :=
   foldedReflection_apply_self _ _ _ _ _
 
-/-- The short folded reflection `s₀` sends the long folded coroot `h₁` to `h₁ + h₀`. -/
+/-- The short folded reflection $`s_0` sends the long folded coroot $`h_1` to $`h_1 + h_0`. -/
 @[simp]
 theorem trialityFoldedReflection_zero_foldedCoroot_one :
     trialityFoldedReflection 0
@@ -253,7 +265,8 @@ theorem trialityFoldedReflection_zero_foldedCoroot_one :
   have h10 : CartanMatrix.G₂ 1 0 = -1 := by simp [CartanMatrix.G₂]
   rw [h10, neg_one_smul, sub_neg_eq_add]
 
-/-- The long folded reflection `s₁` sends the short folded coroot `h₀` to `h₀ + 3 • h₁`. -/
+/-- The long folded reflection $`s_1` sends the short folded coroot $`h_0` to $`h_0 + 3 \cdot h_1`.
+-/
 @[simp]
 theorem trialityFoldedReflection_one_foldedCoroot_zero :
     trialityFoldedReflection 1
@@ -265,7 +278,7 @@ theorem trialityFoldedReflection_one_foldedCoroot_zero :
   have h01 : CartanMatrix.G₂ 0 1 = -3 := by simp [CartanMatrix.G₂]
   rw [h01, neg_smul, sub_neg_eq_add]
 
-/-- The cube of the folded Coxeter element `s₀ s₁` acts as `-1` on the fixed Cartan lattice. -/
+/-- The cube of the folded Coxeter element $`s_0 s_1` acts as $`-1` on the fixed Cartan lattice. -/
 theorem trialityFoldedReflection_mul_pow_three
     (v : (LinearEquiv.funCongrLeft ℤ ℤ trialityPermD4).toLinearMap.fixedSubmodule) :
     ((trialityFoldedReflection 0 * trialityFoldedReflection 1) ^ 3) v = -v := by
@@ -286,7 +299,7 @@ theorem trialityFoldedReflection_mul_pow_three
     module
 
 /-- The product of the two folded simple reflections on the fixed Cartan lattice has Coxeter order
-`6`, matching the dihedral Weyl group of type `G₂`. -/
+$`6`, matching the dihedral Weyl group of type $`G_2`. -/
 @[simp]
 theorem orderOf_trialityFoldedReflection_mul :
     orderOf (trialityFoldedReflection 0 * trialityFoldedReflection 1) = 6 := by

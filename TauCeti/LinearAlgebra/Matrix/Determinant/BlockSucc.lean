@@ -8,30 +8,39 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import TauCeti.LinearAlgebra.Matrix.BlockSucc
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Leading minors of rotated `blockSucc` products
+# Leading minors of rotated {name (full := Matrix.blockSucc)}`blockSucc` products
 
-When the last row of a matrix `y : Matrix (Fin (N + 1)) (Fin n) S` vanishes beyond column `0`,
-cyclically rotating the rows of `blockSucc xᵀ * y` by `(finRotate (N + 1)).symm` moves that last
-row to row `0`, where only the `(0, 0)` entry is nonzero. Cofactor expansion along row `0` reduces
-the leading `(h' + 1) × (h' + 1)` minor to `y (Fin.last N) 0` times the leading `h' × h'` minor of
-`(Equiv.Perm.permMatrix S (finRotate N).symm)ᵀ * (y_topᵀ * x)`, where `y_top` is the upper-left
-`N × N` block of `y`.
+When the last row of a matrix {forward_lean (ns := Matrix)}`(y : Matrix (Fin (N + 1)) (Fin n) S)`
+vanishes beyond column $`0`, cyclically rotating the rows of
+$`\operatorname{blockSucc}(x^T) \cdot y` by {forward_lean}`(finRotate (N + 1)).symm` moves that last
+row to row $`0`, where only the $`(0, 0)` entry is nonzero. Cofactor expansion along row $`0`
+reduces the leading $`(h' + 1) \times (h' + 1)` minor to $`y_{N,0}` times the leading
+$`h' \times h'` minor of
+$`\operatorname{permMatrix}_S(\operatorname{finRotate}(N)^{-1})^T \cdot (y_{\mathrm{top}}^T \cdot x)`,
+where $`y_{\mathrm{top}}` is the upper-left $`N \times N` block of $`y`.
 
 ## Main results
 
-* `Matrix.det_submatrix_permMatrix_finRotate_symm_mul_blockSucc_mul`: cofactor reduction for the
-  leading `(h' + 1)`-minor of
-  `Equiv.Perm.permMatrix S (finRotate (N + 1)).symm * (blockSucc xᵀ * y)`
-  when the last row of `y` vanishes beyond column `0`.
+* {forward}`Matrix.det_submatrix_permMatrix_finRotate_symm_mul_blockSucc_mul`: cofactor reduction
+  for the leading $`(h' + 1)`-minor of
+  $`\operatorname{permMatrix}_S(\operatorname{finRotate}(N + 1)^{-1}) \cdot (\operatorname{blockSucc}(x^T) \cdot y)`
+  when the last row of $`y` vanishes beyond column $`0`.
 
 ## Provenance
 
-Adapted from the row-rotated minor reduction in `src/Lib/GLn/Branching/IntegralMap.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) at
-revision `72fead1`, stated in terms of `Matrix.blockSucc` and `Equiv.Perm.permMatrix` over any
-commutative ring.
+Adapted from the row-rotated minor reduction in
+[src/Lib/GLn/Branching/IntegralMap.lean][IntegralMap] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) at revision
+[72fead1][grhlean-72fead1], stated in terms of {name}`Matrix.blockSucc` and
+{name}`Equiv.Perm.permMatrix` over any commutative ring.
+
+[IntegralMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/IntegralMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,11 +49,11 @@ open Finset
 
 namespace Matrix
 
-/-- When the last row of `y` vanishes beyond column `0`, the leading `(h' + 1)`-minor of
-`Equiv.Perm.permMatrix S (finRotate (N + 1)).symm * (blockSucc xᵀ * y)` equals
-`y (Fin.last N) ⟨0, hn⟩` times the leading `h'`-minor of
-`(Equiv.Perm.permMatrix S (finRotate N).symm)ᵀ *`
-`((y.submatrix Fin.castSucc (Fin.castLE hNn))ᵀ * x)`. -/
+/-- When the last row of {lean}`y` vanishes beyond column $`0`, the leading $`(h' + 1)`-minor of
+{lean}`Equiv.Perm.permMatrix S (finRotate (N + 1)).symm * (blockSucc xᵀ * y)` equals
+{lean}`y (Fin.last N) ⟨0, hn⟩` times the leading {lean}`h'`-minor of
+{lean}`(Equiv.Perm.permMatrix S (finRotate N).symm)ᵀ` $`\cdot`
+{lean}`((y.submatrix Fin.castSucc (Fin.castLE hNn))ᵀ * x)`. -/
 theorem det_submatrix_permMatrix_finRotate_symm_mul_blockSucc_mul {S : Type*} [CommRing S]
     {N n h' : ℕ} (hNn : N ≤ n) (hn : 0 < n) (hh' : h' < N)
     (x : Matrix (Fin N) (Fin N) S) (y : Matrix (Fin (N + 1)) (Fin n) S)

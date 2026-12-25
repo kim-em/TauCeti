@@ -11,29 +11,38 @@ public import TauCeti.LinearAlgebra.Matrix.Reflection
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Separable
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenline reflections of a matrix with distinct eigenvalues
 
-For a matrix `A` over a field `K` and a family `ρ : n → K`, the **eigenline reflection**
-`Matrix.eigenlineReflection A ρ i` evaluates at `A` the Lagrange interpolation polynomial taking
-`1` at `ρ i` and `-1` at `ρ j` (`j ≠ i`) when `ρ` is injective. It commutes with `A`
-(`Matrix.commute_eigenlineReflection`), is equivariant under conjugation
-(`Matrix.eigenlineReflection_conj`), and for injective `ρ` evaluates to
-`diagonal (Pi.single i 2) - 1` on `diagonal ρ` (`Matrix.eigenlineReflection_diagonal`).
+For a matrix $`A` over a field $`K` and a family $`\rho : n \to K`, the *eigenline reflection*
+$`\operatorname{eigenlineReflection}(A, \rho, i)` ({forward}`Matrix.eigenlineReflection`) evaluates
+at $`A` the Lagrange interpolation polynomial taking
+$`1` at $`\rho i` and $`-1` at $`\rho j` ($`j \ne i`) when $`\rho` is injective. It commutes with
+$`A` ({forward}`Matrix.commute_eigenlineReflection`), is equivariant under conjugation
+({forward}`Matrix.eigenlineReflection_conj`), and for injective $`\rho` evaluates to
+$`\operatorname{diagonal}(\operatorname{Pi.single}(i, 2)) - 1` on $`\operatorname{diagonal}(\rho)`
+({forward}`Matrix.eigenlineReflection_diagonal`).
 
-When `ρ` enumerates distinct eigenvalues of `A`, simultaneously diagonalizing `A` and its
-eigenline reflections (`Matrix.exists_conj_diagonal_and_eigenlineReflection`) shows each is a
-negative reflection (`Matrix.isNegReflection_eigenlineReflection`), and when `(2 : K) ≠ 0` every
-negative reflection commuting with `A` equals a unique `eigenlineReflection A ρ i` with
-`A * (J + 1) = ρ i • (J + 1)` (`Matrix.exists_eq_eigenlineReflection_of_commute`).
+When $`\rho` enumerates distinct eigenvalues of $`A`, simultaneously diagonalizing $`A` and its
+eigenline reflections ({forward}`Matrix.exists_conj_diagonal_and_eigenlineReflection`) shows each is
+a negative reflection ({forward}`Matrix.isNegReflection_eigenlineReflection`), and when
+$`(2 : K) \ne 0` every negative reflection commuting with $`A` equals a unique
+$`\operatorname{eigenlineReflection}(A, \rho, i)` with $`A \cdot (J + 1) = \rho(i) \cdot (J + 1)`
+({forward}`Matrix.exists_eq_eigenlineReflection_of_commute`).
 
 ## References
 
-* lsernau/grh-lean (`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0),
-  `src/Lib/Shimura/Transfer/MarkedPairs.lean`: `New.Variety.exists_conj_diagonal_markedReflection`,
-  `New.Variety.isReflection_markedReflection`, and
-  `New.Variety.exists_eq_markedReflection_iff_of_ratConj_eq`, generalized to arbitrary fields.
+* lsernau/grh-lean (commit
+  [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207),
+  Apache 2.0),
+  [src/Lib/Shimura/Transfer/MarkedPairs.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Shimura/Transfer/MarkedPairs.lean):
+  the source's lemma on simultaneous diagonal conjugation of marked reflections, the source's lemma
+  that marked reflections are reflections, and the source's characterization of reflections equal to
+  a marked reflection, generalized to arbitrary fields.
 -/
 
 public section
@@ -44,20 +53,21 @@ namespace Matrix
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
 
-/-- The **eigenline reflection** of `A` at `ρ i`: the Lagrange interpolation polynomial on `ρ`
-for the indicator `j ↦ if j = i then 1 else -1`, evaluated at `A`. When `ρ` is injective, this
-polynomial takes `1` at `ρ i` and `-1` at `ρ j` for `j ≠ i`. -/
+/-- The *eigenline reflection* of {lean}`A` at {lean}`ρ i`: the Lagrange interpolation polynomial on
+{lean}`ρ` for the indicator {lean}`fun j ↦ if j = i then (1 : K) else -1`, evaluated at {lean}`A`.
+When {lean}`ρ` is injective, this polynomial takes $`1` at {lean}`ρ i` and $`-1` at $`\rho j` for
+$`j \ne i`. -/
 noncomputable def eigenlineReflection (A : Matrix n n K) (ρ : n → K) (i : n) : Matrix n n K :=
   aeval A (Lagrange.interpolate univ ρ fun j ↦ if j = i then (1 : K) else -1)
 
-/-- Definitional unfolding of `Matrix.eigenlineReflection`. -/
+/-- Definitional unfolding of {name}`Matrix.eigenlineReflection`. -/
 theorem eigenlineReflection_def (A : Matrix n n K) (ρ : n → K) (i : n) :
     eigenlineReflection A ρ i =
       aeval A (Lagrange.interpolate univ ρ fun j ↦ if j = i then (1 : K) else -1) := by
   rfl
 
-/-- For injective `ρ`, `eigenlineReflection (diagonal ρ) ρ i` is the standard diagonal negative
-reflection `diagonal (Pi.single i 2) - 1`. -/
+/-- For injective {lean}`ρ`, {lean}`eigenlineReflection (diagonal ρ) ρ i` is the standard diagonal
+negative reflection {lean}`diagonal (Pi.single i 2) - 1`. -/
 @[simp]
 theorem eigenlineReflection_diagonal {ρ : n → K} (hρ : Function.Injective ρ) (i : n) :
     eigenlineReflection (diagonal ρ) ρ i = diagonal (Pi.single i (2 : K)) - 1 := by
@@ -68,13 +78,14 @@ theorem eigenlineReflection_diagonal {ρ : n → K} (hρ : Function.Injective ρ
   · subst hji; simp only [↓reduceIte, Pi.single_eq_same]; ring
   · simp only [hji, ↓reduceIte, Pi.single_eq_of_ne hji, zero_sub]
 
-/-- Every eigenline reflection `eigenlineReflection A ρ i` commutes with `A`. -/
+/-- Every eigenline reflection {lean}`eigenlineReflection A ρ i` commutes with {lean}`A`. -/
 theorem commute_eigenlineReflection (A : Matrix n n K) (ρ : n → K) (i : n) :
     Commute A (eigenlineReflection A ρ i) := by
   rw [eigenlineReflection_def]
   simpa only [aeval_X] using (Commute.all (X : K[X]) _).map (aeval A)
 
-/-- Conjugating `A` by `P : GL n K` conjugates every `eigenlineReflection A ρ i` by `P`. -/
+/-- Conjugating {lean}`A` by {lean}`P : GL n K` conjugates every {lean}`eigenlineReflection A ρ i`
+by {lean}`P`. -/
 theorem eigenlineReflection_conj (P : GL n K) (A : Matrix n n K) (ρ : n → K) (i : n) :
     eigenlineReflection (P.val * A * (P⁻¹).val) ρ i =
       P.val * eigenlineReflection A ρ i * (P⁻¹).val := by
@@ -84,8 +95,9 @@ theorem eigenlineReflection_conj (P : GL n K) (A : Matrix n n K) (ρ : n → K) 
     ← mul_one (aeval (P.val * A * (P⁻¹).val) _), ← Units.mul_inv P, ← Matrix.mul_assoc,
     aeval_mul_eq_mul_aeval hP]
 
-/-- A matrix `A` with distinct prescribed eigenvalues `ρ : n → K` is simultaneously conjugate to
-`diagonal ρ` and has each `eigenlineReflection A ρ i` conjugate to `diagonal (Pi.single i 2) - 1`.
+/-- A matrix {lean}`A` with distinct prescribed eigenvalues $`\rho : n \to K` is simultaneously
+conjugate to {lean}`diagonal ρ` and has each $`\operatorname{eigenlineReflection}(A, \rho, i)`
+conjugate to $`\operatorname{diagonal}(\operatorname{Pi.single}(i, 2)) - 1`.
 -/
 theorem exists_conj_diagonal_and_eigenlineReflection {A : Matrix n n K} {ρ : n → K}
     (hρ : Function.Injective ρ) (hA : ∀ i, A.charpoly.IsRoot (ρ i)) :
@@ -98,17 +110,18 @@ theorem exists_conj_diagonal_and_eigenlineReflection {A : Matrix n n K} {ρ : n 
   refine ⟨P, hdiag, fun i ↦ ?_⟩
   rw [hdiag, eigenlineReflection_conj, eigenlineReflection_diagonal hρ]
 
-/-- When `ρ` enumerates distinct eigenvalues of `A`, every `eigenlineReflection A ρ i` is a
-negative reflection. -/
+/-- When {lean}`ρ` enumerates distinct eigenvalues of {lean}`A`, every
+{lean}`eigenlineReflection A ρ i` is a negative reflection. -/
 theorem isNegReflection_eigenlineReflection {A : Matrix n n K} {ρ : n → K}
     (hρ : Function.Injective ρ) (hA : ∀ i, A.charpoly.IsRoot (ρ i)) (i : n) :
     IsNegReflection (eigenlineReflection A ρ i) := by
   obtain ⟨P, -, hP⟩ := exists_conj_diagonal_and_eigenlineReflection hρ hA
   rw [hP i]; exact (isNegReflection_diagonal_single_sub_one i).conj P
 
-/-- Over a field with `(2 : K) ≠ 0`, when `ρ` enumerates distinct eigenvalues of `A`, every
-negative reflection `J` commuting with `A` equals `eigenlineReflection A ρ i` for a unique `i`,
-with `A * (J + 1) = ρ i • (J + 1)`. -/
+/-- Over a field with $`(2 : K) \ne 0`, when {lean}`ρ` enumerates distinct eigenvalues of {lean}`A`,
+every negative reflection {lean}`J` commuting with {lean}`A` equals
+$`\operatorname{eigenlineReflection}(A, \rho, i)` for a unique $`i`, with
+$`A \cdot (J + 1) = \rho(i) \cdot (J + 1)`. -/
 theorem exists_eq_eigenlineReflection_of_commute {A : Matrix n n K} {ρ : n → K}
     (h2 : (2 : K) ≠ 0) (hρ : Function.Injective ρ) (hA : ∀ i, A.charpoly.IsRoot (ρ i))
     {J : Matrix n n K} (hJ : IsNegReflection J) (hcomm : Commute A J) :

@@ -7,36 +7,42 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Minor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants with a sparse row and column
 
-Let `M` be a square matrix over a commutative ring indexed by `Fin (k + 2)` whose row `0` and
-column `0` vanish beyond their first two entries. Expanding along row `0` and then along the
-column `0` of the one surviving off-diagonal minor gives
-`det M = M₀₀ det M[≥1] - M₀₁ M₁₀ det M[≥2]`, where `M[≥i]` deletes the first `i` rows and
-columns.
+Let $`M` be a square matrix over a commutative ring indexed by {forward_lean}`Fin (k + 2)` whose row
+$`0` and column $`0` vanish beyond their first two entries. Expanding along row $`0` and then along
+the column $`0` of the one surviving off-diagonal minor gives
+$`\det M = M_{00} \det M[\ge1] - M_{01} M_{10} \det M[\ge2]`, where $`M[\ge i]` deletes the first
+$`i` rows and columns.
 
-Over an arbitrary finite index type, if the row and the column of an index `v` vanish outside `v`
-and a second index `u`, the same expansion reads
-`det M = M v v * det M[{v}ᶜ] - M v u * M u v * det M[{u, v}ᶜ]`, where `M[s]` is the principal
-submatrix on the indices in `s`. It reduces to the case of `Fin (k + 2)` by listing the indices as
-`v, u` followed by the others, and identifies the minors of the reindexed matrix with those of `M`
-through `Matrix.det_submatrix_eq_of_range_eq`.
+Over an arbitrary finite index type, if the row and the column of an index $`v` vanish outside $`v`
+and a second index $`u`, the same expansion reads
+$`\det(M) = M(v, v) \cdot \det(M[\{v\}^\complement]) - M(v, u) \cdot M(u, v) \cdot \det(M[\{u, v\}^\complement])`,
+where $`M[s]` is the principal submatrix on the indices in $`s`. It reduces to the case of
+{forward_lean}`Fin (k + 2)` by listing the indices as $`v, u` followed by the others, and identifies
+the minors of the reindexed matrix with those of $`M` through
+{name}`Matrix.det_submatrix_eq_of_range_eq`.
 
 ## Main results
 
-* `Matrix.det_succ_succ_eq_sub_of_sparse_row_col`: the two-term expansion on `Fin (k + 2)`.
-* `Matrix.det_eq_sub_of_sparse_row_col`: the two-term expansion over any finite index type.
+* {forward}`Matrix.det_succ_succ_eq_sub_of_sparse_row_col`: the two-term expansion on
+  {forward_lean}`Fin (k + 2)`.
+* {forward}`Matrix.det_eq_sub_of_sparse_row_col`: the two-term expansion over any finite index type.
 
 ## References
 
-* D. Cvetković, P. Rowlinson, S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson, S. Simić, _An Introduction to the Theory of Graph Spectra_,
   Cambridge University Press (2010), proof of Theorem 2.2.1.
 
-The proof on `Fin (k + 2)` is adapted from `ASGT.Matrix.det_of_sparse_zero_row_col` in
-`ASGT/GraphPolynomials/Characteristic.lean` of the project `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT).
+The proof on {forward_lean}`Fin (k + 2)` is adapted from the source's lemma on the determinant of a
+matrix with a sparse zero row and column in
+[ASGT/GraphPolynomials/Characteristic.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphPolynomials/Characteristic.lean)
+of the project [lean-ASGT](https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -45,9 +51,9 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- **The sparse expansion.** If the row `0` and the column `0` of `M` vanish beyond their first
-two entries, then `det M = M₀₀ det M[≥1] - M₀₁ M₁₀ det M[≥2]`, where `M[≥1]` and `M[≥2]` delete
-the first one and the first two rows and columns. -/
+/-- *The sparse expansion.* If the row $`0` and the column $`0` of {lean}`M` vanish beyond their
+first two entries, then $`\det M = M_{00} \det M[\ge1] - M_{01} M_{10} \det M[\ge2]`, where
+$`M[\ge1]` and $`M[\ge2]` delete the first one and the first two rows and columns. -/
 theorem det_succ_succ_eq_sub_of_sparse_row_col {k : ℕ}
     (M : Matrix (Fin (k + 2)) (Fin (k + 2)) R)
     (hrow : ∀ i : Fin k, M 0 i.succ.succ = 0) (hcol : ∀ i : Fin k, M i.succ.succ 0 = 0) :
@@ -62,10 +68,10 @@ theorem det_succ_succ_eq_sub_of_sparse_row_col {k : ℕ}
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The sparse expansion over any finite index type.** If row `v` and column `v` of a square
-matrix `M` vanish outside the indices `u` and `v`, then
-`det M = M v v * det M[{v}ᶜ] - M v u * M u v * det M[{u, v}ᶜ]`, where `M[s]` is the principal
-submatrix of `M` on the indices in `s`. -/
+/-- *The sparse expansion over any finite index type.* If row {lean}`v` and column {lean}`v` of a
+square matrix {lean}`M` vanish outside the indices {lean}`u` and {lean}`v`, then
+$`\det(M) = M(v, v) \cdot \det(M[\{v\}^\complement]) - M(v, u) \cdot M(u, v) \cdot \det(M[\{u, v\}^\complement])`,
+where $`M[s]` is the principal submatrix of {lean}`M` on the indices in $`s`. -/
 theorem det_eq_sub_of_sparse_row_col (M : Matrix n n R) {u v : n} (huv : u ≠ v)
     (hrow : ∀ x, x ≠ u → x ≠ v → M v x = 0) (hcol : ∀ x, x ≠ u → x ≠ v → M x v = 0) :
     M.det = M v v * (M.submatrix ((↑) : ({v}ᶜ : Set n) → n) (↑)).det -

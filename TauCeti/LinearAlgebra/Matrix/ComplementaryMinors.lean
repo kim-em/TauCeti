@@ -8,28 +8,35 @@ module
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import TauCeti.LinearAlgebra.Matrix.SplitFactorization
 public import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexes of finite free modules split by complementary minors
 
-Let `A : Matrix ι₁ ι₀ R` and `B : Matrix ι₂ ι₁ R` over a commutative ring satisfy
-`B * A = 0`. If `A` has an invertible `a × a` minor and `B` an invertible `b × b` minor with
-`a + b = |ι₁|`, then both matrices have split rank factorizations `A = L₁ M₁`, `B = L₂ M₂` with
-`L₁ L₁' + M₂' M₂ = 1`; in particular the complex is split exact at `R^{ι₁}`
-(`Matrix.exists_isSplitFactorization_of_isUnit_det_submatrix`).
+Let $`A \in \operatorname{Matrix}(\iota_1, \iota_0, R)` and
+$`B \in \operatorname{Matrix}(\iota_2, \iota_1, R)` over a commutative ring satisfy
+$`B \cdot A = 0`. If $`A` has an invertible $`a \times a` minor and $`B` an invertible $`b \times b`
+minor with $`a + b = |\iota_1|`, then both matrices have split rank factorizations $`A = L_1 M_1`,
+$`B = L_2 M_2` with $`L_1 L_1' + M_2' M_2 = 1`; in particular the complex is split exact at
+$`R^{\iota_1}` ({forward}`Matrix.exists_isSplitFactorization_of_isUnit_det_submatrix`).
 
-Over a ring `S` with a ring homomorphism `ψ : S →+* K` to a field such that every element not
-killed by `ψ` is a unit (for instance a local ring and its residue field), this applies as soon as
-the ranks of `A` and `B` at `ψ` add up to `|ι₁|`
-(`Matrix.exists_isSplitFactorization_of_rank_map_add_eq`).
-For a split complex, the homology dimension is the rank of the middle term minus the ranks of
-the two differentials (`Matrix.rank_splitIdempotent_map`). These are the linear algebra
-prerequisites for local splitting and cohomology-and-base-change criteria.
-Adapted from `WeilConjectures/LinearAlgebra/Matrix/ComplementaryMinors.lean` in
+Over a ring $`S` with a ring homomorphism $`\psi \colon S \to K` to a field such that every element
+not killed by $`\psi` is a unit (for instance a local ring and its residue field), this applies as
+soon as the ranks of $`A` and $`B` at $`\psi` add up to $`|\iota_1|`
+({forward}`Matrix.exists_isSplitFactorization_of_rank_map_add_eq`). For a split complex, the
+homology dimension is the rank of the middle term minus the ranks of the two differentials
+({name}`Matrix.rank_splitIdempotent_map`). These are the linear algebra prerequisites for local
+splitting and cohomology-and-base-change criteria. Adapted from
+[WeilConjectures/LinearAlgebra/Matrix/ComplementaryMinors.lean][ComplementaryMinors] in
 [WeilConjectures](https://github.com/formal-arithmetic-geometry/weil-conjectures), revision
-`a762b776d63676e8be90bf4f609614ad067333a9` (original formalization by Claude),
-via the Jacobian formalization by Axel Delaval, Jie Xu and Shitan Xu.
-Original source notice: Copyright (c) 2026 Claude. All rights reserved.
+[a762b776d63676e8be90bf4f609614ad067333a9][weilconjectures-a762b77] (original formalization by
+Claude), via the Jacobian formalization by Axel Delaval, Jie Xu and Shitan Xu. Original source
+notice: Copyright (c) 2026 Claude. All rights reserved.
+
+[ComplementaryMinors]: https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/a762b776d63676e8be90bf4f609614ad067333a9/WeilConjectures/LinearAlgebra/Matrix/ComplementaryMinors.lean
+[weilconjectures-a762b77]: https://github.com/formal-arithmetic-geometry/weil-conjectures/tree/a762b776d63676e8be90bf4f609614ad067333a9
 -/
 
 public section
@@ -46,11 +53,11 @@ variable {R : Type*} [CommRing R] {ι₀ ι₁ ι₂ α β : Type*} [Fintype ι�
   [Fintype α] [Fintype β] [DecidableEq ι₁] [DecidableEq α]
   [DecidableEq β]
 
-/-- **Splitting a complex of free modules by complementary invertible minors.** Let `B * A = 0`
-for matrices `A : R^{ι₀} → R^{ι₁}` and `B : R^{ι₁} → R^{ι₂}` over a commutative ring. If an
-`a × a` minor of `A` and a `b × b` minor of `B` are units, with `a + b = |ι₁|`, then `A` and `B`
-have split rank factorisations `A = L₁ M₁` through `R^a` and `B = L₂ M₂` through `R^b`, with
-`L₁ L₁' + M₂' M₂ = 1`. -/
+/-- *Splitting a complex of free modules by complementary invertible minors.* Let $`B \cdot A = 0`
+for matrices $`A : R^{\iota_0} \to R^{\iota_1}` and $`B : R^{\iota_1} \to R^{\iota_2}` over a
+commutative ring. If an $`a \times a` minor of {lean}`A` and a $`b \times b` minor of {lean}`B` are
+units, with $`a + b = |\iota_1|`, then {lean}`A` and {lean}`B` have split rank factorisations
+$`A = L_1 M_1` through $`R^a` and $`B = L_2 M_2` through $`R^b`, with $`L_1 L_1' + M_2' M_2 = 1`. -/
 theorem exists_isSplitFactorization_of_isUnit_det_submatrix
     (A : Matrix ι₁ ι₀ R) (B : Matrix ι₂ ι₁ R)
     (hBA : B * A = 0) (e₁ : α → ι₁) (e₀ : α → ι₀) (hA : IsUnit (A.submatrix e₁ e₀).det)
@@ -115,10 +122,11 @@ section Exact
 variable {S K : Type*} [CommRing S] [Field K] (ψ : S →+* K)
   {ι₀ ι₁ ι₂ : Type*} [Fintype ι₀] [Fintype ι₁] [Fintype ι₂]
 
-/-- **Splitting at a point where the ranks are complementary.** Let `ψ : S →+* K` be a ring
-homomorphism to a field such that every element not killed by `ψ` is a unit. If `B * A = 0` and
-the ranks of `A` and `B` at `ψ` add up to `|ι₁|`, then `A` and `B` have split rank factorisations
-of these ranks, with `L₁ L₁' + M₂' M₂ = 1`. -/
+/-- *Splitting at a point where the ranks are complementary.* Let {lean}`ψ : S →+* K` be a ring
+homomorphism to a field such that every element not killed by {lean}`ψ` is a unit. If
+$`B \cdot A = 0` and the ranks of {lean}`A` and {lean}`B` at {lean}`ψ` add up to $`|\iota_1|`, then
+{lean}`A` and {lean}`B` have split rank factorisations of these ranks, with
+$`L_1 L_1' + M_2' M_2 = 1`. -/
 theorem exists_isSplitFactorization_of_rank_map_add_eq [DecidableEq ι₁]
     (hψ : ∀ s, ψ s ≠ 0 → IsUnit s) (A : Matrix ι₁ ι₀ S)
     (B : Matrix ι₂ ι₁ S) (hBA : B * A = 0)

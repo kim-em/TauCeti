@@ -15,73 +15,92 @@ public import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 public import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 public import TauCeti.Data.Set.BoolIndicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Block triangular, unitriangular, Levi, and parahoric subgroups of `GL n R`
+# Block triangular, unitriangular, Levi, and parahoric subgroups of $`\operatorname{GL}(n, R)`
 
-Let `R` be a commutative ring and `n` a finite index type with decidable equality. For a level
-function `lev : n → α` into a linear order `α`, or a labelling `τ : n → α`, we construct the
-standard subgroups of `GL n R` cut out by entry conditions.
+Let $`R` be a commutative ring and $`n` a finite index type with decidable equality. For a level
+function $`\operatorname{lev} : n \to \alpha` into a linear order $`\alpha`, or a labelling
+$`\tau : n \to \alpha`, we construct the standard subgroups of $`\operatorname{GL}(n, R)` cut out by
+entry conditions.
 
 ## Main definitions
 
-* `TauCeti.agreeWithOneOn r R h_split`: the subgroup of invertible matrices agreeing with `1` at
-  the entries `(i, j)` with `r i j`, for a relation `r` such that `r i j` implies `r i k` or
-  `r k j`.
-* `TauCeti.unitriangularSubgroup lev R`: the subgroup of `GL n R` of block upper unitriangular
-  matrices for a level function `lev`, built from `Matrix.BlockUnitriangular`.
-* `TauCeti.leviSubgroup τ R`: the block-diagonal matrices for a labelling `τ`.
-* `TauCeti.parahoricSubgroup τ I`: the matrices whose entries `(i, j)` with `τ i < τ j` lie in an
-  ideal `I`, i.e., that reduce modulo `I` to a block lower triangular matrix; for the ring of
-  integers of a non-archimedean local field and its maximal ideal this is the standard parahoric
-  subgroup attached to `τ`.
+* {forward}`TauCeti.agreeWithOneOn` applied to $`r`, $`R` and a splitting hypothesis: the
+  subgroup of invertible matrices agreeing with $`1` at the entries $`(i, j)` with $`r(i, j)`, for
+  a relation $`r` such that $`r(i, j)` implies $`r(i, k)` or $`r(k, j)`.
+* {forward}`TauCeti.unitriangularSubgroup` of lev and $`R`: the subgroup of
+  $`\operatorname{GL}(n, R)` of block upper unitriangular matrices for a level function
+  $`\operatorname{lev}`, built from {name}`Matrix.BlockUnitriangular`.
+* {forward_lean (ns := TauCeti)}`leviSubgroup τ R`: the block-diagonal matrices for a labelling
+  $`\tau`.
+* {forward_lean (ns := TauCeti)}`parahoricSubgroup τ I`: the matrices whose entries $`(i, j)` with
+  $`\tau i < \tau j` lie in an ideal $`I`, i.e., that reduce modulo $`I` to a block lower
+  triangular matrix; for the ring of integers of a non-archimedean local field and its maximal
+  ideal this is the standard parahoric subgroup attached to $`\tau`.
 
 ## Main results
 
-* `TauCeti.comap_generalLinearGroupMap_unitriangularSubgroup`: along an injective ring
+* {forward}`TauCeti.comap_generalLinearGroupMap_unitriangularSubgroup`: along an injective ring
   homomorphism, a matrix is block upper unitriangular exactly when its image is.
-* `TauCeti.unitriangularSubgroup_le_blockTriangularGroup`: block upper unitriangular matrices
-  are block upper triangular.
-* `TauCeti.conj_mem_unitriangularSubgroup`: block upper triangular matrices normalize the block
-  upper unitriangular subgroup.
-* `TauCeti.comap_generalLinearGroupMap_blockTriangularGroup` and
-  `TauCeti.comap_generalLinearGroupMap_residue_blockTriangularGroup`: preimage of the block lower
-  triangular subgroup under `GeneralLinearGroup.map f` (and under `IsLocalRing.residue R`) is the
-  parahoric subgroup modulo `RingHom.ker f` (resp. `IsLocalRing.maximalIdeal R`).
-* `TauCeti.leviSubgroup_le_parahoricSubgroup`: the Levi subgroup is contained in the parahoric
-  subgroup for any ideal `I`.
-* `TauCeti.parahoricSubgroup_le_of_lt_imp_lt`: monotonicity of `parahoricSubgroup` under
-  refinements of the labelling.
-* `TauCeti.leviSubgroup_le_blockTriangularGroup`: the Levi subgroup is contained in the block
-  upper triangular subgroup.
-* `TauCeti.blockTriangularGroup_inf_leviSubgroup_le`: a block-diagonal block triangular element
-  stays block triangular for any ranking `b'` whose strict inequalities between indices with the
-  same label are strict inequalities of `b`.
-* `TauCeti.diagGL_mem_leviSubgroup`: every invertible diagonal matrix lies in the Levi subgroup.
-* `TauCeti.leviSubgroup_const`, `TauCeti.parahoricSubgroup_const`: for a constant labelling the
-  Levi and parahoric subgroups are all of `GL n R`.
-* `Matrix.GeneralLinearGroup.smul_pi_le_pi_iff`: `g ∈ GL n R` maps the vectors with coordinates
-  in `I` on `s` into those with coordinates in `I` on `t` exactly when `g_{ab} ∈ I` for `a ∈ t`,
-  `b ∉ s` (the case of `Matrix.map_mulVecLin_pi_le_pi_iff` for a square invertible matrix).
-* `TauCeti.exists_mem_unitriangularSubgroup_mul_map_apply_mem`: if `N - 1` is strictly block
-  upper triangular and every `a : S` is moved into `A` by adding an element of the image of `f`,
-  some block upper unitriangular `r` puts every entry of `N * r.map f` in `{0, 1} ∪ A`.
-* `TauCeti.parahoricSubgroup_eq_stabilizer_pi`: the parahoric subgroup modulo `I` of the labelling
-  `i ↦ decide (i ∉ s)` is the stabilizer of the vectors whose coordinates in `s` lie in `I`.
+* {forward}`TauCeti.unitriangularSubgroup_le_blockTriangularGroup`: block upper unitriangular
+  matrices are block upper triangular.
+* {forward}`TauCeti.conj_mem_unitriangularSubgroup`: block upper triangular matrices normalize the
+  block upper unitriangular subgroup.
+* {forward}`TauCeti.comap_generalLinearGroupMap_blockTriangularGroup` and
+  {forward}`TauCeti.comap_generalLinearGroupMap_residue_blockTriangularGroup`: preimage of the block
+  lower triangular subgroup under {name}`Matrix.GeneralLinearGroup.map` of $`f` (and under
+  {name}`IsLocalRing.residue` of $`R`) is the parahoric subgroup modulo {name}`RingHom.ker` of $`f`
+  (resp. {name}`IsLocalRing.maximalIdeal` of $`R`).
+* {forward}`TauCeti.leviSubgroup_le_parahoricSubgroup`: the Levi subgroup is contained in the
+  parahoric subgroup for any ideal $`I`.
+* {forward}`TauCeti.parahoricSubgroup_le_of_lt_imp_lt`: monotonicity of
+  {forward (full := TauCeti.parahoricSubgroup)}`parahoricSubgroup` under refinements of the
+  labelling.
+* {forward}`TauCeti.leviSubgroup_le_blockTriangularGroup`: the Levi subgroup is contained in the
+  block upper triangular subgroup.
+* {forward}`TauCeti.blockTriangularGroup_inf_leviSubgroup_le`: a block-diagonal block triangular
+  element stays block triangular for any ranking $`b'` whose strict inequalities between indices
+  with the same label are strict inequalities of $`b`.
+* {forward}`TauCeti.diagGL_mem_leviSubgroup`: every invertible diagonal matrix lies in the Levi
+  subgroup.
+* {forward}`TauCeti.leviSubgroup_const`, {forward}`TauCeti.parahoricSubgroup_const`: for a constant
+  labelling the Levi and parahoric subgroups are all of $`\operatorname{GL}(n, R)`.
+* {forward}`Matrix.GeneralLinearGroup.smul_pi_le_pi_iff`: $`g \in \operatorname{GL} n R` maps the
+  vectors with coordinates in $`I` on $`s` into those with coordinates in $`I` on $`t` exactly when
+  $`g_{ab} \in I` for $`a \in t`, $`b \notin s` (the case of
+  {name}`Matrix.map_mulVecLin_pi_le_pi_iff` for a square invertible matrix).
+* {forward}`TauCeti.exists_mem_unitriangularSubgroup_mul_map_apply_mem`: if $`N - 1` is strictly
+  block upper triangular and every $`a : S` is moved into $`A` by adding an element of the image of
+  $`f`, some block upper unitriangular $`r` puts every entry of $`N \cdot f(r)` (with $`f` applied
+  entrywise to $`r`) in $`\{0, 1\} \cup A`.
+* {forward}`TauCeti.parahoricSubgroup_eq_stabilizer_pi`: the parahoric subgroup modulo $`I` of the
+  labelling $`i \mapsto \operatorname{decide}(i \notin s)` is the stabilizer of the vectors whose
+  coordinates in $`s` lie in $`I`.
 
 ## References
 
 The definitions are adapted from the Lean project grh-lean, also called riemann-hypothesis
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/Groups/BesselGroups.lean` (declarations `New.parabolic`, `New.agreeWithOneOn`,
-`New.unitriangular`, `New.levi`, `New.parahoric`). Here the Levi and parahoric subgroups are
-stated for any index type, commutative ring, and ideal.
-`TauCeti.blockTriangularGroup_inf_leviSubgroup_le` is adapted from
-`New.IsBorelMatrix.of_mem_blockDiagAlg` in `src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean`
-of the same project (commit `72fead1`).
-`TauCeti.exists_mem_unitriangularSubgroup_mul_map_apply_mem` is adapted from
-`New.Grading.exists_unitriangular_mul_map_mem_matrix` in `src/Lib/Weil/Periods/BesselIntegral.lean`
-of the same project, for any level, entry map fixing `0` and `1`, and target set.
+[src/Lib/General/Groups/BesselGroups.lean][BesselGroups] (declarations New.parabolic,
+New.agreeWithOneOn, New.unitriangular, New.levi, New.parahoric). Here the Levi and parahoric
+subgroups are stated for any index type, commutative ring, and ideal.
+{forward}`TauCeti.blockTriangularGroup_inf_leviSubgroup_le` is adapted from
+[New.IsBorelMatrix.of\_mem\_blockDiagAlg][ModelFunction-353] in
+[src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean][ModelFunction] of the same project (commit
+[72fead1][grhlean-72fead1]). {forward}`TauCeti.exists_mem_unitriangularSubgroup_mul_map_apply_mem`
+is adapted from [New.Grading.exists\_unitriangular\_mul\_map\_mem\_matrix][BesselIntegral-98] in
+src/Lib/Weil/Periods/BesselIntegral.lean of the same project, for any level, entry map fixing $`0`
+and $`1`, and target set.
+
+[BesselGroups]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Groups/BesselGroups.lean
+[ModelFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean
+[ModelFunction-353]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean#L353
+[BesselIntegral-98]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/BesselIntegral.lean#L98
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -92,16 +111,16 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-! ### Block triangular and unitriangular subgroups -/
+/-! # Block triangular and unitriangular subgroups -/
 
 section Triangular
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {α : Type*} [LinearOrder α] (lev : n → α)
 
 open scoped Classical in
-/-- For a relation `r` such that `r i j` implies `r i k` or `r k j` for every `k`, the subgroup
-of invertible matrices that agree with the identity matrix at every entry `(i, j)` with
-`r i j`. -/
+/-- For a relation {lean}`r` such that $`r(i, j)` implies $`r(i, k)` or $`r(k, j)` for every $`k`,
+the subgroup of invertible matrices that agree with the identity matrix at every entry $`(i, j)`
+with $`r(i, j)`. -/
 def agreeWithOneOn (r : n → n → Prop) (R : Type*) [CommRing R]
     (h_split : ∀ i k j : n, r i j → r i k ∨ r k j) : Subgroup (GL n R) :=
   Subgroup.ofDiv {u : GL n R | ∀ i j : n, r i j → u i j = (1 : Matrix n n R) i j} ⟨1, by simp⟩ <| by
@@ -131,7 +150,8 @@ def agreeWithOneOn (r : n → n → Prop) (R : Type*) [CommRing R]
     x ∈ agreeWithOneOn r R h_split ↔ ∀ i j : n, r i j → x i j = (1 : Matrix n n R) i j :=
   .rfl
 
-/-- The subgroup of `GL n R` of block upper unitriangular matrices for the level function `lev`. -/
+/-- The subgroup of {lean}`GL n R` of block upper unitriangular matrices for the level function
+{lean}`lev`. -/
 def unitriangularSubgroup (R : Type*) [CommRing R] : Subgroup (GL n R) where
   carrier := {g | (g : Matrix n n R).BlockUnitriangular lev}
   one_mem' := blockUnitriangular_one
@@ -146,9 +166,9 @@ theorem unitriangularSubgroup_le_blockTriangularGroup :
     unitriangularSubgroup lev R ≤ blockTriangularGroup R lev :=
   fun _ h ↦ mem_blockTriangularGroup_iff.2 h.blockTriangular
 
-/-- Along an injective ring homomorphism `f`, an invertible matrix is block upper unitriangular
-exactly when its image under `f` is: the preimage of the block upper unitriangular subgroup is the
-block upper unitriangular subgroup. -/
+/-- Along an injective ring homomorphism {lean}`f`, an invertible matrix is block upper
+unitriangular exactly when its image under {lean}`f` is: the preimage of the block upper
+unitriangular subgroup is the block upper unitriangular subgroup. -/
 theorem comap_generalLinearGroupMap_unitriangularSubgroup {S : Type*} [CommRing S] {f : R →+* S}
     (hf : Function.Injective f) :
     (unitriangularSubgroup lev S).comap (GeneralLinearGroup.map f) =
@@ -160,8 +180,8 @@ theorem comap_generalLinearGroupMap_unitriangularSubgroup {S : Type*} [CommRing 
 
 variable {lev}
 
-/-- If `d` is block upper triangular and `u` is block upper unitriangular for `lev`, then
-`d⁻¹ * u * d` is block upper unitriangular for `lev`. -/
+/-- If {lean}`d` is block upper triangular and {lean}`u` is block upper unitriangular for
+{lean}`lev`, then $`d^{-1} \cdot u \cdot d` is block upper unitriangular for {lean}`lev`. -/
 theorem conj_mem_unitriangularSubgroup {u d : GL n R} (hd : d ∈ blockTriangularGroup R lev)
     (hu : u ∈ unitriangularSubgroup lev R) : d⁻¹ * u * d ∈ unitriangularSubgroup lev R := by
   -- In a nonzero term `d⁻¹ i k * u k l * d l j` with `lev j ≤ lev i` we have
@@ -179,10 +199,11 @@ theorem conj_mem_unitriangularSubgroup {u d : GL n R} (hd : d ∈ blockTriangula
         simp only [Units.val_mul, Matrix.mul_apply, Finset.sum_mul, h_term]
     _ = (1 : Matrix n n R) i j := by simp
 
-/-- **Unitriangular reduction.** Let `N - 1` be strictly block triangular for the level `lev`
-(its entry `(i, l)` vanishes unless `lev i < lev l`), and let `q a` shift every `a : S` into `A`,
-in the sense that `f (q a) + a ∈ A`. Then some block upper unitriangular matrix `r` over `R`
-makes every entry of `N * r.map f` lie in `{0, 1} ∪ A`. -/
+/-- *Unitriangular reduction.* Let $`N - 1` be strictly block triangular for the level {lean}`lev`
+(its entry $`(i, l)` vanishes unless $`\operatorname{lev}(i) < \operatorname{lev}(l)`), and let
+$`q(a)` shift every $`a : S` into {lean}`A`, in the sense that {lean}`∀ a, f (q a) + a ∈ A`. Then
+some block upper unitriangular matrix $`r` over {lean}`R` makes every entry of $`N \cdot f(r)` (with
+$`f` applied entrywise to $`r`) lie in {lean}`{0, 1} ∪ A`. -/
 theorem exists_mem_unitriangularSubgroup_mul_map_apply_mem {S : Type*} [Ring S] (f : R → S)
     (h₀ : f 0 = 0) (h₁ : f 1 = 1)
     {A : Set S} {q : S → R} (hq : ∀ a, f (q a) + a ∈ A) {N : Matrix n n S}
@@ -214,14 +235,14 @@ theorem exists_mem_unitriangularSubgroup_mul_map_apply_mem {S : Type*} [Ring S] 
 
 end Triangular
 
-/-! ### Levi and parahoric subgroups -/
+/-! # Levi and parahoric subgroups -/
 
 section Parahoric
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {α : Type*} (τ : n → α)
 
-/-- The Levi subgroup of a labelling `τ`: the invertible matrices whose entry `(i, j)` vanishes
-whenever `τ i ≠ τ j`. -/
+/-- The Levi subgroup of a labelling {lean}`τ`: the invertible matrices whose entry $`(i, j)`
+vanishes whenever $`\tau i \ne \tau j`. -/
 def leviSubgroup (R : Type*) [CommRing R] : Subgroup (GL n R) :=
   (agreeWithOneOn (fun i j : n ↦ τ i ≠ τ j) R fun _ l _ hij ↦
       (hij.ne_or_ne (τ l)).imp_right Ne.symm).copy
@@ -246,10 +267,10 @@ theorem transpose_mem_leviSubgroup {g : GL n R} (hg : g ∈ leviSubgroup τ R) :
   (mem_leviSubgroup τ).mpr fun i j hij ↦ by
     simpa using (mem_leviSubgroup τ).mp hg j i (Ne.symm hij)
 
-/-- The preimage modulo an ideal `I` of the block lower triangular subgroup for a labelling `τ`:
-the invertible matrices whose entry `(i, j)` lies in `I` whenever `τ i < τ j`. For the ring of
-integers of a non-archimedean local field and its maximal ideal this is the standard parahoric
-subgroup attached to `τ`. -/
+/-- The preimage modulo an ideal {lean}`I` of the block lower triangular subgroup for a labelling
+{lean}`τ`: the invertible matrices whose entry $`(i, j)` lies in {lean}`I` whenever
+$`\tau i < \tau j`. For the ring of integers of a non-archimedean local field and its maximal ideal
+this is the standard parahoric subgroup attached to {lean}`τ`. -/
 def parahoricSubgroup [LinearOrder α] (I : Ideal R) : Subgroup (GL n R) :=
   (blockTriangularGroup (R ⧸ I) (OrderDual.toDual ∘ τ)).comap
     (GeneralLinearGroup.map (Ideal.Quotient.mk I))
@@ -258,8 +279,9 @@ def parahoricSubgroup [LinearOrder α] (I : Ideal R) : Subgroup (GL n R) :=
     g ∈ parahoricSubgroup τ I ↔ ∀ i j : n, τ i < τ j → (g : Matrix n n R) i j ∈ I := by
   simp [parahoricSubgroup, BlockTriangular, Ideal.Quotient.eq_zero_iff_mem]
 
-/-- For any ring homomorphism `f : R →+* S`, the preimage of the block lower triangular subgroup
-over `S` under `GeneralLinearGroup.map f` is the parahoric subgroup modulo `RingHom.ker f`. -/
+/-- For any ring homomorphism {lean}`f : R →+* S`, the preimage of the block lower triangular
+subgroup over {lean}`S` under {name}`Matrix.GeneralLinearGroup.map` of $`f` is the parahoric
+subgroup modulo {lean}`RingHom.ker f`. -/
 theorem comap_generalLinearGroupMap_blockTriangularGroup {S : Type*} [CommRing S] [LinearOrder α]
     (f : R →+* S) :
     (blockTriangularGroup S (OrderDual.toDual ∘ τ)).comap (GeneralLinearGroup.map f) =
@@ -268,17 +290,17 @@ theorem comap_generalLinearGroupMap_blockTriangularGroup {S : Type*} [CommRing S
   simp [mem_parahoricSubgroup, mem_blockTriangularGroup_iff, Matrix.BlockTriangular,
     RingHom.mem_ker]
 
-/-- Over a local ring `R`, the preimage of the block-triangular subgroup of `GL n` over
-`IsLocalRing.ResidueField R` under the residue map is the parahoric subgroup modulo
-`IsLocalRing.maximalIdeal R`. -/
+/-- Over a local ring {lean}`R`, the preimage of the block-triangular subgroup of {lean}`GL n` over
+{lean}`IsLocalRing.ResidueField R` under the residue map is the parahoric subgroup modulo
+{lean}`IsLocalRing.maximalIdeal R`. -/
 theorem comap_generalLinearGroupMap_residue_blockTriangularGroup [IsLocalRing R] [LinearOrder α] :
     (blockTriangularGroup (IsLocalRing.ResidueField R) (OrderDual.toDual ∘ τ)).comap
         (GeneralLinearGroup.map (IsLocalRing.residue R)) =
       parahoricSubgroup τ (IsLocalRing.maximalIdeal R) := by
   rw [comap_generalLinearGroupMap_blockTriangularGroup, IsLocalRing.ker_residue]
 
-/-- If every strict inequality `τ i < τ j` implies `τ' i < τ' j`, then
-`parahoricSubgroup τ' I ≤ parahoricSubgroup τ I`. -/
+/-- If every strict inequality {lean}`τ i < τ j` implies {lean}`τ' i < τ' j`, then
+{lean}`parahoricSubgroup τ' I ≤ parahoricSubgroup τ I`. -/
 theorem parahoricSubgroup_le_of_lt_imp_lt {β : Type*} [LinearOrder α] [LinearOrder β]
     {τ : n → α} {τ' : n → β} (h : ∀ i j : n, τ i < τ j → τ' i < τ' j) (I : Ideal R) :
     parahoricSubgroup τ' I ≤ parahoricSubgroup τ I :=
@@ -290,7 +312,7 @@ theorem leviSubgroup_le_parahoricSubgroup [LinearOrder α] (I : Ideal R) :
   (mem_parahoricSubgroup τ I).2 fun i j hij ↦ hg i j hij.ne ▸ I.zero_mem
 
 variable {τ} in
-/-- The Levi subgroup `leviSubgroup τ R` is contained in `blockTriangularGroup R τ`. -/
+/-- The Levi subgroup {lean}`leviSubgroup τ R` is contained in {lean}`blockTriangularGroup R τ`. -/
 theorem leviSubgroup_le_blockTriangularGroup [LinearOrder α] :
     leviSubgroup τ R ≤ blockTriangularGroup R τ :=
   fun _ hg ↦ mem_blockTriangularGroup_iff.mpr fun _ _ hji ↦ (mem_leviSubgroup τ).mp hg _ _ hji.ne'
@@ -301,9 +323,9 @@ theorem blockTriangular_val_of_mem_leviSubgroup [LinearOrder α] {μ : n → α}
   mem_blockTriangularGroup_iff.mp (leviSubgroup_le_blockTriangularGroup hC)
 
 variable {τ} in
-/-- A block-diagonal element of `blockTriangularGroup R b` for the labelling `τ` lies in
-`blockTriangularGroup R b'` for every ranking `b'` whose strict inequalities between indices with
-the same label are strict inequalities of `b`. -/
+/-- A block-diagonal element of {lean}`blockTriangularGroup R b` for the labelling {lean}`τ` lies in
+{lean}`blockTriangularGroup R b'` for every ranking {lean}`b'` whose strict inequalities between
+indices with the same label are strict inequalities of {lean}`b`. -/
 theorem blockTriangularGroup_inf_leviSubgroup_le {β γ : Type*} [LinearOrder β] [LinearOrder γ]
     {b : n → β} {b' : n → γ} (h : ∀ i j, τ i = τ j → b' j < b' i → b j < b i) :
     blockTriangularGroup R b ⊓ leviSubgroup τ R ≤ blockTriangularGroup R b' := by
@@ -313,18 +335,18 @@ theorem blockTriangularGroup_inf_leviSubgroup_le {β γ : Type*} [LinearOrder β
   · exact mem_blockTriangularGroup_iff.mp hg (h i j hτ hij)
   · exact (mem_leviSubgroup τ).mp hl i j hτ
 
-/-- Every invertible diagonal matrix lies in `leviSubgroup τ R`. -/
+/-- Every invertible diagonal matrix lies in {lean}`leviSubgroup τ R`. -/
 theorem diagGL_mem_leviSubgroup (t : n → Rˣ) :
     GeneralLinearGroup.diagonal t ∈ leviSubgroup τ R :=
   (mem_leviSubgroup τ).mpr fun _ _ hij ↦ by simp [ne_of_apply_ne τ hij]
 
-/-- For a constant labelling, the Levi subgroup is all of `GL n R`. -/
+/-- For a constant labelling, the Levi subgroup is all of {lean}`GL n R`. -/
 @[simp]
 theorem leviSubgroup_const (c : α) (R : Type*) [CommRing R] :
     leviSubgroup (fun _ : n ↦ c) R = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ (mem_leviSubgroup _).2 fun _ _ h ↦ (h rfl).elim
 
-/-- For a constant labelling, the parahoric subgroup is all of `GL n R`. -/
+/-- For a constant labelling, the parahoric subgroup is all of {lean}`GL n R`. -/
 @[simp]
 theorem parahoricSubgroup_const [LinearOrder α] (c : α) (I : Ideal R) :
     parahoricSubgroup (fun _ : n ↦ c) I = ⊤ :=
@@ -334,18 +356,19 @@ end Parahoric
 
 end TauCeti
 
-/-! ### Two-block parahoric subgroups as stabilizers
+/-! # Two-block parahoric subgroups as stabilizers
 
-For a set `s` of indices and an ideal `I`, write `L_s(I) = Submodule.pi s (fun _ ↦ I)` for the
-module of vectors in `Rⁿ` whose coordinates in `s` lie in `I`. The parahoric subgroup modulo `I`
-of the labelling that is `false` on `s` and `true` off `s` is the stabilizer of `L_s(I)`; for
-`s = {b | b < r}` and the maximal ideal `𝔪` of `W` this is the description of `P_{τ_r}(W)`
-(`TauCeti.GeneralLinear.parahoricSubgroup_twoBlockLabel_eq_stabilizer`) as the stabilizer of
-`{v ∈ Wᵏ : v_b ∈ 𝔪 for b < r}` in the docstring of `New.ParahoricCosets` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). An earlier
-Tau Ceti proof over a discrete valuation ring, by reduction to the residue field, is
-`mem_stabilizer_standardResidueSubspace_iff` in Tau Ceti PR #51046 by sqrt-of-2; the proof here
-is direct, for any commutative ring and ideal. -/
+For a set $`s` of indices and an ideal $`I`, write $`L_s(I)` (that is, {name}`Submodule.pi` of $`s`
+and the constant family $`I`) for the module of vectors in $`R^n` whose coordinates in $`s` lie in
+$`I`. The parahoric subgroup modulo $`I` of the labelling that is {name}`false` on $`s` and
+{name}`true` off $`s` is the stabilizer of $`L_s(I)`; for $`s = \{b \mid b < r\}` and the maximal
+ideal $`\mathfrak{m}` of $`W` this is the description of $`P_{\tau_r}(W)`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Parahoric")}`TauCeti.GeneralLinear.parahoricSubgroup_twoBlockLabel_eq_stabilizer`)
+as the stabilizer of $`\{v \in W^k : v_b \in \mathfrak{m} \text{ for } b < r\}` in the docstring of
+New.ParahoricCosets of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC). An earlier Tau Ceti proof over a discrete valuation ring, by reduction to the
+residue field, is mem\_stabilizer\_standardResidueSubspace\_iff in Tau Ceti PR #51046 by sqrt-of-2;
+the proof here is direct, for any commutative ring and ideal. -/
 
 namespace Matrix
 
@@ -357,8 +380,8 @@ open scoped Pointwise
 
 variable [DecidableEq n]
 
-/-- `g • L_s(I) ≤ L_t(I)` exactly when `g_{ab} ∈ I` for `a ∈ t` and `b ∉ s`, where `L_s(I)` is the
-module of vectors whose coordinates in `s` lie in `I`. -/
+/-- $`g \cdot L_s(I) \le L_t(I)` exactly when $`g_{ab} \in I` for $`a \in t` and $`b \notin s`,
+where $`L_s(I)` is the module of vectors whose coordinates in {lean}`s` lie in {lean}`I`. -/
 theorem smul_pi_le_pi_iff (g : GL n R) {s t : Set n} {I : Ideal R} :
     g • Submodule.pi s (fun _ ↦ (I : Submodule R R)) ≤
         Submodule.pi t (fun _ ↦ (I : Submodule R R)) ↔
@@ -379,8 +402,9 @@ open scoped Pointwise
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- The parahoric subgroup modulo `I` of the labelling that is `false` on `s` and `true` off `s`
-is the stabilizer of the module of vectors whose coordinates in `s` lie in `I`. -/
+/-- The parahoric subgroup modulo {lean}`I` of the labelling that is {name}`false` on {lean}`s` and
+{name}`true` off {lean}`s` is the stabilizer of the module of vectors whose coordinates in {lean}`s`
+lie in {lean}`I`. -/
 theorem parahoricSubgroup_eq_stabilizer_pi {s : Set n} [DecidablePred (· ∈ s)] {I : Ideal R} :
     parahoricSubgroup (fun i ↦ decide (i ∉ s)) I =
       MulAction.stabilizer (GL n R) (Submodule.pi s fun _ ↦ (I : Submodule R R)) := by

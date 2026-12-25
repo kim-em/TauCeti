@@ -8,29 +8,34 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centering matrix
 
-For a finite index type `ι` with `n = card ι` elements, the centering matrix is
-`H = I - n⁻¹ 𝟙 𝟙ᵀ`. Multiplying a vector by `H` subtracts its mean from every entry, and the
-doubly centred matrix `H M H` subtracts the row and column means of `M` and adds back its grand
-mean. On the empty index type `H` is the empty matrix.
+For a finite index type $`\iota` with $`n = \operatorname{card} \iota` elements, the centering
+matrix is $`H = I - n^{-1} 𝟙 𝟙^T`. Multiplying a vector by $`H` subtracts its mean from every entry,
+and the doubly centred matrix $`H M H` subtracts the row and column means of $`M` and adds back its
+grand mean. On the empty index type $`H` is the empty matrix.
 
 ## Main definitions
 
-* `Matrix.centeringMatrix ι`: the centering matrix `I - n⁻¹ 𝟙 𝟙ᵀ`.
+* {forward}`Matrix.centeringMatrix`: the centering matrix $`I - n^{-1} 𝟙 𝟙^T` indexed by $`\iota`.
 
 ## Main results
 
-* `Matrix.centeringMatrix_apply`: the entries `δᵢⱼ - n⁻¹`.
-* `Matrix.centeringMatrix_mulVec_apply`, `Matrix.vecMul_centeringMatrix_apply`: multiplying a
-  column or row vector by the centering matrix subtracts its mean from each entry.
-* `Matrix.centeringMatrix_mul_mul_apply`: the entries
-  `(H M H)ᵢⱼ = Mᵢⱼ - n⁻¹ ∑ₖ Mₖⱼ - n⁻¹ ∑ₖ Mᵢₖ + n⁻² ∑ₖ ∑ₗ Mₖₗ` of a doubly centred matrix.
+* {forward}`Matrix.centeringMatrix_apply`: the entries $`\delta_{ij} - n^{-1}`.
+* {forward}`Matrix.centeringMatrix_mulVec_apply`, {forward}`Matrix.vecMul_centeringMatrix_apply`:
+  multiplying a column or row vector by the centering matrix subtracts its mean from each entry.
+* {forward}`Matrix.centeringMatrix_mul_mul_apply`: the entries
+  $`(H M H)_{ij} = M_{ij} - n^{-1} \sum_k M_{kj} - n^{-1} \sum_k M_{ik} + n^{-2} \sum_k \sum_l M_{kl}`
+  of a doubly centred matrix.
 
-The entry formula is adapted from B. Braams, `lean-CKSD` (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Geometry/GeometricStatistics.lean` (`centeringMatrix_mul_mul_apply`).
+The entry formula is adapted from B. Braams, lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Geometry/GeometricStatistics.lean
+({forward (full := Matrix.centeringMatrix_mul_mul_apply)}`centeringMatrix_mul_mul_apply`).
 -/
 
 public section
@@ -41,7 +46,7 @@ namespace Matrix
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The centering matrix `H = I - n⁻¹ 𝟙 𝟙ᵀ` of a finite index type with `n` elements. -/
+/-- The centering matrix $`H = I - n^{-1} 𝟙 𝟙^T` of a finite index type with $`n` elements. -/
 def centeringMatrix : Matrix ι ι ℝ :=
   1 - ((Fintype.card ι : ℝ)⁻¹) • Matrix.of fun _ _ ↦ 1
 
@@ -52,7 +57,7 @@ theorem centeringMatrix_def :
 
 variable {ι}
 
-/-- The entries of the centering matrix are `δᵢⱼ - n⁻¹`. -/
+/-- The entries of the centering matrix are $`\delta_{ij} - n^{-1}`. -/
 theorem centeringMatrix_apply (i j : ι) :
     centeringMatrix ι i j = (if i = j then 1 else 0) - (Fintype.card ι : ℝ)⁻¹ := by
   simp [centeringMatrix_def, Matrix.one_apply]
@@ -102,8 +107,8 @@ theorem centeringMatrix_mul_self : centeringMatrix ι * centeringMatrix ι = cen
     _ = centeringMatrix ι := by
       simp only [mul_sub, mul_one, Matrix.mul_smul, h, smul_zero, sub_zero]
 
-/-- The entries of a doubly centred matrix: `(H M H)ᵢⱼ` is `Mᵢⱼ` minus the mean of column `j`,
-minus the mean of row `i`, plus the grand mean of `M`. -/
+/-- The entries of a doubly centred matrix: $`(H M H)_{ij}` is $`M_{ij}` minus the mean of column
+{lean}`j`, minus the mean of row {lean}`i`, plus the grand mean of {lean}`M`. -/
 theorem centeringMatrix_mul_mul_apply (M : Matrix ι ι ℝ) (i j : ι) :
     (centeringMatrix ι * M * centeringMatrix ι) i j =
       M i j - (Fintype.card ι : ℝ)⁻¹ * ∑ k, M k j - (Fintype.card ι : ℝ)⁻¹ * ∑ k, M i k +

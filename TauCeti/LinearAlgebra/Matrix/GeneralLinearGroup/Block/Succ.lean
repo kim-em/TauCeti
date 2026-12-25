@@ -8,32 +8,39 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.LinearAlgebra.Matrix.BlockSucc
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-left block embedding of a general linear group in the next one
 
-An invertible matrix of size `n` becomes one of size `n + 1` by placing it in the upper-left block
-and filling the last row and column with those of the identity matrix.  That map on matrices is
-`Matrix.blockSucc`, from `TauCeti/LinearAlgebra/Matrix/BlockSucc.lean`; being multiplicative and
-unital, it induces the **block inclusion**
-`TauCeti.glBlockSucc : GL (Fin n) k →* GL (Fin (n + 1)) k`, the embedding that fixes the last
-basis vector, which this file builds.
+An invertible matrix of size $`n` becomes one of size $`n + 1` by placing it in the upper-left block
+and filling the last row and column with those of the identity matrix. That map on matrices is
+{name}`Matrix.blockSucc`, from {module}`TauCeti.LinearAlgebra.Matrix.BlockSucc`; being
+multiplicative and unital, it induces the *block inclusion* {forward}`TauCeti.glBlockSucc`, a monoid
+homomorphism from $`\operatorname{GL}(\operatorname{Fin}(n), k)` to
+$`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`, the embedding that fixes the last basis vector,
+which this file builds.
 
-This is the step of the chain `GL 1 ⊂ GL 2 ⊂ ⋯ ⊂ GL n` along which the general linear groups are
-restricted.  `TauCeti.glBlockSucc_diagGL` records that it matches the corresponding chain of
-diagonal tori, and `TauCeti.det_glBlockSucc` that it carries special linear matrices to special
-linear matrices.
+This is the step of the chain
+$`\operatorname{GL} 1 \subset \operatorname{GL} 2 \subset \cdots \subset \operatorname{GL} n` along
+which the general linear groups are restricted. {forward}`TauCeti.glBlockSucc_diagGL` records that
+it matches the corresponding chain of diagonal tori, and {forward}`TauCeti.det_glBlockSucc` that it
+carries special linear matrices to special linear matrices.
 
 ## Main definitions
 
-* `TauCeti.glBlockSucc`: the induced group homomorphism `GL (Fin n) k →* GL (Fin (n + 1)) k`.
+* {forward}`TauCeti.glBlockSucc`: the induced group homomorphism from
+  $`\operatorname{GL}(\operatorname{Fin}(n), k)` to
+  $`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`.
 
 ## Main results
 
-* `TauCeti.glBlockSucc_star`: the block inclusion commutes with the conjugate transpose.
-* `TauCeti.glBlockSucc_injective`: the block inclusion is injective.
-* `TauCeti.glBlockSucc_diagGL`: it matches the chains of diagonal tori, appending a `1`.
-* `TauCeti.det_glBlockSucc`: it preserves determinants.
+* {forward}`TauCeti.glBlockSucc_star`: the block inclusion commutes with the conjugate transpose.
+* {forward}`TauCeti.glBlockSucc_injective`: the block inclusion is injective.
+* {forward}`TauCeti.glBlockSucc_diagGL`: it matches the chains of diagonal tori, appending a $`1`.
+* {forward}`TauCeti.det_glBlockSucc`: it preserves determinants.
 -/
 
 public section
@@ -50,9 +57,10 @@ section Semiring
 
 variable [Semiring k]
 
-/-- **The block inclusion** `GL (Fin n) k →* GL (Fin (n + 1)) k`: an invertible matrix is placed in
-the upper-left block and the last basis vector is fixed.  This is the step of the chain
-`GL 1 ⊂ GL 2 ⊂ ⋯` along which representations of the general linear groups are restricted. -/
+/-- *The block inclusion* {lean}`GL (Fin n) k →* GL (Fin (n + 1)) k`: an invertible matrix is placed
+in the upper-left block and the last basis vector is fixed. This is the step of the chain
+$`\operatorname{GL} 1 \subset \operatorname{GL} 2 \subset \cdots` along which representations of the
+general linear groups are restricted. -/
 def glBlockSucc : GL (Fin n) k →* GL (Fin (n + 1)) k :=
   Units.map (blockSuccMonoidHom k n)
 
@@ -67,9 +75,10 @@ theorem glBlockSucc_star [StarRing k] (g : GL (Fin n) k) :
     glBlockSucc k n (star g) = star (glBlockSucc k n g) :=
   Units.ext <| by simp [Units.coe_star, star_eq_conjTranspose]
 
-/-- The block inclusion is injective, so it really embeds `GL (Fin n) k` in `GL (Fin (n + 1)) k`
-and the chain `GL 1 ⊂ GL 2 ⊂ ⋯` is a chain of subgroups.  Use it to identify two invertible
-matrices from the equality of their extensions. -/
+/-- The block inclusion is injective, so it really embeds {lean}`GL (Fin n) k` in
+{lean}`GL (Fin (n + 1)) k` and the chain
+$`\operatorname{GL} 1 \subset \operatorname{GL} 2 \subset \cdots` is a chain of subgroups. Use it to
+identify two invertible matrices from the equality of their extensions. -/
 theorem glBlockSucc_injective : Function.Injective (glBlockSucc k n) := by
   intro g h hgh
   refine Units.ext (blockSucc_injective ?_)
@@ -77,7 +86,7 @@ theorem glBlockSucc_injective : Function.Injective (glBlockSucc k n) := by
   exact congrArg (fun u : GL (Fin (n + 1)) k => (u : Matrix (Fin (n + 1)) (Fin (n + 1)) k)) hgh
 
 /-- The block inclusion matches the chains of diagonal tori: it sends the diagonal matrix with
-entries `t` to the one whose entries are `t` followed by `1`. -/
+entries {lean}`t` to the one whose entries are {lean}`t` followed by $`1`. -/
 @[simp]
 theorem glBlockSucc_diagGL (t : Fin n → kˣ) :
     glBlockSucc k n (GeneralLinearGroup.diagonal t) = GeneralLinearGroup.diagonal

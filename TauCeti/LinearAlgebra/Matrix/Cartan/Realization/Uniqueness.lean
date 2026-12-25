@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of minimal realizations
@@ -14,22 +17,25 @@ Any two minimal realizations of the same matrix are isomorphic: there is a linea
 the ambient spaces carrying each simple coroot to the corresponding simple coroot and each simple
 root to the corresponding simple root. This is the uniqueness half of Kac's Proposition 1.1.
 
-The isomorphism is obtained from a more general embedding statement. A *compatible* linear map
-from one realization to another is one carrying coroots to coroots and pulling roots back to roots.
-Such maps exist between any two realizations of the same matrix
-(`CartanRealization.exists_linearMap_coroot_root`), and every compatible map out of a minimal
-realization is injective (`CartanRealization.IsMinimal.injective_of_coroot_root`). Thus a minimal
-realization embeds into every realization of the same matrix, and between two
-minimal realizations a compatible map is an isomorphism
-(`CartanRealization.IsMinimal.exists_map_eq`). Conversely every transport of a minimal realization
-is minimal, so the minimal realizations of a matrix form a single isomorphism class
-(`CartanRealization.IsMinimal.isMinimal_iff_exists_map_eq`).
+The isomorphism is obtained from a more general embedding statement. A _compatible_ linear map from
+one realization to another is one carrying coroots to coroots and pulling roots back to roots. Such
+maps exist between any two realizations of the same matrix
+({forward (full := TauCeti.CartanRealization.exists_linearMap_coroot_root)}`CartanRealization.exists_linearMap_coroot_root`),
+and every compatible map out of a minimal realization is injective
+({forward (full := TauCeti.CartanRealization.IsMinimal.injective_of_coroot_root)}`CartanRealization.IsMinimal.injective_of_coroot_root`).
+Thus a minimal realization embeds into every realization of the same matrix, and between two minimal
+realizations a compatible map is an isomorphism
+({forward (full := TauCeti.CartanRealization.IsMinimal.exists_map_eq)}`CartanRealization.IsMinimal.exists_map_eq`).
+Conversely every transport of a minimal realization is minimal, so the minimal realizations of a
+matrix form a single isomorphism class
+({forward (full := TauCeti.CartanRealization.IsMinimal.isMinimal_iff_exists_map_eq)}`CartanRealization.IsMinimal.isMinimal_iff_exists_map_eq`).
 
 The isomorphism is not unique when the matrix is singular: adding to the identity any linear map
 that kills the coroot span and takes values in the Cartan center gives another one. In affine type
-`A₁⁽¹⁾`, for instance, the degree element `d` may be sent to `d + c`, with `c = h₀ + h₁` central.
+$`A_1^{(1)}`, for instance, the degree element $`d` may be sent to $`d + c`, with $`c = h_0 + h_1`
+central.
 
-The mathematical source is V. G. Kac, *Infinite-dimensional Lie algebras*, third edition,
+The mathematical source is V. G. Kac, _Infinite-dimensional Lie algebras_, third edition,
 §1.1 and Proposition 1.1.
 -/
 

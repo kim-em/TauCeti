@@ -7,38 +7,42 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.WellFoundedSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of unitriangular Gram factors
 
-Let `ι` be a finite partially ordered set. Call a square matrix `U` indexed by `ι`
-*unitriangular* when its diagonal entries are `1` and `U i j = 0` unless `j ≤ i`. Such a factor
-is determined by its Gram matrix `Uᵀ * U`: if `U` and `V` are unitriangular and
-`Uᵀ * U = Vᵀ * V`, then `U = V` (`Matrix.transpose_mul_self_inj`). This is the uniqueness
-half of the `LDLᵀ` decomposition with trivial diagonal, for a partial rather than a linear order.
-The coefficients only need cancellative commutative addition and a multiplication with identity `1`
-and absorbing zero; neither associativity nor distributivity of multiplication is required.
+Let $`\iota` be a finite partially ordered set. Call a square matrix $`U` indexed by $`\iota`
+_unitriangular_ when its diagonal entries are $`1` and $`U_{ij} = 0` unless $`j \le i`. Such a
+factor is determined by its Gram matrix $`U^T \cdot U`: if $`U` and $`V` are unitriangular and
+$`U^T \cdot U = V^T \cdot V`, then $`U = V` ({forward}`Matrix.transpose_mul_self_inj`). This is the
+uniqueness half of the $`LDL^T` decomposition with trivial diagonal, for a partial rather than a
+linear order. The coefficients only need cancellative commutative addition and a multiplication with
+identity $`1` and absorbing zero; neither associativity nor distributivity of multiplication is
+required.
 
-The entries are recovered row by row, from the top of the order down. In the `(j, i)` entry
-`∑ₗ U l j * U l i` of the Gram matrix, the term `l = i` is `U i j`, and every other nonzero term has
-`i < l`, so it involves only rows above `i`.
+The entries are recovered row by row, from the top of the order down. In the $`(j, i)` entry
+$`\sum_l U_{lj} \cdot U_{li}` of the Gram matrix, the term $`l = i` is $`U_{ij}`, and every other
+nonzero term has $`i < l`, so it involves only rows above $`i`.
 
 A typical use compares two transition matrices that are unitriangular for the dominance order on
 partitions and have the same Gram matrix, as in the proof of Young's rule.
 
 ## Main results
 
-* `Matrix.transpose_mul_self_inj`: unitriangular matrices have the same Gram matrix if and only
-  if they are equal.
+* {forward}`Matrix.transpose_mul_self_inj`: unitriangular matrices have the same Gram matrix if and
+  only if they are equal.
 -/
 
 public section
 
 namespace Matrix
 
-/-- **A unitriangular matrix is determined by its Gram matrix**: if `U` and `V` have diagonal
-entries `1` and vanish at `(i, j)` unless `j ≤ i` for a partial order on the finite index type,
-then `Uᵀ * U = Vᵀ * V` if and only if `U = V`. -/
+/-- *A unitriangular matrix is determined by its Gram matrix*: if {lean}`U` and {lean}`V` have
+diagonal entries $`1` and vanish at $`(i, j)` unless $`j \le i` for a partial order on the finite
+index type, then $`U^T \cdot U = V^T \cdot V` if and only if $`U = V`. -/
 theorem transpose_mul_self_inj {ι R : Type*} [Fintype ι] [PartialOrder ι]
     [AddCancelCommMonoid R] [MulZeroOneClass R]
     {U V : Matrix ι ι R} (hU : ∀ i j, U i j ≠ 0 → j ≤ i) (hV : ∀ i j, V i j ≠ 0 → j ≤ i)

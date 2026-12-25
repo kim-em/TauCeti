@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A column-zero matrix ideal
 
-`Matrix.colZero` is the left `Ideal` of matrices vanishing in a fixed column.
-`Matrix.not_isTwoSided_colZero` shows that over a nontrivial semiring this ideal is
+{forward}`Matrix.colZero` is the left {name}`Ideal` of matrices vanishing in a fixed column.
+{forward}`Matrix.not_isTwoSided_colZero` shows that over a nontrivial semiring this ideal is
 not two-sided if there is another column.
 -/
 
@@ -22,11 +25,11 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R]
 
-/-- The left ideal of matrices whose column `j` vanishes. -/
+/-- The left ideal of matrices whose column {lean}`j` vanishes. -/
 def colZero (j : n) : Ideal (Matrix n n R) :=
   Ideal.torsionOf _ _ (Matrix.single j j (1 : R))
 
-/-- Membership in `colZero j` means that column `j` vanishes. -/
+/-- Membership in {lean}`colZero (R := R) j` means that column {lean}`j` vanishes. -/
 @[simp] theorem mem_colZero_iff {j : n} {A : Matrix n n R} : A ∈ colZero j ↔ ∀ i, A i j = 0 := by
   rw [colZero, Ideal.mem_torsionOf_iff, smul_eq_mul]
   constructor
@@ -40,7 +43,8 @@ def colZero (j : n) : Ideal (Matrix n n R) :=
       simp only [Matrix.mul_single_apply_same, mul_one, h, Matrix.zero_apply]
     · simpa only [Matrix.zero_apply] using Matrix.mul_single_apply_of_ne 1 j j i k hk A
 
-/-- The underlying set of `colZero j` consists of matrices with zero column `j`. -/
+/-- The underlying set of {lean}`colZero (R := R) j` consists of matrices with zero column
+{lean}`j`. -/
 @[simp] theorem coe_colZero (j : n) :
     (colZero (R := R) j : Set (Matrix n n R)) = {A | ∀ i, A i j = 0} := by
   ext A
@@ -53,8 +57,8 @@ theorem single_mem_colZero_of_ne {j k : n} (h : j ≠ k) (i : n) (a : R) :
   intro x
   exact Matrix.single_apply_of_col_ne i x (Ne.symm h) a
 
-/-- With distinct columns `j` and `k`, the unit in entry `(i, k)` belongs to `colZero j`,
-but its right product with the unit in entry `(k, j)` does not. -/
+/-- With distinct columns {lean}`j` and {lean}`k`, the unit in entry $`(i, k)` belongs to
+{lean}`colZero (R := R) j`, but its right product with the unit in entry $`(k, j)` does not. -/
 theorem single_mem_colZero_and_mul_notMem [Nontrivial R] {j k : n} (h : j ≠ k) (i : n) :
     Matrix.single i k (1 : R) ∈ colZero j ∧
       Matrix.single i k (1 : R) * Matrix.single k j 1 ∉ colZero j := by
@@ -63,7 +67,7 @@ theorem single_mem_colZero_and_mul_notMem [Nontrivial R] {j k : n} (h : j ≠ k)
   intro hz
   exact one_ne_zero (by simpa only [Matrix.single_apply_same] using hz i)
 
-/-- If there is a second index, the ideal of matrices vanishing in column `j` is
+/-- If there is a second index, the ideal of matrices vanishing in column {lean}`j` is
 not two-sided. -/
 theorem not_isTwoSided_colZero [Nontrivial R] {j k : n} (h : j ≠ k) :
     ¬ (colZero (R := R) j).IsTwoSided := by

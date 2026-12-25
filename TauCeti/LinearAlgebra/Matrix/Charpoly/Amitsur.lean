@@ -18,54 +18,63 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.RingTheory.Polynomial.Truncated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amitsur's theorem on characteristic polynomials over the base ring
 
-Let `B` be a commutative ring, `A` a commutative `B`-algebra, `Λ` a `B`-algebra, and
-`ρ : Λ →ₐ[B] Matrix n n A` a `B`-algebra homomorphism into square matrices over `A`. This file
-proves Amitsur's criterion for the characteristic polynomials of matrices in the image of `ρ` to
-have all coefficients in the image of `B` in `A`, together with a Cayley–Hamilton consequence
-lifting `det (ρ w) • 1` into `ρ(Λ)`:
+Let $`B` be a commutative ring, $`A` a commutative $`B`-algebra, $`\Lambda` a $`B`-algebra, and
+$`\rho : \Lambda \to \operatorname{Matrix}(n, n, A)` a $`B`-algebra homomorphism into square
+matrices over $`A`. This file proves Amitsur's criterion for the characteristic polynomials of
+matrices in the image of $`\rho` to have all coefficients in the image of $`B` in $`A`, together
+with a Cayley–Hamilton consequence lifting $`\det(\rho(w)) \cdot 1` into $`\rho(\Lambda)`:
 
-* `AlgHom.exists_mul_eq_smul_one_of_charpoly_coeff_mem_range`: if the characteristic polynomial of
-  `ρ w` has all coefficients in `(algebraMap B A).range`, then `det (ρ w)` lifts to `F : B` and
-  there is an element `v : Λ` such that `ρ v * ρ w = ρ w * ρ v = F • 1`.
-* `AlgHom.charpoly_coeff_mem_range_of_span` (**Amitsur's theorem**): if `Λ` is spanned over `B`
-  by a set `S` on which every `ρ s` has characteristic polynomial with coefficients in
-  `(algebraMap B A).range`, then the same holds for every `w : Λ`.
-* `AlgHom.charpoly_comp_map_coeff_mem_range` (**Amitsur's formula for block matrices**): if every
-  `ρ w` has characteristic polynomial with coefficients in `(algebraMap B A).range`, then so has
-  the block matrix `Matrix.comp N N n n A (P.map ρ)`, with blocks `ρ (P i j)`, of every square
-  matrix `P` over `Λ`.
-* `TauCeti.charpoly_coeff_lift_mem` (**Amitsur's theorem for a monoid algebra**): if the
-  characteristic polynomial of every `U g` has coefficients in an `O`-subalgebra `S` of `A`, for a
-  monoid hom `U : G →* Matrix n n A`, then so has that of the image of every element of `O[G]`.
+* {forward}`AlgHom.exists_mul_eq_smul_one_of_charpoly_coeff_mem_range`: if the characteristic
+  polynomial of $`\rho w` has all coefficients in the range of {name}`algebraMap` from $`B` to $`A`,
+  then $`\det(\rho(w))` lifts to $`F : B` and there is an element $`v : \Lambda` such that
+  $`\rho(v) \cdot \rho(w) = \rho(w) \cdot \rho(v) = F \cdot 1`.
+* {forward}`AlgHom.charpoly_coeff_mem_range_of_span` (*Amitsur's theorem*): if $`\Lambda` is spanned
+  over $`B` by a set $`S` on which every $`\rho s` has characteristic polynomial with coefficients
+  in the range of {name}`algebraMap` from $`B` to $`A`, then the same holds for every
+  $`w : \Lambda`.
+* {forward}`AlgHom.charpoly_comp_map_coeff_mem_range` (*Amitsur's formula for block matrices*): if
+  every $`\rho w` has characteristic polynomial with coefficients in the range of {name}`algebraMap`
+  from $`B` to $`A`, then so has the block matrix obtained by {name}`Matrix.comp` from the entrywise
+  image ({name}`Matrix.map`) of $`P` under $`\rho`, with blocks $`\rho(P(i, j))`, of every square
+  matrix $`P` over $`\Lambda`.
+* {forward}`TauCeti.charpoly_coeff_lift_mem` (*Amitsur's theorem for a monoid algebra*): if the
+  characteristic polynomial of every $`U(g)` has coefficients in an $`O`-subalgebra $`S` of $`A`,
+  for a monoid hom $`U` from $`G` to $`n \times n` matrices over $`A`, then so has that of the image
+  of every element of $`O[G]`.
 
-The proof of Amitsur's theorem works modulo `X ^ e` in `AdjoinRoot (X ^ e : A[X])` over the image
-`R` of `B[X]` in `AdjoinRoot (X ^ e : A[X])` and shows by descending induction on `j ≤ e` that
-adding `t ^ j • γ` to `β` preserves membership of `det (1 - t • f β)` in `R`.
+The proof of Amitsur's theorem works modulo $`X^e` in $`A[X]/(X^e)` over the image
+$`R` of $`B[X]` in $`A[X]/(X^e)` and shows by descending induction on $`j \le e` that
+adding $`t^j \cdot \gamma` to $`\beta` preserves membership of $`\det(1 - t \cdot f(\beta))` in
+$`R`.
 
-The block form applies Amitsur's theorem to the algebra `Matrix N N Λ`, which is spanned by the
-matrices `Matrix.single i j w` with a single nonzero entry. The block matrix of such a matrix is a
-product `c * r` of a column of blocks `c` and a row of blocks `r` with `r * c = ρ w` if `i = j` and
-`r * c = 0` otherwise, and `Matrix.charpoly_mul_comm'` relates the characteristic polynomials of
-`c * r` and `r * c` up to powers of `X`.
+The block form applies Amitsur's theorem to the algebra {forward_lean}`Matrix N N Λ`, which is
+spanned by the matrices {name}`Matrix.single` $`i`, $`j`, $`w` with a single nonzero entry. The
+block matrix of such a matrix is a product $`c \cdot r` of a column of blocks $`c` and a row of
+blocks $`r` with $`r \cdot c = \rho(w)` if $`i = j` and $`r \cdot c = 0` otherwise, and
+{name}`Matrix.charpoly_mul_comm'` relates the characteristic polynomials of $`c \cdot r` and
+$`r \cdot c` up to powers of $`X`.
 
 ## References
 
-* S. A. Amitsur, *On the characteristic polynomial of a sum of matrices*, Linear and Multilinear
-  Algebra **8** (1980), no. 3, 177–182.
+* S. A. Amitsur, _On the characteristic polynomial of a sum of matrices_, Linear and Multilinear
+  Algebra *8* (1980), no. 3, 177–182.
 * G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*, LMS Lecture Note Series **414** (2014), (1.5).
+  pseudorepresentations over arbitrary rings*, LMS Lecture Note Series *414* (2014), (1.5).
 
 ## Provenance
 
-The reduction of the block form to matrices with a single nonzero entry (`Matrix.single i j w`),
-factored as a column of blocks times a row of blocks, follows
-`New.amitsur_charpoly_comp_coeff_mem_range` (file
-`src/New/Congruences/FirstOrder/RibetMethod.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The reduction of the block form to matrices with a single nonzero entry ({name}`Matrix.single` $`i`,
+$`j`, $`w`), factored as a column of blocks times a row of blocks, follows the source's lemma on
+Amitsur's formula for block matrices (file
+[src/New/Congruences/FirstOrder/RibetMethod.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Congruences/FirstOrder/RibetMethod.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -78,9 +87,9 @@ namespace AlgHom
 variable {B A n Λ : Type*} [CommRing B] [CommRing A] [Fintype n] [DecidableEq n] [Algebra B A]
   [Semiring Λ] [Algebra B Λ]
 
-/-- If the characteristic polynomial of `ρ w` has all coefficients in the image of `B` in `A`, then
-`det (ρ w)` lifts to an element `F : B` and there exists `v : Λ` such that
-`ρ v * ρ w = ρ w * ρ v = F • 1`. -/
+/-- If the characteristic polynomial of {lean}`ρ w` has all coefficients in the image of {lean}`B`
+in {lean}`A`, then {lean}`det (ρ w)` lifts to an element $`F : B` and there exists $`v : \Lambda`
+such that $`\rho(v) \cdot \rho(w) = \rho(w) \cdot \rho(v) = F \cdot 1`. -/
 theorem exists_mul_eq_smul_one_of_charpoly_coeff_mem_range (ρ : Λ →ₐ[B] Matrix n n A) {w : Λ}
     (hw : ∀ k : ℕ, (ρ w).charpoly.coeff k ∈ (algebraMap B A).range) :
     ∃ (v : Λ) (F : B), (ρ w).det = algebraMap B A F ∧ ρ v * ρ w = F • 1 ∧ ρ w * ρ v = F • 1 := by
@@ -95,23 +104,23 @@ theorem exists_mul_eq_smul_one_of_charpoly_coeff_mem_range (ρ : Λ →ₐ[B] Ma
   · rw [hv, adjugate_mul, hdet, IsScalarTower.algebraMap_smul]
   · rw [hv, mul_adjugate, hdet, IsScalarTower.algebraMap_smul]
 
-/-- The image of `B[X]` in `AdjoinRoot (X ^ e : A[X])`. -/
+/-- The image of $`B[X]` in {lean}`AdjoinRoot (X ^ e : A[X])`. -/
 private noncomputable abbrev amitsurSubalg (B A : Type*) [CommRing B] [CommRing A] [Algebra B A]
     (e : ℕ) : Subalgebra B (AdjoinRoot (X ^ e : A[X])) :=
   (aeval (root (X ^ e : A[X]))).range
 
-/-- The image of `X : B[X]` in `amitsurSubalg B A e`. -/
+/-- The image of $`X : B[X]` in {lean}`amitsurSubalg B A e`. -/
 private noncomputable abbrev amitsurRoot (B A : Type*) [CommRing B] [CommRing A] [Algebra B A]
     (e : ℕ) : amitsurSubalg B A e :=
   ⟨aeval (root (X ^ e : A[X])) (X : B[X]), X, rfl⟩
 
-/-- Base change of `ρ : Λ →ₐ[B] Matrix n n A` to `amitsurSubalg B A e ⊗[B] Λ`. -/
+/-- Base change of {lean}`ρ : Λ →ₐ[B] Matrix n n A` to {lean}`amitsurSubalg B A e ⊗[B] Λ`. -/
 private noncomputable abbrev amitsurLift (ρ : Λ →ₐ[B] Matrix n n A) (e : ℕ) :
     amitsurSubalg B A e ⊗[B] Λ →ₐ[amitsurSubalg B A e] Matrix n n (AdjoinRoot (X ^ e : A[X])) :=
   ((ofAlgHom B (X ^ e : A[X])).mapMatrix.comp ρ).liftEquiv B (amitsurSubalg B A e) _ _
 
-/-- On pure tensors `1 ⊗ₜ s`, `det (1 - c • amitsurLift ρ e (1 ⊗ₜ s))` is the reversed
-characteristic polynomial of `ρ s` evaluated at `c`. -/
+/-- On pure tensors $`1 \otimes s`, {lean}`det (1 - c • amitsurLift ρ e (1 ⊗ₜ s))` is the reversed
+characteristic polynomial of {lean}`ρ s` evaluated at {lean}`c`. -/
 private lemma det_one_sub_smul_amitsurLift_tmul (ρ : Λ →ₐ[B] Matrix n n A) (e : ℕ) (s : Λ)
     (c : amitsurSubalg B A e) :
     det (1 - c • amitsurLift ρ e (1 ⊗ₜ s)) =
@@ -119,8 +128,9 @@ private lemma det_one_sub_smul_amitsurLift_tmul (ρ : Λ →ₐ[B] Matrix n n A)
   rw [reverse_charpoly, aeval_charpolyRev_eq_det_one_sub_smul]
   simp [(amitsurSubalg B A e).smul_def, amitsurLift]
 
-/-- Inductive step for Amitsur's theorem: working modulo `X ^ e` over `amitsurSubalg B A e`, adding
-`t ^ j • γ` to `β` preserves membership of `det (1 - t • f β)` in `amitsurSubalg B A e`. -/
+/-- Inductive step for Amitsur's theorem: working modulo $`X^e` over {lean}`amitsurSubalg B A e`,
+adding $`t^j \cdot \gamma` to {lean}`β` preserves membership of $`\det(1 - t \cdot f(\beta))` in
+{lean}`amitsurSubalg B A e`. -/
 private theorem amitsur_det_one_sub_smul_mem (ρ : Λ →ₐ[B] Matrix n n A) {S : Set Λ}
     (hS : Submodule.span B S = ⊤)
     (hρ : ∀ s ∈ S, ∀ k : ℕ, (ρ s).charpoly.coeff k ∈ (algebraMap B A).range) (e j : ℕ)
@@ -165,10 +175,11 @@ private theorem amitsur_det_one_sub_smul_mem (ρ : Λ →ₐ[B] Matrix n n A) {S
       have hres := ih δ β' hmem
       rwa [hcancel] at hres
 
-/-- **Amitsur's theorem**: let `ρ : Λ →ₐ[B] Matrix n n A` be a `B`-algebra homomorphism into square
-matrices over a commutative `B`-algebra `A`. If `Λ` is spanned over `B` by a set `S` such that the
-characteristic polynomial of `ρ s` has all coefficients in `(algebraMap B A).range` for every
-`s ∈ S`, then the same holds for every `w : Λ`. -/
+/-- *Amitsur's theorem*: let {lean}`ρ : Λ →ₐ[B] Matrix n n A` be a {lean}`B`-algebra homomorphism
+into square matrices over a commutative {lean}`B`-algebra {lean}`A`. If {lean}`Λ` is spanned over
+{lean}`B` by a set {lean}`S` such that the characteristic polynomial of $`\rho s` has all
+coefficients in {lean}`(algebraMap B A).range` for every $`s \in S`, then the same holds for every
+$`w : \Lambda`. -/
 theorem charpoly_coeff_mem_range_of_span (ρ : Λ →ₐ[B] Matrix n n A) {S : Set Λ}
     (hS : Submodule.span B S = ⊤)
     (hρ : ∀ s ∈ S, ∀ k : ℕ, (ρ s).charpoly.coeff k ∈ (algebraMap B A).range)
@@ -184,11 +195,11 @@ theorem charpoly_coeff_mem_range_of_span (ρ : Λ →ₐ[B] Matrix n n A) {S : S
   refine ⟨q.coeff (e - 1), ?_⟩
   simpa [e, coeff_map, coeff_reverse] using hagree (e - 1) (Nat.lt_succ_self _)
 
-/-- **Amitsur's formula for block matrices**: let `ρ : Λ →ₐ[B] Matrix n n A` be a `B`-algebra
-homomorphism such that the characteristic polynomial of every `ρ w` has all coefficients in the
-image of `B` in `A`. Then for every square matrix `P` over `Λ`, the block matrix
-`Matrix.comp N N n n A (P.map ρ)`, whose block at `(i, j)` is `ρ (P i j)`, has characteristic
-polynomial with all coefficients in the image of `B`. -/
+/-- *Amitsur's formula for block matrices*: let {lean}`ρ : Λ →ₐ[B] Matrix n n A` be a
+{lean}`B`-algebra homomorphism such that the characteristic polynomial of every $`\rho w` has all
+coefficients in the image of {lean}`B` in {lean}`A`. Then for every square matrix {lean}`P` over
+{lean}`Λ`, the block matrix {lean}`Matrix.comp N N n n A (P.map ρ)`, whose block at $`(i, j)` is
+$`\rho(P(i, j))`, has characteristic polynomial with all coefficients in the image of {lean}`B`. -/
 theorem charpoly_comp_map_coeff_mem_range {N : Type*} [Fintype N] [DecidableEq N]
     (ρ : Λ →ₐ[B] Matrix n n A)
     (hρ : ∀ (w : Λ) (k : ℕ), (ρ w).charpoly.coeff k ∈ (algebraMap B A).range)
@@ -233,9 +244,9 @@ namespace TauCeti
 variable {O A G σ : Type*} [CommRing O] [CommRing A] [Algebra O A] [Monoid G] [Fintype σ]
   [DecidableEq σ]
 
-/-- **Amitsur's theorem for the image of a monoid algebra.** If the characteristic polynomial of
-every `U g` has its coefficients in the subalgebra `S`, then so has the characteristic polynomial
-of the image of every element of the monoid algebra `O[G]`. -/
+/-- *Amitsur's theorem for the image of a monoid algebra.* If the characteristic polynomial of every
+$`U(g)` has its coefficients in the subalgebra {lean}`S`, then so has the characteristic polynomial
+of the image of every element of the monoid algebra $`O[G]`. -/
 theorem charpoly_coeff_lift_mem {S : Subalgebra O A} {U : G →* Matrix σ σ A}
     (hU : ∀ g n, (U g).charpoly.coeff n ∈ S) (w : MonoidAlgebra O G) (n : ℕ) :
     (MonoidAlgebra.lift O (Matrix σ σ A) G U w).charpoly.coeff n ∈ S := by

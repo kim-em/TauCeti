@@ -9,45 +9,53 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import TauCeti.Data.Fin.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of reindexed matrices and minors
 
-A matrix `A` with rows `m` and columns `n` has no determinant of its own, but a bijection
-`e : n ≃ m` makes it square: `A.submatrix id e.symm` has rows and columns `m`. This is how the
-determinant of a bipartite adjacency matrix, such as a Kasteleyn matrix with rows the white and
-columns the black faces of a region, is taken. Changing the bijection permutes the columns, so the
-determinant only changes sign, and the inverse, read back as a matrix with rows `n` and columns
-`m`, does not change at all.
+A matrix $`A` with rows $`m` and columns $`n` has no determinant of its own, but a bijection
+$`e : n \simeq m` makes it square: {forward_lean}`(A : Matrix m n R).submatrix id (e : n ≃ m).symm`
+has rows and columns $`m`. This is how the determinant of a bipartite adjacency matrix, such as a
+Kasteleyn matrix with rows the white and columns the black faces of a region, is taken. Changing the
+bijection permutes the columns, so the determinant only changes sign, and the inverse, read back as
+a matrix with rows $`n` and columns $`m`, does not change at all.
 
-Reindexing a square matrix `M` along one equivalence `e` on both sides is an algebra isomorphism,
-so it keeps the determinants of `1 - M`, `1 - M ^ k` and `1 + M`.
+Reindexing a square matrix $`M` along one equivalence $`e` on both sides is an algebra isomorphism,
+so it keeps the determinants of $`1 - M`, $`1 - M^k` and $`1 + M`.
 
-Permuting the selected rows or columns of a minor likewise changes its determinant only by
-a sign. For a codimension-one minor on `Fin (m + 1)`, this relates arbitrary embeddings to
-the `Fin.succAbove` maps that omit one index each.
+Permuting the selected rows or columns of a minor likewise changes its determinant only by a sign.
+For a codimension-one minor on {forward_lean}`Fin (m + 1)`, this relates arbitrary embeddings to the
+{name}`Fin.succAbove` maps that omit one index each.
 
-Two `2 N × N` matrices `U` and `V` give the square matrix with interleaved columns
-`U₀, V₀, U₁, V₁, …`, squared along `TauCeti.finSumFinInterleaveEquiv N`; its determinant is a signed
-sum over the permutations of the rows.
+Two $`2 N \times N` matrices $`U` and $`V` give the square matrix with interleaved columns
+$`U_0, V_0, U_1, V_1, \ldots`, squared along {forward_lean}`TauCeti.finSumFinInterleaveEquiv N`; its
+determinant is a signed sum over the permutations of the rows.
 
 ## Main statements
 
-* `Matrix.det_submatrix_id_symm_eq_sum`: the Leibniz expansion of the determinant as a signed sum
-  over the bijections of the row index onto the column index.
-* `Matrix.det_submatrix_id_symm_eq_sign_mul_det`: the determinants for two bijections `e`, `e'`
-  differ by the sign of the permutation `e ∘ e'⁻¹` of `m`.
-* `Matrix.inv_submatrix_id_symm_submatrix`: the matrix `(A.submatrix id e.symm)⁻¹.submatrix e id`,
-  with rows `n` and columns `m`, does not depend on `e`.
-* `Matrix.det_one_sub_reindex`, `Matrix.det_one_sub_reindex_pow`, `Matrix.det_one_add_reindex`:
-  reindexing keeps `det (1 - M)`, `det (1 - M ^ k)` and `det (1 + M)`.
-* `Matrix.exists_det_submatrix_eq_units_smul_of_injective`: choosing the columns along any injective
-  map avoiding a column `j`, instead of along an equivalence `ι ≃ {j' // j' ≠ j}`, changes the
-  determinant only by a sign. This holds for any matrix.
-* `Matrix.exists_det_submatrix_succAbove_eq_units_smul`: reindexing both rows and columns of an
-  `m × m` minor inside an `(m + 1) × (m + 1)` matrix along `Fin.succAbove` changes the determinant
-  only by a sign.
-* `Matrix.det_fromCols_submatrix_finSumFinInterleaveEquiv`: the determinant of interleaved columns.
+* {forward}`Matrix.det_submatrix_id_symm_eq_sum`: the Leibniz expansion of the determinant as a
+  signed sum over the bijections of the row index onto the column index.
+* {forward}`Matrix.det_submatrix_id_symm_eq_sign_mul_det`: the determinants for two bijections $`e`,
+  $`e'` differ by the sign of the permutation $`e \circ e'^{-1}` of $`m`.
+* {forward}`Matrix.inv_submatrix_id_symm_submatrix`: the matrix with entries
+  $`(i, j) \mapsto B^{-1}_{e(i), j}`, where $`B_{i, k} = A_{i, e^{-1}(k)}` is the square
+  {name}`Matrix.submatrix` of $`A` along $`e^{-1}`, with rows $`n` and columns $`m`, does not
+  depend on $`e`.
+* {forward}`Matrix.det_one_sub_reindex`, {forward}`Matrix.det_one_sub_reindex_pow`,
+  {forward}`Matrix.det_one_add_reindex`: reindexing keeps $`\det (1 - M)`, $`\det (1 - M^k)` and
+  $`\det (1 + M)`.
+* {forward}`Matrix.exists_det_submatrix_eq_units_smul_of_injective`: choosing the columns along any
+  injective map avoiding a column $`j`, instead of along an equivalence
+  {forward_lean}`ι ≃ {j' // j' ≠ j}`, changes the determinant only by a sign. This holds for any
+  matrix.
+* {forward}`Matrix.exists_det_submatrix_succAbove_eq_units_smul`: reindexing both rows and columns
+  of an $`m \times m` minor inside an $`(m + 1) \times (m + 1)` matrix along {name}`Fin.succAbove`
+  changes the determinant only by a sign.
+* {forward}`Matrix.det_fromCols_submatrix_finSumFinInterleaveEquiv`: the determinant of interleaved
+  columns.
 -/
 
 public section
@@ -56,10 +64,10 @@ namespace Matrix
 
 variable {m n R : Type*} [Fintype m] [DecidableEq m] [CommRing R]
 
-/-- **The Leibniz expansion along bijections.** The determinant of a matrix squared along a
-bijection `e` of its column index onto its row index is the sum, over the bijections `ρ` of the
-row index onto the column index, of `∏ᵢ A i (ρ i)` times the sign of the permutation `e ∘ ρ` of the
-rows. -/
+/-- *The Leibniz expansion along bijections.* The determinant of a matrix squared along a bijection
+{lean}`e` of its column index onto its row index is the sum, over the bijections $`\rho` of the row
+index onto the column index, of $`\prod_i A(i, \rho(i))` times the sign of the permutation
+$`e \circ \rho` of the rows. -/
 theorem det_submatrix_id_symm_eq_sum [Fintype n] [DecidableEq n] (A : Matrix m n R) (e : n ≃ m) :
     (A.submatrix id e.symm).det =
       ∑ ρ : m ≃ n, (Equiv.Perm.sign (ρ.trans e) : R) * ∏ i, A i (ρ i) := by
@@ -67,8 +75,8 @@ theorem det_submatrix_id_symm_eq_sum [Fintype n] [DecidableEq n] (A : Matrix m n
   refine Fintype.sum_equiv (Equiv.equivCongr (Equiv.refl m) e.symm) _ _ fun τ => ?_
   simp [Equiv.trans_assoc]
 
-/-- The determinants of a matrix squared along two bijections `e`, `e'` of its column index onto
-its row index differ by the sign of the permutation `e ∘ e'⁻¹` of the rows. -/
+/-- The determinants of a matrix squared along two bijections {lean}`e`, {lean}`e'` of its column
+index onto its row index differ by the sign of the permutation $`e \circ e'^{-1}` of the rows. -/
 theorem det_submatrix_id_symm_eq_sign_mul_det (A : Matrix m n R) (e e' : n ≃ m) :
     (A.submatrix id e'.symm).det =
       Equiv.Perm.sign (e'.symm.trans e) * (A.submatrix id e.symm).det := by
@@ -77,8 +85,9 @@ theorem det_submatrix_id_symm_eq_sign_mul_det (A : Matrix m n R) (e e' : n ≃ m
   ext i j
   simp
 
-/-- The inverse of a matrix squared along a bijection `e` of its column index `n` onto its row
-index `m`, read as a matrix with rows `n` and columns `m`, does not depend on `e`. -/
+/-- The inverse of a matrix squared along a bijection {lean}`e` of its column index {lean}`n` onto
+its row index {lean}`m`, read as a matrix with rows {lean}`n` and columns {lean}`m`, does not depend
+on {lean}`e`. -/
 theorem inv_submatrix_id_symm_submatrix (A : Matrix m n R) (e e' : n ≃ m) :
     (A.submatrix id e'.symm)⁻¹.submatrix e' id = (A.submatrix id e.symm)⁻¹.submatrix e id := by
   have h : (A.submatrix id e'.symm)⁻¹ =
@@ -91,23 +100,24 @@ theorem inv_submatrix_id_symm_submatrix (A : Matrix m n R) (e e' : n ≃ m) :
   ext j i
   simp
 
-/-- Reindexing a square matrix `M` along one equivalence keeps `det (1 - M)`. -/
+/-- Reindexing a square matrix {lean}`M` along one equivalence keeps {lean}`det (1 - M)`. -/
 theorem det_one_sub_reindex [Fintype n] [DecidableEq n] (e : m ≃ n) (M : Matrix m m R) :
     (1 - reindex e e M).det = (1 - M).det := by
   rw [← det_reindexAlgEquiv R R e, map_sub, map_one, coe_reindexAlgEquiv]
 
-/-- Reindexing a square matrix `M` along one equivalence keeps `det (1 - M ^ k)`. -/
+/-- Reindexing a square matrix {lean}`M` along one equivalence keeps {lean}`det (1 - M ^ k)`. -/
 theorem det_one_sub_reindex_pow [Fintype n] [DecidableEq n] (e : m ≃ n) (M : Matrix m m R)
     (k : ℕ) : (1 - reindex e e M ^ k).det = (1 - M ^ k).det := by
   rw [← det_reindexAlgEquiv R R e, map_sub, map_one, map_pow, coe_reindexAlgEquiv]
 
-/-- Reindexing a square matrix `M` along one equivalence keeps `det (1 + M)`. -/
+/-- Reindexing a square matrix {lean}`M` along one equivalence keeps {lean}`det (1 + M)`. -/
 theorem det_one_add_reindex [Fintype n] [DecidableEq n] (e : m ≃ n) (M : Matrix m m R) :
     (1 + reindex e e M).det = (1 + M).det := by
   rw [← det_reindexAlgEquiv R R e, map_add, map_one, coe_reindexAlgEquiv]
 
-/-- Choosing the columns of `M` along an injective map `g : ι → κ` that avoids `j` gives the same
-determinant, up to sign, as choosing them along an equivalence `ι ≃ {j' // j' ≠ j}`. -/
+/-- Choosing the columns of {lean}`M` along an injective map $`g : \iota \to \kappa` that avoids
+{lean}`j` gives the same determinant, up to sign, as choosing them along an equivalence
+{lean}`ι ≃ {j' // j' ≠ j}`. -/
 theorem exists_det_submatrix_eq_units_smul_of_injective {ι κ : Type*} [Fintype ι]
     [DecidableEq ι] (M : Matrix ι κ R) {j : κ}
     (e : ι ≃ {j' // j' ≠ j}) {g : ι → κ} (hg : Function.Injective g) (hgj : ∀ k, g k ≠ j) :
@@ -121,8 +131,9 @@ theorem exists_det_submatrix_eq_units_smul_of_injective {ι κ : Type*} [Fintype
   ext k
   simp [σ]
 
-/-- Reindexing both rows and columns of an `m × m` minor inside an `(m + 1) × (m + 1)` matrix
-along `Fin.succAbove` for omitted row and column indices changes the determinant only by a sign. -/
+/-- Reindexing both rows and columns of an $`m \times m` minor inside an $`(m + 1) \times (m + 1)`
+matrix along {name}`Fin.succAbove` for omitted row and column indices changes the determinant only
+by a sign. -/
 theorem exists_det_submatrix_succAbove_eq_units_smul {m : ℕ}
     (M : Matrix (Fin (m + 1)) (Fin (m + 1)) R) (r c : Fin m ↪ Fin (m + 1)) :
     ∃ (i j : Fin (m + 1)) (s : ℤˣ),
@@ -155,9 +166,10 @@ theorem exists_det_submatrix_succAbove_eq_units_smul {m : ℕ}
       rw [det_transpose, hs₂, ← det_transpose, hfin]
     _ = _ := by rw [smul_smul, mul_comm]
 
-/-- **The determinant of interleaved columns.** For `2 N × N` matrices `U` and `V`, the determinant
-of the `2 N × 2 N` matrix with columns `U₀, V₀, U₁, V₁, …, U_{N-1}, V_{N-1}` is the signed sum over
-permutations of the products `∏ j, U (σ (2 j)) j * V (σ (2 j + 1)) j`. -/
+/-- *The determinant of interleaved columns.* For $`2 N \times N` matrices {lean}`U` and {lean}`V`,
+the determinant of the $`2 N \times 2 N` matrix with columns
+$`U_0, V_0, U_1, V_1, \ldots, U_{N-1}, V_{N-1}` is the signed sum over permutations of the products
+$`\prod_j U(\sigma(2 j), j) \cdot V(\sigma(2 j + 1), j)`. -/
 theorem det_fromCols_submatrix_finSumFinInterleaveEquiv {N : ℕ}
     (U V : Matrix (Fin (2 * N)) (Fin N) R) :
     ((fromCols U V).submatrix id (TauCeti.finSumFinInterleaveEquiv N).symm).det =

@@ -7,28 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Control.Observability
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hankel singular values from factored Lyapunov solutions
 
-Let `P = U * Uᵀ` and `Q = L * Lᵀ` solve the controllability and observability Lyapunov
-equations. The factors `U` and `L` may have different numbers of columns. In a real singular
-value decomposition `Uᵀ * L = Z * diagonal η * Yᵀ` with one diagonal entry per state, the
-Hankel singular values `η i` are the nonnegative square roots of the eigenvalues of `P * Q`,
-counted with multiplicity. The characteristic polynomial is computed by
-`Matrix.charpoly_mul_transpose_self_mul_mul_transpose_self` in
-`TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal`.
+Let $`P = U \cdot U^T` and $`Q = L \cdot L^T` solve the controllability and observability Lyapunov
+equations. The factors $`U` and $`L` may have different numbers of columns. In a real singular value
+decomposition $`U^T \cdot L = Z \cdot \operatorname{diagonal}(\eta) \cdot Y^T` with one diagonal
+entry per state, the Hankel singular values $`\eta i` are the nonnegative square roots of the
+eigenvalues of $`P \cdot Q`, counted with multiplicity. The characteristic polynomial is computed by
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal")}`Matrix.charpoly_mul_transpose_self_mul_mul_transpose_self`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal`.
 
-For a controllable and observable system, both Lyapunov solutions have nonzero determinant.
-Since `P * Q = (U * Z) * diagonal η * (Yᵀ * Lᵀ)`, none of the diagonal entries can vanish.
-This holds even when `Z` and `Y` do not have orthonormal columns, in which case the entries
-need not be singular values.
+For a controllable and observable system, both Lyapunov solutions have nonzero determinant. Since
+$`P \cdot Q = (U \cdot Z) \cdot \operatorname{diagonal}(\eta) \cdot (Y^T \cdot L^T)`, none of the
+diagonal entries can vanish. This holds even when $`Z` and $`Y` do not have orthonormal columns, in
+which case the entries need not be singular values.
 
 ## Main results
 
-* `Matrix.IsControllable.diagonal_entry_ne_zero_of_lyapunov`: every diagonal entry is nonzero,
-  with no sign condition on the diagonal.
-* `Matrix.IsControllable.diagonal_entry_pos_of_lyapunov`: each nonnegative
+* {forward}`Matrix.IsControllable.diagonal_entry_ne_zero_of_lyapunov`: every diagonal entry is
+  nonzero, with no sign condition on the diagonal.
+* {forward}`Matrix.IsControllable.diagonal_entry_pos_of_lyapunov`: each nonnegative
   diagonal entry is positive over a linearly ordered commutative ring.
 
 ## References
@@ -46,9 +49,9 @@ variable {n m p : Type*} [Fintype n] [DecidableEq n]
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Fintype m]
   {A : Matrix n n K} {B : Matrix n m K}
 
-/-- For a controllable and observable system, a factorization `Uᵀ * L = Z * diagonal η * Yᵀ`
+/-- For a controllable and observable system, a factorization {lean}`Uᵀ * L = Z * diagonal η * Yᵀ`
 of the cross product of the Lyapunov factors has no zero diagonal entry when there is one
-entry per state. Neither orthogonality nor a sign condition on `η` is required. -/
+entry per state. Neither orthogonality nor a sign condition on {lean}`η` is required. -/
 theorem IsControllable.diagonal_entry_ne_zero_of_lyapunov [Fintype p] {C : Matrix p n K}
     (hc : IsControllable A B) (ho : IsObservable A C) {u v : Type*} [Fintype u] [Fintype v]
     {U : Matrix n u K} {L : Matrix n v K} {Z : Matrix u n K} {Y : Matrix v n K} {η : n → K}
@@ -65,9 +68,9 @@ theorem IsControllable.diagonal_entry_ne_zero_of_lyapunov [Fintype p] {C : Matri
   have hp := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hd).2).1
   exact Finset.prod_ne_zero_iff.mp hp i (Finset.mem_univ i)
 
-/-- For a controllable and observable system with factored Lyapunov solutions `U * Uᵀ` and
-`L * Lᵀ`, each nonnegative entry of `η` in `Uᵀ * L = Z * diagonal η * Yᵀ` is strictly positive
-when `η` is indexed by the states. The factors may be rectangular. -/
+/-- For a controllable and observable system with factored Lyapunov solutions $`U \cdot U^T` and
+$`L \cdot L^T`, each nonnegative entry of {lean}`η` in {lean}`Uᵀ * L = Z * diagonal η * Yᵀ` is
+strictly positive when {lean}`η` is indexed by the states. The factors may be rectangular. -/
 theorem IsControllable.diagonal_entry_pos_of_lyapunov [Fintype p] {C : Matrix p n K}
     (hc : IsControllable A B) (ho : IsObservable A C) {u v : Type*} [Fintype u] [Fintype v]
     {U : Matrix n u K} {L : Matrix n v K} {Z : Matrix u n K} {Y : Matrix v n K} {η : n → K}

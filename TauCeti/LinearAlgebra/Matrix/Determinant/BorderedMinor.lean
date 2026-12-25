@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.Determinant.ComplementaryMinor
 
+set_option doc.verso true
+
 /-!
 # Jacobi's complementary-minor identity with an added block
 
@@ -17,9 +19,11 @@ with the pairings against additional columns. If the Gram matrix of those column
 by an invertible block, the complementary minor acquires an explicit correction term.
 The bordered determinant itself need not be invertible.
 
-This is the matrix calculation for the added block in `New.Filling.jacobi_perp_discriminant`
-in `Lib/General/NumberTheory/LatticeCovolumes.lean` of lsernau/grh-lean (commit `72fead1`).
-It uses Jacobi's complementary-minor identity and block inversion by the Schur complement.
+This is the matrix calculation for the added block in the source's Jacobi perpendicular-discriminant
+lemma in
+[Lib/General/NumberTheory/LatticeCovolumes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/General/NumberTheory/LatticeCovolumes.lean)
+of lsernau/grh-lean (commit 72fead1). It uses Jacobi's complementary-minor identity and block
+inversion by the Schur complement.
 -/
 
 public section
@@ -29,10 +33,10 @@ namespace Matrix
 variable {m n k R : Type*} [CommRing R] [Fintype m] [Fintype n] [Fintype k]
   [DecidableEq m] [DecidableEq n] [DecidableEq k]
 
-/-- In the block matrix with rows `[A, A * X]` and `[Y * A, D + Y * A * X]`, retain
-all of the border indices and the first part of the indices of `A`. The determinant of this
-minor is `det A * det D` times the complementary minor of `A⁻¹ + X * D⁻¹ * Y`.
-Only `A` and `D` need to be invertible. -/
+/-- In the block matrix with rows $`[A, A \cdot X]` and $`[Y \cdot A, D + Y \cdot A \cdot X]`,
+retain all of the border indices and the first part of the indices of {lean}`A`. The determinant of
+this minor is {lean}`det A * det D` times the complementary minor of
+$`A^{-1} + X \cdot D^{-1} \cdot Y`. Only {lean}`A` and {lean}`D` need to be invertible. -/
 theorem det_bordered_complementary_minor (A : Matrix (m ⊕ n) (m ⊕ n) R)
     (D : Matrix k k R) (X : Matrix (m ⊕ n) k R) (Y : Matrix k (m ⊕ n) R)
     (hA : IsUnit A.det) (hD : IsUnit D.det) :

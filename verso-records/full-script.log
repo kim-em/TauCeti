@@ -1193,3 +1193,23 @@
 2026-12-25 04:19:41 batch 42816/52086 in 97s, avail 59 GB, load 324
 2026-12-25 04:21:07 batch 42864/52086 in 86s, avail 60 GB, load 325
 2026-12-25 04:22:44 batch 42912/52086 in 97s, avail 60 GB, load 308
+2026-12-25 04:24:30 batch 42960/52086 in 106s, avail 58 GB, load 314
+2026-12-25 04:26:10 batch 43008/52086 in 99s, avail 61 GB, load 292
+2026-12-25 04:28:17 batch 43056/52086 in 127s, avail 65 GB, load 285
+2026-12-25 04:29:51 batch 43104/52086 in 94s, avail 61 GB, load 287
+2026-12-25 04:31:39 batch 43152/52086 in 108s, avail 61 GB, load 320
+2026-12-25 04:32:52 batch 43200/52086 in 73s, avail 58 GB, load 326
+2026-12-25 04:34:50 batch 43248/52086 in 118s, avail 57 GB, load 304
+2026-12-25 04:36:11 batch 43296/52086 in 81s, avail 58 GB, load 329
+2026-12-25 04:37:34 batch 43344/52086 in 83s, avail 58 GB, load 324
+2026-12-25 04:39:55 batch 43392/52086 in 141s, avail 51 GB, load 333
+2026-12-25 04:42:13 batch 43440/52086 in 138s, avail 59 GB, load 320
+2026-12-25 04:43:56 batch 43488/52086 in 103s, avail 57 GB, load 271
+2026-12-25 04:43:56 pressure (avail 57 GB, load 271): P=6
+2026-12-25 04:43:56 room: P=12
+2026-12-25 04:46:06 batch 43536/52086 in 130s, avail 48 GB, load 296
+2026-12-25 04:46:06 pressure (avail 49 GB, load 296): P=6
+2026-12-25 04:46:06 room: P=12
+2026-12-25 04:47:43 batch 43584/52086 in 97s, avail 41 GB, load 309
+2026-12-25 04:47:43 pressure (avail 41 GB, load 309): P=6
+2026-12-25 04:50:40 batch 43632/52086 in 177s, avail 36 GB, load 356

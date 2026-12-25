@@ -9,59 +9,75 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.PositiveMono
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationRing
 import Mathlib.Data.Fin.Tuple.Sort
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponent map and the weight characters of the positive parahoric monoid
 
-Let `O` be a discrete valuation ring with fraction field `L`, `π` a uniformizer of `O` and `ϖ` its
-image in `Lˣ`. Let `b : I → β` rank the indices of square matrices into blocks, and let `K` be an
-ideal of `O` in its Jacobson radical (that is, in its maximal ideal), so that `𝒬 = P_b(⊤, K)` is
-the parahoric of matrices over `O` that are block upper triangular modulo `K`. Every element `g` of
-the positive parahoric monoid `TauCeti.positiveParahoricMonoid b K ϖ` lies in a double coset
-`𝒬 ν_a(ϖ) 𝒬` with `a` antitone (`TauCeti.mem_positiveParahoricMonoid_iff`).
+Let $`O` be a discrete valuation ring with fraction field $`L`, $`\pi` a uniformizer of $`O` and
+$`\varpi` its image in $`L^x`. Let $`b : I \to \beta` rank the indices of square matrices into
+blocks, and let $`K` be an ideal of $`O` in its Jacobson radical (that is, in its maximal ideal), so
+that $`\mathcal{Q} = P_b(\top, K)` is the parahoric of matrices over $`O` that are block upper
+triangular modulo $`K`. Every element $`g` of the positive parahoric monoid
+$`\operatorname{positiveParahoricMonoid}(b, K, \varpi)` lies in a double coset
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` with $`a` antitone
+({name}`TauCeti.mem_positiveParahoricMonoid_iff`).
 
-The exponents `a ∘ b : I → ℤ`, the power of `ϖ` in each row of `ν_a(ϖ)`, are determined by `g`.
-Indeed `g` already determines its double coset under the larger group `GL_I(O)`, and listing the
-indices block by block turns the antitone `a ∘ b` into a monotone vector, which the Cartan
-decomposition of `GL_I(L)` determines
-(`TauCeti.eq_of_monotone_of_mem_doubleCoset_diagGL_zpow`). Together with the monoid property
-`ν_a(ϖ) 𝒬 ν_{a'}(ϖ) ⊆ 𝒬 ν_{a + a'}(ϖ) 𝒬`, this makes `g ↦ a ∘ b` a monoid homomorphism, the
-**exponent map** `TauCeti.positiveParahoricExponent`, with values in `Multiplicative (I → ℤ)`. Its
-fibres are exactly the double cosets `𝒬 ν_a(ϖ) 𝒬`; in particular its kernel is `𝒬`.
+The exponents $`a \circ b : I \to \mathbb{Z}`, the power of $`\varpi` in each row of
+$`\nu_a(\varpi)`, are determined by $`g`. Indeed $`g` already determines its double coset under the
+larger group $`\operatorname{GL}_I(O)`, and listing the indices block by block turns the antitone
+$`a \circ b` into a monotone vector, which the Cartan decomposition of $`\operatorname{GL}_I(L)`
+determines ({name}`TauCeti.eq_of_monotone_of_mem_doubleCoset_diagGL_zpow`). Together with the monoid
+property
+$`\nu_a(\varpi) \mathcal{Q} \nu_{a'}(\varpi) \subseteq \mathcal{Q} \nu_{a + a'}(\varpi) \mathcal{Q}`,
+this makes $`g \mapsto a \circ b` a monoid homomorphism, the *exponent map*
+{forward}`TauCeti.positiveParahoricExponent`, with values in
+$`\operatorname{Multiplicative}(I \to \mathbb{Z})`. Its fibres are exactly the double cosets
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}`; in particular its kernel is $`\mathcal{Q}`.
 
-Pairing the exponents with weights gives characters of the monoid. For units `u τ` of a
-commutative group `G` and integer weight rows `μ τ : I → ℤ`, indexed by a finite type `T`,
-`TauCeti.positiveParahoricCharacter u μ` sends `g` to `∏_τ u_τ ^ ⟨e(g), μ_τ⟩`. It is trivial on
-`𝒬` and sends `ν_a(ϖ)` to `∏_τ u_τ ^ ⟨a ∘ b, μ_τ⟩`. For the embeddings `τ` of the local field into
-a coefficient field `E`, `u τ = τ(ϖ)` in `Eˣ`, and `μ τ = w₀ λ_τ`, the transform of a dual Weyl
-weight `λ_τ` by the longest Weyl element `w₀` (the row `i ↦ λ_τ (w₀⁻¹ i)`), this is the
-lowest-weight scaling character of Caraiani–Newton, by which the action of the monoid on an
-integral coefficient lattice is rescaled.
+Pairing the exponents with weights gives characters of the monoid. For units $`u \tau` of a
+commutative group $`G` and integer weight rows $`\mu \tau : I \to \mathbb{Z}`, indexed by a finite
+type $`T`, {forward}`TauCeti.positiveParahoricCharacter` applied to $`u` and $`μ` sends $`g` to
+$`\prod_\tau u_\tau^{\langle e(g), \mu_\tau \rangle}`. It is trivial on $`\mathcal{Q}` and sends
+$`\nu_a(\varpi)` to $`\prod_\tau u_\tau^{\langle a \circ b, \mu_\tau \rangle}`. For the embeddings
+$`\tau` of the local field into a coefficient field $`E`, $`u \tau = \tau(\varpi)` in $`E^x`, and
+$`\mu \tau = w_0 \lambda_\tau`, the transform of a dual Weyl weight $`\lambda_\tau` by the longest
+Weyl element $`w_0` (the row $`i \mapsto \lambda_\tau(w_0^{-1} i)`), this is the lowest-weight
+scaling character of Caraiani–Newton, by which the action of the monoid on an integral coefficient
+lattice is rescaled.
 
 ## Main definitions
 
-* `TauCeti.positiveParahoricExponent`: the exponent map from the positive parahoric monoid to
-  `Multiplicative (I → ℤ)`.
-* `TauCeti.positiveParahoricCharacter u μ`: the character `g ↦ ∏_τ u_τ ^ ⟨e(g), μ_τ⟩`.
+* {forward}`TauCeti.positiveParahoricExponent`: the exponent map from the positive parahoric monoid
+  to $`\operatorname{Multiplicative}(I \to \mathbb{Z})`.
+* $`\operatorname{positiveParahoricCharacter}(u, \mu)`: the character
+  $`g \mapsto \prod_\tau u_\tau^{\langle e(g), \mu_\tau \rangle}`.
 
 ## Main results
 
-* `TauCeti.comp_eq_of_mem_doubleCoset_blockCocharacter`: if `g ∈ GL_I(L)` lies in the `GL_I(O)`
-  double cosets of `ν_a(ϖ)` and `ν_{a'}(ϖ)` with `a`, `a'` antitone, then `a ∘ b = a' ∘ b`.
-* `TauCeti.positiveParahoricExponent_eq_ofAdd`: the exponent of `q₁ ν_a(ϖ) q₂` is `a ∘ b`.
-* `TauCeti.positiveParahoricExponent_eq_ofAdd_iff`: the fibre of `a ∘ b` is `𝒬 ν_a(ϖ) 𝒬`.
-* `TauCeti.positiveParahoricExponent_eq_of_mem_doubleCoset`: the exponent map is constant on the
-  double cosets of `𝒬`.
-* `TauCeti.positiveParahoricExponent_eq_one_iff`: the kernel of the exponent map is `𝒬`.
-* `TauCeti.positiveParahoricCharacter_eq`, `TauCeti.positiveParahoricCharacter_map`: the values
-  of the weight character on `𝒬 ν_a(ϖ) 𝒬` and on `𝒬`.
+* {forward}`TauCeti.comp_eq_of_mem_doubleCoset_blockCocharacter`: if $`g \in \operatorname{GL}_I(L)`
+  lies in the $`\operatorname{GL}_I(O)` double cosets of $`\nu_a(\varpi)` and $`\nu_{a'}(\varpi)`
+  with $`a`, $`a'` antitone, then $`a \circ b = a' \circ b`.
+* {forward}`TauCeti.positiveParahoricExponent_eq_ofAdd`: the exponent of $`q_1 \nu_a(\varpi) q_2` is
+  $`a \circ b`.
+* {forward}`TauCeti.positiveParahoricExponent_eq_ofAdd_iff`: the fibre of $`a \circ b` is
+  $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}`.
+* {forward}`TauCeti.positiveParahoricExponent_eq_of_mem_doubleCoset`: the exponent map is constant
+  on the double cosets of $`\mathcal{Q}`.
+* {forward}`TauCeti.positiveParahoricExponent_eq_one_iff`: the kernel of the exponent map is
+  $`\mathcal{Q}`.
+* {forward}`TauCeti.positiveParahoricCharacter_eq`,
+  {forward}`TauCeti.positiveParahoricCharacter_map`: the values of the weight character on
+  $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` and on $`\mathcal{Q}`.
 
 ## References
 
-* A. Caraiani and J. Newton, *On the modularity of elliptic curves over imaginary quadratic
-  fields*, §2.1.13 (the monoids `Δ^Q`, with a tilde, and the lowest-weight characters `α`) and
+* A. Caraiani and J. Newton, *On the modularity of elliptic curves over imaginary quadratic fields*,
+  §2.1.13 (the monoids $`\Delta^Q`, with a tilde, and the lowest-weight characters $`\alpha`) and
   Lemma 2.1.15 (the monoid property).
-* I. G. Macdonald, *Spherical Functions on a Group of p-adic Type*, Ramanujan Institute (1971),
+* I. G. Macdonald, _Spherical Functions on a Group of p-adic Type_, Ramanujan Institute (1971),
   Chapter II, §2.6, for the Cartan decomposition.
 -/
 
@@ -77,9 +93,11 @@ variable {O L I β : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O
 
 /-! ### Uniqueness of the exponents -/
 
-/-- **Uniqueness of the exponents of a block-central double coset.** If `g ∈ GL_I(L)` lies in the
-`GL_I(O)` double cosets of `ν_a(ϖ)` and of `ν_{a'}(ϖ)`, with `a` and `a'` antitone and `ϖ` the image
-of a uniformizer, then `a` and `a'` agree on every block: `a ∘ b = a' ∘ b`. -/
+/-- *Uniqueness of the exponents of a block-central double coset.* If
+$`g \in \operatorname{GL}_I(L)` lies in the $`\operatorname{GL}_I(O)` double cosets of
+$`\nu_a(\varpi)` and of $`\nu_{a'}(\varpi)`, with {lean}`a` and {lean}`a'` antitone and {lean}`ϖ`
+the image of a uniformizer, then {lean}`a` and {lean}`a'` agree on every block:
+$`a \circ b = a' \circ b`. -/
 theorem comp_eq_of_mem_doubleCoset_blockCocharacter (hπ : Irreducible π)
     (hϖ : algebraMap O L π = ϖ) {a a' : β → ℤ} (ha : Antitone a) (ha' : Antitone a')
     {g : GL I L}
@@ -110,8 +128,8 @@ theorem comp_eq_of_mem_doubleCoset_blockCocharacter (hπ : Irreducible π)
   funext i
   simpa using congrFun h (σ.symm i)
 
-/-- Two presentations `q₁ ν_a(ϖ) q₂ = q₁' ν_{a'}(ϖ) q₂'` with integral `qᵢ`, `qᵢ'` and antitone `a`,
-`a'` have the same exponents. -/
+/-- Two presentations $`q_1 \nu_a(\varpi) q_2 = q_1' \nu_{a'}(\varpi) q_2'` with integral $`q_i`,
+$`q_i'` and antitone {lean}`a`, {lean}`a'` have the same exponents. -/
 private theorem comp_eq_of_map_mul_blockCocharacter_mul_map_eq (hπ : Irreducible π)
     (hϖ : algebraMap O L π = ϖ) {a a' : β → ℤ} (ha : Antitone a) (ha' : Antitone a')
     {q₁ q₂ q₁' q₂' : GL I O}
@@ -129,8 +147,9 @@ private theorem comp_eq_of_map_mul_blockCocharacter_mul_map_eq (hπ : Irreducibl
 variable {K : Ideal O}
 
 omit [IsDomain O] [IsDiscreteValuationRing O] [IsFractionRing O L] in
-/-- An element of the positive parahoric monoid lies in a double coset `𝒬 ν_a(ϖ) 𝒬` with `a`
-antitone; the exponent `a` comes first, so that it can be chosen. -/
+/-- An element of the positive parahoric monoid lies in a double coset
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` with $`a` antitone; the exponent $`a` comes first, so that
+it can be chosen. -/
 private theorem exists_antitone_map_mul_blockCocharacter_mul_map_eq (hK : K ≤ Ring.jacobson O)
     (hϖ : algebraMap O L π = ϖ) (g : positiveParahoricMonoid b K ϖ) :
     ∃ a : β → ℤ, Antitone a ∧ ∃ q₁ ∈ blockCongruenceSubgroup b ⊤ K,
@@ -140,7 +159,8 @@ private theorem exists_antitone_map_mul_blockCocharacter_mul_map_eq (hK : K ≤ 
   obtain ⟨q₁, hq₁, q₂, hq₂, a, ha, h⟩ := (mem_positiveParahoricMonoid_iff hK hϖ).mp g.property
   exact ⟨a, ha, q₁, hq₁, q₂, hq₂, h⟩
 
-/-- The chosen exponent of `g` is the exponent of any presentation `g = q₁ ν_a(ϖ) q₂`. -/
+/-- The chosen exponent of {lean}`g` is the exponent of any presentation
+$`g = q_1 \nu_a(\varpi) q_2`. -/
 private theorem choose_comp_eq (hK : K ≤ Ring.jacobson O) (hπ : Irreducible π)
     (hϖ : algebraMap O L π = ϖ) {g : positiveParahoricMonoid b K ϖ} {q₁ q₂ : GL I O}
     {a : β → ℤ} (ha : Antitone a)
@@ -152,10 +172,11 @@ private theorem choose_comp_eq (hK : K ≤ Ring.jacobson O) (hπ : Irreducible �
   exact comp_eq_of_map_mul_blockCocharacter_mul_map_eq hπ hϖ hc ha (hc'.trans hg.symm)
 
 variable (b K) in
-/-- The **exponent map** of the positive parahoric monoid, for `K` in the Jacobson radical and `ϖ`
-the image of a uniformizer `π`: it sends an element of the double coset `𝒬 ν_a(ϖ) 𝒬`, with `a`
-antitone, to the exponents `a ∘ b : I → ℤ` of the rows of `ν_a(ϖ)`, which do not depend on the
-choice of `a` (`TauCeti.positiveParahoricExponent_eq_ofAdd`). -/
+/-- The *exponent map* of the positive parahoric monoid, for {lean}`K` in the Jacobson radical and
+{lean}`ϖ` the image of a uniformizer {lean}`π`: it sends an element of the double coset
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}`, with $`a` antitone, to the exponents
+$`a \circ b : I \to \mathbb{Z}` of the rows of $`\nu_a(\varpi)`, which do not depend on the choice
+of $`a` ({forward}`TauCeti.positiveParahoricExponent_eq_ofAdd`). -/
 noncomputable def positiveParahoricExponent (hK : K ≤ Ring.jacobson O) (hπ : Irreducible π)
     (hϖ : algebraMap O L π = ϖ) : positiveParahoricMonoid b K ϖ →* Multiplicative (I → ℤ) where
   toFun g := .ofAdd ((exists_antitone_map_mul_blockCocharacter_mul_map_eq hK hϖ g).choose ∘ b)
@@ -181,7 +202,8 @@ noncomputable def positiveParahoricExponent (hK : K ≤ Ring.jacobson O) (hπ : 
 
 variable (hK : K ≤ Ring.jacobson O) (hπ : Irreducible π) (hϖ : algebraMap O L π = ϖ)
 
-/-- The exponent of `q₁ ν_a(ϖ) q₂`, for integral `q₁`, `q₂` and antitone `a`, is `a ∘ b`. -/
+/-- The exponent of $`q_1 \nu_a(\varpi) q_2`, for integral {lean}`q₁`, {lean}`q₂` and antitone
+{lean}`a`, is $`a \circ b`. -/
 theorem positiveParahoricExponent_eq_ofAdd {g : positiveParahoricMonoid b K ϖ} {q₁ q₂ : GL I O}
     {a : β → ℤ} (ha : Antitone a)
     (hg : GeneralLinearGroup.map (algebraMap O L) q₁ * blockCocharacter b ϖ a *
@@ -189,7 +211,7 @@ theorem positiveParahoricExponent_eq_ofAdd {g : positiveParahoricMonoid b K ϖ} 
     positiveParahoricExponent b K hK hπ hϖ g = .ofAdd (a ∘ b) :=
   congrArg Multiplicative.ofAdd (choose_comp_eq hK hπ hϖ ha hg)
 
-/-- The exponent of `ν_a(ϖ)`, for antitone `a`, is `a ∘ b`. -/
+/-- The exponent of $`\nu_a(\varpi)`, for antitone {lean}`a`, is $`a \circ b`. -/
 @[simp]
 theorem positiveParahoricExponent_blockCocharacter {a : β → ℤ} (ha : Antitone a) :
     positiveParahoricExponent b K hK hπ hϖ
@@ -197,7 +219,7 @@ theorem positiveParahoricExponent_blockCocharacter {a : β → ℤ} (ha : Antito
       .ofAdd (a ∘ b) :=
   positiveParahoricExponent_eq_ofAdd hK hπ hϖ (q₁ := 1) (q₂ := 1) ha (by simp)
 
-/-- The elements of the parahoric `𝒬` have exponent zero. -/
+/-- The elements of the parahoric $`\mathcal{Q}` have exponent zero. -/
 @[simp]
 theorem positiveParahoricExponent_map {q : GL I O} (hq : q ∈ blockCongruenceSubgroup b ⊤ K) :
     positiveParahoricExponent b K hK hπ hϖ
@@ -205,8 +227,9 @@ theorem positiveParahoricExponent_map {q : GL I O} (hq : q ∈ blockCongruenceSu
   positiveParahoricExponent_eq_ofAdd hK hπ hϖ (q₁ := q) (q₂ := 1) (a := 0) antitone_const
     (by simp)
 
-/-- **The fibres of the exponent map are the double cosets.** For antitone `a`, an element of the
-positive parahoric monoid has exponent `a ∘ b` exactly when it lies in `𝒬 ν_a(ϖ) 𝒬`. -/
+/-- *The fibres of the exponent map are the double cosets.* For antitone {lean}`a`, an element of
+the positive parahoric monoid has exponent $`a \circ b` exactly when it lies in
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}`. -/
 theorem positiveParahoricExponent_eq_ofAdd_iff {g : positiveParahoricMonoid b K ϖ} {a : β → ℤ}
     (ha : Antitone a) :
     positiveParahoricExponent b K hK hπ hϖ g = .ofAdd (a ∘ b) ↔
@@ -221,8 +244,8 @@ theorem positiveParahoricExponent_eq_ofAdd_iff {g : positiveParahoricMonoid b K 
       positiveParahoricExponent_eq_ofAdd hK hπ hϖ ha' hg]
   exact ⟨q₁, hq₁, q₂, hq₂, by rwa [← blockCocharacter_congr ϖ hcomp]⟩
 
-/-- **The exponent map is constant on the double cosets of `𝒬`.** If `g'` lies in `𝒬 g 𝒬`, then
-`g` and `g'` have the same exponent. -/
+/-- *The exponent map is constant on the double cosets of $`\mathcal{Q}`.* If {lean}`g'` lies in
+$`\mathcal{Q} g \mathcal{Q}`, then {lean}`g` and {lean}`g'` have the same exponent. -/
 theorem positiveParahoricExponent_eq_of_mem_doubleCoset {g g' : positiveParahoricMonoid b K ϖ}
     (h : (g' : GL I L) ∈ doubleCoset (g : GL I L)
       ((blockCongruenceSubgroup b ⊤ K).map (GeneralLinearGroup.map (algebraMap O L)))
@@ -234,7 +257,7 @@ theorem positiveParahoricExponent_eq_of_mem_doubleCoset {g g' : positiveParahori
     positiveParahoricExponent_eq_ofAdd hK hπ hϖ (q₁ := p₁ * q₁) (q₂ := q₂ * p₂) ha
       (by rw [h', ← hg]; simp only [map_mul, mul_assoc])]
 
-/-- **The kernel of the exponent map is the parahoric `𝒬`.** -/
+/-- *The kernel of the exponent map is the parahoric $`\mathcal{Q}`.* -/
 theorem positiveParahoricExponent_eq_one_iff {g : positiveParahoricMonoid b K ϖ} :
     positiveParahoricExponent b K hK hπ hϖ g = 1 ↔
       ∃ q ∈ blockCongruenceSubgroup b ⊤ K, GeneralLinearGroup.map (algebraMap O L) q = g := by
@@ -249,11 +272,12 @@ theorem positiveParahoricExponent_eq_one_iff {g : positiveParahoricMonoid b K ϖ
 variable {G T : Type*} [CommGroup G] [Fintype T]
 
 variable (b K) in
-/-- The **weight character** of the positive parahoric monoid attached to units `u τ` of a
-commutative group and integer weight rows `μ τ : I → ℤ`: it sends `g` to `∏_τ u_τ ^ ⟨e(g), μ_τ⟩`,
-where `e` is the exponent map `TauCeti.positiveParahoricExponent`. For the embeddings `τ` of the
-local field into a coefficient field `E`, `u τ = τ(ϖ)` and `μ τ` the transform of a dominant
-weight by the longest Weyl element, this is the lowest-weight scaling character. -/
+/-- The *weight character* of the positive parahoric monoid attached to units $`u \tau` of a
+commutative group and integer weight rows $`\mu \tau : I \to \mathbb{Z}`: it sends $`g` to
+$`\prod_\tau u_\tau^{\langle e(g), \mu_\tau \rangle}`, where $`e` is the exponent map
+{name}`TauCeti.positiveParahoricExponent`. For the embeddings $`\tau` of the local field into a
+coefficient field $`E`, $`u \tau = \tau(\varpi)` and $`\mu \tau` the transform of a dominant weight
+by the longest Weyl element, this is the lowest-weight scaling character. -/
 noncomputable def positiveParahoricCharacter (u : T → G) (μ : T → I → ℤ) :
     positiveParahoricMonoid b K ϖ →* G where
   toFun g := ∏ τ, u τ ^ ((positiveParahoricExponent b K hK hπ hϖ g).toAdd ⬝ᵥ μ τ)
@@ -267,8 +291,8 @@ theorem positiveParahoricCharacter_apply (u : T → G) (μ : T → I → ℤ)
       ∏ τ, u τ ^ ((positiveParahoricExponent b K hK hπ hϖ g).toAdd ⬝ᵥ μ τ) :=
   (rfl)
 
-/-- The weight character takes the value `∏_τ u_τ ^ ⟨a ∘ b, μ_τ⟩` on `q₁ ν_a(ϖ) q₂`, for integral
-`q₁`, `q₂` and antitone `a`. -/
+/-- The weight character takes the value $`\prod_\tau u_\tau^{\langle a \circ b, \mu_\tau \rangle}`
+on $`q_1 \nu_a(\varpi) q_2`, for integral {lean}`q₁`, {lean}`q₂` and antitone {lean}`a`. -/
 theorem positiveParahoricCharacter_eq (u : T → G) (μ : T → I → ℤ)
     {g : positiveParahoricMonoid b K ϖ} {q₁ q₂ : GL I O} {a : β → ℤ} (ha : Antitone a)
     (hg : GeneralLinearGroup.map (algebraMap O L) q₁ * blockCocharacter b ϖ a *
@@ -277,7 +301,8 @@ theorem positiveParahoricCharacter_eq (u : T → G) (μ : T → I → ℤ)
   rw [positiveParahoricCharacter_apply, positiveParahoricExponent_eq_ofAdd hK hπ hϖ ha hg,
     toAdd_ofAdd]
 
-/-- The weight character sends `ν_a(ϖ)`, for antitone `a`, to `∏_τ u_τ ^ ⟨a ∘ b, μ_τ⟩`. -/
+/-- The weight character sends $`\nu_a(\varpi)`, for antitone {lean}`a`, to
+$`\prod_\tau u_\tau^{\langle a \circ b, \mu_\tau \rangle}`. -/
 @[simp]
 theorem positiveParahoricCharacter_blockCocharacter (u : T → G) (μ : T → I → ℤ) {a : β → ℤ}
     (ha : Antitone a) :
@@ -287,7 +312,7 @@ theorem positiveParahoricCharacter_blockCocharacter (u : T → G) (μ : T → I 
   rw [positiveParahoricCharacter_apply, positiveParahoricExponent_blockCocharacter hK hπ hϖ ha,
     toAdd_ofAdd]
 
-/-- The weight character is trivial on the parahoric `𝒬`. -/
+/-- The weight character is trivial on the parahoric $`\mathcal{Q}`. -/
 @[simp]
 theorem positiveParahoricCharacter_map (u : T → G) (μ : T → I → ℤ) {q : GL I O}
     (hq : q ∈ blockCongruenceSubgroup b ⊤ K) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 public import TauCeti.RingTheory.Nilpotent.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite exponential and logarithm of triangular matrices
@@ -20,23 +23,26 @@ identity on and below the diagonal blocks, and so has determinant one.
 
 ## Main results
 
-* `Matrix.StrictBlockTriangular.exp_apply_of_le`: if `M` is strictly block triangular for
-  `b`, then `IsNilpotent.exp M i j = (1 : Matrix n n R) i j` whenever `b j ≤ b i`.
-* `Matrix.StrictBlockTriangular.det_exp_eq_one`: the finite exponential of a strictly
+* {forward}`Matrix.StrictBlockTriangular.exp_apply_of_le`: if $`M` is strictly block triangular for
+  $`b`, then $`\exp(M)_{i j} = 1_{i j}` whenever $`b j \le b i`.
+* {forward}`Matrix.StrictBlockTriangular.det_exp_eq_one`: the finite exponential of a strictly
   block-triangular matrix over a commutative ring has determinant one.
-* `Matrix.IsUpperTriangular.isUpperUnitriangular_exp`: the finite exponential of a strictly
+* {forward}`Matrix.IsUpperTriangular.isUpperUnitriangular_exp`: the finite exponential of a strictly
   upper-triangular matrix is upper unitriangular.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): `Matrix.StrictBlockTriangular.exp_apply_of_le`
-  and `Matrix.StrictBlockTriangular.det_exp_eq_one` are adapted from
-  `New.DiscreteSeries.exp_apply_eq_one_apply_of_le` and
-  `New.DiscreteSeries.isBorelMatrix_exp_neg_lowerMask` in
-  `src/New/Appendix/DiscreteSeries/OneMinor.lean`.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC):
+  {forward}`Matrix.StrictBlockTriangular.exp_apply_of_le` and
+  {forward}`Matrix.StrictBlockTriangular.det_exp_eq_one` are adapted from the source's auxiliary
+  lemma on entries of the exponential (exp_apply_eq_one_apply_of_le in its DiscreteSeries namespace)
+  and the source's auxiliary lemma that the exponential of the negated lower mask is a Borel matrix
+  in [src/New/Appendix/DiscreteSeries/OneMinor.lean][OneMinor].
+
+[OneMinor]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/OneMinor.lean
 -/
 
 public section
@@ -49,9 +55,10 @@ section StrictBlockTriangular
 
 variable {R n α : Type*} [Fintype n] [DecidableEq n] [LinearOrder α] {b : n → α}
 
-/-- If `M` is strictly block triangular for a ranking `b : n → α` (not necessarily injective),
-then its finite exponential agrees with the identity matrix wherever `b j ≤ b i`. In particular,
-`IsNilpotent.exp M` is block triangular for `b` with identity diagonal blocks. -/
+/-- If {lean}`M` is strictly block triangular for a ranking $`b : n \to \alpha` (not necessarily
+injective), then its finite exponential agrees with the identity matrix wherever {lean}`b j ≤ b i`.
+In particular, {lean}`IsNilpotent.exp M` is block triangular for {lean}`b` with identity diagonal
+blocks. -/
 theorem StrictBlockTriangular.exp_apply_of_le [Ring R] [Module ℚ R] {M : Matrix n n R}
     (hM : M.StrictBlockTriangular b) {i j : n} (hij : b j ≤ b i) :
     IsNilpotent.exp M i j = (1 : Matrix n n R) i j := by

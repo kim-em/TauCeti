@@ -96,23 +96,23 @@ $`U \cdot y \cdot P \cdot \operatorname{adj}(y) \cdot U'` to $`\det(O(y)) \cdot 
 
 ## Provenance
 
-- {forward}`RingHom.map_det_eq_zero_of_map_mulVec_eq_zero` is adapted from `grh-lean`
+- {forward}`RingHom.map_det_eq_zero_of_map_mulVec_eq_zero` is adapted from grh-lean
   (https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache
   2.0, Copyright 2026 Anthropic, PBC), file
   [src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean][PeriodMatrixFrame], generalized to arbitrary
   non-zero-divisor coordinates.
 - {forward}`Matrix.exists_mul_eq_iff_forall_det_dvd_adjugate_mul` and
-  {forward}`Matrix.exists_mul_eq_iff_forall_vecMul_eq_smul_dvd` are adapted from `grh-lean`
+  {forward}`Matrix.exists_mul_eq_iff_forall_vecMul_eq_smul_dvd` are adapted from grh-lean
   (https://github.com/lsernau/grh-lean at commit
   [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
   PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean][PeriodMatrixFrame]
   (the source's auxiliary lemma).
-- {forward}`AlgHom.mapMatrix_mul_adjugate_mul_eq_smul` is adapted and generalized from `grh-lean`
+- {forward}`AlgHom.mapMatrix_mul_adjugate_mul_eq_smul` is adapted and generalized from grh-lean
   (https://github.com/lsernau/grh-lean at commit
   [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
   PBC), file [src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit]
   (the source's auxiliary lemma on Hodge frames).
-- {forward}`Matrix.det_mul_apply_eq_mul_det_updateCol_of_mulVec_eq_smul` is adapted from `grh-lean`
+- {forward}`Matrix.det_mul_apply_eq_mul_det_updateCol_of_mulVec_eq_smul` is adapted from grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
   [src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean][HodgeTateJumps].
 

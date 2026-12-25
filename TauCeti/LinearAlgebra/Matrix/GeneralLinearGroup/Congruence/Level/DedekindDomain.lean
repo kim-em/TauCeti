@@ -16,54 +16,66 @@ import TauCeti.RingTheory.DedekindDomain.Totient
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 -- Non-public: coprime pairs lift modulo `I` in the proof of the bottom-row lift.
 import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The indices of the congruence levels `K₀(I)` and `K₁(I)` over a Dedekind domain
+# The indices of the congruence levels $`K_0(I)` and $`K_1(I)` over a Dedekind domain
 
-Let `A` be a Dedekind domain and `I` an ideal of `A`. Over a Dedekind domain every unimodular row
-of `(A ⧸ I)²` is the bottom row modulo `I` of an element of `SL₂(A)`
-(`TauCeti.exists_bottomRowMod_eq_of_isDedekindDomain`): coprime residues lift to coprime elements
-of `A` (`IsCoprime.exists_quotientMk_lifts`), and a coprime pair is the bottom row of a matrix of
-determinant one. The coset counts in `Congruence/Level/Index.lean` apply over any commutative ring.
-For finite quotients they use stable range at most one to count the right cosets of `K₁(I)` by
-unimodular rows and those of `K₀(I)` by points of the projective line `ℙ¹(A ⧸ I)`
-(`TauCeti.GL2K1.index_eq_card`, `TauCeti.GL2K0.index_eq_card`).
+Let $`A` be a Dedekind domain and $`I` an ideal of $`A`. Over a Dedekind domain every unimodular row
+of $`(A / I)^2` is the bottom row modulo $`I` of an element of $`\operatorname{SL}_2(A)`
+({forward}`TauCeti.exists_bottomRowMod_eq_of_isDedekindDomain`): coprime residues lift to coprime
+elements of $`A` ({name}`IsCoprime.exists_quotientMk_lifts`), and a coprime pair is the bottom row
+of a matrix of determinant one. The coset counts in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Index` apply over any
+commutative ring. For finite quotients they use stable range at most one to count the right cosets
+of $`K_1(I)` by unimodular rows and those of $`K_0(I)` by points of the projective line
+$`\mathbb{P}^1(A / I)` ({name}`TauCeti.GL2K1.index_eq_card`, {name}`TauCeti.GL2K0.index_eq_card`).
 
 For a nonzero level with finite quotient, the Dedekind totient formulas count the unimodular rows
-and the units of the quotient. Using the relative index of `K₁(I)` in `K₀(I)` and writing
-`N = Ideal.absNorm`, this gives
+and the units of the quotient. Using the relative index of $`K_1(I)` in $`K_0(I)` and writing
+$`N = ` {name}`Ideal.absNorm`, this gives
 
-* `[GL₂(A) : K₁(I)] = N I ^ 2 · ∏_{𝔭 ∣ I} (1 - N 𝔭 ^ (-2))`, Jordan's totient `J₂(I)`, and
-* `[GL₂(A) : K₀(I)] = N I · ∏_{𝔭 ∣ I} (1 + (N 𝔭)⁻¹) = #ℙ¹(A ⧸ I)`,
+* $`[\operatorname{GL}_2(A) : K_1(I)] = N I^2 \cdot \prod_{\mathfrak{p} \mid I} (1 - N \mathfrak{p}^{-2})`,
+  Jordan's totient $`J_2(I)`, and
+* $`[\operatorname{GL}_2(A) : K_0(I)] = N I \cdot \prod_{\mathfrak{p} \mid I} (1 + (N \mathfrak{p})^{-1}) = \#\mathbb{P}^1(A / I)`,
 
-since `[K₀(I) : K₁(I)] = #(A ⧸ I)ˣ = N I · ∏_{𝔭 ∣ I} (1 - (N 𝔭)⁻¹)`. For `A = ℤ` and `I = (N)` these
-are the classical indices `N ∏_{p ∣ N} (1 + 1/p)` of `Γ₀(N)` and `N² ∏_{p ∣ N} (1 - 1/p²)` of
-`Γ₁(N)`; for the ring of integers of an imaginary quadratic field they are the indices of the
-Bianchi congruence subgroups `Γ₀(𝔫)` and `Γ₁(𝔫)` of `GL₂(𝓞_K)`. When `A ⧸ I` is infinite,
-the norm and both natural-number indices are zero.
+since
+$`[K_0(I) : K_1(I)] = \#(A / I)^\times = N I \cdot \prod_{\mathfrak{p} \mid I} (1 - (N \mathfrak{p})^{-1})`.
+For $`A = \mathbb{Z}` and $`I = (N)` these are the classical indices $`N \prod_{p \mid N} (1 + 1/p)`
+of $`\Gamma_0(N)` and $`N^2 \prod_{p \mid N} (1 - 1/p^2)` of $`\Gamma_1(N)`; for the ring of
+integers of an imaginary quadratic field they are the indices of the Bianchi congruence subgroups
+$`\Gamma_0(\mathfrak{n})` and $`\Gamma_1(\mathfrak{n})` of $`\operatorname{GL}_2(\mathcal{O}_K)`.
+When $`A / I` is infinite, the norm and both natural-number indices are zero.
 
-The products are indexed by `S = (factors I).toFinset`, the distinct prime factors of the level.
-The cleared-denominator and semifield formulas apply when `I ≠ 0` or `A ⧸ I` is infinite.
+The products are indexed by $`S = \operatorname{toFinset}(\operatorname{factors}(I))`, the distinct
+prime factors of the level. The cleared-denominator and semifield formulas apply when $`I \ne 0` or
+$`A / I` is infinite.
 
 ## Main results
 
-* `TauCeti.exists_bottomRowMod_eq_of_isDedekindDomain`: over a Dedekind domain every unimodular
-  row of `(A ⧸ I)²` is a bottom row modulo `I`.
-* `TauCeti.GL2K1.index_mul_prod_absNorm_sq`:
-  `[GL₂(A) : K₁(I)] · ∏_{𝔭 ∈ S} N 𝔭 ^ 2 = N I ^ 2 · ∏_{𝔭 ∈ S} (N 𝔭 ^ 2 - 1)` in `ℕ`.
-* `TauCeti.GL2K0.index_mul_prod_absNorm`:
-  `[GL₂(A) : K₀(I)] · ∏_{𝔭 ∈ S} N 𝔭 = N I · ∏_{𝔭 ∈ S} (N 𝔭 + 1)` in `ℕ`.
-* `TauCeti.GL2K0.index_eq_prod_absNorm_pow_mul`, `TauCeti.GL2K1.index_eq_prod_absNorm_pow_mul`:
-  at a nonzero finite-index level, `Pᵉ` exactly dividing the level contributes
-  `N(P)^(e-1) (N(P)+1)` to the index of `K₀` and `N(P)^(2e-2) (N(P)^2-1)` to that of `K₁`.
-* `TauCeti.GL2K0.index_eq_absNorm_mul_prod`: `[GL₂(A) : K₀(I)] = N I · ∏_{𝔭 ∣ I} (1 + (N 𝔭)⁻¹)`
-  in any semifield of characteristic zero, for `I ≠ 0` or infinite `A ⧸ I`.
+* {forward}`TauCeti.exists_bottomRowMod_eq_of_isDedekindDomain`: over a Dedekind domain every
+  unimodular row of $`(A / I)^2` is a bottom row modulo $`I`.
+* {forward}`TauCeti.GL2K1.index_mul_prod_absNorm_sq`:
+  $`[\operatorname{GL}_2(A) : K_1(I)] \cdot \prod_{\mathfrak{p} \in S} N \mathfrak{p}^2 = N I^2 \cdot \prod_{\mathfrak{p} \in S} (N \mathfrak{p}^2 - 1)`
+  in $`\mathbb{N}`.
+* {forward}`TauCeti.GL2K0.index_mul_prod_absNorm`:
+  $`[\operatorname{GL}_2(A) : K_0(I)] \cdot \prod_{\mathfrak{p} \in S} N \mathfrak{p} = N I \cdot \prod_{\mathfrak{p} \in S} (N \mathfrak{p} + 1)`
+  in $`\mathbb{N}`.
+* {forward}`TauCeti.GL2K0.index_eq_prod_absNorm_pow_mul`,
+  {forward}`TauCeti.GL2K1.index_eq_prod_absNorm_pow_mul`: at a nonzero finite-index level, $`P^e`
+  exactly dividing the level contributes $`N(P)^{e-1} (N(P)+1)` to the index of $`K_0` and
+  $`N(P)^{2e-2} (N(P)^2-1)` to that of $`K_1`.
+* {forward}`TauCeti.GL2K0.index_eq_absNorm_mul_prod`:
+  $`[\operatorname{GL}_2(A) : K_0(I)] = N I \cdot \prod_{\mathfrak{p} \mid I} (1 + (N \mathfrak{p})^{-1})`
+  in any semifield of characteristic zero, for $`I \ne 0` or infinite $`A / I`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, §1.2, for the indices
-  of `Γ₀(N)` and `Γ₁(N)` in `SL₂(ℤ)`.
-* J. Voight, *Quaternion Algebras*, GTM 288, Lemma 26.4.1 and 26.4.3 (pp. 438–440), for the
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, GTM 228, §1.2, for the indices
+  of $`\Gamma_0(N)` and $`\Gamma_1(N)` in $`\operatorname{SL}_2(\mathbb{Z})`.
+* J. Voight, _Quaternion Algebras_, GTM 288, Lemma 26.4.1 and 26.4.3 (pp. 438–440), for the
   projective line of a commutative ring and its count.
 -/
 
@@ -76,10 +88,11 @@ open scoped MatrixGroups
 
 variable {A : Type*} [CommRing A] [IsDedekindDomain A] (I : Ideal A)
 
-/-- **Every unimodular row is a bottom row** over a Dedekind domain: every unimodular row of
-`(A ⧸ I)²` is the bottom row modulo `I` of an element of `GL₂(A)`, which can be taken of
-determinant one. Its coordinates are coprime residues, which lift to coprime elements of `A`, and
-a coprime pair is the bottom row of a matrix of `SL₂(A)`. -/
+/-- *Every unimodular row is a bottom row* over a Dedekind domain: every unimodular row of
+$`(A / I)^2` is the bottom row modulo {lean}`I` of an element of $`\operatorname{GL}_2(A)`, which
+can be taken of determinant one. Its coordinates are coprime residues, which lift to coprime
+elements of {lean}`A`, and a coprime pair is the bottom row of a matrix of
+$`\operatorname{SL}_2(A)`. -/
 theorem exists_bottomRowMod_eq_of_isDedekindDomain {v : Fin 2 → A ⧸ I}
     (hv : Module.IsUnimodular (A ⧸ I) v) :
     ∃ g : SL(2, A), bottomRowMod I (Matrix.SpecialLinearGroup.toGL g) = v := by
@@ -143,9 +156,9 @@ private theorem level_indices_mul_prod_absNorm [Finite (A ⧸ I)] (hI : I ≠ 0)
       ring
 
 open Classical in
-/-- **The index of `K₁(I)`** in cleared-denominator form, for a nonzero level or an infinite
+/-- *The index of $`K_1(I)`* in cleared-denominator form, for a nonzero level or an infinite
 quotient. The product runs over the distinct prime factors of the level. Both sides vanish
-when `A ⧸ I` is infinite. -/
+when $`A / I` is infinite. -/
 theorem GL2K1.index_mul_prod_absNorm_sq (hI : I ≠ 0 ∨ Infinite (A ⧸ I)) :
     (GL2K1 I).index * ∏ P ∈ (factors I).toFinset, absNorm P ^ 2 =
       absNorm I ^ 2 * ∏ P ∈ (factors I).toFinset, (absNorm P ^ 2 - 1) := by
@@ -156,10 +169,10 @@ theorem GL2K1.index_mul_prod_absNorm_sq (hI : I ≠ 0 ∨ Infinite (A ⧸ I)) :
     simp [GL2K1.index_eq_zero_of_infinite, absNorm_eq_natCard]
 
 open Classical in
-/-- **The index of `K₀(I)`** in cleared-denominator form, for a nonzero level or an infinite
-quotient. The product runs over the distinct prime factors of the level. Both sides vanish
-when `A ⧸ I` is infinite. See
-`TauCeti.GL2K0.index_eq_absNorm_mul_prod` for the semifield form with factors `1 + 1/N(P)`. -/
+/-- *The index of $`K_0(I)`* in cleared-denominator form, for a nonzero level or an infinite
+quotient. The product runs over the distinct prime factors of the level. Both sides vanish when
+$`A / I` is infinite. See {forward}`TauCeti.GL2K0.index_eq_absNorm_mul_prod` for the semifield form
+with factors $`1 + 1/N(P)`. -/
 theorem GL2K0.index_mul_prod_absNorm (hI : I ≠ 0 ∨ Infinite (A ⧸ I)) :
     (GL2K0 I).index * ∏ P ∈ (factors I).toFinset, absNorm P =
       absNorm I * ∏ P ∈ (factors I).toFinset, (absNorm P + 1) := by
@@ -194,8 +207,8 @@ private theorem eq_prod_absNorm_pow_sub_one_mul [Finite (A ⧸ I)] (hI : I ≠ 0
       ring
 
 open Classical in
-/-- Integral form of the `K₀` level index. A prime power `Pᵉ` exactly dividing the level
-contributes `N(P)^(e-1) (N(P)+1)`. At the unit ideal the product is empty. -/
+/-- Integral form of the $`K_0` level index. A prime power $`P^e` exactly dividing the level
+contributes $`N(P)^{e-1} (N(P)+1)`. At the unit ideal the product is empty. -/
 theorem GL2K0.index_eq_prod_absNorm_pow_mul [Finite (A ⧸ I)] (hI : I ≠ 0) :
     (GL2K0 I).index = ∏ P ∈ (factors I).toFinset,
       absNorm P ^ ((factors I).count P - 1) * (absNorm P + 1) := by
@@ -203,17 +216,17 @@ theorem GL2K0.index_eq_prod_absNorm_pow_mul [Finite (A ⧸ I)] (hI : I ≠ 0) :
     (by simpa only [pow_one] using (level_indices_mul_prod_absNorm I hI).1)
 
 open Classical in
-/-- Integral form of the `K₁` level index. A prime power `Pᵉ` exactly dividing the level
-contributes `N(P)^(2e-2) (N(P)^2-1)`. At the unit ideal the product is empty. -/
+/-- Integral form of the $`K_1` level index. A prime power $`P^e` exactly dividing the level
+contributes $`N(P)^{2e-2} (N(P)^2-1)`. At the unit ideal the product is empty. -/
 theorem GL2K1.index_eq_prod_absNorm_pow_mul [Finite (A ⧸ I)] (hI : I ≠ 0) :
     (GL2K1 I).index = ∏ P ∈ (factors I).toFinset,
       (absNorm P ^ ((factors I).count P - 1)) ^ 2 * (absNorm P ^ 2 - 1) :=
   eq_prod_absNorm_pow_sub_one_mul I hI 2 _ _ (level_indices_mul_prod_absNorm I hI).2
 
 open Classical in
-/-- The index of `Γ₀(I)` is the norm of its level times `∏_{P ∣ I} (1 + 1/N(P))`, where the
-product runs over the distinct prime ideal divisors of `I`. Both sides are zero for an infinite
-quotient, including the zero ideal of an infinite Dedekind domain. -/
+/-- The index of $`\Gamma_0(I)` is the norm of its level times $`\prod_{P \mid I} (1 + 1/N(P))`,
+where the product runs over the distinct prime ideal divisors of {lean}`I`. Both sides are zero for
+an infinite quotient, including the zero ideal of an infinite Dedekind domain. -/
 theorem GL2K0.index_eq_absNorm_mul_prod {F : Type*} [Semifield F] [CharZero F]
     (hI : I ≠ 0 ∨ Infinite (A ⧸ I)) :
     ((GL2K0 I).index : F) =

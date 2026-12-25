@@ -9,64 +9,70 @@ public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import TauCeti.LinearAlgebra.Matrix.DegreeComponent.Basic
 public import TauCeti.LinearAlgebra.Matrix.RaisesDegree
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular hermitian matrices carried to their part between opposite degrees
 
-Let `A` be a commutative star ring containing an element `a` with `a + star a = 1`, and give the
-indices of a square matrix integer weights `w : ι → ℤ`. Let `G` be a hermitian matrix over `A`
-with unit determinant whose entries vanish when `w i + w j > 0` and whose inverse has entries
-vanishing when `w i + w j < 0`. Then the part `G₀` of `G` on the entries with `w i + w j = 0`
-(the degree `0` component of `G` from the weights `w` on the columns to `-w` on the rows) is
-congruent to `G` by an invertible matrix `n` with `n - 1` raising the weights:
-`nᴴ * G * n = G₀`.
+Let $`A` be a commutative star ring containing an element $`a` with {forward_lean}`a + star a = 1`,
+and give the indices of a square matrix integer weights $`w : \iota \to \mathbb{Z}`. Let $`G` be a
+hermitian matrix over $`A` with unit determinant whose entries vanish when $`w(i) + w(j) > 0` and
+whose inverse has entries vanishing when $`w(i) + w(j) < 0`. Then the part $`G_0` of $`G` on the
+entries with $`w(i) + w(j) = 0` (the degree $`0` component of $`G` from the weights $`w` on the
+columns to $`-w` on the rows) is congruent to $`G` by an invertible matrix $`n` with $`n - 1`
+raising the weights: $`n^H \cdot G \cdot n = G_0`.
 
 This is the algebraic core of the Iwasawa decomposition for the flag of the grades of a graded
-hermitian space. There `G` is the Gram matrix of a basis `b` of a lattice such that `b` and `b⁻¹`
-do not lower the grades; when the form itself pairs only opposite grades, `G₀` is the Gram matrix
-of the part `b₀` of `b` between equal grades (by `Matrix.degreeComponent_mul`).
+hermitian space. There $`G` is the Gram matrix of a basis $`b` of a lattice such that $`b` and
+$`b^{-1}` do not lower the grades; when the form itself pairs only opposite grades, $`G_0` is the
+Gram matrix of the part $`b_0` of $`b` between equal grades (by {name}`Matrix.degreeComponent_mul`).
 
 ## Main results
 
-* `Matrix.IsHermitian.exists_conjTranspose_mul_mul_eq_degreeComponent_of_add_star_eq_one`: the
-  congruence `nᴴ * G * n = G₀` with `n - 1` raising the weights by at least `1`.
-* `Matrix.RaisesDegree.degreeComponent_conjTranspose_mul_mul`: when `J` pairs only opposite
-  weights and `b` raises the weights by at least `0`, the part of `bᴴ * J * b` between opposite
-  weights is the Gram matrix of the part `b₀` of `b` between equal weights.
-* `Matrix.RaisesDegree.conjTranspose_mul_mul_eq_and_raisesDegree`: if `b` raises the weights by at
-  least `0` and has a right inverse `b'`, and `n`, with `n - 1` raising them by at least `1`, gives
-  `b * n` the Gram matrix of `b₀`, then `b * n * b'₀` is an isometry of `J` differing from `1` by
-  a matrix raising the weights by at least `1`.
+* {forward}`Matrix.IsHermitian.exists_conjTranspose_mul_mul_eq_degreeComponent_of_add_star_eq_one`:
+  the congruence $`n^H \cdot G \cdot n = G_0` with $`n - 1` raising the weights by at least $`1`.
+* {forward}`Matrix.RaisesDegree.degreeComponent_conjTranspose_mul_mul`: when $`J` pairs only
+  opposite weights and $`b` raises the weights by at least $`0`, the part of $`b^H \cdot J \cdot b`
+  between opposite weights is the Gram matrix of the part $`b_0` of $`b` between equal weights.
+* {forward}`Matrix.RaisesDegree.conjTranspose_mul_mul_eq_and_raisesDegree`: if $`b` raises the
+  weights by at least $`0` and has a right inverse $`b'`, and $`n`, with $`n - 1` raising them by at
+  least $`1`, gives $`b \cdot n` the Gram matrix of $`b_0`, then $`b \cdot n \cdot b'_0` is an
+  isometry of $`J` differing from $`1` by a matrix raising the weights by at least $`1`.
 
 ## Method
 
-`G₀` is unimodular, its inverse being the corresponding part of `G⁻¹`
-(`Matrix.degreeComponent_nonsing_inv_mul_degreeComponent`). Hence `G = G₀ * (1 + T)` where
-`T = G₀⁻¹ * (G - G₀)` raises the weights by at least `1` and is self-adjoint for `G₀`, and
-`Matrix.exists_conjTranspose_mul_mul_one_add_mul_eq` removes `T` using `a`.
+$`G_0` is unimodular, its inverse being the corresponding part of $`G^{-1}`
+({name}`Matrix.degreeComponent_nonsing_inv_mul_degreeComponent`). Hence $`G = G_0 \cdot (1 + T)`
+where $`T = G_0^{-1} \cdot (G - G_0)` raises the weights by at least $`1` and is self-adjoint for
+$`G_0`, and {name}`Matrix.exists_conjTranspose_mul_mul_one_add_mul_eq` removes $`T` using $`a`.
 
 ## Attribution
 
 The statement is adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Weil/Periods/GradedLattice.lean`, declaration `New.exists_gram_eq_degreeZeroPart`.
-There the ring is the integral finite adeles `Ô` of a CM field and the Gram matrix is given as
-`kᴴ * k` for `k` in `GL(Ô)`; here it is any unimodular hermitian matrix over a commutative star
-ring with an element `a` such that `a + star a = 1`. The proof is not grh-lean's: removing the
-self-adjoint error `T`, instead of orthonormal frames and Witt's theorem, follows a suggestion
-of the Tau Ceti contributor `witeg4`.
+[grh/src/Lib/Weil/Periods/GradedLattice.lean][GradedLattice], declaration stating that the Gram
+matrix is congruent to its degree zero part. There the ring is the integral finite adeles
+{forward_lean}`Ô` of a CM field and the Gram matrix is given as $`k^H \cdot k` for $`k` in
+$`\operatorname{GL}(\hat{O})`; here it is any unimodular hermitian matrix over a commutative star
+ring with an element $`a` such that {forward_lean}`a + star a = 1`. The proof is not grh-lean's:
+removing the self-adjoint error $`T`, instead of orthonormal frames and Witt's theorem, follows a
+suggestion of the Tau Ceti contributor witeg4.
 
-`Matrix.RaisesDegree.sub_degreeComponent`,
-`Matrix.RaisesDegree.degreeComponent_conjTranspose_mul_mul` and
-`Matrix.RaisesDegree.conjTranspose_mul_mul_eq_and_raisesDegree` are adapted from
+{forward}`Matrix.RaisesDegree.sub_degreeComponent`,
+{forward}`Matrix.RaisesDegree.degreeComponent_conjTranspose_mul_mul` and
+{forward}`Matrix.RaisesDegree.conjTranspose_mul_mul_eq_and_raisesDegree` are adapted from
 leanprover-community/riemann-hypothesis (at commit bc0e48a9c6, Apache 2.0, descending from
-grh-lean), file `src/Lib/Weil/Periods/GradedLattice.lean`, declarations
-`New.HasDegreeGe.sub_degreeZeroPart`, `New.Grading.exists_gram_mul_eq_gram_degreeZeroPart` and
-`New.Grading.exists_mem_unipotent_lattice_iff`.
+grh-lean), file [src/Lib/Weil/Periods/GradedLattice.lean][GradedLattice], declarations the source's
+lemma on subtracting the degree zero part, the source's lemma on the Gram matrix of the degree zero
+part and the source's lemma characterizing membership in the unipotent lattice.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), 3.3.2.
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), 3.3.2.
+
+[GradedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/GradedLattice.lean
 -/
 
 public section
@@ -75,14 +81,14 @@ namespace Matrix
 
 variable {ι A : Type*}
 
-/-- The component of degree `d` of a matrix raises the weights by at least `d`. -/
+/-- The component of degree {lean}`d` of a matrix raises the weights by at least {lean}`d`. -/
 theorem raisesDegree_degreeComponent [Zero A] (M : Matrix ι ι A) (w : ι → ℤ) (d : ℤ) :
     RaisesDegree w d (M.degreeComponent w w d) := raisesDegree_iff.2 fun r s h ↦ by
   simp only [degreeComponent_apply, ne_eq, ite_eq_right_iff, Classical.not_imp] at h
   omega
 
-/-- Removing from a matrix raising the weights by at least `d` its component of degree `d` leaves a
-matrix raising them by at least `d + 1`. -/
+/-- Removing from a matrix raising the weights by at least {lean}`d` its component of degree
+{lean}`d` leaves a matrix raising them by at least $`d + 1`. -/
 theorem RaisesDegree.sub_degreeComponent [AddGroup A] {w : ι → ℤ} {d : ℤ} {b : Matrix ι ι A}
     (hb : RaisesDegree w d b) : RaisesDegree w (d + 1) (b - b.degreeComponent w w d) := by
   refine raisesDegree_iff.2 fun r s h ↦ ?_
@@ -95,8 +101,8 @@ section Semiring
 
 variable [Fintype ι] [NonUnitalNonAssocSemiring A] [StarAddMonoid A] {w : ι → ℤ}
 
-/-- Let `b` raise the weights `w` by at least `0` and let `J` pair only opposite weights. Then the
-entries of `bᴴ * J` vanish where `w i + w j > 0`. -/
+/-- Let {lean}`b` raise the weights {lean}`w` by at least $`0` and let {lean}`J` pair only opposite
+weights. Then the entries of {lean}`bᴴ * J` vanish where {lean}`w i + w j > 0`. -/
 theorem RaisesDegree.conjTranspose_mul_apply_eq_zero {b J : Matrix ι ι A}
     (hb : RaisesDegree w 0 b) (hJ : ∀ i j, w i + w j ≠ 0 → J i j = 0) {i j : ι}
     (h : 0 < w i + w j) : (bᴴ * J) i j = 0 := by
@@ -106,8 +112,9 @@ theorem RaisesDegree.conjTranspose_mul_apply_eq_zero {b J : Matrix ι ι A}
   have := raisesDegree_iff.1 hb k i hk
   simp [hJ k j (by omega)]
 
-/-- Let `b` raise the weights `w` by at least `0` and let `J` pair only opposite weights. Then the
-entries of the Gram matrix `bᴴ * J * b` vanish where `w i + w j > 0`. -/
+/-- Let {lean}`b` raise the weights {lean}`w` by at least $`0` and let {lean}`J` pair only opposite
+weights. Then the entries of the Gram matrix {lean}`bᴴ * J * b` vanish where {lean}`w i + w j > 0`.
+-/
 theorem RaisesDegree.conjTranspose_mul_mul_apply_eq_zero {b J : Matrix ι ι A}
     (hb : RaisesDegree w 0 b) (hJ : ∀ i j, w i + w j ≠ 0 → J i j = 0) {i j : ι}
     (h : 0 < w i + w j) : (bᴴ * J * b) i j = 0 := by
@@ -117,8 +124,8 @@ theorem RaisesDegree.conjTranspose_mul_mul_apply_eq_zero {b J : Matrix ι ι A}
   have := raisesDegree_iff.1 hb l j hl
   simp [hb.conjTranspose_mul_apply_eq_zero hJ (i := i) (j := l) (by omega)]
 
-/-- Let `c` raise the weights `w` by at least `0` and let `K` pair only opposite weights. Then the
-entries of `c * K * cᴴ` vanish where `w i + w j < 0`. -/
+/-- Let {lean}`c` raise the weights {lean}`w` by at least $`0` and let {lean}`K` pair only opposite
+weights. Then the entries of {lean}`c * K * cᴴ` vanish where {lean}`w i + w j < 0`. -/
 theorem RaisesDegree.mul_mul_conjTranspose_apply_eq_zero {c K : Matrix ι ι A}
     (hc : RaisesDegree w 0 c) (hK : ∀ i j, w i + w j ≠ 0 → K i j = 0) {i j : ι}
     (h : w i + w j < 0) : (c * K * cᴴ) i j = 0 := by
@@ -126,9 +133,9 @@ theorem RaisesDegree.mul_mul_conjTranspose_apply_eq_zero {c K : Matrix ι ι A}
     (fun k l hkl ↦ hK k l (by simp only [Pi.neg_apply] at hkl; omega)) (i := i) (j := j)
     (by simp only [Pi.neg_apply]; omega)
 
-/-- Let `b` raise the weights `w` by at least `0` and let `J` pair only opposite weights. Then the
-part of the Gram matrix `bᴴ * J * b` between opposite weights is the Gram matrix of the part `b₀`
-of `b` between equal weights. -/
+/-- Let {lean}`b` raise the weights {lean}`w` by at least $`0` and let {lean}`J` pair only opposite
+weights. Then the part of the Gram matrix {lean}`bᴴ * J * b` between opposite weights is the Gram
+matrix of the part $`b_0` of {lean}`b` between equal weights. -/
 theorem RaisesDegree.degreeComponent_conjTranspose_mul_mul {b J : Matrix ι ι A}
     (hb : RaisesDegree w 0 b) (hJ : ∀ i j, w i + w j ≠ 0 → J i j = 0) :
     (bᴴ * J * b).degreeComponent w (-w) 0 =
@@ -153,11 +160,11 @@ end Semiring
 
 variable [Fintype ι] [DecidableEq ι] [CommRing A] [StarRing A] {w : ι → ℤ}
 
-/-- **A unipotent isometry from a corrected basis.** Let `b` raise the weights by at least `0` and
-have a right inverse `b'`, and let `n`, with `n - 1` raising the weights by at least `1`,
-give `b * n` the Gram matrix for `J` of the part `b₀` of `b` between equal weights. Then
-`v = b * n * b'₀`, where `b'₀` is the part of `b'` between equal weights, is an isometry of `J`
-and `v - 1` raises the weights by at least `1`. -/
+/-- *A unipotent isometry from a corrected basis.* Let {lean}`b` raise the weights by at least $`0`
+and have a right inverse {lean}`b'`, and let {lean}`n`, with $`n - 1` raising the weights by at
+least $`1`, give $`b \cdot n` the Gram matrix for {lean}`J` of the part $`b_0` of {lean}`b` between
+equal weights. Then $`v = b \cdot n \cdot b'_0`, where $`b'_0` is the part of {lean}`b'` between
+equal weights, is an isometry of {lean}`J` and $`v - 1` raises the weights by at least $`1`. -/
 theorem RaisesDegree.conjTranspose_mul_mul_eq_and_raisesDegree {b b' J n : Matrix ι ι A}
     (hb : RaisesDegree w 0 b) (hbb' : b * b' = 1) (hn : RaisesDegree w 1 (n - 1))
     (hbn : (b * n)ᴴ * J * (b * n) = (b.degreeComponent w w 0)ᴴ * J * b.degreeComponent w w 0) :
@@ -194,11 +201,11 @@ namespace Matrix.IsHermitian
 
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A] [StarRing A]
 
-/-- **A unimodular hermitian matrix is congruent to its part between opposite weights, by a
-unipotent matrix.** Let `a + star a = 1` and let `G` be a hermitian matrix with unit
-determinant. Let `w : ι → ℤ` be weights with `G i j = 0` when `w i + w j > 0` and `G⁻¹ i j = 0`
-when `w i + w j < 0`. Then some invertible `n` with `n - 1` raising the weights by at least `1`
-carries `G` to its part on the entries with `w i + w j = 0`. -/
+/-- *A unimodular hermitian matrix is congruent to its part between opposite weights, by a unipotent
+matrix.* Let {lean}`a + star a = 1` and let {lean}`G` be a hermitian matrix with unit determinant.
+Let $`w : \iota \to \mathbb{Z}` be weights with $`G_{ij} = 0` when $`w(i) + w(j) > 0` and
+$`G^{-1} i j = 0` when $`w(i) + w(j) < 0`. Then some invertible $`n` with $`n - 1` raising the
+weights by at least $`1` carries {lean}`G` to its part on the entries with $`w(i) + w(j) = 0`. -/
 theorem exists_conjTranspose_mul_mul_eq_degreeComponent_of_add_star_eq_one {a : A}
     (ha : a + star a = 1) {G : Matrix ι ι A} (hG : G.IsHermitian) (hdet : IsUnit G.det)
     {w : ι → ℤ} (hG_zero : ∀ i j, 0 < w i + w j → G i j = 0)

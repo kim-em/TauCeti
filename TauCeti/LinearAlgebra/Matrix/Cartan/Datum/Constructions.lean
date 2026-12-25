@@ -8,29 +8,32 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Basic
 
+set_option doc.verso true
+
 /-!
 # Constructions of Cartan data
 
-This file builds Cartan data whose weight lattice is the dual `X = Hom(Y, ℤ)` of the coweight
-lattice, paired with `Y` by evaluation:
+This file builds Cartan data whose weight lattice is the dual
+$`X = \operatorname{Hom}(Y, \mathbb{Z})` of the coweight lattice, paired with $`Y` by evaluation:
 
-* `TauCeti.CartanDatum.simplyConnected A d`: the simply connected datum of a nonsingular
-  symmetrizable generalized Cartan matrix `A` with symmetrizer `d`, on `Y = ℤ^ι` with the standard
-  basis vectors as coroots and the roots `αⱼ = Σᵢ aᵢⱼ eᵢ*`. Its Cartan matrix is `A`. The roots
-  are independent because `A` is nonsingular; this covers every finite type, and the nonsingular
-  indefinite types.
-* `TauCeti.CartanDatum.rankOne α h`: the rank-one datum with a single root `α ∈ Hom(Y, ℤ)` and
-  coroot `h ∈ Y` with `α h = 2`, on an arbitrary reflexive lattice `Y`. It records the simply
-  connected and adjoint forms of `A₁`, and `GL₂` with its central direction.
+* {forward}`TauCeti.CartanDatum.simplyConnected` applied to $`A` and $`d`: the simply connected
+  datum of a nonsingular symmetrizable generalized Cartan matrix $`A` with symmetrizer $`d`, on
+  $`Y = \mathbb{Z}^{\iota}` with the standard basis vectors as coroots and the roots
+  $`\alpha_j = \Sigma_i a_{ij} e_i^*`. Its Cartan matrix is $`A`. The roots are independent because
+  $`A` is nonsingular; this covers every finite type, and the nonsingular indefinite types.
+* {forward}`TauCeti.CartanDatum.rankOne` applied to $`\alpha` and $`h`: the rank-one datum with a
+  single root $`\alpha \in \operatorname{Hom}(Y, \mathbb{Z})` and coroot $`h \in Y` with
+  $`\alpha h = 2`, on an arbitrary reflexive lattice $`Y`. It records the simply connected and
+  adjoint forms of $`A_1`, and $`\operatorname{GL}_2` with its central direction.
 
 The last section checks the conventions on small examples: the full lattice keeps central and
-isogeny directions, the coreflection is `y ↦ y − ⟨α, y⟩ h` and not `y ↦ y + ⟨α, y⟩ h`, the
-symmetrizer of `B₂` is `(1, 2)` and not `(1, 1)`, and the braid lengths of `A₁ × A₁`, `A₂`, `B₂`
-and `G₂` are `2, 3, 4, 6`.
+isogeny directions, the coreflection is $`y \mapsto y - \langle\alpha, y\rangle h` and not
+$`y \mapsto y + \langle\alpha, y\rangle h`, the symmetrizer of $`B_2` is $`(1, 2)` and not
+$`(1, 1)`, and the braid lengths of $`A_1 \times A_1`, $`A_2`, $`B_2` and $`G_2` are $`2, 3, 4, 6`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §2.2 (root data, simply connected and adjoint).
 -/
 
@@ -50,11 +53,12 @@ section SimplyConnected
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **simply connected Cartan datum** of a nonsingular symmetrizable generalized Cartan matrix
-`A` (diagonal `2`, nonpositive off-diagonal entries, `dᵢ aᵢⱼ = dⱼ aⱼᵢ` with `d` positive): the
-coweight lattice is `ℤ^ι` with the standard basis vectors `eᵢ` as simple coroots, the weight lattice
-is its dual, and the simple roots are `αⱼ = Σᵢ aᵢⱼ eᵢ*`, so that `⟨αⱼ, hᵢ⟩ = aᵢⱼ`. Nonsingularity
-of `A` makes the roots linearly independent. -/
+/-- The *simply connected Cartan datum* of a nonsingular symmetrizable generalized Cartan matrix
+{lean}`A` (diagonal $`2`, nonpositive off-diagonal entries, $`d_i a_{ij} = d_j a_{ji}` with
+{lean}`d` positive): the coweight lattice is $`\mathbb{Z}^{\iota}` with the standard basis vectors
+$`e_i` as simple coroots, the weight lattice is its dual, and the simple roots are
+$`\alpha_j = \Sigma_i a_{ij} e_i^*`, so that $`\langle\alpha_j, h_i\rangle = a_{ij}`. Nonsingularity
+of {lean}`A` makes the roots linearly independent. -/
 def simplyConnected (A : Matrix ι ι ℤ) (d : ι → ℕ) (hdiag : ∀ i, A i i = 2)
     (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hd : ∀ i, 0 < d i)
     (hsymm : ∀ i j, (d i : ℤ) * A i j = d j * A j i) (hdet : A.det ≠ 0) :
@@ -98,7 +102,7 @@ lemma simplyConnected_root_apply (j : ι) (y : ι → ℤ) :
 lemma simplyConnected_symmetrizer :
     (simplyConnected A d hdiag hoff hd hsymm hdet).symmetrizer = d := (rfl)
 
-/-- The Cartan matrix of the simply connected datum of `A` is `A`. -/
+/-- The Cartan matrix of the simply connected datum of {lean}`A` is {lean}`A`. -/
 @[simp]
 lemma cartan_simplyConnected : (simplyConnected A d hdiag hoff hd hsymm hdet).cartan = A := by
   ext i j
@@ -112,9 +116,10 @@ section RankOne
 
 variable {Y : Type*} [AddCommGroup Y] [IsReflexive ℤ Y]
 
-/-- The **rank-one Cartan datum** on a reflexive lattice `Y` with the single coroot `h ∈ Y` and the
-single root `α ∈ Hom(Y, ℤ)`, where `α h = 2`, and with symmetrizer `1`. The weight lattice is the
-dual of `Y`, paired with `Y` by evaluation. -/
+/-- The *rank-one Cartan datum* on a reflexive lattice {lean}`Y` with the single coroot $`h \in Y`
+and the single root $`\alpha \in \operatorname{Hom}(Y, \mathbb{Z})`, where {lean}`α h = 2`, and with
+symmetrizer $`1`. The weight lattice is the dual of {lean}`Y`, paired with {lean}`Y` by evaluation.
+-/
 def rankOne (α : Dual ℤ Y) (h : Y) (hα : α h = 2) : CartanDatum Unit (Dual ℤ Y) Y where
   pairing := .id
   root _ := α

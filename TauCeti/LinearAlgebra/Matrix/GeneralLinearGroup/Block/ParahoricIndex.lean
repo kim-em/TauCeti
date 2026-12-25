@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Index
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 
+set_option doc.verso true
+
 /-!
 # Finite index of parahoric subgroups
 

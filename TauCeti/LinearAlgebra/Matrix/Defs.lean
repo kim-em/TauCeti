@@ -7,22 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Data.Int.Cast.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise maps and extensionality of matrices
 
-This file complements `Matrix.map_injective` from Mathlib with its surjective counterpart, and
-adds an extensionality lemma for matrices indexed by `Fin (m + 1)` and `Fin (n + 1)`.
+This file complements {name}`Matrix.map_injective` from Mathlib with its surjective counterpart, and
+adds an extensionality lemma for matrices indexed by {forward_lean}`Fin (m + 1)` and
+{forward_lean}`Fin (n + 1)`.
 
 ## Main results
 
-* `Matrix.map_map_surjInv`, `Matrix.map_surjective`: applying a surjective function entrywise is
-  surjective on matrices. The lift by the chosen section `Function.surjInv` commutes with
-  transposition, so it lifts symmetric matrices to symmetric matrices.
-* `Matrix.ext_fin_succ`: matrices indexed by `Fin (m + 1)` and `Fin (n + 1)` are equal when their
-  four blocks agree.
-* `Matrix.map_map_intCastRingHom`: composing an entrywise integer cast with any ring homomorphism
-  yields the integer cast into the target ring.
+* {forward}`Matrix.map_map_surjInv`, {forward}`Matrix.map_surjective`: applying a surjective
+  function entrywise is surjective on matrices. The lift by the chosen section
+  {name}`Function.surjInv` commutes with transposition, so it lifts symmetric matrices to symmetric
+  matrices.
+* {forward}`Matrix.ext_fin_succ`: matrices indexed by {forward_lean}`Fin (m + 1)` and
+  {forward_lean}`Fin (n + 1)` are equal when their four blocks agree.
+* {forward}`Matrix.map_map_intCastRingHom`: composing an entrywise integer cast with any ring
+  homomorphism yields the integer cast into the target ring.
 -/
 
 public section
@@ -31,8 +36,8 @@ namespace Matrix
 
 variable {m n α β : Type*}
 
-/-- Lifting a matrix entrywise along the section `Function.surjInv hf` of a surjective `f` and
-applying `f` again gives back the matrix. -/
+/-- Lifting a matrix entrywise along the section {lean}`Function.surjInv hf` of a surjective
+{lean}`f` and applying {lean}`f` again gives back the matrix. -/
 theorem map_map_surjInv {f : α → β} (hf : Function.Surjective f) (M : Matrix m n β) :
     (M.map (Function.surjInv hf)).map f = M :=
   ext fun i j => Function.surjInv_eq hf (M i j)
@@ -42,9 +47,9 @@ theorem map_surjective {f : α → β} (hf : Function.Surjective f) :
     Function.Surjective fun M : Matrix m n α => M.map f := fun M =>
   ⟨_, map_map_surjInv hf M⟩
 
-/-- Two matrices indexed by `Fin (m + 1)` and `Fin (n + 1)` are equal when their four blocks
-agree: the corner `(0, 0)`, the rest of row `0`, the rest of column `0`, and the indices
-`(Fin.succ, Fin.succ)`. -/
+/-- Two matrices indexed by {lean}`Fin (m + 1)` and {lean}`Fin (n + 1)` are equal when their four
+blocks agree: the corner $`(0, 0)`, the rest of row $`0`, the rest of column $`0`, and the indices
+{lean}`(Fin.succ, Fin.succ)`. -/
 theorem ext_fin_succ {m n : ℕ} {M N : Matrix (Fin (m + 1)) (Fin (n + 1)) α}
     (h₀₀ : M 0 0 = N 0 0) (h₀ₛ : ∀ j : Fin n, M 0 j.succ = N 0 j.succ)
     (hₛ₀ : ∀ i : Fin m, M i.succ 0 = N i.succ 0)

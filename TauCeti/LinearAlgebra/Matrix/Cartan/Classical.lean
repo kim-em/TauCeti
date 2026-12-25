@@ -7,44 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Chain
 public import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinants of the classical Cartan matrices of types `A`, `B` and `C`
+# The determinants of the classical Cartan matrices of types $`A`, $`B` and $`C`
 
-Mathlib computes the determinant of `CartanMatrix.E n`, and hence of the three exceptional
-matrices `E₆`, `E₇` and `E₈`, and evaluates `F₄` and `G₂` directly, but leaves the classical
-families untouched. This file computes
+Mathlib computes the determinant of {forward_lean}`CartanMatrix.E n`, and hence of the three
+exceptional matrices $`E_6`, $`E_7` and $`E_8`, and evaluates $`F_4` and $`G_2` directly, but leaves
+the classical families untouched. This file computes
 
-```text
+```
 (CartanMatrix.A n).det = n + 1,   (CartanMatrix.B n).det = 2,   (CartanMatrix.C n).det = 2,
 ```
 
-the last two for `0 < n`. The remaining classical family is type `D`, whose determinant is
-`CartanMatrix.D_det` in
-`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots`, where it is read off the
-checkerboard lattice.
+the last two for $`0 < n`. The remaining classical family is type $`D`, whose determinant is
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots")}`CartanMatrix.D_det`
+in {module -checked}`TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots`, where it
+is read off the checkerboard lattice.
 
-No recursion in the rank is needed for any of the three. Weighting row `k` by `k + 1` and summing
-over `k ≤ i` turns `CartanMatrix.A n` into an upper triangular matrix whose `i`-th diagonal entry
-is `i + 2`, while the weights themselves assemble into a lower triangular matrix whose `i`-th
-diagonal entry is `i + 1`. Comparing the two triangular determinants across that product gives
-`n ! * det = (n + 1)!`, and `n !` cancels.
+No recursion in the rank is needed for any of the three. Weighting row $`k` by $`k + 1` and summing
+over $`k \le i` turns {forward_lean}`CartanMatrix.A n` into an upper triangular matrix whose $`i`-th
+diagonal entry is $`i + 2`, while the weights themselves assemble into a lower triangular matrix
+whose $`i`-th diagonal entry is $`i + 1`. Comparing the two triangular determinants across that
+product gives $`n! \cdot \det = (n + 1)!`, and $`n!` cancels.
 
-The same weights triangularize `CartanMatrix.B n`, which differs from `CartanMatrix.A n` in the
-single entry carrying the double bond at the end of the diagram. That entry contributes only to
-the last column, where it cuts the final diagonal entry `n + 1` down to `2`, so the weighted
-determinant is `2 * n !` instead of `(n + 1)!`. Type `C` is the transpose of type `B`.
+The same weights triangularize {forward_lean}`CartanMatrix.B n`, which differs from
+{forward_lean}`CartanMatrix.A n` in the single entry carrying the double bond at the end of the
+diagram. That entry contributes only to the last column, where it cuts the final diagonal entry
+$`n + 1` down to $`2`, so the weighted determinant is $`2 \cdot n!` instead of $`(n + 1)!`. Type
+$`C` is the transpose of type $`B`.
 
 ## Main declarations
 
-* `CartanMatrix.A_det`: the determinant of `CartanMatrix.A n` is `n + 1`.
-* `CartanMatrix.B_det` and `CartanMatrix.C_det`: the determinants of `CartanMatrix.B n` and
-  `CartanMatrix.C n` are `2`.
+* {forward}`CartanMatrix.A_det`: the determinant of {forward_lean}`CartanMatrix.A n` is $`n + 1`.
+* {forward}`CartanMatrix.B_det` and {forward}`CartanMatrix.C_det`: the determinants of
+  {forward_lean}`CartanMatrix.B n` and {forward_lean}`CartanMatrix.C n` are $`2`.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters IV--VI, Plates I--III.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters IV--VI, Plates I--III.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.
 -/
 
 public section
@@ -55,8 +59,8 @@ open Finset TauCeti
 
 /-! ## Weighted row combinations -/
 
-/-- The lower triangular matrix of row weights: row `i` collects the weight `k + 1` on every
-row index `k ≤ i` of the type `A` Cartan matrix. -/
+/-- The lower triangular matrix of row weights: row $`i` collects the weight $`k + 1` on every
+row index $`k \le i` of the type {name}`A` Cartan matrix. -/
 private def rowWeightMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j ↦ if j.val ≤ i.val then (j.val : ℤ) + 1 else 0
 
@@ -128,19 +132,19 @@ private theorem prod_range_add_one_ne_zero (m : ℕ) :
   refine Finset.prod_ne_zero_iff.mpr fun i _ ↦ ?_
   positivity
 
-/-! ## Type `A` -/
+/-! ## Type {name}`A` -/
 
-/-- **The determinant of the type `A` Cartan matrix of rank `n` is `n + 1`.** -/
+/-- *The determinant of the type {name}`A` Cartan matrix of rank {lean}`n` is $`n + 1`.* -/
 @[simp]
 theorem A_det (n : ℕ) : (A n).det = (n : ℤ) + 1 := by
   have hmul := congrArg Matrix.det (rowWeightMatrix_mul_cartanMatrixA n)
   rw [Matrix.det_mul, det_rowWeightMatrix, det_weightedRowMatrix, prod_range_add_two] at hmul
   exact mul_left_cancel₀ (prod_range_add_one_ne_zero n) (by linarith [hmul])
 
-/-! ## Types `B` and `C` -/
+/-! ## Types {name}`B` and {name}`C` -/
 
-/-- The double bond at the end of the type `B` diagram, as the difference between the type `B` and
-the type `A` Cartan matrices of the same rank. -/
+/-- The double bond at the end of the type {name}`B` diagram, as the difference between the type
+{name}`B` and the type {name}`A` Cartan matrices of the same rank. -/
 private def lastArrowMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j ↦ if i.val + 1 = j.val ∧ j.val + 1 = n then -1 else 0
 
@@ -150,8 +154,8 @@ private theorem cartanMatrixB_eq_add (n : ℕ) : B n = A n + lastArrowMatrix n :
   simp only [B, A, lastArrowMatrix, Matrix.of_apply, Matrix.add_apply, Fin.ext_iff]
   split_ifs <;> omega
 
-/-- The upper triangular matrix that the same weighted row combinations produce from the type `B`
-Cartan matrix: the double bond cuts the last diagonal entry down to `2`. -/
+/-- The upper triangular matrix that the same weighted row combinations produce from the type
+{name}`B` Cartan matrix: the double bond cuts the last diagonal entry down to $`2`. -/
 private def weightedRowMatrixB (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j ↦
     if j.val = i.val then (if i.val + 1 = n then 2 else (i.val : ℤ) + 2)
@@ -228,8 +232,8 @@ private theorem det_weightedRowMatrixB {n : ℕ} (hn : 2 ≤ n) :
   rw [Matrix.det_of_isUpperTriangular htri, hdiag, hlast, hshift]
   ring
 
-/-- **The determinant of the type `B` Cartan matrix of rank `n` is `2`.** The double bond at the
-end of the diagram cuts the last weighted diagonal entry down from `n + 1` to `2`. -/
+/-- *The determinant of the type {name}`B` Cartan matrix of rank {lean}`n` is $`2`.* The double bond
+at the end of the diagram cuts the last weighted diagonal entry down from $`n + 1` to $`2`. -/
 theorem B_det {n : ℕ} (hn : 0 < n) : (B n).det = 2 := by
   rcases Nat.lt_or_ge n 2 with h1 | hn2
   · have hn1 : n = 1 := by omega
@@ -240,8 +244,8 @@ theorem B_det {n : ℕ} (hn : 0 < n) : (B n).det = 2 := by
     rw [Matrix.det_mul, det_rowWeightMatrix, det_weightedRowMatrixB hn2] at hmul
     exact mul_left_cancel₀ (prod_range_add_one_ne_zero n) (by linarith [hmul])
 
-/-- **The determinant of the type `C` Cartan matrix of rank `n` is `2`.** It is the transpose of
-the type `B` Cartan matrix of the same rank. -/
+/-- *The determinant of the type {name}`C` Cartan matrix of rank {lean}`n` is $`2`.* It is the
+transpose of the type {name}`B` Cartan matrix of the same rank. -/
 theorem C_det {n : ℕ} (hn : 0 < n) : (C n).det = 2 := by
   rw [← B_transpose, Matrix.det_transpose]
   exact B_det hn

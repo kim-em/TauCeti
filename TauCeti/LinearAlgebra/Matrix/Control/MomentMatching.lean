@@ -7,20 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Control.TransferFunction
 public import TauCeti.LinearAlgebra.Matrix.Krylov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting Krylov moments under projection
 
 Suppose the full and projected pencils are invertible at the expansion point.
 Each Krylov step solves a system with the same pencil and a new right-hand side.
-If the trial space contains the first `k` Krylov vectors, repeated right interpolation
-identifies them with the lifts of the first `k` reduced vectors.
+If the trial space contains the first $`k` Krylov vectors, repeated right interpolation
+identifies them with the lifts of the first $`k` reduced vectors.
 
 This is the algebraic step in moment matching. It works over a commutative ring.
 
 ## Main results
 
-* `Matrix.krylovMoment_eq_of_le_range`: lifting the reduced Krylov vectors.
+* {forward}`Matrix.krylovMoment_eq_of_le_range`: lifting the reduced Krylov vectors.
 
 ## References
 
@@ -34,7 +37,7 @@ namespace Matrix
 
 variable {n r : Type*} [Fintype n] [DecidableEq n] [Fintype r] [DecidableEq r]
 
-/-- A projection whose trial space contains the first `k` Krylov vectors reproduces
+/-- A projection whose trial space contains the first {lean}`k` Krylov vectors reproduces
 them as lifts of the reduced Krylov vectors. This statement is purely algebraic. -/
 theorem krylovMoment_eq_of_le_range {R : Type*} [CommRing R]
     (V W : Matrix n r R) (E A : Matrix n n R) {s : R} (hK : IsUnit (s • E - A).det)

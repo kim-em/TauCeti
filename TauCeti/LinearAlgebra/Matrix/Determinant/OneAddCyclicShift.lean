@@ -11,26 +11,30 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.LinearAlgebra.Matrix.Circulant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of the identity plus the cyclic shift
 
-The matrix `circulant (Pi.single 1 1)` indexed by `Fin m` is the permutation matrix of the cyclic
-shift `j ↦ j + 1`. The integer matrix `1 + circulant (Pi.single 1 1)` has two entries `1` in every
-column (one entry `2` when `m = 1`), so its determinant is even. When `m` is odd it is
-nonsingular: a vector in its kernel changes sign at each step around the cycle, so it equals its
-own negative after `m` steps and vanishes.
+The matrix {forward_lean (ns := Matrix)}`circulant (Pi.single 1 1)` indexed by {forward_lean}`Fin m`
+is the permutation matrix of the cyclic shift $`j \mapsto j + 1`. The integer matrix
+{forward_lean (ns := Matrix)}`(1 + circulant (Pi.single (1 : Fin (m + 1)) (1 : ℤ)) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ)`
+has two entries $`1` in every column (one entry $`2` when $`m = 1`), so its determinant is even.
+When $`m` is odd it is nonsingular: a vector in its kernel changes sign at each step around the
+cycle, so it equals its own negative after $`m` steps and vanishes.
 
-This is the incidence matrix of a cycle of length `m` with its vertices and edges listed in cyclic
+This is the incidence matrix of a cycle of length $`m` with its vertices and edges listed in cyclic
 order, and the two facts together show that the incidence matrix of an odd cycle is not totally
 unimodular.
 
 ## Main results
 
-* `Matrix.even_det_one_add_circulant_single_one`: the determinant of the identity plus the cyclic
-  shift is even.
-* `Matrix.det_one_add_circulant_single_one_ne_zero`: in odd size, the identity plus the cyclic
-  shift is nonsingular.
+* {forward}`Matrix.even_det_one_add_circulant_single_one`: the determinant of the identity plus the
+  cyclic shift is even.
+* {forward}`Matrix.det_one_add_circulant_single_one_ne_zero`: in odd size, the identity plus the
+  cyclic shift is nonsingular.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace Matrix
 
 variable {m : ℕ} [NeZero m]
 
-/-- **The identity plus the cyclic shift has even determinant**: every column has two entries
-`1`, or a single entry `2` when `m = 1`. -/
+/-- *The identity plus the cyclic shift has even determinant*: every column has two entries
+$`1`, or a single entry $`2` when $`m = 1`. -/
 theorem even_det_one_add_circulant_single_one :
     Even (1 + circulant (Pi.single 1 1) : Matrix (Fin m) (Fin m) ℤ).det := by
   rw [← ZMod.intCast_eq_zero_iff_even, ← eq_intCast (Int.castRingHom (ZMod 2)),
@@ -55,7 +59,7 @@ theorem even_det_one_add_circulant_single_one :
   decide
 
 open Fin.NatCast in
-/-- **In odd size, the identity plus the cyclic shift is nonsingular**: a vector in its kernel
+/-- *In odd size, the identity plus the cyclic shift is nonsingular*: a vector in its kernel
 changes sign at each step around the cycle, so it vanishes. -/
 theorem det_one_add_circulant_single_one_ne_zero (hm : Odd m) :
     (1 + circulant (Pi.single 1 1) : Matrix (Fin m) (Fin m) ℤ).det ≠ 0 := by

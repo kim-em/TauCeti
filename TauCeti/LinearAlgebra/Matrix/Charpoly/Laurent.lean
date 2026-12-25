@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials of polynomial matrices over the Laurent polynomials
@@ -17,8 +20,8 @@ characteristic polynomial of the identity.
 
 ## Main results
 
-* `Matrix.charpoly_eq_charpoly_one_of_map_toLaurent`: the constant matrix has the characteristic
-  polynomial `(X - 1) ^ n` of the identity.
+* {forward}`Matrix.charpoly_eq_charpoly_one_of_map_toLaurent`: the constant matrix has the
+  characteristic polynomial $`(X - 1)^n` of the identity.
 -/
 
 public section

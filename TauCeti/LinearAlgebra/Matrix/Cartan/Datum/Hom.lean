@@ -6,47 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Cartan data
 
-A compatible morphism of root data `(X, Y) → (X', Y')` consists of a map of weight lattices
-`X' → X` and a map of coweight lattices `Y → Y'`, transpose to each other for the two pairings and
-carrying roots to roots and coroots to coroots. These conditions say nothing about the central
+A compatible morphism of root data $`(X, Y) \to (X', Y')` consists of a map of weight lattices
+$`X' \to X` and a map of coweight lattices $`Y \to Y'`, transpose to each other for the two pairings
+and carrying roots to roots and coroots to coroots. These conditions say nothing about the central
 directions: a central isogeny is such a morphism whose lattice maps are moreover injective with
 finite cokernel, whereas a general morphism may, for instance, be zero between two rootless tori.
 Because the pairings are perfect, the map of weights is determined by the map of coweights. This
-file therefore defines a morphism of Cartan data `TauCeti.CartanDatum.Hom D D'` as a linear map
-`Y → Y'` carrying `hᵢ` to `h'ᵢ`, under which each `α'ᵢ` pulls back to `αᵢ`, and which keeps the
-symmetrizer; the map of weights is recovered as its transpose `TauCeti.CartanDatum.Hom.weightMap`.
+file therefore defines a morphism of Cartan data {forward}`TauCeti.CartanDatum.Hom` $`D` $`D'` as a
+linear map $`Y \to Y'` carrying $`h_i` to $`h'_i`, under which each $`\alpha'_i` pulls back to
+$`\alpha_i`, and which keeps the symmetrizer; the map of weights is recovered as its transpose
+{forward}`TauCeti.CartanDatum.Hom.weightMap`.
 
-The coweight lattice indexes the toral generators `K_y` of a quantized enveloping algebra, and a
-morphism of data supplies what an assignment `K_y ↦ K_(f y)`, `Eᵢ ↦ Eᵢ`, `Fᵢ ↦ Fᵢ` of quantum
-groups needs: it preserves the Cartan matrix (`TauCeti.CartanDatum.Hom.cartan_eq`), the pairing of
-every root with every coweight (`TauCeti.CartanDatum.Hom.pairing_root_map`), the toral directions
-(`TauCeti.CartanDatum.Hom.map_simpleTorus`) and the simple reflections
-(`TauCeti.CartanDatum.Hom.map_coreflection`). Morphisms compose, functorially on weights and on
-coweights.
+The coweight lattice indexes the toral generators $`K_y` of a quantized enveloping algebra, and a
+morphism of data supplies what an assignment $`K_y \mapsto K_{f y}`, $`E_i \mapsto E_i`,
+$`F_i \mapsto F_i` of quantum groups needs: it preserves the Cartan matrix
+({forward}`TauCeti.CartanDatum.Hom.cartan_eq`), the pairing of every root with every coweight
+({forward}`TauCeti.CartanDatum.Hom.pairing_root_map`), the toral directions
+({forward}`TauCeti.CartanDatum.Hom.map_simpleTorus`) and the simple reflections
+({forward}`TauCeti.CartanDatum.Hom.map_coreflection`). Morphisms compose, functorially on weights
+and on coweights.
 
 ## Main definitions
 
-* `TauCeti.CartanDatum.Hom D D'`: morphisms of Cartan data with the same index type.
-* `TauCeti.CartanDatum.Hom.weightMap`: the induced map `X' → X` of weight lattices.
-* `TauCeti.CartanDatum.Hom.id` and `TauCeti.CartanDatum.Hom.comp`.
-* `TauCeti.CartanDatum.Hom.inverse`: the inverse of a morphism that is bijective on coweights.
+* {forward}`TauCeti.CartanDatum.Hom` $`D` $`D'`: morphisms of Cartan data with the same index type.
+* {forward}`TauCeti.CartanDatum.Hom.weightMap`: the induced map $`X' \to X` of weight lattices.
+* {forward}`TauCeti.CartanDatum.Hom.id` and {forward}`TauCeti.CartanDatum.Hom.comp`.
+* {forward}`TauCeti.CartanDatum.Hom.inverse`: the inverse of a morphism that is bijective on
+  coweights.
 
 ## Main results
 
-* `TauCeti.CartanDatum.Hom.pairing_weightMap`: `⟨f^* λ', y⟩ = ⟨λ', f y⟩`, and
-  `TauCeti.CartanDatum.Hom.eq_weightMap`: this characterizes `f^*`.
-* `TauCeti.CartanDatum.Hom.weightMap_root`: `f^* α'ᵢ = αᵢ`.
-* `TauCeti.CartanDatum.Hom.weightMap_reflection`: `f^*` intertwines the reflections of weights.
-* `TauCeti.CartanDatum.Hom.weightMap_comp`: `(g ∘ f)^* = f^* ∘ g^*`.
-* `TauCeti.CartanDatum.Hom.weightMap_bijective`: `f^*` is bijective when `f` is.
+* {forward}`TauCeti.CartanDatum.Hom.pairing_weightMap`:
+  $`\langle f^* \lambda', y\rangle = \langle \lambda', f(y)\rangle`, and
+  {forward}`TauCeti.CartanDatum.Hom.eq_weightMap`: this characterizes $`f^*`.
+* {forward}`TauCeti.CartanDatum.Hom.weightMap_root`: $`f^* \alpha'_i = \alpha_i`.
+* {forward}`TauCeti.CartanDatum.Hom.weightMap_reflection`: $`f^*` intertwines the reflections of
+  weights.
+* {forward}`TauCeti.CartanDatum.Hom.weightMap_comp`: $`(g \circ f)^* = f^* \circ g^*`.
+* {forward}`TauCeti.CartanDatum.Hom.weightMap_bijective`: $`f^*` is bijective when $`f` is.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §2.2 (root data).
 -/
 
@@ -59,9 +67,11 @@ namespace CartanDatum
 variable {ι X Y X' Y' X'' Y'' : Type*} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup X']
   [AddCommGroup Y'] [AddCommGroup X''] [AddCommGroup Y'']
 
-/-- A **morphism of Cartan data** `D → D'` with the same index type: a linear map of coweight
-lattices `f : Y → Y'` with `f hᵢ = h'ᵢ` and `⟨α'ᵢ, f y⟩ = ⟨αᵢ, y⟩`, preserving the symmetrizer. Its
-transpose `TauCeti.CartanDatum.Hom.weightMap : X' → X` carries `α'ᵢ` to `αᵢ`. -/
+/-- A *morphism of Cartan data* $`D \to D'` with the same index type: a linear map of coweight
+lattices $`f : Y \to Y'` with $`f h_i = h'_i` and
+$`\langle\alpha'_i, f y\rangle = \langle\alpha_i, y\rangle`, preserving the symmetrizer. Its
+transpose {forward}`TauCeti.CartanDatum.Hom.weightMap` $`: X' \to X` carries $`\alpha'_i` to
+$`\alpha_i`. -/
 @[ext]
 structure Hom (D : CartanDatum ι X Y) (D' : CartanDatum ι X' Y') where
   /-- The underlying map of coweight lattices. -/
@@ -139,19 +149,20 @@ lemma map_coreflection (i : ι) (y : Y) :
   rw [coreflection_apply, coreflection_apply, map_sub, map_zsmul, f.map_coroot,
     f.pairing_root_map]
 
-/-- The induced map of weight lattices `X' → X`: the transpose of `f` for the two perfect
+/-- The induced map of weight lattices $`X' \to X`: the transpose of {lean}`f` for the two perfect
 pairings. -/
 noncomputable def weightMap : X' →ₗ[ℤ] X :=
   D.pairing.toPerfPair.symm.toLinearMap ∘ₗ f.toLinearMap.dualMap ∘ₗ
     D'.pairing.toPerfPair.toLinearMap
 
-/-- The defining property of the transpose: `⟨f^* λ', y⟩ = ⟨λ', f y⟩`. -/
+/-- The defining property of the transpose:
+$`\langle f^* \lambda', y\rangle = \langle \lambda', f(y)\rangle`. -/
 @[simp]
 lemma pairing_weightMap (x : X') (y : Y) :
     D.pairing (f.weightMap x) y = D'.pairing x (f.toLinearMap y) := by
   simp [weightMap]
 
-/-- The transpose is the only map of weights adjoint to `f`. -/
+/-- The transpose is the only map of weights adjoint to {lean}`f`. -/
 lemma eq_weightMap {g : X' →ₗ[ℤ] X}
     (hg : ∀ x y, D.pairing (g x) y = D'.pairing x (f.toLinearMap y)) : g = f.weightMap := by
   ext x
@@ -176,7 +187,7 @@ lemma weightMap_reflection (i : ι) (x : X') :
 lemma weightMap_id : (Hom.id D).weightMap = .id :=
   ((Hom.id D).eq_weightMap (g := .id) fun _ _ ↦ rfl).symm
 
-/-- Taking transposes is contravariant: `(g ∘ f)^* = f^* ∘ g^*`. -/
+/-- Taking transposes is contravariant: $`(g \circ f)^* = f^* \circ g^*`. -/
 lemma weightMap_comp (g : Hom D' D'') : (g.comp f).weightMap = f.weightMap ∘ₗ g.weightMap :=
   ((g.comp f).eq_weightMap fun _ _ ↦ by simp).symm
 
@@ -186,7 +197,7 @@ lemma weightMap_bijective (hf : Function.Bijective f.toLinearMap) :
   (D'.pairing.toPerfPair.trans
     ((LinearEquiv.ofBijective f.toLinearMap hf).dualMap.trans D.pairing.toPerfPair.symm)).bijective
 
-/-- The **inverse of a morphism of Cartan data** whose map of coweight lattices is bijective. -/
+/-- The *inverse of a morphism of Cartan data* whose map of coweight lattices is bijective. -/
 noncomputable def inverse (hf : Function.Bijective f.toLinearMap) : Hom D' D where
   toLinearMap := (LinearEquiv.ofBijective f.toLinearMap hf).symm.toLinearMap
   map_coroot i := (LinearEquiv.ofBijective f.toLinearMap hf).symm_apply_eq.mpr (f.map_coroot i).symm

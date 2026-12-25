@@ -22,132 +22,142 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms attached to matrices
 
-Mathlib's `Matrix.toBilin'` reads a square matrix `M` over a commutative semiring `R` as the
-bilinear form `(x, y) ↦ xᵀ M y` on `n → R`. This file records facts about these forms that
-Mathlib lacks. The identity matrix gives the standard form `∑ i, x i * y i`, which takes the value
-`1` on every standard basis vector, so over a nontrivial `R` it is alternating only when the index
-type is empty (over the trivial semiring `1 = 0` and every form is alternating). Since the identity
-matrix is symmetric and invertible, the standard form over a nontrivial `R` is in every positive
-dimension a nondegenerate symmetric form that is not alternating, the model for the orthonormal
-normal form of such forms.
+Mathlib's {name}`Matrix.toBilin'` reads a square matrix $`M` over a commutative semiring $`R` as the
+bilinear form $`(x, y) \mapsto x^T M y` on $`n \to R`. This file records facts about these forms
+that Mathlib lacks. The identity matrix gives the standard form $`\sum_i x_i y_i`, which takes the
+value $`1` on every standard basis vector, so over a nontrivial $`R` it is alternating only when the
+index type is empty (over the trivial semiring $`1 = 0` and every form is alternating). Since the
+identity matrix is symmetric and invertible, the standard form over a nontrivial $`R` is in every
+positive dimension a nondegenerate symmetric form that is not alternating, the model for the
+orthonormal normal form of such forms.
 
-In the other direction, `LinearMap.BilinForm.toMatrix` reads a bilinear form in a basis as its
-Gram matrix. For a nondegenerate form, the Gram matrix in the `B`-dual basis is the inverse
+In the other direction, {name}`LinearMap.BilinForm.toMatrix` reads a bilinear form in a basis as its
+Gram matrix. For a nondegenerate form, the Gram matrix in the $`B`-dual basis is the inverse
 transpose of the Gram matrix in the original basis; for a symmetric form it is the inverse Gram
-matrix, which is how the dual of a lattice is described in coordinates. The `B`-dual basis itself
+matrix, which is how the dual of a lattice is described in coordinates. The $`B`-dual basis itself
 is obtained from the original basis by the inverse Gram matrix. Likewise, the
 coordinates of a vector are recovered from its pairings with the basis vectors through the inverse
 Gram matrix.
 
-A linearly independent family is a basis of its span. Its Gram determinant therefore differs
-from the Gram determinant in any other finite basis of the span by a unit square, even when
-the restricted form is degenerate. An isometry
-`Matrix.toBilin' G ≅ Matrix.toBilin' G'` turns a family with Gram matrix `G` into one with Gram
-matrix `G'` and the same span.
+A linearly independent family is a basis of its span. Its Gram determinant therefore differs from
+the Gram determinant in any other finite basis of the span by a unit square, even when the
+restricted form is degenerate. An isometry
+$`\operatorname{toBilin'}(G) \cong \operatorname{toBilin'}(G')` turns a family with Gram matrix $`G`
+into one with Gram matrix $`G'` and the same span.
 
-Suppose two finite families indexed by the same type have Gram matrices `c • A` and `c • A'`
-and are both left-orthogonal to a common submodule `T`. If `c`, `det A` and `det A'` are
-non-zero-divisors, adjoining `T` to their spans gives two submodules whose Gram determinants
-in any finite bases are `q * det A` and `q * det A'` up to unit squares, with the same scalar
-`q`. The block determinants need not be units, and `T` need not be free.
+Suppose two finite families indexed by the same type have Gram matrices $`c \cdot A` and
+$`c \cdot A'` and are both left-orthogonal to a common submodule $`T`. If $`c`, $`\det A` and
+$`\det A'` are non-zero-divisors, adjoining $`T` to their spans gives two submodules whose Gram
+determinants in any finite bases are $`q \cdot \det A` and $`q \cdot \det A'` up to unit squares,
+with the same scalar $`q`. The block determinants need not be units, and $`T` need not be free.
 
-Gram determinants transform by the square of the coordinate-map determinant, and reindexing a
-basis does not change them. Consequently, the Gram determinants of equivalent bilinear forms, in
-any finite bases, differ by the square of a unit and their product is a square, without symmetry
-or nondegeneracy assumptions. A linear map that carries one symmetric form to another only modulo
-`a * r`, with `2 ∣ r`, still relates the two Gram determinants: a square times the determinant
-of the target form equals a factor in `1 + 2rR` times the determinant of the source form,
-provided the source form has a Gram matrix `G` with a partner `H` satisfying `G * H = a • 1` and a
-parity condition holds.
+Gram determinants transform by the square of the coordinate-map determinant, and reindexing a basis
+does not change them. Consequently, the Gram determinants of equivalent bilinear forms, in any
+finite bases, differ by the square of a unit and their product is a square, without symmetry or
+nondegeneracy assumptions. A linear map that carries one symmetric form to another only modulo
+$`a \cdot r`, with $`2 \mid r`, still relates the two Gram determinants: a square times the
+determinant of the target form equals a factor in $`1 + 2rR` times the determinant of the source
+form, provided the source form has a Gram matrix $`G` with a partner $`H` satisfying
+$`G \cdot H = a \cdot 1` and a parity condition holds.
 
 Pullback along a rectangular matrix preserves alternation over a commutative semiring. Over a
 commutative ring, alternation is equivalent to skew-symmetry together with a zero diagonal;
 the diagonal condition remains necessary in characteristic two. In a basis, the Gram matrix of an
-alternating form is `Z - Zᵀ`, with `Z` its strictly upper triangular part.
+alternating form is $`Z - Z^T`, with $`Z` its strictly upper triangular part.
 
-A ring homomorphism `f` carries the value of `Matrix.toBilin' A` at `v` and `w` to the value of
-`Matrix.toBilin' (A.map f)` at `f ∘ v` and `f ∘ w`; this computes scalar extensions of forms given
-by a Gram matrix.
+A ring homomorphism $`f` carries the value of {name}`Matrix.toBilin'` $`A` at $`v` and $`w` to the
+value of {name}`Matrix.toBilin'` ({name}`Matrix.map` $`A` $`f`) at $`f \circ v` and $`f \circ w`;
+this computes scalar extensions of forms given by a Gram matrix.
 
 ## Main results
 
-* `RingHom.map_toBilin'_apply`: a ring homomorphism commutes with evaluating the form of a matrix.
-* `Matrix.eq_of_dotProduct_mulVec_eq_of_span_range_comp`: two square matrices are equal if their
-  bilinear pairings agree on a family whose images under an injective ring homomorphism span the
-  extended coordinate space.
-* `Matrix.isAlt_toBilin'_transpose_mul_mul`: rectangular pullback preserves alternation.
-* `Matrix.sum_sum_transpose_mul_mul_smul_apply`: a bilinear map summed against the entries of
-  `Wᵀ A W` on vectors `eₖ` is the bilinear map summed against the entries of `A` on the vectors
-  `∑ₖ Wᵢₖ eₖ`.
-* `Matrix.isAlt_toBilin'_iff`: alternation is skew-symmetry and a zero diagonal over any
+* {forward}`RingHom.map_toBilin'_apply`: a ring homomorphism commutes with evaluating the form of a
+  matrix.
+* {forward}`Matrix.eq_of_dotProduct_mulVec_eq_of_span_range_comp`: two square matrices are equal if
+  their bilinear pairings agree on a family whose images under an injective ring homomorphism span
+  the extended coordinate space.
+* {forward}`Matrix.isAlt_toBilin'_transpose_mul_mul`: rectangular pullback preserves alternation.
+* {forward}`Matrix.sum_sum_transpose_mul_mul_smul_apply`: a bilinear map summed against the entries
+  of $`W^T A W` on vectors $`e_k` is the bilinear map summed against the entries of $`A` on the
+  vectors $`\sum_k W_{ik} e_k`.
+* {forward}`Matrix.isAlt_toBilin'_iff`: alternation is skew-symmetry and a zero diagonal over any
   commutative ring.
-* `Matrix.isAlt_toBilin'_one_iff`: for `R` nontrivial, the standard form on `n → R` is alternating
-  exactly when `n` is empty.
-* `Matrix.toBilin_apply_basis`, `Matrix.toBilin_one_apply`, `Matrix.nondegenerate_toBilin_one`,
-  `Matrix.toBilin_one_apply_self_nonneg`: evaluation on basis vectors, coordinate dot-product
-  formula, nondegeneracy, and diagonal nonnegativity for the identity-matrix form in a finite basis.
-* `TauCeti.isUnit_det_hyperbolic`: the hyperbolic plane `!![0, 1; 1, 0]` is unimodular over every
-  commutative ring.
-* `LinearMap.BilinForm.toMatrix_dualBasis`: the Gram matrix of a nondegenerate form in a `B`-dual
-  basis is the inverse transpose of its Gram matrix in the original basis.
-* `LinearMap.BilinForm.det_toMatrix_dualBasis_mul_det_toMatrix`: the Gram determinants of a
-  nondegenerate form in a basis and in its `B`-dual basis are inverse to each other.
-* `LinearMap.BilinForm.dualBasis_apply_eq_sum_inv_toMatrix_smul`: the `B`-dual basis is obtained
-  from the basis by the inverse Gram matrix.
-* `LinearMap.repr_eq_sum_inv_toMatrix₂_mul_apply` and
-  `LinearMap.BilinForm.Nondegenerate.repr_eq_sum_inv_toMatrix₂_mul_apply`: the coordinates of a
-  vector in a basis are its pairings with the basis, contracted against the inverse Gram matrix.
-* `LinearMap.BilinForm.separatingLeft_of_toMatrix_mul_eq_smul` and
-  `LinearMap.BilinForm.nondegenerate_of_toMatrix_mul_eq_smul`: a form whose Gram matrix has a right
-  inverse up to a non-zero-divisor is left-separating over any commutative semiring, and
+* {forward}`Matrix.isAlt_toBilin'_one_iff`: for $`R` nontrivial, the standard form on $`n \to R` is
+  alternating exactly when $`n` is empty.
+* {forward}`Matrix.toBilin_apply_basis`, {forward}`Matrix.toBilin_one_apply`,
+  {forward}`Matrix.nondegenerate_toBilin_one`, {forward}`Matrix.toBilin_one_apply_self_nonneg`:
+  evaluation on basis vectors, coordinate dot-product formula, nondegeneracy, and diagonal
+  nonnegativity for the identity-matrix form in a finite basis.
+* {forward}`TauCeti.isUnit_det_hyperbolic`: the hyperbolic plane {lean}`!![0, 1; 1, 0]` is
+  unimodular over every commutative ring.
+* {forward}`LinearMap.BilinForm.toMatrix_dualBasis`: the Gram matrix of a nondegenerate form in a
+  $`B`-dual basis is the inverse transpose of its Gram matrix in the original basis.
+* {forward}`LinearMap.BilinForm.det_toMatrix_dualBasis_mul_det_toMatrix`: the Gram determinants of a
+  nondegenerate form in a basis and in its $`B`-dual basis are inverse to each other.
+* {forward}`LinearMap.BilinForm.dualBasis_apply_eq_sum_inv_toMatrix_smul`: the $`B`-dual basis is
+  obtained from the basis by the inverse Gram matrix.
+* {forward}`LinearMap.repr_eq_sum_inv_toMatrix₂_mul_apply` and
+  {forward}`LinearMap.BilinForm.Nondegenerate.repr_eq_sum_inv_toMatrix₂_mul_apply`: the coordinates
+  of a vector in a basis are its pairings with the basis, contracted against the inverse Gram
+  matrix.
+* {forward}`LinearMap.BilinForm.separatingLeft_of_toMatrix_mul_eq_smul` and
+  {forward}`LinearMap.BilinForm.nondegenerate_of_toMatrix_mul_eq_smul`: a form whose Gram matrix has
+  a right inverse up to a non-zero-divisor is left-separating over any commutative semiring, and
   nondegenerate over any commutative ring.
-* `LinearMap.BilinForm.nondegenerate_iff_det_toMatrix'_ne_zero`: over a domain, a form on `n → R`
-  is nondegenerate exactly when the determinant of its Gram matrix is nonzero.
-* `LinearMap.BilinForm.apply_inv_toMatrix'_mulVec`: pairing with the inverse Gram matrix applied
-  to `y` is the dot product with `y`.
-* `LinearMap.BilinForm.toMatrix_collectedBasis`: the Gram matrix of a form in a basis collected
-  from a pairwise orthogonal internal direct sum is block diagonal, with the Gram matrices of the
-  summands as blocks.
-* `LinearMap.BilinForm.exists_basis_toMatrix_mul_toMatrix_eq_smul_of_isInternal`: Gram matrices
-  of two forms on the summands of an orthogonal internal direct sum that multiply to `c • 1` give
-  Gram matrices on the whole module with the same product; the same holds for the restrictions to
-  the supremum of a finite subfamily that is independent and orthogonal for both forms
-  (`LinearMap.BilinForm.exists_basis_restrict_biSup_toMatrix_mul_toMatrix_eq_smul`).
-* `LinearMap.BilinForm.equivalent_iff_equivalent_of_toMatrix_mul_eq_smul`: if the Gram matrices of
-  `B` and `D` in some basis multiply to `c • 1`, for a non-zero-divisor `c`, then `D` is determined
-  up to isometry by `B` and conversely: such pairs `(B₁, D₁)` and `(B₂, D₂)` have `B₁ ≅ B₂` exactly
-  when `D₁ ≅ D₂`. On a lattice `D` is the form `c B⁻¹`, read on the dual lattice, so this compares
-  isometry classes of lattices with those of their `c`-scaled duals.
-* `LinearMap.BilinForm.exists_toMatrix_eq_sub_transpose_of_isAlt`: an alternating form has a Gram
-  matrix of the form `Z - Zᵀ`.
-* `LinearMap.BilinForm.toMatrix_eq_toMatrix₂`: the Gram matrix of a bilinear form is its matrix
-  as a bilinear map, with the same basis in both arguments.
-* `LinearMap.BilinForm.det_toMatrix_comp`, `LinearMap.BilinForm.det_toMatrix_eq_det_sq_mul_det`:
-  the Gram determinant under a linear map and under a change of basis.
-* `LinearMap.BilinForm.toMatrix_reindex`, `LinearMap.BilinForm.det_toMatrix_reindex`: reindexing
-  a basis reindexes the Gram matrix and keeps its determinant.
-* `LinearMap.BilinForm.Equivalent.exists_det_eq_unit_sq_mul_det`: equivalent forms have Gram
-  determinants differing by a unit square, in any finite bases.
-* `LinearMap.BilinForm.Equivalent.isSquare_det_mul_det`: hence the product of their Gram
+* {forward}`LinearMap.BilinForm.nondegenerate_iff_det_toMatrix'_ne_zero`: over a domain, a form on
+  $`n \to R` is nondegenerate exactly when the determinant of its Gram matrix is nonzero.
+* {forward}`LinearMap.BilinForm.apply_inv_toMatrix'_mulVec`: pairing with the inverse Gram matrix
+  applied to $`y` is the dot product with $`y`.
+* {forward}`LinearMap.BilinForm.toMatrix_collectedBasis`: the Gram matrix of a form in a basis
+  collected from a pairwise orthogonal internal direct sum is block diagonal, with the Gram matrices
+  of the summands as blocks.
+* {forward}`LinearMap.BilinForm.exists_basis_toMatrix_mul_toMatrix_eq_smul_of_isInternal`: Gram
+  matrices of two forms on the summands of an orthogonal internal direct sum that multiply to
+  $`c \cdot 1` give Gram matrices on the whole module with the same product; the same holds for the
+  restrictions to the supremum of a finite subfamily that is independent and orthogonal for both
+  forms ({forward}`LinearMap.BilinForm.exists_basis_restrict_biSup_toMatrix_mul_toMatrix_eq_smul`).
+* {forward}`LinearMap.BilinForm.equivalent_iff_equivalent_of_toMatrix_mul_eq_smul`: if the Gram
+  matrices of $`B` and $`D` in some basis multiply to $`c \cdot 1`, for a non-zero-divisor $`c`,
+  then $`D` is determined up to isometry by $`B` and conversely: such pairs $`(B_1, D_1)` and
+  $`(B_2, D_2)` have $`B_1 \cong B_2` exactly when $`D_1 \cong D_2`. On a lattice $`D` is the form
+  $`c B^{-1}`, read on the dual lattice, so this compares isometry classes of lattices with those of
+  their $`c`-scaled duals.
+* {forward}`LinearMap.BilinForm.exists_toMatrix_eq_sub_transpose_of_isAlt`: an alternating form has
+  a Gram matrix of the form $`Z - Z^T`.
+* {forward}`LinearMap.BilinForm.toMatrix_eq_toMatrix₂`: the Gram matrix of a bilinear form is its
+  matrix as a bilinear map, with the same basis in both arguments.
+* {forward}`LinearMap.BilinForm.det_toMatrix_comp`,
+  {forward}`LinearMap.BilinForm.det_toMatrix_eq_det_sq_mul_det`: the Gram determinant under a linear
+  map and under a change of basis.
+* {forward}`LinearMap.BilinForm.toMatrix_reindex`,
+  {forward}`LinearMap.BilinForm.det_toMatrix_reindex`: reindexing a basis reindexes the Gram matrix
+  and keeps its determinant.
+* {forward}`LinearMap.BilinForm.Equivalent.exists_det_eq_unit_sq_mul_det`: equivalent forms have
+  Gram determinants differing by a unit square, in any finite bases.
+* {forward}`LinearMap.BilinForm.Equivalent.isSquare_det_mul_det`: hence the product of their Gram
   determinants is a square.
-* `LinearMap.BilinForm.isSquare_det_toMatrix_iff`: whether a Gram determinant is a square does not
-  depend on the basis.
-* `LinearMap.BilinForm.IsSymm.exists_sq_mul_det_toMatrix_eq_of_dvd_sub`: Gram determinants under
-  an approximate isometry agree up to a square and a factor in `1 + 2rR`.
-* `LinearMap.BilinForm.exists_span_range_eq_of_equivalent_toBilin'`: an isometry of Gram forms
-  replaces a family by another of the prescribed Gram matrix with the same span.
-* `LinearMap.BilinForm.exists_det_toMatrix_eq_unit_sq_mul_det_of_eq_span`: the Gram determinant
-  of a linearly independent family agrees up to a unit square with that of its span in any
-  finite basis.
-* `LinearMap.BilinForm.exists_det_toMatrix_eq_unit_sq_mul_det_mul_of_eq_sup` and
-  `LinearMap.BilinForm.isSquare_mul_det_mul_det_of_eq_span`: for blocks `c • A` and `c • A'`
-  left-orthogonal to the same submodule, assume `c`, `det A` and `det A'` are non-zero-divisors.
-  The Gram determinants of the sums are `q * det A` and `q * det A'` up to unit squares for
-  a common `q`, so the square test on `u * det A * det A'` passes to the sums.
+* {forward}`LinearMap.BilinForm.isSquare_det_toMatrix_iff`: whether a Gram determinant is a square
+  does not depend on the basis.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_sq_mul_det_toMatrix_eq_of_dvd_sub`: Gram determinants
+  under an approximate isometry agree up to a square and a factor in $`1 + 2rR`.
+* {forward}`LinearMap.BilinForm.exists_span_range_eq_of_equivalent_toBilin'`: an isometry of Gram
+  forms replaces a family by another of the prescribed Gram matrix with the same span.
+* {forward}`LinearMap.BilinForm.exists_det_toMatrix_eq_unit_sq_mul_det_of_eq_span`: the Gram
+  determinant of a linearly independent family agrees up to a unit square with that of its span in
+  any finite basis.
+* {forward}`LinearMap.BilinForm.exists_det_toMatrix_eq_unit_sq_mul_det_mul_of_eq_sup` and
+  {forward}`LinearMap.BilinForm.isSquare_mul_det_mul_det_of_eq_span`: for blocks $`c \cdot A` and
+  $`c \cdot A'` left-orthogonal to the same submodule, assume $`c`, $`\det A` and $`\det A'` are
+  non-zero-divisors. The Gram determinants of the sums are $`q \cdot \det A` and $`q \cdot \det A'`
+  up to unit squares for a common $`q`, so the square test on $`u \cdot \det A \cdot \det A'` passes
+  to the sums.
 -/
 
 public section
@@ -158,8 +168,9 @@ namespace RingHom
 
 variable {R S n : Type*} [CommSemiring R] [CommSemiring S] [Fintype n] [DecidableEq n]
 
-/-- A ring homomorphism `f` carries the value of the form `Matrix.toBilin' A` at `v` and `w` to the
-value of `Matrix.toBilin' (A.map f)` at `f ∘ v` and `f ∘ w`. -/
+/-- A ring homomorphism {lean}`f` carries the value of the form {lean}`Matrix.toBilin' A` at
+{lean}`v` and {lean}`w` to the value of {lean}`Matrix.toBilin' (A.map f)` at $`f \circ v` and
+$`f \circ w`. -/
 theorem map_toBilin'_apply (f : R →+* S) (A : Matrix n n R) (v w : n → R) :
     f (Matrix.toBilin' A v w) = Matrix.toBilin' (A.map f) (f ∘ v) (f ∘ w) := by
   simpa only [Matrix.toBilin'_apply'] using f.map_dotProduct_mulVec A v w
@@ -171,7 +182,7 @@ namespace LinearMap.BilinForm
 open Matrix Module
 
 /-- A bilinear form whose Gram matrix in some finite basis has a right inverse up to a
-non-zero-divisor `c` is left-separating, over any commutative semiring. -/
+non-zero-divisor {lean}`c` is left-separating, over any commutative semiring. -/
 theorem separatingLeft_of_toMatrix_mul_eq_smul {R M n : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] [Fintype n] [DecidableEq n] (B : LinearMap.BilinForm R M) (b : Basis n R M)
     {H : Matrix n n R} {c : R} (hc : c ∈ nonZeroDivisors R) (hH : B.toMatrix b * H = c • 1) :
@@ -195,9 +206,10 @@ end LinearMap.BilinForm
 
 namespace Matrix
 
-/-- Two square matrices over a non-associative semiring `R` are equal if their bilinear pairings
-`v x ⬝ᵥ (A *ᵥ v y)` agree on a family `v : X → (m → R)` whose images under an injective ring
-homomorphism `φ : R →+* K` into a commutative semiring `K` span `m → K`. -/
+/-- Two square matrices over a non-associative semiring {lean}`R` are equal if their bilinear
+pairings {lean}`fun x y ↦ v x ⬝ᵥ (A *ᵥ v y)` agree on a family $`v : X \to (m \to R)` whose images
+under an injective ring homomorphism {lean}`φ : R →+* K` into a commutative semiring {lean}`K` span
+$`m \to K`. -/
 theorem eq_of_dotProduct_mulVec_eq_of_span_range_comp {R K m X : Type*} [NonAssocSemiring R]
     [CommSemiring K] [Fintype m] {φ : R →+* K} (hφ : Function.Injective φ) {v : X → m → R}
     (hspan : Submodule.span K (Set.range fun x ↦ φ ∘ v x) = ⊤) {A B : Matrix m m R}
@@ -207,23 +219,24 @@ theorem eq_of_dotProduct_mulVec_eq_of_span_range_comp {R K m X : Type*} [NonAsso
     LinearMap.ext_on_range hspan fun x ↦ LinearMap.ext_on_range hspan fun y ↦ ?_)
   simp only [toLinearMap₂'_apply', ← RingHom.map_dotProduct_mulVec, h x y]
 
-/-- Over a nontrivial commutative semiring `R`, the standard form `∑ i, x i * y i` on `n → R` is
-alternating only when `n` is empty: it takes the value `1 ≠ 0` on every standard basis vector. -/
+/-- Over a nontrivial commutative semiring {lean}`R`, the standard form $`\sum_i x_i y_i` on
+$`n \to R` is alternating only when {lean}`n` is empty: it takes the value $`1 \ne 0` on every
+standard basis vector. -/
 @[simp]
 theorem isAlt_toBilin'_one_iff {n R : Type*} [Fintype n] [DecidableEq n] [CommSemiring R]
     [Nontrivial R] : (toBilin' (1 : Matrix n n R)).IsAlt ↔ IsEmpty n := by
   refine ⟨fun h => ⟨fun i => by simpa using h (Pi.single i 1)⟩, fun hn x => ?_⟩
   simp [Subsingleton.elim x 0]
 
-/-- Evaluating `Matrix.toBilin b A` on basis vectors `b i` and `b j` recovers the matrix entry
-`A i j`. -/
+/-- Evaluating {lean}`Matrix.toBilin b A` on basis vectors {lean}`b i` and {lean}`b j` recovers the
+matrix entry {lean}`A i j`. -/
 theorem toBilin_apply_basis {n R M : Type*} [Fintype n] [DecidableEq n] [CommSemiring R]
     [AddCommMonoid M] [Module R M] (b : Module.Basis n R M) (A : Matrix n n R) (i j : n) :
     Matrix.toBilin b A (b i) (b j) = A i j := by
   rw [← LinearMap.BilinForm.toMatrix_apply b, LinearMap.BilinForm.toMatrix_toBilin]
 
-/-- The standard bilinear form attached to the identity matrix in a finite basis `b` evaluates to
-the coordinate dot product `∑ i, b.repr x i * b.repr y i`. -/
+/-- The standard bilinear form attached to the identity matrix in a finite basis {lean}`b` evaluates
+to the coordinate dot product {lean}`∑ i, b.repr x i * b.repr y i`. -/
 theorem toBilin_one_apply {n R M : Type*} [Fintype n] [DecidableEq n] [CommSemiring R]
     [AddCommMonoid M] [Module R M] (b : Module.Basis n R M) (x y : M) :
     Matrix.toBilin b (1 : Matrix n n R) x y = ∑ i, b.repr x i * b.repr y i := by
@@ -241,7 +254,7 @@ theorem nondegenerate_toBilin_one {n R M : Type*} [Fintype n] [DecidableEq n] [C
     rw [((Matrix.isSymm_toBilin_iff_isSymm b).mpr Matrix.isSymm_one).eq]
     exact hy x⟩
 
-/-- Over a linearly ordered commutative semiring satisfying `ExistsAddOfLE` (in particular any
+/-- Over a linearly ordered commutative semiring satisfying {name}`ExistsAddOfLE` (in particular any
 linearly ordered commutative ring), the identity-matrix bilinear form in a finite basis has
 nonnegative diagonal values. -/
 theorem toBilin_one_apply_self_nonneg {n R M : Type*} [Fintype n] [DecidableEq n] [CommSemiring R]
@@ -283,8 +296,8 @@ end BilinearAlternation
 
 section BilinearSum
 
-/-- Summing a bilinear map `B` against the entries of `Wᵀ A W` on a family of vectors `e` is
-summing it against the entries of `A` on the vectors `∑ₖ Wᵢₖ eₖ`. -/
+/-- Summing a bilinear map {lean}`B` against the entries of $`W^T A W` on a family of vectors
+{lean}`e` is summing it against the entries of {lean}`A` on the vectors $`\sum_k W_{ik} e_k`. -/
 theorem sum_sum_transpose_mul_mul_smul_apply {R M N I J : Type*} [CommSemiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [Fintype I] [Fintype J]
     (A : Matrix I I R) (W : Matrix I J R) (B : M →ₗ[R] M →ₗ[R] N) (e : J → M) :
@@ -342,7 +355,7 @@ namespace TauCeti
 
 open Matrix
 
-/-- The hyperbolic plane `U` is unimodular. -/
+/-- The hyperbolic plane $`U` is unimodular. -/
 theorem isUnit_det_hyperbolic {R : Type*} [CommRing R] :
     IsUnit (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) R).det := by
   simp [det_fin_two_of]
@@ -355,8 +368,9 @@ open Matrix Module
 
 variable {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V] [Fintype ι] [DecidableEq ι]
 
-/-- The Gram matrix of a nondegenerate bilinear form in the `B`-dual basis of `b` is the inverse of
-the transpose of its Gram matrix in `b`. For a symmetric form this is the inverse Gram matrix. -/
+/-- The Gram matrix of a nondegenerate bilinear form in the {lean}`B`-dual basis of {lean}`b` is the
+inverse of the transpose of its Gram matrix in {lean}`b`. For a symmetric form this is the inverse
+Gram matrix. -/
 theorem toMatrix_dualBasis (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate) (b : Basis ι K V) :
     toMatrix (B.dualBasis hB b) B = (toMatrix b B)ᵀ⁻¹ := by
   refine (Matrix.inv_eq_left_inv ?_).symm
@@ -368,15 +382,16 @@ theorem toMatrix_dualBasis (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate) 
         rw [sum_apply_smul_apply_dualBasis B hB b, apply_dualBasis_left, Matrix.one_apply]
         simp only [eq_comm]
 
-/-- The Gram determinants of a nondegenerate bilinear form in a basis and in its `B`-dual basis
-are inverse to each other. -/
+/-- The Gram determinants of a nondegenerate bilinear form in a basis and in its {lean}`B`-dual
+basis are inverse to each other. -/
 theorem det_toMatrix_dualBasis_mul_det_toMatrix (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (b : Basis ι K V) : (toMatrix (B.dualBasis hB b) B).det * (toMatrix b B).det = 1 := by
   rw [toMatrix_dualBasis, det_nonsing_inv, det_transpose,
     Ring.inverse_mul_cancel _ (isUnit_iff_ne_zero.mpr ((nondegenerate_iff_det_ne_zero b).mp hB))]
 
-/-- **The dual basis through the inverse Gram matrix**: the `i`-th vector of the `B`-dual basis
-of `b` is `∑ⱼ (G⁻¹)ᵢⱼ bⱼ`, where `G = (B (b i) (b j))` is the Gram matrix of `B` in `b`. -/
+/-- *The dual basis through the inverse Gram matrix*: the {lean}`i`-th vector of the {lean}`B`-dual
+basis of {lean}`b` is $`\sum_j (G^{-1})_{ij} b_j`, where $`G = (B(b(i), b(j)))` is the Gram matrix
+of {lean}`B` in {lean}`b`. -/
 theorem dualBasis_apply_eq_sum_inv_toMatrix_smul (B : LinearMap.BilinForm K V)
     (hB : B.Nondegenerate) (b : Basis ι K V) (i : ι) :
     B.dualBasis hB b i = ∑ j, (toMatrix b B)⁻¹ i j • b j := by
@@ -386,9 +401,9 @@ theorem dualBasis_apply_eq_sum_inv_toMatrix_smul (B : LinearMap.BilinForm K V)
   simp_rw [← toMatrix_apply, toMatrix_dualBasis, ← Matrix.transpose_nonsing_inv,
     Matrix.transpose_apply]
 
-/-- **Coordinates from pairings.** For a bilinear pairing `B : M₁ →ₗ[R] M₂ →ₗ[R] R` whose Gram
-matrix `G = toMatrix₂ b₁ b₂ B` in finite bases `b₁`, `b₂` has unit determinant, the `k`-th
-coordinate of `v : M₂` in `b₂` is `∑ l, G⁻¹ k l * B (b₁ l) v`. -/
+/-- *Coordinates from pairings.* For a bilinear pairing {lean}`B : M₁ →ₗ[R] M₂ →ₗ[R] R` whose Gram
+matrix $`G` = {lean}`toMatrix₂ b₁ b₂ B` in finite bases {lean}`b₁`, {lean}`b₂` has unit determinant,
+the {lean}`k`-th coordinate of $`v : M_2` in {lean}`b₂` is $`\sum_l G^{-1}_{kl} \, B(b_1(l), v)`. -/
 theorem _root_.LinearMap.repr_eq_sum_inv_toMatrix₂_mul_apply {R M₁ M₂ ι : Type*} [CommRing R]
     [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂] [Fintype ι] [DecidableEq ι]
     (B : M₁ →ₗ[R] M₂ →ₗ[R] R) (b₁ : Basis ι R M₁) (b₂ : Basis ι R M₂)
@@ -402,9 +417,9 @@ theorem _root_.LinearMap.repr_eq_sum_inv_toMatrix₂_mul_apply {R M₁ M₂ ι :
   let := G.invertibleOfIsUnitDet hB
   simpa only [Matrix.mulVec_apply_eq_sum] using congrFun (Matrix.inv_mulVec_eq_vec hG).symm k
 
-/-- **Coordinates from pairings.** For a nondegenerate bilinear form `B` over a field and a basis
-`b`, the `k`-th coordinate of a vector `v` is `∑ l, B^(kl) B(b l, v)`, where `B^(kl)` is the
-inverse of the Gram matrix `B_ij = B(b i, b j)`. -/
+/-- *Coordinates from pairings.* For a nondegenerate bilinear form {lean}`B` over a field and a
+basis {lean}`b`, the {lean}`k`-th coordinate of a vector {lean}`v` is $`\sum_l B^{kl} B(b(l), v)`,
+where $`B^{kl}` is the inverse of the Gram matrix $`B_{ij} = B(b i, b j)`. -/
 theorem Nondegenerate.repr_eq_sum_inv_toMatrix₂_mul_apply {K V ι : Type*} [Field K]
     [AddCommMonoid V] [Module K V] [Fintype ι] [DecidableEq ι] {B : LinearMap.BilinForm K V}
     (hB : B.Nondegenerate) (b : Basis ι K V) (v : V) (k : ι) :
@@ -413,7 +428,7 @@ theorem Nondegenerate.repr_eq_sum_inv_toMatrix₂_mul_apply {K V ι : Type*} [Fi
     (isUnit_iff_ne_zero.2 ((LinearMap.nondegenerate_iff_det_ne_zero b).1 hB)) v k
 
 /-- A bilinear form whose Gram matrix in some finite basis has a right inverse up to a
-non-zero-divisor `c` is nondegenerate, over any commutative ring. -/
+non-zero-divisor {lean}`c` is nondegenerate, over any commutative ring. -/
 theorem nondegenerate_of_toMatrix_mul_eq_smul {R M n : Type*} [CommRing R] [AddCommMonoid M]
     [Module R M] [Fintype n] [DecidableEq n] (B : LinearMap.BilinForm R M) (b : Basis n R M)
     {H : Matrix n n R} {c : R} (hc : c ∈ nonZeroDivisors R) (hH : B.toMatrix b * H = c • 1) :
@@ -424,15 +439,15 @@ theorem nondegenerate_of_toMatrix_mul_eq_smul {R M n : Type*} [CommRing R] [AddC
     separatingLeft_toMatrix_iff]
   exact B.separatingLeft_of_toMatrix_mul_eq_smul b hc hH
 
-/-- A bilinear form on `n → R` over a domain is nondegenerate if and only if the determinant of its
-Gram matrix is nonzero. -/
+/-- A bilinear form on $`n \to R` over a domain is nondegenerate if and only if the determinant of
+its Gram matrix is nonzero. -/
 theorem nondegenerate_iff_det_toMatrix'_ne_zero {R n : Type*} [CommRing R] [IsDomain R] [Fintype n]
     [DecidableEq n] {B : LinearMap.BilinForm R (n → R)} :
     B.Nondegenerate ↔ (toMatrix' B).det ≠ 0 := by
   rw [← Matrix.nondegenerate_iff_det_ne_zero, nondegenerate_toMatrix'_iff]
 
-/-- If the Gram matrix `A` of a bilinear form `B` on `n → R` has unit determinant, pairing with
-`A⁻¹ y` is the dot product with `y`: `B (x, A⁻¹ y) = x ⬝ᵥ y`. -/
+/-- If the Gram matrix $`A` of a bilinear form {lean}`B` on $`n \to R` has unit determinant, pairing
+with $`A^{-1} y` is the dot product with {lean}`y`: $`B(x, A^{-1} y) = x \cdot y`. -/
 theorem apply_inv_toMatrix'_mulVec {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
     {B : LinearMap.BilinForm R (n → R)} (hB : IsUnit (toMatrix' B).det) (x y : n → R) :
     B x ((toMatrix' B)⁻¹ *ᵥ y) = x ⬝ᵥ y := by
@@ -445,10 +460,10 @@ open LinearMap (BilinForm)
 
 variable {R : Type*} [CommSemiring R]
 
-/-- **The Gram matrix of an orthogonal sum.** If `M` is the internal direct sum of submodules
-`P i` which are pairwise orthogonal for `B`, the Gram matrix of `B` in the basis collected from
-bases `d i` of the `P i` is block diagonal, with blocks the Gram matrices of the restrictions of
-`B` to the `P i`. -/
+/-- *The Gram matrix of an orthogonal sum.* If {lean}`M` is the internal direct sum of submodules
+$`P(i)` which are pairwise orthogonal for {lean}`B`, the Gram matrix of {lean}`B` in the basis
+collected from bases $`d(i)` of the $`P(i)` is block diagonal, with blocks the Gram matrices of the
+restrictions of {lean}`B` to the $`P(i)`. -/
 theorem toMatrix_collectedBasis {M o : Type*} [AddCommMonoid M] [Module R M] [Fintype o]
     [DecidableEq o] {B : BilinForm R M} {P : o → Submodule R M} (hP : DirectSum.IsInternal P)
     (horth : ∀ i i', i ≠ i' → ∀ x ∈ P i, ∀ y ∈ P i', B x y = 0) {α : o → Type*}
@@ -463,9 +478,9 @@ theorem toMatrix_collectedBasis {M o : Type*} [AddCommMonoid M] [Module R M] [Fi
   · rw [Matrix.blockDiagonal'_apply_ne _ _ _ hii]
     exact horth _ _ hii _ (d i a).property _ (d i' a').property
 
-/-- If two forms are pairwise orthogonal across a family of submodules `P i` of which `M` is the
-internal direct sum, and their Gram matrices in bases `d i` of the `P i` multiply to `c • 1`, then
-so do their Gram matrices in the collected basis. -/
+/-- If two forms are pairwise orthogonal across a family of submodules $`P(i)` of which {lean}`M` is
+the internal direct sum, and their Gram matrices in bases $`d(i)` of the $`P(i)` multiply to
+$`c \cdot 1`, then so do their Gram matrices in the collected basis. -/
 theorem toMatrix_collectedBasis_mul_toMatrix_collectedBasis {M o : Type*} [AddCommMonoid M]
     [Module R M] [Fintype o] [DecidableEq o] {B D : BilinForm R M} {P : o → Submodule R M}
     (hP : DirectSum.IsInternal P) (hB : ∀ i i', i ≠ i' → ∀ x ∈ P i, ∀ y ∈ P i', B x y = 0)
@@ -479,9 +494,10 @@ theorem toMatrix_collectedBasis_mul_toMatrix_collectedBasis {M o : Type*} [AddCo
   rwa [Matrix.blockDiagonal'_one] at this
 
 open scoped DirectSum in
-/-- If two forms are pairwise orthogonal across a family of submodules `N i` of which `M` is the
-internal direct sum, finitely many of them nonzero, and their Gram matrices in some basis of each
-nonzero `N i` multiply to `c • 1`, then so do their Gram matrices in some basis of `M`. -/
+/-- If two forms are pairwise orthogonal across a family of submodules $`N(i)` of which {lean}`M` is
+the internal direct sum, finitely many of them nonzero, and their Gram matrices in some basis of
+each nonzero $`N(i)` multiply to $`c \cdot 1`, then so do their Gram matrices in some basis of
+{lean}`M`. -/
 theorem exists_basis_toMatrix_mul_toMatrix_eq_smul_of_isInternal {M : Type*} {o : Type u}
     [AddCommMonoid M] [Module R M] [DecidableEq o] {B D : BilinForm R M} {N : o → Submodule R M}
     (hN : DirectSum.IsInternal N) (hfin : {i | N i ≠ ⊥}.Finite)
@@ -502,9 +518,10 @@ theorem exists_basis_toMatrix_mul_toMatrix_eq_smul_of_isInternal {M : Type*} {o 
   · exact fun i i' hii ↦ hB i i' fun h ↦ hii (Subtype.ext h)
   · exact fun i i' hii ↦ hD i i' fun h ↦ hii (Subtype.ext h)
 
-/-- Suppose the finite subfamily `N i` indexed by `i ∈ s` is independent and pairwise orthogonal
-for both `B` and `D`. If the Gram matrices multiply to `c • 1` in some basis of each selected
-submodule, the same holds in some basis of their supremum. No condition is imposed outside `s`. -/
+/-- Suppose the finite subfamily $`N(i)` indexed by $`i \in s` is independent and pairwise
+orthogonal for both {lean}`B` and {lean}`D`. If the Gram matrices multiply to $`c \cdot 1` in some
+basis of each selected submodule, the same holds in some basis of their supremum. No condition is
+imposed outside {lean}`s`. -/
 theorem exists_basis_restrict_biSup_toMatrix_mul_toMatrix_eq_smul {R M : Type*} {o : Type u}
     [CommRing R] [AddCommMonoid M] [Module R M] {B D : BilinForm R M} {N : o → Submodule R M}
     {s : Set o} (hs : s.Finite) (hN : iSupIndep fun i : s ↦ N i)
@@ -550,9 +567,10 @@ open LinearMap (BilinForm)
 variable {R M₁ M₂ ι κ : Type*} [CommRing R] [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂]
   [Module R M₂] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- One direction of `LinearMap.BilinForm.equivalent_iff_equivalent_of_toMatrix_mul_eq_smul`. If
-`e` is an isometry with matrix `P`, the contragredient map, with matrix the inverse transpose of
-`P`, carries `D₁` to `D₂`. -/
+/-- One direction of
+{forward}`LinearMap.BilinForm.equivalent_iff_equivalent_of_toMatrix_mul_eq_smul`. If $`e` is an
+isometry with matrix $`P`, the contragredient map, with matrix the inverse transpose of $`P`,
+carries {lean}`D₁` to {lean}`D₂`. -/
 private theorem Equivalent.of_toMatrix_mul_eq_smul {B₁ D₁ : BilinForm R M₁}
     {B₂ D₂ : BilinForm R M₂} (b₁ : Basis ι R M₁) (b₂ : Basis κ R M₂) {c : R}
     (hc : c ∈ nonZeroDivisors R) (h₁ : B₁.toMatrix b₁ * D₁.toMatrix b₁ = c • 1)
@@ -584,11 +602,12 @@ private theorem Equivalent.of_toMatrix_mul_eq_smul {B₁ D₁ : BilinForm R M₁
       Matrix.transpose_transpose, hX]
   exact ⟨{ toLinearEquiv := f, map_app' := fun x y ↦ by simpa using LinearMap.congr_fun₂ hf x y }⟩
 
-/-- **Isometry classes of forms and of their scaled duals.** Let `c` be a non-zero-divisor, and
-let `B₁, D₁` and `B₂, D₂` be bilinear forms whose Gram matrices in bases `b₁` and `b₂` multiply to
-`c • 1`. Then `B₁` and `B₂` are isometric exactly when `D₁` and `D₂` are. On a lattice, `D` is
-the form `c B⁻¹` transported from the dual lattice, so the isometry class of a nondegenerate form
-determines that of its `c`-scaled dual and conversely. -/
+/-- *Isometry classes of forms and of their scaled duals.* Let {lean}`c` be a non-zero-divisor, and
+let $`B_1, D_1` and $`B_2, D_2` be bilinear forms whose Gram matrices in bases {lean}`b₁` and
+{lean}`b₂` multiply to $`c \cdot 1`. Then {lean}`B₁` and {lean}`B₂` are isometric exactly when
+{lean}`D₁` and {lean}`D₂` are. On a lattice, $`D` is the form $`c B^{-1}` transported from the dual
+lattice, so the isometry class of a nondegenerate form determines that of its {lean}`c`-scaled dual
+and conversely. -/
 theorem equivalent_iff_equivalent_of_toMatrix_mul_eq_smul {B₁ D₁ : BilinForm R M₁}
     {B₂ D₂ : BilinForm R M₂} (b₁ : Basis ι R M₁) (b₂ : Basis κ R M₂) {c : R}
     (hc : c ∈ nonZeroDivisors R) (h₁ : B₁.toMatrix b₁ * D₁.toMatrix b₁ = c • 1)
@@ -603,7 +622,7 @@ section Alternating
 
 open LinearMap (BilinForm)
 
-/-- The Gram matrix of an alternating bilinear form is of the form `Z - Zᵀ`. -/
+/-- The Gram matrix of an alternating bilinear form is of the form $`Z - Z^T`. -/
 theorem exists_toMatrix_eq_sub_transpose_of_isAlt {R M ι : Type*} [CommRing R] [AddCommMonoid M]
     [Module R M] [Fintype ι] [DecidableEq ι] (b : Basis ι R M) {D : BilinForm R M}
     (hD : D.IsAlt) : ∃ Z : Matrix ι ι R, D.toMatrix b = Z - Zᵀ := by
@@ -623,8 +642,8 @@ section GramDeterminant
 
 open LinearMap (BilinForm)
 
-/-- The Gram matrix `BilinForm.toMatrix b B` of a bilinear form is its matrix
-`LinearMap.toMatrix₂ b b B` as a bilinear map, with the basis `b` in both arguments. -/
+/-- The Gram matrix {lean}`BilinForm.toMatrix b B` of a bilinear form is its matrix
+{lean}`LinearMap.toMatrix₂ b b B` as a bilinear map, with the basis {lean}`b` in both arguments. -/
 theorem toMatrix_eq_toMatrix₂ {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [Fintype ι] [DecidableEq ι] (b : Basis ι R M) (B : BilinForm R M) :
     BilinForm.toMatrix b B = LinearMap.toMatrix₂ b b B :=
@@ -707,12 +726,13 @@ theorem isSquare_det_toMatrix_iff {ι κ : Type*} [Fintype ι] [DecidableEq ι] 
   rw [hu]
   exact u.isUnit.isSquare_sq_mul_iff
 
-/-- **Gram determinants under approximate isometries.** Let `B` and `C` be symmetric, and let `b₀`
-be a finite basis of the domain of `C` whose Gram matrix times a matrix `H` is `a • 1`. Let `φ`
-carry `C` to `B` modulo `a * r`, where `2 ∣ r`, and suppose that `H` has even diagonal or that `φ`
-also carries the self-pairings modulo `2 * (a * r)`. Then in any bases of the same size, the Gram
-determinants `d` of `B` and `d'` of `C` satisfy `c ^ 2 * d = (1 + 2 r t) * d'` for some `c` and
-`t`. -/
+/-- *Gram determinants under approximate isometries.* Let {lean}`B` and {lean}`C` be symmetric, and
+let {lean}`b₀` be a finite basis of the domain of {lean}`C` whose Gram matrix times a matrix
+{lean}`H` is $`a \cdot 1`. Let {lean}`φ` carry {lean}`C` to {lean}`B` modulo $`a \cdot r`, where
+$`2 \mid r`, and suppose that {lean}`H` has even diagonal or that {lean}`φ` also carries the
+self-pairings modulo $`2 \cdot (a \cdot r)`. Then in any bases of the same size, the Gram
+determinants $`d` of {lean}`B` and $`d'` of {lean}`C` satisfy $`c^2 d = (1 + 2rt) d'` for
+some $`c` and $`t`. -/
 theorem IsSymm.exists_sq_mul_det_toMatrix_eq_of_dvd_sub {N : Type*}
     [AddCommMonoid N] [Module R N] {C : BilinForm R N} (hB : B.IsSymm) (hC : C.IsSymm)
     {a r : R} (h2 : 2 ∣ r) {ι₀ : Type*} [Fintype ι₀]
@@ -758,9 +778,9 @@ section Semiring
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {B : BilinForm R M}
 
-/-- **Transporting a family along an isometry of Gram forms.** If a family `v` has Gram matrix
-`G`, and the forms `Matrix.toBilin' G` and `Matrix.toBilin' G'` are isometric, then some family `v'`
-spanning the same submodule as `v` has Gram matrix `G'`. -/
+/-- *Transporting a family along an isometry of Gram forms.* If a family {lean}`v` has Gram matrix
+{lean}`G`, and the forms {lean}`Matrix.toBilin' G` and {lean}`Matrix.toBilin' G'` are isometric,
+then some family $`v'` spanning the same submodule as {lean}`v` has Gram matrix {lean}`G'`. -/
 theorem exists_span_range_eq_of_equivalent_toBilin' {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] {v : ι → M} {G : Matrix ι ι R} {G' : Matrix κ κ R}
     (hG : ∀ i j, B (v i) (v j) = G i j)
@@ -781,8 +801,9 @@ theorem exists_span_range_eq_of_equivalent_toBilin' {ι κ : Type*} [Fintype ι]
   · rw [Set.range_comp' Φ b, ← Submodule.map_span, b.span_eq, Submodule.map_top,
       Fintype.range_linearCombination]
 
-/-- The Gram matrix of the concatenation of two mutually orthogonal families `v` and `t`, with
-Gram matrices `c * A` and `c * G`, is `c` times the block-diagonal matrix of `A` and `G`. -/
+/-- The Gram matrix of the concatenation of two mutually orthogonal families {lean}`v` and
+{lean}`t`, with Gram matrices $`c \cdot A` and $`c \cdot G`, is {lean}`c` times the block-diagonal
+matrix of {lean}`A` and {lean}`G`. -/
 theorem IsRefl.apply_sum_elim_eq_mul_fromBlocks (hB : B.IsRefl) {c : R} {ι κ : Type*}
     {v : ι → M} {t : κ → M} {A : Matrix ι ι R} {G : Matrix κ κ R}
     (hA : ∀ i j, B (v i) (v j) = c * A i j) (hG : ∀ i j, B (t i) (t j) = c * G i j)
@@ -794,9 +815,9 @@ end Semiring
 
 variable {R M : Type*} [CommRing R] [AddCommMonoid M] [Module R M] {B : BilinForm R M}
 
-/-- **The Gram determinant of the span of an independent family.** If a finite linearly independent
-family `v` has Gram matrix `G`, the Gram determinant in every finite basis of its span differs
-from `det G` by the square of a unit. The form may be degenerate on the span. -/
+/-- *The Gram determinant of the span of an independent family.* If a finite linearly independent
+family {lean}`v` has Gram matrix {lean}`G`, the Gram determinant in every finite basis of its span
+differs from {lean}`det G` by the square of a unit. The form may be degenerate on the span. -/
 theorem exists_det_toMatrix_eq_unit_sq_mul_det_of_eq_span {ι ν : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype ν] [DecidableEq ν] {v : ι → M} {G : Matrix ι ι R} (hG : ∀ i j, B (v i) (v j) = G i j)
     (hli : LinearIndependent R v) {P : Submodule R M} (hP : P = Submodule.span R (Set.range v))
@@ -814,8 +835,8 @@ section Stabilization
 variable {ι ν : Type*} [Fintype ι] [DecidableEq ι] [Fintype ν] [DecidableEq ν]
   {v : ι → M} {G : Matrix ι ι R} {T P : Submodule R M}
 
-/-- Adjoining the standard form on `ι → R` leaves the determinant unchanged. Regrouping the
-summands then splits off the Gram determinant of `v`, up to a unit square. -/
+/-- Adjoining the standard form on $`\iota \to R` leaves the determinant unchanged. Regrouping the
+summands then splits off the Gram determinant of {lean}`v`, up to a unit square. -/
 private theorem exists_det_toMatrix_eq_of_stabilization
     (hG : ∀ i j, B (v i) (v j) = G i j) (hvt : ∀ i, ∀ x ∈ T, B (v i) x = 0)
     (e : ((ι → R) × ↥T) ≃ₗ[R] ↥P)
@@ -847,12 +868,13 @@ private theorem exists_det_toMatrix_eq_of_stabilization
 
 end Stabilization
 
-/-- **Exchanging a block orthogonal to a common submodule.** Let `v` and `v'` have Gram matrices
-`c • A` and `c • A'`, where `c`, `det A` and `det A'` are non-zero-divisors. Suppose both families
-are left-orthogonal to `T`. In arbitrary finite bases of `P = span v ⊔ T` and `P' = span v' ⊔ T`,
-the Gram determinants are `q * det A` and `q * det A'` up to unit squares, with the same `q`.
-In particular, multiplying each by the other block's determinant gives equal results up to a
-unit square. No symmetry of `B` or freeness of `T` is required. -/
+/-- *Exchanging a block orthogonal to a common submodule.* Let {lean}`v` and {lean}`v'` have Gram
+matrices $`c \cdot A` and $`c \cdot A'`, where {lean}`c`, {lean}`det A` and {lean}`det A'` are
+non-zero-divisors. Suppose both families are left-orthogonal to {lean}`T`. In arbitrary finite bases
+of $`P = \operatorname{span}(v) \sqcup T` and $`P' = \operatorname{span}(v') \sqcup T`, the Gram
+determinants are $`q \cdot \det A` and $`q \cdot \det A'` up to unit squares, with the same $`q`. In
+particular, multiplying each by the other block's determinant gives equal results up to a unit
+square. No symmetry of {lean}`B` or freeness of {lean}`T` is required. -/
 theorem exists_det_toMatrix_eq_unit_sq_mul_det_mul_of_eq_sup {c : R}
     (hc : c ∈ nonZeroDivisors R) {ι ν ν' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ν]
     [DecidableEq ν] [Fintype ν'] [DecidableEq ν'] {v v' : ι → M} {A A' : Matrix ι ι R}
@@ -883,10 +905,11 @@ theorem exists_det_toMatrix_eq_unit_sq_mul_det_mul_of_eq_sup {c : R}
   · rw [hr, Matrix.det_smul, mul_right_comm (c ^ Fintype.card ι)]
   · rw [hs, Matrix.det_smul, mul_right_comm (c ^ Fintype.card ι)]
 
-/-- **Exchanging a block of an orthogonal sum.** Let `v` and `v'` be families with Gram matrices
-`c • A` and `c • A'`, both left-orthogonal to a family `t`, where `c`, `det A` and `det A'` are
-non-zero-divisors. If `u * det A * det A'` is a square, then so is `u` times the product of the
-Gram determinants of the spans `P` of `v` and `t` and `P'` of `v'` and `t`, in any finite bases. -/
+/-- *Exchanging a block of an orthogonal sum.* Let {lean}`v` and {lean}`v'` be families with Gram
+matrices $`c \cdot A` and $`c \cdot A'`, both left-orthogonal to a family {lean}`t`, where
+{lean}`c`, {lean}`det A` and {lean}`det A'` are non-zero-divisors. If {lean}`u * det A * det A'` is
+a square, then so is {lean}`u` times the product of the Gram determinants of the spans {lean}`P` of
+{lean}`v` and {lean}`t` and {lean}`P'` of {lean}`v'` and {lean}`t`, in any finite bases. -/
 theorem isSquare_mul_det_mul_det_of_eq_span {c u : R}
     (hc : c ∈ nonZeroDivisors R) {ι κ ν ν' : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype ν] [DecidableEq ν] [Fintype ν'] [DecidableEq ν']

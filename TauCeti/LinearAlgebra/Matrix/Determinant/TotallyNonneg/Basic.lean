@@ -35,6 +35,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyNonneg
 public import TauCeti.LinearAlgebra.Matrix.CornerBlockSucc
 import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 
+set_option doc.verso true
+
 /-!
 # Products and corner extensions of totally nonnegative matrices
 
@@ -43,9 +45,14 @@ scalar as a separate first diagonal block also preserves total nonnegativity, as
 triangular matrix of ones. These operations allow inductive matrix factorizations to certify
 nonnegativity of all minors.
 
-The corner-extension argument is adapted from `isTotallyNonneg_blockDiagOne` in
-`lean/Conjectures/WangYangFussNarayanaMatrix.lean` of
-https://github.com/1337isnot1337/solved-conjectures, commit `f4dc8be` (MIT).
+The corner-extension argument is adapted from the source's lemma on total nonnegativity of a
+block-diagonal extension by one in
+[lean/Conjectures/WangYangFussNarayanaMatrix.lean][WangYangFussNarayanaMatrix] of
+https://github.com/1337isnot1337/solved-conjectures, commit [f4dc8be][solvedconjectures-f4dc8be]
+(MIT).
+
+[WangYangFussNarayanaMatrix]: https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/lean/Conjectures/WangYangFussNarayanaMatrix.lean
+[solvedconjectures-f4dc8be]: https://github.com/1337isnot1337/solved-conjectures/tree/f4dc8bea4f4825e446450029d9e74c75c0ca1742
 -/
 
 public section

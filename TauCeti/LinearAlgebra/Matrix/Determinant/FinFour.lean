@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant of a `4 × 4` matrix
+# The determinant of a $`4 \times 4` matrix
 
-This file expands the determinant of a `4 × 4` matrix along its first row into the products of its
-entries, extending Mathlib's `Matrix.det_fin_two` and `Matrix.det_fin_three`. It turns identities
-between volumes of four vectors in an oriented four-space into polynomial identities in their
-coordinates.
+This file expands the determinant of a $`4 \times 4` matrix along its first row into the products of
+its entries, extending Mathlib's {name}`Matrix.det_fin_two` and {name}`Matrix.det_fin_three`. It
+turns identities between volumes of four vectors in an oriented four-space into polynomial
+identities in their coordinates.
 
 ## Main results
 
-* `Matrix.det_fin_four`: the determinant of a `4 × 4` matrix, expanded.
+* {forward}`Matrix.det_fin_four`: the determinant of a $`4 \times 4` matrix, expanded.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant of a `4 × 4` matrix, expanded along the first row. -/
+/-- The determinant of a $`4 \times 4` matrix, expanded along the first row. -/
 theorem det_fin_four (m : Matrix (Fin 4) (Fin 4) R) : m.det =
     m 0 0 * (m 1 1 * (m 2 2 * m 3 3 - m 2 3 * m 3 2) - m 1 2 * (m 2 1 * m 3 3 - m 2 3 * m 3 1)
       + m 1 3 * (m 2 1 * m 3 2 - m 2 2 * m 3 1))

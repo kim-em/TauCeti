@@ -13,29 +13,37 @@ import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with irreducible residual characteristic polynomial
 
-Over any commutative local ring `R` with finite residue field, for every positive dimension `N`
-there exists an `N × N` matrix over `R` whose reduction to `IsLocalRing.ResidueField R` has
-irreducible characteristic polynomial (`Matrix.exists_irreducible_charpoly_residue`).
+Over any commutative local ring $`R` with finite residue field, for every positive dimension $`N`
+there exists an $`N \times N` matrix over $`R` whose reduction to {name}`IsLocalRing.ResidueField`
+of $`R` has irreducible characteristic polynomial
+({forward}`Matrix.exists_irreducible_charpoly_residue`).
 
 ## Provenance
 
-Adapts `New.Variety.exists_irreducible_charpoly_residue` from
-`src/Lib/GaloisRep/Main/CuspidalTypes.lean` in `grh-lean`
-(<https://github.com/lsernau/grh-lean>, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from rings of integers of local fields to arbitrary
-commutative local rings with finite residue field.
+Adapts the source's theorem on residue reductions with irreducible characteristic polynomial (in the
+namespace New.Variety) from [src/Lib/GaloisRep/Main/CuspidalTypes.lean][CuspidalTypes] in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
+rings of integers of local fields to arbitrary commutative local rings with finite residue field.
+
+[CuspidalTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace Matrix
 
-/-- Over any commutative local ring with finite residue field, for every `N ≥ 1` there exists an
-`N × N` matrix whose reduction to the residue field has irreducible characteristic polynomial. -/
+/-- Over any commutative local ring with finite residue field, for every $`N \ge 1` there exists an
+$`N \times N` matrix whose reduction to the residue field has irreducible characteristic polynomial.
+-/
 theorem exists_irreducible_charpoly_residue {R : Type*} [CommRing R] [IsLocalRing R]
     [Finite (IsLocalRing.ResidueField R)] (N : ℕ) [NeZero N] :
     ∃ b : Matrix (Fin N) (Fin N) R, Irreducible (b.map (IsLocalRing.residue R)).charpoly := by

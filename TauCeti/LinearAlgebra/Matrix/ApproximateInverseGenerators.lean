@@ -34,11 +34,10 @@ approximate inverses see {module -checked}`TauCeti.Analysis.Matrix.ApproximateIn
 * {forward}`Matrix.exists_finset_card_add_card_le_finrank_and_smul_top_le_sup_span`: the generator
   bound.
 
-This is the generator bound used for the edge pairing in lsernau/grh-lean,
-the source file on elementary divisors,
-the source's lemma New.exists\_finset\_card\_le\_smul\_top\_le\_sup\_span (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1); Copyright 2026 Anthropic,
-PBC; Apache 2.0).
-Adapted from Tau Ceti PR #50400 by sqrt-of-2.
+This is the generator bound used for the edge pairing in lsernau/grh-lean, the source file on
+elementary divisors, the source's lemma New.exists\_finset\_card\_le\_smul\_top\_le\_sup\_span
+(revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1); Copyright 2026 Anthropic,
+PBC; Apache 2.0). Adapted from Tau Ceti PR #50400 by sqrt-of-2.
 -/
 
 public section

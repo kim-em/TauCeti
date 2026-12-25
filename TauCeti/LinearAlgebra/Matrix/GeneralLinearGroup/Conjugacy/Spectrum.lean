@@ -10,29 +10,34 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.Algebra.Group.Conj
 import TauCeti.LinearAlgebra.Matrix.JordanBlock.JordanForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy classes of matrices with prescribed eigenvalues
 
-Let `L` be an algebraically closed field. The Jordan form of a square matrix `A` over `L` has only
-the entries `0`, `1` and the eigenvalues of `A`. Hence the matrices with eigenvalues in a fixed
-finite set form finitely many conjugacy classes. Conjugation is by invertible matrices, and the
-matrices themselves need not be invertible. For the set `{0}` these are the nilpotent classes.
+Let $`L` be an algebraically closed field. The Jordan form of a square matrix $`A` over $`L` has
+only the entries $`0`, $`1` and the eigenvalues of $`A`. Hence the matrices with eigenvalues in a
+fixed finite set form finitely many conjugacy classes. Conjugation is by invertible matrices, and
+the matrices themselves need not be invertible. For the set $`\{0\}` these are the nilpotent
+classes.
 
-For invertible matrices the same holds in the general linear group. The set `{1}` gives the
+For invertible matrices the same holds in the general linear group. The set $`\{1\}` gives the
 finiteness of the unipotent classes. Fargues and Scholze use this finiteness, for reductive groups,
 in the proof of Lemma VIII.1.4. A set of roots of unity of bounded order contains the eigenvalues of
-each invertible matrix that is conjugate to its `q`-th power, for a fixed `q ≥ 2` and a fixed size.
+each invertible matrix that is conjugate to its $`q`-th power, for a fixed $`q \ge 2` and a fixed
+size.
 
 ## Main declarations
 
-* `Set.Finite.conjClasses_matrix_of_spectrum_subset`: finitely many classes of matrices.
-* `Set.Finite.conjClasses_generalLinearGroup_of_spectrum_subset`: finitely many classes in the
-  general linear group.
+* {forward}`Set.Finite.conjClasses_matrix_of_spectrum_subset`: finitely many classes of matrices.
+* {forward}`Set.Finite.conjClasses_generalLinearGroup_of_spectrum_subset`: finitely many classes in
+  the general linear group.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, proof of
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, proof of
   Lemma VIII.1.4, for the case of the unipotent classes.
 -/
 
@@ -44,7 +49,7 @@ namespace Set.Finite
 
 variable {ι L : Type*} [Fintype ι] [DecidableEq ι] [Field L] [IsAlgClosed L]
 
-/-- **The matrices with eigenvalues in a fixed finite set form finitely many conjugacy classes**
+/-- *The matrices with eigenvalues in a fixed finite set form finitely many conjugacy classes*
 under the invertible matrices. -/
 theorem conjClasses_matrix_of_spectrum_subset {S : Set L} (hS : S.Finite) :
     {c : ConjClasses (Matrix ι ι L) | ∃ A : Matrix ι ι L, spectrum L A ⊆ S ∧
@@ -59,8 +64,8 @@ theorem conjClasses_matrix_of_spectrum_subset {S : Set L} (hS : S.Finite) :
   exact ⟨B, fun i j ↦ Set.insert_subset_insert (Set.insert_subset_insert hA) (h i j),
     ConjClasses.mk_eq_mk_iff_isConj.mpr hB⟩
 
-/-- **The invertible matrices with eigenvalues in a fixed finite set form finitely many conjugacy
-classes** in the general linear group. -/
+/-- *The invertible matrices with eigenvalues in a fixed finite set form finitely many conjugacy
+classes* in the general linear group. -/
 theorem conjClasses_generalLinearGroup_of_spectrum_subset {S : Set L} (hS : S.Finite) :
     {c : ConjClasses (GL ι L) | ∃ u : GL ι L, spectrum L u.val ⊆ S ∧
       ConjClasses.mk u = c}.Finite := by

@@ -11,47 +11,53 @@ public import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Normed.Field.Lemmas
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Topology.Algebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Value iteration for the discrete Riccati map
 
-For a positive semidefinite `Q` and a positive definite `R`, the iterates
-`(riccatiMap A C Q R)^[j] 0` of the discrete Riccati map from `0` are nondecreasing in the Loewner
-order. If they converge, their limit `P` is positive semidefinite, solves the discrete algebraic
-Riccati equation `riccatiMap A C Q R P = P`, and lies below every positive semidefinite solution.
+For a positive semidefinite $`Q` and a positive definite $`R`, the iterates
+$`\operatorname{riccatiMap}(A, C, Q, R)^{j}(0)` of the discrete Riccati map from $`0` are
+nondecreasing in the Loewner order. If they converge, their limit $`P` is positive semidefinite,
+solves the discrete algebraic Riccati equation $`\operatorname{riccatiMap}(A, C, Q, R, P) = P`, and
+lies below every positive semidefinite solution.
 
-For the transposed pair `(Aᵀ, Bᵀ)`, `riccatiMap Aᵀ Bᵀ Q R` is the control Riccati map of the
-linear-quadratic regulator for `x ↦ A x + B u`, and its iterates from `0` are the cost-to-go
-matrices of finite horizons with no terminal cost (`TauCeti.valueMatrix_const`); the iteration is
-then called value iteration. For `(A, C)` itself the iterates are the predicted covariances of the
-Kalman filter. The statements are made for any `A` and `C` and so cover both.
+For the transposed pair $`(A^T, B^T)`, $`\operatorname{riccatiMap}(A^T, B^T, Q, R)` is the control
+Riccati map of the linear-quadratic regulator for $`x \mapsto A x + B u`, and its iterates from $`0`
+are the cost-to-go matrices of finite horizons with no terminal cost
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Control.Regulator.Basic")}`TauCeti.valueMatrix_const`);
+the iteration is then called value iteration. For $`(A, C)` itself the iterates are the predicted
+covariances of the Kalman filter. The statements are made for any $`A` and $`C` and so cover both.
 
-The limit solves the equation because the Riccati map is continuous at every `P` whose innovation
-covariance `C P Cᵀ + R` is invertible (`Matrix.continuousAt_riccatiMap`), which holds at every
-positive semidefinite `P` when `R` is positive definite.
+The limit solves the equation because the Riccati map is continuous at every $`P` whose innovation
+covariance $`C P C^T + R` is invertible ({forward}`Matrix.continuousAt_riccatiMap`), which holds at
+every positive semidefinite $`P` when $`R` is positive definite.
 
 ## Main results
 
-* `Matrix.continuousAt_riccatiMap`: the Riccati map is continuous where the innovation covariance
-  is invertible.
-* `Matrix.riccatiMap_iterate_sub_posSemidef`: the iterates of the Riccati map are monotone in the
-  Loewner order.
-* `Matrix.riccatiMap_iterate_zero_succ_sub_posSemidef`: the iterates from `0` are nondecreasing.
-* `Matrix.sub_riccatiMap_iterate_zero_posSemidef_of_fixed`: every positive semidefinite
-  fixed point bounds the iterates from `0` above.
-* `Matrix.exists_tendsto_riccatiMap_iterate_zero_of_fixed`: such a fixed point ensures
-  convergence from `0`.
-* `Matrix.posSemidef_and_riccatiMap_eq_of_tendsto_iterate`: a limit from any positive
+* {forward}`Matrix.continuousAt_riccatiMap`: the Riccati map is continuous where the innovation
+  covariance is invertible.
+* {forward}`Matrix.riccatiMap_iterate_sub_posSemidef`: the iterates of the Riccati map are monotone
+  in the Loewner order.
+* {forward}`Matrix.riccatiMap_iterate_zero_succ_sub_posSemidef`: the iterates from $`0` are
+  nondecreasing.
+* {forward}`Matrix.sub_riccatiMap_iterate_zero_posSemidef_of_fixed`: every positive semidefinite
+  fixed point bounds the iterates from $`0` above.
+* {forward}`Matrix.exists_tendsto_riccatiMap_iterate_zero_of_fixed`: such a fixed point ensures
+  convergence from $`0`.
+* {forward}`Matrix.posSemidef_and_riccatiMap_eq_of_tendsto_iterate`: a limit from any positive
   semidefinite start is a positive semidefinite fixed point.
-* `Matrix.dare_of_tendsto`: the limit of the iterates from `0`, when it exists, is the least
-  positive semidefinite solution of the algebraic Riccati equation.
+* {forward}`Matrix.dare_of_tendsto`: the limit of the iterates from $`0`, when it exists, is the
+  least positive semidefinite solution of the algebraic Riccati equation.
 
 ## References
 
-* Brian D. O. Anderson and John B. Moore, *Optimal Filtering*, Prentice-Hall, 1979: §4.4,
+* Brian D. O. Anderson and John B. Moore, _Optimal Filtering_, Prentice-Hall, 1979: §4.4,
   pp. 78–80, monotonicity of the Riccati iterates from the zero initial condition and the limit
   solving the steady-state equation.
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Lemma/Exercise 8.4.4.
 -/
 
@@ -66,8 +72,9 @@ namespace Matrix
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
   {A Q P P' : Matrix ι ι ℝ} {C : Matrix κ ι ℝ} {R : Matrix κ κ ℝ}
 
-/-- The Riccati map is continuous at every `P` whose innovation covariance `C P Cᵀ + R` is
-invertible, in particular at every positive semidefinite `P` when `R` is positive definite. -/
+/-- The Riccati map is continuous at every {lean}`P` whose innovation covariance $`C P C^T + R` is
+invertible, in particular at every positive semidefinite {lean}`P` when {lean}`R` is positive
+definite. -/
 theorem continuousAt_riccatiMap (hS : IsUnit (innovationCov C R P)) :
     ContinuousAt (riccatiMap A C Q R) P := by
   rw [innovationCov_def] at hS
@@ -88,8 +95,8 @@ theorem continuousAt_riccatiMap (hS : IsUnit (innovationCov C R P)) :
   rw [hcomp]
   exact hF.continuousAt.comp (continuousAt_id.prodMk hinv)
 
-/-- The iterates of the Riccati map preserve positive semidefiniteness: if `P`, `Q` and `R` are
-positive semidefinite, so is every `(riccatiMap A C Q R)^[j] P`. -/
+/-- The iterates of the Riccati map preserve positive semidefiniteness: if {lean}`P`, {lean}`Q` and
+{lean}`R` are positive semidefinite, so is every {lean}`(riccatiMap A C Q R)^[j] P`. -/
 theorem PosSemidef.riccatiMap_iterate (hP : P.PosSemidef) (hQ : Q.PosSemidef) (hR : R.PosSemidef)
     (A : Matrix ι ι ℝ) (C : Matrix κ ι ℝ) (j : ℕ) :
     ((Matrix.riccatiMap A C Q R)^[j] P).PosSemidef := by
@@ -99,9 +106,9 @@ theorem PosSemidef.riccatiMap_iterate (hP : P.PosSemidef) (hQ : Q.PosSemidef) (h
     rw [Function.iterate_succ_apply']
     exact ih.riccatiMap hQ hR A C
 
-/-- **Monotonicity of the Riccati iterates.** If `Q` is positive semidefinite, `R` positive
-definite, `P` positive semidefinite and `P' - P` positive semidefinite, then so is
-`(riccatiMap A C Q R)^[j] P' - (riccatiMap A C Q R)^[j] P` for every `j`. -/
+/-- *Monotonicity of the Riccati iterates.* If {lean}`Q` is positive semidefinite, {lean}`R`
+positive definite, {lean}`P` positive semidefinite and $`P' - P` positive semidefinite, then so is
+{lean}`(riccatiMap A C Q R)^[j] P' - (riccatiMap A C Q R)^[j] P` for every {lean}`j`. -/
 theorem riccatiMap_iterate_sub_posSemidef (hQ : Q.PosSemidef) (hR : R.PosDef)
     (hP : P.PosSemidef) (hPP' : (P' - P).PosSemidef) (j : ℕ) :
     ((riccatiMap A C Q R)^[j] P' - (riccatiMap A C Q R)^[j] P).PosSemidef := by
@@ -111,9 +118,9 @@ theorem riccatiMap_iterate_sub_posSemidef (hQ : Q.PosSemidef) (hR : R.PosDef)
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact riccatiMap_sub_posSemidef hR (hP.riccatiMap_iterate hQ hR.posSemidef A C j) ih
 
-/-- **Value iteration from `0` is nondecreasing.** If `Q` is positive semidefinite and `R`
-positive definite, the iterates `(riccatiMap A C Q R)^[j] 0` are nondecreasing in the Loewner
-order. -/
+/-- *Value iteration from $`0` is nondecreasing.* If {lean}`Q` is positive semidefinite and
+{lean}`R` positive definite, the iterates {lean}`(riccatiMap A C Q R)^[j] 0` are nondecreasing in
+the Loewner order. -/
 theorem riccatiMap_iterate_zero_succ_sub_posSemidef (hQ : Q.PosSemidef) (hR : R.PosDef)
     (j : ℕ) : ((riccatiMap A C Q R)^[j + 1] 0 - (riccatiMap A C Q R)^[j] 0).PosSemidef := by
   rw [Function.iterate_succ_apply, riccatiMap_zero_right]
@@ -156,10 +163,11 @@ theorem posSemidef_and_riccatiMap_eq_of_tendsto_iterate {S : Matrix ι ι ℝ}
     exact (continuousAt_riccatiMap (hP.posDef_innovationCov hR C).isUnit).tendsto.comp h
   exact ⟨hP, tendsto_nhds_unique ht ((tendsto_add_atTop_iff_nat 1).mpr h)⟩
 
-/-- **The limit of value iteration solves the algebraic Riccati equation.** If `Q` is positive
-semidefinite, `R` positive definite and the iterates `(riccatiMap A C Q R)^[j] 0` converge to `P`,
-then `P` is positive semidefinite, solves `riccatiMap A C Q R P = P`, and lies below every positive
-semidefinite solution `P'` in the Loewner order. -/
+/-- *The limit of value iteration solves the algebraic Riccati equation.* If {lean}`Q` is positive
+semidefinite, {lean}`R` positive definite and the iterates
+$`\operatorname{riccatiMap}(A, C, Q, R)^{j}(0)` converge to {lean}`P`, then {lean}`P` is positive
+semidefinite, solves {lean}`riccatiMap A C Q R P = P`, and lies below every positive semidefinite
+solution $`P'` in the Loewner order. -/
 theorem dare_of_tendsto (hQ : Q.PosSemidef) (hR : R.PosDef)
     (h : Tendsto (fun j => (riccatiMap A C Q R)^[j] 0) atTop (𝓝 P)) :
     P.PosSemidef ∧ riccatiMap A C Q R P = P ∧

@@ -17,76 +17,84 @@ import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
 import TauCeti.RingTheory.MvPowerSeries.Inverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reversed characteristic polynomial `det (1 - X A)` of a square matrix
+# The reversed characteristic polynomial $`\det(1 - X(A))` of a square matrix
 
-For a square matrix `A` over a commutative ring, Mathlib's `Matrix.charpolyRev A` is the
-determinant `det (1 - X A)`. It is the finite-dimensional case of the Fredholm determinant. In the
-intended nonarchimedean setting, under suitable analytic hypotheses this extends to compact
-operators on infinite-dimensional Banach spaces as a power series with constant coefficient `1`.
-This file develops the finite-dimensional algebra of `det (1 - X A)` that such a theory reduces to.
+For a square matrix $`A` over a commutative ring, Mathlib's {name}`Matrix.charpolyRev` applied to
+$`A` is the determinant $`\det(1 - X(A))`. It is the finite-dimensional case of the Fredholm
+determinant. In the intended nonarchimedean setting, under suitable analytic hypotheses this extends
+to compact operators on infinite-dimensional Banach spaces as a power series with constant
+coefficient $`1`. This file develops the finite-dimensional algebra of $`\det(1 - X(A))` that such a
+theory reduces to.
 
-In dimension `n = Fintype.card ι`, `det (1 - X A)` is the reflection `X ^ n · χ_A(1 / X)` of the
-characteristic polynomial at degree `n` (`Matrix.charpolyRev_eq_reflect`). The reflection is
-taken at `n` rather than at the actual degree, which is smaller when `A` is singular: for
-`A = diag(a, 0)` one gets `1 - a X` in dimension two, and the zero eigenvalue is remembered only by
-the dimension.
+In dimension $`n = \operatorname{card}(\iota)`, $`\det(1 - X(A))` is the reflection
+$`X^n \cdot \chi_A(1 / X)` of the characteristic polynomial at degree $`n`
+({forward}`Matrix.charpolyRev_eq_reflect`). The reflection is taken at $`n` rather than at the
+actual degree, which is smaller when $`A` is singular: for $`A = \operatorname{diag}(a, 0)` one
+gets $`1 - a X` in dimension two, and the zero eigenvalue is remembered only by the dimension.
 
 ## Main results
 
-* `Matrix.coeff_charpolyRev`: the `k`-th coefficient is `(-1) ^ k` times the sum of the `k × k`
-  principal minors. In particular the constant coefficient is `1` and the coefficient in degree
-  `Fintype.card ι` is `(-1) ^ Fintype.card ι * det A`.
-* `Matrix.natDegree_charpolyRev_of_det_ne_zero`: if `det A ≠ 0`, then `det (1 - X A)` has degree
-  exactly `Fintype.card ι`.
-* `Matrix.coeff_charpolyRev_card_sub`: the coefficient in degree `Fintype.card ι - k` is the
-  coefficient of `X ^ k` in the characteristic polynomial.
-* `Matrix.coeff_charpolyRev_card_sub_of_mem_unitaryGroup`: for a unitary matrix, the coefficients
-  in degrees `Fintype.card ι - k` and `k` are related by `(-1) ^ Fintype.card ι * det A` and `star`.
-* `Matrix.mapMatrix_evalRingHom_one_sub_X_smul`: evaluating the polynomial matrix `1 - X A` at
-  `X = t` gives `1 - t A`.
-* `Matrix.eval_charpolyRev_eq_det_one_sub_smul`: the value of `det (1 - X A)` at `X = t` is
-  `det (1 - t A)`; at `X = 1` this is `Matrix.eval_one_charpolyRev`.
-* `Matrix.aeval_charpolyRev_eq_det_one_sub_smul`: the value of `det (1 - X A)` at an element `t`
-  of an algebra is `det (1 - t A)`.
-* `Matrix.eval_charpoly_eq_pow_mul_eval_charpolyRev`: if `t s = 1`, then
-  `χ_A (t) = t ^ n det (1 - s A)`.
-* `Matrix.charpolyRev_map`, `Matrix.charpolyRev_transpose`, `Matrix.charpolyRev_reindex`:
-  functoriality in the coefficient ring and invariance under transposition and relabelling.
-* `Matrix.map_inv_reverse_charpoly`: the power series `det (1 - X A)⁻¹` over a field commutes
-  with ring homomorphisms of the coefficients.
-* `Matrix.charpolyRev_smul`: `det (1 - X (c A))` is `det (1 - X A)` evaluated at `c X`.
-* `Matrix.aeval_charpolyRev_eq_zero_of_mul_eq_one`: if `B A = 1`, then `B` is a root of
-  `det (1 - X A)`.
-* `Matrix.C_det_mul_charpolyRev_of_mul_eq_smul_one`, and its form
-  `LinearMap.C_det_mul_reverse_charpoly_of_mul_eq_smul_one` for endomorphisms: if `A B = c`,
-  then `det A * det (1 - X B) = (-1) ^ n * χ_A (c X)`.
-* `Matrix.charpolyRev_eq_charpolyRev_iff`: for matrices of the same size, `det (1 - X A)`
+* {forward}`Matrix.coeff_charpolyRev`: the $`k`-th coefficient is $`(-1)^k` times the sum of the
+  $`k \times k` principal minors. In particular the constant coefficient is $`1` and the coefficient
+  in degree $`n = \operatorname{card}(\iota)` is $`(-1)^n \det A`.
+* {forward}`Matrix.natDegree_charpolyRev_of_det_ne_zero`: if $`\det A \ne 0`, then $`\det(1 - X(A))`
+  has degree exactly $`n`.
+* {forward}`Matrix.coeff_charpolyRev_card_sub`: the coefficient in degree $`n - k` is
+  the coefficient of $`X^k` in the characteristic polynomial.
+* {forward}`Matrix.coeff_charpolyRev_card_sub_of_mem_unitaryGroup`: for a unitary matrix, the
+  coefficients in degrees $`n - k` and $`k` are related by
+  $`(-1)^n \det A` and {name}`star`.
+* {forward}`Matrix.mapMatrix_evalRingHom_one_sub_X_smul`: evaluating the polynomial matrix
+  $`1 - X A` at $`X = t` gives $`1 - t A`.
+* {forward}`Matrix.eval_charpolyRev_eq_det_one_sub_smul`: the value of $`\det(1 - X(A))` at $`X = t`
+  is $`\det(1 - t(A))`; at $`X = 1` this is {forward}`Matrix.eval_one_charpolyRev`.
+* {forward}`Matrix.aeval_charpolyRev_eq_det_one_sub_smul`: the value of $`\det(1 - X(A))` at an
+  element $`t` of an algebra is $`\det(1 - t(A))`.
+* {forward}`Matrix.eval_charpoly_eq_pow_mul_eval_charpolyRev`: if $`t s = 1`, then
+  $`\chi_A(t) = t^n \det(1 - s A)`.
+* {forward}`Matrix.charpolyRev_map`, {forward}`Matrix.charpolyRev_transpose`,
+  {forward}`Matrix.charpolyRev_reindex`: functoriality in the coefficient ring and invariance under
+  transposition and relabelling.
+* {forward}`Matrix.map_inv_reverse_charpoly`: the power series $`\det (1 - X A)^{-1}` over a field
+  commutes with ring homomorphisms of the coefficients.
+* {forward}`Matrix.charpolyRev_smul`: $`\det(1 - X(c(A)))` is $`\det(1 - X(A))` evaluated at $`c X`.
+* {forward}`Matrix.aeval_charpolyRev_eq_zero_of_mul_eq_one`: if $`B A = 1`, then $`B` is a root of
+  $`\det(1 - X(A))`.
+* {forward}`Matrix.C_det_mul_charpolyRev_of_mul_eq_smul_one`, and its form
+  {forward}`LinearMap.C_det_mul_reverse_charpoly_of_mul_eq_smul_one` for endomorphisms: if
+  $`A B = c`, then $`\det A \cdot \det(1 - X B) = (-1)^n \cdot \chi_A(c X)`.
+* {forward}`Matrix.charpolyRev_eq_charpolyRev_iff`: for matrices of the same size, $`\det(1 - X(A))`
   determines the characteristic polynomial and conversely.
-* `Matrix.charpolyRev_fromBlocks_zero₂₁`, `Matrix.BlockTriangular.charpolyRev`: multiplicativity on
-  block-triangular matrices, with `Matrix.charpolyRev_of_isUpperTriangular` and
-  `Matrix.charpolyRev_diagonal` as special cases.
-* `Matrix.charpolyRev_blockDiagonal'`: multiplicativity for a finite dependent family of
+* {forward}`Matrix.charpolyRev_fromBlocks_zero₂₁`, {forward}`Matrix.BlockTriangular.charpolyRev`:
+  multiplicativity on block-triangular matrices, with
+  {forward}`Matrix.charpolyRev_of_isUpperTriangular` and {forward}`Matrix.charpolyRev_diagonal` as
+  special cases.
+* {forward}`Matrix.charpolyRev_blockDiagonal'`: multiplicativity for a finite dependent family of
   diagonal blocks.
-* `Matrix.coeff_adjugate_one_sub_X_smul_apply`: the `m`-th coefficient of the adjugate of
-  `1 - X A` is `∑ k ∈ range (m + 1), c k • A ^ (m - k)`, where `c k` are the coefficients of
-  `det (1 - X A)`.
-  Thus `adjugate (1 - X A) = det (1 - X A) • (1 - X A)⁻¹` is the finite-dimensional *Fredholm
-  resolvent*, whose coefficients are these polynomials in `A`.
-* `Module.Basis.reverse_charpoly_of_apply`: for an endomorphism diagonal in a finite basis with
-  eigenvalues `aᵢ`, the reverse of its characteristic polynomial is `∏ᵢ (1 - aᵢ X)`.
-* `LinearMap.reverse_charpoly_smul_id`: `det (1 - X (c • id)) = (1 - c X) ^ rank`.
-* `Matrix.charpolyRev_mul_comm`: `det (1 - X A B) = det (1 - X B A)` for rectangular matrices `A`
-  and `B` of transposed shapes. Unlike `Matrix.charpoly_mul_comm'`, no power of `X` corrects for
-  the different sizes of `A B` and `B A`.
-* `Matrix.charpolyRev_units_conj`, `Matrix.charpolyRev_units_conj'`: conjugation by an invertible
-  matrix preserves `det (1 - X A)`.
+* {forward}`Matrix.coeff_adjugate_one_sub_X_smul_apply`: the $`m`-th coefficient of the adjugate of
+  $`1 - X A` is $`\sum_{k \in \operatorname{range}(m + 1)} c(k) \cdot A^{m - k}`, where $`c(k)` are
+  the coefficients of $`\det(1 - X(A))`. Thus
+  $`\operatorname{adjugate}(1 - X A) = \det(1 - X A) \cdot (1 - X A)^{-1}` is the finite-dimensional
+  *Fredholm resolvent*, whose coefficients are these polynomials in $`A`.
+* {forward}`Module.Basis.reverse_charpoly_of_apply`: for an endomorphism diagonal in a finite basis
+  with eigenvalues $`a_i`, the reverse of its characteristic polynomial is $`\prod_i (1 - a_i X)`.
+* {forward}`LinearMap.reverse_charpoly_smul_id`:
+  $`\det(1 - X (c \cdot \operatorname{id})) = (1 - c X)^{\operatorname{rank}}`.
+* {forward}`Matrix.charpolyRev_mul_comm`: $`\det(1 - X(A, B)) = \det(1 - X(B, A))` for rectangular
+  matrices $`A` and $`B` of transposed shapes. Unlike {name}`Matrix.charpoly_mul_comm'`, no power of
+  $`X` corrects for the different sizes of $`A B` and $`B A`.
+* {forward}`Matrix.charpolyRev_units_conj`, {forward}`Matrix.charpolyRev_units_conj'`: conjugation
+  by an invertible matrix preserves $`\det(1 - X(A))`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§3–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§3–5.
 -/
 
 public section
@@ -98,22 +106,23 @@ namespace Matrix
 variable {ι κ R S : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   [CommRing R] [CommRing S]
 
-/-- `det (1 - X A)` is the reflection, at the dimension `Fintype.card ι`, of the characteristic
-polynomial of `A`. The reflection is at the dimension, not at the degree of `det (1 - X A)`. -/
+/-- $`\det(1 - X(A))` is the reflection, at the dimension {lean}`Fintype.card ι`, of the
+characteristic polynomial of {lean}`A`. The reflection is at the dimension, not at the degree of
+$`\det(1 - X(A))`. -/
 theorem charpolyRev_eq_reflect (A : Matrix ι ι R) :
     A.charpolyRev = A.charpoly.reflect (Fintype.card ι) := by
   nontriviality R
   rw [← reverse_charpoly, reverse, charpoly_natDegree_eq_dim]
 
-/-- The degree of `det (1 - X A)` is at most the dimension. -/
+/-- The degree of $`\det(1 - X(A))` is at most the dimension. -/
 theorem natDegree_charpolyRev_le (A : Matrix ι ι R) :
     A.charpolyRev.natDegree ≤ Fintype.card ι := by
   nontriviality R
   rw [← reverse_charpoly]
   exact (reverse_natDegree_le _).trans (charpoly_natDegree_eq_dim A).le
 
-/-- **Principal-minor expansion.** The `k`-th coefficient of `det (1 - X A)` is `(-1) ^ k` times
-the sum of the `k × k` principal minors of `A`. -/
+/-- *Principal-minor expansion.* The {lean}`k`-th coefficient of $`\det(1 - X(A))` is $`(-1)^k`
+times the sum of the $`k \times k` principal minors of {lean}`A`. -/
 theorem coeff_charpolyRev (A : Matrix ι ι R) (k : ℕ) :
     A.charpolyRev.coeff k = (-1) ^ k * ∑ s ∈ Finset.univ.powersetCard k,
       (A.submatrix (Subtype.val : s → ι) Subtype.val).det := by
@@ -124,25 +133,26 @@ theorem coeff_charpolyRev (A : Matrix ι ι R) (k : ℕ) :
   simp only [submatrix_neg, Pi.neg_apply, det_neg, Fintype.card_coe,
     (Finset.mem_powersetCard.mp hs).2]
 
-/-- The constant coefficient of `det (1 - X A)` is `1`. -/
+/-- The constant coefficient of $`\det(1 - X(A))` is $`1`. -/
 @[simp]
 theorem coeff_charpolyRev_zero (A : Matrix ι ι R) : A.charpolyRev.coeff 0 = 1 := by
   rw [coeff_zero_eq_eval_zero, eval_charpolyRev]
 
-/-- For `k ≤ Fintype.card ι`, the coefficient of `det (1 - X A)` in degree `Fintype.card ι - k` is
-the coefficient of `X ^ k` in the characteristic polynomial of `A`. -/
+/-- For {lean}`k ≤ Fintype.card ι`, the coefficient of $`\det(1 - X(A))` in degree
+{lean}`Fintype.card ι - k` is the coefficient of $`X^k` in the characteristic polynomial of
+{lean}`A`. -/
 theorem coeff_charpolyRev_card_sub (A : Matrix ι ι R) {k : ℕ} (hk : k ≤ Fintype.card ι) :
     A.charpolyRev.coeff (Fintype.card ι - k) = A.charpoly.coeff k := by
   rw [charpolyRev_eq_reflect, coeff_reflect, revAt_le (Nat.sub_le _ _), Nat.sub_sub_self hk]
 
-/-- The coefficient of `det (1 - X A)` in degree `Fintype.card ι` is `(-1) ^ Fintype.card ι` times
-the determinant of `A`. -/
+/-- The coefficient of $`\det(1 - X(A))` in degree {lean}`Fintype.card ι` is
+{lean}`(-1) ^ Fintype.card ι` times the determinant of {lean}`A`. -/
 theorem coeff_charpolyRev_card (A : Matrix ι ι R) :
     A.charpolyRev.coeff (Fintype.card ι) = (-1) ^ Fintype.card ι * A.det := by
   simpa [det_eq_sign_charpoly_coeff, ← mul_assoc, ← mul_pow] using
     A.coeff_charpolyRev_card_sub (Nat.zero_le _)
 
-/-- For a matrix with nonzero determinant, `det (1 - X A)` has degree equal to its size. -/
+/-- For a matrix with nonzero determinant, $`\det(1 - X(A))` has degree equal to its size. -/
 theorem natDegree_charpolyRev_of_det_ne_zero {A : Matrix ι ι R} (hA : A.det ≠ 0) :
     A.charpolyRev.natDegree = Fintype.card ι := by
   apply le_antisymm (natDegree_charpolyRev_le A)
@@ -150,10 +160,11 @@ theorem natDegree_charpolyRev_of_det_ne_zero {A : Matrix ι ι R} (hA : A.det �
   rw [coeff_charpolyRev_card]
   exact (isUnit_neg_one.pow _).mul_right_eq_zero.not.mpr hA
 
-/-- **Reciprocity for unitary matrices.** For a unitary `A` and `k ≤ Fintype.card ι`, the
-coefficient of `det (1 - X A)` in degree `Fintype.card ι - k` is `(-1) ^ Fintype.card ι * det A`
-times the conjugate of the coefficient in degree `k`: the inverse of `A` is its conjugate
-transpose, whose characteristic polynomial is the conjugate of that of `A`. -/
+/-- *Reciprocity for unitary matrices.* For a unitary {lean}`A` and {lean}`k ≤ Fintype.card ι`, the
+coefficient of $`\det(1 - X(A))` in degree {lean}`Fintype.card ι - k` is
+{lean}`(-1) ^ Fintype.card ι * det A` times the conjugate of the coefficient in degree {lean}`k`:
+the inverse of {lean}`A` is its conjugate transpose, whose characteristic polynomial is the
+conjugate of that of {lean}`A`. -/
 theorem coeff_charpolyRev_card_sub_of_mem_unitaryGroup [StarRing R] {A : Matrix ι ι R}
     (hA : A ∈ unitaryGroup ι R) {k : ℕ} (hk : k ≤ Fintype.card ι) :
     A.charpolyRev.coeff (Fintype.card ι - k) =
@@ -175,33 +186,33 @@ theorem coeff_charpolyRev_card_sub_of_mem_unitaryGroup [StarRing R] {A : Matrix 
     ← A.coeff_charpolyRev_card_sub hk, starRingEnd_apply] at h
   simpa [mul_comm] using congrArg star h
 
-/-- Evaluating the polynomial matrix `1 - X A` at `t` gives `1 - t A`. -/
+/-- Evaluating the polynomial matrix $`1 - X A` at {lean}`t` gives $`1 - t A`. -/
 theorem mapMatrix_evalRingHom_one_sub_X_smul (A : Matrix ι ι R) (t : R) :
     (evalRingHom t).mapMatrix (1 - (X : R[X]) • A.map C) = 1 - t • A := by
   ext i j
   simp [Matrix.one_apply, apply_ite, mul_comm (A _ _)]
 
-/-- Evaluating `det (1 - X A)` at `X = t` gives `det (1 - t A)`. -/
+/-- Evaluating $`\det(1 - X(A))` at $`X = t` gives $`\det(1 - t(A))`. -/
 theorem eval_charpolyRev_eq_det_one_sub_smul (A : Matrix ι ι R) (t : R) :
     A.charpolyRev.eval t = (1 - t • A).det := by
   simpa [charpolyRev, Matrix.map_neg, sub_eq_neg_add] using eval_det_X_add_C (-A) 1 t
 
-/-- Evaluating `det (1 - X A)` at `X = 1` gives `det (1 - A)`. -/
+/-- Evaluating $`\det(1 - X(A))` at $`X = 1` gives {lean}`det (1 - A)`. -/
 @[simp]
 theorem eval_one_charpolyRev (A : Matrix ι ι R) : A.charpolyRev.eval 1 = (1 - A).det := by
   rw [eval_charpolyRev_eq_det_one_sub_smul, one_smul]
 
-/-- **Evaluating the characteristic polynomial through `det (1 - X A)`.** If `t * s = 1`, then
-`det (t - A) = t ^ n det (1 - s A)` in dimension `n = Fintype.card ι`. Over a field this is
-`χ_A (t) = t ^ n det (1 - t⁻¹ A)` for `t ≠ 0`. -/
+/-- *Evaluating the characteristic polynomial through $`\det(1 - X(A))`.* If $`t \cdot s = 1`, then
+$`\det(t - A) = t^n \det(1 - s A)` in dimension $`n` = {lean}`Fintype.card ι`. Over a field this is
+$`\chi_A(t) = t^n \det(1 - t^{-1} A)` for $`t \ne 0`. -/
 theorem eval_charpoly_eq_pow_mul_eval_charpolyRev (A : Matrix ι ι R) {t s : R} (h : t * s = 1) :
     A.charpoly.eval t = t ^ Fintype.card ι * A.charpolyRev.eval s := by
   rw [eval_charpoly, eval_charpolyRev_eq_det_one_sub_smul, ← det_smul, smul_sub, smul_smul, h,
     one_smul, smul_one_eq_diagonal, scalar_apply]
 
-/-- **The Fredholm resolvent of a matrix.** The `m`-th coefficient of the adjugate of `1 - X A`
-is `∑ k ∈ range (m + 1), c k • A ^ (m - k)`, where `c k` is the `k`-th coefficient of
-`det (1 - X A)`. -/
+/-- *The Fredholm resolvent of a matrix.* The {lean}`m`-th coefficient of the adjugate of $`1 - X A`
+is $`\sum_{k \in \operatorname{range}(m + 1)} c(k) \cdot A^{m - k}`, where $`c(k)` is the $`k`-th
+coefficient of $`\det(1 - X(A))`. -/
 theorem coeff_adjugate_one_sub_X_smul_apply (A : Matrix ι ι R) (m : ℕ) (i j : ι) :
     ((1 - (X : R[X]) • A.map C).adjugate i j).coeff m =
       (∑ k ∈ Finset.range (m + 1), A.charpolyRev.coeff k • A ^ (m - k)) i j := by
@@ -224,12 +235,12 @@ theorem coeff_adjugate_one_sub_X_smul_apply (A : Matrix ι ι R) (m : ℕ) (i j 
       rw [h, ih, TauCeti.sum_range_succ_smul_pow_sub]
   rw [← hsum, matPolyEquiv_coeff_apply]
 
-/-- The coefficients of `det (1 - X A)` above the dimension vanish. -/
+/-- The coefficients of $`\det(1 - X(A))` above the dimension vanish. -/
 theorem coeff_charpolyRev_eq_zero (A : Matrix ι ι R) {k : ℕ} (hk : Fintype.card ι < k) :
     A.charpolyRev.coeff k = 0 :=
   coeff_eq_zero_of_natDegree_lt ((natDegree_charpolyRev_le A).trans_lt hk)
 
-/-- `det (1 - X A)` commutes with ring homomorphisms of the coefficients. -/
+/-- $`\det(1 - X(A))` commutes with ring homomorphisms of the coefficients. -/
 theorem charpolyRev_map (A : Matrix ι ι R) (f : R →+* S) :
     (A.map f).charpolyRev = A.charpolyRev.map f := by
   rw [charpolyRev, charpolyRev, ← coe_mapRingHom, RingHom.map_det]
@@ -237,7 +248,7 @@ theorem charpolyRev_map (A : Matrix ι ι R) (f : R →+* S) :
   ext i j
   by_cases h : i = j <;> simp [h]
 
-/-- The power series `det (1 - X A)⁻¹` commutes with ring homomorphisms between fields of
+/-- The power series $`\det (1 - X A)^{-1}` commutes with ring homomorphisms between fields of
 coefficients. -/
 theorem map_inv_reverse_charpoly {k l : Type*} [Field k] [Field l] (A : Matrix ι ι k)
     (f : k →+* l) :
@@ -246,14 +257,15 @@ theorem map_inv_reverse_charpoly {k l : Type*} [Field k] [Field l] (A : Matrix �
   rw [PowerSeries.map_inv, ← Polynomial.polynomial_map_coe, reverse_charpoly, reverse_charpoly,
     charpolyRev_map]
 
-/-- Evaluating `det (1 - X A)` at an element `t` of an `R`-algebra gives `det (1 - t A)`. -/
+/-- Evaluating $`\det(1 - X(A))` at an element {lean}`t` of an {lean}`R`-algebra gives
+$`\det(1 - t(A))`. -/
 theorem aeval_charpolyRev_eq_det_one_sub_smul {T : Type*} [CommRing T] [Algebra R T]
     (A : Matrix ι ι R) (t : T) :
     aeval t A.charpolyRev = (1 - t • A.map (algebraMap R T)).det := by
   rw [aeval_def, eval₂_eq_eval_map, ← charpolyRev_map, eval_charpolyRev_eq_det_one_sub_smul]
 
-/-- Scaling `A` by `c` rescales the variable of `det (1 - X A)`: `det (1 - X (c A))` is
-`det (1 - X A)` evaluated at `c X`. -/
+/-- Scaling {lean}`A` by {lean}`c` rescales the variable of $`\det(1 - X(A))`: $`\det(1 - X(c(A)))`
+is $`\det(1 - X(A))` evaluated at $`c X`. -/
 theorem charpolyRev_smul (c : R) (A : Matrix ι ι R) :
     (c • A).charpolyRev = A.charpolyRev.comp (C c * X) := by
   rw [charpolyRev, charpolyRev, ← coe_compRingHom_apply, RingHom.map_det]
@@ -261,8 +273,8 @@ theorem charpolyRev_smul (c : R) (A : Matrix ι ι R) :
   refine Matrix.ext fun i j ↦ ?_
   by_cases h : i = j <;> simp [h] <;> ring
 
-/-- **Cayley–Hamilton for the inverse.** If `B A = 1`, then `B` is a root of `det (1 - X A)`.
-Indeed `det (1 - X A)` is a unit multiple of the characteristic polynomial of `B = A⁻¹`. -/
+/-- *Cayley–Hamilton for the inverse.* If $`B A = 1`, then {lean}`B` is a root of $`\det(1 - X(A))`.
+Indeed $`\det(1 - X(A))` is a unit multiple of the characteristic polynomial of $`B = A^{-1}`. -/
 theorem aeval_charpolyRev_eq_zero_of_mul_eq_one {A B : Matrix ι ι R} (h : B * A = 1) :
     aeval B A.charpolyRev = 0 := by
   have hA : IsUnit A := ⟨⟨A, B, mul_eq_one_comm.1 h, h⟩, rfl⟩
@@ -282,10 +294,11 @@ theorem aeval_charpolyRev_eq_zero_of_mul_eq_one {A B : Matrix ι ι R} (h : B * 
     linear_combination (-A.charpolyRev) * hu
   rw [hrev, map_mul, aeval_self_charpoly, mul_zero]
 
-/-- **`det (1 - X B)` for a multiple of an inverse.** If `A B = c`, then
-`det A * det (1 - X B) = (-1) ^ n * χ_A (c X)` for `n = Fintype.card ι`, since multiplying
-`1 - X B` on the left by `A` gives `A - c X`. No invertibility of `c` or `A` is assumed; for
-`c = 1` this recovers `det (1 - X A⁻¹)` from the characteristic polynomial of `A`. -/
+/-- *$`\det(1 - X(B))` for a multiple of an inverse.* If $`A B = c`, then
+$`\det A \cdot \det(1 - X B) = (-1)^n \cdot \chi_A(c X)` for $`n` = {lean}`Fintype.card ι`, since
+multiplying $`1 - X B` on the left by {lean}`A` gives $`A - c X`. No invertibility of {lean}`c` or
+{lean}`A` is assumed; for $`c = 1` this recovers $`\det(1 - X(A^{-1}))` from the characteristic
+polynomial of {lean}`A`. -/
 theorem C_det_mul_charpolyRev_of_mul_eq_smul_one {A B : Matrix ι ι R} {c : R}
     (h : A * B = c • 1) :
     C A.det * B.charpolyRev = (-1) ^ Fintype.card ι * A.charpoly.comp (C c * X) := by
@@ -307,62 +320,62 @@ theorem C_det_mul_charpolyRev_of_mul_eq_smul_one {A B : Matrix ι ι R} {c : R}
   -- the two signs `(-1) ^ n` cancel
   simp [← mul_assoc, ← mul_pow]
 
-/-- `det (1 - X A)` is unchanged by transposition. -/
+/-- $`\det(1 - X(A))` is unchanged by transposition. -/
 @[simp]
 theorem charpolyRev_transpose (A : Matrix ι ι R) : Aᵀ.charpolyRev = A.charpolyRev := by
   rw [charpolyRev_eq_reflect, charpolyRev_eq_reflect, charpoly_transpose]
 
-/-- `det (1 - X A)` is unchanged by relabelling the rows and columns simultaneously. -/
+/-- $`\det(1 - X(A))` is unchanged by relabelling the rows and columns simultaneously. -/
 theorem charpolyRev_reindex (e : ι ≃ κ) (A : Matrix ι ι R) :
     (reindex e e A).charpolyRev = A.charpolyRev := by
   rw [charpolyRev_eq_reflect, charpolyRev_eq_reflect, charpoly_reindex, Fintype.card_congr e]
 
-/-- For square matrices of the same size, `det (1 - X A) = det (1 - X B)` if and only if `A` and
-`B` have the same characteristic polynomial. -/
+/-- For square matrices of the same size, $`\det(1 - X(A)) = \det(1 - X(B))` if and only if
+{lean}`A` and {lean}`B` have the same characteristic polynomial. -/
 theorem charpolyRev_eq_charpolyRev_iff {A : Matrix ι ι R} {B : Matrix κ κ R}
     (h : Fintype.card ι = Fintype.card κ) :
     A.charpolyRev = B.charpolyRev ↔ A.charpoly = B.charpoly := by
   rw [charpolyRev_eq_reflect, charpolyRev_eq_reflect, h]
   exact ⟨fun h' ↦ by simpa using congrArg (reflect (Fintype.card κ)) h', fun h' ↦ h' ▸ rfl⟩
 
-/-- `det (1 - X A)` of an empty matrix is `1`. -/
+/-- $`\det(1 - X(A))` of an empty matrix is $`1`. -/
 @[simp]
 theorem charpolyRev_isEmpty [IsEmpty ι] (A : Matrix ι ι R) : A.charpolyRev = 1 := by
   simp [charpolyRev]
 
-/-- `det (1 - X · 0)` is `1` in every dimension. -/
+/-- $`\det (1 - X \cdot 0)` is $`1` in every dimension. -/
 @[simp]
 theorem charpolyRev_zero : (0 : Matrix ι ι R).charpolyRev = 1 := by
   simp [charpolyRev]
 
-/-- `det (1 - X A)` of a diagonal matrix is the product of the linear factors `1 - d i X`. -/
+/-- $`\det(1 - X(A))` of a diagonal matrix is the product of the linear factors $`1 - d(i) X`. -/
 theorem charpolyRev_diagonal (d : ι → R) :
     (diagonal d).charpolyRev = ∏ i, (1 - C (d i) * X) := by
   rw [charpolyRev, diagonal_map (map_zero C), ← diagonal_smul, ← diagonal_one, diagonal_sub,
     det_diagonal]
   exact Finset.prod_congr rfl fun i _ ↦ by rw [Pi.smul_apply, smul_eq_mul, mul_comm]
 
-/-- **Cyclicity.** `det (1 - X A B) = det (1 - X B A)` for rectangular matrices `A` and `B` of
-transposed shapes. -/
+/-- *Cyclicity.* $`\det(1 - X(A, B)) = \det(1 - X(B, A))` for rectangular matrices {lean}`A` and
+{lean}`B` of transposed shapes. -/
 theorem charpolyRev_mul_comm (A : Matrix ι κ R) (B : Matrix κ ι R) :
     (A * B).charpolyRev = (B * A).charpolyRev := by
   rw [charpolyRev, charpolyRev, Matrix.map_mul, Matrix.map_mul, ← smul_mul,
     det_one_sub_mul_comm, Matrix.mul_smul]
 
-/-- Conjugation by an invertible matrix preserves `det (1 - X A)`. -/
+/-- Conjugation by an invertible matrix preserves $`\det(1 - X(A))`. -/
 @[simp]
 theorem charpolyRev_units_conj (M : (Matrix ι ι R)ˣ) (N : Matrix ι ι R) :
     (M.val * N * M.val⁻¹).charpolyRev = N.charpolyRev := by
   rw [charpolyRev_mul_comm, ← mul_assoc]
   simp
 
-/-- Conjugation by an invertible matrix preserves `det (1 - X A)`. -/
+/-- Conjugation by an invertible matrix preserves $`\det(1 - X(A))`. -/
 @[simp]
 theorem charpolyRev_units_conj' (M : (Matrix ι ι R)ˣ) (N : Matrix ι ι R) :
     (M.val⁻¹ * N * M.val).charpolyRev = N.charpolyRev := by
   simpa using charpolyRev_units_conj M⁻¹ N
 
-/-- **Block-triangular multiplicativity.** `det (1 - X A)` of a block upper-triangular matrix is the
+/-- *Block-triangular multiplicativity.* $`\det(1 - X(A))` of a block upper-triangular matrix is the
 product over its diagonal blocks. -/
 @[simp]
 theorem charpolyRev_fromBlocks_zero₂₁ (A : Matrix ι ι R) (B : Matrix ι κ R) (D : Matrix κ κ R) :
@@ -371,15 +384,15 @@ theorem charpolyRev_fromBlocks_zero₂₁ (A : Matrix ι ι R) (B : Matrix ι κ
     smul_zero, ← fromBlocks_one, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, neg_zero,
     add_zero, det_fromBlocks_zero₂₁]
 
-/-- `det (1 - X A)` of a block lower-triangular matrix is the product over its diagonal blocks. -/
+/-- $`\det(1 - X(A))` of a block lower-triangular matrix is the product over its diagonal blocks. -/
 @[simp]
 theorem charpolyRev_fromBlocks_zero₁₂ (A : Matrix ι ι R) (C' : Matrix κ ι R) (D : Matrix κ κ R) :
     (fromBlocks A 0 C' D).charpolyRev = A.charpolyRev * D.charpolyRev := by
   rw [← charpolyRev_transpose, fromBlocks_transpose, transpose_zero,
     charpolyRev_fromBlocks_zero₂₁, charpolyRev_transpose, charpolyRev_transpose]
 
-/-- `det (1 - X A)` of a finite dependent block-diagonal matrix is the product of the
-reversed characteristic polynomials of its blocks. Empty blocks contribute the factor `1`. -/
+/-- $`\det(1 - X(A))` of a finite dependent block-diagonal matrix is the product of the
+reversed characteristic polynomials of its blocks. Empty blocks contribute the factor $`1`. -/
 @[simp]
 theorem charpolyRev_blockDiagonal' {o : Type*} {m : o → Type*} [Fintype o] [DecidableEq o]
     [∀ i, Fintype (m i)] [∀ i, DecidableEq (m i)] (A : ∀ i, Matrix (m i) (m i) R) :
@@ -389,7 +402,7 @@ theorem charpolyRev_blockDiagonal' {o : Type*} {m : o → Type*} [Fintype o] [De
   simp only [Pi.sub_apply, Pi.one_apply, Pi.smul_apply, charpolyRev]
 
 /-- A finite compression of a dependent block-diagonal matrix factors over the compressed
-blocks. The block at `i` is restricted to the coordinates of the compression lying over `i`. -/
+blocks. The block at $`i` is restricted to the coordinates of the compression lying over $`i`. -/
 @[simp]
 theorem charpolyRev_submatrix_blockDiagonal' {o : Type*} {m : o → Type*}
     [Fintype o] [DecidableEq o] [∀ i, DecidableEq (m i)] (A : ∀ i, Matrix (m i) (m i) R)
@@ -439,8 +452,8 @@ theorem charpolyRev_submatrix_fromBlocks_zero₂₁
     rcases i with i | i <;> rcases j with j | j <;> rfl
   rw [hmatrix, charpolyRev_fromBlocks_zero₂₁]
 
-/-- `det (1 - X A)` of a block-triangular matrix is the product of `det (1 - X A_a)` over its
-diagonal blocks `A_a`. -/
+/-- $`\det(1 - X(A))` of a block-triangular matrix is the product of $`\det(1 - X(A_a))` over its
+diagonal blocks $`A_a`. -/
 theorem BlockTriangular.charpolyRev {α : Type*} [LinearOrder α] {b : ι → α} {A : Matrix ι ι R}
     (h : A.BlockTriangular b) :
     A.charpolyRev = ∏ a ∈ Finset.univ.image b, (A.toSquareBlock b a).charpolyRev := by
@@ -451,7 +464,8 @@ theorem BlockTriangular.charpolyRev {α : Type*} [LinearOrder α] {b : ι → α
   ext i j
   simp [toSquareBlock_def, Matrix.one_apply, Subtype.ext_iff]
 
-/-- `det (1 - X A)` of an upper-triangular matrix is the product of the factors `1 - A i i X`. -/
+/-- $`\det(1 - X(A))` of an upper-triangular matrix is the product of the factors $`1 - A(i, i) X`.
+-/
 theorem charpolyRev_of_isUpperTriangular [LinearOrder ι] {A : Matrix ι ι R}
     (h : A.IsUpperTriangular) : A.charpolyRev = ∏ i, (1 - C (A i i) * X) := by
   have h' : (1 - (X : R[X]) • A.map C).IsUpperTriangular :=
@@ -466,8 +480,8 @@ namespace Module.Basis
 variable {κ R M : Type*} [Fintype κ] [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M]
 
-/-- **`det(1 - X f)` of an endomorphism diagonal in a finite basis** is the product of the linear
-factors `1 - aᵢ X` over its eigenvalues `aᵢ`. -/
+/-- *$`\det(1 - X f)` of an endomorphism diagonal in a finite basis* is the product of the linear
+factors $`1 - a_i X` over its eigenvalues $`a_i`. -/
 theorem reverse_charpoly_of_apply (b : Basis κ R M) (f : M →ₗ[R] M) (a : κ → R)
     (hf : ∀ i, f (b i) = a i • b i) :
     f.charpoly.reverse = ∏ i, (1 - C (a i) * X) := by
@@ -491,16 +505,16 @@ theorem natDegree_reverse_charpoly_of_det_ne_zero {f : Module.End R M} (hf : f.d
   rw [← charpoly_toMatrix f b, Matrix.reverse_charpoly, Module.finrank_eq_card_chooseBasisIndex]
   exact Matrix.natDegree_charpolyRev_of_det_ne_zero (by rwa [det_toMatrix])
 
-/-- The polynomial `det (1 - X f)` of the scalar endomorphism `f = c • id` of a finite free module
-is `(1 - c X) ^ rank`. -/
+/-- The polynomial $`\det(1 - X(f))` of the scalar endomorphism $`f = c \cdot id` of a finite free
+module is $`(1 - c X)^{\operatorname{rank}}`. -/
 theorem reverse_charpoly_smul_id (c : R) :
     (c • LinearMap.id : Module.End R M).charpoly.reverse = (1 - C c * X) ^ Module.finrank R M := by
   nontriviality R
   rw [(Module.Free.chooseBasis R M).reverse_charpoly_of_apply _ (fun _ ↦ c) (by simp),
     Finset.prod_const, Finset.card_univ, Module.finrank_eq_card_chooseBasisIndex]
 
-/-- **`det (1 - X g)` for a multiple of an inverse.** If `f g = c` for endomorphisms of a finite
-free module of rank `n`, then `det f * det (1 - X g) = (-1) ^ n * χ_f (c X)`. -/
+/-- *$`\det(1 - X(g))` for a multiple of an inverse.* If $`f g = c` for endomorphisms of a finite
+free module of rank $`n`, then $`\det f \cdot \det(1 - X g) = (-1)^n \cdot \chi_f(c X)`. -/
 theorem C_det_mul_reverse_charpoly_of_mul_eq_smul_one {f g : Module.End R M} {c : R}
     (h : f * g = c • 1) :
     C (LinearMap.det f) * g.charpoly.reverse =

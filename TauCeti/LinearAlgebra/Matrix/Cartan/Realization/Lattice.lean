@@ -7,57 +7,68 @@ module
 
 public import TauCeti.LinearAlgebra.Dual.Lattice
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight and coweight lattices of a rational realization
 
-Let `R` be a rational realization of an integral matrix `A`, with simple coroots `hᵢ ∈ H` and
-simple roots `αᵢ ∈ H*`. A coweight lattice of `R` is a full `ℤ`-lattice `Y ⊆ H` containing every
-`hᵢ` on which every `αᵢ` takes integral values. Its weight lattice `P ⊆ H*` is the integral dual
-of `Y`, so it contains every `αᵢ`. The evaluation pairing `P × Y → ℤ` is perfect, and on the
-simple roots and coroots it recovers the matrix: `⟨αⱼ, hᵢ⟩ = aᵢⱼ`. The roots and coroots stay
-linearly independent over `ℤ` in `P` and `Y`. These lattices are the integral input of the
-Kac–Moody algebra's weight theory and of the quantized enveloping algebra of the full lattice
-pair, where `Y` carries the toral generators.
+Let $`R` be a rational realization of an integral matrix $`A`, with simple coroots $`h_i \in H` and
+simple roots $`\alpha_i \in H^*`. A coweight lattice of $`R` is a full $`\mathbb{Z}`-lattice
+$`Y \subseteq H` containing every $`h_i` on which every $`\alpha_i` takes integral values. Its
+weight lattice $`P \subseteq H^*` is the integral dual of $`Y`, so it contains every $`\alpha_i`.
+The evaluation pairing $`P \times Y \to \mathbb{Z}` is perfect, and on the simple roots and coroots
+it recovers the matrix: $`\langle\alpha_j, h_i\rangle = a_{ij}`. The roots and coroots stay linearly
+independent over $`\mathbb{Z}` in $`P` and $`Y`. These lattices are the integral input of the
+Kac–Moody algebra's weight theory and of the quantized enveloping algebra of the full lattice pair,
+where $`Y` carries the toral generators.
 
-A coweight lattice is extra data, not determined by the realization: in type `A₁` with
-`H = ℚ h`, both `ℤ h` and `ℤ (h / 2)` are coweight lattices. The fundamental weights, functionals
-`ωᵢ` with `ωᵢ(hⱼ) = δᵢⱼ`, always exist in `H*` because the coroots are independent, but they lie
-in `P` only for some choices of `Y`: for `ℤ h` they do, while for `ℤ (h / 2)` the weight lattice
-is `ℤ α` and every weight takes an even value on `h`. Lattices with fundamental weights are those
-for which the coroot coordinates `P → ℤ^I`, `λ ↦ (λ(hᵢ))ᵢ`, are surjective. Every rational
-realization on a finite-dimensional space admits such a coweight lattice.
+A coweight lattice is extra data, not determined by the realization: in type $`A_1` with
+$`H = \mathbb{Q} h`, both $`\mathbb{Z} h` and $`\mathbb{Z} (h / 2)` are coweight lattices. The
+fundamental weights, functionals $`\omega_i` with $`\omega_i(h_j) = \delta_{ij}`, always exist in
+$`H^*` because the coroots are independent, but they lie in $`P` only for some choices of $`Y`: for
+$`\mathbb{Z} h` they do, while for $`\mathbb{Z} (h / 2)` the weight lattice is $`\mathbb{Z} \alpha`
+and every weight takes an even value on $`h`. Lattices with fundamental weights are those for which
+the coroot coordinates $`P \to \mathbb{Z}^I`, $`\lambda \mapsto (\lambda(h_i))_i`, are surjective.
+Every rational realization on a finite-dimensional space admits such a coweight lattice.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.CoweightLattice`: a coweight lattice of a rational realization.
-* `TauCeti.CartanRealization.CoweightLattice.weightLattice`: its weight lattice, the integral
-  dual.
-* `TauCeti.CartanRealization.CoweightLattice.pairing`: the integral pairing `P × Y → ℤ`.
-* `TauCeti.CartanRealization.CoweightLattice.root`,
-  `TauCeti.CartanRealization.CoweightLattice.coroot`: the simple roots and coroots as elements
-  of the two lattices.
-* `TauCeti.CartanRealization.CoweightLattice.corootCoordinates`: the map `λ ↦ (λ(hᵢ))ᵢ`.
-* `TauCeti.CartanRealization.CoweightLattice.HasFundamentalWeights`: the weight lattice
+* {forward}`TauCeti.CartanRealization.CoweightLattice`: a coweight lattice of a rational
+  realization.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.weightLattice`: its weight lattice, the
+  integral dual.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.pairing`: the integral pairing
+  $`P \times Y \to \mathbb{Z}`.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.root`,
+  {forward}`TauCeti.CartanRealization.CoweightLattice.coroot`: the simple roots and coroots as
+  elements of the two lattices.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.corootCoordinates`: the map
+  $`\lambda \mapsto (\lambda(h_i))_i`.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.HasFundamentalWeights`: the weight lattice
   contains fundamental weights.
-* `TauCeti.CartanRealization.CoweightLattice.ofBasis`: the coweight lattice spanned by a basis.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.ofBasis`: the coweight lattice spanned by a
+  basis.
 
 ## Main results
 
-* `TauCeti.CartanRealization.CoweightLattice.isPerfPair_pairing`: the pairing is perfect.
-* `TauCeti.CartanRealization.CoweightLattice.pairing_root_coroot`: `⟨αⱼ, hᵢ⟩ = aᵢⱼ` in `ℤ`.
-* `TauCeti.CartanRealization.CoweightLattice.linearIndependent_root`,
-  `TauCeti.CartanRealization.CoweightLattice.linearIndependent_coroot`: integral independence.
-* `TauCeti.CartanRealization.CoweightLattice.hasFundamentalWeights_iff_surjective`: fundamental
-  weights exist exactly when the coroot coordinates are surjective.
-* `TauCeti.CartanRealization.exists_hasFundamentalWeights`: every rational realization on a
+* {forward}`TauCeti.CartanRealization.CoweightLattice.isPerfPair_pairing`: the pairing is perfect.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.pairing_root_coroot`:
+  $`\langle\alpha_j, h_i\rangle = a_{ij}` in $`\mathbb{Z}`.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.linearIndependent_root`,
+  {forward}`TauCeti.CartanRealization.CoweightLattice.linearIndependent_coroot`: integral
+  independence.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.hasFundamentalWeights_iff_surjective`:
+  fundamental weights exist exactly when the coroot coordinates are surjective.
+* {forward}`TauCeti.CartanRealization.exists_hasFundamentalWeights`: every rational realization on a
   finite-dimensional space has a coweight lattice with fundamental weights.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §1.1 (realizations) and §6.1
-  (the lattice `P` of integral weights).
-* G. Lusztig, *Introduction to Quantum Groups*, §2.2 (root data and their lattices).
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §1.1 (realizations) and §6.1
+  (the lattice $`P` of integral weights).
+* G. Lusztig, _Introduction to Quantum Groups_, §2.2 (root data and their lattices).
 -/
 
 public section
@@ -70,12 +81,12 @@ namespace CartanRealization
 
 variable {I H : Type*} [AddCommGroup H] [Module ℚ H] {A : Matrix I I ℤ}
 
-/-- A **coweight lattice** of a rational realization of an integral matrix: a full `ℤ`-lattice of
-the ambient space containing every simple coroot, on which every simple root takes integral
-values. Its integral dual is the weight lattice
-`TauCeti.CartanRealization.CoweightLattice.weightLattice`. -/
+/-- A *coweight lattice* of a rational realization of an integral matrix: a full
+$`\mathbb{Z}`-lattice of the ambient space containing every simple coroot, on which every simple
+root takes integral values. Its integral dual is the weight lattice
+{forward}`TauCeti.CartanRealization.CoweightLattice.weightLattice`. -/
 structure CoweightLattice (R : CartanRealization (A.map (Int.cast : ℤ → ℚ)) H) where
-  /-- The coweight lattice, as a `ℤ`-submodule of the ambient space. -/
+  /-- The coweight lattice, as a $`\mathbb{Z}`-submodule of the ambient space. -/
   lattice : Submodule ℤ H
   [isFullLattice : lattice.IsFullLattice ℚ]
   /-- Every simple coroot is a coweight. -/
@@ -89,10 +100,10 @@ attribute [instance] isFullLattice
 
 variable {R : CartanRealization (A.map (Int.cast : ℤ → ℚ)) H} (L : R.CoweightLattice)
 
-/-- A coweight lattice is a free `ℤ`-module. -/
+/-- A coweight lattice is a free $`\mathbb{Z}`-module. -/
 instance : Module.Free ℤ L.lattice := Submodule.IsLattice.free ℚ L.lattice
 
-/-- A coweight lattice is a finite `ℤ`-module. -/
+/-- A coweight lattice is a finite $`\mathbb{Z}`-module. -/
 instance : Module.Finite ℤ L.lattice := Submodule.IsLattice.finite ℚ L.lattice
 
 /-- A coweight lattice is determined by its underlying submodule. -/
@@ -104,7 +115,7 @@ theorem ext {L' : R.CoweightLattice} (h : L.lattice = L'.lattice) : L = L' := by
 
 /-! ### The weight lattice and the pairing -/
 
-/-- The **weight lattice** `P`: the functionals taking integral values on the coweight lattice. -/
+/-- The *weight lattice* $`P`: the functionals taking integral values on the coweight lattice. -/
 def weightLattice : Submodule ℤ (Dual ℚ H) :=
   L.lattice.dualLattice ℚ
 
@@ -119,7 +130,7 @@ theorem mem_weightLattice_iff (φ : Dual ℚ H) :
 instance isFullLattice_weightLattice : L.weightLattice.IsFullLattice ℚ :=
   Submodule.isFullLattice_dualLattice L.lattice
 
-/-- The integral pairing `⟨λ, y⟩` between weights and coweights. -/
+/-- The integral pairing $`\langle \lambda, y \rangle` between weights and coweights. -/
 noncomputable def pairing : L.weightLattice →ₗ[ℤ] L.lattice →ₗ[ℤ] ℤ :=
   L.lattice.dualLatticePairing ℚ
 
@@ -129,17 +140,17 @@ theorem cast_pairing (φ : L.weightLattice) (y : L.lattice) :
     (L.pairing φ y : ℚ) = (φ : Dual ℚ H) y :=
   L.lattice.algebraMap_dualLatticePairing φ y
 
-/-- **The weight and coweight lattices are in perfect duality.** -/
+/-- *The weight and coweight lattices are in perfect duality.* -/
 instance isPerfPair_pairing : L.pairing.IsPerfPair :=
   Submodule.isPerfPair_dualLatticePairing L.lattice
 
 /-! ### Simple roots and coroots -/
 
-/-- The simple root `αᵢ` as a weight. -/
+/-- The simple root $`\alpha_i` as a weight. -/
 def root (i : I) : L.weightLattice :=
   ⟨R.root i, L.root_mem_dualLattice i⟩
 
-/-- The simple coroot `hᵢ` as a coweight. -/
+/-- The simple coroot $`h_i` as a coweight. -/
 def coroot (i : I) : L.lattice :=
   ⟨R.coroot i, L.coroot_mem i⟩
 
@@ -149,25 +160,26 @@ theorem coe_root (i : I) : (L.root i : Dual ℚ H) = R.root i := (rfl)
 @[simp]
 theorem coe_coroot (i : I) : (L.coroot i : H) = R.coroot i := (rfl)
 
-/-- The integral pairing of the simple roots and coroots is the matrix: `⟨αⱼ, hᵢ⟩ = aᵢⱼ`. -/
+/-- The integral pairing of the simple roots and coroots is the matrix:
+$`\langle\alpha_j, h_i\rangle = a_{ij}`. -/
 @[simp]
 theorem pairing_root_coroot (i j : I) : L.pairing (L.root j) (L.coroot i) = A i j := by
   have h := L.cast_pairing (L.root j) (L.coroot i)
   rw [coe_root, coe_coroot, R.root_coroot, Matrix.map_apply] at h
   exact_mod_cast h
 
-/-- The simple roots remain linearly independent over `ℤ` in the weight lattice. -/
+/-- The simple roots remain linearly independent over $`\mathbb{Z}` in the weight lattice. -/
 theorem linearIndependent_root : LinearIndependent ℤ L.root :=
   LinearIndependent.of_comp L.weightLattice.subtype
     (R.root_linearIndependent.restrict_scalars' ℤ)
 
-/-- The simple coroots remain linearly independent over `ℤ` in the coweight lattice. -/
+/-- The simple coroots remain linearly independent over $`\mathbb{Z}` in the coweight lattice. -/
 theorem linearIndependent_coroot : LinearIndependent ℤ L.coroot :=
   LinearIndependent.of_comp L.lattice.subtype (R.coroot_linearIndependent.restrict_scalars' ℤ)
 
 /-! ### Fundamental weights -/
 
-/-- The coroot coordinates `λ ↦ (⟨λ, hᵢ⟩)ᵢ` of a weight. -/
+/-- The coroot coordinates $`\lambda \mapsto (\langle \lambda, h_i \rangle)_i` of a weight. -/
 noncomputable def corootCoordinates : L.weightLattice →ₗ[ℤ] (I → ℤ) :=
   LinearMap.pi fun i ↦ L.pairing.flip (L.coroot i)
 
@@ -175,8 +187,8 @@ noncomputable def corootCoordinates : L.weightLattice →ₗ[ℤ] (I → ℤ) :=
 theorem corootCoordinates_apply (φ : L.weightLattice) (i : I) :
     L.corootCoordinates φ i = L.pairing φ (L.coroot i) := (rfl)
 
-/-- The weight lattice **has fundamental weights** if it contains weights `ωᵢ` with
-`⟨ωᵢ, hⱼ⟩ = δᵢⱼ`. -/
+/-- The weight lattice *has fundamental weights* if it contains weights $`\omega_i` with
+$`\langle\omega_i, h_j\rangle = \delta_{ij}`. -/
 def HasFundamentalWeights [DecidableEq I] : Prop :=
   ∃ ω : I → L.weightLattice, ∀ i, L.corootCoordinates (ω i) = Pi.single i 1
 
@@ -210,7 +222,7 @@ noncomputable def ofBasis : R.CoweightLattice where
     rintro _ ⟨k, rfl⟩
     exact Submodule.mem_one.mpr (hroot i k)
 
-/-- The lattice of `ofBasis` is the span of the basis. -/
+/-- The lattice of {name}`ofBasis` is the span of the basis. -/
 @[simp]
 theorem lattice_ofBasis : (ofBasis b hcoroot hroot).lattice = Submodule.span ℤ (Set.range b) :=
   (rfl)
@@ -239,8 +251,8 @@ end CoweightLattice
 
 /-! ### Existence -/
 
-/-- **Every rational realization on a finite-dimensional space has a coweight lattice with
-fundamental weights.** -/
+/-- *Every rational realization on a finite-dimensional space has a coweight lattice with
+fundamental weights.* -/
 theorem exists_hasFundamentalWeights [Finite I] [DecidableEq I] [FiniteDimensional ℚ H]
     (R : CartanRealization (A.map (Int.cast : ℤ → ℚ)) H) :
     ∃ L : R.CoweightLattice, L.HasFundamentalWeights := by

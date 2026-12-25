@@ -7,34 +7,37 @@ module
 
 public import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of products of linear factors
 
-For `x : Fin n → R` and `a b : ℕ → R` over a commutative ring, let the `j`-th column be the
-values at the `x i` of the polynomial
+For $`x : \operatorname{Fin}(n) \to R` and $`a b : \mathbb{N} \to R` over a commutative ring, let
+the $`j`-th column be the values at the $`x(i)` of the polynomial
 
-  `p_j(X) = (X + a (j + 1)) ⋯ (X + a (n - 1)) · (X + b 0) ⋯ (X + b (j - 1))`,
+  $`p_j(X) = (X + a (j + 1)) \cdots (X + a (n - 1)) \cdot (X + b 0) \cdots (X + b (j - 1))`,
 
-of degree `n - 1`. Then `Matrix.det_prod_add_mul_prod_add` evaluates
+of degree $`n - 1`. Then {forward}`Matrix.det_prod_add_mul_prod_add` evaluates
 
-  `det (p_j (x i)) = ∏_{i < j} (x j - x i) · ∏_{k < m < n} (a m - b k)`.
+  $`\det(p_j(x(i))) = \prod_{i < j} (x(j) - x(i)) \cdot \prod_{k < m < n} (a(m) - b(k))`.
 
-This is Lemma 3 of C. Krattenthaler, *Advanced determinant calculus*, where `a m` is written
-`A_(m+1)` and `b k` is written `B_(k+2)`; there the factors of the right side are written
-`X_i - X_j` and `B_i - A_j`, the negatives of ours, and as there are equally many of each the
-signs cancel. It is also Lemma 1 of his *Determinants of (generalised) Catalan numbers*.
+This is Lemma 3 of C. Krattenthaler, _Advanced determinant calculus_, where $`a(m)` is written
+$`A_{m+1}` and $`b(k)` is written $`B_{k+2}`; there the factors of the right side are written
+$`X_i - X_j` and $`B_i - A_j`, the negatives of ours, and as there are equally many of each the
+signs cancel. It is also Lemma 1 of his _Determinants of (generalised) Catalan numbers_.
 Determinants of Catalan numbers and of binomial coefficients reduce to it.
 
-The case without `a`-factors, `Matrix.det_prod_add_eq_det_vandermonde`, says that the matrix of
-values `(x i + b 0) ⋯ (x i + b (j - 1))` has the Vandermonde determinant.
+The case without $`a`-factors, {forward}`Matrix.det_prod_add_eq_det_vandermonde`, says that the
+matrix of values $`(x i + b 0) \cdots (x i + b (j - 1))` has the Vandermonde determinant.
 
 ## Implementation notes
 
-The proof subtracts from each column the next one. Since `p_j - p_(j+1)` is `a (j + 1) - b j`
-times a polynomial of the same shape for `n - 1` factors, repeating this reduces the columns to
-the monic polynomials `(X + b 0) ⋯ (X + b (j - 1))` of degree `j`, whose matrix of values has
-the Vandermonde determinant (`Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde`).
+The proof subtracts from each column the next one. Since $`p_j - p_{j+1}` is $`a(j + 1) - b(j)`
+times a polynomial of the same shape for $`n - 1` factors, repeating this reduces the columns to
+the monic polynomials $`(X + b 0) \cdots (X + b (j - 1))` of degree $`j`, whose matrix of values has
+the Vandermonde determinant ({name}`Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde`).
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The case of no `a`-factors: the matrix whose `(i, j)` entry is the product of `x i + b m`
-for `m < j` has the Vandermonde determinant, since its columns are the values of monic
+/-- The case of no $`a`-factors: the matrix whose $`(i, j)` entry is the product of $`x(i) + b(m)`
+for $`m < j` has the Vandermonde determinant, since its columns are the values of monic
 polynomials of increasing degree. -/
 theorem det_prod_add_eq_det_vandermonde {n : ℕ} (x : Fin n → R) (b : ℕ → R) :
     (of fun i j : Fin n => ∏ m ∈ range j, (x i + b m)).det = (vandermonde x).det := by
@@ -59,8 +62,8 @@ theorem det_prod_add_eq_det_vandermonde {n : ℕ} (x : Fin n → R) (b : ℕ →
     (fun j => monic_prod_of_monic _ _ fun m _ => monic_X_add_C (b m))]
   simp [eval_prod]
 
-/-- The column relation behind the reduction: `p_j - p_(j+1)` is `a (j + 1) - b j` times the
-polynomial of the same shape with one `a`-factor fewer and the `a`'s shifted. -/
+/-- The column relation behind the reduction: $`p_j - p_{j+1}` is {lean}`a (j + 1) - b j` times the
+polynomial of the same shape with one {lean}`a`-factor fewer and the {lean}`a`'s shifted. -/
 private theorem prod_Ico_add_mul_prod_range_add {j M : ℕ} (hj : j < M) (y : R)
     (a b : ℕ → R) :
     (∏ m ∈ Ico (j + 1) (M + 1), (y + a m)) * ∏ m ∈ range j, (y + b m) =
@@ -70,7 +73,7 @@ private theorem prod_Ico_add_mul_prod_range_add {j M : ℕ} (hj : j < M) (y : R)
   rw [prod_eq_prod_Ico_succ_bot (by omega), prod_Ico_add' (fun m => y + a m), prod_range_succ]
   ring
 
-/-- The determinant of `p_j (x i)` when only the factors `X + a m` with `m < M` are kept. -/
+/-- The determinant of $`p_j(x(i))` when only the factors $`X + a(m)` with $`m < M` are kept. -/
 private theorem det_prod_Ico_add_mul_prod_range_add {n : ℕ} (x : Fin n → R) (b : ℕ → R)
     (M : ℕ) (a : ℕ → R) (hM : M ≤ n) :
     (of fun i j : Fin n =>
@@ -115,9 +118,10 @@ private theorem det_prod_Ico_add_mul_prod_range_add {n : ℕ} (x : Fin n → R) 
           Ico_eq_empty_of_le (hjM.trans (Nat.le_succ _))]
         simp
 
-/-- **Krattenthaler's determinant lemma.** For `x : Fin n → R` and `a b : ℕ → R`, the matrix
-whose `(i, j)` entry is the product of `x i + a m` for `j < m < n` and of `x i + b k` for `k < j`
-has determinant `∏_{i < j} (x j - x i) · ∏_{k < m < n} (a m - b k)`. -/
+/-- *Krattenthaler's determinant lemma.* For {lean}`x : Fin n → R` and $`a b : \mathbb{N} \to R`,
+the matrix whose $`(i, j)` entry is the product of $`x(i) + a(m)` for $`j < m < n` and of
+$`x(i) + b(k)` for $`k < j` has determinant
+$`\prod_{i < j} (x j - x i) \cdot \prod_{k < m < n} (a m - b k)`. -/
 theorem det_prod_add_mul_prod_add {n : ℕ} (x : Fin n → R) (a b : ℕ → R) :
     (of fun i j : Fin n =>
         (∏ m ∈ Ico ((j : ℕ) + 1) n, (x i + a m)) * ∏ m ∈ range j, (x i + b m)).det =

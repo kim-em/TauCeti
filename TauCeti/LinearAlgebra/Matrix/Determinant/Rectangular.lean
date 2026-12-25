@@ -8,39 +8,43 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Fintype.Pigeonhole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of rectangular products
 
-Over a commutative semiring, group the permutation terms of each sign in a rectangular
-product `A * B` by the row selections of `B`. When the middle index type is strictly smaller,
-every selection repeats a row, so the two sums agree. Subtracting the sums gives the ring
-special cases `Matrix.det_mul_eq_sum_prod_mul_det_submatrix` and
-`Matrix.det_mul_eq_zero_of_card_lt`. This also handles oversized minors of pairing matrices.
-For a weighted Hermitian square `A * diagonal d * Aᴴ` over a star
-ring, regrouping the expansion along the permutations of the rows gives the expansion of
-`(card ι)! * det (A * diagonal d * Aᴴ)` as a sum of weighted squared column minors of `A`, over all
-maps into the column index type.
+Over a commutative semiring, group the permutation terms of each sign in a rectangular product
+$`A \cdot B` by the row selections of $`B`. When the middle index type is strictly smaller, every
+selection repeats a row, so the two sums agree. Subtracting the sums gives the ring special cases
+{forward}`Matrix.det_mul_eq_sum_prod_mul_det_submatrix` and
+{forward}`Matrix.det_mul_eq_zero_of_card_lt`. This also handles oversized minors of pairing
+matrices. For a weighted Hermitian square $`A \cdot \operatorname{diagonal}(d) \cdot A^H` over a
+star ring, regrouping the expansion along the permutations of the rows gives the expansion of
+$`(\operatorname{card} \iota)! \cdot \det(A \cdot \operatorname{diagonal}(d) \cdot A^H)` as a sum of
+weighted squared column minors of $`A`, over all maps into the column index type.
 
 ## Main results
 
-* `Matrix.detp_mul_eq_sum_prod_mul_detp_submatrix` expands the sum for either sign
+* {forward}`Matrix.detp_mul_eq_sum_prod_mul_detp_submatrix` expands the sum for either sign
   by choosing one row of the second factor for each row of the product.
-* `Matrix.detp_mul_eq_of_card_lt` gives equality of the two sums when every choice
+* {forward}`Matrix.detp_mul_eq_of_card_lt` gives equality of the two sums when every choice
   must repeat a row.
-* `Matrix.det_mul_eq_sum_prod_mul_det_submatrix`: the expansion of `det (A * B)` for a
-  rectangular middle factor, as a sum over maps into the middle index type.
-* `Matrix.exists_det_submatrix_ne_zero_of_det_mul_ne_zero` selects a nonzero entry in each
+* {forward}`Matrix.det_mul_eq_sum_prod_mul_det_submatrix`: the expansion of $`\det (A \cdot B)` for
+  a rectangular middle factor, as a sum over maps into the middle index type.
+* {forward}`Matrix.exists_det_submatrix_ne_zero_of_det_mul_ne_zero` selects a nonzero entry in each
   row of the first factor so the corresponding rows of the second form a nonzero minor.
-* `Matrix.det_submatrix_eq_zero_of_apply_eq`: a submatrix with a repeated row index has
+* {forward}`Matrix.det_submatrix_eq_zero_of_apply_eq`: a submatrix with a repeated row index has
   determinant zero.
-* `Matrix.injective_row_indices_of_det_submatrix_ne_zero` and
-  `Matrix.injective_col_indices_of_det_submatrix_ne_zero` give injectivity of both index maps
-  of a nonzero minor.
-* `Matrix.det_mul_eq_zero_of_card_lt`: a square matrix factoring through a strictly smaller
+* {forward}`Matrix.injective_row_indices_of_det_submatrix_ne_zero` and
+  {forward}`Matrix.injective_col_indices_of_det_submatrix_ne_zero` give injectivity of both index
+  maps of a nonzero minor.
+* {forward}`Matrix.det_mul_eq_zero_of_card_lt`: a square matrix factoring through a strictly smaller
   index type has determinant zero.
-* `Matrix.factorial_mul_det_mul_diagonal_mul_conjTranspose`: `(card ι)! * det (A * diagonal d * Aᴴ)`
-  is the sum over all maps `f` of `∏ i, d (f i)` times the squared column minor of `A` at `f`.
+* {forward}`Matrix.factorial_mul_det_mul_diagonal_mul_conjTranspose`:
+  $`(\operatorname{card} \iota)! \cdot \det(A \cdot \operatorname{diagonal}(d) \cdot A^H)` is the
+  sum over all maps $`f` of $`\prod_i d(f(i))` times the squared column minor of $`A` at $`f`.
 
 ## References
 
@@ -56,7 +60,7 @@ section CommSemiring
 
 variable {ι m R : Type*} [Fintype ι] [DecidableEq ι] [Fintype m] [CommSemiring R]
 
-/-- The determinant terms of sign `s` in a rectangular product, grouped by row selections
+/-- The determinant terms of sign {lean}`s` in a rectangular product, grouped by row selections
 of the second factor and weighted by the corresponding entries of the first. -/
 theorem detp_mul_eq_sum_prod_mul_detp_submatrix (A : Matrix ι m R) (B : Matrix m ι R)
     (s : ℤˣ) :
@@ -81,11 +85,12 @@ end CommSemiring
 
 variable {ι m R : Type*} [CommRing R]
 
-/-- **The determinant of a product through a rectangular middle factor.** For `A : ι × m` and
-`B : m × ι`, the determinant of `A * B` is the sum, over all maps `f : ι → m`, of
-`∏ i, A i (f i)` times the determinant of `B.submatrix f id`. This is multilinearity of the
-determinant in the rows of `A * B`; after the repeated-row terms vanish, grouping the injective
-terms by the image of `f` gives the Cauchy–Binet formula. -/
+/-- *The determinant of a product through a rectangular middle factor.* For $`A : \iota \times m`
+and $`B : m \times \iota`, the determinant of $`A \cdot B` is the sum, over all maps
+$`f : \iota \to m`, of $`\prod_i A(i, f(i))` times the determinant of
+$`\operatorname{submatrix}(B, f, \operatorname{id})`. This is multilinearity of the determinant in
+the rows of $`A \cdot B`; after the repeated-row terms vanish, grouping the injective terms by the
+image of $`f` gives the Cauchy–Binet formula. -/
 theorem det_mul_eq_sum_prod_mul_det_submatrix [Fintype ι] [DecidableEq ι] [Fintype m]
     (A : Matrix ι m R) (B : Matrix m ι R) :
     (A * B).det = ∑ f : ι → m, (∏ i, A i (f i)) * (B.submatrix f id).det := by
@@ -102,8 +107,8 @@ theorem exists_det_submatrix_ne_zero_of_det_mul_ne_zero [Fintype ι] [DecidableE
   exact ⟨f, fun i hz ↦ left_ne_zero_of_mul hf (Finset.prod_eq_zero (Finset.mem_univ i) hz),
     right_ne_zero_of_mul hf⟩
 
-/-- A submatrix with a repeated row index has determinant zero: if `f i = f j` for `i ≠ j`, rows
-`i` and `j` of `A.submatrix f g` agree. -/
+/-- A submatrix with a repeated row index has determinant zero: if {lean}`f i = f j` for $`i \ne j`,
+rows {lean}`i` and {lean}`j` of {lean}`A.submatrix f g` agree. -/
 theorem det_submatrix_eq_zero_of_apply_eq {n : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix m n R) {f : ι → m} (g : ι → n) {i j : ι} (hij : i ≠ j) (hf : f i = f j) :
     (A.submatrix f g).det = 0 :=
@@ -130,11 +135,13 @@ theorem det_mul_eq_zero_of_card_lt [Fintype ι] [Fintype m] [DecidableEq ι]
   rw [det_eq_detp_sub_detp, sub_eq_zero]
   exact detp_mul_eq_of_card_lt M N h
 
-/-- **The determinant of a weighted Hermitian square, summed over all maps.** For `A : ι × κ`
-and weights `d : κ → R` over a commutative star ring, `(card ι)! * det (A * diagonal d * Aᴴ)` is
-the sum, over all maps `f : ι → κ`, of `∏ i, d (f i)` times `det M * star (det M)` for the column
-minor `M = A.submatrix id f`. Maps that are not injective contribute `0`, and each set of
-`card ι` columns is counted once for each of its orderings. -/
+/-- *The determinant of a weighted Hermitian square, summed over all maps.* For
+$`A : \iota \times \kappa` and weights $`d : \kappa \to R` over a commutative star ring,
+$`(\operatorname{card} \iota)! \cdot \det(A \cdot \operatorname{diagonal}(d) \cdot A^H)` is the sum,
+over all maps $`f : \iota \to \kappa`, of $`\prod_i d(f(i))` times
+$`\det M \cdot \operatorname{star}(\det M)` for the column minor $`M`, the {name}`Matrix.submatrix`
+of {lean}`A` along {name}`id` and $`f`. Maps that are not injective contribute $`0`, and each set of
+$`\operatorname{card} \iota` columns is counted once for each of its orderings. -/
 theorem factorial_mul_det_mul_diagonal_mul_conjTranspose [StarRing R] {κ : Type*} [Fintype ι]
     [DecidableEq ι] [Fintype κ] [DecidableEq κ] (A : Matrix ι κ R) (d : κ → R) :
     ((Fintype.card ι).factorial : R) * (A * diagonal d * Aᴴ).det =

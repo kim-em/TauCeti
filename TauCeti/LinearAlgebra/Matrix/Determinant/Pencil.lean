@@ -13,36 +13,42 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.RingTheory.SimpleRing.Basic
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible members of a determinant pencil
 
-For square matrices `A` and `B` of size `n` over an integral domain, `t ↦ det (A + t • B)` is a
-polynomial in `t` of degree at most `n`, with constant coefficient `det A` and `n`-th coefficient
-`det B`. When `det A ≠ 0` it therefore vanishes at no more than `n` values of `t`, and at no more
-than `n - 1` values when moreover `det B = 0`.
+For square matrices $`A` and $`B` of size $`n` over an integral domain,
+$`t \mapsto \det (A + t \cdot B)` is a polynomial in $`t` of degree at most $`n`, with constant
+coefficient $`\det A` and $`n`-th coefficient $`\det B`. When $`\det A \ne 0` it therefore vanishes
+at no more than $`n` values of $`t`, and at no more than $`n - 1` values when moreover
+$`\det B = 0`.
 
-In particular, only finitely many parameters from a subfield make `1 + t • g`
+In particular, only finitely many parameters from a subfield make $`1 + t \cdot g`
 singular. Over a finite product of fields, one can choose a parameter in any infinite
 subset of the source field so that all components are invertible simultaneously.
 
-Over a field with more than `n` elements this shows that invertible matrices are spread through
-every subspace of matrices containing one: if a subspace `V` contains an invertible `X`, and
-every invertible element of `V` is a scalar multiple of `X`, then `V` is the line through `X`.
-Projectively, the line through `X` and any other point `Y` of `V` contains at most `n` singular
-points, while it has at least `n + 2` points when the field has more than `n` elements, so it
-contains an invertible point other than `X`. When the equations defining `V` are reductions of
+Over a field with more than $`n` elements this shows that invertible matrices are spread through
+every subspace of matrices containing one: if a subspace $`V` contains an invertible $`X`, and
+every invertible element of $`V` is a scalar multiple of $`X`, then $`V` is the line through $`X`.
+Projectively, the line through $`X` and any other point $`Y` of $`V` contains at most $`n` singular
+points, while it has at least $`n + 2` points when the field has more than $`n` elements, so it
+contains an invertible point other than $`X`. When the equations defining $`V` are reductions of
 integral equations modulo a prime, this one-dimensionality is what makes the solution liftable to
-a small integral matrix (`TauCeti.LinearAlgebra.Matrix.ReductionKernel`).
+a small integral matrix ({module -checked}`TauCeti.LinearAlgebra.Matrix.ReductionKernel`).
 
 ## Main results
 
-* `Matrix.finite_setOf_det_smul_add_eq_zero`: if some member of a pencil `t • A + B` over a
-  domain has nonzero determinant, then only finitely many parameters `t` give zero determinant.
-* `Polynomial.eval_det_X_add_C`: `det (X • A + B)`, evaluated at `t`, is `det (t • A + B)`.
-* `Submodule.eq_span_singleton_of_mem_of_det_ne_zero`: over a field with more than `n` elements,
-  a subspace of `n × n` matrices whose invertible elements are the nonzero multiples of one
-  invertible matrix is spanned by it.
+* {forward}`Matrix.finite_setOf_det_smul_add_eq_zero`: if some member of a pencil $`t \cdot A + B`
+  over a domain has nonzero determinant, then only finitely many parameters $`t` give zero
+  determinant.
+* {forward}`Polynomial.eval_det_X_add_C`: $`\det (X \cdot A + B)`, evaluated at $`t`, is
+  $`\det (t \cdot A + B)`.
+* {forward}`Submodule.eq_span_singleton_of_mem_of_det_ne_zero`: over a field with more than $`n`
+  elements, a subspace of $`n \times n` matrices whose invertible elements are the nonzero multiples
+  of one invertible matrix is spanned by it.
 -/
 
 public section
@@ -53,8 +59,8 @@ namespace Polynomial
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- Evaluating the determinant of the polynomial pencil `X • A + B` at `t` gives
-`det (t • A + B)`. -/
+/-- Evaluating the determinant of the polynomial pencil $`X \cdot A + B` at {lean}`t` gives
+$`\det (t \cdot A + B)`. -/
 theorem eval_det_X_add_C (A B : Matrix n n R) (t : R) :
     (Matrix.det ((X : R[X]) • A.map C + B.map C)).eval t = (t • A + B).det := by
   rw [← coe_evalRingHom, RingHom.map_det]
@@ -68,8 +74,8 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [IsDomain R]
 
-/-- If some member `t₀ • A + B` of a matrix pencil over a domain has nonzero determinant, then the
-parameters `t` with `det (t • A + B) = 0` form a finite set. -/
+/-- If some member $`t_0 \cdot A + B` of a matrix pencil over a domain has nonzero determinant, then
+the parameters $`t` with $`\det (t \cdot A + B) = 0` form a finite set. -/
 theorem finite_setOf_det_smul_add_eq_zero (A B : Matrix n n R)
     (h : ∃ t₀ : R, (t₀ • A + B).det ≠ 0) :
     {t : R | (t • A + B).det = 0}.Finite := by
@@ -87,9 +93,10 @@ namespace Submodule
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
 
-/-- **A subspace with a unique invertible line is that line.** Let `V` be a subspace of `n × n`
-matrices over a field with more than `n` elements. If `V` contains an invertible matrix `X`, and
-every invertible element of `V` is a scalar multiple of `X`, then `V` is spanned by `X`. -/
+/-- *A subspace with a unique invertible line is that line.* Let {lean}`V` be a subspace of
+$`n \times n` matrices over a field with more than {lean}`n` elements. If {lean}`V` contains an
+invertible matrix {name}`X`, and every invertible element of {lean}`V` is a scalar multiple of
+{name}`X`, then {lean}`V` is spanned by {name}`X`. -/
 theorem eq_span_singleton_of_mem_of_det_ne_zero (V : Submodule K (Matrix n n K))
     (hK : Fintype.card n < Cardinal.mk K) {X : Matrix n n K} (hXV : X ∈ V) (hX : X.det ≠ 0)
     (h : ∀ Y ∈ V, Y.det ≠ 0 → ∃ c : K, Y = c • X) : V = K ∙ X := by
@@ -123,7 +130,7 @@ namespace Matrix
 
 variable {n K L : Type*} [Fintype n] [DecidableEq n] [Field K] [Field L]
 
-/-- Only finitely many scalars from a subfield make `1 + a • g` singular. -/
+/-- Only finitely many scalars from a subfield make $`1 + a \cdot g` singular. -/
 theorem finite_setOf_not_isUnit_one_add_smul (f : K →+* L) (g : Matrix n n L) :
     Set.Finite {a : K | ¬IsUnit (1 + f a • g)} := by
   refine ((finite_setOf_det_smul_add_eq_zero g 1 ⟨0, by simp⟩).preimage
@@ -132,7 +139,7 @@ theorem finite_setOf_not_isUnit_one_add_smul (f : K →+* L) (g : Matrix n n L) 
     isUnit_iff_ne_zero, not_not] using ha
 
 /-- Over a finite product of fields, a matrix has a nonsingular scalar
-translate `1 + a • g` with `a` in any infinite subset of a common subfield. The
+translate $`1 + a \cdot g` with $`a` in any infinite subset of a common subfield. The
 identification with the product is algebraic; no topology is required. -/
 theorem exists_isUnit_one_add_smul {S I : Type*} [CommRing S] [Finite I]
     {L : I → Type*} [∀ i, Field (L i)] (f : K →+* S)

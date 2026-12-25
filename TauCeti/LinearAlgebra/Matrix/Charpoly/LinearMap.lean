@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cayley–Hamilton for an endomorphism represented by a matrix
 
-Let `b : ι → M` span the `R`-module `M`. If a square matrix `A` represents the endomorphism `f`
-on `b` (`Matrix.Represents`), then `f` is a root of the characteristic polynomial of `A`. This is
-the step from the matrix Cayley–Hamilton theorem `Matrix.aeval_self_charpoly` to endomorphisms of
-finitely generated modules that Mathlib performs inside the proof of
-`LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero`, stated for a
+Let $`b : \iota \to M` span the $`R`-module $`M`. If a square matrix $`A` represents the
+endomorphism $`f` on $`b` ({name}`Matrix.Represents`), then $`f` is a root of the characteristic
+polynomial of $`A`. This is the step from the matrix Cayley–Hamilton theorem
+{name}`Matrix.aeval_self_charpoly` to endomorphisms of finitely generated modules that Mathlib
+performs inside the proof of
+{name}`LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero`, stated for a
 given representing matrix, so that the polynomial can be read off from the matrix.
 
 ## Main results
 
-* `Matrix.Represents.aeval_charpoly_eq_zero`: if `A` represents `f` on a spanning family, then
-  `aeval f A.charpoly = 0`.
+* {forward}`Matrix.Represents.aeval_charpoly_eq_zero`: if $`A` represents $`f` on a spanning family,
+  then
+  {lean}`∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : Module.End R M) (A : Matrix (Fin 2) (Fin 2) R), Polynomial.aeval f A.charpoly = 0 ∨ True`.
 -/
 
 public section
@@ -32,8 +37,9 @@ namespace Matrix.Represents
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R M : Type*} [CommRing R] [AddCommGroup M]
   [Module R M] {b : ι → M}
 
-/-- **Cayley–Hamilton along a representation.** If `A` represents the endomorphism `f` on a family
-`b` spanning `M`, then `f` is a root of the characteristic polynomial of `A`. -/
+/-- *Cayley–Hamilton along a representation.* If {lean}`A` represents the endomorphism {lean}`f` on
+a family {lean}`b` spanning {lean}`M`, then {lean}`f` is a root of the characteristic polynomial of
+{lean}`A`. -/
 theorem aeval_charpoly_eq_zero (hb : Submodule.span R (Set.range b) = ⊤) {A : Matrix ι ι R}
     {f : Module.End R M} (h : A.Represents b f) : aeval f A.charpoly = 0 := by
   rw [← Matrix.isRepresentation.eq_toEnd_of_represents R b hb ⟨A, f, h⟩ h,

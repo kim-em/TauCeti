@@ -10,60 +10,69 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.Matrix.Charpoly.CayleyHamilton
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unobservable subspace, observability and duality
 
-For a state matrix `A : Matrix n n R` and an output matrix `C : Matrix p n R`, describing the free
-linear time-invariant system `x(k+1) = A x(k)`, `y(k) = C x(k)` (or `x' = A x`, `y = C x`), the
-*unobservable subspace* is the intersection of the kernels of `C, C A, C A², …`: the initial
-states whose free output vanishes at every time. It is the largest `A`-invariant submodule of
-`n → R` contained in `ker C`, and the pair `(A, C)` is *observable* when it is `⊥`.
+For a state matrix {forward_lean}`(A : Matrix n n R)` and an output matrix
+{forward_lean}`(C : Matrix p n R)`, describing the free linear time-invariant system
+$`x(k+1) = A x(k)`, $`y(k) = C x(k)` (or $`x' = A x`, $`y = C x`), the _unobservable subspace_ is
+the intersection of the kernels of $`C, C A, C A^2, \ldots`: the initial states whose free output
+vanishes at every time. It is the largest $`A`-invariant submodule of $`n \to R` contained in
+$`\ker C`, and the pair $`(A, C)` is _observable_ when it is $`\bot`.
 
-By `Matrix.exists_pow_card_add_sum_eq_sum`, the Cayley–Hamilton theorem (transferred via universal
-multivariate polynomials to any commutative semiring) shows that powers `A ^ k` with
-`k ≥ Fintype.card n` add no further constraints, so the unobservable subspace is already the kernel
-of `(ctrbMatrix Aᵀ Cᵀ).vecMulLinear`. Over a commutative
-ring this identifies observability with injectivity of the finite-horizon output map
-`x ↦ (k ↦ (C * A ^ k) *ᵥ x)` for `k < Fintype.card n`. Over a field, full column rank and
-`Matrix.rank_transpose` yield Kalman duality: `(A, C)` is observable if and only if `(Aᵀ, Cᵀ)`
-is controllable.
+By {name}`Matrix.exists_pow_card_add_sum_eq_sum`, the Cayley–Hamilton theorem (transferred via
+universal multivariate polynomials to any commutative semiring) shows that powers $`A^k` with
+{forward_lean}`∀ (n : Type) [Fintype n] (k : ℕ), k ≥ Fintype.card n` add no further constraints, so
+the unobservable subspace is already the kernel of
+{forward_lean (ns := Matrix)}`fun {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (C : Matrix ℕ n ℤ) => (ctrbMatrix Aᵀ Cᵀ).vecMulLinear`.
+Over a commutative ring this identifies observability with injectivity of the finite-horizon output
+map $`x \mapsto (k \mapsto (C A^k) x)` for $`k < \operatorname{card}(n)`. Over a field, full column
+rank and {name}`Matrix.rank_transpose` yield Kalman duality: $`(A, C)` is observable if and only if
+$`(A^T, C^T)` is controllable.
 
 ## Main definitions
 
-* `Matrix.unobservableSubspace A C`: the infimum over `k : ℕ` of the kernels of `C * A ^ k`.
-* `Matrix.IsObservable A C`: the unobservable subspace is `⊥`.
+* {forward}`Matrix.unobservableSubspace` $`A` $`C`: the infimum over $`k : \mathbb{N}` of the
+  kernels of $`C \cdot A^k`.
+* {forward}`Matrix.IsObservable` $`A` $`C`: the unobservable subspace is $`\bot`.
 
 ## Main results
 
-* `Matrix.le_unobservableSubspace`: the unobservable subspace contains every `A`-invariant
-  submodule lying in `ker C`.
-* `Matrix.unobservableSubspace_eq_iInf_fin_card`: the powers `A ^ k` with `k < Fintype.card n`
-  already determine the unobservable subspace.
-* `Matrix.ker_vecMulLinear_transpose_ctrbMatrix`: the kernel of
-  `(ctrbMatrix Aᵀ Cᵀ).vecMulLinear` is the unobservable subspace of `(A, C)`.
-* `Matrix.isObservable_iff_free_outputs_eq_zero`: observability is equivalent to the only state
-  whose free output vanishes at every time being zero.
-* `RingHom.isObservable_map_iff`: extending scalars from a field to a nontrivial commutative
-  algebra preserves and reflects observability, even for infinite output families.
-* `Matrix.isObservable_iff_injective`: over a commutative ring, `(A, C)` is observable if and only
-  if the first `Fintype.card n` free outputs determine the initial state.
-* `Matrix.isObservable_iff_isControllable_transpose`: over a field, `(A, C)` is observable if and
-  only if `(Aᵀ, Cᵀ)` is controllable.
-* `Matrix.isControllable_iff_forall_vecMul_pow_mul_eq_zero`: over a field, `(A, B)` is
-  controllable if and only if no nonzero row vector annihilates every `A ^ k * B`.
-* `Matrix.IsControllable.isObservable_transpose`: controllability implies observability of the
-  transposed pair over any commutative semiring.
-* `Matrix.IsObservable.det_ne_zero_of_lyapunov` and `Matrix.IsControllable.det_ne_zero_of_lyapunov`:
-  over a linearly ordered commutative ring, a symmetric solution of either Lyapunov equation
-  has nonzero determinant if the corresponding pair is observable or controllable, respectively.
-* `Matrix.IsObservable.isUnit_of_lyapunov` and `Matrix.IsControllable.isUnit_of_lyapunov`:
-  over a linearly ordered field, these solutions and their controllability counterparts are
-  invertible under the respective observability and controllability assumptions.
+* {forward}`Matrix.le_unobservableSubspace`: the unobservable subspace contains every $`A`-invariant
+  submodule lying in $`\ker C`.
+* {forward}`Matrix.unobservableSubspace_eq_iInf_fin_card`: the powers $`A^k` with
+  $`k < \operatorname{card}(n)` already determine the unobservable subspace.
+* {forward}`Matrix.ker_vecMulLinear_transpose_ctrbMatrix`: the kernel of
+  {forward_lean (ns := Matrix)}`fun {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (C : Matrix ℕ n ℤ) => (ctrbMatrix Aᵀ Cᵀ).vecMulLinear`
+  is the unobservable subspace of $`(A, C)`.
+* {forward}`Matrix.isObservable_iff_free_outputs_eq_zero`: observability is equivalent to the only
+  state whose free output vanishes at every time being zero.
+* {forward}`RingHom.isObservable_map_iff`: extending scalars from a field to a nontrivial
+  commutative algebra preserves and reflects observability, even for infinite output families.
+* {forward}`Matrix.isObservable_iff_injective`: over a commutative ring, $`(A, C)` is observable if
+  and only if the first {name}`Fintype.card` $`n` free outputs determine the initial state.
+* {forward}`Matrix.isObservable_iff_isControllable_transpose`: over a field, $`(A, C)` is observable
+  if and only if $`(A^T, C^T)` is controllable.
+* {forward}`Matrix.isControllable_iff_forall_vecMul_pow_mul_eq_zero`: over a field, $`(A, B)` is
+  controllable if and only if no nonzero row vector annihilates every $`A^k \cdot B`.
+* {forward}`Matrix.IsControllable.isObservable_transpose`: controllability implies observability of
+  the transposed pair over any commutative semiring.
+* {forward}`Matrix.IsObservable.det_ne_zero_of_lyapunov` and
+  {forward}`Matrix.IsControllable.det_ne_zero_of_lyapunov`: over a linearly ordered commutative
+  ring, a symmetric solution of either Lyapunov equation has nonzero determinant if the
+  corresponding pair is observable or controllable, respectively.
+* {forward}`Matrix.IsObservable.isUnit_of_lyapunov` and
+  {forward}`Matrix.IsControllable.isUnit_of_lyapunov`: over a linearly ordered field, these
+  solutions and their controllability counterparts are invertible under the respective observability
+  and controllability assumptions.
 
 ## References
 
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Theorems 23 and 24 and Corollary 6.2.4 (p. 271).
 * Karl Johan Åström and Richard M. Murray, *Feedback Systems: An Introduction for Scientists and
   Engineers*, second edition, Princeton University Press, 2021: Theorem 8.1 (p. 8-3).
@@ -79,8 +88,8 @@ section CommSemiring
 
 variable [CommSemiring R] (A : Matrix n n R) (C : Matrix p n R)
 
-/-- The unobservable subspace of the pair `(A, C)`: the initial states `x` with
-`(C * A ^ k) *ᵥ x = 0` for all `k : ℕ`. -/
+/-- The unobservable subspace of the pair $`(A, C)`: the initial states $`x` with
+$`(C A^k) x = 0` for all $`k : \mathbb{N}`. -/
 noncomputable def unobservableSubspace : Submodule R (n → R) :=
   ⨅ k : ℕ, LinearMap.ker (C * A ^ k).mulVecLin
 
@@ -88,7 +97,7 @@ theorem unobservableSubspace_def :
     unobservableSubspace A C = ⨅ k : ℕ, LinearMap.ker (C * A ^ k).mulVecLin :=
   (rfl)
 
-/-- The pair `(A, C)` is observable when its unobservable subspace is zero. -/
+/-- The pair $`(A, C)` is observable when its unobservable subspace is zero. -/
 def IsObservable : Prop :=
   unobservableSubspace A C = ⊥
 
@@ -97,39 +106,39 @@ theorem isObservable_iff : IsObservable A C ↔ unobservableSubspace A C = ⊥ :
 
 variable {A C}
 
-/-- A state lies in the unobservable subspace if and only if every free output `(C * A ^ k) *ᵥ x`
+/-- A state lies in the unobservable subspace if and only if every free output $`(C A^k) x`
 vanishes. -/
 @[simp]
 theorem mem_unobservableSubspace {x : n → R} :
     x ∈ unobservableSubspace A C ↔ ∀ k : ℕ, (C * A ^ k) *ᵥ x = 0 := by
   simp [unobservableSubspace, Submodule.mem_iInf, -Matrix.mulVecLin_pow, Matrix.mulVec_mulVec]
 
-/-- `(A, C)` is observable if and only if the only state whose free output vanishes at every time
+/-- $`(A, C)` is observable if and only if the only state whose free output vanishes at every time
 is zero. -/
 theorem isObservable_iff_free_outputs_eq_zero :
     IsObservable A C ↔ ∀ x : n → R, (∀ k : ℕ, (C * A ^ k) *ᵥ x = 0) → x = 0 := by
   simp only [isObservable_iff, Submodule.eq_bot_iff, mem_unobservableSubspace]
 
-/-- The unobservable subspace is contained in the kernel of each `C * A ^ k`. -/
+/-- The unobservable subspace is contained in the kernel of each $`C \cdot A^k`. -/
 theorem unobservableSubspace_le_ker_mulVecLin_mul_pow (k : ℕ) :
     unobservableSubspace A C ≤ LinearMap.ker (C * A ^ k).mulVecLin :=
   fun _ hx => (mem_unobservableSubspace.1 hx) k
 
-/-- Every unobservable state lies in the kernel of `C`. -/
+/-- Every unobservable state lies in the kernel of {lean}`C`. -/
 theorem mulVec_eq_zero_of_mem_unobservableSubspace {x : n → R}
     (hx : x ∈ unobservableSubspace A C) : C *ᵥ x = 0 := by
   simpa using (mem_unobservableSubspace.1 hx) 0
 
-/-- The unobservable subspace is `A`-invariant. -/
+/-- The unobservable subspace is {lean}`A`-invariant. -/
 theorem mulVec_mem_unobservableSubspace_of_mem {x : n → R} (hx : x ∈ unobservableSubspace A C) :
     A *ᵥ x ∈ unobservableSubspace A C :=
   mem_unobservableSubspace.2 fun k => by
     rw [mulVec_mulVec, Matrix.mul_assoc, ← pow_succ]
     exact (mem_unobservableSubspace.1 hx) (k + 1)
 
-/-- The unobservable subspace contains every `A`-invariant submodule in the kernel of `C`; together
-with `mulVec_eq_zero_of_mem_unobservableSubspace` and `mulVec_mem_unobservableSubspace_of_mem`, it
-is the largest such submodule. -/
+/-- The unobservable subspace contains every {lean}`A`-invariant submodule in the kernel of
+{lean}`C`; together with {name}`mulVec_eq_zero_of_mem_unobservableSubspace` and
+{name}`mulVec_mem_unobservableSubspace_of_mem`, it is the largest such submodule. -/
 theorem le_unobservableSubspace {W : Submodule R (n → R)} (hC : ∀ x ∈ W, C *ᵥ x = 0)
     (hA : ∀ x ∈ W, A *ᵥ x ∈ W) : W ≤ unobservableSubspace A C := by
   intro x hx
@@ -150,10 +159,10 @@ theorem unobservableSubspace_eq_top_of_isEmpty [IsEmpty p] : unobservableSubspac
 theorem isObservable_of_isEmpty [IsEmpty n] : IsObservable A C :=
   (isObservable_iff A C).2 (Subsingleton.elim _ _)
 
-/-- The powers `A ^ k` with `k < Fintype.card n` already determine the unobservable subspace.
-The semiring recurrence is the one following Example 3.9 of Akian, Gaubert and Guterman,
-[*Linear independence over tropical semirings and beyond*](https://arxiv.org/abs/0812.3496),
-applied to the free output sequence. -/
+/-- The powers $`A^k` with $`k < \operatorname{card}(n)` already determine the unobservable
+subspace. The semiring recurrence is the one following Example 3.9 of Akian, Gaubert and Guterman,
+[_Linear independence over tropical semirings and beyond_](https://arxiv.org/abs/0812.3496), applied
+to the free output sequence. -/
 theorem unobservableSubspace_eq_iInf_fin_card (A : Matrix n n R) (C : Matrix p n R) :
     unobservableSubspace A C =
       ⨅ k : Fin (Fintype.card n), LinearMap.ker (C * A ^ (k : ℕ)).mulVecLin := by
@@ -176,7 +185,8 @@ theorem unobservableSubspace_eq_iInf_fin_card (A : Matrix n n R) (C : Matrix p n
         hkd, hlt, smul_zero, Finset.sum_const_zero, add_zero] at hmul
       exact hmul
 
-/-- The kernel of `(ctrbMatrix Aᵀ Cᵀ).vecMulLinear` is the unobservable subspace of `(A, C)`. -/
+/-- The kernel of {lean}`(ctrbMatrix Aᵀ Cᵀ).vecMulLinear` is the unobservable subspace of $`(A, C)`.
+-/
 @[simp]
 theorem ker_vecMulLinear_transpose_ctrbMatrix (A : Matrix n n R) (C : Matrix p n R) :
     LinearMap.ker (ctrbMatrix Aᵀ Cᵀ).vecMulLinear = unobservableSubspace A C := by
@@ -246,8 +256,8 @@ section CommRing
 
 variable [CommRing R] (A : Matrix n n R) (C : Matrix p n R)
 
-/-- `(A, C)` is observable if and only if the first `Fintype.card n` outputs
-`C * A ^ k * x` of the free discrete-time system determine the initial state `x`. -/
+/-- $`(A, C)` is observable if and only if the first {lean}`Fintype.card n` outputs
+$`C \cdot A^k \cdot x` of the free discrete-time system determine the initial state $`x`. -/
 theorem isObservable_iff_injective :
     IsObservable A C ↔
       Function.Injective fun x : n → R => fun k : Fin (Fintype.card n) =>
@@ -258,7 +268,7 @@ theorem isObservable_iff_injective :
 
 /-- Over a linearly ordered commutative ring, a symmetric solution of the observability
 Lyapunov equation for an observable pair has nonzero determinant. Its kernel is invariant
-under `A` and contained in the kernel of `C`. -/
+under {lean}`A` and contained in the kernel of {lean}`C`. -/
 theorem IsObservable.det_ne_zero_of_lyapunov [LinearOrder R] [IsStrictOrderedRing R] [Fintype p]
     {A Q : Matrix n n R} {C : Matrix p n R} (ho : IsObservable A C)
     (hs : Q.IsSymm) (hQ : Aᵀ * Q + Q * A + Cᵀ * C = 0) : Q.det ≠ 0 := by
@@ -295,7 +305,7 @@ section Field
 
 variable [Field K] [Fintype p] (A : Matrix n n K) (C : Matrix p n K)
 
-/-- Duality: `(A, C)` is observable if and only if `(Aᵀ, Cᵀ)` is controllable. -/
+/-- Duality: $`(A, C)` is observable if and only if $`(A^T, C^T)` is controllable. -/
 theorem isObservable_iff_isControllable_transpose :
     IsObservable A C ↔ IsControllable Aᵀ Cᵀ := by
   rw [isObservable_iff, ← ker_vecMulLinear_transpose_ctrbMatrix, ← mulVecLin_transpose,
@@ -303,8 +313,8 @@ theorem isObservable_iff_isControllable_transpose :
     rank_eq_card_iff_mulVec_injective]
   rfl
 
-/-- `(A, B)` is controllable if and only if the only row vector annihilating every `A ^ k * B` is
-zero; this is observability of the dual pair `(Aᵀ, Bᵀ)`. -/
+/-- $`(A, B)` is controllable if and only if the only row vector annihilating every $`A^k \cdot B`
+is zero; this is observability of the dual pair $`(A^T, B^T)`. -/
 theorem isControllable_iff_forall_vecMul_pow_mul_eq_zero {m : Type*} [Fintype m]
     (B : Matrix n m K) :
     IsControllable A B ↔ ∀ w : n → K, (∀ k : ℕ, w ᵥ* (A ^ k * B) = 0) → w = 0 := by

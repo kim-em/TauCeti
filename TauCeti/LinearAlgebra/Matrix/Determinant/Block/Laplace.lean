@@ -11,39 +11,52 @@ public import Mathlib.Order.Hom.PowersetCard
 import TauCeti.LinearAlgebra.Alternating.Curry
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block Laplace expansion of a determinant along a block of columns
 
-Expanding an alternating `k`-form on `I → R` in the standard exterior-power basis expresses its
-value on the columns of a rectangular matrix `X : Matrix I (Fin k) R` as a sum of `k × k` minors
-acting on the values of the form on the corresponding standard basis vectors
-(`AlternatingMap.map_col_eq_sum_det_submatrix`, in `TauCeti.LinearAlgebra.ExteriorPower.Basis`).
+Expanding an alternating $`k`-form on $`I \to R` in the standard exterior-power basis expresses its
+value on the columns of a rectangular matrix {forward_lean}`(X : Matrix I (Fin k) R)` as a sum of
+$`k \times k` minors acting on the values of the form on the corresponding standard basis vectors
+({name}`AlternatingMap.map_col_eq_sum_det_submatrix`, in
+{module}`TauCeti.LinearAlgebra.ExteriorPower.Basis`).
 
-Applying this to the determinant of a block-column matrix `(fromCols (M * X) Z).submatrix id e`,
-curried in the columns of `Z` via `AlternatingMap.currySum`, yields the block Laplace expansion
-along the first `k` columns (`Matrix.det_fromCols_mul_submatrix_eq_sum_det_submatrix`).
-When the first block consists of standard unit columns at `ι : a → L` and `t : c → L` enumerates
-the complementary rows, permuting the rows into block-triangular form evaluates the determinant
-as `± (Z.submatrix t id).det` (`Matrix.det_fromCols_one_submatrix_eq_sign_smul_det_submatrix`).
+Applying this to the determinant of a block-column matrix
+$`\operatorname{submatrix}(\operatorname{fromCols}(M X, Z), \operatorname{id}, e)`, curried in the
+columns of $`Z` via {name}`AlternatingMap.currySum`, yields the block Laplace expansion along the
+first $`k` columns ({forward}`Matrix.det_fromCols_mul_submatrix_eq_sum_det_submatrix`). When the
+first block consists of standard unit columns at $`\iota : a \to L` and $`t : c \to L` enumerates
+the complementary rows, permuting the rows into block-triangular form evaluates the determinant as
+$`\pm` {forward_lean (ns := Matrix)}`(Z.submatrix t id).det`
+({forward}`Matrix.det_fromCols_one_submatrix_eq_sign_smul_det_submatrix`).
 
 ## Main results
 
-* `Matrix.det_fromCols_mul_submatrix_eq_sum_det_submatrix`: block Laplace expansion of
-  `((fromCols (M * X) Z).submatrix id e).det` along the first `k` columns.
-* `Matrix.det_fromCols_one_submatrix_eq_sign_smul_det_submatrix`: exact sign formula for a
+* {forward}`Matrix.det_fromCols_mul_submatrix_eq_sum_det_submatrix`: block Laplace expansion of
+  $`\det(\operatorname{submatrix}(\operatorname{fromCols}(M X, Z), \operatorname{id}, e))` along the
+  first $`k` columns.
+* {forward}`Matrix.det_fromCols_one_submatrix_eq_sign_smul_det_submatrix`: exact sign formula for a
   block-column determinant whose first block consists of standard unit columns.
 
 ## References
 
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0): `New.exists_alternatingMap_det_fromCols`, `New.det_fromCols_eq_sum_minors`, and
-  `New.norm_det_fromCols_one_submatrix` in `src/Lib/General/LinearAlgebra/MinorProducts.lean`
-  (used in `src/New/OneLift/ComparisonOperator/LineCoordinates.lean`), generalized here to an
-  arbitrary left factor `M : Matrix L N R`, an arbitrary finite index type `a` in place of `Fin k`,
-  and arbitrary commutative rings `R`. The companion `New.alternatingMap_eq_sum_minors` is ported
-  in `TauCeti.LinearAlgebra.ExteriorPower.Basis`.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0): the source's lemma on the existence of an alternating map computing a block-column
+  determinant, its expansion of a block-column determinant as a sum of minors, and its formula for
+  the norm of a block-column determinant whose first block consists of standard unit columns in
+  [src/Lib/General/LinearAlgebra/MinorProducts.lean][MinorProducts] (used in
+  [src/New/OneLift/ComparisonOperator/LineCoordinates.lean][LineCoordinates]), generalized here to
+  an arbitrary left factor {forward_lean}`(M : Matrix L N R)`, an arbitrary finite index type $`a`
+  in place of {forward_lean}`Fin k`, and arbitrary commutative rings $`R`. The companion source
+  lemma expanding an alternating map as a sum of minors is ported in
+  {module}`TauCeti.LinearAlgebra.ExteriorPower.Basis`.
+
+[MinorProducts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MinorProducts.lean
+[LineCoordinates]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/ComparisonOperator/LineCoordinates.lean
 -/
 
 public section
@@ -52,10 +65,10 @@ open Matrix Finset
 
 namespace Matrix
 
-/-- **Block Laplace expansion.** The determinant of a block-column matrix whose first `k` columns
-are `M * X` expands as the sum over all `k`-element subsets `S` of `N` (enumerated in increasing
-order) of the `k × k` minor of `X` on `S` times the determinant with the `k` columns of `M`
-indexed by `S` in place of `M * X`. -/
+/-- *Block Laplace expansion.* The determinant of a block-column matrix whose first {lean}`k`
+columns are $`M \cdot X` expands as the sum over all {lean}`k`-element subsets $`S` of {lean}`N`
+(enumerated in increasing order) of the $`k \times k` minor of {lean}`X` on $`S` times the
+determinant with the {lean}`k` columns of {lean}`M` indexed by $`S` in place of $`M \cdot X`. -/
 theorem det_fromCols_mul_submatrix_eq_sum_det_submatrix {L N c R : Type*} [CommRing R] [Fintype L]
     [DecidableEq L] [Fintype N] [LinearOrder N] {k : ℕ}
     (e : L ≃ Fin k ⊕ c) (M : Matrix L N R) (X : Matrix N (Fin k) R) (Z : Matrix L c R) :
@@ -90,10 +103,10 @@ theorem det_fromCols_mul_submatrix_eq_sum_det_submatrix {L N c R : Type*} [CommR
   simpa only [F, AlternatingMap.compLinearMap_apply, Function.comp_def, mulVecLin_apply,
     smul_eq_mul, hright, ← hf] using F.map_col_eq_sum_det_submatrix X
 
-/-- If `ι : a → L` and `t : c → L` together enumerate `L`, then the determinant of the
-block-column matrix whose first block consists of the standard unit columns at `ι` and whose
-remaining columns are `Z` equals the complementary minor `(Z.submatrix t id).det` up to the sign
-of the row permutation `(Equiv.ofBijective _ h).symm.trans e.symm`. -/
+/-- If $`\iota : a \to L` and $`t : c \to L` together enumerate {lean}`L`, then the determinant of
+the block-column matrix whose first block consists of the standard unit columns at {lean}`ι` and
+whose remaining columns are {lean}`Z` equals the complementary minor {lean}`(Z.submatrix t id).det`
+up to the sign of the row permutation {lean}`(Equiv.ofBijective _ h).symm.trans e.symm`. -/
 theorem det_fromCols_one_submatrix_eq_sign_smul_det_submatrix {L a c R : Type*} [CommRing R]
     [Fintype L] [DecidableEq L] [Fintype c] [DecidableEq c]
     (e : L ≃ a ⊕ c) {ι : a → L} {t : c → L}

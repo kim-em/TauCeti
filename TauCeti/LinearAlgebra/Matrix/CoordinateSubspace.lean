@@ -9,44 +9,53 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices preserving a coordinate subspace
 
-Let `p` be a decidable predicate on the indices `n` of `R^n` and
-`K = (1 : Matrix n n R).submatrix id val` the inclusion of the coordinates `{i // p i}`. A square
-matrix `M` maps the span of these coordinates to itself when its entries `(i, l)` with `¬p i` and
-`p l` vanish, and then `M K = K M₊`, where `M₊` is the block of `M` on `{i // p i}`. A matrix
-whose rows outside `p` vanish is `K` times its rows in `p`. These identities are read through an
-invertible change of coordinates `x`, as used for adelic frames: if `x G x⁻¹` preserves the
-coordinate subspace, then `G` acts on the frame `x⁻¹ K` by the block `(x G x⁻¹)₊`.
+Let $`p` be a decidable predicate on the indices $`n` of $`R^n` and
+$`K = (1 : \operatorname{Matrix}(n, n, R)).\operatorname{submatrix}(\operatorname{id}, \operatorname{val})`
+the inclusion of the coordinates $`\{i \mid p(i)\}`. A square matrix $`M` maps the span of these
+coordinates to itself when its entries $`(i, l)` with $`\neg p i` and $`p(l)` vanish, and then
+$`M K = K M_+`, where $`M_+` is the block of $`M` on $`\{i \mid p(i)\}`. A matrix whose rows outside
+$`p` vanish is $`K` times its rows in $`p`. These identities are read through an invertible change
+of coordinates $`x`, as used for adelic frames: if $`x G x^{-1}` preserves the coordinate subspace,
+then $`G` acts on the frame $`x^{-1} K` by the block $`(x G x^{-1})_+`.
 
-For integer weights `wt : n → ℤ` and the coordinates of positive weight: if `A` agrees with `C` in
-the columns of positive weight and `C` is the identity at the entries `(i, l)` with
-`wt i ≤ min 0 (wt l)`, then `A` preserves the coordinates of positive weight and its block there
-has determinant `det C`.
+For integer weights $`wt : n \to \mathbb{Z}` and the coordinates of positive weight: if $`A` agrees
+with $`C` in the columns of positive weight and $`C` is the identity at the entries $`(i, l)` with
+$`wt i \le \min 0 (wt l)`, then $`A` preserves the coordinates of positive weight and its block
+there has determinant $`\det C`.
 
 ## Main results
 
-* `Matrix.submatrix_one_subtype_mul_apply`: the entries of `K B`.
-* `Matrix.mul_submatrix_one_subtype`: `M K = K M₊` when `M` preserves the coordinate subspace.
-* `Matrix.submatrix_one_subtype_mul_submatrix`: a matrix whose rows outside `p` vanish is `K`
-  times its rows in `p`.
-* `Matrix.mul_inv_mul_submatrix_one_subtype`,
-  `Matrix.mul_inv_mul_mul_eq_mul_add_submatrix_one_subtype_mul`: the same identities through a
-  change of coordinates `x`.
-* `Matrix.apply_eq_zero_of_posWeight_of_eq_one_of_wt_le_min`,
-  `Matrix.det_submatrix_posWeight_of_eq_one_of_wt_le_min`: the weight criterion above.
+* {forward}`Matrix.submatrix_one_subtype_mul_apply`: the entries of $`K B`.
+* {forward}`Matrix.mul_submatrix_one_subtype`: $`M K = K M_+` when $`M` preserves the coordinate
+  subspace.
+* {forward}`Matrix.submatrix_one_subtype_mul_submatrix`: a matrix whose rows outside $`p` vanish is
+  $`K` times its rows in $`p`.
+* {forward}`Matrix.mul_inv_mul_submatrix_one_subtype`,
+  {forward}`Matrix.mul_inv_mul_mul_eq_mul_add_submatrix_one_subtype_mul`: the same identities
+  through a change of coordinates $`x`.
+* {forward}`Matrix.apply_eq_zero_of_posWeight_of_eq_one_of_wt_le_min`,
+  {forward}`Matrix.det_submatrix_posWeight_of_eq_one_of_wt_le_min`: the weight criterion above.
 
 ## References
 
-Ported from `New.Seesaw.kAdelic_mul_submatrix`, `New.Seesaw.actsOnFrame_submatrix_ratCoordMatrix`
-and the private `New.Seesaw.det_submatrix_of_hasDegreeGe` in
-`src/Lib/Weil/Periods/ConstantTerm.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). There the identities are stated for the
-adelic frames of a space and the coordinates of positive weight; here they hold over any ring and
-for any coordinate subspace.
+Ported from the source's lemma on adelic multiplication of submatrices, the source's lemma on the
+action on frames of the rational coordinate submatrix and the private the source's determinant lemma
+for submatrices of large degree in [src/Lib/Weil/Periods/ConstantTerm.lean][ConstantTerm] of the
+community Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There the identities are stated for the adelic frames of a
+space and the coordinates of positive weight; here they hold over any ring and for any coordinate
+subspace.
+
+[ConstantTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Periods/ConstantTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -59,8 +68,8 @@ section Semiring
 
 variable [NonAssocSemiring R]
 
-/-- The entry `(i, j)` of `K B`, for the inclusion `K` of the coordinates `{i // p i}`, is the
-entry `(i, j)` of `B` if `p i` and `0` otherwise. -/
+/-- The entry $`(i, j)` of $`K B`, for the inclusion $`K` of the coordinates {lean}`{i // p i}`, is
+the entry $`(i, j)` of {lean}`B` if {lean}`p i` and $`0` otherwise. -/
 theorem submatrix_one_subtype_mul_apply {B : Matrix {i // p i} m R} (i : n) (j : m) :
     ((1 : Matrix n n R).submatrix id (Subtype.val : {i // p i} → n) * B) i j =
       if h : p i then B ⟨i, h⟩ j else 0 := by
@@ -72,8 +81,9 @@ theorem submatrix_one_subtype_mul_apply {B : Matrix {i // p i} m R} (i : n) (j :
     simp
   · exact Finset.sum_eq_zero fun k _ ↦ ite_eq_right fun h : i = k.val ↦ hi (h ▸ k.property)
 
-/-- If `M` preserves the coordinates `{i // p i}`, that is `M i l = 0` whenever `¬p i` and `p l`,
-then `M K = K M₊` for the inclusion `K` of these coordinates and the block `M₊` of `M` on them. -/
+/-- If {lean}`M` preserves the coordinates {lean}`{i // p i}`, that is
+{lean}`∀ i l, ¬p i → p l → M i l = 0` whenever $`\neg p i` and $`p(l)`, then $`M K = K M_+` for the
+inclusion $`K` of these coordinates and the block $`M_+` of {lean}`M` on them. -/
 theorem mul_submatrix_one_subtype {M : Matrix n n R}
     (hM : ∀ i l, ¬p i → p l → M i l = 0) :
     M * (1 : Matrix n n R).submatrix id (Subtype.val : {i // p i} → n) =
@@ -88,8 +98,8 @@ theorem mul_submatrix_one_subtype {M : Matrix n n R}
     rfl
   · exact hM i l hi l.property
 
-/-- A matrix `B` whose rows outside `p` vanish is `K B₊`, for the inclusion `K` of the coordinates
-`{i // p i}` and the rows `B₊` of `B` in `p`. -/
+/-- A matrix {lean}`B` whose rows outside {lean}`p` vanish is $`K B_+`, for the inclusion $`K` of
+the coordinates {lean}`{i // p i}` and the rows $`B_+` of {lean}`B` in {lean}`p`. -/
 theorem submatrix_one_subtype_mul_submatrix {B : Matrix n m R} (hB : ∀ i j, ¬p i → B i j = 0) :
     (1 : Matrix n n R).submatrix id (Subtype.val : {i // p i} → n) *
         B.submatrix Subtype.val id = B := by
@@ -105,8 +115,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- If `x G x⁻¹` preserves the coordinates `{i // p i}`, then `G` acts on the frame `x⁻¹ K` by the
-block `(x G x⁻¹)₊`: `G (x⁻¹ K) = (x⁻¹ K) (x G x⁻¹)₊`. -/
+/-- If $`x G x^{-1}` preserves the coordinates {lean}`{i // p i}`, then {lean}`G` acts on the frame
+$`x^{-1} K` by the block $`(x G x^{-1})_+`: $`G (x^{-1} K) = (x^{-1} K) (x G x^{-1})_+`. -/
 theorem mul_inv_mul_submatrix_one_subtype (x : GL n R) (G : Matrix n n R)
     (h : ∀ i l, ¬p i → p l → ((x : Matrix n n R) * G * (x : Matrix n n R)⁻¹) i l = 0) :
     G * ((x : Matrix n n R)⁻¹ * (1 : Matrix n n R).submatrix id (Subtype.val : {i // p i} → n)) =
@@ -115,9 +125,10 @@ theorem mul_inv_mul_submatrix_one_subtype (x : GL n R) (G : Matrix n n R)
   rw [Matrix.mul_assoc (x : Matrix n n R)⁻¹, ← mul_submatrix_one_subtype h]
   simp only [← Matrix.mul_assoc, nonsing_inv_mul _ (isUnits_det_units x), Matrix.one_mul]
 
-/-- If the rows outside `p` of `Δ = (x G x⁻¹) ι - ι (x₀ G₀ x₀⁻¹)` vanish, then `G` moves the frame
-`x⁻¹ ι x₀` to `(x⁻¹ ι x₀) G₀` up to the frame `x⁻¹ K`:
-`G (x⁻¹ ι x₀) = (x⁻¹ ι x₀) G₀ + (x⁻¹ K) (Δ₊ x₀)`, with `Δ₊` the rows of `Δ` in `p`. -/
+/-- If the rows outside {lean}`p` of $`\Delta = (x G x^{-1}) \iota - \iota (x_0 G_0 x_0^{-1})`
+vanish, then {lean}`G` moves the frame $`x^{-1} \iota x_0` to $`(x^{-1} \iota x_0) G_0` up to the
+frame $`x^{-1} K`: $`G (x^{-1} \iota x_0) = (x^{-1} \iota x_0) G_0 + (x^{-1} K) (\Delta_+ x_0)`,
+with $`\Delta_+` the rows of $`\Delta` in {lean}`p`. -/
 theorem mul_inv_mul_mul_eq_mul_add_submatrix_one_subtype_mul [Fintype n₀] [DecidableEq n₀]
     (x : GL n R) (x₀ : GL n₀ R) (G : Matrix n n R) (G₀ : Matrix n₀ n₀ R) (ι : Matrix n n₀ R)
     (h : ∀ i j, ¬p i → ((x : Matrix n n R) * G * (x : Matrix n n R)⁻¹ * ι -
@@ -143,18 +154,18 @@ end CommRing
 variable {wt : n → ℤ}
 
 omit [Fintype n] in
-/-- If `A` agrees with `C` in the columns of positive weight and `C` is the identity at the entries
-`(i, l)` with `wt i ≤ min 0 (wt l)`, then `A` preserves the coordinates of positive weight:
-`A i l = 0` whenever `wt i ≤ 0 < wt l`. -/
+/-- If {lean}`A` agrees with {lean}`C` in the columns of positive weight and {lean}`C` is the
+identity at the entries $`(i, l)` with {lean}`wt i ≤ min 0 (wt l)`, then {lean}`A` preserves the
+coordinates of positive weight: {lean}`A i l = 0` whenever $`wt i \le 0 < wt l`. -/
 theorem apply_eq_zero_of_posWeight_of_eq_one_of_wt_le_min [Zero R] [One R] {A C : Matrix n n R}
     (hAC : ∀ i l, 0 < wt l → A i l = C i l)
     (hC : ∀ i l, wt i ≤ 0 → wt i ≤ wt l → C i l = (1 : Matrix n n R) i l) {i l : n}
     (hi : wt i ≤ 0) (hl : 0 < wt l) : A i l = 0 := by
   rw [hAC i l hl, hC i l hi (by omega), one_apply_ne (ne_of_apply_ne wt (by omega))]
 
-/-- If `A` agrees with `C` in the columns of positive weight and `C` is the identity at the entries
-`(i, l)` with `wt i ≤ min 0 (wt l)`, then the block of `A` in positive weights has determinant
-`det C`. -/
+/-- If {lean}`A` agrees with {lean}`C` in the columns of positive weight and {lean}`C` is the
+identity at the entries $`(i, l)` with $`wt i \le \min 0 (wt l)`, then the block of {lean}`A` in
+positive weights has determinant {lean}`det C`. -/
 theorem det_submatrix_posWeight_of_eq_one_of_wt_le_min [CommRing R] {A C : Matrix n n R}
     (hAC : ∀ i l, 0 < wt l → A i l = C i l)
     (hC : ∀ i l, wt i ≤ 0 → wt i ≤ wt l → C i l = (1 : Matrix n n R) i l) :

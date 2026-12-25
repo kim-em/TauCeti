@@ -11,16 +11,21 @@ import Mathlib.Data.Finset.Piecewise
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants along rank-one perturbations
 
-The **matrix determinant lemma** in adjugate form,
-`det (A + vecMulVec u v) = det A + v ⬝ᵥ adj A *ᵥ u`, holds over every commutative ring without
-any invertibility of `A` (`Matrix.det_add_vecMulVec`); Mathlib's
-`Matrix.det_add_replicateCol_mul_replicateRow` is the version for an invertible `A`. Applied to
-the singular Laplacian of a weighted digraph and the all-ones matrix, it turns the adjugate form of
-the matrix-tree theorem into a single determinant.
+The *matrix determinant lemma* in adjugate form,
+$`\det(A + \operatorname{vecMulVec}(u, v)) = \det A + v \cdot (\operatorname{adj}(A)\, u)`, holds
+over every commutative ring without any invertibility of $`A` ({forward}`Matrix.det_add_vecMulVec`);
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.SchurComplement")}`Matrix.det_add_replicateCol_mul_replicateRow`
+is the version for an invertible $`A`. Applied to the singular Laplacian of a weighted digraph and
+the all-ones matrix, it turns the adjugate form of the matrix-tree theorem into a single
+determinant.
 
 In particular the determinant is affine in the scalar multiplying a rank-one perturbation, even
 when the original matrix is singular and the coefficient ring has zero divisors. This is the
@@ -31,14 +36,15 @@ The proof uses Mathlib's alternating multilinear determinant expansion. Terms ch
 at least two rows of the perturbation vanish because those rows are proportional, and a term
 choosing one row is a cofactor expansion along it.
 
-For a scalar matrix the perturbed determinant is explicit: the **matrix determinant lemma**
-`det (a • 1 + vecMulVec u v) = a ^ n + (u ⬝ᵥ v) * a ^ (n - 1)` holds over every commutative
-ring, with no invertibility of `a` (`Matrix.det_smul_one_add_vecMulVec`). It evaluates Mathlib's
-characteristic polynomial of a rank-one matrix, `Matrix.charpoly_vecMulVec`, at `a`. For the
-all-ones matrix `J = vecMulVec 1 1` it gives `det (a • 1 + b • J) = a ^ n + n b a ^ (n - 1)`.
-Consequently a square matrix with Gram matrix `N Nᵀ = m • 1 + ℓ • J`, such as the incidence matrix
-of a symmetric design, has `(det N)² = m ^ n + n ℓ m ^ (n - 1)`
-(`Matrix.det_sq_of_mul_transpose_eq`).
+For a scalar matrix the perturbed determinant is explicit: the *matrix determinant lemma*
+$`\det(a \cdot 1 + \operatorname{vecMulVec}(u, v)) = a^n + (u \cdot v)\, a^{n - 1}` holds over every
+commutative ring, with no invertibility of $`a` ({forward}`Matrix.det_smul_one_add_vecMulVec`). It
+evaluates Mathlib's characteristic polynomial of a rank-one matrix,
+{name}`Matrix.charpoly_vecMulVec`, at $`a`. For the all-ones matrix
+$`J = \operatorname{vecMulVec}(1, 1)` it gives
+$`\det (a \cdot 1 + b \cdot J) = a^n + n b a^{n - 1}`. Consequently a square matrix with Gram matrix
+$`N N^T = m \cdot 1 + \mathcal{l} \cdot J`, such as the incidence matrix of a symmetric design, has
+$`(\det N)^2 = m^n + n \mathcal{l} m^{n - 1}` ({forward}`Matrix.det_sq_of_mul_transpose_eq`).
 -/
 
 public section
@@ -47,9 +53,9 @@ namespace Matrix
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
-/-- The **matrix determinant lemma** in adjugate form: a rank-one perturbation changes the
-determinant by `v ⬝ᵥ adj A *ᵥ u`. No invertibility of `A` is required, so this also applies to
-singular matrices such as Laplacians. -/
+/-- The *matrix determinant lemma* in adjugate form: a rank-one perturbation changes the determinant
+by $`v \cdot (\operatorname{adj}(A)\, u)`. No invertibility of {lean}`A` is required, so this also
+applies to singular matrices such as Laplacians. -/
 theorem det_add_vecMulVec (A : Matrix ι ι R) (u v : ι → R) :
     (A + vecMulVec u v).det = A.det + v ⬝ᵥ A.adjugate *ᵥ u := by
   -- Expand by the subsets `s` of rows supplied by the rank-one perturbation. Those rows are
@@ -92,24 +98,25 @@ theorem det_add_vecMulVec (A : Matrix ι ι R) (u v : ι → R) :
   rw [Finset.sum_comm]
   exact congrArg _ <| Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- A rank-one perturbation changes the determinant by the weighted sum of determinants
-obtained by replacing each column of `A` by `u`. No invertibility of `A` is required. -/
+/-- A rank-one perturbation changes the determinant by the weighted sum of determinants obtained by
+replacing each column of {lean}`A` by {lean}`u`. No invertibility of {lean}`A` is required. -/
 theorem det_add_vecMulVec_eq_add_sum_det_updateCol (A : Matrix ι ι R) (u v : ι → R) :
     (A + vecMulVec u v).det = A.det + ∑ k, v k * (A.updateCol k u).det := by
   rw [det_add_vecMulVec, ← cramer_eq_adjugate_mulVec]
   simp only [dotProduct, cramer_apply]
 
 /-- The determinant is affine in the coefficient of a rank-one perturbation.
-No invertibility assumption on `A` or on the scalar is required. -/
+No invertibility assumption on {lean}`A` or on the scalar is required. -/
 theorem det_add_smul_vecMulVec (A : Matrix ι ι R) (u v : ι → R) (c : R) :
     (A + c • vecMulVec u v).det =
       A.det + c * ((A + vecMulVec u v).det - A.det) := by
   rw [← smul_vecMulVec, det_add_vecMulVec, det_add_vecMulVec, add_sub_cancel_left, mulVec_smul,
     dotProduct_smul, smul_eq_mul]
 
-/-- The **matrix determinant lemma** for a scalar plus a rank-one matrix: for `n = card ι`,
-`det (a • 1 + vecMulVec u v) = a ^ n + (u ⬝ᵥ v) * a ^ (n - 1)`. No invertibility of `a` is
-needed, and the formula also holds for `n = 0`. -/
+/-- The *matrix determinant lemma* for a scalar plus a rank-one matrix: for
+$`n = \operatorname{card} \iota`,
+$`\det(a \cdot 1 + \operatorname{vecMulVec}(u, v)) = a^n + (u \cdot v)\, a^{n - 1}`. No
+invertibility of {lean}`a` is needed, and the formula also holds for $`n = 0`. -/
 theorem det_smul_one_add_vecMulVec (a : R) (u v : ι → R) :
     (a • (1 : Matrix ι ι R) + vecMulVec u v).det =
       a ^ Fintype.card ι + (u ⬝ᵥ v) * a ^ (Fintype.card ι - 1) := by
@@ -120,8 +127,9 @@ theorem det_smul_one_add_vecMulVec (a : R) (u v : ι → R) :
   rw [hM, ← h]
   simp [neg_dotProduct, smul_eq_mul]
 
-/-- If `N Nᵀ = m • 1 + ℓ • J` for the all-ones matrix `J` on `n = card ι` indices, then
-`(det N)² = m ^ n + n ℓ m ^ (n - 1)`, by the matrix determinant lemma. -/
+/-- If $`N N^T = m \cdot 1 + \mathcal{l} \cdot J` for the all-ones matrix $`J` on
+$`n = \operatorname{card} \iota` indices, then $`(\det N)^2 = m^n + n \mathcal{l} m^{n - 1}`, by the
+matrix determinant lemma. -/
 theorem det_sq_of_mul_transpose_eq {N : Matrix ι ι R} {m ℓ : R}
     (hN : N * Nᵀ = m • 1 + ℓ • of fun _ _ ↦ 1) :
     N.det ^ 2 = m ^ Fintype.card ι + Fintype.card ι * ℓ * m ^ (Fintype.card ι - 1) := by

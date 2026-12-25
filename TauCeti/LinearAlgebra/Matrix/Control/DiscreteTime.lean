@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Control.Reachable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reachability for the discrete-time linear system
 
-The discrete-time linear time-invariant system with state matrix `A : Matrix n n R` and input
-matrix `B : Matrix n m R` evolves by `x(k+1) = A x(k) + B u(k)`. Its state at time `k`, started at
-`x₀` and driven by the input sequence `u : ℕ → m → R`, is
-`A ^ k x₀ + ∑_{j < k} A ^ j B u(k - 1 - j)`.
+The discrete-time linear time-invariant system with state matrix
+{forward_lean (ns := Matrix)}`A : Matrix n n R` and input matrix
+{forward_lean (ns := Matrix)}`B : Matrix n m R` evolves by $`x(k+1) = A x(k) + B u(k)`. Its state at
+time $`k`, started at $`x_0` and driven by the input sequence $`u : \mathbb{N} \to m \to R`, is
+$`A^k x_0 + \sum_{j < k} A^j B u(k - 1 - j)`.
 
-The states reached from the origin in exactly `k` steps are the span of the columns of `A ^ j * B`
-for `j < k`. Combined with the Cayley–Hamilton reduction of the reachable subspace, this shows
-that `(A, B)` is controllable exactly when every state can be steered to every other state in
-`Fintype.card n` steps.
+The states reached from the origin in exactly $`k` steps are the span of the columns of
+$`A^j \cdot B` for $`j < k`. Combined with the Cayley–Hamilton reduction of the reachable subspace,
+this shows that $`(A, B)` is controllable exactly when every state can be steered to every other
+state in {name}`Fintype.card` $`n` steps.
 
-The file also defines the state of the time-varying system `x(k+1) = A k x(k) + B k u(k)`, which
-reduces to `Matrix.discreteState` for constant coefficients.
+The file also defines the state of the time-varying system $`x(k+1) = A(k) x(k) + B(k) u(k)`, which
+reduces to {forward}`Matrix.discreteState` for constant coefficients.
 
 ## Main definitions
 
-* `Matrix.discreteState A B x₀ u k`: the state at time `k` of the discrete-time system.
-* `TauCeti.ltvState A B x₀ u k`: the state at time `k` of the time-varying system
-  `x(k+1) = A k x(k) + B k u(k)`.
+* {forward}`Matrix.discreteState` applied to A, B, x₀, u and k: the state at time $`k` of the
+  discrete-time system.
+* {forward}`TauCeti.ltvState` applied to A, B, x₀, u and k: the state at time $`k` of the
+  time-varying system $`x(k+1) = A(k) x(k) + B(k) u(k)`.
 
 ## Main results
 
-* `Matrix.discreteState_eq`: the variation-of-constants formula for the state.
-* `Matrix.setOf_discreteState_zero`: the states reached from `0` in `k` steps are the span of the
-  columns of `A ^ j * B` for `j < k`.
-* `Matrix.isControllable_iff_forall_exists_discreteState`: `(A, B)` is controllable if and only if
-  every state can be steered to every state in `Fintype.card n` steps.
-* `TauCeti.ltvState_const`: for constant coefficients the time-varying state is
-  `Matrix.discreteState`.
-* `TauCeti.exists_forall_eq_mulVec_ltvState`: every sequence of feedback gains is realized by an
-  input sequence.
-* `TauCeti.ltvState_eq_pow_mulVec_of_feedback`: constant feedback gives the state
-  `(A + B * F) ^ k *ᵥ x₀`.
+* {forward}`Matrix.discreteState_eq`: the variation-of-constants formula for the state.
+* {forward}`Matrix.setOf_discreteState_zero`: the states reached from $`0` in $`k` steps are the
+  span of the columns of $`A^j \cdot B` for $`j < k`.
+* {forward}`Matrix.isControllable_iff_forall_exists_discreteState`: $`(A, B)` is controllable if and
+  only if every state can be steered to every state in {name}`Fintype.card` $`n` steps.
+* {forward}`TauCeti.ltvState_const`: for constant coefficients the time-varying state is
+  {forward}`Matrix.discreteState`.
+* {forward}`TauCeti.exists_forall_eq_mulVec_ltvState`: every sequence of feedback gains is realized
+  by an input sequence.
+* {forward}`TauCeti.ltvState_eq_pow_mulVec_of_feedback`: constant feedback gives the state
+  $`(A + B F)^k x_0`.
 
 ## References
 
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Corollary 3.2.10 (a) and Theorem 2 (p. 88).
 -/
 
@@ -61,8 +66,8 @@ section CommSemiring
 
 variable [CommSemiring R] (A : Matrix n n R) (B : Matrix n m R) (x₀ : n → R) (u : ℕ → m → R)
 
-/-- The state at time `k` of the discrete-time system `x(k+1) = A x(k) + B u(k)` with initial
-state `x₀` and input sequence `u`. -/
+/-- The state at time $`k` of the discrete-time system $`x(k+1) = A x(k) + B u(k)` with initial
+state {lean}`x₀` and input sequence {lean}`u`. -/
 def discreteState : ℕ → n → R
   | 0 => x₀
   | k + 1 => A *ᵥ discreteState k + B *ᵥ u k
@@ -78,8 +83,8 @@ theorem discreteState_succ (k : ℕ) :
     discreteState A B x₀ u (k + 1) = A *ᵥ discreteState A B x₀ u k + B *ᵥ u k := by
   simp [discreteState]
 
-/-- The variation-of-constants formula for the discrete-time system: the state at time `k` is
-`A ^ k x₀ + ∑_{j < k} A ^ j B u(k - 1 - j)`. -/
+/-- The variation-of-constants formula for the discrete-time system: the state at time {lean}`k` is
+$`A^k x_0 + \sum_{j < k} A^j B u(k - 1 - j)`. -/
 theorem discreteState_eq (k : ℕ) :
     discreteState A B x₀ u k = A ^ k *ᵥ x₀ + ∑ j ∈ range k, (A ^ j * B) *ᵥ u (k - 1 - j) := by
   induction k with
@@ -89,19 +94,19 @@ theorem discreteState_eq (k : ℕ) :
     simp [mulVec_add, mulVec_sum, mulVec_mulVec, ← Matrix.mul_assoc, ← pow_succ', Nat.sub_sub,
       add_assoc, Nat.add_comm 1]
 
-/-- The state started at `0` is the input response `∑_{j < k} A ^ j B u(k - 1 - j)`. -/
+/-- The state started at $`0` is the input response $`\sum_{j < k} A^j B u(k - 1 - j)`. -/
 theorem discreteState_zero_initial (k : ℕ) :
     discreteState A B 0 u k = ∑ j ∈ range k, (A ^ j * B) *ᵥ u (k - 1 - j) := by
   rw [discreteState_eq, mulVec_zero, zero_add]
 
-/-- The state started at `x₀` is the free motion `A ^ k x₀` plus the state started at `0` with
-the same input. -/
+/-- The state started at {lean}`x₀` is the free motion $`A^k x_0` plus the state started at $`0`
+with the same input. -/
 theorem discreteState_eq_pow_mulVec_add (k : ℕ) :
     discreteState A B x₀ u k = A ^ k *ᵥ x₀ + discreteState A B 0 u k := by
   rw [discreteState_eq, discreteState_zero_initial]
 
-/-- The states reached from `0` in exactly `k` steps are the span of the columns of `A ^ j * B`
-for `j < k`. -/
+/-- The states reached from $`0` in exactly {lean}`k` steps are the span of the columns of
+$`A^j \cdot B` for $`j < k`. -/
 theorem setOf_discreteState_zero (k : ℕ) :
     {x | ∃ u : ℕ → m → R, discreteState A B 0 u k = x} =
       ((⨆ j : Fin k, LinearMap.range (A ^ (j : ℕ) * B).mulVecLin : Submodule R (n → R)) :
@@ -135,8 +140,8 @@ section CommRing
 
 variable [CommRing R] (A : Matrix n n R) (B : Matrix n m R)
 
-/-- The pair `(A, B)` is controllable if and only if the discrete-time system can be steered from
-every state to every state in `Fintype.card n` steps. -/
+/-- The pair $`(A, B)` is controllable if and only if the discrete-time system can be steered from
+every state to every state in {lean}`Fintype.card n` steps. -/
 theorem isControllable_iff_forall_exists_discreteState :
     IsControllable A B ↔
       ∀ x₀ x₁ : n → R, ∃ u : ℕ → m → R, discreteState A B x₀ u (Fintype.card n) = x₁ := by
@@ -162,8 +167,8 @@ open Matrix
 
 variable {R : Type*} {n m : Type*} [Fintype n] [Fintype m] [CommSemiring R]
 
-/-- The state at time `k` of the time-varying discrete-time system
-`x (k + 1) = A k x k + B k u k` with initial state `x₀` and input sequence `u`. -/
+/-- The state at time $`k` of the time-varying discrete-time system
+$`x(k + 1) = A(k) x(k) + B(k) u(k)` with initial state {lean}`x₀` and input sequence {lean}`u`. -/
 def ltvState (A : ℕ → Matrix n n R) (B : ℕ → Matrix n m R) (x₀ : n → R) (u : ℕ → m → R) :
     ℕ → n → R
   | 0 => x₀
@@ -182,8 +187,8 @@ theorem ltvState_succ (k : ℕ) :
     ltvState A B x₀ u (k + 1) = A k *ᵥ ltvState A B x₀ u k + B k *ᵥ u k := by
   simp [ltvState]
 
-/-- The state at time `j + k` is the state at time `k` of the system shifted by `j`, started at
-the state at time `j` and driven by the shifted input. -/
+/-- The state at time $`j + k` is the state at time {lean}`k` of the system shifted by {lean}`j`,
+started at the state at time {lean}`j` and driven by the shifted input. -/
 theorem ltvState_add (j k : ℕ) :
     ltvState A B x₀ u (j + k) = ltvState (fun i => A (j + i)) (fun i => B (j + i))
       (ltvState A B x₀ u j) (fun i => u (j + i)) k := by
@@ -200,8 +205,8 @@ theorem ltvState_const (A : Matrix n n R) (B : Matrix n m R) (x₀ : n → R)
   | succ k ih => simp [ih]
 
 /-- Every sequence of feedback gains is realized by an input sequence: for gains
-`K : ℕ → Matrix m n R` some input `u` satisfies `u k = K k x k` at every time `k`, where `x` is
-the state driven by `u`. -/
+{lean}`K : ℕ → Matrix m n R` some input $`u` satisfies $`u(k) = K(k) x(k)` at every time $`k`, where
+$`x` is the state driven by $`u`. -/
 theorem exists_forall_eq_mulVec_ltvState (A : ℕ → Matrix n n R) (B : ℕ → Matrix n m R)
     (K : ℕ → Matrix m n R) (x₀ : n → R) :
     ∃ u : ℕ → m → R, ∀ k, u k = K k *ᵥ ltvState A B x₀ u k := by
@@ -216,8 +221,8 @@ theorem exists_forall_eq_mulVec_ltvState (A : ℕ → Matrix n n R) (B : ℕ →
       simp [xc, add_mulVec, mulVec_mulVec]
   exact ⟨fun k => K k *ᵥ xc k, fun k => congrArg (K k *ᵥ ·) (hx k)⟩
 
-/-- For a time-invariant system, feedback `u i = F x i` during the first `k` steps gives
-`x k = (A + B * F) ^ k *ᵥ x₀`. Inputs from time `k` onward are unrestricted. -/
+/-- For a time-invariant system, feedback $`u(i) = F x(i)` during the first {lean}`k` steps gives
+$`x(k) =` {lean}`(A + B * F) ^ k *ᵥ x₀`. Inputs from time {lean}`k` onward are unrestricted. -/
 theorem ltvState_eq_pow_mulVec_of_feedback [DecidableEq n] {A : Matrix n n R} {B : Matrix n m R}
     {F : Matrix m n R} {k : ℕ}
     (hu : ∀ i < k, u i = F *ᵥ ltvState (fun _ => A) (fun _ => B) x₀ u i) :

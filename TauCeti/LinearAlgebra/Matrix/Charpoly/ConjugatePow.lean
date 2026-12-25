@@ -14,39 +14,44 @@ import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.RingTheory.Polynomial.Nilpotent
 public import TauCeti.LinearAlgebra.Eigenspace.ConjugatePow
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomial of a matrix conjugate to its own power
 
-Let `A` and `S` be invertible `n × n` matrices over a commutative ring `R` with
-`A * S = S ^ q * A`, and let `T = S ^ (q ^ n! - 1)`. Then the characteristic polynomial of `T` and
-`(X - 1) ^ n` differ by a nilpotent polynomial, and `T - 1` is nilpotent. If `R` is reduced, then
-the characteristic polynomial of `T` is `(X - 1) ^ n`, and `(T - 1) ^ n = 0`.
+Let $`A` and $`S` be invertible $`n \times n` matrices over a commutative ring $`R` with
+$`A \cdot S = S^q \cdot A`, and let $`T = S^{q^n! - 1}`. Then the characteristic polynomial of $`T`
+and $`(X - 1)^n` differ by a nilpotent polynomial, and $`T - 1` is nilpotent. If $`R` is reduced,
+then the characteristic polynomial of $`T` is $`(X - 1)^n`, and $`(T - 1)^n = 0`.
 
-Over an algebraically closed field, `y ↦ y ^ q` permutes the eigenvalues of `S`, so each eigenvalue
-`μ` satisfies `μ ^ (q ^ n! - 1) = 1`
-(`Matrix.pow_pow_factorial_sub_one_eq_one_of_mul_eq_mul_pow`). An element of `R` is nilpotent if it
-vanishes in the algebraic closure of the residue field of each prime, so the statement for `R`
-follows from the statement for these fields. The statements on `T - 1` follow by the
+Over an algebraically closed field, $`y \mapsto y^q` permutes the eigenvalues of $`S`, so each
+eigenvalue $`\mu` satisfies $`\mu^{q^n! - 1} = 1`
+({name}`Matrix.pow_pow_factorial_sub_one_eq_one_of_mul_eq_mul_pow`). An element of $`R` is nilpotent
+if it vanishes in the algebraic closure of the residue field of each prime, so the statement for
+$`R` follows from the statement for these fields. The statements on $`T - 1` follow by the
 Cayley–Hamilton theorem.
 
-For a tame inertia generator `τ` and a Frobenius element `φ` with `φ τ φ⁻¹ = τ ^ q`, this says that
-a power of `τ` that depends only on `q` and `n` acts unipotently over each base.
+For a tame inertia generator $`\tau` and a Frobenius element $`\varphi` with
+$`\varphi \tau \varphi^{-1} = \tau^q`, this says that a power of $`\tau` that depends only on $`q`
+and $`n` acts unipotently over each base.
 
 ## Main results
 
-* `Matrix.isNilpotent_charpoly_pow_sub_X_sub_one_pow_of_mul_eq_pow_mul`: over any commutative ring,
-  the characteristic polynomial of `T` is `(X - 1) ^ n` up to a nilpotent polynomial.
-* `Matrix.isNilpotent_pow_sub_one_of_mul_eq_pow_mul`: over any commutative ring, `T - 1` is
-  nilpotent.
-* `Matrix.charpoly_pow_eq_X_sub_one_pow_of_mul_eq_pow_mul`: over a reduced ring, the characteristic
-  polynomial of `T` is `(X - 1) ^ n`.
-* `Matrix.pow_sub_one_pow_card_eq_zero_of_mul_eq_pow_mul`: over a reduced ring,
-  `(T - 1) ^ n = 0`.
+* {forward}`Matrix.isNilpotent_charpoly_pow_sub_X_sub_one_pow_of_mul_eq_pow_mul`: over any
+  commutative ring, the characteristic polynomial of $`T` is $`(X - 1)^n` up to a nilpotent
+  polynomial.
+* {forward}`Matrix.isNilpotent_pow_sub_one_of_mul_eq_pow_mul`: over any commutative ring, $`T - 1`
+  is nilpotent.
+* {forward}`Matrix.charpoly_pow_eq_X_sub_one_pow_of_mul_eq_pow_mul`: over a reduced ring, the
+  characteristic polynomial of $`T` is $`(X - 1)^n`.
+* {forward}`Matrix.pow_sub_one_pow_card_eq_zero_of_mul_eq_pow_mul`: over a reduced ring,
+  $`(T - 1)^n = 0`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), proof of Theorem VIII.1.3.
 -/
 
@@ -58,8 +63,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The case of an algebraically closed field: the eigenvalues of `S ^ (q ^ n! - 1)` are the powers
-`μ ^ (q ^ n! - 1) = 1` of the eigenvalues `μ` of `S`. -/
+/-- The case of an algebraically closed field: the eigenvalues of $`S^{q^n! - 1}` are the powers
+$`\mu^{q^n! - 1} = 1` of the eigenvalues $`\mu` of {lean}`S`. -/
 private theorem charpoly_pow_eq_of_isAlgClosed {K : Type*} [Field K] [IsAlgClosed K]
     {A S : Matrix n n K} {q : ℕ} (hA : IsUnit A) (hS : IsUnit S) (hAS : A * S = S ^ q * A) :
     (S ^ (q ^ (Fintype.card n).factorial - 1)).charpoly = (X - 1) ^ Fintype.card n := by
@@ -80,9 +85,9 @@ private theorem charpoly_pow_eq_of_isAlgClosed {K : Type*} [Field K] [IsAlgClose
 
 variable {R : Type*} [CommRing R] {A S : Matrix n n R} {q : ℕ}
 
-/-- **The characteristic polynomial of a uniform power, up to nilpotents.** Let `A`, `S` be
-invertible `n × n` matrices over a commutative ring with `A * S = S ^ q * A`. Then the
-characteristic polynomial of `S ^ (q ^ n! - 1)` differs from `(X - 1) ^ n` by a nilpotent
+/-- *The characteristic polynomial of a uniform power, up to nilpotents.* Let {lean}`A`, {lean}`S`
+be invertible $`n \times n` matrices over a commutative ring with $`A \cdot S = S^q \cdot A`. Then
+the characteristic polynomial of $`S^{q^n! - 1}` differs from $`(X - 1)^n` by a nilpotent
 polynomial. -/
 theorem isNilpotent_charpoly_pow_sub_X_sub_one_pow_of_mul_eq_pow_mul (hA : IsUnit A)
     (hS : IsUnit S) (hAS : A * S = S ^ q * A) :
@@ -101,8 +106,8 @@ theorem isNilpotent_charpoly_pow_sub_X_sub_one_pow_of_mul_eq_pow_mul (hA : IsUni
   rw [← hker, RingHom.mem_ker, ← coeff_map, Polynomial.map_sub, hf]
   simp
 
-/-- **A uniform power is unipotent.** Let `A`, `S` be invertible `n × n` matrices over a commutative
-ring with `A * S = S ^ q * A`. Then `S ^ (q ^ n! - 1) - 1` is nilpotent. -/
+/-- *A uniform power is unipotent.* Let {lean}`A`, {lean}`S` be invertible $`n \times n` matrices
+over a commutative ring with $`A \cdot S = S^q \cdot A`. Then $`S^{q^n! - 1} - 1` is nilpotent. -/
 theorem isNilpotent_pow_sub_one_of_mul_eq_pow_mul (hA : IsUnit A) (hS : IsUnit S)
     (hAS : A * S = S ^ q * A) : IsNilpotent (S ^ (q ^ (Fintype.card n).factorial - 1) - 1) := by
   have h := (isNilpotent_charpoly_pow_sub_X_sub_one_pow_of_mul_eq_pow_mul hA hS hAS).map
@@ -111,9 +116,10 @@ theorem isNilpotent_pow_sub_one_of_mul_eq_pow_mul (hA : IsUnit A) (hS : IsUnit S
     map_one] at h
   exact h.of_pow
 
-/-- **The characteristic polynomial of a uniform power over a reduced ring.** Let `A`, `S` be
-invertible `n × n` matrices over a reduced commutative ring with `A * S = S ^ q * A`. Then the
-characteristic polynomial of `S ^ (q ^ n! - 1)` is `(X - 1) ^ n`. -/
+/-- *The characteristic polynomial of a uniform power over a reduced ring.* Let {lean}`A`, {lean}`S`
+be invertible $`n \times n` matrices over a reduced commutative ring with
+$`A \cdot S = S^q \cdot A`. Then the characteristic polynomial of $`S^{q^n! - 1}` is $`(X - 1)^n`.
+-/
 theorem charpoly_pow_eq_X_sub_one_pow_of_mul_eq_pow_mul [IsReduced R] (hA : IsUnit A)
     (hS : IsUnit S) (hAS : A * S = S ^ q * A) :
     (S ^ (q ^ (Fintype.card n).factorial - 1)).charpoly = (X - 1) ^ Fintype.card n :=
@@ -121,8 +127,8 @@ theorem charpoly_pow_eq_X_sub_one_pow_of_mul_eq_pow_mul [IsReduced R] (hA : IsUn
   sub_eq_zero.mp <| leadingCoeff_eq_zero.mp (Polynomial.isNilpotent_iff.mp
     (isNilpotent_charpoly_pow_sub_X_sub_one_pow_of_mul_eq_pow_mul hA hS hAS) _).eq_zero
 
-/-- Over a reduced commutative ring, `S ^ (q ^ n! - 1) - 1` is nilpotent of order at most `n`:
-`(S ^ (q ^ n! - 1) - 1) ^ n = 0`. -/
+/-- Over a reduced commutative ring, $`S^{q^n! - 1} - 1` is nilpotent of order at most {lean}`n`:
+$`(S^{q^n! - 1} - 1)^n = 0`. -/
 theorem pow_sub_one_pow_card_eq_zero_of_mul_eq_pow_mul [IsReduced R] (hA : IsUnit A)
     (hS : IsUnit S) (hAS : A * S = S ^ q * A) :
     (S ^ (q ^ (Fintype.card n).factorial - 1) - 1) ^ Fintype.card n = 0 := by

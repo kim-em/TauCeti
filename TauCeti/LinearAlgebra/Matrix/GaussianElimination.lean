@@ -13,62 +13,69 @@ public import TauCeti.LinearAlgebra.Matrix.Triangular.StrictPart
 
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian elimination without pivoting
 
-Stage `k` of Gaussian elimination on a square matrix `A` indexed by `Fin n` subtracts from each
-row `i > k` the multiple `A i k / A k k` of row `k`, in the columns `j ≥ k`. A zero pivot
-`A k k = 0` leaves the matrix unchanged, since `A i k / 0 = 0`. After `k` stages the matrix is
-`gaussReduced A k`; the pivot of stage `k` is the diagonal entry `gaussPivot A k` of
-`gaussReduced A k`, and the multipliers form the unit lower triangular matrix `gaussLower A`.
+Stage $`k` of Gaussian elimination on a square matrix $`A` indexed by {forward_lean}`Fin n`
+subtracts from each row $`i > k` the multiple $`A_{ik} / A_{kk}` of row $`k`, in the columns
+$`j \ge k`. A zero pivot $`A_{kk} = 0` leaves the matrix unchanged, since $`A_{ik} / 0 = 0`. After
+$`k` stages the matrix is $`\operatorname{gaussReduced}(A, k)`; the pivot of stage $`k` is the
+diagonal entry $`\operatorname{gaussPivot}(A, k)` of $`\operatorname{gaussReduced}(A, k)`, and the
+multipliers form the unit lower triangular matrix $`\operatorname{gaussLower}(A)`.
 
-A stage changes only the entries `(i, j)` with `k < i` and `k ≤ j`. So row `i` is final after
-stage `i`, and column `j` is final after stage `j`; when the pivot of stage `j` is nonzero, that
-stage clears column `j` below the diagonal. Accumulating the stages gives, for every row `i` and
-every `m ≤ i`, the identity `A i c = (gaussReduced A m) i c + ∑_{j < m} l_ij u_jc` (a
-`TauCeti.prefixSum`) with
-`u = gaussReduced A n`, provided the rows `j < m` of `u` vanish left of the diagonal, as they do
-when the pivots of the stages before `m - 1` are nonzero. Taking `m = i` gives
-`A = gaussLower A * gaussReduced A n` row by row, and taking `m = k` for the rows below `k` gives
-the Schur complement form of the reduced matrix.
+A stage changes only the entries $`(i, j)` with $`k < i` and $`k \le j`. So row $`i` is final after
+stage $`i`, and column $`j` is final after stage $`j`; when the pivot of stage $`j` is nonzero, that
+stage clears column $`j` below the diagonal. Accumulating the stages gives, for every row $`i` and
+every $`m \le i`, the identity
+$`A_{ic} = \operatorname{gaussReduced}(A, m)_{ic} + \sum_{j < m} l_{ij} u_{jc}` (a
+{name}`TauCeti.prefixSum`) with $`u = \operatorname{gaussReduced}(A, n)`, provided the rows $`j < m`
+of $`u` vanish left of the diagonal, as they do when the pivots of the stages before $`m - 1` are
+nonzero. Taking $`m = i` gives
+$`A = \operatorname{gaussLower}(A) \cdot \operatorname{gaussReduced}(A, n)` row by row, and taking
+$`m = k` for the rows below $`k` gives the Schur complement form of the reduced matrix.
 
 ## Main definitions
 
-* `Matrix.gaussStep A k`: one stage of elimination with pivot position `k`.
-* `Matrix.gaussReduced A k`: the matrix after `k` stages.
-* `Matrix.gaussPivot A k`: the pivot of stage `k`.
-* `Matrix.gaussLower A`: the unit lower triangular matrix of the multipliers.
+* {forward}`Matrix.gaussStep` $`A` $`k`: one stage of elimination with pivot position $`k`.
+* {forward}`Matrix.gaussReduced` $`A` $`k`: the matrix after $`k` stages.
+* {forward}`Matrix.gaussPivot` $`A` $`k`: the pivot of stage $`k`.
+* {forward}`Matrix.gaussLower` $`A`: the unit lower triangular matrix of the multipliers.
 
 ## Main results
 
-* `Matrix.apply_eq_gaussReduced_add_prefixSum`: the accumulated stages, row by row.
-* `Matrix.isLU_gaussLower_gaussReduced`: if the first `n - 1` pivots are nonzero, then
-  `A = gaussLower A * gaussReduced A n` is an LU factorization.
-* `Matrix.isLU_gaussLower_gaussReduced_iff`: more generally, it is one exactly when
-  `gaussReduced A n` is upper triangular, zero pivots allowed.
-* `Matrix.gaussStep_submatrix`: a stage at `k` commutes with every permutation of the rows below
-  row `k`, and more generally with a reindexing of the rows that fixes row `k` and keeps the rows
-  below it below it.
-* `Matrix.isLU_leadingBlock_gaussLower_gaussReduced`: while the earlier pivots are nonzero, the
-  leading principal blocks of order `k` of the factors form an LU factorization of that of `A`.
-* `Matrix.det_leadingBlock_eq_prod_gaussPivot`: while the earlier pivots are nonzero, the leading
-  principal minor of order `k` is the product of the first `k` pivots.
-* `Matrix.gaussPivot_ne_zero_iff`: the first `n - 1` pivots are nonzero exactly when the proper
-  leading principal minors are nonzero.
-* `Matrix.gaussReduced_eq_schurComplement`: after `k` stages, with nonsingular leading blocks of
-  orders up to `k`, the rows `i ≥ k` of the reduced matrix are those of the Schur complement
-  `A₂₂ - A₂₁ A₁₁⁻¹ A₁₂` of the leading block `A₁₁` of order `k` (and vanish in the columns
-  `j < k`).
-* `Matrix.det_gaussReduced`: while the earlier pivots are nonzero, elimination preserves the
-  determinant.
+* {forward}`Matrix.apply_eq_gaussReduced_add_prefixSum`: the accumulated stages, row by row.
+* {forward}`Matrix.isLU_gaussLower_gaussReduced`: if the first $`n - 1` pivots are nonzero, then
+  $`A = \operatorname{gaussLower}(A) \cdot \operatorname{gaussReduced}(A, n)` is an LU
+  factorization.
+* {forward}`Matrix.isLU_gaussLower_gaussReduced_iff`: more generally, it is one exactly when
+  $`\operatorname{gaussReduced}(A, n)` is upper triangular, zero pivots allowed.
+* {forward}`Matrix.gaussStep_submatrix`: a stage at $`k` commutes with every permutation of the rows
+  below row $`k`, and more generally with a reindexing of the rows that fixes row $`k` and keeps the
+  rows below it below it.
+* {forward}`Matrix.isLU_leadingBlock_gaussLower_gaussReduced`: while the earlier pivots are nonzero,
+  the leading principal blocks of order $`k` of the factors form an LU factorization of that of
+  $`A`.
+* {forward}`Matrix.det_leadingBlock_eq_prod_gaussPivot`: while the earlier pivots are nonzero, the
+  leading principal minor of order $`k` is the product of the first $`k` pivots.
+* {forward}`Matrix.gaussPivot_ne_zero_iff`: the first $`n - 1` pivots are nonzero exactly when the
+  proper leading principal minors are nonzero.
+* {forward}`Matrix.gaussReduced_eq_schurComplement`: after $`k` stages, with nonsingular leading
+  blocks of orders up to $`k`, the rows $`i \ge k` of the reduced matrix are those of the Schur
+  complement $`A_{22} - A_{21} A_{11}^{-1} A_{12}` of the leading block $`A_{11}` of order $`k` (and
+  vanish in the columns $`j < k`).
+* {forward}`Matrix.det_gaussReduced`: while the earlier pivots are nonzero, elimination preserves
+  the determinant.
 
 ## References
 
-* G. H. Golub and C. F. Van Loan, *Matrix Computations*, 3rd ed., Johns Hopkins University Press,
+* G. H. Golub and C. F. Van Loan, _Matrix Computations_, 3rd ed., Johns Hopkins University Press,
   1996, §3.2, Theorem 3.2.1 and its proof, pp. 97–98.
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lecture 20, p. 147.
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002, §4.1,
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Lecture 20, p. 147.
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002, §4.1,
   p. 195.
 -/
 
@@ -84,13 +91,13 @@ variable {K : Type*} [DivisionRing K] {n : ℕ}
 
 /-! ### The stages of elimination -/
 
-/-- One stage of Gaussian elimination with pivot position `k`: each row `i > k` loses the multiple
-`A i k / A k k` of row `k`, in the columns `j ≥ k`. A zero pivot leaves the matrix unchanged,
-since `A i k / 0 = 0`. -/
+/-- One stage of Gaussian elimination with pivot position {lean}`k`: each row $`i > k` loses the
+multiple $`A_{ik} / A_{kk}` of row {lean}`k`, in the columns $`j \ge k`. A zero pivot leaves the
+matrix unchanged, since $`A_{ik} / 0 = 0`. -/
 def gaussStep (A : Matrix (Fin n) (Fin n) K) (k : Fin n) : Matrix (Fin n) (Fin n) K :=
   fun i j ↦ if k < i ∧ k ≤ j then A i j - A i k / A k k * A k j else A i j
 
-/-- The defining formula of `gaussStep`. -/
+/-- The defining formula of {name}`gaussStep`. -/
 theorem gaussStep_apply (A : Matrix (Fin n) (Fin n) K) (k i j : Fin n) :
     gaussStep A k i j = if k < i ∧ k ≤ j then A i j - A i k / A k k * A k j else A i j :=
   (rfl)
@@ -106,14 +113,15 @@ theorem gaussStep_apply_of_lt (A : Matrix (Fin n) (Fin n) K) {k j : Fin n} (h : 
   rw [gaussStep_apply, ite_eq_right fun h' ↦ absurd h'.2 (not_le.2 h)]
 
 /-- Below the pivot row and from the pivot column on, a stage subtracts the multiple
-`A i k / A k k` of the pivot row. -/
+{lean}`A i k / A k k` of the pivot row. -/
 theorem gaussStep_apply_of_lt_of_le (A : Matrix (Fin n) (Fin n) K) {k i j : Fin n} (hi : k < i)
     (hj : k ≤ j) : gaussStep A k i j = A i j - A i k / A k k * A k j := by
   rw [gaussStep_apply, ite_eq_left ⟨hi, hj⟩]
 
-/-- A stage at `k` commutes with a reindexing `σ` of the rows that fixes row `k` and keeps the
-rows below row `k` below it, and the others above or on it: reindexing first or after the stage
-gives the same matrix. This applies to every permutation of the rows below row `k`. -/
+/-- A stage at {lean}`k` commutes with a reindexing {lean}`σ` of the rows that fixes row {lean}`k`
+and keeps the rows below row {lean}`k` below it, and the others above or on it: reindexing first or
+after the stage gives the same matrix. This applies to every permutation of the rows below row
+{lean}`k`. -/
 theorem gaussStep_submatrix (A : Matrix (Fin n) (Fin n) K) {σ : Fin n → Fin n} {k : Fin n}
     (hk : σ k = k) (hσ : ∀ i, k < σ i ↔ k < i) :
     gaussStep (A.submatrix σ id) k = (gaussStep A k).submatrix σ id := by
@@ -127,44 +135,45 @@ theorem gaussStep_eq_self_of_apply_self_eq_zero (A : Matrix (Fin n) (Fin n) K) {
   rw [gaussStep_apply, h]
   simp
 
-/-- The matrix after `k` stages of Gaussian elimination without pivoting; `gaussReduced A 0` is
-`A`, and the stages beyond `n` change nothing. -/
+/-- The matrix after $`k` stages of Gaussian elimination without pivoting; {lean}`gaussReduced A 0`
+is {lean}`A`, and the stages beyond {lean}`n` change nothing. -/
 def gaussReduced (A : Matrix (Fin n) (Fin n) K) : ℕ → Matrix (Fin n) (Fin n) K
   | 0 => A
   | k + 1 => if hk : k < n then gaussStep (gaussReduced A k) ⟨k, hk⟩ else gaussReduced A k
 
-/-- No stage has been carried out in `gaussReduced A 0`. -/
+/-- No stage has been carried out in {lean}`gaussReduced A 0`. -/
 @[simp]
 theorem gaussReduced_zero (A : Matrix (Fin n) (Fin n) K) : gaussReduced A 0 = A := by
   rw [gaussReduced]
 
-/-- Stage `k < n` turns `gaussReduced A k` into `gaussReduced A (k + 1)`. -/
+/-- Stage $`k < n` turns {lean}`gaussReduced A k` into {lean}`gaussReduced A (k + 1)`. -/
 theorem gaussReduced_succ (A : Matrix (Fin n) (Fin n) K) {k : ℕ} (hk : k < n) :
     gaussReduced A (k + 1) = gaussStep (gaussReduced A k) ⟨k, hk⟩ := by
   rw [gaussReduced, dite_eq_left hk]
 
-/-- The stages `k ≥ n` change nothing. -/
+/-- The stages $`k \ge n` change nothing. -/
 theorem gaussReduced_succ_of_le (A : Matrix (Fin n) (Fin n) K) {k : ℕ} (hk : n ≤ k) :
     gaussReduced A (k + 1) = gaussReduced A k := by
   rw [gaussReduced, dite_eq_right (not_lt.2 hk)]
 
-/-- The pivot of stage `k` of Gaussian elimination without pivoting: the diagonal entry `(k, k)`
-of the matrix after `k` stages. -/
+/-- The pivot of stage {lean}`k` of Gaussian elimination without pivoting: the diagonal entry
+$`(k, k)` of the matrix after {lean}`k` stages. -/
 def gaussPivot (A : Matrix (Fin n) (Fin n) K) (k : Fin n) : K :=
   gaussReduced A k k k
 
-/-- The defining formula of `gaussPivot`. -/
+/-- The defining formula of {name}`gaussPivot`. -/
 theorem gaussPivot_def (A : Matrix (Fin n) (Fin n) K) (k : Fin n) :
     gaussPivot A k = gaussReduced A k k k :=
   (rfl)
 
 /-- The unit lower triangular matrix of the multipliers of Gaussian elimination without pivoting:
-below the diagonal, the entry `(i, j)` is the multiplier `gaussReduced A j i j / gaussPivot A j`
-of stage `j` for row `i`. -/
+below the diagonal, the entry $`(i, j)` is the multiplier
+$`\operatorname{gaussReduced}(A, j)_{ij} / \operatorname{gaussPivot}(A, j)` of stage $`j` for row
+$`i`. -/
 def gaussLower (A : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
   1 + strictLowerPart (of fun (i j : Fin n) ↦ gaussReduced A j i j / gaussPivot A j)
 
-/-- The defining formula of `gaussLower`. -/
+/-- The defining formula of {name}`gaussLower`. -/
 theorem gaussLower_apply (A : Matrix (Fin n) (Fin n) K) (i j : Fin n) :
     gaussLower A i j =
       if j < i then gaussReduced A j i j / gaussPivot A j else if i = j then 1 else 0 := by
@@ -172,47 +181,47 @@ theorem gaussLower_apply (A : Matrix (Fin n) (Fin n) K) (i j : Fin n) :
   · simp [gaussLower, h, h.ne']
   · simp [gaussLower, h, Matrix.one_apply]
 
-/-- Below the diagonal, `gaussLower A` holds the multipliers. -/
+/-- Below the diagonal, {lean}`gaussLower A` holds the multipliers. -/
 theorem gaussLower_apply_of_lt (A : Matrix (Fin n) (Fin n) K) {i j : Fin n} (h : j < i) :
     gaussLower A i j = gaussReduced A j i j / gaussPivot A j := by
   rw [gaussLower_apply, ite_eq_left h]
 
-/-- `gaussLower A` has ones on its diagonal. -/
+/-- {lean}`gaussLower A` has ones on its diagonal. -/
 @[simp]
 theorem gaussLower_apply_self (A : Matrix (Fin n) (Fin n) K) (i : Fin n) :
     gaussLower A i i = 1 := by
   rw [gaussLower_apply, ite_eq_right (lt_irrefl i), ite_eq_left rfl]
 
-/-- `gaussLower A` is lower triangular. -/
+/-- {lean}`gaussLower A` is lower triangular. -/
 theorem isLowerTriangular_gaussLower (A : Matrix (Fin n) (Fin n) K) :
     (gaussLower A).IsLowerTriangular :=
   blockTriangular_one.add (isLowerTriangular_strictLowerPart _)
 
 /-! ### Which entries the stages change -/
 
-/-- Stage `m` changes no row `i ≤ m`. -/
+/-- Stage {lean}`m` changes no row $`i \le m`. -/
 theorem gaussReduced_succ_apply_of_le (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {i : Fin n}
     (hi : (i : ℕ) ≤ m) (j : Fin n) : gaussReduced A (m + 1) i j = gaussReduced A m i j := by
   rcases lt_or_ge m n with hm | hm
   · rw [gaussReduced_succ A hm, gaussStep_apply_of_le _ (Fin.le_def.2 hi)]
   · rw [gaussReduced_succ_of_le A hm]
 
-/-- Stage `m` changes no column `j < m`. -/
+/-- Stage {lean}`m` changes no column $`j < m`. -/
 theorem gaussReduced_succ_apply_of_lt (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {j : Fin n}
     (hj : (j : ℕ) < m) (i : Fin n) : gaussReduced A (m + 1) i j = gaussReduced A m i j := by
   rcases lt_or_ge m n with hm | hm
   · rw [gaussReduced_succ A hm, gaussStep_apply_of_lt _ (Fin.lt_def.2 hj)]
   · rw [gaussReduced_succ_of_le A hm]
 
-/-- Row `i` is final after stage `i`: `gaussReduced A m i j = gaussReduced A i i j` for
-`i ≤ m`. -/
+/-- Row {lean}`i` is final after stage {lean}`i`:
+{lean}`gaussReduced A m i j = gaussReduced A i i j` for $`i \le m`. -/
 theorem gaussReduced_apply_of_le (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {i : Fin n}
     (hi : (i : ℕ) ≤ m) (j : Fin n) : gaussReduced A m i j = gaussReduced A i i j := by
   exact (Nat.rel_of_forall_rel_succ_of_le_of_le Eq
     (fun m hm ↦ (gaussReduced_succ_apply_of_le A hm j).symm) le_rfl hi).symm
 
-/-- Column `j` is final after stage `j`: `gaussReduced A m i j = gaussReduced A (j + 1) i j`
-for `j < m`. -/
+/-- Column {lean}`j` is final after stage {lean}`j`:
+{lean}`gaussReduced A m i j = gaussReduced A (j + 1) i j` for $`j < m`. -/
 theorem gaussReduced_apply_of_lt (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {j : Fin n}
     (hj : (j : ℕ) < m) (i : Fin n) : gaussReduced A m i j = gaussReduced A (j + 1) i j := by
   exact (Nat.rel_of_forall_rel_succ_of_le_of_le Eq (a := (j : ℕ) + 1)
@@ -220,7 +229,7 @@ theorem gaussReduced_apply_of_lt (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {j : F
     (fun m hm ↦ (gaussReduced_succ_apply_of_lt A (by omega) i).symm)
     le_rfl (Nat.succ_le_of_lt hj)).symm
 
-/-- The diagonal entry `(i, i)` is the pivot of stage `i` from that stage on. -/
+/-- The diagonal entry $`(i, i)` is the pivot of stage {lean}`i` from that stage on. -/
 theorem gaussReduced_apply_self (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {i : Fin n}
     (hi : (i : ℕ) ≤ m) : gaussReduced A m i i = gaussPivot A i := by
   rw [gaussReduced_apply_of_le A hi, gaussPivot_def]
@@ -232,8 +241,8 @@ theorem gaussReduced_apply_eq_zero (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {i j
     gaussStep_apply_of_lt_of_le _ hji le_rfl, ← gaussPivot_def]
   simp [div_mul_cancel₀ _ hp]
 
-/-- If the pivots of the stages `j` with `j + 1 < m` are nonzero, then the rows `j < m` of the
-final matrix vanish left of the diagonal. -/
+/-- If the pivots of the stages {lean}`j` with $`j + 1 < m` are nonzero, then the rows $`j < m` of
+the final matrix vanish left of the diagonal. -/
 theorem gaussReduced_apply_eq_zero_of_gaussPivot_ne_zero (A : Matrix (Fin n) (Fin n) K) {m : ℕ}
     (h : ∀ j : Fin n, (j : ℕ) + 1 < m → gaussPivot A j ≠ 0) :
     ∀ j c : Fin n, c < j → (j : ℕ) < m → gaussReduced A n j c = 0 :=
@@ -242,9 +251,9 @@ theorem gaussReduced_apply_eq_zero_of_gaussPivot_ne_zero (A : Matrix (Fin n) (Fi
 
 /-! ### Elimination computes the LU factorization -/
 
-/-- One stage in the accumulated form: below row `m`, stage `m` subtracts the multiplier of row
-`i` times row `m` of the final matrix, provided row `m` of the final matrix vanishes left of the
-diagonal. -/
+/-- One stage in the accumulated form: below row {lean}`m`, stage {lean}`m` subtracts the multiplier
+of row {lean}`i` times row {lean}`m` of the final matrix, provided row {lean}`m` of the final matrix
+vanishes left of the diagonal. -/
 private theorem gaussReduced_succ_apply_eq_sub (A : Matrix (Fin n) (Fin n) K) {m i : Fin n}
     (hmi : m < i) (h : ∀ c : Fin n, c < m → gaussReduced A n m c = 0) (c : Fin n) :
     gaussReduced A (m + 1) i c = gaussReduced A m i c -
@@ -257,11 +266,11 @@ private theorem gaussReduced_succ_apply_eq_sub (A : Matrix (Fin n) (Fin n) K) {m
       gaussLower_apply_of_lt A hmi, gaussPivot_def,
       gaussReduced_apply_of_le A (m := n) (i := m) m.isLt.le]
 
-/-- **Accumulated elimination.** If the rows `j < m` of the final matrix vanish left of the
-diagonal, then for every row `i ≥ m`, `A i c` is the entry of the matrix after `m` stages plus
-the sum over the stages `j < m` of the multiplier `l_ij` times the entry `(j, c)` of the final
-matrix. Nonzero pivots in the stages `j` with `j + 1 < m` give the hypothesis, by
-`gaussReduced_apply_eq_zero`. -/
+/-- *Accumulated elimination.* If the rows $`j < m` of the final matrix vanish left of the diagonal,
+then for every row $`i \ge m`, {lean}`A i c` is the entry of the matrix after {lean}`m` stages plus
+the sum over the stages $`j < m` of the multiplier $`l_{ij}` times the entry $`(j, c)` of the final
+matrix. Nonzero pivots in the stages $`j` with $`j + 1 < m` give the hypothesis, by
+{name}`gaussReduced_apply_eq_zero`. -/
 theorem apply_eq_gaussReduced_add_prefixSum (A : Matrix (Fin n) (Fin n) K) {m : ℕ} {i : Fin n}
     (hm : m ≤ (i : ℕ)) (h : ∀ j c : Fin n, c < j → (j : ℕ) < m → gaussReduced A n j c = 0)
     (c : Fin n) :
@@ -284,8 +293,8 @@ theorem apply_eq_gaussReduced_add_prefixSum (A : Matrix (Fin n) (Fin n) K) {m : 
     Finset.sum_range_sub', gaussReduced_zero]
   abel
 
-/-- If the rows `j < i` of `gaussReduced A n` vanish left of the diagonal, then row `i` of `A` is
-row `i` of `gaussLower A * gaussReduced A n`. -/
+/-- If the rows $`j < i` of {lean}`gaussReduced A n` vanish left of the diagonal, then row {lean}`i`
+of {lean}`A` is row {lean}`i` of {lean}`gaussLower A * gaussReduced A n`. -/
 theorem apply_eq_gaussLower_mul_gaussReduced_apply (A : Matrix (Fin n) (Fin n) K) {i : Fin n}
     (h : ∀ j c : Fin n, c < j → j < i → gaussReduced A n j c = 0) (c : Fin n) :
     A i c = (gaussLower A * gaussReduced A n) i c := by
@@ -302,8 +311,9 @@ theorem apply_eq_gaussLower_mul_gaussReduced_apply (A : Matrix (Fin n) (Fin n) K
   rw [apply_eq_gaussReduced_add_prefixSum A le_rfl h c, gaussReduced_apply_of_le A i.isLt.le]
   abel
 
-/-- If the pivots of the stages `j` with `j + 2 < k` are nonzero, then the leading principal block
-of order `k` of `A` is the product of those of `gaussLower A` and `gaussReduced A n`. -/
+/-- If the pivots of the stages $`j` with $`j + 2 < k` are nonzero, then the leading principal block
+of order {lean}`k` of {lean}`A` is the product of those of {lean}`gaussLower A` and
+{lean}`gaussReduced A n`. -/
 theorem leadingBlock_eq_gaussLower_mul_gaussReduced (A : Matrix (Fin n) (Fin n) K) (k : ℕ)
     (hk : k ≤ n) (h : ∀ j : Fin n, (j : ℕ) + 2 < k → gaussPivot A j ≠ 0) :
     A.leadingBlock k hk =
@@ -316,8 +326,8 @@ theorem leadingBlock_eq_gaussLower_mul_gaussReduced (A : Matrix (Fin n) (Fin n) 
       (fun j' hj' ↦ h j' (by have := a.isLt; omega)) j c hcj
       (by simpa only [Fin.lt_def, Fin.val_castLE] using hj)) _
 
-/-- If the pivots of the stages `j` with `j + 1 < k` are nonzero, then the leading principal block
-of order `k` of `gaussReduced A n` is upper triangular. -/
+/-- If the pivots of the stages {lean}`j` with $`j + 1 < k` are nonzero, then the leading principal
+block of order {lean}`k` of {lean}`gaussReduced A n` is upper triangular. -/
 private theorem isUpperTriangular_leadingBlock_gaussReduced (A : Matrix (Fin n) (Fin n) K) (k : ℕ)
     (hk : k ≤ n) (h : ∀ j : Fin n, (j : ℕ) + 1 < k → gaussPivot A j ≠ 0) :
     ((gaussReduced A n).leadingBlock k hk).IsUpperTriangular := by
@@ -329,9 +339,9 @@ private theorem isUpperTriangular_leadingBlock_gaussReduced (A : Matrix (Fin n) 
   exact gaussReduced_apply_eq_zero A (Fin.strictMono_castLE hk hba) (Fin.castLE hk b).isLt
     (h _ (by simp only [Fin.val_castLE]; omega))
 
-/-- If the pivots of the stages `j` with `j + 1 < k` are nonzero, then the leading principal
-blocks of order `k` of `gaussLower A` and `gaussReduced A n` form an LU factorization of that of
-`A`. -/
+/-- If the pivots of the stages $`j` with $`j + 1 < k` are nonzero, then the leading principal
+blocks of order {lean}`k` of {lean}`gaussLower A` and {lean}`gaussReduced A n` form an LU
+factorization of that of {lean}`A`. -/
 theorem isLU_leadingBlock_gaussLower_gaussReduced (A : Matrix (Fin n) (Fin n) K) (k : ℕ)
     (hk : k ≤ n) (h : ∀ j : Fin n, (j : ℕ) + 1 < k → gaussPivot A j ≠ 0) :
     IsLU (A.leadingBlock k hk) ((gaussLower A).leadingBlock k hk)
@@ -341,15 +351,15 @@ theorem isLU_leadingBlock_gaussLower_gaussReduced (A : Matrix (Fin n) (Fin n) K)
   isUpperTriangular := isUpperTriangular_leadingBlock_gaussReduced A k hk h
   mul_eq := (leadingBlock_eq_gaussLower_mul_gaussReduced A k hk fun j hj ↦ h j (by omega)).symm
 
-/-- **Elimination computes the LU factorization.** If elimination without pivoting meets no zero
-pivot in its first `n - 1` stages, then `A = gaussLower A * gaussReduced A n` is an LU
+/-- *Elimination computes the LU factorization.* If elimination without pivoting meets no zero
+pivot in its first $`n - 1` stages, then {lean}`A = gaussLower A * gaussReduced A n` is an LU
 factorization. -/
 theorem isLU_gaussLower_gaussReduced (A : Matrix (Fin n) (Fin n) K)
     (h : ∀ k : Fin n, (k : ℕ) + 1 < n → gaussPivot A k ≠ 0) :
     IsLU A (gaussLower A) (gaussReduced A n) := by
   simpa only [leadingBlock_self] using isLU_leadingBlock_gaussLower_gaussReduced A n le_rfl h
 
-/-- **Elimination computes an LU factorization exactly when its result is upper triangular.** This
+/-- *Elimination computes an LU factorization exactly when its result is upper triangular.* This
 covers zero pivots too: a stage with a zero pivot changes nothing, and the result stays upper
 triangular when the column below such a pivot is already zero, as under partial pivoting. -/
 theorem isLU_gaussLower_gaussReduced_iff (A : Matrix (Fin n) (Fin n) K) :
@@ -368,8 +378,8 @@ section Field
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- **Leading minors are products of pivots.** While the pivots of the stages `j` with
-`j + 1 < k` are nonzero, the leading principal minor of order `k` is the product of the first `k`
+/-- *Leading minors are products of pivots.* While the pivots of the stages $`j` with $`j + 1 < k`
+are nonzero, the leading principal minor of order {lean}`k` is the product of the first {lean}`k`
 pivots. -/
 theorem det_leadingBlock_eq_prod_gaussPivot (A : Matrix (Fin n) (Fin n) K) (k : ℕ)
     (hk : k ≤ n) (h : ∀ i : Fin n, (i : ℕ) + 1 < k → gaussPivot A i ≠ 0) :
@@ -379,8 +389,8 @@ theorem det_leadingBlock_eq_prod_gaussPivot (A : Matrix (Fin n) (Fin n) K) (k : 
   simp only [Fin.castLE_rfl, id_eq, leadingBlock_apply]
   exact Finset.prod_congr rfl fun i _ ↦ gaussReduced_apply_self A (Fin.castLE hk i).isLt.le
 
-/-- If the leading principal minors of the orders `j ≤ m` are nonzero, then the pivots of the
-stages `k < m` are nonzero. -/
+/-- If the leading principal minors of the orders $`j \le m` are nonzero, then the pivots of the
+stages $`k < m` are nonzero. -/
 theorem gaussPivot_ne_zero_of_det_leadingBlock_ne_zero (A : Matrix (Fin n) (Fin n) K) {m : ℕ}
     (h : ∀ j (hj : j ≤ n), j ≤ m → (A.leadingBlock j hj).det ≠ 0) (k : Fin n)
     (hk : (k : ℕ) < m) : gaussPivot A k ≠ 0 := by
@@ -393,8 +403,8 @@ theorem gaussPivot_ne_zero_of_det_leadingBlock_ne_zero (A : Matrix (Fin n) (Fin 
     have hlast : Fin.castLE k.isLt (Fin.last k) = k := Fin.ext (by simp)
     rwa [leadingBlock_apply, hlast, gaussReduced_apply_self A k.isLt.le] at hU
 
-/-- **Pivots and minors.** Elimination without pivoting meets no zero pivot in its first `n - 1`
-stages exactly when the proper leading principal minors, of orders `0, …, n - 1`, are
+/-- *Pivots and minors.* Elimination without pivoting meets no zero pivot in its first $`n - 1`
+stages exactly when the proper leading principal minors, of orders $`0, \ldots, n - 1`, are
 nonzero. -/
 theorem gaussPivot_ne_zero_iff (A : Matrix (Fin n) (Fin n) K) :
     (∀ k : Fin n, (k : ℕ) + 1 < n → gaussPivot A k ≠ 0) ↔
@@ -405,10 +415,11 @@ theorem gaussPivot_ne_zero_iff (A : Matrix (Fin n) (Fin n) K) :
   · exact gaussPivot_ne_zero_of_det_leadingBlock_ne_zero A
       (fun j hj hjm ↦ h j (by omega)) k (m := n - 1) (by omega)
 
-/-- **Reduced matrices are Schur complements.** If the leading principal minors of the orders
-`j ≤ k` are nonzero, then after `k` stages the rows `i ≥ k` of the reduced matrix are the rows of
-the Schur complement `A₂₂ - A₂₁ A₁₁⁻¹ A₁₂` of the leading principal block `A₁₁` of order `k`, in
-every column `j`; in the columns `j < k` both sides vanish. -/
+/-- *Reduced matrices are Schur complements.* If the leading principal minors of the orders
+$`j \le k` are nonzero, then after {lean}`k` stages the rows $`i \ge k` of the reduced matrix are
+the rows of the Schur complement $`A_{22} - A_{21} A_{11}^{-1} A_{12}` of the leading principal
+block $`A_{11}` of order {lean}`k`, in every column {lean}`j`; in the columns $`j < k` both sides
+vanish. -/
 theorem gaussReduced_eq_schurComplement (A : Matrix (Fin n) (Fin n) K) (k : ℕ) (hk : k ≤ n)
     (h : ∀ j (hj : j ≤ k), (A.leadingBlock j (hj.trans hk)).det ≠ 0) (i j : Fin n)
     (hi : k ≤ i) :
@@ -495,8 +506,8 @@ theorem det_gaussStep (A : Matrix (Fin n) (Fin n) K) {k : Fin n} (h : ∀ j < k,
   rw [hE, det_mul, det_of_isLowerTriangular _ hNt]
   simp [hNd]
 
-/-- While the pivots of the stages `j` with `j + 1 < m` are nonzero, elimination preserves the
-determinant: `det (gaussReduced A m) = det A`. -/
+/-- While the pivots of the stages $`j` with $`j + 1 < m` are nonzero, elimination preserves the
+determinant: {lean}`det (gaussReduced A m) = det A`. -/
 theorem det_gaussReduced (A : Matrix (Fin n) (Fin n) K) {m : ℕ}
     (h : ∀ j : Fin n, (j : ℕ) + 1 < m → gaussPivot A j ≠ 0) : (gaussReduced A m).det = A.det := by
   induction m with

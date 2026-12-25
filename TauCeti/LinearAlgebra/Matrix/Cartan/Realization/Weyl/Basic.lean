@@ -9,61 +9,79 @@ public import Mathlib.Geometry.Group.WordMetric
 public import TauCeti.Algebra.Module.Submodule.GroupAction
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl
 import TauCeti.LinearAlgebra.Dual.Contragredient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of a Cartan realization: generators, word length, and lattice actions
 
-Let `R : CartanRealization A H` be a realization of a matrix `A` with diagonal entries `2` over a
-field `K`, with simple coroots `hᵢ ∈ H` and simple roots `αᵢ ∈ H*` paired by `αⱼ(hᵢ) = A i j`.
-The simple reflections `R.simpleReflection hA i` of `Dual K H`, the dual simple reflections
-`R.simpleCoreflection hA i` of `H`, and the Weyl group `R.weylGroup hA` they generate are defined
-in `TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl`. This file develops the Weyl group as an
-abstract group with its generating family.
+Let $`R`, a {name}`TauCeti.CartanRealization` of $`A` on $`H`, be a realization of a matrix $`A`
+with diagonal entries $`2` over a field $`K`, with simple coroots $`h_i \in H` and simple roots
+$`\alpha_i \in H^*` paired by $`\alpha_j(h_i) = A i j`. The simple reflections $`s_i` of $`H^*`, the
+dual simple reflections {name}`TauCeti.CartanRealization.simpleCoreflection` (of $`R`, with $`hA`,
+at $`i`) of $`H`, and the Weyl group {name}`TauCeti.CartanRealization.weylGroup` (of $`R`, with
+$`hA`) they generate are defined in
+{module}`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl`. This file develops the Weyl group as
+an abstract group with its generating family.
 
-The dual simple reflections fix the Cartan center `R.cartanCenter` pointwise. Linear independence
-of the simple roots and coroots ensures that distinct indices yield distinct simple reflections
-over any field (`R.weylSimple_injective`).
+The dual simple reflections fix the Cartan center {name}`TauCeti.CartanRealization.cartanCenter` of
+$`R` pointwise. Linear independence of the simple roots and coroots ensures that distinct indices
+yield distinct simple reflections over any field
+({forward}`TauCeti.CartanRealization.weylSimple_injective` for $`R`).
 
-The Weyl group `R.weylGroup hA` (characterized as finite products of simple reflections by
-`R.mem_weylGroup_iff`) is packaged with a generating family `R.weylGenerators hA :
-Group.Generators`, with word length `R.weylLength hA` given by Mathlib's
-`Group.Generators.wordLength`. Without assuming finite dimensionality of `H` or finiteness of `I`,
-the injective contragredient homomorphism `LinearEquiv.contragredientHom K H` matches each dual
-simple reflection with the corresponding simple reflection. Inverting this isomorphism on the
-generated subgroups yields a faithful ambient action
-`R.ambientAction hA : R.weylGroup hA →* (H ≃ₗ[K] H)` preserving evaluation, fixing
-`R.cartanCenter` pointwise, and stabilizing `R.corootSpan` together with every subspace containing
-it.
+The Weyl group {name}`TauCeti.CartanRealization.weylGroup` (of $`R`, with $`hA`) (characterized as
+finite products of simple reflections by {forward}`TauCeti.CartanRealization.mem_weylGroup_iff` for
+$`R`) is packaged with a generating family {forward}`TauCeti.CartanRealization.weylGenerators`
+(of $`R`, with $`hA`), a {name}`Group.Generators`, with word length
+{forward}`TauCeti.CartanRealization.weylLength` (of $`R`, with $`hA`) given by Mathlib's
+{name}`Group.Generators.wordLength`. Without assuming finite dimensionality of $`H` or finiteness of
+$`I`, the injective contragredient homomorphism {name}`LinearEquiv.contragredientHom` (for $`K` and
+$`H`) matches each dual simple reflection with the corresponding simple reflection. Inverting this
+isomorphism on the generated subgroups yields a faithful ambient action
+{forward}`TauCeti.CartanRealization.ambientAction` (of $`R`, with $`hA`), a monoid homomorphism
+from the Weyl group to the linear automorphisms of $`H`, preserving evaluation, fixing
+{name}`TauCeti.CartanRealization.cartanCenter` of $`R` pointwise, and stabilizing
+{name}`TauCeti.CartanRealization.corootSpan` of $`R` together with every subspace containing it.
 
-For an integral matrix `A`, the Weyl group acts on the root lattice `R.rootLattice`, and for a
-coweight lattice `L : R.CoweightLattice` of a rational realization it acts on both `L.lattice` and
-`L.weightLattice` while preserving `L.pairing`. Finally, `R.weylGroup hA`, `R.weylLength hA`, and
-the action on the root lattice are canonically invariant under linear equivalences `R.map e` and
-under admissible restrictions `R.restrict M hc hs` (so enlarging a minimal realization by central
-directions leaves the Weyl group and its root-lattice action unchanged).
+For an integral matrix $`A`, the Weyl group acts on the root lattice
+{name}`TauCeti.CartanRealization.rootLattice` of $`R`, and for a coweight lattice
+$`L`, a {name}`TauCeti.CartanRealization.CoweightLattice` of $`R`, of a rational realization it
+acts on both
+{name}`TauCeti.CartanRealization.CoweightLattice.lattice` of $`L` and
+{name}`TauCeti.CartanRealization.CoweightLattice.weightLattice` of $`L` while preserving
+{name}`TauCeti.CartanRealization.CoweightLattice.pairing` of $`L`. Finally,
+{name}`TauCeti.CartanRealization.weylGroup` (of $`R`, with $`hA`),
+{forward}`TauCeti.CartanRealization.weylLength` (of $`R`, with $`hA`), and the action on the root
+lattice are canonically invariant under linear equivalences {name}`TauCeti.CartanRealization.map` of
+$`R` along $`e` and under admissible restrictions {name}`TauCeti.CartanRealization.restrict` of $`R`
+to $`M` (with $`hc`, $`hs`) (so enlarging a minimal realization by central directions leaves the
+Weyl group and its root-lattice action unchanged).
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.weylSimple`: the `i`-th simple reflection as an element of
-  `R.weylGroup hA`.
-* `TauCeti.CartanRealization.weylGenerators`: the simple reflections as a `Group.Generators`
-  family of `R.weylGroup hA`.
-* `TauCeti.CartanRealization.ambientAction`: the contragredient action of `R.weylGroup hA` on
-  `H`.
-* `TauCeti.CartanRealization.weylLength`: the word-length function on `R.weylGroup hA`,
-  abbreviating `(R.weylGenerators hA).wordLength`.
-* `TauCeti.CartanRealization.rootLatticeAction`,
-  `TauCeti.CartanRealization.CoweightLattice.coweightAction`,
-  `TauCeti.CartanRealization.CoweightLattice.weightAction`: the induced integral actions on `Q`,
-  `Y`, and `P`.
-* `TauCeti.CartanRealization.mapWeylGroupEquiv`,
-  `TauCeti.CartanRealization.restrictWeylGroupEquiv`: invariance under transport and central
-  enlargement (intertwining `TauCeti.CartanRealization.restrictRootLatticeEquiv` via
-  `TauCeti.CartanRealization.restrictRootLatticeEquiv_rootLatticeAction`).
+* {forward}`TauCeti.CartanRealization.weylSimple`: the $`i`-th simple reflection as an element of
+  $`W`.
+* {forward}`TauCeti.CartanRealization.weylGenerators`: the simple reflections as a
+  {name}`Group.Generators` family of $`W`.
+* {forward}`TauCeti.CartanRealization.ambientAction`: the contragredient action of $`W`
+  on $`H`.
+* {forward}`TauCeti.CartanRealization.weylLength`: the word-length function on
+  {name}`TauCeti.CartanRealization.weylGroup` (of $`R`, with $`hA`), abbreviating
+  {name}`Group.Generators.wordLength` of {forward}`TauCeti.CartanRealization.weylGenerators` (for
+  $`R`, with $`hA`).
+* {forward}`TauCeti.CartanRealization.rootLatticeAction`,
+  {forward}`TauCeti.CartanRealization.CoweightLattice.coweightAction`,
+  {forward}`TauCeti.CartanRealization.CoweightLattice.weightAction`: the induced integral actions on
+  $`Q`, $`Y`, and $`P`.
+* {forward}`TauCeti.CartanRealization.mapWeylGroupEquiv`,
+  {forward}`TauCeti.CartanRealization.restrictWeylGroupEquiv`: invariance under transport and
+  central enlargement (intertwining {name}`TauCeti.CartanRealization.restrictRootLatticeEquiv` via
+  {forward}`TauCeti.CartanRealization.restrictRootLatticeEquiv_rootLatticeAction`).
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§3.7–3.11.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§3.7–3.11.
 -/
 
 public section
@@ -79,15 +97,15 @@ section Reflections
 variable {I K H : Type*} [Field K] [AddCommGroup H] [Module K H] {A : Matrix I I K}
   (R : CartanRealization A H) (hA : ∀ i, A i i = 2)
 
-/-- The simple reflection is the `Module.reflection` in `αᵢ` along evaluation at `hᵢ`, for any
-proof of `αᵢ(hᵢ) = 2`. -/
+/-- The simple reflection is the {name}`Module.reflection` in $`\alpha_i` along evaluation at
+$`h_i`, for any proof of $`\alpha_i(h_i) = 2`. -/
 theorem simpleReflection_eq_reflection (i : I)
     (hf : Dual.eval K H (R.coroot i) (R.root i) = 2 := by simp [hA i]) :
     R.simpleReflection hA i = Module.reflection hf :=
   LinearEquiv.ext fun φ ↦ by rw [simpleReflection_apply, Module.reflection_apply, Dual.eval_apply]
 
-/-- The dual simple reflection is the `Module.reflection` in `hᵢ` along `αᵢ`, for any proof of
-`αᵢ(hᵢ) = 2`. -/
+/-- The dual simple reflection is the {name}`Module.reflection` in $`h_i` along $`\alpha_i`, for any
+proof of $`\alpha_i(h_i) = 2`. -/
 theorem simpleCoreflection_eq_reflection (i : I)
     (hf : R.root i (R.coroot i) = 2 := by simp [hA i]) :
     R.simpleCoreflection hA i = Module.reflection hf :=
@@ -117,12 +135,12 @@ theorem simpleCoreflection_symm (i : I) :
   rw [R.simpleCoreflection_eq_reflection hA i]
   exact Module.reflection_symm _
 
-/-- A functional vanishing on `hᵢ` is fixed by the simple reflection `sᵢ`. -/
+/-- A functional vanishing on $`h_i` is fixed by the simple reflection $`s_i`. -/
 theorem simpleReflection_of_apply_coroot_eq_zero {i : I} {φ : Dual K H}
     (hφ : φ (R.coroot i) = 0) : R.simpleReflection hA i φ = φ := by
   rw [simpleReflection_apply, hφ, zero_smul, sub_zero]
 
-/-- A vector annihilated by `αᵢ` is fixed by the dual simple reflection `sᵢ`. -/
+/-- A vector annihilated by $`\alpha_i` is fixed by the dual simple reflection $`s_i`. -/
 theorem simpleCoreflection_of_root_apply_eq_zero {i : I} {h : H} (hh : R.root i h = 0) :
     R.simpleCoreflection hA i h = h := by
   rw [simpleCoreflection_apply, hh, zero_smul, sub_zero]
@@ -179,7 +197,7 @@ theorem orderOf_simpleCoreflection (i : I) : orderOf (R.simpleCoreflection hA i)
   orderOf_eq_prime (R.simpleCoreflection_mul_self hA i ▸ sq _)
     (R.simpleCoreflection_ne_one hA i)
 
-/-- If `A i j = 0` and `A j i = 0`, the simple reflections `sᵢ` and `sⱼ` commute. -/
+/-- If {lean}`A i j = 0` and {lean}`A j i = 0`, the simple reflections $`s_i` and $`s_j` commute. -/
 theorem commute_simpleReflection_of_eq_zero {i j : I} (hij : A i j = 0) (hji : A j i = 0) :
     Commute (R.simpleReflection hA i) (R.simpleReflection hA j) := by
   ext φ h
@@ -187,7 +205,8 @@ theorem commute_simpleReflection_of_eq_zero {i j : I} (hij : A i j = 0) (hji : A
     hij, hji, zero_smul, sub_zero]
   exact sub_right_comm _ _ _
 
-/-- If `A i j = 0` and `A j i = 0`, the dual simple reflections `sᵢ` and `sⱼ` commute. -/
+/-- If {lean}`A i j = 0` and {lean}`A j i = 0`, the dual simple reflections $`s_i` and $`s_j`
+commute. -/
 theorem commute_simpleCoreflection_of_eq_zero {i j : I} (hij : A i j = 0) (hji : A j i = 0) :
     Commute (R.simpleCoreflection hA i) (R.simpleCoreflection hA j) := by
   ext h
@@ -197,7 +216,7 @@ theorem commute_simpleCoreflection_of_eq_zero {i j : I} (hij : A i j = 0) (hji :
 
 /-! ### The Weyl group and its contragredient ambient action -/
 
-/-- The `i`-th simple reflection as an element of the Weyl group. -/
+/-- The {lean}`i`-th simple reflection as an element of the Weyl group. -/
 noncomputable def weylSimple (i : I) : R.weylGroup hA :=
   ⟨R.simpleReflection hA i, R.simpleReflection_mem_weylGroup hA i⟩
 
@@ -205,18 +224,19 @@ noncomputable def weylSimple (i : I) : R.weylGroup hA :=
 theorem coe_weylSimple (i : I) :
     (R.weylSimple hA i : Dual K H ≃ₗ[K] Dual K H) = R.simpleReflection hA i := (rfl)
 
-/-- The simple reflection `sᵢ` acts on a weight by `λ ↦ λ - λ(hᵢ) αᵢ`. -/
+/-- The simple reflection $`s_i` acts on a weight by
+$`\lambda \mapsto \lambda - \lambda(h_i)\, \alpha_i`. -/
 theorem weylSimple_smul (i : I) (lam : Dual K H) :
     R.weylSimple hA i • lam = lam - lam (R.coroot i) • R.root i := by
   rw [weylGroup_smul_def, coe_weylSimple, simpleReflection_apply]
 
-/-- The difference between the actions of `v` and `v * sᵢ` on a weight `lam` is the translated
-simple root scaled by the value of `lam` on the simple coroot. -/
+/-- The difference between the actions of {lean}`v` and $`v \cdot s_i` on a weight {lean}`lam` is
+the translated simple root scaled by the value of {lean}`lam` on the simple coroot. -/
 theorem smul_sub_mul_weylSimple_smul (v : R.weylGroup hA) (i : I) (lam : Dual K H) :
     v • lam - (v * R.weylSimple hA i) • lam = lam (R.coroot i) • (v • R.root i) := by
   simp [mul_smul, Subgroup.smul_def, coe_weylSimple, simpleReflection_apply]
 
-/-- The simple reflection `sᵢ` sends `αᵢ` to `-αᵢ`. -/
+/-- The simple reflection $`s_i` sends $`\alpha_i` to $`-\alpha_i`. -/
 @[simp]
 theorem weylSimple_smul_root_self (i : I) : R.weylSimple hA i • R.root i = -R.root i := by
   simp [weylSimple_smul, root_coroot, hA, two_smul]
@@ -244,8 +264,8 @@ theorem weylSimple_injective : Function.Injective (R.weylSimple hA) := fun _ _ h
 theorem orderOf_weylSimple (i : I) : orderOf (R.weylSimple hA i) = 2 :=
   orderOf_eq_prime (R.weylSimple_mul_self hA i ▸ sq _) (R.weylSimple_ne_one hA i)
 
-/-- If `A i j = 0` and `A j i = 0`, the simple reflections `sᵢ` and `sⱼ` commute in the Weyl
-group. -/
+/-- If {lean}`A i j = 0` and {lean}`A j i = 0`, the simple reflections $`s_i` and $`s_j` commute in
+the Weyl group. -/
 theorem commute_weylSimple_of_eq_zero {i j : I} (hij : A i j = 0) (hji : A j i = 0) :
     Commute (R.weylSimple hA i) (R.weylSimple hA j) :=
   Subtype.ext (R.commute_simpleReflection_of_eq_zero hA hij hji)
@@ -265,18 +285,19 @@ theorem closure_range_weylSimple : Subgroup.closure (Set.range (R.weylSimple hA)
     exact mul_mem (ihx (by rwa [weylGroup_def])) (ihy (by rwa [weylGroup_def]))
   | inv _ hx ihx => exact inv_mem (ihx (by rwa [weylGroup_def]))
 
-/-- The simple reflections as a `Group.Generators` family of the Weyl group. -/
+/-- The simple reflections as a {name}`Group.Generators` family of the Weyl group. -/
 noncomputable def weylGenerators : Group.Generators (R.weylGroup hA) I where
   val := R.weylSimple hA
   closure_eq_top := R.closure_range_weylSimple hA
 
-/-- The generating family `R.weylGenerators hA` sends each index `i` to `R.weylSimple hA i`.
+/-- The generating family {lean}`R.weylGenerators hA` sends each index $`i` to
+{name}`TauCeti.CartanRealization.weylSimple` of $`R` (with $`hA`) at $`i`.
 -/
 @[simp]
 theorem weylGenerators_val : (R.weylGenerators hA).val = R.weylSimple hA := (rfl)
 
 /-- Induction on the Weyl group: because each simple reflection is its own inverse, closure under
-`1`, the simple reflections, and multiplication suffices. -/
+$`1`, the simple reflections, and multiplication suffices. -/
 theorem weylGroup_induction {P : R.weylGroup hA → Prop} (one : P 1)
     (simple : ∀ i, P (R.weylSimple hA i)) (mul : ∀ u v, P u → P v → P (u * v))
     (w : R.weylGroup hA) : P w := by
@@ -292,7 +313,7 @@ theorem weylGroup_induction {P : R.weylGroup hA → Prop} (one : P 1)
     simpa using simple i
   | mul _ _ _ _ ih₁ ih₂ => exact mul _ _ ih₁ ih₂
 
-/-- An ambient linear equivalence belongs to `R.weylGroup hA` if and only if it is the product
+/-- An ambient linear equivalence belongs to {lean}`R.weylGroup hA` if and only if it is the product
 of a finite list of simple reflections. -/
 theorem mem_weylGroup_iff {g : Dual K H ≃ₗ[K] Dual K H} :
     g ∈ R.weylGroup hA ↔ ∃ l : List I, (l.map (R.simpleReflection hA)).prod = g := by
@@ -327,9 +348,9 @@ private theorem map_contragredientHom_closure_simpleCoreflection :
   exact congrArg Subgroup.closure (congrArg Set.range
     (funext (R.contragredientHom_simpleCoreflection hA)))
 
-/-- The faithful contragredient action of the Weyl group on the ambient space `H`, sending each
-simple reflection `sᵢ` to the dual simple reflection `sᵢ` on `H`. No finite-dimensionality
-assumption on `H` is needed. -/
+/-- The faithful contragredient action of the Weyl group on the ambient space {lean}`H`, sending
+each simple reflection $`s_i` to the dual simple reflection $`s_i` on {lean}`H`. No
+finite-dimensionality assumption on {lean}`H` is needed. -/
 noncomputable def ambientAction : R.weylGroup hA →* (H ≃ₗ[K] H) :=
   (Subgroup.closure (Set.range (R.simpleCoreflection hA))).subtype.comp
     ((Subgroup.equivMapOfInjective _ (LinearEquiv.contragredientHom K H)
@@ -337,8 +358,8 @@ noncomputable def ambientAction : R.weylGroup hA →* (H ≃ₗ[K] H) :=
       (MulEquiv.subgroupCongr
         (R.map_contragredientHom_closure_simpleCoreflection hA))).symm.toMonoidHom
 
-/-- The dual action of `R.weylGroup hA` is precomposition with the inverse of
-`R.ambientAction hA`. -/
+/-- The dual action of {lean}`R.weylGroup hA` is precomposition with the inverse of
+{lean}`R.ambientAction hA`. -/
 @[simp]
 theorem ambientAction_symm_dualMap (w : R.weylGroup hA) :
     (R.ambientAction hA w).symm.dualMap = (w : Dual K H ≃ₗ[K] Dual K H) := by
@@ -349,7 +370,8 @@ theorem ambientAction_symm_dualMap (w : R.weylGroup hA) :
       (w : Dual K H ≃ₗ[K] Dual K H) := congrArg Subtype.val (e.apply_symm_apply w)
   rwa [LinearEquiv.contragredientHom_apply] at h
 
-/-- The ambient action of the `i`-th simple reflection is the `i`-th dual simple reflection. -/
+/-- The ambient action of the {lean}`i`-th simple reflection is the {lean}`i`-th dual simple
+reflection. -/
 @[simp]
 theorem ambientAction_weylSimple (i : I) :
     R.ambientAction hA (R.weylSimple hA i) = R.simpleCoreflection hA i :=
@@ -357,26 +379,26 @@ theorem ambientAction_weylSimple (i : I) :
     rw [LinearEquiv.contragredientHom_apply, R.ambientAction_symm_dualMap, coe_weylSimple,
       R.contragredientHom_simpleCoreflection]
 
-/-- The contragredient action of the Weyl group on the ambient space `H` is faithful. -/
+/-- The contragredient action of the Weyl group on the ambient space {lean}`H` is faithful. -/
 theorem ambientAction_injective : Function.Injective (R.ambientAction hA) := fun u v h ↦
   Subtype.ext <| by
     rw [← R.ambientAction_symm_dualMap hA u, ← R.ambientAction_symm_dualMap hA v, h]
 
-/-- Every element of the Weyl group preserves the evaluation pairing with `H`:
-`(w φ)(w h) = φ(h)`. -/
+/-- Every element of the Weyl group preserves the evaluation pairing with {lean}`H`:
+$`(w \varphi)(w h) = \varphi(h)`. -/
 @[simp]
 theorem apply_ambientAction (w : R.weylGroup hA) (φ : Dual K H) (h : H) :
     (w : Dual K H ≃ₗ[K] Dual K H) φ (R.ambientAction hA w h) = φ h := by
   rw [← R.ambientAction_symm_dualMap hA w, LinearEquiv.dualMap_apply,
     LinearEquiv.symm_apply_apply]
 
-/-- Evaluating `w φ` on `h` is evaluating `φ` on `w⁻¹ h`. -/
+/-- Evaluating $`w \varphi` on {lean}`h` is evaluating {lean}`φ` on $`w^{-1} h`. -/
 theorem weylGroup_apply_apply (w : R.weylGroup hA) (φ : Dual K H) (h : H) :
     (w : Dual K H ≃ₗ[K] Dual K H) φ h = φ (R.ambientAction hA w⁻¹ h) := by
   rw [← R.ambientAction_symm_dualMap hA w, LinearEquiv.dualMap_apply, map_inv,
     LinearEquiv.coe_inv]
 
-/-- **The Weyl group fixes the Cartan center pointwise.** -/
+/-- *The Weyl group fixes the Cartan center pointwise.* -/
 theorem ambientAction_of_mem_cartanCenter (w : R.weylGroup hA) {h : H}
     (hh : h ∈ R.cartanCenter) : R.ambientAction hA w h = h := by
   refine R.weylGroup_induction hA (P := fun w ↦ R.ambientAction hA w h = h)
@@ -391,7 +413,7 @@ theorem weylGroup_apply_of_mem_cartanCenter (w : R.weylGroup hA) (φ : Dual K H)
     (hh : h ∈ R.cartanCenter) : (w : Dual K H ≃ₗ[K] Dual K H) φ h = φ h := by
   rw [R.weylGroup_apply_apply hA, R.ambientAction_of_mem_cartanCenter hA w⁻¹ hh]
 
-/-- Every subspace of `H` containing the coroot span is stable under the Weyl group. -/
+/-- Every subspace of {lean}`H` containing the coroot span is stable under the Weyl group. -/
 theorem ambientAction_mem_of_corootSpan_le {M : Submodule K H} (hc : R.corootSpan ≤ M)
     (w : R.weylGroup hA) {h : H} (hh : h ∈ M) : R.ambientAction hA w h ∈ M := by
   refine R.weylGroup_induction hA
@@ -403,7 +425,7 @@ theorem ambientAction_mem_of_corootSpan_le {M : Submodule K H} (hc : R.corootSpa
   rw [ambientAction_weylSimple, simpleCoreflection_apply]
   exact sub_mem hx (Submodule.smul_mem _ _ (hc (R.coroot_mem_corootSpan i)))
 
-/-- **The Weyl group stabilizes the coroot span.** -/
+/-- *The Weyl group stabilizes the coroot span.* -/
 theorem ambientAction_mem_corootSpan (w : R.weylGroup hA) {h : H} (hh : h ∈ R.corootSpan) :
     R.ambientAction hA w h ∈ R.corootSpan :=
   R.ambientAction_mem_of_corootSpan_le hA le_rfl w hh
@@ -411,7 +433,8 @@ theorem ambientAction_mem_corootSpan (w : R.weylGroup hA) {h : H} (hh : h ∈ R.
 /-! ### Word length on the Weyl group -/
 
 /-- Because every simple reflection is an involution, evaluating a signed word over
-`R.weylGenerators hA` ignores the signs and multiplies the corresponding simple reflections. -/
+{lean}`R.weylGenerators hA` ignores the signs and multiplies the corresponding simple reflections.
+-/
 @[simp]
 theorem weylGenerators_wordProd (l : List (I × Bool)) :
     (R.weylGenerators hA).wordProd l = (l.map fun x ↦ R.weylSimple hA x.1).prod := by
@@ -422,13 +445,13 @@ theorem weylGenerators_wordProd (l : List (I × Bool)) :
     rw [Group.Generators.wordProd_cons, ih, List.map_cons, List.prod_cons, weylGenerators_val]
     cases b <;> simp
 
-/-- The **word length** `ℓ(w)` of an element of the Weyl group, given by Mathlib's
-`Group.Generators.wordLength` on `R.weylGenerators hA`. -/
+/-- The *word length* $`\mathcal{l}(w)` of an element of the Weyl group, given by Mathlib's
+{name}`Group.Generators.wordLength` on {lean}`R.weylGenerators hA`. -/
 noncomputable abbrev weylLength (w : R.weylGroup hA) : ℕ :=
   (R.weylGenerators hA).wordLength w
 
-/-- The word length of `w` is at most `n` if and only if `w` is the product of at most `n` simple
-reflections. -/
+/-- The word length of {lean}`w` is at most {lean}`n` if and only if {lean}`w` is the product of at
+most {lean}`n` simple reflections. -/
 theorem weylLength_le_iff {w : R.weylGroup hA} {n : ℕ} :
     R.weylLength hA w ≤ n ↔
       ∃ l : List I, l.length ≤ n ∧ (l.map (R.weylSimple hA)).prod = w := by
@@ -443,13 +466,13 @@ theorem weylLength_le_iff {w : R.weylGroup hA} {n : ℕ} :
     rw [weylGenerators_wordProd, List.map_map]
     rfl
 
-/-- Any word spelling `w` has length at least `R.weylLength hA w`. -/
+/-- Any word spelling {lean}`w` has length at least {lean}`R.weylLength hA w`. -/
 theorem weylLength_le_of_prod_eq {l : List I} {w : R.weylGroup hA}
     (hl : (l.map (R.weylSimple hA)).prod = w) : R.weylLength hA w ≤ l.length :=
   (R.weylLength_le_iff hA).mpr ⟨l, le_rfl, hl⟩
 
 /-- Every element of the Weyl group is represented by a list of simple reflections attaining its
-`weylLength`. -/
+{name}`weylLength`. -/
 theorem exists_length_eq_weylLength (w : R.weylGroup hA) :
     ∃ l : List I, l.length = R.weylLength hA w ∧ (l.map (R.weylSimple hA)).prod = w := by
   obtain ⟨l, hlen, hl⟩ := (R.weylLength_le_iff hA (w := w)).mp le_rfl
@@ -461,15 +484,15 @@ theorem exists_word_prod_eq (w : R.weylGroup hA) :
   let ⟨l, _, hl⟩ := R.exists_length_eq_weylLength hA w
   ⟨l, hl⟩
 
-/-- A list of indices multiplies to `w` in `R.weylGroup hA` exactly when the corresponding
-linear equivalences multiply to `w` in `Dual K H ≃ₗ[K] Dual K H`. -/
+/-- A list of indices multiplies to {lean}`w` in {lean}`R.weylGroup hA` exactly when the
+corresponding linear equivalences multiply to {lean}`w` in {lean}`Dual K H ≃ₗ[K] Dual K H`. -/
 theorem prod_map_weylSimple_eq_iff (l : List I) (w : R.weylGroup hA) :
     (l.map (R.weylSimple hA)).prod = w ↔
       (l.map (R.simpleReflection hA)).prod = (w : Dual K H ≃ₗ[K] Dual K H) := by
   rw [← Subtype.coe_inj]
   simp [Function.comp_def]
 
-/-- Every simple reflection has word length `1`. -/
+/-- Every simple reflection has word length $`1`. -/
 @[simp]
 theorem weylLength_weylSimple (i : I) :
     R.weylLength hA (R.weylSimple hA i) = 1 := by
@@ -481,7 +504,8 @@ end Reflections
 
 /-! ### Integral lattice stability -/
 
-/-- Cast an integral diagonal condition `∀ i, A i i = 2` to `(A.map Int.cast) i i = 2`. -/
+/-- Cast an integral diagonal condition {lean}`∀ i, A i i = 2` to
+{lean}`∀ i, (A.map (Int.cast : ℤ → K)) i i = 2`. -/
 theorem diag_map_intCast {I K : Type*} [AddGroupWithOne K] {A : Matrix I I ℤ}
     (hA : ∀ i, A i i = 2) :
     ∀ i, (A.map (Int.cast : ℤ → K)) i i = 2 := fun i ↦ by
@@ -493,7 +517,8 @@ variable {I K H : Type*} [Field K] [AddCommGroup H] [Module K H] {A : Matrix I I
   (R : CartanRealization (A.map (Int.cast : ℤ → K)) H)
   (hA : ∀ i, (A.map (Int.cast : ℤ → K)) i i = 2)
 
-/-- The induced action of the Weyl group on the root lattice `Q` by `ℤ`-linear equivalences. -/
+/-- The induced action of the Weyl group on the root lattice $`Q` by $`\mathbb{Z}`-linear
+equivalences. -/
 noncomputable def rootLatticeAction : R.weylGroup hA →* (R.rootLattice ≃ₗ[ℤ] R.rootLattice) :=
   R.rootLattice.restrictLinearEquivHom (R.weylGroup hA).subtype
     (fun w _ ↦ (R.apply_mem_rootLattice_iff_of_mem_weylGroup hA w.property).mpr)
@@ -511,7 +536,7 @@ variable {I H : Type*} [AddCommGroup H] [Module ℚ H] {A : Matrix I I ℤ}
   {R : CartanRealization (A.map (Int.cast : ℤ → ℚ)) H}
   (L : R.CoweightLattice) (hA : ∀ i, (A.map (Int.cast : ℤ → ℚ)) i i = 2)
 
-/-- **The Weyl group stabilizes the coweight lattice `Y`.** -/
+/-- *The Weyl group stabilizes the coweight lattice $`Y`.* -/
 theorem ambientAction_mem_lattice (w : R.weylGroup hA) {y : H} (hy : y ∈ L.lattice) :
     R.ambientAction hA w y ∈ L.lattice := by
   refine R.weylGroup_induction hA
@@ -523,12 +548,12 @@ theorem ambientAction_mem_lattice (w : R.weylGroup hA) {y : H} (hy : y ∈ L.lat
   rw [R.ambientAction_weylSimple hA i]
   exact (L.simpleCoreflection_mem_lattice_iff hA i).mpr hz
 
-/-- The induced action of the Weyl group on the coweight lattice `Y`. -/
+/-- The induced action of the Weyl group on the coweight lattice $`Y`. -/
 noncomputable def coweightAction : R.weylGroup hA →* (L.lattice ≃ₗ[ℤ] L.lattice) :=
   L.lattice.restrictLinearEquivHom (R.ambientAction hA)
     (fun w _ ↦ L.ambientAction_mem_lattice hA w)
 
-/-- The induced action of the Weyl group on the weight lattice `P`. -/
+/-- The induced action of the Weyl group on the weight lattice $`P`. -/
 noncomputable def weightAction : R.weylGroup hA →* (L.weightLattice ≃ₗ[ℤ] L.weightLattice) :=
   L.weightLattice.restrictLinearEquivHom (R.weylGroup hA).subtype
     (fun w _ ↦ (L.apply_mem_weightLattice_iff_of_mem_weylGroup hA w.property).mpr)
@@ -543,7 +568,7 @@ theorem coe_weightAction_apply (w : R.weylGroup hA) (φ : L.weightLattice) :
     (L.weightAction hA w φ : Dual ℚ H) = (w : Dual ℚ H ≃ₗ[ℚ] Dual ℚ H) φ :=
   Submodule.coe_restrictLinearEquivHom_apply _ _ _ w φ
 
-/-- **The Weyl-group actions on `P` and `Y` preserve the perfect integral pairing.** -/
+/-- *The Weyl-group actions on $`P` and $`Y` preserve the perfect integral pairing.* -/
 @[simp]
 theorem pairing_weightAction_coweightAction (w : R.weylGroup hA) (φ : L.weightLattice)
     (y : L.lattice) :
@@ -562,15 +587,15 @@ variable {I K H H' : Type*} [Field K] [AddCommGroup H] [Module K H]
   [AddCommGroup H'] [Module K H'] {A : Matrix I I K}
   (R : CartanRealization A H) (hA : ∀ i, A i i = 2)
 
-/-- Transporting a realization along `e : H ≃ₗ[K] H'` conjugates each simple reflection by
-`e.symm.dualMap`. -/
+/-- Transporting a realization along {lean}`e : H ≃ₗ[K] H'` conjugates each simple reflection by
+{lean}`e.symm.dualMap`. -/
 theorem map_simpleReflection (e : H ≃ₗ[K] H') (i : I) :
     (R.map e).simpleReflection hA i =
       e.dualMap.trans ((R.simpleReflection hA i).trans e.dualMap.symm) := by
   ext φ h'
   simp [simpleReflection_apply]
 
-/-- Transporting a realization along `e : H ≃ₗ[K] H'` induces a canonical isomorphism of Weyl
+/-- Transporting a realization along {lean}`e : H ≃ₗ[K] H'` induces a canonical isomorphism of Weyl
 groups sending simple reflections to simple reflections. -/
 noncomputable def mapWeylGroupEquiv (e : H ≃ₗ[K] H') :
     R.weylGroup hA ≃* (R.map e).weylGroup hA := by
@@ -605,8 +630,8 @@ theorem mapWeylGroupEquiv_symm_weylSimple (e : H ≃ₗ[K] H') (i : I) :
       R.weylSimple hA i :=
   (R.mapWeylGroupEquiv hA e).symm_apply_eq.mpr (R.mapWeylGroupEquiv_weylSimple hA e i).symm
 
-/-- Transporting along `e : H ≃ₗ[K] H'` intertwines the ambient actions of `R.weylGroup` and
-`(R.map e).weylGroup`. -/
+/-- Transporting along {lean}`e : H ≃ₗ[K] H'` intertwines the ambient actions of {lean}`R.weylGroup`
+and {lean}`(R.map e).weylGroup`. -/
 theorem ambientAction_mapWeylGroupEquiv (e : H ≃ₗ[K] H') (w : R.weylGroup hA) (h : H) :
     (R.map e).ambientAction hA (R.mapWeylGroupEquiv hA e w) (e h) =
       e (R.ambientAction hA w h) := by
@@ -619,7 +644,7 @@ theorem ambientAction_mapWeylGroupEquiv (e : H ≃ₗ[K] H') (w : R.weylGroup hA
   simp [simpleCoreflection_apply]
 
 /-- Any isomorphism of Weyl groups matching simple reflections index-by-index preserves
-`weylLength`, even across distinct scalar fields. -/
+{name}`weylLength`, even across distinct scalar fields. -/
 theorem weylLength_equiv {K' H'' : Type*} [Field K'] [AddCommGroup H''] [Module K' H'']
     {A' : Matrix I I K'} {R' : CartanRealization A' H''}
     (hA' : ∀ i, A' i i = 2) (e : R.weylGroup hA ≃* R'.weylGroup hA')
@@ -647,8 +672,8 @@ section Restrict
 
 variable (M : Submodule K H) (hc : R.corootSpan ≤ M) (hs : M ⊔ R.cartanCenter = ⊤)
 
-/-- Restricting the ambient action of `R.weylGroup hA` to an invariant subspace `M` containing
-the coroot span. -/
+/-- Restricting the ambient action of {lean}`R.weylGroup hA` to an invariant subspace {lean}`M`
+containing the coroot span. -/
 private noncomputable def restrictAmbientHom : R.weylGroup hA →* (M ≃ₗ[K] M) :=
   M.restrictLinearEquivHom (R.ambientAction hA)
     (fun w _ ↦ R.ambientAction_mem_of_corootSpan_le hA hc w)
@@ -672,8 +697,8 @@ private theorem restrictAmbientHom_weylSimple (i : I) :
     R.ambientAction_weylSimple hA i]
   simp [simpleCoreflection_apply]
 
-/-- The contragredient of `R.restrictAmbientHom`, sending `R.weylGroup hA` injectively into
-`Dual K M ≃ₗ[K] Dual K M`. -/
+/-- The contragredient of {lean}`R.restrictAmbientHom`, sending {lean}`R.weylGroup hA` injectively
+into {lean}`Dual K M ≃ₗ[K] Dual K M`. -/
 private noncomputable def restrictDualHom : R.weylGroup hA →* (Dual K M ≃ₗ[K] Dual K M) :=
   (LinearEquiv.contragredientHom K M).comp (R.restrictAmbientHom hA M hc)
 
@@ -690,10 +715,10 @@ private theorem range_restrictDualHom :
   exact congrArg Subgroup.closure <| congrArg Set.range <| funext fun i ↦
     R.restrictDualHom_weylSimple hA M hc hs i
 
-/-- **Invariance of the Weyl group under admissible restriction (and hence under central
-enlargement).** If `M` contains the coroot span and spans `H` together with `R.cartanCenter`, then
-the Weyl group of `R` is canonically isomorphic to the Weyl group of `R.restrict M hc hs`,
-matching simple reflections index-by-index. -/
+/-- *Invariance of the Weyl group under admissible restriction (and hence under central
+enlargement).* If {lean}`M` contains the coroot span and spans {lean}`H` together with
+{lean}`R.cartanCenter`, then the Weyl group of {lean}`R` is canonically isomorphic to the Weyl group
+of {lean}`R.restrict M hc hs`, matching simple reflections index-by-index. -/
 noncomputable def restrictWeylGroupEquiv :
     R.weylGroup hA ≃* (R.restrict M hc hs).weylGroup hA :=
   (MonoidHom.ofInjective (f := R.restrictDualHom hA M hc) <|
@@ -719,8 +744,8 @@ theorem restrictWeylGroupEquiv_symm_weylSimple (i : I) :
   (R.restrictWeylGroupEquiv hA M hc hs).symm_apply_eq.mpr
     (R.restrictWeylGroupEquiv_weylSimple hA M hc hs i).symm
 
-/-- The ambient action of `(R.restrict M hc hs).weylGroup` on `M` is the restriction of
-`R.ambientAction` to `M`. -/
+/-- The ambient action of {lean}`(R.restrict M hc hs).weylGroup` on {lean}`M` is the restriction of
+{lean}`R.ambientAction` to {lean}`M`. -/
 @[simp]
 theorem coe_ambientAction_restrictWeylGroupEquiv (w : R.weylGroup hA) (m : M) :
     (((R.restrict M hc hs).ambientAction hA
@@ -734,8 +759,9 @@ theorem coe_ambientAction_restrictWeylGroupEquiv (w : R.weylGroup hA) (m : M) :
         R.coe_restrictWeylGroupEquiv hA M hc hs w, restrictDualHom, MonoidHom.comp_apply]
   rw [h, restrictAmbientHom, Submodule.coe_restrictLinearEquivHom_apply]
 
-/-- Restriction of functionals to `M` intertwines the action of `R.weylGroup hA` on `Dual K H`
-with the action of `(R.restrict M hc hs).weylGroup hA` on `Dual K M`. -/
+/-- Restriction of functionals to {lean}`M` intertwines the action of {lean}`R.weylGroup hA` on
+{lean}`Dual K H` with the action of {lean}`(R.restrict M hc hs).weylGroup hA` on {lean}`Dual K M`.
+-/
 theorem restrictWeylGroupEquiv_comp_subtype (w : R.weylGroup hA) (φ : Dual K H) :
     ((R.restrictWeylGroupEquiv hA M hc hs w : Dual K M ≃ₗ[K] Dual K M) (φ.comp M.subtype)) =
       ((w : Dual K H ≃ₗ[K] Dual K H) φ).comp M.subtype := by
@@ -744,7 +770,7 @@ theorem restrictWeylGroupEquiv_comp_subtype (w : R.weylGroup hA) (φ : Dual K H)
     Submodule.subtype_apply, R.coe_ambientAction_restrictWeylGroupEquiv hA M hc hs,
     LinearMap.comp_apply, Submodule.subtype_apply, R.weylGroup_apply_apply hA]
 
-/-- **Word length is invariant under admissible restriction (and central enlargement).** -/
+/-- *Word length is invariant under admissible restriction (and central enlargement).* -/
 @[simp]
 theorem weylLength_restrictWeylGroupEquiv (w : R.weylGroup hA) :
     (R.restrict M hc hs).weylLength hA (R.restrictWeylGroupEquiv hA M hc hs w) =
@@ -754,8 +780,10 @@ theorem weylLength_restrictWeylGroupEquiv (w : R.weylGroup hA) :
 
 end Restrict
 
-/-- For an integral matrix `A`, `R.restrictRootLatticeEquiv` intertwines the Weyl-group action on
-`R.rootLattice` with the restricted Weyl-group action on `(R.restrict M hc hs).rootLattice`. -/
+/-- For an integral matrix $`A`, {name}`TauCeti.CartanRealization.restrictRootLatticeEquiv` of $`R`
+intertwines the Weyl-group action on {name}`TauCeti.CartanRealization.rootLattice` of $`R` with the
+restricted Weyl-group action on {name}`TauCeti.CartanRealization.rootLattice` of
+{name}`TauCeti.CartanRealization.restrict` of $`R` to $`M` (with $`hc`, $`hs`). -/
 theorem restrictRootLatticeEquiv_rootLatticeAction {B : Matrix I I ℤ}
     (S : CartanRealization (B.map (Int.cast : ℤ → K)) H)
     (hB : ∀ i, (B.map (Int.cast : ℤ → K)) i i = 2)

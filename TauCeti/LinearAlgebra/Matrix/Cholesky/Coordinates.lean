@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.Cholesky.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates on positive-diagonal lower-triangular matrices
@@ -19,20 +22,22 @@ lower-triangular positions whose diagonal values are positive. This file package
 identification as a homeomorphism for the subtype topologies on both sides, and as a measurable
 equivalence for the corresponding Borel structures. These are the product coordinates in which
 the Jacobian of Cholesky reconstruction is computed. The file also reads the determinant of a
-lower-triangular matrix and the trace of its Gram matrix `L * Lᵀ` off these coordinates,
+lower-triangular matrix and the trace of its Gram matrix $`L \cdot L^T` off these coordinates,
 records how a product over the lower-triangular positions splits into a product over the rows,
 and combines these into the factorization, one factor per coordinate, of a determinant power
 times an exponential trace factor that underlies Cholesky-coordinate density computations.
 
 ## Main declarations
 
-* `TauCeti.lowerTriangle` — the index type of on-or-below-diagonal positions.
-* `TauCeti.lowerTriangleMatrix` — the lower-triangular matrix with prescribed entries there.
-* `TauCeti.PosDiagLowerCoordinates` — the coordinate functions with positive diagonal values.
-* `TauCeti.lowerTriangleCoordinatesHomeomorph` — the coordinate homeomorphism.
-* `TauCeti.lowerTriangleCoordinates` — its measurable-equivalence form.
-* `TauCeti.prod_lowerTriangle_diag_rpow_mul_exp_neg_sq` — the coordinatewise factorization of a
-  determinant power times an exponential trace factor.
+* {forward}`TauCeti.lowerTriangle` — the index type of on-or-below-diagonal positions.
+* {forward}`TauCeti.lowerTriangleMatrix` — the lower-triangular matrix with prescribed entries
+  there.
+* {forward}`TauCeti.PosDiagLowerCoordinates` — the coordinate functions with positive diagonal
+  values.
+* {forward}`TauCeti.lowerTriangleCoordinatesHomeomorph` — the coordinate homeomorphism.
+* {forward}`TauCeti.lowerTriangleCoordinates` — its measurable-equivalence form.
+* {forward}`TauCeti.prod_lowerTriangle_diag_rpow_mul_exp_neg_sq` — the coordinatewise factorization
+  of a determinant power times an exponential trace factor.
 -/
 
 public section
@@ -43,12 +48,12 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The on-or-below-diagonal positions `(i, j)`, `j ≤ i`, of a `p × p` matrix. -/
+/-- The on-or-below-diagonal positions $`(i, j)`, $`j \le i`, of a $`p \times p` matrix. -/
 abbrev lowerTriangle (p : ℕ) := {ij : Fin p × Fin p // ij.2 ≤ ij.1}
 
 /-- A product over the lower-triangular positions of a quantity that depends only on the row
 index, and only through whether the position is diagonal, collapses to a product over the rows:
-row `i` has one diagonal position and `i` strictly lower ones. -/
+row $`i` has one diagonal position and $`i` strictly lower ones. -/
 theorem prod_lowerTriangle_ite {M : Type*} [CommMonoid M] {p : ℕ} (F G : Fin p → M) :
     ∏ ij : lowerTriangle p, (if ij.val.1 = ij.val.2 then F ij.val.1 else G ij.val.1) =
       ∏ i : Fin p, F i * G i ^ (i : ℕ) := by
@@ -69,13 +74,13 @@ theorem prod_lowerTriangle_ite {M : Type*} [CommMonoid M] {p : ℕ} (F G : Fin p
   simp [Finset.filter_eq']
 
 /-- Real functions on the lower-triangular positions whose diagonal values are positive: the
-coordinate space of `TauCeti.PosDiagLowerTriangular p`. -/
+coordinate space of {lean}`TauCeti.PosDiagLowerTriangular p`. -/
 abbrev PosDiagLowerCoordinates (p : ℕ) :=
   {x : lowerTriangle p → ℝ // ∀ i : Fin p, 0 < x ⟨(i, i), le_rfl⟩}
 
 variable (p : ℕ)
 
-/-- The lower-triangular matrix whose on-or-below-diagonal entries are prescribed by `x` and whose
+/-- The lower-triangular matrix whose on-or-below-diagonal entries are prescribed by $`x` and whose
 entries above the diagonal vanish. -/
 def lowerTriangleMatrix : (lowerTriangle p → ℝ) →ₗ[ℝ] Matrix (Fin p) (Fin p) ℝ where
   toFun x := Matrix.of fun i j ↦ if h : j ≤ i then x ⟨(i, j), h⟩ else 0
@@ -116,8 +121,9 @@ theorem det_lowerTriangleMatrix (x : lowerTriangle p → ℝ) :
   rw [Matrix.det_of_isLowerTriangular _ (isLowerTriangular_lowerTriangleMatrix x)]
   exact Finset.prod_congr rfl fun i _ ↦ lowerTriangleMatrix_apply_of_le x le_rfl
 
-/-- The trace of the Gram matrix `L * Lᵀ` of a lower-triangular `L` is the sum of the squares of
-the on-or-below-diagonal coordinates of `L`: the entries above the diagonal contribute nothing. -/
+/-- The trace of the Gram matrix $`L \cdot L^T` of a lower-triangular $`L` is the sum of the squares
+of the on-or-below-diagonal coordinates of $`L`: the entries above the diagonal contribute nothing.
+-/
 theorem trace_lowerTriangleMatrix_mul_transpose (x : lowerTriangle p → ℝ) :
     (lowerTriangleMatrix p x * (lowerTriangleMatrix p x)ᵀ).trace =
       ∑ ij : lowerTriangle p, x ij ^ 2 := by
@@ -142,7 +148,7 @@ theorem trace_lowerTriangleMatrix_mul_transpose (x : lowerTriangle p → ℝ) :
 
 /-- The common algebraic core of Cholesky-coordinate density factorizations. A determinant power,
 the Cholesky diagonal powers, and an exponential trace factor split into one factor per lower
-triangular coordinate; `c` and `b` supply the diagonal and off-diagonal constants. -/
+triangular coordinate; {lean}`c` and {lean}`b` supply the diagonal and off-diagonal constants. -/
 theorem prod_lowerTriangle_diag_rpow_mul_exp_neg_sq (x : lowerTriangle p → ℝ)
     (hpos : ∀ i : Fin p, 0 < x ⟨(i, i), le_rfl⟩) (d q : ℝ) (c : Fin p → ℝ) (b : ℝ) :
     ∏ ij : lowerTriangle p,
@@ -230,7 +236,7 @@ theorem lowerTriangleMatrix_lowerTriangleCoordinatesHomeomorph (L : PosDiagLower
     lowerTriangleMatrix p (lowerTriangleCoordinatesHomeomorph p L).val = L.val :=
   lowerTriangleMatrix_entries L.property.1
 
-/-- The measurable equivalence induced by `TauCeti.lowerTriangleCoordinatesHomeomorph`. -/
+/-- The measurable equivalence induced by {name}`TauCeti.lowerTriangleCoordinatesHomeomorph`. -/
 def lowerTriangleCoordinates : PosDiagLowerTriangular p ≃ᵐ PosDiagLowerCoordinates p :=
   (lowerTriangleCoordinatesHomeomorph p).toMeasurableEquiv
 

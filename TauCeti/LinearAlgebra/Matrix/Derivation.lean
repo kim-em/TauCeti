@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.RingTheory.FiniteType
 public import TauCeti.Algebra.Lie.AdjointAction.Basic
 public import TauCeti.Algebra.Lie.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of a matrix algebra are inner
@@ -18,13 +21,13 @@ Every linear endomorphism of a matrix algebra satisfying the associative Leibniz
 commutation with a matrix. This holds over any commutative ring, including in positive
 characteristic, and identifies the infinitesimal algebra automorphisms of a matrix algebra.
 
-`Matrix.adRangeEquivPi` parametrizes inner derivations by all matrix entries except one
+{forward}`Matrix.adRangeEquivPi` parametrizes inner derivations by all matrix entries except one
 chosen diagonal entry. Its coordinates normalize that entry to zero by subtracting a
 scalar matrix, giving a free coordinate model without dividing by the matrix size.
 
 ## References
 
-* N. Jacobson, *Basic Algebra II*, the innerness of derivations of matrix algebras.
+* N. Jacobson, _Basic Algebra II_, the innerness of derivations of matrix algebras.
 -/
 
 public section
@@ -156,7 +159,7 @@ private lemma adFromCoordinates_surjective (p : ι) :
   exact ⟨_, adFromCoordinates_normalize R ι p X⟩
 
 /-- Inner derivations of a matrix algebra are freely parametrized by all matrix entries
-except one diagonal entry. The representative has its `(p,p)` entry normalized to zero.
+except one diagonal entry. The representative has its $`(p,p)` entry normalized to zero.
 This normalization works over every commutative ring, without dividing by the matrix size. -/
 def adRangeEquivPi (p : ι) :
     (LieAlgebra.ad R (Matrix ι ι R)).range ≃ₗ[R]
@@ -222,8 +225,9 @@ instance moduleFree_adRange : Module.Free R (LieAlgebra.ad R (Matrix ι ι R)).r
 instance moduleFinite_adRange : Module.Finite R (LieAlgebra.ad R (Matrix ι ι R)).range :=
   Module.Finite.range (LieAlgebra.ad R (Matrix ι ι R)).toLinearMap
 
-/-- The module of inner derivations of a finite matrix algebra has rank `card ι ^ 2 - 1`,
-including for an empty index type and in every characteristic. -/
+/-- The module of inner derivations of a finite matrix algebra has rank
+$`\operatorname{card} \iota^2 - 1`, including for an empty index type and in every characteristic.
+-/
 @[simp]
 theorem finrank_adRange [Nontrivial R] :
     Module.finrank R (LieAlgebra.ad R (Matrix ι ι R)).range = Fintype.card ι ^ 2 - 1 := by

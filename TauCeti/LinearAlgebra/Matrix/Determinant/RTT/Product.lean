@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.Determinant.RTT.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Products of RTT families
 
@@ -19,7 +21,7 @@ identity only needs the first family to satisfy RTT: it is the adjacent-paramete
 Cauchy–Binet identity, with the repeated intermediate columns contributing zero.
 
 These are the matrix-product and quantum-determinant identities underlying the Yangian
-coproduct; see A. Molev, M. Nazarov and G. Olshanski, *Yangians and classical Lie algebras*, §2.
+coproduct; see A. Molev, M. Nazarov and G. Olshanski, _Yangians and classical Lie algebras_, §2.
 -/
 
 public section

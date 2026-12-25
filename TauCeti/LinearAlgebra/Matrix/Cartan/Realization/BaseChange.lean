@@ -10,11 +10,13 @@ public import TauCeti.LinearAlgebra.Matrix.Rank
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import Mathlib.RingTheory.Flat.Equalizer
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of Cartan realizations
 
-A finite-dimensional realization over `K` extends to any field extension `L`: its coroots become
-`1 ⊗ hᵢ`
+A finite-dimensional realization over $`K` extends to any field extension $`L`: its coroots become
+$`1 \otimes h_i`
 and its roots become the scalar-extended functionals. Both families remain independent,
 including when the Cartan matrix is singular. The coroot span and the full Cartan center
 commute with scalar extension, and a finite-dimensional realization is minimal after extension
@@ -22,12 +24,12 @@ if and only if it was minimal before extension.
 
 In particular, a rational realization gives realizations over every characteristic-zero
 field and over the reals, with the central directions retained. The construction uses
-Mathlib's `Module.Dual.baseChange` and scalar-extended evaluation from
-`TauCeti.LinearAlgebra.Dual.BaseChange`.
+Mathlib's {name}`Module.Dual.baseChange` and scalar-extended evaluation from
+{module}`TauCeti.LinearAlgebra.Dual.BaseChange`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §1.1, for realizations
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §1.1, for realizations
   and their minimal dimension.
 -/
 
@@ -88,7 +90,7 @@ theorem baseChange_map {H' : Type*} [AddCommGroup H'] [Module K H']
 variable [Fintype I]
 
 /-- Root evaluation after extension is the base change of root evaluation, followed by the
-canonical identification of the extended coordinate space with `L^I`. -/
+canonical identification of the extended coordinate space with $`L^I`. -/
 theorem rootEvaluation_baseChange [DecidableEq I] :
     (R.baseChange L).rootEvaluation =
       (TensorProduct.piScalarRight K L L I).toLinearMap.comp (R.rootEvaluation.baseChange L) := by

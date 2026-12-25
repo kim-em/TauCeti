@@ -23,48 +23,54 @@ public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.Algebra.Field.ZMod
 -- The `!![a, b; c, d]` notation, for the same example, and not `public` for the same reason.
 import Mathlib.LinearAlgebra.Matrix.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Searching a finite field for the eigenvalues of a matrix
 
-Over a *finite* field the eigenvalues of a square matrix can be found by brute force: run through
-the field and keep the scalars `a` at which `a • 1 - A` is singular. This file defines that search,
-`TauCeti.eigenvalueSearch`, as a genuine `def` on decidable data, and proves that it finds exactly
-the eigenvalues: as a set, `eigenvalueSearch A` is the spectrum of `A`
-(`TauCeti.coe_eigenvalueSearch`).
+Over a _finite_ field the eigenvalues of a square matrix can be found by brute force: run through
+the field and keep the scalars $`a` at which $`a \cdot 1 - A` is singular. This file defines that
+search, {forward}`TauCeti.eigenvalueSearch`, as a genuine {lit}`def` on decidable data, and proves
+that it finds exactly the eigenvalues: as a set, {forward}`TauCeti.eigenvalueSearch` applied to $`A`
+is the spectrum of $`A` ({forward}`TauCeti.coe_eigenvalueSearch`).
 
 Mathlib has the spectrum, the eigenvalues of an endomorphism, and the identification of both with
-the roots of the characteristic polynomial, but each of those is `Set`- or `Multiset`-valued and
-none of them computes: `Polynomial` is a `Finsupp`, `spectrum` is a `Set`, and `Finset.toList` is
-noncomputable. What is added here is the computable `Finset` together with the theorem that it
-agrees with Mathlib's notion, so that a program may use the `Finset` while its correctness proof
-uses the whole spectrum API.
+the roots of the characteristic polynomial, but each of those is {name}`Set`- or
+{name}`Multiset`-valued and none of them computes: {name}`Polynomial` is a {name}`Finsupp`,
+{name}`spectrum` is a {name}`Set`, and {name}`Finset.toList` is noncomputable. What is added here is
+the computable {name}`Finset` together with the theorem that it agrees with Mathlib's notion, so
+that a program may use the {name}`Finset` while its correctness proof uses the whole spectrum API.
 
 This search is the finite-field linear algebra of the Burnside--Dixon--Schneider character-table
 algorithm, which refines a partition of the class indices by splitting each block along the
-eigenvalues of a class-multiplication matrix reduced mod `p`. That is why the matrix is indexed by
-an arbitrary `Fintype` rather than by `Fin n`: there the index type is `ConjClasses G`. It is also
-why the eigenvector characterization is recorded on both sides (`*ᵥ` and `ᵥ*`): the eigenrows of
-that algorithm are *left* eigenvectors.
+eigenvalues of a class-multiplication matrix reduced mod $`p`. That is why the matrix is indexed by
+an arbitrary {name}`Fintype` rather than by {forward_lean}`Fin n`: there the index type is
+{name}`ConjClasses` of $`G`. It is also why the eigenvector characterization is recorded on both
+sides ({name}`Matrix.mulVec` and {name}`Matrix.vecMul`): the eigenrows of that algorithm are
+_left_ eigenvectors.
 
 ## Main definitions
 
-* `TauCeti.eigenvalueSearch`: the `Finset` of eigenvalues of a matrix over a finite field.
+* {forward}`TauCeti.eigenvalueSearch`: the {name}`Finset` of eigenvalues of a matrix over a finite
+  field.
 
 ## Main results
 
-* `TauCeti.coe_eigenvalueSearch`: the search returns exactly the spectrum.
-* `TauCeti.mem_eigenvalueSearch_iff_exists_mulVec` and
-  `TauCeti.mem_eigenvalueSearch_iff_exists_vecMul`: membership means a nonzero right, respectively
-  left, eigenvector exists.
-* `TauCeti.card_eigenvalueSearch_le`: at most `Fintype.card n` scalars are returned.
-* `TauCeti.decidableMemSpectrum`: membership in the spectrum is therefore decidable.
+* {forward}`TauCeti.coe_eigenvalueSearch`: the search returns exactly the spectrum.
+* {forward}`TauCeti.mem_eigenvalueSearch_iff_exists_mulVec` and
+  {forward}`TauCeti.mem_eigenvalueSearch_iff_exists_vecMul`: membership means a nonzero right,
+  respectively left, eigenvector exists.
+* {forward}`TauCeti.card_eigenvalueSearch_le`: at most {name}`Fintype.card` of $`n` scalars are
+  returned.
+* {forward}`TauCeti.decidableMemSpectrum`: membership in the spectrum is therefore decidable.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446–450.
-* G. J. A. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. J. A. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601–606.
 -/
 
@@ -78,27 +84,28 @@ variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {A : Matrix n n F} {a : F}
 
-/-- The eigenvalues of `A`, found by searching the finite field `F` for the scalars `a` at which
-`a • 1 - A` is singular. By `TauCeti.coe_eigenvalueSearch` this is the spectrum of `A`.
+/-- The eigenvalues of {lean}`A`, found by searching the finite field {lean}`F` for the scalars $`a`
+at which $`a \cdot 1 - A` is singular. By {forward}`TauCeti.coe_eigenvalueSearch` this is the
+spectrum of {lean}`A`.
 
-A `Finset` rather than a list: the search has no preferred order on the field, and eigenvalues
+A {name}`Finset` rather than a list: the search has no preferred order on the field, and eigenvalues
 carry no multiplicity here. The body is exposed because consumers of an executable algorithm
 evaluate it, and kernel reduction needs the definition. -/
 @[expose] def eigenvalueSearch (A : Matrix n n F) : Finset F :=
   Finset.univ.filter fun a => (Matrix.scalar n a - A).det = 0
 
-/-- The scalars the search keeps are those at which `a • 1 - A` has vanishing determinant. -/
+/-- The scalars the search keeps are those at which $`a \cdot 1 - A` has vanishing determinant. -/
 @[simp] theorem mem_eigenvalueSearch :
     a ∈ eigenvalueSearch A ↔ (Matrix.scalar n a - A).det = 0 := by
   simp only [eigenvalueSearch, Finset.mem_filter, Finset.mem_univ, true_and]
 
-/-- A scalar the search rejects is one at which `a • 1 - A` is invertible. -/
+/-- A scalar the search rejects is one at which $`a \cdot 1 - A` is invertible. -/
 theorem notMem_eigenvalueSearch_iff_isUnit :
     a ∉ eigenvalueSearch A ↔ IsUnit (Matrix.scalar n a - A) := by
   rw [mem_eigenvalueSearch, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, ne_eq]
 
-/-- The membership test in the form the algorithm uses it: `a` is an eigenvalue exactly when
-`A - a • 1` is singular. -/
+/-- The membership test in the form the algorithm uses it: {lean}`a` is an eigenvalue exactly when
+$`A - a \cdot 1` is singular. -/
 theorem mem_eigenvalueSearch_iff_det_sub_smul_eq_zero :
     a ∈ eigenvalueSearch A ↔ (A - a • (1 : Matrix n n F)).det = 0 := by
   rw [mem_eigenvalueSearch, ← neg_sub, det_neg, scalar_apply, ← smul_one_eq_diagonal]
@@ -109,18 +116,18 @@ theorem mem_eigenvalueSearch_iff_isRoot_charpoly :
     a ∈ eigenvalueSearch A ↔ A.charpoly.IsRoot a := by
   rw [mem_eigenvalueSearch, IsRoot.def, Matrix.eval_charpoly]
 
-/-- **Correctness of the search**: it returns exactly the spectrum of `A`. -/
+/-- *Correctness of the search*: it returns exactly the spectrum of {lean}`A`. -/
 @[simp] theorem coe_eigenvalueSearch (A : Matrix n n F) :
     (eigenvalueSearch A : Set F) = spectrum F A := by
   ext a
   rw [Finset.mem_coe, mem_eigenvalueSearch_iff_isRoot_charpoly,
     Matrix.mem_spectrum_iff_isRoot_charpoly]
 
-/-- The pointwise form of `TauCeti.coe_eigenvalueSearch`. -/
+/-- The pointwise form of {name}`TauCeti.coe_eigenvalueSearch`. -/
 theorem mem_eigenvalueSearch_iff_mem_spectrum : a ∈ eigenvalueSearch A ↔ a ∈ spectrum F A := by
   rw [← Finset.mem_coe, coe_eigenvalueSearch]
 
-/-- The search finds the eigenvalues of the endomorphism that `A` defines on `n → F`. -/
+/-- The search finds the eigenvalues of the endomorphism that {lean}`A` defines on $`n \to F`. -/
 theorem mem_eigenvalueSearch_iff_hasEigenvalue :
     a ∈ eigenvalueSearch A ↔ Module.End.HasEigenvalue (Matrix.toLin' A) a := by
   rw [mem_eigenvalueSearch_iff_mem_spectrum, ← Matrix.spectrum_mulVecLin,
@@ -138,14 +145,14 @@ theorem mem_eigenvalueSearch_iff_exists_mulVec :
   ext a
   simp_rw [mem_eigenvalueSearch_iff_isRoot_charpoly, charpoly_transpose]
 
-/-- A scalar is found by the search exactly when it has a nonzero *left* eigenvector: a row vector
-`v` with `v ᵥ* A = a • v`. This is the orientation of the Dixon--Schneider eigenrows. -/
+/-- A scalar is found by the search exactly when it has a nonzero _left_ eigenvector: a row vector
+$`v` with $`v A = a \cdot v`. This is the orientation of the Dixon--Schneider eigenrows. -/
 theorem mem_eigenvalueSearch_iff_exists_vecMul :
     a ∈ eigenvalueSearch A ↔ ∃ v ≠ 0, v ᵥ* A = a • v := by
   rw [← eigenvalueSearch_transpose, mem_eigenvalueSearch_iff_exists_mulVec]
   simp [Matrix.mulVec_transpose]
 
-/-- The eigenvalues of `A` are the distinct roots of its characteristic polynomial. -/
+/-- The eigenvalues of {lean}`A` are the distinct roots of its characteristic polynomial. -/
 theorem eigenvalueSearch_eq_toFinset_roots (A : Matrix n n F) :
     eigenvalueSearch A = A.charpoly.roots.toFinset := by
   ext a
@@ -167,19 +174,19 @@ theorem card_eigenvalueSearch_le (A : Matrix n n F) :
   apply Finset.coe_injective
   rw [coe_eigenvalueSearch, spectrum_diagonal, Finset.coe_image, Finset.coe_univ, Set.image_univ]
 
-/-- The only eigenvalue of a scalar matrix is the scalar. This is not `@[simp]`: simp already
-takes the left-hand side to `Finset.image (fun _ => a) Finset.univ`, and collapsing that image
-needs the nonemptiness hypothesis. -/
+/-- The only eigenvalue of a scalar matrix is the scalar. This is not {attr}`@[simp]`: simp already
+takes the left-hand side to {lean}`Finset.image (fun _ => a) (Finset.univ : Finset n)`, and
+collapsing that image needs the nonemptiness hypothesis. -/
 theorem eigenvalueSearch_scalar [Nonempty n] (a : F) :
     eigenvalueSearch (Matrix.scalar n a) = {a} := by
   rw [Matrix.scalar_apply, eigenvalueSearch_diagonal, Finset.image_const Finset.univ_nonempty]
 
-/-- The only eigenvalue of the zero matrix is `0`. -/
+/-- The only eigenvalue of the zero matrix is $`0`. -/
 @[simp] theorem eigenvalueSearch_zero [Nonempty n] :
     eigenvalueSearch (0 : Matrix n n F) = {0} := by
   simpa using eigenvalueSearch_scalar (n := n) (0 : F)
 
-/-- The only eigenvalue of the identity matrix is `1`. -/
+/-- The only eigenvalue of the identity matrix is $`1`. -/
 @[simp] theorem eigenvalueSearch_one [Nonempty n] :
     eigenvalueSearch (1 : Matrix n n F) = {1} := by
   simpa using eigenvalueSearch_scalar (n := n) (1 : F)
@@ -191,7 +198,7 @@ theorem eigenvalueSearch_conjugate {M : Matrix n n F} (hM : IsUnit M) (A : Matri
   rw [coe_eigenvalueSearch, coe_eigenvalueSearch, ← hM.unit_spec, ← Matrix.coe_units_inv,
     spectrum.units_conjugate]
 
-/-- A matrix with no rows has no eigenvalues: its `0 × 0` determinant is `1`. -/
+/-- A matrix with no rows has no eigenvalues: its $`0 \times 0` determinant is $`1`. -/
 @[simp] theorem eigenvalueSearch_eq_empty_of_isEmpty [IsEmpty n] (A : Matrix n n F) :
     eigenvalueSearch A = ∅ := by
   ext a

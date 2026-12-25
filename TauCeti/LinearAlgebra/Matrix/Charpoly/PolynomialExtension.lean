@@ -7,20 +7,24 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Amitsur
 public import TauCeti.RingTheory.MatrixPolynomialAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amitsur's theorem for polynomial extensions
 
-`AlgHom.charpoly_polyToMatrix_coeff_mem_range` shows that characteristic coefficients
+{forward}`AlgHom.charpoly_polyToMatrix_coeff_mem_range` shows that characteristic coefficients
 in the image of the scalar ring remain so after extending a matrix-valued algebra homomorphism
 to polynomials. This allows Amitsur's theorem to be used over a polynomial base ring, as needed
 for polynomial matrix relations in Ribet's argument.
 
 ## Provenance
 
-The step applying Amitsur's theorem over `R[X]` follows `New.Selmer.exists_ribet_polynomial`
-(file `src/New/Congruences/FirstOrder/RibetMethod.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The step applying Amitsur's theorem over $`R[X]` follows the source's theorem on the existence of a
+Ribet polynomial (in the namespace New.Selmer) (file
+[src/New/Congruences/FirstOrder/RibetMethod.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/New/Congruences/FirstOrder/RibetMethod.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -34,8 +38,8 @@ variable {R L Λ σ : Type*} [CommRing R] [CommRing L] [Algebra R L] [Fintype σ
 
 attribute [local instance] Polynomial.algebra
 
-/-- If every `ρ w` has characteristic polynomial over `R`, then every value of the polynomial
-extension of `ρ` has characteristic polynomial over `R[X]`. -/
+/-- If every $`\rho w` has characteristic polynomial over {lean}`R`, then every value of the
+polynomial extension of {lean}`ρ` has characteristic polynomial over $`R[X]`. -/
 theorem charpoly_polyToMatrix_coeff_mem_range (ρ : Λ →ₐ[R] Matrix σ σ L)
     (hρ : ∀ (w : Λ) (k : ℕ), (ρ w).charpoly.coeff k ∈ (algebraMap R L).range) (p : Λ[X])
     (k : ℕ) : (polyToMatrix ρ p).charpoly.coeff k ∈ (algebraMap R[X] L[X]).range := by

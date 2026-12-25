@@ -23,30 +23,30 @@ set_option doc.verso true
 A nonzero two-by-two matrix $`A` over a field with $`\det A = 0` has rank one, and so does its
 adjugate: $`\operatorname{adj}(A)` is nonzero and $`\det(\operatorname{adj}(A)) = \det A = 0`. The
 image of $`\operatorname{adj}(A)` is therefore a line, the kernel of $`A` (since
-$`A \cdot \operatorname{adj}(A) = \det A \cdot 1 = 0`), and defines a point `{forward}`Matrix.adjugateLine` of $`A``
-of the projective line $`\mathbb{P}^1(K)`.
+$`A \cdot \operatorname{adj}(A) = \det A \cdot 1 = 0`), and defines a point
+{forward_lean (ns := Matrix)}`Matrix.adjugateLine A` of the projective line $`\mathbb{P}^1(K)`.
 
 The motivating case is the reduction modulo a prime $`p` of an integral matrix $`M` of determinant
 $`p`. Its transpose is nonzero and singular modulo $`p`
 ({name (scope := "TauCeti.LinearAlgebra.Matrix.Determinant.Basic")}`Matrix.map_ne_zero_of_det_eq`
 and
 {name (scope := "TauCeti.LinearAlgebra.Matrix.Determinant.Basic")}`Matrix.det_map_eq_zero_of_det_eq`),
-and the point of $`\mathbb{P}^1(\mathbb{F}_p)` given by the image of `$`\operatorname{adj}(M)^{T}`` modulo $`p` records
-which index-$`p` sublattice $`M` describes. Multiplying $`M` on the right by a matrix invertible
-modulo $`p` does not move this point ({forward}`Matrix.adjugateLine_mul_left`, applied to the
-transpose).
+and the point of $`\mathbb{P}^1(\mathbb{F}_p)` given by the image of
+$`\operatorname{adj}(M)^{T}` modulo $`p` records which index-$`p` sublattice $`M` describes.
+Multiplying $`M` on the right by a matrix invertible modulo $`p` does not move this point
+({forward}`Matrix.adjugateLine_mul_left`, applied to the transpose).
 
 ## Main definitions
 
-* `{forward}`Matrix.adjugateLine` of $`A``: for a nonzero singular two-by-two matrix $`A`, the image of
-  $`\operatorname{adj}(A)` as a point of $`\mathbb{P}^1(K)`.
+* {forward_lean (ns := Matrix)}`Matrix.adjugateLine A`: for a nonzero singular two-by-two
+  matrix $`A`, the image of $`\operatorname{adj}(A)` as a point of $`\mathbb{P}^1(K)`.
 
 ## Main results
 
-* {forward}`Matrix.submodule_adjugateLine`: the line of `{forward_lean (ns := Matrix)}`Matrix.adjugateLine A`` is the image of
-  $`\operatorname{adj}(A)`.
+* {forward}`Matrix.submodule_adjugateLine`: the line of
+  {forward_lean (ns := Matrix)}`Matrix.adjugateLine A` is the image of $`\operatorname{adj}(A)`.
 * {forward}`Matrix.submodule_adjugateLine_eq_ker`, {forward}`Matrix.mem_submodule_adjugateLine_iff`:
-  the line of `Matrix.adjugateLine A` is also the kernel of $`A`.
+  the line of {forward_lean (ns := Matrix)}`Matrix.adjugateLine A` is also the kernel of $`A`.
 * {forward}`Matrix.adjugateLine_eq_mk`: it is the class of any nonzero vector in the image of
   $`\operatorname{adj}(A)`.
 * {forward}`Matrix.adjugateLine_mul_left`: left multiplication that keeps the matrix nonzero does

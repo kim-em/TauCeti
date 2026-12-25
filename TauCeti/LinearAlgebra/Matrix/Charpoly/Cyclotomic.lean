@@ -12,29 +12,36 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.Polynomial.Cyclotomic.ComplexRoots
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer matrices whose characteristic polynomial is cyclotomic
 
-A cyclotomic polynomial `Φₐ` with `0 < a` is irreducible over `ℚ`. So if `Φₐ` annihilates an
-integer matrix and has degree the dimension, it is the characteristic polynomial; for `a = 0` we
-have `Φ₀ = 1`, of degree `0`, and the matrix is empty, with characteristic polynomial `1`. The same
-holds for a product `Φₐ Φ_b` of two distinct cyclotomic polynomials, provided neither factor
-annihilates the matrix alone and the degrees add up to the dimension. No determinant is computed.
-Once the characteristic polynomial is known, the complex eigenvalues are the corresponding
-primitive roots of unity, written as `exp (2πi e / h)` with `e` coprime to `h`.
+A cyclotomic polynomial $`\Phi_a` with $`0 < a` is irreducible over $`\mathbb{Q}`. So if $`\Phi_a`
+annihilates an integer matrix and has degree the dimension, it is the characteristic polynomial; for
+$`a = 0` we have $`\Phi_0 = 1`, of degree $`0`, and the matrix is empty, with characteristic
+polynomial $`1`. The same holds for a product $`\Phi_a \Phi_b` of two distinct cyclotomic
+polynomials, provided neither factor annihilates the matrix alone and the degrees add up to the
+dimension. No determinant is computed. Once the characteristic polynomial is known, the complex
+eigenvalues are the corresponding primitive roots of unity, written as $`\exp(2\pi i e / h)` with
+$`e` coprime to $`h`.
 
 ## Main results
 
-* `Matrix.charpoly_eq_cyclotomic`: an annihilating `Φₐ` of degree the dimension is the
+* {forward}`Matrix.charpoly_eq_cyclotomic`: an annihilating $`\Phi_a` of degree the dimension is the
   characteristic polynomial.
-* `Matrix.charpoly_eq_cyclotomic_mul`: if `Φₐ Φ_b` (`a ≠ b`) annihilates `M`, neither factor does
-  alone, and the degrees add up to the dimension, then `Φₐ Φ_b` is the characteristic polynomial.
-* `Matrix.mem_roots_charpoly_of_charpoly_eq_cyclotomic` and
-  `Matrix.nodup_roots_charpoly_of_charpoly_eq_cyclotomic`: the complex eigenvalues of a matrix with
-  characteristic polynomial `Φ_h` are `exp (2πi e / h)` for `e < h` coprime to `h`, each once.
-* `Matrix.mem_roots_charpoly_of_charpoly_eq_cyclotomic_mul` and
-  `Matrix.nodup_roots_charpoly_of_charpoly_eq_cyclotomic_mul`: the same for `Φₐ Φ_b`.
+* {forward}`Matrix.charpoly_eq_cyclotomic_mul`: if $`\Phi_a \Phi_b` ($`a \ne b`) annihilates $`M`,
+  neither factor does alone, and the degrees add up to the dimension, then $`\Phi_a \Phi_b` is the
+  characteristic polynomial.
+* {forward}`Matrix.mem_roots_charpoly_of_charpoly_eq_cyclotomic` and
+  {forward}`Matrix.nodup_roots_charpoly_of_charpoly_eq_cyclotomic`: the complex eigenvalues of a
+  matrix with characteristic polynomial $`\Phi_h` are $`\exp(2\pi i e / h)` for $`e < h` coprime to
+  $`h`, each once.
+* {forward}`Matrix.mem_roots_charpoly_of_charpoly_eq_cyclotomic_mul` and
+  {forward}`Matrix.nodup_roots_charpoly_of_charpoly_eq_cyclotomic_mul`: the same for
+  $`\Phi_a \Phi_b`.
 -/
 
 public section
@@ -45,8 +52,8 @@ namespace Matrix
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- An integer polynomial annihilates an integer matrix exactly when its cast to `ℚ` annihilates the
-cast of the matrix. -/
+/-- An integer polynomial annihilates an integer matrix exactly when its cast to $`\mathbb{Q}`
+annihilates the cast of the matrix. -/
 theorem aeval_map_rat_eq_zero_iff (M : Matrix κ κ ℤ) (p : ℤ[X]) :
     aeval (M.map (Int.castRingHom ℚ)) (p.map (Int.castRingHom ℚ)) = 0 ↔ aeval M p = 0 := by
   have h := map_aeval_eq_aeval_map (φ := Int.castRingHom ℚ) (ψ := (Int.castRingHom ℚ).mapMatrix)
@@ -56,18 +63,20 @@ theorem aeval_map_rat_eq_zero_iff (M : Matrix κ κ ℤ) (p : ℤ[X]) :
   exact (Matrix.map_injective (Int.castRingHom ℚ).injective_int).eq_iff
 
 /-- A cyclotomic polynomial annihilates an integer matrix exactly when it annihilates its cast to
-`ℚ`. -/
+$`\mathbb{Q}`. -/
 theorem aeval_map_rat_cyclotomic_eq_zero_iff (M : Matrix κ κ ℤ) (a : ℕ) :
     aeval (M.map (Int.castRingHom ℚ)) (cyclotomic a ℚ) = 0 ↔ aeval M (cyclotomic a ℤ) = 0 := by
   rw [← map_cyclotomic a (Int.castRingHom ℚ), aeval_map_rat_eq_zero_iff]
 
-/-- A characteristic polynomial identity over `ℤ` can be checked after casting to `ℚ`. -/
+/-- A characteristic polynomial identity over $`\mathbb{Z}` can be checked after casting to
+$`\mathbb{Q}`. -/
 theorem charpoly_eq_of_map_rat {M : Matrix κ κ ℤ} {p : ℤ[X]}
     (h : (M.map (Int.castRingHom ℚ)).charpoly = p.map (Int.castRingHom ℚ)) : M.charpoly = p := by
   apply Polynomial.map_injective (Int.castRingHom ℚ) (Int.castRingHom ℚ).injective_int
   rw [← charpoly_map, h]
 
-/-- If `Φₐ` annihilates `M` and has degree the dimension, it is the characteristic polynomial. -/
+/-- If $`\Phi_a` annihilates {lean}`M` and has degree the dimension, it is the characteristic
+polynomial. -/
 theorem charpoly_eq_cyclotomic {M : Matrix κ κ ℤ} {a : ℕ}
     (hdeg : a.totient = Fintype.card κ) (hann : aeval M (cyclotomic a ℤ) = 0) :
     M.charpoly = cyclotomic a ℤ := by
@@ -85,8 +94,9 @@ theorem charpoly_eq_cyclotomic {M : Matrix κ κ ℤ} {a : ℕ}
     (hq ▸ minpoly_dvd_charpoly _) ?_
   rw [charpoly_natDegree_eq_dim, natDegree_cyclotomic, hdeg]
 
-/-- If `Φₐ Φ_b` (`a ≠ b`) annihilates `M`, neither factor annihilates it alone, and the degrees
-add up to the dimension, then `Φₐ Φ_b` is the characteristic polynomial of `M`. -/
+/-- If $`\Phi_a \Phi_b` ($`a \ne b`) annihilates {lean}`M`, neither factor annihilates it alone, and
+the degrees add up to the dimension, then $`\Phi_a \Phi_b` is the characteristic polynomial of
+{lean}`M`. -/
 theorem charpoly_eq_cyclotomic_mul {M : Matrix κ κ ℤ} {a b : ℕ} (hab : a ≠ b)
     (hdeg : a.totient + b.totient = Fintype.card κ)
     (hann : aeval M (cyclotomic a ℤ * cyclotomic b ℤ) = 0)
@@ -113,8 +123,8 @@ theorem charpoly_eq_cyclotomic_mul {M : Matrix κ κ ℤ} {a b : ℕ} (hab : a �
   rw [charpoly_natDegree_eq_dim, natDegree_mul (cyclotomic_ne_zero a ℚ) (cyclotomic_ne_zero b ℚ),
     natDegree_cyclotomic, natDegree_cyclotomic, hdeg]
 
-/-- The complex eigenvalues of an integer matrix with characteristic polynomial `Φ_h` are the
-`exp (2πi e / h)` for `e < h` coprime to `h`. -/
+/-- The complex eigenvalues of an integer matrix with characteristic polynomial $`\Phi_h` are the
+$`\exp(2\pi i e / h)` for $`e < h` coprime to {lean}`h`. -/
 theorem mem_roots_charpoly_of_charpoly_eq_cyclotomic {M : Matrix κ κ ℤ} {h : ℕ}
     (hM : M.charpoly = cyclotomic h ℤ) (ζ : ℂ) :
     ζ ∈ (M.map (Int.castRingHom ℂ)).charpoly.roots ↔
@@ -122,16 +132,17 @@ theorem mem_roots_charpoly_of_charpoly_eq_cyclotomic {M : Matrix κ κ ℤ} {h :
         Complex.exp (2 * Real.pi * Complex.I * (e / h)) = ζ := by
   rw [charpoly_map, hM, map_cyclotomic, mem_roots_cyclotomic_complex_iff]
 
-/-- The complex eigenvalues of an integer matrix with characteristic polynomial `Φ_h` are simple. -/
+/-- The complex eigenvalues of an integer matrix with characteristic polynomial $`\Phi_h` are
+simple. -/
 theorem nodup_roots_charpoly_of_charpoly_eq_cyclotomic {M : Matrix κ κ ℤ} {h : ℕ}
     (hM : M.charpoly = cyclotomic h ℤ) :
     (M.map (Int.castRingHom ℂ)).charpoly.roots.Nodup := by
   rw [charpoly_map, hM, map_cyclotomic]
   exact nodup_roots_cyclotomic_complex h
 
-/-- The complex eigenvalues of an integer matrix with characteristic polynomial `Φₐ Φ_b` are the
-`exp (2πi e / a)` for `e < a` coprime to `a`, and the `exp (2πi e / b)` for `e < b` coprime
-to `b`. -/
+/-- The complex eigenvalues of an integer matrix with characteristic polynomial $`\Phi_a \Phi_b` are
+the $`\exp(2\pi i e / a)` for $`e < a` coprime to {lean}`a`, and the $`\exp(2\pi i e / b)` for
+$`e < b` coprime to {lean}`b`. -/
 theorem mem_roots_charpoly_of_charpoly_eq_cyclotomic_mul {M : Matrix κ κ ℤ} {a b : ℕ}
     (hM : M.charpoly = cyclotomic a ℤ * cyclotomic b ℤ) (ζ : ℂ) :
     ζ ∈ (M.map (Int.castRingHom ℂ)).charpoly.roots ↔
@@ -144,8 +155,8 @@ theorem mem_roots_charpoly_of_charpoly_eq_cyclotomic_mul {M : Matrix κ κ ℤ} 
   rw [hMa, roots_mul (mul_ne_zero (cyclotomic_ne_zero a ℂ) (cyclotomic_ne_zero b ℂ)),
     Multiset.mem_add, mem_roots_cyclotomic_complex_iff, mem_roots_cyclotomic_complex_iff]
 
-/-- The complex eigenvalues of an integer matrix with characteristic polynomial `Φₐ Φ_b`, `a ≠ b`,
-are simple: two distinct cyclotomic factors have disjoint roots. -/
+/-- The complex eigenvalues of an integer matrix with characteristic polynomial $`\Phi_a \Phi_b`,
+$`a \ne b`, are simple: two distinct cyclotomic factors have disjoint roots. -/
 theorem nodup_roots_charpoly_of_charpoly_eq_cyclotomic_mul {M : Matrix κ κ ℤ} {a b : ℕ}
     (hab : a ≠ b) (hM : M.charpoly = cyclotomic a ℤ * cyclotomic b ℤ) :
     (M.map (Int.castRingHom ℂ)).charpoly.roots.Nodup := by

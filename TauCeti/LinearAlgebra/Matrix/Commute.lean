@@ -15,49 +15,56 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.ToLin
 -- Non-public: the entry equations are rearranged by `linear_combination`, in the proofs only.
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The commutant of a `2 × 2` matrix
+# The commutant of a $`2 \times 2` matrix
 
-A `2 × 2` matrix over a field is **regular** as soon as it is not scalar: it is then cyclic
-(nonderogatory), and the matrices commuting with it are exactly the polynomials in it. In size `2`
-those polynomials are the affine combinations `a • 1 + b • M`, so the commutant of a non-scalar
-`M : Matrix (Fin 2) (Fin 2) F` is the two-dimensional algebra `F[M]` — in particular it is
-commutative.
+A $`2 \times 2` matrix over a field is *regular* as soon as it is not scalar: it is then cyclic
+(nonderogatory), and the matrices commuting with it are exactly the polynomials in it. In size $`2`
+those polynomials are the affine combinations $`a \cdot 1 + b \cdot M`, so the commutant of a
+non-scalar {forward_lean}`(M : Matrix (Fin 2) (Fin 2) F)` is the two-dimensional algebra $`F[M]` —
+in particular it is commutative.
 
-Mathlib's `Matrix.mem_range_scalar_iff_commute_transvectionStruct` describes the matrices commuting
-with *everything*; what is proved here is the commutant of a *single* matrix, in size two, read off
-the three independent entry equations of `M * N = N * M` by splitting on which of the two
-off-diagonal entries or the diagonal difference of `M` is nonzero.
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Transvection")}`Matrix.mem_range_scalar_iff_commute_transvectionStruct`
+describes the matrices commuting with _everything_; what is proved here is the commutant of a
+_single_ matrix, in size two, read off the three independent entry equations of
+$`M \cdot N = N \cdot M` by splitting on which of the two off-diagonal entries or the diagonal
+difference of $`M` is nonzero.
 
-Being scalar is recorded over a semiring. Computing the commutant divides by an entry of `M` and
+Being scalar is recorded over a semiring. Computing the commutant divides by an entry of $`M` and
 needs a field, but that the commutant is commutative only cancels one, so it holds over any
 commutative ring without zero divisors.
 
-Over a field, a nonzero `2 × 2` matrix `N` kills at most a line, so a square-zero matrix `M`
-commuting with `N` maps that line into itself, by a scalar whose square is zero: `M` kills the
+Over a field, a nonzero $`2 \times 2` matrix $`N` kills at most a line, so a square-zero matrix $`M`
+commuting with $`N` maps that line into itself, by a scalar whose square is zero: $`M` kills the
 line too.
 
-The commutant computation is what determines the centralizers of elements of `GL (Fin 2) F` in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Centralizer`.
+The commutant computation is what determines the centralizers of elements of
+$`\operatorname{GL}(\operatorname{Fin}(2), F)` in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Centralizer`.
 
 ## Main results
 
-* `TauCeti.mem_range_scalar_fin_two_iff`: a `2 × 2` matrix is scalar exactly when its off-diagonal
-  entries vanish and its two diagonal entries agree.
-* `TauCeti.commute_fin_two_iff_entries`: over a commutative ring, two `2 × 2` matrices commute
-  exactly when their off-diagonal entries and diagonal differences satisfy three cross-multiplied
-  equations.
-* `TauCeti.commute_fin_two_iff`: a matrix commutes with a non-scalar `2 × 2` matrix `M` over a field
-  exactly when it is of the form `a • 1 + b • M`.
-* `TauCeti.eq_scalar_add_smul_of_commute_fin_two`: over any commutative ring, when the lower-left
-  entry of `M` is invertible, the coefficients `a` and `b` are explicit linear functions of the
-  first column of the commuting matrix.
-* `TauCeti.commute_of_commute_fin_two`: over a commutative ring without zero divisors, two matrices
-  commuting with a common non-scalar `2 × 2` matrix commute with each other.
-* `Matrix.mem_span_singleton_of_mulVec_eq_zero_fin_two`: a nonzero `2 × 2` matrix over a field
-  kills at most a line, and `Matrix.mulVec_eq_zero_of_commute_of_sq_eq_zero_fin_two`: a
-  square-zero matrix commuting with it kills that line.
+* {forward}`TauCeti.mem_range_scalar_fin_two_iff`: a $`2 \times 2` matrix is scalar exactly when its
+  off-diagonal entries vanish and its two diagonal entries agree.
+* {forward}`TauCeti.commute_fin_two_iff_entries`: over a commutative ring, two $`2 \times 2`
+  matrices commute exactly when their off-diagonal entries and diagonal differences satisfy three
+  cross-multiplied equations.
+* {forward}`TauCeti.commute_fin_two_iff`: a matrix commutes with a non-scalar $`2 \times 2` matrix
+  $`M` over a field exactly when it is of the form $`a \cdot 1 + b \cdot M`.
+* {forward}`TauCeti.eq_scalar_add_smul_of_commute_fin_two`: over any commutative ring, when the
+  lower-left entry of $`M` is invertible, the coefficients $`a` and $`b` are explicit linear
+  functions of the first column of the commuting matrix.
+* {forward}`TauCeti.commute_of_commute_fin_two`: over a commutative ring without zero divisors, two
+  matrices commuting with a common non-scalar $`2 \times 2` matrix commute with each other.
+* {forward}`Matrix.mem_span_singleton_of_mulVec_eq_zero_fin_two`: a nonzero $`2 \times 2` matrix
+  over a field kills at most a line, and
+  {forward}`Matrix.mulVec_eq_zero_of_commute_of_sq_eq_zero_fin_two`: a square-zero matrix commuting
+  with it kills that line.
 -/
 
 public section
@@ -68,8 +75,8 @@ namespace TauCeti
 
 variable {R : Type*} {M N P : Matrix (Fin 2) (Fin 2) R}
 
-/-- A `2 × 2` matrix is scalar exactly when its off-diagonal entries vanish and its two diagonal
-entries agree. -/
+/-- A $`2 \times 2` matrix is scalar exactly when its off-diagonal entries vanish and its two
+diagonal entries agree. -/
 theorem mem_range_scalar_fin_two_iff [Semiring R] :
     M ∈ Set.range (Matrix.scalar (Fin 2)) ↔ M 0 1 = 0 ∧ M 1 0 = 0 ∧ M 0 0 = M 1 1 := by
   constructor
@@ -84,10 +91,11 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **Entrywise criterion for commuting `2 × 2` matrices**, over any commutative ring. The two
-diagonal entries of `M * N - N * M` are negatives of each other, leaving three conditions: the
-`2 × 2` minors of the triples `(M 0 1, M 1 0, M 0 0 - M 1 1)` and `(N 0 1, N 1 0, N 0 0 - N 1 1)`
-vanish, so that over a field these triples are proportional. -/
+/-- *Entrywise criterion for commuting $`2 \times 2` matrices*, over any commutative ring. The two
+diagonal entries of $`M \cdot N - N \cdot M` are negatives of each other, leaving three conditions:
+the $`2 \times 2` minors of the triples {lean}`(M 0 1, M 1 0, M 0 0 - M 1 1)` and
+{lean}`(N 0 1, N 1 0, N 0 0 - N 1 1)` vanish, so that over a field these triples are proportional.
+-/
 theorem commute_fin_two_iff_entries :
     Commute M N ↔ M 0 1 * N 1 0 = N 0 1 * M 1 0 ∧
       M 0 1 * (N 0 0 - N 1 1) = N 0 1 * (M 0 0 - M 1 1) ∧
@@ -102,8 +110,8 @@ theorem commute_fin_two_iff_entries :
     exact ⟨⟨by linear_combination h1, by linear_combination -h2⟩,
       by linear_combination h3, by linear_combination -h1⟩
 
-/-- A `2 × 2` matrix whose off-diagonal entries and diagonal difference are `b` times those of `M`
-is `a • 1 + b • M` with `a = N 0 0 - b * M 0 0`. -/
+/-- A $`2 \times 2` matrix whose off-diagonal entries and diagonal difference are {lean}`b` times
+those of {lean}`M` is $`a \cdot 1 + b \cdot M` with $`a = N(0, 0) - b \cdot M(0, 0)`. -/
 private theorem eq_scalar_add_smul_fin_two (b : R) (h01 : N 0 1 = b * M 0 1)
     (h10 : N 1 0 = b * M 1 0) (hd : N 0 0 - N 1 1 = b * (M 0 0 - M 1 1)) :
     N = Matrix.scalar (Fin 2) (N 0 0 - b * M 0 0) + b • M := by
@@ -112,11 +120,11 @@ private theorem eq_scalar_add_smul_fin_two (b : R) (h01 : N 0 1 = b * M 0 1)
   linear_combination -hd
 
 /-- Over a commutative ring without zero divisors, two matrices commuting with a common non-scalar
-`2 × 2` matrix commute with each other; over a field this is because both lie in the commutative
-algebra `F[M]` (`TauCeti.commute_fin_two_iff`).
+$`2 \times 2` matrix commute with each other; over a field this is because both lie in the
+commutative algebra $`F[M]` ({forward}`TauCeti.commute_fin_two_iff`).
 
-Some hypothesis on `R` is needed: over `ZMod 4`, both `!![0, 1; 2, 0]` and `!![0, 0; 0, 2]`
-commute with `!![0, 2; 0, 0]` but not with each other. -/
+Some hypothesis on {lean}`R` is needed: over {lean}`ZMod 4`, both {lean}`!![0, 1; 2, 0]` and
+{lean}`!![0, 0; 0, 2]` commute with {lean}`!![0, 2; 0, 0]` but not with each other. -/
 theorem commute_of_commute_fin_two [NoZeroDivisors R]
     (hM : M ∉ Set.range (Matrix.scalar (Fin 2))) (hN : Commute M N) (hP : Commute M P) :
     Commute N P := by
@@ -131,10 +139,10 @@ theorem commute_of_commute_fin_two [NoZeroDivisors R]
     · refine ⟨mul_left_cancel₀ h10 ?_, mul_left_cancel₀ h10 ?_, mul_left_cancel₀ h10 ?_⟩ <;> grind
   · refine ⟨mul_left_cancel₀ h01 ?_, mul_left_cancel₀ h01 ?_, mul_left_cancel₀ h01 ?_⟩ <;> grind
 
-/-- **Coordinates in the commutant of a `2 × 2` matrix with invertible lower-left entry**, over
-any commutative ring. If `u * M 1 0 = 1`, a matrix `N` commuting with `M` is
-`a • 1 + c • M` with `c = u * N 1 0` and `a = N 0 0 - c * M 0 0`: the vector `(1, 0)` is cyclic
-for `M`, and `N` is determined by its first column. -/
+/-- *Coordinates in the commutant of a $`2 \times 2` matrix with invertible lower-left entry*, over
+any commutative ring. If {lean}`u * M 1 0 = 1`, a matrix {lean}`N` commuting with {lean}`M` is
+$`a \cdot 1 + c \cdot M` with $`c = u \cdot N(1, 0)` and $`a = N(0, 0) - c \cdot M(0, 0)`: the
+vector $`(1, 0)` is cyclic for {lean}`M`, and {lean}`N` is determined by its first column. -/
 theorem eq_scalar_add_smul_of_commute_fin_two {u : R} (hu : u * M 1 0 = 1) (h : Commute M N) :
     N = Matrix.scalar (Fin 2) (N 0 0 - u * N 1 0 * M 0 0) + (u * N 1 0) • M := by
   obtain ⟨h1, -, h3⟩ := commute_fin_two_iff_entries.mp h
@@ -147,9 +155,10 @@ section Field
 
 variable {F : Type*} [Field F] {M N : Matrix (Fin 2) (Fin 2) F}
 
-/-- **The commutant of a non-scalar `2 × 2` matrix.** A matrix commutes with a non-scalar
-`M : Matrix (Fin 2) (Fin 2) F` exactly when it lies in the two-dimensional subalgebra spanned by
-`1` and `M`; equivalently, a non-scalar `2 × 2` matrix is cyclic, so its commutant is `F[M]`.
+/-- *The commutant of a non-scalar $`2 \times 2` matrix.* A matrix commutes with a non-scalar
+{lean}`M : Matrix (Fin 2) (Fin 2) F` exactly when it lies in the two-dimensional subalgebra spanned
+by $`1` and {lean}`M`; equivalently, a non-scalar $`2 \times 2` matrix is cyclic, so its commutant
+is $`F[M]`.
 
 The hypothesis is necessary: everything commutes with a scalar matrix. -/
 theorem commute_fin_two_iff (hM : M ∉ Set.range (Matrix.scalar (Fin 2))) :
@@ -178,8 +187,8 @@ namespace Matrix
 
 variable {K : Type*} [Field K]
 
-/-- A nonzero `2 × 2` matrix over a field kills at most a line: if `N ≠ 0` kills a nonzero
-vector `v`, every vector killed by `N` is a multiple of `v`. -/
+/-- A nonzero $`2 \times 2` matrix over a field kills at most a line: if $`N \ne 0` kills a nonzero
+vector {lean}`v`, every vector killed by {lean}`N` is a multiple of {lean}`v`. -/
 theorem mem_span_singleton_of_mulVec_eq_zero_fin_two {N : Matrix (Fin 2) (Fin 2) K} (hN : N ≠ 0)
     {v u : Fin 2 → K} (hv : v ≠ 0) (hNv : N *ᵥ v = 0) (hNu : N *ᵥ u = 0) : u ∈ K ∙ v := by
   have hker : LinearMap.ker (toLin' N) ≠ ⊤ := fun h ↦
@@ -192,8 +201,8 @@ theorem mem_span_singleton_of_mulVec_eq_zero_fin_two {N : Matrix (Fin 2) (Fin 2)
   rw [heq]
   simpa using hNu
 
-/-- Over a field, a square-zero `2 × 2` matrix commuting with a nonzero `2 × 2` matrix `N` kills
-every vector that `N` kills. -/
+/-- Over a field, a square-zero $`2 \times 2` matrix commuting with a nonzero $`2 \times 2` matrix
+{lean}`N` kills every vector that {lean}`N` kills. -/
 theorem mulVec_eq_zero_of_commute_of_sq_eq_zero_fin_two {N M : Matrix (Fin 2) (Fin 2) K}
     (hN : N ≠ 0) (hM : M ^ 2 = 0) (hNM : Commute N M) {v : Fin 2 → K} (hNv : N *ᵥ v = 0) :
     M *ᵥ v = 0 := by

@@ -11,46 +11,55 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block companion linearization of a matrix polynomial
 
-For square matrices `D₀, …, D_ℓ` over a commutative ring, with `ℓ = d + 1`, let
-`P(z) = ∑_{j ≤ ℓ} zʲ Dⱼ` (`TauCeti.matrixPolyEval`). Its block companion pencil
-`L(z)` (`TauCeti.blockCompanionPencil`) has `ℓ` block rows: the first block row is
-`(D₀, …, D_{ℓ-2}, D_{ℓ-1} + z D_ℓ)`, and block row `i ≥ 1` has `-z I` in block column `i - 1`
-and `I` in block column `i`. It is linear in `z`, and with `b(z) = (1, z, …, z^{ℓ-1})` it maps
-`b(z) ⊗ v` to `e₁ ⊗ P(z) v`.
+For square matrices $`D_0, \ldots, D_{\mathcal{l}}` over a commutative ring, with
+$`\mathcal{l} = d + 1`, let $`P(z) = \sum_{j \le \mathcal{l}} z^j D_j`
+({forward}`TauCeti.matrixPolyEval`). Its block companion pencil $`L(z)`
+({forward}`TauCeti.blockCompanionPencil`) has $`\mathcal{l}` block rows: the first block row is
+$`(D_0, \ldots, D_{\mathcal{l}-2}, D_{\mathcal{l}-1} + z D_{\mathcal{l}})`, and block row $`i \ge 1`
+has $`-z I` in block column $`i - 1` and $`I` in block column $`i`. It is linear in $`z`, and with
+$`b(z) = (1, z, \ldots, z^{\mathcal{l}-1})` it maps $`b(z) \otimes v` to $`e_1 \otimes P(z) v`.
 
 ## Main definitions
 
-* `TauCeti.matrixPolyEval`: the value `∑_{j ≤ d + 1} zʲ Dⱼ` of a matrix polynomial.
-* `TauCeti.blockCompanionPencil`: the block companion pencil of `ℓ = d + 1` block rows.
-* `TauCeti.kerBlockCompanionPencilEquiv`: the kernel isomorphism `v ↦ b(λ) ⊗ v`.
+* {forward}`TauCeti.matrixPolyEval`: the value $`\sum_{j \le d + 1} z^j D_j` of a matrix polynomial.
+* {forward}`TauCeti.blockCompanionPencil`: the block companion pencil of $`\mathcal{l} = d + 1`
+  block rows.
+* {forward}`TauCeti.kerBlockCompanionPencilEquiv`: the kernel isomorphism
+  $`v \mapsto b(\lambda) \otimes v`.
 
 ## Main results
 
-* `TauCeti.blockCompanionPencil_mulVec`: `L(z) (b(z) ⊗ v) = e₁ ⊗ P(z) v`.
-* `TauCeti.det_blockCompanionPencil`: `det L(z) = det P(z)` over every commutative ring, with no
-  regularity assumption on the leading coefficient.
-* `TauCeti.blockCompanionPencil_mulVec_eq_zero_iff`: the kernel of `L(λ)` consists of the
-  vectors `b(λ) ⊗ v` with `P(λ) v = 0`.
-* `TauCeti.finrank_ker_blockCompanionPencil`: the kernels of `L(λ)` and `P(λ)` have the same
-  `Module.finrank`.
-* `TauCeti.vecMul_blockCompanionPencil_eq_zero`: a nonzero left null vector of `L(λ)` has a
-  nonzero first block, which is a left null vector of `P(λ)`.
+* {forward}`TauCeti.blockCompanionPencil_mulVec`: $`L(z) (b(z) \otimes v) = e_1 \otimes P(z) v`.
+* {forward}`TauCeti.det_blockCompanionPencil`: $`\det L(z) = \det P(z)` over every commutative ring,
+  with no regularity assumption on the leading coefficient.
+* {forward}`TauCeti.blockCompanionPencil_mulVec_eq_zero_iff`: the kernel of $`L(\lambda)` consists
+  of the vectors $`b(\lambda) \otimes v` with $`P(\lambda) v = 0`.
+* {forward}`TauCeti.finrank_ker_blockCompanionPencil`: the kernels of $`L(\lambda)` and
+  $`P(\lambda)` have the same {name}`Module.finrank`.
+* {forward}`TauCeti.vecMul_blockCompanionPencil_eq_zero`: a nonzero left null vector of
+  $`L(\lambda)` has a nonzero first block, which is a left null vector of $`P(\lambda)`.
 
 ## References
 
-* S. Güttel and F. Tisseur, *The nonlinear eigenvalue problem*, Acta Numerica 26 (2017), 1–94,
+* S. Güttel and F. Tisseur, _The nonlinear eigenvalue problem_, Acta Numerica 26 (2017), 1–94,
   (6.18)–(6.20) and Table 6.6, pp. 76–77, and Theorem 6.7, p. 78.
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997, Definition 4.10, p. 182, and
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997, Definition 4.10, p. 182, and
   p. 183.
 
-The definition of the pencil, the determinant identity and the kernel description are adapted
-from `NASC/EigenvalueMethods/MatrixPolynomials.lean` (`blockCompanionPencil`,
-`det_blockCompanionPencil`, `blockCompanionPencil_mulVec_eq_zero_iff`) in
-[lean-NASC](https://github.com/bjbraams/lean-NASC), there for the index type `Fin n`.
+The definition of the pencil, the determinant identity and the kernel description are adapted from
+[NASC/EigenvalueMethods/MatrixPolynomials.lean](https://github.com/bjbraams/lean-NASC/blob/HEAD/NASC/EigenvalueMethods/MatrixPolynomials.lean)
+({forward (full := TauCeti.blockCompanionPencil)}`blockCompanionPencil`,
+{forward (full := TauCeti.det_blockCompanionPencil)}`det_blockCompanionPencil`,
+{forward (full := TauCeti.blockCompanionPencil_mulVec_eq_zero_iff)}`blockCompanionPencil_mulVec_eq_zero_iff`)
+in [lean-NASC](https://github.com/bjbraams/lean-NASC), there for the index type
+{forward_lean}`Fin n`.
 -/
 
 public section
@@ -63,22 +72,22 @@ namespace TauCeti
 
 variable {n R : Type*}
 
-/-- The value `P(z) = ∑_{j ≤ d + 1} zʲ Dⱼ` at `z` of the matrix polynomial with coefficients
-`D₀, …, D_{d+1}`; the coefficients `D j` with `j > d + 1` are ignored. -/
+/-- The value $`P(z) = \sum_{j \le d + 1} z^j D_j` at {lean}`z` of the matrix polynomial with
+coefficients $`D_0, \ldots, D_{d+1}`; the coefficients $`D_j` with $`j > d + 1` are ignored. -/
 def matrixPolyEval [Semiring R] (d : ℕ) (D : ℕ → Matrix n n R) (z : R) : Matrix n n R :=
   ∑ j ∈ Finset.range (d + 2), z ^ j • D j
 
-/-- The defining formula of `matrixPolyEval`. -/
+/-- The defining formula of {name}`matrixPolyEval`. -/
 theorem matrixPolyEval_def [Semiring R] (d : ℕ) (D : ℕ → Matrix n n R) (z : R) :
     matrixPolyEval d D z = ∑ j ∈ Finset.range (d + 2), z ^ j • D j :=
   (rfl)
 
 variable [DecidableEq n]
 
-/-- The block companion pencil at `z` of the matrix polynomial `∑_{j ≤ d + 1} zʲ Dⱼ`, with
-`d + 1` block rows indexed by `Fin (d + 1)`: the first block row is
-`(D₀, …, D_{d-1}, D_d + z D_{d+1})`, and block row `i ≥ 1` has `-z I` in block column `i - 1`
-and `I` in block column `i`. -/
+/-- The block companion pencil at {lean}`z` of the matrix polynomial $`\sum_{j \le d + 1} z^j D_j`,
+with $`d + 1` block rows indexed by {lean}`Fin (d + 1)`: the first block row is
+$`(D_0, \ldots, D_{d-1}, D_d + z D_{d+1})`, and block row $`i \ge 1` has $`-z I` in block column
+$`i - 1` and $`I` in block column $`i`. -/
 def blockCompanionPencil [Ring R] (d : ℕ) (D : ℕ → Matrix n n R) (z : R) :
     Matrix (Fin (d + 1) × n) (Fin (d + 1) × n) R :=
   Matrix.of fun p p' =>
@@ -101,7 +110,7 @@ theorem blockCompanionPencil_apply [Ring R] (d : ℕ) (D : ℕ → Matrix n n R)
 variable [Fintype n]
 
 /-- The lower block rows of the block companion pencil are the shift equations
-`x_{i+1} - z xᵢ`. -/
+$`x_{i+1} - z x_i`. -/
 theorem blockCompanionPencil_mulVec_succ [Ring R] {d : ℕ} (D : ℕ → Matrix n n R) (z : R)
     (x : Fin (d + 1) × n → R) (i : Fin d) (a : n) :
     (blockCompanionPencil d D z *ᵥ x) (i.succ, a) = x (i.succ, a) - z * x (i.castSucc, a) := by
@@ -135,7 +144,7 @@ theorem blockCompanionPencil_mulVec_succ [Ring R] {d : ℕ} (D : ℕ → Matrix 
       simp only [hentry, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- The first block row of the block companion pencil evaluates the matrix polynomial on
-`b(z) ⊗ v`. -/
+$`b(z) \otimes v`. -/
 theorem blockCompanionPencil_mulVec_zero [CommRing R] {d : ℕ} (D : ℕ → Matrix n n R) (z : R)
     (v : n → R) (a : n) :
     (blockCompanionPencil d D z *ᵥ fun p ↦ z ^ (p.1 : ℕ) * v p.2) (0, a) =
@@ -166,8 +175,8 @@ theorem blockCompanionPencil_mulVec_zero [CommRing R] {d : ℕ} (D : ℕ → Mat
         matrixPolyEval, sum_mulVec]
       simp only [Finset.sum_apply, smul_mulVec, Pi.smul_apply, smul_eq_mul]
 
-/-- **The pencil on `b(z) ⊗ v`.** The block companion pencil maps `b(z) ⊗ v`, with
-`b(z) = (1, z, …, z^d)`, to `e₁ ⊗ P(z) v`. -/
+/-- *The pencil on $`b(z) \otimes v`.* The block companion pencil maps $`b(z) \otimes v`, with
+$`b(z) = (1, z, \ldots, z^d)`, to $`e_1 \otimes P(z) v`. -/
 theorem blockCompanionPencil_mulVec [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R) (z : R)
     (v : n → R) :
     blockCompanionPencil d D z *ᵥ (fun p => z ^ (p.1 : ℕ) * v p.2) =
@@ -180,7 +189,7 @@ theorem blockCompanionPencil_mulVec [CommRing R] (d : ℕ) (D : ℕ → Matrix n
     simp [mul_assoc]
 
 /-- The lower right principal block of the block companion pencil, on the block rows and
-columns `1, …, d`, has determinant `1`: it is block lower triangular with identity diagonal
+columns $`1, \ldots, d`, has determinant $`1`: it is block lower triangular with identity diagonal
 blocks. -/
 theorem det_blockCompanionPencil_submatrix_succ [CommRing R] {d : ℕ} (D : ℕ → Matrix n n R)
     (z : R) :
@@ -210,7 +219,7 @@ theorem det_blockCompanionPencil_submatrix_succ [CommRing R] {d : ℕ} (D : ℕ 
     simp [B, blockCompanionPencil_apply, h, hne, hik]
 
 /-- The lower right principal block of the block companion pencil, on the block rows and
-columns `1, …, d`, is a unit over every commutative ring. -/
+columns $`1, \ldots, d`, is a unit over every commutative ring. -/
 theorem isUnit_blockCompanionPencil_submatrix_succ [CommRing R] {d : ℕ}
     (D : ℕ → Matrix n n R) (z : R) :
     IsUnit ((blockCompanionPencil d D z).submatrix (fun i : Fin d × n ↦ (i.1.succ, i.2))
@@ -218,8 +227,8 @@ theorem isUnit_blockCompanionPencil_submatrix_succ [CommRing R] {d : ℕ}
   rw [isUnit_iff_isUnit_det, det_blockCompanionPencil_submatrix_succ]
   exact isUnit_one
 
-/-- **Determinant of the block companion pencil.** Over every commutative ring,
-`det L(z) = det P(z)`, with no condition on the leading coefficient `D_{d+1}`. -/
+/-- *Determinant of the block companion pencil.* Over every commutative ring,
+$`\det L(z) = \det P(z)`, with no condition on the leading coefficient $`D_{d+1}`. -/
 theorem det_blockCompanionPencil [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R) (z : R) :
     (blockCompanionPencil d D z).det = (matrixPolyEval d D z).det := by
   let e : n ⊕ (Fin d × n) ≃ Fin (d + 1) × n :=
@@ -268,8 +277,9 @@ theorem det_blockCompanionPencil [CommRing R] (d : ℕ) (D : ℕ → Matrix n n 
     ← Matrix.fromBlocks_toBlocks (S * T), h₁₁, h₂₁, h₂₂, Matrix.det_fromBlocks_zero₂₁,
     hS, mul_one]
 
-/-- **Kernel of the block companion pencil.** The vectors `x` with `L(λ) x = 0` are exactly the
-vectors `b(λ) ⊗ v` with `P(λ) v = 0`, over every commutative ring. -/
+/-- *Kernel of the block companion pencil.* The vectors {lean}`x` with $`L(\lambda) x = 0` are
+exactly the vectors $`b(\lambda) \otimes v` with $`P(\lambda) v = 0`, over every commutative ring.
+-/
 theorem blockCompanionPencil_mulVec_eq_zero_iff [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R)
     (lam : R) (x : Fin (d + 1) × n → R) :
     blockCompanionPencil d D lam *ᵥ x = 0 ↔
@@ -293,9 +303,10 @@ theorem blockCompanionPencil_mulVec_eq_zero_iff [CommRing R] (d : ℕ) (D : ℕ 
     ext p
     simp
 
-/-- **The kernels of `P(λ)` and `L(λ)` are isomorphic.** The map `v ↦ b(λ) ⊗ v`, with
-`b(λ) = (1, λ, …, λ^d)`, is a linear isomorphism from the kernel of `P(λ)` onto the kernel of
-`L(λ)`, over every commutative ring. -/
+/-- *The kernels of $`P(\lambda)` and $`L(\lambda)` are isomorphic.* The map
+$`v \mapsto b(\lambda) \otimes v`, with $`b(\lambda) = (1, \lambda, \ldots, \lambda^d)`, is a linear
+isomorphism from the kernel of $`P(\lambda)` onto the kernel of $`L(\lambda)`, over every
+commutative ring. -/
 def kerBlockCompanionPencilEquiv [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R) (lam : R) :
     LinearMap.ker (matrixPolyEval d D lam).mulVecLin ≃ₗ[R]
       LinearMap.ker (blockCompanionPencil d D lam).mulVecLin :=
@@ -318,7 +329,8 @@ def kerBlockCompanionPencilEquiv [CommRing R] (d : ℕ) (D : ℕ → Matrix n n 
           (LinearMap.mem_ker.mp x.property)
       exact ⟨⟨v, LinearMap.mem_ker.mpr hv⟩, Subtype.ext hx.symm⟩
 
-/-- The isomorphism `kerBlockCompanionPencilEquiv` sends `v` to `b(λ) ⊗ v`. -/
+/-- The isomorphism {name}`kerBlockCompanionPencilEquiv` sends {lean}`v` to $`b(\lambda) \otimes v`.
+-/
 @[simp]
 theorem coe_kerBlockCompanionPencilEquiv_apply [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R)
     (lam : R) (v : LinearMap.ker (matrixPolyEval d D lam).mulVecLin) :
@@ -326,16 +338,16 @@ theorem coe_kerBlockCompanionPencilEquiv_apply [CommRing R] (d : ℕ) (D : ℕ �
       fun p => lam ^ (p.1 : ℕ) * (v : n → R) p.2 :=
   (rfl)
 
-/-- **Equal geometric multiplicities.** The kernels of `L(λ)` and `P(λ)` have the same
-`Module.finrank`, by `kerBlockCompanionPencilEquiv`. -/
+/-- *Equal geometric multiplicities.* The kernels of $`L(\lambda)` and $`P(\lambda)` have the same
+{name}`Module.finrank`, by {name}`kerBlockCompanionPencilEquiv`. -/
 theorem finrank_ker_blockCompanionPencil [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R)
     (lam : R) :
     Module.finrank R (LinearMap.ker (blockCompanionPencil d D lam).mulVecLin) =
       Module.finrank R (LinearMap.ker (matrixPolyEval d D lam).mulVecLin) :=
   (kerBlockCompanionPencilEquiv d D lam).finrank_eq.symm
 
-/-- **Left null vectors.** A nonzero left null vector `y` of `L(λ)` has a nonzero first block
-`y₀`, and `y₀` is a left null vector of `P(λ)`, over every commutative ring. -/
+/-- *Left null vectors.* A nonzero left null vector {lean}`y` of $`L(\lambda)` has a nonzero first
+block $`y_0`, and $`y_0` is a left null vector of $`P(\lambda)`, over every commutative ring. -/
 theorem vecMul_blockCompanionPencil_eq_zero [CommRing R] (d : ℕ) (D : ℕ → Matrix n n R)
     (lam : R) {y : Fin (d + 1) × n → R} (hy : y ≠ 0)
     (h : y ᵥ* blockCompanionPencil d D lam = 0) :

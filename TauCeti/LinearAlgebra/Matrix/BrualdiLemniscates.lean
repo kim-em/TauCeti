@@ -11,37 +11,45 @@ import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset
 import TauCeti.GroupTheory.Perm.Cycle.MapsTo
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.MulVec.EigenvectorRowNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brualdi's lemniscates
 
-A circuit of the directed graph of a square matrix `A` (arcs `i → j` for `i ≠ j` with
-`A i j ≠ 0`) is encoded as a cyclic permutation `c` with `A i (c i) ≠ 0` for every `i` in the
-support of `c`. The matrix `A` is *weakly irreducible* when every index lies on such a circuit.
+A circuit of the directed graph of a square matrix $`A` (arcs $`i \to j` for $`i \ne j` with
+$`A i j \ne 0`) is encoded as a cyclic permutation $`c` with $`A(i, c(i)) \ne 0` for every $`i` in
+the support of $`c`. The matrix $`A` is _weakly irreducible_ when every index lies on such a
+circuit.
 
-The *Brualdi set* `A.brualdiSet` is the union, over the circuits `c` of `A`, of the lemniscate
-regions `{z | ∏ i ∈ c.supportFinset, ‖z - A i i‖ ≤ ∏ i ∈ c.supportFinset, r i}`, where
-`r i = ∑ k ∈ Finset.univ.erase i, ‖A i k‖` is the deleted row sum of row `i`.
+The _Brualdi set_ {forward}`Matrix.brualdiSet` of $`A` is the union, over the circuits $`c` of $`A`,
+of the lemniscate regions
+$`\{z \mid \prod_{i \in \operatorname{supp}(c)} \|z - A(i, i)\| \le \prod_{i \in \operatorname{supp}(c)} r(i)\}`,
+where $`r(i) = \sum_{k \ne i} \|A(i, k)\|` is the deleted row sum of row $`i`.
 
 ## Main definitions
 
-* `Matrix.IsWeaklyIrreducible`: every index lies on a circuit of the directed graph of `A`.
-* `Matrix.brualdiSet`: the union of Brualdi's lemniscate regions over the circuits of `A`.
+* {forward}`Matrix.IsWeaklyIrreducible`: every index lies on a circuit of the directed graph of
+  $`A`.
+* {forward}`Matrix.brualdiSet`: the union of Brualdi's lemniscate regions over the circuits of $`A`.
 
 ## Main statements
 
-* `Matrix.mem_brualdiSet_of_le_sum`: a point satisfying the weighted Geršgorin row inequalities of
-  a weakly irreducible matrix for a nonzero nonnegative weight vector lies in its Brualdi set.
-* `Matrix.spectrum_subset_brualdiSet`: **Brualdi's theorem**: every eigenvalue of a weakly
+* {forward}`Matrix.mem_brualdiSet_of_le_sum`: a point satisfying the weighted Geršgorin row
+  inequalities of a weakly irreducible matrix for a nonzero nonnegative weight vector lies in its
+  Brualdi set.
+* {forward}`Matrix.spectrum_subset_brualdiSet`: *Brualdi's theorem*: every eigenvalue of a weakly
   irreducible square matrix over a normed field lies in its Brualdi set.
-* `Matrix.brualdiSet_subset_brauerSet`: for every square matrix `A`, the Brualdi set lies in the
-  union of Brauer's ovals of Cassini `A.brauerSet`.
+* {forward}`Matrix.brualdiSet_subset_brauerSet`: for every square matrix $`A`, the Brualdi set lies
+  in the union of Brauer's ovals of Cassini
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.BrauerOvals")}`Matrix.brauerSet` of $`A`.
 
 ## References
 
-* R. S. Varga, *Geršgorin-type eigenvalue inclusion theorems and their sharpness*,
+* R. S. Varga, _Geršgorin-type eigenvalue inclusion theorems and their sharpness_,
   Electron. Trans. Numer. Anal. 12 (2001), 113–133, Theorem C, (2.7), and Theorem 1, (3.1).
-* R. A. Brualdi, *Matrices, eigenvalues, and directed graphs*, Linear Multilinear Algebra 11
+* R. A. Brualdi, _Matrices, eigenvalues, and directed graphs_, Linear Multilinear Algebra 11
   (1982), 143–165.
 -/
 
@@ -57,13 +65,13 @@ section Zero
 
 variable [Zero K]
 
-/-- A square matrix `A` is *weakly irreducible* when every index lies on a circuit of its
-directed graph: every `i` lies in the support of a cyclic permutation `c` with `A j (c j) ≠ 0`
-for every `j` in the support of `c`. -/
+/-- A square matrix {lean}`A` is _weakly irreducible_ when every index lies on a circuit of its
+directed graph: every $`i` lies in the support of a cyclic permutation $`c` with $`A(j, c(j)) \ne 0`
+for every $`j` in the support of $`c`. -/
 def IsWeaklyIrreducible (A : Matrix n n K) : Prop :=
   ∀ i, ∃ c : Perm n, c.IsCycle ∧ i ∈ c.supportFinset ∧ ∀ j ∈ c.supportFinset, A j (c j) ≠ 0
 
-/-- Unfolding lemma for `Matrix.IsWeaklyIrreducible`. -/
+/-- Unfolding lemma for {name}`Matrix.IsWeaklyIrreducible`. -/
 theorem isWeaklyIrreducible_iff {A : Matrix n n K} :
     A.IsWeaklyIrreducible ↔
       ∀ i, ∃ c : Perm n, c.IsCycle ∧ i ∈ c.supportFinset ∧ ∀ j ∈ c.supportFinset, A j (c j) ≠ 0 :=
@@ -81,23 +89,24 @@ section SeminormedAddCommGroup
 
 variable [SeminormedAddCommGroup K]
 
-/-- The Brualdi set of a square matrix `A`: the points `z` with
-`∏ i ∈ c.supportFinset, ‖z - A i i‖ ≤ ∏ i ∈ c.supportFinset, r i` for some cyclic permutation
-`c` with `A i (c i) ≠ 0` on its support (a circuit of the directed graph of `A`), where
-`r i = ∑ k ∈ univ.erase i, ‖A i k‖` is the deleted row sum of row `i`. -/
+/-- The Brualdi set of a square matrix {lean}`A`: the points $`z` with
+$`\prod_{i \in \operatorname{supp}(c)} \|z - A(i, i)\| \le \prod_{i \in \operatorname{supp}(c)} r(i)`
+for some cyclic permutation $`c` with $`A(i, c(i)) \ne 0` on its support (a circuit of the directed
+graph of {lean}`A`), where $`r(i) = \sum_{k \ne i} \|A(i, k)\|` is the deleted row sum of row $`i`.
+-/
 def brualdiSet (A : Matrix n n K) : Set K :=
   {z | ∃ c : Perm n, c.IsCycle ∧ (∀ i ∈ c.supportFinset, A i (c i) ≠ 0) ∧
     ∏ i ∈ c.supportFinset, ‖z - A i i‖ ≤ ∏ i ∈ c.supportFinset, ∑ k ∈ univ.erase i, ‖A i k‖}
 
-/-- A scalar belongs to `A.brualdiSet` iff it lies in the lemniscate region of some circuit
-of `A`. -/
+/-- A scalar belongs to {lean}`A.brualdiSet` iff it lies in the lemniscate region of some circuit
+of {lean}`A`. -/
 theorem mem_brualdiSet {A : Matrix n n K} {z : K} :
     z ∈ A.brualdiSet ↔ ∃ c : Perm n, c.IsCycle ∧ (∀ i ∈ c.supportFinset, A i (c i) ≠ 0) ∧
       ∏ i ∈ c.supportFinset, ‖z - A i i‖ ≤ ∏ i ∈ c.supportFinset, ∑ k ∈ univ.erase i, ‖A i k‖ :=
   Iff.rfl
 
-/-- **Brualdi's lemniscates lie in Brauer's ovals**: for every square matrix `A`, the Brualdi
-set of `A` lies in the union of its ovals of Cassini. -/
+/-- *Brualdi's lemniscates lie in Brauer's ovals*: for every square matrix {lean}`A`, the Brualdi
+set of {lean}`A` lies in the union of its ovals of Cassini. -/
 theorem brualdiSet_subset_brauerSet (A : Matrix n n K) : A.brualdiSet ⊆ A.brauerSet := by
   intro z hz
   obtain ⟨c, hc, -, hz⟩ := mem_brualdiSet.mp hz
@@ -107,9 +116,9 @@ theorem brualdiSet_subset_brauerSet (A : Matrix n n K) : A.brualdiSet ⊆ A.brau
     (fun _ _ ↦ sum_nonneg fun _ _ ↦ norm_nonneg _) hz
   exact mem_brauerSet.mpr ⟨i, c i, (Perm.mem_supportFinset_iff.mp hi).symm, hle⟩
 
-/-- If a nonzero nonnegative weight vector `v : n → ℝ` satisfies the weighted Geršgorin row
-inequality `‖z - A i i‖ * v i ≤ ∑ k ∈ univ.erase i, ‖A i k‖ * v k` at every row `i` of a weakly
-irreducible matrix `A`, then `z` lies in `A.brualdiSet`. -/
+/-- If a nonzero nonnegative weight vector $`v : n \to \mathbb{R}` satisfies the weighted Geršgorin
+row inequality {lean}`∀ i, ‖z - A i i‖ * v i ≤ ∑ k ∈ univ.erase i, ‖A i k‖ * v k` at every row $`i`
+of a weakly irreducible matrix {lean}`A`, then {lean}`z` lies in {lean}`A.brualdiSet`. -/
 theorem mem_brualdiSet_of_le_sum {A : Matrix n n K} (hA : A.IsWeaklyIrreducible) {z : K}
     {v : n → ℝ} (hv : 0 ≤ v) (hv₀ : v ≠ 0)
     (h : ∀ i, ‖z - A i i‖ * v i ≤ ∑ k ∈ univ.erase i, ‖A i k‖ * v k) :
@@ -160,9 +169,9 @@ section NormedField
 
 variable [NormedField K]
 
-/-- **Brualdi's theorem**: every eigenvalue of a weakly irreducible square matrix `A` over a
-normed field lies in the Brualdi set of `A`. The theorem is due to Brualdi (1982), as stated in
-Varga 2001, Theorem C. -/
+/-- *Brualdi's theorem*: every eigenvalue of a weakly irreducible square matrix {lean}`A` over a
+normed field lies in the Brualdi set of {lean}`A`. The theorem is due to Brualdi (1982), as stated
+in Varga 2001, Theorem C. -/
 theorem spectrum_subset_brualdiSet {A : Matrix n n K} (hA : A.IsWeaklyIrreducible) :
     spectrum K A ⊆ A.brualdiSet := by
   intro μ hμ

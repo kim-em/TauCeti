@@ -11,13 +11,15 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.Ring.Units
 
+set_option doc.verso true
+
 /-!
 # The RTT matrix of a Toda site
 
-The local Toda Lax matrix uses an invertible coordinate `c` and its Euler operator `p`.
-It has quantum determinant one, and satisfies the exchange relation when `[p, c] = c`.
+The local Toda Lax matrix uses an invertible coordinate $`c` and its Euler operator $`p`.
+It has quantum determinant one, and satisfies the exchange relation when $`[p, c] = c`.
 
-See E. K. Sklyanin, *The quantum Toda chain*, for the local Lax-matrix description.
+See E. K. Sklyanin, _The quantum Toda chain_, for the local Lax-matrix description.
 The signs and order of the entries used here are those of the transfer matrix in L. Alpöge's
 formalization of the Riemann hypothesis for Dirichlet L-functions.
 -/
@@ -32,8 +34,8 @@ section Entries
 
 variable [CommSemiring K] [Algebra K A]
 
-/-- The local Toda Lax matrix with Euler operator `p`, invertible coordinate `c` and
-spectral parameter `u`. -/
+/-- The local Toda Lax matrix with Euler operator {lean}`p`, invertible coordinate {lean}`c` and
+spectral parameter {lean}`u`. -/
 def todaSite (p : A) (c : Aˣ) (u : K) : Matrix (Fin 2) (Fin 2) A :=
   !![algebraMap K A u + p, -(c : A); (↑c⁻¹ : A), 0]
 

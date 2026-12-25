@@ -13,38 +13,43 @@ import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.Matrix.Basis
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with separable characteristic polynomial
 
 A square matrix over a field with distinct prescribed eigenvalues, one for each index, is
 diagonalizable with exactly those diagonal entries: its eigenvectors for these eigenvalues form a
-basis (`Matrix.exists_mul_eq_mul_diagonal_of_isRoot_charpoly`). Over an integral domain the same
-holds over the fraction field (`Matrix.exists_map_mul_eq_mul_diagonal_of_isRoot_charpoly`), so the
-determinant is the product of the eigenvalues (`Matrix.det_eq_prod_of_isRoot_charpoly`). In
-particular a matrix whose characteristic polynomial splits with distinct roots is diagonalizable
-(`Matrix.exists_mul_eq_mul_diagonal_of_separable`). When the matrix is invertible, the diagonal
-entries of any such diagonalization are units (`Matrix.isUnit_of_mul_eq_mul_diagonal`). Conversely,
-the diagonal entries of any diagonalization of a matrix with separable characteristic polynomial
-are distinct (`Matrix.injective_of_separable_of_mul_eq_mul_diagonal`).
+basis ({forward}`Matrix.exists_mul_eq_mul_diagonal_of_isRoot_charpoly`). Over an integral domain the
+same holds over the fraction field
+({forward}`Matrix.exists_map_mul_eq_mul_diagonal_of_isRoot_charpoly`), so the determinant is the
+product of the eigenvalues ({forward}`Matrix.det_eq_prod_of_isRoot_charpoly`). In particular a
+matrix whose characteristic polynomial splits with distinct roots is diagonalizable
+({forward}`Matrix.exists_mul_eq_mul_diagonal_of_separable`). When the matrix is invertible, the
+diagonal entries of any such diagonalization are units
+({forward}`Matrix.isUnit_of_mul_eq_mul_diagonal`). Conversely, the diagonal entries of any
+diagonalization of a matrix with separable characteristic polynomial are distinct
+({forward}`Matrix.injective_of_separable_of_mul_eq_mul_diagonal`).
 
 ## Main results
 
-* `Matrix.exists_mul_eq_mul_diagonal_of_isRoot_charpoly`: a matrix with distinct prescribed
+* {forward}`Matrix.exists_mul_eq_mul_diagonal_of_isRoot_charpoly`: a matrix with distinct prescribed
   eigenvalues is conjugate to the diagonal matrix of these eigenvalues.
-* `Matrix.exists_map_mul_eq_mul_diagonal_of_isRoot_charpoly`: over a domain, a matrix with
+* {forward}`Matrix.exists_map_mul_eq_mul_diagonal_of_isRoot_charpoly`: over a domain, a matrix with
   distinct prescribed eigenvalues is conjugate over the fraction field to the diagonal matrix of
   these eigenvalues.
-* `Matrix.det_eq_prod_of_isRoot_charpoly`: over a domain, the determinant of a matrix with
+* {forward}`Matrix.det_eq_prod_of_isRoot_charpoly`: over a domain, the determinant of a matrix with
   distinct prescribed eigenvalues is their product.
-* `Matrix.exists_mul_eq_mul_diagonal_of_separable`: a matrix with split separable characteristic
-  polynomial is conjugate to a diagonal matrix.
-* `Matrix.isUnit_of_mul_eq_mul_diagonal`: an invertible matrix conjugate to a diagonal matrix has
-  unit diagonal entries.
-* `Matrix.injective_of_separable_of_mul_eq_mul_diagonal`: a diagonalization of a matrix with
-  separable characteristic polynomial has distinct diagonal entries.
-* `Matrix.ne_scalar_of_separable_charpoly`: over a nontrivial commutative ring, a matrix of size
-  at least two with separable characteristic polynomial is not scalar.
+* {forward}`Matrix.exists_mul_eq_mul_diagonal_of_separable`: a matrix with split separable
+  characteristic polynomial is conjugate to a diagonal matrix.
+* {forward}`Matrix.isUnit_of_mul_eq_mul_diagonal`: an invertible matrix conjugate to a diagonal
+  matrix has unit diagonal entries.
+* {forward}`Matrix.injective_of_separable_of_mul_eq_mul_diagonal`: a diagonalization of a matrix
+  with separable characteristic polynomial has distinct diagonal entries.
+* {forward}`Matrix.ne_scalar_of_separable_charpoly`: over a nontrivial commutative ring, a matrix of
+  size at least two with separable characteristic polynomial is not scalar.
 -/
 
 public section
@@ -55,10 +60,10 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **A matrix with distinct prescribed eigenvalues is diagonalizable with exactly those diagonal
-entries.** If `x` is injective and every `x i` is a root of the characteristic polynomial of `M`,
-eigenvectors for the `x i` form a basis, and the matrix `P` of this basis satisfies
-`M * P = P * diagonal x`. -/
+/-- *A matrix with distinct prescribed eigenvalues is diagonalizable with exactly those diagonal
+entries.* If {lean}`x` is injective and every $`x(i)` is a root of the characteristic polynomial of
+{lean}`M`, eigenvectors for the $`x(i)` form a basis, and the matrix $`P` of this basis satisfies
+$`M \cdot P = P \cdot \operatorname{diagonal}(x)`. -/
 theorem exists_mul_eq_mul_diagonal_of_isRoot_charpoly {F : Type*} [Field F] (M : Matrix ι ι F)
     {x : ι → F} (hx : Function.Injective x) (hM : ∀ i, M.charpoly.IsRoot (x i)) :
     ∃ P : GL ι F, M * P = P * diagonal x := by
@@ -80,10 +85,10 @@ theorem exists_mul_eq_mul_diagonal_of_isRoot_charpoly {F : Type*} [Field F] (M :
   rw [val_unitOfInvertible, ← hd, basis_toMatrix_mul_linearMap_toMatrix,
     mul_basis_toMatrix (Pi.basisFun F ι) b (Pi.basisFun F ι), Matrix.toLin_eq_toLin']
 
-/-- **A matrix over a domain with distinct prescribed eigenvalues is diagonalizable over the
-fraction field.** If `x` is injective and every `x i` is a root of the characteristic polynomial
-of `M`, the image of `M` over `FractionRing R` is conjugate to the diagonal matrix of the images of
-the `x i`. -/
+/-- *A matrix over a domain with distinct prescribed eigenvalues is diagonalizable over the fraction
+field.* If {lean}`x` is injective and every $`x(i)` is a root of the characteristic polynomial of
+{lean}`M`, the image of {lean}`M` over {lean}`FractionRing R` is conjugate to the diagonal matrix of
+the images of the $`x(i)`. -/
 theorem exists_map_mul_eq_mul_diagonal_of_isRoot_charpoly {R : Type*} [CommRing R] [IsDomain R]
     (M : Matrix ι ι R) {x : ι → R} (hx : Function.Injective x)
     (hM : ∀ i, M.charpoly.IsRoot (x i)) :
@@ -94,9 +99,9 @@ theorem exists_map_mul_eq_mul_diagonal_of_isRoot_charpoly {R : Type*} [CommRing 
       rw [charpoly_map]
       exact (hM i).map _
 
-/-- **The determinant of a matrix over a domain with distinct prescribed eigenvalues.** If `x` is
-injective and every `x i` is a root of the characteristic polynomial of `M`, then
-`M.det = ∏ i, x i`. -/
+/-- *The determinant of a matrix over a domain with distinct prescribed eigenvalues.* If {lean}`x`
+is injective and every $`x(i)` is a root of the characteristic polynomial of {lean}`M`, then
+{lean}`M.det = ∏ i, x i`. -/
 theorem det_eq_prod_of_isRoot_charpoly {R : Type*} [CommRing R] [IsDomain R] {M : Matrix ι ι R}
     {x : ι → R} (hx : Function.Injective x) (hM : ∀ i, M.charpoly.IsRoot (x i)) :
     M.det = ∏ i, x i := by
@@ -105,8 +110,9 @@ theorem det_eq_prod_of_isRoot_charpoly {R : Type*} [CommRing R] [IsDomain R] {M 
   rw [RingHom.map_det, map_prod]
   exact det_eq_prod_of_mul_eq_mul_diagonal hP
 
-/-- **A matrix with split separable characteristic polynomial is diagonalizable**: there are an
-invertible `P` and a diagonal matrix `diagonal d` with `M * P = P * diagonal d`. -/
+/-- *A matrix with split separable characteristic polynomial is diagonalizable*: there are an
+invertible $`P` and a diagonal matrix $`\operatorname{diagonal}(d)` with
+$`M \cdot P = P \cdot \operatorname{diagonal}(d)`. -/
 theorem exists_mul_eq_mul_diagonal_of_separable {F : Type*} [Field F] (M : Matrix ι ι F)
     (hs : M.charpoly.Splits) (hM : M.charpoly.Separable) :
     ∃ (P : GL ι F) (d : ι → F), M * P = P * diagonal d := by
@@ -122,8 +128,8 @@ theorem exists_mul_eq_mul_diagonal_of_separable {F : Type*} [Field F] (M : Matri
       rwa [Multiset.mem_toFinset, mem_roots hM.ne_zero] at this
   exact ⟨P, _, hP⟩
 
-/-- If an invertible matrix `M` satisfies `M * P = P * diagonal d` for an invertible `P`, then every
-diagonal entry `d i` is a unit. -/
+/-- If an invertible matrix {lean}`M` satisfies {lean}`M * P = P * diagonal d` for an invertible
+{lean}`P`, then every diagonal entry {lean}`d i` is a unit. -/
 theorem isUnit_of_mul_eq_mul_diagonal {R : Type*} [CommRing R] {M : Matrix ι ι R} (hM : IsUnit M)
     {P : GL ι R} {d : ι → R} (h : M * P = P * diagonal d) (i : ι) : IsUnit (d i) := by
   have hdet := congrArg det h

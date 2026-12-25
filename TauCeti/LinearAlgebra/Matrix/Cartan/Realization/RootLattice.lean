@@ -9,62 +9,76 @@ public import Mathlib.Algebra.Order.Group.Cone
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.LinearAlgebra.LinearIndependent.NatSpan
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root lattice, the positive root cone and dominance
 
-Let `R` be a realization of a matrix, with simple coroots `hᵢ ∈ H` and simple roots
-`αᵢ ∈ H*`. This file defines the root lattice `Q = ⊕ᵢ ℤ αᵢ` and the positive root cone
-`Q₊ = ⊕ᵢ ℕ αᵢ` inside the full dual `H*`, the height `ht(∑ᵢ nᵢ αᵢ) = ∑ᵢ nᵢ` on `Q₊`, the order
-`μ ≤ λ ↔ λ - μ ∈ Q₊` on weights and the dominance predicate `λ(hᵢ) ≥ 0`. Over a field of
-characteristic zero the simple roots are independent over `ℕ`, so `Q₊` is pointed, the order is
-antisymmetric, and for a finite index set the weights `μ ≤ λ` with `ht(λ - μ) ≤ n` form a finite
-set. The independence used is that of the simple roots in the full dual space, so none of this
-needs the matrix to be nonsingular: in affine type `A₁⁽¹⁾` the null root `δ = α₀ + α₁` vanishes
-on both coroots and is nevertheless a nonzero element of `Q₊`.
+Let $`R` be a realization of a matrix, with simple coroots $`h_i \in H` and simple roots
+$`\alpha_i \in H^*`. This file defines the root lattice $`Q = \bigoplus_i \mathbb{Z} \alpha_i` and
+the positive root cone $`Q_+ = \bigoplus_i \mathbb{N} \alpha_i` inside the full dual $`H^*`, the
+height $`\operatorname{ht}(\sum_i n_i \alpha_i) = \sum_i n_i` on $`Q_+`, the order
+$`\mu \le \lambda \iff \lambda - \mu \in Q_+` on weights and the dominance predicate
+$`\lambda(h_i) \ge 0`. Over a field of characteristic zero the simple roots are independent over
+$`\mathbb{N}`, so $`Q_+` is pointed, the order is antisymmetric, and for a finite index set the
+weights $`\mu \le \lambda` with $`\operatorname{ht}(\lambda - \mu) \le n` form a finite set. The
+independence used is that of the simple roots in the full dual space, so none of this needs the
+matrix to be nonsingular: in affine type $`A_1^{(1)}` the null root $`\delta = \alpha_0 + \alpha_1`
+vanishes on both coroots and is nevertheless a nonzero element of $`Q_+`.
 
 These are the cone facts on which the weight theory of a Kac–Moody algebra rests: the weights of a
-Verma module lie in `λ - Q₊`, category `O` is cut out by finitely many such cones, and the
-finite-height intervals make characters supported on them multiplicable. For a rational
-realization of an integral matrix the root lattice lies in every weight lattice
-`TauCeti.CartanRealization.CoweightLattice.weightLattice`, and a weight is dominant exactly when its
-integral coroot coordinates are nonnegative, so dominance is decidable on the weight lattice. The
-simple roots also span a positive root cone inside the weight lattice; it is pointed, finitely
-generated for a finite index set, and consists of the elements of `Q₊` that lie in the lattice.
+Verma module lie in $`\lambda - Q_+`, category $`O` is cut out by finitely many such cones, and the
+finite-height intervals make characters supported on them multiplicable. For a rational realization
+of an integral matrix the root lattice lies in every weight lattice
+{name}`TauCeti.CartanRealization.CoweightLattice.weightLattice`, and a weight is dominant exactly
+when its integral coroot coordinates are nonnegative, so dominance is decidable on the weight
+lattice. The simple roots also span a positive root cone inside the weight lattice; it is pointed,
+finitely generated for a finite index set, and consists of the elements of $`Q_+` that lie in the
+lattice.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.rootLattice`: the root lattice `Q`.
-* `TauCeti.CartanRealization.posRootCone`: the positive root cone `Q₊`.
-* `TauCeti.CartanRealization.CoweightLattice.posRootCone`: the positive root cone of the weight
-  lattice `P`, the natural span of the simple roots in `P`.
-* `TauCeti.CartanRealization.height`: the height on `Q₊`.
-* `TauCeti.CartanRealization.RootLE`: the order `μ ≤ λ` given by `λ - μ ∈ Q₊`.
-* `TauCeti.CartanRealization.IsDominant`: the dominance predicate `λ(hᵢ) ≥ 0` for all `i`.
-* `TauCeti.CartanRealization.restrictRootLatticeEquiv`: the canonical isomorphism
-  `R.rootLattice ≃ₗ[ℤ] (R.restrict M hc hs).rootLattice` induced by restriction of functionals.
+* {forward}`TauCeti.CartanRealization.rootLattice`: the root lattice $`Q`.
+* {forward}`TauCeti.CartanRealization.posRootCone`: the positive root cone $`Q_+`.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.posRootCone`: the positive root cone of the
+  weight lattice $`P`, the natural span of the simple roots in $`P`.
+* {forward}`TauCeti.CartanRealization.height`: the height on $`Q_+`.
+* {forward}`TauCeti.CartanRealization.RootLE`: the order $`\mu \le \lambda` given by
+  $`\lambda - \mu \in Q_+`.
+* {forward}`TauCeti.CartanRealization.IsDominant`: the dominance predicate $`\lambda(h_i) \ge 0` for
+  all $`i`.
+* {forward}`TauCeti.CartanRealization.restrictRootLatticeEquiv`: the canonical isomorphism the
+  $`\mathbb{Z}`-linear equivalence from the root lattice
+  {forward}`TauCeti.CartanRealization.rootLattice` of $`R` to the root lattice of its restriction
+  {name}`TauCeti.CartanRealization.restrict` to $`M` (along hc and hs) induced by restriction of
+  functionals.
 
 ## Main results
 
-* `TauCeti.CartanRealization.linearIndependent_nat_root`: the simple roots are independent over
-  `ℕ`, so `Q₊` is the natural span of an independent family.
-* `TauCeti.CartanRealization.isPointed_posRootCone`: `Q₊ ∩ (-Q₊) = 0`.
-* `TauCeti.CartanRealization.isAddFG_posRootCone`: for a finite index set `Q₊` is finitely
-  generated.
-* `TauCeti.CartanRealization.height_eq_sum`: `ht(∑ᵢ nᵢ αᵢ) = ∑ᵢ nᵢ`.
-* `TauCeti.CartanRealization.RootLE.antisymm`: the order on weights is antisymmetric.
-* `TauCeti.CartanRealization.finite_setOf_rootLE_height_le`: **finite-height intervals**, the set
-  of `μ ≤ λ` with `ht(λ - μ) ≤ n` is finite.
-* `TauCeti.CartanRealization.CoweightLattice.rootLattice_le_weightLattice`: `Q ⊆ P`.
-* `TauCeti.CartanRealization.CoweightLattice.coe_mem_posRootCone_iff`: the positive root cone of
-  `P` is the part of `Q₊` in `P`.
-* `TauCeti.CartanRealization.CoweightLattice.isDominant_coe_iff`: dominance of an integral weight
-  is nonnegativity of its coroot coordinates.
+* {forward}`TauCeti.CartanRealization.linearIndependent_nat_root`: the simple roots are independent
+  over $`\mathbb{N}`, so $`Q_+` is the natural span of an independent family.
+* {forward}`TauCeti.CartanRealization.isPointed_posRootCone`: $`Q_+ \cap (-Q_+) = 0`.
+* {forward}`TauCeti.CartanRealization.isAddFG_posRootCone`: for a finite index set $`Q_+` is
+  finitely generated.
+* {forward}`TauCeti.CartanRealization.height_eq_sum`:
+  $`\operatorname{ht}(\sum_i n_i \alpha_i) = \sum_i n_i`.
+* {forward}`TauCeti.CartanRealization.RootLE.antisymm`: the order on weights is antisymmetric.
+* {forward}`TauCeti.CartanRealization.finite_setOf_rootLE_height_le`: *finite-height intervals*, the
+  set of $`\mu \le \lambda` with $`\operatorname{ht}(\lambda - \mu) \le n` is finite.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.rootLattice_le_weightLattice`:
+  $`Q \subseteq P`.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.coe_mem_posRootCone_iff`: the positive root
+  cone of $`P` is the part of $`Q_+` in $`P`.
+* {forward}`TauCeti.CartanRealization.CoweightLattice.isDominant_coe_iff`: dominance of an integral
+  weight is nonnegativity of its coroot coordinates.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §1.1 (the root lattice `Q`, the
-  cone `Q₊`, height and the order `λ ≥ μ`) and §10.1 (dominant integral weights `P₊`).
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §1.1 (the root lattice $`Q`, the
+  cone $`Q_+`, height and the order $`\lambda \ge \mu`) and §10.1 (dominant integral weights
+  $`P_+`).
 -/
 
 public section
@@ -80,7 +94,7 @@ variable {I K H : Type*} [Field K] [AddCommGroup H] [Module K H] {A : Matrix I I
 
 /-! ### The root lattice and the positive root cone -/
 
-/-- The **root lattice** `Q`: the integral span of the simple roots in the dual of the
+/-- The *root lattice* $`Q`: the integral span of the simple roots in the dual of the
 realization. -/
 def rootLattice : Submodule ℤ (Dual K H) :=
   Submodule.span ℤ (Set.range R.root)
@@ -95,7 +109,7 @@ theorem mem_rootLattice_iff [Fintype I] {φ : Dual K H} :
     φ ∈ R.rootLattice ↔ ∃ c : I → ℤ, ∑ i, c i • R.root i = φ :=
   Submodule.mem_span_range_iff_exists_fun ℤ
 
-/-- The **positive root cone** `Q₊`: the natural span of the simple roots in the dual of the
+/-- The *positive root cone* $`Q_+`: the natural span of the simple roots in the dual of the
 realization. -/
 def posRootCone : Submodule ℕ (Dual K H) :=
   Submodule.span ℕ (Set.range R.root)
@@ -111,14 +125,14 @@ theorem mem_posRootCone_iff [Fintype I] {φ : Dual K H} :
   Submodule.mem_span_range_iff_exists_fun ℕ
 
 /-- An element of the root lattice is an integral combination of the simple roots, written with
-coefficients in `K`. -/
+coefficients in {lean}`K`. -/
 theorem exists_linearCombination_intCast_eq {φ : Dual K H} (hφ : φ ∈ R.rootLattice) :
     ∃ f : I →₀ ℤ,
       Finsupp.linearCombination K R.root (f.mapRange (Int.cast : ℤ → K) Int.cast_zero) = φ :=
   Finsupp.exists_linearCombination_mapRange_algebraMap_eq hφ
 
 /-- An element of the positive root cone is a nonnegative integral combination of the simple roots,
-written with coefficients in `K`. -/
+written with coefficients in {lean}`K`. -/
 theorem exists_linearCombination_natCast_eq {φ : Dual K H} (hφ : φ ∈ R.posRootCone) :
     ∃ f : I →₀ ℕ,
       Finsupp.linearCombination K R.root (f.mapRange (Nat.cast : ℕ → K) Nat.cast_zero) = φ :=
@@ -139,7 +153,8 @@ theorem posRootCone_eq_bot [IsEmpty I] : R.posRootCone = ⊥ := by
   simp [posRootCone]
 
 /-- For a finite index set the positive root cone is finitely generated, so every function on
-weights supported in finitely many cones `λ - Q₊` is a character (`HahnSeries.ofConeBounded`). -/
+weights supported in finitely many cones $`\lambda - Q_+` is a character
+({name (scope := "TauCeti.RingTheory.HahnSeries.Cone")}`HahnSeries.ofConeBounded`). -/
 instance isAddFG_posRootCone [Finite I] : IsAddFG R.posRootCone.toAddSubmonoid := by
   rw [posRootCone_def, Submodule.span_nat_eq_addSubmonoidClosure]
   infer_instance
@@ -148,8 +163,8 @@ section Restrict
 
 variable (M : Submodule K H) (hc : R.corootSpan ≤ M) (hs : M ⊔ R.cartanCenter = ⊤)
 
-/-- Restriction of functionals to `M` maps `R.rootLattice` onto
-`(R.restrict M hc hs).rootLattice`. -/
+/-- Restriction of functionals to {lean}`M` maps {lean}`R.rootLattice` onto
+{lean}`(R.restrict M hc hs).rootLattice`. -/
 theorem range_domRestrict_dualRestrict_rootLattice :
     LinearMap.range ((M.dualRestrict.restrictScalars ℤ).domRestrict R.rootLattice) =
       (R.restrict M hc hs).rootLattice := by
@@ -158,8 +173,8 @@ theorem range_domRestrict_dualRestrict_rootLattice :
   exact congrArg (Submodule.span ℤ) <| congrArg Set.range <| funext fun i ↦
     LinearMap.ext fun m ↦ (R.restrict_root_apply M hc hs i m).symm
 
-/-- Restriction of functionals to `M` maps `R.rootLattice` isomorphically onto
-`(R.restrict M hc hs).rootLattice`. -/
+/-- Restriction of functionals to {lean}`M` maps {lean}`R.rootLattice` isomorphically onto
+{lean}`(R.restrict M hc hs).rootLattice`. -/
 noncomputable def restrictRootLatticeEquiv :
     R.rootLattice ≃ₗ[ℤ] (R.restrict M hc hs).rootLattice :=
   (LinearEquiv.ofInjective ((M.dualRestrict.restrictScalars ℤ).domRestrict R.rootLattice) <|
@@ -177,13 +192,14 @@ noncomputable def restrictRootLatticeEquiv :
       simp [hm', hker φ φ.property z hz]).trans
     (LinearEquiv.ofEq _ _ (R.range_domRestrict_dualRestrict_rootLattice M hc hs))
 
-/-- Under `restrictRootLatticeEquiv`, a root-lattice functional is restricted along `M.subtype`. -/
+/-- Under {name}`restrictRootLatticeEquiv`, a root-lattice functional is restricted along
+{lean}`M.subtype`. -/
 @[simp]
 theorem coe_restrictRootLatticeEquiv_apply (φ : R.rootLattice) :
     (R.restrictRootLatticeEquiv M hc hs φ : Dual K M) = (φ : Dual K H).comp M.subtype := (rfl)
 
-/-- `restrictRootLatticeEquiv` sends each simple root of `R` to the corresponding simple root of
-`R.restrict M hc hs`. -/
+/-- {name}`restrictRootLatticeEquiv` sends each simple root of {lean}`R` to the corresponding simple
+root of {lean}`R.restrict M hc hs`. -/
 @[simp]
 theorem restrictRootLatticeEquiv_root (i : I) :
     R.restrictRootLatticeEquiv M hc hs ⟨R.root i, R.root_mem_rootLattice i⟩ =
@@ -196,21 +212,21 @@ section CharZero
 
 variable [CharZero K]
 
-/-- Over a field of characteristic zero the simple roots are independent over `ℕ`, so the
+/-- Over a field of characteristic zero the simple roots are independent over $`\mathbb{N}`, so the
 positive root cone is the natural span of an independent family. -/
 theorem linearIndependent_nat_root : LinearIndependent ℕ R.root :=
   R.root_linearIndependent.restrict_scalars' ℕ
 
-/-- **The positive root cone is pointed**: `Q₊ ∩ (-Q₊) = 0`, even for a singular matrix. -/
+/-- *The positive root cone is pointed*: $`Q_+ \cap (-Q_+) = 0`, even for a singular matrix. -/
 theorem isPointed_posRootCone : R.posRootCone.toAddSubmonoid.IsPointed :=
   fun _ h h' ↦ R.linearIndependent_nat_root.eq_zero_of_mem_natSpan_of_neg_mem h h'
 
-/-- The **height** `ht(∑ᵢ nᵢ αᵢ) = ∑ᵢ nᵢ` of an element of the positive root cone, the sum of its
-unique natural coordinates in the simple roots. -/
+/-- The *height* $`\operatorname{ht}(\sum_i n_i \alpha_i) = \sum_i n_i` of an element of the
+positive root cone, the sum of its unique natural coordinates in the simple roots. -/
 noncomputable def height : R.posRootCone →+ ℕ :=
   R.linearIndependent_nat_root.natSpanHeight
 
-/-- The height is the `LinearIndependent.natSpanHeight` of the simple roots. -/
+/-- The height is the {name}`LinearIndependent.natSpanHeight` of the simple roots. -/
 theorem height_apply (x : R.posRootCone) :
     R.height x = R.linearIndependent_nat_root.natSpanHeight ⟨x, R.posRootCone_def ▸ x.property⟩ :=
   (rfl)
@@ -241,7 +257,8 @@ end CharZero
 
 /-! ### The order on weights -/
 
-/-- The **order on weights**: `μ ≤ λ` when `λ - μ` lies in the positive root cone. -/
+/-- The *order on weights*: $`\mu \le \lambda` when $`\lambda - \mu` lies in the positive root cone.
+-/
 def RootLE (μ lam : Dual K H) : Prop :=
   lam - μ ∈ R.posRootCone
 
@@ -258,7 +275,7 @@ theorem RootLE.trans {μ ν lam : Dual K H} (h₁ : R.RootLE μ ν) (h₂ : R.Ro
   rw [rootLE_iff, ← sub_add_sub_cancel lam ν μ]
   exact add_mem h₂ h₁
 
-/-- **The order on weights is antisymmetric**, even for a singular matrix. -/
+/-- *The order on weights is antisymmetric*, even for a singular matrix. -/
 theorem RootLE.antisymm [CharZero K] {μ lam : Dual K H} (h₁ : R.RootLE μ lam)
     (h₂ : R.RootLE lam μ) : μ = lam :=
   R.linearIndependent_nat_root.eq_of_sub_mem_natSpan_of_sub_mem h₂ h₁
@@ -270,8 +287,8 @@ instance : IsPreorder (Dual K H) R.RootLE where
 instance [CharZero K] : IsPartialOrder (Dual K H) R.RootLE where
   antisymm _ _ := RootLE.antisymm
 
-/-- The order on weights is the partial order on `Dual K H` with positive cone `Q₊`. It is kept
-as a named relation because one dual space carries the orders of several realizations. -/
+/-- The order on weights is the partial order on {lean}`Dual K H` with positive cone $`Q_+`. It is
+kept as a named relation because one dual space carries the orders of several realizations. -/
 theorem rootLE_eq_ofAddSubmonoid_le [CharZero K] :
     R.RootLE = (PartialOrder.ofAddSubmonoid R.isPointed_posRootCone).le := by
   ext μ lam
@@ -294,8 +311,8 @@ theorem rootLE_iff_eq [IsEmpty I] {μ lam : Dual K H} : R.RootLE μ lam ↔ μ =
   simp [rootLE_iff, sub_eq_zero, eq_comm]
 
 variable (R) in
-/-- **Finite-height intervals.** For a finite index set, only finitely many weights `μ ≤ λ` have
-`ht(λ - μ) ≤ n`. -/
+/-- *Finite-height intervals.* For a finite index set, only finitely many weights $`\mu \le \lambda`
+have $`\operatorname{ht}(\lambda - \mu) \le n`. -/
 theorem finite_setOf_rootLE_height_le [Finite I] [CharZero K] (lam : Dual K H) (n : ℕ) :
     {μ | ∃ h : R.RootLE μ lam, R.height ⟨lam - μ, rootLE_iff.mp h⟩ ≤ n}.Finite :=
   (R.linearIndependent_nat_root.finite_sub_natSpanHeight_le lam n).subset
@@ -307,7 +324,7 @@ section Dominance
 
 variable (R)
 
-/-- A weight is **dominant** if it takes a nonnegative value on every simple coroot. -/
+/-- A weight is *dominant* if it takes a nonnegative value on every simple coroot. -/
 def IsDominant [LE K] (lam : Dual K H) : Prop :=
   ∀ i, 0 ≤ lam (R.coroot i)
 
@@ -340,7 +357,7 @@ namespace CoweightLattice
 variable [Module ℚ H] {A : Matrix I I ℤ} {R : CartanRealization (A.map (Int.cast : ℤ → ℚ)) H}
   (L : R.CoweightLattice)
 
-/-- The root lattice lies in every weight lattice: `Q ⊆ P`. -/
+/-- The root lattice lies in every weight lattice: $`Q \subseteq P`. -/
 theorem rootLattice_le_weightLattice : R.rootLattice ≤ L.weightLattice :=
   L.weightLattice_def ▸ Submodule.span_le.mpr (Set.range_subset_iff.mpr L.root_mem_dualLattice)
 
@@ -351,7 +368,7 @@ theorem isDominant_coe_iff (lam : L.weightLattice) :
   refine forall_congr' fun i ↦ ?_
   rw [← L.coe_coroot i, ← L.cast_pairing, Int.cast_nonneg_iff]
 
-/-- The positive root cone of the weight lattice: the natural span of the simple roots in `P`. -/
+/-- The positive root cone of the weight lattice: the natural span of the simple roots in $`P`. -/
 def posRootCone : Submodule ℕ L.weightLattice :=
   Submodule.span ℕ (Set.range L.root)
 
@@ -378,8 +395,9 @@ theorem coe_mem_posRootCone_iff {φ : L.weightLattice} :
   exact ⟨fun ⟨ψ, hψ, he⟩ ↦ hι he ▸ hψ, fun hφ ↦ ⟨φ, hφ, rfl⟩⟩
 
 /-- For a finite index set the positive root cone of the weight lattice is finitely generated, so
-every function on `P` supported in finitely many cones `λ - Q₊` is a character supported on the
-weight lattice (`HahnSeries.ofConeBounded`). -/
+every function on $`P` supported in finitely many cones $`\lambda - Q_+` is a character supported on
+the weight lattice
+({name (scope := "TauCeti.RingTheory.HahnSeries.Cone")}`HahnSeries.ofConeBounded`). -/
 instance isAddFG_posRootCone [Finite I] : IsAddFG L.posRootCone.toAddSubmonoid := by
   rw [posRootCone_def, Submodule.span_nat_eq_addSubmonoidClosure]
   infer_instance

@@ -16,56 +16,75 @@ import TauCeti.Algebra.Module.Submodule.Pointwise
 -- the integrality of `2 × 2` determinants with entries in `A`, `𝔞⁻¹` and `𝔞`.
 import TauCeti.RingTheory.FractionalIdeal.Basic
 import TauCeti.RingTheory.FractionalIdeal.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The component groups `Γ₀(𝔫, 𝔞)` of `GL₂` over a fraction field
+# The component groups $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` of $`\operatorname{GL}_2` over a
+fraction field
 
-Let `A` be a domain with fraction field `K`, let `𝔫` be an ideal of `A` and `𝔞` a fractional
-ideal. The **component group**
+Let $`A` be a domain with fraction field $`K`, let $`\mathfrak{n}` be an ideal of $`A` and
+$`\mathfrak{a}` a fractional ideal. The *component group*
 
-```text
+```
 Γ₀(𝔫, 𝔞) = {(a b; c d) ∈ GL₂(K) : a, d ∈ A, b ∈ 𝔞⁻¹, c ∈ 𝔞𝔫, det ∈ Aˣ}
 ```
 
-(`TauCeti.Gamma0Component 𝔫 𝔞`) is the stabilizer in `GL₂(K)` of the pair of column submodules
-`A ⊕ 𝔞 ⊇ A ⊕ 𝔞𝔫` when `𝔞` is invertible. For `𝔫 ≠ 0` both submodules span `K²` over `K`; they are
-lattices, that is finitely generated as well, when `𝔫` is finitely generated (for instance over a
-Noetherian domain), an invertible `𝔞` being finitely generated already. For `𝔞 = A` it is the
-image of the congruence group `Γ₀(𝔫) = {γ ∈ GL₂(A) : γ₂₁ ∈ 𝔫}`. For `K` an imaginary
-quadratic field, `A` its ring of integers and `𝔫 ≠ 0`, the groups `Γ₀(𝔫, 𝔞)` for representatives
-`𝔞` of the ideal classes are the level-`𝔫` Bianchi groups, one for each component of the
-level-`𝔫` Bianchi orbifold when the class number exceeds one. Conjugation by `diag(1, x)`
-identifies `Γ₀(𝔫, 𝔞)` with `Γ₀(𝔫, x𝔞)`, so up to conjugacy the group depends only on the class
-of `𝔞`.
+($`\Gamma_0(\mathfrak{n}, \mathfrak{a})`) is the stabilizer in $`\operatorname{GL}_2(K)` of the pair
+of column submodules $`A \oplus \mathfrak{a} \supseteq A \oplus \mathfrak{a}\mathfrak{n}` when
+$`\mathfrak{a}` is invertible. For $`\mathfrak{n} \ne 0` both submodules span $`K^2` over $`K`; they
+are lattices, that is finitely generated as well, when $`\mathfrak{n}` is finitely generated (for
+instance over a Noetherian domain), an invertible $`\mathfrak{a}` being finitely generated already.
+For $`\mathfrak{a} = A` it is the image of the congruence group
+$`\Gamma_0(\mathfrak{n}) = \{\gamma \in \operatorname{GL}_2(A) : \gamma_{21} \in \mathfrak{n}\}`.
+For $`K` an imaginary quadratic field, $`A` its ring of integers and $`\mathfrak{n} \ne 0`, the
+groups $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` for representatives $`\mathfrak{a}` of the ideal
+classes are the level-$`\mathfrak{n}` Bianchi groups, one for each component of the
+level-$`\mathfrak{n}` Bianchi orbifold when the class number exceeds one. Conjugation by
+$`\operatorname{diag}(1, x)` identifies $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` with
+$`\Gamma_0(\mathfrak{n}, x\mathfrak{a})`, so up to conjugacy the group depends only on the class of
+$`\mathfrak{a}`.
 
 ## Main definitions
 
-* `TauCeti.Gamma0Component 𝔫 𝔞`: the component group `Γ₀(𝔫, 𝔞) ≤ GL₂(K)`.
-* `TauCeti.Gamma0Component.lattice 𝔞`: the column submodule `A ⊕ 𝔞` of `K²`.
+* $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`: the component group
+  $`\Gamma_0(\mathfrak{n}, \mathfrak{a}) \le \operatorname{GL}_2(K)`.
+* $`\operatorname{lattice}(\mathfrak{a})`: the column submodule $`A \oplus \mathfrak{a}` of $`K^2`.
 
 ## Main results
 
-* `TauCeti.Gamma0Component.mem_iff`: the entry conditions defining `Γ₀(𝔫, 𝔞)`.
-* `TauCeti.Gamma0Component_mono_left`: `Γ₀(𝔫, 𝔞)` grows with the level `𝔫`.
-* `TauCeti.Gamma0Component.lattice_le_lattice_iff`: `A ⊕ 𝔟 ≤ A ⊕ 𝔞` exactly when `𝔟 ≤ 𝔞`.
-* `TauCeti.Gamma0Component.diagGL_smul_lattice`: `diag(1, x)` carries `A ⊕ 𝔞` onto `A ⊕ x𝔞`.
-* `TauCeti.Gamma0Component.map_GL2K0`: `Γ₀(𝔫, A)` is the image of `Γ₀(𝔫) = K₀(𝔫) ≤ GL₂(A)`.
-* `TauCeti.Gamma0Component.map_conj_diagGL`: conjugation by `diag(1, x)` carries `Γ₀(𝔫, 𝔞)`
-  onto `Γ₀(𝔫, x𝔞)`.
-* `TauCeti.Gamma0Component.smul_lattice`, `TauCeti.Gamma0Component.smul_lattice_mul`: every
-  element of `Γ₀(𝔫, 𝔞)` fixes `A ⊕ 𝔞` and `A ⊕ 𝔞𝔫`, for every fractional ideal `𝔞`.
-* `TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice`: for invertible `𝔞`,
-  `Γ₀(𝔫, 𝔞)` is the stabilizer of the pair of column submodules `(A ⊕ 𝔞, A ⊕ 𝔞𝔫)`.
-* `TauCeti.Gamma0Component.stabilizer_lattice_one`: the stabilizer of `A ⊕ A` is the image of
-  `GL₂(A)`.
-* `TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice_inf_range`: for nonzero `𝔞`,
-  the elements of the image of `GL₂(A)` fixing `A ⊕ 𝔞` and `A ⊕ 𝔞𝔫` are those of `Γ₀(𝔫, 𝔞)`.
+* {forward}`TauCeti.Gamma0Component.mem_iff`: the entry conditions defining
+  $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`.
+* {forward}`TauCeti.Gamma0Component_mono_left`: $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` grows with
+  the level $`\mathfrak{n}`.
+* {forward}`TauCeti.Gamma0Component.lattice_le_lattice_iff`:
+  $`A \oplus \mathfrak{b} \le A \oplus \mathfrak{a}` exactly when $`\mathfrak{b} \le \mathfrak{a}`.
+* {forward}`TauCeti.Gamma0Component.diagGL_smul_lattice`: $`\operatorname{diag}(1, x)` carries
+  $`A \oplus \mathfrak{a}` onto $`A \oplus x\mathfrak{a}`.
+* {forward}`TauCeti.Gamma0Component.map_GL2K0`: $`\Gamma_0(\mathfrak{n}, A)` is the image of
+  $`\Gamma_0(\mathfrak{n}) = K_0(\mathfrak{n}) \le \operatorname{GL}_2(A)`.
+* {forward}`TauCeti.Gamma0Component.map_conj_diagGL`: conjugation by $`\operatorname{diag}(1, x)`
+  carries $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` onto $`\Gamma_0(\mathfrak{n}, x\mathfrak{a})`.
+* {forward}`TauCeti.Gamma0Component.smul_lattice`,
+  {forward}`TauCeti.Gamma0Component.smul_lattice_mul`: every element of
+  $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` fixes $`A \oplus \mathfrak{a}` and
+  $`A \oplus \mathfrak{a}\mathfrak{n}`, for every fractional ideal $`\mathfrak{a}`.
+* {forward}`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice`: for invertible
+  $`\mathfrak{a}`, $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` is the stabilizer of the pair of column
+  submodules $`(A \oplus \mathfrak{a}, A \oplus \mathfrak{a}\mathfrak{n})`.
+* {forward}`TauCeti.Gamma0Component.stabilizer_lattice_one`: the stabilizer of $`A \oplus A` is the
+  image of $`\operatorname{GL}_2(A)`.
+* {forward}`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice_inf_range`: for
+  nonzero $`\mathfrak{a}`, the elements of the image of $`\operatorname{GL}_2(A)` fixing
+  $`A \oplus \mathfrak{a}` and $`A \oplus \mathfrak{a}\mathfrak{n}` are those of
+  $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`.
 
 ## References
 
-* J. Bygott, *Modular forms and modular symbols over imaginary quadratic fields*, PhD thesis,
+* J. Bygott, _Modular forms and modular symbols over imaginary quadratic fields_, PhD thesis,
   University of Exeter, 1998.
-* M. P. Lingham, *Modular forms and elliptic curves over imaginary quadratic fields*, PhD thesis,
+* M. P. Lingham, _Modular forms and elliptic curves over imaginary quadratic fields_, PhD thesis,
   University of Nottingham, 2005.
 -/
 
@@ -80,20 +99,25 @@ variable {A : Type*} [CommRing A] {K : Type*}
 
 namespace Gamma0Component
 
-/-! ### The column submodules `A ⊕ 𝔞`
+/-! ### The column submodules $`A \oplus \mathfrak{a}`
 
-The construction and the stabilizer argument follow the integral column lattice `A ⊕ I` of `A²`
-and its stabilizer `K₀(I)` (`TauCeti.GL2K0.lattice`, `TauCeti.GL2K0.smul_lattice_le` and
-`TauCeti.GL2K0.stabilizer_lattice`), with the ideal `I` of `A` replaced by a fractional ideal and
-`GL₂(A)` by `GL₂(K)`. -/
+The construction and the stabilizer argument follow the integral column lattice $`A \oplus I` of
+$`A^2` and its stabilizer $`K_0(I)`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Lattice")}`TauCeti.GL2K0.lattice`,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Lattice")}`TauCeti.GL2K0.smul_lattice_le`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Lattice")}`TauCeti.GL2K0.stabilizer_lattice`),
+with the ideal $`I` of $`A` replaced by a fractional ideal and $`\operatorname{GL}_2(A)` by
+$`\operatorname{GL}_2(K)`. -/
 
 section CommRing
 
 variable [CommRing K] [Algebra A K]
 
-/-- The **column submodule `A ⊕ 𝔞`** of `K²`: the vectors whose first coordinate lies in `A` and
-whose second lies in `𝔞`. When `K` is a field it spans `K²` over `K` exactly when `𝔞 ≠ 0`, and it
-is then a lattice in `K²` (finitely generated as well) exactly when `𝔞` is finitely generated. -/
+/-- The *column submodule $`A \oplus \mathfrak{a}`* of $`K^2`: the vectors whose first coordinate
+lies in {lean}`A` and whose second lies in {lean}`𝔞`. When {lean}`K` is a field it spans $`K^2` over
+{lean}`K` exactly when $`\mathfrak{a} \ne 0`, and it is then a lattice in $`K^2` (finitely generated
+as well) exactly when {lean}`𝔞` is finitely generated. -/
 def lattice (𝔞 : FractionalIdeal A⁰ K) : Submodule A (Fin 2 → K) :=
   Submodule.pi Set.univ ![((1 : FractionalIdeal A⁰ K) : Submodule A K), (𝔞 : Submodule A K)]
 
@@ -103,8 +127,8 @@ theorem mem_lattice {𝔞 : FractionalIdeal A⁰ K} {v : Fin 2 → K} :
   simp only [lattice, Submodule.mem_pi, Set.mem_univ, true_implies, Fin.forall_fin_two,
     Matrix.cons_val_zero, Matrix.cons_val_one, mem_coeToSubmodule]
 
-/-- Inclusion of column submodules is inclusion of fractional ideals: `A ⊕ 𝔟 ≤ A ⊕ 𝔞` exactly
-when `𝔟 ≤ 𝔞`. -/
+/-- Inclusion of column submodules is inclusion of fractional ideals:
+$`A \oplus \mathfrak{b} \le A \oplus \mathfrak{a}` exactly when $`\mathfrak{b} \le \mathfrak{a}`. -/
 @[simp]
 theorem lattice_le_lattice_iff {𝔞 𝔟 : FractionalIdeal A⁰ K} : lattice 𝔟 ≤ lattice 𝔞 ↔ 𝔟 ≤ 𝔞 := by
   refine ⟨fun h y hy ↦ ?_, fun h v hv ↦
@@ -113,13 +137,14 @@ theorem lattice_le_lattice_iff {𝔞 𝔟 : FractionalIdeal A⁰ K} : lattice �
     mem_lattice.mpr ⟨by simp, by simpa using hy⟩
   simpa using (mem_lattice.mp (h hv)).2
 
-/-- The column submodule `A ⊕ 𝔞` is finitely generated when `𝔞` is. -/
+/-- The column submodule $`A \oplus \mathfrak{a}` is finitely generated when {lean}`𝔞` is. -/
 theorem fg_lattice {𝔞 : FractionalIdeal A⁰ K} (h𝔞 : (𝔞 : Submodule A K).FG) :
     (lattice 𝔞).FG :=
   Submodule.fg_pi <| Fin.forall_fin_two.mpr ⟨fg_of_isUnit 1 isUnit_one, h𝔞⟩
 
 variable [IsLocalization A⁰ K] in
-/-- **Diagonal transport of column submodules**: `diag(1, x)` carries `A ⊕ 𝔞` onto `A ⊕ x𝔞`. -/
+/-- *Diagonal transport of column submodules*: $`\operatorname{diag}(1, x)` carries
+$`A \oplus \mathfrak{a}` onto $`A \oplus x\mathfrak{a}`. -/
 theorem diagGL_smul_lattice (x : Kˣ) (𝔞 : FractionalIdeal A⁰ K) :
     GeneralLinearGroup.diagonal ![1, x] • lattice 𝔞 = lattice (spanSingleton A⁰ (x : K) * 𝔞) := by
   ext v
@@ -133,7 +158,9 @@ theorem diagGL_smul_lattice (x : Kˣ) (𝔞 : FractionalIdeal A⁰ K) :
   · rw [← mul_assoc, Units.mul_inv, one_mul]
   · rwa [hxy, ← mul_assoc, Units.inv_mul, one_mul]
 
-/-- A matrix `(a b; c d)` with `a, d ∈ A`, `b 𝔟 ⊆ A` and `c ∈ 𝔟` carries `A ⊕ 𝔟` into itself. -/
+/-- A matrix $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`a, d \in A`,
+$`b \mathfrak{b} \subseteq A` and $`c \in \mathfrak{b}` carries $`A \oplus \mathfrak{b}` into
+itself. -/
 private theorem smul_lattice_le {γ : GL (Fin 2) K} {𝔟 : FractionalIdeal A⁰ K}
     (h00 : γ 0 0 ∈ (1 : FractionalIdeal A⁰ K)) (h11 : γ 1 1 ∈ (1 : FractionalIdeal A⁰ K))
     (h01 : ∀ y ∈ 𝔟, γ 0 1 * y ∈ (1 : FractionalIdeal A⁰ K)) (h10 : γ 1 0 ∈ 𝔟) :
@@ -146,7 +173,8 @@ private theorem smul_lattice_le {γ : GL (Fin 2) K} {𝔟 : FractionalIdeal A⁰
   exact ⟨add_mem (mul_mem_of_mem_one_left h00 hv.1) (h01 _ hv.2),
     add_mem (mul_mem_of_mem_one_right h10 hv.1) (mul_mem_of_mem_one_left h11 hv.2)⟩
 
-/-- A matrix carrying `A ⊕ 𝔟` into itself has `a ∈ A`, `c ∈ 𝔟`, `b 𝔟 ⊆ A` and `d 𝔟 ⊆ 𝔟`. -/
+/-- A matrix carrying $`A \oplus \mathfrak{b}` into itself has $`a \in A`, $`c \in \mathfrak{b}`,
+$`b \mathfrak{b} \subseteq A` and $`d \mathfrak{b} \subseteq \mathfrak{b}`. -/
 private theorem entries_of_smul_lattice_le {γ : GL (Fin 2) K} {𝔟 : FractionalIdeal A⁰ K}
     (h : γ • lattice 𝔟 ≤ lattice 𝔟) :
     γ 0 0 ∈ (1 : FractionalIdeal A⁰ K) ∧ γ 1 0 ∈ 𝔟 ∧
@@ -173,12 +201,15 @@ variable [Field K] [Algebra A K] [IsDomain A] [IsFractionRing A K]
 
 variable (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K)
 
-/-- The **component group** `Γ₀(𝔫, 𝔞) ≤ GL₂(K)` of level `𝔫` and component `𝔞`: the invertible
-matrices `(a b; c d)` with `a, d ∈ A`, `b ∈ 𝔞⁻¹`, `c ∈ 𝔞𝔫` and determinant a unit of `A`. For
-invertible `𝔞` it is the stabilizer of the pair of column submodules `A ⊕ 𝔞 ⊇ A ⊕ 𝔞𝔫`
-(`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice`). For `𝔞 = 0` the inverse
-`𝔞⁻¹` is Mathlib's junk value `0`, and the group consists of the diagonal matrices with entries
-in `Aˣ`. -/
+/-- The *component group* $`\Gamma_0(\mathfrak{n}, \mathfrak{a}) \le \operatorname{GL}_2(K)` of
+level {lean}`𝔫` and component {lean}`𝔞`: the invertible matrices
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`a, d \in A`, $`b \in \mathfrak{a}^{-1}`,
+$`c \in \mathfrak{a}\mathfrak{n}` and determinant a unit of {lean}`A`. For invertible {lean}`𝔞` it
+is the stabilizer of the pair of column submodules
+$`A \oplus \mathfrak{a} \supseteq A \oplus \mathfrak{a}\mathfrak{n}`
+({forward}`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice`). For
+$`\mathfrak{a} = 0` the inverse $`\mathfrak{a}^{-1}` is Mathlib's junk value $`0`, and the group
+consists of the diagonal matrices with entries in $`A^x`. -/
 def Gamma0Component : Subgroup (GL (Fin 2) K) where
   carrier := {γ | γ 0 0 ∈ (1 : FractionalIdeal A⁰ K) ∧ γ 1 1 ∈ (1 : FractionalIdeal A⁰ K) ∧
     γ 0 1 ∈ 𝔞⁻¹ ∧ γ 1 0 ∈ 𝔞 * 𝔫 ∧ ∃ u : Aˣ, algebraMap A K u = (γ : Matrix (Fin 2) (Fin 2) K).det}
@@ -216,8 +247,9 @@ namespace Gamma0Component
 
 variable {𝔫 𝔞}
 
-/-- **Membership in `Γ₀(𝔫, 𝔞)`**: `a, d ∈ A`, `b ∈ 𝔞⁻¹`, `c ∈ 𝔞𝔫`, and the determinant is the
-image of a unit of `A`. -/
+/-- *Membership in $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`*: $`a, d \in A`,
+$`b \in \mathfrak{a}^{-1}`, $`c \in \mathfrak{a}\mathfrak{n}`, and the determinant is the image of a
+unit of {lean}`A`. -/
 @[simp]
 theorem mem_iff {γ : GL (Fin 2) K} :
     γ ∈ Gamma0Component 𝔫 𝔞 ↔ γ 0 0 ∈ (1 : FractionalIdeal A⁰ K) ∧
@@ -227,7 +259,9 @@ theorem mem_iff {γ : GL (Fin 2) K} :
 
 end Gamma0Component
 
-/-- `Γ₀(𝔫, 𝔞)` grows with the level: `Γ₀(𝔫, 𝔞) ≤ Γ₀(𝔪, 𝔞)` for `𝔫 ≤ 𝔪`. -/
+/-- $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` grows with the level:
+$`\Gamma_0(\mathfrak{n}, \mathfrak{a}) \le \Gamma_0(\mathfrak{m}, \mathfrak{a})` for
+$`\mathfrak{n} \le \mathfrak{m}`. -/
 theorem Gamma0Component_mono_left : Monotone fun 𝔫 : Ideal A ↦ Gamma0Component 𝔫 𝔞 := by
   intro 𝔫 𝔪 h γ hγ
   obtain ⟨h00, h11, h01, h10, hdet⟩ := Gamma0Component.mem_iff.mp hγ
@@ -238,8 +272,10 @@ namespace Gamma0Component
 
 variable {𝔞}
 
-/-- **The principal component is `Γ₀(𝔫)`**: `Γ₀(𝔫, A)` is the image of the congruence level
-`K₀(𝔫) = {γ ∈ GL₂(A) : γ₂₁ ∈ 𝔫}` under `GL₂(A) → GL₂(K)`. -/
+/-- *The principal component is $`\Gamma_0(\mathfrak{n})`*: $`\Gamma_0(\mathfrak{n}, A)` is the
+image of the congruence level
+$`K_0(\mathfrak{n}) = \{\gamma \in \operatorname{GL}_2(A) : \gamma_{21} \in \mathfrak{n}\}` under
+$`\operatorname{GL}_2(A) \to \operatorname{GL}_2(K)`. -/
 theorem map_GL2K0 :
     (GL2K0 𝔫).map (GeneralLinearGroup.map (algebraMap A K)) = Gamma0Component 𝔫 1 := by
   ext γ
@@ -271,10 +307,11 @@ theorem map_GL2K0 :
       exact hc
     · rw [GeneralLinearGroup.map_apply, hg, Matrix.of_apply, hM]
 
-/-- Conjugation by `diag(1, x)` multiplies the upper-right entry by `x⁻¹` and the lower-left entry
-by `x`, and so carries `Γ₀(𝔫, 𝔞)` into `Γ₀(𝔫, x𝔞)`. It is a `simp` lemma with priority over
-`TauCeti.Gamma0Component.mem_iff`, so that `simp` cancels the conjugation instead of expanding the
-membership into entry conditions. -/
+/-- Conjugation by $`\operatorname{diag}(1, x)` multiplies the upper-right entry by $`x^{-1}` and
+the lower-left entry by {lean}`x`, and so carries $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` into
+$`\Gamma_0(\mathfrak{n}, x\mathfrak{a})`. It is a {tactic}`simp` lemma with priority over
+{name}`TauCeti.Gamma0Component.mem_iff`, so that {tactic}`simp` cancels the conjugation instead of
+expanding the membership into entry conditions. -/
 @[simp high]
 theorem diagGL_mul_mul_inv_mem_iff (x : Kˣ) {γ : GL (Fin 2) K} :
     GeneralLinearGroup.diagonal ![1, x] * γ * (GeneralLinearGroup.diagonal ![1, x])⁻¹ ∈
@@ -302,9 +339,10 @@ theorem diagGL_mul_mul_inv_mem_iff (x : Kˣ) {γ : GL (Fin 2) K} :
     rw [mul_assoc, mem_singleton_mul]
     exact ⟨fun ⟨z, hz, h⟩ ↦ mul_left_cancel₀ hx h ▸ hz, fun h ↦ ⟨_, h, rfl⟩⟩
 
-/-- **Conjugation between components**: conjugation by `diag(1, x)` carries `Γ₀(𝔫, 𝔞)` onto
-`Γ₀(𝔫, x𝔞)`. In particular the conjugacy class of `Γ₀(𝔫, 𝔞)` in `GL₂(K)` depends only on the
-class of `𝔞` modulo principal fractional ideals. -/
+/-- *Conjugation between components*: conjugation by $`\operatorname{diag}(1, x)` carries
+$`\Gamma_0(\mathfrak{n}, \mathfrak{a})` onto $`\Gamma_0(\mathfrak{n}, x\mathfrak{a})`. In particular
+the conjugacy class of $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` in $`\operatorname{GL}_2(K)` depends
+only on the class of {lean}`𝔞` modulo principal fractional ideals. -/
 theorem map_conj_diagGL (x : Kˣ) :
     (Gamma0Component 𝔫 𝔞).map (MulAut.conj (GeneralLinearGroup.diagonal ![1, x])).toMonoidHom =
       Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞) := by
@@ -312,11 +350,12 @@ theorem map_conj_diagGL (x : Kˣ) :
   rw [Subgroup.mem_map_equiv, MulAut.conj_symm_apply, ← diagGL_mul_mul_inv_mem_iff 𝔫 x]
   group
 
-/-! ### `Γ₀(𝔫, 𝔞)` as the stabilizer of a pair of column submodules -/
+/-! ### $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` as the stabilizer of a pair of column submodules -/
 
 variable {𝔫}
 
-/-- Every element of `Γ₀(𝔫, 𝔞)` carries `A ⊕ 𝔞` and `A ⊕ 𝔞𝔫` into themselves. -/
+/-- Every element of $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` carries $`A \oplus \mathfrak{a}` and
+$`A \oplus \mathfrak{a}\mathfrak{n}` into themselves. -/
 private theorem smul_lattice_le_of_mem {γ : GL (Fin 2) K} (hγ : γ ∈ Gamma0Component 𝔫 𝔞) :
     γ • lattice 𝔞 ≤ lattice 𝔞 ∧
       γ • lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K) ≤ lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K) := by
@@ -326,22 +365,23 @@ private theorem smul_lattice_le_of_mem {γ : GL (Fin 2) K} (hγ : γ ∈ Gamma0C
     smul_lattice_le h00 h11
       (fun y hy ↦ mul_mem_one_of_mem_inv h01 (mem_of_mem_mul_coeIdeal hy)) h10⟩
 
-/-- Every element of `Γ₀(𝔫, 𝔞)` fixes the column submodule `A ⊕ 𝔞`, for every fractional ideal
-`𝔞`. -/
+/-- Every element of $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` fixes the column submodule
+$`A \oplus \mathfrak{a}`, for every fractional ideal {lean}`𝔞`. -/
 theorem smul_lattice {γ : GL (Fin 2) K} (hγ : γ ∈ Gamma0Component 𝔫 𝔞) :
     γ • lattice 𝔞 = lattice 𝔞 :=
   MulAction.mem_stabilizer_iff.mp <| Submodule.mem_stabilizer_iff_smul_le.mpr
     ⟨(smul_lattice_le_of_mem hγ).1, (smul_lattice_le_of_mem (inv_mem hγ)).1⟩
 
-/-- Every element of `Γ₀(𝔫, 𝔞)` fixes the column submodule `A ⊕ 𝔞𝔫`, for every fractional ideal
-`𝔞`. -/
+/-- Every element of $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` fixes the column submodule
+$`A \oplus \mathfrak{a}\mathfrak{n}`, for every fractional ideal {lean}`𝔞`. -/
 theorem smul_lattice_mul {γ : GL (Fin 2) K} (hγ : γ ∈ Gamma0Component 𝔫 𝔞) :
     γ • lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K) = lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K) :=
   MulAction.mem_stabilizer_iff.mp <| Submodule.mem_stabilizer_iff_smul_le.mpr
     ⟨(smul_lattice_le_of_mem hγ).2, (smul_lattice_le_of_mem (inv_mem hγ)).2⟩
 
-/-- A matrix carrying `A ⊕ 𝔞` and `A ⊕ 𝔞𝔫` into themselves satisfies the entry conditions defining
-`Γ₀(𝔫, 𝔞)`, for invertible `𝔞`. -/
+/-- A matrix carrying $`A \oplus \mathfrak{a}` and $`A \oplus \mathfrak{a}\mathfrak{n}` into
+themselves satisfies the entry conditions defining $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`, for
+invertible {lean}`𝔞`. -/
 private theorem entries_of_smul_lattices_le (h𝔞 : IsUnit 𝔞) {γ : GL (Fin 2) K}
     (hL : γ • lattice 𝔞 ≤ lattice 𝔞)
     (hM : γ • lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K) ≤ lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K)) :
@@ -361,9 +401,11 @@ private theorem entries_of_smul_lattices_le (h𝔞 : IsUnit 𝔞) {γ : GL (Fin 
     _ = 1 := h𝔞'
 
 variable (𝔫) in
-/-- **`Γ₀(𝔫, 𝔞)` is the stabilizer of the column submodules `A ⊕ 𝔞 ⊇ A ⊕ 𝔞𝔫`** in `GL₂(K)`,
-for an invertible fractional ideal `𝔞`. For `𝔫 ≠ 0` both span `K²` over `K`, and they are lattices
-in `K²` when `𝔫` is finitely generated, as over a Noetherian domain. -/
+/-- *$`\Gamma_0(\mathfrak{n}, \mathfrak{a})` is the stabilizer of the column submodules
+$`A \oplus \mathfrak{a} \supseteq A \oplus \mathfrak{a}\mathfrak{n}`* in $`\operatorname{GL}_2(K)`,
+for an invertible fractional ideal {lean}`𝔞`. For $`\mathfrak{n} \ne 0` both span $`K^2` over
+{lean}`K`, and they are lattices in $`K^2` when {lean}`𝔫` is finitely generated, as over a
+Noetherian domain. -/
 theorem stabilizer_lattice_inf_stabilizer_lattice (h𝔞 : IsUnit 𝔞) :
     MulAction.stabilizer (GL (Fin 2) K) (lattice 𝔞) ⊓
         MulAction.stabilizer (GL (Fin 2) K) (lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K)) =
@@ -389,8 +431,9 @@ theorem stabilizer_lattice_inf_stabilizer_lattice (h𝔞 : IsUnit 𝔞) :
       Units.val_one, Matrix.det_one]
   exact mem_iff.mpr ⟨h00, h11, h01, h10, ⟨r, s, hrs, mul_comm s r ▸ hrs⟩, hr⟩
 
-/-- **The stabilizer of `A ⊕ A` is `GL₂(A)`**: an element of `GL₂(K)` fixes the column submodule
-`A ⊕ A` exactly when it is the image of an element of `GL₂(A)`. -/
+/-- *The stabilizer of $`A \oplus A` is $`\operatorname{GL}_2(A)`*: an element of
+$`\operatorname{GL}_2(K)` fixes the column submodule $`A \oplus A` exactly when it is the image of
+an element of $`\operatorname{GL}_2(A)`. -/
 theorem stabilizer_lattice_one :
     MulAction.stabilizer (GL (Fin 2) K) (lattice (1 : FractionalIdeal A⁰ K)) =
       (GeneralLinearGroup.map (algebraMap A K)).range := by
@@ -402,10 +445,13 @@ theorem stabilizer_lattice_one :
   rwa [coeIdeal_top, mul_one, inf_idem, ← map_GL2K0, GL2K0_top, ← MonoidHom.range_eq_map] at h
 
 variable (𝔫) in
-/-- **The integral elements of `Γ₀(𝔫, 𝔞)`**: an element of the image of `GL₂(A)` lies in
-`Γ₀(𝔫, 𝔞)` exactly when it fixes the column submodules `A ⊕ 𝔞` and `A ⊕ 𝔞𝔫`, for every nonzero
-fractional ideal `𝔞`. Unlike `TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice`,
-this needs no invertibility of `𝔞`, because the determinant condition comes from `GL₂(A)`. -/
+/-- *The integral elements of $`\Gamma_0(\mathfrak{n}, \mathfrak{a})`*: an element of the image of
+$`\operatorname{GL}_2(A)` lies in $`\Gamma_0(\mathfrak{n}, \mathfrak{a})` exactly when it fixes the
+column submodules $`A \oplus \mathfrak{a}` and $`A \oplus \mathfrak{a}\mathfrak{n}`, for every
+nonzero fractional ideal {lean}`𝔞`. Unlike
+{name}`TauCeti.Gamma0Component.stabilizer_lattice_inf_stabilizer_lattice`, this needs no
+invertibility of {lean}`𝔞`, because the determinant condition comes from $`\operatorname{GL}_2(A)`.
+-/
 theorem stabilizer_lattice_inf_stabilizer_lattice_inf_range (h𝔞 : 𝔞 ≠ 0) :
     MulAction.stabilizer (GL (Fin 2) K) (lattice 𝔞) ⊓
         MulAction.stabilizer (GL (Fin 2) K) (lattice (𝔞 * 𝔫 : FractionalIdeal A⁰ K)) ⊓

@@ -14,14 +14,16 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.Control.Hautus
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Eigenspaces and the observability Lyapunov equation
 
-The equation `Dᴴ * Q + Q * D + Cᴴ * C = 0` relates the real part of each eigenvalue
-of `D` to the output on its eigenspace. On the imaginary axis the output vanishes,
-and `Q` maps the eigenspace into the corresponding eigenspace of `Dᴴ`.
+The equation $`D^H Q + Q D + C^H C = 0` relates the real part of each eigenvalue
+of $`D` to the output on its eigenspace. On the imaginary axis the output vanishes,
+and $`Q` maps the eigenspace into the corresponding eigenspace of $`D^H`.
 
-If `Q` is positive definite and the spectrum avoids the imaginary axis, every nonzero
+If $`Q` is positive definite and the spectrum avoids the imaginary axis, every nonzero
 eigenvector has nonzero output. The Hautus test then gives observability.
 -/
 
@@ -34,8 +36,8 @@ namespace Matrix
 variable {n p : Type*} [Fintype n] [Fintype p]
   {D Q : Matrix n n ℂ} {C : Matrix p n ℂ} {μ : ℂ} {v : n → ℂ}
 
-/-- The Lyapunov equation evaluated on an eigenvector of `D` relates its output energy
-to the real part of the eigenvalue. This identity holds even for non-Hermitian `Q`. -/
+/-- The Lyapunov equation evaluated on an eigenvector of {lean}`D` relates its output energy
+to the real part of the eigenvalue. This identity holds even for non-Hermitian {lean}`Q`. -/
 theorem two_mul_re_mul_re_dotProduct_add_re_dotProduct_eq_zero_of_lyapunov
     (h : Dᴴ * Q + Q * D + Cᴴ * C = 0) (hv : D *ᵥ v = μ • v) :
     2 * μ.re * (star v ⬝ᵥ Q *ᵥ v).re + (star (C *ᵥ v) ⬝ᵥ C *ᵥ v).re = 0 := by
@@ -61,8 +63,8 @@ theorem mulVec_eq_zero_of_lyapunov_of_re_eq_zero
   rw [hm] at he
   linarith [(Complex.pos_iff.mp (dotProduct_star_self_pos_iff.mpr hne)).1]
 
-/-- On the imaginary axis, the Lyapunov weight `Q` maps the `μ`-eigenspace of `D`
-into the `-μ`-eigenspace of `Dᴴ`. -/
+/-- On the imaginary axis, the Lyapunov weight {lean}`Q` maps the {lean}`μ`-eigenspace of {lean}`D`
+into the $`-\mu`-eigenspace of {lean}`Dᴴ`. -/
 theorem conjTranspose_mulVec_mulVec_eq_neg_smul_of_lyapunov_of_re_eq_zero
     (h : Dᴴ * Q + Q * D + Cᴴ * C = 0) (hm : μ.re = 0) (hv : D *ᵥ v = μ • v) :
     Dᴴ *ᵥ (Q *ᵥ v) = -μ • (Q *ᵥ v) := by

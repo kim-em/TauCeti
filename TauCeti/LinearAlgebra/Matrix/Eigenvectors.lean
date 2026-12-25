@@ -13,34 +13,40 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvectors of a matrix and of its transpose
 
-The nonzero eigenvectors of a square matrix `A`, for all eigenvalues together, form the set
-`Matrix.eigenvectors A`: the vectors that are eigenvectors of `A.mulVecLin`, in the sense of
-`Module.End.HasEigenvector`, for some scalar. Over a field, a matrix and its transpose have
-eigenspaces of the same size for every scalar `c`, because both are kernels of matrices `A - c`
-and `(A - c)ᵀ` of the same rank. Over a finite field, each nonzero eigenvector has exactly one
-eigenvalue, so summing over eigenvalues shows that a matrix and its transpose have equally many
-nonzero eigenvectors. Over an infinite field the nonzero eigenvectors of any matrix are infinite
-in number or absent, so `Nat.card` counts zero of them for both, and the equality holds over every
-field. An invertible matrix and its inverse have the same nonzero eigenvectors.
+The nonzero eigenvectors of a square matrix $`A`, for all eigenvalues together, form the set
+{forward}`Matrix.eigenvectors` of $`A`: the vectors that are eigenvectors of
+{name}`Matrix.mulVecLin` of $`A`, in the sense of {name}`Module.End.HasEigenvector`, for some
+scalar. Over a field, a matrix and its transpose have eigenspaces of the same size for every
+scalar $`c`, because both are kernels of
+matrices $`A - c` and $`(A - c)^T` of the same rank. Over a finite field, each nonzero eigenvector
+has exactly one eigenvalue, so summing over eigenvalues shows that a matrix and its transpose have
+equally many nonzero eigenvectors. Over an infinite field the nonzero eigenvectors of any matrix are
+infinite in number or absent, so {name}`Nat.card` counts zero of them for both, and the equality
+holds over every field. An invertible matrix and its inverse have the same nonzero eigenvectors.
 
 ## Main definitions
 
-* `Matrix.eigenvectors A`: the nonzero vectors `v` with `A *ᵥ v = c • v` for some scalar `c`.
+* {forward}`Matrix.eigenvectors` of $`A`: the nonzero vectors $`v` with $`A v = c \cdot v` for some
+  scalar $`c`.
 
 ## Main results
 
-* `Matrix.natCard_eigenspace_transpose`: `A` and `Aᵀ` have eigenspaces of equal size.
-* `Matrix.natCard_eigenvectors_of_infinite`: over an infinite field, `Nat.card` of the nonzero
-  eigenvectors is zero.
-* `Matrix.natCard_eigenvectors_transpose`: `A` and `Aᵀ` have equally many nonzero eigenvectors.
-* `Matrix.GeneralLinearGroup.mem_eigenvectors_iff`: membership in the eigenvectors of an
+* {forward}`Matrix.natCard_eigenspace_transpose`: $`A` and $`A^T` have eigenspaces of equal size.
+* {forward}`Matrix.natCard_eigenvectors_of_infinite`: over an infinite field, {name}`Nat.card` of
+  the nonzero eigenvectors is zero.
+* {forward}`Matrix.natCard_eigenvectors_transpose`: $`A` and $`A^T` have equally many nonzero
+  eigenvectors.
+* {forward}`Matrix.GeneralLinearGroup.mem_eigenvectors_iff`: membership in the eigenvectors of an
   invertible matrix, in terms of its action on vectors.
-* `Matrix.GeneralLinearGroup.eigenvectors_inv`: an invertible matrix and its inverse have the
-  same nonzero eigenvectors.
+* {forward}`Matrix.GeneralLinearGroup.eigenvectors_inv`: an invertible matrix and its inverse have
+  the same nonzero eigenvectors.
 -/
 
 public section
@@ -50,7 +56,7 @@ namespace Matrix
 variable {n R : Type*} [Fintype n]
 
 /-- The nonzero eigenvectors of a square matrix, for all eigenvalues together: the vectors that
-are eigenvectors of `A.mulVecLin` for some scalar. -/
+are eigenvectors of {lean}`A.mulVecLin` for some scalar. -/
 def eigenvectors [CommRing R] (A : Matrix n n R) : Set (n → R) :=
   {v | ∃ c : R, Module.End.HasEigenvector A.mulVecLin c v}
 
@@ -62,7 +68,7 @@ theorem mem_eigenvectors [CommRing R] {A : Matrix n n R} {v : n → R} :
 variable {K : Type*} [Field K]
 
 /-- A matrix and its transpose have eigenspaces of equal size for every scalar: both are
-`|K| ^ (|n| - r)`, where `r` is the common rank of `A - c` and its transpose. -/
+$`|K|^{|n| - r}`, where $`r` is the common rank of $`A - c` and its transpose. -/
 theorem natCard_eigenspace_transpose (A : Matrix n n K) (c : K) :
     Nat.card (Module.End.eigenspace Aᵀ.mulVecLin c) =
       Nat.card (Module.End.eigenspace A.mulVecLin c) := by
@@ -82,7 +88,8 @@ theorem natCard_eigenspace_transpose (A : Matrix n n K) (c : K) :
   rw [key, key, htr, rank_transpose]
 
 /-- Over an infinite field the nonzero eigenvectors of a matrix are infinite in number or absent,
-because they are closed under multiplication by nonzero scalars; either way `Nat.card` is zero. -/
+because they are closed under multiplication by nonzero scalars; either way {name}`Nat.card` is
+zero. -/
 theorem natCard_eigenvectors_of_infinite [Infinite K] (A : Matrix n n K) :
     Nat.card A.eigenvectors = 0 := by
   rcases A.eigenvectors.eq_empty_or_nonempty with h | ⟨v, hv⟩
@@ -98,7 +105,7 @@ theorem natCard_eigenvectors_of_infinite [Infinite K] (A : Matrix n n K) :
   rw [mulVec_smul, hc, smul_comm]
 
 /-- A matrix and its transpose have equally many nonzero eigenvectors. Over an infinite field both
-counts are zero, as `Nat.card` of an infinite or empty set. -/
+counts are zero, as {name}`Nat.card` of an infinite or empty set. -/
 theorem natCard_eigenvectors_transpose (A : Matrix n n K) :
     Nat.card Aᵀ.eigenvectors = Nat.card A.eigenvectors := by
   cases finite_or_infinite K
@@ -136,7 +143,7 @@ namespace GeneralLinearGroup
 
 variable [DecidableEq n]
 
-/-- Membership in `Matrix.eigenvectors` for an invertible matrix, in terms of its action on
+/-- Membership in {name}`Matrix.eigenvectors` for an invertible matrix, in terms of its action on
 vectors. -/
 theorem mem_eigenvectors_iff [CommRing R] {g : GL n R} {v : n → R} :
     v ∈ eigenvectors (g : Matrix n n R) ↔ v ≠ 0 ∧ ∃ c : R, g • v = c • v := by

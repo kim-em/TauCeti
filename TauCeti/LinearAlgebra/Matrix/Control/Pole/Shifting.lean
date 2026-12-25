@@ -10,34 +10,39 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Control.Feedback
 import TauCeti.LinearAlgebra.Matrix.Control.Pole.Placement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pole placement with several inputs
 
-A pair `(A, B)` over a field is controllable if and only if feedback can assign every
-monic polynomial of the state dimension as the characteristic polynomial of `A + B * F`.
+A pair $`(A, B)` over a field is controllable if and only if feedback can assign every
+monic polynomial of the state dimension as the characteristic polynomial of $`A + B \cdot F`.
 
-For the forward implication, start at any nonzero `B v` and build a longest linearly
+For the forward implication, start at any nonzero $`B v` and build a longest linearly
 independent trajectory by choosing successive inputs. No choice at the final state can
 leave the span. This forces the span to contain the input range and be invariant under
-`A`. Extending the chosen inputs linearly gives feedback under which the single input
-`B v` generates exactly the reachable subspace, even when the original pair is not
+$`A`. Extending the chosen inputs linearly gives feedback under which the single input
+$`B v` generates exactly the reachable subspace, even when the original pair is not
 controllable. For a controllable pair, single-input pole placement now applies.
 
-The converse works over any commutative ring. In positive dimension `N` it uses just `X ^ N` and
-`X ^ N + 1`. By Cayley–Hamilton, the corresponding closed-loop matrices have `N`th powers
-`0` and `-1`. Their difference has image in the reachable subspace, which is therefore full.
+The converse works over any commutative ring. In positive dimension $`N` it uses just $`X^N` and
+$`X^N + 1`. By Cayley–Hamilton, the corresponding closed-loop matrices have $`N`th powers
+$`0` and $`-1`. Their difference has image in the reachable subspace, which is therefore full.
 
 ## Main results
 
-* `Matrix.exists_feedback_reachableSubspace_replicateCol`: Heymann's single-input reduction.
-* `Matrix.isControllable_of_forall_exists_charpoly`: pole assignment implies controllability
-  over any commutative ring.
-* `Matrix.isControllable_iff_forall_exists_charpoly`: the pole-shifting theorem over any field.
+* {forward}`Matrix.exists_feedback_reachableSubspace_replicateCol`: Heymann's single-input
+  reduction.
+* {forward}`Matrix.isControllable_of_forall_exists_charpoly`: pole assignment implies
+  controllability over any commutative ring.
+* {forward}`Matrix.isControllable_iff_forall_exists_charpoly`: the pole-shifting theorem over any
+  field.
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, second edition, Theorem 13, pp. 186–187.
+* E. D. Sontag, _Mathematical Control Theory_, second edition, Theorem 13, pp. 186–187.
 -/
 
 public section
@@ -48,7 +53,7 @@ namespace Matrix
 
 variable {n m : Type*} [Fintype n] [Fintype m]
 
-/-- Choose a longest independent trajectory starting at `b`. Every possible next
+/-- Choose a longest independent trajectory starting at {lean}`b`. Every possible next
 state then lies in the span of the states already visited. -/
 private theorem exists_maximal_independent_trajectory {K : Type*} [DivisionRing K]
     (A : Matrix n n K) (B : Matrix n m K)
@@ -81,7 +86,7 @@ private theorem exists_maximal_independent_trajectory {K : Type*} [DivisionRing 
 
 variable [DecidableEq n]
 
-/-- The span of such a trajectory contains the input range and is invariant under `A`. -/
+/-- The span of such a trajectory contains the input range and is invariant under {lean}`A`. -/
 private theorem reachableSubspace_le_span_trajectory {K : Type*} [CommRing K]
     {A : Matrix n n K} {B : Matrix n m K} {k : ℕ} {x : Fin (k + 1) → n → K}
     (hstep : ∀ i : Fin k, ∃ u, A *ᵥ x i.castSucc + B *ᵥ u = x i.succ)
@@ -104,7 +109,7 @@ private theorem reachableSubspace_le_span_trajectory {K : Type*} [CommRing K]
     rw [← hu] at hx
     exact (W.add_mem_iff_left (hB u)).mp hx
 
-/-- **Heymann's lemma** on the reachable subspace. From any nonzero input direction `B v`,
+/-- *Heymann's lemma* on the reachable subspace. From any nonzero input direction $`B v`,
 state feedback makes that direction alone generate the original reachable subspace. -/
 theorem exists_feedback_reachableSubspace_replicateCol {K : Type*} [Field K]
     (A : Matrix n n K) {B : Matrix n m K} {v : m → K} (hv : B *ᵥ v ≠ 0) :
@@ -168,7 +173,7 @@ theorem isControllable_of_forall_exists_charpoly {R : Type*} [CommRing R]
   simpa only [hp, hq, zero_mulVec, neg_mulVec, one_mulVec, sub_neg_eq_add, zero_add] using
     feedback_pow_sub_mem_reachableSubspace A B F G N x
 
-/-- **The pole-shifting theorem.** A pair is controllable if and only if state feedback
+/-- *The pole-shifting theorem.* A pair is controllable if and only if state feedback
 can assign any monic characteristic polynomial of the state dimension. -/
 theorem isControllable_iff_forall_exists_charpoly {K : Type*} [Field K]
     (A : Matrix n n K) (B : Matrix n m K) :

@@ -14,62 +14,76 @@ import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Determinant.ComplementaryMinor
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's identity for the orthogonal complement of a frame
 
-Let `A` be a commutative ring with a ring endomorphism `σ` (of any type `S` of ring
-homomorphisms), and write `Mᴴ = (M.map σ)ᵀ`. Let `J` be a square matrix indexed by `ν` and `g` a
-square matrix such that `G = gᴴ J g` has a left inverse `H`. Split the columns of `g` along an
-equivalence `e : β ⊕ α ≃ ν` into a frame `n = g_{·, β}` and the rest, and put `k = g H_{·, α}`; its
-columns are a basis of the `J`-orthogonal complement of the columns of `n`
-(`TauCeti/LinearAlgebra/Matrix/OrthogonalComplement.lean`). Then
+Let $`A` be a commutative ring with a ring endomorphism $`\sigma` (of any type $`S` of ring
+homomorphisms), and write $`M^{\mathsf H} = (\operatorname{map}(M, \sigma))^{\mathsf T}`. Let $`J`
+be a square matrix indexed by $`\nu` and $`g` a square matrix such that $`G = g^{\mathsf H} J g` has
+a left inverse $`H`. Split the columns of $`g` along an equivalence
+$`e : \beta \oplus \alpha \simeq \nu` into a frame $`n = g_{\cdot, \beta}` and the rest, and put
+$`k = g H_{\cdot, \alpha}`; its columns are a basis of the $`J`-orthogonal complement of the columns
+of $`n` ({module -checked}`TauCeti.LinearAlgebra.Matrix.OrthogonalComplement`). Then
 
-* **Jacobi's identity**: `det (kᴴ J k) = σ (det H * det (nᴴ J n))`
-  (`Matrix.det_transpose_map_mul_mul_eq_map_det_mul_det`). Indeed `kᴴ J k = (Hᴴ)_{α, α}`, and
-  Jacobi's complementary-minor identity gives `det H_{α, α} = det H * det G_{β, β}` with
-  `G_{β, β} = nᴴ J n`. If `σ` is an involution and `J` is `σ`-hermitian, `Jᴴ = J`, both
-  determinants are fixed by `σ`, and `det (kᴴ J k) = det H * det (nᴴ J n)`
-  (`Matrix.det_transpose_map_mul_mul_eq_det_mul_det`).
+* *Jacobi's identity*: $`\det(k^{\mathsf H} J k) = \sigma(\det H \cdot \det(n^{\mathsf H} J n))`
+  ({forward}`Matrix.det_transpose_map_mul_mul_eq_map_det_mul_det`). Indeed
+  $`k^{\mathsf H} J k = (H^{\mathsf H})_{\alpha, \alpha}`, and Jacobi's complementary-minor identity
+  gives $`\det H_{\alpha, \alpha} = \det H \cdot \det G_{\beta, \beta}` with
+  $`G_{\beta, \beta} = n^{\mathsf H} J n`. If $`\sigma` is an involution and $`J` is
+  $`\sigma`-hermitian, $`J^{\mathsf H} = J`, both determinants are fixed by $`\sigma`, and
+  $`\det(k^{\mathsf H} J k) = \det H \cdot \det(n^{\mathsf H} J n)`
+  ({forward}`Matrix.det_transpose_map_mul_mul_eq_det_mul_det`).
 
 Over a ring whose unimodular frames complete to invertible matrices, this applies to every frame
-`n` with a left inverse when `J` is invertible: completing `n` to an invertible `g` makes
-`gᴴ J g` invertible, which supplies `H`. Together with the change of basis
-`det ((k C)ᴴ J (k C)) = σ (det C) * det (kᴴ J k) * det C`
-(`Matrix.det_transpose_map_mul_mul_mul`) it compares the Gram determinant of a matrix `F` whose
-columns are `J`-orthogonal to `n` with that of `n`.
+$`n` with a left inverse when $`J` is invertible: completing $`n` to an invertible $`g` makes
+$`g^{\mathsf H} J g` invertible, which supplies $`H`. Together with the change of basis
+$`\det((k C)^{\mathsf H} J (k C)) = \sigma(\det C) \cdot \det(k^{\mathsf H} J k) \cdot \det C`
+({name}`Matrix.det_transpose_map_mul_mul_mul`) it compares the Gram determinant of a matrix $`F`
+whose columns are $`J`-orthogonal to $`n` with that of $`n`.
 
-For a frame given together with its annihilator, rather than by a completion to a square matrix,
-the identity reads `det (L S N) * det (Y X) = det S * (det (L N) * det (Y S⁻¹ X))` for `L X = 0` and
-`Y N = 0`, over any commutative ring.
+For a frame given together with its annihilator, rather than by a completion to a square matrix, the
+identity reads
+$`\det(L(S, N)) \cdot \det(Y(X)) = \det S \cdot (\det(L(N)) \cdot \det(Y(S^{-1}, X)))` for
+$`L X = 0` and $`Y N = 0`, over any commutative ring.
 
-Over a commutative star ring, the same frames give Jacobi's identity with an added block. For `J`
-hermitian with `J J' = 1`, `k` with a left inverse `L`, `n` with `nᴴ J k = 0`, a `ν × ρ` matrix `p`
-and a unit `c`, put `Q = J' Lᴴ`, `X = (k - Q | c⁻¹ p)`, `Y = (kᴴ J; pᴴ J (1 - Q kᴴ J))` and
-`H = J (1 + X Y)`. Conjugating `H` by `B = (Q | n)` gives `det (nᴴ (J + c⁻¹ J p pᴴ J) n)`, since
-`Bᴴ H B` is block upper triangular with diagonal blocks `1` and `nᴴ (J + c⁻¹ J p pᴴ J) n`, while
-`det H · c ^ #ρ = det J · det N₀` for the Gram matrix `N₀ = (k | p)ᴴ J (k | p)` with `c` added on
-the diagonal of the block of `p`, by `det (1 + X Y) = det (1 + Y X)`. Here `kᴴ J` is a left inverse
-of `Q`.
+Over a commutative star ring, the same frames give Jacobi's identity with an added block. For $`J`
+hermitian with $`J J' = 1`, $`k` with a left inverse $`L`, $`n` with $`n^{\mathsf H} J k = 0`, a
+$`\nu \times \rho` matrix $`p` and a unit $`c`, put $`Q = J' L^{\mathsf H}`,
+$`X = (k - Q | c^{-1} p)`, $`Y = (k^{\mathsf H} J ; p^{\mathsf H} J (1 - Q k^{\mathsf H} J))` and
+$`H = J (1 + X Y)`. Conjugating $`H` by $`B = (Q \mid n)` gives
+$`\det(n^{\mathsf H} (J + c^{-1} J p p^{\mathsf H} J) n)`, since $`B^{\mathsf H} H B` is block upper
+triangular with diagonal blocks $`1` and $`n^{\mathsf H} (J + c^{-1} J p p^{\mathsf H} J) n`, while
+$`\det H \cdot c^{|\rho|} = \det J \cdot \det N_0` for the Gram matrix
+$`N_0 = (k \mid p)^{\mathsf H} J (k \mid p)` with $`c` added on the diagonal of the block of $`p`,
+by $`\det(1 + X(Y)) = \det(1 + Y(X))`. Here $`k^{\mathsf H} J` is a left inverse of $`Q`.
 
 ## Main results
 
-* `Matrix.det_transpose_map_mul_mul_eq_map_det_mul_det`,
-  `Matrix.det_transpose_map_mul_mul_eq_det_mul_det`: Jacobi's identity between the Gram
-  determinants of `n` and of `k`, in twisted form and for a hermitian `J`.
-* `Matrix.det_mul_mul_mul_det_mul_eq`: the identity for a frame and its annihilator.
-* `Matrix.det_conjTranspose_fromCols_mul_mul_one_add_mul_mul_fromCols`,
-  `Matrix.det_mul_one_add_fromCols_mul_fromRows_mul_pow`: Jacobi's identity with an added block,
-  in matrix form: the two determinant identities for `H = J (1 + X Y)`.
+* {forward}`Matrix.det_transpose_map_mul_mul_eq_map_det_mul_det`,
+  {forward}`Matrix.det_transpose_map_mul_mul_eq_det_mul_det`: Jacobi's identity between the Gram
+  determinants of $`n` and of $`k`, in twisted form and for a hermitian $`J`.
+* {forward}`Matrix.det_mul_mul_mul_det_mul_eq`: the identity for a frame and its annihilator.
+* {forward}`Matrix.det_conjTranspose_fromCols_mul_mul_one_add_mul_mul_fromCols`,
+  {forward}`Matrix.det_mul_one_add_fromCols_mul_fromRows_mul_pow`: Jacobi's identity with an added
+  block, in matrix form: the two determinant identities for $`H = J (1 + X Y)`.
 
 ## References
 
-* C. G. J. Jacobi, *De formatione et proprietatibus determinantium*, Journal fuer die reine und
+* C. G. J. Jacobi, _De formatione et proprietatibus determinantium_, Journal fuer die reine und
   angewandte Mathematik 22 (1841), 285-318.
-* The added-block identity is adapted from `New.genIndex_det_orthogonal_mul_submoduleIndex_sq` in
-  `src/Lib/General/NumberTheory/LatticeCovolumes.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean).
+* The added-block identity is adapted from the source's lemma on the genus index, the orthogonal
+  determinant and the squared submodule index in
+  [src/Lib/General/NumberTheory/LatticeCovolumes.lean][LatticeCovolumes] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+  https://github.com/lsernau/grh-lean).
+
+[LatticeCovolumes]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/General/NumberTheory/LatticeCovolumes.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -81,11 +95,14 @@ namespace Matrix
 variable {A : Type*} [CommRing A] {S : Type*} [FunLike S A A] {σ : S}
   {ν β α : Type*} [Fintype ν] [DecidableEq ν] {J g H : Matrix ν ν A}
 
-/-- **Jacobi's identity for the orthogonal complement of a frame, twisted form.** Let `H * G = 1`
-for `G = gᴴ J g`, where `Mᴴ = (M.map σ)ᵀ`, and split the columns along `e : β ⊕ α ≃ ν` into the
-frame `n = g_{·, β}` and the basis `k = g H_{·, α}` of its `J`-orthogonal complement. Then
-`det (kᴴ J k) = σ (det H * det (nᴴ J n))`: `kᴴ J k` is the block `(Hᴴ)_{α, α}`, and Jacobi's
-complementary-minor identity gives `det H_{α, α} = det H * det G_{β, β}`. -/
+/-- *Jacobi's identity for the orthogonal complement of a frame, twisted form.* Let $`H \cdot G = 1`
+for $`G = g^{\mathsf H} J g`, where $`M^{\mathsf H} = (\operatorname{map}(M, \sigma))^{\mathsf T}`,
+and split the columns along $`e : \beta \oplus \alpha \simeq \nu` into the frame
+$`n = g_{\cdot, \beta}` and the basis $`k = g H_{\cdot, \alpha}` of its {lean}`J`-orthogonal
+complement. Then $`\det(k^{\mathsf H} J k) = \sigma(\det H \cdot \det(n^{\mathsf H} J n))`:
+$`k^{\mathsf H} J k` is the block $`(H^{\mathsf H})_{\alpha, \alpha}`, and Jacobi's
+complementary-minor identity gives $`\det H_{\alpha, \alpha} = \det H \cdot \det G_{\beta, \beta}`.
+-/
 theorem det_transpose_map_mul_mul_eq_map_det_mul_det [RingHomClass S A A] [Fintype β]
     [DecidableEq β] [Fintype α] [DecidableEq α] (hH : H * ((g.map σ)ᵀ * J * g) = 1)
     (e : β ⊕ α ≃ ν) :
@@ -112,11 +129,14 @@ theorem det_transpose_map_mul_mul_eq_map_det_mul_det [RingHomClass S A A] [Finty
   -- the block `G_{β, β}` is `nᴴ J n`
   rw [hk, det_transpose, ← hdet, hJac, transpose_map_submatrix_mul_mul_submatrix]
 
-/-- **Jacobi's identity for the orthogonal complement of a frame.** Let `σ` be an involution and
-`J` be `σ`-hermitian, `Jᴴ = J` for `Mᴴ = (M.map σ)ᵀ`; let `H * G = 1` for `G = gᴴ J g`, and split
-the columns along `e : β ⊕ α ≃ ν` into the frame `n = g_{·, β}` and the basis `k = g H_{·, α}` of
-its `J`-orthogonal complement. Then `det (kᴴ J k) = det H * det (nᴴ J n)`: the twisted form
-`Matrix.det_transpose_map_mul_mul_eq_map_det_mul_det`, where both determinants are fixed by `σ`. -/
+/-- *Jacobi's identity for the orthogonal complement of a frame.* Let {lean}`σ` be an involution and
+{lean}`J` be {lean}`σ`-hermitian, $`J^{\mathsf H} = J` for
+$`M^{\mathsf H} = (\operatorname{map}(M, \sigma))^{\mathsf T}`; let $`H \cdot G = 1` for
+$`G = g^{\mathsf H} J g`, and split the columns along $`e : \beta \oplus \alpha \simeq \nu` into the
+frame $`n = g_{\cdot, \beta}` and the basis $`k = g H_{\cdot, \alpha}` of its {lean}`J`-orthogonal
+complement. Then $`\det(k^{\mathsf H} J k) = \det H \cdot \det(n^{\mathsf H} J n)`: the twisted form
+{name}`Matrix.det_transpose_map_mul_mul_eq_map_det_mul_det`, where both determinants are fixed by
+{lean}`σ`. -/
 theorem det_transpose_map_mul_mul_eq_det_mul_det [RingHomClass S A A] [Fintype β] [DecidableEq β]
     [Fintype α] [DecidableEq α]
     (hσ : Function.Involutive σ) (hJ : (J.map σ)ᵀ = J) (hH : H * ((g.map σ)ᵀ * J * g) = 1)
@@ -138,11 +158,12 @@ section Frame
 
 variable {m p : Type*} [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p]
 
-/-- **Jacobi's identity for a frame and its annihilator.** Let `S W = 1`, let the number of columns
-of `N` (and of rows of `L`) be complementary to that of `X` (and of `Y`), along `e : m ⊕ p ≃ ν`,
-and let `L X = 0` and `Y N = 0`. Then
-`det (L S N) * det (Y X) = det S * (det (L N) * det (Y W X))`. The matrix `S` need not be
-symmetric, and the products `L N`, `Y X` need be neither symmetric nor invertible. -/
+/-- *Jacobi's identity for a frame and its annihilator.* Let {lean}`S * W = 1`, let the number of
+columns of {lean}`N` (and of rows of {lean}`L`) be complementary to that of {lean}`X` (and of
+{lean}`Y`), along $`e : m \oplus p \simeq \nu`, and let $`L X = 0` and $`Y N = 0`. Then
+$`\det(L(S, N)) \cdot \det(Y(X)) = \det S \cdot (\det(L(N)) \cdot \det(Y(W, X)))`. The matrix
+{lean}`S` need not be symmetric, and the products {lean}`L * N`, {lean}`Y * X` need be neither
+symmetric nor invertible. -/
 theorem det_mul_mul_mul_det_mul_eq {S W : Matrix ν ν A} (hSW : S * W = 1) (e : m ⊕ p ≃ ν)
     {L : Matrix m ν A} {N : Matrix ν m A} {Y : Matrix p ν A} {X : Matrix ν p A}
     (hLX : L * X = 0) (hYN : Y * N = 0) :
@@ -175,12 +196,15 @@ variable [StarRing A] {ρ : Type*} [Fintype β] [DecidableEq β] [Fintype α] [D
   [Fintype ρ] [DecidableEq ρ]
 
 omit [DecidableEq ρ] in
-/-- **Jacobi's identity with an added block, the form on `n`.** Let `J` be hermitian with
-`J J' = 1`; let `k : ν × α` have a left inverse `L`, and `n : ν × β` satisfy `nᴴ J k = 0`. For a
-`ν × ρ` matrix `p` and a scalar `a`, put `Q = J' Lᴴ`, `X = (k - Q | a p)` and
-`Y = (kᴴ J; pᴴ J (1 - Q kᴴ J))`. Then conjugating `H = J (1 + X Y)` by `B = (Q | n)` gives
-`det (Bᴴ H B) = det (nᴴ (J + a J p pᴴ J) n)`: `Bᴴ H B` is block upper triangular with diagonal
-blocks `1` and `nᴴ (J + a J p pᴴ J) n`. -/
+/-- *Jacobi's identity with an added block, the form on {lean}`n`.* Let {lean}`J` be hermitian with
+$`J J' = 1`; let $`k : \nu \times \alpha` have a left inverse {lean}`L`, and $`n : \nu \times \beta`
+satisfy {forward_lean}`nᴴ J k = 0`. For a $`\nu \times \rho` matrix {lean}`p` and a scalar
+{lean}`a`, put $`Q = J' L^{\mathsf H}`, $`X = (k - Q \mid a p)` and
+$`Y = (k^{\mathsf H} J ; p^{\mathsf H} J (1 - Q k^{\mathsf H} J))`. Then conjugating
+$`H = J (1 + X Y)` by $`B = (Q \mid n)` gives
+$`\det(B^{\mathsf H} H B) = \det(n^{\mathsf H} (J + a J p p^{\mathsf H} J) n)`: $`B^{\mathsf H} H B`
+is block upper triangular with diagonal blocks $`1` and
+$`n^{\mathsf H} (J + a J p p^{\mathsf H} J) n`. -/
 theorem det_conjTranspose_fromCols_mul_mul_one_add_mul_mul_fromCols {J J' : Matrix ν ν A}
     {k : Matrix ν α A} {L : Matrix α ν A} {n : Matrix ν β A} (hJ : J.IsHermitian)
     (hJJ' : J * J' = 1) (hLk : L * k = 1) (hnk : nᴴ * J * k = 0) (p : Matrix ν ρ A) (a : A) :
@@ -209,12 +233,14 @@ theorem det_conjTranspose_fromCols_mul_mul_one_add_mul_mul_fromCols {J J' : Matr
   rw [hB, det_fromBlocks_zero₂₁, det_one, one_mul]
   simp only [Matrix.mul_assoc]
 
-/-- **Jacobi's identity with an added block, the Gram matrix.** Let `J J' = 1` and let `k : ν × α`
-have a left inverse `L`. For a `ν × ρ` matrix `p` and a unit `c`, put `Q = J' Lᴴ`,
-`X = (k - Q | c⁻¹ p)` and `Y = (kᴴ J; pᴴ J (1 - Q kᴴ J))`. Then `H = J (1 + X Y)` satisfies
-`det H · c ^ #ρ = det J · det N₀`, where `N₀` is the Gram matrix `(k | p)ᴴ J (k | p)` with `c`
-added on the diagonal of the block of `p`: `det (1 + X Y) = det (1 + Y X)`, and `1 + Y X` is `N₀`
-up to block triangular factors of determinants `1` and `c⁻¹ ^ #ρ`. -/
+/-- *Jacobi's identity with an added block, the Gram matrix.* Let $`J J' = 1` and let
+$`k : \nu \times \alpha` have a left inverse {lean}`L`. For a $`\nu \times \rho` matrix {lean}`p`
+and a unit {lean}`c`, put $`Q = J' L^{\mathsf H}`, $`X = (k - Q | c^{-1} p)` and
+$`Y = (k^{\mathsf H} J ; p^{\mathsf H} J (1 - Q k^{\mathsf H} J))`. Then $`H = J (1 + X Y)`
+satisfies $`\det H \cdot c^{|\rho|} = \det J \cdot \det N_0`, where $`N_0` is the Gram matrix
+$`(k \mid p)^{\mathsf H} J (k \mid p)` with {lean}`c` added on the diagonal of the block of
+{lean}`p`: $`\det(1 + X(Y)) = \det(1 + Y(X))`, and $`1 + Y X` is $`N_0` up to block triangular
+factors of determinants $`1` and $`(c^{-1})^{|\rho|}`. -/
 theorem det_mul_one_add_fromCols_mul_fromRows_mul_pow {J J' : Matrix ν ν A} {k : Matrix ν α A}
     {L : Matrix α ν A} (hJJ' : J * J' = 1) (hLk : L * k = 1) (p : Matrix ν ρ A) (c : Aˣ) :
     det (J * (1 + fromCols (k - J' * Lᴴ) (((c⁻¹ : Aˣ) : A) • p) *

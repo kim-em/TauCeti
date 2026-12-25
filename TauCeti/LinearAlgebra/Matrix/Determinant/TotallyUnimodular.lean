@@ -10,30 +10,33 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import TauCeti.LinearAlgebra.Matrix.SuperdiagonalShift
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally unimodular matrices: signed incidence and interval matrices
 
-This file proves two classical sufficient criteria for `Matrix.IsTotallyUnimodular`.
+This file proves two classical sufficient criteria for {name}`Matrix.IsTotallyUnimodular`.
 
-1. **Signed incidence matrices.** If every column of `A` has the form
-   `P.indicator 1 - N.indicator 1` with `P` and `N` subsingletons, that is, every column
-   has at most one entry `1`, at most one entry `-1` and zeros elsewhere, then `A` is totally
-   unimodular. The incidence matrix of a directed graph is the basic example. The proof is
-   Poincaré's induction: a square submatrix either has a column with at most one nonzero
-   entry, along which one expands, or all its columns sum to zero, so its determinant
-   vanishes.
-2. **Interval matrices.** If the rows of `A` are indexed by a linear order and every column of
-   `A` is the indicator of an order-connected set of rows (the *consecutive-ones property* for
-   columns), then `A` is totally unimodular. After sorting the rows of a square submatrix, its
-   columns are indicators of intervals; the row-difference operator
-   `1 - TauCeti.superdiagonalShift k`, which has determinant one, turns each such column into
-   one with at most one `1` and at most one `-1`, and the first criterion applies.
+1. *Signed incidence matrices.* If every column of $`A` has the form
+   $`\operatorname{indicator}(P, 1) - \operatorname{indicator}(N, 1)` with $`P` and $`N`
+   subsingletons, that is, every column has at most one entry $`1`, at most one entry $`-1` and
+   zeros elsewhere, then $`A` is totally unimodular. The incidence matrix of a directed graph is the
+   basic example. The proof is Poincaré's induction: a square submatrix either has a column with at
+   most one nonzero entry, along which one expands, or all its columns sum to zero, so its
+   determinant vanishes.
+2. *Interval matrices.* If the rows of $`A` are indexed by a linear order and every column of $`A`
+   is the indicator of an order-connected set of rows (the _consecutive-ones property_ for columns),
+   then $`A` is totally unimodular. After sorting the rows of a square submatrix, its columns are
+   indicators of intervals; the row-difference operator the identity minus
+   {name}`TauCeti.superdiagonalShift` $`k`, which has determinant one, turns each such column into
+   one with at most one $`1` and at most one $`-1`, and the first criterion applies.
 
 Multiplying the rows of a totally unimodular matrix by signs keeps it totally unimodular; this
 turns the incidence matrix of a bipartite graph into a signed incidence matrix.
 
-A nonsingular square submatrix of a totally unimodular matrix has determinant `1` or `-1`, a unit;
+A nonsingular square submatrix of a totally unimodular matrix has determinant $`1` or $`-1`, a unit;
 this is what makes Cramer's rule produce integer solutions.
 
 Interval matrices are the constraint matrices of the type-A Kostant partition function in
@@ -42,22 +45,22 @@ partition counts are piecewise polynomial.
 
 ## Main results
 
-* `Matrix.isTotallyUnimodular_of_col_eq_indicator_sub_indicator`: matrices whose columns have at
-  most one `1`, at most one `-1` and zeros elsewhere are totally unimodular.
-* `Matrix.isTotallyUnimodular_of_col_eq_indicator_ordConnected`: matrices whose columns are
+* {forward}`Matrix.isTotallyUnimodular_of_col_eq_indicator_sub_indicator`: matrices whose columns
+  have at most one $`1`, at most one $`-1` and zeros elsewhere are totally unimodular.
+* {forward}`Matrix.isTotallyUnimodular_of_col_eq_indicator_ordConnected`: matrices whose columns are
   indicators of order-connected sets of rows are totally unimodular.
-* `Matrix.IsTotallyUnimodular.signType_mul`: multiplying the rows by signs preserves total
+* {forward}`Matrix.IsTotallyUnimodular.signType_mul`: multiplying the rows by signs preserves total
   unimodularity.
-* `Matrix.IsTotallyUnimodular.fromRows_neg`: a totally unimodular matrix stacked on its negative
-  is totally unimodular.
-* `Matrix.IsTotallyUnimodular.isUnit_det_submatrix`: a nonzero square minor of a totally
+* {forward}`Matrix.IsTotallyUnimodular.fromRows_neg`: a totally unimodular matrix stacked on its
+  negative is totally unimodular.
+* {forward}`Matrix.IsTotallyUnimodular.isUnit_det_submatrix`: a nonzero square minor of a totally
   unimodular matrix is a unit.
 
 ## References
 
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, 1986, §19.3.
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, 1986, §19.3.
 * S. Billey, V. Guillemin and E. Rassart, *A vector partition function for the multiplicities
-  of `sl_k ℂ`*, J. Algebra **278** (2004), 251–293, Lemma 1.6.
+  of $`sl_k \mathbb{C}`*, J. Algebra *278* (2004), 251–293, Lemma 1.6.
 -/
 
 public section
@@ -68,8 +71,8 @@ namespace Matrix
 
 variable {m n R : Type*} [CommRing R]
 
-/-- A column of the form `P.indicator 1 - N.indicator 1` with `P`, `N` subsingletons is preserved
-by restricting the rows along an injective map. -/
+/-- A column of the form $`\operatorname{indicator}(P, 1) - \operatorname{indicator}(N, 1)` with
+$`P`, $`N` subsingletons is preserved by restricting the rows along an injective map. -/
 private theorem exists_col_eq_indicator_sub_indicator_comp {k : Type*} {f : k → m}
     (hf : Injective f) {c : m → R}
     (hc : ∃ P N : Set m, P.Subsingleton ∧ N.Subsingleton ∧
@@ -80,8 +83,8 @@ private theorem exists_col_eq_indicator_sub_indicator_comp {k : Type*} {f : k �
   refine ⟨f ⁻¹' P, f ⁻¹' N, hP.preimage hf, hN.preimage hf, fun i ↦ ?_⟩
   simp only [hc, ← Set.indicator_comp_right, Pi.one_comp]
 
-/-- A column of the form `P.indicator 1 - N.indicator 1` with `P`, `N` nonempty subsingletons sums
-to zero. -/
+/-- A column of the form $`\operatorname{indicator}(P, 1) - \operatorname{indicator}(N, 1)` with
+{lean}`P`, {lean}`N` nonempty subsingletons sums to zero. -/
 private theorem sum_indicator_sub_indicator_eq_zero {k : Type*} [Fintype k] {P N : Set k}
     (hP : P.Subsingleton) (hN : N.Subsingleton) (hP₀ : P.Nonempty) (hN₀ : N.Nonempty) :
     ∑ i, (P.indicator (1 : k → R) i - N.indicator 1 i) = 0 := by
@@ -91,7 +94,7 @@ private theorem sum_indicator_sub_indicator_eq_zero {k : Type*} [Fintype k] {P N
   simp [Finset.sum_sub_distrib]
 
 /-- If one column of a square matrix vanishes outside one row and the corresponding entry and
-complementary minor have determinant in the range of `SignType.cast`, so does the matrix. -/
+complementary minor have determinant in the range of {name}`SignType.cast`, so does the matrix. -/
 private theorem det_mem_range_signType_cast_of_col {k : ℕ}
     {M : Matrix (Fin (k + 1)) (Fin (k + 1)) R}
     {a j : Fin (k + 1)} (hcol : ∀ i, i ≠ a → M i j = 0) (ha : M a j ∈ Set.range SignType.cast)
@@ -102,9 +105,9 @@ private theorem det_mem_range_signType_cast_of_col {k : ℕ}
   rw [det_succ_column M j, Fintype.sum_eq_single a fun i hi ↦ by simp [hcol i hi]]
   exact ⟨(-1) ^ ((a : ℕ) + j) * s * t, by simp [hs, ht]⟩
 
-/-- The square case of `isTotallyUnimodular_of_col_eq_indicator_sub_indicator`, by induction on
-the size: either some column has at most one nonzero entry, and one expands along it, or every
-column sums to zero and the determinant vanishes. -/
+/-- The square case of {forward}`isTotallyUnimodular_of_col_eq_indicator_sub_indicator`, by
+induction on the size: either some column has at most one nonzero entry, and one expands along it,
+or every column sums to zero and the determinant vanishes. -/
 private theorem det_mem_range_signType_cast_of_col_eq_indicator_sub_indicator :
     ∀ (k : ℕ) (M : Matrix (Fin k) (Fin k) R),
       (∀ j, ∃ P N : Set (Fin k), P.Subsingleton ∧ N.Subsingleton ∧
@@ -145,10 +148,10 @@ private theorem det_mem_range_signType_cast_of_col_eq_indicator_sub_indicator :
         exact exists_col_eq_indicator_sub_indicator_comp Fin.succAbove_right_injective
           ⟨P _, N _, hP _, hN _, hPN _⟩
 
-/-- **Signed incidence matrices are totally unimodular.** A matrix each of whose columns has at
-most one entry `1`, at most one entry `-1`, and zeros elsewhere, is totally unimodular. Each
-column is written as `P.indicator 1 - N.indicator 1` for subsingletons `P` and `N` of rows; the
-incidence matrix of a directed graph has this form. -/
+/-- *Signed incidence matrices are totally unimodular.* A matrix each of whose columns has at most
+one entry $`1`, at most one entry $`-1`, and zeros elsewhere, is totally unimodular. Each column is
+written as $`\operatorname{indicator}(P, 1) - \operatorname{indicator}(N, 1)` for subsingletons $`P`
+and $`N` of rows; the incidence matrix of a directed graph has this form. -/
 theorem isTotallyUnimodular_of_col_eq_indicator_sub_indicator {A : Matrix m n R}
     (hA : ∀ j, ∃ P N : Set m, P.Subsingleton ∧ N.Subsingleton ∧
       ∀ i, A i j = P.indicator 1 i - N.indicator 1 i) :
@@ -156,10 +159,10 @@ theorem isTotallyUnimodular_of_col_eq_indicator_sub_indicator {A : Matrix m n R}
   det_mem_range_signType_cast_of_col_eq_indicator_sub_indicator k _ fun j ↦
     exists_col_eq_indicator_sub_indicator_comp hf (hA (g j))
 
-/-- The difference of the indicators of an order-connected set `t ⊆ Fin k` at consecutive
-positions `i` and `i + 1` (the latter read as `0` past the end) has the form
-`P.indicator 1 - N.indicator 1` for subsingletons `P` and `N`: `P` is the last element of `t`
-and `N` the position just before the first one. -/
+/-- The difference of the indicators of an order-connected set {lean}`(t : Set (Fin k))` at
+consecutive positions $`i` and $`i + 1` (the latter read as $`0` past the end) has the form
+$`\operatorname{indicator}(P, 1) - \operatorname{indicator}(N, 1)` for subsingletons $`P` and $`N`:
+$`P` is the last element of {lean}`t` and $`N` the position just before the first one. -/
 private theorem exists_indicator_sub_indicator_succ {k : ℕ} {t : Set (Fin k)}
     (ht : t.OrdConnected) :
     ∃ P N : Set (Fin k), P.Subsingleton ∧ N.Subsingleton ∧ ∀ i : Fin k,
@@ -188,9 +191,9 @@ private theorem exists_indicator_sub_indicator_succ {k : ℕ} {t : Set (Fin k)}
     · by_cases hs : (⟨i + 1, h⟩ : Fin k) ∈ t <;> simp [Set.indicator, hi, h, hs]
     · simp [Set.indicator, hi, h]
 
-/-- The square case of `isTotallyUnimodular_of_col_eq_indicator_ordConnected` with sorted rows:
-the row-difference operator `1 - superdiagonalShift k` has determinant one and makes every column
-a difference of indicators of subsingletons. -/
+/-- The square case of {forward}`isTotallyUnimodular_of_col_eq_indicator_ordConnected` with sorted
+rows: the row-difference operator $`1 - \operatorname{superdiagonalShift}(k)` has determinant one
+and makes every column a difference of indicators of subsingletons. -/
 private theorem det_mem_range_signType_cast_of_col_eq_indicator_ordConnected {k : ℕ}
     (B : Matrix (Fin k) (Fin k) R)
     (hB : ∀ j, ∃ t : Set (Fin k), t.OrdConnected ∧ ∀ i, B i j = t.indicator 1 i) :
@@ -207,7 +210,7 @@ private theorem det_mem_range_signType_cast_of_col_eq_indicator_ordConnected {k 
       split_ifs <;> simp [hBt]
   simpa [det_mul, hD] using (isTotallyUnimodular_iff _).1 hC k id id
 
-/-- **Interval matrices are totally unimodular.** If the rows are indexed by a linear order and
+/-- *Interval matrices are totally unimodular.* If the rows are indexed by a linear order and
 every column is the indicator of an order-connected set of rows (the consecutive-ones property
 for columns), the matrix is totally unimodular. -/
 theorem isTotallyUnimodular_of_col_eq_indicator_ordConnected [LinearOrder m] {A : Matrix m n R}
@@ -231,8 +234,8 @@ theorem isTotallyUnimodular_of_col_eq_indicator_ordConnected [LinearOrder m] {A 
   · exact ⟨s, by simp [h]⟩
   · exact ⟨-s, by simp [h]⟩
 
-/-- Multiplying each row of a totally unimodular matrix by a sign `0`, `1` or `-1` gives a totally
-unimodular matrix: every square minor is multiplied by a product of signs. -/
+/-- Multiplying each row of a totally unimodular matrix by a sign $`0`, $`1` or $`-1` gives a
+totally unimodular matrix: every square minor is multiplied by a product of signs. -/
 theorem IsTotallyUnimodular.signType_mul {A : Matrix m n R} (hA : A.IsTotallyUnimodular)
     (s : m → SignType) : (of fun i j ↦ (s i : R) * A i j).IsTotallyUnimodular := by
   intro k f g hf hg
@@ -248,7 +251,8 @@ theorem IsTotallyUnimodular.signType_mul {A : Matrix m n R} (hA : A.IsTotallyUni
   exact map_prod (SignType.castHom : SignType →*₀ R) _ _
 
 /-- Stacking a totally unimodular matrix on its negative gives a totally unimodular matrix:
-`fromRows A (-A)` is `fromRows A A` with the rows of the second block multiplied by `-1`. -/
+{lean}`fromRows A (-A)` is {lean}`fromRows A A` with the rows of the second block multiplied by
+$`-1`. -/
 theorem IsTotallyUnimodular.fromRows_neg {A : Matrix m n R} (hA : A.IsTotallyUnimodular) :
     (fromRows A (-A)).IsTotallyUnimodular := by
   have h : fromRows A (-A) = of fun i j ↦

@@ -12,52 +12,63 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.Order.WellFoundedSet
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsingular matrices with rows from a separating set
 
-Let `R : S →+* D` be a ring homomorphism from a commutative ring `S` to a nontrivial
-non-associative semiring `D`, and let `X : Set (d → S)` be a set of vectors over `S` indexed by a
-finite type `d`. Suppose `X` separates vectors modulo `R` in the sense that whenever `t : d → S`
-satisfies `R (t ⬝ᵥ x) = 0` for all `x ∈ X`, we have `R (t i) = 0` for all `i : d`. Then there
-exists a square matrix `N : Matrix d d S` whose rows all lie in `X` and whose determinant has
-nonzero image `R N.det ≠ 0` (`Matrix.exists_map_det_ne_zero_of_forall_dotProduct_eq_zero`).
+Let $`R` (a ring homomorphism from $`S` to $`D`) be a ring homomorphism from a commutative ring $`S`
+to a nontrivial non-associative semiring $`D`, and let $`X \subseteq (d \to S)` be a set of vectors
+over $`S` indexed by a finite type $`d`. Suppose $`X` separates vectors modulo $`R` in the sense
+that whenever $`t : d \to S` satisfies $`R(t \cdot x) = 0` for all $`x \in X`, we have
+$`R(t(i)) = 0` for all $`i : d`. Then there exists a square matrix $`N \in S^{d \times d}` whose
+rows all lie in $`X` and whose determinant has nonzero image $`R(\det N) \ne 0`
+({forward}`Matrix.exists_map_det_ne_zero_of_forall_dotProduct_eq_zero`).
 
-The proof picks a matrix `N` with `R N.det ≠ 0` maximizing the set `{k | N k ∈ X}` of rows lying
-in `X` (starting from the identity matrix). If some row `k` is not in `X`, replacing row `k` by
-any `x ∈ X` produces a matrix with strictly more rows in `X`, so `R` kills its determinant
-`((N.adjugate · k) ⬝ᵥ x)`. By the separation hypothesis `R` kills the entire `k`-th column of
-`N.adjugate`, contradicting `R N.det ≠ 0` via the cofactor expansion along row `k`.
+The proof picks a matrix $`N` with $`R(\det N) \ne 0` maximizing the set $`\{k \mid N(k) \in X\}` of
+rows lying in $`X` (starting from the identity matrix). If some row $`k` is not in $`X`, replacing
+row $`k` by any $`x \in X` produces a matrix with strictly more rows in $`X`, so $`R` kills its
+determinant $`(\operatorname{adjugate}(N)_{\cdot, k} \cdot x)`. By the separation hypothesis $`R`
+kills the entire $`k`-th column of $`\operatorname{adjugate}(N)`, contradicting $`R(\det N) \ne 0`
+via the cofactor expansion along row $`k`.
 
-Conversely, when `D` is a commutative ring and `R N.det` is a non-zero-divisor, any `t : d → S`
-with `R (t ⬝ᵥ N k) = 0` for all `k` satisfies `R (t i) = 0` for all `i`
-(`Matrix.forall_map_eq_zero_of_map_det_mem_nonZeroDivisors`). Over an integral domain `D`,
-separation modulo `R` is therefore equivalent to the existence of a square matrix with rows in `X`
-and `R N.det ≠ 0` (`Matrix.exists_map_det_ne_zero_iff`).
+Conversely, when $`D` is a commutative ring and $`R(\det N)` is a non-zero-divisor, any
+$`t : d \to S` with $`R(t \cdot N(k)) = 0` for all $`k` satisfies $`R(t(i)) = 0` for all $`i`
+({forward}`Matrix.forall_map_eq_zero_of_map_det_mem_nonZeroDivisors`). Over an integral domain $`D`,
+separation modulo $`R` is therefore equivalent to the existence of a square matrix with rows in $`X`
+and $`R(\det N) \ne 0` ({forward}`Matrix.exists_map_det_ne_zero_iff`).
 
 ## Main results
 
-* `Matrix.exists_map_det_ne_zero_of_forall_dotProduct_eq_zero`: a separating set `X ⊆ d → S`
-  modulo `R : S →+* D` contains the rows of a matrix `N` with `R N.det ≠ 0`.
-* `Matrix.exists_map_det_ne_zero_and_mulVec_eq_linearMap`: functional-row form for a separating
-  family of `S`-linear functionals `f : ι → (A →ₗ[S] S)` applied to rows of a matrix `Q` over an
-  `S`-algebra `A`.
-* `Matrix.exists_map_det_ne_zero_cols_of_forall_dotProduct_eq_zero`: the column version.
-* `Matrix.exists_det_ne_zero_of_forall_dotProduct_eq_zero`,
-  `Matrix.exists_det_ne_zero_cols_of_forall_dotProduct_eq_zero`: specializations to `R = id`.
-* `Matrix.forall_map_eq_zero_of_map_det_mem_nonZeroDivisors`: converse when `R N.det` is a
-  non-zero-divisor in a commutative ring `D`.
-* `Matrix.exists_map_det_ne_zero_iff`, `Matrix.exists_det_ne_zero_iff`: equivalence between
-  separation and the existence of a matrix with rows in `X` and nonzero (mapped) determinant over
-  an integral domain.
+* {forward}`Matrix.exists_map_det_ne_zero_of_forall_dotProduct_eq_zero`: a separating set
+  $`X \subseteq d \to S` modulo $`R` (a ring homomorphism from $`S` to $`D`) contains the rows of a
+  matrix $`N` with $`R(\det N) \ne 0`.
+* {forward}`Matrix.exists_map_det_ne_zero_and_mulVec_eq_linearMap`: functional-row form for a
+  separating family of $`S`-linear functionals $`(f_i)_{i \in \iota}` on $`A` applied to rows of a
+  matrix $`Q` over an $`S`-algebra $`A`.
+* {forward}`Matrix.exists_map_det_ne_zero_cols_of_forall_dotProduct_eq_zero`: the column version.
+* {forward}`Matrix.exists_det_ne_zero_of_forall_dotProduct_eq_zero`,
+  {forward}`Matrix.exists_det_ne_zero_cols_of_forall_dotProduct_eq_zero`: specializations to
+  $`R = \operatorname{id}`.
+* {forward}`Matrix.forall_map_eq_zero_of_map_det_mem_nonZeroDivisors`: converse when $`R(\det N)` is
+  a non-zero-divisor in a commutative ring $`D`.
+* {forward}`Matrix.exists_map_det_ne_zero_iff`, {forward}`Matrix.exists_det_ne_zero_iff`:
+  equivalence between separation and the existence of a matrix with rows in $`X` and nonzero
+  (mapped) determinant over an integral domain.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean` (`New.Lift.Chart.exists_det_ne_zero` and
-`exists_det_ne_zero_and_mulVec_eq_coord`), generalized to `[NonAssocSemiring D]` and complemented
-with the column form, `R = id` specializations, and the integral-domain equivalence.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean][PeriodMatrixFrame] (the source's
+determinant lemma for charts and its companion lemma for coordinates of matrix–vector products),
+generalized to {forward_lean}`[NonAssocSemiring D]` and complemented with the column form,
+$`R = \operatorname{id}` specializations, and the integral-domain equivalence.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixFrame]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean
 -/
 
 public section
@@ -66,9 +77,10 @@ namespace Matrix
 
 variable {d S : Type*} [Fintype d] [DecidableEq d] [CommRing S]
 
-/-- Let `R : S →+* D` be a homomorphism from a commutative ring to a nontrivial non-associative
-semiring and `X` a set of vectors over `S`. If `R (t ⬝ᵥ x) = 0` for all `x ∈ X` forces
-`R (t i) = 0` for all `i`, then some square matrix `N` with rows in `X` has `R N.det ≠ 0`. -/
+/-- Let {lean}`R : S →+* D` be a homomorphism from a commutative ring to a nontrivial
+non-associative semiring and {lean}`X` a set of vectors over {lean}`S`. If $`R(t \cdot x) = 0` for
+all $`x \in X` forces $`R(t(i)) = 0` for all $`i`, then some square matrix $`N` with rows in
+{lean}`X` has $`R(\det N) \ne 0`. -/
 theorem exists_map_det_ne_zero_of_forall_dotProduct_eq_zero {D : Type*} [NonAssocSemiring D]
     [Nontrivial D] (R : S →+* D) (X : Set (d → S))
     (hsep : ∀ t : d → S, (∀ x ∈ X, R (t ⬝ᵥ x) = 0) → ∀ i : d, R (t i) = 0) :
@@ -91,9 +103,10 @@ theorem exists_map_det_ne_zero_of_forall_dotProduct_eq_zero {D : Type*} [NonAsso
   have hcol : ∀ i : d, R (N.adjugate i k) = 0 := hsep (N.adjugate · k) hkill
   simp [N.det_eq_sum_mul_adjugate_row k, hcol]
 
-/-- If a family of `S`-linear functionals `f : ι → (A →ₗ[S] S)` separates vectors modulo
-`R : S →+* D` after multiplication by `Q : Matrix d d A`, then some square matrix `N` over `S`
-with `R N.det ≠ 0` has `(N *ᵥ t) k = f (σ k) ((Q *ᵥ (algebraMap S A ∘ t)) (τ k))`. -/
+/-- If a family of {lean}`S`-linear functionals {lean}`f : ι → (A →ₗ[S] S)` separates vectors modulo
+{lean}`R : S →+* D` after multiplication by {lean}`Q : Matrix d d A`, then some square matrix $`N`
+over {lean}`S` with $`R(\det N) \ne 0` has
+$`(N t)(k) = f(\sigma(k))((Q (\operatorname{algebraMap} \circ t))(\tau(k)))`. -/
 theorem exists_map_det_ne_zero_and_mulVec_eq_linearMap {A D ι : Type*}
     [Semiring A] [Algebra S A] [NonAssocSemiring D] [Nontrivial D]
     (R : S →+* D) (f : ι → (A →ₗ[S] S)) (Q : Matrix d d A)
@@ -115,8 +128,9 @@ theorem exists_map_det_ne_zero_and_mulVec_eq_linearMap {A D ι : Type*}
   choose σ τ hστ using hrows
   exact ⟨N, σ, τ, hN, fun k t ↦ by rw [mulVec, dotProduct_comm, ← hστ k, hdot]⟩
 
-/-- Column form of `Matrix.exists_map_det_ne_zero_of_forall_dotProduct_eq_zero`: under the same
-separation hypothesis, some square matrix `N` with columns in `X` has `R N.det ≠ 0`. -/
+/-- Column form of {name}`Matrix.exists_map_det_ne_zero_of_forall_dotProduct_eq_zero`: under the
+same separation hypothesis, some square matrix $`N` with columns in {lean}`X` has
+$`R(\det N) \ne 0`. -/
 theorem exists_map_det_ne_zero_cols_of_forall_dotProduct_eq_zero {D : Type*} [NonAssocSemiring D]
     [Nontrivial D] (R : S →+* D) (X : Set (d → S))
     (hsep : ∀ t : d → S, (∀ x ∈ X, R (t ⬝ᵥ x) = 0) → ∀ i : d, R (t i) = 0) :
@@ -124,23 +138,25 @@ theorem exists_map_det_ne_zero_cols_of_forall_dotProduct_eq_zero {D : Type*} [No
   obtain ⟨N, hN, hrows⟩ := exists_map_det_ne_zero_of_forall_dotProduct_eq_zero R X hsep
   exact ⟨Nᵀ, by simpa [det_transpose] using hN, hrows⟩
 
-/-- Over a nontrivial commutative ring `S`, if a set `X` of vectors separates vectors by dot product
-(`(∀ x ∈ X, t ⬝ᵥ x = 0) → t = 0`), then some square matrix `N` with rows in `X` has `N.det ≠ 0`. -/
+/-- Over a nontrivial commutative ring {lean}`S`, if a set {lean}`X` of vectors separates vectors by
+dot product ({lean}`∀ t : d → S, (∀ x ∈ X, t ⬝ᵥ x = 0) → t = 0`), then some square matrix $`N` with
+rows in {lean}`X` has $`\det N \ne 0`. -/
 theorem exists_det_ne_zero_of_forall_dotProduct_eq_zero [Nontrivial S] (X : Set (d → S))
     (hsep : ∀ t : d → S, (∀ x ∈ X, t ⬝ᵥ x = 0) → t = 0) :
     ∃ N : Matrix d d S, N.det ≠ 0 ∧ ∀ k : d, N k ∈ X :=
   exists_map_det_ne_zero_of_forall_dotProduct_eq_zero (RingHom.id S) X fun t ht ↦
     congrFun (hsep t ht)
 
-/-- Column form of `Matrix.exists_det_ne_zero_of_forall_dotProduct_eq_zero`. -/
+/-- Column form of {name}`Matrix.exists_det_ne_zero_of_forall_dotProduct_eq_zero`. -/
 theorem exists_det_ne_zero_cols_of_forall_dotProduct_eq_zero [Nontrivial S] (X : Set (d → S))
     (hsep : ∀ t : d → S, (∀ x ∈ X, t ⬝ᵥ x = 0) → t = 0) :
     ∃ N : Matrix d d S, N.det ≠ 0 ∧ ∀ k : d, (N · k) ∈ X :=
   exists_map_det_ne_zero_cols_of_forall_dotProduct_eq_zero (RingHom.id S) X fun t ht ↦
     congrFun (hsep t ht)
 
-/-- Conversely, for a homomorphism `R : S →+* D` between commutative rings, if `R N.det` is a
-non-zero-divisor in `D` and `R (t ⬝ᵥ N k) = 0` for every row `k`, then `R (t i) = 0` for all `i`.
+/-- Conversely, for a homomorphism {lean}`R : S →+* D` between commutative rings, if {lean}`R N.det`
+is a non-zero-divisor in {lean}`D` and $`R(t \cdot N(k)) = 0` for every row $`k`, then
+{lean}`R (t i) = 0` for all {lean}`i`.
 -/
 theorem forall_map_eq_zero_of_map_det_mem_nonZeroDivisors {D : Type*} [CommRing D] (R : S →+* D)
     {N : Matrix d d S} (hN : R N.det ∈ nonZeroDivisors D) {t : d → S}
@@ -152,8 +168,9 @@ theorem forall_map_eq_zero_of_map_det_mem_nonZeroDivisors {D : Type*} [CommRing 
     (eq_zero_of_det_mem_nonZeroDivisors_of_mulVec_eq_zero
       (by rwa [← RingHom.mapMatrix_apply, ← RingHom.map_det]) hmul) i
 
-/-- Over an integral domain `D`, a set `X` of vectors over `S` contains the rows of a square matrix
-`N` with `R N.det ≠ 0` if and only if `X` separates vectors modulo `R`. -/
+/-- Over an integral domain {lean}`D`, a set {lean}`X` of vectors over {lean}`S` contains the rows
+of a square matrix $`N` with $`R(\det N) \ne 0` if and only if {lean}`X` separates vectors modulo
+{lean}`R`. -/
 theorem exists_map_det_ne_zero_iff {D : Type*} [CommRing D] [IsDomain D] (R : S →+* D)
     (X : Set (d → S)) :
     (∃ N : Matrix d d S, R N.det ≠ 0 ∧ ∀ k : d, N k ∈ X) ↔
@@ -162,8 +179,8 @@ theorem exists_map_det_ne_zero_iff {D : Type*} [CommRing D] [IsDomain D] (R : S 
       (mem_nonZeroDivisors_of_ne_zero hN) fun k ↦ ht _ (hNX k),
     exists_map_det_ne_zero_of_forall_dotProduct_eq_zero R X⟩
 
-/-- Over an integral domain `S`, a set `X` of vectors contains the rows of a nonsingular square
-matrix if and only if `X` separates vectors by dot product. -/
+/-- Over an integral domain {lean}`S`, a set {lean}`X` of vectors contains the rows of a nonsingular
+square matrix if and only if {lean}`X` separates vectors by dot product. -/
 theorem exists_det_ne_zero_iff [IsDomain S] (X : Set (d → S)) :
     (∃ N : Matrix d d S, N.det ≠ 0 ∧ ∀ k : d, N k ∈ X) ↔
       ∀ t : d → S, (∀ x ∈ X, t ⬝ᵥ x = 0) → t = 0 := by

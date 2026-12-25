@@ -10,17 +10,21 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.RingTheory.Polynomial.IsIntegral
 import TauCeti.LinearAlgebra.Charpoly.Aeval.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of a matrix and of its characteristic polynomial
 
-Let `A` be a commutative algebra over a commutative ring `O`. A square matrix over `A` is integral
-over `O` exactly when the coefficients of its characteristic polynomial are integral over `O`.
+Let $`A` be a commutative algebra over a commutative ring $`O`. A square matrix over $`A` is
+integral over $`O` exactly when the coefficients of its characteristic polynomial are integral over
+$`O`.
 
 ## Main results
 
-* `Matrix.isIntegral_iff_isIntegral_charpoly_coeff`: the criterion.
-* `Matrix.isIntegral_inv_of_isIntegral_charpoly_coeff`: the inverse of a matrix is
+* {forward}`Matrix.isIntegral_iff_isIntegral_charpoly_coeff`: the criterion.
+* {forward}`Matrix.isIntegral_inv_of_isIntegral_charpoly_coeff`: the inverse of a matrix is
   integral if the coefficients of the characteristic polynomial and the determinant of the inverse
   are integral.
 -/
@@ -60,7 +64,7 @@ theorem isIntegral_iff_isIntegral_charpoly_coeff {M : Matrix n n A} :
   ⟨M.isIntegral_charpoly_coeff, M.isIntegral_of_isIntegral_charpoly_coeff⟩
 
 /-- The inverse of a matrix is integral if the coefficients of the characteristic polynomial and the
-determinant of the inverse are integral. If the matrix is not invertible, then `M⁻¹ = 0`. -/
+determinant of the inverse are integral. If the matrix is not invertible, then $`M^{-1} = 0`. -/
 theorem isIntegral_inv_of_isIntegral_charpoly_coeff (M : Matrix n n A)
     (hM : ∀ i, IsIntegral O (M.charpoly.coeff i)) (hdet : IsIntegral O M⁻¹.det) :
     IsIntegral O M⁻¹ := by

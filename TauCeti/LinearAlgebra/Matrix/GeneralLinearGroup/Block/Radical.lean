@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.Basic
 public import TauCeti.RingTheory.Idempotents.Radical
 
+set_option doc.verso true
+
 /-!
 # Block coordinates for a coordinate parabolic's unipotent radical
 
@@ -21,8 +23,8 @@ open Multiplicative
 
 namespace Matrix
 
-/-- In coordinates ordered as `T ⊕ Tᶜ`, the radical element attached to `Z` is block upper
-unitriangular, with upper-right block the restriction of `Z` to `T × Tᶜ`. -/
+/-- In coordinates ordered as $`T \oplus T^c`, the radical element attached to {lean}`Z` is block
+upper unitriangular, with upper-right block the restriction of {lean}`Z` to $`T \times T^c`. -/
 theorem submatrix_sumCompl_radicalHom {R n : Type*} [Ring R] [Fintype n] [DecidableEq n]
     (T : Set n) [DecidablePred (· ∈ T)] (Z : Matrix n n R) :
     let e := Equiv.Set.sumCompl T

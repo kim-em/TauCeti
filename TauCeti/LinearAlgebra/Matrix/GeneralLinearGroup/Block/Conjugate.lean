@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 
+set_option doc.verso true
+
 /-!
 # Conjugate block embeddings of products of general linear groups
 

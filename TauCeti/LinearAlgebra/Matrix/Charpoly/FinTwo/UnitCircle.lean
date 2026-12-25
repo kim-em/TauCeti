@@ -11,22 +11,28 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.ReciprocalQuadratic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eigenvalues on the unit circle of a `2 × 2` matrix of determinant `± 1`
+# Eigenvalues on the unit circle of a $`2 \times 2` matrix of determinant $`\pm 1`
 
-Let `A` be a real `2 × 2` matrix with trace `τ` and determinant `δ = ± 1`. Its characteristic
-polynomial is `X ^ 2 - τ X + δ`, and a root `z` of modulus one satisfies `z conj z = 1`, so
-`z + δ conj z = τ`. For `δ = 1` this says `τ = 2 re z`, and for `δ = -1` it says `τ = 2 i im z`.
-Hence no complex eigenvalue of `A` has modulus one exactly when `1 + δ < |τ|`: when `|τ| > 2` for
-`δ = 1` and when `τ ≠ 0` for `δ = -1` (`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`).
-Conversely, for `δ = 1` and `|τ| ≤ 2` both roots of `X ^ 2 - τ X + 1` lie on the unit circle
-(`TauCeti.norm_eq_one_of_sq_sub_mul_add_one_eq_zero`), and for `δ = -1` and `τ = 0` they are `± 1`.
+Let $`A` be a real $`2 \times 2` matrix with trace $`\tau` and determinant $`\delta = \pm 1`. Its
+characteristic polynomial is $`X^2 - \tau X + \delta`, and a root $`z` of modulus one satisfies
+$`z \overline{z} = 1`, so $`z + \delta \overline{z} = \tau`. For $`\delta = 1` this says
+$`\tau = 2 re z`, and for $`\delta = -1` it says $`\tau = 2 i im z`. Hence no complex eigenvalue of
+$`A` has modulus one exactly when $`1 + \delta < |\tau|`: when $`|\tau| > 2` for $`\delta = 1` and
+when $`\tau \ne 0` for $`\delta = -1` ({forward}`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`).
+Conversely, for $`\delta = 1` and $`|\tau| \le 2` both roots of $`X^2 - \tau X + 1` lie on the unit
+circle ({name}`TauCeti.norm_eq_one_of_sq_sub_mul_add_one_eq_zero`), and for $`\delta = -1` and
+$`\tau = 0` they are $`\pm 1`.
 
 ## Main results
 
-* `Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`: a real `2 × 2` matrix with `|det A| = 1` has
-  no complex eigenvalue of modulus one exactly when `1 + det A < |trace A|`.
+* {forward}`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`: a real $`2 \times 2` matrix with
+  $`|\det A| = 1` has no complex eigenvalue of modulus one exactly when
+  $`1 + \det A < |\operatorname{trace} A|`.
 
 ## References
 
@@ -40,9 +46,10 @@ open Polynomial
 
 namespace Matrix
 
-/-- If a real `2 × 2` matrix `A` with `|det A| = 1` has `|trace A| ≤ 1 + det A`, then it has a
-complex eigenvalue of modulus one: any eigenvalue for `det A = 1`, where `|trace A| ≤ 2`, and `1`
-for `det A = -1`, where `trace A = 0`. -/
+/-- If a real $`2 \times 2` matrix {lean}`A` with {lean}`|det A| = 1` has
+{lean}`|trace A| ≤ 1 + det A`, then it has a complex eigenvalue of modulus one: any eigenvalue for
+{lean}`det A = 1`, where {lean}`|trace A| ≤ 2`, and $`1` for {lean}`det A = -1`, where
+{lean}`trace A = 0`. -/
 private theorem exists_mem_aroots_norm_eq_one_fin_two {A : Matrix (Fin 2) (Fin 2) ℝ}
     (hdet : |A.det| = 1) (h : |A.trace| ≤ 1 + A.det) :
     ∃ z ∈ A.charpoly.aroots ℂ, ‖z‖ = 1 := by
@@ -57,9 +64,10 @@ private theorem exists_mem_aroots_norm_eq_one_fin_two {A : Matrix (Fin 2) (Fin 2
   · rw [hδ, add_neg_cancel, abs_nonpos_iff] at h
     exact ⟨1, (mem_aroots_charpoly_iff_fin_two A 1).2 (by simp [h, hδ]), norm_one⟩
 
-/-- If a real `2 × 2` matrix `A` with `|det A| = 1` has a complex eigenvalue `z` of modulus one,
-then `|trace A| ≤ 1 + det A`: since `z conj z = 1`, `trace A = z + det A conj z`, which is
-`2 re z` for `det A = 1` and `2 i im z` for `det A = -1`. -/
+/-- If a real $`2 \times 2` matrix {lean}`A` with {lean}`|det A| = 1` has a complex eigenvalue
+{lean}`z` of modulus one, then {lean}`|trace A| ≤ 1 + det A`: since $`z \overline{z} = 1`,
+{tactic}`trace A = z + det A conj z`, which is $`2 \operatorname{re} z` for {lean}`det A = 1` and
+$`2 i \operatorname{im} z` for {lean}`det A = -1`. -/
 private theorem abs_trace_le_of_mem_aroots_fin_two {A : Matrix (Fin 2) (Fin 2) ℝ}
     (hdet : |A.det| = 1) {z : ℂ} (hz : z ∈ A.charpoly.aroots ℂ) (hz1 : ‖z‖ = 1) :
     |A.trace| ≤ 1 + A.det := by
@@ -79,10 +87,10 @@ private theorem abs_trace_le_of_mem_aroots_fin_two {A : Matrix (Fin 2) (Fin 2) �
   · rw [← hre]
     norm_num
 
-/-- **Eigenvalues of modulus one of a `2 × 2` matrix of determinant `± 1`.** A real `2 × 2` matrix
-`A` with `|det A| = 1` has no complex eigenvalue of modulus one exactly when
-`1 + det A < |trace A|`, that is, when `|trace A| > 2` for `det A = 1` and when `trace A ≠ 0` for
-`det A = -1`. -/
+/-- *Eigenvalues of modulus one of a $`2 \times 2` matrix of determinant $`\pm 1`.* A real
+$`2 \times 2` matrix {lean}`A` with {lean}`|det A| = 1` has no complex eigenvalue of modulus one
+exactly when {lean}`1 + det A < |trace A|`, that is, when {lean}`|trace A| > 2` for
+{lean}`det A = 1` and when {lean}`trace A ≠ 0` for {lean}`det A = -1`. -/
 theorem forall_mem_aroots_norm_ne_one_iff_fin_two {A : Matrix (Fin 2) (Fin 2) ℝ}
     (hdet : |A.det| = 1) :
     (∀ z ∈ A.charpoly.aroots ℂ, ‖z‖ ≠ 1) ↔ 1 + A.det < |A.trace| := by

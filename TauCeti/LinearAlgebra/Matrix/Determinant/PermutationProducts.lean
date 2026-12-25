@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Fintype.Prod
 
+set_option doc.verso true
+
 /-!
 # Separating permutation products with rows from a set
 
@@ -55,9 +57,9 @@ private theorem exists_update_forall_perm_prod_div_ne_one [DecidableEq ι] {S : 
   rw [hprod]
   exact fun h ↦ ha (mul_eq_one_iff_eq_inv.mp h)
 
-/-- Suppose that every square array of rows from `S` has a collision between the products
-associated to distinct column permutations. Then `S` is covered by at most `(n!)²` fibers
-of ratios between distinct coordinates, where `n` is the number of coordinates. -/
+/-- Suppose that every square array of rows from {lean}`S` has a collision between the products
+associated to distinct column permutations. Then {lean}`S` is covered by at most $`(n!)^2` fibers
+of ratios between distinct coordinates, where $`n` is the number of coordinates. -/
 theorem exists_finset_div_eq_cover_of_not_injective_perm_prod (S : Set (ι → G))
     (h : ∀ x : ι → ι → G, (∀ i, x i ∈ S) →
       ¬ Function.Injective (fun σ : Equiv.Perm ι ↦ ∏ i, x i (σ i))) :

@@ -9,6 +9,9 @@ public import Mathlib.Data.Matrix.Block
 public import TauCeti.RingTheory.Nilpotent.Log
 import TauCeti.Data.Matrix.Block
 import TauCeti.RingTheory.Nilpotent.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite exponential and logarithm of block-diagonal matrices
@@ -18,10 +21,12 @@ block-diagonal unipotent matrix are computed blockwise.
 
 ## Main results
 
-* `IsNilpotent.exp_fromBlocks_diagonal`: `exp (fromBlocks A 0 0 B) = fromBlocks (exp A) 0 0 (exp B)`
-  for nilpotent `A` and `B`.
-* `IsNilpotent.log_fromBlocks_diagonal`: `log (fromBlocks A 0 0 B) = fromBlocks (log A) 0 0 (log B)`
-  for unipotent `A` and `B`.
+* {forward}`IsNilpotent.exp_fromBlocks_diagonal`:
+  $`\exp(\operatorname{fromBlocks}(A, 0, 0, B)) = \operatorname{fromBlocks}(\exp A, 0, 0, \exp B)`
+  for nilpotent $`A` and $`B`.
+* {forward}`IsNilpotent.log_fromBlocks_diagonal`:
+  $`\log(\operatorname{fromBlocks}(A, 0, 0, B)) = \operatorname{fromBlocks}(\log A, 0, 0, \log B)`
+  for unipotent $`A` and $`B`.
 -/
 
 public section

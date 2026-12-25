@@ -10,48 +10,53 @@ import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.RingTheory.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ackermann's formula and single-input pole placement
 
-Let `A : Matrix n n R` be a state matrix and `b : n → R` an input vector over a commutative ring
-`R`, and write `N = Fintype.card n`. A state feedback `u = f ⬝ᵥ x` changes the system matrix to
-`A + vecMulVec b f`. Let `q : n → R` satisfy `q ⬝ᵥ A ^ j b = 0` for `j + 1 < N` and
-`q ⬝ᵥ A ^ (N - 1) b = 1`. Ackermann's formula says that for every monic `χ` of degree `N` the
-row `f = -(q ᵥ* χ(A))` gives `charpoly (A + vecMulVec b f) = χ`.
+Let $`A : \operatorname{Matrix}(n, n, R)` be a state matrix and $`b : n \to R` an input vector over
+a commutative ring $`R`, and write $`N` for {forward_lean}`Fintype.card n`. A state feedback
+$`u = f \cdot x` changes the system matrix to $`A + \operatorname{vecMulVec}(b, f)`. Let
+$`q : n \to R` satisfy $`q \cdot A^j b = 0` for $`j + 1 < N` and $`q \cdot A^{N - 1} b = 1`.
+Ackermann's formula says that for every monic $`\chi` of degree $`N` the row
+$`f = -(q\, \chi(A))` gives $`\operatorname{charpoly}(A + \operatorname{vecMulVec}(b, f)) = \chi`.
 
-The proof needs no inverse. Under this hypothesis on `q`, for every row `f`, the rows
-`q ᵥ* (A + vecMulVec b f) ^ j` and `q ᵥ* A ^ j` agree for `j < N`, and differ by `f` for `j = N`.
-So for a polynomial `p` of degree at most `N`, the row `q ᵥ* p(A + vecMulVec b f)` is
-`q ᵥ* p(A) + p.coeff N • f`. The rows `q ᵥ* A ^ j`, `j < N`, are linearly independent: a
-nonzero `p` of degree less than `N` has `q ⬝ᵥ (p(A) A ^ (N - 1 - deg p) b)` equal to the
-leading coefficient of `p`. With the Cayley-Hamilton theorem this identifies the characteristic
-polynomial. The comparison lemmas for powers hold over a semiring, those for polynomials over a
-commutative semiring, and the statements about characteristic polynomials and controllability
-over a commutative ring.
+The proof needs no inverse. Under this hypothesis on $`q`, for every row $`f`, the rows
+$`q\, (A + \operatorname{vecMulVec}(b, f))^j` and $`q\, A^j` agree for $`j < N`, and differ by $`f`
+for $`j = N`. So for a polynomial $`p` of degree at most $`N`, the row
+$`q\, p(A + \operatorname{vecMulVec}(b, f))` is $`q\, p(A) + \operatorname{coeff}(p, N) \cdot f`.
+The rows $`q\, A^j`, $`j < N`, are linearly independent: a nonzero $`p` of degree less than $`N` has
+$`q \cdot (p(A) A^{N - 1 - \deg p} b)` equal to the leading coefficient of $`p`. With the
+Cayley-Hamilton theorem this identifies the characteristic polynomial. The comparison lemmas for
+powers hold over a semiring, those for polynomials over a commutative semiring, and the statements
+about characteristic polynomials and controllability over a commutative ring.
 
-When the pair `(A, b)` is controllable, the vectors `A ^ j b`, `j < N`, form a basis of `n → R`,
-and the last vector of the dual basis is such a `q`. This gives single-input pole placement: every
-monic polynomial of degree `N` is the characteristic polynomial of `A + vecMulVec b f` for exactly
-one row `f`.
+When the pair $`(A, b)` is controllable, the vectors $`A^j b`, $`j < N`, form a basis of $`n \to R`,
+and the last vector of the dual basis is such a $`q`. This gives single-input pole placement: every
+monic polynomial of degree $`N` is the characteristic polynomial of
+$`A + \operatorname{vecMulVec}(b, f)` for exactly one row $`f`.
 
 ## Main statements
 
-* `Matrix.vecMul_aeval_add_vecMulVec`: `q ᵥ* p(A + vecMulVec b f)` in terms of `q ᵥ* p(A)`.
-* `Matrix.eq_zero_of_vecMul_aeval_eq_zero`: if `q ⬝ᵥ A ^ i b = 0` for `i < d` and
-  `q ⬝ᵥ A ^ d b` is right regular, the rows `q ᵥ* A ^ j`, `j ≤ d`, are linearly independent.
-* `Matrix.vecMul_aeval_charpoly_add_vecMulVec`: `q ᵥ* χ(A) = -f` for the characteristic
-  polynomial `χ` of `A + vecMulVec b f`.
-* `Matrix.charpoly_add_vecMulVec_neg_vecMul_aeval`: Ackermann's formula.
-* `Matrix.charpoly_add_vecMulVec_eq_iff`: under the same hypothesis on `q`, the row
-  `-(q ᵥ* χ(A))` is the only row that gives the characteristic polynomial `χ`.
-* `Matrix.IsControllable.exists_dotProduct_pow_mulVec_eq`: a controllable single-input pair has
-  a row `q` as in Ackermann's formula.
-* `Matrix.existsUnique_charpoly_add_vecMulVec`: single-input pole placement.
+* {forward}`Matrix.vecMul_aeval_add_vecMulVec`: $`q\, p(A + \operatorname{vecMulVec}(b, f))` in
+  terms of $`q\, p(A)`.
+* {forward}`Matrix.eq_zero_of_vecMul_aeval_eq_zero`: if $`q \cdot A^i b = 0` for $`i < d` and
+  $`q \cdot A^d b` is right regular, the rows $`q\, A^j`, $`j \le d`, are linearly independent.
+* {forward}`Matrix.vecMul_aeval_charpoly_add_vecMulVec`: $`q\, \chi(A) = -f` for the characteristic
+  polynomial $`\chi` of $`A + \operatorname{vecMulVec}(b, f)`.
+* {forward}`Matrix.charpoly_add_vecMulVec_neg_vecMul_aeval`: Ackermann's formula.
+* {forward}`Matrix.charpoly_add_vecMulVec_eq_iff`: under the same hypothesis on $`q`, the row
+  $`-(q\, \chi(A))` is the only row that gives the characteristic polynomial $`\chi`.
+* {forward}`Matrix.IsControllable.exists_dotProduct_pow_mulVec_eq`: a controllable single-input pair
+  has a row $`q` as in Ackermann's formula.
+* {forward}`Matrix.existsUnique_charpoly_add_vecMulVec`: single-input pole placement.
 
 ## References
 
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Exercise 5.1.12 (p. 188), Proposition 5.1.7 (p. 185) and the
   proof of Theorem 13 (pp. 186-187).
 -/
@@ -68,15 +73,15 @@ section Semiring
 
 variable [Semiring R] {A : Matrix n n R} {b q f : n → R}
 
-/-- One step of the comparison of `q ᵥ* (A + vecMulVec b f) ^ j` with `q ᵥ* A ^ j`. -/
+/-- One step of the comparison of {lean}`q ᵥ* (A + vecMulVec b f) ^ j` with {lean}`q ᵥ* A ^ j`. -/
 private theorem vecMul_add_vecMulVec_pow_succ_of_eq {j : ℕ}
     (h : q ᵥ* (A + vecMulVec b f) ^ j = q ᵥ* A ^ j) :
     q ᵥ* (A + vecMulVec b f) ^ (j + 1) = q ᵥ* A ^ (j + 1) + (q ⬝ᵥ (A ^ j *ᵥ b)) • f := by
   rw [pow_succ (A + vecMulVec b f), ← vecMul_vecMul, h, vecMul_add, vecMul_vecMulVec,
     vecMul_vecMul, ← pow_succ, dotProduct_mulVec]
 
-/-- If `q ⬝ᵥ A ^ i b = 0` for `i < j`, then the feedback `vecMulVec b f` does not change the row
-`q ᵥ* A ^ j`. -/
+/-- If $`q \cdot A^i b = 0` for $`i < j`, then the feedback {lean}`vecMulVec b f` does not change
+the row {lean}`q ᵥ* A ^ j`. -/
 theorem vecMul_add_vecMulVec_pow {j : ℕ} (h : ∀ i < j, q ⬝ᵥ (A ^ i *ᵥ b) = 0) :
     q ᵥ* (A + vecMulVec b f) ^ j = q ᵥ* A ^ j := by
   induction j with
@@ -85,13 +90,13 @@ theorem vecMul_add_vecMulVec_pow {j : ℕ} (h : ∀ i < j, q ⬝ᵥ (A ^ i *ᵥ 
     rw [vecMul_add_vecMulVec_pow_succ_of_eq (ih fun i hi => h i (by omega)), h j (by omega),
       zero_smul, add_zero]
 
-/-- If `q ⬝ᵥ A ^ i b = 0` for `i < j`, then the feedback `vecMulVec b f` changes the row
-`q ᵥ* A ^ (j + 1)` by `(q ⬝ᵥ A ^ j b) • f`. -/
+/-- If $`q \cdot A^i b = 0` for $`i < j`, then the feedback {lean}`vecMulVec b f` changes the row
+{lean}`q ᵥ* A ^ (j + 1)` by {lean}`(q ⬝ᵥ (A ^ j *ᵥ b)) • f`. -/
 theorem vecMul_add_vecMulVec_pow_succ {j : ℕ} (h : ∀ i < j, q ⬝ᵥ (A ^ i *ᵥ b) = 0) :
     q ᵥ* (A + vecMulVec b f) ^ (j + 1) = q ᵥ* A ^ (j + 1) + (q ⬝ᵥ (A ^ j *ᵥ b)) • f :=
   vecMul_add_vecMulVec_pow_succ_of_eq (vecMul_add_vecMulVec_pow h)
 
-/-- The hypothesis of Ackermann's formula on `q`, for a nonempty state space, in the form that
+/-- The hypothesis of Ackermann's formula on {lean}`q`, for a nonempty state space, in the form that
 the lemmas below use. -/
 private theorem exists_card_eq_succ_of_dotProduct_pow_mulVec_eq [Nonempty n]
     (hq : ∀ j < Fintype.card n,
@@ -108,9 +113,9 @@ section CommSemiring
 
 variable [CommSemiring R] {A : Matrix n n R} {b q f : n → R}
 
-/-- If `q ⬝ᵥ A ^ i b = 0` for `i < d`, then for every polynomial `p` of degree at most `d + 1`
-the feedback `vecMulVec b f` changes the row `q ᵥ* p(A)` by
-`(p.coeff (d + 1) * (q ⬝ᵥ A ^ d b)) • f`. -/
+/-- If $`q \cdot A^i b = 0` for $`i < d`, then for every polynomial {lean}`p` of degree at most
+$`d + 1` the feedback {lean}`vecMulVec b f` changes the row $`q\, p(A)` by
+{lean}`(p.coeff (d + 1) * (q ⬝ᵥ (A ^ d *ᵥ b))) • f`. -/
 theorem vecMul_aeval_add_vecMulVec {d : ℕ} (h : ∀ i < d, q ⬝ᵥ (A ^ i *ᵥ b) = 0) {p : R[X]}
     (hp : p.natDegree ≤ d + 1) :
     q ᵥ* aeval (A + vecMulVec b f) p =
@@ -122,8 +127,8 @@ theorem vecMul_aeval_add_vecMulVec {d : ℕ} (h : ∀ i < d, q ⬝ᵥ (A ^ i *�
       (vecMul_add_vecMulVec_pow (f := f) fun k hk => h k (by rw [Finset.mem_range] at hi; omega)),
     smul_add, smul_smul, add_assoc]
 
-/-- If `q ⬝ᵥ A ^ i b = 0` for `i < d`, then for every polynomial `p` of degree at most `d`,
-`q ⬝ᵥ p(A) b = p.coeff d * (q ⬝ᵥ A ^ d b)`. -/
+/-- If $`q \cdot A^i b = 0` for $`i < d`, then for every polynomial {lean}`p` of degree at most
+{lean}`d`, {lean}`q ⬝ᵥ (aeval A p *ᵥ b) = p.coeff d * (q ⬝ᵥ (A ^ d *ᵥ b))`. -/
 theorem dotProduct_aeval_mulVec {d : ℕ} (h : ∀ i < d, q ⬝ᵥ (A ^ i *ᵥ b) = 0) {p : R[X]}
     (hp : p.natDegree ≤ d) :
     q ⬝ᵥ (aeval A p *ᵥ b) = p.coeff d * (q ⬝ᵥ (A ^ d *ᵥ b)) := by
@@ -132,9 +137,9 @@ theorem dotProduct_aeval_mulVec {d : ℕ} (h : ∀ i < d, q ⬝ᵥ (A ^ i *ᵥ b
     dotProduct_smul, smul_eq_mul]
   rw [smul_mulVec, dotProduct_smul, h i (Finset.mem_range.1 hi), smul_zero]
 
-/-- Linear independence of the rows `q ᵥ* A ^ j`, `j ≤ d`, in polynomial form: if
-`q ⬝ᵥ A ^ i b = 0` for `i < d` and `q ⬝ᵥ A ^ d b` is right regular, then a polynomial `p` of
-degree at most `d` with `q ᵥ* p(A) = 0` is zero. -/
+/-- Linear independence of the rows $`q\, A^j`, $`j \le d`, in polynomial form: if
+$`q \cdot A^i b = 0` for $`i < d` and $`q \cdot A^d b` is right regular, then a polynomial {lean}`p`
+of degree at most {lean}`d` with {lean}`q ᵥ* aeval A p = 0` is zero. -/
 theorem eq_zero_of_vecMul_aeval_eq_zero {d : ℕ} (h : ∀ i < d, q ⬝ᵥ (A ^ i *ᵥ b) = 0)
     (hd : IsRightRegular (q ⬝ᵥ (A ^ d *ᵥ b))) {p : R[X]} (hp : p.natDegree ≤ d)
     (hpq : q ᵥ* aeval A p = 0) : p = 0 := by
@@ -155,8 +160,8 @@ section CommRing
 
 variable [CommRing R] {A : Matrix n n R} {b q f : n → R}
 
-/-- Under the hypothesis of Ackermann's formula on `q`, the Cayley-Hamilton theorem for the
-closed loop `A + vecMulVec b f` gives `q ᵥ* χ(A) = -f`, where `χ` is the characteristic
+/-- Under the hypothesis of Ackermann's formula on {lean}`q`, the Cayley-Hamilton theorem for the
+closed loop {lean}`A + vecMulVec b f` gives $`q\, \chi(A) = -f`, where $`\chi` is the characteristic
 polynomial of the closed loop. -/
 theorem vecMul_aeval_charpoly_add_vecMulVec
     (hq : ∀ j < Fintype.card n,
@@ -173,9 +178,10 @@ theorem vecMul_aeval_charpoly_add_vecMulVec
       (charpoly_monic _).coeff_natDegree, hone, one_mul, one_smul] at hcomp
     exact eq_neg_of_add_eq_zero_left hcomp.symm
 
-/-- **Ackermann's formula**, without inverses. Let `q ⬝ᵥ A ^ j b = 0` for `j + 1 < N` and
-`q ⬝ᵥ A ^ (N - 1) b = 1`, where `N = Fintype.card n`. Then for every monic `χ` of degree `N` the
-feedback row `f = -(q ᵥ* χ(A))` gives `charpoly (A + vecMulVec b f) = χ`. -/
+/-- *Ackermann's formula*, without inverses. Let $`q \cdot A^j b = 0` for $`j + 1 < N` and
+$`q \cdot A^{N - 1} b = 1`, where $`N` is {lean}`Fintype.card n`. Then for every monic {lean}`χ` of
+degree $`N` the feedback row $`f = -(q\, \chi(A))` gives
+$`\operatorname{charpoly}(A + \operatorname{vecMulVec}(b, f)) = \chi`. -/
 theorem charpoly_add_vecMulVec_neg_vecMul_aeval (A : Matrix n n R) (b q : n → R)
     (hq : ∀ j < Fintype.card n,
       q ⬝ᵥ (A ^ j *ᵥ b) = if j + 1 = Fintype.card n then 1 else 0)
@@ -193,8 +199,8 @@ theorem charpoly_add_vecMulVec_neg_vecMul_aeval (A : Matrix n n R) (b q : n → 
       (Nat.lt_succ_iff.1 (hχ'.natDegree_sub_lt (by omega) ⟨hdeg.trans hd, hχ⟩)) ?_)
     rw [map_sub, vecMul_sub, vecMul_aeval_charpoly_add_vecMulVec hq, neg_neg, sub_self]
 
-/-- Under the hypothesis of Ackermann's formula on `q`, the row `-(q ᵥ* χ(A))` is the only row
-`f` with `charpoly (A + vecMulVec b f) = χ`. -/
+/-- Under the hypothesis of Ackermann's formula on {lean}`q`, the row $`-(q\, \chi(A))` is the only
+row {lean}`f` with {lean}`charpoly (A + vecMulVec b f) = χ`. -/
 theorem charpoly_add_vecMulVec_eq_iff
     (hq : ∀ j < Fintype.card n,
       q ⬝ᵥ (A ^ j *ᵥ b) = if j + 1 = Fintype.card n then 1 else 0)
@@ -203,9 +209,9 @@ theorem charpoly_add_vecMulVec_eq_iff
   refine ⟨fun h => ?_, fun h => h ▸ charpoly_add_vecMulVec_neg_vecMul_aeval A b q hq χ hχ hdeg⟩
   rw [← h, vecMul_aeval_charpoly_add_vecMulVec hq, neg_neg]
 
-/-- A controllable single-input pair `(A, b)` has a row `q` with `q ⬝ᵥ A ^ j b = 0` for
-`j + 1 < N` and `q ⬝ᵥ A ^ (N - 1) b = 1`, where `N = Fintype.card n`: the last vector of the
-basis dual to `b, A b, …, A ^ (N - 1) b`. -/
+/-- A controllable single-input pair $`(A, b)` has a row $`q` with $`q \cdot A^j b = 0` for
+$`j + 1 < N` and $`q \cdot A^{N - 1} b = 1`, where $`N` is {lean}`Fintype.card n`: the last vector
+of the basis dual to $`b, A b, \ldots, A^{N - 1} b`. -/
 theorem IsControllable.exists_dotProduct_pow_mulVec_eq
     (hc : IsControllable A (replicateCol Unit b)) :
     ∃ q : n → R, ∀ j < Fintype.card n,
@@ -228,9 +234,9 @@ theorem IsControllable.exists_dotProduct_pow_mulVec_eq
     simp only [Fin.ext_iff]
     exact if_congr ⟨fun h => by omega, fun h => by omega⟩ rfl rfl
 
-/-- **Single-input pole placement.** If the pair `(A, b)` is controllable, then every monic
-polynomial of degree `Fintype.card n` is the characteristic polynomial of `A + vecMulVec b f` for
-exactly one row `f`. -/
+/-- *Single-input pole placement.* If the pair $`(A, b)` is controllable, then every monic
+polynomial of degree {lean}`Fintype.card n` is the characteristic polynomial of
+$`A + \operatorname{vecMulVec}(b, f)` for exactly one row $`f`. -/
 theorem existsUnique_charpoly_add_vecMulVec (A : Matrix n n R) (b : n → R)
     (hc : IsControllable A (replicateCol Unit b)) (χ : R[X]) (hχ : χ.Monic)
     (hdeg : χ.natDegree = Fintype.card n) :

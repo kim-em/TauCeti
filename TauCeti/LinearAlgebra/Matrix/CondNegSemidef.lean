@@ -6,45 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditionally negative semidefinite matrices
 
-A matrix `ψ`, read as a kernel on its (possibly infinite) index type, is *conditionally negative
-semidefinite* when it is Hermitian and `∑ᵢ ∑ⱼ conj(cᵢ) cⱼ ψ(aᵢ, aⱼ) ≤ 0` for every finitely
-supported family of coefficients with `∑ᵢ cᵢ = 0`. In the literature such kernels are called
-conditionally negative definite, or of negative type; we follow Mathlib's `Matrix.PosSemidef` in
-writing `Semidef` for the non-strict inequality. A typical example is `‖f a - f b‖²` for a map `f`
-into an inner product space, and for a group `G` a function `ψ : G → ℂ` is conditionally negative
-definite when the kernel `(g, h) ↦ ψ (g⁻¹ * h)` is.
+A matrix $`\psi`, read as a kernel on its (possibly infinite) index type, is *conditionally negative
+semidefinite* when it is Hermitian and $`\sum_i \sum_j \overline{c_i} c_j \psi(a_i, a_j) \le 0` for
+every finitely supported family of coefficients with $`\sum_i c_i = 0`. In the literature such
+kernels are called conditionally negative definite, or of negative type; we follow
+Mathlib's {name}`Matrix.PosSemidef` in writing {lit}`Semidef` for the non-strict inequality. A
+typical example is $`\|f(a) - f(b)\|^2` for a map $`f` into an inner product space, and for a
+group $`G` a function $`\psi : G \to \mathbb{C}` is conditionally negative definite when the kernel
+$`(g, h) \mapsto \psi(g^{-1} h)` is.
 
-These kernels are the logarithms of positive-semidefinite kernels: by Schoenberg's theorem,
-`ψ` is conditionally negative semidefinite exactly when `exp (-t ψ)` is positive semidefinite for
-every `t ≥ 0`. This file develops the algebraic side, and in particular the centring criterion
-that reduces Schoenberg's theorem to the Schur product theorem: for a Hermitian `ψ` and any
-base point `a₀`, `ψ` is conditionally negative semidefinite if and only if the kernel
+These kernels are the logarithms of positive-semidefinite kernels: by Schoenberg's theorem, $`\psi`
+is conditionally negative semidefinite exactly when $`\exp(-t(\psi))` is positive semidefinite for
+every $`t \ge 0`. This file develops the algebraic side, and in particular the centring criterion
+that reduces Schoenberg's theorem to the Schur product theorem: for a Hermitian $`\psi` and any base
+point $`a_0`, $`\psi` is conditionally negative semidefinite if and only if the kernel
 
-`(a, b) ↦ ψ a a₀ + ψ a₀ b - ψ a b - ψ a₀ a₀`
+$`(a, b) \mapsto \psi a a_0 + \psi a_0 b - \psi a b - \psi a_0 a_0`
 
 is positive semidefinite.
 
 ## Main declarations
 
-* `Matrix.CondNegSemidef`: conditionally negative semidefinite matrices.
-* `Matrix.condNegSemidef_def`: the defining characterization by finitely supported vectors.
-* `Matrix.condNegSemidef_iff_finite_sum`: the characterization by finite families with
+* {forward}`Matrix.CondNegSemidef`: conditionally negative semidefinite matrices.
+* {forward}`Matrix.condNegSemidef_def`: the defining characterization by finitely supported vectors.
+* {forward}`Matrix.condNegSemidef_iff_finite_sum`: the characterization by finite families with
   repetitions.
-* `Matrix.PosSemidef.neg_condNegSemidef`, `Matrix.CondNegSemidef.add`,
-  `Matrix.CondNegSemidef.smul` and `Matrix.CondNegSemidef.submatrix`: closure properties.
-* `Matrix.IsHermitian.condNegSemidef_iff_posSemidef_centered`: the centring criterion.
-* `Matrix.condNegSemidef_map_ofReal_iff`: a real matrix is conditionally negative semidefinite
-  over an `RCLike` field if and only if it is so over `ℝ`.
+* {forward}`Matrix.PosSemidef.neg_condNegSemidef`, {forward}`Matrix.CondNegSemidef.add`,
+  {forward}`Matrix.CondNegSemidef.smul` and {forward}`Matrix.CondNegSemidef.submatrix`: closure
+  properties.
+* {forward}`Matrix.IsHermitian.condNegSemidef_iff_posSemidef_centered`: the centring criterion.
+* {forward}`Matrix.condNegSemidef_map_ofReal_iff`: a real matrix is conditionally negative
+  semidefinite over an {name}`RCLike` field if and only if it is so over $`\mathbb{R}`.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3, §§1–2.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Examples 16.1.2.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Examples 16.1.2.
 -/
 
 public section
@@ -59,15 +64,15 @@ section Ring
 
 variable [Ring R] [PartialOrder R] [StarRing R]
 
-/-- A matrix, read as a kernel on its index type, is *conditionally negative semidefinite* when it
+/-- A matrix, read as a kernel on its index type, is _conditionally negative semidefinite_ when it
 is Hermitian and its quadratic form is nonpositive on every finitely supported vector whose
 entries sum to zero. -/
 def CondNegSemidef (M : Matrix n n R) : Prop :=
   M.IsHermitian ∧ ∀ x : n →₀ R, (x.sum fun _ xi ↦ xi) = 0 →
     (x.sum fun i xi ↦ x.sum fun j xj ↦ star xi * M i j * xj) ≤ 0
 
-/-- Unfold `CondNegSemidef` into its defining conjunction: Hermitian, with a nonpositive quadratic
-form on finitely supported vectors whose entries sum to zero. -/
+/-- Unfold {name}`CondNegSemidef` into its defining conjunction: Hermitian, with a nonpositive
+quadratic form on finitely supported vectors whose entries sum to zero. -/
 theorem condNegSemidef_def {M : Matrix n n R} :
     M.CondNegSemidef ↔ M.IsHermitian ∧ ∀ x : n →₀ R, (x.sum fun _ xi ↦ xi) = 0 →
       (x.sum fun i xi ↦ x.sum fun j xj ↦ star xi * M i j * xj) ≤ 0 :=
@@ -84,9 +89,9 @@ theorem CondNegSemidef.finsupp_sum_le_zero {M : Matrix n n R} (hM : M.CondNegSem
     (x.sum fun i xi ↦ x.sum fun j xj ↦ star xi * M i j * xj) ≤ 0 :=
   hM.2 x hx
 
-/-- **Finite-family criterion.** A matrix is conditionally negative semidefinite exactly when it is
-Hermitian and `∑ᵢ ∑ⱼ conj(xᵢ) ψ(vᵢ, vⱼ) xⱼ ≤ 0` for every finite family of indices `vᵢ`, possibly
-with repetitions, and coefficients `xᵢ` summing to zero. -/
+/-- *Finite-family criterion.* A matrix is conditionally negative semidefinite exactly when it is
+Hermitian and $`\sum_i \sum_j \overline{x_i} \psi(v_i, v_j) x_j \le 0` for every finite family of
+indices $`v_i`, possibly with repetitions, and coefficients $`x_i` summing to zero. -/
 theorem condNegSemidef_iff_finite_sum {K : Matrix n n R} :
     K.CondNegSemidef ↔
       (∀ a b, star (K a b) = K b a) ∧
@@ -152,8 +157,9 @@ theorem CondNegSemidef.submatrix {m : Type*} {M : Matrix n n R} (hM : M.CondNegS
     fun {_ : Type} _ v x hx ↦ (condNegSemidef_iff_finite_sum.mp hM).2 (f ∘ v) x hx⟩
 
 omit [PartialOrder R] in
-/-- The quadratic form of the centring of `ψ` at `a₀` is the negative of the quadratic form of `ψ`
-on the family extended by the base point `a₀` with coefficient `-∑ᵢ xᵢ`. -/
+/-- The quadratic form of the centring of {lean}`ψ` at {lean}`a₀` is the negative of the quadratic
+form of {lean}`ψ` on the family extended by the base point {lean}`a₀` with coefficient
+$`-\sum_i x_i`. -/
 private theorem sum_centered_eq_neg {ι : Type*} [Fintype ι] (ψ : Matrix n n R) (a₀ : n)
     (v : ι → n) (x : ι → R) :
     ∑ i, ∑ j, star (x i) * (ψ (v i) a₀ + ψ a₀ (v j) - ψ (v i) (v j) - ψ a₀ a₀) * x j =
@@ -183,9 +189,9 @@ private theorem sum_centered_eq_neg {ι : Type*} [Fintype ι] (ψ : Matrix n n R
     hA, hB, hC, star_neg, star_sum]
   noncomm_ring
 
-/-- **Centring criterion.** For a Hermitian matrix `ψ` and a base point `a₀`, `ψ` is conditionally
-negative semidefinite exactly when the centred kernel
-`(a, b) ↦ ψ a a₀ + ψ a₀ b - ψ a b - ψ a₀ a₀` is positive semidefinite. -/
+/-- *Centring criterion.* For a Hermitian matrix {lean}`ψ` and a base point {lean}`a₀`, {lean}`ψ` is
+conditionally negative semidefinite exactly when the centred kernel
+$`(a, b) \mapsto \psi a a_0 + \psi a_0 b - \psi a b - \psi a_0 a_0` is positive semidefinite. -/
 theorem IsHermitian.condNegSemidef_iff_posSemidef_centered [IsOrderedAddMonoid R]
     {ψ : Matrix n n R} (hψ : ψ.IsHermitian) (a₀ : n) :
     ψ.CondNegSemidef ↔ PosSemidef (of fun a b ↦ ψ a a₀ + ψ a₀ b - ψ a b - ψ a₀ a₀) := by
@@ -212,8 +218,8 @@ open scoped ComplexOrder
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- A real matrix is conditionally negative semidefinite over an `RCLike` field `𝕜` if and only if
-it is conditionally negative semidefinite over `ℝ`. -/
+/-- A real matrix is conditionally negative semidefinite over an {name}`RCLike` field {lean}`𝕜` if
+and only if it is conditionally negative semidefinite over $`\mathbb{R}`. -/
 @[simp]
 theorem condNegSemidef_map_ofReal_iff {M : Matrix n n ℝ} :
     (M.map ((↑) : ℝ → 𝕜)).CondNegSemidef ↔ M.CondNegSemidef := by

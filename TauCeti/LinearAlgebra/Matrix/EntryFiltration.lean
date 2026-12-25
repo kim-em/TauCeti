@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.GradedMonoid
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtrations with shifted matrix entries
@@ -19,21 +22,25 @@ matrices and in their cofactor matrices without enumerating the monomials of the
 
 ## Main results
 
-* `Matrix.entryFiltration`: the matrices whose `(i, j)` entry lies in level `t + u i - v j`.
-* `Matrix.antitone_entryFiltration`: it is antitone in `t` when the scalar filtration is.
-* `Matrix.transpose_mem_entryFiltration_iff`: transposing swaps and negates the levels.
-* `Matrix.mul_mem_entryFiltration`, `Matrix.list_prod_ofFn_mem_entryFiltration`: levels add
-  in products whose middle shifts agree.
-* `Matrix.det_mem_of_mem_entryFiltration`, `Matrix.adjugate_mem_entryFiltration`:
+* {forward}`Matrix.entryFiltration`: the matrices whose $`(i, j)` entry lies in level
+  $`t + u(i) - v(j)`.
+* {forward}`Matrix.antitone_entryFiltration`: it is antitone in $`t` when the scalar filtration is.
+* {forward}`Matrix.transpose_mem_entryFiltration_iff`: transposing swaps and negates the levels.
+* {forward}`Matrix.mul_mem_entryFiltration`, {forward}`Matrix.list_prod_ofFn_mem_entryFiltration`:
+  levels add in products whose middle shifts agree.
+* {forward}`Matrix.det_mem_of_mem_entryFiltration`, {forward}`Matrix.adjugate_mem_entryFiltration`:
   the levels of the determinant and of the adjugate.
 
 ## Provenance
 
-Adapted from `New.reverse_prod_map_range_mem` (ordered products), `New.adjugate_transpose_mem`
-(cofactors) and the weight telescoping in `New.FrobeniusCycle.abs_defect_sub_copyWeight_le` of
+Adapted from the source's lemma on reversed products over a range (ordered products), the source's
+lemma on the transposed adjugate (cofactors) and the weight telescoping in
+[`New.FrobeniusCycle.abs_defect_sub_copyWeight_le`][FrobeniusFactors-736] of
 [grh-lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean)
-(Apache 2.0). The Lean code is adapted from Tau Ceti pull request #50842 by sqrt-of-2 (its
-matrix half).
+(Apache 2.0). The Lean code is adapted from Tau Ceti pull request #50842 by sqrt-of-2 (its matrix
+half).
+
+[FrobeniusFactors-736]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean#L736
 -/
 
 public section
@@ -48,8 +55,8 @@ section AddGroup
 
 variable [AddGroup D]
 
-/-- The entry filtration with row levels `u` and column levels `v`: the entry at `(i, j)`
-must lie in level `t + u i - v j` of the scalar filtration. -/
+/-- The entry filtration with row levels {lean}`u` and column levels {lean}`v`: the entry at
+$`(i, j)` must lie in level $`t + u(i) - v(j)` of the scalar filtration. -/
 def entryFiltration {R : Type*} [AddGroup R] (F : D → AddSubgroup R)
     (u : m → D) (v : n → D) (t : D) : AddSubgroup (Matrix m n R) :=
   (AddSubgroup.pi Set.univ fun i ↦ AddSubgroup.pi Set.univ fun j ↦ F (t + u i - v j)).comap
@@ -125,7 +132,7 @@ section CommRing
 variable {R : Type*} [CommRing R] {F : D → AddSubgroup R} [GradedMonoid F]
 variable [Fintype n] [DecidableEq n] {u v : n → D} {t : D} {A : Matrix n n R}
 
-/-- The determinant lies in level `card n • t + ∑ i, u i - ∑ j, v j`. -/
+/-- The determinant lies in level {lean}`Fintype.card n • t + (∑ i, u i) - ∑ j, v j`. -/
 theorem det_mem_of_mem_entryFiltration (hA : A ∈ entryFiltration F u v t) :
     A.det ∈ F (Fintype.card n • t + (∑ i, u i) - ∑ j, v j) := by
   rw [mem_entryFiltration_iff] at hA
@@ -136,9 +143,9 @@ theorem det_mem_of_mem_entryFiltration (hA : A ∈ entryFiltration F u v t) :
     prod_mem_graded F (fun j ↦ t + u (σ j) - v j) (fun j ↦ A (σ j) j)
       (F := Finset.univ) fun j _ ↦ hA (σ j) j
 
-/-- Entry `(j, i)` of the adjugate, the `(i, j)` cofactor, lies at the determinant level minus
-the level `t + u i - v j` of the deleted entry. With the shifts swapped, it composes with `A`
-under `mul_mem_entryFiltration`. -/
+/-- Entry $`(j, i)` of the adjugate, the $`(i, j)` cofactor, lies at the determinant level minus the
+level $`t + u(i) - v(j)` of the deleted entry. With the shifts swapped, it composes with {lean}`A`
+under {name}`mul_mem_entryFiltration`. -/
 theorem adjugate_mem_entryFiltration (hA : A ∈ entryFiltration F u v t) :
     A.adjugate ∈ entryFiltration F v u ((Fintype.card n - 1) • t + (∑ i, u i) - ∑ j, v j) := by
   rw [mem_entryFiltration_iff] at hA ⊢

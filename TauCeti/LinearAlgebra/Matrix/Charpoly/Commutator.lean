@@ -12,23 +12,27 @@ public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomial of a triangular commutator operator
 
-For an upper-triangular matrix `X` over any commutative ring, the characteristic polynomial of
-`Y ↦ X * Y - Y * X` is the product of the linear factors with roots `X i i - X j j` over all
-pairs `(i, j)`. Ordering the matrix units lexicographically by row and by reversed column makes
-this operator upper triangular.
+For an upper-triangular matrix $`X` over any commutative ring, the characteristic polynomial of
+$`Y \mapsto X \cdot Y - Y \cdot X` is the product of the linear factors with roots
+$`X(i, i) - X(j, j)` over all pairs $`(i, j)`. Ordering the matrix units lexicographically by row
+and by reversed column makes this operator upper triangular.
 
 ## Main results
 
-* `Matrix.IsUpperTriangular.charpoly_ad`: the exact product of the diagonal differences.
-* `Matrix.IsUpperTriangular.splits_charpoly_ad`: splitting over the original coefficient ring.
+* {forward}`Matrix.IsUpperTriangular.charpoly_ad`: the exact product of the diagonal differences.
+* {forward}`Matrix.IsUpperTriangular.splits_charpoly_ad`: splitting over the original coefficient
+  ring.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Chapter I, §5,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Chapter I, §5,
   pp.21–22, for triangular adjoint operators and split solvability.
 -/
 

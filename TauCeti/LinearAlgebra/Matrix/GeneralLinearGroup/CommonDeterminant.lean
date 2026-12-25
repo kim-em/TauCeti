@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The common-determinant subgroup of a product of general linear groups
 
-`Matrix.GeneralLinearGroup.commonDeterminantSubgroup` consists of tuples with pairwise equal
-determinants. Given a splitting of a coefficient algebra as a nonempty product of copies of
-the base ring, `Matrix.GeneralLinearGroup.detScalarMulEquivCommonDeterminant` identifies the
-pullback of `Matrix.GeneralLinearGroup.det` along the scalar map with this subgroup.
+{forward}`Matrix.GeneralLinearGroup.commonDeterminantSubgroup` consists of tuples with pairwise
+equal determinants. Given a splitting of a coefficient algebra as a nonempty product of copies of
+the base ring, {forward}`Matrix.GeneralLinearGroup.detScalarMulEquivCommonDeterminant` identifies
+the pullback of {name}`Matrix.GeneralLinearGroup.det` along the scalar map with this subgroup.
 -/
 
 public section
@@ -28,7 +31,8 @@ def commonDeterminantSubgroup (ι : Type*) {R n : Type*}
   ⨅ i, ⨅ j, (det.comp (Pi.evalMonoidHom (fun _ : ι ↦ GL n R) i)).eqLocus
     (det.comp (Pi.evalMonoidHom (fun _ : ι ↦ GL n R) j))
 
-/-- A tuple lies in `commonDeterminantSubgroup` exactly when its determinants agree pairwise. -/
+/-- A tuple lies in {name}`commonDeterminantSubgroup` exactly when its determinants agree pairwise.
+-/
 @[simp] theorem mem_commonDeterminantSubgroup_iff {R n ι : Type*}
     [CommRing R] [Fintype n] [DecidableEq n] {g : ι → GL n R} :
     g ∈ commonDeterminantSubgroup ι ↔ ∀ i j, det (g i) = det (g j) :=
@@ -58,7 +62,7 @@ theorem det_eq_algebraMap_iff_forall (e : A ≃ₐ[K] (ι → K)) (g : GL n A) (
 
 variable [Nonempty ι] (e : A ≃ₐ[K] (ι → K))
 
-/-- The pullback of `det` along the scalar map identifies with the common-determinant subgroup
+/-- The pullback of {name}`det` along the scalar map identifies with the common-determinant subgroup
 of the matrix factors of a nonempty algebra splitting. -/
 noncomputable def detScalarMulEquivCommonDeterminant :
     (det.comp (MonoidHom.fst (GL n A) Kˣ)).eqLocus
@@ -121,7 +125,7 @@ inverse coefficient isomorphism. -/
       simp
 
 /-- The inverse scalar can be computed as the determinant in any factor of the tuple.
-Supply the factor `i` explicitly when rewriting from left to right. -/
+Supply the factor {lean}`i` explicitly when rewriting from left to right. -/
 theorem detScalarMulEquivCommonDeterminant_symm_apply_coe_snd_eq_det
     (y : commonDeterminantSubgroup ι (R := K) (n := n)) (i : ι) :
     ((detScalarMulEquivCommonDeterminant (n := n) e).symm y).val.2 = det (y.val i) := by
@@ -130,7 +134,7 @@ theorem detScalarMulEquivCommonDeterminant_symm_apply_coe_snd_eq_det
       ((detScalarMulEquivCommonDeterminant (n := n) e).symm y) i).symm
 
 /-- By default, simplification reads the inverse scalar at the factor selected by
-`Nonempty ι`. Use `detScalarMulEquivCommonDeterminant_symm_apply_coe_snd_eq_det` to
+{lean}`Nonempty ι`. Use {name}`detScalarMulEquivCommonDeterminant_symm_apply_coe_snd_eq_det` to
 choose a different factor. -/
 @[simp] theorem detScalarMulEquivCommonDeterminant_symm_apply_coe_snd
     (y : commonDeterminantSubgroup ι (R := K) (n := n)) :

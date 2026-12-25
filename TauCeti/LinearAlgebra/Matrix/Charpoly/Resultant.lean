@@ -9,27 +9,34 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of polynomials in a matrix as resultants
 
-For a square matrix `A` of size `n` over a commutative ring and a polynomial `f` of degree at most
-`m`, the determinant of `f(A)` is the resultant of the characteristic polynomial `χ_A` and `f`:
+For a square matrix $`A` of size $`n` over a commutative ring and a polynomial $`f` of degree at
+most $`m`, the determinant of $`f(A)` is the resultant of the characteristic polynomial $`\chi_A`
+and $`f`:
 
-`det f(A) = Res(χ_A, f)`, read with the degree bounds `n` and `m`
-(`Matrix.det_aeval_eq_resultant`).
+$`\det f(A) = \operatorname{Res}(\chi_A, f)`, read with the degree bounds $`n` and $`m`
+({forward}`Matrix.det_aeval_eq_resultant`).
 
-If `χ_A = ∏ (X - αᵢ)` this is `∏ f(αᵢ)`, the determinant form of the spectral mapping theorem.
-Applied over `R[T]` to `T - f` it identifies the characteristic polynomial of `f(A)`
-(`Matrix.charpoly_aeval_eq_resultant`): `χ_{f(A)}(T) = Res_X(χ_A(X), T - f(X))`. In particular
-`χ_{f(A)}` depends on `A` only through `χ_A`. These identities hold over every commutative ring,
-including rings with zero divisors, where no factorisation of `χ_A` is available.
+If $`\chi_A = \prod_i (X - \alpha_i)` this is $`\prod_i f(\alpha_i)`, the determinant form of the
+spectral mapping theorem. Applied over $`R[T]` to $`T - f` it identifies the characteristic
+polynomial of $`f(A)` ({forward}`Matrix.charpoly_aeval_eq_resultant`):
+$`\chi_{f(A)}(T) = \operatorname{Res}_X(\chi_A(X), T - f(X))`. In particular $`\chi_{f(A)}` depends
+on $`A` only through $`\chi_A`. These identities hold over every commutative ring, including rings
+with zero divisors, where no factorisation of $`\chi_A` is available.
 
 ## Main results
 
-* `Matrix.det_aeval_eq_resultant`: `det f(A) = Res(χ_A, f)`.
-* `Matrix.charmatrix_aeval`: the characteristic matrix of `f(A)` is `T - f` evaluated at `A`.
-* `Matrix.charpoly_aeval_eq_resultant`: `χ_{f(A)}(T) = Res_X(χ_A(X), T - f(X))`.
+* {forward}`Matrix.det_aeval_eq_resultant`: $`\det f(A) = \operatorname{Res}(\chi_A, f)`.
+* {forward}`Matrix.charmatrix_aeval`: the characteristic matrix of $`f(A)` is $`T - f` evaluated at
+  $`A`.
+* {forward}`Matrix.charpoly_aeval_eq_resultant`:
+  $`\chi_{f(A)}(T) = \operatorname{Res}_X(\chi_A(X), T - f(X))`.
 -/
 
 public section
@@ -42,7 +49,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The identity `det f(A) = Res(χ_A, f)` for a polynomial `f` that splits over a field. -/
+/-- The identity $`\det f(A) = \operatorname{Res}(\chi_A, f)` for a polynomial {lean}`f` that splits
+over a field. -/
 private theorem det_aeval_eq_resultant_of_splits {K : Type*} [Field K] (A : Matrix ι ι K)
     {f : K[X]} (hf : f.Splits) {m : ℕ} (hm : f.natDegree ≤ m) :
     (aeval A f).det = A.charpoly.resultant f (Fintype.card ι) m := by
@@ -73,7 +81,7 @@ private theorem det_aeval_eq_resultant_of_splits {K : Type*} [Field K] (A : Matr
   rw [hdet, hbound, hprod]
   ring
 
-/-- Both sides of `det f(A) = Res(χ_A, f)` commute with ring homomorphisms. -/
+/-- Both sides of $`\det f(A) = \operatorname{Res}(\chi_A, f)` commute with ring homomorphisms. -/
 private theorem map_det_aeval_eq_resultant_iff (φ : R →+* S) (A : Matrix ι ι R) (f : R[X])
     (m : ℕ) :
     φ (aeval A f).det = φ (A.charpoly.resultant f (Fintype.card ι) m) ↔
@@ -88,10 +96,11 @@ ring homomorphisms and surjective covers. Mathlib's universality principle for r
 `Polynomial.induction_of_Splits_of_injective_of_surjective`, then extends it from split
 polynomials over fields to every commutative ring. -/
 
-/-- **Determinants of polynomials in a matrix are resultants.** For a square matrix `A` of size
-`n` and a polynomial `f` of degree at most `m`, `det f(A) = Res(χ_A, f)`, the resultant of the
-characteristic polynomial of `A` and `f` with degree bounds `n` and `m`. If `χ_A = ∏ (X - αᵢ)`,
-the right-hand side is `∏ f(αᵢ)`. -/
+/-- *Determinants of polynomials in a matrix are resultants.* For a square matrix {lean}`A` of size
+$`n` and a polynomial {lean}`f` of degree at most {lean}`m`,
+$`\det f(A) = \operatorname{Res}(\chi_A, f)`, the resultant of the characteristic polynomial of
+{lean}`A` and {lean}`f` with degree bounds $`n` and {lean}`m`. If
+$`\chi_A = \prod_i (X - \alpha_i)`, the right-hand side is $`\prod_i f(\alpha_i)`. -/
 theorem det_aeval_eq_resultant (A : Matrix ι ι R) (f : R[X]) {m : ℕ} (hm : f.natDegree ≤ m) :
     (aeval A f).det = A.charpoly.resultant f (Fintype.card ι) m := by
   induction f using induction_of_Splits_of_injective_of_surjective generalizing m with
@@ -107,15 +116,16 @@ theorem det_aeval_eq_resultant (A : Matrix ι ι R) (f : R[X]) {m : ℕ} (hm : f
     exact (map_det_aeval_eq_resultant_iff φ _ f' m).1
       (congrArg φ (IH f' _ (hf'.trans_le hm)))
 
-/-- The characteristic matrix of `f(A)` is `T - f` evaluated at `A`, read over `R[T]`. -/
+/-- The characteristic matrix of $`f(A)` is $`T - f` evaluated at {lean}`A`, read over $`R[T]`. -/
 theorem charmatrix_aeval (A : Matrix ι ι R) (f : R[X]) :
     (aeval A f).charmatrix = aeval (A.map C) (C X - f.map C) := by
   simp [charmatrix, aeval_map, algebraMap_eq_diagonal, Pi.algebraMap_def, scalar_apply]
 
-/-- **The characteristic polynomial of a polynomial in a matrix.** For a square matrix `A` of size
-`n` and a polynomial `f` of degree at most `m`, `χ_{f(A)}(T) = Res_X(χ_A(X), T - f(X))`, the
-resultant over `R[T]` with degree bounds `n` and `m`. In particular `χ_{f(A)}` depends on `A` only
-through `χ_A`. -/
+/-- *The characteristic polynomial of a polynomial in a matrix.* For a square matrix {lean}`A` of
+size $`n` and a polynomial {lean}`f` of degree at most {lean}`m`,
+$`\chi_{f(A)}(T) = \operatorname{Res}_X(\chi_A(X), T - f(X))`, the resultant over $`R[T]` with
+degree bounds $`n` and {lean}`m`. In particular $`\chi_{f(A)}` depends on {lean}`A` only through
+$`\chi_A`. -/
 theorem charpoly_aeval_eq_resultant (A : Matrix ι ι R) (f : R[X]) {m : ℕ}
     (hm : f.natDegree ≤ m) :
     (aeval A f).charpoly = (A.charpoly.map C).resultant (C X - f.map C) (Fintype.card ι) m := by

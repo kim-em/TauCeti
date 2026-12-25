@@ -13,55 +13,64 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant locus of square matrices
 
-Let `B` be a commutative ring, `π ∈ B` and `N : ℕ`. The *determinant locus*
-`Matrix.detLocus n π N` is the set of square matrices `A` over `B` whose determinant is `π ^ N`
-times a unit. The column span of such a matrix contains `π ^ N B ^ n`, and right multiplication
-by `GL n B` preserves both the locus and the column span. For `B = W(R)`, the Witt vectors of a
-perfect ring of characteristic `p`, and `π = p`, this is the matrix locus `V_N` through which Zhu
-presents the bounded piece of type `(N, 0, …, 0)` of the Witt vector affine Grassmannian of `GL_n`,
-the lattice of `A` being its column span. Over `W(R)` the locus is cut out by the Witt coordinates
-of the determinant: `det₀ = ⋯ = det_{N-1} = 0` with `det_N` a unit
-(`WittVector.associated_p_pow_iff`).
+Let $`B` be a commutative ring, $`\pi \in B` and $`N : \mathbb{N}`. The _determinant locus_
+$`\operatorname{detLocus}(n, \pi, N)` ({forward}`Matrix.detLocus`) is the set of square matrices
+$`A` over $`B` whose determinant is $`\pi^N` times a unit. The column span of such a matrix
+contains $`\pi^N B^n`, and right multiplication by
+$`\operatorname{GL}(n, B)` preserves both the locus and the column span. For $`B = W(R)`, the Witt
+vectors of a perfect ring of characteristic $`p`, and $`\pi = p`, this is the matrix locus $`V_N`
+through which Zhu presents the bounded piece of type $`(N, 0, \ldots, 0)` of the Witt vector affine
+Grassmannian of $`\operatorname{GL}_n`, the lattice of $`A` being its column span. Over $`W(R)` the
+locus is cut out by the Witt coordinates of the determinant: $`\det_0 = \cdots = \det_{N-1} = 0`
+with $`\det_N` a unit
+({name (scope := "TauCeti.RingTheory.WittVector.Units")}`WittVector.associated_p_pow_iff`).
 
-The locus is cut out by finitely many jets. Suppose that `π` lies in the Jacobson radical of `B`,
-as `p` does in `W(R)`, and let `h > N`. Then
+The locus is cut out by finitely many jets. Suppose that $`\pi` lies in the Jacobson radical of
+$`B`, as $`p` does in $`W(R)`, and let $`h > N`. Then
 
-* a matrix `A + π ^ h • C` congruent to `A ∈ detLocus n π N` modulo `π ^ h` is `A * γ` for an
-  invertible `γ ≡ 1` modulo `π ^ (h - N)`, so it lies in the locus and has the same column span;
-* whether `A` lies in the locus depends only on its image modulo `π ^ h`, and the image of the
-  locus modulo `π ^ h` is the determinant locus of `B ⧸ (π ^ h)` for the image of `π`.
+* a matrix $`A + \pi^h \cdot C` congruent to $`A \in \operatorname{detLocus}(n, \pi, N)` modulo
+  $`\pi^h` is $`A \cdot \gamma` for an invertible $`\gamma \equiv 1` modulo $`\pi^{h - N}`, so it
+  lies in the locus and has the same column span;
+* whether $`A` lies in the locus depends only on its image modulo $`\pi^h`, and the image of the
+  locus modulo $`\pi^h` is the determinant locus of $`B / (\pi^h)` for the image of $`\pi`.
 
-The strict inequality `h > N` is needed: modulo `π ^ N` the determinants `π ^ N` and `0` both
+The strict inequality $`h > N` is needed: modulo $`\pi^N` the determinants $`\pi^N` and $`0` both
 vanish, so the truncation cannot see the leading unit of the determinant.
 
 ## Main definitions
 
-* `Matrix.detLocus n π N`: the `n × n` matrices whose determinant is associated to `π ^ N`.
+* $`\operatorname{detLocus}(n, \pi, N)` ({forward}`Matrix.detLocus`): the $`n \times n` matrices
+  whose determinant is associated to $`\pi^N`.
 
 ## Main results
 
-* `Matrix.mem_detLocus_iff`: `A ∈ detLocus n π N` exactly when `A.det = u * π ^ N` for a unit `u`.
-* `Matrix.mul_mem_detLocus`, `Matrix.mul_mem_detLocus_iff_of_isUnit_det`: the locus is
-  multiplicative in `N`, and stable under multiplication by invertible matrices on either side.
-* `Matrix.map_mem_detLocus`: a ring homomorphism maps the locus for `π` into the locus for its
-  image.
-* `Matrix.exists_mulVec_eq_pow_smul`, `Matrix.pow_smul_top_le_range_mulVecLin`: the column span of
-  a matrix in the locus contains `π ^ N B ^ n`.
-* `Matrix.exists_add_pow_smul_eq_mul`: for `h > N` and `π` in the Jacobson radical, a matrix
-  congruent modulo `π ^ h` to `A ∈ detLocus n π N` is `A * γ` with `γ` invertible and congruent to
-  `1` modulo `π ^ (h - N)`.
-* `Matrix.map_mk_mem_detLocus_iff`, `Matrix.image_map_mk_detLocus`: membership in the locus is
-  detected modulo `π ^ h`, and the locus surjects onto the locus modulo `π ^ h`.
-* `Matrix.range_mulVecLin_eq_of_map_mk_eq`: the column span of a matrix in the locus depends only
-  on the matrix modulo `π ^ h`.
+* {forward}`Matrix.mem_detLocus_iff`: $`A \in \operatorname{detLocus}(n, \pi, N)` exactly when
+  {forward_lean}`Matrix.det A = u * π ^ N` for a unit $`u`.
+* {forward}`Matrix.mul_mem_detLocus`, {forward}`Matrix.mul_mem_detLocus_iff_of_isUnit_det`: the
+  locus is multiplicative in $`N`, and stable under multiplication by invertible matrices on either
+  side.
+* {forward}`Matrix.map_mem_detLocus`: a ring homomorphism maps the locus for $`\pi` into the locus
+  for its image.
+* {forward}`Matrix.exists_mulVec_eq_pow_smul`, {forward}`Matrix.pow_smul_top_le_range_mulVecLin`:
+  the column span of a matrix in the locus contains $`\pi^N B^n`.
+* {forward}`Matrix.exists_add_pow_smul_eq_mul`: for $`h > N` and $`\pi` in the Jacobson radical, a
+  matrix congruent modulo $`\pi^h` to $`A \in \operatorname{detLocus}(n, \pi, N)` is
+  $`A \cdot \gamma` with $`\gamma` invertible and congruent to $`1` modulo $`\pi^{h - N}`.
+* {forward}`Matrix.map_mk_mem_detLocus_iff`, {forward}`Matrix.image_map_mk_detLocus`: membership in
+  the locus is detected modulo $`\pi^h`, and the locus surjects onto the locus modulo $`\pi^h`.
+* {forward}`Matrix.range_mulVecLin_eq_of_map_mk_eq`: the column span of a matrix in the locus
+  depends only on the matrix modulo $`\pi^h`.
 
 ## References
 
-* X. Zhu, *Affine Grassmannians and the geometric Satake in mixed characteristic*, Ann. of Math.
+* X. Zhu, _Affine Grassmannians and the geometric Satake in mixed characteristic_, Ann. of Math.
   185 (2017), §1.1.
 -/
 
@@ -73,32 +82,32 @@ namespace Matrix
 
 variable (n : Type*) [Fintype n] [DecidableEq n] {B C : Type*} [CommRing B] [CommRing C]
 
-/-- The *determinant locus* `V_N`: the square matrices over `B` whose determinant is `π ^ N` times
-a unit of `B`. -/
+/-- The _determinant locus_ $`V_N`: the square matrices over {lean}`B` whose determinant is $`\pi^N`
+times a unit of {lean}`B`. -/
 def detLocus (π : B) (N : ℕ) : Set (Matrix n n B) :=
   {A | Associated (π ^ N) A.det}
 
 variable {n} {π : B} {N M h : ℕ} {A A' : Matrix n n B}
 
-/-- Membership in the determinant locus unfolds to `π ^ N` being associated to the
+/-- Membership in the determinant locus unfolds to $`\pi^N` being associated to the
 determinant. -/
 theorem mem_detLocus_iff_associated : A ∈ detLocus n π N ↔ Associated (π ^ N) A.det :=
   Iff.rfl
 
-/-- A matrix lies in the determinant locus exactly when its determinant is `π ^ N` times a
+/-- A matrix lies in the determinant locus exactly when its determinant is $`\pi^N` times a
 unit. -/
 theorem mem_detLocus_iff : A ∈ detLocus n π N ↔ ∃ u : Bˣ, A.det = u * π ^ N := by
   simp only [mem_detLocus_iff_associated, Associated, mul_comm]
   exact exists_congr fun _ ↦ eq_comm
 
-/-- The determinant locus for `N = 0` consists of the matrices with invertible determinant. -/
+/-- The determinant locus for $`N = 0` consists of the matrices with invertible determinant. -/
 @[simp]
 theorem detLocus_zero : detLocus n π 0 = {A | IsUnit A.det} := by
   ext A
   simp [mem_detLocus_iff_associated, Associated.comm, associated_one_iff_isUnit]
 
-/-- The determinant locus is multiplicative: a product of matrices in the loci for `N` and `M`
-lies in the locus for `N + M`. -/
+/-- The determinant locus is multiplicative: a product of matrices in the loci for {lean}`N` and
+{lean}`M` lies in the locus for $`N + M`. -/
 theorem mul_mem_detLocus (hA : A ∈ detLocus n π N) (hA' : A' ∈ detLocus n π M) :
     A * A' ∈ detLocus n π (N + M) := by
   rw [mem_detLocus_iff_associated, det_mul, pow_add]
@@ -116,49 +125,49 @@ theorem mul_mem_detLocus_iff_of_isUnit_det_left {g : Matrix n n B} (hg : IsUnit 
     g * A ∈ detLocus n π N ↔ A ∈ detLocus n π N := by
   simp [mem_detLocus_iff_associated, det_mul, associated_isUnit_mul_right_iff hg]
 
-/-- Right multiplication by an element of `GL n B` preserves the determinant locus. -/
+/-- Right multiplication by an element of {lean}`GL n B` preserves the determinant locus. -/
 @[simp]
 theorem mul_coe_mem_detLocus_iff (g : GL n B) :
     A * (g : Matrix n n B) ∈ detLocus n π N ↔ A ∈ detLocus n π N :=
   mul_mem_detLocus_iff_of_isUnit_det (isUnit_det_of_invertible _)
 
-/-- Left multiplication by an element of `GL n B` preserves the determinant locus. -/
+/-- Left multiplication by an element of {lean}`GL n B` preserves the determinant locus. -/
 @[simp]
 theorem coe_mul_mem_detLocus_iff (g : GL n B) :
     (g : Matrix n n B) * A ∈ detLocus n π N ↔ A ∈ detLocus n π N :=
   mul_mem_detLocus_iff_of_isUnit_det_left (isUnit_det_of_invertible _)
 
-/-- A ring homomorphism maps the determinant locus for `π` into the determinant locus for the
-image of `π`. -/
+/-- A ring homomorphism maps the determinant locus for {lean}`π` into the determinant locus for the
+image of {lean}`π`. -/
 theorem map_mem_detLocus (f : B →+* C) (hA : A ∈ detLocus n π N) :
     A.map f ∈ detLocus n (f π) N := by
   obtain ⟨u, hu⟩ := mem_detLocus_iff.mp hA
   exact mem_detLocus_iff.mpr ⟨Units.map f u, by simpa [f.map_det] using congrArg f hu⟩
 
-/-- If `A.det = u * π ^ N` with `u` a unit, then the adjugate of `A` divided by `u` is a right
-inverse of `A` up to `π ^ N`. -/
+/-- If {lean}`A.det = u * π ^ N` with {lean}`u` a unit, then the adjugate of {lean}`A` divided by
+{lean}`u` is a right inverse of {lean}`A` up to $`\pi^N`. -/
 private theorem mul_smul_adjugate_eq {u : Bˣ} (hu : A.det = u * π ^ N) :
     A * ((↑u⁻¹ : B) • A.adjugate) = π ^ N • 1 := by
   rw [mul_smul_comm, mul_adjugate, hu, smul_smul, Units.inv_mul_cancel_left]
 
-/-- Every vector times `π ^ N` lies in the column span of a matrix in the determinant locus: the
-adjugate divided by the unit part of the determinant is an inverse up to `π ^ N`. -/
+/-- Every vector times $`\pi^N` lies in the column span of a matrix in the determinant locus: the
+adjugate divided by the unit part of the determinant is an inverse up to $`\pi^N`. -/
 theorem exists_mulVec_eq_pow_smul (hA : A ∈ detLocus n π N) (v : n → B) :
     ∃ w, A *ᵥ w = π ^ N • v := by
   obtain ⟨u, hu⟩ := mem_detLocus_iff.mp hA
   exact ⟨((↑u⁻¹ : B) • A.adjugate) *ᵥ v, by
     rw [mulVec_mulVec, mul_smul_adjugate_eq hu, smul_mulVec, one_mulVec]⟩
 
-/-- The column span of a matrix in the determinant locus contains `π ^ N B ^ n`. -/
+/-- The column span of a matrix in the determinant locus contains $`\pi^N B^n`. -/
 theorem pow_smul_top_le_range_mulVecLin (hA : A ∈ detLocus n π N) :
     π ^ N • (⊤ : Submodule B (n → B)) ≤ LinearMap.range A.mulVecLin := by
   rintro _ ⟨v, -, rfl⟩
   obtain ⟨w, hw⟩ := exists_mulVec_eq_pow_smul hA v
   exact ⟨w, hw⟩
 
-/-- **Finite jets of the determinant locus.** Let `π` lie in the Jacobson radical and `N < h`. A
-matrix congruent modulo `π ^ h` to a matrix `A` of the determinant locus `V_N` is `A * γ` for an
-invertible matrix `γ` congruent to `1` modulo `π ^ (h - N)`. -/
+/-- *Finite jets of the determinant locus.* Let {lean}`π` lie in the Jacobson radical and $`N < h`.
+A matrix congruent modulo $`\pi^h` to a matrix {lean}`A` of the determinant locus $`V_N` is
+$`A \cdot \gamma` for an invertible matrix $`\gamma` congruent to $`1` modulo $`\pi^{h - N}`. -/
 theorem exists_add_pow_smul_eq_mul (hπ : π ∈ Ring.jacobson B) (hNh : N < h)
     (hA : A ∈ detLocus n π N) (C : Matrix n n B) :
     ∃ γ : GL n B, A + π ^ h • C = A * γ ∧ ∃ D : Matrix n n B, (γ : Matrix n n B) =
@@ -171,15 +180,15 @@ theorem exists_add_pow_smul_eq_mul (hπ : π ∈ Ring.jacobson B) (hNh : N < h)
   have hAD : A * D = π ^ N • C := by rw [← mul_assoc, mul_smul_adjugate_eq hu, smul_one_mul]
   simp [mul_add, hAD, smul_smul, pow_sub_mul_pow π hNh.le]
 
-/-- For `π` in the Jacobson radical and `N < h`, a matrix congruent modulo `π ^ h` to a matrix of
-the determinant locus `V_N` lies in `V_N`. -/
+/-- For {lean}`π` in the Jacobson radical and $`N < h`, a matrix congruent modulo $`\pi^h` to a
+matrix of the determinant locus $`V_N` lies in $`V_N`. -/
 theorem add_pow_smul_mem_detLocus (hπ : π ∈ Ring.jacobson B) (hNh : N < h)
     (hA : A ∈ detLocus n π N) (C : Matrix n n B) : A + π ^ h • C ∈ detLocus n π N := by
   obtain ⟨γ, hγ, -⟩ := exists_add_pow_smul_eq_mul hπ hNh hA C
   rwa [hγ, mul_coe_mem_detLocus_iff]
 
-/-- For `π` in the Jacobson radical and `N < h`, a matrix congruent modulo `π ^ h` to a matrix of
-the determinant locus `V_N` has the same column span. -/
+/-- For {lean}`π` in the Jacobson radical and $`N < h`, a matrix congruent modulo $`\pi^h` to a
+matrix of the determinant locus $`V_N` has the same column span. -/
 theorem range_mulVecLin_add_pow_smul (hπ : π ∈ Ring.jacobson B) (hNh : N < h)
     (hA : A ∈ detLocus n π N) (C : Matrix n n B) :
     LinearMap.range (A + π ^ h • C).mulVecLin = LinearMap.range A.mulVecLin := by
@@ -187,9 +196,9 @@ theorem range_mulVecLin_add_pow_smul (hπ : π ∈ Ring.jacobson B) (hNh : N < h
   rw [hγ, mulVecLin_mul, LinearMap.range_comp_of_range_eq_top]
   exact LinearMap.range_eq_top.mpr (mulVec_surjective_iff_isUnit.mpr γ.isUnit)
 
-/-- For `π` in the Jacobson radical and `N < h`, a matrix lies in the determinant locus `V_N`
-exactly when its reduction modulo `π ^ h` lies in the determinant locus of `B ⧸ (π ^ h)` for the
-image of `π`. -/
+/-- For {lean}`π` in the Jacobson radical and $`N < h`, a matrix lies in the determinant locus
+$`V_N` exactly when its reduction modulo $`\pi^h` lies in the determinant locus of $`B / (\pi^h)`
+for the image of {lean}`π`. -/
 theorem map_mk_mem_detLocus_iff (hπ : π ∈ Ring.jacobson B) (hNh : N < h) :
     A.map (Ideal.Quotient.mk (span {π ^ h})) ∈
         detLocus n (Ideal.Quotient.mk (span {π ^ h}) π) N ↔ A ∈ detLocus n π N := by
@@ -213,8 +222,9 @@ theorem map_mk_mem_detLocus_iff (hπ : π ∈ Ring.jacobson B) (hNh : N < h) :
   rw [add_sub_cancel_left]
   exact mul_mem_right _ _ hπN
 
-/-- For `π` in the Jacobson radical and `N < h`, the reduction modulo `π ^ h` of the determinant
-locus `V_N` of `B` is the determinant locus of `B ⧸ (π ^ h)` for the image of `π`. -/
+/-- For {lean}`π` in the Jacobson radical and $`N < h`, the reduction modulo $`\pi^h` of the
+determinant locus $`V_N` of {lean}`B` is the determinant locus of $`B / (\pi^h)` for the image of
+{lean}`π`. -/
 theorem image_map_mk_detLocus (hπ : π ∈ Ring.jacobson B) (hNh : N < h) :
     (fun A : Matrix n n B ↦ A.map (Ideal.Quotient.mk (span {π ^ h}))) '' detLocus n π N =
       detLocus n (Ideal.Quotient.mk (span {π ^ h}) π) N := by
@@ -223,9 +233,9 @@ theorem image_map_mk_detLocus (hπ : π ∈ Ring.jacobson B) (hNh : N < h) :
   have hcA : (of c).map (Ideal.Quotient.mk (span {π ^ h})) = A := ext fun i j ↦ by simp [hc]
   exact ⟨of c, (map_mk_mem_detLocus_iff hπ hNh).mp (hcA ▸ hA), hcA⟩
 
-/-- **The column span is determined by a finite jet.** For `π` in the Jacobson radical and
-`N < h`, the column span of a matrix in the determinant locus `V_N` depends only on the matrix
-modulo `π ^ h`. -/
+/-- *The column span is determined by a finite jet.* For {lean}`π` in the Jacobson radical and
+$`N < h`, the column span of a matrix in the determinant locus $`V_N` depends only on the matrix
+modulo $`\pi^h`. -/
 theorem range_mulVecLin_eq_of_map_mk_eq (hπ : π ∈ Ring.jacobson B) (hNh : N < h)
     (hA : A ∈ detLocus n π N)
     (hAA' : A'.map (Ideal.Quotient.mk (span {π ^ h})) = A.map (Ideal.Quotient.mk (span {π ^ h}))) :

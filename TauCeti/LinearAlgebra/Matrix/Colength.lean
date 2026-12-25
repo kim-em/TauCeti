@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Valuation.ColengthDvd
 
+set_option doc.verso true
+
 /-!
 # Colength of a matrix image after pre- and postcomposition
 
@@ -16,10 +18,11 @@ colength bound for the image modulo that modulus. Pre- and postcomposition with 
 matrices charge their determinants separately.
 
 This comparison is used for the two end factors of the edge Hecke operator. It follows
-`New.colengthDvd_mul_mul_of_smul_top_le` in
-[lsernau/grh-lean, `New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean`][short-proof].
+[New.colengthDvd_mul_mul_of_smul_top_le][ElementaryDivisorTheorem-232] in
+[lsernau/grh-lean, New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
+[ElementaryDivisorTheorem-232]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean#L232
 -/
 
 public section
@@ -28,10 +31,10 @@ open Submodule Pointwise
 
 namespace Matrix
 
-/-- Suppose the image of `A`, together with the span of `s`, contains the target scaled by `a`.
-The image modulo `z` after precomposition by `B` and postcomposition by `C` has colength
-bounded by the two determinants, one copy of `a` per target coordinate, and one copy of `z`
-per extra generator. The middle matrix may be rectangular. -/
+/-- Suppose the image of {lean}`A`, together with the span of {lean}`s`, contains the target scaled
+by {lean}`a`. The image modulo {lean}`z` after precomposition by {lean}`B` and postcomposition by
+{lean}`C` has colength bounded by the two determinants, one copy of {lean}`a` per target coordinate,
+and one copy of {lean}`z` per extra generator. The middle matrix may be rectangular. -/
 theorem colengthDvd_range_mul_mul_sup_smul_of_le_sup_span
     {R ι κ : Type*} [CommRing R] [PreValuationRing R]
     [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]

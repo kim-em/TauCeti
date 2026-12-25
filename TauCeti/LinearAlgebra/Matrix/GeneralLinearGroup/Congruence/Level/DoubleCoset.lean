@@ -10,45 +10,55 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.GroupTheory.DoubleCoset.RightCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Right coset decompositions of the double coset of `diag(π, 1)`
+# Right coset decompositions of the double coset of $`\operatorname{diag}(\pi, 1)`
 
-Let `R` be a commutative ring, `K` a commutative `R`-algebra into which `R` injects, and `ϖ ∈ R`
-an element whose image `π` in `K` is a unit: for instance the valuation ring of a
-nonarchimedean local field, a uniformizer, and the fraction field. Inside `GL₂(K)` consider the
-images of the congruence levels `K₀(ρ)` and `K₁(ρ)` of `GL₂(R)` (`TauCeti.GL2K0`,
-`TauCeti.GL2K1`) for `ρ ∈ R`, and the element `η = diag(π, 1)`. This file computes the right
-cosets `U x` making up the double coset `U η U` for these levels `U`. They index the Hecke
-operators that act on the right on forms of level `U`, `φ ↦ ∑ φ ∣ x`: here the operator `U_v` at
-the levels `K₀(ϖᵗ)` and `K₁(ϖᵗ)` with `t ≥ 1`. The operator `T_v` at the maximal level `GL₂(R)`
-uses the same representatives and is in `TauCeti/NumberTheory/HeckeRing/GLn/LowerTriCosets.lean`.
+Let $`R` be a commutative ring, $`K` a commutative $`R`-algebra into which $`R` injects, and
+$`\varpi \in R` an element whose image $`\pi` in $`K` is a unit: for instance the valuation ring of
+a nonarchimedean local field, a uniformizer, and the fraction field. Inside
+$`\operatorname{GL}_2(K)` consider the images of the congruence levels $`K_0(\rho)` and $`K_1(\rho)`
+of $`\operatorname{GL}_2(R)` ({name}`TauCeti.GL2K0`, {name}`TauCeti.GL2K1`) for $`\rho \in R`, and
+the element $`\eta = \operatorname{diag}(\pi, 1)`. This file computes the right cosets $`U x` making
+up the double coset $`U \eta U` for these levels $`U`. They index the Hecke operators that act on
+the right on forms of level $`U`, $`\varphi \mapsto \sum \varphi \mid x`: here the operator $`U_v`
+at the levels $`K_0(\varpi^t)` and $`K_1(\varpi^t)` with $`t \ge 1`. The operator $`T_v` at the
+maximal level $`\operatorname{GL}_2(R)` uses the same representatives and is in
+{module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.LowerTriCosets`.
 
-The representatives are the lower triangular matrices `x_c = !![π, 0; c, 1] = η !![1, 0; c, 1]`
-(`TauCeti.lowerTriRep`). The computation rests on conjugation by `η`: for `w ∈ GL₂(R)`, the matrix
-`η w η⁻¹` has entries `w₀₀, ϖ w₀₁, w₁₀ / ϖ, w₁₁`, so it lies in `K₀(I)` exactly when
-`w₁₀ ∈ ϖ I` (`TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K0_iff`). In particular
-`U ∩ η⁻¹ U η` is cut out by `w₁₀ ∈ ϖ ρ R`.
+The representatives are the lower triangular matrices
+$`x_c = \begin{pmatrix} \pi & 0 \\ c & 1 \end{pmatrix} = \eta \begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}`
+({forward}`TauCeti.lowerTriRep`). The computation rests on conjugation by $`\eta`: for
+$`w \in \operatorname{GL}_2(R)`, the matrix $`\eta w \eta^{-1}` has entries
+$`w_{00}, \varpi w_{01}, w_{10} / \varpi, w_{11}`, so it lies in $`K_0(I)` exactly when
+$`w_{10} \in \varpi I` ({forward}`TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K0_iff`). In particular
+$`U \cap \eta^{-1} U \eta` is cut out by $`w_{10} \in \varpi \rho R`.
 
-If `ϖ ∣ ρ` and the residues modulo `ϖ` of a family `α i` enumerate `R ⧸ ϖ`, then `U η U` is
-the disjoint union of the right cosets `U x_{ρ α i}`, for `U` the image of `K₀(ρ)`
-(`TauCeti.GL2K0.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep`,
-`TauCeti.GL2K0.pairwise_disjoint_rightCoset_lowerTriRep`) and for `U` the image of `K₁(ρ)` (the
-same names in `TauCeti.GL2K1`). Covering needs only that every residue occurs, and disjointness
-only that residues are distinct and `ρ` is a nonzerodivisor; any section of `R → R ⧸ ϖ` may be
-used. Over a local field with residue field of `q` elements and `ρ = ϖᵗ`, `t ≥ 1`, these are the
-`q` cosets `U !![π, 0; ϖᵗ α, 1]`, whereas the `T_v` double coset at `GL₂(R)` has `q + 1` cosets,
-so `U_v` is not the specialisation of `T_v` to a deeper level.
+If $`\varpi \mid \rho` and the residues modulo $`\varpi` of a family $`\alpha i` enumerate
+$`R / \varpi`, then $`U \eta U` is the disjoint union of the right cosets $`U x_{\rho \alpha i}`,
+for $`U` the image of $`K_0(\rho)`
+({forward}`TauCeti.GL2K0.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep`,
+{forward}`TauCeti.GL2K0.pairwise_disjoint_rightCoset_lowerTriRep`) and for $`U` the image of
+$`K_1(\rho)` (the same names in {name}`TauCeti.GL2K1`). Covering needs only that every residue
+occurs, and disjointness only that residues are distinct and $`\rho` is a nonzerodivisor; any
+section of $`R \to R / \varpi` may be used. Over a local field with residue field of $`q` elements
+and $`\rho = \varpi^t`, $`t \ge 1`, these are the $`q` cosets
+$`U \begin{pmatrix} \pi & 0 \\ \varpi^t \alpha & 1 \end{pmatrix}`, whereas the $`T_v` double coset
+at $`\operatorname{GL}_2(R)` has $`q + 1` cosets, so $`U_v` is not the specialisation of $`T_v` to a
+deeper level.
 
-The central element `π` normalizes every level, so its double coset is the single coset `U π`
-(`DoubleCoset.doubleCoset_eq_rightCoset_of_mem_normalizer`).
+The central element $`\pi` normalizes every level, so its double coset is the single coset $`U \pi`
+({name (scope := "TauCeti.GroupTheory.DoubleCoset.Normalizer")}`DoubleCoset.doubleCoset_eq_rightCoset_of_mem_normalizer`).
 
 ## References
 
-* D. Jacobs, *Slopes of compact Hecke operators*, PhD thesis, Imperial College London (2003),
-  §1.6, for the operator `U_p` as a sum over right coset representatives, over `ℚ`.
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, §5.2, for the
-  decomposition of `Γ diag(1, p) Γ` into right cosets.
+* D. Jacobs, _Slopes of compact Hecke operators_, PhD thesis, Imperial College London (2003),
+  §1.6, for the operator $`U_p` as a sum over right coset representatives, over $`\mathbb{Q}`.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, GTM 228, §5.2, for the
+  decomposition of $`\Gamma \operatorname{diag}(1, p) \Gamma` into right cosets.
 -/
 
 public section
@@ -62,21 +72,24 @@ variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K]
 
 /-! ### The representatives -/
 
-/-- The lower triangular matrix `!![π, 0; c, 1]` of `GL₂(K)`, for a unit `π` of `K` and `c ∈ R`,
-written as `diag(π, 1) !![1, 0; c, 1]`. With `c = ϖᵗ α` for `α` running over representatives of
-the residues modulo `ϖ`, these are the right coset representatives of the double coset of
-`diag(π, 1)` at the levels `K₀(ϖᵗ)` and `K₁(ϖᵗ)`. -/
+/-- The lower triangular matrix {forward_lean}`!![π, 0; c, 1]` of $`\operatorname{GL}_2(K)`, for a
+unit {lean}`π` of {lean}`K` and $`c \in R`, written as
+$`\operatorname{diag}(\pi, 1) \begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}`. With
+$`c = \varpi^t \alpha` for $`\alpha` running over representatives of the residues modulo $`\varpi`,
+these are the right coset representatives of the double coset of $`\operatorname{diag}(\pi, 1)` at
+the levels $`K_0(\varpi^t)` and $`K_1(\varpi^t)`. -/
 def lowerTriRep (π : Kˣ) (c : R) : GL (Fin 2) K :=
   GeneralLinearGroup.diagonal ![π, 1] * GeneralLinearGroup.map (algebraMap R K)
     (transvectionUnit (one_ne_zero : (1 : Fin 2) ≠ 0) c)
 
-/-- `TauCeti.lowerTriRep π c` is `diag(π, 1) !![1, 0; c, 1]`. -/
+/-- {lean}`TauCeti.lowerTriRep π c` is
+$`\operatorname{diag}(\pi, 1) \begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}`. -/
 theorem lowerTriRep_def (π : Kˣ) (c : R) :
     lowerTriRep π c = GeneralLinearGroup.diagonal ![π, 1] * GeneralLinearGroup.map (algebraMap R K)
       (transvectionUnit (one_ne_zero : (1 : Fin 2) ≠ 0) c) :=
   (rfl)
 
-/-- The matrix of `TauCeti.lowerTriRep π c` is `!![π, 0; c, 1]`. -/
+/-- The matrix of {lean}`TauCeti.lowerTriRep π c` is {forward_lean}`!![π, 0; c, 1]`. -/
 @[simp]
 theorem coe_lowerTriRep (π : Kˣ) (c : R) :
     (lowerTriRep π c : Matrix (Fin 2) (Fin 2) K) = !![(π : K), 0; algebraMap R K c, 1] := by
@@ -85,8 +98,10 @@ theorem coe_lowerTriRep (π : Kˣ) (c : R) :
     simp [lowerTriRep_def, Matrix.mul_apply, Fin.sum_univ_two, -coe_transvectionUnit,
       coe_transvectionUnit_eq_one_add_single]
 
-/-- Two representatives differ by the conjugate under `diag(π, 1)` of a lower unipotent matrix:
-`x_c x_{c'}⁻¹ = diag(π, 1) !![1, 0; c - c', 1] diag(π, 1)⁻¹`. -/
+/-- Two representatives differ by the conjugate under $`\operatorname{diag}(\pi, 1)` of a lower
+unipotent matrix:
+$`x_c x_{c'}^{-1} = \operatorname{diag}(\pi, 1) \begin{pmatrix} 1 & 0 \\ c - c' & 1 \end{pmatrix} \operatorname{diag}(\pi, 1)^{-1}`.
+-/
 theorem lowerTriRep_mul_inv_lowerTriRep (π : Kˣ) (c c' : R) :
     lowerTriRep π c * (lowerTriRep π c')⁻¹ =
       GeneralLinearGroup.diagonal ![π, 1] * GeneralLinearGroup.map (algebraMap R K)
@@ -96,8 +111,10 @@ theorem lowerTriRep_mul_inv_lowerTriRep (π : Kˣ) (c c' : R) :
     sub_eq_add_neg, transvectionUnit_add, map_mul]
   simp only [mul_assoc]
 
-/-- Dividing `diag(π, 1) w` on the right by a representative `x_c` gives a conjugate by
-`diag(π, 1)`: `diag(π, 1) w x_c⁻¹ = diag(π, 1) (w !![1, 0; -c, 1]) diag(π, 1)⁻¹`. -/
+/-- Dividing $`\operatorname{diag}(\pi, 1) w` on the right by a representative $`x_c` gives a
+conjugate by $`\operatorname{diag}(\pi, 1)`:
+$`\operatorname{diag}(\pi, 1) w x_c^{-1} = \operatorname{diag}(\pi, 1) \left(w \begin{pmatrix} 1 & 0 \\ -c & 1 \end{pmatrix}\right) \operatorname{diag}(\pi, 1)^{-1}`.
+-/
 theorem diagGL_mul_map_mul_inv_lowerTriRep (π : Kˣ) (c : R) (w : GL (Fin 2) R) :
     GeneralLinearGroup.diagonal ![π, 1] * GeneralLinearGroup.map (algebraMap R K) w *
         (lowerTriRep π c)⁻¹ =
@@ -107,13 +124,14 @@ theorem diagGL_mul_map_mul_inv_lowerTriRep (π : Kˣ) (c : R) (w : GL (Fin 2) R)
   rw [lowerTriRep_def, _root_.mul_inv_rev, ← map_inv, transvectionUnit_inv, ← mul_assoc,
     mul_assoc _ (GeneralLinearGroup.map _ w), ← map_mul]
 
-/-! ### Conjugation by `diag(π, 1)` -/
+/-! ### Conjugation by $`\operatorname{diag}(\pi, 1)` -/
 
 variable [FaithfulSMul R K] {ϖ : R} {π : Kˣ}
 
-/-- **Conjugating an integral matrix by `diag(π, 1)`.** For `w, w' ∈ GL₂(R)`, the image of `w'`
-in `GL₂(K)` is `diag(π, 1) w diag(π, 1)⁻¹` exactly when `w'` has entries
-`w₀₀, ϖ w₀₁, w₁₀ / ϖ, w₁₁`. -/
+/-- *Conjugating an integral matrix by $`\operatorname{diag}(\pi, 1)`.* For
+$`w, w' \in \operatorname{GL}_2(R)`, the image of {lean}`w'` in $`\operatorname{GL}_2(K)` is
+$`\operatorname{diag}(\pi, 1) w \operatorname{diag}(\pi, 1)^{-1}` exactly when {lean}`w'` has
+entries $`w_{00}, \varpi w_{01}, w_{10} / \varpi, w_{11}`. -/
 theorem map_eq_diagGL_mul_map_mul_inv_iff (hπ : algebraMap R K ϖ = π)
     {w w' : GL (Fin 2) R} :
     GeneralLinearGroup.map (algebraMap R K) w' =
@@ -133,8 +151,9 @@ theorem map_eq_diagGL_mul_map_mul_inv_iff (hπ : algebraMap R K ϖ = π)
     Matrix.cons_val_zero, Matrix.cons_val_one, Units.val_one, inv_one, one_mul, mul_one, hconj]
   simp only [h10, ← hπ, ← map_mul, hinj.eq_iff, and_assoc]
 
-/-- If `ϖ c` is the lower left entry of `w ∈ GL₂(R)`, then `diag(π, 1) w diag(π, 1)⁻¹` is the
-image of a matrix of `GL₂(R)` with lower row `(c, w₁₁)`. -/
+/-- If $`\varpi c` is the lower left entry of $`w \in \operatorname{GL}_2(R)`, then
+$`\operatorname{diag}(\pi, 1) w \operatorname{diag}(\pi, 1)^{-1}` is the image of a matrix of
+$`\operatorname{GL}_2(R)` with lower row $`(c, w_{11})`. -/
 private theorem exists_map_eq_diagGL_mul_map_mul_inv (hπ : algebraMap R K ϖ = π) {w : GL (Fin 2) R}
     {c : R} (hc : ϖ * c = (w : Matrix (Fin 2) (Fin 2) R) 1 0) :
     ∃ w' : GL (Fin 2) R, GeneralLinearGroup.map (algebraMap R K) w' =
@@ -150,8 +169,9 @@ private theorem exists_map_eq_diagGL_mul_map_mul_inv (hπ : algebraMap R K ϖ = 
     (by rw [hdet]; exact isUnits_det_units w), ?_, rfl, rfl⟩
   exact (map_eq_diagGL_mul_map_mul_inv_iff hπ).mpr ⟨rfl, rfl, hc, rfl⟩
 
-/-- **Conjugation into `K₀(I)`.** For `w ∈ GL₂(R)`, the conjugate `diag(π, 1) w diag(π, 1)⁻¹` lies
-in the image of `K₀(I)` in `GL₂(K)` exactly when the lower left entry of `w` lies in `ϖ I`. -/
+/-- *Conjugation into $`K_0(I)`.* For $`w \in \operatorname{GL}_2(R)`, the conjugate
+$`\operatorname{diag}(\pi, 1) w \operatorname{diag}(\pi, 1)^{-1}` lies in the image of $`K_0(I)` in
+$`\operatorname{GL}_2(K)` exactly when the lower left entry of {lean}`w` lies in $`\varpi I`. -/
 theorem diagGL_mul_map_mul_inv_mem_map_GL2K0_iff (hπ : algebraMap R K ϖ = π) (I : Ideal R)
     (w : GL (Fin 2) R) :
     GeneralLinearGroup.diagonal ![π, 1] * GeneralLinearGroup.map (algebraMap R K) w *
@@ -166,9 +186,10 @@ theorem diagGL_mul_map_mul_inv_mem_map_GL2K0_iff (hπ : algebraMap R K ϖ = π) 
     obtain ⟨w', h, h'10, -⟩ := exists_map_eq_diagGL_mul_map_mul_inv hπ h10
     exact ⟨w', GL2K0.mem_iff.mpr (h'10 ▸ hc), h⟩
 
-/-- **Conjugation into `K₁(I)`.** For `w ∈ GL₂(R)`, the conjugate `diag(π, 1) w diag(π, 1)⁻¹` lies
-in the image of `K₁(I)` in `GL₂(K)` exactly when the lower left entry of `w` lies in `ϖ I` and its
-lower right entry is `1` modulo `I`. -/
+/-- *Conjugation into $`K_1(I)`.* For $`w \in \operatorname{GL}_2(R)`, the conjugate
+$`\operatorname{diag}(\pi, 1) w \operatorname{diag}(\pi, 1)^{-1}` lies in the image of $`K_1(I)` in
+$`\operatorname{GL}_2(K)` exactly when the lower left entry of {lean}`w` lies in $`\varpi I` and its
+lower right entry is $`1` modulo {lean}`I`. -/
 theorem diagGL_mul_map_mul_inv_mem_map_GL2K1_iff (hπ : algebraMap R K ϖ = π) (I : Ideal R)
     (w : GL (Fin 2) R) :
     GeneralLinearGroup.diagonal ![π, 1] * GeneralLinearGroup.map (algebraMap R K) w *
@@ -185,13 +206,14 @@ theorem diagGL_mul_map_mul_inv_mem_map_GL2K1_iff (hπ : algebraMap R K ϖ = π) 
     obtain ⟨w', h, h'10, h'11⟩ := exists_map_eq_diagGL_mul_map_mul_inv hπ h10
     exact ⟨w', GL2K1.mem_iff.mpr ⟨h'10 ▸ hc, h'11 ▸ h11⟩, h⟩
 
-/-! ### The operator `U_v` at the levels `K₀(ρ)` and `K₁(ρ)` -/
+/-! ### The operator $`U_v` at the levels $`K_0(\rho)` and $`K_1(\rho)` -/
 
 variable {ι : Type*} {ρ : R} {α : ι → R}
 
-/-- If the lower right entry of `w ∈ GL₂(R)` is a unit modulo `ϖ` and its lower left entry is
-`r ρ`, then for some `i` the matrix `w !![1, 0; ρ α i, 1]⁻¹` has lower left entry in `ϖ ρ R`:
-take `α i ≡ r / w₁₁` modulo `ϖ`. -/
+/-- If the lower right entry of $`w \in \operatorname{GL}_2(R)` is a unit modulo {lean}`ϖ` and its
+lower left entry is $`r \rho`, then for some $`i` the matrix
+$`w \begin{pmatrix} 1 & 0 \\ \rho \alpha i & 1 \end{pmatrix}^{-1}` has lower left entry in
+$`\varpi \rho R`: take $`\alpha i \equiv r / w_{11}` modulo {lean}`ϖ`. -/
 theorem exists_lowerLeft_mul_transvectionUnit_mem_of_isUnit
     (hα : Surjective fun i ↦ Ideal.Quotient.mk (Ideal.span {ϖ}) (α i)) {w : GL (Fin 2) R}
     {r : R} (hr : r * ρ = (w : Matrix (Fin 2) (Fin 2) R) 1 0)
@@ -209,8 +231,8 @@ theorem exists_lowerLeft_mul_transvectionUnit_mem_of_isUnit
   simp only [coe_mul_transvectionUnit_apply, ↓reduceIte]
   linear_combination hr - ρ * hs
 
-/-- On `K₀(ρ)` with `ϖ ∣ ρ` the lower right entry is a unit modulo `ϖ`, so
-`exists_lowerLeft_mul_transvectionUnit_mem_of_isUnit` applies. -/
+/-- On $`K_0(\rho)` with $`\varpi \mid \rho` the lower right entry is a unit modulo {lean}`ϖ`, so
+{name}`exists_lowerLeft_mul_transvectionUnit_mem_of_isUnit` applies. -/
 private theorem exists_lowerLeft_mul_transvectionUnit_mem (hρ : ϖ ∣ ρ)
     (hα : Surjective fun i ↦ Ideal.Quotient.mk (Ideal.span {ϖ}) (α i)) {w : GL (Fin 2) R}
     (hw : w ∈ GL2K0 (Ideal.span {ρ})) :
@@ -225,9 +247,10 @@ private theorem exists_lowerLeft_mul_transvectionUnit_mem (hρ : ϖ ∣ ρ)
   rw [Matrix.det_fin_two, map_sub, map_mul, map_mul, hc, mul_zero, sub_zero] at hdet
   exact isUnit_of_mul_isUnit_right hdet
 
-/-- **The right cosets of the `U_v` double coset at level `K₀(ρ)`.** If `ϖ ∣ ρ` and every residue
-modulo `ϖ` is the residue of some `α i`, then for `U` the image of `K₀(ρ)` in `GL₂(K)`, the double
-coset `U diag(π, 1) U` is the union of the right cosets `U !![π, 0; ρ α i, 1]`. -/
+/-- *The right cosets of the $`U_v` double coset at level $`K_0(\rho)`.* If $`\varpi \mid \rho` and
+every residue modulo {lean}`ϖ` is the residue of some $`\alpha i`, then for $`U` the image of
+$`K_0(\rho)` in $`\operatorname{GL}_2(K)`, the double coset $`U \operatorname{diag}(\pi, 1) U` is
+the union of the right cosets $`U \begin{pmatrix} \pi & 0 \\ \rho \alpha i & 1 \end{pmatrix}`. -/
 theorem GL2K0.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep (hπ : algebraMap R K ϖ = π)
     (hρ : ϖ ∣ ρ) (hα : Surjective fun i ↦ Ideal.Quotient.mk (Ideal.span {ϖ}) (α i)) :
     doubleCoset (GeneralLinearGroup.diagonal ![π, 1])
@@ -248,9 +271,10 @@ theorem GL2K0.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep (hπ : algebra
     exact (diagGL_mul_map_mul_inv_mem_map_GL2K0_iff hπ _ _).mpr hi
   · simpa using Ideal.mul_mem_right (α i) _ (Ideal.mem_span_singleton_self ρ)
 
-/-- **The right cosets of the `U_v` double coset at level `K₀(ρ)` are distinct.** If `ρ` is a
-nonzerodivisor and the `α i` have distinct residues modulo `ϖ`, then for `U` the image of `K₀(ρ)`
-in `GL₂(K)` the right cosets `U !![π, 0; ρ α i, 1]` are pairwise disjoint. -/
+/-- *The right cosets of the $`U_v` double coset at level $`K_0(\rho)` are distinct.* If {lean}`ρ`
+is a nonzerodivisor and the {lean}`α i` have distinct residues modulo {lean}`ϖ`, then for $`U` the
+image of $`K_0(\rho)` in $`\operatorname{GL}_2(K)` the right cosets
+$`U \begin{pmatrix} \pi & 0 \\ \rho \alpha i & 1 \end{pmatrix}` are pairwise disjoint. -/
 theorem GL2K0.pairwise_disjoint_rightCoset_lowerTriRep (hπ : algebraMap R K ϖ = π)
     (hρ : ρ ∈ nonZeroDivisors R)
     (hα : Injective fun i ↦ Ideal.Quotient.mk (Ideal.span {ϖ}) (α i)) :
@@ -266,9 +290,10 @@ theorem GL2K0.pairwise_disjoint_rightCoset_lowerTriRep (hπ : algebraMap R K ϖ 
   refine (sub_eq_zero.mp ((mul_right_mem_nonZeroDivisors_eq_zero_iff hρ).mp ?_)).symm
   linear_combination -h
 
-/-- **The right cosets of the `U_v` double coset at level `K₁(ρ)`.** If `ϖ ∣ ρ` and every residue
-modulo `ϖ` is the residue of some `α i`, then for `U` the image of `K₁(ρ)` in `GL₂(K)`, the double
-coset `U diag(π, 1) U` is the union of the right cosets `U !![π, 0; ρ α i, 1]`. -/
+/-- *The right cosets of the $`U_v` double coset at level $`K_1(\rho)`.* If $`\varpi \mid \rho` and
+every residue modulo {lean}`ϖ` is the residue of some $`\alpha i`, then for $`U` the image of
+$`K_1(\rho)` in $`\operatorname{GL}_2(K)`, the double coset $`U \operatorname{diag}(\pi, 1) U` is
+the union of the right cosets $`U \begin{pmatrix} \pi & 0 \\ \rho \alpha i & 1 \end{pmatrix}`. -/
 theorem GL2K1.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep (hπ : algebraMap R K ϖ = π)
     (hρ : ϖ ∣ ρ) (hα : Surjective fun i ↦ Ideal.Quotient.mk (Ideal.span {ϖ}) (α i)) :
     doubleCoset (GeneralLinearGroup.diagonal ![π, 1])
@@ -292,9 +317,10 @@ theorem GL2K1.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep (hπ : algebra
   · rw [← one_mul (transvectionUnit _ _), coe_mul_transvectionUnit_apply]
     simp
 
-/-- **The right cosets of the `U_v` double coset at level `K₁(ρ)` are distinct.** If `ρ` is a
-nonzerodivisor and the `α i` have distinct residues modulo `ϖ`, then for `U` the image of `K₁(ρ)`
-in `GL₂(K)` the right cosets `U !![π, 0; ρ α i, 1]` are pairwise disjoint. -/
+/-- *The right cosets of the $`U_v` double coset at level $`K_1(\rho)` are distinct.* If {lean}`ρ`
+is a nonzerodivisor and the {lean}`α i` have distinct residues modulo {lean}`ϖ`, then for $`U` the
+image of $`K_1(\rho)` in $`\operatorname{GL}_2(K)` the right cosets
+$`U \begin{pmatrix} \pi & 0 \\ \rho \alpha i & 1 \end{pmatrix}` are pairwise disjoint. -/
 theorem GL2K1.pairwise_disjoint_rightCoset_lowerTriRep (hπ : algebraMap R K ϖ = π)
     (hρ : ρ ∈ nonZeroDivisors R)
     (hα : Injective fun i ↦ Ideal.Quotient.mk (Ideal.span {ϖ}) (α i)) :

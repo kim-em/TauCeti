@@ -15,70 +15,82 @@ import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Block
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with a simple zero modulo a maximal ideal
 
-Let `R` be a local ring and `K` an `R`-algebra; the case in view is the ring of integers
-`R = 𝒪_w` of the completion `K = E_w` of a number field at a finite place `w`. A square matrix `g`
-over `K` has a **simple zero** (`Matrix.HasSimpleZero R g`) if its entries come from `R` and `0`
-is a simple root of the characteristic polynomial of its reduction modulo the maximal ideal. In
-the comparison of traces for unitary groups this is the local condition imposed at an auxiliary
-place on the support of a test function.
+Let $`R` be a local ring and $`K` an $`R`-algebra; the case in view is the ring of integers
+$`R = \mathcal{O}_w` of the completion $`K = E_w` of a number field at a finite place $`w`. A square
+matrix $`g` over $`K` has a *simple zero* ({forward}`Matrix.HasSimpleZero` of $`R` and $`g`) if its
+entries come from $`R` and $`0` is a simple root of the characteristic polynomial of its reduction
+modulo the maximal ideal. In the comparison of traces for unitary groups this is the local condition
+imposed at an auxiliary place on the support of a test function.
 
-Over any commutative ring, `0` is a simple root of the characteristic polynomial of `M` exactly when
-`det M = 0` and the linear coefficient of the characteristic polynomial is nonzero
-(`Matrix.rootMultiplicity_zero_charpoly_eq_one_iff`). If the column `i` of `M` is zero, this holds
-exactly when the square block on the other indices has nonzero determinant
-(`Matrix.rootMultiplicity_zero_charpoly_eq_one_iff_det_toSquareBlockProp_ne_zero`). Reduced modulo
-the maximal ideal, a simple zero means that `det M` lies in the maximal ideal and the linear
-coefficient of the characteristic polynomial is a unit (`Matrix.hasSimpleZero_iff`).
+Over any commutative ring, $`0` is a simple root of the characteristic polynomial of $`M` exactly
+when $`\det M = 0` and the linear coefficient of the characteristic polynomial is nonzero
+({forward}`Matrix.rootMultiplicity_zero_charpoly_eq_one_iff`). If the column $`i` of $`M` is zero,
+this holds exactly when the square block on the other indices has nonzero determinant
+({forward}`Matrix.rootMultiplicity_zero_charpoly_eq_one_iff_det_toSquareBlockProp_ne_zero`). Reduced
+modulo the maximal ideal, a simple zero means that $`\det M` lies in the maximal ideal and the
+linear coefficient of the characteristic polynomial is a unit ({forward}`Matrix.hasSimpleZero_iff`).
 
-The property is invariant under conjugation by `GL_n(R)` (`Matrix.hasSimpleZero_conj_iff`). It
-holds for `diag(ϖ, 1, …, 1)` with `ϖ` in the maximal ideal
-(`Matrix.hasSimpleZero_diagonal_mulSingle`), and more generally whenever modulo the maximal ideal
-one column vanishes and the complementary block is invertible
-(`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`). If `K` is nontrivial, the characteristic
-polynomial of a matrix with a simple zero is not a proper power over `K`
-(`Matrix.HasSimpleZero.charpoly_ne_pow`): passing to a residue field `L` of `K`, up to a root of
-unity a `j`-th root of a monic polynomial over `R` has coefficients in the integral closure of `R`
-in `L`, and modulo a maximal ideal of that closure lying over the maximal ideal of `R` every root of
-a `j`-th power has multiplicity divisible by `j`.
+The property is invariant under conjugation by $`\operatorname{GL}_n(R)`
+({forward}`Matrix.hasSimpleZero_conj_iff`). It holds for
+$`\operatorname{diag}(\varpi, 1, \ldots, 1)` with $`\varpi` in the maximal ideal
+({forward}`Matrix.hasSimpleZero_diagonal_mulSingle`), and more generally whenever modulo the maximal
+ideal one column vanishes and the complementary block is invertible
+({forward}`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`). If $`K` is nontrivial, the
+characteristic polynomial of a matrix with a simple zero is not a proper power over $`K`
+({forward}`Matrix.HasSimpleZero.charpoly_ne_pow`): passing to a residue field $`L` of $`K`, up to a
+root of unity a $`j`-th root of a monic polynomial over $`R` has coefficients in the integral
+closure of $`R` in $`L`, and modulo a maximal ideal of that closure lying over the maximal ideal of
+$`R` every root of a $`j`-th power has multiplicity divisible by $`j`.
 
 ## Main definitions
 
-* `Matrix.HasSimpleZero R g`: the entries of `g` come from `R`, and `0` is a simple root of the
-  characteristic polynomial of the reduction of `g` modulo the maximal ideal of `R`.
+* {forward}`Matrix.HasSimpleZero` of $`R` and $`g`: the entries of $`g` come from $`R`, and $`0` is
+  a simple root of the characteristic polynomial of the reduction of $`g` modulo the maximal ideal
+  of $`R`.
 
 ## Main results
 
-* `Matrix.hasSimpleZero_iff`: `g` has a simple zero exactly when it comes from a matrix `M` over `R`
-  with `det M` in the maximal ideal and a unit linear coefficient of the characteristic polynomial.
-  The simp lemmas `Matrix.hasSimpleZero_map_iff` and `Matrix.hasSimpleZero_self_iff` state this for
-  the image of a given `M`, and for `M` itself over `R`.
-* `Matrix.hasSimpleZero_conj_iff`: conjugation by `GL_n(R)` preserves simple zeros.
-* `Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`,
-  `Matrix.forall_diagonal_mulSingle_mem_maximalIdeal_and_isUnit_det_toBlock`,
-  `Matrix.hasSimpleZero_diagonal_mulSingle`:
-  matrices of block shape `(0 ∗; 0 g')` modulo the maximal ideal, with `g'` invertible, have a
-  simple zero; `Matrix.isUnit_det_map_residue_iff`,
-  `Matrix.toBlock_mul_map_residue_of_forall_mem_maximalIdeal`,
-  `Matrix.GeneralLinearGroup.isUnit_det_toBlock_of_forall_mem_maximalIdeal`,
-  `Matrix.isUnit_det_toBlock_mul_of_forall_mem_maximalIdeal`,
-  `Matrix.forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_left`, and
-  `Matrix.forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_right` show that this block shape is
-  preserved under matrix multiplication and under left and right multiplication by matrices whose
-  `i`-th column has off-diagonal entries in the maximal ideal and invertible complementary block.
-* `Matrix.HasSimpleZero.charpoly_ne_pow`: over a nontrivial ring, the characteristic polynomial of
-  a matrix with a simple zero is no `j`-th power for `j > 1`.
+* {forward}`Matrix.hasSimpleZero_iff`: $`g` has a simple zero exactly when it comes from a matrix
+  $`M` over $`R` with $`\det M` in the maximal ideal and a unit linear coefficient of the
+  characteristic polynomial. The simp lemmas {forward}`Matrix.hasSimpleZero_map_iff` and
+  {forward}`Matrix.hasSimpleZero_self_iff` state this for the image of a given $`M`, and for $`M`
+  itself over $`R`.
+* {forward}`Matrix.hasSimpleZero_conj_iff`: conjugation by $`\operatorname{GL}_n(R)` preserves
+  simple zeros.
+* {forward}`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`,
+  {forward}`Matrix.forall_diagonal_mulSingle_mem_maximalIdeal_and_isUnit_det_toBlock`,
+  {forward}`Matrix.hasSimpleZero_diagonal_mulSingle`: matrices of block shape
+  $`\begin{pmatrix} 0 & * \\ 0 & g' \end{pmatrix}` modulo the maximal ideal, with $`g'` invertible,
+  have a simple zero; {forward}`Matrix.isUnit_det_map_residue_iff`,
+  {forward}`Matrix.toBlock_mul_map_residue_of_forall_mem_maximalIdeal`,
+  {forward}`Matrix.GeneralLinearGroup.isUnit_det_toBlock_of_forall_mem_maximalIdeal`,
+  {forward}`Matrix.isUnit_det_toBlock_mul_of_forall_mem_maximalIdeal`,
+  {forward}`Matrix.forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_left`, and
+  {forward}`Matrix.forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_right` show that this block
+  shape is preserved under matrix multiplication and under left and right multiplication by matrices
+  whose $`i`-th column has off-diagonal entries in the maximal ideal and invertible complementary
+  block.
+* {forward}`Matrix.HasSimpleZero.charpoly_ne_pow`: over a nontrivial ring, the characteristic
+  polynomial of a matrix with a simple zero is no $`j`-th power for $`j > 1`.
 
 ## References
 
-The definition and the statements `HasSimpleZero.charpoly_ne_pow` and the block-shape criterion
-follow `New.HasSimpleZero`, `New.HasSimpleZero.charpoly_ne_pow` and
-`New.KeepsLine.rootMultiplicity_charpoly` in
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/Adelic/TraceFormula/TestFunction.lean` and `src/Lib/Adelic/TraceFormula/LineCount.lean`.
+The definition and the statements
+{forward (full := Matrix.HasSimpleZero.charpoly_ne_pow)}`HasSimpleZero.charpoly_ne_pow` and the
+block-shape criterion follow the definition New.HasSimpleZero, the lemma
+New.HasSimpleZero.charpoly_ne_pow and the source's lemma on the root multiplicity of the
+characteristic polynomial of a line-keeping matrix in grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), files
+[src/Lib/Adelic/TraceFormula/TestFunction.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/Adelic/TraceFormula/TestFunction.lean)
+and
+[src/Lib/Adelic/TraceFormula/LineCount.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/Adelic/TraceFormula/LineCount.lean).
 -/
 
 public section
@@ -93,14 +105,15 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- `0` is a simple root of the characteristic polynomial of `M` exactly when `det M = 0` and the
-linear coefficient of the characteristic polynomial is nonzero. -/
+/-- $`0` is a simple root of the characteristic polynomial of {lean}`M` exactly when
+{lean}`det M = 0` and the linear coefficient of the characteristic polynomial is nonzero. -/
 theorem rootMultiplicity_zero_charpoly_eq_one_iff (M : Matrix n n R) :
     M.charpoly.rootMultiplicity 0 = 1 ↔ M.det = 0 ∧ M.charpoly.coeff 1 ≠ 0 := by
   rw [rootMultiplicity_zero_eq_one_iff, det_eq_sign_charpoly_coeff, neg_one_pow_mul_eq_zero_iff]
 
-/-- If the column `i` of `M` is zero, then `0` is a simple root of the characteristic polynomial of
-`M` exactly when the square block of `M` on the indices other than `i` has nonzero determinant. -/
+/-- If the column {lean}`i` of {lean}`M` is zero, then $`0` is a simple root of the characteristic
+polynomial of {lean}`M` exactly when the square block of {lean}`M` on the indices other than
+{lean}`i` has nonzero determinant. -/
 theorem rootMultiplicity_zero_charpoly_eq_one_iff_det_toSquareBlockProp_ne_zero
     {M : Matrix n n R} {i : n} (hM : ∀ j, M j i = 0) :
     M.charpoly.rootMultiplicity 0 = 1 ↔ (M.toBlock (· ≠ i) (· ≠ i)).det ≠ 0 := by
@@ -115,9 +128,9 @@ section LocalRing
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- For a matrix `M` over a local ring, `0` is a simple root of the characteristic polynomial of the
-reduction of `M` modulo the maximal ideal exactly when `det M` lies in the maximal ideal and the
-linear coefficient of the characteristic polynomial of `M` is a unit. -/
+/-- For a matrix {lean}`M` over a local ring, $`0` is a simple root of the characteristic polynomial
+of the reduction of {lean}`M` modulo the maximal ideal exactly when {lean}`det M` lies in the
+maximal ideal and the linear coefficient of the characteristic polynomial of {lean}`M` is a unit. -/
 theorem rootMultiplicity_zero_charpoly_map_residue_eq_one_iff (M : Matrix n n R) :
     (M.map (residue R)).charpoly.rootMultiplicity 0 = 1 ↔
       M.det ∈ maximalIdeal R ∧ IsUnit (M.charpoly.coeff 1) := by
@@ -132,8 +145,8 @@ theorem isUnit_det_map_residue_iff (M : Matrix n n R) :
     IsUnit (M.map (residue R)).det ↔ IsUnit M.det := by
   rw [← isUnit_map_iff (residue R), RingHom.map_det, RingHom.mapMatrix_apply]
 
-/-- If the off-diagonal entries of column `i` of `A` lie in the maximal ideal, then taking the
-`(· ≠ i)`-block modulo the maximal ideal is multiplicative on `A * B`. -/
+/-- If the off-diagonal entries of column {lean}`i` of {lean}`A` lie in the maximal ideal, then
+taking the $`(\cdot \ne i)`-block modulo the maximal ideal is multiplicative on $`A \cdot B`. -/
 theorem toBlock_mul_map_residue_of_forall_mem_maximalIdeal {i : n} {A B : Matrix n n R}
     (hA : ∀ a, a ≠ i → A a i ∈ maximalIdeal R) :
     ((A * B).toBlock (· ≠ i) (· ≠ i)).map (residue R) =
@@ -146,8 +159,8 @@ theorem toBlock_mul_map_residue_of_forall_mem_maximalIdeal {i : n} {A B : Matrix
     simp [not_not.mp hb, residue_eq_zero_iff, hA a ha]
   rw [hzero, Matrix.zero_mul, add_zero]
 
-/-- A matrix in `GL_n(R)` whose off-diagonal entries in column `i` lie in the maximal ideal has
-unit `(· ≠ i)`-block determinant. -/
+/-- A matrix in $`\operatorname{GL}_n(R)` whose off-diagonal entries in column {lean}`i` lie in the
+maximal ideal has unit $`(\cdot \ne i)`-block determinant. -/
 theorem GeneralLinearGroup.isUnit_det_toBlock_of_forall_mem_maximalIdeal {i : n} {γ : GL n R}
     (hγ : ∀ a, a ≠ i → (γ : Matrix n n R) a i ∈ maximalIdeal R) :
     IsUnit ((γ : Matrix n n R).toBlock (· ≠ i) (· ≠ i)).det := by
@@ -160,8 +173,9 @@ theorem GeneralLinearGroup.isUnit_det_toBlock_of_forall_mem_maximalIdeal {i : n}
   rw [← isUnit_det_map_residue_iff]
   exact isUnit_iff_exists_inv.mpr ⟨_, by rw [← det_mul, hmul, det_one]⟩
 
-/-- If the off-diagonal entries of column `i` of `A` lie in the maximal ideal and both `A` and `B`
-have unit `(· ≠ i)`-block determinant, then `A * B` has unit `(· ≠ i)`-block determinant. -/
+/-- If the off-diagonal entries of column {lean}`i` of {lean}`A` lie in the maximal ideal and both
+{lean}`A` and {lean}`B` have unit $`(\cdot \ne i)`-block determinant, then $`A \cdot B` has unit
+$`(\cdot \ne i)`-block determinant. -/
 theorem isUnit_det_toBlock_mul_of_forall_mem_maximalIdeal {i : n} {A B : Matrix n n R}
     (hA_col : ∀ a, a ≠ i → A a i ∈ maximalIdeal R)
     (hA_det : IsUnit (A.toBlock (· ≠ i) (· ≠ i)).det)
@@ -172,9 +186,9 @@ theorem isUnit_det_toBlock_mul_of_forall_mem_maximalIdeal {i : n} {A B : Matrix 
   exact ((isUnit_det_map_residue_iff _).mpr hA_det).mul
     ((isUnit_det_map_residue_iff _).mpr hB_det)
 
-/-- Left multiplication by a matrix whose off-diagonal entries in column `i` lie in the maximal
-ideal and whose `(· ≠ i)`-block has unit determinant preserves the block hypotheses of
-`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`. -/
+/-- Left multiplication by a matrix whose off-diagonal entries in column {lean}`i` lie in the
+maximal ideal and whose $`(\cdot \ne i)`-block has unit determinant preserves the block hypotheses
+of {forward}`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`. -/
 theorem forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_left {i : n} {A B : Matrix n n R}
     (hA_col : ∀ a, a ≠ i → A a i ∈ maximalIdeal R)
     (hA_det : IsUnit (A.toBlock (· ≠ i) (· ≠ i)).det)
@@ -184,9 +198,9 @@ theorem forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_left {i : n} {A B : M
   ⟨fun _ ↦ Ideal.sum_mem _ fun c _ ↦ Ideal.mul_mem_left _ _ (hB_col c),
     isUnit_det_toBlock_mul_of_forall_mem_maximalIdeal hA_col hA_det hB_det⟩
 
-/-- Right multiplication by a matrix whose off-diagonal entries in column `i` lie in the maximal
-ideal and whose `(· ≠ i)`-block has unit determinant preserves the block hypotheses of
-`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`. -/
+/-- Right multiplication by a matrix whose off-diagonal entries in column {lean}`i` lie in the
+maximal ideal and whose $`(\cdot \ne i)`-block has unit determinant preserves the block hypotheses
+of {forward}`Matrix.HasSimpleZero.of_forall_mem_maximalIdeal`. -/
 theorem forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_right {i : n} {A B : Matrix n n R}
     (hA_col : ∀ a, A a i ∈ maximalIdeal R)
     (hA_det : IsUnit (A.toBlock (· ≠ i) (· ≠ i)).det)
@@ -201,24 +215,25 @@ theorem forall_mul_mem_maximalIdeal_and_isUnit_det_toBlock_right {i : n} {A B : 
 
 variable (R) {K : Type*} [CommRing K] [Algebra R K]
 
-/-- A square matrix `g` over an algebra `K` of a local ring `R` has a **simple zero** (modulo the
-maximal ideal of `R`) if it is the image of a matrix `M` over `R` such that `0` is a simple root of
-the characteristic polynomial of the reduction of `M` modulo the maximal ideal. For the ring of
-integers `R = 𝒪_w` of the completion `K = E_w` of a number field at a finite place `w`, this says
-that `g` has entries in `𝒪_w` and a simple zero at `w`. -/
+/-- A square matrix {lean}`g` over an algebra {lean}`K` of a local ring {lean}`R` has a *simple
+zero* (modulo the maximal ideal of {lean}`R`) if it is the image of a matrix $`M` over {lean}`R`
+such that $`0` is a simple root of the characteristic polynomial of the reduction of $`M` modulo the
+maximal ideal. For the ring of integers $`R = \mathcal{O}_w` of the completion $`K = E_w` of a
+number field at a finite place $`w`, this says that {lean}`g` has entries in $`\mathcal{O}_w` and a
+simple zero at $`w`. -/
 def HasSimpleZero (g : Matrix n n K) : Prop :=
   ∃ M : Matrix n n R, M.map (algebraMap R K) = g ∧
     (M.map (residue R)).charpoly.rootMultiplicity 0 = 1
 
 variable {R}
 
-/-- Unfolding `Matrix.HasSimpleZero`. -/
+/-- Unfolding {name}`Matrix.HasSimpleZero`. -/
 theorem hasSimpleZero_def {g : Matrix n n K} :
     HasSimpleZero R g ↔ ∃ M : Matrix n n R, M.map (algebraMap R K) = g ∧
       (M.map (residue R)).charpoly.rootMultiplicity 0 = 1 :=
   Iff.rfl
 
-/-- A matrix has a simple zero exactly when it is the image of a matrix `M` over `R` whose
+/-- A matrix has a simple zero exactly when it is the image of a matrix $`M` over {lean}`R` whose
 determinant lies in the maximal ideal and whose characteristic polynomial has a unit linear
 coefficient. -/
 theorem hasSimpleZero_iff {g : Matrix n n K} :
@@ -226,8 +241,9 @@ theorem hasSimpleZero_iff {g : Matrix n n K} :
       M.det ∈ maximalIdeal R ∧ IsUnit (M.charpoly.coeff 1) := by
   simp only [hasSimpleZero_def, rootMultiplicity_zero_charpoly_map_residue_eq_one_iff]
 
-/-- If `K` is nontrivial, the image of a matrix `M` over `R` has a simple zero exactly when `det M`
-lies in the maximal ideal and the characteristic polynomial of `M` has a unit linear coefficient. -/
+/-- If {lean}`K` is nontrivial, the image of a matrix {lean}`M` over {lean}`R` has a simple zero
+exactly when {lean}`det M` lies in the maximal ideal and the characteristic polynomial of {lean}`M`
+has a unit linear coefficient. -/
 @[simp]
 theorem hasSimpleZero_map_iff [Nontrivial K] {M : Matrix n n R} :
     HasSimpleZero R (M.map (algebraMap R K)) ↔
@@ -245,15 +261,16 @@ theorem hasSimpleZero_map_iff [Nontrivial K] {M : Matrix n n R} :
     exact congr_fun (congr_fun hM' a) b
   rwa [← h_red]
 
-/-- A matrix `M` over the local ring `R` itself has a simple zero exactly when `det M` lies in the
-maximal ideal and its characteristic polynomial has a unit linear coefficient. -/
+/-- A matrix {lean}`M` over the local ring {lean}`R` itself has a simple zero exactly when
+{lean}`det M` lies in the maximal ideal and its characteristic polynomial has a unit linear
+coefficient. -/
 @[simp]
 theorem hasSimpleZero_self_iff {M : Matrix n n R} :
     HasSimpleZero R M ↔ M.det ∈ maximalIdeal R ∧ IsUnit (M.charpoly.coeff 1) := by
   simpa using hasSimpleZero_map_iff (K := R) (M := M)
 
-/-- Conjugating a matrix with a simple zero by an element of `GL_n(R)` gives a matrix with a simple
-zero. -/
+/-- Conjugating a matrix with a simple zero by an element of $`\operatorname{GL}_n(R)` gives a
+matrix with a simple zero. -/
 theorem HasSimpleZero.conj {g : Matrix n n K} (hg : HasSimpleZero R g) (k : GL n R) :
     HasSimpleZero R ((k : Matrix n n R).map (algebraMap R K) * g *
       ((k : Matrix n n R).map (algebraMap R K))⁻¹) := by
@@ -265,7 +282,7 @@ theorem HasSimpleZero.conj {g : Matrix n n K} (hg : HasSimpleZero R g) (k : GL n
   rwa [Matrix.map_mul, Matrix.map_mul, ← GeneralLinearGroup.val_map_apply,
     ← GeneralLinearGroup.val_map_apply, map_inv, coe_units_inv, charpoly_units_conj]
 
-/-- Conjugation by an element of `GL_n(R)` preserves and reflects simple zeros. -/
+/-- Conjugation by an element of $`\operatorname{GL}_n(R)` preserves and reflects simple zeros. -/
 @[simp]
 theorem hasSimpleZero_conj_iff {g : Matrix n n K} (k : GL n R) :
     HasSimpleZero R ((k : Matrix n n R).map (algebraMap R K) * g *
@@ -275,10 +292,11 @@ theorem hasSimpleZero_conj_iff {g : Matrix n n K} (k : GL n R) :
   simp only [← GeneralLinearGroup.val_map_apply, ← coe_units_inv, map_inv, inv_inv, mul_assoc,
     Units.inv_mul, Units.inv_mul_cancel_left, mul_one]
 
-/-- **Block criterion.** Let `M` be a matrix over `R` whose column `i` lies in the maximal ideal,
-and whose square block on the indices other than `i` has a unit determinant. Modulo the maximal
-ideal `M` has the block shape `(0 ∗; 0 g')` with `g'` invertible, and its image in `K` has a simple
-zero. -/
+/-- *Block criterion.* Let {lean}`M` be a matrix over {lean}`R` whose column {lean}`i` lies in the
+maximal ideal, and whose square block on the indices other than {lean}`i` has a unit determinant.
+Modulo the maximal ideal {lean}`M` has the block shape
+$`\begin{pmatrix} 0 & * \\ 0 & g' \end{pmatrix}` with $`g'` invertible, and its image in {lean}`K`
+has a simple zero. -/
 theorem HasSimpleZero.of_forall_mem_maximalIdeal {M : Matrix n n R} {i : n}
     (hM : ∀ j, M j i ∈ maximalIdeal R) (h_det : IsUnit (M.toBlock (· ≠ i) (· ≠ i)).det) :
     HasSimpleZero R (M.map (algebraMap R K)) := by
@@ -289,8 +307,9 @@ theorem HasSimpleZero.of_forall_mem_maximalIdeal {M : Matrix n n R} {i : n}
     (rootMultiplicity_zero_charpoly_eq_one_iff_det_toSquareBlockProp_ne_zero h_col).2 ?_⟩
   exact isUnit_iff_ne_zero.mp (h_det.det_map_toSquareBlockProp (residue R))
 
-/-- For `ϖ` in the maximal ideal of `R`, the diagonal matrix `diag(1, …, ϖ, …, 1)`, with `ϖ` at the
-index `i`, has column `i` in the maximal ideal and unit determinant on the `(· ≠ i)`-block. -/
+/-- For {lean}`ϖ` in the maximal ideal of {lean}`R`, the diagonal matrix
+$`\operatorname{diag}(1, \ldots, \varpi, \ldots, 1)`, with {lean}`ϖ` at the index {lean}`i`, has
+column {lean}`i` in the maximal ideal and unit determinant on the $`(\cdot \ne i)`-block. -/
 theorem forall_diagonal_mulSingle_mem_maximalIdeal_and_isUnit_det_toBlock {ϖ : R}
     (hϖ : ϖ ∈ maximalIdeal R) (i : n) :
     (∀ j, diagonal (Pi.mulSingle i ϖ) j i ∈ maximalIdeal R) ∧
@@ -306,8 +325,9 @@ theorem forall_diagonal_mulSingle_mem_maximalIdeal_and_isUnit_det_toBlock {ϖ : 
     rw [h_block]
     exact isUnit_one
 
-/-- For `ϖ` in the maximal ideal of `R`, the diagonal matrix `diag(1, …, ϖ, …, 1)`, with `ϖ` at the
-index `i`, has a simple zero. -/
+/-- For {lean}`ϖ` in the maximal ideal of {lean}`R`, the diagonal matrix
+$`\operatorname{diag}(1, \ldots, \varpi, \ldots, 1)`, with {lean}`ϖ` at the index {lean}`i`, has a
+simple zero. -/
 theorem hasSimpleZero_diagonal_mulSingle {ϖ : R} (hϖ : ϖ ∈ maximalIdeal R) (i : n) :
     HasSimpleZero R (diagonal (Pi.mulSingle i (algebraMap R K ϖ))) := by
   obtain ⟨h_col, h_det⟩ := forall_diagonal_mulSingle_mem_maximalIdeal_and_isUnit_det_toBlock hϖ i
@@ -320,8 +340,8 @@ section Nontrivial
 
 variable {R K : Type*} [CommRing R] [IsLocalRing R] [CommRing K] [Nontrivial K] [Algebra R K]
 
-/-- If `K` is nontrivial, the characteristic polynomial of a matrix with a simple zero is not a
-`j`-th power over `K` for any `j > 1`. -/
+/-- If {lean}`K` is nontrivial, the characteristic polynomial of a matrix with a simple zero is not
+a {lean}`j`-th power over {lean}`K` for any $`j > 1`. -/
 theorem HasSimpleZero.charpoly_ne_pow {g : Matrix n n K} (hg : HasSimpleZero R g) (Q : K[X])
     {j : ℕ} (hj : 1 < j) : g.charpoly ≠ Q ^ j := by
   classical

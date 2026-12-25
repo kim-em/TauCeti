@@ -10,37 +10,45 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible matrices of linear automorphisms in a basis
 
-Mathlib identifies `GL ι k` with the general linear group `LinearMap.GeneralLinearGroup k V` of a
-module with a finite basis (`Matrix.GeneralLinearGroup.toLin'`), and that group with the linear
-automorphisms `V ≃ₗ[k] V` (`LinearMap.GeneralLinearGroup.generalLinearEquiv`).  This file records
-the composite, which sends a linear automorphism to its invertible matrix in the chosen basis.
+Mathlib identifies $`\operatorname{GL} \iota k` with the general linear group
+{name}`LinearMap.GeneralLinearGroup` of a $`k`-module $`V` with a finite basis
+({name}`Matrix.GeneralLinearGroup.toLin'`), and that group with the linear automorphisms
+$`V \simeq_{k} V` ({name}`LinearEquiv`s of $`V` over $`k`)
+({name}`LinearMap.GeneralLinearGroup.generalLinearEquiv`). This file records the composite, which
+sends a linear automorphism to its invertible matrix in the chosen basis.
 
 ## Main definitions
 
-* `Module.Basis.toGL`: the group isomorphism `(V ≃ₗ[k] V) ≃* GL ι k` given by a basis.
+* {forward}`Module.Basis.toGL`: the group isomorphism
+  $`(V \simeq_{k} V) \simeq_{*} \operatorname{GL}(\iota, k)` given by a basis.
 
 ## Main statements
 
-* `Module.Basis.toLin'_toGL`: reading the matrix back through `toLin'` recovers the automorphism.
-* `Module.Basis.coe_toGL`: the matrix of `f` is `LinearMap.toMatrix b b f`, so its `(i, j)` entry
-  is the `i`-th coordinate of `f (b j)`.
-* `Module.Basis.det_toGL` and `Module.Basis.toGL_smul_repr`: the matrix preserves the
-  determinant and acts in basis coordinates, using `LinearMap.det_toMatrix` and
-  `LinearMap.toMatrix_mulVec_repr`.
-* `Module.Basis.val_toGL_basisFun_mulVec`: in the standard basis of `ι → k`, the matrix of `e`
-  sends the column vector `x` to `e x`.
-* `Module.Basis.toGL_map`: mapping the basis by a linear automorphism conjugates the matrix,
-  using `LinearMap.toMatrix_map_left` and `LinearMap.toMatrix_map_right`.
-* `Module.Basis.toGL_eq_conj_toGL_equiv` and `Module.Basis.conj_toGL_equiv_apply`: a change of basis
-  conjugates the matrix.
-* `Module.Basis.toGL_smulOfUnit`: multiplication by a unit has the scalar matrix of that unit.
-* `Module.Basis.finTwoProd_toGL_symm_apply`: in the standard basis of `R × R`, an invertible
-  `2 × 2` matrix acts by multiplication of column vectors.
-* `Module.Basis.fin_two_basis_generators`: an invertible two-by-two change of basis has
+* {forward}`Module.Basis.toLin'_toGL`: reading the matrix back through
+  {name (full := Matrix.GeneralLinearGroup.toLin')}`toLin'` recovers the automorphism.
+* {forward}`Module.Basis.coe_toGL`: the matrix of $`f` is {name}`LinearMap.toMatrix` applied to
+  $`b`, $`b` and $`f`, so its $`(i, j)` entry is the $`i`-th coordinate of $`f(b(j))`.
+* {forward}`Module.Basis.det_toGL` and {forward}`Module.Basis.toGL_smul_repr`: the matrix preserves
+  the determinant and acts in basis coordinates, using {name}`LinearMap.det_toMatrix` and
+  {name}`LinearMap.toMatrix_mulVec_repr`.
+* {forward}`Module.Basis.val_toGL_basisFun_mulVec`: in the standard basis of $`\iota \to k`, the
+  matrix of $`e` sends the column vector $`x` to $`e(x)`.
+* {forward}`Module.Basis.toGL_map`: mapping the basis by a linear automorphism conjugates the
+  matrix, using {name}`LinearMap.toMatrix_map_left` and {name}`LinearMap.toMatrix_map_right`.
+* {forward}`Module.Basis.toGL_eq_conj_toGL_equiv` and {forward}`Module.Basis.conj_toGL_equiv_apply`:
+  a change of basis conjugates the matrix.
+* {forward}`Module.Basis.toGL_smulOfUnit`: multiplication by a unit has the scalar matrix of that
+  unit.
+* {forward}`Module.Basis.finTwoProd_toGL_symm_apply`: in the standard basis of $`R \times R`, an
+  invertible $`2 \times 2` matrix acts by multiplication of column vectors.
+* {forward}`Module.Basis.fin_two_basis_generators`: an invertible two-by-two change of basis has
   nonzero first generator and generates the whole module.
 -/
 
@@ -50,7 +58,7 @@ open scoped MatrixGroups
 
 namespace Matrix
 
-/-- An invertible matrix acts on coordinate vectors as the identity exactly when it is `1`. -/
+/-- An invertible matrix acts on coordinate vectors as the identity exactly when it is $`1`. -/
 theorem toLin'_coe_eq_one_iff {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
     {g : GL n R} : toLin' (g : Matrix n n R) = 1 ↔ g = 1 :=
   ⟨fun h ↦ Units.ext (toLin'.injective (h.trans mulVecLin_one.symm)),
@@ -62,22 +70,22 @@ namespace Module.Basis
 
 variable {k V ι : Type*} [CommRing k] [AddCommGroup V] [Module k V] [Fintype ι] [DecidableEq ι]
 
-/-- The invertible matrix of a linear automorphism in the basis `b`, as a group isomorphism
-between the linear automorphisms of `V` and `GL ι k`. -/
+/-- The invertible matrix of a linear automorphism in the basis {lean}`b`, as a group isomorphism
+between the linear automorphisms of {lean}`V` and {lean}`GL ι k`. -/
 noncomputable def toGL (b : Module.Basis ι k V) : (V ≃ₗ[k] V) ≃* GL ι k :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv k V).symm.trans
     (Matrix.GeneralLinearGroup.toLin' b).symm
 
-/-- The matrix of `f` in the basis `b` acts through `Matrix.GeneralLinearGroup.toLin' b` as `f`
-itself. -/
+/-- The matrix of {lean}`f` in the basis {lean}`b` acts through
+{lean}`Matrix.GeneralLinearGroup.toLin' b` as {lean}`f` itself. -/
 @[simp]
 theorem toLin'_toGL (b : Module.Basis ι k V) (f : V ≃ₗ[k] V) :
     Matrix.GeneralLinearGroup.toLin' b (b.toGL f) =
       (LinearMap.GeneralLinearGroup.generalLinearEquiv k V).symm f := by
   simp [toGL]
 
-/-- The invertible matrix of `f` in the basis `b` is its matrix `LinearMap.toMatrix b b f`: the
-`(i, j)` entry is the `i`-th coordinate of `f (b j)`. -/
+/-- The invertible matrix of {lean}`f` in the basis {lean}`b` is its matrix
+{lean}`LinearMap.toMatrix b b f`: the $`(i, j)` entry is the $`i`-th coordinate of $`f(b(j))`. -/
 @[simp]
 theorem coe_toGL (b : Module.Basis ι k V) (f : V ≃ₗ[k] V) :
     (b.toGL f : Matrix ι ι k) = LinearMap.toMatrix b b f := by
@@ -98,8 +106,8 @@ theorem det_toGL (b : Module.Basis ι k V) (f : V ≃ₗ[k] V) : (b.toGL f).det 
   rw [Matrix.GeneralLinearGroup.val_det_apply, coe_toGL, LinearMap.det_toMatrix,
     LinearEquiv.coe_det]
 
-/-- The invertible matrix of an automorphism acts on the coordinate vector of `x` by sending it
-to the coordinate vector of the image of `x`. -/
+/-- The invertible matrix of an automorphism acts on the coordinate vector of {lean}`x` by sending
+it to the coordinate vector of the image of {lean}`x`. -/
 @[simp]
 theorem toGL_smul_repr (b : Module.Basis ι k V) (f : V ≃ₗ[k] V) (x : V) :
     b.toGL f • (b.repr x : ι → k) = (b.repr (f x) : ι → k) := by
@@ -107,15 +115,15 @@ theorem toGL_smul_repr (b : Module.Basis ι k V) (f : V ≃ₗ[k] V) (x : V) :
     using LinearMap.toMatrix_mulVec_repr b b f.toLinearMap x
 
 open Matrix in
-/-- In the standard basis of `ι → k`, the invertible matrix of a linear automorphism `e` acts on
-column vectors as `e`: it sends `x` to `e x`. -/
+/-- In the standard basis of $`\iota \to k`, the invertible matrix of a linear automorphism
+{lean}`e` acts on column vectors as {lean}`e`: it sends {lean}`x` to {lean}`e x`. -/
 theorem val_toGL_basisFun_mulVec (e : (ι → k) ≃ₗ[k] (ι → k)) (x : ι → k) :
     (((Pi.basisFun k ι).toGL e : GL ι k) : Matrix ι ι k) *ᵥ x = e x := by
   simpa only [← Module.Basis.equivFun_apply, Pi.basisFun_equivFun, LinearEquiv.refl_apply,
     Units.smul_def, Matrix.smul_eq_mulVec] using (Pi.basisFun k ι).toGL_smul_repr e x
 
-/-- In the basis obtained by applying `e` to `b`, the matrix of `f` is conjugated by the inverse
-of the matrix of `e` in `b`. -/
+/-- In the basis obtained by applying {lean}`e` to {lean}`b`, the matrix of {lean}`f` is conjugated
+by the inverse of the matrix of {lean}`e` in {lean}`b`. -/
 theorem toGL_map (b : Module.Basis ι k V) (e f : V ≃ₗ[k] V) :
     (b.map e).toGL f = MulAut.conj (b.toGL e)⁻¹ (b.toGL f) := by
   rw [MulAut.conj_apply, inv_inv, ← map_inv, ← map_mul, ← map_mul]
@@ -123,14 +131,15 @@ theorem toGL_map (b : Module.Basis ι k V) (e f : V ≃ₗ[k] V) :
   simp only [coe_toGL, LinearMap.toMatrix_map_left, LinearMap.toMatrix_map_right,
     LinearEquiv.symm_eq_inv, LinearEquiv.coe_toLinearMap_mul, Module.End.mul_eq_comp]
 
-/-- The matrices of `f` in two bases are conjugate by the matrix of the change of basis. -/
+/-- The matrices of {lean}`f` in two bases are conjugate by the matrix of the change of basis. -/
 theorem toGL_eq_conj_toGL_equiv (b b' : Module.Basis ι k V) (f : V ≃ₗ[k] V) :
     b'.toGL f = MulAut.conj (b.toGL (b.equiv b' (Equiv.refl ι)))⁻¹ (b.toGL f) := by
   rw [← toGL_map, map_equiv, Equiv.refl_symm, reindex_refl]
 
 open Matrix in
-/-- Let `P` be the matrix whose columns are the vectors of a basis `b` of `ι → k`. The entries of
-`P⁻¹ * A * P` are the coordinates in `b` of the images of the vectors of `b` under `A`. -/
+/-- Let $`P` be the matrix whose columns are the vectors of a basis {lean}`b` of $`\iota \to k`. The
+entries of $`P^{-1} \cdot A \cdot P` are the coordinates in {lean}`b` of the images of the vectors
+of {lean}`b` under {lean}`A`. -/
 theorem conj_toGL_equiv_apply (b : Module.Basis ι k (ι → k)) (A : GL ι k) (i j : ι) :
     (MulAut.conj ((Pi.basisFun k ι).toGL ((Pi.basisFun k ι).equiv b (Equiv.refl ι)))⁻¹ A).val i j =
       b.repr (A.val *ᵥ b j) i := by
@@ -138,7 +147,7 @@ theorem conj_toGL_equiv_apply (b : Module.Basis ι k (ι → k)) (A : GL ι k) (
   rw [← toGL_eq_conj_toGL_equiv, coe_toGL, LinearMap.toMatrix_apply, val_toGL_basisFun_mulVec,
     LinearEquiv.coe_toLinearMap]
 
-/-- Multiplication by a unit `a` has matrix the scalar matrix `a` in every basis. -/
+/-- Multiplication by a unit {lean}`a` has matrix the scalar matrix {lean}`a` in every basis. -/
 @[simp]
 theorem toGL_smulOfUnit (b : Module.Basis ι k V) (a : kˣ) :
     b.toGL (LinearEquiv.smulOfUnit a) = Matrix.GeneralLinearGroup.scalar ι a := by
@@ -153,8 +162,9 @@ theorem toGL_smulOfUnit (b : Module.Basis ι k V) (a : kˣ) :
   simp [Fintype.linearCombination_apply, Matrix.scalar, Pi.algebraMap_def,
     LinearEquiv.smulOfUnit_apply]
 
-/-- In the standard basis of `R × R`, the linear automorphism of an invertible matrix `g` is
-multiplication of column vectors by `g`: it sends `(x, y)` to `(g₀₀ x + g₀₁ y, g₁₀ x + g₁₁ y)`. -/
+/-- In the standard basis of $`R \times R`, the linear automorphism of an invertible matrix
+{lean}`g` is multiplication of column vectors by {lean}`g`: it sends $`(x, y)` to
+$`(g_{00} x + g_{01} y, g_{10} x + g_{11} y)`. -/
 @[simp]
 theorem finTwoProd_toGL_symm_apply {R : Type*} [CommRing R] (g : GL (Fin 2) R) (x y : R) :
     (Module.Basis.finTwoProd R).toGL.symm g (x, y) =

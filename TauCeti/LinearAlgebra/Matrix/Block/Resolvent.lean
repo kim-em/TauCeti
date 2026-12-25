@@ -9,6 +9,9 @@ public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.Algebra.Algebra.Resolvent
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses and resolvents of block diagonal matrices
@@ -19,9 +22,10 @@ computed block by block.
 
 ## Main results
 
-* `Matrix.inv_blockDiagonal'`: the inverse of a block diagonal matrix with invertible blocks.
-* `TauCeti.inv_smul_one_sub_conj_reindex_blockDiagonal'`: the resolvent of a matrix in block
-  diagonal form after a change of basis.
+* {forward}`Matrix.inv_blockDiagonal'`: the inverse of a block diagonal matrix with invertible
+  blocks.
+* {forward}`TauCeti.inv_smul_one_sub_conj_reindex_blockDiagonal'`: the resolvent of a matrix in
+  block diagonal form after a change of basis.
 -/
 
 public section
@@ -40,8 +44,9 @@ theorem Matrix.inv_blockDiagonal' [Fintype ι] {M : ∀ k, Matrix (m k) (m k) K}
 
 namespace TauCeti
 
-/-- **The resolvent after a change of basis.** If `A = Z (⊕ₖ Jₖ) Z⁻¹` for an invertible `Z` and
-blocks `Jₖ` with `z I - Jₖ` invertible, then `(z I - A)⁻¹ = Z (⊕ₖ (z I - Jₖ)⁻¹) Z⁻¹`. -/
+/-- *The resolvent after a change of basis.* If $`A = Z \left(\bigoplus_k J_k\right) Z^{-1}` for an
+invertible {lean}`Z` and blocks $`J_k` with $`z I - J_k` invertible, then
+$`(z I - A)^{-1} = Z \left(\bigoplus_k (z I - J_k)^{-1}\right) Z^{-1}`. -/
 theorem inv_smul_one_sub_conj_reindex_blockDiagonal' [Finite ι] (e : (Σ k, m k) ≃ n)
     {Z : Matrix n n K} (hZ : IsUnit Z) (J : ∀ k, Matrix (m k) (m k) K) {z : K}
     (hJ : ∀ k, IsUnit (z • (1 : Matrix (m k) (m k) K) - J k)) :

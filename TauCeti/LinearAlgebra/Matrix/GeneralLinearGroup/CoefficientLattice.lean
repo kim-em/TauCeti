@@ -8,23 +8,34 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 -- `Matrix.GeneralLinearGroup.innerAut` describes the stabilizer of a coefficient lattice.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient lattices and their adjoints
 
-For `K` an algebra over `R`, `coefficientLattice` is the image of the coefficient vectors
-under an invertible matrix over `K`. The polynomial-lattice specialization takes `R := k[X]`
-and `K := RatFunc.CompletionAtInfty k`, with the algebra structure given by `RingHom.toAlgebra`
-on the composite of the algebra maps through `RatFunc k`. The completion is defined in
-`Mathlib.FieldTheory.RatFunc.Valuation`; see `TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic`
-for the place at infinity underlying this completion.
+For $`K` an algebra over $`R`,
+{forward (full := Matrix.GeneralLinearGroup.coefficientLattice)}`coefficientLattice` is the image of
+the coefficient vectors under an invertible matrix over $`K`. The polynomial-lattice specialization
+takes $`R := k[X]` and $`K := `
+{name (scope := "Mathlib.FieldTheory.RatFunc.Valuation")}`RatFunc.CompletionAtInfty` $`k`, with the
+algebra structure given by {name}`RingHom.toAlgebra` on the composite of the algebra maps through
+$`\operatorname{RatFunc}(k)`. The completion is defined in
+{module -checked}`Mathlib.FieldTheory.RatFunc.Valuation`; see
+{module -checked}`TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic` for the place at infinity
+underlying this completion.
 
-The `adjointCoefficientLattice` uses `Matrix.GeneralLinearGroup.inverseTranspose`. Both lattice
-formulas are invariant under right multiplication by an invertible coefficient matrix, and
-applying the adjoint formula twice recovers the original lattice.
+The
+{forward (full := Matrix.GeneralLinearGroup.adjointCoefficientLattice)}`adjointCoefficientLattice`
+uses {name}`Matrix.GeneralLinearGroup.inverseTranspose`. Both lattice formulas are invariant under
+right multiplication by an invertible coefficient matrix, and applying the adjoint formula twice
+recovers the original lattice.
 
-The matrices preserving `coefficientLattice g` are the conjugate `g M_n(R) g⁻¹` of the matrices
-with entries in `R` (`Matrix.GeneralLinearGroup.mem_map_innerAut_bot_matrix_iff`).
+The matrices preserving
+{forward (full := Matrix.GeneralLinearGroup.coefficientLattice)}`coefficientLattice` of $`g` are the
+conjugate $`g M_n(R) g^{-1}` of the matrices with entries in $`R`
+({forward}`Matrix.GeneralLinearGroup.mem_map_innerAut_bot_matrix_iff`).
 -/
 
 public section
@@ -36,14 +47,14 @@ namespace Matrix.GeneralLinearGroup
 variable {R K n : Type*} [CommSemiring R] [CommSemiring K] [Algebra R K]
   [Fintype n] [DecidableEq n]
 
-/-- The `R`-submodule obtained by applying `M` to vectors from `R`. For `R := k[X]`,
-this is the polynomial lattice of Browning–Sawin (2020), §6, p. 937. -/
+/-- The {lean}`R`-submodule obtained by applying {lean}`M` to vectors from {lean}`R`. For
+$`R := k[X]`, this is the polynomial lattice of Browning–Sawin (2020), §6, p. 937. -/
 noncomputable def coefficientLattice (M : GL n K) : Submodule R (n → K) :=
   LinearMap.range (((M : Matrix n n K).mulVecLin.restrictScalars R).comp
     (Pi.algebraMap n R K))
 
-/-- A vector belongs to `coefficientLattice M` exactly when it is the image of a coefficient
-vector under `M`. -/
+/-- A vector belongs to {lean}`(coefficientLattice M : Submodule R (n → K))` exactly when it is the
+image of a coefficient vector under {lean}`M`. -/
 @[simp]
 theorem mem_coefficientLattice_iff (M : GL n K) {v : n → K} :
     v ∈ (coefficientLattice M : Submodule R (n → K)) ↔
@@ -53,27 +64,28 @@ theorem mem_coefficientLattice_iff (M : GL n K) {v : n → K} :
     LinearMap.restrictScalars_apply, Matrix.mulVecLin_apply, Pi.algebraMap,
     LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- The adjoint lattice is the coefficient lattice of the inverse transpose of `M`. For
-`R := k[X]`, this is the adjoint lattice of Browning–Sawin (2020), §6, p. 937. -/
+/-- The adjoint lattice is the coefficient lattice of the inverse transpose of {lean}`M`. For
+$`R := k[X]`, this is the adjoint lattice of Browning–Sawin (2020), §6, p. 937. -/
 noncomputable def adjointCoefficientLattice (M : GL n K) : Submodule R (n → K) :=
   coefficientLattice (inverseTranspose M)
 
-/-- A vector belongs to `adjointCoefficientLattice M` exactly when it is the image of a
-coefficient vector under the inverse transpose of `M`. -/
+/-- A vector belongs to {lean}`(adjointCoefficientLattice M : Submodule R (n → K))` exactly when it
+is the image of a coefficient vector under the inverse transpose of {lean}`M`. -/
 @[simp]
 theorem mem_adjointCoefficientLattice_iff (M : GL n K) {v : n → K} :
     v ∈ (adjointCoefficientLattice M : Submodule R (n → K)) ↔
       ∃ x : n → R, (inverseTranspose M : Matrix n n K) *ᵥ (algebraMap R K ∘ x) = v :=
   mem_coefficientLattice_iff (inverseTranspose M)
 
-/-- The `coefficientLattice` of the inverse transpose is the adjoint of the original
+/-- The {name}`coefficientLattice` of the inverse transpose is the adjoint of the original
 coefficient lattice. -/
 @[simp]
 theorem coefficientLattice_inverseTranspose (M : GL n K) :
     coefficientLattice (R := R) (inverseTranspose M) = adjointCoefficientLattice M := by
   rfl
 
-/-- Right multiplication by an invertible coefficient matrix preserves `coefficientLattice`. -/
+/-- Right multiplication by an invertible coefficient matrix preserves {name}`coefficientLattice`.
+-/
 @[simp]
 theorem coefficientLattice_mul (M : GL n K) (γ : GL n R) :
     coefficientLattice (R := R)
@@ -92,8 +104,8 @@ theorem coefficientLattice_mul (M : GL n K) (γ : GL n R) :
   simpa only [Matrix.mulVecLin_apply] using
     (hsurj.exists (p := fun y ↦ (M : Matrix n n K) *ᵥ (algebraMap R K ∘ y) = v)).symm
 
-/-- **The stabilizer of a coefficient lattice.** The conjugate `g M_n(R) g⁻¹` of the matrices with
-entries in `R` consists of the matrices preserving the column lattice `g Rⁿ`. -/
+/-- *The stabilizer of a coefficient lattice.* The conjugate $`g M_n(R) g^{-1}` of the matrices with
+entries in {lean}`R` consists of the matrices preserving the column lattice $`g R^n`. -/
 theorem mem_map_innerAut_bot_matrix_iff (g : GL n K) {x : Matrix n n K} :
     x ∈ (⊥ : Subalgebra R K).matrix.map
         ((innerAut g).restrictScalars R : Matrix n n K →ₐ[R] Matrix n n K) ↔
@@ -132,7 +144,7 @@ theorem mem_map_innerAut_bot_matrix_iff (g : GL n K) {x : Matrix n n K} :
     exact Algebra.mem_bot.2 ⟨c i, this.symm⟩
 
 /-- Right multiplication by an invertible coefficient matrix preserves
-`adjointCoefficientLattice`. -/
+{name}`adjointCoefficientLattice`. -/
 @[simp]
 theorem adjointCoefficientLattice_mul (M : GL n K) (γ : GL n R) :
     adjointCoefficientLattice (R := R)
@@ -141,8 +153,8 @@ theorem adjointCoefficientLattice_mul (M : GL n K) (γ : GL n R) :
   simp only [← coefficientLattice_inverseTranspose, map_mul, ← map_inverseTranspose]
   exact coefficientLattice_mul (inverseTranspose M) (inverseTranspose γ)
 
-/-- Taking the adjoint of the lattice represented by the inverse transpose of `M` recovers
-`coefficientLattice M`. -/
+/-- Taking the adjoint of the lattice represented by the inverse transpose of {lean}`M` recovers
+{lean}`(coefficientLattice M : Submodule R (n → K))`. -/
 @[simp]
 theorem adjointCoefficientLattice_inverseTranspose (M : GL n K) :
     adjointCoefficientLattice (R := R) (inverseTranspose M) = coefficientLattice M := by

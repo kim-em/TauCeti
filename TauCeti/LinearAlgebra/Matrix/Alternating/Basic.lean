@@ -57,8 +57,8 @@ covers every ring of odd characteristic.
   entries.
 * {forward}`Matrix.natCard_transpose_eq_neg`: when doubling is injective at zero, the
   {name}`Nat.card` of such matrices with entries in an additive subgroup $`I` is
-  `(Nat.card I) ^ (k.choose 2)`, for an index type of cardinality $`k`; for finite $`I` this is the
-  number of such matrices.
+  $`\operatorname{Nat.card}(I)^{\binom{k}{2}}`, for an index type of cardinality $`k`;
+  for finite $`I` this is the number of such matrices.
 -/
 
 public section

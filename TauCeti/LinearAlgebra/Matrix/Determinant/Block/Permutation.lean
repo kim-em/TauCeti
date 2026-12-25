@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading minors of matrices permuting blocks
 
-Let `b : n → α` label the blocks of a square matrix, and let `σ` permute their labels.
-The support condition `M i j ≠ 0 → b i = σ (b j)` means that `M` carries the block at `a`
-into the block at `σ a`. The maps inside these blocks are arbitrary: no permutation of
+Let $`b : n \to \alpha` label the blocks of a square matrix, and let $`\sigma` permute their labels.
+The support condition $`M(i, j) \ne 0 \to b(i) = \sigma(b(j))` means that $`M` carries the block at
+$`a` into the block at $`\sigma a`. The maps inside these blocks are arbitrary: no permutation of
 the individual basis vectors is assumed.
 
 When the block labels are partially ordered and all occur, nonvanishing of every leading
-block minor forces `σ = 1`. Consequently, for an invertible matrix over a nontrivial
+block minor forces $`\sigma = 1`. Consequently, for an invertible matrix over a nontrivial
 commutative ring, every leading block minor is a unit exactly when the block permutation
 is trivial. This criterion detects which weight-block permutations can occur in the
 open set admitting block lower-diagonal-upper factorization.
 
-The version `eqOn_range_of_det_toSquareBlockProp_le_ne_zero` starts with an injective map
-on a family of weights rather than a permutation of the block labels. Nonzero leading minors
-force the occurring weights to be stable under this map, so it induces a permutation of them.
+The version
+{forward (full := Matrix.eqOn_range_of_det_toSquareBlockProp_le_ne_zero)}`eqOn_range_of_det_toSquareBlockProp_le_ne_zero`
+starts with an injective map on a family of weights rather than a permutation of the block labels.
+Nonzero leading minors force the occurring weights to be stable under this map, so it induces a
+permutation of them.
 
 The weight-space application is the big-cell argument in R. Steinberg, *Lectures on
 Chevalley Groups*, Chapter 5, Theorem 7: a Weyl representative permutes weight spaces,
@@ -36,7 +41,7 @@ namespace Matrix
 
 variable {n α R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- If a matrix carries each block into the block prescribed by `f`, a principal minor
+/-- If a matrix carries each block into the block prescribed by {lean}`f`, a principal minor
 on a set of blocks vanishes whenever one of its source blocks is carried outside the set. -/
 theorem det_toSquareBlockProp_eq_zero_of_block_maps_out
     (M : Matrix n n R) (b : n → α) (f : α → α)
@@ -94,9 +99,10 @@ theorem isUnit_det_toSquareBlockProp_le_iff_eq_one [Nontrivial R]
   exact isUnit_of_mul_isUnit_left hM
 
 /-- A map injective on the occurring weights fixes every occurring weight if all leading
-weight-block minors are nonzero and `M i j = 0` whenever `wt i ≠ f (wt j)`. Thus `M` carries
-the weight-`μ` block into the weight-`f μ` block. The equivalence `r` supplies an ordering
-of the distinct weights, not of the individual basis vectors. -/
+weight-block minors are nonzero and $`M(i, j) = 0` whenever
+$`\operatorname{wt}(i) \ne f(\operatorname{wt}(j))`. Thus {lean}`M` carries the weight-$`\mu` block
+into the weight-$`f \mu` block. The equivalence {lean}`r` supplies an ordering of the distinct
+weights, not of the individual basis vectors. -/
 theorem eqOn_range_of_det_toSquareBlockProp_le_ne_zero {W : Type*}
     (M : Matrix n n R) (wt : n → W) (f : W → W)
     (hf : Set.InjOn f (Set.range wt)) (r : Set.range wt ≃ α)
@@ -133,9 +139,10 @@ theorem eqOn_range_of_det_toSquareBlockProp_le_ne_zero {W : Type*}
     rfl
   exact congrArg Subtype.val (r.injective heq)
 
-/-- For an invertible matrix with `M i j = 0` whenever `wt i ≠ f (wt j)`, where `f` is
-injective on the occurring weights, all leading weight-block minors are units exactly when
-`f` fixes every occurring weight. The equivalence `r` orders the distinct weights. -/
+/-- For an invertible matrix with $`M(i, j) = 0` whenever
+$`\operatorname{wt}(i) \ne f(\operatorname{wt}(j))`, where {lean}`f` is injective on the occurring
+weights, all leading weight-block minors are units exactly when {lean}`f` fixes every occurring
+weight. The equivalence {lean}`r` orders the distinct weights. -/
 theorem isUnit_det_toSquareBlockProp_le_iff_eqOn_range [Nontrivial R] {W : Type*}
     (M : Matrix n n R) (hM : IsUnit M.det) (wt : n → W) (f : W → W)
     (hf : Set.InjOn f (Set.range wt)) (r : Set.range wt ≃ α)

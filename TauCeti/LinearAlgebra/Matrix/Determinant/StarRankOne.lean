@@ -9,25 +9,31 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one Hermitian update of a Gram matrix determinant
 
-Factorizes the determinant of `star C * C + vecMulVec (star (y ᵥ* C)) (y ᵥ* C)` for a square
-matrix `C` and row vector `y` over `ℝ` or `ℂ` (`[RCLike 𝕜]`) using the matrix determinant lemma.
+Factorizes the determinant of
+$`C^* C + \operatorname{vecMulVec}(\operatorname{star}(y \cdot C), y \cdot C)` for a square matrix
+$`C` and row vector $`y` over $`\mathbb{R}` or $`\mathbb{C}` ({forward_lean}`[RCLike 𝕜]`) using the
+matrix determinant lemma.
 
 ## Main results
 
-* `Matrix.norm_det_star_mul_self_add_vecMulVec`:
-  `‖(star C * C + vecMulVec (star (y ᵥ* C)) (y ᵥ* C)).det‖ = ‖C.det‖ ^ 2 * (1 + ∑ j, ‖y j‖ ^ 2)`.
+* {forward}`Matrix.norm_det_star_mul_self_add_vecMulVec`:
+  $`\lVert \det(C^* C + \operatorname{vecMulVec}(\operatorname{star}(y \cdot C), y \cdot C)) \rVert = \lVert \det C \rVert^2 \left(1 + \sum_j \lVert y_j \rVert^2\right)`.
 -/
 
 public section
 
 namespace Matrix
 
-/-- For a square matrix `C` and a row vector `y` over `ℝ` or `ℂ`,
-`‖det (star C * C + vecMulVec (star (y ᵥ* C)) (y ᵥ* C))‖ = ‖det C‖² (1 + ∑ j, ‖y j‖²)`. -/
+/-- For a square matrix {lean}`C` and a row vector {lean}`y` over $`\mathbb{R}` or $`\mathbb{C}`,
+$`\lVert \det(C^* C + \operatorname{vecMulVec}(\operatorname{star}(y \cdot C), y \cdot C)) \rVert = \lVert \det C \rVert^2 \left(1 + \sum_j \lVert y_j \rVert^2\right)`.
+-/
 theorem norm_det_star_mul_self_add_vecMulVec {κ 𝕜 : Type*} [Fintype κ] [DecidableEq κ] [RCLike 𝕜]
     (C : Matrix κ κ 𝕜) (y : κ → 𝕜) :
     ‖(star C * C + vecMulVec (star (y ᵥ* C)) (y ᵥ* C)).det‖ =

@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Analysis.Matrix.QR
 public import TauCeti.LinearAlgebra.Matrix.Eigenvalue.QRIteration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized QR iteration and simultaneous iteration
 
-A QR factorization `M = Q R` of a nonsingular square matrix, with `Q` unitary and `R` upper
-triangular, is unique up to phases (`TauCeti.exists_phase_of_mul_eq_mul`), and requiring the
-diagonal of `R` to be real and positive fixes it (`TauCeti.eq_and_eq_of_mul_eq_mul_of_pos`); both
-are in `TauCeti.Analysis.Matrix.QR`.
+A QR factorization $`M = Q R` of a nonsingular square matrix, with $`Q` unitary and $`R` upper
+triangular, is unique up to phases ({name}`TauCeti.exists_phase_of_mul_eq_mul`), and requiring the
+diagonal of $`R` to be real and positive fixes it ({name}`TauCeti.eq_and_eq_of_mul_eq_mul_of_pos`);
+both are in {module}`TauCeti.Analysis.Matrix.QR`.
 
-Accordingly, a nonsingular matrix `A` has exactly one QR iteration (`TauCeti.IsQRIteration`)
-whose triangular factors have positive real diagonals. This normalized iteration is
-*simultaneous iteration* started from the identity: `Qh 0 = 1` and
-`A Qh k = Qh (k + 1) Rh (k + 1)`, each step a QR factorization with positive real diagonal. Its
-accumulated factors are `P k = Qh k` and `U k = Rh k ⋯ Rh 1`.
+Accordingly, a nonsingular matrix $`A` has exactly one QR iteration ({name}`TauCeti.IsQRIteration`)
+whose triangular factors have positive real diagonals. This normalized iteration is _simultaneous
+iteration_ started from the identity: $`Qh(0) = 1` and $`A \, Qh(k) = Qh(k + 1) \, Rh(k + 1)`, each
+step a QR factorization with positive real diagonal. Its accumulated factors are $`P(k) = Qh(k)` and
+$`U(k) = Rh(k) \cdots Rh(1)`.
 
 ## Main definitions
 
-* `TauCeti.IsSimultaneousIteration A Qh Rh`: `Qh 0 = 1`, and `A * Qh k = Qh (k + 1) * Rh (k + 1)`
-  with `Qh (k + 1)` unitary and `Rh (k + 1)` upper triangular with positive real diagonal.
+* {forward}`TauCeti.IsSimultaneousIteration` $`A`, $`Qh`, $`Rh`: $`Qh(0) = 1`, and
+  $`A \cdot Qh(k) = Qh(k + 1) \cdot Rh(k + 1)` with $`Qh(k + 1)` unitary and $`Rh(k + 1)` upper
+  triangular with positive real diagonal.
 
 ## Main results
 
-* `TauCeti.IsQRIteration.eq_of_pos`: two QR iterations of the same matrix whose triangular
+* {forward}`TauCeti.IsQRIteration.eq_of_pos`: two QR iterations of the same matrix whose triangular
   factors have positive real diagonals coincide.
-* `TauCeti.existsUnique_isQRIteration_pos`: a nonsingular matrix has exactly one QR iteration
-  whose triangular factors have positive real diagonals.
-* `TauCeti.IsQRIteration.eq_simultaneousIteration`: for a QR iteration with positive real
-  diagonals and a simultaneous iteration of the same matrix, `P k = Qh k` and
-  `U k = Rh k ⋯ Rh 1`.
+* {forward}`TauCeti.existsUnique_isQRIteration_pos`: a nonsingular matrix has exactly one QR
+  iteration whose triangular factors have positive real diagonals.
+* {forward}`TauCeti.IsQRIteration.eq_simultaneousIteration`: for a QR iteration with positive real
+  diagonals and a simultaneous iteration of the same matrix, $`P(k) = Qh(k)` and
+  $`U(k) = Rh(k) \cdots Rh(1)`.
 
 ## References
 
-* J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002, §6.6.4,
+* J. Stoer, R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002, §6.6.4,
   pp. 418 and 423, and (6.6.4.5)–(6.6.4.6).
-* L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Theorems 28.2–28.3,
+* L. N. Trefethen, D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Theorems 28.2–28.3,
   pp. 215–216.
 -/
 
@@ -57,11 +61,11 @@ section Defs
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n] [LT n]
 
-/-- `IsSimultaneousIteration A Qh Rh`: the matrices `Qh k` and `Rh k` are the iterates and
-triangular factors of simultaneous iteration for `A` started from the identity. That is,
-`Qh 0 = 1`, and for every `k` the matrix `A * Qh k` factors as `Qh (k + 1) * Rh (k + 1)` with
-`Qh (k + 1)` unitary and `Rh (k + 1)` upper triangular with positive real diagonal. The value
-`Rh 0` is not constrained. -/
+/-- {lean}`IsSimultaneousIteration A Qh Rh`: the matrices $`Qh(k)` and $`Rh(k)` are the iterates and
+triangular factors of simultaneous iteration for {lean}`A` started from the identity. That is,
+{lean}`Qh 0 = 1`, and for every $`k` the matrix $`A \cdot Qh(k)` factors as
+$`Qh(k + 1) \cdot Rh(k + 1)` with $`Qh(k + 1)` unitary and $`Rh(k + 1)` upper triangular with
+positive real diagonal. The value {lean}`Rh 0` is not constrained. -/
 structure IsSimultaneousIteration (A : Matrix n n 𝕜) (Qh Rh : ℕ → Matrix n n 𝕜) : Prop where
   /-- The iteration starts from the identity. -/
   zero : Qh 0 = 1
@@ -73,7 +77,7 @@ structure IsSimultaneousIteration (A : Matrix n n 𝕜) (Qh Rh : ℕ → Matrix 
   re_pos (k : ℕ) (i : n) : 0 < RCLike.re (Rh (k + 1) i i)
   /-- The triangular factors have real diagonals. -/
   im_eq_zero (k : ℕ) (i : n) : RCLike.im (Rh (k + 1) i i) = 0
-  /-- Each step is a QR factorization of `A` times the previous orthogonal factor. -/
+  /-- Each step is a QR factorization of {lean}`A` times the previous orthogonal factor. -/
   mul_eq (k : ℕ) : A * Qh k = Qh (k + 1) * Rh (k + 1)
 
 /-- Simultaneous iteration, unfolded into its defining conditions. -/
@@ -96,7 +100,7 @@ section Normalized
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [LinearOrder n]
 
-/-- **Uniqueness of the normalized QR iteration.** Two QR iterations of the same square matrix
+/-- *Uniqueness of the normalized QR iteration.* Two QR iterations of the same square matrix
 whose triangular factors have positive real diagonals have the same iterates and the same
 factors. No nonsingularity hypothesis is needed. -/
 theorem IsQRIteration.eq_of_pos {A : Matrix n n 𝕜} {B Q R B' Q' R' : ℕ → Matrix n n 𝕜}
@@ -123,7 +127,7 @@ section Fin
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- **The normalized QR iteration.** A nonsingular square matrix has exactly one QR iteration
+/-- *The normalized QR iteration.* A nonsingular square matrix has exactly one QR iteration
 whose triangular factors have positive real diagonals. -/
 theorem existsUnique_isQRIteration_pos (A : Matrix (Fin n) (Fin n) 𝕜) (hA : A.det ≠ 0) :
     ∃! BQR : (ℕ → Matrix (Fin n) (Fin n) 𝕜) × (ℕ → Matrix (Fin n) (Fin n) 𝕜) ×
@@ -171,7 +175,7 @@ section Simultaneous
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [LinearOrder n]
 
 /-- One step of the comparison between the normalized QR iteration and simultaneous iteration:
-if `P k = Qh k`, then `P (k + 1) = Qh (k + 1)` and `R k = Rh (k + 1)`. -/
+if $`P(k) = Qh(k)`, then $`P(k + 1) = Qh(k + 1)` and {lean}`R k = Rh (k + 1)`. -/
 private theorem IsQRIteration.simultaneousIteration_step {A : Matrix n n 𝕜}
     {B Q R : ℕ → Matrix n n 𝕜} (h : IsQRIteration A B Q R)
     (hR : ∀ k i, 0 < RCLike.re (R k i i) ∧ RCLike.im (R k i i) = 0)
@@ -183,11 +187,11 @@ private theorem IsQRIteration.simultaneousIteration_step {A : Matrix n n 𝕜}
     (fun i ↦ ⟨hS.re_pos k i, hS.im_eq_zero k i⟩) ?_
   rw [← hS.mul_eq, ← hk, h.mul_accumulatedQ, h.eq_mul, accumulatedQ_succ, Matrix.mul_assoc]
 
-/-- **The QR algorithm is simultaneous iteration.** For a QR iteration of `A` whose triangular
-factors have positive real diagonals, and a simultaneous iteration of `A` started from the
-identity, the accumulated factors are `P k = Qh k` and `U k = Rh k ⋯ Rh 1` for every `k`. The
-matrix `A` is nonsingular by the positivity of the diagonal of `R 0`, so no separate hypothesis
-is needed. -/
+/-- *The QR algorithm is simultaneous iteration.* For a QR iteration of {lean}`A` whose triangular
+factors have positive real diagonals, and a simultaneous iteration of {lean}`A` started from the
+identity, the accumulated factors are $`P(k) = Qh(k)` and $`U(k) = Rh(k) \cdots Rh(1)` for every
+{lean}`k`. The matrix {lean}`A` is nonsingular by the positivity of the diagonal of {lean}`R 0`, so
+no separate hypothesis is needed. -/
 theorem IsQRIteration.eq_simultaneousIteration {A : Matrix n n 𝕜}
     {B Q R : ℕ → Matrix n n 𝕜} (h : IsQRIteration A B Q R)
     (hR : ∀ k i, 0 < RCLike.re (R k i i) ∧ RCLike.im (R k i i) = 0)

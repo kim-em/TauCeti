@@ -10,17 +10,19 @@ public import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Restricting the unknowns of a matrix equation
 
-For a matrix `A` over a `K`-module `L`, `A.basisCoord b` expands each equation in the
-coordinates of a `K`-basis `b` of `L`. Its unknowns remain in `K`: it has one row for each
-pair of an original equation and a basis coordinate. When `L` is a `K`-algebra, its kernel is
-exactly the set of `K`-valued solutions of the original equations.
+For a matrix $`A` over a $`K`-module $`L`, {forward}`Matrix.basisCoord` applied to $`A` and $`b`
+expands each equation in the coordinates of a $`K`-basis $`b` of $`L`. Its unknowns remain in $`K`:
+it has one row for each pair of an original equation and a basis coordinate. When $`L` is a
+$`K`-algebra, its kernel is exactly the set of $`K`-valued solutions of the original equations.
 
 For a finite separable field extension, the span of these coordinate rows after extending
 scalars to a field splitting all the minimal polynomials equals the span of all conjugates
-of the original rows. Thus the latter span descends to `K`. This comparison allows height
+of the original rows. Thus the latter span descends to $`K`. This comparison allows height
 estimates on conjugate rows to bound a system whose unknowns lie in the smaller field.
 
 The comparison uses Dedekind independence of field embeddings and the native basis
@@ -28,7 +30,7 @@ construction of linear maps. The splitting field need not be algebraically close
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), proof of Theorem 2.9.19.
 -/
 
@@ -46,8 +48,8 @@ section Module
 
 variable [Semiring K] [AddCommMonoid L] [Module K L]
 
-/-- Expand the coefficients of every row in the coordinates of a basis of `L` over `K`. This
-matrix describes the original equations with unknowns restricted to `K`. -/
+/-- Expand the coefficients of every row in the coordinates of a basis of {lean}`L` over {lean}`K`.
+This matrix describes the original equations with unknowns restricted to {lean}`K`. -/
 def basisCoord (A : Matrix m n L) (b : Basis ι K L) : Matrix (m × ι) n K :=
   fun p j ↦ b.repr (A p.1 j) p.2
 
@@ -100,7 +102,7 @@ section CommSemiring
 
 variable [CommSemiring K] [AddCommMonoid L] [Module K L]
 
-/-- With a finite second basis, each coordinate row for the first basis is a `K`-linear
+/-- With a finite second basis, each coordinate row for the first basis is a {lean}`K`-linear
 combination of the coordinate rows for the second basis. -/
 theorem span_row_basisCoord_le [Finite ι'] (A : Matrix m n L) (b : Basis ι K L)
     (b' : Basis ι' K L) :
@@ -118,15 +120,15 @@ theorem span_row_basisCoord_le [Finite ι'] (A : Matrix m n L) (b : Basis ι K L
   rw [hrow]
   exact Submodule.sum_mem _ fun l _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨(i, l), rfl⟩)
 
-/-- For finite bases, the `K`-span of the coordinate rows does not depend on the basis. -/
+/-- For finite bases, the {lean}`K`-span of the coordinate rows does not depend on the basis. -/
 theorem span_row_basisCoord_eq [Finite ι] [Finite ι'] (A : Matrix m n L) (b : Basis ι K L)
     (b' : Basis ι' K L) :
     Submodule.span K (Set.range (A.basisCoord b).row) =
       Submodule.span K (Set.range (A.basisCoord b').row) :=
   le_antisymm (span_row_basisCoord_le A b b') (span_row_basisCoord_le A b' b)
 
-/-- The image of a row under a `K`-linear map is a linear combination of its mapped
-coordinate rows for a finite basis `b`, with coefficients the images of the basis vectors. -/
+/-- The image of a row under a {lean}`K`-linear map is a linear combination of its mapped
+coordinate rows for a finite basis {lean}`b`, with coefficients the images of the basis vectors. -/
 theorem row_map_eq_sum_basisCoord [Fintype ι] {E F : Type*} [Semiring E] [Algebra K E]
     [FunLike F L E] [LinearMapClass F K L E] (A : Matrix m n L) (b : Basis ι K L) (σ : F)
     (i : m) :
@@ -170,7 +172,7 @@ theorem basisCoord_mulVec_apply (A : Matrix m n L) (b : Basis ι K L) (x : n →
   simp [mul_comm]
 
 /-- Expanding in basis coordinates preserves exactly the solutions with coordinates
-in `K`. -/
+in {lean}`K`. -/
 @[simp, grind =]
 theorem basisCoord_mulVec_eq_zero_iff (A : Matrix m n L) (b : Basis ι K L) (x : n → K) :
     A.basisCoord b *ᵥ x = 0 ↔ A *ᵥ (algebraMap K L ∘ x) = 0 := by
@@ -195,10 +197,10 @@ variable {E : Type*} [Field E] [Algebra K E]
 
 variable [Algebra.IsSeparable K L]
 
-/-- Let `L/K` be a finite separable extension with finite basis `b`, and let `E` be a field
-splitting the minimal polynomials of `L/K`. Then the `E`-span of all conjugate rows of `A`,
-the images of its rows under the `K`-algebra embeddings `L →ₐ[K] E`, equals the `E`-span of
-the coordinate rows `A.basisCoord b` mapped to `E`. -/
+/-- Let $`L/K` be a finite separable extension with finite basis {lean}`b`, and let {lean}`E` be a
+field splitting the minimal polynomials of $`L/K`. Then the {lean}`E`-span of all conjugate rows of
+{lean}`A`, the images of its rows under the {lean}`K`-algebra embeddings {lean}`L →ₐ[K] E`, equals
+the {lean}`E`-span of the coordinate rows {lean}`A.basisCoord b` mapped to {lean}`E`. -/
 theorem span_row_map_algHom_eq_span_row_map_basisCoord (A : Matrix m n L) (b : Basis ι K L)
     (hsplit : ∀ x : L, ((minpoly K x).map (algebraMap K E)).Splits) :
     Submodule.span E (Set.range (fun p : m × (L →ₐ[K] E) ↦ (A.map p.2).row p.1)) =

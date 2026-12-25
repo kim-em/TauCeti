@@ -15,19 +15,22 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Determinant.IdealDivisibility
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SubspaceOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant divisibility from the kernel of a matrix reduction
 
-If a surjective ring homomorphism `f : R →+* K` into a field has kernel contained in the principal
-ideal `(d)`, then `d ^ dim ker (A.map f)` divides `det A` for every square matrix `A` over `R`
-(`Matrix.pow_finrank_ker_map_dvd_det`).
+If a surjective ring homomorphism $`f` from $`R` to $`K` into a field has kernel contained in the
+principal ideal $`(d)`, then $`d^{\dim \ker \operatorname{map}(A, f)}` divides $`\det A` for every
+square matrix $`A` over $`R` ({forward}`Matrix.pow_finrank_ker_map_dvd_det`).
 
 ## Main results
 
-* `Matrix.pow_finrank_ker_map_dvd_det`: for a surjective ring homomorphism `f : R →+* K` into a
-  field with `ker f ≤ Ideal.span {d}`, `d ^ finrank K (LinearMap.ker (A.map f).mulVecLin)`
-  divides `A.det`.
+* {forward}`Matrix.pow_finrank_ker_map_dvd_det`: for a surjective ring homomorphism $`f` from $`R`
+  to $`K` into a field with $`\ker f \le (d)`,
+  $`d^{\dim_K \ker \operatorname{map}(A, f)}` divides {name}`Matrix.det` of $`A`.
 -/
 
 public section
@@ -38,8 +41,8 @@ namespace Matrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
-/-- If a surjective ring homomorphism `f : R →+* K` into a field has kernel contained in `(d)`,
-then `d ^ dim ker (A.map f)` divides `det A`. -/
+/-- If a surjective ring homomorphism {lean}`f : R →+* K` into a field has kernel contained in
+$`(d)`, then $`d^{\dim \ker \operatorname{map}(A, f)}` divides {lean}`det A`. -/
 theorem pow_finrank_ker_map_dvd_det {K : Type*} [Field K] {f : R →+* K} {d : R}
     (hker : RingHom.ker f ≤ Ideal.span {d}) (hf : Function.Surjective f) (A : Matrix ι ι R) :
     d ^ finrank K (LinearMap.ker (A.map f).mulVecLin) ∣ A.det := by

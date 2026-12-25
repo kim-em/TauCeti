@@ -12,33 +12,43 @@ import Mathlib.Data.Fin.Rev
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Echelon row vectors and hyperplane-intersection counts over finite division rings
 
-For a finite division ring `k` and an index `r : Fin N`, the finset `TauCeti.echelonRows k r`
-consists of the row vectors `u : Fin N → k` with `u r = 1` and `u i = 0` for all `i < r`.
-Counting how many such echelon rows lie in a subspace `L ≤ (Fin N → k)` whose elements vanish on
-coordinates `< r` is a core combinatorial step in computing Iwahori–Hecke partial sums and
-Satake's formula.
+For a finite division ring $`k` and an index {forward_lean (ns := TauCeti)}`r : Fin N`, the finset
+{forward}`TauCeti.echelonRows` of $`k` and $`r` consists of the row vectors
+{forward_lean (ns := TauCeti)}`u : Fin N → k` with $`u(r) = 1` and $`u(i) = 0` for all $`i < r`.
+Counting how many such echelon rows lie in a subspace {forward_lean}`L ≤ (Fin N → k)` whose elements
+vanish on coordinates $`< r` is a core combinatorial step in computing Iwahori–Hecke partial sums
+and Satake's formula.
 
-* `TauCeti.echelonRows`: the finset of echelon row vectors with pivot `1` at `r : Fin N`.
-* `TauCeti.mem_echelonRows`: membership characterization `u r = 1 ∧ ∀ i < r, u i = 0`.
-* `TauCeti.card_echelonRows`: `#(echelonRows k r) = Fintype.card k ^ r.rev.val`.
-* `Fin.card_echelonRows_mem_submodule`: for a subspace `L ≤ (Fin N → k)` vanishing on
-  coordinates `< r`, `#{u ∈ TauCeti.echelonRows k r | u ∈ L}` is `0` if every `u ∈ L` has
-  `u r = 0`, and `Fintype.card k ^ (Module.finrank k L - 1)` otherwise.
+* {forward}`TauCeti.echelonRows`: the finset of echelon row vectors with pivot $`1` at
+  {forward_lean (ns := TauCeti)}`r : Fin N`.
+* {forward}`TauCeti.mem_echelonRows`: membership characterization
+  $`u(r) = 1 \land \forall i < r,\ u(i) = 0`.
+* {forward}`TauCeti.card_echelonRows`:
+  $`\#\operatorname{echelonRows}(k, r) = \operatorname{card}(k)^{\operatorname{rev}(r)}`.
+* {forward}`Fin.card_echelonRows_mem_submodule`: for a subspace {forward_lean}`L ≤ (Fin N → k)`
+  vanishing on coordinates $`< r`, $`\#\{u \in \operatorname{echelonRows}(k, r) \mid u \in L\}` is
+  $`0` if every $`u \in L` has $`u(r) = 0`, and
+  $`\operatorname{card}(k)^{\operatorname{finrank}_k(L) - 1}` otherwise.
 
 ## References
 
-* I. G. Macdonald, *Spherical functions on a group of `p`-adic type*, Publications of the
+* I. G. Macdonald, _Spherical functions on a group of $`p`-adic type_, Publications of the
   Ramanujan Institute 2 (1971).
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), file `src/Lib/LocalGL/Iwahori/HeckeDegrees.lean` (`New.echelonRows`,
-  `New.mem_echelonRows`, `New.card_echelonRows`, `New.card_echelonRows_mem_residueKer`).
+  PBC), file
+  [src/Lib/LocalGL/Iwahori/HeckeDegrees.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean)
+  (the source's echelonRows, the source's mem_echelonRows, the source's card_echelonRows,
+  and the source's count of echelon rows in the residue kernel).
 -/
 
 public section
@@ -51,13 +61,13 @@ section Basic
 
 variable (k : Type*) [Fintype k] [Zero k] [One k] {N : ℕ} (r : Fin N)
 
-/-- The finset of echelon row vectors `(0, …, 0, 1, *, …, *)` in `Fin N → k` with entry `1` at
-`r` and `0` at all indices `< r`. -/
+/-- The finset of echelon row vectors $`(0, \ldots, 0, 1, \cdot, \ldots, \cdot)` in
+{lean}`Fin N → k` with entry $`1` at {lean}`r` and $`0` at all indices $`< r`. -/
 def echelonRows : Finset (Fin N → k) :=
   Fintype.piFinset fun i ↦ if r < i then univ else {if r = i then (1 : k) else 0}
 
-/-- A vector `u : Fin N → k` belongs to `echelonRows k r` iff `u r = 1` and `u i = 0` for all
-`i < r`. -/
+/-- A vector {lean}`u : Fin N → k` belongs to {lean}`echelonRows k r` iff {lean}`u r = 1` and
+$`u(i) = 0` for all $`i < r`. -/
 @[simp, grind =]
 theorem mem_echelonRows {u : Fin N → k} :
     u ∈ echelonRows k r ↔ u r = 1 ∧ ∀ i < r, u i = 0 := by
@@ -70,7 +80,8 @@ theorem mem_echelonRows {u : Fin N → k} :
     · simp [h_one]
     · simp [hi]
 
-/-- There are `Fintype.card k ^ r.rev.val` echelon rows with pivot `1` at `r : Fin N`. -/
+/-- There are {lean}`Fintype.card k ^ r.rev.val` echelon rows with pivot $`1` at {lean}`r : Fin N`.
+-/
 @[simp]
 theorem card_echelonRows : #(echelonRows k r) = Fintype.card k ^ r.rev.val := by
   simp [echelonRows, apply_ite card, prod_ite, Finset.filter_lt_eq_Ioi, Fin.card_Ioi,
@@ -86,9 +97,10 @@ section Submodule
 
 variable {k : Type*} [DivisionRing k] [Fintype k] {N : ℕ}
 
-/-- Let `L : Submodule k (Fin N → k)` be a subspace whose elements vanish on all coordinates `< r`.
-Then the number of echelon rows in `TauCeti.echelonRows k r` belonging to `L` is `0` if every
-`u ∈ L` satisfies `u r = 0`, and `Fintype.card k ^ (Module.finrank k L - 1)` otherwise. -/
+/-- Let {lean}`L : Submodule k (Fin N → k)` be a subspace whose elements vanish on all coordinates
+$`< r`. Then the number of echelon rows in {lean}`TauCeti.echelonRows k r` belonging to {lean}`L` is
+$`0` if every $`u \in L` satisfies $`u(r) = 0`, and
+{lean}`Fintype.card k ^ (Module.finrank k L - 1)` otherwise. -/
 theorem card_echelonRows_mem_submodule [DecidableEq k] (r : Fin N) (L : Submodule k (Fin N → k))
     (hL : ∀ u ∈ L, ∀ i < r, u i = 0) [DecidablePred (· ∈ L)] :
     #{u ∈ TauCeti.echelonRows k r | u ∈ L} =

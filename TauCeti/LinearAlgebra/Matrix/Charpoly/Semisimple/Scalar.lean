@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing scalar matrices by characteristic polynomial
@@ -17,8 +20,8 @@ recognition result is used to classify semisimple conjugacy classes by character
 
 ## Main results
 
-* `Matrix.eq_scalar_of_charpoly_eq_of_isFinitelySemisimple` — a semisimple matrix with the same
-  characteristic polynomial as a scalar matrix equals that scalar matrix.
+* {forward}`Matrix.eq_scalar_of_charpoly_eq_of_isFinitelySemisimple` — a semisimple matrix with the
+  same characteristic polynomial as a scalar matrix equals that scalar matrix.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace Matrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
-/-- A matrix whose action on `ι → R` is semisimple and whose characteristic polynomial equals
-that of `Matrix.scalar ι a` is itself `Matrix.scalar ι a`. -/
+/-- A matrix whose action on $`\iota \to R` is semisimple and whose characteristic polynomial equals
+that of {lean}`Matrix.scalar ι a` is itself {lean}`Matrix.scalar ι a`. -/
 theorem eq_scalar_of_charpoly_eq_of_isFinitelySemisimple {A : Matrix ι ι R} {a : R}
     (h : A.charpoly = (scalar ι a).charpoly) (hs : Module.End.IsFinitelySemisimple A.mulVecLin) :
     A = scalar ι a := by

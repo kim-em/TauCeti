@@ -9,40 +9,59 @@ public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 -- Non-public: diagonal-matrix-unit multiplication identities.
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorizations involving diagonal matrices
 
-* `Matrix.exists_eq_one_add_mul_sub_of_eq_mul_diagonal_mul`: if a square matrix `ε` over a field `K`
-  admits a two-sided factorization `ε = k * diagonal d * k'` with `k, k' : GL n K`, `d j = 0`, and
-  `d i ≠ 0`, then every conjugated elementary matrix `1 + k * single i j c * k⁻¹` can be written in
-  the form `1 + ε * Y * (1 - ε)`.
-* `RingHom.semiconjBy_diagonal_of_mul_eq_mul_diagonal`: if `U * Y = W * diagonal d` after an
-  injective ring homomorphism `ιB : B →+* FracB`, then `U * Y` semiconjugates any diagonal matrix
-  `diagonal p` to `W * diagonal p * W⁻¹`.
+* {forward}`Matrix.exists_eq_one_add_mul_sub_of_eq_mul_diagonal_mul`: if a square matrix
+  $`\varepsilon` over a field $`K` admits a two-sided factorization
+  $`\varepsilon = k \cdot \operatorname{diagonal}(d) \cdot k'` with
+  $`k, k' : \operatorname{GL}(n, K)`, $`d(j) = 0`, and $`d i \ne 0`, then every conjugated
+  elementary matrix $`1 + k \cdot \operatorname{single}(i, j, c) \cdot k^{-1}` can be written in the
+  form $`1 + \varepsilon \cdot Y \cdot (1 - \varepsilon)`.
+* {forward}`RingHom.semiconjBy_diagonal_of_mul_eq_mul_diagonal`: if
+  $`U \cdot Y = W \cdot \operatorname{diagonal}(d)` after an injective ring homomorphism
+  $`\iota B` from $`B` to $`\mathit{FracB}`, then $`U \cdot Y` semiconjugates any diagonal matrix
+  $`\operatorname{diagonal}(p)` to $`W \cdot \operatorname{diagonal}(p) \cdot W^{-1}`.
 
 ## Provenance
 
-* `exists_eq_one_add_mul_sub_of_eq_mul_diagonal_mul` is extracted from the unipotent factorization
-  step of `New.Variety.exists_eq_one_add_mul_mul_and_map_trace_ne_zero` in
-  `src/Lib/GaloisRep/Main/CuspidalTypes.lean` of `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, commit `72fead1`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), stated for an arbitrary field `K` and two-sided diagonal
+* {forward (full := Matrix.exists_eq_one_add_mul_sub_of_eq_mul_diagonal_mul)}`exists_eq_one_add_mul_sub_of_eq_mul_diagonal_mul`
+  is extracted from the unipotent factorization step of
+  [New.Variety.exists_eq_one_add_mul_mul_and_map_trace_ne_zero][CuspidalTypes-109] in
+  [src/Lib/GaloisRep/Main/CuspidalTypes.lean][CuspidalTypes] of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean`, commit [72fead1][grhlean-72fead1], Apache 2.0,
+  Copyright 2026 Anthropic, PBC), stated for an arbitrary field $`K` and two-sided diagonal
   factorization.
-* `RingHom.semiconjBy_diagonal_of_mul_eq_mul_diagonal` is adapted and generalized from
-  `New.Period.semiconjBy_jumpProjector_of_mul_eq_hodgeMatrix` in
-  `src/Lib/PadicHodge/Limit/TraceLimit.lean` of `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* {forward}`RingHom.semiconjBy_diagonal_of_mul_eq_mul_diagonal` is adapted and generalized from
+  the [semiconjugation step][TraceLimit-244] of
+  [New.Period.map_mulVec_apply_eq_smul_of_isHodgeFrame][TraceLimit-229] in
+  [src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean`, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[CuspidalTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TraceLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean
+[CuspidalTypes-109]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean#L109
+[TraceLimit-229]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean#L229
+[TraceLimit-244]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean#L244
 -/
 
 public section
 
 namespace Matrix
 
-/-- If `ε = k * diagonal d * k'` over a field `K` with `d j = 0` and `d i ≠ 0`, then for every
-`c : K` the conjugated elementary matrix `1 + k * single i j c * k⁻¹` has the form
-`1 + ε * Y * (1 - ε)`. -/
+/-- If {lean}`ε = k * diagonal d * k'` over a field {lean}`K` with {lean}`d j = 0` and
+{lean}`d i ≠ 0`, then for every $`c : K` the conjugated elementary matrix
+{lean}`1 + k * single i j c * k⁻¹` has the form $`1 + \varepsilon \cdot Y \cdot (1 - \varepsilon)`.
+-/
 theorem exists_eq_one_add_mul_sub_of_eq_mul_diagonal_mul {K n : Type*} [Field K] [Fintype n]
     [DecidableEq n] {ε : Matrix n n K} {k k' : GL n K} {d : n → K}
     (hε : ε = k.val * diagonal d * k'.val) {i j : n} (hj : d j = 0) (hi : d i ≠ 0) (c : K) :
@@ -70,8 +89,9 @@ namespace RingHom
 
 open Matrix
 
-/-- If `U * Y = W * diag d` over an ambient ring into which `B` embeds injectively, then `U * Y`
-semiconjugates any diagonal matrix `Matrix.diagonal p` to `W * Matrix.diagonal p * W⁻¹`. -/
+/-- If $`U \cdot Y = W \cdot \operatorname{diag}(d)` over an ambient ring into which {lean}`B`
+embeds injectively, then $`U \cdot Y` semiconjugates any diagonal matrix {lean}`Matrix.diagonal p`
+to {lean}`W * Matrix.diagonal p * W⁻¹`. -/
 theorem semiconjBy_diagonal_of_mul_eq_mul_diagonal
     {B FracB ι : Type*} [CommSemiring B] [CommSemiring FracB] [Fintype ι] [DecidableEq ι]
     (ιB : B →+* FracB) (hιB : Function.Injective ιB)

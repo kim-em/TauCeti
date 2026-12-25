@@ -8,19 +8,23 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.LinearAlgebra.Charpoly.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of semisimple matrices
 
-`Matrix.isConj_iff_charpoly_eq_of_isSemisimple` applies the semisimple endomorphism
-classification to matrices. Its `Matrix.GeneralLinearGroup` version uses `IsConj.units_val_iff`.
+{forward}`Matrix.isConj_iff_charpoly_eq_of_isSemisimple` applies the semisimple endomorphism
+classification to matrices. Its {name}`Matrix.GeneralLinearGroup` version uses
+{name}`IsConj.units_val_iff`.
 -/
 
 public section
 
 namespace Matrix
 
-/-- Two square matrices `A` and `B` over a field, with semisimple associated
+/-- Two square matrices {lean}`A` and {lean}`B` over a field, with semisimple associated
 endomorphisms, are conjugate by an invertible matrix exactly when their characteristic
 polynomials agree. -/
 theorem isConj_iff_charpoly_eq_of_isSemisimple {K n : Type*}

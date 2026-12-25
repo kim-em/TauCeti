@@ -8,33 +8,43 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivot elimination for Cartan diagonalization over a valuation subring
 
-Let `O : ValuationSubring F` be a valuation subring of a field `F`. This file provides two
-standalone pivot-elimination lemmas for two-sided `GL n`-diagonalization of square matrices:
+Let $`O : \operatorname{ValuationSubring}(F)` be a valuation subring of a field $`F`. This file
+provides two standalone pivot-elimination lemmas for two-sided
+$`\operatorname{GL} n`-diagonalization of square matrices:
 
-1. `ValuationSubring.exists_pivot_dvd`: every nonempty finite matrix `y : Matrix m m F` has an
-   entry of maximal valuation, which `O`-divides every entry of `y`.
-2. `Matrix.exists_eq_mul_diagonal_mul_of_pivot_dvd`: for any commutative `R`-algebra `A`, if a
-   pivot entry `M p p` is an `R`-divisor of every entry of `M : Matrix n n A`, then a two-sided
-   `GL _ R`-diagonalization of the Schur-complement block
-   `(M - of fun i ↦ algebraMap R A (w i p) • M p).toBlock (· ≠ p) (· ≠ p)` lifts to a two-sided
-   `GL n R`-diagonalization of `M` via block-triangular matrices in `GL n R`.
+1. {forward}`ValuationSubring.exists_pivot_dvd`: every nonempty finite matrix
+   $`y : \operatorname{Matrix}(m, m, F)` has an entry of maximal valuation, which $`O`-divides every
+   entry of $`y`.
+2. {forward}`Matrix.exists_eq_mul_diagonal_mul_of_pivot_dvd`: for any commutative $`R`-algebra $`A`,
+   if a pivot entry $`M(p, p)` is an $`R`-divisor of every entry of
+   $`M : \operatorname{Matrix}(n, n, A)`, then a two-sided $`\operatorname{GL}_R`-diagonalization of
+   the Schur-complement block
+   $`\operatorname{toBlock}(M - \operatorname{of}(i \mapsto \operatorname{algebraMap}(R, A)(w(i, p)) \cdot M(p)), (\cdot \ne p), (\cdot \ne p))`
+   lifts to a two-sided $`\operatorname{GL}(n, R)`-diagonalization of $`M` via block-triangular
+   matrices in $`\operatorname{GL}(n, R)`.
 
-For the full Cartan factorization `y = k * diagonal d * k'` over a valuation subring `O`, see
-the separate theorem `ValuationSubring.exists_eq_mul_diagonal_mul` in
-`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair`, which has its own proof via
-valuation pairs.
+For the full Cartan factorization $`y = k \cdot \operatorname{diagonal}(d) \cdot k'` over a
+valuation subring $`O`, see the separate theorem
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair")}`ValuationSubring.exists_eq_mul_diagonal_mul`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair`, which has its own
+proof via valuation pairs.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Automorphic Forms, Representations and
+* J. Tits, _Reductive groups over local fields_, Automorphic Forms, Representations and
   L-Functions, Proc. Sympos. Pure Math. 33 (1979), §3.3.3.
-* T. Tamagawa, *On the ζ-functions of a division algebra*, Ann. of Math. **77** (1963), 387–405.
-* Adapted from `src/Lib/General/LinearAlgebra/IntegralLattices.lean` in `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* T. Tamagawa, _On the ζ-functions of a division algebra_, Ann. of Math. *77* (1963), 387–405.
+* Adapted from
+  [src/Lib/General/LinearAlgebra/IntegralLattices.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/LinearAlgebra/IntegralLattices.lean)
+  in [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -47,9 +57,10 @@ universe u
 
 namespace Matrix
 
-/-- One pivot elimination step over a `CommRing` homomorphism `algebraMap R A`: if every entry
-`M i j` is an `R`-multiple `algebraMap R A (w i j) * M p p` of the `(p, p)` entry and the
-remaining block diagonalizes over `R`, then `M` diagonalizes over `R`. -/
+/-- One pivot elimination step over a {name}`CommRing` homomorphism {lean}`algebraMap R A`: if every
+entry $`M(i, j)` is an {lean}`R`-multiple $`\operatorname{algebraMap}(R, A)(w(i, j)) \cdot M(p, p)`
+of the $`(p, p)` entry and the remaining block diagonalizes over {lean}`R`, then {lean}`M`
+diagonalizes over {lean}`R`. -/
 theorem exists_eq_mul_diagonal_mul_of_pivot_dvd {n : Type u} [Fintype n] [DecidableEq n]
     {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     (M : Matrix n n A) {p : n} {w : n → n → R}
@@ -98,8 +109,8 @@ end Matrix
 
 namespace ValuationSubring
 
-/-- Every nonempty finite matrix over a field `F` has an entry that `O`-divides all other entries
-for any valuation subring `O : ValuationSubring F`. -/
+/-- Every nonempty finite matrix over a field {lean}`F` has an entry that {lean}`O`-divides all
+other entries for any valuation subring {lean}`O : ValuationSubring F`. -/
 theorem exists_pivot_dvd {m : Type u} [Finite m] [Nonempty m] {F : Type*} [Field F]
     (O : ValuationSubring F) (y : Matrix m m F) :
     ∃ ij₀ : m × m, ∀ ij : m × m, ∃ w : O, algebraMap O F w * y ij₀.1 ij₀.2 = y ij.1 ij.2 := by

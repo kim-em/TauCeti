@@ -11,21 +11,24 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizing matrices with residually distinct eigenvalues over a henselian ring
 
-Let `A → K` be an injective map from a henselian local ring with residue field `k` to a field. A
-`2 × 2` matrix `M` over `K` whose characteristic polynomial comes from some `P` over `A`, with
-reduction `(X - u) (X - v)` for distinct `u v ∈ k`, has two residually simple roots. Hensel's lemma
-lifts them to roots `α β ∈ A` of `P`, which are distinct eigenvalues of `M`, so `M` is conjugate in
-`GL₂(K)` to `diag(α, β)`.
+Let $`A \to K` be an injective map from a henselian local ring with residue field $`k` to a field. A
+$`2 \times 2` matrix $`M` over $`K` whose characteristic polynomial comes from some $`P` over $`A`,
+with reduction $`(X - u)(X - v)` for distinct $`u v \in k`, has two residually simple roots.
+Hensel's lemma lifts them to roots $`\alpha \beta \in A` of $`P`, which are distinct eigenvalues of
+$`M`, so $`M` is conjugate in $`\operatorname{GL}_2(K)` to $`\operatorname{diag}(\alpha, \beta)`.
 
 ## Main results
 
-* `TauCeti.exists_conj_eq_diagonal_of_henselian_fin_two`: a `2 × 2` matrix with integral
-  characteristic polynomial and residually distinct eigenvalues is conjugate to a diagonal matrix
-  whose entries are integral lifts of the residual eigenvalues.
+* {forward}`TauCeti.exists_conj_eq_diagonal_of_henselian_fin_two`: a $`2 \times 2` matrix with
+  integral characteristic polynomial and residually distinct eigenvalues is conjugate to a diagonal
+  matrix whose entries are integral lifts of the residual eigenvalues.
 -/
 
 public section
@@ -37,8 +40,9 @@ namespace TauCeti
 variable {A K : Type*} [CommRing A] [IsLocalRing A] [HenselianRing A (maximalIdeal A)] [Field K]
   [Algebra A K] [FaithfulSMul A K]
 
-/-- A `2 × 2` matrix whose characteristic polynomial is integral with residually distinct roots
-`u ≠ v` is conjugate to a diagonal matrix whose entries are integral, with residues `u` and `v`. -/
+/-- A $`2 \times 2` matrix whose characteristic polynomial is integral with residually distinct
+roots $`u \ne v` is conjugate to a diagonal matrix whose entries are integral, with residues
+{lean}`u` and {lean}`v`. -/
 theorem exists_conj_eq_diagonal_of_henselian_fin_two
     {M : Matrix (Fin 2) (Fin 2) K} {P : A[X]} {u v : ResidueField A} (huv : u ≠ v)
     (hP : P.map (algebraMap A K) = M.charpoly)

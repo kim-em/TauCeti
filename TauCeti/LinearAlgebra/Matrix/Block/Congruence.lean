@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruences of block diagonal matrices
 
 Multiplying a block diagonal matrix by a stack of row blocks multiplies each row block
 separately. Congruence by the stack then sums the congruences of the individual blocks.
-The results cover both a pair assembled with `Matrix.fromRows` and an indexed family
-assembled with `Matrix.rowStack`.
+The results cover both a pair assembled with {name}`Matrix.fromRows` and an indexed family
+assembled with {forward}`Matrix.rowStack`.
 
-Congruence by a block diagonal matrix `diag(x, 1)` acts on the first block of a block diagonal
-Gram matrix only: if the columns `F` have the Gram matrix `diag(J, B₀)` and `xᴴ J x = S`, then
-the columns `F diag(x, 1)` have the Gram matrix `diag(S, B₀)`
-(`Matrix.conjTranspose_mul_fromBlocks_mul_mul_fromBlocks`).
+Congruence by a block diagonal matrix $`\operatorname{diag}(x, 1)` acts on the first block of a
+block diagonal Gram matrix only: if the columns $`F` have the Gram matrix
+$`\operatorname{diag}(J, B_0)` and $`x^{\mathsf{H}} J x = S`, then the columns
+$`F \operatorname{diag}(x, 1)` have the Gram matrix $`\operatorname{diag}(S, B_0)`
+({forward}`Matrix.conjTranspose_mul_fromBlocks_mul_mul_fromBlocks`).
 -/
 
 public section
@@ -33,8 +37,9 @@ theorem conjTranspose_fromRows_mul_fromBlocks_mul_fromRows {R m n j : Type*}
   ext i j
   simp [Matrix.mul_apply, Fintype.sum_sum_type]
 
-/-- Columns `F` with the Gram matrix `diag(J, B₀)` for `B`, multiplied on the right by `diag(x, 1)`
-for a matrix `x` with `xᴴ J x = S`, have the Gram matrix `diag(S, B₀)`. -/
+/-- Columns {lean}`F` with the Gram matrix $`\operatorname{diag}(J, B_0)` for {lean}`B`, multiplied
+on the right by $`\operatorname{diag}(x, 1)` for a matrix {lean}`x` with $`x^{\mathsf{H}} J x = S`,
+have the Gram matrix $`\operatorname{diag}(S, B_0)`. -/
 theorem conjTranspose_mul_fromBlocks_mul_mul_fromBlocks {R m q n : Type*} [CommSemiring R]
     [StarRing R] [Fintype m] [Fintype q] [Fintype n] [DecidableEq n] {B : Matrix m m R}
     {F : Matrix m (q ⊕ n) R} {J S x : Matrix q q R} {B₀ : Matrix n n R}

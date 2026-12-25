@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Polynomial.Splits
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a negated endomorphism
 
-The characteristic polynomial of `-A` is that of `A` reflected through the origin:
-`χ_{-A}(X) = (-1)ⁿ χ_A(-X)` for an `n × n` matrix, or an endomorphism of a free module of rank
-`n` (`Matrix.charpoly_neg`, `LinearMap.charpoly_neg`). So an endomorphism with the same
-characteristic polynomial as its negative, such as a skew-adjoint endomorphism for a
-nondegenerate bilinear form, has `χ(-X) = (-1)ⁿ χ(X)`.
+The characteristic polynomial of $`-A` is that of $`A` reflected through the origin:
+$`\chi_{-A}(X) = (-1)^n \chi_A(-X)` for an $`n \times n` matrix, or an endomorphism of a free module
+of rank $`n` ({forward}`Matrix.charpoly_neg`, {forward}`LinearMap.charpoly_neg`). So an endomorphism
+with the same characteristic polynomial as its negative, such as a skew-adjoint endomorphism for a
+nondegenerate bilinear form, has $`\chi(-X) = (-1)^n \chi(X)`.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- The characteristic polynomial of `-A` is `(-1)ⁿ χ_A(-X)`. -/
+/-- The characteristic polynomial of $`-A` is $`(-1)^n \chi_A(-X)`. -/
 theorem charpoly_neg (A : Matrix n n R) :
     (-A).charpoly = (-1) ^ Fintype.card n * A.charpoly.comp (-X) := by
   have hmap : (compRingHom (-X : R[X])).mapMatrix A.charmatrix = -(-A).charmatrix := by
@@ -72,8 +75,8 @@ end Matrix
 
 namespace LinearMap
 
-/-- The characteristic polynomial of `-f` is `(-1)ⁿ χ_f(-X)` for an endomorphism of a free module
-of rank `n`. -/
+/-- The characteristic polynomial of $`-f` is $`(-1)^n \chi_f(-X)` for an endomorphism of a free
+module of rank $`n`. -/
 theorem charpoly_neg {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
     [Module.Finite R M] (f : Module.End R M) :
     (-f).charpoly = (-1) ^ finrank R M * f.charpoly.comp (-X) := by

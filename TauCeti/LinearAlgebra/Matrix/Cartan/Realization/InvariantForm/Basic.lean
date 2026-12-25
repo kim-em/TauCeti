@@ -15,63 +15,80 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard invariant bilinear forms on Cartan realizations
 
-Let `A : SymmetrizableDatum I` be a symmetrizable generalized Cartan matrix with symmetrizer
-`d i > 0` (`d i * a i j = d j * a j i`), and let `R` be a realization of `A.cartan` in a vector
-space `H` over a field `K` of characteristic zero, with simple coroots `hᵢ ∈ H` and simple roots
-`αᵢ ∈ H*` satisfying `αⱼ(hᵢ) = a i j`.
+Let $`A` (indexed by $`I`) be a symmetrizable generalized Cartan matrix with symmetrizer $`d(i) > 0`
+($`d(i) \cdot a(i, j) = d(j) \cdot a(j, i)`), and let $`R` be a realization of
+{name}`TauCeti.SymmetrizableDatum.cartan` of $`A` in a vector space $`H` over a field $`K` of
+characteristic zero, with simple coroots $`h_i \in H` and simple roots $`\alpha_i \in H^*`
+satisfying $`\alpha_j(h_i) = a i j`.
 
-Following Kac, a **standard invariant form** on `R` (`TauCeti.CartanRealization.InvariantForm A R`)
-is a symmetric bilinear form `(·, ·)` on `H` satisfying `(hᵢ, h) = αᵢ(h) / d i` for all `i : I`
-and `h ∈ H`. This normalization determines the form whenever either argument lies in the coroot
-span `H'`: in particular `(hᵢ, hⱼ) = a j i / d i = a i j / d j`, the coroot span `H'` and the
-Cartan center `Z(H) = ⋂ᵢ ker αᵢ` are automatically orthogonal, and the radical `ker (·, ·)` lies
-in `Z(H)` and meets `H'` trivially.
+Following Kac, a *standard invariant form* on $`R`
+({forward}`TauCeti.CartanRealization.InvariantForm` of $`A` and $`R`) is a symmetric bilinear form
+{lean}`(·, ·)` on $`H` satisfying $`(h_i, h) = \alpha_i(h) / d i` for all $`i : I` and $`h \in H`.
+This normalization determines the form whenever either argument lies in the coroot span $`H'`: in
+particular $`(h_i, h_j) = a j i / d i = a i j / d j`, the coroot span $`H'` and the Cartan center
+$`Z(H) = \bigcap_i \ker \alpha_i` are automatically orthogonal, and the radical
+$`\ker (\cdot, \cdot)` lies in $`Z(H)` and meets $`H'` trivially.
 
-Consequently, on a minimal realization (`R.IsMinimal`, where `Z(H) ⊆ H'`), **every** standard
-invariant form is automatically nondegenerate (**Kac's Lemma 2.1**). Given any complement `W` to
-`H'`, Kac's formula constructs the unique standard invariant form vanishing on `W × W`
-(`InvariantForm.ofCompl`). On non-minimal realizations with `2 |I| < dim H`, however, every
-complement `W` meets `Z(H)` nontrivially and `ofCompl` is degenerate
-(`InvariantForm.not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank`); nondegenerate extensions and
-isometric classification on minimal vs. non-minimal realizations are developed in
-`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.InvariantForm.Uniqueness`, and the induced dual
-form on `H*` is developed in `TauCeti.LinearAlgebra.Matrix.Cartan.Realization.InvariantForm.Dual`.
+Consequently, on a minimal realization
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic")}`TauCeti.CartanRealization.IsMinimal`
+of $`R`, where $`Z(H) \subseteq H'`), *every* standard invariant form is automatically nondegenerate
+(*Kac's Lemma 2.1*). Given any complement $`W` to $`H'`, Kac's formula constructs the unique
+standard invariant form vanishing on $`W \times W`
+({forward (full := TauCeti.CartanRealization.InvariantForm.ofCompl)}`InvariantForm.ofCompl`). On
+non-minimal realizations with $`2 |I| < \dim H`, however, every complement $`W` meets $`Z(H)`
+nontrivially and {forward (full := TauCeti.CartanRealization.InvariantForm.ofCompl)}`ofCompl` is
+degenerate
+({forward (full := TauCeti.CartanRealization.InvariantForm.not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank)}`InvariantForm.not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank`);
+nondegenerate extensions and isometric classification on minimal vs. non-minimal realizations are
+developed in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.InvariantForm.Uniqueness`, and the
+induced dual form on $`H^*` is developed in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.InvariantForm.Dual`.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.InvariantForm`: a symmetric bilinear form on `H` satisfying
-  `(hᵢ, h) = αᵢ(h) / d i`.
-* `TauCeti.CartanRealization.InvariantForm.reflectionIsometryEquiv`: simple reflections on `H`
-  bundled as isometric equivalences of any standard invariant form.
-* `TauCeti.CartanRealization.InvariantForm.map`,
-  `TauCeti.CartanRealization.InvariantForm.restrict`: transport along linear equivalences and
-  restriction to sub-realizations.
-* `TauCeti.CartanRealization.InvariantForm.ofCompl`: Kac's standard invariant form associated to a
-  complement `W` of `R.corootSpan`, characterized by vanishing on `W × W`.
+* {forward}`TauCeti.CartanRealization.InvariantForm`: a symmetric bilinear form on $`H` satisfying
+  $`(h_i, h) = \alpha_i(h) / d i`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.reflectionIsometryEquiv`: simple reflections on
+  $`H` bundled as isometric equivalences of any standard invariant form.
+* {forward}`TauCeti.CartanRealization.InvariantForm.map`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.restrict`: transport along linear equivalences
+  and restriction to sub-realizations.
+* {forward}`TauCeti.CartanRealization.InvariantForm.ofCompl`: Kac's standard invariant form
+  associated to a complement $`W` of
+  {name}`TauCeti.CartanRealization.corootSpan` of $`R`, characterized by vanishing on
+  $`W \times W`.
 
 ## Main results
 
-* `TauCeti.CartanRealization.InvariantForm.form_eq_of_mem_corootSpan_left`: any two standard
-  invariant forms agree whenever an argument lies in `R.corootSpan`.
-* `TauCeti.CartanRealization.InvariantForm.disjoint_ker_form_corootSpan`,
-  `TauCeti.CartanRealization.InvariantForm.ker_form_le_cartanCenter`: the radical lies in the
-  Cartan center and meets the coroot span trivially.
-* `TauCeti.CartanRealization.InvariantForm.nondegenerate_of_isMinimal`: **Kac's Lemma 2.1**, every
-  standard invariant form on a minimal realization is nondegenerate.
-* `TauCeti.CartanRealization.InvariantForm.isOrthogonal_reflection`: invariance of `B.form` under
-  simple reflections `Module.reflection`.
-* `TauCeti.CartanRealization.InvariantForm.eq_ofCompl_iff`: `B = ofCompl A R hW` if and only if
-  `B.form` vanishes on `W × W`.
-* `TauCeti.CartanRealization.InvariantForm.not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank`:
-  degeneracy of `ofCompl` for every complement `W` whenever `2 |I| < finrank K H`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.form_eq_of_mem_corootSpan_left`: any two
+  standard invariant forms agree whenever an argument lies in
+  {name}`TauCeti.CartanRealization.corootSpan` of $`R`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.disjoint_ker_form_corootSpan`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.ker_form_le_cartanCenter`: the radical lies in
+  the Cartan center and meets the coroot span trivially.
+* {forward}`TauCeti.CartanRealization.InvariantForm.nondegenerate_of_isMinimal`: *Kac's Lemma 2.1*,
+  every standard invariant form on a minimal realization is nondegenerate.
+* {forward}`TauCeti.CartanRealization.InvariantForm.isOrthogonal_reflection`: invariance of
+  {forward}`TauCeti.CartanRealization.InvariantForm.form` of $`B` under simple reflections
+  {name}`Module.reflection`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.eq_ofCompl_iff`: $`B` equals
+  {forward}`TauCeti.CartanRealization.InvariantForm.ofCompl` applied to $`A`, $`R` and $`hW` if and
+  only if {forward}`TauCeti.CartanRealization.InvariantForm.form` of $`B` vanishes on $`W \times W`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank`:
+  degeneracy of {forward (full := TauCeti.CartanRealization.InvariantForm.ofCompl)}`ofCompl` for
+  every complement $`W` whenever $`2 |I| < \operatorname{finrank}(K, H)`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   §2.1 (Lemma 2.1 and eqs. (2.1.1)–(2.1.4)) and §3.9.
 -/
 
@@ -82,9 +99,11 @@ open scoped Matrix
 
 namespace TauCeti.CartanRealization
 
-/-- A **standard invariant bilinear form** on a Cartan realization `R` of a symmetrizable datum `A`
-over a characteristic-zero field `K`: a symmetric bilinear form on `H` satisfying
-`form (R.coroot i) h = R.root i h / A.symmetrizer i` for all `i : I` and `h : H`. -/
+/-- A *standard invariant bilinear form* on a Cartan realization {lean}`R` of a symmetrizable datum
+{lean}`A` over a characteristic-zero field {lean}`K`: a symmetric bilinear form on {lean}`H`
+satisfying
+{lean}`∀ (form : LinearMap.BilinForm K H) (i : I) (h : H), form (R.coroot i) h = R.root i h / A.symmetrizer i`
+for all $`i : I` and $`h : H`. -/
 structure InvariantForm {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
     (A : SymmetrizableDatum I)
     (R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H) where
@@ -93,7 +112,7 @@ structure InvariantForm {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] 
   /-- The bilinear form is symmetric. -/
   isSymm : form.IsSymm
   /-- Pairing a simple coroot on the left evaluates the simple root divided by the symmetrizer:
-  `(hᵢ, h) = αᵢ(h) / d i`. -/
+  $`(h_i, h) = \alpha_i(h) / d i`. -/
   form_coroot : ∀ i h, form (R.coroot i) h = R.root i h / A.symmetrizer i
 
 namespace InvariantForm
@@ -120,27 +139,29 @@ theorem form_coroot_right (h : H) (i : I) :
     B.form h (R.coroot i) = R.root i h / A.symmetrizer i := by
   rw [B.isSymm.eq, B.form_coroot]
 
-/-- Division-free form of the defining identity on the left: `d i * (hᵢ, h) = αᵢ(h)`. -/
+/-- Division-free form of the defining identity on the left: $`d(i) \cdot (h_i, h) = \alpha_i(h)`.
+-/
 theorem symmetrizer_mul_form_coroot (i : I) (h : H) :
     (A.symmetrizer i : K) * B.form (R.coroot i) h = R.root i h := by
   rw [B.form_coroot, mul_div_cancel₀ _ (A.symmetrizer_cast_ne_zero i)]
 
-/-- Division-free form of the defining identity on the right: `d i * (h, hᵢ) = αᵢ(h)`. -/
+/-- Division-free form of the defining identity on the right: $`d(i) \cdot (h, h_i) = \alpha_i(h)`.
+-/
 theorem symmetrizer_mul_form_coroot_right (h : H) (i : I) :
     (A.symmetrizer i : K) * B.form h (R.coroot i) = R.root i h := by
   rw [B.isSymm.eq, B.symmetrizer_mul_form_coroot]
 
-/-- On two simple coroots, `(hᵢ, hⱼ) = a j i / d i`. -/
+/-- On two simple coroots, $`(h_i, h_j) = a j i / d i`. -/
 theorem form_coroot_coroot' (i j : I) :
     B.form (R.coroot i) (R.coroot j) = (A.cartan j i : K) / A.symmetrizer i := by
   rw [B.form_coroot, R.root_coroot, Matrix.map_apply]
 
-/-- On two simple coroots, `(hᵢ, hⱼ) = a i j / d j`. -/
+/-- On two simple coroots, $`(h_i, h_j) = a i j / d j`. -/
 theorem form_coroot_coroot (i j : I) :
     B.form (R.coroot i) (R.coroot j) = (A.cartan i j : K) / A.symmetrizer j := by
   rw [B.form_coroot_right, R.root_coroot, Matrix.map_apply]
 
-/-- The squared norm of the `i`-th simple coroot is `2 / d i`. -/
+/-- The squared norm of the {lean}`i`-th simple coroot is $`2 / d(i)`. -/
 theorem form_coroot_self (i : I) : B.form (R.coroot i) (R.coroot i) = 2 / A.symmetrizer i := by simp
 
 /-- Every simple coroot is non-isotropic for a standard invariant form. -/
@@ -150,7 +171,8 @@ theorem form_coroot_self_ne_zero (i : I) : B.form (R.coroot i) (R.coroot i) ≠ 
 
 /-! ### Uniqueness on the coroot span and orthogonality with the Cartan center -/
 
-/-- Any two standard invariant forms agree whenever their left argument lies in `R.corootSpan`. -/
+/-- Any two standard invariant forms agree whenever their left argument lies in
+{lean}`R.corootSpan`. -/
 theorem form_eq_of_mem_corootSpan_left (B₁ B₂ : InvariantForm A R) {x : H}
     (hx : x ∈ R.corootSpan) (y : H) : B₁.form x y = B₂.form x y :=
   LinearMap.congr_fun
@@ -159,18 +181,20 @@ theorem form_eq_of_mem_corootSpan_left (B₁ B₂ : InvariantForm A R) {x : H}
       (R.corootSpan_def ▸ hx))
     y
 
-/-- Any two standard invariant forms agree whenever their right argument lies in `R.corootSpan`. -/
+/-- Any two standard invariant forms agree whenever their right argument lies in
+{lean}`R.corootSpan`. -/
 theorem form_eq_of_mem_corootSpan_right (B₁ B₂ : InvariantForm A R) (x : H) {y : H}
     (hy : y ∈ R.corootSpan) : B₁.form x y = B₂.form x y := by
   rw [B₁.isSymm.eq, B₂.isSymm.eq, form_eq_of_mem_corootSpan_left B₁ B₂ hy x]
 
-/-- When the simple coroots span `H` (for instance on a minimal realization of a nonsingular
-matrix), there is at most one standard invariant form on `R`. -/
+/-- When the simple coroots span {lean}`H` (for instance on a minimal realization of a nonsingular
+matrix), there is at most one standard invariant form on {lean}`R`. -/
 theorem eq_of_corootSpan_eq_top (hR : R.corootSpan = ⊤) (B₁ B₂ : InvariantForm A R) :
     B₁ = B₂ :=
   ext fun x y ↦ form_eq_of_mem_corootSpan_left B₁ B₂ (x := x) (hR ▸ Submodule.mem_top) y
 
-/-- Vectors in `R.corootSpan` pair to zero on the left with vectors in `R.cartanCenter`. -/
+/-- Vectors in {lean}`R.corootSpan` pair to zero on the left with vectors in {lean}`R.cartanCenter`.
+-/
 theorem form_eq_zero_of_mem_corootSpan_of_mem_cartanCenter {x z : H}
     (hx : x ∈ R.corootSpan) (hz : z ∈ R.cartanCenter) : B.form x z = 0 := by
   simpa only [LinearMap.BilinForm.flip_apply, LinearMap.zero_apply] using
@@ -178,7 +202,8 @@ theorem form_eq_zero_of_mem_corootSpan_of_mem_cartanCenter {x z : H}
       (by rintro _ ⟨i, rfl⟩; simp [(R.mem_cartanCenter_iff z).mp hz i])
       (R.corootSpan_def ▸ hx)
 
-/-- Vectors in `R.cartanCenter` pair to zero on the left with vectors in `R.corootSpan`. -/
+/-- Vectors in {lean}`R.cartanCenter` pair to zero on the left with vectors in {lean}`R.corootSpan`.
+-/
 theorem form_eq_zero_of_mem_cartanCenter_of_mem_corootSpan {z x : H}
     (hz : z ∈ R.cartanCenter) (hx : x ∈ R.corootSpan) : B.form z x = 0 := by
   rw [B.isSymm.eq, B.form_eq_zero_of_mem_corootSpan_of_mem_cartanCenter hx hz]
@@ -210,7 +235,7 @@ theorem ker_form_le_cartanCenter : LinearMap.ker B.form ≤ R.cartanCenter := by
   rw [← B.symmetrizer_mul_form_coroot_right x i, h0, mul_zero]
 
 /-- The radical of any standard invariant form meets the coroot span trivially, with no finiteness
-assumption on `I` or `H`. -/
+assumption on {lean}`I` or {lean}`H`. -/
 theorem disjoint_ker_form_corootSpan : Disjoint (LinearMap.ker B.form) R.corootSpan := by
   rw [Submodule.disjoint_def]
   intro x hx hspan
@@ -232,20 +257,20 @@ theorem disjoint_ker_form_corootSpan : Disjoint (LinearMap.ker B.form) R.corootS
     · exact Finsupp.notMem_support_iff.mp hi
   simp [hc0]
 
-/-- Because `B.form` is symmetric, nondegeneracy is equivalent to triviality of its left kernel,
-without assuming finite dimensionality. -/
+/-- Because {lean}`B.form` is symmetric, nondegeneracy is equivalent to triviality of its left
+kernel, without assuming finite dimensionality. -/
 theorem nondegenerate_form_iff_ker_eq_bot :
     B.form.Nondegenerate ↔ LinearMap.ker B.form = ⊥ :=
   B.isSymm.isRefl.nondegenerate_iff_separatingLeft.trans LinearMap.separatingLeft_iff_ker_eq_bot
 
-/-- Whenever the Cartan center is contained in the coroot span, every standard invariant form on `R`
-is nondegenerate. -/
+/-- Whenever the Cartan center is contained in the coroot span, every standard invariant form on
+{lean}`R` is nondegenerate. -/
 theorem nondegenerate_of_cartanCenter_le_corootSpan (h : R.cartanCenter ≤ R.corootSpan) :
     B.form.Nondegenerate := by
   rw [B.nondegenerate_form_iff_ker_eq_bot, ← le_bot_iff]
   exact fun x hx ↦ B.disjoint_ker_form_corootSpan.le_bot ⟨hx, h (B.ker_form_le_cartanCenter hx)⟩
 
-/-- **Kac's Lemma 2.1**: on a minimal realization, every standard invariant form is automatically
+/-- *Kac's Lemma 2.1*: on a minimal realization, every standard invariant form is automatically
 nondegenerate. -/
 theorem nondegenerate_of_isMinimal [Fintype I] (hR : R.IsMinimal) : B.form.Nondegenerate :=
   B.nondegenerate_of_cartanCenter_le_corootSpan (R.isMinimal_iff_cartanCenter_le_corootSpan.mp hR)
@@ -260,10 +285,10 @@ theorem form_corootMap_right [Fintype I] (h : H) (c : I → K) :
     B.form h (R.corootMap c) = ∑ i, (c i / A.symmetrizer i) * R.root i h := by
   rw [B.isSymm.eq, B.form_corootMap_left]
 
-/-! ### Invariance under simple reflections on `H` -/
+/-! ### Invariance under simple reflections on $`H` -/
 
 /-- Every standard invariant form is preserved by the simple reflection
-`x ↦ x - αᵢ(x) • hᵢ` (`Module.reflection`). -/
+$`x \mapsto x - \alpha_i(x) \cdot h_i` ({name}`Module.reflection`). -/
 theorem isOrthogonal_reflection (i : I) (h : R.root i (R.coroot i) = 2 := by simp) :
     B.form.IsOrthogonal (Module.reflection h) := by
   intro x y
@@ -271,7 +296,7 @@ theorem isOrthogonal_reflection (i : I) (h : R.root i (R.coroot i) = 2 := by sim
     smul_eq_mul, B.form_coroot, B.form_coroot_right, h, div_eq_mul_inv]
   ring
 
-/-- The simple reflection on `H` bundled as an isometric equivalence of `B.form`. -/
+/-- The simple reflection on {lean}`H` bundled as an isometric equivalence of {lean}`B.form`. -/
 noncomputable def reflectionIsometryEquiv (i : I) : B.form.IsometryEquiv B.form :=
   { Module.reflection (f := R.root i) (x := R.coroot i) (by simp) with
     map_app' := B.isOrthogonal_reflection i }
@@ -302,8 +327,8 @@ theorem map_form {H' : Type*} [AddCommGroup H'] [Module K H'] (e : H ≃ₗ[K] H
 theorem map_form_apply {H' : Type*} [AddCommGroup H'] [Module K H'] (e : H ≃ₗ[K] H') (x y : H') :
     (B.map e).form x y = B.form (e.symm x) (e.symm y) := (rfl)
 
-/-- A linear equivalence `e : H ≃ₗ[K] H'` is an isometric equivalence from `B.form` to
-`(B.map e).form`. -/
+/-- A linear equivalence {lean}`e : H ≃ₗ[K] H'` is an isometric equivalence from {lean}`B.form` to
+{lean}`(B.map e).form`. -/
 noncomputable def isometryEquivMap {H' : Type*} [AddCommGroup H'] [Module K H'] (e : H ≃ₗ[K] H') :
     B.form.IsometryEquiv (B.map e).form :=
   { e with map_app' := fun x y ↦ by simp }
@@ -340,7 +365,8 @@ section OfCompl
 
 variable {I K H : Type*} [Field K] [AddCommGroup H] [Module K H]
 
-/-- Coordinate projection `H →ₗ[K] (I →₀ K)` onto `R.corootSpan` along a complement `W`. -/
+/-- Coordinate projection {lean}`H →ₗ[K] (I →₀ K)` onto {lean}`R.corootSpan` along a complement
+{lean}`W`. -/
 private noncomputable def corootProj {A : Matrix I I K} (R : CartanRealization A H)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) : H →ₗ[K] (I →₀ K) :=
   R.coroot_linearIndependent.repr ∘ₗ
@@ -364,8 +390,9 @@ private theorem corootProj_of_mem_right {A : Matrix I I K} (R : CartanRealizatio
     corootProj R hW w = 0 := by
   simp [corootProj, Submodule.projectionOnto_apply_of_mem_right hW hw]
 
-/-- One-sided bilinear helper `Φ(x, y) = ∑ᵢ (corootProj x i / d i) * αᵢ(y)` used to build
-`ofCompl`. -/
+/-- One-sided bilinear helper
+$`\Phi(x, y) = \sum_i (\operatorname{corootProj}(x)(i) / d(i)) \cdot \alpha_i(y)` used to build
+{forward}`ofCompl`. -/
 private noncomputable def corootHalfForm (A : SymmetrizableDatum I)
     (R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) : LinearMap.BilinForm K H :=
@@ -408,9 +435,10 @@ private theorem corootHalfForm_projection_symm [CharZero K] (A : SymmetrizableDa
     _ = cx i * cy j * ((A.cartan i j : K) / A.symmetrizer j) := by rw [← hdiv]
     _ = cx i * (cy j / A.symmetrizer j * A.cartan i j) := by ring
 
-/-- Kac's standard invariant form associated to a choice of complement `W` to `R.corootSpan`:
-on `x = h₁ + w₁` and `y = h₂ + w₂` (`h₁, h₂ ∈ R.corootSpan`, `w₁, w₂ ∈ W`), it satisfies
-`(hᵢ, h) = αᵢ(h) / d i` and vanishes on `W × W`. -/
+/-- Kac's standard invariant form associated to a choice of complement {lean}`W` to
+{lean}`R.corootSpan`: on $`x = h_1 + w_1` and $`y = h_2 + w_2` ($`h_1, h_2 \in`
+{lean}`R.corootSpan`, $`w_1, w_2 \in W`), it satisfies $`(h_i, h) = \alpha_i(h) / d i` and vanishes
+on $`W \times W`. -/
 noncomputable def ofCompl [CharZero K] (A : SymmetrizableDatum I)
     (R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) : InvariantForm A R where
@@ -433,19 +461,20 @@ section
 variable [CharZero K] {A : SymmetrizableDatum I}
   {R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H}
 
-/-- `ofCompl A R hW` vanishes when both arguments lie in the chosen complement `W`. -/
+/-- {lean}`ofCompl A R hW` vanishes when both arguments lie in the chosen complement {lean}`W`. -/
 theorem ofCompl_form_eq_zero {W : Submodule K H} (hW : IsCompl R.corootSpan W) {w₁ w₂ : H}
     (hw₁ : w₁ ∈ W) (hw₂ : w₂ ∈ W) :
     (ofCompl A R hW).form w₁ w₂ = 0 := by
   simp [ofCompl, corootHalfForm_of_mem_right A R hW hw₁, corootHalfForm_of_mem_right A R hW hw₂]
 
-/-- The restriction of `(ofCompl A R hW).form` to the chosen complement `W` is zero. -/
+/-- The restriction of {lean}`(ofCompl A R hW).form` to the chosen complement {lean}`W` is zero. -/
 @[simp]
 theorem ofCompl_form_restrict_eq_zero {W : Submodule K H} (hW : IsCompl R.corootSpan W) :
     (ofCompl A R hW).form.restrict W = 0 :=
   LinearMap.ext₂ fun w₁ w₂ ↦ ofCompl_form_eq_zero hW w₁.property w₂.property
 
-/-- `ofCompl A R hW` is the **unique** standard invariant form on `R` vanishing on `W × W`. -/
+/-- {lean}`ofCompl A R hW` is the *unique* standard invariant form on {lean}`R` vanishing on
+$`W \times W`. -/
 theorem eq_ofCompl_of_form_eq_zero (B : InvariantForm A R) {W : Submodule K H}
     (hW : IsCompl R.corootSpan W) (hB : ∀ w₁ ∈ W, ∀ w₂ ∈ W, B.form w₁ w₂ = 0) :
     B = ofCompl A R hW := by
@@ -462,8 +491,8 @@ theorem eq_ofCompl_of_form_eq_zero (B : InvariantForm A R) {W : Submodule K H}
     form_eq_of_mem_corootSpan_right B (ofCompl A R hW) _ hhy,
     hB _ hwx _ hwy, ofCompl_form_eq_zero hW hwx hwy]
 
-/-- A standard invariant form equals `ofCompl A R hW` if and only if its restriction to `W`
-vanishes. -/
+/-- A standard invariant form equals {lean}`ofCompl A R hW` if and only if its restriction to
+{lean}`W` vanishes. -/
 theorem eq_ofCompl_iff (B : InvariantForm A R) {W : Submodule K H}
     (hW : IsCompl R.corootSpan W) :
     B = ofCompl A R hW ↔ B.form.restrict W = 0 := by
@@ -472,8 +501,8 @@ theorem eq_ofCompl_iff (B : InvariantForm A R) {W : Submodule K H}
   simpa [LinearMap.BilinForm.restrict_apply] using
     LinearMap.congr_fun (LinearMap.congr_fun h ⟨w₁, hw₁⟩) ⟨w₂, hw₂⟩
 
-/-- Every central vector lying in the chosen complement `W` belongs to the radical of
-`ofCompl A R hW`. -/
+/-- Every central vector lying in the chosen complement {lean}`W` belongs to the radical of
+{lean}`ofCompl A R hW`. -/
 theorem cartanCenter_inf_le_ker_ofCompl {W : Submodule K H} (hW : IsCompl R.corootSpan W) :
     R.cartanCenter ⊓ W ≤ LinearMap.ker (ofCompl A R hW).form := by
   rintro x ⟨hxc, hxw⟩
@@ -481,17 +510,18 @@ theorem cartanCenter_inf_le_ker_ofCompl {W : Submodule K H} (hW : IsCompl R.coro
   simp [ofCompl, corootHalfForm_of_mem_right A R hW hxw, corootHalfForm_apply,
     (R.mem_cartanCenter_iff x).mp hxc]
 
-/-- If the chosen complement `W` meets `R.cartanCenter` nontrivially, Kac's complement form
-`ofCompl A R hW` is degenerate. -/
+/-- If the chosen complement {lean}`W` meets {lean}`R.cartanCenter` nontrivially, Kac's complement
+form {lean}`ofCompl A R hW` is degenerate. -/
 theorem not_nondegenerate_ofCompl_of_cartanCenter_inf_ne_bot {W : Submodule K H}
     (hW : IsCompl R.corootSpan W) (h : R.cartanCenter ⊓ W ≠ ⊥) :
     ¬ (ofCompl A R hW).form.Nondegenerate := by
   rw [(ofCompl A R hW).nondegenerate_form_iff_ker_eq_bot]
   exact fun hker ↦ h (le_bot_iff.mp (hker ▸ cartanCenter_inf_le_ker_ofCompl hW))
 
-/-- Whenever `2 * |I| < finrank K H` (for example `A₁` enlarged to `ℚ³`), every complement `W` to
-`R.corootSpan` meets `R.cartanCenter` nontrivially, so Kac's complement construction `ofCompl` is
-degenerate for **every** choice of `W`. -/
+/-- Whenever $`2 |I| < \operatorname{finrank}(K, H)` (for example $`A_1` enlarged to
+$`\mathbb{Q}^3`), every complement {lean}`W` to {lean}`R.corootSpan` meets {lean}`R.cartanCenter`
+nontrivially, so Kac's complement construction {name}`ofCompl` is degenerate for *every* choice of
+{lean}`W`. -/
 theorem not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank [Fintype I] [FiniteDimensional K H]
     {W : Submodule K H} (hW : IsCompl R.corootSpan W)
     (hdim : 2 * Fintype.card I < finrank K H) :
@@ -509,7 +539,7 @@ theorem not_nondegenerate_ofCompl_of_two_mul_card_lt_finrank [Fintype I] [Finite
 end
 
 /-- Every Cartan realization of a symmetrizable datum over a characteristic-zero field admits at
-least one standard invariant form (by choosing any complement to `R.corootSpan`). -/
+least one standard invariant form (by choosing any complement to {lean}`R.corootSpan`). -/
 theorem nonempty [CharZero K] (A : SymmetrizableDatum I)
     (R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H) :
     Nonempty (InvariantForm A R) :=

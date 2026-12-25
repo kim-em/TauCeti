@@ -7,46 +7,53 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalue enumerations of square matrices
 
-A family `α : n → R` indexed by the rows of a square matrix `A` over an integral domain `R`
-*enumerates the eigenvalues* of `A` when it lists the roots of the characteristic polynomial of
-`A` with algebraic multiplicity, so that the multiset of its values is `A.charpoly.roots`. This is
-the root enumeration `Polynomial.IsRootEnumeration` of `A.charpoly` in `R` itself.
+A family $`\alpha : n \to R` indexed by the rows of a square matrix $`A` over an integral domain
+$`R` _enumerates the eigenvalues_ of $`A` when it lists the roots of the characteristic polynomial
+of $`A` with algebraic multiplicity, so that the multiset of its values is the roots
+({name}`Polynomial.roots`) of the characteristic polynomial {name}`Matrix.charpoly` of $`A`. This is
+the root enumeration {name}`Polynomial.IsRootEnumeration` of the characteristic polynomial of
+$`A` in $`R` itself.
 
 Such an enumeration exists exactly when the characteristic polynomial splits, in particular over
 an algebraically closed field. Its product is the determinant and its sum is the trace; over a
 field its values are the spectrum. See L. N. Trefethen and D. Bau,
-*Numerical Linear Algebra*, SIAM, 1997, Lecture 24.
+_Numerical Linear Algebra_, SIAM, 1997, Lecture 24.
 
 ## Main definitions
 
-* `Matrix.IsEigenvalueEnumeration A α`: `α` lists the eigenvalues of `A` with algebraic
-  multiplicity.
+* {forward}`Matrix.IsEigenvalueEnumeration`: for a matrix $`A` and a family $`\alpha`,
+  $`\alpha` lists the eigenvalues of $`A` with algebraic multiplicity.
 
 ## Main results
 
-* `Matrix.isEigenvalueEnumeration_iff_map_univ`, `Matrix.isEigenvalueEnumeration_iff_ofFn`: the
-  multiset of values of `α` is the multiset of roots of the characteristic polynomial.
-* `Matrix.exists_isEigenvalueEnumeration_iff_splits`: an enumeration exists if and only if the
-  characteristic polynomial splits; `Matrix.exists_isEigenvalueEnumeration` over an
+* {forward}`Matrix.isEigenvalueEnumeration_iff_map_univ`,
+  {forward}`Matrix.isEigenvalueEnumeration_iff_ofFn`: the multiset of values of $`\alpha` is the
+  multiset of roots of the characteristic polynomial.
+* {forward}`Matrix.exists_isEigenvalueEnumeration_iff_splits`: an enumeration exists if and only if
+  the characteristic polynomial splits; {forward}`Matrix.exists_isEigenvalueEnumeration` over an
   algebraically closed field.
-* `Matrix.IsEigenvalueEnumeration.range_eq_spectrum`: over a field, the values of an enumeration
-  form the spectrum.
-* `Matrix.IsEigenvalueEnumeration.prod_eq_det`, `Matrix.IsEigenvalueEnumeration.sum_eq_trace`:
-  the product of an enumeration is the determinant and its sum is the trace.
-* `Matrix.isEigenvalueEnumeration_iff_charpoly_eq_prod`: an enumeration gives a complete linear
-  factorization of the characteristic polynomial.
-* `Matrix.IsEigenvalueEnumeration.eval_charpoly`: every entry is a characteristic root.
-* `Matrix.isEigenvalueEnumeration_diagonal`,
-  `Matrix.IsUpperTriangular.isEigenvalueEnumeration_diag`,
-  `Matrix.IsLowerTriangular.isEigenvalueEnumeration_diag`: diagonal entries enumerate the
+* {forward}`Matrix.IsEigenvalueEnumeration.range_eq_spectrum`: over a field, the values of an
+  enumeration form the spectrum.
+* {forward}`Matrix.IsEigenvalueEnumeration.prod_eq_det`,
+  {forward}`Matrix.IsEigenvalueEnumeration.sum_eq_trace`: the product of an enumeration is the
+  determinant and its sum is the trace.
+* {forward}`Matrix.isEigenvalueEnumeration_iff_charpoly_eq_prod`: an enumeration gives a complete
+  linear factorization of the characteristic polynomial.
+* {forward}`Matrix.IsEigenvalueEnumeration.eval_charpoly`: every entry is a characteristic root.
+* {forward}`Matrix.isEigenvalueEnumeration_diagonal`,
+  {forward}`Matrix.IsUpperTriangular.isEigenvalueEnumeration_diag`,
+  {forward}`Matrix.IsLowerTriangular.isEigenvalueEnumeration_diag`: diagonal entries enumerate the
   eigenvalues of diagonal and triangular matrices.
 
 Analytic properties of these enumerations are developed in
-`TauCeti.Analysis.Matrix.Eigenvalues.Enumeration`.
+{module -checked}`TauCeti.Analysis.Matrix.Eigenvalues.Enumeration`.
 -/
 
 public section
@@ -61,9 +68,9 @@ section CommRing
 
 variable [CommRing R] [IsDomain R]
 
-/-- `α` **enumerates the eigenvalues** of the square matrix `A`: it lists the roots of the
-characteristic polynomial of `A` in `R` with algebraic multiplicity, that is, `α` is a root
-enumeration of `A.charpoly` in `R`. -/
+/-- {lean}`α` *enumerates the eigenvalues* of the square matrix {lean}`A`: it lists the roots of the
+characteristic polynomial of {lean}`A` in {lean}`R` with algebraic multiplicity, that is, {lean}`α`
+is a root enumeration of {lean}`A.charpoly` in {lean}`R`. -/
 def IsEigenvalueEnumeration (A : Matrix n n R) (α : n → R) : Prop :=
   A.charpoly.IsRootEnumeration α
 
@@ -72,16 +79,16 @@ theorem isEigenvalueEnumeration_iff_isRootEnumeration {A : Matrix n n R} {α : n
     A.IsEigenvalueEnumeration α ↔ A.charpoly.IsRootEnumeration α :=
   Iff.rfl
 
-/-- `α` enumerates the eigenvalues of `A` if and only if the multiset of its values is the
-multiset of roots of the characteristic polynomial of `A`. -/
+/-- {lean}`α` enumerates the eigenvalues of {lean}`A` if and only if the multiset of its values is
+the multiset of roots of the characteristic polynomial of {lean}`A`. -/
 theorem isEigenvalueEnumeration_iff_map_univ (A : Matrix n n R) (α : n → R) :
     A.IsEigenvalueEnumeration α ↔ Multiset.map α Finset.univ.val = A.charpoly.roots := by
   rw [isEigenvalueEnumeration_iff_isRootEnumeration, isRootEnumeration_iff,
     Algebra.algebraMap_self, Polynomial.map_id, eq_comm]
 
-/-- For a matrix indexed by `Fin k`, `α` enumerates the eigenvalues of `A` if and only if the
-multiset of the list `α 0, …, α (k - 1)` is the multiset of roots of the characteristic
-polynomial of `A`. -/
+/-- For a matrix indexed by {lean}`Fin k`, {lean}`α` enumerates the eigenvalues of {lean}`A` if and
+only if the multiset of the list $`\alpha 0, \ldots, \alpha (k - 1)` is the multiset of roots of the
+characteristic polynomial of {lean}`A`. -/
 theorem isEigenvalueEnumeration_iff_ofFn {k : ℕ} (A : Matrix (Fin k) (Fin k) R)
     (α : Fin k → R) :
     A.IsEigenvalueEnumeration α ↔ (List.ofFn α : Multiset R) = A.charpoly.roots := by
@@ -93,7 +100,7 @@ theorem isEigenvalueEnumeration_of_isEmpty [IsEmpty n] (A : Matrix n n R) (α : 
     A.IsEigenvalueEnumeration α := by
   simp [isEigenvalueEnumeration_iff_map_univ, charpoly_isEmpty]
 
-/-- Relabelling the rows and columns of a matrix along `e` relabels its eigenvalue
+/-- Relabelling the rows and columns of a matrix along {lean}`e` relabels its eigenvalue
 enumerations. -/
 @[simp↓] -- Apply before simp expands reindex to submatrix.
 theorem isEigenvalueEnumeration_reindex_iff (e : n ≃ m) {A : Matrix n n R} {α : m → R} :
@@ -168,8 +175,8 @@ theorem isEigenvalueEnumeration_units_conj'_iff (U : (Matrix n n R)ˣ) {A : Matr
   rw [isEigenvalueEnumeration_iff_isRootEnumeration, charpoly_units_conj',
     isEigenvalueEnumeration_iff_isRootEnumeration]
 
-/-- If `α` enumerates the eigenvalues of `A`, then the characteristic polynomial of `A`
-splits. -/
+/-- If {lean}`α` enumerates the eigenvalues of {lean}`A`, then the characteristic polynomial of
+{lean}`A` splits. -/
 theorem IsEigenvalueEnumeration.splits {A : Matrix n n R} {α : n → R}
     (h : A.IsEigenvalueEnumeration α) : A.charpoly.Splits := by
   simpa only [Algebra.algebraMap_self, Polynomial.map_id] using
@@ -183,13 +190,14 @@ theorem exists_isEigenvalueEnumeration_iff_splits (A : Matrix n n R) :
     (by rw [Algebra.algebraMap_self, Polynomial.map_id, charpoly_natDegree_eq_dim])
   rwa [Algebra.algebraMap_self, Polynomial.map_id] at h
 
-/-- The product of an enumeration of the eigenvalues of `A` is the determinant of `A`. -/
+/-- The product of an enumeration of the eigenvalues of {lean}`A` is the determinant of {lean}`A`.
+-/
 theorem IsEigenvalueEnumeration.prod_eq_det {A : Matrix n n R} {α : n → R}
     (h : A.IsEigenvalueEnumeration α) : ∏ i, α i = A.det := by
   rw [det_eq_prod_roots_charpoly_of_splits h.splits,
     ← (isEigenvalueEnumeration_iff_map_univ A α).1 h, Finset.prod_eq_multiset_prod]
 
-/-- The sum of an enumeration of the eigenvalues of `A` is the trace of `A`. -/
+/-- The sum of an enumeration of the eigenvalues of {lean}`A` is the trace of {lean}`A`. -/
 theorem IsEigenvalueEnumeration.sum_eq_trace {A : Matrix n n R} {α : n → R}
     (h : A.IsEigenvalueEnumeration α) : ∑ i, α i = A.trace := by
   rw [trace_eq_sum_roots_charpoly_of_splits h.splits,
@@ -207,8 +215,8 @@ theorem exists_isEigenvalueEnumeration [IsAlgClosed K] (A : Matrix n n K) :
     ∃ α, A.IsEigenvalueEnumeration α :=
   exists_isRootEnumeration_charpoly (E := K) A
 
-/-- Over a field, the values of an enumeration of the eigenvalues of `A` form the spectrum
-of `A`. -/
+/-- Over a field, the values of an enumeration of the eigenvalues of {lean}`A` form the spectrum
+of {lean}`A`. -/
 theorem IsEigenvalueEnumeration.range_eq_spectrum {A : Matrix n n K} {α : n → K}
     (h : A.IsEigenvalueEnumeration α) : Set.range α = spectrum K A := by
   ext z

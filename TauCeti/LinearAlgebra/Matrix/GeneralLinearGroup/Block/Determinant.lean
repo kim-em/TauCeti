@@ -9,21 +9,25 @@ public import Mathlib.Algebra.Module.Hom
 public import Mathlib.LinearAlgebra.Prod
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 
+set_option doc.verso true
+
 /-!
 # Block determinant characters and restriction to scalar matrices
 
-An additive character of a multiplicative group `G` is written `Additive G →+ E`.
-For the Levi group `GL m K × GL n K`, `blockDetCharacters` sends a pair `(χ, ψ)` of additive
-characters of `Kˣ` to `(g, h) ↦ χ (det g) + ψ (det h)`. On diagonal matrices its coefficients
-are constant on each block. Restricting to the two scalar factors gives
-`(Fintype.card m • χ, Fintype.card n • ψ)`.
+An additive character of a multiplicative group $`G` is written
+$`\operatorname{Additive}(G) \to_{+} E`. For the Levi group
+$`\mathrm{GL}_m(K) \times \mathrm{GL}_n(K)`,
+{forward}`TauCeti.blockDetCharacters` sends a pair $`(\chi, \psi)` of additive characters of
+$`K^\times` to $`(g, h) \mapsto \chi(\det g) + \psi(\det h)`. On diagonal matrices its
+coefficients are constant on each block. Restricting to the two scalar factors gives
+$`(\operatorname{card}(m) \cdot \chi, \operatorname{card}(n) \cdot \psi)`.
 
 For characters valued in a module over a semiring in which both block sizes are invertible,
-`blockDetCenterEquiv` identifies the image of the block determinant construction with pairs
-of characters of `Kˣ`, by restriction to the two scalar factors. Its inverse divides each
-parameter by the corresponding block size. In particular this applies to positive block sizes
-over a characteristic-zero division ring. This explains how characters of the Levi centre
-parametrize the block determinant directions in the diagonal torus.
+{forward}`TauCeti.blockDetCenterEquiv` identifies the image of the block determinant
+construction with pairs of characters of $`K^\times`, by restriction to the two scalar factors.
+Its inverse divides each parameter by the corresponding block size. In particular this applies
+to positive block sizes over a characteristic-zero division ring. This explains how characters
+of the Levi centre parametrize the block determinant directions in the diagonal torus.
 
 These are algebraic statements about additive characters; no continuity or local analyticity
 is imposed here. The formulas also apply to locally analytic characters once the analytic
@@ -31,7 +35,7 @@ pullback maps have been constructed.
 
 ## References
 
-* Y. Ding, *p-adic Hodge parameters in the crystabelline representations of GL_n*,
+* Y. Ding, _p-adic Hodge parameters in the crystabelline representations of $`\mathrm{GL}_n`$_,
   Publ. Math. IHÉS 142 (2025), Corollary 2.15, (2.21), and proof of Theorem 3.21, pp. 49–50,
   [DOI: 10.1007/s10240-025-00156-2](https://doi.org/10.1007/s10240-025-00156-2).
 -/

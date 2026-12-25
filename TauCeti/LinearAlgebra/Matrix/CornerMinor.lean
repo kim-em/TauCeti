@@ -9,58 +9,64 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corner minor of a doubly singular matrix
 
-The *corner minor* of a square matrix `A` indexed by `Fin (n + 1)` is the determinant of the
-submatrix obtained by deleting its last row and its last column, that is, the determinant of
-`A.submatrix Fin.castSucc Fin.castSucc`. Unlike the determinant it is not a conjugation
-invariant in general. It becomes one on a matrix that is annihilated on the right by a column
-vector `u` and on the left by a row vector `w`, as soon as the conjugating matrix fixes `u` and
-`w` as well and the last coordinates of `u` and `w` are units: this is
-`Matrix.det_submatrix_castSucc_conj`.
+The _corner minor_ of a square matrix $`A` indexed by {forward_lean}`Fin (n + 1)` is the determinant
+of the submatrix obtained by deleting its last row and its last column, that is, the determinant of
+{forward_lean}`(A : Matrix (Fin (n + 1)) (Fin (n + 1)) R).submatrix Fin.castSucc Fin.castSucc`.
+Unlike the determinant it is not a conjugation invariant in general. It becomes one on a matrix that
+is annihilated on the right by a column vector $`u` and on the left by a row vector $`w`, as soon as
+the conjugating matrix fixes $`u` and $`w` as well and the last coordinates of $`u` and $`w` are
+units: this is {forward}`Matrix.det_submatrix_castSucc_conj`.
 
-The mechanism is that `u` and `w` give `A` a factorisation through the corner minor's own index
-type `Fin n`: the identity with its last row replaced by `w` carries `A` into the image of the
-inclusion `Fin n ↪ Fin (n + 1)`, and the identity with its last column replaced by `u` does the
-same on the other side. A conjugation `A ↦ N * A * N⁻¹` by a matrix fixing `u` and `w` therefore
-multiplies the corner minor by `N.det` on one side and by `N.det⁻¹` on the other.
+The mechanism is that $`u` and $`w` give $`A` a factorisation through the corner minor's own index
+type {forward_lean}`Fin n`: the identity with its last row replaced by $`w` carries $`A` into the
+image of the inclusion {forward_lean}`Fin n ↪ Fin (n + 1)`, and the identity with its last column
+replaced by $`u` does the same on the other side. A conjugation $`A \mapsto N \cdot A \cdot N^{-1}`
+by a matrix fixing $`u` and $`w` therefore multiplies the corner minor by $`\det N` on one side and
+by $`(\det N)^{-1}` on the other.
 
-The rectangular deletion and inclusion matrices and the row and column framing matrices are
-recorded first under `[Zero R] [One R]`, followed by their interaction with matrix
-multiplication under `[NonAssocSemiring R]`. The sparse Laplace expansions along the last row
-and column, the description of the corner minor as an ordinary determinant after replacing the
-last column by the last standard basis vector, and the conjugation invariance formula are
-proved under `[CommRing R]`.
+The rectangular deletion and inclusion matrices and the row and column framing matrices are recorded
+first under {name}`Zero` and {name}`One` instances on $`R`, followed by their interaction with
+matrix multiplication under {forward_lean}`[NonAssocSemiring R]`. The sparse Laplace expansions
+along the last row and column, the description of the corner minor as an ordinary determinant after
+replacing the last column by the last standard basis vector, and the conjugation invariance formula
+are proved under {forward_lean}`[CommRing R]`.
 
-The intended source of such a matrix is `burau b - 1` for a braid `b`, where `u` is the all-ones
-vector and `w` is the geometric vector `(1, t, …, t ^ n)`.
+The intended source of such a matrix is $`\operatorname{burau}(b) - 1` for a braid $`b`, where $`u`
+is the all-ones vector and $`w` is the geometric vector $`(1, t, \ldots, t^n)`.
 
 ## Main results
 
-* `Matrix.det_eq_mul_det_submatrix_castSucc_of_row` and
-  `Matrix.det_eq_mul_det_submatrix_castSucc_of_col`: the determinant of a matrix whose last row,
-  or whose last column, vanishes off the diagonal is the corner entry times the corner minor.
-* `Matrix.det_eq_det_submatrix_castSucc_of_apply_last`: the determinant of a matrix whose last
-  row is that of the identity is its corner minor.
-* `Matrix.det_updateCol_last_single`: replacing the last column by the last standard basis vector
-  turns the determinant into the corner minor.
-* `Matrix.det_eq_sub_sum_mul_det_submatrix_castSucc_of_col` and
-  `Matrix.det_eq_sub_sum_mul_det_submatrix_castSucc_of_row`: bordered determinant formulas along
-  the last column or last row when its off-corner entries are a linear combination of the corner
-  block's columns or rows.
-* `Matrix.det_succ_eq_mul_det_sub_dotProduct_adjugate_mulVec`: the general bordered determinant
-  formula `d * det A - c ⬝ᵥ adj A *ᵥ b`, with no invertibility assumption.
-* `Matrix.det_submatrix_snoc_snoc`: the same formula for a submatrix selected by tuples extended
-  with `Fin.snoc`, expanded as a double sum over the adjugate.
-* `Matrix.submatrix_mul_of_mulVec_single`: deleting the last row and column commutes with a
+* {forward}`Matrix.det_eq_mul_det_submatrix_castSucc_of_row` and
+  {forward}`Matrix.det_eq_mul_det_submatrix_castSucc_of_col`: the determinant of a matrix whose last
+  row, or whose last column, vanishes off the diagonal is the corner entry times the corner minor.
+* {forward}`Matrix.det_eq_det_submatrix_castSucc_of_apply_last`: the determinant of a matrix whose
+  last row is that of the identity is its corner minor.
+* {forward}`Matrix.det_updateCol_last_single`: replacing the last column by the last standard basis
+  vector turns the determinant into the corner minor.
+* {forward}`Matrix.det_eq_sub_sum_mul_det_submatrix_castSucc_of_col` and
+  {forward}`Matrix.det_eq_sub_sum_mul_det_submatrix_castSucc_of_row`: bordered determinant formulas
+  along the last column or last row when its off-corner entries are a linear combination of the
+  corner block's columns or rows.
+* {forward}`Matrix.det_succ_eq_mul_det_sub_dotProduct_adjugate_mulVec`: the general bordered
+  determinant formula $`d \cdot \det(A) - c \cdot (\operatorname{adj}(A)\, b)`, with no
+  invertibility assumption.
+* {forward}`Matrix.det_submatrix_snoc_snoc`: the same formula for a submatrix selected by tuples
+  extended with {name}`Fin.snoc`, expanded as a double sum over the adjugate.
+* {forward}`Matrix.submatrix_mul_of_mulVec_single`: deleting the last row and column commutes with a
   product when the left factor fixes the last standard basis vector.
-* `Matrix.det_updateCol_last_smul_col_sub_single_of_det_sub_one_eq_zero`: a determinant formula
-  for replacing the last column of `M - 1` by a linear combination of the last columns of `M`
-  and `1`.
-* `Matrix.det_submatrix_castSucc_conj`: the corner minor of `N * A * N⁻¹` equals that of `A`,
-  when `A` is annihilated by `u` on the right and by `w` on the left and `N` fixes both.
+* {forward}`Matrix.det_updateCol_last_smul_col_sub_single_of_det_sub_one_eq_zero`: a determinant
+  formula for replacing the last column of $`M - 1` by a linear combination of the last columns of
+  $`M` and $`1`.
+* {forward}`Matrix.det_submatrix_castSucc_conj`: the corner minor of $`N \cdot A \cdot N^{-1}`
+  equals that of $`A`, when $`A` is annihilated by $`u` on the right and by $`w` on the left and
+  $`N` fixes both.
 -/
 
 public section
@@ -75,12 +81,12 @@ variable [Zero R] [One R]
 
 /-! ### The two rectangular matrices that delete and restore the last coordinate -/
 
-/-- The `n × (n + 1)` matrix that deletes the last coordinate. -/
+/-- The $`n \times (n + 1)` matrix that deletes the last coordinate. -/
 private def projCastSucc (n : ℕ) (R : Type*) [Zero R] [One R] :
     Matrix (Fin n) (Fin (n + 1)) R :=
   (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R).submatrix Fin.castSucc id
 
-/-- The `(n + 1) × n` matrix that includes the first `n` coordinates. -/
+/-- The $`(n + 1) \times n` matrix that includes the first {lean}`n` coordinates. -/
 private def inclCastSucc (n : ℕ) (R : Type*) [Zero R] [One R] :
     Matrix (Fin (n + 1)) (Fin n) R :=
   (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R).submatrix id Fin.castSucc
@@ -97,11 +103,11 @@ private theorem inclCastSucc_apply (a : Fin (n + 1)) (b : Fin n) :
 
 /-! ### The two square matrices built from the annihilating vectors -/
 
-/-- The identity with its last row replaced by `w`. -/
+/-- The identity with its last row replaced by {lean}`w`. -/
 private def rowFrame (w : Fin (n + 1) → R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R :=
   (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R).updateRow (Fin.last n) w
 
-/-- The identity with its last column replaced by `u`. -/
+/-- The identity with its last column replaced by {lean}`u`. -/
 private def colFrame (u : Fin (n + 1) → R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R :=
   (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R).updateCol (Fin.last n) u
 
@@ -259,10 +265,11 @@ theorem det_updateCol_last_single (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
   rw [submatrix_apply, submatrix_apply,
     updateCol_ne (Fin.castSucc_lt_last b).ne]
 
-/-- **Bordered determinant along the last column.** If the off-corner entries of the last column of
-`M` are a linear combination `∑ j, M i.castSucc j.castSucc * w j` of the preceding columns, then
-`M.det` is `(M (Fin.last n) (Fin.last n) - ∑ j, M (Fin.last n) j.castSucc * w j)` times the corner
-minor, without assuming the corner minor is invertible. -/
+/-- *Bordered determinant along the last column.* If the off-corner entries of the last column of
+{lean}`M` are a linear combination {lean}`fun i : Fin n => ∑ j, M i.castSucc j.castSucc * w j` of
+the preceding columns, then {lean}`M.det` is
+{lean}`(M (Fin.last n) (Fin.last n) - ∑ j, M (Fin.last n) j.castSucc * w j)` times the corner minor,
+without assuming the corner minor is invertible. -/
 theorem det_eq_sub_sum_mul_det_submatrix_castSucc_of_col
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) {w : Fin n → R}
     (hw : ∀ i : Fin n, M i.castSucc (Fin.last n) = ∑ j : Fin n, M i.castSucc j.castSucc * w j) :
@@ -285,10 +292,11 @@ theorem det_eq_sub_sum_mul_det_submatrix_castSucc_of_col
   rw [det_updateCol_add, det_updateCol_sum, hc_last, zero_smul, zero_add, det_updateCol_smul,
     det_updateCol_last_single]
 
-/-- **Bordered determinant along the last row.** If the off-corner entries of the last row of `M`
-are a linear combination `∑ i, w i * M i.castSucc j.castSucc` of the preceding rows, then `M.det`
-is `(M (Fin.last n) (Fin.last n) - ∑ i, w i * M i.castSucc (Fin.last n))` times the corner
-minor. -/
+/-- *Bordered determinant along the last row.* If the off-corner entries of the last row of
+{lean}`M` are a linear combination {lean}`fun j : Fin n => ∑ i, w i * M i.castSucc j.castSucc` of
+the preceding rows, then {lean}`M.det` is
+{lean}`(M (Fin.last n) (Fin.last n) - ∑ i, w i * M i.castSucc (Fin.last n))` times the corner minor.
+-/
 theorem det_eq_sub_sum_mul_det_submatrix_castSucc_of_row
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) {w : Fin n → R}
     (hw : ∀ j : Fin n, M (Fin.last n) j.castSucc = ∑ i : Fin n, w i * M i.castSucc j.castSucc) :
@@ -299,10 +307,10 @@ theorem det_eq_sub_sum_mul_det_submatrix_castSucc_of_row
     det_transpose]
   simp only [transpose_apply, mul_comm]
 
-/-- **The bordered determinant formula.** A matrix indexed by `Fin (n + 1)` has determinant
-`d * det A - c ⬝ᵥ adj A *ᵥ b`, where `A` is its leading `n × n` block, `b` and `c` are the rest of
-its last column and last row, and `d` is its corner entry. Neither `A` nor `d` needs to be
-invertible. -/
+/-- *The bordered determinant formula.* A matrix indexed by {lean}`Fin (n + 1)` has determinant
+$`d \cdot \det(A) - c \cdot (\operatorname{adj}(A)\, b)`, where $`A` is its leading $`n \times n`
+block, $`b` and $`c` are the rest of its last column and last row, and $`d` is its corner entry.
+Neither $`A` nor $`d` needs to be invertible. -/
 theorem det_succ_eq_mul_det_sub_dotProduct_adjugate_mulVec
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
     M.det = M (Fin.last n) (Fin.last n) * (M.submatrix Fin.castSucc Fin.castSucc).det -
@@ -338,9 +346,9 @@ theorem det_succ_eq_mul_det_sub_dotProduct_adjugate_mulVec
     ((M.submatrix Fin.castSucc Fin.castSucc).submatrix i.succAbove j.succAbove).det) * hsign
 
 /-- The bordered determinant formula for a square submatrix whose rows and columns are selected by
-tuples extended with `Fin.snoc`: the corner entry `M y z` times the determinant `det A` of the
-leading submatrix `A`, minus the double sum of the adjugate of `A` against the new row and
-column. -/
+tuples extended with {name}`Fin.snoc`: the corner entry {lean}`M y z` times the determinant
+$`\det A` of the leading submatrix $`A`, minus the double sum of the adjugate of $`A` against the
+new row and column. -/
 theorem det_submatrix_snoc_snoc {α β : Type*} (M : Matrix α β R) {k : ℕ} (r : Fin k → α)
     (c : Fin k → β) (y : α) (z : β) :
     (M.submatrix (Fin.snoc r y : Fin (k + 1) → α) (Fin.snoc c z : Fin (k + 1) → β)).det =
@@ -357,8 +365,9 @@ theorem det_submatrix_snoc_snoc {α β : Type*} (M : Matrix α β R) {k : ℕ} (
   refine Finset.sum_congr rfl fun b _ ↦ Finset.sum_congr rfl fun a _ ↦ ?_
   ring
 
-/-- The determinant of a matrix `M - 1` whose last column has been replaced by
-`c • M.col (last) - e (last)`, in terms of the corner minor of `M - 1`. -/
+/-- The determinant of a matrix $`M - 1` whose last column has been replaced by
+$`c \cdot \operatorname{col}(M, \operatorname{last}) - e(\operatorname{last})`, in terms of the
+corner minor of $`M - 1`. -/
 theorem det_updateCol_last_smul_col_sub_single_of_det_sub_one_eq_zero
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (hdet : (M - 1).det = 0) (c : R) :
     ((M - 1).updateCol (Fin.last n)
@@ -456,11 +465,11 @@ private theorem det_mul_mul_inclCastSucc (M : Matrix (Fin (n + 1)) (Fin (n + 1))
   rw [← hexp, det_mul, det_mul]
   linear_combination M.det * hone
 
-/-- **The corner minor is a conjugation invariant on doubly singular matrices.** If a square
-matrix `A` is annihilated on the right by a column vector `u` and on the left by a row vector `w`,
-both of which have a unit in their last coordinate, then conjugating `A` by any invertible matrix
-that fixes `u` and `w` leaves the determinant of `A.submatrix Fin.castSucc Fin.castSucc`
-unchanged. -/
+/-- *The corner minor is a conjugation invariant on doubly singular matrices.* If a square matrix
+{lean}`A` is annihilated on the right by a column vector {lean}`u` and on the left by a row vector
+{lean}`w`, both of which have a unit in their last coordinate, then conjugating {lean}`A` by any
+invertible matrix that fixes {lean}`u` and {lean}`w` leaves the determinant of
+{lean}`A.submatrix Fin.castSucc Fin.castSucc` unchanged. -/
 theorem det_submatrix_castSucc_conj (A N : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     {u w : Fin (n + 1) → R} (hAu : A *ᵥ u = 0) (hwA : w ᵥ* A = 0) (hNu : N *ᵥ u = u)
     (hwN : w ᵥ* N = w) (hN : IsUnit N.det) (hu : IsUnit (u (Fin.last n)))

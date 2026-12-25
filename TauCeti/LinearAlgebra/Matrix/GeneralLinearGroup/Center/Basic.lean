@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The centre of `GL n R` acting on column vectors
+# The centre of $`\operatorname{GL}(n, R)` acting on column vectors
 
-The centre of `GL n R` consists of the scalar matrices with unit entry, which is Mathlib's
-`Matrix.GeneralLinearGroup.center_eq_range_scalar`. Read on column vectors, an invertible matrix is
-central exactly when it multiplies every vector by one unit scalar. This is the form in which the
-kernel of an action of `GL n R` through its action on `n → R` is identified with the centre.
+The centre of $`\operatorname{GL}(n, R)` consists of the scalar matrices with unit entry, which is
+Mathlib's {name}`Matrix.GeneralLinearGroup.center_eq_range_scalar`. Read on column vectors, an
+invertible matrix is central exactly when it multiplies every vector by one unit scalar. This is the
+form in which the kernel of an action of $`\operatorname{GL}(n, R)` through its action on $`n \to R`
+is identified with the centre.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.mem_center_iff_exists_forall_mulVec_eq_smul`: an invertible matrix
-  is central exactly when it acts on `n → R` as a unit scalar.
+* {forward}`Matrix.GeneralLinearGroup.mem_center_iff_exists_forall_mulVec_eq_smul`: an invertible
+  matrix is central exactly when it acts on $`n \to R` as a unit scalar.
 -/
 
 public section
@@ -27,7 +31,7 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- **An invertible matrix is central exactly when it acts on column vectors as a unit scalar.** -/
+/-- *An invertible matrix is central exactly when it acts on column vectors as a unit scalar.* -/
 theorem mem_center_iff_exists_forall_mulVec_eq_smul {g : GL n R} :
     g ∈ Subgroup.center (GL n R) ↔ ∃ u : Rˣ, ∀ v : n → R, (g : Matrix n n R) *ᵥ v = u • v := by
   rw [center_eq_range_scalar]

@@ -8,32 +8,35 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 public import TauCeti.Analysis.Normed.Field.UnitsBall
 import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of integral matrices over an ultrametric normed field
 
-Let `K` be an ultrametric normed field and `A` a square matrix whose entries lie in the closed
-unit ball of `K`. The characteristic polynomial of `A` is monic with coefficients in the closed
-unit ball, so its roots, the eigenvalues of `A` in `K`, lie in the closed unit ball as well. For a
-scalar `c`, the eigenvalues of `1 + c • A` are `1 + c μ` for the eigenvalues `μ` of `A`, so they lie
-within distance `‖c‖` of one.
+Let $`K` be an ultrametric normed field and $`A` a square matrix whose entries lie in the closed
+unit ball of $`K`. The characteristic polynomial of $`A` is monic with coefficients in the closed
+unit ball, so its roots, the eigenvalues of $`A` in $`K`, lie in the closed unit ball as well. For a
+scalar $`c`, the eigenvalues of $`1 + c \cdot A` are $`1 + c \mu` for the eigenvalues $`\mu` of
+$`A`, so they lie within distance $`\|c\|` of one.
 
-This is the eigenvalue bound for congruence matrices: over `ℚ_[p]` or an algebraic closure of it,
-every eigenvalue `ν` of a matrix in `1 + p ^ a M_n(ℤ_p)` satisfies `|ν - 1| ≤ p ^ (-a)`. When
-`‖c‖ ^ (p - 1) < ‖p‖ < 1`, as for `c = p ^ a` with `p ≥ 3, a ≥ 1` or `p = 2, a ≥ 2` over `ℚ_[p]`,
-all eigenvalues of `1 + c • A` lie in the torsion-free group `TauCeti.unitsBallSubgroup` of units
-near one, and so they generate a torsion-free group. This is the step of Borel's congruence
-argument that makes congruence subgroups at one prime neat (see Milne, *Introduction to Shimura
-varieties*, §3, Proposition 3.5).
+This is the eigenvalue bound for congruence matrices: over $`\mathbb{Q}_p` or an algebraic closure
+of it, every eigenvalue $`\nu` of a matrix in $`1 + p^a M_n(\mathbb{Z}_p)` satisfies
+$`|\nu - 1| \le p^{-a}`. When $`\|c\|^{p - 1} < \|p\| < 1`, as for $`c = p^a` with
+$`p \ge 3, a \ge 1` or $`p = 2, a \ge 2` over $`\mathbb{Q}_p`, all eigenvalues of $`1 + c \cdot A`
+lie in the torsion-free group {name}`TauCeti.unitsBallSubgroup` of units near one, and so they
+generate a torsion-free group. This is the step of Borel's congruence argument that makes congruence
+subgroups at one prime neat (see Milne, *Introduction to Shimura varieties*, §3, Proposition 3.5).
 
 ## Main results
 
-* `Matrix.norm_le_one_of_mem_spectrum`: eigenvalues of a matrix with entries in the closed unit
-  ball lie in the closed unit ball.
-* `Matrix.norm_sub_one_le_of_mem_spectrum_one_add_smul`: every eigenvalue `ν` of `1 + c • A`
-  satisfies `‖ν - 1‖ ≤ ‖c‖`.
-* `Matrix.isMulTorsionFree_closure_spectrum_one_add_smul`: if `‖c‖ ^ (p - 1) < ‖p‖ < 1` for a
-  prime `p`, the eigenvalues of `1 + c • A` generate a torsion-free subgroup of `Kˣ`.
+* {forward}`Matrix.norm_le_one_of_mem_spectrum`: eigenvalues of a matrix with entries in the closed
+  unit ball lie in the closed unit ball.
+* {forward}`Matrix.norm_sub_one_le_of_mem_spectrum_one_add_smul`: every eigenvalue $`\nu` of
+  $`1 + c \cdot A` satisfies $`\|\nu - 1\| \le \|c\|`.
+* {forward}`Matrix.isMulTorsionFree_closure_spectrum_one_add_smul`: if $`\|c\|^{p - 1} < \|p\| < 1`
+  for a prime $`p`, the eigenvalues of $`1 + c \cdot A` generate a torsion-free subgroup of $`K^x`.
 -/
 
 public section
@@ -62,8 +65,9 @@ theorem norm_le_one_of_mem_spectrum (hA : ∀ i j, ‖A i j‖ ≤ 1) {μ : K} (
     norm_nonneg norm_mul_le (fun x m _ ↦ norm_pow x m)
     (fun r ↦ Subring.mem_unitClosedBall.1 r.property) hint
 
-/-- **Eigenvalues of congruence matrices.** If the entries of `A` lie in the closed unit ball of
-an ultrametric normed field, every eigenvalue `ν` of `1 + c • A` satisfies `‖ν - 1‖ ≤ ‖c‖`. -/
+/-- *Eigenvalues of congruence matrices.* If the entries of {lean}`A` lie in the closed unit ball of
+an ultrametric normed field, every eigenvalue {lean}`ν` of $`1 + c \cdot A` satisfies
+$`\|\nu - 1\| \le \|c\|`. -/
 theorem norm_sub_one_le_of_mem_spectrum_one_add_smul (hA : ∀ i j, ‖A i j‖ ≤ 1) {c ν : K}
     (hν : ν ∈ spectrum K (1 + c • A)) : ‖ν - 1‖ ≤ ‖c‖ := by
   have h : ν - 1 ∈ spectrum K (c • A) := by
@@ -79,11 +83,11 @@ theorem norm_sub_one_le_of_mem_spectrum_one_add_smul (hA : ∀ i j, ‖A i j‖ 
     calc ‖ν - 1‖ = ‖c‖ * ‖c⁻¹ * (ν - 1)‖ := by rw [← norm_mul, mul_inv_cancel_left₀ hc]
       _ ≤ ‖c‖ := mul_le_of_le_one_right (norm_nonneg _) (norm_le_one_of_mem_spectrum hA hμ)
 
-/-- **Congruence matrices have torsion-free eigenvalue groups.** Let `p` be a prime of norm less
-than one in an ultrametric normed field `K`, let `A` have entries in the closed unit ball, and let
-`‖c‖ ^ (p - 1) < ‖p‖`. Then the units of `K` that are eigenvalues of `1 + c • A` generate a
-torsion-free subgroup of `Kˣ`. Over `ℚ_[p]` and its extensions this applies to `c = p ^ a` with
-`a ≥ 1` for odd `p` and with `a ≥ 2` for `p = 2`. -/
+/-- *Congruence matrices have torsion-free eigenvalue groups.* Let {lean}`p` be a prime of norm less
+than one in an ultrametric normed field {lean}`K`, let {lean}`A` have entries in the closed unit
+ball, and let $`\|c\|^{p - 1} < \|p\|`. Then the units of {lean}`K` that are eigenvalues of
+$`1 + c \cdot A` generate a torsion-free subgroup of $`K^x`. Over $`\mathbb{Q}_p` and its extensions
+this applies to $`c = p^a` with $`a \ge 1` for odd {lean}`p` and with $`a \ge 2` for $`p = 2`. -/
 theorem isMulTorsionFree_closure_spectrum_one_add_smul {p : ℕ} (hp : p.Prime)
     (hpK : ‖(p : K)‖ < 1) (hA : ∀ i j, ‖A i j‖ ≤ 1) {c : K} (hc : ‖c‖ ^ (p - 1) < ‖(p : K)‖) :
     IsMulTorsionFree (Subgroup.closure {u : Kˣ | (u : K) ∈ spectrum K (1 + c • A)}) :=

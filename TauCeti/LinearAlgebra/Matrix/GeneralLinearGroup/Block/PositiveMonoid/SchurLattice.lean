@@ -9,69 +9,84 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.PositiveMono
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurMatrix
 import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rescaled action of the positive parahoric monoid on the Schur lattice
 
-Let `O` be a discrete valuation ring with fraction field `L`, `π` a uniformizer and `ϖ` its image
-in `Lˣ`. Let `b : Fin N → β` be a monotone ranking of the indices into consecutive blocks and `K`
-an ideal of `O` in its maximal ideal, so that the positive parahoric monoid
-`Δ = TauCeti.positiveParahoricMonoid b K ϖ ⊆ GL_N(L)` is the union of the double cosets
-`𝒬 ν_a(ϖ) 𝒬` with `a` antitone, and carries the exponent map `e : Δ → ℤ^N`
-(`TauCeti.positiveParahoricExponent`).
+Let $`O` be a discrete valuation ring with fraction field $`L`, $`\pi` a uniformizer and $`\varpi`
+its image in $`L^x`. Let $`b : \operatorname{Fin}(N) \to \beta` be a monotone ranking of the indices
+into consecutive blocks and $`K` an ideal of $`O` in its maximal ideal, so that the positive
+parahoric monoid $`\Delta` = {name}`TauCeti.positiveParahoricMonoid` $`b`, $`K`, $`\varpi`
+$`\subseteq \operatorname{GL}_N(L)` is the union of the double cosets
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` with $`a` antitone, and carries the exponent map
+$`e : \Delta \to \mathbb{Z}^N` ({name}`TauCeti.positiveParahoricExponent`).
 
-For a Young diagram `μ` and `d ∈ ℤ`, `GL_N(L)` acts on `L^{BoundedSSYT N μ}` through
-`ρ = TauCeti.DualWeylModule.schurRep μ d`, the Schur matrices twisted by `det ^ d`, of highest
-weight `λ = μ.rowLen + d`; over `ℂ`, when `μ` has at most `N` rows, it is irreducible
-(`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep`).
-Its integral points `O^{BoundedSSYT N μ}` form a lattice stable under `GL_N(O)`. The lowest weight
-of `λ` is `w₀ λ`, the row `i ↦ λ (N - 1 - i)`. The **rescaled action** is
+For a Young diagram $`\mu` and $`d \in \mathbb{Z}`, $`\operatorname{GL}_N(L)` acts on
+$`L^{\operatorname{BoundedSSYT}(N, \mu)}` through $`\rho` = {name}`TauCeti.DualWeylModule.schurRep`
+$`\mu` $`d`, the Schur matrices twisted by $`\det^d`, of highest weight
+$`\lambda = \operatorname{rowLen}(\mu) + d`; over $`\mathbb{C}`, when $`\mu` has at most $`N` rows,
+it is irreducible
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeylEquiv")}`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep`).
+Its integral points $`O^{\operatorname{BoundedSSYT}(N, \mu)}` form a lattice stable under
+$`\operatorname{GL}_N(O)`. The lowest weight of $`\lambda` is $`w_0 \lambda`, the row
+$`i \mapsto \lambda(N - 1 - i)`. The *rescaled action* is
 
-`g ↦ α(g)⁻¹ • ρ(g)`, where `α(g) = ϖ ^ ⟨e(g), w₀ λ⟩`,
+$`g \mapsto \alpha(g)^{-1} \cdot \rho(g)`, where
+$`\alpha(g) = \varpi^{\langle e(g), w_0 \lambda\rangle}`,
 
-with `α` the weight character `TauCeti.positiveParahoricCharacter` of the single weight `w₀ λ` at
-`u = ϖ`, indexed by `Unit`. The main result is that the rescaled action preserves the lattice:
-every rescaled matrix has entries in `O` (`TauCeti.map_positiveParahoricSchurMatrix`), so that the
-rescaled action is a monoid homomorphism `TauCeti.positiveParahoricSchurMatrix` from `Δ` to the
-matrices over `O`.
+with $`\alpha` the weight character {name}`TauCeti.positiveParahoricCharacter` of the single weight
+$`w_0 \lambda` at $`u = \varpi`, indexed by {name}`Unit`. The main result is that the rescaled
+action preserves the lattice: every rescaled matrix has entries in $`O`
+({forward}`TauCeti.map_positiveParahoricSchurMatrix`), so that the rescaled action is a monoid
+homomorphism {forward}`TauCeti.positiveParahoricSchurMatrix` from $`\Delta` to the matrices over
+$`O`.
 
-The matrix `ρ(g)` is also the transpose of the matrix, in the standard bideterminant basis, of the
-substitution `f ↦ det(g) ^ d • f(g * y)` on the dual Weyl module of column degrees `μ.rowLen`
-(`TauCeti.DualWeylModule.mvPolynomialMulLeft_bideterminant`). So the integrality of the rescaled
-matrices says equally that the integral dual Weyl module is stable under the rescaled
-substitution.
+The matrix $`\rho(g)` is also the transpose of the matrix, in the standard bideterminant basis, of
+the substitution $`f \mapsto \det(g)^d \cdot f(g \cdot y)` on the dual Weyl module of column degrees
+$`\operatorname{rowLen}(\mu)` ({name}`TauCeti.DualWeylModule.mvPolynomialMulLeft_bideterminant`). So
+the integrality of the rescaled matrices says equally that the integral dual Weyl module is stable
+under the rescaled substitution.
 
-The proof checks this on the two kinds of factors of `q₁ ν_a(ϖ) q₂`. On the parahoric `𝒬 ⊆ GL_N(O)`
-the character `α` is trivial and `ρ` is integral. The matrix `ρ(ν_a(ϖ))` is diagonal, with entry
-`ϖ ^ ⟨a ∘ b, wt(U) + d⟩` at the tableau `U` of weight `wt(U)`. As `a ∘ b` is antitone,
-`⟨a ∘ b, wt(U)⟩ ≥ ⟨a ∘ b, w₀ μ⟩` for the lowest weight `w₀ μ = (i ↦ μ.rowLen (N - 1 - i))` of `μ`
-(`TauCeti.BoundedSSYT.sum_mul_rowLen_rev_le_sum_mul_weight`), so the rescaled matrix of `ν_a(ϖ)`
-is the diagonal matrix of the nonnegative powers `π ^ (⟨a ∘ b, wt(U)⟩ - ⟨a ∘ b, w₀ μ⟩)`.
+The proof checks this on the two kinds of factors of $`q_1 \nu_a(\varpi) q_2`. On the parahoric
+$`\mathcal{Q} \subseteq \operatorname{GL}_N(O)` the character $`\alpha` is trivial and $`\rho` is
+integral. The matrix $`\rho(\nu_a(\varpi))` is diagonal, with entry
+$`\varpi^{\langle a \circ b, \operatorname{wt}(U) + d\rangle}` at the tableau $`U` of weight
+$`\operatorname{wt}(U)`. As $`a \circ b` is antitone,
+$`\langle a \circ b, wt(U)\rangle \ge \langle a \circ b, w_0 \mu\rangle` for the lowest weight
+$`w_0 \mu = (i \mapsto \operatorname{rowLen}(\mu, N - 1 - i))` of $`\mu`
+({name}`TauCeti.BoundedSSYT.sum_mul_rowLen_rev_le_sum_mul_weight`), so the rescaled matrix of
+$`\nu_a(\varpi)` is the diagonal matrix of the nonnegative powers
+$`\pi^{\langle a \circ b, wt(U)\rangle - \langle a \circ b, w_0 \mu\rangle}`.
 
-In the setting of Caraiani–Newton, `N = 2n`, the ranking `b` describes the blocks of a standard
-parabolic `Q` contained in the Siegel parabolic, `L` is the completion of the totally real field
-at a place above `p` that splits in the CM field, and `λ` is the weight at an embedding `τ` of `L`
-into the coefficient field `E`. Base change along `τ`
-(`TauCeti.map_positiveParahoricSchurMatrix_comp`) gives the integrality of the rescaled action on
-the matrix model `schurRep μ d` at the single embedding `τ`. Its identification with their
-coefficient module at `τ`, and their rescaling character over all embeddings, are not formalized
-here.
+In the setting of Caraiani–Newton, $`N = 2n`, the ranking $`b` describes the blocks of a standard
+parabolic $`Q` contained in the Siegel parabolic, $`L` is the completion of the totally real field
+at a place above $`p` that splits in the CM field, and $`\lambda` is the weight at an embedding
+$`\tau` of $`L` into the coefficient field $`E`. Base change along $`\tau`
+({forward}`TauCeti.map_positiveParahoricSchurMatrix_comp`) gives the integrality of the rescaled
+action on the matrix model $`\operatorname{schurRep}(\mu, d)` at the single embedding $`\tau`. Its
+identification with their coefficient module at $`\tau`, and their rescaling character over all
+embeddings, are not formalized here.
 
 ## Main definitions
 
-* `TauCeti.positiveParahoricSchurMatrix`: the rescaled integral action `g ↦ α(g)⁻¹ • ρ(g)` of the
-  positive parahoric monoid on `O^{BoundedSSYT N μ}`.
+* {forward}`TauCeti.positiveParahoricSchurMatrix`: the rescaled integral action
+  $`g \mapsto \alpha(g)^{-1} \cdot \rho(g)` of the positive parahoric monoid on
+  $`O^{\operatorname{BoundedSSYT}(N, \mu)}`.
 
 ## Main results
 
-* `TauCeti.map_positiveParahoricSchurMatrix`: its image over `L` is `α(g)⁻¹ • ρ(g)`; in other
-  words, the lattice is stable under the rescaled action.
-* `TauCeti.map_positiveParahoricSchurMatrix_comp`: the same after base change along a ring
-  homomorphism `τ : L →+* E`.
-* `TauCeti.positiveParahoricSchurMatrix_map`: on the parahoric `𝒬` the rescaled action is the
-  integral action `ρ(q)` of `GL_N(O)`.
-* `TauCeti.positiveParahoricSchurMatrix_blockCocharacter`: on `ν_a(ϖ)` it is the diagonal matrix
-  of the powers `π ^ (⟨a ∘ b, wt(U)⟩ - ⟨a ∘ b, w₀ μ⟩)`.
+* {forward}`TauCeti.map_positiveParahoricSchurMatrix`: its image over $`L` is
+  $`\alpha(g)^{-1} \cdot \rho(g)`; in other words, the lattice is stable under the rescaled action.
+* {forward}`TauCeti.map_positiveParahoricSchurMatrix_comp`: the same after base change along a ring
+  homomorphism $`\tau` from $`L` to $`E`.
+* {forward}`TauCeti.positiveParahoricSchurMatrix_map`: on the parahoric $`\mathcal{Q}` the rescaled
+  action is the integral action $`\rho(q)` of $`\operatorname{GL}_N(O)`.
+* {forward}`TauCeti.positiveParahoricSchurMatrix_blockCocharacter`: on $`\nu_a(\varpi)` it is the
+  diagonal matrix of the powers
+  $`\pi^{\langle a \circ b, wt(U)\rangle - \langle a \circ b, w_0 \mu\rangle}`.
 
 ## References
 
@@ -92,7 +107,8 @@ variable {O L β : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] 
   {π : O} {ϖ : Lˣ} (μ : YoungDiagram) (d : ℤ) [DecidableEq (BoundedSSYT N μ)]
   (hK : K ≤ Ring.jacobson O) (hπ : Irreducible π) (hϖ : algebraMap O L π = ϖ)
 
-/-- The rescaled action `g ↦ α(g)⁻¹ • ρ(g)` over `L`, before its integrality is known. -/
+/-- The rescaled action $`g \mapsto \alpha(g)^{-1} \cdot \rho(g)` over {lean}`L`, before its
+integrality is known. -/
 private noncomputable def rescaledSchurMatrixAux :
     positiveParahoricMonoid b K ϖ →* Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) L where
   toFun g := (((positiveParahoricCharacter b K hK hπ hϖ (fun _ : Unit ↦ ϖ)
@@ -154,8 +170,8 @@ private theorem rescaledSchurMatrixAux_blockCocharacter (hb : Monotone b) {a : �
     ring
   · simp
 
-/-- **Integrality of the rescaled action.** Every element of the positive parahoric monoid is a
-product `q₁ ν_a(ϖ) q₂`, and the rescaled matrices of the three factors are integral. -/
+/-- *Integrality of the rescaled action.* Every element of the positive parahoric monoid is a
+product $`q_1 \nu_a(\varpi) q_2`, and the rescaled matrices of the three factors are integral. -/
 private theorem exists_map_eq_rescaledSchurMatrixAux (hb : Monotone b)
     (g : positiveParahoricMonoid b K ϖ) :
     ∃ M : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) O,
@@ -173,14 +189,15 @@ private theorem exists_map_eq_rescaledSchurMatrixAux (hb : Monotone b)
     rescaledSchurMatrixAux_blockCocharacter μ d hK hπ hϖ hb ha, Matrix.map_mul, Matrix.map_mul]
 
 variable (b K) in
-/-- The **rescaled action of the positive parahoric monoid on the Schur lattice** of highest
-weight `λ = μ.rowLen + d`, for a monotone ranking `b`: the monoid homomorphism to the matrices
-over `O` whose image over `L` is `g ↦ α(g)⁻¹ • schurRep μ d g`, where
-`α(g) = ϖ ^ ⟨e(g), w₀ λ⟩` is the weight character `TauCeti.positiveParahoricCharacter` of the
-lowest weight `w₀ λ = (i ↦ μ.rowLen (N - 1 - i) + d)` at `u = ϖ`
-(`TauCeti.map_positiveParahoricSchurMatrix`). That the
-rescaled matrices are integral is the stability of the lattice `O^{BoundedSSYT N μ}` under the
-rescaled action. -/
+/-- The *rescaled action of the positive parahoric monoid on the Schur lattice* of highest weight
+$`\lambda = \operatorname{rowLen}(\mu) + d`, for a monotone ranking {lean}`b`: the monoid
+homomorphism to the matrices over {lean}`O` whose image over {lean}`L` is
+$`g \mapsto \alpha(g)^{-1} \cdot \operatorname{schurRep}(\mu, d)(g)`, where
+$`\alpha(g) = \varpi^{\langle e(g), w_0 \lambda\rangle}` is the weight character
+{name}`TauCeti.positiveParahoricCharacter` of the lowest weight
+$`w_0 \lambda = (i \mapsto \operatorname{rowLen}(\mu, N - 1 - i) + d)` at $`u = \varpi`
+({forward}`TauCeti.map_positiveParahoricSchurMatrix`). That the rescaled matrices are integral is
+the stability of the lattice $`O^{\operatorname{BoundedSSYT}(N, \mu)}` under the rescaled action. -/
 noncomputable def positiveParahoricSchurMatrix (hb : Monotone b) :
     positiveParahoricMonoid b K ϖ →* Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) O where
   toFun g := (exists_map_eq_rescaledSchurMatrixAux μ d hK hπ hϖ hb g).choose
@@ -201,11 +218,12 @@ private theorem map_positiveParahoricSchurMatrix_eq_aux (g : positiveParahoricMo
       rescaledSchurMatrixAux μ d hK hπ hϖ g :=
   (exists_map_eq_rescaledSchurMatrixAux μ d hK hπ hϖ hb g).choose_spec
 
-/-- **Stability of the Schur lattice under the rescaled action.** For `g` in the positive
-parahoric monoid, `α(g)⁻¹ • schurRep μ d g` is the integral matrix
-`TauCeti.positiveParahoricSchurMatrix g`, where `α` is the weight character
-`TauCeti.positiveParahoricCharacter` of the lowest weight `w₀ λ = (i ↦ μ.rowLen (N - 1 - i) + d)`
-at `u = ϖ`, so that `α(g) = ϖ ^ ⟨e(g), w₀ λ⟩`. -/
+/-- *Stability of the Schur lattice under the rescaled action.* For {lean}`g` in the positive
+parahoric monoid, $`\alpha(g)^{-1} \cdot \operatorname{schurRep}(\mu, d)(g)` is the integral matrix
+{name}`TauCeti.positiveParahoricSchurMatrix` applied to {lean}`g`, where $`\alpha` is the weight
+character {name}`TauCeti.positiveParahoricCharacter` of the lowest weight
+$`w_0 \lambda = (i \mapsto \operatorname{rowLen}(\mu, N - 1 - i) + d)` at $`u = \varpi`, so that
+$`\alpha(g) = \varpi^{\langle e(g), w_0 \lambda\rangle}`. -/
 theorem map_positiveParahoricSchurMatrix (g : positiveParahoricMonoid b K ϖ) :
     (positiveParahoricSchurMatrix b K μ d hK hπ hϖ hb g).map (algebraMap O L) =
       (((positiveParahoricCharacter b K hK hπ hϖ (fun _ : Unit ↦ ϖ)
@@ -214,9 +232,10 @@ theorem map_positiveParahoricSchurMatrix (g : positiveParahoricMonoid b K ϖ) :
   (map_positiveParahoricSchurMatrix_eq_aux μ d hK hπ hϖ hb g).trans
     (rescaledSchurMatrixAux_apply μ d hK hπ hϖ g)
 
-/-- **Stability of the lattice after base change.** For a ring homomorphism `τ : L →+* E`, the
-rescaled action of `g` over `E` through `τ`, `τ(α(g))⁻¹ • schurRep μ d (τ g)`, is the image of
-the integral matrix `TauCeti.positiveParahoricSchurMatrix g` under `τ`. -/
+/-- *Stability of the lattice after base change.* For a ring homomorphism {lean}`τ : L →+* E`, the
+rescaled action of {lean}`g` over {lean}`E` through {lean}`τ`,
+$`\tau(\alpha(g))^{-1} \cdot \operatorname{schurRep}(\mu, d)(\tau(g))`, is the image of the integral
+matrix {name}`TauCeti.positiveParahoricSchurMatrix` applied to {lean}`g` under {lean}`τ`. -/
 theorem map_positiveParahoricSchurMatrix_comp {E : Type*} [CommRing E] (τ : L →+* E)
     (g : positiveParahoricMonoid b K ϖ) :
     (positiveParahoricSchurMatrix b K μ d hK hπ hϖ hb g).map (τ.comp (algebraMap O L)) =
@@ -229,8 +248,8 @@ theorem map_positiveParahoricSchurMatrix_comp {E : Type*} [CommRing E] (τ : L �
   simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul,
     GeneralLinearGroup.map_apply]
 
-/-- On the parahoric `𝒬`, where `α` is trivial, the rescaled action is the action `schurRep μ d q`
-of `GL_N(O)` on the lattice. -/
+/-- On the parahoric $`\mathcal{Q}`, where $`\alpha` is trivial, the rescaled action is the action
+{lean}`schurRep μ d q` of $`\operatorname{GL}_N(O)` on the lattice. -/
 @[simp]
 theorem positiveParahoricSchurMatrix_map {q : GL (Fin N) O}
     (hq : q ∈ blockCongruenceSubgroup b ⊤ K) :
@@ -242,10 +261,12 @@ theorem positiveParahoricSchurMatrix_map {q : GL (Fin N) O}
     rw [map_positiveParahoricSchurMatrix_eq_aux]
     exact rescaledSchurMatrixAux_map μ d hK hπ hϖ hq
 
-/-- The rescaled action of `ν_a(ϖ)`, for `a` antitone, is the diagonal matrix with entry
-`π ^ (⟨a ∘ b, wt(U)⟩ - ⟨a ∘ b, w₀ μ⟩)` at the tableau `U`, where `wt(U)` is the weight of `U` and
-`w₀ μ = (i ↦ μ.rowLen (N - 1 - i))`; the exponent is nonnegative
-(`TauCeti.BoundedSSYT.sum_mul_rowLen_rev_le_sum_mul_weight`) and does not depend on `d`. -/
+/-- The rescaled action of $`\nu_a(\varpi)`, for {lean}`a` antitone, is the diagonal matrix with
+entry $`\pi^{\langle a \circ b, wt(U)\rangle - \langle a \circ b, w_0 \mu\rangle}` at the tableau
+$`U`, where $`\operatorname{wt}(U)` is the weight of $`U` and
+$`w_0 \mu = (i \mapsto \operatorname{rowLen}(\mu, N - 1 - i))`; the exponent is nonnegative
+({name}`TauCeti.BoundedSSYT.sum_mul_rowLen_rev_le_sum_mul_weight`) and does not depend on {lean}`d`.
+-/
 @[simp]
 theorem positiveParahoricSchurMatrix_blockCocharacter {a : β → ℤ} (ha : Antitone a) :
     positiveParahoricSchurMatrix b K μ d hK hπ hϖ hb

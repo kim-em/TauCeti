@@ -11,52 +11,56 @@ public import TauCeti.LinearAlgebra.Matrix.GaussianElimination
 public import TauCeti.LinearAlgebra.Matrix.SparsityGraph
 import TauCeti.Analysis.Matrix.LDL
 import TauCeti.LinearAlgebra.Matrix.PosDef.Sylvester
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fill of LU and Cholesky factorizations
 
-Gaussian elimination on a matrix `A` can create nonzero entries where `A` has zeros, the *fill*.
-Symmetric elimination is modelled by elimination on the graph `Matrix.matrixGraph A`: stage `k`
-of elimination creates a nonzero entry `(i, j)` only where the elimination of the vertex `k`
-creates an edge `{i, j}`. Hence every nonzero entry off the diagonal of the factors of an LU
-factorization over an integral domain whose proper leading principal minors are nonzero, and of
-the Cholesky factor of a positive definite matrix, is an edge of the filled graph
-`SimpleGraph.filledGraph (Matrix.matrixGraph A)`. No pivot condition is needed for the
-reduced matrices: a stage with a zero pivot changes nothing.
+Gaussian elimination on a matrix $`A` can create nonzero entries where $`A` has zeros, the _fill_.
+Symmetric elimination is modelled by elimination on the graph {name}`Matrix.matrixGraph` of $`A`:
+stage $`k` of elimination creates a nonzero entry $`(i, j)` only where the elimination of the vertex
+$`k` creates an edge $`\{i, j\}`. Hence every nonzero entry off the diagonal of the factors of an LU
+factorization over an integral domain whose proper leading principal minors are nonzero, and of the
+Cholesky factor of a positive definite matrix, is an edge of the filled graph
+{name}`SimpleGraph.filledGraph` of {name}`Matrix.matrixGraph` of $`A`. No pivot condition is needed
+for the reduced matrices: a stage with a zero pivot changes nothing.
 
 The inclusion is not an equality for every matrix, since terms may cancel: the matrix
-`[[1, 1, 1], [1, 2, 1], [1, 1, 2]]` has a complete filled graph while its LU factor has
-`L 2 1 = 0`.
+$`[[1, 1, 1], [1, 2, 1], [1, 1, 2]]` has a complete filled graph while its LU factor has
+$`L(2, 1) = 0`.
 
 ## Main results
 
-* `Matrix.eliminationGraph_adj_of_gaussReduced_ne_zero`: a nonzero entry `(i, j)`, `i ≠ j`, of
-  the matrix after `k` stages of elimination, in the rows and columns not yet eliminated, is an
-  edge of the `k`-th elimination graph of `matrixGraph A`.
-* `Matrix.IsLU.adj_filledGraph`: **LU fill lies in the filled graph.** Over an integral domain,
-  if the proper leading principal minors of `A` are nonzero and `A = L * U` is an LU
-  factorization, then a nonzero `L i j` or `U j i` with `j < i` is an edge of the filled graph of
-  `matrixGraph A`.
-* `TauCeti.cholesky_ne_zero_adj_filledGraph`: **Cholesky fill.** A nonzero entry below the
+* {forward}`Matrix.eliminationGraph_adj_of_gaussReduced_ne_zero`: a nonzero entry $`(i, j)`,
+  $`i \ne j`, of the matrix after $`k` stages of elimination, in the rows and columns not yet
+  eliminated, is an edge of the $`k`-th elimination graph of $`\operatorname{matrixGraph}(A)`.
+* {forward}`Matrix.IsLU.adj_filledGraph`: *LU fill lies in the filled graph.* Over an integral
+  domain, if the proper leading principal minors of $`A` are nonzero and $`A = L \cdot U` is an LU
+  factorization, then a nonzero $`L(i, j)` or $`U(j, i)` with $`j < i` is an edge of the filled
+  graph of $`\operatorname{matrixGraph}(A)`.
+* {forward}`TauCeti.cholesky_ne_zero_adj_filledGraph`: *Cholesky fill.* A nonzero entry below the
   diagonal of the Cholesky factor of a positive definite real matrix is an edge of the filled
   graph.
-* `TauCeti.cholesky_eq_zero_of_isVertexSetSeparator`: **separation forces a zero.** If a
-  positive definite `A` vanishes off the edges of `G` and the indices `k > i` other than `j`
-  separate `i` from `j` in `G`, then the Cholesky factor of `A` vanishes at `(j, i)`.
-* `TauCeti.cholesky_eq_zero_of_bandwidth`: **the Cholesky factor keeps the bandwidth** of a
+* {forward}`TauCeti.cholesky_eq_zero_of_isVertexSetSeparator`: *separation forces a zero.* If a
+  positive definite $`A` vanishes off the edges of $`G` and the indices $`k > i` other than $`j`
+  separate $`i` from $`j` in $`G`, then the Cholesky factor of $`A` vanishes at $`(j, i)`.
+* {forward}`TauCeti.cholesky_eq_zero_of_bandwidth`: *the Cholesky factor keeps the bandwidth* of a
   positive definite matrix.
 
-For the Cholesky factor `L` of the precision matrix `Q` of a Gaussian vector, the zeros of `L`
-are conditional independences (`TauCeti.Probability.cholesky_eq_zero_iff_condIndepFun`); the last
-two results find zeros of `L` from the graph of `Q` alone, without computing `L`.
+For the Cholesky factor $`L` of the precision matrix $`Q` of a Gaussian vector, the zeros of $`L`
+are conditional independences
+({name (scope := "TauCeti.Probability.GaussianMarkov.FactorZeros")}`TauCeti.Probability.cholesky_eq_zero_iff_condIndepFun`);
+the last two results find zeros of $`L` from the graph of $`Q` alone, without computing $`L`.
 
 ## References
 
-* J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002, (4.12.2),
+* J. Stoer, R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002, (4.12.2),
   p. 276.
 * T. A. Davis, S. Rajamanickam and W. M. Sid-Lakhdar, *A survey of direct methods for sparse
   linear systems*, Acta Numerica 25 (2016), 383–566, Section 4, p. 395.
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Corollary 2.2, p. 42, and Theorem 2.9, p. 45.
 -/
 
@@ -68,9 +72,10 @@ namespace Matrix
 
 variable {K : Type*} {n : ℕ}
 
-/-- **Fill of a stage of elimination.** If after `k` stages of Gaussian elimination without
-pivoting the entry `(i, j)`, `i ≠ j`, with `k ≤ i` and `k ≤ j`, is nonzero, then `{i, j}` is an
-edge of the `k`-th elimination graph of `matrixGraph A`. No pivot is assumed nonzero. -/
+/-- *Fill of a stage of elimination.* If after {lean}`k` stages of Gaussian elimination without
+pivoting the entry $`(i, j)`, $`i \ne j`, with $`k \le i` and $`k \le j`, is nonzero, then
+$`\{i, j\}` is an edge of the {lean}`k`-th elimination graph of {lean}`matrixGraph A`. No pivot is
+assumed nonzero. -/
 theorem eliminationGraph_adj_of_gaussReduced_ne_zero [DivisionRing K]
     (A : Matrix (Fin n) (Fin n) K) {k : ℕ} {i j : Fin n} (hij : i ≠ j) (hi : k ≤ i) (hj : k ≤ j)
     (h : gaussReduced A k i j ≠ 0) : ((matrixGraph A).eliminationGraph k).Adj i j := by
@@ -94,8 +99,8 @@ theorem eliminationGraph_adj_of_gaussReduced_ne_zero [DivisionRing K]
         ih hvj le_rfl (by omega) (right_ne_zero_of_mul h)⟩
     · exact Or.inl (ih hij (by omega) (by omega) h₀)
 
-/-- LU fill over a field, through Gaussian elimination: `L` and `U` are the multipliers and the
-result of elimination without pivoting. -/
+/-- LU fill over a field, through Gaussian elimination: {lean}`L` and {lean}`U` are the multipliers
+and the result of elimination without pivoting. -/
 private theorem IsLU.adj_filledGraph_of_field [Field K] {A L U : Matrix (Fin n) (Fin n) K}
     (h : IsLU A L U) (hA : ∀ k (hk : k < n), (A.leadingBlock k hk.le).det ≠ 0) {i j : Fin n}
     (hji : j < i) (hLU : L i j ≠ 0 ∨ U j i ≠ 0) : (matrixGraph A).filledGraph.Adj i j := by
@@ -110,9 +115,10 @@ private theorem IsLU.adj_filledGraph_of_field [Field K] {A L U : Matrix (Fin n) 
     exact (eliminationGraph_adj_of_gaussReduced_ne_zero A hji.ne le_rfl
       (Fin.le_def.1 hji.le) hU).symm
 
-/-- **LU fill lies in the filled graph.** Over an integral domain, if the proper leading principal
-minors of `A` are nonzero and `A = L * U` is an LU factorization, then a nonzero `L i j` or
-`U j i` with `j < i` is an edge of the filled graph of `matrixGraph A`. -/
+/-- *LU fill lies in the filled graph.* Over an integral domain, if the proper leading principal
+minors of {lean}`A` are nonzero and $`A = L \cdot U` is an LU factorization, then a nonzero
+{lean}`L i j` or {lean}`U j i` with $`j < i` is an edge of the filled graph of
+{lean}`matrixGraph A`. -/
 theorem IsLU.adj_filledGraph [CommRing K] [IsDomain K] {A L U : Matrix (Fin n) (Fin n) K}
     (h : IsLU A L U) (hA : ∀ k (hk : k < n), (A.leadingBlock k hk.le).det ≠ 0) {i j : Fin n}
     (hji : j < i) (hLU : L i j ≠ 0 ∨ U j i ≠ 0) : (matrixGraph A).filledGraph.Adj i j := by
@@ -129,8 +135,9 @@ end Matrix
 
 namespace TauCeti
 
-/-- **Cholesky fill.** A nonzero entry `(i, j)`, `j < i`, of the Cholesky factor of a positive
-definite real matrix `A` is an edge of the filled graph of `matrixGraph A`. -/
+/-- *Cholesky fill.* A nonzero entry $`(i, j)`, $`j < i`, of the Cholesky factor of a positive
+definite real matrix {lean}`A` is an edge of the filled graph of $`\operatorname{matrixGraph}(A)`.
+-/
 theorem cholesky_ne_zero_adj_filledGraph {n : ℕ} (A : PosDefMatrix n) {i j : Fin n} (hji : j < i)
     (h : (cholesky A).val i j ≠ 0) :
     (Matrix.matrixGraph (A.val : Matrix (Fin n) (Fin n) ℝ)).filledGraph.Adj i j := by
@@ -141,10 +148,10 @@ theorem cholesky_ne_zero_adj_filledGraph {n : ℕ} (A : PosDefMatrix n) {i j : F
     (fun k hk ↦ ((Matrix.posDef_iff_forall_det_leadingMinor_pos hA.isHermitian).1 hA k hk.le).ne')
     hji (Or.inl (left_ne_zero_of_mul h))
 
-/-- **Separation forces a zero of the Cholesky factor** (Rue–Held, Corollary 2.2). Let `A` be a
-positive definite real matrix that vanishes off the edges of a graph `G`. If the indices `k` with
-`i < k` and `k ≠ j` separate `i` from `j` in `G`, then the entry `(j, i)` of the Cholesky factor
-of `A` is zero. -/
+/-- *Separation forces a zero of the Cholesky factor* (Rue–Held, Corollary 2.2). Let {lean}`A` be a
+positive definite real matrix that vanishes off the edges of a graph {lean}`G`. If the indices $`k`
+with $`i < k` and $`k \ne j` separate {lean}`i` from {lean}`j` in {lean}`G`, then the entry
+$`(j, i)` of the Cholesky factor of {lean}`A` is zero. -/
 theorem cholesky_eq_zero_of_isVertexSetSeparator {n : ℕ} (A : PosDefMatrix n)
     {G : SimpleGraph (Fin n)}
     (hAG : ∀ k l, k ≠ l → ¬G.Adj k l → (A.val : Matrix (Fin n) (Fin n) ℝ) k l = 0) {i j : Fin n}
@@ -159,9 +166,9 @@ theorem cholesky_eq_zero_of_isVertexSetSeparator {n : ℕ} (A : PosDefMatrix n)
     exact absurd hvi (by simp_all)
   · exact (cholesky A).property.1 hji
 
-/-- **The Cholesky factor keeps the bandwidth** (Rue–Held, Theorem 2.9). If the positive definite
-real matrix `A` has lower bandwidth `p`, that is `A l k = 0` whenever `l > k + p`, then so has its
-Cholesky factor. -/
+/-- *The Cholesky factor keeps the bandwidth* (Rue–Held, Theorem 2.9). If the positive definite real
+matrix {lean}`A` has lower bandwidth {lean}`p`, that is $`A(l, k) = 0` whenever $`l > k + p`, then
+so has its Cholesky factor. -/
 theorem cholesky_eq_zero_of_bandwidth {n p : ℕ} (A : PosDefMatrix n)
     (hA : ∀ k l : Fin n, (k : ℕ) + p < l → (A.val : Matrix (Fin n) (Fin n) ℝ) l k = 0)
     {i j : Fin n} (hij : (i : ℕ) + p < j) : (cholesky A).val j i = 0 := by

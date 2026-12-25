@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Analysis.RCLike.Basic
 
+set_option doc.verso true
+
 /-!
 # Weighted conjugate determinants
 

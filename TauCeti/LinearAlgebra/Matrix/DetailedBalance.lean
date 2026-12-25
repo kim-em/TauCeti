@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Detailed balance of matrices
 
@@ -119,9 +121,9 @@ theorem HasDetailedBalance.pow [Fintype n] [DecidableEq n] [CommSemiring R]
   rw [hasDetailedBalance_iff_diagonal_mul_eq_transpose_mul, transpose_pow]
   exact SemiconjBy.pow_right (hasDetailedBalance_iff_diagonal_mul_eq_transpose_mul.mp h) k
 
-/-- The inverse of a matrix with detailed balance for the weights `π` has detailed balance for
-`π`. The matrix need not be invertible, since Mathlib's inverse of a singular matrix is `0`, and the
-weights may vanish. -/
+/-- The inverse of a matrix with detailed balance for the weights {lean}`π` has detailed balance for
+{lean}`π`. The matrix need not be invertible, since Mathlib's inverse of a singular matrix is $`0`,
+and the weights may vanish. -/
 theorem HasDetailedBalance.inv [Fintype n] [DecidableEq n] [CommRing R] {Q : Matrix n n R}
     {π : n → R} (h : Q.HasDetailedBalance π) : Q⁻¹.HasDetailedBalance π := by
   rw [hasDetailedBalance_iff_diagonal_mul_eq_transpose_mul] at h ⊢
@@ -144,8 +146,9 @@ theorem HasDetailedBalance.vecMul_eq_zero_of_mulVec_one_eq_zero [Fintype n] [Non
   simp only [vecMul, dotProduct, Pi.zero_apply]
   rw [Finset.sum_congr rfl fun i _ ↦ (hasDetailedBalance_iff.mp h i j), ← mul_sum, hsum, mul_zero]
 
-/-- A matrix with detailed balance for the weights `π` is self-adjoint for the weighted pairing
-`⟨f, g⟩_π = Σ_i f i * g i * π i`, that is, `⟨Q f, g⟩_π = ⟨f, Q g⟩_π`. -/
+/-- A matrix with detailed balance for the weights {lean}`π` is self-adjoint for the weighted
+pairing $`\langle f, g\rangle_{\pi} = \sum_i f(i) g(i) \pi(i)`, that is,
+$`\langle Q f, g\rangle_{\pi} = \langle f, Q g\rangle_{\pi}`. -/
 theorem HasDetailedBalance.sum_mulVec_mul_mul [Fintype n] [CommSemiring R] {Q : Matrix n n R}
     {π : n → R} (h : Q.HasDetailedBalance π) (f g : n → R) :
     ∑ i, (Q *ᵥ f) i * g i * π i = ∑ i, f i * (Q *ᵥ g) i * π i := by

@@ -11,70 +11,85 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Co
 -- `TauCeti.BlockTriangularGroup.diagBlocks` reads off the diagonal blocks, and
 -- `TauCeti.sumIsRightLeviEquiv` splits them for two blocks.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-depth block congruence subgroups and their Levi quotients
 
-Let `R` be a commutative ring, `lev : m → α` a ranking of the indices of square matrices by a
-linear order, and `J`, `K` ideals of `R`. The **block congruence subgroup**
-`P_lev(J, K) ⊆ GL_m(R)` consists of the invertible matrices that are block upper triangular for
-`lev` modulo `K` and block upper unitriangular for `lev` modulo `J`: the entries below the diagonal
-blocks lie in `K ⊓ J`, and the diagonal blocks are congruent to identity matrices modulo `J`.
+Let $`R` be a commutative ring, $`\operatorname{lev} : m \to \alpha` a ranking of the indices of
+square matrices by a linear order, and $`J`, $`K` ideals of $`R`. The *block congruence subgroup*
+$`P_{\operatorname{lev}}(J, K) \subseteq \operatorname{GL}_m(R)` consists of the invertible matrices
+that are block upper triangular for $`\operatorname{lev}` modulo $`K` and block upper unitriangular
+for $`\operatorname{lev}` modulo $`J`: the entries below the diagonal blocks lie in $`K \sqcap J`,
+and the diagonal blocks are congruent to identity matrices modulo $`J`.
 
-Over the valuation ring `O` of a nonarchimedean local field with uniformizer `ϖ`, and for
-`c ≥ b ≥ 0`, `c ≥ 1`, these are the standard deep levels at `p` of the theory of ordinary parts:
+Over the valuation ring $`O` of a nonarchimedean local field with uniformizer $`\varpi`, and for
+$`c \ge b \ge 0`, $`c \ge 1`, these are the standard deep levels at $`p` of the theory of ordinary
+parts:
 
-* for the identity ranking of a linearly ordered `m`, `P_id(ϖ^b, ϖ^c)` is the Iwahori level
-  `Iw(b, c)` of matrices upper triangular modulo `ϖ^c` with diagonal congruent to `1` modulo
-  `ϖ^b` (`TauCeti.blockCongruenceSubgroup_id_eq_inf`);
-* for the two blocks of `m ⊕ n` ranked by `Sum.isRight`, so that `g = (A B; C D)`,
-  `P(ϖ^b, ϖ^c)` consists of the `g` with `C ≡ 0 mod ϖ^c` and `A ≡ 1`, `D ≡ 1 mod ϖ^b`
-  (`TauCeti.mem_blockCongruenceSubgroup_isRight_iff`); for `m = n` it is the Siegel level
-  `P(b, c)` of `GL_{2n}(O)`, and `P(0, 1)`, with `J = ⊤` and `K = (ϖ)`, is the Siegel
-  parahoric.
+* for the identity ranking of a linearly ordered $`m`, $`P_{\operatorname{id}}(\varpi^b, \varpi^c)`
+  is the Iwahori level $`\operatorname{Iw}(b, c)` of matrices upper triangular modulo $`\varpi^c`
+  with diagonal congruent to $`1` modulo $`\varpi^b`
+  ({forward}`TauCeti.blockCongruenceSubgroup_id_eq_inf`);
+* for the two blocks of $`m \oplus n` ranked by {name}`Sum.isRight`, so that
+  $`g = \begin{pmatrix} A & B \\ C & D \end{pmatrix}`, $`P(\varpi^b, \varpi^c)` consists of the $`g`
+  with $`C \equiv 0 \bmod \varpi^c` and $`A \equiv 1`, $`D \equiv 1 \bmod \varpi^b`
+  ({forward}`TauCeti.mem_blockCongruenceSubgroup_isRight_iff`); for $`m = n` it is the Siegel level
+  $`P(b, c)` of $`\operatorname{GL}_{2n}(O)`, and $`P(0, 1)`, with $`J = \top` and $`K = (\varpi)`,
+  is the Siegel parahoric.
 
-The membership condition only involves `K ⊓ J`, so one may always assume `K ≤ J`
-(`TauCeti.blockCongruenceSubgroup_inf_right`). Then reducing modulo `J` and reading off the
-diagonal blocks is a homomorphism from `P_lev(⊤, K)` to the Levi factor
-`∏ₐ GL {i // lev i = a} (R ⧸ J)` whose kernel is `P_lev(J, K)`. When `J` lies in the Jacobson
-radical, for instance when `R` is local and `J` is proper, invertible matrices lift modulo `J`, so
-it is surjective, and
+The membership condition only involves $`K \sqcap J`, so one may always assume $`K \le J`
+({forward}`TauCeti.blockCongruenceSubgroup_inf_right`). Then reducing modulo $`J` and reading off
+the diagonal blocks is a homomorphism from $`P_{\operatorname{lev}}(\top, K)` to the Levi factor
+$`\prod_a \operatorname{GL}(\{i \mid \operatorname{lev}(i) = a\}, R / J)` whose kernel is
+$`P_{\operatorname{lev}}(J, K)`. When $`J` lies in the Jacobson radical, for instance when $`R` is
+local and $`J` is proper, invertible matrices lift modulo $`J`, so it is surjective, and
 
-`P_lev(⊤, K) ⧸ P_lev(J, K) ≃* ∏ₐ GL {i // lev i = a} (R ⧸ J)`.
+$`P_{\operatorname{lev}}(\top, K) / P_{\operatorname{lev}}(J, K) \simeq_{*} \prod_a \operatorname{GL}(\{i \mid \operatorname{lev}(i) = a\}, R / J)`.
 
-For the two blocks of `m ⊕ n` this reads `P(⊤, K) ⧸ P(J, K) ≃* GL_m(R ⧸ J) × GL_n(R ⧸ J)`, the
-diamond quotient `P(0, c) ⧸ P(b, c) ≃ GL_n(O ⧸ ϖ^b) × GL_n(O ⧸ ϖ^b)` of the Siegel levels.
+For the two blocks of $`m \oplus n` this reads
+$`P(\top, K) / P(J, K) \simeq_{*} \operatorname{GL}_m(R / J) \times \operatorname{GL}_n(R / J)`, the
+diamond quotient
+$`P(0, c) / P(b, c) \simeq \operatorname{GL}_n(O / \varpi^b) \times \operatorname{GL}_n(O / \varpi^b)`
+of the Siegel levels.
 
 ## Main declarations
 
-* `TauCeti.blockCongruenceSubgroup lev J K`: the subgroup `P_lev(J, K)` of `GL_m(R)`.
-* `TauCeti.mem_blockCongruenceSubgroup_iff`: membership through the entries.
-* `TauCeti.blockCongruenceSubgroup_mono`: the subgroups grow with both ideals.
-* `TauCeti.finiteIndex_blockCongruenceSubgroup`: `P_lev(J, K)` has finite index when
-  `R ⧸ (K ⊓ J)` is finite.
-* `TauCeti.blockCongruenceSubgroup_top_left_eq_parahoricSubgroup`: `P_lev(⊤, K)` is the parahoric
-  congruence subgroup `TauCeti.parahoricSubgroup` of the dual ranking.
-* `TauCeti.blockCongruenceSubgroup_id_eq_inf`: the identity ranking gives the Iwahori levels.
-* `TauCeti.BlockCongruenceSubgroup.exists_blockUDL`: the Iwahori decomposition of `P_lev(⊤, K)`
-  for `K` in the Jacobson radical, as block upper unitriangular, block diagonal, and block lower
-  unitriangular factors, the last one congruent to the identity modulo `K`.
-* `TauCeti.BlockCongruenceSubgroup.diagBlocks`: the diagonal blocks modulo `J`, with kernel
-  `P_lev(J, K)` (`TauCeti.BlockCongruenceSubgroup.ker_diagBlocks`), surjective for `J` in the
-  Jacobson radical (`TauCeti.BlockCongruenceSubgroup.diagBlocks_surjective`).
-* `TauCeti.BlockCongruenceSubgroup.quotientEquiv`: `P_lev(⊤, K) ⧸ P_lev(J, K)` is the Levi factor
-  modulo `J`.
-* `TauCeti.mem_blockCongruenceSubgroup_isRight_iff`: membership for two blocks, in terms of the
-  blocks `A`, `C` and `D`.
-* `TauCeti.BlockCongruenceSubgroup.sumQuotientEquiv`: for two blocks,
-  `P(⊤, K) ⧸ P(J, K) ≃* GL_m(R ⧸ J) × GL_n(R ⧸ J)`.
+* {forward}`TauCeti.blockCongruenceSubgroup` lev J K: the subgroup $`P_{\operatorname{lev}}(J, K)`
+  of $`\operatorname{GL}_m(R)`.
+* {forward}`TauCeti.mem_blockCongruenceSubgroup_iff`: membership through the entries.
+* {forward}`TauCeti.blockCongruenceSubgroup_mono`: the subgroups grow with both ideals.
+* {forward}`TauCeti.finiteIndex_blockCongruenceSubgroup`: $`P_{\operatorname{lev}}(J, K)` has finite
+  index when $`R / (K \sqcap J)` is finite.
+* {forward}`TauCeti.blockCongruenceSubgroup_top_left_eq_parahoricSubgroup`:
+  $`P_{\operatorname{lev}}(\top, K)` is the parahoric congruence subgroup
+  {name}`TauCeti.parahoricSubgroup` of the dual ranking.
+* {forward}`TauCeti.blockCongruenceSubgroup_id_eq_inf`: the identity ranking gives the Iwahori
+  levels.
+* {forward}`TauCeti.BlockCongruenceSubgroup.exists_blockUDL`: the Iwahori decomposition of
+  $`P_{\operatorname{lev}}(\top, K)` for $`K` in the Jacobson radical, as block upper unitriangular,
+  block diagonal, and block lower unitriangular factors, the last one congruent to the identity
+  modulo $`K`.
+* {forward}`TauCeti.BlockCongruenceSubgroup.diagBlocks`: the diagonal blocks modulo $`J`, with
+  kernel $`P_{\operatorname{lev}}(J, K)`
+  ({forward}`TauCeti.BlockCongruenceSubgroup.ker_diagBlocks`), surjective for $`J` in the Jacobson
+  radical ({forward}`TauCeti.BlockCongruenceSubgroup.diagBlocks_surjective`).
+* {forward}`TauCeti.BlockCongruenceSubgroup.quotientEquiv`:
+  $`P_{\operatorname{lev}}(\top, K) / P_{\operatorname{lev}}(J, K)` is the Levi factor modulo $`J`.
+* {forward}`TauCeti.mem_blockCongruenceSubgroup_isRight_iff`: membership for two blocks, in terms of
+  the blocks $`A`, $`C` and $`D`.
+* {forward}`TauCeti.BlockCongruenceSubgroup.sumQuotientEquiv`: for two blocks,
+  $`P(\top, K) / P(J, K) \simeq_{*} \operatorname{GL}_m(R / J) \times \operatorname{GL}_n(R / J)`.
 
 ## References
 
 * A. Caraiani and J. Newton, *On the modularity of elliptic curves over imaginary quadratic
-  fields*, §2.1.13 (the Siegel levels `P(b, c)`).
+  fields*, §2.1.13 (the Siegel levels $`P(b, c)`).
 * P. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. Le Hung, J. Newton, P. Scholze,
-  R. Taylor and J. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023), §5.1
-  (the Iwahori levels `Iw(b, c)`).
+  R. Taylor and J. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023), §5.1
+  (the Iwahori levels $`\operatorname{Iw}(b, c)`).
 -/
 
 public section
@@ -89,18 +104,21 @@ section Ranking
 
 variable {m α : Type*} [Fintype m] [DecidableEq m] [LinearOrder α] (lev : m → α)
 
-/-- The **block congruence subgroup** `P_lev(J, K)` of `GL_m(R)`: the invertible matrices that are
-block upper triangular for the ranking `lev` modulo `K` and block upper unitriangular for `lev`
-modulo `J`, that is, the intersection of the preimages of `blockTriangularGroup (R ⧸ K) lev` and of
-`unitriangularSubgroup lev (R ⧸ J)` under reduction. -/
+/-- The *block congruence subgroup* $`P_{\operatorname{lev}}(J, K)` of $`\operatorname{GL}_m(R)`:
+the invertible matrices that are block upper triangular for the ranking {lean}`lev` modulo {lean}`K`
+and block upper unitriangular for {lean}`lev` modulo {lean}`J`, that is, the intersection of the
+preimages of {lean}`blockTriangularGroup (R ⧸ K) lev` and of
+{lean}`unitriangularSubgroup lev (R ⧸ J)` under reduction. -/
 def blockCongruenceSubgroup (J K : Ideal R) : Subgroup (GL m R) :=
   (blockTriangularGroup (R ⧸ K) lev).comap (GeneralLinearGroup.map (Ideal.Quotient.mk K)) ⊓
     (unitriangularSubgroup lev (R ⧸ J)).comap (GeneralLinearGroup.map (Ideal.Quotient.mk J))
 
 variable {lev} {J J' K K' : Ideal R}
 
-/-- Membership in the block congruence subgroup `P_lev(J, K)`: the entries below the diagonal
-blocks lie in `K ⊓ J`, and the diagonal blocks are congruent to identity matrices modulo `J`. -/
+/-- Membership in the block congruence subgroup $`P_{\operatorname{lev}}(J, K)`: the entries below
+the diagonal blocks lie in $`K \sqcap J`, and the diagonal blocks are congruent to identity matrices
+modulo {lean}`J`.
+-/
 @[simp]
 theorem mem_blockCongruenceSubgroup_iff {g : GL m R} :
     g ∈ blockCongruenceSubgroup lev J K ↔
@@ -113,16 +131,16 @@ theorem mem_blockCongruenceSubgroup_iff {g : GL m R} :
     Ideal.Quotient.eq, Submodule.mem_inf]
   grind
 
-/-- Membership in the block congruence subgroup `P_lev(J, K)` for `K ≤ J`: the entries below the
-diagonal blocks lie in `K`, and the diagonal blocks are congruent to identity matrices modulo
-`J`. -/
+/-- Membership in the block congruence subgroup $`P_{\operatorname{lev}}(J, K)` for $`K \le J`: the
+entries below the diagonal blocks lie in {lean}`K`, and the diagonal blocks are congruent to
+identity matrices modulo {lean}`J`. -/
 theorem mem_blockCongruenceSubgroup_iff_of_le (hKJ : K ≤ J) {g : GL m R} :
     g ∈ blockCongruenceSubgroup lev J K ↔
       (∀ ⦃i j⦄, lev j < lev i → (g : Matrix m m R) i j ∈ K) ∧
         ∀ ⦃i j⦄, lev i = lev j → (g : Matrix m m R) i j - (1 : Matrix m m R) i j ∈ J := by
   rw [mem_blockCongruenceSubgroup_iff, inf_eq_left.mpr hKJ]
 
-/-- The block congruence subgroup only depends on `K` through `K ⊓ J`. -/
+/-- The block congruence subgroup only depends on {lean}`K` through $`K \sqcap J`. -/
 @[simp]
 theorem blockCongruenceSubgroup_inf_right :
     blockCongruenceSubgroup lev J (K ⊓ J) = blockCongruenceSubgroup lev J K := by
@@ -137,7 +155,7 @@ theorem blockCongruenceSubgroup_mono (hJ : J ≤ J') (hK : K ≤ K') :
 
 /-- Modulo the unit ideal for the diagonal blocks, the block congruence subgroup is the parahoric
 congruence subgroup of the dual ranking: the invertible matrices that are block upper triangular
-for `lev` modulo `K`. -/
+for {lean}`lev` modulo {lean}`K`. -/
 theorem blockCongruenceSubgroup_top_left_eq_parahoricSubgroup :
     blockCongruenceSubgroup lev ⊤ K = parahoricSubgroup (OrderDual.toDual ∘ lev) K := by
   ext g
@@ -149,7 +167,7 @@ theorem blockCongruenceSubgroup_top_top : blockCongruenceSubgroup lev (⊤ : Ide
   ext g
   simp
 
-/-- Every invertible block upper triangular matrix lies in `P_lev(⊤, K)`. -/
+/-- Every invertible block upper triangular matrix lies in $`P_{\operatorname{lev}}(\top, K)`. -/
 theorem blockTriangularGroup_le_blockCongruenceSubgroup :
     blockTriangularGroup R lev ≤ blockCongruenceSubgroup lev ⊤ K := fun _ hg ↦
   (mem_blockCongruenceSubgroup_iff_of_le le_top).mpr
@@ -157,8 +175,9 @@ theorem blockTriangularGroup_le_blockCongruenceSubgroup :
       rw [mem_blockTriangularGroup_iff.mp hg h]
       exact zero_mem K, fun _ _ _ ↦ Submodule.mem_top⟩
 
-/-- The block congruence subgroup `P_lev(J, K)` has finite index in `GL_m(R)` when `R ⧸ (K ⊓ J)` is
-finite: it contains the kernel of reduction modulo `K ⊓ J`. -/
+/-- The block congruence subgroup $`P_{\operatorname{lev}}(J, K)` has finite index in
+$`\operatorname{GL}_m(R)` when $`R / (K \sqcap J)` is finite: it contains the kernel of reduction
+modulo $`K \sqcap J`. -/
 instance finiteIndex_blockCongruenceSubgroup [Finite (R ⧸ K ⊓ J)] :
     (blockCongruenceSubgroup lev J K).FiniteIndex := by
   refine Subgroup.finiteIndex_of_le (H := (GeneralLinearGroup.map (n := m)
@@ -170,20 +189,20 @@ instance finiteIndex_blockCongruenceSubgroup [Finite (R ⧸ K ⊓ J)] :
   refine ⟨fun i j h ↦ ?_, fun i j _ ↦ (hgij i j).2⟩
   simpa [Matrix.one_apply_ne (ne_of_apply_ne lev h.ne')] using hgij i j
 
-/-! ### The diagonal blocks modulo `J` -/
+/-! ### The diagonal blocks modulo $`J` -/
 
 namespace BlockCongruenceSubgroup
 
-/-- For `K ≤ J`, the reduction modulo `J` of an element of `P_lev(⊤, K)` is block upper triangular
-for `lev`. -/
+/-- For $`K \le J`, the reduction modulo {lean}`J` of an element of
+$`P_{\operatorname{lev}}(\top, K)` is block upper triangular for {lean}`lev`. -/
 theorem blockTriangular_map_mk (hKJ : K ≤ J) {g : GL m R}
     (hg : g ∈ blockCongruenceSubgroup lev ⊤ K) :
     ((g : Matrix m m R).map (Ideal.Quotient.mk J)).BlockTriangular lev := fun i j h ↦ by
   simpa [Ideal.Quotient.eq_zero_iff_mem] using
     hKJ ((mem_blockCongruenceSubgroup_iff_of_le le_top).mp hg |>.1 h)
 
-/-- For `K ≤ J`, reduction modulo `J` maps `P_lev(⊤, K)` into the block triangular matrices over
-`R ⧸ J`. -/
+/-- For $`K \le J`, reduction modulo {lean}`J` maps $`P_{\operatorname{lev}}(\top, K)` into the
+block triangular matrices over $`R / J`. -/
 private theorem map_mem_blockTriangularGroup (hKJ : K ≤ J)
     (g : blockCongruenceSubgroup lev ⊤ K) :
     GeneralLinearGroup.map (Ideal.Quotient.mk J) (g : GL m R) ∈
@@ -191,8 +210,10 @@ private theorem map_mem_blockTriangularGroup (hKJ : K ≤ J)
   mem_blockTriangularGroup_iff.mpr (blockTriangular_map_mk hKJ g.property)
 
 variable (lev) in
-/-- The **diagonal blocks modulo `J`** of an element of `P_lev(⊤, K)`, for `K ≤ J`: the projection
-onto the Levi factor `∏ₐ GL {i // lev i = a} (R ⧸ J)`, through reduction modulo `J`. -/
+/-- The *diagonal blocks modulo {lean}`J`* of an element of $`P_{\operatorname{lev}}(\top, K)`, for
+$`K \le J`: the projection onto the Levi factor
+$`\prod_a \operatorname{GL}(\{i \mid \operatorname{lev}(i) = a\}, R / J)`, through reduction modulo
+{lean}`J`. -/
 def diagBlocks (hKJ : K ≤ J) :
     blockCongruenceSubgroup lev ⊤ K →* ((a : α) → GL {i // lev i = a} (R ⧸ J)) :=
   (BlockTriangularGroup.diagBlocks (R ⧸ J) lev).comp
@@ -200,7 +221,8 @@ def diagBlocks (hKJ : K ≤ J) :
       (blockCongruenceSubgroup lev ⊤ K)).codRestrict _ fun g ↦ by
         simpa only [MonoidHom.domRestrict_apply] using map_mem_blockTriangularGroup hKJ g)
 
-/-- The diagonal block `a` modulo `J` is the diagonal block `a`, reduced modulo `J`. -/
+/-- The diagonal block {lean}`a` modulo {lean}`J` is the diagonal block {lean}`a`, reduced modulo
+{lean}`J`. -/
 @[simp]
 theorem coe_diagBlocks_apply (hKJ : K ≤ J) (g : blockCongruenceSubgroup lev ⊤ K) (a : α) :
     (diagBlocks lev hKJ g a : Matrix {i // lev i = a} {i // lev i = a} (R ⧸ J)) =
@@ -210,7 +232,7 @@ theorem coe_diagBlocks_apply (hKJ : K ≤ J) (g : blockCongruenceSubgroup lev �
   ext i j
   simp [toSquareBlock_def]
 
-/-- The kernel of the diagonal blocks modulo `J` is `P_lev(J, K)`. -/
+/-- The kernel of the diagonal blocks modulo {lean}`J` is $`P_{\operatorname{lev}}(J, K)`. -/
 theorem ker_diagBlocks (hKJ : K ≤ J) :
     (diagBlocks lev hKJ).ker =
       (blockCongruenceSubgroup lev J K).subgroupOf (blockCongruenceSubgroup lev ⊤ K) := by
@@ -225,14 +247,15 @@ theorem ker_diagBlocks (hKJ : K ≤ J) :
     Ideal.Quotient.eq]
   exact ⟨fun h ↦ ⟨hg.1, h⟩, fun h ↦ h.2⟩
 
-/-- For `K ≤ J`, the block congruence subgroup `P_lev(J, K)` is normal in `P_lev(⊤, K)`. -/
+/-- For $`K \le J`, the block congruence subgroup $`P_{\operatorname{lev}}(J, K)` is normal in
+$`P_{\operatorname{lev}}(\top, K)`. -/
 theorem normal_subgroupOf (hKJ : K ≤ J) :
     ((blockCongruenceSubgroup lev J K).subgroupOf (blockCongruenceSubgroup lev ⊤ K)).Normal :=
   ker_diagBlocks (lev := lev) hKJ ▸ (diagBlocks lev hKJ).normal_ker
 
-/-- If `J` lies in the Jacobson radical, the diagonal blocks modulo `J` are arbitrary: every
-element of the Levi factor over `R ⧸ J` is the diagonal blocks modulo `J` of some element of
-`P_lev(⊤, K)`. -/
+/-- If {lean}`J` lies in the Jacobson radical, the diagonal blocks modulo {lean}`J` are arbitrary:
+every element of the Levi factor over $`R / J` is the diagonal blocks modulo {lean}`J` of some
+element of $`P_{\operatorname{lev}}(\top, K)`. -/
 theorem diagBlocks_surjective [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R) :
     Function.Surjective (diagBlocks lev hKJ) := by
   have := Fintype.ofFinite α
@@ -250,9 +273,11 @@ theorem diagBlocks_surjective [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jacob
   ext i j
   simp [x]
 
-/-- If `K ≤ J` and `J` lies in the Jacobson radical, the diagonal blocks modulo `J` identify the
-quotient of `P_lev(⊤, K)` by `P_lev(J, K)` with the Levi factor `∏ₐ GL {i // lev i = a} (R ⧸ J)`.
-The normality of `P_lev(J, K)` is `TauCeti.BlockCongruenceSubgroup.normal_subgroupOf`. -/
+/-- If $`K \le J` and {lean}`J` lies in the Jacobson radical, the diagonal blocks modulo {lean}`J`
+identify the quotient of $`P_{\operatorname{lev}}(\top, K)` by $`P_{\operatorname{lev}}(J, K)` with
+the Levi factor $`\prod_a \operatorname{GL}(\{i \mid \operatorname{lev}(i) = a\}, R / J)`. The
+normality of $`P_{\operatorname{lev}}(J, K)` is
+{name}`TauCeti.BlockCongruenceSubgroup.normal_subgroupOf`. -/
 noncomputable def quotientEquiv [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R)
     [((blockCongruenceSubgroup lev J K).subgroupOf (blockCongruenceSubgroup lev ⊤ K)).Normal] :
     blockCongruenceSubgroup lev ⊤ K ⧸
@@ -261,7 +286,7 @@ noncomputable def quotientEquiv [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jac
   (QuotientGroup.quotientMulEquivOfEq (ker_diagBlocks hKJ).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ (diagBlocks_surjective hKJ hJ))
 
-/-- The identification of the quotient sends a class to the diagonal blocks modulo `J` of a
+/-- The identification of the quotient sends a class to the diagonal blocks modulo {lean}`J` of a
 representative. -/
 @[simp]
 theorem quotientEquiv_mk [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R)
@@ -275,8 +300,9 @@ theorem quotientEquiv_mk [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R
 end BlockCongruenceSubgroup
 
 open BlockCongruenceSubgroup in
-/-- If `K ≤ J` and `J` lies in the Jacobson radical, the index of `P_lev(J, K)` in `P_lev(⊤, K)` is
-the order of the Levi factor `∏ₐ GL {i // lev i = a} (R ⧸ J)`. -/
+/-- If $`K \le J` and {lean}`J` lies in the Jacobson radical, the index of
+$`P_{\operatorname{lev}}(J, K)` in $`P_{\operatorname{lev}}(\top, K)` is the order of the Levi
+factor $`\prod_a \operatorname{GL}(\{i \mid \operatorname{lev}(i) = a\}, R / J)`. -/
 theorem relIndex_blockCongruenceSubgroup [Finite α] (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R) :
     (blockCongruenceSubgroup lev J K).relIndex (blockCongruenceSubgroup lev ⊤ K) =
       Nat.card ((a : α) → GL {i // lev i = a} (R ⧸ J)) := by
@@ -287,11 +313,12 @@ theorem relIndex_blockCongruenceSubgroup [Finite α] (hKJ : K ≤ J) (hJ : J ≤
 
 namespace BlockCongruenceSubgroup
 
-/-- **Iwahori decomposition of `P_lev(⊤, K)`.** If `K` lies in the Jacobson radical, every element
-of `P_lev(⊤, K)` is a product `U * D * N` of a block upper unitriangular matrix `U`, a block
-diagonal matrix `D` with unit determinant, and a block lower unitriangular matrix `N` whose entries
-below the diagonal blocks lie in `K`. For the identity ranking, this refines the two-factor
-Iwahori factorization `TauCeti.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul`. -/
+/-- *Iwahori decomposition of $`P_{\operatorname{lev}}(\top, K)`.* If {lean}`K` lies in the Jacobson
+radical, every element of $`P_{\operatorname{lev}}(\top, K)` is a product $`U \cdot D \cdot N` of a
+block upper unitriangular matrix $`U`, a block diagonal matrix $`D` with unit determinant, and a
+block lower unitriangular matrix $`N` whose entries below the diagonal blocks lie in {lean}`K`. For
+the identity ranking, this refines the two-factor Iwahori factorization
+{name}`TauCeti.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul`. -/
 theorem exists_blockUDL (hK : K ≤ Ring.jacobson R) {q : GL m R}
     (hq : q ∈ blockCongruenceSubgroup lev ⊤ K) :
     ∃ U D N : Matrix m m R, U.BlockUnitriangular lev ∧ D.BlockTriangular lev ∧
@@ -350,8 +377,8 @@ section Iwahori
 variable {m : Type*} [Fintype m] [LinearOrder m] {J K : Ideal R}
 
 /-- For the identity ranking of a linearly ordered index type, the block congruence subgroup
-`P_id(J, K)` is the Iwahori level: the invertible matrices that are upper triangular modulo `K`
-and upper unitriangular modulo `J`. -/
+$`P_{\operatorname{id}}(J, K)` is the Iwahori level: the invertible matrices that are upper
+triangular modulo {lean}`K` and upper unitriangular modulo {lean}`J`. -/
 theorem blockCongruenceSubgroup_id_eq_inf :
     blockCongruenceSubgroup (id : m → m) J K =
       upperTriangularCongruenceSubgroup m K ⊓ upperUnitriangularCongruenceSubgroup m J := by
@@ -375,8 +402,9 @@ section Sum
 variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
   {J K : Ideal R}
 
-/-- Membership in the block congruence subgroup of `m ⊕ n` ranked by `Sum.isRight`, for `K ≤ J`:
-writing `g = (A B; C D)` in blocks, `C ≡ 0` modulo `K`, and `A ≡ 1`, `D ≡ 1` modulo `J`. -/
+/-- Membership in the block congruence subgroup of $`m \oplus n` ranked by {name}`Sum.isRight`, for
+$`K \le J`: writing $`g = \begin{pmatrix} A & B \\ C & D \end{pmatrix}` in blocks, $`C \equiv 0`
+modulo {lean}`K`, and $`A \equiv 1`, $`D \equiv 1` modulo {lean}`J`. -/
 theorem mem_blockCongruenceSubgroup_isRight_iff (hKJ : K ≤ J) {g : GL (m ⊕ n) R} :
     g ∈ blockCongruenceSubgroup Sum.isRight J K ↔
       (∀ i j, (g : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₂₁ i j ∈ K) ∧
@@ -387,15 +415,16 @@ theorem mem_blockCongruenceSubgroup_isRight_iff (hKJ : K ≤ J) {g : GL (m ⊕ n
 
 namespace BlockCongruenceSubgroup
 
-/-- The **diagonal blocks modulo `J`** for the two blocks of `m ⊕ n`, for `K ≤ J`: the
-homomorphism `P(⊤, K) →* GL_m(R ⧸ J) × GL_n(R ⧸ J)` sending `(A B; C D)` to `A` and `D` modulo
-`J`. -/
+/-- The *diagonal blocks modulo {lean}`J`* for the two blocks of $`m \oplus n`, for $`K \le J`: the
+homomorphism from $`P(\top, K)` to $`\operatorname{GL}_m(R / J) \times \operatorname{GL}_n(R / J)`
+sending $`\begin{pmatrix} A & B \\ C & D \end{pmatrix}` to $`A` and $`D` modulo {lean}`J`. -/
 def sumDiagBlocks (hKJ : K ≤ J) :
     blockCongruenceSubgroup (Sum.isRight : m ⊕ n → Bool) ⊤ K →* GL m (R ⧸ J) × GL n (R ⧸ J) :=
   (sumIsRightLeviEquiv m n (R ⧸ J) : _ →* GL m (R ⧸ J) × GL n (R ⧸ J)).comp
     (diagBlocks Sum.isRight hKJ)
 
-/-- The first component of `sumDiagBlocks` is the upper-left block, reduced modulo `J`. -/
+/-- The first component of {name}`sumDiagBlocks` is the upper-left block, reduced modulo {lean}`J`.
+-/
 @[simp]
 theorem coe_sumDiagBlocks_fst (hKJ : K ≤ J)
     (g : blockCongruenceSubgroup (Sum.isRight : m ⊕ n → Bool) ⊤ K) :
@@ -404,7 +433,8 @@ theorem coe_sumDiagBlocks_fst (hKJ : K ≤ J)
   ext i j
   simp [sumDiagBlocks, toSquareBlock_def, toBlocks₁₁]
 
-/-- The second component of `sumDiagBlocks` is the lower-right block, reduced modulo `J`. -/
+/-- The second component of {name}`sumDiagBlocks` is the lower-right block, reduced modulo
+{lean}`J`. -/
 @[simp]
 theorem coe_sumDiagBlocks_snd (hKJ : K ≤ J)
     (g : blockCongruenceSubgroup (Sum.isRight : m ⊕ n → Bool) ⊤ K) :
@@ -413,22 +443,22 @@ theorem coe_sumDiagBlocks_snd (hKJ : K ≤ J)
   ext i j
   simp [sumDiagBlocks, toSquareBlock_def, toBlocks₂₂]
 
-/-- The kernel of `sumDiagBlocks` is `P(J, K)`. -/
+/-- The kernel of {name}`sumDiagBlocks` is $`P(J, K)`. -/
 theorem ker_sumDiagBlocks (hKJ : K ≤ J) :
     (sumDiagBlocks (m := m) (n := n) hKJ).ker =
       (blockCongruenceSubgroup Sum.isRight J K).subgroupOf
         (blockCongruenceSubgroup Sum.isRight ⊤ K) := by
   rw [sumDiagBlocks, MonoidHom.ker_mulEquiv_comp, ker_diagBlocks]
 
-/-- If `J` lies in the Jacobson radical, `sumDiagBlocks` is surjective. -/
+/-- If {lean}`J` lies in the Jacobson radical, {name}`sumDiagBlocks` is surjective. -/
 theorem sumDiagBlocks_surjective (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R) :
     Function.Surjective (sumDiagBlocks (m := m) (n := n) hKJ) :=
   (sumIsRightLeviEquiv m n (R ⧸ J)).surjective.comp (diagBlocks_surjective hKJ hJ)
 
-/-- If `K ≤ J` and `J` lies in the Jacobson radical, the upper-left and lower-right blocks modulo
-`J` identify the quotient of `P(⊤, K)` by `P(J, K)` with `GL_m(R ⧸ J) × GL_n(R ⧸ J)`. For `m = n`,
-`J = 𝔭 ^ b` and `K = 𝔭 ^ c` this is the diamond quotient `P(0, c) ⧸ P(b, c)` of the Siegel
-levels. -/
+/-- If $`K \le J` and {lean}`J` lies in the Jacobson radical, the upper-left and lower-right blocks
+modulo {lean}`J` identify the quotient of $`P(\top, K)` by $`P(J, K)` with
+$`\operatorname{GL}_m(R / J) \times \operatorname{GL}_n(R / J)`. For $`m = n`, $`J = \mathfrak{p}^b`
+and $`K = \mathfrak{p}^c` this is the diamond quotient $`P(0, c) / P(b, c)` of the Siegel levels. -/
 noncomputable def sumQuotientEquiv (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R)
     [((blockCongruenceSubgroup (Sum.isRight : m ⊕ n → Bool) J K).subgroupOf
       (blockCongruenceSubgroup Sum.isRight ⊤ K)).Normal] :
@@ -439,7 +469,7 @@ noncomputable def sumQuotientEquiv (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R)
   (quotientEquiv hKJ hJ).trans (sumIsRightLeviEquiv m n (R ⧸ J))
 
 /-- The identification of the quotient sends a class to the upper-left and lower-right blocks
-modulo `J` of a representative. -/
+modulo {lean}`J` of a representative. -/
 @[simp]
 theorem sumQuotientEquiv_mk (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R)
     [((blockCongruenceSubgroup (Sum.isRight : m ⊕ n → Bool) J K).subgroupOf
@@ -454,8 +484,9 @@ theorem sumQuotientEquiv_mk (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R)
 end BlockCongruenceSubgroup
 
 open BlockCongruenceSubgroup in
-/-- If `K ≤ J` and `J` lies in the Jacobson radical, the index of `P(J, K)` in `P(⊤, K)` for the two
-blocks of `m ⊕ n` is `#GL_m(R ⧸ J) · #GL_n(R ⧸ J)`. -/
+/-- If $`K \le J` and {lean}`J` lies in the Jacobson radical, the index of $`P(J, K)` in
+$`P(\top, K)` for the two blocks of $`m \oplus n` is
+$`\#\operatorname{GL}_m(R / J) \cdot \#\operatorname{GL}_n(R / J)`. -/
 theorem relIndex_blockCongruenceSubgroup_isRight (hKJ : K ≤ J) (hJ : J ≤ Ring.jacobson R) :
     (blockCongruenceSubgroup (Sum.isRight : m ⊕ n → Bool) J K).relIndex
         (blockCongruenceSubgroup Sum.isRight ⊤ K) =

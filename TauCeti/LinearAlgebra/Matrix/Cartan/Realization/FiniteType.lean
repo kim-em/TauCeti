@@ -10,18 +10,20 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Realisation
 -- Access the canonical construction for its projection lemmas and matrix conversion.
 import all Mathlib.LinearAlgebra.Matrix.Cartan.Realisation
 
+set_option doc.verso true
+
 /-!
 # Finite-type comparison of Cartan realizations
 
-Mathlib's `CartanMatrix.Realisation` gives a realization in this sense by using its perfect
+Mathlib's {name}`CartanMatrix.Realisation` gives a realization in this sense by using its perfect
 pairing to regard roots as functionals. Its matrix convention is the transpose of ours:
-Mathlib indexes rows by roots, whereas `TauCeti.CartanRealization` indexes rows by coroots.
-Every minimal realization of a finite Cartan matrix `A` in our coroot-row convention agrees
-uniquely with the conversion of Mathlib's canonical realization of `A.transpose`.
+Mathlib indexes rows by roots, whereas {name}`TauCeti.CartanRealization` indexes rows by coroots.
+Every minimal realization of a finite Cartan matrix $`A` in our coroot-row convention agrees
+uniquely with the conversion of Mathlib's canonical realization of $`A^{\mathsf{T}}`.
 
-The mathematical source is V. G. Kac, *Infinite-dimensional Lie algebras*, third edition,
+The mathematical source is V. G. Kac, _Infinite-dimensional Lie algebras_, third edition,
 §1.1, Proposition 1.1, specialized to nonsingular matrices. The finite-type comparison uses
-Mathlib's `CartanMatrix.Realisation` and `Matrix.IsFiniteCartan.toRealisation`.
+Mathlib's {name}`CartanMatrix.Realisation` and {name}`Matrix.IsFiniteCartan.toRealisation`.
 -/
 
 public section
@@ -34,8 +36,9 @@ variable {I K M N : Type*} [Fintype I] [DecidableEq I] [Field K] [CharZero K]
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   (rl : Realisation I K M N)
 
-/-- Regard Mathlib's roots as functionals using its perfect pairing. The transpose accounts
-for the convention that a `CartanRealization` has coroots as rows and roots as columns. -/
+/-- Regard Mathlib's roots as functionals using its perfect pairing. The transpose accounts for the
+convention that a {name (full := TauCeti.CartanRealization)}`CartanRealization` has coroots as rows
+and roots as columns. -/
 def toCartanRealization :
     TauCeti.CartanRealization (rl.matrix.transpose.map (Int.cast : ℤ → K)) N where
   coroot := rl.sCoroot
@@ -116,7 +119,7 @@ theorem isMinimal_toRealisation_toCartanRealization
   rw [hb, Basis.span_eq]
 
 /-- Mathlib's canonical realization of the transposed matrix, converted to the coroot-row
-convention. Its Cartan matrix is `A`, not `A.transpose`. -/
+convention. Its Cartan matrix is {lean}`A`, not {lean}`A.transpose`. -/
 noncomputable def toCartanRealization :
     TauCeti.CartanRealization (A.map (Int.cast : ℤ → K)) (I → K) :=
   -- toRealisation_matrix identifies the canonical matrix with A.transpose, and the second

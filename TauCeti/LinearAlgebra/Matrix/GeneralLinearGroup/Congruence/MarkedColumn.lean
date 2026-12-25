@@ -8,18 +8,22 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.Divisibility
 
+set_option doc.verso true
+
 /-!
 # Changing the marked lattice in a congruence level
 
-If a matrix fixes a marked column modulo `τ`, dilating the corresponding coordinate by `τ`
-conjugates it to another integral matrix, now fixing the marked row modulo `τ`. This calculation
-is used for the local invariance of the theta-lift operator `Up`
-(`Representation.upOperator_fixed_of_col_eq`).
+If a matrix fixes a marked column modulo $`\tau`, dilating the corresponding coordinate by $`\tau`
+conjugates it to another integral matrix, now fixing the marked row modulo $`\tau`. This calculation
+is used for the local invariance of the theta-lift operator $`\operatorname{Up}`
+({name (scope := "TauCeti.NumberTheory.ThetaLift.Level.SourceLevel")}`Representation.upOperator_fixed_of_col_eq`).
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean`, declarations
-`New.IsSplitLevel.exists_inclGL_eq_conj_diagNInv`.
+[grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean][LiftLawsModuloN], declarations the source's
+lemma at split levels writing the inclusion into GL as a conjugate by an inverse diagonal matrix.
+
+[LiftLawsModuloN]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean
 -/
 
 public section
@@ -28,10 +32,10 @@ open Matrix TauCeti
 
 namespace Matrix.GeneralLinearGroup
 
-/-- If `a` fixes the marked column modulo a principal congruence ideal `(τ)`, then conjugation
-by the diagonal matrix with entry `τ` at that coordinate lifts to an integral invertible matrix
-whose marked row is the standard row modulo `(τ)`. The scaling element must be a
-nonzerodivisor in the integral ring and a unit in the ambient algebra. -/
+/-- If {lean}`a` fixes the marked column modulo a principal congruence ideal $`(\tau)`, then
+conjugation by the diagonal matrix with entry {lean}`τ` at that coordinate lifts to an integral
+invertible matrix whose marked row is the standard row modulo $`(\tau)`. The scaling element must be
+a nonzerodivisor in the integral ring and a unit in the ambient algebra. -/
 theorem exists_map_eq_diagGL_mul_mul_inv_of_col_eq
     {A F R ι : Type*} [CommRing A] [CommRing F] [CommRing R] [Algebra A F]
     [Fintype ι] [DecidableEq ι] (a : GL ι A) (red : A →+* R) (l : ι) {τ : A} (u : Fˣ)

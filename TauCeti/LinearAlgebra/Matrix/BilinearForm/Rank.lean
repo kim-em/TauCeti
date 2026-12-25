@@ -13,34 +13,40 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Localization
 import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and rank of Gram matrices of bilinear forms
 
-Given a finite family `v : ι → N` in an `R`-module `N` equipped with a bilinear form `ω`, the
-Gram matrix `ε = LinearMap.BilinForm.toMatrixAux v ω` acts on `x : ι → R` via
-`(ε *ᵥ x) i = ω (v i) (V x)`, where `V = Fintype.linearCombination R v`.
+Given a finite family $`v : \iota \to N` in an $`R`-module $`N` equipped with a bilinear form
+$`\omega`, the Gram matrix $`\varepsilon = ` {name}`LinearMap.BilinForm.toMatrixAux` applied to $`v`
+and $`\omega` acts on $`x : \iota \to R` via $`(\varepsilon *_v x)(i) = \omega(v(i), V(x))`, where
+$`V`, the map {name}`Fintype.linearCombination` for $`R` and $`v`.
 
-Over a commutative semiring, when `ω` is right-separating and `v` spans `N`, the kernel of
-`ε.mulVecLin` equals `LinearMap.ker V`. Over a commutative ring the rank of `ε` then equals
-`Module.finrank R N`. For a domain `R` with fraction field `K`, it suffices that the image of
-`v` spans `K ⊗[R] N` over `K`. Right separation then gives the kernel equality over `R`, and the
-Gram matrix mapped to `K` has rank `Module.finrank R N`. For example, an integral family need
-only span after extension from `ℤ` to `ℚ`.
+Over a commutative semiring, when $`\omega` is right-separating and $`v` spans $`N`, the kernel of
+{name}`Matrix.mulVecLin` applied to $`\varepsilon` equals {name}`LinearMap.ker` of $`V`. Over a
+commutative ring the rank of $`\varepsilon` then equals $`\operatorname{finrank}_R N`. For a domain
+$`R` with fraction field $`K`, it suffices that the image of $`v` spans $`K \otimes_{R} N` over
+$`K`. Right separation then gives the kernel equality over $`R`, and the Gram matrix mapped to
+$`K` has rank $`\operatorname{finrank}_R N`. For example, an integral family need only span after
+extension from $`\mathbb{Z}` to $`\mathbb{Q}`.
 
 ## Main results
 
-* `LinearMap.BilinForm.toMatrixAux_mulVec_apply`: `(ε *ᵥ x) i = ω (v i) (V x)`.
-* `LinearMap.BilinForm.ker_toMatrixAux_mulVecLin_eq_ker_linearCombination` and
-  `LinearMap.BilinForm.rank_toMatrixAux_eq_finrank`: kernel over a commutative semiring and rank
-  over a commutative ring.
-* `LinearMap.BilinForm.ker_toMatrixAux_mulVecLin_eq_ker_linearCombination_of_span_baseChange` and
-  `LinearMap.BilinForm.rank_toMatrixAux_map_eq_finrank`: kernel over a domain `R` and rank
-  over its fraction field `K`.
+* {forward}`LinearMap.BilinForm.toMatrixAux_mulVec_apply`:
+  $`(\varepsilon *_v x)(i) = \omega(v(i), V(x))`.
+* {forward}`LinearMap.BilinForm.ker_toMatrixAux_mulVecLin_eq_ker_linearCombination` and
+  {forward}`LinearMap.BilinForm.rank_toMatrixAux_eq_finrank`: kernel over a commutative semiring and
+  rank over a commutative ring.
+* {forward}`LinearMap.BilinForm.ker_toMatrixAux_mulVecLin_eq_ker_linearCombination_of_span_baseChange`
+  and {forward}`LinearMap.BilinForm.rank_toMatrixAux_map_eq_finrank`: kernel over a domain $`R` and
+  rank over its fraction field $`K`.
 
 ## References
 
-* Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math.
+* Y. Mizuno, _q-Painlevé equations on cluster Poisson varieties via toric geometry_, Selecta Math.
   (N.S.) 30 (2024), article 19, Proposition 3.8.
 -/
 
@@ -50,7 +56,8 @@ open Matrix Module TensorProduct
 
 namespace LinearMap.BilinForm
 
-/-- Multiplying the Gram matrix `ε_{i l} = ω (v i) (v l)` by `x` computes `ω (v i) (V x)`. -/
+/-- Multiplying the Gram matrix $`\varepsilon_{i l} = \omega(v(i), v(l))` by {lean}`x` computes
+$`\omega(v(i), V(x))`. -/
 @[simp]
 theorem toMatrixAux_mulVec_apply {R N ι : Type*} [CommSemiring R] [AddCommMonoid N] [Module R N]
     [Fintype ι] (ω : LinearMap.BilinForm R N) (v : ι → N) (x : ι → R) (i : ι) :
@@ -58,8 +65,8 @@ theorem toMatrixAux_mulVec_apply {R N ι : Type*} [CommSemiring R] [AddCommMonoi
       ω (v i) (Fintype.linearCombination R v x) := by
   simp [Matrix.mulVec, dotProduct, Fintype.linearCombination_apply, mul_comm]
 
-/-- If `ω` is right-separating and `v` spans `N`, then the kernel of the Gram matrix `ε`
-equals `ker V`. -/
+/-- If {lean}`ω` is right-separating and {lean}`v` spans {lean}`N`, then the kernel of the Gram
+matrix $`\varepsilon` equals $`\ker V`. -/
 theorem ker_toMatrixAux_mulVecLin_eq_ker_linearCombination {R N ι : Type*}
     [CommSemiring R] [AddCommMonoid N] [Module R N] [Fintype ι]
     {ω : LinearMap.BilinForm R N} (hω : ω.SeparatingRight) {v : ι → N}
@@ -76,8 +83,8 @@ theorem ker_toMatrixAux_mulVecLin_eq_ker_linearCombination {R N ι : Type*}
     ext i
     simp [hx]
 
-/-- Over a commutative ring, if `ω` is right-separating and `v` spans `N`, then the Gram matrix
-`ε` has rank equal to `finrank R N`. -/
+/-- Over a commutative ring, if {lean}`ω` is right-separating and {lean}`v` spans {lean}`N`, then
+the Gram matrix $`\varepsilon` has rank equal to {lean}`finrank R N`. -/
 theorem rank_toMatrixAux_eq_finrank {R N ι : Type*}
     [CommRing R] [AddCommGroup N] [Module R N] [Finite ι]
     {ω : LinearMap.BilinForm R N} (hω : ω.SeparatingRight) {v : ι → N}
@@ -102,8 +109,9 @@ section FractionField
 variable {R K N ι : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K] [AddCommGroup N] [Module R N] [Fintype ι]
 
-/-- Over `R`, if `ω` is right-separating and the image of `v` spans `K ⊗[R] N` over `K`,
-then the kernel of the Gram matrix `ε` equals `ker V`. -/
+/-- Over {lean}`R`, if {lean}`ω` is right-separating and the image of {lean}`v` spans
+$`K \otimes_{R} N` over {lean}`K`, then the kernel of the Gram matrix $`\varepsilon` equals
+$`\ker V`. -/
 theorem ker_toMatrixAux_mulVecLin_eq_ker_linearCombination_of_span_baseChange
     {ω : LinearMap.BilinForm R N}
     (hω : ω.SeparatingRight) {v : ι → N}
@@ -141,8 +149,8 @@ theorem ker_toMatrixAux_mulVecLin_eq_ker_linearCombination_of_span_baseChange
     simp [hx]
 
 omit [Fintype ι] in
-/-- If `ω` is right-separating and the image of `v` spans `K ⊗[R] N` over `K`, then the
-Gram matrix over the fraction field has rank equal to `finrank R N`. -/
+/-- If {lean}`ω` is right-separating and the image of {lean}`v` spans $`K \otimes_{R} N` over
+{lean}`K`, then the Gram matrix over the fraction field has rank equal to {lean}`finrank R N`. -/
 theorem rank_toMatrixAux_map_eq_finrank [Finite ι]
     {ω : LinearMap.BilinForm R N} (hω : ω.SeparatingRight) {v : ι → N}
     (hspan : Submodule.span K (Set.range fun i ↦ (1 : K) ⊗ₜ[R] v i) = ⊤) :

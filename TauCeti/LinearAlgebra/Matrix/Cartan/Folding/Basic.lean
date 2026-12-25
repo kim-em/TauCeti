@@ -12,78 +12,94 @@ import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The folded Cartan matrix of a diagram automorphism
 
-Let `B : Matrix I I ℤ` be positive definite with diagonal entries `2` and nonpositive off-diagonal
-entries, the Cartan matrix of a simply laced Dynkin diagram, possibly disconnected, and let
-`σ : Equiv.Perm I` be a diagram automorphism, `B.reindex σ σ = B`. For a `σ`-orbit `O` of
-vertices, an element of `Quotient (Equiv.Perm.SameCycle.setoid σ)`, put
+Let {forward_lean}`(B : Matrix I I ℤ)` be positive definite with diagonal entries $`2` and
+nonpositive off-diagonal entries, the Cartan matrix of a simply laced Dynkin diagram, possibly
+disconnected, and let {forward_lean}`(σ : Equiv.Perm I)` be a diagram automorphism,
+{forward_lean}`Matrix.reindex (σ : Equiv.Perm I) σ (B : Matrix I I ℤ) = B`. For a $`\sigma`-orbit
+$`O` of vertices, an element of {forward_lean}`Quotient (Equiv.Perm.SameCycle.setoid σ)`, put
 
-`d_O = ∑_{i ∈ O} B i i₀`  for `i₀ ∈ O`,  and  `c_O = 2 / d_O`.
+$`d_O = \sum_{i \in O} B i i_0`  for $`i_0 \in O`,  and  $`c_O = 2 / d_O`.
 
-The column sum `d_O` does not depend on `i₀ ∈ O`. The induced graph on `O` is regular of degree
-`2 - d_O`, and positive definiteness of `B` at the orbit sum `∑_{i ∈ O} αᵢ` forces
-`d_O ∈ {1, 2}`, so `c_O ∈ {2, 1}` is an integer with `c_O d_O = 2`. The folded Cartan matrix,
-with rows `O` and columns `P`, is
+The column sum $`d_O` does not depend on $`i_0 \in O`. The induced graph on $`O` is regular of
+degree $`2 - d_O`, and positive definiteness of $`B` at the orbit sum $`\sum_{i \in O} \alpha_i`
+forces $`d_O \in \{1, 2\}`, so $`c_O \in \{2, 1\}` is an integer with $`c_O d_O = 2`. The folded
+Cartan matrix, with rows $`O` and columns $`P`, is
 
-`C_{O,P} = c_O ∑_{i ∈ O} B i j`  for `j ∈ P`,
+$`C_{O,P} = c_O \sum_{i \in O} B i j`  for $`j \in P`,
 
-which does not depend on the choice of `j ∈ P`. It has diagonal entries `2` and nonpositive
+which does not depend on the choice of $`j \in P`. It has diagonal entries $`2` and nonpositive
 off-diagonal entries.
 
-The symmetrization of `C` is explicit. Reading a vertex `i` as the simple root `αᵢ`, the folded
-simple root of `O` is `β_O = |O|⁻¹ ∑_{i ∈ O} αᵢ` (`Equiv.Perm.orbitMean`), and the folded Gram
-matrix `G_{O,P} = ⟪β_O, β_P⟫` (`Matrix.foldedGramMatrix`) is the Gram matrix of these vectors for
-the form of `B`. Since the `β_O` are linearly independent, `G` is positive definite. Since the
-column sums of `B` over an orbit are constant along the orbits, `G_{O,P} = |O|⁻¹ ∑_{i ∈ O} B i j`
-for `j ∈ P`, and multiplying row `O` of `C` by the positive rational
+The symmetrization of $`C` is explicit. Reading a vertex $`i` as the simple root $`\alpha_i`, the
+folded simple root of $`O` is $`\beta_O = |O|^{-1} \sum_{i \in O} \alpha_i`
+({name}`Equiv.Perm.orbitMean`), and the folded Gram matrix
+$`G_{O,P} = \langle \beta_O, \beta_P \rangle` ({forward}`Matrix.foldedGramMatrix`) is the Gram
+matrix of these vectors for the form of $`B`. Since the $`\beta_O` are linearly independent, $`G` is
+positive definite. Since the column sums of $`B` over an orbit are constant along the orbits,
+$`G_{O,P} = |O|^{-1} \sum_{i \in O} B i j` for $`j \in P`, and multiplying row $`O` of $`C` by the
+positive rational
 
-`δ_O = (c_O |O|)⁻¹ = d_O / (2 |O|)`  (`Matrix.foldingSymmetrizer`)
+$`\delta_O = (c_O |O|)^{-1} = d_O / (2 |O|)`  ({forward}`Matrix.foldingSymmetrizer`)
 
-gives `G`. In particular `C_{O,P} = 2 ⟪β_O, β_P⟫ / ⟪β_O, β_O⟫`, the usual formula for the Cartan
-integers of a root system with simple roots `β_O`.
+gives $`G`. In particular
+$`C_{O,P} = 2 \langle \beta_O, \beta_P \rangle / \langle \beta_O, \beta_O \rangle`, the usual
+formula for the Cartan integers of a root system with simple roots $`\beta_O`.
 
-For instance, for the reversal of `A₃` the orbits `O = {1, 3}` and `P = {2}` both have column sum
-`d = 2`, so `c_O = c_P = 1`, and `C` has rows `(2, -2)` and `(-1, 2)`, a rank-two Cartan matrix with
-a double edge. The folded simple roots `β_O = (α₁ + α₃) / 2` and `β_P = α₂` have
-`⟪β_O, β_O⟫ = 1`, `⟪β_O, β_P⟫ = -1` and `⟪β_P, β_P⟫ = 2`, and the symmetrizer `(1/2, 1)` carries
-`C` to this Gram matrix.
+For instance, for the reversal of $`A_3` the orbits $`O = \{1, 3\}` and $`P = \{2\}` both have
+column sum $`d = 2`, so $`c_O = c_P = 1`, and $`C` has rows $`(2, -2)` and $`(-1, 2)`, a rank-two
+Cartan matrix with a double edge. The folded simple roots $`\beta_O = (\alpha_1 + \alpha_3) / 2` and
+$`\beta_P = \alpha_2` have $`\langle \beta_O, \beta_O \rangle = 1`,
+$`\langle \beta_O, \beta_P \rangle = -1` and $`\langle \beta_P, \beta_P \rangle = 2`, and the
+symmetrizer $`(1/2, 1)` carries $`C` to this Gram matrix.
 
-The file also proves the orbit string bound behind the higher Serre relations of the folded
-frame: if `α_j + ∑_{i ∈ O} sᵢ αᵢ` has norm two for some `s ≥ 0` and `j ∉ O`, then
-`∑_{i ∈ O} sᵢ ≤ -c_O ∑_{i ∈ O} B i j`. The Laplacian bound `Matrix.IsSymm.mul_sum_sq_le` turns
-the norm-two condition into `∑ sᵢ² ≤ c_O ∑ sᵢ (-B i j)`, and an elementary termwise inequality
-gives the claim.
+The file also proves the orbit string bound behind the higher Serre relations of the folded frame:
+if $`\alpha_j + \sum_{i \in O} s_i \alpha_i` has norm two for some $`s \ge 0` and $`j \notin O`,
+then $`\sum_{i \in O} s_i \le -c_O \sum_{i \in O} B i j`. The Laplacian bound
+{name}`Matrix.IsSymm.mul_sum_sq_le` turns the norm-two condition into
+$`\sum s_i^2 \le c_O \sum s_i (-B i j)`, and an elementary termwise inequality gives the claim.
 
 ## Main definitions
 
-* `Matrix.foldingScale B σ O`: the scale `c_O = 2 / d_O`.
-* `Matrix.foldedCartanMatrix B σ`: the folded Cartan matrix `C`.
-* `Matrix.foldedGramMatrix B σ`: the Gram matrix `⟪β_O, β_P⟫` of the folded simple roots.
-* `Matrix.foldingSymmetrizer B σ`: the symmetrizer `δ_O = (c_O |O|)⁻¹`.
+* {forward}`Matrix.foldingScale` applied to B, σ and O: the scale $`c_O = 2 / d_O`.
+* {forward}`Matrix.foldedCartanMatrix` applied to B and σ: the folded Cartan matrix $`C`.
+* {forward}`Matrix.foldedGramMatrix` applied to B and σ: the Gram matrix
+  $`\langle \beta_O, \beta_P \rangle` of the folded simple roots.
+* {forward}`Matrix.foldingSymmetrizer` applied to B and σ: the symmetrizer
+  $`\delta_O = (c_O |O|)^{-1}`.
 
 ## Main results
 
-* `Matrix.sum_apply_eq_of_sameCycle`: column sums over an orbit are constant along `σ`-cycles.
-* `Matrix.sum_sameCycle_out_eq_one_or_eq_two`: `d_O ∈ {1, 2}`.
-* `Matrix.foldingScale_mul_sum`, `Matrix.foldingScale_pos`,
-  `Matrix.foldingScale_eq_one_or_eq_two`: `c_O d_O = 2`, `c_O > 0` and `c_O ∈ {1, 2}`.
-* `Matrix.foldingScale_eq_of_sameCycle`: `c_O` may be computed at any `i₀ ∈ O`.
-* `Matrix.foldedCartanMatrix_apply_of_sameCycle`: `C_{O,P}` may be computed at any `j ∈ P`.
-* `Matrix.foldedCartanMatrix_apply_self`, `Matrix.foldedCartanMatrix_nonpos`: `C` has diagonal
-  entries `2` and nonpositive off-diagonal entries.
-* `Matrix.posDef_foldedGramMatrix`: the folded Gram matrix of a positive definite `B` is positive
-  definite.
-* `Matrix.foldedGramMatrix_apply_eq_sum_div_card`: `⟪β_O, β_P⟫ = |O|⁻¹ ∑_{i ∈ O} B i j` for `j ∈ P`.
-* `Matrix.foldingSymmetrizer_mul_foldedCartanMatrix`: `δ_O C_{O,P} = ⟪β_O, β_P⟫`.
-* `Matrix.foldedCartanMatrix_apply_eq_two_mul_div`: `C_{O,P} = 2 ⟪β_O, β_P⟫ / ⟪β_O, β_O⟫`.
-* `Matrix.IsSymm.sum_le_of_mem_normTwoShell`: the orbit string bound.
+* {forward}`Matrix.sum_apply_eq_of_sameCycle`: column sums over an orbit are constant along
+  $`\sigma`-cycles.
+* {forward}`Matrix.sum_sameCycle_out_eq_one_or_eq_two`: $`d_O \in \{1, 2\}`.
+* {forward}`Matrix.foldingScale_mul_sum`, {forward}`Matrix.foldingScale_pos`,
+  {forward}`Matrix.foldingScale_eq_one_or_eq_two`: $`c_O d_O = 2`, $`c_O > 0` and
+  $`c_O \in \{1, 2\}`.
+* {forward}`Matrix.foldingScale_eq_of_sameCycle`: $`c_O` may be computed at any $`i_0 \in O`.
+* {forward}`Matrix.foldedCartanMatrix_apply_of_sameCycle`: $`C_{O,P}` may be computed at any
+  $`j \in P`.
+* {forward}`Matrix.foldedCartanMatrix_apply_self`, {forward}`Matrix.foldedCartanMatrix_nonpos`: $`C`
+  has diagonal entries $`2` and nonpositive off-diagonal entries.
+* {forward}`Matrix.posDef_foldedGramMatrix`: the folded Gram matrix of a positive definite $`B` is
+  positive definite.
+* {forward}`Matrix.foldedGramMatrix_apply_eq_sum_div_card`:
+  $`\langle \beta_O, \beta_P \rangle = |O|^{-1} \sum_{i \in O} B i j` for $`j \in P`.
+* {forward}`Matrix.foldingSymmetrizer_mul_foldedCartanMatrix`:
+  $`\delta_O C_{O,P} = \langle \beta_O, \beta_P \rangle`.
+* {forward}`Matrix.foldedCartanMatrix_apply_eq_two_mul_div`:
+  $`C_{O,P} = 2 \langle \beta_O, \beta_P \rangle / \langle \beta_O, \beta_O \rangle`.
+* {forward}`Matrix.IsSymm.sum_le_of_mem_normTwoShell`: the orbit string bound.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.9, for the fixed points of a diagram automorphism, the folded generators and the folded
   Cartan matrix.
 -/
@@ -100,11 +116,12 @@ section CartanMatrix
 
 variable {I : Type*} [Fintype I] [DecidableEq I] (B : Matrix I I ℤ) (σ : Equiv.Perm I)
 
-/-- The folding scale `c_O = 2 / d_O` of a `σ`-orbit `O` of vertices, where
-`d_O = ∑_{i ∈ O} B i i₀` is computed at the representative `i₀ = O.out`. When `B` is positive
-definite with diagonal entries `2`, nonpositive off-diagonal entries, and invariant under `σ`, the
-column sum `d_O` is `1` or `2` (`Matrix.sum_sameCycle_out_eq_one_or_eq_two`) and any `i₀ ∈ O`
-gives the same value (`Matrix.foldingScale_eq_of_sameCycle`). -/
+/-- The folding scale $`c_O = 2 / d_O` of a {lean}`σ`-orbit {lean}`O` of vertices, where
+$`d_O = \sum_{i \in O} B i i_0` is computed at the representative $`i_0`, namely {lean}`O.out`. When
+{lean}`B` is positive definite with diagonal entries $`2`, nonpositive off-diagonal entries, and
+invariant under {lean}`σ`, the column sum $`d_O` is $`1` or $`2`
+({forward}`Matrix.sum_sameCycle_out_eq_one_or_eq_two`) and any $`i_0 \in O` gives the same value
+({forward}`Matrix.foldingScale_eq_of_sameCycle`). -/
 noncomputable def foldingScale (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) : ℤ :=
   2 / ∑ i with σ.SameCycle i O.out, B i O.out
 
@@ -112,10 +129,11 @@ theorem foldingScale_def (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
     B.foldingScale σ O = 2 / ∑ i with σ.SameCycle i O.out, B i O.out :=
   (rfl)
 
-/-- The folded Cartan matrix of a diagram automorphism `σ` of `B`, indexed by the `σ`-orbits of
-vertices, with `H` rows and `E` columns: `C_{O,P} = c_O ∑_{i ∈ O} B i j`, computed at the
-representative `j = P.out`. For a `σ`-invariant `B`, any `j ∈ P` gives the same value
-(`Matrix.foldedCartanMatrix_apply_of_sameCycle`). -/
+/-- The folded Cartan matrix of a diagram automorphism {lean}`σ` of {lean}`B`, indexed by the
+{lean}`σ`-orbits of vertices, with $`H` rows and $`E` columns:
+$`C_{O,P} = c_O \sum_{i \in O} B i j`, computed at the representative $`j = P.\mathrm{out}`. For a
+{lean}`σ`-invariant {lean}`B`, any $`j \in P` gives the same value
+({forward}`Matrix.foldedCartanMatrix_apply_of_sameCycle`). -/
 noncomputable def foldedCartanMatrix :
     Matrix (Quotient (Equiv.Perm.SameCycle.setoid σ)) (Quotient (Equiv.Perm.SameCycle.setoid σ))
       ℤ :=
@@ -127,7 +145,8 @@ theorem foldedCartanMatrix_apply (O P : Quotient (Equiv.Perm.SameCycle.setoid σ
 
 variable {B σ}
 
-/-- For a `σ`-invariant `B`, the column sums over an orbit are constant along `σ`-cycles. -/
+/-- For a {lean}`σ`-invariant {lean}`B`, the column sums over an orbit are constant along
+{lean}`σ`-cycles. -/
 theorem sum_apply_eq_of_sameCycle (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) {j j' : I} (h : σ.SameCycle j j') :
     ∑ i with σ.SameCycle i O.out, B i j = ∑ i with σ.SameCycle i O.out, B i j' := by
@@ -140,30 +159,32 @@ theorem sum_apply_eq_of_sameCycle (hσ : B.reindex σ σ = B)
     exact (sum_congr rfl fun i _ ↦ (apply_apply_of_reindex_eq hσ i _).symm).trans
       (σ.sum_filter_sameCycle_comp O.out (B · (σ ((σ ^ n) j))))
 
-/-- The folded Cartan matrix may be computed at any vertex `j` of the column orbit `P`. -/
+/-- The folded Cartan matrix may be computed at any vertex {lean}`j` of the column orbit {lean}`P`.
+-/
 theorem foldedCartanMatrix_apply_of_sameCycle (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) {P : Quotient (Equiv.Perm.SameCycle.setoid σ)}
     {j : I} (hj : σ.SameCycle j P.out) :
     B.foldedCartanMatrix σ O P = B.foldingScale σ O * ∑ i with σ.SameCycle i O.out, B i j := by
   rw [foldedCartanMatrix_apply, sum_apply_eq_of_sameCycle hσ O hj]
 
-/-- The folding scale may be computed at any vertex `i₀` of the orbit `O`. -/
+/-- The folding scale may be computed at any vertex {lean}`i₀` of the orbit {lean}`O`. -/
 theorem foldingScale_eq_of_sameCycle (hσ : B.reindex σ σ = B)
     {O : Quotient (Equiv.Perm.SameCycle.setoid σ)} {i₀ : I} (hi₀ : σ.SameCycle i₀ O.out) :
     B.foldingScale σ O = 2 / ∑ i with σ.SameCycle i O.out, B i i₀ := by
   rw [foldingScale_def, sum_apply_eq_of_sameCycle hσ O hi₀]
 
-/-- For a symmetric `σ`-invariant `B`, the row sums over an orbit `O` at a vertex of `O` are
-`d_O`. -/
+/-- For a symmetric {lean}`σ`-invariant {lean}`B`, the row sums over an orbit {lean}`O` at a vertex
+of {lean}`O` are $`d_O`. -/
 theorem sum_apply_eq_of_sameCycle_out (hB : B.IsSymm) (hσ : B.reindex σ σ = B)
     {O : Quotient (Equiv.Perm.SameCycle.setoid σ)} {i : I} (hi : σ.SameCycle i O.out) :
     ∑ i' with σ.SameCycle i' O.out, B i i' = ∑ i' with σ.SameCycle i' O.out, B i' O.out := by
   rw [← sum_apply_eq_of_sameCycle hσ O hi]
   exact sum_congr rfl fun i' _ ↦ hB.apply i' i
 
-/-- For positive definite `σ`-invariant `B` with diagonal entries `2` and nonpositive
-off-diagonal entries, the orbit column sum `d_O` is `1` or `2`. The induced graph on `O` is regular
-of degree `2 - d_O`, and positive definiteness at the orbit sum `∑_{i ∈ O} αᵢ` gives `d_O > 0`. -/
+/-- For positive definite {lean}`σ`-invariant {lean}`B` with diagonal entries $`2` and nonpositive
+off-diagonal entries, the orbit column sum $`d_O` is $`1` or $`2`. The induced graph on {lean}`O` is
+regular of degree $`2 - d_O`, and positive definiteness at the orbit sum $`\sum_{i \in O} \alpha_i`
+gives $`d_O > 0`. -/
 theorem sum_sameCycle_out_eq_one_or_eq_two (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -189,9 +210,9 @@ theorem sum_sameCycle_out_eq_one_or_eq_two (hB : B.PosDef) (hdiag : ∀ i, B i i
     exact pos_of_mul_pos_right hnorm (Nat.cast_nonneg _)
   omega
 
-/-- **The folding scale `c_O = 2 / d_O` satisfies `c_O d_O = 2`**, for positive definite
-`σ`-invariant `B` with diagonal entries `2` and nonpositive off-diagonal entries: the orbit column
-sum `d_O` is `1` or `2`. -/
+/-- *The folding scale $`c_O = 2 / d_O` satisfies $`c_O d_O = 2`*, for positive definite
+{lean}`σ`-invariant {lean}`B` with diagonal entries $`2` and nonpositive off-diagonal entries: the
+orbit column sum $`d_O` is $`1` or $`2`. -/
 theorem foldingScale_mul_sum (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -199,7 +220,7 @@ theorem foldingScale_mul_sum (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
   rw [foldingScale_def]
   rcases sum_sameCycle_out_eq_one_or_eq_two hB hdiag hoff hσ O with h | h <;> rw [h] <;> norm_num
 
-/-- The folding scale `c_O` is `1` or `2`. -/
+/-- The folding scale $`c_O` is $`1` or $`2`. -/
 theorem foldingScale_eq_one_or_eq_two (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -207,19 +228,19 @@ theorem foldingScale_eq_one_or_eq_two (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
   rw [foldingScale_def]
   rcases sum_sameCycle_out_eq_one_or_eq_two hB hdiag hoff hσ O with h | h <;> rw [h] <;> norm_num
 
-/-- The folding scale `c_O` is positive. -/
+/-- The folding scale $`c_O` is positive. -/
 theorem foldingScale_pos (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) : 0 < B.foldingScale σ O := by
   rcases foldingScale_eq_one_or_eq_two hB hdiag hoff hσ O with h | h <;> rw [h] <;> norm_num
 
-/-- **The diagonal entries of the folded Cartan matrix are `2`.** -/
+/-- *The diagonal entries of the folded Cartan matrix are $`2`.* -/
 theorem foldedCartanMatrix_apply_self (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) : B.foldedCartanMatrix σ O O = 2 :=
   foldingScale_mul_sum hB hdiag hoff hσ O
 
-/-- **The off-diagonal entries of the folded Cartan matrix are nonpositive.** -/
+/-- *The off-diagonal entries of the folded Cartan matrix are nonpositive.* -/
 theorem foldedCartanMatrix_nonpos (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     {O P : Quotient (Equiv.Perm.SameCycle.setoid σ)} (hOP : O ≠ P) :
@@ -236,9 +257,10 @@ section GramMatrix
 
 variable {I : Type*} [Fintype I] [DecidableEq I] (B : Matrix I I ℤ) (σ : Equiv.Perm I)
 
-/-- The folded Gram matrix `G_{O,P} = ⟪β_O, β_P⟫` of a permutation `σ` of the vertices: the Gram
-matrix, for the form `⟪a, b⟫ = a ⬝ᵥ B *ᵥ b` read over `ℚ`, of the folded simple roots
-`β_O = Equiv.Perm.orbitMean σ O`. -/
+/-- The folded Gram matrix $`G_{O,P} = \langle \beta_O, \beta_P \rangle` of a permutation {lean}`σ`
+of the vertices: the Gram matrix, for the form $`\langle a, b \rangle = a \cdot (B b)` read over
+$`\mathbb{Q}`, of the folded simple roots $`\beta_O`, given by {name}`Equiv.Perm.orbitMean` of
+{lean}`σ` and $`O`. -/
 noncomputable def foldedGramMatrix :
     Matrix (Quotient (Equiv.Perm.SameCycle.setoid σ)) (Quotient (Equiv.Perm.SameCycle.setoid σ))
       ℚ :=
@@ -248,8 +270,8 @@ theorem foldedGramMatrix_apply (O P : Quotient (Equiv.Perm.SameCycle.setoid σ))
     B.foldedGramMatrix σ O P = σ.orbitMean O ⬝ᵥ B.map (Int.cast : ℤ → ℚ) *ᵥ σ.orbitMean P :=
   (rfl)
 
-/-- The folded Gram matrix is the congruence of `B` by the matrix whose rows are the folded simple
-roots. -/
+/-- The folded Gram matrix is the congruence of {lean}`B` by the matrix whose rows are the folded
+simple roots. -/
 theorem foldedGramMatrix_eq_mul_mul_transpose :
     B.foldedGramMatrix σ =
       Matrix.of σ.orbitMean * B.map (Int.cast : ℤ → ℚ) * (Matrix.of σ.orbitMean)ᵀ := by
@@ -258,8 +280,8 @@ theorem foldedGramMatrix_eq_mul_mul_transpose :
   simp [vecMul, dotProduct, Matrix.mul_apply]
 
 variable {B} in
-/-- **The folded Gram matrix of a positive definite `B` is positive definite.** No invariance of
-`B` under `σ` is needed. -/
+/-- *The folded Gram matrix of a positive definite {lean}`B` is positive definite.* No invariance of
+{lean}`B` under {lean}`σ` is needed. -/
 theorem posDef_foldedGramMatrix (hB : B.PosDef) : (B.foldedGramMatrix σ).PosDef := by
   classical
   -- `G` is a congruence of `B` by the matrix of the linearly independent folded simple roots.
@@ -269,9 +291,10 @@ theorem posDef_foldedGramMatrix (hB : B.PosDef) : (B.foldedGramMatrix σ).PosDef
 
 variable {B σ}
 
-/-- For a `σ`-invariant `B`, the folded Gram matrix is the column sum of `B` over `O` at any
-vertex `j` of `P`, divided by `|O|`: `⟪β_O, β_P⟫ = |O|⁻¹ ∑_{i ∈ O} B i j`. In particular
-`⟪β_O, β_O⟫ = d_O / |O|`. -/
+/-- For a {lean}`σ`-invariant {lean}`B`, the folded Gram matrix is the column sum of {lean}`B` over
+{lean}`O` at any vertex {lean}`j` of {lean}`P`, divided by $`|O|`:
+$`\langle \beta_O, \beta_P \rangle = |O|^{-1} \sum_{i \in O} B i j`. In particular
+$`\langle \beta_O, \beta_O \rangle = d_O / |O|`. -/
 theorem foldedGramMatrix_apply_eq_sum_div_card (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) {P : Quotient (Equiv.Perm.SameCycle.setoid σ)}
     {j : I} (hj : σ.SameCycle j P.out) :
@@ -291,10 +314,11 @@ theorem foldedGramMatrix_apply_eq_sum_div_card (hσ : B.reindex σ σ = B)
   field_simp
 
 variable (B σ) in
-/-- The folding symmetrizer `δ_O = (c_O |O|)⁻¹` of a `σ`-orbit `O`, where `c_O` is the folding
-scale `Matrix.foldingScale B σ O`. When `B` is positive definite and `σ`-invariant with diagonal
-entries `2` and nonpositive off-diagonal entries, `c_O d_O = 2` for the column sum `d_O` of `B`
-over `O` (`Matrix.foldingScale_mul_sum`), so the symmetrizer is `d_O / (2 |O|)`. -/
+/-- The folding symmetrizer $`\delta_O = (c_O |O|)^{-1}` of a {lean}`σ`-orbit {lean}`O`, where
+$`c_O` is the folding scale {lean}`Matrix.foldingScale B σ O`. When {lean}`B` is positive definite
+and {lean}`σ`-invariant with diagonal entries $`2` and nonpositive off-diagonal entries,
+$`c_O d_O = 2` for the column sum $`d_O` of {lean}`B` over {lean}`O`
+({name}`Matrix.foldingScale_mul_sum`), so the symmetrizer is $`d_O / (2 |O|)`. -/
 noncomputable def foldingSymmetrizer (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) : ℚ :=
   ((B.foldingScale σ O : ℚ) * #{i | σ.SameCycle i O.out})⁻¹
 
@@ -311,8 +335,9 @@ theorem foldingSymmetrizer_pos (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
   rw [foldingSymmetrizer_def]
   positivity
 
-/-- **The folding symmetrizer symmetrizes the folded Cartan matrix**: multiplying row `O` of the
-folded Cartan matrix by `δ_O` gives the folded Gram matrix, `δ_O C_{O,P} = ⟪β_O, β_P⟫`. -/
+/-- *The folding symmetrizer symmetrizes the folded Cartan matrix*: multiplying row {lean}`O` of the
+folded Cartan matrix by $`\delta_O` gives the folded Gram matrix,
+$`\delta_O C_{O,P} = \langle \beta_O, \beta_P \rangle`. -/
 theorem foldingSymmetrizer_mul_foldedCartanMatrix (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O P : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -326,9 +351,9 @@ theorem foldingSymmetrizer_mul_foldedCartanMatrix (hB : B.PosDef) (hdiag : ∀ i
   push_cast
   field_simp
 
-/-- **The Cartan integers of the folded simple roots.** The folded Cartan matrix is
-`C_{O,P} = 2 ⟪β_O, β_P⟫ / ⟪β_O, β_O⟫`, the Cartan matrix, with `H` rows, of the vectors `β_O` for
-the form of `B`. -/
+/-- *The Cartan integers of the folded simple roots.* The folded Cartan matrix is
+$`C_{O,P} = 2 \langle \beta_O, \beta_P \rangle / \langle \beta_O, \beta_O \rangle`, the Cartan
+matrix, with $`H` rows, of the vectors $`\beta_O` for the form of {lean}`B`. -/
 theorem foldedCartanMatrix_apply_eq_two_mul_div (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O P : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -347,10 +372,11 @@ end GramMatrix
 
 variable {I : Type*} [Fintype I] [DecidableEq I] {B : Matrix I I ℤ}
 
-/-- **The orbit string bound.** Let `O` be a set of vertices on which the row sums of a symmetric
-`B` with nonpositive off-diagonal entries are a constant `d` with `c d = 2` for some `c > 0`, and
-let `j ∉ O` be a vertex with `B j j = 2` and `B i j ≥ -1` for `i ∈ O`. If `α_j + ∑_{i ∈ O} sᵢ αᵢ`
-has norm two for some `s ≥ 0`, then `∑_{i ∈ O} sᵢ ≤ -c ∑_{i ∈ O} B i j`. -/
+/-- *The orbit string bound.* Let {lean}`O` be a set of vertices on which the row sums of a
+symmetric {lean}`B` with nonpositive off-diagonal entries are a constant {lean}`d` with
+{lean}`c * d = 2` for some $`c > 0`, and let $`j \notin O` be a vertex with {lean}`B j j = 2` and
+$`B i j \ge -1` for $`i \in O`. If $`\alpha_j + \sum_{i \in O} s_i \alpha_i` has norm two for some
+$`s \ge 0`, then $`\sum_{i \in O} s_i \le -c \sum_{i \in O} B i j`. -/
 theorem IsSymm.sum_le_of_mem_normTwoShell (hB : B.IsSymm) (hoff : ∀ i j, i ≠ j → B i j ≤ 0)
     {O : Finset I} {j : I} (hj : j ∉ O) (hjj : B j j = 2) {c d : ℤ} (hcd : c * d = 2)
     (hc : 0 < c) (hrow : ∀ i ∈ O, ∑ i' ∈ O, B i i' = d) (hcol : ∀ i ∈ O, -1 ≤ B i j)

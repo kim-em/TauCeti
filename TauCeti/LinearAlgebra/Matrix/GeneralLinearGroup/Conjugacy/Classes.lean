@@ -38,61 +38,69 @@ import Mathlib.FieldTheory.Finite.Trace
 -- Non-public: lifting an invertible scalar matrix to a unit of `F` is used only inside the
 -- surjectivity half of the classification.
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conjugacy classes of `GL₂` over a field
+# The conjugacy classes of $`\operatorname{GL}_2` over a field
 
 Rational canonical form in size two, proved in
-`TauCeti.LinearAlgebra.Matrix.RationalCanonicalFormFinTwo`, says that a non-scalar `2 × 2` matrix
-`M` over a field is similar to the companion matrix `!![0, -det M; 1, trace M]` of its
-characteristic polynomial `X² - (trace M) X + det M`. Read inside the group, it classifies the
-conjugacy classes of `GL₂(F)` completely: a scalar element is alone in its class, and two
-non-scalar elements are conjugate exactly when their traces and their determinants agree.
+{module}`TauCeti.LinearAlgebra.Matrix.RationalCanonicalFormFinTwo`, says that a non-scalar
+$`2 \times 2` matrix $`M` over a field is similar to the companion matrix
+$`\begin{pmatrix} 0 & -\det M \\ 1 & \operatorname{trace}(M) \end{pmatrix}` of its characteristic
+polynomial $`X^2 - (\operatorname{trace}(M))(X) + \det M`. Read inside the group, it classifies the
+conjugacy classes of $`\operatorname{GL}_2(F)` completely: a scalar element is alone in its class,
+and two non-scalar elements are conjugate exactly when their traces and their determinants agree.
 
 Counting the classes over a finite field is then a matter of counting the invariants. The scalar
-classes are indexed by the units `a`, giving `q - 1` of them; the non-scalar classes are indexed by
-the pairs `(trace, det)` with the determinant a unit and the trace unconstrained, giving `q (q - 1)`
-of them. Altogether `q² - 1`, which is the number of irreducible complex representations of
-`GL₂(𝔽_q)`.
+classes are indexed by the units $`a`, giving $`q - 1` of them; the non-scalar classes are indexed
+by the pairs $`(\operatorname{trace}, \det)` with the determinant a unit and the trace
+unconstrained, giving $`q(q - 1)` of them. Altogether $`q^2 - 1`, which is the number of irreducible
+complex representations of $`\operatorname{GL}_2(\mathbb{F}_q)`.
 
 The representative chosen here is uniform but anonymous. Over a finite field with a supplied
-degree-`2` extension it can be replaced by the four *named* normal forms — a scalar, a diagonal
+degree-$`2` extension it can be replaced by the four _named_ normal forms — a scalar, a diagonal
 matrix with distinct entries, a Jordan block, and an element of the non-split torus — in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/NormalForm.lean`.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm`.
 
-Being scalar is spelled `M ∈ Set.range (Matrix.scalar (Fin 2))`, as in
-`TauCeti.LinearAlgebra.Matrix.Commute`, whose commutant computation is the companion result,
-describing the centralizer of a non-scalar matrix rather than its conjugacy class.
+Being scalar is spelled $`M \in \operatorname{range}(\operatorname{scalar}(\operatorname{Fin}(2)))`,
+as in {module}`TauCeti.LinearAlgebra.Matrix.Commute`, whose commutant computation is the companion
+result, describing the centralizer of a non-scalar matrix rather than its conjugacy class.
 
 ## Main definitions
 
-* `TauCeti.companionGL`: the companion matrix of `X² - t X + d` as an element of `GL₂`, for an
-  invertible constant term.
-* `TauCeti.conjRepGLFinTwo`: the chosen representative of each conjugacy class of `GL₂(F)`, indexed
-  by `Fˣ ⊕ F × Fˣ`.
-* `TauCeti.conjClassesGLFinTwoEquiv`: the resulting indexing of `ConjClasses (GL (Fin 2) F)`.
+* {forward}`TauCeti.companionGL`: the companion matrix of $`X^2 - t X + d` as an element of
+  $`\operatorname{GL}_2`, for an invertible constant term.
+* {forward}`TauCeti.conjRepGLFinTwo`: the chosen representative of each conjugacy class of
+  $`\operatorname{GL}_2(F)`, indexed by $`F^x \oplus F \times F^x`.
+* {forward}`TauCeti.conjClassesGLFinTwoEquiv`: the resulting indexing of
+  $`\operatorname{ConjClasses}(\operatorname{GL}(\operatorname{Fin}(2), F))`.
 
 ## Main results
 
-* `TauCeti.isConj_companionGL`: **rational canonical form inside `GL₂(F)`**, a non-scalar element
-  is conjugate to the companion element of its characteristic polynomial.
-* `TauCeti.eq_of_mem_range_scalar_of_isConj`: a scalar element of `GL n R` is alone in its class,
-  `TauCeti.not_isConj_of_mem_range_scalar`: it is therefore not conjugate to a non-scalar one, and
-  `TauCeti.isConj_scalar_iff`: two scalar elements are conjugate only when they are equal.
-* `TauCeti.isConj_iff_of_notMem_range_scalar`: **the classification**, two non-scalar elements of
-  `GL₂(F)` are conjugate exactly when they have the same trace and the same determinant.
-* `TauCeti.isConj_iff_charpoly_eq_of_isSemisimple_gl2`: semisimple elements of `GL₂(F)` are
-  conjugate exactly when their characteristic polynomials agree.
-* `TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff`: the elements of the non-split torus
-  conjugate to an elliptic element `u` are exactly `u` and its Frobenius conjugate `u^q`.
-* `TauCeti.card_conjClasses_GL2`: `GL₂(𝔽_q)` has `q² - 1` conjugacy classes, and
-  `TauCeti.natCard_conjClasses_GL_fin_two_of_card_eq_two`: three of them over a field with two
-  elements.
+* {forward}`TauCeti.isConj_companionGL`: *rational canonical form inside $`\operatorname{GL}_2(F)`*,
+  a non-scalar element is conjugate to the companion element of its characteristic polynomial.
+* {forward}`TauCeti.eq_of_mem_range_scalar_of_isConj`: a scalar element of
+  $`\operatorname{GL}(n, R)` is alone in its class,
+  {forward}`TauCeti.not_isConj_of_mem_range_scalar`: it is therefore not conjugate to a non-scalar
+  one, and {forward}`TauCeti.isConj_scalar_iff`: two scalar elements are conjugate only when they
+  are equal.
+* {forward}`TauCeti.isConj_iff_of_notMem_range_scalar`: *the classification*, two non-scalar
+  elements of $`\operatorname{GL}_2(F)` are conjugate exactly when they have the same trace and the
+  same determinant.
+* {forward}`TauCeti.isConj_iff_charpoly_eq_of_isSemisimple_gl2`: semisimple elements of
+  $`\operatorname{GL}_2(F)` are conjugate exactly when their characteristic polynomials agree.
+* {forward}`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff`: the elements of the non-split
+  torus conjugate to an elliptic element $`u` are exactly $`u` and its Frobenius conjugate $`u^q`.
+* {forward}`TauCeti.card_conjClasses_GL2`: $`\operatorname{GL}_2(\mathbb{F}_q)` has $`q^2 - 1`
+  conjugacy classes, and {forward}`TauCeti.natCard_conjClasses_GL_fin_two_of_card_eq_two`: three of
+  them over a field with two elements.
 
 ## References
 
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 1.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §5.2.
 -/
 
 public section
@@ -107,14 +115,14 @@ section Invariants
 
 variable {n : Type*} [DecidableEq n] [Fintype n] {R : Type*} [CommSemiring R]
 
-/-- Conjugate elements of `GL n R` have the same trace. -/
+/-- Conjugate elements of {lean}`GL n R` have the same trace. -/
 theorem trace_val_eq_of_isConj {g h : GL n R} (hgh : IsConj g h) :
     (g : Matrix n n R).trace = (h : Matrix n n R).trace := by
   obtain ⟨c, hc⟩ := isConj_iff.1 hgh
   rw [← hc, Units.val_mul, Units.val_mul]
   exact (Matrix.trace_units_conj c _).symm
 
-/-- **A scalar element of `GL n R` is alone in its conjugacy class**: scalar matrices are
+/-- *A scalar element of {lean}`GL n R` is alone in its conjugacy class*: scalar matrices are
 central. -/
 theorem eq_of_mem_range_scalar_of_isConj {g h : GL n R}
     (hg : (g : Matrix n n R) ∈ Set.range (Matrix.scalar n)) (hgh : IsConj g h) : g = h := by
@@ -123,17 +131,17 @@ theorem eq_of_mem_range_scalar_of_isConj {g h : GL n R}
   rw [Units.val_mul, Units.val_mul, ← ha]
   exact (Matrix.scalar_commute a (Commute.all a) (c : Matrix n n R)).symm.eq
 
-/-- **A scalar element and a non-scalar element of `GL n R` are never conjugate.** The class of a
-scalar element is a single point, so it cannot contain a non-scalar one; being scalar is therefore a
-conjugacy invariant in its own right, and the one that trace and determinant miss: it separates a
+/-- *A scalar element and a non-scalar element of {lean}`GL n R` are never conjugate.* The class of
+a scalar element is a single point, so it cannot contain a non-scalar one; being scalar is therefore
+a conjugacy invariant in its own right, and the one that trace and determinant miss: it separates a
 scalar matrix from a Jordan block with the same characteristic polynomial. -/
 theorem not_isConj_of_mem_range_scalar {g h : GL n R}
     (hg : (g : Matrix n n R) ∈ Set.range (Matrix.scalar n))
     (hh : (h : Matrix n n R) ∉ Set.range (Matrix.scalar n)) : ¬ IsConj g h := fun hgh =>
   hh (eq_of_mem_range_scalar_of_isConj hg hgh ▸ hg)
 
-/-- **Two scalar elements of `GL n R` are conjugate exactly when they are equal.** A scalar element
-is alone in its class, and the scalar embedding is injective (`Matrix.scalar_inj`). -/
+/-- *Two scalar elements of {lean}`GL n R` are conjugate exactly when they are equal.* A scalar
+element is alone in its class, and the scalar embedding is injective ({name}`Matrix.scalar_inj`). -/
 theorem isConj_scalar_iff [Nonempty n] (a b : Rˣ) :
     IsConj (Matrix.GeneralLinearGroup.scalar n a) (Matrix.GeneralLinearGroup.scalar n b) ↔
       a = b :=
@@ -144,15 +152,16 @@ theorem isConj_scalar_iff [Nonempty n] (a b : Rˣ) :
 
 end Invariants
 
-/-! ### The classification in `GL₂` -/
+/-! ### The classification in $`\operatorname{GL}_2` -/
 
 section GeneralLinear
 
 variable {F : Type*} [Field F]
 
-/-- **The companion matrix of `X² - t X + d` as an element of `GL₂`**, for an invertible constant
-term `d`. Every non-scalar element of `GL₂(F)` is conjugate to exactly one of these, by
-`TauCeti.isConj_companionGL` and `TauCeti.isConj_iff_of_notMem_range_scalar`. -/
+/-- *The companion matrix of $`X^2 - t X + d` as an element of $`\operatorname{GL}_2`*, for an
+invertible constant term {lean}`d`. Every non-scalar element of $`\operatorname{GL}_2(F)` is
+conjugate to exactly one of these, by {forward}`TauCeti.isConj_companionGL` and
+{forward}`TauCeti.isConj_iff_of_notMem_range_scalar`. -/
 def companionGL (t : F) (d : Fˣ) : GL (Fin 2) F :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (companionFinTwo t (d : F))
     (by rw [det_companionFinTwo]; exact d.ne_zero)
@@ -161,22 +170,22 @@ def companionGL (t : F) (d : Fˣ) : GL (Fin 2) F :=
 theorem coe_companionGL (t : F) (d : Fˣ) :
     (companionGL t d : Matrix (Fin 2) (Fin 2) F) = companionFinTwo t (d : F) := (rfl)
 
-/-- **The determinant of a companion element of `GL₂` is its constant term**, as a unit. The
-matrix-level statement is `TauCeti.det_companionFinTwo`, reached from here by
-`Matrix.GeneralLinearGroup.val_det_apply`. -/
+/-- *The determinant of a companion element of $`\operatorname{GL}_2` is its constant term*, as a
+unit. The matrix-level statement is {name}`TauCeti.det_companionFinTwo`, reached from here by
+{name}`Matrix.GeneralLinearGroup.val_det_apply`. -/
 @[simp]
 theorem det_companionGL (t : F) (d : Fˣ) :
     Matrix.GeneralLinearGroup.det (companionGL t d) = d :=
   Units.ext (by rw [Matrix.GeneralLinearGroup.val_det_apply, coe_companionGL,
     det_companionFinTwo])
 
-/-- A companion element of `GL₂` is not scalar. -/
+/-- A companion element of $`\operatorname{GL}_2` is not scalar. -/
 theorem companionGL_notMem_range_scalar (t : F) (d : Fˣ) :
     (companionGL t d : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2)) := by
   rw [coe_companionGL]
   exact companionFinTwo_notMem_range_scalar _ _
 
-/-- A scalar element of `GL₂` is never a companion element. -/
+/-- A scalar element of $`\operatorname{GL}_2` is never a companion element. -/
 theorem scalar_ne_companionGL (t : F) (d a : Fˣ) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) a ≠ companionGL t d := by
   intro h
@@ -184,8 +193,8 @@ theorem scalar_ne_companionGL (t : F) (d a : Fˣ) :
   rw [← h]
   rfl
 
-/-- **Rational canonical form inside `GL₂(F)`**: a non-scalar element is conjugate to the companion
-element of its characteristic polynomial. -/
+/-- *Rational canonical form inside $`\operatorname{GL}_2(F)`*: a non-scalar element is conjugate to
+the companion element of its characteristic polynomial. -/
 theorem isConj_companionGL {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2))) :
     IsConj g (companionGL (g : Matrix (Fin 2) (Fin 2) F).trace
@@ -201,9 +210,9 @@ theorem isConj_companionGL {g : GL (Fin 2) F}
   refine isConj_iff.2 ⟨(Matrix.GeneralLinearGroup.mkOfDetNeZero P hP)⁻¹, ?_⟩
   rw [inv_inv, mul_assoc, hgp, ← mul_assoc, inv_mul_cancel, one_mul]
 
-/-- **The conjugacy classification of the non-scalar elements of `GL₂(F)`**: two of them are
-conjugate exactly when they have the same trace and the same determinant, that is, exactly when
-they have the same characteristic polynomial.
+/-- *The conjugacy classification of the non-scalar elements of $`\operatorname{GL}_2(F)`*: two of
+them are conjugate exactly when they have the same trace and the same determinant, that is, exactly
+when they have the same characteristic polynomial.
 
 The hypotheses are necessary: a scalar matrix has the same characteristic polynomial as the
 corresponding Jordan block, and the two are not conjugate. -/
@@ -227,9 +236,10 @@ theorem isConj_iff_of_notMem_range_scalar {g h : GL (Fin 2) F}
   rw [hcomp] at hg'
   exact hg'.trans (isConj_companionGL hh).symm
 
-/-- Two elements of `GL₂(F)` whose actions on `Fin 2 → F` are semisimple are conjugate over
-`F` if and only if their characteristic polynomials agree. Without semisimplicity, the
-identity and a nontrivial unipotent Jordan block have the same polynomial but are not conjugate. -/
+/-- Two elements of $`\operatorname{GL}_2(F)` whose actions on {lean}`Fin 2 → F` are semisimple are
+conjugate over {lean}`F` if and only if their characteristic polynomials agree. Without
+semisimplicity, the identity and a nontrivial unipotent Jordan block have the same polynomial but
+are not conjugate. -/
 theorem isConj_iff_charpoly_eq_of_isSemisimple_gl2 {g h : GL (Fin 2) F}
     (hg : Module.End.IsSemisimple (g : Matrix (Fin 2) (Fin 2) F).mulVecLin)
     (hh : Module.End.IsSemisimple (h : Matrix (Fin 2) (Fin 2) F).mulVecLin) :
@@ -258,13 +268,13 @@ namespace GL2NonSplitTorus
 variable {E : Type*} [Field E] [Algebra F E] [Finite F] [Algebra.IsQuadraticExtension F E]
   {u v : Eˣ}
 
-/-- **The elements of the elliptic torus conjugate to a given elliptic element.** For `u : Eˣ`
-outside `F`, the matrix of `v : Eˣ` is conjugate to that of `u` exactly when `v` is `u` or its
-Frobenius conjugate `u^q`.
+/-- *The elements of the elliptic torus conjugate to a given elliptic element.* For $`u : E^x`
+outside {lean}`F`, the matrix of $`v : E^x` is conjugate to that of {lean}`u` exactly when {lean}`v`
+is {lean}`u` or its Frobenius conjugate $`u^q`.
 
 Conjugate matrices have the same trace and determinant, which on the torus are the trace and the
-norm of the field element; and `u`, `u^q` are the two roots of `X² - Tr(u) X + N(u)`, so an element
-with those invariants is one of them. -/
+norm of the field element; and {lean}`u`, $`u^q` are the two roots of
+$`X^2 - \operatorname{Tr}(u) X + N(u)`, so an element with those invariants is one of them. -/
 theorem isConj_gl2NonSplitTorusHom_iff (hu : (u : E) ∉ Set.range (algebraMap F E)) :
     IsConj (GL2NonSplitTorusHom F E u) (GL2NonSplitTorusHom F E v) ↔
       v = u ∨ v = u ^ Nat.card F := by
@@ -321,9 +331,9 @@ end GL2NonSplitTorus
 
 /-! ### Counting the classes -/
 
-/-- **The chosen representatives of the conjugacy classes of `GL₂(F)`**: the scalar matrix `a • 1`
-for a unit `a`, and the companion matrix of `X² - t X + d` for a scalar `t` and a unit `d`. The
-first family is the centre and the second exhausts the non-scalar classes. -/
+/-- *The chosen representatives of the conjugacy classes of $`\operatorname{GL}_2(F)`*: the scalar
+matrix $`a \cdot 1` for a unit $`a`, and the companion matrix of $`X^2 - t X + d` for a scalar $`t`
+and a unit $`d`. The first family is the centre and the second exhausts the non-scalar classes. -/
 def conjRepGLFinTwo : Fˣ ⊕ F × Fˣ → GL (Fin 2) F
   | Sum.inl a => Matrix.GeneralLinearGroup.scalar (Fin 2) a
   | Sum.inr td => companionGL td.1 td.2
@@ -337,10 +347,10 @@ theorem conjRepGLFinTwo_inl (a : Fˣ) :
 theorem conjRepGLFinTwo_inr (t : F) (d : Fˣ) :
     (conjRepGLFinTwo (Sum.inr (t, d)) : GL (Fin 2) F) = companionGL t d := (rfl)
 
-/-- **The representatives meet every conjugacy class of `GL₂(F)` exactly once.** Surjectivity is
-rational canonical form, injectivity the classification: a scalar is alone in its class, a
-companion element is never scalar, and two companion elements with the same trace and determinant
-are equal. -/
+/-- *The representatives meet every conjugacy class of $`\operatorname{GL}_2(F)` exactly once.*
+Surjectivity is rational canonical form, injectivity the classification: a scalar is alone in its
+class, a companion element is never scalar, and two companion elements with the same trace and
+determinant are equal. -/
 theorem bijective_mk_conjRepGLFinTwo :
     Function.Bijective fun x : Fˣ ⊕ F × Fˣ => ConjClasses.mk (conjRepGLFinTwo x) := by
   constructor
@@ -373,9 +383,9 @@ theorem bijective_mk_conjRepGLFinTwo :
     · exact ⟨Sum.inr ((g : Matrix (Fin 2) (Fin 2) F).trace, Matrix.GeneralLinearGroup.det g),
         ConjClasses.mk_eq_mk_iff_isConj.2 (isConj_companionGL hg).symm⟩
 
-/-- **The conjugacy classes of `GL₂(F)` are indexed by `Fˣ ⊕ F × Fˣ`**: a unit `a` indexes the
-class of the scalar `a • 1`, and a pair `(t, d)` the class of the elements with trace `t` and
-determinant `d` that are not scalar. -/
+/-- *The conjugacy classes of $`\operatorname{GL}_2(F)` are indexed by $`F^x \oplus F \times F^x`*:
+a unit $`a` indexes the class of the scalar $`a \cdot 1`, and a pair $`(t, d)` the class of the
+elements with trace $`t` and determinant $`d` that are not scalar. -/
 noncomputable def conjClassesGLFinTwoEquiv : Fˣ ⊕ F × Fˣ ≃ ConjClasses (GL (Fin 2) F) :=
   Equiv.ofBijective _ bijective_mk_conjRepGLFinTwo
 
@@ -385,12 +395,13 @@ theorem conjClassesGLFinTwoEquiv_apply (x : Fˣ ⊕ F × Fˣ) :
 
 end GeneralLinear
 
-/-- **`GL₂(𝔽_q)` has `q² - 1` conjugacy classes**: `q - 1` central ones and `q (q - 1)` non-scalar
-ones, indexed by their trace and their determinant. This is the number of irreducible complex
-representations of `GL₂(𝔽_q)`, whose four families have dimensions `1`, `q`, `q + 1` and
-`q - 1`.
+/-- *$`\operatorname{GL}_2(\mathbb{F}_q)` has $`q^2 - 1` conjugacy classes*: $`q - 1` central ones
+and $`q(q - 1)` non-scalar ones, indexed by their trace and their determinant. This is the number of
+irreducible complex representations of $`\operatorname{GL}_2(\mathbb{F}_q)`, whose four families
+have dimensions $`1`, $`q`, $`q + 1` and $`q - 1`.
 
-The field is assumed only `Finite`, not `Fintype`: nothing in the argument decides equality. -/
+The field is assumed only {name}`Finite`, not {name}`Fintype`: nothing in the argument decides
+equality. -/
 theorem card_conjClasses_GL2 (F : Type*) [Field F] [Finite F] :
     Nat.card (ConjClasses (GL (Fin 2) F)) = Nat.card F ^ 2 - 1 := by
   rw [← Nat.card_congr (conjClassesGLFinTwoEquiv (F := F)), Nat.card_sum, Nat.card_prod,
@@ -402,9 +413,9 @@ theorem card_conjClasses_GL2 (F : Type*) [Field F] [Finite F] :
   rw [hm, Nat.add_sub_cancel, e1, Nat.add_sub_cancel]
   ring
 
-/-- **`GL₂` over a field with two elements has three conjugacy classes**, namely `q² - 1 = 3` at
-`q = 2`: the central class `{1}`, the unipotent class of the transvections, and the elliptic class
-of the elements of order `3`. -/
+/-- *$`\operatorname{GL}_2` over a field with two elements has three conjugacy classes*, namely
+$`q^2 - 1 = 3` at $`q = 2`: the central class {lean}`({1} : Set (GL (Fin 2) F))`, the unipotent
+class of the transvections, and the elliptic class of the elements of order $`3`. -/
 theorem natCard_conjClasses_GL_fin_two_of_card_eq_two {F : Type*} [Field F] [Fintype F]
     (hF : Fintype.card F = 2) : Nat.card (ConjClasses (GL (Fin 2) F)) = 3 := by
   rw [card_conjClasses_GL2 F, Nat.card_eq_fintype_card, hF]

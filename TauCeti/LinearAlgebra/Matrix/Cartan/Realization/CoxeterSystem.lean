@@ -9,61 +9,66 @@ public import TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl
 import TauCeti.GroupTheory.Coxeter.Dihedral
 import TauCeti.GroupTheory.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign criterion for the Weyl group of a realization
 
-Let `A` be a generalized Cartan matrix: an integral matrix with diagonal entries `2`, nonpositive
-entries off the diagonal, and `A i j = 0` exactly when `A j i = 0`. Let `R` be a realization of `A`
-over a field `K`, with simple roots `αᵢ` in the dual `H*`, and let `W` be the Coxeter group of the
-matrix `mᵢⱼ = 2, 3, 4, 6, ∞` for `A i j * A j i = 0, 1, 2, 3, ≥ 4`
-(`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A`). The simple reflections satisfy the Coxeter
-relations, so `W` acts on `H*` through `TauCeti.CartanRealization.coxeterHom`, with image the Weyl
-group.
+Let $`A` be a generalized Cartan matrix: an integral matrix with diagonal entries $`2`, nonpositive
+entries off the diagonal, and $`A(i, j) = 0` exactly when $`A(j, i) = 0`. Let $`R` be a realization
+of $`A` over a field $`K`, with simple roots $`\alpha_i` in the dual $`H^*`, and let $`W` be the
+Coxeter group of the matrix $`m_{ij} = 2, 3, 4, 6, \infty` for
+$`A(i, j) \cdot A(j, i) = 0, 1, 2, 3, \ge 4` ({name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix`
+of $`A`). The simple reflections satisfy the Coxeter relations, so $`W` acts on $`H^*` through
+{name}`TauCeti.CartanRealization.coxeterHom`, with image the Weyl group.
 
-This file proves the **sign criterion**: for `w ∈ W` the root `w αᵢ` lies in the positive root cone
-`Q₊ = ⊕ᵢ ℕ αᵢ` when `ℓ(w sᵢ) > ℓ(w)`, and in `-Q₊` when `ℓ(w sᵢ) < ℓ(w)`. Over a field of
-characteristic zero `Q₊` is pointed, so the two cases are exclusive and the criterion becomes an
-equivalence. Its consequence is that, over a field of characteristic zero, `W` acts faithfully on
-the root lattice: an element `w ≠ 1` has a right descent `i`, so `w αᵢ ∈ -Q₊` is not `αᵢ`. Hence,
-still over a field of characteristic zero, `coxeterHom` is injective. The resulting Coxeter system
-on the Weyl group, with its descent criteria, is
-`TauCeti.CartanRealization.weylCoxeterSystem` in
-`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl.Coxeter`. Nothing here needs the matrix to
-be symmetrizable, nonsingular or of finite type, and the Weyl group may be infinite, as in affine
-type `A₁⁽¹⁾`.
+This file proves the *sign criterion*: for $`w \in W` the root $`w \alpha_i` lies in the positive
+root cone $`Q_+ = \bigoplus_i \mathbb{N} \alpha_i` when $`\mathcal{l}(w s_i) > \mathcal{l}(w)`, and
+in $`-Q_+` when $`\mathcal{l}(w s_i) < \mathcal{l}(w)`. Over a field of characteristic zero $`Q_+`
+is pointed, so the two cases are exclusive and the criterion becomes an equivalence. Its consequence
+is that, over a field of characteristic zero, $`W` acts faithfully on the root lattice: an element
+$`w \ne 1` has a right descent $`i`, so $`w \alpha_i \in -Q_+` is not $`\alpha_i`. Hence, still over
+a field of characteristic zero, {name}`TauCeti.CartanRealization.coxeterHom` is injective. The
+resulting Coxeter system on the Weyl group, with its descent criteria, is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl.Coxeter")}`TauCeti.CartanRealization.weylCoxeterSystem`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl.Coxeter`. Nothing here
+needs the matrix to be symmetrizable, nonsingular or of finite type, and the Weyl group may be
+infinite, as in affine type $`A_1^{(1)}`.
 
-The proof is Tits' argument for the geometric representation of a Coxeter group, transported to
-the action on `H*`, which is not the geometric representation when `A` is not symmetric or has a
-Cartan product larger than `4`. One inducts on the length of `w`
-(`CoxeterSystem.parabolic_pair_induction`): a right descent `j` of `w`
-factors `w = u v` with `u` a minimal coset representative for the standard parabolic subgroup on
-`{i, j}` and `v` in it, the lengths adding, and the induction hypothesis applies to `u` at `i` and
-at `j`. The rank-two input is that an alternating word `⋯ sᵢ sⱼ` shorter than `mᵢⱼ` sends `αᵢ` to
-an integral combination `c αᵢ + c' αⱼ` with `c, c' ≥ 0`. The coefficients satisfy
-`cₙ₊₂ = bₙ cₙ₊₁ - cₙ` with multipliers `bₙ` alternating between `-A j i` and `-A i j`; they are
-checked directly for the four finite Cartan products, and for a Cartan product at least `4` the
-two-step recurrence `cₙ₊₄ = (A i j A j i - 2) cₙ₊₂ - cₙ` keeps the coefficients of each parity
-nondecreasing (`cₙ ≤ cₙ₊₂`), hence nonnegative.
+The proof is Tits' argument for the geometric representation of a Coxeter group, transported to the
+action on $`H^*`, which is not the geometric representation when $`A` is not symmetric or has a
+Cartan product larger than $`4`. One inducts on the length of $`w`
+({name}`CoxeterSystem.parabolic_pair_induction`): a right descent $`j` of $`w` factors $`w = u v`
+with $`u` a minimal coset representative for the standard parabolic subgroup on $`\{i, j\}` and $`v`
+in it, the lengths adding, and the induction hypothesis applies to $`u` at $`i` and at $`j`. The
+rank-two input is that an alternating word $`\cdots s_i s_j` shorter than $`m_{ij}` sends
+$`\alpha_i` to an integral combination $`c \alpha_i + c' \alpha_j` with $`c, c' \ge 0`. The
+coefficients satisfy $`c_{n+2} = b_n c_{n+1} - c_n` with multipliers $`b_n` alternating between
+$`-A(j, i)` and $`-A(i, j)`; they are checked directly for the four finite Cartan products, and
+for a Cartan product at least $`4` the two-step recurrence
+$`c_{n+4} = (A i j A j i - 2) c_{n+2} - c_n` keeps the coefficients of each parity nondecreasing
+($`c_n \le c_{n+2}`), hence nonnegative.
 
 ## Main results
 
-* `TauCeti.CartanRealization.exists_coxeterHom_apply_root_eq_of_mem_parabolic_pair`: the rank-two
-  case of the sign criterion.
-* `TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone` and
-  `TauCeti.CartanRealization.neg_coxeterHom_apply_root_mem_posRootCone`: **the sign criterion**,
-  and over a field of characteristic zero its equivalence forms
-  `TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone_iff` and
-  `TauCeti.CartanRealization.neg_coxeterHom_apply_root_mem_posRootCone_iff`.
-* `TauCeti.CartanRealization.eq_one_of_forall_coxeterHom_apply_root_eq`: an element of the Coxeter
-  group fixing every simple root is trivial.
-* `TauCeti.CartanRealization.coxeterHom_injective`: **the Coxeter group acts faithfully**.
+* {forward}`TauCeti.CartanRealization.exists_coxeterHom_apply_root_eq_of_mem_parabolic_pair`: the
+  rank-two case of the sign criterion.
+* {forward}`TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone` and
+  {forward}`TauCeti.CartanRealization.neg_coxeterHom_apply_root_mem_posRootCone`: *the sign
+  criterion*, and over a field of characteristic zero its equivalence forms
+  {forward}`TauCeti.CartanRealization.coxeterHom_apply_root_mem_posRootCone_iff` and
+  {forward}`TauCeti.CartanRealization.neg_coxeterHom_apply_root_mem_posRootCone_iff`.
+* {forward}`TauCeti.CartanRealization.eq_one_of_forall_coxeterHom_apply_root_eq`: an element of the
+  Coxeter group fixing every simple root is trivial.
+* {forward}`TauCeti.CartanRealization.coxeterHom_injective`: *the Coxeter group acts faithfully*.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Lemma 3.11 (the sign criterion)
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Lemma 3.11 (the sign criterion)
   and Proposition 3.13 (the Weyl group is a Coxeter group).
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 5.4 (Tits'
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 5.4 (Tits'
   argument for the geometric representation).
 -/
 
@@ -78,8 +83,8 @@ namespace CartanRealization
 /-! ### The rank-two coefficients -/
 
 /-- The coefficients of the images of a simple root under the alternating words of a rank-two
-Weyl group: `c 0 = 0`, `c 1 = 1` and `c (n + 2) = b * c (n + 1) - c n` for even `n`,
-`c (n + 2) = a * c (n + 1) - c n` for odd `n`. -/
+Weyl group: $`c(0) = 0`, $`c(1) = 1` and $`c(n + 2) = b \cdot c(n + 1) - c(n)` for even $`n`,
+$`c(n + 2) = a \cdot c(n + 1) - c(n)` for odd $`n`. -/
 private def rankTwoCoeff (a b : ℤ) : ℕ → ℤ
   | 0 => 0
   | 1 => 1
@@ -105,7 +110,7 @@ private theorem rankTwoCoeff_add_four (a b : ℤ) (n : ℕ) :
   · simp only [hn, ↓reduceIte, not_false_eq_true] at h₂ h₃ h₄
     linear_combination h₄ + a * h₃ + h₂
 
-/-- For a Cartan product at least `4` the coefficients are nonnegative. -/
+/-- For a Cartan product at least $`4` the coefficients are nonnegative. -/
 private theorem rankTwoCoeff_nonneg_of_four_le {a b : ℤ} (hb : 0 ≤ b) (h4 : 4 ≤ a * b) (n : ℕ) :
     0 ≤ rankTwoCoeff a b n := by
   have key (n : ℕ) : 0 ≤ rankTwoCoeff a b n ∧ rankTwoCoeff a b n ≤ rankTwoCoeff a b (n + 2) := by
@@ -121,7 +126,7 @@ private theorem rankTwoCoeff_nonneg_of_four_le {a b : ℤ} (hb : 0 ≤ b) (h4 : 
       nlinarith [mul_nonneg (sub_nonneg.mpr h4) (h₀.trans h₁)]
   exact (key n).1
 
-/-- For a Cartan product `0`, `1`, `2` or `3` of nonnegative multipliers vanishing together, the
+/-- For a Cartan product $`0`, $`1`, $`2` or $`3` of nonnegative multipliers vanishing together, the
 coefficients are nonnegative up to the Coxeter order. -/
 private theorem rankTwoCoeff_nonneg_of_lt_four {a b : ℤ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hab : a = 0 ↔ b = 0) (h4 : a * b < 4) {n : ℕ} (hn : n ≤ coxeterOrder (a * b)) :
@@ -169,9 +174,9 @@ variable {K H : Type*} [Field K] [AddCommGroup H] [Module K H]
   (R : CartanRealization (A.map (Int.cast : ℤ → K)) H) (hA : ∀ i, A.map (Int.cast : ℤ → K) i i = 2)
   (hzero : ∀ i j, A i j = 0 ↔ A j i = 0) (hneg : ∀ i j, i ≠ j → A i j ≤ 0)
 
-/-- The alternating word of length `k` ending in `j` sends `αᵢ` to an explicit integral combination
-of `αᵢ` and `αⱼ`, whose two coefficients are consecutive terms of `rankTwoCoeff` and exchange places
-at each step. -/
+/-- The alternating word of length {lean}`k` ending in {lean}`j` sends $`\alpha_i` to an explicit
+integral combination of $`\alpha_i` and $`\alpha_j`, whose two coefficients are consecutive terms of
+{name}`rankTwoCoeff` and exchange places at each step. -/
 private theorem coxeterHom_wordProd_alternatingWord_root (i j : I) (k : ℕ) :
     R.coxeterHom hA hzero
         ((coxeterMatrixOfGeneralizedCartanMatrix A).toCoxeterSystem.wordProd
@@ -200,9 +205,9 @@ private theorem coxeterHom_wordProd_alternatingWord_root (i j : I) (k : ℕ) :
       module
 
 include hneg in
-/-- **The rank-two case of the sign criterion.** An element `v` of the standard parabolic subgroup
-on `{i, j}` without right descent at `i` sends `αᵢ` to a combination of `αᵢ` and `αⱼ` with natural
-coefficients. -/
+/-- *The rank-two case of the sign criterion.* An element {lean}`v` of the standard parabolic
+subgroup on $`\{i, j\}` without right descent at {lean}`i` sends $`\alpha_i` to a combination of
+$`\alpha_i` and $`\alpha_j` with natural coefficients. -/
 theorem exists_coxeterHom_apply_root_eq_of_mem_parabolic_pair {i j : I}
     {v : (coxeterMatrixOfGeneralizedCartanMatrix A).Group}
     (hv : v ∈ (coxeterMatrixOfGeneralizedCartanMatrix A).toCoxeterSystem.parabolic {i, j})
@@ -223,7 +228,8 @@ theorem exists_coxeterHom_apply_root_eq_of_mem_parabolic_pair {i j : I}
 
 /-! ### The sign criterion -/
 
-/-- The simple reflection `sᵢ` negates `αᵢ`, so `w sᵢ` sends `αᵢ` to `-w αᵢ`. -/
+/-- The simple reflection $`s_i` negates $`\alpha_i`, so $`w s_i` sends $`\alpha_i` to
+$`-w \alpha_i`. -/
 theorem coxeterHom_mul_simple_apply_root (w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group)
     (i : I) :
     R.coxeterHom hA hzero (w * (coxeterMatrixOfGeneralizedCartanMatrix A).simple i) (R.root i) =
@@ -231,8 +237,9 @@ theorem coxeterHom_mul_simple_apply_root (w : (coxeterMatrixOfGeneralizedCartanM
   rw [map_mul, mul_apply_eq_comp, coxeterHom_simple, simpleReflection_root_self, map_neg]
 
 include hneg in
-/-- **The sign criterion, positive case.** If `i` is not a right descent of `w`, that is
-`ℓ(w sᵢ) = ℓ(w) + 1`, then `w αᵢ` lies in the positive root cone `Q₊`. -/
+/-- *The sign criterion, positive case.* If {lean}`i` is not a right descent of {lean}`w`, that is
+$`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1`, then $`w \alpha_i` lies in the positive root cone
+$`Q_+`. -/
 theorem coxeterHom_apply_root_mem_posRootCone
     {w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group} {i : I}
     (h : ¬(coxeterMatrixOfGeneralizedCartanMatrix A).toCoxeterSystem.IsRightDescent w i) :
@@ -245,8 +252,8 @@ theorem coxeterHom_apply_root_mem_posRootCone
   exact add_mem (Submodule.smul_mem _ a hu) (Submodule.smul_mem _ b hu')
 
 include hneg in
-/-- **The sign criterion, negative case.** If `i` is a right descent of `w`, that is
-`ℓ(w sᵢ) + 1 = ℓ(w)`, then `w αᵢ` lies in `-Q₊`. -/
+/-- *The sign criterion, negative case.* If {lean}`i` is a right descent of {lean}`w`, that is
+$`\mathcal{l}(w s_i) + 1 = \mathcal{l}(w)`, then $`w \alpha_i` lies in $`-Q_+`. -/
 theorem neg_coxeterHom_apply_root_mem_posRootCone
     {w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group} {i : I}
     (h : (coxeterMatrixOfGeneralizedCartanMatrix A).toCoxeterSystem.IsRightDescent w i) :
@@ -261,8 +268,8 @@ section CharZero
 variable [CharZero K]
 
 include hneg in
-/-- **The sign criterion.** Over a field of characteristic zero, `w αᵢ` lies in the positive root
-cone `Q₊` exactly when `i` is not a right descent of `w`. -/
+/-- *The sign criterion.* Over a field of characteristic zero, $`w \alpha_i` lies in the positive
+root cone $`Q_+` exactly when {lean}`i` is not a right descent of {lean}`w`. -/
 theorem coxeterHom_apply_root_mem_posRootCone_iff
     (w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group) (i : I) :
     R.coxeterHom hA hzero w (R.root i) ∈ R.posRootCone ↔
@@ -274,8 +281,8 @@ theorem coxeterHom_apply_root_mem_posRootCone_iff
   exact R.root_linearIndependent.ne_zero i h0
 
 include hneg in
-/-- **The sign criterion.** Over a field of characteristic zero, `w αᵢ` lies in `-Q₊` exactly when
-`i` is a right descent of `w`. -/
+/-- *The sign criterion.* Over a field of characteristic zero, $`w \alpha_i` lies in $`-Q_+` exactly
+when {lean}`i` is a right descent of {lean}`w`. -/
 theorem neg_coxeterHom_apply_root_mem_posRootCone_iff
     (w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group) (i : I) :
     -R.coxeterHom hA hzero w (R.root i) ∈ R.posRootCone ↔
@@ -285,7 +292,7 @@ theorem neg_coxeterHom_apply_root_mem_posRootCone_iff
     ← CoxeterSystem.isRightDescent_iff_not_isRightDescent_mul]
 
 include hneg in
-/-- **The Coxeter group acts faithfully on the simple roots.** Over a field of characteristic zero,
+/-- *The Coxeter group acts faithfully on the simple roots.* Over a field of characteristic zero,
 an element of the Coxeter group fixing every simple root is trivial. -/
 theorem eq_one_of_forall_coxeterHom_apply_root_eq
     {w : (coxeterMatrixOfGeneralizedCartanMatrix A).Group}
@@ -299,9 +306,9 @@ theorem eq_one_of_forall_coxeterHom_apply_root_eq
     (R.isPointed_posRootCone _ (R.root_mem_posRootCone i) hneg')
 
 include hneg in
-/-- **The homomorphism from the Coxeter group to the Weyl group is injective.** Over a field of
-characteristic zero, the Coxeter group of `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A` acts
-faithfully on `H*` through the simple reflections. -/
+/-- *The homomorphism from the Coxeter group to the Weyl group is injective.* Over a field of
+characteristic zero, the Coxeter group of {lean}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix A`
+acts faithfully on $`H^*` through the simple reflections. -/
 theorem coxeterHom_injective : Function.Injective (R.coxeterHom hA hzero) :=
   (injective_iff_map_eq_one _).mpr fun _ hw ↦
     R.eq_one_of_forall_coxeterHom_apply_root_eq hA hzero hneg fun i ↦ by rw [hw, one_apply_eq_self]
@@ -318,7 +325,7 @@ section Examples
 
 open TauCeti CartanRealization
 
-/-- Affine type `A₁⁽¹⁾`: over a field of characteristic zero the Coxeter group of the matrix,
+/-- Affine type $`A_1^{(1)}`: over a field of characteristic zero the Coxeter group of the matrix,
 the infinite dihedral group, acts faithfully on the dual of any realization. -/
 example {K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
     (R : CartanRealization ((!![2, -2; -2, 2] : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → K)) H)

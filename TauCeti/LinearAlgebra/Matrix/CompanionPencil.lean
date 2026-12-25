@@ -11,42 +11,46 @@ public import TauCeti.LinearAlgebra.Matrix.Diagonal
 public import TauCeti.LinearAlgebra.Matrix.LastRowTransvection
 public import TauCeti.LinearAlgebra.Matrix.SuperdiagonalShift
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The companion pencil of a polynomial
 
-Let `A` be a ring, not necessarily commutative, and let `p = ∑ₖ aₖ Xᵏ` be a polynomial over `A` of
-degree at most `d`. Its companion pencil at `z : A` is the `(d + 1) × (d + 1)` matrix
-`TauCeti.companionPencil d p z` whose first `d` rows are `(…, 1, -z, …)`, with `1` on the
-diagonal and `-z` just above it, and whose last row is `(a_d, …, a_1, a_0)`. It is linear in `z`
-(`TauCeti.companionPencil_eq_sub_smul`), and it linearizes `p`: there are elementary matrices,
-polynomial in `z` and the coefficients, with
+Let $`A` be a ring, not necessarily commutative, and let $`p = \sum_k a_k X^k` be a polynomial over
+$`A` of degree at most $`d`. Its companion pencil at $`z : A` is the $`(d + 1) \times (d + 1)`
+matrix {forward}`TauCeti.companionPencil` applied to $`d`, $`p` and $`z` whose first $`d` rows are
+$`(\ldots, 1, -z, \ldots)`, with $`1` on the diagonal and $`-z` just above it, and whose last row is
+$`(a_d, \ldots, a_1, a_0)`. It is linear in $`z` ({forward}`TauCeti.companionPencil_eq_sub_smul`),
+and it linearizes $`p`: there are elementary matrices, polynomial in $`z` and the coefficients, with
 
-`companionPencil d p z = lastRowTransvection d c * diagonal (1, …, 1, p(z)) * (1 - z • N)`
+$`\operatorname{companionPencil}(d, p, z) = \operatorname{lastRowTransvection}(d, c) \cdot \operatorname{diagonal}(1, \ldots, 1, p(z)) \cdot (1 - z \cdot N)`
 
-(`TauCeti.companionPencil_eq_mul`). Here `N` is the nilpotent superdiagonal shift, so `1 - z • N`
-is upper unitriangular, and `lastRowTransvection d c` adds `cₖ` times row `k` to the last row,
-where `cₖ` is the value at `z` of the Horner quotient `divX^[d - k] p`. Evaluation is
-`p(z) = ∑ₖ aₖ zᵏ`, with coefficients on the left. Consequently the pencil is invertible exactly
-when `p(z)` is (`TauCeti.isUnit_companionPencil_iff`). Over a commutative ring its determinant is
-`p(z)` (`TauCeti.det_companionPencil`).
+({forward}`TauCeti.companionPencil_eq_mul`). Here $`N` is the nilpotent superdiagonal shift, so
+$`1 - z \cdot N` is upper unitriangular, and $`\operatorname{lastRowTransvection}(d, c)` adds $`c_k`
+times row $`k` to the last row, where $`c_k` is the value at $`z` of the Horner quotient
+$`\operatorname{divX}^{[d - k]}(p)`. Evaluation is $`p(z) = \sum_k a_k z^k`, with coefficients on
+the left. Consequently the pencil is invertible exactly when $`p(z)` is
+({forward}`TauCeti.isUnit_companionPencil_iff`). Over a commutative ring its determinant is $`p(z)`
+({forward}`TauCeti.det_companionPencil`).
 
-Scaling the off-diagonal entries of both elementary factors by a parameter `t` gives the
-elementary row and column homotopy `TauCeti.companionHomotopy` from `diagonal (1, …, 1, p(z))`
-at `t = 0` to the companion pencil at `t = 1`. It is invertible for every `t` exactly when `p(z)`
-is, it is jointly continuous in `t` and `z`, and like the pencil it is natural for algebra
-homomorphisms of the coefficient ring.
+Scaling the off-diagonal entries of both elementary factors by a parameter $`t` gives the elementary
+row and column homotopy {forward}`TauCeti.companionHomotopy` from
+$`\operatorname{diagonal}(1, \ldots, 1, p(z))` at $`t = 0` to the companion pencil at $`t = 1`. It
+is invertible for every $`t` exactly when $`p(z)` is, it is jointly continuous in $`t` and $`z`, and
+like the pencil it is natural for algebra homomorphisms of the coefficient ring.
 
-In the elementary proof of complex Bott periodicity, `A` is a ring of continuous endomorphisms
-of a vector bundle and `p` is a polynomial clutching function over the circle. The pencil
-replaces `p` by a clutching function of degree one on the bundle `E^(d+1)`, and the homotopy
-identifies it with `p ⊕ 1` without leaving invertible clutching functions.
+In the elementary proof of complex Bott periodicity, $`A` is a ring of continuous endomorphisms
+of a vector bundle and $`p` is a polynomial clutching function over the circle. The pencil
+replaces $`p` by a clutching function of degree one on the bundle $`E^{d+1}`, and the homotopy
+identifies it with $`p \oplus 1` without leaving invertible clutching functions.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *On the periodicity theorem for complex vector bundles*, Acta Math.
+* M. F. Atiyah and R. Bott, _On the periodicity theorem for complex vector bundles_, Acta Math.
   112 (1964), 229–247, §3, for the linearization of polynomial clutching functions.
-* I. Gohberg, P. Lancaster and L. Rodman, *Matrix polynomials*, §1.1, for companion
+* I. Gohberg, P. Lancaster and L. Rodman, _Matrix polynomials_, §1.1, for companion
   linearizations of matrix polynomials.
 -/
 
@@ -62,19 +66,21 @@ section Ring
 
 variable [Ring A] {d : ℕ}
 
-/-- The companion pencil of `p` in degree `d`, evaluated at `z`: the `(d + 1) × (d + 1)` matrix
-whose first `d` rows are `(…, 0, 1, -z, 0, …)`, with `1` on the diagonal, and whose last row is
-`(p.coeff d, …, p.coeff 1, p.coeff 0)`. -/
+/-- The companion pencil of {lean}`p` in degree {lean}`d`, evaluated at {lean}`z`: the
+$`(d + 1) \times (d + 1)` matrix whose first {lean}`d` rows are $`(\ldots, 0, 1, -z, 0, \ldots)`,
+with $`1` on the diagonal, and whose last row is
+$`(\operatorname{coeff}(p, d), \ldots, \operatorname{coeff}(p, 1), \operatorname{coeff}(p, 0))`. -/
 def companionPencil (d : ℕ) (p : A[X]) (z : A) : Matrix (Fin (d + 1)) (Fin (d + 1)) A :=
   updateRow (1 - z • superdiagonalShift (d + 1)) (Fin.last d) fun j ↦ p.coeff j.rev
 
-/-- The last row of the companion pencil lists the coefficients of `p` from degree `d` down. -/
+/-- The last row of the companion pencil lists the coefficients of {lean}`p` from degree {lean}`d`
+down. -/
 @[simp]
 theorem companionPencil_last_apply (p : A[X]) (z : A) (j : Fin (d + 1)) :
     companionPencil d p z (Fin.last d) j = p.coeff j.rev := by
   simp [companionPencil]
 
-/-- The first `d` rows of the companion pencil carry `1` on the diagonal and `-z` just above
+/-- The first {lean}`d` rows of the companion pencil carry $`1` on the diagonal and $`-z` just above
 it. -/
 @[simp]
 theorem companionPencil_castSucc_apply (p : A[X]) (z : A) (i : Fin d) (j : Fin (d + 1)) :
@@ -83,8 +89,8 @@ theorem companionPencil_castSucc_apply (p : A[X]) (z : A) (i : Fin d) (j : Fin (
   rw [companionPencil, updateRow_ne (Fin.castSucc_ne_last i)]
   simp [superdiagonalShift_apply, Matrix.one_apply, Fin.ext_iff]
 
-/-- The companion pencil is a linear pencil in `z`: its value at `z` is its value at `0` minus
-`z` times the superdiagonal shift. -/
+/-- The companion pencil is a linear pencil in {lean}`z`: its value at {lean}`z` is its value at
+$`0` minus {lean}`z` times the superdiagonal shift. -/
 theorem companionPencil_eq_sub_smul (p : A[X]) (z : A) :
     companionPencil d p z = companionPencil d p 0 - z • superdiagonalShift (d + 1) := by
   ext i j
@@ -92,8 +98,8 @@ theorem companionPencil_eq_sub_smul (p : A[X]) (z : A) :
   | last => simp
   | cast i => simp [companionPencil, updateRow_apply, Fin.castSucc_ne_last]
 
-/-- The values at `z` of the Horner quotients `divX^[d - k] p`, the multipliers of the row
-operations which bring the companion pencil to diagonal form. -/
+/-- The values at {lean}`z` of the Horner quotients $`\operatorname{divX}^{[d - k]}(p)`, the
+multipliers of the row operations which bring the companion pencil to diagonal form. -/
 private theorem snoc_eval_iterate_divX (p : A[X]) (z : A) :
     Fin.snoc (α := fun _ ↦ A) (fun k : Fin d ↦ (divX^[d - k] p).eval z) (p.eval z) =
       fun j ↦ (divX^[(j.rev : ℕ)] p).eval z := by
@@ -104,10 +110,10 @@ private theorem snoc_eval_iterate_divX (p : A[X]) (z : A) :
     rw [Fin.snoc_castSucc, Fin.val_rev, Fin.val_castSucc,
       show d + 1 - ((j : ℕ) + 1) = d - j by omega]
 
-/-- **The elementary factorization of the companion pencil.** For a polynomial of degree at most
-`d`, the companion pencil is `diagonal (1, …, 1, p(z))` multiplied on the left by the elementary
-row operations with multipliers `(divX^[d - k] p)(z)` and on the right by the upper
-unitriangular matrix `1 - z • N`. -/
+/-- *The elementary factorization of the companion pencil.* For a polynomial of degree at most
+{lean}`d`, the companion pencil is $`\operatorname{diagonal}(1, \ldots, 1, p(z))` multiplied on the
+left by the elementary row operations with multipliers {lean}`fun (k : ℕ) ↦ (divX^[d - k] p).eval z`
+and on the right by the upper unitriangular matrix $`1 - z \cdot N`. -/
 theorem companionPencil_eq_mul {p : A[X]} (hp : p.natDegree ≤ d) (z : A) :
     companionPencil d p z =
       lastRowTransvection d (fun k ↦ (divX^[d - k] p).eval z) *
@@ -130,8 +136,8 @@ theorem companionPencil_eq_mul {p : A[X]} (hp : p.natDegree ≤ d) (z : A) :
       ← iterate_divX_succ_mul_X_add_C (j.succ.rev : ℕ) p, eval_add, eval_mul_X, eval_C,
       add_sub_cancel_left]
 
-/-- **Invertibility of the companion pencil.** For a polynomial of degree at most `d`, the
-companion pencil at `z` is invertible exactly when `p(z)` is. -/
+/-- *Invertibility of the companion pencil.* For a polynomial of degree at most {lean}`d`, the
+companion pencil at {lean}`z` is invertible exactly when $`p(z)` is. -/
 theorem isUnit_companionPencil_iff {p : A[X]} (hp : p.natDegree ≤ d) (z : A) :
     IsUnit (companionPencil d p z) ↔ IsUnit (p.eval z) := by
   rw [companionPencil_eq_mul hp, (isUnit_one_sub_smul_superdiagonalShift _ _).mul_right_iff,
@@ -151,17 +157,19 @@ section Homotopy
 
 variable {R : Type*} [CommSemiring R] [Algebra R A]
 
-/-- The elementary row and column homotopy from `diagonal (1, …, 1, p(z))` to the companion
-pencil: the off-diagonal entries of both elementary factors of `TauCeti.companionPencil_eq_mul`
-are multiplied by `t`. It is `diagonal (1, …, 1, p(z))` at `t = 0` for every `p`, and the
-companion pencil at `t = 1` when `p.natDegree ≤ d` (`TauCeti.companionHomotopy_one`). -/
+/-- The elementary row and column homotopy from $`\operatorname{diagonal}(1, \ldots, 1, p(z))` to
+the companion pencil: the off-diagonal entries of both elementary factors of
+{name}`TauCeti.companionPencil_eq_mul` are multiplied by {lean}`t`. It is
+$`\operatorname{diagonal}(1, \ldots, 1, p(z))` at $`t = 0` for every {lean}`p`, and the companion
+pencil at $`t = 1` when {lean}`p.natDegree ≤ d` ({forward}`TauCeti.companionHomotopy_one`). -/
 noncomputable def companionHomotopy (d : ℕ) (p : A[X]) (z : A) (t : R) :
     Matrix (Fin (d + 1)) (Fin (d + 1)) A :=
   lastRowTransvection d (fun k ↦ t • (divX^[d - k] p).eval z) *
     diagonal (Fin.snoc (α := fun _ ↦ A) 1 (p.eval z)) *
     (1 - (t • z) • superdiagonalShift (d + 1))
 
-/-- The homotopy at an arbitrary parameter `t`, as a product of the scaled elementary factors. -/
+/-- The homotopy at an arbitrary parameter {lean}`t`, as a product of the scaled elementary factors.
+-/
 theorem companionHomotopy_def (p : A[X]) (z : A) (t : R) :
     companionHomotopy d p z t =
       lastRowTransvection d (fun k ↦ t • (divX^[d - k] p).eval z) *
@@ -169,26 +177,26 @@ theorem companionHomotopy_def (p : A[X]) (z : A) (t : R) :
         (1 - (t • z) • superdiagonalShift (d + 1)) := by
   rw [companionHomotopy]
 
-/-- At `t = 0` the homotopy is `diagonal (1, …, 1, p(z))`. -/
+/-- At $`t = 0` the homotopy is $`\operatorname{diagonal}(1, \ldots, 1, p(z))`. -/
 @[simp]
 theorem companionHomotopy_zero (p : A[X]) (z : A) :
     companionHomotopy d p z (0 : R) = diagonal (Fin.snoc (α := fun _ ↦ A) 1 (p.eval z)) := by
   simp [companionHomotopy, ← Pi.zero_def]
 
-/-- At `t = 1` the homotopy is the companion pencil. -/
+/-- At $`t = 1` the homotopy is the companion pencil. -/
 @[simp]
 theorem companionHomotopy_one {p : A[X]} (hp : p.natDegree ≤ d) (z : A) :
     companionHomotopy d p z (1 : R) = companionPencil d p z := by
   simp only [companionHomotopy, one_smul]
   exact (companionPencil_eq_mul hp z).symm
 
-/-- Every stage of the homotopy is invertible exactly when `p(z)` is. -/
+/-- Every stage of the homotopy is invertible exactly when $`p(z)` is. -/
 theorem isUnit_companionHomotopy_iff (p : A[X]) (z : A) (t : R) :
     IsUnit (companionHomotopy d p z t) ↔ IsUnit (p.eval z) := by
   rw [companionHomotopy, (isUnit_one_sub_smul_superdiagonalShift _ _).mul_right_iff,
     (isUnit_lastRowTransvection _).mul_left_iff, isUnit_diagonal_snoc_one_iff]
 
-/-- The homotopy is jointly continuous in the parameter `t` and the point `z`. -/
+/-- The homotopy is jointly continuous in the parameter $`t` and the point $`z`. -/
 theorem continuous_companionHomotopy [TopologicalSpace A] [IsTopologicalRing A]
     [TopologicalSpace R] [ContinuousSMul R A] (p : A[X]) :
     Continuous fun q : R × A ↦ companionHomotopy d p q.2 q.1 := by
@@ -228,7 +236,7 @@ section CommRing
 variable [CommRing A] {d : ℕ}
 
 /-- Over a commutative ring, the determinant of the companion pencil of a polynomial of degree at
-most `d` is the value of the polynomial. -/
+most {lean}`d` is the value of the polynomial. -/
 theorem det_companionPencil {p : A[X]} (hp : p.natDegree ≤ d) (z : A) :
     (companionPencil d p z).det = p.eval z := by
   have hlow : (lastRowTransvection d fun k ↦ (divX^[d - k] p).eval z).IsLowerTriangular := by

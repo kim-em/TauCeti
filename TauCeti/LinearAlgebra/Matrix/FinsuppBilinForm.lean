@@ -8,45 +8,57 @@ module
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Reflection
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bilinear form of a matrix on finitely supported vectors
 
-Mathlib's `Matrix.toBilin'` reads a square matrix over a finite index type as a bilinear form on
-`n → R`. For an arbitrary index set `I`, a matrix `A : Matrix I I R` over a commutative semiring
-still defines the bilinear form `∑ᵢⱼ xᵢ A i j yⱼ` on the free module `I →₀ R`, whose Gram matrix in
-the standard basis is `A`. This is the form used, for example, to pair the simple roots of a
-Coxeter system with infinite rank.
+Mathlib's {name}`Matrix.toBilin'` reads a square matrix over a finite index type as a bilinear form
+on $`n \to R`. For an arbitrary index set $`I`, a matrix {forward_lean}`(A : Matrix I I R)` over a
+commutative semiring still defines the bilinear form $`\sum_{i,j} x_i A(i, j) y_j` on the free
+module $`I \to_0 R`, whose Gram matrix in the standard basis is $`A`. This is the form used, for
+example, to pair the simple roots of a Coxeter system with infinite rank.
 
-Evaluating `LinearMap.BilinForm.toMatrixAux` on the standard basis `i ↦ Finsupp.single i 1`
-recovers `A` without finiteness or decidability hypotheses on `I`, upgrading
-`Matrix.finsuppBilinForm` to an `R`-linear isomorphism `Matrix.finsuppBilinFormLinearEquiv`
-between `Matrix I I R` and `LinearMap.BilinForm R (I →₀ R)`. Over a commutative ring, the
-pre-reflections `Module.preReflection (Finsupp.single i 1) (Finsupp.linearCombination R (A i))`
-commute with scalar maps along ring homomorphisms and preserve `A.finsuppBilinForm` whenever `A`
-is symmetric and `A i i = 2`.
+Evaluating {name}`LinearMap.BilinForm.toMatrixAux` on the standard basis $`i \mapsto`
+{name}`Finsupp.single` $`i\,1` recovers $`A` without finiteness or decidability hypotheses on $`I`,
+upgrading {forward}`Matrix.finsuppBilinForm` to an $`R`-linear isomorphism
+{forward}`Matrix.finsuppBilinFormLinearEquiv` between {forward_lean}`Matrix I I R` and
+{name}`LinearMap.BilinForm` over $`R` on $`I \to_0 R`. Over a commutative ring, the pre-reflections
+{name}`Module.preReflection` applied to {name}`Finsupp.single` at $`i` with value $`1` and to
+{name}`Finsupp.linearCombination` over $`R` of the row $`A(i)` commute with scalar maps along ring
+homomorphisms and preserve {forward}`Matrix.finsuppBilinForm` of $`A` whenever $`A` is symmetric and
+$`A(i, i) = 2`.
 
 ## Main definitions
 
-* `Matrix.finsuppBilinForm`: the bilinear form `∑ᵢⱼ xᵢ A i j yⱼ` on `I →₀ R`.
-* `Matrix.finsuppBilinFormLinearEquiv`: the `R`-linear equivalence
-  `Matrix I I R ≃ₗ[R] LinearMap.BilinForm R (I →₀ R)` with inverse
-  `LinearMap.BilinForm.toMatrixAux (fun i ↦ Finsupp.single i 1)`.
+* {forward}`Matrix.finsuppBilinForm`: the bilinear form $`\sum_{i,j} x_i A(i, j) y_j` on
+  $`I \to_0 R`.
+* {forward}`Matrix.finsuppBilinFormLinearEquiv`: the $`R`-linear equivalence from {name}`Matrix`
+  $`I\,I\,R` to {name}`LinearMap.BilinForm` over $`R` on $`I \to_0 R` with inverse
+  {name}`LinearMap.BilinForm.toMatrixAux` applied to the basis vectors {name}`Finsupp.single`
+  $`i\,1`.
 
 ## Main results
 
-* `Matrix.finsuppBilinForm_apply`: the form is `∑ᵢⱼ xᵢ A i j yⱼ`, as a double `Finsupp.sum`.
-* `Matrix.finsuppBilinForm_single_single`: the Gram matrix of `Matrix.finsuppBilinForm A` is `A`.
-* `Matrix.finsuppBilinForm_transpose` and `Matrix.isSymm_finsuppBilinForm_iff`: transposing `A`
-  flips `A.finsuppBilinForm`, so `A.finsuppBilinForm` is symmetric if and only if `A` is.
-* `Matrix.map_finsuppBilinForm` and `Matrix.mapRange_preReflection_single_linearCombination`:
-  compatibility of `Matrix.finsuppBilinForm` and its standard-basis pre-reflections with ring
-  homomorphisms.
-* `Matrix.finsuppBilinForm_apply_eq_dotProduct`, `Matrix.finsuppBilinForm_apply_eq_toBilin'`, and
-  `Matrix.finsuppBilinForm_repr_eq_toBilin`: agreement with `dotProduct`, `Matrix.toBilin'`, and
-  `Matrix.toBilin` when `I` is finite.
-* `Matrix.finsuppBilinForm_preReflection_single_linearCombination`: when `A` is symmetric and
-  `A i i = 2`, the `i`-th pre-reflection preserves `A.finsuppBilinForm`.
+* {forward}`Matrix.finsuppBilinForm_apply`: the form is $`\sum_{i,j} x_i A(i, j) y_j`, as a double
+  {name}`Finsupp.sum`.
+* {forward}`Matrix.finsuppBilinForm_single_single`: the Gram matrix of
+  {forward}`Matrix.finsuppBilinForm` of $`A` is $`A`.
+* {forward}`Matrix.finsuppBilinForm_transpose` and {forward}`Matrix.isSymm_finsuppBilinForm_iff`:
+  transposing $`A` flips {forward}`Matrix.finsuppBilinForm` of $`A`, so
+  {forward}`Matrix.finsuppBilinForm` of $`A` is symmetric if and only if $`A` is.
+* {forward}`Matrix.map_finsuppBilinForm` and
+  {forward}`Matrix.mapRange_preReflection_single_linearCombination`: compatibility of
+  {forward}`Matrix.finsuppBilinForm` and its standard-basis pre-reflections with ring homomorphisms.
+* {forward}`Matrix.finsuppBilinForm_apply_eq_dotProduct`,
+  {forward}`Matrix.finsuppBilinForm_apply_eq_toBilin'`, and
+  {forward}`Matrix.finsuppBilinForm_repr_eq_toBilin`: agreement with {name}`dotProduct`,
+  {name}`Matrix.toBilin'`, and {name}`Matrix.toBilin` when $`I` is finite.
+* {forward}`Matrix.finsuppBilinForm_preReflection_single_linearCombination`: when $`A` is symmetric
+  and $`A(i, i) = 2`, the $`i`-th pre-reflection preserves {forward}`Matrix.finsuppBilinForm` of
+  $`A`.
 -/
 
 public section
@@ -57,53 +69,57 @@ section CommSemiring
 
 variable {I R S : Type*} [CommSemiring R] [CommSemiring S] (A B : Matrix I I R)
 
-/-- **The bilinear form of a matrix** on the free module `I →₀ R`, the form `∑ᵢⱼ xᵢ A i j yⱼ`
-whose Gram matrix in the standard basis is `A`. -/
+/-- *The bilinear form of a matrix* on the free module {lean}`I →₀ R`, the form
+$`\sum_{i,j} x_i A(i, j) y_j` whose Gram matrix in the standard basis is {lean}`A`. -/
 noncomputable def finsuppBilinForm : LinearMap.BilinForm R (I →₀ R) :=
   Finsupp.linearCombination R fun i ↦ Finsupp.linearCombination R (A i)
 
-/-- `Matrix.finsuppBilinForm A` pairs `eᵢ` with `y` by the functional `y ↦ ∑ⱼ A i j yⱼ`. -/
+/-- {lean}`Matrix.finsuppBilinForm A` pairs $`e_i` with $`y` by the functional
+$`y \mapsto \sum_j A(i, j)\, y_j`. -/
 theorem finsuppBilinForm_def :
     A.finsuppBilinForm = Finsupp.linearCombination R fun i ↦ Finsupp.linearCombination R (A i) :=
   (rfl)
 
-/-- **Evaluation of the bilinear form of a matrix**: `A.finsuppBilinForm x y = ∑ᵢⱼ xᵢ A i j yⱼ`,
-for an arbitrary index set. -/
+/-- *Evaluation of the bilinear form of a matrix*:
+$`\operatorname{finsuppBilinForm}(A)(x, y) = \sum_{i,j} x_i A(i, j) y_j`, for an arbitrary index
+set. -/
 theorem finsuppBilinForm_apply (x y : I →₀ R) :
     A.finsuppBilinForm x y = x.sum fun i a ↦ y.sum fun j b ↦ a * A i j * b := by
   simp [finsuppBilinForm, Finsupp.linearCombination_apply, LinearMap.finsupp_sum_apply,
     Finsupp.mul_sum, mul_comm, mul_left_comm]
 
-/-- Pairing with a basis vector `a • eᵢ` on the left is the functional `y ↦ a * ∑ⱼ A i j yⱼ`. -/
+/-- Pairing with a basis vector $`a \cdot e_i` on the left is the functional
+$`y \mapsto a \cdot \sum_j A(i, j)\, y_j`.
+-/
 @[simp]
 theorem finsuppBilinForm_single_left (i : I) (a : R) :
     A.finsuppBilinForm (Finsupp.single i a) = a • Finsupp.linearCombination R (A i) :=
   Finsupp.linearCombination_single R a i
 
-/-- The Gram matrix of `Matrix.finsuppBilinForm` is the matrix itself. -/
+/-- The Gram matrix of {name}`Matrix.finsuppBilinForm` is the matrix itself. -/
 theorem finsuppBilinForm_single_single (i j : I) (a b : R) :
     A.finsuppBilinForm (Finsupp.single i a) (Finsupp.single j b) = a * b * A i j := by
   simp only [finsuppBilinForm_single_left, LinearMap.smul_apply, Finsupp.linearCombination_single,
     smul_eq_mul]
   ring
 
-/-- The zero matrix defines the zero bilinear form on `I →₀ R`. -/
+/-- The zero matrix defines the zero bilinear form on {lean}`I →₀ R`. -/
 @[simp]
 theorem finsuppBilinForm_zero : (0 : Matrix I I R).finsuppBilinForm = 0 :=
   Finsupp.lhom_ext fun _ _ ↦ Finsupp.lhom_ext fun _ _ ↦ by simp
 
-/-- `Matrix.finsuppBilinForm` preserves matrix addition. -/
+/-- {name}`Matrix.finsuppBilinForm` preserves matrix addition. -/
 @[simp]
 theorem finsuppBilinForm_add : (A + B).finsuppBilinForm = A.finsuppBilinForm + B.finsuppBilinForm :=
   Finsupp.lhom_ext fun _ _ ↦ Finsupp.lhom_ext fun _ _ ↦ by simp [mul_add]
 
-/-- `Matrix.finsuppBilinForm` commutes with scalar multiplication. -/
+/-- {name}`Matrix.finsuppBilinForm` commutes with scalar multiplication. -/
 @[simp]
 theorem finsuppBilinForm_smul (c : R) : (c • A).finsuppBilinForm = c • A.finsuppBilinForm :=
   Finsupp.lhom_ext fun _ _ ↦ Finsupp.lhom_ext fun _ _ ↦ by simp [mul_left_comm]
 
-/-- Evaluating `LinearMap.BilinForm.toMatrixAux` on the standard basis vectors `Finsupp.single i 1`
-recovers `A` from `A.finsuppBilinForm`. -/
+/-- Evaluating {name}`LinearMap.BilinForm.toMatrixAux` on the standard basis vectors
+{forward_lean}`Finsupp.single i 1` recovers {lean}`A` from {lean}`A.finsuppBilinForm`. -/
 @[simp]
 theorem toMatrixAux_single_finsuppBilinForm :
     LinearMap.BilinForm.toMatrixAux (fun i : I ↦ Finsupp.single i (1 : R)) A.finsuppBilinForm =
@@ -111,33 +127,33 @@ theorem toMatrixAux_single_finsuppBilinForm :
   ext i j
   simp
 
-/-- Every bilinear form on `I →₀ R` is `Matrix.finsuppBilinForm` of its Gram matrix on the standard
-basis `i ↦ Finsupp.single i 1`. -/
+/-- Every bilinear form on {lean}`I →₀ R` is {name}`Matrix.finsuppBilinForm` of its Gram matrix on
+the standard basis $`i \mapsto` {name}`Finsupp.single` $`i\,1`. -/
 @[simp]
 theorem finsuppBilinForm_toMatrixAux_single (Φ : LinearMap.BilinForm R (I →₀ R)) :
     (Φ.toMatrixAux (fun i : I ↦ Finsupp.single i (1 : R))).finsuppBilinForm = Φ := by
   ext i j
   simp
 
-/-- `Matrix.finsuppBilinForm` is injective on `Matrix I I R`. -/
+/-- {name}`Matrix.finsuppBilinForm` is injective on {lean}`Matrix I I R`. -/
 theorem finsuppBilinForm_injective :
     Function.Injective (Matrix.finsuppBilinForm (I := I) (R := R)) :=
   Function.LeftInverse.injective toMatrixAux_single_finsuppBilinForm
 
-/-- Two matrices define the same bilinear form on `I →₀ R` if and only if they are equal. -/
+/-- Two matrices define the same bilinear form on {lean}`I →₀ R` if and only if they are equal. -/
 @[simp]
 theorem finsuppBilinForm_inj {A B : Matrix I I R} :
     A.finsuppBilinForm = B.finsuppBilinForm ↔ A = B :=
   finsuppBilinForm_injective.eq_iff
 
-/-- `Matrix.finsuppBilinForm A` vanishes if and only if `A = 0`. -/
+/-- {lean}`Matrix.finsuppBilinForm A` vanishes if and only if $`A = 0`. -/
 @[simp]
 theorem finsuppBilinForm_eq_zero {A : Matrix I I R} :
     A.finsuppBilinForm = 0 ↔ A = 0 := by
   rw [← finsuppBilinForm_zero, finsuppBilinForm_inj]
 
-/-- **The `R`-linear isomorphism between `I × I` matrices and bilinear forms on `I →₀ R`**, valid
-without finiteness or decidable equality on `I`. -/
+/-- *The {lean}`R`-linear isomorphism between $`I \times I` matrices and bilinear forms on
+{lean}`I →₀ R`*, valid without finiteness or decidable equality on {lean}`I`. -/
 noncomputable def finsuppBilinFormLinearEquiv :
     Matrix I I R ≃ₗ[R] LinearMap.BilinForm R (I →₀ R) where
   toFun := finsuppBilinForm
@@ -147,26 +163,28 @@ noncomputable def finsuppBilinFormLinearEquiv :
   left_inv := toMatrixAux_single_finsuppBilinForm
   right_inv := finsuppBilinForm_toMatrixAux_single
 
-/-- Forward application of `Matrix.finsuppBilinFormLinearEquiv` is `Matrix.finsuppBilinForm`. -/
+/-- Forward application of {name}`Matrix.finsuppBilinFormLinearEquiv` is
+{name}`Matrix.finsuppBilinForm`. -/
 @[simp]
 theorem finsuppBilinFormLinearEquiv_apply :
     finsuppBilinFormLinearEquiv A = A.finsuppBilinForm :=
   (rfl)
 
-/-- Inverse application of `Matrix.finsuppBilinFormLinearEquiv` evaluates `toMatrixAux` on the
-standard basis vectors `Finsupp.single i 1`. -/
+/-- Inverse application of {name}`Matrix.finsuppBilinFormLinearEquiv` evaluates
+{name (full := LinearMap.BilinForm.toMatrixAux)}`toMatrixAux` on the standard basis vectors
+{forward_lean}`Finsupp.single i 1`. -/
 @[simp]
 theorem finsuppBilinFormLinearEquiv_symm_apply (Φ : LinearMap.BilinForm R (I →₀ R)) :
     finsuppBilinFormLinearEquiv.symm Φ = Φ.toMatrixAux (fun i : I ↦ Finsupp.single i (1 : R)) :=
   (rfl)
 
-/-- Transposing `A` flips the arguments of `A.finsuppBilinForm`. -/
+/-- Transposing {lean}`A` flips the arguments of {lean}`A.finsuppBilinForm`. -/
 @[simp]
 theorem finsuppBilinForm_transpose : (Aᵀ).finsuppBilinForm = A.finsuppBilinForm.flip :=
   Finsupp.lhom_ext fun _ _ ↦ Finsupp.lhom_ext fun _ _ ↦ by simp [mul_left_comm]
 
-/-- Pairing with a basis vector `b • eⱼ` on the right evaluates the `j`-th column functional
-`x ↦ b * ∑ᵢ xᵢ A i j`. -/
+/-- Pairing with a basis vector $`b \cdot e_j` on the right evaluates the {lean}`j`-th column
+functional $`x \mapsto b \cdot \sum_i x_i A(i, j)`. -/
 theorem finsuppBilinForm_single_right (x : I →₀ R) (j : I) (b : R) :
     A.finsuppBilinForm x (Finsupp.single j b) = b * Finsupp.linearCombination R (Aᵀ j) x := by
   calc A.finsuppBilinForm x (Finsupp.single j b)
@@ -175,20 +193,21 @@ theorem finsuppBilinForm_single_right (x : I →₀ R) (j : I) (b : R) :
       _ = b * Finsupp.linearCombination R (Aᵀ j) x := by
         rw [finsuppBilinForm_single_left, LinearMap.smul_apply, smul_eq_mul]
 
-/-- **`A.finsuppBilinForm` is symmetric if and only if `A` is symmetric.** -/
+/-- *{lean}`A.finsuppBilinForm` is symmetric if and only if {lean}`A` is symmetric.* -/
 @[simp]
 theorem isSymm_finsuppBilinForm_iff {A : Matrix I I R} :
     A.finsuppBilinForm.IsSymm ↔ A.IsSymm := by
   rw [LinearMap.BilinForm.isSymm_iff_flip, Matrix.IsSymm, ← finsuppBilinForm_inj,
     finsuppBilinForm_transpose]
 
-/-- A symmetric matrix defines a symmetric bilinear form on `I →₀ R`. -/
+/-- A symmetric matrix defines a symmetric bilinear form on {lean}`I →₀ R`. -/
 theorem IsSymm.finsuppBilinForm {A : Matrix I I R} (hA : A.IsSymm) :
     A.finsuppBilinForm.IsSymm :=
   isSymm_finsuppBilinForm_iff.mpr hA
 
-/-- **Compatibility of `Matrix.finsuppBilinForm` with ring homomorphisms**: mapping entries by `f`
-agrees with applying `f` after pairing and pushing vectors forward by `Finsupp.mapRange`. -/
+/-- *Compatibility of {name}`Matrix.finsuppBilinForm` with ring homomorphisms*: mapping entries by
+{lean}`f` agrees with applying {lean}`f` after pairing and pushing vectors forward by
+{name}`Finsupp.mapRange`. -/
 theorem map_finsuppBilinForm (f : R →+* S) (x y : I →₀ R) :
     f (A.finsuppBilinForm x y) =
       (A.map f).finsuppBilinForm (x.mapRange f f.map_zero) (y.mapRange f f.map_zero) := by
@@ -204,29 +223,30 @@ theorem map_finsuppBilinForm (f : R →+* S) (x y : I →₀ R) :
     | single j b =>
       simp [Finsupp.mapRange_single]
 
-/-- For a finite index set, `Matrix.finsuppBilinForm` is the usual form `x ⬝ᵥ (A *ᵥ y)` of the
-matrix `A`. -/
+/-- For a finite index set, {name}`Matrix.finsuppBilinForm` is the usual form {lean}`x ⬝ᵥ (A *ᵥ y)`
+of the matrix {lean}`A`. -/
 theorem finsuppBilinForm_apply_eq_dotProduct [Fintype I] (x y : I →₀ R) :
     A.finsuppBilinForm x y = ⇑x ⬝ᵥ (A *ᵥ ⇑y) := by
   simp [finsuppBilinForm, Finsupp.linearCombination_apply, Finsupp.sum_fintype, dotProduct,
     mulVec, Finset.mul_sum, mul_comm]
 
-/-- For a finite index set, `Matrix.finsuppBilinForm` expands as the double `Finset.univ` sum
-`∑ i, ∑ j, x i * A i j * y j`, without requiring decidable equality on `I`. -/
+/-- For a finite index set, {name}`Matrix.finsuppBilinForm` expands as the double
+{name}`Finset.univ` sum {lean}`∑ i, ∑ j, x i * A i j * y j`, without requiring decidable equality on
+{lean}`I`. -/
 theorem finsuppBilinForm_apply_eq_sum [Fintype I] (x y : I →₀ R) :
     A.finsuppBilinForm x y = ∑ i, ∑ j, x i * A i j * y j := by
   rw [finsuppBilinForm_apply_eq_dotProduct, dotProduct]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [mulVec, dotProduct, Finset.mul_sum, mul_assoc]
 
-/-- For a finite index set with decidable equality, `Matrix.finsuppBilinForm` agrees with
-`Matrix.toBilin'`. -/
+/-- For a finite index set with decidable equality, {name}`Matrix.finsuppBilinForm` agrees with
+{name}`Matrix.toBilin'`. -/
 theorem finsuppBilinForm_apply_eq_toBilin' [Fintype I] [DecidableEq I] (x y : I →₀ R) :
     A.finsuppBilinForm x y = Matrix.toBilin' A x y :=
   (A.finsuppBilinForm_apply_eq_sum x y).trans (Matrix.toBilin'_apply A x y).symm
 
-/-- For a finite basis `b : Module.Basis I R M`, `Matrix.finsuppBilinForm` in the coordinates of `b`
-agrees with `Matrix.toBilin b A`. -/
+/-- For a finite basis {lean}`b : Module.Basis I R M`, {name}`Matrix.finsuppBilinForm` in the
+coordinates of {lean}`b` agrees with {lean}`Matrix.toBilin b A`. -/
 theorem finsuppBilinForm_repr_eq_toBilin {M : Type*} [AddCommMonoid M] [Module R M]
     [Fintype I] [DecidableEq I] (b : Module.Basis I R M) (x y : M) :
     A.finsuppBilinForm (b.repr x) (b.repr y) = Matrix.toBilin b A x y := by
@@ -238,20 +258,20 @@ section CommRing
 
 variable {I R S : Type*} [CommRing R] [CommRing S]
 
-/-- `Matrix.finsuppBilinForm` commutes with matrix negation. -/
+/-- {name}`Matrix.finsuppBilinForm` commutes with matrix negation. -/
 @[simp]
 theorem finsuppBilinForm_neg (A : Matrix I I R) :
     (-A).finsuppBilinForm = -A.finsuppBilinForm :=
   map_neg finsuppBilinFormLinearEquiv A
 
-/-- `Matrix.finsuppBilinForm` preserves matrix subtraction. -/
+/-- {name}`Matrix.finsuppBilinForm` preserves matrix subtraction. -/
 @[simp]
 theorem finsuppBilinForm_sub (A B : Matrix I I R) :
     (A - B).finsuppBilinForm = A.finsuppBilinForm - B.finsuppBilinForm :=
   map_sub finsuppBilinFormLinearEquiv A B
 
-/-- **Ring homomorphisms intertwine the standard-basis pre-reflections of a matrix with entrywise
-matrix maps.** -/
+/-- *Ring homomorphisms intertwine the standard-basis pre-reflections of a matrix with entrywise
+matrix maps.* -/
 theorem mapRange_preReflection_single_linearCombination (A : Matrix I I R) (f : R →+* S) (i : I)
     (x : I →₀ R) :
     (Module.preReflection (Finsupp.single i 1) (Finsupp.linearCombination R (A i)) x).mapRange
@@ -264,8 +284,8 @@ theorem mapRange_preReflection_single_linearCombination (A : Matrix I I R) (f : 
   rw [Module.preReflection_apply, Module.preReflection_apply, Finsupp.mapRange_sub f.map_sub,
     Finsupp.smul_single_one, Finsupp.smul_single_one, Finsupp.mapRange_single, hpair]
 
-/-- **When `A` is symmetric and `A i i = 2`, the `i`-th pre-reflection preserves
-`A.finsuppBilinForm`.** -/
+/-- *When {lean}`A` is symmetric and {lean}`A i i = 2`, the {lean}`i`-th pre-reflection preserves
+{lean}`A.finsuppBilinForm`.* -/
 theorem finsuppBilinForm_preReflection_single_linearCombination {A : Matrix I I R} {i : I}
     (hA : A.IsSymm) (hii : A i i = 2) (x y : I →₀ R) :
     A.finsuppBilinForm

@@ -13,53 +13,60 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Algebra.Ring.Real
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.MulVec.EigenvectorRowNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer's ovals of Cassini
 
-For a square matrix `A` indexed by a finite type `n` over a seminormed additive commutative group,
-the *Brauer set* `A.brauerSet` is the union, over all pairs of distinct indices `i ≠ j`, of the
-ovals of Cassini
-`{z | ‖z - A i i‖ * ‖z - A j j‖ ≤ r i * r j}`,
-where `r i = ∑ k ∈ Finset.univ.erase i, ‖A i k‖` is the deleted row sum of row `i`.
+For a square matrix $`A` indexed by a finite type $`n` over a seminormed additive commutative group,
+the _Brauer set_ {forward}`Matrix.brauerSet` of $`A` is the union, over all pairs of distinct
+indices $`i \ne j`, of the ovals of Cassini
+$`\{z \mid \|z - A(i, i)\| \cdot \|z - A(j, j)\| \le r(i) \cdot r(j)\}`, where
+$`r(i) = \sum_{k \in \operatorname{univ} \setminus \{i\}} \|A(i, k)\|` is the deleted row sum of row
+$`i`.
 
 Each oval of Cassini is contained in the union of the corresponding two Geršgorin closed discs, so
-`A.brauerSet` refines the Geršgorin union. Brauer's theorem states that when `n` has at least two
-elements, every eigenvalue of a square matrix over a normed field lies in `A.brauerSet`.
+{forward}`Matrix.brauerSet` of $`A` refines the Geršgorin union. Brauer's theorem states that when
+$`n` has at least two elements, every eigenvalue of a square matrix over a normed field lies in
+{forward}`Matrix.brauerSet` of $`A`.
 
-Brauer's theorem is sharp. Over a normed field that is a normed `ℝ`-algebra (such as `ℝ` or `ℂ`),
-`A.brauerSet` is exactly the set of eigenvalues of the matrices `B` with the diagonal of `A` and
-deleted row sums at most those of `A`, and when `n` has at least three elements the deleted row
-sums of `B` can even be taken equal to those of `A`. Each point of an oval is realised by an
-explicit matrix with few nonzero off-diagonal entries and an eigenvector supported on the two
-indices `i`, `j` of the oval.
+Brauer's theorem is sharp. Over a normed field that is a normed $`\mathbb{R}`-algebra (such as
+$`\mathbb{R}` or $`\mathbb{C}`), {forward}`Matrix.brauerSet` of $`A` is exactly the set of
+eigenvalues of the matrices $`B` with the diagonal of $`A` and deleted row sums at most those of
+$`A`, and when $`n` has at least three elements the deleted row sums of $`B` can even be taken equal
+to those of $`A`. Each point of an oval is realised by an explicit matrix with few nonzero
+off-diagonal entries and an eigenvector supported on the two indices $`i`, $`j` of the oval.
 
 ## Main definitions
 
-* `Matrix.brauerSet`: the union of Brauer's ovals of Cassini of a square matrix `A`.
+* {forward}`Matrix.brauerSet`: the union of Brauer's ovals of Cassini of a square matrix $`A`.
 
 ## Main results
 
-* `Matrix.brauerSet_mono`: monotonicity of `A.brauerSet` in the deleted row sums at fixed diagonal.
-* `Matrix.brauerSet_subset_iUnion_closedBall`: `A.brauerSet` is contained in the union of the
-  Geršgorin closed discs of `A`.
-* `Matrix.isClosed_brauerSet`: `A.brauerSet` is closed.
-* `Matrix.spectrum_subset_brauerSet`: **Brauer's theorem** — for `[Nontrivial n]` over a normed
-  field `K`, `spectrum K A ⊆ A.brauerSet`.
-* `Matrix.setOf_mem_spectrum_rowRadius_le_eq_brauerSet`: for `[Nontrivial n]`, `A.brauerSet` is
-  the set of eigenvalues of the matrices with the diagonal of `A` and deleted row sums at most
-  those of `A`.
-* `Matrix.setOf_mem_spectrum_rowRadius_eq_eq_brauerSet`: if `n` has at least three elements,
-  `A.brauerSet` is the set of eigenvalues of the matrices with the diagonal and the deleted row
-  sums of `A`.
+* {forward}`Matrix.brauerSet_mono`: monotonicity of $`\operatorname{brauerSet}(A)` in the deleted
+  row sums at fixed diagonal.
+* {forward}`Matrix.brauerSet_subset_iUnion_closedBall`: {forward}`Matrix.brauerSet` of $`A` is
+  contained in the union of the Geršgorin closed discs of $`A`.
+* {forward}`Matrix.isClosed_brauerSet`: $`\operatorname{brauerSet}(A)` is closed.
+* {forward}`Matrix.spectrum_subset_brauerSet`: *Brauer's theorem* — for
+  {forward_lean}`[Nontrivial n]` over a normed field $`K`,
+  $`\operatorname{spectrum}(K, A) \subseteq \operatorname{brauerSet}(A)`.
+* {forward}`Matrix.setOf_mem_spectrum_rowRadius_le_eq_brauerSet`: for
+  {forward_lean}`[Nontrivial n]`, {forward}`Matrix.brauerSet` of $`A` is the set of eigenvalues of
+  the matrices with the diagonal of $`A` and deleted row sums at most those of $`A`.
+* {forward}`Matrix.setOf_mem_spectrum_rowRadius_eq_eq_brauerSet`: if $`n` has at least three
+  elements, {forward}`Matrix.brauerSet` of $`A` is the set of eigenvalues of the matrices with the
+  diagonal and the deleted row sums of $`A`.
 
 ## References
 
-* A. Brauer, *Limits for the characteristic roots of a matrix. II*, Duke Math. J. 14 (1947),
+* A. Brauer, _Limits for the characteristic roots of a matrix. II_, Duke Math. J. 14 (1947),
   21–26.
-* R. S. Varga, *Geršgorin-type eigenvalue inclusion theorems and their sharpness*,
+* R. S. Varga, _Geršgorin-type eigenvalue inclusion theorems and their sharpness_,
   Electron. Trans. Numer. Anal. 12 (2001), 113–133, (1.3)–(1.4) and Theorem B.
-* R. S. Varga and A. Krautstengl, *On Geršgorin-type problems and ovals of Cassini*,
+* R. S. Varga and A. Krautstengl, _On Geršgorin-type problems and ovals of Cassini_,
   Electron. Trans. Numer. Anal. 8 (1999), 15–20, Theorem 2.1.
 -/
 
@@ -73,27 +80,30 @@ section SeminormedAddCommGroup
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [SeminormedAddCommGroup K]
 
-/-- The union of Brauer's ovals of Cassini of a square matrix `A`: the points `z` satisfying
-`‖z - A i i‖ * ‖z - A j j‖ ≤ r i * r j` for some pair of distinct indices `i ≠ j`, where
-`r i = ∑ k ∈ univ.erase i, ‖A i k‖` is the deleted row sum of row `i`. -/
+/-- The union of Brauer's ovals of Cassini of a square matrix {lean}`A`: the points $`z` satisfying
+$`\|z - A(i, i)\| \cdot \|z - A(j, j)\| \le r(i) \cdot r(j)` for some pair of distinct indices
+$`i \ne j`, where $`r(i) = \sum_{k \in \operatorname{univ} \setminus \{i\}} \|A(i, k)\|` is the
+deleted row sum of row $`i`. -/
 def brauerSet (A : Matrix n n K) : Set K :=
   {z | ∃ i j, i ≠ j ∧ ‖z - A i i‖ * ‖z - A j j‖ ≤
     (∑ k ∈ univ.erase i, ‖A i k‖) * ∑ k ∈ univ.erase j, ‖A j k‖}
 
-/-- A scalar belongs to `A.brauerSet` iff it lies in some oval of Cassini of `A`. -/
+/-- A scalar belongs to {lean}`A.brauerSet` iff it lies in some oval of Cassini of {lean}`A`. -/
 theorem mem_brauerSet {A : Matrix n n K} {z : K} :
     z ∈ A.brauerSet ↔ ∃ i j, i ≠ j ∧ ‖z - A i i‖ * ‖z - A j j‖ ≤
       (∑ k ∈ univ.erase i, ‖A i k‖) * ∑ k ∈ univ.erase j, ‖A j k‖ :=
   Iff.rfl
 
-/-- Over a subsingleton index type there are no distinct index pairs, so `A.brauerSet` is empty. -/
+/-- Over a subsingleton index type there are no distinct index pairs, so {lean}`A.brauerSet` is
+empty. -/
 @[simp]
 theorem brauerSet_eq_empty_of_subsingleton [Subsingleton n] (A : Matrix n n K) :
     A.brauerSet = ∅ := by
   ext z
   simp [mem_brauerSet]
 
-/-- When `n` has at least two elements, every diagonal entry of `A` lies in `A.brauerSet`. -/
+/-- When {lean}`n` has at least two elements, every diagonal entry of {lean}`A` lies in
+{lean}`A.brauerSet`. -/
 theorem diag_mem_brauerSet [Nontrivial n] (A : Matrix n n K) (i : n) :
     A i i ∈ A.brauerSet := by
   obtain ⟨j, hj⟩ := exists_ne i
@@ -101,7 +111,7 @@ theorem diag_mem_brauerSet [Nontrivial n] (A : Matrix n n K) (i : n) :
   simp only [sub_self, norm_zero, zero_mul]
   positivity
 
-/-- `A.brauerSet` is monotone in the deleted row sums when the diagonal entries agree. -/
+/-- {lean}`A.brauerSet` is monotone in the deleted row sums when the diagonal entries agree. -/
 theorem brauerSet_mono {A B : Matrix n n K} (hdiag : ∀ i, B i i = A i i)
     (hrow : ∀ i, ∑ k ∈ univ.erase i, ‖B i k‖ ≤ ∑ k ∈ univ.erase i, ‖A i k‖) :
     B.brauerSet ⊆ A.brauerSet := by
@@ -118,7 +128,7 @@ theorem brauerSet_subset_iUnion_closedBall (A : Matrix n n K) :
   by_contra! h
   exact not_lt_of_ge hij (mul_lt_mul'' (h i) (h j) (by positivity) (by positivity))
 
-/-- The union of Brauer's ovals of Cassini of `A` is closed. -/
+/-- The union of Brauer's ovals of Cassini of {lean}`A` is closed. -/
 theorem isClosed_brauerSet (A : Matrix n n K) : IsClosed A.brauerSet := by
   have h : A.brauerSet = ⋃ i : n, ⋃ j : n, ⋃ (_ : i ≠ j),
       {z : K | ‖z - A i i‖ * ‖z - A j j‖ ≤
@@ -138,8 +148,8 @@ section NormedField
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [NormedField K]
 
-/-- **Brauer's theorem (ovals of Cassini)**: if `n` has at least two elements, every eigenvalue of
-a square matrix `A` over a normed field lies in `A.brauerSet`. -/
+/-- *Brauer's theorem (ovals of Cassini)*: if {lean}`n` has at least two elements, every eigenvalue
+of a square matrix {lean}`A` over a normed field lies in {lean}`A.brauerSet`. -/
 theorem spectrum_subset_brauerSet [Nontrivial n] (A : Matrix n n K) :
     spectrum K A ⊆ A.brauerSet := by
   intro μ hμ
@@ -168,19 +178,20 @@ theorem spectrum_subset_brauerSet [Nontrivial n] (A : Matrix n n K) :
       linarith
     exact le_of_mul_le_mul_right hprod (mul_pos hxi (norm_pos_iff.mpr hxj))
 
-/-- The `p`-th entry of `B *ᵥ (Pi.single i a + Pi.single j b)` is `B p i * a + B p j * b`. -/
+/-- The {lean}`p`-th entry of {lean}`B *ᵥ (Pi.single i a + Pi.single j b)` is
+{lean}`B p i * a + B p j * b`. -/
 private theorem mulVec_single_add_single_apply (B : Matrix n n K) (i j p : n) (a b : K) :
     (B *ᵥ (Pi.single i a + Pi.single j b)) p = B p i * a + B p j * b := by
   rw [mulVec_add, Pi.add_apply, mulVec_single, mulVec_single]
   simp
 
-/-- The matrix with the diagonal of `A`, the entry `s` at `(i, j)`, the entry `t` at `(j, i)` and
-no other nonzero off-diagonal entry. -/
+/-- The matrix with the diagonal of {lean}`A`, the entry {lean}`s` at $`(i, j)`, the entry {lean}`t`
+at $`(j, i)` and no other nonzero off-diagonal entry. -/
 private def pairMatrix (A : Matrix n n K) (i j : n) (s t : K) : Matrix n n K :=
   of fun p q ↦ if p = q then A p p else if p = i ∧ q = j then s else if p = j ∧ q = i then t else 0
 
-/-- The deleted row sums of `pairMatrix A i j s t` are at most `R` when `‖s‖ ≤ R i` and
-`‖t‖ ≤ R j`. -/
+/-- The deleted row sums of {lean}`pairMatrix A i j s t` are at most {lean}`R` when
+{lean}`‖s‖ ≤ R i` and {lean}`‖t‖ ≤ R j`. -/
 private theorem pairMatrix_rowSum_le {A : Matrix n n K} {i j : n} (hij : i ≠ j) {s t : K}
     {R : n → ℝ} (hR : ∀ p, 0 ≤ R p) (hs : ‖s‖ ≤ R i) (ht : ‖t‖ ≤ R j) (p : n) :
     ∑ k ∈ univ.erase p, ‖pairMatrix A i j s t p k‖ ≤ R p := by
@@ -197,8 +208,8 @@ private theorem pairMatrix_rowSum_le {A : Matrix n n K} {i j : n} (hij : i ≠ j
   · rw [sum_eq_zero fun k hk ↦ by simp [pairMatrix, (ne_of_mem_erase hk).symm, hpi, hpj]]
     exact hR p
 
-/-- If `s * t = (z - A i i) * (z - A j j)`, then `z` is an eigenvalue of `pairMatrix A i j s t`;
-for `z = A i i` this needs `t = 0`. -/
+/-- If {lean}`s * t = (z - A i i) * (z - A j j)`, then {lean}`z` is an eigenvalue of
+{lean}`pairMatrix A i j s t`; for {lean}`z = A i i` this needs $`t = 0`. -/
 private theorem mem_spectrum_pairMatrix {A : Matrix n n K} {i j : n} (hij : i ≠ j) {s t z : K}
     (hst : s * t = (z - A i i) * (z - A j j)) (ht : z = A i i → t = 0) :
     z ∈ spectrum K (pairMatrix A i j s t) := by
@@ -243,7 +254,7 @@ section NormedAlgebra
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [NormedField K] [NormedAlgebra ℝ K]
 
-/-- A nonnegative real radius keeps its value when embedded in `K`. -/
+/-- A nonnegative real radius keeps its value when embedded in {lean}`K`. -/
 private theorem norm_algebraMap_of_nonneg {x : ℝ} (hx : 0 ≤ x) : ‖algebraMap ℝ K x‖ = x := by
   rw [norm_algebraMap', Real.norm_of_nonneg hx]
 
@@ -253,9 +264,10 @@ private theorem exists_ne_ne_of_three_le_card (hn : 3 ≤ Fintype.card n) (a b :
     ∃ m, m ≠ a ∧ m ≠ b :=
   ENat.exists_ne_ne_of_three_le (by simpa [ENat.card_eq_coe_fintype_card] using hn) a b
 
-/-- Every point `z` of an oval of Cassini of `A` is an eigenvalue of a matrix with the diagonal of
-`A` and deleted row sums at most those of `A`: for `z` in the oval of `i ≠ j`, the matrix with the
-off-diagonal entries `r i` at `(i, j)` and `(z - A i i) * (z - A j j) / r i` at `(j, i)`. -/
+/-- Every point {lean}`z` of an oval of Cassini of {lean}`A` is an eigenvalue of a matrix with the
+diagonal of {lean}`A` and deleted row sums at most those of {lean}`A`: for {lean}`z` in the oval of
+$`i \ne j`, the matrix with the off-diagonal entries $`r(i)` at $`(i, j)` and
+$`(z - A(i, i)) \cdot (z - A(j, j)) / r(i)` at $`(j, i)`. -/
 private theorem exists_mem_spectrum_rowRadius_le_of_mem_brauerSet {A : Matrix n n K} {z : K}
     (hz : z ∈ A.brauerSet) :
     ∃ B : Matrix n n K, (∀ i, B i i = A i i) ∧
@@ -280,9 +292,9 @@ private theorem exists_mem_spectrum_rowRadius_le_of_mem_brauerSet {A : Matrix n 
     pairMatrix_rowSum_le hij hr0 hns.le hnt, mem_spectrum_pairMatrix hij hst fun hzi ↦ ?_⟩
   rw [hw, hzi, sub_self, zero_mul, zero_div]
 
-/-- **Sharpness of Brauer's theorem** (Varga, Theorem B): if `n` has at least two elements,
-`A.brauerSet` is exactly the set of eigenvalues of the matrices `B` with the diagonal of `A` and
-deleted row sums at most those of `A`. -/
+/-- *Sharpness of Brauer's theorem* (Varga, Theorem B): if {lean}`n` has at least two elements,
+{lean}`A.brauerSet` is exactly the set of eigenvalues of the matrices $`B` with the diagonal of
+{lean}`A` and deleted row sums at most those of {lean}`A`. -/
 theorem setOf_mem_spectrum_rowRadius_le_eq_brauerSet [Nontrivial n] (A : Matrix n n K) :
     {z | ∃ B : Matrix n n K, (∀ i, B i i = A i i) ∧
       (∀ i, ∑ k ∈ univ.erase i, ‖B i k‖ ≤ ∑ k ∈ univ.erase i, ‖A i k‖) ∧
@@ -291,9 +303,9 @@ theorem setOf_mem_spectrum_rowRadius_le_eq_brauerSet [Nontrivial n] (A : Matrix 
   exact ⟨fun ⟨B, hdiag, hrow, hz⟩ ↦ brauerSet_mono hdiag hrow (spectrum_subset_brauerSet B hz),
     exists_mem_spectrum_rowRadius_le_of_mem_brauerSet⟩
 
-/-- With at least three indices, every diagonal entry `A i i` is an eigenvalue of a matrix with the
-diagonal and the deleted row sums of `A`: each row `p` puts its whole deleted row sum in a column
-other than `p` and `i`. -/
+/-- With at least three indices, every diagonal entry {lean}`A i i` is an eigenvalue of a matrix
+with the diagonal and the deleted row sums of {lean}`A`: each row $`p` puts its whole deleted row
+sum in a column other than $`p` and {lean}`i`. -/
 private theorem exists_mem_spectrum_rowRadius_eq_diag (A : Matrix n n K)
     (hn : 3 ≤ Fintype.card n) (i : n) :
     ∃ B : Matrix n n K, (∀ p, B p p = A p p) ∧
@@ -312,11 +324,12 @@ private theorem exists_mem_spectrum_rowRadius_eq_diag (A : Matrix n n K)
     rw [hBm, norm_algebraMap_of_nonneg (by positivity)]
   · simp [B, hp, (hmi p).symm]
 
-/-- The matrix realising a point `z` of the oval of `i ≠ j` with prescribed deleted row sums `R`,
-using a third index `k`, for the eigenvector `t • e i + e j`. It has the diagonal of `A`; row `i`
-has the entries `(z - A i i) * t` at `j` and `R i - ‖z - A i i‖ * t` at `k`; row `j` has the entry
-`(z - A j j) / t` at `i`; every other row `p` has the entries `c` at `i` and `-c * t` at `j`, with
-`c = R p / (1 + t)`. -/
+/-- The matrix realising a point {lean}`z` of the oval of $`i \ne j` with prescribed deleted row
+sums {lean}`R`, using a third index {lean}`k`, for the eigenvector $`t \cdot e i + e j`. It has the
+diagonal of {lean}`A`; row {lean}`i` has the entries $`(z - A(i, i)) \cdot t` at {lean}`j` and
+{lean}`R i - ‖z - A i i‖ * t` at {lean}`k`; row {lean}`j` has the entry $`(z - A(j, j)) / t` at
+{lean}`i`; every other row $`p` has the entries $`c` at {lean}`i` and $`-c \cdot t` at {lean}`j`,
+with $`c = R(p) / (1 + t)`. -/
 private noncomputable def fillMatrix (A : Matrix n n K) (R : n → ℝ) (i j k : n) (z : K) (t : ℝ) :
     Matrix n n K :=
   of fun p q ↦
@@ -328,8 +341,8 @@ private noncomputable def fillMatrix (A : Matrix n n K) (R : n → ℝ) (i j k :
     else if q = i then algebraMap ℝ K (R p / (1 + t))
     else if q = j then -(algebraMap ℝ K (R p / (1 + t)) * algebraMap ℝ K t) else 0
 
-/-- The deleted row sums of `fillMatrix A R i j k z t` are exactly `R` when
-`‖z - A i i‖ * t ≤ R i` and `‖z - A j j‖ = t * R j`. -/
+/-- The deleted row sums of {lean}`fillMatrix A R i j k z t` are exactly {lean}`R` when
+{lean}`‖z - A i i‖ * t ≤ R i` and {lean}`‖z - A j j‖ = t * R j`. -/
 private theorem fillMatrix_rowSum {A : Matrix n n K} {R : n → ℝ} {i j k : n} {z : K} {t : ℝ}
     (hij : i ≠ j) (hki : k ≠ i) (hkj : k ≠ j) (hR : ∀ p, 0 ≤ R p) (ht : 0 < t)
     (hti : ‖z - A i i‖ * t ≤ R i) (htj : ‖z - A j j‖ = t * R j) (p : n) :
@@ -356,7 +369,8 @@ private theorem fillMatrix_rowSum {A : Matrix n n K} {R : n → ℝ} {i j k : n}
       hnt, norm_algebraMap_of_nonneg (div_nonneg (hR p) (by positivity : (0 : ℝ) ≤ 1 + t))]
     field_simp
 
-/-- For `t ≠ 0`, `t • e i + e j` is an eigenvector of `fillMatrix A R i j k z t` for `z`. -/
+/-- For $`t \ne 0`, $`t \cdot e i + e j` is an eigenvector of {lean}`fillMatrix A R i j k z t` for
+{lean}`z`. -/
 private theorem mem_spectrum_fillMatrix {A : Matrix n n K} {R : n → ℝ} {i j k : n} {z : K}
     {t : ℝ} (hij : i ≠ j) (ht : t ≠ 0) : z ∈ spectrum K (fillMatrix A R i j k z t) := by
   have hT : algebraMap ℝ K t ≠ 0 := (map_ne_zero _).mpr ht
@@ -390,9 +404,9 @@ private theorem mem_spectrum_fillMatrix {A : Matrix n n K} {R : n → ℝ} {i j 
     rw [hBpi, hBpj, Pi.single_eq_of_ne hpi, Pi.single_eq_of_ne hpj]
     ring
 
-/-- **Sharpness of Brauer's theorem with prescribed row sums** (Varga–Krautstengl): if `n` has at
-least three elements, `A.brauerSet` is exactly the set of eigenvalues of the matrices `B` with the
-diagonal and the deleted row sums of `A`. -/
+/-- *Sharpness of Brauer's theorem with prescribed row sums* (Varga–Krautstengl): if {lean}`n` has
+at least three elements, {lean}`A.brauerSet` is exactly the set of eigenvalues of the matrices $`B`
+with the diagonal and the deleted row sums of {lean}`A`. -/
 theorem setOf_mem_spectrum_rowRadius_eq_eq_brauerSet (A : Matrix n n K)
     (hn : 3 ≤ Fintype.card n) :
     {z | ∃ B : Matrix n n K, (∀ i, B i i = A i i) ∧

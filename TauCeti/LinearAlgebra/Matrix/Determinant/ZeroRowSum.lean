@@ -7,28 +7,32 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deleting a column of a matrix whose rows sum to zero
 
-Let `M` be a matrix with rows indexed by `ι` and columns indexed by `κ`, where `κ` has one element
-more than `ι`, and suppose every row of `M` sums to zero. Deleting any column `j` of `M` and
-ordering the remaining columns by an equivalence `ι ≃ {j' // j' ≠ j}` gives a square matrix. Its
-determinant is the same for every choice of `j` and of the equivalence, up to sign.
+Let $`M` be a matrix with rows indexed by $`\iota` and columns indexed by $`\kappa`, where $`\kappa`
+has one element more than $`\iota`, and suppose every row of $`M` sums to zero. Deleting any column
+$`j` of $`M` and ordering the remaining columns by an equivalence {forward_lean}`ι ≃ {j' // j' ≠ j}`
+gives a square matrix. Its determinant is the same for every choice of $`j` and of the equivalence,
+up to sign.
 
 This is the linear algebra behind the independence of a regulator from the place left out of the
-logarithmic embedding: the product formula says exactly that the rows of the full matrix of
-weighted logarithms sum to zero. Mathlib's
-`Matrix.submatrix_succAbove_det_eq_negOnePow_submatrix_succAbove_det'` is the case
-`κ = Fin (n + 1)`, `ι = Fin n`, with the columns ordered by `Fin.succAbove`; here the index types
-are arbitrary.
+logarithmic embedding: the product formula says exactly that the rows of the full matrix of weighted
+logarithms sum to zero. Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Determinant.Misc")}`Matrix.submatrix_succAbove_det_eq_negOnePow_submatrix_succAbove_det'`
+is the case {forward_lean}`κ = Fin (n + 1)`, {forward_lean}`ι = Fin n`, with the columns ordered by
+{name}`Fin.succAbove`; here the index types are arbitrary.
 
 ## Main results
 
-* `Matrix.exists_det_submatrix_eq_units_smul_of_sum_eq_zero`: the two determinants agree up to a
-  sign `s : ℤˣ`.
-* `Matrix.abs_det_submatrix_eq_of_sum_eq_zero`: over a commutative ring that is also a lattice,
-  such as `ℝ`, they have the same absolute value `|x| = x ⊔ -x`.
+* {forward}`Matrix.exists_det_submatrix_eq_units_smul_of_sum_eq_zero`: the two determinants agree up
+  to a sign $`s : \mathbb{Z}^x`.
+* {forward}`Matrix.abs_det_submatrix_eq_of_sum_eq_zero`: over a commutative ring that is also a
+  lattice, such as $`\mathbb{R}`, they have the same absolute value $`|x| = x \sqcup -x`.
 -/
 
 public section
@@ -39,9 +43,10 @@ namespace Matrix
 
 variable {ι κ R : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [CommRing R]
 
-/-- **Deleting a column of a matrix whose rows sum to zero.** If every row of `M` sums to zero,
-then deleting the column `j₁` or the column `j₂`, and ordering the remaining columns by any
-equivalences `e₁` and `e₂`, gives square matrices whose determinants agree up to a sign. -/
+/-- *Deleting a column of a matrix whose rows sum to zero.* If every row of {lean}`M` sums to zero,
+then deleting the column {lean}`j₁` or the column {lean}`j₂`, and ordering the remaining columns by
+any equivalences {lean}`e₁` and {lean}`e₂`, gives square matrices whose determinants agree up to a
+sign. -/
 theorem exists_det_submatrix_eq_units_smul_of_sum_eq_zero (M : Matrix ι κ R)
     (hM : ∀ i, ∑ j, M i j = 0) {j₁ j₂ : κ} (e₁ : ι ≃ {j // j ≠ j₁}) (e₂ : ι ≃ {j // j ≠ j₂}) :
     ∃ s : ℤˣ, (M.submatrix id fun k ↦ (e₁ k : κ)).det =
@@ -78,10 +83,10 @@ theorem exists_det_submatrix_eq_units_smul_of_sum_eq_zero (M : Matrix ι κ R)
   rw [det_updateCol_sum, det_updateCol_smul, updateCol_eq_self, one_smul] at hdet
   rw [hdet, hs, Units.neg_smul, neg_one_mul]
 
-/-- **Deleting a column of a matrix whose rows sum to zero**, over a commutative ring carrying a
-lattice structure, such as `ℝ`, so that `|x| = x ⊔ -x` is defined: the square matrices obtained by
-deleting any column and ordering the remaining columns arbitrarily all have determinants of the
-same absolute value. -/
+/-- *Deleting a column of a matrix whose rows sum to zero*, over a commutative ring carrying a
+lattice structure, such as $`\mathbb{R}`, so that $`|x| = x \sqcup -x` is defined: the square
+matrices obtained by deleting any column and ordering the remaining columns arbitrarily all have
+determinants of the same absolute value. -/
 theorem abs_det_submatrix_eq_of_sum_eq_zero [Lattice R] (M : Matrix ι κ R)
     (hM : ∀ i, ∑ j, M i j = 0) {j₁ j₂ : κ} (e₁ : ι ≃ {j // j ≠ j₁}) (e₂ : ι ≃ {j // j ≠ j₂}) :
     |(M.submatrix id fun k ↦ (e₁ k : κ)).det| = |(M.submatrix id fun k ↦ (e₂ k : κ)).det| := by

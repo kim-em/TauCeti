@@ -7,44 +7,49 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reachable subspace and the Kalman rank condition
 
-For a state matrix `A : Matrix n n R` and an input matrix `B : Matrix n m R`, describing the
-linear time-invariant control system `x(k+1) = A x(k) + B u(k)` or `x' = A x + B u`, the
-*reachable subspace* is the span of the columns of `B, A B, A² B, …`. It is the smallest
-`A`-invariant submodule of `n → R` containing the columns of `B`, and the pair `(A, B)` is
-*controllable* when it is the whole state space.
+For a state matrix {forward_lean (ns := Matrix)}`(A : Matrix n n R)` and an input matrix
+{forward_lean (ns := Matrix)}`(B : Matrix n m R)`, describing the linear time-invariant control
+system $`x(k+1) = A x(k) + B u(k)` or $`x' = A x + B u`, the _reachable subspace_ is the span of the
+columns of $`B, A B, A^2 B, \ldots`. It is the smallest $`A`-invariant submodule of $`n \to R`
+containing the columns of $`B`, and the pair $`(A, B)` is _controllable_ when it is the whole state
+space.
 
-By the Cayley–Hamilton theorem, `A ^ N` with `N = Fintype.card n` is a linear combination of the
-lower powers of `A`, so the powers `A ^ k` with `k ≥ N` add nothing: the reachable subspace is the
-column space of the controllability matrix `[B, A B, …, A ^ (N - 1) B]`. Over a field this gives
-the Kalman rank condition: `(A, B)` is controllable if and only if the controllability matrix has
-rank `N`.
+By the Cayley–Hamilton theorem, $`A^N` with $`N = \operatorname{card}(n)` is a linear combination of
+the lower powers of $`A`, so the powers $`A^k` with $`k \ge N` add nothing: the reachable subspace
+is the column space of the controllability matrix $`[B, A B, \ldots, A^{N - 1} B]`. Over a field
+this gives the Kalman rank condition: $`(A, B)` is controllable if and only if the controllability
+matrix has rank $`N`.
 
 ## Main definitions
 
-* `Matrix.reachableSubspace A B`: the supremum over `k : ℕ` of the column spaces of `A ^ k * B`.
-* `Matrix.IsControllable A B`: the reachable subspace is `⊤`.
-* `Matrix.ctrbMatrix A B`: the controllability matrix, whose column `(k, j)` is column `j` of
-  `A ^ k * B`, for `k < Fintype.card n`.
+* {forward}`Matrix.reachableSubspace` of $`A` and $`B`: the supremum over $`k : \mathbb{N}` of the
+  column spaces of $`A^k \cdot B`.
+* {forward}`Matrix.IsControllable` of $`A` and $`B`: the reachable subspace is $`\top`.
+* {forward}`Matrix.ctrbMatrix` of $`A` and $`B`: the controllability matrix, whose column $`(k, j)`
+  is column $`j` of $`A^k \cdot B`, for $`k < \operatorname{card}(n)`.
 
 ## Main results
 
-* `Matrix.reachableSubspace_le`: the reachable subspace lies in every `A`-invariant submodule
-  containing the columns of `B`.
-* `Matrix.reachableSubspace_eq_iSup_fin_card`: the powers `A ^ k` with `k < Fintype.card n`
-  already span the reachable subspace.
-* `Matrix.range_mulVecLin_ctrbMatrix`: the column space of the controllability matrix is the
-  reachable subspace.
-* `Matrix.isControllable_iff_rank_ctrbMatrix`: the Kalman rank condition.
-* `Matrix.reachableSubspace_replicateCol`: for a single input `b`, the reachable subspace is the
-  span of the vectors `A ^ j b` with `j < Fintype.card n`.
+* {forward}`Matrix.reachableSubspace_le`: the reachable subspace lies in every $`A`-invariant
+  submodule containing the columns of $`B`.
+* {forward}`Matrix.reachableSubspace_eq_iSup_fin_card`: the powers $`A^k` with
+  $`k < \operatorname{card}(n)` already span the reachable subspace.
+* {forward}`Matrix.range_mulVecLin_ctrbMatrix`: the column space of the controllability matrix is
+  the reachable subspace.
+* {forward}`Matrix.isControllable_iff_rank_ctrbMatrix`: the Kalman rank condition.
+* {forward}`Matrix.reachableSubspace_replicateCol`: for a single input $`b`, the reachable subspace
+  is the span of the vectors $`A^j b` with $`j < \operatorname{card}(n)`.
 
 ## References
 
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Definition 3.3.1, Lemma 3.3.2 and Theorem 2 (pp. 88–92).
 -/
 
@@ -60,8 +65,8 @@ section CommSemiring
 
 variable [CommSemiring R] (A : Matrix n n R) (B : Matrix n m R)
 
-/-- The reachable subspace of the pair `(A, B)`: the span of the columns of `A ^ k * B` for all
-`k : ℕ`. -/
+/-- The reachable subspace of the pair $`(A, B)`: the span of the columns of $`A^k \cdot B` for all
+$`k : \mathbb{N}`. -/
 noncomputable def reachableSubspace : Submodule R (n → R) :=
   ⨆ k : ℕ, LinearMap.range (A ^ k * B).mulVecLin
 
@@ -69,16 +74,16 @@ theorem reachableSubspace_def :
     reachableSubspace A B = ⨆ k : ℕ, LinearMap.range (A ^ k * B).mulVecLin :=
   (rfl)
 
-/-- The pair `(A, B)` is controllable when its reachable subspace is the whole state space. -/
+/-- The pair $`(A, B)` is controllable when its reachable subspace is the whole state space. -/
 def IsControllable : Prop :=
   reachableSubspace A B = ⊤
 
 theorem isControllable_iff : IsControllable A B ↔ reachableSubspace A B = ⊤ :=
   Iff.rfl
 
-/-- The controllability matrix `[B, A B, …, A ^ (N - 1) B]` of `(A, B)`, with
-`N = Fintype.card n` and columns indexed by pairs `(k, j)`: its column `(k, j)` is column `j` of
-`A ^ k * B`. -/
+/-- The controllability matrix $`[B, A B, \ldots, A^{N - 1} B]` of $`(A, B)`, with
+$`N = \operatorname{card}(n)` and columns indexed by pairs $`(k, j)`: its column $`(k, j)` is column
+$`j` of $`A^k \cdot B`. -/
 def ctrbMatrix : Matrix n (Fin (Fintype.card n) × m) R :=
   of fun i kj => (A ^ (kj.1 : ℕ) * B) i kj.2
 
@@ -98,9 +103,9 @@ theorem ctrbMatrix_map {S : Type*} [CommSemiring S] (f : R →+* S) :
   simp only [ctrbMatrix_apply, Matrix.map_apply, ← Matrix.map_pow, ← Matrix.map_mul]
 
 omit [Fintype m] in
-/-- The entry `(k, i), j` of the transposed controllability matrix is the corresponding entry of
-`C * A ^ k`. It is a pre-simp lemma, so that `simp` uses it before `transpose_apply`
-unfolds the transpose. -/
+/-- The entry $`(k, i), j` of the transposed controllability matrix is the corresponding entry of
+$`C \cdot A^k`. It is a pre-simp lemma, so that {tactic}`simp` uses it before
+{name}`transpose_apply` unfolds the transpose. -/
 @[simp↓]
 theorem transpose_ctrbMatrix_apply {p : Type*} (A : Matrix n n R) (C : Matrix p n R)
     (k : Fin (Fintype.card n)) (i : p) (j : n) :
@@ -108,8 +113,8 @@ theorem transpose_ctrbMatrix_apply {p : Type*} (A : Matrix n n R) (C : Matrix p 
   simp [ctrbMatrix_apply, ← transpose_pow, ← transpose_mul]
 
 omit [Fintype m] in
-/-- Application of the transpose of the controllability matrix of `(Aᵀ, Cᵀ)` agrees with the
-free output `(C * A ^ k) *ᵥ x`. -/
+/-- Application of the transpose of the controllability matrix of $`(A^T, C^T)` agrees with the
+free output {lean}`(C * A ^ (k : ℕ)) *ᵥ x`. -/
 @[simp]
 theorem transpose_ctrbMatrix_mulVec {p : Type*} (A : Matrix n n R) (C : Matrix p n R)
     (x : n → R) (k : Fin (Fintype.card n)) (i : p) :
@@ -118,21 +123,21 @@ theorem transpose_ctrbMatrix_mulVec {p : Type*} (A : Matrix n n R) (C : Matrix p
 
 variable {A B}
 
-/-- The columns of each `A ^ k * B` span a submodule of the reachable subspace. -/
+/-- The columns of each $`A^k \cdot B` span a submodule of the reachable subspace. -/
 theorem range_mulVecLin_pow_mul_le_reachableSubspace (k : ℕ) :
     LinearMap.range (A ^ k * B).mulVecLin ≤ reachableSubspace A B :=
   le_iSup (fun k => LinearMap.range (A ^ k * B).mulVecLin) k
 
-/-- The columns of each `A ^ k * B` lie in the reachable subspace. -/
+/-- The columns of each $`A^k \cdot B` lie in the reachable subspace. -/
 theorem pow_mul_mulVec_mem_reachableSubspace (k : ℕ) (v : m → R) :
     (A ^ k * B) *ᵥ v ∈ reachableSubspace A B :=
   range_mulVecLin_pow_mul_le_reachableSubspace k ⟨v, rfl⟩
 
-/-- The columns of `B` lie in the reachable subspace. -/
+/-- The columns of {lean}`B` lie in the reachable subspace. -/
 theorem mulVec_mem_reachableSubspace (v : m → R) : B *ᵥ v ∈ reachableSubspace A B := by
   simpa using pow_mul_mulVec_mem_reachableSubspace (A := A) (B := B) 0 v
 
-/-- The reachable subspace is `A`-invariant. -/
+/-- The reachable subspace is {lean}`A`-invariant. -/
 theorem mulVec_mem_reachableSubspace_of_mem {x : n → R} (hx : x ∈ reachableSubspace A B) :
     A *ᵥ x ∈ reachableSubspace A B := by
   refine Submodule.iSup_induction (fun k : ℕ => LinearMap.range (A ^ k * B).mulVecLin)
@@ -143,9 +148,9 @@ theorem mulVec_mem_reachableSubspace_of_mem {x : n → R} (hx : x ∈ reachableS
   exact
     pow_mul_mulVec_mem_reachableSubspace (A := A) (B := B) (k + 1) v
 
-/-- The reachable subspace is contained in every `A`-invariant submodule containing the columns
-of `B`; together with `mulVec_mem_reachableSubspace` and
-`mulVec_mem_reachableSubspace_of_mem`, it is the smallest such submodule. -/
+/-- The reachable subspace is contained in every {lean}`A`-invariant submodule containing the
+columns of {lean}`B`; together with {name}`mulVec_mem_reachableSubspace` and
+{name}`mulVec_mem_reachableSubspace_of_mem`, it is the smallest such submodule. -/
 theorem reachableSubspace_le {W : Submodule R (n → R)} (hB : ∀ v, B *ᵥ v ∈ W)
     (hA : ∀ x ∈ W, A *ᵥ x ∈ W) : reachableSubspace A B ≤ W := by
   refine iSup_le fun k => ?_
@@ -154,7 +159,7 @@ theorem reachableSubspace_le {W : Submodule R (n → R)} (hB : ∀ v, B *ᵥ v �
   | zero => simpa using hB v
   | succ k ih => simpa [pow_succ', mul_assoc, ← mulVec_mulVec] using hA _ ih
 
-/-- With no inputs, the reachable subspace is `0`. -/
+/-- With no inputs, the reachable subspace is $`0`. -/
 @[simp]
 theorem reachableSubspace_eq_bot_of_isEmpty [IsEmpty m] : reachableSubspace A B = ⊥ :=
   eq_bot_iff.2 <| reachableSubspace_le (fun v => by simp [Subsingleton.elim v 0]) fun x hx => by
@@ -171,8 +176,8 @@ section CommRing
 
 variable [CommRing R] (A : Matrix n n R) (B : Matrix n m R)
 
-/-- By the Cayley–Hamilton theorem, every column of `A ^ k * B` lies in the span of the columns of
-`A ^ j * B` with `j < Fintype.card n`. -/
+/-- By the Cayley–Hamilton theorem, every column of $`A^k \cdot B` lies in the span of the columns
+of $`A^j \cdot B` with $`j < \operatorname{card}(n)`. -/
 private theorem pow_mul_mulVec_mem_iSup_fin_card (k : ℕ) (v : m → R) :
     (A ^ k * B) *ᵥ v ∈ ⨆ j : Fin (Fintype.card n), LinearMap.range (A ^ (j : ℕ) * B).mulVecLin := by
   nontriviality R
@@ -188,7 +193,7 @@ private theorem pow_mul_mulVec_mem_iSup_fin_card (k : ℕ) (v : m → R) :
   exact Submodule.smul_mem _ _ <|
     Submodule.mem_iSup_of_mem ⟨j, Finset.mem_range.1 hj⟩ ⟨v, rfl⟩
 
-/-- The powers `A ^ k` with `k < Fintype.card n` already span the reachable subspace. -/
+/-- The powers $`A^k` with $`k < \operatorname{card}(n)` already span the reachable subspace. -/
 theorem reachableSubspace_eq_iSup_fin_card :
     reachableSubspace A B =
       ⨆ k : Fin (Fintype.card n), LinearMap.range (A ^ (k : ℕ) * B).mulVecLin :=
@@ -213,8 +218,8 @@ theorem range_mulVecLin_ctrbMatrix :
 theorem rank_ctrbMatrix : (ctrbMatrix A B).rank = finrank R (reachableSubspace A B) := by
   rw [← finrank_range_mulVecLin, range_mulVecLin_ctrbMatrix]
 
-/-- The reachable subspace of a single-input pair `(A, b)` is the span of the vectors `A ^ j b`
-with `j < Fintype.card n`. -/
+/-- The reachable subspace of a single-input pair $`(A, b)` is the span of the vectors $`A^j b`
+with $`j < \operatorname{card}(n)`. -/
 theorem reachableSubspace_replicateCol (b : n → R) :
     reachableSubspace A (replicateCol Unit b) =
       Submodule.span R (Set.range fun j : Fin (Fintype.card n) => A ^ (j : ℕ) *ᵥ b) := by
@@ -232,8 +237,8 @@ section Field
 
 variable [Field K] (A : Matrix n n K) (B : Matrix n m K)
 
-/-- The Kalman rank condition: `(A, B)` is controllable if and only if its controllability matrix
-has rank `Fintype.card n`. -/
+/-- The Kalman rank condition: $`(A, B)` is controllable if and only if its controllability matrix
+has rank {lean}`Fintype.card n`. -/
 theorem isControllable_iff_rank_ctrbMatrix :
     IsControllable A B ↔ (ctrbMatrix A B).rank = Fintype.card n := by
   rw [rank_ctrbMatrix, isControllable_iff, ← finrank_fintype_fun_eq_card (R := K)]

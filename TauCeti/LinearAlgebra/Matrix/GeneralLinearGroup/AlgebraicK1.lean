@@ -7,81 +7,90 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Prod
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.BlockSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Calculations in algebraic `K₁`
+# Calculations in algebraic $`K_1`
 
-Algebraic `K₁(A)` of a ring `A` is built from the invertible matrices indexed by `Fin n`
-(`TauCeti.AlgebraicK1.mk`). This file gives every invertible matrix over an arbitrary finite index
-type a class in `K₁(A)`, and proves the elementary rules for computing with classes, written
-additively as in the usual notation `[u]`:
+Algebraic $`K_1(A)` of a ring $`A` is built from the invertible matrices indexed by
+{forward_lean}`Fin n` ({name}`TauCeti.AlgebraicK1.mk`). This file gives every invertible matrix over
+an arbitrary finite index type a class in $`K_1(A)`, and proves the elementary rules for computing
+with classes, written additively as in the usual notation $`[u]`:
 
 * the class does not depend on how the index type is enumerated, nor on a relabelling of the
   indices, and conjugate matrices have the same class;
 * the class of a block diagonal matrix is the sum of the classes of its blocks,
-  `[diag(u, v)] = [u] + [v]`, which reduces to the contiguous block sum formula
-  `TauCeti.AlgebraicK1.mk_blockSumGL` over `Fin`;
-* the class of a block matrix `fromBlocks u Y Z W` with invertible upper-left block `u` is
-  `[u] + [W - Z u⁻¹ Y]`, the Schur complement formula; in particular the class of a block
-  triangular matrix with diagonal blocks `u` and `v` is `[u] + [v]`, whatever its off-diagonal
-  block;
-* a class is trivial exactly when `u ⊕ 1` is elementary for an identity block of some size;
+  $`[\operatorname{diag}(u, v)] = [u] + [v]`, which reduces to the contiguous block sum formula
+  {name}`TauCeti.AlgebraicK1.mk_blockSumGL` over {name}`Fin`;
+* the class of a block matrix $`\operatorname{fromBlocks}(u, Y, Z, W)` with invertible upper-left
+  block $`u` is $`[u] + [W - Z u^{-1} Y]`, the Schur complement formula; in particular the class of
+  a block triangular matrix with diagonal blocks $`u` and $`v` is $`[u] + [v]`, whatever its
+  off-diagonal block;
+* a class is trivial exactly when $`u \oplus 1` is elementary for an identity block of some size;
 * the class of an invertible diagonal matrix is the sum of the classes of its entries, so the
-  scalar matrix `a • 1` of size `n` has class `n [a]`;
-* `[1 + ab] = [1 + ba]` whenever both are units, so a unit `1 + ab` with `ba = 0` has trivial class.
-  Over the `ι × ι` matrices over a nontrivial ring, with `ι` of size at least two, this makes the
-  unit-to-`K₁` map `TauCeti.AlgebraicK1.ofUnits` non-injective.
+  scalar matrix $`a \cdot 1` of size $`n` has class $`n [a]`;
+* $`[1 + ab] = [1 + ba]` whenever both are units, so a unit $`1 + ab` with $`ba = 0` has trivial
+  class. Over the $`\iota \times \iota` matrices over a nontrivial ring, with $`\iota` of size at
+  least two, this makes the unit-to-$`K_1` map {name}`TauCeti.AlgebraicK1.ofUnits` non-injective.
 
-It then computes `K₁` of the zero ring, which is trivial, and of a product of two rings,
-`K₁(A × B) ≅ K₁(A) × K₁(B)` through the two projections. The latter holds because an invertible
-matrix over `A × B` is a pair of invertible matrices, and the class of such a pair splits as the
-product of the classes of the matrices `(u, 1)` and `(1, v)`.
+It then computes $`K_1` of the zero ring, which is trivial, and of a product of two rings,
+$`K_1(A \times B) \cong K_1(A) \times K_1(B)` through the two projections. The latter holds because
+an invertible matrix over $`A \times B` is a pair of invertible matrices, and the class of such a
+pair splits as the product of the classes of the matrices $`(u, 1)` and $`(1, v)`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicK1.mkOfFintype`: the class in `K₁(A)` of an invertible matrix indexed by an
-  arbitrary finite type.
-* `TauCeti.AlgebraicK1.prodEquiv`: `K₁(A × B) ≃* K₁(A) × K₁(B)`, induced by the projections.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype`: the class in $`K_1(A)` of an invertible matrix indexed
+  by an arbitrary finite type.
+* {forward}`TauCeti.AlgebraicK1.prodEquiv`: $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)`,
+  induced by the projections.
 
 ## Main results
 
-* `TauCeti.AlgebraicK1.mkOfFintype_eq_mk_reindexGL`: the class of a matrix over a finite index
-  type is the class of its reindexing along any enumeration of the index type.
-* `TauCeti.AlgebraicK1.of_ofEquiv`: the class of a matrix over a finite index type is the image in
-  `K₁(A)` of its image in `GL_∞(A)` through any enumeration of the index type.
-* `TauCeti.AlgebraicK1.mkOfFintype_reindexGL`,
-  `TauCeti.AlgebraicK1.mkOfFintype_mul_mul_inv`: invariance under relabelling and conjugation.
-* `TauCeti.AlgebraicK1.mkOfFintype_fromBlocksGL`: the block sum formula
-  `[diag(u, v)] = [u] + [v]`.
-* `TauCeti.AlgebraicK1.elementarySubgroup_le_ker_mkOfFintype`: elementary matrices have trivial
-  class.
-* `TauCeti.AlgebraicK1.mkOfFintype_eq_mul_of_coe_eq_fromBlocks`: the Schur complement formula
-  `[g] = [u] + [W - Z u⁻¹ Y]` for an invertible block matrix `g = fromBlocks u Y Z W` with
-  invertible upper-left block `u`.
-* `TauCeti.AlgebraicK1.mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₂₁`,
-  `TauCeti.AlgebraicK1.mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₁₂`: a block triangular matrix
-  with invertible diagonal blocks `u` and `v` has class `[u] + [v]`.
-* `TauCeti.AlgebraicK1.mkOfFintype_eq_one_iff`: `[u]` is trivial exactly when `u ⊕ 1` is
-  elementary for an identity block of some size.
-* `TauCeti.AlgebraicK1.mkOfFintype_diagGL`, `TauCeti.AlgebraicK1.mkOfFintype_scalar`: the class of
-  an invertible diagonal matrix is the sum of the classes of its diagonal entries.
-* `TauCeti.AlgebraicK1.ofUnits_eq_ofUnits_of_coe_eq_one_add_mul`: `[1 + ab] = [1 + ba]`.
-* `TauCeti.AlgebraicK1.ofUnits_eq_one_of_coe_eq_one_add_mul`: `[1 + ab] = 0` when `ba = 0`.
-* `TauCeti.AlgebraicK1.not_injective_ofUnits_matrix`: over a matrix ring of size at least two
-  over a nontrivial ring, the class map on units is not injective.
-* `TauCeti.AlgebraicK1.instSubsingleton`: `K₁` of the zero ring is trivial.
-* `TauCeti.AlgebraicK1.prodEquiv_apply`, `TauCeti.AlgebraicK1.prodEquiv_symm_mk`: the isomorphism
-  `K₁(A × B) ≃* K₁(A) × K₁(B)` and its inverse on classes.
-* `TauCeti.AlgebraicK1.map_fst_prodEquiv_symm`, `TauCeti.AlgebraicK1.map_snd_prodEquiv_symm`:
-  the projections recover the two components from the inverse.
-* `TauCeti.prodEquivGL_stabilizeGL`, `TauCeti.stabilizeGL_prodEquivGL_symm`: splitting an
-  invertible matrix over `A × B` into its components commutes with stabilization.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_eq_mk_reindexGL`: the class of a matrix over a finite
+  index type is the class of its reindexing along any enumeration of the index type.
+* {forward}`TauCeti.AlgebraicK1.of_ofEquiv`: the class of a matrix over a finite index type is the
+  image in $`K_1(A)` of its image in $`\operatorname{GL}_{\infty}(A)` through any enumeration of the
+  index type.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_reindexGL`,
+  {forward}`TauCeti.AlgebraicK1.mkOfFintype_mul_mul_inv`: invariance under relabelling and
+  conjugation.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_fromBlocksGL`: the block sum formula
+  $`[\operatorname{diag}(u, v)] = [u] + [v]`.
+* {forward}`TauCeti.AlgebraicK1.elementarySubgroup_le_ker_mkOfFintype`: elementary matrices have
+  trivial class.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_eq_mul_of_coe_eq_fromBlocks`: the Schur complement
+  formula $`[g] = [u] + [W - Z u^{-1} Y]` for an invertible block matrix
+  $`g = \operatorname{fromBlocks}(u, Y, Z, W)` with invertible upper-left block $`u`.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₂₁`,
+  {forward}`TauCeti.AlgebraicK1.mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₁₂`: a block triangular
+  matrix with invertible diagonal blocks $`u` and $`v` has class $`[u] + [v]`.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_eq_one_iff`: $`[u]` is trivial exactly when
+  $`u \oplus 1` is elementary for an identity block of some size.
+* {forward}`TauCeti.AlgebraicK1.mkOfFintype_diagGL`,
+  {forward}`TauCeti.AlgebraicK1.mkOfFintype_scalar`: the class of an invertible diagonal matrix is
+  the sum of the classes of its diagonal entries.
+* {forward}`TauCeti.AlgebraicK1.ofUnits_eq_ofUnits_of_coe_eq_one_add_mul`: $`[1 + ab] = [1 + ba]`.
+* {forward}`TauCeti.AlgebraicK1.ofUnits_eq_one_of_coe_eq_one_add_mul`: $`[1 + ab] = 0` when
+  $`ba = 0`.
+* {forward}`TauCeti.AlgebraicK1.not_injective_ofUnits_matrix`: over a matrix ring of size at least
+  two over a nontrivial ring, the class map on units is not injective.
+* {forward}`TauCeti.AlgebraicK1.instSubsingleton`: $`K_1` of the zero ring is trivial.
+* {forward}`TauCeti.AlgebraicK1.prodEquiv_apply`, {forward}`TauCeti.AlgebraicK1.prodEquiv_symm_mk`:
+  the isomorphism $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)` and its inverse on classes.
+* {forward}`TauCeti.AlgebraicK1.map_fst_prodEquiv_symm`,
+  {forward}`TauCeti.AlgebraicK1.map_snd_prodEquiv_symm`: the projections recover the two components
+  from the inverse.
+* {forward}`TauCeti.prodEquivGL_stabilizeGL`, {forward}`TauCeti.stabilizeGL_prodEquivGL_symm`:
+  splitting an invertible matrix over $`A \times B` into its components commutes with stabilization.
 
 ## References
 
-* C. Weibel, *The K-book: An Introduction to Algebraic K-theory*, GSM 145 (2013), Chapter III,
+* C. Weibel, _The K-book: An Introduction to Algebraic K-theory_, GSM 145 (2013), Chapter III,
   Definition 1.1 and the paragraph after it, and Whitehead's Lemma 1.3.3.
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §3.
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §3.
 -/
 
 public section
@@ -96,16 +105,16 @@ section Prod
 
 variable {A B : Type*} [Ring A] [Ring B]
 
-/-- Splitting an invertible matrix over `A × B` into its two components commutes with
-stabilization `u ↦ u ⊕ 1`. -/
+/-- Splitting an invertible matrix over $`A \times B` into its two components commutes with
+stabilization $`u \mapsto u \oplus 1`. -/
 theorem prodEquivGL_stabilizeGL {m n : ℕ} (h : m ≤ n) (g : GL (Fin m) (A × B)) :
     prodEquivGL (Fin n) A B (stabilizeGL (A × B) h g) =
       Prod.map (stabilizeGL A h) (stabilizeGL B h) (prodEquivGL (Fin m) A B g) :=
   Prod.ext (by simpa using (stabilizeGL_map h (RingHom.fst A B) g).symm)
     (by simpa using (stabilizeGL_map h (RingHom.snd A B) g).symm)
 
-/-- Stabilizing the invertible matrix over `A × B` with components `p.1` and `p.2` stabilizes
-both components. -/
+/-- Stabilizing the invertible matrix over $`A \times B` with components {lean}`p.1` and {lean}`p.2`
+stabilizes both components. -/
 theorem stabilizeGL_prodEquivGL_symm {m n : ℕ} (h : m ≤ n) (p : GL (Fin m) A × GL (Fin m) B) :
     stabilizeGL (A × B) h ((prodEquivGL (Fin m) A B).symm p) =
       (prodEquivGL (Fin n) A B).symm (Prod.map (stabilizeGL A h) (stabilizeGL B h) p) := by
@@ -120,22 +129,23 @@ variable {A : Type*} [Ring A]
 /-! ## Relabelling indices -/
 
 variable (A) in
-/-- The class in algebraic `K₁` of an invertible matrix indexed by an arbitrary finite type `ι`:
-the class of its reindexing along an enumeration `ι ≃ Fin n`. By
-`TauCeti.AlgebraicK1.mkOfFintype_eq_mk_reindexGL` the class does not depend on the enumeration. -/
+/-- The class in algebraic $`K_1` of an invertible matrix indexed by an arbitrary finite type
+{lean}`ι`: the class of its reindexing along an enumeration {forward_lean}`ι ≃ Fin n`. By
+{forward}`TauCeti.AlgebraicK1.mkOfFintype_eq_mk_reindexGL` the class does not depend on the
+enumeration. -/
 def mkOfFintype (ι : Type*) [Fintype ι] [DecidableEq ι] : GL ι A →* AlgebraicK1 A :=
   (mk A (Fintype.card ι)).comp ((Fintype.equivFin ι).reindexGL A).toMonoidHom
 
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- Unfolding `TauCeti.AlgebraicK1.mkOfFintype`: the class of the reindexing along the enumeration
-`Fintype.equivFin ι`. -/
+/-- Unfolding {name}`TauCeti.AlgebraicK1.mkOfFintype`: the class of the reindexing along the
+enumeration {lean}`Fintype.equivFin ι`. -/
 theorem mkOfFintype_apply (u : GL ι A) :
     mkOfFintype A ι u = mk A (Fintype.card ι) ((Fintype.equivFin ι).reindexGL A u) := by
   rw [mkOfFintype, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
 
-/-- The class of an invertible matrix over a finite index type `ι` is the class of its
-reindexing along **any** enumeration `ι ≃ Fin n`. -/
+/-- The class of an invertible matrix over a finite index type {lean}`ι` is the class of its
+reindexing along *any* enumeration {lean}`ι ≃ Fin n`. -/
 theorem mkOfFintype_eq_mk_reindexGL {n : ℕ} (e : ι ≃ Fin n) (u : GL ι A) :
     mkOfFintype A ι u = mk A n (e.reindexGL A u) := by
   -- Reindexing along `e` is reindexing along the enumeration `Fintype.equivFin ι`, followed by
@@ -146,26 +156,27 @@ theorem mkOfFintype_eq_mk_reindexGL {n : ℕ} (e : ι ≃ Fin n) (u : GL ι A) :
     simp [Function.comp_def]
   rw [h, mk_reindexGL, mkOfFintype_apply]
 
-/-- Over the index type `Fin n`, the class of an invertible matrix is `TauCeti.AlgebraicK1.mk`. -/
+/-- Over the index type {lean}`Fin n`, the class of an invertible matrix is
+{name}`TauCeti.AlgebraicK1.mk`. -/
 @[simp]
 theorem mkOfFintype_fin (n : ℕ) : mkOfFintype A (Fin n) = mk A n :=
   MonoidHom.ext fun u ↦ by simp [mkOfFintype_eq_mk_reindexGL (Equiv.refl (Fin n))]
 
-/-- The class of the reindexing of an invertible matrix along an enumeration `ι ≃ Fin n` is its
-class over `ι`. -/
+/-- The class of the reindexing of an invertible matrix along an enumeration {lean}`ι ≃ Fin n` is
+its class over {lean}`ι`. -/
 @[simp]
 theorem mk_reindexGL_eq_mkOfFintype {n : ℕ} (e : ι ≃ Fin n) (u : GL ι A) :
     mk A n (e.reindexGL A u) = mkOfFintype A ι u :=
   (mkOfFintype_eq_mk_reindexGL e u).symm
 
-/-- The image in `K₁(A)` of the image in `GL_∞(A)` of an invertible matrix through any enumeration
-of its indices is its class `TauCeti.AlgebraicK1.mkOfFintype`. -/
+/-- The image in $`K_1(A)` of the image in $`\operatorname{GL}_{\infty}(A)` of an invertible matrix
+through any enumeration of its indices is its class {name}`TauCeti.AlgebraicK1.mkOfFintype`. -/
 theorem of_ofEquiv {n : ℕ} (e : ι ≃ Fin n) (u : GL ι A) :
     Group.Abelianization.of (StableGeneralLinearGroup.ofEquiv A e u) = mkOfFintype A ι u := by
   rw [StableGeneralLinearGroup.ofEquiv_apply, ← mk_apply, mk_reindexGL_eq_mkOfFintype]
 
-/-- **Relabelling invariance**: reindexing an invertible matrix along an equivalence of finite
-index types does not change its class in algebraic `K₁`. -/
+/-- *Relabelling invariance*: reindexing an invertible matrix along an equivalence of finite
+index types does not change its class in algebraic $`K_1`. -/
 @[simp]
 theorem mkOfFintype_reindexGL (e : ι ≃ κ) (u : GL ι A) :
     mkOfFintype A κ (e.reindexGL A u) = mkOfFintype A ι u := by
@@ -175,8 +186,8 @@ theorem mkOfFintype_reindexGL (e : ι ≃ κ) (u : GL ι A) :
   ext : 1
   simp [Function.comp_def]
 
-/-- **Conjugation invariance**: conjugate invertible matrices have the same class in algebraic
-`K₁`. -/
+/-- *Conjugation invariance*: conjugate invertible matrices have the same class in algebraic
+$`K_1`. -/
 @[simp]
 theorem mkOfFintype_mul_mul_inv (g u : GL ι A) :
     mkOfFintype A ι (g * u * g⁻¹) = mkOfFintype A ι u := by
@@ -184,8 +195,8 @@ theorem mkOfFintype_mul_mul_inv (g u : GL ι A) :
 
 /-! ## Block sums -/
 
-/-- **The block sum formula**: the class of a block diagonal matrix `u ⊕ v` is the product of the
-classes of its blocks, `[diag(u, v)] = [u] + [v]` in additive notation. -/
+/-- *The block sum formula*: the class of a block diagonal matrix $`u \oplus v` is the product of
+the classes of its blocks, $`[\operatorname{diag}(u, v)] = [u] + [v]` in additive notation. -/
 @[simp]
 theorem mkOfFintype_fromBlocksGL (u : GL ι A) (v : GL κ A) :
     mkOfFintype A (ι ⊕ κ) (fromBlocksGL (u, v)) = mkOfFintype A ι u * mkOfFintype A κ v := by
@@ -217,19 +228,19 @@ theorem map_mkOfFintype {B : Type*} [Ring B] (f : A →+* B) (u : GL ι A) :
 
 /-! ## Elementary matrices and triangular matrices -/
 
-/-- The class of `u ⊕ 1` is the class of `u`. -/
+/-- The class of $`u \oplus 1` is the class of {lean}`u`. -/
 private theorem mkOfFintype_fromBlocksGL_one (u : GL ι A) :
     mkOfFintype A (ι ⊕ κ) (fromBlocksGL (u, 1)) = mkOfFintype A ι u := by
   rw [mkOfFintype_fromBlocksGL, map_one, mul_one]
 
-/-- Elementary matrices have trivial class in `K₁(A)`. -/
+/-- Elementary matrices have trivial class in $`K_1(A)`. -/
 theorem elementarySubgroup_le_ker_mkOfFintype :
     elementarySubgroup ι A ≤ (mkOfFintype A ι).ker := by
   intro u hu
   rw [MonoidHom.mem_ker, mkOfFintype_eq_mk_reindexGL (Fintype.equivFin ι)]
   exact elementarySubgroup_le_ker_mk _ ((Equiv.reindexGL_mem_elementarySubgroup_iff _).2 hu)
 
-/-- The class of an invertible matrix is trivial exactly when its block sum `u ⊕ 1` with an
+/-- The class of an invertible matrix is trivial exactly when its block sum $`u \oplus 1` with an
 identity matrix of some size is elementary. -/
 theorem mkOfFintype_eq_one_iff {u : GL ι A} :
     mkOfFintype A ι u = 1 ↔
@@ -243,10 +254,10 @@ theorem mkOfFintype_eq_one_iff {u : GL ι A} :
   · rw [← mkOfFintype_fromBlocksGL_one (κ := Fin k)]
     exact elementarySubgroup_le_ker_mkOfFintype hk
 
-/-- **The Schur complement formula**: if the upper-left block `u` of an invertible block matrix
-`fromBlocks u Y Z W` is invertible, its class is `[u] [v]`, where `v` is the invertible Schur
-complement `W - Z u⁻¹ Y` (invertible by
-`Matrix.GeneralLinearGroup.isUnit_sub_mul_mul_of_coe_eq_fromBlocks`). -/
+/-- *The Schur complement formula*: if the upper-left block {lean}`u` of an invertible block matrix
+{lean}`fromBlocks u Y Z W` is invertible, its class is $`[u] [v]`, where {lean}`v` is the invertible
+Schur complement $`W - Z u^{-1} Y` (invertible by
+{name}`Matrix.GeneralLinearGroup.isUnit_sub_mul_mul_of_coe_eq_fromBlocks`). -/
 theorem mkOfFintype_eq_mul_of_coe_eq_fromBlocks {g : GL (ι ⊕ κ) A} {u : GL ι A} {v : GL κ A}
     {Y : Matrix ι κ A} {Z : Matrix κ ι A} {W : Matrix κ κ A}
     (hg : (g : Matrix (ι ⊕ κ) (ι ⊕ κ) A) = fromBlocks u Y Z W)
@@ -257,15 +268,15 @@ theorem mkOfFintype_eq_mul_of_coe_eq_fromBlocks {g : GL (ι ⊕ κ) A} {u : GL �
     elementarySubgroup_le_ker_mkOfFintype (upperBlockGL_mem_elementarySubgroup _),
     mkOfFintype_fromBlocksGL, one_mul, mul_one]
 
-/-- A block upper triangular matrix with invertible diagonal blocks `u` and `v` has class
-`[u] [v]`, whatever its off-diagonal block. -/
+/-- A block upper triangular matrix with invertible diagonal blocks {lean}`u` and {lean}`v` has
+class $`[u] [v]`, whatever its off-diagonal block. -/
 theorem mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₂₁ {g : GL (ι ⊕ κ) A} {u : GL ι A}
     {v : GL κ A} {X : Matrix ι κ A} (hg : (g : Matrix (ι ⊕ κ) (ι ⊕ κ) A) = fromBlocks u X 0 v) :
     mkOfFintype A (ι ⊕ κ) g = mkOfFintype A ι u * mkOfFintype A κ v :=
   mkOfFintype_eq_mul_of_coe_eq_fromBlocks hg (by simp)
 
-/-- A block lower triangular matrix with invertible diagonal blocks `u` and `v` has class
-`[u] [v]`, whatever its off-diagonal block. -/
+/-- A block lower triangular matrix with invertible diagonal blocks {lean}`u` and {lean}`v` has
+class $`[u] [v]`, whatever its off-diagonal block. -/
 theorem mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₁₂ {g : GL (ι ⊕ κ) A} {u : GL ι A}
     {v : GL κ A} {Y : Matrix κ ι A} (hg : (g : Matrix (ι ⊕ κ) (ι ⊕ κ) A) = fromBlocks u 0 Y v) :
     mkOfFintype A (ι ⊕ κ) g = mkOfFintype A ι u * mkOfFintype A κ v :=
@@ -273,8 +284,8 @@ theorem mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₁₂ {g : GL (ι ⊕ κ) A
 
 /-! ## Diagonal matrices and the determinant -/
 
-/-- The class of the diagonal matrix with one diagonal entry `a` and all others `1` is the class
-of the unit `a`. -/
+/-- The class of the diagonal matrix with one diagonal entry {lean}`a` and all others $`1` is the
+class of the unit {lean}`a`. -/
 private theorem mkOfFintype_diagGL_mulSingle (i : ι) (a : Aˣ) :
     mkOfFintype A ι (GeneralLinearGroup.diagonal (Pi.mulSingle i a)) = ofUnits A a := by
   have hblock : (Equiv.sumCompl (· = i)).symm.reindexGL A (GeneralLinearGroup.diagonal
@@ -291,8 +302,8 @@ private theorem mkOfFintype_diagGL_mulSingle (i : ι) (a : Aˣ) :
   ext j l
   simp [Subsingleton.elim j l]
 
-/-- The class of the invertible diagonal matrix with diagonal entries `t i` is the product of the
-classes of the units `t i`. -/
+/-- The class of the invertible diagonal matrix with diagonal entries $`t(i)` is the product of the
+classes of the units $`t(i)`. -/
 @[simp]
 theorem mkOfFintype_diagGL (t : ι → Aˣ) :
     mkOfFintype A ι (GeneralLinearGroup.diagonal t) = ∏ i, ofUnits A (t i) := by
@@ -304,18 +315,20 @@ theorem mkOfFintype_diagGL (t : ι → Aˣ) :
         apply_ite]
   simpa [MonoidHom.finsetProd_apply] using DFunLike.congr_fun h t
 
-/-- **The class of a scalar matrix**: the class of the scalar matrix `a • 1` over `ι` is
-`[a]ⁿ`, where `n` is the number of elements of `ι`. In particular, over an index type with exactly
-one element it is the class `TauCeti.AlgebraicK1.ofUnits A a` of the unit `a`. -/
+/-- *The class of a scalar matrix*: the class of the scalar matrix $`a \cdot 1` over {lean}`ι` is
+$`[a]^n`, where $`n` is the number of elements of {lean}`ι`. In particular, over an index type with
+exactly one element it is the class {lean}`TauCeti.AlgebraicK1.ofUnits A a` of the unit {lean}`a`.
+-/
 @[simp]
 theorem mkOfFintype_scalar (a : Aˣ) :
     mkOfFintype A ι (GeneralLinearGroup.scalar ι a) = ofUnits A a ^ Fintype.card ι := by
   rw [← diagGL_const, mkOfFintype_diagGL, Finset.prod_const, Finset.card_univ]
 
-/-! ## The classes of `1 + ab` and `1 + ba` -/
+/-! ## The classes of $`1 + ab` and $`1 + ba` -/
 
-/-- **`[1 + ab] = [1 + ba]` in `K₁`**: if `1 + a b` and `1 + b a` are the units `u` and `v` of a
-possibly noncommutative ring `A`, then `u` and `v` have the same class in `K₁(A)`. -/
+/-- *$`[1 + ab] = [1 + ba]` in $`K_1`*: if {lean}`1 + a * b` and {lean}`1 + b * a` are the units
+{lean}`u` and {lean}`v` of a possibly noncommutative ring {lean}`A`, then {lean}`u` and {lean}`v`
+have the same class in $`K_1(A)`. -/
 theorem ofUnits_eq_ofUnits_of_coe_eq_one_add_mul {u v : Aˣ} {a b : A} (hu : (u : A) = 1 + a * b)
     (hv : (v : A) = 1 + b * a) : ofUnits A u = ofUnits A v := by
   -- `v⁻¹ = 1 - b u⁻¹ a`, and the elementary matrix
@@ -343,16 +356,17 @@ theorem ofUnits_eq_ofUnits_of_coe_eq_one_add_mul {u v : Aˣ} {a b : A} (hu : (u 
   rw [MonoidHom.mem_ker, mkOfFintype_eq_mul_of_coe_eq_fromBlocks_zero₁₂ hg] at hE
   simpa [mul_inv_eq_one] using hE
 
-/-- A unit `u = 1 + a b` with `b a = 0` has trivial class in `K₁(A)`, since `[1 + ab] = [1 + ba]`.
-Over a noncommutative ring such a unit can differ from `1`
-(`TauCeti.AlgebraicK1.not_injective_ofUnits_matrix`). -/
+/-- A unit {lean}`(u : A) = 1 + a * b` with {lean}`b * a = 0` has trivial class in $`K_1(A)`, since
+$`[1 + ab] = [1 + ba]`. Over a noncommutative ring such a unit can differ from $`1`
+({forward}`TauCeti.AlgebraicK1.not_injective_ofUnits_matrix`). -/
 theorem ofUnits_eq_one_of_coe_eq_one_add_mul {u : Aˣ} {a b : A} (hu : (u : A) = 1 + a * b)
     (hba : b * a = 0) : ofUnits A u = 1 := by
   rw [ofUnits_eq_ofUnits_of_coe_eq_one_add_mul (v := 1) hu (by simp [hba]), map_one]
 
-/-- Over the `ι × ι` matrices over a nontrivial ring, for `ι` with two distinct elements, the
-homomorphism `TauCeti.AlgebraicK1.ofUnits` is not injective: an elementary matrix `1 + Eᵢⱼ` with
-`i ≠ j` is a unit of the matrix ring different from `1` whose class in `K₁` is trivial. -/
+/-- Over the $`\iota \times \iota` matrices over a nontrivial ring, for {lean}`ι` with two distinct
+elements, the homomorphism {name}`TauCeti.AlgebraicK1.ofUnits` is not injective: an elementary
+matrix $`1 + E_{ij}` with $`i \ne j` is a unit of the matrix ring different from $`1` whose class in
+$`K_1` is trivial. -/
 theorem not_injective_ofUnits_matrix [Nontrivial ι] [Nontrivial A] :
     ¬ Function.Injective (ofUnits (Matrix ι ι A)) := by
   obtain ⟨i, j, hij⟩ := exists_pair_ne ι
@@ -368,7 +382,7 @@ theorem not_injective_ofUnits_matrix [Nontrivial ι] [Nontrivial A] :
 
 /-! ## The zero ring -/
 
-/-- **`K₁` of the zero ring is trivial**: over the zero ring every invertible matrix is the
+/-- *$`K_1` of the zero ring is trivial*: over the zero ring every invertible matrix is the
 identity. -/
 instance instSubsingleton [Subsingleton A] : Subsingleton (AlgebraicK1 A) := by
   refine ⟨fun x y ↦ ?_⟩
@@ -382,8 +396,8 @@ section Prod
 
 variable {B : Type*} [Ring B]
 
-/-- The class in `K₁(A × B)` of the invertible matrix over `A × B` whose two components are the
-invertible matrices `u` over `A` and `v` over `B`. -/
+/-- The class in $`K_1(A \times B)` of the invertible matrix over $`A \times B` whose two components
+are the invertible matrices $`u` over {lean}`A` and $`v` over {lean}`B`. -/
 private def mkProd (n : ℕ) : GL (Fin n) A × GL (Fin n) B →* AlgebraicK1 (A × B) :=
   (mk (A × B) n).comp (prodEquivGL (Fin n) A B).symm.toMonoidHom
 
@@ -412,20 +426,20 @@ private theorem map_snd_mkProd {n : ℕ} (p : GL (Fin n) A × GL (Fin n) B) :
   rw [mkProd, MonoidHom.comp_apply, map_mk, MulEquiv.coe_toMonoidHom, ← prodEquivGL_apply_snd,
     MulEquiv.apply_symm_apply]
 
-/-- The homomorphism `K₁(A) →* K₁(A × B)` sending the class of `u` to the class of the pair
-`(u, 1)`. -/
+/-- The homomorphism from $`K_1(A)` to $`K_1(A \times B)` sending the class of $`u` to the class of
+the pair $`(u, 1)`. -/
 private def inlK1 : AlgebraicK1 A →* AlgebraicK1 (A × B) :=
   lift (fun n ↦ (mkProd n).comp (MonoidHom.inl _ _)) fun m n h u ↦ by
     simpa using mkProd_stabilizeGL (B := B) h (u, 1)
 
-/-- The homomorphism `K₁(B) →* K₁(A × B)` sending the class of `v` to the class of the pair
-`(1, v)`. -/
+/-- The homomorphism from $`K_1(B)` to $`K_1(A \times B)` sending the class of $`v` to the class of
+the pair $`(1, v)`. -/
 private def inrK1 : AlgebraicK1 B →* AlgebraicK1 (A × B) :=
   lift (fun n ↦ (mkProd n).comp (MonoidHom.inr _ _)) fun m n h v ↦ by
     simpa using mkProd_stabilizeGL (A := A) h (1, v)
 
 variable (A B) in
-/-- **`K₁` of a product of rings** is the product of the `K₁`-groups of the factors, through the
+/-- *$`K_1` of a product of rings* is the product of the $`K_1`-groups of the factors, through the
 homomorphisms induced by the two projections. -/
 def prodEquiv : AlgebraicK1 (A × B) ≃* AlgebraicK1 A × AlgebraicK1 B where
   toFun := (map (RingHom.fst A B)).prod (map (RingHom.snd A B))
@@ -445,16 +459,16 @@ def prodEquiv : AlgebraicK1 (A × B) ≃* AlgebraicK1 A × AlgebraicK1 B where
     simp [inlK1, inrK1, map_fst_mkProd, map_snd_mkProd]
   map_mul' := map_mul _
 
-/-- The isomorphism `K₁(A × B) ≃* K₁(A) × K₁(B)` is given by the homomorphisms induced by the two
-projections. -/
+/-- The isomorphism $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)` is given by the homomorphisms
+induced by the two projections. -/
 @[simp]
 theorem prodEquiv_apply (x : AlgebraicK1 (A × B)) :
     prodEquiv A B x = (map (RingHom.fst A B) x, map (RingHom.snd A B) x) :=
   (rfl)
 
-/-- The inverse of `K₁(A × B) ≃* K₁(A) × K₁(B)` sends the pair of classes of invertible matrices
-`u` over `A` and `v` over `B` of the same size to the class of the invertible matrix over `A × B`
-with components `u` and `v`. -/
+/-- The inverse of $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)` sends the pair of classes of
+invertible matrices {lean}`u` over {lean}`A` and {lean}`v` over {lean}`B` of the same size to the
+class of the invertible matrix over $`A \times B` with components {lean}`u` and {lean}`v`. -/
 @[simp]
 theorem prodEquiv_symm_mk {n : ℕ} (u : GL (Fin n) A) (v : GL (Fin n) B) :
     (prodEquiv A B).symm (mk A n u, mk B n v) =
@@ -462,16 +476,16 @@ theorem prodEquiv_symm_mk {n : ℕ} (u : GL (Fin n) A) (v : GL (Fin n) B) :
   rw [MulEquiv.symm_apply_eq, prodEquiv_apply]
   exact Prod.ext (map_fst_mkProd (u, v)).symm (map_snd_mkProd (u, v)).symm
 
-/-- The homomorphism of `K₁` induced by the first projection recovers the first component from
-the inverse of `K₁(A × B) ≃* K₁(A) × K₁(B)`. -/
+/-- The homomorphism of $`K_1` induced by the first projection recovers the first component from
+the inverse of $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)`. -/
 @[simp]
 theorem map_fst_prodEquiv_symm (p : AlgebraicK1 A × AlgebraicK1 B) :
     map (RingHom.fst A B) ((prodEquiv A B).symm p) = p.1 := by
   have h := congrArg Prod.fst ((prodEquiv A B).apply_symm_apply p)
   rwa [prodEquiv_apply] at h
 
-/-- The homomorphism of `K₁` induced by the second projection recovers the second component from
-the inverse of `K₁(A × B) ≃* K₁(A) × K₁(B)`. -/
+/-- The homomorphism of $`K_1` induced by the second projection recovers the second component from
+the inverse of $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)`. -/
 @[simp]
 theorem map_snd_prodEquiv_symm (p : AlgebraicK1 A × AlgebraicK1 B) :
     map (RingHom.snd A B) ((prodEquiv A B).symm p) = p.2 := by

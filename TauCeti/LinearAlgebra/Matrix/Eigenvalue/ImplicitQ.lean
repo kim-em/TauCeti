@@ -8,45 +8,51 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import TauCeti.LinearAlgebra.Matrix.Eigenvalue.HessenbergQRStep
 import TauCeti.Analysis.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The implicit Q theorem
 
-Let `Qᴴ * A * Q` be a reduction of a square matrix `A` to upper Hessenberg form by a unitary `Q`.
-If the subdiagonal entries of `Qᴴ * A * Q` other than the last one are nonzero, then the first
-column of `Q` determines `Q` up to the phases of its columns, and the Hessenberg matrix
-`Qᴴ * A * Q` up to similarity by a diagonal unitary matrix. This is what makes the
-implicitly shifted QR algorithm work: a step may be computed by any unitary `U` whose first column
-is that of the explicit QR factor and which restores Hessenberg form.
+Let $`Q^H \cdot A \cdot Q` be a reduction of a square matrix $`A` to upper Hessenberg form by a
+unitary $`Q`. If the subdiagonal entries of $`Q^H \cdot A \cdot Q` other than the last one are
+nonzero, then the first column of $`Q` determines $`Q` up to the phases of its columns, and the
+Hessenberg matrix $`Q^H \cdot A \cdot Q` up to similarity by a diagonal unitary matrix. This is what
+makes the implicitly shifted QR algorithm work: a step may be computed by any unitary $`U` whose
+first column is that of the explicit QR factor and which restores Hessenberg form.
 
-The proof compares columns. With `H = Qᴴ * A * Q`, `K = Uᴴ * A * U` and `W = Uᴴ * Q`, the matrix
-`W` intertwines, `K * W = W * H`, and its first column is a multiple of `e₀`. Column `j` of the
-intertwining relation expresses `W i (j + 1) * H (j + 1) j` through the columns `0, …, j` of `W`,
-so `W` is upper triangular column by column, the subdiagonal entries `H (j + 1) j` with
-`j + 1 < n` being nonzero (`Matrix.IsUpperHessenberg.isUpperTriangular_of_mul_eq_mul`). The last
-column of a square matrix is upper triangular for free, so the last subdiagonal entry is not
-needed. A unitary upper triangular matrix is diagonal.
+The proof compares columns. With $`H = Q^H \cdot A \cdot Q`, $`K = U^H \cdot A \cdot U` and
+$`W = U^H \cdot Q`, the matrix $`W` intertwines, $`K \cdot W = W \cdot H`, and its first column is a
+multiple of $`e_0`. Column $`j` of the intertwining relation expresses
+$`W(i, j + 1) \cdot H(j + 1, j)` through the columns $`0, \ldots, j` of $`W`, so $`W` is upper
+triangular column by column, the subdiagonal entries $`H(j + 1, j)` with $`j + 1 < n` being nonzero
+({name}`Matrix.IsUpperHessenberg.isUpperTriangular_of_mul_eq_mul`). The last column of a square
+matrix is upper triangular for free, so the last subdiagonal entry is not needed. A unitary upper
+triangular matrix is diagonal.
 
 ## Main results
 
-* `TauCeti.exists_phase_eq_mul_of_isUpperHessenberg`: **the implicit Q theorem.** If `Qᴴ * A * Q`
-  and `Uᴴ * A * U` are upper Hessenberg for unitary `Q`, `U`, the subdiagonal entries of
-  `Qᴴ * A * Q` other than the last one are nonzero, and the first column of `U` is a multiple of
-  that of `Q`, then `U = Q * S` for a phase matrix `S = diagonal s`, `‖s i‖ = 1`, and
-  `Uᴴ * A * U = Sᴴ * (Qᴴ * A * Q) * S`.
-* `TauCeti.exists_phase_eq_shiftedQRStep`: **the implicitly shifted QR step.** For an unreduced
-  Hessenberg `H`, any shift `k` and `H - k • 1 = Q * R` with `Q` unitary and `R` upper triangular,
-  a unitary `U` whose first column is a multiple of that of `Q` and with `Uᴴ * H * U` upper
-  Hessenberg satisfies `U = Q * S` and `Uᴴ * H * U = Sᴴ * (R * Q + k • 1) * S` for a phase matrix
-  `S`. This holds also when `k` is an eigenvalue of `H`; for order at least two the step then
-  deflates (`Matrix.IsUnreducedHessenberg.shiftedQRStep_apply_last_of_det_eq_zero`).
+* {forward}`TauCeti.exists_phase_eq_mul_of_isUpperHessenberg`: *the implicit Q theorem.* If
+  $`Q^H \cdot A \cdot Q` and $`U^H \cdot A \cdot U` are upper Hessenberg for unitary $`Q`, $`U`, the
+  subdiagonal entries of $`Q^H \cdot A \cdot Q` other than the last one are nonzero, and the first
+  column of $`U` is a multiple of that of $`Q`, then $`U = Q \cdot S` for a phase matrix
+  $`S = \operatorname{diagonal}(s)`, $`\|s i\| = 1`, and
+  $`U^H \cdot A \cdot U = S^H \cdot (Q^H \cdot A \cdot Q) \cdot S`.
+* {forward}`TauCeti.exists_phase_eq_shiftedQRStep`: *the implicitly shifted QR step.* For an
+  unreduced Hessenberg $`H`, any shift $`k` and $`H - k \cdot 1 = Q \cdot R` with $`Q` unitary and
+  $`R` upper triangular, a unitary $`U` whose first column is a multiple of that of $`Q` and with
+  $`U^H \cdot H \cdot U` upper Hessenberg satisfies $`U = Q \cdot S` and
+  $`U^H \cdot H \cdot U = S^H \cdot (R \cdot Q + k \cdot 1) \cdot S` for a phase matrix $`S`. This
+  holds also when $`k` is an eigenvalue of $`H`; for order at least two the step then deflates
+  ({name}`Matrix.IsUnreducedHessenberg.shiftedQRStep_apply_last_of_det_eq_zero`).
 
 ## References
 
-* J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer, R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   Theorem (6.6.5.1), pp. 426–427, and p. 433.
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997, Theorem 4.9, p. 167.
-* B. N. Parlett, *The Symmetric Eigenvalue Problem*, SIAM, 1998, Theorem 7.2.1, p. 121.
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997, Theorem 4.9, p. 167.
+* B. N. Parlett, _The Symmetric Eigenvalue Problem_, SIAM, 1998, Theorem 7.2.1, p. 121.
 -/
 
 public section
@@ -57,12 +63,13 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NormedField 𝕜] [StarRing 𝕜] [CStarRing 𝕜] {n : ℕ}
 
-/-- **The implicit Q theorem.** Let `Q` and `U` be unitary of order `n + 1` with `Qᴴ * A * Q`
-and `Uᴴ * A * U` upper Hessenberg, let the subdiagonal entries `(Qᴴ * A * Q) i j`, `i = j + 1`,
-with `i < n` be nonzero (the last one may vanish), and let the first column of `U` be `σ` times
-that of `Q`. Then `U = Q * S` for a phase matrix `S = diagonal s`, `‖s i‖ = 1`, and
-`Uᴴ * A * U = Sᴴ * (Qᴴ * A * Q) * S`. The factor `σ` is unimodular, since both columns are unit
-vectors. -/
+/-- *The implicit Q theorem.* Let {lean}`Q` and {lean}`U` be unitary of order $`n + 1` with
+{lean}`Qᴴ * A * Q` and {lean}`Uᴴ * A * U` upper Hessenberg, let the subdiagonal entries
+$`(Q^H \cdot A \cdot Q)(i, j)`, $`i = j + 1`, with $`i < n` be nonzero (the last one may vanish),
+and let the first column of {lean}`U` be {lean}`σ` times that of {lean}`Q`. Then $`U = Q \cdot S`
+for a phase matrix $`S = \operatorname{diagonal}(s)`, $`\|s i\| = 1`, and
+$`U^H \cdot A \cdot U = S^H \cdot (Q^H \cdot A \cdot Q) \cdot S`. The factor {lean}`σ` is
+unimodular, since both columns are unit vectors. -/
 theorem exists_phase_eq_mul_of_isUpperHessenberg {A Q U : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜}
     (hQ : Q ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜))
     (hU : U ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜))
@@ -100,13 +107,15 @@ theorem exists_phase_eq_mul_of_isUpperHessenberg {A Q U : Matrix (Fin (n + 1)) (
       Matrix.mul_assoc (Uᴴ * A * U), ← star_eq_conjTranspose W, Unitary.mul_star_self_of_mem hWu,
       Matrix.mul_one]
 
-/-- **The implicitly shifted QR step.** Let `H` be unreduced Hessenberg of order `n + 1`, `k` any
-shift and `H - k • 1 = Q * R` with `Q` unitary and `R` upper triangular. If `U` is unitary, its
-first column is `σ` times that of `Q` and `Uᴴ * H * U` is upper Hessenberg, then `U = Q * S` and
-`Uᴴ * H * U = Sᴴ * (R * Q + k • 1) * S` for a phase matrix `S = diagonal s`, `‖s i‖ = 1`. The
-shift `k` may be an eigenvalue of `H`. If moreover `n > 0`, then the last subdiagonal entry of the
-step `R * Q + k • 1`, and no other, vanishes; see
-`Matrix.IsUnreducedHessenberg.shiftedQRStep_apply_last_of_det_eq_zero` for this deflation. -/
+/-- *The implicitly shifted QR step.* Let {lean}`H` be unreduced Hessenberg of order $`n + 1`,
+{lean}`k` any shift and $`H - k \cdot 1 = Q \cdot R` with {lean}`Q` unitary and {lean}`R` upper
+triangular. If {lean}`U` is unitary, its first column is {lean}`σ` times that of {lean}`Q` and
+{lean}`Uᴴ * H * U` is upper Hessenberg, then $`U = Q \cdot S` and
+$`U^H \cdot H \cdot U = S^H \cdot (R \cdot Q + k \cdot 1) \cdot S` for a phase matrix
+$`S = \operatorname{diagonal}(s)`, $`\|s i\| = 1`. The shift {lean}`k` may be an eigenvalue of
+{lean}`H`. If moreover $`n > 0`, then the last subdiagonal entry of the step
+$`R \cdot Q + k \cdot 1`, and no other, vanishes; see
+{name}`Matrix.IsUnreducedHessenberg.shiftedQRStep_apply_last_of_det_eq_zero` for this deflation. -/
 theorem exists_phase_eq_shiftedQRStep {H Q R U : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜}
     (hH : H.IsUnreducedHessenberg) (k : 𝕜)
     (hQ : Q ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜)) (hR : R.IsUpperTriangular)

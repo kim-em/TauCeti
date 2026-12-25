@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.ColumnReflection
 
 public import TauCeti.Algebra.BigOperators.GroupWithZero.Action
 
+set_option doc.verso true
+
 /-!
 # Truncated reflections on coefficient columns
 
@@ -19,13 +21,13 @@ commute, and an independent finite colour class has an involutive simultaneous u
 These updates give the coefficient-lattice formulas underlying the bipartite involutions
 τ₊ and τ₋, before any restriction to almost-positive roots.
 
-The convention is that `A j i` pairs the root at `j` with the coroot at `i`, as in
-`Matrix.columnReflection`. Consequently the matrix in Fomin--Zelevinsky's coordinate formula
-is the transpose of `A`.
+The convention is that $`A(j, i)` pairs the root at $`j` with the coroot at $`i`, as in
+{name}`Matrix.columnReflection`. Consequently the matrix in Fomin--Zelevinsky's coordinate formula
+is the transpose of $`A`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §3, equation (3.2).
 -/
 
@@ -154,7 +156,7 @@ private theorem sum_truncatedColumnReflections_eq (s : Finset ι) (i : ι)
           (Finset.ne_of_mem_erase hj) hAji c))
 
 /-- Inserting a fresh index composes its reflection with the previous update when only the
-incoming entries `A j i` for previously selected `j` vanish. The opposite entries are unused. -/
+incoming entries $`A(j, i)` for previously selected $`j` vanish. The opposite entries are unused. -/
 theorem truncatedColumnReflections_insert (s : Finset ι) (i : ι) (hi : i ∉ s)
     (hs : ∀ j ∈ s, A j i = 0) (c : ι → ℤ) :
     A.truncatedColumnReflections (insert i s) c =
@@ -261,7 +263,7 @@ theorem truncatedColumnReflections_single_of_mem {s : Finset ι}
     (A.truncatedColumnReflections_neg_single_of_mem hi)
   simpa only [A.truncatedColumnReflections_truncatedColumnReflections s hs] using h.symm
 
-/-- Reflection at `i` sends its negative simple column to its positive simple column. -/
+/-- Reflection at {lean}`i` sends its negative simple column to its positive simple column. -/
 @[simp]
 theorem truncatedColumnReflection_neg_single_self (i : ι) :
     A.truncatedColumnReflection i (-Pi.single i 1) = Pi.single i 1 := by
@@ -320,7 +322,7 @@ theorem truncatedColumnReflections_eq_foldr_truncatedColumnReflection (w : List 
     rw [ih hn.2 hp.2]
     rfl
 
-/-- For each selected `i`, only the other coordinates `j ≠ i` with `A j i ≠ 0` must be
+/-- For each selected $`i`, only the other coordinates $`j \ne i` with $`A j i \ne 0` must be
 nonnegative; its own coordinate may be negative. If entries from later vertices into earlier
 vertices vanish, the simultaneous update equals the ordered ordinary Cartan reflections. -/
 theorem truncatedColumnReflections_eq_foldr_columnReflection (hA : ∀ i, A i i = 2)

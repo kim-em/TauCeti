@@ -12,35 +12,45 @@ public import TauCeti.LinearAlgebra.Matrix.Trace.Fourier
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.NumberTheory.MulChar.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant Gauss sums over finite commutative rings
 
-Let `R` be a finite commutative ring, `ψ` an additive character of `R`, and `χ` a multiplicative
-character of `R` that is primitive in the sense that for every `a ≠ 0` some unit `1 + c a` has
-`χ (1 + c a) ≠ 1`. A function `f` on `n × n` matrices over `R` is determinant-equivariant if
-`f (g x) = χ (det g) f x` for every invertible matrix `g`.
+Let $`R` be a finite commutative ring, $`\psi` an additive character of $`R`, and $`\chi` a
+multiplicative character of $`R` that is primitive in the sense that for every $`a \ne 0` some unit
+$`1 + c a` has $`\chi(1 + c a) \ne 1`. A function $`f` on $`n \times n` matrices over $`R` is
+determinant-equivariant if $`f(g x) = \chi(\det g) f(x)` for every invertible matrix $`g`.
 
-These results evaluate the trace Fourier transform `AddChar.traceFourier` of a
+These results evaluate the trace Fourier transform {name}`AddChar.traceFourier` of a
 determinant-equivariant function everywhere from its value at the identity matrix.
 
-* `AddChar.traceFourier_eq_inv_det_mul`: for every additive character, the transform at `y` is
-  `χ⁻¹ (det y)` times the transform at the identity, singular `y` included.
-* `AddChar.IsPrimitive.exists_traceFourier_eq_mul_inv_det`: if moreover `ψ` is primitive and the
-  characters are complex valued, the transform at `y` is `γ χ⁻¹ (det y) f 1` for a determinant
-  Gauss sum `γ` with `‖γ‖ ^ 2` equal to the number of matrices. Without primitivity of `ψ` this
-  norm formula fails: for the trivial additive character and the quadratic character of `𝔽₃` in
-  size one, the Gauss sum is zero.
+* {forward}`AddChar.traceFourier_eq_inv_det_mul`: for every additive character, the transform at
+  $`y` is $`\chi^{-1}(\det y)` times the transform at the identity, singular $`y` included.
+* {forward}`AddChar.IsPrimitive.exists_traceFourier_eq_mul_inv_det`: if moreover $`\psi` is
+  primitive and the characters are complex valued, the transform at $`y` is
+  $`\gamma \chi^{-1}(\det y) f(1)` for a determinant Gauss sum $`\gamma` with $`\|\gamma\|^2` equal
+  to the number of matrices. Without primitivity of $`\psi` this norm formula fails: for the trivial
+  additive character and the quadratic character of $`\mathbb{F}_3` in size one, the Gauss sum is
+  zero.
 
 ## Provenance
 
-These results adapt `New.Exchange.matrixFourier_eq_inv_det_mul`,
-`New.Exchange.star_matrixFourier_det_mul` and `New.Exchange.exists_matrixFourier_eq_mul_inv_det`
-(file `src/Lib/General/Analysis/FiniteFourier.lean`) of L. Alpöge's Lean formalization of the
-Riemann hypothesis for Dirichlet L-functions,
+These results adapt the source's twisting lemma for the matrix Fourier transform (matrixFourier at a
+matrix equals the inverse character of its determinant times the value at the identity), the
+source's lemma on the conjugate of the matrix Fourier transform times the determinant and the
+source's existence lemma for the Gauss sum factor of the matrix Fourier transform (file
+[src/Lib/General/Analysis/FiniteFourier.lean][FiniteFourier]) of L. Alpöge's Lean formalization of
+the Riemann hypothesis for Dirichlet L-functions,
 https://github.com/leanprover-community/riemann-hypothesis (commit
-`af5639fc3c5697fd8050d3fb58515e2efc606139`). Here the twisting identity is stated for characters
-with values in any domain and the primitivity condition on `χ` is unfolded.
+[af5639fc3c5697fd8050d3fb58515e2efc606139][riemannhypothesis-af5639f]). Here the twisting identity
+is stated for characters with values in any domain and the primitivity condition on $`\chi` is
+unfolded.
+
+[FiniteFourier]: https://github.com/leanprover-community/riemann-hypothesis/blob/af5639fc3c5697fd8050d3fb58515e2efc606139/src/Lib/General/Analysis/FiniteFourier.lean
+[riemannhypothesis-af5639f]: https://github.com/leanprover-community/riemann-hypothesis/tree/af5639fc3c5697fd8050d3fb58515e2efc606139
 -/
 
 public section

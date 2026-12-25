@@ -11,44 +11,48 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kalman controllability decomposition
 
-Over a field `K`, every pair `(A, B)` with state matrix `A : Matrix n n K` and input matrix
-`B : Matrix n m K` splits into a controllable part and a part that no input reaches. Take as the
-first `r` new coordinate vectors a basis of the reachable subspace `Matrix.reachableSubspace A B`,
-of dimension `r`, and complete it by `s` lifts of a basis of the quotient by the reachable
-subspace (`Module.Basis.sumQuot`). The reachable subspace is `A`-invariant and contains the
-columns of `B`, so in the new coordinates
+Over a field $`K`, every pair $`(A, B)` with state matrix {forward_lean}`A : Matrix n n K` and input
+matrix {forward_lean}`B : Matrix n m K` splits into a controllable part and a part that no input
+reaches. Take as the first $`r` new coordinate vectors a basis of the reachable subspace
+{forward_lean}`Matrix.reachableSubspace A B`, of dimension $`r`, and complete it by $`s` lifts
+of a basis of the quotient by the reachable subspace ({name}`Module.Basis.sumQuot`). The reachable
+subspace is $`A`-invariant and contains the columns of $`B`, so in the new coordinates
 
-* `A` becomes block upper triangular, `fromBlocks A₁₁ A₁₂ 0 A₂₂`,
-* `B` becomes `fromRows B₁ 0`,
+* $`A` becomes block upper triangular, $`\operatorname{fromBlocks}(A_{11}, A_{12}, 0, A_{22})`,
+* $`B` becomes $`\operatorname{fromRows}(B_1, 0)`,
 
-and the pair `(A₁₁, B₁)` is controllable. In particular the characteristic polynomial of `A` is
-the product of those of `A₁₁` and `A₂₂`; the eigenvalues of `A₂₂` are called the uncontrollable
-modes of the pair. Every closed loop `A + B * F` is block upper triangular in the same
-coordinates, with the same lower diagonal block `A₂₂`, so state feedback cannot move the
-uncontrollable modes.
+and the pair $`(A_{11}, B_1)` is controllable. In particular the characteristic polynomial of $`A`
+is the product of those of $`A_{11}` and $`A_{22}`; the eigenvalues of $`A_{22}` are called the
+uncontrollable modes of the pair. Every closed loop $`A + B \cdot F` is block upper triangular in
+the same coordinates, with the same lower diagonal block $`A_{22}`, so state feedback cannot move
+the uncontrollable modes.
 
 ## Main results
 
-* `Matrix.exists_kalmanDecomposition`: the Kalman controllability decomposition.
-* `Matrix.exists_projection_of_reindex_eq_fromBlocks`: over any semiring, the block equations
-  imply that there is a split surjection onto the second block's state space that intertwines
-  `A` with `A₂₂` and annihilates `B`.
-* `Matrix.reindex_units_conj_add_mul_eq_fromBlocks`,
-  `Matrix.charpoly_add_mul_eq_of_reindex_eq_fromBlocks`: in such coordinates every closed loop
-  `A + B * F` is block upper triangular with lower diagonal block `A₂₂`, so `charpoly A₂₂` divides
-  its characteristic polynomial.
-* `Matrix.exists_monic_dvd_charpoly_add_mul`: the uncontrollable modes are fixed by feedback.
+* {forward}`Matrix.exists_kalmanDecomposition`: the Kalman controllability decomposition.
+* {forward}`Matrix.exists_projection_of_reindex_eq_fromBlocks`: over any semiring, the block
+  equations imply that there is a split surjection onto the second block's state space that
+  intertwines $`A` with $`A_{22}` and annihilates $`B`.
+* {forward}`Matrix.reindex_units_conj_add_mul_eq_fromBlocks`,
+  {forward}`Matrix.charpoly_add_mul_eq_of_reindex_eq_fromBlocks`: in such coordinates every closed
+  loop $`A + B \cdot F` is block upper triangular with lower diagonal block $`A_{22}`, so
+  $`\operatorname{charpoly}(A_{22})` divides its characteristic polynomial.
+* {forward}`Matrix.exists_monic_dvd_charpoly_add_mul`: the uncontrollable modes are fixed by
+  feedback.
 
 ## References
 
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Lemma 3.3.3 and Lemma/Exercise 3.3.4 (p. 93).
-* R. E. Kalman, *Mathematical description of linear dynamical systems*, J. SIAM Control Ser. A
-  **1** (1963), 152–192.
+* R. E. Kalman, _Mathematical description of linear dynamical systems_, J. SIAM Control Ser. A
+  *1* (1963), 152–192.
 -/
 
 public section
@@ -60,10 +64,11 @@ namespace Matrix
 variable {K : Type*} {n m ι ι' : Type*} [Fintype n] [DecidableEq n] [Fintype m] [Field K]
   [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
-/-- A basis of `n → K`, indexed by `Fin r ⊕ Fin s`, adapted to the reachable subspace: its first
-`r` vectors, which are the first columns of `Q`, span the reachable subspace of `(A, B)`, of
-dimension `r`, and `Q'` is the inverse matrix, which sends a vector to its coordinates. In these
-coordinates `A` is block upper triangular and the rows of `B` beyond the first `r` vanish. -/
+/-- A basis of $`n \to K`, indexed by {forward_lean}`Fin r ⊕ Fin s`, adapted to the reachable
+subspace: its first $`r` vectors, which are the first columns of $`Q`, span the reachable subspace
+of $`(A, B)`, of dimension $`r`, and $`Q'` is the inverse matrix, which sends a vector to its
+coordinates. In these coordinates {lean}`A` is block upper triangular and the rows of {lean}`B`
+beyond the first $`r` vanish. -/
 private theorem exists_toBlocks₂₁_eq_zero (A : Matrix n n K) (B : Matrix n m K) :
     ∃ (r s : ℕ) (Q : Matrix n (Fin r ⊕ Fin s) K) (Q' : Matrix (Fin r ⊕ Fin s) n K),
       r = finrank K (reachableSubspace A B) ∧ Nonempty (Fin r ⊕ Fin s ≃ n) ∧ Q * Q' = 1 ∧
@@ -88,11 +93,12 @@ private theorem exists_toBlocks₂₁_eq_zero (A : Matrix n n K) (B : Matrix n m
     rw [← mulVec_single_one]
     exact mulVec_mem_reachableSubspace _
 
-/-- Let `Q : Matrix n (ι ⊕ ι') K` and `Q'` be mutually inverse, so that `Q' A Q` and `Q' B` are
-`A` and `B` in the coordinates given by the columns of `Q`. If these are block upper triangular,
-then the first block of columns of `Q` spans an `A`-invariant subspace containing the columns of
-`B`; when its dimension `Fintype.card ι` is that of the reachable subspace, the leading block
-pair is controllable. -/
+/-- Let {lean}`Q : Matrix n (ι ⊕ ι') K` and {lean}`Q'` be mutually inverse, so that
+{lean}`Q' * A * Q` and {lean}`Q' * B` are {lean}`A` and {lean}`B` in the coordinates given by the
+columns of {lean}`Q`. If these are block upper triangular, then the first block of columns of
+{lean}`Q` spans an {lean}`A`-invariant subspace containing the columns of {lean}`B`; when its
+dimension {lean}`Fintype.card ι` is that of the reachable subspace, the leading block pair is
+controllable. -/
 private theorem isControllable_toBlocks₁₁ {A : Matrix n n K} {B : Matrix n m K}
     {Q : Matrix n (ι ⊕ ι') K} {Q' : Matrix (ι ⊕ ι') n K} (hQQ' : Q * Q' = 1) (hQ'Q : Q' * Q = 1)
     (hA : (Q' * A * Q).toBlocks₂₁ = 0) (hB : (Q' * B).toRows₂ = 0)
@@ -123,12 +129,12 @@ private theorem isControllable_toBlocks₁₁ {A : Matrix n n K} {B : Matrix n m
   rw [finrank_fintype_fun_eq_card, ← hr, hmap]
   exact (Submodule.equivMapOfInjective _ hQ₁ _).finrank_eq
 
-/-- **The Kalman controllability decomposition.** Over a field, there are a bijection
-`e : Fin r ⊕ Fin s ≃ n` and an invertible `P` such that `P⁻¹ A P` and `P⁻¹ B`, reindexed along
-`e`, are `fromBlocks A₁₁ A₁₂ 0 A₂₂` and `fromRows B₁ 0`, where `r` is the dimension of the
-reachable subspace of `(A, B)` and `(A₁₁, B₁)` is controllable. The characteristic polynomial of
-`A` is then the product of those of `A₁₁` and `A₂₂` (Sontag, Lemma 3.3.3 and
-Lemma/Exercise 3.3.4). -/
+/-- *The Kalman controllability decomposition.* Over a field, there are a bijection
+{forward_lean}`e : Fin r ⊕ Fin s ≃ n` and an invertible $`P` such that $`P^{-1} A P` and
+$`P^{-1} B`, reindexed along $`e`, are $`\operatorname{fromBlocks}(A_{11}, A_{12}, 0, A_{22})` and
+$`\operatorname{fromRows}(B_1, 0)`, where $`r` is the dimension of the reachable subspace of
+$`(A, B)` and $`(A_{11}, B_1)` is controllable. The characteristic polynomial of {lean}`A` is then
+the product of those of $`A_{11}` and $`A_{22}` (Sontag, Lemma 3.3.3 and Lemma/Exercise 3.3.4). -/
 theorem exists_kalmanDecomposition (A : Matrix n n K) (B : Matrix n m K) :
     ∃ (r s : ℕ) (e : Fin r ⊕ Fin s ≃ n) (P : (Matrix n n K)ˣ) (A₁₁ : Matrix (Fin r) (Fin r) K)
       (A₁₂ : Matrix (Fin r) (Fin s) K) (A₂₂ : Matrix (Fin s) (Fin s) K)
@@ -178,7 +184,7 @@ variable [Semiring R] {A : Matrix n n R} {B : Matrix n m R}
 
 omit [Fintype m] in
 /-- In Kalman coordinates there exists a split surjection onto the second block's state
-space that intertwines `A` with `A₂₂` and annihilates the input matrix. -/
+space that intertwines {lean}`A` with {lean}`A₂₂` and annihilates the input matrix. -/
 theorem exists_projection_of_reindex_eq_fromBlocks [Fintype ι₂] [DecidableEq ι₂]
     (hA : reindex e.symm e.symm ((↑P⁻¹ : Matrix n n R) * A * (P : Matrix n n R)) =
       fromBlocks A₁₁ A₁₂ 0 A₂₂)
@@ -206,10 +212,10 @@ theorem exists_projection_of_reindex_eq_fromBlocks [Fintype ι₂] [DecidableEq 
   · rw [Matrix.mul_assoc, hUB]
     simp [D, fromCols_mul_fromRows]
 
-/-- In coordinates `P` and `e` where `A` is block upper triangular and `B` vanishes on the second
-block of rows, as in the Kalman decomposition, every closed loop `A + B * F` is block upper
-triangular with the same lower diagonal block `A₂₂`; here `fromCols G₁ G₂` is `F * P` reindexed
-along `e`. -/
+/-- In coordinates {lean}`P` and {lean}`e` where {lean}`A` is block upper triangular and {lean}`B`
+vanishes on the second block of rows, as in the Kalman decomposition, every closed loop
+$`A + B \cdot F` is block upper triangular with the same lower diagonal block {lean}`A₂₂`; here
+{lean}`fromCols G₁ G₂` is $`F \cdot P` reindexed along {lean}`e`. -/
 theorem reindex_units_conj_add_mul_eq_fromBlocks
     (hA : reindex e.symm e.symm ((↑P⁻¹ : Matrix n n R) * A * (P : Matrix n n R)) =
       fromBlocks A₁₁ A₁₂ 0 A₂₂)
@@ -235,10 +241,10 @@ variable [CommRing R] {A : Matrix n n R} {B : Matrix n m R}
   {e : ι₁ ⊕ ι₂ ≃ n} {P : (Matrix n n R)ˣ} {A₁₁ : Matrix ι₁ ι₁ R} {A₁₂ : Matrix ι₁ ι₂ R}
   {A₂₂ : Matrix ι₂ ι₂ R} {B₁ : Matrix ι₁ m R}
 
-/-- In coordinates `P` and `e` where `A` is block upper triangular and `B` vanishes on the second
-block of rows, the characteristic polynomial of every closed loop `A + B * F` is that of
-`A₁₁ + B₁ * G₁` times that of the fixed block `A₂₂`; here `fromCols G₁ G₂` is `F * P` reindexed
-along `e`. -/
+/-- In coordinates {lean}`P` and {lean}`e` where {lean}`A` is block upper triangular and {lean}`B`
+vanishes on the second block of rows, the characteristic polynomial of every closed loop
+$`A + B \cdot F` is that of $`A_{11} + B_1 \cdot G_1` times that of the fixed block {lean}`A₂₂`;
+here {lean}`fromCols G₁ G₂` is $`F \cdot P` reindexed along {lean}`e`. -/
 theorem charpoly_add_mul_eq_of_reindex_eq_fromBlocks [Fintype ι₁] [DecidableEq ι₁]
     [Fintype ι₂] [DecidableEq ι₂]
     (hA : reindex e.symm e.symm ((↑P⁻¹ : Matrix n n R) * A * (P : Matrix n n R)) =
@@ -254,11 +260,11 @@ end CommRing
 
 end ClosedLoop
 
-/-- **The uncontrollable modes are fixed by feedback.** There is a monic polynomial `p`, of degree
-`Fintype.card n` minus the dimension of the reachable subspace, that divides the characteristic
-polynomial of `A + B * F` for every state feedback `F`: the characteristic polynomial of the
-lower diagonal block of the Kalman decomposition
-(`Matrix.charpoly_add_mul_eq_of_reindex_eq_fromBlocks`). -/
+/-- *The uncontrollable modes are fixed by feedback.* There is a monic polynomial $`p`, of degree
+{lean}`Fintype.card n` minus the dimension of the reachable subspace, that divides the
+characteristic polynomial of $`A + B \cdot F` for every state feedback $`F`: the characteristic
+polynomial of the lower diagonal block of the Kalman decomposition
+({name}`Matrix.charpoly_add_mul_eq_of_reindex_eq_fromBlocks`). -/
 theorem exists_monic_dvd_charpoly_add_mul (A : Matrix n n K) (B : Matrix n m K) :
     ∃ p : K[X], p.Monic ∧ p.natDegree + finrank K (reachableSubspace A B) = Fintype.card n ∧
       ∀ F : Matrix m n K, p ∣ (A + B * F).charpoly := by

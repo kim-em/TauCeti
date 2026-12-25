@@ -11,51 +11,64 @@ import Mathlib.RingTheory.Polynomial.IsIntegral
 import TauCeti.LinearAlgebra.Charpoly.Aeval.Comp
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials and congruences of matrices
 
-When a matrix `g` over a commutative ring `R` is congruent to the identity at a level `m` — so that
-a rescaled difference `v • (g - 1)` descends along `ι : O →+* R` to a matrix `Y` over a subring
-`O` — properties of `g` transfer to `Y` and to polynomial evaluations at `v • (B - 1)` for any
-matrix root `B` of `g.charpoly`.
+When a matrix $`g` over a commutative ring $`R` is congruent to the identity at a level $`m` — so
+that a rescaled difference $`v \cdot (g - 1)` descends along a ring homomorphism
+$`\iota \colon O \to R` to a matrix $`Y` over a subring $`O` — properties of $`g` transfer to $`Y` and to polynomial evaluations at
+$`v \cdot (B - 1)` for any matrix root $`B` of $`\operatorname{charpoly}(g)`.
 
-In the same vein, if a matrix is congruent to the identity modulo a prime ideal `Q`, its
-characteristic polynomial is congruent to `(X - 1) ^ n`, so all its characteristic roots are
-congruent to `1` modulo `Q`.
+In the same vein, if a matrix is congruent to the identity modulo a prime ideal $`Q`, its
+characteristic polynomial is congruent to $`(X - 1)^n`, so all its characteristic roots are
+congruent to $`1` modulo $`Q`.
 
 ## Main results
 
-* `Matrix.charpoly_map_eq_self_of_map_eq_smul_sub_one`: if `Y.map ι = v • (g - 1)` with `ι`
-  injective intertwining `τ` and `σ`, and `σ` fixes both `v` and `g.charpoly`, then `τ` fixes
-  `Y.charpoly`.
-* `Matrix.aeval_charpoly_dvd_of_map_eq_smul_sub_one`: if `Y.map ι = v • (g - 1)`, then
-  `aeval B g.charpoly` divides `aeval (aeval (v • (B - 1)) (r.map ι)) ((aeval Y r).charpoly.map ι)`.
-* `Matrix.aeval_smul_sub_one_charpoly_eq_zero_of_map_eq_smul_sub_one`: if
-  `Y.map (algebraMap O R) = v • (g - 1)`, then `v • (B - 1)` is a root of `Y.charpoly` for every
-  root `B` of `g.charpoly`.
-* `Matrix.exists_det_one_sub_smul_eq_one_add_mul`: if `O` is integrally closed in `R` and a matrix
-  `C` over `R` is killed by a monic polynomial over `O`, then `(1 - m • C).det` equals
-  `1 + algebraMap O R (m * w)` for some `w : O`.
-* `Matrix.exists_det_one_add_smul_aeval_eq_of_map_eq_smul_sub_one`: combining the previous two
-  results, if `B` is killed by `g.charpoly` and `(1 + m • z') * (1 + m • z)` evaluates to `1` at
-  `v • (B - 1)`, then `(1 + m • aeval (v • (B - 1)) z).det` equals `1 + algebraMap O R (m * w)`
-  for some `w : O`, and this determinant has an inverse of the form `1 + algebraMap O R (m * w')`
-  for some `w' : O`.
-* `Matrix.sub_one_mem_of_aeval_charpoly_eq_zero`: if `M` reduces to the identity modulo a prime
-  ideal `Q`, then every root of `M.charpoly` is congruent to `1` modulo `Q`.
+* {forward}`Matrix.charpoly_map_eq_self_of_map_eq_smul_sub_one`: if
+  $`\operatorname{map}(Y, \iota) = v \cdot (g - 1)` with $`\iota` injective intertwining $`\tau` and
+  $`\sigma`, and $`\sigma` fixes both $`v` and {name}`Matrix.charpoly` of $`g`, then $`\tau` fixes
+  {name}`Matrix.charpoly` of $`Y`.
+* {forward}`Matrix.aeval_charpoly_dvd_of_map_eq_smul_sub_one`: if
+  $`\operatorname{map}(Y, \iota) = v \cdot (g - 1)`, then
+  $`\operatorname{aeval}(B, \operatorname{charpoly}(g))` divides
+  $`\operatorname{aeval}(\operatorname{aeval}(v \cdot (B - 1), \operatorname{map}(r, \iota)), \operatorname{map}(\operatorname{charpoly}(\operatorname{aeval}(Y, r)), \iota))`.
+* {forward}`Matrix.aeval_smul_sub_one_charpoly_eq_zero_of_map_eq_smul_sub_one`: if
+  $`\operatorname{map}(Y, \operatorname{algebraMap}(O, R)) = v \cdot (g - 1)`, then
+  $`v \cdot (B - 1)` is a root of $`\operatorname{charpoly}(Y)` for every root $`B` of
+  $`\operatorname{charpoly}(g)`.
+* {forward}`Matrix.exists_det_one_sub_smul_eq_one_add_mul`: if $`O` is integrally closed in $`R` and
+  a matrix $`C` over $`R` is killed by a monic polynomial over $`O`, then $`\det(1 - m \cdot C)`
+  equals $`1 + \operatorname{algebraMap}(O, R)(m w)` for some $`w : O`.
+* {forward}`Matrix.exists_det_one_add_smul_aeval_eq_of_map_eq_smul_sub_one`: combining the previous
+  two results, if $`B` is killed by {name}`Matrix.charpoly` of $`g` and
+  $`(1 + m \cdot z') \cdot (1 + m \cdot z)` evaluates to $`1` at $`v \cdot (B - 1)`, then
+  $`\det(1 + m \cdot \operatorname{aeval}(v \cdot (B - 1), z))` equals
+  $`1 + \operatorname{algebraMap}(O, R)(m w)` for some $`w : O`, and this determinant has an inverse
+  of the form $`1 + \operatorname{algebraMap}(O, R)(m w')` for some $`w' : O`.
+* {forward}`Matrix.sub_one_mem_of_aeval_charpoly_eq_zero`: if $`M` reduces to the identity modulo a
+  prime ideal $`Q`, then every root of $`\operatorname{charpoly}(M)` is congruent to $`1` modulo
+  $`Q`.
 
 ## Attribution
 
-Adapted from `New.charpoly_map_eq_self_of_smul_sub_one`, `New.exists_det_one_add_smul_eq`,
-`New.aeval_charpoly_dvd_of_smul_sub_one`, and
-`New.exists_det_one_add_smul_aeval_eq_of_smul_sub_one` in
-`src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
-`Matrix.aeval_smul_sub_one_charpoly_eq_zero_of_map_eq_smul_sub_one` is ported from a step of
-`New.exists_twisted_root_of_smul_sub_one` in the same file of the Riemann Hypothesis repository
-(<https://github.com/leanprover-community/riemann-hypothesis>, commit `bc0e48a9c6`, Apache 2.0).
+Adapted from the source's lemma that the descended characteristic polynomial is fixed, the source's
+determinant congruence lemma, the source's characteristic-polynomial divisibility lemma, and the
+source's determinant lemma for polynomial evaluations in
+[src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe][riemannhypothesis-647eeed], Apache 2.0, Copyright 2026
+Anthropic, PBC). {forward}`Matrix.aeval_smul_sub_one_charpoly_eq_zero_of_map_eq_smul_sub_one` is
+ported from a step of the source's twisted-root lemma in the same file of the Riemann Hypothesis
+repository ({url}`https://github.com/leanprover-community/riemann-hypothesis`, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0).
+
+[riemannhypothesis-647eeed]: https://github.com/leanprover-community/riemann-hypothesis/tree/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -64,8 +77,9 @@ open Polynomial
 
 namespace Matrix
 
-/-- If `Y.map ι = v • (g - 1)` with `ι` injective intertwining `τ` and `σ`, and `σ` fixes both `v`
-and `g.charpoly`, then `τ` fixes `Y.charpoly`. -/
+/-- If {lean}`Y.map ι = v • (g - 1)` with {lean}`ι` injective intertwining {lean}`τ` and {lean}`σ`,
+and {lean}`σ` fixes both {lean}`v` and {lean}`g.charpoly`, then {lean}`τ` fixes {lean}`Y.charpoly`.
+-/
 theorem charpoly_map_eq_self_of_map_eq_smul_sub_one {O R n : Type*} [CommRing O] [CommRing R]
     [Fintype n] [DecidableEq n] {ι : O →+* R} (h_inj : Function.Injective ι) {τ : O →+* O}
     {σ : R →+* R} (hιτ : ∀ x : O, ι (τ x) = σ (ι x)) {v : R} (hσv : σ v = v) {Y : Matrix n n O}
@@ -89,9 +103,9 @@ theorem charpoly_map_eq_self_of_map_eq_smul_sub_one {O R n : Type*} [CommRing O]
   have hcomp : (⇑ι ∘ ⇑τ) = (⇑σ ∘ ⇑ι) := funext hιτ
   rw [hcomp, ← Matrix.map_map, hY, hchar]
 
-/-- If `Y.map ι = v • (g - 1)`, then for any polynomial `r : O[X]` and square matrix `B` over `R`,
-`aeval B g.charpoly` divides the evaluation of `(aeval Y r).charpoly.map ι` at
-`aeval (v • (B - 1)) (r.map ι)`. -/
+/-- If {lean}`Y.map ι = v • (g - 1)`, then for any polynomial $`r : O[X]` and square matrix
+{lean}`B` over {lean}`R`, {lean}`aeval B g.charpoly` divides the evaluation of
+{lean}`(aeval Y r).charpoly.map ι` at {lean}`aeval (v • (B - 1)) (r.map ι)`. -/
 theorem aeval_charpoly_dvd_of_map_eq_smul_sub_one {O R n k : Type*} [CommRing O] [CommRing R]
     [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k] {ι : O →+* R} {v : R}
     {Y : Matrix n n O} {g : Matrix n n R} (hY : Y.map ι = v • (g - 1)) (B : Matrix k k R)
@@ -101,17 +115,18 @@ theorem aeval_charpoly_dvd_of_map_eq_smul_sub_one {O R n k : Type*} [CommRing O]
   have h_dvd : g.charpoly ∣ (aeval g s).charpoly.comp s := g.charpoly_dvd_charpoly_aeval_comp s
   simpa [s, ← hY, charpoly_map, aeval_comp] using aeval_dvd B h_dvd
 
-/-- If `Y.map (algebraMap O R) = v • (g - 1)`, then `v • (B - 1)` is a root of the characteristic
-polynomial of `Y` for every root `B` of the characteristic polynomial of `g`. -/
+/-- If {lean}`Y.map (algebraMap O R) = v • (g - 1)`, then $`v \cdot (B - 1)` is a root of the
+characteristic polynomial of {lean}`Y` for every root {lean}`B` of the characteristic polynomial of
+{lean}`g`. -/
 theorem aeval_smul_sub_one_charpoly_eq_zero_of_map_eq_smul_sub_one {O R n k : Type*} [CommRing O]
     [CommRing R] [Algebra O R] [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k] {v : R}
     {Y : Matrix n n O} {g : Matrix n n R} (hY : Y.map (algebraMap O R) = v • (g - 1))
     {B : Matrix k k R} (hB : aeval B g.charpoly = 0) : aeval (v • (B - 1)) Y.charpoly = 0 := by
   simpa [hB, aeval_map_algebraMap] using aeval_charpoly_dvd_of_map_eq_smul_sub_one hY B X
 
-/-- If `O` is integrally closed in `R` and a matrix `C` over `R` is killed by a monic polynomial
-`F : O[X]`, then for every `m : O` there exists `w : O` such that
-`(1 - m • C).det = 1 + algebraMap O R (m * w)`. -/
+/-- If {lean}`O` is integrally closed in {lean}`R` and a matrix {name}`C` over {lean}`R` is killed
+by a monic polynomial $`F : O[X]`, then for every $`m : O` there exists $`w : O` such that
+$`\det(1 - m \cdot C) = 1 + \operatorname{algebraMap}(O, R)(m w)`. -/
 theorem exists_det_one_sub_smul_eq_one_add_mul {O R k : Type*} [CommRing O] [CommRing R]
     [Algebra O R] [IsIntegrallyClosedIn O R] [Fintype k] [DecidableEq k]
     {C : Matrix k k R} {F : O[X]} (hF : F.Monic) (hC : aeval C (F.map (algebraMap O R)) = 0)
@@ -132,10 +147,11 @@ theorem exists_det_one_sub_smul_eq_one_add_mul {O R k : Type*} [CommRing O] [Com
       algebraMap_smul]
   rw [← hw, map_sub, h_eval m, h_eval 0, zero_smul, sub_zero, det_one, add_sub_cancel]
 
-/-- If `O` is integrally closed in `R`, `Y.map (algebraMap O R) = v • (g - 1)`, `B` is killed by
-`g.charpoly`, and `(1 + m • z') * (1 + m • z)` evaluates to `1` at `v • (B - 1)`, then
-`(1 + m • aeval (v • (B - 1)) z).det` equals `1 + algebraMap O R (m * w)` for some `w : O`, and
-this determinant has an inverse of the form `1 + algebraMap O R (m * w')` for some `w' : O`. -/
+/-- If {lean}`O` is integrally closed in {lean}`R`, {lean}`Y.map (algebraMap O R) = v • (g - 1)`,
+{lean}`B` is killed by {lean}`g.charpoly`, and $`(1 + m \cdot z') \cdot (1 + m \cdot z)` evaluates
+to $`1` at $`v \cdot (B - 1)`, then {lean}`(1 + m • aeval (v • (B - 1)) z).det` equals
+$`1 + \operatorname{algebraMap}(O, R)(m w)` for some $`w : O`, and this determinant has an inverse
+of the form $`1 + \operatorname{algebraMap}(O, R)(m w')` for some $`w' : O`. -/
 theorem exists_det_one_add_smul_aeval_eq_of_map_eq_smul_sub_one {O R n k : Type*} [CommRing O]
     [CommRing R] [Algebra O R] [IsIntegrallyClosedIn O R] [Fintype n] [DecidableEq n]
     [Fintype k] [DecidableEq k] {m : O} {v : R} {Y : Matrix n n O} {g : Matrix n n R}
@@ -158,10 +174,11 @@ theorem exists_det_one_add_smul_aeval_eq_of_map_eq_smul_sub_one {O R n k : Type*
     rw [← hw, ← hw', ← det_mul, h_prod_eval, det_one]
   exact ⟨w, w', by rw [mul_comm]; exact h_inv, hw⟩
 
-/-- **Congruence of characteristic roots.** Let `M` be a square matrix over `A` whose image under
-a ring homomorphism `f` is the identity, and `Q` a prime ideal of an `A`-algebra `S` whose
-contraction to `A` contains the kernel of `f`. Then every root in `S` of the characteristic
-polynomial of `M` is congruent to `1` modulo `Q`. -/
+/-- *Congruence of characteristic roots.* Let {lean}`M` be a square matrix over {lean}`A` whose
+image under a ring homomorphism {lean}`f` is the identity, and {lean}`Q` a prime ideal of an
+{lean}`A`-algebra {lean}`S` whose contraction to {lean}`A` contains the kernel of {lean}`f`. Then
+every root in {lean}`S` of the characteristic polynomial of {lean}`M` is congruent to $`1` modulo
+{lean}`Q`. -/
 theorem sub_one_mem_of_aeval_charpoly_eq_zero {n A B S : Type*} [Fintype n] [DecidableEq n]
     [CommRing A] [CommRing B] [CommRing S] [Algebra A S] {f : A →+* B} {M : Matrix n n A}
     (hM : M.map f = 1) {Q : Ideal S} [Q.IsPrime] (hf : RingHom.ker f ≤ Q.under A) {μ : S}

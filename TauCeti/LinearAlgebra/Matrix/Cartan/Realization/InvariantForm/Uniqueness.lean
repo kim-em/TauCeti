@@ -20,6 +20,9 @@ import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.CentralSplitting
 import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric classification and central extensions of standard invariant forms
@@ -30,55 +33,79 @@ enlargements.
 
 ## Minimal realizations
 
-On a minimal realization `R` (`R.IsMinimal`) with chosen complement `W` to `R.corootSpan`, any
-standard invariant form `B` pairs `R.cartanCenter ⊓ R.corootSpan` nondegenerately against `W`,
-inducing a linear equivalence `B.centerComplEquivDual hR hW` from
-`↥(R.cartanCenter ⊓ R.corootSpan)` onto `Dual K W`. Using this equivalence, the nilpotent shear
-`x ↦ x + δ(x)` that fixes `R.corootSpan` pointwise and shifts `w ∈ W` by the unique central coroot
-`c` with `B(c, w') = -(1/2) B(w, w')` makes `W` isotropic while preserving every simple coroot `hᵢ`
-and every simple root `αᵢ`. This gives an explicit realization-preserving isometric equivalence
-`(ofCompl A R hW).form.IsometryEquiv B.form` (`InvariantForm.ofComplIsometryEquiv`), proving that
-all standard invariant forms on minimal realizations are isometric via realization isomorphisms
-(`exists_isometryEquiv_map_eq_self`, `exists_isometryEquiv_map_eq`).
+On a minimal realization $`R`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic")}`TauCeti.CartanRealization.IsMinimal`
+of $`R`) with chosen complement $`W` to
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic")}`TauCeti.CartanRealization.corootSpan`
+of $`R`, any standard invariant form $`B` pairs
+$`\operatorname{cartanCenter}(R) \sqcap \operatorname{corootSpan}(R)` nondegenerately against $`W`,
+inducing a linear equivalence
+{forward}`TauCeti.CartanRealization.InvariantForm.centerComplEquivDual` of $`B` applied to hR and hW
+from $`\operatorname{cartanCenter}(R) \sqcap \operatorname{corootSpan}(R)` viewed as a type onto
+{name}`Module.Dual` $`K` $`W`. Using this equivalence, the nilpotent shear
+$`x \mapsto x + \delta(x)` that fixes
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic")}`TauCeti.CartanRealization.corootSpan`
+of $`R` pointwise and shifts $`w \in W` by the unique central coroot $`c` with
+$`B(c, w') = -\frac{1}{2} B(w, w')` makes $`W` isotropic while preserving every simple coroot $`h_i`
+and every simple root $`\alpha_i`. This gives an explicit realization-preserving isometric
+equivalence ({name}`LinearMap.BilinForm.IsometryEquiv`) from the form of
+{name (full := TauCeti.CartanRealization.InvariantForm.ofCompl)}`ofCompl` to that of $`B`
+({forward (full := TauCeti.CartanRealization.InvariantForm.ofComplIsometryEquiv)}`InvariantForm.ofComplIsometryEquiv`),
+proving that all standard invariant forms on minimal realizations are isometric via realization
+isomorphisms
+({forward (full := TauCeti.CartanRealization.InvariantForm.exists_isometryEquiv_map_eq_self)}`exists_isometryEquiv_map_eq_self`,
+{forward (full := TauCeti.CartanRealization.InvariantForm.exists_isometryEquiv_map_eq)}`exists_isometryEquiv_map_eq`).
 
 ## Non-minimal central enlargements
 
-Any finite-dimensional realization splits as `H = M ⊕ Z` with `M` minimal and `Z ≤ R.cartanCenter`
-(`CartanRealization.exists_isMinimal_restrict_isCompl`). Extending a minimal form on `M`
-orthogonally by a nondegenerate symmetric form `Φ` on `Z` (`InvariantForm.extendOfIsCompl`) proves
-that every finite-dimensional realization admits a nondegenerate standard invariant form
-(`InvariantForm.exists_nondegenerate`), even when `2 |I| < finrank K H` forces Kac's `ofCompl` to be
-degenerate for every complement. Over a strict ordered field (`ℚ` or `ℝ`), choosing `+I` vs. `-I`
-on a nontrivial central complement `Z` yields two nondegenerate standard invariant forms linked by
+Any finite-dimensional realization splits as $`H = M \oplus Z` with $`M` minimal and
+$`Z \le \operatorname{cartanCenter}(R)`
+({name (full := TauCeti.CartanRealization.exists_isMinimal_restrict_isCompl)}`CartanRealization.exists_isMinimal_restrict_isCompl`).
+Extending a minimal form on $`M` orthogonally by a nondegenerate symmetric form $`\Phi` on $`Z`
+({forward (full := TauCeti.CartanRealization.InvariantForm.extendOfIsCompl)}`InvariantForm.extendOfIsCompl`)
+proves that every finite-dimensional realization admits a nondegenerate standard invariant form
+({forward (full := TauCeti.CartanRealization.InvariantForm.exists_nondegenerate)}`InvariantForm.exists_nondegenerate`),
+even when $`2 |I| < \operatorname{finrank}(K, H)` forces Kac's
+{name (full := TauCeti.CartanRealization.InvariantForm.ofCompl)}`ofCompl` to be degenerate for every
+complement. Over a strict ordered field ($`\mathbb{Q}` or $`\mathbb{R}`), choosing $`+I` vs. $`-I`
+on a nontrivial central complement $`Z` yields two nondegenerate standard invariant forms linked by
 no realization-preserving isometry
-(`InvariantForm.exists_nondegenerate_not_isometryEquiv_of_not_isMinimal`), in contrast to
-algebraically closed fields where all nondegenerate symmetric forms on `Z` are `GL(Z)`-equivalent.
+({forward (full := TauCeti.CartanRealization.InvariantForm.exists_nondegenerate_not_isometryEquiv_of_not_isMinimal)}`InvariantForm.exists_nondegenerate_not_isometryEquiv_of_not_isMinimal`),
+in contrast to algebraically closed fields where all nondegenerate symmetric forms on $`Z` are
+$`\operatorname{GL}(Z)`-equivalent.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.InvariantForm.centerComplPairing`,
-  `TauCeti.CartanRealization.InvariantForm.centerComplEquivDual`: the pairing between
-  `R.cartanCenter ⊓ R.corootSpan` and a complement `W` to `R.corootSpan`, and the resulting linear
-  equivalence with `Dual K W` on a minimal realization.
-* `TauCeti.CartanRealization.InvariantForm.ofComplIsometryEquiv`: explicit realization-preserving
-  isometric equivalence `(ofCompl A R hW).form.IsometryEquiv B.form` on a minimal realization.
-* `TauCeti.CartanRealization.InvariantForm.extendOfIsCompl`: orthogonal extension of a form on a
-  sub-realization across a central splitting `H = M ⊕ Z`, `Z ≤ R.cartanCenter`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.centerComplPairing`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.centerComplEquivDual`: the pairing between
+  $`\operatorname{cartanCenter}(R) \sqcap \operatorname{corootSpan}(R)` and a complement $`W` to
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic")}`TauCeti.CartanRealization.corootSpan`
+  of $`R`, and the resulting linear equivalence with {name}`Module.Dual` $`K` $`W` on a minimal
+  realization.
+* {forward}`TauCeti.CartanRealization.InvariantForm.ofComplIsometryEquiv`: explicit
+  realization-preserving isometric equivalence ({name}`LinearMap.BilinForm.IsometryEquiv`) from the
+  form of {name (full := TauCeti.CartanRealization.InvariantForm.ofCompl)}`ofCompl` to that of $`B`
+  on a minimal realization.
+* {forward}`TauCeti.CartanRealization.InvariantForm.extendOfIsCompl`: orthogonal extension of a form
+  on a sub-realization across a central splitting $`H = M \oplus Z`,
+  $`Z \le \operatorname{cartanCenter}(R)`.
 
 ## Main results
 
-* `TauCeti.CartanRealization.InvariantForm.exists_isometryEquiv_map_eq_self`,
-  `TauCeti.CartanRealization.InvariantForm.exists_isometryEquiv_map_eq`: uniqueness of standard
-  invariant forms on minimal realizations up to realization-compatible isometric equivalence.
-* `TauCeti.CartanRealization.InvariantForm.exists_nondegenerate`: existence of a nondegenerate
-  standard invariant form on any finite-dimensional realization of a finite symmetrizable datum.
-* `TauCeti.CartanRealization.InvariantForm.exists_nondegenerate_not_isometryEquiv_of_not_isMinimal`:
+* {forward}`TauCeti.CartanRealization.InvariantForm.exists_isometryEquiv_map_eq_self`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.exists_isometryEquiv_map_eq`: uniqueness of
+  standard invariant forms on minimal realizations up to realization-compatible isometric
+  equivalence.
+* {forward}`TauCeti.CartanRealization.InvariantForm.exists_nondegenerate`: existence of a
+  nondegenerate standard invariant form on any finite-dimensional realization of a finite
+  symmetrizable datum.
+* {forward}`TauCeti.CartanRealization.InvariantForm.exists_nondegenerate_not_isometryEquiv_of_not_isMinimal`:
   non-uniqueness up to realization-preserving isometry on non-minimal realizations over strict
   ordered fields.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   §2.1 (Lemma 2.1 and eq. (2.1.4)) and §3.9.
 -/
 
@@ -98,8 +125,8 @@ section CenterComplPairing
 variable {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
   {A : SymmetrizableDatum I} {R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H}
 
-/-- The restricted pairing `↥(R.cartanCenter ⊓ R.corootSpan) →ₗ[K] Dual K W` given by `c ↦ B(c, ·)`
-on any subspace `W`. -/
+/-- The restricted pairing {lean}`↥(R.cartanCenter ⊓ R.corootSpan) →ₗ[K] Dual K W` given by
+$`c \mapsto B(c, \cdot)` on any subspace {lean}`W`. -/
 def centerComplPairing (B : InvariantForm A R) (W : Submodule K H) :
     ↥(R.cartanCenter ⊓ R.corootSpan) →ₗ[K] Dual K W :=
   B.form.compl₁₂ (R.cartanCenter ⊓ R.corootSpan).subtype W.subtype
@@ -110,8 +137,8 @@ theorem centerComplPairing_apply (B : InvariantForm A R) (W : Submodule K H)
     B.centerComplPairing W c w = B.form c w :=
   (rfl)
 
-/-- For any complement `W` to `R.corootSpan`, the pairing `B.centerComplPairing W` is injective
-(without assuming minimality of `R` or finiteness of `I`). -/
+/-- For any complement {lean}`W` to {lean}`R.corootSpan`, the pairing {lean}`B.centerComplPairing W`
+is injective (without assuming minimality of {lean}`R` or finiteness of {lean}`I`). -/
 theorem centerComplPairing_injective (B : InvariantForm A R) {W : Submodule K H}
     (hW : IsCompl R.corootSpan W) : Function.Injective (B.centerComplPairing W) := by
   refine (injective_iff_map_eq_zero _).mpr fun c hc ↦ Subtype.ext ?_
@@ -134,8 +161,8 @@ section Fintype
 variable {I K H : Type*} [Fintype I] [Field K] [CharZero K] [AddCommGroup H] [Module K H]
   {A : SymmetrizableDatum I} {R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H}
 
-/-- On a minimal realization, `B.centerComplPairing W` is a linear equivalence
-`↥(R.cartanCenter ⊓ R.corootSpan) ≃ₗ[K] Dual K W`. -/
+/-- On a minimal realization, {lean}`B.centerComplPairing W` is a linear equivalence
+{lean}`↥(R.cartanCenter ⊓ R.corootSpan) ≃ₗ[K] Dual K W`. -/
 noncomputable def centerComplEquivDual (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) :
     ↥(R.cartanCenter ⊓ R.corootSpan) ≃ₗ[K] Dual K W :=
@@ -168,8 +195,8 @@ theorem form_centerComplEquivDual_symm_right (B : InvariantForm A R) (hR : R.IsM
     B.form w ((B.centerComplEquivDual hR hW).symm φ : H) = φ w := by
   rw [B.isSymm.eq, B.form_centerComplEquivDual_symm_left hR hW]
 
-/-- Nilpotent endomorphism shifting `W` into `R.cartanCenter ⊓ R.corootSpan` so as to make `W`
-isotropic under `B.form`. -/
+/-- Nilpotent endomorphism shifting {lean}`W` into {lean}`R.cartanCenter ⊓ R.corootSpan` so as to
+make {lean}`W` isotropic under {lean}`B.form`. -/
 private noncomputable def complShiftMap (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) : H →ₗ[K] H :=
   (R.cartanCenter ⊓ R.corootSpan).subtype ∘ₗ
@@ -244,9 +271,10 @@ private theorem form_add_complShiftMap (B : InvariantForm A R) (hR : R.IsMinimal
   rw [hw_orth, h_hx_uy, h_ux_hy, form_eq_of_mem_corootSpan_left B (ofCompl A R hW) hhx,
     ofCompl_form_eq_zero hW wx.property wy.property]
 
-/-- On a minimal realization, any standard invariant form `B` is isometric to `ofCompl A R hW`
-via an explicit nilpotent shear `x ↦ x + δ(x)` fixing `R.corootSpan` pointwise and shifting `W` by
-values in `R.cartanCenter ⊓ R.corootSpan`. -/
+/-- On a minimal realization, any standard invariant form {lean}`B` is isometric to
+{lean}`ofCompl A R hW` via an explicit nilpotent shear $`x \mapsto x + \delta(x)` fixing
+{lean}`R.corootSpan` pointwise and shifting {lean}`W` by values in
+{lean}`R.cartanCenter ⊓ R.corootSpan`. -/
 noncomputable def ofComplIsometryEquiv (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) :
     (ofCompl A R hW).form.IsometryEquiv B.form where
@@ -270,21 +298,22 @@ private theorem ofComplIsometryEquiv_symm_apply_eq (B : InvariantForm A R) (hR :
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) (x : H) :
     (B.ofComplIsometryEquiv hR hW).symm x = x - B.complShiftMap hR hW x := (rfl)
 
-/-- `ofComplIsometryEquiv` fixes `R.corootSpan` pointwise. -/
+/-- {name}`ofComplIsometryEquiv` fixes {lean}`R.corootSpan` pointwise. -/
 theorem ofComplIsometryEquiv_apply_of_mem_corootSpan (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) {x : H} (hx : x ∈ R.corootSpan) :
     B.ofComplIsometryEquiv hR hW x = x := by
   rw [ofComplIsometryEquiv_apply_eq, B.complShiftMap_of_mem_corootSpan hR hW hx, add_zero]
 
-/-- `(ofComplIsometryEquiv).symm` fixes `R.corootSpan` pointwise. -/
+/-- {lean}`(B.ofComplIsometryEquiv hR hW).symm` fixes {lean}`R.corootSpan` pointwise. -/
 theorem ofComplIsometryEquiv_symm_apply_of_mem_corootSpan (B : InvariantForm A R)
     (hR : R.IsMinimal) {W : Submodule K H} (hW : IsCompl R.corootSpan W) {x : H}
     (hx : x ∈ R.corootSpan) :
     (B.ofComplIsometryEquiv hR hW).symm x = x := by
   rw [ofComplIsometryEquiv_symm_apply_eq, B.complShiftMap_of_mem_corootSpan hR hW hx, sub_zero]
 
-/-- On `w : W`, `ofComplIsometryEquiv` adds the unique element `c ∈ R.cartanCenter ⊓ R.corootSpan`
-satisfying `B(c, w') = -(1/2) B(w, w')` for all `w' ∈ W`. -/
+/-- On $`w : W`, {name}`ofComplIsometryEquiv` adds the unique element $`c \in`
+{lean}`R.cartanCenter ⊓ R.corootSpan` satisfying $`B(c, w') = -\frac{1}{2} B(w, w')` for all
+$`w' \in W`. -/
 theorem ofComplIsometryEquiv_apply_compl (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) (w : W) :
     B.ofComplIsometryEquiv hR hW w =
@@ -292,8 +321,9 @@ theorem ofComplIsometryEquiv_apply_compl (B : InvariantForm A R) (hR : R.IsMinim
   rw [ofComplIsometryEquiv_apply_eq]
   simp [complShiftMap, Submodule.projectionOnto_apply_left hW.symm w]
 
-/-- On `w : W`, `(ofComplIsometryEquiv).symm` subtracts the unique element
-`c ∈ R.cartanCenter ⊓ R.corootSpan` satisfying `B(c, w') = -(1/2) B(w, w')` for all `w' ∈ W`. -/
+/-- On $`w : W`, {lean}`(B.ofComplIsometryEquiv hR hW).symm` subtracts the unique element $`c \in`
+{lean}`R.cartanCenter ⊓ R.corootSpan` satisfying $`B(c, w') = -\frac{1}{2} B(w, w')` for all
+$`w' \in W`. -/
 theorem ofComplIsometryEquiv_symm_apply_compl (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) (w : W) :
     (B.ofComplIsometryEquiv hR hW).symm w =
@@ -301,14 +331,16 @@ theorem ofComplIsometryEquiv_symm_apply_compl (B : InvariantForm A R) (hR : R.Is
   rw [ofComplIsometryEquiv_symm_apply_eq]
   simp [complShiftMap, Submodule.projectionOnto_apply_left hW.symm w]
 
-/-- Every vector is shifted by `ofComplIsometryEquiv` only along `R.cartanCenter ⊓ R.corootSpan`. -/
+/-- Every vector is shifted by {name}`ofComplIsometryEquiv` only along
+{lean}`R.cartanCenter ⊓ R.corootSpan`. -/
 theorem ofComplIsometryEquiv_sub_mem (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) (x : H) :
     B.ofComplIsometryEquiv hR hW x - x ∈ R.cartanCenter ⊓ R.corootSpan := by
   rw [ofComplIsometryEquiv_apply_eq, add_sub_cancel_left]
   exact B.complShiftMap_mem hR hW x
 
-/-- `ofComplIsometryEquiv` preserves every simple coroot and every simple root of `R`. -/
+/-- {name}`ofComplIsometryEquiv` preserves every simple coroot and every simple root of {lean}`R`.
+-/
 @[simp]
 theorem map_ofComplIsometryEquiv (B : InvariantForm A R) (hR : R.IsMinimal)
     {W : Submodule K H} (hW : IsCompl R.corootSpan W) :
@@ -323,9 +355,9 @@ theorem map_ofComplIsometryEquiv (B : InvariantForm A R) (hR : R.IsMinimal)
       ofComplIsometryEquiv_symm_apply_eq, map_sub,
       (R.mem_cartanCenter_iff _).mp (B.complShiftMap_mem hR hW h).1 i, sub_zero]
 
-/-- **Uniqueness of the standard invariant form on a minimal realization**: any two standard
-invariant forms `B₁, B₂` on a minimal realization `R` are linked by an isometric equivalence
-fixing every simple coroot and every simple root. -/
+/-- *Uniqueness of the standard invariant form on a minimal realization*: any two standard invariant
+forms $`B_1, B_2` on a minimal realization {lean}`R` are linked by an isometric equivalence fixing
+every simple coroot and every simple root. -/
 theorem exists_isometryEquiv_map_eq_self (hR : R.IsMinimal) (B₁ B₂ : InvariantForm A R) :
     ∃ e : B₁.form.IsometryEquiv B₂.form, R.map e.toLinearEquiv = R := by
   obtain ⟨W, hW⟩ := Submodule.exists_isCompl R.corootSpan
@@ -338,9 +370,9 @@ theorem exists_isometryEquiv_map_eq_self (hR : R.IsMinimal) (B₁ B₂ : Invaria
     (R.map_symm_eq_iff _).mpr (B₁.map_ofComplIsometryEquiv hR hW),
     B₂.map_ofComplIsometryEquiv hR hW]
 
-/-- Between any two minimal realizations `R` and `S` of the same symmetrizable datum `A`, any
-standard invariant form on `R` and any standard invariant form on `S` are linked by a compatible
-isometric equivalence. -/
+/-- Between any two minimal realizations {lean}`R` and {lean}`S` of the same symmetrizable datum
+{lean}`A`, any standard invariant form on {lean}`R` and any standard invariant form on {lean}`S` are
+linked by a compatible isometric equivalence. -/
 theorem exists_isometryEquiv_map_eq {H' : Type*} [AddCommGroup H'] [Module K H']
     {S : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H'} (hR : R.IsMinimal)
     (hS : S.IsMinimal) (B₁ : InvariantForm A R) (B₂ : InvariantForm A S) :
@@ -364,9 +396,9 @@ section
 variable {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
   {A : SymmetrizableDatum I} {R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H}
 
-/-- Extend a standard invariant form `BM` on a sub-realization `R.restrict M hc hs` across a
-central direct-sum decomposition `H = M ⊕ Z` (`Z ≤ R.cartanCenter`) by an orthogonal symmetric
-bilinear form `Φ` on `Z`. -/
+/-- Extend a standard invariant form {lean}`BM` on a sub-realization {lean}`R.restrict M hc hs`
+across a central direct-sum decomposition $`H = M \oplus Z` ({lean}`Z ≤ R.cartanCenter`) by an
+orthogonal symmetric bilinear form {lean}`Φ` on {lean}`Z`. -/
 noncomputable def extendOfIsCompl {M Z : Submodule K H} {hc : R.corootSpan ≤ M}
     {hs : M ⊔ R.cartanCenter = ⊤} (BM : InvariantForm A (R.restrict M hc hs))
     (hMZ : IsCompl M Z) (hZ : Z ≤ R.cartanCenter) {Φ : LinearMap.BilinForm K Z}
@@ -450,7 +482,7 @@ theorem nondegenerate_extendOfIsCompl_iff {M Z : Submodule K H} {hc : R.corootSp
   simp [extendOfIsCompl_form]
 
 /-- Every finite-dimensional realization of a finite symmetrizable datum over a characteristic-zero
-field admits a **nondegenerate** standard invariant form. -/
+field admits a *nondegenerate* standard invariant form. -/
 theorem exists_nondegenerate [Finite I] [FiniteDimensional K H] (A : SymmetrizableDatum I)
     (R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H) :
     ∃ B : InvariantForm A R, B.form.Nondegenerate := by
@@ -467,10 +499,10 @@ theorem exists_nondegenerate [Finite I] [FiniteDimensional K H] (A : Symmetrizab
 
 end
 
-/-- When `M` is a minimal sub-realization and `Ψ` is nonpositive on a central complement `Z`, the
-orthogonal extension `BM.extendOfIsCompl hMZ hZ hΨ` is nonpositive on the **entire** Cartan center
-`R.cartanCenter` (because the `M`-component of any central vector lies in the isotropic subspace
-`R.cartanCenter ⊓ R.corootSpan`). -/
+/-- When {lean}`M` is a minimal sub-realization and {lean}`Ψ` is nonpositive on a central complement
+{lean}`Z`, the orthogonal extension {lean}`BM.extendOfIsCompl hMZ hZ hΨ` is nonpositive on the
+*entire* Cartan center {lean}`R.cartanCenter` (because the {lean}`M`-component of any central vector
+lies in the isotropic subspace {lean}`R.cartanCenter ⊓ R.corootSpan`). -/
 theorem extendOfIsCompl_form_self_nonpos_of_mem_cartanCenter
     {I K H : Type*} [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [AddCommGroup H] [Module K H] {A : SymmetrizableDatum I}
@@ -496,11 +528,12 @@ theorem extendOfIsCompl_form_self_nonpos_of_mem_cartanCenter
     BM.extendOfIsCompl_form_apply_mixed hMZ hZ hΨ, BM.extendOfIsCompl_form_apply_right hMZ hZ hΨ]
   linarith [hΨ_nonpos p.2]
 
-/-- **Non-uniqueness on non-minimal realizations**: over a strict ordered field (such as `ℚ` or
-`ℝ`), every non-minimal finite-dimensional realization of a finite symmetrizable datum admits two
-nondegenerate standard invariant forms that are **not** linked by any realization-preserving
-isometric equivalence. (Over an algebraically closed field such as `ℂ`, by contrast, all
-nondegenerate symmetric forms on the central complement `Z` are `GL(Z)`-equivalent.) -/
+/-- *Non-uniqueness on non-minimal realizations*: over a strict ordered field (such as $`\mathbb{Q}`
+or $`\mathbb{R}`), every non-minimal finite-dimensional realization of a finite symmetrizable datum
+admits two nondegenerate standard invariant forms that are *not* linked by any
+realization-preserving isometric equivalence. (Over an algebraically closed field such as
+$`\mathbb{C}`, by contrast, all nondegenerate symmetric forms on the central complement $`Z` are
+$`\operatorname{GL}(Z)`-equivalent.) -/
 theorem exists_nondegenerate_not_isometryEquiv_of_not_isMinimal
     {I K H : Type*} [Fintype I] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [AddCommGroup H] [Module K H] [FiniteDimensional K H]
@@ -568,8 +601,8 @@ private def affineA1Datum : SymmetrizableDatum (Fin 2) where
   symmetrizer_pos := by decide
   symmetrizes := by decide
 
-/-- Minimal realization of affine `A₁⁽¹⁾` on `ℚ³` with `h₀ = e₀`, `h₁ = e₁`, and scaling element
-`d = e₂` (`α₀(d) = 1`, `α₁(d) = 0`). -/
+/-- Minimal realization of affine $`A_1^{(1)}` on $`\mathbb{Q}^3` with $`h_0 = e_0`, $`h_1 = e_1`,
+and scaling element $`d = e_2` ($`\alpha_0(d) = 1`, $`\alpha_1(d) = 0`). -/
 private noncomputable def affineA1Realization :
     CartanRealization (affineA1Datum.cartan.map (Int.cast : ℤ → ℚ)) (Fin 3 → ℚ) where
   coroot := ![Pi.single 0 1, Pi.single 1 1]
@@ -704,7 +737,8 @@ private def a1Datum : SymmetrizableDatum (Fin 1) where
   symmetrizer_pos := by decide
   symmetrizes := by decide
 
-/-- Central enlargement of `A₁` inside `Fin (n + 1) → ℚ` with `h₀ = e₀` and `α₀ = 2 e₀*`. -/
+/-- Central enlargement of $`A_1` inside {lean}`Fin (n + 1) → ℚ` with $`h_0 = e_0` and
+$`\alpha_0 = 2 e_0^*`. -/
 private noncomputable def a1Enlarged (n : ℕ) :
     CartanRealization (a1Datum.cartan.map (Int.cast : ℤ → ℚ)) (Fin (n + 1) → ℚ) where
   coroot _ := Pi.single 0 1
@@ -719,7 +753,7 @@ private noncomputable def a1Enlarged (n : ℕ) :
 1. On `ℚ²`, `¬ (a1Enlarged 1).IsMinimal`, so
    `exists_nondegenerate_not_isometryEquiv_of_not_isMinimal` produces two nondegenerate standard
    invariant forms with no realization-preserving isometry;
-2. On `ℚ³`, **every** complement `W` to `(a1Enlarged 2).corootSpan` produces a degenerate
+2. On `ℚ³`, *every* complement `W` to `(a1Enlarged 2).corootSpan` produces a degenerate
    `ofCompl`. -/
 example :
     (∃ B₁ B₂ : InvariantForm a1Datum (a1Enlarged 1),

@@ -9,32 +9,43 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.LinearAlgebra.Matrix.Block
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Prod
 import TauCeti.LinearAlgebra.Pi.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block-diagonal embedding of a product of general linear groups
 
-A tuple `(gᵢ)` of invertible `n × n` matrices indexed by a finite type `ι` gives the invertible
-block-diagonal matrix `Matrix.blockDiagonal g` indexed by `n × ι`. This is a group homomorphism
-`(ι → GL n R) →* GL (n × ι) R`, whose image is the Levi subgroup `GL n R × ⋯ × GL n R` of the
-standard parabolic subgroups with equal blocks. Conjugating by it multiplies the block `X_(i,j)`
-of a matrix on the left by `gᵢ` and on the right by `gⱼ⁻¹`.
+A tuple $`(g_i)` of invertible $`n \times n` matrices indexed by a finite type $`\iota` gives the
+invertible block-diagonal matrix {name}`Matrix.blockDiagonal` of $`g` indexed by $`n \times \iota`.
+This is a group homomorphism from $`\iota \to \operatorname{GL}(n, R)` to
+$`\operatorname{GL}(n \times \iota, R)`, whose image is the Levi subgroup
+$`\operatorname{GL} n R \times \cdots \times \operatorname{GL} n R` of the standard parabolic
+subgroups with equal blocks. Conjugating by it multiplies the block $`X_{i,j}` of a matrix on the
+left by $`g_i` and on the right by $`g_j^{-1}`.
 
-The homomorphism `TauCeti.fromBlocksGL : GL m A × GL k A →* GL (m ⊕ k) A` combines two
-invertible matrices so they act independently on the two summands.
+The homomorphism {forward}`TauCeti.fromBlocksGL`, from
+$`\operatorname{GL}(m, A) \times \operatorname{GL}(k, A)` to $`\operatorname{GL}(m \oplus k, A)`,
+combines two invertible matrices so they act independently on the two summands.
 
 ## Main declarations
 
-* `TauCeti.blockDiagonalGL`: the block-diagonal embedding `(ι → GL n R) →* GL (n × ι) R`.
-* `TauCeti.submatrix_blockDiagonalGL_mul_mul_inv`: the blocks of a conjugate by a block-diagonal
-  element.
-* `TauCeti.blockDiagonal'GL`: the block-diagonal embedding `(∀ i, GL (m' i) R) →* GL (Σ i, m' i) R`
-  with blocks of varying sizes.
-* `TauCeti.coe_fromBlocksGL` describes the underlying matrix.
-* `TauCeti.fromBlocksGL_injective` and `TauCeti.mem_range_fromBlocksGL_iff` identify the product
-  with the block diagonal subgroup.
-* `TauCeti.det_fromBlocksGL` computes the determinant as the product of the block determinants.
-* `TauCeti.exists_fromBlocksGL_one_eq` recovers the second unit when the first block is one.
-* `Matrix.GeneralLinearGroup.toLin_fromBlocksGL` gives the induced action on pairs of vectors.
+* {forward}`TauCeti.blockDiagonalGL`: the block-diagonal embedding from
+  $`\iota \to \operatorname{GL}(n, R)` to $`\operatorname{GL}(n \times \iota, R)`.
+* {forward}`TauCeti.submatrix_blockDiagonalGL_mul_mul_inv`: the blocks of a conjugate by a
+  block-diagonal element.
+* {forward}`TauCeti.blockDiagonal'GL`: the block-diagonal embedding from
+  $`\prod_i \operatorname{GL}(m'(i), R)` to $`\operatorname{GL}(\Sigma_i\, m'(i), R)` with blocks of
+  varying sizes.
+* {forward}`TauCeti.coe_fromBlocksGL` describes the underlying matrix.
+* {forward}`TauCeti.fromBlocksGL_injective` and {forward}`TauCeti.mem_range_fromBlocksGL_iff`
+  identify the product with the block diagonal subgroup.
+* {forward}`TauCeti.det_fromBlocksGL` computes the determinant as the product of the block
+  determinants.
+* {forward}`TauCeti.exists_fromBlocksGL_one_eq` recovers the second unit when the first block is
+  one.
+* {forward}`Matrix.GeneralLinearGroup.toLin_fromBlocksGL` gives the induced action on pairs of
+  vectors.
 -/
 
 public section
@@ -45,7 +56,8 @@ namespace TauCeti
 
 variable (n ι R : Type*) [Fintype n] [DecidableEq n] [Fintype ι] [DecidableEq ι] [Semiring R]
 
-/-- The block-diagonal embedding `∏ᵢ GL n R → GL (n × ι) R` of the Levi subgroup. -/
+/-- The block-diagonal embedding
+$`\prod_i \operatorname{GL}(n, R) \to \operatorname{GL}(n \times \iota, R)` of the Levi subgroup. -/
 def blockDiagonalGL : (ι → GL n R) →* GL (n × ι) R :=
   (Units.map
       (blockDiagonalRingHom n ι R : (ι → Matrix n n R) →* Matrix (n × ι) (n × ι) R)).comp
@@ -59,9 +71,9 @@ theorem coe_blockDiagonalGL (g : ι → GL n R) :
       blockDiagonal fun i => (g i : Matrix n n R) :=
   (rfl)
 
-/-- The inverse of a Levi element is block diagonal with the inverse blocks. The high `simp`
-priority makes this fire before `Matrix.coe_units_inv` turns the left side into the inverse of a
-block-diagonal matrix. -/
+/-- The inverse of a Levi element is block diagonal with the inverse blocks. The high {tactic}`simp`
+priority makes this fire before {name}`Matrix.coe_units_inv` turns the left side into the inverse of
+a block-diagonal matrix. -/
 @[simp high]
 theorem coe_blockDiagonalGL_inv (g : ι → GL n R) :
     ((blockDiagonalGL n ι R g)⁻¹ : GL (n × ι) R) =
@@ -81,8 +93,9 @@ section Sigma
 variable (m' : ι → Type*) [∀ i, Fintype (m' i)] [∀ i, DecidableEq (m' i)]
 
 variable (R) in
-/-- The block-diagonal embedding `∏ᵢ GL (m' i) R → GL (Σ i, m' i) R`, with blocks of varying
-sizes: the direct sum of a finite family of invertible matrices. -/
+/-- The block-diagonal embedding
+$`\prod_i \operatorname{GL}(m'(i), R) \to \operatorname{GL}(\Sigma_i\, m'(i), R)`, with blocks of
+varying sizes: the direct sum of a finite family of invertible matrices. -/
 def blockDiagonal'GL : (∀ i, GL (m' i) R) →* GL (Σ i, m' i) R :=
   (Units.map (blockDiagonal'RingHom m' R :
       (∀ i, Matrix (m' i) (m' i) R) →* Matrix (Σ i, m' i) (Σ i, m' i) R)).comp
@@ -97,8 +110,8 @@ theorem coe_blockDiagonal'GL (g : ∀ i, GL (m' i) R) :
   (rfl)
 
 /-- The inverse of a block-diagonal element is block diagonal with the inverse blocks. The high
-`simp` priority makes this fire before `Matrix.coe_units_inv` turns the left side into the inverse
-of a block-diagonal matrix. -/
+{tactic}`simp` priority makes this fire before {name}`Matrix.coe_units_inv` turns the left side into
+the inverse of a block-diagonal matrix. -/
 @[simp high]
 theorem coe_blockDiagonal'GL_inv (g : ∀ i, GL (m' i) R) :
     ((blockDiagonal'GL R m' g)⁻¹ : GL (Σ i, m' i) R) =
@@ -114,8 +127,8 @@ namespace TauCeti
 variable {A : Type*} [Semiring A] {m k : Type*} [DecidableEq m] [Fintype m] [DecidableEq k]
   [Fintype k]
 
-/-- The **block diagonal homomorphism** `(u, v) ↦ u ⊕ v` from `GL m A × GL k A` to
-`GL (m ⊕ k) A`. -/
+/-- The *block diagonal homomorphism* $`(u, v) \mapsto u \oplus v` from {lean}`GL m A × GL k A` to
+{lean}`GL (m ⊕ k) A`. -/
 def fromBlocksGL : GL m A × GL k A →* GL (m ⊕ k) A where
   toFun u :=
     { val := fromBlocks u.1 0 0 u.2
@@ -140,7 +153,7 @@ theorem fromBlocksGL_injective :
   obtain ⟨h₁, -, -, h₂⟩ := fromBlocks_inj.1 h
   exact Prod.ext (Units.ext h₁) (Units.ext h₂)
 
-/-- An invertible matrix lies in the range of `fromBlocksGL` if and only if both of its
+/-- An invertible matrix lies in the range of {name}`fromBlocksGL` if and only if both of its
 off-diagonal blocks vanish. -/
 theorem mem_range_fromBlocksGL_iff {g : GL (m ⊕ k) A} :
     g ∈ (fromBlocksGL : GL m A × GL k A →* GL (m ⊕ k) A).range ↔
@@ -168,8 +181,8 @@ theorem det_fromBlocksGL {R a b : Type*} [CommRing R]
   rw [coe_fromBlocksGL, det_fromBlocks_zero₂₁]
 
 
-/-- An invertible matrix of the block form `fromBlocks 1 0 0 D` is the block diagonal matrix of
-the identity and an invertible matrix with underlying matrix `D`. -/
+/-- An invertible matrix of the block form $`\operatorname{fromBlocks}(1, 0, 0, D)` is the block
+diagonal matrix of the identity and an invertible matrix with underlying matrix {lean}`D`. -/
 theorem exists_fromBlocksGL_one_eq {g : GL (m ⊕ k) A} {D : Matrix k k A}
     (hg : (g : Matrix (m ⊕ k) (m ⊕ k) A) = fromBlocks 1 0 0 D) :
     ∃ u : GL k A, (u : Matrix k k A) = D ∧ fromBlocksGL (1, u) = g := by
@@ -187,8 +200,9 @@ namespace Matrix.GeneralLinearGroup
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- Under `Matrix.GeneralLinearGroup.toLin`, a block-diagonal invertible matrix is the product
-automorphism of the blocks, transported along `(n → R) × (m → R) ≃ (n ⊕ m → R)`. -/
+/-- Under {name}`Matrix.GeneralLinearGroup.toLin`, a block-diagonal invertible matrix is the product
+automorphism of the blocks, transported along
+$`(n \to R) \times (m \to R) \simeq (n \oplus m \to R)`. -/
 theorem toLin_fromBlocksGL (g : GL n R) (h : GL m R) :
     toLin (TauCeti.fromBlocksGL (g, h)) =
       LinearMap.GeneralLinearGroup.congrLinearEquiv

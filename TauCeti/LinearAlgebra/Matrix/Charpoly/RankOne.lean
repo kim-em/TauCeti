@@ -9,11 +9,13 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Characteristic polynomials after a rank-one perturbation
 
-If `A u = c u`, adding `u vᵀ` replaces one factor `X - c` of the characteristic
-polynomial by `X - (c + vᵀu)`. The cross-multiplied identity holds over every commutative
+If $`A u = c u`, adding $`u v^T` replaces one factor $`X - c` of the characteristic
+polynomial by $`X - (c + v^Tu)`. The cross-multiplied identity holds over every commutative
 ring, even for a zero vector or an empty matrix. It supports spectral comparisons without
 the characteristic-zero assumption needed to recover characteristic polynomials from traces.
 -/
@@ -27,7 +29,7 @@ open Polynomial
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
 /-- A rank-one perturbation along an eigenvector replaces the characteristic-polynomial
-factor `X - C c` by `X - C (c + v ⬝ᵥ u)`, in cross-multiplied form. -/
+factor {lean}`X - C c` by {lean}`X - C (c + v ⬝ᵥ u)`, in cross-multiplied form. -/
 theorem charpoly_add_vecMulVec_of_mulVec_eq_smul {A : Matrix ι ι R} {u : ι → R} {c : R}
     (hu : A *ᵥ u = c • u) (v : ι → R) :
     (X - C c) * (A + vecMulVec u v).charpoly =

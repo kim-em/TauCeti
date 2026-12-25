@@ -7,18 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.GroupTheory.Perm.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an antitriangular matrix
 
-A square matrix `M` indexed by `Fin n` is *antitriangular* when its entries strictly below the
-antidiagonal vanish: `M i j = 0` whenever `n ≤ i + j`. Reversing the order of its columns makes
-it upper triangular, so its determinant is `(-1) ^ (n choose 2)` times the product of its
-antidiagonal entries `M i (n - 1 - i)`.
+A square matrix $`M` indexed by {forward_lean}`Fin n` is _antitriangular_ when its entries strictly
+below the antidiagonal vanish: $`M(i, j) = 0` whenever $`n \le i + j`. Reversing the order of its
+columns makes it upper triangular, so its determinant is $`(-1)^{\binom{n}{2}}` times the product of
+its antidiagonal entries $`M(i, n - 1 - i)`.
 
 ## Main results
 
-* `Matrix.det_of_antitriangular`: the determinant of an antitriangular matrix.
+* {forward}`Matrix.det_of_antitriangular`: the determinant of an antitriangular matrix.
 -/
 
 public section
@@ -27,9 +30,9 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **The determinant of an antitriangular matrix.** If the entries of `M` strictly below the
-antidiagonal vanish, then `det M` is `(-1) ^ (n choose 2)` times the product of the antidiagonal
-entries `M i (n - 1 - i)`. -/
+/-- *The determinant of an antitriangular matrix.* If the entries of {lean}`M` strictly below the
+antidiagonal vanish, then {lean}`det M` is $`(-1)^{\binom{n}{2}}` times the product of the
+antidiagonal entries $`M(i, n - 1 - i)`. -/
 theorem det_of_antitriangular {M : Matrix (Fin n) (Fin n) R}
     (hM : ∀ i j : Fin n, n ≤ (i : ℕ) + j → M i j = 0) :
     M.det = (-1) ^ n.choose 2 * ∏ i, M i i.rev := by

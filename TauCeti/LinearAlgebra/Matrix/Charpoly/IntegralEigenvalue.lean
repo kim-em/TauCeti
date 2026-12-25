@@ -13,36 +13,39 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of matrices over a subring
 
-Let `M` be a square matrix with entries in a commutative ring `A`, and let `μ` be an eigenvalue
-of `M` acting on `K^n` for an `A`-algebra `K`. The characteristic polynomial of `M` is a monic
-polynomial over `A` of degree `n`, and this file records two arithmetic constraints it puts on
-`μ`.
+Let $`M` be a square matrix with entries in a commutative ring $`A`, and let $`\mu` be an eigenvalue
+of $`M` acting on $`K^n` for an $`A`-algebra $`K`. The characteristic polynomial of $`M` is a monic
+polynomial over $`A` of degree $`n`, and this file records two arithmetic constraints it puts on
+$`\mu`.
 
-* `μ` is a root of the characteristic polynomial, hence integral over `A`
-  (`Matrix.isIntegral_of_hasEigenvalue_map`). So when `A` is integrally closed with fraction field
-  `F`, an eigenvalue lying in `F` lies in `A`: a rational eigenvalue of an integer matrix is an
-  integer.
-* The dimension of the eigenspace of `μ` is at most the multiplicity of `μ` as a root of the
-  characteristic polynomial. So for `M` over a perfect field `F`, an eigenvalue whose eigenspace
-  has dimension more than `n / 2` lies in `F`
-  (`Matrix.mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace`, which applies the
+* $`\mu` is a root of the characteristic polynomial, hence integral over $`A`
+  ({name}`Matrix.isIntegral_of_hasEigenvalue_map`). So when $`A` is integrally closed with fraction
+  field $`F`, an eigenvalue lying in $`F` lies in $`A`: a rational eigenvalue of an integer matrix
+  is an integer.
+* The dimension of the eigenspace of $`\mu` is at most the multiplicity of $`\mu` as a root of the
+  characteristic polynomial. So for $`M` over a perfect field $`F`, an eigenvalue whose eigenspace
+  has dimension more than $`n / 2` lies in $`F`
+  ({forward}`Matrix.mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace`, which applies the
   polynomial root-multiplicity bound
-  `TauCeti.mem_range_algebraMap_of_natDegree_lt_two_mul_rootMultiplicity`).
+  {name}`TauCeti.mem_range_algebraMap_of_natDegree_lt_two_mul_rootMultiplicity`).
 
 Together they are the arithmetic input of integrality theorems for graph spectra, such as
 Neumann's theorem on equiangular lines.
 
 ## Main results
 
-* `Matrix.mem_range_algebraMap_of_hasEigenvalue_map`: over an integrally closed domain `A` with
-  fraction field `F`, an eigenvalue of a matrix over `A` that lies in `F` lies in `A`.
-* `Matrix.mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace`: an eigenvalue of a matrix
-  over a perfect field `F` whose eigenspace has dimension more than half the size of the matrix
-  lies in `F`.
+* {forward}`Matrix.mem_range_algebraMap_of_hasEigenvalue_map`: over an integrally closed domain $`A`
+  with fraction field $`F`, an eigenvalue of a matrix over $`A` that lies in $`F` lies in $`A`.
+* {forward}`Matrix.mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace`: an eigenvalue of a
+  matrix over a perfect field $`F` whose eigenspace has dimension more than half the size of the
+  matrix lies in $`F`.
 -/
 
 public section
@@ -53,9 +56,10 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n]
 
-/-- Let `A` be an integrally closed domain with fraction field `F`, and `K` a domain that is an
-`F`-algebra. An eigenvalue in `K` of the image of a square matrix over `A` that lies in `F` lies in
-`A`. For instance a rational eigenvalue of an integer matrix is an integer. -/
+/-- Let {lean}`A` be an integrally closed domain with fraction field {lean}`F`, and {lean}`K` a
+domain that is an {lean}`F`-algebra. An eigenvalue in {lean}`K` of the image of a square matrix over
+{lean}`A` that lies in {lean}`F` lies in {lean}`A`. For instance a rational eigenvalue of an integer
+matrix is an integer. -/
 theorem mem_range_algebraMap_of_hasEigenvalue_map {A F K : Type*} [CommRing A]
     [IsIntegrallyClosed A] [Field F] [Algebra A F] [IsFractionRing A F] [CommRing K] [IsDomain K]
     [Algebra A K] [Algebra F K] [IsScalarTower A F K] {M : Matrix n n A} {μ : K}
@@ -68,9 +72,9 @@ theorem mem_range_algebraMap_of_hasEigenvalue_map {A F K : Type*} [CommRing A]
   obtain ⟨r, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hq
   exact ⟨r, IsScalarTower.algebraMap_apply A F K r⟩
 
-/-- An eigenvalue `μ` of a square matrix `M` over a perfect field `F`, acting on `L^n` for a field
-`L` extending `F`, lies in `F` as soon as its eigenspace has dimension more than half the size of
-`M`. -/
+/-- An eigenvalue {lean}`μ` of a square matrix {lean}`M` over a perfect field {lean}`F`, acting on
+$`L^n` for a field {lean}`L` extending {lean}`F`, lies in {lean}`F` as soon as its eigenspace has
+dimension more than half the size of {lean}`M`. -/
 theorem mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace {F L : Type*} [Field F]
     [PerfectField F] [Field L] [Algebra F L] (M : Matrix n n F) {μ : L}
     (h : Fintype.card n < 2 * finrank L (End.eigenspace (M.map (algebraMap F L)).mulVecLin μ)) :

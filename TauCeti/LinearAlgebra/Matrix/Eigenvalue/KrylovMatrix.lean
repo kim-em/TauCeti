@@ -9,32 +9,36 @@ public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import TauCeti.LinearAlgebra.Matrix.Hessenberg.Basic
 public import TauCeti.LinearAlgebra.Matrix.Krylov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krylov matrices of a Hessenberg reduction
 
-The Krylov matrix `Matrix.krylovMatrix A x` of a square matrix `A` of order `n` and a vector `x`
-has the columns `x, A x, …, A ^ (n - 1) x`. Its columns span the Krylov space
-`Matrix.krylov A x n`.
+The Krylov matrix {forward}`Matrix.krylovMatrix` $`A` $`x` of a square matrix $`A` of order $`n` and
+a vector $`x` has the columns $`x, A x, \ldots, A^{n - 1} x`. Its columns span the Krylov space
+{forward}`Matrix.krylov` $`A` $`x` $`n`.
 
-If `H` is upper Hessenberg, the Krylov matrix of `H` at the first standard basis vector `e₀` is
-upper triangular, and its `j`-th diagonal entry is the product `h₁₀ h₂₁ ⋯ h_(j, j-1)` of the
-first `j` subdiagonal entries of `H`. Hence a reduction `H = Qᴴ A Q` of `A` to upper Hessenberg
-form, with `Q` unitary with first column `q₀`, gives the factorization
-`K(A, q₀) = Q K(H, e₀)` of the Krylov matrix of `A` at `q₀` into a unitary and an upper triangular
-factor. Nothing is claimed about the signs or the vanishing of the diagonal entries.
+If $`H` is upper Hessenberg, the Krylov matrix of $`H` at the first standard basis vector $`e_0` is
+upper triangular, and its $`j`-th diagonal entry is the product $`h_{10} h_{21} \cdots h_{j, j-1}`
+of the first $`j` subdiagonal entries of $`H`. Hence a reduction $`H = Q^H A Q` of $`A` to upper
+Hessenberg form, with $`Q` unitary with first column $`q_0`, gives the factorization
+$`K(A, q_0) = Q K(H, e_0)` of the Krylov matrix of $`A` at $`q_0` into a unitary and an upper
+triangular factor. Nothing is claimed about the signs or the vanishing of the diagonal entries.
 
 ## Main results
 
-* `Matrix.IsUpperHessenberg.isUpperTriangular_krylovMatrix`,
-  `Matrix.IsUpperHessenberg.krylovMatrix_apply_self`: `K(H, e₀)` is upper triangular, with the
-  diagonal described above.
-* `Matrix.conjTranspose_mul_krylovMatrix`, `Matrix.krylovMatrix_eq_mul_krylovMatrix`: the Krylov
-  form `Qᴴ K(A, q₀) = K(Qᴴ A Q, e₀)` of a unitary reduction to Hessenberg form.
+* {forward}`Matrix.IsUpperHessenberg.isUpperTriangular_krylovMatrix`,
+  {forward}`Matrix.IsUpperHessenberg.krylovMatrix_apply_self`: $`K(H, e_0)` is upper triangular,
+  with the diagonal described above.
+* {forward}`Matrix.conjTranspose_mul_krylovMatrix`,
+  {forward}`Matrix.krylovMatrix_eq_mul_krylovMatrix`: the Krylov form
+  $`Q^H K(A, q_0) = K(Q^H A Q, e_0)` of a unitary reduction to Hessenberg form.
 
 ## References
 
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, (33.6)–(33.7), p. 253.
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, (33.6)–(33.7), p. 253.
 -/
 
 public section
@@ -53,9 +57,9 @@ theorem IsUpperHessenberg.isUpperTriangular_krylovMatrix [Semiring R]
   rw [krylovMatrix_apply, mulVec_single_one, col_apply,
     hH.pow_apply_eq_zero (by simpa using hij)]
 
-/-- The `j`-th diagonal entry of the Krylov matrix of an upper Hessenberg matrix at the first
-standard basis vector is the product `h₁₀ h₂₁ ⋯ h_(j, j-1)` of the first `j` subdiagonal
-entries. -/
+/-- The {lean}`j`-th diagonal entry of the Krylov matrix of an upper Hessenberg matrix at the first
+standard basis vector is the product $`h_{10} h_{21} \cdots h_{j, j-1}` of the first {lean}`j`
+subdiagonal entries. -/
 theorem IsUpperHessenberg.krylovMatrix_apply_self [CommSemiring R]
     {H : Matrix (Fin (n + 1)) (Fin (n + 1)) R} (hH : H.IsUpperHessenberg) (j : Fin (n + 1)) :
     krylovMatrix H (Pi.single 0 1) j j =
@@ -68,8 +72,10 @@ section Unitary
 
 variable {A Q : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
 
-/-- A unitary similarity with matrix `Q` transforms the Krylov matrix at the first column `q₀` of
-`Q` into the one at the first standard basis vector: `K(A, q₀) = Q K(Qᴴ A Q, e₀)`. -/
+/-- A unitary similarity with matrix {lean}`Q` transforms the Krylov matrix at the first column
+$`q_0` of {lean}`Q` into the one at the first standard basis vector:
+$`K(A, q_0) = Q K(Q^H A Q, e_0)`.
+-/
 theorem krylovMatrix_eq_mul_krylovMatrix [Semiring R] [StarRing R]
     (hQ : Q ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) R)) :
     krylovMatrix A (fun i ↦ Q i 0) = Q * krylovMatrix (Qᴴ * A * Q) (Pi.single 0 1) := by
@@ -79,9 +85,9 @@ theorem krylovMatrix_eq_mul_krylovMatrix [Semiring R] [StarRing R]
   rw [mul_krylovMatrix h, mulVec_single_one]
   exact congrArg (krylovMatrix A) (funext fun i ↦ (col_apply Q 0 i).symm)
 
-/-- **Krylov form of a reduction to Hessenberg form.** If `H = Qᴴ A Q` is upper Hessenberg for a
-unitary `Q` with first column `q₀`, then `Qᴴ K(A, q₀) = K(H, e₀)`, which is upper triangular with
-`j`-th diagonal entry `h₁₀ h₂₁ ⋯ h_(j, j-1)`. -/
+/-- *Krylov form of a reduction to Hessenberg form.* If $`H = Q^H A Q` is upper Hessenberg for a
+unitary {lean}`Q` with first column $`q_0`, then $`Q^H K(A, q_0) = K(H, e_0)`, which is upper
+triangular with $`j`-th diagonal entry $`h_{10} h_{21} \cdots h_{j, j-1}`. -/
 theorem conjTranspose_mul_krylovMatrix [CommSemiring R] [StarRing R]
     (hQ : Q ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) R))
     (hH : (Qᴴ * A * Q).IsUpperHessenberg) :

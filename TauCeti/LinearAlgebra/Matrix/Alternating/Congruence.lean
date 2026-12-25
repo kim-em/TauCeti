@@ -20,10 +20,10 @@ set_option doc.verso true
 # Two-forms under a linear change of generators
 
 Let $`\nu` be anticommuting elements of square zero in an algebra, such as the generators of an
-exterior algebra, and let $`\mu_k = \sum_i B_{ik} \nu_i` for a matrix $`B`, square or not. The two-form with
-alternating coefficient matrix $`M` in the $`\mu_k` is the two-form with coefficient matrix
-$`B M B^T` in the $`\nu_i`: a linear change of generators acts on coefficient matrices of two-forms
-by congruence. This is how the Pfaffian transforms under congruence, in
+exterior algebra, and let $`\mu_k = \sum_i B_{ik} \nu_i` for a matrix $`B`, square or not. The
+two-form with alternating coefficient matrix $`M` in the $`\mu_k` is the two-form with coefficient
+matrix $`B M B^T` in the $`\nu_i`: a linear change of generators acts on coefficient matrices of
+two-forms by congruence. This is how the Pfaffian transforms under congruence, in
 {module -checked}`TauCeti.LinearAlgebra.Matrix.Pfaffian.Congruence`.
 
 ## Main results
@@ -45,8 +45,9 @@ namespace Matrix
 variable {α β R : Type*} [CommRing R]
 
 /-- Let {lean}`ν` be anticommuting elements of square zero in an {lean}`R`-algebra. The two-form
-{lean}`∑ i, ∑ j, C i j • (ν i * ν j)` over all pairs of indices, for an arbitrary square matrix {lean}`C`, is
-the two-form over the pairs $`i < j` with the antisymmetrized coefficients $`C - C^T`. -/
+{lean}`∑ i, ∑ j, C i j • (ν i * ν j)` over all pairs of indices, for an arbitrary square matrix
+{lean}`C`, is the two-form over the pairs $`i < j` with the antisymmetrized coefficients $`C - C^T`.
+-/
 theorem sum_apply_smul_mul_eq_sum_lt_sub_transpose [Fintype β] [LinearOrder β] {A : Type*} [Ring A]
     [Algebra R A] (C : Matrix β β R) {ν : β → A} (hν : ∀ i j, ν i * ν j + ν j * ν i = 0)
     (hν₀ : ∀ i, ν i * ν i = 0) :
@@ -73,9 +74,9 @@ theorem sum_sub_transpose_apply_smul_mul [Fintype β] {A : Type*} [Ring A] [Alge
 
 /-- *Two-forms under a linear change of generators.* Let {lean}`ν` be anticommuting elements of
 square zero in an {lean}`R`-algebra, such as the generators of an exterior algebra. The two-form
-with alternating coefficient matrix {lean}`M` in the combinations $`\mu_k = \sum_i B_{ik} \nu_i` is the two-form
-with coefficient matrix $`B \cdot M \cdot B^T` in the $`\nu_i`. The matrix {lean}`B` need not be
-square. -/
+with alternating coefficient matrix {lean}`M` in the combinations $`\mu_k = \sum_i B_{ik} \nu_i` is
+the two-form with coefficient matrix $`B \cdot M \cdot B^T` in the $`\nu_i`. The matrix {lean}`B`
+need not be square. -/
 theorem sum_lt_mul_mul_transpose_apply_smul_mul [Fintype α] [LinearOrder α] [Fintype β]
     [LinearOrder β] {A : Type*} [Ring A] [Algebra R A] (B : Matrix β α R) (M : Matrix α α R)
     (hM : Mᵀ = -M) (hM₀ : ∀ i, M i i = 0) {ν : β → A}

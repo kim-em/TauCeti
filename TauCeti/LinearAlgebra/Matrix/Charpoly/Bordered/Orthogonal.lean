@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.Charpoly.Bordered.Basic
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.SkewSymmetric
 import TauCeti.Data.Matrix.Block
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common eigenvalues of a skew-symmetric bordered matrix and its leading block
@@ -28,7 +31,7 @@ polynomial, which over an algebraically closed field means that the kernel conta
 isotropic vector
 (`Matrix.isRoot_ggpSpectralPolynomial_zero_iff_exists_mulVec_eq_zero_and_dotProduct_self_eq_zero`).
 
-The main result is the orthogonal case of [NV21, Lemma 14.4]: `c` lies in `ev(x) ∩ ev(x_H)` if and
+The main result is the orthogonal case of \[NV21, Lemma 14.4\]: `c` lies in `ev(x) ∩ ev(x_H)` if and
 only if `x` has an isotropic eigenvector in `V_H` with eigenvalue `c` or `-c`
 (`Matrix.isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks₁₁_iff`). For
 `c ≠ 0` this follows from the unitary case
@@ -40,7 +43,7 @@ with `a` shows that the multiple vanishes. Over an algebraically closed field th
 polynomials of `x` and `x_H` are therefore coprime exactly when `x` has no isotropic eigenvector
 in `V_H` (`Matrix.isCoprime_ggpSpectralPolynomial_toBlocks₁₁_iff`). Nelson and Venkatesh show that
 this condition characterizes the elements `x` whose `SO(k^ι)`-orbit is closed with finite
-stabilizer [NV21, Theorem 14.2]; that equivalence is not proved here.
+stabilizer \[NV21, Theorem 14.2\]; that equivalence is not proved here.
 
 ## Main definitions
 
@@ -67,8 +70,8 @@ stabilizer [NV21, Theorem 14.2]; that equivalence is not proved here.
 
 ## References
 
-* P. D. Nelson, A. Venkatesh, *The orbit method and analysis of automorphic forms*, Acta Math.
-  **226** (2021), 1–209: §13.4.1 and §14, Lemma 14.4.
+* P. D. Nelson, A. Venkatesh, _The orbit method and analysis of automorphic forms_, Acta Math.
+  *226* (2021), 1–209: §13.4.1 and §14, Lemma 14.4.
 -/
 
 public section
@@ -83,11 +86,11 @@ section CommRing
 
 variable [CommRing R] {x : Matrix n n R}
 
-/-- The spectral polynomial of a square matrix of size `m`, whose roots are the eigenvalue multiset
-`ev(x)` of Nelson–Venkatesh for an element `x` of an orthogonal Lie algebra: the characteristic
-polynomial when `m` is even, and the characteristic polynomial divided by `X` when `m` is odd,
-removing the eigenvalue `0` that every skew-symmetric matrix of odd size has over a domain in which
-`2 ≠ 0` (`Matrix.X_mul_ggpSpectralPolynomial`). -/
+/-- The spectral polynomial of a square matrix of size $`m`, whose roots are the eigenvalue multiset
+$`\operatorname{ev}(x)` of Nelson–Venkatesh for an element {lean}`x` of an orthogonal Lie algebra:
+the characteristic polynomial when $`m` is even, and the characteristic polynomial divided by
+{name}`X` when $`m` is odd, removing the eigenvalue $`0` that every skew-symmetric matrix of odd
+size has over a domain in which $`2 \ne 0` ({forward}`Matrix.X_mul_ggpSpectralPolynomial`). -/
 noncomputable def ggpSpectralPolynomial (x : Matrix n n R) : R[X] :=
   if Even (Fintype.card n) then x.charpoly else x.charpoly /ₘ X
 
@@ -97,7 +100,7 @@ theorem ggpSpectralPolynomial_of_even (h : Even (Fintype.card n)) :
     x.ggpSpectralPolynomial = x.charpoly := by
   simp [ggpSpectralPolynomial, h]
 
-/-- In odd size the spectral polynomial is the characteristic polynomial divided by `X`. -/
+/-- In odd size the spectral polynomial is the characteristic polynomial divided by {name}`X`. -/
 @[simp]
 theorem ggpSpectralPolynomial_of_odd (h : Odd (Fintype.card n)) :
     x.ggpSpectralPolynomial = x.charpoly /ₘ X := by
@@ -114,7 +117,7 @@ theorem ggpSpectralPolynomial_monic (x : Matrix n n R) : x.ggpSpectralPolynomial
     rw [degree_X, charpoly_degree_eq_dim]
     exact_mod_cast h.pos
 
-/-- The spectral polynomial of a square matrix of size `m` has degree `2⌊m/2⌋`. -/
+/-- The spectral polynomial of a square matrix of size $`m` has degree $`2\lfloor m/2\rfloor`. -/
 @[simp]
 theorem natDegree_ggpSpectralPolynomial [Nontrivial R] (x : Matrix n n R) :
     x.ggpSpectralPolynomial.natDegree = 2 * (Fintype.card n / 2) := by
@@ -134,8 +137,8 @@ theorem ggpSpectralPolynomial_units_conj (M : (Matrix n n R)ˣ) (x : Matrix n n 
 
 variable [IsDomain R] [NeZero (2 : R)]
 
-/-- Over a domain in which `2 ≠ 0`, a skew-symmetric matrix of odd size has characteristic
-polynomial `X` times its spectral polynomial. -/
+/-- Over a domain in which $`2 \ne 0`, a skew-symmetric matrix of odd size has characteristic
+polynomial {name}`X` times its spectral polynomial. -/
 theorem X_mul_ggpSpectralPolynomial (hx : xᵀ = -x) (h : Odd (Fintype.card n)) :
     X * x.ggpSpectralPolynomial = x.charpoly := by
   have hk := (even_rootMultiplicity_zero_charpoly_iff_of_transpose_eq_neg hx).not.2
@@ -147,7 +150,7 @@ theorem X_mul_ggpSpectralPolynomial (hx : xᵀ = -x) (h : Odd (Fintype.card n)) 
     mul_divByMonic_eq_iff_isRoot, ← rootMultiplicity_pos (charpoly_monic x).ne_zero]
   exact hk.pos
 
-/-- Away from `0`, the spectral polynomial of a skew-symmetric matrix has the same roots as the
+/-- Away from $`0`, the spectral polynomial of a skew-symmetric matrix has the same roots as the
 characteristic polynomial. -/
 theorem isRoot_ggpSpectralPolynomial_iff_of_ne_zero (hx : xᵀ = -x) {c : R} (hc : c ≠ 0) :
     x.ggpSpectralPolynomial.IsRoot c ↔ x.charpoly.IsRoot c := by
@@ -156,7 +159,7 @@ theorem isRoot_ggpSpectralPolynomial_iff_of_ne_zero (hx : xᵀ = -x) {c : R} (hc
   · conv_rhs => rw [← X_mul_ggpSpectralPolynomial hx h]
     simp [hc]
 
-/-- `0` is a root of the spectral polynomial of a skew-symmetric matrix exactly when it is at least
+/-- $`0` is a root of the spectral polynomial of a skew-symmetric matrix exactly when it is at least
 a double root of the characteristic polynomial. -/
 theorem isRoot_ggpSpectralPolynomial_zero_iff_X_sq_dvd_charpoly (hx : xᵀ = -x) :
     x.ggpSpectralPolynomial.IsRoot 0 ↔ X ^ 2 ∣ x.charpoly := by
@@ -178,8 +181,9 @@ section Field
 
 variable [Field K] [NeZero (2 : K)]
 
-/-- Over an algebraically closed field, `0` is a root of the spectral polynomial of a skew-symmetric
-matrix exactly when its kernel contains a nonzero vector isotropic for the dot product. -/
+/-- Over an algebraically closed field, $`0` is a root of the spectral polynomial of a
+skew-symmetric matrix exactly when its kernel contains a nonzero vector isotropic for the dot
+product. -/
 theorem isRoot_ggpSpectralPolynomial_zero_iff_exists_mulVec_eq_zero_and_dotProduct_self_eq_zero
     [IsAlgClosed K] {x : Matrix n n K} (hx : xᵀ = -x) :
     x.ggpSpectralPolynomial.IsRoot 0 ↔ ∃ v, v ≠ 0 ∧ x *ᵥ v = 0 ∧ v ⬝ᵥ v = 0 := by
@@ -197,9 +201,9 @@ section CommRing
 variable [CommRing R] [IsDomain R] [NeZero (2 : R)] {x : Matrix (ι ⊕ Unit) (ι ⊕ Unit) R}
 
 /-- Nelson–Venkatesh, Lemma 14.4, orthogonal case, for a nonzero eigenvalue: over any domain in
-which `2 ≠ 0`, a nonzero `c` is a root of the spectral polynomials of both a skew-symmetric `x` and
-its leading block if and only if `x` has an eigenvector with eigenvalue `c` or `-c` that vanishes
-on the last coordinate and is isotropic for the dot product. -/
+which $`2 \ne 0`, a nonzero {lean}`c` is a root of the spectral polynomials of both a skew-symmetric
+{lean}`x` and its leading block if and only if {lean}`x` has an eigenvector with eigenvalue
+{lean}`c` or $`-c` that vanishes on the last coordinate and is isotropic for the dot product. -/
 theorem isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks₁₁_iff_of_ne_zero
     (hx : xᵀ = -x) {c : R} (hc : c ≠ 0) :
     x.ggpSpectralPolynomial.IsRoot c ∧ x.toBlocks₁₁.ggpSpectralPolynomial.IsRoot c ↔
@@ -227,10 +231,10 @@ section Field
 
 variable [Field K] [NeZero (2 : K)] {x : Matrix (ι ⊕ Unit) (ι ⊕ Unit) K}
 
-/-- Nelson–Venkatesh, Lemma 14.4, orthogonal case, for the eigenvalue `0`: over an algebraically
-closed field in which `2 ≠ 0`, `0` is a root of the spectral polynomials of both a skew-symmetric
-`x` and its leading block if and only if the kernel of `x` contains a nonzero vector that vanishes
-on the last coordinate and is isotropic for the dot product. -/
+/-- Nelson–Venkatesh, Lemma 14.4, orthogonal case, for the eigenvalue $`0`: over an algebraically
+closed field in which $`2 \ne 0`, $`0` is a root of the spectral polynomials of both a
+skew-symmetric {lean}`x` and its leading block if and only if the kernel of {lean}`x` contains a
+nonzero vector that vanishes on the last coordinate and is isotropic for the dot product. -/
 theorem isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks₁₁_zero_iff
     [IsAlgClosed K] (hx : xᵀ = -x) :
     x.ggpSpectralPolynomial.IsRoot 0 ∧ x.toBlocks₁₁.ggpSpectralPolynomial.IsRoot 0 ↔
@@ -273,11 +277,12 @@ theorem isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks�
     · rw [toBlocks₁₁_mulVec_comp_inl x hvH, hv, Pi.zero_comp]
     · rw [dotProduct_comp_inl_self hve, hvv]
 
-/-- **Common eigenvalues for orthogonal Gan–Gross–Prasad pairs** (Nelson–Venkatesh, Lemma 14.4,
-orthogonal case). Let `x` be skew-symmetric of size `ι ⊕ Unit` over an algebraically closed field
-in which `2 ≠ 0`. Then `c` is a root of the spectral polynomials of both `x` and its leading block
-`x.toBlocks₁₁` if and only if `x` has an eigenvector with eigenvalue `c` or `-c` that vanishes on
-the last coordinate and is isotropic for the dot product. -/
+/-- *Common eigenvalues for orthogonal Gan–Gross–Prasad pairs* (Nelson–Venkatesh, Lemma 14.4,
+orthogonal case). Let {lean}`x` be skew-symmetric of size {lean}`ι ⊕ Unit` over an algebraically
+closed field in which $`2 \ne 0`. Then {lean}`c` is a root of the spectral polynomials of both
+{lean}`x` and its leading block {lean}`x.toBlocks₁₁` if and only if {lean}`x` has an eigenvector
+with eigenvalue {lean}`c` or $`-c` that vanishes on the last coordinate and is isotropic for the dot
+product. -/
 theorem isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks₁₁_iff
     [IsAlgClosed K] (hx : xᵀ = -x) (c : K) :
     x.ggpSpectralPolynomial.IsRoot c ∧ x.toBlocks₁₁.ggpSpectralPolynomial.IsRoot c ↔
@@ -287,10 +292,10 @@ theorem isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks�
   · exact isRoot_ggpSpectralPolynomial_and_isRoot_ggpSpectralPolynomial_toBlocks₁₁_iff_of_ne_zero
       hx hc
 
-/-- **Disjoint spectra for orthogonal Gan–Gross–Prasad pairs.** Over an algebraically closed field
-in which `2 ≠ 0`, the spectral polynomials of a skew-symmetric `x` of size `ι ⊕ Unit` and of its
-leading block `x.toBlocks₁₁` are coprime if and only if `x` has no eigenvector that vanishes on the
-last coordinate and is isotropic for the dot product. -/
+/-- *Disjoint spectra for orthogonal Gan–Gross–Prasad pairs.* Over an algebraically closed field in
+which $`2 \ne 0`, the spectral polynomials of a skew-symmetric {lean}`x` of size {lean}`ι ⊕ Unit`
+and of its leading block {lean}`x.toBlocks₁₁` are coprime if and only if {lean}`x` has no
+eigenvector that vanishes on the last coordinate and is isotropic for the dot product. -/
 theorem isCoprime_ggpSpectralPolynomial_toBlocks₁₁_iff [IsAlgClosed K] (hx : xᵀ = -x) :
     IsCoprime x.ggpSpectralPolynomial x.toBlocks₁₁.ggpSpectralPolynomial ↔
       ∀ (c : K) (v : ι ⊕ Unit → K), x *ᵥ v = c • v → v (Sum.inr ()) = 0 → v ⬝ᵥ v = 0 →

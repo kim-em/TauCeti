@@ -11,56 +11,64 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrizable generalized Cartan matrices
 
-A *generalized Cartan matrix* on an index type `I` is an integral matrix `A = (a i j)` with
-`a i i = 2`, `a i j ≤ 0` for `i ≠ j`, and `a i j = 0 ↔ a j i = 0`. We use the row convention
-`a i j = α_j(h_i)`: rows are indexed by simple coroots and columns by simple roots. A
-*symmetrizer* is a family of positive integers `d i` with `d i * a i j = d j * a j i`, so that
-the *symmetrized matrix* `B = (d i * a i j)` is symmetric and `A = D⁻¹ B` for `D = diag(d i)`.
-A symmetrizable generalized Cartan matrix together with a chosen symmetrizer is the input datum
-of a symmetrizable Kac–Moody algebra and of its Drinfeld–Jimbo quantization, where the
-symmetrizer fixes the parameters `q_i = q ^ d i`.
+A _generalized Cartan matrix_ on an index type $`I` is an integral matrix $`A = (a(i, j))` with
+$`a(i, i) = 2`, $`a i j \le 0` for $`i \ne j`, and $`a i j = 0 \leftrightarrow a j i = 0`. We use
+the row convention $`a i j = \alpha_j(h_i)`: rows are indexed by simple coroots and columns by
+simple roots. A _symmetrizer_ is a family of positive integers $`d(i)` with
+$`d(i) \cdot a(i, j) = d(j) \cdot a(j, i)`, so that the _symmetrized matrix_
+$`B = (d(i) \cdot a(i, j))` is symmetric and $`A = D^{-1} B` for $`D = \operatorname{diag}(d(i))`. A
+symmetrizable generalized Cartan matrix together with a chosen symmetrizer is the input datum of a
+symmetrizable Kac–Moody algebra and of its Drinfeld–Jimbo quantization, where the symmetrizer fixes
+the parameters $`q_i = q^d i`.
 
 Borcherds matrices, whose diagonal entries may be nonpositive, are different data: they are not
-obtained by allowing `d i = 0`, which the positivity of the symmetrizer excludes.
+obtained by allowing $`d(i) = 0`, which the positivity of the symmetrizer excludes.
 
 ## Main definitions
 
-* `TauCeti.SymmetrizableDatum I`: a generalized Cartan matrix on `I` with a symmetrizer.
-* `TauCeti.SymmetrizableDatum.symmetrizedMatrix`: the symmetric matrix `(d i * a i j)`.
-* `TauCeti.SymmetrizableDatum.restrict`: restriction along an embedding `J ↪ I`; for the
-  inclusion of a subset this is the Levi datum.
-* `TauCeti.SymmetrizableDatum.reindex`: transport along a bijection `I ≃ I'`.
-* `TauCeti.SymmetrizableDatum.sum`: the direct sum of two data, on `I ⊕ J`.
-* `TauCeti.SymmetrizableDatum.normalizeSymmetrizer`: the same matrix with the symmetrizer
+* {forward_lean}`TauCeti.SymmetrizableDatum I`: a generalized Cartan matrix on $`I` with a
+  symmetrizer.
+* {forward}`TauCeti.SymmetrizableDatum.symmetrizedMatrix`: the symmetric matrix
+  $`(d(i) \cdot a(i, j))`.
+* {forward}`TauCeti.SymmetrizableDatum.restrict`: restriction along an embedding
+  $`J \hookrightarrow I`; for the inclusion of a subset this is the Levi datum.
+* {forward}`TauCeti.SymmetrizableDatum.reindex`: transport along a bijection $`I \simeq I'`.
+* {forward}`TauCeti.SymmetrizableDatum.sum`: the direct sum of two data, on $`I \oplus J`.
+* {forward}`TauCeti.SymmetrizableDatum.normalizeSymmetrizer`: the same matrix with the symmetrizer
   divided by the greatest common divisor of its entries.
-* `Matrix.IsFiniteCartan.toSymmetrizableDatum`: a finite-type Cartan matrix with a symmetrizer
-  extracted from its positive-definite symmetrization.
+* {forward}`Matrix.IsFiniteCartan.toSymmetrizableDatum`: a finite-type Cartan matrix with a
+  symmetrizer extracted from its positive-definite symmetrization.
 
 ## Main results
 
-* `TauCeti.SymmetrizableDatum.isSymm_symmetrizedMatrix`: the symmetrized matrix is symmetric.
-* `TauCeti.SymmetrizableDatum.cartan_map_eq_diagonal_inv_mul`: `A = D⁻¹ B` over any division
-  ring of characteristic zero.
-* `TauCeti.SymmetrizableDatum.mul_symmetrizer_eq_mul_symmetrizer_of_isIndecomposable`: for an
-  indecomposable matrix, every solution `x` of the symmetrizing equations
-  `x i * a i j = x j * a j i`, with values in a characteristic-zero domain, is proportional to
-  the symmetrizer.
-* `TauCeti.SymmetrizableDatum.exists_pos_symmetrizer_eq_mul_of_isIndecomposable`: two
+* {forward}`TauCeti.SymmetrizableDatum.isSymm_symmetrizedMatrix`: the symmetrized matrix is
+  symmetric.
+* {forward}`TauCeti.SymmetrizableDatum.cartan_map_eq_diagonal_inv_mul`: $`A = D^{-1} B` over any
+  division ring of characteristic zero.
+* {forward}`TauCeti.SymmetrizableDatum.mul_symmetrizer_eq_mul_symmetrizer_of_isIndecomposable`: for
+  an indecomposable matrix, every solution $`x` of the symmetrizing equations
+  $`x(i) \cdot a(i, j) = x(j) \cdot a(j, i)`, with values in a characteristic-zero domain, is
+  proportional to the symmetrizer.
+* {forward}`TauCeti.SymmetrizableDatum.exists_pos_symmetrizer_eq_mul_of_isIndecomposable`: two
   symmetrizers of an indecomposable matrix differ by a positive rational factor.
-* `TauCeti.SymmetrizableDatum.normalizeSymmetrizer_eq_of_isIndecomposable`: any two
+* {forward}`TauCeti.SymmetrizableDatum.normalizeSymmetrizer_eq_of_isIndecomposable`: any two
   symmetrizers of an indecomposable matrix have the same normalization. Its entries are coprime
-  (`gcd_normalizeSymmetrizer_symmetrizer`), and every symmetrizer is a positive integer multiple
-  of it (`symmetrizer_eq_gcd_mul_normalizeSymmetrizer`).
-* `Matrix.IsFiniteCartan.posDef_symmetrizedMatrix_toSymmetrizableDatum`: the symmetrized matrix
-  of a finite-type Cartan matrix is positive definite.
+  ({forward (full := TauCeti.SymmetrizableDatum.gcd_normalizeSymmetrizer_symmetrizer)}`gcd_normalizeSymmetrizer_symmetrizer`),
+  and every symmetrizer is a positive integer multiple of it
+  ({forward (full := TauCeti.SymmetrizableDatum.symmetrizer_eq_gcd_mul_normalizeSymmetrizer)}`symmetrizer_eq_gcd_mul_normalizeSymmetrizer`).
+* {forward}`Matrix.IsFiniteCartan.posDef_symmetrizedMatrix_toSymmetrizableDatum`: the symmetrized
+  matrix of a finite-type Cartan matrix is positive definite.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press,
   1990, §1.1 and §2.1.
 -/
 
@@ -70,31 +78,33 @@ open Matrix
 
 namespace TauCeti
 
-/-- A symmetrizable generalized Cartan matrix on the index type `I`, with a chosen symmetrizer.
+/-- A symmetrizable generalized Cartan matrix on the index type {lean}`I`, with a chosen
+symmetrizer.
 
-The matrix `cartan` is a generalized Cartan matrix in the sense of `Matrix.IsGeneralizedCartan`:
-it has diagonal entries `2`, nonpositive off-diagonal entries, and vanishing entries in symmetric
-positions. It follows the row convention `cartan i j = α_j(h_i)`. The symmetrizer
-consists of positive integers `d i` with `d i * cartan i j = d j * cartan j i`. -/
+The matrix {forward (full := TauCeti.SymmetrizableDatum.cartan)}`cartan` is a generalized Cartan
+matrix in the sense of {name}`Matrix.IsGeneralizedCartan`: it has diagonal entries $`2`, nonpositive
+off-diagonal entries, and vanishing entries in symmetric positions. It follows the row convention
+$`\operatorname{cartan}(i, j) = \alpha_j(h_i)`. The symmetrizer consists of positive integers
+$`d(i)` with $`d(i) \cdot \operatorname{cartan}(i, j) = d(j) \cdot \operatorname{cartan}(j, i)`. -/
 @[ext]
 structure SymmetrizableDatum (I : Type*) where
-  /-- The generalized Cartan matrix, with `cartan i j = α_j(h_i)`. -/
+  /-- The generalized Cartan matrix, with $`\operatorname{cartan}(i, j) = \alpha_j(h_i)`. -/
   cartan : Matrix I I ℤ
-  /-- The matrix is a generalized Cartan matrix: its diagonal entries are `2`, its off-diagonal
+  /-- The matrix is a generalized Cartan matrix: its diagonal entries are $`2`, its off-diagonal
   entries are nonpositive, and an entry vanishes exactly when the transposed entry does. -/
   isGeneralizedCartan : cartan.IsGeneralizedCartan
-  /-- The symmetrizer `d i`. -/
+  /-- The symmetrizer $`d(i)`. -/
   symmetrizer : I → ℕ
   /-- The symmetrizer is positive. -/
   symmetrizer_pos : ∀ i, 0 < symmetrizer i
-  /-- The symmetrizer symmetrizes the matrix: `d i * a i j = d j * a j i`. -/
+  /-- The symmetrizer symmetrizes the matrix: $`d(i) \cdot a(i, j) = d(j) \cdot a(j, i)`. -/
   symmetrizes : ∀ i j, (symmetrizer i : ℤ) * cartan i j = symmetrizer j * cartan j i
 
 namespace SymmetrizableDatum
 
 variable {I J K I' I'' : Type*} (A : SymmetrizableDatum I)
 
-/-- The diagonal entries of the generalized Cartan matrix are `2`. -/
+/-- The diagonal entries of the generalized Cartan matrix are $`2`. -/
 @[simp]
 theorem cartan_apply_self (i : I) : A.cartan i i = 2 :=
   A.isGeneralizedCartan.diag i
@@ -110,7 +120,7 @@ theorem symmetrizer_cast_ne_zero {R : Type*} [AddMonoidWithOne R] [CharZero R] (
     (A.symmetrizer i : R) ≠ 0 :=
   Nat.cast_ne_zero.mpr (A.symmetrizer_ne_zero i)
 
-/-- An entry `-1` of the generalized Cartan matrix lies off the diagonal. -/
+/-- An entry $`-1` of the generalized Cartan matrix lies off the diagonal. -/
 theorem ne_of_cartan_eq_neg_one {i j : I} (h : A.cartan i j = -1) : i ≠ j := by
   rintro rfl
   simp at h
@@ -122,7 +132,7 @@ theorem ne_of_cartan_eq_zero {i j : I} (h : A.cartan i j = 0) : i ≠ j := by
 
 /-! ### The symmetrized matrix -/
 
-/-- The symmetrized matrix `B = (d i * a i j)` of a symmetrizable datum. -/
+/-- The symmetrized matrix $`B = (d(i) \cdot a(i, j))` of a symmetrizable datum. -/
 def symmetrizedMatrix : Matrix I I ℤ :=
   Matrix.of fun i j => (A.symmetrizer i : ℤ) * A.cartan i j
 
@@ -131,7 +141,7 @@ theorem symmetrizedMatrix_apply (i j : I) :
     A.symmetrizedMatrix i j = A.symmetrizer i * A.cartan i j :=
   (rfl)
 
-/-- The diagonal entries of the symmetrized matrix are `2 * d i`. -/
+/-- The diagonal entries of the symmetrized matrix are $`2 \cdot d(i)`. -/
 theorem symmetrizedMatrix_apply_self (i : I) :
     A.symmetrizedMatrix i i = 2 * A.symmetrizer i := by
   rw [symmetrizedMatrix_apply, A.cartan_apply_self, mul_comm]
@@ -140,14 +150,15 @@ theorem symmetrizedMatrix_apply_self (i : I) :
 theorem isSymm_symmetrizedMatrix : A.symmetrizedMatrix.IsSymm :=
   IsSymm.ext fun i j => by simp only [symmetrizedMatrix_apply, A.symmetrizes j i]
 
-/-- The symmetrized matrix is `D * A` for the diagonal matrix `D = diag(d i)`. -/
+/-- The symmetrized matrix is $`D \cdot A` for the diagonal matrix $`D = \operatorname{diag}(d(i))`.
+-/
 theorem symmetrizedMatrix_eq_diagonal_mul [Fintype I] [DecidableEq I] :
     A.symmetrizedMatrix = diagonal (fun i => (A.symmetrizer i : ℤ)) * A.cartan := by
   ext i j
   simp
 
-/-- Over a division ring of characteristic zero, the generalized Cartan matrix is `D⁻¹ * B`,
-for `D = diag(d i)` and `B` the symmetrized matrix. -/
+/-- Over a division ring of characteristic zero, the generalized Cartan matrix is $`D^{-1} \cdot B`,
+for $`D = \operatorname{diag}(d(i))` and $`B` the symmetrized matrix. -/
 theorem cartan_map_eq_diagonal_inv_mul [Fintype I] [DecidableEq I] {R : Type*}
     [DivisionRing R] [CharZero R] :
     A.cartan.map (Int.cast : ℤ → R) =
@@ -157,9 +168,9 @@ theorem cartan_map_eq_diagonal_inv_mul [Fintype I] [DecidableEq I] {R : Type*}
 
 /-! ### Restriction, reindexing and direct sums -/
 
-/-- The restriction of a datum along an embedding `f : J ↪ I`: the matrix `a (f i) (f j)` with
-the symmetrizer `d (f i)`. For the inclusion of a subset `J ⊆ I` this is the Levi datum of
-`J`. -/
+/-- The restriction of a datum along an embedding $`f : J \hookrightarrow I`: the matrix
+$`a(f(i), f(j))` with the symmetrizer $`d(f(i))`. For the inclusion of a subset $`J \subseteq I`
+this is the Levi datum of {lean}`J`. -/
 def restrict (f : J ↪ I) : SymmetrizableDatum J where
   cartan := A.cartan.submatrix f f
   isGeneralizedCartan :=
@@ -195,7 +206,7 @@ theorem restrict_restrict (f : J ↪ I) (g : K ↪ J) :
     (A.restrict f).restrict g = A.restrict (g.trans f) := by
   ext <;> simp
 
-/-- The transport of a datum along a bijection `e : I ≃ I'` of index types. -/
+/-- The transport of a datum along a bijection $`e : I \simeq I'` of index types. -/
 def reindex (e : I ≃ I') : SymmetrizableDatum I' :=
   A.restrict e.symm.toEmbedding
 
@@ -225,7 +236,7 @@ theorem reindex_reindex (e : I ≃ I') (e' : I' ≃ I'') :
     (A.reindex e).reindex e' = A.reindex (e.trans e') := by
   ext <;> simp
 
-/-- The direct sum of two data on the disjoint union `I ⊕ J` of the index types: the
+/-- The direct sum of two data on the disjoint union $`I \oplus J` of the index types: the
 block-diagonal matrix of the two matrices, with the two symmetrizers side by side. -/
 def sum (A' : SymmetrizableDatum J) : SymmetrizableDatum (I ⊕ J) where
   cartan := fromBlocks A.cartan 0 0 A'.cartan
@@ -272,7 +283,7 @@ theorem restrict_sum_inr : (A.sum A').restrict Function.Embedding.inr = A' := by
 
 /-! ### Uniqueness of the symmetrizer of an indecomposable matrix -/
 
-/-- If `a i j ≠ 0`, the symmetrizing equations force `x i * d j = x j * d i`. -/
+/-- If $`a i j \ne 0`, the symmetrizing equations force $`x(i) \cdot d(j) = x(j) \cdot d(i)`. -/
 private theorem mul_symmetrizer_eq_of_cartan_ne_zero {R : Type*} [CommRing R] [IsDomain R]
     [CharZero R] {x : I → R} (hx : ∀ i j, x i * A.cartan i j = x j * A.cartan j i) {i j : I}
     (hij : A.cartan i j ≠ 0) :
@@ -284,9 +295,10 @@ private theorem mul_symmetrizer_eq_of_cartan_ne_zero {R : Type*} [CommRing R] [I
   apply mul_right_cancel₀ hji
   linear_combination (A.symmetrizer i : R) * hx i j - x i * hd
 
-/-- For an indecomposable generalized Cartan matrix, every solution `x` of the symmetrizing
-equations `x i * a i j = x j * a j i`, with values in a domain of characteristic zero, is
-proportional to the symmetrizer: `x i * d j = x j * d i` for all `i` and `j`. -/
+/-- For an indecomposable generalized Cartan matrix, every solution {lean}`x` of the symmetrizing
+equations $`x(i) \cdot a(i, j) = x(j) \cdot a(j, i)`, with values in a domain of characteristic
+zero, is proportional to the symmetrizer: $`x(i) \cdot d(j) = x(j) \cdot d(i)` for all {lean}`i` and
+{lean}`j`. -/
 theorem mul_symmetrizer_eq_mul_symmetrizer_of_isIndecomposable [Finite I] {R : Type*}
     [CommRing R] [IsDomain R] [CharZero R] (hA : A.cartan.IsIndecomposable) {x : I → R}
     (hx : ∀ i j, x i * A.cartan i j = x j * A.cartan j i) (i j : I) :
@@ -408,7 +420,7 @@ namespace Matrix.IsFiniteCartan
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
 
 /-- A finite-type Cartan matrix as a symmetrizable datum, with the symmetrizer chosen from the
-positive diagonal matrix `D` for which `D * M` is positive definite. -/
+positive diagonal matrix $`D` for which $`D \cdot M` is positive definite. -/
 noncomputable def toSymmetrizableDatum (hM : M.IsFiniteCartan) : TauCeti.SymmetrizableDatum ι where
   cartan := M
   isGeneralizedCartan := hM.toIsGeneralizedCartan
@@ -424,14 +436,14 @@ theorem toSymmetrizableDatum_cartan (hM : M.IsFiniteCartan) :
     hM.toSymmetrizableDatum.cartan = M :=
   (rfl)
 
-/-- The symmetrizer of `hM.toSymmetrizableDatum`, cast to `ℤ`, is the positive family chosen
-from the field `exists_posDef` of `hM`. -/
+/-- The symmetrizer of {lean}`hM.toSymmetrizableDatum`, cast to $`\mathbb{Z}`, is the positive
+family chosen from the field {name}`exists_posDef` of {lean}`hM`. -/
 @[simp]
 theorem natCast_toSymmetrizableDatum_symmetrizer (hM : M.IsFiniteCartan) (i : ι) :
     (hM.toSymmetrizableDatum.symmetrizer i : ℤ) = hM.exists_posDef.choose i :=
   Int.toNat_of_nonneg (hM.exists_posDef.choose_spec.1 i).le
 
-/-- The symmetrized matrix of `hM.toSymmetrizableDatum` is positive definite. -/
+/-- The symmetrized matrix of {lean}`hM.toSymmetrizableDatum` is positive definite. -/
 theorem posDef_symmetrizedMatrix_toSymmetrizableDatum (hM : M.IsFiniteCartan) :
     hM.toSymmetrizableDatum.symmetrizedMatrix.PosDef := by
   simpa only [TauCeti.SymmetrizableDatum.symmetrizedMatrix_eq_diagonal_mul,

@@ -10,73 +10,81 @@ public import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace–determinant formula and Lefschetz zeta functions
 
-For a square matrix `A` over a commutative ring, the generating series of the traces of its powers
-is the logarithmic derivative of `det (1 - X A) = Matrix.charpolyRev A`:
+For a square matrix $`A` over a commutative ring, the generating series of the traces of its powers
+is the logarithmic derivative of $`\det (1 - X A)` $`=` {name}`Matrix.charpolyRev` $`A`:
 
-`(∑ₖ tr (A ^ (k + 1)) Xᵏ) det (1 - X A) = -d/dX det (1 - X A)`.
+$`\left(\sum_k \operatorname{tr}(A^{k + 1}) X^k\right) \det (1 - X A) = -\frac{d}{dX} \det (1 - X A)`.
 
 This is the generating-function form of Newton's identities
-(`Matrix.mul_coeff_charpolyRev_eq_neg_sum`), and it holds over every commutative ring. Over a
-`ℚ`-algebra it integrates to the **trace–determinant formula**
+({name}`Matrix.mul_coeff_charpolyRev_eq_neg_sum`), and it holds over every commutative ring. Over a
+$`\mathbb{Q}`-algebra it integrates to the *trace–determinant formula*
 
-`log det (1 - X A) = -∑ₖ tr (A ^ k) Xᵏ / k`,  `exp (∑ₖ tr (A ^ k) Xᵏ / k) = det (1 - X A)⁻¹`.
+$`\log \det (1 - X A) = -\sum_k \operatorname{tr}(A^k) X^k / k`,
+$`\exp\left(\sum_k \operatorname{tr}(A^k) X^k / k\right) = \det (1 - X A)^{-1}`.
 
-The same holds for an endomorphism `f` of a finite free module, with `det (1 - X f)` the reverse
+The same holds for an endomorphism $`f` of a finite free module, with $`\det(1 - X(f))` the reverse
 of its characteristic polynomial.
 
-The formula computes the zeta function of a map from its action on homology. If `φ` acts on the
-homology groups `Hᵢ` by `fᵢ`, its Lefschetz numbers are `L (φ ^ k) = ∑ᵢ (-1) ^ i tr (fᵢ ^ k)`, and
-its homological zeta function `exp (∑ₖ L (φ ^ k) Xᵏ / k)` is the alternating product
+The formula computes the zeta function of a map from its action on homology. If $`\varphi` acts on
+the homology groups $`H_i` by $`f_i`, its Lefschetz numbers are
+$`L(\varphi^k) = \sum_i (-1)^i \operatorname{tr}(f_i^k)`, and its homological zeta function
+$`\exp\left(\sum_k L(\varphi^k) X^k / k\right)` is the alternating product
 
-`exp (∑ₖ L (φ ^ k) Xᵏ / k) = ∏ᵢ det (1 - X fᵢ) ^ (-1) ^ (i + 1)`
+$`\exp\left(\sum_k L(\varphi^k) X^k / k\right) = \prod_i \det (1 - X f_i)^{(-1)^{i + 1}}`
 
-(`LinearMap.subst_exp_mul_prod_even_eq_prod_odd`, stated without inverses). The left side is
-defined for every map, whether or not its fixed points are isolated; when they are, and all the
-iterates are nondegenerate, the Lefschetz fixed point theorem identifies `L (φ ^ k)` with the
-signed count of the fixed points of `φ ^ k`, and the left side becomes the dynamical zeta
-function. For instance, Arnold's cat map acts on `H₀`, `H₁` and `H₂` of the torus by `1`, `P` and
-`det P = 1`, so its homological zeta function is `det (1 - X P) / (1 - X) ^ 2`.
+({forward}`LinearMap.subst_exp_mul_prod_even_eq_prod_odd`, stated without inverses). The left side
+is defined for every map, whether or not its fixed points are isolated; when they are, and all the
+iterates are nondegenerate, the Lefschetz fixed point theorem identifies $`L (\varphi^k)` with the
+signed count of the fixed points of $`\varphi^k`, and the left side becomes the dynamical zeta
+function. For instance, Arnold's cat map acts on $`H_0`, $`H_1` and $`H_2` of the torus by $`1`,
+$`P` and $`\det P = 1`, so its homological zeta function is $`\det (1 - X P) / (1 - X)^2`.
 
-For a `2 × 2` matrix `A`, the alternating sum of traces is a determinant,
-`1 - tr (A ^ n) + det (A ^ n) = det (1 - A ^ n)`, so the zeta function of a map of a closed oriented
-surface of genus one acting on `H₁` by `A` is
+For a $`2 \times 2` matrix $`A`, the alternating sum of traces is a determinant,
+$`1 - tr (A^n) + \det (A^n) = \det (1 - A^n)`, so the zeta function of a map of a closed oriented
+surface of genus one acting on $`H_1` by $`A` is
 
-`exp (∑ₙ det (1 - A ^ n) Xⁿ / n) = det (1 - X A) / ((1 - X) (1 - det A X))`
+$`\exp\left(\sum_n \det (1 - A^n) X^n / n\right) = \det (1 - X A) / ((1 - X) (1 - \det(A) X))`
 
-(`Matrix.subst_exp_det_one_sub_pow_mul_fin_two`). When `det A = 1` this is
-`det (1 - X A) / (1 - X) ^ 2`, whose coefficient of `Xⁿ` is `n det (1 - A)` for `n ≠ 0`
-(`Matrix.coeff_subst_exp_det_one_sub_pow_fin_two_of_det_eq_one`).
+({forward}`Matrix.subst_exp_det_one_sub_pow_mul_fin_two`). When $`\det A = 1` this is
+$`\det (1 - X A) / (1 - X)^2`, whose coefficient of $`X^n` is $`n \det (1 - A)` for $`n \ne 0`
+({forward}`Matrix.coeff_subst_exp_det_one_sub_pow_fin_two_of_det_eq_one`).
 
 ## Main results
 
-* `Matrix.mk_trace_pow_succ_mul_charpolyRev`: Newton's identities as the power series identity
-  `(∑ₖ tr (A ^ (k + 1)) Xᵏ) det (1 - X A) = -d/dX det (1 - X A)`.
-* `Matrix.logOf_charpolyRev`: `log det (1 - X A) = -∑ₖ tr (A ^ k) Xᵏ / k`.
-* `Matrix.subst_exp_mul_charpolyRev`, `Matrix.subst_exp_eq_inv_charpolyRev`: the trace–determinant
-  formula `exp (∑ₖ tr (A ^ k) Xᵏ / k) = det (1 - X A)⁻¹`.
-* `LinearMap.logOf_reverse_charpoly`, `LinearMap.subst_exp_mul_reverse_charpoly`,
-  `LinearMap.subst_exp_eq_inv_reverse_charpoly`: the same for an endomorphism of a finite free
-  module.
-* `LinearMap.subst_exp_mul_prod_even_eq_prod_odd`, `LinearMap.subst_exp_eq_prod_odd_mul_inv`: the
-  homological zeta function of a graded endomorphism is the alternating product of the
-  `det (1 - X fᵢ)`.
-* `Matrix.subst_exp_det_one_sub_pow_mul_fin_two`: for a `2 × 2` matrix,
-  `exp (∑ₙ det (1 - A ^ n) Xⁿ / n) = det (1 - X A) / ((1 - X) (1 - det A X))`.
-* `Matrix.coeff_coe_charpolyRev_mul_mk_one_sq_fin_two`: for `det A = 1` and `n ≠ 0`, the
-  coefficient of `Xⁿ` in `det (1 - X A) / (1 - X) ^ 2` is `n det (1 - A)`.
-* `Matrix.subst_exp_det_one_sub_pow_fin_two_of_det_eq_one`,
-  `Matrix.coeff_subst_exp_det_one_sub_pow_fin_two_of_det_eq_one`: for `det A = 1`, the same series
-  is `det (1 - X A) / (1 - X) ^ 2`, with coefficients `n det (1 - A)` for `n ≠ 0`.
+* {forward}`Matrix.mk_trace_pow_succ_mul_charpolyRev`: Newton's identities as the power series
+  identity
+  $`\left(\sum_k \operatorname{tr}(A^{k + 1}) X^k\right) \det (1 - X A) = -\frac{d}{dX} \det (1 - X A)`.
+* {forward}`Matrix.logOf_charpolyRev`:
+  $`\log \det (1 - X A) = -\sum_k \operatorname{tr}(A^k) X^k / k`.
+* {forward}`Matrix.subst_exp_mul_charpolyRev`, {forward}`Matrix.subst_exp_eq_inv_charpolyRev`: the
+  trace–determinant formula
+  $`\exp\left(\sum_k \operatorname{tr}(A^k) X^k / k\right) = \det (1 - X A)^{-1}`.
+* {forward}`LinearMap.logOf_reverse_charpoly`, {forward}`LinearMap.subst_exp_mul_reverse_charpoly`,
+  {forward}`LinearMap.subst_exp_eq_inv_reverse_charpoly`: the same for an endomorphism of a finite
+  free module.
+* {forward}`LinearMap.subst_exp_mul_prod_even_eq_prod_odd`,
+  {forward}`LinearMap.subst_exp_eq_prod_odd_mul_inv`: the homological zeta function of a graded
+  endomorphism is the alternating product of the $`\det(1 - X(f_i))`.
+* {forward}`Matrix.subst_exp_det_one_sub_pow_mul_fin_two`: for a $`2 \times 2` matrix,
+  $`\exp\left(\sum_n \det (1 - A^n) X^n / n\right) = \det (1 - X A) / ((1 - X) (1 - \det(A) X))`.
+* {forward}`Matrix.coeff_coe_charpolyRev_mul_mk_one_sq_fin_two`: for $`\det A = 1` and $`n \ne 0`,
+  the coefficient of $`X^n` in $`\det (1 - X A) / (1 - X)^2` is $`n \det (1 - A)`.
+* {forward}`Matrix.subst_exp_det_one_sub_pow_fin_two_of_det_eq_one`,
+  {forward}`Matrix.coeff_subst_exp_det_one_sub_pow_fin_two_of_det_eq_one`: for $`\det A = 1`, the
+  same series is $`\det (1 - X A) / (1 - X)^2`, with coefficients $`n \det (1 - A)` for $`n \ne 0`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2, (2.10′).
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, Example 1.9 (the mapping-torus zeta function and its determinant formula).
 -/
 
@@ -88,14 +96,15 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- The power series `det (1 - X A)` has constant coefficient one. -/
+/-- The power series $`\det(1 - X(A))` has constant coefficient one. -/
 theorem constantCoeff_coe_charpolyRev (A : Matrix n n R) :
     constantCoeff (A.charpolyRev : R⟦X⟧) = 1 := by
   rw [Polynomial.constantCoeff_coe, coeff_charpolyRev_zero]
 
-/-- **Newton's identities as a power series identity.** The generating series of the traces of
-the positive powers of `A` is minus the logarithmic derivative of `det (1 - X A)`:
-`(∑ₖ tr (A ^ (k + 1)) Xᵏ) det (1 - X A) = -d/dX det (1 - X A)`. -/
+/-- *Newton's identities as a power series identity.* The generating series of the traces of the
+positive powers of {lean}`A` is minus the logarithmic derivative of $`\det(1 - X(A))`:
+$`\left(\sum_k \operatorname{tr}(A^{k + 1}) X^k\right) \det (1 - X A) = -\frac{d}{dX} \det (1 - X A)`.
+-/
 theorem mk_trace_pow_succ_mul_charpolyRev (A : Matrix n n R) :
     (mk fun k ↦ (A ^ (k + 1)).trace) * (A.charpolyRev : R⟦X⟧) =
       -d⁄dX (A.charpolyRev : R⟦X⟧) := by
@@ -109,7 +118,7 @@ theorem mk_trace_pow_succ_mul_charpolyRev (A : Matrix n n R) :
 
 variable [Algebra ℚ R]
 
-/-- **The logarithm of `det (1 - X A)`** is `-∑ₖ tr (A ^ k) Xᵏ / k`. -/
+/-- *The logarithm of $`\det(1 - X(A))`* is $`-\sum_k \operatorname{tr}(A^k) X^k / k`. -/
 theorem logOf_charpolyRev (A : Matrix n n R) :
     logOf (A.charpolyRev : R⟦X⟧) = mk fun k ↦ (k : ℚ)⁻¹ • -(A ^ k).trace := by
   have hneg : (mk fun k ↦ -(A ^ (k + 1)).trace : R⟦X⟧) = -mk fun k ↦ (A ^ (k + 1)).trace := by
@@ -118,8 +127,9 @@ theorem logOf_charpolyRev (A : Matrix n n R) :
   rw [logOf_eq_mk_iff (constantCoeff_coe_charpolyRev A), hneg, neg_mul,
     mk_trace_pow_succ_mul_charpolyRev, neg_neg]
 
-/-- **The trace–determinant formula** `exp (∑ₖ tr (A ^ k) Xᵏ / k) = det (1 - X A)⁻¹`, stated
-without inverses. -/
+/-- *The trace–determinant formula*
+$`\exp\left(\sum_k \operatorname{tr}(A^k) X^k / k\right) = \det (1 - X A)^{-1}`, stated without
+inverses. -/
 theorem subst_exp_mul_charpolyRev (A : Matrix n n R) :
     (exp R).subst (mk fun k ↦ (k : ℚ)⁻¹ • (A ^ k).trace) * (A.charpolyRev : R⟦X⟧) = 1 := by
   have hL : constantCoeff (mk fun k ↦ (k : ℚ)⁻¹ • (A ^ k).trace : R⟦X⟧) = 0 := by simp
@@ -130,8 +140,8 @@ theorem subst_exp_mul_charpolyRev (A : Matrix n n R) :
   ext k
   simp
 
-/-- **The trace–determinant formula** over a field of characteristic zero:
-`exp (∑ₖ tr (A ^ k) Xᵏ / k) = det (1 - X A)⁻¹`. -/
+/-- *The trace–determinant formula* over a field of characteristic zero:
+$`\exp\left(\sum_k \operatorname{tr}(A^k) X^k / k\right) = \det (1 - X A)^{-1}`. -/
 theorem subst_exp_eq_inv_charpolyRev {K : Type*} [Field K] [Algebra ℚ K] (A : Matrix n n K) :
     (exp K).subst (mk fun k ↦ (k : ℚ)⁻¹ • (A ^ k).trace) = (A.charpolyRev : K⟦X⟧)⁻¹ :=
   (PowerSeries.eq_inv_iff_mul_eq_one (by rw [constantCoeff_coe_charpolyRev]; exact one_ne_zero)).2
@@ -143,11 +153,11 @@ section FinTwo
 
 variable {A : Matrix (Fin 2) (Fin 2) R}
 
-/-- **The Lefschetz zeta function of a `2 × 2` matrix.** For a `2 × 2` matrix `A`,
-`exp (∑ₙ det (1 - A ^ n) Xⁿ / n) = det (1 - X A) / ((1 - X) (1 - det A X))`, stated without
-inverses. If `A` is the action of a map of a closed oriented surface on its first homology, so
-that the map acts by `1` on `H₀` and by `det A` on `H₂`, then `det (1 - A ^ n)` is the Lefschetz
-number of the `n`-th iterate. -/
+/-- *The Lefschetz zeta function of a $`2 \times 2` matrix.* For a $`2 \times 2` matrix {lean}`A`,
+$`\exp\left(\sum_n \det (1 - A^n) X^n / n\right) = \det (1 - X A) / ((1 - X) (1 - \det(A) X))`,
+stated without inverses. If {lean}`A` is the action of a map of a closed oriented surface on its
+first homology, so that the map acts by $`1` on $`H_0` and by {lean}`det A` on $`H_2`, then
+$`\det (1 - A^n)` is the Lefschetz number of the $`n`-th iterate. -/
 theorem subst_exp_det_one_sub_pow_mul_fin_two (A : Matrix (Fin 2) (Fin 2) R) :
     (exp R).subst (mk fun n ↦ (n : ℚ)⁻¹ • (1 - A ^ n).det) * ((1 - X) * (1 - C A.det * X)) =
       (A.charpolyRev : R⟦X⟧) := by
@@ -161,8 +171,8 @@ theorem subst_exp_det_one_sub_pow_mul_fin_two (A : Matrix (Fin 2) (Fin 2) R) :
     (by simp [trace_one]) (by simp) (trace_pow_add_two_fin_two A), charpolyRev_fin_two]
   simp
 
-/-- **The Lefschetz zeta function of a `2 × 2` matrix of determinant one** is
-`exp (∑ₙ det (1 - A ^ n) Xⁿ / n) = det (1 - X A) / (1 - X) ^ 2`. -/
+/-- *The Lefschetz zeta function of a $`2 \times 2` matrix of determinant one* is
+$`\exp\left(\sum_n \det (1 - A^n) X^n / n\right) = \det (1 - X A) / (1 - X)^2`. -/
 theorem subst_exp_det_one_sub_pow_fin_two_of_det_eq_one (hA : A.det = 1) :
     (exp R).subst (mk fun n ↦ (n : ℚ)⁻¹ • (1 - A ^ n).det) =
       (A.charpolyRev : R⟦X⟧) * PowerSeries.mk 1 ^ 2 := by
@@ -172,8 +182,9 @@ theorem subst_exp_det_one_sub_pow_fin_two_of_det_eq_one (hA : A.det = 1) :
     mul_one]
 
 omit [Algebra ℚ R] in
-/-- For a `2 × 2` matrix `A` of determinant one and `n ≠ 0`, the coefficient of `Xⁿ` in
-`det (1 - X A) / (1 - X) ^ 2 = det (1 - X A) (∑ Xᵏ) ^ 2` is `n det (1 - A)`. -/
+/-- For a $`2 \times 2` matrix {lean}`A` of determinant one and $`n \ne 0`, the coefficient of
+$`X^n` in $`\det (1 - X A) / (1 - X)^2 = \det (1 - X A) \left(\sum X^k\right)^2` is
+$`n \det (1 - A)`. -/
 theorem coeff_coe_charpolyRev_mul_mk_one_sq_fin_two (hA : A.det = 1) {n : ℕ} (hn : n ≠ 0) :
     coeff n ((A.charpolyRev : R⟦X⟧) * PowerSeries.mk 1 ^ 2) = n * (1 - A).det := by
   rw [Polynomial.coeff_coe_mul_mk_one_sq _ ((natDegree_charpolyRev_le A).trans (by simp; omega)),
@@ -184,8 +195,10 @@ theorem coeff_coe_charpolyRev_mul_mk_one_sq_fin_two (hA : A.det = 1) {n : ℕ} (
     Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_zero]
   ring
 
-/-- **The coefficients of the Lefschetz zeta function of a `2 × 2` matrix of determinant one.**
-For `n ≠ 0`, the coefficient of `Xⁿ` in `exp (∑ₙ det (1 - A ^ n) Xⁿ / n)` is `n det (1 - A)`. -/
+/-- *The coefficients of the Lefschetz zeta function of a $`2 \times 2` matrix of determinant one.*
+For $`n \ne 0`, the coefficient of $`X^n` in $`\exp\left(\sum_n \det (1 - A^n) X^n / n\right)` is
+$`n \det (1 - A)`.
+-/
 theorem coeff_subst_exp_det_one_sub_pow_fin_two_of_det_eq_one (hA : A.det = 1) {n : ℕ}
     (hn : n ≠ 0) :
     coeff n ((exp R).subst (mk fun n ↦ (n : ℚ)⁻¹ • (1 - A ^ n).det)) = (n : R) * (1 - A).det := by
@@ -201,12 +214,12 @@ namespace LinearMap
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M]
 
-/-- The power series `det (1 - X f)` has constant coefficient one. -/
+/-- The power series $`\det(1 - X(f))` has constant coefficient one. -/
 theorem constantCoeff_coe_reverse_charpoly (f : Module.End R M) :
     constantCoeff (f.charpoly.reverse : R⟦X⟧) = 1 := by
   rw [charpoly_def, Matrix.reverse_charpoly, Matrix.constantCoeff_coe_charpolyRev]
 
-/-- A finite product of power series `det (1 - X fᵢ)` has constant coefficient one. -/
+/-- A finite product of power series $`\det(1 - X(f_i))` has constant coefficient one. -/
 theorem constantCoeff_prod_coe_reverse_charpoly {ι : Type*} (s : Finset ι) {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module R (V i)] [∀ i, Module.Free R (V i)]
     [∀ i, Module.Finite R (V i)] (f : ∀ i, Module.End R (V i)) :
@@ -216,8 +229,8 @@ theorem constantCoeff_prod_coe_reverse_charpoly {ι : Type*} (s : Finset ι) {V 
 
 variable [Algebra ℚ R]
 
-/-- **The logarithm of `det (1 - X f)`** for an endomorphism `f` of a finite free module is
-`-∑ₖ tr (f ^ k) Xᵏ / k`. -/
+/-- *The logarithm of $`\det(1 - X(f))`* for an endomorphism {lean}`f` of a finite free module is
+$`-\sum_k \operatorname{tr}(f^k) X^k / k`. -/
 theorem logOf_reverse_charpoly (f : Module.End R M) :
     logOf (f.charpoly.reverse : R⟦X⟧) =
       PowerSeries.mk fun k ↦ (k : ℚ)⁻¹ • -trace R M (f ^ k) := by
@@ -225,8 +238,9 @@ theorem logOf_reverse_charpoly (f : Module.End R M) :
   simp only [trace_eq_matrix_trace R (Module.Free.chooseBasis R M), ← LinearMap.toMatrix_pow]
   exact Matrix.logOf_charpolyRev _
 
-/-- **The trace–determinant formula** `exp (∑ₖ tr (f ^ k) Xᵏ / k) = det (1 - X f)⁻¹` for an
-endomorphism `f` of a finite free module, stated without inverses. -/
+/-- *The trace–determinant formula*
+$`\exp\left(\sum_k \operatorname{tr}(f^k) X^k / k\right) = \det (1 - X f)^{-1}` for an endomorphism
+{lean}`f` of a finite free module, stated without inverses. -/
 theorem subst_exp_mul_reverse_charpoly (f : Module.End R M) :
     (exp R).subst (PowerSeries.mk fun k ↦ (k : ℚ)⁻¹ • trace R M (f ^ k)) *
       (f.charpoly.reverse : R⟦X⟧) = 1 := by
@@ -234,8 +248,9 @@ theorem subst_exp_mul_reverse_charpoly (f : Module.End R M) :
   simp only [trace_eq_matrix_trace R (Module.Free.chooseBasis R M), ← LinearMap.toMatrix_pow]
   exact Matrix.subst_exp_mul_charpolyRev _
 
-/-- **The trace–determinant formula** `exp (∑ₖ tr (f ^ k) Xᵏ / k) = det (1 - X f)⁻¹` for an
-endomorphism `f` of a finite-dimensional vector space over a field of characteristic zero. -/
+/-- *The trace–determinant formula*
+$`\exp\left(\sum_k \operatorname{tr}(f^k) X^k / k\right) = \det (1 - X f)^{-1}` for an endomorphism
+{lean}`f` of a finite-dimensional vector space over a field of characteristic zero. -/
 theorem subst_exp_eq_inv_reverse_charpoly {K V : Type*} [Field K] [Algebra ℚ K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (f : Module.End K V) :
     (exp K).subst (PowerSeries.mk fun k ↦ (k : ℚ)⁻¹ • trace K V (f ^ k)) =
@@ -244,11 +259,11 @@ theorem subst_exp_eq_inv_reverse_charpoly {K V : Type*} [Field K] [Algebra ℚ K
     (by rw [constantCoeff_coe_reverse_charpoly]; exact one_ne_zero)).2
     f.subst_exp_mul_reverse_charpoly
 
-/-- **The homological zeta function of a graded endomorphism.** Let `fᵢ` be endomorphisms of finite
-free modules `Vᵢ`, for `i` in a finite set `s` of degrees, with Lefschetz numbers
-`L k = ∑ᵢ (-1) ^ i tr (fᵢ ^ k)`. Then `exp (∑ₖ L k Xᵏ / k)` is the alternating product
-`∏ᵢ det (1 - X fᵢ) ^ (-1) ^ (i + 1)`, stated without inverses: multiplied by the factors of even
-degree it is the product of the factors of odd degree. -/
+/-- *The homological zeta function of a graded endomorphism.* Let $`f_i` be endomorphisms of finite
+free modules $`V_i`, for $`i` in a finite set {lean}`s` of degrees, with Lefschetz numbers
+$`L(k) = \sum_i (-1)^i \operatorname{tr}(f_i^k)`. Then $`\exp\left(\sum_k L(k) X^k / k\right)` is
+the alternating product $`\prod_i \det (1 - X f_i)^{(-1)^{i + 1}}`, stated without inverses:
+multiplied by the factors of even degree it is the product of the factors of odd degree. -/
 theorem subst_exp_mul_prod_even_eq_prod_odd (s : Finset ℕ) {V : ℕ → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module R (V i)] [∀ i, Module.Free R (V i)]
     [∀ i, Module.Finite R (V i)] (f : ∀ i, Module.End R (V i)) :
@@ -281,9 +296,9 @@ theorem subst_exp_mul_prod_even_eq_prod_odd (s : Finset ℕ) {V : ℕ → Type*}
   simp only [smul_add, smul_neg, Finset.smul_sum, Finset.sum_neg_distrib]
   abel
 
-/-- **The homological zeta function of a graded endomorphism** over a field of characteristic
-zero: `exp (∑ₖ L k Xᵏ / k)` is the product of the `det (1 - X fᵢ)` of odd degree divided by the
-product of those of even degree. -/
+/-- *The homological zeta function of a graded endomorphism* over a field of characteristic zero:
+$`\exp\left(\sum_k L(k) X^k / k\right)` is the product of the $`\det(1 - X(f_i))` of odd degree
+divided by the product of those of even degree. -/
 theorem subst_exp_eq_prod_odd_mul_inv {K : Type*} [Field K] [Algebra ℚ K] (s : Finset ℕ)
     {V : ℕ → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)]
     [∀ i, FiniteDimensional K (V i)] (f : ∀ i, Module.End K (V i)) :

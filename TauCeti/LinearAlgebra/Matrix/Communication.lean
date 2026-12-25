@@ -11,66 +11,73 @@ public import TauCeti.LinearAlgebra.Matrix.Metzler
 
 import Mathlib.LinearAlgebra.Matrix.Notation
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Communication of states for a rate matrix
 
-For a square matrix `B`, read the entry `B i j` with `i ≠ j` as the rate of jumps from `i` to `j`.
-State `i` **leads to** state `j` (`Matrix.LeadsTo`) when `j` is reached from `i` by a finite chain
-of steps `a → b` with `a ≠ b` and `0 < B a b`; the empty chain is allowed, so every state leads to
-itself. The diagonal of `B` plays no role. The matrix is an **irreducible generator**
-(`Matrix.IsIrreducibleGenerator`) when every state leads to every state. For a Q-matrix these are
-the relation "i leads to j" and the irreducibility of the class structure of a continuous-time
-Markov chain on finitely many states.
+For a square matrix $`B`, read the entry $`B(i, j)` with $`i \ne j` as the rate of jumps from $`i`
+to $`j`. State $`i` *leads to* state $`j` ({forward}`Matrix.LeadsTo`) when $`j` is reached from $`i`
+by a finite chain of steps $`a \to b` with $`a \ne b` and $`0 < B(a, b)`; the empty chain is
+allowed, so every state leads to itself. The diagonal of $`B` plays no role. The matrix is an
+*irreducible generator* ({forward}`Matrix.IsIrreducibleGenerator`) when every state leads to every
+state. For a Q-matrix these are the relation "i leads to j" and the irreducibility of the class
+structure of a continuous-time Markov chain on finitely many states.
 
-Unlike Mathlib's `Matrix.IsIrreducible`, these notions ask nothing of the signs of the entries
+Unlike Mathlib's {name}`Matrix.IsIrreducible`, these notions ask nothing of the signs of the entries
 and accept chains of length zero, so they apply directly to a Q-matrix, whose diagonal is
-nonpositive. The two are related through the uniformized matrix `1 + r⁻¹ • Q`, which is entrywise
-nonnegative for a rate `r > 0` with `-Q i i ≤ r` for every `i`: then `Q` is an irreducible
-generator if and only if `1 + r⁻¹ • Q` is irreducible
-(`Matrix.IsQMatrix.isIrreducible_one_add_inv_smul_iff`). On two or more states the closed chain
-through each state that irreducibility asks for comes from the off-diagonal entries of `Q`
-(`Matrix.IsIrreducibleGenerator.transGen_self`); on one state the only Q-matrix is `0` and
-`1 + r⁻¹ • 0 = 1` has a positive diagonal entry.
+nonpositive. The two are related through the uniformized matrix $`1 + r^{-1} \cdot Q`, which is
+entrywise nonnegative for a rate $`r > 0` with $`-Q i i \le r` for every $`i`: then $`Q` is an
+irreducible generator if and only if $`1 + r^{-1} \cdot Q` is irreducible
+({forward}`Matrix.IsQMatrix.isIrreducible_one_add_inv_smul_iff`). On two or more states the closed
+chain through each state that irreducibility asks for comes from the off-diagonal entries of $`Q`
+({forward}`Matrix.IsIrreducibleGenerator.transGen_self`); on one state the only Q-matrix is $`0` and
+$`1 + r^{-1} \cdot 0 = 1` has a positive diagonal entry.
 
 For a matrix whose off-diagonal entries are nonnegative, being an irreducible generator is the
 strong connectivity of the directed graph of its positive off-diagonal entries, which
-`Matrix.forall_reflTransGen_ne_and_pos_iff` characterizes by the absence of a disconnecting cut.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Connected")}`Matrix.forall_reflTransGen_ne_and_pos_iff`
+characterizes by the absence of a disconnecting cut.
 
 ## Main definitions
 
-* `Matrix.LeadsTo B i j`: `j` is reached from `i` through positive off-diagonal entries of `B`.
-* `Matrix.IsIrreducibleGenerator B`: every state leads to every state.
+* {forward}`Matrix.LeadsTo` $`B` $`i` $`j`: $`j` is reached from $`i` through positive off-diagonal
+  entries of $`B`.
+* {forward}`Matrix.IsIrreducibleGenerator` $`B`: every state leads to every state.
 
 ## Main results
 
-* `Matrix.leadsTo_iff_reflTransGen_pos`: steps along positive diagonal entries may be allowed in
-  the chains without changing `Matrix.LeadsTo`.
-* `Matrix.LeadsTo.mono`: `Matrix.LeadsTo` only depends on which off-diagonal entries are positive.
-* `Matrix.leadsTo_transpose_iff`, `Matrix.leadsTo_add_diagonal_iff`, `Matrix.leadsTo_smul_iff`,
-  `Matrix.leadsTo_one_add_smul_iff`: `Matrix.LeadsTo` is unchanged by transposition (with the
-  states swapped), by adding a diagonal matrix and by multiplication by a positive scalar.
-* `Matrix.leadsTo_iff_exists_pow_apply_pos`: for an entrywise nonnegative matrix, `i` leads to
-  `j` exactly when the entry `(i, j)` of some power of the matrix is positive.
-* `Matrix.LeadsTo.mem_of_mem`: a set of states that no positive off-diagonal entry leaves is closed
-  under `Matrix.LeadsTo`.
-* `Matrix.isIrreducible_iff_isIrreducibleGenerator`: on two or more states, an entrywise
+* {forward}`Matrix.leadsTo_iff_reflTransGen_pos`: steps along positive diagonal entries may be
+  allowed in the chains without changing {forward}`Matrix.LeadsTo`.
+* {forward}`Matrix.LeadsTo.mono`: {forward}`Matrix.LeadsTo` only depends on which off-diagonal
+  entries are positive.
+* {forward}`Matrix.leadsTo_transpose_iff`, {forward}`Matrix.leadsTo_add_diagonal_iff`,
+  {forward}`Matrix.leadsTo_smul_iff`, {forward}`Matrix.leadsTo_one_add_smul_iff`:
+  {forward}`Matrix.LeadsTo` is unchanged by transposition (with the states swapped), by adding a
+  diagonal matrix and by multiplication by a positive scalar.
+* {forward}`Matrix.leadsTo_iff_exists_pow_apply_pos`: for an entrywise nonnegative matrix, $`i`
+  leads to $`j` exactly when the entry $`(i, j)` of some power of the matrix is positive.
+* {forward}`Matrix.LeadsTo.mem_of_mem`: a set of states that no positive off-diagonal entry leaves
+  is closed under {forward}`Matrix.LeadsTo`.
+* {forward}`Matrix.isIrreducible_iff_isIrreducibleGenerator`: on two or more states, an entrywise
   nonnegative matrix is irreducible if and only if it is an irreducible generator.
-* `Matrix.IsIrreducibleGenerator.transGen_self`: on two or more states, an irreducible generator
-  has a closed chain of positive off-diagonal entries through every state.
-* `Matrix.one_add_inv_smul_nonneg_iff`: for `r > 0`, the matrix `1 + r⁻¹ • B` is entrywise
-  nonnegative if and only if `B` is Metzler with `-B i i ≤ r` for every `i`.
-* `Matrix.IsMetzler.isIrreducible_one_add_inv_smul_iff`,
-  `Matrix.IsQMatrix.isIrreducible_one_add_inv_smul_iff`: under that condition, `B` is an
-  irreducible generator if and only if `1 + r⁻¹ • B` is irreducible, for a Metzler matrix on two
-  or more states and for a Q-matrix on any finite set of states.
+* {forward}`Matrix.IsIrreducibleGenerator.transGen_self`: on two or more states, an irreducible
+  generator has a closed chain of positive off-diagonal entries through every state.
+* {forward}`Matrix.one_add_inv_smul_nonneg_iff`: for $`r > 0`, the matrix $`1 + r^{-1} \cdot B` is
+  entrywise nonnegative if and only if $`B` is Metzler with $`-B i i \le r` for every $`i`.
+* {forward}`Matrix.IsMetzler.isIrreducible_one_add_inv_smul_iff`,
+  {forward}`Matrix.IsQMatrix.isIrreducible_one_add_inv_smul_iff`: under that condition, $`B` is an
+  irreducible generator if and only if $`1 + r^{-1} \cdot B` is irreducible, for a Metzler matrix on
+  two or more states and for a Q-matrix on any finite set of states.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Chapter 3, for the class
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Chapter 3, for the class
   structure of a continuous-time chain.
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, American
-  Mathematical Society, 2017, Section 20.1, for the matrix `1 + r⁻¹ • Q`.
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, American
+  Mathematical Society, 2017, Section 20.1, for the matrix $`1 + r^{-1} \cdot Q`.
 -/
 
 public section
@@ -85,13 +92,13 @@ section LeadsTo
 
 variable [Zero R] [LT R] {B C : Matrix n n R} {i j k : n}
 
-/-- State `i` **leads to** state `j` for the matrix `B` when `j` is reached from `i` by a finite
-chain, possibly empty, of steps `a → b` with `a ≠ b` and `0 < B a b`. The diagonal of `B` plays no
-role. -/
+/-- State {lean}`i` *leads to* state {lean}`j` for the matrix {lean}`B` when {lean}`j` is reached
+from {lean}`i` by a finite chain, possibly empty, of steps $`a \to b` with $`a \ne b` and
+$`0 < B(a, b)`. The diagonal of {lean}`B` plays no role. -/
 def LeadsTo (B : Matrix n n R) (i j : n) : Prop :=
   ReflTransGen (fun a b ↦ a ≠ b ∧ 0 < B a b) i j
 
-/-- A square matrix is an **irreducible generator** when every state leads to every state through
+/-- A square matrix is an *irreducible generator* when every state leads to every state through
 its positive off-diagonal entries. -/
 def IsIrreducibleGenerator (B : Matrix n n R) : Prop :=
   ∀ i j, B.LeadsTo i j
@@ -110,14 +117,14 @@ theorem LeadsTo.refl (B : Matrix n n R) (i : n) : B.LeadsTo i i :=
 theorem LeadsTo.trans (hij : B.LeadsTo i j) (hjk : B.LeadsTo j k) : B.LeadsTo i k :=
   ReflTransGen.trans hij hjk
 
-/-- A positive entry is a step of the relation `Matrix.LeadsTo`; a positive diagonal entry is the
-empty chain. -/
+/-- A positive entry is a step of the relation {name}`Matrix.LeadsTo`; a positive diagonal entry is
+the empty chain. -/
 theorem leadsTo_of_pos (h : 0 < B i j) : B.LeadsTo i j := by
   rcases eq_or_ne i j with rfl | hij
   · exact LeadsTo.refl B i
   · exact ReflTransGen.single ⟨hij, h⟩
 
-/-- Steps along positive diagonal entries may be allowed in the chains of `Matrix.LeadsTo`. -/
+/-- Steps along positive diagonal entries may be allowed in the chains of {name}`Matrix.LeadsTo`. -/
 theorem leadsTo_iff_reflTransGen_pos : B.LeadsTo i j ↔ ReflTransGen (fun a b ↦ 0 < B a b) i j := by
   refine ⟨fun h ↦ ReflTransGen.mono (fun _ _ h ↦ h.2) _ _ h, fun h ↦ ?_⟩
   induction h with
@@ -133,7 +140,7 @@ theorem LeadsTo.mem_of_mem {s : Set n} (hs : ∀ a ∈ s, ∀ b, a ≠ b → 0 <
   | refl => exact hi
   | tail _ hbc ih => exact hs _ ih _ hbc.1 hbc.2
 
-/-- `Matrix.LeadsTo` only depends on which off-diagonal entries are positive. -/
+/-- {name}`Matrix.LeadsTo` only depends on which off-diagonal entries are positive. -/
 theorem LeadsTo.mono [Zero R'] [LT R'] {C : Matrix n n R'}
     (hBC : ∀ a b, a ≠ b → 0 < B a b → 0 < C a b) (h : B.LeadsTo i j) : C.LeadsTo i j :=
   ReflTransGen.mono (fun a b (hab : a ≠ b ∧ 0 < B a b) ↦ ⟨hab.1, hBC a b hab.1 hab.2⟩) _ _ h
@@ -156,7 +163,7 @@ theorem isIrreducibleGenerator_transpose_iff :
   simp only [isIrreducibleGenerator_iff, leadsTo_transpose_iff]
   exact forall_comm
 
-/-- Between distinct states, the chain of `Matrix.LeadsTo` has positive length. -/
+/-- Between distinct states, the chain of {name}`Matrix.LeadsTo` has positive length. -/
 theorem LeadsTo.transGen_of_ne (h : B.LeadsTo i j) (hij : i ≠ j) :
     TransGen (fun a b ↦ a ≠ b ∧ 0 < B a b) i j :=
   (reflTransGen_iff_eq_or_transGen.mp h).resolve_left hij.symm
@@ -179,7 +186,7 @@ section AddDiagonal
 
 variable [AddZeroClass R] [LT R] [DecidableEq n] {B : Matrix n n R} {i j : n}
 
-/-- Adding a diagonal matrix does not change `Matrix.LeadsTo`. -/
+/-- Adding a diagonal matrix does not change {name}`Matrix.LeadsTo`. -/
 @[simp]
 theorem leadsTo_add_diagonal_iff (d : n → R) : (B + diagonal d).LeadsTo i j ↔ B.LeadsTo i j := by
   have hoff : ∀ a b, a ≠ b → (B + diagonal d) a b = B a b := fun a b hab ↦ by
@@ -199,7 +206,7 @@ section Smul
 variable [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {B : Matrix n n R} {i j : n}
   {c : R}
 
-/-- Multiplying by a positive scalar does not change `Matrix.LeadsTo`. -/
+/-- Multiplying by a positive scalar does not change {name}`Matrix.LeadsTo`. -/
 theorem leadsTo_smul_iff (hc : 0 < c) : (c • B).LeadsTo i j ↔ B.LeadsTo i j :=
   ⟨LeadsTo.mono fun _ _ _ h ↦ (mul_pos_iff_of_pos_left hc).mp h,
     LeadsTo.mono fun _ _ _ h ↦ mul_pos hc h⟩
@@ -208,8 +215,9 @@ theorem isIrreducibleGenerator_smul_iff (hc : 0 < c) :
     (c • B).IsIrreducibleGenerator ↔ B.IsIrreducibleGenerator :=
   forall₂_congr fun _ _ ↦ leadsTo_smul_iff hc
 
-/-- For `c > 0`, a state leads to another for `1 + c • B` exactly when it does for `B`. This is
-the case of the uniformized matrix `1 + r⁻¹ • Q` of a Q-matrix at a rate `r > 0`. -/
+/-- For $`c > 0`, a state leads to another for $`1 + c \cdot B` exactly when it does for {lean}`B`.
+This is the case of the uniformized matrix $`1 + r^{-1} \cdot Q` of a Q-matrix at a rate $`r > 0`.
+-/
 theorem leadsTo_one_add_smul_iff [DecidableEq n] (hc : 0 < c) :
     (1 + c • B).LeadsTo i j ↔ B.LeadsTo i j := by
   rw [← diagonal_one, add_comm, leadsTo_add_diagonal_iff, leadsTo_smul_iff hc]
@@ -221,8 +229,8 @@ section Pow
 variable [Fintype n] [DecidableEq n] [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
   {A : Matrix n n R} {i j : n}
 
-/-- For an entrywise nonnegative matrix `A`, state `i` leads to state `j` exactly when the entry
-`(i, j)` of some power `A ^ k`, `k = 0` included, is positive. -/
+/-- For an entrywise nonnegative matrix {lean}`A`, state {lean}`i` leads to state {lean}`j` exactly
+when the entry $`(i, j)` of some power $`A^k`, $`k = 0` included, is positive. -/
 theorem leadsTo_iff_exists_pow_apply_pos (hA : ∀ i j, 0 ≤ A i j) :
     A.LeadsTo i j ↔ ∃ k, 0 < (A ^ k) i j := by
   rw [leadsTo_iff_reflTransGen_pos]
@@ -251,7 +259,7 @@ section Nonneg
 variable [Ring R] [LinearOrder R] [Nontrivial n] {A : Matrix n n R}
 
 /-- On two or more states, an entrywise nonnegative matrix is irreducible in the sense of
-`Matrix.IsIrreducible` if and only if it is an irreducible generator: the closed chains of
+{name}`Matrix.IsIrreducible` if and only if it is an irreducible generator: the closed chains of
 positive length that irreducibility asks for come from the off-diagonal entries. -/
 theorem isIrreducible_iff_isIrreducibleGenerator (hA : ∀ i j, 0 ≤ A i j) :
     A.IsIrreducible ↔ A.IsIrreducibleGenerator := by
@@ -269,8 +277,8 @@ section Uniformized
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [DecidableEq n] {B : Matrix n n R}
   {r : R}
 
-/-- For a rate `r > 0`, the matrix `1 + r⁻¹ • B` is entrywise nonnegative if and only if `B` is
-Metzler and every diagonal entry of `B` is at least `-r`. -/
+/-- For a rate $`r > 0`, the matrix $`1 + r^{-1} \cdot B` is entrywise nonnegative if and only if
+{lean}`B` is Metzler and every diagonal entry of {lean}`B` is at least $`-r`. -/
 theorem one_add_inv_smul_nonneg_iff (hr : 0 < r) :
     (∀ i j, 0 ≤ (1 + r⁻¹ • B) i j) ↔ B.IsMetzler ∧ ∀ i, -B i i ≤ r := by
   have hdiag (i : n) : 0 ≤ (1 + r⁻¹ • B) i i ↔ -B i i ≤ r := by
@@ -285,20 +293,20 @@ theorem one_add_inv_smul_nonneg_iff (hr : 0 < r) :
   · exact (hdiag i).mpr (hd i)
   · exact (hoff hij).mpr (hB.apply_nonneg hij)
 
-/-- **Irreducible generators and irreducible uniformized matrices.** Let `B` be a Metzler matrix
-on two or more states and `r > 0` a rate with `-B i i ≤ r` for every `i`, so that `1 + r⁻¹ • B` is
-entrywise nonnegative. Then `B` is an irreducible generator if and only if `1 + r⁻¹ • B` is
-irreducible. -/
+/-- *Irreducible generators and irreducible uniformized matrices.* Let {lean}`B` be a Metzler matrix
+on two or more states and $`r > 0` a rate with $`-B i i \le r` for every $`i`, so that
+$`1 + r^{-1} \cdot B` is entrywise nonnegative. Then {lean}`B` is an irreducible generator if and
+only if $`1 + r^{-1} \cdot B` is irreducible. -/
 theorem IsMetzler.isIrreducible_one_add_inv_smul_iff [Nontrivial n] (hB : B.IsMetzler)
     (hr : 0 < r) (hdiag : ∀ i, -B i i ≤ r) :
     (1 + r⁻¹ • B).IsIrreducible ↔ B.IsIrreducibleGenerator := by
   rw [isIrreducible_iff_isIrreducibleGenerator ((one_add_inv_smul_nonneg_iff hr).mpr ⟨hB, hdiag⟩)]
   exact forall₂_congr fun _ _ ↦ leadsTo_one_add_smul_iff (inv_pos.mpr hr)
 
-/-- **Irreducible Q-matrices and irreducible uniformized matrices.** Let `Q` be a Q-matrix and
-`r > 0` a rate with `-Q i i ≤ r` for every `i`, so that `1 + r⁻¹ • Q` is entrywise nonnegative.
-Then `Q` is an irreducible generator if and only if `1 + r⁻¹ • Q` is irreducible. On one state
-`Q = 0` and `1 + r⁻¹ • Q = 1`. -/
+/-- *Irreducible Q-matrices and irreducible uniformized matrices.* Let {lean}`Q` be a Q-matrix and
+$`r > 0` a rate with $`-Q i i \le r` for every $`i`, so that $`1 + r^{-1} \cdot Q` is entrywise
+nonnegative. Then {lean}`Q` is an irreducible generator if and only if $`1 + r^{-1} \cdot Q` is
+irreducible. On one state $`Q = 0` and $`1 + r^{-1} \cdot Q = 1`. -/
 theorem IsQMatrix.isIrreducible_one_add_inv_smul_iff [Fintype n] {Q : Matrix n n R}
     (hQ : Q.IsQMatrix) (hr : 0 < r) (hdiag : ∀ i, -Q i i ≤ r) :
     (1 + r⁻¹ • Q).IsIrreducible ↔ Q.IsIrreducibleGenerator := by
@@ -318,10 +326,10 @@ section Examples
 
 /-! ### Examples
 
-The two-state Q-matrix `[[-1, 1], [2, -2]]` is an irreducible generator, and so its uniformized
-matrix at the rate `2` is irreducible. In `[[-1, 1], [0, 0]]` the second state is absorbing and
-does not lead to the first. In the three-state cycle with rates `1` from `0` to `1`, from `1` to
-`2` and from `2` to `0`, every state leads to every state although the entry from `0` to `2` is
+The two-state Q-matrix $`[[-1, 1], [2, -2]]` is an irreducible generator, and so its uniformized
+matrix at the rate $`2` is irreducible. In $`[[-1, 1], [0, 0]]` the second state is absorbing and
+does not lead to the first. In the three-state cycle with rates $`1` from $`0` to $`1`, from $`1` to
+$`2` and from $`2` to $`0`, every state leads to every state although the entry from $`0` to $`2` is
 zero. -/
 
 example : (!![-1, 1; 2, -2] : Matrix (Fin 2) (Fin 2) ℝ).IsQMatrix :=

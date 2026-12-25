@@ -11,13 +11,15 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.LinearAlgebra.Unimodular.Card
 import TauCeti.RingTheory.StableRange.Commutative
 
+set_option doc.verso true
+
 /-!
 # Congruence subgroup indices under products of quotient rings
 
-For finite quotient rings, stable range at most one identifies the cosets of `GL2K1` and
-`GL2K0` with unimodular rows and projective points. Unimodular rows and units split over a
-product decomposition, so the indices multiply over the factors. For infinite quotients,
-the lower unipotent matrices give infinitely many cosets and both natural-number indices
+For finite quotient rings, stable range at most one identifies the cosets of {name}`TauCeti.GL2K1`
+and {name}`TauCeti.GL2K0` with unimodular rows and projective points. Unimodular rows and units
+split over a product decomposition, so the indices multiply over the factors. For infinite
+quotients, the lower unipotent matrices give infinitely many cosets and both natural-number indices
 are zero.
 -/
 
@@ -38,7 +40,7 @@ private theorem exists_bottomRowMod_eq_of_finite [Finite (A ⧸ I)]
     (hasStableRangeLE_one_of_finite_maximalSpectrum (A ⧸ I)) hv
 
 /-- If the quotient is infinite, lower unipotent matrices represent infinitely many right
-cosets of `K₀(I)`, so its natural-number index is zero. -/
+cosets of $`K_0(I)`, so its natural-number index is zero. -/
 theorem GL2K0.index_eq_zero_of_infinite [Infinite (A ⧸ I)] : (GL2K0 I).index = 0 := by
   let lift := Function.surjInv (Ideal.Quotient.mk_surjective (I := I))
   let g (x : A ⧸ I) := transvectionUnit (one_ne_zero : (1 : Fin 2) ≠ 0) (lift x)
@@ -56,13 +58,13 @@ theorem GL2K0.index_eq_zero_of_infinite [Infinite (A ⧸ I)] : (GL2K0 I).index =
       exact eq_of_smul_vecCons_one_eq (a := (u : A ⧸ I)) (by simpa only [Units.smul_def] using hu)
   exact Nat.card_eq_zero_of_infinite
 
-/-- If `A ⧸ I` is infinite, `K₁(I)` has infinite index, so its natural-number index is zero. -/
+/-- If $`A / I` is infinite, $`K_1(I)` has infinite index, so its natural-number index is zero. -/
 theorem GL2K1.index_eq_zero_of_infinite [Infinite (A ⧸ I)] : (GL2K1 I).index = 0 :=
   eq_zero_of_zero_dvd
     (GL2K0.index_eq_zero_of_infinite I ▸ Subgroup.index_dvd_of_le (GL2K1.le_GL2K0 I))
 
-/-- The index of `K₁(I)` is the `Nat.card` of the unimodular rows of `(A ⧸ I)²`.
-Both sides are zero when `A ⧸ I` is infinite. -/
+/-- The index of $`K_1(I)` is the {name}`Nat.card` of the unimodular rows of $`(A / I)^2`.
+Both sides are zero when $`A / I` is infinite. -/
 theorem GL2K1.index_eq_card :
     (GL2K1 I).index = Nat.card {v : Fin 2 → A ⧸ I // Module.IsUnimodular (A ⧸ I) v} := by
   cases finite_or_infinite (A ⧸ I)
@@ -77,8 +79,8 @@ theorem GL2K1.index_eq_card :
             (Module.unimodularSubMulAction (A ⧸ I) (Fin 2 → A ⧸ I)))))
     rw [GL2K1.index_eq_zero_of_infinite I, Nat.card_eq_zero_of_infinite]
 
-/-- The index of `K₀(I)` is the `Nat.card` of the projective line `ℙ¹(A ⧸ I)`.
-Both sides are zero when `A ⧸ I` is infinite. -/
+/-- The index of $`K_0(I)` is the {name}`Nat.card` of the projective line $`\mathbb{P}^1(A / I)`.
+Both sides are zero when $`A / I` is infinite. -/
 theorem GL2K0.index_eq_card :
     (GL2K0 I).index = Nat.card (MulAction.orbitRel.Quotient (A ⧸ I)ˣ
       (Module.unimodularSubMulAction (A ⧸ I) (Fin 2 → A ⧸ I))) := by
@@ -89,7 +91,7 @@ theorem GL2K0.index_eq_card :
   · have := Module.infinite_orbitQuotient_unimodular_fin_two (A ⧸ I)
     rw [GL2K0.index_eq_zero_of_infinite I, Nat.card_eq_zero_of_infinite]
 
-/-- The level `K₁(I)` has finite index exactly when `A ⧸ I` is finite. -/
+/-- The level $`K_1(I)` has finite index exactly when $`A / I` is finite. -/
 theorem GL2K1.finiteIndex_iff : (GL2K1 I).FiniteIndex ↔ Finite (A ⧸ I) := by
   cases finite_or_infinite (A ⧸ I)
   · let e := GL2K1.rightCosetEquiv I (exists_bottomRowMod_eq_of_finite I)
@@ -98,7 +100,7 @@ theorem GL2K1.finiteIndex_iff : (GL2K1 I).FiniteIndex ↔ Finite (A ⧸ I) := by
   · rw [Subgroup.finiteIndex_iff, GL2K1.index_eq_zero_of_infinite I]
     simp [Infinite.not_finite]
 
-/-- The level `K₀(I)` has finite index exactly when `A ⧸ I` is finite. -/
+/-- The level $`K_0(I)` has finite index exactly when $`A / I` is finite. -/
 theorem GL2K0.finiteIndex_iff : (GL2K0 I).FiniteIndex ↔ Finite (A ⧸ I) := by
   constructor
   · intro h
@@ -108,16 +110,16 @@ theorem GL2K0.finiteIndex_iff : (GL2K0 I).FiniteIndex ↔ Finite (A ⧸ I) := by
     have := (GL2K1.finiteIndex_iff I).mpr h
     exact Subgroup.finiteIndex_of_le (GL2K1.le_GL2K0 I)
 
-/-- A finite quotient ring gives `K₁(I)` finite index. -/
+/-- A finite quotient ring gives $`K_1(I)` finite index. -/
 instance GL2K1.instFiniteIndex [Finite (A ⧸ I)] : (GL2K1 I).FiniteIndex :=
   (GL2K1.finiteIndex_iff I).mpr ‹Finite (A ⧸ I)›
 
-/-- A finite quotient ring gives `K₀(I)` finite index. -/
+/-- A finite quotient ring gives $`K_0(I)` finite index. -/
 instance GL2K0.instFiniteIndex [Finite (A ⧸ I)] : (GL2K0 I).FiniteIndex :=
   (GL2K0.finiteIndex_iff I).mpr ‹Finite (A ⧸ I)›
 
-/-- The index of `K₁(I)` is the product of the factor indices under a finite product decomposition
-of `A ⧸ I`. If the quotient ring is infinite, some factor is infinite and both sides are zero. -/
+/-- The index of $`K_1(I)` is the product of the factor indices under a finite product decomposition
+of $`A / I`. If the quotient ring is infinite, some factor is infinite and both sides are zero. -/
 theorem GL2K1.index_eq_prod_of_quotientEquivPi {ι : Type*} [Fintype ι]
     {B : ι → Type*} [∀ i, CommRing (B i)] (J : ∀ i, Ideal (B i))
     (e : A ⧸ I ≃+* ∀ i, B i ⧸ J i) :
@@ -126,8 +128,8 @@ theorem GL2K1.index_eq_prod_of_quotientEquivPi {ι : Type*} [Fintype ι]
     Module.card_isUnimodular_pi]
   exact Finset.prod_congr rfl fun i _ ↦ (GL2K1.index_eq_card (J i)).symm
 
-/-- The index of `K₀(I)` is the product of the factor indices under a finite product decomposition
-of `A ⧸ I`. If the quotient ring is infinite, some factor is infinite and both sides are zero. -/
+/-- The index of $`K_0(I)` is the product of the factor indices under a finite product decomposition
+of $`A / I`. If the quotient ring is infinite, some factor is infinite and both sides are zero. -/
 theorem GL2K0.index_eq_prod_of_quotientEquivPi {ι : Type*} [Fintype ι]
     {B : ι → Type*} [∀ i, CommRing (B i)] (J : ∀ i, Ideal (B i))
     (e : A ⧸ I ≃+* ∀ i, B i ⧸ J i) :

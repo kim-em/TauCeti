@@ -38,6 +38,8 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # A minor test for lower triangular matrices
 
@@ -45,9 +47,14 @@ A lower triangular matrix is totally nonnegative if its minors on consecutive ro
 columns are positive. Normalizing its first column and taking adjacent row differences gives
 the smaller matrix in Neville elimination.
 
-The elimination argument is adapted from `isTotallyNonneg_of_lowerTriangular_flag_pos` in
-`lean/Conjectures/WangYangFussNarayanaCriteria.lean` of
-https://github.com/1337isnot1337/solved-conjectures, commit `f4dc8be` (MIT).
+The elimination argument is adapted from the source's lemma that a lower-triangular matrix with
+positive flag minors is totally nonnegative in
+[lean/Conjectures/WangYangFussNarayanaCriteria.lean][WangYangFussNarayanaCriteria] of
+https://github.com/1337isnot1337/solved-conjectures, commit [f4dc8be][solvedconjectures-f4dc8be]
+(MIT).
+
+[WangYangFussNarayanaCriteria]: https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/lean/Conjectures/WangYangFussNarayanaCriteria.lean
+[solvedconjectures-f4dc8be]: https://github.com/1337isnot1337/solved-conjectures/tree/f4dc8bea4f4825e446450029d9e74c75c0ca1742
 -/
 
 public section

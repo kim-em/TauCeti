@@ -21,21 +21,24 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Topology.Algebra.Matrix.Symmetric
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizing solutions of the discrete regulator equation
 
-Write `T` for `riccatiMap Aᵀ Bᵀ Q R`, `K(P)` for the regulator gain and `L(P) = A + B K(P)`.
-In the closed-loop formula for `T(P)`, the gain on the left may be chosen independently.
-Taking it to be the gain for a second weight gives the exact difference formula
+Write $`T` for $`\operatorname{riccatiMap}(A^T, B^T, Q, R)`, $`K(P)` for the regulator gain and
+$`L(P) = A + B K(P)`. In the closed-loop formula for $`T(P)`, the gain on the left may be chosen
+independently. Taking it to be the gain for a second weight gives the exact difference formula
 
-`T(P) - T(S) = L(S)ᵀ (P - S) L(P)`.
+$`T(P) - T(S) = L(S)^T (P - S) L(P)`.
 
 This implies uniqueness among stabilizing fixed points without definiteness assumptions.
-For `Q = Cᵀ C`, detectability and a positive definite control weight imply that every
+For $`Q = C^T C`, detectability and a positive definite control weight imply that every
 positive semidefinite fixed point gives a Schur stable closed loop
-(`Matrix.isSchurStable_add_mul_lqrGain`), so its powers tend to zero
-(`Matrix.isTopologicallyNilpotent_add_mul_lqrGain`). An eigenvector with eigenvalue outside
+({forward}`Matrix.isSchurStable_add_mul_lqrGain`), so its powers tend to zero
+({forward}`Matrix.isTopologicallyNilpotent_add_mul_lqrGain`). An eigenvector with eigenvalue outside
 the open unit disk would be annihilated by both the gain and the output matrix, contradicting
 stability of the observer.
 
@@ -45,7 +48,7 @@ initial error along the fixed closed loop, using completion of the square.
 
 ## References
 
-* B. D. O. Anderson and J. B. Moore, *Optimal Filtering* (1979), §4.4, pp. 77–82,
+* B. D. O. Anderson and J. B. Moore, _Optimal Filtering_ (1979), §4.4, pp. 77–82,
   for the dual filter equation.
 -/
 
@@ -116,8 +119,8 @@ private theorem observer_spectrum {K : Matrix m n ℝ} {F : Matrix p n ℝ}
     ← mulVec_mulVec, hk, hz, mulVec_zero, add_zero] at h ⊢
   exact h
 
-/-- For state weight `Cᵀ C` and positive definite input weight `R`, suppose the powers of
-`Aᵀ + Cᵀ F` tend to zero for some `F`. Then the closed loop of every positive semidefinite
+/-- For state weight $`C^T C` and positive definite input weight {lean}`R`, suppose the powers of
+$`A^T + C^T F` tend to zero for some $`F`. Then the closed loop of every positive semidefinite
 fixed point is Schur stable. -/
 theorem isSchurStable_add_mul_lqrGain (hP : P.PosSemidef) (hR : R.PosDef)
     (hd : ∃ F : Matrix p n ℝ, IsTopologicallyNilpotent (Aᵀ + Cᵀ * F))
@@ -137,7 +140,7 @@ theorem isSchurStable_add_mul_lqrGain (hP : P.PosSemidef) (hR : R.PosDef)
     (complex_stein he) h hm
   exact hm.not_gt (hspec μ (observer_spectrum hv h hk hz))
 
-/-- For state weight `Cᵀ C` and positive definite input weight `R`, a stable observer
+/-- For state weight $`C^T C` and positive definite input weight {lean}`R`, a stable observer
 ensures that the closed-loop powers tend to zero for every positive semidefinite
 solution of the discrete regulator equation. -/
 theorem isTopologicallyNilpotent_add_mul_lqrGain (hP : P.PosSemidef) (hR : R.PosDef)
@@ -147,7 +150,7 @@ theorem isTopologicallyNilpotent_add_mul_lqrGain (hP : P.PosSemidef) (hR : R.Pos
   (isSchurStable_add_mul_lqrGain hP hR hd hp).isTopologicallyNilpotent
 
 /-- Under detectability there is at most one positive semidefinite solution.
-Here the state weight is `Cᵀ C` and the input weight `R` is positive definite. -/
+Here the state weight is $`C^T C` and the input weight {lean}`R` is positive definite. -/
 theorem eq_of_posSemidef_riccatiMap (hP : P.PosSemidef) (hS : S.PosSemidef) (hR : R.PosDef)
     (hd : ∃ F : Matrix p n ℝ, IsTopologicallyNilpotent (Aᵀ + Cᵀ * F))
     (hp : riccatiMap Aᵀ Bᵀ (Cᵀ * C) R P = P)
@@ -177,7 +180,7 @@ private theorem policy_bound (hS : S.PosSemidef) (hR : R.PosDef)
   simp only [add_mulVec, ← mulVec_mulVec, hK] at hval hf hz ⊢
   linarith only [hval, hf, hz]
 
-/-- An explicit bound for every finite iterate from `S` relative to a fixed point `P`.
+/-- An explicit bound for every finite iterate from {lean}`S` relative to a fixed point {lean}`P`.
 The error in each quadratic form is bounded above by the initial error along the
 fixed closed loop. The fixed point need not be positive semidefinite. -/
 theorem dotProduct_mulVec_riccatiMap_iterate_sub_le (hQ : Q.PosSemidef) (hR : R.PosDef)
@@ -222,7 +225,7 @@ private theorem squeeze_quadratic (hQ : Q.PosSemidef) (hR : R.PosDef)
   · exact fun j => sub_le_iff_le_add.mp
       (dotProduct_mulVec_riccatiMap_iterate_sub_le hQ hR hS hp j x)
 
-/-- **Convergence from every positive semidefinite start.** Given a positive semidefinite
+/-- *Convergence from every positive semidefinite start.* Given a positive semidefinite
 solution and a stable observer, the Riccati iterates tend to that solution. No separate
 stabilizing feedback witness is necessary. -/
 theorem tendsto_riccatiMap_iterate_of_detectable (hP : P.PosSemidef) (hS : S.PosSemidef)

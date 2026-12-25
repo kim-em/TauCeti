@@ -8,25 +8,29 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-root balanced truncation
 
-Let `U * Uᵀ` and `L * Lᵀ` be the Gramians of a real system. Given a factorization
-`Uᵀ * L = Z * diagonal η * Yᵀ`, choose columns by a map `e`. The square-root method forms
-trial and test matrices `V` and `W` by scaling the selected columns of `U Z` and `L Y`
-by the inverse square roots of the corresponding singular values.
+Let $`U \cdot U^T` and $`L \cdot L^T` be the Gramians of a real system. Given a factorization
+$`U^T \cdot L = Z \cdot \operatorname{diagonal}(\eta) \cdot Y^T`, choose columns by a map $`e`. The
+square-root method forms trial and test matrices $`V` and $`W` by scaling the selected columns of
+$`U Z` and $`L Y` by the inverse square roots of the corresponding singular values.
 
-For distinct columns with positive retained values we have `Wᵀ V = I`. Regardless of
-positivity or distinctness, both projected Lyapunov equations have the same diagonal
-solution `S = diagonal (η ∘ e)`. The proof uses `U Uᵀ W = V S` and its dual, not stability
-or a spectral gap. Taking `e = Fin.castLE hr` retains the first `r` singular directions.
+For distinct columns with positive retained values we have $`W^T V = I`. Regardless of positivity or
+distinctness, both projected Lyapunov equations have the same diagonal solution
+$`S = \operatorname{diagonal}(\eta \circ e)`. The proof uses $`U U^T W = V S` and its dual, not
+stability or a spectral gap. Taking $`e` equal to {name}`Fin.castLE` applied to $`hr` retains the
+first $`r` singular directions.
 
 ## Main results
 
-* `Matrix.transpose_balancingBasis_mul_balancingBasis`: biorthogonality.
-* `Matrix.balancingBasis_lyapunov`: the projected controllability equation.
-* `Matrix.balancingBasis_lyapunov_transpose`: the projected observability equation.
+* {forward}`Matrix.transpose_balancingBasis_mul_balancingBasis`: biorthogonality.
+* {forward}`Matrix.balancingBasis_lyapunov`: the projected controllability equation.
+* {forward}`Matrix.balancingBasis_lyapunov_transpose`: the projected observability equation.
 
 ## References
 
@@ -42,7 +46,7 @@ variable {n r m q : Type*} [Fintype n] [Fintype r] [DecidableEq r]
 
 /-- A square-root balancing basis. Apply this to the controllability factor and left
 singular vectors for the trial matrix, or to the observability factor and right singular
-vectors for the test matrix. The map `e` selects the retained columns. -/
+vectors for the test matrix. The map {lean}`e` selects the retained columns. -/
 noncomputable def balancingBasis (U Z : Matrix n n ℝ) (η : n → ℝ) (e : r → n) :
     Matrix n r ℝ :=
   U * Z.submatrix id e * diagonal fun i => (√(η (e i)))⁻¹

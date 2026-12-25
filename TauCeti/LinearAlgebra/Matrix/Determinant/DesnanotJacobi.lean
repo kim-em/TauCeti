@@ -13,41 +13,48 @@ import TauCeti.Data.Finset.Sort
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.Adjugate.UpdateCol
 import TauCeti.LinearAlgebra.Matrix.Determinant.Jacobi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Desnanot–Jacobi identity
 
 The Desnanot–Jacobi identity (also known as Lewis Carroll's identity) expresses the product of the
-determinant of an `(n + 2) × (n + 2)` matrix `A` and the minor obtained by deleting two rows
-`i < i'` and two columns `j < j'` in terms of the four `(n + 1) × (n + 1)` minors formed by
-deleting one row from `{i, i'}` and one column from `{j, j'}`:
+determinant of an $`(n + 2) \times (n + 2)` matrix $`A` and the minor obtained by deleting two rows
+$`i < i'` and two columns $`j < j'` in terms of the four $`(n + 1) \times (n + 1)` minors formed by
+deleting one row from $`\{i, i'\}` and one column from $`\{j, j'\}`:
 
-`det A * det (A[Iᶜ, Jᶜ]) = det (A[iᶜ, jᶜ]) * det (A[i'ᶜ, j'ᶜ])`
-`- det (A[iᶜ, j'ᶜ]) * det (A[i'ᶜ, jᶜ])`.
+$`\det A \cdot \det (A[I^c, J^c]) = \det (A[i^c, j^c]) \cdot \det (A[i'^c, j'^c])`
+$`- \det (A[i^c, j'^c]) \cdot \det (A[i'^c, j^c])`.
 
-It holds over an arbitrary commutative ring `R`, relating minors of three consecutive orders `n`,
-`n + 1`, and `n + 2`. In `TauCeti.LinearAlgebra.Matrix.Determinant.TotallyNonneg.Cryer`, it yields
-Cryer's leading-minor lemma (`Matrix.leadingMinor_pos_of_isTotallyNonneg`) by connecting a
-vanishing leading `(n + 1) × (n + 1)` principal minor to neighboring minors of order `n + 1` and
-`n`.
+It holds over an arbitrary commutative ring $`R`, relating minors of three consecutive orders $`n`,
+$`n + 1`, and $`n + 2`. In
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Determinant.TotallyNonneg.Cryer`, it yields Cryer's
+leading-minor lemma
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Determinant.TotallyNonneg.Cryer")}`Matrix.leadingMinor_pos_of_isTotallyNonneg`)
+by connecting a vanishing leading $`(n + 1) \times (n + 1)` principal minor to neighboring minors of
+order $`n + 1` and $`n`.
 
-Appending a standard basis column to a `(k + 3) × (k + 2)` matrix turns the identity into
+Appending a standard basis column to a $`(k + 3) \times (k + 2)` matrix turns the identity into
 Sylvester's three-term identity among its maximal minors and the minors of one order less on its
-first `k + 1` columns. In `TauCeti.LinearAlgebra.Matrix.Determinant.TotallyNonneg.Fekete` it
-reduces the positivity of all minors to that of the minors on consecutive rows and columns.
+first $`k + 1` columns. In
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Determinant.TotallyNonneg.Fekete` it reduces the
+positivity of all minors to that of the minors on consecutive rows and columns.
 
 ## Main results
 
-* `Matrix.det_mul_det_submatrix_eq_sub`: the Desnanot–Jacobi identity over any commutative ring.
-* `Matrix.det_submatrix_succAbove_mul_det_submatrix_eq_add`: Sylvester's three-term identity for
-  the maximal minors of a `(k + 3) × (k + 2)` matrix, with the first and the last row among the
-  three deleted ones.
+* {forward}`Matrix.det_mul_det_submatrix_eq_sub`: the Desnanot–Jacobi identity over any commutative
+  ring.
+* {forward}`Matrix.det_submatrix_succAbove_mul_det_submatrix_eq_add`: Sylvester's three-term
+  identity for the maximal minors of a $`(k + 3) \times (k + 2)` matrix, with the first and the last
+  row among the three deleted ones.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press, 2013,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press, 2013,
   Section 0.8.4.
-* D. M. Bressoud, *Proofs and Confirmations: The Story of the Alternating Sign Matrix Conjecture*,
+* D. M. Bressoud, _Proofs and Confirmations: The Story of the Alternating Sign Matrix Conjecture_,
   Cambridge University Press, 1999, Chapter 3.
 -/
 
@@ -57,7 +64,7 @@ open Finset
 
 namespace Matrix
 
-/-- The Desnanot–Jacobi identity multiplied by `A.det`. -/
+/-- The Desnanot–Jacobi identity multiplied by {lean}`A.det`. -/
 private theorem det_mul_desnanot_jacobi {R : Type*} [CommRing R] {n : ℕ}
     (A : Matrix (Fin (n + 2)) (Fin (n + 2)) R) {i i' j j' : Fin (n + 2)}
     (hi : i < i') (hj : j < j') :
@@ -112,10 +119,10 @@ private theorem det_mul_desnanot_jacobi {R : Type*} [CommRing R] {n : ℕ}
     _ = (ε * ε) * (A.det * M) := by ring
     _ = A.det * M := by rw [hε, one_mul]
 
-/-- **Desnanot–Jacobi identity** (Lewis Carroll's identity): for an `(n + 2) × (n + 2)` matrix `A`
-over a commutative ring and indices `i < i'`, `j < j'`, the product of `det A` and the minor
-deleting rows `i, i'` and columns `j, j'` equals the `2 × 2` determinant of the complementary
-`(n + 1) × (n + 1)` minors. -/
+/-- *Desnanot–Jacobi identity* (Lewis Carroll's identity): for an $`(n + 2) \times (n + 2)` matrix
+{lean}`A` over a commutative ring and indices $`i < i'`, $`j < j'`, the product of {lean}`det A` and
+the minor deleting rows $`i, i'` and columns $`j, j'` equals the $`2 \times 2` determinant of the
+complementary $`(n + 1) \times (n + 1)` minors. -/
 theorem det_mul_det_submatrix_eq_sub {R : Type*} [CommRing R] {n : ℕ}
     (A : Matrix (Fin (n + 2)) (Fin (n + 2)) R) {i i' j j' : Fin (n + 2)}
     (hi : i < i') (hj : j < j') :
@@ -141,13 +148,14 @@ theorem det_mul_det_submatrix_eq_sub {R : Type*} [CommRing R] {n : ℕ}
   exact mul_left_cancel₀ (det_mvPolynomialX_ne_zero (Fin (n + 2)) ℤ)
     (det_mul_desnanot_jacobi A' hi hj)
 
-/-- **Sylvester's three-term identity** for the maximal minors of a `(k + 3) × (k + 2)` matrix `N`.
-Let `b = q.castSucc.succ` be a row strictly between the first and the last one. Write `N_X` for
-the minor of `N` without the rows `X`, and `N'_X` for the minor without the rows `X` and the last
-column. Then `N_b * N'_{0, last} = N_0 * N'_{b, last} + N_last * N'_{0, b}`.
+/-- *Sylvester's three-term identity* for the maximal minors of a $`(k + 3) \times (k + 2)` matrix
+{lean}`N`. Let $`b` = {lean}`q.castSucc.succ` be a row strictly between the first and the last one.
+Write $`N_X` for the minor of {lean}`N` without the rows $`X`, and $`N'_X` for the minor without the
+rows $`X` and the last column. Then
+$`N_b \cdot N'_{0, \mathrm{last}} = N_0 \cdot N'_{b, \mathrm{last}} + N_{\mathrm{last}} \cdot N'_{0, b}`.
 
-It is the Desnanot–Jacobi identity for `N` with the standard basis column at `b` appended, for
-the rows `0, last` and the last two columns. -/
+It is the Desnanot–Jacobi identity for {lean}`N` with the standard basis column at $`b` appended,
+for the rows $`0, \mathrm{last}` and the last two columns. -/
 theorem det_submatrix_succAbove_mul_det_submatrix_eq_add {R : Type*} [CommRing R] {k : ℕ}
     (N : Matrix (Fin (k + 3)) (Fin (k + 2)) R) (q : Fin (k + 1)) :
     (N.submatrix q.castSucc.succ.succAbove id).det *

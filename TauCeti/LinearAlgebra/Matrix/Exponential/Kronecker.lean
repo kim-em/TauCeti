@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.TensorProduct
 public import TauCeti.RingTheory.Nilpotent.Log
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 
+set_option doc.verso true
+
 
 /-!
 # Finite logarithms and exponentials of Kronecker products

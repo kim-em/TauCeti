@@ -8,25 +8,32 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants modulo shared vectors
 
-Let `N` be a square matrix over a normed field, indexed by a linearly ordered type, and let
-`e : m → n` pick out some of the basis vectors. Suppose that `q` is a left inverse of the
-inclusion `e` (`q.submatrix id e = 1`) and that for every index `b` outside the range of `e`
-`N` maps a vector `x'` to a vector `x = N x'` in the kernel of `q`, where `x` and `x'` have last
-nonzero coefficient at `b`, of the same norm. Then `‖det N‖ = ‖det (q * N.submatrix id e)‖`
-(`Matrix.norm_det_eq_norm_det_mul_submatrix`): the determinant of `N` can be computed on the
-columns `e` alone, modulo the vectors that `N` maps into the kernel of `q`.
+Let $`N` be a square matrix over a normed field, indexed by a linearly ordered type, and let
+$`e : m \to n` pick out some of the basis vectors. Suppose that $`q` is a left inverse of the
+inclusion $`e` ($`\operatorname{submatrix}(q, \operatorname{id}, e) = 1`) and that for every index
+$`b` outside the range of $`e` $`N` maps a vector $`x'` to a vector $`x = N x'` in the kernel of
+$`q`, where $`x` and $`x'` have last nonzero coefficient at $`b`, of the same norm. Then
+$`\|\det N\| = \|\det(q \cdot \operatorname{submatrix}(N, \operatorname{id}, e))\|`
+({forward}`Matrix.norm_det_eq_norm_det_mul_submatrix`): the determinant of $`N` can be computed on
+the columns $`e` alone, modulo the vectors that $`N` maps into the kernel of $`q`.
 
 This is the linear algebra behind the computation of the volume ratio of two frames modulo the
 vectors that the two flags share.
 
-Adapted from `New.RealPlace.norm_det_eq_norm_det_mul_inclMatrix` in
-`src/New/Spanning/RemainingTerms/OneRealPlace.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, which descends from
-lsernau/grh-lean.
+Adapted from the source project's lemma on the norm of the determinant via the inclusion matrix at a
+real place in [src/New/Spanning/RemainingTerms/OneRealPlace.lean][OneRealPlace] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from lsernau/grh-lean.
+
+[OneRealPlace]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Spanning/RemainingTerms/OneRealPlace.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -38,10 +45,11 @@ namespace Matrix
 variable {𝕜 n m : Type*} [NormedField 𝕜] [Fintype n] [LinearOrder n] [DecidableEq n]
   [Fintype m] [DecidableEq m]
 
-/-- **A determinant modulo shared vectors.** Let `q` be a left inverse of the inclusion `e`,
-`q.submatrix id e = 1`. Suppose that for every index `b` outside the range of `e`, `N` maps a
-vector `x'` to a vector `x` in the kernel of `q`, where `x` and `x'` vanish above `b` and have
-coefficients of the same nonzero norm at `b`. Then `‖det N‖ = ‖det (q * N.submatrix id e)‖`. -/
+/-- *A determinant modulo shared vectors.* Let {lean}`q` be a left inverse of the inclusion
+{lean}`e`, {lean}`q.submatrix id e = 1`. Suppose that for every index $`b` outside the range of
+{lean}`e`, {lean}`N` maps a vector $`x'` to a vector $`x` in the kernel of {lean}`q`, where $`x` and
+$`x'` vanish above $`b` and have coefficients of the same nonzero norm at $`b`. Then
+{lean}`‖det N‖ = ‖det (q * N.submatrix id e)‖`. -/
 theorem norm_det_eq_norm_det_mul_submatrix {e : m → n} {N : Matrix n n 𝕜} {q : Matrix m n 𝕜}
     (hq : q.submatrix id e = 1)
     (h_off : ∀ b, b ∉ Set.range e → ∃ x x' : n → 𝕜, N *ᵥ x' = x ∧ q *ᵥ x = 0 ∧

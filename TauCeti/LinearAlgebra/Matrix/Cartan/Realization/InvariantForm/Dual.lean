@@ -13,60 +13,76 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.InvariantForm.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual invariant form, simple root reflections, and Casimir norm inequality
 
-Given a nondegenerate standard invariant form `B` on a finite-dimensional Cartan realization `R` of
-a symmetrizable generalized Cartan matrix `A`, the musical isomorphism
-`ν = B.form.toDual hB : H ≃ₗ[K] Module.Dual K H` maps each simple coroot `hᵢ` to `αᵢ / d i` and
-transfers `B.form` to the symmetric nondegenerate bilinear form `B.form.dualForm hB`
-(`LinearMap.BilinForm.dualForm`) on `Module.Dual K H` satisfying `(αᵢ, μ) = d i * μ(hᵢ)` and
-`(αᵢ, αⱼ) = d i * a i j`.
+Given a nondegenerate standard invariant form $`B` on a finite-dimensional Cartan realization $`R`
+of a symmetrizable generalized Cartan matrix $`A`, the musical isomorphism $`\nu`, given by
+{name}`LinearMap.BilinForm.toDual` applied to the form of $`B` and $`hB`, a $`K`-linear equivalence
+from $`H` to {name}`Module.Dual` of $`H` over $`K` maps each simple coroot $`h_i` to
+$`\alpha_i / d i` and transfers {name}`TauCeti.CartanRealization.InvariantForm.form` of $`B` to the
+symmetric nondegenerate bilinear form {name}`LinearMap.BilinForm.dualForm` of $`B`'s form and
+$`hB` on {name}`Module.Dual` of $`H` over $`K` satisfying
+$`(\alpha_i, \mu) = d(i) \cdot \mu(h_i)` and $`(\alpha_i, \alpha_j) = d(i) \cdot a(i, j)`.
 
-Although `B.form.dualForm hB` depends on `B` when both arguments lie outside the root span, its
-values whenever at least one argument lies in the root span (or root lattice `R.rootLattice`) are
-completely independent of the choice of nondegenerate standard invariant form `B`
-(`dualForm_eq_of_mem_rootSpan_left`). Moreover, `B.form.dualForm hB` is invariant under every
-simple reflection `sᵢ(μ) = μ - μ(hᵢ) • αᵢ` (`Module.reflection`), which takes the metric form
-`sᵢ(μ) = μ - (2 (μ, αᵢ) / (αᵢ, αᵢ)) • αᵢ`, and `B.form.toDual hB` intertwines the simple
-reflections on `H` and `Module.Dual K H`.
+Although {name}`LinearMap.BilinForm.dualForm` of $`B`'s form and $`hB` depends on $`B` when both
+arguments lie outside the root span, its values whenever at least one argument lies in the root span
+(or root lattice {name}`TauCeti.CartanRealization.rootLattice` of $`R`) are completely independent
+of the choice of nondegenerate standard invariant form $`B`
+({forward (full := TauCeti.CartanRealization.InvariantForm.dualForm_eq_of_mem_rootSpan_left)}`dualForm_eq_of_mem_rootSpan_left`).
+Moreover, {name}`LinearMap.BilinForm.dualForm` of $`B`'s form and $`hB` is invariant under every
+simple reflection $`s_i(\mu) = \mu - \mu(h_i) \cdot \alpha_i` ({name}`Module.reflection`), which
+takes the metric form $`s_i(\mu) = \mu - (2 (\mu, \alpha_i) / (\alpha_i, \alpha_i)) \cdot \alpha_i`,
+and the musical isomorphism of $`B` (built from $`hB`) intertwines the simple reflections on $`H`
+and {name}`Module.Dual` of $`H` over $`K`.
 
-Finally, over a strict ordered field (`ℚ` or `ℝ`), for dominant weights `μ, λ` with `R.RootLE μ λ`
-and `μ ≠ λ` and any weight `ρ` with `ρ(hᵢ) > 0` for all `i`, one has strict norm separation
-`(μ + ρ, μ + ρ) < (λ + ρ, λ + ρ)` (`dualForm_add_lt_of_rootLE`), the eigenvalue inequality
-governing Kac's generalized Casimir operator, complete reducibility of integrable modules in
-Category `𝒪`, and the Weyl–Kac character formula.
+Finally, over a strict ordered field ($`\mathbb{Q}` or $`\mathbb{R}`), for dominant weights
+$`\mu, \lambda` with $`\mu \le \lambda` in the root order of $`R`
+({name}`TauCeti.CartanRealization.RootLE`) and $`\mu \ne \lambda` and any weight $`\rho` with
+$`\rho(h_i) > 0` for all $`i`, one has strict norm separation
+$`(\mu + \rho, \mu + \rho) < (\lambda + \rho, \lambda + \rho)`
+({forward (full := TauCeti.CartanRealization.InvariantForm.dualForm_add_lt_of_rootLE)}`dualForm_add_lt_of_rootLE`),
+the eigenvalue inequality governing Kac's generalized Casimir operator, complete reducibility of
+integrable modules in Category $`\mathcal{O}`, and the Weyl–Kac character formula.
 
 ## Main definitions
 
-* `TauCeti.CartanRealization.InvariantForm.toDualIsometryEquiv`: `B.form.toDual hB` bundled as an
-  isometric equivalence `B.form.IsometryEquiv (B.form.dualForm hB)`.
-* `TauCeti.CartanRealization.InvariantForm.dualReflectionIsometryEquiv`: simple reflections on
-  `Module.Dual K H` bundled as isometric equivalences of `B.form.dualForm hB`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.toDualIsometryEquiv`:
+  {name}`LinearMap.BilinForm.toDual` of $`B`'s form and $`hB` bundled as an isometric equivalence
+  {name}`LinearMap.BilinForm.IsometryEquiv` from $`B`'s form to its
+  {name}`LinearMap.BilinForm.dualForm` built from $`hB`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.dualReflectionIsometryEquiv`: simple reflections
+  on {name}`Module.Dual` of $`H` over $`K` bundled as isometric equivalences of
+  {name}`LinearMap.BilinForm.dualForm` of $`B`'s form and $`hB`.
 
 ## Main results
 
-* `TauCeti.CartanRealization.InvariantForm.toDual_coroot`,
-  `TauCeti.CartanRealization.InvariantForm.toDual_symm_root`: `ν(hᵢ) = αᵢ / d i` and
-  `ν⁻¹(αᵢ) = d i • hᵢ`.
-* `TauCeti.CartanRealization.InvariantForm.dualForm_root_left`,
-  `TauCeti.CartanRealization.InvariantForm.dualForm_root_root`: `(αᵢ, μ) = d i * μ(hᵢ)` and
-  `(αᵢ, αⱼ) = d i * a i j`.
-* `TauCeti.CartanRealization.InvariantForm.dualForm_eq_of_mem_rootSpan_left`,
-  `TauCeti.CartanRealization.InvariantForm.dualForm_eq_of_mem_rootLattice_left`: independence of
-  `B.form.dualForm hB` from `B` whenever an argument lies in the root span or root lattice.
-* `TauCeti.CartanRealization.InvariantForm.isOrthogonal_dualForm_reflection`,
-  `TauCeti.CartanRealization.InvariantForm.reflection_dual_apply_eq_sub_dualForm`,
-  `TauCeti.CartanRealization.InvariantForm.toDual_reflection`: simple-reflection invariance, metric
-  reflection formula, and `toDual` equivariance.
-* `TauCeti.CartanRealization.InvariantForm.dualForm_add_self_sub_eq_sum`,
-  `TauCeti.CartanRealization.InvariantForm.dualForm_add_lt_of_rootLE`: Casimir norm-difference
-  identity and strict norm inequality `(μ + ρ, μ + ρ) < (λ + ρ, λ + ρ)`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.toDual_coroot`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.toDual_symm_root`: $`\nu(h_i) = \alpha_i / d i`
+  and $`\nu^{-1}(\alpha_i) = d i \cdot h_i`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.dualForm_root_left`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.dualForm_root_root`:
+  $`(\alpha_i, \mu) = d(i) \cdot \mu(h_i)` and $`(\alpha_i, \alpha_j) = d(i) \cdot a(i, j)`.
+* {forward}`TauCeti.CartanRealization.InvariantForm.dualForm_eq_of_mem_rootSpan_left`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.dualForm_eq_of_mem_rootLattice_left`:
+  independence of {name}`LinearMap.BilinForm.dualForm` of $`B`'s form and $`hB` from $`B` whenever
+  an argument lies in the root span or root lattice.
+* {forward}`TauCeti.CartanRealization.InvariantForm.isOrthogonal_dualForm_reflection`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.reflection_dual_apply_eq_sub_dualForm`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.toDual_reflection`: simple-reflection
+  invariance, metric reflection formula, and {name}`LinearMap.BilinForm.toDual` equivariance.
+* {forward}`TauCeti.CartanRealization.InvariantForm.dualForm_add_self_sub_eq_sum`,
+  {forward}`TauCeti.CartanRealization.InvariantForm.dualForm_add_lt_of_rootLE`: Casimir
+  norm-difference identity and strict norm inequality
+  $`(\mu + \rho, \mu + \rho) < (\lambda + \rho, \lambda + \rho)`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   §2.1 (eqs. (2.1.5)–(2.1.6)), §2.6, §3.9, and §10.4.
 -/
 
@@ -86,23 +102,24 @@ variable {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
   {R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H}
   (B : InvariantForm A R) (hB : B.form.Nondegenerate)
 
-/-- Kac's linear isomorphism `ν = B.form.toDual hB : H ≃ₗ[K] Dual K H` maps the `i`-th simple
-coroot `hᵢ` to `αᵢ / d i`. -/
+/-- Kac's linear isomorphism $`\nu` = {lean}`(B.form.toDual hB : H ≃ₗ[K] Dual K H)` maps the
+{lean}`i`-th simple coroot $`h_i` to $`\alpha_i / d i`. -/
 @[simp]
 theorem toDual_coroot (i : I) :
     B.form.toDual hB (R.coroot i) = (A.symmetrizer i : K)⁻¹ • R.root i := by
   ext h
   simp [LinearMap.BilinForm.toDual_def, div_eq_inv_mul]
 
-/-- The inverse of `B.form.toDual hB` maps the `i`-th simple root `αᵢ` to `d i • hᵢ`. -/
+/-- The inverse of {lean}`B.form.toDual hB` maps the {lean}`i`-th simple root $`\alpha_i` to
+$`d i \cdot h_i`. -/
 @[simp]
 theorem toDual_symm_root (i : I) :
     (B.form.toDual hB).symm (R.root i) = (A.symmetrizer i : K) • R.coroot i := by
   rw [LinearEquiv.symm_apply_eq, map_smul, B.toDual_coroot hB,
     smul_inv_smul₀ (A.symmetrizer_cast_ne_zero i)]
 
-/-- `B.form.toDual hB` bundled as an isometric equivalence
-`B.form.IsometryEquiv (B.form.dualForm hB)`. -/
+/-- {lean}`B.form.toDual hB` bundled as an isometric equivalence
+{lean}`B.form.IsometryEquiv (B.form.dualForm hB)`. -/
 noncomputable def toDualIsometryEquiv : B.form.IsometryEquiv (B.form.dualForm hB) :=
   { B.form.toDual hB with map_app' := fun x y ↦ by simp }
 
@@ -114,39 +131,42 @@ theorem toDualIsometryEquiv_toLinearEquiv :
 theorem toDualIsometryEquiv_apply (x : H) :
     B.toDualIsometryEquiv hB x = B.form.toDual hB x := (rfl)
 
-/-- Pairing a simple root on the left against any weight `μ : Dual K H` gives `d i * μ(hᵢ)`. -/
+/-- Pairing a simple root on the left against any weight {lean}`μ : Dual K H` gives
+$`d(i) \cdot \mu(h_i)`. -/
 @[simp]
 theorem dualForm_root_left (i : I) (μ : Dual K H) :
     B.form.dualForm hB (R.root i) μ = A.symmetrizer i * μ (R.coroot i) := by
   rw [(B.isSymm.dualForm hB).eq, LinearMap.BilinForm.dualForm_apply_eq, B.toDual_symm_root,
     map_smul, smul_eq_mul]
 
-/-- Pairing a simple root on the right against any weight `μ : Dual K H` gives `d i * μ(hᵢ)`. -/
+/-- Pairing a simple root on the right against any weight {lean}`μ : Dual K H` gives
+$`d(i) \cdot \mu(h_i)`. -/
 @[simp]
 theorem dualForm_root_right (μ : Dual K H) (i : I) :
     B.form.dualForm hB μ (R.root i) = A.symmetrizer i * μ (R.coroot i) := by
   rw [LinearMap.BilinForm.dualForm_apply_eq, B.toDual_symm_root, map_smul, smul_eq_mul]
 
-/-- On the simple roots, `B.form.dualForm hB` realizes the symmetrized Cartan matrix:
-`(αᵢ, αⱼ) = d i * a i j`. -/
+/-- On the simple roots, {lean}`B.form.dualForm hB` realizes the symmetrized Cartan matrix:
+$`(\alpha_i, \alpha_j) = d(i) \cdot a(i, j)`. -/
 theorem dualForm_root_root (i j : I) :
     B.form.dualForm hB (R.root i) (R.root j) = A.symmetrizedMatrix i j := by
   rw [B.dualForm_root_left, R.root_coroot, Matrix.map_apply]
   exact_mod_cast (A.symmetrizedMatrix_apply i j).symm
 
-/-- The squared norm of the `i`-th simple root is `2 * d i`. -/
+/-- The squared norm of the {lean}`i`-th simple root is $`2 \cdot d(i)`. -/
 theorem dualForm_root_self (i : I) :
     B.form.dualForm hB (R.root i) (R.root i) = 2 * A.symmetrizer i := by simp [mul_comm]
 
-/-- Every simple root is non-isotropic under `B.form.dualForm hB`. -/
+/-- Every simple root is non-isotropic under {lean}`B.form.dualForm hB`. -/
 theorem dualForm_root_self_ne_zero (i : I) :
     B.form.dualForm hB (R.root i) (R.root i) ≠ 0 := by
   rw [B.dualForm_root_self]
   exact mul_ne_zero two_ne_zero (A.symmetrizer_cast_ne_zero i)
 
-/-- **Canonicality of `dualForm` on the root span**: for any two nondegenerate standard invariant
-forms on `R` (including on non-minimal central enlargements), their induced dual forms agree
-whenever the left argument lies in `Submodule.span K (Set.range R.root)`. -/
+/-- *Canonicality of {name}`LinearMap.BilinForm.dualForm` on the root span*: for any two
+nondegenerate standard invariant forms on {lean}`R` (including on non-minimal central enlargements),
+their induced dual forms agree whenever the left argument lies in
+{lean}`Submodule.span K (Set.range R.root)`. -/
 theorem dualForm_eq_of_mem_rootSpan_left {B₁ B₂ : InvariantForm A R}
     (hB₁ : B₁.form.Nondegenerate) (hB₂ : B₂.form.Nondegenerate) {φ : Dual K H}
     (hφ : φ ∈ Submodule.span K (Set.range R.root)) (ψ : Dual K H) :
@@ -157,7 +177,7 @@ theorem dualForm_eq_of_mem_rootSpan_left {B₁ B₂ : InvariantForm A R}
     ψ
 
 /-- Any two nondegenerate standard invariant forms induce the same pairing whenever the right
-argument lies in `Submodule.span K (Set.range R.root)`. -/
+argument lies in {lean}`Submodule.span K (Set.range R.root)`. -/
 theorem dualForm_eq_of_mem_rootSpan_right {B₁ B₂ : InvariantForm A R}
     (hB₁ : B₁.form.Nondegenerate) (hB₂ : B₂.form.Nondegenerate) (φ : Dual K H) {ψ : Dual K H}
     (hψ : ψ ∈ Submodule.span K (Set.range R.root)) :
@@ -166,7 +186,7 @@ theorem dualForm_eq_of_mem_rootSpan_right {B₁ B₂ : InvariantForm A R}
   exact dualForm_eq_of_mem_rootSpan_left hB₁ hB₂ hψ φ
 
 /-- Any two nondegenerate standard invariant forms induce the same pairing whenever the left
-argument lies in `R.rootLattice`. -/
+argument lies in {lean}`R.rootLattice`. -/
 theorem dualForm_eq_of_mem_rootLattice_left {B₁ B₂ : InvariantForm A R}
     (hB₁ : B₁.form.Nondegenerate) (hB₂ : B₂.form.Nondegenerate) {φ : Dual K H}
     (hφ : φ ∈ R.rootLattice) (ψ : Dual K H) :
@@ -175,7 +195,7 @@ theorem dualForm_eq_of_mem_rootLattice_left {B₁ B₂ : InvariantForm A R}
     (Submodule.span_le_restrictScalars ℤ K (Set.range R.root) (R.rootLattice_def ▸ hφ)) ψ
 
 /-- Any two nondegenerate standard invariant forms induce the same pairing whenever the right
-argument lies in `R.rootLattice`. -/
+argument lies in {lean}`R.rootLattice`. -/
 theorem dualForm_eq_of_mem_rootLattice_right {B₁ B₂ : InvariantForm A R}
     (hB₁ : B₁.form.Nondegenerate) (hB₂ : B₂.form.Nondegenerate) (φ : Dual K H) {ψ : Dual K H}
     (hψ : ψ ∈ R.rootLattice) :
@@ -183,10 +203,10 @@ theorem dualForm_eq_of_mem_rootLattice_right {B₁ B₂ : InvariantForm A R}
   rw [(B₁.isSymm.dualForm hB₁).eq, (B₂.isSymm.dualForm hB₂).eq]
   exact dualForm_eq_of_mem_rootLattice_left hB₁ hB₂ hψ φ
 
-/-! ### Invariance under simple reflections on `Dual K H` -/
+/-! ### Invariance under simple reflections on {lean}`Dual K H` -/
 
-/-- `B.form.dualForm hB` is invariant under the simple reflection `μ ↦ μ - μ(hᵢ) • αᵢ`
-(`Module.reflection`). -/
+/-- {lean}`B.form.dualForm hB` is invariant under the simple reflection
+$`\mu \mapsto \mu - \mu(h_i) \cdot \alpha_i` ({name}`Module.reflection`). -/
 theorem isOrthogonal_dualForm_reflection (i : I)
     (h : Dual.eval K H (R.coroot i) (R.root i) = 2 := by simp) :
     (B.form.dualForm hB).IsOrthogonal (Module.reflection h) := by
@@ -196,8 +216,8 @@ theorem isOrthogonal_dualForm_reflection (i : I)
     LinearMap.smul_apply, smul_eq_mul, B.dualForm_root_left, B.dualForm_root_right, h']
   ring
 
-/-- The simple reflection on `Dual K H` bundled as an isometric equivalence of
-`B.form.dualForm hB`. -/
+/-- The simple reflection on {lean}`Dual K H` bundled as an isometric equivalence of
+{lean}`B.form.dualForm hB`. -/
 noncomputable def dualReflectionIsometryEquiv (i : I) :
     (B.form.dualForm hB).IsometryEquiv (B.form.dualForm hB) :=
   { Module.reflection (f := Dual.eval K H (R.coroot i)) (x := R.root i) (by simp) with
@@ -213,8 +233,8 @@ theorem dualReflectionIsometryEquiv_apply (i : I) (μ : Dual K H) :
     B.dualReflectionIsometryEquiv hB i μ = μ - μ (R.coroot i) • R.root i :=
   (rfl)
 
-/-- Metric formula for the simple reflection on `Dual K H`:
-`sᵢ(μ) = μ - (2 (μ, αᵢ) / (αᵢ, αᵢ)) • αᵢ`. -/
+/-- Metric formula for the simple reflection on {lean}`Dual K H`:
+$`s_i(\mu) = \mu - (2 (\mu, \alpha_i) / (\alpha_i, \alpha_i)) \cdot \alpha_i`. -/
 theorem reflection_dual_apply_eq_sub_dualForm (i : I) (μ : Dual K H)
     (h : Dual.eval K H (R.coroot i) (R.root i) = 2 := by simp) :
     Module.reflection h μ =
@@ -226,8 +246,8 @@ theorem reflection_dual_apply_eq_sub_dualForm (i : I) (μ : Dual K H)
   congr 2
   field_simp [hd]
 
-/-- `B.form.toDual hB` intertwines the simple reflection on `H` with the simple reflection on
-`Dual K H`. -/
+/-- {lean}`B.form.toDual hB` intertwines the simple reflection on {lean}`H` with the simple
+reflection on {lean}`Dual K H`. -/
 theorem toDual_reflection (i : I) (x : H)
     (h₁ : R.root i (R.coroot i) = 2 := by simp)
     (h₂ : Dual.eval K H (R.coroot i) (R.root i) = 2 := by simp) :
@@ -237,9 +257,10 @@ theorem toDual_reflection (i : I) (x : H)
     LinearMap.BilinForm.toDual_def, B.form_coroot_right, map_sub, map_smul, B.toDual_coroot,
     smul_smul, div_eq_mul_inv]
 
-/-- **Casimir norm-difference identity**: when `λ - μ = ∑ i, c i • αᵢ`, the difference
-`(λ + ρ, λ + ρ) - (μ + ρ, μ + ρ)` equals `∑ i, c i * d i * (λ(hᵢ) + μ(hᵢ) + 2 ρ(hᵢ))` and in
-particular does not depend on the choice of nondegenerate standard invariant form `B`. -/
+/-- *Casimir norm-difference identity*: when $`\lambda - \mu = \sum_i c(i) \cdot \alpha_i`, the
+difference $`(\lambda + \rho, \lambda + \rho) - (\mu + \rho, \mu + \rho)` equals
+$`\sum_i c(i) \cdot d(i) \cdot (\lambda(h_i) + \mu(h_i) + 2 \rho(h_i))` and in particular does not
+depend on the choice of nondegenerate standard invariant form {lean}`B`. -/
 theorem dualForm_add_self_sub_eq_sum [Fintype I] {μ lam : Dual K H} (ρ : Dual K H) {c : I → K}
     (hc : ∑ i, c i • R.root i = lam - μ) :
     B.form.dualForm hB (lam + ρ) (lam + ρ) - B.form.dualForm hB (μ + ρ) (μ + ρ) =
@@ -258,9 +279,10 @@ theorem dualForm_add_self_sub_eq_sum [Fintype I] {μ lam : Dual K H} (ρ : Dual 
 
 end
 
-/-- **Casimir / Weyl–Kac strict norm inequality** (Kac, §2.6 and §10.4): over a strict ordered field
-(`ℚ` or `ℝ`), if `μ ≤ λ` in the root order (`R.RootLE μ lam`) with `μ ≠ lam`, both `lam` and `μ` are
-dominant, and `ρ(hᵢ) > 0` for every `i`, then `(μ + ρ, μ + ρ) < (lam + ρ, lam + ρ)`. -/
+/-- *Casimir / Weyl–Kac strict norm inequality* (Kac, §2.6 and §10.4): over a strict ordered field
+($`\mathbb{Q}` or $`\mathbb{R}`), if $`\mu \le \lambda` in the root order ({lean}`R.RootLE μ lam`)
+with {lean}`μ ≠ lam`, both {lean}`lam` and {lean}`μ` are dominant, and $`\rho(h_i) > 0` for every
+$`i`, then $`(\mu + \rho, \mu + \rho) < (\mathrm{lam} + \rho, \mathrm{lam} + \rho)`. -/
 theorem dualForm_add_lt_of_rootLE {I K H : Type*} [Finite I] [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [AddCommGroup H] [Module K H] [FiniteDimensional K H]
     {A : SymmetrizableDatum I} {R : CartanRealization (A.cartan.map (Int.cast : ℤ → K)) H}
@@ -309,7 +331,7 @@ private def a1Datum : SymmetrizableDatum (Fin 1) where
   symmetrizer_pos := by decide
   symmetrizes := by decide
 
-/-- Minimal realization of `A₁` on `ℚ¹` with `h₀ = e₀` and `α₀ = 2 e₀*`. -/
+/-- Minimal realization of $`A_1` on $`\mathbb{Q}^1` with $`h_0 = e_0` and $`\alpha_0 = 2 e_0^*`. -/
 private noncomputable def a1Minimal :
     CartanRealization (a1Datum.cartan.map (Int.cast : ℤ → ℚ)) (Fin 1 → ℚ) where
   coroot _ := Pi.single 0 1

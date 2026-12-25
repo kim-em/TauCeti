@@ -11,12 +11,14 @@ import Mathlib.RingTheory.Ideal.Int
 import TauCeti.NumberTheory.NumberField.Ideal.AdicCompletion
 import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 
+set_option doc.verso true
+
 /-!
 # Congruence kernels over completed rings of integers
 
-Serre's congruence-kernel lemma gives torsion-freeness of the kernel of reduction on `GL`
-at an odd unramified place of a number field: the rational prime generates the maximal ideal
-of the completed ring of integers.
+Serre's congruence-kernel lemma gives torsion-freeness of the kernel of reduction on
+$`\operatorname{GL}` at an odd unramified place of a number field: the rational prime generates the
+maximal ideal of the completed ring of integers.
 -/
 
 public section
@@ -25,8 +27,8 @@ open IsLocalRing Matrix NumberField
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- At a place `w` above an odd rational prime `p` with ramification index one, the kernel of
-reduction from the general linear group over the completed ring of integers to the general
+/-- At a place {lean}`w` above an odd rational prime {lean}`p` with ramification index one, the
+kernel of reduction from the general linear group over the completed ring of integers to the general
 linear group over its residue field is torsion-free. -/
 theorem isMulTorsionFree_ker_map_residue {E : Type*} [Field E] [NumberField E]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (w : HeightOneSpectrum (𝓞 E)) {p : ℕ}

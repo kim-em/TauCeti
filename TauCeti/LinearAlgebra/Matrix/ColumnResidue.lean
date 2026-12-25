@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral column translates modulo a principal ideal
 
@@ -20,9 +22,10 @@ public section
 namespace Matrix
 
 open scoped Classical in
-/-- If scaling column `j` by `π` makes `T` integral over `O`, then exactly the residue of that
-scaled column modulo `(π)` makes the translated matrix integral after subtracting its lift
-divided by `π`. If the scaled matrix is not integral, no residue works. -/
+/-- If scaling column {lean}`j` by {lean}`π` makes {lean}`T` integral over {lean}`O`, then exactly
+the residue of that scaled column modulo $`(\pi)` makes the translated matrix integral after
+subtracting its lift divided by {lean}`π`. If the scaled matrix is not integral, no residue works.
+-/
 theorem exists_column_translate_residue_spec {K b n : Type*} [Field K]
     (T : Matrix n b K) (j : b) (O : Subring K) (π : O) (hπ : (π : K) ≠ 0)
     (lift : (O ⧸ Ideal.span {π}) → O) (hlift : ∀ z, Ideal.Quotient.mk _ (lift z) = z) :

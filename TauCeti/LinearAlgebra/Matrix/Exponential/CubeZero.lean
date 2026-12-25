@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 public import TauCeti.RingTheory.Nilpotent.Exp.CubeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix exponentials with vanishing cube preserving a bilinear form
 
-Let `N` be a square matrix over a commutative ring `A` with `N³ = 0`, and `h : A` with `2h = 1`.
-If `N` is antisymmetric for the bilinear form with Gram matrix `J`, in the sense that
-`J Nᵀ = -(N J)`, then the truncated exponential `exp(a N) = 1 + a N + h a² N²` preserves `J`:
-`exp(a N) J exp(a N)ᵀ = J` (`Matrix.one_add_smul_add_smul_mul_self_mul_mul_transpose`). Its
-additivity is `TauCeti.one_add_smul_add_smul_mul_self_add`.
+Let $`N` be a square matrix over a commutative ring $`A` with $`N^3 = 0`, and $`h : A` with
+$`2h = 1`. If $`N` is antisymmetric for the bilinear form with Gram matrix $`J`, in the sense that
+$`J N^T = -(N J)`, then the truncated exponential $`\exp(a N) = 1 + a N + h a^2 N^2` preserves $`J`:
+$`\exp(a N) J \exp(a N)^T = J` ({forward}`Matrix.one_add_smul_add_smul_mul_self_mul_mul_transpose`).
+Its additivity is {name}`TauCeti.one_add_smul_add_smul_mul_self_add`.
 -/
 
 public section
@@ -24,9 +27,9 @@ namespace Matrix
 
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CommRing A]
 
-/-- **The exponential of an antisymmetric matrix with vanishing cube preserves the form**: if
-`N³ = 0` and `J Nᵀ = -(N J)`, then `exp(a N) = 1 + a N + h a² N²` satisfies
-`exp(a N) J exp(a N)ᵀ = J` when `2h = 1`. -/
+/-- *The exponential of an antisymmetric matrix with vanishing cube preserves the form*: if
+$`N^3 = 0` and $`J N^T = -(N J)`, then $`\exp(a N) = 1 + a N + h a^2 N^2` satisfies
+$`\exp(a N) J \exp(a N)^T = J` when $`2h = 1`. -/
 theorem one_add_smul_add_smul_mul_self_mul_mul_transpose {N : Matrix n n A}
     (J : Matrix n n A) {h : A} (hh : 2 * h = 1) (h3 : N * N * N = 0) (hJ : J * Nᵀ = -(N * J))
     (a : A) :

@@ -17,60 +17,87 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Companion
 import TauCeti.LinearAlgebra.Matrix.Permutation
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coxeter elements of the classical Cartan matrices
 
 This file computes the order and the characteristic polynomial of the Coxeter element
-`c = s₁ s₂ ⋯ sₙ` (`Matrix.coxeterElement`) of each classical Cartan matrix `CartanMatrix.A n`,
-`CartanMatrix.B n`, `CartanMatrix.C n`, and `CartanMatrix.D n`, together with a one-degenerate
-order of each diagram (`List.finRange n`, reversed in type `D`):
+$`c = s_1 s_2 \cdots s_n` ({name}`Matrix.coxeterElement`) of each classical Cartan matrix
+{forward_lean}`CartanMatrix.A n`, {forward_lean}`CartanMatrix.B n`,
+{forward_lean}`CartanMatrix.C n`, and {forward_lean}`CartanMatrix.D n`, together with a
+one-degenerate order of each diagram ({forward_lean}`List.finRange n`, reversed in type $`D`):
 
-| type | rank condition | `orderOf` | `charpoly` |
+```table
+| type | rank condition | {name}`orderOf` | {name}`Matrix.charpoly` |
 |---|---|---|---|
-| `Aₙ` | `0 < n` (`charpoly` for all `n`) | `n + 1` | `∑ k < n + 1, X ^ k` |
-| `Bₙ` | `0 < n` | `2 * n` | `X ^ n + 1` |
-| `Cₙ` | `0 < n` | `2 * n` | `X ^ n + 1` |
-| `Dₙ` | `2 ≤ n` | `2 * (n - 1)` | `(X ^ (n - 1) + 1) * (X + 1)` |
+| $`A_n` | $`0 < n` ({name}`Matrix.charpoly` for all $`n`) | $`n + 1` | {forward_lean}`∑ k < n + 1, X ^ k` |
+| $`B_n` | $`0 < n` | $`2 \cdot n` | $`X^n + 1` |
+| $`C_n` | $`0 < n` | $`2 \cdot n` | $`X^n + 1` |
+| $`D_n` | $`2 \le n` | $`2 \cdot (n - 1)` | $`(X^{n - 1} + 1) \cdot (X + 1)` |
+```
 
-Rather than expanding `c` entry by entry, each family is intertwined with its coordinate model:
+Rather than expanding $`c` entry by entry, each family is intertwined with its coordinate model:
 
-* In **type `Aₙ`**, the unit lower-triangular basis `ε₀ - ε₁, …, εₙ₋₁ - εₙ, εₙ` of `ℤⁿ⁺¹` turns
-  the adjacent transpositions into upper block-triangular matrices with `(1, 1)` block
-  `reflMatrix (CartanMatrix.A n) i` and `(2, 2)` block `1`. Their product is `finRotate (n + 1)`
-  (`TauCeti.permCoxeterSystem_wordProd_finRange`), whose characteristic polynomial `X ^ (n + 1) - 1`
-  factors as `(∑ k < n + 1, X ^ k) * (X - 1)`.
-* In **type `Bₙ`** (`n = m + 1`), the same unimodular matrix `ε₀ - ε₁, …, εₘ₋₁ - εₘ, εₘ` conjugates
-  `coxB (m + 1)` over `ℤ` to the negacyclic shift `ε₀ ↦ ε₁ ↦ ⋯ ↦ εₘ ↦ -ε₀` — the companion matrix
-  of `X ^ n + 1`, satisfying `N ^ n = -1` — giving `charpoly = X ^ n + 1` and `orderOf = 2 * n`.
-* **Type `Cₙ`** is intertwined with type `Bₙ` by `diagonal (1, …, 1, 2)`, so `coxC n` and `coxB n`
-  have the same order and characteristic polynomial for every `n`.
-* In **type `Dₙ`** (`n = m + 2`), the root columns `ε₀ - ε₁, …, εₘ - εₘ₊₁, εₘ + εₘ₊₁` have integer
-  quasi-inverse of determinant factor `2` and intertwine the Coxeter element of `CartanMatrix.D`
-  read in Bourbaki's order (the reverse of its own) with the block-diagonal matrix
-  `fromBlocks (negShift (m + 1)) 0 0 (-1)` for all `2 ≤ n` (including the reducible `D₂` and the
-  `A₃` coincidence `D₃`). Reindexed along `Fin.rev`, that element is the product of the simple
-  reflections of `CartanMatrix.D` in reversed order, the inverse of `coxD (m + 2)`, whose
+* In *type $`A_n`*, the unit lower-triangular basis
+  $`\varepsilon_0 - \varepsilon_1, \ldots, \varepsilon_{n-1} - \varepsilon_n, \varepsilon_n` of
+  $`\mathbb{Z}^{n+1}` turns the adjacent transpositions into upper block-triangular matrices with
+  $`(1, 1)` block {forward_lean}`Matrix.reflMatrix (CartanMatrix.A n) i` and $`(2, 2)` block
+  $`1`. Their product is {forward_lean}`finRotate (n + 1)`
+  ({name}`TauCeti.permCoxeterSystem_wordProd_finRange`), whose characteristic polynomial
+  $`X^{n + 1} - 1` factors as
+  {forward_lean}`(∑ k < n + 1, X ^ k) * (X - 1)`.
+* In *type $`B_n`* ($`n = m + 1`), the same unimodular matrix
+  $`\varepsilon_0 - \varepsilon_1, \ldots, \varepsilon_{m-1} - \varepsilon_m, \varepsilon_m`
+  conjugates {forward_lean (ns := TauCeti.Coxeter)}`coxB (m + 1)` over $`\mathbb{Z}` to the
+  negacyclic shift
+  $`\varepsilon_0 \mapsto \varepsilon_1 \mapsto \cdots \mapsto \varepsilon_m \mapsto -\varepsilon_0`
+  — the companion matrix of $`X^n + 1`, satisfying $`N^n = -1` — giving
+  $`\operatorname{charpoly} = X^n + 1` and $`\operatorname{orderOf} = 2n`.
+* *Type $`C_n`* is intertwined with type $`B_n` by $`\operatorname{diagonal}(1, \ldots, 1, 2)`, so
+  {forward_lean (ns := TauCeti.Coxeter)}`coxC n` and {forward_lean (ns := TauCeti.Coxeter)}`coxB n`
+  have the same order and characteristic polynomial for every $`n`.
+* In *type $`D_n`* ($`n = m + 2`), the root columns
+  $`\varepsilon_0 - \varepsilon_1, \ldots, \varepsilon_m - \varepsilon_{m+1}, \varepsilon_m + \varepsilon_{m+1}`
+  have integer quasi-inverse of determinant factor $`2` and intertwine the Coxeter element of
+  {name}`CartanMatrix.D` read in Bourbaki's order (the reverse of its own) with the block-diagonal
+  matrix $`\operatorname{fromBlocks}(\operatorname{negShift}(m + 1), 0, 0, -1)` for all $`2 \le n`
+  (including the reducible $`D_2` and the $`A_3` coincidence $`D_3`). Reindexed along
+  {name}`Fin.rev`, that element is the product of the simple reflections of {name}`CartanMatrix.D`
+  in reversed order, the inverse of {forward_lean (ns := TauCeti.Coxeter)}`coxD (m + 2)`, whose
   characteristic polynomial is its own reverse.
 
 ## Main definitions
 
-* `TauCeti.Coxeter.coxA`, `coxB`, `coxC`, `coxD`: the Coxeter elements of the classical Cartan
-  matrices.
+* {forward}`TauCeti.Coxeter.coxA`, {forward (full := TauCeti.Coxeter.coxB)}`coxB`,
+  {forward (full := TauCeti.Coxeter.coxC)}`coxC`, {forward (full := TauCeti.Coxeter.coxD)}`coxD`:
+  the Coxeter elements of the classical Cartan matrices.
 
 ## Main results
 
-* `TauCeti.Coxeter.isOneDegenerateOrder_A`, `_B`, `_C`, `_D`: `List.finRange n` is a one-degenerate
-  order of each classical diagram, except that type `D` needs `(List.finRange n).reverse`.
-* `TauCeti.Coxeter.orderOf_coxA`, `orderOf_coxB`, `orderOf_coxC`, `orderOf_coxD`: the orders of the
-  classical Coxeter elements.
-* `TauCeti.Coxeter.charpoly_coxA`, `charpoly_coxB`, `charpoly_coxC`, `charpoly_coxD`: their
-  characteristic polynomials over `ℤ`.
+* {forward}`TauCeti.Coxeter.isOneDegenerateOrder_A`,
+  {forward (full := TauCeti.Coxeter.isOneDegenerateOrder_B)}`isOneDegenerateOrder_B`,
+  {forward (full := TauCeti.Coxeter.isOneDegenerateOrder_C)}`isOneDegenerateOrder_C`,
+  {forward (full := TauCeti.Coxeter.isOneDegenerateOrder_D)}`isOneDegenerateOrder_D`:
+  {forward_lean}`List.finRange n` is a one-degenerate order of each classical diagram, except that
+  type $`D` needs {forward_lean}`(List.finRange n).reverse`.
+* {forward}`TauCeti.Coxeter.orderOf_coxA`,
+  {forward (full := TauCeti.Coxeter.orderOf_coxB)}`orderOf_coxB`,
+  {forward (full := TauCeti.Coxeter.orderOf_coxC)}`orderOf_coxC`,
+  {forward (full := TauCeti.Coxeter.orderOf_coxD)}`orderOf_coxD`: the orders of the classical
+  Coxeter elements.
+* {forward}`TauCeti.Coxeter.charpoly_coxA`,
+  {forward (full := TauCeti.Coxeter.charpoly_coxB)}`charpoly_coxB`,
+  {forward (full := TauCeti.Coxeter.charpoly_coxC)}`charpoly_coxC`,
+  {forward (full := TauCeti.Coxeter.charpoly_coxD)}`charpoly_coxD`: their characteristic polynomials
+  over $`\mathbb{Z}`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, and Plates I--IV.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, and Plates I--IV.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   §§ 3.16–3.20.
 -/
 
@@ -82,33 +109,34 @@ namespace TauCeti.Coxeter
 
 /-! ### Coxeter elements of the classical Cartan matrices -/
 
-/-- The Coxeter element of `CartanMatrix.A n`. -/
+/-- The Coxeter element of {lean}`CartanMatrix.A n`. -/
 def coxA (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := coxeterElement (CartanMatrix.A n)
 
-/-- `coxA n` unfolds to `coxeterElement (CartanMatrix.A n)`. -/
+/-- {lean}`coxA n` unfolds to {lean}`coxeterElement (CartanMatrix.A n)`. -/
 theorem coxA_def (n : ℕ) : coxA n = coxeterElement (CartanMatrix.A n) := (rfl)
 
-/-- The Coxeter element of `CartanMatrix.B n`. -/
+/-- The Coxeter element of {lean}`CartanMatrix.B n`. -/
 def coxB (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := coxeterElement (CartanMatrix.B n)
 
-/-- `coxB n` unfolds to `coxeterElement (CartanMatrix.B n)`. -/
+/-- {lean}`coxB n` unfolds to {lean}`coxeterElement (CartanMatrix.B n)`. -/
 theorem coxB_def (n : ℕ) : coxB n = coxeterElement (CartanMatrix.B n) := (rfl)
 
-/-- The Coxeter element of `CartanMatrix.C n`. -/
+/-- The Coxeter element of {lean}`CartanMatrix.C n`. -/
 def coxC (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := coxeterElement (CartanMatrix.C n)
 
-/-- `coxC n` unfolds to `coxeterElement (CartanMatrix.C n)`. -/
+/-- {lean}`coxC n` unfolds to {lean}`coxeterElement (CartanMatrix.C n)`. -/
 theorem coxC_def (n : ℕ) : coxC n = coxeterElement (CartanMatrix.C n) := (rfl)
 
-/-- The Coxeter element of `CartanMatrix.D n`. -/
+/-- The Coxeter element of {lean}`CartanMatrix.D n`. -/
 def coxD (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := coxeterElement (CartanMatrix.D n)
 
-/-- `coxD n` unfolds to `coxeterElement (CartanMatrix.D n)`. -/
+/-- {lean}`coxD n` unfolds to {lean}`coxeterElement (CartanMatrix.D n)`. -/
 theorem coxD_def (n : ℕ) : coxD n = coxeterElement (CartanMatrix.D n) := (rfl)
 
 /-! ### One-degenerate orders of the classical diagrams -/
 
-/-- `List.finRange n` is a one-degenerate order of the Dynkin diagram of `CartanMatrix.A n`. -/
+/-- {lean}`List.finRange n` is a one-degenerate order of the Dynkin diagram of
+{lean}`CartanMatrix.A n`. -/
 theorem isOneDegenerateOrder_A (n : ℕ) :
     List.IsOneDegenerateOrder (fun i j : Fin n => CartanMatrix.A n i j ≠ 0) (List.finRange n) := by
   refine List.isOneDegenerateOrder_finRange fun z x y hxz hyz h1 h2 => Fin.ext ?_
@@ -116,7 +144,8 @@ theorem isOneDegenerateOrder_A (n : ℕ) :
   simp only [CartanMatrix.A, Matrix.of_apply, Fin.ext_iff] at h1 h2
   split_ifs at h1 h2 <;> omega
 
-/-- `List.finRange n` is a one-degenerate order of the Dynkin diagram of `CartanMatrix.B n`. -/
+/-- {lean}`List.finRange n` is a one-degenerate order of the Dynkin diagram of
+{lean}`CartanMatrix.B n`. -/
 theorem isOneDegenerateOrder_B (n : ℕ) :
     List.IsOneDegenerateOrder (fun i j : Fin n => CartanMatrix.B n i j ≠ 0) (List.finRange n) := by
   refine List.isOneDegenerateOrder_finRange fun z x y hxz hyz h1 h2 => Fin.ext ?_
@@ -124,7 +153,8 @@ theorem isOneDegenerateOrder_B (n : ℕ) :
   simp only [CartanMatrix.B, Matrix.of_apply, Fin.ext_iff] at h1 h2
   split_ifs at h1 h2 <;> omega
 
-/-- `List.finRange n` is a one-degenerate order of the Dynkin diagram of `CartanMatrix.C n`. -/
+/-- {lean}`List.finRange n` is a one-degenerate order of the Dynkin diagram of
+{lean}`CartanMatrix.C n`. -/
 theorem isOneDegenerateOrder_C (n : ℕ) :
     List.IsOneDegenerateOrder (fun i j : Fin n => CartanMatrix.C n i j ≠ 0) (List.finRange n) := by
   refine List.isOneDegenerateOrder_finRange fun z x y hxz hyz h1 h2 => Fin.ext ?_
@@ -132,9 +162,9 @@ theorem isOneDegenerateOrder_C (n : ℕ) :
   simp only [CartanMatrix.C, Matrix.of_apply, Fin.ext_iff] at h1 h2
   split_ifs at h1 h2 <;> omega
 
-/-- The reversed list `(List.finRange n).reverse` is a one-degenerate order of the Dynkin diagram
-of `CartanMatrix.D n`, whose branch node `2` has the two earlier fork nodes `0` and `1` as
-neighbours. -/
+/-- The reversed list {lean}`(List.finRange n).reverse` is a one-degenerate order of the Dynkin
+diagram of {lean}`CartanMatrix.D n`, whose branch node $`2` has the two earlier fork nodes $`0` and
+$`1` as neighbours. -/
 theorem isOneDegenerateOrder_D (n : ℕ) :
     List.IsOneDegenerateOrder (fun i j : Fin n => CartanMatrix.D n i j ≠ 0)
       (List.finRange n).reverse := by
@@ -146,11 +176,13 @@ theorem isOneDegenerateOrder_D (n : ℕ) :
 
 /-! ### Shared matrix helpers: unimodular difference basis and shifts -/
 
-/-- Unit lower-triangular basis `ε₀ - ε₁, …, ε_{m-2} - ε_{m-1}, ε_{m-1}` of `ℤᵐ`. -/
+/-- Unit lower-triangular basis
+$`\varepsilon_0 - \varepsilon_1, \ldots, \varepsilon_{m-2} - \varepsilon_{m-1}, \varepsilon_{m-1}`
+of $`\mathbb{Z}^m`. -/
 private def diffBasis (m : ℕ) : Matrix (Fin m) (Fin m) ℤ :=
   Matrix.of fun p q => if p = q then 1 else if p.val = q.val + 1 then -1 else 0
 
-/-- Explicit inverse of `diffBasis m`: lower-triangular matrix of ones. -/
+/-- Explicit inverse of {lean}`diffBasis m`: lower-triangular matrix of ones. -/
 private def sumBasis (m : ℕ) : Matrix (Fin m) (Fin m) ℤ :=
   Matrix.of fun r p => if p.val ≤ r.val then 1 else 0
 
@@ -194,7 +226,9 @@ private theorem permMatrixHom_finRotate_mul_eq {m k : ℕ}
     permCoxeterSystem_wordProd_finRange (n := m + 1)
   rwa [← List.map_map, ← map_list_prod, ← permCoxeterSystem_wordProd (n := m + 1), hrot] at hprod
 
-/-- Negacyclic shift matrix on `Fin n`: `ε₀ ↦ ε₁ ↦ ⋯ ↦ ε_{n-1} ↦ -ε₀`. -/
+/-- Negacyclic shift matrix on {lean}`Fin n`:
+$`\varepsilon_0 \mapsto \varepsilon_1 \mapsto \cdots \mapsto \varepsilon_{n-1} \mapsto -\varepsilon_0`.
+-/
 private def negShift (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun p q =>
     if q.val + 1 < n then (if p.val = q.val + 1 then 1 else 0)
@@ -271,9 +305,10 @@ private theorem orderOf_negShift {n : ℕ} (hn : 0 < n) : orderOf (negShift n) =
         h0 (by omega) (by omega)] at hv
       omega
 
-/-! ### Type `A` -/
+/-! ### Type $`A` -/
 
-/-- Upper block-triangular matrix on `Fin (n + 1)` extending `reflMatrix (CartanMatrix.A n) i`. -/
+/-- Upper block-triangular matrix on {lean}`Fin (n + 1)` extending
+{lean}`reflMatrix (CartanMatrix.A n) i`. -/
 private def extReflA {n : ℕ} (i : Fin n) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   reindex (finSumFinEquiv (m := n) (n := 1)) (finSumFinEquiv (m := n) (n := 1))
     (fromBlocks (reflMatrix (CartanMatrix.A n) i)
@@ -333,8 +368,8 @@ private theorem permMatrixHom_finRotate_mul_diffBasis (n : ℕ) :
   permMatrixHom_finRotate_mul_eq (diffBasis (n + 1)) extReflA
     permMatrixHom_transposition_mul_diffBasis
 
-/-- **Characteristic polynomial of the type `A` Coxeter element**: `1 + X + ⋯ + X ^ n` for every
-rank `n` (including `n = 0`). -/
+/-- *Characteristic polynomial of the type $`A` Coxeter element*: $`1 + X + \cdots + X^n` for every
+rank {lean}`n` (including $`n = 0`). -/
 theorem charpoly_coxA (n : ℕ) :
     (coxA n).charpoly = ∑ k ∈ Finset.range (n + 1), X ^ k := by
   obtain ⟨B, hB⟩ := list_prod_extReflA (List.finRange n)
@@ -348,13 +383,13 @@ theorem charpoly_coxA (n : ℕ) :
   rw [h1, ← geom_sum_mul X (n + 1)] at hc
   exact mul_right_cancel₀ (by simpa using X_sub_C_ne_zero (1 : ℤ)) hc
 
-/-- The empty type `A₀` Coxeter element has order `1`. -/
+/-- The empty type $`A_0` Coxeter element has order $`1`. -/
 @[simp]
 theorem orderOf_coxA_zero : orderOf (coxA 0) = 1 := by
   rw [Subsingleton.elim (coxA 0) 1, orderOf_one]
 
-/-- **The Coxeter number of `Aₙ` (`0 < n`) is `n + 1`**: the Coxeter element of `CartanMatrix.A n`
-has order `n + 1`. -/
+/-- *The Coxeter number of $`A_n` ($`0 < n`) is $`n + 1`*: the Coxeter element of
+{lean}`CartanMatrix.A n` has order $`n + 1`. -/
 theorem orderOf_coxA {n : ℕ} (hn : 0 < n) : orderOf (coxA n) = n + 1 := by
   have hint := permMatrixHom_finRotate_mul_diffBasis n
   obtain ⟨B, hB⟩ := list_prod_extReflA (List.finRange n)
@@ -385,9 +420,9 @@ theorem orderOf_coxA {n : ℕ} (hn : 0 < n) : orderOf (coxA n) = n + 1 := by
       diffBasis, Matrix.of_apply, Fin.ext_iff, Fin.val_castAdd, Fin.val_zero, hval] at h0
     split_ifs at h0 <;> omega
 
-/-! ### Type `B` -/
+/-! ### Type $`B` -/
 
-/-- Sign-flip matrix negating the last coordinate `Fin.last m` of `ℤ^{m+1}`. -/
+/-- Sign-flip matrix negating the last coordinate {lean}`Fin.last m` of $`\mathbb{Z}^{m+1}`. -/
 private def lastFlip (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ :=
   diagonal fun p => if p = Fin.last m then -1 else 1
 
@@ -433,23 +468,23 @@ private theorem negShift_mul_diffBasis_eq_diffBasis_mul_coxB (m : ℕ) :
     List.map_singleton, List.prod_singleton, List.map_map]
   rfl
 
-/-- The empty type `B₀` Coxeter element has characteristic polynomial `1`. -/
+/-- The empty type $`B_0` Coxeter element has characteristic polynomial $`1`. -/
 theorem charpoly_coxB_zero : (coxB 0).charpoly = 1 := by simp
 
-/-- **Characteristic polynomial of the type `B` Coxeter element** (`0 < n`): `X ^ n + 1`. -/
+/-- *Characteristic polynomial of the type $`B` Coxeter element* ($`0 < n`): $`X^n + 1`. -/
 theorem charpoly_coxB {n : ℕ} (hn : 0 < n) : (coxB n).charpoly = X ^ n + 1 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact (Matrix.charpoly_eq_of_mul_eq_mul (isLeftRegular_det_diffBasis (m + 1)).ne_zero
     (negShift_mul_diffBasis_eq_diffBasis_mul_coxB m)).symm.trans
     (charpoly_negShift (Nat.succ_pos m))
 
-/-- The empty type `B₀` Coxeter element has order `1`. -/
+/-- The empty type $`B_0` Coxeter element has order $`1`. -/
 @[simp]
 theorem orderOf_coxB_zero : orderOf (coxB 0) = 1 := by
   rw [Subsingleton.elim (coxB 0) 1, orderOf_one]
 
-/-- **The Coxeter number of `Bₙ` (`0 < n`) is `2 * n`**: the Coxeter element of `CartanMatrix.B n`
-has order `2 * n`. -/
+/-- *The Coxeter number of $`B_n` ($`0 < n`) is $`2 \cdot n`*: the Coxeter element of
+{lean}`CartanMatrix.B n` has order $`2 \cdot n`. -/
 theorem orderOf_coxB {n : ℕ} (hn : 0 < n) : orderOf (coxB n) = 2 * n := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact (SemiconjBy.orderOf_eq_of_isRegular
@@ -457,9 +492,10 @@ theorem orderOf_coxB {n : ℕ} (hn : 0 < n) : orderOf (coxB n) = 2 * n := by
     (negShift_mul_diffBasis_eq_diffBasis_mul_coxB m).symm).trans
     (orderOf_negShift (Nat.succ_pos m))
 
-/-! ### Type `C` -/
+/-! ### Type {name}`C` -/
 
-/-- Diagonal matrix `diag(1, …, 1, 2)` intertwining `CartanMatrix.C n` and `CartanMatrix.B n`. -/
+/-- Diagonal matrix $`\operatorname{diag}(1, \ldots, 1, 2)` intertwining {lean}`CartanMatrix.C n`
+and {lean}`CartanMatrix.B n`. -/
 private def diagBC (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   diagonal fun i => if i.val + 1 = n then 2 else 1
 
@@ -479,45 +515,47 @@ private theorem det_diagBC_ne_zero (n : ℕ) : (diagBC n).det ≠ 0 := by
   intro i _
   split_ifs <;> norm_num
 
-/-- The Coxeter elements of `CartanMatrix.C n` and `CartanMatrix.B n` have the same order for every
-`n`. -/
+/-- The Coxeter elements of {lean}`CartanMatrix.C n` and {lean}`CartanMatrix.B n` have the same
+order for every {lean}`n`. -/
 theorem orderOf_coxC_eq_orderOf_coxB (n : ℕ) : orderOf (coxC n) = orderOf (coxB n) :=
   SemiconjBy.orderOf_eq_of_isRegular
     (isRegular_of_isLeftRegular_det (IsRegular.of_ne_zero' (det_diagBC_ne_zero n)).left)
     (diagBC_mul_coxC n)
 
-/-- The Coxeter elements of `CartanMatrix.C n` and `CartanMatrix.B n` have the same characteristic
-polynomial for every `n`. -/
+/-- The Coxeter elements of {lean}`CartanMatrix.C n` and {lean}`CartanMatrix.B n` have the same
+characteristic polynomial for every {lean}`n`. -/
 theorem charpoly_coxC_eq_charpoly_coxB (n : ℕ) : (coxC n).charpoly = (coxB n).charpoly :=
   (Matrix.charpoly_eq_of_mul_eq_mul (det_diagBC_ne_zero n) (diagBC_mul_coxC n).symm).symm
 
-/-- The empty type `C₀` Coxeter element has order `1`. -/
+/-- The empty type $`C_0` Coxeter element has order $`1`. -/
 @[simp]
 theorem orderOf_coxC_zero : orderOf (coxC 0) = 1 := by
   rw [orderOf_coxC_eq_orderOf_coxB, orderOf_coxB_zero]
 
-/-- **The Coxeter number of `Cₙ` (`0 < n`) is `2 * n`**: the Coxeter element of `CartanMatrix.C n`
-has order `2 * n`. -/
+/-- *The Coxeter number of $`C_n` ($`0 < n`) is $`2 \cdot n`*: the Coxeter element of
+{lean}`CartanMatrix.C n` has order $`2 \cdot n`. -/
 theorem orderOf_coxC {n : ℕ} (hn : 0 < n) : orderOf (coxC n) = 2 * n :=
   (orderOf_coxC_eq_orderOf_coxB n).trans (orderOf_coxB hn)
 
-/-- The empty type `C₀` Coxeter element has characteristic polynomial `1`. -/
+/-- The empty type $`C_0` Coxeter element has characteristic polynomial $`1`. -/
 theorem charpoly_coxC_zero : (coxC 0).charpoly = 1 := by simp
 
-/-- **Characteristic polynomial of the type `C` Coxeter element** (`0 < n`): `X ^ n + 1`. -/
+/-- *Characteristic polynomial of the type {name}`C` Coxeter element* ($`0 < n`): $`X^n + 1`. -/
 theorem charpoly_coxC {n : ℕ} (hn : 0 < n) : (coxC n).charpoly = X ^ n + 1 :=
   (charpoly_coxC_eq_charpoly_coxB n).trans (charpoly_coxB hn)
 
-/-! ### Type `D` -/
+/-! ### Type $`D` -/
 
-/-- Simple-root columns `ε₀ - ε₁, …, εₘ - ε_{m+1}, εₘ + ε_{m+1}` of `D_{m+2}` in `ℤ^{m+2}`. -/
+/-- Simple-root columns
+$`\varepsilon_0 - \varepsilon_1, \ldots, \varepsilon_m - \varepsilon_{m+1}, \varepsilon_m + \varepsilon_{m+1}`
+of $`D_{m+2}` in $`\mathbb{Z}^{m+2}`. -/
 private def basisD (m : ℕ) : Matrix (Fin (m + 2)) (Fin (m + 2)) ℤ :=
   diffBasis (m + 2) *
     Matrix.of fun p q =>
       if p = q then (if q.val = m + 1 then 2 else 1)
       else if p.val = m ∧ q.val = m + 1 then 1 else 0
 
-/-- Integer quasi-inverse of `basisD m`, satisfying `adjBasisD m * basisD m = 2 • 1`. -/
+/-- Integer quasi-inverse of {lean}`basisD m`, satisfying {lean}`adjBasisD m * basisD m = 2 • 1`. -/
 private def adjBasisD (m : ℕ) : Matrix (Fin (m + 2)) (Fin (m + 2)) ℤ :=
   (Matrix.of fun p q =>
     if p = q then (if q.val = m + 1 then 1 else 2)
@@ -578,7 +616,8 @@ private theorem isLeftRegular_det_basisD (m : ℕ) : IsLeftRegular (basisD m).de
   isLeftRegular_det_right_of_mul_eq_smul_one (IsRegular.of_ne_zero' two_ne_zero).left
     (adjBasisD_mul_basisD m)
 
-/-- The entries of `CartanMatrix.D n`, with the edge condition written as a single disjunction. -/
+/-- The entries of {lean}`CartanMatrix.D n`, with the edge condition written as a single
+disjunction. -/
 private lemma cartanMatrixD_apply_eq_ite (n : ℕ) (i j : Fin n) :
     CartanMatrix.D n i j = if i = j then 2 else
       if ¬ n ≤ 2 ∧ ((i.val = 2 ∧ j.val < 2) ∨ (j.val = 2 ∧ i.val < 2) ∨
@@ -586,13 +625,13 @@ private lemma cartanMatrixD_apply_eq_ite (n : ℕ) (i j : Fin n) :
   simp only [CartanMatrix.D, Matrix.of_apply]
   split_ifs <;> omega
 
-/-- `CartanMatrix.D n` read in Bourbaki's order, the reverse of its own: the fork nodes are
-`n - 2` and `n - 1`, and the chain runs from `0` to the branch node `n - 3`. -/
+/-- {lean}`CartanMatrix.D n` read in Bourbaki's order, the reverse of its own: the fork nodes are
+$`n - 2` and $`n - 1`, and the chain runs from $`0` to the branch node $`n - 3`. -/
 private def cartanMatrixDB (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   (CartanMatrix.D n).submatrix Fin.rev Fin.rev
 
-/-- The Coxeter element of `cartanMatrixDB n`, the product of the simple reflections of `Dₙ` in
-Bourbaki's order. -/
+/-- The Coxeter element of {lean}`cartanMatrixDB n`, the product of the simple reflections of $`D_n`
+in Bourbaki's order. -/
 private def coxDB (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := coxeterElement (cartanMatrixDB n)
 
 private theorem cartanMatrix_D_apply_succ_succ (m : ℕ) (i j : Fin (m + 2)) :
@@ -612,8 +651,9 @@ private theorem cartanMatrix_D_apply_succ_succ (m : ℕ) (i j : Fin (m + 2)) :
   generalize (j.rev : ℕ) = b at hjr ⊢
   split_ifs <;> omega
 
-/-- Reflection across `(εₘ + ε_{m+1})⊥` in `ℤ^{m+2}`: fixes `εₖ` (`k < m`) and sends
-`εₘ ↦ -ε_{m+1}`, `ε_{m+1} ↦ -εₘ`. -/
+/-- Reflection across $`(\varepsilon_m + \varepsilon_{m+1})\bot` in $`\mathbb{Z}^{m+2}`: fixes
+$`\varepsilon_k` ($`k < m`) and sends $`\varepsilon_m \mapsto -\varepsilon_{m+1}`,
+$`\varepsilon_{m+1} \mapsto -\varepsilon_m`. -/
 private def forkFlip (m : ℕ) : Matrix (Fin (m + 2)) (Fin (m + 2)) ℤ :=
   Matrix.of fun p q =>
     if p.val < m then (if p = q then 1 else 0)
@@ -665,7 +705,8 @@ private theorem forkFlip_mul_basisD (m : ℕ) :
   · simp [hq1, basisD_apply]; split_ifs <;> omega
   · simp [hq1, show q.val < m + 1 by omega, basisD_apply, Fin.ext_iff]; split_ifs <;> omega
 
-/-- Block-diagonal model `fromBlocks (negShift (m + 1)) 0 0 (-1)` of `coxD (m + 2)`. -/
+/-- Block-diagonal model $`\operatorname{fromBlocks}(\operatorname{negShift}(m + 1), 0, 0, -1)` of
+{lean}`coxD (m + 2)`. -/
 private def modelD (m : ℕ) : Matrix (Fin (m + 2)) (Fin (m + 2)) ℤ :=
   reindex (finSumFinEquiv (m := m + 1) (n := 1)) (finSumFinEquiv (m := m + 1) (n := 1))
     (fromBlocks (negShift (m + 1)) 0 0 (-1 : Matrix (Fin 1) (Fin 1) ℤ))
@@ -699,11 +740,11 @@ private theorem modelD_mul_basisD_eq_basisD_mul_coxD (m : ℕ) :
     List.prod_append, List.map_singleton, List.prod_singleton, List.map_map]
   rfl
 
-/-- The empty type `D₀` Coxeter element has characteristic polynomial `1`. -/
+/-- The empty type $`D_0` Coxeter element has characteristic polynomial $`1`. -/
 theorem charpoly_coxD_zero : (coxD 0).charpoly = 1 := by simp
 
-/-- The degenerate rank-`1` type `D₁` Coxeter element (`-1`) has characteristic polynomial
-`X + 1`. -/
+/-- The degenerate rank-$`1` type $`D_1` Coxeter element ($`-1`) has characteristic polynomial
+$`X + 1`. -/
 @[simp]
 theorem charpoly_coxD_one : (coxD 1).charpoly = X + 1 := by
   have h1 : coxD 1 = -1 := by decide
@@ -718,7 +759,7 @@ private theorem charpoly_coxDB (m : ℕ) :
   congr 1
   rw [Matrix.charpoly, Matrix.det_fin_one]; simp [sub_neg_eq_add]
 
-/-- A simple reflection with diagonal entry `2` is an involution. -/
+/-- A simple reflection with diagonal entry $`2` is an involution. -/
 private theorem reflMatrix_mul_self {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (i : Fin n)
     (h : A i i = 2) : reflMatrix A i * reflMatrix A i = 1 := by
   ext k j
@@ -737,14 +778,15 @@ private theorem prod_map_reverse_mul_prod_map {α M : Type*} [Monoid M] (f : α 
       List.prod_cons, List.map_nil, List.prod_nil, mul_one]
     rw [mul_assoc, ← mul_assoc (f a), hf, one_mul, ih]
 
-/-- The product of the simple reflections of `CartanMatrix.D n` in reversed order. -/
+/-- The product of the simple reflections of {lean}`CartanMatrix.D n` in reversed order. -/
 private def coxDRev (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   (((List.finRange n).reverse).map (reflMatrix (CartanMatrix.D n))).prod
 
 private theorem coxDRev_mul_coxD (n : ℕ) : coxDRev n * coxD n = 1 :=
   prod_map_reverse_mul_prod_map _ (fun i ↦ reflMatrix_mul_self _ i (CartanMatrix.D_diag n i)) _
 
-/-- The Bourbaki-ordered Coxeter element is the reversed product, reindexed along `Fin.rev`. -/
+/-- The Bourbaki-ordered Coxeter element is the reversed product, reindexed along {name}`Fin.rev`.
+-/
 private theorem coxDB_eq_reindex (n : ℕ) :
     coxDB n = reindexAlgEquiv ℤ ℤ Fin.revPerm (coxDRev n) := by
   rw [coxDRev, map_list_prod, List.map_map, coxDB, coxeterElement, List.finRange_reverse,
@@ -755,10 +797,10 @@ private theorem coxDB_eq_reindex (n : ℕ) :
     cartanMatrixDB]
   exact reflMatrix_submatrix (CartanMatrix.D n) Fin.revPerm i
 
-/-- **Characteristic polynomial of the type `D` Coxeter element** (`2 ≤ n`):
-`(X ^ (n - 1) + 1) * (X + 1)`. Holds for `D₂ = A₁ × A₁` and `D₃ = A₃` as well as `n ≥ 4`. The
-Bourbaki-ordered model computes the Coxeter element of `CartanMatrix.D n` with its factors in
-reversed order, which is the inverse; that polynomial is its own reverse. -/
+/-- *Characteristic polynomial of the type $`D` Coxeter element* ($`2 \le n`):
+$`(X^{n - 1} + 1) \cdot (X + 1)`. Holds for $`D_2 = A_1 \times A_1` and $`D_3 = A_3` as well as
+$`n \ge 4`. The Bourbaki-ordered model computes the Coxeter element of {lean}`CartanMatrix.D n` with
+its factors in reversed order, which is the inverse; that polynomial is its own reverse. -/
 theorem charpoly_coxD {n : ℕ} (hn : 2 ≤ n) :
     (coxD n).charpoly = (X ^ (n - 1) + 1) * (X + 1) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
@@ -783,12 +825,12 @@ theorem charpoly_coxD {n : ℕ} (hn : 2 ≤ n) :
     rw [← Ring.inverse_pow, h1]
   rw [hu, map_pow, map_neg, map_one, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_mul]
 
-/-- The empty type `D₀` Coxeter element has order `1`. -/
+/-- The empty type $`D_0` Coxeter element has order $`1`. -/
 @[simp]
 theorem orderOf_coxD_zero : orderOf (coxD 0) = 1 := by
   rw [Subsingleton.elim (coxD 0) 1, orderOf_one]
 
-/-- The degenerate rank-`1` type `D₁` Coxeter element (`-1`) has order `2`. -/
+/-- The degenerate rank-$`1` type $`D_1` Coxeter element ($`-1`) has order $`2`. -/
 @[simp]
 theorem orderOf_coxD_one : orderOf (coxD 1) = 2 :=
   (orderOf_eq_iff (by norm_num)).mpr ⟨by decide +kernel, by decide +kernel⟩
@@ -807,8 +849,8 @@ private theorem orderOf_modelD (m : ℕ) : orderOf (modelD m) = 2 * (m + 1) := b
     have hle := orderOf_le_of_pow_eq_one hpos h11
     rw [orderOf_negShift (Nat.succ_pos m)] at hle; omega
 
-/-- **The Coxeter number of `Dₙ` (`2 ≤ n`) is `2 * (n - 1)`**: the Coxeter element of
-`CartanMatrix.D n` has order `2 * (n - 1)`. -/
+/-- *The Coxeter number of $`D_n` ($`2 \le n`) is $`2 \cdot (n - 1)`*: the Coxeter element of
+{lean}`CartanMatrix.D n` has order $`2 \cdot (n - 1)`. -/
 theorem orderOf_coxD {n : ℕ} (hn : 2 ≤ n) : orderOf (coxD n) = 2 * (n - 1) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
   have hsub : m + 2 - 1 = m + 1 := rfl

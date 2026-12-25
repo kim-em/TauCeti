@@ -9,12 +9,14 @@ public import Mathlib.RingTheory.Nilpotent.Exp
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.Polynomial.Coeff
 
+set_option doc.verso true
+
 /-!
 # Coefficients of a polynomial matrix exponential
 
-For a nilpotent matrix `M`, the coefficient of degree `m` in `exp(tM)` is `Mᵐ / m!`.
-In particular, the curve has velocity `M` at zero.
-This entrywise coefficient calculation uses the finite exponential `IsNilpotent.exp` and
+For a nilpotent matrix $`M`, the coefficient of degree $`m` in $`\exp(tM)` is $`M^m / m!`.
+In particular, the curve has velocity $`M` at zero.
+This entrywise coefficient calculation uses the finite exponential {name}`IsNilpotent.exp` and
 works over every commutative ring with a rational module structure, including nonreduced rings.
 -/
 
@@ -22,7 +24,7 @@ public section
 
 open scoped Polynomial
 
-/-- The coefficient of `tᵐ` in the polynomial exponential `exp(tX)` is `Xᵐ / m!`. -/
+/-- The coefficient of $`t^m` in the polynomial exponential $`\exp(tX)` is $`X^m / m!`. -/
 @[simp↓]
 theorem Matrix.coeff_exp_X_smul_C_mapMatrix
     {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [Module ℚ R]
@@ -42,7 +44,7 @@ theorem Matrix.coeff_exp_X_smul_C_mapMatrix
     · rw [Polynomial.coeff_C_of_ne_zero (by omega), smul_zero]
     · exact smul_zero _
 
-/-- The linear coefficient of the polynomial exponential `exp(tX)` is `X`. -/
+/-- The linear coefficient of the polynomial exponential $`\exp(tX)` is {lean}`X`. -/
 @[simp↓ high]
 theorem Matrix.coeff_one_exp_X_smul_C_mapMatrix
     {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [Module ℚ R]

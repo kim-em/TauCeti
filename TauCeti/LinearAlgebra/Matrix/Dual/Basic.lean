@@ -12,43 +12,52 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 -- `LinearMap.IsPerfPair` occurs in the statement below.
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import Mathlib.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dot product on `ι → R` is a perfect pairing
+# The dot product on $`\iota \to R` is a perfect pairing
 
-Mathlib's `dotProductEquiv` identifies `ι → R`, for `ι` finite, with its own dual under the dot
-product. This file records the symmetry and perfectness of this pairing, so that the dot product
-may be used directly as the pairing of a `RootPairing` or a `RootDatum` on `ι → R`.
+Mathlib's {name}`dotProductEquiv` identifies $`\iota \to R`, for $`\iota` finite, with its own dual
+under the dot product. This file records the symmetry and perfectness of this pairing, so that the
+dot product may be used directly as the pairing of a
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.Defs")}`RootPairing` or a
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.Defs")}`RootDatum` on $`\iota \to R`.
 
-Through the same identification, a linear equivalence `f : (ι → R) ≃ₗ[R] (κ → R)` has a
-contragredient `f.dotProductContragredient`, the equivalence `g` with `g y ⬝ᵥ f x = y ⬝ᵥ x`. In
-matrix terms it is the inverse transpose of `f`. It describes how a linear change of coordinates
-acts on orthogonal complements for the dot product, for instance on the dual of a linear code.
+Through the same identification, a linear equivalence $`f` from $`\iota \to R` to $`\kappa \to R`
+has a contragredient {forward}`LinearEquiv.dotProductContragredient` of $`f`, the equivalence $`g`
+with $`g(y) \cdot f(x) = y \cdot x`. In matrix terms it is the inverse transpose of $`f`. It
+describes how a linear change of coordinates acts on orthogonal complements for the dot product, for
+instance on the dual of a linear code.
 
-For general bases, a linear map `g` whose matrix is the transpose of the matrix of `f` is the dual
-map of `f` once the bases of the source and target of `g` are identified with the dual bases of
-those of `f` (`LinearMap.toMatrix_eq_transpose_iff`). This is the converse reading of Mathlib's
-`LinearMap.toMatrix_transpose`, and describes a based dual complex in coordinates.
+For general bases, a linear map $`g` whose matrix is the transpose of the matrix of $`f` is the dual
+map of $`f` once the bases of the source and target of $`g` are identified with the dual bases of
+those of $`f` ({forward}`LinearMap.toMatrix_eq_transpose_iff`). This is the converse reading of
+Mathlib's {name}`LinearMap.toMatrix_transpose`, and describes a based dual complex in coordinates.
 
 ## Main results
 
-* `TauCeti.dotProductBilin_isPerfPair`: the dot product `dotProductBilin R R` on `ι → R` is a
-  perfect pairing of that module with itself. It is not zero when `ι` is nonempty and `R` is
-  nontrivial (`TauCeti.dotProductBilin_ne_zero`).
-* `TauCeti.isSymm_dotProductBilin`: the standard dot-product bilinear form is symmetric.
-  The instance `TauCeti.fact_isSymm_dotProductBilin` gives this fact as `Fact`.
-* `TauCeti.linearIndependent_of_dotProduct_diagonal`: a family whose dot products against a second
-  family vanish off the diagonal and are right-regular on it is linearly independent.
-* `Matrix.dotProductEquiv_transpose_mulVec`: dot-product duality turns multiplication by `Aᵀ`
-  into the dual map of multiplication by a rectangular matrix `A`.
-* `LinearEquiv.dotProductContragredient`: the contragredient of a linear equivalence for the dot
-  product, characterized by `LinearEquiv.eq_dotProductContragredient_iff`, with matrix computed by
-  `LinearEquiv.toMatrix'_dotProductContragredient`. Taking contragredients is involutive and
-  compatible with composition and inversion. On invertible square matrices over a commutative
-  ring it is `Matrix.GeneralLinearGroup.inverseTranspose`; here it acts on linear equivalences
-  between possibly different coordinate spaces over a commutative semiring.
-* `LinearMap.toMatrix_eq_transpose_iff`: a map whose matrix is the transpose of the matrix of `f`
-  is the dual map of `f` under the identifications of the bases with dual bases.
+* {forward}`TauCeti.dotProductBilin_isPerfPair`: the dot product
+  $`\operatorname{dotProductBilin}(R, R)` on $`\iota \to R` is a perfect pairing of that module with
+  itself. It is not zero when $`\iota` is nonempty and $`R` is nontrivial
+  ({forward}`TauCeti.dotProductBilin_ne_zero`).
+* {forward}`TauCeti.isSymm_dotProductBilin`: the standard dot-product bilinear form is symmetric.
+  The instance {forward}`TauCeti.fact_isSymm_dotProductBilin` gives this fact as {name}`Fact`.
+* {forward}`TauCeti.linearIndependent_of_dotProduct_diagonal`: a family whose dot products against a
+  second family vanish off the diagonal and are right-regular on it is linearly independent.
+* {forward}`Matrix.dotProductEquiv_transpose_mulVec`: dot-product duality turns multiplication by
+  $`A^T` into the dual map of multiplication by a rectangular matrix $`A`.
+* {forward}`LinearEquiv.dotProductContragredient`: the contragredient of a linear equivalence for
+  the dot product, characterized by {forward}`LinearEquiv.eq_dotProductContragredient_iff`, with
+  matrix computed by {forward}`LinearEquiv.toMatrix'_dotProductContragredient`. Taking
+  contragredients is involutive and compatible with composition and inversion. On invertible square
+  matrices over a commutative ring it is
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose")}`Matrix.GeneralLinearGroup.inverseTranspose`;
+  here it acts on linear equivalences between possibly different coordinate spaces over a
+  commutative semiring.
+* {forward}`LinearMap.toMatrix_eq_transpose_iff`: a map whose matrix is the transpose of the matrix
+  of $`f` is the dual map of $`f` under the identifications of the bases with dual bases.
 -/
 
 public section
@@ -57,8 +66,8 @@ namespace TauCeti
 
 open _root_.Matrix
 
-/-- Over a commutative semiring, the dot product on `ι → R` is a perfect pairing of that module
-with itself: it is Mathlib's `dotProductEquiv` read as a bilinear map. -/
+/-- Over a commutative semiring, the dot product on $`\iota \to R` is a perfect pairing of that
+module with itself: it is Mathlib's {name}`dotProductEquiv` read as a bilinear map. -/
 instance dotProductBilin_isPerfPair (R ι : Type*) [CommSemiring R] [Fintype ι] :
     (dotProductBilin R R : (ι → R) →ₗ[R] (ι → R) →ₗ[R] R).IsPerfPair := by
   classical
@@ -69,8 +78,9 @@ instance dotProductBilin_isPerfPair (R ι : Type*) [CommSemiring R] [Fintype ι]
   rw [h]
   infer_instance
 
-/-- Over a nontrivial commutative semiring, the dot product on `ι → R` is not the zero bilinear
-map when `ι` is nonempty: it is a perfect pairing of a nontrivial module with itself. -/
+/-- Over a nontrivial commutative semiring, the dot product on $`\iota \to R` is not the zero
+bilinear map when {lean}`ι` is nonempty: it is a perfect pairing of a nontrivial module with itself.
+-/
 theorem dotProductBilin_ne_zero {R ι : Type*} [CommSemiring R] [Nontrivial R] [Fintype ι]
     [Nonempty ι] : (dotProductBilin R R : (ι → R) →ₗ[R] (ι → R) →ₗ[R] R) ≠ 0 :=
   (dotProductBilin_isPerfPair R ι).nondegenerate.1.ne_zero
@@ -83,21 +93,21 @@ theorem isSymm_dotProductBilin {R ι : Type*} [CommSemiring R] [Fintype ι] :
   intro x y
   simpa only [RingHom.id_apply, dotProductBilin_apply_apply] using dotProduct_comm x y
 
-/-- The symmetry of the dot product on `ι → R` as an instance, for constructions that take the
-symmetry of a bilinear form as `Fact`. -/
+/-- The symmetry of the dot product on $`\iota \to R` as an instance, for constructions that take
+the symmetry of a bilinear form as {name}`Fact`. -/
 instance fact_isSymm_dotProductBilin {R ι : Type*} [CommSemiring R] [Fintype ι] :
     Fact (LinearMap.BilinForm.IsSymm (dotProductBilin R R : LinearMap.BilinForm R (ι → R))) :=
   ⟨isSymm_dotProductBilin⟩
 
-/-- **A family paired diagonally by a second family is linearly independent.** If `v i ⬝ᵥ w j`
-vanishes whenever `i ≠ j` and right multiplication by `v i ⬝ᵥ w i` is injective, the `v i` are
-linearly independent. If right multiplication by every nonzero element is injective
-(`IsRightCancelMulZero R`, as over a ring without zero divisors or over `ℕ`), nonzero diagonal
-entries suffice; in particular, this applies over `ℤ` with diagonal `2`. Absence of zero divisors
-alone does not suffice over a semiring. The semiring may have zero divisors away from the chosen
-diagonal entries.
-The family index `κ` is arbitrary — neither finite nor decidable — and unrelated to the coordinate
-index `ι`; the scalars need neither commute nor have additive inverses. -/
+/-- *A family paired diagonally by a second family is linearly independent.* If $`v(i) \cdot w(j)`
+vanishes whenever $`i \ne j` and right multiplication by $`v(i) \cdot w(i)` is injective, the
+$`v(i)` are linearly independent. If right multiplication by every nonzero element is injective
+({lean}`IsRightCancelMulZero R`, as over a ring without zero divisors or over $`\mathbb{N}`),
+nonzero diagonal entries suffice; in particular, this applies over $`\mathbb{Z}` with diagonal $`2`.
+Absence of zero divisors alone does not suffice over a semiring. The semiring may have zero divisors
+away from the chosen diagonal entries. The family index {lean}`κ` is arbitrary — neither finite nor
+decidable — and unrelated to the coordinate index {lean}`ι`; the scalars need neither commute nor
+have additive inverses. -/
 theorem linearIndependent_of_dotProduct_diagonal {κ ι R : Type*}
     [Fintype ι] [Semiring R] {v w : κ → ι → R} {c : κ → R}
     (hc : ∀ i, IsRightRegular (c i)) (hdiag : ∀ i, v i ⬝ᵥ w i = c i)
@@ -115,8 +125,8 @@ end TauCeti
 
 namespace Matrix
 
-/-- Dot-product duality turns multiplication by `Aᵀ` into the dual map of multiplication by
-`A`, for a rectangular matrix `A`. -/
+/-- Dot-product duality turns multiplication by $`A^T` into the dual map of multiplication by
+{lean}`A`, for a rectangular matrix {lean}`A`. -/
 theorem dotProductEquiv_transpose_mulVec {m n R : Type*} [Fintype m] [DecidableEq m] [Fintype n]
     [DecidableEq n] [CommSemiring R] (A : Matrix m n R) (y : m → R) :
     dotProductEquiv R n (Aᵀ *ᵥ y) = (mulVecLin A).dualMap (dotProductEquiv R m y) := by
@@ -135,15 +145,16 @@ open Matrix
 variable {R ι κ μ : Type*} [CommSemiring R] [Fintype ι] [Fintype κ] [Fintype μ]
   [DecidableEq ι] [DecidableEq κ] [DecidableEq μ]
 
-/-- The contragredient of a linear equivalence `f : (ι → R) ≃ₗ[R] (κ → R)` for the dot product:
-the linear equivalence `g` with `g y ⬝ᵥ f x = y ⬝ᵥ x` for all `x` and `y`
-(`LinearEquiv.eq_dotProductContragredient_iff`). It is the dual map of `f.symm`, read through the
-identifications `dotProductEquiv` of `ι → R` and `κ → R` with their duals, and its matrix is the
-transpose of the matrix of `f.symm` (`LinearEquiv.toMatrix'_dotProductContragredient`). -/
+/-- The contragredient of a linear equivalence {lean}`f : (ι → R) ≃ₗ[R] (κ → R)` for the dot
+product: the linear equivalence $`g` with $`g(y) \cdot f(x) = y \cdot x` for all $`x` and $`y`
+({forward}`LinearEquiv.eq_dotProductContragredient_iff`). It is the dual map of {lean}`f.symm`, read
+through the identifications {name}`dotProductEquiv` of $`\iota \to R` and $`\kappa \to R` with their
+duals, and its matrix is the transpose of the matrix of {lean}`f.symm`
+({forward}`LinearEquiv.toMatrix'_dotProductContragredient`). -/
 def dotProductContragredient (f : (ι → R) ≃ₗ[R] (κ → R)) : (ι → R) ≃ₗ[R] (κ → R) :=
   (dotProductEquiv R ι).trans (f.symm.dualMap.trans (dotProductEquiv R κ).symm)
 
-/-- The contragredient of `f` is adjoint, for the dot product, to the inverse of `f`. -/
+/-- The contragredient of {lean}`f` is adjoint, for the dot product, to the inverse of {lean}`f`. -/
 @[simp]
 theorem dotProductContragredient_apply_dotProduct (f : (ι → R) ≃ₗ[R] (κ → R)) (y : ι → R)
     (x : κ → R) : f.dotProductContragredient y ⬝ᵥ x = y ⬝ᵥ f.symm x := by
@@ -164,13 +175,15 @@ theorem apply_dotProduct_dotProductContragredient_apply (f : (ι → R) ≃ₗ[R
     (x y : ι → R) : f x ⬝ᵥ f.dotProductContragredient y = x ⬝ᵥ y := by
   rw [dotProduct_comm, dotProductContragredient_apply_dotProduct_apply, dotProduct_comm]
 
-/-- The contragredient of `f` is the unique linear equivalence `g` with `g y ⬝ᵥ f x = y ⬝ᵥ x`. -/
+/-- The contragredient of {lean}`f` is the unique linear equivalence {lean}`g` with
+$`g(y) \cdot f(x) = y \cdot x`. -/
 theorem eq_dotProductContragredient_iff {f g : (ι → R) ≃ₗ[R] (κ → R)} :
     g = f.dotProductContragredient ↔ ∀ y x, g y ⬝ᵥ f x = y ⬝ᵥ x := by
   refine ⟨by rintro rfl; simp, fun h ↦ ext fun y ↦ dotProduct_eq _ _ fun x ↦ ?_⟩
   rw [← f.apply_symm_apply x, h, dotProductContragredient_apply_dotProduct_apply]
 
-/-- The matrix of the contragredient of `f` is the transpose of the matrix of `f.symm`. -/
+/-- The matrix of the contragredient of {lean}`f` is the transpose of the matrix of {lean}`f.symm`.
+-/
 @[simp]
 theorem toMatrix'_dotProductContragredient (f : (ι → R) ≃ₗ[R] (κ → R)) :
     LinearMap.toMatrix' (f.dotProductContragredient : (ι → R) →ₗ[R] (κ → R)) =
@@ -187,16 +200,16 @@ theorem dotProductContragredient_refl :
     (refl R (ι → R)).dotProductContragredient = refl R (ι → R) :=
   (eq_dotProductContragredient_iff.2 fun _ _ ↦ rfl).symm
 
-/-- Taking the contragredient is compatible with composition: the contragredient of `f.trans g`
-is the composite of the contragredients of `f` and `g`. -/
+/-- Taking the contragredient is compatible with composition: the contragredient of
+{lean}`f.trans g` is the composite of the contragredients of {lean}`f` and {lean}`g`. -/
 @[simp]
 theorem dotProductContragredient_trans (f : (ι → R) ≃ₗ[R] (κ → R)) (g : (κ → R) ≃ₗ[R] (μ → R)) :
     (f.trans g).dotProductContragredient =
       f.dotProductContragredient.trans g.dotProductContragredient :=
   (eq_dotProductContragredient_iff.2 fun _ _ ↦ by simp).symm
 
-/-- Taking the contragredient is compatible with inversion: the contragredient of `f.symm` is
-the inverse of the contragredient of `f`. -/
+/-- Taking the contragredient is compatible with inversion: the contragredient of {lean}`f.symm` is
+the inverse of the contragredient of {lean}`f`. -/
 @[simp]
 theorem dotProductContragredient_symm (f : (ι → R) ≃ₗ[R] (κ → R)) :
     f.symm.dotProductContragredient = f.dotProductContragredient.symm := by
@@ -223,11 +236,12 @@ variable {R ι ι' V V' W W' : Type*} [CommSemiring R] [Fintype ι] [DecidableEq
   [DecidableEq ι'] [AddCommMonoid V] [Module R V] [AddCommMonoid V'] [Module R V']
   [AddCommMonoid W] [Module R W] [AddCommMonoid W'] [Module R W']
 
-/-- **Maps with transposed matrices are dual maps.** The matrix of `g : W' → W` in bases `e'`,
-`e` is the transpose of the matrix of `f : V → V'` in bases `c`, `c'` exactly when `g` is the
-dual map of `f` under the identifications of `W` and `W'` with the duals of `V` and `V'` that
-send `e` and `e'` to the dual bases of `c` and `c'`. This converts Mathlib's
-`LinearMap.toMatrix_transpose` into a statement about any map with the transposed matrix. -/
+/-- *Maps with transposed matrices are dual maps.* The matrix of $`g : W' \to W` in bases
+{lean}`e'`, {lean}`e` is the transpose of the matrix of $`f : V \to V'` in bases {lean}`c`,
+{lean}`c'` exactly when {lean}`g` is the dual map of {lean}`f` under the identifications of
+{lean}`W` and {lean}`W'` with the duals of {lean}`V` and {lean}`V'` that send {lean}`e` and
+{lean}`e'` to the dual bases of {lean}`c` and {lean}`c'`. This converts Mathlib's
+{name}`LinearMap.toMatrix_transpose` into a statement about any map with the transposed matrix. -/
 theorem toMatrix_eq_transpose_iff (c : Basis ι R V) (c' : Basis ι' R V') (e : Basis ι R W)
     (e' : Basis ι' R W') {f : V →ₗ[R] V'} {g : W' →ₗ[R] W} :
     toMatrix e' e g = (toMatrix c c' f)ᵀ ↔

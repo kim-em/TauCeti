@@ -8,64 +8,77 @@ module
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.Reflection
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrizable Cartan data on full lattices
 
-A Cartan datum in the sense of Lusztig is the lattice-level input of a quantized enveloping
-algebra `U_v(A, X, Y)`: a weight lattice `X` and a coweight lattice `Y` in perfect duality, simple
-roots `αᵢ ∈ X` and simple coroots `hᵢ ∈ Y`, each family linearly independent, whose pairings
-`aᵢⱼ = ⟨αⱼ, hᵢ⟩` form a generalized Cartan matrix, together with a chosen positive symmetrizer
-`dᵢ aᵢⱼ = dⱼ aⱼᵢ`.
+A Cartan datum in the sense of Lusztig is the lattice-level input of a quantized enveloping algebra
+$`U_v(A, X, Y)`: a weight lattice $`X` and a coweight lattice $`Y` in perfect duality, simple roots
+$`\alpha_i \in X` and simple coroots $`h_i \in Y`, each family linearly independent, whose pairings
+$`a_{ij} = \langle\alpha_j, h_i\rangle` form a generalized Cartan matrix, together with a chosen
+positive symmetrizer $`d_i a_{ij} = d_j a_{ji}`.
 
-Unlike a Mathlib `RootPairing`, only the simple roots are recorded, and the matrix may be of any
-symmetrizable type, finite, affine or indefinite. Unlike a realization of a Cartan matrix over a
-field, `Y` is the full coweight lattice: it is not replaced by the coroot lattice, and central and
-isogeny directions of `Y` (vectors annihilated by every root, or a lattice strictly between the
+Unlike a Mathlib {name}`RootPairing`, only the simple roots are recorded, and the matrix may be of
+any symmetrizable type, finite, affine or indefinite. Unlike a realization of a Cartan matrix over a
+field, $`Y` is the full coweight lattice: it is not replaced by the coroot lattice, and central and
+isogeny directions of $`Y` (vectors annihilated by every root, or a lattice strictly between the
 coroot lattice and its saturation) are part of the datum. The quantum group has a toral generator
-`K_y` for every `y ∈ Y`, so these directions matter.
+$`K_y` for every $`y \in Y`, so these directions matter.
 
-The perfect pairing is recorded as a bilinear map with `LinearMap.IsPerfPair`, as for
-`CartanMatrix.Realisation`. No finiteness or freeness of `X` and `Y` is imposed: nothing below
-uses it, and the lattices of root data are the case of free `ℤ`-modules of finite rank.
+The perfect pairing is recorded as a bilinear map with {name}`LinearMap.IsPerfPair`, as for
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Cartan.Realisation")}`CartanMatrix.Realisation`. No
+finiteness or freeness of $`X` and $`Y` is imposed: nothing below uses it, and the lattices of root
+data are the case of free $`\mathbb{Z}`-modules of finite rank.
 
 ## Main definitions
 
-* `TauCeti.CartanDatum ι X Y`: a symmetrizable Cartan datum with index type `ι`, weight lattice
-  `X` and coweight lattice `Y`.
-* `TauCeti.CartanDatum.cartan`: its generalized Cartan matrix, `cartan i j = ⟨αⱼ, hᵢ⟩`.
-* `TauCeti.CartanDatum.coreflection`: the simple reflection `y ↦ y − ⟨αᵢ, y⟩ hᵢ` of `Y`, and
-  `TauCeti.CartanDatum.reflection`: the simple reflection `λ ↦ λ − ⟨λ, hᵢ⟩ αᵢ` of `X`, both
-  Mathlib's `Module.reflection`; `TauCeti.CartanDatum.rootLatticeReflection`: the simple
-  reflection of the root lattice `ι →₀ ℤ`.
-* `TauCeti.CartanDatum.simpleTorus`: the toral direction `dᵢ hᵢ ∈ Y`.
-* `TauCeti.CartanDatum.Hom`: a morphism of Cartan data, a linear map of coweight lattices carrying
-  coroots to coroots and compatible with the roots, such as the one induced by a central isogeny.
+* {forward_lean}`TauCeti.CartanDatum ι X Y`: a symmetrizable Cartan datum with index type
+  $`\iota`, weight lattice $`X` and coweight lattice $`Y`.
+* {forward}`TauCeti.CartanDatum.cartan`: its generalized Cartan matrix,
+  $`\operatorname{cartan}(i, j) = \langle\alpha_j, h_i\rangle`.
+* {forward}`TauCeti.CartanDatum.coreflection`: the simple reflection
+  $`y \mapsto y - \langle\alpha_i, y\rangle h_i` of $`Y`, and
+  {forward}`TauCeti.CartanDatum.reflection`: the simple reflection
+  $`\lambda \mapsto \lambda - \langle\lambda, h_i\rangle \alpha_i` of $`X`, both Mathlib's
+  {name}`Module.reflection`; {forward}`TauCeti.CartanDatum.rootLatticeReflection`: the simple
+  reflection of the root lattice {forward_lean}`ι →₀ ℤ`.
+* {forward}`TauCeti.CartanDatum.simpleTorus`: the toral direction $`d_i h_i \in Y`.
+* {name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom")}`TauCeti.CartanDatum.Hom`: a
+  morphism of Cartan data, a linear map of coweight lattices carrying coroots to coroots and
+  compatible with the roots, such as the one induced by a central isogeny.
 
 ## Main results
 
-* `TauCeti.CartanDatum.cartan_eq_zero_iff`: the zero pattern of the Cartan matrix is symmetric.
-* `TauCeti.CartanDatum.ne_of_cartan_ne_two`: an entry other than `2` is off the diagonal.
-* `TauCeti.CartanDatum.cartan_pair_cases_of_mul_lt_four`: the six pairs `(aᵢⱼ, aⱼᵢ)` with
-  `aᵢⱼ aⱼᵢ < 4`.
-* `TauCeti.CartanDatum.pairing_reflection_coreflection`: the two reflections preserve the pairing.
-* `TauCeti.CartanDatum.coreflection_simpleTorus`:
-  `sᵢ(dⱼ hⱼ) = dⱼ hⱼ − aᵢⱼ dᵢ hᵢ`, by symmetrizability.
-* `TauCeti.CartanDatum.coxeterMatrixOfGeneralizedCartanMatrix_cartan_apply_eq_zero_iff`: the
-  length of the braid relation between two distinct nodes, an entry of
-  `TauCeti.coxeterMatrixOfGeneralizedCartanMatrix`, is one of `2, 3, 4, 6` exactly when their
-  Cartan product `aᵢⱼ aⱼᵢ` is at most `3`.
-* `TauCeti.CartanDatum.Hom.weightMap`: the induced map of weight lattices, the transpose of a
-  morphism, which carries roots to roots (`TauCeti.CartanDatum.Hom.weightMap_root`).
-* `TauCeti.CartanDatum.Hom.cartan_eq`, `TauCeti.CartanDatum.Hom.map_coreflection` and
-  `TauCeti.CartanDatum.Hom.weightMap_reflection`: morphisms preserve the Cartan matrix and
-  intertwine the reflections.
+* {forward}`TauCeti.CartanDatum.cartan_eq_zero_iff`: the zero pattern of the Cartan matrix is
+  symmetric.
+* {forward}`TauCeti.CartanDatum.ne_of_cartan_ne_two`: an entry other than $`2` is off the diagonal.
+* {forward}`TauCeti.CartanDatum.cartan_pair_cases_of_mul_lt_four`: the six pairs $`(a_{ij}, a_{ji})`
+  with $`a_{ij} a_{ji} < 4`.
+* {forward}`TauCeti.CartanDatum.pairing_reflection_coreflection`: the two reflections preserve the
+  pairing.
+* {forward}`TauCeti.CartanDatum.coreflection_simpleTorus`:
+  $`s_i(d_j h_j) = d_j h_j - a_{ij} d_i h_i`, by symmetrizability.
+* {forward}`TauCeti.CartanDatum.coxeterMatrixOfGeneralizedCartanMatrix_cartan_apply_eq_zero_iff`:
+  the length of the braid relation between two distinct nodes, an entry of
+  {name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix`, is one of $`2, 3, 4, 6` exactly when their
+  Cartan product $`a_{ij} a_{ji}` is at most $`3`.
+* {name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom")}`TauCeti.CartanDatum.Hom.weightMap`:
+  the induced map of weight lattices, the transpose of a morphism, which carries roots to roots
+  ({name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom")}`TauCeti.CartanDatum.Hom.weightMap_root`).
+* {name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom")}`TauCeti.CartanDatum.Hom.cartan_eq`,
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom")}`TauCeti.CartanDatum.Hom.map_coreflection`
+  and
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom")}`TauCeti.CartanDatum.Hom.weightMap_reflection`:
+  morphisms preserve the Cartan matrix and intertwine the reflections.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.1 (Cartan data) and §2.2 (root data).
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, 3rd ed., Cambridge University Press, 1990,
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, 3rd ed., Cambridge University Press, 1990,
   §1.1 and §2.1 (generalized Cartan matrices and symmetrizers).
 -/
 
@@ -75,24 +88,26 @@ namespace TauCeti
 
 open Module
 
-/-- A **symmetrizable Cartan datum** on full lattices: a perfect pairing `⟨-, -⟩ : X × Y → ℤ`,
-linearly independent simple roots `αᵢ ∈ X` and simple coroots `hᵢ ∈ Y` such that the matrix
-`aᵢⱼ = ⟨αⱼ, hᵢ⟩` is a generalized Cartan matrix (`aᵢᵢ = 2`, `aᵢⱼ ≤ 0` for `i ≠ j`), and a positive
-symmetrizer `d` with `dᵢ aᵢⱼ = dⱼ aⱼᵢ`. The symmetry of the zero pattern of the matrix follows
-from the symmetrizer (`TauCeti.CartanDatum.cartan_eq_zero_iff`). -/
+/-- A *symmetrizable Cartan datum* on full lattices: a perfect pairing
+$`\langle-, -\rangle : X \times Y \to \mathbb{Z}`, linearly independent simple roots
+$`\alpha_i \in X` and simple coroots $`h_i \in Y` such that the matrix
+$`a_{ij} = \langle\alpha_j, h_i\rangle` is a generalized Cartan matrix ($`a_{ii} = 2`,
+$`a_{ij} \le 0` for $`i \ne j`), and a positive symmetrizer $`d` with $`d_i a_{ij} = d_j a_{ji}`.
+The symmetry of the zero pattern of the matrix follows from the symmetrizer
+({forward}`TauCeti.CartanDatum.cartan_eq_zero_iff`). -/
 structure CartanDatum (ι X Y : Type*) [AddCommGroup X] [AddCommGroup Y] where
-  /-- The pairing `⟨-, -⟩` between weights and coweights. -/
+  /-- The pairing $`\langle -, - \rangle` between weights and coweights. -/
   pairing : X →ₗ[ℤ] Y →ₗ[ℤ] ℤ
   [isPerfPair_pairing : pairing.IsPerfPair]
-  /-- The simple roots `αᵢ ∈ X`. -/
+  /-- The simple roots $`\alpha_i \in X`. -/
   root : ι → X
-  /-- The simple coroots `hᵢ ∈ Y`. -/
+  /-- The simple coroots $`h_i \in Y`. -/
   coroot : ι → Y
   linearIndependent_root : LinearIndependent ℤ root
   linearIndependent_coroot : LinearIndependent ℤ coroot
   pairing_root_coroot_self (i : ι) : pairing (root i) (coroot i) = 2
   pairing_root_coroot_nonpos {i j : ι} (hij : i ≠ j) : pairing (root j) (coroot i) ≤ 0
-  /-- The symmetrizer `dᵢ`. -/
+  /-- The symmetrizer $`d_i`. -/
   symmetrizer : ι → ℕ
   symmetrizer_pos (i : ι) : 0 < symmetrizer i
   symmetrizer_mul_pairing (i j : ι) :
@@ -106,7 +121,8 @@ variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y] (D : CartanDatum ι 
 
 /-! ### The Cartan matrix -/
 
-/-- The generalized Cartan matrix of the datum, in the row convention `aᵢⱼ = ⟨αⱼ, hᵢ⟩`. -/
+/-- The generalized Cartan matrix of the datum, in the row convention
+$`a_{ij} = \langle\alpha_j, h_i\rangle`. -/
 def cartan : Matrix ι ι ℤ :=
   .of fun i j ↦ D.pairing (D.root j) (D.coroot i)
 
@@ -122,17 +138,17 @@ lemma pairing_root_coroot (i j : ι) : D.pairing (D.root j) (D.coroot i) = D.car
 lemma cartan_apply_self (i : ι) : D.cartan i i = 2 := by
   rw [cartan_apply, D.pairing_root_coroot_self]
 
-/-- Adding the simple root `αᵢ` raises the pairing with `hᵢ` by `2`. -/
+/-- Adding the simple root $`\alpha_i` raises the pairing with $`h_i` by $`2`. -/
 lemma pairing_add_root_coroot_self (x : X) (i : ι) :
     D.pairing (x + D.root i) (D.coroot i) = D.pairing x (D.coroot i) + 2 := by
   rw [map_add, LinearMap.add_apply, D.pairing_root_coroot_self]
 
-/-- The pairing of `x + nαᵢ` with `hᵢ` is `⟨x, hᵢ⟩ + 2n`. -/
+/-- The pairing of $`x + n\alpha_i` with $`h_i` is $`\langle x, h_i\rangle + 2n`. -/
 lemma pairing_add_nsmul_root_coroot_self (x : X) (i : ι) (n : ℕ) :
     D.pairing (x + n • D.root i) (D.coroot i) = D.pairing x (D.coroot i) + 2 * n := by
   simp [D.pairing_root_coroot, mul_comm]
 
-/-- The pairing of `x - nαᵢ` with `hᵢ` is `⟨x, hᵢ⟩ - 2n`. -/
+/-- The pairing of $`x - n\alpha_i` with $`h_i` is $`\langle x, h_i\rangle - 2n`. -/
 lemma pairing_sub_nsmul_root_coroot_self (x : X) (i : ι) (n : ℕ) :
     D.pairing (x - n • D.root i) (D.coroot i) = D.pairing x (D.coroot i) - 2 * n := by
   simp [D.pairing_root_coroot, mul_comm]
@@ -145,7 +161,7 @@ lemma symmetrizer_mul_cartan (i j : ι) :
     (D.symmetrizer i : ℤ) * D.cartan i j = D.symmetrizer j * D.cartan j i := by
   simpa only [cartan_apply] using D.symmetrizer_mul_pairing i j
 
-/-- The zero pattern of the Cartan matrix is symmetric: `aᵢⱼ = 0 ↔ aⱼᵢ = 0`. -/
+/-- The zero pattern of the Cartan matrix is symmetric: $`a_{ij} = 0 \leftrightarrow a_{ji} = 0`. -/
 lemma cartan_eq_zero_iff (i j : ι) : D.cartan i j = 0 ↔ D.cartan j i = 0 := by
   have hi : (D.symmetrizer i : ℤ) ≠ 0 := by exact_mod_cast (D.symmetrizer_pos i).ne'
   have hj : (D.symmetrizer j : ℤ) ≠ 0 := by exact_mod_cast (D.symmetrizer_pos j).ne'
@@ -156,18 +172,18 @@ lemma cartan_eq_zero_iff (i j : ι) : D.cartan i j = 0 ↔ D.cartan j i = 0 := b
   · rw [h₀, mul_zero, mul_eq_zero] at h
     exact h.resolve_left hi
 
-/-- The Cartan product `aᵢⱼ aⱼᵢ` of two nodes is nonnegative. -/
+/-- The Cartan product $`a_{ij} a_{ji}` of two nodes is nonnegative. -/
 lemma cartan_mul_cartan_nonneg (i j : ι) : 0 ≤ D.cartan i j * D.cartan j i := by
   rcases eq_or_ne i j with rfl | hij
   · simp
   · exact mul_nonneg_of_nonpos_of_nonpos (D.cartan_nonpos hij) (D.cartan_nonpos hij.symm)
 
-/-- An entry `aᵢⱼ ≠ 2` of the Cartan matrix is off the diagonal, since `aᵢᵢ = 2`. -/
+/-- An entry $`a_{ij} \ne 2` of the Cartan matrix is off the diagonal, since $`a_{ii} = 2`. -/
 theorem ne_of_cartan_ne_two {i j : ι} (h : D.cartan i j ≠ 2) : i ≠ j := by
   rintro rfl; exact h (D.cartan_apply_self i)
 
-/-- The pairs `(aᵢⱼ, aⱼᵢ)` of off-diagonal Cartan entries with `aᵢⱼ aⱼᵢ < 4`: the types
-`A₁ × A₁`, `A₂`, `B₂` (both ways round) and `G₂` (both ways round). -/
+/-- The pairs $`(a_{ij}, a_{ji})` of off-diagonal Cartan entries with $`a_{ij} a_{ji} < 4`: the
+types $`A_1 \times A_1`, $`A_2`, $`B_2` (both ways round) and $`G_2` (both ways round). -/
 theorem cartan_pair_cases_of_mul_lt_four {i j : ι} (h4 : D.cartan i j * D.cartan j i < 4) :
     (D.cartan i j = 0 ∧ D.cartan j i = 0) ∨ (D.cartan i j = -1 ∧ D.cartan j i = -1) ∨
       (D.cartan i j = -2 ∧ D.cartan j i = -1) ∨ (D.cartan i j = -1 ∧ D.cartan j i = -2) ∨
@@ -189,11 +205,12 @@ theorem cartan_pair_cases_of_mul_lt_four {i j : ι} (h4 : D.cartan i j * D.carta
 
 /-! ### Simple reflections -/
 
-/-- The simple reflection `sᵢ y = y − ⟨αᵢ, y⟩ hᵢ` of the coweight lattice. -/
+/-- The simple reflection $`s_i y = y - \langle\alpha_i, y\rangle h_i` of the coweight lattice. -/
 def coreflection (i : ι) : Y ≃ₗ[ℤ] Y :=
   Module.reflection (D.pairing_root_coroot_self i)
 
-/-- The simple reflection `sᵢ λ = λ − ⟨λ, hᵢ⟩ αᵢ` of the weight lattice. -/
+/-- The simple reflection $`s_i(\lambda) = \lambda - \langle\lambda, h_i\rangle \alpha_i` of the
+weight lattice. -/
 def reflection (i : ι) : X ≃ₗ[ℤ] X :=
   Module.reflection (f := D.pairing.flip (D.coroot i)) (x := D.root i) <| by
     rw [LinearMap.flip_apply, D.pairing_root_coroot_self]
@@ -206,12 +223,14 @@ lemma reflection_apply (i : ι) (x : X) :
     D.reflection i x = x - D.pairing x (D.coroot i) • D.root i :=
   Module.reflection_apply _ _
 
-/-- The simple reflection of `Y` is Mathlib's `Module.reflection` along `hᵢ` for the form `αᵢ`. -/
+/-- The simple reflection of {lean}`Y` is Mathlib's {name}`Module.reflection` along $`h_i` for the
+form $`\alpha_i`. -/
 lemma coreflection_eq_reflection (i : ι) :
     D.coreflection i = Module.reflection (D.pairing_root_coroot_self i) :=
   (rfl)
 
-/-- The simple reflection of `X` is Mathlib's `Module.reflection` along `αᵢ` for the form `hᵢ`. -/
+/-- The simple reflection of {lean}`X` is Mathlib's {name}`Module.reflection` along $`\alpha_i` for
+the form $`h_i`. -/
 lemma reflection_eq_reflection (i : ι) :
     D.reflection i = Module.reflection (f := D.pairing.flip (D.coroot i)) (x := D.root i)
       (by rw [LinearMap.flip_apply, D.pairing_root_coroot_self]) :=
@@ -249,18 +268,20 @@ lemma coreflection_symm (i : ι) : (D.coreflection i).symm = D.coreflection i :=
 lemma reflection_symm (i : ι) : (D.reflection i).symm = D.reflection i :=
   Module.reflection_symm _
 
-/-- A coweight annihilated by `αᵢ` is fixed by `sᵢ`. -/
+/-- A coweight annihilated by $`\alpha_i` is fixed by $`s_i`. -/
 lemma coreflection_of_pairing_eq_zero {i : ι} {y : Y} (h : D.pairing (D.root i) y = 0) :
     D.coreflection i y = y := by
   rw [coreflection_apply, h, zero_smul, sub_zero]
 
-/-- A weight annihilated by `hᵢ` is fixed by `sᵢ`. -/
+/-- A weight annihilated by $`h_i` is fixed by $`s_i`. -/
 lemma reflection_of_pairing_eq_zero {i : ι} {x : X} (h : D.pairing x (D.coroot i) = 0) :
     D.reflection i x = x := by
   rw [reflection_apply, h, zero_smul, sub_zero]
 
-/-- The simple reflection `sᵢ` of the root lattice `ι →₀ ℤ`: `sᵢ c = c - ⟨c, hᵢ⟩ εᵢ`, where
-`⟨εⱼ, hᵢ⟩ = aᵢⱼ` and `εᵢ = Finsupp.single i 1`. It is Mathlib's `Module.reflection`. -/
+/-- The simple reflection $`s_i` of the root lattice {lean}`ι →₀ ℤ`:
+$`s_i c = c - \langle c, h_i\rangle \varepsilon_i`, where
+$`\langle\varepsilon_j, h_i\rangle = a_{ij}` and {forward_lean}`εᵢ = Finsupp.single i 1`. It is
+Mathlib's {name}`Module.reflection`. -/
 noncomputable def rootLatticeReflection (i : ι) : (ι →₀ ℤ) ≃ₗ[ℤ] (ι →₀ ℤ) :=
   Module.reflection (f := Finsupp.linearCombination ℤ (D.cartan i)) (x := Finsupp.single i 1)
     (by simp)
@@ -288,7 +309,8 @@ lemma pairing_reflection (i : ι) (x : X) (y : Y) :
     LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- The simple reflections preserve the pairing: `⟨sᵢλ, sᵢy⟩ = ⟨λ, y⟩`. -/
+/-- The simple reflections preserve the pairing:
+$`\langle s_i\lambda, s_i y\rangle = \langle\lambda, y\rangle`. -/
 @[simp]
 lemma pairing_reflection_coreflection (i : ι) (x : X) (y : Y) :
     D.pairing (D.reflection i x) (D.coreflection i y) = D.pairing x y := by
@@ -296,16 +318,16 @@ lemma pairing_reflection_coreflection (i : ι) (x : X) (y : Y) :
 
 /-! ### Integral combinations of simple roots -/
 
-/-- The pairing of an integral combination `Σⱼ cⱼ αⱼ` of simple roots with the coroot `hᵢ` is
-`Σⱼ cⱼ aᵢⱼ`. -/
+/-- The pairing of an integral combination $`\Sigma_j c_j \alpha_j` of simple roots with the coroot
+$`h_i` is $`\Sigma_j c_j a_{ij}`. -/
 theorem pairing_linearCombination_root_coroot (c : ι →₀ ℤ) (i : ι) :
     D.pairing (Finsupp.linearCombination ℤ D.root c) (D.coroot i) =
       Finsupp.linearCombination ℤ (fun j ↦ D.cartan i j) c := by
   rw [← LinearMap.flip_apply, Finsupp.apply_linearCombination]
   simp only [Function.comp_def, LinearMap.flip_apply, pairing_root_coroot]
 
-/-- The simple reflection `sᵢ` of `X` on an integral combination of the simple roots changes the
-coefficient of `αᵢ` by `−Σⱼ cⱼ aᵢⱼ`. -/
+/-- The simple reflection $`s_i` of {lean}`X` on an integral combination of the simple roots changes
+the coefficient of $`\alpha_i` by $`-\Sigma_j c_j a_{ij}`. -/
 theorem reflection_linearCombination_root (i : ι) (c : ι →₀ ℤ) :
     D.reflection i (Finsupp.linearCombination ℤ D.root c) =
       Finsupp.linearCombination ℤ D.root
@@ -315,14 +337,14 @@ theorem reflection_linearCombination_root (i : ι) (c : ι →₀ ℤ) :
 
 /-! ### Toral directions -/
 
-/-- The toral direction `dᵢ hᵢ ∈ Y`, whose toral generator is `Kᵢ = K_(dᵢ hᵢ)` in the quantized
-enveloping algebra. -/
+/-- The toral direction $`d_i h_i \in Y`, whose toral generator is $`K_i = K_{d_i h_i}` in the
+quantized enveloping algebra. -/
 def simpleTorus (i : ι) : Y :=
   D.symmetrizer i • D.coroot i
 
 lemma simpleTorus_def (i : ι) : D.simpleTorus i = D.symmetrizer i • D.coroot i := (rfl)
 
-/-- `⟨αᵢ, dⱼ hⱼ⟩ = dⱼ aⱼᵢ = dᵢ aᵢⱼ`. -/
+/-- $`\langle\alpha_i, d_j h_j\rangle = d_j a_{ji} = d_i a_{ij}`. -/
 lemma pairing_root_simpleTorus (i j : ι) :
     D.pairing (D.root i) (D.simpleTorus j) = D.symmetrizer i * D.cartan i j := by
   rw [simpleTorus_def, map_nsmul, pairing_root_coroot, nsmul_eq_mul, D.symmetrizer_mul_cartan]
@@ -332,7 +354,7 @@ lemma pairing_root_simpleTorus_self (i : ι) :
     D.pairing (D.root i) (D.simpleTorus i) = 2 * D.symmetrizer i := by
   rw [pairing_root_simpleTorus, cartan_apply_self, mul_comm]
 
-/-- The toral direction `κ(ν) = Σ νᵢ dᵢ hᵢ` of a positive degree `ν`. -/
+/-- The toral direction $`\kappa(\nu) = \Sigma \nu_i d_i h_i` of a positive degree {lean}`ν`. -/
 noncomputable def degreeTorus (ν : ι →₀ ℕ) : Y :=
   Finsupp.linearCombination ℕ D.simpleTorus ν
 
@@ -352,8 +374,8 @@ lemma degreeTorus_single (i : ι) (n : ℕ) :
     D.degreeTorus (Finsupp.single i n) = n • D.simpleTorus i :=
   Finsupp.linearCombination_single _ _ _
 
-/-- The toral direction `dᵢ hᵢ` has infinite order: `n ↦ n • dᵢ hᵢ` is injective, since
-`⟨αᵢ, n dᵢ hᵢ⟩ = 2 dᵢ n`. -/
+/-- The toral direction $`d_i h_i` has infinite order: $`n \mapsto n \cdot d_i h_i` is injective,
+since $`\langle\alpha_i, n d_i h_i\rangle = 2 d_i n`. -/
 lemma zsmul_simpleTorus_injective (i : ι) :
     Function.Injective fun n : ℤ => n • D.simpleTorus i := by
   intro m n h
@@ -362,8 +384,8 @@ lemma zsmul_simpleTorus_injective (i : ι) :
   have : (2 * D.symmetrizer i : ℤ) ≠ 0 := by have := D.symmetrizer_pos i; positivity
   exact mul_right_cancel₀ this h'
 
-/-- `sᵢ (dⱼ hⱼ) = dⱼ hⱼ − aᵢⱼ (dᵢ hᵢ)`: by symmetrizability the reflections permute the toral
-directions up to multiples of one another. -/
+/-- $`s_i(d_j h_j) = d_j h_j - a_{ij} (d_i h_i)`: by symmetrizability the reflections permute the
+toral directions up to multiples of one another. -/
 lemma coreflection_simpleTorus (i j : ι) :
     D.coreflection i (D.simpleTorus j) = D.simpleTorus j - D.cartan i j • D.simpleTorus i := by
   rw [coreflection_apply, pairing_root_simpleTorus, simpleTorus_def D i, smul_comm, ← natCast_zsmul,
@@ -376,8 +398,8 @@ lemma coreflection_simpleTorus_self (i : ι) :
 
 /-! ### Serre lengths -/
 
-/-- The Serre exponent `(1 - aᵢⱼ).toNat`: equal to `1 - aᵢⱼ ≥ 1` for `i ≠ j` and `0` on the
-diagonal `aᵢᵢ = 2`. -/
+/-- The Serre exponent $`\operatorname{toNat}(1 - a_{ij})`: equal to $`1 - a_{ij} \ge 1` for
+$`i \ne j` and $`0` on the diagonal $`a_{ii} = 2`. -/
 def serreLength (i j : ι) : ℕ := (1 - D.cartan i j).toNat
 
 lemma serreLength_def (i j : ι) : D.serreLength i j = (1 - D.cartan i j).toNat := (rfl)
@@ -394,12 +416,12 @@ lemma natCast_serreLength {i j : ι} (hij : i ≠ j) :
     (D.serreLength i j : ℤ) = 1 - D.cartan i j := by
   have := D.cartan_nonpos hij; rw [serreLength_def]; omega
 
-/-- For `i ≠ j`, `n = (-aᵢⱼ).toNat` satisfies `(n : ℤ) = -aᵢⱼ`. -/
+/-- For $`i \ne j`, {forward_lean}`n = (-aᵢⱼ).toNat` satisfies $`(n : \mathbb{Z}) = -a_{ij}`. -/
 lemma natCast_toNat_neg_cartan {i j : ι} (hij : i ≠ j) :
     ((-D.cartan i j).toNat : ℤ) = -D.cartan i j :=
   Int.toNat_of_nonneg (neg_nonneg.mpr (D.cartan_nonpos hij))
 
-/-- For `i ≠ j`, the Serre length is `-aᵢⱼ + 1`. -/
+/-- For $`i \ne j`, the Serre length is $`-a_{ij} + 1`. -/
 lemma serreLength_eq_toNat_add_one {i j : ι} (hij : i ≠ j) :
     D.serreLength i j = (-D.cartan i j).toNat + 1 := by
   have := D.natCast_serreLength hij; have := D.natCast_toNat_neg_cartan hij; omega
@@ -412,10 +434,10 @@ lemma serreLength_of_cartan_eq_zero {i j : ι} (h : D.cartan i j = 0) : D.serreL
 variable [DecidableEq ι]
 
 /-- The length of the braid relation between two distinct nodes, the entry of the Coxeter matrix
-`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` of the Cartan matrix, is one of `2, 3, 4, 6`
-exactly when their Cartan product `aᵢⱼ aⱼᵢ` is at most `3`, and `0`, an infinite order, otherwise.
-For two distinct nodes the Cartan product `4` means an affine pair such as `A₁^(1)`, where no braid
-relation holds. -/
+{name}`TauCeti.coxeterMatrixOfGeneralizedCartanMatrix` of the Cartan matrix, is one of $`2, 3, 4, 6`
+exactly when their Cartan product $`a_{ij} a_{ji}` is at most $`3`, and $`0`, an infinite order,
+otherwise. For two distinct nodes the Cartan product $`4` means an affine pair such as $`A_1^1`,
+where no braid relation holds. -/
 lemma coxeterMatrixOfGeneralizedCartanMatrix_cartan_apply_eq_zero_iff {i j : ι} (hij : i ≠ j) :
     coxeterMatrixOfGeneralizedCartanMatrix D.cartan i j = 0 ↔
       3 < D.cartan i j * D.cartan j i := by

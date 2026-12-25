@@ -11,41 +11,49 @@ import TauCeti.Data.Fin.SuccAbove
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 import TauCeti.LinearAlgebra.Matrix.Divisibility
 import TauCeti.LinearAlgebra.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal conjugates in products of two divisibility chains
 
-Let `a` and `b` be divisibility chains in a domain `R` (`a i ∣ a j` and `b i ∣ b j` for
-`i ≤ j`) with nonzero entries, write `A = diagonal a` and `B = diagonal b`, and let `σ` and `τ`
-be invertible matrices. If every entry in row `i` of `σ A τ B` is divisible by `a i b i`, that
-is `σ A τ B = A B γ` for an integral `γ`, then `A⁻¹ σ A` is integral: `a i ∣ σ i j * a j` for
-all `i` and `j`.
+Let $`a` and $`b` be divisibility chains in a domain $`R` ($`a i \mid a j` and $`b i \mid b j` for
+$`i \le j`) with nonzero entries, write $`A = \operatorname{diagonal}(a)` and
+$`B = \operatorname{diagonal}(b)`, and let $`\sigma` and $`\tau` be invertible matrices. If every
+entry in row $`i` of $`\sigma A \tau B` is divisible by $`a(i) b(i)`, that is
+$`\sigma A \tau B = A B \gamma` for an integral $`\gamma`, then $`A^{-1} \sigma A` is integral:
+$`a(i) \mid \sigma(i, j) \cdot a(j)` for all $`i` and $`j`.
 
-Over a principal ideal domain this says, in terms of lattices, that among the lattices `L` with
-`A B Rⁿ ⊆ L ⊆ Rⁿ`, `Rⁿ / L` of type `a` and `L / A B Rⁿ` of type `b`, the only one is `A Rⁿ`
-(the left coset `σ A` determines `L = σ A Rⁿ`). Over `ℤ` it says that in the Hecke ring of
-`(SL_n(ℤ), Δ)` the double coset `T(a b)` occurs in `T(a) · T(b)` with multiplicity one: the
-leading term of the triangular expansion of a product of diagonal double cosets, on which
-Shimura's polynomial presentation of the `p`-local Hecke ring rests.
+Over a principal ideal domain this says, in terms of lattices, that among the lattices $`L` with
+$`A B R^n \subseteq L \subseteq R^n`, $`R^n / L` of type $`a` and $`L / A B R^n` of type $`b`, the
+only one is $`A R^n` (the left coset $`\sigma A` determines $`L = \sigma A R^n`). Over $`\mathbb{Z}`
+it says that in the Hecke ring of $`(\operatorname{SL}_n(\mathbb{Z}), \Delta)` the double coset
+$`T(a b)` occurs in $`T(a) \cdot T(b)` with multiplicity one: the leading term of the triangular
+expansion of a product of diagonal double cosets, on which Shimura's polynomial presentation of the
+$`p`-local Hecke ring rests.
 
-The proof is first given over a local domain, by induction on the size of the matrices. The
-last row of `σ` is primitive, so it has a unit entry, and the bottom row of `σ A τ B` shows that
-`a_last ∣ σ_last,k a_k` for every `k`. These two facts complete the last row of `σ` to an
-invertible matrix `v` with `A⁻¹ v A` integral, and replacing `σ` by `σ v⁻¹` (and `τ` by
-`A⁻¹ v A τ`) makes the last row of `σ` that of the identity. The same move on `τ`, with `b` in
-place of `a`, does the same to `τ`, and the upper-left blocks then satisfy the hypothesis one
-size down. The general domain follows by localizing at every maximal ideal.
+The proof is first given over a local domain, by induction on the size of the matrices. The last row
+of $`\sigma` is primitive, so it has a unit entry, and the bottom row of $`\sigma A \tau B` shows
+that $`a_{\mathrm{last}} \mid \sigma_{\mathrm{last}, k} a_k` for every $`k`. These two facts
+complete the last row of $`\sigma` to an invertible matrix $`v` with $`A^{-1} v A` integral, and
+replacing $`\sigma` by $`\sigma v^{-1}` (and $`\tau` by $`A^{-1} v A \tau`) makes the last row of
+$`\sigma` that of the identity. The same move on $`\tau`, with $`b` in place of $`a`, does the same
+to $`\tau`, and the upper-left blocks then satisfy the hypothesis one size down. The general domain
+follows by localizing at every maximal ideal.
 
 ## Main results
 
-* `Matrix.dvd_apply_mul_of_dvd_mul_diagonal_mul_diagonal_apply`: if `a`, `b` are divisibility
-  chains of nonzero elements of a domain, `σ`, `τ` are invertible and `a i * b i` divides every
-  entry in row `i` of `σ * diagonal a * τ * diagonal b`, then `a i ∣ σ i j * a j`.
+* {forward}`Matrix.dvd_apply_mul_of_dvd_mul_diagonal_mul_diagonal_apply`: if $`a`, $`b` are
+  divisibility chains of nonzero elements of a domain, $`\sigma`, $`\tau` are invertible and
+  $`a(i) \cdot b(i)` divides every entry in row $`i` of
+  $`\sigma \cdot \operatorname{diagonal}(a) \cdot \tau \cdot \operatorname{diagonal}(b)`, then
+  $`a(i) \mid \sigma(i, j) \cdot a(j)`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2, Theorem 3.20, whose triangular expansion this leading term enters.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2, Theorem 3.20, whose triangular expansion this leading term enters.
 -/
 
 public section
@@ -56,10 +64,11 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- **Completing a row with a unit entry.** Let `a` be a divisibility chain and let `s` have a
-unit entry and satisfy `a (last n) ∣ s k * a k` for all `k`. Then `s` is the last row of an
-invertible matrix `v` with `a i ∣ v i j * a j` for all `i`, `j`: the other rows are the standard
-basis vectors at the positions other than that of the unit entry. -/
+/-- *Completing a row with a unit entry.* Let {lean}`a` be a divisibility chain and let {lean}`s`
+have a unit entry and satisfy $`a(\operatorname{last}(n)) \mid s(k) \cdot a(k)` for all $`k`. Then
+{lean}`s` is the last row of an invertible matrix $`v` with $`a(i) \mid v(i, j) \cdot a(j)` for all
+$`i`, $`j`: the other rows are the standard basis vectors at the positions other than that of the
+unit entry. -/
 private lemma exists_isUnit_det_apply_last_eq {n : ℕ} {a : Fin (n + 1) → R}
     (ha : ∀ i j, i ≤ j → a i ∣ a j) {s : Fin (n + 1) → R} {k₀ : Fin (n + 1)}
     (hk₀ : IsUnit (s k₀)) (hs : ∀ k, a (Fin.last n) ∣ s k * a k) :
@@ -91,7 +100,7 @@ private lemma exists_isUnit_det_apply_last_eq {n : ℕ} {a : Fin (n + 1) → R}
         exact (ha _ _ (Fin.castSucc_le_succAbove k₀ i)).trans (by rw [one_mul])
       · simp
 
-/-- **The block step.** If the last rows of `σ` and `τ` are those of the identity, the
+/-- *The block step.* If the last rows of {lean}`σ` and {lean}`τ` are those of the identity, the
 hypothesis restricts to the upper-left blocks. -/
 private lemma submatrix_castSucc_hyp {n : ℕ} {a b : Fin (n + 1) → R}
     {σ τ : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
@@ -111,9 +120,10 @@ private lemma submatrix_castSucc_hyp {n : ℕ} {a b : Fin (n + 1) → R}
 
 variable [IsDomain R]
 
-/-- **Clearing the last row of `σ`.** Over a local domain, the pair `(σ, τ)` can be replaced by a
-pair `(σ', τ')` with the same product `σ * diagonal a * τ`, still invertible, in which the last
-row of `σ'` is that of the identity, and such that the conclusion for `σ'` implies it for `σ`. -/
+/-- *Clearing the last row of {lean}`σ`.* Over a local domain, the pair $`(\sigma, \tau)` can be
+replaced by a pair $`(\sigma', \tau')` with the same product {lean}`σ * diagonal a * τ`, still
+invertible, in which the last row of $`\sigma'` is that of the identity, and such that the
+conclusion for $`\sigma'` implies it for {lean}`σ`. -/
 private lemma exists_apply_last_eq_one_apply_last [IsLocalRing R] {n : ℕ}
     {a b : Fin (n + 1) → R} (ha : ∀ i j, i ≤ j → a i ∣ a j) (hb : ∀ i j, i ≤ j → b i ∣ b j)
     (ha₀ : ∀ i, a i ≠ 0) (hb₀ : ∀ i, b i ≠ 0) {σ τ : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
@@ -148,9 +158,9 @@ private lemma exists_apply_last_eq_one_apply_last [IsLocalRing R] {n : ℕ}
       _ = σ * diagonal a := by rw [hW, ← Matrix.mul_assoc, Matrix.mul_assoc σ, hvv,
           Matrix.mul_one]
 
-/-- **Clearing the last row of `τ`.** Over a local domain, once the last row of `σ` is that of
-the identity, `τ` can be replaced by an invertible `τ'` whose last row is that of the identity,
-keeping the divisibility hypothesis. -/
+/-- *Clearing the last row of {lean}`τ`.* Over a local domain, once the last row of {lean}`σ` is
+that of the identity, {lean}`τ` can be replaced by an invertible $`\tau'` whose last row is that of
+the identity, keeping the divisibility hypothesis. -/
 private lemma exists_apply_last_eq_one_apply_last_right [IsLocalRing R] {n : ℕ}
     {a b : Fin (n + 1) → R} (hb : ∀ i j, i ≤ j → b i ∣ b j) (ha₀ : ∀ i, a i ≠ 0)
     (hb₀ : ∀ i, b i ≠ 0) {σ τ : Matrix (Fin (n + 1)) (Fin (n + 1)) R} (hτ : IsUnit τ.det)
@@ -223,14 +233,15 @@ private theorem dvd_apply_mul_of_isLocalRing [IsLocalRing R] :
       | last => exact dvd_mul_of_dvd_right (ha _ _ (Fin.le_last _)) _
       | cast j => exact hind i j
 
-/-- **Diagonal conjugates in a product of two divisibility chains.** Let `a` and `b` be
-divisibility chains of nonzero elements of a domain `R`, and let `σ` and `τ` be invertible
-matrices. If `a i * b i` divides every entry in row `i` of `σ * diagonal a * τ * diagonal b` —
-that is, `σ A τ B = A B γ` for some matrix `γ` — then `a i ∣ σ i j * a j` for all `i` and `j`,
-that is, `diagonal a⁻¹ * σ * diagonal a` is integral.
+/-- *Diagonal conjugates in a product of two divisibility chains.* Let {lean}`a` and {lean}`b` be
+divisibility chains of nonzero elements of a domain {lean}`R`, and let {lean}`σ` and {lean}`τ` be
+invertible matrices. If {lean}`a i * b i` divides every entry in row {lean}`i` of
+{lean}`σ * diagonal a * τ * diagonal b` — that is, $`\sigma A \tau B = A B \gamma` for some matrix
+$`\gamma` — then {lean}`a i ∣ σ i j * a j` for all {lean}`i` and {lean}`j`, that is,
+$`\operatorname{diagonal}(a^{-1}) \cdot \sigma \cdot \operatorname{diagonal}(a)` is integral.
 
-Over `ℤ` this is the statement that the double coset `T(a b)` occurs in `T(a) · T(b)` with
-multiplicity one. -/
+Over $`\mathbb{Z}` this is the statement that the double coset $`T(a b)` occurs in
+$`T(a) \cdot T(b)` with multiplicity one. -/
 theorem dvd_apply_mul_of_dvd_mul_diagonal_mul_diagonal_apply {m : ℕ} {a b : Fin m → R}
     (ha : ∀ i j, i ≤ j → a i ∣ a j) (hb : ∀ i j, i ≤ j → b i ∣ b j) (ha₀ : ∀ i, a i ≠ 0)
     (hb₀ : ∀ i, b i ≠ 0) {σ τ : Matrix (Fin m) (Fin m) R} (hσ : IsUnit σ.det)

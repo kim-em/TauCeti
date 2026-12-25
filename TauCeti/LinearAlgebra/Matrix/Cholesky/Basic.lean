@@ -11,29 +11,32 @@ public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.Swap
 import TauCeti.Analysis.Matrix.LDL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cholesky factors of positive-definite real matrices
 
-This file constructs the lower-triangular Cholesky factor of a positive-definite real matrix
-from Mathlib's LDL decomposition.  The diagonal of the LDL factor is positive, so taking its
-entrywise square root and absorbing it into the lower factor gives `S = L * Lᵀ`, with `L` lower
+This file constructs the lower-triangular Cholesky factor of a positive-definite real matrix from
+Mathlib's LDL decomposition. The diagonal of the LDL factor is positive, so taking its entrywise
+square root and absorbing it into the lower factor gives $`S = L \cdot L^T`, with $`L` lower
 triangular and positive on the diagonal.
 
 ## Main definitions
 
-* `TauCeti.PosDiagLowerTriangular` is the space of lower-triangular real matrices with positive
-  diagonal.
-* `TauCeti.cholesky` constructs the Cholesky factor of a positive-definite matrix, and
-  `TauCeti.cholesky_coe` gives its closed form in terms of the LDL decomposition.
-* `TauCeti.cholesky_mul_transpose` proves the Cholesky reconstruction identity.
-* `Matrix.PosDef.exists_generalLinearGroup_mul_transpose_eq_and_apply_eq_zero` factors a
-  positive-definite matrix as `C * Cᵀ` with `C` invertible and a prescribed row of `C`
+* {forward}`TauCeti.PosDiagLowerTriangular` is the space of lower-triangular real matrices with
+  positive diagonal.
+* {forward}`TauCeti.cholesky` constructs the Cholesky factor of a positive-definite matrix, and
+  {forward}`TauCeti.cholesky_coe` gives its closed form in terms of the LDL decomposition.
+* {forward}`TauCeti.cholesky_mul_transpose` proves the Cholesky reconstruction identity.
+* {forward}`Matrix.PosDef.exists_generalLinearGroup_mul_transpose_eq_and_apply_eq_zero` factors a
+  positive-definite matrix as $`C \cdot C^T` with $`C` invertible and a prescribed row of $`C`
   supported on a single entry.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.2.
 -/
 
@@ -45,7 +48,7 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- Lower-triangular real matrices of size `p` whose diagonal entries are positive. -/
+/-- Lower-triangular real matrices of size {lean}`p` whose diagonal entries are positive. -/
 abbrev PosDiagLowerTriangular (p : ℕ) :=
   {L : Matrix (Fin p) (Fin p) ℝ // L.IsLowerTriangular ∧ ∀ i, 0 < L i i}
 
@@ -94,8 +97,8 @@ noncomputable def cholesky {p : ℕ} (A : PosDefMatrix p) : PosDiagLowerTriangul
     Matrix.choleskyFactor_isLowerTriangular A.property,
     Matrix.choleskyFactor_diag_pos A.property⟩
 
-/-- The Cholesky factor of `A` in closed form: Mathlib's LDL lower factor of `A`, with the
-square roots of the LDL diagonal entries absorbed into its columns. -/
+/-- The Cholesky factor of {lean}`A` in closed form: Mathlib's LDL lower factor of {lean}`A`, with
+the square roots of the LDL diagonal entries absorbed into its columns. -/
 theorem cholesky_coe {p : ℕ} (A : PosDefMatrix p) :
     (cholesky A).val =
       LDL.lower A.property * Matrix.diagonal fun i ↦ Real.sqrt (LDL.diagEntries A.property i) :=
@@ -127,7 +130,7 @@ noncomputable def choleskyReconstruction {p : ℕ} (L : PosDiagLowerTriangular p
   · have h := Matrix.PosDef.mul_conjTranspose_self L.val L.vecMul_injective
     simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using h
 
-/-- The matrix underlying `choleskyReconstruction L` is `L * Lᵀ`. -/
+/-- The matrix underlying {lean}`choleskyReconstruction L` is $`L \cdot L^T`. -/
 @[simp]
 theorem choleskyReconstruction_coe {p : ℕ} (L : PosDiagLowerTriangular p) :
     ((choleskyReconstruction L).val : Matrix (Fin p) (Fin p) ℝ) = L.val * L.valᵀ := by
@@ -153,8 +156,8 @@ open TauCeti
 
 variable {p : ℕ} {S : Matrix (Fin p) (Fin p) ℝ}
 
-/-- A positive-definite matrix factors as `C * Cᵀ` with `C` invertible and with the `i`-th row of
-`C` vanishing off a single column `j`. -/
+/-- A positive-definite matrix factors as $`C \cdot C^T` with $`C` invertible and with the
+{lean}`i`-th row of $`C` vanishing off a single column $`j`. -/
 theorem exists_generalLinearGroup_mul_transpose_eq_and_apply_eq_zero (hS : S.PosDef)
     (i : Fin p) :
     ∃ (C : Matrix.GeneralLinearGroup (Fin p) ℝ) (j : Fin p),

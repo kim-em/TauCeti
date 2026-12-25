@@ -13,57 +13,64 @@ import TauCeti.Data.Fin.Basic
 
 import Mathlib.Order.SuccPred.Fin
 import Mathlib.Order.SuccPred.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birth–death generators and their stationary laws
 
-A **birth–death generator** on the states `{0, …, N}`, written `Fin (N + 1)`, is the rate matrix
-of a continuous-time chain that moves up or down by one: from `n` it jumps to `n + 1` at the
-birth rate `b n` (for `n < N`) and to `n - 1` at the death rate `d n` (for `1 ≤ n ≤ N`). Its
-diagonal entry is minus the total rate out of `n`, so every row sums to zero. These matrices are
-the generators of the Markovian queues with a bounded number of customers, such as `M/M/1/N`,
-the Erlang loss system `M/M/c/c` and the finite-source models.
+A *birth–death generator* on the states $`\{0, \ldots, N\}`, written {forward_lean}`Fin (N + 1)`, is
+the rate matrix of a continuous-time chain that moves up or down by one: from $`n` it jumps to
+$`n + 1` at the birth rate $`b(n)` (for $`n < N`) and to $`n - 1` at the death rate $`d(n)` (for
+$`1 \le n \le N`). Its diagonal entry is minus the total rate out of $`n`, so every row sums to
+zero. These matrices are the generators of the Markovian queues with a bounded number of customers,
+such as $`M/M/1/N`, the Erlang loss system $`M/M/c/c` and the finite-source models.
 
-The rates take values in an additive group (a ring for the stationarity statements, a field for
-the product form) and no sign condition is built in. The generator is a Q-matrix exactly when the
-rates it reads are nonnegative, and an irreducible generator exactly when they are positive. For
-all rates, a row vector `π` is stationary, `π ᵥ* Q = 0`, exactly when
-it satisfies detailed balance, which for a birth–death generator reduces to the equations
-`π n * b n = π (n + 1) * d (n + 1)` for `n < N`. Over a field with nonzero death rates these
-determine `π` from `π 0`: the stationary vectors are the multiples of the product weights
-`∏_(k < n) b k / d (k + 1)`. With nonnegative birth rates and positive death rates the
-normalized product weights form the unique stationary probability vector, even when a birth
-rate vanishes and the generator is not irreducible.
+The rates take values in an additive group (a ring for the stationarity statements, a field for the
+product form) and no sign condition is built in. The generator is a Q-matrix exactly when the rates
+it reads are nonnegative, and an irreducible generator exactly when they are positive. For all
+rates, a row vector $`\pi` is stationary, $`\pi Q = 0`, exactly when it satisfies detailed balance,
+which for a birth–death generator reduces to the equations
+$`\pi(n) \cdot b(n) = \pi(n + 1) \cdot d(n + 1)` for $`n < N`. Over a field with nonzero death rates
+these determine $`\pi` from $`\pi 0`: the stationary vectors are the multiples of the product
+weights $`\prod_{k < n} b k / d (k + 1)`. With nonnegative birth rates and positive death rates the
+normalized product weights form the unique stationary probability vector, even when a birth rate
+vanishes and the generator is not irreducible.
 
 ## Main definitions
 
-* `TauCeti.birthDeathGenerator N b d`: the birth–death generator on `Fin (N + 1)`.
-* `TauCeti.productWeight b d n`: the product `∏_(k < n) b k / d (k + 1)`.
-* `TauCeti.birthDeathLaw N b d`: the product weights on `Fin (N + 1)` divided by their sum.
+* {forward}`TauCeti.birthDeathGenerator` applied to $`N`, $`b` and $`d`: the birth–death generator
+  on {forward_lean}`Fin (N + 1)`.
+* {forward}`TauCeti.productWeight` applied to $`b`, $`d` and $`n`: the product
+  $`\prod_{k < n} b k / d (k + 1)`.
+* {forward}`TauCeti.birthDeathLaw` applied to $`N`, $`b` and $`d`: the product weights on
+  {forward_lean}`Fin (N + 1)` divided by their sum.
 
 ## Main results
 
-* `TauCeti.sum_birthDeathGenerator_apply`: the rows of a birth–death generator sum to zero.
-* `TauCeti.isQMatrix_birthDeathGenerator_iff`,
-  `TauCeti.isIrreducibleGenerator_birthDeathGenerator_iff`: the generator is a Q-matrix, resp. an
-  irreducible generator, exactly when its rates are nonnegative, resp. positive.
-* `TauCeti.vecMul_birthDeathGenerator_eq_zero_iff`: a row vector is stationary if and only if it
-  satisfies detailed balance, and `TauCeti.hasDetailedBalance_birthDeathGenerator_iff` reduces
-  detailed balance to neighbouring states.
-* `TauCeti.vecMul_birthDeathGenerator_eq_zero_iff_eq_smul`: with nonzero death rates the
+* {forward}`TauCeti.sum_birthDeathGenerator_apply`: the rows of a birth–death generator sum to zero.
+* {forward}`TauCeti.isQMatrix_birthDeathGenerator_iff`,
+  {forward}`TauCeti.isIrreducibleGenerator_birthDeathGenerator_iff`: the generator is a Q-matrix,
+  resp. an irreducible generator, exactly when its rates are nonnegative, resp. positive.
+* {forward}`TauCeti.vecMul_birthDeathGenerator_eq_zero_iff`: a row vector is stationary if and only
+  if it satisfies detailed balance, and
+  {forward}`TauCeti.hasDetailedBalance_birthDeathGenerator_iff` reduces detailed balance to
+  neighbouring states.
+* {forward}`TauCeti.vecMul_birthDeathGenerator_eq_zero_iff_eq_smul`: with nonzero death rates the
   stationary vectors are the multiples of the product weights.
-* `TauCeti.eq_birthDeathLaw_of_vecMul_eq_zero`: with nonzero death rates, a stationary vector of
-  total mass `1` is `TauCeti.birthDeathLaw`, whatever the signs of the rates.
-* `TauCeti.stationary_iff_eq_birthDeathLaw`: with nonnegative birth rates and positive death
-  rates, `TauCeti.birthDeathLaw` is the unique stationary probability vector.
-* `TauCeti.twoStateGenerator_eq_birthDeathGenerator`: the two-state generator is the
-  birth-death generator on `Fin (1 + 1)` with constant rates.
+* {forward}`TauCeti.eq_birthDeathLaw_of_vecMul_eq_zero`: with nonzero death rates, a stationary
+  vector of total mass $`1` is {forward}`TauCeti.birthDeathLaw`, whatever the signs of the rates.
+* {forward}`TauCeti.stationary_iff_eq_birthDeathLaw`: with nonnegative birth rates and positive
+  death rates, {forward}`TauCeti.birthDeathLaw` is the unique stationary probability vector.
+* {forward}`TauCeti.twoStateGenerator_eq_birthDeathGenerator`: the two-state generator is the
+  birth-death generator on {lean}`Fin (1 + 1)` with constant rates.
 
 ## References
 
-* M. Zukerman, *Introduction to Queueing Theory and Stochastic Teletraffic Models*,
+* M. Zukerman, _Introduction to Queueing Theory and Stochastic Teletraffic Models_,
   arXiv:1307.2968, Section 2.5 and Chapter 11, equations (407)–(412).
-* I. Adan and J. Resing, *Queueing Systems*, lecture notes, Eindhoven University of Technology,
+* I. Adan and J. Resing, _Queueing Systems_, lecture notes, Eindhoven University of Technology,
   2015, Section 4.2.
 -/
 
@@ -79,10 +86,10 @@ section Generator
 
 variable [AddGroup R] {b d : ℕ → R}
 
-/-- The **birth–death generator** on the states `{0, …, N}` with birth rates `b` and death rates
-`d`: the entry `(n, n + 1)` is `b n` for `n < N`, the entry `(n, n - 1)` is `d n` for
-`1 ≤ n ≤ N`, the diagonal entry is minus the sum of the rates out of `n`, and every other entry
-is `0`. The values `b N` and `d 0` are never read. -/
+/-- The *birth–death generator* on the states $`\{0, \ldots, N\}` with birth rates {lean}`b` and
+death rates {lean}`d`: the entry $`(n, n + 1)` is $`b(n)` for $`n < N`, the entry $`(n, n - 1)` is
+$`d(n)` for $`1 \le n \le N`, the diagonal entry is minus the sum of the rates out of $`n`, and
+every other entry is $`0`. The values {lean}`b N` and {lean}`d 0` are never read. -/
 def birthDeathGenerator (N : ℕ) (b d : ℕ → R) : Matrix (Fin (N + 1)) (Fin (N + 1)) R :=
   Matrix.of fun i j ↦
     (if (j : ℕ) = i + 1 then b i else 0) + (if (i : ℕ) = j + 1 then d i else 0) -
@@ -96,25 +103,25 @@ theorem birthDeathGenerator_apply (i j : Fin (N + 1)) :
         else 0 :=
   (rfl)
 
-/-- The entry from `i` to `i + 1` is the birth rate of `i`. -/
+/-- The entry from {lean}`i` to $`i + 1` is the birth rate of {lean}`i`. -/
 private theorem birthDeathGenerator_apply_of_birth {i j : Fin (N + 1)} (h : (j : ℕ) = i + 1) :
     birthDeathGenerator N b d i j = b i := by
   rw [birthDeathGenerator_apply]
   split_ifs <;> first | (simp only [Fin.ext_iff] at *; omega) | simp
 
-/-- The entry from `j + 1` to `j` is the death rate of `j + 1`. -/
+/-- The entry from $`j + 1` to {lean}`j` is the death rate of $`j + 1`. -/
 private theorem birthDeathGenerator_apply_of_death {i j : Fin (N + 1)} (h : (i : ℕ) = j + 1) :
     birthDeathGenerator N b d i j = d i := by
   rw [birthDeathGenerator_apply]
   split_ifs <;> first | (simp only [Fin.ext_iff] at *; omega) | simp
 
-/-- The rate of a birth from `k` to `k + 1`. -/
+/-- The rate of a birth from {lean}`k` to $`k + 1`. -/
 @[simp]
 theorem birthDeathGenerator_apply_castSucc_succ (k : Fin N) :
     birthDeathGenerator N b d k.castSucc k.succ = b k :=
   birthDeathGenerator_apply_of_birth (by simp)
 
-/-- The rate of a death from `k + 1` to `k`. -/
+/-- The rate of a death from $`k + 1` to {lean}`k`. -/
 @[simp]
 theorem birthDeathGenerator_apply_succ_castSucc (k : Fin N) :
     birthDeathGenerator N b d k.succ k.castSucc = d (k + 1) :=
@@ -132,8 +139,8 @@ theorem birthDeathGenerator_apply_of_ne {i j : Fin (N + 1)} (hij : i ≠ j)
     (hb : (j : ℕ) ≠ i + 1) (hd : (i : ℕ) ≠ j + 1) : birthDeathGenerator N b d i j = 0 := by
   simp [birthDeathGenerator_apply, hij, hb, hd]
 
-/-- The two-state generator is the birth-death generator on `Fin (1 + 1)` with the constant birth
-rate `a` and the constant death rate `b`. -/
+/-- The two-state generator is the birth-death generator on {lean}`Fin (1 + 1)` with the constant
+birth rate {lean}`a` and the constant death rate {lean}`b`. -/
 theorem twoStateGenerator_eq_birthDeathGenerator (a b : ℝ) :
     twoStateGenerator a b = birthDeathGenerator 1 (fun _ ↦ a) (fun _ ↦ b) := by
   ext i j
@@ -178,9 +185,9 @@ private theorem lt_of_birthDeathGenerator_pos {i j : Fin (N + 1)} (hij : i ≠ j
     exact Or.inr ⟨h₂, h⟩
   · simp [birthDeathGenerator_apply, hij, h₁, h₂] at h
 
-/-- If a birth–death generator leads from a state at most `n` to a state above `n`, the birth
-rate of `n` is positive: a birth from `n` is the only way upwards across the cut between `n` and
-`n + 1`. -/
+/-- If a birth–death generator leads from a state at most {lean}`n` to a state above {lean}`n`, the
+birth rate of {lean}`n` is positive: a birth from {lean}`n` is the only way upwards across the cut
+between {lean}`n` and $`n + 1`. -/
 private theorem birthRate_pos_of_leadsTo {n : ℕ} {i j : Fin (N + 1)}
     (h : (birthDeathGenerator N b d).LeadsTo i j) (hi : (i : ℕ) ≤ n) (hj : n < j) :
     0 < b n := by
@@ -194,9 +201,9 @@ private theorem birthRate_pos_of_leadsTo {n : ℕ} {i j : Fin (N + 1)}
     · exact absurd (ha ▸ h₂) hbn
   · omega
 
-/-- If a birth–death generator leads from a state at least `n` to a state below `n`, the death
-rate of `n` is positive: a death from `n` is the only way downwards across the cut between `n - 1`
-and `n`. -/
+/-- If a birth–death generator leads from a state at least {lean}`n` to a state below {lean}`n`, the
+death rate of {lean}`n` is positive: a death from {lean}`n` is the only way downwards across the cut
+between $`n - 1` and {lean}`n`. -/
 private theorem deathRate_pos_of_leadsTo {n : ℕ} {i j : Fin (N + 1)}
     (h : (birthDeathGenerator N b d).LeadsTo i j) (hi : n ≤ (i : ℕ)) (hj : (j : ℕ) < n) :
     0 < d n := by
@@ -211,7 +218,7 @@ private theorem deathRate_pos_of_leadsTo {n : ℕ} {i j : Fin (N + 1)}
     · exact absurd (ha ▸ h₂) hdn
 
 /-- A birth–death generator is an irreducible generator exactly when the rates it reads are
-positive: a positive birth rate is the only way across the cut between `n` and `n + 1` upwards,
+positive: a positive birth rate is the only way across the cut between $`n` and $`n + 1` upwards,
 and a positive death rate the only way downwards. -/
 theorem isIrreducibleGenerator_birthDeathGenerator_iff :
     (birthDeathGenerator N b d).IsIrreducibleGenerator ↔
@@ -255,7 +262,7 @@ theorem isQMatrix_birthDeathGenerator_iff [Preorder R] :
 end AddCommGroup
 
 /-- For a birth–death generator, detailed balance reduces to the equations
-`π n * b n = π (n + 1) * d (n + 1)` between neighbouring states. -/
+$`\pi(n) \cdot b(n) = \pi(n + 1) \cdot d(n + 1)` between neighbouring states. -/
 theorem hasDetailedBalance_birthDeathGenerator_iff [NonUnitalNonAssocRing R] {b d : ℕ → R}
     {π : Fin (N + 1) → R} :
     (birthDeathGenerator N b d).HasDetailedBalance π ↔
@@ -279,14 +286,15 @@ section Ring
 
 variable [Ring R] {b d : ℕ → R}
 
-/-- The flux `π n * b n - π (n + 1) * d (n + 1)` across the edge between `n` and `n + 1`,
-indexed by the upper end `n + 1` of the edge, and set to `0` at the ends `0` and `N + 1`. -/
+/-- The flux $`\pi(n) \cdot b(n) - \pi(n + 1) \cdot d(n + 1)` across the edge between $`n` and
+$`n + 1`, indexed by the upper end $`n + 1` of the edge, and set to $`0` at the ends $`0` and
+$`N + 1`. -/
 private def edgeFlux (b d : ℕ → R) (π : Fin (N + 1) → R) (m : ℕ) : R :=
   if h : 0 < m ∧ m ≤ N then
     π ⟨m - 1, by omega⟩ * b (m - 1) - π ⟨m, by omega⟩ * d m
   else 0
 
-/-- Each entry of `π ᵥ* Q` is the flux into the state from below minus the flux out of it
+/-- Each entry of $`\pi Q` is the flux into the state from below minus the flux out of it
 upwards. -/
 private theorem vecMul_birthDeathGenerator_apply (π : Fin (N + 1) → R) (j : Fin (N + 1)) :
     (π ᵥ* birthDeathGenerator N b d) j = edgeFlux b d π j - edgeFlux b d π (j + 1) := by
@@ -301,9 +309,9 @@ private theorem vecMul_birthDeathGenerator_apply (π : Fin (N + 1) → R) (j : F
     grind
   all_goals simp [h₁, h₂, hN, hb, hd]
 
-/-- **Stationary vectors of a birth–death generator satisfy detailed balance.** For all rates
-and every row vector `π`, `π ᵥ* Q = 0` if and only if `π i * Q i j = π j * Q j i` for all
-states `i` and `j`. -/
+/-- *Stationary vectors of a birth–death generator satisfy detailed balance.* For all rates and
+every row vector {lean}`π`, $`\pi Q = 0` if and only if
+$`\pi(i) \cdot Q(i, j) = \pi(j) \cdot Q(j, i)` for all states $`i` and $`j`. -/
 theorem vecMul_birthDeathGenerator_eq_zero_iff {π : Fin (N + 1) → R} :
     π ᵥ* birthDeathGenerator N b d = 0 ↔ (birthDeathGenerator N b d).HasDetailedBalance π := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.vecMul_eq_zero_of_mulVec_one_eq_zero ?_⟩
@@ -331,28 +339,28 @@ section ProductWeight
 
 variable [Field R] {b d : ℕ → R}
 
-/-- The **product weight** `∏_(k < n) b k / d (k + 1)` of the state `n`: the stationary mass of
-`n` relative to that of `0`. -/
+/-- The *product weight* $`\prod_{k < n} b k / d (k + 1)` of the state {lean}`n`: the stationary
+mass of {lean}`n` relative to that of $`0`. -/
 def productWeight (b d : ℕ → R) (n : ℕ) : R :=
   ∏ k ∈ range n, b k / d (k + 1)
 
-/-- The product weight of `n` is the product `∏_(k < n) b k / d (k + 1)`. -/
+/-- The product weight of {lean}`n` is the product $`\prod_{k < n} b k / d (k + 1)`. -/
 theorem productWeight_def (b d : ℕ → R) (n : ℕ) :
     productWeight b d n = ∏ k ∈ range n, b k / d (k + 1) :=
   (rfl)
 
-/-- The state `0` has product weight `1`. -/
+/-- The state $`0` has product weight $`1`. -/
 @[simp]
 theorem productWeight_zero : productWeight b d 0 = 1 := by
   simp [productWeight_def]
 
-/-- The product weight of `n + 1` is that of `n` times the ratio `b n / d (n + 1)`. -/
+/-- The product weight of $`n + 1` is that of {lean}`n` times the ratio {lean}`b n / d (n + 1)`. -/
 theorem productWeight_succ (n : ℕ) :
     productWeight b d (n + 1) = productWeight b d n * (b n / d (n + 1)) :=
   prod_range_succ _ _
 
-/-- For the linear death rates `d k = k μ`, the product weight of `n` is
-`(∏_(k < n) b k / μ) / n!`. -/
+/-- For the linear death rates $`d k = k \mu`, the product weight of {lean}`n` is
+$`(\prod_{k < n} b k / \mu) / n!`. -/
 theorem productWeight_linear_death (b : ℕ → R) (μ : R) (n : ℕ) :
     productWeight b (fun k ↦ (k : R) * μ) n =
       (∏ k ∈ range n, b k / μ) / (n.factorial : R) := by
@@ -404,8 +412,8 @@ theorem productWeight_nonneg [LinearOrder R] [IsStrictOrderedRing R] {n : ℕ}
     (hb : ∀ k < n, 0 ≤ b k) (hd : ∀ k < n, 0 ≤ d (k + 1)) : 0 ≤ productWeight b d n :=
   prod_nonneg fun k hk ↦ div_nonneg (hb k (mem_range.mp hk)) (hd k (mem_range.mp hk))
 
-/-- With nonnegative rates the product weights sum to at least `1`, the weight of the state
-`0`. -/
+/-- With nonnegative rates the product weights sum to at least $`1`, the weight of the state
+$`0`. -/
 theorem one_le_sum_productWeight [LinearOrder R] [IsStrictOrderedRing R]
     (hb : ∀ n < N, 0 ≤ b n) (hd : ∀ n, 1 ≤ n → n ≤ N → 0 ≤ d n) :
     1 ≤ ∑ m : Fin (N + 1), productWeight b d m := by
@@ -414,7 +422,7 @@ theorem one_le_sum_productWeight [LinearOrder R] [IsStrictOrderedRing R]
       single_le_sum (fun m _ ↦ productWeight_nonneg (fun k hk ↦ hb k (by omega))
         fun k hk ↦ hd (k + 1) (by omega) (by omega)) (mem_univ _)
 
-/-- The **birth–death law** on `{0, …, N}`: the product weights divided by their sum. -/
+/-- The *birth–death law* on $`\{0, \ldots, N\}`: the product weights divided by their sum. -/
 def birthDeathLaw (N : ℕ) (b d : ℕ → R) : Fin (N + 1) → R :=
   fun n ↦ productWeight b d n / ∑ m : Fin (N + 1), productWeight b d m
 
@@ -430,7 +438,7 @@ theorem birthDeathLaw_eq_smul :
   ext i
   simp [birthDeathLaw_apply, div_eq_inv_mul]
 
-/-- The birth–death law has total mass `1` when the product weights do not sum to `0`. -/
+/-- The birth–death law has total mass $`1` when the product weights do not sum to $`0`. -/
 theorem sum_birthDeathLaw (h : ∑ m : Fin (N + 1), productWeight b d m ≠ 0) :
     ∑ i, birthDeathLaw N b d i = 1 := by
   simp only [birthDeathLaw_apply, ← sum_div, div_self h]
@@ -450,7 +458,7 @@ theorem birthDeathLaw_vecMul_birthDeathGenerator_eq_zero (hd : ∀ n, 1 ≤ n �
   rw [birthDeathLaw_eq_smul, smul_vecMul, productWeight_vecMul_birthDeathGenerator_eq_zero hd,
     smul_zero]
 
-/-- With nonzero death rates, a stationary row vector of total mass `1` is the birth–death law,
+/-- With nonzero death rates, a stationary row vector of total mass $`1` is the birth–death law,
 whatever the signs of the rates. -/
 theorem eq_birthDeathLaw_of_vecMul_eq_zero (hd : ∀ n, 1 ≤ n → n ≤ N → d n ≠ 0)
     {π : Fin (N + 1) → R} (hπ : ∑ i, π i = 1) (h : π ᵥ* birthDeathGenerator N b d = 0) :
@@ -464,10 +472,10 @@ theorem eq_birthDeathLaw_of_vecMul_eq_zero (hd : ∀ n, 1 ≤ n → n ≤ N → 
   simp only [Pi.smul_apply, smul_eq_mul]
   linear_combination productWeight b d i * hS
 
-/-- **Product form of the stationary law.** If the birth rates `b n`, `n < N`, are nonnegative
-and the death rates `d n`, `1 ≤ n ≤ N`, are positive, the birth–death law is the unique
+/-- *Product form of the stationary law.* If the birth rates $`b(n)`, $`n < N`, are nonnegative
+and the death rates $`d(n)`, $`1 \le n \le N`, are positive, the birth–death law is the unique
 stationary probability vector of the birth–death generator. Birth rates may vanish, in which case
-the generator need not be irreducible and the states above a vanishing birth rate get mass `0`. -/
+the generator need not be irreducible and the states above a vanishing birth rate get mass $`0`. -/
 theorem stationary_iff_eq_birthDeathLaw [LinearOrder R] [IsStrictOrderedRing R]
     (hb : ∀ n < N, 0 ≤ b n) (hd : ∀ n, 1 ≤ n → n ≤ N → 0 < d n) (π : Fin (N + 1) → R) :
     ((∀ i, 0 ≤ π i) ∧ ∑ i, π i = 1 ∧ π ᵥ* birthDeathGenerator N b d = 0) ↔
@@ -486,10 +494,11 @@ section Examples
 
 /-! ### Examples
 
-With `N = 2`, birth rate `1` and death rate `2` the generator is `[[-1, 1, 0], [2, -3, 1],
-[0, 2, -2]]`, an irreducible Q-matrix, with stationary law `(4/7, 2/7, 1/7)`. With birth rates
-`(1, 0)` and death rate `1` the state `2` is not reached from `0`, so the generator is not
-irreducible, but it still has the unique stationary law `(1/2, 1/2, 0)`. -/
+With $`N = 2`, birth rate $`1` and death rate $`2` the generator is
+$`\begin{pmatrix} -1 & 1 & 0 \\ 2 & -3 & 1 \\ 0 & 2 & -2 \end{pmatrix}`, an irreducible Q-matrix,
+with stationary law $`(4/7, 2/7, 1/7)`. With birth rates $`(1, 0)` and death rate $`1` the state
+$`2` is not reached from $`0`, so the generator is not irreducible, but it still has the unique
+stationary law $`(1/2, 1/2, 0)`. -/
 
 example :
     birthDeathGenerator 2 (fun _ ↦ (1 : ℚ)) (fun _ ↦ 2) = !![-1, 1, 0; 2, -3, 1; 0, 2, -2] := by

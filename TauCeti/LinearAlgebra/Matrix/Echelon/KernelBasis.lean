@@ -9,54 +9,60 @@ public import TauCeti.LinearAlgebra.Matrix.Echelon.RowReduce
 -- `Matrix.mulVecLin` and `Matrix.dotProductBilin`, the two linear maps the statements are about.
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A computable basis of the kernel of a matrix
 
-`TauCeti.rowReduce` puts a list of rows into reduced row echelon form. This file reads a basis of
-the kernel off that form, as a genuine `def` on `[Field F] [DecidableEq F]` data.
+{name}`TauCeti.rowReduce` puts a list of rows into reduced row echelon form. This file reads a basis
+of the kernel off that form, as a genuine (computable) definition on data over any field with
+decidable equality.
 
-The recipe is the classical one. Elimination splits the columns in two: the **pivot** columns, one
-for each reduced row, and the **free** columns (`TauCeti.IsFreeColumn`), which are the rest. A
+The recipe is the classical one. Elimination splits the columns in two: the *pivot* columns, one for
+each reduced row, and the *free* columns ({forward}`TauCeti.IsFreeColumn`), which are the rest. A
 vector in the kernel may take arbitrary values in the free columns, and those values then force its
 values in the pivot columns; so the kernel has one basis vector per free column, namely
-`TauCeti.kernelVector`, which is `1` in its own free column, `0` in every other free column, and
-the negated entry of the reduced row of a pivot column there.
+{forward}`TauCeti.kernelVector`, which is $`1` in its own free column, $`0` in every other free
+column, and the negated entry of the reduced row of a pivot column there.
 
 ## Main definitions
 
-* `TauCeti.pivotColumn`: the pivot column of a reduced row, the untopped
-  `TauCeti.rowReducePivot`.
-* `TauCeti.IsFreeColumn`: a column at which elimination records no pivot.
-* `TauCeti.kernelVector`: the kernel vector attached to a column.
-* `TauCeti.kernelBasis`: the kernel basis of a matrix, as a computable list of vectors.
-* `TauCeti.freeColumnBasis`: the same basis, bundled as a `Module.Basis` of the kernel indexed by
-  the free columns.
+* {forward}`TauCeti.pivotColumn`: the pivot column of a reduced row, the untopped
+  {name}`TauCeti.rowReducePivot`.
+* {forward}`TauCeti.IsFreeColumn`: a column at which elimination records no pivot.
+* {forward}`TauCeti.kernelVector`: the kernel vector attached to a column.
+* {forward}`TauCeti.kernelBasis`: the kernel basis of a matrix, as a computable list of vectors.
+* {forward}`TauCeti.freeColumnBasis`: the same basis, bundled as a {name}`Module.Basis` of the
+  kernel indexed by the free columns.
 
 ## Main results
 
-* `TauCeti.mulVec_kernelVector`: **the kernel vectors lie in the kernel**.
-* `TauCeti.linearIndependent_kernelVector`: **they are linearly independent**.
-* `TauCeti.span_kernelVector`: **they span the kernel**; with the previous two this makes
-  `TauCeti.freeColumnBasis` a basis of it.
-* `TauCeti.card_isFreeColumn` and `TauCeti.finrank_ker_mulVecLin`: there are `n - A.rank` free
-  columns, so the kernel has that dimension.
-* `TauCeti.mulVec_eq_zero_of_mem_kernelBasis`, `TauCeti.linearIndepOn_kernelBasis`,
-  `TauCeti.span_kernelBasis`, `TauCeti.nodup_kernelBasis` and `TauCeti.length_kernelBasis`: the
-  same four statements and the count, read off the list the algorithm returns.
+* {forward}`TauCeti.mulVec_kernelVector`: *the kernel vectors lie in the kernel*.
+* {forward}`TauCeti.linearIndependent_kernelVector`: *they are linearly independent*.
+* {forward}`TauCeti.span_kernelVector`: *they span the kernel*; with the previous two this makes
+  {forward}`TauCeti.freeColumnBasis` a basis of it.
+* {forward}`TauCeti.card_isFreeColumn` and {forward}`TauCeti.finrank_ker_mulVecLin`: there are
+  $`n - \operatorname{rank}(A)` free columns, so the kernel has that dimension.
+* {forward}`TauCeti.mulVec_eq_zero_of_mem_kernelBasis`,
+  {forward}`TauCeti.linearIndepOn_kernelBasis`, {forward}`TauCeti.span_kernelBasis`,
+  {forward}`TauCeti.nodup_kernelBasis` and {forward}`TauCeti.length_kernelBasis`: the same four
+  statements and the count, read off the list the algorithm returns.
 
 ## Implementation notes
 
-`TauCeti.kernelVector` is defined at every column, not only at the free ones, and is the zero
-vector at a pivot column. That is what lets `TauCeti.mulVec_kernelVector` be stated without a
-freeness hypothesis, and it is why the sum defining it runs over all reduced rows with a test on
-the pivot column rather than over a subtype: no dependent index has to be manufactured.
+{forward}`TauCeti.kernelVector` is defined at every column, not only at the free ones, and is the
+zero vector at a pivot column. That is what lets {forward}`TauCeti.mulVec_kernelVector` be stated
+without a freeness hypothesis, and it is why the sum defining it runs over all reduced rows with a
+test on the pivot column rather than over a subtype: no dependent index has to be manufactured.
 
-The list `TauCeti.kernelBasis` is the algorithm's output and `TauCeti.freeColumnBasis` is the
-mathematical object; they are kept apart because a `Module.Basis` is not computable data, its
-`repr` field being built from the axiom of choice. Each statement about the list has a counterpart
-about the family indexed by the free columns, which is the indexing the proofs are done in, and
-`TauCeti.range_kernelVector_freeColumn_eq_kernelBasis` is the passage between the two.
+The list {forward}`TauCeti.kernelBasis` is the algorithm's output and
+{forward}`TauCeti.freeColumnBasis` is the mathematical object; they are kept apart because a
+{name}`Module.Basis` is not computable data, its {name}`repr` field being built from the axiom of
+choice. Each statement about the list has a counterpart about the family indexed by the free
+columns, which is the indexing the proofs are done in, and
+{forward}`TauCeti.range_kernelVector_freeColumn_eq_kernelBasis` is the passage between the two.
 -/
 
 public section
@@ -71,11 +77,11 @@ variable {F : Type u} [Field F] [DecidableEq F] {m n : ℕ}
 
 /-! ## Pivot and free columns -/
 
-/-- The pivot column of the `i`-th row of `TauCeti.rowReduceMatrix`. -/
+/-- The pivot column of the {lean}`i`-th row of {name}`TauCeti.rowReduceMatrix`. -/
 @[expose] def pivotColumn (L : List (Fin n → F)) (i : Fin (rowReduce L).length) : Fin n :=
   ((rowReduce L).get i).1
 
-/-- A column of a list of rows is **free** when Gauss-Jordan elimination records no pivot there.
+/-- A column of a list of rows is *free* when Gauss-Jordan elimination records no pivot there.
 The free columns index the kernel basis. -/
 def IsFreeColumn (L : List (Fin n → F)) (j : Fin n) : Prop :=
   ∀ q ∈ rowReduce L, q.1 ≠ j
@@ -85,9 +91,9 @@ instance (L : List (Fin n → F)) : DecidablePred (IsFreeColumn L) := fun j =>
 
 variable (L : List (Fin n → F))
 
-/-- The pivot column of a reduced row is the column `TauCeti.rowReducePivot` records. Not `simp`:
-`TauCeti.rowReducePivot_apply` already rewrites this left-hand side, to the unbundled
-`((rowReduce L).get i).1`. -/
+/-- The pivot column of a reduced row is the column {name}`TauCeti.rowReducePivot` records. Not
+{tactic}`simp`: {name}`TauCeti.rowReducePivot_apply` already rewrites this left-hand side, to the
+unbundled {lean}`((rowReduce L).get i).1`. -/
 theorem rowReducePivot_eq_pivotColumn (i : Fin (rowReduce L).length) :
     rowReducePivot L i = (pivotColumn L i : WithTop (Fin n)) :=
   rowReducePivot_apply L i
@@ -118,8 +124,8 @@ theorem not_isFreeColumn_pivotColumn (i : Fin (rowReduce L).length) :
     ¬IsFreeColumn L (pivotColumn L i) :=
   (not_isFreeColumn_iff L).mpr ⟨i, rfl⟩
 
-/-- **The reduced rows are the identity on the pivot columns**: the `i`-th reduced row is `1` in
-its own pivot column and `0` in every other. -/
+/-- *The reduced rows are the identity on the pivot columns*: the {lean}`i`-th reduced row is $`1`
+in its own pivot column and $`0` in every other. -/
 @[simp]
 theorem rowReduceMatrix_pivotColumn (i i' : Fin (rowReduce L).length) :
     rowReduceMatrix L i (pivotColumn L i') = if i' = i then 1 else 0 := by
@@ -132,16 +138,16 @@ theorem rowReduceMatrix_pivotColumn (i i' : Fin (rowReduce L).length) :
 
 /-! ## The kernel vectors -/
 
-/-- The kernel vector attached to a column `j` of a list of rows: it is `1` at `j`, `0` at every
-other column that is not a pivot, and the negated entry in column `j` of the reduced row of a
-pivot column there.
+/-- The kernel vector attached to a column {lean}`j` of a list of rows: it is $`1` at {lean}`j`,
+$`0` at every other column that is not a pivot, and the negated entry in column {lean}`j` of the
+reduced row of a pivot column there.
 
-At a pivot column `j` this is the zero vector; the free columns are the ones it is used at. -/
+At a pivot column {lean}`j` this is the zero vector; the free columns are the ones it is used at. -/
 @[expose] def kernelVector (L : List (Fin n → F)) (j : Fin n) : Fin n → F := fun c =>
   (if c = j then 1 else 0) -
     ∑ i : Fin (rowReduce L).length, if pivotColumn L i = c then rowReduceMatrix L i j else 0
 
-/-- The defining formula of `TauCeti.kernelVector`, entry by entry. -/
+/-- The defining formula of {name}`TauCeti.kernelVector`, entry by entry. -/
 theorem kernelVector_apply (j c : Fin n) :
     kernelVector L j c =
       (if c = j then 1 else 0) -
@@ -150,7 +156,7 @@ theorem kernelVector_apply (j c : Fin n) :
 
 variable {L}
 
-/-- A kernel vector is `1` in its own column and `0` in every other free column. -/
+/-- A kernel vector is $`1` in its own column and $`0` in every other free column. -/
 @[simp]
 theorem kernelVector_apply_of_isFreeColumn {c : Fin n} (hc : IsFreeColumn L c) (j : Fin n) :
     kernelVector L j c = if c = j then 1 else 0 := by
@@ -169,7 +175,7 @@ theorem kernelVector_pivotColumn {j : Fin n} (hj : IsFreeColumn L j)
     (fun i' _ hne' => ite_eq_right ((pivotColumn_injective L).ne hne'))
     (fun h => absurd (Finset.mem_univ i) h), ite_eq_left rfl]
 
-/-- **Each reduced row annihilates each kernel vector.** -/
+/-- *Each reduced row annihilates each kernel vector.* -/
 theorem dotProduct_rowReduceMatrix_kernelVector (i : Fin (rowReduce L).length) (j : Fin n) :
     rowReduceMatrix L i ⬝ᵥ kernelVector L j = 0 := by
   have h₁ : ∑ c : Fin n, rowReduceMatrix L i c * (if c = j then (1 : F) else 0) =
@@ -188,7 +194,7 @@ theorem dotProduct_rowReduceMatrix_kernelVector (i : Fin (rowReduce L).length) (
 
 variable (L)
 
-/-- **Elimination does not change what is annihilated**: a vector is annihilated by every reduced
+/-- *Elimination does not change what is annihilated*: a vector is annihilated by every reduced
 row exactly when it is annihilated by every original row. -/
 theorem forall_dotProduct_rowReduceMatrix_iff (v : Fin n → F) :
     (∀ i, rowReduceMatrix L i ⬝ᵥ v = 0) ↔ ∀ r ∈ L, r ⬝ᵥ v = 0 := by
@@ -228,14 +234,14 @@ theorem mulVec_eq_zero_iff_rowReduceMatrix (v : Fin n → F) :
     simpa only [Matrix.mulVec, Pi.zero_apply] using
       h (A i) ((List.mem_ofFn' A (A i)).mpr ⟨i, rfl⟩)
 
-/-- **The kernel vectors lie in the kernel of the matrix.** -/
+/-- *The kernel vectors lie in the kernel of the matrix.* -/
 @[simp]
 theorem mulVec_kernelVector (j : Fin n) : A *ᵥ kernelVector (List.ofFn A) j = 0 :=
   (mulVec_eq_zero_iff_rowReduceMatrix A _).mpr fun i => dotProduct_rowReduceMatrix_kernelVector i j
 
 /-! ## The kernel vectors of the free columns are a basis -/
 
-/-- **The kernel vectors of the free columns are linearly independent**, because in the free
+/-- *The kernel vectors of the free columns are linearly independent*, because in the free
 columns they are the standard basis. -/
 theorem linearIndependent_kernelVector :
     LinearIndependent F fun j : {j : Fin n // IsFreeColumn (List.ofFn A) j} =>
@@ -254,7 +260,7 @@ theorem linearIndependent_kernelVector :
   simpa only [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq, ite_eq_left hj, Pi.zero_apply] using congrFun hg j
 
-/-- **Every vector in the kernel is the sum of the kernel vectors of the free columns**, with its
+/-- *Every vector in the kernel is the sum of the kernel vectors of the free columns*, with its
 own values in the free columns as coefficients. -/
 theorem eq_sum_smul_kernelVector_of_mulVec_eq_zero {v : Fin n → F} (hv : A *ᵥ v = 0) :
     v = ∑ j : {j : Fin n // IsFreeColumn (List.ofFn A) j},
@@ -295,7 +301,7 @@ theorem eq_sum_smul_kernelVector_of_mulVec_eq_zero {v : Fin n → F} (hv : A *�
   rw [hrhs, eq_neg_iff_add_eq_zero, add_comm]
   exact hzero
 
-/-- **The kernel vectors of the free columns span the kernel**: a vector in the kernel is the
+/-- *The kernel vectors of the free columns span the kernel*: a vector in the kernel is the
 combination of them with its own values in the free columns as coefficients. -/
 theorem span_kernelVector :
     Submodule.span F (Set.range fun j : {j : Fin n // IsFreeColumn (List.ofFn A) j} =>
@@ -308,7 +314,7 @@ theorem span_kernelVector :
   exact Submodule.sum_mem _ fun j _ =>
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
 
-/-- **The kernel vectors of the free columns are a basis of the kernel**, indexed by the free
+/-- *The kernel vectors of the free columns are a basis of the kernel*, indexed by the free
 columns. -/
 noncomputable def freeColumnBasis :
     Module.Basis {j : Fin n // IsFreeColumn (List.ofFn A) j} F (LinearMap.ker A.mulVecLin) :=
@@ -338,27 +344,27 @@ theorem card_isFreeColumn :
   omega
 
 omit [DecidableEq F] in
-/-- **Rank-nullity for the kernel of a matrix**, in the form elimination produces it. -/
+/-- *Rank-nullity for the kernel of a matrix*, in the form elimination produces it. -/
 theorem finrank_ker_mulVecLin : Module.finrank F (LinearMap.ker A.mulVecLin) = n - A.rank := by
   classical
   rw [Module.finrank_eq_card_basis (freeColumnBasis A), card_isFreeColumn]
 
 /-! ## The kernel basis as a computable list -/
 
-/-- **The kernel basis of a matrix**, as the algorithm produces it: one vector for each free
+/-- *The kernel basis of a matrix*, as the algorithm produces it: one vector for each free
 column of the reduced row echelon form of the rows, in increasing order of that column. -/
 @[expose] def kernelBasis : List (Fin n → F) :=
   ((List.finRange n).filter fun j => decide (IsFreeColumn (List.ofFn A) j)).map
     (kernelVector (List.ofFn A))
 
-/-- The entries of `TauCeti.kernelBasis` are the kernel vectors of the free columns. -/
+/-- The entries of {name}`TauCeti.kernelBasis` are the kernel vectors of the free columns. -/
 @[simp]
 theorem mem_kernelBasis {v : Fin n → F} :
     v ∈ kernelBasis A ↔
       ∃ j, IsFreeColumn (List.ofFn A) j ∧ kernelVector (List.ofFn A) j = v := by
   simp [kernelBasis, List.mem_filter]
 
-/-- `TauCeti.kernelBasis` lists exactly the kernel vectors of the free columns. -/
+/-- {name}`TauCeti.kernelBasis` lists exactly the kernel vectors of the free columns. -/
 theorem range_kernelVector_freeColumn_eq_kernelBasis :
     (Set.range fun j : {j : Fin n // IsFreeColumn (List.ofFn A) j} =>
       kernelVector (List.ofFn A) j.val) = {v : Fin n → F | v ∈ kernelBasis A} := by
@@ -370,25 +376,25 @@ theorem range_kernelVector_freeColumn_eq_kernelBasis :
   · rintro ⟨j, hj, rfl⟩
     exact ⟨⟨j, hj⟩, rfl⟩
 
-/-- **The vectors the algorithm returns are linearly independent.** -/
+/-- *The vectors the algorithm returns are linearly independent.* -/
 theorem linearIndepOn_kernelBasis :
     LinearIndepOn F id {v : Fin n → F | v ∈ kernelBasis A} := by
   rw [← range_kernelVector_freeColumn_eq_kernelBasis]
   exact (linearIndepOn_id_range_iff (linearIndependent_kernelVector A).injective).mpr
     (linearIndependent_kernelVector A)
 
-/-- **Every vector the algorithm returns lies in the kernel.** -/
+/-- *Every vector the algorithm returns lies in the kernel.* -/
 theorem mulVec_eq_zero_of_mem_kernelBasis {v : Fin n → F} (hv : v ∈ kernelBasis A) :
     A *ᵥ v = 0 := by
   obtain ⟨j, -, rfl⟩ := (mem_kernelBasis A).mp hv
   exact mulVec_kernelVector A j
 
-/-- **The vectors the algorithm returns span the kernel.** -/
+/-- *The vectors the algorithm returns span the kernel.* -/
 theorem span_kernelBasis :
     Submodule.span F {v : Fin n → F | v ∈ kernelBasis A} = LinearMap.ker A.mulVecLin := by
   rw [← range_kernelVector_freeColumn_eq_kernelBasis, span_kernelVector]
 
-/-- **The algorithm returns no vector twice.** -/
+/-- *The algorithm returns no vector twice.* -/
 theorem nodup_kernelBasis : (kernelBasis A).Nodup := by
   refine List.Nodup.map_on ?_ ((List.nodup_finRange n).filter _)
   intro j hj j' _ h
@@ -399,8 +405,8 @@ theorem nodup_kernelBasis : (kernelBasis A).Nodup := by
     kernelVector_apply_of_isFreeColumn hjfree, ite_eq_right hne] at this
   exact one_ne_zero this
 
-/-- **The algorithm returns `n - rank` vectors**: the rank-nullity theorem, counted off the
-output. -/
+/-- *The algorithm returns $`n - \operatorname{rank}` vectors*: the rank-nullity theorem, counted
+off the output. -/
 theorem length_kernelBasis : (kernelBasis A).length = n - A.rank := by
   have hnodup :
       ((List.finRange n).filter fun j => decide (IsFreeColumn (List.ofFn A) j)).Nodup :=

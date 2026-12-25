@@ -7,28 +7,31 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizations of possibly singular Cartan matrices
 
-A `TauCeti.CartanRealization A H` consists of independent simple coroots in `H` and independent
-simple roots in its dual, paired by `A`. No invertibility or finite-type hypothesis is imposed
-on the matrix. The ambient dimension is unconstrained, generalizing Kac's notion of a
-realization. For Cartan matrices in Kac's setting, his realizations are exactly the minimal
-ones: those attaining `TauCeti.CartanRealization.two_mul_card_le_rank_add_finrank` with equality.
-The convention is that rows index coroots and columns index roots.
+A {forward}`TauCeti.CartanRealization` for $`A` and $`H` consists of independent simple coroots in
+$`H` and independent simple roots in its dual, paired by $`A`. No invertibility or finite-type
+hypothesis is imposed on the matrix. The ambient dimension is unconstrained, generalizing Kac's
+notion of a realization. For Cartan matrices in Kac's setting, his realizations are exactly the
+minimal ones: those attaining {forward}`TauCeti.CartanRealization.two_mul_card_le_rank_add_finrank`
+with equality. The convention is that rows index coroots and columns index roots.
 
-We prove the sharp dimension bound, construct a realization attaining it, and describe the
-Cartan center, including its intersection with the coroot span. The ambient space is arbitrary,
-so these results apply to rational realizations and to realizations over other fields alike.
-Minimal realizations are constructed by adjoining a complement to the transpose matrix's image.
-For an index type of any cardinality, `TauCeti.CartanRealization.ofFinsupp` realizes every matrix
-on `(I →₀ K) × (I →₀ K)`; for a finite index type its dimension is `2 · |I|`, so it is minimal
-only when the matrix has rank `0`.
-Restriction to a subspace containing the coroots preserves the realization whenever that subspace
-and the Cartan center together span the ambient space.
+We prove the sharp dimension bound, construct a realization attaining it, and describe the Cartan
+center, including its intersection with the coroot span. The ambient space is arbitrary, so these
+results apply to rational realizations and to realizations over other fields alike. Minimal
+realizations are constructed by adjoining a complement to the transpose matrix's image. For an index
+type of any cardinality, {forward}`TauCeti.CartanRealization.ofFinsupp` realizes every matrix on
+$`(I \to_0 K) \times (I \to_0 K)`; for a finite index type its dimension is $`2 \cdot |I|`, so it is
+minimal only when the matrix has rank $`0`. Restriction to a subspace containing the coroots
+preserves the realization whenever that subspace and the Cartan center together span the ambient
+space.
 
-The mathematical source is V. G. Kac, *Infinite-dimensional Lie algebras*, third edition,
+The mathematical source is V. G. Kac, _Infinite-dimensional Lie algebras_, third edition,
 §1.1 (realizations and Proposition 1.1) and Proposition 1.6 (the Cartan center).
 -/
 
@@ -43,7 +46,7 @@ namespace TauCeti
 For an integral Cartan matrix over a characteristic-zero field, use its entrywise cast.
 Neither family is required to span the ambient space, and its dimension is unconstrained.
 This generalizes Kac's notion: in his setting, his realizations are exactly the minimal ones,
-attaining `CartanRealization.two_mul_card_le_rank_add_finrank` with equality. -/
+attaining {forward}`CartanRealization.two_mul_card_le_rank_add_finrank` with equality. -/
 structure CartanRealization {I K : Type*} [Field K] (A : Matrix I I K)
     (H : Type*) [AddCommGroup H] [Module K H] where
   /-- The simple coroots. -/
@@ -188,7 +191,7 @@ theorem corootMap_mem_corootSpan (c : I → K) : R.corootMap c ∈ R.corootSpan 
 theorem mem_corootSpan_iff (h : H) : h ∈ R.corootSpan ↔ ∃ c, R.corootMap c = h := by
   rw [← R.range_corootMap, LinearMap.mem_range]
 
-/-- In coroot coordinates the centrality equations are the left-kernel equations for `A`. -/
+/-- In coroot coordinates the centrality equations are the left-kernel equations for {lean}`A`. -/
 theorem corootMap_mem_cartanCenter_iff (c : I → K) :
     R.corootMap c ∈ R.cartanCenter ↔ A.transpose *ᵥ c = 0 := by
   rw [cartanCenter, LinearMap.mem_ker, rootEvaluation_corootMap]
@@ -482,7 +485,8 @@ theorem map_trans {H'' : Type*} [AddCommGroup H''] [Module K H'']
     (e : H ≃ₗ[K] H') (f : H' ≃ₗ[K] H'') : (R.map e).map f = R.map (e.trans f) := by
   ext <;> simp
 
-/-- Transporting `R` by `e.symm` gives `S` if and only if transporting `S` by `e` gives `R`. -/
+/-- Transporting {lean}`R` by {lean}`e.symm` gives {lean}`S` if and only if transporting {lean}`S`
+by {lean}`e` gives {lean}`R`. -/
 theorem map_symm_eq_iff {S : CartanRealization A H'} (e : H' ≃ₗ[K] H) :
     R.map e.symm = S ↔ S.map e = R :=
   ⟨fun h ↦ by rw [← h, map_trans, e.symm_trans_self, map_refl],
@@ -601,8 +605,9 @@ theorem isMinimal_ofSupplement (hZ : IsCompl (LinearMap.range A.transpose.mulVec
   omega
 
 omit [Fintype I] in
-/-- The **realization of a matrix on `(I →₀ K) × (I →₀ K)`**, for an index type of any
-cardinality: the coroot `hᵢ` is `(eᵢ, 0)` and the root `αⱼ` is `(u, v) ↦ Σᵢ uᵢ aᵢⱼ + vⱼ`. -/
+/-- The *realization of a matrix on {lean}`(I →₀ K) × (I →₀ K)`*, for an index type of any
+cardinality: the coroot $`h_i` is $`(e_i, 0)` and the root $`\alpha_j` is
+$`(u, v) \mapsto \Sigma_i u_i a_{ij} + v_j`. -/
 noncomputable def ofFinsupp : CartanRealization A ((I →₀ K) × (I →₀ K)) where
   coroot i := (Finsupp.single i 1, 0)
   root j := Finsupp.linearCombination K (fun i ↦ A i j) ∘ₗ LinearMap.fst K _ _ +

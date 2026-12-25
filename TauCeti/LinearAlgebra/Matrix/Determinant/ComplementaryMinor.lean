@@ -9,77 +9,85 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's complementary-minor identity
 
-Let `A` and `B` be mutually inverse square matrices, `A * B = 1`. Jacobi's theorem says that a
-minor of `A` is, up to sign and the factor `det A`, the *complementary* minor of `B`: the one on
-the rows and the columns that the minor of `A` leaves out, with the roles of rows and columns
+Let $`A` and $`B` be mutually inverse square matrices, $`A \cdot B = 1`. Jacobi's theorem says that
+a minor of $`A` is, up to sign and the factor $`\det A`, the _complementary_ minor of $`B`: the one
+on the rows and the columns that the minor of $`A` leaves out, with the roles of rows and columns
 exchanged.
 
-The index bookkeeping is carried here by a splitting of the index type as a sum `m ⊕ p` together
-with two permutations `σ` and `τ`: the minor of `A` sits on the rows `τ (p)` and the columns
-`σ (p)`, and its complementary minor of `B` on the rows `σ (m)` and the columns `τ (m)`. The sign
-of the identity is then exactly the product of the signs of the two permutations, with no further
-combinatorial factor, and no pair of index subsets has to be ordered. Choosing the permutations to
-enumerate a subset and its complement in increasing order recovers the classical statement for
-index sets.
+The index bookkeeping is carried here by a splitting of the index type as a sum $`m \oplus p`
+together with two permutations $`\sigma` and $`\tau`: the minor of $`A` sits on the rows $`\tau (p)`
+and the columns $`\sigma (p)`, and its complementary minor of $`B` on the rows $`\sigma (m)` and the
+columns $`\tau (m)`. The sign of the identity is then exactly the product of the signs of the two
+permutations, with no further combinatorial factor, and no pair of index subsets has to be ordered.
+Choosing the permutations to enumerate a subset and its complement in increasing order recovers the
+classical statement for index sets.
 
 ## Why this file
 
-Tau Ceti already has the `h`--`e` duality `TauCeti.hsymmToeplitz_mul_esymmToeplitz`, saying that
-the Toeplitz matrices of the complete homogeneous and the signed elementary symmetric polynomials
-are inverse to one another. Jacobi's identity is what turns that duality into the dual (transpose)
-Jacobi--Trudi formula, by matching a minor of one Toeplitz matrix with the complementary minor of
-the other; `TauCeti.det_submatrix_hsymmToeplitz` in
-`TauCeti/RingTheory/MvPolynomial/Symmetric/Complete/ToeplitzMinor.lean` is that match.
+Tau Ceti already has the $`h`--$`e` duality
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Elementary")}`TauCeti.hsymmToeplitz_mul_esymmToeplitz`,
+saying that the Toeplitz matrices of the complete homogeneous and the signed elementary symmetric
+polynomials are inverse to one another. Jacobi's identity is what turns that duality into the dual
+(transpose) Jacobi--Trudi formula, by matching a minor of one Toeplitz matrix with the complementary
+minor of the other;
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.ToeplitzMinor")}`TauCeti.det_submatrix_hsymmToeplitz`
+in {module -checked}`TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.ToeplitzMinor` is that
+match.
 
-The identity is independent of `TauCeti.Matrix.det_sumElim_eq_det_mul` in
-`TauCeti/LinearAlgebra/Matrix/Determinant/SumElim.lean`, which compares the determinant of a fixed
-family of rows followed by a varying one with a determinant of pairings; that statement is about
-the Plücker coordinates of a subspace and of its orthogonal complement, and has no inverse pair of
-matrices in it.
+The identity is independent of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Determinant.SumElim")}`TauCeti.Matrix.det_sumElim_eq_det_mul`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.Determinant.SumElim`, which compares the
+determinant of a fixed family of rows followed by a varying one with a determinant of pairings; that
+statement is about the Plücker coordinates of a subspace and of its orthogonal complement, and has
+no inverse pair of matrices in it.
 
 ## Main results
 
-* `Matrix.det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl`: **Jacobi's
-  complementary-minor identity**, for an index type presented as a sum.
-* `Matrix.GeneralLinearGroup.det_toBlocks₁₁`: the case of trivial permutations for an invertible
-  matrix, `det g₁₁ = det (g⁻¹)₂₂ * det g`.
-* `Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl`: the same identity
-  for an arbitrary index type, split by a chosen equivalence with a sum.
-* `Matrix.det_submatrix_comp_inr_eq_sign_mul_det_submatrix_comp_inl_of_det_eq_one`: the form the
-  identity takes for a pair of inverse matrices of determinant one.
-* `Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl_nonsing_inv`: the
-  form it takes for a matrix and its nonsingular inverse.
-* `Matrix.sum_sign_mul_prod_eq_det_mul_det_submatrix_nonsing_inv`: the form it takes for a
-  restricted Leibniz sum, the part of the Leibniz expansion of `det A` made of the permutations
+* {forward}`Matrix.det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl`: *Jacobi's
+  complementary-minor identity*, for an index type presented as a sum.
+* {forward}`Matrix.GeneralLinearGroup.det_toBlocks₁₁`: the case of trivial permutations for an
+  invertible matrix, $`\det g_{11} = \det (g^{-1})_{22} \cdot \det g`.
+* {forward}`Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl`: the same
+  identity for an arbitrary index type, split by a chosen equivalence with a sum.
+* {forward}`Matrix.det_submatrix_comp_inr_eq_sign_mul_det_submatrix_comp_inl_of_det_eq_one`: the
+  form the identity takes for a pair of inverse matrices of determinant one.
+* {forward}`Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl_nonsing_inv`:
+  the form it takes for a matrix and its nonsingular inverse.
+* {forward}`Matrix.sum_sign_mul_prod_eq_det_mul_det_submatrix_nonsing_inv`: the form it takes for a
+  restricted Leibniz sum, the part of the Leibniz expansion of $`\det A` made of the permutations
   sending prescribed rows to prescribed columns.
 
 ## Restricted Leibniz sums
 
-Fix rows `f i` and columns `h i` of a square matrix `A`, indexed by a finite type `k`, with the
-rows distinct. The permutations `π` with `π (f i) = h i` for every `i` contribute to the Leibniz
-expansion of `det A` the terms `sign π * ∏ₓ A x (π x)`; dropping from each of them the prescribed
-factors `A (f i) (h i)` leaves the restricted Leibniz sum
-`∑_{π (f i) = h i} sign π * ∏_{x ∉ f (k)} A x (π x)`. Up to the sign of one such permutation it is
-the complementary minor of `A` on the rows and columns outside `f (k)` and `h (k)`, so by Jacobi's
-identity it is `det A` times the minor of `A⁻¹` on the rows `h i` and the columns `f j`. This is
-the form in which determinantal correlations of perfect matchings are read off an inverse
-Kasteleyn matrix. It is proved directly: the restricted Leibniz sum is the determinant of `A` with
-each row `f i` replaced by the standard basis row at `h i`, a perturbation of `A` of rank at most
-`card k`, and the generalized matrix determinant lemma `Matrix.det_add_mul` evaluates it. The
-determinant of the minor of `A⁻¹` vanishes when two of the columns `h i` coincide, as does the
-restricted Leibniz sum, so the columns need not be distinct.
+Fix rows $`f(i)` and columns $`h(i)` of a square matrix $`A`, indexed by a finite type $`k`, with
+the rows distinct. The permutations $`\pi` with $`\pi(f(i)) = h(i)` for every $`i` contribute to the
+Leibniz expansion of $`\det A` the terms $`\operatorname{sign}(\pi) \cdot \prod_x A(x, \pi(x))`;
+dropping from each of them the prescribed factors $`A(f(i), h(i))` leaves the restricted Leibniz sum
+$`\sum_{\pi(f(i)) = h(i)} \operatorname{sign}(\pi) \cdot \prod_{x \notin f(k)} A(x, \pi(x))`. Up to
+the sign of one such permutation it is the complementary minor of $`A` on the rows and columns
+outside $`f(k)` and $`h(k)`, so by Jacobi's identity it is $`\det A` times the minor of $`A^{-1}` on
+the rows $`h(i)` and the columns $`f(j)`. This is the form in which determinantal correlations of
+perfect matchings are read off an inverse Kasteleyn matrix. It is proved directly: the restricted
+Leibniz sum is the determinant of $`A` with each row $`f(i)` replaced by the standard basis row at
+$`h(i)`, a perturbation of $`A` of rank at most $`\operatorname{card} k`, and the generalized matrix
+determinant lemma {name}`Matrix.det_add_mul` evaluates it. The determinant of the minor of $`A^{-1}`
+vanishes when two of the columns $`h(i)` coincide, as does the restricted Leibniz sum, so the
+columns need not be distinct.
 
 ## References
 
-* C. G. J. Jacobi, *De formatione et proprietatibus determinantium*, Journal fuer die reine und
+* C. G. J. Jacobi, _De formatione et proprietatibus determinantium_, Journal fuer die reine und
   angewandte Mathematik 22 (1841), 285-318.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 2, Example 3, and Section 3, formula (3.5), where the identity is applied to the
-  Toeplitz matrices of `h` and `e`.
+  Toeplitz matrices of $`h` and $`e`.
 -/
 
 public section
@@ -90,13 +98,14 @@ namespace Matrix
 
 variable {m p n R : Type*} [CommRing R] [Fintype m] [Fintype p] [DecidableEq m] [DecidableEq p]
 
-/-- **Jacobi's complementary-minor identity.** For mutually inverse matrices `A` and `B` indexed
-by `m ⊕ p`, and permutations `σ`, `τ` of that index type, the minor of `A` on the rows `τ (p)` and
-the columns `σ (p)` is `det A` times the complementary minor of `B`, the one on the rows `σ (m)`
-and the columns `τ (m)`, signed by `σ` and `τ`.
+/-- *Jacobi's complementary-minor identity.* For mutually inverse matrices {lean}`A` and {lean}`B`
+indexed by $`m \oplus p`, and permutations {lean}`σ`, {lean}`τ` of that index type, the minor of
+{lean}`A` on the rows $`\tau (p)` and the columns $`\sigma (p)` is {lean}`det A` times the
+complementary minor of {lean}`B`, the one on the rows $`\sigma (m)` and the columns $`\tau (m)`,
+signed by {lean}`σ` and {lean}`τ`.
 
-For `p` empty both sides read `det A * det B = 1`, and for `m` empty they read `det A = det A`;
-the content is in between. -/
+For {lean}`p` empty both sides read {lean}`det A * det B = 1`, and for {lean}`m` empty they read
+{lean}`det A = det A`; the content is in between. -/
 theorem det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl
     (A B : Matrix (m ⊕ p) (m ⊕ p) R) (hAB : A * B = 1) (σ τ : Perm (m ⊕ p)) :
     (A.submatrix (⇑τ ∘ Sum.inr) (⇑σ ∘ Sum.inr)).det =
@@ -154,9 +163,9 @@ theorem det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl
   rw [hdetA, hdetQ]
   ring
 
-/-- **Complementary minors of an invertible matrix.** The upper left block of `g` has determinant
-`det g` times the determinant of the lower right block of `g⁻¹`: the case of trivial permutations
-of `Matrix.det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl`. -/
+/-- *Complementary minors of an invertible matrix.* The upper left block of {lean}`g` has
+determinant $`\det g` times the determinant of the lower right block of $`g^{-1}`: the case of
+trivial permutations of {name}`Matrix.det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl`. -/
 theorem GeneralLinearGroup.det_toBlocks₁₁ (g : GL (m ⊕ p) R) :
     g.val.toBlocks₁₁.det = g⁻¹.val.toBlocks₂₂.det * g.val.det := by
   have h := det_submatrix_inr_eq_sign_mul_det_mul_det_submatrix_inl _ _ (Units.inv_mul g) 1 1
@@ -165,8 +174,8 @@ theorem GeneralLinearGroup.det_toBlocks₁₁ (g : GL (m ⊕ p) R) :
   rw [toBlocks₁₁_eq_submatrix, toBlocks₂₂_eq_submatrix, h, mul_right_comm, ← det_mul,
     Units.inv_mul, det_one, one_mul]
 
-/-- **Jacobi's complementary-minor identity** for an arbitrary index type `n`, split into two
-groups of indices by an equivalence `e : m ⊕ p ≃ n`. -/
+/-- *Jacobi's complementary-minor identity* for an arbitrary index type {lean}`n`, split into two
+groups of indices by an equivalence $`e : m \oplus p \simeq n`. -/
 theorem det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl
     [Fintype n] [DecidableEq n] (A B : Matrix n n R) (hAB : A * B = 1) (e : m ⊕ p ≃ n)
     (σ τ : Perm n) :
@@ -179,8 +188,9 @@ theorem det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl
     (B.submatrix e e) hAB' (e.symm.permCongr σ) (e.symm.permCongr τ)
   simpa [submatrix_submatrix, Function.comp_def, Equiv.permCongr_apply] using key
 
-/-- Jacobi's complementary-minor identity for a pair of inverse matrices of determinant one: a
-minor of `A` and the complementary minor of `B` agree up to the signs of the two permutations. -/
+/-- Jacobi's complementary-minor identity for a pair of inverse matrices of determinant one: a minor
+of {lean}`A` and the complementary minor of {lean}`B` agree up to the signs of the two permutations.
+-/
 theorem det_submatrix_comp_inr_eq_sign_mul_det_submatrix_comp_inl_of_det_eq_one
     [Fintype n] [DecidableEq n] (A B : Matrix n n R) (hAB : A * B = 1) (hA : A.det = 1)
     (e : m ⊕ p ≃ n) (σ τ : Perm n) :
@@ -201,11 +211,12 @@ theorem det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl_nonsin
   det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl A A⁻¹
     (mul_nonsing_inv A hA) e σ τ
 
-/-- **Jacobi's identity for restricted Leibniz sums.** Let `A` be a square matrix with invertible
-determinant, `f` a family of distinct rows and `h` a family of columns, indexed by the same finite
-type. The sum, over the permutations `π` sending every row `f i` to the column `h i`, of
-`sign π` times the product of the entries `A x (π x)` at the rows `x` outside the family `f`, is
-`det A` times the determinant of the minor of `A⁻¹` with rows `h i` and columns `f j`. -/
+/-- *Jacobi's identity for restricted Leibniz sums.* Let {lean}`A` be a square matrix with
+invertible determinant, {lean}`f` a family of distinct rows and {lean}`h` a family of columns,
+indexed by the same finite type. The sum, over the permutations $`\pi` sending every row $`f(i)` to
+the column $`h(i)`, of $`\operatorname{sign}(\pi)` times the product of the entries $`A(x, \pi(x))`
+at the rows $`x` outside the family {lean}`f`, is {lean}`det A` times the determinant of the minor
+of $`A^{-1}` with rows $`h(i)` and columns $`f(j)`. -/
 theorem sum_sign_mul_prod_eq_det_mul_det_submatrix_nonsing_inv [Fintype n] [DecidableEq n]
     (A : Matrix n n R) (hA : IsUnit A.det) {k : Type*} [Fintype k] [DecidableEq k] (f h : k → n)
     (hf : Function.Injective f) :

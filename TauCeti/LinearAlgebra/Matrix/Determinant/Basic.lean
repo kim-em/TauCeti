@@ -16,102 +16,116 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.Ring.Idempotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic determinant formulas
 
-Additions to Mathlib's `Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`.
+Additions to Mathlib's {module}`Mathlib.LinearAlgebra.Matrix.Determinant.Basic`.
 
-Mathlib computes the determinant of a matrix indexed by a singleton type (`Matrix.det_unique`)
-and of a `Fin 2`-indexed matrix (`Matrix.det_fin_two`). A two-by-two matrix also arises indexed
-by `m ⊕ n` with `m` and `n` singletons, for instance as `fromBlocks` of four `1 × 1` blocks or on
-the `l ⊕ l` index of the standard symplectic form `Matrix.J l R`. `Matrix.det_sum_unique` gives
-its determinant in coordinates, so that such a matrix need not be reindexed along `Fin 2` by hand.
+Mathlib computes the determinant of a matrix indexed by a singleton type ({name}`Matrix.det_unique`)
+and of a {lean}`Fin 2`-indexed matrix ({name}`Matrix.det_fin_two`). A two-by-two matrix also arises
+indexed by $`m \oplus n` with $`m` and $`n` singletons, for instance as
+{forward_lean (ns := Matrix)}`fromBlocks` of four $`1 \times 1` blocks or on the $`l \oplus l` index
+of the standard symplectic form
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`.
+{forward}`Matrix.det_sum_unique` gives its determinant in coordinates, so that such a matrix need
+not be reindexed along {lean}`Fin 2` by hand.
 
-A first column of ones lets a square matrix drop one size: subtracting each row from its
-successor (`Matrix.det_eq_of_forall_row_eq_smul_add_pred`) leaves a single `1` in that column, and
-expanding along it (`Matrix.det_succ_column_zero`) leaves the matrix of consecutive row
+A first column of ones lets a square matrix drop one size: subtracting each row from its successor
+({name}`Matrix.det_eq_of_forall_row_eq_smul_add_pred`) leaves a single $`1` in that column, and
+expanding along it ({name}`Matrix.det_succ_column_zero`) leaves the matrix of consecutive row
 differences of the remaining columns.
 
-For a difference system `σY = AY` and an invertible matrix `G`, the substitution `Z = GY`
-changes the system matrix to `σ.mapMatrix G * A * G⁻¹`. Its determinant is multiplied by
-`σ (det G) / det G`, so the determinant system undergoes a rank-one gauge change.
+For a difference system $`\sigma Y = A Y` and an invertible matrix $`G`, the substitution $`Z = G Y`
+changes the system matrix to $`\sigma(G)\, A\, G^{-1}`. Its determinant is multiplied by
+$`\sigma(\det G) / \det G`, so the determinant system undergoes a rank-one gauge change.
 
 ## Main results
 
-* `Matrix.exists_perm_forall_ne_zero_of_det_ne_zero`: a square matrix with nonzero determinant has
-  a permutation diagonal of nonzero entries.
-* `Matrix.ne_zero_of_det_ne_zero`, `Matrix.fromBlocks_zero_ne_zero_of_det_ne_zero`: a square
-  matrix over a nonempty index type with nonzero determinant, and the degenerate block matrix
-  `fromBlocks D 0 0 0` built from one, are nonzero.
-* `Matrix.det_updateRow_updateRow_swap`: exchanging the vectors in two prescribed rows reverses
-  the determinant.
-* `Matrix.det_updateRow_one`: replacing row `k` of the identity matrix by `v` produces determinant
-  `v k`.
-* `Matrix.det_eq_add_of_row_eq_add`: additivity of the determinant in one row, for matrices that
-  agree in every other row.
-* `Matrix.det_mul_offDiag_row_eq_det_mul_offDiag_col`: multiplying the off-diagonal entries of
-  row `r` by `x` gives the same determinant as multiplying the off-diagonal entries of column `r`
-  by `x`.
-* `Matrix.det_mapMatrix_mul_mul_nonsing_inv`: the determinant under twisted gauge change, with
-  the formula also valid for singular `G` using totalized inversion and division.
-* `Matrix.det_sum_unique`: the determinant of a matrix on `m ⊕ n`, for singletons `m` and `n`.
-* `Matrix.det_transpose_of_cons_cons`: the determinant of the `2 × 2` matrix with columns `u` and
-  `v` is `u₀ v₁ - u₁ v₀`.
-* `Matrix.mulVec_area_fin_two`: a `2 × 2` matrix scales the area form `x₀ y₁ - x₁ y₀` by its
-  determinant.
-* `Matrix.detRowAlternating_fin_two`: the determinant of two rows `a, b` of length two, as an
-  alternating map of the rows, is `a 0 * b 1 - a 1 * b 0`.
-* `Matrix.det_succ_eq_mul_det_submatrix_of_column_zero`: a square matrix whose first column is
-  zero below the first row has determinant `M 0 0` times the determinant of its lower-right minor.
-* `Matrix.det_eq_det_of_col_zero_eq_one`: a square matrix whose first column is constant `1` has
-  the determinant of its consecutive row differences on the remaining columns.
-* `Matrix.det_eq_det_of_sum_row_eq_one`: a square matrix whose rows sum to `1` has the determinant
-  of the differences of its rows with the first row on the remaining columns.
-* `Matrix.det_of_sum_rows`: the determinant of a matrix whose rows are sums over finite sets is the
-  sum, over the choices of one summand in each row, of the determinants of the resulting matrices.
-* `Matrix.det_submatrix_ne_zero_of_map`: a minor whose image under a ring homomorphism is nonzero
-  is nonzero, and `Matrix.det_submatrix_map_ne_zero_iff` is the converse for an injective one.
-* `Matrix.exists_isUnit_det_row_eq`: any row with a unit entry extends to a matrix with unit
-  determinant.
-* `Matrix.isUnit_det_mul_add_one_sub`: for an idempotent `P` commuting with an invertible `g`,
-  the matrix `P * g + 1 - P` has invertible determinant.
-* `Matrix.isUnit_det_map_intCast`: an integer matrix with nonzero determinant has unit
+* {forward}`Matrix.exists_perm_forall_ne_zero_of_det_ne_zero`: a square matrix with nonzero
+  determinant has a permutation diagonal of nonzero entries.
+* {forward}`Matrix.ne_zero_of_det_ne_zero`,
+  {forward}`Matrix.fromBlocks_zero_ne_zero_of_det_ne_zero`: a square matrix over a nonempty index
+  type with nonzero determinant, and the degenerate block matrix
+  $`\operatorname{fromBlocks}(D, 0, 0, 0)` built from one, are nonzero.
+* {forward}`Matrix.det_updateRow_updateRow_swap`: exchanging the vectors in two prescribed rows
+  reverses the determinant.
+* {forward}`Matrix.det_updateRow_one`: replacing row $`k` of the identity matrix by $`v` produces
+  determinant $`v(k)`.
+* {forward}`Matrix.det_eq_add_of_row_eq_add`: additivity of the determinant in one row, for matrices
+  that agree in every other row.
+* {forward}`Matrix.det_mul_offDiag_row_eq_det_mul_offDiag_col`: multiplying the off-diagonal entries
+  of row $`r` by $`x` gives the same determinant as multiplying the off-diagonal entries of column
+  $`r` by $`x`.
+* {forward}`Matrix.det_mapMatrix_mul_mul_nonsing_inv`: the determinant under twisted gauge change,
+  with the formula also valid for singular $`G` using totalized inversion and division.
+* {forward}`Matrix.det_sum_unique`: the determinant of a matrix on $`m \oplus n`, for singletons
+  $`m` and $`n`.
+* {forward}`Matrix.det_transpose_of_cons_cons`: the determinant of the $`2 \times 2` matrix with
+  columns $`u` and $`v` is $`u_0 v_1 - u_1 v_0`.
+* {forward}`Matrix.mulVec_area_fin_two`: a $`2 \times 2` matrix scales the area form
+  $`x_0 y_1 - x_1 y_0` by its determinant.
+* {forward}`Matrix.detRowAlternating_fin_two`: the determinant of two rows $`a, b` of length two, as
+  an alternating map of the rows, is $`a(0) \cdot b(1) - a(1) \cdot b(0)`.
+* {forward}`Matrix.det_succ_eq_mul_det_submatrix_of_column_zero`: a square matrix whose first column
+  is zero below the first row has determinant $`M(0, 0)` times the determinant of its lower-right
+  minor.
+* {forward}`Matrix.det_eq_det_of_col_zero_eq_one`: a square matrix whose first column is constant
+  $`1` has the determinant of its consecutive row differences on the remaining columns.
+* {forward}`Matrix.det_eq_det_of_sum_row_eq_one`: a square matrix whose rows sum to $`1` has the
+  determinant of the differences of its rows with the first row on the remaining columns.
+* {forward}`Matrix.det_of_sum_rows`: the determinant of a matrix whose rows are sums over finite
+  sets is the sum, over the choices of one summand in each row, of the determinants of the resulting
+  matrices.
+* {forward}`Matrix.det_submatrix_ne_zero_of_map`: a minor whose image under a ring homomorphism is
+  nonzero is nonzero, and {forward}`Matrix.det_submatrix_map_ne_zero_iff` is the converse for an
+  injective one.
+* {forward}`Matrix.exists_isUnit_det_row_eq`: any row with a unit entry extends to a matrix with
+  unit determinant.
+* {forward}`Matrix.isUnit_det_mul_add_one_sub`: for an idempotent $`P` commuting with an invertible
+  $`g`, the matrix $`P \cdot g + 1 - P` has invertible determinant.
+* {forward}`Matrix.isUnit_det_map_intCast`: an integer matrix with nonzero determinant has unit
   determinant over every field of characteristic zero.
-* `Matrix.intCast_det_one_sub`: the determinant of `1 - M` for an integer matrix `M`, cast to a
-  commutative ring, is the determinant of `1 - M` over that ring.
-* `Matrix.map_ne_zero_of_det_eq`, `Matrix.det_map_eq_zero_of_det_eq`: an integral matrix of
-  determinant `p` is singular modulo `p`, and for two-by-two matrices and `p > 1` it is nonzero
-  modulo `p`.
-* `Matrix.det_one_sub_pow`: `det (1 - Aᵏ) = det (1 + A + ⋯ + Aᵏ⁻¹) det (1 - A)`, so
-  `det (1 - A)` divides `det (1 - Aᵏ)` (`Matrix.det_one_sub_dvd_det_one_sub_pow`). Hence
-  `det (1 - Aⁿᵏ) ≠ 0` gives `det (1 - Aⁿ) ≠ 0` (`Matrix.det_one_sub_pow_ne_zero_of_mul`) and
-  `det (1 - Aⁿ) ≠ 0` gives `det (1 - A) ≠ 0` (`Matrix.det_one_sub_ne_zero_of_pow`).
-* `Matrix.det_one_sub_sub_one_mem`: if the entries of `A` lie in an ideal `I`, then
-  `det (1 - A) - 1 ∈ I`.
-* `Matrix.det_of_comp_eq_zero_of_not_injective`: a matrix whose row `i` is `f (x i)` for a
-  non-injective `x` has two equal rows, hence determinant zero.
-* `RingHom.det_map_ne_zero_of_isUnit_det`: the image of a matrix with unit determinant under a ring
-  homomorphism to a nontrivial commutative ring has nonzero determinant.
-* `RingHom.det_map_eq_one`: the image of a matrix of determinant one under a ring homomorphism has
-  determinant one.
-* `RingHom.map_det_one_sub`: a ring homomorphism sends `det (1 - A)` to `det (1 - f A)`.
-* `Matrix.isUnit_det_one_add_smul`: a matrix congruent to `1` modulo an element of the Jacobson
-  radical has unit determinant.
+* {forward}`Matrix.intCast_det_one_sub`: the determinant of $`1 - M` for an integer matrix $`M`,
+  cast to a commutative ring, is the determinant of $`1 - M` over that ring.
+* {forward}`Matrix.map_ne_zero_of_det_eq`, {forward}`Matrix.det_map_eq_zero_of_det_eq`: an integral
+  matrix of determinant $`p` is singular modulo $`p`, and for two-by-two matrices and $`p > 1` it is
+  nonzero modulo $`p`.
+* {forward}`Matrix.det_one_sub_pow`:
+  $`\det (1 - A^k) = \det (1 + A + \cdots + A^{k-1}) \det (1 - A)`, so $`\det (1 - A)` divides
+  $`\det (1 - A^k)` ({forward}`Matrix.det_one_sub_dvd_det_one_sub_pow`). Hence
+  $`\det (1 - A^{nk}) \ne 0` gives $`\det (1 - A^n) \ne 0`
+  ({forward}`Matrix.det_one_sub_pow_ne_zero_of_mul`) and $`\det (1 - A^n) \ne 0` gives
+  $`\det (1 - A) \ne 0` ({forward}`Matrix.det_one_sub_ne_zero_of_pow`).
+* {forward}`Matrix.det_one_sub_sub_one_mem`: if the entries of $`A` lie in an ideal $`I`, then
+  $`\det (1 - A) - 1 \in I`.
+* {forward}`Matrix.det_of_comp_eq_zero_of_not_injective`: a matrix whose row $`i` is $`f(x(i))` for
+  a non-injective $`x` has two equal rows, hence determinant zero.
+* {forward}`RingHom.det_map_ne_zero_of_isUnit_det`: the image of a matrix with unit determinant
+  under a ring homomorphism to a nontrivial commutative ring has nonzero determinant.
+* {forward}`RingHom.det_map_eq_one`: the image of a matrix of determinant one under a ring
+  homomorphism has determinant one.
+* {forward}`RingHom.map_det_one_sub`: a ring homomorphism sends $`\det (1 - A)` to
+  $`\det(1 - f(A))`.
+* {forward}`Matrix.isUnit_det_one_add_smul`: a matrix congruent to $`1` modulo an element of the
+  Jacobson radical has unit determinant.
 
 ## Provenance
 
-`Matrix.det_eq_add_of_row_eq_add` is adapted from the Lean project grh-lean
+{forward}`Matrix.det_eq_add_of_row_eq_add` is adapted from the Lean project grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/New/Spanning/Bessel/Basic.lean`, declaration `New.det_eq_add_of_row_eq_add`.
+src/New/Spanning/Bessel/Basic.lean, declaration of the same name in the namespace New.
 -/
 
 public section
 
 namespace Matrix
 
-/-- **Leibniz expansion.** A square matrix with nonzero determinant has a permutation diagonal of
-nonzero entries: some permutation `σ` has `A (σ i) i ≠ 0` for every `i`. -/
+/-- *Leibniz expansion.* A square matrix with nonzero determinant has a permutation diagonal of
+nonzero entries: some permutation $`\sigma` has $`A(\sigma(i), i) \ne 0` for every $`i`. -/
 theorem exists_perm_forall_ne_zero_of_det_ne_zero {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] {A : Matrix n n R} (h : A.det ≠ 0) : ∃ σ : Equiv.Perm n, ∀ i, A (σ i) i ≠ 0 := by
   rw [det_apply] at h
@@ -124,8 +138,8 @@ theorem ne_zero_of_det_ne_zero {n R : Type*} [Fintype n] [DecidableEq n] [Nonemp
     [CommRing R] {A : Matrix n n R} (h : A.det ≠ 0) : A ≠ 0 :=
   fun h0 ↦ h (by rw [h0, det_zero])
 
-/-- The degenerate block matrix `fromBlocks D 0 0 0`, with `D` square over a nonempty index type
-and `det D ≠ 0`, is nonzero. -/
+/-- The degenerate block matrix {lean}`fromBlocks D 0 0 0`, with {lean}`D` square over a nonempty
+index type and {lean}`det D ≠ 0`, is nonzero. -/
 theorem fromBlocks_zero_ne_zero_of_det_ne_zero {m n R : Type*} [Fintype m] [DecidableEq m]
     [Nonempty m] [CommRing R] {D : Matrix m m R} (h : D.det ≠ 0) :
     fromBlocks D 0 0 (0 : Matrix n n R) ≠ 0 :=
@@ -134,8 +148,8 @@ theorem fromBlocks_zero_ne_zero_of_det_ne_zero {m n R : Type*} [Fintype m] [Deci
 variable {m n R : Type*} [Unique m] [Unique n] [DecidableEq m] [DecidableEq n] [Fintype m]
   [Fintype n] [CommRing R]
 
-/-- The determinant of a matrix indexed by `m ⊕ n`, for singleton types `m` and `n`, is the
-two-by-two determinant of its entries. -/
+/-- The determinant of a matrix indexed by $`m \oplus n`, for singleton types {lean}`m` and
+{lean}`n`, is the two-by-two determinant of its entries. -/
 theorem det_sum_unique (A : Matrix (m ⊕ n) (m ⊕ n) R) :
     A.det = A (Sum.inl default) (Sum.inl default) * A (Sum.inr default) (Sum.inr default)
       - A (Sum.inl default) (Sum.inr default) * A (Sum.inr default) (Sum.inl default) := by
@@ -152,38 +166,40 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The determinant of the `2 × 2` matrix with columns `u` and `v` is `u₀ v₁ - u₁ v₀`. -/
+/-- The determinant of the $`2 \times 2` matrix with columns {lean}`u` and {lean}`v` is
+$`u_0 v_1 - u_1 v_0`. -/
 theorem det_transpose_of_cons_cons (u v : Fin 2 → R) :
     (of ![u, v])ᵀ.det = u 0 * v 1 - u 1 * v 0 := by
   rw [det_transpose, det_fin_two]
   simp only [of_apply, cons_val_zero, cons_val_one]
 
-/-- A two-by-two matrix scales the area form `x₀ y₁ - x₁ y₀` on `R²` by its determinant. -/
+/-- A two-by-two matrix scales the area form $`x_0 y_1 - x_1 y_0` on $`R^2` by its determinant. -/
 theorem mulVec_area_fin_two (g : Matrix (Fin 2) (Fin 2) R) (x y : Fin 2 → R) :
     (g *ᵥ x) 0 * (g *ᵥ y) 1 - (g *ᵥ x) 1 * (g *ᵥ y) 0 = g.det * (x 0 * y 1 - x 1 * y 0) := by
   simp only [mulVec, dotProduct, Fin.sum_univ_two, det_fin_two]
   ring
 
 /-- The determinant of two rows of length two, as an alternating map of the rows:
-`detRowAlternating ![a, b] = a 0 * b 1 - a 1 * b 0`. This is `Matrix.det_fin_two` read through
-`Matrix.detRowAlternating`, whose value on a matrix is its determinant by definition. -/
+{lean}`detRowAlternating ![a, b] = a 0 * b 1 - a 1 * b 0`. This is {name}`Matrix.det_fin_two` read
+through {name}`Matrix.detRowAlternating`, whose value on a matrix is its determinant by definition.
+-/
 theorem detRowAlternating_fin_two (a b : Fin 2 → R) :
     detRowAlternating ![a, b] = a 0 * b 1 - a 1 * b 0 :=
   det_fin_two (of ![a, b])
 
-/-- If the column `0` of `M` is zero below the row `0`, then the determinant of `M` is `M 0 0`
-times the determinant of the minor `M.submatrix Fin.succ Fin.succ`. -/
+/-- If the column $`0` of {lean}`M` is zero below the row $`0`, then the determinant of {lean}`M` is
+{lean}`M 0 0` times the determinant of the minor {lean}`M.submatrix Fin.succ Fin.succ`. -/
 theorem det_succ_eq_mul_det_submatrix_of_column_zero (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (hcol : ∀ i : Fin n, M i.succ 0 = 0) :
     M.det = M 0 0 * (M.submatrix Fin.succ Fin.succ).det := by
   rw [det_succ_column_zero, Fin.sum_univ_succ]
   simp [hcol, Fin.succAbove_zero]
 
-/-- **Expanding along a constant column `1`.** If the first column of a square matrix `N` is
-constant equal to `1`, then `det N` is the determinant of the matrix of consecutive row
-differences `N (i + 1) (j + 1) - N i (j + 1)` of the remaining columns.
+/-- *Expanding along a constant column $`1`.* If the first column of a square matrix {lean}`N` is
+constant equal to $`1`, then {lean}`det N` is the determinant of the matrix of consecutive row
+differences $`N(i + 1, j + 1) - N(i, j + 1)` of the remaining columns.
 
-Subtracting each row from its successor leaves `1` as the only nonzero entry of the first column,
+Subtracting each row from its successor leaves $`1` as the only nonzero entry of the first column,
 in the first row, and the minor of that entry is the matrix of differences. -/
 theorem det_eq_det_of_col_zero_eq_one (N : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (hN : ∀ i, N i 0 = 1) :
@@ -193,13 +209,13 @@ theorem det_eq_det_of_col_zero_eq_one (N : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (fun _ _ => by simp), det_succ_column_zero, Fin.sum_univ_succ]
   simp [hN, submatrix]
 
-/-- **Subtracting the first row from the others.** If every row of a square matrix `N` sums to
-`1`, then `det N` is the determinant of the matrix of differences `N (i + 1) (j + 1) - N 0 (j + 1)`
-of its rows with the first row, on the remaining columns.
+/-- *Subtracting the first row from the others.* If every row of a square matrix {lean}`N` sums to
+$`1`, then {lean}`det N` is the determinant of the matrix of differences
+$`N(i + 1, j + 1) - N(0, j + 1)` of its rows with the first row, on the remaining columns.
 
-After subtracting the first row from the others, the rows `1, …, n` sum to `0`. Replacing the first
-column by the sum of all columns then leaves `1` as the only nonzero entry of that column, in the
-first row, and the minor of that entry is the matrix of differences. -/
+After subtracting the first row from the others, the rows $`1, \ldots, n` sum to $`0`. Replacing the
+first column by the sum of all columns then leaves $`1` as the only nonzero entry of that column, in
+the first row, and the minor of that entry is the matrix of differences. -/
 theorem det_eq_det_of_sum_row_eq_one (N : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (hN : ∀ i, ∑ j, N i j = 1) :
     N.det = (of fun i j : Fin n => N i.succ j.succ - N 0 j.succ).det := by
@@ -245,8 +261,8 @@ theorem det_updateRow_updateRow_swap {ι R : Type*} [Fintype ι] [DecidableEq ι
   rw [← he, Matrix.det_permute]
   simp [M, Equiv.Perm.sign_swap h]
 
-/-- The determinant of a square matrix whose row `i` is the sum of the rows `i` of two matrices
-that agree with it in every other row is the sum of their determinants. -/
+/-- The determinant of a square matrix whose row {lean}`i` is the sum of the rows {lean}`i` of two
+matrices that agree with it in every other row is the sum of their determinants. -/
 theorem det_eq_add_of_row_eq_add {m R : Type*} [Fintype m] [DecidableEq m] [CommRing R]
     {A B C : Matrix m m R} (i : m)
     (h_row : A i = B i + C i) (hB : ∀ j ≠ i, B j = A j) (hC : ∀ j ≠ i, C j = A j) :
@@ -256,8 +272,9 @@ theorem det_eq_add_of_row_eq_add {m R : Type*} [Fintype m] [DecidableEq m] [Comm
     by_cases hj : j = i <;> simp [updateRow_apply, hj, hX]
   conv_lhs => rw [← updateRow_eq_self A i, h_row, det_updateRow_add, h_update B hB, h_update C hC]
 
-/-- **Moving a scalar from a row to a column.** Multiplying the off-diagonal entries of row `r` by
-`x` gives the same determinant as multiplying the off-diagonal entries of column `r` by `x`. -/
+/-- *Moving a scalar from a row to a column.* Multiplying the off-diagonal entries of row {lean}`r`
+by {lean}`x` gives the same determinant as multiplying the off-diagonal entries of column {lean}`r`
+by {lean}`x`. -/
 theorem det_mul_offDiag_row_eq_det_mul_offDiag_col {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] (M : Matrix n n R) (r : n) (x : R) :
     det (of fun i j ↦ if i = r ∧ j ≠ r then x * M i j else M i j) =
@@ -287,17 +304,18 @@ theorem det_mul_offDiag_row_eq_det_mul_offDiag_col {n R : Type*} [Fintype n] [De
     by_cases h : j = r ∧ i ≠ r <;> simp [H, h, mul_comm x]
   rw [← hK, ← hH, ← RingHom.map_det, ← RingHom.map_det, hdet]
 
-/-- **A nonzero minor lifts along a ring homomorphism.** If the minor of `A.map f` on rows `r` and
-columns `c` is nonzero, so is the minor of `A` on the same rows and columns. No injectivity of `f`
-is needed: the image of the minor of `A` is the minor of `A.map f` (`RingHom.map_det_submatrix`). -/
+/-- *A nonzero minor lifts along a ring homomorphism.* If the minor of {lean}`A.map f` on rows
+{lean}`r` and columns {lean}`c` is nonzero, so is the minor of {lean}`A` on the same rows and
+columns. No injectivity of {lean}`f` is needed: the image of the minor of {lean}`A` is the minor of
+{lean}`A.map f` ({name}`RingHom.map_det_submatrix`). -/
 theorem det_submatrix_ne_zero_of_map {m n R S l : Type*} [Fintype l] [DecidableEq l] [CommRing R]
     [CommRing S] (f : R →+* S) {A : Matrix m n R} {r : l → m} {c : l → n}
     (h : ((A.map f).submatrix r c).det ≠ 0) : (A.submatrix r c).det ≠ 0 := by
   rw [← f.map_det_submatrix] at h
   exact ne_of_apply_ne f (by rwa [map_zero])
 
-/-- Along an injective ring homomorphism `f`, a minor of `A.map f` is nonzero exactly when the
-minor of `A` on the same rows and columns is nonzero. -/
+/-- Along an injective ring homomorphism {lean}`f`, a minor of {lean}`A.map f` is nonzero exactly
+when the minor of {lean}`A` on the same rows and columns is nonzero. -/
 theorem det_submatrix_map_ne_zero_iff {m n R S l : Type*} [Fintype l] [DecidableEq l] [CommRing R]
     [CommRing S] {f : R →+* S} (hf : Function.Injective f) {A : Matrix m n R} {r : l → m}
     {c : l → n} : ((A.map f).submatrix r c).det ≠ 0 ↔ (A.submatrix r c).det ≠ 0 := by
@@ -310,14 +328,14 @@ theorem isUnit_det_map_intCast {n K : Type*} [Fintype n] [DecidableEq n] [Field 
   rw [← Int.cast_det]
   exact (Int.cast_ne_zero.2 hA).isUnit
 
-/-- The determinant of `1 - M` for an integer matrix `M`, cast to a commutative ring `R`, is the
-determinant of `1 - M` computed over `R`. -/
+/-- The determinant of $`1 - M` for an integer matrix {lean}`M`, cast to a commutative ring
+{lean}`R`, is the determinant of $`1 - M` computed over {lean}`R`. -/
 theorem intCast_det_one_sub {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (M : Matrix n n ℤ) : (((1 - M).det : ℤ) : R) = (1 - M.map (Int.castRingHom R)).det := by
   rw [← eq_intCast (Int.castRingHom R), RingHom.map_det, map_sub, map_one, RingHom.mapMatrix_apply]
 
-/-- An integral two-by-two matrix of determinant `p > 1` is nonzero modulo `p`: otherwise its
-determinant would be divisible by `p²`. -/
+/-- An integral two-by-two matrix of determinant $`p > 1` is nonzero modulo {lean}`p`: otherwise its
+determinant would be divisible by $`p^2`. -/
 theorem map_ne_zero_of_det_eq {p : ℕ} (hp : 1 < p) {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : A.det = p) : A.map (Int.castRingHom (ZMod p)) ≠ 0 := by
   intro h
@@ -333,43 +351,43 @@ theorem map_ne_zero_of_det_eq {p : ℕ} (hp : 1 < p) {A : Matrix (Fin 2) (Fin 2)
   have h1' : (p : ℤ) ∣ 1 := ⟨a * d - b * c, (mul_left_cancel₀ hp0 h1).symm⟩
   exact hp.ne' (by exact_mod_cast Int.eq_one_of_dvd_one (by positivity) h1')
 
-/-- An integral square matrix of determinant `p` is singular modulo `p`. -/
+/-- An integral square matrix of determinant {lean}`p` is singular modulo {lean}`p`. -/
 theorem det_map_eq_zero_of_det_eq {n : Type*} [Fintype n] [DecidableEq n] {p : ℕ}
     {A : Matrix n n ℤ} (hA : A.det = p) : (A.map (Int.castRingHom (ZMod p))).det = 0 := by
   rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, hA, map_natCast, ZMod.natCast_self]
 
-/-- Since `1 - Aᵏ = (1 + A + ⋯ + Aᵏ⁻¹) (1 - A)`, the determinant of `1 - Aᵏ` is
-`det (1 + A + ⋯ + Aᵏ⁻¹) det (1 - A)`. -/
+/-- Since $`1 - A^k = (1 + A + \cdots + A^{k-1}) (1 - A)`, the determinant of $`1 - A^k` is
+$`\det (1 + A + \cdots + A^{k-1}) \det (1 - A)`. -/
 theorem det_one_sub_pow {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (A : Matrix n n R) (k : ℕ) :
     (1 - A ^ k).det = (∑ i ∈ Finset.range k, A ^ i).det * (1 - A).det := by
   rw [← geom_sum_mul_neg, det_mul]
 
-/-- The determinant of `1 - A` divides the determinant of `1 - Aᵏ`. -/
+/-- The determinant of $`1 - A` divides the determinant of $`1 - A^k`. -/
 theorem det_one_sub_dvd_det_one_sub_pow {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (A : Matrix n n R) (k : ℕ) : (1 - A).det ∣ (1 - A ^ k).det :=
   Dvd.intro_left _ (det_one_sub_pow A k).symm
 
-/-- If `det (1 - A ^ k) ≠ 0`, then `det (1 - A) ≠ 0`. -/
+/-- If {lean}`det (1 - A ^ k) ≠ 0`, then {lean}`det (1 - A) ≠ 0`. -/
 theorem det_one_sub_ne_zero_of_pow {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     {A : Matrix n n R} {k : ℕ} (h : (1 - A ^ k).det ≠ 0) : (1 - A).det ≠ 0 :=
   ne_zero_of_dvd_ne_zero h (det_one_sub_dvd_det_one_sub_pow A k)
 
-/-- If `det (1 - A ^ (m * k)) ≠ 0`, then `det (1 - A ^ m) ≠ 0`. -/
+/-- If {lean}`det (1 - A ^ (m * k)) ≠ 0`, then {lean}`det (1 - A ^ m) ≠ 0`. -/
 theorem det_one_sub_pow_ne_zero_of_mul {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     {A : Matrix n n R} {m k : ℕ} (h : (1 - A ^ (m * k)).det ≠ 0) : (1 - A ^ m).det ≠ 0 := by
   rw [pow_mul] at h
   exact det_one_sub_ne_zero_of_pow h
 
-/-- A ring homomorphism sends `det (1 - A)` to `det (1 - f A)`. -/
+/-- A ring homomorphism sends {lean}`det (1 - A)` to $`\det(1 - f(A))`. -/
 theorem _root_.RingHom.map_det_one_sub {ι R S : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     [CommRing S] (f : R →+* S) (A : Matrix ι ι R) : f (1 - A).det = (1 - A.map f).det := by
   rw [RingHom.map_det, RingHom.mapMatrix_apply, Matrix.map_sub,
     Matrix.map_one _ (map_zero _) (map_one _)]
   exact map_sub _
 
-/-- A matrix congruent to `1` modulo an ideal has determinant congruent to `1`: if every entry of
-`A` lies in the ideal `I`, then `det (1 - A) - 1 ∈ I`. -/
+/-- A matrix congruent to $`1` modulo an ideal has determinant congruent to $`1`: if every entry of
+{lean}`A` lies in the ideal {lean}`I`, then {lean}`det (1 - A) - 1 ∈ I`. -/
 theorem det_one_sub_sub_one_mem {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     {I : Ideal R} {A : Matrix n n R} (hA : ∀ i j, A i j ∈ I) : (1 - A).det - 1 ∈ I := by
   rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, RingHom.map_det_one_sub]
@@ -378,8 +396,8 @@ theorem det_one_sub_sub_one_mem {n R : Type*} [Fintype n] [DecidableEq n] [CommR
     exact Ideal.Quotient.eq_zero_iff_mem.2 (hA i j)
   simp [this]
 
-/-- **Multilinearity of the determinant in all rows at once.** The determinant of a matrix whose
-`i`-th row is a sum over a finite set `A i` is the sum, over the choices of one summand in each
+/-- *Multilinearity of the determinant in all rows at once.* The determinant of a matrix whose
+$`i`-th row is a sum over a finite set $`A(i)` is the sum, over the choices of one summand in each
 row, of the determinants of the resulting matrices. -/
 theorem det_of_sum_rows {ι R : Type*} {κ : ι → Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     (A : ∀ i, Finset (κ i)) (g : ∀ i, κ i → ι → R) :
@@ -393,8 +411,9 @@ theorem det_of_sum_rows {ι R : Type*} {κ : ι → Type*} [Fintype ι] [Decidab
   rw [hrow] at key
   exact key
 
-/-- **Completing a row with a unit entry to a matrix with unit determinant.** If `f j₀` is a unit
-in `R`, then `f` is row `i₀` of a square matrix over `R` with unit determinant. -/
+/-- *Completing a row with a unit entry to a matrix with unit determinant.* If {lean}`f j₀` is a
+unit in {lean}`R`, then {lean}`f` is row {lean}`i₀` of a square matrix over {lean}`R` with unit
+determinant. -/
 theorem exists_isUnit_det_row_eq {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     (i₀ : ι) {f : ι → R} {j₀ : ι} (hj₀ : IsUnit (f j₀)) :
     ∃ A : Matrix ι ι R, IsUnit A.det ∧ A i₀ = f := by
@@ -406,15 +425,15 @@ theorem exists_isUnit_det_row_eq {ι R : Type*} [Fintype ι] [DecidableEq ι] [C
   rw [det_permute, hMdet]
   exact ((Int.castRingHom R).isUnit_map (Units.isUnit _)).mul hj₀
 
-/-- For an idempotent matrix `P` commuting with an invertible matrix `g`, the matrix
-`P * g + 1 - P`, which acts as `g` on the range of `P` and as the identity on that of `1 - P`, has
-invertible determinant. -/
+/-- For an idempotent matrix {lean}`P` commuting with an invertible matrix {lean}`g`, the matrix
+$`P \cdot g + 1 - P`, which acts as {lean}`g` on the range of {lean}`P` and as the identity on that
+of $`1 - P`, has invertible determinant. -/
 theorem isUnit_det_mul_add_one_sub {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     {P g : Matrix n n R} (hP : IsIdempotentElem P) (hg : IsUnit g) (hPg : Commute P g) :
     IsUnit (P * g + 1 - P).det :=
   (isUnit_iff_isUnit_det _).1 (hP.isUnit_mul_add_one_sub hg hPg)
 
-/-- A matrix congruent to `1` modulo an element of the Jacobson radical is invertible. -/
+/-- A matrix congruent to $`1` modulo an element of the Jacobson radical is invertible. -/
 theorem isUnit_det_one_add_smul {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] {r : R}
     (hr : r ∈ Ring.jacobson R) (D : Matrix n n R) : IsUnit (1 + r • D).det := by
   refine Ideal.isUnit_of_sub_one_mem_jacobson _ ?_
@@ -422,14 +441,14 @@ theorem isUnit_det_one_add_smul {n R : Type*} [Fintype n] [DecidableEq n] [CommR
   exact (Ring.jacobson R).add_mem (Ideal.mul_mem_left _ _ hr)
     (Ideal.mul_mem_left _ _ (Ideal.pow_mem_of_mem _ hr 2 two_pos))
 
-/-- Replacing row `k` of the identity matrix by `v` produces determinant `v k`. -/
+/-- Replacing row {lean}`k` of the identity matrix by {lean}`v` produces determinant {lean}`v k`. -/
 @[simp]
 theorem det_updateRow_one {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (k : n) (v : n → R) :
     ((1 : Matrix n n R).updateRow k v).det = v k := by
   rw [← Matrix.cramer_transpose_apply, Matrix.transpose_one, Matrix.cramer_one, one_apply_eq_self]
 
-/-- Replacing the top-left entry by `z` makes the determinant affine in `z`, with the
+/-- Replacing the top-left entry by {lean}`z` makes the determinant affine in {lean}`z`, with the
 determinant of the complementary minor as its slope. -/
 theorem det_updateRow_zero_update_zero {R : Type*} [CommRing R] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (z : R) :
@@ -445,17 +464,17 @@ theorem det_updateRow_zero_update_zero {R : Type*} [CommRing R] {n : ℕ}
   simp only [Fin.succAbove_zero, updateRow_self, Function.update_self, hentry, Fin.val_zero,
     pow_zero, one_mul, zero_mul, zero_add]
 
-/-- A square matrix whose row `i` is `f (x i)` has determinant zero when `x` is not injective: two
-equal values of `x` give two equal rows. -/
+/-- A square matrix whose row $`i` is $`f(x(i))` has determinant zero when {lean}`x` is not
+injective: two equal values of {lean}`x` give two equal rows. -/
 theorem det_of_comp_eq_zero_of_not_injective {n α R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] (f : α → n → R) {x : n → α} (hx : ¬Function.Injective x) :
     det (of fun i j => f (x i) j) = 0 :=
   detRowAlternating.map_eq_zero_of_not_injective _ fun h =>
     hx (Function.Injective.of_comp (f := f) h)
 
-/-- Under the gauge change `A ↦ σ.mapMatrix G * A * G⁻¹`, the determinant becomes
-`σ (det G) * det A / det G`. A coefficient endomorphism `σ` suffices, and the identity
-also holds for singular `G` with totalized matrix inversion and division.
+/-- Under the gauge change $`A \mapsto` {lean}`σ.mapMatrix G * A * G⁻¹`, the determinant becomes
+{lean}`σ (det G) * det A / det G`. A coefficient endomorphism {lean}`σ` suffices, and the identity
+also holds for singular {lean}`G` with totalized matrix inversion and division.
 For the gauge action on q-difference systems, see
 [Sauloy, §1.1.2](https://www.numdam.org/item/10.1016/j.ansens.2002.10.001/). -/
 theorem det_mapMatrix_mul_mul_nonsing_inv {n K : Type*} [Fintype n] [DecidableEq n] [Field K]

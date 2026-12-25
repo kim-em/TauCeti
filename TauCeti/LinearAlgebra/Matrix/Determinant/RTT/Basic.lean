@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantum determinant of a two-by-two RTT family
@@ -20,16 +23,17 @@ entries at parameters one unit apart satisfy determinant identities with the sta
 alternating matrix. In size two these identities have a common coefficient, the quantum
 determinant. This coefficient commutes with every matrix entry at every parameter, even when two
 of the parameters coincide. No inverses of differences of parameters are needed. In any size,
-entries in a fixed position commute at any two parameters once `2` is a regular scalar
-(`TauCeti.IsRTT.commute_apply_same_entry`).
+entries in a fixed position commute at any two parameters once $`2` is a regular scalar
+({forward}`TauCeti.IsRTT.commute_apply_same_entry`).
 
 ## References
 
-* A. Molev, M. Nazarov, G. Olshanski, *Yangians and classical Lie algebras*, Russian Math.
+* A. Molev, M. Nazarov, G. Olshanski, _Yangians and classical Lie algebras_, Russian Math.
   Surveys 51 (1996), Propositions 2.4–2.5 and Theorem 2.10 (arXiv v2 numbering).
 * L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>,
-  `Formalism.FourierDecayAlt.Q.QdetFromRTT`, for the scalar-parameter formulation in size two.
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`, the module
+  Formalism.FourierDecayAlt.Q.QdetFromRTT of that project, for the scalar-parameter formulation in
+  size two.
 -/
 
 public section
@@ -49,7 +53,7 @@ theorem isRTT_iff [Sub K] [Mul A] [Sub A] [SMul K A] {t : K → Matrix ι ι A} 
     ∀ (u v : K) (i j k l : ι), (u - v) • (t u i j * t v k l - t v k l * t u i j) =
       t u k j * t v i l - t v k j * t u i l := (Iff.rfl)
 
-/-- The size-two quantum determinant, in column order with parameters `v + 1` and `v`. -/
+/-- The size-two quantum determinant, in column order with parameters $`v + 1` and {lean}`v`. -/
 def quantumDetTwo [Add K] [One K] [Mul A] [Sub A] (t : K → Matrix (Fin 2) (Fin 2) A) (v : K) : A :=
   t (v + 1) 0 0 * t v 1 1 - t (v + 1) 1 0 * t v 0 1
 
@@ -62,7 +66,7 @@ namespace IsRTT
 
 variable [CommRing K] [Ring A] [Algebra K A] {t : K → Matrix ι ι A}
 
-/-- The exchange relation at adjacent spectral parameters `v + 1` and `v`, where the scalar
+/-- The exchange relation at adjacent spectral parameters $`v + 1` and {lean}`v`, where the scalar
 coefficient is one. -/
 theorem adjacent (ht : IsRTT t) (v : K) (i j k l : ι) :
     t (v + 1) i j * t v k l - t v k l * t (v + 1) i j =
@@ -170,7 +174,7 @@ theorem commute_quantumDetTwo (ht₂ : IsRTT t₂) (v w : K) (i j : Fin 2) :
 
 local notation "J" => (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) A)
 
-/-- The alternating matrix between the transposed matrix at `v + 1` and the matrix at `v`
+/-- The alternating matrix between the transposed matrix at $`v + 1` and the matrix at {lean}`v`
 picks out the quantum determinant. -/
 theorem transpose_mul_alt_mul_eq_quantumDetTwo_smul (ht₂ : IsRTT t₂) (v : K) :
     (t₂ (v + 1)).transpose * J * t₂ v = quantumDetTwo t₂ v • J := by
@@ -187,7 +191,7 @@ theorem transpose_mul_alt_mul_eq_quantumDetTwo_smul (ht₂ : IsRTT t₂) (v : K)
   · linear_combination (norm := abel) ht₂.minor_eq_neg_swap_cols v 0 1 1 0
   · linear_combination (norm := abel) ht₂.mul_adjacent_same_col v 0 1 1
 
-/-- The alternating matrix between the matrix at `v` and the transposed matrix at `v + 1`
+/-- The alternating matrix between the matrix at {lean}`v` and the transposed matrix at $`v + 1`
 picks out the same quantum determinant. -/
 theorem mul_alt_mul_transpose_eq_quantumDetTwo_smul (ht₂ : IsRTT t₂) (v : K) :
     t₂ v * J * (t₂ (v + 1)).transpose = quantumDetTwo t₂ v • J := by

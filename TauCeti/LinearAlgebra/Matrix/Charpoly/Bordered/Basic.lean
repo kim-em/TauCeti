@@ -9,50 +9,58 @@ public import TauCeti.LinearAlgebra.Matrix.Control.Hautus
 public import Mathlib.Data.Matrix.Block
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common eigenvalues of a bordered matrix and its leading block
 
-A square matrix `x` indexed by `ι ⊕ Unit` is its leading block `x.toBlocks₁₁`, indexed by `ι`,
-bordered by one extra row and column. Write `e = Pi.single (Sum.inr ()) 1` for the last standard
-basis vector and `V_H = {v | v (Sum.inr ()) = 0}` for the coordinate hyperplane on which the
+A square matrix $`x` indexed by {forward_lean}`ι ⊕ Unit` is its leading block
+{name}`Matrix.toBlocks₁₁` of $`x`, indexed by $`\iota`, bordered by one extra row and column. Write
+$`e = \operatorname{Pi.single}(\operatorname{inr}(()), 1)` for the last standard basis vector and
+$`V_H = \{v \mid v(\operatorname{inr}(())) = 0\}` for the coordinate hyperplane on which the
 leading block acts.
 
-A scalar `c` is an eigenvalue of both `x` and `x.toBlocks₁₁` exactly when `x` has an eigenvector
-with eigenvalue `c` in `V_H`, or a left eigenvector with eigenvalue `c` in `V_H`
-(`Matrix.isRoot_charpoly_and_isRoot_charpoly_toBlocks₁₁_iff`); this holds over every domain. Over
-an algebraically closed field the characteristic polynomials of `x` and of `x.toBlocks₁₁` are
-therefore coprime exactly when neither kind of eigenvector exists
-(`Matrix.isCoprime_charpoly_toBlocks₁₁_iff`). By the Hautus test this says that `e` is a cyclic
-vector of both `xᵀ` and `x`: the pair `(x, eᵀ)` is observable and the pair `(x, e)` is
-controllable (`Matrix.isCoprime_charpoly_toBlocks₁₁_iff_isObservable_and_isControllable`).
+A scalar $`c` is an eigenvalue of both $`x` and {name}`Matrix.toBlocks₁₁` of $`x` exactly when $`x`
+has an eigenvector with eigenvalue $`c` in $`V_H`, or a left eigenvector with eigenvalue $`c` in
+$`V_H` ({forward}`Matrix.isRoot_charpoly_and_isRoot_charpoly_toBlocks₁₁_iff`); this holds over every
+domain. Over an algebraically closed field the characteristic polynomials of $`x` and of
+{forward_lean}`(x : Matrix (ι ⊕ Unit) (ι ⊕ Unit) R).toBlocks₁₁` are therefore coprime exactly when
+neither kind of eigenvector exists ({forward}`Matrix.isCoprime_charpoly_toBlocks₁₁_iff`). By the
+Hautus test this says that $`e` is a cyclic vector of both $`x^T` and $`x`: the pair $`(x, e^T)` is
+observable and the pair $`(x, e)` is controllable
+({forward}`Matrix.isCoprime_charpoly_toBlocks₁₁_iff_isObservable_and_isControllable`).
 
-These are the linear-algebra criteria of Nelson and Venkatesh for the unitary Gan–Gross–Prasad
-pair over an algebraically closed field. Its standard model is `GL(k^ι) ⊂ GL(k^ι ⊕ k)`, where
-`h ↦ diag(h, 1)` fixes `e` and `V_H = k^ι`; the projection `x ↦ x_H` of the Lie algebra
-`𝔤𝔩(k^ι ⊕ k)` to `𝔤𝔩(k^ι)` takes the leading block. The space `V` of the pair is
-`k^ι ⊕ k` together with its dual, on which `x` acts by `-xᵀ`, so a left eigenvector of `x` in
-`V_H` with eigenvalue `c` is an eigenvector in the dual copy of `V_H` with eigenvalue `-c`. In
-this language the first result is [NV21, Lemma 14.4] and the last one is the cyclicity criterion
-of [NV21, Lemma 14.8], `k₁[x]e = V`, for the condition that `x` and `x_H` have no common
-eigenvalue. Nelson and Venkatesh show that this condition characterizes the elements `x` whose
-`GL(k^ι)`-orbit is closed with finite stabilizer [NV21, Theorem 14.2]; that equivalence is not
-proved here.
+These are the linear-algebra criteria of Nelson and Venkatesh for the unitary Gan–Gross–Prasad pair
+over an algebraically closed field. Its standard model is
+$`\operatorname{GL}(k^{\iota}) \subset \operatorname{GL}(k^{\iota} \oplus k)`, where
+$`h \mapsto \operatorname{diag}(h, 1)` fixes $`e` and $`V_H = k^{\iota}`; the projection
+$`x \mapsto x_H` of the Lie algebra $`\mathfrak{gl}(k^{\iota} \oplus k)` to
+$`\mathfrak{gl}(k^{\iota})` takes the leading block. The space $`V` of the pair is
+$`k^{\iota} \oplus k` together with its dual, on which $`x` acts by $`-x^T`, so a left eigenvector
+of $`x` in $`V_H` with eigenvalue $`c` is an eigenvector in the dual copy of $`V_H` with eigenvalue
+$`-c`. In this language the first result is \[NV21, Lemma 14.4\] and the last one is the cyclicity
+criterion of \[NV21, Lemma 14.8\], $`k_1[x]e = V`, for the condition that $`x` and $`x_H` have no
+common eigenvalue. Nelson and Venkatesh show that this condition characterizes the elements $`x`
+whose $`\operatorname{GL}(k^{\iota})`-orbit is closed with finite stabilizer \[NV21, Theorem 14.2\];
+that equivalence is not proved here.
 
 ## Main results
 
-* `Matrix.isRoot_charpoly_and_isRoot_charpoly_toBlocks₁₁_iff`: a common eigenvalue of `x` and its
-  leading block is the eigenvalue of an eigenvector or of a left eigenvector of `x` in `V_H`.
-* `Matrix.isCoprime_charpoly_toBlocks₁₁_iff`: over an algebraically closed field, `x` and its
-  leading block have coprime characteristic polynomials exactly when `x` has no eigenvector and no
-  left eigenvector in `V_H`.
-* `Matrix.isCoprime_charpoly_toBlocks₁₁_iff_isObservable_and_isControllable`: the same condition
-  says that `e` is a cyclic vector of `xᵀ` and of `x`.
+* {forward}`Matrix.isRoot_charpoly_and_isRoot_charpoly_toBlocks₁₁_iff`: a common eigenvalue of $`x`
+  and its leading block is the eigenvalue of an eigenvector or of a left eigenvector of $`x` in
+  $`V_H`.
+* {forward}`Matrix.isCoprime_charpoly_toBlocks₁₁_iff`: over an algebraically closed field, $`x` and
+  its leading block have coprime characteristic polynomials exactly when $`x` has no eigenvector and
+  no left eigenvector in $`V_H`.
+* {forward}`Matrix.isCoprime_charpoly_toBlocks₁₁_iff_isObservable_and_isControllable`: the same
+  condition says that $`e` is a cyclic vector of $`x^T` and of $`x`.
 
 ## References
 
-* P. D. Nelson, A. Venkatesh, *The orbit method and analysis of automorphic forms*, Acta Math.
-  **226** (2021), 1–209: §14.
+* P. D. Nelson, A. Venkatesh, _The orbit method and analysis of automorphic forms_, Acta Math.
+  *226* (2021), 1–209: §14.
 -/
 
 public section
@@ -67,10 +75,10 @@ section CommRing
 
 variable [CommRing R] [IsDomain R] [DecidableEq ι]
 
-/-- **Common eigenvalues of a bordered matrix and its leading block** (Nelson–Venkatesh, Lemma 14.4,
-unitary case). Over a domain, `c` is an eigenvalue of both `x` and its leading block
-`x.toBlocks₁₁` if and only if `x` has an eigenvector, or a left eigenvector, with eigenvalue `c`
-vanishing on the last coordinate. -/
+/-- *Common eigenvalues of a bordered matrix and its leading block* (Nelson–Venkatesh, Lemma 14.4,
+unitary case). Over a domain, {lean}`c` is an eigenvalue of both {lean}`x` and its leading block
+{lean}`x.toBlocks₁₁` if and only if {lean}`x` has an eigenvector, or a left eigenvector, with
+eigenvalue {lean}`c` vanishing on the last coordinate. -/
 theorem isRoot_charpoly_and_isRoot_charpoly_toBlocks₁₁_iff (x : Matrix (ι ⊕ Unit) (ι ⊕ Unit) R)
     (c : R) :
     x.charpoly.IsRoot c ∧ x.toBlocks₁₁.charpoly.IsRoot c ↔
@@ -119,9 +127,9 @@ section IsAlgClosed
 
 variable [Field K] [IsAlgClosed K] [DecidableEq ι]
 
-/-- **Disjoint spectra of a bordered matrix and its leading block.** Over an algebraically closed
-field, the characteristic polynomials of `x` and of its leading block `x.toBlocks₁₁` are coprime
-if and only if `x` has no eigenvector and no left eigenvector vanishing on the last
+/-- *Disjoint spectra of a bordered matrix and its leading block.* Over an algebraically closed
+field, the characteristic polynomials of {lean}`x` and of its leading block {lean}`x.toBlocks₁₁` are
+coprime if and only if {lean}`x` has no eigenvector and no left eigenvector vanishing on the last
 coordinate. -/
 theorem isCoprime_charpoly_toBlocks₁₁_iff (x : Matrix (ι ⊕ Unit) (ι ⊕ Unit) K) :
     IsCoprime x.charpoly x.toBlocks₁₁.charpoly ↔
@@ -133,11 +141,11 @@ theorem isCoprime_charpoly_toBlocks₁₁_iff (x : Matrix (ι ⊕ Unit) (ι ⊕ 
   refine and_congr (forall_congr' fun c => forall_congr' fun v => ?_)
     (forall_congr' fun c => forall_congr' fun w => ?_) <;> tauto
 
-/-- **The cyclicity criterion for disjoint spectra** (Nelson–Venkatesh, Lemma 14.8, unitary case).
-Let `e` be the last standard basis vector. Over an algebraically closed field, the characteristic
-polynomials of `x` and of its leading block `x.toBlocks₁₁` are coprime if and only if `e` is a
-cyclic vector of both `xᵀ` and `x`: the pair `(x, eᵀ)` is observable and the pair `(x, e)` is
-controllable. -/
+/-- *The cyclicity criterion for disjoint spectra* (Nelson–Venkatesh, Lemma 14.8, unitary case). Let
+$`e` be the last standard basis vector. Over an algebraically closed field, the characteristic
+polynomials of {lean}`x` and of its leading block {lean}`x.toBlocks₁₁` are coprime if and only if
+$`e` is a cyclic vector of both $`x^T` and {lean}`x`: the pair $`(x, e^T)` is observable and the
+pair $`(x, e)` is controllable. -/
 theorem isCoprime_charpoly_toBlocks₁₁_iff_isObservable_and_isControllable
     (x : Matrix (ι ⊕ Unit) (ι ⊕ Unit) K) :
     IsCoprime x.charpoly x.toBlocks₁₁.charpoly ↔

@@ -10,28 +10,33 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import TauCeti.RingTheory.Valuation.Pair
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair
 
+set_option doc.verso true
+
 /-!
 # Symmetric coset representatives over a valuation pair
 
-For a valuation pair `R ⊆ A`, every square matrix over `A` becomes symmetric after right
-multiplication by some `k ∈ GLₙ(R)`, so each left coset of `GLₙ(R)` in `GLₙ(A)` has a symmetric
-representative. Inverse transpose permutes the left cosets and sends a symmetric matrix to its
-inverse, so the inverses of symmetric representatives again visit each left coset exactly once.
+For a valuation pair $`R \subseteq A`, every square matrix over $`A` becomes symmetric after right
+multiplication by some $`k \in \mathrm{GL}_n(R)`, so each left coset of $`\mathrm{GL}_n(R)` in
+$`\mathrm{GL}_n(A)` has a symmetric representative. Inverse transpose permutes the left cosets and
+sends a symmetric matrix to its inverse, so the inverses of symmetric representatives again visit
+each left coset exactly once.
 
 ## Main results
 
-* `Subring.IsValuationPair.exists_isSymm_mul_map`: a symmetrizing right factor in `GLₙ(R)`.
-* `Subring.IsValuationPair.exists_isSymm_cosetRep_bijective_inv`: symmetric coset representatives
-  exist, and their inverses biject onto the left cosets
-  (by `Matrix.GeneralLinearGroup.bijective_coe_inv_of_isSymm`).
+* {forward}`Subring.IsValuationPair.exists_isSymm_mul_map`: a symmetrizing right factor in
+  $`\mathrm{GL}_n(R)`.
+* {forward}`Subring.IsValuationPair.exists_isSymm_cosetRep_bijective_inv`: symmetric coset
+  representatives exist, and their inverses biject onto the left cosets
+  (by {name}`Matrix.GeneralLinearGroup.bijective_coe_inv_of_isSymm`).
 
 ## Formalization source
 
 Adapted from TauCetiProject/TauCeti#50470 by sqrt-of-2. The symmetric-representative argument
-follows `New.exists_isCommonCosetRep` in
-[grh-lean, `New/Determinant/Exchange/MatchingPartners.lean`][source].
+follows [New.exists\_isCommonCosetRep][MatchingPartners-165] in
+[grh-lean, New/Determinant/Exchange/MatchingPartners.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
+[MatchingPartners-165]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean#L165
 -/
 
 public section
@@ -44,8 +49,8 @@ open Matrix.GeneralLinearGroup (transposeMulEquiv)
 
 variable {A n : Type*} [CommRing A] {R : Subring A} [Fintype n] [DecidableEq n]
 
-/-- Over a valuation pair `R ⊆ A`, right multiplication by some invertible matrix over `R` makes a
-square matrix over `A` symmetric. -/
+/-- Over a valuation pair $`R \subseteq A`, right multiplication by some invertible matrix over
+{lean}`R` makes a square matrix over {lean}`A` symmetric. -/
 theorem exists_isSymm_mul_map (hR : R.IsValuationPair) (g : Matrix n n A) :
     ∃ k : GL n R, (g * (GeneralLinearGroup.map R.subtype k : Matrix n n A)).IsSymm := by
   obtain ⟨l, r, d, rfl⟩ := hR.exists_eq_mul_diagonal_mul g
@@ -58,8 +63,9 @@ theorem exists_isSymm_mul_map (hR : R.IsValuationPair) (g : Matrix n n A) :
   simp only [map_mul, map_inv, Units.val_mul, h, Matrix.mul_assoc, Units.mul_inv_cancel_left]
   simp [Matrix.IsSymm, transpose_mul, Matrix.mul_assoc]
 
-/-- Over a valuation pair `R ⊆ A`, the left cosets of `GLₙ(R)` in `GLₙ(A)` have symmetric
-representatives, and the inverses of these representatives visit each left coset exactly once. -/
+/-- Over a valuation pair $`R \subseteq A`, the left cosets of $`\operatorname{GL}_n(R)` in
+$`\operatorname{GL}_n(A)` have symmetric representatives, and the inverses of these representatives
+visit each left coset exactly once. -/
 theorem exists_isSymm_cosetRep_bijective_inv (hR : R.IsValuationPair) :
     ∃ r : GL n A ⧸ (GeneralLinearGroup.map (n := n) R.subtype).range → GL n A,
       (∀ q, (r q : _ ⧸ _) = q) ∧ (∀ q, (r q : Matrix n n A).IsSymm) ∧

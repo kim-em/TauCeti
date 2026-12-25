@@ -9,14 +9,17 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated matrix exponential series over coefficient algebras
 
-`Matrix.expSeries A d x` is the finite sum for `exp(x • A)` truncated below degree `d`.
-It is defined over any commutative algebra of the base field, including polynomial rings and
-dual numbers, without assuming that `A` is nilpotent. `AlgHom.map_expSeries` gives its
-naturality under change of coefficients, and `Matrix.expSeries_inr` computes its value at a
+{forward_lean}`Matrix.expSeries A d x` is the finite sum for $`\exp(x \cdot A)` truncated below
+degree $`d`. It is defined over any commutative algebra of the base field, including polynomial rings and
+dual numbers, without assuming that $`A` is nilpotent. {forward}`AlgHom.map_expSeries` gives its
+naturality under change of coefficients, and {forward}`Matrix.expSeries_inr` computes its value at a
 purely infinitesimal dual number. These formulas let polynomial matrix families be evaluated
 and differentiated algebraically.
 -/
@@ -31,10 +34,11 @@ section ExpSeries
 
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
 
-/-- The exponential series of `x • A`, truncated below degree `d`, for a matrix `A` over `K` and a
-scalar `x` in a commutative `K`-algebra `S`. It is a truncated sum rather than `IsNilpotent.exp`
-so that it is defined over every commutative `K`-algebra, polynomial rings and dual numbers
-included, and commutes with every `K`-algebra map. -/
+/-- The exponential series of $`x \cdot A`, truncated below degree {lean}`d`, for a matrix {lean}`A`
+over {lean}`K` and a scalar {lean}`x` in a commutative {lean}`K`-algebra {lean}`S`. It is a
+truncated sum rather than {name (scope := "Mathlib.RingTheory.Nilpotent.Exp")}`IsNilpotent.exp`
+so that it is defined over every commutative {lean}`K`-algebra, polynomial rings and dual numbers
+included, and commutes with every {lean}`K`-algebra map. -/
 noncomputable def expSeries {S : Type*} [CommRing S] [Algebra K S] (A : Matrix ι ι K)
     (d : ℕ) (x : S) : Matrix ι ι S :=
   ∑ k ∈ Finset.range d, (x ^ k * algebraMap K S (k.factorial : K)⁻¹) • A.map (algebraMap K S) ^ k
@@ -60,7 +64,8 @@ theorem _root_.AlgHom.map_expSeries {S S' : Type*} [CommRing S] [Algebra K S] [C
   ext i j
   simp
 
-/-- With a square-zero coefficient `ε c`, the truncated exponential series is `1 + ε c A`. -/
+/-- With a square-zero coefficient $`\varepsilon c`, the truncated exponential series is
+$`1 + \varepsilon c A`. -/
 theorem expSeries_inr {d : ℕ} (hd : 2 ≤ d) (A : Matrix ι ι K) (c : K) :
     expSeries A d (inr c : TrivSqZeroExt K K) = 1 + (c • A).map inr := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le' hd

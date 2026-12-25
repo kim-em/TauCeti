@@ -8,56 +8,62 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants with entries in row ideals
 
-Every term `sign σ * ∏ i, A i (σ i)` of the Leibniz expansion of a square determinant takes exactly
-one factor from each row. So if every entry of row `i` lies in an ideal `J i`, the determinant lies
-in the product ideal `∏ i, J i`, and symmetrically for columns; conversely, the determinants with
-rows in the `J i` generate `∏ i, J i`, already through diagonal matrices. The common-ideal form
-puts the determinant in `J ^ card n`, and the divisibility form says that if `r i` divides every
-entry of row `i` then `∏ i, r i` divides the determinant. The exact identity behind the
-divisibility form, that scaling row `i` by `r i` multiplies the determinant by `∏ i, r i`, is
-Mathlib's `Matrix.det_mul_column`.
+Every term $`\operatorname{sign}(\sigma) \cdot \prod_i A(i, \sigma(i))` of the Leibniz expansion of
+a square determinant takes exactly one factor from each row. So if every entry of row $`i` lies in
+an ideal $`J(i)`, the determinant lies in the product ideal $`\prod_i J(i)`, and symmetrically for
+columns; conversely, the determinants with rows in the $`J(i)` generate $`\prod_i J(i)`, already
+through diagonal matrices. The common-ideal form puts the determinant in
+$`J^{\operatorname{card}(n)}`, and the divisibility form says that if $`r(i)` divides every entry of
+row $`i` then $`\prod_i r(i)` divides the determinant. The exact identity behind the divisibility
+form, that scaling row $`i` by $`r(i)` multiplies the determinant by $`\prod_i r(i)`, is Mathlib's
+{name}`Matrix.det_mul_column`.
 
 Each membership and divisibility statement is applied to the full-row minors
-`det (A.submatrix id c)` of a rectangular matrix `A`, for an arbitrary column choice `c`; nothing
-requires `c` to be injective. The generation statement `Matrix.span_det_eq_prod_row_ideals` is
-only stated for square matrices.
+$`\det(A_{\operatorname{id}, c})` of a rectangular matrix $`A`, for an arbitrary column choice $`c`;
+nothing requires $`c` to be injective. The generation statement
+{forward}`Matrix.span_det_eq_prod_row_ideals` is only stated for square matrices.
 
-The empty product of ideals is `⊤`, which contains the determinant `1` of a `0 × 0` matrix, so no
-statement needs the index type to be nonempty.
+The empty product of ideals is $`\top`, which contains the determinant $`1` of a $`0 \times 0`
+matrix, so no statement needs the index type to be nonempty.
 
-By multilinearity of the determinant in its columns, the determinant of an `R`-linear combination
-`∑ i, s i • G i` of matrices lies in an ideal `P` whenever every matrix formed by picking each
-column `j` from some `G (f j)` has determinant in `P`.
+By multilinearity of the determinant in its columns, the determinant of an $`R`-linear combination
+$`\sum_i s(i) \cdot G(i)` of matrices lies in an ideal $`P` whenever every matrix formed by picking
+each column $`j` from some $`G(f(j))` has determinant in $`P`.
 
 ## Main results
 
-* `Matrix.det_mem_prod_row_ideals`, `Matrix.det_mem_prod_col_ideals`: the determinant lies in the
-  product of the row ideals, and of the column ideals.
-* `Matrix.span_det_eq_prod_row_ideals`: these determinants generate the product of the row
+* {forward}`Matrix.det_mem_prod_row_ideals`, {forward}`Matrix.det_mem_prod_col_ideals`: the
+  determinant lies in the product of the row ideals, and of the column ideals.
+* {forward}`Matrix.span_det_eq_prod_row_ideals`: these determinants generate the product of the row
   ideals.
-* `Matrix.det_mem_pow_card`: the determinant of a matrix with all entries in `J` lies in
-  `J ^ card n`.
-* `Matrix.prod_dvd_det_of_dvd_row`, `Matrix.prod_mul_prod_dvd_det_of_dvd`,
-  `Matrix.pow_card_dvd_det`: row divisors (and combined row-and-column divisors) multiply to a
-  divisor of the determinant, and a common divisor `r` of all entries gives `r ^ card n ∣ det A`.
-* `Matrix.det_submatrix_mem_prod_row_ideals` and its companions: the membership and
+* {forward}`Matrix.det_mem_pow_card`: the determinant of a matrix with all entries in $`J` lies in
+  $`J^{\operatorname{card}(n)}`.
+* {forward}`Matrix.prod_dvd_det_of_dvd_row`, {forward}`Matrix.prod_mul_prod_dvd_det_of_dvd`,
+  {forward}`Matrix.pow_card_dvd_det`: row divisors (and combined row-and-column divisors) multiply
+  to a divisor of the determinant, and a common divisor $`r` of all entries gives
+  $`r^{\operatorname{card}(n)} \mid \det(A)`.
+* {forward}`Matrix.det_submatrix_mem_prod_row_ideals` and its companions: the membership and
   divisibility statements for every full-row minor of a rectangular matrix.
-* `Matrix.dvd_det_of_forall_row_mem_span`: if every row of a square matrix `N` lies in the row span
-  of `M`, any common divisor of the full-column minors of `M` divides `N.det`.
-* `Matrix.det_sum_smul_mem_of_forall_det_mem`: the determinant of `∑ i, s i • G i` lies in an
-  ideal `P` whenever every column-selection matrix `of fun r j ↦ G (f j) r j` has determinant in
-  `P`.
+* {forward}`Matrix.dvd_det_of_forall_row_mem_span`: if every row of a square matrix $`N` lies in the
+  row span of $`M`, any common divisor of the full-column minors of $`M` divides {name}`Matrix.det`
+  of $`N`.
+* {forward}`Matrix.det_sum_smul_mem_of_forall_det_mem`: the determinant of $`\sum_i s(i) \cdot G(i)`
+  lies in an ideal $`P` whenever every column-selection matrix {name}`Matrix.of` applied to
+  $`(r, j) \mapsto G(f(j))(r, j)` has determinant in $`P`.
 
 ## References
 
-* S. Treil, *Linear Algebra Done Wrong*, Chapter 3, formula (4.2): every term of the expansion
+* S. Treil, _Linear Algebra Done Wrong_, Chapter 3, formula (4.2): every term of the expansion
   contains exactly one entry from each row and each column.
-* The row-span determinant divisibility theorem is adapted from `grh-lean`,
-  `src/Lib/General/Algebra/SharpMinors.lean`
+* The row-span determinant divisibility theorem is adapted from grh-lean,
+  src/Lib/General/Algebra/SharpMinors.lean
   (Copyright 2026 Anthropic, PBC, Apache 2.0).
 -/
 
@@ -69,25 +75,25 @@ open Finset
 
 variable {m n R : Type*} [CommRing R] [Fintype m] [DecidableEq m]
 
-/-- **Determinants lie in the product of the row ideals.** If every entry of row `i` lies in the
-ideal `J i`, then `det A ∈ ∏ i, J i`. The empty product is `⊤`. -/
+/-- *Determinants lie in the product of the row ideals.* If every entry of row $`i` lies in the
+ideal $`J(i)`, then {lean}`det A ∈ ∏ i, J i`. The empty product is $`\top`. -/
 theorem det_mem_prod_row_ideals (A : Matrix m m R) (J : m → Ideal R) (h : ∀ i j, A i j ∈ J i) :
     A.det ∈ ∏ i, J i := by
   rw [← det_transpose, det_apply']
   exact sum_mem fun σ _ ↦
     Ideal.mul_mem_left _ _ (Ideal.prod_mem_prod fun i _ ↦ h i (σ i))
 
-/-- **Determinants lie in the product of the column ideals.** If every entry of column `j` lies in
-the ideal `J j`, then `det A ∈ ∏ j, J j`. -/
+/-- *Determinants lie in the product of the column ideals.* If every entry of column $`j` lies in
+the ideal $`J(j)`, then {lean}`det A ∈ ∏ j, J j`. -/
 theorem det_mem_prod_col_ideals (A : Matrix m m R) (J : m → Ideal R) (h : ∀ i j, A i j ∈ J j) :
     A.det ∈ ∏ j, J j := by
   rw [← det_transpose]
   exact det_mem_prod_row_ideals Aᵀ J fun i j ↦ h j i
 
 open scoped Pointwise in
-/-- **Row ideals generate their product.** The determinants of the square matrices whose `i`-th
-row has entries in `J i` generate the product ideal `∏ i, J i`: diagonal matrices already give
-every product `∏ i, x i` with `x i ∈ J i`. -/
+/-- *Row ideals generate their product.* The determinants of the square matrices whose $`i`-th row
+has entries in $`J(i)` generate the product ideal {lean}`∏ i, J i`: diagonal matrices already give
+every product $`\prod_i x(i)` with $`x i \in J i`. -/
 theorem span_det_eq_prod_row_ideals (J : m → Ideal R) :
     Ideal.span {d | ∃ A : Matrix m m R, (∀ i j, A i j ∈ J i) ∧ A.det = d} = ∏ i, J i := by
   refine le_antisymm (Ideal.span_le.mpr ?_) ?_
@@ -102,22 +108,22 @@ theorem span_det_eq_prod_row_ideals (J : m → Ideal R) :
         · simpa [hij] using hg j
         · simp [diagonal_apply_ne _ hij]
 
-/-- **Common-ideal form.** If every entry of a square matrix lies in `J`, its determinant lies in
-`J ^ card m`. -/
+/-- *Common-ideal form.* If every entry of a square matrix lies in {lean}`J`, its determinant lies
+in {lean}`J ^ Fintype.card m`. -/
 theorem det_mem_pow_card (A : Matrix m m R) {J : Ideal R} (h : ∀ i j, A i j ∈ J) :
     A.det ∈ J ^ Fintype.card m := by
   simpa using det_mem_prod_row_ideals A (fun _ ↦ J) h
 
-/-- **Row-divisor form.** If `r i` divides every entry of row `i`, then `∏ i, r i` divides the
-determinant. -/
+/-- *Row-divisor form.* If $`r(i)` divides every entry of row $`i`, then {lean}`∏ i, r i` divides
+the determinant. -/
 theorem prod_dvd_det_of_dvd_row (A : Matrix m m R) (r : m → R) (h : ∀ i j, r i ∣ A i j) :
     ∏ i, r i ∣ A.det := by
   simpa [← Ideal.mem_span_singleton, ← Ideal.prod_span_singleton] using
     det_mem_prod_row_ideals A (fun i ↦ Ideal.span {r i}) fun i j ↦
       Ideal.mem_span_singleton.2 (h i j)
 
-/-- **Row-and-column-divisor form.** If `r i * c j` divides entry `(i, j)` of `A`, then
-`(∏ i, r i) * (∏ j, c j)` divides `A.det`. -/
+/-- *Row-and-column-divisor form.* If $`r(i) \cdot c(j)` divides entry $`(i, j)` of {lean}`A`, then
+{lean}`(∏ i, r i) * (∏ j, c j)` divides {lean}`A.det`. -/
 theorem prod_mul_prod_dvd_det_of_dvd (A : Matrix m m R) (r c : m → R)
     (h : ∀ i j, r i * c j ∣ A i j) :
     (∏ i, r i) * (∏ j, c j) ∣ A.det := by
@@ -129,46 +135,47 @@ theorem prod_mul_prod_dvd_det_of_dvd (A : Matrix m m R) (r c : m → R)
   rw [hmat, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal, Matrix.det_diagonal]
   exact ⟨(Matrix.of M).det, by ring⟩
 
-/-- **Principal form.** If `r` divides every entry of a square matrix, then `r ^ card m` divides
-its determinant. -/
+/-- *Principal form.* If {lean}`r` divides every entry of a square matrix, then
+{lean}`r ^ Fintype.card m` divides its determinant. -/
 theorem pow_card_dvd_det (A : Matrix m m R) {r : R} (h : ∀ i j, r ∣ A i j) :
     r ^ Fintype.card m ∣ A.det := by
   simpa using prod_dvd_det_of_dvd_row A (fun _ ↦ r) h
 
 /-! ### Full-row minors of rectangular matrices -/
 
-/-- Every full-row minor of a rectangular matrix whose row `i` has entries in `J i` lies in
-`∏ i, J i`. -/
+/-- Every full-row minor of a rectangular matrix whose row $`i` has entries in $`J(i)` lies in
+{lean}`∏ i, J i`. -/
 theorem det_submatrix_mem_prod_row_ideals (A : Matrix m n R) (J : m → Ideal R)
     (h : ∀ i j, A i j ∈ J i) (c : m → n) : (A.submatrix id c).det ∈ ∏ i, J i :=
   det_mem_prod_row_ideals _ J fun i j ↦ h i (c j)
 
-/-- If column `j` of a rectangular matrix has entries in `J j`, the full-row minor on the columns
-`c` lies in `∏ i, J (c i)`. -/
+/-- If column $`j` of a rectangular matrix has entries in $`J(j)`, the full-row minor on the columns
+{lean}`c` lies in {lean}`∏ i, J (c i)`. -/
 theorem det_submatrix_mem_prod_col_ideals (A : Matrix m n R) (J : n → Ideal R)
     (h : ∀ i j, A i j ∈ J j) (c : m → n) : (A.submatrix id c).det ∈ ∏ i, J (c i) :=
   det_mem_prod_col_ideals _ (J ∘ c) fun i j ↦ h i (c j)
 
-/-- Every full-row minor of a rectangular matrix with entries in `J` lies in `J ^ card m`. -/
+/-- Every full-row minor of a rectangular matrix with entries in {lean}`J` lies in
+{lean}`J ^ Fintype.card m`. -/
 theorem det_submatrix_mem_pow_card (A : Matrix m n R) {J : Ideal R} (h : ∀ i j, A i j ∈ J)
     (c : m → n) : (A.submatrix id c).det ∈ J ^ Fintype.card m :=
   det_mem_pow_card _ fun i j ↦ h i (c j)
 
-/-- If `r i` divides every entry of row `i` of a rectangular matrix, then `∏ i, r i` divides every
-full-row minor. -/
+/-- If $`r(i)` divides every entry of row $`i` of a rectangular matrix, then {lean}`∏ i, r i`
+divides every full-row minor. -/
 theorem prod_dvd_det_submatrix_of_dvd_row (A : Matrix m n R) (r : m → R)
     (h : ∀ i j, r i ∣ A i j) (c : m → n) : ∏ i, r i ∣ (A.submatrix id c).det :=
   prod_dvd_det_of_dvd_row _ r fun i j ↦ h i (c j)
 
-/-- If `r` divides every entry of a rectangular matrix, then `r ^ card m` divides every full-row
-minor. -/
+/-- If {lean}`r` divides every entry of a rectangular matrix, then {lean}`r ^ Fintype.card m`
+divides every full-row minor. -/
 theorem pow_card_dvd_det_submatrix (A : Matrix m n R) {r : R} (h : ∀ i j, r ∣ A i j)
     (c : m → n) : r ^ Fintype.card m ∣ (A.submatrix id c).det :=
   pow_card_dvd_det _ fun i j ↦ h i (c j)
 
-/-- **Determinant of a linear combination of matrices in an ideal.** If every matrix assembled by
-choosing column `j` from `G (f j)` has determinant in an ideal `P`, then the determinant of any
-`R`-linear combination `∑ i, s i • G i` also lies in `P`. -/
+/-- *Determinant of a linear combination of matrices in an ideal.* If every matrix assembled by
+choosing column $`j` from $`G(f(j))` has determinant in an ideal {lean}`P`, then the determinant of
+any {lean}`R`-linear combination {lean}`∑ i, s i • G i` also lies in {lean}`P`. -/
 theorem det_sum_smul_mem_of_forall_det_mem {ι : Type*} [Fintype ι] {P : Ideal R} {s : ι → R}
     {G : ι → Matrix m m R} (hcol : ∀ f : m → ι, (of fun i j ↦ G (f j) i j).det ∈ P) :
     (∑ i : ι, s i • G i).det ∈ P := by
@@ -185,8 +192,10 @@ theorem det_sum_smul_mem_of_forall_det_mem {ι : Type*} [Fintype ι] {P : Ideal 
   have h_mem := hcol f
   rwa [← det_transpose] at h_mem
 
-/-- If every row of a square matrix `N` lies in the row span of a matrix `M`, then any common
-divisor `x` of the full-column minors `(M.submatrix f id).det` divides `N.det`. -/
+/-- If every row of a square matrix {lean}`N` lies in the row span of a matrix {lean}`M`, then any
+common divisor {lean}`x` of the full-column minors {name}`Matrix.det` of {name}`Matrix.submatrix`
+applied to {lean}`M`, $`f` and {name}`id` divides {lean}`N.det`.
+-/
 theorem dvd_det_of_forall_row_mem_span {M : Matrix n m R} {N : Matrix m m R} {x : R}
     (h_minor : ∀ f : m → n, x ∣ (M.submatrix f id).det)
     (h_row : ∀ i : m, N.row i ∈ Submodule.span R (Set.range M.row)) : x ∣ N.det := by

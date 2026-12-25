@@ -14,42 +14,51 @@ import TauCeti.LinearAlgebra.Matrix.InvariantFactor
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.FractionRing
 import TauCeti.RingTheory.Localization.IntegerMultiple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan decomposition of `GLₙ` over a discretely valued field
+# The Cartan decomposition of $`\operatorname{GL}_n` over a discretely valued field
 
-Let `R` be a discrete valuation ring with fraction field `K`, `ϖ` a uniformizer of `R`, and `π` its
-image in `Kˣ`. The **Cartan decomposition** says that every `g ∈ GLₙ(K)` lies in exactly one
-double coset
+Let $`R` be a discrete valuation ring with fraction field $`K`, $`\varpi` a uniformizer of $`R`, and
+$`\pi` its image in $`K^x`. The *Cartan decomposition* says that every
+$`g \in \operatorname{GL}_n(K)` lies in exactly one double coset
 
-```text
+```
 GLₙ(R) · diag(π^{a₀}, …, π^{aₙ₋₁}) · GLₙ(R),    a₀ ≤ a₁ ≤ ⋯ ≤ aₙ₋₁,
 ```
 
-of the integral points `GLₙ(R)`, embedded in `GLₙ(K)` by `Matrix.GeneralLinearGroup.map`. For
-`K = ℚ_p` and `R = ℤ_p` this is the decomposition `GLₙ(ℚ_p) = ⊔ GLₙ(ℤ_p) p^a GLₙ(ℤ_p)` over the
-dominant exponents `a`.
+of the integral points $`\operatorname{GL}_n(R)`, embedded in $`\operatorname{GL}_n(K)` by
+{name}`Matrix.GeneralLinearGroup.map`. For $`K = \mathbb{Q}_p` and $`R = \mathbb{Z}_p` this is the
+decomposition
+$`\operatorname{GL}_n(\mathbb{Q}_p) = \sqcup \operatorname{GL}_n(\mathbb{Z}_p) p^a \operatorname{GL}_n(\mathbb{Z}_p)`
+over the dominant exponents $`a`.
 
-Existence clears denominators (`TauCeti.IsLocalization.exists_matrix_map_eq_smul`) and takes a
-Smith normal form over `R` (`Matrix.exists_smith_normal_form_of_preValuationRing`).
-Uniqueness is the uniqueness of that Smith normal form (`Matrix.eq_of_mul_mul_eq_diagonal_pow`),
-which reads the exponents off the valuations of minors.
+Existence clears denominators ({name}`TauCeti.IsLocalization.exists_matrix_map_eq_smul`) and takes a
+Smith normal form over $`R` ({name}`Matrix.exists_smith_normal_form_of_preValuationRing`).
+Uniqueness is the uniqueness of that Smith normal form
+({name}`Matrix.eq_of_mul_mul_eq_diagonal_pow`), which reads the exponents off the valuations of
+minors.
 
 ## Main results
 
-* `TauCeti.exists_monotone_mem_doubleCoset_diagGL_zpow`: every `g ∈ GLₙ(K)` lies in the double
-  coset of `diag(π^{a₀}, …, π^{aₙ₋₁})` for some monotone `a`.
-* `TauCeti.eq_of_monotone_of_mem_doubleCoset_diagGL_zpow`: the monotone exponent vector is unique.
-* `TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`: the two together.
-* `TauCeti.exists_conj_diagGL_mem_conjAct`: for `g ∈ GLₙ(K)`, a single `k ∈ GLₙ(R)` conjugates
-  every diagonal matrix with unit entries into `g GLₙ(R) g⁻¹`, since writing `g = k d k'` with `d`
-  diagonal, those matrices commute with `d`.
+* {forward}`TauCeti.exists_monotone_mem_doubleCoset_diagGL_zpow`: every
+  $`g \in \operatorname{GL}_n(K)` lies in the double coset of
+  $`\operatorname{diag}(\pi^{a_0}, \ldots, \pi^{a_{n-1}})` for some monotone $`a`.
+* {forward}`TauCeti.eq_of_monotone_of_mem_doubleCoset_diagGL_zpow`: the monotone exponent vector is
+  unique.
+* {forward}`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`: the two together.
+* {forward}`TauCeti.exists_conj_diagGL_mem_conjAct`: for $`g \in \operatorname{GL}_n(K)`, a single
+  $`k \in \operatorname{GL}_n(R)` conjugates every diagonal matrix with unit entries into
+  $`g \operatorname{GL}_n(R) g^{-1}`, since writing $`g = k d k'` with $`d` diagonal, those matrices
+  commute with $`d`.
 
 ## References
 
-* I. G. Macdonald, *Spherical Functions on a Group of p-adic Type*, Ramanujan Institute (1971),
+* I. G. Macdonald, _Spherical Functions on a Group of p-adic Type_, Ramanujan Institute (1971),
   Chapter II, §2.6.
-* N. Jacobson, *Basic Algebra I*, second edition, W. H. Freeman, 1985, §3.9, for the invariant
+* N. Jacobson, _Basic Algebra I_, second edition, W. H. Freeman, 1985, §3.9, for the invariant
   factors.
 -/
 
@@ -63,8 +72,8 @@ section Diagonal
 
 variable {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra R K] {ϖ : R} {π : Kˣ} {n : ℕ}
 
-/-- A diagonal matrix of powers of `π`, with nonnegative exponents, is the image of the diagonal
-matrix of the same powers of `ϖ`. -/
+/-- A diagonal matrix of powers of {lean}`π`, with nonnegative exponents, is the image of the
+diagonal matrix of the same powers of {lean}`ϖ`. -/
 private theorem coe_diagGL_zpow_natCast (hπ : algebraMap R K ϖ = π) (α : Fin n → ℕ) :
     ((GeneralLinearGroup.diagonal fun i ↦ π ^ (α i : ℤ) : GL (Fin n) K) : Matrix (Fin n) (Fin n)
         K) =
@@ -72,7 +81,8 @@ private theorem coe_diagGL_zpow_natCast (hπ : algebraMap R K ϖ = π) (α : Fin
   ext i j
   by_cases hij : i = j <;> simp [hij, ← hπ]
 
-/-- Adding a common shift `m` to the exponents of `diag(π^a)` multiplies it by the scalar `π^m`. -/
+/-- Adding a common shift {lean}`m` to the exponents of $`\operatorname{diag}(\pi^a)` multiplies it
+by the scalar $`\pi^m`. -/
 private theorem diagGL_zpow_add_const (a : Fin n → ℤ) (m : ℤ) :
     (GeneralLinearGroup.diagonal fun i ↦ π ^ (a i + m) : GL (Fin n) K) =
       GeneralLinearGroup.scalar (Fin n) (π ^ m) * GeneralLinearGroup.diagonal fun i ↦ π ^ a i := by
@@ -84,9 +94,11 @@ end Diagonal
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {ϖ : R} {π : Kˣ} {n : ℕ}
 
-/-- **Existence in the Cartan decomposition of `GLₙ(K)`.** Every `g ∈ GLₙ(K)` lies in the `GLₙ(R)`
-double coset of `diag(π^{a₀}, …, π^{aₙ₋₁})` for some monotone `a`. Here `π` is the image of a
-uniformizer of the discrete valuation ring `R` in its fraction field `K`. -/
+/-- *Existence in the Cartan decomposition of $`\operatorname{GL}_n(K)`.* Every
+$`g \in \operatorname{GL}_n(K)` lies in the $`\operatorname{GL}_n(R)` double coset of
+$`\operatorname{diag}(\pi^{a_0}, \ldots, \pi^{a_{n-1}})` for some monotone $`a`. Here {lean}`π` is
+the image of a uniformizer of the discrete valuation ring {lean}`R` in its fraction field {lean}`K`.
+-/
 theorem exists_monotone_mem_doubleCoset_diagGL_zpow (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (g : GL (Fin n) K) :
     ∃ a : Fin n → ℤ, Monotone a ∧ g ∈ doubleCoset (GeneralLinearGroup.diagonal fun i ↦ π ^ a i)
@@ -142,8 +154,9 @@ theorem exists_monotone_mem_doubleCoset_diagGL_zpow (hϖ : Irreducible ϖ)
   rw [hg, hmat, diagGL_zpow_add_const]
   simp only [mul_assoc, GeneralLinearGroup.scalar_commute]
 
-/-- Two diagonal elements `diag(π^a)` and `diag(π^b)` of `GLₙ(K)` with monotone exponents lie in the
-same `GLₙ(R)` double coset only if `a = b`. -/
+/-- Two diagonal elements $`\operatorname{diag}(\pi^a)` and $`\operatorname{diag}(\pi^b)` of
+$`\operatorname{GL}_n(K)` with monotone exponents lie in the same $`\operatorname{GL}_n(R)` double
+coset only if $`a = b`. -/
 private theorem eq_of_monotone_of_diagGL_zpow_mem_doubleCoset (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) {a b : Fin n → ℤ} (ha : Monotone a) (hb : Monotone b)
     (hab : (GeneralLinearGroup.diagonal fun i ↦ π ^ a i) ∈ doubleCoset
@@ -187,9 +200,11 @@ private theorem eq_of_monotone_of_diagGL_zpow_mem_doubleCoset (hϖ : Irreducible
   have := hβb i
   omega
 
-/-- **Uniqueness in the Cartan decomposition of `GLₙ(K)`.** If `g` lies in the `GLₙ(R)` double
-cosets of `diag(π^a)` and `diag(π^b)` with `a`, `b` monotone, then `a = b`. Here `π` is the image
-of a uniformizer of the discrete valuation ring `R` in its fraction field `K`. -/
+/-- *Uniqueness in the Cartan decomposition of $`\operatorname{GL}_n(K)`.* If {lean}`g` lies in the
+$`\operatorname{GL}_n(R)` double cosets of $`\operatorname{diag}(\pi^a)` and
+$`\operatorname{diag}(\pi^b)` with {lean}`a`, {lean}`b` monotone, then $`a = b`. Here {lean}`π` is
+the image of a uniformizer of the discrete valuation ring {lean}`R` in its fraction field {lean}`K`.
+-/
 theorem eq_of_monotone_of_mem_doubleCoset_diagGL_zpow (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) {a b : Fin n → ℤ} (ha : Monotone a) (hb : Monotone b)
     {g : GL (Fin n) K}
@@ -208,9 +223,11 @@ theorem eq_of_monotone_of_mem_doubleCoset_diagGL_zpow (hϖ : Irreducible ϖ)
     exact mem_doubleCoset_self _ _ _
   exact eq_of_monotone_of_diagGL_zpow_mem_doubleCoset hϖ hπ ha hb hab
 
-/-- **The Cartan decomposition of `GLₙ(K)`.** Every `g ∈ GLₙ(K)` lies in the `GLₙ(R)` double
-coset of `diag(π^{a₀}, …, π^{aₙ₋₁})` for exactly one monotone exponent vector `a`. Here `π` is the
-image of a uniformizer of the discrete valuation ring `R` in its fraction field `K`. -/
+/-- *The Cartan decomposition of $`\operatorname{GL}_n(K)`.* Every $`g \in \operatorname{GL}_n(K)`
+lies in the $`\operatorname{GL}_n(R)` double coset of
+$`\operatorname{diag}(\pi^{a_0}, \ldots, \pi^{a_{n-1}})` for exactly one monotone exponent vector
+$`a`. Here {lean}`π` is the image of a uniformizer of the discrete valuation ring {lean}`R` in its
+fraction field {lean}`K`. -/
 theorem existsUnique_monotone_mem_doubleCoset_diagGL_zpow (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (g : GL (Fin n) K) :
     ∃! a : Fin n → ℤ, Monotone a ∧ g ∈ doubleCoset (GeneralLinearGroup.diagonal fun i ↦ π ^ a i)
@@ -221,10 +238,11 @@ theorem existsUnique_monotone_mem_doubleCoset_diagGL_zpow (hϖ : Irreducible ϖ)
     (eq_of_monotone_of_mem_doubleCoset_diagGL_zpow hϖ hπ ha hb hga hgb).symm⟩
 
 open scoped Pointwise in
-/-- **Diagonal elements in a conjugate of `GLₙ(R)`.** For `g ∈ GLₙ(K)` there is `k ∈ GLₙ(R)` such
-that the conjugate `k t k⁻¹` of every diagonal matrix `t` with unit entries in `R` lies in
-`g GLₙ(R) g⁻¹`: by the Cartan decomposition `g = k d k'` with `d` diagonal, and `t` commutes
-with `d`. -/
+/-- *Diagonal elements in a conjugate of $`\operatorname{GL}_n(R)`.* For
+$`g \in \operatorname{GL}_n(K)` there is $`k \in \operatorname{GL}_n(R)` such that the conjugate
+$`k t k^{-1}` of every diagonal matrix $`t` with unit entries in {lean}`R` lies in
+$`g \operatorname{GL}_n(R) g^{-1}`: by the Cartan decomposition $`g = k d k'` with $`d` diagonal,
+and $`t` commutes with $`d`. -/
 theorem exists_conj_diagGL_mem_conjAct (g : GL (Fin n) K) :
     ∃ k : GL (Fin n) R, ∀ t : Fin n → Rˣ,
       GeneralLinearGroup.map (algebraMap R K) (k * GeneralLinearGroup.diagonal t * k⁻¹) ∈

@@ -11,41 +11,47 @@ public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Order.Fin.InsertNth
 import TauCeti.Data.Fin.Cast
 import TauCeti.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fekete's criterion for positive minors
 
-A minor of a matrix with rows indexed by `Fin p` and columns by `Fin q` is *solid* if its rows
-and its columns are both consecutive, `i₀, i₀ + 1, …, i₀ + m - 1` and `j₀, j₀ + 1, …, j₀ + m - 1`.
-Fekete's criterion, as sharpened by Schoenberg, says that for every `k`, all minors of order at
-most `k` of a matrix over a linearly ordered commutative ring are positive as soon as its solid
-minors of order at most `k` are positive. For a square matrix of size `n` and `k = n`, this tests
-total positivity on the `n (n + 1) (2 n + 1) / 6` solid minors instead of all minors.
+A minor of a matrix with rows indexed by {forward_lean}`Fin p` and columns by {forward_lean}`Fin q`
+is _solid_ if its rows and its columns are both consecutive, $`i_0, i_0 + 1, \ldots, i_0 + m - 1`
+and $`j_0, j_0 + 1, \ldots, j_0 + m - 1`. Fekete's criterion, as sharpened by Schoenberg, says that
+for every $`k`, all minors of order at most $`k` of a matrix over a linearly ordered commutative
+ring are positive as soon as its solid minors of order at most $`k` are positive. For a square
+matrix of size $`n` and $`k = n`, this tests total positivity on the $`n (n + 1) (2 n + 1) / 6`
+solid minors instead of all minors.
 
 ## Main results
 
-* `Matrix.forall_minor_pos_iff_forall_solidMinor_pos`: every minor of order at most `k` is
-  positive if and only if every solid minor of order at most `k` is positive.
+* {forward}`Matrix.forall_minor_pos_iff_forall_solidMinor_pos`: every minor of order at most $`k` is
+  positive if and only if every solid minor of order at most $`k` is positive.
 
 ## Implementation notes
 
-The consecutive indices `i₀, …, i₀ + m - 1` of `Fin p` are `fun r ↦ Fin.castLE h (Fin.natAdd i₀ r)`
-for `h : i₀ + m ≤ p`. The proof is an induction on the order `m`. A minor of order `m` on
-consecutive columns is positive by induction on the spread `α (m - 1) - α 0` of its rows `α`: if
-`α` is not consecutive, insert a missing row `a` with `α 0 < a < α (m - 1)` and apply Sylvester's
-three-term identity `Matrix.det_submatrix_succAbove_mul_det_submatrix_eq_add` to the `(m + 1) × m`
-matrix on the rows `α ∪ {a}`. It expresses the minor on the rows `α` through two minors of order
-`m` of smaller spread and three minors of order `m - 1`. The same argument applied to the
-transpose, with induction on the spread of the columns, reaches every minor of order `m`.
+The consecutive indices $`i_0, \ldots, i_0 + m - 1` of {forward_lean}`Fin p` are
+{forward_lean}`fun (r : Fin m) ↦ Fin.castLE (h : i₀ + m ≤ p) (Fin.natAdd i₀ r)` for
+$`h : i_0 + m \le p`. The proof is an induction on the order $`m`. A minor of order $`m` on
+consecutive columns is positive by induction on the spread $`\alpha (m - 1) - \alpha 0` of its rows
+$`\alpha`: if $`\alpha` is not consecutive, insert a missing row $`a` with
+$`\alpha 0 < a < \alpha (m - 1)` and apply Sylvester's three-term identity
+{name}`Matrix.det_submatrix_succAbove_mul_det_submatrix_eq_add` to the $`(m + 1) \times m` matrix on
+the rows $`\alpha \cup \{a\}`. It expresses the minor on the rows $`\alpha` through two minors of
+order $`m` of smaller spread and three minors of order $`m - 1`. The same argument applied to the
+transpose, with induction on the spread of the columns, reaches every minor of order $`m`.
 
 ## References
 
-* M. Fekete and G. Pólya, *Über ein Problem von Laguerre*, Rend. Circ. Mat. Palermo **34**
+* M. Fekete and G. Pólya, _Über ein Problem von Laguerre_, Rend. Circ. Mat. Palermo *34*
   (1912), 89–120.
 * I. J. Schoenberg, *On the zeros of the generating functions of multiply positive sequences and
-  functions*, Ann. of Math. **62** (1955), 447–471.
+  functions*, Ann. of Math. *62* (1955), 447–471.
 * P. N. Choudhury, *Characterizing total positivity: single vector tests via linear
-  complementarity, sign non-reversal, and variation diminution*, Bull. London Math. Soc. **54**
+  complementarity, sign non-reversal, and variation diminution*, Bull. London Math. Soc. *54*
   (2022), Theorem 2.3.
 -/
 
@@ -55,8 +61,8 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {p q : ℕ}
 
-/-- A strictly increasing family of indices with a gap after position `i` extends to a strictly
-increasing family `γ` with one more index, inserted at position `i + 1`. -/
+/-- A strictly increasing family of indices with a gap after position $`i` extends to a strictly
+increasing family $`\gamma` with one more index, inserted at position $`i + 1`. -/
 private theorem exists_strictMono_insertNth {k : ℕ} {rows : Fin (k + 2) → Fin p}
     (hrows : StrictMono rows) (hgap : ¬∀ i : Fin (k + 1), (rows i.succ : ℕ) = rows i.castSucc + 1) :
     ∃ (i : Fin (k + 1)) (γ : Fin (k + 3) → Fin p), StrictMono γ ∧
@@ -72,9 +78,9 @@ private theorem exists_strictMono_insertNth {k : ℕ} {rows : Fin (k + 2) → Fi
       (by simpa [Fin.lt_def, a] using hlt),
     funext fun j ↦ Fin.insertNth_apply_succAbove _ _ _ _⟩
 
-/-- Let `B` have positive minors of order `k + 1`, and positive minors of order `k + 2` on
-consecutive rows and on any columns satisfying `P`. Then every minor of order `k + 2` on columns
-satisfying `P` is positive. -/
+/-- Let {lean}`B` have positive minors of order $`k + 1`, and positive minors of order $`k + 2` on
+consecutive rows and on any columns satisfying {lean}`P`. Then every minor of order $`k + 2` on
+columns satisfying {lean}`P` is positive. -/
 private theorem det_submatrix_pos_of_castLE_natAdd {k : ℕ} (B : Matrix (Fin p) (Fin q) R)
     (P : (Fin (k + 2) → Fin q) → Prop)
     (hlow : ∀ ⦃rows : Fin (k + 1) → Fin p⦄ ⦃cols : Fin (k + 1) → Fin q⦄, StrictMono rows →
@@ -128,10 +134,10 @@ private theorem det_submatrix_pos_of_castLE_natAdd {k : ℕ} (B : Matrix (Fin p)
   rw [← h] at hpos
   exact pos_of_mul_pos_left hpos hmid.le
 
-/-- **Fekete's criterion** (Fekete 1912, Schoenberg 1955): every minor of order at most `k` of a
-matrix over a linearly ordered commutative ring is positive if and only if every *solid*
-minor of order at most `k`, on consecutive rows `i₀, …, i₀ + m - 1` and consecutive columns
-`j₀, …, j₀ + m - 1`, is positive. -/
+/-- *Fekete's criterion* (Fekete 1912, Schoenberg 1955): every minor of order at most {lean}`k` of a
+matrix over a linearly ordered commutative ring is positive if and only if every _solid_ minor of
+order at most {lean}`k`, on consecutive rows $`i_0, \ldots, i_0 + m - 1` and consecutive columns
+$`j_0, \ldots, j_0 + m - 1`, is positive. -/
 theorem forall_minor_pos_iff_forall_solidMinor_pos (A : Matrix (Fin p) (Fin q) R) (k : ℕ) :
     (∀ ⦃m : ℕ⦄, m ≤ k → ∀ ⦃rows : Fin m → Fin p⦄ ⦃cols : Fin m → Fin q⦄, StrictMono rows →
       StrictMono cols → 0 < (A.submatrix rows cols).det) ↔

@@ -13,6 +13,9 @@ import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.Algebra.Polynomial.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic roots of diagonal matrices
@@ -20,28 +23,33 @@ import TauCeti.Algebra.Polynomial.Map.Basic
 Over an integral domain, the characteristic roots of a diagonal matrix are its diagonal entries,
 counted with multiplicity. A diagonal with distinct entries is therefore determined by its
 characteristic polynomial up to permutation, with one diagonal for each permutation. This gives
-the multiplicity `n!` in the spectral change of variables of Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010), §4.1.
+the multiplicity $`n!` in the spectral change of variables of Anderson, Guionnet and Zeitouni,
+_An Introduction to Random Matrices_ (2010), §4.1.
 
 A matrix conjugate to a diagonal matrix has the same characteristic polynomial, so the diagonal
 entries of a diagonalisation are the characteristic roots of the matrix.
 
 ## Main results
 
-* `Matrix.charpoly_mul_transpose_self_mul_mul_transpose_self` — an orthogonal factorization of
-  `Uᵀ * L` with diagonal entries `η i` gives the characteristic polynomial of `U * Uᵀ * (L * Lᵀ)`
-  as the product of `X - C (η i ^ 2)`, padded with powers of `X` for a thin factorization.
-* `Matrix.roots_charpoly_diagonal` — the characteristic roots of a diagonal are its entries.
-* `Matrix.charpoly_eq_prod_of_mul_eq_mul_diagonal`, `Matrix.roots_charpoly_of_mul_eq_mul_diagonal`,
-  `Matrix.mem_roots_charpoly_of_mul_eq_mul_diagonal` — the diagonal entries of a diagonalisation
-  `M * P = P * diagonal d` are the characteristic roots of `M`, with multiplicity.
-* `Matrix.det_eq_prod_of_mul_eq_mul_diagonal` — the determinant of a diagonalisable matrix is the
-  product of the diagonal entries.
-* `Matrix.diagonalCharpolyFiber` — the diagonals with the same characteristic polynomial as a
-  given diagonal.
-* `Matrix.permEquivDiagonalCharpolyFiber` — permutations parametrize that fiber when the given
-  diagonal is simple.
-* `Matrix.natCard_diagonalCharpolyFiber` — that fiber has `card ι !` elements.
+* {forward}`Matrix.charpoly_mul_transpose_self_mul_mul_transpose_self` — an orthogonal factorization
+  of $`U^T \cdot L` with diagonal entries $`\eta i` gives the characteristic polynomial of
+  $`U \cdot U^T \cdot (L \cdot L^T)` as the product of $`X - C(\eta(i)^2)`, padded with powers of
+  $`X` for a thin factorization.
+* {forward}`Matrix.roots_charpoly_diagonal` — the characteristic roots of a diagonal are its
+  entries.
+* {forward}`Matrix.charpoly_eq_prod_of_mul_eq_mul_diagonal`,
+  {forward}`Matrix.roots_charpoly_of_mul_eq_mul_diagonal`,
+  {forward}`Matrix.mem_roots_charpoly_of_mul_eq_mul_diagonal` — the diagonal entries of a
+  diagonalisation $`M \cdot P = P \cdot \operatorname{diagonal}(d)` are the characteristic roots of
+  $`M`, with multiplicity.
+* {forward}`Matrix.det_eq_prod_of_mul_eq_mul_diagonal` — the determinant of a diagonalisable matrix
+  is the product of the diagonal entries.
+* {forward}`Matrix.diagonalCharpolyFiber` — the diagonals with the same characteristic polynomial as
+  a given diagonal.
+* {forward}`Matrix.permEquivDiagonalCharpolyFiber` — permutations parametrize that fiber when the
+  given diagonal is simple.
+* {forward}`Matrix.natCard_diagonalCharpolyFiber` — that fiber has $`(\operatorname{card} \iota)!`
+  elements.
 -/
 
 public section
@@ -52,7 +60,8 @@ namespace Matrix
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
-/-- The diagonals whose diagonal matrix has the same characteristic polynomial as that of `d`. -/
+/-- The diagonals whose diagonal matrix has the same characteristic polynomial as that of {lean}`d`.
+-/
 def diagonalCharpolyFiber (d : ι → R) : Set (ι → R) :=
   {e | (diagonal e).charpoly = (diagonal d).charpoly}
 
@@ -61,7 +70,8 @@ def diagonalCharpolyFiber (d : ι → R) : Set (ι → R) :=
     e ∈ diagonalCharpolyFiber d ↔ (diagonal e).charpoly = (diagonal d).charpoly :=
   Iff.rfl
 
-/-- A matrix conjugate to `diagonal d` by `P` has characteristic polynomial `∏ i, (X - C (d i))`.
+/-- A matrix conjugate to {lean}`diagonal d` by {lean}`P` has characteristic polynomial
+{lean}`∏ i, (X - C (d i))`.
 -/
 theorem charpoly_eq_prod_of_mul_eq_mul_diagonal {M : Matrix ι ι R} {P : GL ι R} {d : ι → R}
     (hP : M * P = P * diagonal d) : M.charpoly = ∏ i, (X - C (d i)) := by
@@ -69,14 +79,14 @@ theorem charpoly_eq_prod_of_mul_eq_mul_diagonal {M : Matrix ι ι R} {P : GL ι 
     simpa only [coe_units_inv] using (Units.eq_mul_inv_iff_mul_eq (c := P)).2 hP
   rw [hM, charpoly_units_conj, charpoly_diagonal]
 
-/-- A matrix conjugate to `diagonal d` by `P` has determinant `∏ i, d i`. -/
+/-- A matrix conjugate to {lean}`diagonal d` by {lean}`P` has determinant {lean}`∏ i, d i`. -/
 theorem det_eq_prod_of_mul_eq_mul_diagonal {M : Matrix ι ι R} {P : GL ι R} {d : ι → R}
     (hP : M * P = P * diagonal d) : M.det = ∏ i, d i := by
   rw [(Units.eq_mul_inv_iff_mul_eq (c := P)).2 hP, det_units_conj, det_diagonal]
 
-/-- If `Uᵀ * L = Z * diagonal η * Yᵀ` with orthonormal columns in `Z` and `Y`, the
-characteristic polynomial of `U * Uᵀ * (L * Lᵀ)` has one factor `X - C (η i ^ 2)` per diagonal
-entry and one factor `X` per remaining dimension. -/
+/-- If {lean}`Uᵀ * L = Z * diagonal η * Yᵀ` with orthonormal columns in {lean}`Z` and {lean}`Y`, the
+characteristic polynomial of $`U \cdot U^T \cdot (L \cdot L^T)` has one factor $`X - C(\eta(i)^2)`
+per diagonal entry and one factor {name}`X` per remaining dimension. -/
 theorem charpoly_mul_transpose_self_mul_mul_transpose_self
     {u v r : Type*} [Fintype u] [Fintype v] [Fintype r] [DecidableEq r]
     (U : Matrix ι u R) {L : Matrix ι v R} {Z : Matrix u r R} {Y : Matrix v r R} {η : r → R}
@@ -108,14 +118,14 @@ theorem roots_charpoly_diagonal (d : ι → R) :
   · simp
   · exact Finset.prod_ne_zero_iff.mpr fun _ _ ↦ X_sub_C_ne_zero _
 
-/-- The characteristic roots of a matrix `M` with a diagonalisation `M * P = P * diagonal d` are
-the diagonal entries `d i`, with multiplicity. -/
+/-- The characteristic roots of a matrix {lean}`M` with a diagonalisation
+{lean}`M * P = P * diagonal d` are the diagonal entries $`d(i)`, with multiplicity. -/
 theorem roots_charpoly_of_mul_eq_mul_diagonal {M : Matrix ι ι R} {P : GL ι R} {d : ι → R}
     (hP : M * P = P * diagonal d) : M.charpoly.roots = Finset.univ.val.map d := by
   rw [charpoly_eq_prod_of_mul_eq_mul_diagonal hP, ← charpoly_diagonal, roots_charpoly_diagonal]
 
-/-- The diagonal entries of a diagonalisation `M * P = P * diagonal d` are roots of the
-characteristic polynomial of `M`. -/
+/-- The diagonal entries of a diagonalisation {lean}`M * P = P * diagonal d` are roots of the
+characteristic polynomial of {lean}`M`. -/
 theorem mem_roots_charpoly_of_mul_eq_mul_diagonal {M : Matrix ι ι R} {P : GL ι R} {d : ι → R}
     (hP : M * P = P * diagonal d) (i : ι) : d i ∈ M.charpoly.roots := by
   rw [roots_charpoly_of_mul_eq_mul_diagonal hP]
@@ -155,14 +165,16 @@ noncomputable def permEquivDiagonalCharpolyFiber (d : ι → R) (hd : Function.I
     (σ : Equiv.Perm ι) (i : ι) :
     (permEquivDiagonalCharpolyFiber d hd σ : ι → R) i = d (σ i) := (rfl)
 
-/-- A diagonal with distinct entries has exactly `card ι !` orderings of its spectrum. -/
+/-- A diagonal with distinct entries has exactly $`(\operatorname{card} \iota)!` orderings of its
+spectrum. -/
 theorem natCard_diagonalCharpolyFiber (d : ι → R) (hd : Function.Injective d) :
     Nat.card (diagonalCharpolyFiber d) = (Fintype.card ι).factorial := by
   rw [← Nat.card_congr (permEquivDiagonalCharpolyFiber d hd), Nat.card_eq_fintype_card,
     Fintype.card_perm]
 
-/-- If `γ` has the characteristic polynomial of `diagonal c` and `k⁻¹ * γ * k = diagonal c'` where
-`c' i = c l → i = l`, then `aeval γ z = k * diagonal (z.eval ∘ c) * k⁻¹`. -/
+/-- If {lean}`γ` has the characteristic polynomial of {lean}`diagonal c` and
+{lean}`k⁻¹ * γ * k = diagonal c'` where $`c' i = c l \to i = l`, then
+{lean}`aeval γ z = k * diagonal (z.eval ∘ c) * k⁻¹`. -/
 theorem aeval_eq_conj_diagonal_eval_of_charpoly_eq {R m : Type*} [CommRing R] [IsDomain R]
     [Fintype m] [DecidableEq m] {c c' : m → R} {k : GL m R} {γ : Matrix m m R}
     (hγ : γ.charpoly = (diagonal c).charpoly)
@@ -183,8 +195,9 @@ theorem aeval_eq_conj_diagonal_eval_of_charpoly_eq {R m : Type*} [CommRing R] [I
     simp [mul_assoc]
   rw [hγ_eq, ← coe_units_inv, aeval_conj_diagonal]
 
-/-- If `σ ^ p = 1`, `c i = ∏ l < p, (σ ^ l) (e i)` are distinct, and `z.eval (c i) = e i`, then
-`(diagonal c).charpoly ∣ N_σ(z) - X`. -/
+/-- If $`\sigma^p = 1`, $`c(i) = \prod_{l < p} (\sigma^l)(e(i))` are distinct, and
+{lean}`∀ i, z.eval (c i) = e i`, then
+$`\operatorname{charpoly}(\operatorname{diagonal}(c)) \mid N_\sigma(z) - X`. -/
 theorem charpoly_diagonal_dvd_twistedNorm_sub_X {K m : Type*} [CommRing K] [IsDomain K]
     [Fintype m] [DecidableEq m] {σ : K →+* K} {p : ℕ} (hσ : σ ^ p = 1) {c e : m → K}
     (hc_inj : Function.Injective c)

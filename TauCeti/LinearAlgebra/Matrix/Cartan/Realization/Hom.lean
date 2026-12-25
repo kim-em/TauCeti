@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Basic
 
+set_option doc.verso true
+
 /-!
 # Morphisms of Cartan realizations
 
@@ -18,7 +20,7 @@ Their kernels lie in the Cartan center.
 Unlike an isomorphism, a morphism can remove or add central directions. No finite-dimensionality
 or nonsingularity assumption is imposed.
 
-Reference: V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§1.1–1.3.
+Reference: V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§1.1–1.3.
 -/
 
 public section

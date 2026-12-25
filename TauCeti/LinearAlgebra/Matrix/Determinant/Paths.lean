@@ -8,21 +8,23 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # Paths from a nonzero minor of a matrix power
 
 A nonzero minor of a power gives paths through the nonzero entries, with distinct vertices
 at each fixed time. The application to raising operators on graded orders is in
-`TauCeti.Order.Grade.DisjointChains`.
+{module -checked}`TauCeti.Order.Grade.DisjointChains`.
 -/
 
 public section
 
 namespace Matrix
 
-/-- A nonzero minor of `A ^ n` gives paths of length `n` from its columns to its rows,
-up to permutation. Each time slice is injective. The entry `A y x` weights the step
-from `x` to `y`. -/
+/-- A nonzero minor of $`A^n` gives paths of length {lean}`n` from its columns to its rows,
+up to permutation. Each time slice is injective. The entry $`A(y, x)` weights the step
+from $`x` to $`y`. -/
 theorem exists_embedding_of_det_submatrix_pow_ne_zero
     {α ι R : Type*} [Fintype α] [DecidableEq α] [Fintype ι] [DecidableEq ι] [CommRing R]
     {A : Matrix α α R} {n : ℕ} {r c : ι → α} (h : ((A ^ n).submatrix r c).det ≠ 0) :

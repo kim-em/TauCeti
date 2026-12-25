@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
+set_option doc.verso true
+
 /-!
 # Determinants of complementary row completions
 
@@ -23,8 +25,8 @@ namespace Matrix
 variable {R b a : Type*} [CommRing R] [Fintype b] [Fintype a]
   [DecidableEq b] [DecidableEq a]
 
-/-- The determinant of `s` completed by the last rows of `k⁻¹`, multiplied by `det k`,
-is the determinant of `s` paired with the first columns of `k`. -/
+/-- The determinant of {lean}`s` completed by the last rows of $`k^{-1}`, multiplied by $`\det k`,
+is the determinant of {lean}`s` paired with the first columns of {lean}`k`. -/
 theorem det_fromRows_toRows₂_inv_mul_det (s : Matrix b (b ⊕ a) R)
     (k : GeneralLinearGroup (b ⊕ a) R) :
     (fromRows s ((↑k⁻¹ : Matrix (b ⊕ a) (b ⊕ a) R).toRows₂)).det *

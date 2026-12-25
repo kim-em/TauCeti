@@ -18,6 +18,9 @@ import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.Data.Int.SumSquares
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dot products
@@ -28,13 +31,13 @@ product `v ⬝ᵥ w` beyond the elementary algebraic identities and inequalities
 
 The sesquilinear forms of framed matrices `Aᴴ * M * B` and `Aᴴ * B` pull back along the outer
 factors. Hence the form of `B - Gᴴ * A * G` is the form of `B` minus that of `A` pulled back along a
-rectangular `G`; for `B = A` its value at `x` is the decrement of the form of `A` from `x` to `G *ᵥ
-x`. In particular, for a scaled tight frame, `c • (Aᴴ * diagonal m * A) = 1`, the standard form is
-the weighted sum of the row-wise forms. When `A` scales `x` to a multiple of `x'` and `Aᵀ` scales
-`y'` to a multiple of `y`, the scalars transform the dot products `x' ⬝ᵥ y'` and `x ⬝ᵥ y` into each
-other; for the character-lattice matrix of a special isogeny acting on roots and coroots, this is
-the rule by which the Cartan integers transform (R. Steinberg, *Endomorphisms of Linear Algebraic
-Groups*, §11).
+rectangular `G`; for `B = A` its value at `x` is the decrement of the form of `A` from `x` to
+`G *ᵥ x`. In particular, for a scaled tight frame, `c • (Aᴴ * diagonal m * A) = 1`, the standard
+form is the weighted sum of the row-wise forms. When `A` scales `x` to a multiple of `x'` and `Aᵀ`
+scales `y'` to a multiple of `y`, the scalars transform the dot products `x' ⬝ᵥ y'` and `x ⬝ᵥ y`
+into each other; for the character-lattice matrix of a special isogeny acting on roots and coroots,
+this is the rule by which the Cartan integers transform (R. Steinberg, *Endomorphisms of Linear
+Algebraic Groups*, §11).
 
 For a self-adjoint unit `ρ`, the difference of two values of the sesquilinear form
 `(u, v) ↦ star u ⬝ᵥ J *ᵥ v` is `ρ` times a sum of two values at the differences divided by `ρ`. A
@@ -120,18 +123,19 @@ the coordinate `u` makes the form negative.
 ## References
 
 * The weighted frame identity is adapted from TauCetiProject/TauCeti#50680 by sqrt-of-2, a port
-  of `New.Parameters.sum_pullForm_resolutionLinearForm_apply` in
+  of [`New.Parameters.sum_pullForm_resolutionLinearForm_apply`][TightFrames-795] in
   [grh-lean, `TightFrames.lean` at `72fead1`][tight-frames] (Apache 2.0, Copyright 2026
   Anthropic, PBC).
 
 [tight-frames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[TightFrames-795]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean#L795
 -/
 
 public section
 
 open Matrix
 
-/-! ### Algebraic and scaling identities -/
+/-! # Algebraic and scaling identities -/
 
 /-- A dot product of vectors whose coordinates lie in a set closed under addition and
 multiplication, such as a subsemiring, lies in it. -/
@@ -140,11 +144,13 @@ theorem TauCeti.dotProduct_mem {n α S : Type*} [Fintype n] [Mul α] [AddCommMon
     (hw : ∀ i, w i ∈ s) : v ⬝ᵥ w ∈ s :=
   sum_mem fun i _ ↦ mul_mem (hv i) (hw i)
 
-/-- **Scaling by a matrix and by its transpose transforms the dot product.** If `A` sends `x` to
-`a • x'` and `Aᵀ` sends `y'` to `b • y`, then `a * (x' ⬝ᵥ y') = b * (x ⬝ᵥ y)`. For the
-character-lattice matrix of a special isogeny, with `x = α_i`, `x' = α_{σ i}`, `y' = α_{σ j}^∨`,
-`y = α_j^∨`, `a = ℓ i` and `b = ℓ j`, this is the rule
-`ℓ i ⟨α_{σ i}, α_{σ j}^∨⟩ = ℓ j ⟨α_i, α_j^∨⟩` by which the Cartan integers transform. -/
+/-- *Scaling by a matrix and by its transpose transforms the dot product.* If {lean}`A` sends
+{lean}`x` to $`a \cdot x'` and $`A^T` sends {lean}`y'` to $`b \cdot y`, then
+{lean}`a * (x' ⬝ᵥ y') = b * (x ⬝ᵥ y)`. For the character-lattice matrix of a special isogeny, with
+$`x = \alpha_i`, $`x' = \alpha_{\sigma i}`, $`y' = \alpha_{\sigma j}^\vee`, $`y = \alpha_j^\vee`,
+$`a = \mathcal{l} i` and $`b = \mathcal{l} j`, this is the rule
+$`\ell(i) \langle \alpha_{\sigma i}, \alpha_{\sigma j}^\vee\rangle = \ell(j) \langle \alpha_i, \alpha_j^\vee\rangle`
+by which the Cartan integers transform. -/
 theorem TauCeti.mul_dotProduct_eq_of_mulVec_eq_smul {m n R : Type*} [Fintype m] [Fintype n]
     [NonUnitalCommSemiring R] {A : Matrix m n R} {x y : n → R} {x' y' : m → R} {a b : R}
     (hx : A *ᵥ x = a • x') (hy : Aᵀ *ᵥ y' = b • y) :
@@ -161,17 +167,18 @@ theorem Matrix.dotProduct_smul_transpose_mul_self_mulVec {m n R : Type*} [Fintyp
   rw [smul_mulVec, dotProduct_smul, ← mulVec_mulVec, dotProduct_transpose_mulVec]
   simp [dotProduct, sq]
 
-/-! ### Sesquilinear and star identities -/
+/-! # Sesquilinear and star identities -/
 
-/-- Scaling both arguments of the sesquilinear form `(x, y) ↦ star x ⬝ᵥ y` by `c` multiplies it
-by `c * star c`. -/
+/-- Scaling both arguments of the sesquilinear form {lean}`fun x y : n → R => star x ⬝ᵥ y` by
+{lean}`c` multiplies it by {lean}`c * star c`. -/
 theorem Matrix.star_smul_dotProduct_smul {n R : Type*} [Fintype n] [NonUnitalCommSemiring R]
     [StarMul R] (c : R) (x y : n → R) :
     star (c • x) ⬝ᵥ (c • y) = c * star c * (star x ⬝ᵥ y) := by
   simp only [dotProduct, Finset.mul_sum, Pi.star_apply, Pi.smul_apply, smul_eq_mul, star_mul']
   exact Finset.sum_congr rfl fun i _ ↦ by ac_rfl
 
-/-- An entry of `Aᴴ * M * B` pairs the corresponding columns of `A` and `B` through `M`. -/
+/-- An entry of {lean}`Aᴴ * M * B` pairs the corresponding columns of {lean}`A` and {lean}`B`
+through {lean}`M`. -/
 theorem Matrix.conjTranspose_mul_mul_apply {k l m n R : Type*} [Fintype k] [Fintype l]
     [NonUnitalSemiring R] [Star R] (A : Matrix k m R) (M : Matrix k l R) (B : Matrix l n R)
     (i : m) (j : n) : (Aᴴ * M * B) i j = star (A.col i) ⬝ᵥ (M *ᵥ B.col j) := by
@@ -182,17 +189,18 @@ theorem Matrix.conjTranspose_mul_mul_apply {k l m n R : Type*} [Fintype k] [Fint
       rw [Matrix.col_mul_eq_mulVec_col]
       rfl
 
-/-- The sesquilinear form of a framed matrix `Aᴴ * M * B` pulls back the form of `M` along `A` and
-`B`: `star x ⬝ᵥ (Aᴴ * M * B) *ᵥ y = star (A *ᵥ x) ⬝ᵥ M *ᵥ (B *ᵥ y)`. -/
+/-- The sesquilinear form of a framed matrix {lean}`Aᴴ * M * B` pulls back the form of {lean}`M`
+along {lean}`A` and {lean}`B`: {lean}`star x ⬝ᵥ (Aᴴ * M * B) *ᵥ y = star (A *ᵥ x) ⬝ᵥ M *ᵥ (B *ᵥ y)`.
+-/
 theorem Matrix.star_dotProduct_conjTranspose_mul_mul_mulVec {k₁ k₂ l₁ l₂ α : Type*}
     [Fintype k₁] [Fintype k₂] [Fintype l₁] [Fintype l₂] [NonUnitalSemiring α] [StarRing α]
     (A : Matrix k₁ l₁ α) (M : Matrix k₁ k₂ α) (B : Matrix k₂ l₂ α) (x : l₁ → α) (y : l₂ → α) :
     star x ⬝ᵥ (Aᴴ * M * B) *ᵥ y = star (A *ᵥ x) ⬝ᵥ M *ᵥ (B *ᵥ y) := by
   rw [← mulVec_mulVec, ← mulVec_mulVec, star_mulVec, dotProduct_mulVec]
 
-/-- **The weighted frame identity.** If `c • (Aᴴ * diagonal m * A) = 1`, so that the rows of `A`
-form a scaled tight frame with weights `m`, then
-`star x ⬝ᵥ y = ∑ i, c * (m i * (star ((A *ᵥ x) i) * (A *ᵥ y) i))`. -/
+/-- *The weighted frame identity.* If {lean}`c • (Aᴴ * diagonal m * A) = 1`, so that the rows of
+{lean}`A` form a scaled tight frame with weights {lean}`m`, then
+{lean}`star x ⬝ᵥ y = ∑ i, c * (m i * (star ((A *ᵥ x) i) * (A *ᵥ y) i))`. -/
 theorem Matrix.star_dotProduct_eq_sum_of_smul_conjTranspose_mul_diagonal_mul_eq_one
     {ι n R : Type*} [Fintype ι] [Fintype n] [DecidableEq ι] [DecidableEq n] [CommSemiring R]
     [StarRing R] {A : Matrix ι n R} {m : ι → R} {c : R} (hA : c • (Aᴴ * diagonal m * A) = 1)
@@ -202,31 +210,33 @@ theorem Matrix.star_dotProduct_eq_sum_of_smul_conjTranspose_mul_diagonal_mul_eq_
   simp only [smul_eq_mul, dotProduct, mulVec_diagonal, Pi.star_apply, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The sesquilinear form of `B - Gᴴ * A * G` is the form of `B` minus the form of `A` pulled back
-along `G`. For `B = A` and `x = y`, it is the decrement of the form of `A` from `x` to `G *ᵥ x`. -/
+/-- The sesquilinear form of {lean}`B - Gᴴ * A * G` is the form of {lean}`B` minus the form of
+{lean}`A` pulled back along {lean}`G`. For $`B = A` and $`x = y`, it is the decrement of the form of
+{lean}`A` from {lean}`x` to {lean}`G *ᵥ x`. -/
 theorem Matrix.star_dotProduct_sub_conjTranspose_mul_mul_mulVec {k l R : Type*} [Fintype k]
     [Fintype l] [NonUnitalRing R] [StarRing R] (A : Matrix k k R) (B : Matrix l l R)
     (G : Matrix k l R) (x y : l → R) :
     star x ⬝ᵥ (B - Gᴴ * A * G) *ᵥ y = star x ⬝ᵥ B *ᵥ y - star (G *ᵥ x) ⬝ᵥ A *ᵥ (G *ᵥ y) := by
   rw [sub_mulVec, dotProduct_sub, star_dotProduct_conjTranspose_mul_mul_mulVec]
 
-/-- The sesquilinear form of `Aᴴ * B` pulls back the standard form along `A` and `B`:
-`star x ⬝ᵥ (Aᴴ * B) *ᵥ y = star (A *ᵥ x) ⬝ᵥ B *ᵥ y`. -/
+/-- The sesquilinear form of {lean}`Aᴴ * B` pulls back the standard form along {lean}`A` and
+{lean}`B`: {lean}`star x ⬝ᵥ (Aᴴ * B) *ᵥ y = star (A *ᵥ x) ⬝ᵥ B *ᵥ y`. -/
 theorem Matrix.star_dotProduct_conjTranspose_mul_mulVec {k l₁ l₂ α : Type*} [Fintype k]
     [Fintype l₁] [Fintype l₂] [NonUnitalSemiring α] [StarRing α] (A : Matrix k l₁ α)
     (B : Matrix k l₂ α) (x : l₁ → α) (y : l₂ → α) :
     star x ⬝ᵥ (Aᴴ * B) *ᵥ y = star (A *ᵥ x) ⬝ᵥ B *ᵥ y := by
   rw [← mulVec_mulVec, dotProduct_mulVec, star_mulVec]
 
-/-- Moving a matrix across the form `⟨x, y⟩ = star x ⬝ᵥ y` replaces it by its conjugate transpose:
-`star (M *ᵥ x) ⬝ᵥ y = star x ⬝ᵥ (Mᴴ *ᵥ y)`. -/
+/-- Moving a matrix across the form $`\langle x, y\rangle = \operatorname{star}(x) \cdot y` replaces
+it by its conjugate transpose: {lean}`star (M *ᵥ x) ⬝ᵥ y = star x ⬝ᵥ (Mᴴ *ᵥ y)`. -/
 theorem Matrix.star_mulVec_dotProduct {m n α : Type*} [Fintype m] [Fintype n]
     [NonUnitalSemiring α] [StarRing α] (M : Matrix m n α) (x : n → α) (y : m → α) :
     star (M *ᵥ x) ⬝ᵥ y = star x ⬝ᵥ (Mᴴ *ᵥ y) := by
   rw [star_mulVec, ← dotProduct_mulVec]
 
-/-- If `Sᴴ * G₁ = G₂ * T`, then `T` is the right adjoint of `S` between the sesquilinear forms of
-`G₁` and `G₂`: `star (S *ᵥ ξ) ⬝ᵥ (G₁ *ᵥ η) = star ξ ⬝ᵥ (G₂ *ᵥ (T *ᵥ η))`. -/
+/-- If {lean}`Sᴴ * G₁ = G₂ * T`, then {lean}`T` is the right adjoint of {lean}`S` between the
+sesquilinear forms of {lean}`G₁` and {lean}`G₂`:
+{lean}`star (S *ᵥ ξ) ⬝ᵥ (G₁ *ᵥ η) = star ξ ⬝ᵥ (G₂ *ᵥ (T *ᵥ η))`. -/
 theorem Matrix.star_mulVec_dotProduct_mulVec_of_conjTranspose_mul_eq {k l m n α : Type*}
     [Fintype k] [Fintype l] [Fintype m] [Fintype n] [NonUnitalSemiring α] [StarRing α]
     {S : Matrix m k α} {G₁ : Matrix m n α} {G₂ : Matrix k l α} {T : Matrix l n α}
@@ -234,9 +244,9 @@ theorem Matrix.star_mulVec_dotProduct_mulVec_of_conjTranspose_mul_eq {k l m n α
     star (S *ᵥ ξ) ⬝ᵥ (G₁ *ᵥ η) = star ξ ⬝ᵥ (G₂ *ᵥ (T *ᵥ η)) := by
   rw [star_mulVec, dotProduct_mulVec, vecMul_vecMul, h, mulVec_mulVec, dotProduct_mulVec]
 
-/-- **Pullback of a Hermitian form under an adjoint with `T * C = c • 1`.**
-If `G₂` is Hermitian over a commutative star semiring, `G₂ * C = Tᴴ * G₁`, and `T * C = c • 1`,
-then `star (C *ᵥ y) ⬝ᵥ G₂ *ᵥ (C *ᵥ y) = c * (star y ⬝ᵥ G₁ᴴ *ᵥ y)`. -/
+/-- *Pullback of a Hermitian form under an adjoint with $`T \cdot C = c \cdot 1`.* If {lean}`G₂` is
+Hermitian over a commutative star semiring, {lean}`G₂ * C = Tᴴ * G₁`, and $`T \cdot C = c \cdot 1`,
+then {lean}`star (C *ᵥ y) ⬝ᵥ G₂ *ᵥ (C *ᵥ y) = c * (star y ⬝ᵥ G₁ᴴ *ᵥ y)`. -/
 theorem Matrix.IsHermitian.star_dotProduct_mulVec_eq_mul_conjTranspose_of_mul_eq_smul_one
     {m n R : Type*} [Fintype m] [Fintype n] [CommSemiring R] [StarRing R] [DecidableEq m]
     {G₁ : Matrix m m R} {G₂ : Matrix n n R} (hG₂ : G₂.IsHermitian)
@@ -247,8 +257,8 @@ theorem Matrix.IsHermitian.star_dotProduct_mulVec_eq_mul_conjTranspose_of_mul_eq
     hG₂.conjTranspose_mul_mul_eq_smul_conjTranspose hGC hTC, smul_mulVec, dotProduct_smul,
     smul_eq_mul]
 
-/-- The value `x* S x` of the sesquilinear form of a skew-hermitian matrix `S` on the diagonal
-is skew-adjoint. -/
+/-- The value $`x^* S x` of the sesquilinear form of a skew-hermitian matrix {lean}`S` on the
+diagonal is skew-adjoint. -/
 theorem Matrix.star_dotProduct_mulVec_self_mem_skewAdjoint {n α : Type*} [Fintype n]
     [NonUnitalRing α] [StarRing α] {S : Matrix n n α} (hS : S ∈ skewAdjoint (Matrix n n α))
     (x : n → α) :
@@ -256,18 +266,19 @@ theorem Matrix.star_dotProduct_mulVec_self_mem_skewAdjoint {n α : Type*} [Finty
   rw [skewAdjoint.mem_iff, ← star_dotProduct_star, star_star, star_mulVec, ← dotProduct_mulVec,
     ← star_eq_conjTranspose, skewAdjoint.mem_iff.1 hS, neg_mulVec, dotProduct_neg]
 
-/-- The sesquilinear form of `A + Aᴴ` is the form of `A` plus its star:
-`star v ⬝ᵥ (A + Aᴴ) *ᵥ v = star v ⬝ᵥ A *ᵥ v + star (star v ⬝ᵥ A *ᵥ v)`. Over `ℂ` this is
-`2 Re (v* A v)`. -/
+/-- The sesquilinear form of {lean}`A + Aᴴ` is the form of {lean}`A` plus its star:
+{lean}`star v ⬝ᵥ (A + Aᴴ) *ᵥ v = star v ⬝ᵥ A *ᵥ v + star (star v ⬝ᵥ A *ᵥ v)`. Over $`\mathbb{C}`
+this is $`2 \operatorname{Re}(v^* A v)`. -/
 theorem Matrix.star_dotProduct_add_conjTranspose_mulVec {n α : Type*} [Fintype n]
     [NonUnitalSemiring α] [StarRing α] (A : Matrix n n α) (v : n → α) :
     star v ⬝ᵥ (A + Aᴴ) *ᵥ v = star v ⬝ᵥ A *ᵥ v + star (star v ⬝ᵥ A *ᵥ v) := by
   rw [add_mulVec, dotProduct_add, mulVec_conjTranspose, dotProduct_star, ← dotProduct_mulVec,
     star_star]
 
-/-- **The difference of two values of the form at nearby vectors**: for a self-adjoint unit `ρ`,
-with `D₁ = (u - u') / ρ` and `D₂ = (v - v') / ρ`, `⟨u, v⟩ - ⟨u', v'⟩ = ρ (⟨D₁, v⟩ + ⟨u', D₂⟩)`,
-where `⟨u, v⟩ = star u ⬝ᵥ J *ᵥ v`. -/
+/-- *The difference of two values of the form at nearby vectors*: for a self-adjoint unit {lean}`ρ`,
+with $`D_1 = (u - u') / \rho` and $`D_2 = (v - v') / \rho`,
+$`\langle u, v\rangle - \langle u', v'\rangle = \rho (\langle D_1, v\rangle + \langle u', D_2\rangle)`,
+where $`\langle u, v\rangle` = {lean}`star u ⬝ᵥ J *ᵥ v`. -/
 theorem Matrix.star_dotProduct_mulVec_sub_eq {m n R : Type*} [Fintype m] [Fintype n] [CommRing R]
     [StarRing R] {J : Matrix m n R} {ρ : Rˣ} (hρ : IsSelfAdjoint (ρ : R)) (u u' : m → R)
     (v v' : n → R) :
@@ -281,9 +292,10 @@ theorem Matrix.star_dotProduct_mulVec_sub_eq {m n R : Type*} [Fintype m] [Fintyp
     sub_dotProduct, dotProduct_sub, smul_eq_mul]
   linear_combination (-(star u ⬝ᵥ J *ᵥ v - star u' ⬝ᵥ J *ᵥ v')) * h1
 
-/-- **A map preserving a nondegenerate sesquilinear form is bijective**: if `J` is invertible
-and `T : (n → R) → (n → R)` satisfies `star (T u) ⬝ᵥ J *ᵥ T v = star u ⬝ᵥ J *ᵥ v` for all `u v`,
-then `T` is bijective (it is multiplication by an invertible matrix). -/
+/-- *A map preserving a nondegenerate sesquilinear form is bijective*: if {lean}`J` is invertible
+and $`T : (n \to R) \to (n \to R)` satisfies
+{lean}`∀ u v, star (T u) ⬝ᵥ J *ᵥ T v = star u ⬝ᵥ J *ᵥ v` for all $`u, v`, then {lean}`T` is
+bijective (it is multiplication by an invertible matrix). -/
 theorem Matrix.bijective_of_isometry {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     [StarRing R] {J : Matrix n n R} (hJ : IsUnit J.det) {T : (n → R) → (n → R)}
     (hiso : ∀ u v, star (T u) ⬝ᵥ J *ᵥ T v = star u ⬝ᵥ J *ᵥ v) : Function.Bijective T := by
@@ -307,10 +319,11 @@ theorem Matrix.bijective_of_isometry {n R : Type*} [Fintype n] [DecidableEq n] [
     fun v ↦ by rw [hT, mulVec_mulVec, nonsing_inv_mul _ hdetM.1, one_mulVec],
     fun ζ ↦ by rw [hT, mulVec_mulVec, mul_nonsing_inv _ hdetM.1, one_mulVec]⟩
 
-/-! ### Linear forms, spans, and orthogonality -/
+/-! # Linear forms, spans, and orthogonality -/
 
-/-- If `w ⬝ᵥ v = 0` and `w (Fin.last n)` is a unit, then `v (Fin.last n)` is
-`-(w (last))⁻¹ * ∑ i, w i.castSucc * v i.castSucc`. -/
+/-- If {lean}`w ⬝ᵥ v = 0` and {lean}`w (Fin.last n)` is a unit, then {lean}`v (Fin.last n)` is
+$`-w(\operatorname{last})^{-1} \sum_i w(\operatorname{castSucc}(i)) \, v(\operatorname{castSucc}(i))`.
+-/
 theorem Matrix.apply_last_eq_of_dotProduct_eq_zero {n : ℕ} {R : Type*} [Ring R]
     {w v : Fin (n + 1) → R} (hv : w ⬝ᵥ v = 0)
     (hwunit : IsUnit (w (Fin.last n))) :
@@ -322,8 +335,9 @@ theorem Matrix.apply_last_eq_of_dotProduct_eq_zero {n : ℕ} {R : Type*} [Ring R
         rw [← mul_assoc, hwunit.val_inv_mul, one_mul]
     _ = _ := by rw [eq_neg_of_add_eq_zero_right hv, mul_neg, neg_mul]
 
-/-- A linear functional on `(ι → R) × R` is `(v, t) ↦ v ⬝ᵥ u + t * s`, where `u k` is its value at
-`(Pi.single k 1, 0)` and `s` its value at `(0, 1)`. -/
+/-- A linear functional on $`(\iota \to R) \times R` is $`(v, t) \mapsto v \cdot u + t s`, where
+$`u(k)` is its value at $`(e_k, 0)`, with $`e_k` the $`k`-th standard basis vector (built with
+{name}`Pi.single`), and $`s` its value at $`(0, 1)`. -/
 theorem Module.Dual.apply_prod_eq_dotProduct_add_mul {ι R : Type*} [Fintype ι] [DecidableEq ι]
     [Semiring R] (f : Module.Dual R ((ι → R) × R)) (v : ι → R) (t : R) :
     f (v, t) = v ⬝ᵥ (fun k ↦ f (Pi.single k 1, 0)) + t * f (0, 1) := by
@@ -335,9 +349,9 @@ theorem Module.Dual.apply_prod_eq_dotProduct_add_mul {ι R : Type*} [Fintype ι]
   rw [hsplit, map_add, map_sum, map_smul, smul_eq_mul]
   simp only [map_smul, smul_eq_mul, dotProduct]
 
-/-- A linearly independent family of linear forms `l : ι → ι → K` over a commutative semiring,
-indexed by the same finite type `ι` as the coordinates, does not all vanish at any nonzero
-point. -/
+/-- A linearly independent family of linear forms $`l : \iota \to \iota \to K` over a commutative
+semiring, indexed by the same finite type {lean}`ι` as the coordinates, does not all vanish at any
+nonzero point. -/
 theorem LinearIndependent.exists_dotProduct_ne_zero {K ι : Type*} [CommSemiring K] [Fintype ι]
     {l : ι → ι → K} (hl : LinearIndependent K l) {x : ι → K} (hx : x ≠ 0) :
     ∃ i, l i ⬝ᵥ x ≠ 0 := by
@@ -354,8 +368,8 @@ theorem LinearIndependent.exists_dotProduct_ne_zero {K ι : Type*} [CommSemiring
   have hk := congrFun (congrArg (· *ᵥ x) heq) k
   simpa [IsDetpBalanced, add_mulVec, smul_mulVec, ← mulVec_mulVec, hAx, mul_comm] using hk.symm
 
-/-- **Orthogonality extends to the span**: if `w ⬝ᵥ v = 0` for every `v ∈ s`, then `w ⬝ᵥ u = 0`
-for every `u` in the span of `s`. -/
+/-- *Orthogonality extends to the span*: if $`w \cdot v = 0` for every $`v \in s`, then
+{lean}`w ⬝ᵥ u = 0` for every {lean}`u` in the span of {lean}`s`. -/
 theorem Matrix.dotProduct_eq_zero_of_mem_span {n R : Type*} [Fintype n] [CommSemiring R]
     {s : Set (n → R)} {w u : n → R} (h : ∀ v ∈ s, w ⬝ᵥ v = 0) (hu : u ∈ Submodule.span R s) :
     w ⬝ᵥ u = 0 := by
@@ -365,16 +379,17 @@ theorem Matrix.dotProduct_eq_zero_of_mem_span {n R : Type*} [Fintype n] [CommSem
   | add x y _ _ hx hy => simp [dotProduct_add, hx, hy]
   | smul c x _ hx => simp [dotProduct_smul, hx]
 
-/-- **Orthogonality extends to the span, on the right**: if `w ⬝ᵥ J *ᵥ v = 0` for every `v ∈ s`,
-then `w ⬝ᵥ J *ᵥ u = 0` for every `u` in the span of `s`. -/
+/-- *Orthogonality extends to the span, on the right*: if $`w \cdot J v = 0` for every $`v \in s`,
+then {lean}`w ⬝ᵥ J *ᵥ u = 0` for every {lean}`u` in the span of {lean}`s`. -/
 theorem Matrix.dotProduct_mulVec_eq_zero_of_mem_span {m n R : Type*} [Fintype m]
     [Fintype n] [CommSemiring R] {J : Matrix m n R} {s : Set (n → R)} {w : m → R} {u : n → R}
     (h : ∀ v ∈ s, w ⬝ᵥ J *ᵥ v = 0) (hu : u ∈ Submodule.span R s) : w ⬝ᵥ J *ᵥ u = 0 := by
   rw [dotProduct_mulVec]
   exact dotProduct_eq_zero_of_mem_span (fun v hv ↦ by simpa [dotProduct_mulVec] using h v hv) hu
 
-/-- **Orthogonality extends to the span, on the left (sesquilinear)**: if `star v ⬝ᵥ w = 0` for
-every `v ∈ s`, then `star u ⬝ᵥ w = 0` for every `u` in the span of `s`. -/
+/-- *Orthogonality extends to the span, on the left (sesquilinear)*: if
+$`\operatorname{star}(v) \cdot w = 0` for every $`v \in s`, then {lean}`star u ⬝ᵥ w = 0` for every
+{lean}`u` in the span of {lean}`s`. -/
 theorem Matrix.star_dotProduct_eq_zero_of_mem_span {n R : Type*} [Fintype n] [CommSemiring R]
     [StarRing R] {s : Set (n → R)} {w u : n → R} (h : ∀ v ∈ s, star v ⬝ᵥ w = 0)
     (hu : u ∈ Submodule.span R s) : star u ⬝ᵥ w = 0 := by
@@ -384,18 +399,21 @@ theorem Matrix.star_dotProduct_eq_zero_of_mem_span {n R : Type*} [Fintype n] [Co
   | add x y _ _ hx hy => simp [add_dotProduct, hx, hy]
   | smul c x _ hx => simp [star_smul, smul_dotProduct, hx]
 
-/-- If `w` is orthogonal to every element of `s`, then `star u ⬝ᵥ w` takes the same value at any
-two vectors `u` and `u'` that differ by an element of the span of `s`. -/
+/-- If {lean}`w` is orthogonal to every element of {lean}`s`, then {lean}`star u ⬝ᵥ w` takes the
+same value at any two vectors {lean}`u` and {lean}`u'` that differ by an element of the span of
+{lean}`s`. -/
 theorem Matrix.star_dotProduct_eq_of_sub_mem_span {n R : Type*} [Fintype n] [CommRing R]
     [StarRing R] {s : Set (n → R)} {w u u' : n → R} (h : ∀ v ∈ s, star v ⬝ᵥ w = 0)
     (hu : u - u' ∈ Submodule.span R s) : star u ⬝ᵥ w = star u' ⬝ᵥ w := by
   have h0 := star_dotProduct_eq_zero_of_mem_span h hu
   rwa [star_sub, sub_dotProduct, sub_eq_zero] at h0
 
-/-- **Isotropy extends along a ring homomorphism**: if the pairing `(u, v) ↦ star u ⬝ᵥ J *ᵥ v` of
-a matrix `J : Matrix m n K` vanishes on `s × t`, and `f : K →+* R` satisfies
-`f (star c) = star (f c)`, then the pairing of `J.map f` vanishes on pairs from the `R`-spans of
-the images `f ∘ γ`, `γ ∈ s`, and `f ∘ η`, `η ∈ t`. -/
+/-- *Isotropy extends along a ring homomorphism*: if the pairing
+{lean}`fun (u : m → K) (v : n → K) => star u ⬝ᵥ J *ᵥ v` of a matrix {lean}`J : Matrix m n K`
+vanishes on $`s \times t`, and {lean}`f : K →+* R` satisfies
+$`f(\operatorname{star}(c)) = \operatorname{star}(f(c))`, then the pairing of {lean}`J.map f`
+vanishes on pairs from the {lean}`R`-spans of the images $`f \circ \gamma`, $`\gamma \in s`, and
+$`f \circ \eta`, $`\eta \in t`. -/
 theorem RingHom.star_dotProduct_map_mulVec_eq_zero_of_mem_span {m n K R : Type*} [Fintype m]
     [Fintype n] [NonAssocSemiring K] [Star K] [CommSemiring R] [StarRing R] (f : K →+* R)
     (hf : ∀ c, f (star c) = star (f c)) {J : Matrix m n K} {s : Set (m → K)} {t : Set (n → K)}
@@ -410,17 +428,18 @@ theorem RingHom.star_dotProduct_map_mulVec_eq_zero_of_mem_span {m n K R : Type*}
     simpa only [Pi.star_apply, Function.comp_apply] using (hf (γ i)).symm
   rw [h_star, ← f.map_dotProduct_mulVec, hst γ hγ η hη, map_zero]
 
-/-- The pairing `(v, w) ↦ star v ⬝ᵥ G *ᵥ w` of rational vectors in a rational matrix, computed
-in a division ring of characteristic zero, is the cast of the rational pairing. -/
+/-- The pairing {lean}`fun (v : m → ℚ) (w : n → ℚ) => star v ⬝ᵥ G *ᵥ w` of rational vectors in a
+rational matrix, computed in a division ring of characteristic zero, is the cast of the rational
+pairing. -/
 theorem Matrix.star_ratCast_dotProduct_mulVec {m n K : Type*} [Fintype n] [Fintype m]
     [DivisionRing K] [CharZero K] [StarRing K] (G : Matrix m n ℚ) (v : m → ℚ) (w : n → ℚ) :
     star (fun i ↦ (v i : K)) ⬝ᵥ (G.map (algebraMap ℚ K) *ᵥ fun i ↦ (w i : K)) =
       ((v ⬝ᵥ (G *ᵥ w) : ℚ) : K) := by
   simp [dotProduct, mulVec]
 
-/-- Over a field in which `2 ≠ 0`, **every unit vector in a space of dimension at least two has an
-orthogonal unit vector**: the reflection exchanging a suitable signed standard basis vector `±eᵢ`
-with `p` carries another standard basis vector `eⱼ` to one. -/
+/-- Over a field in which $`2 \ne 0`, *every unit vector in a space of dimension at least two has an
+orthogonal unit vector*: the reflection exchanging a suitable signed standard basis vector
+$`\pm e_i` with {lean}`p` carries another standard basis vector $`e_j` to one. -/
 theorem TauCeti.exists_dotProduct_self_eq_one_dotProduct_eq_zero {ι K : Type*} [Fintype ι]
     [Nontrivial ι] [Field K] [NeZero (2 : K)] {p : ι → K} (hp : p ⬝ᵥ p = 1) :
     ∃ u, u ⬝ᵥ u = 1 ∧ p ⬝ᵥ u = 0 := by
@@ -445,10 +464,10 @@ theorem TauCeti.exists_dotProduct_self_eq_one_dotProduct_eq_zero {ι K : Type*} 
     field_simp
     linear_combination (p j * p i) * hs
 
-/-! ### Ordered rings and inequalities -/
+/-! # Ordered rings and inequalities -/
 
-/-- Over a strictly linearly ordered commutative ring, if `u ⬝ᵥ u ≤ Λ² (v ⬝ᵥ v)` with `Λ ≥ 0`,
-then `|v ⬝ᵥ u| ≤ Λ (v ⬝ᵥ v)`. -/
+/-- Over a strictly linearly ordered commutative ring, if $`u \cdot u \le \Lambda^2 (v \cdot v)`
+with $`\Lambda \ge 0`, then {lean}`|v ⬝ᵥ u| ≤ Λ * (v ⬝ᵥ v)`. -/
 theorem Matrix.abs_dotProduct_le_mul_dotProduct_self_of_dotProduct_self_le {n R : Type*}
     [Fintype n] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {u v : n → R} {Λ : R}
     (hΛ : 0 ≤ Λ) (huv : u ⬝ᵥ u ≤ Λ ^ 2 * (v ⬝ᵥ v)) : |v ⬝ᵥ u| ≤ Λ * (v ⬝ᵥ v) := by
@@ -459,11 +478,12 @@ theorem Matrix.abs_dotProduct_le_mul_dotProduct_self_of_dotProduct_self_le {n R 
     _ ≤ (v ⬝ᵥ v) * (Λ ^ 2 * (v ⬝ᵥ v)) := mul_le_mul_of_nonneg_left huv hv
     _ = (Λ * (v ⬝ᵥ v)) ^ 2 := by ring
 
-/-- **Two vectors of squared length two with integral dot product, neither equal nor opposite,
-have dot product `-1`, `0` or `1`.** This is the analogue of `Matrix.PosDef.dotProduct_mulVec_cases`
+/-- *Two vectors of squared length two with integral dot product, neither equal nor opposite, have
+dot product $`-1`, $`0` or $`1`.* This is the analogue of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.NormTwoShell.Basic")}`Matrix.PosDef.dotProduct_mulVec_cases`
 for the standard dot product over a strictly linearly ordered commutative ring, where
-`(v ∓ w) ⬝ᵥ (v ∓ w) = 4 ∓ 2 (v ⬝ᵥ w)` is positive, so the integer `v ⬝ᵥ w` lies strictly between
-`-2` and `2`. -/
+$`(v \mp w) \cdot (v \mp w) = 4 \mp 2 (v \cdot w)` is positive, so the integer {lean}`v ⬝ᵥ w` lies
+strictly between $`-2` and $`2`. -/
 theorem Matrix.dotProduct_mem_neg_one_zero_one_of_dotProduct_self_eq_two {I R : Type*} [Fintype I]
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {v w : I → R} (hv : v ⬝ᵥ v = 2)
     (hw : w ⬝ᵥ w = 2) (hvw : ∃ z : ℤ, v ⬝ᵥ w = z) (hne : v ≠ w) (hneg : v ≠ -w) :
@@ -481,10 +501,12 @@ theorem Matrix.dotProduct_mem_neg_one_zero_one_of_dotProduct_self_eq_two {I R : 
   obtain rfl | rfl | rfl : z = -1 ∨ z = 0 ∨ z = 1 := by omega
   all_goals simp
 
-/-- **A small push at a coordinate makes a nonpositive form negative.** If the form of a
-symmetric matrix `M` over a linearly ordered field is nonpositive at `z` and `(M *ᵥ z) u < 0`, then
-it is negative at `z + ε • Pi.single u 1` for some `ε > 0`: the push changes the form by
-`2 ε (M *ᵥ z) u + ε ^ 2 M u u`, which is negative for small `ε`. -/
+/-- *A small push at a coordinate makes a nonpositive form negative.* If the form of a symmetric
+matrix {lean}`M` over a linearly ordered field is nonpositive at {lean}`z` and
+{lean}`(M *ᵥ z) u < 0`, then it is negative at $`z + \varepsilon e_u`, where $`e_u` is
+{lean}`(Pi.single u 1 : n → R)`, for some $`\varepsilon > 0`:
+the push changes the form by $`2 \varepsilon (M z)(u) + \varepsilon^2 M(u, u)`, which is negative
+for small $`\varepsilon`. -/
 theorem Matrix.IsSymm.exists_pos_dotProduct_mulVec_add_single_neg {n R : Type*} [Fintype n]
     [DecidableEq n] [Field R] [LinearOrder R] [IsStrictOrderedRing R] {M : Matrix n n R}
     (hM : M.IsSymm) {z : n → R} (hz : z ⬝ᵥ M *ᵥ z ≤ 0) {u : n} (hu : (M *ᵥ z) u < 0) :
@@ -511,7 +533,7 @@ theorem Matrix.IsSymm.exists_pos_dotProduct_mulVec_add_single_neg {n R : Type*} 
       _ ≤ ε * (-r) := mul_le_mul_of_nonneg_left hεb hε.le
   nlinarith
 
-/-! ### Signed coordinate vectors -/
+/-! # Signed coordinate vectors -/
 
 namespace TauCeti
 
@@ -519,25 +541,25 @@ open Finset
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The `2 |ι|` **signed coordinate vectors** `±eₐ` of `ι → ℤ`: the integral vectors of norm one
-(`TauCeti.mem_signedCoordinateVectors_iff_dotProduct_self_eq_one`). -/
+/-- The $`2 |\iota|` *signed coordinate vectors* $`\pm e_a` of $`\iota \to \mathbb{Z}`: the integral
+vectors of norm one ({forward}`TauCeti.mem_signedCoordinateVectors_iff_dotProduct_self_eq_one`). -/
 def signedCoordinateVectors : Finset (ι → ℤ) :=
   univ.image (Pi.single · 1) ∪ univ.image (-Pi.single · 1)
 
 variable {ι}
 
-/-- A vector is a signed coordinate vector exactly when it is `eₐ` or `-eₐ`. -/
+/-- A vector is a signed coordinate vector exactly when it is $`e_a` or $`-e_a`. -/
 theorem mem_signedCoordinateVectors {v : ι → ℤ} :
     v ∈ signedCoordinateVectors ι ↔ ∃ a, v = Pi.single a 1 ∨ v = -Pi.single a 1 := by
   simp [signedCoordinateVectors, eq_comm, exists_or]
 
-/-- **The signed coordinate vectors are the integral vectors of norm one.** -/
+/-- *The signed coordinate vectors are the integral vectors of norm one.* -/
 theorem mem_signedCoordinateVectors_iff_dotProduct_self_eq_one {v : ι → ℤ} :
     v ∈ signedCoordinateVectors ι ↔ v ⬝ᵥ v = 1 := by
   rw [mem_signedCoordinateVectors, ← sum_sq_eq_one_iff, dotProduct]
   simp only [sq]
 
-/-- **A vector with integral coordinates and norm one is `±eₐ`**, in any ring of characteristic
+/-- *A vector with integral coordinates and norm one is $`\pm e_a`*, in any ring of characteristic
 zero: its coordinates form an integral vector of norm one, a signed coordinate vector. -/
 theorem exists_eq_single_or_eq_neg_single_of_dotProduct_self_eq_one {R : Type*} [Ring R]
     [CharZero R] {v : ι → R} (hv : ∀ a, ∃ z : ℤ, v a = z) (h1 : v ⬝ᵥ v = 1) :
@@ -558,7 +580,7 @@ theorem zero_notMem_signedCoordinateVectors : (0 : ι → ℤ) ∉ signedCoordin
   rw [mem_signedCoordinateVectors_iff_dotProduct_self_eq_one, dotProduct_zero]
   exact zero_ne_one
 
-/-- The coordinate vectors `eₐ` and the negated coordinate vectors `-e_b`, the two halves of the
+/-- The coordinate vectors $`e_a` and the negated coordinate vectors $`-e_b`, the two halves of the
 signed coordinate vectors, are disjoint. -/
 private theorem disjoint_image_single_image_neg_single :
     Disjoint (univ.image (Pi.single · 1) : Finset (ι → ℤ)) (univ.image (-Pi.single · 1)) := by
@@ -566,7 +588,7 @@ private theorem disjoint_image_single_image_neg_single :
   rintro _ ⟨a, rfl⟩ ⟨b, hb⟩
   exact single_ne_neg_single (by decide) a b hb.symm
 
-/-- There are `2 |ι|` signed coordinate vectors. -/
+/-- There are $`2 |\iota|` signed coordinate vectors. -/
 @[simp]
 theorem card_signedCoordinateVectors : #(signedCoordinateVectors ι) = 2 * Fintype.card ι := by
   rw [signedCoordinateVectors, card_union_of_disjoint disjoint_image_single_image_neg_single]
@@ -585,10 +607,10 @@ end TauCeti
 
 namespace Matrix
 
-/-- For a hermitian matrix `T` on `R^κ` whose rows at `e (Sum.inr i)` agree with those of the
-identity matrix, evaluating the hermitian form `v ↦ star v ⬝ᵥ T *ᵥ v` on `Sum.elim w z ∘ e.symm`
-splits orthogonally into the form of `T.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)` at `w` plus
-`star z ⬝ᵥ z`. -/
+/-- For a hermitian matrix {lean}`T` on $`R^{\kappa}` whose rows at the indices in the range of
+{lean}`e ∘ Sum.inr` agree with those of the identity matrix, evaluating the hermitian form
+{lean}`fun v : κ → R => star v ⬝ᵥ T *ᵥ v` on {lean}`Sum.elim w z ∘ e.symm` splits
+orthogonally into the form of {lean}`T.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)` at {lean}`w` plus {lean}`star z ⬝ᵥ z`. -/
 theorem IsHermitian.star_sumElim_dotProduct_mulVec_of_apply_eq_one_apply {R κ₂ B κ : Type*}
     [NonAssocSemiring R] [StarAddMonoid R] [Fintype κ₂] [Fintype B] [Fintype κ] [DecidableEq κ]
     {T : Matrix κ κ R} (hT : T.IsHermitian) (e : κ₂ ⊕ B ≃ κ)

@@ -8,15 +8,19 @@ module
 public import Mathlib.RingTheory.MatrixAlgebra
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending matrices on configurations by one coordinate
 
-`Matrix.extendLast` extends a matrix indexed by configurations `∀ i : Fin m, α i.castSucc` to
-one indexed by `∀ i : Fin (m + 1), α i`, for finite types `α i`, acting as the identity on the
-last coordinate. It is the Kronecker product `1 ⊗ₖ X`, reindexed along `Fin.snocEquiv`. The
-construction composes Mathlib's tensor-product inclusion, Kronecker algebra equivalence, and
-matrix reindexing equivalence.
+{forward}`Matrix.extendLast` extends a matrix indexed by configurations
+$`\forall i : \operatorname{Fin}(m),\ \alpha(\operatorname{castSucc}(i))` to one indexed by
+$`\forall i : \operatorname{Fin}(m + 1),\ \alpha(i)`, for finite types $`\alpha i`, acting as the
+identity on the last coordinate. It is the Kronecker product $`1 \otimes_{k} X`, reindexed along
+{name}`Fin.snocEquiv`. The construction composes Mathlib's tensor-product inclusion, Kronecker
+algebra equivalence, and matrix reindexing equivalence.
 -/
 
 public section
@@ -28,22 +32,25 @@ namespace Matrix
 variable {R : Type*} [CommSemiring R] {m : ℕ} {α : Fin (m + 1) → Type*} [∀ i, Fintype (α i)]
   [∀ i, DecidableEq (α i)]
 
-/-- A matrix on the first `m` coordinates as a matrix on all `m + 1` coordinates, acting as the
-identity on the last one: the Kronecker product `1 ⊗ₖ X`, reindexed along `Fin.snocEquiv`. -/
+/-- A matrix on the first {lean}`m` coordinates as a matrix on all $`m + 1` coordinates, acting as
+the identity on the last one: the Kronecker product $`1 \otimes_{k} X`, reindexed along
+{name}`Fin.snocEquiv`.
+-/
 def extendLast : Matrix (∀ i : Fin m, α i.castSucc) (∀ i : Fin m, α i.castSucc) R →ₐ[R]
     Matrix (∀ i, α i) (∀ i, α i) R :=
   (reindexAlgEquiv R R (Fin.snocEquiv α)).toAlgHom.comp <|
     (kroneckerAlgEquiv (α (Fin.last m)) (∀ i : Fin m, α i.castSucc) R).toAlgHom.comp
       Algebra.TensorProduct.includeRight
 
-/-- `extendLast X` is the Kronecker product of the identity on the last coordinate with `X`. -/
+/-- {lean}`extendLast X` is the Kronecker product of the identity on the last coordinate with
+{lean}`X`. -/
 theorem extendLast_eq (X : Matrix (∀ i : Fin m, α i.castSucc) (∀ i : Fin m, α i.castSucc) R) :
     extendLast X = reindex (Fin.snocEquiv α) (Fin.snocEquiv α)
       ((1 : Matrix (α (Fin.last m)) (α (Fin.last m)) R) ⊗ₖ X) :=
   (rfl)
 
-/-- The entry of `extendLast X` at `s` and `t` is the entry of `X` at their first `m` coordinates
-when their last coordinates agree, and `0` otherwise. -/
+/-- The entry of {lean}`extendLast X` at {lean}`s` and {lean}`t` is the entry of {lean}`X` at their
+first {lean}`m` coordinates when their last coordinates agree, and $`0` otherwise. -/
 @[simp]
 theorem extendLast_apply
     (X : Matrix (∀ i : Fin m, α i.castSucc) (∀ i : Fin m, α i.castSucc) R) (s t : ∀ i, α i) :

@@ -10,25 +10,28 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Control.KalmanDecomposition
 import TauCeti.LinearAlgebra.Matrix.Control.Pole.Shifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizability with poles in a prescribed set
 
-For a system over a field `K`, let `s` be a set in a field extension `L` containing the image
-of some `a : K`. Surjectivity of the Hautus matrix outside `s` forces the spectrum of the
-uncontrollable block in the Kalman decomposition to lie in `s`. Pole placement then moves
-every controllable pole to `a`.
+For a system over a field $`K`, let $`s` be a set in a field extension $`L` containing the image
+of some $`a : K`. Surjectivity of the Hautus matrix outside $`s` forces the spectrum of the
+uncontrollable block in the Kalman decomposition to lie in $`s`. Pole placement then moves
+every controllable pole to $`a`.
 
 ## Main result
 
-* `Matrix.exists_spectrum_add_mul_subset_iff` characterizes when feedback over `K` puts the
-  closed-loop spectrum over `L` in `s` by surjectivity of the Hautus matrix outside `s`.
+* {forward}`Matrix.exists_spectrum_add_mul_subset_iff` characterizes when feedback over $`K` puts
+  the closed-loop spectrum over $`L` in $`s` by surjectivity of the Hautus matrix outside $`s`.
 
 ## References
 
-* M. L. J. Hautus, *Controllability and observability conditions of linear autonomous systems*,
-  Indag. Math. **31** (1969), 443–448, for the eigenvalue test.
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* M. L. J. Hautus, _Controllability and observability conditions of linear autonomous systems_,
+  Indag. Math. *31* (1969), 443–448, for the eigenvalue test.
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998, Proposition 5.5.6 (3–4) and Exercise 5.5.7 for the
   stabilizability test, generalized here to a prescribed set of poles.
 -/
@@ -40,9 +43,9 @@ namespace Matrix
 variable {K n m : Type*} [Fintype n] [DecidableEq n]
 
 open Polynomial in
-/-- **Hautus test for a prescribed set of poles.** If `s` contains the image of a point of
-`K`, some feedback over `K` places the closed-loop spectrum over `L` in `s` exactly when the
-Hautus matrix is surjective at every scalar of `L` outside `s`. -/
+/-- *Hautus test for a prescribed set of poles.* If {lean}`s` contains the image of a point of
+{lean}`K`, some feedback over {lean}`K` places the closed-loop spectrum over {lean}`L` in {lean}`s`
+exactly when the Hautus matrix is surjective at every scalar of {lean}`L` outside {lean}`s`. -/
 theorem exists_spectrum_add_mul_subset_iff {L : Type*} [Field K] [Field L] [Algebra K L]
     [Fintype m] (A : Matrix n n K) (B : Matrix n m K) (s : Set L)
     (hs : ∃ a : K, algebraMap K L a ∈ s) :

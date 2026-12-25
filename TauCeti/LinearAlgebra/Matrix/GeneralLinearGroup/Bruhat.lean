@@ -26,80 +26,94 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Solvable
 -- Non-public: the order of `GL₂` over a finite field is used only inside the proof of the size of
 -- the big cell.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bruhat decomposition of `GL₂`
+# The Bruhat decomposition of $`\operatorname{GL}_2`
 
-The **Bruhat decomposition** of `GL₂` says that the Borel subgroup `B` of invertible upper
-triangular matrices has exactly two double cosets in `GL₂`: the group `GL₂` is the disjoint union
-of `B` itself and the **big cell** `B w B`, where `w = !![0, 1; 1, 0]` is the Weyl element. In the
-Weyl-group language this is `GL₂ = ⨆_{σ ∈ S₂} B σ B`, the rank-one case of the general
+The *Bruhat decomposition* of $`\operatorname{GL}_2` says that the Borel subgroup $`B` of invertible
+upper triangular matrices has exactly two double cosets in $`\operatorname{GL}_2`: the group
+$`\operatorname{GL}_2` is the disjoint union of $`B` itself and the *big cell* $`B w B`, where
+{forward_lean}`w = !![0, 1; 1, 0]` is the Weyl element. In the Weyl-group language this is
+$`\operatorname{GL}_2 = \bigsqcup_{\sigma \in S_2} B \sigma B`, the rank-one case of the general
 decomposition.
 
-Everything is cut out by a single matrix entry. The lower-left entry of `b₁ w b₂`, for
-`b₁ = !![a₁, c₁; 0, d₁]` and `b₂ = !![a₂, c₂; 0, d₂]`, is `d₁ a₂`, a product of two units; and
-conversely, for an invertible `g = !![a, b; c, d]` whose lower-left entry `c` is a unit, the
-column operation `v = !![1, -d; 0, c]` clears the lower-right entry of `g` and swapping the two
-columns of `g v` then makes it upper triangular, so that
+Everything is cut out by a single matrix entry. The lower-left entry of $`b_1 w b_2`, for
+{forward_lean}`b₁ = !![a₁, c₁; 0, d₁]` and {forward_lean}`b₂ = !![a₂, c₂; 0, d₂]`, is $`d_1 a_2`, a
+product of two units; and conversely, for an invertible {forward_lean}`g = !![a, b; c, d]` whose
+lower-left entry $`c` is a unit, the column operation {forward_lean}`v = !![1, -d; 0, c]` clears the
+lower-right entry of $`g` and swapping the two columns of $`g v` then makes it upper triangular, so
+that
 
-`g = (g v w) * w * v⁻¹`
+$`g = (g(v, w)) \cdot w \cdot v^{-1}`
 
-exhibits `g` in the big cell. So membership in the big cell is exactly invertibility of the
-lower-left entry
-(`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`), while membership in `B` is exactly its vanishing
-(`TauCeti.GL2Borel.mem_iff`). Over a commutative ring those two conditions need not exhaust `GL₂`,
-so the decomposition itself is stated over a field, where a scalar is either zero or a unit; the
-cell description and the factorization hold over any commutative ring.
+exhibits $`g` in the big cell. So membership in the big cell is exactly invertibility of the
+lower-left entry ({forward}`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`), while membership in $`B` is
+exactly its vanishing ({name}`TauCeti.GL2Borel.mem_iff`). Over a commutative ring those two
+conditions need not exhaust $`\operatorname{GL}_2`, so the decomposition itself is stated over a
+field, where a scalar is either zero or a unit; the cell description and the factorization hold over
+any commutative ring.
 
-The counting form `TauCeti.GL2Borel.card_doubleCosetQuotient_eq_two` is what the Mackey
-irreducibility criterion `TauCeti.simple_indFDRep_iff_doubleCoset` consumes: the criterion
-quantifies over `B \ GL₂ / B` and, with this file in hand, collapses to the single Mackey term at
-the Weyl element.
+The counting form {forward}`TauCeti.GL2Borel.card_doubleCosetQuotient_eq_two` is what the Mackey
+irreducibility criterion
+{name (scope := "TauCeti.RepresentationTheory.Induction.Mackey.Split")}`TauCeti.simple_indFDRep_iff_doubleCoset`
+consumes: the criterion quantifies over $`B \backslash \operatorname{GL}_2 / B` and, with this file
+in hand, collapses to the single Mackey term at the Weyl element.
 
 ## Main definitions
 
-* `TauCeti.GL2WeylElement`: the Weyl element `!![0, 1; 1, 0]` of `GL₂`, the nontrivial permutation
-  matrix.
+* {forward}`TauCeti.GL2WeylElement`: the Weyl element {lean}`!![0, 1; 1, 0]` of
+  $`\operatorname{GL}_2`, the nontrivial permutation matrix.
 
 ## Main results
 
-* `TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`: an element of `GL₂` lies in the big cell `B w B`
-  exactly when its lower-left entry is a unit, and `TauCeti.GL2Borel.doubleCoset_one_eq`: the
-  other cell, the identity double coset, is `B` itself.
-* `TauCeti.GL2Borel.union_doubleCoset_weyl_eq_univ` and
-  `TauCeti.GL2Borel.disjoint_doubleCoset_weyl`: **the Bruhat decomposition**, `GL₂ = B ⊔ B w B`
-  over a field.
-* `TauCeti.GL2Borel.doubleCosetMk_eq_one_or_eq_weyl` and
-  `TauCeti.GL2Borel.doubleCosetMk_eq_weyl_of_ne_one`: every double coset of `B` is the identity one
-  or the Weyl one, so a double coset other than the identity one is the Weyl one.
-* `TauCeti.GL2Borel.card_doubleCosetQuotient_eq_two`: `B` has exactly two double cosets in `GL₂`.
-* `TauCeti.GL2Borel.closure_insert_gl2WeylElement_eq_top`: the Borel subgroup and the Weyl element
-  generate `GL₂`.
-* `TauCeti.GL2Borel.le_of_isSolvable`: every solvable subgroup containing the Borel subgroup
-  equals it when the field contains a nonzero element whose square is not one.
-* `TauCeti.GL2Borel.ncard_doubleCoset_weyl`: the big cell of `GL₂(𝔽_q)` has `q² (q - 1)²`
-  elements.
+* {forward}`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`: an element of $`\operatorname{GL}_2` lies in
+  the big cell $`B w B` exactly when its lower-left entry is a unit, and
+  {forward}`TauCeti.GL2Borel.doubleCoset_one_eq`: the other cell, the identity double coset, is $`B`
+  itself.
+* {forward}`TauCeti.GL2Borel.union_doubleCoset_weyl_eq_univ` and
+  {forward}`TauCeti.GL2Borel.disjoint_doubleCoset_weyl`: *the Bruhat decomposition*,
+  $`\operatorname{GL}_2 = B \sqcup B w B` over a field.
+* {forward}`TauCeti.GL2Borel.doubleCosetMk_eq_one_or_eq_weyl` and
+  {forward}`TauCeti.GL2Borel.doubleCosetMk_eq_weyl_of_ne_one`: every double coset of $`B` is the
+  identity one or the Weyl one, so a double coset other than the identity one is the Weyl one.
+* {forward}`TauCeti.GL2Borel.card_doubleCosetQuotient_eq_two`: $`B` has exactly two double cosets in
+  $`\operatorname{GL}_2`.
+* {forward}`TauCeti.GL2Borel.closure_insert_gl2WeylElement_eq_top`: the Borel subgroup and the Weyl
+  element generate $`\operatorname{GL}_2`.
+* {forward}`TauCeti.GL2Borel.le_of_isSolvable`: every solvable subgroup containing the Borel
+  subgroup equals it when the field contains a nonzero element whose square is not one.
+* {forward}`TauCeti.GL2Borel.ncard_doubleCoset_weyl`: the big cell of
+  $`\operatorname{GL}_2(\mathbb{F}_q)` has $`q^2 (q - 1)^2` elements.
 
 ## Implementation notes
 
-The big cell is spelled as Mathlib's `DoubleCoset.doubleCoset (GL2WeylElement F) B B` rather than
-as a new definition for `B * {w} * B`: the two are definitionally the same set, and using
-Mathlib's spelling is what lets the results be read directly as statements about
-`DoubleCoset.Quotient`, which is the form the Mackey criterion asks for.
+The big cell is spelled as Mathlib's {name}`DoubleCoset.doubleCoset` of
+{forward}`TauCeti.GL2WeylElement` $`F`, $`B` and $`B` rather than as a new definition for
+$`B * \{w\} * B`: the two are definitionally the same set, and using Mathlib's spelling is what lets
+the results be read directly as statements about {name}`DoubleCoset.Quotient`, which is the form the
+Mackey criterion asks for.
 
-The `GL2` prefix on `TauCeti.GL2WeylElement` follows the naming shared by this family of objects
-(`TauCeti.GL2Borel`, `TauCeti.GL2PrincipalSeries`, `TauCeti.GL2Steinberg`,
-`TauCeti.GL2NonSplitTorus`), and matches `TauCeti.GL2Borel` in the file this one builds on.
+The {lit}`GL2` prefix on {forward}`TauCeti.GL2WeylElement` follows the naming shared by this family
+of objects ({name}`TauCeti.GL2Borel`,
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Basic")}`TauCeti.GL2PrincipalSeries`,
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Steinberg")}`TauCeti.GL2Steinberg`,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonSplitTorus.Basic")}`TauCeti.GL2NonSplitTorus`),
+and matches {name}`TauCeti.GL2Borel` in the file this one builds on.
 
 ## References
 
-The irreducibility of the principal series `Ind_B^{GL₂}(α ⊗ β)` for `α ≠ β`
-(`TauCeti.simple_GL2PrincipalSeries_iff`) is read off the Mackey criterion, whose double-coset sum
-the decomposition `B \ GL₂ / B` evaluates. The decomposition is the rank-one case of the Bruhat
-decomposition; the general statement is J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §28.3,
-whose Theorem is `G = ⨆_{σ ∈ W} B σ B` with `B σ B = B τ B` only for `σ = τ`. See also W. Fulton
-and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2, and J.-P. Serre, *Linear
-Representations of Finite Groups*, GTM 42, §7.3.
+The irreducibility of the principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` for $`\alpha \ne \beta`
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Irreducible")}`TauCeti.simple_GL2PrincipalSeries_iff`)
+is read off the Mackey criterion, whose double-coset sum the decomposition
+$`B \backslash \operatorname{GL}_2 / B` evaluates. The decomposition is the rank-one case of the
+Bruhat decomposition; the general statement is J. E. Humphreys, _Linear Algebraic Groups_, GTM 21,
+§28.3, whose Theorem is $`G = \bigsqcup_{\sigma \in W} B \sigma B` with $`B \sigma B = B \tau B`
+only for $`\sigma = \tau`. See also W. Fulton and J. Harris, _Representation Theory: A First
+Course_, GTM 129, §5.2, and J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42, §7.3.
 -/
 
 public section
@@ -114,9 +128,9 @@ section Semiring
 
 variable (R : Type u) [Semiring R]
 
-/-- The **Weyl element** of `GL₂`: the permutation matrix `!![0, 1; 1, 0]` swapping the two basis
-vectors. It is an involution, and together with the Borel subgroup it generates `GL₂`; its double
-coset is the big cell of the Bruhat decomposition. -/
+/-- The *Weyl element* of $`\operatorname{GL}_2`: the permutation matrix {lean}`!![0, 1; 1, 0]`
+swapping the two basis vectors. It is an involution, and together with the Borel subgroup it
+generates $`\operatorname{GL}_2`; its double coset is the big cell of the Bruhat decomposition. -/
 def GL2WeylElement : GL (Fin 2) R where
   val := !![0, 1; 1, 0]
   -- The matrix is its own inverse, so no invertibility side condition has to be discharged.
@@ -149,16 +163,18 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- The Weyl element is not upper triangular: its lower-left entry is `1`. -/
+/-- The Weyl element is not upper triangular: its lower-left entry is $`1`. -/
 theorem gl2WeylElement_notMem_gl2Borel [Nontrivial R] : GL2WeylElement R ∉ GL2Borel R := by
   rw [GL2Borel.mem_iff]
   simp
 
 namespace GL2Borel
 
-/-- **The big cell, entrywise.** Multiplying the Weyl element by upper-triangular matrices on both
-sides produces the matrix `!![c₁ a₂, c₁ c₂ + a₁ d₂; d₁ a₂, d₁ c₂]`; the lower-left entry `d₁ a₂` is
-the product of two units, which is the whole content of the Bruhat decomposition. -/
+/-- *The big cell, entrywise.* Multiplying the Weyl element by upper-triangular matrices on both
+sides produces the matrix
+$`\begin{pmatrix} c_1 a_2 & c_1 c_2 + a_1 d_2 \\ d_1 a_2 & d_1 c_2 \end{pmatrix}`; the lower-left
+entry $`d_1 a_2` is the product of two units, which is the whole content of the Bruhat
+decomposition. -/
 theorem coe_mk_mul_weyl_mul_mk (a₁ d₁ a₂ d₂ : Rˣ) (c₁ c₂ : R) :
     ((mk a₁ d₁ c₁ * GL2WeylElement R * mk a₂ d₂ c₂ : GL (Fin 2) R) :
         Matrix (Fin 2) (Fin 2) R)
@@ -167,9 +183,9 @@ theorem coe_mk_mul_weyl_mul_mk (a₁ d₁ a₂ d₂ : Rˣ) (c₁ c₂ : R) :
   fin_cases i <;> fin_cases j <;>
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **The lower-left entry detects the big cell, one direction**: every element of `B w B` has an
+/-- *The lower-left entry detects the big cell, one direction*: every element of $`B w B` has an
 invertible lower-left entry.  The public interface is the two-way
-`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`. -/
+{forward}`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`. -/
 private theorem isUnit_apply_one_zero_of_mem_doubleCoset_weyl {g : GL (Fin 2) R}
     (hg : g ∈ DoubleCoset.doubleCoset (GL2WeylElement R) (GL2Borel R : Set (GL (Fin 2) R))
       (GL2Borel R : Set (GL (Fin 2) R))) :
@@ -180,12 +196,12 @@ private theorem isUnit_apply_one_zero_of_mem_doubleCoset_weyl {g : GL (Fin 2) R}
   rw [coe_mk_mul_weyl_mul_mk]
   simp
 
-/-- **The Bruhat factorization.** An invertible matrix `g = !![a, b; c, d]` whose lower-left entry
-`c` is a unit lies in the big cell: the column operation `v = !![1, -d; 0, c]` clears the
-lower-right entry of `g`, and swapping the two columns of `g v` then makes it upper triangular, so
-that `g = (g v w) w v⁻¹` exhibits `g` as an element of `B w B`. This is the only computation in the
-file; everything else reads it off.  The public interface is the two-way
-`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`. -/
+/-- *The Bruhat factorization.* An invertible matrix {forward_lean}`g = !![a, b; c, d]` whose
+lower-left entry $`c` is a unit lies in the big cell: the column operation
+{forward_lean}`v = !![1, -d; 0, c]` clears the lower-right entry of {lean}`g`, and swapping the two
+columns of $`g v` then makes it upper triangular, so that $`g = (g v w) w v^{-1}` exhibits {lean}`g`
+as an element of $`B w B`. This is the only computation in the file; everything else reads it off.
+The public interface is the two-way {forward}`TauCeti.GL2Borel.mem_doubleCoset_weyl_iff`. -/
 private theorem mem_doubleCoset_weyl_of_isUnit_apply_one_zero {g : GL (Fin 2) R}
     (hg : IsUnit ((g : Matrix (Fin 2) (Fin 2) R) 1 0)) :
     g ∈ DoubleCoset.doubleCoset (GL2WeylElement R) (GL2Borel R : Set (GL (Fin 2) R))
@@ -204,21 +220,23 @@ private theorem mem_doubleCoset_weyl_of_isUnit_apply_one_zero {g : GL (Fin 2) R}
   refine DoubleCoset.mem_doubleCoset.mpr ⟨_, hb, v⁻¹, inv_mem hvmem, ?_⟩
   rw [mul_assoc (g * v), gl2WeylElement_mul_self, mul_one, mul_assoc, mul_inv_cancel, mul_one]
 
-/-- **The lower-left entry detects the big cell.** An element of `GL₂` lies in the double coset
-`B w B` exactly when its lower-left entry is invertible — the condition complementary, over a
-field, to the vanishing that defines `B`.
+/-- *The lower-left entry detects the big cell.* An element of $`\operatorname{GL}_2` lies in the
+double coset $`B w B` exactly when its lower-left entry is invertible — the condition complementary,
+over a field, to the vanishing that defines $`B`.
 
-Not a `simp` lemma: `TauCeti.mem_doubleCoset_iff_mk_mem_orbit` is `simp` and rewrites any
-double-coset membership into an orbit membership, so this left-hand side is not simp-normal. -/
+Not a {tactic}`simp` lemma:
+{name (scope := "TauCeti.GroupTheory.DoubleCoset.Orbits")}`TauCeti.mem_doubleCoset_iff_mk_mem_orbit`
+is {tactic}`simp` and rewrites any double-coset membership into an orbit membership, so this
+left-hand side is not simp-normal. -/
 theorem mem_doubleCoset_weyl_iff {g : GL (Fin 2) R} :
     g ∈ DoubleCoset.doubleCoset (GL2WeylElement R) (GL2Borel R : Set (GL (Fin 2) R))
         (GL2Borel R : Set (GL (Fin 2) R))
       ↔ IsUnit ((g : Matrix (Fin 2) (Fin 2) R) 1 0) :=
   ⟨isUnit_apply_one_zero_of_mem_doubleCoset_weyl, mem_doubleCoset_weyl_of_isUnit_apply_one_zero⟩
 
-/-- **The Weyl double coset, in the quotient**: an element of `GL₂` has the same double coset as
-the Weyl element exactly when it lies in the big cell. This is
-`TauCeti.doubleCosetMk_eq_mk_iff_mem` at the Weyl element. -/
+/-- *The Weyl double coset, in the quotient*: an element of $`\operatorname{GL}_2` has the same
+double coset as the Weyl element exactly when it lies in the big cell. This is
+{name}`TauCeti.doubleCosetMk_eq_mk_iff_mem` at the Weyl element. -/
 @[simp]
 theorem doubleCosetMk_eq_weyl_iff_mem {g : GL (Fin 2) R} :
     DoubleCoset.mk (GL2Borel R) (GL2Borel R) g
@@ -228,7 +246,7 @@ theorem doubleCosetMk_eq_weyl_iff_mem {g : GL (Fin 2) R} :
   doubleCosetMk_eq_mk_iff_mem _ _ _ _
 
 /-- The identity double coset of the Borel subgroup is the Borel subgroup. This is
-`TauCeti.doubleCoset_one_self` for `H = B`. -/
+{name}`TauCeti.doubleCoset_one_self` for $`H = B`. -/
 theorem doubleCoset_one_eq :
     DoubleCoset.doubleCoset (1 : GL (Fin 2) R) (GL2Borel R : Set (GL (Fin 2) R))
         (GL2Borel R : Set (GL (Fin 2) R))
@@ -252,9 +270,9 @@ variable (F : Type u) [Field F]
 
 namespace GL2Borel
 
-/-- **The Bruhat decomposition of `GL₂`, covering half**: every invertible `2 × 2` matrix over a
-field is upper triangular or lies in the big cell `B w B`, according as its lower-left entry
-vanishes or not. -/
+/-- *The Bruhat decomposition of $`\operatorname{GL}_2`, covering half*: every invertible
+$`2 \times 2` matrix over a field is upper triangular or lies in the big cell $`B w B`, according as
+its lower-left entry vanishes or not. -/
 theorem union_doubleCoset_weyl_eq_univ :
     (GL2Borel F : Set (GL (Fin 2) F)) ∪
         DoubleCoset.doubleCoset (GL2WeylElement F) (GL2Borel F : Set (GL (Fin 2) F))
@@ -265,8 +283,9 @@ theorem union_doubleCoset_weyl_eq_univ :
     iff_true, isUnit_iff_ne_zero]
   exact eq_or_ne _ _
 
-/-- **The Bruhat decomposition of `GL₂`, disjointness half**: the Borel subgroup and the big cell
-`B w B` are disjoint, the lower-left entry vanishing on the first and invertible on the second. -/
+/-- *The Bruhat decomposition of $`\operatorname{GL}_2`, disjointness half*: the Borel subgroup and
+the big cell $`B w B` are disjoint, the lower-left entry vanishing on the first and invertible on
+the second. -/
 theorem disjoint_doubleCoset_weyl :
     Disjoint (GL2Borel F : Set (GL (Fin 2) F))
       (DoubleCoset.doubleCoset (GL2WeylElement F) (GL2Borel F : Set (GL (Fin 2) F))
@@ -278,15 +297,15 @@ theorem disjoint_doubleCoset_weyl :
 
 variable {F}
 
-/-- An element of `GL₂` outside the Borel subgroup lies in the big cell. -/
+/-- An element of $`\operatorname{GL}_2` outside the Borel subgroup lies in the big cell. -/
 theorem mem_doubleCoset_weyl_of_notMem {g : GL (Fin 2) F} (hg : g ∉ GL2Borel F) :
     g ∈ DoubleCoset.doubleCoset (GL2WeylElement F) (GL2Borel F : Set (GL (Fin 2) F))
       (GL2Borel F : Set (GL (Fin 2) F)) := by
   rw [mem_iff, ← ne_eq, ← isUnit_iff_ne_zero] at hg
   exact mem_doubleCoset_weyl_iff.mpr hg
 
-/-- **Bruhat, in the quotient.** Every double coset of the Borel subgroup in `GL₂` is either the
-identity one or the one of the Weyl element. -/
+/-- *Bruhat, in the quotient.* Every double coset of the Borel subgroup in $`\operatorname{GL}_2` is
+either the identity one or the one of the Weyl element. -/
 theorem doubleCosetMk_eq_one_or_eq_weyl (g : GL (Fin 2) F) :
     DoubleCoset.mk (GL2Borel F) (GL2Borel F) g
         = DoubleCoset.mk (GL2Borel F) (GL2Borel F) 1 ∨
@@ -296,7 +315,7 @@ theorem doubleCosetMk_eq_one_or_eq_weyl (g : GL (Fin 2) F) :
   · exact Or.inl ((doubleCosetMk_eq_mk_one_iff_mem (GL2Borel F) g).mpr hg)
   · exact Or.inr (doubleCosetMk_eq_weyl_iff_mem.mpr (mem_doubleCoset_weyl_of_notMem hg))
 
-/-- **The form the Mackey criterion consumes**: a double coset of the Borel subgroup other than the
+/-- *The form the Mackey criterion consumes*: a double coset of the Borel subgroup other than the
 identity one is the Weyl one. -/
 theorem doubleCosetMk_eq_weyl_of_ne_one {D : DoubleCoset.Quotient (GL2Borel F : Set (GL (Fin 2) F))
     (GL2Borel F : Set (GL (Fin 2) F))} (hD : D ≠ DoubleCoset.mk (GL2Borel F) (GL2Borel F) 1) :
@@ -306,9 +325,9 @@ theorem doubleCosetMk_eq_weyl_of_ne_one {D : DoubleCoset.Quotient (GL2Borel F : 
 
 variable (F)
 
-/-- **The Bruhat decomposition, counted**: the Borel subgroup of `GL₂` over a field has exactly two
-double cosets, indexed by the Weyl group `S₂` of `GL₂`. This is the input to the Mackey
-irreducibility criterion for the principal series. -/
+/-- *The Bruhat decomposition, counted*: the Borel subgroup of $`\operatorname{GL}_2` over a field
+has exactly two double cosets, indexed by the Weyl group $`S_2` of $`\operatorname{GL}_2`. This is
+the input to the Mackey irreducibility criterion for the principal series. -/
 theorem card_doubleCosetQuotient_eq_two :
     Nat.card (DoubleCoset.Quotient (GL2Borel F : Set (GL (Fin 2) F))
       (GL2Borel F : Set (GL (Fin 2) F))) = 2 := by
@@ -320,16 +339,17 @@ theorem card_doubleCosetQuotient_eq_two :
   obtain ⟨g, rfl⟩ := Quotient.exists_rep D
   exact doubleCosetMk_eq_one_or_eq_weyl g
 
-/-- **The Borel subgroup and the Weyl element generate `GL₂`.** Every element of `GL₂` is upper
-triangular or a product `b₁ w b₂` of two upper-triangular matrices with the Weyl element, which is
-the generation axiom of the `(B, N)`-pair of `GL₂`. -/
+/-- *The Borel subgroup and the Weyl element generate $`\operatorname{GL}_2`.* Every element of
+$`\operatorname{GL}_2` is upper triangular or a product $`b_1 w b_2` of two upper-triangular
+matrices with the Weyl element, which is the generation axiom of the $`(B, N)`-pair of
+$`\operatorname{GL}_2`. -/
 theorem closure_insert_gl2WeylElement_eq_top :
     Subgroup.closure (insert (GL2WeylElement F) (GL2Borel F : Set (GL (Fin 2) F))) = ⊤ := by
   exact Subgroup.closure_insert_eq_top_of_notMem_imp_mem_doubleCoset
     (GL2Borel F) (GL2WeylElement F) mem_doubleCoset_weyl_of_notMem
 
-/-- Every solvable subgroup of `GL₂(F)` that contains the upper-triangular subgroup is contained
-in it if `F` has a nonzero element whose square is not one. -/
+/-- Every solvable subgroup of $`\operatorname{GL}_2(F)` that contains the upper-triangular subgroup
+is contained in it if {lean}`F` has a nonzero element whose square is not one. -/
 theorem le_of_isSolvable (hF : ∃ a : F, a ≠ 0 ∧ a ^ 2 ≠ 1)
     (P : Subgroup (GL (Fin 2) F)) [Group.IsSolvable P]
     (hBP : GL2Borel F ≤ P) : P ≤ GL2Borel F := by
@@ -337,8 +357,8 @@ theorem le_of_isSolvable (hF : ∃ a : F, a ≠ 0 ∧ a ^ 2 ≠ 1)
     (GL2Borel F) P (GL2WeylElement F) (Matrix.GeneralLinearGroup.not_isSolvable_fin_two F hF)
     mem_doubleCoset_weyl_of_notMem hBP).le
 
-/-- Every solvable subgroup of `GL₂` over an infinite field that contains the upper-triangular
-subgroup is contained in it. -/
+/-- Every solvable subgroup of $`\operatorname{GL}_2` over an infinite field that contains the
+upper-triangular subgroup is contained in it. -/
 theorem le_of_isSolvable_of_infinite [Infinite F]
     (P : Subgroup (GL (Fin 2) F)) [Group.IsSolvable P]
     (hBP : GL2Borel F ≤ P) : P ≤ GL2Borel F := by
@@ -357,9 +377,10 @@ variable (F : Type u) [Field F] [Fintype F]
 
 namespace GL2Borel
 
-/-- **The size of the big cell** of `GL₂(𝔽_q)` is `q² (q - 1)²`: what is left of the group after
-the Borel subgroup, whose order is `q (q - 1)²`. Equivalently `|B w B| = |B|²/|T|` for the split
-torus `T`, the two double cosets accounting for `q (q - 1)² (q + 1) = |GL₂(𝔽_q)|`. -/
+/-- *The size of the big cell* of $`\operatorname{GL}_2(\mathbb{F}_q)` is $`q^2 (q - 1)^2`: what is
+left of the group after the Borel subgroup, whose order is $`q (q - 1)^2`. Equivalently
+$`|B w B| = |B|^2/|T|` for the split torus $`T`, the two double cosets accounting for
+$`q (q - 1)^2 (q + 1) = |\operatorname{GL}_2(\mathbb{F}_q)|`. -/
 theorem ncard_doubleCoset_weyl :
     (DoubleCoset.doubleCoset (GL2WeylElement F) (GL2Borel F : Set (GL (Fin 2) F))
         (GL2Borel F : Set (GL (Fin 2) F))).ncard

@@ -11,43 +11,47 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of the characteristic matrix
 
-`Matrix.map_eval_charmatrix` shows that evaluating the characteristic matrix entrywise at
-`t` gives `Matrix.scalar n t - M`. This is used to extract the adjugate in
-`TauCeti.LinearAlgebra.Matrix.Charpoly.Adjugate`.
+{forward}`Matrix.map_eval_charmatrix` shows that evaluating the characteristic matrix entrywise at
+$`t` gives {name}`Matrix.scalar` $`n` applied to $`t`, minus $`M`. This is used to extract the
+adjugate in {module -checked}`TauCeti.LinearAlgebra.Matrix.Charpoly.Adjugate`.
 
-`Matrix.trace_eq_sum_of_charpoly_eq_prod`: if `charpoly M = ∏ t, (X - C (d t))`,
-then `trace M = ∑ t, d t`, including for empty matrices.
-`Matrix.trace_eq_sum_of_charpoly_eq_multiset_prod` is the same for the product of the `X - a` over
-a multiset `s`, with trace the sum of `s`, and `Matrix.trace_eq_add_of_charpoly_eq_mul` is its case
-`charpoly M = (X - C a) * (X - C b)`, with trace `a + b`.
+{forward}`Matrix.trace_eq_sum_of_charpoly_eq_prod`: if
+$`\operatorname{charpoly}(M) = \prod_t (X - C(d(t)))`, then {tactic}`trace M = ∑ t, d t`, including
+for empty matrices. {forward}`Matrix.trace_eq_sum_of_charpoly_eq_multiset_prod` is the same for the
+product of the $`X - a` over a multiset $`s`, with trace the sum of $`s`, and
+{forward}`Matrix.trace_eq_add_of_charpoly_eq_mul` is its case
+$`\operatorname{charpoly}(M) = (X - C(a)) \cdot (X - C(b))`, with trace $`a + b`.
 
-`Matrix.charpoly_eq_of_map_eq_conj`: two matrices whose images along an injective ring
+{forward}`Matrix.charpoly_eq_of_map_eq_conj`: two matrices whose images along an injective ring
 homomorphism are conjugate have the same characteristic polynomial.
 
-`Matrix.charmatrix_mul_charmatrix_eq_iff`: two products `(z I - S) (z I - T)` and
-`(z I - S') (z I - T')` of monic linear matrix factors agree if and only if `S + T = S' + T'` and
-`S * T = S' * T'`.
+{forward}`Matrix.charmatrix_mul_charmatrix_eq_iff`: two products $`(z I - S)(z I - T)` and
+$`(z I - S')(z I - T')` of monic linear matrix factors agree if and only if $`S + T = S' + T'` and
+$`S \cdot T = S' \cdot T'`.
 
-`Matrix.not_isUnit_charpoly`: the characteristic polynomial of a square matrix with nonempty
-index type over a nontrivial commutative ring is not a unit.
+{forward}`Matrix.not_isUnit_charpoly`: the characteristic polynomial of a square matrix with
+nonempty index type over a nontrivial commutative ring is not a unit.
 
-`Matrix.coeff_charpoly_eq_zero_of_card_lt`: the coefficients of `det (X - A)` above the dimension
-vanish.
+{forward}`Matrix.coeff_charpoly_eq_zero_of_card_lt`: the coefficients of $`\det (X - A)` above the
+dimension vanish.
 
-`Matrix.semiconjBy_aeval_map_charpoly_units_conj`: polynomials indexed by the characteristic
-polynomial, evaluated at a matrix read along a ring homomorphism, are compatible with conjugation
-by units.
+{forward}`Matrix.semiconjBy_aeval_map_charpoly_units_conj`: polynomials indexed by the
+characteristic polynomial, evaluated at a matrix read along a ring homomorphism, are compatible with
+conjugation by units.
 -/
 
 public section
 
 open Polynomial
 
-/-- Evaluating each entry of the characteristic matrix at `t` gives `t • 1 - M`. -/
+/-- Evaluating each entry of the characteristic matrix at {lean}`t` gives $`t \cdot 1 - M`. -/
 @[simp]
 theorem Matrix.map_eval_charmatrix {R n : Type*} [CommRing R] [Fintype n]
     [DecidableEq n] (M : Matrix n n R) (t : R) :
@@ -55,7 +59,7 @@ theorem Matrix.map_eval_charmatrix {R n : Type*} [CommRing R] [Fintype n]
   simpa only [Matrix.matPolyEquiv_charmatrix, eval_sub, eval_X, eval_C] using
     (matPolyEquiv_eval_eq_map M.charmatrix t).symm
 
-/-- Two matrices whose images along an injective ring homomorphism `f` are conjugate by a unit
+/-- Two matrices whose images along an injective ring homomorphism {lean}`f` are conjugate by a unit
 have the same characteristic polynomial; for instance two matrices over a domain that are
 conjugate over its fraction field. -/
 theorem Matrix.charpoly_eq_of_map_eq_conj {R K n : Type*} [CommRing R] [CommRing K] [Fintype n]
@@ -83,22 +87,22 @@ theorem Matrix.not_isUnit_charpoly {R n : Type*} [CommRing R] [Nontrivial R] [Fi
   rw [charpoly_natDegree_eq_dim, natDegree_one] at hdeg
   exact Fintype.card_ne_zero hdeg
 
-/-- The coefficients of `det (X - A)` above the dimension vanish. -/
+/-- The coefficients of $`\det (X - A)` above the dimension vanish. -/
 theorem Matrix.coeff_charpoly_eq_zero_of_card_lt {R ι : Type*} [CommRing R] [Fintype ι]
     [DecidableEq ι] (A : Matrix ι ι R) {k : ℕ} (hk : Fintype.card ι < k) :
     A.charpoly.coeff k = 0 := by
   nontriviality R
   exact coeff_eq_zero_of_natDegree_lt ((Matrix.charpoly_natDegree_eq_dim A).trans_lt hk)
 
-/-- If the characteristic polynomial of a square matrix is the product of the `X - a` over the
-elements `a` of a multiset `s`, then its trace is the sum of `s`. -/
+/-- If the characteristic polynomial of a square matrix is the product of the $`X - a` over the
+elements $`a` of a multiset {lean}`s`, then its trace is the sum of {lean}`s`. -/
 theorem Matrix.trace_eq_sum_of_charpoly_eq_multiset_prod {R ι : Type*} [CommRing R] [Fintype ι]
     [DecidableEq ι] {M : Matrix ι ι R} {s : Multiset R}
     (h : M.charpoly = (s.map fun a ↦ X - C a).prod) : M.trace = s.sum := by
   rw [trace_eq_neg_charpoly_nextCoeff, h, multiset_prod_X_sub_C_nextCoeff, neg_neg]
 
-/-- If the characteristic polynomial of a square matrix is `∏_t (X - d t)`, then its trace is
-`∑_t d t`. -/
+/-- If the characteristic polynomial of a square matrix is $`\prod_t (X - d(t))`, then its trace is
+$`\sum_t d t`. -/
 theorem Matrix.trace_eq_sum_of_charpoly_eq_prod {R ι : Type*} [CommRing R] [Fintype ι]
     [DecidableEq ι] {M : Matrix ι ι R} {d : ι → R}
     (h : M.charpoly = ∏ t, (X - C (d t))) : M.trace = ∑ t, d t := by
@@ -106,17 +110,18 @@ theorem Matrix.trace_eq_sum_of_charpoly_eq_prod {R ι : Type*} [CommRing R] [Fin
   exact trace_eq_sum_of_charpoly_eq_multiset_prod (s := Finset.univ.val.map d)
     (by rw [h, Finset.prod_eq_multiset_prod, Multiset.map_map]; rfl)
 
-/-- If the characteristic polynomial of a square matrix is `(X - a) (X - b)`, then its trace is
-`a + b`. -/
+/-- If the characteristic polynomial of a square matrix is $`(X - a)(X - b)`, then its trace is
+$`a + b`. -/
 theorem Matrix.trace_eq_add_of_charpoly_eq_mul {R ι : Type*} [CommRing R] [Fintype ι]
     [DecidableEq ι] {M : Matrix ι ι R} {a b : R} (h : M.charpoly = (X - C a) * (X - C b)) :
     M.trace = a + b := by
   simpa using trace_eq_sum_of_charpoly_eq_multiset_prod (s := {a, b}) (by simpa using h)
 
-/-- **Polynomials indexed by the characteristic polynomial are compatible with conjugation.** For
-a ring homomorphism `f : R →+* S` and polynomials `g P` over `S` indexed by polynomials `P` over
-`R`, the image of a unit `z` intertwines `g P (y)` with `g P (z y z⁻¹)`, read along `f`, where `P`
-is the characteristic polynomial of `y` (and of `z y z⁻¹`). -/
+/-- *Polynomials indexed by the characteristic polynomial are compatible with conjugation.* For a
+ring homomorphism {lean}`f : R →+* S` and polynomials $`g(P)` over {lean}`S` indexed by polynomials
+$`P` over {lean}`R`, the image of a unit {lean}`z` intertwines $`g(P)(y)` with $`g(P)(z y z^{-1})`,
+read along {lean}`f`, where $`P` is the characteristic polynomial of {lean}`y` (and of
+$`z y z^{-1}`). -/
 theorem Matrix.semiconjBy_aeval_map_charpoly_units_conj {R S n : Type*} [CommRing R] [CommRing S]
     [Fintype n] [DecidableEq n] (f : R →+* S) (g : R[X] → S[X]) (z : (Matrix n n R)ˣ)
     (y : Matrix n n R) :

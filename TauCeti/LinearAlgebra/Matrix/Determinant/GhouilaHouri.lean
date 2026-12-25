@@ -9,36 +9,40 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 import Mathlib.Algebra.BigOperators.ModEq
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed row sums and total unimodularity
 
-Ghouila-Houri's criterion says that an integer matrix `A` is totally unimodular if and only if
-every finite set `R` of rows has signs `ε i ∈ {1, -1}` (`i ∈ R`) such that the signed row sum
-`∑ i ∈ R, ε i * A i j` is `0`, `1` or `-1` in every column `j`. This file proves that the
-condition is sufficient.
+Ghouila-Houri's criterion says that an integer matrix $`A` is totally unimodular if and only if
+every finite set $`R` of rows has signs $`\varepsilon(i) \in \{1, -1\}` ($`i \in R`) such that the
+signed row sum $`\sum_{i \in R} \varepsilon(i) \cdot A(i, j)` is $`0`, $`1` or $`-1` in every column
+$`j`. This file proves that the condition is sufficient.
 
-The proof is by induction on the order `k` of a square submatrix `B`. The entries of the
-adjugate of `B` are signed minors of order `k - 1`, so they are `0`, `1` or `-1`. Let `ρ` be a
-row of the adjugate and `K` its support, so that `ρ B = det B • eᵢ₀`. Sign the rows of `B` in `K`
-and let `s` be the signed row sum. Then `s - ρ B` is even in each column, so `s` vanishes outside
-the column `i₀`. Multiplying by the adjugate gives `det B * ε l = s i₀ * ρ l` for `l ∈ K`, so
-`det B` is `0`, `1` or `-1`.
+The proof is by induction on the order $`k` of a square submatrix $`B`. The entries of the adjugate
+of $`B` are signed minors of order $`k - 1`, so they are $`0`, $`1` or $`-1`. Let $`\rho` be a row
+of the adjugate and $`K` its support, so that $`\rho B = \det B \cdot e_{i0}`. Sign the rows of $`B`
+in $`K` and let $`s` be the signed row sum. Then $`s - \rho B` is even in each column, so $`s`
+vanishes outside the column $`i_0`. Multiplying by the adjugate gives
+$`\det B \cdot \varepsilon(l) = s(i_0) \cdot \rho(l)` for $`l \in K`, so $`\det B` is $`0`, $`1` or
+$`-1`.
 
 ## Main statements
 
-* `Matrix.det_mem_range_signType_cast_of_adjugate_mem_of_signs`: the induction step. If one row
-  of the adjugate of a square integer matrix `B` has all entries in `{0, 1, -1}`, and the rows in
-  the support of this row can be signed so that the signed row sum has all entries in
-  `{0, 1, -1}`, then `det B` is `0`, `1` or `-1`.
-* `Matrix.IsTotallyUnimodular.of_forall_finset_signs`: an integer matrix in which every finite set
-  of rows can be signed in this way is totally unimodular.
+* {forward}`Matrix.det_mem_range_signType_cast_of_adjugate_mem_of_signs`: the induction step. If one
+  row of the adjugate of a square integer matrix $`B` has all entries in $`\{0, 1, -1\}`, and the
+  rows in the support of this row can be signed so that the signed row sum has all entries in
+  $`\{0, 1, -1\}`, then $`\det B` is $`0`, $`1` or $`-1`.
+* {forward}`Matrix.IsTotallyUnimodular.of_forall_finset_signs`: an integer matrix in which every
+  finite set of rows can be signed in this way is totally unimodular.
 
 ## References
 
-* A. Ghouila-Houri, *Caractérisation des matrices totalement unimodulaires*, C. R. Acad. Sci.
+* A. Ghouila-Houri, _Caractérisation des matrices totalement unimodulaires_, C. R. Acad. Sci.
   Paris 254 (1962), 1192-1194. The characterisation is due to Ghouila-Houri.
-* A. Schrijver, *Theory of Linear and Integer Programming*, Wiley, Chichester, 1986,
+* A. Schrijver, _Theory of Linear and Integer Programming_, Wiley, Chichester, 1986,
   Theorem 19.3 (iv), which states the characterisation.
 -/
 
@@ -48,11 +52,12 @@ open Finset
 
 namespace Matrix
 
-/-- The induction step of Ghouila-Houri's criterion. Let `B` be a square integer matrix and `i₀`
-a row index such that the row `i₀` of the adjugate of `B` has all entries `0`, `1` or `-1`.
-Suppose that the rows `i` of `B` with `B.adjugate i₀ i ≠ 0` carry signs `ε i ∈ {1, -1}` such
-that the signed row sum `∑ i, ε i * B i j` over these rows is `0`, `1` or `-1` in every column
-`j`. Then `det B` is `0`, `1` or `-1`. -/
+/-- The induction step of Ghouila-Houri's criterion. Let {lean}`B` be a square integer matrix and
+{lean}`i₀` a row index such that the row {lean}`i₀` of the adjugate of {lean}`B` has all entries
+$`0`, $`1` or $`-1`. Suppose that the rows $`i` of {lean}`B` with
+$`\operatorname{adjugate}(B)(i_0, i) \ne 0` carry signs $`\varepsilon(i) \in \{1, -1\}` such that
+the signed row sum $`\sum_{i} \varepsilon(i) \cdot B(i, j)` over these rows is $`0`, $`1` or $`-1`
+in every column $`j`. Then {lean}`det B` is $`0`, $`1` or $`-1`. -/
 theorem det_mem_range_signType_cast_of_adjugate_mem_of_signs {ι : Type*} [Fintype ι]
     [DecidableEq ι] {B : Matrix ι ι ℤ} (i₀ : ι)
     (hadj : ∀ i, B.adjugate i₀ i ∈ Set.range SignType.cast) {ε : ι → ℤ}
@@ -105,9 +110,10 @@ theorem det_mem_range_signType_cast_of_adjugate_mem_of_signs {ι : Type*} [Finty
   rcases hε l ((hmem l).1 hl) with h | h <;> rcases hρ l hl with h' | h' <;>
     rw [h, h'] at key <;> omega
 
-/-- **Ghouila-Houri's criterion**, the sufficient direction: an integer matrix `A` is totally
-unimodular if every finite set `R` of rows has signs `ε i ∈ {1, -1}` (`i ∈ R`) such that the
-signed row sum `∑ i ∈ R, ε i * A i j` is `0`, `1` or `-1` in every column `j`. -/
+/-- *Ghouila-Houri's criterion*, the sufficient direction: an integer matrix {lean}`A` is totally
+unimodular if every finite set $`R` of rows has signs $`\varepsilon(i) \in \{1, -1\}` ($`i \in R`)
+such that the signed row sum $`\sum_{i \in R} \varepsilon(i) \cdot A(i, j)` is $`0`, $`1` or $`-1`
+in every column $`j`. -/
 theorem IsTotallyUnimodular.of_forall_finset_signs {m n : Type*} {A : Matrix m n ℤ}
     (h : ∀ R : Finset m, ∃ ε : m → ℤ, (∀ i ∈ R, ε i = 1 ∨ ε i = -1) ∧
       ∀ j, ∑ i ∈ R, ε i * A i j ∈ Set.range SignType.cast) :

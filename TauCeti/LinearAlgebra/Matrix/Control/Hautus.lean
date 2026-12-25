@@ -13,51 +13,54 @@ import TauCeti.Algebra.Algebra.Spectrum
 import TauCeti.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hautus eigenvector and rank tests
 
 The Popov–Belevitch–Hautus test reads observability and controllability off eigenvectors. An
-eigenvector `v` of the state matrix `A` with `C v = 0` spans an `A`-invariant line in the kernel
-of `C`, so it is unobservable; dually, a left eigenvector `w` of `A` with `w B = 0` annihilates
-the reachable subspace. So an observable pair `(A, C)` has no eigenvector in the kernel of `C`,
-and a controllable pair `(A, B)` has no left eigenvector annihilating the columns of `B`; these
+eigenvector $`v` of the state matrix $`A` with $`C v = 0` spans an $`A`-invariant line in the kernel
+of $`C`, so it is unobservable; dually, a left eigenvector $`w` of $`A` with $`w B = 0` annihilates
+the reachable subspace. So an observable pair $`(A, C)` has no eigenvector in the kernel of $`C`,
+and a controllable pair $`(A, B)` has no left eigenvector annihilating the columns of $`B`; these
 directions hold over every commutative semiring.
 
 Over an algebraically closed field the converses hold: a nonzero unobservable subspace is
-`A`-invariant and finite-dimensional, so `A` has an eigenvector in it
-(`Module.End.exists_eigenvalue`), and controllability follows by the duality
-`Matrix.isObservable_iff_isControllable_transpose`.
+$`A`-invariant and finite-dimensional, so $`A` has an eigenvector in it
+({name}`Module.End.exists_eigenvalue`), and controllability follows by the duality
+{name}`Matrix.isObservable_iff_isControllable_transpose`.
 
-Over a commutative ring, surjectivity of the Hautus matrix `[μI − A, B]` at a single scalar
+Over a commutative ring, surjectivity of the Hautus matrix $`[\mu I - A, B]` at a single scalar
 relates the spectrum of a closed loop to the spectrum of a quotient on which the inputs vanish.
 
 ## Main results
 
-* `Matrix.IsObservable.eq_zero_of_mulVec_eq_smul`: an observable pair has no eigenvector in the
-  kernel of the output matrix.
-* `Matrix.IsControllable.eq_zero_of_vecMul_eq_smul`: a controllable pair has no left eigenvector
-  annihilating the input matrix.
-* `Matrix.mulVec_fromCols_surjective_of_notMem_spectrum_add_mul` gives surjectivity outside
-  the spectrum of any closed loop `A + B * F`.
-* `Matrix.notMem_spectrum_of_mulVec_fromCols_surjective` excludes `μ` from the spectrum of
-  every such quotient when the Hautus matrix at `μ` is surjective.
-* `Matrix.isObservable_iff_forall_mulVec_eq_smul`,
-  `Matrix.isControllable_iff_forall_vecMul_eq_smul`: over an algebraically closed field these
-  eigenvector conditions characterize observability and controllability.
-* `Matrix.isControllable_iff_forall_rank_fromCols`: controllability is equivalent to full row
-  rank of `[c I − A, B]` for every scalar `c` in an algebraically closed extension.
-* `Matrix.rank_fromRows_smul_one_sub_eq_rank_fromCols_transpose` identifies the rank of the
+* {forward}`Matrix.IsObservable.eq_zero_of_mulVec_eq_smul`: an observable pair has no eigenvector in
+  the kernel of the output matrix.
+* {forward}`Matrix.IsControllable.eq_zero_of_vecMul_eq_smul`: a controllable pair has no left
+  eigenvector annihilating the input matrix.
+* {forward}`Matrix.mulVec_fromCols_surjective_of_notMem_spectrum_add_mul` gives surjectivity outside
+  the spectrum of any closed loop $`A + B \cdot F`.
+* {forward}`Matrix.notMem_spectrum_of_mulVec_fromCols_surjective` excludes $`\mu` from the spectrum
+  of every such quotient when the Hautus matrix at $`\mu` is surjective.
+* {forward}`Matrix.isObservable_iff_forall_mulVec_eq_smul`,
+  {forward}`Matrix.isControllable_iff_forall_vecMul_eq_smul`: over an algebraically closed field
+  these eigenvector conditions characterize observability and controllability.
+* {forward}`Matrix.isControllable_iff_forall_rank_fromCols`: controllability is equivalent to full
+  row rank of $`[c I - A, B]` for every scalar $`c` in an algebraically closed extension.
+* {forward}`Matrix.rank_fromRows_smul_one_sub_eq_rank_fromCols_transpose` identifies the rank of the
   vertical Hautus matrix over a field with the horizontal rank for the transposed pair.
-* `Matrix.isObservable_iff_forall_rank_fromRows`: observability is equivalent to full column rank
-  of the vertical block with entries `c I − A` and `C` for every scalar `c` in an algebraically
-  closed extension.
+* {forward}`Matrix.isObservable_iff_forall_rank_fromRows`: observability is equivalent to full
+  column rank of the vertical block with entries $`c I - A` and $`C` for every scalar $`c` in an
+  algebraically closed extension.
 
 ## References
 
-* M. L. J. Hautus, *Controllability and observability conditions of linear autonomous systems*,
-  Indag. Math. **31** (1969), 443–448.
-* Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
+* M. L. J. Hautus, _Controllability and observability conditions of linear autonomous systems_,
+  Indag. Math. *31* (1969), 443–448.
+* Eduardo D. Sontag, _Mathematical Control Theory: Deterministic Finite Dimensional Systems_,
   second edition, Springer, 1998: Lemma 3.3.7.
 -/
 
@@ -71,7 +74,7 @@ section CommSemiring
 
 variable [CommSemiring R] {A : Matrix n n R}
 
-/-- An eigenvector of `A` in the kernel of `C` is unobservable. -/
+/-- An eigenvector of {lean}`A` in the kernel of {lean}`C` is unobservable. -/
 theorem mem_unobservableSubspace_of_mulVec_eq_smul {C : Matrix p n R} {c : R} {v : n → R}
     (hv : A *ᵥ v = c • v) (hC : C *ᵥ v = 0) : v ∈ unobservableSubspace A C := by
   refine le_unobservableSubspace (W := Submodule.span R {v}) (fun x hx => ?_) (fun x hx => ?_)
@@ -82,14 +85,14 @@ theorem mem_unobservableSubspace_of_mulVec_eq_smul {C : Matrix p n R} {c : R} {v
     rw [mulVec_smul, hv, smul_smul]
     exact Submodule.mem_span_singleton.2 ⟨a * c, rfl⟩
 
-/-- **Hautus test, easy direction.** An observable pair `(A, C)` has no eigenvector in the kernel
-of `C`. -/
+/-- *Hautus test, easy direction.* An observable pair $`(A, C)` has no eigenvector in the kernel
+of {lean}`C`. -/
 theorem IsObservable.eq_zero_of_mulVec_eq_smul {C : Matrix p n R} (h : IsObservable A C)
     {c : R} {v : n → R} (hv : A *ᵥ v = c • v) (hC : C *ᵥ v = 0) : v = 0 := by
   have hmem := mem_unobservableSubspace_of_mulVec_eq_smul hv hC
   rwa [(isObservable_iff A C).1 h, Submodule.mem_bot] at hmem
 
-/-- A left eigenvector of `A` annihilating the columns of `B` annihilates the reachable
+/-- A left eigenvector of {lean}`A` annihilating the columns of {lean}`B` annihilates the reachable
 subspace. -/
 theorem dotProduct_eq_zero_of_mem_reachableSubspace [Fintype m] {B : Matrix n m R} {c : R}
     {w : n → R} (hw : w ᵥ* A = c • w) (hB : w ᵥ* B = 0) {x : n → R}
@@ -100,8 +103,8 @@ theorem dotProduct_eq_zero_of_mem_reachableSubspace [Fintype m] {B : Matrix n m 
   · simp only [LinearMap.mem_ker, dotProductEquiv_apply_apply] at hy ⊢
     rw [dotProduct_mulVec, hw, smul_dotProduct, hy, smul_zero]
 
-/-- **Hautus test, easy direction.** A controllable pair `(A, B)` has no left eigenvector
-annihilating the columns of `B`. -/
+/-- *Hautus test, easy direction.* A controllable pair $`(A, B)` has no left eigenvector
+annihilating the columns of {lean}`B`. -/
 theorem IsControllable.eq_zero_of_vecMul_eq_smul [Fintype m] {B : Matrix n m R}
     (h : IsControllable A B) {c : R} {w : n → R} (hw : w ᵥ* A = c • w) (hB : w ᵥ* B = 0) :
     w = 0 := by
@@ -120,7 +123,8 @@ section CommRing
 
 variable [CommRing R] [Fintype m] {A : Matrix n n R} {B : Matrix n m R} {μ : R}
 
-/-- If `μ` lies outside the closed-loop spectrum, the Hautus matrix at `μ` is surjective. -/
+/-- If {lean}`μ` lies outside the closed-loop spectrum, the Hautus matrix at {lean}`μ` is
+surjective. -/
 theorem mulVec_fromCols_surjective_of_notMem_spectrum_add_mul {F : Matrix m n R}
     (h : μ ∉ spectrum R (A + B * F)) :
     Function.Surjective (fromCols (μ • 1 - A) B).mulVec := by
@@ -131,8 +135,8 @@ theorem mulVec_fromCols_surjective_of_notMem_spectrum_add_mul {F : Matrix m n R}
   rw [fromCols_mulVec_sumElim]
   simp only [sub_mulVec, add_mulVec, mulVec_neg, mulVec_mulVec, ← sub_eq_add_neg, sub_sub]
 
-/-- If a surjection `Q` intertwines `A` with `D` and annihilates the inputs, every scalar at
-which the Hautus matrix is surjective lies outside the spectrum of `D`. -/
+/-- If a surjection {lean}`Q` intertwines {lean}`A` with {lean}`D` and annihilates the inputs, every
+scalar at which the Hautus matrix is surjective lies outside the spectrum of {lean}`D`. -/
 theorem notMem_spectrum_of_mulVec_fromCols_surjective
     {ι : Type*} [Fintype ι] [DecidableEq ι] {D : Matrix ι ι R} {Q : Matrix ι n R}
     (hQ : Function.Surjective Q.mulVec) (hA : Q * A = D * Q) (hB : Q * B = 0)
@@ -151,8 +155,8 @@ section IsAlgClosed
 
 variable [Field K] [IsAlgClosed K] {A : Matrix n n K}
 
-/-- **Hautus test for observability.** Over an algebraically closed field, `(A, C)` is observable
-if and only if `A` has no eigenvector in the kernel of `C`. -/
+/-- *Hautus test for observability.* Over an algebraically closed field, $`(A, C)` is observable
+if and only if {lean}`A` has no eigenvector in the kernel of {lean}`C`. -/
 theorem isObservable_iff_forall_mulVec_eq_smul {C : Matrix p n K} :
     IsObservable A C ↔ ∀ (c : K) (v : n → K), A *ᵥ v = c • v → C *ᵥ v = 0 → v = 0 := by
   refine ⟨fun h c v hv hC => h.eq_zero_of_mulVec_eq_smul hv hC, fun h => ?_⟩
@@ -167,17 +171,17 @@ theorem isObservable_iff_forall_mulVec_eq_smul {C : Matrix p n K} :
   have hfw : A *ᵥ (w : n → K) = c • (w : n → K) := congrArg Subtype.val hw.apply_eq_smul
   exact hw.2 (Subtype.ext (h c w hfw (mulVec_eq_zero_of_mem_unobservableSubspace w.property)))
 
-/-- **Hautus test for controllability.** Over an algebraically closed field, `(A, B)` is
-controllable if and only if `A` has no left eigenvector annihilating the columns of `B`. -/
+/-- *Hautus test for controllability.* Over an algebraically closed field, $`(A, B)` is controllable
+if and only if {lean}`A` has no left eigenvector annihilating the columns of {lean}`B`. -/
 theorem isControllable_iff_forall_vecMul_eq_smul [Fintype m] {B : Matrix n m K} :
     IsControllable A B ↔ ∀ (c : K) (w : n → K), w ᵥ* A = c • w → w ᵥ* B = 0 → w = 0 := by
   rw [← transpose_transpose A, ← transpose_transpose B,
     ← isObservable_iff_isControllable_transpose, isObservable_iff_forall_mulVec_eq_smul]
   simp only [mulVec_transpose, transpose_transpose]
 
-/-- **Hautus rank test.** Over an algebraically closed field, `(A, B)` is controllable if and
-only if the horizontal block matrix `[c I − A, B]` has rank `Fintype.card n`
-for every scalar `c` (Sontag, Lemma 3.3.7). -/
+/-- *Hautus rank test.* Over an algebraically closed field, $`(A, B)` is controllable if and
+only if the horizontal block matrix $`[c I - A, B]` has rank {lean}`Fintype.card n`
+for every scalar $`c` (Sontag, Lemma 3.3.7). -/
 theorem isControllable_iff_forall_rank_fromCols_of_isAlgClosed [Fintype m] {B : Matrix n m K} :
     IsControllable A B ↔ ∀ c : K, (fromCols (c • (1 : Matrix n n K) - A) B).rank =
       Fintype.card n := by
@@ -188,9 +192,9 @@ theorem isControllable_iff_forall_rank_fromCols_of_isAlgClosed [Fintype m] {B : 
   simp only [← Sum.elim_zero_zero, Sum.elim_eq_iff, sub_eq_zero, and_imp]
   exact ⟨fun h c w hw => h c w hw.symm, fun h c w hw => h c w hw.symm⟩
 
-/-- **Hautus rank test for observability.** Over an algebraically closed field, `(A, C)` is
-observable if and only if the vertical block with entries `c I − A` and `C` has full column
-rank for every scalar `c`. -/
+/-- *Hautus rank test for observability.* Over an algebraically closed field, $`(A, C)` is
+observable if and only if the vertical block with entries $`c I - A` and {lean}`C` has full column
+rank for every scalar $`c`. -/
 theorem isObservable_iff_forall_rank_fromRows_of_isAlgClosed {C : Matrix p n K} :
     IsObservable A C ↔ ∀ c : K, (fromRows (c • 1 - A) C).rank = Fintype.card n := by
   rw [isObservable_iff_forall_mulVec_eq_smul]
@@ -203,8 +207,8 @@ theorem isObservable_iff_forall_rank_fromRows_of_isAlgClosed {C : Matrix p n K} 
 end IsAlgClosed
 
 omit [Fintype n] in
-/-- Over a field, the vertical Hautus matrix for `(A, C)` and the horizontal Hautus matrix
-for `(Aᵀ, Cᵀ)` have the same rank at each scalar `c`. -/
+/-- Over a field, the vertical Hautus matrix for $`(A, C)` and the horizontal Hautus matrix
+for $`(A^T, C^T)` have the same rank at each scalar {lean}`c`. -/
 theorem rank_fromRows_smul_one_sub_eq_rank_fromCols_transpose
     {L : Type*} [Field L] [Finite n] [Finite p]
     (A : Matrix n n L) (C : Matrix p n L) (c : L) :
@@ -216,9 +220,9 @@ section Field
 
 variable [Field K] {A : Matrix n n K} {L : Type*} [Field L] [Algebra K L] [IsAlgClosed L]
 
-/-- **Hautus rank test for controllability.** A pair `(A, B)` over `K` is controllable if and
-only if the horizontal block matrix `[c I − A, B]` has full row rank for every `c` in an
-algebraically closed extension `L`, with entries mapped along `algebraMap K L`. -/
+/-- *Hautus rank test for controllability.* A pair $`(A, B)` over {lean}`K` is controllable if and
+only if the horizontal block matrix $`[c I - A, B]` has full row rank for every $`c` in an
+algebraically closed extension {lean}`L`, with entries mapped along {lean}`algebraMap K L`. -/
 theorem isControllable_iff_forall_rank_fromCols [Fintype m] {B : Matrix n m K} :
     IsControllable A B ↔ ∀ c : L,
       (fromCols (c • 1 - A.map (algebraMap K L)) (B.map (algebraMap K L))).rank =
@@ -227,9 +231,9 @@ theorem isControllable_iff_forall_rank_fromCols [Fintype m] {B : Matrix n m K} :
   rw [isControllable_iff_rank_ctrbMatrix, isControllable_iff_rank_ctrbMatrix,
     ← ctrbMatrix_map, rank_map]
 
-/-- **Hautus rank test for observability.** A pair `(A, C)` over `K` is observable if and
-only if the vertical block with entries `c I − A` and `C` has full column rank for every `c` in an
-algebraically closed extension `L`, with entries mapped along `algebraMap K L`. -/
+/-- *Hautus rank test for observability.* A pair $`(A, C)` over {lean}`K` is observable if and only
+if the vertical block with entries $`c I - A` and {lean}`C` has full column rank for every $`c` in
+an algebraically closed extension {lean}`L`, with entries mapped along {lean}`algebraMap K L`. -/
 theorem isObservable_iff_forall_rank_fromRows [Finite p] {C : Matrix p n K} :
     IsObservable A C ↔ ∀ c : L,
       (fromRows (c • 1 - A.map (algebraMap K L)) (C.map (algebraMap K L))).rank =

@@ -11,50 +11,55 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Amitsur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic coefficients of families of matrix representations
 
-Let `O` be a commutative ring, `L` a commutative `O`-algebra, `B` a commutative `L`-algebra, `Y`
-a type, and `u_x : G →* M_σ(L)` (`x ∈ Y`) a family of matrix representations of a monoid `G` over
-`L`. Let `S` be an `O`-subalgebra of the families `Y → B`. If `S` contains the families of the
-coefficients of the characteristic polynomials of the `u_x(g)`, mapped to `B`, then it contains
-those of the images `u_x(w)` of every element `w` of the monoid algebra `O[G]`
-(`TauCeti.algebraMap_charpoly_coeff_lift_mem`), and in particular the families of the determinants
-`x ↦ det (∑_g θ_g (u_x(g) - 1))` (`TauCeti.algebraMap_det_linearCombination_sub_one_mem`).
+Let $`O` be a commutative ring, $`L` a commutative $`O`-algebra, $`B` a commutative $`L`-algebra,
+$`Y` a type, and $`u_x`, a monoid homomorphism from $`G` to $`M_\sigma(L)`, ($`x \in Y`) a family of
+matrix representations of a monoid $`G` over $`L`. Let $`S` be an $`O`-subalgebra of the families
+$`Y \to B`. If $`S` contains the families of the coefficients of the characteristic polynomials of
+the $`u_x(g)`, mapped to $`B`, then it contains those of the images $`u_x(w)` of every element $`w`
+of the monoid algebra $`O[G]` ({forward}`TauCeti.algebraMap_charpoly_coeff_lift_mem`), and in
+particular the families of the determinants $`x \mapsto \det (\sum_g \theta_g (u_x(g) - 1))`
+({forward}`TauCeti.algebraMap_det_linearCombination_sub_one_mem`).
 
 The proof applies Amitsur's theorem for the image of a monoid algebra
-(`TauCeti.charpoly_coeff_lift_mem`) to the family of the `u_x` as one representation by matrices
-over the product ring `Y → B` (`TauCeti.familyMatrixRep`), whose characteristic polynomials are
-the families of the componentwise characteristic polynomials
-(`TauCeti.charpoly_coeff_lift_familyMatrixRep`).
+({name}`TauCeti.charpoly_coeff_lift_mem`) to the family of the $`u_x` as one representation by
+matrices over the product ring $`Y \to B` ({forward}`TauCeti.familyMatrixRep`), whose characteristic
+polynomials are the families of the componentwise characteristic polynomials
+({forward}`TauCeti.charpoly_coeff_lift_familyMatrixRep`).
 
 ## Main definitions
 
-* `TauCeti.familyMatrixRep`: the family of the `u_x` as one representation of `G` by matrices
-  over `Y → B`.
+* {forward}`TauCeti.familyMatrixRep`: the family of the $`u_x` as one representation of $`G` by
+  matrices over $`Y \to B`.
 
 ## Main results
 
-* `TauCeti.map_evalRingHom_lift_familyMatrixRep`: evaluating the image of `w` under
-  `familyMatrixRep u` at `x` gives `u_x(w)` mapped to `B`.
-* `TauCeti.trace_lift_familyMatrixRep`, `TauCeti.det_lift_familyMatrixRep`: the traces and
-  determinants of `familyMatrixRep u` are the families of the traces and determinants of the
-  `u_x(w)`.
-* `TauCeti.charpoly_coeff_lift_familyMatrixRep`: the characteristic polynomials of
-  `familyMatrixRep u` are the families of the characteristic polynomials of the `u_x(w)`.
+* {forward}`TauCeti.map_evalRingHom_lift_familyMatrixRep`: evaluating the image of $`w` under
+  {forward}`TauCeti.familyMatrixRep` applied to $`u` at $`x` gives $`u_x(w)` mapped to $`B`.
+* {forward}`TauCeti.trace_lift_familyMatrixRep`, {forward}`TauCeti.det_lift_familyMatrixRep`: the
+  traces and determinants of {forward}`TauCeti.familyMatrixRep` applied to $`u` are the families of
+  the traces and determinants of the $`u_x(w)`.
+* {forward}`TauCeti.charpoly_coeff_lift_familyMatrixRep`: the characteristic polynomials of
+  {forward}`TauCeti.familyMatrixRep` applied to $`u` are the families of the characteristic
+  polynomials of the $`u_x(w)`.
 
-* `TauCeti.algebraMap_charpoly_coeff_lift_mem`,
-  `TauCeti.algebraMap_det_linearCombination_sub_one_mem`: the
-  families of characteristic coefficients and of determinants of `u_x(w)`, `w` in the monoid
-  algebra, lie in `S`.
+* {forward}`TauCeti.algebraMap_charpoly_coeff_lift_mem`,
+  {forward}`TauCeti.algebraMap_det_linearCombination_sub_one_mem`: the
+  families of characteristic coefficients and of determinants of $`u_x(w)`, $`w` in the monoid
+  algebra, lie in $`S`.
 
 ## References
 
-* S. A. Amitsur, *On the characteristic polynomial of a sum of matrices*, Linear and Multilinear
-  Algebra **8** (1980), no. 3, 177–182.
-* The determinant families follow `New.Selmer.C_det_linearCombination_mem`
-  (`src/New/Congruences/FirstOrder/RibetLemma.lean`) in grh-lean
+* S. A. Amitsur, _On the characteristic polynomial of a sum of matrices_, Linear and Multilinear
+  Algebra *8* (1980), no. 3, 177–182.
+* The determinant families follow the source's lemma on the determinants of linear combinations
+  (src/New/Congruences/FirstOrder/RibetLemma.lean) in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -68,21 +73,22 @@ variable {O L B Y G σ : Type*} [CommRing O] [CommRing L] [Algebra O L] [CommRin
   [Algebra O B] [IsScalarTower O L B] [Fintype σ] [DecidableEq σ] [Monoid G]
   {S : Subalgebra O (Y → B)}
 
-/-- The family `x ↦ u_x` of matrix representations, with entries mapped to `B`, as one
-representation of `G` by matrices over the families `Y → B`. -/
+/-- The family $`x \mapsto u_x` of matrix representations, with entries mapped to {lean}`B`, as one
+representation of {lean}`G` by matrices over the families $`Y \to B`. -/
 noncomputable def familyMatrixRep (u : Y → G →* Matrix σ σ L) :
     G →* Matrix σ σ (Y → B) :=
   (Matrix.piRingEquiv.symm : _ ≃+* Matrix σ σ (Y → B)).toMonoidHom.comp
     (MonoidHom.pi fun x ↦ ((algebraMap L B).mapMatrix : Matrix σ σ L →+* _).toMonoidHom.comp (u x))
 
-/-- The entries of `familyMatrixRep u g` are, at each `x`, those of `u_x(g)` mapped to `B`. -/
+/-- The entries of {lean}`familyMatrixRep (B := B) u g` are, at each {lean}`x`, those of $`u_x(g)`
+mapped to {lean}`B`. -/
 @[simp]
 theorem familyMatrixRep_apply (u : Y → G →* Matrix σ σ L) (g : G) (i j : σ) (x : Y) :
     familyMatrixRep (B := B) u g i j x = algebraMap L B (u x g i j) := by
   simp [familyMatrixRep]
 
-/-- The entries of the image of `w ∈ O[G]` under `familyMatrixRep u` are, at each `x`, those of
-`u_x(w)` mapped to `B`. -/
+/-- The entries of the image of $`w \in O[G]` under {forward}`TauCeti.familyMatrixRep` applied to
+$`u` are, at each {lean}`x`, those of $`u_x(w)` mapped to {lean}`B`. -/
 @[simp]
 theorem lift_familyMatrixRep_apply (u : Y → G →* Matrix σ σ L) (w : MonoidAlgebra O G)
     (i j : σ) (x : Y) :
@@ -94,24 +100,24 @@ theorem lift_familyMatrixRep_apply (u : Y → G →* Matrix σ σ L) (w : Monoid
   | zero => simp
   | single_add a b f _ _ ih => simp [ih, hC]
 
-/-- Evaluating the image of `w ∈ O[G]` under `familyMatrixRep u` at `x` gives `u_x(w)` mapped to
-`B`. -/
+/-- Evaluating the image of $`w \in O[G]` under {forward}`TauCeti.familyMatrixRep` applied to $`u`
+at {lean}`x` gives $`u_x(w)` mapped to {lean}`B`. -/
 theorem map_evalRingHom_lift_familyMatrixRep (u : Y → G →* Matrix σ σ L)
     (w : MonoidAlgebra O G) (x : Y) :
     (MonoidAlgebra.lift O _ G (familyMatrixRep (B := B) u) w).map (Pi.evalRingHom _ x) =
       (MonoidAlgebra.lift O _ G (u x) w).map (algebraMap L B) :=
   Matrix.ext fun i j ↦ lift_familyMatrixRep_apply u w i j x
 
-/-- The trace of the image of `w ∈ O[G]` under `familyMatrixRep u` is the family of the traces
-of the `u_x(w)`, mapped to `B`. -/
+/-- The trace of the image of $`w \in O[G]` under {forward}`TauCeti.familyMatrixRep` applied to $`u`
+is the family of the traces of the $`u_x(w)`, mapped to {lean}`B`. -/
 theorem trace_lift_familyMatrixRep (u : Y → G →* Matrix σ σ L) (w : MonoidAlgebra O G) :
     (MonoidAlgebra.lift O _ G (familyMatrixRep (B := B) u) w).trace =
       fun x ↦ algebraMap L B (MonoidAlgebra.lift O _ G (u x) w).trace := by
   funext x
   simp [Matrix.trace]
 
-/-- The determinant of the image of `w ∈ O[G]` under `familyMatrixRep u` is the family of the
-determinants of the `u_x(w)`, mapped to `B`. -/
+/-- The determinant of the image of $`w \in O[G]` under {forward}`TauCeti.familyMatrixRep` applied
+to $`u` is the family of the determinants of the $`u_x(w)`, mapped to {lean}`B`. -/
 theorem det_lift_familyMatrixRep (u : Y → G →* Matrix σ σ L) (w : MonoidAlgebra O G) :
     (MonoidAlgebra.lift O _ G (familyMatrixRep (B := B) u) w).det =
       fun x ↦ algebraMap L B (MonoidAlgebra.lift O _ G (u x) w).det := by
@@ -121,8 +127,9 @@ theorem det_lift_familyMatrixRep (u : Y → G →* Matrix σ σ L) (w : MonoidAl
   rwa [RingHom.mapMatrix_apply, map_evalRingHom_lift_familyMatrixRep, ← RingHom.mapMatrix_apply,
     ← RingHom.map_det, Pi.evalRingHom_apply] at h
 
-/-- The characteristic polynomial of the image of `w ∈ O[G]` under `familyMatrixRep u` is the
-family of the characteristic polynomials of the `u_x(w)`, mapped to `B`. -/
+/-- The characteristic polynomial of the image of $`w \in O[G]` under
+{forward}`TauCeti.familyMatrixRep` applied to $`u` is the family of the characteristic polynomials
+of the $`u_x(w)`, mapped to {lean}`B`. -/
 theorem charpoly_coeff_lift_familyMatrixRep (u : Y → G →* Matrix σ σ L)
     (w : MonoidAlgebra O G) (n : ℕ) :
     (MonoidAlgebra.lift O _ G (familyMatrixRep (B := B) u) w).charpoly.coeff n =
@@ -133,9 +140,9 @@ theorem charpoly_coeff_lift_familyMatrixRep (u : Y → G →* Matrix σ σ L)
   rw [map_evalRingHom_lift_familyMatrixRep, charpoly_map] at h
   simpa [Polynomial.coeff_map] using h.symm
 
-/-- If `S` contains the families of the coefficients of the characteristic polynomials of the
-`u_x(g)`, mapped to `B`, then it contains those of the image `u_x(w)` of every element
-`w` of the monoid algebra `O[G]`. -/
+/-- If {lean}`S` contains the families of the coefficients of the characteristic polynomials of the
+$`u_x(g)`, mapped to {lean}`B`, then it contains those of the image $`u_x(w)` of every element
+{lean}`w` of the monoid algebra $`O[G]`. -/
 theorem algebraMap_charpoly_coeff_lift_mem (u : Y → G →* Matrix σ σ L)
     (hS : ∀ g n, (fun x ↦ algebraMap L B ((u x g).charpoly.coeff n)) ∈ S)
     (w : MonoidAlgebra O G) (n : ℕ) :
@@ -147,9 +154,9 @@ theorem algebraMap_charpoly_coeff_lift_mem (u : Y → G →* Matrix σ σ L)
   rw [h]
   simpa only [MonoidAlgebra.lift_of] using hS g k
 
-/-- If `S` contains the families of the coefficients of the characteristic polynomials of the
-`u_x(g)`, mapped to `B`, then it contains the families of the determinants
-`x ↦ det (∑_g θ_g (u_x(g) - 1))` of all `O`-linear combinations. -/
+/-- If {lean}`S` contains the families of the coefficients of the characteristic polynomials of the
+$`u_x(g)`, mapped to {lean}`B`, then it contains the families of the determinants
+$`x \mapsto \det (\sum_g \theta_g (u_x(g) - 1))` of all {lean}`O`-linear combinations. -/
 theorem algebraMap_det_linearCombination_sub_one_mem (u : Y → G →* Matrix σ σ L)
     (hS : ∀ g n, (fun x ↦ algebraMap L B ((u x g).charpoly.coeff n)) ∈ S) (θ : G →₀ O) :
     (fun x ↦ algebraMap L B

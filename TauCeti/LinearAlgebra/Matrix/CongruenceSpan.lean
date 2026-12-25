@@ -11,48 +11,57 @@ public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix Congruence Spans
 
-Given a matrix `M : Matrix d d B` and an ideal `I : Ideal B` over an `S`-algebra `B`, we define
-`Matrix.natCongruentSet S M I` as the set of vectors `y : d → S` whose image
-`M *ᵥ (algebraMap S B ∘ y)` is congruent modulo `I` to a vector with entries in `ℕ`. Whenever an
-invertible matrix `V : (Matrix d d R)ˣ` and its inverse have `c`-multiples approximated modulo `I`
-by matrices over `S`, every `c ^ 2 • x` lies in
-`Submodule.span S (natCongruentSet S (V.val.map ev) I)`. These spans feed into Dwork-style
-radius estimates for Frobenius matrices over formal power series (specialized in
-`TauCeti.RingTheory.PowerSeries.Matrix.CongruenceSpan`).
+Given a matrix {forward_lean}`M : Matrix d d B` and an ideal {forward_lean}`I : Ideal B` over an
+$`S`-algebra $`B`, we define {forward}`Matrix.natCongruentSet` applied to $`S`, $`M` and $`I` as
+the set of vectors $`y : d \to S` whose image
+$`M \mathbin{*_v} (\operatorname{algebraMap}(S, B) \circ y)` is congruent modulo $`I` to a
+vector with entries in $`\mathbb{N}`. Whenever an invertible matrix $`V`, a unit of the ring of
+$`d \times d` matrices over $`R` and its inverse have $`c`-multiples approximated
+modulo $`I` by matrices over $`S`, every $`c^2 \cdot x` lies in
+$`\operatorname{span}_S(\operatorname{natCongruentSet}(S, \operatorname{ev}(V), I))`. These spans
+feed into Dwork-style radius estimates for Frobenius matrices over formal power series (specialized
+in {module -checked}`TauCeti.RingTheory.PowerSeries.Matrix.CongruenceSpan`).
 
 ## Main definitions
 
-* `Matrix.natCongruentSet`, `Matrix.mem_natCongruentSet`: vectors `y : d → S` with
-  `M *ᵥ (algebraMap S B ∘ y)` congruent modulo `I` to a vector in `ℕ ^ d`.
+* {forward}`Matrix.natCongruentSet`, {forward}`Matrix.mem_natCongruentSet`: vectors $`y : d \to S`
+  with $`M \mathbin{*_v} (\operatorname{algebraMap}(S, B) \circ y)` congruent modulo $`I` to a
+  vector in $`\mathbb{N}^d`.
 
 ## Main results
 
-* `Matrix.mulVec_mem_span_natCongruentSet_of_mul_eq_natCast`: if
-  `M.map (Ideal.Quotient.mk I) * M'.map ((Ideal.Quotient.mk I).comp (algebraMap S B)) = (r : ℕ)`,
-  then `M' *ᵥ y` lies in `Submodule.span S (natCongruentSet S M I)`.
-* `AlgHom.sq_nsmul_mem_span_natCongruentSet`: `c ^ 2 • x` lies in the `S`-span of
-  `natCongruentSet S (V.val.map ev) I` when `c • ev` of `V` and `V⁻¹` are approximated in `S`.
+* {forward}`Matrix.mulVec_mem_span_natCongruentSet_of_mul_eq_natCast`: if
+  $`(M \bmod I) \cdot (\operatorname{algebraMap}(S, B)(M') \bmod I) = r` for some
+  $`r \in \mathbb{N}`, then $`M' \mathbin{*_v} y` lies in
+  $`\operatorname{span}_S(\operatorname{natCongruentSet}(S, M, I))`.
+* {forward}`AlgHom.sq_nsmul_mem_span_natCongruentSet`: $`c^2 \cdot x` lies in the $`S`-span of
+  $`\operatorname{natCongruentSet}(S, \operatorname{ev}(V), I)` when $`c \cdot ev` of $`V` and
+  $`V^{-1}` are approximated in $`S`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006), on Dwork-style
+* M. Kisin, _Crystalline representations and F-crystals_, Progr. Math. 253 (2006), on Dwork-style
   Frobenius radius factorizations.
-* Adapted from `New.Lift.Chart.natCongruentSet` and `New.Lift.Chart.pow_smul_mem_span_of_unit` of
-  grh-lean (https://github.com/lsernau/grh-lean, `src/Lib/PadicHodge/RadiusLemma.lean`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), generalized to arbitrary commutative rings, `S`-algebras, and
-  ideals.
+* Adapted from the source's definition of the set of congruent vectors and the source's lemma on
+  power multiples lying in the span of grh-lean (https://github.com/lsernau/grh-lean,
+  [src/Lib/PadicHodge/RadiusLemma.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicHodge/RadiusLemma.lean),
+  Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary commutative rings,
+  $`S`-algebras, and ideals.
 -/
 
 public section
 
 namespace Matrix
 
-/-- Vectors `y : d → S` for which `M *ᵥ (algebraMap S B ∘ y)` is congruent modulo `I : Ideal B` to
-a vector with entries in `ℕ`. -/
+/-- Vectors $`y : d \to S` for which $`M \mathbin{*_v} (\operatorname{algebraMap}(S, B) \circ y)` is
+congruent modulo {lean}`I : Ideal B` to a vector with entries in $`\mathbb{N}`. -/
 def natCongruentSet (S : Type*) {B : Type*} [CommSemiring S] [CommRing B] [Algebra S B]
     {d : Type*} [Fintype d] (M : Matrix d d B) (I : Ideal B) : Set (d → S) :=
   {y : d → S | ∃ r : d → ℕ, ∀ i : d, (M *ᵥ (algebraMap S B ∘ y)) i - (r i : B) ∈ I}
@@ -64,8 +73,9 @@ theorem mem_natCongruentSet {S B : Type*} [CommSemiring S] [CommRing B] [Algebra
       ∃ r : d → ℕ, ∀ i : d, (M *ᵥ (algebraMap S B ∘ y)) i - (r i : B) ∈ I :=
   Iff.rfl
 
-/-- If the product of `M : Matrix d d B` and `M' : Matrix d d S` is congruent modulo `I` to the
-natural scalar matrix `r : ℕ`, then `M' *ᵥ y` lies in the `S`-span of `natCongruentSet S M I`. -/
+/-- If the product of {lean}`M : Matrix d d B` and {lean}`M' : Matrix d d S` is congruent modulo
+{lean}`I` to the natural scalar matrix $`r : \mathbb{N}`, then {lean}`M' *ᵥ y` lies in the
+{lean}`S`-span of {lean}`natCongruentSet S M I`. -/
 theorem mulVec_mem_span_natCongruentSet_of_mul_eq_natCast {S B : Type*} [CommSemiring S]
     [CommRing B] [Algebra S B] {d : Type*} [Fintype d] [DecidableEq d]
     (M : Matrix d d B) (I : Ideal B) (M' : Matrix d d S) (r : ℕ)
@@ -97,9 +107,10 @@ namespace AlgHom
 
 open Matrix
 
-/-- If `ev : R →ₐ[S] B`, `I : Ideal B`, and `V : (Matrix d d R)ˣ` satisfy that every entry of
-`c • ev V` and `c • ev V⁻¹` is congruent modulo `I` to an element of `S`, then `c ^ 2 • x` lies in
-`Submodule.span S (Matrix.natCongruentSet S (V.val.map ev) I)` for every `x : d → S`. -/
+/-- If {lean}`ev : R →ₐ[S] B`, {lean}`I : Ideal B`, and {lean}`V : (Matrix d d R)ˣ` satisfy that
+every entry of $`c \cdot ev V` and $`c \cdot ev V^{-1}` is congruent modulo {lean}`I` to an element
+of {lean}`S`, then $`c^2 \cdot x` lies in
+{lean}`Submodule.span S (Matrix.natCongruentSet S (V.val.map ev) I)` for every $`x : d \to S`. -/
 theorem sq_nsmul_mem_span_natCongruentSet {S R B : Type*} [CommRing S] [Semiring R] [CommRing B]
     [Algebra S R] [Algebra S B] {d : Type*} [Fintype d] [DecidableEq d]
     (ev : R →ₐ[S] B) (I : Ideal B) (V : (Matrix d d R)ˣ) {c : ℕ}

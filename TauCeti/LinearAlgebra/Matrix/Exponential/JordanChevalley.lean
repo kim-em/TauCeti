@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.JordanChevalley.Matrix
 public import TauCeti.RingTheory.Nilpotent.Log
 
+set_option doc.verso true
+
 /-!
 # Finite logarithms and the multiplicative Jordan decomposition
 

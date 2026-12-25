@@ -7,25 +7,31 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Circulant
 public import Mathlib.LinearAlgebra.Matrix.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a scaled translation matrix
 
-For an additive group `n`, `k : n` and a scalar `a`, the circulant matrix
-`circulant (Pi.single k a)` has the single nonzero entry `a` in each column `j`, in row `k + j`.
-It is `a` times the permutation matrix of the left translation by `k`, so its determinant is the
-sign of that translation times `a ^ card n`. When `n` has odd order, every translation has odd
-order, hence is an even permutation, and the determinant is `a ^ card n`.
+For an additive group $`n`, $`k : n` and a scalar $`a`, the circulant matrix
+$`\operatorname{circulant}(\operatorname{Pi.single}(k, a))` has the single nonzero entry $`a` in
+each column $`j`, in row $`k + j`.
+It is $`a` times the permutation matrix of the left translation by $`k`, so its determinant is the
+sign of that translation times $`a^{\operatorname{card}(n)}`. When $`n` has odd order, every
+translation has odd order, hence is an even permutation, and the determinant is
+$`a^{\operatorname{card}(n)}`.
 
-Such matrices arise as leading terms: the matrix of multiplication by `c y ^ k` in
-`R[X]/(X ^ n - a)`, in the basis `1, y, …, y ^ (n - 1)`, is `c` times the translation by `k`
-up to the factors `a` above the diagonal.
+Such matrices arise as leading terms: the matrix of multiplication by $`c y^k` in
+$`R[X]/(X^n - a)`, in the basis $`1, y, \ldots, y^{n - 1}`, is $`c` times the translation by $`k`
+up to the factors $`a` above the diagonal.
 
 ## Main results
 
-* `Matrix.det_circulant_single`: `det (circulant (Pi.single k a)) = sign (k + ·) * a ^ card n`.
-* `Matrix.det_circulant_single_of_odd_card`: for `n` of odd order, the determinant is
-  `a ^ card n`.
+* {forward}`Matrix.det_circulant_single`:
+  $`\det(\operatorname{circulant}(\operatorname{Pi.single}(k, a))) = \operatorname{sign}(k + \cdot) \cdot a^{\operatorname{card}(n)}`.
+* {forward}`Matrix.det_circulant_single_of_odd_card`: for $`n` of odd order, the determinant is
+  $`a^{\operatorname{card}(n)}`.
 -/
 
 public section
@@ -34,9 +40,9 @@ namespace Matrix
 
 variable {α n : Type*} [CommRing α] [Fintype n] [DecidableEq n] [AddGroup n]
 
-/-- The scaled translation matrix `circulant (Pi.single k a)` is `a` times the permutation matrix
-of the left translation by `k`, so its determinant is the sign of that translation times
-`a ^ card n`. -/
+/-- The scaled translation matrix {lean}`circulant (Pi.single k a)` is {lean}`a` times the
+permutation matrix of the left translation by {lean}`k`, so its determinant is the sign of that
+translation times $`a^{\operatorname{card}(n)}`. -/
 theorem det_circulant_single (k : n) (a : α) :
     (circulant (Pi.single k a)).det = Equiv.Perm.sign (Equiv.addLeft k) * a ^ Fintype.card n := by
   have h : circulant (Pi.single k a) = a • (Equiv.addLeft k)⁻¹.permMatrix α := by
@@ -44,8 +50,9 @@ theorem det_circulant_single (k : n) (a : α) :
     simp [Pi.single_apply, PEquiv.toMatrix_apply, sub_eq_iff_eq_add, neg_add_eq_iff_eq_add]
   rw [h, det_smul, det_permutation, Equiv.Perm.sign_inv, mul_comm]
 
-/-- Over an additive group of odd order, the translation matrix `circulant (Pi.single k a)` has
-determinant `a ^ card n`: the translation by `k` has odd order, so it is an even permutation. -/
+/-- Over an additive group of odd order, the translation matrix {lean}`circulant (Pi.single k a)`
+has determinant $`a^{\operatorname{card}(n)}`: the translation by {lean}`k` has odd order, so it is
+an even permutation. -/
 theorem det_circulant_single_of_odd_card (hn : Odd (Fintype.card n)) (k : n) (a : α) :
     (circulant (Pi.single k a)).det = a ^ Fintype.card n := by
   have hpow : Equiv.Perm.sign (Equiv.addLeft k) ^ Fintype.card n = 1 := by

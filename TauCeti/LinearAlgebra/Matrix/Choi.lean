@@ -7,25 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Vec
 import Mathlib.LinearAlgebra.Matrix.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choi matrices
 
-The Choi matrix uses `Matrix.comp` to flatten the block matrix of images of the
-input matrix units. Its indices agree with the column stacking of `Matrix.vec`,
-with the input index first. Choi matrices respect pointwise zero, addition, finite sums
-and scalar multiplication. They determine linear maps with finite input index types and
-arbitrary output index types.
-`choiMatrixAddEquiv` reconstructs such a linear map from the blocks of its Choi matrix.
+The Choi matrix uses {name}`Matrix.comp` to flatten the block matrix of images of the input matrix
+units. Its indices agree with the column stacking of {name}`Matrix.vec`, with the input index first.
+Choi matrices respect pointwise zero, addition, finite sums and scalar multiplication. They
+determine linear maps with finite input index types and arbitrary output index types.
+{forward (full := TauCeti.choiMatrixAddEquiv)}`choiMatrixAddEquiv` reconstructs such a linear map
+from the blocks of its Choi matrix.
 
-For a map `X ↦ A * X * B`, the Choi matrix is the outer product of `A.vec`
-and `(Bᵀ).vec`. For a Kraus summand, the second factor is the entrywise conjugate
-of the first. This identity relates Kraus decompositions to decompositions of
-positive semidefinite Choi matrices into outer products.
+For a map $`X \mapsto A \cdot X \cdot B`, the Choi matrix is the outer product of
+$`\operatorname{vec}(A)` and $`\operatorname{vec}(B^{\mathsf{T}})`. For a Kraus summand, the second
+factor is the entrywise conjugate of the first. This identity relates Kraus decompositions to
+decompositions of positive semidefinite Choi matrices into outer products.
 
 ## References
 
-* M.-D. Choi, *Completely positive linear maps on complex matrices*, Linear Algebra and
+* M.-D. Choi, _Completely positive linear maps on complex matrices_, Linear Algebra and
   its Applications 10 (1975), 285–290, proof of Theorem 1 (p. 286), used to state Theorem 2.
 -/
 
@@ -47,7 +50,7 @@ theorem choiMatrix_def {m n R : Type*} [DecidableEq n] [Zero R] [One R]
   simp only [choiMatrix]
 
 /-- The first coordinates select an input matrix unit, and the second coordinates select an
-entry of its image under `Φ`. -/
+entry of its image under {lean}`Φ`. -/
 @[simp]
 theorem choiMatrix_apply {m n R : Type*} [DecidableEq n] [Zero R] [One R]
     (Φ : Matrix n n R → Matrix m m R) (p q : n × m) :
@@ -101,7 +104,7 @@ noncomputable def choiMatrixAddEquiv {m n R : Type*} [Finite n] [Semiring R] :
     (AddEquiv.curry n n (Matrix m m R)).trans <|
       Matrix.ofAddEquiv.trans (Matrix.compAddEquiv n n m m R)
 
-/-- The forward direction of `choiMatrixAddEquiv` forms the Choi matrix. -/
+/-- The forward direction of {name}`choiMatrixAddEquiv` forms the Choi matrix. -/
 @[simp]
 theorem choiMatrixAddEquiv_apply {m n R : Type*} [Finite n] [DecidableEq n]
     [Semiring R] (Φ : Matrix n n R →ₗ[R] Matrix m m R) :
@@ -111,7 +114,7 @@ theorem choiMatrixAddEquiv_apply {m n R : Type*} [Finite n] [DecidableEq n]
   rintro ⟨i, a⟩ ⟨j, b⟩
   simp [choiMatrixAddEquiv, Function.curry, Matrix.stdBasis_eq_single]
 
-/-- The Choi matrix of the linear map reconstructed from `C` is `C`. -/
+/-- The Choi matrix of the linear map reconstructed from {lean}`C` is {lean}`C`. -/
 @[simp]
 theorem choiMatrix_choiMatrixAddEquiv_symm {m n R : Type*} [Finite n] [DecidableEq n]
     [Semiring R] (C : Matrix (n × m) (n × m) R) :
@@ -141,7 +144,7 @@ theorem choiMatrix_inj {m n R : Type*} [Finite n] [DecidableEq n] [Semiring R]
     choiMatrix Φ = choiMatrix Ψ ↔ Φ = Ψ :=
   choiMatrix_injective.eq_iff
 
-/-- The reconstructed linear map sends the `(i, j)` matrix unit to the `(i, j)` block. -/
+/-- The reconstructed linear map sends the $`(i, j)` matrix unit to the $`(i, j)` block. -/
 @[simp]
 theorem choiMatrixAddEquiv_symm_apply_single {m n R : Type*} [Finite n] [DecidableEq n]
     [Semiring R] (C : Matrix (n × m) (n × m) R) (i j : n) :
@@ -158,7 +161,8 @@ namespace Matrix
 
 -- The proof needs the zero of the sums and the zero absorbed by multiplication to be the same
 -- element.
-/-- The Choi matrix of `X ↦ A * X * B` is the outer product of `A.vec` and `(Bᵀ).vec`. -/
+/-- The Choi matrix of $`X \mapsto A \cdot X \cdot B` is the outer product of {lean}`A.vec` and
+{lean}`(Bᵀ).vec`. -/
 theorem choiMatrix_mul_mul {m n R : Type*} [Fintype n] [DecidableEq n]
     [NonAssocSemiring R] (A : Matrix m n R) (B : Matrix n m R) :
     TauCeti.choiMatrix (fun X : Matrix n n R => A * X * B) =
@@ -172,8 +176,8 @@ theorem choiMatrix_mul_mul {m n R : Type*} [Fintype n] [DecidableEq n]
   rw [TauCeti.choiMatrix_apply, Matrix.mul_apply']
   simp only [hrow, single_dotProduct, Matrix.vecMulVec_apply, Matrix.vec, Matrix.transpose_apply]
 
-/-- The Choi matrix of `X ↦ K * X * Kᴴ` is the outer product of the vectorized operator
-with its entrywise conjugate. -/
+/-- The Choi matrix of {lean}`fun X : Matrix n n R => K * X * Kᴴ` is the outer product of the
+vectorized operator with its entrywise conjugate. -/
 theorem choiMatrix_mul_mul_conjTranspose {m n R : Type*} [Fintype n] [DecidableEq n]
     [NonAssocSemiring R] [Star R] (K : Matrix m n R) :
     TauCeti.choiMatrix (fun X : Matrix n n R => K * X * Kᴴ) =

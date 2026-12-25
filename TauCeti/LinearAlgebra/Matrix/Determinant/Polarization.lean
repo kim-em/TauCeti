@@ -14,6 +14,8 @@ import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
 
+set_option doc.verso true
+
 /-!
 # The determinant pairing on two-by-two matrices
 
@@ -22,8 +24,8 @@ commutative ring. It pairs opposite matrix units with signs, and left and right 
 scale the pairing by the corresponding determinants. In particular the pairing identifies the
 matrix module with its dual in characteristic two as well.
 
-This is the matrix pairing used in Gal Dor, [*Exotic Monoidal Structures and Abstractly
-Automorphic Representations for GL(2)*](https://doi.org/10.1017/fmp.2023.18), Construction 2.7.
+This is the matrix pairing used in Gal Dor, [_Exotic Monoidal Structures and Abstractly
+Automorphic Representations for GL(2)_](https://doi.org/10.1017/fmp.2023.18), Construction 2.7.
 -/
 
 public section
@@ -34,8 +36,9 @@ open LinearMap (BilinForm)
 
 variable {R : Type*} [CommRing R]
 
-/-- The polarization of the two-by-two determinant, realized as `(A, B) ↦ tr (adj A * B)`
-using `Matrix.adjugateFinTwoLinearMap`. -/
+/-- The polarization of the two-by-two determinant, realized as
+$`(A, B) \mapsto \operatorname{tr}(\operatorname{adj}(A) \cdot B)` using
+{name}`Matrix.adjugateFinTwoLinearMap`. -/
 noncomputable def detFinTwoBilin (R : Type*) [CommRing R] :
     BilinForm R (Matrix (Fin 2) (Fin 2) R) :=
   ((LinearMap.mul R _).compr₂ (traceLinearMap (Fin 2) R R)).compl₁₂
@@ -102,7 +105,7 @@ theorem det_toMatrix_detFinTwoBilin :
   simp
 
 /-- The determinant pairing is perfect over every commutative ring. Its canonical duality
-isomorphism is `LinearMap.toPerfPair`. -/
+isomorphism is {name}`LinearMap.toPerfPair`. -/
 instance instIsPerfPairDetFinTwoBilin : (detFinTwoBilin R).IsPerfPair :=
   let b := stdBasis R (Fin 2) (Fin 2)
   b.isPerfPair_of_isUnit_det b _ (by

@@ -8,51 +8,57 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Column reductions and the pairing lemma
 
-The *low* of column `j` of a matrix `R` with linearly ordered rows is the largest row in which
-column `j` has a nonzero entry, or `⊥` for a zero column. A matrix is *reduced* when distinct
-nonzero columns have distinct lows. The standard persistence algorithm brings a boundary matrix
-`D` to a reduced matrix `R = D V` by adding columns to columns further right, so that `V` is upper
+The _low_ of column $`j` of a matrix $`R` with linearly ordered rows is the largest row in which
+column $`j` has a nonzero entry, or $`\bot` for a zero column. A matrix is _reduced_ when distinct
+nonzero columns have distinct lows. The standard persistence algorithm brings a boundary matrix $`D`
+to a reduced matrix $`R = D V` by adding columns to columns further right, so that $`V` is upper
 triangular with nonzero diagonal.
 
-For a matrix `D` with rows and columns indexed by `Fin m` and `Fin n`, `cornerRank D i j` is the
-rank of the lower-left block of `D` formed by the rows `≥ i` and the columns `< j`. The pairing
-lemma says that the lows of a reduction `R = D V` are determined by these ranks of `D`: row `i` is
-the low of column `j` of `R` exactly when
-`r(i, j + 1) - r(i + 1, j + 1) + r(i + 1, j) - r(i, j) = 1`, with `r = cornerRank D`. In
-particular the lows do not depend on the chosen reduction.
+For a matrix $`D` with rows and columns indexed by {forward_lean}`Fin m` and {forward_lean}`Fin n`,
+$`\operatorname{cornerRank}(D, i, j)` is the rank of the lower-left block of $`D` formed by the rows
+$`\ge i` and the columns $`< j`. The pairing lemma says that the lows of a reduction $`R = D V` are
+determined by these ranks of $`D`: row $`i` is the low of column $`j` of $`R` exactly when
+$`r(i, j + 1) - r(i + 1, j + 1) + r(i + 1, j) - r(i, j) = 1`, with
+$`r = \operatorname{cornerRank}(D)`. In particular the lows do not depend on the chosen reduction.
 
 ## Main definitions
 
-* `Matrix.low R j`: the lowest row with a nonzero entry in column `j`, in `WithBot`.
-* `Matrix.IsColumnReduced R`: distinct nonzero columns have distinct lows.
-* `Matrix.cornerRank D i j`: the rank of the block of rows `≥ i` and columns `< j`.
+* {forward}`Matrix.low` of $`R` and $`j`: the lowest row with a nonzero entry in column $`j`, in
+  {name}`WithBot`.
+* {forward}`Matrix.IsColumnReduced` of $`R`: distinct nonzero columns have distinct lows.
+* {forward}`Matrix.cornerRank` of $`D`, $`i` and $`j`: the rank of the block of rows $`\ge i` and
+  columns $`< j`.
 
 ## Main results
 
-* `Matrix.IsColumnReduced.linearIndependent_col`: over a ring without zero divisors, the nonzero
-  columns of a reduced matrix are linearly independent.
-* `Matrix.IsColumnReduced.rank_eq_card`: over a commutative domain, the rank of a reduced matrix
-  is its number of nonzero columns.
-* `Matrix.cornerRank_mul_eq_left_of_blockTriangular`: right multiplication by an upper triangular
-  matrix with non-zero-divisor diagonal preserves every `cornerRank`.
-* `Matrix.IsColumnReduced.cornerRank_eq_card`: for a reduced matrix, `cornerRank R i j` counts the
-  columns `< j` whose low is at least `i`.
-* `Matrix.low_eq_iff_cornerRank`: the pairing lemma, over any commutative domain.
-* `Matrix.low_eq_low_of_eq_mul`: two reductions of the same matrix have the same lows.
+* {forward}`Matrix.IsColumnReduced.linearIndependent_col`: over a ring without zero divisors, the
+  nonzero columns of a reduced matrix are linearly independent.
+* {forward}`Matrix.IsColumnReduced.rank_eq_card`: over a commutative domain, the rank of a reduced
+  matrix is its number of nonzero columns.
+* {forward}`Matrix.cornerRank_mul_eq_left_of_blockTriangular`: right multiplication by an upper
+  triangular matrix with non-zero-divisor diagonal preserves every
+  {forward (full := Matrix.cornerRank)}`cornerRank`.
+* {forward}`Matrix.IsColumnReduced.cornerRank_eq_card`: for a reduced matrix,
+  $`\operatorname{cornerRank}(R, i, j)` counts the columns $`< j` whose low is at least $`i`.
+* {forward}`Matrix.low_eq_iff_cornerRank`: the pairing lemma, over any commutative domain.
+* {forward}`Matrix.low_eq_low_of_eq_mul`: two reductions of the same matrix have the same lows.
 
 ## References
 
-* H. Edelsbrunner and J. Harer, *Computational Topology: An Introduction*, AMS, 2010,
+* H. Edelsbrunner and J. Harer, _Computational Topology: An Introduction_, AMS, 2010,
   §VII.1 (Pairing Lemma, p. 183).
-* T. K. Dey and Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press,
+* T. K. Dey and Y. Wang, _Computational Topology for Data Analysis_, Cambridge University Press,
   2022, Proposition 3.5, p. 82.
 
-The proofs are adapted from `CKSD/Geometry/MatrixReduction/Basic.lean` of the project
-`lean-CKSD` (https://github.com/bjbraams/lean-CKSD), where lows are a predicate and the corner
+The proofs are adapted from CKSD/Geometry/MatrixReduction/Basic.lean of the project
+lean-CKSD (https://github.com/bjbraams/lean-CKSD), where lows are a predicate and the corner
 blocks are zero-padded matrices.
 -/
 
@@ -69,26 +75,26 @@ section Low
 variable {ι ι' κ κ' α : Type*} [Fintype ι] [LinearOrder ι] [Zero α]
 
 open scoped Classical in
-/-- The *low* of column `j` of `R`: the largest row `i` with `R i j ≠ 0`, or `⊥` when column `j`
-is zero. -/
+/-- The _low_ of column {lean}`j` of {lean}`R`: the largest row $`i` with $`R i j \ne 0`, or $`\bot`
+when column {lean}`j` is zero. -/
 def low (R : Matrix ι κ α) (j : κ) : WithBot ι :=
   (univ.filter fun i => R i j ≠ 0).max
 
 open scoped Classical in
-/-- The defining formula of `Matrix.low`. -/
+/-- The defining formula of {name}`Matrix.low`. -/
 theorem low_def (R : Matrix ι κ α) (j : κ) :
     low R j = (univ.filter fun i => R i j ≠ 0).max :=
   (rfl)
 
-/-- The low of column `j` is `⊥` exactly when column `j` is zero. -/
+/-- The low of column {lean}`j` is $`\bot` exactly when column {lean}`j` is zero. -/
 @[simp]
 theorem low_eq_bot_iff {R : Matrix ι κ α} {j : κ} : low R j = ⊥ ↔ ∀ i, R i j = 0 := by
   classical
   rw [low_def, Finset.max_eq_bot, Finset.filter_eq_empty_iff]
   simp
 
-/-- Row `i` is the low of column `j` exactly when `R i j ≠ 0` and column `j` vanishes below
-row `i`. -/
+/-- Row {lean}`i` is the low of column {lean}`j` exactly when {lean}`R i j ≠ 0` and column {lean}`j`
+vanishes below row {lean}`i`. -/
 theorem low_eq_coe_iff {R : Matrix ι κ α} {i : ι} {j : κ} :
     low R j = i ↔ R i j ≠ 0 ∧ ∀ k, i < k → R k j = 0 := by
   classical
@@ -104,7 +110,7 @@ theorem low_eq_coe_iff {R : Matrix ι κ α} {i : ι} {j : κ} :
     by_contra hki
     exact (mem_filter.mp hk).2 (hbelow k (WithBot.coe_lt_coe.mp (not_le.mp hki)))
 
-/-- The entries of column `j` below its low vanish. -/
+/-- The entries of column {lean}`j` below its low vanish. -/
 theorem apply_eq_zero_of_low_lt {R : Matrix ι κ α} {j : κ} {k : ι} (h : low R j < k) :
     R k j = 0 := by
   classical
@@ -112,11 +118,11 @@ theorem apply_eq_zero_of_low_lt {R : Matrix ι κ α} {j : κ} {k : ι} (h : low
   rw [low_def] at h
   exact absurd (Finset.le_max (mem_filter.mpr ⟨mem_univ k, hk⟩)) (not_le.mpr h)
 
-/-- A matrix is *reduced* when distinct nonzero columns have distinct lows. -/
+/-- A matrix is _reduced_ when distinct nonzero columns have distinct lows. -/
 def IsColumnReduced (R : Matrix ι κ α) : Prop :=
   ∀ j k, j ≠ k → low R j ≠ ⊥ → low R j ≠ low R k
 
-/-- The defining condition of `Matrix.IsColumnReduced`. -/
+/-- The defining condition of {name}`Matrix.IsColumnReduced`. -/
 theorem isColumnReduced_def {R : Matrix ι κ α} :
     IsColumnReduced R ↔ ∀ j k, j ≠ k → low R j ≠ ⊥ → low R j ≠ low R k :=
   (Iff.rfl)
@@ -130,9 +136,9 @@ theorem isColumnReduced_iff_injOn {R : Matrix ι κ α} :
   by_contra hne
   exact h j k hne hj hjk
 
-/-- Restricting the rows to a final segment: if `f` is strictly monotone with upward closed range,
-then the low of column `c` of `R.submatrix f g` is `k` exactly when the low of column `g c` of
-`R` is `f k`. -/
+/-- Restricting the rows to a final segment: if {lean}`f` is strictly monotone with upward closed
+range, then the low of column {lean}`c` of {lean}`R.submatrix f g` is {lean}`k` exactly when the low
+of column {lean}`g c` of {lean}`R` is {lean}`f k`. -/
 theorem low_submatrix_eq_coe_iff [Fintype ι'] [LinearOrder ι'] {R : Matrix ι κ α} {f : ι' → ι}
     (hf : StrictMono f) (hup : IsUpperSet (Set.range f)) (g : κ' → κ) {c : κ'} {k : ι'} :
     low (R.submatrix f g) c = k ↔ low R (g c) = f k := by
@@ -213,13 +219,13 @@ section CornerRank
 
 variable {m n : ℕ}
 
-/-- The rank of the lower-left block of `D`: the rows with index `≥ i` and the columns with
-index `< j`. -/
+/-- The rank of the lower-left block of {lean}`D`: the rows with index $`\ge i` and the columns with
+index $`< j`. -/
 def cornerRank {α : Type*} [Semiring α] (D : Matrix (Fin m) (Fin n) α) (i j : ℕ) : ℕ :=
   rank (D.submatrix (Subtype.val : {a : Fin m // i ≤ a.val} → Fin m)
     (Subtype.val : {b : Fin n // b.val < j} → Fin n))
 
-/-- The defining formula of `Matrix.cornerRank`. -/
+/-- The defining formula of {name}`Matrix.cornerRank`. -/
 theorem cornerRank_def {α : Type*} [Semiring α] (D : Matrix (Fin m) (Fin n) α) (i j : ℕ) :
     cornerRank D i j = rank (D.submatrix (Subtype.val : {a : Fin m // i ≤ a.val} → Fin m)
       (Subtype.val : {b : Fin n // b.val < j} → Fin n)) :=
@@ -247,7 +253,7 @@ theorem cornerRank_zero_left_of_le {α : Type*} [Semiring α]
     (Equiv.subtypeUnivEquiv fun b => b.isLt.trans_le h)
 
 /-- Right multiplication by an upper triangular matrix whose diagonal entries are
-non-zero-divisors preserves every `cornerRank`. -/
+non-zero-divisors preserves every {name}`cornerRank`. -/
 theorem cornerRank_mul_eq_left_of_blockTriangular {α : Type*} [CommRing α]
     (D : Matrix (Fin m) (Fin n) α) {V : Matrix (Fin n) (Fin n) α} (hV : V.BlockTriangular id)
     (hVd : ∀ i, V i i ∈ nonZeroDivisors α) (i j : ℕ) :
@@ -264,8 +270,8 @@ theorem cornerRank_mul_eq_left_of_blockTriangular {α : Type*} [CommRing α]
 
 variable {𝕜 : Type*} [CommRing 𝕜] [IsDomain 𝕜]
 
-/-- For a reduced matrix, `cornerRank R i j` is the number of columns `l < j` whose low is a row
-`k ≥ i`. -/
+/-- For a reduced matrix, {lean}`cornerRank R i j` is the number of columns $`l < j` whose low is a
+row $`k \ge i`. -/
 theorem IsColumnReduced.cornerRank_eq_card {R : Matrix (Fin m) (Fin n) 𝕜} (hR : IsColumnReduced R)
     (i j : ℕ) :
     cornerRank R i j = #{l : Fin n | l.val < j ∧ ∃ k : Fin m, i ≤ k.val ∧ low R l = k} := by
@@ -285,7 +291,7 @@ theorem IsColumnReduced.cornerRank_eq_card {R : Matrix (Fin m) (Fin n) 𝕜} (hR
     rw [((low_submatrix_eq_coe_iff hf hup Subtype.val (k := ⟨k, hik⟩)).mpr hk)]
     exact WithBot.coe_ne_bot
 
-/-- Adding column `j` to the count of `Matrix.IsColumnReduced.cornerRank_eq_card`. -/
+/-- Adding column {lean}`j` to the count of {name}`Matrix.IsColumnReduced.cornerRank_eq_card`. -/
 private theorem card_lt_succ_eq {α : Type*} [Zero α] (R : Matrix (Fin m) (Fin n) α) (i : ℕ)
     (j : Fin n) :
     (#{l : Fin n | l.val < j.val + 1 ∧ ∃ k : Fin m, i ≤ k.val ∧ low R l = k} : ℤ) =
@@ -304,10 +310,10 @@ private theorem card_lt_succ_eq {α : Type*} [Zero α] (R : Matrix (Fin m) (Fin 
   rw [Finset.sum_congr rfl fun l _ => key l, Finset.sum_add_distrib, Finset.sum_ite_eq']
   simp
 
-/-- **The pairing lemma.** Let `R = D V` with `V` upper triangular with nonzero diagonal and `R`
-reduced. Then row `i` is the low of column `j` of `R` if and only if
-`r(i, j + 1) - r(i + 1, j + 1) + r(i + 1, j) - r(i, j) = 1`, where `r = cornerRank D`
-(Edelsbrunner–Harer, §VII.1, p. 183). -/
+/-- *The pairing lemma.* Let $`R = D V` with {lean}`V` upper triangular with nonzero diagonal and
+{lean}`R` reduced. Then row {lean}`i` is the low of column {lean}`j` of {lean}`R` if and only if
+$`r(i, j + 1) - r(i + 1, j + 1) + r(i + 1, j) - r(i, j) = 1`, where
+$`r = \operatorname{cornerRank}(D)` (Edelsbrunner–Harer, §VII.1, p. 183). -/
 theorem low_eq_iff_cornerRank (D : Matrix (Fin m) (Fin n) 𝕜) (V : Matrix (Fin n) (Fin n) 𝕜)
     (R : Matrix (Fin m) (Fin n) 𝕜) (hRDV : R = D * V) (hV : V.BlockTriangular id)
     (hVd : ∀ i, V i i ≠ 0) (hR : IsColumnReduced R) (i : Fin m) (j : Fin n) :
@@ -324,9 +330,9 @@ theorem low_eq_iff_cornerRank (D : Matrix (Fin m) (Fin n) 𝕜) (V : Matrix (Fin
     rw [eq_comm, Fin.ext_iff]
     split_ifs <;> omega
 
-/-- **Independence of the reduction.** Two reductions `R = D V` and `R' = D V'` of the same
-matrix, with `V`, `V'` upper triangular with nonzero diagonal and `R`, `R'` reduced, have the same
-lows; in particular they have the same zero columns. -/
+/-- *Independence of the reduction.* Two reductions $`R = D V` and {lean}`R' = D * V'` of the same
+matrix, with {lean}`V`, {lean}`V'` upper triangular with nonzero diagonal and {lean}`R`, {lean}`R'`
+reduced, have the same lows; in particular they have the same zero columns. -/
 theorem low_eq_low_of_eq_mul {D : Matrix (Fin m) (Fin n) 𝕜} {V V' : Matrix (Fin n) (Fin n) 𝕜}
     {R R' : Matrix (Fin m) (Fin n) 𝕜} (hRDV : R = D * V) (hV : V.BlockTriangular id)
     (hVd : ∀ i, V i i ≠ 0) (hR : IsColumnReduced R) (hRDV' : R' = D * V')

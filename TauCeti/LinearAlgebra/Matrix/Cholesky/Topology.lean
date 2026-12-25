@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.Cholesky.Equiv
 public import TauCeti.Analysis.Matrix.Frobenius
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and measurability of the Cholesky equivalence
@@ -17,27 +20,27 @@ This file proves that Cholesky factorization is a homeomorphism between the posi
 symmetric matrices and the positive-diagonal lower-triangular matrices, both carrying their
 subtype topologies, and hence a measurable equivalence for the corresponding Borel structures.
 
-Reconstruction `L ↦ L * Lᵀ` is visibly continuous. The continuity of the factorization itself is
-deduced from a properness argument rather than from formulas for the Cholesky entries: a compact
-set `K` of positive-definite matrices has bounded diagonal entries, and the `i`-th row of a Gram
-factor of `A` has squared norm `A i i`, so the factors of the matrices in `K` form a bounded set.
-It is also closed, since a lower-triangular limit with nonnegative diagonal and positive-definite
-Gram matrix has nonzero determinant, hence positive diagonal. Reconstruction is therefore a
-continuous proper bijection, hence closed, hence a homeomorphism.
+Reconstruction $`L \mapsto L \cdot L^T` is visibly continuous. The continuity of the factorization
+itself is deduced from a properness argument rather than from formulas for the Cholesky entries: a
+compact set $`K` of positive-definite matrices has bounded diagonal entries, and the $`i`-th row of
+a Gram factor of $`A` has squared norm $`A(i, i)`, so the factors of the matrices in $`K` form a
+bounded set. It is also closed, since a lower-triangular limit with nonnegative diagonal and
+positive-definite Gram matrix has nonzero determinant, hence positive diagonal. Reconstruction is
+therefore a continuous proper bijection, hence closed, hence a homeomorphism.
 
 ## Main results
 
-* `TauCeti.continuous_choleskyReconstruction` — reconstruction is continuous.
-* `TauCeti.isProperMap_choleskyReconstruction` — reconstruction is a proper map.
-* `TauCeti.continuous_cholesky` — Cholesky factorization is continuous.
-* `TauCeti.choleskyHomeomorph` — the resulting homeomorphism.
-* `TauCeti.measurable_cholesky`, `TauCeti.measurable_choleskyReconstruction` — measurability in
-  both directions.
-* `TauCeti.choleskyMeasurableEquiv` — the resulting measurable equivalence.
+* {forward}`TauCeti.continuous_choleskyReconstruction` — reconstruction is continuous.
+* {forward}`TauCeti.isProperMap_choleskyReconstruction` — reconstruction is a proper map.
+* {forward}`TauCeti.continuous_cholesky` — Cholesky factorization is continuous.
+* {forward}`TauCeti.choleskyHomeomorph` — the resulting homeomorphism.
+* {forward}`TauCeti.measurable_cholesky`, {forward}`TauCeti.measurable_choleskyReconstruction` —
+  measurability in both directions.
+* {forward}`TauCeti.choleskyMeasurableEquiv` — the resulting measurable equivalence.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.2.
 -/
 
@@ -58,9 +61,9 @@ theorem continuous_choleskyReconstruction :
   exact (continuous_subtypeVal.matrix_mul continuous_subtypeVal.matrix_transpose).congr
     fun L ↦ (choleskyReconstruction_coe L).symm
 
-/-- The factors of the matrices in a set `K` of positive-definite matrices are the lower-triangular
-matrices with nonnegative diagonal whose Gram matrix lies in `K`: the positivity of the diagonal is
-automatic. -/
+/-- The factors of the matrices in a set {lean}`K` of positive-definite matrices are the
+lower-triangular matrices with nonnegative diagonal whose Gram matrix lies in {lean}`K`: the
+positivity of the diagonal is automatic. -/
 private theorem image_val_preimage_choleskyReconstruction (K : Set (PosDefMatrix p)) :
     Subtype.val '' (choleskyReconstruction ⁻¹' K) =
       {L : Matrix (Fin p) (Fin p) ℝ | L.IsLowerTriangular ∧ (∀ i, 0 ≤ L i i) ∧
@@ -126,7 +129,7 @@ def choleskyHomeomorph : PosDefMatrix p ≃ₜ PosDiagLowerTriangular p where
   continuous_toFun := continuous_cholesky
   continuous_invFun := continuous_choleskyReconstruction
 
-/-- The equivalence underlying `choleskyHomeomorph` is `choleskyEquiv`. -/
+/-- The equivalence underlying {name}`choleskyHomeomorph` is {name}`choleskyEquiv`. -/
 @[simp]
 theorem choleskyHomeomorph_toEquiv :
     (choleskyHomeomorph (p := p)).toEquiv = choleskyEquiv :=

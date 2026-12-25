@@ -10,20 +10,23 @@ public import Mathlib.Data.Matrix.Block
 public import Mathlib.FieldTheory.Minpoly.Basic
 import Mathlib.FieldTheory.Minpoly.Field
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials at block triangular matrices
 
-A polynomial evaluated at a block upper triangular matrix `fromBlocks A B 0 D` is again block
-upper triangular, with its values at `A` and `D` as diagonal blocks
-(`Matrix.exists_aeval_fromBlocks_zero₂₁`). At a block diagonal matrix, with two blocks or with
-any finite family of blocks, it is block diagonal with its values at the blocks on the diagonal
-(`Matrix.aeval_fromBlocks_zero₁₂_zero₂₁`, `Matrix.aeval_blockDiagonal'`). Hence the minimal
-polynomial of a diagonal block divides that of the whole matrix
-(`Matrix.minpoly_dvd_minpoly_fromBlocks_zero₂₁_left`,
-`Matrix.minpoly_dvd_minpoly_fromBlocks_zero₂₁_right`, `Matrix.minpoly_dvd_minpoly_blockDiagonal'`).
-This lets functions of a matrix that are defined through polynomials, such as the primary matrix
-function, be computed block by block.
+A polynomial evaluated at a block upper triangular matrix $`\operatorname{fromBlocks}(A, B, 0, D)`
+is again block upper triangular, with its values at $`A` and $`D` as diagonal blocks
+({forward}`Matrix.exists_aeval_fromBlocks_zero₂₁`). At a block diagonal matrix, with two blocks or
+with any finite family of blocks, it is block diagonal with its values at the blocks on the diagonal
+({forward}`Matrix.aeval_fromBlocks_zero₁₂_zero₂₁`, {forward}`Matrix.aeval_blockDiagonal'`). Hence
+the minimal polynomial of a diagonal block divides that of the whole matrix
+({forward}`Matrix.minpoly_dvd_minpoly_fromBlocks_zero₂₁_left`,
+{forward}`Matrix.minpoly_dvd_minpoly_fromBlocks_zero₂₁_right`,
+{forward}`Matrix.minpoly_dvd_minpoly_blockDiagonal'`). This lets functions of a matrix that are
+defined through polynomials, such as the primary matrix function, be computed block by block.
 -/
 
 public section

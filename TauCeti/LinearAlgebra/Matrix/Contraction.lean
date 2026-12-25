@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Instances.Matrix
 import TauCeti.LinearAlgebra.Charpoly.Nilpotent
 
+set_option doc.verso true
+
 /-!
 # Matrices that contract under conjugation
 

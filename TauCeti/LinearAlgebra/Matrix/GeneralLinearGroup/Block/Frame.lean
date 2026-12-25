@@ -11,33 +11,40 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Complementary
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary blocks of invertible matrices
 
-The first columns of an invertible matrix and the last rows of its inverse give
-complementary column and row frames. These lemmas describe how the frames change
-under left multiplication and under independent changes of basis in the two blocks.
-The two first-block inverse identities follow `New.invFirstRows_mul_firstCols` in
-[`grh-lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean#L94-L99).
-The comparison of two completions follows `New.Exchange.exists_firstCols_eq_mul_of_invLastRows_eq`
-in `grh-lean`, `grh/src/New/Determinant/Chain/SquareLaw.lean` at revision `72fead1`.
+The first columns of an invertible matrix and the last rows of its inverse give complementary column
+and row frames. These lemmas describe how the frames change under left multiplication and under
+independent changes of basis in the two blocks. The two first-block inverse identities follow the
+source's lemma on the inverse's first rows times the first columns in
+[grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean#L94-L99).
+The comparison of two completions follows the source's exchange lemma on first columns of
+completions with equal last inverse rows in grh-lean,
+[grh/src/New/Determinant/Chain/SquareLaw.lean][SquareLaw] at revision [72fead1][grhlean-72fead1].
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.existsUnique_toCols₁_eq_mul_of_toRows₂_inv_eq`: two invertible
+* {forward}`Matrix.GeneralLinearGroup.existsUnique_toCols₁_eq_mul_of_toRows₂_inv_eq`: two invertible
   matrices whose inverses have the same last rows have first columns differing by a unique
   invertible change of basis.
-* `Matrix.GeneralLinearGroup.toBlocks₂₁_inv_eq_zero_iff`: an invertible two-block matrix has zero
-  lower-left block exactly when its inverse does.
-* `Matrix.GeneralLinearGroup.toCols₁_toRows₂_inv_eq_neg_mul_iff`: the first columns `[u; v]` of
-  `g` satisfy `v = X * u` exactly when the last rows `[w | z]` of `g⁻¹` satisfy `w = -(z * X)`,
-  so the column frame lies on the graph of `X` exactly when the row frame lies on the
-  complementary graph.
+* {forward}`Matrix.GeneralLinearGroup.toBlocks₂₁_inv_eq_zero_iff`: an invertible two-block matrix
+  has zero lower-left block exactly when its inverse does.
+* {forward}`Matrix.GeneralLinearGroup.toCols₁_toRows₂_inv_eq_neg_mul_iff`: the first columns
+  $`[u; v]` of $`g` satisfy $`v = X \cdot u` exactly when the last rows $`[w \mid z]` of $`g^{-1}`
+  satisfy $`w = -(z \cdot X)`, so the column frame lies on the graph of $`X` exactly when the row
+  frame lies on the complementary graph.
 
 ## Provenance
 
 The two graph lemmas are adapted from Tau Ceti PR #49185 by sqrt-of-2.
+
+[SquareLaw]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/SquareLaw.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -78,7 +85,7 @@ theorem toRows₂_coe_inv_mul_self (g : GL (b ⊕ a) R) :
   simpa only [inv_inv, inv_mul_cancel, inv_one, Units.val_one] using
     (toRows₂_coe_mul_inv_rev g⁻¹ g).symm
 
-/-- The last rows of `k⁻¹` annihilate the first columns of `k`. -/
+/-- The last rows of $`k^{-1}` annihilate the first columns of {lean}`k`. -/
 @[simp]
 theorem toRows₂_inv_mul_toCols₁ (k : GL (b ⊕ a) R) :
     k⁻¹.val.toRows₂ * k.val.toCols₁ = 0 := by
@@ -196,8 +203,8 @@ theorem toBlocks₂₁_inv_eq_zero_iff (g : GL (b ⊕ a) R) :
       (g : Matrix (b ⊕ a) (b ⊕ a) R).toBlocks₂₁ = 0 :=
   ⟨fun h ↦ by simpa using toBlocks₂₁_inv_eq_zero h, toBlocks₂₁_inv_eq_zero⟩
 
-/-- The first columns `[u; v]` of `g` satisfy `v = X * u` exactly when the last rows `[w | z]`
-of `g⁻¹` satisfy `w = -(z * X)`. -/
+/-- The first columns $`[u; v]` of {lean}`g` satisfy $`v = X \cdot u` exactly when the last rows
+$`[w \mid z]` of $`g^{-1}` satisfy $`w = -(z \cdot X)`. -/
 theorem toCols₁_toRows₂_inv_eq_neg_mul_iff (g : GL (b ⊕ a) R) (X : Matrix a b R) :
     (↑g⁻¹ : Matrix (b ⊕ a) (b ⊕ a) R).toRows₂.toCols₁ =
         -((↑g⁻¹ : Matrix (b ⊕ a) (b ⊕ a) R).toRows₂.toCols₂ * X) ↔

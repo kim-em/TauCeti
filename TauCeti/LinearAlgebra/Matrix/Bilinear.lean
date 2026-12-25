@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso true
+
 /-!
 # Biadditive matrix operations
 
